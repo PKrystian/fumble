@@ -16,9 +16,11 @@ test('spellbooks track spells from the class list and spell slots', async ({ pag
   await expect(
     dialog.getByRole('option', { name: 'Wizard', exact: true }),
   ).toBeAttached();
-  await dialog.getByRole('textbox', { name: 'Name' }).fill('Mira');
-  await dialog.getByRole('combobox', { name: 'Class' }).selectOption('wizard');
-  await dialog.getByRole('textbox', { name: 'Class level' }).fill('5');
+  await dialog.getByRole('textbox', { name: 'Name', exact: true }).fill('Mira');
+  await dialog
+    .getByRole('combobox', { name: 'Class', exact: true })
+    .selectOption('wizard');
+  await dialog.getByRole('textbox', { name: 'Class level', exact: true }).fill('5');
   await dialog.getByRole('textbox', { name: 'Spellcasting ability modifier' }).fill('4');
   await dialog.getByRole('button', { name: 'Create spellbook', exact: true }).click();
 
