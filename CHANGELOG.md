@@ -4,6 +4,26 @@ All notable user-facing changes will be recorded here.
 
 This project follows Semantic Versioning.
 
+## 1.19.0 - 2026-12-02
+
+- Add Spellbooks under Player: keep the spells of a character for D&D 2024 or 2014 with its class, subclass, level, and spellcasting modifier. Each book shows the save DC, spell attack, proficiency bonus, cantrip and prepared or known spell limits, the wizard spellbook size, and spell slots with Pact Magic, short rests, and long rests.
+- List spells granted by class and subclass features as always prepared. They do not count toward limits and can be hidden and shown again.
+- Browse the spell list of the class in each book, filter it by name and level, and add or remove spells with one action.
+- Download and restore spellbooks on the Data backup page. Full backups count and validate them.
+- Create spellbooks for the Fumble homebrew Witch and Apothecary classes, with their own spell lists, and choose Fumble subclasses such as the Great Serpent patron for official classes.
+- Show the Witch covens and other Fumble subclass spell lists in the Compendium subclass filter, with subclass names translated into Polish.
+- List Compendium spells from cantrips to 9th level by default. Sorting by name is still available.
+
+## 1.18.0 - 2026-11-21
+
+- Build the wiki from several Obsidian vaults at once by repeating `--input`, so a separate setting vault no longer replaces the other campaigns.
+- Add a wiki settings note per campaign: hide pages by default, mask the names of hidden pages in links, facts and map pins, and keep a list of revealed keys.
+- Reveal pages and `:::locked` blocks with keys. Adding a key to the settings note publishes every page and block that uses it.
+- Write private parts as Obsidian callouts: `> [!secret]`, `> [!dm]` and `> [!locked|key]`. Empty callouts from templates are left out.
+- Never publish Obsidian `%% comments %%`, folders starting with `_`, or plugin blocks such as statblocks, encounters, dice and Dataview queries. Inline dice rolls become plain formulas.
+- Read Obsidian property lists for tags, aliases, reveal keys and facts. Links to an alias or a heading of a page now resolve, and embedded notes become links instead of broken images.
+- List the pages that became visible or stopped being published after each build.
+
 ## 1.17.1 - 2026-11-14
 
 - Fix older Compendium printing metadata, mobile filter controls, and E2E selectors after page announcements were added.

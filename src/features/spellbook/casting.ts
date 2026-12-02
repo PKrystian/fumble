@@ -1,0 +1,289 @@
+import type {
+  ClassEntry,
+  ClassSubclass,
+  CompendiumEntryBase,
+  SpellEntry,
+} from '@/data/compendium/types';
+import { sourceEdition, sourceRank } from '@/data/compendium/sources';
+import { collectGrantedSpellSlugs } from '@/features/character/compendiumSync';
+import type { AbilityKey } from '@/features/character/model';
+import { applyContentMode } from '@/features/compendium/contentFilter';
+import { isFumbleHomebrew } from '@/features/homebrew/fumbleHomebrew';
+import { SPELL_LEVELS, type Spellbook, type SpellbookEdition } from './model';
+
+export const CASTER_ABILITIES: Readonly<Record<string, AbilityKey>> = {
+  Artificer: 'int',
+  Bard: 'cha',
+  Cleric: 'wis',
+  Druid: 'wis',
+  Paladin: 'cha',
+  Ranger: 'wis',
+  Sorcerer: 'cha',
+  Warlock: 'cha',
+  Wizard: 'int',
+  Witch: 'wis',
+  Apothecary: 'int',
+  Fighter: 'int',
+  Rogue: 'int',
+};
+
+export const THIRD_CASTERS: Readonly<Record<string, string>> = {
+  Fighter: 'Eldritch Knight',
+  Rogue: 'Arcane Trickster',
+};
+
+const HALF_LEVEL_PREPARERS = new Set(['Paladin', 'Artificer']);
+const SLOT_HEADERS = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th'];
+const THIRD_SLOTS: number[][] = [
+  [],
+  [],
+  [2],
+  [3],
+  [3],
+  [3],
+  [4, 2],
+  [4, 2],
+  [4, 2],
+  [4, 3],
+  [4, 3],
+  [4, 3],
+  [4, 3, 2],
+  [4, 3, 2],
+  [4, 3, 2],
+  [4, 3, 3],
+  [4, 3, 3],
+  [4, 3, 3],
+  [4, 3, 3, 1],
+  [4, 3, 3, 1],
+];
+const THIRD_SPELLS = [0, 0, 3, 4, 4, 4, 5, 6, 6, 7, 8, 8, 9, 10, 10, 11, 11, 11, 12, 13];
+
+export type CastingKind = 'prepared' | 'known';
+
+export interface CastingProfile {
+  ability: AbilityKey;
+  proficiencyBonus: number;
+  saveDc: number;
+  attackBonus: number;
+  cantrips: number;
+  kind: CastingKind;
+  limit: number;
+  spellbookSize: number | null;
+  slots: number[];
+  pact: { count: number; level: number; magic: boolean } | null;
+  maxSpellLevel: number;
+  listClass: string;
+  spellList: string[] | null;
+}
+
+export function englishName(entry: { name: string; englishName?: string }): string {
+  return entry.englishName ?? entry.name;
+}
+
+export function proficiencyBonus(level: number): number {
+  return 2 + Math.floor((level - 1) / 4);
+}
+
+export function isSpellcastingClass(cls: ClassEntry, edition: SpellbookEdition): boolean {
+  return (
+    Boolean(CASTER_ABILITIES[englishName(cls)]) &&
+    (isFumbleHomebrew(cls) || sourceEdition(cls.source) === edition)
+  );
+}
+
+export function spellcastingSubclasses(cls: ClassEntry): ClassSubclass[] {
+  const third = THIRD_CASTERS[englishName(cls)];
+  return third
+    ? cls.subclasses.filter((sub) => englishName(sub) === third)
+    : cls.subclasses;
+}
+
+export function subclassValue(subclass: { name: string; source: string }): string {
+  return `${subclass.name}|${subclass.source}`;
+}
+
+export function findBookSubclass(
+  cls: ClassEntry | undefined,
+  value: string,
+): ClassSubclass | undefined {
+  return cls?.subclasses.find((sub) => subclassValue(sub) === value);
+}
+
+function columnValue(
+  headers: string[],
+  row: string[] | undefined,
+  names: string[],
+): number | null {
+  const index = headers.findIndex((header) => names.includes(header));
+  if (index < 0) return null;
+  const value = Number.parseInt(row?.[index] ?? '', 10);
+  return Number.isFinite(value) ? value : 0;
+}
+
+function classSpellList(cls: ClassEntry): string[] | null {
+  const list = (cls as ClassEntry & { spellList?: unknown }).spellList;
+  return Array.isArray(list) && list.every((id) => typeof id === 'string') ? list : null;
+}
+
+function highestSlot(slots: number[]): number {
+  let highest = 0;
+  slots.forEach((count, index) => {
+    if (count > 0) highest = index + 1;
+  });
+  return highest;
+}
+
+function padSlots(slots: number[]): number[] {
+  return Array.from({ length: SPELL_LEVELS }, (_, index) => slots[index] ?? 0);
+}
+
+export function castingProfile(
+  cls: ClassEntry,
+  subclass: ClassSubclass | undefined,
+  level: number,
+  modifier: number,
+  edition: SpellbookEdition,
+): CastingProfile | null {
+  const className = englishName(cls);
+  const ability = CASTER_ABILITIES[className];
+  if (!ability) return null;
+  const bonus = proficiencyBonus(level);
+  const base = {
+    ability,
+    proficiencyBonus: bonus,
+    saveDc: 8 + bonus + modifier,
+    attackBonus: bonus + modifier,
+  };
+  const third = THIRD_CASTERS[className];
+  if (third) {
+    if (!subclass || englishName(subclass) !== third) return null;
+    const slots = padSlots(THIRD_SLOTS[level - 1]!);
+    const extra = third === 'Arcane Trickster' ? 1 : 0;
+    return {
+      ...base,
+      cantrips: level < 3 ? 0 : (level < 10 ? 2 : 3) + extra,
+      kind: edition === '2014' ? 'known' : 'prepared',
+      limit: THIRD_SPELLS[level - 1]!,
+      spellbookSize: null,
+      slots,
+      pact: null,
+      maxSpellLevel: highestSlot(slots),
+      listClass: 'Wizard',
+      spellList: null,
+    };
+  }
+
+  const { headers, rows } = cls.table;
+  const row = rows[level - 1];
+  const slots = SLOT_HEADERS.map((name) => columnValue(headers, row, [name]) ?? 0);
+  const pactCount = columnValue(headers, row, ['Spell Slots']) ?? 0;
+  const pactLevel = columnValue(headers, row, ['Slot Level']) ?? 0;
+  const pact =
+    pactCount > 0
+      ? { count: pactCount, level: pactLevel, magic: className === 'Warlock' }
+      : null;
+  const casting = slots.some((count) => count > 0) || pact !== null;
+  const prepared = columnValue(headers, row, ['Prepared Spells']);
+  const known = columnValue(headers, row, ['Spells Known']);
+  const kind: CastingKind = prepared === null && known !== null ? 'known' : 'prepared';
+  const formula = casting
+    ? Math.max(
+        1,
+        modifier + (HALF_LEVEL_PREPARERS.has(className) ? Math.floor(level / 2) : level),
+      )
+    : 0;
+  let maxSpellLevel = Math.max(highestSlot(slots), pact?.level ?? 0);
+  if (className === 'Warlock' && level >= 11)
+    maxSpellLevel = Math.max(
+      maxSpellLevel,
+      Math.min(9, 6 + Math.floor((level - 11) / 2)),
+    );
+  return {
+    ...base,
+    cantrips: columnValue(headers, row, ['Cantrips', 'Cantrips Known']) ?? 0,
+    kind,
+    limit: prepared ?? known ?? formula,
+    spellbookSize: className === 'Wizard' ? 6 + 2 * (level - 1) : null,
+    slots,
+    pact,
+    maxSpellLevel,
+    listClass: className,
+    spellList: classSpellList(cls),
+  };
+}
+
+export function editionSpells<T extends CompendiumEntryBase>(
+  items: T[],
+  edition: SpellbookEdition,
+): T[] {
+  return applyContentMode(items, edition === '2014' ? '2014' : 'all', true);
+}
+
+export function spellForEdition<T extends CompendiumEntryBase>(
+  entry: T,
+  items: T[],
+  edition: SpellbookEdition,
+): T {
+  if (sourceEdition(entry.source) === edition) return entry;
+  const alternative = (entry.otherVersions ?? [])
+    .filter((version) => sourceEdition(version.source) === edition)
+    .sort((a, b) => sourceRank(b.source) - sourceRank(a.source))[0];
+  return (alternative && items.find((item) => item.id === alternative.id)) ?? entry;
+}
+
+export function onSpellList(
+  spell: SpellEntry,
+  listClass: string,
+  className: string,
+  subclassName: string | undefined,
+  spellList: readonly string[] | null = null,
+): boolean {
+  if ((spell._englishClasses ?? spell.classes ?? []).includes(listClass)) return true;
+  if (
+    spellList &&
+    [spell.id, ...(spell.otherVersions ?? []).map((version) => version.id)].some((id) =>
+      spellList.includes(id),
+    )
+  )
+    return true;
+  if (!subclassName) return false;
+  const key = `${className}: ${subclassName}`;
+  return (spell._englishSubclasses ?? spell.subclasses ?? []).some(
+    (value) => value === key || value.startsWith(`${key} (`),
+  );
+}
+
+export interface GrantedSpell {
+  spell: SpellEntry;
+  origin: 'class' | 'subclass';
+}
+
+export function grantedSpells(
+  cls: ClassEntry,
+  subclass: ClassSubclass | undefined,
+  book: Pick<Spellbook, 'level' | 'edition'>,
+  spells: SpellEntry[],
+): GrantedSpell[] {
+  const byId = new Map(spells.map((spell) => [spell.id, spell]));
+  const groups: Array<[string[], GrantedSpell['origin']]> = [
+    [collectGrantedSpellSlugs(cls.features, book.level, true), 'class'],
+  ];
+  if (subclass)
+    groups.push([
+      collectGrantedSpellSlugs(subclass.features, book.level, true),
+      'subclass',
+    ]);
+  const seen = new Set<string>();
+  const result: GrantedSpell[] = [];
+  for (const [slugs, origin] of groups) {
+    for (const slug of slugs) {
+      const found = byId.get(slug);
+      if (!found) continue;
+      const spell = spellForEdition(found, spells, book.edition);
+      if (seen.has(spell.id)) continue;
+      seen.add(spell.id);
+      result.push({ spell, origin });
+    }
+  }
+  return result;
+}

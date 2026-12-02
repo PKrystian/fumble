@@ -144,6 +144,7 @@ Filter behavior:
 
 ### Compendium browsing
 
+- The spell catalog sorts by level by default, from cantrips to 9th level, then by name.
 - Browse all entries within the application, with URL pagination and the current search,
   content edition, source visibility, filters, and sort order preserved.
 - Filter using canonical source values. Translations provide labels, never identifiers.
@@ -426,6 +427,27 @@ with equal thickness on every side.
 - Report failed writes, unreadable storage, and changes from another tab persistently.
   Offer retry, current-data download, original download, reload, and explicit replacement.
   Character PDF export embeds a font that covers Polish characters.
+
+### Spellbooks
+
+- A spellbook holds only the spellcasting part of a character: name, edition (2024 or
+  2014), class, subclass, level, and the spellcasting ability modifier. It is stored
+  separately from character sheets under `fumble-spellbooks` and restored from the Data
+  backup page.
+- Fumble homebrew classes with spellcasting tables are available in both editions and use
+  their own spell lists. Fumble subclasses of official classes join those classes.
+- Derive the proficiency bonus, save DC, attack bonus, cantrip limit, prepared or known
+  spell limit, wizard spellbook size, spell slots, and Pact Magic from the class table of
+  the selected edition. Limits are shown as counters with a warning when exceeded, never
+  as blocks.
+- Spells granted by class or subclass features are listed as always prepared, do not
+  count toward limits, and can be hidden individually with a named restore action.
+- Spell slots use the same spend and recover controls as character sheets. Short rests
+  restore Pact Magic, long rests restore every slot.
+- The book page uses the tablist pattern for the book and the class spell list, with the
+  selected tab in the URL. Removing a spell is immediate, names the spell, and offers undo.
+- Spells are added and removed from the class spell list of the book. The Compendium
+  only links to spells and has no spellbook actions.
 
 ### Action menus
 

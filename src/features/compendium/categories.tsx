@@ -1,3 +1,4 @@
+import { subclassFilterLabel } from './subclassLabels';
 import type { ReactNode } from 'react';
 import { configureCatalog, codeLabel } from './catalogFacets';
 import type {
@@ -645,6 +646,7 @@ const FILTERS_BY_ID: Partial<Record<CompendiumCategoryId, CategoryFilter[]>> = {
       id: 'subclass',
       label: filterLabel('subclass'),
       valuesFor: (i) => (i as SpellEntry).subclasses?.map((value) => String(value)) ?? [],
+      labelFor: (value, locale) => subclassFilterLabel(value, locale ?? 'en'),
     },
     {
       id: 'level',

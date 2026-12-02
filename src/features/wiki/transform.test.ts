@@ -4,8 +4,12 @@ import {
   escapeHtml,
   extractImageRefs,
   extractWikiLinkTargets,
+  HIDDEN_LABEL,
+  isHiddenPinTarget,
   isPlayerVisible,
+  keyList,
   leafletToPercent,
+  linkPage,
   parseFrontmatter,
   parseLeafletBlock,
   processBoxes,
@@ -18,6 +22,7 @@ import {
   renderInfobox,
   slugify,
   validateFrontmatterKeys,
+  wikiFacts,
   wrapMap,
 } from './transform';
 
@@ -385,5 +390,145 @@ describe('validateFrontmatterKeys', () => {
     expect(
       validateFrontmatterKeys({ title: 'A', catagory: 'B' }, ['title', 'category']),
     ).toEqual(['catagory']);
+  });
+});
+
+describe('Obsidian frontmatter lists', () => {
+  it('parses indented and flush dash lists', () => {
+    const { data } = parseFrontmatter(
+      '---\ntags:\n  - city\n  - "port"\n  -\naliases:\n- Old Name\n---\nBody',
+    );
+    expect(data.tags).toEqual(['city', 'port']);
+    expect(data.aliases).toEqual(['Old Name']);
+  });
+
+  it('starts a new key after a list and ignores stray list items', () => {
+    const { data } = parseFrontmatter('---\n- stray\ntags:\n  - a\n  title: Next\n---\n');
+    expect(data.tags).toEqual(['a']);
+    expect(data.title).toBe('Next');
+  });
+});
+
+describe('keyList', () => {
+  it('normalizes reveal keys from strings, lists and empty values', () => {
+    expect(keyList(undefined)).toEqual([]);
+    expect(keyList('  ')).toEqual([]);
+    expect(keyList(' Truth ')).toEqual(['truth']);
+    expect(keyList(['A', ' ', 'b'])).toEqual(['a', 'b']);
+    expect(keyList({})).toEqual([]);
+  });
+
+  it('rejects booleans and maps', () => {
+    expect(() => keyList(true)).toThrow('Invalid reveal value');
+    expect(() => keyList({ a: 'b' })).toThrow('Invalid reveal value');
+  });
+});
+
+describe('isPlayerVisible with vault settings', () => {
+  const hidden = { defaultVisibility: 'dm' as const, revealed: new Set(['truth']) };
+
+  it('hides pages without an explicit choice when the default is dm', () => {
+    expect(isPlayerVisible({ title: 'Town' }, hidden)).toBe(false);
+    expect(isPlayerVisible({ visibility: 'player' }, hidden)).toBe(true);
+  });
+
+  it('publishes reveal-keyed pages only after every key is revealed', () => {
+    expect(isPlayerVisible({ reveal: 'Truth' }, hidden)).toBe(true);
+    expect(isPlayerVisible({ reveal: ['truth', 'later'] }, hidden)).toBe(false);
+    expect(isPlayerVisible({ reveal: 'truth', visibility: 'dm' }, hidden)).toBe(false);
+    expect(isPlayerVisible({ reveal: 'truth' })).toBe(false);
+  });
+});
+
+describe('processSecrets with reveal keys', () => {
+  it('shows locked blocks whose key is revealed and keeps secrets hidden', () => {
+    const revealed = new Set(['truth']);
+    expect(processSecrets('A\n:::locked Truth\nB\n:::\nC', revealed)).toBe('A\n\nB\n\nC');
+    expect(processSecrets(':::locked other\nB\n:::', revealed)).toContain(
+      'data-wiki-locked',
+    );
+    expect(processSecrets(':::locked truth\nB\n:::secret\nS\n:::\n:::', revealed)).toBe(
+      '\nB\n\n',
+    );
+    expect(
+      processSecrets(':::secret truth\nS\n:::locked truth\nL\n:::\n:::', revealed),
+    ).toBe('');
+  });
+});
+
+describe('note embeds and heading links', () => {
+  it('turns note embeds into wikilinks and keeps image embeds', () => {
+    expect(processImages('![[Silverhaven#History|lore]]', (f) => f)).toBe(
+      '[[Silverhaven#History|lore]]',
+    );
+    expect(extractImageRefs('![[Note]] ![[map.png]]')).toEqual(['map.png']);
+  });
+
+  it('resolves links to headings of a page', () => {
+    expect(linkPage('Silverhaven#History')).toBe('Silverhaven');
+    const resolve = (title: string) => (title === 'Silverhaven' ? 'silverhaven' : null);
+    expect(processWikiLinks('[[Silverhaven#History]]', resolve)).toContain(
+      'data-wiki-link="silverhaven"',
+    );
+    expect(processWikiLinks('[[#Local]]', resolve)).toBe('#Local');
+    expect(extractWikiLinkTargets('[[Town#Gate]] [[#Local]]')).toEqual(['Town']);
+  });
+});
+
+describe('masking hidden links', () => {
+  const resolve = (title: string) => (title === 'Town' ? 'town' : null);
+
+  it('masks names of hidden pages unless an alias is given', () => {
+    expect(processWikiLinks('[[Avatar of Wrath]]', resolve, true)).toBe(HIDDEN_LABEL);
+    expect(processWikiLinks('[[Avatar of Wrath|a stranger]]', resolve, true)).toBe(
+      'a stranger',
+    );
+    expect(processWikiLinks('[[Town]]', resolve, true)).toContain('data-wiki-link');
+  });
+
+  it('masks hidden names in infobox and box facts', () => {
+    const infobox = renderInfobox(
+      { facts: { Patron: '[[Avatar of Wrath]]' } },
+      'Cult',
+      (f) => f,
+      resolve,
+      true,
+    );
+    expect(infobox).toContain(HIDDEN_LABEL);
+    expect(infobox).not.toContain('Avatar');
+    const box = processBoxes(
+      '```fumble-box\nLeader: [[Secret]]\n```',
+      (f) => f,
+      resolve,
+      true,
+    );
+    expect(box).toContain(HIDDEN_LABEL);
+  });
+
+  it('drops map pins that point to hidden pages', () => {
+    expect(isHiddenPinTarget(null, resolve)).toBe(false);
+    expect(isHiddenPinTarget('https://example.com', resolve)).toBe(false);
+    expect(isHiddenPinTarget('[[Town|the town]]', resolve)).toBe(false);
+    expect(isHiddenPinTarget('[[Lair]]', resolve)).toBe(true);
+    const content =
+      'image: map.png\nmarker: 1,2 | Town | [[Town]]\nmarker: 3,4 | Lair | [[Lair]]';
+    const masked = renderMap(content, (f) => f, resolve, true);
+    expect(masked).toContain('Town');
+    expect(masked).not.toContain('Lair');
+    expect(
+      processMaps('```fumble-map\n' + content + '\n```', (f) => f, resolve, true),
+    ).not.toContain('Lair');
+  });
+});
+
+describe('wikiFacts', () => {
+  it('reads facts from maps, Obsidian lists and missing values', () => {
+    expect(wikiFacts({ Home: 'Town' })).toEqual({ Home: 'Town' });
+    expect(wikiFacts(['Home: [[Town]]', 'broken', 'Size: Large'])).toEqual({
+      Home: '[[Town]]',
+      Size: 'Large',
+    });
+    expect(wikiFacts(undefined)).toEqual({});
+    expect(wikiFacts('text')).toEqual({});
   });
 });
