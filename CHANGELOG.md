@@ -13,6 +13,7 @@ This project follows Semantic Versioning.
 - Create spellbooks for the Fumble homebrew Witch and Apothecary classes, with their own spell lists, and choose Fumble subclasses such as the Great Serpent patron for official classes.
 - Show the Witch covens and other Fumble subclass spell lists in the Compendium subclass filter, with subclass names translated into Polish.
 - List Compendium spells from cantrips to 9th level by default. Sorting by name is still available.
+- Update React Router to 7.18.7 and cross-spawn to 7.1.2 to fix reported security advisories.
 
 ## 1.18.0 - 2026-11-21
 
