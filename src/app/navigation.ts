@@ -1,6 +1,7 @@
 import {
   Backpack,
   BookMarked,
+  BookOpen,
   Calculator,
   CircleAlert,
   Coins,
@@ -50,6 +51,12 @@ export const navSections: NavSection[] = [
         descriptionKey: 'home.cards.character',
         to: '/character',
         icon: ScrollText,
+      },
+      {
+        labelKey: 'nav.spellbooks',
+        descriptionKey: 'home.cards.spellbooks',
+        to: '/spellbooks',
+        icon: BookOpen,
       },
       {
         labelKey: 'nav.species',

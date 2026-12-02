@@ -223,7 +223,9 @@ function CompendiumBrowser({
   const requestedSubclassId = requestedSubclassIds[0];
   const sortOptions = category.sorts ?? filters;
   const sortFields = new Set(['name', ...sortOptions.map((filter) => filter.id)]);
-  const sortField = sortFields.has(requestedSort ?? '') ? requestedSort! : 'name';
+  const defaultSort =
+    categoryId === 'spells' && sortFields.has('level') ? 'level' : 'name';
+  const sortField = sortFields.has(requestedSort ?? '') ? requestedSort! : defaultSort;
   const sortDir: SortDir = params.get('order') === 'desc' ? 'desc' : 'asc';
   const selectedFilters = useMemo(
     () =>
@@ -689,7 +691,7 @@ function CompendiumBrowser({
               sortField={sortField}
               sortDir={sortDir}
               onSortField={(value) =>
-                update({ sort: value === 'name' ? null : value, page: null })
+                update({ sort: value === defaultSort ? null : value, page: null })
               }
               onToggleSortDir={() =>
                 update({ order: sortDir === 'asc' ? 'desc' : null, page: null })

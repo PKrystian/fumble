@@ -3,6 +3,7 @@ import { isRecord, validateBackupEntry } from './backupValidation';
 import { ENCOUNTER_KEY, isEncounterBackup } from '@/features/dm/encounterModel';
 import { INITIATIVE_KEY } from '@/features/initiative/model';
 import { BOOK_READING_KEY, parseBookReading } from '@/features/books/readingData';
+import { isSpellbookBackup, SPELLBOOKS_KEY } from '@/features/spellbook/model';
 
 export const BACKUP_VERSION = 1;
 export const MAX_BACKUP_BYTES = 10 * 1024 * 1024;
@@ -76,6 +77,7 @@ export const SUMMARY_GROUPS = [
   'customRolls',
   'rolls',
   'loot',
+  'spellbooks',
   'encounters',
   'encounterDraft',
   'reading',
@@ -88,6 +90,7 @@ export type BackupSummary = Record<(typeof SUMMARY_GROUPS)[number], number>;
 export function summarizeBackup(backup: FumbleBackup): BackupSummary {
   const summary: BackupSummary = {
     characters: 0,
+    spellbooks: 0,
     sessions: 0,
     contexts: 0,
     homebrew: 0,
@@ -120,6 +123,10 @@ export function summarizeBackup(backup: FumbleBackup): BackupSummary {
       if (!isEncounterBackup(value)) throw new Error('backup-invalid-data');
       summary.encounters = value.state.library.length;
       summary.encounterDraft = 1;
+    } else if (key === SPELLBOOKS_KEY) {
+      const value: unknown = JSON.parse(raw);
+      if (!isSpellbookBackup(value)) throw new Error('backup-invalid-data');
+      summary.spellbooks = value.state.books.length;
     } else if (key === BOOK_READING_KEY) {
       const reading = parseBookReading(raw);
       if (!reading) throw new Error('backup-invalid-data');

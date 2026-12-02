@@ -224,6 +224,86 @@ describe('useCategoryItems', () => {
     });
   });
 
+  it('adds Fumble subclass spell lists to the subclass filter', async () => {
+    loadLocalizedItems.mockResolvedValue([
+      {
+        id: 'animal-friendship',
+        name: 'Animal Friendship',
+        source: 'XPHB',
+        srd: true,
+        level: 1,
+        school: 'Enchantment',
+        classes: ['Druid'],
+        subclasses: ['Cleric: Nature Domain'],
+        entries: [],
+      },
+      {
+        id: 'unlisted',
+        name: 'Unlisted',
+        source: 'XPHB',
+        srd: true,
+        level: 1,
+        school: 'Evocation',
+        entries: [],
+      },
+    ]);
+    const { result } = renderHook(() => useCategoryItems(spellsCategory));
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    expect(
+      result.current.items.find((item) => item.id === 'animal-friendship'),
+    ).toMatchObject({
+      subclasses: expect.arrayContaining([
+        'Cleric: Nature Domain',
+        'Witch: Coven of the Claw',
+      ]),
+    });
+    expect(
+      result.current.items.find((item) => item.id === 'unlisted'),
+    ).not.toHaveProperty('subclasses');
+  });
+
+  it('localizes Fumble subclass tags for Polish spells', async () => {
+    localeMock.value = 'pl';
+    loadLocalizedItems.mockResolvedValue([
+      {
+        id: 'animal-friendship',
+        name: 'Przyjaźń ze zwierzętami',
+        source: 'XPHB',
+        srd: true,
+        level: 1,
+        school: 'Zauroczenie',
+        classes: ['Druid'],
+        subclasses: ['Kleryk: Domena Natury'],
+        _englishSubclasses: ['Cleric: Nature Domain'],
+        _filterData: { classes: ['Druid'], subclasses: ['Cleric: Nature Domain'] },
+        entries: [],
+      },
+      {
+        id: 'witch-bolt',
+        name: 'Pocisk wiedźmy',
+        source: 'XPHB',
+        srd: true,
+        level: 1,
+        school: 'Wywoływanie',
+        classes: ['Czarnoksiężnik'],
+        subclasses: [],
+        entries: [],
+      },
+    ]);
+    const { result } = renderHook(() => useCategoryItems(spellsCategory));
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    const spell = result.current.items.find(
+      (item) => item.id === 'animal-friendship',
+    ) as unknown as {
+      subclasses: string[];
+      _englishSubclasses: string[];
+      _filterData: { subclasses: string[] };
+    };
+    expect(spell.subclasses).toContain('Wiedźma: Sabat Szponu');
+    expect(spell._englishSubclasses).toContain('Witch: Coven of the Claw');
+    expect(spell._filterData.subclasses).toContain('Witch: Coven of the Claw');
+  });
+
   it('merges Fumble subclasses into their parent class only when enabled', async () => {
     loadLocalizedItems.mockResolvedValue([
       {

@@ -6,6 +6,7 @@ import {
 import { isCustomRoll, isRollLogEntry } from '@/features/dice/validation';
 import { isSoundboardBackup } from '@/features/soundboard/validation';
 import { isLootBackup, LOOT_KEY } from '@/features/dm/lootData';
+import { isSpellbookBackup, SPELLBOOKS_KEY } from '@/features/spellbook/model';
 import { ENCOUNTER_KEY, isEncounterBackup } from '@/features/dm/encounterModel';
 import {
   INITIATIVE_KEY,
@@ -175,6 +176,10 @@ export function validateBackupEntry(key: string, value: unknown): void {
   }
   if (key === LOOT_KEY) {
     if (!isLootBackup(value)) throw new Error('backup-invalid-data');
+    return;
+  }
+  if (key === SPELLBOOKS_KEY) {
+    if (!isSpellbookBackup(value)) throw new Error('backup-invalid-data');
     return;
   }
   if (key.startsWith('fumble-campaign-map-editor:')) {

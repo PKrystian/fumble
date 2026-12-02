@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createCharacter } from '@/features/character/model';
+import { SPELLBOOKS_KEY } from '@/features/spellbook/model';
 import { validateBackupEntry } from './backupValidation';
 
 const hero = {
@@ -333,6 +334,18 @@ describe('backup data validation', () => {
     ).not.toThrow();
     expect(() =>
       validateBackupEntry('fumble-sidebar', { version: 1, state: { collapsed: null } }),
+    ).toThrow('backup-invalid-data');
+  });
+
+  it('validates spellbook collections', () => {
+    expect(() =>
+      validateBackupEntry(SPELLBOOKS_KEY, {
+        version: 1,
+        state: { books: [], activeId: null },
+      }),
+    ).not.toThrow();
+    expect(() =>
+      validateBackupEntry(SPELLBOOKS_KEY, { version: 1, state: { books: {} } }),
     ).toThrow('backup-invalid-data');
   });
 });

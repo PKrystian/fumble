@@ -39,6 +39,20 @@ const appRouteChildren: RouteObject[] = [
     ),
   },
   {
+    path: 'spellbooks',
+    lazy: lazyComponent(
+      () => import('@/features/spellbook/SpellbookListPage'),
+      'SpellbookListPage',
+    ),
+  },
+  {
+    path: 'spellbooks/:id',
+    lazy: lazyComponent(
+      () => import('@/features/spellbook/SpellbookPage'),
+      'SpellbookPage',
+    ),
+  },
+  {
     path: 'compendium',
     lazy: lazyComponent(
       () => import('@/features/compendium/CompendiumPage'),

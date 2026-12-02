@@ -175,6 +175,13 @@ const STATIC_PAGES: PageInfo[] = [
     kind: 'website',
   },
   {
+    path: '/spellbooks',
+    title: 'Spellbooks - Fumble',
+    description:
+      'Track known and prepared D&D 2024 and 2014 spells, limits, save DC, and spell slots.',
+    kind: 'website',
+  },
+  {
     path: '/compendium',
     title: 'D&D 2024 Compendium - Fumble',
     description: 'Browse spells, items, creatures, classes, rules, and more.',
@@ -428,6 +435,11 @@ const POLISH_STATIC_PAGES: Record<string, Pick<PageInfo, 'title' | 'description'
     description:
       'Twórz i przechowuj prywatne karty postaci D&D 2024 w swojej przeglądarce.',
   },
+  '/spellbooks': {
+    title: 'Księgi zaklęć - Fumble',
+    description:
+      'Śledź znane i przygotowane zaklęcia D&D 2024 i 2014, limity, ST i komórki zaklęć.',
+  },
   '/compendium': {
     title: 'Kompendium D&D 2024 - Fumble',
     description: 'Przeglądaj czary, przedmioty, stworzenia, klasy, zasady i inne treści.',
@@ -517,6 +529,10 @@ const STATIC_SEO_KEYS: Record<
     title: 'seo.pageTitles.character',
     description: 'seo.pageDescriptions.character',
     indexable: false,
+  },
+  '/spellbooks': {
+    title: 'seo.pageTitles.spellbooks',
+    description: 'seo.pageDescriptions.spellbooks',
   },
   '/compendium': {
     title: 'seo.pageTitles.compendium',
