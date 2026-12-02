@@ -77,7 +77,7 @@ describe('image cropper', () => {
 
     const frame = screen.getByRole('group', { name: 'Image crop area' });
     fireEvent.keyDown(frame, { key: 'ArrowRight' });
-    expect(image.style.transform).toContain('translate(6px, 0px)');
+    expect(image.style.transform).toMatch(/translate\(6px(, 0px)?\)$/);
     fireEvent.keyDown(frame, { key: 'ArrowUp', shiftKey: true });
     expect(image.style.transform).toContain('translate(6px, -24px)');
     fireEvent.keyDown(frame, { key: 'Tab' });

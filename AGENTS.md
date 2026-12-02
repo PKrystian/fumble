@@ -3,8 +3,12 @@
 Free, client-side D&D 2024 toolkit + Obsidian-powered campaign wiki. Static, hosted on
 GitHub Pages. No backend, no login, no cost. All state in localStorage.
 
-Stack: React 19, TypeScript (strict), Tailwind v4, Vite 6, react-router 7, zustand 5.
+Stack: React 19, TypeScript 7 (strict), Tailwind v4, Vite 8, react-router 7, zustand 5.
 Vitest + Testing Library (unit), Playwright (e2e). Node 22+.
+
+`tsc` comes from `@typescript/native` (TypeScript 7). The `typescript` package is the
+TypeScript 6.0 compatibility API that typescript-eslint still needs. Keep both until
+typescript-eslint supports TypeScript 7.
 
 ## Non-negotiable house style
 
