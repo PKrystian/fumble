@@ -22,6 +22,9 @@ import { allowSoundboardReplacement } from '@/features/soundboard/persistence';
 import { DEFAULT_CATEGORIES, useSoundboardStore } from '@/features/soundboard/store';
 import { LOOT_KEY } from '@/features/dm/lootData';
 import { ENCOUNTER_KEY } from '@/features/dm/encounterModel';
+import { createSpellbook, SPELLBOOKS_KEY } from '@/features/spellbook/model';
+import { spellbookBackupText } from '@/features/spellbook/files';
+import { useSpellbookStore } from '@/features/spellbook/store';
 import { TOOL_BACKUPS, type ToolBackup } from './toolBackupAdapters';
 
 const t = (key: string) => key;
@@ -103,6 +106,7 @@ describe('tool backup adapters', () => {
       'encounter',
       'loot',
       'homebrew',
+      'spellbooks',
     ]);
     for (const item of TOOL_BACKUPS) {
       expect(item.available()).toBe(true);
@@ -271,5 +275,37 @@ describe('tool backup adapters', () => {
     expect(tool('homebrew').available()).toBe(false);
     localStorage.removeItem(HOMEBREW_KEY);
     useHomebrewStore.getState().loadStored();
+  });
+
+  it('restores spellbooks and reports unreadable spellbooks as unavailable', () => {
+    const book = createSpellbook(
+      {
+        name: 'Mira',
+        edition: '2024',
+        classId: 'wizard',
+        subclass: '',
+        level: 3,
+        modifier: 3,
+      },
+      [{ id: 'shield', name: 'Shield', level: 1, prepared: true }],
+    );
+    const text = spellbookBackupText({ books: [book], activeId: null });
+    expect(detail('spellbooks', text)).toEqual({
+      'data.counts.spellbooks': 1,
+      'spellbook.spellCount': 1,
+    });
+    const restore = tool('spellbooks').parse(text, t);
+    expect(restore.empty).toBe(false);
+    expect(restore.apply()).toBe(true);
+    expect(tool('spellbooks').count()).toBe(1);
+    expect(
+      tool('spellbooks').parse(spellbookBackupText({ books: [], activeId: null }), t)
+        .empty,
+    ).toBe(true);
+    localStorage.setItem(SPELLBOOKS_KEY, '{broken');
+    useSpellbookStore.getState().reload();
+    expect(tool('spellbooks').available()).toBe(false);
+    localStorage.removeItem(SPELLBOOKS_KEY);
+    useSpellbookStore.getState().reload();
   });
 });

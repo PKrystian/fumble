@@ -202,6 +202,10 @@ describe('data backup', () => {
       'fumble-backup-reminder': '{"state":{"lastBackupAt":1},"version":1}',
       'fumble-new-tool': '{}',
       'fumble-roll-history': JSON.stringify({ state: { log: [{}] } }),
+      'fumble-spellbooks': JSON.stringify({
+        state: { books: [], activeId: null },
+        version: 1,
+      }),
     };
     const backup: FumbleBackup = {
       app: 'fumble',
@@ -219,6 +223,7 @@ describe('data backup', () => {
       customRolls: 0,
       rolls: 1,
       loot: 0,
+      spellbooks: 0,
       encounters: 0,
       encounterDraft: 0,
       reading: 0,
@@ -231,6 +236,9 @@ describe('data backup', () => {
         summarizeBackup({ ...backup, data: { 'fumble-sessions': raw } }),
       ).toThrow('backup-invalid-data');
     }
+    expect(() =>
+      summarizeBackup({ ...backup, data: { 'fumble-spellbooks': '{"state":{}}' } }),
+    ).toThrow('backup-invalid-data');
   });
 
   it('round trips all saved groups and leaves other site data untouched', () => {

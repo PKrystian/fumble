@@ -22,6 +22,12 @@ import {
   getSoundboardSaveStatus,
 } from '@/features/soundboard/persistence';
 import { useSoundboardStore } from '@/features/soundboard/store';
+import {
+  parseSpellbookFile,
+  SPELLBOOK_BACKUP_FILE,
+  spellbookBackupText,
+} from '@/features/spellbook/files';
+import { useSpellbookStore } from '@/features/spellbook/store';
 
 type Translate = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -235,6 +241,40 @@ export const TOOL_BACKUPS: ToolBackup[] = [
           withHomebrewWrite(() =>
             useHomebrewStore.getState().restore(file.entries, baseline),
           ),
+      };
+    },
+  },
+  {
+    id: 'spellbooks',
+    labelKey: 'nav.spellbooks',
+    to: '/spellbooks',
+    countKey: 'data.counts.spellbooks',
+    scopeKey: 'spellbook.importScope',
+    emptyKey: 'spellbook.emptyImport',
+    count: () => useSpellbookStore.getState().data.books.length,
+    available: () => !useSpellbookStore.getState().blocked,
+    download: () =>
+      downloadTextFile(
+        spellbookBackupText(useSpellbookStore.getState().data),
+        SPELLBOOK_BACKUP_FILE,
+      ),
+    parse: (text, t) => {
+      const file = parseSpellbookFile(text);
+      return {
+        exportedAt: file.exportedAt,
+        version: file.version,
+        details: [
+          { label: t('data.counts.spellbooks'), value: file.data.books.length },
+          {
+            label: t('spellbook.spellCount'),
+            value: file.data.books.reduce((sum, book) => sum + book.spells.length, 0),
+          },
+        ],
+        empty: file.data.books.length === 0,
+        apply: () => {
+          useSpellbookStore.getState().replaceData(file.data);
+          return useSpellbookStore.getState().saved;
+        },
       };
     },
   },

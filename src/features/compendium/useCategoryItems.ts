@@ -25,6 +25,41 @@ import {
 import { useLocale } from '@/i18n/pathUtils';
 import type { CompendiumCategory } from './categories';
 import { canonicalClassFilterValue } from './classNames';
+import { fumbleSubclassSpells, type SubclassSpellTag } from './fumbleSubclassSpells';
+import { rememberSpellSubclassLabels } from './subclassLabels';
+
+function withSubclassTags(
+  item: CompendiumEntryBase,
+  tags: SubclassSpellTag[],
+): CompendiumEntryBase {
+  const spell = item as SpellEntry;
+  const filterData = item._filterData as { subclasses?: unknown } | undefined;
+  const english = Array.isArray(filterData?.subclasses)
+    ? (filterData.subclasses as string[])
+    : (spell._englishSubclasses ?? spell.subclasses ?? []);
+  const added = tags.filter((tag) => !english.includes(tag.english));
+  if (added.length === 0) return item;
+  return {
+    ...spell,
+    subclasses: [...(spell.subclasses ?? []), ...added.map((tag) => tag.label)],
+    ...(spell._englishSubclasses
+      ? {
+          _englishSubclasses: [
+            ...spell._englishSubclasses,
+            ...added.map((tag) => tag.english),
+          ],
+        }
+      : {}),
+    ...(item._filterData
+      ? {
+          _filterData: {
+            ...item._filterData,
+            subclasses: [...english, ...added.map((tag) => tag.english)],
+          },
+        }
+      : {}),
+  } as SpellEntry;
+}
 
 interface CategoryItemsState {
   status: 'loading' | 'ready' | 'error';
@@ -103,7 +138,11 @@ export function useCategoryItems(
         fumbleSpellClasses.set(spellId, names);
       }
     }
-    const augmentFumbleSpell = (item: CompendiumEntryBase): CompendiumEntryBase => {
+    const subclassTags =
+      category.id === 'spells' ? fumbleSubclassSpells(locale) : new Map();
+    const augmentFumbleSpell = (item: CompendiumEntryBase): CompendiumEntryBase =>
+      withSubclassTags(augmentFumbleClasses(item), subclassTags.get(item.id) ?? []);
+    const augmentFumbleClasses = (item: CompendiumEntryBase): CompendiumEntryBase => {
       const spell = item as SpellEntry;
       const classNames = [
         ...(spell.classes ?? []),
@@ -197,6 +236,8 @@ export function useCategoryItems(
         subclassByClass.set(`${parentClassId}|${item.id}`, subclass);
       }
     }
+    if (category.id === 'spells')
+      rememberSpellSubclassLabels(state.items as SpellEntry[], locale);
     const mergedState = state.items.map((item) => {
       if (category.id === 'spells') return augmentFumbleSpell(item);
       if (category.id !== 'classes' || subclassByClass.size === 0) return item;

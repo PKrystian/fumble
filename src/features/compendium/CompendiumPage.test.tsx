@@ -48,6 +48,14 @@ const mocks = vi.hoisted(() => ({
     renderDetail: (item: { name: string }): ReactNode => `Detail ${item.name}`,
     filters: [],
   },
+  spellsCategory: {
+    id: 'spells',
+    label: 'Spells',
+    load: vi.fn(),
+    subtitle: () => 'Level 3',
+    renderDetail: (item: { name: string }): ReactNode => `Detail ${item.name}`,
+    filters: [],
+  },
   bestiaryCategory: {
     id: 'bestiary',
     label: 'Bestiary',
@@ -65,6 +73,7 @@ vi.mock('./categories', async () => {
     mocks.classCategory,
     mocks.itemsCategory,
     mocks.bestiaryCategory,
+    mocks.spellsCategory,
   ]) {
     category.renderDetail = (item) => (
       <>
@@ -85,7 +94,9 @@ vi.mock('./categories', async () => {
             ? mocks.itemsCategory
             : id === 'bestiary'
               ? mocks.bestiaryCategory
-              : undefined,
+              : id === 'spells'
+                ? mocks.spellsCategory
+                : undefined,
   };
 });
 
@@ -696,5 +707,34 @@ describe('CompendiumPage', () => {
     expect(screen.getAllByText('Dragon')).not.toHaveLength(0);
     view.unmount();
     mocks.category.filters = filters;
+  });
+
+  it('lists spells from cantrips to the highest level by default', () => {
+    const level = {
+      id: 'level',
+      label: 'Level',
+      valuesFor: (item: { level?: number }) => [String(item.level ?? 0)],
+      sortKey: (value: string) => Number(value),
+    };
+    mocks.spellsCategory.filters = [level] as never;
+    mocks.result = {
+      status: 'ready',
+      items: [
+        { id: 'aid', name: 'Aid', source: 'XPHB', level: 2 },
+        { id: 'wish', name: 'Wish', source: 'XPHB', level: 9 },
+        { id: 'light', name: 'Light', source: 'XPHB', level: 0 },
+      ],
+    };
+    renderPage('/compendium/spells');
+    const names = screen
+      .getAllByRole('link')
+      .map((link) =>
+        ['Aid', 'Wish', 'Light'].find((name) => link.textContent?.startsWith(name)),
+      )
+      .filter(Boolean);
+    expect(names).toEqual(['Light', 'Aid', 'Wish']);
+    fireEvent.click(screen.getByRole('button', { name: 'Sort name' }));
+    expect(screen.getByTestId('location')).toHaveTextContent('sort=name');
+    mocks.spellsCategory.filters = [];
   });
 });

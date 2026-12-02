@@ -248,6 +248,7 @@ test('source loot and craft details render structured Polish content', async ({
 
 test('compendium filters narrow the list', async ({ page }) => {
   await page.goto('/compendium/spells');
+  await page.getByRole('searchbox').fill('fire');
   await expect(page.getByRole('link', { name: /^Fireball/ })).toBeVisible();
 
   await page.getByRole('button', { name: /Filters/ }).click();

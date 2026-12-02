@@ -219,15 +219,21 @@ function parseTableLevel(cell: string): number | null {
   return match ? Number(match[1]) : null;
 }
 
+function isClassLevelTable(node: EntryNode): boolean {
+  const first = String((node.colLabels as string[])[0]);
+  return /level/i.test(first) && !/spell/i.test(first);
+}
+
 function isSpellTable(node: EntryNode): boolean {
   if (node.type !== 'table' || !Array.isArray(node.rows)) return false;
   const labels = (node.colLabels ?? []) as string[];
   return labels.some((label) => /spell/i.test(label));
 }
 
-function collectGrantedSpellSlugs(
+export function collectGrantedSpellSlugs(
   features: ClassFeature[] | undefined,
   characterLevel: number,
+  strict = false,
 ): string[] {
   const slugs: string[] = [];
   if (!features) return slugs;
@@ -241,6 +247,7 @@ function collectGrantedSpellSlugs(
     }
     const node = entry as EntryNode;
     if (isSpellTable(node)) {
+      if (strict && !isClassLevelTable(node)) return;
       for (const row of node.rows as string[][]) {
         const rowLevel = parseTableLevel(row[0] ?? '');
         if (rowLevel !== null && rowLevel > characterLevel) continue;
@@ -252,8 +259,19 @@ function collectGrantedSpellSlugs(
     if (Array.isArray(node.entries)) node.entries.forEach(visit);
   };
 
+  const countTables = (entry: Entry): number => {
+    if (typeof entry === 'string') return 0;
+    const node = entry as EntryNode;
+    if (isSpellTable(node)) return 1;
+    return Array.isArray(node.entries)
+      ? node.entries.reduce((sum: number, child) => sum + countTables(child), 0)
+      : 0;
+  };
+
   for (const feature of features) {
     if (feature.level > characterLevel) continue;
+    if (strict && feature.entries.reduce((sum, e) => sum + countTables(e), 0) > 1)
+      continue;
     feature.entries.forEach(visit);
   }
   return [...new Set(slugs.filter(Boolean))];

@@ -53,7 +53,17 @@ export function parseFrontmatter(raw: string): { data: Frontmatter; body: string
     const isIndented = /^\s/.test(rawLine);
     const line = rawLine.trim();
 
-    if (isIndented && mapKey) {
+    const item = /^-(?:\s+(.*))?$/.exec(line);
+    if (item && mapKey) {
+      const current = data[mapKey];
+      const list = Array.isArray(current) ? current : [];
+      const value = stripQuotes((item[1] ?? '').trim());
+      if (value) list.push(value);
+      data[mapKey] = list;
+      continue;
+    }
+
+    if (isIndented && mapKey && !Array.isArray(data[mapKey])) {
       const sub = /^([^:]+):\s*(.*)$/.exec(line);
       if (sub) {
         const target = data[mapKey] as Record<string, string>;
@@ -91,7 +101,29 @@ export function parseFrontmatter(raw: string): { data: Frontmatter; body: string
   return { data, body: raw.slice(match[0].length) };
 }
 
-export function isPlayerVisible(data: Frontmatter): boolean {
+export interface VisibilityOptions {
+  defaultVisibility: 'player' | 'dm';
+  revealed: ReadonlySet<string>;
+}
+
+const PLAYER_DEFAULT: VisibilityOptions = {
+  defaultVisibility: 'player',
+  revealed: new Set(),
+};
+
+export function keyList(value: FrontmatterValue | undefined): string[] {
+  if (value === undefined) return [];
+  if (typeof value === 'string') return value.trim() ? [value.trim().toLowerCase()] : [];
+  if (Array.isArray(value))
+    return value.map((key) => key.trim().toLowerCase()).filter(Boolean);
+  if (typeof value === 'object' && Object.keys(value).length === 0) return [];
+  throw new Error('Invalid reveal value');
+}
+
+export function isPlayerVisible(
+  data: Frontmatter,
+  options: VisibilityOptions = PLAYER_DEFAULT,
+): boolean {
   if (
     data.visibility !== undefined &&
     data.visibility !== 'player' &&
@@ -102,14 +134,20 @@ export function isPlayerVisible(data: Frontmatter): boolean {
     throw new Error('Invalid publish value');
   if (data.visibility === 'dm') return false;
   if (data.publish === false) return false;
-  return true;
+  const keys = keyList(data.reveal);
+  if (keys.length) return keys.every((key) => options.revealed.has(key));
+  if (data.visibility === 'player') return true;
+  return options.defaultVisibility === 'player';
 }
 
-export function processSecrets(body: string): string {
-  const stack: string[] = [];
+export function processSecrets(
+  body: string,
+  revealed: ReadonlySet<string> = new Set(),
+): string {
+  const stack: boolean[] = [];
   let result = '';
   let offset = 0;
-  for (const match of body.matchAll(/:::(secret|locked)\b|:::/g)) {
+  for (const match of body.matchAll(/:::(secret|locked)\b([^\r\n]*)|:::/g)) {
     if (
       !match[1] &&
       body
@@ -119,14 +157,17 @@ export function processSecrets(body: string): string {
     ) {
       throw new Error('Invalid private block ending');
     }
-    if (stack.length === 0) result += body.slice(offset, match.index);
+    const visible = stack.every(Boolean);
+    if (visible) result += body.slice(offset, match.index);
     if (match[1]) {
-      if (stack.length === 0 && match[1] === 'locked') {
+      const key = match[2]!.trim().toLowerCase();
+      const shown = match[1] === 'locked' && key !== '' && revealed.has(key);
+      if (visible && match[1] === 'locked' && !shown) {
         result +=
           '\n<div class="wiki-locked" data-wiki-locked="true">Not yet unlocked</div>\n';
       }
-      stack.push(match[1]);
-    } else if (!stack.pop()) {
+      stack.push(shown);
+    } else if (stack.pop() === undefined) {
       throw new Error('Unexpected private block ending');
     }
     offset = match.index + match[0].length;
@@ -137,9 +178,16 @@ export function processSecrets(body: string): string {
 
 export type AssetResolver = (file: string) => string;
 
+export const IMAGE_FILE = /\.(png|jpe?g|gif|webp|svg)$/i;
+
+export function linkPage(target: string): string {
+  return target.split('#')[0]!.trim();
+}
+
 export function processImages(body: string, resolveAsset: AssetResolver): string {
   return body.replace(/!\[\[([^\]]+)\]\]/g, (_, inner: string) => {
     const [file, alt] = inner.split('|').map((part) => part.trim());
+    if (!IMAGE_FILE.test(file!)) return `[[${inner}]]`;
     return `![${alt ?? ''}](${resolveAsset(file!)})`;
   });
 }
@@ -151,16 +199,22 @@ interface FactsCardOptions {
   summary: string;
   facts: Record<string, string>;
   resolveSlug: SlugResolver;
+  mask: boolean;
 }
 
-function linkifyFactValue(value: string, resolveSlug: SlugResolver): string {
+function linkifyFactValue(
+  value: string,
+  resolveSlug: SlugResolver,
+  mask: boolean,
+): string {
   let out = '';
   let lastIndex = 0;
   for (const match of value.matchAll(/\[\[([^\]]+)\]\]/g)) {
     out += escapeHtml(value.slice(lastIndex, match.index));
     const [target, alias] = match[1]!.split('|').map((part) => part.trim());
-    const label = escapeHtml(alias ?? target!);
-    const slug = target ? resolveSlug(target) : null;
+    const page = linkPage(target!);
+    const slug = page ? resolveSlug(page) : null;
+    const label = escapeHtml(alias ?? (!slug && mask ? HIDDEN_LABEL : page));
     out += slug
       ? `<a data-wiki-link="${slug}" href="${BASE_TOKEN}wiki/${slug}">${label}</a>`
       : label;
@@ -174,7 +228,7 @@ function renderFactsCard(opts: FactsCardOptions): string {
     .filter(([key, value]) => key.trim() && value.trim())
     .map(
       ([key, value]) =>
-        `<tr><th scope="row">${escapeHtml(key)}</th><td>${linkifyFactValue(value, opts.resolveSlug)}</td></tr>`,
+        `<tr><th scope="row">${escapeHtml(key)}</th><td>${linkifyFactValue(value, opts.resolveSlug, opts.mask)}</td></tr>`,
     )
     .join('');
   const parts = [
@@ -186,10 +240,16 @@ function renderFactsCard(opts: FactsCardOptions): string {
   return `<aside class="${opts.className}">${parts.join('')}</aside>`;
 }
 
-function factsMap(value: FrontmatterValue | undefined): Record<string, string> {
-  return value && typeof value === 'object' && !Array.isArray(value)
-    ? (value as Record<string, string>)
-    : {};
+export function wikiFacts(value: FrontmatterValue | undefined): Record<string, string> {
+  if (Array.isArray(value)) {
+    const facts: Record<string, string> = {};
+    for (const item of value) {
+      const pair = /^([^:]+):\s*(.*)$/.exec(item);
+      if (pair) facts[pair[1]!.trim()] = pair[2]!.trim();
+    }
+    return facts;
+  }
+  return value && typeof value === 'object' ? value : {};
 }
 
 export function renderInfobox(
@@ -197,11 +257,12 @@ export function renderInfobox(
   title: string,
   resolveAsset: AssetResolver,
   resolveSlug: SlugResolver,
+  mask = false,
 ): string {
   const image =
     typeof data.image === 'string' && data.image ? resolveAsset(data.image) : '';
   const summary = typeof data.summary === 'string' ? data.summary : '';
-  const facts = factsMap(data.facts);
+  const facts = wikiFacts(data.facts);
   if (
     !image &&
     !summary.trim() &&
@@ -215,6 +276,7 @@ export function renderInfobox(
     summary,
     facts,
     resolveSlug,
+    mask,
   });
 }
 
@@ -222,6 +284,7 @@ export function processBoxes(
   body: string,
   resolveAsset: AssetResolver,
   resolveSlug: SlugResolver,
+  mask = false,
 ): string {
   return body.replace(/```fumble-box\r?\n([\s\S]*?)```/g, (_, content: string) => {
     let title = '';
@@ -243,18 +306,23 @@ export function processBoxes(
       summary: '',
       facts,
       resolveSlug,
+      mask,
     });
   });
 }
 
+export const HIDDEN_LABEL = '???';
+
 export function processWikiLinks(
   body: string,
   resolveSlug: (title: string) => string | null,
+  mask = false,
 ): string {
   return body.replace(/\[\[([^\]]+)\]\]/g, (_, inner: string) => {
     const [target, alias] = inner.split('|').map((part) => part.trim());
-    const label = alias ?? target!;
-    const slug = resolveSlug(target!);
+    const page = linkPage(target!);
+    const slug = page ? resolveSlug(page) : null;
+    const label = alias ?? (!slug && mask ? HIDDEN_LABEL : page || target!);
     if (!slug) return label;
     return `<a data-wiki-link="${slug}" href="${BASE_TOKEN}wiki/${slug}">${label}</a>`;
   });
@@ -291,7 +359,7 @@ function pinAnchor(
 ): string {
   const wiki = /^\[\[([^\]]+)\]\]$/.exec(target);
   if (wiki) {
-    const slug = resolveSlug(wiki[1]!.split('|')[0]!.trim());
+    const slug = resolveSlug(linkPage(wiki[1]!.split('|')[0]!));
     if (slug) {
       return `<a class="wiki-pin" style="${style}" title="${label}" data-wiki-link="${slug}" href="${BASE_TOKEN}wiki/${slug}">${label}</a>`;
     }
@@ -321,10 +389,19 @@ export function wrapMap(imageSrc: string, pins: string[]): string {
   return `<figure class="wiki-map"><img src="${imageSrc}" alt="map" />${pins.join('')}</figure>`;
 }
 
+export function isHiddenPinTarget(
+  target: string | null,
+  resolveSlug: SlugResolver,
+): boolean {
+  const wiki = target ? /^\[\[([^\]]+)\]\]$/.exec(target) : null;
+  return Boolean(wiki && !resolveSlug(linkPage(wiki[1]!.split('|')[0]!)));
+}
+
 export function renderMap(
   content: string,
   resolveAsset: AssetResolver,
   resolveSlug: SlugResolver,
+  mask = false,
 ): string {
   let image = '';
   const pins: string[] = [];
@@ -338,6 +415,7 @@ export function renderMap(
     if (!markerMatch) continue;
     const marker = parseMarker(markerMatch[1]!);
     if (!marker || marker.dm) continue;
+    if (mask && isHiddenPinTarget(marker.target, resolveSlug)) continue;
     pins.push(pinHtml(marker.x, marker.y, marker.label, marker.target, resolveSlug));
   }
   return wrapMap(image, pins);
@@ -398,9 +476,10 @@ export function processMaps(
   body: string,
   resolveAsset: AssetResolver,
   resolveSlug: (title: string) => string | null,
+  mask = false,
 ): string {
   return body.replace(/```fumble-map\r?\n([\s\S]*?)```/g, (_, content: string) =>
-    renderMap(content, resolveAsset, resolveSlug),
+    renderMap(content, resolveAsset, resolveSlug, mask),
   );
 }
 
@@ -409,7 +488,7 @@ export function extractWikiLinkTargets(body: string): string[] {
   for (const line of body.split(/\r?\n/)) {
     if (/^\s*image:/i.test(line)) continue;
     for (const match of line.matchAll(/(?<!!)\[\[([^\]]+)\]\]/g)) {
-      const target = match[1]!.split('|')[0]!.trim();
+      const target = linkPage(match[1]!.split('|')[0]!);
       if (target) targets.push(target);
     }
   }
@@ -420,7 +499,7 @@ export function extractImageRefs(body: string): string[] {
   const files: string[] = [];
   for (const match of body.matchAll(/!\[\[([^\]]+)\]\]/g)) {
     const file = match[1]!.split('|')[0]!.trim();
-    if (file) files.push(file);
+    if (IMAGE_FILE.test(file)) files.push(file);
   }
   return files;
 }

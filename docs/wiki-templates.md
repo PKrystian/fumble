@@ -4,7 +4,7 @@ Write your campaigns in any Obsidian vault, then build the **player-facing** wik
 Your vault stays outside this repo and is never committed - only the sanitized output is.
 
 ```bash
-npm run wiki:build -- --input "C:/path/to/your/Vault" [--watch] [--force]
+npm run wiki:build -- --input "C:/path/to/your/Vault" [--input "C:/another/Vault"] [--watch] [--force]
 ```
 
 The first-level folders inside the input become campaigns. For example:
@@ -17,10 +17,14 @@ Fumble-Vault/
   .git/
 ```
 
-The last two folders are ignored automatically. The `_dm` folder is also ignored by
-default, including all of its subfolders. Use `--ignore folder-name` more than once or set
+The last two folders are ignored automatically. Every folder whose name starts with `_`
+(for example `_dm` or `_templates`) is also ignored, including all of its subfolders. Use `--ignore folder-name` more than once or set
 `WIKI_IGNORE_DIRECTORIES=folder-name,another-folder` to add private folders. If the input
 folder contains Markdown files directly, the input itself is treated as one campaign.
+
+Repeat `--input` to build several vaults into one wiki, for example your campaign vault and
+a separate setting vault. Each vault adds its own campaigns; two campaigns with the same id
+stop the build. `WIKI_VAULT` accepts several paths separated by `;`.
 
 If you omit `--input`, Fumble checks the `WIKI_VAULT` env var, then - if you're running it
 interactively - asks for the path. Non-interactive runs (CI) fall back to the bundled
@@ -57,6 +61,9 @@ hexes`. Click any hex to toggle it, then use `Copy ranges` to copy the generated
 `revealedRanges` block into `maps.ts`. The draft is saved under a campaign-specific local
 storage key so the map can be refreshed while editing. `Reset local changes` returns to the
 committed ranges. The editor is disabled from production builds.
+
+Every build lists the pages that became visible to players and the pages that are no
+longer published since the previous build, so an accidental reveal is easy to spot.
 
 Every build prints a summary and any validation warnings - unknown frontmatter keys, `[[links]]`
 that don't resolve to any page (typos, not intentionally DM-hidden links, which stay silent),
@@ -103,6 +110,49 @@ facts:
   frontmatter values: this parser treats them as part of the value.
 - `type`, `tags`, `image`, `summary`, and `facts` are all optional - a page with none of them
   renders exactly like before, with no infobox.
+
+Obsidian property lists work too, so you can edit `tags`, `aliases`, `reveal`, and `facts`
+in the Properties panel:
+
+```markdown
+---
+aliases:
+  - The Port
+facts:
+  - 'Region: [[The Argent Coast]]'
+  - 'Population: ~4,000'
+---
+```
+
+Each `facts` list item is a `Key: Value` pair. `aliases` make `[[The Port]]` resolve to the
+page, just like in Obsidian. Links to a heading, such as `[[Silverhaven#History]]`, open the
+page.
+
+## Wiki settings note
+
+Add one note per campaign with `wiki: settings` in its frontmatter. It is never published
+and controls how the rest of the campaign is built:
+
+```markdown
+---
+wiki: settings
+default-visibility: dm
+hidden-links: mask
+revealed:
+  - first-city
+  - truth-of-the-gods
+---
+```
+
+- `default-visibility: dm` hides every page that does not say `visibility: player` or use a
+  `reveal` key. Use it for settings where most notes are private. The default is `player`.
+- `hidden-links: mask` shows `???` instead of the name of a hidden page in links and facts,
+  and drops map pins that point to hidden pages. An alias such as `[[Lair|a cave]]` is shown
+  as written. The default `text` keeps the plain name.
+- `revealed` lists the keys players have unlocked. Keys are case-insensitive.
+
+A page with `reveal: truth-of-the-gods` is published only once every key it lists is in
+`revealed`. `visibility: dm` and `publish: false` still always hide it.
 
 ## Infoboxes
 
@@ -152,8 +202,30 @@ Replaced with a "Not yet unlocked" placeholder, so players know there's more to 
 :::
 ```
 
-Obsidian's own `%% comment %%` syntax is also non-rendered in Obsidian, but Fumble keys off
-the explicit `:::secret` / `:::locked` blocks above.
+Give a locked block a key to reveal it later. Once the key is in the settings note's
+`revealed` list, the block is shown in full; until then players see the placeholder:
+
+```markdown
+:::locked truth-of-the-gods
+The gods are made of faith.
+:::
+```
+
+The same blocks can be written as Obsidian callouts, which read better inside Obsidian.
+`> [!dm]` is the same as `> [!secret]`:
+
+```markdown
+> [!secret] DM notes
+> Removed entirely.
+
+> [!locked|truth-of-the-gods] Hint
+> Shown once the key is revealed.
+```
+
+Obsidian `%% comments %%` are removed from the published wiki, including an unclosed comment
+that runs to the end of the note. Code blocks of Obsidian plugins (`statblock`, `encounter`,
+`encounter-table`, `dice`, `dataview`, `dataviewjs`, `base`, `calendarium`, `tasks`,
+`query`) are removed too, and inline rolls such as `` `dice: 2d6` `` become plain `2d6`.
 
 ## Links between pages
 
@@ -165,7 +237,8 @@ Standard Obsidian wikilinks work and become in-app navigation:
 ```
 
 Links to DM-only or non-existent pages automatically degrade to plain text, so hidden pages
-never leak as broken links.
+never leak as broken links. The plain text is the page name; set `hidden-links: mask` in the
+wiki settings note to hide the name as well.
 
 ## Images
 
@@ -175,6 +248,9 @@ Use Obsidian image embeds. The file is copied into the wiki automatically:
 ![[silverhaven.svg]]
 ![[silverhaven.svg|Silverhaven harbor at dusk]] (with alt text)
 ```
+
+Embedding a note, such as `![[Silverhaven]]`, publishes a link to that note instead of its
+content.
 
 ## Maps with pins
 
