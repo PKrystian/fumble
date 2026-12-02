@@ -4,6 +4,12 @@ All notable user-facing changes will be recorded here.
 
 This project follows Semantic Versioning.
 
+## 1.19.1 - 2026-12-02
+
+- Update dependencies, including TypeScript 7.0, jsdom 31, Vite 8.4, Vitest 5.1, Prettier 3.10, Tailwind CSS 4.3.5, lucide-react 1.86, zustand 5.1, DOMPurify 3.5.1, and React 19.3.1.
+- Type-check with the native TypeScript 7 compiler. typescript-eslint keeps using the TypeScript 6.0 compatibility package until it supports TypeScript 7.
+- Remove the React Router audit exception because the installed release is no longer affected.
+
 ## 1.19.0 - 2026-12-02
 
 - Add Spellbooks under Player: keep the spells of a character for D&D 2024 or 2014 with its class, subclass, level, and spellcasting modifier. Each book shows the save DC, spell attack, proficiency bonus, cantrip and prepared or known spell limits, the wizard spellbook size, and spell slots with Pact Magic, short rests, and long rests.
