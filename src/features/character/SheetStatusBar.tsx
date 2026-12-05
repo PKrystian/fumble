@@ -2,7 +2,7 @@ import { X } from 'lucide-react';
 import { ToggleChip } from '@/features/ui/primitives';
 import { Link } from '@/i18n/path';
 import { useT } from '@/i18n/useT';
-import { armorClass, initiativeBonus } from './model';
+import { armorClass, effectiveMaxHp, initiativeBonus } from './model';
 import { RollValue, type SectionProps } from './sections';
 import { RollModeChips } from './tabs';
 import { useSheetRoll } from './rolls';
@@ -94,7 +94,8 @@ export function SheetStatusBar({ character, update }: SectionProps) {
   const { t } = useT();
   const { rollCheck } = useSheetRoll(character, t('character.unnamed'));
   const initiative = initiativeBonus(character);
-  const { current, max, temp } = character.hp;
+  const { current, temp } = character.hp;
+  const max = effectiveMaxHp(character.hp);
 
   return (
     <>

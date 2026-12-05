@@ -21,6 +21,8 @@ import {
   shortRest,
   spendHitDie,
   applyHealing,
+  effectiveMaxHp,
+  setMaxHpBonus,
   armorClass,
   armorClassBreakdown,
   createCharacter,
@@ -188,6 +190,35 @@ describe('hit points, rests and death saves', () => {
     });
     expect(clamp(5, 1, 3)).toBe(3);
     expect(clamp(-1, 0, 3)).toBe(0);
+  });
+
+  it('adds a temporary maximum hit point bonus', () => {
+    const base = { current: 20, max: 30, temp: 0 };
+    expect(effectiveMaxHp(base)).toBe(30);
+    const aided = setMaxHpBonus(base, 10);
+    expect(aided).toEqual({ current: 30, max: 30, temp: 0, maxBonus: 10 });
+    expect(effectiveMaxHp(aided)).toBe(40);
+    expect(applyHealing({ ...aided, current: 35 }, 20).current).toBe(40);
+    expect(setMaxHpBonus({ ...aided, current: 40 }, 4.8)).toEqual({
+      current: 34,
+      max: 30,
+      temp: 0,
+      maxBonus: 4,
+    });
+    expect(setMaxHpBonus({ ...aided, current: 25 }, 15).current).toBe(30);
+    expect(setMaxHpBonus({ ...aided, current: 40 }, 0)).toEqual({
+      current: 30,
+      max: 30,
+      temp: 0,
+    });
+    expect(setMaxHpBonus(base, -5)).toEqual(base);
+    const character = { ...hero(), hp: { current: 3, max: 40, temp: 2, maxBonus: 10 } };
+    expect(longRest(character).hp).toEqual({
+      current: 50,
+      max: 40,
+      temp: 0,
+      maxBonus: 10,
+    });
   });
 
   it('clears death saves after healing above zero', () => {

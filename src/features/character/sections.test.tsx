@@ -49,6 +49,7 @@ vi.mock('./compendiumSync', async (importOriginal) => {
       { name: 'Evoker', source: 'XPHB', features: [] },
       { name: 'Evoker', source: 'PHB', features: [] },
       { name: 'Illusionist', source: 'XPHB', features: [] },
+      { id: 'warlock-great-serpent', name: 'Serpent', source: 'Fumble', features: [] },
     ],
   };
   const english: Record<string, { name: string; primaryAbility: string }> = {
@@ -133,6 +134,20 @@ describe('character sheet sections', () => {
     vi.unstubAllGlobals();
   });
 
+  it('keeps a hidden campaign subclass that the character already uses', () => {
+    mount(IdentityHeader, {
+      ...createCharacter('Hero'),
+      className: 'wizard',
+      subclass: 'warlock-great-serpent',
+    });
+    const subclass = screen.getByRole('combobox', { name: 'Tradition' });
+    expect(within(subclass).getAllByRole('option')).toHaveLength(4);
+    expect(within(subclass).getByRole('option', { name: 'Serpent' })).toHaveProperty(
+      'selected',
+      true,
+    );
+  });
+
   it('edits identity, class, subclass, level and portrait', () => {
     mount(IdentityHeader);
     fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), {
@@ -143,6 +158,7 @@ describe('character sheet sections', () => {
     fireEvent.change(classSelect, { target: { value: 'wizard' } });
     const subclass = screen.getByRole('combobox', { name: 'Tradition' });
     expect(within(subclass).getAllByRole('option')).toHaveLength(3);
+    expect(within(subclass).queryByText('Serpent')).toBeNull();
     fireEvent.change(subclass, { target: { value: 'Evoker|XPHB' } });
     fireEvent.change(screen.getByRole('textbox', { name: 'Level' }), {
       target: { value: '5' },

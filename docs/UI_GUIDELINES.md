@@ -576,6 +576,10 @@ with equal thickness on every side.
   dock and history with the character name in the label.
 - Hit point changes accept positive whole amounts only. Show current, maximum, and
   temporary values as text and a labelled meter. Show death saves at zero hit points.
+- A Max bonus field holds temporary maximum hit point increases such as Aid. Raising it
+  raises current hit points by the same amount; lowering it caps current at the new
+  maximum. Everything that shows or heals to a maximum uses the maximum plus the bonus. A
+  long rest keeps the bonus, and a note under the fields offers a one-click clear.
   Rests summarize their effects before confirmation and announce the result.
 - Number fields keep the typed draft, commit only valid whole numbers within their
   documented range, describe errors with the field, and restore the saved value on blur.

@@ -40,6 +40,11 @@ describe('character data', () => {
       ...current,
       role: 'party',
     });
+    const aided = { ...current, hp: { current: 89, max: 79, temp: 0, maxBonus: 17 } };
+    expect(readCharacter(aided)).toEqual(aided);
+    expect(
+      readCharacter({ ...current, hp: { current: 1, max: 1, temp: 0, maxBonus: '10' } }),
+    ).toBeNull();
     expect(readCharacter({ id: ' ' })).toBeNull();
     expect(readCharacter(null)).toBeNull();
     expect(readCharacter([])).toBeNull();

@@ -1695,6 +1695,12 @@ const en = {
       },
       hp: {
         summary: '{{current}} of {{max}} hit points, {{temp}} temporary',
+        summaryBonus:
+          '{{current}} of {{max}} hit points (+{{bonus}} to maximum), {{temp}} temporary',
+        bonusNote:
+          'Maximum includes +{{bonus}} from effects such as Aid. A long rest keeps it.',
+        clearBonus: 'Clear max bonus',
+        bonusCleared: 'Maximum hit point bonus cleared.',
         short: '{{current}}/{{max}}',
         tempShort: '+{{temp}} temp',
         changeLabel: 'Change hit points',
@@ -1710,6 +1716,7 @@ const en = {
       hpFields: {
         current: 'Current',
         max: 'Max',
+        maxBonus: 'Max bonus',
         temp: 'Temp',
         amount: 'Amount',
         heal: 'Heal',

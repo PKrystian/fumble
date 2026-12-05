@@ -1,7 +1,9 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ClassEntry, SpellEntry } from '@/data/compendium/types';
+import { useFumbleHomebrewStore } from '@/features/homebrew/fumbleHomebrewStore';
 import {
+  findSubclass,
   useBackgroundEntryPair,
   useClassEntry,
   resolvePair,
@@ -44,6 +46,11 @@ const localizedClass = {
 
 describe('compendium entry hooks', () => {
   beforeEach(() => {
+    useFumbleHomebrewStore.setState({
+      showInCompendium: false,
+      compendiumCampaigns: null,
+      compendiumCategories: null,
+    });
     mocks.locale = 'pl';
     mocks.load.mockReset();
     mocks.loadLocalizedItems.mockReset();
@@ -70,7 +77,9 @@ describe('compendium entry hooks', () => {
   it('loads class lists once and resolves several classes from them', async () => {
     const { result } = renderHook(() => useClassLists());
     await waitFor(() => expect(result.current.ready).toBe(true));
-    expect(result.current.localized).toEqual([localizedClass]);
+    expect(result.current.localized.filter((item) => !item.hidden)).toEqual([
+      localizedClass,
+    ]);
     expect(resolvePair(result.current, 'wizard').english).toBe(englishClass);
     expect(resolvePair(result.current, '')).toMatchObject({ localized: undefined });
   });
@@ -96,9 +105,9 @@ describe('compendium entry hooks', () => {
   });
 
   it('prefers a visible duplicate and falls back to an English-only entry', async () => {
-    const hidden = { id: 'hidden', name: 'Mage', hidden: true };
-    const visible = { id: 'visible', name: 'Mage' };
-    const englishOnly = { id: 'legacy', name: 'Legacy' };
+    const hidden = { id: 'hidden', name: 'Mage', hidden: true, subclasses: [] };
+    const visible = { id: 'visible', name: 'Mage', subclasses: [] };
+    const englishOnly = { id: 'legacy', name: 'Legacy', subclasses: [] };
     mocks.loadLocalizedItems.mockImplementation(
       async (_categoryId: string, _load: unknown, locale: string) =>
         locale === 'pl' ? [hidden, visible] : [englishOnly],
@@ -130,6 +139,25 @@ describe('compendium entry hooks', () => {
       expect(backgroundResult.result.current.localized).toBe(englishClass),
     );
     expect(mocks.load).toHaveBeenCalledTimes(3);
+  });
+
+  it('merges visible campaign classes and subclasses into the lists', async () => {
+    const paladin = { id: 'paladin', name: 'Paladyn', source: 'XPHB', subclasses: [] };
+    mocks.loadLocalizedItems.mockResolvedValue([paladin]);
+    const { result } = renderHook(() => useClassLists());
+    await waitFor(() => expect(result.current.ready).toBe(true));
+    expect(result.current.localized.filter((item) => !item.hidden)).toHaveLength(1);
+    expect(
+      findSubclass(resolvePair(result.current, 'paladin').localized, 'Wiarołomca (UA)')
+        ?.id,
+    ).toBe('paladin-oathbreaker-ua');
+    const hiddenWitch = resolvePair(result.current, 'Wiedźma');
+    expect(hiddenWitch.localized).toMatchObject({ id: 'witch', hidden: true });
+
+    act(() => useFumbleHomebrewStore.setState({ showInCompendium: true }));
+    const witch = resolvePair(result.current, 'Wiedźma');
+    expect(witch.localized?.hidden).toBeUndefined();
+    expect(witch.english?.name).toBe('Witch');
   });
 
   it('keeps an empty result when the category does not exist', () => {
@@ -171,6 +199,14 @@ describe('useSpellIndex', () => {
 
     await waitFor(() => expect(result.current.index.get('magic-missile')).toBe(spell));
     expect(result.current.ready).toBe(true);
+  });
+
+  it('adds campaign spells to the index', async () => {
+    mocks.loadLocalizedItems.mockResolvedValue([]);
+    const { result } = renderHook(() => useSpellIndex());
+
+    await waitFor(() => expect(result.current.ready).toBe(true));
+    expect(result.current.index.get('wyrding')?.level).toBe(4);
   });
 
   it('keeps an empty index without a spell category', () => {

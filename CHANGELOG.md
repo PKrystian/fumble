@@ -4,6 +4,16 @@ All notable user-facing changes will be recorded here.
 
 This project follows Semantic Versioning.
 
+## 1.56.0 - 2026-12-05
+
+- Characters with a campaign class or subclass, such as the Witch or the Oathbreaker (UA) Paladin, now get their features and always-prepared subclass spells on the character sheet, in English and Polish. Your own homebrew classes, subclasses, species, and backgrounds work there too.
+- The class, subclass, species, and background pickers on the character sheet offer campaign extras when you turn them on. A character that already uses one keeps it when they are turned off.
+- A subclass written with a source tag, such as "Oathbreaker (UA)", is now recognized when you import a character.
+
+## 1.55.0 - 2026-12-05
+
+- Track a temporary increase to maximum hit points, such as from Aid, in the new Max bonus field of the character sheet. Raising it raises current hit points by the same amount, healing and long rests use the higher maximum, and the bonus stays through a long rest until you clear it with one click. The status bar, DM screen, Initiative, and PDF export show the higher maximum too.
+
 ## 1.54.0 - 2026-12-05
 
 - Campaign extras (classes such as the Witch and the Apothecary, their subclasses, flaws, spells, and other entries made for the Fumble group's campaigns) stay hidden everywhere until you turn them on: spellbooks, level plans, the character creator, search, and DM tools now follow the same switch as the Compendium. Books, plans, and characters that already use them keep working.

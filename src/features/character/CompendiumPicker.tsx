@@ -53,7 +53,7 @@ export function CompendiumPicker({
   const [showFilters, setShowFilters] = useState(false);
   const [selectedSources, setSelectedSources] = useState<string[]>([]);
   const [added, setAdded] = useState<string | null>(null);
-  const { status, items } = useCategoryItems(getCategory(categoryId));
+  const { status, items } = useCategoryItems(getCategory(categoryId), true);
   const contentMode = useContentModeStore((s) => s.mode);
 
   const visibleItems = useMemo(
@@ -272,7 +272,7 @@ export function CompendiumSelectField({
     setQuery('');
   };
   const dialogRef = useDialogFocus(open, close);
-  const { status, items } = useCategoryItems(getCategory(categoryId));
+  const { status, items } = useCategoryItems(getCategory(categoryId), true, value);
 
   const lower = value.trim().toLowerCase();
   const selected =

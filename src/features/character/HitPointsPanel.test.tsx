@@ -104,6 +104,75 @@ describe('HitPointsPanel', () => {
     expect(currentCharacter().hp.temp).toBe(4);
   });
 
+  it('adds, uses and clears a temporary maximum hit point bonus', async () => {
+    mount();
+    const bonus = screen.getByRole('textbox', { name: 'Max bonus' });
+    expect(bonus).toHaveValue('0');
+    expect(screen.queryByRole('button', { name: 'Clear max bonus' })).toBeNull();
+    fireEvent.change(bonus, { target: { value: '10' } });
+    expect(currentCharacter().hp).toEqual({
+      current: 30,
+      max: 30,
+      temp: 0,
+      maxBonus: 10,
+    });
+    expect(screen.getByRole('meter', { name: 'Hit Points' })).toHaveAttribute(
+      'aria-valuetext',
+      '30 of 40 hit points (+10 to maximum), 0 temporary',
+    );
+    expect(
+      screen.getByText(
+        'Maximum includes +10 from effects such as Aid. A long rest keeps it.',
+      ),
+    ).toBeInTheDocument();
+
+    const amount = screen.getByRole('textbox', { name: 'Amount' });
+    fireEvent.change(amount, { target: { value: '50' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Heal' }));
+    expect(currentCharacter().hp.current).toBe(40);
+    expect(screen.getByRole('button', { name: 'Spend hit die' })).toBeDisabled();
+
+    fireEvent.change(screen.getByRole('textbox', { name: 'Max' }), {
+      target: { value: '35' },
+    });
+    expect(currentCharacter().hp).toMatchObject({ current: 40, max: 35, maxBonus: 10 });
+    fireEvent.change(screen.getByRole('textbox', { name: 'Max' }), {
+      target: { value: '20' },
+    });
+    expect(currentCharacter().hp).toMatchObject({ current: 30, max: 20 });
+
+    fireEvent.click(screen.getByRole('button', { name: /level 4 average/ }));
+    expect(currentCharacter().hp).toMatchObject({ current: 38, max: 28, maxBonus: 10 });
+
+    fireEvent.change(bonus, { target: { value: 'x' } });
+    expect(bonus).toHaveAttribute('aria-invalid', 'true');
+    expect(currentCharacter().hp.maxBonus).toBe(10);
+    fireEvent.blur(bonus);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Long rest' }));
+    expect(useDialogStore.getState().request?.message).toContain(
+      'Hit points are restored to 38',
+    );
+    await answer(true);
+    expect(currentCharacter().hp).toMatchObject({ current: 38, maxBonus: 10 });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Clear max bonus' }));
+    expect(currentCharacter().hp).toEqual({ current: 28, max: 28, temp: 0 });
+    expect(screen.getByText('Maximum hit point bonus cleared.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Clear max bonus' })).toBeNull();
+  });
+
+  it('keeps a lower current value when the average is applied with a bonus', () => {
+    mount(hero({ hp: { current: 5, max: 40, temp: 0, maxBonus: 10 } }));
+    fireEvent.click(screen.getByRole('button', { name: /level 4 average/ }));
+    expect(currentCharacter().hp).toMatchObject({ current: 5, max: 28, maxBonus: 10 });
+  });
+
+  it('shows death saves at zero when only the bonus gives maximum hit points', () => {
+    mount(hero({ hp: { current: 0, max: 0, temp: 0, maxBonus: 10 } }));
+    expect(screen.getByRole('group', { name: 'Death saves' })).toBeInTheDocument();
+  });
+
   it('tracks death saves at zero hit points', () => {
     mount(hero({ hp: { current: 0, max: 30, temp: 0 } }));
     expect(

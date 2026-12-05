@@ -121,7 +121,7 @@ const characterFields: Record<string, Check> = {
   ),
   initiativeOverride: nullable(number),
   speed: shape({ walk: number, swim: number, climb: number, fly: number }),
-  hp: shape({ current: number, max: number, temp: number }),
+  hp: shape({ current: number, max: number, temp: number, maxBonus: optional(number) }),
   hitDice: text,
   hitDiceUsed: number,
   deathSaves: shape({ successes: number, failures: number }),
