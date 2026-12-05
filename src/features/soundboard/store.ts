@@ -12,12 +12,13 @@ import {
   readSoundboardData,
   SOUNDBOARD_VERSION,
   type SoundboardData,
+  type SoundEffect,
   type Track,
 } from './validation';
 import type { YouTubeSource } from './youtube';
 
 export { DEFAULT_CATEGORIES } from './validation';
-export type { SoundboardCategory, Track } from './validation';
+export type { SoundboardCategory, SoundEffect, Track } from './validation';
 
 export const DEFAULT_TRACKS: Track[] = [
   ...(bardifyVideos as Track[]),
@@ -116,6 +117,9 @@ interface SoundboardState extends SoundboardData {
   addCategory: (name: string) => void;
   renameCategory: (id: string, name: string) => void;
   removeCategory: (id: string) => void;
+  addEffect: (effect: Omit<SoundEffect, 'id'>) => string;
+  updateEffect: (id: string, effect: Omit<SoundEffect, 'id'>) => void;
+  removeEffect: (id: string) => void;
   replaceData: (data: SoundboardData) => void;
   resetEmpty: () => void;
   resetToExamples: () => void;
@@ -126,6 +130,7 @@ export const useSoundboardStore = create<SoundboardState>()(
     (set) => ({
       tracks: DEFAULT_TRACKS,
       categories: DEFAULT_CATEGORIES,
+      effects: [],
       addTrack: (name, videoId, category, playlistId) => {
         const id = crypto.randomUUID();
         set((state) => ({
@@ -188,6 +193,19 @@ export const useSoundboardStore = create<SoundboardState>()(
             track.category === id ? { ...track, category: 'custom' } : track,
           ),
         })),
+      addEffect: (effect) => {
+        const id = crypto.randomUUID();
+        set((state) => ({ effects: [...state.effects, { ...effect, id }] }));
+        return id;
+      },
+      updateEffect: (id, effect) =>
+        set((state) => ({
+          effects: state.effects.map((item) =>
+            item.id === id ? { ...effect, id } : item,
+          ),
+        })),
+      removeEffect: (id) =>
+        set((state) => ({ effects: state.effects.filter((item) => item.id !== id) })),
       replaceData: (data) => set(data),
       resetEmpty: () => set({ tracks: [], categories: [{ id: 'custom', name: null }] }),
       resetToExamples: () =>
@@ -197,7 +215,7 @@ export const useSoundboardStore = create<SoundboardState>()(
       name: 'fumble-soundboard',
       version: SOUNDBOARD_VERSION,
       storage: soundboardStorage,
-      partialize: ({ tracks, categories }) => ({ tracks, categories }),
+      partialize: ({ tracks, categories, effects }) => ({ tracks, categories, effects }),
       migrate: (persisted, version) => readSoundboardData(persisted, version),
       merge: (persisted, current) =>
         persisted === undefined

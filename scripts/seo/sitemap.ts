@@ -175,10 +175,59 @@ const STATIC_PAGES: PageInfo[] = [
     kind: 'website',
   },
   {
+    path: '/character/new',
+    title: 'Free D&D 2024 Character Creator - Fumble',
+    description:
+      'Create a D&D 2024 character step by step for free: class, background, species, ability scores, skills, starting equipment, and spells.',
+    kind: 'website',
+  },
+  {
     path: '/spellbooks',
     title: 'Spellbooks - Fumble',
     description:
       'Track known and prepared D&D 2024 and 2014 spells, limits, save DC, and spell slots.',
+    kind: 'website',
+  },
+  {
+    path: '/plans',
+    title: 'D&D Character Level Planner - Fumble',
+    description:
+      'Plan a D&D character from level 1 to 20, including multiclassing, features, hit points, and spell slots at every level.',
+    kind: 'website',
+  },
+  {
+    path: '/spell-cards',
+    title: 'Printable D&D Spell Cards - Fumble',
+    description:
+      'Print D&D 2024 and 2014 spell cards or save them as PDF, from a spellbook or any spells you pick.',
+    kind: 'website',
+  },
+  {
+    path: '/crafting',
+    title: 'D&D 2024 Crafting and Downtime Calculator - Fumble',
+    description:
+      'Work out D&D 2024 crafting time and cost for gear, magic items, spell scrolls, and potions of healing, then track the days on a character sheet.',
+    kind: 'website',
+  },
+  {
+    path: '/bastions',
+    title: 'D&D 2024 Bastion Tracker - Fumble',
+    description:
+      'Track D&D 2024 bastions: special and basic facilities, orders, bastion turns, defenders, and events.',
+    kind: 'website',
+  },
+  {
+    path: '/stat-generator',
+    title: 'Ability Score Generator - Fumble',
+    description:
+      'Generate D&D ability scores by rolling 4d6, the standard array, point buy, or manual entry, with background bonuses.',
+    kind: 'website',
+  },
+  {
+    path: '/backstory',
+    title: 'Character Backstory Generator - Fumble',
+    description:
+      'Roll a D&D character backstory with the This Is Your Life tables: parents, siblings, childhood, and life events.',
     kind: 'website',
   },
   {
@@ -212,6 +261,13 @@ const STATIC_PAGES: PageInfo[] = [
     kind: 'website',
   },
   {
+    path: '/damage-calculator',
+    title: 'D&D Damage per Round Calculator - Fumble',
+    description:
+      'Calculate D&D damage per round with hit chance, critical hits, advantage, saving throw spells, and resistance, and compare builds.',
+    kind: 'website',
+  },
+  {
     path: '/data',
     title: 'Data Backup - Fumble',
     description: 'Export or restore all local Fumble data in one backup file.',
@@ -221,6 +277,48 @@ const STATIC_PAGES: PageInfo[] = [
     path: '/session-log',
     title: 'Session Log - Fumble',
     description: 'Keep local D&D session transcripts, notes, and summaries.',
+    kind: 'website',
+  },
+  {
+    path: '/schedule',
+    title: 'D&D Session Scheduler and Recaps - Fumble',
+    description:
+      'Plan D&D game nights with real dates, repeat weekly sessions, export them to Google Calendar, link session log recaps, and share the schedule with players.',
+    kind: 'website',
+  },
+  {
+    path: '/npcs',
+    title: 'D&D NPC Tracker - Fumble',
+    description:
+      'D&D NPC tracker: appearance, voice, personality, motivation, and secrets with random ideas, linked factions, stat blocks, relationships, and meetings.',
+    kind: 'website',
+  },
+  {
+    path: '/session-zero',
+    title: 'D&D Session Zero Tools - Fumble',
+    description:
+      'Session zero tools for D&D: lines and veils checklist, campaign expectations, safety tools, combined player answers, and X-Card and Script Change cards.',
+    kind: 'website',
+  },
+  {
+    path: '/factions',
+    title: 'D&D Faction Tracker - Fumble',
+    description:
+      'Track D&D factions: party standing and renown with ranks, progress clocks for faction goals, faction turns, members, relations, and history.',
+    kind: 'website',
+  },
+  {
+    path: '/calendar',
+    title: 'D&D Campaign Calendar - Fumble',
+    description:
+      'Track the in-game date with the Calendar of Harptos, Galifar, or your own calendar, plan events, roll the weather, and calculate travel time.',
+    kind: 'website',
+  },
+  {
+    path: '/dm/battle-map',
+    title: 'D&D Battle Map with Fog of War - Fumble',
+    description:
+      'Run D&D fights on a simple grid: tokens from the initiative tracker, fog of war, distance in feet, and a separate view for players on a second screen.',
     kind: 'website',
   },
   {
@@ -237,9 +335,65 @@ const STATIC_PAGES: PageInfo[] = [
     kind: 'website',
   },
   {
+    path: '/dm/treasury',
+    title: 'D&D Party Treasury and Loot Split - Fumble',
+    description:
+      'Collect D&D loot in a party treasury, split coins evenly, hand out items, and send each player a loot link for their character sheet.',
+    kind: 'website',
+  },
+  {
+    path: '/dm/shops',
+    title: 'D&D Shop and Tavern Generator - Fumble',
+    description:
+      'Generate D&D magic item shops, spell scroll shops, smiths, general stores, and taverns with prices, stock, and rumors.',
+    kind: 'website',
+  },
+  {
+    path: '/dm/names',
+    title: 'D&D Name Generator - Fumble',
+    description:
+      'Generate names for D&D characters and NPCs from the official name tables.',
+    kind: 'website',
+  },
+  {
+    path: '/dm/decks',
+    title: 'Deck of Many Things and Card Decks - Fumble',
+    description:
+      'Draw cards from the Deck of Many Things, Tarokka, and other D&D decks, with history and reshuffling.',
+    kind: 'website',
+  },
+  {
+    path: '/dm/screen',
+    title: 'D&D DM Screen - Fumble',
+    description:
+      'A customizable D&D DM screen with initiative, party overview, dice, conditions, pinned rules, random tables, and notes.',
+    kind: 'website',
+  },
+  {
+    path: '/dm/tables',
+    title: 'Custom Random Tables for D&D - Fumble',
+    description:
+      'Create your own random tables for D&D, roll them with one click, and nest dice and other tables in the results.',
+    kind: 'website',
+  },
+  {
     path: '/dm/encounter',
     title: 'Encounter Calculator - Fumble',
     description: 'Build D&D encounters and compare monster XP with the party budget.',
+    kind: 'website',
+  },
+  {
+    path: '/dm/monster-builder',
+    title: 'D&D Monster Builder and CR Calculator - Fumble',
+    description:
+      'Build a D&D monster stat block, calculate its challenge rating from HP, AC, damage, and attack bonus, and save it as homebrew.',
+    kind: 'website',
+  },
+  {
+    path: '/dm/monster-cards',
+    title: 'Printable D&D Monster Cards - Fumble',
+    description:
+      'Print D&D 2024 and 2014 monster cards or save them as PDF, from a saved encounter or any creatures you pick.',
     kind: 'website',
   },
   {
@@ -435,10 +589,45 @@ const POLISH_STATIC_PAGES: Record<string, Pick<PageInfo, 'title' | 'description'
     description:
       'Twórz i przechowuj prywatne karty postaci D&D 2024 w swojej przeglądarce.',
   },
+  '/character/new': {
+    title: 'Darmowy kreator postaci D&D 2024 - Fumble',
+    description:
+      'Stwórz za darmo postać D&D 2024 krok po kroku: klasa, pochodzenie, gatunek, wartości cech, umiejętności, wyposażenie startowe i zaklęcia.',
+  },
   '/spellbooks': {
     title: 'Księgi zaklęć - Fumble',
     description:
       'Śledź znane i przygotowane zaklęcia D&D 2024 i 2014, limity, ST i komórki zaklęć.',
+  },
+  '/plans': {
+    title: 'Planer rozwoju postaci D&D - Fumble',
+    description:
+      'Zaplanuj postać D&D od 1. do 20. poziomu, z wieloklasowością, cechami, punktami wytrzymałości i komórkami zaklęć na każdym poziomie.',
+  },
+  '/spell-cards': {
+    title: 'Karty zaklęć D&D do druku - Fumble',
+    description:
+      'Wydrukuj karty zaklęć D&D 2024 i 2014 albo zapisz je jako PDF, z księgi zaklęć lub z wybranych zaklęć.',
+  },
+  '/crafting': {
+    title: 'Kalkulator rzemiosła i czasu wolnego D&D 2024 - Fumble',
+    description:
+      'Policz czas i koszt wytwarzania ekwipunku, magicznych przedmiotów, zwojów i mikstur leczenia w D&D 2024 i śledź dni na karcie postaci.',
+  },
+  '/bastions': {
+    title: 'Bastiony D&D 2024 - Fumble',
+    description:
+      'Prowadź bastiony D&D 2024: pomieszczenia specjalne i podstawowe, rozkazy, tury bastionu, obrońców i wydarzenia.',
+  },
+  '/stat-generator': {
+    title: 'Generator cech - Fumble',
+    description:
+      'Wygeneruj wartości cech postaci D&D rzutem 4k6, standardowym zestawem, kupowaniem punktów lub ręcznie, z premiami tła.',
+  },
+  '/backstory': {
+    title: 'Generator historii postaci - Fumble',
+    description:
+      'Wylosuj historię postaci D&D z tabel Oto twoje życie: rodzice, rodzeństwo, dzieciństwo i wydarzenia.',
   },
   '/compendium': {
     title: 'Kompendium D&D 2024 - Fumble',
@@ -460,6 +649,11 @@ const POLISH_STATIC_PAGES: Record<string, Pick<PageInfo, 'title' | 'description'
     title: 'Rzuty kośćmi - Fumble',
     description: 'Wykonuj rzuty kośćmi, wyrażenia i zapisane pule w przeglądarce.',
   },
+  '/damage-calculator': {
+    title: 'Kalkulator obrażeń na rundę D&D - Fumble',
+    description:
+      'Oblicz obrażenia na rundę w D&D z szansą trafienia, trafieniami krytycznymi, przewagą, zaklęciami z rzutem obronnym i odpornością oraz porównaj buildy.',
+  },
   '/data': {
     title: 'Kopia danych - Fumble',
     description: 'Eksportuj lub przywracaj wszystkie lokalne dane Fumble w jednym pliku.',
@@ -467,6 +661,36 @@ const POLISH_STATIC_PAGES: Record<string, Pick<PageInfo, 'title' | 'description'
   '/session-log': {
     title: 'Dziennik sesji - Fumble',
     description: 'Przechowuj lokalne transkrypcje, notatki i podsumowania sesji D&D.',
+  },
+  '/schedule': {
+    title: 'Harmonogram sesji D&D z podsumowaniami - Fumble',
+    description:
+      'Planuj spotkania D&D z prawdziwymi datami, powtarzaj sesje co tydzień, eksportuj je do Kalendarza Google, łącz podsumowania z dziennika i udostępniaj harmonogram graczom.',
+  },
+  '/npcs': {
+    title: 'Bohaterowie niezależni D&D - Fumble',
+    description:
+      'Notatnik BN do D&D: wygląd, głos, osobowość, motywacja i sekrety z losowymi pomysłami, powiązane frakcje, statystyki, relacje i spotkania.',
+  },
+  '/session-zero': {
+    title: 'Narzędzia na sesję zero D&D - Fumble',
+    description:
+      'Narzędzia na sesję zero do D&D: lista linii i zasłon, oczekiwania wobec kampanii, narzędzia bezpieczeństwa, odpowiedzi graczy oraz karty X i zmiany scenariusza.',
+  },
+  '/factions': {
+    title: 'Tracker frakcji D&D - Fumble',
+    description:
+      'Śledź frakcje w D&D: reputację i renomę drużyny z rangami, zegary celów, tury frakcji, członków, relacje i historię.',
+  },
+  '/calendar': {
+    title: 'Kalendarz kampanii D&D - Fumble',
+    description:
+      'Śledź datę w świecie gry z Kalendarzem Harptosa, Galifaru albo własnym, planuj wydarzenia, losuj pogodę i obliczaj czas podróży.',
+  },
+  '/dm/battle-map': {
+    title: 'Mapa bitwy D&D z mgłą wojny - Fumble',
+    description:
+      'Prowadź walki D&D na prostej siatce: żetony z Inicjatywy, mgła wojny, odległości w stopach i osobny widok dla graczy na drugim ekranie.',
   },
   '/dm/initiative': {
     title: 'Inicjatywa - Fumble',
@@ -476,9 +700,48 @@ const POLISH_STATIC_PAGES: Record<string, Pick<PageInfo, 'title' | 'description'
     title: 'Generator łupów - Fumble',
     description: 'Generuj skarby i nagrody dla drużyny według poziomu i rzadkości.',
   },
+  '/dm/treasury': {
+    title: 'Skarbnica drużyny i podział łupów D&D - Fumble',
+    description:
+      'Zbieraj łupy D&D w skarbnicy drużyny, dziel monety po równo, rozdawaj przedmioty i wysyłaj graczom linki z łupami do kart postaci.',
+  },
+  '/dm/shops': {
+    title: 'Generator sklepów i karczm D&D - Fumble',
+    description:
+      'Generuj sklepy z magicznymi przedmiotami D&D, skryptoria ze zwojami zaklęć, kuźnie, sklepy ogólne i karczmy z cenami, towarem i plotkami.',
+  },
+  '/dm/names': {
+    title: 'Generator imion D&D - Fumble',
+    description: 'Generuj imiona postaci i BN-ów D&D z oficjalnych tabel imion.',
+  },
+  '/dm/decks': {
+    title: 'Talia Wielu Rzeczy i inne talie - Fumble',
+    description:
+      'Dobieraj karty z Talii Wielu Rzeczy, Tarokki i innych talii D&D, z historią i tasowaniem.',
+  },
+  '/dm/screen': {
+    title: 'Ekran MG do D&D - Fumble',
+    description:
+      'Własny ekran MG do D&D z inicjatywą, przeglądem drużyny, kośćmi, stanami, przypiętymi zasadami, tabelami losowymi i notatkami.',
+  },
+  '/dm/tables': {
+    title: 'Własne tabele losowe D&D - Fumble',
+    description:
+      'Twórz własne tabele losowe do D&D, rzucaj na nie jednym kliknięciem i zagnieżdżaj w wynikach kości oraz inne tabele.',
+  },
   '/dm/encounter': {
     title: 'Kalkulator starć - Fumble',
     description: 'Buduj starcia D&D i porównuj PD potworów z budżetem drużyny.',
+  },
+  '/dm/monster-builder': {
+    title: 'Kreator potworów i kalkulator SW D&D - Fumble',
+    description:
+      'Stwórz statblock potwora D&D, policz jego skalę wyzwania z PW, KP, obrażeń i premii do ataku i zapisz go jako zawartość własną.',
+  },
+  '/dm/monster-cards': {
+    title: 'Karty potworów D&D do druku - Fumble',
+    description:
+      'Wydrukuj karty potworów D&D 2024 i 2014 albo zapisz je jako PDF, z zapisanego starcia lub z wybranych stworzeń.',
   },
   '/dm/soundboard': {
     title: 'Panel dźwięków - Fumble',
@@ -530,9 +793,37 @@ const STATIC_SEO_KEYS: Record<
     description: 'seo.pageDescriptions.character',
     indexable: false,
   },
+  '/character/new': {
+    title: 'seo.pageTitles.creator',
+    description: 'seo.pageDescriptions.creator',
+  },
   '/spellbooks': {
     title: 'seo.pageTitles.spellbooks',
     description: 'seo.pageDescriptions.spellbooks',
+  },
+  '/plans': {
+    title: 'seo.pageTitles.planner',
+    description: 'seo.pageDescriptions.planner',
+  },
+  '/spell-cards': {
+    title: 'seo.pageTitles.spellCards',
+    description: 'seo.pageDescriptions.spellCards',
+  },
+  '/crafting': {
+    title: 'seo.pageTitles.crafting',
+    description: 'seo.pageDescriptions.crafting',
+  },
+  '/bastions': {
+    title: 'seo.pageTitles.bastions',
+    description: 'seo.pageDescriptions.bastions',
+  },
+  '/stat-generator': {
+    title: 'seo.pageTitles.statgen',
+    description: 'seo.pageDescriptions.statgen',
+  },
+  '/backstory': {
+    title: 'seo.pageTitles.backstory',
+    description: 'seo.pageDescriptions.backstory',
   },
   '/compendium': {
     title: 'seo.pageTitles.compendium',
@@ -556,6 +847,10 @@ const STATIC_SEO_KEYS: Record<
     title: 'seo.pageTitles.dice',
     description: 'seo.pageDescriptions.dice',
   },
+  '/damage-calculator': {
+    title: 'seo.pageTitles.dpr',
+    description: 'seo.pageDescriptions.dpr',
+  },
   '/data': {
     title: 'seo.pageTitles.data',
     description: 'seo.pageDescriptions.data',
@@ -566,6 +861,30 @@ const STATIC_SEO_KEYS: Record<
     description: 'seo.pageDescriptions.sessionLog',
     indexable: false,
   },
+  '/schedule': {
+    title: 'seo.pageTitles.schedule',
+    description: 'seo.pageDescriptions.schedule',
+  },
+  '/npcs': {
+    title: 'seo.pageTitles.npcs',
+    description: 'seo.pageDescriptions.npcs',
+  },
+  '/session-zero': {
+    title: 'seo.pageTitles.sessionZero',
+    description: 'seo.pageDescriptions.sessionZero',
+  },
+  '/factions': {
+    title: 'seo.pageTitles.factions',
+    description: 'seo.pageDescriptions.factions',
+  },
+  '/calendar': {
+    title: 'seo.pageTitles.calendar',
+    description: 'seo.pageDescriptions.calendar',
+  },
+  '/dm/battle-map': {
+    title: 'seo.pageTitles.battleMap',
+    description: 'seo.pageDescriptions.battleMap',
+  },
   '/dm/initiative': {
     title: 'seo.pageTitles.initiative',
     description: 'seo.pageDescriptions.initiative',
@@ -574,9 +893,41 @@ const STATIC_SEO_KEYS: Record<
     title: 'seo.pageTitles.loot',
     description: 'seo.pageDescriptions.loot',
   },
+  '/dm/treasury': {
+    title: 'seo.pageTitles.treasury',
+    description: 'seo.pageDescriptions.treasury',
+  },
+  '/dm/shops': {
+    title: 'seo.pageTitles.shops',
+    description: 'seo.pageDescriptions.shops',
+  },
+  '/dm/names': {
+    title: 'seo.pageTitles.names',
+    description: 'seo.pageDescriptions.names',
+  },
+  '/dm/decks': {
+    title: 'seo.pageTitles.decks',
+    description: 'seo.pageDescriptions.decks',
+  },
+  '/dm/screen': {
+    title: 'seo.pageTitles.dmScreen',
+    description: 'seo.pageDescriptions.dmScreen',
+  },
+  '/dm/tables': {
+    title: 'seo.pageTitles.tables',
+    description: 'seo.pageDescriptions.tables',
+  },
   '/dm/encounter': {
     title: 'seo.pageTitles.encounter',
     description: 'seo.pageDescriptions.encounter',
+  },
+  '/dm/monster-builder': {
+    title: 'seo.pageTitles.monsterBuilder',
+    description: 'seo.pageDescriptions.monsterBuilder',
+  },
+  '/dm/monster-cards': {
+    title: 'seo.pageTitles.monsterCards',
+    description: 'seo.pageDescriptions.monsterCards',
   },
   '/dm/soundboard': {
     title: 'seo.pageTitles.soundboard',

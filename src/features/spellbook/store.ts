@@ -3,7 +3,9 @@ import { followStoredChanges, writeLocalStorage } from '@/features/storage/safeS
 import {
   createSpellbook,
   emptySpellbooks,
-  isSpellbookBackup,
+  readSpellbookBackup,
+  reassignSpells,
+  SLOT_BONUS_RANGE,
   SPELL_LEVELS,
   SPELLBOOK_LIMIT,
   SPELLBOOK_SPELL_LIMIT,
@@ -22,9 +24,9 @@ function readSpellbooks() {
       typeof window === 'undefined' ? null : window.localStorage.getItem(SPELLBOOKS_KEY);
     if (raw === null)
       return { data: emptySpellbooks(), saved: true, blocked: false, raw: null };
-    const value: unknown = JSON.parse(raw);
-    if (!isSpellbookBackup(value)) throw new Error('invalid-spellbooks');
-    return { data: value.state, saved: true, blocked: false, raw: null };
+    const data = readSpellbookBackup(JSON.parse(raw));
+    if (!data) throw new Error('invalid-spellbooks');
+    return { data, saved: true, blocked: false, raw: null };
   } catch {
     return { data: emptySpellbooks(), saved: false, blocked: true, raw };
   }
@@ -57,6 +59,7 @@ interface SpellbookState {
   spendPact: (id: string, max: number) => void;
   recoverPact: (id: string) => void;
   rest: (id: string, kind: 'short' | 'long') => void;
+  setSlotBonus: (id: string, slotBonus: number[], pactBonus: number) => void;
   retrySave: () => void;
   reload: () => void;
   replaceUnreadable: () => void;
@@ -103,7 +106,8 @@ export const useSpellbookStore = create<SpellbookState>((set, get) => {
       const book = createSpellbook(settings, spells);
       return commit({ books: [...data.books, book], activeId: book.id }) ? book.id : null;
     },
-    updateSettings: (id, settings) => edit(id, (book) => ({ ...book, ...settings })),
+    updateSettings: (id, settings) =>
+      edit(id, (book) => reassignSpells({ ...book, ...settings })),
     duplicate: (id, name) => {
       const { data } = get();
       const index = data.books.findIndex((book) => book.id === id);
@@ -205,6 +209,17 @@ export const useSpellbookStore = create<SpellbookState>((set, get) => {
         pactUsed: 0,
         slotsUsed: kind === 'long' ? book.slotsUsed.map(() => 0) : book.slotsUsed,
       })),
+    setSlotBonus: (id, slotBonus, pactBonus) => {
+      const clamp = (value: number) =>
+        Math.min(SLOT_BONUS_RANGE.max, Math.max(SLOT_BONUS_RANGE.min, Math.trunc(value)));
+      void edit(id, (book) => ({
+        ...book,
+        slotBonus: Array.from({ length: SPELL_LEVELS }, (_, index) =>
+          clamp(slotBonus[index] ?? 0),
+        ),
+        pactBonus: clamp(pactBonus),
+      }));
+    },
     retrySave: () => void commit(get().data),
     replaceData: (data) => {
       if (commit(data)) set({ deleted: null });

@@ -1,27 +1,29 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { ArrowLeft, Pencil } from 'lucide-react';
+import { ArrowLeft, Pencil, SquareStack } from 'lucide-react';
 import { useParams } from 'react-router-dom';
+import type { SpellEntry } from '@/data/compendium/types';
 import { formatModifier } from '@/features/character/model';
 import { Button } from '@/features/ui/primitives';
+import { buttonClass } from '@/features/ui/styles';
 import { useUrlSearchState } from '@/features/ui/useUrlSearchState';
 import { Link } from '@/i18n/path';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
 import { BookSpells, type BookRow } from './BookSpells';
+import { editionSpells, englishName, grantedSpells, onSpellList } from './casting';
 import {
-  editionSpells,
-  englishName,
-  findBookSubclass,
-  grantedSpells,
-  onSpellList,
-} from './casting';
-import { bookSummary, useBookContext, useSpellbookCatalog } from './catalog';
+  bookSummary,
+  useBookContext,
+  useSpellbookCatalog,
+  type ClassContext,
+} from './catalog';
 import { ClassSpellList } from './ClassSpellList';
 import type { Spellbook } from './model';
 import { SpellbookDataNotice } from './SpellbookDataNotice';
 import { SpellbookDialog } from './SpellbookDialog';
 import { SpellSlotsPanel } from './SpellSlotsPanel';
 import { useSpellbookStore } from './store';
+import { ShareButton } from '@/features/share/ShareButton';
 
 const TABS = ['book', 'list'] as const;
 type Tab = (typeof TABS)[number];
@@ -70,8 +72,84 @@ export function SpellbookPage() {
   return <SpellbookView book={book} />;
 }
 
-function SpellbookView({ book }: { book: Spellbook }) {
+interface CasterCounts {
+  cantrips: number;
+  leveled: number;
+  prepared: number;
+}
+
+function CasterStats({
+  caster,
+  counts,
+  proficiency,
+}: {
+  caster: ClassContext;
+  counts: CasterCounts;
+  proficiency: boolean;
+}) {
   const { t } = useT();
+  const profile = caster.profile!;
+  return (
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="stat-tile">
+        <span className="stat-tile-label">{t('spellbook.stats.saveDc')}</span>
+        <span className="stat-tile-value">{profile.saveDc}</span>
+      </div>
+      <div className="stat-tile">
+        <span className="stat-tile-label">{t('spellbook.stats.attack')}</span>
+        <span className="stat-tile-value">{formatModifier(profile.attackBonus)}</span>
+      </div>
+      {proficiency && (
+        <div className="stat-tile">
+          <span className="stat-tile-label">{t('spellbook.stats.proficiency')}</span>
+          <span className="stat-tile-value">
+            {formatModifier(profile.proficiencyBonus)}
+          </span>
+        </div>
+      )}
+      <div className="stat-tile">
+        <span className="stat-tile-label">
+          {t(`character.sheet.abilities.${profile.ability}`)}
+        </span>
+        <span className="stat-tile-value">{formatModifier(caster.entry.modifier)}</span>
+      </div>
+      {profile.cantrips > 0 && (
+        <Counter
+          label={t('spellbook.stats.cantrips')}
+          count={counts.cantrips}
+          max={profile.cantrips}
+        />
+      )}
+      {profile.spellbookSize !== null && (
+        <Counter
+          label={t('spellbook.stats.inBook')}
+          count={counts.leveled}
+          max={profile.spellbookSize}
+        />
+      )}
+      <Counter
+        label={t(
+          profile.kind === 'known' ? 'spellbook.stats.known' : 'spellbook.stats.prepared',
+        )}
+        count={counts.prepared}
+        max={profile.limit}
+      />
+    </div>
+  );
+}
+
+function listsSpell(caster: ClassContext, spell: SpellEntry): boolean {
+  return onSpellList(
+    spell,
+    caster.profile!.listClass,
+    englishName(caster.cls!),
+    caster.subclassName,
+    caster.profile!.spellList,
+  );
+}
+
+function SpellbookView({ book }: { book: Spellbook }) {
+  const { t, locale } = useT();
   const { status, catalog, retry } = useSpellbookCatalog();
   const context = useBookContext(catalog, book);
   const { params, update } = useUrlSearchState();
@@ -79,10 +157,8 @@ function SpellbookView({ book }: { book: Spellbook }) {
   const blocked = useSpellbookStore((state) => state.blocked);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const tab: Tab = params.get('tab') === 'list' ? 'list' : 'book';
-  const { cls, profile } = context;
-  const className = cls ? englishName(cls) : '';
-  const classLabel = context.localizedClass?.name ?? className;
-  const subclassLabel = context.localizedSubclass ?? '';
+  const { cls, casters, classes } = context;
+  const multiclass = classes.length > 1;
 
   const edition = useMemo(
     () => (catalog ? editionSpells(catalog.spells, book.edition) : []),
@@ -92,18 +168,28 @@ function SpellbookView({ book }: { book: Spellbook }) {
     () => new Map(catalog?.spells.map((spell) => [spell.id, spell]) ?? []),
     [catalog],
   );
-  const granted = useMemo(
-    () =>
-      cls && catalog
-        ? grantedSpells(
-            cls,
-            findBookSubclass(cls, book.subclass),
-            { level: book.level, edition: book.edition },
-            catalog.spells,
-          )
-        : [],
-    [cls, catalog, book.subclass, book.level, book.edition],
-  );
+  const granted = useMemo(() => {
+    if (!catalog) return [];
+    const seen = new Set<string>();
+    const result: Array<{ spell: SpellEntry; label: string }> = [];
+    for (const item of classes) {
+      if (!item.cls) continue;
+      for (const { spell, origin } of grantedSpells(
+        item.cls,
+        item.subclass,
+        { level: item.entry.level, edition: book.edition },
+        catalog.spells,
+      )) {
+        if (seen.has(spell.id)) continue;
+        seen.add(spell.id);
+        result.push({
+          spell,
+          label: origin === 'class' ? item.label : item.localizedSubclass!,
+        });
+      }
+    }
+    return result;
+  }, [catalog, classes, book.edition]);
   const active = useMemo(
     () => granted.filter(({ spell }) => !book.hiddenGranted.includes(spell.id)),
     [granted, book.hiddenGranted],
@@ -112,52 +198,38 @@ function SpellbookView({ book }: { book: Spellbook }) {
     () => new Set(active.map(({ spell }) => spell.id)),
     [active],
   );
-  const listed = (spellId: string) => {
-    const entry = byId.get(spellId);
-    return Boolean(
-      entry &&
-      profile &&
-      onSpellList(
-        entry,
-        profile.listClass,
-        className,
-        context.subclassName,
-        profile.spellList,
-      ),
-    );
-  };
-  const classSpells = useMemo(
+  const lists = useMemo(
     () =>
-      profile
-        ? edition.filter(
-            (spell) =>
-              grantedIds.has(spell.id) ||
-              onSpellList(
-                spell,
-                profile.listClass,
-                className,
-                context.subclassName,
-                profile.spellList,
-              ),
-          )
-        : [],
-    [edition, profile, className, context.subclassName, grantedIds],
+      casters.map((caster) => ({
+        classId: caster.entry.classId,
+        label: caster.label,
+        maxSpellLevel: caster.profile!.maxSpellLevel,
+        spells: edition.filter(
+          (spell) => grantedIds.has(spell.id) || listsSpell(caster, spell),
+        ),
+      })),
+    [casters, edition, grantedIds],
   );
+  const casterById = new Map(casters.map((caster) => [caster.entry.classId, caster]));
 
   const rows: BookRow[] = [
-    ...active.map(({ spell, origin }) => ({
+    ...active.map(({ spell, label }) => ({
       id: spell.id,
       name: spell.name,
       level: spell.level,
       entry: spell,
       own: book.spells.find((item) => item.id === spell.id),
-      granted: origin,
+      granted: label,
       offList: false,
+      extra: false,
+      preparing: false,
+      classLabel: undefined,
     })),
     ...book.spells
       .filter((spell) => !grantedIds.has(spell.id))
       .map((spell) => {
         const entry = byId.get(spell.id);
+        const caster = casterById.get(spell.classId);
         return {
           id: spell.id,
           name: entry?.name ?? spell.name,
@@ -165,17 +237,28 @@ function SpellbookView({ book }: { book: Spellbook }) {
           entry,
           own: spell,
           granted: undefined,
-          offList: status === 'ready' && Boolean(profile) && !listed(spell.id),
+          offList:
+            status === 'ready' &&
+            Boolean(caster) &&
+            (!entry || !listsSpell(caster!, entry)),
+          extra: spell.classId === '',
+          preparing: caster?.profile!.kind === 'prepared',
+          classLabel: multiclass ? caster?.label : undefined,
         };
       }),
   ];
-  const own = rows.filter((row) => !row.granted);
-  const cantrips = own.filter((row) => row.level === 0).length;
-  const leveled = own.filter((row) => row.level > 0);
-  const prepared =
-    profile?.kind === 'known'
-      ? leveled.length
-      : leveled.filter((row) => row.own?.prepared).length;
+  const counts = (classId: string): CasterCounts => {
+    const own = rows.filter((row) => !row.granted && row.own?.classId === classId);
+    const leveled = own.filter((row) => row.level > 0);
+    return {
+      cantrips: own.length - leveled.length,
+      leveled: leveled.length,
+      prepared:
+        casterById.get(classId)?.profile!.kind === 'known'
+          ? leveled.length
+          : leveled.filter((row) => row.own?.prepared).length,
+    };
+  };
 
   const selectTab = (next: Tab, focus = false) => {
     update({ tab: next === 'book' ? null : next }, true);
@@ -208,9 +291,28 @@ function SpellbookView({ book }: { book: Spellbook }) {
           <h1 className="page-title">{book.name.trim() || t('spellbook.defaultName')}</h1>
           <p className="page-description">{bookSummary(book, catalog, t)}</p>
         </div>
-        <Button disabled={blocked} onClick={() => setEditing(true)}>
-          <Pencil size={16} aria-hidden="true" /> {t('spellbook.edit')}
-        </Button>
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-end">
+          {rows.length > 0 && (
+            <Link
+              to={{
+                pathname: '/spell-cards',
+                search: `spells=${[...rows]
+                  .sort(
+                    (a, b) => a.level - b.level || a.name.localeCompare(b.name, locale),
+                  )
+                  .map((row) => row.id)
+                  .join(',')}`,
+              }}
+              className={buttonClass({ className: 'w-full sm:w-auto' })}
+            >
+              <SquareStack size={16} aria-hidden="true" /> {t('spellbook.printCards')}
+            </Link>
+          )}
+          <Button disabled={blocked} onClick={() => setEditing(true)}>
+            <Pencil size={16} aria-hidden="true" /> {t('spellbook.edit')}
+          </Button>
+          <ShareButton entry={{ kind: 'spellbook', data: book }} />
+        </div>
       </header>
 
       <SpellbookDataNotice />
@@ -237,60 +339,61 @@ function SpellbookView({ book }: { book: Spellbook }) {
             <p role="alert" className="notice notice-warning">
               {t('spellbook.classMissing')}
             </p>
-          ) : !profile ? (
+          ) : casters.length === 0 ? (
             <p className="notice notice-warning">{t('spellbook.noCasting')}</p>
           ) : (
             <>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <div className="stat-tile">
-                  <span className="stat-tile-label">{t('spellbook.stats.saveDc')}</span>
-                  <span className="stat-tile-value">{profile.saveDc}</span>
-                </div>
-                <div className="stat-tile">
-                  <span className="stat-tile-label">{t('spellbook.stats.attack')}</span>
-                  <span className="stat-tile-value">
-                    {formatModifier(profile.attackBonus)}
-                  </span>
-                </div>
-                <div className="stat-tile">
-                  <span className="stat-tile-label">
-                    {t('spellbook.stats.proficiency')}
-                  </span>
-                  <span className="stat-tile-value">
-                    {formatModifier(profile.proficiencyBonus)}
-                  </span>
-                </div>
-                <div className="stat-tile">
-                  <span className="stat-tile-label">
-                    {t(`character.sheet.abilities.${profile.ability}`)}
-                  </span>
-                  <span className="stat-tile-value">{formatModifier(book.modifier)}</span>
-                </div>
-                {profile.cantrips > 0 && (
-                  <Counter
-                    label={t('spellbook.stats.cantrips')}
-                    count={cantrips}
-                    max={profile.cantrips}
-                  />
-                )}
-                {profile.spellbookSize !== null && (
-                  <Counter
-                    label={t('spellbook.stats.inBook')}
-                    count={leveled.length}
-                    max={profile.spellbookSize}
-                  />
-                )}
-                <Counter
-                  label={t(
-                    profile.kind === 'known'
-                      ? 'spellbook.stats.known'
-                      : 'spellbook.stats.prepared',
-                  )}
-                  count={prepared}
-                  max={profile.limit}
+              {classes.some((item) => !item.cls) && (
+                <p role="alert" className="notice notice-warning">
+                  {t('spellbook.multiclass.missing')}
+                </p>
+              )}
+              {multiclass ? (
+                <>
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    <div className="stat-tile">
+                      <span className="stat-tile-label">
+                        {t('spellbook.stats.characterLevel')}
+                      </span>
+                      <span className="stat-tile-value">{context.characterLevel}</span>
+                    </div>
+                    <div className="stat-tile">
+                      <span className="stat-tile-label">
+                        {t('spellbook.stats.proficiency')}
+                      </span>
+                      <span className="stat-tile-value">
+                        {formatModifier(context.proficiencyBonus)}
+                      </span>
+                    </div>
+                  </div>
+                  {casters.map((caster) => (
+                    <section
+                      key={caster.entry.classId}
+                      aria-label={caster.label}
+                      className="flex flex-col gap-3"
+                    >
+                      <h2 className="panel-title">
+                        {t('spellbook.classLevel', {
+                          name: caster.label,
+                          level: caster.entry.level,
+                        })}
+                      </h2>
+                      <CasterStats
+                        caster={caster}
+                        counts={counts(caster.entry.classId)}
+                        proficiency={false}
+                      />
+                    </section>
+                  ))}
+                </>
+              ) : (
+                <CasterStats
+                  caster={casters[0]!}
+                  counts={counts(casters[0]!.entry.classId)}
+                  proficiency
                 />
-              </div>
-              <SpellSlotsPanel book={book} profile={profile} />
+              )}
+              <SpellSlotsPanel book={book} context={context} />
             </>
           )}
 
@@ -329,18 +432,10 @@ function SpellbookView({ book }: { book: Spellbook }) {
                 <BookSpells
                   book={book}
                   rows={rows}
-                  profile={profile}
-                  classLabel={classLabel}
-                  subclassLabel={subclassLabel}
                   onBrowse={() => selectTab('list', true)}
                 />
-              ) : profile ? (
-                <ClassSpellList
-                  book={book}
-                  spells={classSpells}
-                  maxSpellLevel={profile.maxSpellLevel}
-                  grantedIds={grantedIds}
-                />
+              ) : lists.length > 0 ? (
+                <ClassSpellList book={book} lists={lists} grantedIds={grantedIds} />
               ) : (
                 <p className="empty-state">{t('spellbook.noCasting')}</p>
               )}
@@ -360,6 +455,7 @@ function SpellbookView({ book }: { book: Spellbook }) {
             subclass: book.subclass,
             level: book.level,
             modifier: book.modifier,
+            multiclass: book.multiclass,
           }}
           catalog={catalog}
           status={status}

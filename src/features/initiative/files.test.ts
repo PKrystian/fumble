@@ -76,6 +76,7 @@ it.each([
   { version, state: { ...data, combatants: [null] } },
   { version, state: { ...data, combatants: [{ ...combatant, id: '' }] } },
   { version, state: { ...data, combatants: [{ ...combatant, ac: '13' }] } },
+  { version, state: { ...data, combatants: [{ ...combatant, hidden: 'yes' }] } },
   { version, state: { ...data, round: -1 } },
   { version, state: { ...data, round: 2.5 } },
   { version, state: { ...data, round: 0 } },
@@ -97,6 +98,13 @@ it.each([
 it('retains legacy partial backups and rejects newer storage versions', () => {
   expect(readInitiative({ version: 1, state: {} })).toEqual(emptyInitiative());
   expect(readInitiative(initiativeSnapshot(data))).toEqual(data);
+  const hidden = { ...data, combatants: [{ ...combatant, hidden: true }] };
+  expect(readInitiative(initiativeSnapshot(hidden))).toEqual(hidden);
+  expect(
+    readInitiative(
+      initiativeSnapshot({ ...data, combatants: [{ ...combatant, hidden: false }] }),
+    ),
+  ).toEqual(data);
   const unknown = { ...initiativeSnapshot(data), version: 99 };
   const text = JSON.stringify({
     app: 'fumble',

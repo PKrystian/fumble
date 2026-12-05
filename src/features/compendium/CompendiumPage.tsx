@@ -1,7 +1,7 @@
 import { DetailPresentation } from '@/features/ui/detailPresentationContext';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, IdCard, Printer, SquareStack } from 'lucide-react';
 import {
   type CategoryFilter,
   type CompendiumCategory,
@@ -48,6 +48,7 @@ import { useLightbox } from '@/features/ui/lightboxStore';
 import { useContentModeStore } from '@/features/ui/contentModeStore';
 import { OriginalName } from '@/features/ui/OriginalName';
 import { Link, Navigate } from '@/i18n/path';
+import { buttonClass } from '@/features/ui/styles';
 import { useNavigate } from '@/i18n/pathUtils';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
@@ -61,9 +62,19 @@ import {
   isCompendiumSubclassIndexable,
 } from '@/data/compendium/indexability';
 import { getCompendiumCategorySeo, getCompendiumEntrySeo } from '@/data/compendium/seo';
-import type { ClassEntry, MonsterEntry } from '@/data/compendium/types';
-import { monsterCombatant } from '@/features/initiative/monsterCombatant';
+import type { ClassEntry, MonsterEntry, SpellEntry } from '@/data/compendium/types';
 import { BestiaryInitiativeAction } from '@/features/initiative/BestiaryInitiativeDialog';
+import { AddToSpellbook } from '@/features/spellbook/AddToSpellbook';
+import { AddToCharacter } from '@/features/character/AddToCharacter';
+import type { CompendiumKind } from '@/features/character/compendiumRows';
+
+const ADD_TO_CHARACTER = new Set<string>([
+  'spells',
+  'items',
+  'feats',
+  'boons',
+  'charoptions',
+]);
 import { readMonsterSnapshot } from '@/data/compendium/monsterSnapshot';
 import { findSubclassByRouteKey, subclassRouteKey } from './subclassRoute';
 
@@ -936,6 +947,36 @@ function CompendiumBrowser({
                   ),
                 }}
               >
+                <div className="mb-4 flex flex-wrap justify-end gap-2">
+                  <Link
+                    to={`/print/${categoryId}/${selected.id}${selectedSubclassId ? `/${selectedSubclassId}` : ''}`}
+                    className={buttonClass({ size: 'sm' })}
+                  >
+                    <Printer size={16} aria-hidden="true" />
+                    {t('compendium.printEntry')}
+                  </Link>
+                  {categoryId === 'spells' && (
+                    <Link
+                      to={{ pathname: '/spell-cards', search: `spells=${selected.id}` }}
+                      className={buttonClass({ size: 'sm' })}
+                    >
+                      <SquareStack size={16} aria-hidden="true" />
+                      {t('compendium.spellCard')}
+                    </Link>
+                  )}
+                  {categoryId === 'bestiary' && (
+                    <Link
+                      to={{
+                        pathname: '/dm/monster-cards',
+                        search: `monsters=${selected.id}`,
+                      }}
+                      className={buttonClass({ size: 'sm' })}
+                    >
+                      <IdCard size={16} aria-hidden="true" />
+                      {t('compendium.monsterCard')}
+                    </Link>
+                  )}
+                </div>
                 <DetailContents key={selected.id}>
                   {isFumbleHomebrew(selected) ? (
                     <FumbleDetail item={selected} />
@@ -957,13 +998,38 @@ function CompendiumBrowser({
                     >
                       {t('encounter.openForMonster')}
                     </Link>
+                    <Link
+                      to={{
+                        pathname: '/dm/monster-builder',
+                        search: new URLSearchParams({ from: selected.id }).toString(),
+                      }}
+                      className="underline"
+                    >
+                      {t('compendium.useInBuilder')}
+                    </Link>
                     <BestiaryInitiativeAction
                       key={selected.id}
-                      row={monsterCombatant(selected as MonsterEntry)}
+                      monster={selected as MonsterEntry}
                       onAdded={() => navigate('/dm/initiative')}
                     />
                   </div>
                 )}
+
+                {categoryId === 'bestiary' &&
+                  isHomebrew(selected) &&
+                  !selected._manual && (
+                    <div className="mt-4 text-sm text-arcane-300">
+                      <Link
+                        to={{
+                          pathname: '/dm/monster-builder',
+                          search: new URLSearchParams({ from: selected.id }).toString(),
+                        }}
+                        className="underline"
+                      >
+                        {t('compendium.editInBuilder')}
+                      </Link>
+                    </div>
+                  )}
 
                 {selected.lore && selected.lore.length > 0 && (
                   <section className="mt-6 flex flex-col gap-3 border-t border-ink-800 pt-4">
@@ -1032,6 +1098,22 @@ function CompendiumBrowser({
                       </div>
                     </section>
                   )}
+
+                {ADD_TO_CHARACTER.has(categoryId) && (
+                  <div className="mt-6 flex flex-col gap-3 border-t border-ink-800 pt-4 empty:hidden">
+                    {categoryId === 'spells' && (
+                      <AddToSpellbook
+                        key={`spellbook-${selected.id}`}
+                        spell={selected as SpellEntry}
+                      />
+                    )}
+                    <AddToCharacter
+                      key={`character-${selected.id}`}
+                      kind={categoryId as CompendiumKind}
+                      entry={selected as Parameters<typeof AddToCharacter>[0]['entry']}
+                    />
+                  </div>
+                )}
 
                 <div className="mt-6 border-t border-ink-800 pt-3 text-sm">
                   <p className="text-ink-400">

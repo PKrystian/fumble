@@ -194,4 +194,41 @@ for (const locale of ['en', 'pl'] as const) {
     ).toBe(true);
     expect(new URL(page.url()).searchParams.has('q')).toBe(false);
   });
+  test(`soundboard ${locale} plays YouTube sound effects over the music`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.goto(`${root}/dm/soundboard`);
+    const stop = page.getByRole('button', {
+      name: pl ? 'Zatrzymaj efekty' : 'Stop effects',
+      exact: true,
+    });
+    await expect(stop).toBeDisabled();
+    await page
+      .getByRole('button', {
+        name: pl ? 'Dodaj efekt z YouTube' : 'Add YouTube effect',
+        exact: true,
+      })
+      .click();
+    const dialog = page.getByRole('dialog');
+    await dialog
+      .getByRole('textbox', { name: pl ? 'Nazwa' : 'Name', exact: true })
+      .fill('Dragon');
+    await dialog
+      .getByRole('textbox', {
+        name: pl ? 'Link do YouTube' : 'YouTube link',
+        exact: true,
+      })
+      .fill('https://youtu.be/jNQXAC9IVRw?t=5');
+    await dialog.getByRole('button', { name: pl ? 'Dodaj' : 'Add', exact: true }).click();
+    await page.getByRole('button', { name: 'Dragon (0:05)', exact: true }).click();
+    await expect(
+      page.locator('iframe[src*="youtube.com/embed/jNQXAC9IVRw"][src*="start=5"]'),
+    ).toBeVisible();
+    await stop.click();
+    await expect(page.locator('iframe[src*="start=5"]')).toHaveCount(0);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    ).toBe(true);
+  });
 }

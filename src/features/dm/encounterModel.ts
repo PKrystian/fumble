@@ -1,7 +1,21 @@
 import type { CompendiumEntryBase, MonsterEntry } from '@/data/compendium/types';
 import { canonicalHabitat } from '@/data/compendium/localizeValue';
 import { normalizeSearchText } from '@/data/compendium/searchText';
-import { fixedStat, monsterInitiative } from '@/features/initiative/monsterCombatant';
+import { modeShift } from '@/features/initiative/initiativeRoll';
+import {
+  isInitiativeBonus,
+  isInitiativeMode,
+  type InitiativeMode,
+} from '@/features/initiative/model';
+import {
+  fixedStat,
+  isMonsterCombat,
+  monsterCombat,
+  monsterInitiative,
+  monsterInitiativeBonus,
+  monsterInitiativeMode,
+  type MonsterCombat,
+} from '@/features/initiative/monsterCombatant';
 import { XP_BY_CR, type Difficulty } from './xp';
 
 export const ENCOUNTER_KEY = 'fumble-encounter';
@@ -26,6 +40,9 @@ export interface EncounterCreature {
   ac: number | null;
   hp: number | null;
   initiative: number | null;
+  initiativeBonus?: number | null;
+  initiativeMode?: InitiativeMode;
+  combat?: MonsterCombat;
 }
 
 export interface EncounterMonster extends EncounterCreature {
@@ -104,6 +121,11 @@ function isMonster(value: unknown): value is EncounterMonster {
     nullableInteger(value.ac, 0, 1000) &&
     nullableInteger(value.hp, 0, 1_000_000) &&
     nullableInteger(value.initiative, -1000, 1000) &&
+    (value.initiativeBonus === undefined ||
+      value.initiativeBonus === null ||
+      isInitiativeBonus(value.initiativeBonus)) &&
+    (value.initiativeMode === undefined || isInitiativeMode(value.initiativeMode)) &&
+    (value.combat === undefined || isMonsterCombat(value.combat)) &&
     integer(value.count, 1, ENCOUNTER_COUNT_LIMIT) &&
     typeof value.inLair === 'boolean' &&
     (!value.inLair || value.lairXp !== null)
@@ -127,7 +149,7 @@ function isDraft(value: unknown): value is EncounterDraft {
   );
 }
 
-function isSavedEncounter(value: unknown): value is SavedEncounter {
+export function isSavedEncounter(value: unknown): value is SavedEncounter {
   return (
     record(value) &&
     id(value.id) &&
@@ -181,6 +203,8 @@ export function encounterCreature(item: CompendiumEntryBase): EncounterCreature 
   const cr = typeof monster.cr === 'string' ? monster.cr.trim() : '';
   const knownCr = Object.hasOwn(XP_BY_CR, cr);
   const original = typeof item.englishName === 'string' ? item.englishName : item.name;
+  const mode = monsterInitiativeMode(monster.traits);
+  const score = monsterInitiative(monster.initiative, monster.dex);
   const crDisplay =
     typeof item._filterData?.crDisplay === 'string'
       ? item._filterData.crDisplay
@@ -202,11 +226,10 @@ export function encounterCreature(item: CompendiumEntryBase): EncounterCreature 
     lairXp: lair ? xpAmount(lair) : null,
     ac: boundedStat(fixedStat(monster.ac), 0, 1000),
     hp: boundedStat(fixedStat(monster.hp), 0, 1_000_000),
-    initiative: boundedStat(
-      monsterInitiative(monster.initiative, monster.dex),
-      -1000,
-      1000,
-    ),
+    initiative: boundedStat(score === null ? null : score + modeShift(mode), -1000, 1000),
+    initiativeBonus: monsterInitiativeBonus(monster.initiative, monster.dex),
+    initiativeMode: mode,
+    combat: monsterCombat(monster),
   };
 }
 

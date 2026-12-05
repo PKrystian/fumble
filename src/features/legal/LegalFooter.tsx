@@ -8,7 +8,7 @@ import { releaseAnchor } from './changelog';
 export function LegalFooter() {
   const { t } = useT();
   return (
-    <footer className="border-t border-ink-700 px-4 py-6 text-sm text-ink-300 sm:px-6">
+    <footer className="border-t border-ink-700 px-4 py-6 text-sm text-ink-300 sm:px-6 print:hidden">
       <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-3">
         <section>
           <h2 className="section-title text-ink-50">Fumble</h2>

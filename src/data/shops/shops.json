@@ -1,0 +1,275 @@
+{
+  "keepers": {
+    "first": [
+      "Alaric",
+      "Brynn",
+      "Corwin",
+      "Dagny",
+      "Elowen",
+      "Fenwick",
+      "Gilda",
+      "Hobart",
+      "Isolde",
+      "Jorund",
+      "Kestrel",
+      "Lorcan",
+      "Maelis",
+      "Nim",
+      "Orsolya",
+      "Pell",
+      "Quill",
+      "Rowena",
+      "Sable",
+      "Tamsin",
+      "Ulric",
+      "Vesna",
+      "Wendel",
+      "Yara",
+      "Zephyr"
+    ],
+    "last": [
+      "Ashdown",
+      "Brightwater",
+      "Coppervein",
+      "Dunmore",
+      "Emberly",
+      "Fairwind",
+      "Greystone",
+      "Hollowell",
+      "Ironfoot",
+      "Larkspur",
+      "Mossbridge",
+      "Nettlefield",
+      "Oakhart",
+      "Quickfingers",
+      "Ravensworth",
+      "Stoutbarrel",
+      "Thornfield",
+      "Underbough",
+      "Whitlock",
+      "Yarrow"
+    ]
+  },
+  "traits": [
+    "a gruff dwarf who haggles over every copper",
+    "a cheerful halfling who offers tea to every customer",
+    "an elderly elf who remembers when the town was a forest",
+    "a nervous gnome who keeps checking the locks",
+    "a retired adventurer with a wooden leg and many stories",
+    "a tiefling who speaks softly and never forgets a face",
+    "a dragonborn who weighs every coin on a tiny scale",
+    "a human widow who runs the place with iron discipline",
+    "a half-orc who quotes poetry while working",
+    "a twin pair of goblins who finish each other's sentences",
+    "a young apprentice minding the counter while the master is away",
+    "a goliath who has to duck under every doorway"
+  ],
+  "signs": [
+    "Silver Owl",
+    "Golden Griffon",
+    "Drunken Dragon",
+    "Laughing Lantern",
+    "Crooked Crown",
+    "Wandering Star",
+    "Rusty Anvil",
+    "Sleeping Bear",
+    "Blue Feather",
+    "Copper Kettle",
+    "Black Cat",
+    "Broken Wand",
+    "Gilded Goose",
+    "Hidden Key",
+    "Twin Moons",
+    "Prancing Pony",
+    "Old Oak",
+    "Red Lantern",
+    "Singing Sword",
+    "Lucky Coin"
+  ],
+  "kinds": {
+    "magic": {
+      "word": "Curios",
+      "patterns": ["The {sign}", "{sign} {word}", "{keeper}'s Wonders"],
+      "descriptions": [
+        "Glass cases hum faintly, and every item carries a handwritten tag with its history.",
+        "Shelves crowd floor to ceiling; a mechanical owl watches customers from the rafters.",
+        "The shop smells of ozone and old parchment, and the door chimes in three different keys.",
+        "A velvet curtain hides the rarest wares, shown only to customers the owner trusts."
+      ]
+    },
+    "scrolls": {
+      "word": "Scriptorium",
+      "patterns": [
+        "The {sign} Scriptorium",
+        "{keeper}'s Scrolls and Maps",
+        "The Inked {sign}"
+      ],
+      "descriptions": [
+        "Scrolls rest in honeycomb shelves sorted by school, each sealed with colored wax.",
+        "Maps cover the walls, and copyists work in silence at long desks under enchanted lamps.",
+        "A reading room in the back lets wizards study a scroll before they buy it, for a small fee.",
+        "Every scroll is wrapped in oilcloth, and the owner insists on gloves for browsing."
+      ]
+    },
+    "alchemist": {
+      "word": "Apothecary",
+      "patterns": ["The {sign} Apothecary", "{keeper}'s Remedies", "The Bubbling {sign}"],
+      "descriptions": [
+        "Bottles of every color line the walls, and something always simmers over a blue flame.",
+        "Dried herbs hang from the ceiling, and a cat sleeps beside the ingredient scales.",
+        "The counter is scorched in places, and the owner warns customers not to touch anything.",
+        "Labels are written in a tidy hand, with the antidotes kept closest to the door."
+      ]
+    },
+    "smith": {
+      "word": "Forge",
+      "patterns": ["The {sign} Forge", "{keeper}'s Arms and Armor", "The Ringing {sign}"],
+      "descriptions": [
+        "The forge roars all day, and finished blades hang in neat rows above the anvils.",
+        "Armor stands in the yard like silent guards, polished for anyone passing by.",
+        "Apprentices haul coal while the smith tests every edge on a hanging rope.",
+        "The smithy also repairs gear, and a pile of dented shields waits by the door."
+      ]
+    },
+    "general": {
+      "word": "Supplies",
+      "patterns": ["The {sign} Trading Post", "{keeper}'s Goods", "{sign} Supplies"],
+      "descriptions": [
+        "Barrels, crates, and coils of rope fill every corner; the owner knows where everything is.",
+        "A notice board by the door lists caravans, jobs, and lost pets.",
+        "The store doubles as the local post office and gossip exchange.",
+        "Everything is sold by weight or by count, carefully recorded in a fat ledger."
+      ]
+    },
+    "tavern": {
+      "word": "Inn",
+      "patterns": ["The {sign}", "The {sign} Inn", "{keeper}'s Rest"],
+      "descriptions": [
+        "A roaring hearth, sticky tables, and a bard who knows exactly three songs.",
+        "Lanterns sway from the beams, and the common room smells of stew and pipe smoke.",
+        "The inn is quiet and clean, with private booths for guests who value discretion.",
+        "Travelers of every kind crowd the long tables, swapping news from the road."
+      ]
+    }
+  },
+  "themes": {
+    "none": "",
+    "coastal": "Salt spray and gull cries drift in from the harbor.",
+    "mountain": "Thick stone walls keep out the mountain wind.",
+    "forest": "Roots and vines creep through the walls, and the light is green and soft.",
+    "desert": "Heavy curtains keep out the sand, and water is served before business is discussed.",
+    "arctic": "Furs cover every bench, and a fire burns no matter the season.",
+    "arcane": "Students from the academy argue theory in every corner.",
+    "holy": "A small shrine stands by the door, and prayers are offered before every sale.",
+    "shady": "Nobody gives their real name here, and the back door is always unlocked."
+  },
+  "dishes": {
+    "none": [
+      "Hearty beef stew with fresh bread",
+      "Roast chicken with root vegetables",
+      "Mushroom and barley soup",
+      "Honey cakes with cream"
+    ],
+    "coastal": [
+      "Grilled sea bass with lemon",
+      "Mussels in garlic wine broth",
+      "Smoked eel on rye",
+      "Fisherman's chowder"
+    ],
+    "mountain": [
+      "Goat cheese dumplings",
+      "Roast mountain boar",
+      "Thick lentil soup with bacon",
+      "Pine honey bread"
+    ],
+    "forest": [
+      "Venison pie",
+      "Wild mushroom skewers",
+      "Berry tart with acorn crust",
+      "Rabbit stew with herbs"
+    ],
+    "desert": [
+      "Spiced lamb with dates",
+      "Flatbread with chickpea paste",
+      "Roasted lizard on a skewer",
+      "Cactus fruit salad"
+    ],
+    "arctic": [
+      "Seal fat stew",
+      "Smoked reindeer",
+      "Fish pie with crowberries",
+      "Hot barley porridge with butter"
+    ],
+    "arcane": [
+      "Color-changing soup",
+      "Floating dumplings",
+      "Spellcrisp pastries",
+      "Truffle risotto with glowing herbs"
+    ],
+    "holy": [
+      "Pilgrim's bread and soup",
+      "Monastery cheese plate",
+      "Roast fowl with blessed herbs",
+      "Honey and almond cake"
+    ],
+    "shady": [
+      "Mystery meat pie",
+      "Fried rat on a stick",
+      "Watery gruel with a surprise",
+      "Leftover stew"
+    ]
+  },
+  "drinks": {
+    "none": ["House ale brewed in the cellar", "Spiced cider"],
+    "coastal": ["Black rum from the islands", "Kelp beer"],
+    "mountain": ["Dwarven stout", "Juniper brandy"],
+    "forest": ["Elderflower wine", "Mead with wild berries"],
+    "desert": ["Mint tea", "Fermented camel milk"],
+    "arctic": ["Hot spiced wine", "Fire whiskey"],
+    "arcane": ["Sparkling mana tonic", "Wine that tastes of your memories"],
+    "holy": ["Monastery ale", "Blessed spring water"],
+    "shady": ["Watered-down gin", "Bootleg brandy"]
+  },
+  "patrons": [
+    "a group of off-duty guards playing dice",
+    "a hooded figure who never touches their drink",
+    "a merchant complaining about bandits on the road",
+    "a pair of newlyweds celebrating with everyone",
+    "a bard looking for a new patron",
+    "a retired soldier telling war stories to anyone who listens",
+    "a noble pretending not to be a noble",
+    "a dwarf arm-wrestling all challengers",
+    "a scholar reading by candlelight",
+    "a band of adventurers back from a bad dungeon",
+    "a fortune teller offering readings for a copper",
+    "a smuggler waiting for a contact"
+  ],
+  "rumors": [
+    "Strange lights were seen over the old cemetery three nights in a row.",
+    "The mayor's daughter ran off with a traveling performer.",
+    "A merchant pays well for anyone willing to escort a caravan through the pass.",
+    "Wolves have been taking sheep, but the tracks are far too large.",
+    "Someone has been buying up all the silver in town.",
+    "An old map to a dwarven vault was sold at the market last week.",
+    "The temple bell rang by itself at midnight.",
+    "A ship came into port with no crew aboard.",
+    "The local wizard has not been seen for a month.",
+    "Thieves have been leaving calling cards with a black feather.",
+    "A noble is hiring discreet people for a delicate job.",
+    "The well water tastes of iron since the earthquake.",
+    "A dragon was spotted flying north of the hills.",
+    "The innkeeper's cellar connects to the old sewers.",
+    "A traveling circus is camped outside the walls, and children have gone missing.",
+    "A knight is looking for a lost family sword."
+  ],
+  "entertainment": [
+    "a bard playing a lute with one broken string",
+    "a knife-throwing contest",
+    "a storyteller with tales of ancient heroes",
+    "a dice game with surprisingly high stakes",
+    "a dancing bear and its nervous handler",
+    "a choir of local farmers",
+    "a puppet show for the children",
+    "an arm-wrestling tournament"
+  ]
+}

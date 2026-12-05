@@ -302,6 +302,10 @@ export function AccessibilityPage() {
           body: t('legal.accessibility.commitmentBody'),
         },
         {
+          heading: t('legal.accessibility.readingHeading'),
+          body: t('legal.accessibility.readingBody'),
+        },
+        {
           heading: t('legal.accessibility.limitsHeading'),
           body: t('legal.accessibility.limitsBody'),
         },

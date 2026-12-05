@@ -11,11 +11,15 @@ import type {
   ConditionEntry,
   ConditionKind,
   CultBoonEntry,
+  DeckCard,
   DeckEntry,
   MasteryEntry,
   TableEntry,
   DeityEntry,
+  FacilityBastion,
   FacilityEntry,
+  FacilityOrder,
+  FacilitySpace,
   FeatEntry,
   GalleryImage,
   HazardEntry,
@@ -756,7 +760,40 @@ export interface RawFacility {
   prerequisite?: Array<Record<string, unknown>>;
   space?: string[];
   orders?: string[];
+  hirelings?: Array<{ exact?: number; min?: number; space?: string }>;
   entries?: Entry[];
+}
+
+const FACILITY_SPACES: FacilitySpace[] = ['cramped', 'roomy', 'vast'];
+const FACILITY_ORDERS: FacilityOrder[] = [
+  'craft',
+  'empower',
+  'harvest',
+  'recruit',
+  'research',
+  'trade',
+];
+
+export function facilityBastion(raw: RawFacility): FacilityBastion {
+  const spaces = FACILITY_SPACES.filter((space) => raw.space?.includes(space));
+  return {
+    basic: raw.facilityType === 'basic',
+    level: typeof raw.level === 'number' ? raw.level : 0,
+    spaces: spaces.length ? spaces : ['roomy'],
+    hirelings: (raw.hirelings ?? []).flatMap((item) => {
+      const count = item.exact ?? item.min;
+      if (typeof count !== 'number') return [];
+      const space = FACILITY_SPACES.find((value) => value === item.space);
+      return [
+        {
+          count,
+          ...(item.exact === undefined ? { min: true } : {}),
+          ...(space ? { space } : {}),
+        },
+      ];
+    }),
+    orders: FACILITY_ORDERS.filter((order) => raw.orders?.includes(order)),
+  };
 }
 
 export function normalizeFacility(
@@ -771,6 +808,7 @@ export function normalizeFacility(
     space: formatStringList(raw.space, locale, 'space'),
     orders: formatStringList(raw.orders, locale, 'orders'),
     entries: raw.entries ?? [],
+    bastion: facilityBastion(raw),
   };
 }
 
@@ -1390,13 +1428,62 @@ export interface RawDeck {
   source: string;
   page?: number;
   srd52?: boolean;
-  cards?: Array<{ uid?: string; count?: number }>;
+  cards?: Array<string | { uid?: string; count?: number; replacement?: boolean }>;
   entries?: Entry[];
 }
 
+export interface RawCard {
+  name: string;
+  source: string;
+  set: string;
+  face?: { href?: { path?: string } };
+  entries?: Entry[];
+  suit?: string;
+  value?: number;
+  valueName?: string;
+}
+
+export function cardKey(name: string, set: string, source: string): string {
+  return `${name}|${set}|${source}`.toLowerCase();
+}
+
 export function normalizeDeck(raw: RawDeck): DeckEntry {
-  const cardCount = (raw.cards ?? []).reduce((sum, c) => sum + (c.count ?? 1), 0);
-  return { ...baseFields(raw), cardCount, entries: raw.entries ?? [] };
+  return normalizeDeckCards(raw, new Map());
+}
+
+export function normalizeDeckCards(
+  raw: RawDeck,
+  cards: ReadonlyMap<string, RawCard>,
+): DeckEntry {
+  const refs = (raw.cards ?? []).map((ref) =>
+    typeof ref === 'string' ? { uid: ref } : ref,
+  );
+  const cardCount = refs.reduce((sum, c) => sum + (c.count ?? 1), 0);
+  const deckCards: DeckCard[] = refs.flatMap((ref) => {
+    const [name = '', set = raw.name, source = raw.source] = (ref.uid ?? '').split('|');
+    const card = cards.get(cardKey(name, set, source));
+    if (!card) return [];
+    const image = card.face?.href?.path;
+    const value =
+      card.valueName ?? (card.value === undefined ? undefined : String(card.value));
+    return [
+      {
+        name: card.name,
+        entries: card.entries ?? [],
+        ...(image ? { image } : {}),
+        ...(card.suit ? { suit: card.suit } : {}),
+        ...(value ? { value } : {}),
+        ...(ref.replacement ? { replacement: true } : {}),
+        ...(ref.count && ref.count > 1 ? { count: ref.count } : {}),
+      },
+    ];
+  });
+  return {
+    ...baseFields(raw),
+    cardCount,
+    ...(deckCards.length ? { cards: deckCards } : {}),
+    entries: raw.entries ?? [],
+  };
 }
 
 export function normalizeVehicle(

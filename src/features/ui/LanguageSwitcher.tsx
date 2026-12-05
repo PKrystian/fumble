@@ -97,13 +97,13 @@ export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
         aria-expanded={open}
         aria-label={t('common.changeLanguage')}
         iconOnly={compact}
-        className={compact ? '' : 'w-full justify-between'}
+        className={compact ? '' : 'w-full justify-start'}
       >
         <span className="flex items-center gap-2">
           <Globe size={16} aria-hidden="true" />
           {!compact && <span>{current.nativeLabel}</span>}
         </span>
-        {!compact && <ChevronDown size={14} aria-hidden="true" />}
+        {!compact && <ChevronDown size={14} className="ml-auto" aria-hidden="true" />}
       </Button>
       {open && (
         <ul

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { localizeEntry, localizeItems } from './localize';
-import type { ClassEntry, CompendiumEntryBase, MonsterEntry } from './types';
+import type { ClassEntry, CompendiumEntryBase, ItemEntry, MonsterEntry } from './types';
 
 function makeEntry(id: string, name: string): CompendiumEntryBase {
   return { id, name, source: 'XPHB', srd: true };
@@ -128,6 +128,24 @@ describe('localizeEntry', () => {
     });
     expect(result.habitat).toBe('{@filter Góry|bestiary|environment=mountain}');
     expect(result._englishHabitat).toBe('Mountain');
+  });
+
+  it('keeps English saving throws and prices next to translated ones', () => {
+    const monster = localizeEntry(
+      { ...makeEntry('ogre', 'Ogre'), saves: 'Str +6, Con +5' } as MonsterEntry,
+      { ogre: { saves: 'Sił +6, Kon +5' } },
+    );
+    expect(monster._englishSaves).toBe('Str +6, Con +5');
+    const item = localizeEntry(
+      { ...makeEntry('rope', 'Rope'), value: '1 gp' } as unknown as ItemEntry,
+      { rope: { value: '1 sz' } },
+    );
+    expect(item._englishValue).toBe('1 gp');
+    const same = localizeEntry(
+      { ...makeEntry('rope', 'Rope'), value: '1 gp' } as unknown as ItemEntry,
+      { rope: { name: 'Lina' } },
+    );
+    expect(same).not.toHaveProperty('_englishValue');
   });
 
   it('merges localized variant fields without losing resolved base items', () => {

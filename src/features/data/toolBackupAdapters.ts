@@ -28,6 +28,24 @@ import {
   spellbookBackupText,
 } from '@/features/spellbook/files';
 import { useSpellbookStore } from '@/features/spellbook/store';
+import {
+  BASTION_BACKUP_FILE,
+  bastionBackupText,
+  parseBastionFile,
+} from '@/features/bastion/files';
+import { useBastionStore } from '@/features/bastion/store';
+import {
+  parseTableFile,
+  TABLE_BACKUP_FILE,
+  tableBackupText,
+} from '@/features/tables/files';
+import { useTablesStore } from '@/features/tables/store';
+import {
+  parsePlanFile,
+  PLAN_BACKUP_FILE,
+  planBackupText,
+} from '@/features/planner/files';
+import { usePlansStore } from '@/features/planner/store';
 
 type Translate = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -53,8 +71,8 @@ export interface ToolBackup {
 }
 
 const soundboardSnapshot = () => {
-  const { tracks, categories } = useSoundboardStore.getState();
-  return { tracks, categories };
+  const { tracks, categories, effects } = useSoundboardStore.getState();
+  return { tracks, categories, effects };
 };
 
 export const TOOL_BACKUPS: ToolBackup[] = [
@@ -104,8 +122,9 @@ export const TOOL_BACKUPS: ToolBackup[] = [
             label: t('soundboard.favorites'),
             value: file.data.tracks.filter((track) => track.favorite).length,
           },
+          { label: t('soundboard.effects.title'), value: file.data.effects.length },
         ],
-        empty: file.data.tracks.length === 0,
+        empty: file.data.tracks.length === 0 && file.data.effects.length === 0,
         apply: () => {
           allowSoundboardReplacement();
           useSoundboardStore.getState().replaceData(file.data);
@@ -274,6 +293,87 @@ export const TOOL_BACKUPS: ToolBackup[] = [
         apply: () => {
           useSpellbookStore.getState().replaceData(file.data);
           return useSpellbookStore.getState().saved;
+        },
+      };
+    },
+  },
+  {
+    id: 'bastions',
+    labelKey: 'nav.bastions',
+    to: '/bastions',
+    countKey: 'data.counts.bastions',
+    scopeKey: 'bastion.importScope',
+    emptyKey: 'bastion.emptyImport',
+    count: () => useBastionStore.getState().data.bastions.length,
+    available: () => !useBastionStore.getState().blocked,
+    download: () =>
+      downloadTextFile(
+        bastionBackupText(useBastionStore.getState().data),
+        BASTION_BACKUP_FILE,
+      ),
+    parse: (text, t) => {
+      const file = parseBastionFile(text);
+      return {
+        exportedAt: file.exportedAt,
+        version: file.version,
+        details: [{ label: t('data.counts.bastions'), value: file.data.bastions.length }],
+        empty: file.data.bastions.length === 0,
+        apply: () => {
+          useBastionStore.getState().replaceData(file.data);
+          return useBastionStore.getState().saved;
+        },
+      };
+    },
+  },
+  {
+    id: 'tables',
+    labelKey: 'nav.tables',
+    to: '/dm/tables',
+    countKey: 'data.counts.tables',
+    scopeKey: 'tables.importScope',
+    emptyKey: 'tables.emptyImport',
+    count: () => useTablesStore.getState().data.tables.length,
+    available: () => !useTablesStore.getState().blocked,
+    download: () =>
+      downloadTextFile(
+        tableBackupText(useTablesStore.getState().data),
+        TABLE_BACKUP_FILE,
+      ),
+    parse: (text, t) => {
+      const file = parseTableFile(text);
+      return {
+        exportedAt: file.exportedAt,
+        version: file.version,
+        details: [{ label: t('data.counts.tables'), value: file.data.tables.length }],
+        empty: file.data.tables.length === 0,
+        apply: () => {
+          useTablesStore.getState().replaceData(file.data);
+          return useTablesStore.getState().saved;
+        },
+      };
+    },
+  },
+  {
+    id: 'plans',
+    labelKey: 'nav.planner',
+    to: '/plans',
+    countKey: 'data.counts.plans',
+    scopeKey: 'planner.importScope',
+    emptyKey: 'planner.emptyImport',
+    count: () => usePlansStore.getState().data.plans.length,
+    available: () => !usePlansStore.getState().blocked,
+    download: () =>
+      downloadTextFile(planBackupText(usePlansStore.getState().data), PLAN_BACKUP_FILE),
+    parse: (text, t) => {
+      const file = parsePlanFile(text);
+      return {
+        exportedAt: file.exportedAt,
+        version: file.version,
+        details: [{ label: t('data.counts.plans'), value: file.data.plans.length }],
+        empty: file.data.plans.length === 0,
+        apply: () => {
+          usePlansStore.getState().replaceData(file.data);
+          return usePlansStore.getState().saved;
         },
       };
     },

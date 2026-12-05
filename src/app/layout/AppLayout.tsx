@@ -5,6 +5,7 @@ import { Menu, Search, X } from 'lucide-react';
 import { RollResultDock } from '@/features/dice/RollResultDock';
 import { ConfirmDialog } from '@/features/ui/ConfirmDialog';
 import { Lightbox } from '@/features/ui/Lightbox';
+import '@/features/ui/readingStore';
 import { useSidebarStore } from '@/features/ui/sidebarStore';
 import { Logo } from '@/features/ui/Logo';
 import { useSearchStore } from '@/features/search/searchStore';
@@ -15,6 +16,7 @@ import { LegalFooter } from '@/features/legal/LegalFooter';
 import { revealApp } from '@/seo/prerendered';
 import { STORAGE_ERROR_EVENT } from '@/features/storage/safeStorage';
 import { useDialogFocus } from '@/features/ui/useDialogFocus';
+import { OfflineNotices } from '@/features/offline/OfflineNotices';
 import { Sidebar } from './Sidebar';
 
 const SearchPalette = lazy(() =>
@@ -145,13 +147,13 @@ export function AppLayout() {
   }, []);
 
   return (
-    <div className="flex h-full">
+    <div className="flex h-full print:block print:h-auto">
       <a href="#main-content" className="skip-link">
         {t('common.skipToContent')}
       </a>
       <aside
         className={[
-          'hidden shrink-0 border-r border-ink-700 bg-ink-900 transition-[width] md:block',
+          'hidden shrink-0 border-r border-ink-700 bg-ink-900 transition-[width] md:block print:hidden',
           collapsed ? 'w-16' : 'w-64',
         ].join(' ')}
       >
@@ -189,8 +191,8 @@ export function AppLayout() {
         </div>
       )}
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-3 border-b border-ink-700 bg-ink-900 px-4 py-3 md:hidden">
+      <div className="flex min-w-0 flex-1 flex-col print:block">
+        <header className="flex items-center gap-3 border-b border-ink-700 bg-ink-900 px-4 py-3 md:hidden print:hidden">
           <Button
             type="button"
             aria-label={mobileOpen ? t('common.closeMenu') : t('common.openMenu')}
@@ -224,7 +226,7 @@ export function AppLayout() {
         <div id="app-scroll" className="app-scroll">
           <main
             id="main-content"
-            className="flex min-h-min min-w-0 flex-col focus:outline-none"
+            className="flex min-h-min min-w-0 flex-col focus:outline-none print:block"
             tabIndex={-1}
           >
             <div className="flex-1">
@@ -247,6 +249,7 @@ export function AppLayout() {
       <Lightbox />
       <ConfirmDialog />
       <StorageNotice />
+      <OfflineNotices />
     </div>
   );
 }

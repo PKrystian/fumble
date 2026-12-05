@@ -12,5 +12,9 @@ These JSON files **must be committed**. CI and the GitHub Pages build do not run
 output here. Regenerate and re-commit whenever the upstream data is updated or new
 categories are added in `scripts/data/build.ts`.
 
+`builder.json` holds the character creator choices (class skills, starting equipment,
+background ability options and feats, species choices). `data:build` writes it at the end;
+`npm run data:builder -- --input <path>` rebuilds only this file from the generated files.
+
 Source: https://github.com/5etools-mirror-3/5etools-src (pinned commit recorded in each
 file's `meta.sourceCommit`).

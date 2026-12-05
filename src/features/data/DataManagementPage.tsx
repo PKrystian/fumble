@@ -17,6 +17,7 @@ import {
 } from '@/features/initiative/model';
 import { useInitiativeStore } from '@/features/initiative/store';
 import { useCharacterStore } from '@/features/character/store';
+import { DdbImportPanel } from './DdbImportPanel';
 import {
   CHARACTERS_KEY,
   parseStoredCharacters,
@@ -57,6 +58,7 @@ import {
 } from './backup';
 import { readBackupReminder, recordFullBackup } from './backupReminder';
 import { ToolBackups } from './ToolBackups';
+import { OfflinePanel } from '@/features/offline/OfflinePanel';
 import {
   SESSIONS_KEY,
   useSessionSaveStatus,
@@ -420,6 +422,10 @@ export function DataManagementPage() {
           </Button>
         </section>
       </div>
+
+      <OfflinePanel />
+
+      <DdbImportPanel />
 
       {!selection && <ToolBackups onChange={() => setCurrent(readCurrent())} />}
       {selection && (

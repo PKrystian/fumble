@@ -1,14 +1,15 @@
 import { useMemo, useRef, useState } from 'react';
-import { Minus, Plus, Trash2 } from 'lucide-react';
+import { IdCard, Minus, Plus, Trash2 } from 'lucide-react';
 import { sourceName } from '@/data/compendium/sources';
 import { Link } from '@/i18n/path';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
 import { OriginalName } from '@/features/ui/OriginalName';
 import { Button, IconButton, Select, TextInput } from '@/features/ui/primitives';
-import { panelClass } from '@/features/ui/styles';
+import { buttonClass, panelClass } from '@/features/ui/styles';
 import { useUrlSearchState } from '@/features/ui/useUrlSearchState';
 import { EncounterCatalog } from './EncounterCatalog';
+import { EncounterLoot } from './EncounterLoot';
 import { useEncounterCatalog } from './useEncounterCatalog';
 import { EncounterDataControls } from './EncounterDataControls';
 import { EncounterLibrary } from './EncounterLibrary';
@@ -24,7 +25,7 @@ import {
   type EncounterCreature,
   type EncounterMonster,
 } from './encounterModel';
-import { partyBudget, rateEncounter, type Difficulty } from './xp';
+import { partyBudget, rateEncounter, type Difficulty, type GeneratedGroup } from './xp';
 
 export function EncounterCalculatorPage() {
   const { t, locale } = useT();
@@ -51,6 +52,7 @@ export function EncounterCalculatorPage() {
       names.get(monster.id) ??
       (locale === 'en' ? monster.original || monster.name : monster.name),
   }));
+  const cardIds = monsters.map((monster) => monster.id).filter((id) => names.has(id));
   const groups = party.map((group) => ({
     count: partyNumber(group.count, ENCOUNTER_COUNT_LIMIT),
     level: partyNumber(group.level, 20),
@@ -95,6 +97,21 @@ export function EncounterCalculatorPage() {
     });
     setFeedback(t('encounter.creatureAdded', { name: creature.name }));
     return true;
+  };
+
+  const generate = (picks: GeneratedGroup<EncounterCreature>[]) => {
+    edit({
+      monsters: picks.map(({ item, count }) => ({ ...item, count, inLair: false })),
+    });
+    setFeedback(
+      t('encounter.generated', {
+        list: picks.map(({ item, count }) => `${count} × ${item.name}`).join(', '),
+        xp: picks
+          .reduce((sum, { xp, count }) => sum + xp * count, 0)
+          .toLocaleString(locale),
+        budget: budget![target].toLocaleString(locale),
+      }),
+    );
   };
 
   const randomCost = (creature: EncounterCreature) => {
@@ -300,6 +317,9 @@ export function EncounterCalculatorPage() {
           add={addMonster}
           remaining={remaining}
           randomCost={randomCost}
+          budget={budget ? budget[target] : null}
+          hasMonsters={monsters.length > 0}
+          generate={generate}
         />
         <section
           className={panelClass('min-w-0 space-y-4 p-4 sm:p-5')}
@@ -314,9 +334,23 @@ export function EncounterCalculatorPage() {
             >
               {t('encounter.monsters')}
             </h2>
-            <Button disabled={!monsters.length} onClick={() => setTransferOpen(true)}>
-              {t('encounter.transferTitle')}
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              {cardIds.length > 0 && (
+                <Link
+                  to={{
+                    pathname: '/dm/monster-cards',
+                    search: `monsters=${cardIds.join(',')}`,
+                  }}
+                  className={buttonClass()}
+                >
+                  <IdCard size={16} aria-hidden="true" />
+                  {t('encounter.monsterCards')}
+                </Link>
+              )}
+              <Button disabled={!monsters.length} onClick={() => setTransferOpen(true)}>
+                {t('encounter.transferTitle')}
+              </Button>
+            </div>
           </div>
           {transferred && (
             <div
@@ -434,6 +468,20 @@ export function EncounterCalculatorPage() {
           )}
         </section>
       </div>
+      <EncounterLoot
+        name={name}
+        party={
+          valid && groups.length
+            ? {
+                size: groups.reduce((sum, group) => sum + group.count!, 0),
+                level: Math.round(
+                  groups.reduce((sum, group) => sum + group.count! * group.level!, 0) /
+                    groups.reduce((sum, group) => sum + group.count!, 0),
+                ),
+              }
+            : null
+        }
+      />
       {transferOpen && (
         <EncounterTransfer
           monsters={roster}

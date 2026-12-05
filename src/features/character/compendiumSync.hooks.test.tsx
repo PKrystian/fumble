@@ -4,7 +4,9 @@ import type { ClassEntry, SpellEntry } from '@/data/compendium/types';
 import {
   useBackgroundEntryPair,
   useClassEntry,
+  resolvePair,
   useClassEntryPair,
+  useClassLists,
   useSpeciesEntryPair,
   useSpellIndex,
 } from './compendiumSync';
@@ -63,6 +65,14 @@ describe('compendium entry hooks', () => {
     expect(result.current.english).toBe(englishClass);
     expect(mocks.loadLocalizedItems).toHaveBeenCalledWith('classes', mocks.load, 'pl');
     expect(mocks.loadLocalizedItems).toHaveBeenCalledWith('classes', mocks.load, 'en');
+  });
+
+  it('loads class lists once and resolves several classes from them', async () => {
+    const { result } = renderHook(() => useClassLists());
+    await waitFor(() => expect(result.current.ready).toBe(true));
+    expect(result.current.localized).toEqual([localizedClass]);
+    expect(resolvePair(result.current, 'wizard').english).toBe(englishClass);
+    expect(resolvePair(result.current, '')).toMatchObject({ localized: undefined });
   });
 
   it('supports localized and legacy English names', async () => {

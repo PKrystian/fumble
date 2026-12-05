@@ -227,6 +227,7 @@ export function SpellbookListPage() {
             subclass: '',
             level: 1,
             modifier: 3,
+            multiclass: [],
           }}
           catalog={catalog}
           status={status}

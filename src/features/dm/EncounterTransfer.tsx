@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
+import { lairCombatant, withMonsterCombat } from '@/features/initiative/monsterCombatant';
 import { useInitiativeStore } from '@/features/initiative/store';
 import { Button, IconButton } from '@/features/ui/primitives';
 import { useDialogFocus } from '@/features/ui/useDialogFocus';
@@ -23,20 +24,34 @@ export function EncounterTransfer({ monsters, onClose, onTransfer }: Props) {
 
   const submit = () => {
     const added = useInitiativeStore.getState().addCombatants(
-      selected.flatMap((monster) =>
-        Array.from({ length: monster.count }, (_, index) => ({
-          name:
-            monster.count === 1
-              ? monster.name
-              : t('encounter.numberedCreature', { name: monster.name, n: index + 1 }),
-          initiative: monster.initiative,
-          ac: monster.ac,
-          hpCurrent: monster.hp,
-          hpMax: monster.hp,
-          conditions: '',
-          isPlayer: false,
-        })),
-      ),
+      selected.flatMap((monster) => [
+        ...Array.from({ length: monster.count }, (_, index) =>
+          withMonsterCombat(
+            {
+              name:
+                monster.count === 1
+                  ? monster.name
+                  : t('encounter.numberedCreature', {
+                      name: monster.name,
+                      n: index + 1,
+                    }),
+              initiative: monster.initiative,
+              initiativeBonus: monster.initiativeBonus ?? null,
+              initiativeMode: monster.initiativeMode ?? 'normal',
+              ac: monster.ac,
+              hpCurrent: monster.hp,
+              hpMax: monster.hp,
+              conditions: '',
+              isPlayer: false,
+            },
+            monster.combat,
+            monster.inLair,
+          ),
+        ),
+        ...(monster.inLair && monster.combat?.lairActions
+          ? [lairCombatant(t('initiative.lairName', { name: monster.name }))]
+          : []),
+      ]),
     );
     if (added) onTransfer(count, useInitiativeStore.getState().status === 'saved');
     else setError(true);
@@ -73,6 +88,9 @@ export function EncounterTransfer({ monsters, onClose, onTransfer }: Props) {
                 monster.initiative === null
                   ? null
                   : t('initiative.init') + ' ' + monster.initiative,
+                monster.initiativeMode && monster.initiativeMode !== 'normal'
+                  ? t('initiative.modes.' + monster.initiativeMode)
+                  : null,
               ].filter((value) => value !== null);
               return (
                 <li key={monster.id} className="rounded-lg border border-ink-700 p-2">

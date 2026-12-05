@@ -1,7 +1,8 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { formatMonsterCrDisplay } from '@/data/transform/format';
+import { useDialogStore } from '@/features/ui/confirmStore';
 import { emptyEncounterData } from './encounterModel';
 import { useEncounterStore } from './encounterStore';
 import { EncounterCalculatorPage } from './EncounterCalculatorPage';
@@ -182,6 +183,62 @@ describe('EncounterCalculatorPage', () => {
     expect(screen.getByText('Pozostało 450 PD')).toBeVisible();
     fireEvent.click(screen.getByRole('button', { name: 'Dodaj losowego potwora' }));
     expect(screen.getByText(/Żadne pasujące stworzenie/)).toBeVisible();
+  });
+
+  it('links the known monsters of the encounter to monster cards', () => {
+    mocks.items = [monster('goblin', 'Goblin'), monster('wolf', 'Wolf')];
+    renderPage();
+    expect(screen.queryByRole('link', { name: 'Monster cards' })).toBeNull();
+    search('goblin');
+    add('Goblin');
+    search('wolf');
+    add('Wolf');
+    expect(screen.getByRole('link', { name: 'Monster cards' })).toHaveAttribute(
+      'href',
+      '/dm/monster-cards/?monsters=goblin,wolf',
+    );
+  });
+
+  it('generates a whole encounter for the target difficulty', async () => {
+    mocks.items = [
+      { ...monster('goblin-boss', 'Goblin Boss', '1'), creatureType: 'Fey (Goblinoid)' },
+      { ...monster('goblin', 'Goblin', '1/4'), creatureType: 'Fey (Goblinoid)' },
+      { ...monster('wolf', 'Wolf', '1/4'), creatureType: 'Beast' },
+      { ...monster('baron', 'Baron', '1/4'), source: 'CoS' },
+    ];
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    renderPage();
+    fireEvent.change(screen.getByLabelText('Style'), { target: { value: 'leader' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Generate encounter' }));
+    expect(
+      screen.getByText('Generated 1 × Goblin Boss, 4 × Goblin: 400 of 400 XP.'),
+    ).toBeVisible();
+    expect(useEncounterStore.getState().data.draft.monsters).toHaveLength(2);
+    fireEvent.change(screen.getByLabelText('Style'), { target: { value: 'horde' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Generate encounter' }));
+    await act(async () => useDialogStore.getState().respond(false));
+    expect(useEncounterStore.getState().data.draft.monsters[0]!.id).toBe('goblin-boss');
+    fireEvent.click(screen.getByLabelText('Include named characters from adventures'));
+    fireEvent.click(screen.getByRole('button', { name: 'Generate encounter' }));
+    await act(async () => useDialogStore.getState().respond(true));
+    expect(
+      useEncounterStore.getState().data.draft.monsters.map((item) => item.id),
+    ).not.toContain('goblin-boss');
+    search('zzz');
+    fireEvent.click(screen.getByRole('button', { name: 'Generate encounter' }));
+    await act(async () => useDialogStore.getState().respond(true));
+    expect(
+      screen.getByText(
+        'No monsters in this selection fit the budget. Clear the search or choose another habitat.',
+      ),
+    ).toBeVisible();
+    fireEvent.change(screen.getByLabelText('Style'), { target: { value: 'solo' } });
+    expect(screen.queryByText(/No monsters in this selection/)).toBeNull();
+    fireEvent.click(screen.getByLabelText('Include named characters from adventures'));
+    fireEvent.change(screen.getByRole('spinbutton', { name: 'Count' }), {
+      target: { value: '-1' },
+    });
+    expect(screen.getByRole('button', { name: 'Generate encounter' })).toBeDisabled();
   });
 
   it('offers retry on load error and explains a missing linked creature', () => {

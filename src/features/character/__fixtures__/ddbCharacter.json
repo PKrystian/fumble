@@ -1,0 +1,242 @@
+{
+  "id": 1,
+  "success": true,
+  "message": "Character successfully received.",
+  "data": {
+    "id": 12345678,
+    "name": "Thalia Brightwood",
+    "inspiration": true,
+    "baseHitPoints": 24,
+    "bonusHitPoints": 0,
+    "overrideHitPoints": null,
+    "removedHitPoints": 5,
+    "temporaryHitPoints": 3,
+    "stats": [
+      { "id": 1, "value": 8 },
+      { "id": 2, "value": 14 },
+      { "id": 3, "value": 13 },
+      { "id": 4, "value": 15 },
+      { "id": 5, "value": 12 },
+      { "id": 6, "value": 10 }
+    ],
+    "bonusStats": [
+      { "id": 1, "value": null },
+      { "id": 2, "value": null },
+      { "id": 3, "value": null },
+      { "id": 4, "value": null },
+      { "id": 5, "value": null },
+      { "id": 6, "value": null }
+    ],
+    "overrideStats": [
+      { "id": 1, "value": null },
+      { "id": 2, "value": null },
+      { "id": 3, "value": null },
+      { "id": 4, "value": null },
+      { "id": 5, "value": null },
+      { "id": 6, "value": null }
+    ],
+    "race": {
+      "fullName": "High Elf",
+      "baseRaceName": "Elf",
+      "weightSpeeds": {
+        "normal": { "walk": 30, "fly": 0, "burrow": 0, "swim": 0, "climb": 0 }
+      }
+    },
+    "background": { "definition": { "name": "Sage" } },
+    "classes": [
+      {
+        "level": 4,
+        "isStartingClass": true,
+        "hitDiceUsed": 1,
+        "definition": { "name": "Wizard", "hitDice": 6, "spellCastingAbilityId": 4 },
+        "subclassDefinition": { "name": "Evoker" }
+      },
+      {
+        "level": 1,
+        "isStartingClass": false,
+        "hitDiceUsed": 0,
+        "definition": { "name": "Fighter", "hitDice": 10, "spellCastingAbilityId": null },
+        "subclassDefinition": null
+      }
+    ],
+    "modifiers": {
+      "race": [
+        { "type": "bonus", "subType": "dexterity-score", "value": 2 },
+        {
+          "type": "proficiency",
+          "subType": "perception",
+          "friendlySubtypeName": "Perception"
+        },
+        { "type": "language", "subType": "elvish", "friendlySubtypeName": "Elvish" }
+      ],
+      "class": [
+        {
+          "type": "proficiency",
+          "subType": "intelligence-saving-throws",
+          "friendlySubtypeName": "Intelligence Saving Throws"
+        },
+        {
+          "type": "proficiency",
+          "subType": "wisdom-saving-throws",
+          "friendlySubtypeName": "Wisdom Saving Throws"
+        },
+        { "type": "proficiency", "subType": "arcana", "friendlySubtypeName": "Arcana" },
+        { "type": "expertise", "subType": "arcana", "friendlySubtypeName": "Arcana" },
+        {
+          "type": "proficiency",
+          "subType": "simple-weapons",
+          "friendlySubtypeName": "Simple Weapons"
+        },
+        {
+          "type": "proficiency",
+          "subType": "light-armor",
+          "friendlySubtypeName": "Light Armor"
+        },
+        { "type": "bonus", "subType": "intelligence-score", "value": 2 }
+      ],
+      "background": [
+        { "type": "proficiency", "subType": "history", "friendlySubtypeName": "History" },
+        {
+          "type": "proficiency",
+          "subType": "calligraphers-supplies",
+          "friendlySubtypeName": "Calligrapher's Supplies"
+        },
+        { "type": "language", "subType": "common", "friendlySubtypeName": "Common" }
+      ],
+      "item": [{ "type": "bonus", "subType": "strength-score", "value": 10 }],
+      "feat": []
+    },
+    "inventory": [
+      {
+        "quantity": 1,
+        "equipped": true,
+        "isAttuned": false,
+        "definition": {
+          "name": "Quarterstaff",
+          "filterType": "Weapon",
+          "attackType": 1,
+          "damage": { "diceString": "1d6" },
+          "damageType": "Bludgeoning",
+          "properties": [{ "name": "Versatile" }],
+          "weight": 4,
+          "type": "Quarterstaff",
+          "rarity": "Common",
+          "canAttune": false
+        }
+      },
+      {
+        "quantity": 1,
+        "equipped": true,
+        "isAttuned": false,
+        "definition": {
+          "name": "Light Crossbow",
+          "filterType": "Weapon",
+          "attackType": 2,
+          "range": 80,
+          "longRange": 320,
+          "damage": { "diceString": "1d8" },
+          "damageType": "Piercing",
+          "properties": [{ "name": "Ammunition" }, { "name": "Loading" }],
+          "weight": 5,
+          "type": "Crossbow",
+          "rarity": "Common"
+        }
+      },
+      {
+        "quantity": 1,
+        "equipped": true,
+        "isAttuned": false,
+        "definition": {
+          "name": "Leather Armor",
+          "filterType": "Armor",
+          "armorTypeId": 1,
+          "armorClass": 11,
+          "weight": 10,
+          "type": "Light Armor",
+          "rarity": "Common"
+        }
+      },
+      {
+        "quantity": 1,
+        "equipped": false,
+        "isAttuned": true,
+        "definition": {
+          "name": "Ring of Protection",
+          "filterType": "Ring",
+          "canAttune": true,
+          "weight": 0,
+          "type": "Ring",
+          "rarity": "Rare"
+        }
+      },
+      {
+        "quantity": 1,
+        "equipped": false,
+        "definition": {
+          "name": "Backpack",
+          "filterType": "Other Gear",
+          "isContainer": true,
+          "weight": 5
+        }
+      }
+    ],
+    "currencies": { "cp": 12, "sp": 3, "gp": 45, "ep": 0, "pp": 1 },
+    "classSpells": [
+      {
+        "characterClassId": 1,
+        "spells": [
+          {
+            "prepared": false,
+            "alwaysPrepared": false,
+            "definition": { "name": "Fire Bolt", "level": 0, "concentration": false }
+          },
+          {
+            "prepared": true,
+            "definition": { "name": "Magic Missile", "level": 1, "concentration": false }
+          },
+          {
+            "prepared": false,
+            "definition": { "name": "Detect Magic", "level": 1, "concentration": true }
+          },
+          {
+            "prepared": true,
+            "definition": { "name": "Homebrew Zap", "level": 2, "concentration": false }
+          }
+        ]
+      }
+    ],
+    "spells": {
+      "race": [{ "definition": { "name": "Prestidigitation", "level": 0 } }],
+      "class": [],
+      "feat": [],
+      "item": null
+    },
+    "feats": [
+      {
+        "definition": { "name": "Alert", "description": "<p>Always on the lookout.</p>" }
+      },
+      {
+        "definition": {
+          "name": "Cool Homebrew Feat",
+          "description": "<p>Line one</p><p>Line &amp; two</p>"
+        }
+      }
+    ],
+    "conditions": [
+      { "id": 12, "level": null },
+      { "id": 4, "level": 2 }
+    ],
+    "deathSaves": { "failCount": 1, "successCount": 2 },
+    "traits": {
+      "personalityTraits": "Curious.",
+      "ideals": "Knowledge.",
+      "bonds": "",
+      "flaws": "Arrogant."
+    },
+    "notes": {
+      "backstory": "<p>Grew up in a library.</p>",
+      "allies": "",
+      "otherNotes": null
+    }
+  }
+}

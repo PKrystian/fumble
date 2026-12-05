@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Copy, ExternalLink } from 'lucide-react';
-import type { FeatEntry } from '@/data/compendium/types';
+import { localizeCompendiumValue } from '@/data/compendium/localizeValue';
+import type { BoonEntry, FeatEntry } from '@/data/compendium/types';
 import { normalizeSearchText } from '@/data/compendium/searchText';
 import { Button, SearchField } from '@/features/ui/primitives';
 import { Link } from '@/i18n/path';
@@ -8,9 +9,17 @@ import { useT } from '@/i18n/useT';
 import { uid, type FeatureItem } from './model';
 import { TextArea, TextField } from './fields';
 import { CompendiumPicker } from './CompendiumPicker';
+import { boonRow, featRow } from './compendiumRows';
 import type { SectionProps } from './sections';
 import { AddButton, RemoveButton, RemovedNotice } from './rows';
 import { focusNewRow, useRowRemoval } from './rowRemoval';
+
+function compendiumLink(feature: FeatureItem): string | null {
+  if (feature.featId) return `/compendium/feats/${feature.featId}`;
+  if (feature.boonId) return `/compendium/boons/${feature.boonId}`;
+  if (feature.optionId) return `/compendium/charoptions/${feature.optionId}`;
+  return null;
+}
 
 function matchesFeature(feature: FeatureItem, term: string) {
   return [feature.name, feature.source, feature.notes].some((value) =>
@@ -19,7 +28,8 @@ function matchesFeature(feature: FeatureItem, term: string) {
 }
 
 export function FeaturesTab({ character, update }: SectionProps) {
-  const { t } = useT();
+  const { t, locale } = useT();
+  const boonType = (type: string) => localizeCompendiumValue(type, locale, 'boonType')!;
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState<string | null>(null);
   const removal = useRowRemoval(character, 'features', update);
@@ -44,13 +54,7 @@ export function FeaturesTab({ character, update }: SectionProps) {
     update({
       features: [
         ...character.features,
-        {
-          id: uid(),
-          name: entry.name,
-          source: t('character.sheet.featuresTab.featSource'),
-          notes: '',
-          featId: entry.id,
-        },
+        featRow(entry, t('character.sheet.featuresTab.featSource')),
       ],
     });
   const copy = (feature: FeatureItem) => {
@@ -95,6 +99,20 @@ export function FeaturesTab({ character, update }: SectionProps) {
           placeholder={t('character.sheet.featuresTab.addFromCompendium')}
           onPick={(item) => addFromCompendium(item as FeatEntry)}
         />
+        <CompendiumPicker
+          categoryId="boons"
+          label={t('character.sheet.featuresTab.addBoon')}
+          placeholder={t('character.sheet.featuresTab.addBoon')}
+          describe={(item) => boonType((item as BoonEntry).boonType)}
+          onPick={(item) =>
+            update({
+              features: [
+                ...character.features,
+                boonRow('boons', item, boonType((item as BoonEntry).boonType)),
+              ],
+            })
+          }
+        />
         <RemovedNotice name={removal.removed?.name ?? null} onUndo={removal.undo} />
         {shownManual.length === 0 && (
           <p className="empty-state">
@@ -136,11 +154,8 @@ export function FeaturesTab({ character, update }: SectionProps) {
                 rows={3}
                 placeholder={t('character.sheet.featuresTab.descPlaceholder')}
               />
-              {feature.featId && (
-                <Link
-                  to={`/compendium/feats/${feature.featId}`}
-                  className="back-link mb-0 self-start"
-                >
+              {compendiumLink(feature) && (
+                <Link to={compendiumLink(feature)!} className="back-link mb-0 self-start">
                   <ExternalLink size={14} aria-hidden="true" />
                   {t('character.sheet.featuresTab.openFeat', { name: feature.name })}
                 </Link>

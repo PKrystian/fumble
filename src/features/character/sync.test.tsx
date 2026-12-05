@@ -1,4 +1,5 @@
 import { renderHook, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { LEGACY_SYNC, createCharacter, type Character } from './model';
 import {
@@ -15,11 +16,17 @@ const mocks = vi.hoisted(() => ({
   sync: vi.fn(),
 }));
 
+const lists = vi.hoisted(() => ({
+  ready: { localized: [], english: [], ready: true },
+  waiting: { localized: [], english: [], ready: false },
+}));
+
 vi.mock('./compendiumSync', () => ({
-  useClassEntryPair: (value: string) => ({
-    localized: value ? { name: 'Barbarian' } : undefined,
-    english: value ? { name: 'Barbarian' } : undefined,
-    ready: mocks.ready,
+  useClassLists: () => (mocks.ready ? lists.ready : lists.waiting),
+  resolvePair: (state: { ready: boolean }, value: string) => ({
+    localized: value ? { name: value === 'wizard' ? 'Wizard' : 'Barbarian' } : undefined,
+    english: value ? { name: value === 'wizard' ? 'Wizard' : 'Barbarian' } : undefined,
+    ready: !value || state.ready,
   }),
   useSpeciesEntryPair: () => ({ localized: undefined, english: undefined, ready: true }),
   useBackgroundEntryPair: () => ({
@@ -117,7 +124,10 @@ describe('class synchronization', () => {
     const character = hero();
     const { result, rerender } = renderHook(
       ({ value }: { value: Character | undefined }) => useSheetSync(value, update),
-      { initialProps: { value: character as Character | undefined } },
+      {
+        initialProps: { value: character as Character | undefined },
+        wrapper: MemoryRouter,
+      },
     );
     await waitFor(() => expect(update).toHaveBeenCalled());
     expect(result.current).toEqual({ computed, ready: true });
@@ -132,9 +142,39 @@ describe('class synchronization', () => {
   it('waits for compendium data', () => {
     mocks.spellsReady = false;
     const update = vi.fn();
-    const { result } = renderHook(() => useSheetSync(hero(), update));
+    const { result } = renderHook(() => useSheetSync(hero(), update), {
+      wrapper: MemoryRouter,
+    });
     expect(result.current.ready).toBe(false);
     expect(update).not.toHaveBeenCalled();
     expect(mocks.sync).not.toHaveBeenCalled();
+  });
+
+  it('waits for class data and passes extra classes with proficiency labels', async () => {
+    mocks.ready = false;
+    const update = vi.fn();
+    const character = hero({
+      multiclass: [{ id: 'm', className: 'wizard', subclass: '', level: 2 }],
+      level: 3,
+    });
+    const { result, rerender } = renderHook(
+      ({ ready }: { ready: boolean }) => {
+        mocks.ready = ready;
+        return useSheetSync(character, update);
+      },
+      { initialProps: { ready: false }, wrapper: MemoryRouter },
+    );
+    expect(result.current.ready).toBe(false);
+    rerender({ ready: true });
+    await waitFor(() => expect(update).toHaveBeenCalled());
+    const mechanics = mocks.sync.mock.calls[0]![5];
+    expect(mechanics.multiclass).toEqual([
+      expect.objectContaining({ level: 2, cls: { name: 'Wizard' } }),
+    ]);
+    expect(mechanics.proficiencyLabels).toMatchObject({
+      light: 'Light',
+      shields: 'Shield',
+    });
+    expect(syncSignature(character)).toContain('wizard');
   });
 });

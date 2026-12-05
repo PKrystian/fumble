@@ -1,0 +1,236 @@
+{
+  "traits": [
+    "gburowaty krasnolud, który targuje się o każdy miedziak",
+    "pogodny niziołek, który częstuje herbatą każdego klienta",
+    "wiekowa elfka, która pamięta, gdy w miejscu miasta rósł las",
+    "nerwowy gnom, który co chwilę sprawdza zamki",
+    "emerytowany poszukiwacz przygód z drewnianą nogą i masą opowieści",
+    "diablę, które mówi cicho i nigdy nie zapomina twarzy",
+    "drakon, który waży każdą monetę na malutkiej wadze",
+    "ludzka wdowa, która prowadzi interes z żelazną dyscypliną",
+    "półork, który przy pracy cytuje poezję",
+    "para bliźniaczych goblinów, które kończą za siebie zdania",
+    "młody czeladnik pilnujący lady pod nieobecność mistrza",
+    "goliat, który musi schylać się w każdych drzwiach"
+  ],
+  "signs": [
+    "Srebrną Sową",
+    "Złotym Gryfem",
+    "Pijanym Smokiem",
+    "Roześmianą Latarnią",
+    "Krzywą Koroną",
+    "Wędrowną Gwiazdą",
+    "Zardzewiałym Kowadłem",
+    "Śpiącym Niedźwiedziem",
+    "Błękitnym Piórem",
+    "Miedzianym Kociołkiem",
+    "Czarnym Kotem",
+    "Złamaną Różdżką",
+    "Złotą Gęsią",
+    "Ukrytym Kluczem",
+    "Bliźniaczymi Księżycami",
+    "Brykającym Kucykiem",
+    "Starym Dębem",
+    "Czerwoną Latarnią",
+    "Śpiewającym Mieczem",
+    "Szczęśliwą Monetą"
+  ],
+  "kinds": {
+    "magic": {
+      "word": "Osobliwości",
+      "patterns": ["Pod {sign}", "{word} pod {sign}", "Cudowności mistrza {keeper}"],
+      "descriptions": [
+        "Szklane gabloty cicho brzęczą, a każdy przedmiot ma odręczną metkę z historią.",
+        "Półki sięgają od podłogi do sufitu, a z belek klientów obserwuje mechaniczna sowa.",
+        "W sklepie pachnie ozonem i starym pergaminem, a dzwonek u drzwi dzwoni w trzech tonacjach.",
+        "Za aksamitną kotarą leżą najrzadsze towary, pokazywane tylko zaufanym klientom."
+      ]
+    },
+    "scrolls": {
+      "word": "Skryptorium",
+      "patterns": [
+        "Skryptorium pod {sign}",
+        "Zwoje i mapy mistrza {keeper}",
+        "Zwoje i mapy pod {sign}"
+      ],
+      "descriptions": [
+        "Zwoje leżą w półkach jak plaster miodu, posortowane według szkół i zapieczętowane kolorowym woskiem.",
+        "Ściany pokrywają mapy, a kopiści pracują w ciszy przy długich pulpitach pod zaczarowanymi lampami.",
+        "Na zapleczu jest czytelnia, w której czarodzieje mogą za niewielką opłatą przestudiować zwój przed zakupem.",
+        "Każdy zwój jest owinięty ceratą, a właściciel każe przeglądać towar w rękawiczkach."
+      ]
+    },
+    "alchemist": {
+      "word": "Apteka",
+      "patterns": [
+        "Apteka pod {sign}",
+        "Remedia mistrza {keeper}",
+        "Pod Bulgoczącym Kotłem"
+      ],
+      "descriptions": [
+        "Ściany zdobią butelki w każdym kolorze, a nad niebieskim płomieniem zawsze coś się warzy.",
+        "Z sufitu zwisają suszone zioła, a obok wagi na składniki śpi kot.",
+        "Lada jest miejscami osmalona, a właściciel ostrzega, by niczego nie dotykać.",
+        "Etykiety są starannie wypisane, a odtrutki stoją najbliżej drzwi."
+      ]
+    },
+    "smith": {
+      "word": "Kuźnia",
+      "patterns": [
+        "Kuźnia pod {sign}",
+        "Broń i zbroje mistrza {keeper}",
+        "Pod Dzwoniącym Kowadłem"
+      ],
+      "descriptions": [
+        "Palenisko huczy cały dzień, a gotowe ostrza wiszą równymi rzędami nad kowadłami.",
+        "Zbroje stoją na podwórzu jak milczący strażnicy, wypolerowane na pokaz.",
+        "Czeladnicy dźwigają węgiel, a kowal sprawdza każde ostrze na wiszącej linie.",
+        "Kuźnia naprawia też sprzęt, a przy drzwiach czeka sterta wgniecionych tarcz."
+      ]
+    },
+    "general": {
+      "word": "Zaopatrzenie",
+      "patterns": [
+        "Faktoria pod {sign}",
+        "Towary mistrza {keeper}",
+        "Zaopatrzenie pod {sign}"
+      ],
+      "descriptions": [
+        "Beczki, skrzynie i zwoje lin wypełniają każdy kąt, a właściciel wie, gdzie co leży.",
+        "Przy drzwiach wisi tablica z ogłoszeniami o karawanach, robocie i zaginionych zwierzakach.",
+        "Sklep służy też za miejscową pocztę i giełdę plotek.",
+        "Wszystko sprzedaje się na wagę albo na sztuki, starannie zapisując w grubej księdze."
+      ]
+    },
+    "tavern": {
+      "word": "Zajazd",
+      "patterns": ["Karczma pod {sign}", "Zajazd pod {sign}", "Gospoda mistrza {keeper}"],
+      "descriptions": [
+        "Huczący kominek, lepkie stoły i bard, który zna dokładnie trzy piosenki.",
+        "Z belek zwisają kołyszące się latarnie, a w izbie pachnie gulaszem i fajkowym dymem.",
+        "Zajazd jest cichy i czysty, z osobnymi lożami dla gości ceniących dyskrecję.",
+        "Przy długich stołach tłoczą się podróżni wszelkiej maści i wymieniają wieści z traktu."
+      ]
+    }
+  },
+  "themes": {
+    "none": "",
+    "coastal": "Z portu dolatują słona bryza i krzyk mew.",
+    "mountain": "Grube kamienne mury chronią przed górskim wiatrem.",
+    "forest": "Korzenie i pnącza przerastają ściany, a światło jest zielone i miękkie.",
+    "desert": "Ciężkie zasłony chronią przed piaskiem, a wodę podaje się, zanim zacznie się rozmowa o interesach.",
+    "arctic": "Każda ława jest okryta futrem, a ogień płonie bez względu na porę roku.",
+    "arcane": "W każdym kącie studenci z akademii spierają się o teorię magii.",
+    "holy": "Przy drzwiach stoi mała kapliczka, a przed każdą transakcją odmawia się modlitwę.",
+    "shady": "Nikt nie podaje tu prawdziwego imienia, a tylne drzwi są zawsze otwarte."
+  },
+  "dishes": {
+    "none": [
+      "Sycący gulasz wołowy ze świeżym chlebem",
+      "Pieczony kurczak z warzywami korzeniowymi",
+      "Zupa grzybowa z kaszą",
+      "Miodowe ciastka ze śmietaną"
+    ],
+    "coastal": [
+      "Grillowany labraks z cytryną",
+      "Małże w bulionie z czosnkiem i winem",
+      "Wędzony węgorz na żytnim chlebie",
+      "Rybacka zupa rybna"
+    ],
+    "mountain": [
+      "Pierogi z kozim serem",
+      "Pieczony górski dzik",
+      "Gęsta zupa z soczewicy z boczkiem",
+      "Chleb na miodzie spadziowym"
+    ],
+    "forest": [
+      "Pasztet z dziczyzny",
+      "Szaszłyki z leśnych grzybów",
+      "Tarta jagodowa na żołędziowym spodzie",
+      "Gulasz z królika z ziołami"
+    ],
+    "desert": [
+      "Przyprawiona jagnięcina z daktylami",
+      "Podpłomyk z pastą z ciecierzycy",
+      "Pieczona jaszczurka na patyku",
+      "Sałatka z owoców kaktusa"
+    ],
+    "arctic": [
+      "Gulasz na foczym tłuszczu",
+      "Wędzony renifer",
+      "Pasztet rybny z bażyną",
+      "Gorąca kasza jęczmienna z masłem"
+    ],
+    "arcane": [
+      "Zupa zmieniająca kolor",
+      "Unoszące się pierogi",
+      "Chrupiące ciastka z zaklęciem",
+      "Risotto z truflami i świecącymi ziołami"
+    ],
+    "holy": [
+      "Pielgrzymi chleb i zupa",
+      "Deska klasztornych serów",
+      "Pieczony drób z poświęconymi ziołami",
+      "Ciasto miodowo-migdałowe"
+    ],
+    "shady": [
+      "Pasztecik z niewiadomym mięsem",
+      "Smażony szczur na patyku",
+      "Wodnista kasza z niespodzianką",
+      "Wczorajszy gulasz"
+    ]
+  },
+  "drinks": {
+    "none": ["Domowe piwo warzone w piwnicy", "Korzenny cydr"],
+    "coastal": ["Czarny rum z wysp", "Piwo z wodorostów"],
+    "mountain": ["Krasnoludzki stout", "Jałowcówka"],
+    "forest": ["Wino z kwiatu bzu", "Miód pitny z leśnymi owocami"],
+    "desert": ["Herbata miętowa", "Sfermentowane mleko wielbłądzie"],
+    "arctic": ["Gorące wino z korzeniami", "Ognista whisky"],
+    "arcane": ["Musujący tonik many", "Wino o smaku twoich wspomnień"],
+    "holy": ["Klasztorne piwo", "Poświęcona woda źródlana"],
+    "shady": ["Rozwodniony gin", "Bimber z przemytu"]
+  },
+  "patrons": [
+    "grupka strażników po służbie grająca w kości",
+    "zakapturzona postać, która nie tknęła swojego trunku",
+    "kupiec narzekający na bandytów na trakcie",
+    "para nowożeńców świętująca ze wszystkimi",
+    "bard szukający nowego mecenasa",
+    "stary żołnierz opowiadający wojenne historie każdemu, kto słucha",
+    "szlachcic udający, że nie jest szlachcicem",
+    "krasnolud siłujący się na rękę ze wszystkimi chętnymi",
+    "uczony czytający przy świecy",
+    "drużyna poszukiwaczy przygód po nieudanej wyprawie do lochu",
+    "wróżka oferująca przepowiednie za miedziaka",
+    "przemytnik czekający na kontakt"
+  ],
+  "rumors": [
+    "Przez trzy noce z rzędu nad starym cmentarzem widziano dziwne światła.",
+    "Córka burmistrza uciekła z wędrownym kuglarzem.",
+    "Kupiec dobrze zapłaci każdemu, kto przeprowadzi karawanę przez przełęcz.",
+    "Wilki porywają owce, ale ślady są o wiele za duże.",
+    "Ktoś wykupuje całe srebro w mieście.",
+    "W zeszłym tygodniu na targu sprzedano starą mapę do krasnoludzkiego skarbca.",
+    "Świątynny dzwon zabił sam o północy.",
+    "Do portu wpłynął statek bez żadnej załogi.",
+    "Miejscowego czarodzieja nikt nie widział od miesiąca.",
+    "Złodzieje zostawiają wizytówki z czarnym piórem.",
+    "Szlachcic szuka dyskretnych ludzi do delikatnej roboty.",
+    "Od trzęsienia ziemi woda w studni smakuje żelazem.",
+    "Na północ od wzgórz widziano lecącego smoka.",
+    "Piwnica karczmarza łączy się ze starymi kanałami.",
+    "Za murami obozuje wędrowny cyrk, a dzieci zaczęły znikać.",
+    "Rycerz szuka zaginionego rodowego miecza."
+  ],
+  "entertainment": [
+    "bard grający na lutni z jedną pękniętą struną",
+    "konkurs rzucania nożami",
+    "gawędziarz z opowieściami o dawnych bohaterach",
+    "gra w kości o zaskakująco wysokie stawki",
+    "tańczący niedźwiedź i jego nerwowy treser",
+    "chór miejscowych rolników",
+    "przedstawienie kukiełkowe dla dzieci",
+    "turniej siłowania się na rękę"
+  ]
+}

@@ -1,12 +1,15 @@
 import { createContext, useContext, useEffect, useMemo } from 'react';
 import { LEGACY_SYNC, type Character, type SyncedField } from './model';
+import { useT } from '@/i18n/useT';
 import {
   findSubclassPair,
+  resolvePair,
   syncClassFeatures,
   useBackgroundEntryPair,
-  useClassEntryPair,
+  useClassLists,
   useSpeciesEntryPair,
   useSpellIndex,
+  type ProficiencyLabel,
 } from './compendiumSync';
 
 export const SYNCED_KEYS: Record<SyncedField, keyof Character> = {
@@ -28,6 +31,15 @@ export function syncSignature(character: Character): string {
     character.level,
     character.species,
     character.background,
+    ...(character.multiclass.length
+      ? [
+          character.multiclass.map((entry) => [
+            entry.className,
+            entry.subclass,
+            entry.level,
+          ]),
+        ]
+      : []),
   ]);
 }
 
@@ -94,11 +106,47 @@ export function useSheetSync(
   character: Character | undefined,
   update: (patch: Partial<Character>) => void,
 ): SheetSync {
-  const classPair = useClassEntryPair(character?.className ?? '');
+  const { t } = useT();
+  const classLists = useClassLists();
+  const classPair = resolvePair(classLists, character?.className ?? '');
   const speciesPair = useSpeciesEntryPair(character?.species ?? '');
   const backgroundPair = useBackgroundEntryPair(character?.background ?? '');
   const spells = useSpellIndex();
   const subclassPair = findSubclassPair(classPair, character?.subclass ?? '');
+  const multiclass = character?.multiclass;
+  const proficiencyLabels = useMemo(
+    () =>
+      Object.fromEntries(
+        (
+          [
+            'light',
+            'medium',
+            'shields',
+            'simple',
+            'martial',
+            'shortswords',
+            'thievesTools',
+            'tinkersTools',
+          ] as ProficiencyLabel[]
+        ).map((key) => [key, t(`character.multiclass.proficiencies.${key}`)]),
+      ) as Record<ProficiencyLabel, string>,
+    [t],
+  );
+  const extras = useMemo(
+    () =>
+      (multiclass ?? []).map((entry) => {
+        const pair = resolvePair(classLists, entry.className);
+        const sub = findSubclassPair(pair, entry.subclass);
+        return {
+          level: entry.level,
+          cls: pair.localized,
+          english: pair.english,
+          subclass: sub.localized,
+          englishSubclass: sub.english,
+        };
+      }),
+    [multiclass, classLists],
+  );
   const ready = Boolean(
     character &&
     classPair.ready &&
@@ -121,6 +169,8 @@ export function useSheetSync(
               background: backgroundPair.english,
               subclass: subclassPair.english,
               spellIndex: spells.index,
+              multiclass: extras,
+              proficiencyLabels,
             },
           )
         : null,
@@ -135,6 +185,8 @@ export function useSheetSync(
       backgroundPair.localized,
       backgroundPair.english,
       spells.index,
+      extras,
+      proficiencyLabels,
     ],
   );
 

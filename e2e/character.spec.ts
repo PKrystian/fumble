@@ -1,5 +1,5 @@
 import { createCharacter } from '../src/features/character/model';
-import { expect, test } from './fixtures';
+import { createBlankCharacter, expect, test } from './fixtures';
 
 const key = 'fumble-characters';
 
@@ -16,7 +16,7 @@ test('character sheet keeps manual edits, tracks hit points and rests', async ({
   page,
 }) => {
   await page.goto('/character');
-  await page.getByRole('button', { name: 'New Character' }).first().click();
+  await createBlankCharacter(page);
   await expect(
     page.getByRole('heading', { level: 1, name: 'New Character' }),
   ).toBeVisible();
@@ -51,9 +51,9 @@ test('character sheet keeps manual edits, tracks hit points and rests', async ({
   const amount = page.getByRole('textbox', { name: 'Amount', exact: true });
   await amount.fill('-3');
   await expect(page.getByText('Enter a whole number from 1 to 9999.')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Damage' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Damage', exact: true })).toBeDisabled();
   await amount.fill('12');
-  await page.getByRole('button', { name: 'Damage' }).click();
+  await page.getByRole('button', { name: 'Damage', exact: true }).click();
   const status = page.getByRole('region', { name: 'Character status' });
   await expect(status).toContainText('18/30');
 
@@ -128,7 +128,7 @@ test('character list imports duplicates as copies and undoes deletion', async ({
 
 test('character sheet exports a PDF with Polish characters', async ({ page }) => {
   await page.goto('/pl/character');
-  await page.getByRole('button', { name: 'Nowa postać' }).first().click();
+  await createBlankCharacter(page, 'pl');
   await page.getByRole('textbox', { name: 'Imię', exact: true }).fill('Zofia');
   await page.getByLabel('Klasa', { exact: true }).selectOption({ label: 'Barbarzyńca' });
   await page.getByRole('button', { name: 'Opcje eksportu' }).click();

@@ -13,12 +13,16 @@ const custom: Track = {
 describe('soundboard store', () => {
   beforeEach(() => {
     localStorage.clear();
-    useSoundboardStore.setState({ tracks: [], categories: [...DEFAULT_CATEGORIES] });
+    useSoundboardStore.setState({
+      tracks: [],
+      categories: [...DEFAULT_CATEGORIES],
+      effects: [],
+    });
   });
 
   it('follows changes from another tab while the library is saved', () => {
     const other = JSON.stringify({
-      state: { tracks: [custom], categories: [...DEFAULT_CATEGORIES] },
+      state: { tracks: [custom], categories: [...DEFAULT_CATEGORIES], effects: [] },
       version: SOUNDBOARD_VERSION,
     });
     localStorage.setItem('fumble-soundboard', other);
@@ -33,6 +37,22 @@ describe('soundboard store', () => {
     allowSoundboardReplacement();
   });
 
+  it('adds, edits and removes YouTube effects without touching the others', () => {
+    const store = useSoundboardStore.getState();
+    const first = store.addEffect({ name: 'Boom', videoId: 'jNQXAC9IVRw', start: 1 });
+    const second = store.addEffect({ name: 'Rain', videoId: 'jNQXAC9IVRw', start: 2 });
+    useSoundboardStore
+      .getState()
+      .updateEffect(first, { name: 'Thunder', videoId: 'jNQXAC9IVRw', start: 3, end: 9 });
+    expect(useSoundboardStore.getState().effects).toEqual([
+      { id: first, name: 'Thunder', videoId: 'jNQXAC9IVRw', start: 3, end: 9 },
+      { id: second, name: 'Rain', videoId: 'jNQXAC9IVRw', start: 2 },
+    ]);
+    useSoundboardStore.getState().removeEffect(first);
+    expect(useSoundboardStore.getState().effects.map((effect) => effect.id)).toEqual([
+      second,
+    ]);
+  });
   it('reorders lists and rejects invalid moves', () => {
     const list = ['a', 'b', 'c'];
     expect(reorder(list, 0, 2)).toEqual(['b', 'c', 'a']);

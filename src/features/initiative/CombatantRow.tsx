@@ -1,10 +1,11 @@
 import { useId, useState } from 'react';
-import { ChevronDown, ChevronUp, Pencil, Trash2 } from 'lucide-react';
+import { ChevronDown, ChevronUp, Eye, EyeOff, Pencil, Trash2 } from 'lucide-react';
 import { IconButton, TextInput } from '@/features/ui/primitives';
 import { inputClass, panelClass } from '@/features/ui/styles';
 import { useT } from '@/i18n/useT';
 import { parseCombatStat, statText } from './combatStats';
-import type { Combatant } from './model';
+import { ConditionControls, CounterControls, EffectControls } from './CombatantExtras';
+import { EFFECT_NAME_LIMIT, type Combatant } from './model';
 import { useInitiativeStore } from './store';
 
 export function CombatantRow({
@@ -63,15 +64,25 @@ export function CombatantRow({
             <span className="tabular-nums">
               {t('initiative.init')} {row.initiative ?? t('initiative.unknown')}
             </span>
-            <span className="tabular-nums">
-              {t('initiative.ac')} {row.ac ?? t('initiative.unknown')}
-            </span>
-            <span>{t(row.isPlayer ? 'initiative.pc' : 'initiative.npc')}</span>
+            {!row.lair && (
+              <span className="tabular-nums">
+                {t('initiative.ac')} {row.ac ?? t('initiative.unknown')}
+              </span>
+            )}
+            {row.lair ? (
+              <span className="badge">{t('initiative.lairBadge')}</span>
+            ) : (
+              <span>{t(row.isPlayer ? 'initiative.pc' : 'initiative.npc')}</span>
+            )}
+            {row.initiativeMode && row.initiativeMode !== 'normal' && (
+              <span className="badge">{t('initiative.modes.' + row.initiativeMode)}</span>
+            )}
             {active && (
               <span className="font-semibold text-arcane-200">
                 {t('initiative.active')}
               </span>
             )}
+            {row.hidden && <span className="badge">{t('initiative.hiddenBadge')}</span>}
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-1">
@@ -97,6 +108,18 @@ export function CombatantRow({
           )}
           <IconButton
             size="sm"
+            label={t(row.hidden ? 'initiative.reveal' : 'initiative.hide', { name })}
+            disabled={blocked}
+            onClick={() => updateCombatant(row.id, { hidden: !row.hidden })}
+          >
+            {row.hidden ? (
+              <EyeOff size={16} aria-hidden="true" />
+            ) : (
+              <Eye size={16} aria-hidden="true" />
+            )}
+          </IconButton>
+          <IconButton
+            size="sm"
             label={t('initiative.editCombatant', { name })}
             disabled={blocked}
             onClick={onEdit}
@@ -114,56 +137,84 @@ export function CombatantRow({
           </IconButton>
         </div>
       </div>
-      <div className="grid items-start gap-2 sm:grid-cols-[10rem_minmax(0,1fr)]">
-        <div className="min-w-0 space-y-1">
-          <label className="field-label block" htmlFor={id + '-hp'}>
-            {t('initiative.hp')}
-          </label>
-          <div className="flex items-center gap-2">
-            <TextInput
-              id={id + '-hp'}
-              size="sm"
-              inputMode="numeric"
-              value={hpDraft ?? statText(row.hpCurrent)}
-              placeholder={t('initiative.unknown')}
-              disabled={blocked}
-              aria-label={t('initiative.combatantHp', { name })}
-              aria-invalid={invalid || undefined}
-              aria-describedby={invalid ? id + '-hp-error' : undefined}
-              onChange={(event) => setHpDraft(event.target.value)}
-              onBlur={(event) => commitHp(event.currentTarget.value)}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter') commitHp(event.currentTarget.value);
-                if (event.key === 'Escape') setHpDraft(null);
-              }}
-            />
-            {row.hpMax !== null && (
-              <span className="shrink-0 text-sm text-ink-300 tabular-nums">
-                / {row.hpMax}
-              </span>
-            )}
+      {row.lair ? (
+        <p className="text-sm text-ink-300">{t('initiative.lairHint')}</p>
+      ) : (
+        <>
+          <div className="grid items-start gap-3 sm:grid-cols-[10rem_minmax(0,1fr)]">
+            <div className="min-w-0 space-y-1">
+              <label className="field-label block" htmlFor={id + '-hp'}>
+                {t('initiative.hp')}
+              </label>
+              <div className="flex items-center gap-2">
+                <TextInput
+                  id={id + '-hp'}
+                  size="sm"
+                  inputMode="numeric"
+                  value={hpDraft ?? statText(row.hpCurrent)}
+                  placeholder={t('initiative.unknown')}
+                  disabled={blocked}
+                  aria-label={t('initiative.combatantHp', { name })}
+                  aria-invalid={invalid || undefined}
+                  aria-describedby={invalid ? id + '-hp-error' : undefined}
+                  onChange={(event) => setHpDraft(event.target.value)}
+                  onBlur={(event) => commitHp(event.currentTarget.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter') commitHp(event.currentTarget.value);
+                    if (event.key === 'Escape') setHpDraft(null);
+                  }}
+                />
+                {row.hpMax !== null && (
+                  <span className="shrink-0 text-sm text-ink-300 tabular-nums">
+                    / {row.hpMax}
+                  </span>
+                )}
+              </div>
+              {invalid && (
+                <p className="text-sm text-red-300" id={id + '-hp-error'}>
+                  {t('initiative.invalidStat')}
+                </p>
+              )}
+            </div>
+            <ConditionControls row={row} name={name} blocked={blocked} />
           </div>
-          {invalid && (
-            <p className="text-sm text-red-300" id={id + '-hp-error'}>
-              {t('initiative.invalidStat')}
-            </p>
-          )}
-        </div>
-        <label className="block min-w-0 space-y-1">
-          <span className="field-label">{t('initiative.conditions')}</span>
-          <textarea
-            rows={1}
-            value={row.conditions}
-            disabled={blocked}
-            aria-label={t('initiative.combatantConditions', { name })}
-            placeholder={t('initiative.conditionsPlaceholder')}
-            className={inputClass('block field-sizing-content max-h-40 resize-y', 'sm')}
-            onChange={(event) =>
-              updateCombatant(row.id, { conditions: event.target.value })
-            }
-          />
-        </label>
-      </div>
+          <div className="grid items-start gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <EffectControls row={row} name={name} blocked={blocked} />
+            <div className="min-w-0 space-y-1">
+              <label className="field-label block" htmlFor={id + '-concentration'}>
+                {t('initiative.concentration')}
+              </label>
+              <TextInput
+                id={id + '-concentration'}
+                size="sm"
+                value={row.concentration ?? ''}
+                maxLength={EFFECT_NAME_LIMIT}
+                disabled={blocked}
+                aria-label={t('initiative.concentrationFor', { name })}
+                placeholder={t('initiative.concentrationPlaceholder')}
+                onChange={(event) =>
+                  updateCombatant(row.id, { concentration: event.target.value })
+                }
+              />
+            </div>
+          </div>
+          <CounterControls row={row} name={name} blocked={blocked} />
+        </>
+      )}
+      <label className="block min-w-0 space-y-1">
+        <span className="field-label">{t('initiative.notes')}</span>
+        <textarea
+          rows={1}
+          value={row.conditions}
+          disabled={blocked}
+          aria-label={t('initiative.combatantNotes', { name })}
+          placeholder={t('initiative.notesPlaceholder')}
+          className={inputClass('block field-sizing-content max-h-40 resize-y', 'sm')}
+          onChange={(event) =>
+            updateCombatant(row.id, { conditions: event.target.value })
+          }
+        />
+      </label>
     </li>
   );
 }

@@ -199,6 +199,7 @@ describe('data backup', () => {
       'fumble-campaign-map-editor:one': '[0,1]',
       'fumble-campaign-map-editor:two': '[]',
       'fumble-locale': '{"state":{"locale":"pl"},"version":1}',
+      'fumble-sound-effects': '{"state":{"volume":0.4},"version":1}',
       'fumble-backup-reminder': '{"state":{"lastBackupAt":1},"version":1}',
       'fumble-new-tool': '{}',
       'fumble-roll-history': JSON.stringify({ state: { log: [{}] } }),
@@ -206,6 +207,9 @@ describe('data backup', () => {
         state: { books: [], activeId: null },
         version: 1,
       }),
+      'fumble-bastions': JSON.stringify({ state: { bastions: [] }, version: 1 }),
+      'fumble-random-tables': JSON.stringify({ state: { tables: [] }, version: 1 }),
+      'fumble-plans': JSON.stringify({ state: { plans: [] }, version: 1 }),
     };
     const backup: FumbleBackup = {
       app: 'fumble',
@@ -224,11 +228,14 @@ describe('data backup', () => {
       rolls: 1,
       loot: 0,
       spellbooks: 0,
+      plans: 0,
+      bastions: 0,
+      tables: 0,
       encounters: 0,
       encounterDraft: 0,
       reading: 0,
       maps: 2,
-      settings: 2,
+      settings: 3,
       other: 1,
     });
     for (const raw of ['null', '{"state":null}']) {
@@ -238,6 +245,15 @@ describe('data backup', () => {
     }
     expect(() =>
       summarizeBackup({ ...backup, data: { 'fumble-spellbooks': '{"state":{}}' } }),
+    ).toThrow('backup-invalid-data');
+    expect(() =>
+      summarizeBackup({ ...backup, data: { 'fumble-bastions': '{"state":{}}' } }),
+    ).toThrow('backup-invalid-data');
+    expect(() =>
+      summarizeBackup({ ...backup, data: { 'fumble-random-tables': '{"state":{}}' } }),
+    ).toThrow('backup-invalid-data');
+    expect(() =>
+      summarizeBackup({ ...backup, data: { 'fumble-plans': '{"state":{}}' } }),
     ).toThrow('backup-invalid-data');
   });
 
