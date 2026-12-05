@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { FlaskConical, LayoutGrid, Search, Shield, X } from 'lucide-react';
 import { useHomebrewStore } from '@/features/homebrew/store';
-import { useFumbleHomebrewStore } from '@/features/homebrew/fumbleHomebrewStore';
+import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
 import { OriginalName } from '@/features/ui/OriginalName';
 import { useContentModeStore } from '@/features/ui/contentModeStore';
 import { useLocale, useNavigate } from '@/i18n/pathUtils';
@@ -45,7 +45,7 @@ export function SearchPalette() {
   const { t } = useT();
   const homebrew = useHomebrewStore((s) => s.entries);
   const contentMode = useContentModeStore((s) => s.mode);
-  const showFumbleHomebrew = useFumbleHomebrewStore((s) => s.showInCompendium);
+  const fumbleVisible = useFumbleVisible();
 
   const [index, setIndex] = useState<SearchIndex | null>(null);
   const [loadError, setLoadError] = useState(false);
@@ -90,9 +90,9 @@ export function SearchPalette() {
       ...buildHomebrewResults(homebrew, locale),
     ];
     return index
-      ? [...local, ...buildPool(index, contentMode, locale, showFumbleHomebrew)]
+      ? [...local, ...buildPool(index, contentMode, locale, fumbleVisible)]
       : local;
-  }, [homebrew, index, contentMode, locale, showFumbleHomebrew]);
+  }, [homebrew, index, contentMode, locale, fumbleVisible]);
 
   const results = useMemo(() => searchResults(pool, query), [pool, query]);
 

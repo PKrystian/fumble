@@ -1,6 +1,8 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { act } from 'react';
+import { useFumbleHomebrewStore } from '@/features/homebrew/fumbleHomebrewStore';
 import { clearSpellbookCatalog } from './catalog';
 import {
   createSpellbook,
@@ -446,5 +448,23 @@ describe('spellbook page', () => {
       within(panel).getByText('Short rest slots, level 1').closest('li'),
     ).toHaveTextContent('1 / 1');
     expect(tile('Prepared spells')).toHaveTextContent('0 / 4');
+  });
+  it('offers Fumble spells and classes only when they are enabled or in the book', async () => {
+    const book = seed({ classId: 'wizard', level: 5 }, [spell('cackle', 'Cackle', 0)]);
+    mount(book.id, '?tab=list');
+    const list = await screen.findByRole('region', { name: 'Class spell list' });
+    const search = within(list).getByRole('searchbox');
+    fireEvent.change(search, { target: { value: 'belladonna' } });
+    expect(within(list).queryByRole('link', { name: 'Breath of Belladonna' })).toBeNull();
+    act(() => useFumbleHomebrewStore.getState().setShowInCompendium(true));
+    expect(
+      within(list).getByRole('link', { name: 'Breath of Belladonna' }),
+    ).toBeInTheDocument();
+    act(() => useFumbleHomebrewStore.getState().setShowInCompendium(false));
+    fireEvent.click(screen.getByRole('button', { name: 'Edit spellbook' }));
+    const dialog = screen.getByRole('dialog');
+    const className = within(dialog).getByRole('combobox', { name: 'Class' });
+    expect(within(className).queryByRole('option', { name: 'Witch' })).toBeNull();
+    expect(within(className).getByRole('option', { name: 'Wizard' })).toBeInTheDocument();
   });
 });

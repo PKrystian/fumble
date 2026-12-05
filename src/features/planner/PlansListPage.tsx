@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { Copy, Plus, Route, Trash2, Upload } from 'lucide-react';
 import { DataStatusNotice } from '@/features/generators/DataStatus';
-import { useSpellbookCatalog } from '@/features/spellbook/catalog';
+import {
+  useSpellbookCatalog,
+  useVisibleSpellbookCatalog,
+} from '@/features/spellbook/catalog';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { Button, IconButton } from '@/features/ui/primitives';
 import { buttonClass, panelClass } from '@/features/ui/styles';
@@ -23,6 +26,7 @@ export function PlansListPage() {
   const deleted = usePlansStore((state) => state.deleted);
   const blocked = usePlansStore((state) => state.blocked);
   const { status, catalog, retry } = useSpellbookCatalog();
+  const choices = useVisibleSpellbookCatalog(catalog);
   const [creating, setCreating] = useState(false);
   const [message, setMessage] = useState<{ text: string; undo: boolean } | null>(null);
   const collator = new Intl.Collator(locale, { sensitivity: 'base' });
@@ -180,12 +184,12 @@ export function PlansListPage() {
         </ul>
       )}
 
-      {creating && catalog && (
+      {creating && choices && (
         <PlanDialog
           title={t('planner.form.createTitle')}
           submitLabel={t('planner.form.create')}
           initial={{ name: '', edition: '2024', characterId: '', con: 2 }}
-          classOptions={(edition) => planClasses(catalog, edition, collator)}
+          classOptions={(edition) => planClasses(choices, edition, collator)}
           onSubmit={create}
           onClose={() => setCreating(false)}
         />

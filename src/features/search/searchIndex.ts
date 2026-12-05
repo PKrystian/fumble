@@ -232,12 +232,12 @@ export function buildPool(
   index: SearchIndex,
   mode: ContentMode,
   locale: Locale,
-  showFumbleHomebrew = false,
+  fumbleVisible: boolean | ((id: string) => boolean) = false,
 ): SearchResult[] {
   const t = translator(locale);
   const compendium = index.categories.flatMap((cat) => {
     const category = getCategory(cat.id);
-    return applyContentMode(cat.items, mode, showFumbleHomebrew).map((item) =>
+    return applyContentMode(cat.items, mode, fumbleVisible).map((item) =>
       toResult(
         'compendium',
         item,

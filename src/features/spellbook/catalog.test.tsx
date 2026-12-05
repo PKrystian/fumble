@@ -3,11 +3,15 @@ import { MemoryRouter } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ClassEntry } from '@/data/compendium/types';
+import { useFumbleHomebrewStore } from '@/features/homebrew/fumbleHomebrewStore';
 import {
   bookContext,
+  bookKeep,
   clearSpellbookCatalog,
   loadSpellbookCatalog,
   useSpellbookCatalog,
+  useVisibleSpellbookCatalog,
+  visibleSpellbookCatalog,
   withFumbleClasses,
   type SpellbookCatalog,
 } from './catalog';
@@ -124,5 +128,112 @@ describe('spellbook catalog', () => {
     );
     const polish = withFumbleClasses([], 'pl');
     expect(polish.find((item) => item.id === 'witch')!.name).toBe('Wiedźma');
+  });
+});
+
+describe('visible spellbook catalog', () => {
+  const sub = (name: string, id?: string) => ({
+    name,
+    source: id ? 'Fumble' : 'XPHB',
+    features: [],
+    ...(id ? { id } : {}),
+  });
+  const cls = (id: string, subclasses: ReturnType<typeof sub>[]) =>
+    ({ id, name: id, subclasses }) as unknown as ClassEntry;
+  const catalog = {
+    classes: [
+      cls('warlock', [sub('Fiend'), sub('Great Serpent', 'warlock-great-serpent')]),
+      cls('witch', []),
+      cls('wizard', [sub('Evoker')]),
+    ],
+    localizedClasses: [
+      cls('wizard', [sub('Wieszczbiarz')]),
+      cls('warlock', [sub('Czart'), sub('Wielki Wąż', 'warlock-great-serpent')]),
+      cls('witch', []),
+    ],
+    spells: [{ id: 'fireball' }, { id: 'cackle' }],
+  } as unknown as SpellbookCatalog;
+  const names = (result: SpellbookCatalog) => ({
+    classes: result.classes.map((item) => [item.id, item.subclasses.map((s) => s.name)]),
+    localized: result.localizedClasses.map((item) => [
+      item.id,
+      item.subclasses.map((s) => s.name),
+    ]),
+    spells: result.spells.map((item) => item.id),
+  });
+
+  it('hides Fumble entries unless they are visible or kept', () => {
+    const hidden = (id: string) =>
+      !['witch', 'warlock-great-serpent', 'cackle'].includes(id);
+    expect(names(visibleSpellbookCatalog(catalog, hidden, new Set()))).toEqual({
+      classes: [
+        ['warlock', ['Fiend']],
+        ['wizard', ['Evoker']],
+      ],
+      localized: [
+        ['wizard', ['Wieszczbiarz']],
+        ['warlock', ['Czart']],
+      ],
+      spells: ['fireball'],
+    });
+    const kept = visibleSpellbookCatalog(
+      catalog,
+      hidden,
+      new Set(['witch', 'Great Serpent|Fumble', 'cackle']),
+    );
+    expect(kept.classes).toEqual(catalog.classes);
+    expect(kept.localizedClasses).toEqual(catalog.localizedClasses);
+    expect(kept.spells).toEqual(catalog.spells);
+  });
+
+  it('lists what a book already uses', () => {
+    expect(
+      bookKeep({
+        name: '',
+        edition: '2024',
+        classId: 'warlock',
+        subclass: 'Great Serpent|Fumble',
+        level: 3,
+        modifier: 3,
+        multiclass: [{ classId: 'witch', subclass: '', level: 1, modifier: 3 }],
+        spells: [
+          { id: 'cackle', name: 'Cackle', level: 0, prepared: false, classId: '' },
+        ],
+      }),
+    ).toEqual(['warlock', 'Great Serpent|Fumble', 'witch', 'cackle']);
+    expect(
+      bookKeep({
+        name: '',
+        edition: '2024',
+        classId: '',
+        subclass: '',
+        level: 1,
+        modifier: 0,
+        multiclass: [],
+      }),
+    ).toEqual([]);
+  });
+
+  it('follows the Fumble visibility setting', () => {
+    useFumbleHomebrewStore.setState({ showInCompendium: false });
+    const { result, rerender } = renderHook(
+      ({ source, keep }: { source: SpellbookCatalog | null; keep?: string[] }) =>
+        useVisibleSpellbookCatalog(source, keep),
+      {
+        initialProps: { source: null } as {
+          source: SpellbookCatalog | null;
+          keep?: string[];
+        },
+      },
+    );
+    expect(result.current).toBeNull();
+    rerender({ source: catalog });
+    expect(result.current!.spells.map((item) => item.id)).toEqual(['fireball']);
+    rerender({ source: catalog, keep: ['cackle'] });
+    expect(result.current!.spells.map((item) => item.id)).toEqual(['fireball', 'cackle']);
+    act(() => useFumbleHomebrewStore.getState().setShowInCompendium(true));
+    rerender({ source: catalog });
+    expect(result.current!.classes.map((item) => item.id)).toContain('witch');
+    act(() => useFumbleHomebrewStore.getState().setShowInCompendium(false));
   });
 });

@@ -176,7 +176,7 @@ test('keeps Fumble firearms in their own category', async ({ page }) => {
 
   await page.getByRole('link', { name: /^Pneumatic Pistol/ }).click();
   await expect(page.getByRole('heading', { name: 'Pneumatic Pistol' })).toBeVisible();
-  await page.getByRole('link', { name: 'Back to Fumble Homebrew', exact: true }).click();
+  await page.getByRole('link', { name: 'Back to campaign extras', exact: true }).click();
   await expect(page).toHaveURL(/\/fumble-homebrew\/\?category=firearms/);
 });
 
@@ -272,6 +272,10 @@ test('Polish summoned creature formulas are localized', async ({ page }) => {
 test('spell filters include imported homebrew classes', async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem(
+      'fumble-homebrew-visibility',
+      JSON.stringify({ state: { showInCompendium: true }, version: 2 }),
+    );
+    localStorage.setItem(
       'fumble-homebrew',
       JSON.stringify({
         state: {
@@ -323,12 +327,18 @@ test('spell filters include imported homebrew classes', async ({ page }) => {
   await page.getByRole('searchbox', { name: 'Search filter options' }).fill('Witch');
   await page.getByRole('button', { name: 'Witch', exact: true }).click();
 
-  await expect(page.getByRole('link', { name: /^Animate Hut/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Animate Hut HB/ })).toBeVisible();
   await expect(page.getByRole('link', { name: /^Acid Splash/ })).toBeVisible();
   await expect(page.getByRole('link', { name: /^Fireball/ })).toHaveCount(0);
 });
 
 test('Polish spell filters include the Witch spell list', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'fumble-homebrew-visibility',
+      JSON.stringify({ state: { showInCompendium: true }, version: 2 }),
+    );
+  });
   await page.goto('/pl/compendium/spells');
   await page.getByRole('button', { name: /Filtry/ }).click();
   await page.getByRole('searchbox', { name: 'Szukaj opcji filtrów' }).fill('Wiedźma');

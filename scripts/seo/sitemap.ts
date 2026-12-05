@@ -322,10 +322,30 @@ const STATIC_PAGES: PageInfo[] = [
     kind: 'website',
   },
   {
+    path: '/dm/battle-map/players',
+    title: 'Battle Map for players - Fumble',
+    description: 'The battle map as the players see it.',
+    kind: 'website',
+  },
+  {
     path: '/dm/initiative',
     title: 'Initiative Tracker - Fumble',
     description:
       'Track initiative, rounds, hit points, and combatants for D&D encounters.',
+    kind: 'website',
+  },
+  {
+    path: '/share',
+    title: 'Shared with you - Fumble',
+    description:
+      'Someone sent you something from Fumble. Add it to the tools in this browser.',
+    kind: 'website',
+  },
+  {
+    path: '/dm/initiative/players',
+    title: 'Player screen - Fumble',
+    description:
+      'Turn order for players on a second screen, without monster hit points or armor class.',
     kind: 'website',
   },
   {
@@ -885,9 +905,24 @@ const STATIC_SEO_KEYS: Record<
     title: 'seo.pageTitles.battleMap',
     description: 'seo.pageDescriptions.battleMap',
   },
+  '/dm/battle-map/players': {
+    title: 'battleMap.players.title',
+    description: 'battleMap.players.description',
+    indexable: false,
+  },
   '/dm/initiative': {
     title: 'seo.pageTitles.initiative',
     description: 'seo.pageDescriptions.initiative',
+  },
+  '/share': {
+    title: 'share.title',
+    description: 'share.description',
+    indexable: false,
+  },
+  '/dm/initiative/players': {
+    title: 'initiative.screen.title',
+    description: 'initiative.screen.description',
+    indexable: false,
   },
   '/dm/loot': {
     title: 'seo.pageTitles.loot',

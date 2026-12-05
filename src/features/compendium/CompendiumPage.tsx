@@ -40,7 +40,10 @@ import {
   fumbleParentClassId,
   isFumbleHomebrew,
 } from '@/features/homebrew/fumbleHomebrew';
-import { useFumbleHomebrewStore } from '@/features/homebrew/fumbleHomebrewStore';
+import {
+  useFumbleHomebrewStore,
+  useFumbleVisible,
+} from '@/features/homebrew/fumbleHomebrewStore';
 import { getBook } from '@/features/books/data';
 import { bookAnchorHash } from '@/features/books/readerAnchor';
 import { NotFoundPage } from '@/features/NotFoundPage';
@@ -333,14 +336,15 @@ function CompendiumBrowser({
 
   const contentMode = useContentModeStore((s) => s.mode);
   const showFumbleHomebrew = useFumbleHomebrewStore((s) => s.showInCompendium);
+  const fumbleVisible = useFumbleVisible();
   const visibleItems = useMemo(
     () =>
       applyContentMode(
         items,
         contentMode,
-        showFumbleHomebrew || Boolean(selected && isFumbleHomebrew(selected)),
+        (id) => fumbleVisible(id) || id === selected?.id,
       ),
-    [items, contentMode, selected, showFumbleHomebrew],
+    [items, contentMode, selected, fumbleVisible],
   );
   const normalizedNames = useMemo(
     () =>

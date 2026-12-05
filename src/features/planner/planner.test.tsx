@@ -13,6 +13,7 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createCharacter } from '@/features/character/model';
 import { useCharacterStore } from '@/features/character/store';
+import { useFumbleHomebrewStore } from '@/features/homebrew/fumbleHomebrewStore';
 import { clearSpellbookCatalog } from '@/features/spellbook/catalog';
 import { useSpellbookStore } from '@/features/spellbook/store';
 import { generatedItems } from '@/features/spellbook/testCatalog';
@@ -133,7 +134,10 @@ describe('plans list', () => {
     fireEvent.change(within(dialog).getByLabelText('Edition'), {
       target: { value: '2014' },
     });
-    expect(within(dialog).getByLabelText('Class at level 1')).toHaveValue('apothecary');
+    expect(within(dialog).getByLabelText('Class at level 1')).toHaveValue(
+      'artificer-tce',
+    );
+    expect(within(dialog).queryByRole('option', { name: 'Apothecary' })).toBeNull();
     fireEvent.change(within(dialog).getByLabelText('Class at level 1'), {
       target: { value: 'wizard-phb' },
     });
@@ -324,7 +328,7 @@ describe('plan page', () => {
       screen.queryByRole('button', { name: 'Create a spellbook for this plan' }),
     ).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Add level 1' }));
-    expect(plans()[0]!.levels[0]!.classId).toBe('apothecary');
+    expect(plans()[0]!.levels[0]!.classId).toBe('artificer');
     act(() =>
       usePlansStore.getState().replaceData({
         plans: [
@@ -366,6 +370,36 @@ describe('plan page', () => {
     expect(screen.queryByRole('list')).toBeNull();
     act(() => usePlansStore.getState().replaceData({ plans: [plan({ levels: [] })] }));
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Blade');
+  });
+
+  it('offers Fumble classes only when enabled or already planned', async () => {
+    usePlansStore.getState().replaceData({
+      plans: [
+        plan({
+          levels: [
+            { classId: 'warlock', notes: '' },
+            { classId: 'warlock', notes: '' },
+            { classId: 'warlock', notes: '' },
+            { classId: 'apothecary', notes: '' },
+          ],
+          subclasses: { warlock: 'Great Serpent|Fumble' },
+        }),
+      ],
+    });
+    mount('/plans/p1');
+    const next = await screen.findByLabelText('Class for the next level');
+    expect(within(next).getByRole('option', { name: 'Apothecary' })).toBeInTheDocument();
+    expect(within(next).queryByRole('option', { name: 'Witch' })).toBeNull();
+    const subclass = screen.getByLabelText('Subclass for Warlock');
+    expect(
+      within(subclass).getByRole('option', { name: 'Great Serpent' }),
+    ).toBeInTheDocument();
+    expect(
+      within(subclass).queryByRole('option', { name: 'Celestial Patron' }),
+    ).not.toBeNull();
+    act(() => useFumbleHomebrewStore.getState().setShowInCompendium(true));
+    expect(within(next).getByRole('option', { name: 'Witch' })).toBeInTheDocument();
+    act(() => useFumbleHomebrewStore.getState().setShowInCompendium(false));
   });
 
   it('shows Polish class names', async () => {

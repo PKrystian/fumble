@@ -24,7 +24,7 @@ for (const locale of ['', '/pl']) {
     await expect(page).toHaveURL(/page=2/);
     await expect(
       page.getByRole('region', {
-        name: polish ? 'Przeglądaj własną zawartość Fumble' : 'Browse Fumble homebrew',
+        name: polish ? 'Przeglądaj dodatki kampanii' : 'Browse campaign extras',
       }),
     ).toBeFocused();
     await expect(page.locator('main .catalog-card').first()).not.toHaveAttribute(
@@ -84,20 +84,20 @@ for (const locale of ['', '/pl']) {
     await expect(page.locator('main .catalog-card')).toHaveCount(50);
 
     const settings = page.getByRole('button', {
-      name: polish ? 'W Kompendium: wyłączone' : 'In the Compendium: disabled',
+      name: polish ? 'Ukryte w Fumble' : 'Hidden in Fumble',
       exact: true,
     });
     await settings.click();
     const configure = page.getByRole('button', {
-      name: polish ? 'Konfiguruj zawartość kompendium' : 'Configure Compendium content',
+      name: polish
+        ? 'Wybierz kampanie i typy zawartości'
+        : 'Choose campaigns and content types',
       exact: true,
     });
     await configure.click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toContainText(
-      polish
-        ? 'Widoczność w Kompendium jest wyłączona.'
-        : 'Compendium visibility is disabled.',
+      polish ? 'Dodatki kampanii są ukryte.' : 'Campaign extras are hidden.',
     );
     for (const button of await dialog.getByRole('button').all()) {
       const box = await button.boundingBox();
@@ -117,9 +117,7 @@ for (const locale of ['', '/pl']) {
     await page.keyboard.press('Escape');
     await expect(dialog).not.toBeVisible();
     await expect(configure).toBeFocused();
-    await expect(settings).toHaveText(
-      polish ? 'W Kompendium: wyłączone' : 'In the Compendium: disabled',
-    );
+    await expect(settings).toHaveText(polish ? 'Ukryte w Fumble' : 'Hidden in Fumble');
     const dimensions = await page
       .locator('main')
       .evaluate((main) => ({ width: main.clientWidth, content: main.scrollWidth }));

@@ -117,11 +117,21 @@ Filter behavior:
 - Sorting is independent from filtering and remains stable when filters change.
 - Filter and sort state belongs in the URL for browsable collections.
 
-### Homebrew library
+### Campaign extras
 
+- The Fumble library at `/fumble-homebrew` is named Campaign extras (Dodatki kampanii) and
+  explains under its title that the entries come from the campaigns of the Fumble group,
+  are not official content, and are hidden by default. It links to Homebrew for the
+  player's own entries.
+- Entries marked `_fumble` are hidden everywhere until the visibility switch is on and the
+  entry matches the chosen campaigns and content types: the Compendium, search, spellbook
+  and plan pickers, the character creator, and DM tools. Use `useFumbleVisible` or
+  `useVisibleSpellbookCatalog` instead of reading the switch directly. Entries marked
+  `alwaysVisible` and entries already used by the open book, plan, creator draft, or link
+  stay available. Classes keep their own spell lists for books that already use them.
 - Keep search, result count, sorting, and active facet labels visible. Collapse facet
   controls on mobile behind a named button with `aria-expanded` and an active count.
-- Keep library filters separate from the collapsible Compendium visibility settings.
+- Keep library filters separate from the collapsible visibility settings.
   Show whether visibility is enabled and, when enabled, the number of entries before opening.
 - Use 50 entries per page. Keep the page in the URL, reset it on search or facet changes,
   and preserve sorting. Announce the result count and page range with a polite status.
@@ -726,8 +736,9 @@ with equal thickness on every side.
 - Every book spell belongs to one class or is an extra spell. Extra spells are always
   prepared and do not count toward limits. Multiclass books show the class of each spell
   as a badge, and the class spell list tab has a class select.
-- Fumble homebrew classes with spellcasting tables are available in both editions and use
-  their own spell lists. Fumble subclasses of official classes join those classes.
+- Campaign extras classes with spellcasting tables are available in both editions and use
+  their own spell lists. Their subclasses of official classes join those classes. Pickers
+  offer them only when campaign extras are visible or the book already uses them.
 - Derive the proficiency bonus, save DC, attack bonus, cantrip limit, prepared or known
   spell limit, wizard spellbook size, spell slots, and Pact Magic from the class table of
   the selected edition. Limits are shown as counters with a warning when exceeded, never
@@ -1207,6 +1218,10 @@ before changing a recurring pattern at individual call sites.
   and Compendium entries flagged as SRD 5.2, including the twelve SRD subclasses. Books,
   their chapters, and every entry outside the SRD stay readable but are `noindex` and
   absent from the sitemap, in the static HTML and after the application starts.
+- Every route without parameters gets a static page in `scripts/seo/sitemap.ts`, also
+  pages opened in a new tab such as player screens and shared links (as `noindex`). The
+  release check fails when one is missing, because GitHub Pages answers unknown paths with
+  the static not found page.
 
 ## Motion and accessibility verification
 
