@@ -4,7 +4,7 @@ import type {
   CompendiumEntryBase,
   SpellEntry,
 } from '@/data/compendium/types';
-import { sourceEdition, sourceRank } from '@/data/compendium/sources';
+import { isUaSource, sourceEdition, sourceRank } from '@/data/compendium/sources';
 import { collectGrantedSpellSlugs } from '@/features/character/compendiumSync';
 import type { AbilityKey } from '@/features/character/model';
 import { applyContentMode } from '@/features/compendium/contentFilter';
@@ -143,11 +143,12 @@ export function castingProfile(
   level: number,
   modifier: number,
   edition: SpellbookEdition,
+  totalLevel = level,
 ): CastingProfile | null {
   const className = englishName(cls);
   const ability = CASTER_ABILITIES[className];
   if (!ability) return null;
-  const bonus = proficiencyBonus(level);
+  const bonus = proficiencyBonus(totalLevel);
   const base = {
     ability,
     proficiencyBonus: bonus,
@@ -286,4 +287,79 @@ export function grantedSpells(
     }
   }
   return result;
+}
+
+const FULL_CASTERS = new Set(['Bard', 'Cleric', 'Druid', 'Sorcerer', 'Wizard', 'Witch']);
+const HALF_CASTERS = new Set(['Paladin', 'Ranger']);
+
+export const MULTICLASS_SLOTS: number[][] = [
+  [2],
+  [3],
+  [4, 2],
+  [4, 3],
+  [4, 3, 2],
+  [4, 3, 3],
+  [4, 3, 3, 1],
+  [4, 3, 3, 2],
+  [4, 3, 3, 3, 1],
+  [4, 3, 3, 3, 2],
+  [4, 3, 3, 3, 2, 1],
+  [4, 3, 3, 3, 2, 1],
+  [4, 3, 3, 3, 2, 1, 1],
+  [4, 3, 3, 3, 2, 1, 1],
+  [4, 3, 3, 3, 2, 1, 1, 1],
+  [4, 3, 3, 3, 2, 1, 1, 1],
+  [4, 3, 3, 3, 2, 1, 1, 1, 1],
+  [4, 3, 3, 3, 3, 1, 1, 1, 1],
+  [4, 3, 3, 3, 3, 2, 1, 1, 1],
+  [4, 3, 3, 3, 3, 2, 2, 1, 1],
+];
+
+export type CasterProgression = 'full' | 'half' | 'artificer' | 'third' | 'none';
+
+export function casterProgression(
+  cls: ClassEntry,
+  profile: CastingProfile | null,
+): CasterProgression {
+  if (!profile || profile.pact) return 'none';
+  const className = englishName(cls);
+  if (FULL_CASTERS.has(className)) return 'full';
+  if (HALF_CASTERS.has(className)) return 'half';
+  if (className === 'Artificer') return 'artificer';
+  if (THIRD_CASTERS[className]) return 'third';
+  const top = cls.table.rows[cls.table.rows.length - 1];
+  const highest = highestSlot(
+    SLOT_HEADERS.map((name) => columnValue(cls.table.headers, top, [name]) ?? 0),
+  );
+  return highest >= 9 ? 'full' : highest >= 5 ? 'half' : 'third';
+}
+
+export function casterLevelShare(
+  progression: CasterProgression,
+  level: number,
+  edition: SpellbookEdition,
+): number {
+  if (progression === 'full') return level;
+  if (progression === 'artificer') return Math.ceil(level / 2);
+  if (progression === 'half')
+    return edition === '2024' ? Math.ceil(level / 2) : Math.floor(level / 2);
+  if (progression === 'third') return Math.floor(level / 3);
+  return 0;
+}
+
+export function multiclassSlots(casterLevel: number): number[] {
+  if (casterLevel < 1) return padSlots([]);
+  return padSlots(MULTICLASS_SLOTS[Math.min(casterLevel, MULTICLASS_SLOTS.length) - 1]!);
+}
+
+export function adjustedSlots(base: number[], bonus: readonly number[]): number[] {
+  return base.map((count, index) => Math.max(0, count + bonus[index]!));
+}
+
+export function isMulticlassOption(cls: ClassEntry, edition: SpellbookEdition): boolean {
+  return (
+    !/sidekick/i.test(englishName(cls)) &&
+    (isFumbleHomebrew(cls) ||
+      (!isUaSource(cls.source) && sourceEdition(cls.source) === edition))
+  );
 }

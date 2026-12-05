@@ -47,6 +47,34 @@ describe('character data', () => {
     expect(isStoredCharacter({})).toBe(false);
   });
 
+  it('keeps downtime projects and rejects broken ones', () => {
+    const current = createCharacter('Ada');
+    expect(current.downtime).toEqual([]);
+    const downtime = [
+      {
+        id: 'p',
+        name: 'Plate',
+        notes: '',
+        kind: 'item',
+        days: 150,
+        done: 3,
+        cost: 750,
+        itemId: 'plate',
+        added: false,
+      },
+    ];
+    expect(readCharacter({ ...current, downtime })?.downtime).toEqual(downtime);
+    expect(
+      readCharacter({ ...current, downtime: [{ ...downtime[0], kind: 'x' }] }),
+    ).toBeNull();
+    expect(
+      readCharacter({ ...current, downtime: [{ ...downtime[0], days: '3' }] }),
+    ).toBeNull();
+    expect(
+      readCharacter({ ...current, downtime: [{ ...downtime[0], added: 1 }] }),
+    ).toBeNull();
+  });
+
   it('reads and repairs stored collections', () => {
     const a = createCharacter('A');
     const b = createCharacter('B');

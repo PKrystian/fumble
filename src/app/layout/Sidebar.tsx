@@ -12,6 +12,7 @@ import { Link, NavLink } from '@/i18n/path';
 import { useT } from '@/i18n/useT';
 import { LanguageSwitcher } from '@/features/ui/LanguageSwitcher';
 import { ContentModeSwitcher } from '@/features/ui/ContentModeSwitcher';
+import { ReadingSettings } from '@/features/ui/ReadingSettings';
 import { Logo } from '@/features/ui/Logo';
 import { GlobalSearch } from '@/features/search/GlobalSearch';
 import { useSidebarStore } from '@/features/ui/sidebarStore';
@@ -87,8 +88,12 @@ export function Sidebar({ onNavigate, collapsible = true }: SidebarProps) {
         <ContentModeSwitcher compact={!showLabels} />
       </div>
 
-      <div className={showLabels ? 'mb-4 px-4' : 'mb-4 px-2'}>
+      <div className={showLabels ? 'mb-2 px-4' : 'mb-2 px-2'}>
         <LanguageSwitcher compact={!showLabels} />
+      </div>
+
+      <div className={showLabels ? 'mb-4 px-4' : 'mb-4 px-2'}>
+        <ReadingSettings compact={!showLabels} />
       </div>
 
       <NavLink

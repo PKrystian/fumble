@@ -15,7 +15,11 @@ import {
   LIMITS,
   MAX_SPELL_LEVEL,
   SKILLS,
+  classLevel,
+  multiclassLevels,
+  uid,
   type Character,
+  type ClassLevel,
   type SyncedField,
   abilityModifier,
   armorClassBreakdown,
@@ -29,12 +33,19 @@ import {
   spellAttackBonus,
   spellSaveDc,
 } from './model';
-import { NumberField, Panel, TextArea, TextField } from './fields';
+import { NumberField, Panel, TextField } from './fields';
 import { CompendiumSelectField } from './CompendiumPicker';
-import { findSubclass, subclassKey, useClassEntry } from './compendiumSync';
+import {
+  findSubclass,
+  subclassKey,
+  useClassEntry,
+  useClassEntryPair,
+} from './compendiumSync';
+import { meetsRequirement, multiclassRequirement } from './multiclass';
 import { markManual, restoreSyncedField, useSyncedComputed } from './sync';
 import { useSheetRoll } from './rolls';
 import { useWideLayout } from './layoutMeta';
+import { StatgenImport } from '@/features/statgen/StatgenImport';
 
 export type UpdateCharacter = (patch: Partial<Character>) => void;
 
@@ -43,15 +54,20 @@ export interface SectionProps {
   update: UpdateCharacter;
 }
 
-function useLabelId(prefix: string, character: Character) {
-  return `${prefix}-${character.id}`;
-}
-
-function ClassField({ character, update }: SectionProps) {
+function ClassSelect({
+  id,
+  label,
+  value,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+}) {
   const { t, locale } = useT();
   const { items } = useCategoryItems(getCategory('classes'));
-  const cls = useClassEntry(character.className);
-  const id = useLabelId('class', character);
+  const cls = useClassEntry(value);
   const options = useMemo(() => {
     const collator = new Intl.Collator(locale);
     return items
@@ -62,12 +78,12 @@ function ClassField({ character, update }: SectionProps) {
   return (
     <div className="flex min-w-0 flex-col gap-1 text-sm">
       <label htmlFor={id} className="field-label">
-        {t('character.sheet.fields.class')}
+        {label}
       </label>
       <Select
         id={id}
         value={cls?.id ?? ''}
-        onChange={(event) => update({ className: event.target.value, subclass: '' })}
+        onChange={(event) => onChange(event.target.value)}
       >
         <option value="">{t('character.sheet.fields.noneSelected')}</option>
         {options.map((item) => (
@@ -80,11 +96,20 @@ function ClassField({ character, update }: SectionProps) {
   );
 }
 
-function SubclassField({ character, update }: SectionProps) {
+function SubclassSelect({
+  id,
+  className,
+  value,
+  onChange,
+}: {
+  id: string;
+  className: string;
+  value: string;
+  onChange: (value: string) => void;
+}) {
   const { t, locale } = useT();
-  const cls = useClassEntry(character.className);
-  const id = useLabelId('subclass', character);
-  const selected = findSubclass(cls, character.subclass);
+  const cls = useClassEntry(className);
+  const selected = findSubclass(cls, value);
   const byName = new Map<string, ClassSubclass>();
   for (const sub of cls?.subclasses ?? []) {
     const current = byName.get(sub.name);
@@ -103,7 +128,7 @@ function SubclassField({ character, update }: SectionProps) {
       <Select
         id={id}
         value={selected ? subclassKey(selected) : ''}
-        onChange={(event) => update({ subclass: event.target.value })}
+        onChange={(event) => onChange(event.target.value)}
         disabled={options.length === 0}
       >
         <option value="">{t('character.sheet.fields.noneSelected')}</option>
@@ -114,6 +139,119 @@ function SubclassField({ character, update }: SectionProps) {
         ))}
       </Select>
     </div>
+  );
+}
+
+function MulticlassFields({ character, update }: SectionProps) {
+  const { t } = useT();
+  const primary = classLevel(character);
+  const total = character.level;
+  const room = LIMITS.level.max - total;
+  const setRows = (multiclass: ClassLevel[]) =>
+    update({ multiclass, level: primary + multiclassLevels({ multiclass }) });
+  const patchRow = (id: string, patch: Partial<ClassLevel>) =>
+    setRows(
+      character.multiclass.map((entry) =>
+        entry.id === id ? { ...entry, ...patch } : entry,
+      ),
+    );
+
+  return (
+    <div className="flex flex-col gap-3 border-t border-ink-800 pt-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="text-sm font-semibold text-ink-100">
+          {t('character.multiclass.title')}
+        </h3>
+        {character.multiclass.length > 0 && (
+          <p className="text-sm text-ink-300">
+            {t('character.multiclass.total', { level: total })}
+          </p>
+        )}
+      </div>
+      {character.multiclass.length === 0 && (
+        <p className="text-xs text-ink-400">{t('character.multiclass.hint')}</p>
+      )}
+      {character.multiclass.map((entry, index) => (
+        <div
+          key={entry.id}
+          className="grid grid-cols-1 items-end gap-3 min-[380px]:grid-cols-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_7rem_auto]"
+        >
+          <ClassSelect
+            id={`multiclass-${entry.id}`}
+            label={t('character.multiclass.class', { number: index + 2 })}
+            value={entry.className}
+            onChange={(className) => patchRow(entry.id, { className, subclass: '' })}
+          />
+          <SubclassSelect
+            id={`multiclass-sub-${entry.id}`}
+            className={entry.className}
+            value={entry.subclass}
+            onChange={(subclass) => patchRow(entry.id, { subclass })}
+          />
+          <NumberField
+            label={t('character.multiclass.level')}
+            value={entry.level}
+            min={1}
+            max={entry.level + room}
+            onChange={(level) => patchRow(entry.id, { level })}
+          />
+          <IconButton
+            variant="danger"
+            label={t('character.multiclass.remove', { number: index + 2 })}
+            onClick={() =>
+              setRows(character.multiclass.filter((item) => item.id !== entry.id))
+            }
+          >
+            <X size={16} aria-hidden="true" />
+          </IconButton>
+          <MulticlassRequirement character={character} className={entry.className} />
+        </div>
+      ))}
+      <Button
+        size="sm"
+        className="self-start"
+        disabled={!character.className || room < 1}
+        onClick={() =>
+          setRows([
+            ...character.multiclass,
+            { id: uid(), className: '', subclass: '', level: 1 },
+          ])
+        }
+      >
+        {t('character.multiclass.add')}
+      </Button>
+    </div>
+  );
+}
+
+function MulticlassRequirement({
+  character,
+  className,
+}: {
+  character: Character;
+  className: string;
+}) {
+  const { t } = useT();
+  const pair = useClassEntryPair(className);
+  const primary = useClassEntryPair(character.className);
+  const missing = [primary, pair].flatMap((entry) => {
+    const rule = multiclassRequirement(entry.english);
+    return rule && !meetsRequirement(character.abilities, rule)
+      ? [
+          {
+            name: entry.localized!.name,
+            text: rule.abilities
+              .map((key) => t(`character.sheet.abilities.${key}`))
+              .join(t(rule.any ? 'character.multiclass.or' : 'character.multiclass.and')),
+          },
+        ]
+      : [];
+  });
+  if (!missing.length) return null;
+  return (
+    <p className="text-xs text-amber-200 min-[380px]:col-span-2 sm:col-span-4">
+      {missing.map((item) => t('character.multiclass.requirement', item)).join(' ')}
+    </p>
   );
 }
 
@@ -227,37 +365,54 @@ export function IdentityHeader({ character, update }: SectionProps) {
         </button>
       )}
       <PortraitField character={character} update={update} />
-      <div className="grid min-w-0 flex-1 grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:grid-cols-3 xl:grid-cols-6">
-        <div className="min-[380px]:col-span-2 sm:col-span-3 xl:col-span-2">
-          <TextField
-            label={t('character.sheet.fields.name')}
-            value={character.name}
-            onChange={(name) => update({ name })}
+      <div className="flex min-w-0 flex-1 flex-col gap-3">
+        <div className="grid min-w-0 grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:grid-cols-3 xl:grid-cols-6">
+          <div className="min-[380px]:col-span-2 sm:col-span-3 xl:col-span-2">
+            <TextField
+              label={t('character.sheet.fields.name')}
+              value={character.name}
+              onChange={(name) => update({ name })}
+            />
+          </div>
+          <ClassSelect
+            id={`class-${character.id}`}
+            label={t('character.sheet.fields.class')}
+            value={character.className}
+            onChange={(className) => update({ className, subclass: '' })}
+          />
+          <SubclassSelect
+            id={`subclass-${character.id}`}
+            className={character.className}
+            value={character.subclass}
+            onChange={(subclass) => update({ subclass })}
+          />
+          <NumberField
+            label={t(
+              character.multiclass.length
+                ? 'character.multiclass.classLevel'
+                : 'character.sheet.fields.level',
+            )}
+            value={classLevel(character)}
+            min={LIMITS.level.min}
+            max={LIMITS.level.max - multiclassLevels(character)}
+            onChange={(level) => update({ level: level + multiclassLevels(character) })}
+          />
+          <CompendiumSelectField
+            label={t('character.sheet.fields.species')}
+            categoryId="species"
+            value={character.species}
+            onChange={(species) => update({ species })}
+            placeholder={t('character.sheet.fields.searchSpecies')}
+          />
+          <CompendiumSelectField
+            label={t('character.sheet.fields.background')}
+            categoryId="backgrounds"
+            value={character.background}
+            onChange={(background) => update({ background })}
+            placeholder={t('character.sheet.fields.searchBackgrounds')}
           />
         </div>
-        <ClassField character={character} update={update} />
-        <SubclassField character={character} update={update} />
-        <NumberField
-          label={t('character.sheet.fields.level')}
-          value={character.level}
-          min={LIMITS.level.min}
-          max={LIMITS.level.max}
-          onChange={(level) => update({ level })}
-        />
-        <CompendiumSelectField
-          label={t('character.sheet.fields.species')}
-          categoryId="species"
-          value={character.species}
-          onChange={(species) => update({ species })}
-          placeholder={t('character.sheet.fields.searchSpecies')}
-        />
-        <CompendiumSelectField
-          label={t('character.sheet.fields.background')}
-          categoryId="backgrounds"
-          value={character.background}
-          onChange={(background) => update({ background })}
-          placeholder={t('character.sheet.fields.searchBackgrounds')}
-        />
+        <MulticlassFields character={character} update={update} />
       </div>
     </section>
   );
@@ -393,6 +548,7 @@ export function AbilityScoresPanel({ character, update }: SectionProps) {
           );
         })}
       </div>
+      <StatgenImport character={character} apply={(abilities) => update({ abilities })} />
     </Panel>
   );
 }
@@ -627,32 +783,6 @@ export function ProficienciesPanel({ character, update }: SectionProps) {
         label={t('character.sheet.proficiencies.languages')}
         value={character.languages}
         onChange={(languages) => update({ languages })}
-      />
-    </Panel>
-  );
-}
-
-export function TrackingPanel({ character, update }: SectionProps) {
-  const { t } = useT();
-  return (
-    <Panel title={t('character.sheet.panels.defensesTracking')}>
-      <TextField
-        label={t('character.sheet.tracking.concentration')}
-        value={character.concentration}
-        onChange={(concentration) => update({ concentration })}
-        placeholder={t('character.sheet.tracking.concentrationPlaceholder')}
-      />
-      <TextField
-        label={t('character.sheet.tracking.activeConditions')}
-        value={character.conditions}
-        onChange={(conditions) => update({ conditions })}
-        placeholder={t('character.sheet.tracking.conditionsPlaceholder')}
-      />
-      <TextArea
-        label={t('character.sheet.tracking.resistancesImmunities')}
-        value={character.defenses}
-        onChange={(defenses) => update({ defenses })}
-        rows={3}
       />
     </Panel>
   );

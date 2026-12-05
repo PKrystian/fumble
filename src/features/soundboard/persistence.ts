@@ -30,7 +30,7 @@ export function useSoundboardSaveStatus() {
 
 export function serializeSoundboard(data: SoundboardData): string {
   return JSON.stringify({
-    state: { tracks: data.tracks, categories: data.categories },
+    state: { tracks: data.tracks, categories: data.categories, effects: data.effects },
     version: SOUNDBOARD_VERSION,
   });
 }

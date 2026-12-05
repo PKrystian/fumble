@@ -24,6 +24,7 @@ const data = {
     },
   ],
   categories: [{ id: 'custom', name: null }],
+  effects: [],
 };
 beforeEach(() => {
   vi.restoreAllMocks();
@@ -67,7 +68,7 @@ describe('safe soundboard persistence', () => {
     expect(saveSoundboard(data)).toBe(true);
     expect(await soundboardStorage!.getItem('fumble-soundboard')).toMatchObject({
       state: data,
-      version: 6,
+      version: 7,
     });
   });
   it('reports read failures without claiming to have recovered original contents', async () => {

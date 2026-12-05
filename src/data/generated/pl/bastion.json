@@ -1,0 +1,233 @@
+{
+  "events": {
+    "all-is-well": {
+      "name": "Wszystko w porządku",
+      "entries": [
+        "Nic istotnego się nie dzieje. Rzuć na poniższą tabelę i rozwiń szczegóły według uznania.",
+        {
+          "type": "table",
+          "colLabels": [
+            "1d8",
+            "Szczegóły"
+          ],
+          "colStyles": [
+            "col-2 text-center",
+            "col-10"
+          ],
+          "rows": [
+            [
+              "1",
+              "Zgłoszeń o wypadkach jest znacznie mniej."
+            ],
+            [
+              "2",
+              "Przeciek w dachu został naprawiony."
+            ],
+            [
+              "3",
+              "Nie zgłoszono żadnej plagi szkodników."
+            ],
+            [
+              "4",
+              "Wiadomo-Kto znów zgubił okulary."
+            ],
+            [
+              "5",
+              "Jeden z twoich najemników zaadoptował bezdomnego psa."
+            ],
+            [
+              "6",
+              "Dostajesz miły list od przyjaciela."
+            ],
+            [
+              "7",
+              "Jakiś dowcipniś wkłada ludziom zgniłe jajka do butów."
+            ],
+            [
+              "8",
+              "Ktoś twierdzi, że widział ducha."
+            ]
+          ]
+        }
+      ]
+    },
+    "attack": {
+      "name": "Atak",
+      "entries": [
+        "Wroga siła atakuje twój Bastion, ale zostaje pokonana.",
+        "Rzuć {@dice 6d6}. Za każdą kość, na której wypadnie 1, ginie jeden Obrońca Bastionu. Usuń tych Obrońców z listy swojego Bastionu. Jeśli Bastion nie ma żadnych Obrońców, jedno z jego pomieszczeń specjalnych (wybrane losowo) zostaje uszkodzone i musi zostać zamknięte.",
+        "Zamknięte pomieszczenie specjalne nie może być użyte w twojej następnej turze Bastionu. Potem zostaje naprawione i znów działa, bez kosztów dla ciebie."
+      ]
+    },
+    "criminal-hireling": {
+      "name": "Najemnik przestępca",
+      "entries": [
+        "Jeden z najemników twojego Bastionu ma przestępczą przeszłość, która wychodzi na jaw, gdy urzędnicy lub łowcy nagród zjawiają się w Bastionie z nakazem jego aresztowania. Możesz zatrzymać najemnika, płacąc łapówkę w wysokości {@dice 1d6 × 100} sz. W przeciwnym razie najemnik zostaje aresztowany i zabrany. Jeśli przez tę stratę któreś z twoich pomieszczeń zostaje bez najemników, nie można go użyć w twojej następnej turze Bastionu. Potem najemnik zostaje zastąpiony, bez kosztów dla ciebie."
+      ]
+    },
+    "extraordinary-opportunity": {
+      "name": "Niezwykła okazja",
+      "entries": [
+        "Twój Bastion dostaje okazję, by zorganizować ważny festiwal lub uroczystość, sfinansować badania potężnego czarującego albo udobruchać władczego szlachcica. Ustal szczegóły razem z MG.",
+        "Jeśli skorzystasz z okazji, musisz zapłacić 500 sz na pokrycie kosztów. W zamian twój Bastion zyskuje nagły rozgłos, a MG rzuca ponownie na tabelę {@book Bastion Events|XDMG|7|Wydarzenia Bastionu} (przerzucając ten wynik, jeśli wypadnie znowu).",
+        "Jeśli odrzucisz okazję, nie płacisz i nic więcej się nie dzieje."
+      ]
+    },
+    "friendly-visitors": {
+      "name": "Przyjaźni goście",
+      "entries": [
+        "Do twojego Bastionu przybywają przyjaźni goście, którzy chcą skorzystać z jednego z twoich pomieszczeń specjalnych. Za krótkie korzystanie z niego oferują {@dice 1d6 × 100} sz. Na przykład rycerz może chcieć skorzystać z pomieszczenia {@book Smithy|XDMG|7|Kuźnia}, żeby wymienić podkowę albo naprawić uszkodzoną broń lub zbroję, a mędrcy z pomieszczenia Pracownia Arkanów, żeby rozstrzygnąć spór. Korzystanie przez nich z pomieszczenia nie przerywa żadnych rozkazów, które mu wydałeś."
+      ]
+    },
+    "guest": {
+      "name": "Gość",
+      "entries": [
+        "Przyjazny gość przybywa, by zatrzymać się w twoim Bastionie. Ustal, kim jest, rzucając na poniższą tabelę, i rozwiń szczegóły razem z MG.",
+        {
+          "type": "table",
+          "colLabels": [
+            "1d4",
+            "Gość"
+          ],
+          "colStyles": [
+            "col-2 text-center",
+            "col-10"
+          ],
+          "rows": [
+            [
+              "1",
+              "Gość to osoba o wielkiej renomie, która zostaje na 7 dni. Na koniec pobytu daje ci list polecający (zob. „{@book Marks of Prestige|XDMG|2|Oznaki Prestiżu}” w {@book rozdziale 3|XDMG|2})."
+            ],
+            [
+              "2",
+              "Gość prosi o schronienie, ukrywając się przed prześladowaniem za swoje przekonania lub przestępstwa. Odchodzi po 7 dniach, ale przedtem daje ci podarunek wart {@dice 1d6 × 100} sz."
+            ],
+            [
+              "3",
+              "Gość to najemny żołnierz, który staje się dodatkowym Obrońcą Bastionu. Nie potrzebuje pomieszczenia i zostaje, dopóki go nie odprawisz albo nie zginie."
+            ],
+            [
+              "4",
+              "Gość to {@variantrule Friendly [Attitude]|XPHB|przyjazny} potwór, na przykład mosiężny smok albo drzewiec. Jeśli twój Bastion zostanie zaatakowany, gdy ten potwór u ciebie gości, broni Bastionu i nie tracisz żadnych Obrońców Bastionu. Potwór odchodzi, gdy raz obroni Bastion albo gdy go odprawisz."
+            ]
+          ]
+        }
+      ]
+    },
+    "lost-hirelings": {
+      "name": "Utraceni najemnicy",
+      "entries": [
+        "Jedno z pomieszczeń specjalnych twojego Bastionu (wybrane losowo) traci najemników. Powód ich odejścia ustalasz sam. Pomieszczenie nie może być użyte w twojej następnej turze Bastionu, ale wtedy najemnicy zostają zastąpieni, bez kosztów dla ciebie."
+      ]
+    },
+    "magical-discovery": {
+      "name": "Magiczne odkrycie",
+      "entries": [
+        "Twoi najemnicy odkrywają albo przypadkiem tworzą wybrany przez ciebie niezwykły przedmiot magiczny, bez kosztów dla ciebie. Musi to być mikstura albo zwój."
+      ]
+    },
+    "refugees": {
+      "name": "Uchodźcy",
+      "entries": [
+        "Grupa {@dice 2d4} uchodźców, uciekających przed atakiem potwora, klęską żywiołową lub inną katastrofą, szuka schronienia w twoim Bastionie. Jeśli Bastion nie ma pomieszczenia podstawowego dość dużego, by ich pomieścić, uchodźcy rozbijają obóz tuż pod Bastionem. Za gościnę i ochronę oferują ci {@dice 1d6 × 100} sz. Zostają, dopóki nie znajdziesz im nowego domu albo dopóki wroga siła nie zaatakuje Bastionu."
+      ]
+    },
+    "request-for-aid": {
+      "name": "Prośba o pomoc",
+      "entries": [
+        "Twój Bastion zostaje poproszony o pomoc przez lokalnego przywódcę. Być może trwają poszukiwania zaginionej osoby albo okolicę nękają bandyci. Jeśli pomożesz, musisz wysłać co najmniej jednego Obrońcę Bastionu. Rzuć {@dice 1d6} za każdego wysłanego Obrońcę. Jeśli suma wynosi 10 lub więcej, problem zostaje rozwiązany i dostajesz nagrodę {@dice 1d6 × 100} sz. Jeśli suma jest mniejsza niż 10, problem i tak zostaje rozwiązany, ale nagroda jest o połowę mniejsza, a jeden z twoich Obrońców Bastionu ginie. Usuń go z listy swojego Bastionu."
+      ]
+    },
+    "treasure": {
+      "name": "Skarb",
+      "entries": [
+        "Twój Bastion zdobywa dzieło sztuki albo przedmiot magiczny, wyznaczony rzutem na poniższą tabelę, a potem na wskazaną tabelę z {@book rozdziału 7|XDMG|6}. To, jak Bastion zdobywa skarb, ustalasz sam. Może to być spadek, podarunek od gościa lub wielbiciela, kradzież albo szczęśliwe znalezisko. Jeśli jesteś w Bastionie, możesz od razu odebrać skarb. W przeciwnym razie trafia do magazynu, dopóki go nie odbierzesz.",
+        {
+          "type": "table",
+          "colLabels": [
+            "1d100",
+            "Skarb"
+          ],
+          "colStyles": [
+            "col-2 text-center",
+            "col-10"
+          ],
+          "rows": [
+            [
+              "01-40",
+              "Rzuć na tabelę {@book Art Objects|XDMG|6|Dzieła sztuki za 25 sz}."
+            ],
+            [
+              "41-63",
+              "Rzuć na tabelę {@book Art Objects|XDMG|6|Dzieła sztuki za 250 sz}."
+            ],
+            [
+              "64-73",
+              "Rzuć na tabelę {@book Art Objects|XDMG|6|Dzieła sztuki za 750 sz}."
+            ],
+            [
+              "74-75",
+              "Rzuć na tabelę {@book Art Objects|XDMG|6|Dzieła sztuki za 2500 sz}."
+            ],
+            [
+              "76-90",
+              "Rzuć na wybraną tabelę powszechnych przedmiotów magicznych ({@book Arcana|XDMG|6|Arkana - powszechne}, {@book Armaments|XDMG|6|Uzbrojenie - powszechne}, {@book Implements|XDMG|6|Narzędzia - powszechne} lub {@book Relics|XDMG|6|Relikwie - powszechne})."
+            ],
+            [
+              "91-98",
+              "Rzuć na wybraną tabelę niezwykłych przedmiotów magicznych ({@book Arcana|XDMG|6|Arkana - niezwykłe}, {@book Armaments|XDMG|6|Uzbrojenie - niezwykłe}, {@book Implements|XDMG|6|Narzędzia - niezwykłe} lub {@book Relics|XDMG|6|Relikwie - niezwykłe})."
+            ],
+            [
+              "99-00",
+              "Rzuć na wybraną tabelę rzadkich przedmiotów magicznych ({@book Arcana|XDMG|6|Arkana - rzadkie}, {@book Armaments|XDMG|6|Uzbrojenie - rzadkie}, {@book Implements|XDMG|6|Narzędzia - rzadkie} lub {@book Relics|XDMG|6|Relikwie - rzadkie})."
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "orders": {
+    "craft": {
+      "name": "Wytwarzanie",
+      "entries": [
+        "Najemnicy w pomieszczeniu specjalnym wytwarzają przedmiot, który można w nim wykonać. Dopóki trwa wytwarzanie, pomieszczenie nie może wytwarzać niczego innego, nawet jeśli jakaś zdolność pozwala mu wykonywać dwa rozkazy naraz. Najemnicy mają biegłość w narzędziach rzemieślniczych podanych w opisie pomieszczenia."
+      ]
+    },
+    "empower": {
+      "name": "Wzmacnianie",
+      "entries": [
+        "Pomieszczenie specjalne daje tobie lub komuś innemu tymczasowe wzmocnienie."
+      ]
+    },
+    "harvest": {
+      "name": "Zbiory",
+      "entries": [
+        "Najemnicy zbierają zasób wytwarzany w pomieszczeniu specjalnym. Dopóki trwają zbiory, pomieszczenie nie może zbierać niczego innego, nawet jeśli jakaś zdolność pozwala mu wykonywać dwa rozkazy naraz."
+      ]
+    },
+    "maintain": {
+      "name": "Utrzymanie",
+      "entries": [
+        "Wszyscy najemnicy Bastionu zajmują się jego utrzymaniem zamiast wykonywać rozkazy w pomieszczeniach specjalnych. Po wydaniu tego rozkazu w bieżącej turze Bastionu nie można mu wydać żadnych innych rozkazów. Za każdym razem, gdy zostaje wydany rozkaz Utrzymania, MG rzuca raz na tabelę {@book Bastion Events|XDMG|7|Wydarzenia Bastionu} z końca tego rozdziału. Wydarzenia rozpatruje się przed następną turą Bastionu."
+      ]
+    },
+    "recruit": {
+      "name": "Rekrutacja",
+      "entries": [
+        "Najemnicy werbują stworzenia do Bastionu. Mogą wśród nich być Obrońcy Bastionu, których głównym zadaniem jest obrona Bastionu, gdy zostanie zaatakowany (zob. „{@book Bastion Events|XDMG|7|Wydarzenia Bastionu}” na końcu tego rozdziału). Bastion przynosi dość dochodu, by utrzymać swoich Obrońców."
+      ]
+    },
+    "research": {
+      "name": "Badania",
+      "entries": [
+        "Najemnicy w pomieszczeniu specjalnym zbierają informacje."
+      ]
+    },
+    "trade": {
+      "name": "Handel",
+      "entries": [
+        "Najemnicy kupują i sprzedają towary lub usługi przechowywane albo wytwarzane w tym pomieszczeniu specjalnym."
+      ]
+    }
+  }
+}

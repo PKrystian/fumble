@@ -1,0 +1,422 @@
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ClassEntry } from '@/data/compendium/types';
+import { usePlansStore } from '@/features/planner/store';
+import { generatedItems } from '@/features/spellbook/testCatalog';
+import { LevelUpDialog } from './LevelUpDialog';
+import { createCharacter, type Character } from './model';
+
+vi.mock('@/features/compendium/categories', () => ({
+  getCategory: (id: string) => ({ id, load: async () => generatedItems(id) }),
+}));
+const overlay = vi.hoisted(() => ({ empty: false }));
+vi.mock('@/data/compendium/overlay', () => ({
+  loadLocalizedItems: async (_id: string, load: () => Promise<unknown[]>) =>
+    overlay.empty ? [] : load(),
+}));
+const lists = vi.hoisted(() => ({ value: null as unknown }));
+vi.mock('./compendiumSync', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('./compendiumSync')>();
+  return {
+    ...actual,
+    useClassLists: () => {
+      const all = generatedItems('classes') as ClassEntry[];
+      lists.value ??= {
+        localized: [
+          ...all,
+          {
+            ...all.find((entry) => entry.id === 'fighter')!,
+            id: 'untitled',
+            subclassTitle: '',
+          },
+        ],
+        english: [
+          ...all,
+          {
+            ...all.find((entry) => entry.id === 'fighter')!,
+            id: 'untitled',
+            subclassTitle: '',
+          },
+          {
+            ...all.find((entry) => entry.id === 'barbarian')!,
+            id: 'zealot',
+            name: 'Zealot',
+          },
+        ],
+        ready: true,
+      };
+      return lists.value;
+    },
+  };
+});
+
+const hero = (patch: Partial<Character> = {}): Character => ({
+  ...createCharacter('Vex'),
+  id: 'vex',
+  className: 'fighter',
+  level: 3,
+  abilities: { str: 16, dex: 12, con: 14, int: 10, wis: 10, cha: 8 },
+  hp: { current: 28, max: 28, temp: 0 },
+  ...patch,
+});
+
+function open(character: Character) {
+  const onDone = vi.fn();
+  const onClose = vi.fn();
+  render(
+    <MemoryRouter>
+      <LevelUpDialog character={character} onDone={onDone} onClose={onClose} />
+    </MemoryRouter>,
+  );
+  return { onDone, onClose };
+}
+
+const confirm = (level: number) =>
+  fireEvent.click(screen.getByRole('button', { name: `Level up to ${level}` }));
+
+beforeEach(() => {
+  overlay.empty = false;
+  usePlansStore.setState({ data: { plans: [] } });
+});
+afterEach(() => vi.restoreAllMocks());
+
+describe('level up dialog', () => {
+  it('lists subclass features, falls back to the class name, and stops loading on close', async () => {
+    overlay.empty = true;
+    render(
+      <MemoryRouter>
+        <LevelUpDialog character={hero()} onDone={vi.fn()} onClose={vi.fn()} />
+      </MemoryRouter>,
+    ).unmount();
+    render(
+      <MemoryRouter>
+        <LevelUpDialog
+          character={hero({ className: 'untitled', level: 2 })}
+          onDone={vi.fn()}
+          onClose={vi.fn()}
+        />
+      </MemoryRouter>,
+    );
+    fireEvent.change(screen.getByLabelText('Subclass'), {
+      target: { value: 'Champion|XPHB' },
+    });
+    expect(
+      screen.getByText(
+        (_, node) => node?.tagName === 'LI' && node.textContent === 'Champion Champion',
+      ),
+    ).toBeVisible();
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Roll d10' }));
+    fireEvent.click(screen.getByLabelText('Average (+8)'));
+    expect(screen.getByText('Maximum hit points grow by 8 to 36.')).toBeVisible();
+    await act(async () => {});
+  });
+
+  it('rolls hit points, picks a subclass, and raises an ability', async () => {
+    const { onDone, onClose } = open(hero());
+    expect(screen.getByRole('dialog', { name: 'Vex: level 3 to 4' })).toBeVisible();
+    expect(screen.getByText('Maximum hit points grow by 8 to 36.')).toBeVisible();
+    fireEvent.click(screen.getByLabelText('Roll a d10'));
+    confirm(4);
+    expect(screen.getByRole('alert')).toHaveTextContent('Roll the die first');
+    expect(onDone).not.toHaveBeenCalled();
+    vi.spyOn(Math, 'random').mockReturnValue(0.95);
+    fireEvent.click(screen.getByRole('button', { name: 'Roll d10' }));
+    expect(
+      screen.getByText('Rolled 10. Maximum hit points grow by 12 to 40.'),
+    ).toBeVisible();
+    fireEvent.change(screen.getByLabelText('Fighter Subclass'), {
+      target: { value: 'Champion|XPHB' },
+    });
+    expect(
+      screen.getByText('Ability Score Improvement', { selector: 'li' }),
+    ).toBeVisible();
+    fireEvent.click(screen.getByLabelText('+2 to one ability'));
+    confirm(4);
+    expect(screen.getByRole('alert')).toHaveTextContent('Choose the abilities');
+    fireEvent.change(screen.getByLabelText('Increase by 2'), {
+      target: { value: 'con' },
+    });
+    expect(
+      screen.getByText('Rolled 10. Maximum hit points grow by 16 to 44.'),
+    ).toBeVisible();
+    confirm(4);
+    expect(onDone).toHaveBeenCalledWith({
+      level: 4,
+      hp: { current: 44, max: 44, temp: 0 },
+      abilities: expect.objectContaining({ con: 16 }),
+      subclass: 'Champion|XPHB',
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(onClose).toHaveBeenCalled();
+  });
+
+  it('takes a feat instead or splits the increase', async () => {
+    const { onDone } = open(hero({ subclass: 'Champion|XPHB', features: [] }));
+    expect(screen.queryByLabelText('Fighter Subclass')).toBeNull();
+    fireEvent.click(screen.getByLabelText('+1 to two abilities'));
+    fireEvent.change(screen.getByLabelText('Increase by 1'), {
+      target: { value: 'str' },
+    });
+    fireEvent.change(screen.getByLabelText('Also increase by 1'), {
+      target: { value: 'dex' },
+    });
+    fireEvent.click(screen.getByLabelText('A feat instead'));
+    const feat = await screen.findByRole('combobox', { name: 'Feat' });
+    await waitFor(() =>
+      expect(feat.querySelectorAll('option').length).toBeGreaterThan(10),
+    );
+    fireEvent.change(feat, { target: { value: 'actor' } });
+    expect(screen.getByText('Prerequisite: Level 4+, Charisma 13+')).toBeVisible();
+    confirm(4);
+    expect(onDone).toHaveBeenCalledWith(
+      expect.objectContaining({
+        features: [
+          expect.objectContaining({
+            name: 'Actor',
+            featId: 'actor',
+            source: 'Fighter 4',
+          }),
+        ],
+      }),
+    );
+    expect(onDone.mock.calls[0]![0]).not.toHaveProperty('abilities');
+  });
+
+  it('offers epic boons and fighting styles and hides taken feats', async () => {
+    open(hero({ level: 18, subclass: 'Champion|XPHB' }));
+    const boon = await screen.findByRole('combobox', { name: 'Epic boon' });
+    await waitFor(() =>
+      expect(boon.querySelectorAll('option').length).toBeGreaterThan(5),
+    );
+    fireEvent.change(boon, { target: { value: 'boon-of-blazing-dawn' } });
+    expect(screen.getByRole('combobox', { name: 'Epic boon' })).toHaveValue(
+      'boon-of-blazing-dawn',
+    );
+  });
+
+  it('shows fighting styles for a paladin and keeps a picked style', async () => {
+    const { onDone } = open(
+      hero({
+        className: 'paladin',
+        level: 1,
+        features: [
+          { id: 'a', name: 'Archery', source: '', notes: '', featId: 'archery' },
+        ],
+        autoSyncFeatures: false,
+      }),
+    );
+    expect(screen.getByText(/Compendium sync is off for this character/)).toBeVisible();
+    const style = await screen.findByRole('combobox', { name: 'Fighting style' });
+    await waitFor(() =>
+      expect(style.querySelectorAll('option').length).toBeGreaterThan(2),
+    );
+    expect(style.querySelector('option[value="archery"]')).toBeNull();
+    fireEvent.change(style, { target: { value: 'blind-fighting' } });
+    confirm(2);
+    expect(onDone).toHaveBeenCalledWith(
+      expect.objectContaining({
+        features: [
+          expect.objectContaining({ name: 'Archery' }),
+          expect.objectContaining({ featId: 'blind-fighting' }),
+        ],
+        spellSlots: expect.any(Array),
+      }),
+    );
+  });
+
+  it('updates spell slots for casters unless unchecked', async () => {
+    const wizard = hero({
+      className: 'wizard',
+      level: 2,
+      abilities: { str: 8, dex: 14, con: 12, int: 16, wis: 10, cha: 10 },
+      spellSlots: [
+        { level: 1, longRestMax: 3, usedLongRest: 1, shortRestMax: 0, usedShortRest: 0 },
+      ],
+    });
+    const { onDone } = open(wizard);
+    expect(
+      screen.getByText(/Cantrips: 3 to 3\. Prepared or known spells: 5 to 6\./),
+    ).toBeVisible();
+    expect(
+      screen.getByText('Spell slots by level: 1: 3 now, 1: 4, 2: 2 after the level up.'),
+    ).toBeVisible();
+    confirm(3);
+    expect(onDone.mock.calls[0]![0].spellSlots).toEqual([
+      { level: 1, longRestMax: 4, usedLongRest: 1, shortRestMax: 0, usedShortRest: 0 },
+      { level: 2, longRestMax: 2, usedLongRest: 0, shortRestMax: 0, usedShortRest: 0 },
+    ]);
+    fireEvent.click(screen.getByLabelText('Update spell slots on the sheet'));
+    confirm(3);
+    expect(onDone.mock.calls[1]![0]).not.toHaveProperty('spellSlots');
+  });
+
+  function plan(levels: string[], notes = '') {
+    act(() =>
+      usePlansStore.setState({
+        data: {
+          plans: [
+            {
+              id: 'p',
+              name: 'Road to 20',
+              edition: '2024',
+              characterId: 'vex',
+              con: 2,
+              subclasses: { fighter: 'Battle Master|XPHB' },
+              levels: levels.map((classId, index) => ({
+                classId,
+                notes: index === levels.length - 1 ? notes : '',
+              })),
+              createdAt: 1,
+              updatedAt: 1,
+            },
+          ],
+        },
+      }),
+    );
+  }
+
+  it('preselects the planned subclass for the main class', () => {
+    plan(['fighter', 'fighter', 'fighter', 'fighter'], 'Keep fighting.');
+    const { onDone } = open(hero());
+    expect(screen.getByText('Level plan: Road to 20')).toBeVisible();
+    expect(screen.getByText('Keep fighting.')).toBeVisible();
+    expect(screen.getByLabelText('Class to level up')).toHaveValue('primary');
+    expect(screen.getByLabelText('Fighter Subclass')).toHaveValue('Battle Master|XPHB');
+    confirm(4);
+    expect(onDone).toHaveBeenCalledWith(
+      expect.objectContaining({ subclass: 'Battle Master|XPHB' }),
+    );
+  });
+
+  it('takes a planned level in a new class and warns about requirements', () => {
+    plan(['fighter', 'fighter', 'fighter', 'wizard'], 'Dip into wizard.');
+    const { onDone } = open(hero());
+    expect(screen.getByLabelText('Class to level up')).toHaveValue('new');
+    expect(screen.getByLabelText('New class')).toHaveValue('wizard');
+    expect(
+      screen.getByText('Wizard needs Intelligence of 13 or higher for multiclassing.'),
+    ).toBeVisible();
+    expect(screen.getByText('Maximum hit points grow by 6 to 34.')).toBeVisible();
+    expect(screen.getByText(/Cantrips: 0 to 3/)).toBeVisible();
+    expect(screen.getByText(/Spell slots by level/)).toHaveTextContent('1: 2');
+    confirm(4);
+    expect(onDone).toHaveBeenCalledWith(
+      expect.objectContaining({
+        level: 4,
+        multiclass: [
+          expect.objectContaining({ className: 'wizard', subclass: '', level: 1 }),
+        ],
+        spellSlots: [expect.objectContaining({ level: 1, longRestMax: 2 })],
+      }),
+    );
+    expect(onDone.mock.calls[0]![0]).not.toHaveProperty('subclass');
+  });
+
+  it('levels an extra class, switches targets, and picks another new class', () => {
+    plan(['fighter', 'fighter', 'fighter', 'fighter', 'cleric']);
+    const { onDone } = open(
+      hero({
+        level: 4,
+        abilities: { str: 16, dex: 12, con: 14, int: 13, wis: 8, cha: 8 },
+        multiclass: [{ id: 'w', className: 'wizard', subclass: '', level: 2 }],
+      }),
+    );
+    const target = screen.getByLabelText('Class to level up');
+    expect(target).toHaveValue('new');
+    expect(screen.getByLabelText('New class')).toHaveValue('cleric');
+    expect(screen.getByText(/Cleric needs Wisdom/)).toBeVisible();
+    fireEvent.change(screen.getByLabelText('New class'), {
+      target: { value: 'barbarian' },
+    });
+    expect(screen.queryByText(/needs/)).toBeNull();
+    expect(
+      [...target.querySelectorAll('option')].map((option) => option.textContent),
+    ).toEqual(['Fighter (level 2)', 'Wizard (level 2)', 'A new class (multiclassing)']);
+    fireEvent.change(target, { target: { value: 'w' } });
+    expect(screen.queryByLabelText('New class')).toBeNull();
+    fireEvent.change(screen.getByLabelText('Wizard Subclass'), {
+      target: { value: 'Evoker|XPHB' },
+    });
+    expect(screen.getByText(/Spell slots by level/)).toHaveTextContent('1: 4, 2: 2');
+    confirm(5);
+    expect(onDone).toHaveBeenCalledWith(
+      expect.objectContaining({
+        level: 5,
+        multiclass: [{ id: 'w', className: 'wizard', subclass: 'Evoker|XPHB', level: 3 }],
+      }),
+    );
+    fireEvent.change(target, { target: { value: 'new' } });
+    expect(screen.getByLabelText('New class')).toHaveValue('artificer');
+    fireEvent.change(target, { target: { value: 'primary' } });
+    expect(screen.getByLabelText('Fighter Subclass')).toBeVisible();
+  });
+
+  it('levels the extra class picked in the plan', () => {
+    plan(['fighter', 'fighter', 'wizard', 'fighter', 'wizard']);
+    open(
+      hero({
+        level: 4,
+        abilities: { str: 16, dex: 12, con: 14, int: 14, wis: 10, cha: 8 },
+        multiclass: [{ id: 'w', className: 'wizard', subclass: '', level: 1 }],
+      }),
+    );
+    expect(screen.getByLabelText('Class to level up')).toHaveValue('w');
+    expect(screen.getByText(/Spell slots by level/)).toHaveTextContent('1: 3');
+  });
+
+  it('names unknown classes and warns about both multiclass requirements', () => {
+    plan(['fighter', 'fighter', 'fighter', 'wizard-phb']);
+    open(hero({ abilities: { str: 8, dex: 8, con: 14, int: 8, wis: 10, cha: 8 } }));
+    const choice = screen.getByLabelText('New class');
+    expect(choice).toHaveValue('wizard-phb');
+    expect(choice.querySelector('option')).toHaveTextContent('Wizard');
+    expect(
+      screen.getByText(
+        'Fighter needs Strength or Dexterity of 13 or higher for multiclassing.',
+      ),
+    ).toBeVisible();
+    expect(
+      screen.getByText('Wizard needs Intelligence of 13 or higher for multiclassing.'),
+    ).toBeVisible();
+  });
+
+  it('keeps unknown class names in the target list', () => {
+    plan(['x', 'x', 'x', 'nonexistent']);
+    open(
+      hero({
+        className: 'mystery',
+        level: 3,
+        multiclass: [{ id: 'e', className: '', subclass: '', level: 1 }],
+      }),
+    );
+    expect(
+      [...screen.getByLabelText('Class to level up').querySelectorAll('option')].map(
+        (option) => option.textContent,
+      ),
+    ).toEqual(['mystery (level 2)', 'Unnamed (level 1)', 'A new class (multiclassing)']);
+    const choice = screen.getByLabelText('New class');
+    expect(choice).toHaveValue('nonexistent');
+    expect(screen.getByRole('option', { name: 'nonexistent' })).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'Zealot' })).toBeInTheDocument();
+  });
+
+  it('asks for the hit point increase when there is no class', () => {
+    const { onDone } = open(hero({ className: '', name: ' ' }));
+    expect(screen.getByRole('dialog', { name: 'Unnamed: level 3 to 4' })).toBeVisible();
+    expect(
+      screen.getByText('Choose a class on the sheet to use its hit die.'),
+    ).toBeVisible();
+    fireEvent.change(screen.getByLabelText('Hit point increase'), {
+      target: { value: '9' },
+    });
+    fireEvent.blur(screen.getByLabelText('Hit point increase'));
+    expect(screen.getByText('Maximum hit points grow by 9 to 37.')).toBeVisible();
+    confirm(4);
+    expect(onDone).toHaveBeenCalledWith({
+      level: 4,
+      hp: { current: 37, max: 37, temp: 0 },
+    });
+  });
+});

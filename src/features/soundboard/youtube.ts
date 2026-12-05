@@ -67,3 +67,22 @@ export function sourceUrl(source: YouTubeSource): string {
 export function thumbnailUrl(videoId: string): string {
   return `https://img.youtube.com/vi/${encodeURIComponent(videoId)}/mqdefault.jpg`;
 }
+
+export function clipUrl(
+  effect: { videoId: string; start: number; end?: number },
+  widgetId: number,
+  language: string,
+) {
+  const params = new URLSearchParams({
+    autoplay: '1',
+    start: String(effect.start),
+    ...(effect.end === undefined ? {} : { end: String(effect.end) }),
+    enablejsapi: '1',
+    origin: window.location.origin,
+    widgetid: String(widgetId),
+    hl: language,
+    playsinline: '1',
+    rel: '0',
+  });
+  return `https://www.youtube.com/embed/${encodeURIComponent(effect.videoId)}?${params}`;
+}

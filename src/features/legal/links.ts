@@ -11,7 +11,7 @@ export const LEGAL_PAGES = [
 export type LegalPageId = (typeof LEGAL_PAGES)[number];
 export const LEGAL_DATES: Record<LegalPageId, string> = {
   overview: '2026-11-07',
-  privacy: '2026-11-08',
+  privacy: '2026-12-04',
   connections: '2026-11-08',
   terms: '2026-08-28',
   licenses: '2026-11-07',

@@ -25,6 +25,15 @@ import { ENCOUNTER_KEY } from '@/features/dm/encounterModel';
 import { createSpellbook, SPELLBOOKS_KEY } from '@/features/spellbook/model';
 import { spellbookBackupText } from '@/features/spellbook/files';
 import { useSpellbookStore } from '@/features/spellbook/store';
+import { bastionBackupText } from '@/features/bastion/files';
+import { BASTIONS_KEY, createBastion } from '@/features/bastion/model';
+import { useBastionStore } from '@/features/bastion/store';
+import { tableBackupText } from '@/features/tables/files';
+import { createTable, TABLES_KEY } from '@/features/tables/model';
+import { useTablesStore } from '@/features/tables/store';
+import { planBackupText } from '@/features/planner/files';
+import { createPlan, PLANS_KEY } from '@/features/planner/model';
+import { usePlansStore } from '@/features/planner/store';
 import { TOOL_BACKUPS, type ToolBackup } from './toolBackupAdapters';
 
 const t = (key: string) => key;
@@ -90,7 +99,11 @@ beforeEach(async () => {
   await useSessionStore.persist.rehydrate();
   useSessionStore.setState({ sessions: [], contexts: [], selectedSessionId: null });
   allowSoundboardReplacement();
-  useSoundboardStore.setState({ tracks: [], categories: [...DEFAULT_CATEGORIES] });
+  useSoundboardStore.setState({
+    tracks: [],
+    categories: [...DEFAULT_CATEGORIES],
+    effects: [],
+  });
   useLootStore.getState().reload();
   useEncounterStore.getState().retryRead();
   useHomebrewStore.getState().loadStored();
@@ -107,6 +120,9 @@ describe('tool backup adapters', () => {
       'loot',
       'homebrew',
       'spellbooks',
+      'bastions',
+      'tables',
+      'plans',
     ]);
     for (const item of TOOL_BACKUPS) {
       expect(item.available()).toBe(true);
@@ -160,16 +176,18 @@ describe('tool backup adapters', () => {
           { ...track, id: 'wind' },
         ],
         categories: [...DEFAULT_CATEGORIES],
+        effects: [{ id: 'boom', name: 'Boom', videoId: 'jNQXAC9IVRw', start: 5 }],
       }),
     );
     expect(detail('soundboard', text)).toMatchObject({
       'data.counts.tracks': 2,
       'soundboard.favorites': 1,
+      'soundboard.effects.title': 1,
     });
     expect(tool('soundboard').parse(text, t).apply()).toBe(true);
     expect(tool('soundboard').count()).toBe(2);
     const empty = JSON.stringify(
-      soundboardBackup({ tracks: [], categories: [...DEFAULT_CATEGORIES] }),
+      soundboardBackup({ tracks: [], categories: [...DEFAULT_CATEGORIES], effects: [] }),
     );
     expect(tool('soundboard').parse(empty, t).empty).toBe(true);
 
@@ -286,8 +304,9 @@ describe('tool backup adapters', () => {
         subclass: '',
         level: 3,
         modifier: 3,
+        multiclass: [],
       },
-      [{ id: 'shield', name: 'Shield', level: 1, prepared: true }],
+      [{ id: 'shield', name: 'Shield', level: 1, prepared: true, classId: 'wizard' }],
     );
     const text = spellbookBackupText({ books: [book], activeId: null });
     expect(detail('spellbooks', text)).toEqual({
@@ -307,5 +326,60 @@ describe('tool backup adapters', () => {
     expect(tool('spellbooks').available()).toBe(false);
     localStorage.removeItem(SPELLBOOKS_KEY);
     useSpellbookStore.getState().reload();
+  });
+
+  it('restores bastions and reports unreadable bastions as unavailable', () => {
+    const bastion = createBastion({ name: 'Keep', characterId: '', level: 5 }, 'b1', 1);
+    const text = bastionBackupText({ bastions: [bastion] });
+    expect(detail('bastions', text)).toEqual({ 'data.counts.bastions': 1 });
+    const restore = tool('bastions').parse(text, t);
+    expect(restore.empty).toBe(false);
+    expect(restore.apply()).toBe(true);
+    expect(tool('bastions').count()).toBe(1);
+    expect(tool('bastions').parse(bastionBackupText({ bastions: [] }), t).empty).toBe(
+      true,
+    );
+    localStorage.setItem(BASTIONS_KEY, '{broken');
+    useBastionStore.getState().reload();
+    expect(tool('bastions').available()).toBe(false);
+    localStorage.removeItem(BASTIONS_KEY);
+    useBastionStore.getState().reload();
+  });
+
+  it('restores random tables and reports unreadable tables as unavailable', () => {
+    const table = createTable('t1', 'Weather', [{ id: 'a', text: 'Sun', weight: 1 }], 1);
+    const text = tableBackupText({ tables: [table] });
+    expect(detail('tables', text)).toEqual({ 'data.counts.tables': 1 });
+    const restore = tool('tables').parse(text, t);
+    expect(restore.empty).toBe(false);
+    expect(restore.apply()).toBe(true);
+    expect(tool('tables').count()).toBe(1);
+    expect(tool('tables').parse(tableBackupText({ tables: [] }), t).empty).toBe(true);
+    localStorage.setItem(TABLES_KEY, '{broken');
+    useTablesStore.getState().reload();
+    expect(tool('tables').available()).toBe(false);
+    localStorage.removeItem(TABLES_KEY);
+    useTablesStore.getState().reload();
+  });
+
+  it('restores level plans and reports unreadable plans as unavailable', () => {
+    const plan = createPlan(
+      'p1',
+      { name: 'Blade', edition: '2024', characterId: '', con: 2 },
+      'wizard',
+      1,
+    );
+    const text = planBackupText({ plans: [plan] });
+    expect(detail('plans', text)).toEqual({ 'data.counts.plans': 1 });
+    const restore = tool('plans').parse(text, t);
+    expect(restore.empty).toBe(false);
+    expect(restore.apply()).toBe(true);
+    expect(tool('plans').count()).toBe(1);
+    expect(tool('plans').parse(planBackupText({ plans: [] }), t).empty).toBe(true);
+    localStorage.setItem(PLANS_KEY, '{broken');
+    usePlansStore.getState().reload();
+    expect(tool('plans').available()).toBe(false);
+    localStorage.removeItem(PLANS_KEY);
+    usePlansStore.getState().reload();
   });
 });

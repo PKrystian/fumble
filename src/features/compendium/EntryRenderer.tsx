@@ -1,8 +1,11 @@
 import { Fragment, type ReactNode, useContext, useId, useState } from 'react';
-import type { Entry, EntryNode } from '@/data/compendium/entry';
+import type { Entry, EntryNode, TableCell } from '@/data/compendium/entry';
 import { imageUrl } from '@/data/compendium/images';
 import { stripMarkup } from '@/data/transform/util';
 import { useRollStore } from '@/features/dice/rollStore';
+import { rowsFromRanges } from '@/features/tables/model';
+import { useTablesStore } from '@/features/tables/store';
+import { Link } from '@/i18n/path';
 import { useLightbox } from '@/features/ui/lightboxStore';
 import { StaticReading } from '@/features/ui/staticReading';
 import { useLocale } from '@/i18n/pathUtils';
@@ -273,10 +276,11 @@ function renderNode(
         <aside
           key={key}
           {...bookEntryAttributes(node)}
+          data-entry-type={node.type}
           className="rounded-lg border border-ink-700 bg-ink-800/60 p-4 text-ink-200"
         >
           {node.name && (
-            <p className="mb-2 font-display font-semibold text-ink-50">
+            <p data-inset-title className="mb-2 font-display font-semibold text-ink-50">
               {parseMarkup(node.name, locale)}
             </p>
           )}
@@ -367,16 +371,22 @@ function cellRollText(cell: EntryNode): string {
     : '';
 }
 
-function rowMatches(cell: Entry, value: number, percentile: boolean): boolean {
-  const text = (
-    typeof cell === 'string'
-      ? cell
-      : typeof cell.entry === 'string'
-        ? cell.entry
-        : cellRollText(cell)
+function firstCellText(cell: TableCell): string {
+  return (
+    typeof cell === 'number'
+      ? String(cell)
+      : typeof cell === 'string'
+        ? cell
+        : typeof cell.entry === 'string'
+          ? cell.entry
+          : cellRollText(cell)
   )
     .replace(/\{[@#](?:itemEntry|item|[^\s}]+)\s*([^|}]*)[^}]*\}/g, '$1')
     .trim();
+}
+
+function rowMatches(cell: TableCell, value: number, percentile: boolean): boolean {
+  const text = firstCellText(cell);
   const range = text.match(/^(\d+)\s*[-\u2013]\s*(\d+)$/);
   const number = (text: string) =>
     percentile && Number(text) === 0 ? 100 : Number(text);
@@ -384,10 +394,62 @@ function rowMatches(cell: Entry, value: number, percentile: boolean): boolean {
   return /^\d+$/.test(text) && number(text) === value;
 }
 
-function rowCells(row: Entry[] | EntryNode): { cells: Entry[]; indentFirst: boolean } {
+function cellText(cell: TableCell): string {
+  if (typeof cell === 'number') return String(cell);
+  if (typeof cell === 'string') return cell;
+  if (typeof cell.entry === 'string') return cell.entry;
+  return Array.isArray(cell.entries)
+    ? cell.entries.filter((item): item is string => typeof item === 'string').join(' ')
+    : '';
+}
+
+function SaveTable({ node, dice }: { node: EntryNode; dice: string }) {
+  const locale = useLocale();
+  const blocked = useTablesStore((state) => state.blocked);
+  const [saved, setSaved] = useState<string | null>(null);
+  const save = () => {
+    const rows = (node.rows ?? []).map((raw) => {
+      const { cells } = rowCells(raw);
+      const [first = '', ...rest] = cells;
+      return {
+        range: firstCellText(first),
+        text: rest.map(cellText).filter(Boolean).join(' - '),
+      };
+    });
+    const id = useTablesStore
+      .getState()
+      .create(
+        stripMarkup(node.caption ?? '') || translate(locale, 'tables.untitled'),
+        rowsFromRanges(rows, /d100$/i.test(dice)),
+        /^1?d100$/i.test(dice) ? '' : dice,
+      );
+    setSaved(id);
+  };
+  if (saved)
+    return (
+      <Link to={`/dm/tables/${saved}`} className="document-link text-sm">
+        {translate(locale, 'tables.saved')}
+      </Link>
+    );
+  return (
+    <button
+      type="button"
+      disabled={blocked}
+      onClick={save}
+      className="text-sm text-arcane-300 underline decoration-dotted underline-offset-2 hover:text-arcane-200 disabled:opacity-50"
+    >
+      {translate(locale, 'tables.save')}
+    </button>
+  );
+}
+
+function rowCells(row: TableCell[] | EntryNode): {
+  cells: TableCell[];
+  indentFirst: boolean;
+} {
   if (Array.isArray(row)) return { cells: row, indentFirst: false };
   return {
-    cells: Array.isArray(row.row) ? (row.row as Entry[]) : [],
+    cells: Array.isArray(row.row) ? (row.row as TableCell[]) : [],
     indentFirst: row.style === 'row-indent-first',
   };
 }
@@ -423,10 +485,13 @@ function RollableTable({ node }: { node: EntryNode }) {
         </p>
       )}
       {!staticReading && dice && (
-        <p role="status" aria-atomic="true" className="mb-2 text-sm text-arcane-300">
-          {rolled !== null &&
-            translate(locale, 'compendium.catalog.tableResult', { result: rolled })}
-        </p>
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <p role="status" aria-atomic="true" className="text-sm text-arcane-300">
+            {rolled !== null &&
+              translate(locale, 'compendium.catalog.tableResult', { result: rolled })}
+          </p>
+          <SaveTable node={node} dice={dice} />
+        </div>
       )}
       <table
         className="data-table"
@@ -476,7 +541,7 @@ function RollableTable({ node }: { node: EntryNode }) {
                       ' ',
                     )}
                   >
-                    {renderListItem(cell, locale)}
+                    {typeof cell === 'number' ? cell : renderListItem(cell, locale)}
                   </td>
                 ))}
               </tr>

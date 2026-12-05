@@ -1,9 +1,13 @@
+import { SOUND_EFFECTS_KEY } from '@/features/soundboard/effects/volumeStore';
 import { BACKUP_REMINDER_KEY } from './backupReminder';
 import { isRecord, validateBackupEntry } from './backupValidation';
 import { ENCOUNTER_KEY, isEncounterBackup } from '@/features/dm/encounterModel';
 import { INITIATIVE_KEY } from '@/features/initiative/model';
 import { BOOK_READING_KEY, parseBookReading } from '@/features/books/readingData';
 import { isSpellbookBackup, SPELLBOOKS_KEY } from '@/features/spellbook/model';
+import { BASTIONS_KEY, readBastionBackup } from '@/features/bastion/model';
+import { readTablesBackup, TABLES_KEY } from '@/features/tables/model';
+import { PLANS_KEY, readPlansBackup } from '@/features/planner/model';
 
 export const BACKUP_VERSION = 1;
 export const MAX_BACKUP_BYTES = 10 * 1024 * 1024;
@@ -78,6 +82,9 @@ export const SUMMARY_GROUPS = [
   'rolls',
   'loot',
   'spellbooks',
+  'plans',
+  'bastions',
+  'tables',
   'encounters',
   'encounterDraft',
   'reading',
@@ -91,6 +98,9 @@ export function summarizeBackup(backup: FumbleBackup): BackupSummary {
   const summary: BackupSummary = {
     characters: 0,
     spellbooks: 0,
+    bastions: 0,
+    tables: 0,
+    plans: 0,
     sessions: 0,
     contexts: 0,
     homebrew: 0,
@@ -127,6 +137,18 @@ export function summarizeBackup(backup: FumbleBackup): BackupSummary {
       const value: unknown = JSON.parse(raw);
       if (!isSpellbookBackup(value)) throw new Error('backup-invalid-data');
       summary.spellbooks = value.state.books.length;
+    } else if (key === BASTIONS_KEY) {
+      const data = readBastionBackup(JSON.parse(raw));
+      if (!data) throw new Error('backup-invalid-data');
+      summary.bastions = data.bastions.length;
+    } else if (key === PLANS_KEY) {
+      const data = readPlansBackup(JSON.parse(raw));
+      if (!data) throw new Error('backup-invalid-data');
+      summary.plans = data.plans.length;
+    } else if (key === TABLES_KEY) {
+      const data = readTablesBackup(JSON.parse(raw));
+      if (!data) throw new Error('backup-invalid-data');
+      summary.tables = data.tables.length;
     } else if (key === BOOK_READING_KEY) {
       const reading = parseBookReading(raw);
       if (!reading) throw new Error('backup-invalid-data');
@@ -157,6 +179,7 @@ export function summarizeBackup(backup: FumbleBackup): BackupSummary {
         'fumble-content-mode',
         'fumble-sheet-layout',
         'fumble-homebrew-visibility',
+        SOUND_EFFECTS_KEY,
         BACKUP_REMINDER_KEY,
       ].includes(key)
     ) {

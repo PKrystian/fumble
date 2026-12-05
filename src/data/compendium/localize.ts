@@ -1,10 +1,4 @@
-import type {
-  ClassEntry,
-  ClassSubclass,
-  CompendiumEntryBase,
-  MonsterEntry,
-  SpellEntry,
-} from './types';
+import type { ClassEntry, ClassSubclass, CompendiumEntryBase, SpellEntry } from './types';
 import { localizeCompendiumValue, repairLocalizedMeasurements } from './localizeValue';
 import type { Locale } from '../../i18n/locales';
 import { repairSourceMetadata } from './sourceMetadata';
@@ -220,17 +214,23 @@ function preserveSpellReferences<T extends CompendiumEntryBase>(
   return result;
 }
 
-function preserveMonsterHabitat<T extends CompendiumEntryBase>(entry: T, merged: T): T {
-  const baseMonster = entry as Partial<MonsterEntry>;
-  const localizedMonster = merged as Partial<MonsterEntry>;
-  if (
-    typeof baseMonster.habitat === 'string' &&
-    typeof localizedMonster.habitat === 'string' &&
-    localizedMonster.habitat !== baseMonster.habitat
-  ) {
-    return { ...merged, _englishHabitat: baseMonster.habitat } as T;
-  }
-  return merged;
+const ENGLISH_COPIES = [
+  ['habitat', '_englishHabitat'],
+  ['saves', '_englishSaves'],
+  ['value', '_englishValue'],
+] as const;
+
+function preserveEnglishFields<T extends CompendiumEntryBase>(entry: T, merged: T): T {
+  const base = entry as unknown as Record<string, unknown>;
+  const result = { ...merged } as unknown as Record<string, unknown>;
+  for (const [field, copy] of ENGLISH_COPIES)
+    if (
+      typeof base[field] === 'string' &&
+      typeof result[field] === 'string' &&
+      result[field] !== base[field]
+    )
+      result[copy] = base[field];
+  return result as unknown as T;
 }
 
 export function localizeEntry<T extends CompendiumEntryBase>(
@@ -250,7 +250,7 @@ export function localizeEntry<T extends CompendiumEntryBase>(
     repairLocalizedMetadata(
       entry,
       translation,
-      preserveMonsterHabitat(
+      preserveEnglishFields(
         entry,
         preserveSpellReferences(
           entry,

@@ -1,0 +1,1503 @@
+{
+  "tables": {
+    "parents": {
+      "caption": "Rodzice",
+      "rows": [
+        [
+          "Wiesz, kim są lub byli twoi rodzice."
+        ],
+        [
+          "Nie wiesz, kim byli twoi rodzice."
+        ]
+      ]
+    },
+    "half-elf-parents": {
+      "caption": "Rodzice półelfa",
+      "rows": [
+        [
+          "Jeden z rodziców był elfem, a drugi człowiekiem."
+        ],
+        [
+          "Jeden z rodziców był elfem, a drugi półelfem."
+        ],
+        [
+          "Jeden z rodziców był człowiekiem, a drugi półelfem."
+        ],
+        [
+          "Oboje rodzice byli półelfami."
+        ]
+      ]
+    },
+    "half-orc-parents": {
+      "caption": "Rodzice półorka",
+      "rows": [
+        [
+          "Jeden z rodziców był orkiem, a drugi człowiekiem."
+        ],
+        [
+          "Jeden z rodziców był orkiem, a drugi półorkiem."
+        ],
+        [
+          "Jeden z rodziców był człowiekiem, a drugi półorkiem."
+        ],
+        [
+          "Oboje rodzice byli półorkami."
+        ]
+      ]
+    },
+    "tiefling-parents": {
+      "caption": "Rodzice diabelstwa",
+      "rows": [
+        [
+          "Oboje rodzice byli ludźmi, a ich piekielne dziedzictwo było uśpione, dopóki się nie pojawiłeś."
+        ],
+        [
+          "Jeden z rodziców był diabelstwem, a drugi człowiekiem."
+        ],
+        [
+          "Jeden z rodziców był diabelstwem, a drugi diabłem."
+        ],
+        [
+          "Jeden z rodziców był człowiekiem, a drugi diabłem."
+        ]
+      ]
+    },
+    "birthplace": {
+      "caption": "Miejsce urodzenia",
+      "rows": [
+        [
+          "Dom"
+        ],
+        [
+          "Dom przyjaciela rodziny"
+        ],
+        [
+          "Dom uzdrowiciela lub akuszerki"
+        ],
+        [
+          "Powóz, wóz lub furgon"
+        ],
+        [
+          "Stodoła, szopa lub inny budynek gospodarczy"
+        ],
+        [
+          "Jaskinia"
+        ],
+        [
+          "Pole"
+        ],
+        [
+          "Las"
+        ],
+        [
+          "Świątynia"
+        ],
+        [
+          "Pole bitwy"
+        ],
+        [
+          "Zaułek lub ulica"
+        ],
+        [
+          "Burdel, tawerna lub zajazd"
+        ],
+        [
+          "Zamek, twierdza, wieża lub pałac"
+        ],
+        [
+          "Kanalizacja lub wysypisko śmieci"
+        ],
+        [
+          "Wśród ludzi innej rasy"
+        ],
+        [
+          "Wśród przedstawicieli innego gatunku"
+        ],
+        [
+          "W więzieniu lub w siedzibie tajnej organizacji"
+        ],
+        [
+          "W laboratorium mędrca"
+        ],
+        [
+          "w Feeryku"
+        ],
+        [
+          "W Feeryku"
+        ],
+        [
+          "W Krainie Cienia"
+        ],
+        [
+          "Na Planie Astralnym lub Eterycznym"
+        ],
+        [
+          "Na wybranym przez ciebie Planie Wewnętrznym"
+        ]
+      ]
+    },
+    "number-of-siblings": {
+      "caption": "Liczba rodzeństwa",
+      "rows": [
+        [
+          "Brak"
+        ],
+        [
+          "{@dice 1d3}"
+        ],
+        [
+          "{@dice 1d4+1}"
+        ],
+        [
+          "{@dice 1d6+2}"
+        ],
+        [
+          "{@dice 1d8+3}"
+        ]
+      ]
+    },
+    "birth-order": {
+      "caption": "Kolejność urodzenia",
+      "rows": [
+        [
+          "Bliźnię, trojaczek lub czworaczek"
+        ],
+        [
+          "Starsze"
+        ],
+        [
+          "Młodsze"
+        ]
+      ]
+    },
+    "family": {
+      "caption": "Rodzina",
+      "rows": [
+        [
+          "Brak"
+        ],
+        [
+          "Instytucja taka jak azyl"
+        ],
+        [
+          "Instytucja, np. przytułek"
+        ],
+        [
+          "Sierociniec"
+        ],
+        [
+          "Opiekun"
+        ],
+        [
+          "Ciotka, wuj lub oboje ze strony ojca lub matki"
+        ],
+        [
+          "Dziadkowie ze strony ojca lub matki"
+        ],
+        [
+          "Rodzina adopcyjna (tej samej lub innej rasy)"
+        ],
+        [
+          "Samotny ojciec lub ojczym"
+        ],
+        [
+          "Samotna matka lub macocha"
+        ],
+        [
+          "Matka i ojciec"
+        ]
+      ]
+    },
+    "absent-parent": {
+      "caption": "Nieobecny rodzic",
+      "rows": [
+        [
+          "Twój rodzic zmarł (rzuć na dodatkową tabelę Przyczyna śmierci)."
+        ],
+        [
+          "Twój rodzic został uwięziony, zniewolony lub zabrany w inny sposób."
+        ],
+        [
+          "Twój rodzic cię porzucił."
+        ],
+        [
+          "Twój rodzic zniknął, a jego los pozostaje nieznany."
+        ]
+      ]
+    },
+    "family-lifestyle": {
+      "caption": "Styl życia rodziny",
+      "rows": [
+        [
+          "Nędzny (-40)"
+        ],
+        [
+          "Ubogi (-20)"
+        ],
+        [
+          "Biedny (-10)"
+        ],
+        [
+          "Skromny (+0)"
+        ],
+        [
+          "Wygodny (+10)"
+        ],
+        [
+          "Zamożny (+20)"
+        ],
+        [
+          "Arystokratyczny (+40)"
+        ]
+      ]
+    },
+    "childhood-home": {
+      "caption": "Dom z dzieciństwa",
+      "rows": [
+        [
+          "Na ulicach"
+        ],
+        [
+          "Zniszczona chata"
+        ],
+        [
+          "Brak stałego miejsca zamieszkania"
+        ],
+        [
+          "Obozowisko lub wioska w dziczy"
+        ],
+        [
+          "Mieszkanie w zaniedbanej dzielnicy"
+        ],
+        [
+          "Mały dom"
+        ],
+        [
+          "Duży dom"
+        ],
+        [
+          "Rezydencja"
+        ],
+        [
+          "Pałac lub zamek"
+        ]
+      ]
+    },
+    "childhood-memories": {
+      "caption": "Wspomnienia z dzieciństwa",
+      "rows": [
+        [
+          "Wciąż prześladuje mnie dzieciństwo, w którym rówieśnicy źle mnie traktowali."
+        ],
+        [
+          "Większość dzieciństwa spędziłem samotnie, bez bliskich przyjaciół."
+        ],
+        [
+          "Inni uważali mnie za odmieńca lub dziwaka, więc miałem niewielu towarzyszy."
+        ],
+        [
+          "Miałem kilku bliskich przyjaciół i przeżyłem zwyczajne dzieciństwo."
+        ],
+        [
+          "Miałem kilku przyjaciół i moje dzieciństwo było ogólnie szczęśliwe."
+        ],
+        [
+          "Zawsze łatwo zawierałem przyjaźnie i uwielbiałem przebywać wśród ludzi."
+        ],
+        [
+          "Wszyscy wiedzieli, kim jestem, i gdzie tylko się pojawiłem, miałem przyjaciół."
+        ]
+      ]
+    },
+    "background-acolyte": {
+      "caption": "Akolita",
+      "rows": [
+        [
+          "W młodym wieku uciekłem z domu i znalazłem schronienie w świątyni."
+        ],
+        [
+          "Moja rodzina oddała mnie do świątyni, ponieważ nie mogła lub nie chciała się mną opiekować."
+        ],
+        [
+          "Dorastałem w rodzinie o silnych przekonaniach religijnych. Wejście na służbę jednemu lub większej liczbie bogów wydawało się czymś naturalnym."
+        ],
+        [
+          "Żarliwe kazanie poruszyło głęboko moją duszę i pobudziło mnie do służenia wierze."
+        ],
+        [
+          "Poszedłem za przyjacielem z dzieciństwa, szanowanym znajomym lub kimś, kogo kochałem, do służby religijnej."
+        ],
+        [
+          "Spotkawszy prawdziwego sługę bogów, byłem tak natchniony, że natychmiast przystąpiłem do służby w grupie religijnej."
+        ]
+      ]
+    },
+    "background-charlatan": {
+      "caption": "Szarlatan",
+      "rows": [
+        [
+          "Zostałem pozostawiony sam sobie, a mój talent do manipulowania innymi pomógł mi przetrwać."
+        ],
+        [
+          "Wcześnie nauczyłem się, że ludzie są łatwowierni i łatwo je wykorzystać."
+        ],
+        [
+          "Często wpadałem w kłopoty, ale za każdym razem udawało mi się z nich wygadać."
+        ],
+        [
+          "Związałem się z oszustem, od którego nauczyłem się fachu."
+        ],
+        [
+          "Po tym, jak szarlatan ograbił moją rodzinę, zdecydowałem się nauczyć tego zawodu, aby nigdy więcej nie dać się zwieść takiemu oszustwu."
+        ],
+        [
+          "Byłem biedny lub bałem się, że stanę się biedny, więc nauczyłem się sztuczek, których potrzebowałem, aby uchronić się przed ubóstwem."
+        ]
+      ]
+    },
+    "background-criminal": {
+      "caption": "Przestępca",
+      "rows": [
+        [
+          "W młodości nienawidziłem władzy i uważałem życie przestępcze za najlepszy sposób walki z tyranią i uciskiem."
+        ],
+        [
+          "Zmusiła mnie do tego konieczność, bo tylko tak mogłem przetrwać."
+        ],
+        [
+          "Trafiłem do bandy łajdaków i nicponi, od których nauczyłem się swojej specjalności."
+        ],
+        [
+          "Rodzic lub krewny nauczył mnie specjalizacji kryminalnej, aby przygotować mnie do prowadzenia rodzinnego biznesu."
+        ],
+        [
+          "Opuściłem dom i znalazłem miejsce w cechu złodziei lub innej organizacji przestępczej."
+        ],
+        [
+          "Zawsze się nudziłem, więc dla zabicia czasu zająłem się przestępczością i odkryłem, że jestem w tym całkiem dobry."
+        ]
+      ]
+    },
+    "background-entertainer": {
+      "caption": "Artysta",
+      "rows": [
+        [
+          "Członkowie mojej rodziny utrzymywali się z występów, więc naturalnie poszedłem w ich ślady."
+        ],
+        [
+          "Zawsze dobrze rozumiałem ludzi, na tyle, że potrafiłem rozśmieszyć ich lub doprowadzić do łez swoimi opowieściami albo pieśniami."
+        ],
+        [
+          "Uciekłem z domu, aby podążać za trupą minstreli."
+        ],
+        [
+          "Widziałem kiedyś występ barda i od tego momentu wiedziałem, po co się urodziłem."
+        ],
+        [
+          "Zarabiałem, występując na rogach ulic, i w końcu wyrobiłem sobie nazwisko."
+        ],
+        [
+          "Przygarnął mnie podróżujący artysta i nauczył mnie rzemiosła."
+        ]
+      ]
+    },
+    "background-folk-hero": {
+      "caption": "Bohater ludu",
+      "rows": [
+        [
+          "Od rodziny nauczyłem się, co jest dobre, a co złe."
+        ],
+        [
+          "Zawsze lubiłem opowieści o bohaterach i marzyłem o tym, żeby być czymś więcej niż zwyczajnym."
+        ],
+        [
+          "Nienawidziłem swojego przyziemnego życia, więc kiedy nadszedł czas, aby ktoś wkroczył i postąpił właściwie, skorzystałem z szansy."
+        ],
+        [
+          "Jeden z rodziców lub jeden z moich krewnych był poszukiwaczem przygód i zainspirowała mnie odwaga tej osoby."
+        ],
+        [
+          "Kiedy się urodziłem, szalony stary pustelnik przepowiedział proroctwo, mówiąc, że dokonam wielkich rzeczy."
+        ],
+        [
+          "Zawsze stawałem w obronie słabszych ode mnie."
+        ]
+      ]
+    },
+    "background-guild-artisan": {
+      "caption": "Rzemieślnik cechowy",
+      "rows": [
+        [
+          "Odbyłem praktykę u mistrza, który nauczył mnie zawodu gildii."
+        ],
+        [
+          "Pomogłem rzemieślnikowi gildii zachować tajemnicę lub wykonać zadanie, a w zamian zostałem przyjęty na ucznia."
+        ],
+        [
+          "Miejsce dla mnie przygotował jeden z członków mojej rodziny, który należał do gildii."
+        ],
+        [
+          "Zawsze dobrze radziłem sobie rękami, więc skorzystałem z okazji, aby nauczyć się rzemiosła."
+        ],
+        [
+          "Chciałem uciec od sytuacji domowej i rozpocząć nowe życie."
+        ],
+        [
+          "Podstaw mojego rzemiosła nauczyłem się od mentora, ale musiałem dołączyć do gildii, aby ukończyć szkolenie."
+        ]
+      ]
+    },
+    "background-hermit": {
+      "caption": "Pustelnik",
+      "rows": [
+        [
+          "Moi wrogowie zrujnowali moją reputację, więc uciekłem do dziczy, aby uniknąć dalszej dyskredytacji."
+        ],
+        [
+          "Dobrze czuję się w izolacji, ponieważ szukam wewnętrznego spokoju."
+        ],
+        [
+          "Nigdy nie lubiłem ludzi, których nazywałem przyjaciółmi, więc łatwo przyszło mi pójść własną drogą."
+        ],
+        [
+          "Czułem, że muszę porzucić przeszłość, ale zrobiłem to z wielką niechęcią i czasem żałuję tej decyzji."
+        ],
+        [
+          "Straciłem wszystko: dom, rodzinę, przyjaciół. Mogłem już tylko radzić sobie sam."
+        ],
+        [
+          "Dekadencja społeczeństwa budziła we mnie odrazę, więc zdecydowałem się ją zostawić."
+        ]
+      ]
+    },
+    "background-noble": {
+      "caption": "Szlachcic",
+      "rows": [
+        [
+          "Pochodzę ze starej i bogatej rodziny i na mnie spadło zadanie zachowania nazwiska rodowego."
+        ],
+        [
+          "Moja rodzina została zhańbiona i zamierzam oczyścić nasze imię."
+        ],
+        [
+          "Moja rodzina niedawno zyskała tytuł i to wyniesienie wrzuciło nas w nowy, dziwny świat."
+        ],
+        [
+          "Moja rodzina ma tytuł, ale żaden z moich przodków nie wyróżnił się, odkąd go zdobyliśmy."
+        ],
+        [
+          "Moja rodzina jest pełna niezwykłych ludzi. Mam nadzieję, że będę mógł brać z nich przykład."
+        ],
+        [
+          "Mam nadzieję zwiększyć władzę i wpływy mojej rodziny."
+        ]
+      ]
+    },
+    "background-outlander": {
+      "caption": "Osadnik pustkowi",
+      "rows": [
+        [
+          "W młodości spędzałem dużo czasu w dziczy i pokochałem taki sposób życia."
+        ],
+        [
+          "Od najmłodszych lat nie znosiłem smrodu miast i wolałem spędzać czas na łonie natury."
+        ],
+        [
+          "Zrozumiałem ciemność czającą się w dziczy i przyrzekłem sobie, że będę z nią walczyć."
+        ],
+        [
+          "Moi ludzie żyli na krańcach cywilizacji, a metod przetrwania nauczyłem się od mojej rodziny."
+        ],
+        [
+          "Po tragedii wycofałem się do dziczy, zostawiając dawne życie za sobą."
+        ],
+        [
+          "Moja rodzina oddaliła się od cywilizacji, a ja nauczyłem się dostosowywać do nowego środowiska."
+        ]
+      ]
+    },
+    "background-sage": {
+      "caption": "Mędrzec",
+      "rows": [
+        [
+          "Byłem z natury ciekawy świata, więc spakowałem się i ruszyłem na uniwersytet, by dowiedzieć się o nim więcej."
+        ],
+        [
+          "Nauki mojego mentora otworzyły mój umysł na nowe możliwości w tej dziedzinie nauki."
+        ],
+        [
+          "Zawsze byłem zapalonym czytelnikiem i sam wiele się nauczyłem na mój ulubiony temat."
+        ],
+        [
+          "Odkryłem starą bibliotekę i przeglądałem znalezione tam teksty. To doświadczenie rozbudziło głód wiedzy."
+        ],
+        [
+          "Zaimponowałem czarodziejowi, który powiedział mi, że marnuję swoje talenty i powinienem szukać edukacji, aby wykorzystać moje dary."
+        ],
+        [
+          "Jeden z moich rodziców lub krewny zapewnił mi podstawowe wykształcenie, które zaostrzyło mój apetyt, więc opuściłem dom, aby czerpać z tego, czego się nauczyłem."
+        ]
+      ]
+    },
+    "background-sailor": {
+      "caption": "Żeglarz",
+      "rows": [
+        [
+          "Piraci wcielili mnie siłą do załogi i musiałem służyć na ich statku, aż w końcu uciekłem."
+        ],
+        [
+          "Chciałem zobaczyć świat, więc zaciągnąłem się jako pomocnik pokładowy na statku handlowym."
+        ],
+        [
+          "Jeden z moich krewnych był marynarzem, który zabrał mnie na morze."
+        ],
+        [
+          "Musiałem szybko uciec ze swojej społeczności, więc ukryłem się na statku. Gdy załoga mnie znalazła, musiałem odpracować podróż."
+        ],
+        [
+          "Najeźdźcy zaatakowali moją społeczność, więc schroniłem się na statku, dopóki nie mogłem się zemścić."
+        ],
+        [
+          "Tam, gdzie mieszkałem, nie miałem zbyt wielu perspektyw, więc wyjechałem, aby szukać szczęścia gdzie indziej."
+        ]
+      ]
+    },
+    "background-soldier": {
+      "caption": "Żołnierz",
+      "rows": [
+        [
+          "Dołączyłem do milicji, aby chronić moją społeczność przed potworami."
+        ],
+        [
+          "Mój krewny był żołnierzem i chciałem kontynuować tradycję rodzinną."
+        ],
+        [
+          "Miejscowy pan zmusił mnie do zaciągnięcia się do wojska."
+        ],
+        [
+          "Wojna spustoszyła moją ojczyznę, gdy dorastałem. Walka była jedynym życiem, jakie znałem."
+        ],
+        [
+          "Pragnąłem sławy i fortuny, więc dołączyłem do kompanii najemników i sprzedałem swój miecz temu, kto zaoferuje najwyższą cenę."
+        ],
+        [
+          "Najeźdźcy zaatakowali moją ojczyznę. Moim obowiązkiem było chwycić za broń w obronie mojego ludu."
+        ]
+      ]
+    },
+    "background-urchin": {
+      "caption": "Ulicznik",
+      "rows": [
+        [
+          "Żądza wędrówek sprawiła, że opuściłem rodzinę, by zobaczyć świat. Radzę sobie sam."
+        ],
+        [
+          "Uciekłem od złej sytuacji w domu i poszedłem własną drogą."
+        ],
+        [
+          "Potwory zniszczyły moją wioskę i tylko ja przeżyłem. Musiałem znaleźć sposób na przetrwanie."
+        ],
+        [
+          "Osławiony złodziej opiekował się mną i innymi sierotami, a my szpiegowaliśmy i kradliśmy, żeby zarobić na życie."
+        ],
+        [
+          "Któregoś dnia obudziłem się na ulicy, samotny i głodny, nie pamiętając nic z wczesnego dzieciństwa."
+        ],
+        [
+          "Moi rodzice zmarli i nikt się mną nie zajął. Wychowałem się sam."
+        ]
+      ]
+    },
+    "class-barbarian": {
+      "caption": "Barbarzyńca",
+      "rows": [
+        [
+          "Moje oddanie mojemu ludowi podniosło mnie na duchu w bitwie, czyniąc mnie potężnym i niebezpiecznym."
+        ],
+        [
+          "Duchy moich przodków wezwały mnie do wykonania wielkiego zadania."
+        ],
+        [
+          "Któregoś dnia straciłem kontrolę w bitwie i czułem się tak, jakby coś innego manipulowało moim ciałem, zmuszając je do zabicia każdego wroga, do którego mogłem dotrzeć."
+        ],
+        [
+          "Wyruszyłem w duchową podróż, aby odnaleźć siebie, a zamiast tego znalazłem duchowe zwierzę, które mnie prowadziło, chroniło i inspirowało."
+        ],
+        [
+          "Uderzył mnie piorun, a ja przeżyłem. Potem odkryłem w sobie nową siłę, która pozwoliła mi przekraczać własne granice."
+        ],
+        [
+          "Mój gniew musiał zostać skierowany na bitwę, w przeciwnym razie ryzykowałem, że stanę się bezkrytycznym zabójcą."
+        ]
+      ]
+    },
+    "class-bard": {
+      "caption": "Bard",
+      "rows": [
+        [
+          "Metodą prób i błędów obudziłem w sobie uśpione zdolności barda."
+        ],
+        [
+          "Byłem utalentowanym wykonawcą i przyciągnąłem uwagę mistrza barda, który uczył mnie starych technik."
+        ],
+        [
+          "Dołączyłem do luźnej społeczności uczonych i mówców, aby uczyć się nowych technik występów i magii."
+        ],
+        [
+          "Poczułem powołanie, aby opowiedzieć o czynach mistrzów i bohaterów, ożywić ich pieśnią i historią."
+        ],
+        [
+          "Dołączyłem do jednej z wielkich uczelni, aby poznać starą wiedzę, tajemnice magii i sztukę występów."
+        ],
+        [
+          "Któregoś dnia wziąłem do ręki instrument muzyczny i od razu odkryłem, że potrafię na nim grać."
+        ]
+      ]
+    },
+    "class-cleric": {
+      "caption": "Kapłan",
+      "rows": [
+        [
+          "Nadprzyrodzona istota służąca bogom powołała mnie, abym stał się boskim agentem na świecie."
+        ],
+        [
+          "Widziałem niesprawiedliwość i horror na świecie i poczułem się poruszony, aby się im przeciwstawić."
+        ],
+        [
+          "Mój bóg dał mi nieomylny znak. Porzuciłem wszystko, by służyć boskości."
+        ],
+        [
+          "Chociaż zawsze byłem pobożny, dopiero po zakończeniu pielgrzymki poznałem swoje prawdziwe powołanie."
+        ],
+        [
+          "Służyłem w biurokracji mojej religii, ale odkryłem, że muszę pracować w świecie, aby nieść przesłanie mojej wiary do najciemniejszych zakątków kraju."
+        ],
+        [
+          "Zdaję sobie sprawę, że mój Bóg działa przeze mnie i robię to, co mi nakazano, chociaż nie wiem, dlaczego zostałem wybrany do służby."
+        ]
+      ]
+    },
+    "class-druid": {
+      "caption": "Druid",
+      "rows": [
+        [
+          "Widziałem zbyt wiele zniszczeń w dzikich miejscach, zbyt wiele piękna natury zniszczonego przez łupieżców. Dołączyłem do kręgu druidów, aby walczyć z wrogami natury."
+        ],
+        [
+          "Znalazłem miejsce wśród grupy druidów po ucieczce przed katastrofą."
+        ],
+        [
+          "Zawsze miałem podejście do zwierząt, więc rozwijałem ten talent, by sprawdzić, jak najlepiej go wykorzystać."
+        ],
+        [
+          "Zaprzyjaźniłem się z druidem i poruszyły mnie nauki druidów. Postanowiłem pójść za radą przyjaciela i dać coś światu od siebie."
+        ],
+        [
+          "Kiedy dorastałem, widziałem wokół siebie duchy - istoty, których nikt inny nie mógł dostrzec. Poszukałem druidów, którzy pomogli mi zrozumieć wizje i porozumieć się z tymi istotami."
+        ],
+        [
+          "Zawsze czułem wstręt do stworzeń nienaturalnego pochodzenia. Z tego powodu pogrążyłem się w badaniu tajemnic druidów i zostałem mistrzem naturalnego porządku."
+        ]
+      ]
+    },
+    "class-fighter": {
+      "caption": "Wojownik",
+      "rows": [
+        [
+          "Chciałem doskonalić swoje umiejętności bojowe, więc zapisałem się do szkoły wojskowej."
+        ],
+        [
+          "Byłem giermkiem rycerza, który nauczył mnie walczyć, opiekować się rumakiem i postępować honorowo. Postanowiłem pójść tą drogą."
+        ],
+        [
+          "Straszne potwory zaatakowały moją społeczność, zabijając osobę, którą kochałem. Chwyciłem za broń, aby zniszczyć te stworzenia i inne istoty o podobnej naturze."
+        ],
+        [
+          "Wstąpiłem do wojska i nauczyłem się walczyć w grupie."
+        ],
+        [
+          "Dorastałem w ciągłych bójkach i doskonaliłem swoje umiejętności, broniąc się przed tymi, którzy weszli mi w drogę."
+        ],
+        [
+          "Zawsze mogłem wziąć do ręki dowolną broń i wiedzieć, jak jej skutecznie używać."
+        ]
+      ]
+    },
+    "class-monk": {
+      "caption": "Mnich",
+      "rows": [
+        [
+          "Wybrano mnie na studia do odosobnionego klasztoru. Tam nauczono mnie podstawowych technik wymaganych do ostatecznego opanowania tradycji."
+        ],
+        [
+          "Szukałem nauk, by głębiej zrozumieć istnienie i swoje miejsce w świecie."
+        ],
+        [
+          "Natknąłem się na portal do Krainy Cieni i schroniłem się w dziwnym klasztorze, gdzie nauczyłem się bronić przed siłami ciemności."
+        ],
+        [
+          "Po stracie bliskiej osoby ogarnął mnie żal i zwróciłem się do filozofów, by pomogli mi się z nim uporać."
+        ],
+        [
+          "Poczułem, że drzemie we mnie szczególny rodzaj mocy, więc szukałem tych, którzy pomogliby mi ją wywołać i opanować."
+        ],
+        [
+          "Jako młodzieniec byłem dziki i niezdyscyplinowany, ale potem zdałem sobie sprawę z błędu, jaki popełniłem. Złożyłem podanie do klasztoru i zostałem mnichem, aby żyć w dyscyplinie."
+        ]
+      ]
+    },
+    "class-paladin": {
+      "caption": "Paladyn",
+      "rows": [
+        [
+          "Pojawiła się przede mną fantastyczna istota i wezwała mnie do podjęcia świętej wyprawy."
+        ],
+        [
+          "Jeden z moich przodków pozostawił święte zadanie niespełnione, dlatego zamierzam dokończyć to dzieło."
+        ],
+        [
+          "Świat jest mrocznym i strasznym miejscem. Postanowiłem być latarnią światła w gęstniejącym mroku."
+        ],
+        [
+          "Służyłem jako giermek paladyna, ucząc się wszystkiego, czego potrzebowałem, aby złożyć własną świętą przysięgę."
+        ],
+        [
+          "Złu należy stawić czoła na wszystkich frontach. Czuję się zmuszony szukać niegodziwości i usuwać ją ze świata."
+        ],
+        [
+          "Zostanie paladynem było naturalną konsekwencją mojej niezachwianej wiary. Składając śluby, stałem się świętym mieczem mojej religii."
+        ]
+      ]
+    },
+    "class-ranger": {
+      "caption": "Łowca",
+      "rows": [
+        [
+          "Znalazłem cel, doskonaląc swoje umiejętności łowieckie, zabijając niebezpieczne zwierzęta na krańcach cywilizacji."
+        ],
+        [
+          "Zawsze miałem podejście do zwierząt i potrafiłem je uspokoić kojącym słowem i dotykiem."
+        ],
+        [
+          "Cierpię na straszliwą żądzę podróżowania, więc bycie tropicielem dało mi powód, aby nie pozostawać zbyt długo w jednym miejscu."
+        ],
+        [
+          "Widziałem, co się dzieje, gdy potwory wychodzą z ciemności. Podjąłem się bycia pierwszą linią obrony przed złem, które leży poza granicami cywilizacji."
+        ],
+        [
+          "Poznałem siwego łowcę, który nauczył mnie leśnego rzemiosła i sekretów dzikich krain."
+        ],
+        [
+          "Służyłem w armii, ucząc się zasad mojego zawodu, przecierając szlaki i badając obozy wroga."
+        ]
+      ]
+    },
+    "class-rogue": {
+      "caption": "Łotrzyk",
+      "rows": [
+        [
+          "Zawsze byłem zwinny i bystry, więc zdecydowałem się wykorzystać te talenty, aby pomóc mi odnaleźć się w świecie."
+        ],
+        [
+          "Zabójca lub złodziej wyrządził mi krzywdę, więc skupiłem swój trening na doskonaleniu umiejętności mojego wroga, aby lepiej walczyć z tego rodzaju wrogami."
+        ],
+        [
+          "Doświadczony łotrzyk dostrzegł coś we mnie i nauczył mnie kilku przydatnych sztuczek."
+        ],
+        [
+          "Postanowiłem przekuć wrodzone szczęście w podstawę kariery, choć wiem, że najważniejsze jest doskonalenie umiejętności."
+        ],
+        [
+          "Nawiązałem kontakt z grupą bandytów, którzy pokazali mi, jak zdobyć to, czego chcę, poprzez podstęp, a nie bezpośrednią konfrontację."
+        ],
+        [
+          "Mam słabość do błyszczących błyskotek i sakiewek z monetami, o ile mogę je zdobyć bez narażania życia i zdrowia."
+        ]
+      ]
+    },
+    "class-sorcerer": {
+      "caption": "Zaklinacz",
+      "rows": [
+        [
+          "Kiedy się urodziłem, cała woda w domu zamarzła, mleko się zepsuło lub całe żelazo zamieniło się w miedź. Moja rodzina jest przekonana, że to wydarzenie było zapowiedzią dziwnych wydarzeń, które miały mnie spotkać."
+        ],
+        [
+          "Doznałem straszliwego napięcia emocjonalnego lub fizycznego, które uwolniło moją ukrytą moc magiczną. Od tamtej pory walczę o to, żeby to kontrolować."
+        ],
+        [
+          "Moja najbliższa rodzina nigdy nie wspominała o moich przodkach, a kiedy pytałem, zmieniali temat. Dopiero gdy zacząłem wykazywać dziwne talenty, cała prawda o moim dziedzictwie wyszła na jaw."
+        ],
+        [
+          "Gdy potwór zagroził jednemu z moich przyjaciół, ogarnął mnie strach. Zaatakowałem odruchowo i uderzyłem w nieszczęsne stworzenie mocą, która wypłynęła ze mnie."
+        ],
+        [
+          "Wyczuwając we mnie coś wyjątkowego, nieznajomy nauczył mnie panować nad swoim darem."
+        ],
+        [
+          "Po ucieczce z magicznej pożogi zdałem sobie sprawę, że chociaż nie doznałem żadnych obrażeń, nie pozostałem niezmieniony. Zacząłem wykazywać niezwykłe zdolności, które dopiero zaczynam rozumieć."
+        ]
+      ]
+    },
+    "class-warlock": {
+      "caption": "Czarownik",
+      "rows": [
+        [
+          "Wędrując po zakazanym miejscu, spotkałem nieziemską istotę, która zaproponowała zawarcie ze mną paktu."
+        ],
+        [
+          "Przeglądałem dziwną księgę, którą znalazłem w opuszczonej bibliotece, gdy nagle pojawiła się przede mną istota, która miała zostać moim patronem."
+        ],
+        [
+          "Trafiłem w szpony mojego patrona po tym, jak przypadkiem przeszedłem przez magiczne drzwi."
+        ],
+        [
+          "Kiedy stanąłem w obliczu strasznego kryzysu, modliłem się do każdej istoty, która chciała mnie wysłuchać, a stworzenie, które odpowiedziało, stało się moim patronem."
+        ],
+        [
+          "Mój przyszły patron odwiedził mnie w snach i zaoferował wielką moc w zamian za moją służbę."
+        ],
+        [
+          "Jeden z moich przodków miał pakt z moim patronem, więc ta istota była zdecydowana związać mnie tą samą umową."
+        ]
+      ]
+    },
+    "class-wizard": {
+      "caption": "Czarodziej",
+      "rows": [
+        [
+          "Stary czarodziej wybrał mnie spośród kilku kandydatów do odbycia praktyk."
+        ],
+        [
+          "Gdy zgubiłem się w lesie, znalazł mnie wiejski czarodziej, przygarnął i nauczył podstaw magii."
+        ],
+        [
+          "Dorastałem słuchając opowieści o wielkich czarodziejach i wiedziałem, że chcę podążać ich ścieżką. Starałem się o przyjęcie do akademii magii i udało mi się."
+        ],
+        [
+          "Jeden z moich krewnych był utalentowanym czarodziejem, który uznał, że jestem na tyle mądry, aby nauczyć się tego rzemiosła."
+        ],
+        [
+          "Podczas eksploracji starego grobowca, biblioteki lub świątyni znalazłem księgę zaklęć. Natychmiast zapragnąłem dowiedzieć się wszystkiego, co tylko mogłem, o zostaniu czarodziejem."
+        ],
+        [
+          "Byłem cudownym dzieckiem, które już w młodym wieku wykazało się mistrzostwem w sztukach tajemnych. Kiedy dorosłem na tyle, że mogłem wyruszyć na własną rękę, zrobiłem to, aby nauczyć się więcej magii i poszerzyć swoją moc."
+        ]
+      ]
+    },
+    "life-events-by-age": {
+      "caption": "Wydarzenia życiowe według wieku",
+      "rows": [
+        [
+          "20 lat lub mniej",
+          "1"
+        ],
+        [
+          "21-30 lat",
+          "{@dice 1d4}"
+        ],
+        [
+          "31-40 lat",
+          "{@dice 1d6}"
+        ],
+        [
+          "41-50 lat",
+          "{@dice 1d8}"
+        ],
+        [
+          "51-60 lat",
+          "{@dice 1d10}"
+        ],
+        [
+          "61 lat lub więcej",
+          "{@dice 1d12}"
+        ]
+      ]
+    },
+    "life-events": {
+      "caption": "Wydarzenia życiowe",
+      "rows": [
+        [
+          "Spotkała cię tragedia. Rzuć na tabelę Tragedie."
+        ],
+        [
+          "Uśmiechnęło się do ciebie szczęście. Rzuć na tabelę Dary losu."
+        ],
+        [
+          "Zakochałeś się lub wziąłeś ślub. Jeśli wylosujesz ten wynik więcej niż raz, możesz zamiast tego mieć dziecko. Razem z MG ustal, kim jest obiekt twoich uczuć."
+        ],
+        [
+          "Zyskałeś wroga wśród poszukiwaczy przygód. Rzuć {@dice d6}. Wynik nieparzysty oznacza, że to ty zawiniłeś, a parzysty, że jesteś bez winy. Użyj tabel dodatkowych i razem z MG ustal, kim jest ta wroga postać i jakie stanowi dla ciebie zagrożenie."
+        ],
+        [
+          "Zaprzyjaźniłeś się z poszukiwaczem przygód. Użyj tabel dodatkowych i razem z MG dopracuj szczegóły tej przyjaznej postaci oraz to, jak zaczęła się wasza przyjaźń."
+        ],
+        [
+          "Pracowałeś przez jakiś czas w zawodzie związanym z twoim pochodzeniem. Zaczynasz grę z dodatkowymi {@dice 2d6} sz."
+        ],
+        [
+          "Poznałeś kogoś ważnego. Użyj tabel dodatkowych, aby ustalić, kim jest ta postać i co o tobie myśli. W razie potrzeby razem z MG dopracuj szczegóły, aby wpleść ją w swoją historię."
+        ],
+        [
+          "Wyruszyłeś na przygodę. Rzuć na tabelę Przygody, aby sprawdzić, co cię spotkało. Razem z MG ustal charakter przygody i napotkane stworzenia."
+        ],
+        [
+          "Przeżyłeś coś nadprzyrodzonego. Rzuć na tabelę Zdarzenia nadprzyrodzone, aby sprawdzić, co to było."
+        ],
+        [
+          "Walczyłeś w bitwie. Rzuć na tabelę Wojna, aby sprawdzić, co cię spotkało. Razem z MG ustal powód bitwy i biorące w niej udział strony. Mogła to być drobna potyczka twojej społeczności z bandą orków albo wielka bitwa w ramach większej wojny."
+        ],
+        [
+          "Popełniłeś przestępstwo albo niesłusznie cię o nie oskarżono. Rzuć na tabelę Przestępstwo, aby ustalić rodzaj czynu, i na tabelę Kara, aby sprawdzić, co się z tobą stało."
+        ],
+        [
+          "Zetknąłeś się z czymś magicznym. Rzuć na tabelę Sprawy magiczne."
+        ],
+        [
+          "Przydarzyło ci się coś naprawdę dziwnego. Rzuć na tabelę Dziwne sprawy."
+        ]
+      ]
+    },
+    "adventures": {
+      "caption": "Przygody",
+      "rows": [
+        [
+          "Niemal zginąłeś. Masz na ciele paskudne blizny i brakuje ci ucha, {@dice 1d3} palców u rąk albo {@dice 1d4} palców u stóp."
+        ],
+        [
+          "Doznałeś poważnej kontuzji. Choć rana się zagoiła, od czasu do czasu nadal odczuwasz ból."
+        ],
+        [
+          "Zostałeś ranny, ale z czasem całkowicie wyzdrowiałeś."
+        ],
+        [
+          "Podczas eksploracji brudnych nor zaraziłeś się chorobą. Wyzdrowiałeś, ale masz uporczywy kaszel, dziobatą skórę albo przedwcześnie posiwiałe włosy."
+        ],
+        [
+          "Otruła cię pułapka lub potwór. Wyzdrowiałeś, ale następny rzut obronny przeciw truciźnie wykonasz z utrudnieniem."
+        ],
+        [
+          "Podczas przygody straciłeś coś o wartości sentymentalnej. Usuń jedną błyskotkę ze swojego dobytku."
+        ],
+        [
+          "Byłeś strasznie przestraszony czymś, co napotkałeś i uciekłeś, zostawiając swoich towarzyszy na pastwę losu."
+        ],
+        [
+          "Wiele nauczyłeś się podczas przygody. Następny test cechy lub rzut obronny wykonasz z przewagą."
+        ],
+        [
+          "Podczas przygody znalazłeś skarb. Z twojej części zostało ci {@dice 2d6} sz."
+        ],
+        [
+          "Podczas przygody znalazłeś sporo skarbów. Z twojej części zostało ci {@dice 1d20+50} sz."
+        ],
+        [
+          "Natrafiłeś na pospolity magiczny przedmiot (wybrany przez MG)."
+        ]
+      ]
+    },
+    "arcane-matters": {
+      "caption": "Sprawy magiczne",
+      "rows": [
+        [
+          "Zaklęcie wywołało u ciebie stan {@condition charmed} lub {@condition frightened}."
+        ],
+        [
+          "Zostałeś ranny w wyniku działania zaklęcia."
+        ],
+        [
+          "Widziałeś, jak kapłan, druid, zaklinacz, czarownik lub czarodziej rzuca potężne zaklęcie."
+        ],
+        [
+          "Wypiłeś miksturę (wybraną przez MG)."
+        ],
+        [
+          "Znalazłeś zwój zaklęcia (wybranego przez MG) i udało ci się rzucić zapisane na nim zaklęcie."
+        ],
+        [
+          "Zostałeś dotknięty magią teleportacji."
+        ],
+        [
+          "Przez jakiś czas miałeś stan {@condition invisible}."
+        ],
+        [
+          "Przejrzałeś iluzję i rozpoznałeś, czym była."
+        ],
+        [
+          "Widziałeś stworzenie przywołane magią."
+        ],
+        [
+          "Wróżbita odczytał twój los. Rzuć dwa razy na tabelę Wydarzenia życiowe, ale nie stosuj wyników. MG wybiera jedno z tych wydarzeń jako zapowiedź twojej przyszłości (która może się spełnić lub nie)."
+        ]
+      ]
+    },
+    "boons": {
+      "caption": "Dary losu",
+      "rows": [
+        [
+          "Przyjazny czarodziej dał ci zwój zaklęcia z jedną sztuczką (wybraną przez MG)."
+        ],
+        [
+          "Uratowałeś życie pospolitemu człowiekowi, który ma teraz wobec ciebie dług życia. Towarzyszy ci w podróżach i wykonuje dla ciebie proste prace, ale odejdzie, jeśli będziesz go zaniedbywać, wykorzystywać lub narażać. Ustal szczegóły tej postaci, używając tabel dodatkowych i współpracując z MG."
+        ],
+        [
+          "Znalazłeś konia wierzchowego."
+        ],
+        [
+          "Znalazłeś trochę pieniędzy. Poza zwykłymi funduszami startowymi masz {@dice 1d20} sz."
+        ],
+        [
+          "Krewny przekazał ci wybraną przez ciebie broń prostą."
+        ],
+        [
+          "Znalazłeś coś ciekawego. Otrzymujesz jedną dodatkową błyskotkę."
+        ],
+        [
+          "Kiedyś wyświadczyłeś przysługę miejscowej świątyni. Gdy następnym razem ją odwiedzisz, możesz zostać uleczony do maksimum Punktów Wytrzymałości."
+        ],
+        [
+          "Przyjazny alchemik podarował ci miksturę leczenia albo fiolkę kwasu, według twojego wyboru."
+        ],
+        [
+          "Znalazłeś mapę skarbów."
+        ],
+        [
+          "Daleki krewny zostawił ci rentę, która pozwala ci przez {@dice 1d20} lat prowadzić wygodny styl życia. Jeśli wybierzesz wyższy styl życia, przez ten czas płacisz za niego o 2 sz mniej."
+        ]
+      ]
+    },
+    "crime": {
+      "caption": "Przestępstwo",
+      "rows": [
+        [
+          "Morderstwo"
+        ],
+        [
+          "Kradzież"
+        ],
+        [
+          "Włamanie"
+        ],
+        [
+          "Napaść"
+        ],
+        [
+          "Przemyt"
+        ],
+        [
+          "Porwanie"
+        ],
+        [
+          "Wymuszenie"
+        ],
+        [
+          "Fałszerstwo"
+        ]
+      ]
+    },
+    "punishment": {
+      "caption": "Kara",
+      "rows": [
+        [
+          "Nie popełniłeś przestępstwa i zostałeś uniewinniony po oskarżeniu."
+        ],
+        [
+          "Popełniłeś przestępstwo lub przyczyniłeś się do jego popełnienia, a mimo to władze uznały Cię za niewinnego."
+        ],
+        [
+          "Prawie przyłapano cię na gorącym uczynku. Musiałeś uciekać i jesteś poszukiwany w społeczności, w której doszło do przestępstwa."
+        ],
+        [
+          "Złapano cię i skazano. Odsiedziałeś wyrok w więzieniu, przykuty do wiosła albo przy ciężkich robotach. Twój wyrok wynosił {@dice 1d4} lat albo po takim czasie udało ci się uciec."
+        ]
+      ]
+    },
+    "supernatural-events": {
+      "caption": "Zdarzenia nadprzyrodzone",
+      "rows": [
+        [
+          "Rzuciła na ciebie urok fea i trzymała cię w niewoli przez {@dice 1d6} lat, zanim uciekłeś."
+        ],
+        [
+          "Zobaczyłeś demona i uciekłeś, zanim mógł ci coś zrobić."
+        ],
+        [
+          "Kusił cię diabeł. Wykonaj rzut obronny na Mądrość ze ST {@dc 10}. Przy porażce twój charakter przesuwa się o jeden stopień w stronę zła (jeśli nie jest już zły) i zaczynasz grę z dodatkowymi {@dice 1d20+50} sz."
+        ],
+        [
+          "Obudziłeś się pewnego ranka wiele kilometrów od domu i nie miałeś pojęcia, jak się tam dostałeś."
+        ],
+        [
+          "Odwiedziłeś święte miejsce i poczułeś tam obecność boskości."
+        ],
+        [
+          "Byłeś świadkiem spadającej czerwonej gwiazdy, twarzy pojawiającej się na mrozie lub innego dziwnego zdarzenia. Jesteś pewien, że był to swego rodzaju omen."
+        ],
+        [
+          "Uniknąłeś pewnej śmierci i wierzysz, że to interwencja boga cię ocaliła."
+        ],
+        [
+          "Byłeś świadkiem małego cudu."
+        ],
+        [
+          "Zwiedziłeś pusty dom i odkryłeś, że jest nawiedzony."
+        ],
+        [
+          "Na krótko zostałeś opętany. Rzuć {@dice d6}, aby ustalić, co cię opętało: 1 niebianin, 2 diabeł, 3 demon, 4 fea, 5 żywiołak, 6 nieumarły."
+        ],
+        [
+          "Widziałeś ducha."
+        ],
+        [
+          "Widziałeś ghula żerującego na zwłokach."
+        ],
+        [
+          "Niebianin lub czart odwiedził cię we śnie, aby ostrzec przed nadchodzącym niebezpieczeństwem."
+        ],
+        [
+          "Odwiedziłeś na krótko Feeryk lub Krainę Cienia."
+        ],
+        [
+          "Widziałeś portal, który według ciebie prowadzi na inny plan istnienia."
+        ]
+      ]
+    },
+    "tragedies": {
+      "caption": "Tragedie",
+      "rows": [
+        [
+          "Zmarł członek rodziny lub bliski przyjaciel. Rzuć na dodatkową tabelę Przyczyna śmierci, aby ustalić, jak to się stało."
+        ],
+        [
+          "Przyjaźń skończyła się gorzko i ta osoba jest teraz do ciebie wrogo nastawiona. Przyczyną mogło być nieporozumienie albo coś, co zrobiłeś ty lub twój dawny przyjaciel."
+        ],
+        [
+          "Straciłeś cały swój dobytek w wyniku katastrofy i musiałeś odbudować swoje życie."
+        ],
+        [
+          "Uwięziono cię za przestępstwo, którego nie popełniłeś, i spędziłeś {@dice 1d6} lat przy ciężkich robotach, w więzieniu lub przykuty do wiosła na galerze niewolników."
+        ],
+        [
+          "Wojna spustoszyła twoją rodzinną społeczność, obracając wszystko w gruz i ruinę. W rezultacie albo pomogłeś w odbudowie swojego miasta, albo przeprowadziłeś się gdzie indziej."
+        ],
+        [
+          "Kochanek zniknął bez śladu. Od tego czasu szukasz tej osoby."
+        ],
+        [
+          "Straszna zaraza w twojej rodzinnej społeczności spowodowała brak plonów i wiele osób umarło z głodu. Straciłeś rodzeństwo lub innego członka rodziny."
+        ],
+        [
+          "Zrobiłeś coś, co przyniosło ci straszny wstyd w oczach twojej rodziny. Być może byłeś zamieszany w skandal, zajmowałeś się czarną magią lub obraziłeś kogoś ważnego. Stosunek członków twojej rodziny do ciebie staje się w najlepszym przypadku obojętny, choć w końcu mogą ci wybaczyć."
+        ],
+        [
+          "Z powodu, którego nigdy ci nie zdradzono, wygnano cię z twojej społeczności. Przez jakiś czas błąkałeś się po dziczy albo szybko znalazłeś nowe miejsce do życia."
+        ],
+        [
+          "Skończył się twój związek. Rzuć {@dice d6}. Wynik nieparzysty oznacza, że rozstaliście się w złości, a parzysty, że w zgodzie."
+        ],
+        [
+          "Zmarł twój obecny lub przyszły partner. Rzuć na dodatkową tabelę Przyczyna śmierci, aby ustalić, jak to się stało. Jeśli wypadnie morderstwo, rzuć {@dice d12}. Przy wyniku 1 to ty ponosisz winę, bezpośrednio lub pośrednio."
+        ]
+      ]
+    },
+    "war": {
+      "caption": "Wojna",
+      "rows": [
+        [
+          "Zostałeś znokautowany i pozostawiony na śmierć. Obudziłeś się kilka godzin później, nie pamiętając bitwy."
+        ],
+        [
+          "W walce zostałeś ciężko ranny i nadal nosisz okropne blizny po tych ranach."
+        ],
+        [
+          "Uciekłeś z bitwy, aby ocalić życie, ale nadal wstydzisz się swojego tchórzostwa."
+        ],
+        [
+          "Odniosłeś jedynie drobne obrażenia, a rany zagoiły się, nie pozostawiając blizn."
+        ],
+        [
+          "Przeżyłeś bitwę, ale cierpisz na straszne koszmary, w których ponownie przeżywasz to doświadczenie."
+        ],
+        [
+          "Uszedłeś z bitwy bez szwanku, chociaż wielu twoich przyjaciół zostało rannych lub zagubionych."
+        ],
+        [
+          "Dobrze spisałeś się w bitwie i zostałeś zapamiętany jako bohater. Być może dostałeś medal za swoją odwagę."
+        ]
+      ]
+    },
+    "weird-stuff": {
+      "caption": "Dziwne sprawy",
+      "rows": [
+        [
+          "Zamieniono cię w ropuchę i pozostałeś w tej postaci przez {@dice 1d4} tygodni."
+        ],
+        [
+          "Zostałeś {@condition petrified} i przez jakiś czas byłeś kamiennym posągiem, dopóki ktoś cię nie uwolnił."
+        ],
+        [
+          "Zniewoliła cię wiedźma, satyr lub inna istota i żyłeś w jej niewoli przez {@dice 1d6} lat."
+        ],
+        [
+          "Smok więził cię przez {@dice 1d4} miesięcy, dopóki nie zabili go poszukiwacze przygód."
+        ],
+        [
+          "Pojmali cię źli humanoidzi, np. drowy, kuo-toa lub quaggothy. Żyłeś jako niewolnik w Podmroku, dopóki nie uciekłeś."
+        ],
+        [
+          "Służyłeś potężnemu poszukiwaczowi przygód jako najemnik. Niedawno odszedłeś z tej służby. Użyj tabel dodatkowych i razem z MG ustal podstawowe informacje o swoim dawnym pracodawcy."
+        ],
+        [
+          "Przez {@dice 1d6} lat byłeś szalony i niedawno odzyskałeś zdrowe zmysły. Może ci zostać tik albo inne dziwne zachowanie."
+        ],
+        [
+          "Twój kochanek był w tajemnicy srebrnym smokiem."
+        ],
+        [
+          "Zostałeś schwytany przez kult i prawie złożony w ofierze na ołtarzu dla obrzydliwej istoty, której służyli kultyści. Uciekłeś, ale boisz się, że cię znajdą."
+        ],
+        [
+          "Spotkałeś półboga, arcydiabła, arcyfea, władcę demonów lub tytana i przeżyłeś, by o tym opowiedzieć."
+        ],
+        [
+          "Połknęła cię olbrzymia ryba i spędziłeś miesiąc w jej gardzieli, zanim uciekłeś."
+        ],
+        [
+          "Potężna istota spełniła twoje życzenie, ale zmarnowałeś je na coś błahego."
+        ]
+      ]
+    },
+    "alignment": {
+      "caption": "Charakter",
+      "rows": [
+        [
+          "Chaotyczny zły (50%) lub chaotyczny neutralny (50%)"
+        ],
+        [
+          "Praworządny zły"
+        ],
+        [
+          "Neutralny zły"
+        ],
+        [
+          "Neutralny"
+        ],
+        [
+          "Neutralny dobry"
+        ],
+        [
+          "Praworządny dobry (50%) lub praworządny neutralny (50%)"
+        ],
+        [
+          "Chaotyczny dobry (50%) lub chaotyczny neutralny (50%)"
+        ]
+      ]
+    },
+    "cause-of-death": {
+      "caption": "Przyczyna śmierci",
+      "rows": [
+        [
+          "Nieznany"
+        ],
+        [
+          "Zamordowany"
+        ],
+        [
+          "Zabity w bitwie"
+        ],
+        [
+          "Wypadek związany z klasą lub zawodem"
+        ],
+        [
+          "Wypadek niezwiązany z klasą lub zawodem"
+        ],
+        [
+          "Przyczyny naturalne, takie jak choroba lub starość"
+        ],
+        [
+          "Pozorne samobójstwo"
+        ],
+        [
+          "Rozerwany przez zwierzę lub klęskę żywiołową"
+        ],
+        [
+          "Pochłonięty przez potwora"
+        ],
+        [
+          "Wykonywany za przestępstwo lub torturowany na śmierć"
+        ],
+        [
+          "Stracony za przestępstwo lub zamęczony na śmierć"
+        ]
+      ]
+    },
+    "class": {
+      "caption": "Klasa",
+      "rows": [
+        [
+          "Barbarzyńca"
+        ],
+        [
+          "Bard"
+        ],
+        [
+          "Kapłan"
+        ],
+        [
+          "Druid"
+        ],
+        [
+          "Wojownik"
+        ],
+        [
+          "Mnich"
+        ],
+        [
+          "Paladyn"
+        ],
+        [
+          "Łowca"
+        ],
+        [
+          "Łotrzyk"
+        ],
+        [
+          "Zaklinacz"
+        ],
+        [
+          "Czarownik"
+        ],
+        [
+          "Czarodziej"
+        ]
+      ]
+    },
+    "occupation": {
+      "caption": "Zajęcie",
+      "rows": [
+        [
+          "Uczony"
+        ],
+        [
+          "Poszukiwacz przygód (rzuć na tabelę Klasa)"
+        ],
+        [
+          "Arystokrata"
+        ],
+        [
+          "Rzemieślnik lub członek gildii"
+        ],
+        [
+          "Przestępca"
+        ],
+        [
+          "Artysta"
+        ],
+        [
+          "Wygnaniec, pustelnik lub uchodźca"
+        ],
+        [
+          "Odkrywca lub wędrowiec"
+        ],
+        [
+          "Rolnik lub pasterz"
+        ],
+        [
+          "Myśliwy lub traper"
+        ],
+        [
+          "Robotnik"
+        ],
+        [
+          "Kupiec"
+        ],
+        [
+          "Polityk lub biurokrata"
+        ],
+        [
+          "Kapłan"
+        ],
+        [
+          "Marynarz"
+        ],
+        [
+          "Żołnierz"
+        ]
+      ]
+    },
+    "race": {
+      "caption": "Gatunek",
+      "rows": [
+        [
+          "Człowiek"
+        ],
+        [
+          "Krasnolud"
+        ],
+        [
+          "Elf"
+        ],
+        [
+          "Niziołek"
+        ],
+        [
+          "Smokorodzony"
+        ],
+        [
+          "Gnom"
+        ],
+        [
+          "Półelf"
+        ],
+        [
+          "Półork"
+        ],
+        [
+          "Diabelstwo"
+        ],
+        [
+          "Wybór MG"
+        ]
+      ]
+    },
+    "relationship": {
+      "caption": "Stosunek",
+      "rows": [
+        [
+          "Wrogi"
+        ],
+        [
+          "Przyjazny"
+        ],
+        [
+          "Obojętny"
+        ]
+      ]
+    },
+    "status": {
+      "caption": "Status",
+      "rows": [
+        [
+          "Martwy (rzuć na tabelę Przyczyna śmierci)"
+        ],
+        [
+          "Brak lub nieznany"
+        ],
+        [
+          "Żyje, ale ma się źle z powodu ran, kłopotów finansowych lub problemów w związku"
+        ],
+        [
+          "Żyje i ma się dobrze"
+        ],
+        [
+          "Żyje i odnosi sukcesy"
+        ],
+        [
+          "Żyje i ma złą sławę"
+        ],
+        [
+          "Żyje i jest sławny"
+        ]
+      ]
+    }
+  }
+}

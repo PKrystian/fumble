@@ -8,7 +8,7 @@ export const LAYOUT_ZONES: LayoutZone[] = ['left', 'center', 'right'];
 
 export const DEFAULT_ZONES: Record<LayoutZone, string[]> = {
   left: ['abilities', 'savingThrows', 'passives'],
-  center: ['combat', 'hitPoints', 'tabs'],
+  center: ['combat', 'hitPoints', 'resources', 'tabs'],
   right: ['skills', 'proficiencies', 'tracking', 'spellcasting', 'sessionLog'],
 };
 
@@ -16,6 +16,7 @@ export const PANEL_IDS = Object.values(DEFAULT_ZONES).flat();
 
 export const DEFAULT_MOBILE_ORDER = [
   'hitPoints',
+  'resources',
   'combat',
   'tabs',
   'abilities',

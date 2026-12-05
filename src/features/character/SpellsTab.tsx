@@ -20,6 +20,7 @@ import {
 } from './model';
 import { NumberField, TextField } from './fields';
 import { CompendiumPicker } from './CompendiumPicker';
+import { spellRow } from './compendiumRows';
 import type { SectionProps } from './sections';
 import { AddButton, RemoveButton, RemovedNotice } from './rows';
 import { focusNewRow, useRowRemoval } from './rowRemoval';
@@ -250,19 +251,7 @@ export function SpellsTab({ character, update }: SectionProps) {
     focusNewRow(id);
   };
   const addFromCompendium = (entry: SpellEntry) =>
-    update({
-      spells: [
-        ...character.spells,
-        {
-          id: uid(),
-          name: entry.name,
-          level: entry.level,
-          prepared: false,
-          spellId: entry.id,
-          concentration: entry.concentration,
-        },
-      ],
-    });
+    update({ spells: [...character.spells, spellRow(entry)] });
 
   const shown = character.spells.filter((spell) => !preparedOnly || spell.prepared);
   const levels = [...new Set(shown.map((spell) => spell.level))].sort((a, b) => a - b);

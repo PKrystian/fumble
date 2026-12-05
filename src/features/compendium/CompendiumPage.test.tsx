@@ -3,6 +3,13 @@ import type { ReactNode } from 'react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useFumbleHomebrewStore } from '@/features/homebrew/fumbleHomebrewStore';
+import {
+  createSpellbook,
+  serializeSpellbooks,
+  SPELLBOOKS_KEY,
+} from '@/features/spellbook/model';
+import { useSpellbookStore } from '@/features/spellbook/store';
+import { generatedItems } from '@/features/spellbook/testCatalog';
 import { CompendiumPage } from './CompendiumPage';
 
 const mocks = vi.hoisted(() => ({
@@ -298,6 +305,19 @@ describe('CompendiumPage', () => {
     );
   });
 
+  it('links the print view of a class with its subclass', () => {
+    mocks.result = {
+      status: 'ready',
+      items: generatedItems('classes') as Array<Record<string, unknown>>,
+    };
+    renderPage('/compendium/classes/wizard/abjurer-xphb');
+    expect(screen.getByRole('link', { name: 'Print or save as PDF' })).toHaveAttribute(
+      'href',
+      '/print/classes/wizard/abjurer-xphb/',
+    );
+    expect(screen.queryByRole('link', { name: 'Spell card' })).toBeNull();
+  });
+
   it('does not index an unknown class subclass route', () => {
     renderPage('/compendium/classes/dragon/missing-subclass');
     expect(screen.getByRole('heading', { name: 'Natural 1.' })).toBeInTheDocument();
@@ -368,6 +388,9 @@ describe('CompendiumPage', () => {
         expect(mocks.loadCategory).toHaveBeenLastCalledWith(undefined);
         expect(screen.getByText('Detail Wight')).toBeInTheDocument();
         expect(fallback).not.toBeInTheDocument();
+        expect(
+          screen.getByRole('link', { name: 'Use in the Monster Builder' }),
+        ).toHaveAttribute('href', '/dm/monster-builder/?from=wight');
         mocks.result.status = 'loading';
         fireEvent.focus(screen.getByRole('searchbox'));
         expect(mocks.loadCategory).toHaveBeenLastCalledWith(mocks.bestiaryCategory);
@@ -674,6 +697,36 @@ describe('CompendiumPage', () => {
     expect(screen.getAllByText('Homebrew').length).toBeGreaterThan(0);
   });
 
+  it('links own homebrew creatures to the monster builder', () => {
+    mocks.result = {
+      status: 'ready',
+      items: [
+        {
+          ...official,
+          id: 'own-beast',
+          name: 'Own Beast',
+          _homebrew: true,
+          _manual: false,
+        },
+        {
+          ...official,
+          id: 'note-beast',
+          name: 'Note Beast',
+          _homebrew: true,
+          _manual: true,
+          entries: [],
+        },
+      ],
+    };
+    const own = renderPage('/compendium/bestiary/own-beast');
+    expect(
+      screen.getByRole('link', { name: 'Edit in the Monster Builder' }),
+    ).toHaveAttribute('href', '/dm/monster-builder/?from=own-beast');
+    own.unmount();
+    renderPage('/compendium/bestiary/note-beast');
+    expect(screen.queryByRole('link', { name: /Monster Builder/ })).toBeNull();
+  });
+
   it('renders linked and plain sources without page numbers', () => {
     mocks.result = {
       status: 'ready',
@@ -736,5 +789,56 @@ describe('CompendiumPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Sort name' }));
     expect(screen.getByTestId('location')).toHaveTextContent('sort=name');
     mocks.spellsCategory.filters = [];
+  });
+
+  it('offers adding a spell to a spellbook on the spell detail', () => {
+    localStorage.setItem(
+      SPELLBOOKS_KEY,
+      serializeSpellbooks({
+        books: [
+          createSpellbook({
+            name: 'Mira',
+            edition: '2024',
+            classId: 'wizard',
+            subclass: '',
+            level: 3,
+            modifier: 3,
+            multiclass: [],
+          }),
+        ],
+        activeId: null,
+      }),
+    );
+    useSpellbookStore.getState().reload();
+    mocks.result = {
+      status: 'ready',
+      items: [{ id: 'aid', name: 'Aid', source: 'XPHB', level: 2 }],
+    };
+    renderPage('/compendium/spells/aid');
+    expect(
+      screen.getByRole('button', { name: 'Add to a spellbook' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Print or save as PDF' })).toHaveAttribute(
+      'href',
+      '/print/spells/aid/',
+    );
+    expect(screen.getByRole('link', { name: 'Spell card' })).toHaveAttribute(
+      'href',
+      '/spell-cards/?spells=aid',
+    );
+    localStorage.clear();
+    useSpellbookStore.getState().reload();
+  });
+
+  it('links a creature to its monster card', () => {
+    mocks.result = {
+      status: 'ready',
+      items: [{ id: 'goblin', name: 'Goblin', source: 'XMM' }],
+    };
+    renderPage('/compendium/bestiary/goblin');
+    expect(screen.getByRole('link', { name: 'Monster card' })).toHaveAttribute(
+      'href',
+      '/dm/monster-cards/?monsters=goblin',
+    );
   });
 });

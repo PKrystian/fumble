@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
   SKILLS,
+  attunedCount,
+  concentrationDc,
+  concentrationSpells,
+  isIncapacitated,
+  setConditions,
   abilityModifier,
   applyDamage,
   applyDeathSave,
@@ -11,6 +16,7 @@ import {
   hitDiceRemaining,
   hitDieSize,
   longRest,
+  averageHitPoints,
   longRestHitDice,
   shortRest,
   spendHitDie,
@@ -244,21 +250,112 @@ describe('hit points, rests and death saves', () => {
     character.spellSlots = [
       { level: 1, longRestMax: 2, usedLongRest: 2, shortRestMax: 1, usedShortRest: 1 },
     ];
-    expect(longRestHitDice(character)).toBe(2);
+    character.exhaustion = 2;
+    character.resources = [
+      { id: 'a', name: 'Rage', max: 3, used: 2, reset: 'long' },
+      { id: 'b', name: 'Channel Divinity', max: 2, used: 1, reset: 'short' },
+      { id: 'c', name: 'Wish', max: 1, used: 1, reset: 'none' },
+    ];
+    expect(longRestHitDice(character)).toBe(4);
     expect(longRest(character)).toEqual({
       hp: { current: 40, max: 40, temp: 0 },
       deathSaves: { successes: 0, failures: 0 },
-      hitDiceUsed: 2,
+      hitDiceUsed: 0,
       spellSlots: [
         { level: 1, longRestMax: 2, usedLongRest: 0, shortRestMax: 1, usedShortRest: 0 },
       ],
+      resources: [
+        { id: 'a', name: 'Rage', max: 3, used: 0, reset: 'long' },
+        { id: 'b', name: 'Channel Divinity', max: 2, used: 0, reset: 'short' },
+        { id: 'c', name: 'Wish', max: 1, used: 1, reset: 'none' },
+      ],
+      inventory: [],
+      exhaustion: 1,
     });
+    expect(longRest({ ...character, exhaustion: 0 }).exhaustion).toBe(0);
     expect(shortRest(character)).toEqual({
       spellSlots: [
         { level: 1, longRestMax: 2, usedLongRest: 2, shortRestMax: 1, usedShortRest: 0 },
       ],
+      resources: [
+        { id: 'a', name: 'Rage', max: 3, used: 2, reset: 'long' },
+        { id: 'b', name: 'Channel Divinity', max: 2, used: 0, reset: 'short' },
+        { id: 'c', name: 'Wish', max: 1, used: 1, reset: 'none' },
+      ],
+      inventory: [],
     });
     expect(longRestHitDice({ ...character, level: 1, hitDiceUsed: 1 })).toBe(1);
     expect(longRestHitDice({ ...character, hitDiceUsed: 0 })).toBe(0);
+  });
+
+  it('computes average hit points for the level', () => {
+    const character = createCharacter('Ava');
+    expect(averageHitPoints(character)).toBeNull();
+    character.hitDice = '3d10';
+    character.level = 3;
+    character.abilities.con = 14;
+    expect(averageHitPoints(character)).toBe(12 + 8 + 8);
+    character.abilities.con = 1;
+    character.hitDice = '3d6';
+    expect(averageHitPoints(character)).toBe(1 + 1 + 1);
+  });
+});
+
+describe('concentration, conditions and attunement', () => {
+  it('sets the save DC from the damage taken', () => {
+    expect(concentrationDc(1)).toBe(10);
+    expect(concentrationDc(25)).toBe(12);
+    expect(concentrationDc(200)).toBe(30);
+  });
+
+  it('ends concentration at 0 hit points only', () => {
+    const character = {
+      ...createCharacter('Mira'),
+      hp: { current: 10, max: 10, temp: 0 },
+      concentration: 'Bless',
+    };
+    expect(damageCharacter(character, 4)).toEqual({
+      hp: { current: 6, max: 10, temp: 0 },
+    });
+    expect(damageCharacter(character, 12)).toEqual({
+      hp: { current: 0, max: 10, temp: 0 },
+      concentration: '',
+    });
+    expect(damageCharacter({ ...character, concentration: '' }, 12)).toEqual({
+      hp: { current: 0, max: 10, temp: 0 },
+    });
+  });
+
+  it('orders conditions and ends concentration when incapacitated', () => {
+    const character = { ...createCharacter('Mira'), concentration: 'Bless' };
+    expect(setConditions(character, ['prone', 'blinded'])).toEqual({
+      conditionIds: ['blinded', 'prone'],
+    });
+    expect(setConditions(character, ['stunned'])).toEqual({
+      conditionIds: ['stunned'],
+      concentration: '',
+    });
+    expect(setConditions({ ...character, concentration: '' }, ['stunned'])).toEqual({
+      conditionIds: ['stunned'],
+    });
+    expect(isIncapacitated(['poisoned'])).toBe(false);
+    expect(isIncapacitated(['unconscious'])).toBe(true);
+  });
+
+  it('lists concentration spells and counts attuned items', () => {
+    const character = createCharacter('Mira');
+    character.spells = [
+      { id: 'a', name: 'Bless ', level: 1, prepared: true, concentration: true },
+      { id: 'b', name: 'Bless', level: 1, prepared: true, concentration: true },
+      { id: 'c', name: 'Aid', level: 2, prepared: true, concentration: true },
+      { id: 'd', name: 'Shield', level: 1, prepared: true },
+      { id: 'e', name: ' ', level: 1, prepared: true, concentration: true },
+    ];
+    expect(concentrationSpells(character)).toEqual(['Aid', 'Bless']);
+    character.inventory = [
+      { id: 'a', name: 'Ring', quantity: 1, notes: '', attuned: true },
+      { id: 'b', name: 'Rope', quantity: 1, notes: '' },
+    ];
+    expect(attunedCount(character)).toBe(1);
   });
 });

@@ -51,23 +51,26 @@ const spell = (
   name,
   level,
   prepared,
+  classId: '',
 });
 
 function seed(
   settings: Partial<SpellbookSettings>,
   spells: SpellbookSpell[] = [],
 ): Spellbook {
+  const full: SpellbookSettings = {
+    name: 'Mira',
+    edition: '2024',
+    classId: 'wizard',
+    subclass: '',
+    level: 5,
+    modifier: 4,
+    multiclass: [],
+    ...settings,
+  };
   const book = createSpellbook(
-    {
-      name: 'Mira',
-      edition: '2024',
-      classId: 'wizard',
-      subclass: '',
-      level: 5,
-      modifier: 4,
-      ...settings,
-    },
-    spells,
+    full,
+    spells.map((item) => ({ ...item, classId: item.classId || full.classId })),
   );
   localStorage.setItem(
     SPELLBOOKS_KEY,
@@ -127,6 +130,10 @@ describe('spellbook page', () => {
       '/compendium/spells/gone/',
     );
     expect(screen.getByRole('heading', { name: 'Cantrips (1)' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Print spell cards' })).toHaveAttribute(
+      'href',
+      '/spell-cards/?spells=light,cure-wounds,shield,gone,fireball',
+    );
 
     fireEvent.click(screen.getByRole('button', { name: 'Prepared: Shield' }));
     expect(tile('Prepared spells')).toHaveTextContent('2 / 9');
@@ -273,7 +280,13 @@ describe('spellbook page', () => {
       within(list).getByText('Magic Missile added to the spellbook.'),
     ).toBeInTheDocument();
     expect(current().spells).toEqual([
-      { id: 'magic-missile', name: 'Magic Missile', level: 1, prepared: false },
+      {
+        id: 'magic-missile',
+        name: 'Magic Missile',
+        level: 1,
+        prepared: false,
+        classId: 'wizard',
+      },
     ]);
     fireEvent.click(
       within(list).getByRole('button', {

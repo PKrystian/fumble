@@ -51,6 +51,47 @@ beforeEach(() => {
       { id: 'combat', name: null },
       { id: 'custom', name: null },
     ],
+    effects: [],
+  });
+});
+describe('soundboard sound effects', () => {
+  it('adds, edits, deletes and restores YouTube effects next to the library', async () => {
+    const user = userEvent.setup();
+    renderPage();
+    await user.click(screen.getByRole('button', { name: 'Add YouTube effect' }));
+    let dialog = screen.getByRole('dialog', { name: 'Add YouTube effect' });
+    await user.type(within(dialog).getByLabelText('Name'), 'Thunder');
+    await user.type(
+      within(dialog).getByLabelText('YouTube link'),
+      'https://youtu.be/jNQXAC9IVRw?t=5',
+    );
+    await user.type(within(dialog).getByLabelText('End (optional)'), '12');
+    await user.click(within(dialog).getByRole('button', { name: 'Add' }));
+    expect(stored().effects).toMatchObject([
+      { name: 'Thunder', videoId: 'jNQXAC9IVRw', start: 5, end: 12 },
+    ]);
+    expect(screen.getByText('Added effect "Thunder".')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Edit Thunder' }));
+    dialog = screen.getByRole('dialog', { name: 'Edit Thunder' });
+    expect(within(dialog).getByLabelText('Start')).toHaveValue('0:05');
+    await user.clear(within(dialog).getByLabelText('Name'));
+    await user.type(within(dialog).getByLabelText('Name'), 'Storm');
+    await user.click(within(dialog).getByRole('checkbox'));
+    await user.click(within(dialog).getByRole('button', { name: 'Save' }));
+    expect(stored().effects[0]).toMatchObject({ name: 'Storm', loop: true });
+    expect(screen.getByText('Saved: Storm')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Remove Storm' }));
+    await user.click(
+      within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Cancel' }),
+    );
+    expect(stored().effects).toHaveLength(1);
+    await user.click(screen.getByRole('button', { name: 'Remove Storm' }));
+    await user.click(
+      within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Delete' }),
+    );
+    expect(stored().effects).toEqual([]);
+    await user.click(screen.getByRole('button', { name: 'Undo' }));
+    expect(stored().effects[0]?.name).toBe('Storm');
   });
 });
 describe('soundboard library', () => {

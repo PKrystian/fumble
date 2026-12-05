@@ -7,12 +7,38 @@ import { CharacterSheetPage } from './CharacterSheetPage';
 import { useLayoutStore } from './layoutStore';
 import { createCharacter, type Character } from './model';
 import { useCharacterStore } from './store';
+import { defaultDraft } from '@/features/monsters/model';
+import { useMonsterBuilderStore } from '@/features/monsters/store';
+import { ConfirmDialog } from '@/features/ui/ConfirmDialog';
+import { useDialogStore } from '@/features/ui/confirmStore';
 
 const mocks = vi.hoisted(() => ({
   fill: vi.fn(),
   download: vi.fn(),
   downloadBlob: vi.fn(),
   dnd: {} as Record<string, (event: unknown) => void>,
+}));
+
+vi.mock('./LevelUpDialog', () => ({
+  LevelUpDialog: ({
+    onDone,
+    onClose,
+  }: {
+    onDone: (patch: Record<string, unknown>) => void;
+    onClose: () => void;
+  }) => (
+    <div role="dialog" aria-label="Level up">
+      <button type="button" onClick={() => onDone({ level: 2 })}>
+        Apply
+      </button>
+      <button type="button" onClick={() => onDone({})}>
+        Apply nothing
+      </button>
+      <button type="button" onClick={onClose}>
+        Close
+      </button>
+    </div>
+  ),
 }));
 
 vi.mock('./pdfExport', () => ({
@@ -64,8 +90,10 @@ vi.mock('./compendiumSync', async (importOriginal) => {
     subclasses: [],
     features: [{ name: 'Rage', level: 1, entries: ['Fury'] }],
   };
+  const lists = { localized: [cls], english: [cls], ready: true };
   return {
     ...actual,
+    useClassLists: () => lists,
     useClassEntryPair: (value: string) => ({
       localized: value ? cls : undefined,
       english: value ? cls : undefined,
@@ -103,7 +131,9 @@ function mount(id: string, path = `/character/${id}`) {
       <Routes>
         <Route path="/character/:id" element={<CharacterSheetPage />} />
         <Route path="/pl/character/:id" element={<CharacterSheetPage />} />
+        <Route path="/dm/monster-builder" element={<p>Builder page</p>} />
       </Routes>
+      <ConfirmDialog />
     </MemoryRouter>,
   );
 }
@@ -234,6 +264,52 @@ describe('CharacterSheetPage', () => {
     );
   });
 
+  it('levels up from the header', () => {
+    const hero = createCharacter('Vex');
+    seed(hero);
+    mount(hero.id);
+    fireEvent.click(screen.getByRole('button', { name: 'Level up' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog', { name: 'Level up' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Level up' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Apply' }));
+    expect(screen.getByText('Vex is now level 2.')).toBeInTheDocument();
+    expect(useCharacterStore.getState().characters[hero.id]!.level).toBe(2);
+    fireEvent.click(screen.getByRole('button', { name: 'Level up' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Apply nothing' }));
+    expect(screen.getByText('Vex is now level 2.')).toBeInTheDocument();
+    act(() => useCharacterStore.getState().updateCharacter(hero.id, { level: 20 }));
+    expect(screen.getByRole('button', { name: 'Level up' })).toBeDisabled();
+  });
+
+  it('turns the character into an NPC stat block in the Monster Builder', async () => {
+    const hero = {
+      ...createCharacter('Vex'),
+      level: 3,
+      hp: { current: 20, max: 20, temp: 0 },
+    };
+    seed(hero);
+    useMonsterBuilderStore.setState({ draft: { ...defaultDraft(), name: 'Ogre' } });
+    mount(hero.id);
+    fireEvent.click(screen.getByRole('button', { name: 'Export options' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Make an NPC stat block' }));
+    expect(await screen.findByRole('alertdialog')).toHaveTextContent(
+      'The Monster Builder already holds Ogre. Replace it with a stat block made from Vex?',
+    );
+    await act(async () => useDialogStore.getState().respond(false));
+    expect(useMonsterBuilderStore.getState().draft.name).toBe('Ogre');
+    fireEvent.click(screen.getByRole('button', { name: 'Export options' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Make an NPC stat block' }));
+    await screen.findByRole('alertdialog');
+    await act(async () => useDialogStore.getState().respond(true));
+    expect(await screen.findByText('Builder page')).toBeInTheDocument();
+    expect(useMonsterBuilderStore.getState().draft).toMatchObject({
+      name: 'Vex',
+      hitDice: 3,
+    });
+    useMonsterBuilderStore.setState({ draft: defaultDraft() });
+  });
+
   it('reorders desktop panels by dragging', () => {
     const hero = createCharacter('');
     seed(hero);
@@ -261,7 +337,7 @@ describe('CharacterSheetPage', () => {
     const panels = [...document.querySelectorAll('[data-panel]')].map(
       (element) => (element as HTMLElement).dataset.panel,
     );
-    expect(panels.slice(0, 3)).toEqual(['hitPoints', 'combat', 'tabs']);
+    expect(panels.slice(0, 4)).toEqual(['hitPoints', 'resources', 'combat', 'tabs']);
     expect(screen.getByRole('button', { name: 'Umiejętności' })).toHaveAttribute(
       'aria-expanded',
       'false',

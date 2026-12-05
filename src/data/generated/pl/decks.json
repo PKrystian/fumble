@@ -579,7 +579,7 @@
         "rows": [
           [
             "01-05",
-            "Balansować"
+            "Równowaga"
           ],
           [
             "06-10",
@@ -587,7 +587,7 @@
           ],
           [
             "11-14",
-            "Ostróg"
+            "Loch"
           ],
           [
             "15-18",
@@ -595,7 +595,7 @@
           ],
           [
             "19-23",
-            "Losy"
+            "Przeznaczenie"
           ],
           [
             "24-27",
@@ -615,7 +615,7 @@
           ],
           [
             "42-46",
-            "Klawisz"
+            "Klucz"
           ],
           [
             "47-51",
@@ -627,11 +627,11 @@
           ],
           [
             "57-60",
-            "Puzzle"
+            "Zagadka"
           ],
           [
             "61-64",
-            "Łobuz"
+            "Łotr"
           ],
           [
             "65-68",
@@ -639,7 +639,7 @@
           ],
           [
             "69-73",
-            "Szałwia"
+            "Mędrzec"
           ],
           [
             "74-77",
@@ -651,7 +651,7 @@
           ],
           [
             "83-87",
-            "Słoneczny"
+            "Słońce"
           ],
           [
             "88-91",
@@ -668,7 +668,167 @@
         ]
       }
     ],
-    "cardCount": 20
+    "cardCount": 20,
+    "cards": [
+      {
+        "name": "Równowaga",
+        "entries": [
+          "Możesz zwiększyć jedną ze swoich wartości cech o 2, maksymalnie do 22, pod warunkiem że zmniejszysz inną wartość cechy o 2. Nie możesz zmniejszyć cechy o wartości 5 lub niższej. Możesz też nie zmieniać wartości cech; wtedy ta karta nie ma efektu."
+        ],
+        "image": "decks/BMT/Deck of Many Things/03-balance.webp",
+        "replacement": true
+      },
+      {
+        "name": "Kometa",
+        "entries": [
+          "Gdy następnym razem wejdziesz do walki z co najmniej jednym {@variantrule Hostile [Attitude]|XPHB|wrogim} stworem, przy rzucie na {@variantrule Initiative|XPHB|inicjatywę} możesz wybrać jednego z nich jako swojego przeciwnika. Jeśli w tej walce zredukujesz jego {@variantrule Hit Points|XPHB|Punkty Wytrzymałości} do 0, przez rok masz {@variantrule Advantage|XPHB|przewagę} do {@variantrule Death Saving Throw|XPHB|rzutów obronnych przed śmiercią}. Jeśli kto inny zredukuje wybranego przeciwnika do 0 PW albo nie wybierzesz przeciwnika, ta karta nie ma efektu."
+        ],
+        "image": "decks/BMT/Deck of Many Things/12-comet.webp",
+        "replacement": true
+      },
+      {
+        "name": "Loch",
+        "entries": [
+          "Znikasz i zostajesz uwięziony w stanie zawieszenia w pozawymiarowej kuli. Wszystko, co masz na sobie i przy sobie, znika razem z tobą poza artefaktami, które zostają w miejscu, które zajmowałeś. Pozostajesz uwięziony, dopóki ktoś cię nie odnajdzie i nie wydobędzie z kuli. Magia wróżbiarska nie może cię zlokalizować, ale zaklęcie {@spell Wish|XPHB} może ujawnić położenie twojego więzienia. Nie wyciągasz już więcej kart."
+        ],
+        "image": "decks/BMT/Deck of Many Things/17-donjon.webp",
+        "replacement": true
+      },
+      {
+        "name": "Euriale",
+        "entries": [
+          "Przypominające meduzę oblicze z karty rzuca na ciebie klątwę. Dopóki jesteś nią przeklęty, masz karę -2 do rzutów obronnych. Tę klątwę może zakończyć tylko bóg albo magia karty Przeznaczenie."
+        ],
+        "image": "decks/BMT/Deck of Many Things/22-euryale.webp",
+        "replacement": true
+      },
+      {
+        "name": "Przeznaczenie",
+        "entries": [
+          "Tkanina rzeczywistości pruje się i splata na nowo, pozwalając ci uniknąć jednego zdarzenia albo je wymazać, jakby nigdy się nie wydarzyło. Możesz użyć magii karty od razu po jej wyciągnięciu albo w dowolnym momencie przed śmiercią."
+        ],
+        "image": "decks/BMT/Deck of Many Things/08-fates.webp",
+        "replacement": true
+      },
+      {
+        "name": "Płomienie",
+        "entries": [
+          "Potężny diabeł staje się twoim wrogiem. Dąży do twojej zguby i dręczy cię, delektując się twoim cierpieniem, zanim spróbuje cię zabić. Ta wrogość trwa, dopóki ty albo diabeł nie zginiecie."
+        ],
+        "image": "decks/BMT/Deck of Many Things/20-flames.webp",
+        "replacement": true
+      },
+      {
+        "name": "Głupiec",
+        "entries": [
+          "Przez następne 72 godziny masz {@variantrule Disadvantage|XPHB|utrudnienie} do {@variantrule D20 Test|XPHB|testów k20}. Wyciągnij kolejną kartę; to losowanie nie liczy się do zadeklarowanej liczby kart."
+        ],
+        "image": "decks/BMT/Deck of Many Things/01-fool.webp"
+      },
+      {
+        "name": "Klejnot",
+        "entries": [
+          "U twoich stóp pojawia się dwadzieścia pięć sztuk biżuterii wartych po 2000 sz albo pięćdziesiąt klejnotów wartych po 1000 sz."
+        ],
+        "image": "decks/BMT/Deck of Many Things/05-gem.webp",
+        "replacement": true
+      },
+      {
+        "name": "Błazen",
+        "entries": [
+          "Przez następne 72 godziny masz {@variantrule Advantage|XPHB|przewagę} do {@variantrule D20 Test|XPHB|testów k20} albo możesz wyciągnąć dwie dodatkowe karty ponad zadeklarowaną liczbę."
+        ],
+        "image": "decks/BMT/Deck of Many Things/14-jester.webp"
+      },
+      {
+        "name": "Klucz",
+        "entries": [
+          "Przy tobie pojawia się rzadka lub rzadsza magiczna broń, w której masz biegłość. Broń wybiera MG."
+        ],
+        "image": "decks/BMT/Deck of Many Things/02-key.webp",
+        "replacement": true
+      },
+      {
+        "name": "Rycerz",
+        "entries": [
+          "Na twoje usługi staje {@creature Knight|XMM|rycerz}, który magicznie pojawia się w wybranym przez ciebie wolnym miejscu w promieniu 30 stóp od ciebie. Rycerz ma ten sam charakter co ty i służy ci lojalnie aż do śmierci, wierząc, że połączyło was przeznaczenie. Razem z MG wymyśl imię i historię tego BN. MG może przedstawić rycerza innym blokiem statystyk."
+        ],
+        "image": "decks/BMT/Deck of Many Things/09-knight.webp",
+        "replacement": true
+      },
+      {
+        "name": "Księżyc",
+        "entries": [
+          "Zyskujesz zdolność rzucenia zaklęcia {@spell Wish|XPHB} {@dice 1d3} razy."
+        ],
+        "image": "decks/BMT/Deck of Many Things/11-moon.webp",
+        "replacement": true
+      },
+      {
+        "name": "Zagadka",
+        "entries": [
+          "Trwale zmniejsz swoją Inteligencję lub Mądrość o {@dice 1d4 + 1} (do wartości co najmniej 1). Możesz wyciągnąć jedną dodatkową kartę ponad zadeklarowaną liczbę."
+        ],
+        "image": "decks/BMT/Deck of Many Things/04-puzzle.webp",
+        "replacement": true
+      },
+      {
+        "name": "Łotr",
+        "entries": [
+          "Wybrany przez MG BN staje się wobec ciebie {@variantrule Hostile [Attitude]|XPHB|wrogi}. Nie znasz jego tożsamości, dopóki on lub ktoś inny jej nie ujawni. Tylko zaklęcie {@spell Wish|XPHB} albo boska interwencja może zakończyć wrogość tego BN."
+        ],
+        "image": "decks/BMT/Deck of Many Things/06-rogue.webp",
+        "replacement": true
+      },
+      {
+        "name": "Ruina",
+        "entries": [
+          "Tracisz wszelkie formy majątku, które nosisz lub posiadasz, poza magicznymi przedmiotami. Ruchomości znikają. Firmy, budynki i ziemie, które posiadasz, przepadają w sposób jak najmniej zmieniający rzeczywistość. Jeśli masz bastion (zob. {@book Dungeon Master's Guide|XDMG|7|Przewodnik Mistrza Podziemi}), niszczy go katastrofa, na którą nie masz wpływu. Znikają też wszelkie dokumenty dowodzące, że powinieneś posiadać coś, co przepadło przez tę kartę."
+        ],
+        "image": "decks/BMT/Deck of Many Things/16-ruin.webp",
+        "replacement": true
+      },
+      {
+        "name": "Mędrzec",
+        "entries": [
+          "W dowolnym wybranym momencie w ciągu roku od wyciągnięcia tej karty możesz zadać w medytacji jedno pytanie i otrzymać w myślach prawdziwą odpowiedź."
+        ],
+        "image": "decks/BMT/Deck of Many Things/07-sage.webp",
+        "replacement": true
+      },
+      {
+        "name": "Czaszka",
+        "entries": [
+          "Jak najbliżej ciebie, w wolnym miejscu, pojawia się {@creature Avatar of Death|XDMG|awatar śmierci}. Atakuje tylko ciebie i wygląda jak upiorny szkielet w podartej czarnej szacie, z widmową kosą. Awatar znika, gdy jego PW spadną do 0 albo gdy zginiesz. Jeśli twój sojusznik zada awatarowi obrażenia, przywołuje kolejnego awatara śmierci. Nowy awatar pojawia się w wolnym miejscu jak najbliżej tego sojusznika i atakuje tylko jego. Ty i każdy twój sojusznik możecie w ten sposób przywołać tylko po jednym awatarze. Stworzenia zabitego przez awatara nie można przywrócić do życia."
+        ],
+        "image": "decks/BMT/Deck of Many Things/19-skull.webp",
+        "replacement": true
+      },
+      {
+        "name": "Gwiazda",
+        "entries": [
+          "Zwiększ jedną ze swoich wartości cech o 2, maksymalnie do 24."
+        ],
+        "image": "decks/BMT/Deck of Many Things/13-star.webp",
+        "replacement": true
+      },
+      {
+        "name": "Słońce",
+        "entries": [
+          "Przy tobie pojawia się magiczny przedmiot wybrany przez MG. Dodatkowo do końca życia każdego dnia o świcie zyskujesz 10 {@variantrule Temporary Hit Points|XPHB|tymczasowych PW}."
+        ],
+        "image": "decks/BMT/Deck of Many Things/10-sun.webp",
+        "replacement": true
+      },
+      {
+        "name": "Szpony",
+        "entries": [
+          "Każdy magiczny przedmiot, który nosisz lub masz przy sobie, rozpada się w pył. Artefakty w twoim posiadaniu zamiast tego znikają."
+        ],
+        "image": "decks/BMT/Deck of Many Things/21-talons.webp",
+        "replacement": true
+      }
+    ]
   },
   "deck-of-many-things-dmg": {
     "name": "Talia Wielu Rzeczy",

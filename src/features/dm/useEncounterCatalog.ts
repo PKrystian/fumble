@@ -32,6 +32,7 @@ export function useEncounterCatalog(selectedId: string | undefined, retryKey: nu
         creature: encounterCreature(item),
         names: creatureSearchNames(item),
         habitats: creatureHabitats(item),
+        kind: (item as { creatureType?: string }).creatureType ?? '',
       })),
     [visible],
   );

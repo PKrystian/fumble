@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Character } from './model';
 import type { UpdateCharacter } from './sections';
 
-type ListKey = 'actions' | 'inventory' | 'features' | 'spells';
+type ListKey = 'actions' | 'inventory' | 'features' | 'spells' | 'resources' | 'downtime';
 type Row = { id: string; name: string };
 
 export function useRowRemoval<K extends ListKey>(

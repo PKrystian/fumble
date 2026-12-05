@@ -106,7 +106,7 @@ const textFields = {
   firearms:
     'type rarity attunement weight value damage ac properties range weaponCategory mastery',
   items:
-    'type rarity attunement weight value damage ac properties range weaponCategory mastery',
+    'type rarity attunement weight value _englishValue damage ac properties range weaponCategory mastery',
   conditions: 'kind',
   species: 'size speed creatureType parentRace',
   feats: 'category prerequisite',
@@ -115,7 +115,7 @@ const textFields = {
   classes:
     'hitDie primaryAbility savingThrows proficiencies armorProficiencies weaponProficiencies toolProficiencies subclassTitle',
   bestiary:
-    'size creatureType alignment ac initiative hp speed saves skills vulnerabilities resistances immunities conditionImmunities senses languages cr crDisplay habitat _englishHabitat treasure legendaryIntro',
+    'size creatureType alignment ac initiative hp speed saves skills vulnerabilities resistances immunities conditionImmunities senses languages cr crDisplay habitat _englishHabitat _englishSaves treasure legendaryIntro',
   actions: 'time',
   optionalfeatures: 'featureType prerequisite',
   deities: 'pantheon alignment domains symbol',

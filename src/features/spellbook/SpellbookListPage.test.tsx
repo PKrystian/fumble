@@ -58,7 +58,15 @@ function seed(books: Spellbook[]) {
 }
 
 const book = (name: string, classId = 'wizard', edition: '2024' | '2014' = '2024') =>
-  createSpellbook({ name, edition, classId, subclass: '', level: 3, modifier: 3 });
+  createSpellbook({
+    name,
+    edition,
+    classId,
+    subclass: '',
+    level: 3,
+    modifier: 3,
+    multiclass: [],
+  });
 
 function openDialog() {
   fireEvent.click(screen.getByRole('button', { name: 'New spellbook' }));

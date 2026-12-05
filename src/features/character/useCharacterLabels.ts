@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import type { CompendiumEntryBase } from '@/data/compendium/types';
 import { getCategory } from '@/features/compendium/categories';
 import { useCategoryItems } from '@/features/compendium/useCategoryItems';
-import type { Character } from './model';
+import { classLevel, type Character } from './model';
 
 function resolveName(items: CompendiumEntryBase[], value: string): string {
   const term = value.trim();
@@ -36,11 +36,23 @@ export function useCharacterLabels() {
         const match = items.find((item) => item.id === value.trim());
         return match?.englishName ?? match?.name ?? value;
       };
+      const classLabel = (resolve: (value: string) => string) =>
+        character.multiclass.length
+          ? [
+              [character.className, classLevel(character)] as const,
+              ...character.multiclass.map(
+                (entry) => [entry.className, entry.level] as const,
+              ),
+            ]
+              .filter(([value]) => value.trim())
+              .map(([value, level]) => `${resolve(value)} ${level}`)
+              .join(' / ')
+          : resolve(character.className);
       return {
-        className: resolveName(classes, character.className),
+        className: classLabel((value) => resolveName(classes, value)),
         species: resolveName(species, character.species),
         background: resolveName(backgrounds, character.background),
-        englishClass: englishOf(classes, character.className),
+        englishClass: classLabel((value) => englishOf(classes, value)),
         englishSpecies: englishOf(species, character.species),
       };
     },

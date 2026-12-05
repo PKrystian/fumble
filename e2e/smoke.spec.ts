@@ -813,7 +813,7 @@ test('soundboard adds a track and plays one', async ({ page }) => {
     })
     .click();
   await expect(page.getByText(/Selected:/)).toBeVisible();
-  await page.getByRole('button', { name: 'Stop' }).click();
+  await page.getByRole('button', { name: 'Stop', exact: true }).click();
   await page.getByRole('button', { name: /^My tracks \(/ }).click();
   await page.getByRole('button', { name: 'Remove My Ambience' }).click();
   await page

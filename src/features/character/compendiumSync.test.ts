@@ -10,6 +10,7 @@ import { createCharacter, type Character } from './model';
 import {
   findSubclass,
   findSubclassPair,
+  multiclassGains,
   subclassKey,
   syncClassFeatures,
 } from './compendiumSync';
@@ -342,6 +343,22 @@ describe('subclass lookup', () => {
     expect(findSubclass(localized, ' ')).toBeUndefined();
   });
 
+  it('finds translated subclasses by their English key or name', () => {
+    const translated = {
+      name: 'Ewokator',
+      englishName: 'Evoker',
+      source: 'XPHB',
+      features: [],
+    };
+    const polish = makeClass({ subclasses: [oldSubclass, translated] });
+    expect(findSubclass(polish, 'Evoker|XPHB')).toBe(translated);
+    expect(findSubclass(polish, 'Ewokator|XPHB')).toBe(translated);
+    expect(findSubclass(makeClass({ subclasses: [translated] }), 'evoker')).toBe(
+      translated,
+    );
+    expect(findSubclass(polish, 'Missing|XPHB')).toBeUndefined();
+  });
+
   it('pairs localized and English subclasses by index or source', () => {
     const english = makeClass({
       subclasses: [
@@ -595,5 +612,155 @@ describe('granted spells', () => {
 
     expect(patch.spells?.filter((spell) => spell.name === 'Sen')).toHaveLength(1);
     expect(patch.spells?.some((spell) => spell.source === subclass.name)).toBe(true);
+  });
+});
+
+describe('multiclass synchronization', () => {
+  const labels = {
+    light: 'Light',
+    medium: 'Medium',
+    shields: 'Shield',
+    simple: 'Simple',
+    martial: 'Martial',
+    shortswords: 'Shortsword',
+    thievesTools: "Thieves' Tools",
+    tinkersTools: "Tinker's Tools",
+  };
+  const wizard = makeClass({
+    id: 'wizard',
+    name: 'Wizard',
+    hitDie: 'd6',
+    savingThrows: 'Intelligence, Wisdom',
+    armorProficiencies: '',
+    weaponProficiencies: 'Simple',
+    features: [
+      { level: 1, name: 'Spellcasting', entries: [] },
+      { level: 3, name: 'Later', entries: [] },
+    ],
+  });
+  const rogue = {
+    level: 1,
+    cls: makeClass({
+      id: 'rogue',
+      name: 'Łotr',
+      hitDie: 'd8',
+      features: [{ level: 1, name: 'Atak z ukrycia', entries: [] }],
+    }),
+    subclass: undefined,
+    english: makeClass({ id: 'rogue', name: 'Rogue', hitDie: 'd8' }),
+    englishSubclass: {
+      name: 'Arcane Trickster',
+      source: 'XPHB',
+      features: [
+        {
+          level: 1,
+          name: 'Magic',
+          entries: ['You always have the {@spell counterspell} spell prepared.'],
+        },
+      ],
+    } as unknown as ClassSubclass,
+  };
+  const paladin = {
+    level: 3,
+    cls: makeClass({
+      id: 'paladin',
+      name: 'Paladin',
+      source: 'PHB',
+      hitDie: 'd10',
+      features: [
+        {
+          level: 1,
+          name: 'Unarmored Defense',
+          entries: [
+            'Your Armor Class equals 10 plus your Dexterity and your Constitution modifiers.',
+          ],
+        },
+      ],
+    }),
+    subclass: makeSubclass(),
+  };
+  const monk = {
+    level: 1,
+    cls: makeClass({
+      id: 'monk',
+      name: 'Monk',
+      hitDie: 'd8',
+      features: [
+        {
+          level: 1,
+          name: 'Calm',
+          entries: ['You always have the {@spell sanctuary} spell prepared.'],
+        },
+      ],
+    }),
+    subclass: undefined,
+  };
+  const character = makeCharacter({
+    level: 7,
+    multiclass: [
+      { id: 'r', className: 'rogue', subclass: '', level: 1 },
+      { id: 'p', className: 'paladin', subclass: '', level: 3 },
+      { id: 'm', className: 'monk', subclass: '', level: 1 },
+    ],
+  });
+
+  it('adds features, hit dice, proficiencies and spells from every class', () => {
+    const patch = syncClassFeatures(character, wizard, undefined, undefined, undefined, {
+      spellIndex: makeSpellIndex(),
+      proficiencyLabels: labels,
+      multiclass: [
+        rogue,
+        paladin,
+        monk,
+        { level: 2, cls: undefined, subclass: undefined },
+      ],
+    });
+    expect(patch.features?.map((feature) => [feature.name, feature.source])).toEqual([
+      ['Spellcasting', 'Wizard 1'],
+      ['Atak z ukrycia', 'Łotr 1'],
+      ['Unarmored Defense', 'Paladin 1'],
+      ['Oath Spells', 'Oath of Redemption 3'],
+      ['Calm', 'Monk 1'],
+    ]);
+    expect(patch.hitDice).toBe('2d6 + 2d8 + 3d10');
+    expect(patch.savingThrowProficiencies).toEqual(['int', 'wis']);
+    expect(patch.armorProficiencies).toBe('Light, Medium, Shield');
+    expect(patch.weaponProficiencies).toBe('Simple, Martial');
+    expect(patch.toolProficiencies).toBe("Thieves' Tools");
+    expect(patch.unarmoredDefense).toMatchObject({ base: 10, abilities: ['dex', 'con'] });
+    expect(patch.spells?.map((spell) => [spell.name, spell.source])).toEqual([
+      ['Kontrzaklęcie', 'Arcane Trickster'],
+      ['Azyl', 'Oath of Redemption'],
+      ['Sen', 'Oath of Redemption'],
+    ]);
+  });
+
+  it('keeps class proficiencies without labels and ignores tools without a class', () => {
+    const patch = syncClassFeatures(character, wizard, undefined, undefined, undefined, {
+      multiclass: [rogue],
+    });
+    expect(patch.armorProficiencies).toBe('');
+    expect(patch.weaponProficiencies).toBe('Simple');
+    const noClass = syncClassFeatures(
+      character,
+      undefined,
+      undefined,
+      undefined,
+      { tools: 'Lute' } as BackgroundEntry,
+      { proficiencyLabels: labels, multiclass: [rogue] },
+    );
+    expect(noClass.toolProficiencies).toBe('Lute');
+    expect(noClass.hitDice).toBeUndefined();
+  });
+
+  it('knows what each class grants by edition', () => {
+    expect(multiclassGains(undefined)).toEqual({});
+    expect(multiclassGains(makeClass({ name: 'Psion' }))).toEqual({});
+    expect(
+      multiclassGains(makeClass({ name: 'Wojownik', englishName: 'Fighter' })),
+    ).toEqual({ armor: ['light', 'medium', 'shields'], weapons: ['martial'] });
+    expect(multiclassGains(makeClass({ name: 'Bard', source: 'PHB' }))).toEqual({
+      armor: ['light'],
+    });
   });
 });

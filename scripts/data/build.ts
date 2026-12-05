@@ -109,7 +109,9 @@ import {
 import {
   type RawCharOption,
   type RawClassFile,
+  type RawCard,
   type RawDeck,
+  type RawFacility,
   type RawMastery,
   type RawMonster,
   type RawSpecies,
@@ -117,13 +119,16 @@ import {
   type RawTable,
   normalizeCharOption,
   normalizeClasses,
-  normalizeDeck,
+  cardKey,
+  facilityBastion,
+  normalizeDeckCards,
   normalizeMastery,
   normalizeMonster,
   normalizeSpecies,
   normalizeSubrace,
   normalizeTable,
 } from '../../src/data/transform/normalize';
+import { writeBuilder } from './builder';
 import { classCopyKey, resolveCopies } from './copy';
 
 function attachFluff<
@@ -378,7 +383,11 @@ interface RawRule {
 
 function buildRules(inputDir: string): RuleEntry[] {
   const data = readDataFile<{ variantrule?: RawRule[] }>(inputDir, 'variantrules.json');
-  return resolveCopies(data.variantrule ?? [])
+  const generated = readDataFile<{ variantrule?: RawRule[] }>(
+    inputDir,
+    'generated/gendata-variantrules.json',
+  );
+  return resolveCopies([...(data.variantrule ?? []), ...(generated.variantrule ?? [])])
     .filter((raw) => keepEntry(raw))
     .map((raw) => ({
       id: slugify(raw.name),
@@ -990,19 +999,6 @@ function buildCultsBoons(inputDir: string): CultBoonEntry[] {
   ].sort((a, b) => a.name.localeCompare(b.name));
 }
 
-interface RawFacility {
-  name: string;
-  source: string;
-  page?: number;
-  srd52?: boolean;
-  facilityType?: string;
-  level?: number;
-  prerequisite?: Array<Record<string, unknown>>;
-  space?: string[];
-  orders?: string[];
-  entries?: Entry[];
-}
-
 function buildFacilities(inputDir: string): FacilityEntry[] {
   const data = readDataFile<{ facility?: RawFacility[] }>(inputDir, 'bastions.json');
   return resolveCopies(data.facility ?? [])
@@ -1019,6 +1015,7 @@ function buildFacilities(inputDir: string): FacilityEntry[] {
       space: formatStringList(raw.space),
       orders: formatStringList(raw.orders),
       entries: raw.entries ?? [],
+      bastion: facilityBastion(raw),
     }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
@@ -1277,11 +1274,220 @@ function buildTables(inputDir: string): TableEntry[] {
 }
 
 function buildDecks(inputDir: string): DeckEntry[] {
-  const data = readDataFile<{ deck?: RawDeck[] }>(inputDir, 'decks.json');
+  const data = readDataFile<{ deck?: RawDeck[]; card?: RawCard[] }>(
+    inputDir,
+    'decks.json',
+  );
+  const cards = new Map(
+    (data.card ?? []).map((card) => [cardKey(card.name, card.set, card.source), card]),
+  );
   return resolveCopies(data.deck ?? [])
     .filter((raw) => keepEntry(raw))
-    .map((raw) => normalizeDeck(raw))
+    .map((raw) => normalizeDeckCards(raw, cards))
     .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+interface LifeTableRow {
+  min: number;
+  max: number;
+  text: string[];
+}
+
+interface LifeTable {
+  caption: string;
+  dice: string;
+  rows: LifeTableRow[];
+}
+
+const LIFE_CLASSES = new Set([
+  'Barbarian',
+  'Bard',
+  'Cleric',
+  'Druid',
+  'Fighter',
+  'Monk',
+  'Paladin',
+  'Ranger',
+  'Rogue',
+  'Sorcerer',
+  'Warlock',
+  'Wizard',
+]);
+
+function lifeSection(node: unknown): Entry | undefined {
+  if (Array.isArray(node)) {
+    for (const child of node) {
+      const found = lifeSection(child);
+      if (found) return found;
+    }
+    return undefined;
+  }
+  if (!node || typeof node !== 'object') return undefined;
+  const entry = node as { name?: unknown; entries?: unknown };
+  if (typeof entry.name === 'string' && entry.name.toLowerCase() === 'this is your life')
+    return node as Entry;
+  return lifeSection(entry.entries);
+}
+
+function lifeTables(node: unknown, out: Array<Record<string, unknown>>): void {
+  if (Array.isArray(node)) {
+    for (const child of node) lifeTables(child, out);
+    return;
+  }
+  if (!node || typeof node !== 'object') return;
+  const entry = node as Record<string, unknown>;
+  if (entry.type === 'table') out.push(entry);
+  for (const value of Object.values(entry)) lifeTables(value, out);
+}
+
+function buildLifegen(inputDir: string): Record<string, LifeTable> {
+  const book = readDataFile<{ data?: unknown }>(inputDir, 'book/book-xge.json');
+  const tables: Array<Record<string, unknown>> = [];
+  lifeTables(lifeSection(book.data), tables);
+  const result: Record<string, LifeTable> = {};
+  for (const table of tables) {
+    const caption = String(table.caption ?? '');
+    const labels = (table.colLabels as string[] | undefined) ?? [];
+    const firstLabel = labels[1] ?? '';
+    const prefix = firstLabel.startsWith('I became')
+      ? LIFE_CLASSES.has(caption)
+        ? 'class-'
+        : 'background-'
+      : '';
+    result[`${prefix}${slugify(caption)}`] = {
+      caption,
+      dice: /\d*d\d+/.exec(labels[0] ?? '')?.[0] ?? '',
+      rows: ((table.rows as string[][] | undefined) ?? []).map((row) => {
+        const [range = '', ...text] = row;
+        const [min = '0', max = min] = range.split(/[-\u2013]/);
+        const number = (value: string) => (value === '00' ? 100 : Number(value));
+        return { min: number(min), max: number(max), text };
+      }),
+    };
+  }
+  return result;
+}
+
+function writeLifegen(tables: Record<string, LifeTable>, sourceCommit: string): void {
+  mkdirSync(OUTPUT_DIR, { recursive: true });
+  writeFileSync(
+    join(OUTPUT_DIR, 'lifegen.json'),
+    JSON.stringify({
+      meta: {
+        category: 'lifegen',
+        count: Object.keys(tables).length,
+        sourceRepo: SOURCE_REPO,
+        sourceCommit,
+        generatedAt: new Date().toISOString(),
+      },
+      tables,
+    }),
+  );
+}
+
+interface BastionSection {
+  id: string;
+  name: string;
+  entries: Entry[];
+}
+
+interface BastionEvent extends BastionSection {
+  key: string;
+  min: number;
+  max: number;
+}
+
+const BASTION_ORDERS = [
+  'craft',
+  'empower',
+  'harvest',
+  'maintain',
+  'recruit',
+  'research',
+  'trade',
+] as const;
+
+function bastionNode(value: unknown, name: string): Record<string, unknown> | null {
+  if (Array.isArray(value)) {
+    for (const item of value) {
+      const found = bastionNode(item, name);
+      if (found) return found;
+    }
+    return null;
+  }
+  if (!value || typeof value !== 'object') return null;
+  const node = value as Record<string, unknown>;
+  if (node.name === name) return node;
+  return bastionNode(node.entries, name) ?? bastionNode(node.items, name);
+}
+
+function bastionEntries(value: unknown): Entry[] {
+  return ((value as Entry[] | undefined) ?? []).filter(
+    (entry) =>
+      !(
+        entry &&
+        typeof entry === 'object' &&
+        ['image', 'inset'].includes(String((entry as { type?: unknown }).type))
+      ),
+  );
+}
+
+function bastionSection(chapter: unknown, name: string): BastionSection {
+  const node = bastionNode(chapter, name);
+  if (!node) throw new Error(`Missing bastion section: ${name}`);
+  return { id: String(node.id), name, entries: bastionEntries(node.entries) };
+}
+
+function buildBastionRules(inputDir: string) {
+  const book = readDataFile<{ data?: Array<{ name?: string }> }>(
+    inputDir,
+    'book/book-xdmg.json',
+  );
+  const chapter = (book.data ?? []).find((item) => item.name === 'Chapter 8: Bastions');
+  const table = bastionNode(chapter, 'Bastion Events')?.entries as unknown[] | undefined;
+  const rows =
+    (
+      table?.find((entry) => (entry as { type?: unknown } | null)?.type === 'table') as
+        { rows?: string[][] } | undefined
+    )?.rows ?? [];
+  const events: BastionEvent[] = rows.map(([range = '', label = '']) => {
+    const name = /\{@book ([^|}]+)/.exec(label)?.[1] ?? label;
+    const [min = '0', max = min] = range.split(/[-\u2013]/);
+    const number = (value: string) => (value === '00' ? 100 : Number(value));
+    return {
+      key: slugify(name),
+      min: number(min),
+      max: number(max),
+      ...bastionSection(chapter, name),
+    };
+  });
+  const orders = Object.fromEntries(
+    BASTION_ORDERS.map((order) => [
+      order,
+      bastionSection(chapter, order[0]!.toUpperCase() + order.slice(1)),
+    ]),
+  );
+  return { events, orders };
+}
+
+function writeBastionRules(
+  rules: ReturnType<typeof buildBastionRules>,
+  sourceCommit: string,
+): void {
+  mkdirSync(OUTPUT_DIR, { recursive: true });
+  writeFileSync(
+    join(OUTPUT_DIR, 'bastion.json'),
+    JSON.stringify({
+      meta: {
+        category: 'bastion',
+        count: rules.events.length,
+        sourceRepo: SOURCE_REPO,
+        sourceCommit,
+        generatedAt: new Date().toISOString(),
+      },
+      ...rules,
+    }),
+  );
 }
 
 function dedupeIds<T extends { id: string; source: string }>(items: T[]): T[] {
@@ -1492,6 +1698,18 @@ function main(): void {
     writeCategory('item-properties', buildItemProperties(inputDir), sourceCommit);
     return;
   }
+  if (category === 'decks') {
+    writeCategory('decks', buildDecks(inputDir), sourceCommit, true);
+    return;
+  }
+  if (category === 'lifegen') {
+    writeLifegen(buildLifegen(inputDir), sourceCommit);
+    return;
+  }
+  if (category === 'bastion') {
+    writeBastionRules(buildBastionRules(inputDir), sourceCommit);
+    return;
+  }
   if (category === 'classes') {
     writeCategory('classes', buildClasses(inputDir), sourceCommit);
     return;
@@ -1567,9 +1785,12 @@ function main(): void {
   writeCategory('charoptions', buildCharOptions(inputDir), sourceCommit, true);
   writeCategory('tables', buildTables(inputDir), sourceCommit);
   writeCategory('decks', buildDecks(inputDir), sourceCommit, true);
+  writeLifegen(buildLifegen(inputDir), sourceCommit);
+  writeBastionRules(buildBastionRules(inputDir), sourceCommit);
   for (const [categoryId, build] of Object.entries(sourceBuilders)) {
     writeCategory(categoryId, build(), sourceCommit);
   }
+  writeBuilder(inputDir, sourceCommit);
   buildBooks(inputDir);
 
   console.log('Done.');

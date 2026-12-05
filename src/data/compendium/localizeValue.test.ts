@@ -224,6 +224,13 @@ describe('localizeCompendiumValue', () => {
     expect(localizeCompendiumValue('4 (XP 1,100; PB +2)', 'pl', 'crDisplay')).toBe(
       '4 (PD 1,100; Premia biegłości +2)',
     );
+    expect(
+      localizeCompendiumValue(
+        '21 (PD 33,000, or 41,000 in lair; Premia biegłości +7)',
+        'pl',
+        'crDisplay',
+      ),
+    ).toBe('21 (PD 33,000, lub 41,000 w legowisku; Premia biegłości +7)');
   });
 
   it('covers sparse metadata fields and localization fallbacks', () => {

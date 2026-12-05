@@ -1,0 +1,257 @@
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { newSetup, SETUP_LIMIT } from '@/features/dpr/model';
+import { useDprStore } from '@/features/dpr/store';
+import { createCharacter } from '@/features/character/model';
+import { useCharacterStore } from '@/features/character/store';
+import { defaultDraft } from '@/features/monsters/model';
+import { useMonsterBuilderStore } from '@/features/monsters/store';
+import { encodeShare } from './codec';
+import type { ShareEntry } from './entries';
+import { ShareButton } from './ShareButton';
+import { SharePage } from './SharePage';
+
+function Where() {
+  const location = useLocation();
+  return <p data-testid="where">{`${location.pathname}${location.search}`}</p>;
+}
+
+function mountPage(path: string) {
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <Routes>
+        <Route path="/share" element={<SharePage />} />
+        <Route path="/pl/share" element={<SharePage />} />
+        <Route path="*" element={<Where />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+}
+
+function mountButton(entry: ShareEntry, path = '/') {
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <ShareButton entry={entry} label="Share it" />
+    </MemoryRouter>,
+  );
+}
+
+const setup = { ...newSetup(), name: 'Archer' };
+
+beforeEach(() => {
+  localStorage.clear();
+  useDprStore.getState().reset();
+  useMonsterBuilderStore.getState().reset();
+});
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+describe('share button', () => {
+  it('builds a link and copies it', async () => {
+    const writeText = vi
+      .fn()
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new Error('no'));
+    vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } });
+    mountButton({ kind: 'dpr', data: setup });
+    fireEvent.click(screen.getByRole('button', { name: 'Share it' }));
+    const dialog = screen.getByRole('dialog', { name: 'Share Archer' });
+    const input = within(dialog).getByLabelText('Link');
+    expect(input).toHaveValue('Preparing the link...');
+    expect(within(dialog).getByRole('button', { name: 'Copy link' })).toBeDisabled();
+    await waitFor(() =>
+      expect((input as HTMLInputElement).value).toMatch(
+        /^http:\/\/localhost(:\d+)?\/share\/#1\.dpr\.z/,
+      ),
+    );
+    fireEvent.focus(input);
+    expect(within(dialog).queryByText(/This link is long/)).not.toBeInTheDocument();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Copy link' }));
+    expect(await within(dialog).findByRole('status')).toHaveTextContent(
+      'The link was copied.',
+    );
+    expect(writeText).toHaveBeenCalledWith((input as HTMLInputElement).value);
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Copy link' }));
+    await waitFor(() =>
+      expect(within(dialog).getByRole('status')).toHaveTextContent('could not be copied'),
+    );
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('warns about long links and uses the Polish path', async () => {
+    const rows = Array.from({ length: 400 }, (_, index) => ({
+      ...setup.attacks[0]!,
+      id: crypto.randomUUID(),
+      name: `${index} ${crypto.randomUUID()}`,
+    }));
+    render(
+      <MemoryRouter initialEntries={['/pl/']}>
+        <ShareButton
+          entry={{ kind: 'dpr', data: { ...setup, name: '', attacks: rows } }}
+        />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Udostępnij' }));
+    const dialog = screen.getByRole('dialog', { name: 'Udostępnij Bez nazwy' });
+    await waitFor(() =>
+      expect(
+        (within(dialog).getByLabelText('Link') as HTMLInputElement).value.includes(
+          '/pl/share/#1.dpr.',
+        ),
+      ).toBe(true),
+    );
+    expect(within(dialog).getByText(/Ten link jest długi/)).toBeVisible();
+  });
+});
+
+describe('share page', () => {
+  it('adds a shared setup and opens the tool', async () => {
+    mountPage(`/share#${await encodeShare('dpr', setup)}`);
+    expect(screen.getByRole('status')).toHaveTextContent('Reading the link...');
+    expect(
+      await screen.findByRole('heading', { level: 2, name: 'Archer' }),
+    ).toBeVisible();
+    expect(screen.getByText('Damage Calculator setup')).toBeVisible();
+    expect(screen.getByText('Attacks: 1')).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Add to my Fumble' }));
+    expect(screen.getByTestId('where')).toHaveTextContent('/damage-calculator/');
+    expect(useDprStore.getState().setups.at(-1)).toMatchObject({ name: 'Archer' });
+  });
+
+  it('reports a full tool', async () => {
+    for (let index = 1; index < SETUP_LIMIT; index += 1)
+      useDprStore.getState().addSetup('', false);
+    mountPage(`/share#${await encodeShare('dpr', { ...setup, name: ' ' })}`);
+    expect(
+      await screen.findByRole('heading', { level: 2, name: 'Untitled' }),
+    ).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Add to my Fumble' }));
+    expect(screen.getByRole('alert')).toHaveTextContent('There is no room left.');
+  });
+
+  it('warns before replacing drafts', async () => {
+    mountPage(
+      `/pl/share#${await encodeShare('monster', { ...defaultDraft(), name: 'Ogr' })}`,
+    );
+    expect(await screen.findByText(/zastąpi potwora/)).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Dodaj do mojego Fumble' }));
+    expect(screen.getByTestId('where')).toHaveTextContent('/pl/dm/monster-builder/');
+    expect(useMonsterBuilderStore.getState().draft.name).toBe('Ogr');
+    cleanup();
+    mountPage(
+      `/share#${await encodeShare('encounter', {
+        id: 'e1',
+        name: 'Ambush',
+        target: 'low',
+        party: [{ id: 'g1', count: '4', level: '1' }],
+        monsters: [],
+      })}`,
+    );
+    expect(await screen.findByText(/replaces the current draft/)).toBeVisible();
+  });
+
+  it('explains broken links', async () => {
+    mountPage(`/share#${await encodeShare('dpr', setup)}`);
+    cleanup();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    mountPage('/share');
+    expect(await screen.findByRole('alert')).toHaveTextContent('This link is broken');
+    expect(screen.getByRole('link', { name: 'Go to the home page' })).toBeVisible();
+    cleanup();
+    mountPage(`/share#${await encodeShare('shop', { name: 'x' })}`);
+    expect(await screen.findByRole('alert')).toBeVisible();
+  });
+});
+
+describe('shared loot page', () => {
+  const loot = {
+    name: 'Mira',
+    coins: { cp: 0, sp: 0, ep: 0, gp: 12, pp: 0 },
+    items: [{ id: 'r', name: 'Rope', quantity: 1, notes: '' }],
+  };
+
+  it('asks for a character first', async () => {
+    useCharacterStore.setState({ characters: {}, order: [] });
+    mountPage(`/share#${await encodeShare('loot', loot)}`);
+    expect(await screen.findByText('12 gp, Rope')).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Create a character' })).toHaveAttribute(
+      'href',
+      '/character/new/',
+    );
+    expect(screen.getByRole('button', { name: 'Add to the character' })).toBeDisabled();
+  });
+
+  it('adds the loot to the chosen character', async () => {
+    const mira = { ...createCharacter('Mira'), id: 'mira', updatedAt: 1 };
+    const tor = { ...createCharacter(' '), id: 'tor', updatedAt: 2 };
+    useCharacterStore.setState({ characters: { mira, tor }, order: ['mira', 'tor'] });
+    mountPage(`/share#${await encodeShare('loot', loot)}`);
+    const select = await screen.findByRole('combobox', { name: 'Character' });
+    expect(select).toHaveValue('tor');
+    expect(
+      within(select)
+        .getAllByRole('option')
+        .map((o) => o.textContent),
+    ).toEqual(['Mira', 'Unnamed']);
+    fireEvent.change(select, { target: { value: 'mira' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Add to the character' }));
+    expect(screen.getByTestId('where')).toHaveTextContent(
+      '/character/mira/?tab=inventory',
+    );
+    expect(useCharacterStore.getState().characters.mira!.currency.gp).toBe(12);
+  });
+
+  it('reports a character that disappeared', async () => {
+    const mira = { ...createCharacter('Mira'), id: 'mira' };
+    useCharacterStore.setState({ characters: { mira }, order: ['mira'] });
+    mountPage(`/share#${await encodeShare('loot', loot)}`);
+    await screen.findByRole('combobox', { name: 'Character' });
+    vi.spyOn(useCharacterStore, 'getState').mockReturnValue({
+      ...useCharacterStore.getState(),
+      characters: {},
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Add to the character' }));
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Choose a character to receive the loot.',
+    );
+  });
+});
+
+describe('shared schedule page', () => {
+  it('explains the merge and opens the schedule', async () => {
+    const meeting = {
+      id: 'd1',
+      date: '2999-01-05',
+      time: '',
+      hours: null,
+      title: 'Temple',
+      campaign: '',
+      place: '',
+      plan: '',
+      recap: '',
+      sessionId: null,
+      createdAt: 1,
+      updatedAt: 1,
+    };
+    mountPage(
+      `/share#${await encodeShare('schedule', { name: 'Thymera', meetings: [meeting] })}`,
+    );
+    expect(await screen.findByText('Dates: 1, next on Sat, Jan 5, 2999')).toBeVisible();
+    expect(screen.getByText(/The dates go to your Session Schedule/)).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Add to my Fumble' }));
+    expect(screen.getByTestId('where')).toHaveTextContent('/schedule/');
+  });
+});

@@ -25,6 +25,7 @@ describe('spellbook dialog', () => {
             subclass: '',
             level: 3,
             modifier: 3,
+            multiclass: [],
           }}
           catalog={catalog}
           status="ready"

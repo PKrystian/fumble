@@ -1,6 +1,6 @@
 import { useCallback, useState, type ReactNode } from 'react';
 import { useParams } from 'react-router-dom';
-import { ArrowLeft, Download, FileText, Settings } from 'lucide-react';
+import { ArrowLeft, Download, FileText, Settings, Skull, TrendingUp } from 'lucide-react';
 import {
   DndContext,
   type DragEndEvent,
@@ -15,12 +15,18 @@ import { downloadBlob, downloadTextFile } from '@/features/storage/downloadFile'
 import { Button } from '@/features/ui/primitives';
 import { buttonClass } from '@/features/ui/styles';
 import { Link } from '@/i18n/path';
+import { useNavigate } from '@/i18n/pathUtils';
 import { useT } from '@/i18n/useT';
+import { characterStatblock } from '@/features/monsters/fromCharacter';
+import { useMonsterBuilderStore } from '@/features/monsters/store';
+import { confirmDialog } from '@/features/ui/confirmStore';
 import { useSeo } from '@/seo/useSeo';
 import { characterFileText, safeFilename } from './characterData';
 import { CharacterDataNotice } from './CharacterDataNotice';
 import { CharacterSettingsModal } from './CharacterSettingsModal';
 import { HitPointsPanel } from './HitPointsPanel';
+import { LevelUpDialog } from './LevelUpDialog';
+import { MAX_CHARACTER_LEVEL } from './levelUp';
 import {
   LAYOUT_ZONES,
   findPanelZone,
@@ -38,9 +44,10 @@ import {
   SessionLogQuickPanel,
   SkillsPanel,
   SpellcastingPanel,
-  TrackingPanel,
   type UpdateCharacter,
 } from './sections';
+import { TrackingPanel } from './TrackingPanel';
+import { ResourcesPanel } from './ResourcesPanel';
 import { SheetStatusBar } from './SheetStatusBar';
 import { SortablePanel, SortableZone } from './SortablePanel';
 import { useWideLayout } from './layoutMeta';
@@ -48,6 +55,7 @@ import { SheetSyncContext, useSheetSync } from './sync';
 import { SheetTabs } from './tabs';
 import { useCharacter, useCharacterStore } from './store';
 import { useCharacterLabels } from './useCharacterLabels';
+import { ShareButton } from '@/features/share/ShareButton';
 
 type SheetEdition = '2024' | '2014';
 
@@ -100,6 +108,7 @@ function CharacterSheetBody({
   const labels = useCharacterLabels();
   const wide = useWideLayout();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [levelUpOpen, setLevelUpOpen] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [message, setMessage] = useState<{ text: string; error: boolean } | null>(null);
   const [layoutMessage, setLayoutMessage] = useState('');
@@ -112,6 +121,7 @@ function CharacterSheetBody({
   );
   const name = character.name.trim() || t('character.unnamed');
   const label = labels(character);
+  const navigate = useNavigate();
   const summary = [
     t('character.list.level', { level: character.level }),
     label.className,
@@ -126,12 +136,29 @@ function CharacterSheetBody({
     passives: <PassivesPanel character={character} />,
     combat: <CombatPanel character={character} update={update} />,
     hitPoints: <HitPointsPanel character={character} update={update} />,
+    resources: <ResourcesPanel character={character} update={update} />,
     tabs: <SheetTabs character={character} update={update} />,
     skills: <SkillsPanel character={character} update={update} />,
     proficiencies: <ProficienciesPanel character={character} update={update} />,
     tracking: <TrackingPanel character={character} update={update} />,
     spellcasting: <SpellcastingPanel character={character} />,
     sessionLog: <SessionLogQuickPanel />,
+  };
+
+  const toStatblock = async () => {
+    const current = useMonsterBuilderStore.getState().draft;
+    if (
+      current.name.trim() &&
+      !(await confirmDialog(
+        t('npcStatblock.confirm', { current: current.name.trim(), name }),
+        { confirmLabel: t('monsterBuilder.start.replace') },
+      ))
+    )
+      return;
+    useMonsterBuilderStore
+      .getState()
+      .load(characterStatblock(character, { species: label.species }, t));
+    navigate('/dm/monster-builder');
   };
 
   const exportJson = () => {
@@ -190,6 +217,13 @@ function CharacterSheetBody({
           {summary && <p className="page-description mt-1">{summary}</p>}
         </div>
         <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:justify-end">
+          <Button
+            variant="primary"
+            disabled={character.level >= MAX_CHARACTER_LEVEL}
+            onClick={() => setLevelUpOpen(true)}
+          >
+            <TrendingUp size={16} aria-hidden="true" /> {t('character.levelUp.open')}
+          </Button>
           <Button onClick={() => setSettingsOpen(true)}>
             <Settings size={16} aria-hidden="true" /> {t('character.sheet.settings')}
           </Button>
@@ -210,7 +244,17 @@ function CharacterSheetBody({
                 disabled: exporting !== null,
                 onSelect: () => void exportPdf(edition),
               })),
+              {
+                id: 'statblock',
+                label: t('npcStatblock.action'),
+                icon: <Skull size={16} aria-hidden="true" />,
+                onSelect: () => void toStatblock(),
+              },
             ]}
+          />
+          <ShareButton
+            entry={{ kind: 'character', data: character }}
+            className="w-full sm:w-auto"
           />
         </div>
       </header>
@@ -227,6 +271,23 @@ function CharacterSheetBody({
 
       <SheetStatusBar character={character} update={update} />
 
+      {levelUpOpen && (
+        <LevelUpDialog
+          character={character}
+          onClose={() => setLevelUpOpen(false)}
+          onDone={(patch) => {
+            update(patch);
+            setLevelUpOpen(false);
+            setMessage({
+              text: t('character.levelUp.done', {
+                name,
+                level: patch.level ?? character.level,
+              }),
+              error: false,
+            });
+          }}
+        />
+      )}
       {settingsOpen && (
         <CharacterSettingsModal
           character={character}

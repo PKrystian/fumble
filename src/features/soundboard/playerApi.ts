@@ -15,18 +15,20 @@ export function listenToPlayer(frame: HTMLIFrameElement, id: number) {
     YOUTUBE_ORIGIN,
   );
 }
+export function commandPlayer(
+  frame: HTMLIFrameElement,
+  id: number,
+  func: string,
+  args: unknown[] = [],
+) {
+  frame.contentWindow?.postMessage(
+    JSON.stringify({ event: 'command', func, args, id, channel: 'widget' }),
+    YOUTUBE_ORIGIN,
+  );
+}
 export function subscribeToPlayer(frame: HTMLIFrameElement, id: number) {
   for (const event of ['onReady', 'onStateChange', 'onError', 'onAutoplayBlocked'])
-    frame.contentWindow?.postMessage(
-      JSON.stringify({
-        event: 'command',
-        func: 'addEventListener',
-        args: [event],
-        id,
-        channel: 'widget',
-      }),
-      YOUTUBE_ORIGIN,
-    );
+    commandPlayer(frame, id, 'addEventListener', [event]);
 }
 export function playerMessage(
   event: MessageEvent,

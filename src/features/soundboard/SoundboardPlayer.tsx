@@ -2,12 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
 import { useT } from '@/i18n/useT';
-import {
-  listenToPlayer,
-  subscribeToPlayer,
-  playerMessage,
-  type PlayerState,
-} from './playerApi';
+import { useEffectVolume } from './effects/volumeStore';
+import { commandPlayer, listenToPlayer } from './playerApi';
+import { VolumeSlider } from './VolumeSlider';
+import { useYouTubePlayer } from './useYouTubePlayer';
 import { embedUrl, sourceUrl } from './youtube';
 import type { Track } from './validation';
 
@@ -22,40 +20,19 @@ export function SoundboardPlayer({
 }) {
   const { t, locale } = useT();
   const frame = useRef<HTMLIFrameElement>(null);
-  const [state, setState] = useState<PlayerState>('loading');
   const [attempt, setAttempt] = useState(0);
   const [widgetId] = useState(() => crypto.getRandomValues(new Uint32Array(1))[0]!);
+  const [state, setState] = useYouTubePlayer(frame, widgetId, attempt);
+  const volume = useEffectVolume((store) => store.musicVolume);
+  const setVolume = useEffectVolume((store) => store.setMusicVolume);
+  useEffect(() => {
+    if (state === 'ready' || state === 'playing')
+      commandPlayer(frame.current!, widgetId, 'setVolume', [Math.round(volume * 100)]);
+  }, [state, volume, widgetId]);
   const language = useRef(locale);
   const configure = () => {
     listenToPlayer(frame.current!, widgetId);
   };
-  useEffect(() => {
-    const timeout = setTimeout(() => setState('blocked'), 20000);
-    const polling = setInterval(() => {
-      listenToPlayer(frame.current!, widgetId);
-    }, 250);
-    let subscribed = false;
-    const onMessage = (event: MessageEvent) => {
-      const message = playerMessage(event, frame.current!, widgetId);
-      if (!message) return;
-      if (!subscribed) {
-        subscribeToPlayer(frame.current!, widgetId);
-        subscribed = true;
-      }
-      if (message === 'handshake') listenToPlayer(frame.current!, widgetId);
-      else {
-        clearTimeout(timeout);
-        clearInterval(polling);
-        setState(message);
-      }
-    };
-    window.addEventListener('message', onMessage);
-    return () => {
-      clearTimeout(timeout);
-      clearInterval(polling);
-      window.removeEventListener('message', onMessage);
-    };
-  }, [widgetId, attempt]);
 
   return (
     <section
@@ -78,6 +55,13 @@ export function SoundboardPlayer({
           >
             {t(`soundboard.playerState.${state}`)}
           </p>
+          <div className="mt-3">
+            <VolumeSlider
+              label={t('soundboard.musicVolume')}
+              value={volume}
+              onChange={setVolume}
+            />
+          </div>
         </div>
         <Button onClick={onStop}>{t('soundboard.stop')}</Button>
       </div>

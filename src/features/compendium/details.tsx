@@ -1666,7 +1666,7 @@ export function ClassDetail({
       {cls.id === 'artificer' && <ArtificerSubclassComparison cls={cls} />}
 
       {allSubclasses.length > 0 && (
-        <div className="flex flex-col gap-2">
+        <div data-print-hide className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm font-semibold text-ink-300">
               {t('compendium.classDetail.subclassPrompt', { title: cls.subclassTitle })}
@@ -2463,6 +2463,30 @@ export function DeckDetail({ deck }: { deck: DeckEntry }) {
       <div className="flex flex-col gap-3">
         <EntryRenderer entries={deck.entries} />
       </div>
+      {deck.cards?.length ? (
+        <section className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-ember-400 section-title">
+              {t('compendium.detail.deckCardList')}
+            </h2>
+            <Link to={`/dm/decks?deck=${deck.id}`} className="document-link">
+              {t('compendium.detail.drawCards')}
+            </Link>
+          </div>
+          <ul className="flex flex-col gap-4">
+            {deck.cards.map((card, index) => (
+              <li key={`${card.name}-${index}`} className="flex flex-col gap-2">
+                <h3 className="font-display text-lg font-semibold text-ink-50">
+                  {card.name}
+                </h3>
+                {card.entries.length > 0 && (
+                  <EntryRenderer entries={card.entries} headingLevel={4} />
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </article>
   );
 }

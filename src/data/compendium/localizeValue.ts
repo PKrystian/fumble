@@ -1239,7 +1239,10 @@ function localizeFieldValue(value: string, field: string): string {
   if (field === 'saves') return localizeBonusList(value, POLISH_ABILITY_ABBREVIATIONS);
   if (field === 'skills') return localizeBonusList(value, POLISH_SKILL_NAMES);
   if (field === 'crDisplay') {
-    return value.replace(/\bXP\b/g, 'PD').replace(/\bPB\b/g, 'Premia biegłości');
+    return value
+      .replace(/\bXP\b/g, 'PD')
+      .replace(/\bPB\b/g, 'Premia biegłości')
+      .replace(/, or ([\d,]+) in lair\b/g, ', lub $1 w legowisku');
   }
   if (field === 'size') field = 'objectSize';
   if (field === 'castingTime') {

@@ -32,6 +32,10 @@ const appRouteChildren: RouteObject[] = [
     ),
   },
   {
+    path: 'character/new',
+    lazy: lazyComponent(() => import('@/features/creator/CreatorPage'), 'CreatorPage'),
+  },
+  {
     path: 'character/:id',
     lazy: lazyComponent(
       () => import('@/features/character/CharacterSheetPage'),
@@ -50,6 +54,64 @@ const appRouteChildren: RouteObject[] = [
     lazy: lazyComponent(
       () => import('@/features/spellbook/SpellbookPage'),
       'SpellbookPage',
+    ),
+  },
+  {
+    path: 'plans',
+    lazy: lazyComponent(
+      () => import('@/features/planner/PlansListPage'),
+      'PlansListPage',
+    ),
+  },
+  {
+    path: 'plans/:id',
+    lazy: lazyComponent(() => import('@/features/planner/PlanPage'), 'PlanPage'),
+  },
+  {
+    path: 'print/:category/:id',
+    lazy: lazyComponent(
+      () => import('@/features/print/CompendiumPrintPage'),
+      'CompendiumPrintPage',
+    ),
+  },
+  {
+    path: 'print/:category/:id/:subclass',
+    lazy: lazyComponent(
+      () => import('@/features/print/CompendiumPrintPage'),
+      'CompendiumPrintPage',
+    ),
+  },
+  {
+    path: 'spell-cards',
+    lazy: lazyComponent(
+      () => import('@/features/print/SpellCardsPage'),
+      'SpellCardsPage',
+    ),
+  },
+  {
+    path: 'crafting',
+    lazy: lazyComponent(() => import('@/features/crafting/CraftingPage'), 'CraftingPage'),
+  },
+  {
+    path: 'bastions',
+    lazy: lazyComponent(
+      () => import('@/features/bastion/BastionListPage'),
+      'BastionListPage',
+    ),
+  },
+  {
+    path: 'bastions/:id',
+    lazy: lazyComponent(() => import('@/features/bastion/BastionPage'), 'BastionPage'),
+  },
+  {
+    path: 'stat-generator',
+    lazy: lazyComponent(() => import('@/features/statgen/StatgenPage'), 'StatgenPage'),
+  },
+  {
+    path: 'backstory',
+    lazy: lazyComponent(
+      () => import('@/features/generators/BackstoryPage'),
+      'BackstoryPage',
     ),
   },
   {
@@ -114,6 +176,10 @@ const appRouteChildren: RouteObject[] = [
     lazy: lazyComponent(() => import('@/features/dice/DiceRollerPage'), 'DiceRollerPage'),
   },
   {
+    path: 'damage-calculator',
+    lazy: lazyComponent(() => import('@/features/dpr/DprPage'), 'DprPage'),
+  },
+  {
     path: 'data',
     lazy: lazyComponent(
       () => import('@/features/data/DataManagementPage'),
@@ -128,6 +194,33 @@ const appRouteChildren: RouteObject[] = [
     ),
   },
   {
+    path: 'schedule',
+    lazy: lazyComponent(() => import('@/features/schedule/SchedulePage'), 'SchedulePage'),
+  },
+  {
+    path: 'calendar',
+    lazy: lazyComponent(() => import('@/features/calendar/CalendarPage'), 'CalendarPage'),
+  },
+  {
+    path: 'factions',
+    lazy: lazyComponent(() => import('@/features/factions/FactionsPage'), 'FactionsPage'),
+  },
+  {
+    path: 'npcs',
+    lazy: lazyComponent(() => import('@/features/npcs/NpcsPage'), 'NpcsPage'),
+  },
+  {
+    path: 'session-zero',
+    lazy: lazyComponent(
+      () => import('@/features/safety/SessionZeroPage'),
+      'SessionZeroPage',
+    ),
+  },
+  {
+    path: 'share',
+    lazy: lazyComponent(() => import('@/features/share/SharePage'), 'SharePage'),
+  },
+  {
     path: 'dm/initiative',
     lazy: lazyComponent(
       () => import('@/features/initiative/InitiativeTrackerPage'),
@@ -135,10 +228,82 @@ const appRouteChildren: RouteObject[] = [
     ),
   },
   {
+    path: 'dm/initiative/players',
+    lazy: lazyComponent(
+      () => import('@/features/initiative/InitiativePlayerScreen'),
+      'InitiativePlayerScreen',
+    ),
+  },
+  {
+    path: 'dm/battle-map',
+    lazy: lazyComponent(
+      () => import('@/features/battlemap/BattleMapPage'),
+      'BattleMapPage',
+    ),
+  },
+  {
+    path: 'dm/battle-map/players',
+    lazy: lazyComponent(
+      () => import('@/features/battlemap/BattleMapPlayerScreen'),
+      'BattleMapPlayerScreen',
+    ),
+  },
+  {
     path: 'dm/loot',
     lazy: lazyComponent(
       () => import('@/features/dm/LootGeneratorPage'),
       'LootGeneratorPage',
+    ),
+  },
+  {
+    path: 'dm/names',
+    lazy: lazyComponent(
+      () => import('@/features/generators/NameGeneratorPage'),
+      'NameGeneratorPage',
+    ),
+  },
+  {
+    path: 'dm/decks',
+    lazy: lazyComponent(
+      () => import('@/features/generators/DeckDrawPage'),
+      'DeckDrawPage',
+    ),
+  },
+  {
+    path: 'dm/screen',
+    lazy: lazyComponent(() => import('@/features/dmscreen/DmScreenPage'), 'DmScreenPage'),
+  },
+  {
+    path: 'dm/tables',
+    lazy: lazyComponent(
+      () => import('@/features/tables/TablesListPage'),
+      'TablesListPage',
+    ),
+  },
+  {
+    path: 'dm/tables/:id',
+    lazy: lazyComponent(() => import('@/features/tables/TablePage'), 'TablePage'),
+  },
+  {
+    path: 'dm/treasury',
+    lazy: lazyComponent(() => import('@/features/treasury/TreasuryPage'), 'TreasuryPage'),
+  },
+  {
+    path: 'dm/shops',
+    lazy: lazyComponent(() => import('@/features/shops/ShopsPage'), 'ShopsPage'),
+  },
+  {
+    path: 'dm/monster-builder',
+    lazy: lazyComponent(
+      () => import('@/features/monsters/MonsterBuilderPage'),
+      'MonsterBuilderPage',
+    ),
+  },
+  {
+    path: 'dm/monster-cards',
+    lazy: lazyComponent(
+      () => import('@/features/print/MonsterCardsPage'),
+      'MonsterCardsPage',
     ),
   },
   {

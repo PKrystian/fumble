@@ -35,6 +35,21 @@ describe('HitPointsPanel', () => {
     vi.restoreAllMocks();
   });
 
+  it('sets the maximum to the average for the level', () => {
+    mount(hero({ hp: { current: 30, max: 30, temp: 0 } }));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Set maximum to the level 4 average: 28' }),
+    );
+    expect(currentCharacter().hp).toMatchObject({ current: 28, max: 28 });
+    expect(screen.queryByRole('button', { name: /level 4 average/ })).toBeNull();
+  });
+
+  it('keeps current hit points below a new average maximum', () => {
+    mount(hero({ hp: { current: 5, max: 40, temp: 0 } }));
+    fireEvent.click(screen.getByRole('button', { name: /level 4 average/ }));
+    expect(currentCharacter().hp).toMatchObject({ current: 5, max: 28 });
+  });
+
   it('applies damage, healing and temporary hit points with validation', () => {
     mount();
     expect(screen.getByRole('meter', { name: 'Hit Points' })).toHaveAttribute(
@@ -146,6 +161,18 @@ describe('HitPointsPanel', () => {
     ).toBeInTheDocument();
   });
 
+  it('lists mixed hit dice and spends the largest one', () => {
+    mount(hero({ level: 5, hitDice: '3d10 + 2d6' }));
+    expect(
+      screen.getByText(
+        'Hit dice: 5 of 5 remaining (3d10 + 2d6). Spending rolls the largest die.',
+      ),
+    ).toBeInTheDocument();
+    vi.spyOn(Math, 'random').mockReturnValue(0.5);
+    fireEvent.click(screen.getByRole('button', { name: 'Spend hit die' }));
+    expect(useRollStore.getState().log[0]!.outcome.expression).toBe('1d10');
+  });
+
   it('disables hit dice without a class, when none remain or at full health', () => {
     mount(hero({ hitDice: '' }));
     expect(screen.getByText('Choose a class to use hit dice.')).toBeInTheDocument();
@@ -179,12 +206,86 @@ describe('HitPointsPanel', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Long rest' }));
     expect(useDialogStore.getState().request?.message).toContain('restored to 30');
-    expect(useDialogStore.getState().request?.message).toContain('2 hit dice');
+    expect(useDialogStore.getState().request?.message).toContain('3 hit dice');
     await answer(true);
     expect(currentCharacter()).toMatchObject({
       hp: { current: 30, temp: 0 },
-      hitDiceUsed: 1,
+      hitDiceUsed: 0,
     });
     expect(screen.getByText('Long rest complete.')).toBeInTheDocument();
+  });
+
+  it('asks for a concentration save after damage and resolves it', () => {
+    mount(hero({ concentration: 'Bless', hp: { current: 30, max: 30, temp: 5 } }));
+    const amount = screen.getByRole('textbox', { name: 'Amount' });
+    const damage = () => {
+      fireEvent.change(amount, { target: { value: '25' } });
+      fireEvent.click(screen.getByRole('button', { name: 'Damage' }));
+    };
+    damage();
+    const check = screen.getByRole('group', { name: 'Concentration check' });
+    expect(check).toHaveTextContent(
+      'Make a Constitution saving throw against DC 12 to keep concentrating on Bless.',
+    );
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0.95);
+    fireEvent.click(screen.getByRole('button', { name: 'Roll save +0' }));
+    expect(
+      screen.getByText(
+        'Constitution save 20 against DC 12: still concentrating on Bless.',
+      ),
+    ).toBeInTheDocument();
+    expect(currentCharacter().concentration).toBe('Bless');
+    expect(screen.queryByRole('group', { name: 'Concentration check' })).toBeNull();
+
+    fireEvent.change(amount, { target: { value: '2' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Damage' }));
+    random.mockReturnValue(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Roll save +0' }));
+    expect(
+      screen.getByText('Constitution save 1 against DC 10: concentration on Bless ends.'),
+    ).toBeInTheDocument();
+    expect(currentCharacter().concentration).toBe('');
+  });
+
+  it('settles a concentration save rolled at the table', () => {
+    mount(hero({ concentration: 'Bless' }));
+    const amount = screen.getByRole('textbox', { name: 'Amount' });
+    fireEvent.change(amount, { target: { value: '3' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Damage' }));
+    act(() => useRollStore.setState({ roll: () => null }));
+    fireEvent.click(screen.getByRole('button', { name: 'Roll save +0' }));
+    expect(
+      screen.getByRole('group', { name: 'Concentration check' }),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Passed' }));
+    expect(screen.getByText('Still concentrating on Bless.')).toBeInTheDocument();
+    expect(currentCharacter().concentration).toBe('Bless');
+
+    fireEvent.change(amount, { target: { value: '3' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Damage' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Failed, end it' }));
+    expect(screen.getByText('Concentration on Bless ended.')).toBeInTheDocument();
+    expect(currentCharacter().concentration).toBe('');
+
+    fireEvent.change(amount, { target: { value: '3' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Damage' }));
+    expect(screen.queryByRole('group', { name: 'Concentration check' })).toBeNull();
+  });
+
+  it('ends concentration when damage drops the character to 0', () => {
+    mount(hero({ concentration: 'Bless' }));
+    const amount = screen.getByRole('textbox', { name: 'Amount' });
+    fireEvent.change(amount, { target: { value: '3' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Damage' }));
+    expect(
+      screen.getByRole('group', { name: 'Concentration check' }),
+    ).toBeInTheDocument();
+    fireEvent.change(amount, { target: { value: '40' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Damage' }));
+    expect(
+      screen.getByText('Took 40 damage. At 0 hit points concentration on Bless ends.'),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Concentration check' })).toBeNull();
+    expect(currentCharacter()).toMatchObject({ concentration: '', hp: { current: 0 } });
   });
 });

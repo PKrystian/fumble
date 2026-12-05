@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
+  isAdventureSource,
   isUaSource,
   localizedBookName,
   sourceAbbrev,
@@ -40,6 +41,12 @@ describe('compendium sources', () => {
     expect(localizedBookName(translated, 'pl')).not.toBe(translated.name);
     expect(localizedBookName(fallback, 'pl')).toBe('Missing Book');
     expect(localizedBookName(translated, 'en')).toBe(translated.name);
+  });
+
+  it('tells adventures from rulebooks', () => {
+    expect(isAdventureSource('CoS')).toBe(true);
+    expect(isAdventureSource('MM')).toBe(false);
+    expect(isAdventureSource('NOPE')).toBe(false);
   });
 
   it('ranks known sources and defaults unknown sources', () => {

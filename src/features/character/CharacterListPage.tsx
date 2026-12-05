@@ -87,12 +87,7 @@ export function CharacterListPage() {
   const copyName = (character: Character) =>
     t('character.list.copyName', { name: displayName(character) });
 
-  const handleCreate = () => {
-    const id = useCharacterStore
-      .getState()
-      .addCharacter(t('character.list.newCharacter'));
-    navigate(`/character/${id}`);
-  };
+  const handleCreate = () => navigate('/character/new');
 
   const exportOne = (character: Character) => {
     try {

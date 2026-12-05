@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { Entry } from '@/data/compendium/entry';
@@ -317,6 +317,29 @@ describe('entry renderer', () => {
     expect(view.container.querySelector('.pl-6')).toHaveTextContent('2-3');
   });
 
+  it('renders numeric table cells and rolls against them', () => {
+    useRollStore.setState({ roll: () => ({ total: 2 }) as never });
+    const view = show([
+      {
+        type: 'table',
+        caption: 'Multiclass Spellcaster',
+        colLabels: ['d4', '1st', '2nd'],
+        rows: [
+          [1, 2, '-'],
+          [2, 3, 0],
+        ],
+      },
+    ] as Entry[]);
+    const cells = [...view.container.querySelectorAll('tbody td')].map(
+      (cell) => cell.textContent,
+    );
+    expect(cells).toEqual(['1', '2', '-', '2', '3', '0']);
+    fireEvent.click(screen.getByRole('button', { name: 'd4' }));
+    expect(view.container.querySelectorAll('tbody tr')[1]).toHaveClass(
+      'bg-arcane-700/30',
+    );
+  });
+
   it('handles a table roll without a caption or outcome', () => {
     useRollStore.setState({ roll: () => null as never });
     show([
@@ -339,7 +362,7 @@ describe('entry renderer', () => {
       },
     ] as Entry[]);
 
-    const buttons = screen.getAllByRole('button');
+    const buttons = within(screen.getByRole('table')).getAllByRole('button');
     expect(buttons).toHaveLength(1);
     expect(buttons[0]).toHaveAttribute('title', 'Roll 1d12 on this table');
   });

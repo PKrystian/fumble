@@ -1,6 +1,6 @@
 import { MAX_BACKUP_BYTES, parseBackup } from '@/features/data/backup';
 import {
-  isSpellbookBackup,
+  readSpellbookBackup,
   SPELLBOOKS_KEY,
   SPELLBOOKS_VERSION,
   type SpellbookData,
@@ -40,9 +40,10 @@ export function parseSpellbookFile(text: string): {
     backup.version !== 1 ||
     typeof backup.exportedAt !== 'string' ||
     !Number.isFinite(Date.parse(backup.exportedAt)) ||
-    new Date(backup.exportedAt).toISOString() !== backup.exportedAt ||
-    !isSpellbookBackup(stored)
+    new Date(backup.exportedAt).toISOString() !== backup.exportedAt
   )
     throw new Error('spellbook-backup-invalid');
-  return { data: stored.state, exportedAt: backup.exportedAt, version: 1 };
+  const data = readSpellbookBackup(stored);
+  if (!data) throw new Error('spellbook-backup-invalid');
+  return { data, exportedAt: backup.exportedAt, version: 1 };
 }

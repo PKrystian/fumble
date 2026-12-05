@@ -377322,7 +377322,7 @@
         ]
       },
       {
-        "name": "Ognisty oddech FUMBTAG0000TOKEN",
+        "name": "Ognisty oddech {@recharge 5}",
         "entries": [
           "Smok zieje ogniem w stożku o długości 60 stóp. Każde stworzenie na tym obszarze musi wykonać rzut obronny na Zręczność {@dc 21}, zadając 63 ({@damage 18d6}) obrażeń od ognia przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
@@ -377724,7 +377724,7 @@
         ]
       },
       {
-        "name": "Ognisty oddech FUMBTAG0000TOKEN",
+        "name": "Ognisty oddech {@recharge 5}",
         "entries": [
           "Smok zieje ogniem w stożku o długości 60 stóp. Każde stworzenie na tym obszarze musi wykonać rzut obronny na Zręczność {@dc 21}, zadając 63 ({@damage 18d6}) obrażeń od ognia przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
@@ -378633,7 +378633,7 @@
         ]
       },
       {
-        "name": "Ognisty oddech FUMBTAG0000TOKEN",
+        "name": "Ognisty oddech {@recharge 5}",
         "entries": [
           "Smok zieje ogniem w kształcie stożka o długości 5 metrów. Każde stworzenie na tym obszarze musi wykonać rzut obronny na Zręczność {@dc 13}, zadając 24 ({@damage 7d6}) obrażenia od ognia przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
@@ -379094,7 +379094,7 @@
         ]
       },
       {
-        "name": "Ognisty oddech FUMBTAG0000TOKEN",
+        "name": "Ognisty oddech {@recharge 5}",
         "entries": [
           "Smok zieje ogniem w stożku o długości 30 metrów. Każde stworzenie na tym obszarze musi wykonać rzut obronny na Zręczność {@dc 24}, zadając 91 ({@damage 26d6}) obrażeń od ognia przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
@@ -380198,7 +380198,7 @@
         ]
       },
       {
-        "name": "Ognisty oddech FUMBTAG0000TOKEN",
+        "name": "Ognisty oddech {@recharge 5}",
         "entries": [
           "Głowa smoka zieje ogniem w kształcie stożka o długości 5 metrów. Każde stworzenie na tym obszarze musi wykonać rzut obronny na Zręczność {@dc 15}, zadając 31 ({@damage 7d8}) obrażeń od ognia przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
@@ -380483,7 +380483,7 @@
         ]
       },
       {
-        "name": "Kwaśny spray FUMBTAG0000TOKEN",
+        "name": "Kwaśny spray {@recharge}",
         "entries": [
           "{@actSave dex} {@dc 12}, każde stworzenie w {@variantrule Line [Area of Effect]|XPHB|Line} o długości 30 stóp i szerokości 5 stóp. {@actSaveFail} 14 ({@damage 4d6}) Uszkodzenia spowodowane kwasem. {@actSaveSuccess} Połowa obrażeń."
         ]
@@ -382186,7 +382186,7 @@
         ]
       },
       {
-        "name": "Zimny oddech FUMBTAG0000TOKEN",
+        "name": "Zimny oddech {@recharge 5}",
         "entries": [
           "Arveiaturace wypuszcza lodowaty podmuch w stożku o długości 30 stóp. Każde stworzenie na tym obszarze musi wykonać rzut obronny na Kondycję {@dc 22}, zadając 72 ({@damage 16d8}) obrażeń od zimna przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
@@ -382407,7 +382407,7 @@
         ]
       },
       {
-        "name": "Ognisty oddech FUMBTAG0000TOKEN",
+        "name": "Ognisty oddech {@recharge 5}",
         "entries": [
           "Ashtyrranthor zieje ogniem w stożku o długości 60 stóp. Każde stworzenie na tym obszarze musi wykonać rzut obronny na Zręczność {@dc 21}, zadając 63 ({@damage 18d6}) obrażeń od ognia przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
@@ -383928,7 +383928,7 @@
         ]
       },
       {
-        "name": "Błyskawiczny Oddech FUMBTAG0000TOKEN",
+        "name": "Błyskawiczny Oddech {@recharge 5}",
         "entries": [
           "Belephaion wypuszcza błyskawicę w linii o długości 60 stóp i szerokości 5 stóp. Każde stworzenie w tej linii musi wykonać rzut obronny na Zręczność {@dc 16}, zadając 55 ({@damage 10d10}) obrażeń od pioruna przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
@@ -385910,7 +385910,7 @@
         ]
       },
       {
-        "name": "Szkodliwy oddech FUMBTAG0000TOKEN",
+        "name": "Szkodliwy oddech {@recharge 5}",
         "entries": [
           "Hask wydycha 5-metrowy stożek szkodliwego gazu. Każde stworzenie na tym obszarze musi wykonać rzut obronny na Kondycję {@dc 14}. W przypadku nieudanego rzutu obronnego, istota otrzymuje 21 ({@damage 6d6}) obrażeń od trucizny i zyskuje 1 poziom {@condition exhaustion}. Po udanym rzucie stwór otrzymuje o połowę mniejsze obrażenia, nie zyskuje {@condition exhaustion} i jest odporny na Trujący Oddech wszystkich smokowców przez 24 godziny."
         ]
@@ -386131,7 +386131,7 @@
         ]
       },
       {
-        "name": "Kwaśny spray FUMBTAG0000TOKEN",
+        "name": "Kwaśny spray {@recharge}",
         "entries": [
           "Pełzacz pluje kwasem w linii o długości 30 stóp i szerokości 5 stóp, pod warunkiem, że nie ma na nim stworzenia {@condition grappled}. Każde stworzenie w tej linii musi wykonać rzut obronny na Zręczność {@dc 13}, otrzymując 10 ({@damage 3d6}) obrażeń od kwasu przy nieudanym rzucie lub o połowę mniej w przypadku udanego rzutu."
         ]
@@ -387223,7 +387223,7 @@
         ]
       },
       {
-        "name": "Błyskawiczny Oddech FUMBTAG0000TOKEN",
+        "name": "Błyskawiczny Oddech {@recharge 5}",
         "entries": [
           "Behir wypuszcza linię błyskawic o długości 20 stóp i szerokości 5 stóp. Każde stworzenie w tej linii musi wykonać {@dc 16} rzut obronny na Zręczność, który w przypadku nieudanego rzutu otrzyma 66 ({@damage 12d10}) obrażeń od pioruna lub połowę obrażeń w przypadku udanego rzutu."
         ]
@@ -389076,7 +389076,7 @@
         ]
       },
       {
-        "name": "Zimny oddech FUMBTAG0000TOKEN",
+        "name": "Zimny oddech {@recharge 5}",
         "entries": [
           "Smok wydycha lodowaty podmuch w stożku o długości 60 stóp. Każde stworzenie na tym obszarze musi wykonać rzut obronny na Kondycję {@dc 19}, zadając 54 ({@damage 12d8}) obrażeń od zimna przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
@@ -391042,7 +391042,7 @@
         ]
       },
       {
-        "name": "Ognisty oddech FUMBTAG0000TOKEN",
+        "name": "Ognisty oddech {@recharge 5}",
         "entries": [
           "Smok zieje ogniem w stożku o długości 60 stóp. Każde stworzenie na tym obszarze musi wykonać rzut obronny na Zręczność {@dc 21}, zadając 63 ({@damage 18d6}) obrażeń od ognia przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
@@ -393826,7 +393826,7 @@
         ]
       },
       {
-        "name": "Kwaśny spray FUMBTAG0000TOKEN",
+        "name": "Kwaśny spray {@recharge}",
         "entries": [
           "Upiorne pisklę grozy pluje kwasem w linii o długości 30 stóp i szerokości 5 stóp, pod warunkiem, że nie ma w nim stworzenia {@condition grappled}. Każde stworzenie w tej linii musi wykonać rzut obronny na Zręczność {@dc 13}, otrzymując 10 ({@damage 3d6}) obrażeń od kwasu przy nieudanym rzucie lub o połowę mniej w przypadku udanego rzutu."
         ]
@@ -400271,7 +400271,7 @@
         ]
       },
       {
-        "name": "Ognisty oddech FUMBTAG0000TOKEN",
+        "name": "Ognisty oddech {@recharge 5}",
         "entries": [
           "Grisdelfawr zieje ogniem w stożku o długości 30 stóp. Każde stworzenie na tym obszarze musi wykonać rzut obronny na Zręczność {@dc 17}, zadając 56 ({@damage 16d6}) obrażeń od ognia przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
@@ -401890,7 +401890,7 @@
         ]
       },
       {
-        "name": "Ognisty oddech FUMBTAG0000TOKEN",
+        "name": "Ognisty oddech {@recharge 5}",
         "entries": [
           "{@actSave dex} {@dc 12}, każde stworzenie w 15-metrowym {@variantrule Cone [Area of Effect]|XPHB|Cone}. {@actSaveFail} 17 ({@damage 5d6}) Obrażenia od ognia. {@actSaveSuccess} Połowa obrażeń."
         ]
@@ -403386,7 +403386,7 @@
         ]
       },
       {
-        "name": "Ognisty oddech FUMBTAG0000TOKEN",
+        "name": "Ognisty oddech {@recharge 5}",
         "entries": [
           "Ignia zieje ogniem w stożku o długości 30 stóp. Każde stworzenie na tym obszarze musi wykonać rzut obronny na Zręczność {@dc 17}, zadając 56 ({@damage 16d6}) obrażeń od ognia przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
@@ -403870,7 +403870,7 @@
         ]
       },
       {
-        "name": "Zimny oddech FUMBTAG0000TOKEN",
+        "name": "Zimny oddech {@recharge 5}",
         "entries": [
           "Smok wydycha lodowaty podmuch w stożku o długości 60 stóp. Każde stworzenie na tym obszarze musi wykonać rzut obronny na Kondycję {@dc 19}, zadając 54 ({@damage 12d8}) obrażeń od zimna przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
@@ -405171,7 +405171,7 @@
         ]
       },
       {
-        "name": "Błyskawiczny Oddech FUMBTAG0000TOKEN",
+        "name": "Błyskawiczny Oddech {@recharge 5}",
         "entries": [
           "Niesamowity horror wypuszcza linię błyskawic o długości 20 stóp i szerokości 5 stóp. Każde stworzenie w tej linii musi wykonać rzut obronny na Zręczność {@dc 16}, zadając 66 ({@damage 12d10}) obrażeń od pioruna przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
@@ -406437,7 +406437,7 @@
         ]
       },
       {
-        "name": "Oddech pająka FUMBTAG0000TOKEN",
+        "name": "Oddech pająka {@recharge 5}",
         "entries": [
           "Ker-arach wydycha jadowite pająki w kształcie stożka o długości 30 stóp. Każde stworzenie na tym obszarze musi wykonać {@dc 15} rzut obronny na Zręczność, otrzymując 33 ({@damage 6d10}) obrażenia kłute i 33 ({@damage 6d10}) obrażenia od trucizny przy nieudanym rzucie obronnym lub o połowę mniej obrażeń przy udanym."
         ]
@@ -410470,7 +410470,7 @@
         ]
       },
       {
-        "name": "Ognisty oddech FUMBTAG0000TOKEN",
+        "name": "Ognisty oddech {@recharge 5}",
         "entries": [
           "Głowa smoka zieje ogniem w kształcie stożka o długości 5 metrów. Każde stworzenie na tym obszarze musi wykonać rzut obronny na Zręczność {@dc 15}, zadając 31 ({@damage 7d8}) obrażeń od ognia przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
@@ -415413,7 +415413,7 @@
         ]
       },
       {
-        "name": "Zimny oddech FUMBTAG0000TOKEN",
+        "name": "Zimny oddech {@recharge 5}",
         "entries": [
           "Orinix wydycha podmuch mrozu w stożku o długości 60 stóp. Każde stworzenie w stożku musi wykonać rzut obronny na Kondycję {@dc 18}. W przypadku nieudanego rzutu obronnego stworzenie otrzymuje 36 ({@damage 8d8}) obrażeń od zimna, a jego prędkość zostaje zmniejszona do 0 do końca swojej następnej tury. Po udanym rzucie stwór otrzymuje o połowę mniejsze obrażenia, a jego prędkość nie ulega zmniejszeniu."
         ]
@@ -418013,7 +418013,7 @@
         ]
       },
       {
-        "name": "Błyskawiczny Oddech FUMBTAG0000TOKEN",
+        "name": "Błyskawiczny Oddech {@recharge 5}",
         "entries": [
           "Behir wypuszcza linię błyskawic o długości 20 stóp i szerokości 5 stóp. Każde stworzenie w tej linii musi wykonać {@dc 16} rzut obronny na Zręczność, który w przypadku nieudanego rzutu otrzyma 66 ({@damage 12d10}) obrażeń od pioruna lub połowę obrażeń w przypadku udanego rzutu."
         ]
@@ -421001,7 +421001,7 @@
         ]
       },
       {
-        "name": "Błyskawiczny Oddech FUMBTAG0000TOKEN",
+        "name": "Błyskawiczny Oddech {@recharge 5}",
         "entries": [
           "Behir wypuszcza linię błyskawic o długości 20 stóp i szerokości 5 stóp. Każde stworzenie w tej linii musi wykonać {@dc 16} rzut obronny na Zręczność, który w przypadku nieudanego rzutu otrzyma 66 ({@damage 12d10}) obrażeń od pioruna lub połowę obrażeń w przypadku udanego rzutu."
         ]
@@ -428607,7 +428607,7 @@
         ]
       },
       {
-        "name": "Ognisty oddech FUMBTAG0000TOKEN",
+        "name": "Ognisty oddech {@recharge 5}",
         "entries": [
           "Themberchaud zieje ogniem w stożku o długości 60 stóp. Każde stworzenie na tym obszarze musi wykonać rzut obronny na Zręczność {@dc 21}, zadając 63 ({@damage 18d6}) obrażeń od ognia przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
@@ -435759,7 +435759,7 @@
         ]
       },
       {
-        "name": "Ognisty oddech FUMBTAG0000TOKEN",
+        "name": "Ognisty oddech {@recharge 5}",
         "entries": [
           "Smok zieje ogniem w kształcie stożka o długości 30 stóp. Każde stworzenie na tym obszarze musi wykonać rzut obronny na Zręczność {@dc 17}, zadając 56 ({@damage 16d6}) obrażeń od ognia przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
@@ -437045,7 +437045,7 @@
         ]
       },
       {
-        "name": "Ognisty oddech FUMBTAG0000TOKEN",
+        "name": "Ognisty oddech {@recharge 5}",
         "entries": [
           "Smok zieje ogniem w kształcie stożka o długości 30 stóp. Każde stworzenie na tym obszarze musi wykonać rzut obronny na Zręczność {@dc 17}, zadając 56 ({@damage 16d6}) obrażeń od ognia przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]

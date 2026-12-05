@@ -4,15 +4,33 @@ import {
   readHomebrewSnapshot,
 } from '@/features/homebrew/store';
 import { isCustomRoll, isRollLogEntry } from '@/features/dice/validation';
-import { isSoundboardBackup } from '@/features/soundboard/validation';
+import { isSoundboardBackup, SOUNDBOARD_VERSION } from '@/features/soundboard/validation';
 import { isLootBackup, LOOT_KEY } from '@/features/dm/lootData';
 import { isSpellbookBackup, SPELLBOOKS_KEY } from '@/features/spellbook/model';
+import { isStatgenBackup, STATGEN_KEY } from '@/features/statgen/model';
+import { BASTIONS_KEY, isBastionBackup } from '@/features/bastion/model';
+import { isTablesBackup, TABLES_KEY } from '@/features/tables/model';
+import { DM_SCREEN_KEY, isScreenBackup } from '@/features/dmscreen/model';
+import { isMonsterDraftBackup, MONSTER_DRAFT_KEY } from '@/features/monsters/model';
+import { isShopsBackup, SHOPS_KEY } from '@/features/shops/model';
+import { DPR_KEY, isDprBackup } from '@/features/dpr/model';
+import { CALENDAR_KEY, isCalendarBackup } from '@/features/calendar/model';
+import { BATTLE_MAP_KEY, isBattleMapBackup } from '@/features/battlemap/model';
+import { FACTIONS_KEY, isFactionsBackup } from '@/features/factions/model';
+import { isSafetyBackup, SAFETY_KEY } from '@/features/safety/model';
+import { isNpcsBackup, NPCS_KEY } from '@/features/npcs/model';
+import { isTreasuryBackup, TREASURY_KEY } from '@/features/treasury/model';
+import { isScheduleBackup, SCHEDULE_KEY } from '@/features/schedule/model';
+import { isPlansBackup, PLANS_KEY } from '@/features/planner/model';
+import { BACKSTORY_KEY, isBackstoryBackup } from '@/features/generators/backstoryStore';
+import { DECKS_KEY, isDecksBackup } from '@/features/generators/decks';
 import { ENCOUNTER_KEY, isEncounterBackup } from '@/features/dm/encounterModel';
 import {
   INITIATIVE_KEY,
   INITIATIVE_VERSION,
   readInitiative,
 } from '@/features/initiative/model';
+import { isVolume, SOUND_EFFECTS_KEY } from '@/features/soundboard/effects/volumeStore';
 import { BACKUP_REMINDER_KEY, BACKUP_REMINDER_VERSION } from './backupReminder';
 
 type Validator = (value: unknown) => boolean;
@@ -102,7 +120,7 @@ const schemas: Record<
       ),
     },
   },
-  'fumble-soundboard': { version: 6, migrate: true, fields: {} },
+  'fumble-soundboard': { version: SOUNDBOARD_VERSION, migrate: true, fields: {} },
   'fumble-custom-rolls': {
     version: 1,
     migrate: true,
@@ -127,6 +145,10 @@ const schemas: Record<
   [BACKUP_REMINDER_KEY]: {
     version: BACKUP_REMINDER_VERSION,
     fields: { lastBackupAt: nullable(timestamp), snoozedUntil: nullable(timestamp) },
+  },
+  [SOUND_EFFECTS_KEY]: {
+    version: 1,
+    fields: { volume: isVolume, musicVolume: optional(isVolume) },
   },
   'fumble-locale': { version: 1, fields: { locale: choice('en', 'pl') } },
   'fumble-sidebar': { version: 1, fields: { collapsed: boolean } },
@@ -182,6 +204,82 @@ export function validateBackupEntry(key: string, value: unknown): void {
     if (!isSpellbookBackup(value)) throw new Error('backup-invalid-data');
     return;
   }
+  if (key === STATGEN_KEY) {
+    if (!isStatgenBackup(value)) throw new Error('backup-invalid-data');
+    return;
+  }
+  if (key === PLANS_KEY) {
+    if (!isPlansBackup(value)) throw new Error('backup-invalid-data');
+    return;
+  }
+  if (key === DM_SCREEN_KEY) {
+    if (!isScreenBackup(value)) throw new Error('backup-invalid-data');
+    return;
+  }
+  if (key === NPCS_KEY) {
+    if (!isNpcsBackup(value)) throw new Error('backup-invalid-data');
+    return;
+  }
+  if (key === TREASURY_KEY) {
+    if (!isTreasuryBackup(value)) throw new Error('backup-invalid-data');
+    return;
+  }
+  if (key === SCHEDULE_KEY) {
+    if (!isScheduleBackup(value)) throw new Error('backup-invalid-data');
+    return;
+  }
+  if (key === SAFETY_KEY) {
+    if (!isSafetyBackup(value)) throw new Error('backup-invalid-data');
+    return;
+  }
+  if (key === FACTIONS_KEY) {
+    if (!isFactionsBackup(value)) throw new Error('backup-invalid-data');
+    return;
+  }
+  if (key === CALENDAR_KEY) {
+    if (!isCalendarBackup(value)) throw new Error('backup-invalid-data');
+    return;
+  }
+  if (key === BATTLE_MAP_KEY) {
+    if (!isBattleMapBackup(value)) throw new Error('backup-invalid-data');
+    return;
+  }
+  if (key === DPR_KEY) {
+    if (!isDprBackup(value)) throw new Error('backup-invalid-data');
+    return;
+  }
+  if (key === SHOPS_KEY) {
+    if (!isShopsBackup(value)) throw new Error('backup-invalid-data');
+    return;
+  }
+  if (key === MONSTER_DRAFT_KEY) {
+    if (!isMonsterDraftBackup(value)) throw new Error('backup-invalid-data');
+    return;
+  }
+  if (key === TABLES_KEY) {
+    if (!isTablesBackup(value)) throw new Error('backup-invalid-data');
+    return;
+  }
+  if (key === BASTIONS_KEY) {
+    if (!isBastionBackup(value)) throw new Error('backup-invalid-data');
+    return;
+  }
+  if (key === DECKS_KEY) {
+    if (!isDecksBackup(value)) throw new Error('backup-invalid-data');
+    return;
+  }
+  if (key === READING_KEY) {
+    if (!isReadingBackup(value)) throw new Error('backup-invalid-data');
+    return;
+  }
+  if (key === CREATOR_KEY) {
+    if (!isCreatorBackup(value)) throw new Error('backup-invalid-data');
+    return;
+  }
+  if (key === BACKSTORY_KEY) {
+    if (!isBackstoryBackup(value)) throw new Error('backup-invalid-data');
+    return;
+  }
   if (key.startsWith('fumble-campaign-map-editor:')) {
     if (
       !list((cell) => number(cell) && Number.isInteger(cell) && (cell as number) >= 0)(
@@ -225,6 +323,8 @@ export function validateBackupEntry(key: string, value: unknown): void {
   }
 }
 import { BOOK_READING_KEY, readBookReading } from '@/features/books/readingData';
+import { CREATOR_KEY, isCreatorBackup } from '@/features/creator/model';
+import { isReadingBackup, READING_KEY } from '@/features/ui/readingStore';
 import {
   CHARACTER_VERSION,
   CHARACTERS_KEY,

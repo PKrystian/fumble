@@ -21,6 +21,7 @@ describe('character layout store', () => {
       'combat',
       'skills',
       'hitPoints',
+      'resources',
       'tabs',
     ]);
     expect(useLayoutStore.getState().zones.right).not.toContain('skills');
@@ -47,7 +48,7 @@ describe('character layout store', () => {
 
     expect(useLayoutStore.getState().zones).toEqual({
       left: ['abilities', 'savingThrows', 'passives'],
-      center: ['combat', 'hitPoints', 'tabs'],
+      center: ['combat', 'hitPoints', 'resources', 'tabs'],
       right: ['skills', 'proficiencies', 'tracking', 'spellcasting', 'sessionLog'],
     });
   });
@@ -88,11 +89,13 @@ describe('character layout store', () => {
     expect(useLayoutStore.getState().zones.center).toEqual([
       'hitPoints',
       'combat',
+      'resources',
       'tabs',
     ]);
     store.movePanelBy('hitPoints', -1);
     store.movePanelBy('unknown', 1);
     expect(useLayoutStore.getState().zones.center[0]).toBe('hitPoints');
+    store.moveMobile('combat', -1);
     store.moveMobile('combat', -1);
     expect(useLayoutStore.getState().mobileOrder.slice(0, 2)).toEqual([
       'combat',
@@ -125,7 +128,7 @@ describe('character layout store', () => {
     ).toBe(true);
     const layout = layoutSnapshot();
     expect(layout.zones.left[0]).toBe('tabs');
-    expect(layout.zones.center).toEqual(['combat', 'hitPoints']);
+    expect(layout.zones.center).toEqual(['combat', 'hitPoints', 'resources']);
     expect(layout.mobileOrder[0]).toBe('tabs');
     expect(layout.mobileOrder).toHaveLength(DEFAULT_MOBILE_ORDER.length);
     expect(layout.collapsed).toEqual(['tabs']);

@@ -2,7 +2,7 @@ import { useContext, useId, useState, type ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { inputClass, panelClass } from '@/features/ui/styles';
 import { useT } from '@/i18n/useT';
-import { PanelFrameContext, parseWholeNumber } from './panelFrame';
+import { PanelFrameContext, parseDecimal, parseWholeNumber } from './panelFrame';
 
 function FieldLabel({ text, hidden }: { text: string; hidden?: boolean | undefined }) {
   return <span className={hidden ? 'sr-only' : 'field-label'}>{text}</span>;
@@ -47,6 +47,7 @@ interface NumberFieldProps {
   className?: string;
   inputClassName?: string;
   hint?: ReactNode;
+  decimal?: boolean;
 }
 
 export function NumberField({
@@ -59,12 +60,14 @@ export function NumberField({
   className,
   inputClassName,
   hint,
+  decimal = false,
 }: NumberFieldProps) {
   const { t } = useT();
   const id = useId();
+  const parse = decimal ? parseDecimal : parseWholeNumber;
   const [draft, setDraft] = useState<string | null>(null);
   const shown = draft ?? (Number.isFinite(value) ? String(value) : '');
-  const invalid = draft !== null && parseWholeNumber(draft, min, max) === null;
+  const invalid = draft !== null && parse(draft, min, max) === null;
   const errorId = `${id}-error`;
   const hintId = `${id}-hint`;
   const describedBy = [invalid ? errorId : null, hint ? hintId : null]
@@ -79,7 +82,7 @@ export function NumberField({
       <input
         id={id}
         type="text"
-        inputMode="numeric"
+        inputMode={decimal ? 'decimal' : 'numeric'}
         autoComplete="off"
         className={inputClass(`tabular-nums ${inputClassName ?? ''}`.trim())}
         value={shown}
@@ -88,14 +91,19 @@ export function NumberField({
         onChange={(event) => {
           const text = event.target.value;
           setDraft(text);
-          const next = parseWholeNumber(text, min, max);
+          const next = parse(text, min, max);
           if (next !== null && next !== value) onChange(next);
         }}
         onBlur={() => setDraft(null)}
       />
       {invalid && (
         <span id={errorId} className="text-xs text-red-300">
-          {t('character.sheet.validation.range', { min, max })}
+          {t(
+            decimal
+              ? 'character.sheet.validation.decimalRange'
+              : 'character.sheet.validation.range',
+            { min, max },
+          )}
         </span>
       )}
       {hint && (
