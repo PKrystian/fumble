@@ -261,6 +261,7 @@ export interface KnownSpell {
   source?: string;
   spellId?: string;
   concentration?: boolean;
+  bookSpell?: boolean;
 }
 
 export interface Speeds {
@@ -275,6 +276,8 @@ export interface HitPoints {
   max: number;
   temp: number;
   maxBonus?: number;
+  featureBonus?: number;
+  featureSources?: string[];
 }
 
 export type CharacterRole = 'party' | 'dm';
@@ -320,6 +323,7 @@ export interface Character {
   spellcastingAbility: AbilityKey | null;
   spellSlots: SpellSlotLevel[];
   spells: KnownSpell[];
+  spellbookId?: string | undefined;
 
   autoSyncFeatures: boolean;
   syncSignature: string;
@@ -629,7 +633,26 @@ export function applyDamage(hp: HitPoints, amount: number): HitPoints {
 }
 
 export function effectiveMaxHp(hp: HitPoints): number {
-  return hp.max + (hp.maxBonus ?? 0);
+  return hp.max + (hp.maxBonus ?? 0) + (hp.featureBonus ?? 0);
+}
+
+export function withFeatureHp(
+  hp: HitPoints,
+  amount: number,
+  sources: string[],
+): HitPoints {
+  const value = Math.max(0, Math.floor(amount));
+  const rest = { ...hp };
+  delete rest.featureBonus;
+  delete rest.featureSources;
+  const featureBonus = hp.featureBonus;
+  const next: HitPoints =
+    value > 0 ? { ...rest, featureBonus: value, featureSources: sources } : rest;
+  const gained = Math.max(0, value - (featureBonus ?? 0));
+  return {
+    ...next,
+    current: Math.max(0, Math.min(hp.current + gained, effectiveMaxHp(next))),
+  };
 }
 
 export function setMaxHpBonus(hp: HitPoints, bonus: number): HitPoints {

@@ -4,6 +4,15 @@ All notable user-facing changes will be recorded here.
 
 This project follows Semantic Versioning.
 
+## 1.57.0 - 2026-12-05
+
+- Skills on the character sheet are grouped by ability, Strength first and Charisma last, as on the paper sheet.
+- The hit point amount field has up and down arrows, so you can set damage or healing with the mouse.
+- Features that set your armor class or raise your hit point maximum now count on the sheet, such as the Witch's Crimson Gift (Coven of the Claw), the 2024 Draconic Sorcerer, and Dwarven Toughness. Existing characters pick them up the next time you open them, and a note under hit points says where the bonus comes from.
+- Feature notes on the sheet include bullet lists that were missing before.
+- Long spell names granted by a subclass, such as Spider Climb in Polish, no longer break into single letters in the Spells tab.
+- A character can be linked to a spellbook in the Spells tab, or create one from its class. Spells added, removed, or prepared on the sheet change the spellbook, changes made in Spellbooks show up on the sheet, and the spellbook page links back to the character.
+
 ## 1.56.0 - 2026-12-05
 
 - Characters with a campaign class or subclass, such as the Witch or the Oathbreaker (UA) Paladin, now get their features and always-prepared subclass spells on the character sheet, in English and Polish. Your own homebrew classes, subclasses, species, and backgrounds work there too.

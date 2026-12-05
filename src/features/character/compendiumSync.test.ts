@@ -8,8 +8,10 @@ import type {
 } from '@/data/compendium/types';
 import { createCharacter, type Character } from './model';
 import {
+  entriesToPlainText,
   findSubclass,
   findSubclassPair,
+  hitPointBonus,
   multiclassGains,
   subclassKey,
   syncClassFeatures,
@@ -771,6 +773,171 @@ describe('multiclass synchronization', () => {
     ).toEqual({ armor: ['light', 'medium', 'shields'], weapons: ['martial'] });
     expect(multiclassGains(makeClass({ name: 'Bard', source: 'PHB' }))).toEqual({
       armor: ['light'],
+    });
+  });
+});
+
+describe('hit point and armor features', () => {
+  it('reads list items into plain text', () => {
+    expect(
+      entriesToPlainText([
+        {
+          type: 'list',
+          items: ['First {@skill Nature|XPHB}', { type: 'item', entry: 'Second' }],
+        },
+      ]),
+    ).toBe('First Nature\n\nSecond');
+  });
+
+  it('reads hit point maximum increases', () => {
+    expect(
+      hitPointBonus(
+        'Your Hit Point maximum increases by 3, and it increases by 1 whenever you gain another Sorcerer level.',
+        3,
+        7,
+      ),
+    ).toBe(7);
+    expect(
+      hitPointBonus(
+        'At 1st level, your hit point maximum increases by 1 and increases by 1 again whenever you gain a level in this class.',
+        1,
+        4,
+      ),
+    ).toBe(4);
+    expect(
+      hitPointBonus(
+        'Your hit point maximum increases by 2, and it increases by 2 every time you gain a level.',
+        1,
+        3,
+      ),
+    ).toBe(6);
+    expect(
+      hitPointBonus(
+        'Your Hit Point maximum increases by 2, and each time you gain a level in the witch class your Hit Point maximum increases by an additional 1 Hit Point.',
+        3,
+        5,
+      ),
+    ).toBe(4);
+    expect(hitPointBonus('Your Speed increases by 10 feet.', 1, 5)).toBeNull();
+  });
+
+  const gift = (name: string) => ({
+    level: 3,
+    name,
+    entries: [
+      {
+        type: 'list',
+        items: [
+          "While you aren't wearing Medium or Heavy armor or wielding a Shield, your base Armor Class equals 10 plus your Dexterity and Wisdom modifiers.",
+          'Your Hit Point maximum increases by 2, and each time you gain a level in the witch class your Hit Point maximum increases by an additional 1 Hit Point.',
+        ],
+      },
+    ],
+  });
+  const englishCoven = {
+    name: 'Coven of the Claw',
+    source: 'Fumble',
+    features: [gift('Crimson Gift')],
+  } as unknown as ClassSubclass;
+  const localCoven = {
+    name: 'Sabat Szponu',
+    source: 'Fumble',
+    features: [gift('Karmazynowy Dar')],
+  } as unknown as ClassSubclass;
+  const witch = makeClass({
+    id: 'witch',
+    name: 'Wiedźma',
+    hitDie: 'd8',
+    armorProficiencies: '',
+  });
+
+  it('gives a coven witch her armor class and hit points in her language', () => {
+    const character = makeCharacter({
+      className: 'witch',
+      level: 5,
+      hp: { current: 30, max: 30, temp: 0 },
+    });
+    const patch = syncClassFeatures(character, witch, localCoven, undefined, undefined, {
+      subclass: englishCoven,
+    });
+    expect(patch.unarmoredDefense).toEqual({
+      base: 10,
+      abilities: ['dex', 'wis'],
+      allowShield: false,
+      source: 'Karmazynowy Dar',
+    });
+    expect(patch.hp).toEqual({
+      current: 34,
+      max: 30,
+      temp: 0,
+      featureBonus: 4,
+      featureSources: ['Karmazynowy Dar'],
+    });
+    expect(
+      syncClassFeatures(
+        { ...character, hp: patch.hp! },
+        witch,
+        localCoven,
+        undefined,
+        undefined,
+        { subclass: englishCoven },
+      ).hp,
+    ).toBeUndefined();
+  });
+
+  it('names armor and hit point features in English when no translation lines up', () => {
+    const character = makeCharacter({ className: 'witch', level: 3 });
+    for (const local of [undefined, { ...localCoven, features: [] }]) {
+      const patch = syncClassFeatures(character, witch, local, undefined, undefined, {
+        subclass: englishCoven,
+      });
+      expect(patch.unarmoredDefense?.source).toBe('Crimson Gift');
+      expect(patch.hp?.featureSources).toEqual(['Crimson Gift']);
+    }
+  });
+
+  it('adds species and multiclass hit points', () => {
+    const toughness = (name: string, text: string) =>
+      makeSpecies({
+        id: 'dwarf',
+        name,
+        entries: [{ type: 'entries', name, entries: [text] }, 'Plain text'],
+      });
+    const sorcerer = makeClass({
+      id: 'sorcerer',
+      name: 'Sorcerer',
+      hitDie: 'd6',
+      features: [
+        {
+          level: 1,
+          name: 'Draconic Resilience',
+          entries: [
+            'Your hit point maximum increases by 1 and increases by 1 again whenever you gain a level in this class.',
+          ],
+        },
+      ],
+    });
+    const patch = syncClassFeatures(
+      makeCharacter({
+        className: 'fighter',
+        level: 3,
+        multiclass: [{ id: 'm', className: 'sorcerer', subclass: '', level: 2 }],
+      }),
+      makeClass(),
+      undefined,
+      toughness('Krasnolud', 'Wytrzymałość'),
+      undefined,
+      {
+        species: toughness(
+          'Dwarven Toughness',
+          'Your Hit Point maximum increases by 1, and it increases by 1 again whenever you gain a level.',
+        ),
+        multiclass: [{ level: 2, cls: sorcerer, subclass: undefined }],
+      },
+    );
+    expect(patch.hp).toMatchObject({
+      featureBonus: 5,
+      featureSources: ['Draconic Resilience', 'Krasnolud'],
     });
   });
 });

@@ -45,6 +45,14 @@ describe('character data', () => {
     expect(
       readCharacter({ ...current, hp: { current: 1, max: 1, temp: 0, maxBonus: '10' } }),
     ).toBeNull();
+    const linked = {
+      ...current,
+      spellbookId: 'book',
+      hp: { current: 4, max: 1, temp: 0, featureBonus: 3, featureSources: ['Gift'] },
+      spells: [{ id: 'a', name: 'Bless', level: 1, prepared: true, bookSpell: true }],
+    };
+    expect(readCharacter(linked)).toEqual(linked);
+    expect(readCharacter({ ...current, spellbookId: 3 })).toBeNull();
     expect(readCharacter({ id: ' ' })).toBeNull();
     expect(readCharacter(null)).toBeNull();
     expect(readCharacter([])).toBeNull();

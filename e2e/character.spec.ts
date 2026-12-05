@@ -48,7 +48,7 @@ test('character sheet keeps manual edits, tracks hit points and rests', async ({
 
   await page.getByRole('textbox', { name: 'Max', exact: true }).fill('30');
   await page.getByRole('textbox', { name: 'Current', exact: true }).fill('30');
-  const amount = page.getByRole('textbox', { name: 'Amount', exact: true });
+  const amount = page.getByRole('spinbutton', { name: 'Amount', exact: true });
   await amount.fill('-3');
   await expect(page.getByText('Enter a whole number from 1 to 9999.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Damage', exact: true })).toBeDisabled();

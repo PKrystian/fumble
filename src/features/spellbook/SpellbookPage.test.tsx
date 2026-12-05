@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act } from 'react';
+import { useCharacterStore } from '@/features/character/store';
 import { useFumbleHomebrewStore } from '@/features/homebrew/fumbleHomebrewStore';
 import { clearSpellbookCatalog } from './catalog';
 import {
@@ -466,5 +467,18 @@ describe('spellbook page', () => {
     const className = within(dialog).getByRole('combobox', { name: 'Class' });
     expect(within(className).queryByRole('option', { name: 'Witch' })).toBeNull();
     expect(within(className).getByRole('option', { name: 'Wizard' })).toBeInTheDocument();
+  });
+  it('names the characters linked to the book', async () => {
+    const book = seed({ classId: 'wizard', level: 5 });
+    const id = useCharacterStore.getState().addCharacter('Ada');
+    useCharacterStore.getState().addCharacter('Other');
+    act(() => useCharacterStore.getState().updateCharacter(id, { spellbookId: book.id }));
+    mount(book.id);
+    const link = await screen.findByRole('link', { name: 'Ada' });
+    expect(link).toHaveAttribute('href', `/character/${id}/`);
+    expect(screen.getByText('Linked with:')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Other' })).toBeNull();
+    act(() => useCharacterStore.getState().updateCharacter(id, { name: ' ' }));
+    expect(screen.getByRole('link', { name: 'Unnamed' })).toBeInTheDocument();
   });
 });

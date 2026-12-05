@@ -93,6 +93,9 @@ describe('character PDF export', () => {
     character.hp = { current: 96, max: 79, temp: 0, maxBonus: 17 };
     await fillCharacterSheetPdf(character, '2014');
     expect(setText).toHaveBeenCalledWith('79+17');
+    character.hp = { current: 1, max: 79, temp: 0, maxBonus: 17, featureBonus: 3 };
+    await fillCharacterSheetPdf(character, '2014');
+    expect(setText).toHaveBeenCalledWith('79+20');
     expect(setText).toHaveBeenCalledWith('1');
     expect(setText).not.toHaveBeenCalledWith('barbarian');
   });

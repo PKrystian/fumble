@@ -1699,6 +1699,7 @@ const en = {
           '{{current}} of {{max}} hit points (+{{bonus}} to maximum), {{temp}} temporary',
         bonusNote:
           'Maximum includes +{{bonus}} from effects such as Aid. A long rest keeps it.',
+        featureNote: 'Maximum includes +{{bonus}} from {{sources}}.',
         clearBonus: 'Clear max bonus',
         bonusCleared: 'Maximum hit point bonus cleared.',
         short: '{{current}}/{{max}}',
@@ -1981,6 +1982,21 @@ const en = {
         concentrateOn: 'Concentrating on {{name}}',
         openSpell: 'Open {{name}} in the compendium',
         add: 'Add spell',
+        book: {
+          title: 'Spellbook',
+          hint: 'Link a spellbook to manage these spells here or in Spellbooks. Spells picked from the Compendium move into the spellbook; spells you typed in yourself stay on the character.',
+          select: 'Link a spellbook',
+          none: 'Choose a spellbook',
+          create: 'Create a spellbook from this character',
+          linked:
+            'Spells are shared with the spellbook {{name}}. Changes made here or in the spellbook show up in both places.',
+          missing:
+            'The linked spellbook no longer exists. Its spells stay on this character.',
+          open: 'Open spellbook',
+          unlink: 'Unlink',
+          linkedStatus: 'Linked with {{name}}.',
+          unlinkedStatus: 'Spellbook unlinked. The spells stay on this character.',
+        },
       },
       rollsTab: {
         quick: 'Quick',
@@ -5545,6 +5561,7 @@ const en = {
       'Track the spells a character knows and prepares, with save DC, attack bonus, limits, and spell slots for D&D 2024 and 2014.',
     newBook: 'New spellbook',
     defaultName: 'Spellbook',
+    linkedCharacters: 'Linked with:',
     printCards: 'Print spell cards',
     undo: 'Undo',
     back: 'All spellbooks',

@@ -20,6 +20,7 @@ import {
   SKILLS,
   classLevel,
   hitDiceText,
+  withFeatureHp,
   type AbilityKey,
   type Character,
   type FeatureItem,
@@ -46,9 +47,44 @@ export function entriesToPlainText(entries: Entry[]): string {
     const node = entry as EntryNode;
     if (typeof node.name === 'string') lines.push(stripMarkup(node.name));
     if (Array.isArray(node.entries)) node.entries.forEach(visit);
+    if (node.entry !== undefined) visit(node.entry);
+    if (Array.isArray(node.items)) node.items.forEach(visit);
   };
   entries.forEach(visit);
   return lines.filter(Boolean).join('\n\n');
+}
+
+const HIT_POINT_PATTERNS = [
+  /hit points? maximum increases by (\d+),? and (?:it )?increases by (\d+)(?: again)? (?:whenever|every time) you gain (?:another \w+ level|a level)/i,
+  /hit points? maximum increases by (\d+),? and each time you gain a level in the \w+ class,? your hit points? maximum increases by an additional (\d+)/i,
+];
+
+export function hitPointBonus(
+  text: string,
+  featureLevel: number,
+  level: number,
+): number | null {
+  for (const pattern of HIT_POINT_PATTERNS) {
+    const match = pattern.exec(text);
+    if (match)
+      return Number(match[1]) + Number(match[2]) * Math.max(0, level - featureLevel);
+  }
+  return null;
+}
+
+interface LeveledFeature {
+  name: string;
+  level: number;
+  entries: Entry[];
+}
+
+function namedEntries(entries: Entry[] | undefined): LeveledFeature[] {
+  return (entries ?? []).flatMap((entry) => {
+    const node = entry as EntryNode;
+    return typeof entry !== 'string' && typeof node.name === 'string'
+      ? [{ name: node.name, level: 1, entries: [entry] }]
+      : [];
+  });
 }
 
 interface Identifiable {
@@ -338,10 +374,11 @@ export function collectGrantedSpellSlugs(
 function parseUnarmoredDefense(
   features: ClassFeature[] | undefined,
   characterLevel: number,
+  local?: ClassFeature[],
 ): UnarmoredDefense | null {
   if (!features) return null;
 
-  for (const feature of features) {
+  for (const [index, feature] of features.entries()) {
     if (feature.level > characterLevel) continue;
     const text = entriesToPlainText(feature.entries);
     const match =
@@ -360,7 +397,7 @@ function parseUnarmoredDefense(
       base: Number(match[1]),
       abilities,
       allowShield: /Shield and still gain this benefit/i.test(text),
-      source: feature.name,
+      source: local?.[index]?.name ?? feature.name,
     };
   }
   return null;
@@ -459,6 +496,7 @@ export function syncClassFeatures(
     cls?: ClassEntry | undefined;
     background?: BackgroundEntry | undefined;
     subclass?: ClassSubclass | undefined;
+    species?: SpeciesEntry | undefined;
     spellIndex?: SpellIndex;
     multiclass?: SyncedClass[];
     proficiencyLabels?: Record<ProficiencyLabel, string>;
@@ -568,14 +606,73 @@ export function syncClassFeatures(
   }
 
   patch.unarmoredDefense =
-    parseUnarmoredDefense(clsMechanics?.features, primaryLevel) ??
-    parseUnarmoredDefense((mechanics.subclass ?? subclass)?.features, primaryLevel) ??
+    parseUnarmoredDefense(clsMechanics?.features, primaryLevel, cls?.features) ??
+    parseUnarmoredDefense(
+      (mechanics.subclass ?? subclass)?.features,
+      primaryLevel,
+      subclass?.features,
+    ) ??
     extras.reduce<UnarmoredDefense | null>(
       (found, extra) =>
         found ??
-        parseUnarmoredDefense((extra.english ?? extra.cls)!.features, extra.level),
+        parseUnarmoredDefense(
+          (extra.english ?? extra.cls)!.features,
+          extra.level,
+          extra.cls!.features,
+        ),
       null,
     );
+
+  if (cls || species) {
+    let hpBonus = 0;
+    const hpSources: string[] = [];
+    const addHitPoints = (
+      english: LeveledFeature[] | undefined,
+      local: LeveledFeature[] | undefined,
+      level: number,
+    ) =>
+      english?.forEach((feature, index) => {
+        if (feature.level > level) return;
+        const amount = hitPointBonus(
+          entriesToPlainText(feature.entries),
+          feature.level,
+          level,
+        );
+        if (amount === null) return;
+        hpBonus += amount;
+        hpSources.push(local?.[index]?.name ?? feature.name);
+      });
+    addHitPoints(clsMechanics?.features, cls?.features, primaryLevel);
+    addHitPoints(
+      (mechanics.subclass ?? subclass)?.features,
+      subclass?.features,
+      primaryLevel,
+    );
+    for (const extra of extras) {
+      addHitPoints(
+        (extra.english ?? extra.cls)!.features,
+        extra.cls!.features,
+        extra.level,
+      );
+      addHitPoints(
+        (extra.englishSubclass ?? extra.subclass)?.features,
+        extra.subclass?.features,
+        extra.level,
+      );
+    }
+    addHitPoints(
+      namedEntries((mechanics.species ?? species)?.entries),
+      namedEntries(species?.entries),
+      character.level,
+    );
+    const hp = withFeatureHp(character.hp, hpBonus, hpSources);
+    if (
+      hp.featureBonus !== character.hp.featureBonus ||
+      (hp.featureSources ?? []).join('\n') !==
+        (character.hp.featureSources ?? []).join('\n')
+    )
+      patch.hp = hp;
+  }
 
   const spellIndex = mechanics.spellIndex;
   if (spellIndex && spellIndex.size > 0 && (cls || subclass)) {

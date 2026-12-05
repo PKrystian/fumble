@@ -83,6 +83,32 @@ describe('class synchronization', () => {
     });
   });
 
+  it('keeps derived armor and hit points current without a selection change', () => {
+    const settled = hero({ syncSignature: syncSignature(hero()) });
+    const defense = {
+      base: 10,
+      abilities: ['dex' as const, 'wis' as const],
+      allowShield: false,
+      source: 'Gift',
+    };
+    const hp = {
+      current: 14,
+      max: 10,
+      temp: 0,
+      featureBonus: 4,
+      featureSources: ['Gift'],
+    };
+    expect(
+      buildSyncPatch(settled, { features: [], unarmoredDefense: defense, hp }),
+    ).toEqual({ features: [], unarmoredDefense: defense, hp });
+    expect(
+      buildSyncPatch(
+        { ...settled, unarmoredDefense: defense },
+        { unarmoredDefense: defense },
+      ),
+    ).toEqual({});
+  });
+
   it('keeps manual fields until forced or restored', () => {
     const manual = hero({ manualFields: ['speed', 'savingThrows'] });
     const patch = buildSyncPatch(manual, computed);
@@ -130,13 +156,13 @@ describe('class synchronization', () => {
       },
     );
     await waitFor(() => expect(update).toHaveBeenCalled());
-    expect(result.current).toEqual({ computed, ready: true });
+    expect(result.current).toMatchObject({ computed, ready: true });
 
     update.mockClear();
     rerender({ value: { ...character, autoSyncFeatures: false } });
     expect(update).not.toHaveBeenCalled();
     rerender({ value: undefined });
-    expect(result.current).toEqual({ computed: null, ready: false });
+    expect(result.current).toMatchObject({ computed: null, ready: false });
   });
 
   it('waits for compendium data', () => {
