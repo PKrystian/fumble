@@ -433,6 +433,23 @@ for (const { code } of SUPPORTED_LOCALES) {
   );
 }
 
+const staticRoutes = [
+  ...readFileSync(join(ROOT, 'src/app/router.tsx'), 'utf8').matchAll(
+    /path: '([^'/][^']*)'/g,
+  ),
+]
+  .map((match) => match[1]!)
+  .filter((path) => !path.includes(':') && path !== '*');
+for (const { code } of SUPPORTED_LOCALES) {
+  for (const path of staticRoutes) {
+    const route = localizedRoute(`/${path}/`, code);
+    requireValue(
+      existsSync(join(DIST, `${route.slice(1)}index.html`)),
+      `Every static app route needs a release page: ${route}`,
+    );
+  }
+}
+
 process.stdout.write(
   `Validated ${urls.length} release URLs, ${checkedCompendiumRoutes} compendium routes, ${checkedBookRoutes} book routes, ${checkedImagePreloads} image preloads, and discovery files.\n`,
 );

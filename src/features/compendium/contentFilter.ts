@@ -11,10 +11,12 @@ function alwaysShown(source: string): boolean {
 export function applyContentMode<T extends CompendiumEntryBase>(
   items: T[],
   mode: ContentMode,
-  showFumbleHomebrew = false,
+  fumbleVisible: boolean | ((id: string) => boolean) = false,
 ): T[] {
+  const showFumble = (item: T) =>
+    typeof fumbleVisible === 'function' ? fumbleVisible(item.id) : fumbleVisible;
   const visible = items.filter(
-    (item) => !item.hidden && (showFumbleHomebrew || !isFumbleHomebrew(item)),
+    (item) => !item.hidden && (!isFumbleHomebrew(item) || showFumble(item)),
   );
   if (mode === 'all') return visible;
 
@@ -22,7 +24,7 @@ export function applyContentMode<T extends CompendiumEntryBase>(
     return visible.filter(
       (item) =>
         alwaysShown(item.source) ||
-        (showFumbleHomebrew && isFumbleHomebrew(item)) ||
+        isFumbleHomebrew(item) ||
         sourceEdition(item.source) === '2024',
     );
   }
@@ -32,7 +34,7 @@ export function applyContentMode<T extends CompendiumEntryBase>(
   for (const item of visible) {
     if (
       alwaysShown(item.source) ||
-      (showFumbleHomebrew && isFumbleHomebrew(item)) ||
+      isFumbleHomebrew(item) ||
       sourceEdition(item.source) === '2014'
     ) {
       result.push(item);

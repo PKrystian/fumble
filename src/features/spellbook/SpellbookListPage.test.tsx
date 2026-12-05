@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { useFumbleHomebrewStore } from '@/features/homebrew/fumbleHomebrewStore';
 import { useDialogStore } from '@/features/ui/confirmStore';
 import { clearSpellbookCatalog } from './catalog';
 import {
@@ -103,10 +104,13 @@ describe('spellbook list page', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Create spellbook' }));
     expect(within(dialog).getByText('Choose a spellcasting class.')).toBeInTheDocument();
     expect(className).toHaveAttribute('aria-invalid', 'true');
+    expect(within(className).queryByRole('option', { name: 'Witch' })).toBeNull();
+    act(() => useFumbleHomebrewStore.getState().setShowInCompendium(true));
     expect(within(className).getByRole('option', { name: 'Witch' })).toBeInTheDocument();
     expect(
       within(className).getByRole('option', { name: 'Apothecary' }),
     ).toBeInTheDocument();
+    act(() => useFumbleHomebrewStore.getState().setShowInCompendium(false));
     expect(
       within(className).queryByRole('option', { name: 'Talent' }),
     ).not.toBeInTheDocument();

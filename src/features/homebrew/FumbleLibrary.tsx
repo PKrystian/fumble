@@ -158,6 +158,9 @@ export function FumbleLibrary({ page = false }: { page?: boolean }) {
     toolbarRef.current?.scrollIntoView({ block: 'start' });
   };
   const resetFilters = () => update({ category: null, campaign: null, page: null });
+  const [introBefore, introAfter] = t('homebrew.fumbleIntroHomebrew').split(
+    '[[homebrew]]',
+  );
 
   return (
     <section className="mb-6 flex flex-col gap-6">
@@ -166,6 +169,17 @@ export function FumbleLibrary({ page = false }: { page?: boolean }) {
           <Heading className="page-title">{t('homebrew.fumbleTitle')}</Heading>
           <FumbleBadge compact />
         </div>
+        <p className="page-description">{t('homebrew.fumbleIntro')}</p>
+        <p className="mt-2 text-sm text-ink-300">
+          {introBefore}
+          <Link
+            to="/homebrew"
+            className="text-arcane-300 underline underline-offset-4 hover:text-arcane-200"
+          >
+            {t('homebrew.fumbleIntroHomebrewLink')}
+          </Link>
+          {introAfter}
+        </p>
       </header>
 
       <div className="rounded-xl border border-ink-700 bg-ink-900 p-3">

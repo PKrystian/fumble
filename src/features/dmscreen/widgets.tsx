@@ -10,6 +10,7 @@ import {
 import { getCategory } from '@/features/compendium/categories';
 import {
   armorClass,
+  effectiveMaxHp,
   isDmCharacter,
   passiveScore,
   rechargeItems,
@@ -221,7 +222,7 @@ export function PartyWidget() {
                 </th>
                 <td className="tabular-nums">{armorClass(character)}</td>
                 <td className="tabular-nums">
-                  {character.hp.current}/{character.hp.max}
+                  {character.hp.current}/{effectiveMaxHp(character.hp)}
                   {character.hp.temp > 0 ? ` +${character.hp.temp}` : ''}
                 </td>
                 <td className="tabular-nums">{passiveScore(character, 'perception')}</td>

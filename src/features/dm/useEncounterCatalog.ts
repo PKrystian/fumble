@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { applyContentMode } from '@/features/compendium/contentFilter';
 import { getCategory } from '@/features/compendium/categories';
 import { useCategoryItems } from '@/features/compendium/useCategoryItems';
-import { useFumbleHomebrewStore } from '@/features/homebrew/fumbleHomebrewStore';
+import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
 import { useContentModeStore } from '@/features/ui/contentModeStore';
 import {
   creatureHabitats,
@@ -14,7 +14,7 @@ const bestiary = getCategory('bestiary');
 
 export function useEncounterCatalog(selectedId: string | undefined, retryKey: number) {
   const mode = useContentModeStore((state) => state.mode);
-  const showHomebrew = useFumbleHomebrewStore((state) => state.showInCompendium);
+  const fumbleVisible = useFumbleVisible();
   const { items, status } = useCategoryItems(
     bestiary,
     true,
@@ -23,8 +23,8 @@ export function useEncounterCatalog(selectedId: string | undefined, retryKey: nu
     retryKey,
   );
   const visible = useMemo(
-    () => applyContentMode(items, mode, showHomebrew),
-    [items, mode, showHomebrew],
+    () => applyContentMode(items, mode, (id) => fumbleVisible(id) || id === selectedId),
+    [items, mode, fumbleVisible, selectedId],
   );
   const rows = useMemo(
     () =>

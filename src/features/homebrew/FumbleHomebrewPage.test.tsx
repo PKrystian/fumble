@@ -23,7 +23,7 @@ describe('FumbleHomebrewPage', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: 'Biblioteka własnej zawartości Fumble',
+        name: 'Dodatki kampanii',
         level: 1,
       }),
     ).toBeInTheDocument();

@@ -90,7 +90,7 @@ const pl: Dictionary = {
     factions: 'Tracker frakcji',
     sessionZero: 'Sesja zero',
     npcs: 'Bohaterowie niezależni',
-    fumbleHomebrew: 'Własna zawartość Fumble',
+    fumbleHomebrew: 'Dodatki kampanii',
     initiative: 'Inicjatywa',
     battleMap: 'Mapa bitwy',
     bestiary: 'Bestiariusz',
@@ -173,7 +173,7 @@ const pl: Dictionary = {
       sessionZero: 'Ustalcie linie, zasłony, ton i narzędzia bezpieczeństwa przed grą.',
       npcs: 'Zapisuj BN z odgrywaniem, sekretami, frakcjami i spotkaniami.',
       fumbleHomebrew:
-        'Przeglądaj własną zawartość kampanii utrzymywaną przez twórców Fumble.',
+        'Opcjonalne klasy, opcje i przedmioty z kampanii twórców Fumble. Ukryte, dopóki ich nie włączysz.',
       dice: 'Wykonuj rzuty, testy z ułatwieniem, pule kości i zapisane skróty.',
       dpr: 'Porównuj obrażenia na rundę buildów, zaklęć i potworów przy dowolnej KP.',
       data: 'Eksportuj lub przywracaj wszystkie lokalne dane Fumble w jednym pliku.',
@@ -608,7 +608,7 @@ const pl: Dictionary = {
         'Obejmuje też odporności warunkowe. Przed ich zastosowaniem sprawdź pełny opis.',
       anyLanguage: 'Dowolny język',
       homebrewDisabled:
-        'Broń palna należy do Fumble Homebrew. Włącz ją w ustawieniach widoczności tej biblioteki.',
+        'Broń palna należy do dodatków kampanii. Włącz ją w ich ustawieniach widoczności.',
       contents: 'Na tej stronie',
       searchContent: 'Szukaj również w opisach',
       subclassSearch: 'Szukaj podklas i podręczników',
@@ -621,7 +621,7 @@ const pl: Dictionary = {
       tableNumber: 'Tabela {{number}}',
       noTables: 'Brak pasujących tabel.',
       tableResult: 'Wynik: {{result}}',
-      returnLibrary: 'Wróć do Fumble Homebrew',
+      returnLibrary: 'Wróć do dodatków kampanii',
       psionicOrderN: '{{number}}. krąg',
       featureTypeHint: 'Style walki są ukryte, dopóki nie wybierzesz typu cechy.',
       movement: {
@@ -678,7 +678,7 @@ const pl: Dictionary = {
     homebrewBadge: 'HB',
     homebrewLabel: 'Własna zawartość',
     fumbleBadge: 'Fumble',
-    fumbleTooltip: 'Własna zawartość używana przez twórców Fumble',
+    fumbleTooltip: 'Dodatek kampanii używany przez grupę twórców Fumble',
     uaBadge: 'UA',
     uaLabel: 'Unearthed Arcana',
     lore: 'Opowieść',
@@ -1713,6 +1713,12 @@ const pl: Dictionary = {
       },
       hp: {
         summary: '{{current}} z {{max}} punktów wytrzymałości, tymczasowe: {{temp}}',
+        summaryBonus:
+          '{{current}} z {{max}} punktów wytrzymałości (+{{bonus}} do maksimum), tymczasowe: {{temp}}',
+        bonusNote:
+          'Maksimum zawiera +{{bonus}} z efektów takich jak Pomoc. Długi odpoczynek jej nie usuwa.',
+        clearBonus: 'Usuń premię do maks.',
+        bonusCleared: 'Usunięto premię do maksymalnych PW.',
         short: '{{current}}/{{max}}',
         tempShort: '+{{temp}} tymcz.',
         changeLabel: 'Zmiana punktów wytrzymałości',
@@ -1728,6 +1734,7 @@ const pl: Dictionary = {
       hpFields: {
         current: 'Obecne',
         max: 'Maks.',
+        maxBonus: 'Premia maks.',
         temp: 'Tymcz.',
         amount: 'Ilość',
         heal: 'Ulecz',
@@ -5780,7 +5787,7 @@ const pl: Dictionary = {
       character: 'Karty postaci D&D 2024',
       compendium: 'Kompendium D&D 2024',
       homebrew: 'Własna zawartość D&D 2024',
-      fumbleHomebrew: 'Biblioteka własnej zawartości Fumble',
+      fumbleHomebrew: 'Dodatki kampanii Fumble',
       books: 'Księgi i przygody D&D',
       dice: 'Rzuty kośćmi D&D',
       dpr: 'Kalkulator obrażeń na rundę D&D',
@@ -5831,7 +5838,7 @@ const pl: Dictionary = {
       homebrew:
         'Twórz, importuj, tłumacz i przechowuj własne wpisy D&D lokalnie w przeglądarce.',
       fumbleHomebrew:
-        'Przeglądaj zasady kampanii, opcje, klasy, linie krwi i przedmioty twórców Fumble.',
+        'Opcjonalne zasady, klasy, podklasy, atuty, wady i przedmioty z kampanii grupy twórców Fumble, ukryte w całej aplikacji, dopóki ich nie włączysz.',
       books:
         'Przeglądaj i czytaj zindeksowane podręczniki oraz przygody D&D według edycji i rozdziałów.',
       dice: 'Rzucaj kośćmi D&D, wyrażeniami, z przewagą i zapisanymi pulami w przeglądarce.',
@@ -6137,8 +6144,12 @@ const pl: Dictionary = {
     baseLanguage: 'Podstawowy',
     translationHint:
       'Uzupełnij tłumaczenie dla tego języka. Puste pola korzystają z treści podstawowej.',
-    fumbleTitle: 'Biblioteka własnej zawartości Fumble',
-    fumbleBrowse: 'Przeglądaj własną zawartość Fumble',
+    fumbleTitle: 'Dodatki kampanii',
+    fumbleIntro:
+      'Zasady, klasy, podklasy, atuty, wady, zaklęcia i przedmioty stworzone do kampanii, w które gra grupa tworząca Fumble. To nie jest oficjalna zawartość D&D i domyślnie jest ukryta w całym Fumble. Jeśli grasz w jednej z tych kampanii, włącz ją poniżej i wybierz swoje kampanie. Pozostali mogą pominąć tę stronę.',
+    fumbleIntroHomebrew: 'Własne wpisy dodasz w sekcji [[homebrew]].',
+    fumbleIntroHomebrewLink: 'Zawartość własna',
+    fumbleBrowse: 'Przeglądaj dodatki kampanii',
     fumbleFilters: 'Filtry ({{count}})',
     fumbleSort: 'Sortuj według',
     fumbleSortName: 'Nazwy',
@@ -6146,21 +6157,21 @@ const pl: Dictionary = {
     fumbleClass: 'Klasa',
     fumbleSubclass: 'Podklasa: {{name}}',
     fumbleRange: 'Wyświetlono {{start}}-{{end}}',
-    fumblePagination: 'Strony wyników Homebrew',
+    fumblePagination: 'Strony wyników dodatków kampanii',
     fumblePage: 'Strona {{page}} z {{total}}',
     fumblePrevious: 'Poprzednia',
     fumbleNext: 'Następna',
-    fumbleVisibilityOn: 'W Kompendium: włączone (wpisy: {{count}})',
-    fumbleVisibilityOff: 'W Kompendium: wyłączone',
+    fumbleVisibilityOn: 'Widoczne w Fumble (wpisy: {{count}})',
+    fumbleVisibilityOff: 'Ukryte w Fumble',
     fumbleVisibilityHint:
-      'Te ustawienia dotyczą Kompendium. W tej bibliotece możesz przeglądać wszystkie wpisy Fumble niezależnie od tego wyboru.',
+      'Ten wybór działa w całym Fumble: w Kompendium, wyszukiwarce, księgach zaklęć, planach rozwoju, kreatorze postaci i narzędziach MG. Wpisy już użyte w Twoich księgach, planach lub postaciach pozostają dostępne. Ta strona zawsze pokazuje wszystkie dodatki kampanii.',
     fumbleVisibilityInactive:
-      'Widoczność w Kompendium jest wyłączona. Zapis zachowa wybór do późniejszego włączenia, ale nie włączy widoczności.',
-    showFumbleInCompendium: 'Pokazuj własną zawartość Fumble w kompendium',
-    editFumbleVisibility: 'Konfiguruj zawartość kompendium',
-    fumbleVisibilityDialog: 'Konfiguruj widoczność własnej zawartości Fumble',
+      'Dodatki kampanii są ukryte. Zapis zachowa wybór do późniejszego włączenia, ale ich nie pokaże.',
+    showFumbleInCompendium: 'Pokazuj dodatki kampanii w Fumble',
+    editFumbleVisibility: 'Wybierz kampanie i typy zawartości',
+    fumbleVisibilityDialog: 'Konfiguruj dodatki kampanii',
     fumbleVisibilityDescription:
-      'Wybierz kampanie i typy zawartości dostępne, gdy własna zawartość Fumble jest pokazywana w kompendium.',
+      'Wybierz kampanie i typy zawartości dostępne, gdy dodatki kampanii są pokazywane.',
     fumbleVisibilityCampaigns: 'Kampanie',
     fumbleVisibilityCategories: 'Typy zawartości',
     fumbleVisibilitySelectAllCampaigns: 'Zaznacz wszystkie kampanie',

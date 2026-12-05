@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { BedDouble, Calculator, Dices, Heart, Moon, Swords } from 'lucide-react';
+import { BedDouble, Calculator, Dices, Heart, Moon, Swords, X } from 'lucide-react';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { Button } from '@/features/ui/primitives';
 import { useT } from '@/i18n/useT';
@@ -10,6 +10,7 @@ import {
   concentrationDc,
   damageCharacter,
   deathSaveResult,
+  effectiveMaxHp,
   formatModifier,
   healCharacter,
   hitDiceRemaining,
@@ -19,6 +20,7 @@ import {
   averageHitPoints,
   longRestHitDice,
   savingThrowBonus,
+  setMaxHpBonus,
   shortRest,
   spendHitDie,
   type Character,
@@ -30,9 +32,13 @@ import { useSheetRoll } from './rolls';
 
 export function HitPointsMeter({ character }: { character: Character }) {
   const { t } = useT();
-  const { current, max, temp } = character.hp;
+  const { current, temp } = character.hp;
+  const bonus = character.hp.maxBonus ?? 0;
+  const max = effectiveMaxHp(character.hp);
   const percent = max > 0 ? Math.min(100, Math.round((current / max) * 100)) : 0;
-  const text = t('character.sheet.hp.summary', { current, max, temp });
+  const text = bonus
+    ? t('character.sheet.hp.summaryBonus', { current, max, temp, bonus })
+    : t('character.sheet.hp.summary', { current, max, temp });
   return (
     <div className="flex flex-col gap-1">
       <p className="text-sm text-ink-200 tabular-nums">{text}</p>
@@ -192,6 +198,8 @@ export function HitPointsPanel({ character, update }: SectionProps) {
   const [status, setStatus] = useState<string | null>(null);
   const [check, setCheck] = useState<Check | null>(null);
   const { hp } = character;
+  const bonus = hp.maxBonus ?? 0;
+  const maxHp = effectiveMaxHp(hp);
   const pending = check && character.concentration === check.name ? check : null;
   const value = parseWholeNumber(amount, 1, LIMITS.hp.max);
   const amountInvalid = amount.trim() !== '' && value === null;
@@ -238,7 +246,7 @@ export function HitPointsPanel({ character, update }: SectionProps) {
       kind === 'short'
         ? t('character.sheet.rest.shortSummary')
         : t('character.sheet.rest.longSummary', {
-            max: hp.max,
+            max: maxHp,
             dice: longRestHitDice(character),
           });
     const ok = await confirmDialog(summary, {
@@ -253,12 +261,12 @@ export function HitPointsPanel({ character, update }: SectionProps) {
   return (
     <Panel title={t('character.sheet.panels.hitPoints')}>
       <HitPointsMeter character={character} />
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <NumberField
           label={t('character.sheet.hpFields.current')}
           value={hp.current}
           min={LIMITS.hp.min}
-          max={Math.max(hp.max, hp.current, 0)}
+          max={Math.max(maxHp, hp.current, 0)}
           onChange={(current) => {
             update(
               current > 0
@@ -273,8 +281,15 @@ export function HitPointsPanel({ character, update }: SectionProps) {
           min={LIMITS.hp.min}
           max={LIMITS.hp.max}
           onChange={(max) =>
-            update({ hp: { ...hp, max, current: Math.min(hp.current, max) } })
+            update({ hp: { ...hp, max, current: Math.min(hp.current, max + bonus) } })
           }
+        />
+        <NumberField
+          label={t('character.sheet.hpFields.maxBonus')}
+          value={bonus}
+          min={LIMITS.hp.min}
+          max={LIMITS.hp.max}
+          onChange={(value) => update({ hp: setMaxHpBonus(hp, value) })}
         />
         <NumberField
           label={t('character.sheet.hpFields.temp')}
@@ -284,6 +299,24 @@ export function HitPointsPanel({ character, update }: SectionProps) {
           onChange={(temp) => update({ hp: { ...hp, temp } })}
         />
       </div>
+      {bonus > 0 && (
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="text-xs text-ink-400">
+            {t('character.sheet.hp.bonusNote', { bonus })}
+          </p>
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() => {
+              update({ hp: setMaxHpBonus(hp, 0) });
+              setStatus(t('character.sheet.hp.bonusCleared'));
+            }}
+          >
+            <X size={14} aria-hidden="true" />
+            {t('character.sheet.hp.clearBonus')}
+          </Button>
+        </div>
+      )}
       {average !== null && average !== hp.max && (
         <Button
           size="sm"
@@ -294,7 +327,10 @@ export function HitPointsPanel({ character, update }: SectionProps) {
               hp: {
                 ...hp,
                 max: average,
-                current: hp.current === hp.max ? average : Math.min(hp.current, average),
+                current:
+                  hp.current === maxHp
+                    ? average + bonus
+                    : Math.min(hp.current, average + bonus),
               },
             })
           }
@@ -372,7 +408,7 @@ export function HitPointsPanel({ character, update }: SectionProps) {
         />
       )}
 
-      {hp.current === 0 && hp.max > 0 && (
+      {hp.current === 0 && maxHp > 0 && (
         <DeathSaves character={character} update={update} />
       )}
 
@@ -398,7 +434,7 @@ export function HitPointsPanel({ character, update }: SectionProps) {
           <Button
             size="sm"
             onClick={() => spendDie(die!)}
-            disabled={!die || remainingDice === 0 || hp.current >= hp.max}
+            disabled={!die || remainingDice === 0 || hp.current >= maxHp}
           >
             <Dices size={14} aria-hidden="true" />
             {t('character.sheet.hitDice.spend')}

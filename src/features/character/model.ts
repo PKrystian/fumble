@@ -274,6 +274,7 @@ export interface HitPoints {
   current: number;
   max: number;
   temp: number;
+  maxBonus?: number;
 }
 
 export type CharacterRole = 'party' | 'dm';
@@ -627,9 +628,24 @@ export function applyDamage(hp: HitPoints, amount: number): HitPoints {
   };
 }
 
+export function effectiveMaxHp(hp: HitPoints): number {
+  return hp.max + (hp.maxBonus ?? 0);
+}
+
+export function setMaxHpBonus(hp: HitPoints, bonus: number): HitPoints {
+  const value = Math.max(0, Math.floor(bonus));
+  const { maxBonus, ...rest } = hp;
+  const gained = Math.max(0, value - (maxBonus ?? 0));
+  const next: HitPoints = value > 0 ? { ...rest, maxBonus: value } : rest;
+  return { ...next, current: Math.min(hp.current + gained, effectiveMaxHp(next)) };
+}
+
 export function applyHealing(hp: HitPoints, amount: number): HitPoints {
   const value = Math.max(0, Math.floor(amount));
-  return { ...hp, current: Math.max(hp.current, Math.min(hp.max, hp.current + value)) };
+  return {
+    ...hp,
+    current: Math.max(hp.current, Math.min(effectiveMaxHp(hp), hp.current + value)),
+  };
 }
 
 export function damageCharacter(
@@ -912,7 +928,7 @@ export function averageHitPoints(character: Character): number | null {
 
 export function longRest(character: Character): Partial<Character> {
   return {
-    hp: { ...character.hp, current: character.hp.max, temp: 0 },
+    hp: { ...character.hp, current: effectiveMaxHp(character.hp), temp: 0 },
     deathSaves: NO_DEATH_SAVES,
     hitDiceUsed: character.hitDiceUsed - longRestHitDice(character),
     spellSlots: character.spellSlots.map((slot) => ({

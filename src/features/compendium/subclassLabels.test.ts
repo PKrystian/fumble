@@ -41,13 +41,21 @@ describe('subclass filter labels', () => {
     expect(fumbleSubclassSpells('en')).toBe(english);
     expect(english.get('animal-friendship')).toEqual(
       expect.arrayContaining([
-        { english: 'Witch: Coven of the Claw', label: 'Witch: Coven of the Claw' },
+        {
+          id: 'witch',
+          english: 'Witch: Coven of the Claw',
+          label: 'Witch: Coven of the Claw',
+        },
       ]),
     );
     const polish = fumbleSubclassSpells('pl');
     expect(polish.get('animal-friendship')).toEqual(
       expect.arrayContaining([
-        { english: 'Witch: Coven of the Claw', label: 'Wiedźma: Sabat Szponu' },
+        {
+          id: 'witch',
+          english: 'Witch: Coven of the Claw',
+          label: 'Wiedźma: Sabat Szponu',
+        },
       ]),
     );
     expect(subclassFilterLabel('Witch: Coven of the Claw', 'pl')).toBe(
@@ -98,8 +106,8 @@ describe('subclass filter labels', () => {
           : item,
     ) as FumbleHomebrewItem[];
     expect(collectSubclassSpells(english, localized, 'pl').get('bless')).toEqual([
-      { english: 'Monk: Way', label: 'Mnich: Way' },
-      { english: 'Hexer: Gifted', label: 'Czarownica: Gifted' },
+      { id: 'd', english: 'Monk: Way', label: 'Mnich: Way' },
+      { id: 'f', english: 'Hexer: Gifted', label: 'Czarownica: Gifted' },
     ]);
   });
 });

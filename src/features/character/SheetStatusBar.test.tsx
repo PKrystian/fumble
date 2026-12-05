@@ -15,6 +15,11 @@ function mount(changes: Partial<Character> = {}) {
 }
 
 describe('SheetStatusBar effects', () => {
+  it('shows hit points against the maximum with its bonus', () => {
+    mount({ hp: { current: 30, max: 30, temp: 0, maxBonus: 10 } });
+    expect(screen.getByText('30/40')).toBeInTheDocument();
+  });
+
   it('hides the effects list when nothing is active', () => {
     mount();
     expect(screen.queryByRole('list', { name: 'Active effects' })).toBeNull();

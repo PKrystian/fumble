@@ -73,5 +73,7 @@ describe('content mode filtering', () => {
     expect(applyContentMode([fumble], 'all', true)).toEqual([fumble]);
     expect(applyContentMode([fumble], '2024', true)).toEqual([fumble]);
     expect(applyContentMode([fumble], '2014', true)).toEqual([fumble]);
+    expect(applyContentMode([fumble], 'all', (id) => id === fumble.id)).toEqual([fumble]);
+    expect(applyContentMode([fumble], 'all', () => false)).toEqual([]);
   });
 });

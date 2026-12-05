@@ -8,6 +8,7 @@ import {
   fumbleSubclass,
   type FumbleHomebrewItem,
 } from '@/features/homebrew/fumbleHomebrew';
+import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
 import type { Locale } from '@/i18n/locales';
 import { useLocale } from '@/i18n/pathUtils';
 import {
@@ -20,6 +21,7 @@ import {
   onSpellList,
   proficiencyBonus,
   spellForEdition,
+  subclassValue,
   type CastingProfile,
 } from './casting';
 import {
@@ -28,6 +30,8 @@ import {
   LEVEL_RANGE,
   type Spellbook,
   type SpellbookClass,
+  type SpellbookSettings,
+  type SpellbookSpell,
 } from './model';
 
 export interface SpellbookCatalog {
@@ -100,6 +104,58 @@ export function loadSpellbookCatalog(locale: Locale): Promise<SpellbookCatalog> 
 
 export function clearSpellbookCatalog(): void {
   cache.clear();
+}
+
+export function visibleSpellbookCatalog(
+  catalog: SpellbookCatalog,
+  visible: (id: string) => boolean,
+  keep: ReadonlySet<string>,
+): SpellbookCatalog {
+  const shown = (id: string) => visible(id) || keep.has(id);
+  const masks = new Map<string, boolean[]>();
+  const classes = catalog.classes.flatMap((cls) => {
+    if (!shown(cls.id)) return [];
+    const mask = cls.subclasses.map(
+      (sub) => !sub.id || shown(sub.id) || keep.has(subclassValue(sub)),
+    );
+    masks.set(cls.id, mask);
+    return mask.every(Boolean)
+      ? [cls]
+      : [{ ...cls, subclasses: cls.subclasses.filter((_, index) => mask[index]) }];
+  });
+  const localizedClasses = catalog.localizedClasses.flatMap((cls) => {
+    const mask = masks.get(cls.id);
+    if (!mask) return [];
+    return mask.every(Boolean)
+      ? [cls]
+      : [{ ...cls, subclasses: cls.subclasses.filter((_, index) => mask[index]) }];
+  });
+  const spells = catalog.spells.filter((spell) => shown(spell.id));
+  return { classes, localizedClasses, spells };
+}
+
+export function useVisibleSpellbookCatalog(
+  catalog: SpellbookCatalog | null,
+  keep: readonly string[] = [],
+): SpellbookCatalog | null {
+  const visible = useFumbleVisible();
+  const key = keep.join('\n');
+  return useMemo(
+    () =>
+      catalog
+        ? visibleSpellbookCatalog(catalog, visible, new Set(key ? key.split('\n') : []))
+        : null,
+    [catalog, visible, key],
+  );
+}
+
+export function bookKeep(
+  book: SpellbookSettings & { spells?: SpellbookSpell[] },
+): string[] {
+  return [
+    ...bookClasses(book).flatMap((entry) => [entry.classId, entry.subclass]),
+    ...(book.spells ?? []).map((spell) => spell.id),
+  ].filter(Boolean);
 }
 
 export type CatalogStatus = 'loading' | 'ready' | 'error';

@@ -6,6 +6,7 @@ import {
   SKILLS,
   type AbilityKey,
   type Character,
+  type HitPoints,
   abilityModifier,
   formatModifier,
   initiativeBonus,
@@ -42,6 +43,10 @@ function isProficientSkill(character: Character, skillId: string): boolean {
     character.skillProficiencies.includes(skillId) ||
     character.skillExpertise.includes(skillId)
   );
+}
+
+function maxHpText(hp: HitPoints): string {
+  return hp.maxBonus ? `${hp.max}+${hp.maxBonus}` : String(hp.max);
 }
 
 function formatNamedList(items: Array<{ name: string; notes: string }>): string {
@@ -124,7 +129,7 @@ function build2024Fields(character: Character, names: SheetNames): FieldMap {
     Text29: String(passiveScore(character, 'perception')),
     Text14: String(character.hp.current),
     Text15: String(character.hp.temp),
-    Text16: String(character.hp.max),
+    Text16: maxHpText(character.hp),
     Text17: character.hitDice,
     Text18: String(character.hitDiceUsed),
     Text59: character.weaponProficiencies,
@@ -230,7 +235,7 @@ function build2014Fields(character: Character, names: SheetNames): FieldMap {
     AC: String(character.ac),
     Initiative: formatModifier(initiativeBonus(character)),
     Speed: `${character.speed.walk} ft.`,
-    HPMax: String(character.hp.max),
+    HPMax: maxHpText(character.hp),
     HPCurrent: String(character.hp.current),
     HPTemp: String(character.hp.temp),
     HD: character.hitDice,

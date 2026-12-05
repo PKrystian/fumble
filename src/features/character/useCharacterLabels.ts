@@ -26,9 +26,9 @@ export interface CharacterLabels {
 }
 
 export function useCharacterLabels() {
-  const classes = useCategoryItems(getCategory('classes')).items;
-  const species = useCategoryItems(getCategory('species')).items;
-  const backgrounds = useCategoryItems(getCategory('backgrounds')).items;
+  const classes = useCategoryItems(getCategory('classes'), true).items;
+  const species = useCategoryItems(getCategory('species'), true).items;
+  const backgrounds = useCategoryItems(getCategory('backgrounds'), true).items;
 
   return useCallback(
     (character: Character): CharacterLabels => {
