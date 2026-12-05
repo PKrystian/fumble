@@ -4,6 +4,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { FumbleLibrary } from './FumbleLibrary';
 import { useFumbleHomebrewStore } from './fumbleHomebrewStore';
 
+const entryLinks = () =>
+  screen.getAllByRole('link').filter((link) => !link.closest('header'));
+
 function HistoryControls() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -36,10 +39,13 @@ describe('FumbleLibrary', { timeout: 30_000 }, () => {
       </MemoryRouter>,
     );
 
-    expect(
-      screen.getByRole('heading', { name: 'Fumble homebrew library' }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /^WitchHomebrew/ })).toHaveAttribute(
+    expect(screen.getByRole('heading', { name: 'Campaign extras' })).toBeInTheDocument();
+    expect(screen.getByText(/not official D&D content/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Homebrew' })).toHaveAttribute(
+      'href',
+      '/homebrew/',
+    );
+    expect(screen.getByRole('link', { name: /^WitchCampaign extra/ })).toHaveAttribute(
       'href',
       '/compendium/classes/witch/',
     );
@@ -57,9 +63,9 @@ describe('FumbleLibrary', { timeout: 30_000 }, () => {
       </MemoryRouter>,
     );
 
-    fireEvent.click(screen.getByRole('button', { name: 'In the Compendium: disabled' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Hidden in Fumble' }));
     const toggle = screen.getByRole('checkbox', {
-      name: /Show Fumble homebrew in the Compendium/,
+      name: /Show campaign extras in Fumble/,
     });
     expect(toggle).not.toBeChecked();
     fireEvent.click(toggle);
@@ -70,7 +76,7 @@ describe('FumbleLibrary', { timeout: 30_000 }, () => {
     });
     expect(screen.getByText('No Fumble entries match this search.')).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: 'In the Compendium: enabled · 364 entries' }),
+      screen.getByRole('button', { name: 'Shown in Fumble: 364 entries' }),
     ).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole('button', { name: 'Clear search' }).at(-1)!);
     expect(screen.getByRole('searchbox')).toHaveValue('');
@@ -83,10 +89,12 @@ describe('FumbleLibrary', { timeout: 30_000 }, () => {
       </MemoryRouter>,
     );
 
-    fireEvent.click(screen.getByRole('button', { name: 'In the Compendium: disabled' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Configure Compendium content' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Hidden in Fumble' }));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Choose campaigns and content types' }),
+    );
     expect(
-      screen.getByRole('dialog', { name: 'Configure Fumble visibility' }),
+      screen.getByRole('dialog', { name: 'Configure campaign extras' }),
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('checkbox', { name: 'Tomb of Annihilation' }));
@@ -108,12 +116,14 @@ describe('FumbleLibrary', { timeout: 30_000 }, () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Classes' }));
 
-    expect(screen.getByRole('link', { name: /^WitchHomebrew/ })).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /^WitchCampaign extra/ }),
+    ).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Flanking/ })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'All Fumble content' }));
 
-    expect(screen.getAllByRole('link')).toHaveLength(50);
+    expect(entryLinks()).toHaveLength(50);
   });
 
   it('keeps firearms separate from ordinary items', () => {
@@ -253,9 +263,7 @@ describe('FumbleLibrary', { timeout: 30_000 }, () => {
         <HistoryControls />
       </MemoryRouter>,
     );
-    const firstPage = screen
-      .getAllByRole('link')
-      .map((link) => link.getAttribute('href'));
+    const firstPage = entryLinks().map((link) => link.getAttribute('href'));
     expect(firstPage).toHaveLength(50);
     expect(screen.getByText(/Showing 1-50/).parentElement).toHaveTextContent(
       '364 of 364 Showing 1-50',
@@ -263,34 +271,24 @@ describe('FumbleLibrary', { timeout: 30_000 }, () => {
     expect(screen.getByRole('button', { name: 'Previous' })).toBeDisabled();
     fireEvent.click(screen.getByRole('button', { name: 'Next' }));
     expect(screen.getByTestId('location')).toHaveTextContent('?page=2');
-    expect(screen.getByRole('region', { name: 'Browse Fumble homebrew' })).toHaveFocus();
+    expect(screen.getByRole('region', { name: 'Browse campaign extras' })).toHaveFocus();
     expect(
-      screen
-        .getAllByRole('link')
-        .every((link) => !firstPage.includes(link.getAttribute('href'))),
+      entryLinks().every((link) => !firstPage.includes(link.getAttribute('href'))),
     ).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: 'Previous' }));
-    expect(screen.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(
-      firstPage,
-    );
+    expect(entryLinks().map((link) => link.getAttribute('href'))).toEqual(firstPage);
     fireEvent.click(screen.getByRole('button', { name: 'Next' }));
     fireEvent.change(screen.getByRole('combobox', { name: 'Sort by' }), {
       target: { value: 'category' },
     });
     expect(screen.getByTestId('location')).toHaveTextContent('?sort=category');
-    expect(screen.getAllByRole('link')[0]).toHaveAttribute(
-      'href',
-      expect.stringContaining('/actions/'),
-    );
+    expect(entryLinks()[0]).toHaveAttribute('href', expect.stringContaining('/actions/'));
     fireEvent.click(screen.getByRole('button', { name: 'Next' }));
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'witch' } });
     expect(screen.getByTestId('location')).toHaveTextContent('?q=witch&sort=category');
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'name' } });
     expect(screen.getByTestId('location')).toHaveTextContent('?q=witch');
-    expect(screen.getAllByRole('link')[0]).toHaveAttribute(
-      'href',
-      '/compendium/classes/witch/',
-    );
+    expect(entryLinks()[0]).toHaveAttribute('href', '/compendium/classes/witch/');
     fireEvent.click(screen.getByRole('button', { name: 'Back' }));
     expect(screen.getByRole('combobox')).toHaveValue('category');
   });
@@ -304,7 +302,7 @@ describe('FumbleLibrary', { timeout: 30_000 }, () => {
       </MemoryRouter>,
     );
     expect(screen.getByText('Page 8 of 8')).toBeInTheDocument();
-    expect(screen.getAllByRole('link')).toHaveLength(14);
+    expect(entryLinks()).toHaveLength(14);
     expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
     expect(screen.getByRole('combobox')).toHaveValue('name');
     view.unmount();
@@ -357,7 +355,9 @@ describe('FumbleLibrary', { timeout: 30_000 }, () => {
     fireEvent.click(screen.getByRole('button', { name: 'Reset filters' }));
     expect(screen.getByRole('searchbox')).toHaveValue('Witch');
     expect(screen.getByTestId('location')).toHaveTextContent('?q=Witch&sort=category');
-    expect(screen.getByRole('link', { name: /^WitchHomebrew/ })).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /^WitchCampaign extra/ }),
+    ).toBeInTheDocument();
   });
 
   it('keeps visibility settings separate from browsing and cancels unsaved changes', () => {
@@ -366,24 +366,28 @@ describe('FumbleLibrary', { timeout: 30_000 }, () => {
         <FumbleLibrary />
       </MemoryRouter>,
     );
-    fireEvent.click(screen.getByRole('button', { name: 'In the Compendium: disabled' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Configure Compendium content' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Hidden in Fumble' }));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Choose campaigns and content types' }),
+    );
     expect(screen.getByText(/Saving keeps your selection/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Clear campaigns' }));
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
     expect(useFumbleHomebrewStore.getState().compendiumCampaigns).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Configure Compendium content' }));
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Choose campaigns and content types' }),
+    );
     fireEvent.click(screen.getByRole('button', { name: 'Clear content types' }));
     fireEvent.click(screen.getByRole('button', { name: 'Save visibility' }));
     expect(useFumbleHomebrewStore.getState().showInCompendium).toBe(false);
-    expect(screen.getByRole('link', { name: /^WitchHomebrew/ })).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /^WitchCampaign extra/ }),
+    ).toBeInTheDocument();
     fireEvent.click(screen.getByRole('checkbox'));
     expect(
-      screen.getByRole('button', { name: 'In the Compendium: enabled · 0 entries' }),
+      screen.getByRole('button', { name: 'Shown in Fumble: 0 entries' }),
     ).toBeInTheDocument();
-    fireEvent.click(
-      screen.getByRole('button', { name: 'In the Compendium: enabled · 0 entries' }),
-    );
+    fireEvent.click(screen.getByRole('button', { name: 'Shown in Fumble: 0 entries' }));
     expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
   });
 });

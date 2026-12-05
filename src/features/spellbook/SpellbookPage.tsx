@@ -7,14 +7,17 @@ import { Button } from '@/features/ui/primitives';
 import { buttonClass } from '@/features/ui/styles';
 import { useUrlSearchState } from '@/features/ui/useUrlSearchState';
 import { Link } from '@/i18n/path';
+import { isFumbleHomebrew } from '@/features/homebrew/fumbleHomebrew';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
 import { BookSpells, type BookRow } from './BookSpells';
 import { editionSpells, englishName, grantedSpells, onSpellList } from './casting';
 import {
+  bookKeep,
   bookSummary,
   useBookContext,
   useSpellbookCatalog,
+  useVisibleSpellbookCatalog,
   type ClassContext,
 } from './catalog';
 import { ClassSpellList } from './ClassSpellList';
@@ -151,6 +154,7 @@ function listsSpell(caster: ClassContext, spell: SpellEntry): boolean {
 function SpellbookView({ book }: { book: Spellbook }) {
   const { t, locale } = useT();
   const { status, catalog, retry } = useSpellbookCatalog();
+  const choices = useVisibleSpellbookCatalog(catalog, bookKeep(book));
   const context = useBookContext(catalog, book);
   const { params, update } = useUrlSearchState();
   const [editing, setEditing] = useState(false);
@@ -163,6 +167,10 @@ function SpellbookView({ book }: { book: Spellbook }) {
   const edition = useMemo(
     () => (catalog ? editionSpells(catalog.spells, book.edition) : []),
     [catalog, book.edition],
+  );
+  const choiceIds = useMemo(
+    () => new Set(choices?.spells.map((spell) => spell.id)),
+    [choices],
   );
   const byId = useMemo(
     () => new Map(catalog?.spells.map((spell) => [spell.id, spell]) ?? []),
@@ -205,10 +213,13 @@ function SpellbookView({ book }: { book: Spellbook }) {
         label: caster.label,
         maxSpellLevel: caster.profile!.maxSpellLevel,
         spells: edition.filter(
-          (spell) => grantedIds.has(spell.id) || listsSpell(caster, spell),
+          (spell) =>
+            grantedIds.has(spell.id) ||
+            ((choiceIds.has(spell.id) || isFumbleHomebrew(caster.cls!)) &&
+              listsSpell(caster, spell)),
         ),
       })),
-    [casters, edition, grantedIds],
+    [casters, edition, grantedIds, choiceIds],
   );
   const casterById = new Map(casters.map((caster) => [caster.entry.classId, caster]));
 
@@ -457,7 +468,7 @@ function SpellbookView({ book }: { book: Spellbook }) {
             modifier: book.modifier,
             multiclass: book.multiclass,
           }}
-          catalog={catalog}
+          catalog={choices}
           status={status}
           retry={retry}
           onSubmit={(settings) => {

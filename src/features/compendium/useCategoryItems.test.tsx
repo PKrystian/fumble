@@ -83,6 +83,7 @@ describe('useCategoryItems', () => {
   });
 
   it('adds the static Fumble entries when requested', async () => {
+    useFumbleHomebrewStore.setState({ showInCompendium: true });
     loadLocalizedItems.mockResolvedValue([
       { id: 'official', name: 'Official', source: 'XPHB', srd: true },
     ]);
@@ -133,6 +134,7 @@ describe('useCategoryItems', () => {
   });
 
   it('keeps Fumble entries from duplicating official IDs', async () => {
+    useFumbleHomebrewStore.setState({ showInCompendium: true });
     loadLocalizedItems.mockResolvedValue([
       { id: 'flanking', name: 'Official Flanking', source: 'DMG' },
       { id: 'official', name: 'Official', source: 'XPHB' },
@@ -149,6 +151,7 @@ describe('useCategoryItems', () => {
   });
 
   it('adds Witch to the official spells from its class list', async () => {
+    useFumbleHomebrewStore.setState({ showInCompendium: true });
     loadLocalizedItems.mockResolvedValue([
       {
         id: 'acid-splash',
@@ -197,6 +200,7 @@ describe('useCategoryItems', () => {
   });
 
   it('localizes the Witch class filter value for Polish spells', async () => {
+    useFumbleHomebrewStore.setState({ showInCompendium: true });
     localeMock.value = 'pl';
     loadLocalizedItems.mockResolvedValue([
       {
@@ -225,6 +229,7 @@ describe('useCategoryItems', () => {
   });
 
   it('adds Fumble subclass spell lists to the subclass filter', async () => {
+    useFumbleHomebrewStore.setState({ showInCompendium: true });
     loadLocalizedItems.mockResolvedValue([
       {
         id: 'animal-friendship',
@@ -262,7 +267,43 @@ describe('useCategoryItems', () => {
     ).not.toHaveProperty('subclasses');
   });
 
+  it('leaves official spells untouched while Fumble content is hidden', async () => {
+    loadLocalizedItems.mockResolvedValue([
+      {
+        id: 'acid-splash',
+        name: 'Acid Splash',
+        source: 'XPHB',
+        srd: true,
+        level: 0,
+        school: 'Evocation',
+        classes: ['Wizard'],
+        entries: [],
+      },
+      {
+        id: 'animal-friendship',
+        name: 'Animal Friendship',
+        source: 'XPHB',
+        srd: true,
+        level: 1,
+        school: 'Enchantment',
+        classes: ['Druid'],
+        subclasses: ['Cleric: Nature Domain'],
+        entries: [],
+      },
+    ]);
+    const { result } = renderHook(() => useCategoryItems(spellsCategory, true));
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    expect(result.current.items.find((item) => item.id === 'acid-splash')).toMatchObject({
+      classes: ['Wizard'],
+    });
+    expect(
+      result.current.items.find((item) => item.id === 'animal-friendship'),
+    ).toMatchObject({ subclasses: ['Cleric: Nature Domain'] });
+    expect(result.current.items.some((item) => item.source === 'Fumble')).toBe(false);
+  });
+
   it('localizes Fumble subclass tags for Polish spells', async () => {
+    useFumbleHomebrewStore.setState({ showInCompendium: true });
     localeMock.value = 'pl';
     loadLocalizedItems.mockResolvedValue([
       {
@@ -321,7 +362,7 @@ describe('useCategoryItems', () => {
         subclassTitle: 'Monk Subclass',
         table: { headers: [], rows: [] },
         features: [],
-        subclasses: [],
+        subclasses: [{ name: 'Warrior of Mercy', source: 'XPHB', features: [] }],
       },
     ]);
 
@@ -332,7 +373,9 @@ describe('useCategoryItems', () => {
     ) as unknown as {
       subclasses: Array<{ name: string }>;
     };
-    expect(hidden.subclasses).toEqual([]);
+    expect(hidden.subclasses).toEqual([
+      expect.objectContaining({ name: 'Warrior of Mercy' }),
+    ]);
 
     act(() => useFumbleHomebrewStore.getState().setShowInCompendium(true));
 
@@ -343,6 +386,7 @@ describe('useCategoryItems', () => {
         subclasses: Array<{ name: string; source: string }>;
       };
       expect(monk.subclasses).toEqual([
+        expect.objectContaining({ name: 'Warrior of Mercy' }),
         expect.objectContaining({ name: 'Zerth Warrior', source: 'Fumble' }),
       ]);
     });

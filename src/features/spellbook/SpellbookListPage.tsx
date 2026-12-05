@@ -8,7 +8,7 @@ import { Link } from '@/i18n/path';
 import { useNavigate } from '@/i18n/pathUtils';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
-import { bookSummary, useSpellbookCatalog } from './catalog';
+import { bookSummary, useSpellbookCatalog, useVisibleSpellbookCatalog } from './catalog';
 import type { Spellbook, SpellbookSettings } from './model';
 import { SpellbookDataNotice } from './SpellbookDataNotice';
 import { SpellbookDialog } from './SpellbookDialog';
@@ -22,6 +22,7 @@ export function SpellbookListPage() {
   const deleted = useSpellbookStore((state) => state.deleted);
   const blocked = useSpellbookStore((state) => state.blocked);
   const { status, catalog, retry } = useSpellbookCatalog();
+  const choices = useVisibleSpellbookCatalog(catalog);
   const [query, setQuery] = useState('');
   const [creating, setCreating] = useState(false);
   const [message, setMessage] = useState<{ text: string; undo: boolean } | null>(null);
@@ -229,7 +230,7 @@ export function SpellbookListPage() {
             modifier: 3,
             multiclass: [],
           }}
-          catalog={catalog}
+          catalog={choices}
           status={status}
           retry={retry}
           onSubmit={create}

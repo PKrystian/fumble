@@ -12,6 +12,7 @@ import {
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useCharacterStore } from '@/features/character/store';
+import { useFumbleHomebrewStore } from '@/features/homebrew/fumbleHomebrewStore';
 import { clearSpellbookCatalog } from '@/features/spellbook/catalog';
 import { generatedItems } from '@/features/spellbook/testCatalog';
 import { defaultStatgen } from '@/features/statgen/model';
@@ -398,6 +399,33 @@ describe('character creator', () => {
     expect(useCharacterStore.getState().characters[fighter]!.features[1]!.notes).not.toBe(
       '',
     );
+  });
+
+  it('offers Fumble subclasses and spells only when enabled or already chosen', async () => {
+    act(() =>
+      store().edit({
+        step: 'class',
+        classId: 'warlock',
+        level: 3,
+        subclass: 'Great Serpent|Fumble',
+      }),
+    );
+    mount();
+    const select = await screen.findByLabelText('Warlock Subclass');
+    expect(
+      within(select).getByRole('option', { name: 'Great Serpent' }),
+    ).toBeInTheDocument();
+    act(() => store().edit({ subclass: '' }));
+    expect(within(select).queryByRole('option', { name: 'Great Serpent' })).toBeNull();
+    act(() => store().edit({ step: 'spells' }));
+    expect(await screen.findByRole('heading', { name: 'Spells' })).toBeInTheDocument();
+    expect(screen.queryByText('Breath of Belladonna')).toBeNull();
+    act(() => store().edit({ spells: ['breath-of-belladonna'] }));
+    expect(screen.getByText('Breath of Belladonna')).toBeInTheDocument();
+    act(() => store().edit({ spells: [] }));
+    act(() => useFumbleHomebrewStore.getState().setShowInCompendium(true));
+    expect(screen.getByText('Breath of Belladonna')).toBeInTheDocument();
+    act(() => useFumbleHomebrewStore.getState().setShowInCompendium(false));
   });
 
   it('loads in Polish and retries after an error', async () => {

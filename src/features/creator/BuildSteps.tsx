@@ -13,6 +13,7 @@ import {
 } from '@/features/character/model';
 import { spellSchoolLabel } from '@/features/compendium/filterValues';
 import { TextField } from '@/features/dpr/Fields';
+import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
 import { onSpellList } from '@/features/spellbook/casting';
 import { STANDARD_ARRAY, baseScores as statgenBase } from '@/features/statgen/model';
 import { useStatgenStore } from '@/features/statgen/store';
@@ -483,6 +484,7 @@ function SpellGroup({
 export function SpellsStep({ data, draft, resolved }: StepProps) {
   const { t, locale } = useT();
   const { profile, cls, subclass } = resolved;
+  const visible = useFumbleVisible();
   if (!profile || !cls)
     return (
       <StepSection title={t('creator.steps.spells')}>
@@ -493,6 +495,9 @@ export function SpellsStep({ data, draft, resolved }: StepProps) {
   const list = data.spells
     .filter(
       (spell) =>
+        (visible(spell.id) ||
+          draft.spells.includes(spell.id) ||
+          draft.cantrips.includes(spell.id)) &&
         spell.level <= profile.maxSpellLevel &&
         onSpellList(
           spell,

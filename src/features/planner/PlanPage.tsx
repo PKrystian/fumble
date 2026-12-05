@@ -8,6 +8,7 @@ import { DataStatusNotice } from '@/features/generators/DataStatus';
 import {
   bookContext,
   useSpellbookCatalog,
+  useVisibleSpellbookCatalog,
   type SpellbookCatalog,
 } from '@/features/spellbook/catalog';
 import { useSpellbookStore } from '@/features/spellbook/store';
@@ -68,11 +69,13 @@ function FeatureItem({ item }: { item: LevelFeature }) {
 function LevelCard({
   plan,
   catalog,
+  choices,
   index,
   hp,
 }: {
   plan: Plan;
   catalog: SpellbookCatalog;
+  choices: SpellbookCatalog;
   index: number;
   hp: { gain: number; total: number };
 }) {
@@ -82,7 +85,7 @@ function LevelCard({
   const level = plan.levels[index]!;
   const classLevel = classLevelAt(plan.levels, index);
   const collator = new Intl.Collator(locale, { sensitivity: 'base' });
-  const options = planClasses(catalog, plan.edition, collator);
+  const options = planClasses(choices, plan.edition, collator);
   const features = levelFeatures(
     catalog,
     level.classId,
@@ -199,6 +202,10 @@ function PlanView({ plan }: { plan: Plan }) {
   const { t, locale } = useT();
   const navigate = useNavigate();
   const { status, catalog, retry } = useSpellbookCatalog();
+  const choices = useVisibleSpellbookCatalog(catalog, [
+    ...plan.levels.map((level) => level.classId),
+    ...Object.values(plan.subclasses),
+  ]);
   const owner = useCharacterStore((state) => state.characters[plan.characterId]);
   const [editing, setEditing] = useState(false);
   const nextId = useId();
@@ -206,7 +213,7 @@ function PlanView({ plan }: { plan: Plan }) {
   const store = usePlansStore.getState();
   const name = plan.name.trim() || t('planner.untitled');
   const collator = new Intl.Collator(locale, { sensitivity: 'base' });
-  const options = catalog ? planClasses(catalog, plan.edition, collator) : [];
+  const options = choices ? planClasses(choices, plan.edition, collator) : [];
   const last = plan.levels[plan.levels.length - 1]?.classId;
   const next =
     options.find((item) => item.id === nextClass)?.id ?? last ?? options[0]?.id ?? '';
@@ -254,7 +261,7 @@ function PlanView({ plan }: { plan: Plan }) {
       <PlansDataNotice />
       <DataStatusNotice status={status} retry={retry} />
 
-      {catalog && (
+      {catalog && choices && (
         <div className="flex flex-col gap-6">
           <Panel title={t('planner.summary.title', { level: plan.levels.length })}>
             {totals.length === 0 ? (
@@ -262,7 +269,7 @@ function PlanView({ plan }: { plan: Plan }) {
             ) : (
               <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {totals.map(([id, level]) => {
-                  const subclasses = subclassOptions(catalog, id);
+                  const subclasses = subclassOptions(choices, id);
                   const label = t('planner.summary.subclass', {
                     name: className(catalog, id),
                   });
@@ -315,6 +322,7 @@ function PlanView({ plan }: { plan: Plan }) {
                   key={index}
                   plan={plan}
                   catalog={catalog}
+                  choices={choices}
                   index={index}
                   hp={hp[index]!}
                 />

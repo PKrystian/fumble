@@ -15,13 +15,8 @@ import {
   fumbleHomebrewItems,
   fumbleParentClassId,
   fumbleSubclass,
-  isFumbleHomebrew,
-  isFumbleAlwaysVisible,
 } from '@/features/homebrew/fumbleHomebrew';
-import {
-  fumbleItemMatchesVisibility,
-  useFumbleHomebrewStore,
-} from '@/features/homebrew/fumbleHomebrewStore';
+import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
 import { useLocale } from '@/i18n/pathUtils';
 import type { CompendiumCategory } from './categories';
 import { canonicalClassFilterValue } from './classNames';
@@ -81,9 +76,7 @@ export function useCategoryItems(
     items: [],
   });
   const homebrew = useHomebrewStore((s) => s.entries);
-  const showFumbleHomebrew = useFumbleHomebrewStore((s) => s.showInCompendium);
-  const compendiumCampaigns = useFumbleHomebrewStore((s) => s.compendiumCampaigns);
-  const compendiumCategories = useFumbleHomebrewStore((s) => s.compendiumCategories);
+  const visible = useFumbleVisible();
   const selectedFumbleSubclassKey = Array.isArray(selectedFumbleSubclassId)
     ? selectedFumbleSubclassId.join('\u0000')
     : (selectedFumbleSubclassId ?? '');
@@ -125,7 +118,12 @@ export function useCategoryItems(
     const fumbleSpellClasses = new Map<string, string[]>();
     const localizedFumbleClasses = new Map<string, string>();
     for (const classItem of allFumbleCatalog) {
-      if (classItem.category !== 'classes' || classItem.isSubclass) continue;
+      if (
+        classItem.category !== 'classes' ||
+        classItem.isSubclass ||
+        !visible(classItem.id)
+      )
+        continue;
       const englishName = classItem.englishName ?? classItem.name;
       const canonical = canonicalClassFilterValue(englishName);
       localizedFumbleClasses.set(
@@ -141,7 +139,12 @@ export function useCategoryItems(
     const subclassTags =
       category.id === 'spells' ? fumbleSubclassSpells(locale) : new Map();
     const augmentFumbleSpell = (item: CompendiumEntryBase): CompendiumEntryBase =>
-      withSubclassTags(augmentFumbleClasses(item), subclassTags.get(item.id) ?? []);
+      withSubclassTags(
+        augmentFumbleClasses(item),
+        (subclassTags.get(item.id) ?? []).filter((tag: SubclassSpellTag) =>
+          visible(tag.id),
+        ),
+      );
     const augmentFumbleClasses = (item: CompendiumEntryBase): CompendiumEntryBase => {
       const spell = item as SpellEntry;
       const classNames = [
@@ -176,63 +179,22 @@ export function useCategoryItems(
     const selectedFumbleSubclass = fumbleCatalog.find(
       (item) => item.id === selectedId && item.isSubclass,
     );
-    const selectedFumbleItem = fumbleCatalog.find(
-      (item) => item.id === selectedId && !item.isSubclass,
-    );
-    const fumbleVisibility = {
-      campaigns: compendiumCampaigns,
-      categories: compendiumCategories,
-    };
     const fumble = includeFumble
       ? fumbleCatalog
           .filter((item) => !item.isSubclass)
-          .filter(
-            (item) =>
-              !showFumbleHomebrew ||
-              !isFumbleHomebrew(item) ||
-              fumbleItemMatchesVisibility(item, fumbleVisibility) ||
-              item.id === selectedId,
-          )
+          .filter((item) => visible(item.id) || item.id === selectedId)
           .map((item) => {
             return category.id === 'spells' ? augmentFumbleSpell(item) : item;
           })
       : [];
-    if (
-      selectedFumbleItem &&
-      includeFumble &&
-      !fumble.some((item) => item.id === selectedFumbleItem.id)
-    ) {
-      fumble.push(
-        category.id === 'spells'
-          ? augmentFumbleSpell(selectedFumbleItem)
-          : selectedFumbleItem,
-      );
-    }
     if (selectedFumbleSubclass && includeFumble) fumble.push(selectedFumbleSubclass);
-    const hasAlwaysVisibleSubclass = fumbleCatalog.some(
-      (item) => item.isSubclass && isFumbleAlwaysVisible(item),
-    );
-    const shouldMergeSubclasses =
-      includeFumble &&
-      (showFumbleHomebrew ||
-        selectedFumbleSubclassIds.length > 0 ||
-        hasAlwaysVisibleSubclass);
     const subclassByClass = new Map<string, ReturnType<typeof fumbleSubclass>>();
-    if (shouldMergeSubclasses) {
+    if (includeFumble) {
       for (const item of fumbleCatalog) {
         const parentClassId = fumbleParentClassId(item);
         const subclass = fumbleSubclass(item);
         if (!parentClassId || !subclass) continue;
-        if (
-          (!showFumbleHomebrew &&
-            !isFumbleAlwaysVisible(item) &&
-            !selectedFumbleSubclassIds.includes(item.id)) ||
-          (showFumbleHomebrew &&
-            isFumbleHomebrew(item) &&
-            !fumbleItemMatchesVisibility(item, fumbleVisibility) &&
-            !selectedFumbleSubclassIds.includes(item.id))
-        )
-          continue;
+        if (!visible(item.id) && !selectedFumbleSubclassIds.includes(item.id)) continue;
         subclassByClass.set(`${parentClassId}|${item.id}`, subclass);
       }
     }
@@ -264,8 +226,6 @@ export function useCategoryItems(
           : {}),
       };
     });
-    if (hb.length === 0 && fumble.length === 0 && mergedState === state.items)
-      return state.items;
     const seenIds = new Set<string>();
     return [...hb, ...fumble, ...mergedState]
       .filter((item) => {
@@ -282,9 +242,7 @@ export function useCategoryItems(
     includeFumble,
     selectedId,
     selectedFumbleSubclassIds,
-    showFumbleHomebrew,
-    compendiumCampaigns,
-    compendiumCategories,
+    visible,
   ]);
 
   return { ...state, items };

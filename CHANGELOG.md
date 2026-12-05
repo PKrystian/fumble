@@ -4,6 +4,12 @@ All notable user-facing changes will be recorded here.
 
 This project follows Semantic Versioning.
 
+## 1.54.0 - 2026-12-05
+
+- Campaign extras (classes such as the Witch and the Apothecary, their subclasses, flaws, spells, and other entries made for the Fumble group's campaigns) stay hidden everywhere until you turn them on: spellbooks, level plans, the character creator, search, and DM tools now follow the same switch as the Compendium. Books, plans, and characters that already use them keep working.
+- The Fumble homebrew page is now called Campaign extras and explains what it is, so it is no longer confused with your own Homebrew.
+- The player screens of Initiative and the Battle Map, and shared links, open again on the live site instead of showing a page that does not exist.
+
 ## 1.53.0 - 2026-12-05
 
 - Use hexes on the Battle Map: switch the grid between squares and hexes at any time, with distances, fog, and token sizes that follow the hex grid.

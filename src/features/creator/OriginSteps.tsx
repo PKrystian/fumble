@@ -6,6 +6,7 @@ import { ABILITY_KEYS, SKILLS, type AbilityKey } from '@/features/character/mode
 import { TextInput } from '@/features/ui/primitives';
 import { inputClass } from '@/features/ui/styles';
 import { SelectField } from '@/features/dpr/Fields';
+import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
 import { useT } from '@/i18n/useT';
 import type { CreatorData, Pair } from './data';
 import {
@@ -72,6 +73,7 @@ function useAbilityName() {
 export function ClassStep({ data, draft, resolved }: StepProps) {
   const { t, locale } = useT();
   const { clsPair } = resolved;
+  const visible = useFumbleVisible();
   const options = data.classes.map(({ id, local }) => ({
     id,
     name: local.name,
@@ -80,6 +82,9 @@ export function ClassStep({ data, draft, resolved }: StepProps) {
   const subclasses = new Map<string, { key: string; name: string }>();
   clsPair?.en.subclasses
     .map((subclass, index) => ({ subclass, local: clsPair.local.subclasses[index]! }))
+    .filter(
+      ({ subclass }) => visible(subclass.id) || subclassKey(subclass) === draft.subclass,
+    )
     .sort((a, b) => sourceRank(b.subclass.source) - sourceRank(a.subclass.source))
     .forEach(({ subclass, local }) => {
       if (!subclasses.has(subclass.name))
