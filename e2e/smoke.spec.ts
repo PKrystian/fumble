@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { expect, test } from './fixtures';
+import { createBlankCharacter, expect, test } from './fixtures';
 
 const packageInfo = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
@@ -446,8 +446,7 @@ test('keeps long pages inside the app scroll containers', async ({ page }) => {
 
 test('can create a character and edit core stats', async ({ page }) => {
   await page.goto('/character');
-  await page.getByRole('button', { name: 'New Character' }).click();
-  await expect(page).toHaveURL(/\/character\/[a-f0-9-]+\/$/);
+  await createBlankCharacter(page);
 
   if ((page.viewportSize()?.width ?? 0) < 1024) {
     const abilityScores = page.getByRole('button', {
@@ -522,7 +521,7 @@ test('character list imports, validates and deletes character files', async ({
 
 test('character sheet adds a spell from the compendium', async ({ page }) => {
   await page.goto('/character');
-  await page.getByRole('button', { name: 'New Character' }).click();
+  await createBlankCharacter(page);
   await page.getByRole('tab', { name: 'Spells' }).click();
 
   const picker = page.getByRole('combobox', {
@@ -540,7 +539,7 @@ test('character sheet adds a spell from the compendium', async ({ page }) => {
 
 test('character rolls tab rolls a d20 with modifiers', async ({ page }) => {
   await page.goto('/character');
-  await page.getByRole('button', { name: 'New Character' }).click();
+  await createBlankCharacter(page);
   await page.getByRole('tab', { name: 'Rolls' }).click();
   await page
     .getByRole('tabpanel')
@@ -552,7 +551,7 @@ test('character rolls tab rolls a d20 with modifiers', async ({ page }) => {
 
 test('character settings and spell slots keep their values', async ({ page }) => {
   await page.goto('/character');
-  await page.getByRole('button', { name: 'New Character' }).click();
+  await createBlankCharacter(page);
   const settingsButton = page.getByRole('button', { name: 'Character Settings' });
   await expect(settingsButton).toHaveClass(/ui-button/);
   await settingsButton.click();
@@ -673,7 +672,10 @@ test('initiative tracker edits, navigates and removes combatants', async ({ page
 
   await expect(page.getByText(/^Orc/)).toBeVisible();
   await expect(page.getByRole('listitem').getByText('PC', { exact: true })).toBeVisible();
-  await page.getByPlaceholder('conditions').fill('Prone');
+  await page
+    .getByRole('combobox', { name: 'Add a condition to Orc' })
+    .selectOption({ label: 'Prone' });
+  await expect(page.getByRole('button', { name: 'Remove Prone from Orc' })).toBeVisible();
   await page.getByRole('button', { name: 'Start combat' }).click();
   await expect(page.getByRole('button', { name: 'Previous turn' })).toBeDisabled();
   await page.getByRole('button', { name: 'Remove Orc' }).click();
@@ -704,7 +706,7 @@ test('loot generator covers party rewards, rerolls and wildcard mode', async ({
   page,
 }) => {
   await page.goto('/character');
-  await page.getByRole('button', { name: 'New Character' }).click();
+  await createBlankCharacter(page);
   await page.getByRole('textbox', { name: 'Name', exact: true }).fill('Loot Tester');
   await page.getByRole('main').getByRole('link', { name: 'Characters' }).first().click();
   await expect(

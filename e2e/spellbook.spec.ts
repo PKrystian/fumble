@@ -46,8 +46,14 @@ test('spellbooks track spells from the class list and spell slots', async ({ pag
   await page.getByRole('button', { name: 'Spend a level 3 slot', exact: true }).click();
   let data = await stored(page);
   expect(data.books[0]!.spells).toEqual([
-    { id: 'fireball', name: 'Fireball', level: 3, prepared: true },
-    { id: 'magic-missile', name: 'Magic Missile', level: 1, prepared: false },
+    { id: 'fireball', name: 'Fireball', level: 3, prepared: true, classId: 'wizard' },
+    {
+      id: 'magic-missile',
+      name: 'Magic Missile',
+      level: 1,
+      prepared: false,
+      classId: 'wizard',
+    },
   ]);
   expect(data.books[0]!.slotsUsed[2]).toBe(1);
   await page.getByRole('button', { name: 'Long rest', exact: true }).click();

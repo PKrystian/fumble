@@ -27,7 +27,7 @@ const labels = {
     start: 'Zacznij tutaj',
     create: 'Stwórz postać',
     search: 'Szukaj',
-    tool: 'kosci',
+    tool: 'rzuty',
     toolResult: /Rzuty kośćmi/,
     continueTitle: 'Kontynuuj',
     character: 'Mira Postać, poziom 4',
@@ -144,7 +144,7 @@ test('home reflows into compact rows at 320 pixels', async ({ page }) => {
     }));
     expect(dimensions.content, route).toBeLessThanOrEqual(dimensions.width + 1);
     const cards = main.locator('.nav-card');
-    await expect(cards).toHaveCount(24);
+    await expect(cards).toHaveCount(45);
     const boxes = await cards.evaluateAll((items) =>
       items.map((item) => {
         const box = item.getBoundingClientRect();

@@ -9,7 +9,7 @@ interface OfflineState {
 }
 
 export const useOfflineStore = create<OfflineState>(() => ({
-  supported: 'serviceWorker' in navigator,
+  supported: import.meta.env.PROD && 'serviceWorker' in navigator,
   online: navigator.onLine !== false,
   controlled: false,
   waiting: null,
