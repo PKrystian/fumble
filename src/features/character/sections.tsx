@@ -3,6 +3,7 @@ import { ChevronDown, ChevronRight, RotateCcw, Send, UserRound, X } from 'lucide
 import { useSessionStore } from '@/features/session-log/store';
 import { getCategory } from '@/features/compendium/categories';
 import { useCategoryItems } from '@/features/compendium/useCategoryItems';
+import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
 import { sourceRank } from '@/data/compendium/sources';
 import type { ClassSubclass } from '@/data/compendium/types';
 import { ImageCropperModal } from '@/features/ui/ImageCropperModal';
@@ -66,8 +67,8 @@ function ClassSelect({
   onChange: (value: string) => void;
 }) {
   const { t, locale } = useT();
-  const { items } = useCategoryItems(getCategory('classes'));
   const cls = useClassEntry(value);
+  const { items } = useCategoryItems(getCategory('classes'), true, cls?.id);
   const options = useMemo(() => {
     const collator = new Intl.Collator(locale);
     return items
@@ -109,9 +110,11 @@ function SubclassSelect({
 }) {
   const { t, locale } = useT();
   const cls = useClassEntry(className);
+  const visible = useFumbleVisible();
   const selected = findSubclass(cls, value);
   const byName = new Map<string, ClassSubclass>();
   for (const sub of cls?.subclasses ?? []) {
+    if (sub !== selected && !visible(sub.id)) continue;
     const current = byName.get(sub.name);
     if (!current || sourceRank(sub.source) > sourceRank(current.source)) {
       byName.set(sub.name, sub);

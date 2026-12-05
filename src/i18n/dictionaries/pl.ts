@@ -1713,6 +1713,12 @@ const pl: Dictionary = {
       },
       hp: {
         summary: '{{current}} z {{max}} punktów wytrzymałości, tymczasowe: {{temp}}',
+        summaryBonus:
+          '{{current}} z {{max}} punktów wytrzymałości (+{{bonus}} do maksimum), tymczasowe: {{temp}}',
+        bonusNote:
+          'Maksimum zawiera +{{bonus}} z efektów takich jak Pomoc. Długi odpoczynek jej nie usuwa.',
+        clearBonus: 'Usuń premię do maks.',
+        bonusCleared: 'Usunięto premię do maksymalnych PW.',
         short: '{{current}}/{{max}}',
         tempShort: '+{{temp}} tymcz.',
         changeLabel: 'Zmiana punktów wytrzymałości',
@@ -1728,6 +1734,7 @@ const pl: Dictionary = {
       hpFields: {
         current: 'Obecne',
         max: 'Maks.',
+        maxBonus: 'Premia maks.',
         temp: 'Tymcz.',
         amount: 'Ilość',
         heal: 'Ulecz',

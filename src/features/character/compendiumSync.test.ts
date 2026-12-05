@@ -343,6 +343,16 @@ describe('subclass lookup', () => {
     expect(findSubclass(localized, ' ')).toBeUndefined();
   });
 
+  it('finds campaign subclasses by id or by a name with a source tag', () => {
+    const oath = { id: 'paladin-oathbreaker-ua', name: 'Wiarołomca', source: 'UA10' };
+    const cls = makeClass({ subclasses: [{ ...oath, features: [] }] });
+    expect(findSubclass(cls, ' paladin-oathbreaker-ua ')?.name).toBe('Wiarołomca');
+    expect(findSubclass(cls, 'Wiarołomca (UA)')?.id).toBe(oath.id);
+    expect(findSubclass(cls, 'Oathkeeper (UA)')).toBeUndefined();
+    expect(findSubclass(cls, 'Oathkeeper')).toBeUndefined();
+    expect(findSubclass(cls, '(UA)')).toBeUndefined();
+  });
+
   it('finds translated subclasses by their English key or name', () => {
     const translated = {
       name: 'Ewokator',

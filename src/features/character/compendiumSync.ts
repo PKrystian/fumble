@@ -13,6 +13,9 @@ import { loadLocalizedItems } from '@/data/compendium/overlay';
 import { useLocale } from '@/i18n/pathUtils';
 import { stripMarkup } from '@/data/transform/util';
 import { sourceEdition } from '@/data/compendium/sources';
+import { useHomebrewStore } from '@/features/homebrew/store';
+import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
+import { withCampaignContent, withCampaignSpells } from './campaignContent';
 import {
   SKILLS,
   classLevel,
@@ -130,7 +133,16 @@ function useCompendiumLists<T extends Identifiable>(
   }, [categoryId, locale]);
 
   const ready = loaded === locale;
-  return useMemo(() => ({ localized, english, ready }), [localized, english, ready]);
+  const homebrew = useHomebrewStore((state) => state.entries);
+  const visible = useFumbleVisible();
+  return useMemo(
+    () => ({
+      localized: withCampaignContent(localized, categoryId, locale, visible, homebrew),
+      english: withCampaignContent(english, categoryId, 'en', visible, homebrew),
+      ready,
+    }),
+    [localized, english, ready, categoryId, locale, visible, homebrew],
+  );
 }
 
 function useCompendiumEntry<T extends Identifiable>(
@@ -182,7 +194,9 @@ export function useSpellIndex(): SpellIndexState {
     void loadLocalizedItems('spells', category.load, locale).then((items) => {
       if (cancelled) return;
       setState({
-        index: new Map((items as SpellEntry[]).map((s) => [s.id, s])),
+        index: new Map(
+          withCampaignSpells(items as SpellEntry[], locale).map((s) => [s.id, s]),
+        ),
         ready: true,
         locale,
       });
@@ -225,15 +239,20 @@ export function findSubclass(
   const term = subclass.trim().toLowerCase();
   const english = (s: ClassSubclass) =>
     s.englishName ? { name: s.englishName, source: s.source } : null;
+  const byName = (name: string) =>
+    cls.subclasses.find(
+      (s) => s.name.toLowerCase() === name || s.englishName?.toLowerCase() === name,
+    );
+  const bare = term.replace(/\s*\([^)]*\)$/, '');
   return (
     cls.subclasses.find((s) => subclassKey(s).toLowerCase() === term) ??
     cls.subclasses.find((s) => {
       const key = english(s);
       return key !== null && subclassKey(key).toLowerCase() === term;
     }) ??
-    cls.subclasses.find(
-      (s) => s.name.toLowerCase() === term || s.englishName?.toLowerCase() === term,
-    )
+    cls.subclasses.find((s) => s.id === subclass.trim()) ??
+    byName(term) ??
+    (bare && bare !== term ? byName(bare) : undefined)
   );
 }
 
@@ -259,6 +278,10 @@ function isClassLevelTable(node: EntryNode): boolean {
   return /level/i.test(first) && !/spell/i.test(first);
 }
 
+function isSpellLevelTable(node: EntryNode): boolean {
+  return /spell level/i.test(String((node.colLabels as string[])[0]));
+}
+
 function isSpellTable(node: EntryNode): boolean {
   if (node.type !== 'table' || !Array.isArray(node.rows)) return false;
   const labels = (node.colLabels ?? []) as string[];
@@ -282,7 +305,7 @@ export function collectGrantedSpellSlugs(
     }
     const node = entry as EntryNode;
     if (isSpellTable(node)) {
-      if (strict && !isClassLevelTable(node)) return;
+      if ((strict && !isClassLevelTable(node)) || isSpellLevelTable(node)) return;
       for (const row of node.rows as string[][]) {
         const rowLevel = parseTableLevel(row[0] ?? '');
         if (rowLevel !== null && rowLevel > characterLevel) continue;

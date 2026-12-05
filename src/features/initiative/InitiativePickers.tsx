@@ -3,6 +3,7 @@ import { normalizeSearchText } from '@/data/compendium/searchText';
 import {
   ABILITY_KEYS,
   armorClass,
+  effectiveMaxHp,
   initiativeBonus,
   isDmCharacter,
   savingThrowBonus,
@@ -127,7 +128,7 @@ export function CharacterPicker({
               initiativeMode: characterInitiativeMode(selected),
               ac: armorClass(selected),
               hpCurrent: selected.hp.current,
-              hpMax: selected.hp.max,
+              hpMax: effectiveMaxHp(selected.hp),
               conditions: [
                 selected.exhaustion > 0
                   ? t('character.sheet.effects.exhaustion', {
