@@ -99,17 +99,29 @@ const ARMOR_TYPES: Record<number, ArmorType> = {
   4: 'shield',
 };
 
+const HTML_ENTITIES: Record<string, string> = {
+  nbsp: ' ',
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  '#39': "'",
+  rsquo: "'",
+};
+
 export function stripHtml(text: string): string {
-  return text
-    .replace(/<br\s*\/?>/gi, '\n')
-    .replace(/<\/(p|li|h\d)>/gi, '\n')
-    .replace(/<[^>]+>/g, '')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&rsquo;/g, "'")
+  let plain = text.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|li|h\d)>/gi, '\n');
+  let previous: string;
+  do {
+    previous = plain;
+    plain = plain.replace(/<[^<>]*>/g, '');
+  } while (plain !== previous);
+  return plain
+    .replace(/</g, '')
+    .replace(
+      /&(nbsp|amp|lt|gt|quot|#39|rsquo);/g,
+      (entity, name: string) => HTML_ENTITIES[name] ?? entity,
+    )
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 }
@@ -121,7 +133,8 @@ export function ddbCharacterId(text: string): string | null {
 }
 
 export function ddbJsonUrl(id: string): string {
-  return `https://character-service.dndbeyond.com/character/v5/character/${id}`;
+  const numericId = encodeURIComponent(String(Number.parseInt(id, 10)));
+  return `https://character-service.dndbeyond.com/character/v5/character/${numericId}`;
 }
 
 export function readDdbJson(text: string): Raw | null {

@@ -67,6 +67,9 @@ describe('D&D Beyond import', () => {
         '<p>One&nbsp;&amp; two</p><br/><li>&lt;three&gt; &quot;q&quot; it&#39;s</li>\n\n\n\nend',
       ),
     ).toBe('One & two\n\n<three> "q" it\'s\n\nend');
+    expect(stripHtml('&amp;lt;b&amp;gt;')).toBe('&lt;b&gt;');
+    expect(stripHtml('<<script>script>alert(1)</script>')).toBe('alert(1)');
+    expect(stripHtml('a <scr<b>ipt x')).not.toContain('<');
   });
 
   it('builds the character with the starting class first and the others as multiclass', () => {
