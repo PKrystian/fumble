@@ -33,7 +33,16 @@ describe('navigation', () => {
     );
     const paths = campaign?.items.map((item) => item.to);
 
-    expect(paths).toEqual(['/wiki', '/session-log', '/fumble-homebrew']);
+    expect(paths).toEqual([
+      '/wiki',
+      '/session-log',
+      '/schedule',
+      '/calendar',
+      '/factions',
+      '/npcs',
+      '/session-zero',
+      '/fumble-homebrew',
+    ]);
     expect(campaign?.items.at(-1)?.icon).toBe(Logo);
   });
 });

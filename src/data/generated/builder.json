@@ -1,0 +1,3427 @@
+{
+  "meta": {
+    "category": "builder",
+    "sourceRepo": "https://github.com/5etools-mirror-3/5etools-src",
+    "sourceCommit": "ebd1827660ee61d1a59227d5979a137494dce1c8",
+    "generatedAt": "2026-12-04T11:03:44.654Z"
+  },
+  "classes": {
+    "artificer": {
+      "skills": {
+        "count": 2,
+        "from": [
+          "arcana",
+          "history",
+          "investigation",
+          "medicine",
+          "nature",
+          "perception",
+          "sleight-of-hand"
+        ]
+      },
+      "spellcastingAbility": "int",
+      "cantrips": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "prepared": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        6,
+        7,
+        7,
+        9,
+        9,
+        10,
+        10,
+        11,
+        11,
+        12,
+        12,
+        14,
+        14,
+        15,
+        15
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "studded-leather-armor",
+              "name": "Studded Leather Armor",
+              "quantity": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "quantity": 1
+            },
+            {
+              "id": "thieves-tools",
+              "name": "Thieves' Tools",
+              "quantity": 1
+            },
+            {
+              "id": "tinker-s-tools",
+              "name": "Tinker's Tools",
+              "quantity": 1
+            },
+            {
+              "id": "dungeoneer-s-pack",
+              "name": "Dungeoneer's Pack",
+              "quantity": 1
+            }
+          ],
+          "gp": 16
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 150
+        }
+      ]
+    },
+    "barbarian": {
+      "skills": {
+        "count": 2,
+        "from": [
+          "animal-handling",
+          "athletics",
+          "intimidation",
+          "nature",
+          "perception",
+          "survival"
+        ]
+      },
+      "spellcastingAbility": null,
+      "cantrips": null,
+      "prepared": null,
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "greataxe",
+              "name": "Greataxe",
+              "quantity": 1
+            },
+            {
+              "id": "handaxe",
+              "name": "Handaxe",
+              "quantity": 4
+            },
+            {
+              "id": "explorer-s-pack",
+              "name": "Explorer's Pack",
+              "quantity": 1
+            }
+          ],
+          "gp": 15
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 75
+        }
+      ]
+    },
+    "bard": {
+      "skills": {
+        "count": 3,
+        "from": null
+      },
+      "spellcastingAbility": "cha",
+      "cantrips": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "prepared": [
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        16,
+        17,
+        17,
+        18,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "leather-armor",
+              "name": "Leather Armor",
+              "quantity": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "quantity": 2
+            },
+            {
+              "id": "entertainer-s-pack",
+              "name": "Entertainer's Pack",
+              "quantity": 1
+            }
+          ],
+          "gp": 19
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 90
+        }
+      ]
+    },
+    "cleric": {
+      "skills": {
+        "count": 2,
+        "from": [
+          "history",
+          "insight",
+          "medicine",
+          "persuasion",
+          "religion"
+        ]
+      },
+      "spellcastingAbility": "wis",
+      "cantrips": [
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "prepared": [
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        16,
+        17,
+        17,
+        18,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "chain-shirt",
+              "name": "Chain Shirt",
+              "quantity": 1
+            },
+            {
+              "id": "shield",
+              "name": "Shield",
+              "quantity": 1
+            },
+            {
+              "id": "mace",
+              "name": "Mace",
+              "quantity": 1
+            },
+            {
+              "id": null,
+              "name": "Holy Symbol",
+              "quantity": 1
+            },
+            {
+              "id": "priest-s-pack",
+              "name": "Priest's Pack",
+              "quantity": 1
+            }
+          ],
+          "gp": 70
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 110
+        }
+      ]
+    },
+    "druid": {
+      "skills": {
+        "count": 2,
+        "from": [
+          "arcana",
+          "animal-handling",
+          "insight",
+          "medicine",
+          "nature",
+          "perception",
+          "religion",
+          "survival"
+        ]
+      },
+      "spellcastingAbility": "wis",
+      "cantrips": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "prepared": [
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        16,
+        17,
+        17,
+        18,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "leather-armor",
+              "name": "Leather Armor",
+              "quantity": 1
+            },
+            {
+              "id": "shield",
+              "name": "Shield",
+              "quantity": 1
+            },
+            {
+              "id": "sickle",
+              "name": "Sickle",
+              "quantity": 1
+            },
+            {
+              "id": null,
+              "name": "Druidic Focus",
+              "quantity": 1
+            },
+            {
+              "id": "explorer-s-pack",
+              "name": "Explorer's Pack",
+              "quantity": 1
+            },
+            {
+              "id": "herbalism-kit",
+              "name": "Herbalism Kit",
+              "quantity": 1
+            }
+          ],
+          "gp": 9
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "fighter": {
+      "skills": {
+        "count": 2,
+        "from": [
+          "acrobatics",
+          "animal-handling",
+          "athletics",
+          "history",
+          "insight",
+          "intimidation",
+          "persuasion",
+          "perception",
+          "survival"
+        ]
+      },
+      "spellcastingAbility": null,
+      "cantrips": null,
+      "prepared": null,
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "chain-mail",
+              "name": "Chain Mail",
+              "quantity": 1
+            },
+            {
+              "id": "greatsword",
+              "name": "Greatsword",
+              "quantity": 1
+            },
+            {
+              "id": "flail",
+              "name": "Flail",
+              "quantity": 1
+            },
+            {
+              "id": "javelin",
+              "name": "Javelin",
+              "quantity": 8
+            },
+            {
+              "id": "dungeoneer-s-pack",
+              "name": "Dungeoneer's Pack",
+              "quantity": 1
+            }
+          ],
+          "gp": 4
+        },
+        {
+          "key": "B",
+          "items": [
+            {
+              "id": "studded-leather-armor",
+              "name": "Studded Leather Armor",
+              "quantity": 1
+            },
+            {
+              "id": "scimitar",
+              "name": "Scimitar",
+              "quantity": 1
+            },
+            {
+              "id": "shortsword",
+              "name": "Shortsword",
+              "quantity": 1
+            },
+            {
+              "id": "longbow",
+              "name": "Longbow",
+              "quantity": 1
+            },
+            {
+              "id": "arrows-20",
+              "name": "Arrows (20)",
+              "quantity": 1
+            },
+            {
+              "id": "quiver",
+              "name": "Quiver",
+              "quantity": 1
+            },
+            {
+              "id": "dungeoneer-s-pack",
+              "name": "Dungeoneer's Pack",
+              "quantity": 1
+            }
+          ],
+          "gp": 11
+        },
+        {
+          "key": "C",
+          "items": [],
+          "gp": 155
+        }
+      ]
+    },
+    "monk": {
+      "skills": {
+        "count": 2,
+        "from": [
+          "acrobatics",
+          "athletics",
+          "history",
+          "insight",
+          "religion",
+          "stealth"
+        ]
+      },
+      "spellcastingAbility": null,
+      "cantrips": null,
+      "prepared": null,
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "spear",
+              "name": "Spear",
+              "quantity": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "quantity": 5
+            },
+            {
+              "id": "explorer-s-pack",
+              "name": "Explorer's Pack",
+              "quantity": 1
+            }
+          ],
+          "gp": 11
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "paladin": {
+      "skills": {
+        "count": 2,
+        "from": [
+          "athletics",
+          "insight",
+          "intimidation",
+          "medicine",
+          "persuasion",
+          "religion"
+        ]
+      },
+      "spellcastingAbility": "cha",
+      "cantrips": null,
+      "prepared": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        6,
+        7,
+        7,
+        9,
+        9,
+        10,
+        10,
+        11,
+        11,
+        12,
+        12,
+        14,
+        14,
+        15,
+        15
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "chain-mail",
+              "name": "Chain Mail",
+              "quantity": 1
+            },
+            {
+              "id": "shield",
+              "name": "Shield",
+              "quantity": 1
+            },
+            {
+              "id": "longsword",
+              "name": "Longsword",
+              "quantity": 1
+            },
+            {
+              "id": "javelin",
+              "name": "Javelin",
+              "quantity": 6
+            },
+            {
+              "id": null,
+              "name": "Holy Symbol",
+              "quantity": 1
+            },
+            {
+              "id": "priest-s-pack",
+              "name": "Priest's Pack",
+              "quantity": 1
+            }
+          ],
+          "gp": 9
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 150
+        }
+      ]
+    },
+    "ranger": {
+      "skills": {
+        "count": 3,
+        "from": [
+          "animal-handling",
+          "athletics",
+          "insight",
+          "investigation",
+          "nature",
+          "perception",
+          "stealth",
+          "survival"
+        ]
+      },
+      "spellcastingAbility": "wis",
+      "cantrips": null,
+      "prepared": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        6,
+        7,
+        7,
+        9,
+        9,
+        10,
+        10,
+        11,
+        11,
+        12,
+        12,
+        14,
+        14,
+        15,
+        15
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "studded-leather-armor",
+              "name": "Studded Leather Armor",
+              "quantity": 1
+            },
+            {
+              "id": "scimitar",
+              "name": "Scimitar",
+              "quantity": 1
+            },
+            {
+              "id": "shortsword",
+              "name": "Shortsword",
+              "quantity": 1
+            },
+            {
+              "id": "longbow",
+              "name": "Longbow",
+              "quantity": 1
+            },
+            {
+              "id": "arrows-20",
+              "name": "Arrows (20)",
+              "quantity": 1
+            },
+            {
+              "id": "quiver",
+              "name": "Quiver",
+              "quantity": 1
+            },
+            {
+              "id": "sprig-of-mistletoe",
+              "name": "Sprig of Mistletoe",
+              "quantity": 1
+            },
+            {
+              "id": "explorer-s-pack",
+              "name": "Explorer's Pack",
+              "quantity": 1
+            }
+          ],
+          "gp": 7
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 150
+        }
+      ]
+    },
+    "rogue": {
+      "skills": {
+        "count": 4,
+        "from": [
+          "acrobatics",
+          "athletics",
+          "deception",
+          "insight",
+          "intimidation",
+          "investigation",
+          "perception",
+          "persuasion",
+          "sleight-of-hand",
+          "stealth"
+        ]
+      },
+      "spellcastingAbility": null,
+      "cantrips": null,
+      "prepared": null,
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "leather-armor",
+              "name": "Leather Armor",
+              "quantity": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "quantity": 2
+            },
+            {
+              "id": "shortsword",
+              "name": "Shortsword",
+              "quantity": 1
+            },
+            {
+              "id": "shortbow",
+              "name": "Shortbow",
+              "quantity": 1
+            },
+            {
+              "id": "arrows-20",
+              "name": "Arrows (20)",
+              "quantity": 1
+            },
+            {
+              "id": "quiver",
+              "name": "Quiver",
+              "quantity": 1
+            },
+            {
+              "id": "thieves-tools",
+              "name": "Thieves' Tools",
+              "quantity": 1
+            },
+            {
+              "id": "burglar-s-pack",
+              "name": "Burglar's Pack",
+              "quantity": 1
+            }
+          ],
+          "gp": 8
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 100
+        }
+      ]
+    },
+    "sorcerer": {
+      "skills": {
+        "count": 2,
+        "from": [
+          "arcana",
+          "deception",
+          "insight",
+          "intimidation",
+          "persuasion",
+          "religion"
+        ]
+      },
+      "spellcastingAbility": "cha",
+      "cantrips": [
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "prepared": [
+        2,
+        4,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        16,
+        17,
+        17,
+        18,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "spear",
+              "name": "Spear",
+              "quantity": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "quantity": 2
+            },
+            {
+              "id": "crystal",
+              "name": "Crystal",
+              "quantity": 1
+            },
+            {
+              "id": "dungeoneer-s-pack",
+              "name": "Dungeoneer's Pack",
+              "quantity": 1
+            }
+          ],
+          "gp": 28
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "warlock": {
+      "skills": {
+        "count": 2,
+        "from": [
+          "arcana",
+          "deception",
+          "history",
+          "intimidation",
+          "investigation",
+          "nature",
+          "religion"
+        ]
+      },
+      "spellcastingAbility": "cha",
+      "cantrips": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "prepared": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        10,
+        11,
+        11,
+        12,
+        12,
+        13,
+        13,
+        14,
+        14,
+        15,
+        15
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "leather-armor",
+              "name": "Leather Armor",
+              "quantity": 1
+            },
+            {
+              "id": "sickle",
+              "name": "Sickle",
+              "quantity": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "quantity": 2
+            },
+            {
+              "id": "orb",
+              "name": "Orb",
+              "quantity": 1
+            },
+            {
+              "id": "book",
+              "name": "Book",
+              "quantity": 1
+            },
+            {
+              "id": "scholar-s-pack",
+              "name": "Scholar's Pack",
+              "quantity": 1
+            }
+          ],
+          "gp": 15
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 100
+        }
+      ]
+    },
+    "wizard": {
+      "skills": {
+        "count": 2,
+        "from": [
+          "arcana",
+          "history",
+          "insight",
+          "investigation",
+          "medicine",
+          "nature",
+          "religion"
+        ]
+      },
+      "spellcastingAbility": "int",
+      "cantrips": [
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "prepared": [
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "quantity": 2
+            },
+            {
+              "id": "quarterstaff",
+              "name": "Quarterstaff",
+              "quantity": 1
+            },
+            {
+              "id": "robe",
+              "name": "Robe",
+              "quantity": 1
+            },
+            {
+              "id": "scholar-s-pack",
+              "name": "Scholar's Pack",
+              "quantity": 1
+            }
+          ],
+          "gp": 5
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 55
+        }
+      ]
+    }
+  },
+  "backgrounds": {
+    "aberrant-heir": {
+      "abilities": [
+        "str",
+        "con",
+        "cha"
+      ],
+      "feat": "aberrant-dragonmark",
+      "featLabel": "Aberrant Dragonmark",
+      "skills": [
+        "history",
+        "intimidation"
+      ],
+      "equipment": []
+    },
+    "acolyte": {
+      "abilities": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "feat": "magic-initiate",
+      "featLabel": "Magic Initiate (Cleric)",
+      "skills": [
+        "insight",
+        "religion"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "book",
+              "name": "Book (Prayers)",
+              "quantity": 1
+            },
+            {
+              "id": "calligrapher-s-supplies",
+              "name": "Calligrapher's Supplies",
+              "quantity": 1
+            },
+            {
+              "id": null,
+              "name": "Holy Symbol",
+              "quantity": 1
+            },
+            {
+              "id": "parchment",
+              "name": "Parchment",
+              "quantity": 10
+            },
+            {
+              "id": "robe",
+              "name": "Robe",
+              "quantity": 1
+            }
+          ],
+          "gp": 8
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "archaeologist": {
+      "abilities": [
+        "dex",
+        "int",
+        "wis"
+      ],
+      "feat": "skilled",
+      "featLabel": "Skilled",
+      "skills": [
+        "history",
+        "survival"
+      ],
+      "equipment": []
+    },
+    "artisan": {
+      "abilities": [
+        "str",
+        "dex",
+        "int"
+      ],
+      "feat": "crafter",
+      "featLabel": "Crafter",
+      "skills": [
+        "investigation",
+        "persuasion"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "pouch",
+              "name": "Pouch",
+              "quantity": 2
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            }
+          ],
+          "gp": 32
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "carouser": {
+      "abilities": [
+        "dex",
+        "int",
+        "cha"
+      ],
+      "feat": "tireless-reveler",
+      "featLabel": "Tireless Reveler",
+      "skills": [
+        "deception",
+        "persuasion"
+      ],
+      "equipment": []
+    },
+    "charlatan": {
+      "abilities": [
+        "dex",
+        "con",
+        "cha"
+      ],
+      "feat": "skilled",
+      "featLabel": "Skilled",
+      "skills": [
+        "deception",
+        "sleight-of-hand"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "forgery-kit",
+              "name": "Forgery Kit",
+              "quantity": 1
+            },
+            {
+              "id": "costume",
+              "name": "Costume",
+              "quantity": 1
+            },
+            {
+              "id": "fine-clothes",
+              "name": "Fine Clothes",
+              "quantity": 1
+            }
+          ],
+          "gp": 15
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "chondathan-freebooter": {
+      "abilities": [
+        "str",
+        "dex",
+        "wis"
+      ],
+      "feat": "skilled",
+      "featLabel": "Skilled",
+      "skills": [
+        "athletics",
+        "sleight-of-hand"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "rations",
+              "name": "Rations (3 days' worth)",
+              "quantity": 3
+            }
+          ],
+          "gp": 38
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "criminal": {
+      "abilities": [
+        "dex",
+        "con",
+        "int"
+      ],
+      "feat": "alert",
+      "featLabel": "Alert",
+      "skills": [
+        "sleight-of-hand",
+        "stealth"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "quantity": 2
+            },
+            {
+              "id": "thieves-tools",
+              "name": "Thieves' Tools",
+              "quantity": 1
+            },
+            {
+              "id": "crowbar",
+              "name": "Crowbar",
+              "quantity": 1
+            },
+            {
+              "id": "pouch",
+              "name": "Pouch",
+              "quantity": 2
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            }
+          ],
+          "gp": 16
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "dead-magic-dweller": {
+      "abilities": [
+        "str",
+        "con",
+        "wis"
+      ],
+      "feat": "healer",
+      "featLabel": "Healer",
+      "skills": [
+        "medicine",
+        "survival"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "rations",
+              "name": "Rations (3 days' worth)",
+              "quantity": 3
+            },
+            {
+              "id": "torch",
+              "name": "Torches",
+              "quantity": 5
+            }
+          ],
+          "gp": 32
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "dragon-cultist": {
+      "abilities": [
+        "dex",
+        "con",
+        "int"
+      ],
+      "feat": "cult-of-the-dragon-initiate",
+      "featLabel": "Cult of the Dragon Initiate",
+      "skills": [
+        "deception",
+        "stealth"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "oil",
+              "name": "Oil (5 flasks)",
+              "quantity": 1
+            },
+            {
+              "id": "pouch",
+              "name": "Pouches",
+              "quantity": 2
+            }
+          ],
+          "gp": 30
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "emerald-enclave-caretaker": {
+      "abilities": [
+        "con",
+        "int",
+        "wis"
+      ],
+      "feat": "emerald-enclave-fledgling",
+      "featLabel": "Emerald Enclave Fledgling",
+      "skills": [
+        "nature",
+        "survival"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [],
+          "gp": 13
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "entertainer": {
+      "abilities": [
+        "str",
+        "dex",
+        "cha"
+      ],
+      "feat": "musician",
+      "featLabel": "Musician",
+      "skills": [
+        "acrobatics",
+        "performance"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "costume",
+              "name": "Costume",
+              "quantity": 2
+            },
+            {
+              "id": "mirror",
+              "name": "Mirror",
+              "quantity": 1
+            },
+            {
+              "id": "perfume",
+              "name": "Perfume",
+              "quantity": 1
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            }
+          ],
+          "gp": 11
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "farmer": {
+      "abilities": [
+        "str",
+        "con",
+        "wis"
+      ],
+      "feat": "tough",
+      "featLabel": "Tough",
+      "skills": [
+        "animal-handling",
+        "nature"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "sickle",
+              "name": "Sickle",
+              "quantity": 1
+            },
+            {
+              "id": "carpenter-s-tools",
+              "name": "Carpenter's Tools",
+              "quantity": 1
+            },
+            {
+              "id": "healer-s-kit",
+              "name": "Healer's Kit",
+              "quantity": 1
+            },
+            {
+              "id": "iron-pot",
+              "name": "Iron Pot",
+              "quantity": 1
+            },
+            {
+              "id": "shovel",
+              "name": "Shovel",
+              "quantity": 1
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            }
+          ],
+          "gp": 30
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "flaming-fist-mercenary": {
+      "abilities": [
+        "str",
+        "con",
+        "cha"
+      ],
+      "feat": "tough",
+      "featLabel": "Tough",
+      "skills": [
+        "intimidation",
+        "perception"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [],
+          "gp": 4
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "genie-touched": {
+      "abilities": [
+        "dex",
+        "wis",
+        "cha"
+      ],
+      "feat": null,
+      "featLabel": "",
+      "skills": [
+        "perception",
+        "persuasion"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "oil",
+              "name": "Oil (3 flasks)",
+              "quantity": 1
+            }
+          ],
+          "gp": 2
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "guard": {
+      "abilities": [
+        "str",
+        "int",
+        "wis"
+      ],
+      "feat": "alert",
+      "featLabel": "Alert",
+      "skills": [
+        "athletics",
+        "perception"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "spear",
+              "name": "Spear",
+              "quantity": 1
+            },
+            {
+              "id": "light-crossbow",
+              "name": "Light Crossbow",
+              "quantity": 1
+            },
+            {
+              "id": "bolts-20",
+              "name": "Bolts (20)",
+              "quantity": 1
+            },
+            {
+              "id": "hooded-lantern",
+              "name": "Hooded Lantern",
+              "quantity": 1
+            },
+            {
+              "id": "manacles",
+              "name": "Manacles",
+              "quantity": 1
+            },
+            {
+              "id": "quiver",
+              "name": "Quiver",
+              "quantity": 1
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            }
+          ],
+          "gp": 12
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "guide": {
+      "abilities": [
+        "dex",
+        "con",
+        "wis"
+      ],
+      "feat": "magic-initiate",
+      "featLabel": "Magic Initiate (Druid)",
+      "skills": [
+        "stealth",
+        "survival"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "shortbow",
+              "name": "Shortbow",
+              "quantity": 1
+            },
+            {
+              "id": "arrows-20",
+              "name": "Arrows (20)",
+              "quantity": 1
+            },
+            {
+              "id": "cartographer-s-tools",
+              "name": "Cartographer's Tools",
+              "quantity": 1
+            },
+            {
+              "id": "bedroll",
+              "name": "Bedroll",
+              "quantity": 1
+            },
+            {
+              "id": "quiver",
+              "name": "Quiver",
+              "quantity": 1
+            },
+            {
+              "id": "tent",
+              "name": "Tent",
+              "quantity": 1
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            }
+          ],
+          "gp": 3
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "harper": {
+      "abilities": [
+        "dex",
+        "int",
+        "cha"
+      ],
+      "feat": "harper-agent",
+      "featLabel": "Harper Agent",
+      "skills": [
+        "performance",
+        "sleight-of-hand"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [],
+          "gp": 14
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "haunted-one": {
+      "abilities": [
+        "con",
+        "wis",
+        "cha"
+      ],
+      "feat": "survivor",
+      "featLabel": "Survivor",
+      "skills": [
+        "arcana",
+        "survival"
+      ],
+      "equipment": []
+    },
+    "hermit": {
+      "abilities": [
+        "con",
+        "wis",
+        "cha"
+      ],
+      "feat": "healer",
+      "featLabel": "Healer",
+      "skills": [
+        "medicine",
+        "religion"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "quarterstaff",
+              "name": "Quarterstaff",
+              "quantity": 1
+            },
+            {
+              "id": "herbalism-kit",
+              "name": "Herbalism Kit",
+              "quantity": 1
+            },
+            {
+              "id": "bedroll",
+              "name": "Bedroll",
+              "quantity": 1
+            },
+            {
+              "id": "book",
+              "name": "Book",
+              "quantity": 1
+            },
+            {
+              "id": "lamp",
+              "name": "Lamp",
+              "quantity": 1
+            },
+            {
+              "id": "oil",
+              "name": "Oil",
+              "quantity": 3
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            }
+          ],
+          "gp": 16
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "house-agent": {
+      "abilities": [
+        "str",
+        "int",
+        "cha"
+      ],
+      "feat": "lucky",
+      "featLabel": "Lucky",
+      "skills": [
+        "investigation",
+        "persuasion"
+      ],
+      "equipment": []
+    },
+    "house-cannith-heir": {
+      "abilities": [
+        "str",
+        "dex",
+        "int"
+      ],
+      "feat": "mark-of-making",
+      "featLabel": "Mark of Making",
+      "skills": [
+        "investigation",
+        "sleight-of-hand"
+      ],
+      "equipment": []
+    },
+    "house-deneith-heir": {
+      "abilities": [
+        "str",
+        "con",
+        "wis"
+      ],
+      "feat": "mark-of-sentinel",
+      "featLabel": "Mark of Sentinel",
+      "skills": [
+        "insight",
+        "perception"
+      ],
+      "equipment": []
+    },
+    "house-ghallanda-heir": {
+      "abilities": [
+        "dex",
+        "wis",
+        "cha"
+      ],
+      "feat": "mark-of-hospitality",
+      "featLabel": "Mark of Hospitality",
+      "skills": [
+        "insight",
+        "persuasion"
+      ],
+      "equipment": []
+    },
+    "house-jorasco-heir": {
+      "abilities": [
+        "dex",
+        "con",
+        "wis"
+      ],
+      "feat": "mark-of-healing",
+      "featLabel": "Mark of Healing",
+      "skills": [
+        "medicine",
+        "stealth"
+      ],
+      "equipment": []
+    },
+    "house-kundarak-heir": {
+      "abilities": [
+        "str",
+        "con",
+        "int"
+      ],
+      "feat": "mark-of-warding",
+      "featLabel": "Mark of Warding",
+      "skills": [
+        "arcana",
+        "investigation"
+      ],
+      "equipment": []
+    },
+    "house-lyrandar-heir": {
+      "abilities": [
+        "str",
+        "dex",
+        "cha"
+      ],
+      "feat": "mark-of-storm",
+      "featLabel": "Mark of Storm",
+      "skills": [
+        "acrobatics",
+        "nature"
+      ],
+      "equipment": []
+    },
+    "house-medani-heir": {
+      "abilities": [
+        "dex",
+        "int",
+        "wis"
+      ],
+      "feat": "mark-of-detection",
+      "featLabel": "Mark of Detection",
+      "skills": [
+        "insight",
+        "investigation"
+      ],
+      "equipment": []
+    },
+    "house-orien-heir": {
+      "abilities": [
+        "dex",
+        "con",
+        "int"
+      ],
+      "feat": "mark-of-passage",
+      "featLabel": "Mark of Passage",
+      "skills": [
+        "acrobatics",
+        "athletics"
+      ],
+      "equipment": []
+    },
+    "house-phiarlan-heir": {
+      "abilities": [
+        "dex",
+        "wis",
+        "cha"
+      ],
+      "feat": "mark-of-shadow",
+      "featLabel": "Mark of Shadow",
+      "skills": [
+        "deception",
+        "stealth"
+      ],
+      "equipment": []
+    },
+    "house-sivis-heir": {
+      "abilities": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "feat": "mark-of-scribing",
+      "featLabel": "Mark of Scribing",
+      "skills": [
+        "history",
+        "perception"
+      ],
+      "equipment": []
+    },
+    "house-tharashk-heir": {
+      "abilities": [
+        "con",
+        "int",
+        "wis"
+      ],
+      "feat": "mark-of-finding",
+      "featLabel": "Mark of Finding",
+      "skills": [
+        "perception",
+        "survival"
+      ],
+      "equipment": []
+    },
+    "house-thuranni-heir": {
+      "abilities": [
+        "dex",
+        "int",
+        "cha"
+      ],
+      "feat": "mark-of-shadow",
+      "featLabel": "Mark of Shadow",
+      "skills": [
+        "performance",
+        "stealth"
+      ],
+      "equipment": []
+    },
+    "house-vadalis-heir": {
+      "abilities": [
+        "con",
+        "wis",
+        "cha"
+      ],
+      "feat": "mark-of-handling",
+      "featLabel": "Mark of Handling",
+      "skills": [
+        "animal-handling",
+        "nature"
+      ],
+      "equipment": []
+    },
+    "ice-fisher": {
+      "abilities": [
+        "str",
+        "dex",
+        "con"
+      ],
+      "feat": "alert",
+      "featLabel": "Alert",
+      "skills": [
+        "animal-handling",
+        "athletics"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "rations",
+              "name": "Rations (3 days' worth)",
+              "quantity": 3
+            }
+          ],
+          "gp": 32
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "inquisitive": {
+      "abilities": [
+        "con",
+        "int",
+        "cha"
+      ],
+      "feat": "alert",
+      "featLabel": "Alert",
+      "skills": [
+        "insight",
+        "investigation"
+      ],
+      "equipment": []
+    },
+    "investigator": {
+      "abilities": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "feat": "sharp-eye",
+      "featLabel": "Sharp Eye",
+      "skills": [
+        "insight",
+        "investigation"
+      ],
+      "equipment": []
+    },
+    "knight-of-the-gauntlet": {
+      "abilities": [
+        "str",
+        "int",
+        "wis"
+      ],
+      "feat": "tyro-of-the-gauntlet",
+      "featLabel": "Tyro of the Gauntlet",
+      "skills": [
+        "athletics",
+        "medicine"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "oil",
+              "name": "Oil (5 flasks)",
+              "quantity": 1
+            }
+          ],
+          "gp": 9
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "lords-alliance-vassal": {
+      "abilities": [
+        "str",
+        "int",
+        "cha"
+      ],
+      "feat": "lords-alliance-agent",
+      "featLabel": "Lords' Alliance Agent",
+      "skills": [
+        "insight",
+        "persuasion"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "javelin",
+              "name": "Javelins",
+              "quantity": 2
+            },
+            {
+              "id": "ink-pen",
+              "name": "Ink Pen",
+              "quantity": 5
+            },
+            {
+              "id": "parchment",
+              "name": "Parchment (9 sheets)",
+              "quantity": 1
+            }
+          ],
+          "gp": 13
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "lorwyn-expert": {
+      "abilities": [
+        "str",
+        "con",
+        "wis"
+      ],
+      "feat": "child-of-the-sun",
+      "featLabel": "Child of the Sun",
+      "skills": [
+        "athletics",
+        "nature"
+      ],
+      "equipment": []
+    },
+    "merchant": {
+      "abilities": [
+        "con",
+        "int",
+        "cha"
+      ],
+      "feat": "lucky",
+      "featLabel": "Lucky",
+      "skills": [
+        "animal-handling",
+        "persuasion"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "navigator-s-tools",
+              "name": "Navigator's Tools",
+              "quantity": 1
+            },
+            {
+              "id": "pouch",
+              "name": "Pouch",
+              "quantity": 2
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            }
+          ],
+          "gp": 22
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "mist-wanderer": {
+      "abilities": [
+        "dex",
+        "con",
+        "wis"
+      ],
+      "feat": null,
+      "featLabel": "",
+      "skills": [
+        "survival",
+        "stealth"
+      ],
+      "equipment": []
+    },
+    "moonwell-pilgrim": {
+      "abilities": [
+        "con",
+        "wis",
+        "cha"
+      ],
+      "feat": "magic-initiate",
+      "featLabel": "Magic Initiate (Druid)",
+      "skills": [
+        "nature",
+        "performance"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [],
+          "gp": 38
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "mulhorandi-tomb-raider": {
+      "abilities": [
+        "dex",
+        "con",
+        "int"
+      ],
+      "feat": "lucky",
+      "featLabel": "Lucky",
+      "skills": [
+        "investigation",
+        "religion"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "pouch",
+              "name": "Pouches",
+              "quantity": 2
+            },
+            {
+              "id": "torch",
+              "name": "Torches",
+              "quantity": 5
+            },
+            {
+              "id": "waterskin",
+              "name": "Waterskin 26 GP",
+              "quantity": 1
+            }
+          ],
+          "gp": 0
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "mythalkeeper": {
+      "abilities": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "feat": "crafter",
+      "featLabel": "Crafter",
+      "skills": [
+        "arcana",
+        "history"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [],
+          "gp": 16
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "noble": {
+      "abilities": [
+        "str",
+        "int",
+        "cha"
+      ],
+      "feat": "skilled",
+      "featLabel": "Skilled",
+      "skills": [
+        "history",
+        "persuasion"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "fine-clothes",
+              "name": "Fine Clothes",
+              "quantity": 1
+            },
+            {
+              "id": "perfume",
+              "name": "Perfume",
+              "quantity": 1
+            }
+          ],
+          "gp": 29
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "purple-dragon-squire": {
+      "abilities": [
+        "str",
+        "wis",
+        "cha"
+      ],
+      "feat": "purple-dragon-rook",
+      "featLabel": "Purple Dragon Rook",
+      "skills": [
+        "animal-handling",
+        "insight"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [],
+          "gp": 9
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "rashemi-wanderer": {
+      "abilities": [
+        "str",
+        "con",
+        "cha"
+      ],
+      "feat": "tough",
+      "featLabel": "Tough",
+      "skills": [
+        "intimidation",
+        "perception"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "oil",
+              "name": "Oil (3 flasks)",
+              "quantity": 1
+            }
+          ],
+          "gp": 23
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "sage": {
+      "abilities": [
+        "con",
+        "int",
+        "wis"
+      ],
+      "feat": "magic-initiate",
+      "featLabel": "Magic Initiate (Wizard)",
+      "skills": [
+        "arcana",
+        "history"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "quarterstaff",
+              "name": "Quarterstaff",
+              "quantity": 1
+            },
+            {
+              "id": "calligrapher-s-supplies",
+              "name": "Calligrapher's Supplies",
+              "quantity": 1
+            },
+            {
+              "id": "book",
+              "name": "Book",
+              "quantity": 1
+            },
+            {
+              "id": "parchment",
+              "name": "Parchment",
+              "quantity": 8
+            },
+            {
+              "id": "robe",
+              "name": "Robe",
+              "quantity": 1
+            }
+          ],
+          "gp": 8
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "sailor": {
+      "abilities": [
+        "str",
+        "dex",
+        "wis"
+      ],
+      "feat": "tavern-brawler",
+      "featLabel": "Tavern Brawler",
+      "skills": [
+        "acrobatics",
+        "perception"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "quantity": 1
+            },
+            {
+              "id": "navigator-s-tools",
+              "name": "Navigator's Tools",
+              "quantity": 1
+            },
+            {
+              "id": "rope",
+              "name": "Rope",
+              "quantity": 1
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            }
+          ],
+          "gp": 20
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "scribe": {
+      "abilities": [
+        "dex",
+        "int",
+        "wis"
+      ],
+      "feat": "skilled",
+      "featLabel": "Skilled",
+      "skills": [
+        "investigation",
+        "perception"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "calligrapher-s-supplies",
+              "name": "Calligrapher's Supplies",
+              "quantity": 1
+            },
+            {
+              "id": "fine-clothes",
+              "name": "Fine Clothes",
+              "quantity": 1
+            },
+            {
+              "id": "lamp",
+              "name": "Lamp",
+              "quantity": 1
+            },
+            {
+              "id": "oil",
+              "name": "Oil",
+              "quantity": 1
+            },
+            {
+              "id": "parchment",
+              "name": "Parchment",
+              "quantity": 1
+            }
+          ],
+          "gp": 23
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "shadowmasters-exile": {
+      "abilities": [
+        "dex",
+        "int",
+        "cha"
+      ],
+      "feat": "savage-attacker",
+      "featLabel": "Savage Attacker",
+      "skills": [
+        "acrobatics",
+        "stealth"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "dagger",
+              "name": "Daggers",
+              "quantity": 2
+            },
+            {
+              "id": "pouch",
+              "name": "Pouches",
+              "quantity": 2
+            }
+          ],
+          "gp": 3
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "shadowmoor-expert": {
+      "abilities": [
+        "dex",
+        "int",
+        "cha"
+      ],
+      "feat": "shadowmoor-hexer",
+      "featLabel": "Shadowmoor Hexer",
+      "skills": [
+        "acrobatics",
+        "deception"
+      ],
+      "equipment": []
+    },
+    "soldier": {
+      "abilities": [
+        "str",
+        "dex",
+        "con"
+      ],
+      "feat": "savage-attacker",
+      "featLabel": "Savage Attacker",
+      "skills": [
+        "athletics",
+        "intimidation"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "spear",
+              "name": "Spear",
+              "quantity": 1
+            },
+            {
+              "id": "shortbow",
+              "name": "Shortbow",
+              "quantity": 1
+            },
+            {
+              "id": "arrows-20",
+              "name": "Arrows (20)",
+              "quantity": 1
+            },
+            {
+              "id": "healer-s-kit",
+              "name": "Healer's Kit",
+              "quantity": 1
+            },
+            {
+              "id": "quiver",
+              "name": "Quiver",
+              "quantity": 1
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            }
+          ],
+          "gp": 14
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "spellfire-initiate": {
+      "abilities": [
+        "con",
+        "int",
+        "cha"
+      ],
+      "feat": "spellfire-spark",
+      "featLabel": "Spellfire Spark",
+      "skills": [
+        "arcana",
+        "perception"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": null,
+              "name": "Gaming Set (same as above)",
+              "quantity": 1
+            },
+            {
+              "id": null,
+              "name": "Arcane Focus (Crystal or Wand)",
+              "quantity": 1
+            },
+            {
+              "id": "pouch",
+              "name": "Pouches",
+              "quantity": 2
+            }
+          ],
+          "gp": 36
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "spirit-medium": {
+      "abilities": [
+        "con",
+        "int",
+        "wis"
+      ],
+      "feat": null,
+      "featLabel": "",
+      "skills": [
+        "insight",
+        "religion"
+      ],
+      "equipment": []
+    },
+    "vampire-devotee": {
+      "abilities": [
+        "str",
+        "con",
+        "cha"
+      ],
+      "feat": "vampire-s-plaything",
+      "featLabel": "Vampire's Plaything",
+      "skills": [
+        "persuasion",
+        "stealth"
+      ],
+      "equipment": []
+    },
+    "vampire-survivor": {
+      "abilities": [
+        "dex",
+        "con",
+        "wis"
+      ],
+      "feat": "vampire-hunter",
+      "featLabel": "Vampire Hunter",
+      "skills": [
+        "insight",
+        "religion"
+      ],
+      "equipment": []
+    },
+    "wayfarer": {
+      "abilities": [
+        "dex",
+        "wis",
+        "cha"
+      ],
+      "feat": "lucky",
+      "featLabel": "Lucky",
+      "skills": [
+        "insight",
+        "stealth"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "quantity": 2
+            },
+            {
+              "id": "thieves-tools",
+              "name": "Thieves' Tools",
+              "quantity": 1
+            },
+            {
+              "id": "bedroll",
+              "name": "Bedroll",
+              "quantity": 1
+            },
+            {
+              "id": "pouch",
+              "name": "Pouch",
+              "quantity": 2
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            }
+          ],
+          "gp": 16
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    },
+    "zhentarim-mercenary": {
+      "abilities": [
+        "str",
+        "dex",
+        "cha"
+      ],
+      "feat": "zhentarim-ruffian",
+      "featLabel": "Zhentarim Ruffian",
+      "skills": [
+        "intimidation",
+        "perception"
+      ],
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "oil",
+              "name": "Oil (3 flasks)",
+              "quantity": 1
+            },
+            {
+              "id": "pouch",
+              "name": "Pouches",
+              "quantity": 2
+            }
+          ],
+          "gp": 11
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
+    }
+  },
+  "species": {
+    "aasimar-dmg": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "light"
+      ]
+    },
+    "aasimar-mpmm": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "light"
+      ]
+    },
+    "aasimar-vgm": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "light"
+      ]
+    },
+    "aasimar": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "light"
+      ]
+    },
+    "astral-elf": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "dancing-lights"
+      ]
+    },
+    "centaur-ggr": {
+      "skills": {
+        "count": 1,
+        "from": [
+          "animal-handling",
+          "medicine",
+          "nature",
+          "survival"
+        ]
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "centaur": {
+      "skills": {
+        "count": 1,
+        "from": [
+          "animal-handling",
+          "medicine",
+          "nature",
+          "survival"
+        ]
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "changeling": {
+      "skills": {
+        "count": 2,
+        "from": [
+          "deception",
+          "insight",
+          "intimidation",
+          "persuasion"
+        ]
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "changeling-erlw": {
+      "skills": {
+        "count": 2,
+        "from": [
+          "deception",
+          "insight",
+          "intimidation",
+          "persuasion"
+        ]
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "changeling-mpmm": {
+      "skills": {
+        "count": 2,
+        "from": [
+          "deception",
+          "insight",
+          "intimidation",
+          "performance",
+          "persuasion"
+        ]
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "custom-lineage": {
+      "skills": {
+        "count": 1,
+        "from": null
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "elf": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [
+        {
+          "name": "Lorwyn",
+          "spells": []
+        },
+        {
+          "name": "Shadowmoor",
+          "spells": [
+            "starry-wisp"
+          ]
+        }
+      ],
+      "spells": []
+    },
+    "elf-xphb": {
+      "skills": {
+        "count": 1,
+        "from": [
+          "insight",
+          "perception",
+          "survival"
+        ]
+      },
+      "originFeat": false,
+      "lineages": [
+        {
+          "name": "Drow",
+          "spells": [
+            "dancing-lights"
+          ]
+        },
+        {
+          "name": "High Elf",
+          "spells": []
+        },
+        {
+          "name": "Wood Elf",
+          "spells": [
+            "druidcraft"
+          ]
+        }
+      ],
+      "spells": []
+    },
+    "fairy": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "druidcraft"
+      ]
+    },
+    "fairy-wbtw": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "druidcraft"
+      ]
+    },
+    "flamekin": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "produce-flame"
+      ]
+    },
+    "githyanki": {
+      "skills": {
+        "count": 1,
+        "from": null
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "mage-hand"
+      ]
+    },
+    "githzerai": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "mage-hand"
+      ]
+    },
+    "gnome-deep-dmg": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "nondetection",
+        "blindness-deafness",
+        "blur",
+        "disguise-self"
+      ]
+    },
+    "half-elf": {
+      "skills": {
+        "count": 2,
+        "from": null
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "hexblood-vrgr": {
+      "skills": {
+        "count": 2,
+        "from": null
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "disguise-self",
+        "hex"
+      ]
+    },
+    "human": {
+      "skills": {
+        "count": 1,
+        "from": null
+      },
+      "originFeat": true,
+      "lineages": [],
+      "spells": []
+    },
+    "kender": {
+      "skills": {
+        "count": 1,
+        "from": [
+          "insight",
+          "investigation",
+          "sleight-of-hand",
+          "stealth",
+          "survival"
+        ]
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "kenku": {
+      "skills": {
+        "count": 2,
+        "from": null
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "kenku-vgm": {
+      "skills": {
+        "count": 2,
+        "from": [
+          "acrobatics",
+          "deception",
+          "sleight-of-hand",
+          "stealth"
+        ]
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "kobold": {
+      "skills": {
+        "count": 1,
+        "from": [
+          "arcana",
+          "investigation",
+          "medicine",
+          "sleight-of-hand",
+          "survival"
+        ]
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "leonin": {
+      "skills": {
+        "count": 1,
+        "from": [
+          "athletics",
+          "intimidation",
+          "perception",
+          "survival"
+        ]
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "lizardfolk": {
+      "skills": {
+        "count": 2,
+        "from": [
+          "animal-handling",
+          "medicine",
+          "nature",
+          "perception",
+          "stealth",
+          "survival"
+        ]
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "lizardfolk-vgm": {
+      "skills": {
+        "count": 2,
+        "from": [
+          "animal-handling",
+          "nature",
+          "perception",
+          "stealth",
+          "survival"
+        ]
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "lorwyn-changeling": {
+      "skills": {
+        "count": 1,
+        "from": [
+          "deception",
+          "performance"
+        ]
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "lupin": {
+      "skills": {
+        "count": 1,
+        "from": [
+          "perception",
+          "stealth",
+          "survival"
+        ]
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "minotaur-ggr": {
+      "skills": {
+        "count": 1,
+        "from": [
+          "intimidation",
+          "persuasion"
+        ]
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "orc-egw": {
+      "skills": {
+        "count": 2,
+        "from": [
+          "animal-handling",
+          "insight",
+          "intimidation",
+          "medicine",
+          "perception",
+          "survival"
+        ]
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "orc-erlw": {
+      "skills": {
+        "count": 2,
+        "from": [
+          "animal-handling",
+          "insight",
+          "intimidation",
+          "medicine",
+          "nature",
+          "perception",
+          "survival"
+        ]
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "orc-vgm": {
+      "skills": {
+        "count": 2,
+        "from": [
+          "animal-handling",
+          "insight",
+          "intimidation",
+          "medicine",
+          "nature",
+          "perception",
+          "survival"
+        ]
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "reborn": {
+      "skills": {
+        "count": 1,
+        "from": null
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "rimekin": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "ray-of-frost"
+      ]
+    },
+    "shifter": {
+      "skills": {
+        "count": 1,
+        "from": [
+          "acrobatics",
+          "athletics",
+          "intimidation",
+          "survival"
+        ]
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "shifter-mpmm": {
+      "skills": {
+        "count": 1,
+        "from": [
+          "acrobatics",
+          "athletics",
+          "intimidation",
+          "survival"
+        ]
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "siren": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "friends"
+      ]
+    },
+    "tiefling-phb": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "thaumaturgy"
+      ]
+    },
+    "tiefling": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [
+        {
+          "name": "Abyssal",
+          "spells": [
+            "thaumaturgy",
+            "poison-spray"
+          ]
+        },
+        {
+          "name": "Chthonic",
+          "spells": [
+            "thaumaturgy",
+            "chill-touch"
+          ]
+        },
+        {
+          "name": "Infernal",
+          "spells": [
+            "thaumaturgy",
+            "fire-bolt"
+          ]
+        }
+      ],
+      "spells": []
+    },
+    "tortle": {
+      "skills": {
+        "count": 1,
+        "from": [
+          "animal-handling",
+          "medicine",
+          "nature",
+          "perception",
+          "stealth",
+          "survival"
+        ]
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "vedalken": {
+      "skills": {
+        "count": 1,
+        "from": [
+          "arcana",
+          "history",
+          "investigation",
+          "medicine",
+          "performance",
+          "sleight-of-hand"
+        ]
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "warforged": {
+      "skills": {
+        "count": 1,
+        "from": null
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "warforged-erlw": {
+      "skills": {
+        "count": 1,
+        "from": null
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
+    "yuan-ti": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "poison-spray"
+      ]
+    },
+    "yuan-ti-pureblood": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "poison-spray"
+      ]
+    }
+  }
+}

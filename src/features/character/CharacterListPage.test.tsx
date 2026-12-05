@@ -92,9 +92,7 @@ describe('CharacterListPage', () => {
       '/data/',
     );
     fireEvent.click(screen.getByRole('button', { name: 'New Character' }));
-    expect(screen.getByTestId('location')).toHaveTextContent(
-      `/character/${useCharacterStore.getState().order[0]}`,
-    );
+    expect(screen.getByTestId('location')).toHaveTextContent('/character/new');
   });
 
   it('searches, filters, sorts and paginates characters', () => {
@@ -192,6 +190,21 @@ describe('CharacterListPage', () => {
       target: { value: 'unknown folk' },
     });
     expect(screen.getAllByRole('article')).toHaveLength(1);
+  });
+
+  it('lists every class of a multiclass character', () => {
+    seed([
+      hero('Mixed', {
+        className: 'wizard',
+        level: 4,
+        multiclass: [
+          { id: 'a', className: 'rogue', subclass: '', level: 1 },
+          { id: 'b', className: ' ', subclass: '', level: 1 },
+        ],
+      }),
+    ]);
+    mount();
+    expect(screen.getByText('Level 4 - Czarodziej 2 / rogue 1')).toBeInTheDocument();
   });
 
   it('keeps an out-of-range page and invalid URL values safe', () => {

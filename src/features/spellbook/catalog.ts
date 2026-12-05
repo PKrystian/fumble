@@ -11,12 +11,24 @@ import {
 import type { Locale } from '@/i18n/locales';
 import { useLocale } from '@/i18n/pathUtils';
 import {
+  casterLevelShare,
+  casterProgression,
   castingProfile,
   englishName,
   findBookSubclass,
+  multiclassSlots,
+  onSpellList,
+  proficiencyBonus,
+  spellForEdition,
   type CastingProfile,
 } from './casting';
-import type { Spellbook } from './model';
+import {
+  bookClasses,
+  emptySlots,
+  LEVEL_RANGE,
+  type Spellbook,
+  type SpellbookClass,
+} from './model';
 
 export interface SpellbookCatalog {
   classes: ClassEntry[];
@@ -128,46 +140,123 @@ export function useSpellbookCatalog() {
   } as const;
 }
 
+export interface ClassContext {
+  entry: SpellbookClass;
+  cls: ClassEntry | undefined;
+  localizedClass: ClassEntry | undefined;
+  subclass: ClassSubclass | undefined;
+  subclassName: string | undefined;
+  localizedSubclass: string | undefined;
+  label: string;
+  profile: CastingProfile | null;
+}
+
 export interface BookContext {
   cls: ClassEntry | undefined;
   localizedClass: ClassEntry | undefined;
   subclassName: string | undefined;
   localizedSubclass: string | undefined;
   profile: CastingProfile | null;
+  classes: ClassContext[];
+  casters: ClassContext[];
+  characterLevel: number;
+  proficiencyBonus: number;
+  sharedSlots: boolean;
+  slots: number[];
+  pact: CastingProfile['pact'];
 }
 
-export function bookContext(
+type BookShape = Pick<
+  Spellbook,
+  'classId' | 'subclass' | 'level' | 'modifier' | 'edition' | 'multiclass'
+>;
+
+function classContext(
   catalog: SpellbookCatalog | null,
-  book: Pick<Spellbook, 'classId' | 'subclass' | 'level' | 'modifier' | 'edition'>,
-): BookContext {
-  const cls = catalog?.classes.find((item) => item.id === book.classId);
+  entry: SpellbookClass,
+  edition: Spellbook['edition'],
+  total: number,
+): ClassContext {
+  const cls = catalog?.classes.find((item) => item.id === entry.classId);
   const localizedClass = catalog?.localizedClasses.find(
-    (item) => item.id === book.classId,
+    (item) => item.id === entry.classId,
   );
-  const subclass = findBookSubclass(cls, book.subclass);
+  const subclass = findBookSubclass(cls, entry.subclass);
   const index = subclass ? cls!.subclasses.indexOf(subclass) : -1;
   return {
+    entry,
     cls,
     localizedClass,
+    subclass,
     subclassName: subclass ? englishName(subclass) : undefined,
     localizedSubclass:
       index >= 0
         ? (localizedClass?.subclasses[index]?.name ?? subclass!.name)
         : undefined,
+    label: localizedClass?.name ?? cls?.name ?? entry.classId,
     profile: cls
-      ? castingProfile(cls, subclass, book.level, book.modifier, book.edition)
+      ? castingProfile(cls, subclass, entry.level, entry.modifier, edition, total)
       : null,
+  };
+}
+
+export function bookContext(
+  catalog: SpellbookCatalog | null,
+  book: BookShape,
+): BookContext {
+  const entries = bookClasses({ ...book, name: '' });
+  const total = Math.min(
+    LEVEL_RANGE.max,
+    entries.reduce((sum, entry) => sum + entry.level, 0),
+  );
+  const classes = entries.map((entry) =>
+    classContext(catalog, entry, book.edition, total),
+  );
+  const primary = classes[0]!;
+  const casters = classes.filter((item) => item.profile);
+  const spellcasters = casters.filter(
+    (item) => !item.profile!.pact && item.profile!.slots.some((count) => count > 0),
+  );
+  const sharedSlots = spellcasters.length > 1;
+  const slots = sharedSlots
+    ? multiclassSlots(
+        spellcasters.reduce(
+          (sum, item) =>
+            sum +
+            casterLevelShare(
+              casterProgression(item.cls!, item.profile),
+              item.entry.level,
+              book.edition,
+            ),
+          0,
+        ),
+      )
+    : (spellcasters[0]?.profile!.slots ?? emptySlots());
+  return {
+    cls: primary.cls,
+    localizedClass: primary.localizedClass,
+    subclassName: primary.subclassName,
+    localizedSubclass: primary.localizedSubclass,
+    profile: primary.profile,
+    classes,
+    casters,
+    characterLevel: total,
+    proficiencyBonus: proficiencyBonus(total),
+    sharedSlots,
+    slots,
+    pact: casters.find((item) => item.profile!.pact)?.profile!.pact ?? null,
   };
 }
 
 export function useBookContext(
   catalog: SpellbookCatalog | null,
-  book: Pick<Spellbook, 'classId' | 'subclass' | 'level' | 'modifier' | 'edition'>,
+  book: BookShape,
 ): BookContext {
-  const { classId, subclass, level, modifier, edition } = book;
+  const { classId, subclass, level, modifier, edition, multiclass } = book;
   return useMemo(
-    () => bookContext(catalog, { classId, subclass, level, modifier, edition }),
-    [catalog, classId, subclass, level, modifier, edition],
+    () =>
+      bookContext(catalog, { classId, subclass, level, modifier, edition, multiclass }),
+    [catalog, classId, subclass, level, modifier, edition, multiclass],
   );
 }
 
@@ -177,12 +266,53 @@ export function bookSummary(
   t: (key: string, vars?: Record<string, string | number>) => string,
 ): string {
   const context = bookContext(catalog, book);
+  if (book.multiclass.length === 0)
+    return [
+      context.localizedClass &&
+        t('spellbook.classLevel', {
+          name: context.localizedClass.name,
+          level: book.level,
+        }),
+      context.localizedSubclass,
+      t(`spellbook.editions.${book.edition}`),
+    ]
+      .filter(Boolean)
+      .join(' - ');
   return [
-    context.localizedClass &&
-      t('spellbook.classLevel', { name: context.localizedClass.name, level: book.level }),
-    context.localizedSubclass,
+    context.classes
+      .map((item) => {
+        const label = t('spellbook.classLevel', {
+          name: item.label,
+          level: item.entry.level,
+        });
+        return item.localizedSubclass ? `${label} (${item.localizedSubclass})` : label;
+      })
+      .join(' / '),
     t(`spellbook.editions.${book.edition}`),
-  ]
-    .filter(Boolean)
-    .join(' - ');
+  ].join(' - ');
+}
+
+export function bookVersion(
+  spell: SpellEntry,
+  book: Pick<Spellbook, 'edition'>,
+  catalog: SpellbookCatalog | null,
+): SpellEntry {
+  return catalog ? spellForEdition(spell, catalog.spells, book.edition) : spell;
+}
+
+export function defaultClassFor(
+  spell: SpellEntry,
+  book: Spellbook,
+  catalog: SpellbookCatalog | null,
+): string {
+  const caster = bookContext(catalog, book).casters.find((item) =>
+    onSpellList(
+      spell,
+      item.profile!.listClass,
+      englishName(item.cls!),
+      item.subclassName,
+      item.profile!.spellList,
+    ),
+  );
+  return caster?.entry.classId ?? '';
 }

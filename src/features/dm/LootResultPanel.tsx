@@ -18,6 +18,7 @@ import {
 } from './lootFiles';
 import { knownLootValue, snapshotItem, splitLootValue } from './lootGenerator';
 import { useLootStore } from './lootStore';
+import { SendToTreasury } from '@/features/treasury/SendToTreasury';
 
 interface Props {
   result: LootResult;
@@ -362,6 +363,7 @@ export function LootResultPanel({
           <Download size={16} aria-hidden="true" />
           {t('dm.loot.download')}
         </Button>
+        <SendToTreasury key={result.id} result={result} catalog={catalog} />
       </div>
     </section>
   );

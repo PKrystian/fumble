@@ -6,7 +6,11 @@ import { parseSoundboardFile, soundboardBackup } from './files';
 import { translate } from '@/i18n/translate';
 
 const track = { id: 'one', name: 'Rain', videoId: 'jNQXAC9IVRw', category: 'custom' };
-const data = { tracks: [track], categories: [{ id: 'custom', name: null }] };
+const data = {
+  tracks: [track],
+  categories: [{ id: 'custom', name: null }],
+  effects: [],
+};
 const backup = (state: unknown = data, version = 6) => ({ state, version });
 describe('soundboard validation and migration', () => {
   it('rejects malformed, duplicated and orphaned entries without changing the input', () => {
@@ -46,11 +50,43 @@ describe('soundboard validation and migration', () => {
       { state: data },
       { state: data, version: '6' },
       backup(data, -1),
-      backup(data, 7),
+      backup(data, 8),
       backup(data, 0.5),
     ])
       expect(isSoundboardBackup(value)).toBe(false);
     expect(data.tracks).toEqual([track]);
+  });
+  it('validates YouTube sound effects and adds an empty list to older snapshots', () => {
+    const effect = { id: 'boom', name: 'Boom', videoId: track.videoId, start: 5 };
+    const current = {
+      ...data,
+      effects: [effect, { ...effect, id: 'loop', end: 9, loop: true }],
+    };
+    expect(readSoundboardData(current, 7)).toEqual(current);
+    expect(
+      readSoundboardData({ tracks: [track], categories: data.categories }, 6).effects,
+    ).toEqual([]);
+    for (const effects of [
+      null,
+      [effect, effect],
+      [{ ...effect, videoId: 'bad' }],
+      [{ ...effect, name: ' ' }],
+      [{ ...effect, start: -1 }],
+      [{ ...effect, start: 1.5 }],
+      [{ ...effect, start: 43201 }],
+      [{ ...effect, end: 5 }],
+      [{ ...effect, end: 'later' }],
+      [{ ...effect, loop: 'yes' }],
+      [{ ...effect, extra: true }],
+      ['boom'],
+    ])
+      expect(
+        () => readSoundboardData({ ...data, effects }, 7),
+        JSON.stringify(effects),
+      ).toThrow('backup-invalid-data');
+    expect(() =>
+      readSoundboardData({ tracks: [track], categories: data.categories }, 7),
+    ).toThrow('backup-invalid-data');
   });
   it('preserves current metadata and playlist-only sources', () => {
     const value = {

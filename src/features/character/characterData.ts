@@ -1,6 +1,13 @@
 import {
   ABILITY_KEYS,
+  BONUS_KEYS,
+  COMPANION_KINDS,
+  CHARGE_RESETS,
+  DOWNTIME_KINDS,
+  CONDITION_IDS,
+  WEAPON_ABILITIES,
   LEGACY_SYNC,
+  RESOURCE_RESETS,
   SYNCED_FIELDS,
   createCharacter,
   uid,
@@ -48,12 +55,56 @@ const shape =
 const ability = oneOf(...ABILITY_KEYS);
 const named = { id: text, name: text, notes: text };
 
+const inventoryItem: Check = shape({
+  ...named,
+  quantity: number,
+  itemId: optional(text),
+  armorType: optional(oneOf('light', 'medium', 'heavy', 'shield')),
+  baseAc: optional(number),
+  equipped: optional(boolean),
+  attunement: optional(boolean),
+  attuned: optional(boolean),
+  weight: optional(number),
+  containerId: optional(text),
+  container: optional(boolean),
+  weightless: optional(boolean),
+  charges: optional(
+    shape({
+      max: number,
+      used: number,
+      reset: oneOf(...CHARGE_RESETS),
+      regain: optional(text),
+    }),
+  ),
+  bonuses: optional(
+    shape(Object.fromEntries(BONUS_KEYS.map((key) => [key, optional(number)]))),
+  ),
+  weapon: optional(
+    shape({
+      damage: text,
+      damageType: text,
+      ability: oneOf(...WEAPON_ABILITIES),
+      ranged: boolean,
+      finesse: boolean,
+      proficient: boolean,
+      range: text,
+      properties: text,
+      mastery: text,
+    }),
+  ),
+});
+
+export function isInventoryItem(value: unknown): boolean {
+  return inventoryItem(value);
+}
+
 const characterFields: Record<string, Check> = {
   id: text,
   name: text,
   className: text,
   subclass: text,
   level: number,
+  multiclass: list(shape({ id: text, className: text, subclass: text, level: number })),
   species: text,
   background: text,
   portrait: text,
@@ -102,18 +153,16 @@ const characterFields: Record<string, Check> = {
   manualFields: list(oneOf(...SYNCED_FIELDS)),
   currency: shape({ cp: number, sp: number, ep: number, gp: number, pp: number }),
   actions: list(shape(named)),
-  inventory: list(
+  inventory: list(inventoryItem),
+  features: list(
     shape({
       ...named,
-      quantity: number,
-      itemId: optional(text),
-      armorType: optional(oneOf('light', 'medium', 'heavy', 'shield')),
-      baseAc: optional(number),
-      equipped: optional(boolean),
+      source: text,
+      auto: optional(boolean),
+      featId: optional(text),
+      boonId: optional(text),
+      optionId: optional(text),
     }),
-  ),
-  features: list(
-    shape({ ...named, source: text, auto: optional(boolean), featId: optional(text) }),
   ),
   weaponProficiencies: text,
   armorProficiencies: text,
@@ -121,7 +170,42 @@ const characterFields: Record<string, Check> = {
   languages: text,
   defenses: text,
   conditions: text,
+  conditionIds: list(oneOf(...CONDITION_IDS)),
+  exhaustion: number,
   concentration: text,
+  resources: list(
+    shape({
+      id: text,
+      name: text,
+      max: number,
+      used: number,
+      reset: oneOf(...RESOURCE_RESETS),
+    }),
+  ),
+  companions: list(
+    shape({
+      ...named,
+      kind: oneOf(...COMPANION_KINDS),
+      monsterId: text,
+      ac: nullable(number),
+      hpCurrent: number,
+      hpMax: number,
+      speed: text,
+      initiativeBonus: nullable(number),
+    }),
+  ),
+  activeForm: nullable(text),
+  downtime: list(
+    shape({
+      ...named,
+      kind: oneOf(...DOWNTIME_KINDS),
+      days: number,
+      done: number,
+      cost: number,
+      itemId: optional(text),
+      added: optional(boolean),
+    }),
+  ),
   notes: text,
   createdAt: number,
   updatedAt: number,

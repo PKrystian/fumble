@@ -3,6 +3,8 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useRollStore } from '@/features/dice/rollStore';
 import { useSessionStore } from '@/features/session-log/store';
+import { defaultStatgen } from '@/features/statgen/model';
+import { useStatgenStore } from '@/features/statgen/store';
 import { createCharacter, setSpellSlot, type Character } from './model';
 import {
   AbilityScoresPanel,
@@ -14,8 +16,8 @@ import {
   SessionLogQuickPanel,
   SkillsPanel,
   SpellcastingPanel,
-  TrackingPanel,
 } from './sections';
+import { TrackingPanel } from './TrackingPanel';
 import { useSheetRollMode } from './rolls';
 import { SheetHarness } from './sheetTestHarness';
 import { currentCharacter } from './sheetTestState';
@@ -49,9 +51,18 @@ vi.mock('./compendiumSync', async (importOriginal) => {
       { name: 'Illusionist', source: 'XPHB', features: [] },
     ],
   };
+  const english: Record<string, { name: string; primaryAbility: string }> = {
+    wizard: { name: 'Wizard', primaryAbility: 'Intelligence' },
+    barbarian: { name: 'Barbarian', primaryAbility: 'Strength or Constitution' },
+  };
   return {
     ...actual,
     useClassEntry: (id: string) => (id === 'wizard' ? cls : undefined),
+    useClassEntryPair: (id: string) => ({
+      localized: english[id],
+      english: english[id],
+      ready: true,
+    }),
   };
 });
 
@@ -161,6 +172,82 @@ describe('character sheet sections', () => {
     expect(currentCharacter().portrait).toBe('');
   });
 
+  it('adds, edits and removes extra classes for multiclassing', () => {
+    mount(IdentityHeader, {
+      ...createCharacter('Hero'),
+      className: 'wizard',
+      level: 3,
+      abilities: { str: 8, dex: 10, con: 8, int: 10, wis: 10, cha: 10 },
+    });
+    expect(screen.getByText(/Add another class to take levels in it/)).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Add a class' }));
+    expect(currentCharacter()).toMatchObject({
+      level: 4,
+      multiclass: [{ className: '', subclass: '', level: 1 }],
+    });
+    expect(screen.getByText('Character level: 4')).toBeVisible();
+    expect(screen.getByRole('textbox', { name: 'Class level' })).toHaveValue('3');
+    expect(
+      screen.getByText('Wizard needs Intelligence of 13 or higher for multiclassing.'),
+    ).toBeVisible();
+
+    const extra = screen.getByRole('combobox', { name: 'Class 2' });
+    fireEvent.change(extra, { target: { value: 'wizard' } });
+    fireEvent.change(screen.getAllByRole('combobox', { name: 'Tradition' })[1]!, {
+      target: { value: 'Illusionist|XPHB' },
+    });
+    expect(currentCharacter().multiclass[0]).toMatchObject({
+      className: 'wizard',
+      subclass: 'Illusionist|XPHB',
+    });
+    fireEvent.change(extra, { target: { value: 'barbarian' } });
+    expect(currentCharacter().multiclass[0]).toMatchObject({
+      className: 'barbarian',
+      subclass: '',
+    });
+    expect(
+      screen.getByText(
+        'Wizard needs Intelligence of 13 or higher for multiclassing. Barbarian needs Strength or Constitution of 13 or higher for multiclassing.',
+      ),
+    ).toBeVisible();
+    fireEvent.change(screen.getByRole('textbox', { name: 'Level' }), {
+      target: { value: '3' },
+    });
+    expect(currentCharacter().level).toBe(6);
+    fireEvent.change(screen.getByRole('textbox', { name: 'Class level' }), {
+      target: { value: '5' },
+    });
+    expect(currentCharacter()).toMatchObject({ level: 8, multiclass: [{ level: 3 }] });
+    fireEvent.click(screen.getByRole('button', { name: 'Remove class 2' }));
+    expect(currentCharacter()).toMatchObject({ level: 5, multiclass: [] });
+    expect(screen.getByRole('textbox', { name: 'Level' })).toHaveValue('5');
+  });
+
+  it('keeps multiclassing closed without a class or at level 20', () => {
+    const { unmount } = mount(IdentityHeader);
+    expect(screen.getByRole('button', { name: 'Add a class' })).toBeDisabled();
+    unmount();
+    mount(IdentityHeader, {
+      ...createCharacter('Hero'),
+      className: 'wizard',
+      level: 20,
+      abilities: { str: 13, dex: 10, con: 10, int: 13, wis: 10, cha: 10 },
+      multiclass: [
+        { id: 'b', className: 'barbarian', subclass: '', level: 2 },
+        { id: 'w', className: '', subclass: '', level: 1 },
+      ],
+    });
+    expect(screen.getByRole('button', { name: 'Add a class' })).toBeDisabled();
+    expect(screen.queryByText(/needs/)).toBeNull();
+    fireEvent.change(screen.getByRole('combobox', { name: 'Class 3' }), {
+      target: { value: 'wizard' },
+    });
+    expect(currentCharacter().multiclass).toEqual([
+      { id: 'b', className: 'barbarian', subclass: '', level: 2 },
+      { id: 'w', className: 'wizard', subclass: '', level: 1 },
+    ]);
+  });
+
   it('collapses identity details on narrow screens once a class is set', () => {
     setWide(false);
     const character = { ...createCharacter('Hero'), className: 'wizard' };
@@ -175,6 +262,26 @@ describe('character sheet sections', () => {
       screen.getByRole('button', { name: 'Name, class, species, and background' }),
     );
     expect(screen.queryByRole('textbox', { name: 'Name' })).toBeNull();
+  });
+
+  it('takes ability scores from the generator', () => {
+    useStatgenStore.setState({
+      ...defaultStatgen(),
+      method: 'manual',
+      manual: { str: 16, dex: 14, con: 13, int: 12, wis: 10, cha: 8 },
+    });
+    mount((props) => <AbilityScoresPanel {...props} />);
+    fireEvent.click(screen.getByRole('button', { name: 'From the generator' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Replace scores' }));
+    expect(currentCharacter().abilities).toEqual({
+      str: 16,
+      dex: 14,
+      con: 13,
+      int: 12,
+      wis: 10,
+      cha: 8,
+    });
+    useStatgenStore.setState(defaultStatgen());
   });
 
   it('edits ability scores and rolls checks and saves through the shared dock', () => {
@@ -312,8 +419,7 @@ describe('character sheet sections', () => {
       ['Armor', 'Light'],
       ['Weapons', 'Simple'],
       ['Languages', 'Common'],
-      ['Concentration', 'Bless'],
-      ['Active Conditions', 'Poisoned'],
+      ['Other conditions and effects', 'Poisoned'],
       ['Resistances / Immunities', 'Fire'],
     ]) {
       fireEvent.change(screen.getByRole('textbox', { name: name! }), {
@@ -324,7 +430,6 @@ describe('character sheet sections', () => {
       armorProficiencies: 'Light',
       weaponProficiencies: 'Simple',
       languages: 'Common',
-      concentration: 'Bless',
       conditions: 'Poisoned',
       defenses: 'Fire',
     });

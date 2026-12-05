@@ -5,6 +5,7 @@ import { Button, TextInput } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
 import { ENCOUNTER_LIMIT, ENCOUNTER_NAME_LIMIT } from './encounterModel';
 import { useEncounterStore } from './encounterStore';
+import { ShareButton } from '@/features/share/ShareButton';
 
 export function EncounterLibrary({
   valid,
@@ -114,6 +115,11 @@ export function EncounterLibrary({
                 >
                   {t('encounter.duplicate')}
                 </Button>
+                <ShareButton
+                  size="sm"
+                  label={t('share.buttonNamed', { name: row.name })}
+                  entry={{ kind: 'encounter', data: row }}
+                />
                 <Button
                   size="sm"
                   variant="danger"

@@ -1,11 +1,11 @@
 import { useMemo, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Plus, Shuffle } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Plus, Shuffle, Sparkles } from 'lucide-react';
 import {
   canonicalHabitat,
   localizeCompendiumValue,
 } from '@/data/compendium/localizeValue';
 import { normalizeSearchText } from '@/data/compendium/searchText';
-import { sourceName } from '@/data/compendium/sources';
+import { isAdventureSource, sourceName } from '@/data/compendium/sources';
 import { OriginalName } from '@/features/ui/OriginalName';
 import { Button, SearchField, Select } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
@@ -17,7 +17,15 @@ import {
   MISSING_HABITAT,
   type EncounterCreature,
 } from './encounterModel';
-import { pickRandomMonster, XP_BY_CR } from './xp';
+import { confirmDialog } from '@/features/ui/confirmStore';
+import {
+  ENCOUNTER_STYLES,
+  generateEncounter,
+  pickRandomMonster,
+  XP_BY_CR,
+  type EncounterStyle,
+  type GeneratedGroup,
+} from './xp';
 import type { useEncounterCatalog } from './useEncounterCatalog';
 
 const PAGE_SIZE = 10;
@@ -29,6 +37,9 @@ interface Props {
   remaining: number | null;
   add: (creature: EncounterCreature) => boolean;
   randomCost: (creature: EncounterCreature) => number | null;
+  budget: number | null;
+  hasMonsters: boolean;
+  generate: (picks: GeneratedGroup<EncounterCreature>[]) => void;
 }
 
 function CreatureResult({
@@ -71,12 +82,24 @@ function CreatureResult({
   );
 }
 
-export function EncounterCatalog({ catalog, retry, remaining, add, randomCost }: Props) {
+export function EncounterCatalog({
+  catalog,
+  retry,
+  remaining,
+  add,
+  randomCost,
+  budget,
+  hasMonsters,
+  generate,
+}: Props) {
   const { t, locale } = useT();
   const { params, update } = useUrlSearchState();
   const { status, rows, items, mode } = catalog;
   const searchRef = useRef<HTMLInputElement>(null);
   const [randomFailed, setRandomFailed] = useState<string | null>(null);
+  const [style, setStyle] = useState<EncounterStyle>('mixed');
+  const [generateFailed, setGenerateFailed] = useState(false);
+  const [adventures, setAdventures] = useState(false);
   const query = params.get('q') ?? '';
   const term = normalizeSearchText(query.trim());
   const monsterId = params.get('monster');
@@ -161,6 +184,28 @@ export function EncounterCatalog({ catalog, retry, remaining, add, randomCost }:
     );
     if (candidate) addResult(candidate);
     else setRandomFailed(randomKey);
+  };
+
+  const build = async () => {
+    if (
+      hasMonsters &&
+      !(await confirmDialog(t('encounter.generateReplace'), {
+        confirmLabel: t('encounter.generateConfirm'),
+        initialFocus: 'cancel',
+      }))
+    )
+      return;
+    const picks = generateEncounter(
+      filtered.flatMap(({ creature, kind }) =>
+        creature.xp && (adventures || !isAdventureSource(creature.source))
+          ? [{ item: creature, xp: creature.xp, kind }]
+          : [],
+      ),
+      budget!,
+      style,
+    );
+    setGenerateFailed(!picks.length);
+    if (picks.length) generate(picks);
   };
 
   return (
@@ -272,6 +317,58 @@ export function EncounterCatalog({ catalog, retry, remaining, add, randomCost }:
             {t('encounter.randomMonsterUnavailable')}
           </p>
         )}
+        <fieldset className="flex flex-col gap-2 rounded-lg border border-ink-700 p-3">
+          <legend className="px-1 text-sm font-semibold text-ink-100">
+            {t('encounter.generateTitle')}
+          </legend>
+          <div className="flex flex-wrap items-end gap-2">
+            <label className="min-w-0">
+              <span className="field-label">{t('encounter.style')}</span>
+              <Select
+                value={style}
+                onChange={(event) => {
+                  setStyle(event.target.value as EncounterStyle);
+                  setGenerateFailed(false);
+                }}
+              >
+                {ENCOUNTER_STYLES.map((value) => (
+                  <option key={value} value={value}>
+                    {t(`encounter.styles.${value}`)}
+                  </option>
+                ))}
+              </Select>
+            </label>
+            <Button
+              variant="primary"
+              disabled={status !== 'ready' || budget === null}
+              onClick={() => void build()}
+            >
+              <Sparkles size={16} aria-hidden="true" /> {t('encounter.generate')}
+            </Button>
+          </div>
+          <label className="flex min-h-10 items-center gap-2 text-sm text-ink-300">
+            <input
+              type="checkbox"
+              className="accent-arcane-500"
+              checked={adventures}
+              onChange={(event) => {
+                setAdventures(event.target.checked);
+                setGenerateFailed(false);
+              }}
+            />
+            {t('encounter.generateAdventures')}
+          </label>
+          <p className="text-xs text-ink-300">
+            {t(
+              budget === null ? 'encounter.randomNeedsBudget' : 'encounter.generateHint',
+            )}
+          </p>
+          {generateFailed && (
+            <p role="status" className="notice">
+              {t('encounter.generateFailed')}
+            </p>
+          )}
+        </fieldset>
       </div>
       {status === 'loading' && (
         <p role="status" className="notice">

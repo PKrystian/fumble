@@ -1,14 +1,26 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Search, Trash2, UserPlus } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Dices,
+  Flame,
+  Search,
+  Trash2,
+  UserPlus,
+} from 'lucide-react';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { Button, IconButton } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
+import { AreaEffectDialog } from './AreaEffectDialog';
+import { CombatAlerts } from './CombatAlerts';
 import { CombatantForm } from './CombatantForm';
 import { CombatantRow } from './CombatantRow';
 import { InitiativeDataControls } from './InitiativeDataControls';
 import { InitiativeDialog } from './InitiativeDialog';
+import { InitiativeRollDialog } from './InitiativeRollDialog';
+import { PlayerScreenControls } from './PlayerScreenControls';
 import { CharacterPicker, CombatantPicker } from './InitiativePickers';
 import { INITIATIVE_KEY, sortCombatants } from './model';
 import { useInitiativeStore } from './store';
@@ -32,7 +44,10 @@ export function InitiativeTrackerPage() {
     undo,
     moveTie,
   } = state;
-  const [dialog, setDialog] = useState<'roster' | 'find' | { edit: string } | null>(null);
+  const [dialog, setDialog] = useState<
+    'roster' | 'find' | 'roll' | 'area' | { edit: string } | null
+  >(null);
+  const [applied, setApplied] = useState<number | null>(null);
   const [manualOpen, setManualOpen] = useState(combatants.length === 0);
   const manualSummary = useRef<HTMLElement>(null);
   const recovery = useRef<HTMLDetailsElement>(null);
@@ -161,6 +176,8 @@ export function InitiativeTrackerPage() {
         )}
       </section>
 
+      <CombatAlerts combatants={sorted} blocked={blocked} />
+
       <InitiativeDataControls disclosure={recovery} />
 
       <section className="space-y-3" aria-labelledby="initiative-add-title">
@@ -195,6 +212,20 @@ export function InitiativeTrackerPage() {
           </h2>
           {sorted.length > 0 && (
             <div className="flex flex-wrap items-center gap-2">
+              <Button size="sm" onClick={() => setDialog('roll')}>
+                <Dices size={16} aria-hidden="true" />
+                {t('initiative.rollTitle')}
+              </Button>
+              <Button
+                size="sm"
+                onClick={() => {
+                  setApplied(null);
+                  setDialog('area');
+                }}
+              >
+                <Flame size={16} aria-hidden="true" />
+                {t('initiative.area.title')}
+              </Button>
               <Button size="sm" onClick={() => setDialog('find')}>
                 <Search size={16} aria-hidden="true" />
                 {t('initiative.findCombatant')}
@@ -211,6 +242,11 @@ export function InitiativeTrackerPage() {
             </div>
           )}
         </div>
+        {applied !== null && (
+          <p className="notice" role="status">
+            {t('initiative.area.applied', { count: applied })}
+          </p>
+        )}
         {undoData && (
           <div className="notice flex flex-wrap items-center gap-2">
             <span role="status">{t('initiative.removed')}</span>
@@ -254,6 +290,8 @@ export function InitiativeTrackerPage() {
         )}
       </section>
 
+      <PlayerScreenControls />
+
       {dialog === 'find' && (
         <CombatantPicker
           combatants={sorted}
@@ -263,6 +301,20 @@ export function InitiativeTrackerPage() {
             focusRow(id);
           }}
         />
+      )}
+      {dialog === 'area' && (
+        <AreaEffectDialog
+          combatants={sorted}
+          blocked={blocked}
+          onClose={close}
+          onApplied={(count) => {
+            close();
+            setApplied(count);
+          }}
+        />
+      )}
+      {dialog === 'roll' && (
+        <InitiativeRollDialog combatants={sorted} blocked={blocked} onClose={close} />
       )}
       {dialog === 'roster' && (
         <CharacterPicker

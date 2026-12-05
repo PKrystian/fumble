@@ -20,6 +20,7 @@ const picks = vi.hoisted(() => ({
   },
   trinket: { id: 'rope', name: 'Rope', type: '', rarity: 'common', ac: '' },
   feats: { id: 'alert', name: 'Alert' },
+  boons: { id: 'blessing-of-health', name: 'Blessing of Health', boonType: 'Blessing' },
 }));
 
 vi.mock('./CompendiumPicker', () => ({
@@ -29,7 +30,7 @@ vi.mock('./CompendiumPicker', () => ({
     onPick,
     describe,
   }: {
-    categoryId: 'spells' | 'items' | 'feats';
+    categoryId: 'spells' | 'items' | 'feats' | 'boons';
     label: string;
     onPick: (item: unknown) => void;
     describe?: (item: unknown) => string;
@@ -93,6 +94,8 @@ describe('SheetTabs', () => {
       'aria-selected',
       'true',
     );
+    fireEvent.click(screen.getByRole('tab', { name: 'Downtime' }));
+    expect(screen.getByText('No downtime projects yet.')).toBeInTheDocument();
   });
 
   it('opens the tab named in the URL and edits notes', () => {
@@ -212,6 +215,73 @@ describe('SheetTabs', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Remove Torch' }));
     fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
     expect(currentCharacter().inventory).toHaveLength(3);
+  });
+
+  it('tracks attunement and warns past the limit', () => {
+    const owner = createCharacter('Hero');
+    owner.inventory = [
+      ...['a', 'b', 'c', 'd'].map((id) => ({
+        id,
+        name: `Ring ${id}`,
+        notes: '',
+        quantity: 1,
+        itemId: id,
+        attunement: true,
+        attuned: id !== 'd',
+      })),
+      { id: 'rope', name: 'Rope', notes: '', quantity: 1, itemId: 'rope' },
+      {
+        id: 'old',
+        name: 'Old charm',
+        notes: '',
+        quantity: 1,
+        itemId: 'old',
+        attuned: true,
+      },
+    ];
+    mount(owner, '/character/x?tab=inventory');
+    expect(screen.queryByRole('checkbox', { name: 'Attuned to Rope' })).toBeNull();
+    expect(
+      screen.getByText(
+        'Attuned to 4 items. A character can be attuned to at most 3 magic items at a time.',
+      ),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Attuned to Old charm' }));
+    expect(screen.getByText('Attuned to 3 of 3 magic items.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Attuned to Ring d' }));
+    expect(currentCharacter().inventory[3]!.attuned).toBe(true);
+    for (const id of ['a', 'b', 'c', 'd'])
+      fireEvent.click(screen.getByRole('checkbox', { name: `Attuned to Ring ${id}` }));
+    expect(screen.queryByText(/magic items/)).toBeNull();
+  });
+
+  it('adds boons and links compendium features', () => {
+    const owner = createCharacter('Hero');
+    owner.features = [
+      { id: 'o', name: 'Gift', source: 'Gift', notes: '', optionId: 'gift' },
+      { id: 'p', name: 'Plain', source: '', notes: '' },
+    ];
+    mount(owner, '/character/x?tab=features');
+    expect(screen.getByText('Blessing')).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Add a boon or blessing from the compendium...',
+      }),
+    );
+    expect(currentCharacter().features[2]).toMatchObject({
+      name: 'Blessing of Health',
+      source: 'Blessing',
+      boonId: 'blessing-of-health',
+    });
+    expect(
+      screen.getByRole('link', { name: 'Open Gift in the compendium' }),
+    ).toHaveAttribute('href', '/compendium/charoptions/gift/');
+    expect(
+      screen.getByRole('link', { name: 'Open Blessing of Health in the compendium' }),
+    ).toHaveAttribute('href', '/compendium/boons/blessing-of-health/');
+    expect(
+      screen.queryByRole('link', { name: 'Open Plain in the compendium' }),
+    ).toBeNull();
   });
 
   it('separates synchronized and personal features', () => {

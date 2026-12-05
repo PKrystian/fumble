@@ -285,6 +285,7 @@ describe('data management page', () => {
         },
       ],
       categories: [{ id: 'custom', name: null }],
+      effects: [],
     };
     useSoundboardStore.setState(current);
     const previous = localStorage.getItem('fumble-soundboard');

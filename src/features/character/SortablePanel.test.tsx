@@ -79,7 +79,7 @@ describe('sortable sheet panels', () => {
     expect(screen.getByRole('menuitem', { name: 'Move up' })).toBeDisabled();
     fireEvent.click(screen.getByRole('menuitem', { name: 'Move down' }));
     expect(useLayoutStore.getState().mobileOrder.slice(0, 2)).toEqual([
-      'combat',
+      'resources',
       'hitPoints',
     ]);
     expect(onMoved).toHaveBeenLastCalledWith('Hit Points moved to position 2.');

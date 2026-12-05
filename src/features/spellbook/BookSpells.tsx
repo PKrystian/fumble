@@ -6,7 +6,6 @@ import { Button, IconButton, ToggleChip } from '@/features/ui/primitives';
 import { OriginalName } from '@/features/ui/OriginalName';
 import { Link } from '@/i18n/path';
 import { useT } from '@/i18n/useT';
-import type { CastingProfile, GrantedSpell } from './casting';
 import type { Spellbook, SpellbookSpell } from './model';
 import { useSpellbookStore } from './store';
 
@@ -16,8 +15,11 @@ export interface BookRow {
   level: number;
   entry: SpellEntry | undefined;
   own: SpellbookSpell | undefined;
-  granted: GrantedSpell['origin'] | undefined;
+  granted: string | undefined;
   offList: boolean;
+  extra: boolean;
+  preparing: boolean;
+  classLabel: string | undefined;
 }
 
 export function SpellMeta({ entry }: { entry: SpellEntry | undefined }) {
@@ -61,16 +63,10 @@ export function SpellName({
 export function BookSpells({
   book,
   rows,
-  profile,
-  subclassLabel,
-  classLabel,
   onBrowse,
 }: {
   book: Spellbook;
   rows: BookRow[];
-  profile: CastingProfile | null;
-  classLabel: string;
-  subclassLabel: string;
   onBrowse: () => void;
 }) {
   const { t, locale } = useT();
@@ -78,9 +74,9 @@ export function BookSpells({
   const [removed, setRemoved] = useState<SpellbookSpell | null>(null);
   const [notice, setNotice] = useState('');
   const store = useSpellbookStore.getState;
-  const preparing = profile?.kind !== 'known';
+  const preparing = rows.some((row) => row.preparing && row.level > 0);
   const isPrepared = (row: BookRow) =>
-    row.level === 0 || Boolean(row.granted) || !preparing || Boolean(row.own?.prepared);
+    row.level === 0 || !row.preparing || Boolean(row.own?.prepared);
   const shown = rows.filter((row) => !preparedOnly || isPrepared(row));
   const collator = useMemo(
     () => new Intl.Collator(locale, { sensitivity: 'base' }),
@@ -183,10 +179,15 @@ export function BookSpells({
                         <SpellMeta entry={row.entry} />
                         {row.granted && (
                           <span className="badge border-arcane-500/50 text-arcane-300">
-                            {t('spellbook.spells.granted', {
-                              source:
-                                row.granted === 'class' ? classLabel : subclassLabel,
-                            })}
+                            {t('spellbook.spells.granted', { source: row.granted })}
+                          </span>
+                        )}
+                        {row.classLabel && (
+                          <span className="badge">{row.classLabel}</span>
+                        )}
+                        {row.extra && (
+                          <span className="badge border-arcane-500/50 text-arcane-300">
+                            {t('spellbook.spells.extra')}
                           </span>
                         )}
                         {row.offList && !row.granted && (
@@ -212,7 +213,7 @@ export function BookSpells({
                         </IconButton>
                       ) : (
                         <>
-                          {preparing && row.level > 0 && (
+                          {row.preparing && row.level > 0 && (
                             <ToggleChip
                               active={Boolean(row.own?.prepared)}
                               aria-label={t('spellbook.spells.prepare', {

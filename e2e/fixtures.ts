@@ -39,3 +39,15 @@ export async function chooseToolBackup(
   await page.getByRole('button', { name: button, exact: true }).click();
   await (await chooser).setFiles(file);
 }
+
+export async function createBlankCharacter(page: Page, locale: 'en' | 'pl' = 'en') {
+  const pl = locale === 'pl';
+  await page
+    .getByRole('button', { name: pl ? 'Nowa postać' : 'New Character' })
+    .first()
+    .click();
+  await page
+    .getByRole('button', { name: pl ? 'Pusta karta' : 'Blank sheet instead' })
+    .click();
+  await expect(page).toHaveURL(/\/character\/[a-f0-9-]+\/$/);
+}

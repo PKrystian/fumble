@@ -33,14 +33,20 @@ import { TrackCard } from './TrackCard';
 import { SoundboardDialog } from './SoundboardDialog';
 import { CategoryManager } from './CategoryManager';
 import { SoundboardPlayer } from './SoundboardPlayer';
-import type { SoundboardCategory, SoundboardData, Track } from './validation';
+import { SoundEffectsPanel } from './effects/SoundEffectsPanel';
+import type {
+  SoundboardCategory,
+  SoundboardData,
+  SoundEffect,
+  Track,
+} from './validation';
 
 const PAGE_SIZE = 50;
 export function SoundboardPage() {
   const { t, locale } = useT();
   useSeo(t('seo.pageTitles.soundboard'), t('seo.pageDescriptions.soundboard'), false);
   const state = useSoundboardStore();
-  const { tracks, categories } = state;
+  const { tracks, categories, effects } = state;
   const saved = useSoundboardSaveStatus();
   const { params, update } = useUrlSearchState();
   const [query, setQuery] = useState('');
@@ -86,9 +92,10 @@ export function SoundboardPage() {
     setAdded(null);
     action();
   };
-  const snapshot = () => ({
+  const snapshot = (): SoundboardData => ({
     tracks: useSoundboardStore.getState().tracks,
     categories: useSoundboardStore.getState().categories,
+    effects: useSoundboardStore.getState().effects,
   });
   const download = (original = false) => {
     try {
@@ -138,6 +145,19 @@ export function SoundboardPage() {
     setUndo(previous);
     if (category === item.id) update({ category: null });
     setFeedback(t('soundboard.removed', { name: categoryName(item, t) }));
+  };
+  const removeEffect = async (effect: SoundEffect) => {
+    if (
+      !(await confirm(
+        t('soundboard.effects.removeConfirm', { name: effect.name }),
+        t('common.delete'),
+      ))
+    )
+      return;
+    const previous = snapshot();
+    state.removeEffect(effect.id);
+    setUndo(previous);
+    setFeedback(t('soundboard.removed', { name: effect.name }));
   };
   const reset = async (examples: boolean) => {
     if (
@@ -284,6 +304,18 @@ export function SoundboardPage() {
               onStop={() => setActiveId(null)}
             />
           )}
+          <SoundEffectsPanel
+            effects={effects}
+            onAdd={(effect) => {
+              mutate(() => state.addEffect(effect));
+              setFeedback(t('soundboard.effects.added', { name: effect.name }));
+            }}
+            onUpdate={(id, effect) => {
+              mutate(() => state.updateEffect(id, effect));
+              setFeedback(t('soundboard.updated', { name: effect.name }));
+            }}
+            onRemove={(effect) => void removeEffect(effect)}
+          />
           {addedTrack && (
             <Button
               className="mb-4"

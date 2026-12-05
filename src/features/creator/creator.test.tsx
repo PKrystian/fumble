@@ -1,0 +1,582 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { useCharacterStore } from '@/features/character/store';
+import { clearSpellbookCatalog } from '@/features/spellbook/catalog';
+import { generatedItems } from '@/features/spellbook/testCatalog';
+import { defaultStatgen } from '@/features/statgen/model';
+import { useStatgenStore } from '@/features/statgen/store';
+import { useDialogStore } from '@/features/ui/confirmStore';
+import { CreatorPage } from './CreatorPage';
+import { loadCreatorData } from './data';
+import { CREATOR_KEY, emptyDraft } from './model';
+import { useCreatorStore } from './store';
+
+const mocks = vi.hoisted(() => ({ fail: false }));
+
+vi.mock('@/features/compendium/categories', async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import('@/features/compendium/categories')>();
+  return {
+    ...actual,
+    getCategory: (id: string) => {
+      const category = actual.getCategory(id);
+      return (
+        category && {
+          ...category,
+          load: () =>
+            mocks.fail
+              ? Promise.reject(new Error('offline'))
+              : Promise.resolve(generatedItems(id)),
+        }
+      );
+    },
+  };
+});
+
+function Location() {
+  const location = useLocation();
+  return <span data-testid="location">{location.pathname}</span>;
+}
+
+function mount(path = '/character/new') {
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <Routes>
+        <Route path="/character/new" element={<CreatorPage />} />
+        <Route path="/pl/character/new" element={<CreatorPage />} />
+        <Route path="*" element={null} />
+      </Routes>
+      <Location />
+    </MemoryRouter>,
+  );
+}
+
+const store = () => useCreatorStore.getState();
+const next = () => fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+const radio = (name: RegExp) => screen.getByRole('radio', { name });
+const step = (name: string) =>
+  fireEvent.click(
+    within(screen.getByRole('navigation', { name: 'Creator steps' })).getByRole(
+      'button',
+      {
+        name: new RegExp(`^(\\d+ )?${name}`),
+      },
+    ),
+  );
+const check = (...names: string[]) => {
+  for (const name of names)
+    fireEvent.click(
+      screen.getByRole('checkbox', { name: new RegExp(`^${name}($|[^a-z])`) }),
+    );
+};
+
+beforeEach(() => {
+  vi.stubGlobal('fetch', async (url: string) => ({
+    ok: true,
+    json: async () => JSON.parse(readFileSync(join(process.cwd(), url), 'utf8')),
+  }));
+  localStorage.clear();
+  mocks.fail = false;
+  loadCreatorData.clear();
+  clearSpellbookCatalog();
+  act(() => store().reset());
+  useCharacterStore.setState({ characters: {}, order: [] });
+  useStatgenStore.setState(defaultStatgen());
+});
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+describe('character creator', () => {
+  it('builds a wizard through every step', async () => {
+    mount();
+    fireEvent.click(await screen.findByRole('radio', { name: /^Wizard/ }));
+    expect(screen.getByRole('button', { name: /Class complete/ })).toHaveAttribute(
+      'aria-current',
+      'step',
+    );
+    fireEvent.change(screen.getByLabelText('Starting level'), { target: { value: '3' } });
+    fireEvent.change(screen.getByLabelText('Wizard Subclass'), {
+      target: { value: 'Evoker|XPHB' },
+    });
+    expect(store().draft.subclass).toBe('Evoker|XPHB');
+    expect(screen.getByText('About Wizard')).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Starting level'), { target: { value: '1' } });
+    expect(store().draft.subclass).toBe('');
+    next();
+    expect(screen.getByRole('heading', { name: 'Background' })).toHaveFocus();
+    expect(screen.queryByRole('radio', { name: /^House Orien Heir/ })).toBeNull();
+    fireEvent.click(screen.getByLabelText(/Show options from books other than/));
+    expect(radio(/^House Orien Heir/)).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Search backgrounds'), {
+      target: { value: 'zzz' },
+    });
+    expect(screen.getByText('Nothing matches this search.')).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Search backgrounds'), {
+      target: { value: 'sag' },
+    });
+    fireEvent.click(radio(/^Sage/));
+    fireEvent.change(screen.getByLabelText('Search backgrounds'), {
+      target: { value: 'zzz' },
+    });
+    expect(radio(/^Sage/)).toBeChecked();
+    fireEvent.click(screen.getByRole('button', { name: 'Clear search' }));
+    fireEvent.change(screen.getByLabelText('Increase by 2'), {
+      target: { value: 'int' },
+    });
+    fireEvent.change(screen.getByLabelText('Increase by 1'), {
+      target: { value: 'con' },
+    });
+    fireEvent.change(screen.getByLabelText('Increase by 2'), {
+      target: { value: 'con' },
+    });
+    expect(store().draft).toMatchObject({ plus2: 'con', plus1: null });
+    fireEvent.change(screen.getByLabelText('Increase by 2'), {
+      target: { value: 'int' },
+    });
+    fireEvent.change(screen.getByLabelText('Increase by 1'), {
+      target: { value: 'con' },
+    });
+    fireEvent.click(screen.getByLabelText('+1 to all three'));
+    expect(screen.queryByLabelText('Increase by 2')).toBeNull();
+    fireEvent.click(screen.getByLabelText('+2 to one and +1 to another'));
+    fireEvent.change(screen.getByLabelText('Increase by 1'), { target: { value: '' } });
+    fireEvent.change(screen.getByLabelText('Increase by 2'), { target: { value: '' } });
+    expect(store().draft).toMatchObject({ plus2: null, plus1: null });
+    fireEvent.change(screen.getByLabelText('Increase by 2'), {
+      target: { value: 'int' },
+    });
+    fireEvent.change(screen.getByLabelText('Increase by 1'), {
+      target: { value: 'con' },
+    });
+    next();
+    fireEvent.click(radio(/^Elf/));
+    fireEvent.click(screen.getByLabelText('High Elf'));
+    check('Perception');
+    expect(screen.getByRole('checkbox', { name: /^Insight/ })).toBeDisabled();
+    next();
+    fireEvent.click(screen.getByRole('button', { name: 'Suggested for Wizard' }));
+    const row = (name: string) =>
+      screen.getByRole('row', { name: new RegExp(`^${name}`) });
+    expect(within(row('Intelligence')).getByText('17')).toBeInTheDocument();
+    expect(within(row('Intelligence')).getByText('+3')).toBeInTheDocument();
+    fireEvent.change(within(row('Strength')).getByRole('combobox'), {
+      target: { value: '' },
+    });
+    expect(within(row('Strength')).getAllByText('-')).toHaveLength(4);
+    fireEvent.click(screen.getByRole('button', { name: 'Point buy' }));
+    expect(screen.getByRole('status')).toHaveTextContent('27 of 27 points left');
+    expect(screen.getByRole('button', { name: 'Lower Strength' })).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Raise Strength' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Lower Strength' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Raise Strength' }));
+    expect(store().draft.pointBuy.str).toBe(9);
+    expect(screen.getByText(/Score costs:/)).toBeInTheDocument();
+    vi.spyOn(Math, 'random').mockReturnValue(0.5);
+    fireEvent.click(screen.getByRole('button', { name: 'Roll 4d6' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Roll scores' }));
+    expect(screen.getByText('Rolled: 12, 12, 12, 12, 12, 12')).toBeInTheDocument();
+    fireEvent.change(within(row('Dexterity')).getByRole('combobox'), {
+      target: { value: '0' },
+    });
+    expect(store().draft.rolledAssign.dex).toBe(0);
+    expect(screen.getByRole('button', { name: 'Roll again' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Manual' }));
+    fireEvent.change(screen.getByRole('textbox', { name: 'Charisma' }), {
+      target: { value: '18' },
+    });
+    expect(store().draft.manual.cha).toBe(18);
+    act(() =>
+      useStatgenStore.setState({
+        method: 'manual',
+        manual: { str: 2, dex: 30, con: 12, int: 12, wis: 12, cha: 12 },
+      }),
+    );
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Use scores from the Ability Score Generator' }),
+    );
+    expect(store().draft.manual).toMatchObject({ str: 3, dex: 20 });
+    fireEvent.click(screen.getByRole('button', { name: 'Standard array' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Suggested for Wizard' }));
+    next();
+    expect(
+      screen.getByText('From your background: Arcana, History.'),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText('Already proficient')).toHaveLength(2);
+    check('Insight', 'Nature', 'Nature', 'Investigation');
+    expect(screen.getByRole('checkbox', { name: /^Religion/ })).toBeDisabled();
+    fireEvent.click(screen.getAllByRole('radio', { name: /^Option A/ })[0]!);
+    fireEvent.click(screen.getAllByRole('radio', { name: /^Option B/ })[1]!);
+    expect(screen.getByText(/2 × Dagger/)).toBeInTheDocument();
+    check('Elvish', 'Draconic');
+    expect(screen.getByText('You know Common.')).toBeInTheDocument();
+    next();
+    expect(
+      screen.getByText(/You cast spells with Intelligence: save DC 13/),
+    ).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Search Cantrips'), {
+      target: { value: 'fire' },
+    });
+    check('Fire Bolt');
+    fireEvent.click(screen.getAllByRole('button', { name: 'Clear search' })[0]!);
+    check('Light', 'Mage Hand', 'Shield', 'Magic Missile', 'Sleep', 'Detect Magic');
+    expect(screen.getAllByText(/Concentration/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Ritual/).length).toBeGreaterThan(0);
+    next();
+    expect(screen.getByText('A name')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Create character' })).toBeDisabled();
+    fireEvent.change(screen.getByLabelText('Character name'), {
+      target: { value: 'Mira' },
+    });
+    expect(
+      screen.getByText('Everything is chosen. Create the character to open its sheet.'),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Elf, High Elf')).toBeInTheDocument();
+    expect(screen.getByText('Intelligence, save DC 13, attack +5')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Create character' }));
+    const [id] = useCharacterStore.getState().order;
+    expect(screen.getByTestId('location')).toHaveTextContent(`/character/${id}`);
+    expect(useCharacterStore.getState().characters[id!]).toMatchObject({
+      name: 'Mira',
+      className: 'wizard',
+      species: 'elf-xphb',
+      hp: { max: 8 },
+      languages: 'Common, Elvish, Draconic',
+    });
+    expect(useCharacterStore.getState().characters[id!]!.features[0]!.name).toBe(
+      'Lineage: High Elf',
+    );
+    expect(store().draft).toEqual(emptyDraft());
+  });
+
+  it('covers other classes, species, missing choices, and restarting', async () => {
+    mount();
+    fireEvent.click(await screen.findByRole('radio', { name: /^Fighter/ }));
+    fireEvent.change(screen.getByLabelText('Starting level'), { target: { value: '3' } });
+    fireEvent.change(screen.getByLabelText('Fighter Subclass'), {
+      target: { value: 'Champion|XPHB' },
+    });
+    step('Species');
+    fireEvent.click(radio(/^Human/));
+    fireEvent.click(screen.getByLabelText('Small'));
+    expect(
+      within(screen.getByRole('group', { name: /^Skill proficiency/ })).getAllByRole(
+        'checkbox',
+      ),
+    ).toHaveLength(18);
+    check('Stealth');
+    fireEvent.change(screen.getByLabelText('Origin feat'), {
+      target: { value: 'alert' },
+    });
+    expect(screen.getByText('About Alert')).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText(/Show options from books other than/));
+    fireEvent.click(radio(/^Boggart/));
+    fireEvent.click(radio(/^Tiefling.*ft\.$/));
+    fireEvent.click(screen.getByLabelText('Infernal'));
+    fireEvent.click(screen.getByLabelText('Small'));
+    step('Ability scores');
+    expect(
+      screen.getByText('Choose a background to add its ability score increases.'),
+    ).toBeInTheDocument();
+    step('Skills');
+    expect(screen.queryByText(/From your background/)).toBeNull();
+    step('Spells');
+    expect(
+      screen.getByText(
+        'Your class does not cast spells at this level. You can skip this step.',
+      ),
+    ).toBeInTheDocument();
+    step('Name');
+    expect(screen.getByText('Tiefling, Small, Infernal')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Go to Background' }));
+    expect(screen.getByRole('heading', { name: 'Background' })).toHaveFocus();
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    expect(store().draft.step).toBe('class');
+    expect(screen.getByRole('button', { name: 'Back' })).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Start over' }));
+    await act(async () => useDialogStore.getState().respond(false));
+    expect(store().draft.classId).toBe('fighter');
+    fireEvent.click(screen.getByRole('button', { name: 'Start over' }));
+    await act(async () => useDialogStore.getState().respond(true));
+    expect(store().draft).toEqual(emptyDraft());
+    step('Skills');
+    expect(
+      screen.getByText('Choose a class to see its skills and equipment.'),
+    ).toBeInTheDocument();
+    step('Name');
+    expect(screen.getAllByText('-').length).toBeGreaterThan(3);
+    fireEvent.click(screen.getByRole('button', { name: 'Blank sheet instead' }));
+    const [id] = useCharacterStore.getState().order;
+    expect(screen.getByTestId('location')).toHaveTextContent(`/character/${id}`);
+  });
+
+  it('creates characters from saved drafts with subclass spells and other lineages', async () => {
+    act(() =>
+      store().edit({
+        step: 'spells',
+        classId: 'druid',
+        level: 3,
+        subclass: 'Circle of the Land|XPHB',
+        backgroundId: 'sage',
+        plus2: 'wis',
+        plus1: 'con',
+        speciesId: 'elf',
+        lineage: 'Lorwyn',
+        arrayAssign: { str: 5, dex: 2, con: 1, int: 3, wis: 0, cha: 4 },
+        classSkills: ['animal-handling', 'nature'],
+        classEquipment: 'A',
+        backgroundEquipment: 'A',
+        languages: ['elvish', 'giant'],
+        name: 'Rowan',
+      }),
+    );
+    mount();
+    for (const group of await screen.findAllByRole('group', { name: /chosen$/ })) {
+      const max = Number(/of (\d+) chosen/.exec(group.textContent!)![1]);
+      within(group)
+        .getAllByRole('checkbox')
+        .slice(0, max)
+        .forEach((box) => fireEvent.click(box));
+    }
+    step('Skills');
+    expect(screen.getByText(/Druidic Focus/)).toBeInTheDocument();
+    expect(
+      screen.getByText('You know Common. Your class also teaches you Druidic.'),
+    ).toBeInTheDocument();
+    step('Species');
+    expect(screen.getByLabelText('Lorwyn')).toBeChecked();
+    step('Name');
+    expect(screen.getByText('Elf, Lorwyn')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Create character' }));
+    const [druid] = useCharacterStore.getState().order;
+    expect(useCharacterStore.getState().characters[druid!]).toMatchObject({
+      subclass: 'Circle of the Land|XPHB',
+      languages: 'Common, Elvish, Giant, Druidic',
+      features: [expect.objectContaining({ name: 'Lineage: Lorwyn' })],
+    });
+    cleanup();
+    act(() =>
+      store().edit({
+        step: 'details',
+        classId: 'fighter',
+        backgroundId: 'soldier',
+        plus2: 'str',
+        plus1: 'con',
+        speciesId: 'human',
+        size: 'M',
+        originFeat: 'alert',
+        speciesSkills: ['stealth'],
+        arrayAssign: { str: 0, dex: 2, con: 1, int: 5, wis: 3, cha: 4 },
+        classSkills: ['acrobatics', 'perception'],
+        classEquipment: 'C',
+        backgroundEquipment: 'B',
+        languages: ['orc', 'giant'],
+        name: 'Bryn',
+      }),
+    );
+    mount();
+    fireEvent.click(await screen.findByRole('button', { name: 'Create character' }));
+    const fighter = useCharacterStore.getState().order[1]!;
+    expect(useCharacterStore.getState().characters[fighter]!.features).toEqual([
+      expect.objectContaining({ name: 'Size: Medium' }),
+      expect.objectContaining({ name: 'Alert', featId: 'alert' }),
+    ]);
+    expect(useCharacterStore.getState().characters[fighter]!.features[1]!.notes).not.toBe(
+      '',
+    );
+  });
+
+  it('loads in Polish and retries after an error', async () => {
+    mocks.fail = true;
+    mount('/pl/character/new');
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    mocks.fail = false;
+    fireEvent.click(screen.getByRole('button', { name: 'Spróbuj ponownie' }));
+    fireEvent.click(await screen.findByRole('radio', { name: /^Czarodziej/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^\d+ Gatunek/ }));
+    fireEvent.click(screen.getByRole('radio', { name: /^Diabelstwo/ }));
+    expect(screen.getByLabelText('Piekielna')).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText('Piekielna'));
+    expect(screen.getByLabelText('Mały')).toBeInTheDocument();
+  });
+});
+
+describe('custom background', () => {
+  it('builds a 2024 custom background and puts it on the character', async () => {
+    act(() =>
+      store().edit({
+        step: 'background',
+        classId: 'fighter',
+        speciesId: 'dwarf',
+        arrayAssign: { str: 0, dex: 2, con: 1, int: 5, wis: 3, cha: 4 },
+        classSkills: ['acrobatics', 'perception'],
+        classEquipment: 'C',
+        languages: ['orc', 'giant'],
+        name: 'Gorm',
+      }),
+    );
+    mount();
+    fireEvent.click(await screen.findByRole('radio', { name: /^Custom background/ }));
+    expect(
+      screen.getByText(/A custom background follows the 2024 rules/),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Ability score increases:/)).toBeNull();
+    step('Name');
+    expect(
+      screen.getByText(/A name, three abilities, an origin feat, two skills, and a tool/),
+    ).toBeInTheDocument();
+    step('Background');
+    fireEvent.change(screen.getByLabelText('Background name'), {
+      target: { value: "Ship's Cook" },
+    });
+    fireEvent.change(screen.getByLabelText('Description'), {
+      target: { value: 'Fed a pirate crew for years.' },
+    });
+    fireEvent.change(screen.getByLabelText('Origin feat'), {
+      target: { value: 'alert' },
+    });
+    check('Wisdom', 'Strength', 'Constitution');
+    check('Athletics', 'Survival');
+    fireEvent.change(screen.getByLabelText('Tool proficiency'), {
+      target: { value: "Cook's Utensils" },
+    });
+    expect(
+      document.querySelector('datalist option[value="Cook\'s Utensils"]'),
+    ).not.toBeNull();
+    fireEvent.change(screen.getByLabelText('Equipment option A, one item per line'), {
+      target: { value: 'Dagger\n2 Pouch\nLucky spoon x3' },
+    });
+    fireEvent.change(screen.getByLabelText('Coins in option A (GP)'), {
+      target: { value: '12' },
+    });
+    expect(store().draft.custom!.abilities).toEqual(['str', 'con', 'wis']);
+    expect(
+      screen.getByText('Ability score increases: Strength, Constitution, Wisdom'),
+    ).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Increase by 2'), {
+      target: { value: 'str' },
+    });
+    fireEvent.change(screen.getByLabelText('Increase by 1'), {
+      target: { value: 'con' },
+    });
+    step('Skills');
+    expect(screen.getByText(/Athletics, Survival/)).toBeInTheDocument();
+    const option = screen.getByText(/Dagger, 2 × Pouch, 3 × Lucky spoon, 12 GP/);
+    fireEvent.click(option);
+    step('Name');
+    expect(screen.getByText("Ship's Cook")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Create character' }));
+    const id = useCharacterStore.getState().order[0]!;
+    const gorm = useCharacterStore.getState().characters[id]!;
+    expect(gorm).toMatchObject({
+      background: "Ship's Cook",
+      toolProficiencies: "Cook's Utensils",
+      abilities: { str: 17 },
+    });
+    expect(gorm.skillProficiencies).toEqual(
+      expect.arrayContaining(['athletics', 'survival']),
+    );
+    expect(gorm.features).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          name: "Ship's Cook",
+          source: 'Custom background',
+          notes: 'Fed a pirate crew for years.',
+        }),
+        expect.objectContaining({
+          name: 'Alert',
+          featId: 'alert',
+          source: "Ship's Cook",
+        }),
+      ]),
+    );
+    expect(gorm.inventory).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ name: 'Dagger', itemId: 'dagger' }),
+        expect.objectContaining({ name: 'Lucky spoon', quantity: 3 }),
+      ]),
+    );
+  });
+
+  it('shows the background name fallback and keeps the custom draft when switching', async () => {
+    act(() =>
+      store().edit({
+        step: 'equipment',
+        backgroundId: 'custom',
+        custom: {
+          name: '',
+          description: '',
+          abilities: ['str', 'dex', 'con'],
+          feat: '',
+          skills: [],
+          tool: '',
+          items: '',
+          gp: 0,
+        },
+      }),
+    );
+    mount();
+    expect(
+      await screen.findByText('Custom background starting equipment'),
+    ).toBeInTheDocument();
+    step('Background');
+    fireEvent.click(screen.getByRole('radio', { name: /^Acolyte/ }));
+    expect(store().draft.custom!.abilities).toEqual(['str', 'dex', 'con']);
+    fireEvent.click(screen.getByRole('radio', { name: /^Custom background/ }));
+    expect(screen.getByRole('checkbox', { name: 'Dexterity' })).toBeChecked();
+  });
+});
+
+describe('creator store', () => {
+  it('clears dependent choices and follows other tabs', async () => {
+    act(() => {
+      store().edit({ classSkills: ['arcana'], subclass: 'x', speciesSkills: ['a'] });
+      store().setClass('wizard');
+      store().setSpecies('human');
+      store().setBackground('sage');
+      store().setLevel(5);
+    });
+    expect(store().draft).toMatchObject({
+      classId: 'wizard',
+      classSkills: [],
+      speciesSkills: [],
+      backgroundId: 'sage',
+      level: 5,
+      subclass: '',
+    });
+    act(() => store().edit({ subclass: 'Evoker|XPHB' }));
+    act(() => store().setLevel(4));
+    expect(store().draft.subclass).toBe('Evoker|XPHB');
+    const rehydrate = vi.spyOn(useCreatorStore.persist, 'rehydrate');
+    localStorage.setItem(
+      CREATOR_KEY,
+      JSON.stringify({ state: { draft: { ...emptyDraft(), name: 'Ana' } }, version: 1 }),
+    );
+    window.dispatchEvent(new StorageEvent('storage', { key: CREATOR_KEY }));
+    await waitFor(() => expect(rehydrate).toHaveBeenCalled());
+    await waitFor(() => expect(store().draft.name).toBe('Ana'));
+    localStorage.setItem(
+      CREATOR_KEY,
+      JSON.stringify({ state: { draft: 1 }, version: 1 }),
+    );
+    await act(async () => useCreatorStore.persist.rehydrate());
+    expect(store().draft.name).toBe('Ana');
+    localStorage.setItem(CREATOR_KEY, JSON.stringify({ state: null, version: 1 }));
+    await act(async () => useCreatorStore.persist.rehydrate());
+    expect(store().draft.name).toBe('Ana');
+  });
+});

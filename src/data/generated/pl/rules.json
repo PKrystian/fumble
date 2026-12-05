@@ -1183,7 +1183,7 @@
     ],
     "ruleType": "Wariant"
   },
-  "milestones": {
+  "milestones-dmg": {
     "name": "Kamienie Milowe",
     "entries": [
       "Możesz też przyznawać PD, gdy postacie osiągają znaczące kamienie milowe. Przygotowując przygodę, wyznacz pewne wydarzenia lub wyzwania jako kamienie milowe, jak w poniższych przykładach:",
@@ -1516,7 +1516,7 @@
     ],
     "ruleType": "Opcjonalna"
   },
-  "alien-technology": {
+  "alien-technology-dmg": {
     "name": "Obca Technologia",
     "entries": [
       "Gdy poszukiwacze przygód znajdują kawałek technologii, który nie pochodzi z ich świata lub epoki, gracze mogą rozumieć, czym jest ten przedmiot, ale postacie rzadko będą to wiedzieć. By zasymulować niewiedzę postaci o technologii, poproś o serię testów Inteligencji, by ją rozgryźć.",
@@ -2310,7 +2310,7 @@
     ],
     "ruleType": "Opcjonalna"
   },
-  "firearms": {
+  "firearms-dmg": {
     "name": "Broń Palna",
     "entries": [
       "Jeśli chcesz odwzorować pojedynkowy styl Trzech Muszkieterów i podobnych opowieści, możesz wprowadzić do swojej kampanii broń prochową kojarzoną z renesansem. Podobnie, w kampanii, w której rozbił się statek kosmiczny lub obecne są elementy współczesnej Ziemi, mogą pojawić się futurystyczne lub nowoczesne rodzaje broni palnej. Tabela Broń Palna zawiera przykłady broni palnej ze wszystkich trzech tych okresów. Przedmioty nowoczesne i futurystyczne są bezcenne.",
@@ -2577,7 +2577,7 @@
     ],
     "ruleType": "Podstawowa"
   },
-  "mixing-potions": {
+  "mixing-potions-dmg": {
     "name": "Mieszanie Mikstur",
     "entries": [
       "Postać może wypić jedną miksturę, wciąż będąc pod wpływem innej, albo wlać kilka mikstur do jednego pojemnika. Dziwne składniki używane do tworzenia mikstur mogą prowadzić do nieprzewidywalnych interakcji.",
@@ -2691,7 +2691,7 @@
     ],
     "ruleType": "Opcjonalna"
   },
-  "explosives": {
+  "explosives-dmg": {
     "name": "Materiały Wybuchowe",
     "entries": [
       "Kampania może zawierać materiały wybuchowe z renesansu lub współczesnego świata (te drugie są bezcenne), jak przedstawiono w tabeli Materiały Wybuchowe.",
@@ -2731,7 +2731,7 @@
     ],
     "ruleType": "Opcjonalna"
   },
-  "loyalty": {
+  "loyalty-dmg": {
     "name": "Lojalność",
     "entries": [
       "Lojalność to opcjonalna zasada, której możesz użyć, by ustalić, jak daleko posunie się BN-owski członek drużyny, by chronić lub wspierać innych jej członków (nawet tych, których szczególnie nie lubi). BN-owski członek drużyny, który jest wykorzystywany lub ignorowany, prawdopodobnie ją porzuci, podczas gdy BN, który zawdzięcza postaciom życie lub podziela ich cele, może walczyć za nich do śmierci. Lojalność można odgrywać albo reprezentować tą zasadą.",
@@ -3344,7 +3344,7 @@
     ],
     "ruleType": "Zasada"
   },
-  "multiclassing": {
+  "multiclassing-phb": {
     "name": "Multiklasowość",
     "entries": [
       "Multiklasowość pozwala zdobywać poziomy w wielu klasach. Dzięki temu możesz łączyć zdolności tych klas, by zrealizować koncepcję postaci, której nie odzwierciedla żadna ze standardowych opcji klasowych.",
@@ -5644,7 +5644,7 @@
     "ruleType": "Zasada",
     "name": "Szaleństwo"
   },
-  "renown": {
+  "renown-dmg": {
     "entries": [
       "Rozgłos to opcjonalna zasada, której możesz użyć, by śledzić pozycję poszukiwacza przygód w danej frakcji lub organizacji. Rozgłos to wartość liczbowa, zaczynająca się od 0, która rośnie w miarę zdobywania przez postać przychylności i reputacji w danej organizacji. Możesz powiązać z rozgłosem postaci korzyści, w tym rangi i tytuły w organizacji oraz dostęp do zasobów.",
       "Gracz śledzi rozgłos oddzielnie dla każdej organizacji, do której należy jego postać. Na przykład poszukiwacz przygód może mieć 5 punktów rozgłosu w jednej frakcji i 20 w innej, w zależności od interakcji postaci z każdą organizacją w trakcie kampanii.",
@@ -15195,5 +15195,1637 @@
         ]
       }
     ]
+  },
+  "alien-technology": {
+    "name": "Obca technologia",
+    "entries": [
+      "Gdy poszukiwacze przygód znajdą element technologii spoza ich świata lub epoki, mogą ustalić, czym jest, udanym testem Inteligencji ({@skill Investigation|XPHB}). ST zależy od złożoności przedmiotu: {@dc 10} dla stosunkowo prostego przedmiotu, takiego jak kalkulator czy zapalniczka, albo {@dc 20} dla złożonego, takiego jak komputer, piła łańcuchowa czy poduszkowiec. Możesz wymagać osobnego testu Inteligencji ({@skill Investigation|XPHB}), by ustalić, czy postać potrafi uruchomić lub obsłużyć technologię. Postać, która widziała przedmiot w użyciu lub obsługiwała podobny, ma {@variantrule Advantage|XPHB} do testu albo zdaje go automatycznie (twój wybór)."
+    ],
+    "ruleType": "Podstawowa"
+  },
+  "death-saving-throws": {
+    "name": "Rzuty obronne przed śmiercią",
+    "entries": [
+      "Gdy zaczynasz turę z 0 PW, rzuć {@dice 1d20}. Wynik 10+ to sukces.",
+      {
+        "type": "list",
+        "style": "list-hang",
+        "items": [
+          {
+            "type": "item",
+            "name": "Trzeci sukces",
+            "entries": [
+              "Stajesz się {@variantrule Stable|XPHB|Stabilny}."
+            ]
+          },
+          {
+            "type": "item",
+            "name": "Trzecia porażka",
+            "entries": [
+              "Umierasz."
+            ]
+          },
+          {
+            "type": "item",
+            "name": "Wynik 1",
+            "entries": [
+              "Liczy się jak dwie porażki."
+            ]
+          },
+          {
+            "type": "item",
+            "name": "Wynik 20",
+            "entries": [
+              "Odzyskujesz 1 Punkt Wytrzymałości."
+            ]
+          }
+        ]
+      },
+      "Jeśli otrzymasz obrażenia przy 0 PW, liczy się to jako nieudany {@variantrule Death Saving Throw|XPHB|rzut przed śmiercią}, a jako dwie porażki, jeśli obrażenia pochodzą z {@variantrule Critical Hit|XPHB|trafienia krytycznego}."
+    ],
+    "ruleType": "Podstawowa"
+  },
+  "diagonal-movement": {
+    "name": "Ruch po przekątnej",
+    "entries": [
+      "{@book Player's Handbook|XPHB|Podręcznik Gracza} przedstawia prosty sposób liczenia ruchu i zasięgu na siatce kwadratów: każde pole liczy się jako 5 stóp, nawet przy ruchu lub liczeniu po przekątnej. Ta zasada przyspiesza grę, ale łamie prawa geometrii.",
+      "Jeśli chcesz większej dokładności, stosuj tę zasadę: pierwsze pole po przekątnej liczy się jako 5 stóp, a drugie jako 10 stóp. Ten schemat 5 i 10 stóp trwa przy każdym liczeniu po przekątnej, nawet jeśli stwór porusza się prosto między odcinkami ruchu po przekątnej. Na przykład postać może przejść 1 pole po przekątnej (5 stóp), potem 3 pola prosto (15 stóp), a następnie kolejne pole po przekątnej (10 stóp), co daje łącznie 30 stóp ruchu."
+    ],
+    "ruleType": "Wariant"
+  },
+  "explosives": {
+    "name": "Materiały wybuchowe",
+    "entries": [
+      "Tabela Materiały wybuchowe zawiera przykłady materiałów wybuchowych. Jeśli nie podano ceny, zwykle nie da się ich kupić. Jeśli udostępnisz je do kupienia, traktuj je jak rzadkie przedmioty magiczne. Zasady materiałów wybuchowych opisano poniżej.",
+      {
+        "type": "table",
+        "caption": "Materiały wybuchowe",
+        "colLabels": [
+          "Przedmiot",
+          "Koszt",
+          "Waga"
+        ],
+        "colStyles": [
+          "col-8",
+          "col-2 text-right",
+          "col-2 text-center"
+        ],
+        "rows": [
+          [
+            "{@item Bomb|XDMG}",
+            "100 sz",
+            "1 funt"
+          ],
+          [
+            "{@item Dynamite Stick|XDMG}",
+            "-",
+            "1 funt"
+          ],
+          [
+            "{@item Fragmentation Grenade|XDMG|Grenade, Fragmentation}",
+            "-",
+            "1 funt"
+          ],
+          [
+            "{@item Grenade Launcher|XDMG}",
+            "-",
+            "7 funtów"
+          ],
+          [
+            "{@item Smoke Grenade|XDMG|Grenade, Smoke}",
+            "50 sz",
+            "2 funty"
+          ],
+          [
+            "{@item Gunpowder (keg)|XDMG}",
+            "250 sz",
+            "20 funtów"
+          ],
+          [
+            "{@item Gunpowder (powder horn)|XDMG}",
+            "35 sz",
+            "2 funty"
+          ]
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Bomba",
+        "page": 72,
+        "entries": [
+          "Jako akcję możesz podpalić bombę i rzucić nią w punkt oddalony o maksymalnie 60 stóp, gdzie wybucha. Każdy stwór w {@variantrule Sphere [Area of Effect]|XPHB|kuli} o promieniu 5 stóp ze środkiem w tym punkcie wykonuje rzut obronny na Zręczność ze ST {@dc 12}. Przy nieudanym rzucie otrzymuje {@dice 3d6} obrażeń od ognia, a przy udanym połowę tych obrażeń."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Laska dynamitu",
+        "page": 72,
+        "entries": [
+          "Jako akcję możesz podpalić laskę dynamitu i rzucić nią w punkt oddalony o maksymalnie 60 stóp, gdzie wybucha. Każdy stwór w {@variantrule Sphere [Area of Effect]|XPHB|kuli} o promieniu 5 stóp ze środkiem w tym punkcie wykonuje rzut obronny na Zręczność ze ST {@dc 12}. Przy nieudanym rzucie otrzymuje {@dice 3d6} obrażeń od mocy, a przy udanym połowę tych obrażeń.",
+          "Związanie dwóch lub więcej lasek dynamitu, by wybuchły jednocześnie, zajmuje 1 minutę. Każda laska po pierwszej zwiększa obrażenia o {@dice 1d6} (maksymalnie do {@dice 10d6}) i promień efektu o 5 stóp (maksymalnie do 20 stóp).",
+          "Wyposażenie dynamitu w dłuższy lont, by wybuchł po dłuższym czasie, np. po 1 lub 10 minutach, zajmuje 1 minutę."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Granaty i granatniki",
+        "page": 73,
+        "entries": [
+          "Jako akcję możesz rzucić granat w punkt oddalony o maksymalnie 60 stóp albo wystrzelić go z granatnika w punkt oddalony o maksymalnie 1000 stóp. Granat wybucha w tym punkcie, wywołując określony efekt w {@variantrule Sphere [Area of Effect]|XPHB|kuli} o promieniu 20 stóp."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Granat odłamkowy",
+        "page": 73,
+        "entries": [
+          "Każdy stwór w {@variantrule Sphere [Area of Effect]|XPHB|kuli} wykonuje rzut obronny na Zręczność ze ST {@dc 15}. Przy nieudanym rzucie otrzymuje 17 ({@dice 5d6}) obrażeń kłutych, a przy udanym połowę tych obrażeń."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Granat dymny",
+        "page": 73,
+        "entries": [
+          "Obszar {@variantrule Sphere [Area of Effect]|XPHB|kuli} jest przez 1 minutę {@variantrule Heavily Obscured|XPHB|całkowicie przesłonięty} dymem. Silny wiatr (np. zaklęcie {@spell Gust of Wind|XPHB}) rozprasza dym."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Proch",
+        "page": 73,
+        "entries": [
+          "Podpalenie pojemnika pełnego prochu powoduje jego wybuch. Gdy pojemnik wybucha, każdy stwór w {@variantrule Sphere [Area of Effect]|XPHB|kuli} o promieniu 10 stóp ze środkiem w pojemniku wykonuje rzut obronny na Zręczność ze ST {@dc 12}. Przy nieudanym rzucie otrzymuje 10 ({@dice 3d6}) obrażeń od ognia (rożek na proch) albo 24 ({@dice 7d6}) obrażeń od ognia (beczułka), a przy udanym połowę tych obrażeń."
+        ]
+      }
+    ],
+    "ruleType": "Podstawowa"
+  },
+  "firearms": {
+    "name": "Broń palna",
+    "entries": [
+      "Tabela Broń palna zawiera przykłady nowoczesnej i futurystycznej broni palnej. Jeśli udostępnisz ją do kupienia (np. na fantastycznych targach Mosiężnego Miasta), traktuj przedmioty nowoczesne jak rzadkie przedmioty magiczne, a futurystyczne jak bardzo rzadkie (zob. {@book chapter 7|XDMG|6|rozdział 7}).",
+      {
+        "type": "entries",
+        "name": "Właściwości",
+        "page": 72,
+        "entries": [
+          "Niektóre bronie z tabeli Broń palna mają poniższe właściwości, oprócz właściwości opisanych w {@book Player's Handbook|XPHB|Podręczniku Gracza}."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Ogień seryjny",
+        "page": 72,
+        "entries": [
+          "Jako akcję możesz zużyć 10 sztuk amunicji broni z ogniem seryjnym, by zasypać strzałami {@variantrule Cube [Area of Effect]|XPHB|sześcian} o boku 10 stóp w normalnym zasięgu broni. Każdy stwór w tym obszarze musi zdać rzut obronny na Zręczność ze ST {@dc 15}, inaczej otrzymuje obrażenia. Rzuć na obrażenia broni raz i zastosuj wynik do każdego stwora, który nie zdał rzutu."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Przeładowanie",
+        "page": 72,
+        "entries": [
+          "Z broni z przeładowaniem możesz oddać ograniczoną liczbę strzałów. Potem musisz ją przeładować akcją lub akcją dodatkową."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Amunicja",
+        "page": 72,
+        "entries": [
+          "Kule do nowoczesnej broni palnej ulegają zniszczeniu po użyciu. Futurystyczna broń palna używa ogniw energetycznych, które się wyczerpują, ale według twojego uznania można je naładować odpowiednim sprzętem. {@item Energy Cell|XDMG|Ogniwo energetyczne} waży 1/2 funta.",
+          {
+            "type": "table",
+            "caption": "Broń palna",
+            "colLabels": [
+              "Przedmiot nowoczesny",
+              "Obrażenia",
+              "Właściwości",
+              "Mistrzostwo",
+              "Waga"
+            ],
+            "colStyles": [
+              "col-2",
+              "col-2",
+              "col-5-4",
+              "col-1-3 text-center",
+              "col-1-3 text-center"
+            ],
+            "rows": [
+              [
+                {
+                  "type": "cell",
+                  "width": 5,
+                  "entry": "{@i Wojskowa broń dystansowa}"
+                }
+              ],
+              {
+                "type": "row",
+                "style": "row-indent-first",
+                "row": [
+                  "{@item Automatic Rifle|XDMG}",
+                  "{@dice 2d8} kłute",
+                  "{@itemProperty AF|XDMG|Amunicja} (zasięg 80/240; kula), {@itemProperty BF|XDMG|Ogień seryjny}, {@itemProperty RLD|XDMG|Przeładowanie} (30 strzałów), {@itemProperty 2H|XPHB|Dwuręczna}",
+                  "{@itemMastery Slow}",
+                  "8 funtów"
+                ]
+              },
+              {
+                "type": "row",
+                "style": "row-indent-first",
+                "row": [
+                  "{@item Hunting Rifle|XDMG}",
+                  "{@dice 2d10} kłute",
+                  "{@itemProperty AF|XDMG|Amunicja} (zasięg 80/240; kula), {@itemProperty RLD|XDMG|Przeładowanie} (5 strzałów), {@itemProperty 2H|XPHB|Dwuręczna}",
+                  "{@itemMastery Slow}",
+                  "8 funtów"
+                ]
+              },
+              {
+                "type": "row",
+                "style": "row-indent-first",
+                "row": [
+                  "{@item Revolver|XDMG}",
+                  "{@dice 2d8} kłute",
+                  "{@itemProperty AF|XDMG|Amunicja} (zasięg 40/120; kula), {@itemProperty RLD|XDMG|Przeładowanie} (6 strzałów)",
+                  "{@itemMastery Sap}",
+                  "3 funty"
+                ]
+              },
+              {
+                "type": "row",
+                "style": "row-indent-first",
+                "row": [
+                  "{@item Semiautomatic Pistol|XDMG}",
+                  "{@dice 2d6} kłute",
+                  "{@itemProperty AF|XDMG|Amunicja} (zasięg 50/150; kula), {@itemProperty RLD|XDMG|Przeładowanie} (15 strzałów)",
+                  "{@itemMastery Vex}",
+                  "3 funty"
+                ]
+              },
+              {
+                "type": "row",
+                "style": "row-indent-first",
+                "row": [
+                  "{@item Shotgun|XDMG}",
+                  "{@dice 2d8} kłute",
+                  "{@itemProperty AF|XDMG|Amunicja} (zasięg 30/90; kula), {@itemProperty RLD|XDMG|Przeładowanie} (2 strzały), {@itemProperty 2H|XPHB|Dwuręczna}",
+                  "{@itemMastery Push}",
+                  "7 funtów"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "colLabels": [
+              "Przedmiot futurystyczny",
+              "Obrażenia",
+              "Właściwości",
+              "Mistrzostwo",
+              "Waga"
+            ],
+            "colStyles": [
+              "col-2",
+              "col-2",
+              "col-5-4",
+              "col-1-3 text-center",
+              "col-1-3 text-center"
+            ],
+            "rows": [
+              [
+                {
+                  "type": "cell",
+                  "width": 5,
+                  "entry": "{@i Wojskowa broń dystansowa}"
+                }
+              ],
+              {
+                "type": "row",
+                "style": "row-indent-first",
+                "row": [
+                  "{@item Antimatter Rifle|XDMG}",
+                  "{@dice 6d8} od nekrozy",
+                  "{@itemProperty AF|XDMG|Amunicja} (zasięg 120/360; ogniwo energetyczne), {@itemProperty RLD|XDMG|Przeładowanie} (2 strzały), {@itemProperty 2H|XPHB|Dwuręczna}",
+                  "{@itemMastery Sap}",
+                  "10 funtów"
+                ]
+              },
+              {
+                "type": "row",
+                "style": "row-indent-first",
+                "row": [
+                  "{@item Laser Pistol|XDMG}",
+                  "{@dice 3d6} od promieniowania",
+                  "{@itemProperty AF|XDMG|Amunicja} (zasięg 40/120; ogniwo energetyczne), {@itemProperty RLD|XDMG|Przeładowanie} (50 strzałów)",
+                  "{@itemMastery Vex}",
+                  "2 funty"
+                ]
+              },
+              {
+                "type": "row",
+                "style": "row-indent-first",
+                "row": [
+                  "{@item Laser Rifle|XDMG}",
+                  "{@dice 3d8} od promieniowania",
+                  "{@itemProperty AF|XDMG|Amunicja} (zasięg 100/300; ogniwo energetyczne), {@itemProperty RLD|XDMG|Przeładowanie} (30 strzałów), {@itemProperty 2H|XPHB|Dwuręczna}",
+                  "{@itemMastery Slow}",
+                  "7 funtów"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "ruleType": "Podstawowa"
+  },
+  "loyalty": {
+    "name": "Lojalność",
+    "entries": [
+      "Lojalność to zasada opcjonalna, która pozwala ustalić, jak daleko BN należący do drużyny posunie się, by chronić postacie lub im pomagać (nawet te, których nie lubi). BN wykorzystywany lub ignorowany prawdopodobnie porzuci lub zdradzi drużynę, a BN, który zawdzięcza postaciom życie lub dzieli ich cele, może walczyć za nich do śmierci. Możesz po prostu zdecydować o lojalności BN albo śledzić jego wynik lojalności według poniższych zasad.",
+      {
+        "type": "entries",
+        "name": "Wynik lojalności",
+        "page": 89,
+        "entries": [
+          "Lojalność BN mierzy się na skali od 0 do 20. Maksymalny wynik lojalności BN równa się najwyższej wartości Charyzmy wśród poszukiwaczy przygód w drużynie, a początkowy wynik to połowa tej liczby. Jeśli najwyższa wartość Charyzmy się zmieni, np. gdy postać zginie lub odejdzie z drużyny, odpowiednio dostosuj wynik lojalności BN."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Śledzenie lojalności",
+        "page": 89,
+        "entries": [
+          "Śledź wynik lojalności BN w tajemnicy, aby gracze nie wiedzieli na pewno, czy BN w drużynie jest lojalny.",
+          "Wynik lojalności BN rośnie o {@dice 1d4}, jeśli inni członkowie drużyny pomogą mu osiągnąć osobisty cel. Rośnie też o {@dice 1d4}, jeśli BN jest traktowany szczególnie dobrze (np. dostanie w prezencie magiczną broń) albo zostanie uratowany przez innego członka drużyny. Wynik lojalności nigdy nie przekracza maksimum.",
+          "Gdy inni członkowie drużyny działają wbrew charakterowi lub osobowości BN, zmniejsz jego wynik lojalności o {@dice 1d4}. Zmniejsz go o {@dice 2d4}, jeśli BN jest wykorzystywany, wprowadzany w błąd lub narażany przez innych członków drużyny z czysto egoistycznych pobudek. Wynik lojalności nigdy nie spada poniżej 0."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Znaczenie lojalności",
+        "page": 89,
+        "entries": [
+          "BN z wynikiem lojalności 10 lub wyższym zaryzykuje wszystko, by pomóc towarzyszom. BN z wynikiem od 1 do 10 jest wierny drużynie tylko warunkowo. BN, którego wynik spadnie do 0, przestaje działać w interesie drużyny. Nielojalny BN opuszcza drużynę (atakując postacie, które próbują go zatrzymać) albo potajemnie działa na jej zgubę."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Lojalność załogi i bunt",
+        "page": 89,
+        "entries": [
+          "Jeśli postacie posiadają żaglowiec lub podobny statek albo nim dowodzą, możesz tymi zasadami śledzić lojalność poszczególnych członków załogi lub całej załogi. Jeśli podczas rejsu wynik lojalności co najmniej połowy załogi spadnie do 0, załoga staje się {@variantrule Hostile [Attitude]|XPHB|wroga} i podnosi bunt. Jeśli statek stoi w porcie, nielojalni członkowie załogi opuszczają go i nigdy nie wracają."
+        ]
+      }
+    ],
+    "ruleType": "Opcjonalna"
+  },
+  "milestones": {
+    "name": "Kamienie milowe",
+    "entries": [
+      "Możesz też przyznawać PD, gdy postacie osiągają ważne kamienie milowe. Przygotowując przygodę, wyznacz pewne wydarzenia lub wyzwania jako kamienie milowe, na przykład:",
+      {
+        "type": "list",
+        "items": [
+          "Osiągnięcie jednego z celów potrzebnych do ukończenia przygody.",
+          "Odkrycie ukrytego miejsca lub informacji ważnej dla przygody.",
+          "Dotarcie do ważnego celu podróży."
+        ]
+      },
+      "Przyznając PD, traktuj duży kamień milowy jak starcie o wysokiej trudności, a mały jak starcie o niskiej trudności.",
+      {
+        "type": "entries",
+        "name": "Inne nagrody za kamienie milowe",
+        "page": 49,
+        "entries": [
+          "Jeśli chcesz nagrodzić graczy za postępy w przygodzie czymś więcej niż PD i skarbami, dawaj im też drobne nagrody przy kamieniach milowych, na przykład:",
+          {
+            "type": "list",
+            "items": [
+              "Poszukiwacze przygód otrzymują korzyści krótkiego odpoczynku.",
+              "Postacie odzyskują Kość Punktów Wytrzymałości albo komórkę zaklęcia 1. poziomu.",
+              "Postacie odzyskują możliwość korzystania z magicznych przedmiotów, których ograniczone użycia się wyczerpały."
+            ]
+          }
+        ]
+      }
+    ],
+    "ruleType": "Podstawowa"
+  },
+  "mixing-potions": {
+    "name": "Mieszanie mikstur",
+    "entries": [
+      "Postać może wypić miksturę, będąc jeszcze pod wpływem innej, albo wlać kilka mikstur do jednego pojemnika. Dziwne składniki mikstur mogą wchodzić w nieprzewidywalne interakcje.",
+      "Gdy postać miesza dwie mikstury, rzuć na tabelę Mieszalność mikstur. Jeśli łączy więcej niż dwie, rzuć ponownie dla każdej kolejnej mikstury i połącz wyniki. Jeśli efekty nie są od razu oczywiste, ujawniaj je dopiero wtedy, gdy staną się widoczne.",
+      {
+        "type": "table",
+        "caption": "Mieszalność mikstur",
+        "colLabels": [
+          "1d100",
+          "Wynik"
+        ],
+        "colStyles": [
+          "col-2 text-center",
+          "col-10"
+        ],
+        "rows": [
+          [
+            "01",
+            "Obie mikstury tracą działanie, a mieszanina wywołuje magiczną eksplozję w {@variantrule Sphere [Area of Effect]|XPHB|kuli} o promieniu 5 stóp ze środkiem w sobie. Każdy stwór w tym obszarze otrzymuje {@dice 4d10} obrażeń od mocy."
+          ],
+          [
+            "02-08",
+            "Obie mikstury tracą działanie, a mieszanina staje się wybraną przez ciebie trucizną spożywaną (zob. \"{@book Poison|XDMG|2|Trucizny}\" w {@book rozdziale 3|XDMG|2})."
+          ],
+          [
+            "09-15",
+            "Obie mikstury tracą działanie."
+          ],
+          [
+            "16-25",
+            "Jedna mikstura traci działanie."
+          ],
+          [
+            "26-35",
+            "Obie mikstury działają, ale ich efekty liczbowe i czas trwania są zmniejszone o połowę. Jeśli mikstura nie ma efektu liczbowego ani czasu trwania, traci działanie."
+          ],
+          [
+            "36-90",
+            "Obie mikstury działają normalnie."
+          ],
+          [
+            "91-99",
+            "Obie mikstury działają, ale efekty liczbowe i czas trwania jednej z nich są podwojone. Jeśli żadna mikstura nie ma czego podwoić, obie działają normalnie."
+          ],
+          [
+            "00",
+            "Działa tylko jedna mikstura, ale jej efekty są trwałe. Wybierz najprostszy efekt do utrwalenia albo ten, który wydaje się najzabawniejszy. Na przykład {@item Potion of Healing|XDMG} może zwiększyć maksimum Punktów Wytrzymałości pijącego o {@dice 2d4 + 2}, a {@item Potion of Invisibility|XDMG} może na stałe nadać mu stan {@condition Invisible|XPHB}. Według twojego uznania zaklęcie {@spell Dispel Magic|XPHB} lub podobna magia może zakończyć ten trwały efekt."
+          ]
+        ]
+      }
+    ],
+    "ruleType": "Podstawowa"
+  },
+  "multiclassing": {
+    "name": "Multiklasowość",
+    "entries": [
+      "Multiklasowość pozwala zdobywać poziomy w wielu klasach. Dzięki tej zasadzie za każdym razem, gdy awansujesz, możesz zdobyć poziom w nowej klasie zamiast w obecnej. Pozwala to łączyć zdolności tych klas, by zrealizować koncepcję postaci, której nie oddaje żadna pojedyncza klasa.",
+      {
+        "type": "entries",
+        "name": "Wymagania wstępne",
+        "page": 44,
+        "entries": [
+          "Aby móc wybrać nową klasę, musisz mieć wartość co najmniej 13 w głównej cesze nowej klasy oraz swoich obecnych klas. Na przykład barbarzyńca, który chce zdobyć poziom druida, musi mieć Siłę i Mądrość o wartości 13 lub wyższej, ponieważ Siła jest główną cechą barbarzyńcy, a Mądrość główną cechą druida."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Punkty doświadczenia",
+        "page": 44,
+        "entries": [
+          "Liczba punktów doświadczenia potrzebna do zdobycia poziomu zależy od całkowitego poziomu postaci, a nie od poziomu w konkretnej klasie, zgodnie z {@book Character Advancement table|XPHB|2|tabelą Rozwoju postaci} z tego rozdziału. Na przykład jeśli jesteś klerykiem 6. poziomu i wojownikiem 1. poziomu, musisz zdobyć tyle PD, ile potrzeba do 8. poziomu, zanim weźmiesz drugi poziom wojownika albo siódmy poziom kleryka."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Punkty Wytrzymałości i Kości Punktów Wytrzymałości",
+        "page": 44,
+        "entries": [
+          "Punkty Wytrzymałości z nowej klasy zdobywasz tak, jak opisano dla poziomów powyżej 1. Punkty Wytrzymałości 1. poziomu klasy otrzymujesz tylko wtedy, gdy całkowity poziom postaci wynosi 1.",
+          "Zsumuj Kości Punktów Wytrzymałości ze wszystkich klas, tworząc swoją pulę. Kości tego samego typu możesz łączyć. Na przykład wojownik i paladyn mają Kość Punktów Wytrzymałości {@dice d10}, więc wojownik 5. poziomu i paladyn 5. poziomu ma dziesięć kości {@dice d10}. Jeśli klasy dają kości różnych typów, śledź je osobno. Kleryk 5. poziomu i paladyn 5. poziomu ma na przykład pięć kości {@dice d8} i pięć kości {@dice d10}."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Premia z biegłości",
+        "page": 44,
+        "entries": [
+          "Premia z biegłości zależy od całkowitego poziomu postaci, a nie od poziomu w konkretnej klasie, zgodnie z {@book Character Advancement table|XPHB|2|tabelą Rozwoju postaci}. Na przykład wojownik 3. poziomu i łotrzyk 2. poziomu ma premię z biegłości postaci 5. poziomu, czyli +3."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Biegłości",
+        "page": 44,
+        "entries": [
+          "Gdy zdobywasz pierwszy poziom w klasie innej niż początkowa, otrzymujesz tylko część jej początkowych biegłości, zgodnie z opisem każdej klasy w {@book rozdziale 3|XPHB|3}."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Cechy klasowe",
+        "page": 44,
+        "entries": [
+          "Gdy zdobywasz nowy poziom w klasie, otrzymujesz jej cechy z tego poziomu. Niektóre cechy mają dodatkowe zasady przy multiklasowości. Sprawdź informacje o multiklasowości w opisie każdej ze swoich klas.",
+          "Specjalne zasady dotyczą Dodatkowego Ataku, Rzucania Zaklęć oraz cech (takich jak Obrona bez Pancerza), które dają inne sposoby wyliczania Klasy Pancerza.",
+          {
+            "type": "entries",
+            "name": "Klasa Pancerza",
+            "page": 44,
+            "entries": [
+              "Jeśli masz kilka sposobów wyliczania {@variantrule Armor Class|XPHB|Klasy Pancerza}, w danej chwili korzystasz tylko z jednego. Na przykład mnich i zaklinacz z cechą Obrona bez Pancerza mnicha oraz cechą Smocza Odporność zaklinacza musi wybrać tylko jedną z nich do wyliczania Klasy Pancerza."
+            ]
+          },
+          {
+            "type": "entries",
+            "name": "Dodatkowy Atak",
+            "page": 44,
+            "entries": [
+              "Jeśli otrzymujesz cechę Dodatkowy Atak z więcej niż jednej klasy, cechy te się nie sumują. Nie możesz wykonać więcej niż dwóch ataków dzięki tej cesze, chyba że inna cecha na to pozwala (np. cecha Dwa Dodatkowe Ataki wojownika).",
+              "Podobnie inwokacja czarownika Spragnione Ostrze, która daje cechę Dodatkowy Atak bronią paktu, nie zapewnia dodatkowych ataków, jeśli masz już Dodatkowy Atak."
+            ]
+          },
+          {
+            "type": "entries",
+            "name": "Rzucanie zaklęć",
+            "page": 44,
+            "entries": [
+              "Twoja zdolność rzucania zaklęć zależy częściowo od łącznych poziomów we wszystkich klasach rzucających zaklęcia, a częściowo od poziomów w poszczególnych klasach. Gdy masz cechę Rzucanie Zaklęć z więcej niż jednej klasy, stosuj poniższe zasady. Jeśli masz wiele klas, ale cechę Rzucanie Zaklęć tylko z jednej, stosuj zasady tej klasy.",
+              {
+                "type": "table",
+                "caption": "Multiklasowy rzucający zaklęcia: komórki zaklęć na poziom zaklęcia",
+                "srd52": true,
+                "basicRules2024": true,
+                "colLabels": [
+                  "Poziom",
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5",
+                  "6",
+                  "7",
+                  "8",
+                  "9"
+                ],
+                "colStyles": [
+                  "col-3 text-center",
+                  "col-1 text-center",
+                  "col-1 text-center",
+                  "col-1 text-center",
+                  "col-1 text-center",
+                  "col-1 text-center",
+                  "col-1 text-center",
+                  "col-1 text-center",
+                  "col-1 text-center",
+                  "col-1 text-center"
+                ],
+                "rows": [
+                  [
+                    "1",
+                    "2",
+                    "-",
+                    "-",
+                    "-",
+                    "-",
+                    "-",
+                    "-",
+                    "-",
+                    "-"
+                  ],
+                  [
+                    "2",
+                    "3",
+                    "-",
+                    "-",
+                    "-",
+                    "-",
+                    "-",
+                    "-",
+                    "-",
+                    "-"
+                  ],
+                  [
+                    "3",
+                    "4",
+                    "2",
+                    "-",
+                    "-",
+                    "-",
+                    "-",
+                    "-",
+                    "-",
+                    "-"
+                  ],
+                  [
+                    "4",
+                    "4",
+                    "3",
+                    "-",
+                    "-",
+                    "-",
+                    "-",
+                    "-",
+                    "-",
+                    "-"
+                  ],
+                  [
+                    "5",
+                    "4",
+                    "3",
+                    "2",
+                    "-",
+                    "-",
+                    "-",
+                    "-",
+                    "-",
+                    "-"
+                  ],
+                  [
+                    "6",
+                    "4",
+                    "3",
+                    "3",
+                    "-",
+                    "-",
+                    "-",
+                    "-",
+                    "-",
+                    "-"
+                  ],
+                  [
+                    "7",
+                    "4",
+                    "3",
+                    "3",
+                    "1",
+                    "-",
+                    "-",
+                    "-",
+                    "-",
+                    "-"
+                  ],
+                  [
+                    "8",
+                    "4",
+                    "3",
+                    "3",
+                    "2",
+                    "-",
+                    "-",
+                    "-",
+                    "-",
+                    "-"
+                  ],
+                  [
+                    "9",
+                    "4",
+                    "3",
+                    "3",
+                    "3",
+                    "1",
+                    "-",
+                    "-",
+                    "-",
+                    "-"
+                  ],
+                  [
+                    "10",
+                    "4",
+                    "3",
+                    "3",
+                    "3",
+                    "2",
+                    "-",
+                    "-",
+                    "-",
+                    "-"
+                  ],
+                  [
+                    "11",
+                    "4",
+                    "3",
+                    "3",
+                    "3",
+                    "2",
+                    "1",
+                    "-",
+                    "-",
+                    "-"
+                  ],
+                  [
+                    "12",
+                    "4",
+                    "3",
+                    "3",
+                    "3",
+                    "2",
+                    "1",
+                    "-",
+                    "-",
+                    "-"
+                  ],
+                  [
+                    "13",
+                    "4",
+                    "3",
+                    "3",
+                    "3",
+                    "2",
+                    "1",
+                    "1",
+                    "-",
+                    "-"
+                  ],
+                  [
+                    "14",
+                    "4",
+                    "3",
+                    "3",
+                    "3",
+                    "2",
+                    "1",
+                    "1",
+                    "-",
+                    "-"
+                  ],
+                  [
+                    "15",
+                    "4",
+                    "3",
+                    "3",
+                    "3",
+                    "2",
+                    "1",
+                    "1",
+                    "1",
+                    "-"
+                  ],
+                  [
+                    "16",
+                    "4",
+                    "3",
+                    "3",
+                    "3",
+                    "2",
+                    "1",
+                    "1",
+                    "1",
+                    "-"
+                  ],
+                  [
+                    "17",
+                    "4",
+                    "3",
+                    "3",
+                    "3",
+                    "2",
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                  ],
+                  [
+                    "18",
+                    "4",
+                    "3",
+                    "3",
+                    "3",
+                    "3",
+                    "1",
+                    "1",
+                    "1",
+                    "1"
+                  ],
+                  [
+                    "19",
+                    "4",
+                    "3",
+                    "3",
+                    "3",
+                    "3",
+                    "2",
+                    "1",
+                    "1",
+                    "1"
+                  ],
+                  [
+                    "20",
+                    "4",
+                    "3",
+                    "3",
+                    "3",
+                    "3",
+                    "2",
+                    "2",
+                    "1",
+                    "1"
+                  ]
+                ]
+              },
+              {
+                "type": "entries",
+                "name": "Przygotowane zaklęcia",
+                "page": 44,
+                "entries": [
+                  "Zaklęcia, które możesz przygotować, ustalasz osobno dla każdej klasy, tak jakbyś był postacią tylko tej klasy. Na przykład łowca 4. poziomu i zaklinacz 3. poziomu może przygotować pięć zaklęć łowcy 1. poziomu oraz sześć zaklęć zaklinacza 1. lub 2. poziomu (a także cztery sztuczki zaklinacza).",
+                  "Każde przygotowane zaklęcie jest przypisane do jednej z twoich klas i rzucając je, używasz cechy rzucania zaklęć tej klasy."
+                ]
+              },
+              {
+                "type": "entries",
+                "name": "Sztuczki",
+                "page": 44,
+                "entries": [
+                  "Jeśli twoja sztuczka staje się silniejsza na wyższych poziomach, wzrost zależy od całkowitego poziomu postaci, a nie od poziomu w konkretnej klasie, chyba że opis zaklęcia mówi inaczej."
+                ]
+              },
+              {
+                "type": "entries",
+                "name": "Komórki zaklęć",
+                "page": 45,
+                "entries": [
+                  "Dostępne komórki zaklęć ustalasz, sumując:",
+                  {
+                    "type": "list",
+                    "items": [
+                      "wszystkie poziomy w klasach barda, druida, czarodzieja, kleryka i zaklinacza,",
+                      "połowę poziomów (w górę) w klasach paladyna i łowcy,",
+                      "jedną trzecią poziomów wojownika lub łotrzyka (w dół), jeśli masz podklasę Mistyczny Rycerz albo Magiczny Oszust."
+                    ]
+                  },
+                  "Następnie znajdź tę sumę w kolumnie Poziom tabeli multiklasowego rzucającego zaklęcia. Komórek z tego poziomu używasz do rzucania zaklęć odpowiedniego poziomu z każdej klasy, której cechę Rzucanie Zaklęć posiadasz.",
+                  "Tabela może dać ci komórki wyższego poziomu niż zaklęcia, które przygotowujesz. Możesz ich używać, ale tylko do rzucania zaklęć niższego poziomu. Jeśli zaklęcie niższego poziomu, np. {@spell Burning Hands|XPHB}, ma silniejszy efekt na wyższym poziomie, możesz z niego normalnie skorzystać.",
+                  "Na przykład łowca 4. poziomu i zaklinacz 3. poziomu liczy się przy ustalaniu komórek jako postać 5. poziomu: wszystkie poziomy zaklinacza i połowa poziomów łowcy. Zgodnie z tabelą multiklasowego rzucającego zaklęcia ma cztery komórki 1. poziomu, trzy 2. poziomu i dwie 3. poziomu. Nie może jednak przygotować żadnych zaklęć 3. poziomu ani zaklęć łowcy 2. poziomu. Komórek tych poziomów może używać do rzucania przygotowanych zaklęć i potencjalnie wzmacniać ich efekty."
+                ]
+              },
+              {
+                "type": "entries",
+                "name": "Magia Paktu",
+                "page": 45,
+                "entries": [
+                  "Jeśli masz cechę Magia Paktu z klasy czarownika oraz cechę Rzucanie Zaklęć, możesz używać komórek z Magii Paktu do rzucania zaklęć przygotowanych z klas z cechą Rzucanie Zaklęć, a komórek z cechy Rzucanie Zaklęć do rzucania przygotowanych zaklęć czarownika."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "ruleType": "Podstawowa"
+  },
+  "parleying-with-monsters": {
+    "name": "Negocjacje z potworami",
+    "entries": [
+      {
+        "type": "quote",
+        "entries": [
+          "Po co walczyć, skoro można sobie miło pogawędzić? Jeśli zrobi się nieprzyjemnie, po prostu wyjdź przez drzwi wymiarowe."
+        ],
+        "by": "Tasha"
+      },
+      "Spotkanie z potworem nie musi kończyć się walką. Podarunek, np. jedzenie, może uspokoić niektóre wrogie potwory, a rozumne stworzenia często wolą rozmawiać niż sięgać po broń. Jeśli poszukiwacze przygód próbują negocjować z potworem, możesz improwizować spotkanie albo użyć {@book social interaction rules|DMG|8|zasad interakcji społecznych} z {@book Dungeon Master's Guide|DMG|Przewodnika Mistrza Podziemi}. Rozważ przyznanie postaciom przewagi do testów cech służących porozumieniu się ze stworzeniem, jeśli oferują mu coś, czego pragnie. Sekcja \"{@area Pragnienia potworów|377|x}\" poniżej podpowiada, co może się podobać stworzeniom danego typu.",
+      {
+        "type": "image",
+        "href": {
+          "type": "internal",
+          "path": "book/TCE/095-04-006.webp"
+        },
+        "title": "Poszukiwacze przygód oferują mięso sowoniedźwiedziowi.",
+        "width": 1200,
+        "height": 800,
+        "credit": "Robin Olausson"
+      },
+      {
+        "type": "entries",
+        "name": "Badanie potworów",
+        "page": 148,
+        "entries": [
+          "Poszukiwacze przygód mogą zbadać, czego stworzenie prawdopodobnie pragnie. Tabela Badanie potworów podpowiada, których umiejętności użyć, by dowiedzieć się czegoś o stworzeniu danego typu. ST odpowiedniego testu wynosi 10 + skala wyzwania stworzenia.",
+          {
+            "type": "table",
+            "caption": "Badanie potworów",
+            "colLabels": [
+              "Typ",
+              "Sugerowane umiejętności"
+            ],
+            "colStyles": [
+              "col-6 text-center",
+              "col-6 text-center"
+            ],
+            "rows": [
+              [
+                "Aberracja",
+                "{@skill Arcana}"
+              ],
+              [
+                "Bestia",
+                "{@skill Animal Handling}, {@skill Nature} lub {@skill Survival}"
+              ],
+              [
+                "Niebianin",
+                "{@skill Arcana} lub {@skill Religion}"
+              ],
+              [
+                "Konstrukt",
+                "{@skill Arcana}"
+              ],
+              [
+                "Smok",
+                "{@skill Arcana}, {@skill History} lub {@skill Nature}"
+              ],
+              [
+                "Żywiołak",
+                "{@skill Arcana} lub {@skill Nature}"
+              ],
+              [
+                "Fej",
+                "{@skill Arcana} lub {@skill Nature}"
+              ],
+              [
+                "Czart",
+                "{@skill Arcana} lub {@skill Religion}"
+              ],
+              [
+                "Olbrzym",
+                "{@skill History}"
+              ],
+              [
+                "Humanoidalny",
+                "{@skill History}"
+              ],
+              [
+                "Monstrum",
+                "{@skill Nature} lub {@skill Survival}"
+              ],
+              [
+                "Maź",
+                "{@skill Arcana} lub {@skill Survival}"
+              ],
+              [
+                "Roślina",
+                "{@skill Nature} lub {@skill Survival}"
+              ],
+              [
+                "Nieumarły",
+                "{@skill Arcana} lub {@skill Religion}"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Pragnienia potworów",
+        "page": 148,
+        "entries": [
+          {
+            "type": "table",
+            "caption": "Aberracje",
+            "colLabels": [
+              "d4",
+              "Pożądany podarunek"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "Mózg lub inne organy rzadkiego stworzenia"
+              ],
+              [
+                "2",
+                "Pochlebstwa i służalczość"
+              ],
+              [
+                "3",
+                "Sekrety lub wiedza, których jeszcze nie zna"
+              ],
+              [
+                "4",
+                "Przyjęcie dziwnego, organicznego przeszczepu na własne ciało"
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "caption": "Bestie",
+            "colLabels": [
+              "d4",
+              "Pożądany podarunek"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "Świeże mięso"
+              ],
+              [
+                "2",
+                "Kojąca melodia"
+              ],
+              [
+                "3",
+                "Kolorowe koraliki, tkaniny, pióra lub sznurki"
+              ],
+              [
+                "4",
+                "Stara pluszowa zabawka lub inny miękki drobiazg"
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "caption": "Niebianie",
+            "colLabels": [
+              "d4",
+              "Pożądany podarunek"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "Opowieść o bohaterskiej postaci"
+              ],
+              [
+                "2",
+                "Przysięga wykonania trzech dobrych uczynków przed świtem"
+              ],
+              [
+                "3",
+                "Korona pokonanego tyrana"
+              ],
+              [
+                "4",
+                "Święta relikwia lub cenna rodzinna pamiątka"
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "caption": "Konstrukty",
+            "colLabels": [
+              "d4",
+              "Pożądany podarunek"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "Olej do nasmarowania stawów konstruktu"
+              ],
+              [
+                "2",
+                "Magiczny przedmiot z ładunkami, do użycia jako paliwo"
+              ],
+              [
+                "3",
+                "Naczynie nasycone mocą żywiołów"
+              ],
+              [
+                "4",
+                "Części z adamantytu lub mithrilu"
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "caption": "Smoki",
+            "colLabels": [
+              "d4",
+              "Pożądany podarunek"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "Złoto lub klejnoty"
+              ],
+              [
+                "2",
+                "Cokolwiek ze skarbca smoczego rywala"
+              ],
+              [
+                "3",
+                "Antyk przekazywany od co najmniej trzech pokoleń"
+              ],
+              [
+                "4",
+                "Pochlebny wizerunek smoka"
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "caption": "Żywiołaki",
+            "colLabels": [
+              "d4",
+              "Pożądany podarunek"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "Klejnot wart co najmniej 50 sz, który stworzenie zjada"
+              ],
+              [
+                "2",
+                "Wyjątkowo czysta próbka ulubionego żywiołu"
+              ],
+              [
+                "3",
+                "Sposób na powrót żywiołaka na jego macierzysty plan"
+              ],
+              [
+                "4",
+                "Wykonanie tańca z macierzystego planu żywiołaka"
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "caption": "Fej",
+            "colLabels": [
+              "d4",
+              "Pożądany podarunek"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "Wspomnienie twojego pierwszego pocałunku"
+              ],
+              [
+                "2",
+                "Kolor twoich oczu"
+              ],
+              [
+                "3",
+                "Przedmiot o dużej wartości sentymentalnej dla ciebie"
+              ],
+              [
+                "4",
+                "Wyrecytowanie wzniosłego wiersza"
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "caption": "Czarty",
+            "colLabels": [
+              "d4",
+              "Pożądany podarunek"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "Twoja dusza"
+              ],
+              [
+                "2",
+                "Zbezczeszczony święty przedmiot"
+              ],
+              [
+                "3",
+                "Krew żyjącej lub niedawno zabitej bliskiej osoby"
+              ],
+              [
+                "4",
+                "Złamanie świętej obietnicy w obecności czarta"
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "caption": "Olbrzymy",
+            "colLabels": [
+              "d4",
+              "Pożądany podarunek"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "Krasnolud przyznający, że rzemiosło olbrzymów przewyższa krasnoludzkie"
+              ],
+              [
+                "2",
+                "Silne zwierzę pociągowe"
+              ],
+              [
+                "3",
+                "Kilka beczek piwa"
+              ],
+              [
+                "4",
+                "Skarb skradziony rywalizującemu olbrzymowi"
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "caption": "Humanoidy",
+            "colLabels": [
+              "d4",
+              "Pożądany podarunek"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "Obietnica odnalezienia zaginionego przedmiotu ważnego dla ich kultury"
+              ],
+              [
+                "2",
+                "Wyzwanie na przyjacielskie zawody, np. w tańcu, śpiewie lub piciu"
+              ],
+              [
+                "3",
+                "Odzyskanie czegoś, co utracili"
+              ],
+              [
+                "4",
+                "Informacje o sekretach lub słabościach ich wroga"
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "caption": "Monstra",
+            "colLabels": [
+              "d4",
+              "Pożądany podarunek"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "Wyjęcie utkniętych resztek ostatniego posiłku stworzenia"
+              ],
+              [
+                "2",
+                "Ulubione jedzenie stworzenia"
+              ],
+              [
+                "3",
+                "Przepędzenie rywala stworzenia"
+              ],
+              [
+                "4",
+                "Ruchy naśladujące godowy taniec potwora"
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "caption": "Mazie",
+            "colLabels": [
+              "d4",
+              "Pożądany podarunek"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "Fiolka cuchnących płynów"
+              ],
+              [
+                "2",
+                "Szmatka o odrażającym zapachu"
+              ],
+              [
+                "3",
+                "Kości lub metal, które maź natychmiast wchłania"
+              ],
+              [
+                "4",
+                "Galon dowolnego musującego płynu"
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "caption": "Rośliny",
+            "colLabels": [
+              "d4",
+              "Pożądany podarunek"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "Funt ściółki"
+              ],
+              [
+                "2",
+                "Woda ze źródła nasyconego energią Krainy Fejów"
+              ],
+              [
+                "3",
+                "Oczyszczenie terytorium stworzenia z inwazyjnych roślin"
+              ],
+              [
+                "4",
+                "Zniszczenie wszystkich siekier i przyborów do rozpalania ognia, które niesie drużyna"
+              ]
+            ]
+          },
+          {
+            "type": "table",
+            "caption": "Nieumarły",
+            "colLabels": [
+              "d4",
+              "Pożądany podarunek"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "Fiolka krwi"
+              ],
+              [
+                "2",
+                "Osobista pamiątka z przeszłości stworzenia"
+              ],
+              [
+                "3",
+                "Materiały, narzędzia lub umiejętności, by zabezpieczyć rozpadające się mauzoleum przed słońcem"
+              ],
+              [
+                "4",
+                "Dokończenie zadania, którego stworzenie nie zdołało ukończyć za życia"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "ruleType": "Opcjonalna"
+  },
+  "renown": {
+    "name": "Renoma",
+    "entries": [
+      "Renoma to zasada opcjonalna, która pozwala śledzić pozycję postaci, pojedynczo lub całej drużyny, w konkretnej grupie, takiej jak frakcja, organizacja czy społeczność.",
+      "Wynik renomy postaci lub drużyny zaczyna się od 0 i rośnie, gdy postacie zdobywają przychylność i reputację w danej grupie. Z renomą możesz powiązać korzyści, w tym rangi, tytuły i dostęp do zasobów.",
+      "Gracze śledzą renomę osobno dla każdej grupy, z którą związane są ich postacie. Na przykład poszukiwacz przygód może mieć wynik renomy 5 w jednej frakcji i 20 w innej, zależnie od kontaktów z każdą z nich.",
+      "Renomy możesz używać przez całą kampanię albo w jednej przygodzie. W skali kampanii możesz stworzyć frakcje lub gildie, do których postacie dołączają pojedynczo lub razem, a postacie zdobywają rangi i nagrody, budując renomę w swoich organizacjach. W skali przygody możesz uznać, że drużyna musi zdobyć wynik renomy 5+ u rady, zanim rada zaufa jej na tyle, by dzielić się zasobami.",
+      {
+        "type": "entries",
+        "name": "Zdobywanie renomy",
+        "page": 92,
+        "entries": [
+          "Według twojego uznania postać lub drużyna może zwiększyć renomę w następujący sposób:",
+          {
+            "type": "list",
+            "style": "list-hang-notitle",
+            "items": [
+              {
+                "type": "item",
+                "name": "Wykonywanie misji",
+                "entry": "Wspieranie interesów grupy zwiększa wynik renomy postaci w tej grupie o 1. Wykonanie misji zleconej przez grupę lub bezpośrednio jej służącej zwiększa wynik renomy o 2. Szczególnie ważne zadania mogą od razu zwiększyć wynik renomy o 3 lub 4."
+              },
+              {
+                "type": "item",
+                "name": "Zaangażowanie w grupę",
+                "entry": "Gdy postać ma już wynik renomy 1+ w grupie, może zdobywać renomę, spędzając czas między przygodami na drobnych zadaniach dla grupy i kontaktach z jej członkami. Po liczbie dni równej dziesięciokrotności obecnego wyniku renomy wynik ten rośnie o 1."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Korzyści z renomy",
+        "page": 92,
+        "entries": [
+          "Ustalając korzyści z rosnącej renomy, kieruj się poniższymi wskazówkami.",
+          {
+            "type": "entries",
+            "name": "Uznanie",
+            "page": 92,
+            "entries": [
+              "Postać z wynikiem renomy 3+ w grupie jest jej szanowanym członkiem. Inni członkowie grupy są domyślnie przyjaźnie do niej nastawieni i w trudnej sytuacji zapewniają jej nocleg i jedzenie."
+            ]
+          },
+          {
+            "type": "entries",
+            "name": "Ranga",
+            "page": 92,
+            "entries": [
+              "Niektóre grupy mają hierarchie, w których postacie awansują wraz ze wzrostem renomy. Inne mają zaszczytne stanowiska, o które postacie mogą się ubiegać przy odpowiednio wysokiej renomie. Wraz ze wzrostem wyniku renomy postacie mogą zdobywać awanse. Możesz ustalić progi renomy jako wymagania (niekoniecznie jedyne) do awansu i dowolnie je dobrać, tworząc rangi i tytuły dla grup w swojej kampanii."
+            ]
+          },
+          {
+            "type": "entries",
+            "name": "Przywileje",
+            "page": 92,
+            "entries": [
+              "Renoma w grupie może dawać określone korzyści. Postać z wynikiem renomy 3+ może zyskać dostęp do zaufanego kontaktu, bezpiecznej kryjówki albo zniżki na ekwipunek. Przy wyniku 10+ może zyskać dostęp do mikstur i zwojów, możliwość poproszenia o przysługę albo wsparcie w niebezpiecznych misjach. Postać z wynikiem renomy 50 może wezwać małą armię, zdobyć rzadki przedmiot magiczny, uzyskać pomoc rzucającego zaklęcia albo zlecać specjalne misje członkom niższej rangi."
+            ]
+          }
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Utrata renomy",
+        "page": 92,
+        "entries": [
+          "Spory z członkami grupy nie wystarczą, by stracić w niej renomę. Poważne przewinienia wobec grupy lub jej członków mogą jednak skończyć się utratą renomy i rangi w organizacji. Zakres strat zależy od przewinienia i twojego uznania. Wynik renomy postaci w grupie nigdy nie spada poniżej 0."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Renoma zależna od poziomu",
+        "page": 92,
+        "entries": [
+          "Jeśli chcesz korzystać z renomy bez śledzenia wyników, możesz traktować poziom postaci jako skrót jej wyniku renomy w grupie, zakładając, że przez większość kariery współpracowała z tą grupą lub dla niej pracowała. Tabela Renoma zależna od poziomu pokazuje odpowiedniki wyniku renomy i poziomu postaci.",
+          {
+            "type": "table",
+            "caption": "Renoma zależna od poziomu",
+            "colLabels": [
+              "Wynik renomy",
+              "Poziom postaci"
+            ],
+            "colStyles": [
+              "col-2 text-center",
+              "col-10"
+            ],
+            "rows": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "3",
+                "3"
+              ],
+              [
+                "10",
+                "5"
+              ],
+              [
+                "25",
+                "11"
+              ],
+              [
+                "50",
+                "17"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "ruleType": "Opcjonalna"
+  },
+  "training-to-gain-levels": {
+    "name": "Trening przed zdobyciem poziomu",
+    "entries": [
+      "W ramach zasady wariantowej możesz wymagać, by postacie między przygodami trenowały lub się uczyły, zanim otrzymają korzyści nowego poziomu. Ten wariant spowalnia upływ czasu w świecie gry, co może wspierać bardziej realistyczny lub surowy ton kampanii.",
+      "Jeśli wybierzesz tę opcję, po zdobyciu wystarczającej liczby punktów doświadczenia postać musi trenować przez pewną liczbę dni, zanim otrzyma cechy klasowe nowego poziomu. Ty decydujesz, czy może trenować samodzielnie, czy potrzebuje nauczyciela.",
+      "Czas treningu zależy od zdobywanego poziomu, zgodnie z tabelą Trening przed zdobyciem poziomu. Koszt obejmuje cały czas treningu.",
+      {
+        "type": "table",
+        "caption": "Trening przed zdobyciem poziomu",
+        "colLabels": [
+          "Zdobywany poziom",
+          "Czas treningu",
+          "Koszt treningu"
+        ],
+        "colStyles": [
+          "col-3 text-center",
+          "col-3 text-center",
+          "col-3 text-center"
+        ],
+        "rows": [
+          [
+            "2-4",
+            "10 dni",
+            "20 sz"
+          ],
+          [
+            "5-10",
+            "20 dni",
+            "40 sz"
+          ],
+          [
+            "11-16",
+            "30 dni",
+            "60 sz"
+          ],
+          [
+            "17-20",
+            "40 dni",
+            "80 sz"
+          ]
+        ]
+      }
+    ],
+    "ruleType": "Wariant"
+  },
+  "weapon-mastery-properties": {
+    "name": "Właściwości mistrzostwa broni",
+    "entries": [
+      "Każda broń ma właściwość mistrzostwa, z której może korzystać tylko postać z cechą odblokowującą tę właściwość, taką jak Mistrzostwo Broni. Właściwości opisano poniżej.",
+      {
+        "type": "entries",
+        "name": "Rozłupanie",
+        "page": 214,
+        "entries": [
+          "Jeśli trafisz stwora rzutem na atak wręcz tą bronią, możesz wykonać rzut na atak wręcz tą samą bronią przeciwko drugiemu stworowi w promieniu 5 stóp od pierwszego, który również jest w twoim zasięgu. Przy trafieniu drugi stwór otrzymuje obrażenia od broni, ale nie dodajesz do nich modyfikatora cechy, chyba że jest ujemny. Ten dodatkowy atak możesz wykonać tylko raz na turę."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Musnięcie",
+        "page": 214,
+        "entries": [
+          "Jeśli twój rzut na atak tą bronią chybi stwora, możesz zadać mu obrażenia równe modyfikatorowi cechy użytemu do rzutu na atak. Obrażenia są tego samego typu co obrażenia broni i można je zwiększyć tylko przez zwiększenie modyfikatora cechy."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Zadraśnięcie",
+        "page": 214,
+        "entries": [
+          "Gdy wykonujesz dodatkowy atak z właściwości {@itemProperty L|XPHB|Lekka}, możesz wykonać go w ramach akcji {@action Attack|XPHB} zamiast jako akcję dodatkową. Ten dodatkowy atak możesz wykonać tylko raz na turę."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Odepchnięcie",
+        "page": 214,
+        "entries": [
+          "Jeśli trafisz stwora tą bronią, możesz odepchnąć go o maksymalnie 10 stóp w linii prostej od siebie, jeśli jest Duży lub mniejszy."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Osłabienie",
+        "page": 214,
+        "entries": [
+          "Jeśli trafisz stwora tą bronią, ma on {@variantrule Disadvantage|XPHB} do następnego rzutu na atak przed początkiem twojej następnej tury."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Spowolnienie",
+        "page": 214,
+        "entries": [
+          "Jeśli trafisz stwora tą bronią i zadasz mu obrażenia, możesz zmniejszyć jego Szybkość o 10 stóp do początku swojej następnej tury. Jeśli stwór zostanie trafiony więcej niż raz bronią z tą właściwością, zmniejszenie Szybkości nie przekracza 10 stóp."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Powalenie",
+        "page": 214,
+        "entries": [
+          "Jeśli trafisz stwora tą bronią, możesz zmusić go do rzutu obronnego na Kondycję ({@dc 8} plus modyfikator cechy użyty do rzutu na atak i twoja premia z biegłości). Przy nieudanym rzucie stwór otrzymuje stan {@condition Prone|XPHB}."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Zmylenie",
+        "page": 214,
+        "entries": [
+          "Jeśli trafisz stwora tą bronią i zadasz mu obrażenia, masz {@variantrule Advantage|XPHB} do następnego rzutu na atak przeciwko temu stworowi przed końcem swojej następnej tury."
+        ]
+      }
+    ],
+    "ruleType": "Podstawowa"
   }
 }

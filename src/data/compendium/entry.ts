@@ -1,5 +1,7 @@
 export type Entry = string | EntryNode;
 
+export type TableCell = Entry | number;
+
 export interface EntryNode {
   type: string;
   name?: string;
@@ -10,7 +12,7 @@ export interface EntryNode {
   caption?: string;
   colLabels?: string[];
 
-  rows?: (Entry[] | EntryNode)[];
+  rows?: (TableCell[] | EntryNode)[];
 
   [key: string]: unknown;
 }

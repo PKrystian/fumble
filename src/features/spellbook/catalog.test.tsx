@@ -98,6 +98,7 @@ describe('spellbook catalog', () => {
         level: 1,
         modifier: 3,
         edition: '2024',
+        multiclass: [],
       }).localizedSubclass,
     ).toBe('Life Domain');
   });

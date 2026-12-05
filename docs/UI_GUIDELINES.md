@@ -237,7 +237,14 @@ with equal thickness on every side.
   that tool and never reloads the page. Characters are the first row: Download exports all
   characters with the panel layout, and Import from file opens the character import
   dialog, which adds copies or replaces after confirmation. The Characters page keeps the
-  single-character export on each card and links to Data backup. Personal Homebrew keeps
+  single-character export on each card and links to Data backup. Import from D&D Beyond
+  follows the backup list: it explains the three steps (public character, character data
+  link built from a pasted character URL, copy the JSON), accepts pasted text or a file up
+  to 5 MB, adds a new character, links to its sheet, and lists what could not be matched
+  (unknown class, species, or background stay as text). The starting class becomes the
+  main class and every other class becomes a multiclass row with its level and subclass;
+  spell slots follow the multiclass table.
+  Personal Homebrew keeps
   its own import and export for exchanging content.
 - Tool pages show the saved status as text. Recovery actions (retry, current-memory
   download, original download, reload, explicit replacement) appear only while saving
@@ -247,6 +254,22 @@ with equal thickness on every side.
   use, with a warning from 80 percent.
 - Stores reload silently when another tab changes their key and nothing is unsaved here.
   With unsaved or conflicting data they stop writing and ask the user which version to keep.
+
+### Offline use
+
+- A service worker (production builds only) keeps the navigation shell, serves visited
+  pages network first with a cached fallback, and serves Fumble's own files listed in
+  `offline-manifest.json` from the cache once fetched. Requests to other sites pass through.
+- Data backup has an Offline use section (`#offline`) with one row per group (tools and
+  interface, compendium, books and adventures, wiki and maps): the size, how much is
+  downloaded, a short Download button, and Remove for optional groups. Accessible names
+  include the group. Downloading any group also fetches missing interface files. Download
+  everything shows the total size; progress uses a labelled progress bar with Cancel.
+  Groups with no files are hidden. The section states what still needs a connection and
+  shows browser storage use and whether it is persistent; downloading asks for
+  persistent storage.
+- Going offline shows a dismissible status toast linking to Offline use. A new version
+  waits until the user chooses Reload in a status toast; Later dismisses it.
 
 ### Typed damage and dice results
 
@@ -295,7 +318,8 @@ with equal thickness on every side.
   retain the shared 44 px touch targets. Forms stack fields before desktop columns.
 - Track and category edits have explicit save and cancel. Validate blank and duplicate
   category names. Confirm named deletions with initial Cancel focus and offer undo.
-- Keep a small visible YouTube player and a sticky playback status with a stop action.
+- Keep a small visible YouTube player and a sticky playback status with a stop action
+  and a music volume slider. Music and effects use the same `VolumeSlider`.
   Loading, blocked autoplay, paused, playing, and error states must be accurate.
   Never hide a playing iframe. Read events only from the exact YouTube iframe and origin after a playback action.
   Do not load third-party scripts in the application origin.
@@ -305,6 +329,13 @@ with equal thickness on every side.
 - Backup validation checks identifiers and category references before replacement.
   Preserve old snapshots through migration without discarding user tracks. The page keeps
   only library cleanup (clear, restore examples); backups live on Data backup.
+- Sound effects sit between the player and the library and contain only effects the
+  user added. One-shot effects are compact buttons and may overlap; loops are toggle
+  chips with a repeat icon, `aria-pressed`, and a name that says it is a loop. One
+  action stops every effect, and effects have their own volume.
+- Each effect plays a YouTube fragment in a small visible player, at most four at once,
+  each with its own stop action. Loops seek back to their start; one-shots close when
+  the fragment ends.
 
 ### Campaign wiki
 
@@ -357,6 +388,26 @@ with equal thickness on every side.
 - Keep failed writes in memory with retry and an emergency JSON backup. Preserve unreadable
   stored contents, offer their original download, and require explicit replacement before
   overwriting them. Use shared controls, notices, panels, and uniform selected outlines.
+- Send to treasury adds the gold, gems or art (one row with the value in its name), and
+  items to the party treasury once per result, says how many items fit, and links to the
+  treasury.
+
+### Party treasury
+
+- The treasury (`fumble-treasury`) keeps coins, up to 500 items, and the last 50 loot
+  links. Items come from the Compendium picker, manual rows, the Loot Generator, or the
+  Encounter Builder and keep the sheet data from Add to character.
+- Each item row has a named Goes to select listing party characters (characters without
+  the DM role). Coins are shared by the checked characters, per denomination; coins that do
+  not split evenly stay in the treasury or go to a chosen recipient. A live preview lists
+  each share and what stays.
+- Hand out the loot asks for confirmation with the shares, adds coins and items to the
+  characters in this browser (stacking compendium items already carried), removes them from
+  the treasury, and records a loot link per character. Without party characters the section
+  explains how to add them.
+- Loot links use the share link format. On the share page the player picks a character
+  (the most recently edited is preselected) or is told to create one first; the coins and
+  items are added to that character's sheet.
 
 ### Encounter builder
 
@@ -375,6 +426,19 @@ with equal thickness on every side.
   stats and keep the current round, turn, and participants. Keep the encounter available.
 - Preserve unreadable storage, allow retry and emergency export, and include the draft
   and library in full backups. Scoped backups and restores live on Data backup.
+- Generate encounter builds a whole roster for the target difficulty from the monsters that
+  match the search and habitat, in one of four styles (mixed group, one strong monster,
+  leader with minions, horde). Monsters from adventures are left out unless the DM includes
+  them, later groups prefer the creature type of the first one, and the total never exceeds
+  the budget. Replacing a roster asks first; a selection where nothing fits says so.
+- Add combatants carries each monster's initiative modifier and advantage to the tracker
+  and lists Advantage with its stats. Monsters also bring saving throw bonuses (from the
+  English stat block, with ability modifiers for the rest), legendary actions, and Legendary
+  Resistance. Monsters marked In lair use the lair counts, and a monster with lair actions
+  adds one Lair actions entry at initiative 20.
+- Loot for this encounter is a closed disclosure that loads items only when opened. It rolls
+  individual treasure or a hoard for the tier of the average party level, saves the result
+  in the Loot Generator history, lists gold, gems, and items, and offers Send to treasury.
 
 ### Initiative tracker
 
@@ -392,6 +456,95 @@ with equal thickness on every side.
   download, and original download as applicable. Require explicit confirmation before
   replacing unreadable or conflicting data. Scoped restores on Data backup preview the
   file, round, turn, and count before replacing initiative data only.
+- Each row has a named hide and show toggle; hidden rows carry a Hidden from players badge.
+- The Player screen panel opens the player view in one named window and sets what it
+  shows: player hit points as numbers, a status, or nothing; monster and NPC health as a
+  status or nothing; and conditions. The player view is read only and noindex. It follows
+  stored changes from other tabs, leaves out hidden participants and armor class, shows
+  the round, Now, and Up next in large type with a polite live region, scrolls the active
+  row into view, and offers full screen when the browser allows it. Health statuses are
+  Unhurt, Wounded, Bloodied (half or less), and Down, always as text.
+- Each participant keeps an optional initiative modifier (-100 to 100) and an initiative
+  roll mode: Normal, Advantage, or Disadvantage. The add, preview, and edit forms set
+  both next to the score, and the roll button rolls 1d20, or two d20s keeping the higher
+  or lower, plus the modifier. The status line names the dice, the kept die, and the
+  modifier. A fixed stat block score moves by 5 when the mode changes until it is typed
+  over or rolled.
+- Stat block creatures bring their modifier and advantage when a trait grants it without
+  a condition (English and Polish wording); their fixed score then includes the +5.
+  Characters from the roster bring their initiative bonus and advantage from the
+  Invisible condition or a feature that grants it. Rows show an Advantage or
+  Disadvantage badge.
+- Initiative rolls opens a dialog listing monsters and NPCs before player characters,
+  each with a named modifier field, roll mode select, and roll button. Roll for NPCs and
+  monsters and Roll for everyone save every result in one change and announce the count
+  politely; each row shows its last roll. Modifiers save on Enter or blur and show an
+  inline error when invalid. Blocked data disables rolling with an alert.
+- Conditions are badges with a named remove button and an Add condition select that lists
+  only the conditions not yet applied. The free text field is Notes. Effects list their
+  name, rounds left or until removed, and the end of turn saving throw, each with a named
+  remove button. Add effect opens a dialog with the name (required), duration in rounds (1
+  to 10000, blank means until removed), and an optional saving throw text; errors move
+  focus to the field. Durations count down at the start of that participant's turn.
+- Concentration is a text field per participant. Lowering its hit points while it is set
+  adds a reminder with the damage and the Constitution DC (10 or half the damage, up to 30) and Kept concentration or Lost concentration buttons.
+- Reminders sit under the turn controls in a polite live region and only show when there
+  is one: an effect that ended (dismiss), an end of turn saving throw (Saved, end the
+  effect, or Failed, keep it), and concentration checks. Reminders for removed participants
+  are hidden, and clearing or reloading the list removes them.
+- Legendary actions and Legendary Resistance show uses left with a named Use button
+  (disabled at zero) and a named restore button. Legendary actions return at the start of
+  the creature's turn. The add, preview, and edit forms set both counts (0 to 20, blank
+  for none) and keep uses already spent up to the new count. The Bestiary preview offers
+  Fight in its lair when the lair changes the counts or adds lair actions. Lair entries
+  show a Lair actions badge and the initiative 20 rule instead of hit points, armor class,
+  conditions, and effects.
+- Area effect opens a dialog with the effect name, damage (a number, or dice rolled into
+  the shared roll dock), a saving throw select with No saving throw, the DC (required to
+  roll saves), and Half damage on a successful save. Targets are unchecked checkboxes,
+  leaving out lair entries; a checked target shows its save bonus (filled from the
+  participant), the result select, damage taken (Normal, Resistance, Vulnerability,
+  Immunity), and the damage with the hit points after it. Roll saving throws rolls a d20
+  with the bonus for each checked target into the roll dock. Apply damage lowers hit points
+  (never below 0) for targets with known hit points in one change, closes the dialog, and
+  reports the count.
+- The player screen lists condition names, effects with rounds left, and notes when
+  conditions are shown.
+
+### Battle map
+
+- The Battle Map (`/dm/battle-map`, in the DM section after Initiative) keeps one grid in
+  `fumble-battle-map`: squares or hexes (pointy top, odd rows shifted right; maps saved
+  before the option count as squares), 5 to 60 columns and rows, 1 to 100 feet per space,
+  an optional
+  background image (scaled to at most 2000 px and stretched over the grid), fog, revealed
+  squares as ranges, and up to 200 tokens. Full backups validate it.
+- The toolbar has pressed tool buttons (Move, Measure, Reveal, Cover), the Fog of war for
+  players checkbox, Reveal all and Cover all (disabled without fog), the Grid select
+  (Squares or Hexes, announced in the status), and a Space size select. A status line under it shows the hint for the tool or the last result.
+- The map is an SVG group in a scrollable, focusable region. Move drags tokens by the
+  square; tokens are buttons named with their column and row, and arrow keys move a
+  focused token one square. Measure drags a dashed line and shows the distance on the map
+  and in the status (squares counted like the 2024 grid rules, hexes by hex distance,
+  times the feet per space). Reveal and Cover paint the dragged rectangle of rows and
+  columns. On hexes a token sits on its center hex and covers the hexes within half its
+  size, rounded down; distances between tokens and Reveal around use those hexes. Fog dims hidden squares for the DM.
+- Tokens list their name, the distance from the selected token, and a named remove
+  button. The selected token shows its size (Medium or smaller to Gargantuan), color, Hide
+  from players (locked when the Initiative participant is hidden), and, with fog, a reveal
+  radius and Reveal around. Add tokens from Initiative adds every participant without a
+  token, except lair entries (player characters from the top left, others from the top
+  right) and reports the count; Add token needs a name and moves focus to the field when
+  it is empty. Tokens linked to Initiative use the participant's name, show the active
+  turn with a gold ring, and fade at 0 hit points.
+- Map settings is a closed disclosure with columns, rows, and feet per square (one inline
+  error, applied with Apply size, keeping revealed squares and tokens inside the grid), the
+  background image input with errors in an alert, Remove background, and Clear the map
+  behind a confirmation.
+- Open the player view opens `/dm/battle-map/players` in its own window. It follows the
+  map and Initiative from storage, shows the round and the visible turn, hides tokens
+  that are hidden or have no revealed square, draws fog as solid black, and offers full
+  screen like the Initiative player screen.
 
 ### Character sheets
 
@@ -427,6 +580,136 @@ with equal thickness on every side.
 - Report failed writes, unreadable storage, and changes from another tab persistently.
   Offer retry, current-data download, original download, reload, and explicit replacement.
   Character PDF export embeds a font that covers Polish characters.
+- Concentration is a select of the sheet's concentration spells, with Something else for a
+  free text effect. The status bar lists concentration, conditions, and exhaustion as
+  links to their rules; concentration has its own end button. Damage while concentrating
+  shows a Constitution save prompt (DC 10 or half the damage, at most 30) with roll,
+  passed, and failed actions. Dropping to 0 hit points or gaining an incapacitating
+  condition ends concentration and says so.
+- Conditions are toggle chips; exhaustion has lower and raise buttons, a level of 6, and a
+  short description of its effect. A long rest lowers exhaustion by one level. Free text
+  covers other conditions and effects.
+- Limited uses live in their own panel. Small pools show one checkbox per use, larger
+  pools show spend and regain buttons. Editing name, uses, and recharge happens in an
+  explicit edit mode. Rests restore the pools they recharge on.
+- Items that need attunement, and manual items, show an Attuned checkbox. The inventory
+  shows the attuned count and warns above three.
+- The Actions tab starts with Attacks: every equipped weapon and an Unarmed Strike, with
+  the attack ability and details as text, a to-hit roll button, a damage button whose
+  visible text is the expression, and an icon button for critical damage that doubles
+  the dice. Free-form actions follow under Other actions.
+- Inventory rows show charges with the shared uses tracker and the recharge time, an
+  Equipped checkbox for armor, weapons, and items with bonuses, and a named Details
+  disclosure for weight, container, charges, bonuses, and weapon stats. Contents are
+  indented under their container (at most three levels); a cycle or a missing container
+  shows the item at the top level. The inventory states carried weight against Strength x
+  15 and coin weight (50 coins per pound) and warns above capacity. Dawn restores dawn
+  charges, rolling the regain dice when set, and announces what it restored; the DM
+  screen party widget offers the same for every party character.
+- Item bonuses apply only while the item is equipped and, if it needs attunement,
+  attuned: Armor Class and saving throws for the character, attack and damage for that
+  weapon. Adding an item from the Compendium reads weight, weapon stats, charges, regain
+  dice, bonuses, and containers from its text as a starting point the user can edit.
+- Spell, item, and feat entries in the Compendium show Add to character when characters
+  exist. The dialog preselects the most recently edited character, blocks duplicate spells
+  and feats, raises the quantity of an item already carried, and links to the sheet tab.
+  Boons and character options (supernatural gifts) use the same dialog and become
+  features with their type as the source; the Features tab also has a boon picker.
+- Multiclassing sits under the identity fields. Without extra classes it shows a hint and
+  an Add a class button, disabled without a main class or at character level 20. Each
+  row has a class select labelled by its number (Class 2, Class 3), the subclass select,
+  a level field limited by the room left to level 20, and a remove button named with the
+  class number. The main level field becomes Class level, the total shows as Character
+  level, and the character level always equals the sum of class levels. Missing multiclass
+  minimums (13 in the primary abilities of the main and the new class) show as amber
+  text under the row and never block the choice. Synchronization adds every class's
+  features, the multiclass armor, weapon, and tool proficiencies, mixed hit dice (one
+  shared counter that spends the largest die), and granted spells. The list and header
+  show classes as Wizard 4 / Fighter 1.
+- Level up is the primary header button, disabled at level 20. Its dialog shows the level
+  plan notes for the next level, a Class to level up select (main class, each extra class
+  with its level, and A new class when one is left) with a New class select and the
+  multiclass minimum warnings, and preselects the planned class. Hit points
+  by average or a d-die roll logged to the roll dock (roll required when chosen, Constitution
+  increases add hit points for every level), a subclass select when the class reaches its
+  first subclass level in its own edition (preselected from the plan), the Ability Score
+  Improvement choice (+2, +1/+1 with distinct abilities, a feat of the class's edition, or
+  later, abilities capped at 20), epic boon and fighting style selects, the new class and
+  subclass features, all for the level of the chosen class, and for casters the cantrip,
+  prepared spell, and slot changes (combined across classes by the multiclass table, with
+  Pact Magic kept apart) with an Update spell slots option that keeps used slots. Feats already on the sheet are left out.
+  Without a class it asks for the hit point increase. The sheet announces the new level.
+- The Companions tab keeps familiars, companions, mounts, summons, and forms, each with a
+  name, kind, AC, current and maximum HP, speed, and notes. Creatures come from a bestiary
+  picker under an Add as kind select, or Add your own. Bestiary creatures show their stat
+  block on demand (loaded only then) and link to the Bestiary. Add to Initiative adds the
+  creature as a player participant named with its owner. A form has Take this form and
+  Return to your own form; the active form is highlighted and appears in the status bar
+  effects with its HP and an end button. Removing offers Undo.
+- The Downtime tab keeps projects with a name, kind (nonmagical item, magic item, spell
+  scroll, Potion of Healing, other activity), days needed, cost in GP, notes, days spent
+  as text and a labelled progress bar, and a named remove button with Undo. Spend days
+  takes a number up to the days left and announces the result. The Also advance the
+  campaign calendar option moves the calendar by those days and adds a calendar event
+  when a project finishes. A finished project offers Add to inventory once; a project from
+  the Compendium adds the full item, otherwise a plain item with its name. The tab links
+  to the crafting calculator.
+
+### Crafting and downtime
+
+- The calculator (`/crafting`, in the Player section) has a kind select (nonmagical item,
+  magic item, spell scroll, Potion of Healing), an optional Compendium item picker for
+  items, the price in GP for nonmagical items (filled from the English item price, with an
+  inline error), rarity, category, and Consumable for magic items (filled from the item),
+  the spell level for scrolls, and the number of characters working (1 to 10).
+- Results follow the 2024 rules: a nonmagical item takes a day per 10 GP, rounded up, and
+  materials worth half the price; magic items use the rarity table, halved and rounded up
+  for consumables other than spell scrolls; scrolls use the Spell Scroll Costs table; a
+  Potion of Healing takes 1 day and 25 GP. Helpers divide the time, rounded up, and the
+  time for one character stays visible. The requirements list names the tool for the item
+  category.
+- Add as a project picks a character and a project name (filled from the item or the
+  kind) and links to the character's Downtime tab. Without characters it links to the
+  character list. The magic item and spell scroll tables stay below the calculator in
+  scrollable regions.
+
+### Character creator
+
+- `/character/new` builds a D&D 2024 character in seven steps shown as an ordered list of
+  step buttons with `aria-current="step"`; each shows a check when its choices are done, and
+  only the current step's label is visible on narrow screens. Steps can be visited in any
+  order; Next and Back move one step and focus the step heading. Create character stays
+  disabled until the review lists no missing choices, and each missing choice links to its
+  step. New Character on the list opens the creator; Blank sheet instead keeps the old flow.
+- Options are radio cards (name and one line of facts) with a search field for long lists.
+  Backgrounds and species show the Player's Handbook ones first; a checkbox adds the rest,
+  with the book shown in the card. Multi-choice lists are checkbox groups that say how many
+  are chosen and disable the rest at the limit; skills the character already has are checked,
+  disabled, and marked.
+- The draft lives under `fumble-creator` until the character is created. Class skill choices,
+  spellcasting, starting equipment with item ids, background ability options and feats, and
+  species skill, origin feat, and lineage choices come from `src/data/generated/builder.json`,
+  generated by `npm run data:builder` (also part of `data:build`). Spell counts, slots, and
+  save DC come from the class table through the spellbook casting profile. Feature choices
+  inside class and species traits stay on the sheet.
+- Custom background is the first background card. It follows the 2024 rules: a name, an
+  optional description, three abilities for the increases (kept in ability order), an origin
+  feat, two skills, one tool with suggestions from mundane Compendium tools, and equipment
+  option A written one item per line (a leading or trailing count sets the quantity, and
+  Compendium names link their items) plus 0 to 50 GP; option B is always 50 GP. The
+  increase choice appears once three abilities are chosen. The created character keeps the
+  background name as text, the tool, a feature with the description, and the feat with its
+  id. Switching to another background keeps the custom draft.
+
+### Reading settings
+
+- The sidebar controls above the navigation (search, content, language, reading) are full
+  width and left aligned: icon and label on the left, a chevron or shortcut on the right.
+- The Reading button in the sidebar opens a dialog with radio groups for the font (default,
+  Atkinson Hyperlegible, OpenDyslexic), text size (100 to 150%), and spacing. Settings live
+  under `fumble-reading` and set `data-font`, `data-spacing`, and the root font size on
+  `<html>`, so every rem-based size scales. Print views keep their own fonts and spacing.
+  Fonts are served from `public/fonts/reading` with their OFL license files.
 
 ### Spellbooks
 
@@ -434,6 +717,15 @@ with equal thickness on every side.
   2014), class, subclass, level, and the spellcasting ability modifier. It is stored
   separately from character sheets under `fumble-spellbooks` and restored from the Data
   backup page.
+- Multiclassing adds more classes in the spellbook dialog, each in a named fieldset with
+  its own class, subclass, level, modifier, and a named remove action. The character level
+  is the sum of all class levels, may not exceed 20, and sets the proficiency bonus.
+  Spellcasting classes each get their own heading and stat tiles; slots of two or more
+  spellcasting classes come from the Multiclass Spellcaster table of the book's edition
+  (half casters round up in 2024 and down in 2014), Pact Magic stays separate.
+- Every book spell belongs to one class or is an extra spell. Extra spells are always
+  prepared and do not count toward limits. Multiclass books show the class of each spell
+  as a badge, and the class spell list tab has a class select.
 - Fumble homebrew classes with spellcasting tables are available in both editions and use
   their own spell lists. Fumble subclasses of official classes join those classes.
 - Derive the proficiency bonus, save DC, attack bonus, cantrip limit, prepared or known
@@ -443,11 +735,297 @@ with equal thickness on every side.
 - Spells granted by class or subclass features are listed as always prepared, do not
   count toward limits, and can be hidden individually with a named restore action.
 - Spell slots use the same spend and recover controls as character sheets. Short rests
-  restore Pact Magic, long rests restore every slot.
+  restore Pact Magic, long rests restore every slot. Adjust slots opens a dialog with a
+  number field per slot level (and Pact Magic) that adds to or removes from the table
+  value; adjusted rows show the change next to their label.
 - The book page uses the tablist pattern for the book and the class spell list, with the
   selected tab in the URL. Removing a spell is immediate, names the spell, and offers undo.
 - Spells are added and removed from the class spell list of the book. The Compendium
-  only links to spells and has no spellbook actions.
+  spell detail shows one Add to a spellbook action above the source line, only when
+  spellbooks exist. It opens a dialog to choose the book and the class or extra spell,
+  adds the version of the book's edition, and confirms with a link to the book.
+
+### Ability score generator
+
+- The generator uses the tablist pattern for its four methods (roll dice, standard array,
+  point buy, manual), with the selected method in the URL and remembered under
+  `fumble-statgen`.
+- Rolling shows each score as a stat tile with its dice; dropped dice are struck through
+  and named. Rolled values and the standard array are assigned with one select per
+  ability; choosing a value that another ability holds swaps the two.
+- Point buy uses the shared spend and recover icon buttons, shows the cost of each score
+  and the points left, and disables raises the budget cannot pay for.
+- Abilities are a list of rows: on small screens each row shows the total and modifier
+  next to the name and the controls below; from `sm` the rows align into columns under a
+  visual header.
+- Background bonuses follow D&D 2024 (+2 and +1, or +1 to all three). Other bonuses cover
+  2014 species, feats, and rewards. Totals above 20 get a warning badge, never a block.
+- Using the scores on a character opens a dialog that previews the current and new
+  scores. The character sheet ability panel has a From the generator action below the
+  scores, with the same dialog and an undo.
+
+### NPCs
+
+- NPCs are kept under `fumble-npcs`, up to 500, with a searchable list filtered by faction
+  and status on the left and the selected NPC on the right. The list dot uses the color of
+  the NPC's faction.
+- Portrayal fields (appearance, voice and mannerisms, personality, motivation) and the
+  secret each have a roll button that picks from `src/data/npcs/traits.json`, with Polish
+  text in `src/data/npcs/pl/traits.json`. Fill empty fields rolls only the empty ones.
+- A stat block is a link to a bestiary entry chosen from a search that loads the bestiary
+  only when opened. Relationships point to other NPCs by id and are removed when that NPC
+  is deleted. Meetings take the Campaign Calendar date when the calendar is in use.
+- The Faction Tracker lists the NPCs of each faction and can add a new one, and the Name
+  Generator can save any generated name as an NPC. Shared NPCs leave out the secret, the
+  faction, and the relationships.
+
+### Session zero
+
+- Session zero answers are kept under `fumble-session-zero`: your own answers, up to 12 player
+  answers received by share link, and the campaign expectations.
+- Each topic is a radio group of four chips (Fine, Ask first, Veil, Line) named by the topic.
+  The selected chip uses a colored border and fill, and the rating names stay visible, so the
+  meaning never depends on color.
+- Group answers combine every sheet and show the strictest rating for each topic, with the
+  count of players who gave it. Custom topics with the same name in different sheets are
+  merged.
+- Table cards open as a full screen dialog with X-Card, Rewind, Pause, and Fast forward. Each
+  card fills the screen with a short message for the table and returns to the card grid.
+
+### Faction tracker
+
+- Factions are kept under `fumble-factions`, up to 100, with a list of faction buttons on the
+  left (color dot, attitude, finished clocks) and the selected faction on the right. The
+  faction color is decoration only; names and attitudes carry the meaning.
+- Party standing runs from -10 to +10 and reads as Hostile, Unfriendly, Neutral, Friendly, or
+  Allied. Renown runs from 0 to 999 with optional named ranks. Standing and renown changes
+  write a history entry with the optional reason and, once the Campaign Calendar is in use,
+  its current date.
+- Goal clocks have 4, 6, 8, or 12 segments drawn as a pie with a text label for screen
+  readers. A faction turn rolls a d6 for each unfinished clock: 1 to 3 no progress, 4 or 5
+  one segment, 6 two segments, and records the results in each faction's history.
+
+### Share links
+
+- Characters, spellbooks, level plans, saved encounters, random tables, shops, Damage
+  Calculator setups, Monster Builder drafts, factions, NPCs, session zero answers,
+  treasury loot links, and the session schedule have a Share button. It opens a dialog with the link in a read-only field and a Copy link button;
+  the link is built after the dialog opens, so the field reads as preparing until then.
+- The data travels in the link fragment after `/share/#`, compressed with `deflate-raw` and
+  encoded as base64url, so it never reaches the server. Character portraits stored as data
+  URLs and table roll history are left out. Links over 8000 characters show a warning.
+- The share page validates the data with the same checks as backups, shows the kind, name,
+  and a one-line summary, and adds a copy with new ids only when the user chooses Add to my
+  Fumble. Shared Monster Builder drafts and encounters warn that they replace the current
+  draft. The page is not indexed.
+- A shared schedule says that its dates go to the Session Schedule, where dates added from
+  the same schedule before are updated by id and keep the receiver's plans and session log
+  links, and the receiver's own dates stay.
+
+### Session schedule
+
+- The schedule (`fumble-schedule`, up to 500 dates) keeps real dates with an optional
+  start time, length in quarter hours, title, campaign, place or link, a private plan for
+  the DM, and a recap for players. The add dialog can repeat a date every 1, 2, or 4 weeks,
+  2 to 26 times, and reports how many dates fit. Errors sit under their fields, and focus
+  moves to the first invalid one.
+- The Next session panel names the nearest date with Today, Tomorrow, or the days to go.
+  The campaign filter applies to the panel, calendar, lists, share link, and calendar file.
+- The month calendar uses the real Gregorian calendar with weeks from Monday in Polish
+  and Sunday in English. Day buttons have full names with counts of planned dates and
+  session log entries, a pressed state for the chosen day, and the current date for today.
+  Dots mark planned dates and session log entries, with a text legend. The chosen day lists
+  its dates and its session log entries with their summary or notes.
+- Upcoming dates run from the nearest; past dates run from the latest. Past or linked
+  dates offer a session log entry select (entries from the same day first), Create a
+  session log entry with the date's title, date, and campaign, Open in Session Log, and Use
+  as player recap. A deleted entry is reported as missing. Removing a date offers Undo.
+- Share and Download dates (.ics) leave out plans and session log links. The .ics file
+  holds upcoming dates as local-time events (4 hours when no length is set) or all-day
+  events without a start time.
+
+### Campaign calendar
+
+- The campaign calendar keeps the date as a count of days and minutes under
+  `fumble-calendar`, so changing the calendar keeps the year and the day of the year of
+  every date, event, and weather roll.
+- Presets are the Calendar of Harptos, the Galifar Calendar, and the Gregorian calendar,
+  whose month and weekday names come from `Intl` in the current language. A custom
+  calendar is edited in a draft form and saved only when every month has a name and 1 to
+  100 days.
+- The month grid uses one button per day, named with the full date, today, and the number
+  of events. Festival days of Harptos show as a single cell. Weekday headers use three
+  letters, or numbers when the short names would repeat.
+- Weather follows the d20 temperature, wind, and precipitation tables with a base
+  temperature for the climate and season. Temperatures show in degrees Fahrenheit in
+  English and Celsius in Polish. Travel uses the travel pace and vehicle speeds in miles.
+
+### Damage calculator
+
+- The damage calculator keeps up to four setups under `fumble-dpr`. Setup chips choose the
+  setup being edited; the comparison table and chart always show all of them.
+- Each attack is a bordered group named by its heading, with fields that change with the
+  type: attack rolls, saving throws, or automatic hits. Damage fields take dice expressions
+  such as `2d6 + 4` (Polish `2k6` also works) and show an inline error when the expression
+  cannot be read.
+- Results show averages to one decimal place and chances as whole percentages. The chart
+  draws one line per setup against AC 10 to 25 with a different dash pattern for each line,
+  a legend, and a table of the same values in a details element.
+- Monster attacks and weapon attacks are added from the Compendium only after the user opens
+  that tab, so the bestiary and item lists load on demand.
+
+### Shops and taverns
+
+- The shop generator has settings on the left (type, settlement, party level, surroundings,
+  prices), the saved shops below them, and the generated shop on the right. Shops are kept
+  under `fumble-shops`, up to 50.
+- Stock is grouped under section titles in data tables with a price column; item and scroll
+  names link to the compendium. Stock counts change with minus and plus buttons, and a count
+  of zero reads as sold out. Taverns list offers without stock counts.
+- Magic item prices use the 2024 values by rarity, halved for consumables. Spell scrolls
+  cost twice the 2024 scribing cost, and the scriptorium shows the wizard copying cost with
+  filters for class, spell level, and name.
+- Shop names, owners, descriptions, menus, patrons, and rumors come from
+  `src/data/shops/shops.json` with Polish text in `src/data/shops/pl/shops.json`.
+
+### Monster builder
+
+- The monster builder keeps one draft under `fumble-monster-builder`. Form panels sit in the
+  left column; the challenge rating calculator and a stat block preview in the print style
+  sit in a sticky right column on wide screens.
+- Hit points come from hit dice, size, Constitution, and an extra value; Armor Class is a
+  number with an optional note. Saving throw bonuses and initiative are calculated.
+- The calculator follows the Dungeon Master's Guide (2014) table: defensive and offensive
+  ratings adjusted by 1 for every 2 points of AC, attack bonus, or save DC difference, then
+  their average. A button applies the suggested rating when it differs from the chosen one.
+- Saving creates or updates an imported bestiary entry in homebrew, so the monster shows in
+  the compendium, the encounter builder, and the print view. Copying a creature from the
+  bestiary fills the draft and estimates the calculator inputs from its actions.
+- Make an NPC stat block in a character sheet's export menu fills the draft from the
+  character after confirming when the builder already holds a named draft, then opens the
+  builder. It copies abilities, saving throw proficiencies, skills with their bonuses,
+  speeds, passive Perception, languages, defenses as resistances, Armor Class with worn
+  armor, and maximum hit points (level as hit dice). Weapons become attacks with the
+  sheet's bonuses (reach 10 ft. for Reach weapons), Extra Attack becomes Multiattack, spells
+  become a Spellcasting trait by level with slot counts, features become traits, and an
+  unarmed strike stands in when there are no weapons. The rating and calculator inputs are
+  estimated from these numbers.
+
+### Print views
+
+- Print views use the Homebrewery look on a white page: the fonts in
+  `public/fonts/homebrewery`, red Mr Eaves headings, gold rules under level 3 headings,
+  striped tables, framed notes, and the framed stat block. Styles live in
+  `src/features/print/homebrewery.css` and only apply inside `.hb`.
+- The toolbar above a print view is hidden when printing (`print:hidden`). It holds the
+  paper size, the column count for documents, and a button that waits for fonts and then
+  opens the browser print dialog. Pages and page numbers come from `@page` rules.
+- Any compendium entry links to `/print/:category/:id`. Long categories such as classes,
+  species, and rules print as documents with a large title and a drop cap; other entries
+  print as blocks with a small title; creatures print as stat blocks.
+- Spell cards are 63.5 by 88.9 mm in a grid of three columns. Text shrinks step by step to
+  fit; when the smallest size is not enough, the card ends and a card marked as continued
+  takes the rest. The font is fitted in one layout pass per card, so a long entry needs one
+  update per card.
+- Monster cards at `/dm/monster-cards` use the same card size and splitting. The first
+  card holds the type, the AC, initiative, HP, speed, and CR grid, and a row of six ability
+  scores; the body lists the other properties, traits, and actions, with lair actions but
+  without regional effects. A section heading never ends a card; it moves to the next one
+  with its first entry. The selection lives in `?monsters=`, which the bestiary entry
+  and the Encounter Calculator link to, and a saved encounter can add all its creatures.
+
+### Level planner
+
+- A level plan lists one card per character level. Each card has a class select, a line
+  with the class level, average hit point gain and total, proficiency bonus, and spell
+  slots, the class and subclass features of that level in collapsed details elements,
+  extra class table columns, and a notes field. Plans live under `fumble-plans`.
+- The summary panel above the cards shows each class with its level and a subclass
+  select, the average hit point total, and a button that creates a spellbook from the
+  plan. Adding a level uses a class select that defaults to the last class; only the
+  last level can be removed.
+- Taking a new class shows a notice that links to the multiclassing rules of the plan's
+  edition. A rise in proficiency bonus is called out on the level where it happens.
+
+### DM screen
+
+- The DM screen is a wide page of panels the DM adds from a select, moves up or down,
+  and removes with icon buttons in each panel header. A columns select (1 to 3) sets
+  the grid; Restore default layout asks for confirmation. The layout, notes, pinned
+  entries, and chosen table live under `fumble-dm-screen`.
+- Panels reuse the existing tools instead of copying them: initiative reads and advances
+  the tracker, party reads the characters (passive scores and spell DC), dice use the
+  shared roller and its result dock, random table rolls a saved table. Each panel links
+  to the full tool, and empty panels say how to fill them.
+- Pinned entries search the compendium and show each pinned entry with its normal
+  detail renderer inside a collapsed details element, with an unpin icon button.
+- The screen has up to 12 tabs in a tablist with arrow, Home, and End keys. The row
+  under the tabs renames, moves, and removes the selected tab (with confirmation, never
+  the last one) and holds the panel and column controls, which act on that tab. Version 2
+  of `fumble-dm-screen` keeps `{ tabs, activeId }`; version 1 layouts migrate into one tab.
+- Rule cheat sheet panels hold ready summaries from `src/data/dmscreen/rules.json`, with
+  Polish text in `src/data/dmscreen/pl/rules.json`, and the DM's own snippets. Each one is
+  a details element whose open state is saved, with move, remove, and for own snippets
+  edit icon buttons at the top right so the text uses the full width. Rules tab adds a tab
+  with one panel per topic. Summaries are short rewordings of the 2024 rules, not quotes.
+
+### Random tables
+
+- Random tables follow the spellbook pattern: a list of cards with roll, duplicate, and
+  delete icon buttons (delete with confirmation and Undo), and a detail page per table.
+  The empty list offers example tables. Data lives under `fumble-random-tables` with the
+  same unreadable-data protection and its own tool backup.
+- Rows have text and a weight; ranges are computed from the weights, starting at the
+  lowest roll of the table dice (automatic dice cover all rows). A notice explains when
+  the rows do not cover the dice. Rows are edited inline with icon buttons to move or
+  remove them; pasted text accepts an optional range at the start of each line.
+- Row text may contain `[[2d6]]` and `[[@Table name]]`; rolling resolves them up to five
+  levels deep. Results are announced in a status region, the rolled row is highlighted
+  for a single roll, and the last twenty results stay in the history.
+- Rollable tables in the compendium and books show Save to my tables next to the roll
+  result; after saving, the button becomes a link to the new table.
+
+### Bastions
+
+- Bastions follow the spellbook pattern: a list page of cards (open, delete with
+  confirmation and Undo) and a detail page per bastion. Data lives under
+  `fumble-bastions`, is validated on read, blocks writes when unreadable, and has its own
+  tool backup on the data page.
+- The detail page shows stat tiles (bastion turn, special facilities used of the level
+  limit, Bastion Defenders with minus and plus icon buttons, a checkbox for fully
+  enclosing walls), then the current turn, special facilities, basic facilities,
+  history, and notes, each in a panel.
+- The turn panel has a Maintain checkbox for the whole bastion and one select per
+  special facility with the facility's named order options. Shut-down facilities and
+  the Maintain order disable the selects. End bastion turn records the turn, rolls the
+  event for Maintain, and applies its effects (lost or gained defenders, shut-down
+  facilities).
+- Events in the history show the d100 roll, the rolled details in plain lines, inline
+  decisions for events that ask the player (pay and roll again, send defenders), and the
+  rule text in a collapsed details element.
+- Adding a special facility uses a dialog with search and selection rows limited to the
+  bastion level; built facilities are disabled. Basic facilities show the cost and time
+  from the rules before adding or enlarging.
+
+### Generators from data tables
+
+- Name, deck, and backstory generators read the localized compendium data on demand
+  through one cached loader per locale; a failed load shows an error notice with Try
+  again. Selects use the localized table names, so a language change keeps the result.
+- The name generator offers a name list, a table, an optional surname table (Clan or
+  Family by default), and a count. Each name has an icon copy button and the result
+  panel has Copy all; copying is announced in a status region.
+- The deck tool keeps the selected deck in the URL (`?deck=`) and the drawn cards under
+  `fumble-decks`. A drawn card leaves the deck unless it returns to the deck, which a
+  badge says. The card shows its art (opening the lightbox) and text; the history lists
+  the last thirty draws as selection rows. Shuffle all cards back clears both.
+  Compendium deck details list the cards with a Draw cards link.
+- The backstory generator rolls the This Is Your Life tables. Race, background, class,
+  and age are selects with a Random option; the Charisma modifier is a number field.
+  Options and the last result are kept under `fumble-backstory` as table references, so
+  the text follows the language. Results are panels of labeled lines with indented
+  follow-up rolls. Copy as text and Add to character notes (appended after a blank line)
+  share the same plain text.
 
 ### Action menus
 

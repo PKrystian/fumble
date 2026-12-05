@@ -88,6 +88,39 @@ export type SyncedField = (typeof SYNCED_FIELDS)[number];
 
 export const LEGACY_SYNC = 'legacy';
 
+export const CHARGE_RESETS = ['dawn', 'long', 'short', 'none'] as const;
+
+export type ChargeReset = (typeof CHARGE_RESETS)[number];
+
+export interface ItemCharges {
+  max: number;
+  used: number;
+  reset: ChargeReset;
+  regain?: string;
+}
+
+export const BONUS_KEYS = ['ac', 'attack', 'damage', 'save'] as const;
+
+export type BonusKey = (typeof BONUS_KEYS)[number];
+
+export type ItemBonuses = Partial<Record<BonusKey, number>>;
+
+export const WEAPON_ABILITIES = ['auto', 'str', 'dex'] as const;
+
+export type WeaponAbility = (typeof WEAPON_ABILITIES)[number];
+
+export interface WeaponStats {
+  damage: string;
+  damageType: string;
+  ability: WeaponAbility;
+  ranged: boolean;
+  finesse: boolean;
+  proficient: boolean;
+  range: string;
+  properties: string;
+  mastery: string;
+}
+
 export interface InventoryItem extends NamedItem {
   quantity: number;
 
@@ -95,6 +128,66 @@ export interface InventoryItem extends NamedItem {
   armorType?: ArmorType;
   baseAc?: number;
   equipped?: boolean;
+  attunement?: boolean;
+  attuned?: boolean;
+  weight?: number;
+  containerId?: string;
+  container?: boolean;
+  weightless?: boolean;
+  charges?: ItemCharges;
+  bonuses?: ItemBonuses;
+  weapon?: WeaponStats;
+}
+
+export type ItemPatch = { [K in keyof InventoryItem]?: InventoryItem[K] | undefined };
+
+export function applyItemPatch(item: InventoryItem, patch: ItemPatch): InventoryItem {
+  const next: Record<string, unknown> = { ...item, ...patch };
+  for (const key of Object.keys(next)) if (next[key] === undefined) delete next[key];
+  return next as unknown as InventoryItem;
+}
+
+export const MAX_ATTUNED = 3;
+
+export const CONDITION_IDS = [
+  'blinded',
+  'charmed',
+  'deafened',
+  'frightened',
+  'grappled',
+  'incapacitated',
+  'invisible',
+  'paralyzed',
+  'petrified',
+  'poisoned',
+  'prone',
+  'restrained',
+  'stunned',
+  'unconscious',
+] as const;
+
+export type ConditionId = (typeof CONDITION_IDS)[number];
+
+const INCAPACITATING: readonly ConditionId[] = [
+  'incapacitated',
+  'paralyzed',
+  'petrified',
+  'stunned',
+  'unconscious',
+];
+
+export const MAX_EXHAUSTION = 6;
+
+export const RESOURCE_RESETS = ['short', 'long', 'none'] as const;
+
+export type ResourceReset = (typeof RESOURCE_RESETS)[number];
+
+export interface Resource {
+  id: string;
+  name: string;
+  max: number;
+  used: number;
+  reset: ResourceReset;
 }
 
 export interface UnarmoredDefense {
@@ -109,6 +202,44 @@ export interface FeatureItem extends NamedItem {
 
   auto?: boolean;
   featId?: string;
+  boonId?: string;
+  optionId?: string;
+}
+
+export const DOWNTIME_KINDS = ['item', 'magic', 'scroll', 'potion', 'other'] as const;
+export type DowntimeKind = (typeof DOWNTIME_KINDS)[number];
+export const MAX_DOWNTIME_DAYS = 10000;
+export const MAX_DOWNTIME_COST = 10_000_000;
+
+export interface DowntimeProject extends NamedItem {
+  kind: DowntimeKind;
+  days: number;
+  done: number;
+  cost: number;
+  itemId?: string;
+  added?: boolean;
+}
+
+export const COMPANION_KINDS = [
+  'companion',
+  'familiar',
+  'mount',
+  'summon',
+  'form',
+] as const;
+export type CompanionKind = (typeof COMPANION_KINDS)[number];
+
+export interface Companion {
+  id: string;
+  name: string;
+  kind: CompanionKind;
+  monsterId: string;
+  ac: number | null;
+  hpCurrent: number;
+  hpMax: number;
+  speed: string;
+  initiativeBonus: number | null;
+  notes: string;
 }
 
 export interface SpellSlotLevel {
@@ -147,12 +278,20 @@ export interface HitPoints {
 
 export type CharacterRole = 'party' | 'dm';
 
+export interface ClassLevel {
+  id: string;
+  className: string;
+  subclass: string;
+  level: number;
+}
+
 export interface Character {
   id: string;
   name: string;
   className: string;
   subclass: string;
   level: number;
+  multiclass: ClassLevel[];
   species: string;
   background: string;
 
@@ -196,7 +335,13 @@ export interface Character {
   languages: string;
   defenses: string;
   conditions: string;
+  conditionIds: ConditionId[];
+  exhaustion: number;
   concentration: string;
+  resources: Resource[];
+  companions: Companion[];
+  activeForm: string | null;
+  downtime: DowntimeProject[];
   notes: string;
 
   createdAt: number;
@@ -215,6 +360,7 @@ export function createCharacter(name = 'New Character'): Character {
     className: '',
     subclass: '',
     level: 1,
+    multiclass: [],
     species: '',
     background: '',
     portrait: '',
@@ -250,7 +396,13 @@ export function createCharacter(name = 'New Character'): Character {
     languages: '',
     defenses: '',
     conditions: '',
+    conditionIds: [],
+    exhaustion: 0,
     concentration: '',
+    resources: [],
+    companions: [],
+    activeForm: null,
+    downtime: [],
     notes: '',
     createdAt: now,
     updatedAt: now,
@@ -273,10 +425,22 @@ export function proficiencyBonus(character: Character): number {
   return character.proficiencyBonusOverride ?? Math.ceil(character.level / 4) + 1;
 }
 
+export function isActiveItem(item: InventoryItem): boolean {
+  return Boolean(item.equipped) && (!item.attunement || Boolean(item.attuned));
+}
+
+export function itemBonus(character: Character, key: BonusKey): number {
+  return character.inventory
+    .filter(isActiveItem)
+    .reduce((sum, item) => sum + (item.bonuses?.[key] ?? 0), 0);
+}
+
 export function savingThrowBonus(character: Character, ability: AbilityKey): number {
   const base = abilityModifier(character.abilities[ability]);
   const proficient = character.savingThrowProficiencies.includes(ability);
-  return base + (proficient ? proficiencyBonus(character) : 0);
+  return (
+    base + (proficient ? proficiencyBonus(character) : 0) + itemBonus(character, 'save')
+  );
 }
 
 export function skillBonus(character: Character, skill: Skill): number {
@@ -363,6 +527,15 @@ export function armorClassBreakdown(
     parts.push(`${shield.name} ${formatModifier(bonus)}`);
   }
 
+  for (const item of character.inventory) {
+    const bonus = item.bonuses?.ac;
+    if (!bonus || !isActiveItem(item)) continue;
+    if (item.armorType === 'shield' && !(shield === item && shieldAllowed)) continue;
+    if (item.armorType && item.armorType !== 'shield' && item !== armor) continue;
+    total += bonus;
+    parts.push(`${item.name} ${formatModifier(bonus)}`);
+  }
+
   return { total, parts, manual: false };
 }
 
@@ -434,6 +607,7 @@ export const LIMITS = {
   currency: { min: 0, max: 9999999 },
   spellLevel: { min: 0, max: 9 },
   slots: { min: 0, max: 20 },
+  resource: { min: 1, max: 99 },
 } as const;
 
 export function clamp(value: number, min: number, max: number): number {
@@ -463,7 +637,174 @@ export function damageCharacter(
   amount: number,
 ): Partial<Character> {
   const hp = applyDamage(character.hp, amount);
-  return { hp };
+  return hp.current === 0 && character.concentration ? { hp, concentration: '' } : { hp };
+}
+
+export function concentrationDc(damage: number): number {
+  return Math.min(30, Math.max(10, Math.floor(damage / 2)));
+}
+
+export function isIncapacitated(ids: readonly ConditionId[]): boolean {
+  return ids.some((id) => INCAPACITATING.includes(id));
+}
+
+export function setConditions(
+  character: Character,
+  conditionIds: ConditionId[],
+): Partial<Character> {
+  const ordered = CONDITION_IDS.filter((id) => conditionIds.includes(id));
+  return isIncapacitated(ordered) && character.concentration
+    ? { conditionIds: ordered, concentration: '' }
+    : { conditionIds: ordered };
+}
+
+export function attunedCount(character: Character): number {
+  return character.inventory.filter((item) => item.attuned).length;
+}
+
+export function concentrationSpells(character: Character): string[] {
+  return [
+    ...new Set(
+      character.spells
+        .filter((spell) => spell.concentration && spell.name.trim())
+        .map((spell) => spell.name.trim()),
+    ),
+  ].sort((a, b) => a.localeCompare(b));
+}
+
+export interface WeaponAttack {
+  ability: 'str' | 'dex';
+  toHit: number;
+  damage: string;
+  critical: string;
+}
+
+function withModifier(dice: string, modifier: number): string {
+  return modifier === 0 ? dice : `${dice}${formatModifier(modifier)}`;
+}
+
+export function weaponAttack(
+  character: Character,
+  weapon: WeaponStats,
+  bonuses: ItemBonuses = {},
+): WeaponAttack {
+  const str = abilityModifier(character.abilities.str);
+  const dex = abilityModifier(character.abilities.dex);
+  const ability: 'str' | 'dex' =
+    weapon.ability !== 'auto'
+      ? weapon.ability
+      : weapon.ranged || (weapon.finesse && dex > str)
+        ? 'dex'
+        : 'str';
+  const modifier = ability === 'str' ? str : dex;
+  const dice = weapon.damage.trim().replace(/\s+/g, '') || '1';
+  const damageBonus = modifier + (bonuses.damage ?? 0);
+  return {
+    ability,
+    toHit:
+      modifier +
+      (weapon.proficient ? proficiencyBonus(character) : 0) +
+      (bonuses.attack ?? 0),
+    damage: withModifier(dice, damageBonus),
+    critical: withModifier(
+      dice.replace(
+        /(\d*)d(\d+)/gi,
+        (_, count: string, sides: string) => `${(Number(count) || 1) * 2}d${sides}`,
+      ),
+      damageBonus,
+    ),
+  };
+}
+
+export function unarmedStrike(character: Character): WeaponAttack {
+  const modifier = abilityModifier(character.abilities.str);
+  const damage = String(Math.max(0, 1 + modifier));
+  return {
+    ability: 'str',
+    toHit: modifier + proficiencyBonus(character),
+    damage,
+    critical: damage,
+  };
+}
+
+function containerChain(
+  items: Map<string, InventoryItem>,
+  item: InventoryItem,
+): InventoryItem[] {
+  const chain: InventoryItem[] = [];
+  let current = item.containerId ? items.get(item.containerId) : undefined;
+  while (current && !chain.includes(current) && current !== item) {
+    chain.push(current);
+    current = current.containerId ? items.get(current.containerId) : undefined;
+  }
+  return chain;
+}
+
+export function parentContainer(
+  character: Character,
+  item: InventoryItem,
+): InventoryItem | undefined {
+  const parent = item.containerId
+    ? character.inventory.find(
+        (entry) => entry.id === item.containerId && entry.container,
+      )
+    : undefined;
+  if (!parent || parent === item) return undefined;
+  const items = new Map(character.inventory.map((entry) => [entry.id, entry]));
+  return containerChain(items, parent).includes(item) ? undefined : parent;
+}
+
+export const COINS_PER_POUND = 50;
+
+export function coinWeight(character: Character): number {
+  return (
+    Object.values(character.currency).reduce((sum, count) => sum + count, 0) /
+    COINS_PER_POUND
+  );
+}
+
+export function carriedWeight(character: Character): number {
+  const items = new Map(character.inventory.map((item) => [item.id, item]));
+  const itemsWeight = character.inventory.reduce((sum, item) => {
+    if (!item.weight) return sum;
+    const hidden = containerChain(items, item).some(
+      (parent) => parent.container && parent.weightless,
+    );
+    return hidden ? sum : sum + item.weight * item.quantity;
+  }, 0);
+  return Math.round((itemsWeight + coinWeight(character)) * 100) / 100;
+}
+
+export function carryingCapacity(character: Character): number {
+  return character.abilities.str * 15;
+}
+
+export interface Recharged {
+  name: string;
+  regained: number;
+}
+
+export function rechargeItems(
+  inventory: InventoryItem[],
+  kinds: ChargeReset[],
+  roll?: (expression: string) => number | null,
+): { inventory: InventoryItem[]; recharged: Recharged[] } {
+  const recharged: Recharged[] = [];
+  const next = inventory.map((item) => {
+    const charges = item.charges;
+    if (!charges || charges.used === 0 || !kinds.includes(charges.reset)) return item;
+    const amount = charges.regain && roll ? roll(charges.regain) : null;
+    const used = amount === null ? 0 : Math.max(0, charges.used - Math.max(0, amount));
+    recharged.push({ name: item.name, regained: charges.used - used });
+    return { ...item, charges: { ...charges, used } };
+  });
+  return { inventory: next, recharged };
+}
+
+function recoverResources(resources: Resource[], kinds: ResourceReset[]): Resource[] {
+  return resources.map((resource) =>
+    kinds.includes(resource.reset) ? { ...resource, used: 0 } : resource,
+  );
 }
 
 export function healCharacter(character: Character, amount: number): Partial<Character> {
@@ -498,10 +839,36 @@ export function applyDeathSave(
   };
 }
 
+export function multiclassLevels(character: Pick<Character, 'multiclass'>): number {
+  return character.multiclass.reduce((sum, entry) => sum + entry.level, 0);
+}
+
+export function classLevel(character: Pick<Character, 'level' | 'multiclass'>): number {
+  return Math.max(1, character.level - multiclassLevels(character));
+}
+
+export interface HitDiePool {
+  count: number;
+  size: number;
+}
+
+export function hitDicePools(hitDice: string): HitDiePool[] {
+  return [...hitDice.matchAll(/(\d*)\s*d\s*(\d+)/gi)].flatMap((match) => {
+    const size = Number(match[2]);
+    return size > 0 ? [{ count: Number(match[1]) || 1, size }] : [];
+  });
+}
+
+export function hitDiceText(pools: readonly HitDiePool[]): string {
+  const merged = new Map<number, number>();
+  for (const pool of pools)
+    merged.set(pool.size, (merged.get(pool.size) ?? 0) + pool.count);
+  return [...merged].map(([size, count]) => `${count}d${size}`).join(' + ');
+}
+
 export function hitDieSize(character: Character): number | null {
-  const match = /d(\d+)/i.exec(character.hitDice);
-  const size = match ? Number(match[1]) : NaN;
-  return Number.isInteger(size) && size > 0 ? size : null;
+  const sizes = hitDicePools(character.hitDice).map((pool) => pool.size);
+  return sizes.length ? Math.max(...sizes) : null;
 }
 
 export function hitDiceRemaining(character: Character): number {
@@ -518,11 +885,29 @@ export function spendHitDie(character: Character, rolled: number): Partial<Chara
 export function shortRest(character: Character): Partial<Character> {
   return {
     spellSlots: character.spellSlots.map((slot) => ({ ...slot, usedShortRest: 0 })),
+    resources: recoverResources(character.resources, ['short']),
+    inventory: rechargeItems(character.inventory, ['short']).inventory,
   };
 }
 
 export function longRestHitDice(character: Character): number {
-  return Math.min(character.hitDiceUsed, Math.max(1, Math.floor(character.level / 2)));
+  return character.hitDiceUsed;
+}
+
+export function averageHitPoints(character: Character): number | null {
+  const pools = hitDicePools(character.hitDice);
+  if (!pools.length) return null;
+  const con = abilityModifier(character.abilities.con);
+  const dice = pools.flatMap((pool) =>
+    Array.from({ length: pool.count }, () => pool.size),
+  );
+  while (dice.length < character.level) dice.push(dice[dice.length - 1]!);
+  return dice
+    .slice(0, character.level)
+    .reduce(
+      (total, die, index) => total + Math.max(1, (index === 0 ? die : die / 2 + 1) + con),
+      0,
+    );
 }
 
 export function longRest(character: Character): Partial<Character> {
@@ -535,5 +920,8 @@ export function longRest(character: Character): Partial<Character> {
       usedShortRest: 0,
       usedLongRest: 0,
     })),
+    resources: recoverResources(character.resources, ['short', 'long']),
+    inventory: rechargeItems(character.inventory, ['short', 'long']).inventory,
+    exhaustion: Math.max(0, character.exhaustion - 1),
   };
 }

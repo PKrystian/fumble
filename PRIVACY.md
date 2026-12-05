@@ -17,6 +17,10 @@ This data is tied to the browser profile and site origin. Clearing site data, us
 browsing, changing origin, or reinstalling the browser can remove it. Fumble cannot recover
 local data.
 
+A service worker keeps Fumble's own pages and data files in the browser's Cache Storage
+after they are opened or downloaded for offline use. These copies contain no personal data.
+They can be removed in Data backup or by clearing site data.
+
 ## Microphone
 
 Speech transcription requests microphone access only after the user starts recording.

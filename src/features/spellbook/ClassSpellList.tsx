@@ -16,18 +16,26 @@ import { useSpellbookStore } from './store';
 
 export const CLASS_LIST_PAGE_SIZE = 50;
 
+export interface ClassList {
+  classId: string;
+  label: string;
+  maxSpellLevel: number;
+  spells: SpellEntry[];
+}
+
 export function ClassSpellList({
   book,
-  spells,
-  maxSpellLevel,
+  lists,
   grantedIds,
 }: {
   book: Spellbook;
-  spells: SpellEntry[];
-  maxSpellLevel: number;
+  lists: ClassList[];
   grantedIds: Set<string>;
 }) {
   const { t, locale } = useT();
+  const [selected, setSelected] = useState(lists[0]!.classId);
+  const list = lists.find((item) => item.classId === selected) ?? lists[0]!;
+  const { spells, maxSpellLevel } = list;
   const [query, setQuery] = useState('');
   const [level, setLevel] = useState('');
   const [castable, setCastable] = useState(true);
@@ -69,6 +77,7 @@ export function ClassSpellList({
         name: spell.name,
         level: spell.level,
         prepared: false,
+        classId: list.classId,
       });
       setAnnouncement(t('spellbook.list.addedSpell', { name: spell.name }));
     }
@@ -79,6 +88,22 @@ export function ClassSpellList({
   return (
     <section className="flex flex-col gap-4" aria-label={t('spellbook.tabs.list')}>
       <div className="catalog-toolbar">
+        {lists.length > 1 && (
+          <Select
+            aria-label={t('spellbook.classList.classLabel')}
+            value={list.classId}
+            onChange={(event) => {
+              setSelected(event.target.value);
+              resetPage();
+            }}
+          >
+            {lists.map((item) => (
+              <option key={item.classId} value={item.classId}>
+                {item.label}
+              </option>
+            ))}
+          </Select>
+        )}
         <div className="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_12rem]">
           <SearchField
             value={query}

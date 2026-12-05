@@ -73,7 +73,7 @@ it('supports edit cancellation and saves detailed edits and validated quick HP',
     target: { value: 'Goblin chief' },
   });
   fireEvent.change(within(dialog).getByLabelText('AC'), { target: { value: '19' } });
-  fireEvent.change(within(dialog).getByLabelText('Conditions'), {
+  fireEvent.change(within(dialog).getByLabelText('Notes'), {
     target: { value: 'Restrained' },
   });
   await user.click(within(dialog).getByRole('button', { name: 'Save' }));
@@ -172,8 +172,11 @@ it('searches and filters characters, previews effective AC and role, and rolls w
   await user.selectOptions(within(dialog).getByLabelText('Role'), 'dm');
   await user.click(within(dialog).getByRole('button', { name: /Żmija/ }));
   expect(within(dialog).getByLabelText('AC')).toHaveValue('19');
-  expect(within(dialog).getByText('Roll modifier: +6')).toBeVisible();
+  expect(within(dialog).getByLabelText('Initiative modifier')).toHaveValue('6');
   await user.click(within(dialog).getByRole('button', { name: 'Roll initiative' }));
+  expect(within(dialog).getByRole('status')).toHaveTextContent(
+    /^Initiative result: \d+ \(d20: \d+, modifier \+6\)$/,
+  );
   const score = Number(
     (within(dialog).getByLabelText('Initiative') as HTMLInputElement).value,
   );
@@ -182,8 +185,18 @@ it('searches and filters characters, previews effective AC and role, and rolls w
   await user.click(within(dialog).getByRole('button', { name: 'Add' }));
   expect(button('Add from roster')).toHaveFocus();
   expect(useInitiativeStore.getState().combatants).toMatchObject([
-    { name: 'Żmija', ac: 19, isPlayer: false, conditions: 'Prone', initiative: score },
+    {
+      name: 'Żmija',
+      ac: 19,
+      isPlayer: false,
+      conditions: 'Prone',
+      initiative: score,
+      initiativeBonus: 6,
+    },
   ]);
+  expect(useInitiativeStore.getState().combatants[0]).not.toHaveProperty(
+    'initiativeMode',
+  );
 });
 
 it('blocks writes after a storage change and offers a recovery route for an empty roster', async () => {
@@ -297,4 +310,55 @@ it('opens recovery from the sticky alert and replaces an unreadable original onl
     serializeInitiative(emptyInitiative()),
   );
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});
+
+it('hides participants from players and sets up the player screen', () => {
+  localStorage.setItem(
+    INITIATIVE_KEY,
+    serializeInitiative({
+      ...emptyInitiative(),
+      combatants: [
+        {
+          id: 'a',
+          name: 'Assassin',
+          initiative: 20,
+          ac: 15,
+          hpCurrent: 78,
+          hpMax: 78,
+          conditions: '',
+          isPlayer: false,
+        },
+      ],
+    }),
+  );
+  useInitiativeStore.getState().reloadStored();
+  openPage();
+  fireEvent.click(button('Hide Assassin from players'));
+  expect(useInitiativeStore.getState().combatants[0]!.hidden).toBe(true);
+  expect(screen.getByText('Hidden from players')).toBeInTheDocument();
+  fireEvent.click(button('Show Assassin to players'));
+  expect(useInitiativeStore.getState().combatants[0]!.hidden).toBe(false);
+  expect(screen.queryByText('Hidden from players')).toBeNull();
+
+  const link = screen.getByRole('link', { name: 'Open player screen' });
+  expect(link).toHaveAttribute('href', '/dm/initiative/players/');
+  expect(link).toHaveAttribute('target', 'fumble-player-screen');
+  fireEvent.change(
+    screen.getByRole('combobox', { name: 'Player character hit points' }),
+    {
+      target: { value: 'status' },
+    },
+  );
+  fireEvent.change(screen.getByRole('combobox', { name: 'Monster and NPC health' }), {
+    target: { value: 'hidden' },
+  });
+  fireEvent.click(screen.getByRole('checkbox', { name: 'Show conditions and effects' }));
+  expect(JSON.parse(localStorage.getItem('fumble-initiative-screen')!)).toEqual({
+    playerHealth: 'status',
+    monsterHealth: 'hidden',
+    conditions: false,
+  });
+  expect(
+    screen.getByRole('checkbox', { name: 'Show conditions and effects' }),
+  ).not.toBeChecked();
 });

@@ -347,6 +347,15 @@ describe('pl translation health', () => {
     expect(mismatches).toEqual([]);
   });
 
+  it('pl overlays contain no leftover translation placeholders', () => {
+    for (const file of readdirSync(join(GEN, 'pl')).filter((name) =>
+      name.endsWith('.json'),
+    ))
+      expect(readFileSync(join(GEN, 'pl', file), 'utf8'), file).not.toMatch(
+        /FUMBTAG\d*TOKEN/,
+      );
+  });
+
   it('pl overlays introduce no mass of broken reference links', () => {
     let enBroken = 0;
     for (const f of readdirSync(GEN).filter((f) => f.endsWith('.json'))) {

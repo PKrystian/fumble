@@ -215,7 +215,7 @@ test('Bestiary previews missing stats and protects an unreadable initiative', as
   await trigger.click();
   const preview = page.getByRole('dialog');
   await expect(preview.getByRole('textbox', { name: 'Current HP' })).toHaveValue('');
-  await expect(preview.getByRole('textbox', { name: 'AC' })).toHaveValue('');
+  await expect(preview.getByRole('textbox', { name: 'AC', exact: true })).toHaveValue('');
   await page.keyboard.press('Escape');
   await expect(trigger).toBeFocused();
   await trigger.click();

@@ -1,16 +1,147 @@
-import { ExternalLink } from 'lucide-react';
+import { useState } from 'react';
+import { ExternalLink, Sunrise } from 'lucide-react';
+import { rollExpression } from '@/features/dice/engine';
+import { Button } from '@/features/ui/primitives';
 import type { ItemEntry } from '@/data/compendium/types';
 import { Link } from '@/i18n/path';
 import { useT } from '@/i18n/useT';
-import { CURRENCY_KEYS, LIMITS, parseArmorType, uid, type InventoryItem } from './model';
+import {
+  CURRENCY_KEYS,
+  LIMITS,
+  MAX_ATTUNED,
+  applyItemPatch,
+  attunedCount,
+  carriedWeight,
+  carryingCapacity,
+  coinWeight,
+  parentContainer,
+  rechargeItems,
+  uid,
+  type InventoryItem,
+  type ItemPatch,
+} from './model';
+import { ItemDetails } from './ItemDetails';
+import { UsesTracker } from './UsesTracker';
+import { itemRow } from './compendiumRows';
 import { NumberField, TextField } from './fields';
 import { CompendiumPicker } from './CompendiumPicker';
 import type { SectionProps } from './sections';
 import { AddButton, RemoveButton, RemovedNotice } from './rows';
 import { focusNewRow, useRowRemoval } from './rowRemoval';
 
-export function InventoryTab({ character, update }: SectionProps) {
+function formatWeight(value: number, locale: string) {
+  return value.toLocaleString(locale, { maximumFractionDigits: 2 });
+}
+
+function ItemRow({
+  item,
+  depth,
+  containers,
+  onPatch,
+  onRemove,
+}: {
+  item: InventoryItem;
+  depth: number;
+  containers: InventoryItem[];
+  onPatch: (change: ItemPatch) => void;
+  onRemove: () => void;
+}) {
   const { t } = useT();
+  const name = item.name.trim() || t('character.sheet.rows.unnamed');
+  const equippable = Boolean(
+    item.armorType || item.weapon || Object.keys(item.bonuses ?? {}).length,
+  );
+  return (
+    <div
+      data-row={item.id}
+      style={{ marginLeft: `${Math.min(depth, 3) * 1.5}rem` }}
+      className="flex items-start gap-2 rounded-lg border border-ink-700 p-3"
+    >
+      <NumberField
+        label={t('character.sheet.inventoryTab.quantityOf', { name })}
+        hideLabel
+        value={item.quantity}
+        min={LIMITS.quantity.min}
+        max={LIMITS.quantity.max}
+        className="w-16 shrink-0"
+        inputClassName="text-center"
+        onChange={(quantity) => onPatch({ quantity })}
+      />
+      <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <TextField
+          label={t('character.sheet.inventoryTab.nameLabel')}
+          hideLabel
+          value={item.name}
+          onChange={(value) => onPatch({ name: value })}
+          placeholder={t('character.sheet.inventoryTab.namePlaceholder')}
+        />
+        <TextField
+          label={t('character.sheet.inventoryTab.descLabel')}
+          hideLabel
+          value={item.notes}
+          onChange={(notes) => onPatch({ notes })}
+          placeholder={t('character.sheet.inventoryTab.descPlaceholder')}
+        />
+        {item.charges && (
+          <UsesTracker
+            name={name}
+            max={item.charges.max}
+            used={item.charges.used}
+            caption={t(`character.sheet.itemDetails.resets.${item.charges.reset}`)}
+            onUsed={(used) => onPatch({ charges: { ...item.charges!, used } })}
+          />
+        )}
+        <div className="flex flex-wrap items-center gap-3">
+          {equippable && (
+            <label className="flex items-center gap-2 text-sm text-ink-300">
+              <input
+                type="checkbox"
+                checked={item.equipped ?? false}
+                onChange={(e) => onPatch({ equipped: e.target.checked })}
+                className="accent-arcane-500"
+              />
+              {t('character.sheet.fields.equipped')}
+            </label>
+          )}
+          {(item.attunement || item.attuned || !item.itemId) && (
+            <label className="flex items-center gap-2 text-sm text-ink-300">
+              <input
+                type="checkbox"
+                checked={item.attuned ?? false}
+                onChange={(e) => onPatch({ attuned: e.target.checked })}
+                className="accent-arcane-500"
+                aria-label={t('character.sheet.inventoryTab.attunedTo', { name })}
+              />
+              {t('character.sheet.inventoryTab.attuned')}
+            </label>
+          )}
+          {item.weight !== undefined && (
+            <span className="text-xs tabular-nums text-ink-400">
+              {t('character.sheet.inventoryTab.itemWeight', { weight: item.weight })}
+            </span>
+          )}
+          {item.itemId && (
+            <Link to={`/compendium/items/${item.itemId}`} className="back-link mb-0">
+              <ExternalLink size={14} aria-hidden="true" />
+              {t('character.sheet.inventoryTab.openItem', { name })}
+            </Link>
+          )}
+        </div>
+        <details className="text-sm">
+          <summary className="cursor-pointer text-arcane-300">
+            {t('character.sheet.inventoryTab.details', { name })}
+          </summary>
+          <ItemDetails item={item} containers={containers} onPatch={onPatch} />
+        </details>
+      </div>
+      <RemoveButton onClick={onRemove} name={item.name} />
+    </div>
+  );
+}
+
+export function InventoryTab({ character, update }: SectionProps) {
+  const { t, locale } = useT();
+  const [dawnStatus, setDawnStatus] = useState<string | null>(null);
   const removal = useRowRemoval(character, 'inventory', update);
   const add = () => {
     const id = uid();
@@ -19,29 +150,65 @@ export function InventoryTab({ character, update }: SectionProps) {
     });
     focusNewRow(id);
   };
-  const patch = (id: string, patchObj: Partial<InventoryItem>) =>
+  const patch = (id: string, change: ItemPatch) =>
     update({
-      inventory: character.inventory.map((i) =>
-        i.id === id ? { ...i, ...patchObj } : i,
+      inventory: character.inventory.map((item) =>
+        item.id === id ? applyItemPatch(item, change) : item,
       ),
     });
-  const addFromCompendium = (entry: ItemEntry) => {
-    const armorType = parseArmorType(entry.type);
-    const baseAc = Number.parseInt(entry.ac, 10);
+  const addFromCompendium = (entry: ItemEntry) =>
     update({
       inventory: [
         ...character.inventory,
-        {
-          id: uid(),
-          name: entry.name,
-          quantity: 1,
-          notes: [entry.type, entry.rarity].filter(Boolean).join(' - '),
-          itemId: entry.id,
-          ...(armorType ? { armorType, equipped: true } : {}),
-          ...(Number.isFinite(baseAc) ? { baseAc } : {}),
-        },
+        itemRow(entry, 1, character.weaponProficiencies),
       ],
     });
+
+  const attuned = attunedCount(character);
+  const weight = carriedWeight(character);
+  const capacity = carryingCapacity(character);
+  const coins = coinWeight(character);
+  const containers = character.inventory.filter((item) => item.container);
+  const hasDawn = character.inventory.some((item) => item.charges?.reset === 'dawn');
+  const descendants = (root: InventoryItem) => {
+    const found = new Set<string>();
+    const visit = (id: string) => {
+      for (const item of character.inventory)
+        if (parentContainer(character, item)?.id === id && !found.has(item.id)) {
+          found.add(item.id);
+          visit(item.id);
+        }
+    };
+    visit(root.id);
+    return found;
+  };
+  const tree: { item: InventoryItem; depth: number }[] = [];
+  const walk = (parent: InventoryItem | undefined, depth: number) => {
+    for (const item of character.inventory)
+      if (parentContainer(character, item) === parent) {
+        tree.push({ item, depth });
+        if (item.container) walk(item, depth + 1);
+      }
+  };
+  walk(undefined, 0);
+  const dawn = () => {
+    const { inventory, recharged } = rechargeItems(
+      character.inventory,
+      ['dawn'],
+      (expression) => rollExpression(expression)?.total ?? null,
+    );
+    update({ inventory });
+    setDawnStatus(
+      recharged.length
+        ? t('character.sheet.inventoryTab.dawnDone', {
+            list: recharged
+              .map(({ name, regained }) =>
+                t('character.sheet.inventoryTab.regained', { name, count: regained }),
+              )
+              .join(', '),
+          })
+        : t('character.sheet.inventoryTab.dawnNothing'),
+    );
   };
 
   return (
@@ -81,69 +248,63 @@ export function InventoryTab({ character, update }: SectionProps) {
           onPick={(item) => addFromCompendium(item as ItemEntry)}
         />
         <RemovedNotice name={removal.removed?.name ?? null} onUndo={removal.undo} />
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+          <p className="tabular-nums text-ink-300">
+            {t('character.sheet.inventoryTab.carrying', {
+              weight: formatWeight(weight, locale),
+              capacity: formatWeight(capacity, locale),
+            })}{' '}
+            {coins > 0 &&
+              t('character.sheet.inventoryTab.coinWeight', {
+                weight: formatWeight(coins, locale),
+              })}
+          </p>
+          {hasDawn && (
+            <Button size="sm" onClick={dawn}>
+              <Sunrise size={14} aria-hidden="true" />
+              {t('character.sheet.inventoryTab.dawn')}
+            </Button>
+          )}
+        </div>
+        {weight > capacity && (
+          <p className="notice notice-warning">
+            {t('character.sheet.inventoryTab.overCapacity', {
+              drag: formatWeight(capacity * 2, locale),
+            })}
+          </p>
+        )}
+        <p role="status" className="text-sm text-ink-300 empty:hidden">
+          {dawnStatus}
+        </p>
+        {attuned > 0 && (
+          <p
+            className={
+              attuned > MAX_ATTUNED ? 'notice notice-warning' : 'text-sm text-ink-300'
+            }
+          >
+            {t(
+              attuned > MAX_ATTUNED
+                ? 'character.sheet.inventoryTab.attunementOver'
+                : 'character.sheet.inventoryTab.attunement',
+              { count: attuned, max: MAX_ATTUNED },
+            )}
+          </p>
+        )}
         {character.inventory.length === 0 && (
           <p className="empty-state">{t('character.sheet.inventoryTab.empty')}</p>
         )}
-        {character.inventory.map((item) => {
-          const name = item.name.trim() || t('character.sheet.rows.unnamed');
-          return (
-            <div
-              key={item.id}
-              data-row={item.id}
-              className="flex items-start gap-2 rounded-lg border border-ink-700 p-3"
-            >
-              <NumberField
-                label={t('character.sheet.inventoryTab.quantityOf', { name })}
-                hideLabel
-                value={item.quantity}
-                min={LIMITS.quantity.min}
-                max={LIMITS.quantity.max}
-                className="w-16 shrink-0"
-                inputClassName="text-center"
-                onChange={(quantity) => patch(item.id, { quantity })}
-              />
-              <div className="flex min-w-0 flex-1 flex-col gap-2">
-                <TextField
-                  label={t('character.sheet.inventoryTab.nameLabel')}
-                  hideLabel
-                  value={item.name}
-                  onChange={(value) => patch(item.id, { name: value })}
-                  placeholder={t('character.sheet.inventoryTab.namePlaceholder')}
-                />
-                <TextField
-                  label={t('character.sheet.inventoryTab.descLabel')}
-                  hideLabel
-                  value={item.notes}
-                  onChange={(notes) => patch(item.id, { notes })}
-                  placeholder={t('character.sheet.inventoryTab.descPlaceholder')}
-                />
-                <div className="flex flex-wrap items-center gap-3">
-                  {item.armorType && (
-                    <label className="flex items-center gap-2 text-sm text-ink-300">
-                      <input
-                        type="checkbox"
-                        checked={item.equipped ?? false}
-                        onChange={(e) => patch(item.id, { equipped: e.target.checked })}
-                        className="accent-arcane-500"
-                      />
-                      {t('character.sheet.fields.equipped')}
-                    </label>
-                  )}
-                  {item.itemId && (
-                    <Link
-                      to={`/compendium/items/${item.itemId}`}
-                      className="back-link mb-0"
-                    >
-                      <ExternalLink size={14} aria-hidden="true" />
-                      {t('character.sheet.inventoryTab.openItem', { name })}
-                    </Link>
-                  )}
-                </div>
-              </div>
-              <RemoveButton onClick={() => removal.remove(item)} name={item.name} />
-            </div>
-          );
-        })}
+        {tree.map(({ item, depth }) => (
+          <ItemRow
+            key={item.id}
+            item={item}
+            depth={depth}
+            containers={containers.filter(
+              (container) => container !== item && !descendants(item).has(container.id),
+            )}
+            onPatch={(change) => patch(item.id, change)}
+            onRemove={() => removal.remove(item)}
+          />
+        ))}
         <AddButton label={t('character.sheet.inventoryTab.add')} onClick={add} />
       </section>
     </div>

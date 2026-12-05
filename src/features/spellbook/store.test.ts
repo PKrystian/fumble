@@ -19,8 +19,15 @@ const settings: SpellbookSettings = {
   subclass: '',
   level: 5,
   modifier: 4,
+  multiclass: [],
 };
-const spell = (id: string, level = 1) => ({ id, name: id, level, prepared: false });
+const spell = (id: string, level = 1) => ({
+  id,
+  name: id,
+  level,
+  prepared: false,
+  classId: 'wizard',
+});
 
 async function freshStore() {
   vi.resetModules();

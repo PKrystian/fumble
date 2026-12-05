@@ -21,12 +21,17 @@ import { ROLL_MODES, ROLL_MODE_KEYS, useSheetRoll, useSheetRollMode } from './ro
 import { SpellsTab } from './SpellsTab';
 import { InventoryTab } from './InventoryTab';
 import { FeaturesTab } from './FeaturesTab';
+import { AttacksSection } from './AttacksSection';
+import { CompanionsTab } from './CompanionsTab';
+import { DowntimeTab } from './DowntimeTab';
 
 const SHEET_TABS = [
   'actions',
   'spells',
   'inventory',
   'features',
+  'companions',
+  'downtime',
   'rolls',
   'notes',
 ] as const;
@@ -93,6 +98,10 @@ export function SheetTabs({ character, update }: SectionProps) {
         {active === 'spells' && <SpellsTab character={character} update={update} />}
         {active === 'inventory' && <InventoryTab character={character} update={update} />}
         {active === 'features' && <FeaturesTab character={character} update={update} />}
+        {active === 'companions' && (
+          <CompanionsTab character={character} update={update} />
+        )}
+        {active === 'downtime' && <DowntimeTab character={character} update={update} />}
         {active === 'rolls' && <RollsTab character={character} />}
         {active === 'notes' && <NotesTab character={character} update={update} />}
       </div>
@@ -115,6 +124,10 @@ function ActionsTab({ character, update }: SectionProps) {
 
   return (
     <div className="flex flex-col gap-3">
+      <AttacksSection character={character} />
+      <h3 className="mt-2 text-sm font-semibold text-ink-200">
+        {t('character.sheet.attacks.otherActions')}
+      </h3>
       <RemovedNotice name={removal.removed?.name ?? null} onUndo={removal.undo} />
       {character.actions.length === 0 && (
         <p className="empty-state">{t('character.sheet.actionsTab.empty')}</p>

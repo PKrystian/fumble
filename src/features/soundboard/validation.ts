@@ -1,3 +1,4 @@
+import { MAX_CLIP_SECONDS } from './effects/time';
 import { isPlaylistId, isVideoId } from './youtube';
 
 export interface Track {
@@ -16,12 +17,22 @@ export interface SoundboardCategory {
   name: string | null;
 }
 
+export interface SoundEffect {
+  id: string;
+  name: string;
+  videoId: string;
+  start: number;
+  end?: number;
+  loop?: boolean;
+}
+
 export interface SoundboardData {
   tracks: Track[];
   categories: SoundboardCategory[];
+  effects: SoundEffect[];
 }
 
-export const SOUNDBOARD_VERSION = 6;
+export const SOUNDBOARD_VERSION = 7;
 export const CATEGORY_IDS = [
   'places',
   'planes',
@@ -47,6 +58,25 @@ const optionalBoolean = (value: unknown) =>
   value === undefined || typeof value === 'boolean';
 const unique = (items: { id: string }[]) =>
   new Set(items.map((item) => item.id)).size === items.length;
+const second = (value: unknown): value is number =>
+  Number.isInteger(value) &&
+  (value as number) >= 0 &&
+  (value as number) <= MAX_CLIP_SECONDS;
+
+export function isSoundEffect(value: unknown): value is SoundEffect {
+  return (
+    record(value) &&
+    Object.keys(value).every((key) =>
+      ['id', 'name', 'videoId', 'start', 'end', 'loop'].includes(key),
+    ) &&
+    text(value.id) &&
+    text(value.name) &&
+    isVideoId(value.videoId) &&
+    second(value.start) &&
+    (value.end === undefined || (second(value.end) && value.end > value.start)) &&
+    optionalBoolean(value.loop)
+  );
+}
 
 export function readSoundboardData(value: unknown, version: number): SoundboardData {
   if (
@@ -54,7 +84,7 @@ export function readSoundboardData(value: unknown, version: number): SoundboardD
     !Number.isInteger(version) ||
     version < 0 ||
     version > SOUNDBOARD_VERSION ||
-    Object.keys(value).some((key) => !['tracks', 'categories'].includes(key))
+    Object.keys(value).some((key) => !['tracks', 'categories', 'effects'].includes(key))
   )
     throw new Error('backup-invalid-data');
   const tracks = value.tracks ?? (version < 5 ? [] : null);
@@ -125,7 +155,10 @@ export function readSoundboardData(value: unknown, version: number): SoundboardD
     )
   )
     throw new Error('backup-invalid-data');
-  return { tracks: normalizedTracks, categories };
+  const effects = value.effects ?? (version < 7 ? [] : null);
+  if (!Array.isArray(effects) || !effects.every(isSoundEffect) || !unique(effects))
+    throw new Error('backup-invalid-data');
+  return { tracks: normalizedTracks, categories, effects };
 }
 
 export function isSoundboardBackup(value: unknown): boolean {

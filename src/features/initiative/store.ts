@@ -1,24 +1,57 @@
 import { create } from 'zustand';
 import {
+  compactCombatant,
+  EFFECT_LIMIT,
   emptyInitiative,
   INITIATIVE_KEY,
   parseStoredInitiative,
   serializeInitiative,
   sortCombatants,
+  type CombatEffect,
+  type Combatant,
   type InitiativeData,
   type NewCombatant,
 } from './model';
 
 export type SaveStatus = 'saved' | 'unsaved' | 'unreadable' | 'conflict';
 
+export type CombatAlert =
+  | { id: string; kind: 'expired'; combatantId: string; effect: string }
+  | {
+      id: string;
+      kind: 'save';
+      combatantId: string;
+      effectId: string;
+      effect: string;
+      save: string;
+    }
+  | {
+      id: string;
+      kind: 'concentration';
+      combatantId: string;
+      damage: number;
+      spell: string;
+    };
+
+type AlertDraft = CombatAlert extends infer A
+  ? A extends CombatAlert
+    ? Omit<A, 'id'>
+    : never
+  : never;
+
 interface InitiativeState extends InitiativeData {
   status: SaveStatus;
   raw: string | null;
   dirty: boolean;
   undoData: InitiativeData | null;
+  alerts: CombatAlert[];
+  addEffect: (id: string, effect: Omit<CombatEffect, 'id'>) => boolean;
+  removeEffect: (id: string, effectId: string) => boolean;
+  dismissAlert: (id: string) => void;
   addCombatant: (combatant: NewCombatant) => boolean;
   addCombatants: (combatants: NewCombatant[]) => boolean;
   updateCombatant: (id: string, patch: Partial<NewCombatant>) => boolean;
+  updateCombatants: (patches: Record<string, Partial<NewCombatant>>) => boolean;
   removeCombatant: (id: string) => boolean;
   moveTie: (id: string, offset: -1 | 1) => void;
   clear: () => boolean;
@@ -94,11 +127,44 @@ export function createInitiativeStore() {
       set({ ...data, undoData, status: 'saved', raw: null, dirty: false });
     };
 
-    const commit = (data: InitiativeData, undoData: InitiativeData | null = null) => {
+    const commit = (
+      data: InitiativeData,
+      undoData: InitiativeData | null = null,
+      alerts: AlertDraft[] = [],
+    ) => {
       if (!checkStorage()) return false;
       write(data, undoData);
+      if (alerts.length)
+        set({
+          alerts: [
+            ...get().alerts,
+            ...alerts.map(
+              (alert) => ({ ...alert, id: crypto.randomUUID() }) as CombatAlert,
+            ),
+          ],
+        });
       return true;
     };
+
+    const damageAlerts = (before: Combatant[], after: Combatant[]): AlertDraft[] =>
+      after.flatMap((row) => {
+        const old = before.find((item) => item.id === row.id);
+        const spell = row.concentration?.trim();
+        return spell &&
+          old?.hpCurrent !== null &&
+          old?.hpCurrent !== undefined &&
+          row.hpCurrent !== null &&
+          row.hpCurrent < old.hpCurrent
+          ? [
+              {
+                kind: 'concentration' as const,
+                combatantId: row.id,
+                damage: old.hpCurrent - row.hpCurrent,
+                spell,
+              },
+            ]
+          : [];
+      });
 
     const addCombatants = (rows: NewCombatant[]) => {
       if (rows.length === 0) return false;
@@ -107,7 +173,7 @@ export function createInitiativeStore() {
         ...data,
         combatants: [
           ...data.combatants,
-          ...rows.map((row) => ({ ...row, id: crypto.randomUUID() })),
+          ...rows.map((row) => compactCombatant({ ...row, id: crypto.randomUUID() })),
         ],
       });
     };
@@ -118,17 +184,51 @@ export function createInitiativeStore() {
       raw: initialData ? null : initial.raw,
       dirty: false,
       undoData: null,
+      alerts: [],
+      addEffect: (id, effect) => {
+        const row = get().combatants.find((item) => item.id === id);
+        if (!row || (row.effects?.length ?? 0) >= EFFECT_LIMIT) return false;
+        return get().updateCombatant(id, {
+          effects: [...(row.effects ?? []), { ...effect, id: crypto.randomUUID() }],
+        });
+      },
+      removeEffect: (id, effectId) => {
+        const row = get().combatants.find((item) => item.id === id);
+        if (!row?.effects?.some((effect) => effect.id === effectId)) return false;
+        const removed = get().updateCombatant(id, {
+          effects: row.effects.filter((effect) => effect.id !== effectId),
+        });
+        if (removed)
+          set({
+            alerts: get().alerts.filter(
+              (alert) => alert.kind !== 'save' || alert.effectId !== effectId,
+            ),
+          });
+        return removed;
+      },
+      dismissAlert: (id) =>
+        set({ alerts: get().alerts.filter((alert) => alert.id !== id) }),
       addCombatant: (row) => addCombatants([row]),
       addCombatants,
-      updateCombatant: (id, patch) => {
+      updateCombatant: (id, patch) => get().updateCombatants({ [id]: patch }),
+      updateCombatants: (patches) => {
         const data = snapshot(get());
-        if (!data.combatants.some((row) => row.id === id)) return false;
-        return commit({
-          ...data,
-          combatants: data.combatants.map((row) =>
-            row.id === id ? { ...row, ...patch } : row,
-          ),
-        });
+        const ids = Object.keys(patches);
+        if (
+          ids.length === 0 ||
+          !ids.every((id) => data.combatants.some((row) => row.id === id))
+        )
+          return false;
+        const combatants = data.combatants.map((row) =>
+          Object.hasOwn(patches, row.id)
+            ? compactCombatant({ ...row, ...patches[row.id] })
+            : row,
+        );
+        return commit(
+          { ...data, combatants },
+          null,
+          damageAlerts(data.combatants, combatants),
+        );
       },
       removeCombatant: (id) => {
         const data = snapshot(get());
@@ -162,8 +262,12 @@ export function createInitiativeStore() {
         );
         commit({ ...data, combatants });
       },
-      clear: () =>
-        get().combatants.length > 0 && commit(emptyInitiative(), snapshot(get())),
+      clear: () => {
+        if (get().combatants.length === 0 || !commit(emptyInitiative(), snapshot(get())))
+          return false;
+        set({ alerts: [] });
+        return true;
+      },
       undo: () => {
         const data = get().undoData;
         return data ? commit(data) : false;
@@ -173,17 +277,46 @@ export function createInitiativeStore() {
         const ordered = sortCombatants(data.combatants);
         if (ordered.length === 0) return;
         const index = ordered.findIndex((row) => row.id === data.turnId);
-        const next = ordered[index + 1];
-        commit({
-          ...data,
-          round:
-            index === -1
-              ? Math.max(1, data.round)
-              : next
-                ? data.round
-                : Math.min(data.round + 1, Number.MAX_SAFE_INTEGER),
-          turnId: (next ?? ordered[0]!).id,
+        const outgoing = ordered[index];
+        const incoming = ordered[index + 1] ?? ordered[0]!;
+        const alerts: AlertDraft[] = (outgoing?.effects ?? [])
+          .filter((effect) => effect.save.trim())
+          .map((effect) => ({
+            kind: 'save',
+            combatantId: outgoing!.id,
+            effectId: effect.id,
+            effect: effect.name,
+            save: effect.save.trim(),
+          }));
+        const effects = (incoming.effects ?? []).flatMap((effect) => {
+          if (effect.rounds === null) return [effect];
+          if (effect.rounds > 1) return [{ ...effect, rounds: effect.rounds - 1 }];
+          alerts.push({ kind: 'expired', combatantId: incoming.id, effect: effect.name });
+          return [];
         });
+        const combatants = data.combatants.map((row) =>
+          row.id === incoming.id
+            ? compactCombatant({
+                ...row,
+                effects,
+                ...(row.legendary ? { legendary: { ...row.legendary, used: 0 } } : {}),
+              })
+            : row,
+        );
+        commit(
+          {
+            combatants,
+            round:
+              index === -1
+                ? Math.max(1, data.round)
+                : ordered[index + 1]
+                  ? data.round
+                  : Math.min(data.round + 1, Number.MAX_SAFE_INTEGER),
+            turnId: incoming.id,
+          },
+          null,
+          alerts,
+        );
       },
       previous: () => {
         const data = snapshot(get());
@@ -214,7 +347,14 @@ export function createInitiativeStore() {
         lastStored = raw;
         hasBaseline = true;
         confirmedUnreadable = false;
-        set({ ...data, status: 'saved', raw: null, dirty: false, undoData: null });
+        set({
+          ...data,
+          status: 'saved',
+          raw: null,
+          dirty: false,
+          undoData: null,
+          alerts: [],
+        });
         return true;
       },
       replaceStored: (expected, replacement = snapshot(get())) => {

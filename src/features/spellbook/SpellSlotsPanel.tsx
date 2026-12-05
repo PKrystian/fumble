@@ -1,11 +1,104 @@
-import { useState } from 'react';
-import { Minus, Moon, Plus, Sunrise } from 'lucide-react';
-import { Panel } from '@/features/character/fields';
+import { useId, useState, type FormEvent } from 'react';
+import { Minus, Moon, Plus, SlidersHorizontal, Sunrise } from 'lucide-react';
+import { NumberField, Panel } from '@/features/character/fields';
+import { FormDialog } from '@/features/ui/FormDialog';
 import { Button, IconButton } from '@/features/ui/primitives';
 import { useT } from '@/i18n/useT';
-import type { CastingProfile } from './casting';
-import type { Spellbook } from './model';
+import { adjustedSlots } from './casting';
+import type { BookContext } from './catalog';
+import { SLOT_BONUS_RANGE, SPELL_LEVELS, type Spellbook } from './model';
 import { useSpellbookStore } from './store';
+
+function signed(value: number): string {
+  return value > 0 ? `+${value}` : String(value);
+}
+
+function SlotAdjustDialog({
+  book,
+  base,
+  pact,
+  onClose,
+}: {
+  book: Spellbook;
+  base: number[];
+  pact: BookContext['pact'];
+  onClose: () => void;
+}) {
+  const { t } = useT();
+  const formId = useId();
+  const [bonus, setBonus] = useState(book.slotBonus);
+  const [pactBonus, setPactBonus] = useState(book.pactBonus);
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    useSpellbookStore.getState().setSlotBonus(book.id, bonus, pact ? pactBonus : 0);
+    onClose();
+  };
+
+  return (
+    <FormDialog
+      title={t('spellbook.slots.adjustTitle')}
+      onClose={onClose}
+      actions={
+        <>
+          <Button
+            variant="ghost"
+            onClick={() => {
+              setBonus(bonus.map(() => 0));
+              setPactBonus(0);
+            }}
+          >
+            {t('spellbook.slots.reset')}
+          </Button>
+          <Button onClick={onClose}>{t('common.cancel')}</Button>
+          <Button type="submit" form={formId} variant="primary">
+            {t('common.save')}
+          </Button>
+        </>
+      }
+    >
+      <form id={formId} onSubmit={submit} className="flex flex-col gap-4" noValidate>
+        <p className="text-sm text-ink-300">{t('spellbook.slots.adjustHint')}</p>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {Array.from({ length: SPELL_LEVELS }, (_, index) => (
+            <NumberField
+              key={index}
+              label={t('spellbook.slots.level', { level: index + 1 })}
+              value={bonus[index]!}
+              min={SLOT_BONUS_RANGE.min}
+              max={SLOT_BONUS_RANGE.max}
+              hint={t('spellbook.slots.adjustTotal', {
+                base: base[index]!,
+                total: Math.max(0, base[index]! + bonus[index]!),
+              })}
+              onChange={(value) =>
+                setBonus(
+                  bonus.map((item, position) => (position === index ? value : item)),
+                )
+              }
+            />
+          ))}
+          {pact && (
+            <NumberField
+              label={t(
+                pact.magic ? 'spellbook.slots.pact' : 'spellbook.slots.shortRestSlots',
+                { level: pact.level },
+              )}
+              value={pactBonus}
+              min={SLOT_BONUS_RANGE.min}
+              max={SLOT_BONUS_RANGE.max}
+              hint={t('spellbook.slots.adjustTotal', {
+                base: pact.count,
+                total: Math.max(0, pact.count + pactBonus),
+              })}
+              onChange={setPactBonus}
+            />
+          )}
+        </div>
+      </form>
+    </FormDialog>
+  );
+}
 
 function SlotRow({
   label,
@@ -49,55 +142,68 @@ function SlotRow({
 
 export function SpellSlotsPanel({
   book,
-  profile,
+  context,
 }: {
   book: Spellbook;
-  profile: CastingProfile;
+  context: BookContext;
 }) {
   const { t } = useT();
   const store = useSpellbookStore.getState;
   const [feedback, setFeedback] = useState('');
-  const levels = profile.slots
-    .map((max, index) => ({ level: index + 1, max }))
+  const [adjusting, setAdjusting] = useState(false);
+  const levels = adjustedSlots(context.slots, book.slotBonus)
+    .map((max, index) => ({ level: index + 1, max, bonus: book.slotBonus[index]! }))
     .filter(({ max }) => max > 0);
-  const hasSlots = levels.length > 0 || profile.pact !== null;
+  const pact = context.pact && {
+    ...context.pact,
+    count: Math.max(0, context.pact.count + book.pactBonus),
+  };
+  const hasSlots = levels.length > 0 || Boolean(pact?.count);
+  const label = (text: string, bonus: number) =>
+    bonus ? t('spellbook.slots.adjusted', { label: text, bonus: signed(bonus) }) : text;
 
   return (
     <Panel
       title={t('spellbook.slots.title')}
       action={
-        hasSlots ? (
-          <div className="flex flex-wrap justify-end gap-1">
-            <Button
-              size="sm"
-              onClick={() => {
-                store().rest(book.id, 'short');
-                setFeedback(t('spellbook.slots.shortRested'));
-              }}
-            >
-              <Sunrise size={14} aria-hidden="true" />
-              {t('spellbook.slots.shortRest')}
-            </Button>
-            <Button
-              size="sm"
-              onClick={() => {
-                store().rest(book.id, 'long');
-                setFeedback(t('spellbook.slots.longRested'));
-              }}
-            >
-              <Moon size={14} aria-hidden="true" />
-              {t('spellbook.slots.longRest')}
-            </Button>
-          </div>
-        ) : undefined
+        <div className="flex flex-wrap justify-end gap-1">
+          <Button size="sm" variant="ghost" onClick={() => setAdjusting(true)}>
+            <SlidersHorizontal size={14} aria-hidden="true" />
+            {t('spellbook.slots.adjust')}
+          </Button>
+          {hasSlots && (
+            <>
+              <Button
+                size="sm"
+                onClick={() => {
+                  store().rest(book.id, 'short');
+                  setFeedback(t('spellbook.slots.shortRested'));
+                }}
+              >
+                <Sunrise size={14} aria-hidden="true" />
+                {t('spellbook.slots.shortRest')}
+              </Button>
+              <Button
+                size="sm"
+                onClick={() => {
+                  store().rest(book.id, 'long');
+                  setFeedback(t('spellbook.slots.longRested'));
+                }}
+              >
+                <Moon size={14} aria-hidden="true" />
+                {t('spellbook.slots.longRest')}
+              </Button>
+            </>
+          )}
+        </div>
       }
     >
       {hasSlots ? (
         <ul className="flex flex-col gap-1">
-          {levels.map(({ level, max }) => (
+          {levels.map(({ level, max, bonus }) => (
             <SlotRow
               key={level}
-              label={t('spellbook.slots.level', { level })}
+              label={label(t('spellbook.slots.level', { level }), bonus)}
               max={max}
               used={book.slotsUsed[level - 1]!}
               spendLabel={t('spellbook.slots.spend', { level })}
@@ -106,21 +212,22 @@ export function SpellSlotsPanel({
               onRecover={() => store().recoverSlot(book.id, level)}
             />
           ))}
-          {profile.pact && (
+          {pact && pact.count > 0 && (
             <SlotRow
-              label={t(
-                profile.pact.magic
-                  ? 'spellbook.slots.pact'
-                  : 'spellbook.slots.shortRestSlots',
-                { level: profile.pact.level },
+              label={label(
+                t(
+                  pact.magic ? 'spellbook.slots.pact' : 'spellbook.slots.shortRestSlots',
+                  {
+                    level: pact.level,
+                  },
+                ),
+                book.pactBonus,
               )}
-              max={profile.pact.count}
+              max={pact.count}
               used={book.pactUsed}
-              spendLabel={t('spellbook.slots.spendPact', { level: profile.pact.level })}
-              recoverLabel={t('spellbook.slots.recoverPact', {
-                level: profile.pact.level,
-              })}
-              onSpend={() => store().spendPact(book.id, profile.pact!.count)}
+              spendLabel={t('spellbook.slots.spendPact', { level: pact.level })}
+              recoverLabel={t('spellbook.slots.recoverPact', { level: pact.level })}
+              onSpend={() => store().spendPact(book.id, pact.count)}
               onRecover={() => store().recoverPact(book.id)}
             />
           )}
@@ -128,9 +235,20 @@ export function SpellSlotsPanel({
       ) : (
         <p className="text-sm text-ink-400">{t('spellbook.slots.none')}</p>
       )}
+      {context.sharedSlots && (
+        <p className="text-xs text-ink-400">{t('spellbook.slots.shared')}</p>
+      )}
       <p role="status" className="min-h-5 text-xs text-ink-400">
         {feedback}
       </p>
+      {adjusting && (
+        <SlotAdjustDialog
+          book={book}
+          base={context.slots}
+          pact={context.pact}
+          onClose={() => setAdjusting(false)}
+        />
+      )}
     </Panel>
   );
 }

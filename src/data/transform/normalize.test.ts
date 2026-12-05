@@ -173,6 +173,53 @@ describe('data normalizers', () => {
         cards: [{ count: 2 }, {}, { count: 3 }],
       }),
     ).toMatchObject({ cardCount: 6 });
+    const cards = new Map([
+      [
+        normalize.cardKey('Sun', 'Test Entry', 'XPHB'),
+        {
+          name: 'Sun',
+          set: 'Test Entry',
+          source: 'XPHB',
+          face: { href: { path: 'decks/sun.webp' } },
+          suit: 'Major',
+          value: 3,
+          entries: ['Bright.'],
+        },
+      ],
+      [
+        normalize.cardKey('Moon', 'Other', 'DMG'),
+        { name: 'Moon', set: 'Other', source: 'DMG', valueName: 'XVIII' },
+      ],
+      [
+        normalize.cardKey('Void', 'Test Entry', 'XPHB'),
+        { name: 'Void', set: 'Test Entry', source: 'XPHB' },
+      ],
+    ]);
+    expect(
+      normalize.normalizeDeckCards(
+        {
+          ...base,
+          cards: [
+            'Sun',
+            { uid: 'Moon|Other|DMG', count: 2, replacement: true },
+            'Missing',
+            {},
+            'Void',
+          ],
+        },
+        cards,
+      ).cards,
+    ).toEqual([
+      {
+        name: 'Sun',
+        entries: ['Bright.'],
+        image: 'decks/sun.webp',
+        suit: 'Major',
+        value: '3',
+      },
+      { name: 'Moon', entries: [], value: 'XVIII', replacement: true, count: 2 },
+      { name: 'Void', entries: [] },
+    ]);
     expect(
       normalize.normalizeVehicle({
         ...base,

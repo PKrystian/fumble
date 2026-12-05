@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { useEffectVolume } from './effects/volumeStore';
 import { SoundboardPlayer } from './SoundboardPlayer';
 import { YOUTUBE_ORIGIN } from './playerApi';
 
@@ -38,6 +39,26 @@ function renderPlayer(playlistId?: string) {
 }
 afterEach(() => vi.useRealTimers());
 describe('isolated YouTube playback', () => {
+  it('sets the music volume when the player is ready and when the slider moves', () => {
+    useEffectVolume.setState({ musicVolume: 0.6 });
+    const { frame, send } = renderPlayer();
+    const post = vi.spyOn(frame().contentWindow!, 'postMessage');
+    const slider = screen.getByRole('slider', { name: 'Music volume' });
+    expect(slider).toHaveValue('60');
+    expect(slider).toHaveAttribute('aria-valuetext', '60 percent');
+    send('onReady');
+    expect(post).toHaveBeenCalledWith(
+      expect.stringContaining('"setVolume","args":[60]'),
+      YOUTUBE_ORIGIN,
+    );
+    fireEvent.change(slider, { target: { value: '25' } });
+    expect(useEffectVolume.getState().musicVolume).toBe(0.25);
+    expect(post).toHaveBeenCalledWith(
+      expect.stringContaining('"setVolume","args":[25]'),
+      YOUTUBE_ORIGIN,
+    );
+    useEffectVolume.setState({ musicVolume: 1 });
+  });
   it('uses a cross-origin iframe without loading third-party scripts in Fumble', () => {
     const { frame, send, stop } = renderPlayer();
     const post = vi.spyOn(frame().contentWindow!, 'postMessage');

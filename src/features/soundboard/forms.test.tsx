@@ -133,7 +133,11 @@ describe('backup downloads', () => {
     const click = vi
       .spyOn(HTMLAnchorElement.prototype, 'click')
       .mockImplementation(() => undefined);
-    downloadSoundboard({ tracks: [{ ...track, favorite: true }], categories });
+    downloadSoundboard({
+      tracks: [{ ...track, favorite: true }],
+      categories,
+      effects: [],
+    });
     expect(click).toHaveBeenCalledOnce();
     expect(create).toHaveBeenCalledWith(expect.any(Blob));
     expect(revoke).toHaveBeenCalledWith('blob:backup');

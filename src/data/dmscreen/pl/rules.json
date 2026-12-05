@@ -1,0 +1,352 @@
+{
+  "topics": [
+    {
+      "id": "combat",
+      "name": "Walka"
+    },
+    {
+      "id": "exploration",
+      "name": "Eksploracja"
+    },
+    {
+      "id": "social",
+      "name": "Interakcje i odpoczynek"
+    }
+  ],
+  "rules": [
+    {
+      "id": "turn",
+      "topic": "combat",
+      "title": "Twoja tura",
+      "rows": [
+        ["Ruch", "Do wartości szybkości, dowolnie podzielony przed akcją i po niej."],
+        [
+          "Akcja",
+          "Jedna akcja: Atak, Bieg, Wycofanie, Unik, Pomoc, Ukrycie, Wpływ, Magia, Gotowość, Przeszukanie, Nauka lub Wykorzystanie."
+        ],
+        ["Akcja dodatkowa", "Tylko gdy daje ją cecha, zaklęcie lub zasada."],
+        ["Przedmiot", "Jedna darmowa interakcja, np. otwarcie drzwi lub dobycie broni."],
+        ["Reakcja", "Jedna na rundę, odzyskiwana na początku twojej tury."],
+        [
+          "Komórki zaklęć",
+          "W jednej turze możesz zużyć tylko jedną komórkę zaklęcia na rzucenie zaklęcia."
+        ]
+      ]
+    },
+    {
+      "id": "actions",
+      "topic": "combat",
+      "title": "Akcje",
+      "rows": [
+        [
+          "Atak",
+          "Jeden rzut na atak bronią lub atakiem bez broni; możesz założyć lub odłożyć jedną broń."
+        ],
+        ["Bieg", "Dodatkowy ruch równy twojej szybkości w tej turze."],
+        ["Wycofanie", "Twój ruch nie prowokuje ataków okazyjnych do końca tury."],
+        [
+          "Unik",
+          "Ataki przeciwko tobie mają utrudnienie, a rzuty obronne na Zręczność przewagę do twojej następnej tury."
+        ],
+        [
+          "Pomoc",
+          "Przewaga do następnego testu sojusznika z twoją biegłością albo do następnego ataku na wroga w zasięgu 5 stóp."
+        ],
+        [
+          "Ukrycie",
+          "Test Zręczności (Skradanie się) ST 15, gdy jesteś silnie zasłonięty lub za osłoną i poza polem widzenia; ukryty jesteś niewidzialny."
+        ],
+        ["Wpływ", "Test Charyzmy lub Mądrości, by nakłonić niezdecydowanego stwora."],
+        [
+          "Magia",
+          "Rzucenie zaklęcia o czasie rzucania 1 akcji albo użycie magicznego przedmiotu lub cechy."
+        ],
+        ["Gotowość", "Wybierz wyzwalacz oraz akcję lub ruch; wykonasz je jako reakcję."],
+        [
+          "Przeszukanie",
+          "Test Mądrości: Wnikliwość, Medycyna, Percepcja lub Przetrwanie."
+        ],
+        [
+          "Nauka",
+          "Test Inteligencji: Wiedza tajemna, Historia, Dochodzenie, Natura lub Religia."
+        ],
+        ["Wykorzystanie", "Użycie przedmiotu, który wymaga akcji."]
+      ]
+    },
+    {
+      "id": "cover",
+      "topic": "combat",
+      "title": "Osłona",
+      "rows": [
+        [
+          "Połowiczna",
+          "+2 do KP i rzutów obronnych na Zręczność. Niski mur, mebel lub inny stwór."
+        ],
+        [
+          "Trzy czwarte",
+          "+5 do KP i rzutów obronnych na Zręczność. Strzelnica lub gruby pień drzewa."
+        ],
+        ["Całkowita", "Nie można cię bezpośrednio wybrać za cel ataku ani zaklęcia."]
+      ],
+      "text": ["Liczy się tylko najlepsza osłona."]
+    },
+    {
+      "id": "grapple",
+      "topic": "combat",
+      "title": "Chwytanie i pchnięcie",
+      "rows": [
+        [
+          "Atak bez broni",
+          "Atak z modyfikatorem Siły i premią z biegłości; 1 + modyfikator Siły obrażeń obuchowych."
+        ],
+        [
+          "Chwyt",
+          "Cel wykonuje rzut obronny na Siłę lub Zręczność (sam wybiera) ST 8 + modyfikator Siły + premia z biegłości albo jest chwycony. Wymaga wolnej ręki; cel najwyżej o jeden rozmiar większy."
+        ],
+        [
+          "Pchnięcie",
+          "Ten sam rzut obronny; przy porażce odpychasz cel o 5 stóp albo go powalasz."
+        ],
+        [
+          "Ucieczka",
+          "Akcja: test Siły (Atletyka) lub Zręczności (Akrobatyka) przeciw ST chwytu."
+        ],
+        [
+          "Chwycony",
+          "Szybkość 0, utrudnienie do ataków na kogokolwiek poza chwytającym, można go ciągnąć za dodatkowy koszt ruchu."
+        ]
+      ]
+    },
+    {
+      "id": "movement",
+      "topic": "combat",
+      "title": "Ruch",
+      "rows": [
+        [
+          "Trudny teren",
+          "Każda stopa kosztuje dodatkową stopę. Gruz, głęboki śnieg, głęboka woda, meble lub stwór, który nie jest malutki ani nie jest twoim sojusznikiem."
+        ],
+        [
+          "Powalony",
+          "Wstanie kosztuje połowę szybkości; czołganie kosztuje dodatkową stopę za każdą stopę."
+        ],
+        [
+          "Atak okazyjny",
+          "Reakcja: jeden atak wręcz, gdy widoczny stwór opuszcza twój zasięg."
+        ],
+        [
+          "Dwie bronie",
+          "Po ataku bronią lekką atak inną bronią lekką jako akcja dodatkowa, bez modyfikatora do obrażeń."
+        ]
+      ]
+    },
+    {
+      "id": "dying",
+      "topic": "combat",
+      "title": "Spadek do 0 punktów wytrzymałości",
+      "rows": [
+        [
+          "Rzut przeciw śmierci",
+          "Na początku tury: ST 10, bez modyfikatorów. Trzy sukcesy i jesteś stabilny, trzy porażki i umierasz."
+        ],
+        ["1 i 20", "Wynik 1 to dwie porażki. Wynik 20 przywraca 1 punkt wytrzymałości."],
+        [
+          "Obrażenia przy 0 PW",
+          "Jedna porażka, a przy trafieniu krytycznym dwie. Obrażenia równe maksimum PW zabijają."
+        ],
+        [
+          "Ogromne obrażenia",
+          "Jeśli obrażenia pozostałe po spadku do 0 PW są równe maksimum PW lub większe, umierasz."
+        ],
+        ["Stabilizacja", "Akcja: test Mądrości (Medycyna) ST 10 albo dowolne leczenie."],
+        [
+          "Ogłuszenie",
+          "Atak wręcz, który zbiłby stwora do 0, może zostawić go z 1 PW i nieprzytomnego."
+        ]
+      ]
+    },
+    {
+      "id": "concentration",
+      "topic": "combat",
+      "title": "Koncentracja",
+      "rows": [
+        [
+          "Obrażenia",
+          "Rzut obronny na Kondycję, ST 10 lub połowa otrzymanych obrażeń, zależnie od tego, co wyższe, najwyżej ST 30."
+        ],
+        [
+          "Inny efekt",
+          "Rozpoczęcie innego zaklęcia lub efektu z koncentracją kończy pierwszy."
+        ],
+        ["Bezradność", "Koncentracja kończy się, gdy stajesz się bezradny lub umierasz."],
+        ["Przerwanie", "Możesz zakończyć koncentrację w dowolnej chwili bez akcji."]
+      ]
+    },
+    {
+      "id": "travel",
+      "topic": "exploration",
+      "title": "Tempo podróży",
+      "rows": [
+        [
+          "Szybkie",
+          "4 mile na godzinę, 30 mil dziennie. Utrudnienie do testów Mądrości (Percepcja lub Przetrwanie)."
+        ],
+        [
+          "Normalne",
+          "3 mile na godzinę, 24 mile dziennie. Utrudnienie do testów Zręczności (Skradanie się)."
+        ],
+        [
+          "Wolne",
+          "2 mile na godzinę, 18 mil dziennie. Przewaga do testów Mądrości (Percepcja lub Przetrwanie)."
+        ]
+      ]
+    },
+    {
+      "id": "vision",
+      "topic": "exploration",
+      "title": "Światło i widzenie",
+      "rows": [
+        ["Jasne światło", "Normalne widzenie."],
+        [
+          "Półmrok",
+          "Lekko zasłonięty: utrudnienie do testów Mądrości (Percepcja) opartych na wzroku."
+        ],
+        ["Ciemność", "Silnie zasłonięty: patrząc w nią, jesteś w praktyce oślepiony."],
+        [
+          "Widzenie w ciemności",
+          "W zasięgu półmrok jest jak jasne światło, a ciemność jak półmrok."
+        ]
+      ]
+    },
+    {
+      "id": "jumping",
+      "topic": "exploration",
+      "title": "Skoki",
+      "rows": [
+        [
+          "Skok w dal",
+          "Tyle stóp, ile wynosi wartość Siły, z rozbiegiem 10 stóp, z miejsca połowa. Lądując w trudnym terenie, test Zręczności (Akrobatyka) ST 10."
+        ],
+        [
+          "Skok wzwyż",
+          "3 + modyfikator Siły stóp z rozbiegiem 10 stóp, z miejsca połowa."
+        ],
+        ["Ruch", "Każda stopa skoku kosztuje stopę ruchu."]
+      ]
+    },
+    {
+      "id": "hazards",
+      "topic": "exploration",
+      "title": "Zagrożenia",
+      "rows": [
+        [
+          "Upadek",
+          "1k6 obuchowych za każde 10 stóp, najwyżej 20k6, i lądujesz powalony. Do wody: test Siły (Atletyka) lub Zręczności (Akrobatyka) ST 15 jako reakcja zmniejsza obrażenia o połowę."
+        ],
+        [
+          "Duszenie się",
+          "Wstrzymasz oddech na 1 + modyfikator Kondycji minut (co najmniej 30 sekund), potem na końcu każdej tury dostajesz 1 poziom wyczerpania."
+        ],
+        [
+          "Płonięcie",
+          "1k4 od ognia na początku każdej tury. Akcja i powalenie się gasi ogień."
+        ],
+        [
+          "Wyczerpanie",
+          "Każdy poziom: -2 do testów k20 i -5 stóp szybkości. Poziom 6 to śmierć; długi odpoczynek usuwa jeden poziom."
+        ]
+      ]
+    },
+    {
+      "id": "objects",
+      "topic": "exploration",
+      "title": "Przedmioty",
+      "rows": [
+        ["KP 11", "Tkanina, papier, lina"],
+        ["KP 13", "Kryształ, szkło, lód"],
+        ["KP 15", "Drewno"],
+        ["KP 17", "Kamień"],
+        ["KP 19", "Żelazo, stal"],
+        ["KP 21 / 23", "Mithril / adamantyt"],
+        [
+          "Punkty wytrzymałości",
+          "Kruchy lub wytrzymały: malutki 2 lub 5, mały 3 lub 10, średni 4 lub 18, duży 5 lub 27."
+        ]
+      ],
+      "text": ["Przedmioty są odporne na obrażenia od trucizny i psychiczne."]
+    },
+    {
+      "id": "influence",
+      "topic": "social",
+      "title": "Wpływ",
+      "rows": [
+        ["Chętny", "Prośba zgadza się z tym, czego chce stwór: bez testu."],
+        ["Niechętny", "Prośba jest sprzeczna z jego naturą: bez testu, odmawia."],
+        [
+          "Niezdecydowany",
+          "Test przeciw ST 15 lub wartości Inteligencji stwora, zależnie od tego, co wyższe. Po porażce kolejna próba w ten sam sposób po 24 godzinach."
+        ],
+        [
+          "Testy",
+          "Oszustwo, Zastraszanie, Występy lub Perswazja; Obchodzenie się ze zwierzętami dla bestii."
+        ],
+        [
+          "Nastawienie",
+          "Przyjazne daje przewagę, wrogie utrudnienie, obojętne jest domyślne."
+        ]
+      ]
+    },
+    {
+      "id": "dcs",
+      "topic": "social",
+      "title": "Stopień trudności",
+      "rows": [
+        ["5", "Bardzo łatwe"],
+        ["10", "Łatwe"],
+        ["15", "Średnie"],
+        ["20", "Trudne"],
+        ["25", "Bardzo trudne"],
+        ["30", "Prawie niemożliwe"]
+      ]
+    },
+    {
+      "id": "damage",
+      "topic": "social",
+      "title": "Obrażenia improwizowane",
+      "rows": [
+        ["1k10", "Poparzenie węglami, przewracający się regał"],
+        ["2k10", "Uderzenie pioruna, wpadnięcie do paleniska"],
+        ["4k10", "Gruz w walącym się tunelu, kadź z kwasem"],
+        ["10k10", "Zgniatające ściany, brodzenie w lawie"],
+        ["18k10", "Zanurzenie w lawie"],
+        ["24k10", "Ognisty wir, szczęki boskiego stwora"]
+      ],
+      "text": [
+        "Uciążliwe lub śmiertelne według poziomu: 1 do 4 to 1k10 lub 2k10, 5 do 10 to 2k10 lub 4k10, 11 do 16 to 4k10 lub 10k10, 17 do 20 to 10k10 lub 18k10."
+      ]
+    },
+    {
+      "id": "rest",
+      "topic": "social",
+      "title": "Odpoczynek",
+      "rows": [
+        [
+          "Krótki odpoczynek",
+          "1 godzina. Wydaj kości wytrzymałości: rzuć każdą i dodaj modyfikator Kondycji."
+        ],
+        [
+          "Długi odpoczynek",
+          "8 godzin, w tym co najmniej 6 snu. Odzyskujesz wszystkie PW i kości wytrzymałości oraz tracisz 1 poziom wyczerpania."
+        ],
+        [
+          "Ograniczenia",
+          "Do rozpoczęcia odpoczynku potrzebujesz co najmniej 1 PW, a między długimi odpoczynkami musi minąć 16 godzin."
+        ],
+        [
+          "Przerwanie",
+          "Rzut na inicjatywę albo rzucenie zaklęcia innego niż sztuczka przerywa krótki odpoczynek."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,12 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { normalizeSearchText } from '@/data/compendium/searchText';
-import { armorClass, initiativeBonus, isDmCharacter } from '@/features/character/model';
+import {
+  ABILITY_KEYS,
+  armorClass,
+  initiativeBonus,
+  isDmCharacter,
+  savingThrowBonus,
+} from '@/features/character/model';
 import { useCharacterList } from '@/features/character/store';
 import { Button, SearchField, Select } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
 import { Link } from '@/i18n/path';
 import { useT } from '@/i18n/useT';
 import { CombatantForm } from './CombatantForm';
+import { characterInitiativeMode } from './initiativeRoll';
 import { InitiativeDialog } from './InitiativeDialog';
 import type { Combatant, NewCombatant } from './model';
 
@@ -113,14 +120,28 @@ export function CharacterPicker({
             key={selected.id}
             mode="preview"
             disabled={blocked}
-            rollBonus={initiativeBonus(selected)}
             initial={{
               name: nameOf(selected.name),
               initiative: null,
+              initiativeBonus: initiativeBonus(selected),
+              initiativeMode: characterInitiativeMode(selected),
               ac: armorClass(selected),
               hpCurrent: selected.hp.current,
               hpMax: selected.hp.max,
-              conditions: selected.conditions,
+              conditions: [
+                selected.exhaustion > 0
+                  ? t('character.sheet.effects.exhaustion', {
+                      level: selected.exhaustion,
+                    })
+                  : '',
+                selected.conditions.trim(),
+              ]
+                .filter(Boolean)
+                .join(', '),
+              conditionIds: selected.conditionIds,
+              saves: Object.fromEntries(
+                ABILITY_KEYS.map((key) => [key, savingThrowBonus(selected, key)]),
+              ),
               isPlayer: !isDmCharacter(selected),
             }}
             onSubmit={onAdd}

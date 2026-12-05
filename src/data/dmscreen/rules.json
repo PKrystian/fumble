@@ -1,0 +1,337 @@
+{
+  "topics": [
+    {
+      "id": "combat",
+      "name": "Combat"
+    },
+    {
+      "id": "exploration",
+      "name": "Exploration"
+    },
+    {
+      "id": "social",
+      "name": "Social and downtime"
+    }
+  ],
+  "rules": [
+    {
+      "id": "turn",
+      "topic": "combat",
+      "title": "Your turn",
+      "rows": [
+        ["Move", "Up to your Speed, split before and after your action as you like."],
+        [
+          "Action",
+          "One action: Attack, Dash, Disengage, Dodge, Help, Hide, Influence, Magic, Ready, Search, Study, or Utilize."
+        ],
+        ["Bonus Action", "Only when a feature, spell, or rule gives you one."],
+        ["Object", "One free interaction, such as opening a door or drawing a weapon."],
+        ["Reaction", "One per round, regained at the start of your turn."],
+        ["Spell slots", "You can expend only one spell slot to cast a spell per turn."]
+      ]
+    },
+    {
+      "id": "actions",
+      "topic": "combat",
+      "title": "Actions",
+      "rows": [
+        [
+          "Attack",
+          "One attack roll with a weapon or an Unarmed Strike; equip or unequip one weapon."
+        ],
+        ["Dash", "Extra movement equal to your Speed this turn."],
+        ["Disengage", "Your movement doesn't provoke Opportunity Attacks this turn."],
+        [
+          "Dodge",
+          "Attacks against you have Disadvantage and you have Advantage on Dex saves until your next turn."
+        ],
+        [
+          "Help",
+          "Advantage on an ally's next check with your proficiency, or on the next attack against an enemy within 5 ft."
+        ],
+        [
+          "Hide",
+          "DC 15 Dex (Stealth) while Heavily Obscured or behind cover and out of sight; you are Invisible while hidden."
+        ],
+        ["Influence", "Cha or Wis check to urge a monster that is hesitant."],
+        [
+          "Magic",
+          "Cast a spell with a casting time of an action, or use a magic item or feature."
+        ],
+        ["Ready", "Choose a trigger and an action or movement; take it as a Reaction."],
+        ["Search", "Wis check: Insight, Medicine, Perception, or Survival."],
+        ["Study", "Int check: Arcana, History, Investigation, Nature, or Religion."],
+        ["Utilize", "Use an object that needs an action."]
+      ]
+    },
+    {
+      "id": "cover",
+      "topic": "combat",
+      "title": "Cover",
+      "rows": [
+        ["Half", "+2 to AC and Dex saves. A low wall, furniture, or another creature."],
+        [
+          "Three-quarters",
+          "+5 to AC and Dex saves. An arrow slit or a thick tree trunk."
+        ],
+        ["Total", "Can't be targeted directly by an attack or a spell."]
+      ],
+      "text": ["Only the most protective degree of cover applies."]
+    },
+    {
+      "id": "grapple",
+      "topic": "combat",
+      "title": "Grapple and shove",
+      "rows": [
+        [
+          "Unarmed Strike",
+          "Attack with Str modifier + proficiency; 1 + Str modifier Bludgeoning damage."
+        ],
+        [
+          "Grapple",
+          "Target makes a Str or Dex save (its choice) against DC 8 + Str modifier + proficiency or is Grappled. Needs a free hand; target at most one size larger."
+        ],
+        ["Shove", "Same save; on a failure push the target 5 ft or knock it Prone."],
+        [
+          "Escape",
+          "Action: Str (Athletics) or Dex (Acrobatics) check against the grapple DC."
+        ],
+        [
+          "Grappled",
+          "Speed 0, Disadvantage on attacks against anyone but the grappler, can be dragged at extra cost."
+        ]
+      ]
+    },
+    {
+      "id": "movement",
+      "topic": "combat",
+      "title": "Movement",
+      "rows": [
+        [
+          "Difficult Terrain",
+          "Every foot costs 1 extra foot. Rubble, heavy snow, deep water, furniture, or a creature that isn't Tiny or your ally."
+        ],
+        [
+          "Prone",
+          "Standing up costs half your Speed; crawling costs 1 extra foot per foot."
+        ],
+        [
+          "Opportunity Attack",
+          "Reaction: one melee attack when a creature you can see leaves your reach."
+        ],
+        [
+          "Two weapons",
+          "After attacking with a Light weapon, a Bonus Action attack with another Light weapon, without your modifier to damage."
+        ]
+      ]
+    },
+    {
+      "id": "dying",
+      "topic": "combat",
+      "title": "Dropping to 0 Hit Points",
+      "rows": [
+        [
+          "Death save",
+          "At the start of your turn: DC 10, no modifiers. Three successes and you are Stable, three failures and you die."
+        ],
+        ["1 and 20", "A 1 counts as two failures. A 20 restores 1 Hit Point."],
+        [
+          "Damage at 0 HP",
+          "One failure, or two for a Critical Hit. Damage that equals your Hit Point maximum kills you."
+        ],
+        [
+          "Massive damage",
+          "If the damage left after reaching 0 HP equals or exceeds your Hit Point maximum, you die."
+        ],
+        ["Stabilize", "Action: DC 10 Wis (Medicine) check, or any healing."],
+        [
+          "Knock out",
+          "A melee attack that would drop a creature to 0 can leave it at 1 HP and Unconscious instead."
+        ]
+      ]
+    },
+    {
+      "id": "concentration",
+      "topic": "combat",
+      "title": "Concentration",
+      "rows": [
+        [
+          "Damage",
+          "Con save, DC 10 or half the damage taken, whichever is higher, up to DC 30."
+        ],
+        [
+          "Another effect",
+          "Starting another Concentration spell or effect ends the first one."
+        ],
+        ["Incapacitated", "Concentration ends when you are Incapacitated or die."],
+        ["Ending it", "You can end Concentration at any time, no action required."]
+      ]
+    },
+    {
+      "id": "travel",
+      "topic": "exploration",
+      "title": "Travel pace",
+      "rows": [
+        [
+          "Fast",
+          "4 miles per hour, 30 miles per day. Disadvantage on Wis (Perception or Survival) checks."
+        ],
+        [
+          "Normal",
+          "3 miles per hour, 24 miles per day. Disadvantage on Dex (Stealth) checks."
+        ],
+        [
+          "Slow",
+          "2 miles per hour, 18 miles per day. Advantage on Wis (Perception or Survival) checks."
+        ]
+      ]
+    },
+    {
+      "id": "vision",
+      "topic": "exploration",
+      "title": "Light and vision",
+      "rows": [
+        ["Bright Light", "Normal vision."],
+        [
+          "Dim Light",
+          "Lightly Obscured: Disadvantage on Wis (Perception) checks that rely on sight."
+        ],
+        [
+          "Darkness",
+          "Heavily Obscured: you are effectively Blinded when trying to see into it."
+        ],
+        [
+          "Darkvision",
+          "Treat Dim Light as Bright Light and Darkness as Dim Light within range."
+        ]
+      ]
+    },
+    {
+      "id": "jumping",
+      "topic": "exploration",
+      "title": "Jumping",
+      "rows": [
+        [
+          "Long Jump",
+          "Feet up to your Str score with a 10 ft run-up, half from standing. DC 10 Dex (Acrobatics) when landing in Difficult Terrain."
+        ],
+        ["High Jump", "3 + Str modifier feet with a 10 ft run-up, half from standing."],
+        ["Movement", "Each foot of a jump costs a foot of movement."]
+      ]
+    },
+    {
+      "id": "hazards",
+      "topic": "exploration",
+      "title": "Hazards",
+      "rows": [
+        [
+          "Falling",
+          "1d6 Bludgeoning per 10 ft, up to 20d6, and you land Prone. Into water: DC 15 Str (Athletics) or Dex (Acrobatics) as a Reaction halves the damage."
+        ],
+        [
+          "Suffocation",
+          "Hold your breath for 1 + Con modifier minutes (at least 30 seconds), then gain 1 Exhaustion level at the end of each turn."
+        ],
+        [
+          "Burning",
+          "1d4 Fire at the start of each turn. An action and going Prone puts it out."
+        ],
+        [
+          "Exhaustion",
+          "Each level: -2 to D20 Tests and -5 ft Speed. Level 6 is death; a Long Rest removes one level."
+        ]
+      ]
+    },
+    {
+      "id": "objects",
+      "topic": "exploration",
+      "title": "Objects",
+      "rows": [
+        ["AC 11", "Cloth, paper, rope"],
+        ["AC 13", "Crystal, glass, ice"],
+        ["AC 15", "Wood"],
+        ["AC 17", "Stone"],
+        ["AC 19", "Iron, steel"],
+        ["AC 21 / 23", "Mithral / adamantine"],
+        [
+          "Hit Points",
+          "Fragile or resilient: Tiny 2 or 5, Small 3 or 10, Medium 4 or 18, Large 5 or 27."
+        ]
+      ],
+      "text": ["Objects are immune to Poison and Psychic damage."]
+    },
+    {
+      "id": "influence",
+      "topic": "social",
+      "title": "Influence",
+      "rows": [
+        ["Willing", "The request matches what the creature wants: no check."],
+        ["Unwilling", "The request goes against its nature: no check, it refuses."],
+        [
+          "Hesitant",
+          "Check against DC 15 or the creature's Int score, whichever is higher. On a failure, wait 24 hours before trying the same way."
+        ],
+        [
+          "Checks",
+          "Deception, Intimidation, Performance, or Persuasion; Animal Handling for beasts."
+        ],
+        [
+          "Attitude",
+          "Friendly gives Advantage, Hostile gives Disadvantage, Indifferent is the default."
+        ]
+      ]
+    },
+    {
+      "id": "dcs",
+      "topic": "social",
+      "title": "Difficulty Class",
+      "rows": [
+        ["5", "Very easy"],
+        ["10", "Easy"],
+        ["15", "Medium"],
+        ["20", "Hard"],
+        ["25", "Very hard"],
+        ["30", "Nearly impossible"]
+      ]
+    },
+    {
+      "id": "damage",
+      "topic": "social",
+      "title": "Improvised damage",
+      "rows": [
+        ["1d10", "Burned by coals, hit by a falling bookcase"],
+        ["2d10", "Struck by lightning, stumbling into a firepit"],
+        ["4d10", "Falling rubble in a collapsing tunnel, a vat of acid"],
+        ["10d10", "Crushed by compacting walls, wading through lava"],
+        ["18d10", "Submerged in lava"],
+        ["24d10", "A vortex of fire, the jaws of a godlike creature"]
+      ],
+      "text": [
+        "Nuisance or deadly by level: 1 to 4 use 1d10 or 2d10, 5 to 10 use 2d10 or 4d10, 11 to 16 use 4d10 or 10d10, 17 to 20 use 10d10 or 18d10."
+      ]
+    },
+    {
+      "id": "rest",
+      "topic": "social",
+      "title": "Resting",
+      "rows": [
+        [
+          "Short Rest",
+          "1 hour. Spend Hit Point Dice: roll each and add your Con modifier."
+        ],
+        [
+          "Long Rest",
+          "8 hours with at least 6 of sleep. Regain all Hit Points and Hit Point Dice, and lose 1 Exhaustion level."
+        ],
+        [
+          "Limits",
+          "You need at least 1 HP to start a rest and must wait 16 hours between Long Rests."
+        ],
+        [
+          "Interruptions",
+          "Rolling Initiative or casting a spell other than a cantrip stops a Short Rest."
+        ]
+      ]
+    }
+  ]
+}

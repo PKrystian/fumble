@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type {
   BackgroundEntry,
   ClassEntry,
@@ -12,8 +12,11 @@ import { getCategory } from '@/features/compendium/categories';
 import { loadLocalizedItems } from '@/data/compendium/overlay';
 import { useLocale } from '@/i18n/pathUtils';
 import { stripMarkup } from '@/data/transform/util';
+import { sourceEdition } from '@/data/compendium/sources';
 import {
   SKILLS,
+  classLevel,
+  hitDiceText,
   type AbilityKey,
   type Character,
   type FeatureItem,
@@ -30,7 +33,7 @@ const ABILITY_NAME_TO_KEY: Record<string, AbilityKey> = {
   charisma: 'cha',
 };
 
-function entriesToPlainText(entries: Entry[]): string {
+export function entriesToPlainText(entries: Entry[]): string {
   const lines: string[] = [];
   const visit = (entry: Entry): void => {
     if (typeof entry === 'string') {
@@ -81,10 +84,27 @@ export interface EntryPair<T> {
   ready?: boolean;
 }
 
-function useCompendiumEntry<T extends Identifiable>(
-  categoryId: 'classes' | 'species' | 'backgrounds',
+export interface EntryLists<T> {
+  localized: T[];
+  english: T[];
+  ready: boolean;
+}
+
+export function resolvePair<T extends Identifiable>(
+  lists: EntryLists<T>,
   value: string,
 ): EntryPair<T> {
+  const resolved = resolveEntry(value, lists.localized, lists.english);
+  return {
+    localized: resolved,
+    english: resolved ? lists.english.find((i) => i.id === resolved.id) : undefined,
+    ready: !value.trim() || lists.ready,
+  };
+}
+
+function useCompendiumLists<T extends Identifiable>(
+  categoryId: 'classes' | 'species' | 'backgrounds',
+): EntryLists<T> {
   const locale = useLocale();
   const [localized, setLocalized] = useState<T[]>([]);
   const [english, setEnglish] = useState<T[]>([]);
@@ -109,12 +129,19 @@ function useCompendiumEntry<T extends Identifiable>(
     };
   }, [categoryId, locale]);
 
-  const resolved = resolveEntry(value, localized, english);
-  return {
-    localized: resolved,
-    english: resolved ? english.find((i) => i.id === resolved.id) : undefined,
-    ready: !value.trim() || loaded === locale,
-  };
+  const ready = loaded === locale;
+  return useMemo(() => ({ localized, english, ready }), [localized, english, ready]);
+}
+
+function useCompendiumEntry<T extends Identifiable>(
+  categoryId: 'classes' | 'species' | 'backgrounds',
+  value: string,
+): EntryPair<T> {
+  return resolvePair(useCompendiumLists<T>(categoryId), value);
+}
+
+export function useClassLists(): EntryLists<ClassEntry> {
+  return useCompendiumLists<ClassEntry>('classes');
 }
 
 export function useClassEntryPair(className: string): EntryPair<ClassEntry> {
@@ -196,9 +223,17 @@ export function findSubclass(
 ): ClassSubclass | undefined {
   if (!cls || !subclass.trim()) return undefined;
   const term = subclass.trim().toLowerCase();
+  const english = (s: ClassSubclass) =>
+    s.englishName ? { name: s.englishName, source: s.source } : null;
   return (
     cls.subclasses.find((s) => subclassKey(s).toLowerCase() === term) ??
-    cls.subclasses.find((s) => s.name.toLowerCase() === term)
+    cls.subclasses.find((s) => {
+      const key = english(s);
+      return key !== null && subclassKey(key).toLowerCase() === term;
+    }) ??
+    cls.subclasses.find(
+      (s) => s.name.toLowerCase() === term || s.englishName?.toLowerCase() === term,
+    )
   );
 }
 
@@ -318,6 +353,79 @@ function parseFixedSkillIds(skillList: string): string[] {
     .filter((id): id is string => Boolean(id));
 }
 
+export interface SyncedClass {
+  level: number;
+  cls: ClassEntry | undefined;
+  subclass: ClassSubclass | undefined;
+  english?: ClassEntry | undefined;
+  englishSubclass?: ClassSubclass | undefined;
+}
+
+export type ProficiencyLabel =
+  | 'light'
+  | 'medium'
+  | 'shields'
+  | 'simple'
+  | 'martial'
+  | 'shortswords'
+  | 'thievesTools'
+  | 'tinkersTools';
+
+type Gains = Partial<Record<'armor' | 'weapons' | 'tools', ProficiencyLabel[]>>;
+
+const GAINS_2024: Record<string, Gains> = {
+  Barbarian: { armor: ['shields'], weapons: ['martial'] },
+  Bard: { armor: ['light'] },
+  Cleric: { armor: ['light', 'medium', 'shields'] },
+  Druid: { armor: ['light', 'shields'] },
+  Fighter: { armor: ['light', 'medium', 'shields'], weapons: ['martial'] },
+  Paladin: { armor: ['light', 'medium', 'shields'], weapons: ['martial'] },
+  Ranger: { armor: ['light', 'medium', 'shields'], weapons: ['martial'] },
+  Rogue: { armor: ['light'], tools: ['thievesTools'] },
+  Warlock: { armor: ['light'] },
+};
+
+const GAINS_2014: Record<string, Gains> = {
+  Artificer: {
+    armor: ['light', 'medium', 'shields'],
+    tools: ['thievesTools', 'tinkersTools'],
+  },
+  Barbarian: { armor: ['shields'], weapons: ['simple', 'martial'] },
+  Bard: { armor: ['light'] },
+  Cleric: { armor: ['light', 'medium', 'shields'] },
+  Druid: { armor: ['light', 'medium', 'shields'] },
+  Fighter: { armor: ['light', 'medium', 'shields'], weapons: ['simple', 'martial'] },
+  Monk: { weapons: ['simple', 'shortswords'] },
+  Paladin: { armor: ['light', 'medium', 'shields'], weapons: ['simple', 'martial'] },
+  Ranger: { armor: ['light', 'medium', 'shields'], weapons: ['simple', 'martial'] },
+  Rogue: { armor: ['light'], tools: ['thievesTools'] },
+  Warlock: { armor: ['light'], weapons: ['simple'] },
+};
+
+export function multiclassGains(cls: ClassEntry | undefined): Gains {
+  if (!cls) return {};
+  const name = cls.englishName ?? cls.name;
+  return (sourceEdition(cls.source) === '2014' ? GAINS_2014 : GAINS_2024)[name] ?? {};
+}
+
+function withGains(
+  base: string,
+  gained: readonly ProficiencyLabel[],
+  labels: Record<ProficiencyLabel, string> | undefined,
+): string {
+  if (!labels) return base;
+  const parts = base ? [base] : [];
+  for (const key of gained) {
+    const label = labels[key];
+    if (!parts.join(', ').toLowerCase().includes(label.toLowerCase())) parts.push(label);
+  }
+  return parts.join(', ');
+}
+
+function dieOf(cls: ClassEntry): number {
+  return Number(/d(\d+)/i.exec(cls.hitDie)?.[1] ?? 0);
+}
+
 export function syncClassFeatures(
   character: Character,
   cls: ClassEntry | undefined,
@@ -329,38 +437,38 @@ export function syncClassFeatures(
     background?: BackgroundEntry | undefined;
     subclass?: ClassSubclass | undefined;
     spellIndex?: SpellIndex;
+    multiclass?: SyncedClass[];
+    proficiencyLabels?: Record<ProficiencyLabel, string>;
   } = {},
 ): Partial<Character> {
   const clsMechanics = mechanics.cls ?? cls;
+  const primaryLevel = classLevel(character);
+  const extras = (mechanics.multiclass ?? []).filter((entry) => entry.cls);
   const backgroundMechanics = mechanics.background ?? background;
   const manualFeatures = character.features.filter((f) => !f.auto);
   const autoFeatures: FeatureItem[] = [];
   const autoId = () => `auto-feature-${autoFeatures.length}`;
 
-  if (cls) {
-    for (const feature of cls.features) {
-      if (feature.level > character.level) continue;
-      autoFeatures.push({
-        id: autoId(),
-        name: feature.name,
-        source: `${cls.name} ${feature.level}`,
-        notes: entriesToPlainText(feature.entries),
-        auto: true,
-      });
-    }
-    if (subclass) {
-      for (const feature of subclass.features) {
-        if (feature.level > character.level) continue;
+  const addClass = (
+    entry: ClassEntry | undefined,
+    sub: ClassSubclass | undefined,
+    level: number,
+  ) => {
+    if (!entry) return;
+    for (const group of [entry, sub])
+      for (const feature of group?.features ?? []) {
+        if (feature.level > level) continue;
         autoFeatures.push({
           id: autoId(),
           name: feature.name,
-          source: `${subclass.name} ${feature.level}`,
+          source: `${group!.name} ${feature.level}`,
           notes: entriesToPlainText(feature.entries),
           auto: true,
         });
       }
-    }
-  }
+  };
+  addClass(cls, subclass, primaryLevel);
+  for (const extra of extras) addClass(extra.cls, extra.subclass, extra.level);
 
   if (species) {
     autoFeatures.push({
@@ -387,20 +495,38 @@ export function syncClassFeatures(
   };
 
   if (cls) {
-    patch.hitDice = `${character.level}${cls.hitDie}`;
+    patch.hitDice = extras.length
+      ? hitDiceText([
+          { count: primaryLevel, size: dieOf(cls) },
+          ...extras.map((extra) => ({ count: extra.level, size: dieOf(extra.cls!) })),
+        ])
+      : `${character.level}${cls.hitDie}`;
     const saves = clsMechanics!.savingThrows
       .split(',')
       .map((s) => ABILITY_NAME_TO_KEY[s.trim().toLowerCase()])
       .filter((k): k is AbilityKey => Boolean(k));
     if (saves.length > 0) patch.savingThrowProficiencies = saves;
 
-    patch.armorProficiencies = cls.armorProficiencies;
-    patch.weaponProficiencies = cls.weaponProficiencies;
+    const gains = extras.map((extra) => multiclassGains(extra.english ?? extra.cls));
+    patch.armorProficiencies = withGains(
+      cls.armorProficiencies,
+      gains.flatMap((gain) => gain.armor ?? []),
+      mechanics.proficiencyLabels,
+    );
+    patch.weaponProficiencies = withGains(
+      cls.weaponProficiencies,
+      gains.flatMap((gain) => gain.weapons ?? []),
+      mechanics.proficiencyLabels,
+    );
   }
 
-  const toolProficiencies = [cls?.toolProficiencies, background?.tools]
-    .filter(Boolean)
-    .join(', ');
+  const toolProficiencies = withGains(
+    [cls?.toolProficiencies, background?.tools].filter(Boolean).join(', '),
+    cls
+      ? extras.flatMap((extra) => multiclassGains(extra.english ?? extra.cls).tools ?? [])
+      : [],
+    mechanics.proficiencyLabels,
+  );
   if (cls || background) patch.toolProficiencies = toolProficiencies;
 
   if (species) {
@@ -419,19 +545,37 @@ export function syncClassFeatures(
   }
 
   patch.unarmoredDefense =
-    parseUnarmoredDefense(clsMechanics?.features, character.level) ??
-    parseUnarmoredDefense((mechanics.subclass ?? subclass)?.features, character.level);
+    parseUnarmoredDefense(clsMechanics?.features, primaryLevel) ??
+    parseUnarmoredDefense((mechanics.subclass ?? subclass)?.features, primaryLevel) ??
+    extras.reduce<UnarmoredDefense | null>(
+      (found, extra) =>
+        found ??
+        parseUnarmoredDefense((extra.english ?? extra.cls)!.features, extra.level),
+      null,
+    );
 
   const spellIndex = mechanics.spellIndex;
   if (spellIndex && spellIndex.size > 0 && (cls || subclass)) {
     const granted = [
-      ...collectGrantedSpellSlugs(clsMechanics?.features, character.level).map(
+      ...collectGrantedSpellSlugs(clsMechanics?.features, primaryLevel).map(
         (slug) => [slug, clsMechanics!.name] as const,
       ),
       ...collectGrantedSpellSlugs(
         (mechanics.subclass ?? subclass)?.features,
-        character.level,
+        primaryLevel,
       ).map((slug) => [slug, (subclass ?? mechanics.subclass)!.name] as const),
+      ...extras.flatMap((extra) => {
+        const base = extra.english ?? extra.cls!;
+        const sub = extra.englishSubclass ?? extra.subclass;
+        return [
+          ...collectGrantedSpellSlugs(base.features, extra.level).map(
+            (slug) => [slug, extra.cls!.name] as const,
+          ),
+          ...collectGrantedSpellSlugs(sub?.features, extra.level).map(
+            (slug) => [slug, (extra.subclass ?? sub)!.name] as const,
+          ),
+        ];
+      }),
     ];
 
     const manualSpells = character.spells.filter((s) => !s.auto);

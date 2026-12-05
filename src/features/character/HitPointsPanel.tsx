@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { BedDouble, Dices, Heart, Moon, Swords } from 'lucide-react';
+import { BedDouble, Calculator, Dices, Heart, Moon, Swords } from 'lucide-react';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { Button } from '@/features/ui/primitives';
 import { useT } from '@/i18n/useT';
@@ -7,14 +7,18 @@ import {
   LIMITS,
   abilityModifier,
   applyDeathSave,
+  concentrationDc,
   damageCharacter,
   deathSaveResult,
   formatModifier,
   healCharacter,
   hitDiceRemaining,
+  hitDicePools,
   hitDieSize,
   longRest,
+  averageHitPoints,
   longRestHitDice,
+  savingThrowBonus,
   shortRest,
   spendHitDie,
   type Character,
@@ -114,25 +118,109 @@ function DeathSaves({ character, update }: SectionProps) {
   );
 }
 
+interface Check {
+  dc: number;
+  name: string;
+}
+
+function ConcentrationCheck({
+  check,
+  character,
+  update,
+  onDone,
+}: SectionProps & { check: Check; onDone: (message: string) => void }) {
+  const { t } = useT();
+  const { rollCheck } = useSheetRoll(character, t('character.unnamed'));
+  const bonus = savingThrowBonus(character, 'con');
+  const { dc, name } = check;
+
+  const roll = () => {
+    const outcome = rollCheck(t('character.sheet.concentrationCheck.rollLabel'), bonus);
+    if (!outcome) return;
+    const kept = outcome.total >= dc;
+    if (!kept) update({ concentration: '' });
+    onDone(
+      t(`character.sheet.concentrationCheck.${kept ? 'kept' : 'lost'}`, {
+        total: outcome.total,
+        dc,
+        name,
+      }),
+    );
+  };
+
+  return (
+    <div
+      role="group"
+      aria-label={t('character.sheet.concentrationCheck.title')}
+      className="notice notice-warning flex flex-col gap-2"
+    >
+      <p className="font-semibold">{t('character.sheet.concentrationCheck.title')}</p>
+      <p>{t('character.sheet.concentrationCheck.prompt', { dc, name })}</p>
+      <div className="flex flex-wrap gap-2">
+        <Button size="sm" variant="primary" onClick={roll}>
+          <Dices size={14} aria-hidden="true" />
+          {t('character.sheet.concentrationCheck.roll', { bonus: formatModifier(bonus) })}
+        </Button>
+        <Button
+          size="sm"
+          onClick={() =>
+            onDone(t('character.sheet.concentrationCheck.passedDone', { name }))
+          }
+        >
+          {t('character.sheet.concentrationCheck.passed')}
+        </Button>
+        <Button
+          size="sm"
+          variant="ghost"
+          onClick={() => {
+            update({ concentration: '' });
+            onDone(t('character.sheet.concentrationCheck.ended', { name }));
+          }}
+        >
+          {t('character.sheet.concentrationCheck.failed')}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 export function HitPointsPanel({ character, update }: SectionProps) {
   const { t } = useT();
   const amountId = useId();
   const { rollExpression } = useSheetRoll(character, t('character.unnamed'));
   const [amount, setAmount] = useState('');
   const [status, setStatus] = useState<string | null>(null);
+  const [check, setCheck] = useState<Check | null>(null);
   const { hp } = character;
+  const pending = check && character.concentration === check.name ? check : null;
   const value = parseWholeNumber(amount, 1, LIMITS.hp.max);
   const amountInvalid = amount.trim() !== '' && value === null;
   const die = hitDieSize(character);
+  const pools = hitDicePools(character.hitDice);
   const remainingDice = hitDiceRemaining(character);
   const con = abilityModifier(character.abilities.con);
 
   const apply = (kind: 'heal' | 'damage' | 'temp', amountValue: number) => {
-    if (kind === 'heal') update(healCharacter(character, amountValue));
-    else if (kind === 'damage') update(damageCharacter(character, amountValue));
-    else update({ hp: { ...hp, temp: Math.max(hp.temp, amountValue) } });
     setAmount('');
     setStatus(t(`character.sheet.hp.applied.${kind}`, { amount: amountValue }));
+    if (kind === 'heal') update(healCharacter(character, amountValue));
+    else if (kind === 'temp')
+      update({ hp: { ...hp, temp: Math.max(hp.temp, amountValue) } });
+    else {
+      const patch = damageCharacter(character, amountValue);
+      update(patch);
+      const name = character.concentration;
+      if (!name) return;
+      if (patch.concentration === '') {
+        setCheck(null);
+        setStatus(
+          t('character.sheet.concentrationCheck.droppedToZero', {
+            amount: amountValue,
+            name,
+          }),
+        );
+      } else setCheck({ dc: concentrationDc(amountValue), name });
+    }
   };
 
   const spendDie = (size: number) => {
@@ -142,6 +230,8 @@ export function HitPointsPanel({ character, update }: SectionProps) {
     update(spendHitDie(character, outcome.total));
     setStatus(t('character.sheet.hitDice.spent', { amount: Math.max(0, outcome.total) }));
   };
+
+  const average = averageHitPoints(character);
 
   const rest = async (kind: 'short' | 'long') => {
     const summary =
@@ -194,6 +284,25 @@ export function HitPointsPanel({ character, update }: SectionProps) {
           onChange={(temp) => update({ hp: { ...hp, temp } })}
         />
       </div>
+      {average !== null && average !== hp.max && (
+        <Button
+          size="sm"
+          variant="ghost"
+          className="self-start"
+          onClick={() =>
+            update({
+              hp: {
+                ...hp,
+                max: average,
+                current: hp.current === hp.max ? average : Math.min(hp.current, average),
+              },
+            })
+          }
+        >
+          <Calculator size={14} aria-hidden="true" />
+          {t('character.sheet.hp.average', { level: character.level, value: average })}
+        </Button>
+      )}
 
       <div
         role="group"
@@ -251,19 +360,39 @@ export function HitPointsPanel({ character, update }: SectionProps) {
         </p>
       </div>
 
+      {pending && (
+        <ConcentrationCheck
+          check={pending}
+          character={character}
+          update={update}
+          onDone={(message) => {
+            setCheck(null);
+            setStatus(message);
+          }}
+        />
+      )}
+
       {hp.current === 0 && hp.max > 0 && (
         <DeathSaves character={character} update={update} />
       )}
 
       <div className="flex flex-col gap-2 border-t border-ink-800 pt-3">
         <p className="text-sm text-ink-200">
-          {die
-            ? t('character.sheet.hitDice.summary', {
-                remaining: remainingDice,
-                total: character.level,
-                die,
-              })
-            : t('character.sheet.hitDice.unknown')}
+          {!die
+            ? t('character.sheet.hitDice.unknown')
+            : pools.length > 1
+              ? t('character.sheet.hitDice.summaryMixed', {
+                  remaining: remainingDice,
+                  total: character.level,
+                  dice: pools
+                    .map((pool) => t('character.levelUp.dice', { ...pool }))
+                    .join(' + '),
+                })
+              : t('character.sheet.hitDice.summary', {
+                  remaining: remainingDice,
+                  total: character.level,
+                  die,
+                })}
         </p>
         <div className="flex flex-wrap gap-2">
           <Button

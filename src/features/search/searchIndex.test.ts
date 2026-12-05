@@ -62,7 +62,7 @@ describe('search index scoring', () => {
         [result('Kości Roc'), result('Kościana Naga'), ...polish],
         'kosci',
       ).map((item) => item.name),
-    ).toEqual(['Rzuty kośćmi', 'Kości Roc', 'Kościana Naga']);
+    ).toEqual(['Ekran MG', 'Rzuty kośćmi', 'Kości Roc', 'Kościana Naga']);
   });
 
   it('matches localized entries by their English names and respects the limit', () => {

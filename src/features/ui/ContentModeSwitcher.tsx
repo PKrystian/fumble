@@ -89,13 +89,13 @@ export function ContentModeSwitcher({ compact = false }: ContentModeSwitcherProp
         aria-label={t('content.aria')}
         title={t('content.aria')}
         iconOnly={compact}
-        className={compact ? '' : 'w-full justify-between'}
+        className={compact ? '' : 'w-full justify-start'}
       >
         <span className="flex items-center gap-2">
           <Layers size={16} aria-hidden="true" />
           {!compact && <span>{label(mode)}</span>}
         </span>
-        {!compact && <ChevronDown size={14} aria-hidden="true" />}
+        {!compact && <ChevronDown size={14} className="ml-auto" aria-hidden="true" />}
       </Button>
       {open && (
         <ul
