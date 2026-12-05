@@ -327,7 +327,7 @@ test('spell filters include imported homebrew classes', async ({ page }) => {
   await page.getByRole('searchbox', { name: 'Search filter options' }).fill('Witch');
   await page.getByRole('button', { name: 'Witch', exact: true }).click();
 
-  await expect(page.getByRole('link', { name: /^Animate Hut/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Animate Hut HB/ })).toBeVisible();
   await expect(page.getByRole('link', { name: /^Acid Splash/ })).toBeVisible();
   await expect(page.getByRole('link', { name: /^Fireball/ })).toHaveCount(0);
 });
