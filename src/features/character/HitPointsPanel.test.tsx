@@ -44,6 +44,37 @@ describe('HitPointsPanel', () => {
     expect(screen.queryByRole('button', { name: /level 4 average/ })).toBeNull();
   });
 
+  it('shows and keeps hit points granted by features', () => {
+    mount(
+      hero({
+        hp: {
+          current: 34,
+          max: 30,
+          temp: 0,
+          featureBonus: 4,
+          featureSources: ['Crimson Gift'],
+        },
+      }),
+    );
+    expect(
+      screen.getByText('Maximum includes +4 from Crimson Gift.'),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('meter', { name: 'Hit Points' })).toHaveAttribute(
+      'aria-valuetext',
+      '34 of 34 hit points (+4 to maximum), 0 temporary',
+    );
+    fireEvent.click(screen.getByRole('button', { name: /level 4 average/ }));
+    expect(currentCharacter().hp).toMatchObject({
+      current: 32,
+      max: 28,
+      featureBonus: 4,
+    });
+    fireEvent.change(screen.getByRole('textbox', { name: 'Max' }), {
+      target: { value: '20' },
+    });
+    expect(currentCharacter().hp).toMatchObject({ current: 24, max: 20 });
+  });
+
   it('keeps current hit points below a new average maximum', () => {
     mount(hero({ hp: { current: 5, max: 40, temp: 0 } }));
     fireEvent.click(screen.getByRole('button', { name: /level 4 average/ }));
@@ -56,7 +87,7 @@ describe('HitPointsPanel', () => {
       'aria-valuetext',
       '20 of 30 hit points, 0 temporary',
     );
-    const amount = screen.getByRole('textbox', { name: 'Amount' });
+    const amount = screen.getByRole('spinbutton', { name: 'Amount' });
     const damage = screen.getByRole('button', { name: 'Damage' });
     expect(damage).toBeDisabled();
     fireEvent.change(amount, { target: { value: '-5' } });
@@ -70,7 +101,7 @@ describe('HitPointsPanel', () => {
     expect(
       screen.getByText('Temporary hit points set to at least 6.'),
     ).toBeInTheDocument();
-    expect(amount).toHaveValue('');
+    expect(amount).toHaveValue(null);
 
     fireEvent.change(amount, { target: { value: '10' } });
     fireEvent.click(screen.getByRole('button', { name: 'Damage' }));
@@ -126,7 +157,7 @@ describe('HitPointsPanel', () => {
       ),
     ).toBeInTheDocument();
 
-    const amount = screen.getByRole('textbox', { name: 'Amount' });
+    const amount = screen.getByRole('spinbutton', { name: 'Amount' });
     fireEvent.change(amount, { target: { value: '50' } });
     fireEvent.click(screen.getByRole('button', { name: 'Heal' }));
     expect(currentCharacter().hp.current).toBe(40);
@@ -286,7 +317,7 @@ describe('HitPointsPanel', () => {
 
   it('asks for a concentration save after damage and resolves it', () => {
     mount(hero({ concentration: 'Bless', hp: { current: 30, max: 30, temp: 5 } }));
-    const amount = screen.getByRole('textbox', { name: 'Amount' });
+    const amount = screen.getByRole('spinbutton', { name: 'Amount' });
     const damage = () => {
       fireEvent.change(amount, { target: { value: '25' } });
       fireEvent.click(screen.getByRole('button', { name: 'Damage' }));
@@ -318,7 +349,7 @@ describe('HitPointsPanel', () => {
 
   it('settles a concentration save rolled at the table', () => {
     mount(hero({ concentration: 'Bless' }));
-    const amount = screen.getByRole('textbox', { name: 'Amount' });
+    const amount = screen.getByRole('spinbutton', { name: 'Amount' });
     fireEvent.change(amount, { target: { value: '3' } });
     fireEvent.click(screen.getByRole('button', { name: 'Damage' }));
     act(() => useRollStore.setState({ roll: () => null }));
@@ -343,7 +374,7 @@ describe('HitPointsPanel', () => {
 
   it('ends concentration when damage drops the character to 0', () => {
     mount(hero({ concentration: 'Bless' }));
-    const amount = screen.getByRole('textbox', { name: 'Amount' });
+    const amount = screen.getByRole('spinbutton', { name: 'Amount' });
     fireEvent.change(amount, { target: { value: '3' } });
     fireEvent.click(screen.getByRole('button', { name: 'Damage' }));
     expect(

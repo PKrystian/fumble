@@ -33,8 +33,8 @@ import { useSheetRoll } from './rolls';
 export function HitPointsMeter({ character }: { character: Character }) {
   const { t } = useT();
   const { current, temp } = character.hp;
-  const bonus = character.hp.maxBonus ?? 0;
   const max = effectiveMaxHp(character.hp);
+  const bonus = max - character.hp.max;
   const percent = max > 0 ? Math.min(100, Math.round((current / max) * 100)) : 0;
   const text = bonus
     ? t('character.sheet.hp.summaryBonus', { current, max, temp, bonus })
@@ -281,7 +281,13 @@ export function HitPointsPanel({ character, update }: SectionProps) {
           min={LIMITS.hp.min}
           max={LIMITS.hp.max}
           onChange={(max) =>
-            update({ hp: { ...hp, max, current: Math.min(hp.current, max + bonus) } })
+            update({
+              hp: {
+                ...hp,
+                max,
+                current: Math.min(hp.current, effectiveMaxHp({ ...hp, max })),
+              },
+            })
           }
         />
         <NumberField
@@ -317,6 +323,14 @@ export function HitPointsPanel({ character, update }: SectionProps) {
           </Button>
         </div>
       )}
+      {hp.featureSources && (
+        <p className="text-xs text-ink-400">
+          {t('character.sheet.hp.featureNote', {
+            bonus: maxHp - hp.max - bonus,
+            sources: hp.featureSources.join(', '),
+          })}
+        </p>
+      )}
       {average !== null && average !== hp.max && (
         <Button
           size="sm"
@@ -329,8 +343,8 @@ export function HitPointsPanel({ character, update }: SectionProps) {
                 max: average,
                 current:
                   hp.current === maxHp
-                    ? average + bonus
-                    : Math.min(hp.current, average + bonus),
+                    ? maxHp - hp.max + average
+                    : Math.min(hp.current, maxHp - hp.max + average),
               },
             })
           }
@@ -351,8 +365,11 @@ export function HitPointsPanel({ character, update }: SectionProps) {
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
           <input
             id={amountId}
-            type="text"
+            type="number"
             inputMode="numeric"
+            min={1}
+            max={LIMITS.hp.max}
+            step={1}
             autoComplete="off"
             value={amount}
             onChange={(event) => setAmount(event.target.value)}

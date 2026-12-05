@@ -608,8 +608,13 @@ export function SavingThrowsPanel({ character, update }: SectionProps) {
   );
 }
 
+const SKILL_GROUPS = ABILITY_KEYS.filter((key) =>
+  SKILLS.some((skill) => skill.ability === key),
+);
+
 export function SkillsPanel({ character, update }: SectionProps) {
-  const { t } = useT();
+  const { t, locale } = useT();
+  const collator = new Intl.Collator(locale);
   const { rollCheck } = useSheetRoll(character, t('character.unnamed'));
   const cycleSkill = (id: string) => {
     const isProf = character.skillProficiencies.includes(id);
@@ -631,50 +636,59 @@ export function SkillsPanel({ character, update }: SectionProps) {
       <p className="text-xs text-ink-400">
         {t('character.sheet.skillsPanel.cycleTitle')}
       </p>
-      <ul className="flex flex-col gap-1">
-        {SKILLS.map((skill) => {
-          const isProf = character.skillProficiencies.includes(skill.id);
-          const isExp = character.skillExpertise.includes(skill.id);
-          const skillName = t(`character.sheet.skillNames.${skill.id}`);
-          const bonus = skillBonus(character, skill);
-          const state = isExp ? 'expertise' : isProf ? 'proficient' : 'none';
-          return (
-            <li
-              key={skill.id}
-              className="grid grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-2 text-sm"
-            >
-              <button
-                type="button"
-                aria-label={t('character.sheet.skillsPanel.proficiencyAria', {
-                  skill: skillName,
-                  state: t(`character.sheet.skillsPanel.states.${state}`),
-                })}
-                title={t(`character.sheet.skillsPanel.states.${state}`)}
-                onClick={() => cycleSkill(skill.id)}
-                data-state={state}
-                className="skill-cycle"
-              >
-                <span aria-hidden="true">
-                  {state === 'none'
-                    ? ''
-                    : t(`character.sheet.skillsPanel.symbols.${state}`)}
-                </span>
-              </button>
-              <RollValue
-                label={skillName}
-                bonus={bonus}
-                onRoll={() => rollCheck(skillName, bonus)}
-              />
-              <span className="min-w-0 text-ink-200 [overflow-wrap:anywhere]">
-                {skillName}
-              </span>
-              <span className="text-xs uppercase text-ink-400">
-                {t(`character.sheet.abilityAbbr.${skill.ability}`)}
-              </span>
-            </li>
-          );
-        })}
-      </ul>
+      {SKILL_GROUPS.map((ability) => (
+        <section key={ability} className="flex flex-col gap-1">
+          <h3 className="field-label uppercase tracking-wide">
+            {t(`character.sheet.abilities.${ability}`)}
+          </h3>
+          <ul className="flex flex-col gap-1">
+            {SKILLS.filter((skill) => skill.ability === ability)
+              .map((skill) => ({
+                skill,
+                name: t(`character.sheet.skillNames.${skill.id}`),
+              }))
+              .sort((a, b) => collator.compare(a.name, b.name))
+              .map(({ skill, name: skillName }) => {
+                const isProf = character.skillProficiencies.includes(skill.id);
+                const isExp = character.skillExpertise.includes(skill.id);
+                const bonus = skillBonus(character, skill);
+                const state = isExp ? 'expertise' : isProf ? 'proficient' : 'none';
+                return (
+                  <li
+                    key={skill.id}
+                    className="grid grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-2 text-sm"
+                  >
+                    <button
+                      type="button"
+                      aria-label={t('character.sheet.skillsPanel.proficiencyAria', {
+                        skill: skillName,
+                        state: t(`character.sheet.skillsPanel.states.${state}`),
+                      })}
+                      title={t(`character.sheet.skillsPanel.states.${state}`)}
+                      onClick={() => cycleSkill(skill.id)}
+                      data-state={state}
+                      className="skill-cycle"
+                    >
+                      <span aria-hidden="true">
+                        {state === 'none'
+                          ? ''
+                          : t(`character.sheet.skillsPanel.symbols.${state}`)}
+                      </span>
+                    </button>
+                    <RollValue
+                      label={skillName}
+                      bonus={bonus}
+                      onRoll={() => rollCheck(skillName, bonus)}
+                    />
+                    <span className="min-w-0 text-ink-200 [overflow-wrap:anywhere]">
+                      {skillName}
+                    </span>
+                  </li>
+                );
+              })}
+          </ul>
+        </section>
+      ))}
     </Panel>
   );
 }

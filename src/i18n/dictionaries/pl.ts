@@ -1717,6 +1717,7 @@ const pl: Dictionary = {
           '{{current}} z {{max}} punktów wytrzymałości (+{{bonus}} do maksimum), tymczasowe: {{temp}}',
         bonusNote:
           'Maksimum zawiera +{{bonus}} z efektów takich jak Pomoc. Długi odpoczynek jej nie usuwa.',
+        featureNote: 'Maksimum zawiera +{{bonus}} z cech: {{sources}}.',
         clearBonus: 'Usuń premię do maks.',
         bonusCleared: 'Usunięto premię do maksymalnych PW.',
         short: '{{current}}/{{max}}',
@@ -1999,6 +2000,21 @@ const pl: Dictionary = {
         concentrateOn: 'Koncentracja na zaklęciu {{name}}',
         openSpell: 'Otwórz {{name}} w kompendium',
         add: 'Dodaj zaklęcie',
+        book: {
+          title: 'Księga zaklęć',
+          hint: 'Połącz księgę zaklęć, aby zarządzać tymi zaklęciami tutaj albo w Księgach zaklęć. Zaklęcia wybrane z Kompendium trafią do księgi, a te wpisane ręcznie zostaną na postaci.',
+          select: 'Połącz z księgą zaklęć',
+          none: 'Wybierz księgę',
+          create: 'Utwórz księgę z tej postaci',
+          linked:
+            'Zaklęcia są wspólne z księgą {{name}}. Zmiany wprowadzone tutaj lub w księdze widać w obu miejscach.',
+          missing:
+            'Połączona księga zaklęć już nie istnieje. Jej zaklęcia zostają na postaci.',
+          open: 'Otwórz księgę',
+          unlink: 'Odłącz',
+          linkedStatus: 'Połączono z księgą {{name}}.',
+          unlinkedStatus: 'Księga odłączona. Zaklęcia zostają na postaci.',
+        },
       },
       rollsTab: {
         quick: 'Szybkie',
@@ -5589,6 +5605,7 @@ const pl: Dictionary = {
       'Śledź zaklęcia, które postać zna i przygotowuje, razem z ST, premią do ataku, limitami i komórkami zaklęć dla D&D 2024 i 2014.',
     newBook: 'Nowa księga zaklęć',
     defaultName: 'Księga zaklęć',
+    linkedCharacters: 'Połączona z postacią:',
     printCards: 'Drukuj karty zaklęć',
     undo: 'Cofnij',
     back: 'Wszystkie księgi zaklęć',

@@ -24,6 +24,10 @@ import { spellRow } from './compendiumRows';
 import type { SectionProps } from './sections';
 import { AddButton, RemoveButton, RemovedNotice } from './rows';
 import { focusNewRow, useRowRemoval } from './rowRemoval';
+import { SpellbookLinkPanel } from './SpellbookLinkPanel';
+import { useLinkedBook } from './spellbookLink';
+import { useSpellbookStore } from '@/features/spellbook/store';
+import type { SpellbookSpell } from '@/features/spellbook/model';
 
 function SpellSlotsDialog({
   character,
@@ -236,6 +240,8 @@ export function SpellsTab({ character, update }: SectionProps) {
   const abilityId = useId();
   const [preparedOnly, setPreparedOnly] = useState(false);
   const removal = useRowRemoval(character, 'spells', update);
+  const book = useLinkedBook(character);
+  const [removedBookSpell, setRemovedBookSpell] = useState<SpellbookSpell | null>(null);
   const dc = spellSaveDc(character);
   const attack = spellAttackBonus(character);
 
@@ -250,8 +256,26 @@ export function SpellsTab({ character, update }: SectionProps) {
     });
     focusNewRow(id);
   };
-  const addFromCompendium = (entry: SpellEntry) =>
-    update({ spells: [...character.spells, spellRow(entry)] });
+  const addFromCompendium = (entry: SpellEntry) => {
+    if (book)
+      useSpellbookStore.getState().addSpell(book.id, {
+        id: entry.id,
+        name: entry.name,
+        level: entry.level,
+        prepared: false,
+        classId: book.classId,
+      });
+    else update({ spells: [...character.spells, spellRow(entry)] });
+  };
+  const removeBookSpell = (spellId: string) => {
+    const spell = book!.spells.find((item) => item.id === spellId)!;
+    useSpellbookStore.getState().removeSpell(book!.id, spellId);
+    setRemovedBookSpell(spell);
+  };
+  const undoBookRemoval = () => {
+    useSpellbookStore.getState().addSpell(character.spellbookId!, removedBookSpell!);
+    setRemovedBookSpell(null);
+  };
 
   const shown = character.spells.filter((spell) => !preparedOnly || spell.prepared);
   const levels = [...new Set(shown.map((spell) => spell.level))].sort((a, b) => a - b);
@@ -293,6 +317,8 @@ export function SpellsTab({ character, update }: SectionProps) {
         </div>
       </div>
 
+      <SpellbookLinkPanel character={character} update={update} />
+
       <SpellSlots character={character} update={update} />
 
       <section className="flex flex-col gap-3">
@@ -326,6 +352,7 @@ export function SpellsTab({ character, update }: SectionProps) {
           onPick={(item) => addFromCompendium(item as SpellEntry)}
         />
         <RemovedNotice name={removal.removed?.name ?? null} onUndo={removal.undo} />
+        <RemovedNotice name={removedBookSpell?.name ?? null} onUndo={undoBookRemoval} />
         {shown.length === 0 && (
           <p className="empty-state">
             {t(
@@ -353,6 +380,18 @@ export function SpellsTab({ character, update }: SectionProps) {
                   >
                     {spell.auto ? (
                       <AutoSpellRow spell={spell} character={character} update={update} />
+                    ) : spell.bookSpell && book ? (
+                      <BookSpellRow
+                        spell={spell}
+                        character={character}
+                        update={update}
+                        onPrepared={(prepared) =>
+                          useSpellbookStore
+                            .getState()
+                            .setPrepared(book.id, spell.spellId!, prepared)
+                        }
+                        onRemove={() => removeBookSpell(spell.spellId!)}
+                      />
                     ) : (
                       <ManualSpellRow
                         spell={spell}
@@ -381,7 +420,7 @@ function AutoSpellRow({
   const { t } = useT();
   return (
     <div className="flex flex-wrap items-center gap-2 text-sm">
-      <span className="min-w-0 flex-1 font-semibold text-ink-50 [overflow-wrap:anywhere]">
+      <span className="min-w-32 flex-1 font-semibold text-ink-50 [overflow-wrap:anywhere]">
         {spell.name}
       </span>
       <span className="badge">
@@ -392,6 +431,39 @@ function AutoSpellRow({
       </span>
       <ConcentrationChip spell={spell} character={character} update={update} />
       <SpellLink spell={spell} />
+    </div>
+  );
+}
+
+function BookSpellRow({
+  spell,
+  character,
+  update,
+  onPrepared,
+  onRemove,
+}: SectionProps & {
+  spell: KnownSpell;
+  onPrepared: (prepared: boolean) => void;
+  onRemove: () => void;
+}) {
+  const { t } = useT();
+  return (
+    <div className="flex flex-wrap items-center gap-2 text-sm">
+      <span className="min-w-32 flex-1 font-semibold text-ink-50 [overflow-wrap:anywhere]">
+        {spell.name}
+      </span>
+      <label className="flex items-center gap-2 text-sm text-ink-300">
+        <input
+          type="checkbox"
+          checked={spell.prepared}
+          onChange={(event) => onPrepared(event.target.checked)}
+          className="accent-arcane-500"
+        />
+        {t('character.sheet.spellsTab.prep')}
+      </label>
+      <ConcentrationChip spell={spell} character={character} update={update} />
+      <SpellLink spell={spell} />
+      <RemoveButton onClick={onRemove} name={spell.name} />
     </div>
   );
 }

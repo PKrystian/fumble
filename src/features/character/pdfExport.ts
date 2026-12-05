@@ -46,7 +46,8 @@ function isProficientSkill(character: Character, skillId: string): boolean {
 }
 
 function maxHpText(hp: HitPoints): string {
-  return hp.maxBonus ? `${hp.max}+${hp.maxBonus}` : String(hp.max);
+  const bonus = (hp.maxBonus ?? 0) + (hp.featureBonus ?? 0);
+  return bonus ? `${hp.max}+${bonus}` : String(hp.max);
 }
 
 function formatNamedList(items: Array<{ name: string; notes: string }>): string {
