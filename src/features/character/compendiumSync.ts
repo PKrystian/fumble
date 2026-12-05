@@ -157,12 +157,14 @@ function useCompendiumLists<T extends Identifiable>(
     void Promise.all([
       loadLocalizedItems(categoryId, load, locale),
       locale === 'en' ? load() : loadLocalizedItems(categoryId, load, 'en'),
-    ]).then(([localizedItems, englishItems]) => {
-      if (cancelled) return;
-      setLocalized(localizedItems as unknown as T[]);
-      setEnglish(englishItems as unknown as T[]);
-      setLoaded(locale);
-    });
+    ])
+      .then(([localizedItems, englishItems]) => {
+        if (cancelled) return;
+        setLocalized(localizedItems as unknown as T[]);
+        setEnglish(englishItems as unknown as T[]);
+        setLoaded(locale);
+      })
+      .catch(() => undefined);
     return () => {
       cancelled = true;
     };
@@ -227,16 +229,18 @@ export function useSpellIndex(): SpellIndexState {
     const category = getCategory('spells');
     if (!category) return;
     let cancelled = false;
-    void loadLocalizedItems('spells', category.load, locale).then((items) => {
-      if (cancelled) return;
-      setState({
-        index: new Map(
-          withCampaignSpells(items as SpellEntry[], locale).map((s) => [s.id, s]),
-        ),
-        ready: true,
-        locale,
-      });
-    });
+    void loadLocalizedItems('spells', category.load, locale)
+      .then((items) => {
+        if (cancelled) return;
+        setState({
+          index: new Map(
+            withCampaignSpells(items as SpellEntry[], locale).map((s) => [s.id, s]),
+          ),
+          ready: true,
+          locale,
+        });
+      })
+      .catch(() => undefined);
     return () => {
       cancelled = true;
     };

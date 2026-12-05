@@ -10,6 +10,7 @@ This project follows Semantic Versioning.
 - The hit point amount field has up and down arrows, so you can set damage or healing with the mouse.
 - Features that set your armor class or raise your hit point maximum now count on the sheet, such as the Witch's Crimson Gift (Coven of the Claw), the 2024 Draconic Sorcerer, and Dwarven Toughness. Existing characters pick them up the next time you open them, and a note under hit points says where the bonus comes from.
 - Feature notes on the sheet include bullet lists that were missing before.
+- When class or spell data cannot load, for example offline, the character sheet waits quietly instead of raising a background error.
 - Long spell names granted by a subclass, such as Spider Climb in Polish, no longer break into single letters in the Spells tab.
 - A character can be linked to a spellbook in the Spells tab, or create one from its class. Spells added, removed, or prepared on the sheet change the spellbook, changes made in Spellbooks show up on the sheet, and the spellbook page links back to the character.
 

@@ -23,9 +23,7 @@ export function SpellbookLinkPanel({ character, update }: SectionProps) {
   const lists = useClassLists();
   const main = resolvePair(lists, character.className).english;
 
-  const link = (id: string) => {
-    const name =
-      useSpellbookStore.getState().data.books.find((item) => item.id === id)?.name ?? '';
+  const link = (id: string, name: string) => {
     update(linkSpellbook(character, id));
     setStatus(t('character.sheet.spellsTab.book.linkedStatus', { name }));
   };
@@ -47,10 +45,9 @@ export function SpellbookLinkPanel({ character, update }: SectionProps) {
           ]
         : [];
     });
-    const id = useSpellbookStore
-      .getState()
-      .create(spellbookSettings(character, main!, extras));
-    if (id) link(id);
+    const settings = spellbookSettings(character, main!, extras);
+    const id = useSpellbookStore.getState().create(settings);
+    if (id) link(id, settings.name);
   };
 
   if (character.spellbookId) {
@@ -101,7 +98,8 @@ export function SpellbookLinkPanel({ character, update }: SectionProps) {
               id={selectId}
               value=""
               onChange={(event) => {
-                if (event.target.value) link(event.target.value);
+                const id = event.target.value;
+                if (id) link(id, books.find((item) => item.id === id)!.name);
               }}
             >
               <option value="">{t('character.sheet.spellsTab.book.none')}</option>
