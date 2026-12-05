@@ -1,3 +1,4 @@
+import { Button } from '@/features/ui/primitives';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import DOMPurify from 'dompurify';
 import { Check, X, ZoomIn, ZoomOut } from 'lucide-react';
@@ -14,6 +15,7 @@ interface ImageCropperModalProps {
   title?: string;
   onCancel: () => void;
   onSave: (dataUrl: string) => void;
+  onChooseAnother?: () => void;
 }
 
 const MIN_ZOOM = 1;
@@ -52,6 +54,7 @@ export function ImageCropperModal({
   title,
   onCancel,
   onSave,
+  onChooseAnother,
 }: ImageCropperModalProps) {
   const { t } = useT();
   const dialogTitle = title ?? t('common.adjustImage');
@@ -61,13 +64,16 @@ export function ImageCropperModal({
   const [zoom, setZoom] = useState(1);
   const [offset, setOffset] = useState<Point>({ x: 0, y: 0 });
   const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<'load' | 'save' | null>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const pointers = useRef(new Map<number, Point>());
-  const dialogRef = useDialogFocus(true);
+  const dialogRef = useDialogFocus(true, onCancel);
 
   useEffect(() => {
     const objectUrl = URL.createObjectURL(file);
-    setSrc(sanitizeObjectUrl(objectUrl));
+    const safe = sanitizeObjectUrl(objectUrl);
+    setSrc(safe);
+    setError(safe ? null : 'load');
     return () => URL.revokeObjectURL(objectUrl);
   }, [file]);
 
@@ -97,12 +103,6 @@ export function ImageCropperModal({
     el.addEventListener('wheel', onWheel, { passive: false });
     return () => el.removeEventListener('wheel', onWheel);
   }, []);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onCancel();
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onCancel]);
 
   const baseScale =
     natural.width && frame.width
@@ -170,6 +170,7 @@ export function ImageCropperModal({
   const handleSave = async () => {
     if (!natural.width || !frame.width) return;
     setSaving(true);
+    setError(null);
     try {
       const img = await loadImage(src!);
       const outputHeight = Math.round(outputWidth / aspect);
@@ -189,7 +190,7 @@ export function ImageCropperModal({
       ctx.drawImage(img, sx, sy, sWidth, sHeight, 0, 0, outputWidth, outputHeight);
       onSave(canvas.toDataURL('image/jpeg', 0.85));
     } catch {
-      // Keep editor open for retry
+      setError('save');
     } finally {
       setSaving(false);
     }
@@ -203,26 +204,31 @@ export function ImageCropperModal({
       ref={dialogRef}
       tabIndex={-1}
       onClick={onCancel}
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 p-4"
+      className="dialog-overlay"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex w-full max-w-sm flex-col gap-4 rounded-xl border border-ink-700 bg-ink-900 p-5 shadow-xl"
+        className="dialog-panel max-w-sm gap-4 overflow-y-auto p-5"
       >
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-lg font-bold text-ink-50">{dialogTitle}</h2>
-          <button
+          <h2 className="text-ink-50 section-title">{dialogTitle}</h2>
+          <Button
             type="button"
             onClick={onCancel}
             aria-label={t('common.cancel')}
-            className="rounded-full p-1 text-ink-400 hover:text-ink-50"
+            variant="ghost"
+            size="sm"
+            iconOnly
           >
             <X size={18} />
-          </button>
+          </Button>
         </div>
 
         <div
           ref={frameRef}
+          role="group"
+          tabIndex={0}
+          aria-label={t('common.cropperFrame')}
           className={[
             'relative mx-auto w-full touch-none select-none overflow-hidden border border-ink-700 bg-ink-950',
             shape === 'circle' ? 'rounded-full' : 'rounded-lg',
@@ -233,6 +239,21 @@ export function ImageCropperModal({
           onPointerUp={handlePointerEnd}
           onPointerCancel={handlePointerEnd}
           onPointerLeave={handlePointerEnd}
+          onKeyDown={(event) => {
+            const steps: Record<string, Point> = {
+              ArrowLeft: { x: -1, y: 0 },
+              ArrowRight: { x: 1, y: 0 },
+              ArrowUp: { x: 0, y: -1 },
+              ArrowDown: { x: 0, y: 1 },
+            };
+            const direction = steps[event.key];
+            if (!direction) return;
+            event.preventDefault();
+            const step = event.shiftKey ? 24 : 6;
+            setOffset((current) =>
+              clampOffset(current.x + direction.x * step, current.y + direction.y * step),
+            );
+          }}
         >
           {src && (
             <img
@@ -245,6 +266,7 @@ export function ImageCropperModal({
                   height: e.currentTarget.naturalHeight,
                 });
               }}
+              onError={() => setError('load')}
               className="pointer-events-none absolute left-1/2 top-1/2 max-w-none"
               style={{
                 width: displayWidth || undefined,
@@ -271,23 +293,28 @@ export function ImageCropperModal({
         </div>
 
         <p className="text-center text-xs text-ink-400">{t('common.cropperHint')}</p>
+        <p className="text-center text-xs text-ink-400">{t('common.cropperKeyboard')}</p>
+        {error && (
+          <p role="alert" className="notice" data-tone="error">
+            {t(error === 'load' ? 'common.cropperLoadError' : 'common.cropperSaveError')}
+          </p>
+        )}
 
-        <div className="flex justify-end gap-2">
-          <button
-            type="button"
-            onClick={onCancel}
-            className="rounded-md border border-ink-700 px-4 py-2 text-sm font-medium text-ink-200 hover:bg-ink-800"
-          >
+        <div className="flex flex-wrap justify-end gap-2">
+          {error && onChooseAnother && (
+            <Button onClick={onChooseAnother}>{t('common.cropperChooseAnother')}</Button>
+          )}
+          <Button type="button" onClick={onCancel} variant="secondary">
             {t('common.cancel')}
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
             onClick={() => void handleSave()}
-            disabled={saving || !natural.width}
-            className="inline-flex items-center gap-2 rounded-md bg-arcane-700 px-4 py-2 text-sm font-medium text-ink-50 hover:bg-arcane-500 disabled:opacity-50"
+            disabled={saving || !natural.width || error === 'load'}
+            variant="primary"
           >
             <Check size={16} /> {t('common.save')}
-          </button>
+          </Button>
         </div>
       </div>
     </div>

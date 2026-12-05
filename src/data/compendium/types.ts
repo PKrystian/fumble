@@ -51,6 +51,7 @@ export interface CompendiumEntryBase {
   ua?: boolean;
 
   otherVersions?: Array<{ id: string; source: string }>;
+  _filterData?: Record<string, unknown>;
 }
 
 export interface SpellEntry extends CompendiumEntryBase {
@@ -107,8 +108,19 @@ export interface TableEntry extends CompendiumEntryBase {
   rows: Entry[][];
 }
 
+export interface DeckCard {
+  name: string;
+  entries: Entry[];
+  image?: string;
+  suit?: string;
+  value?: string;
+  replacement?: boolean;
+  count?: number;
+}
+
 export interface DeckEntry extends CompendiumEntryBase {
   cardCount: number;
+  cards?: DeckCard[];
   entries: Entry[];
 }
 
@@ -137,6 +149,7 @@ export interface ItemEntry extends CompendiumEntryBase {
   attunement: string;
   weight: string;
   value: string;
+  _englishValue?: string;
   damage: string;
   ac: string;
   properties: string;
@@ -250,6 +263,24 @@ export interface CultBoonEntry extends CompendiumEntryBase {
   entries: Entry[];
 }
 
+export type FacilitySpace = 'cramped' | 'roomy' | 'vast';
+export type FacilityOrder =
+  'craft' | 'empower' | 'harvest' | 'recruit' | 'research' | 'trade';
+
+export interface FacilityHirelings {
+  count: number;
+  min?: boolean;
+  space?: FacilitySpace;
+}
+
+export interface FacilityBastion {
+  basic: boolean;
+  level: number;
+  spaces: FacilitySpace[];
+  hirelings: FacilityHirelings[];
+  orders: FacilityOrder[];
+}
+
 export interface FacilityEntry extends CompendiumEntryBase {
   facilityType: string;
   level: string;
@@ -257,6 +288,7 @@ export interface FacilityEntry extends CompendiumEntryBase {
   space: string;
   orders: string;
   entries: Entry[];
+  bastion?: FacilityBastion;
 }
 
 export interface RecipeEntry extends CompendiumEntryBase {
@@ -330,6 +362,7 @@ export interface MonsterEntry extends CompendiumEntryBase {
   crDisplay: string;
   habitat: string;
   _englishHabitat?: string;
+  _englishSaves?: string;
   treasure: string;
   traits: StatBlockSection[];
   spellcasting: StatBlockSection[];

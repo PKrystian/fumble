@@ -4,18 +4,22 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
+  statSync,
+  unlinkSync,
   watch,
   writeFileSync,
 } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { basename, extname, join, relative, sep } from 'node:path';
+import { basename, extname, join, relative, resolve, sep } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { marked } from 'marked';
 import {
   BASE_TOKEN,
   extractImageRefs,
   extractWikiLinkTargets,
+  isHiddenPinTarget,
   isPlayerVisible,
+  keyList,
   leafletToPercent,
   parseFrontmatter,
   parseLeafletBlock,
@@ -28,9 +32,17 @@ import {
   renderInfobox,
   slugify,
   validateFrontmatterKeys,
+  wikiFacts,
   wrapMap,
   type Frontmatter,
 } from '../../src/features/wiki/transform';
+import {
+  DEFAULT_WIKI_SETTINGS,
+  isSettingsNote,
+  prepareObsidianBody,
+  wikiSettings,
+  type WikiSettings,
+} from '../../src/features/wiki/vault';
 import type { WikiCampaign, WikiData, WikiPage } from '../../src/features/wiki/types';
 import { imageSize } from './imageSize';
 
@@ -52,6 +64,9 @@ const KNOWN_FRONTMATTER_KEYS = [
   'summary',
   'tags',
   'facts',
+  'reveal',
+  'aliases',
+  'cssclasses',
 ] as const;
 
 const DEFAULT_IGNORED_DIRECTORIES = ['_dm'] as const;
@@ -59,7 +74,7 @@ const IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.sv
 const OUTPUT_FILE = 'src/data/generated/wiki.json';
 const ASSET_DIR = 'public/wiki-assets';
 const CACHE_FILE = '.cache/wiki-cache.json';
-const CACHE_SCHEMA_VERSION = 2;
+const CACHE_SCHEMA_VERSION = 4;
 
 interface CacheEntry {
   hash: string;
@@ -95,6 +110,8 @@ interface RawPage {
 
 interface CampaignBuild {
   source: CampaignSource;
+  settings: WikiSettings;
+  skipped: number;
   pages: RawPage[];
   allNoteNames: Set<string>;
   slugByName: Map<string, string>;
@@ -120,10 +137,15 @@ function leafletLabel(target: string | null): string {
   return target;
 }
 
-async function resolveInput(argv: string[]): Promise<string> {
-  const flag = argv.indexOf('--input');
-  if (flag !== -1 && argv[flag + 1]) return argv[flag + 1]!;
-  if (process.env.WIKI_VAULT) return process.env.WIKI_VAULT;
+async function resolveInputs(argv: string[]): Promise<string[]> {
+  const inputs = argv.flatMap((value, index) =>
+    value === '--input' && argv[index + 1] ? [argv[index + 1]!] : [],
+  );
+  if (inputs.length) return inputs;
+  if (process.env.WIKI_VAULT)
+    return process.env.WIKI_VAULT.split(';')
+      .map((path) => path.trim())
+      .filter(Boolean);
 
   if (process.stdin.isTTY && process.stdout.isTTY) {
     const rl = createInterface({ input: process.stdin, output: process.stdout });
@@ -133,13 +155,13 @@ async function resolveInput(argv: string[]): Promise<string> {
       ),
     );
     rl.close();
-    return answer.trim() || 'wiki-example';
+    return [answer.trim() || 'wiki-example'];
   }
 
   console.log(
     color.dim('No --input given; building the bundled wiki-example/ demo vault.'),
   );
-  return 'wiki-example';
+  return ['wiki-example'];
 }
 
 function ignoredDirectoryNames(argv: string[]): Set<string> {
@@ -162,7 +184,9 @@ function walk(dir: string, ignoredNames: Set<string>): string[] {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (
       entry.isDirectory() &&
-      (entry.name.startsWith('.') || ignoredNames.has(entry.name.toLowerCase()))
+      (entry.name.startsWith('.') ||
+        entry.name.startsWith('_') ||
+        ignoredNames.has(entry.name.toLowerCase()))
     ) {
       continue;
     }
@@ -212,6 +236,7 @@ function collectCampaignBuild(source: CampaignSource, warnings: string[]): Campa
   const pages: RawPage[] = [];
   const slugByName = new Map<string, string>();
   const assetPaths = new Map<string, string>();
+  const notes: { file: string; raw: string; data: Frontmatter; body: string }[] = [];
 
   for (const file of source.files) {
     const ext = extname(file).toLowerCase();
@@ -224,15 +249,36 @@ function collectCampaignBuild(source: CampaignSource, warnings: string[]): Campa
       continue;
     }
     if (ext !== '.md') continue;
-
     const raw = readFileSync(file, 'utf8');
-    const { data, body } = parseFrontmatter(raw);
+    notes.push({ file, raw, ...parseFrontmatter(raw) });
+  }
+
+  const settingsNotes = notes.filter((note) => isSettingsNote(note.data));
+  if (settingsNotes.length > 1)
+    throw new Error(`More than one wiki settings note in "${source.title}"`);
+  const settings = settingsNotes[0]
+    ? wikiSettings(settingsNotes[0].data)
+    : DEFAULT_WIKI_SETTINGS;
+  let skipped = 0;
+
+  for (const { file, raw, data, body } of notes) {
+    if (isSettingsNote(data)) continue;
     const name = basename(file, '.md');
     const title = typeof data.title === 'string' && data.title ? data.title : name;
+    const aliases = keyList(data.aliases);
     allNoteNames.add(name.toLowerCase());
     allNoteNames.add(title.toLowerCase());
+    for (const alias of aliases) allNoteNames.add(alias);
 
-    if (!isPlayerVisible(data)) continue;
+    if (!isPlayerVisible(data, settings)) {
+      skipped += 1;
+      continue;
+    }
+    try {
+      processSecrets(prepareObsidianBody(body), settings.revealed);
+    } catch {
+      throw new Error(`Invalid private blocks on "${name}" in "${source.title}"`);
+    }
 
     const category =
       typeof data.category === 'string' && data.category
@@ -244,6 +290,7 @@ function collectCampaignBuild(source: CampaignSource, warnings: string[]): Campa
     }
     slugByName.set(name.toLowerCase(), slug);
     slugByName.set(title.toLowerCase(), slug);
+    for (const alias of aliases) if (!slugByName.has(alias)) slugByName.set(alias, slug);
     pages.push({
       campaignId: source.id,
       campaignTitle: source.title,
@@ -259,7 +306,7 @@ function collectCampaignBuild(source: CampaignSource, warnings: string[]): Campa
     });
   }
 
-  return { source, pages, allNoteNames, slugByName, assetPaths };
+  return { source, settings, skipped, pages, allNoteNames, slugByName, assetPaths };
 }
 
 function buildPage(page: RawPage, campaign: CampaignBuild, warnings: string[]): WikiPage {
@@ -270,13 +317,14 @@ function buildPage(page: RawPage, campaign: CampaignBuild, warnings: string[]): 
     return slug ? `${campaign.source.id}/${slug}` : null;
   };
   const resolveAsset = (file: string) =>
-    `${BASE_TOKEN}wiki-assets/${campaign.source.id}/${basename(file)}`;
+    `${BASE_TOKEN}wiki-assets/${campaign.source.id}/${encodeURIComponent(basename(file))}`;
 
   for (const key of validateFrontmatterKeys(page.data, KNOWN_FRONTMATTER_KEYS)) {
     warnings.push(`Unknown frontmatter key "${key}" on "${page.name}"`);
   }
 
-  let body = processSecrets(page.body);
+  const mask = campaign.settings.maskHiddenLinks;
+  let body = processSecrets(prepareObsidianBody(page.body), campaign.settings.revealed);
 
   const warnBrokenLinks = (source: string) => {
     for (const target of extractWikiLinkTargets(source)) {
@@ -286,10 +334,7 @@ function buildPage(page: RawPage, campaign: CampaignBuild, warnings: string[]): 
     }
   };
   warnBrokenLinks(body);
-  const facts = page.data.facts;
-  if (facts && typeof facts === 'object' && !Array.isArray(facts)) {
-    for (const value of Object.values(facts)) warnBrokenLinks(value);
-  }
+  for (const value of Object.values(wikiFacts(page.data.facts))) warnBrokenLinks(value);
   for (const file of extractImageRefs(body)) {
     if (!campaign.assetPaths.has(basename(file))) {
       warnings.push(`Missing image "${file}" referenced on "${page.name}"`);
@@ -312,6 +357,7 @@ function buildPage(page: RawPage, campaign: CampaignBuild, warnings: string[]): 
         : { width: 1000, height: 1000 };
       const pins = block.markers
         .filter((marker) => marker.type !== 'dm')
+        .filter((marker) => !mask || !isHiddenPinTarget(marker.target, resolveSlug))
         .map((marker) => {
           const { x, y } = leafletToPercent(marker.lat, marker.lng, width, height);
           return pinHtml(x, y, leafletLabel(marker.target), marker.target, resolveSlug);
@@ -319,13 +365,20 @@ function buildPage(page: RawPage, campaign: CampaignBuild, warnings: string[]): 
       return wrapMap(resolveAsset(file), pins);
     });
 
-  body = processMaps(body, resolveAsset, resolveSlug);
+  body = processMaps(body, resolveAsset, resolveSlug, mask);
   body = processLeaflet(body);
-  body = processBoxes(body, resolveAsset, resolveSlug);
+  body = processBoxes(body, resolveAsset, resolveSlug, mask);
   body = processImages(body, resolveAsset);
-  body = processWikiLinks(body, resolveSlug);
-  const html = marked.parse(body, { async: false });
-  const infobox = renderInfobox(page.data, page.title, resolveAsset, resolveSlug);
+  body = processWikiLinks(body, resolveSlug, mask);
+  const html = marked.parse(body, {
+    async: false,
+    walkTokens(token) {
+      if (token.type === 'image' && campaign.assetPaths.has(basename(token.href))) {
+        token.href = resolveAsset(token.href);
+      }
+    },
+  });
+  const infobox = renderInfobox(page.data, page.title, resolveAsset, resolveSlug, mask);
   return {
     campaignId: page.campaignId,
     slug: page.slug,
@@ -335,31 +388,88 @@ function buildPage(page: RawPage, campaign: CampaignBuild, warnings: string[]): 
   };
 }
 
-function copyCampaignAssets(campaign: CampaignBuild): void {
-  const outputDir = join(ASSET_DIR, campaign.source.id);
-  mkdirSync(outputDir, { recursive: true });
-  for (const [name, source] of campaign.assetPaths) {
-    copyFileSync(source, join(outputDir, name));
+function copyPublishedAssets(builds: CampaignBuild[], campaigns: WikiCampaign[]): void {
+  const published = new Set<string>();
+  for (const campaign of campaigns) {
+    const build = builds.find((entry) => entry.source.id === campaign.id)!;
+    for (const page of campaign.pages) {
+      for (const match of page.html.matchAll(/%BASE%wiki-assets\/([^"'<>\s)]+)/g)) {
+        const asset = decodeURIComponent(match[1]!);
+        const prefix = `${campaign.id}/`;
+        if (!asset.startsWith(prefix)) throw new Error('Invalid published asset');
+        const name = asset.slice(prefix.length);
+        const source = build.assetPaths.get(name);
+        if (!source) continue;
+        const target = join(ASSET_DIR, campaign.id, name);
+        mkdirSync(join(ASSET_DIR, campaign.id), { recursive: true });
+        copyFileSync(source, target);
+        published.add(resolve(target));
+      }
+    }
+  }
+  if (!existsSync(ASSET_DIR)) return;
+  const root = resolve(ASSET_DIR);
+  for (const file of walk(root, new Set())) {
+    const target = resolve(file);
+    const location = relative(root, target);
+    if (location.startsWith('..') || location === '')
+      throw new Error('Invalid asset output path');
+    if (!published.has(target)) unlinkSync(target);
   }
 }
 
-function buildOnce(inputDir: string, ignoredNames: Set<string>): void {
-  const files = walk(inputDir, ignoredNames);
+function previousPublication(): Map<string, string> {
+  const published = new Map<string, string>();
+  if (!existsSync(OUTPUT_FILE)) return published;
+  try {
+    const data = JSON.parse(readFileSync(OUTPUT_FILE, 'utf8')) as WikiData;
+    for (const campaign of data.campaigns)
+      for (const page of campaign.pages)
+        published.set(`${campaign.id}/${page.slug}`, `${campaign.title} / ${page.title}`);
+  } catch {
+    return published;
+  }
+  return published;
+}
+
+function buildOnce(
+  inputDirs: string[],
+  ignoredNames: Set<string>,
+  selectedCampaigns: string[],
+): void {
+  const walked = inputDirs.map((inputDir) => ({
+    inputDir,
+    files: walk(inputDir, ignoredNames),
+  }));
+  const files = walked.flatMap((entry) => entry.files);
   const warnings: string[] = [];
-  const campaignsBuild = discoverCampaigns(inputDir, files).map((source) =>
-    collectCampaignBuild(source, warnings),
+  const sources = walked.flatMap((entry) =>
+    discoverCampaigns(entry.inputDir, entry.files),
   );
-  const skipped = files.filter((file) => {
-    if (extname(file).toLowerCase() !== '.md') return false;
-    const raw = readFileSync(file, 'utf8');
-    return !isPlayerVisible(parseFrontmatter(raw).data);
-  }).length;
+  const ids = sources.map((source) => source.id);
+  const duplicate = ids.find((id, index) => ids.indexOf(id) !== index);
+  if (duplicate) throw new Error(`Duplicate campaign "${duplicate}" across inputs`);
+  if (selectedCampaigns.some((id) => !sources.some((source) => source.id === id)))
+    throw new Error('Unknown selected campaign');
+  const before = previousPublication();
+  const campaignsBuild = sources
+    .filter(
+      (source) => selectedCampaigns.length === 0 || selectedCampaigns.includes(source.id),
+    )
+    .map((source) => collectCampaignBuild(source, warnings));
+  const skipped = campaignsBuild.reduce((sum, campaign) => sum + campaign.skipped, 0);
 
   const force = process.argv.includes('--force');
   const slugSignature = campaignsBuild
-    .flatMap((campaign) =>
-      campaign.pages.map((page) => `${campaign.source.id}:${page.slug}`),
-    )
+    .flatMap((campaign) => [
+      `${campaign.source.id}:settings:${campaign.settings.defaultVisibility}:${campaign.settings.maskHiddenLinks}:${[...campaign.settings.revealed].sort().join('|')}`,
+      ...campaign.pages.map(
+        (page) => `${campaign.source.id}:${page.slug}:${page.name}:${page.title}`,
+      ),
+      ...[...campaign.assetPaths.entries()].map(
+        ([name, file]) => `${name}:${statSync(file).mtimeMs}:${statSync(file).size}`,
+      ),
+    ])
     .sort()
     .join(',');
   const cache = force ? null : loadCache();
@@ -391,7 +501,6 @@ function buildOnce(inputDir: string, ignoredNames: Set<string>): void {
     pages.sort(
       (a, b) => a.category.localeCompare(b.category) || a.title.localeCompare(b.title),
     );
-    copyCampaignAssets(campaign);
     campaigns.push({ id: campaign.source.id, title: campaign.source.title, pages });
     pageCount += pages.length;
   }
@@ -401,10 +510,22 @@ function buildOnce(inputDir: string, ignoredNames: Set<string>): void {
     meta: {
       pageCount,
       generatedAt: new Date().toISOString(),
-      source: inputDir,
     },
     campaigns,
   };
+  copyPublishedAssets(campaignsBuild, campaigns);
+  const after = new Map<string, string>(
+    campaigns.flatMap((campaign) =>
+      campaign.pages.map(
+        (page) =>
+          [`${campaign.id}/${page.slug}`, `${campaign.title} / ${page.title}`] as const,
+      ),
+    ),
+  );
+  const added = [...after].filter(([key]) => !before.has(key)).map(([, label]) => label);
+  const removed = [...before]
+    .filter(([key]) => !after.has(key))
+    .map(([, label]) => label);
   mkdirSync('src/data/generated', { recursive: true });
   writeFileSync(OUTPUT_FILE, JSON.stringify(data));
 
@@ -412,7 +533,7 @@ function buildOnce(inputDir: string, ignoredNames: Set<string>): void {
   writeFileSync(CACHE_FILE, JSON.stringify(nextCache));
 
   printSummary(
-    inputDir,
+    inputDirs.join(', '),
     campaigns.length,
     pageCount,
     reused,
@@ -421,6 +542,18 @@ function buildOnce(inputDir: string, ignoredNames: Set<string>): void {
     ignoredNames,
     warnings,
   );
+  printChanges(added, removed);
+}
+
+function printChanges(added: string[], removed: string[]): void {
+  if (added.length) {
+    console.log(color.bold(`Newly visible to players (${added.length}):`));
+    for (const label of added.sort()) console.log(`  + ${label}`);
+  }
+  if (removed.length) {
+    console.log(color.bold(`No longer published (${removed.length}):`));
+    for (const label of removed.sort()) console.log(`  - ${label}`);
+  }
 }
 
 function printSummary(
@@ -437,7 +570,7 @@ function printSummary(
     `${color.bold('Wiki built')} from ${inputDir}: ${campaignCount} campaign${campaignCount === 1 ? '' : 's'}, ${pageCount} pages ` +
       `(${reused} reused), ${assetCount} assets` +
       (skipped ? `, ${skipped} DM-only/unpublished skipped` : '') +
-      `. Ignored directories: ${[...ignoredNames].join(', ')}.`,
+      `. Ignored directories: _*, ${[...ignoredNames].join(', ')}.`,
   );
   if (warnings.length === 0) {
     console.log(color.green('No issues found.'));
@@ -451,28 +584,36 @@ function printSummary(
 
 async function main(): Promise<void> {
   const argv = process.argv.slice(2);
-  const inputDir = await resolveInput(argv);
+  const inputDirs = await resolveInputs(argv);
   const ignoredNames = ignoredDirectoryNames(argv);
-  buildOnce(inputDir, ignoredNames);
+  const selectedCampaigns = argv.flatMap((value, index) =>
+    value === '--campaign' && argv[index + 1] ? [argv[index + 1]!] : [],
+  );
+  buildOnce(inputDirs, ignoredNames, selectedCampaigns);
 
   if (!argv.includes('--watch')) return;
 
-  console.log(color.dim(`\nWatching ${inputDir} for changes... (Ctrl+C to stop)`));
+  console.log(
+    color.dim(`\nWatching ${inputDirs.join(', ')} for changes... (Ctrl+C to stop)`),
+  );
   try {
     let pending: NodeJS.Timeout | null = null;
-    const watcher = watch(inputDir, { recursive: true }, () => {
+    const rebuild = () => {
       if (pending) clearTimeout(pending);
       pending = setTimeout(() => {
         console.log(color.dim('\nChange detected, rebuilding...'));
         try {
-          buildOnce(inputDir, ignoredNames);
+          buildOnce(inputDirs, ignoredNames, selectedCampaigns);
         } catch (err) {
           console.error(color.red(String(err)));
         }
       }, 150);
-    });
+    };
+    const watchers = inputDirs.map((inputDir) =>
+      watch(inputDir, { recursive: true }, rebuild),
+    );
     process.on('SIGINT', () => {
-      watcher.close();
+      for (const watcher of watchers) watcher.close();
       process.exit(0);
     });
   } catch (err) {

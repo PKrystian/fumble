@@ -1,3 +1,5 @@
+import { Button, TextInput } from '@/features/ui/primitives';
+import { confirmDialog } from '@/features/ui/confirmStore';
 import {
   ArrowLeft,
   Grid3X3,
@@ -22,6 +24,7 @@ import { Link } from '@/i18n/path';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
 import { NotFoundPage } from '@/features/NotFoundPage';
+import { MapDraftGuard } from './MapDraftGuard';
 import {
   readLocalStorage,
   removeLocalStorage,
@@ -54,9 +57,7 @@ interface MapDrag {
 }
 
 export function CampaignMapPage() {
-  const { locale, t } = useT();
-  const translateRef = useRef(t);
-  translateRef.current = t;
+  const { t } = useT();
   const { campaignId } = useParams<{ campaignId?: string }>();
   const viewportRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<MapDrag | null>(null);
@@ -76,6 +77,12 @@ export function CampaignMapPage() {
   const [localRevealed, setLocalRevealed] = useState<ReadonlySet<number> | null>(null);
   const [isRangesCopied, setIsRangesCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
+  const [saveError, setSaveError] = useState(false);
+  const [resetError, setResetError] = useState(false);
+  const [downloadError, setDownloadError] = useState(false);
+  const [activeHex, setActiveHex] = useState(0);
+  const [imageError, setImageError] = useState(false);
+  const [imageRetry, setImageRetry] = useState(0);
 
   useEffect(() => {
     if (!isMapEditorEnabled || !editorStorageKey) {
@@ -187,8 +194,9 @@ export function CampaignMapPage() {
         next.add(index);
       }
       const sorted = [...next].sort((left, right) => left - right);
-      writeLocalStorage(editorStorageKey!, JSON.stringify(sorted));
+      setSaveError(!writeLocalStorage(editorStorageKey!, JSON.stringify(sorted)));
       setLocalRevealed(next);
+      setResetError(false);
       setIsRangesCopied(false);
       setCopyError(false);
     },
@@ -197,11 +205,30 @@ export function CampaignMapPage() {
 
   const handleHexKeyDown = useCallback(
     (event: KeyboardEvent<HTMLSpanElement>, index: number) => {
+      const columns = map!.columns;
+      const neighbors: Record<string, number> = {
+        ArrowLeft: index % columns === 0 ? index : index - 1,
+        ArrowRight:
+          (index + 1) % columns === 0 ? index : Math.min(totalHexes - 1, index + 1),
+        ArrowUp: Math.max(index % columns, index - columns),
+        ArrowDown: index + columns < totalHexes ? index + columns : index,
+        Home: 0,
+        End: totalHexes - 1,
+      };
+      const next = neighbors[event.key];
+      if (next !== undefined) {
+        event.preventDefault();
+        event.stopPropagation();
+        setActiveHex(next);
+        viewportRef.current!.querySelector<HTMLElement>(`[data-hex="${next}"]`)!.focus();
+        return;
+      }
       if (event.key !== 'Enter' && event.key !== ' ') return;
       event.preventDefault();
+      event.stopPropagation();
       toggleHex(index);
     },
-    [toggleHex],
+    [map, totalHexes, toggleHex],
   );
 
   const gridItems = useMemo(() => {
@@ -225,36 +252,30 @@ export function CampaignMapPage() {
               'wiki-chult-map__hex',
               isRevealed ? 'wiki-chult-map__hex--revealed' : '',
             ].join(' ')}
-            role={editorActive ? 'button' : undefined}
-            tabIndex={editorActive ? 0 : undefined}
-            aria-label={
-              editorActive
-                ? translateRef.current('wiki.mapEditorHex', {
-                    index,
-                    state: isRevealed
-                      ? translateRef.current('wiki.mapEditorRevealed')
-                      : translateRef.current('wiki.mapEditorHidden'),
-                  })
-                : undefined
-            }
-            aria-pressed={editorActive ? isRevealed : undefined}
-            onClick={editorActive ? () => toggleHex(index) : undefined}
-            onKeyDown={
-              editorActive ? (event) => handleHexKeyDown(event, index) : undefined
-            }
+            role="button"
+            tabIndex={index === activeHex ? 0 : -1}
+            data-hex={index}
+            onFocus={() => setActiveHex(index)}
+            aria-label={t('wiki.mapEditorHex', {
+              index,
+              state: isRevealed ? t('wiki.mapEditorRevealed') : t('wiki.mapEditorHidden'),
+            })}
+            aria-pressed={isRevealed}
+            onClick={() => toggleHex(index)}
+            onKeyDown={(event) => handleHexKeyDown(event, index)}
           />
         </li>
       );
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     displayedRevealed,
     editorActive,
     handleHexKeyDown,
-    locale,
+    t,
     map,
     toggleHex,
     totalHexes,
+    activeHex,
   ]);
 
   const copyEditorRanges = async () => {
@@ -268,11 +289,51 @@ export function CampaignMapPage() {
     }
   };
 
-  const resetEditor = () => {
-    removeLocalStorage(editorStorageKey!);
+  const resetEditor = async () => {
+    const accepted = await confirmDialog(t('wiki.mapDraftResetConfirm'), {
+      title: t('wiki.mapDraftResetTitle'),
+      confirmLabel: t('wiki.mapEditorReset'),
+      tone: 'danger',
+      initialFocus: 'cancel',
+    });
+    if (!accepted) return;
+    if (!removeLocalStorage(editorStorageKey!)) {
+      setResetError(true);
+      return;
+    }
     setLocalRevealed(null);
+    setSaveError(false);
+    setResetError(false);
     setIsRangesCopied(false);
     setCopyError(false);
+  };
+
+  const retrySave = () =>
+    setSaveError(
+      !writeLocalStorage(
+        editorStorageKey!,
+        JSON.stringify([...displayedRevealed].sort((a, b) => a - b)),
+      ),
+    );
+  const downloadDraft = () => {
+    try {
+      const url = URL.createObjectURL(
+        new Blob([editorExport], { type: 'text/plain;charset=utf-8' }),
+      );
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${map!.campaignId}-revealed-ranges.txt`;
+      document.body.append(link);
+      try {
+        link.click();
+      } finally {
+        link.remove();
+        URL.revokeObjectURL(url);
+      }
+      setDownloadError(false);
+    } catch {
+      setDownloadError(true);
+    }
   };
 
   if (!map) {
@@ -283,13 +344,11 @@ export function CampaignMapPage() {
   const zoomPercent = Math.round(zoom * 100);
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
+    <div className="page-shell page-shell-wide">
+      <MapDraftGuard dirty={saveError} retry={retrySave} download={downloadDraft} />
       <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <Link
-            to={`/wiki/${map.campaignId}`}
-            className="mb-3 inline-flex items-center gap-2 text-sm text-ink-300 hover:text-ink-50"
-          >
+          <Link to={`/wiki/${map.campaignId}`} className="back-link">
             <ArrowLeft size={16} aria-hidden="true" />
             {t('wiki.backToCampaign')}
           </Link>
@@ -298,78 +357,83 @@ export function CampaignMapPage() {
               <MapIcon size={22} aria-hidden="true" />
             </span>
             <div>
-              <h1 className="font-display text-3xl font-bold text-ink-50">
-                {t('wiki.chultMap')}
-              </h1>
+              <h1 className="text-ink-50 page-title">{t('wiki.chultMap')}</h1>
             </div>
           </div>
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
-          <button
+          <Button
             type="button"
             aria-label={showHexGrid ? t('wiki.mapGridHide') : t('wiki.mapGridShow')}
             aria-pressed={showHexGrid}
             title={showHexGrid ? t('wiki.mapGridHide') : t('wiki.mapGridShow')}
             onClick={() => setShowHexGrid((current) => !current)}
-            className="inline-flex items-center gap-2 rounded-lg border border-ink-600 bg-ink-900 px-3 py-2 text-sm text-ink-200 transition-colors hover:bg-ink-800 hover:text-ink-50"
+            variant="secondary"
           >
             <Grid3X3 size={16} aria-hidden="true" />
             {showHexGrid ? t('wiki.mapGridHide') : t('wiki.mapGridShow')}
-          </button>
+          </Button>
           {isMapEditorEnabled && (
-            <button
+            <Button
               type="button"
               aria-label={
                 isEditorOpen ? t('wiki.mapEditorClose') : t('wiki.mapEditorOpen')
               }
               title={isEditorOpen ? t('wiki.mapEditorClose') : t('wiki.mapEditorOpen')}
               onClick={() => setIsEditorOpen((current) => !current)}
-              className="inline-flex items-center gap-2 rounded-lg border border-ember-500/40 bg-ember-500/10 px-3 py-2 text-sm text-ember-300 transition-colors hover:bg-ember-500/20 hover:text-ember-200"
+              variant="secondary"
+              className="text-ember-300 hover:text-ember-200"
             >
               <Pencil size={16} aria-hidden="true" />
               {isEditorOpen ? t('wiki.mapEditorClose') : t('wiki.mapEditorOpen')}
-            </button>
+            </Button>
           )}
           <div
             role="group"
             aria-label={t('wiki.mapControls')}
             className="flex items-center gap-1 rounded-lg border border-ink-700 bg-ink-900 p-1 shadow-lg shadow-black/20"
           >
-            <button
+            <Button
               type="button"
               aria-label={t('wiki.mapZoomOut')}
               title={t('wiki.mapZoomOut')}
               onClick={() => updateZoom(zoom - ZOOM_STEP)}
               disabled={zoom <= MIN_ZOOM}
-              className="rounded-md p-2 text-ink-200 transition-colors hover:bg-ink-800 hover:text-ink-50 disabled:cursor-not-allowed disabled:opacity-40"
+              variant="ghost"
+              size="sm"
+              iconOnly
             >
               <ZoomOut size={17} aria-hidden="true" />
-            </button>
+            </Button>
             <span
               aria-live="polite"
               className="min-w-12 px-1 text-center text-xs tabular-nums text-ink-300"
             >
               {t('wiki.mapZoomLevel', { percent: zoomPercent })}
             </span>
-            <button
+            <Button
               type="button"
               aria-label={t('wiki.mapResetView')}
               title={t('wiki.mapResetView')}
               onClick={resetView}
-              className="rounded-md p-2 text-ink-200 transition-colors hover:bg-ink-800 hover:text-ink-50"
+              variant="ghost"
+              size="sm"
+              iconOnly
             >
               <RotateCcw size={16} aria-hidden="true" />
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
               aria-label={t('wiki.mapZoomIn')}
               title={t('wiki.mapZoomIn')}
               onClick={() => updateZoom(zoom + ZOOM_STEP)}
               disabled={zoom >= MAX_ZOOM}
-              className="rounded-md p-2 text-ink-200 transition-colors hover:bg-ink-800 hover:text-ink-50 disabled:cursor-not-allowed disabled:opacity-40"
+              variant="ghost"
+              size="sm"
+              iconOnly
             >
               <ZoomIn size={17} aria-hidden="true" />
-            </button>
+            </Button>
           </div>
         </div>
       </div>
@@ -384,7 +448,7 @@ export function CampaignMapPage() {
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ember-300">
                 {t('wiki.mapEditorLocalOnly')}
               </p>
-              <h2 className="mt-1 font-display text-lg font-semibold text-ink-50">
+              <h2 className="mt-1 text-ink-50 section-title">
                 {t('wiki.mapEditorTitle')}
               </h2>
               <p className="mt-1 text-sm leading-6 text-ink-300">
@@ -398,46 +462,111 @@ export function CampaignMapPage() {
                   total: totalHexes,
                 })}
               </span>
-              <button
-                type="button"
-                onClick={copyEditorRanges}
-                className="rounded-md border border-ink-600 bg-ink-900 px-3 py-2 text-sm text-ink-100 transition-colors hover:bg-ink-800"
-              >
+              <Button type="button" onClick={copyEditorRanges} variant="secondary">
                 {isRangesCopied
                   ? t('wiki.mapEditorCopied')
                   : t('wiki.mapEditorCopyRanges')}
-              </button>
+              </Button>
               {copyError && (
                 <span role="alert" className="text-xs text-red-300">
                   {t('common.clipboardError')}
                 </span>
               )}
-              <button
+              <Button
                 type="button"
-                onClick={resetEditor}
+                onClick={() => void resetEditor()}
                 disabled={localRevealed === null}
-                className="rounded-md border border-ink-700 px-3 py-2 text-sm text-ink-300 transition-colors hover:bg-ink-800 hover:text-ink-50 disabled:cursor-not-allowed disabled:opacity-40"
+                variant="danger"
               >
                 {t('wiki.mapEditorReset')}
-              </button>
+              </Button>
             </div>
           </div>
+          <div className="mt-4 flex flex-wrap items-end gap-3">
+            <label className="block max-w-40">
+              <span className="field-label">{t('wiki.mapHexNumber')}</span>
+              <TextInput
+                type="number"
+                min={0}
+                max={totalHexes - 1}
+                value={activeHex}
+                onChange={(event) =>
+                  setActiveHex(
+                    Math.max(
+                      0,
+                      Math.min(
+                        totalHexes - 1,
+                        Math.floor(Number(event.target.value) || 0),
+                      ),
+                    ),
+                  )
+                }
+              />
+            </label>
+            <Button
+              onClick={() =>
+                viewportRef
+                  .current!.querySelector<HTMLElement>(`[data-hex="${activeHex}"]`)!
+                  .focus()
+              }
+            >
+              {t('wiki.mapGoToHex')}
+            </Button>
+            <Button onClick={downloadDraft}>{t('wiki.mapDraftDownload')}</Button>
+            {saveError && <Button onClick={retrySave}>{t('wiki.mapDraftSave')}</Button>}
+          </div>
+          <p
+            role={saveError ? 'alert' : 'status'}
+            className={`notice mt-4 ${saveError ? 'notice-error' : ''}`}
+          >
+            {t(
+              saveError
+                ? 'wiki.mapDraftUnsaved'
+                : localRevealed
+                  ? 'wiki.mapDraftSaved'
+                  : 'wiki.mapDraftPublished',
+            )}
+          </p>
+          {resetError && (
+            <p role="alert" className="notice notice-error mt-3">
+              {t('wiki.mapDraftResetError')}
+            </p>
+          )}
+          {downloadError && (
+            <p role="alert" className="notice notice-error mt-3">
+              {t('wiki.mapDraftDownloadError')}
+            </p>
+          )}
           <label className="mt-4 block text-xs font-medium text-ink-300">
             {t('wiki.mapEditorExportLabel')}
             <textarea
               readOnly
               rows={5}
               value={editorExport}
-              className="mt-2 block w-full resize-y rounded-lg border border-ink-700 bg-ink-950 p-3 font-mono text-xs leading-5 text-ink-200 outline-none focus:border-arcane-400"
+              className="ui-field mt-2 block w-full resize-y font-mono leading-5"
             />
           </label>
         </aside>
       )}
 
-      <section className="overflow-hidden rounded-xl border border-ink-700 bg-ink-900/70 shadow-2xl shadow-black/20">
-        <p id="chult-map-help" className="sr-only">
-          {t('wiki.chultMapInteractionHint')}
-        </p>
+      <p id="chult-map-help" className="mb-4 text-sm leading-6 text-ink-400">
+        {t('wiki.mapKeyboardHint')}
+      </p>
+      {imageError && (
+        <div role="alert" className="notice notice-error mb-4">
+          <p>{t('wiki.mapImageError')}</p>
+          <Button
+            className="mt-3"
+            onClick={() => {
+              setImageError(false);
+              setImageRetry((value) => value + 1);
+            }}
+          >
+            {t('common.retry')}
+          </Button>
+        </div>
+      )}
+      <section className="overflow-hidden rounded-xl border border-ink-700 bg-ink-900">
         <div
           ref={viewportRef}
           className={[
@@ -447,6 +576,23 @@ export function CampaignMapPage() {
           ].join(' ')}
           aria-label={t('wiki.chultMapAlt')}
           aria-describedby="chult-map-help"
+          role="region"
+          tabIndex={0}
+          onKeyDown={(event) => {
+            if (event.target !== event.currentTarget || zoom <= MIN_ZOOM) return;
+            const movement: Record<string, MapOffset> = {
+              ArrowLeft: { x: 40, y: 0 },
+              ArrowRight: { x: -40, y: 0 },
+              ArrowUp: { x: 0, y: 40 },
+              ArrowDown: { x: 0, y: -40 },
+            };
+            const step = movement[event.key];
+            if (!step) return;
+            event.preventDefault();
+            setOffset((value) =>
+              clampOffset({ x: value.x + step.x, y: value.y + step.y }, zoom),
+            );
+          }}
           onWheel={handleWheel}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
@@ -461,7 +607,10 @@ export function CampaignMapPage() {
           >
             <img
               className="wiki-chult-map__image"
-              src={imageSrc}
+              key={imageRetry}
+              src={imageRetry ? `${imageSrc}?retry=${imageRetry}` : imageSrc}
+              hidden={imageError}
+              onError={() => setImageError(true)}
               alt={t('wiki.chultMapAlt')}
               loading="eager"
               fetchPriority="high"

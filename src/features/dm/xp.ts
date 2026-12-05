@@ -94,40 +94,107 @@ export interface RandomMonsterCandidate<T> {
 
 export function pickRandomMonster<T>(
   candidates: RandomMonsterCandidate<T>[],
-  highBudget: number,
+  remainingXp: number,
   random = Math.random,
 ): T | undefined {
-  if (highBudget <= 0 || candidates.length === 0) return undefined;
-
-  const withinTolerance = candidates.filter(
-    ({ xp }) => xp >= highBudget && xp <= highBudget * 1.1,
-  );
-  const strongerCandidates = candidates.filter(({ xp }) => xp >= highBudget);
-  const pool = withinTolerance.length > 0 ? withinTolerance : strongerCandidates;
+  const pool = candidates.filter(({ xp }) => xp > 0 && xp <= remainingXp);
   if (pool.length === 0) return undefined;
-
-  const closestXp = withinTolerance.length
-    ? undefined
-    : pool.reduce((closest, candidate) => Math.min(closest, candidate.xp), Infinity);
-  const preferredPool =
-    closestXp === undefined ? pool : pool.filter(({ xp }) => xp === closestXp);
-  const index = Math.min(
-    preferredPool.length - 1,
-    Math.floor(random() * preferredPool.length),
-  );
-  return preferredPool[index]?.item;
+  return pool[Math.floor(random() * pool.length)]?.item;
 }
 
-export type DifficultyRating = 'Trivial' | 'Low' | 'Moderate' | 'High' | 'Deadly';
+export type DifficultyRating = Difficulty | 'overBudget';
 
 export function rateEncounter(
   totalXp: number,
   budget: EncounterBudget,
 ): DifficultyRating {
-  if (totalXp === 0) return 'Trivial';
-  if (totalXp < budget.low) return 'Trivial';
-  if (totalXp <= budget.low) return 'Low';
-  if (totalXp <= budget.moderate) return 'Moderate';
-  if (totalXp <= budget.high) return 'High';
-  return 'Deadly';
+  if (totalXp <= budget.low) return 'low';
+  if (totalXp <= budget.moderate) return 'moderate';
+  if (totalXp <= budget.high) return 'high';
+  return 'overBudget';
+}
+
+export const ENCOUNTER_STYLES = ['mixed', 'solo', 'leader', 'horde'] as const;
+export type EncounterStyle = (typeof ENCOUNTER_STYLES)[number];
+
+interface Slot {
+  share: number;
+  min: number;
+  max: number;
+}
+
+const STYLE_PLANS: Readonly<Record<EncounterStyle, Slot[]>> = {
+  mixed: [
+    { share: 0.5, min: 1, max: 3 },
+    { share: 0.3, min: 1, max: 3 },
+    { share: 0.2, min: 1, max: 4 },
+  ],
+  solo: [{ share: 1, min: 1, max: 1 }],
+  leader: [
+    { share: 0.5, min: 1, max: 1 },
+    { share: 0.5, min: 2, max: 6 },
+  ],
+  horde: [
+    { share: 0.7, min: 4, max: 12 },
+    { share: 0.3, min: 2, max: 6 },
+  ],
+};
+
+export interface EncounterCandidate<T> extends RandomMonsterCandidate<T> {
+  kind?: string;
+}
+
+function baseKind(kind: string): string {
+  return kind.split(' (')[0]!;
+}
+
+export interface GeneratedGroup<T> {
+  item: T;
+  count: number;
+  xp: number;
+}
+
+export function generateEncounter<T>(
+  candidates: EncounterCandidate<T>[],
+  budget: number,
+  style: EncounterStyle,
+  random = Math.random,
+): GeneratedGroup<T>[] {
+  const pool = candidates.filter(({ xp }) => xp > 0 && xp <= budget);
+  for (let index = pool.length - 1; index > 0; index--) {
+    const other = Math.floor(random() * (index + 1));
+    [pool[index], pool[other]] = [pool[other]!, pool[index]!];
+  }
+  const picks: GeneratedGroup<T>[] = [];
+  let anchor = '';
+  let spent = 0;
+  let carry = 0;
+  for (const slot of STYLE_PLANS[style]) {
+    const allowance = Math.min(budget - spent, slot.share * budget + carry);
+    const open = pool.filter(
+      (candidate) =>
+        !picks.some((pick) => pick.item === candidate.item) &&
+        candidate.xp * slot.min <= allowance,
+    );
+    const same = (test: (kind: string) => boolean) =>
+      open.filter((candidate) => anchor && test(candidate.kind ?? ''));
+    const exact = same((kind) => kind === anchor);
+    const related = same((kind) => baseKind(kind) === baseKind(anchor));
+    const fits = exact.length ? exact : related.length ? related : open;
+    if (!fits.length) {
+      carry = allowance;
+      continue;
+    }
+    const ideal = allowance / ((slot.min + slot.max) / 2);
+    const distance = (xp: number) => Math.abs(Math.log(xp / ideal));
+    const ranked = [...fits].sort((a, b) => distance(a.xp) - distance(b.xp));
+    const near = ranked.slice(0, Math.min(8, Math.ceil(ranked.length / 4)));
+    const choice = near[Math.floor(random() * near.length)]!;
+    const count = Math.min(slot.max, Math.floor(allowance / choice.xp));
+    picks.push({ item: choice.item, count, xp: choice.xp });
+    if (!anchor) anchor = choice.kind ?? '';
+    spent += count * choice.xp;
+    carry = allowance - count * choice.xp;
+  }
+  return picks;
 }

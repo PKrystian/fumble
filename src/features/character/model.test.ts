@@ -1,8 +1,25 @@
 import { describe, expect, it } from 'vitest';
 import {
   SKILLS,
+  attunedCount,
+  concentrationDc,
+  concentrationSpells,
+  isIncapacitated,
+  setConditions,
   abilityModifier,
   applyDamage,
+  applyDeathSave,
+  clamp,
+  damageCharacter,
+  deathSaveResult,
+  healCharacter,
+  hitDiceRemaining,
+  hitDieSize,
+  longRest,
+  averageHitPoints,
+  longRestHitDice,
+  shortRest,
+  spendHitDie,
   applyHealing,
   armorClass,
   armorClassBreakdown,
@@ -146,5 +163,199 @@ describe('character math', () => {
     const legacy = make();
     delete legacy.role;
     expect(isDmCharacter(legacy)).toBe(false);
+  });
+});
+
+describe('hit points, rests and death saves', () => {
+  const hero = () => {
+    const character = createCharacter('Hero');
+    character.level = 5;
+    character.hp = { current: 10, max: 40, temp: 0 };
+    character.hitDice = '5d10';
+    return character;
+  };
+
+  it('ignores negative and fractional amounts', () => {
+    expect(applyDamage({ current: 10, max: 10, temp: 0 }, -5)).toEqual({
+      current: 10,
+      max: 10,
+      temp: 0,
+    });
+    expect(applyHealing({ current: 50, max: 10, temp: 0 }, 3.7)).toEqual({
+      current: 50,
+      max: 10,
+      temp: 0,
+    });
+    expect(clamp(5, 1, 3)).toBe(3);
+    expect(clamp(-1, 0, 3)).toBe(0);
+  });
+
+  it('clears death saves after healing above zero', () => {
+    const character = hero();
+    character.hp.current = 0;
+    character.deathSaves = { successes: 1, failures: 2 };
+    expect(healCharacter(character, 0)).toEqual({ hp: character.hp });
+    expect(healCharacter(character, 4)).toEqual({
+      hp: { current: 4, max: 40, temp: 0 },
+      deathSaves: { successes: 0, failures: 0 },
+    });
+    expect(damageCharacter(character, 3)).toEqual({ hp: character.hp });
+  });
+
+  it('applies every death save result', () => {
+    expect(deathSaveResult(20)).toBe('critical');
+    expect(deathSaveResult(1)).toBe('fumble');
+    expect(deathSaveResult(10)).toBe('success');
+    expect(deathSaveResult(9)).toBe('failure');
+    const character = hero();
+    character.hp.current = 0;
+    character.deathSaves = { successes: 2, failures: 2 };
+    expect(applyDeathSave(character, 'critical')).toEqual({
+      hp: { ...character.hp, current: 1 },
+      deathSaves: { successes: 0, failures: 0 },
+    });
+    expect(applyDeathSave(character, 'success').deathSaves).toEqual({
+      successes: 3,
+      failures: 2,
+    });
+    expect(applyDeathSave(character, 'failure').deathSaves).toEqual({
+      successes: 2,
+      failures: 3,
+    });
+    expect(applyDeathSave(character, 'fumble').deathSaves).toEqual({
+      successes: 2,
+      failures: 3,
+    });
+  });
+
+  it('spends hit dice and recovers them on a long rest', () => {
+    const character = hero();
+    expect(hitDieSize(character)).toBe(10);
+    expect(hitDieSize({ ...character, hitDice: '' })).toBeNull();
+    expect(hitDieSize({ ...character, hitDice: '1d0' })).toBeNull();
+    expect(hitDiceRemaining(character)).toBe(5);
+    expect(spendHitDie(character, 7)).toMatchObject({
+      hp: { current: 17 },
+      hitDiceUsed: 1,
+    });
+    expect(spendHitDie({ ...character, hitDiceUsed: 5 }, -2)).toMatchObject({
+      hp: { current: 10 },
+      hitDiceUsed: 5,
+    });
+    expect(hitDiceRemaining({ ...character, hitDiceUsed: 9 })).toBe(0);
+
+    character.hitDiceUsed = 4;
+    character.hp.temp = 3;
+    character.deathSaves = { successes: 1, failures: 1 };
+    character.spellSlots = [
+      { level: 1, longRestMax: 2, usedLongRest: 2, shortRestMax: 1, usedShortRest: 1 },
+    ];
+    character.exhaustion = 2;
+    character.resources = [
+      { id: 'a', name: 'Rage', max: 3, used: 2, reset: 'long' },
+      { id: 'b', name: 'Channel Divinity', max: 2, used: 1, reset: 'short' },
+      { id: 'c', name: 'Wish', max: 1, used: 1, reset: 'none' },
+    ];
+    expect(longRestHitDice(character)).toBe(4);
+    expect(longRest(character)).toEqual({
+      hp: { current: 40, max: 40, temp: 0 },
+      deathSaves: { successes: 0, failures: 0 },
+      hitDiceUsed: 0,
+      spellSlots: [
+        { level: 1, longRestMax: 2, usedLongRest: 0, shortRestMax: 1, usedShortRest: 0 },
+      ],
+      resources: [
+        { id: 'a', name: 'Rage', max: 3, used: 0, reset: 'long' },
+        { id: 'b', name: 'Channel Divinity', max: 2, used: 0, reset: 'short' },
+        { id: 'c', name: 'Wish', max: 1, used: 1, reset: 'none' },
+      ],
+      inventory: [],
+      exhaustion: 1,
+    });
+    expect(longRest({ ...character, exhaustion: 0 }).exhaustion).toBe(0);
+    expect(shortRest(character)).toEqual({
+      spellSlots: [
+        { level: 1, longRestMax: 2, usedLongRest: 2, shortRestMax: 1, usedShortRest: 0 },
+      ],
+      resources: [
+        { id: 'a', name: 'Rage', max: 3, used: 2, reset: 'long' },
+        { id: 'b', name: 'Channel Divinity', max: 2, used: 0, reset: 'short' },
+        { id: 'c', name: 'Wish', max: 1, used: 1, reset: 'none' },
+      ],
+      inventory: [],
+    });
+    expect(longRestHitDice({ ...character, level: 1, hitDiceUsed: 1 })).toBe(1);
+    expect(longRestHitDice({ ...character, hitDiceUsed: 0 })).toBe(0);
+  });
+
+  it('computes average hit points for the level', () => {
+    const character = createCharacter('Ava');
+    expect(averageHitPoints(character)).toBeNull();
+    character.hitDice = '3d10';
+    character.level = 3;
+    character.abilities.con = 14;
+    expect(averageHitPoints(character)).toBe(12 + 8 + 8);
+    character.abilities.con = 1;
+    character.hitDice = '3d6';
+    expect(averageHitPoints(character)).toBe(1 + 1 + 1);
+  });
+});
+
+describe('concentration, conditions and attunement', () => {
+  it('sets the save DC from the damage taken', () => {
+    expect(concentrationDc(1)).toBe(10);
+    expect(concentrationDc(25)).toBe(12);
+    expect(concentrationDc(200)).toBe(30);
+  });
+
+  it('ends concentration at 0 hit points only', () => {
+    const character = {
+      ...createCharacter('Mira'),
+      hp: { current: 10, max: 10, temp: 0 },
+      concentration: 'Bless',
+    };
+    expect(damageCharacter(character, 4)).toEqual({
+      hp: { current: 6, max: 10, temp: 0 },
+    });
+    expect(damageCharacter(character, 12)).toEqual({
+      hp: { current: 0, max: 10, temp: 0 },
+      concentration: '',
+    });
+    expect(damageCharacter({ ...character, concentration: '' }, 12)).toEqual({
+      hp: { current: 0, max: 10, temp: 0 },
+    });
+  });
+
+  it('orders conditions and ends concentration when incapacitated', () => {
+    const character = { ...createCharacter('Mira'), concentration: 'Bless' };
+    expect(setConditions(character, ['prone', 'blinded'])).toEqual({
+      conditionIds: ['blinded', 'prone'],
+    });
+    expect(setConditions(character, ['stunned'])).toEqual({
+      conditionIds: ['stunned'],
+      concentration: '',
+    });
+    expect(setConditions({ ...character, concentration: '' }, ['stunned'])).toEqual({
+      conditionIds: ['stunned'],
+    });
+    expect(isIncapacitated(['poisoned'])).toBe(false);
+    expect(isIncapacitated(['unconscious'])).toBe(true);
+  });
+
+  it('lists concentration spells and counts attuned items', () => {
+    const character = createCharacter('Mira');
+    character.spells = [
+      { id: 'a', name: 'Bless ', level: 1, prepared: true, concentration: true },
+      { id: 'b', name: 'Bless', level: 1, prepared: true, concentration: true },
+      { id: 'c', name: 'Aid', level: 2, prepared: true, concentration: true },
+      { id: 'd', name: 'Shield', level: 1, prepared: true },
+      { id: 'e', name: ' ', level: 1, prepared: true, concentration: true },
+    ];
+    expect(concentrationSpells(character)).toEqual(['Aid', 'Bless']);
+    character.inventory = [
+      { id: 'a', name: 'Ring', quantity: 1, notes: '', attuned: true },
+      { id: 'b', name: 'Rope', quantity: 1, notes: '' },
+    ];
+    expect(attunedCount(character)).toBe(1);
   });
 });

@@ -13,8 +13,8 @@
     ],
     "level": "5",
     "facilityType": "Specjalna",
-    "space": "Rozległy",
-    "orders": "Umożliwiać",
+    "space": "Ogromna",
+    "orders": "Wzmacnianie",
     "prerequisite": "Rycerze Purpurowego Smoka"
   },
   "ancient-altar": {
@@ -39,8 +39,8 @@
     "level": "9",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "orders": "Umożliwiać",
-    "space": "Niezrozumiały"
+    "orders": "Wzmacnianie",
+    "space": "Zatłoczona"
   },
   "arcane-study": {
     "name": "Pracownia Arkanów",
@@ -50,7 +50,7 @@
         "type": "entries",
         "name": "Amulet Pracowni Arkanów",
         "entries": [
-          "Po spędzeniu {@variantrule Long Rest|XPHB} w swoim Bastionie zyskujesz magiczny {@reward Arcane Study Charm|XDMG|Amulet Pracowni Arkanów} (patrz „{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book chapter 3|XDMG|2}), który trwa 7 dni lub dopóki go nie użyjesz. Amulet pozwala rzucić {@spell Identify|XPHB} bez wydawania miejsca czarodziejskiego ani używania komponentów materialnych. Nie możesz ponownie zyskać tego Amuletu, dopóki wciąż go posiadasz."
+          "Po spędzeniu {@variantrule Long Rest|XPHB} w swoim Bastionie zyskujesz magiczny {@reward Arcane Study Charm|XDMG|Amulet Pracowni Arkanów} (patrz \"{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book chapter 3|XDMG|2}), który trwa 7 dni lub dopóki go nie użyjesz. Amulet pozwala rzucić {@spell Identify|XPHB} bez wydawania miejsca czarodziejskiego ani używania komponentów materialnych. Nie możesz ponownie zyskać tego Amuletu, dopóki wciąż go posiadasz."
         ]
       },
       {
@@ -75,7 +75,7 @@
               {
                 "type": "item",
                 "name": "Wytwórz:",
-                "entry": "Magiczny Przedmiot (Arkana). Jeśli masz 9. poziom lub wyższy, możesz zlecić najemnikowi pomieszczenia wykonanie Zwykłego lub Niepospolitego magicznego przedmiotu wybranego przez ciebie z {@book Arcana tables|XDMG|6|Tablice Arkanów} w {@book chapter 7|XDMG|6}. Pomieszczenie posiada narzędzie wymagane do wykonania przedmiotu, a najemnik ma biegłość w tym narzędziu oraz biegłość w umiejętności {@skill Arcana|XPHB}. Patrz sekcja „{@book Crafting Magic Items|XDMG|6|Tworzenie magicznych przedmiotów}\" w {@book chapter 7|XDMG|6}, by poznać czas i pieniądze, jakie trzeba poświęcić na wykonanie przedmiotu. Jeśli przedmiot pozwala swojemu użytkownikowi rzucać z niego jakiekolwiek zaklęcia, musisz sam wykonać ten przedmiot (najemnik pomieszczenia może pomagać), a przez każdy dzień poświęcony na wytwarzanie musisz mieć przygotowane wszystkie te zaklęcia."
+                "entry": "Magiczny Przedmiot (Arkana). Jeśli masz 9. poziom lub wyższy, możesz zlecić najemnikowi pomieszczenia wykonanie Zwykłego lub Niepospolitego magicznego przedmiotu wybranego przez ciebie z {@book Arcana tables|XDMG|6|Tablice Arkanów} w {@book chapter 7|XDMG|6}. Pomieszczenie posiada narzędzie wymagane do wykonania przedmiotu, a najemnik ma biegłość w tym narzędziu oraz biegłość w umiejętności {@skill Arcana|XPHB}. Patrz sekcja \"{@book Crafting Magic Items|XDMG|6|Tworzenie magicznych przedmiotów}\" w {@book chapter 7|XDMG|6}, by poznać czas i pieniądze, jakie trzeba poświęcić na wykonanie przedmiotu. Jeśli przedmiot pozwala swojemu użytkownikowi rzucać z niego jakiekolwiek zaklęcia, musisz sam wykonać ten przedmiot (najemnik pomieszczenia może pomagać), a przez każdy dzień poświęcony na wytwarzanie musisz mieć przygotowane wszystkie te zaklęcia."
               }
             ]
           }
@@ -85,8 +85,8 @@
     "level": "5",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "orders": "Rzemiosło",
-    "space": "Przestronny"
+    "orders": "Wytwarzanie",
+    "space": "Przestronna"
   },
   "archive": {
     "name": "Archiwum",
@@ -149,7 +149,7 @@
     "prerequisite": "",
     "facilityType": "Specjalna",
     "orders": "Badania",
-    "space": "Pojemny, ogromny"
+    "space": "Przestronna, Ogromna"
   },
   "armory": {
     "name": "Zbrojownia",
@@ -160,14 +160,14 @@
         "name": "Handluj: Zaopatrz Zbrojownię",
         "entries": [
           "Gdy wydajesz rozkaz {@book Trade|XDMG|7|Handluj} temu pomieszczeniu, zlecasz najemnikowi pomieszczenia zaopatrzenie Zbrojowni w zbroje, {@item Shield|XPHB|Tarcze}, broń i amunicję. Ten sprzęt kosztuje cię 100 SZ plus dodatkowe 100 SZ za każdego Obrońcę Bastionu w twoim Bastionie. Jeśli twój Bastion posiada {@book Smithy|XDMG|7|Kuźnię}, całkowity koszt jest zmniejszony o połowę.",
-          "Dopóki twoja Zbrojownia jest zaopatrzona, twoi Obrońcy Bastionu są trudniejsi do zabicia. Gdy jakiekolwiek wydarzenie każe ci rzucić kośćmi, by określić, czy twój Bastion traci jednego lub więcej obrońców (patrz „{@book Bastion Events|XDMG|7|Wydarzenia Bastionu}\" na końcu tego rozdziału), rzuć {@dice 1d8} zamiast każdej {@dice d6}, którą normalnie byś rzucił. Gdy wydarzenie się kończy, sprzęt w twojej Zbrojowni zostaje zużyty niezależnie od tego, ilu masz Obrońców Bastionu lub ilu straciłeś, pozostawiając Zbrojownię wyczerpaną, dopóki nie wydasz pomieszczeniu kolejnego rozkazu Handluj i nie zapłacisz za jej ponowne zaopatrzenie."
+          "Dopóki twoja Zbrojownia jest zaopatrzona, twoi Obrońcy Bastionu są trudniejsi do zabicia. Gdy jakiekolwiek wydarzenie każe ci rzucić kośćmi, by określić, czy twój Bastion traci jednego lub więcej obrońców (patrz \"{@book Bastion Events|XDMG|7|Wydarzenia Bastionu}\" na końcu tego rozdziału), rzuć {@dice 1d8} zamiast każdej {@dice d6}, którą normalnie byś rzucił. Gdy wydarzenie się kończy, sprzęt w twojej Zbrojowni zostaje zużyty niezależnie od tego, ilu masz Obrońców Bastionu lub ilu straciłeś, pozostawiając Zbrojownię wyczerpaną, dopóki nie wydasz pomieszczeniu kolejnego rozkazu Handluj i nie zapłacisz za jej ponowne zaopatrzenie."
         ]
       }
     ],
     "level": "5",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Przestronny",
+    "space": "Przestronna",
     "orders": "Handel"
   },
   "artificer-s-forge": {
@@ -199,8 +199,8 @@
     "level": "13",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Przestronny",
-    "orders": "Rzemiosło"
+    "space": "Przestronna",
+    "orders": "Wytwarzanie"
   },
   "barrack": {
     "name": "Koszary",
@@ -225,8 +225,8 @@
     "level": "5",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Pojemny, ogromny",
-    "orders": "Rekrut"
+    "space": "Przestronna, Ogromna",
+    "orders": "Rekrutacja"
   },
   "bedroom": {
     "name": "Sypialnia",
@@ -237,7 +237,7 @@
     "prerequisite": "",
     "orders": "",
     "facilityType": "Podstawowa",
-    "space": "Ciasny, pojemny, rozległy"
+    "space": "Zatłoczona, Przestronna, Ogromna"
   },
   "cabinet-of-curiosities": {
     "name": "Gabinet Osobliwości",
@@ -299,30 +299,30 @@
               ],
               [
                 "1-2",
-                "{@dice 1d2|1–2} (rzuć monetą)",
-                "{@chance 10|01–10|10% Curse Chance}"
+                "{@dice 1d2|1-2} (rzuć monetą)",
+                "{@chance 10|01-10|10% Curse Chance}"
               ],
               [
                 "3-5",
                 "{@dice 1d3}",
-                "{@chance 20|01–20|20% Curse Chance}"
+                "{@chance 20|01-20|20% Curse Chance}"
               ],
               [
                 "6",
                 "{@dice 1d4}",
-                "{@chance 25|01–25|25% Curse Chance}"
+                "{@chance 25|01-25|25% Curse Chance}"
               ]
             ]
           },
           "Aby określić, ile magicznych przedmiotów przynosi twój najemnik, policz Nawiedzone pomieszczenia specjalne w swoim Bastionie, a następnie rzuć kością wskazaną w kolumnie Zdobyte Magiczne Przedmioty w tabeli Zebrane Osobliwości. MG rzuca w kolumnie Szansa na Przeklęty Przedmiot ({@dice 1d100}), by określić, czy jeden z magicznych przedmiotów niesie klątwę. MG wybiera, który przedmiot jest przeklęty, i ustala naturę klątwy.",
-          "Dla każdego zdobytego magicznego przedmiotu rzuć na tabelę w sekcji „{@book Random Magic Items|XDMG|9}\" w {@book Dungeon Master's Guide|XDMG} odpowiadającą tej rzadkości, by określić, czym jest przedmiot. (Motyw skarbu wybierz losowo.)"
+          "Dla każdego zdobytego magicznego przedmiotu rzuć na tabelę w sekcji \"{@book Random Magic Items|XDMG|9}\" w {@book Dungeon Master's Guide|XDMG} odpowiadającą tej rzadkości, by określić, czym jest przedmiot. (Motyw skarbu wybierz losowo.)"
         ]
       }
     ],
     "level": "9",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Niezrozumiały",
+    "space": "Zatłoczona",
     "orders": "Handel"
   },
   "construct-forge": {
@@ -400,8 +400,8 @@
     "level": "17",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Rozległy",
-    "orders": "Rekrut"
+    "space": "Ogromna",
+    "orders": "Rekrutacja"
   },
   "courtyard": {
     "name": "Dziedziniec",
@@ -412,7 +412,7 @@
     "prerequisite": "",
     "orders": "",
     "facilityType": "Podstawowa",
-    "space": "Ciasny, pojemny, rozległy"
+    "space": "Zatłoczona, Przestronna, Ogromna"
   },
   "cult-of-the-dragon-archive": {
     "name": "Archiwum Kultu Smoka",
@@ -442,7 +442,7 @@
     ],
     "level": "13",
     "facilityType": "Specjalna",
-    "space": "Przestronny",
+    "space": "Przestronna",
     "orders": "Badania",
     "prerequisite": "Kult Smoka"
   },
@@ -469,8 +469,8 @@
     "level": "17",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Rozległy",
-    "orders": "Umożliwiać"
+    "space": "Ogromna",
+    "orders": "Wzmacnianie"
   },
   "dining-room": {
     "name": "Jadalnia",
@@ -481,7 +481,7 @@
     "prerequisite": "",
     "orders": "",
     "facilityType": "Podstawowa",
-    "space": "Ciasny, pojemny, rozległy"
+    "space": "Zatłoczona, Przestronna, Ogromna"
   },
   "dragonmark-outpost": {
     "name": "Placówka Smoczego Znamienia",
@@ -506,8 +506,8 @@
     "level": "5",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Przestronny",
-    "orders": "Umożliwiać"
+    "space": "Przestronna",
+    "orders": "Wzmacnianie"
   },
   "emerald-enclave-grove": {
     "name": "Gaj Szmaragdowego Kręgu",
@@ -586,8 +586,8 @@
     ],
     "level": "9",
     "facilityType": "Specjalna",
-    "space": "Rozległy",
-    "orders": "Rekrut",
+    "space": "Ogromna",
+    "orders": "Rekrutacja",
     "prerequisite": "Enklawa Szmaragdów"
   },
   "gaming-hall": {
@@ -634,7 +634,7 @@
     "level": "9",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Rozległy",
+    "space": "Ogromna",
     "orders": "Handel"
   },
   "garden": {
@@ -696,8 +696,8 @@
     "level": "5",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Pojemny, ogromny",
-    "orders": "Zbiór"
+    "space": "Przestronna, Ogromna",
+    "orders": "Zbiory"
   },
   "greenhouse": {
     "name": "Szklarnia",
@@ -727,7 +727,7 @@
               {
                 "type": "item",
                 "name": "Zbieraj:",
-                "entry": "Truciznę. Zlecasz najemnikowi pomieszczenia wydobycie jednej dawki trucizny z rzadkich roślin lub grzybów. Wybierz rodzaj trucizny spośród: {@item Assassin's Blood|XDMG}, {@item Malice|XDMG}, {@item Pale Tincture|XDMG} lub {@item Truth Serum|XDMG}. Patrz „{@book Poison|XDMG|2|Trucizna}\" w {@book chapter 3|XDMG|2}, by poznać efekt każdej trucizny. Po wydobyciu truciznę można umieścić w fiolce. Praca zajmuje 7 dni i nie kosztuje pieniędzy."
+                "entry": "Truciznę. Zlecasz najemnikowi pomieszczenia wydobycie jednej dawki trucizny z rzadkich roślin lub grzybów. Wybierz rodzaj trucizny spośród: {@item Assassin's Blood|XDMG}, {@item Malice|XDMG}, {@item Pale Tincture|XDMG} lub {@item Truth Serum|XDMG}. Patrz \"{@book Poison|XDMG|2|Trucizna}\" w {@book chapter 3|XDMG|2}, by poznać efekt każdej trucizny. Po wydobyciu truciznę można umieścić w fiolce. Praca zajmuje 7 dni i nie kosztuje pieniędzy."
               }
             ]
           }
@@ -737,8 +737,8 @@
     "level": "9",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Przestronny",
-    "orders": "Zbiór"
+    "space": "Przestronna",
+    "orders": "Zbiory"
   },
   "guildhall": {
     "name": "Siedziba Gildii",
@@ -782,7 +782,7 @@
               [
                 "Gildia Murarzy",
                 "Kamienna maska",
-                "Wyznaczasz murarzy do dodania muru obronnego do twojego Bastionu bez kosztów. Alternatywnie, możesz zlecić murarzom wykonanie tej pracy dla Bastionu innej postaci, pod warunkiem że jej Bastion znajduje się w promieniu 1 mili od twojego. Każdy 5-stopowy kwadrat muru obronnego zajmuje 1 dzień budowy zamiast 10 (patrz „{@book Bastion Map|XDMG|7|Mapa Bastionu}\")."
+                "Wyznaczasz murarzy do dodania muru obronnego do twojego Bastionu bez kosztów. Alternatywnie, możesz zlecić murarzom wykonanie tej pracy dla Bastionu innej postaci, pod warunkiem że jej Bastion znajduje się w promieniu 1 mili od twojego. Każdy 5-stopowy kwadrat muru obronnego zajmuje 1 dzień budowy zamiast 10 (patrz \"{@book Bastion Map|XDMG|7|Mapa Bastionu}\")."
               ],
               [
                 "Gildia Budowniczych Statków",
@@ -802,8 +802,8 @@
     "level": "17",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Rozległy",
-    "orders": "Rekrut"
+    "space": "Ogromna",
+    "orders": "Rekrutacja"
   },
   "harper-hideout": {
     "name": "Kryjówka Harfiarzy",
@@ -828,8 +828,8 @@
     ],
     "level": "5",
     "facilityType": "Specjalna",
-    "space": "Przestronny",
-    "orders": "Umożliwiać",
+    "space": "Przestronna",
+    "orders": "Wzmacnianie",
     "prerequisite": "Harfiarze"
   },
   "infirmary": {
@@ -877,8 +877,8 @@
     "level": "9",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Przestronny",
-    "orders": "Rzemiosło"
+    "space": "Przestronna",
+    "orders": "Wytwarzanie"
   },
   "inquisitive-agency": {
     "name": "Agencja Detektywistyczna",
@@ -905,7 +905,7 @@
     "level": "13",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Przestronny",
+    "space": "Przestronna",
     "orders": "Badania"
   },
   "kitchen": {
@@ -917,7 +917,7 @@
     "prerequisite": "",
     "orders": "",
     "facilityType": "Podstawowa",
-    "space": "Ciasny, pojemny, rozległy"
+    "space": "Zatłoczona, Przestronna, Ogromna"
   },
   "kundarak-vault": {
     "name": "Skarbiec Kundarak",
@@ -942,7 +942,7 @@
     "level": "9",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Niezrozumiały",
+    "space": "Zatłoczona",
     "orders": "Handel"
   },
   "laboratory": {
@@ -966,7 +966,7 @@
               {
                 "type": "item",
                 "name": "Wytwórz:",
-                "entry": "Truciznę. Zlecasz najemnikowi pomieszczenia wykonanie fiolki zawierającej jedną dawkę trucizny. Trucizna musi być jedną z następujących: {@item Burnt Othur Fumes|XDMG}, {@item Essence of Ether|XDMG} lub {@item Torpor|XDMG}. Ta praca zajmuje 7 dni, a ty musisz zapłacić połowę kosztu trucizny. Patrz „{@book Poison|XDMG|2|Trucizna}\" w {@book chapter 3|XDMG|2}, by poznać opisy i koszty trucizn."
+                "entry": "Truciznę. Zlecasz najemnikowi pomieszczenia wykonanie fiolki zawierającej jedną dawkę trucizny. Trucizna musi być jedną z następujących: {@item Burnt Othur Fumes|XDMG}, {@item Essence of Ether|XDMG} lub {@item Torpor|XDMG}. Ta praca zajmuje 7 dni, a ty musisz zapłacić połowę kosztu trucizny. Patrz \"{@book Poison|XDMG|2|Trucizna}\" w {@book chapter 3|XDMG|2}, by poznać opisy i koszty trucizn."
               }
             ]
           }
@@ -976,8 +976,8 @@
     "level": "9",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Przestronny",
-    "orders": "Rzemiosło"
+    "space": "Przestronna",
+    "orders": "Wytwarzanie"
   },
   "library": {
     "name": "Biblioteka",
@@ -994,7 +994,7 @@
     "level": "5",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Przestronny",
+    "space": "Przestronna",
     "orders": "Badania"
   },
   "lightning-generator": {
@@ -1026,8 +1026,8 @@
     "level": "13",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Przestronny",
-    "orders": "Umożliwiać"
+    "space": "Przestronna",
+    "orders": "Wzmacnianie"
   },
   "liminal-space": {
     "name": "Przestrzeń Progowa",
@@ -1052,8 +1052,8 @@
     "level": "17",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Rozległy",
-    "orders": "Rekrut"
+    "space": "Ogromna",
+    "orders": "Rekrutacja"
   },
   "lords-alliance-noble-residence": {
     "name": "Rezydencja Szlachecka Sojuszu Władców",
@@ -1072,8 +1072,8 @@
     ],
     "level": "9",
     "facilityType": "Specjalna",
-    "space": "Rozległy",
-    "orders": "Rekrut",
+    "space": "Ogromna",
+    "orders": "Rekrutacja",
     "prerequisite": "Sojusz Lordów"
   },
   "lyrandar-helm": {
@@ -1092,8 +1092,8 @@
     "level": "13",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Niezrozumiały",
-    "orders": "Umożliwiać"
+    "space": "Zatłoczona",
+    "orders": "Wzmacnianie"
   },
   "manifest-zone": {
     "name": "Strefa Manifestacji",
@@ -1103,7 +1103,7 @@
         "type": "entries",
         "name": "Wzmocnij: Amulet Manifestacji",
         "entries": [
-          "Gdy wydajesz rozkaz Wzmocnij temu pomieszczeniu, najemnik pomieszczenia przeprowadza magiczne obrzędy przez kolejne 7 dni. Na koniec tego okresu zyskujesz specjalny {@filter Amulet|rewards|type=charm}, (patrz „{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book Dungeon Master's Guide|XDMG}) zwany Amuletem Manifestacji, który trwa, dopóki go nie użyjesz. Nie musisz przebywać w Bastionie podczas wykonywania obrzędów, by zyskać ich korzyść. Efekty Amuletu zależą od płaszczyzny powiązanej z pomieszczeniem:",
+          "Gdy wydajesz rozkaz Wzmocnij temu pomieszczeniu, najemnik pomieszczenia przeprowadza magiczne obrzędy przez kolejne 7 dni. Na koniec tego okresu zyskujesz specjalny {@filter Amulet|rewards|type=charm}, (patrz \"{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book Dungeon Master's Guide|XDMG}) zwany Amuletem Manifestacji, który trwa, dopóki go nie użyjesz. Nie musisz przebywać w Bastionie podczas wykonywania obrzędów, by zyskać ich korzyść. Efekty Amuletu zależą od płaszczyzny powiązanej z pomieszczeniem:",
           {
             "type": "list",
             "items": [
@@ -1127,8 +1127,8 @@
     "level": "13",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Rozległy",
-    "orders": "Umożliwiać"
+    "space": "Ogromna",
+    "orders": "Wzmacnianie"
   },
   "meditation-chamber": {
     "name": "Komnata Medytacji",
@@ -1189,8 +1189,8 @@
     "level": "13",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Niezrozumiały",
-    "orders": "Umożliwiać"
+    "space": "Zatłoczona",
+    "orders": "Wzmacnianie"
   },
   "menagerie": {
     "name": "Menażeria",
@@ -1328,8 +1328,8 @@
     "level": "13",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Rozległy",
-    "orders": "Rekrut"
+    "space": "Ogromna",
+    "orders": "Rekrutacja"
   },
   "museum": {
     "name": "Muzeum",
@@ -1346,7 +1346,7 @@
         "type": "entries",
         "name": "Sekrety Przeszłości",
         "entries": [
-          "Twoje Muzeum zawiera jeden skarb, który daje ci magiczny {@filter Amulet|rewards|type=charm}, (patrz „{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book Dungeon Master's Guide|XDMG}), gdy spędzisz 7 dni na jego badaniu, a następnie zakończysz Długi Odpoczynek w swoim Bastionie. Amulet trwa 7 dni lub dopóki go nie użyjesz. Nie możesz zyskać kolejnego Amuletu z tego pomieszczenia, dopóki wciąż go posiadasz. Efekt Amuletu zależy od pochodzenia skarbu w twoim Muzeum. Możesz wybrać jedną z poniższych opcji (twój MG może udostępnić więcej opcji lub ograniczyć istniejące na podstawie twoich dotychczasowych ekspedycji):",
+          "Twoje Muzeum zawiera jeden skarb, który daje ci magiczny {@filter Amulet|rewards|type=charm}, (patrz \"{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book Dungeon Master's Guide|XDMG}), gdy spędzisz 7 dni na jego badaniu, a następnie zakończysz Długi Odpoczynek w swoim Bastionie. Amulet trwa 7 dni lub dopóki go nie użyjesz. Nie możesz zyskać kolejnego Amuletu z tego pomieszczenia, dopóki wciąż go posiadasz. Efekt Amuletu zależy od pochodzenia skarbu w twoim Muzeum. Możesz wybrać jedną z poniższych opcji (twój MG może udostępnić więcej opcji lub ograniczyć istniejące na podstawie twoich dotychczasowych ekspedycji):",
           {
             "type": "list",
             "items": [
@@ -1370,7 +1370,7 @@
     "level": "13",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Pojemny, ogromny",
+    "space": "Przestronna, Ogromna",
     "orders": "Badania"
   },
   "navigator-s-helm": {
@@ -1389,8 +1389,8 @@
     "level": "9",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Niezrozumiały",
-    "orders": "Umożliwiać"
+    "space": "Zatłoczona",
+    "orders": "Wzmacnianie"
   },
   "observatory": {
     "name": "Obserwatorium",
@@ -1400,7 +1400,7 @@
         "type": "entries",
         "name": "Amulet Obserwatorium",
         "entries": [
-          "Możesz użyć swojego Obserwatorium, by zerknąć w odległe zakątki {@book Wildspace|XDMG|5|Dzikiej Przestrzeni} i {@book Astral Plane|XDMG|5|Plan Astralny}. Po spędzeniu {@variantrule Long Rest|XPHB} w swoim Obserwatorium zyskujesz magiczny {@reward Observatory Charm|XDMG|Amulet Obserwatorium} (patrz „{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book chapter 3|XDMG|2}), który trwa 7 dni lub dopóki go nie użyjesz. Amulet pozwala rzucić {@spell Contact Other Plane|XPHB} bez wydawania miejsca czarodziejskiego. Nie możesz ponownie zyskać tego Amuletu, dopóki wciąż go posiadasz."
+          "Możesz użyć swojego Obserwatorium, by zerknąć w odległe zakątki {@book Wildspace|XDMG|5|Dzikiej Przestrzeni} i {@book Astral Plane|XDMG|5|Plan Astralny}. Po spędzeniu {@variantrule Long Rest|XPHB} w swoim Obserwatorium zyskujesz magiczny {@reward Observatory Charm|XDMG|Amulet Obserwatorium} (patrz \"{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book chapter 3|XDMG|2}), który trwa 7 dni lub dopóki go nie użyjesz. Amulet pozwala rzucić {@spell Contact Other Plane|XPHB} bez wydawania miejsca czarodziejskiego. Nie możesz ponownie zyskać tego Amuletu, dopóki wciąż go posiadasz."
         ]
       },
       {
@@ -1414,8 +1414,8 @@
     "level": "13",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Przestronny",
-    "orders": "Umożliwiać"
+    "space": "Przestronna",
+    "orders": "Wzmacnianie"
   },
   "order-of-the-gauntlet-tournament-field": {
     "name": "Pole Turniejowe Zakonu Rękawicy",
@@ -1432,8 +1432,8 @@
     ],
     "level": "9",
     "facilityType": "Specjalna",
-    "space": "Rozległy",
-    "orders": "Umożliwiać",
+    "space": "Ogromna",
+    "orders": "Wzmacnianie",
     "prerequisite": "Zakon Rękawicy"
   },
   "orien-helm": {
@@ -1452,8 +1452,8 @@
     "level": "9",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Niezrozumiały",
-    "orders": "Umożliwiać"
+    "space": "Zatłoczona",
+    "orders": "Wzmacnianie"
   },
   "parlor": {
     "name": "Salon",
@@ -1464,7 +1464,7 @@
     "prerequisite": "",
     "orders": "",
     "facilityType": "Podstawowa",
-    "space": "Ciasny, pojemny, rozległy"
+    "space": "Zatłoczona, Przestronna, Ogromna"
   },
   "pub": {
     "name": "Tawerna",
@@ -1489,7 +1489,7 @@
               {
                 "type": "item",
                 "name": "Brzemię Bigby'ego",
-                "entry": "Wypicie kufla tego trunku daje ci efekt „powiększenia\" z zaklęcia {@spell Enlarge/Reduce|XPHB}, trwający 24 godziny (bez możliwości rzutu obronnego)."
+                "entry": "Wypicie kufla tego trunku daje ci efekt \"powiększenia\" z zaklęcia {@spell Enlarge/Reduce|XPHB}, trwający 24 godziny (bez możliwości rzutu obronnego)."
               },
               {
                 "type": "item",
@@ -1527,7 +1527,7 @@
     "level": "13",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Pojemny, ogromny",
+    "space": "Przestronna, Ogromna",
     "orders": "Badania"
   },
   "red-wizard-necropolis": {
@@ -1545,8 +1545,8 @@
     ],
     "level": "5",
     "facilityType": "Specjalna",
-    "space": "Przestronny",
-    "orders": "Rekrut",
+    "space": "Przestronna",
+    "orders": "Rekrutacja",
     "prerequisite": "Czerwoni Czarodzieje"
   },
   "reliquary": {
@@ -1557,7 +1557,7 @@
         "type": "entries",
         "name": "Amulet Relikwiarza",
         "entries": [
-          "Po spędzeniu {@variantrule Long Rest|XPHB} w swoim Bastionie zyskujesz magiczny {@reward Reliquary Charm|XDMG|Amulet Relikwiarza} (patrz „{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book chapter 3|XDMG|2}), który trwa 7 dni lub dopóki go nie użyjesz. Amulet pozwala jednokrotnie rzucić {@spell Greater Restoration|XPHB} bez wydawania miejsca czarodziejskiego ani używania komponentów materialnych. Nie możesz ponownie zyskać tego Amuletu, dopóki wciąż go posiadasz."
+          "Po spędzeniu {@variantrule Long Rest|XPHB} w swoim Bastionie zyskujesz magiczny {@reward Reliquary Charm|XDMG|Amulet Relikwiarza} (patrz \"{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book chapter 3|XDMG|2}), który trwa 7 dni lub dopóki go nie użyjesz. Amulet pozwala jednokrotnie rzucić {@spell Greater Restoration|XPHB} bez wydawania miejsca czarodziejskiego ani używania komponentów materialnych. Nie możesz ponownie zyskać tego Amuletu, dopóki wciąż go posiadasz."
         ]
       },
       {
@@ -1571,8 +1571,8 @@
     "level": "13",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Niezrozumiały",
-    "orders": "Zbiór"
+    "space": "Zatłoczona",
+    "orders": "Zbiory"
   },
   "rookery": {
     "name": "Gołębnik",
@@ -1598,8 +1598,8 @@
     "level": "5",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Niezrozumiały",
-    "orders": "Rzemiosło"
+    "space": "Zatłoczona",
+    "orders": "Wytwarzanie"
   },
   "sacristy": {
     "name": "Zakrystia",
@@ -1622,7 +1622,7 @@
               {
                 "type": "item",
                 "name": "Wytwórz:",
-                "entry": "Magiczny Przedmiot (Relikwia). Zlecasz najemnikowi pomieszczenia wykonanie Zwykłego lub Niepospolitego magicznego przedmiotu wybranego przez ciebie z tabel {@book Relics|XDMG|6|Tablice Relikwii} w {@book chapter 7|XDMG|6}. Pomieszczenie posiada narzędzie wymagane do wykonania przedmiotu, a najemnik ma biegłość w tym narzędziu oraz biegłość w umiejętności {@skill Arcana|XPHB}. Patrz sekcja „{@book Crafting Magic Items|XDMG|6|Tworzenie magicznych przedmiotów}\" w {@book chapter 7|XDMG|6}, by poznać czas i pieniądze, jakie trzeba poświęcić na wykonanie przedmiotu. Jeśli przedmiot pozwala swojemu użytkownikowi rzucać z niego jakiekolwiek zaklęcia, musisz sam wykonać ten przedmiot (najemnik pomieszczenia może pomagać), a przez każdy dzień poświęcony na wytwarzanie musisz mieć przygotowane wszystkie te zaklęcia."
+                "entry": "Magiczny Przedmiot (Relikwia). Zlecasz najemnikowi pomieszczenia wykonanie Zwykłego lub Niepospolitego magicznego przedmiotu wybranego przez ciebie z tabel {@book Relics|XDMG|6|Tablice Relikwii} w {@book chapter 7|XDMG|6}. Pomieszczenie posiada narzędzie wymagane do wykonania przedmiotu, a najemnik ma biegłość w tym narzędziu oraz biegłość w umiejętności {@skill Arcana|XPHB}. Patrz sekcja \"{@book Crafting Magic Items|XDMG|6|Tworzenie magicznych przedmiotów}\" w {@book chapter 7|XDMG|6}, by poznać czas i pieniądze, jakie trzeba poświęcić na wykonanie przedmiotu. Jeśli przedmiot pozwala swojemu użytkownikowi rzucać z niego jakiekolwiek zaklęcia, musisz sam wykonać ten przedmiot (najemnik pomieszczenia może pomagać), a przez każdy dzień poświęcony na wytwarzanie musisz mieć przygotowane wszystkie te zaklęcia."
               }
             ]
           }
@@ -1639,8 +1639,8 @@
     "level": "9",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Przestronny",
-    "orders": "Rzemiosło"
+    "space": "Przestronna",
+    "orders": "Wytwarzanie"
   },
   "sanctuary": {
     "name": "Sanktuarium",
@@ -1650,7 +1650,7 @@
         "type": "entries",
         "name": "Amulet Sanktuarium",
         "entries": [
-          "Po spędzeniu {@variantrule Long Rest|XPHB} w swoim Bastionie zyskujesz magiczny {@reward Sanctuary Charm|XDMG|Amulet Sanktuarium} (patrz „{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book chapter 3|XDMG|2}), który trwa 7 dni lub dopóki go nie użyjesz. Amulet pozwala jednokrotnie rzucić {@spell Healing Word|XPHB} bez wydawania miejsca czarodziejskiego. Nie możesz ponownie zyskać tego Amuletu, dopóki wciąż go posiadasz."
+          "Po spędzeniu {@variantrule Long Rest|XPHB} w swoim Bastionie zyskujesz magiczny {@reward Sanctuary Charm|XDMG|Amulet Sanktuarium} (patrz \"{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book chapter 3|XDMG|2}), który trwa 7 dni lub dopóki go nie użyjesz. Amulet pozwala jednokrotnie rzucić {@spell Healing Word|XPHB} bez wydawania miejsca czarodziejskiego. Nie możesz ponownie zyskać tego Amuletu, dopóki wciąż go posiadasz."
         ]
       },
       {
@@ -1664,8 +1664,8 @@
     "level": "5",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Przestronny",
-    "orders": "Rzemiosło"
+    "space": "Przestronna",
+    "orders": "Wytwarzanie"
   },
   "sanctum": {
     "name": "Sanktum",
@@ -1675,7 +1675,7 @@
         "type": "entries",
         "name": "Amulet Sanktum",
         "entries": [
-          "Po spędzeniu {@variantrule Long Rest|XPHB} w swoim Bastionie zyskujesz magiczny {@reward Sanctum Charm|XDMG|Amulet Sanktum} (patrz „{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book chapter 3|XDMG|2}), który trwa 7 dni lub dopóki go nie użyjesz. Amulet pozwala jednokrotnie rzucić {@spell Heal|XPHB} bez wydawania miejsca czarodziejskiego. Nie możesz ponownie zyskać tego Amuletu, dopóki wciąż go posiadasz."
+          "Po spędzeniu {@variantrule Long Rest|XPHB} w swoim Bastionie zyskujesz magiczny {@reward Sanctum Charm|XDMG|Amulet Sanktum} (patrz \"{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book chapter 3|XDMG|2}), który trwa 7 dni lub dopóki go nie użyjesz. Amulet pozwala jednokrotnie rzucić {@spell Heal|XPHB} bez wydawania miejsca czarodziejskiego. Nie możesz ponownie zyskać tego Amuletu, dopóki wciąż go posiadasz."
         ]
       },
       {
@@ -1696,8 +1696,8 @@
     "level": "17",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Przestronny",
-    "orders": "Umożliwiać"
+    "space": "Przestronna",
+    "orders": "Wzmacnianie"
   },
   "scriptorium": {
     "name": "Skryptorium",
@@ -1720,7 +1720,7 @@
               {
                 "type": "item",
                 "name": "Wytwórz:",
-                "entry": "Zwój Zaklęcia. Zlecasz najemnikowi pomieszczenia spisanie {@item Spell Scroll|XDMG} zawierającego jedno zaklęcie Kleryka lub Czarodzieja 3. poziomu lub niższe. Pomieszczenie posiada niezbędny {@item Calligrapher's Supplies|XPHB}, a najemnik spełnia wszystkie wymagania potrzebne do spisania zwoju. Sekcja „{@book Crafting Equipment|XPHB|6|Wytwarzanie Sprzętu}\" w {@book Player's Handbook|XPHB} określa czas potrzebny na spisanie zwoju oraz jego koszt, który musisz zapłacić."
+                "entry": "Zwój Zaklęcia. Zlecasz najemnikowi pomieszczenia spisanie {@item Spell Scroll|XDMG} zawierającego jedno zaklęcie Kleryka lub Czarodzieja 3. poziomu lub niższe. Pomieszczenie posiada niezbędny {@item Calligrapher's Supplies|XPHB}, a najemnik spełnia wszystkie wymagania potrzebne do spisania zwoju. Sekcja \"{@book Crafting Equipment|XPHB|6|Wytwarzanie Sprzętu}\" w {@book Player's Handbook|XPHB} określa czas potrzebny na spisanie zwoju oraz jego koszt, który musisz zapłacić."
               },
               {
                 "type": "item",
@@ -1735,8 +1735,8 @@
     "level": "9",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Przestronny",
-    "orders": "Rzemiosło"
+    "space": "Przestronna",
+    "orders": "Wytwarzanie"
   },
   "seance-parlor": {
     "name": "Salon Seansów",
@@ -1760,7 +1760,7 @@
     "level": "5",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Niezrozumiały",
+    "space": "Zatłoczona",
     "orders": "Badania"
   },
   "smithy": {
@@ -1784,7 +1784,7 @@
               {
                 "type": "item",
                 "name": "Wytwórz:",
-                "entry": "Magiczny Przedmiot (Uzbrojenie). Jeśli masz 9. poziom lub wyższy, możesz zlecić najemnikom pomieszczenia wykonanie Zwykłego lub Niepospolitego magicznego przedmiotu wybranego przez ciebie z tabel {@book Armaments|XDMG|6|Tabele Uzbrojenia} w {@book chapter 7|XDMG|6}. Pomieszczenie posiada narzędzie wymagane do wykonania przedmiotu, a najemnicy mają biegłość w tym narzędziu oraz biegłość w umiejętności {@skill Arcana|XPHB}. Patrz sekcja „{@book Crafting Magic Items|XDMG|6|Tworzenie magicznych przedmiotów}\" w {@book chapter 7|XDMG|6}, by poznać czas i pieniądze, jakie trzeba poświęcić na wykonanie przedmiotu. Jeśli przedmiot pozwala swojemu użytkownikowi rzucać z niego jakiekolwiek zaklęcia, musisz sam wykonać ten przedmiot (najemnicy pomieszczenia mogą pomagać), a przez każdy dzień poświęcony na wytwarzanie musisz mieć przygotowane wszystkie te zaklęcia."
+                "entry": "Magiczny Przedmiot (Uzbrojenie). Jeśli masz 9. poziom lub wyższy, możesz zlecić najemnikom pomieszczenia wykonanie Zwykłego lub Niepospolitego magicznego przedmiotu wybranego przez ciebie z tabel {@book Armaments|XDMG|6|Tabele Uzbrojenia} w {@book chapter 7|XDMG|6}. Pomieszczenie posiada narzędzie wymagane do wykonania przedmiotu, a najemnicy mają biegłość w tym narzędziu oraz biegłość w umiejętności {@skill Arcana|XPHB}. Patrz sekcja \"{@book Crafting Magic Items|XDMG|6|Tworzenie magicznych przedmiotów}\" w {@book chapter 7|XDMG|6}, by poznać czas i pieniądze, jakie trzeba poświęcić na wykonanie przedmiotu. Jeśli przedmiot pozwala swojemu użytkownikowi rzucać z niego jakiekolwiek zaklęcia, musisz sam wykonać ten przedmiot (najemnicy pomieszczenia mogą pomagać), a przez każdy dzień poświęcony na wytwarzanie musisz mieć przygotowane wszystkie te zaklęcia."
               }
             ]
           }
@@ -1794,8 +1794,8 @@
     "level": "5",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Przestronny",
-    "orders": "Rzemiosło"
+    "space": "Przestronna",
+    "orders": "Wytwarzanie"
   },
   "spirit-vault": {
     "name": "Skarbiec Duchów",
@@ -1827,7 +1827,7 @@
     "level": "13",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Przestronny",
+    "space": "Przestronna",
     "orders": "Badania"
   },
   "stable": {
@@ -1854,7 +1854,7 @@
     "level": "9",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Pojemny, ogromny",
+    "space": "Przestronna, Ogromna",
     "orders": "Handel"
   },
   "storage": {
@@ -1866,7 +1866,7 @@
     "prerequisite": "",
     "orders": "",
     "facilityType": "Podstawowa",
-    "space": "Ciasny, pojemny, rozległy"
+    "space": "Zatłoczona, Przestronna, Ogromna"
   },
   "storehouse": {
     "name": "Skład",
@@ -1884,7 +1884,7 @@
     "level": "5",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Przestronny",
+    "space": "Przestronna",
     "orders": "Handel"
   },
   "teleportation-circle": {
@@ -1897,15 +1897,15 @@
         "entries": [
           "Za każdym razem, gdy wydajesz rozkaz {@book Recruit|XDMG|7|Rekrutuj} temu pomieszczeniu, jego najemnik wysyła zaproszenie do {@variantrule Friendly [Attitude]|XPHB|Przyjaznego} NPC-zaklinacza. Rzuć dowolną kością. Jeśli wynik jest nieparzysty, zaproszony odmawia, i nie zyskujesz żadnej korzyści z wydania rozkazu. Jeśli wynik jest parzysty, zaproszony przyjmuje zaproszenie i przybywa do twojego Bastionu przez twój Krąg Teleportacji.",
           "Będąc w swoim Bastionie, możesz poprosić zaklinacza o rzucenie jednego zaklęcia Czarodzieja 4. poziomu lub niższego; jeśli masz 17. poziom lub wyższy, maksymalny poziom zaklęcia wzrasta do 8. Zakłada się, że zaklinacz ma to zaklęcie przygotowane. Jeśli zaklęcie ma komponenty materialne kosztujące pieniądze, musisz za nie zapłacić, zanim zaklęcie zostanie rzucone.",
-          "Zaklinacz zostaje na 14 dni lub dopóki nie rzuci dla ciebie zaklęcia. Zaklinacz nie będzie bronić twojego Bastionu i natychmiast odchodzi, jeśli Bastion zostanie zaatakowany (patrz „{@book Bastion Events|XDMG|7|Wydarzenia Bastionu}\" na końcu rozdziału)."
+          "Zaklinacz zostaje na 14 dni lub dopóki nie rzuci dla ciebie zaklęcia. Zaklinacz nie będzie bronić twojego Bastionu i natychmiast odchodzi, jeśli Bastion zostanie zaatakowany (patrz \"{@book Bastion Events|XDMG|7|Wydarzenia Bastionu}\" na końcu rozdziału)."
         ]
       }
     ],
     "level": "9",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Przestronny",
-    "orders": "Rekrut"
+    "space": "Przestronna",
+    "orders": "Rekrutacja"
   },
   "theater": {
     "name": "Teatr",
@@ -1945,8 +1945,8 @@
     "level": "9",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Rozległy",
-    "orders": "Umożliwiać"
+    "space": "Ogromna",
+    "orders": "Wzmacnianie"
   },
   "training-area": {
     "name": "Strefa Treningowa",
@@ -1998,8 +1998,8 @@
     "level": "9",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Rozległy",
-    "orders": "Umożliwiać"
+    "space": "Ogromna",
+    "orders": "Wzmacnianie"
   },
   "trophy-room": {
     "name": "Sala Trofeów",
@@ -2022,7 +2022,7 @@
               {
                 "type": "item",
                 "name": "Badaj:",
-                "entry": "Trofeum-Drobiazg. Zlecasz najemnikowi pomieszczenia poszukiwanie drobiazgu, który mógłby ci się przydać. Praca zajmuje 7 dni. Gdy badania dobiegną końca, rzuć dowolną kością. Jeśli wynik jest nieparzysty, najemnik nie znajduje niczego przydatnego. Jeśli wynik jest parzysty, najemnik znajduje magiczny przedmiot. Rzuć na tabelę {@book Implements—Wspólny|XDMG|6|Narzędzia - powszechne} w {@book chapter 7|XDMG|6}, by określić, czym on jest."
+                "entry": "Trofeum-Drobiazg. Zlecasz najemnikowi pomieszczenia poszukiwanie drobiazgu, który mógłby ci się przydać. Praca zajmuje 7 dni. Gdy badania dobiegną końca, rzuć dowolną kością. Jeśli wynik jest nieparzysty, najemnik nie znajduje niczego przydatnego. Jeśli wynik jest parzysty, najemnik znajduje magiczny przedmiot. Rzuć na tabelę {@book Implements-Wspólny|XDMG|6|Narzędzia - powszechne} w {@book chapter 7|XDMG|6}, by określić, czym on jest."
               }
             ]
           }
@@ -2032,13 +2032,13 @@
     "level": "9",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Przestronny",
+    "space": "Przestronna",
     "orders": "Badania"
   },
   "war-room": {
     "name": "Sala Wojenna",
     "entries": [
-      "Sala Wojenna to miejsce, w którym planujesz działania militarne w konsultacji z wewnętrznym kręgiem lojalnych porucznikóww, z których każdy jest zaprawionym w boju {@b Weteranem Wojownikiem} (patrz {@book Monster Manual|XMM}) o charakterze zgodnym z twoim. Zaczynasz z dwoma porucznikami, lecz możesz dodawać kolejnych, jak opisano poniżej. Jeśli twój Bastion nie ma pomieszczeń, by zakwaterować twoich porucznikóww, zabezpieczają sobie zakwaterowanie w gospodzie lub osadzie najbliższej twojemu Bastionowi. Porucznicy są najemnikami, nie Obrońcami Bastionu; jednak jeśli twój Bastion zostanie zaatakowany (patrz „{@book Bastion Events|XDMG|7|Atak}\" na końcu tego rozdziału), każdy porucznik zakwaterowany w twoim Bastionie zmniejsza o 1 liczbę kości, które rzucasz, by określić, ilu Obrońców Bastionu zostaje utraconych w ataku.",
+      "Sala Wojenna to miejsce, w którym planujesz działania militarne w konsultacji z wewnętrznym kręgiem lojalnych porucznikóww, z których każdy jest zaprawionym w boju {@b Weteranem Wojownikiem} (patrz {@book Monster Manual|XMM}) o charakterze zgodnym z twoim. Zaczynasz z dwoma porucznikami, lecz możesz dodawać kolejnych, jak opisano poniżej. Jeśli twój Bastion nie ma pomieszczeń, by zakwaterować twoich porucznikóww, zabezpieczają sobie zakwaterowanie w gospodzie lub osadzie najbliższej twojemu Bastionowi. Porucznicy są najemnikami, nie Obrońcami Bastionu; jednak jeśli twój Bastion zostanie zaatakowany (patrz \"{@book Bastion Events|XDMG|7|Atak}\" na końcu tego rozdziału), każdy porucznik zakwaterowany w twoim Bastionie zmniejsza o 1 liczbę kości, które rzucasz, by określić, ilu Obrońców Bastionu zostaje utraconych w ataku.",
       "Sala Wojenna zawiera pamiątki wojenne oraz duży stół otoczony wystarczającą liczbą krzeseł dla ciebie i twoich porucznikóww.",
       {
         "type": "entries",
@@ -2067,8 +2067,8 @@
     "level": "17",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Rozległy",
-    "orders": "Rekrut"
+    "space": "Ogromna",
+    "orders": "Rekrutacja"
   },
   "workshop": {
     "name": "Warsztat",
@@ -2115,7 +2115,7 @@
               {
                 "type": "item",
                 "name": "Wytwórz:",
-                "entry": "Magiczny Przedmiot (Implement). Jeśli masz 9. poziom lub wyższy, możesz zlecić najemnikom pomieszczenia wykonanie Zwykłego lub Niepospolitego magicznego przedmiotu wybranego przez ciebie z tabel {@book Implements|XDMG|6|Tabele narzędzi} w {@book chapter 7|XDMG|6}. Pomieszczenie posiada narzędzie wymagane do wykonania przedmiotu, a najemnicy mają biegłość w tym narzędziu oraz biegłość w umiejętności {@skill Arcana|XPHB}. Patrz sekcja „{@book Crafting Magic Items|XDMG|6|Tworzenie magicznych przedmiotów}\" w {@book chapter 7|XDMG|6}, by poznać czas i pieniądze, jakie trzeba poświęcić na wykonanie przedmiotu. Jeśli przedmiot pozwala swojemu użytkownikowi rzucać z niego jakiekolwiek zaklęcia, musisz sam wykonać ten przedmiot (najemnicy pomieszczenia mogą pomagać), a przez każdy dzień poświęcony na wytwarzanie musisz mieć przygotowane wszystkie te zaklęcia."
+                "entry": "Magiczny Przedmiot (Implement). Jeśli masz 9. poziom lub wyższy, możesz zlecić najemnikom pomieszczenia wykonanie Zwykłego lub Niepospolitego magicznego przedmiotu wybranego przez ciebie z tabel {@book Implements|XDMG|6|Tabele narzędzi} w {@book chapter 7|XDMG|6}. Pomieszczenie posiada narzędzie wymagane do wykonania przedmiotu, a najemnicy mają biegłość w tym narzędziu oraz biegłość w umiejętności {@skill Arcana|XPHB}. Patrz sekcja \"{@book Crafting Magic Items|XDMG|6|Tworzenie magicznych przedmiotów}\" w {@book chapter 7|XDMG|6}, by poznać czas i pieniądze, jakie trzeba poświęcić na wykonanie przedmiotu. Jeśli przedmiot pozwala swojemu użytkownikowi rzucać z niego jakiekolwiek zaklęcia, musisz sam wykonać ten przedmiot (najemnicy pomieszczenia mogą pomagać), a przez każdy dzień poświęcony na wytwarzanie musisz mieć przygotowane wszystkie te zaklęcia."
               }
             ]
           }
@@ -2139,8 +2139,8 @@
     "level": "5",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Pojemny, ogromny",
-    "orders": "Rzemiosło"
+    "space": "Przestronna, Ogromna",
+    "orders": "Wytwarzanie"
   },
   "zhentarim-travel-station": {
     "name": "Stacja Podróżna Zhentarimów",
@@ -2163,7 +2163,7 @@
     ],
     "level": "5",
     "facilityType": "Specjalna",
-    "space": "Rozległy",
+    "space": "Ogromna",
     "orders": "Badania",
     "prerequisite": "Zhentarim"
   }

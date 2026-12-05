@@ -1,12 +1,76 @@
 import { describe, expect, it } from 'vitest';
 import { localizeEntry, localizeItems } from './localize';
-import type { ClassEntry, CompendiumEntryBase, MonsterEntry } from './types';
+import type { ClassEntry, CompendiumEntryBase, ItemEntry, MonsterEntry } from './types';
 
 function makeEntry(id: string, name: string): CompendiumEntryBase {
   return { id, name, source: 'XPHB', srd: true };
 }
 
 describe('localizeEntry', () => {
+  it('preserves structural fields and original facet values', () => {
+    const entry = {
+      ...makeEntry('life', 'Fighter'),
+      collection: 'lifeClass',
+      data: { type: 'D', level: 'I', entries: ['Text'] },
+      size: 'Medium',
+      creatureType: 'Humanoid',
+    };
+    const result = localizeEntry(entry, {
+      life: {
+        id: 'wrong',
+        source: 'wrong',
+        collection: 'klasa',
+        name: 'Wojownik',
+        size: '',
+        creatureType: '',
+      },
+    });
+    expect(result).toMatchObject({
+      id: 'life',
+      source: 'XPHB',
+      collection: 'lifeClass',
+      size: 'Średni',
+      creatureType: 'Humanoidalny',
+      _filterData: { name: 'Fighter', size: 'Medium', data: { type: 'D', level: 'I' } },
+    });
+    expect(result._filterData?.data).not.toHaveProperty('entries');
+  });
+  it('inherits missing species mechanics from the same source only', () => {
+    const base = {
+      ...makeEntry('aasimar', 'Aasimar'),
+      source: 'VGM',
+      size: 'Medium',
+      speed: '30 ft.',
+      walkSpeed: 30,
+      creatureType: 'Humanoid',
+    };
+    const recent = {
+      ...base,
+      id: 'aasimar-new',
+      source: 'XPHB',
+      size: 'Small or Medium',
+    };
+    const child = {
+      ...base,
+      id: 'protector',
+      parentRace: 'Aasimar',
+      size: '',
+      speed: '',
+      walkSpeed: 0,
+      creatureType: '',
+    };
+    const orphan = { ...child, id: 'orphan', source: 'OTHER' };
+    const own = { ...child, id: 'own', size: 'Small', speed: '20 ft.', walkSpeed: 20 };
+    const result = localizeItems([recent, base, child, orphan, own], undefined);
+    expect(result[2]).toMatchObject({
+      size: 'Medium',
+      speed: '30 ft.',
+      walkSpeed: 30,
+      creatureType: 'Humanoid',
+    });
+    expect(result[3]).toBe(orphan);
+    expect(result[4]).toMatchObject({ size: 'Small', speed: '20 ft.', walkSpeed: 20 });
+  });
   it('falls back to the English entry when there is no overlay', () => {
     const entry = makeEntry('blinded', 'Blinded');
     expect(localizeEntry(entry, undefined)).toBe(entry);
@@ -25,6 +89,33 @@ describe('localizeEntry', () => {
     expect(result.source).toBe('XPHB');
   });
 
+  it('repairs translated mechanical metadata against the English source', () => {
+    const entry = {
+      ...makeEntry('ghost', 'Ghost'),
+      speed: '5 ft., fly 40 ft. (hover)',
+      hp: '45 (10d8)',
+      saves: 'Str +2, Con +3',
+      skills: 'Insight +4',
+      weight: '',
+    };
+    const result = localizeEntry(entry, {
+      ghost: {
+        speed: '5 stóp',
+        hp: '32 (5d8 + 10)',
+        saves: 'Sił +2, Kon +4',
+        skills: 'Wnikliwość +3',
+        weight: '65 funtów',
+      },
+    });
+    expect(result).toMatchObject({
+      speed: '5 stóp, lot 40 stóp (zawis)',
+      hp: '45 (10d8)',
+      saves: 'Sił +2, Kon +3',
+      skills: 'Wnikliwość +4',
+      weight: '',
+    });
+  });
+
   it('keeps English monster habitats for filters when overlays add markup', () => {
     const entry = {
       ...makeEntry('aarakocra', 'Aarakocra'),
@@ -37,6 +128,24 @@ describe('localizeEntry', () => {
     });
     expect(result.habitat).toBe('{@filter Góry|bestiary|environment=mountain}');
     expect(result._englishHabitat).toBe('Mountain');
+  });
+
+  it('keeps English saving throws and prices next to translated ones', () => {
+    const monster = localizeEntry(
+      { ...makeEntry('ogre', 'Ogre'), saves: 'Str +6, Con +5' } as MonsterEntry,
+      { ogre: { saves: 'Sił +6, Kon +5' } },
+    );
+    expect(monster._englishSaves).toBe('Str +6, Con +5');
+    const item = localizeEntry(
+      { ...makeEntry('rope', 'Rope'), value: '1 gp' } as unknown as ItemEntry,
+      { rope: { value: '1 sz' } },
+    );
+    expect(item._englishValue).toBe('1 gp');
+    const same = localizeEntry(
+      { ...makeEntry('rope', 'Rope'), value: '1 gp' } as unknown as ItemEntry,
+      { rope: { name: 'Lina' } },
+    );
+    expect(same).not.toHaveProperty('_englishValue');
   });
 
   it('merges localized variant fields without losing resolved base items', () => {

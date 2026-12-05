@@ -1,10 +1,19 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import type { ReactNode } from 'react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useFumbleHomebrewStore } from '@/features/homebrew/fumbleHomebrewStore';
+import {
+  createSpellbook,
+  serializeSpellbooks,
+  SPELLBOOKS_KEY,
+} from '@/features/spellbook/model';
+import { useSpellbookStore } from '@/features/spellbook/store';
+import { generatedItems } from '@/features/spellbook/testCatalog';
 import { CompendiumPage } from './CompendiumPage';
 
 const mocks = vi.hoisted(() => ({
+  loadCategory: vi.fn(),
   result: { status: 'ready', items: [] } as {
     status: 'loading' | 'ready' | 'error';
     items: Array<Record<string, unknown>>;
@@ -16,7 +25,7 @@ const mocks = vi.hoisted(() => ({
     label: 'Species',
     load: vi.fn(),
     subtitle: (item: { size?: string }) => item.size ?? '',
-    renderDetail: (item: { name: string }) => `Detail ${item.name}`,
+    renderDetail: (item: { name: string }): ReactNode => `Detail ${item.name}`,
     filters: [
       {
         id: 'size',
@@ -35,7 +44,7 @@ const mocks = vi.hoisted(() => ({
     label: 'Classes',
     load: vi.fn(),
     subtitle: (item: { size?: string }) => item.size ?? '',
-    renderDetail: (item: { name: string }) => `Detail ${item.name}`,
+    renderDetail: (item: { name: string }): ReactNode => `Detail ${item.name}`,
     filters: [],
   },
   itemsCategory: {
@@ -43,7 +52,15 @@ const mocks = vi.hoisted(() => ({
     label: 'Items',
     load: vi.fn(),
     subtitle: (item: { size?: string }) => item.size ?? '',
-    renderDetail: (item: { name: string }) => `Detail ${item.name}`,
+    renderDetail: (item: { name: string }): ReactNode => `Detail ${item.name}`,
+    filters: [],
+  },
+  spellsCategory: {
+    id: 'spells',
+    label: 'Spells',
+    load: vi.fn(),
+    subtitle: () => 'Level 3',
+    renderDetail: (item: { name: string }): ReactNode => `Detail ${item.name}`,
     filters: [],
   },
   bestiaryCategory: {
@@ -51,27 +68,50 @@ const mocks = vi.hoisted(() => ({
     label: 'Bestiary',
     load: vi.fn(),
     subtitle: (item: { size?: string }) => item.size ?? '',
-    renderDetail: (item: { name: string }) => `Detail ${item.name}`,
+    renderDetail: (item: { name: string }): ReactNode => `Detail ${item.name}`,
     filters: [],
   },
 }));
 
-vi.mock('./categories', () => ({
-  categories: [mocks.category, mocks.classCategory, mocks.itemsCategory],
-  getCategory: (id: string) =>
-    id === 'species'
-      ? mocks.category
-      : id === 'classes'
-        ? mocks.classCategory
-        : id === 'items'
-          ? mocks.itemsCategory
-          : id === 'bestiary'
-            ? mocks.bestiaryCategory
-            : undefined,
-}));
+vi.mock('./categories', async () => {
+  const presentation = await import('@/features/ui/detailPresentation');
+  for (const category of [
+    mocks.category,
+    mocks.classCategory,
+    mocks.itemsCategory,
+    mocks.bestiaryCategory,
+    mocks.spellsCategory,
+  ]) {
+    category.renderDetail = (item) => (
+      <>
+        <presentation.DetailBadges />
+        <presentation.DetailArtwork />
+        Detail {item.name}
+      </>
+    );
+  }
+  return {
+    categories: [mocks.category, mocks.classCategory, mocks.itemsCategory],
+    getCategory: (id: string) =>
+      id === 'species'
+        ? mocks.category
+        : id === 'classes'
+          ? mocks.classCategory
+          : id === 'items'
+            ? mocks.itemsCategory
+            : id === 'bestiary'
+              ? mocks.bestiaryCategory
+              : id === 'spells'
+                ? mocks.spellsCategory
+                : undefined,
+  };
+});
 
 vi.mock('./useCategoryItems', () => ({
-  useCategoryItems: () => mocks.result,
+  useCategoryItems: (category: unknown) => {
+    mocks.loadCategory(category);
+    return mocks.result;
+  },
 }));
 
 vi.mock('./FilterBar', () => ({
@@ -144,7 +184,7 @@ function renderPage(path: string) {
 function LocationProbe() {
   const location = useLocation();
   return (
-    <output>
+    <output data-testid="location">
       {location.pathname}
       {location.search}
     </output>
@@ -207,7 +247,7 @@ describe('CompendiumPage', () => {
 
   it('handles legacy missing entries and unknown selected entries', () => {
     const legacy = renderPage('/compendium/items/danoth-s-visor');
-    expect(screen.getByRole('status')).toHaveTextContent(
+    expect(screen.getByTestId('location')).toHaveTextContent(
       '/compendium/items/danoth-s-visor-dormant/',
     );
     legacy.unmount();
@@ -218,19 +258,20 @@ describe('CompendiumPage', () => {
 
   it('redirects renamed compendium entries from the app', () => {
     const view = renderPage('/compendium/bestiary/mwaxanar');
-    expect(screen.getByRole('status')).toHaveTextContent(
+    expect(screen.getByTestId('location')).toHaveTextContent(
       '/compendium/bestiary/mwaxanare/',
     );
     view.unmount();
   });
 
-  it('renders a hidden older printing when opened directly', () => {
+  it('renders an equivalent older printing with a canonical to the preferred printing', () => {
     mocks.result = {
       status: 'ready',
       items: [
-        official,
+        { ...official, srd: true },
         {
           ...official,
+          srd: true,
           id: 'dragon-old',
           source: 'PHB',
           hidden: true,
@@ -249,6 +290,32 @@ describe('CompendiumPage', () => {
       'content',
       'index, follow',
     );
+    expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://fumble.krystianpinczak.com/compendium/species/dragon/',
+    );
+  });
+
+  it('keeps entries outside the SRD out of search indexes', () => {
+    mocks.result = { status: 'ready', items: [{ ...official, srd: false }] };
+    renderPage(`/compendium/species/${official.id}`);
+    expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute(
+      'content',
+      'noindex, nofollow',
+    );
+  });
+
+  it('links the print view of a class with its subclass', () => {
+    mocks.result = {
+      status: 'ready',
+      items: generatedItems('classes') as Array<Record<string, unknown>>,
+    };
+    renderPage('/compendium/classes/wizard/abjurer-xphb');
+    expect(screen.getByRole('link', { name: 'Print or save as PDF' })).toHaveAttribute(
+      'href',
+      '/print/classes/wizard/abjurer-xphb/',
+    );
+    expect(screen.queryByRole('link', { name: 'Spell card' })).toBeNull();
   });
 
   it('does not index an unknown class subclass route', () => {
@@ -299,6 +366,48 @@ describe('CompendiumPage', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Failed to load data.');
   });
 
+  it.each(['loading', 'ready'] as const)(
+    'shows the direct stat block with %s category data and loads the catalog on demand',
+    (status) => {
+      const fallback = document.createElement('main');
+      fallback.id = 'prerendered-content';
+      fallback.dataset.path = '/compendium/bestiary/wight/';
+      const script = document.createElement('script');
+      script.id = 'fumble-monster-snapshot';
+      script.type = 'application/json';
+      script.textContent = JSON.stringify({
+        path: fallback.dataset.path,
+        item: { ...official, id: 'wight', name: 'Wight', source: 'XMM' },
+        indexable: true,
+        locales: ['en', 'pl'],
+      });
+      document.body.append(fallback, script);
+      mocks.result = { status, items: [official] };
+      const view = renderPage('/compendium/bestiary/wight/');
+      try {
+        expect(mocks.loadCategory).toHaveBeenLastCalledWith(undefined);
+        expect(screen.getByText('Detail Wight')).toBeInTheDocument();
+        expect(fallback).not.toBeInTheDocument();
+        expect(
+          screen.getByRole('link', { name: 'Use in the Monster Builder' }),
+        ).toHaveAttribute('href', '/dm/monster-builder/?from=wight');
+        mocks.result.status = 'loading';
+        fireEvent.focus(screen.getByRole('searchbox'));
+        expect(mocks.loadCategory).toHaveBeenLastCalledWith(mocks.bestiaryCategory);
+        expect(screen.getByText('Detail Wight')).toBeInTheDocument();
+        mocks.result.status = 'error';
+        fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'retry' } });
+        expect(screen.getByRole('alert')).toHaveTextContent('Failed to load data.');
+        fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+        expect(screen.getByText('Detail Wight')).toBeInTheDocument();
+      } finally {
+        view.unmount();
+        script.remove();
+        fallback.remove();
+      }
+    },
+  );
+
   it('searches, filters, sorts and selects a random item', () => {
     mocks.result.items.push({
       ...official,
@@ -313,11 +422,14 @@ describe('CompendiumPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Clear search' }));
     fireEvent.click(screen.getByRole('button', { name: 'Random' }));
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'dragon' } });
-    const dragon = screen.getByRole('link', { name: /Dragon/ });
+    const dragon = within(document.querySelector('ul[data-category]')!).getByRole(
+      'link',
+      { name: /Dragon/ },
+    );
     expect(dragon).toBeInTheDocument();
-    expect(dragon).toHaveAttribute('href', '/compendium/species/dragon/?q=dragon');
+    expect(dragon).toHaveAttribute('href', '/compendium/species/dragon/');
     fireEvent.click(dragon);
-    expect(screen.getByRole('status')).toHaveTextContent(
+    expect(screen.getByTestId('location')).toHaveTextContent(
       '/compendium/species/dragon/?q=dragon',
     );
 
@@ -332,6 +444,40 @@ describe('CompendiumPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Sort direction' }));
     fireEvent.click(screen.getByRole('button', { name: 'Random' }));
     expect(screen.getByText('Detail Dragon')).toBeInTheDocument();
+  });
+
+  it('keeps generated SEO metadata and content when a category request fails', () => {
+    const head = document.createElement('link');
+    head.rel = 'canonical';
+    head.href = 'https://fumble.krystianpinczak.com/compendium/species/dragon/';
+    document.head.querySelector('link[rel="canonical"]')?.remove();
+    document.head.append(head);
+    const fallback = document.createElement('main');
+    fallback.id = 'prerendered-content';
+    fallback.dataset.path = '/compendium/species/dragon/';
+    fallback.innerHTML = '<p data-prerendered-retry hidden>Retry</p>';
+    document.body.append(fallback);
+    mocks.result = { status: 'error', items: [] };
+    renderPage('/compendium/species/dragon');
+    expect(head).toBeInTheDocument();
+    expect(fallback).toBeInTheDocument();
+    expect(fallback.firstElementChild).not.toHaveAttribute('hidden');
+    fallback.remove();
+    head.remove();
+  });
+
+  it('keeps only compendium filters when opening a clean entry link', () => {
+    renderPage('/compendium/species?q=dragon&utm_source=test');
+    const entry = screen.getByRole('link', { name: /Dragon/ });
+    fireEvent.click(entry, { ctrlKey: true });
+    expect(screen.getByTestId('location')).toHaveTextContent(
+      '/compendium/species?q=dragon&utm_source=test',
+    );
+    fireEvent.click(entry);
+    expect(screen.getByTestId('location')).toHaveTextContent(
+      '/compendium/species/dragon/?q=dragon',
+    );
+    expect(screen.getByTestId('location')).not.toHaveTextContent('utm_source');
   });
 
   it('restores search, filters and sorting from the URL', () => {
@@ -351,7 +497,9 @@ describe('CompendiumPage', () => {
   it('opens an item without adding an empty search query', () => {
     renderPage('/compendium/species');
     fireEvent.click(screen.getByRole('link', { name: /Dragon/ }));
-    expect(screen.getByRole('status')).toHaveTextContent('/compendium/species/dragon/');
+    expect(screen.getByTestId('location')).toHaveTextContent(
+      '/compendium/species/dragon/',
+    );
   });
 
   it('keeps a direct Fumble link available while the library is hidden', () => {
@@ -369,10 +517,12 @@ describe('CompendiumPage', () => {
     renderPage('/compendium/species');
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'dragon' } });
     act(() => vi.runAllTimers());
-    expect(screen.getByRole('status')).toHaveTextContent('/compendium/species?q=dragon');
+    expect(screen.getByTestId('location')).toHaveTextContent(
+      '/compendium/species?q=dragon',
+    );
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: '' } });
     act(() => vi.runAllTimers());
-    expect(screen.getByRole('status')).toHaveTextContent('/compendium/species');
+    expect(screen.getByTestId('location')).toHaveTextContent('/compendium/species');
     vi.useRealTimers();
   });
 
@@ -393,7 +543,7 @@ describe('CompendiumPage', () => {
     const validSource = renderPage('/compendium/species?sort=source');
     validSource.unmount();
     renderPage('/compendium/species?sort=invalid');
-    expect(screen.getByRole('heading', { name: 'Compendium' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Species' })).toBeInTheDocument();
   });
 
   it('renders rich selected entry media, lore, gallery and source links', () => {
@@ -417,7 +567,7 @@ describe('CompendiumPage', () => {
     expect(mocks.openLightbox).toHaveBeenCalledTimes(images.length);
 
     fireEvent.error(images[0]!);
-    expect(images[0]).toHaveStyle({ display: 'none' });
+    expect(images[0]).not.toBeVisible();
     fireEvent.error(screen.getByTitle('Token'));
     const galleryImage = screen.getByAltText('Other');
     fireEvent.error(galleryImage);
@@ -472,6 +622,43 @@ describe('CompendiumPage', () => {
     expect(image).toHaveClass('h-auto', 'max-h-80', 'max-w-full');
   });
 
+  it('keeps personal artwork, tokens and gallery images behind individual requests', () => {
+    const image = 'https://homebrew.invalid/cover.png';
+    const token = 'https://homebrew.invalid/token.png';
+    const gallery = 'https://homebrew.invalid/gallery.png';
+    mocks.result.items = [
+      {
+        ...official,
+        id: 'local-art',
+        name: 'Local artwork',
+        source: 'Homebrew',
+        _homebrew: true,
+        _manual: false,
+        image,
+        token,
+        gallery: [{ path: gallery, title: 'Gallery image' }],
+      },
+    ];
+    renderPage('/compendium/species/local-art?homebrewLibrary=q%3Dlocal');
+    expect(screen.queryAllByRole('img')).toHaveLength(0);
+    expect(screen.getByRole('link', { name: 'Back to Homebrew' })).toHaveAttribute(
+      'href',
+      '/homebrew/?q=local',
+    );
+    const requests = screen.getAllByRole('button', { name: 'Show external image' });
+    expect(requests).toHaveLength(3);
+    for (const request of requests) fireEvent.click(request);
+    const images = screen.getAllByRole('img');
+    expect(images.map((element) => element.getAttribute('src'))).toEqual([
+      image,
+      token,
+      gallery,
+    ]);
+    expect(
+      images.every((element) => element.getAttribute('referrerPolicy') === 'no-referrer'),
+    ).toBe(true);
+  });
+
   it('renders manual and imported homebrew variants', () => {
     mocks.result = {
       status: 'ready',
@@ -510,6 +697,36 @@ describe('CompendiumPage', () => {
     expect(screen.getAllByText('Homebrew').length).toBeGreaterThan(0);
   });
 
+  it('links own homebrew creatures to the monster builder', () => {
+    mocks.result = {
+      status: 'ready',
+      items: [
+        {
+          ...official,
+          id: 'own-beast',
+          name: 'Own Beast',
+          _homebrew: true,
+          _manual: false,
+        },
+        {
+          ...official,
+          id: 'note-beast',
+          name: 'Note Beast',
+          _homebrew: true,
+          _manual: true,
+          entries: [],
+        },
+      ],
+    };
+    const own = renderPage('/compendium/bestiary/own-beast');
+    expect(
+      screen.getByRole('link', { name: 'Edit in the Monster Builder' }),
+    ).toHaveAttribute('href', '/dm/monster-builder/?from=own-beast');
+    own.unmount();
+    renderPage('/compendium/bestiary/note-beast');
+    expect(screen.queryByRole('link', { name: /Monster Builder/ })).toBeNull();
+  });
+
   it('renders linked and plain sources without page numbers', () => {
     mocks.result = {
       status: 'ready',
@@ -543,5 +760,85 @@ describe('CompendiumPage', () => {
     expect(screen.getAllByText('Dragon')).not.toHaveLength(0);
     view.unmount();
     mocks.category.filters = filters;
+  });
+
+  it('lists spells from cantrips to the highest level by default', () => {
+    const level = {
+      id: 'level',
+      label: 'Level',
+      valuesFor: (item: { level?: number }) => [String(item.level ?? 0)],
+      sortKey: (value: string) => Number(value),
+    };
+    mocks.spellsCategory.filters = [level] as never;
+    mocks.result = {
+      status: 'ready',
+      items: [
+        { id: 'aid', name: 'Aid', source: 'XPHB', level: 2 },
+        { id: 'wish', name: 'Wish', source: 'XPHB', level: 9 },
+        { id: 'light', name: 'Light', source: 'XPHB', level: 0 },
+      ],
+    };
+    renderPage('/compendium/spells');
+    const names = screen
+      .getAllByRole('link')
+      .map((link) =>
+        ['Aid', 'Wish', 'Light'].find((name) => link.textContent?.startsWith(name)),
+      )
+      .filter(Boolean);
+    expect(names).toEqual(['Light', 'Aid', 'Wish']);
+    fireEvent.click(screen.getByRole('button', { name: 'Sort name' }));
+    expect(screen.getByTestId('location')).toHaveTextContent('sort=name');
+    mocks.spellsCategory.filters = [];
+  });
+
+  it('offers adding a spell to a spellbook on the spell detail', () => {
+    localStorage.setItem(
+      SPELLBOOKS_KEY,
+      serializeSpellbooks({
+        books: [
+          createSpellbook({
+            name: 'Mira',
+            edition: '2024',
+            classId: 'wizard',
+            subclass: '',
+            level: 3,
+            modifier: 3,
+            multiclass: [],
+          }),
+        ],
+        activeId: null,
+      }),
+    );
+    useSpellbookStore.getState().reload();
+    mocks.result = {
+      status: 'ready',
+      items: [{ id: 'aid', name: 'Aid', source: 'XPHB', level: 2 }],
+    };
+    renderPage('/compendium/spells/aid');
+    expect(
+      screen.getByRole('button', { name: 'Add to a spellbook' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Print or save as PDF' })).toHaveAttribute(
+      'href',
+      '/print/spells/aid/',
+    );
+    expect(screen.getByRole('link', { name: 'Spell card' })).toHaveAttribute(
+      'href',
+      '/spell-cards/?spells=aid',
+    );
+    localStorage.clear();
+    useSpellbookStore.getState().reload();
+  });
+
+  it('links a creature to its monster card', () => {
+    mocks.result = {
+      status: 'ready',
+      items: [{ id: 'goblin', name: 'Goblin', source: 'XMM' }],
+    };
+    renderPage('/compendium/bestiary/goblin');
+    expect(screen.getByRole('link', { name: 'Monster card' })).toHaveAttribute(
+      'href',
+      '/dm/monster-cards/?monsters=goblin',
+    );
   });
 });

@@ -1,8 +1,8 @@
-import data from '@/data/generated/sources.json';
-import booksIndex from '@/data/generated/books.json';
-import plBooks from '@/data/generated/pl/books.json';
-import plSources from '@/data/generated/pl/sources.json';
-import type { Locale } from '@/i18n/locales';
+import data from '../generated/sources.json';
+import booksIndex from '../generated/books.json';
+import plBooks from '../generated/pl/books.json';
+import plSources from '../generated/pl/sources.json';
+import type { Locale } from '../../i18n/locales';
 import type { BookIndexEntry } from './types';
 
 const names = data as Record<string, string>;
@@ -11,8 +11,10 @@ const plBookNames = plBooks as Record<string, { name?: string }>;
 const plSourceNames: Record<string, string> = { ...plSources };
 
 const ranks = new Map<string, number>();
+const adventures = new Set<string>();
 for (const book of booksIndex as BookIndexEntry[]) {
   ranks.set(book.source, Date.parse(book.published!));
+  if (book.type === 'adventure') adventures.add(book.source);
   const translatedName = plBookNames[book.id]?.name;
   if (translatedName) plSourceNames[book.source] = translatedName;
 }
@@ -27,6 +29,10 @@ export function localizedBookName(entry: BookIndexEntry, locale?: Locale): strin
     return plBookNames[entry.id]?.name ?? entry.name;
   }
   return entry.name;
+}
+
+export function isAdventureSource(code: string): boolean {
+  return adventures.has(code);
 }
 
 export function sourceRank(code: string): number {

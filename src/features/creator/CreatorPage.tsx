@@ -1,0 +1,385 @@
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  FilePlus2,
+  RotateCcw,
+  UserRoundPlus,
+} from 'lucide-react';
+import { useEffect, useMemo, useRef } from 'react';
+import { entriesToPlainText } from '@/features/character/compendiumSync';
+import {
+  ABILITY_KEYS,
+  abilityModifier,
+  formatModifier,
+} from '@/features/character/model';
+import { useCharacterStore } from '@/features/character/store';
+import { DataStatusNotice } from '@/features/generators/DataStatus';
+import { useLocalizedData } from '@/features/generators/useLocalizedData';
+import { confirmDialog } from '@/features/ui/confirmStore';
+import { Button } from '@/features/ui/primitives';
+import { panelClass } from '@/features/ui/styles';
+import { Link } from '@/i18n/path';
+import { useNavigate } from '@/i18n/pathUtils';
+import { useT } from '@/i18n/useT';
+import { useSeo } from '@/seo/useSeo';
+import { AbilitiesStep, EquipmentStep, NameField, SpellsStep } from './BuildSteps';
+import { loadCreatorData, type CreatorData } from './data';
+import {
+  buildCharacter,
+  ISSUE_STEP,
+  LINEAGE_KEYS,
+  maxHitPoints,
+  STEPS,
+  type CreatorDraft,
+  type Step,
+} from './model';
+import { BackgroundStep, ClassStep, SpeciesStep } from './OriginSteps';
+import { StepSection } from './parts';
+import { resolve, type Resolved } from './resolve';
+import { useCreatorStore } from './store';
+
+const store = () => useCreatorStore.getState();
+
+function Review({
+  data,
+  draft,
+  resolved,
+  onGo,
+}: {
+  data: CreatorData;
+  draft: CreatorDraft;
+  resolved: Resolved;
+  onGo: (step: Step) => void;
+}) {
+  const { t } = useT();
+  const { clsPair, backgroundPair, speciesPair, scores, profile } = resolved;
+  const complete = ABILITY_KEYS.every((key) => scores[key] !== null);
+  const hp =
+    clsPair && complete
+      ? maxHitPoints(clsPair.en.hitDie, abilityModifier(scores.con!), draft.level)
+      : null;
+  const skills = [
+    ...new Set([
+      ...(resolved.builderBackground?.skills ?? []),
+      ...draft.classSkills,
+      ...draft.speciesSkills,
+    ]),
+  ];
+  const spellName = (id: string) => data.spells.find((spell) => spell.id === id)!.name;
+  const rows: Array<[string, string]> = [
+    [
+      t('creator.steps.class'),
+      clsPair
+        ? [
+            t('creator.details.classLevel', {
+              name: clsPair.local.name,
+              level: draft.level,
+            }),
+            resolved.subclass?.name,
+          ]
+            .filter(Boolean)
+            .join(', ')
+        : '-',
+    ],
+    [t('creator.steps.background'), backgroundPair?.local.name || '-'],
+    [
+      t('creator.steps.species'),
+      [
+        speciesPair?.local.name ?? '-',
+        draft.size && t(`creator.sizes.${draft.size}`),
+        draft.lineage &&
+          (LINEAGE_KEYS[draft.lineage]
+            ? t(`creator.lineages.${LINEAGE_KEYS[draft.lineage]!}`)
+            : draft.lineage),
+        resolved.featPair?.local.name,
+      ]
+        .filter(Boolean)
+        .join(', '),
+    ],
+    [t('creator.details.hp'), hp === null ? '-' : String(hp)],
+    [
+      t('creator.details.skills'),
+      skills.map((id) => t(`character.sheet.skillNames.${id}`)).join(', ') || '-',
+    ],
+    [
+      t('creator.equipment.languages'),
+      ['common', ...draft.languages].map((id) => data.languages.get(id)!).join(', '),
+    ],
+  ];
+  if (profile)
+    rows.push([
+      t('creator.details.spellcasting'),
+      t('creator.details.spellcastingValue', {
+        ability: t(`character.sheet.abilities.${profile.ability}`),
+        dc: profile.saveDc,
+        attack: formatModifier(profile.attackBonus),
+      }),
+    ]);
+  if (draft.cantrips.length || draft.spells.length)
+    rows.push([
+      t('creator.steps.spells'),
+      [...draft.cantrips, ...draft.spells].map(spellName).join(', '),
+    ]);
+  return (
+    <StepSection
+      title={t('creator.steps.details')}
+      description={t('creator.details.description')}
+    >
+      <NameField draft={draft} />
+      <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)]">
+        {rows.map(([label, value]) => (
+          <div key={label} className="contents">
+            <dt className="font-semibold text-ink-300">{label}</dt>
+            <dd className="text-ink-50 [overflow-wrap:anywhere]">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+        {ABILITY_KEYS.map((key) => (
+          <div
+            key={key}
+            className="rounded-lg border border-ink-700 bg-ink-950 p-2 text-center"
+          >
+            <div className="text-xs font-semibold text-ink-300">
+              {t(`character.sheet.abilityAbbr.${key}`)}
+            </div>
+            <div className="text-lg font-bold text-ink-50">
+              {scores[key] === null ? '-' : formatModifier(abilityModifier(scores[key]))}
+            </div>
+            <div className="text-xs text-ink-300">{scores[key] ?? '-'}</div>
+          </div>
+        ))}
+      </div>
+      {resolved.issues.length > 0 ? (
+        <div role="status" className="notice flex flex-col gap-2">
+          <p className="font-semibold">{t('creator.details.missing')}</p>
+          <ul className="flex flex-col gap-1">
+            {resolved.issues.map((issue) => (
+              <li key={issue} className="flex flex-wrap items-center gap-2">
+                <span>{t(`creator.issues.${issue}`)}</span>
+                <Button size="sm" variant="ghost" onClick={() => onGo(ISSUE_STEP[issue])}>
+                  {t('creator.details.fix', {
+                    step: t(`creator.steps.${ISSUE_STEP[issue]}`),
+                  })}
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <p role="status" className="notice">
+          {t('creator.details.ready')}
+        </p>
+      )}
+      <p className="text-xs text-ink-400">{t('creator.details.later')}</p>
+    </StepSection>
+  );
+}
+
+export function CreatorPage() {
+  const { t } = useT();
+  useSeo(t('seo.pageTitles.creator'), t('seo.pageDescriptions.creator'));
+  const draft = useCreatorStore((state) => state.draft);
+  const { status, data, retry } = useLocalizedData(loadCreatorData);
+  const navigate = useNavigate();
+  const body = useRef<HTMLDivElement>(null);
+  const moved = useRef(false);
+  const resolved = useMemo(() => (data ? resolve(data, draft) : null), [data, draft]);
+  const index = STEPS.indexOf(draft.step);
+
+  useEffect(() => {
+    if (!moved.current) return;
+    moved.current = false;
+    body.current?.querySelector<HTMLElement>('h2')?.focus();
+  }, [draft.step]);
+
+  const go = (step: Step) => {
+    moved.current = true;
+    store().edit({ step });
+  };
+
+  const restart = async () => {
+    const ok = await confirmDialog(t('creator.restartConfirm'), {
+      confirmLabel: t('creator.restart'),
+      initialFocus: 'cancel',
+    });
+    if (ok) {
+      moved.current = true;
+      store().reset();
+    }
+  };
+
+  const blank = () => {
+    const id = useCharacterStore
+      .getState()
+      .addCharacter(t('character.list.newCharacter'));
+    navigate(`/character/${id}`);
+  };
+
+  const create = () => {
+    const { featPair, backgroundFeatPair } = resolved!;
+    const character = buildCharacter(draft, {
+      ...resolved!,
+      items: data!.items,
+      spellNames: new Map(data!.spells.map((spell) => [spell.id, spell])),
+      languageNames: data!.languages,
+      originFeatName: featPair?.local.name ?? '',
+      originFeatNotes: featPair ? entriesToPlainText(featPair.local.entries) : '',
+      ...(backgroundFeatPair
+        ? {
+            backgroundFeatName: backgroundFeatPair.local.name,
+            backgroundFeatNotes: entriesToPlainText(backgroundFeatPair.local.entries),
+          }
+        : {}),
+      names: {
+        cls: resolved!.clsPair!.local.name,
+        species: resolved!.speciesPair!.local.name,
+      },
+      labels: {
+        lineage: t('creator.species.lineage'),
+        lineageNames: Object.fromEntries(
+          Object.entries(LINEAGE_KEYS).map(([name, key]) => [
+            name,
+            t(`creator.lineages.${key}`),
+          ]),
+        ),
+        size: t('creator.species.size'),
+        customBackground: t('creator.background.custom'),
+        sizes: { S: t('creator.sizes.S'), M: t('creator.sizes.M') },
+      },
+    });
+    useCharacterStore.getState().saveCharacter(character);
+    store().reset();
+    navigate(`/character/${character.id}`);
+  };
+
+  const stepProps = resolved && data ? { data, draft, resolved } : null;
+
+  return (
+    <div className="page-shell">
+      <Link to="/character" className="back-link">
+        <ArrowLeft size={16} aria-hidden="true" /> {t('creator.back')}
+      </Link>
+      <header className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="min-w-0">
+          <h1 className="page-title">{t('creator.title')}</h1>
+          <p className="page-description">{t('creator.description')}</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button onClick={() => void restart()}>
+            <RotateCcw size={16} aria-hidden="true" /> {t('creator.restart')}
+          </Button>
+          <Button variant="ghost" onClick={blank}>
+            <FilePlus2 size={16} aria-hidden="true" /> {t('creator.blank')}
+          </Button>
+        </div>
+      </header>
+
+      <DataStatusNotice status={status} retry={retry} />
+
+      {stepProps && (
+        <div className="flex flex-col gap-4">
+          <nav aria-label={t('creator.stepsLabel')}>
+            <ol className="flex flex-wrap gap-2">
+              {STEPS.map((step, position) => {
+                const open = stepProps.resolved.issues.filter(
+                  (issue) => ISSUE_STEP[issue] === step,
+                ).length;
+                const current = step === draft.step;
+                return (
+                  <li key={step}>
+                    <button
+                      type="button"
+                      aria-current={current ? 'step' : undefined}
+                      onClick={() => go(step)}
+                      className={panelClass(
+                        `flex min-h-10 items-center gap-2 px-3 py-1.5 text-sm ${
+                          current
+                            ? 'border-arcane-500 text-ink-50'
+                            : 'text-ink-300 hover:text-ink-50'
+                        }`,
+                      )}
+                    >
+                      <span
+                        className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${
+                          open
+                            ? 'bg-ink-800 text-ink-200'
+                            : 'bg-emerald-800 text-emerald-100'
+                        }`}
+                      >
+                        {open ? position + 1 : <Check size={14} aria-hidden="true" />}
+                      </span>{' '}
+                      <span className={current ? undefined : 'sr-only sm:not-sr-only'}>
+                        {t(`creator.steps.${step}`)}
+                      </span>{' '}
+                      <span className="sr-only">
+                        {open
+                          ? t('creator.stepOpen', { count: open })
+                          : t('creator.stepDone')}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
+
+          <div ref={body}>
+            <StepBody step={draft.step} onGo={go} {...stepProps} />
+          </div>
+
+          <div className="flex flex-wrap justify-between gap-2 border-t border-ink-700 pt-4">
+            <Button disabled={index === 0} onClick={() => go(STEPS[index - 1]!)}>
+              <ArrowLeft size={16} aria-hidden="true" /> {t('creator.previous')}
+            </Button>
+            {index < STEPS.length - 1 ? (
+              <Button variant="primary" onClick={() => go(STEPS[index + 1]!)}>
+                {t('creator.next')} <ArrowRight size={16} aria-hidden="true" />
+              </Button>
+            ) : (
+              <Button
+                variant="primary"
+                disabled={stepProps.resolved.issues.length > 0}
+                onClick={create}
+              >
+                <UserRoundPlus size={16} aria-hidden="true" /> {t('creator.create')}
+              </Button>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function StepBody({
+  step,
+  data,
+  draft,
+  resolved,
+  onGo,
+}: {
+  step: Step;
+  onGo: (step: Step) => void;
+  data: CreatorData;
+  draft: CreatorDraft;
+  resolved: Resolved;
+}) {
+  switch (step) {
+    case 'class':
+      return <ClassStep data={data} draft={draft} resolved={resolved} />;
+    case 'background':
+      return <BackgroundStep data={data} draft={draft} resolved={resolved} />;
+    case 'species':
+      return <SpeciesStep data={data} draft={draft} resolved={resolved} />;
+    case 'abilities':
+      return <AbilitiesStep draft={draft} resolved={resolved} />;
+    case 'equipment':
+      return <EquipmentStep data={data} draft={draft} resolved={resolved} />;
+    case 'spells':
+      return <SpellsStep data={data} draft={draft} resolved={resolved} />;
+    case 'details':
+      return <Review data={data} draft={draft} resolved={resolved} onGo={onGo} />;
+  }
+}

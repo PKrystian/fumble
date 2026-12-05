@@ -1,3 +1,9 @@
+import { DetailPresentation } from '@/features/ui/detailPresentationContext';
+import { DetailArtwork, DetailBadges } from '@/features/ui/detailPresentation';
+import { MetadataList } from '@/features/ui/MetadataList';
+import { Button, SearchField, Select, ToggleChip } from '@/features/ui/primitives';
+import { normalizeSearchText } from '@/data/compendium/searchText';
+import { codeLabel, dataValueLabel } from './catalogFacets';
 import type {
   ActionEntry,
   BackgroundEntry,
@@ -38,7 +44,14 @@ import itemPropertyOverlay from '@/data/generated/pl/item-properties.json';
 import masteriesData from '@/data/generated/masteries.json';
 import masteryOverlay from '@/data/generated/pl/masteries.json';
 import type { Entry, EntryNode } from '@/data/compendium/entry';
-import { Fragment, type ReactNode, useEffect, useMemo, useState } from 'react';
+import {
+  Fragment,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
 import { useParams } from 'react-router-dom';
 import { CheckSquare, RotateCcw, Shuffle, Tag } from 'lucide-react';
 import { imageUrl } from '@/data/compendium/images';
@@ -52,7 +65,9 @@ import {
 } from '@/data/compendium/itemVariants';
 import { RollableDice } from '@/features/dice/RollableDice';
 import { sourceAbbrev, sourceRank } from '@/data/compendium/sources';
-import { useHomebrewStore } from '@/features/homebrew/store';
+import { homebrewSubclassesFor, useHomebrewStore } from '@/features/homebrew/store';
+import { PrivateArtwork } from '@/features/homebrew/artworkPolicy';
+import { HomebrewArtwork } from '@/features/homebrew/HomebrewImage';
 import { useLightbox } from '@/features/ui/lightboxStore';
 import { Link } from '@/i18n/path';
 import type { Locale } from '@/i18n/locales';
@@ -182,7 +197,7 @@ function RollableBonuses({ text, label }: { text: string; label: string }) {
 function RollableRow({ label, value }: { label: string; value: string }) {
   if (!value) return null;
   return (
-    <p className="text-sm text-ink-200">
+    <p className="metadata-row">
       <span className="font-semibold text-ink-50">{label}: </span>
       <RollableBonuses text={value} label={label} />
     </p>
@@ -200,7 +215,7 @@ function LanguageLinks({ text }: { text: string }) {
     .map((s) => s.trim())
     .filter(Boolean);
   return (
-    <p className="text-sm text-ink-200">
+    <p className="metadata-row">
       <span className="font-semibold text-ink-50">
         {t('compendium.detail.languages')}:{' '}
       </span>
@@ -230,15 +245,17 @@ function DetailHeader({
   subtitle?: ReactNode;
   badge?: ReactNode;
 }) {
+  const presentation = useContext(DetailPresentation);
   return (
     <header>
       <div className="flex flex-wrap items-center gap-2">
-        <h1 className="font-display text-2xl font-bold text-ink-50">
+        <h1 className="text-ink-50 detail-title">
           {title} <OriginalName name={original} className="ml-2 text-lg" />
         </h1>
-        {badge}
+        {badge ?? presentation.badge}
       </div>
       {subtitle && <p className="text-sm italic text-ink-300">{subtitle}</p>}
+      <DetailArtwork />
     </header>
   );
 }
@@ -247,7 +264,7 @@ function MetaRow({ label, value }: { label: string; value: ReactNode }) {
   const locale = useLocale();
   if (!value) return null;
   return (
-    <p className="text-sm text-ink-200">
+    <p className="metadata-row">
       <span className="font-semibold text-ink-50">{label}: </span>
       {typeof value === 'string' ? parseMarkup(value, locale) : value}
     </p>
@@ -521,10 +538,72 @@ function sourceTypeTableNode(
   };
 }
 
+function SourceTables({ tables }: { tables: (JsonObject & { table: JsonValue[] })[] }) {
+  const { t } = useT();
+  const { params, update } = useUrlSearchState();
+  const search = tables.length > 3 ? (params.get('tableSearch') ?? '') : '';
+  const selectedTable = tables.length > 3 ? (params.get('table') ?? '') : '';
+  const choices = tables.map((table, index) => ({
+    table,
+    index,
+    caption:
+      sourceTableCaption(table, t) ??
+      t('compendium.catalog.tableNumber', { number: index + 1 }),
+  }));
+  const matching = choices.filter((choice) =>
+    normalizeSearchText(choice.caption).includes(normalizeSearchText(search)),
+  );
+  const shown = matching.filter(
+    (choice) => !selectedTable || String(choice.index) === selectedTable,
+  );
+  return (
+    <div className="flex flex-col gap-4">
+      {tables.length > 3 && (
+        <div className="flex flex-wrap items-end gap-2">
+          <SearchField
+            label={t('compendium.catalog.tableSearch')}
+            placeholder={t('compendium.catalog.tableSearch')}
+            value={search}
+            onChange={(event) =>
+              update({ tableSearch: event.target.value || null, table: null }, true)
+            }
+            onClear={() => update({ tableSearch: null }, true)}
+          />
+          <label className="flex min-w-0 flex-col gap-1 text-sm text-ink-300">
+            {t('compendium.catalog.chooseTable')}
+            <Select
+              className="max-w-full"
+              value={selectedTable}
+              onChange={(event) => update({ table: event.target.value || null })}
+            >
+              <option value="">{t('compendium.catalog.allTables')}</option>
+              {choices.map((choice) => (
+                <option key={choice.index} value={choice.index}>
+                  {choice.caption}
+                </option>
+              ))}
+            </Select>
+          </label>
+        </div>
+      )}
+      {shown.map((choice) => (
+        <EntryRenderer
+          key={choice.index}
+          entries={[sourceTableNode(choice.table, choice.caption, t)]}
+        />
+      ))}
+      {!shown.length && <p className="empty-state">{t('compendium.catalog.noTables')}</p>}
+    </div>
+  );
+}
+
 function SourceDataValue({ value, fieldKey }: { value: JsonValue; fieldKey?: string }) {
   const { locale, t } = useT();
   if (typeof value === 'string') {
-    return <p className="leading-relaxed text-ink-200">{parseMarkup(value, locale)}</p>;
+    const label = ['type', 'level', 'order', 'patternType'].includes(fieldKey ?? '')
+      ? dataValueLabel(value, fieldKey!, locale)
+      : value;
+    return <p className="leading-relaxed text-ink-200">{parseMarkup(label, locale)}</p>;
   }
   if (typeof value === 'number' || typeof value === 'boolean') {
     return <span className="text-ink-200">{String(value)}</span>;
@@ -535,16 +614,7 @@ function SourceDataValue({ value, fieldKey }: { value: JsonValue; fieldKey?: str
       return <EntryRenderer entries={value as unknown as EntryNode[]} />;
     }
     if (value.every(isSourceTable)) {
-      return (
-        <div className="flex flex-col gap-4">
-          {value.map((table, index) => {
-            const caption = sourceTableCaption(table, t);
-            return (
-              <EntryRenderer key={index} entries={[sourceTableNode(table, caption, t)]} />
-            );
-          })}
-        </div>
-      );
+      return <SourceTables tables={value} />;
     }
     if (value.every(isSourceTypeTable)) {
       return (
@@ -732,6 +802,10 @@ export function SourceDataDetail({ entry }: { entry: SourceDataEntry }) {
         ].includes(key),
     ),
   ) as JsonObject;
+  const sourceData = entry._filterData?.data as Record<string, JsonValue> | undefined;
+  for (const field of ['type', 'order', 'level', 'patternType']) {
+    if (sourceData?.[field] !== undefined) data[field] = sourceData[field];
+  }
   return (
     <article className="flex flex-col gap-5">
       <DetailHeader
@@ -761,14 +835,19 @@ export function SpellDetail({ spell }: { spell: SpellEntry }) {
   return (
     <article className="flex flex-col gap-5">
       <header>
-        <h1 className="font-display text-2xl font-bold text-ink-50">
-          {spell.name} <OriginalName name={spell.englishName} className="ml-2 text-lg" />
-        </h1>
+        <div className="flex flex-wrap items-center gap-2">
+          <h1 className="text-ink-50 detail-title">
+            {spell.name}{' '}
+            <OriginalName name={spell.englishName} className="ml-2 text-lg" />
+          </h1>
+          <DetailBadges />
+        </div>
         <p className="text-sm italic text-ink-300">
           {levelLabel}
           {spell.ritual && t('compendium.detail.ritualSuffix')}
         </p>
       </header>
+      <DetailArtwork />
 
       <dl className="grid grid-cols-2 gap-3 rounded-lg border border-ink-700 bg-ink-900 p-4 sm:grid-cols-4">
         <MetaCell
@@ -849,7 +928,7 @@ export function SpeciesDetail({
         original={species.englishName}
         subtitle={subtitle ?? defaultSubtitle}
       />
-      <div className="flex flex-col gap-1">
+      <MetadataList>
         <MetaRow
           label={t('compendium.detail.size')}
           value={localizeCompendiumValue(species.size, locale, 'objectSize')}
@@ -858,7 +937,7 @@ export function SpeciesDetail({
           label={t('compendium.detail.speed')}
           value={localizeCompendiumValue(species.speed, locale, 'speed') ?? species.speed}
         />
-      </div>
+      </MetadataList>
       <div className="flex flex-col gap-3">
         <EntryRenderer entries={species.entries} />
       </div>
@@ -876,20 +955,18 @@ export function FeatDetail({ feat, subtitle }: { feat: FeatEntry; subtitle?: str
         subtitle={
           subtitle ??
           t('compendium.detail.featCategory', {
-            category:
-              localizeCompendiumValue(feat.category, locale, 'featCategory') ??
-              feat.category,
+            category: codeLabel(feat.category, locale),
           })
         }
       />
-      <div className="flex flex-col gap-1">
+      <MetadataList>
         {feat.prerequisite && (
           <MetaRow
             label={t('compendium.detail.prerequisite')}
             value={<ClassReferenceText text={feat.prerequisite} />}
           />
         )}
-      </div>
+      </MetadataList>
       <div className="flex flex-col gap-3">
         <EntryRenderer entries={feat.entries} />
       </div>
@@ -906,7 +983,7 @@ export function BackgroundDetail({ background }: { background: BackgroundEntry }
         original={background.englishName}
         subtitle={t('compendium.detail.background')}
       />
-      <div className="flex flex-col gap-1">
+      <MetadataList>
         <MetaRow
           label={t('compendium.detail.abilityScores')}
           value={background.abilityScores}
@@ -925,7 +1002,7 @@ export function BackgroundDetail({ background }: { background: BackgroundEntry }
             value={<ClassReferenceText text={background.feat} />}
           />
         )}
-      </div>
+      </MetadataList>
       <div className="flex flex-col gap-3">
         <EntryRenderer entries={background.entries} />
       </div>
@@ -956,7 +1033,7 @@ export function RuleDetail({ rule, subtitle }: { rule: RuleEntry; subtitle?: str
 }
 
 export function ActionDetail({ action }: { action: ActionEntry }) {
-  const { t } = useT();
+  const { t, locale } = useT();
   return (
     <article className="flex flex-col gap-5">
       <DetailHeader
@@ -964,7 +1041,12 @@ export function ActionDetail({ action }: { action: ActionEntry }) {
         original={action.englishName}
         subtitle={t('compendium.detail.action')}
       />
-      {action.time && <MetaRow label={t('compendium.detail.time')} value={action.time} />}
+      {action.time && (
+        <MetaRow
+          label={t('compendium.detail.time')}
+          value={localizeCompendiumValue(action.time, locale, 'actionTime')}
+        />
+      )}
       <div className="flex flex-col gap-3">
         <EntryRenderer entries={action.entries} />
       </div>
@@ -979,19 +1061,16 @@ export function OptionalFeatureDetail({ feature }: { feature: OptionalFeatureEnt
       <DetailHeader
         title={feature.name}
         original={feature.englishName}
-        subtitle={
-          localizeCompendiumValue(feature.featureType, locale, 'featureType') ??
-          feature.featureType
-        }
+        subtitle={codeLabel(feature.featureType, locale)}
       />
-      <div className="flex flex-col gap-1">
+      <MetadataList>
         {feature.prerequisite && (
           <MetaRow
             label={t('compendium.detail.prerequisite')}
             value={<ClassReferenceText text={feature.prerequisite} />}
           />
         )}
-      </div>
+      </MetadataList>
       <div className="flex flex-col gap-3">
         <EntryRenderer entries={feature.entries} />
       </div>
@@ -1010,7 +1089,7 @@ export function DeityDetail({ deity }: { deity: DeityEntry }) {
           localizeCompendiumValue(deity.pantheon, locale, 'pantheon') ?? deity.pantheon
         }
       />
-      <div className="flex flex-col gap-1">
+      <MetadataList>
         <MetaRow
           label={t('compendium.detail.alignment')}
           value={
@@ -1025,7 +1104,7 @@ export function DeityDetail({ deity }: { deity: DeityEntry }) {
           }
         />
         <MetaRow label={t('compendium.detail.symbol')} value={deity.symbol} />
-      </div>
+      </MetadataList>
       <div className="flex flex-col gap-3">
         <EntryRenderer entries={deity.entries} />
       </div>
@@ -1098,7 +1177,7 @@ export function ItemDetail({
         original={item.englishName}
         subtitle={subtitle ?? itemSubtitle}
       />
-      <div className="flex flex-col gap-1">
+      <MetadataList>
         <MetaRow
           label={t('compendium.detail.damage')}
           value={localizeCompendiumValue(item.damage, locale, 'damage') ?? item.damage}
@@ -1124,7 +1203,7 @@ export function ItemDetail({
         )}
         <MetaRow label={t('compendium.detail.weight')} value={item.weight} />
         <MetaRow label={t('compendium.detail.value')} value={item.value} />
-      </div>
+      </MetadataList>
       {entries.length > 0 && (
         <div className="flex flex-col gap-3">
           <EntryRenderer entries={entries} />
@@ -1132,7 +1211,7 @@ export function ItemDetail({
       )}
       {item.variant && (
         <section className="flex flex-col gap-3 border-t border-ink-800 pt-4">
-          <h2 className="font-display text-lg font-bold text-ember-400">
+          <h2 className="text-ember-400 section-title">
             {t('compendium.detail.variantData')}
           </h2>
           {hasItemVariantData(item.variant) ? (
@@ -1157,18 +1236,20 @@ function ProgressionTable({
   const featureCol = table.headers.indexOf('Features');
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="font-display text-xl font-bold text-ember-400">
+      <h2 className="text-ember-400 section-title">
         {t('compendium.detail.progression')}
       </h2>
-      <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-left text-sm">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label={t('common.tableScroll')}
+        className="table-scroll"
+      >
+        <table className="data-table">
           <thead>
             <tr className="bg-ink-950/60">
               {table.headers.map((header) => (
-                <th
-                  key={header}
-                  className="whitespace-nowrap border-b border-ink-700 px-2 py-1 font-semibold text-ink-50"
-                >
+                <th scope="col" key={header} className="whitespace-nowrap font-semibold">
                   {parseMarkup(header, locale)}
                 </th>
               ))}
@@ -1183,10 +1264,7 @@ function ProgressionTable({
                   className="align-top odd:bg-ink-950 even:bg-ink-800/60"
                 >
                   {row.map((cell, cellIndex) => (
-                    <td
-                      key={cellIndex}
-                      className="border-b border-ink-800 px-2 py-1 text-ink-200"
-                    >
+                    <td key={cellIndex} className="">
                       {parseMarkup(
                         cellIndex === featureCol && merged ? merged : cell,
                         locale,
@@ -1203,7 +1281,11 @@ function ProgressionTable({
   );
 }
 
-type MergedFeature = ClassFeature & { sub: string; subclass?: ClassSubclass };
+type MergedFeature = ClassFeature & {
+  sub: string;
+  subclass?: ClassSubclass;
+  privateArt?: boolean;
+};
 
 type ViewMode = 'default' | 'recent' | 'all' | 'homebrew';
 
@@ -1248,23 +1330,25 @@ function ArtificerSubclassComparison({ cls }: { cls: ClassEntry }) {
       className="flex flex-col gap-3"
       aria-labelledby="artificer-subclass-comparison"
     >
-      <h2
-        id="artificer-subclass-comparison"
-        className="font-display text-xl font-bold text-ember-400"
-      >
+      <h2 id="artificer-subclass-comparison" className="text-ember-400 section-title">
         {t('compendium.classDetail.subclassComparison')}
       </h2>
-      <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-left text-sm">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label={t('common.tableScroll')}
+        className="table-scroll"
+      >
+        <table className="data-table">
           <thead>
             <tr className="bg-ink-950/60">
-              <th className="border-b border-ink-700 px-2 py-2 font-semibold text-ink-50">
+              <th scope="col" className="font-semibold">
                 {t('compendium.classDetail.subclass')}
               </th>
-              <th className="border-b border-ink-700 px-2 py-2 font-semibold text-ink-50">
+              <th scope="col" className="font-semibold">
                 {t('compendium.classDetail.subclassRole')}
               </th>
-              <th className="border-b border-ink-700 px-2 py-2 font-semibold text-ink-50">
+              <th scope="col" className="font-semibold">
                 {t('compendium.classDetail.subclassPlaystyle')}
               </th>
             </tr>
@@ -1275,16 +1359,13 @@ function ArtificerSubclassComparison({ cls }: { cls: ClassEntry }) {
                 key={subclass.key}
                 className="align-top odd:bg-ink-950 even:bg-ink-800/60"
               >
-                <th
-                  scope="row"
-                  className="whitespace-nowrap px-2 py-2 font-semibold text-ink-50"
-                >
+                <th scope="row" className="whitespace-nowrap font-semibold">
                   {subclass.name}
                 </th>
-                <td className="px-2 py-2 text-ink-200">
+                <td className="">
                   {t(`compendium.classDetail.subclasses.${subclass.key}.role`)}
                 </td>
-                <td className="px-2 py-2 text-ink-200">
+                <td className="">
                   {t(`compendium.classDetail.subclasses.${subclass.key}.playstyle`)}
                 </td>
               </tr>
@@ -1298,18 +1379,35 @@ function ArtificerSubclassComparison({ cls }: { cls: ClassEntry }) {
 
 function SubclassImage({ subclass }: { subclass: ClassSubclass }) {
   const openLightbox = useLightbox((state) => state.open);
+  const privateArt = useContext(PrivateArtwork);
   if (!subclass.image) return null;
-  return (
-    <img
-      src={imageUrl(subclass.image)}
-      alt={subclass.name}
-      loading="lazy"
-      onClick={() => openLightbox(imageUrl(subclass.image!), subclass.name)}
-      onError={(event) => {
-        event.currentTarget.style.display = 'none';
+  const render = (url: string) => (
+    <a
+      href={url}
+      className="artwork-trigger"
+      aria-label={subclass.name}
+      onClick={(event) => {
+        event.preventDefault();
+        openLightbox(url, subclass.name);
       }}
-      className="h-auto max-h-80 max-w-full cursor-zoom-in rounded-lg border border-ink-700 object-contain"
-    />
+    >
+      <img
+        src={url}
+        referrerPolicy={privateArt ? 'no-referrer' : undefined}
+        alt={subclass.name}
+        loading="lazy"
+
+        onError={(event) => {
+          event.currentTarget.style.display = 'none';
+        }}
+        className="h-auto max-h-80 max-w-full cursor-zoom-in rounded-lg border border-ink-700 object-contain"
+      />
+    </a>
+  );
+  return privateArt ? (
+    <HomebrewArtwork src={subclass.image}>{render}</HomebrewArtwork>
+  ) : (
+    render(imageUrl(subclass.image))
   );
 }
 
@@ -1325,26 +1423,27 @@ export function ClassDetail({
   selectedSubclassId?: string;
 }) {
   const { t } = useT();
-  const { params } = useUrlSearchState();
+  const privateArt = useContext(PrivateArtwork);
+  const { params, update } = useUrlSearchState();
+  const locale = useLocale();
   const navigate = useNavigate();
   const { id: routeClassId, subclass: routeSubclassId } = useParams<{
     id?: string;
     subclass?: string;
   }>();
   const [selected, setSelected] = useState<string[]>([]);
-  const [viewMode, setViewMode] = useState<ViewMode>('default');
+  const requestedMode = params.get('subclassMode');
+  const viewMode: ViewMode =
+    requestedMode === 'all' || requestedMode === 'recent' || requestedMode === 'homebrew'
+      ? requestedMode
+      : 'default';
+  const subclassSearch = params.get('subclassSearch') ?? '';
   const [showSourceLabels, setShowSourceLabels] = useState(true);
 
   const homebrewEntries = useHomebrewStore((s) => s.entries);
   const homebrewSubclasses = useMemo(
-    () =>
-      homebrewEntries
-        .filter(
-          (e): e is Extract<typeof e, { kind: 'subclass' }> =>
-            e.kind === 'subclass' && e.className.toLowerCase() === cls.name.toLowerCase(),
-        )
-        .map((e) => e.subclass),
-    [homebrewEntries, cls.name],
+    () => homebrewSubclassesFor(homebrewEntries, cls),
+    [homebrewEntries, cls],
   );
 
   const allSubclasses = useMemo(
@@ -1430,9 +1529,10 @@ export function ClassDetail({
 
   const visibleSubclasses = useMemo(() => {
     if (viewMode === 'all') {
-      return [...cls.subclasses].sort(
+      return [...cls.subclasses, ...homebrewSubclasses].sort(
         (a, b) =>
-          a.name.localeCompare(b.name) || sourceRank(a.source) - sourceRank(b.source),
+          a.name.localeCompare(b.name, locale) ||
+          sourceRank(a.source) - sourceRank(b.source),
       );
     }
     const base = [...groups.values()].map((group) =>
@@ -1442,7 +1542,7 @@ export function ClassDetail({
     for (const subclass of requestedSubclasses) {
       if (!list.some((entry) => subKey(entry) === subKey(subclass))) list.push(subclass);
     }
-    return list.sort((a, b) => a.name.localeCompare(b.name));
+    return list.sort((a, b) => a.name.localeCompare(b.name, locale));
   }, [
     viewMode,
     groups,
@@ -1450,20 +1550,37 @@ export function ClassDetail({
     cls.source,
     homebrewSubclasses,
     requestedSubclasses,
+    locale,
   ]);
 
+  const searchedSubclasses = visibleSubclasses.filter((sub) =>
+    normalizeSearchText(
+      `${sub.name} ${sub.englishName ?? ''} ${sourceAbbrev(sub.source)}`,
+    ).includes(normalizeSearchText(subclassSearch)),
+  );
+
   const allSelected =
-    visibleSubclasses.length > 0 &&
-    visibleSubclasses.every((s) => selected.includes(subKey(s)));
+    searchedSubclasses.length > 0 &&
+    searchedSubclasses.every((s) => selected.includes(subKey(s)));
   const toggleSelectAll = () =>
-    syncSelection(allSelected ? [] : visibleSubclasses.map(subKey));
+    syncSelection(
+      allSelected
+        ? selected.filter((key) => !searchedSubclasses.some((sub) => subKey(sub) === key))
+        : [...new Set([...selected, ...searchedSubclasses.map(subKey)])],
+    );
   const pickRandom = () => {
     const subclass =
-      visibleSubclasses[Math.floor(Math.random() * visibleSubclasses.length)];
+      searchedSubclasses[Math.floor(Math.random() * searchedSubclasses.length)];
     if (subclass) syncSelection([subKey(subclass)]);
   };
 
-  const selectedSubs = visibleSubclasses.filter((s) => selected.includes(subKey(s)));
+  const selectedSubs = allSubclasses
+    .filter((s) => selected.includes(subKey(s)))
+    .sort(
+      (a, b) =>
+        a.name.localeCompare(b.name, locale) ||
+        sourceRank(a.source) - sourceRank(b.source),
+    );
 
   const featuresByLevel = new Map<number, string[]>();
   const addLevel = (level: number, name: string) => {
@@ -1477,6 +1594,7 @@ export function ClassDetail({
   const merged: MergedFeature[] = [
     ...cls.features.map((f) => ({ ...f, sub: '' })),
     ...selectedSubs.flatMap((sub) => {
+      const privateArt = homebrewSubclasses.includes(sub);
       const context =
         sub.image || sub.lore?.length
           ? [
@@ -1486,10 +1604,14 @@ export function ClassDetail({
                 entries: [],
                 sub: sub.name,
                 subclass: sub,
+                privateArt,
               },
             ]
           : [];
-      return [...context, ...sub.features.map((f) => ({ ...f, sub: sub.name }))];
+      return [
+        ...context,
+        ...sub.features.map((f) => ({ ...f, sub: sub.name, privateArt })),
+      ];
     }),
   ].sort((a, b) => {
     const level = a.level - b.level;
@@ -1513,10 +1635,7 @@ export function ClassDetail({
       )}
       {cls.id === 'artificer' && (
         <section className="flex flex-col gap-2" aria-labelledby="class-overview">
-          <h2
-            id="class-overview"
-            className="font-display text-xl font-bold text-ember-400"
-          >
+          <h2 id="class-overview" className="text-ember-400 section-title">
             {t('compendium.classDetail.overview')}
           </h2>
           <p className="leading-relaxed text-ink-200">
@@ -1546,18 +1665,25 @@ export function ClassDetail({
 
       {cls.id === 'artificer' && <ArtificerSubclassComparison cls={cls} />}
 
-      {cls.subclasses.length > 0 && (
-        <div className="flex flex-col gap-2">
+      {allSubclasses.length > 0 && (
+        <div data-print-hide className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm font-semibold text-ink-300">
               {t('compendium.classDetail.subclassPrompt', { title: cls.subclassTitle })}
             </p>
-            <div className="flex items-center gap-1">
-              <select
+            <div className="flex flex-wrap items-center gap-1">
+              <Select
                 value={viewMode}
-                onChange={(e) => setViewMode(e.target.value as ViewMode)}
+                onChange={(e) =>
+                  update(
+                    {
+                      subclassMode: e.target.value === 'default' ? null : e.target.value,
+                    },
+                    true,
+                  )
+                }
                 aria-label={t('compendium.classDetail.viewLabel')}
-                className="rounded-md border border-ink-700 bg-ink-900 px-2 py-1 text-xs text-ink-200 focus:border-arcane-500 focus:outline-none"
+                className="max-w-full"
               >
                 <option value="default">{t('compendium.classDetail.viewDefault')}</option>
                 <option value="recent">{t('compendium.classDetail.viewRecent')}</option>
@@ -1567,74 +1693,84 @@ export function ClassDetail({
                     {t('compendium.classDetail.viewHomebrew')}
                   </option>
                 )}
-              </select>
-              <button
+              </Select>
+              <Button
                 type="button"
                 onClick={toggleSelectAll}
                 aria-label={t('compendium.classDetail.selectAllLabel')}
                 aria-pressed={allSelected}
-                className={[
-                  'rounded p-1.5 transition-colors',
-                  allSelected
-                    ? 'bg-arcane-700 text-ink-50'
-                    : 'text-ink-400 hover:bg-ink-800 hover:text-ink-50',
-                ].join(' ')}
+                size="sm"
+                iconOnly
+                variant={allSelected ? 'primary' : 'secondary'}
               >
                 <CheckSquare size={15} />
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
                 onClick={pickRandom}
+                disabled={searchedSubclasses.length === 0}
                 aria-label={t('compendium.classDetail.pickRandomLabel')}
-                className="rounded p-1.5 text-ink-400 transition-colors hover:bg-ink-800 hover:text-ink-50"
+                variant="ghost"
+                size="sm"
+                iconOnly
               >
                 <Shuffle size={15} />
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
                 onClick={() => syncSelection([])}
                 aria-label={t('compendium.classDetail.resetSelectionLabel')}
-                className="rounded p-1.5 text-ink-400 transition-colors hover:bg-ink-800 hover:text-ink-50"
+                variant="ghost"
+                size="sm"
+                iconOnly
               >
                 <RotateCcw size={15} />
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
                 onClick={() => setShowSourceLabels((v) => !v)}
                 aria-label={t('compendium.classDetail.toggleSourceLabelsLabel')}
                 aria-pressed={showSourceLabels}
-                className={[
-                  'rounded p-1.5 transition-colors',
-                  showSourceLabels
-                    ? 'bg-arcane-700 text-ink-50'
-                    : 'text-ink-400 hover:bg-ink-800 hover:text-ink-50',
-                ].join(' ')}
+                size="sm"
+                iconOnly
+                variant={showSourceLabels ? 'primary' : 'secondary'}
               >
                 <Tag size={15} />
-              </button>
+              </Button>
             </div>
           </div>
+          <SearchField
+            label={t('compendium.catalog.subclassSearch')}
+            placeholder={t('compendium.catalog.subclassSearch')}
+            value={subclassSearch}
+            onChange={(event) =>
+              update({ subclassSearch: event.target.value || null }, true)
+            }
+            onClear={() => update({ subclassSearch: null }, true)}
+          />
+          <p role="status" className="text-sm text-ink-400">
+            {t('compendium.catalog.subclassCount', {
+              count: selected.length,
+              total: searchedSubclasses.length,
+            })}
+          </p>
           <div className="flex flex-wrap gap-2">
-            {visibleSubclasses.map((sub) => {
+            {searchedSubclasses.map((sub) => {
               const key = subKey(sub);
               const active = selected.includes(key);
               return (
-                <button
+                <ToggleChip
                   key={key}
                   type="button"
                   onClick={() => toggle(key)}
-                  aria-pressed={active}
-                  className={[
-                    'rounded-full border px-3 py-1 text-sm transition-colors',
-                    active
-                      ? 'border-arcane-500 bg-arcane-700 text-ink-50'
-                      : 'border-ink-700 bg-ink-900 text-ink-200 hover:bg-ink-800',
-                  ].join(' ')}
+                  active={active}
                 >
                   {showSourceLabels
-                    ? `${sub.name} (${sourceAbbrev(sub.source)})`
+                    ? sub.name.endsWith(`(${sourceAbbrev(sub.source)})`)
+                      ? sub.name
+                      : `${sub.name} (${sourceAbbrev(sub.source)})`
                     : sub.name}
-                </button>
+                </ToggleChip>
               );
             })}
           </div>
@@ -1642,7 +1778,7 @@ export function ClassDetail({
       )}
 
       <section className="flex flex-col gap-4">
-        <h2 className="font-display text-xl font-bold text-ember-400">
+        <h2 className="text-ember-400 section-title">
           {t('compendium.classDetail.features')}
         </h2>
         {merged.map((feature, index) => (
@@ -1661,15 +1797,17 @@ export function ClassDetail({
               )}
               {feature.name}
             </h3>
-            {feature.subclass && (
-              <>
-                <SubclassImage subclass={feature.subclass} />
-                {feature.subclass.lore && (
-                  <EntryRenderer entries={feature.subclass.lore} />
-                )}
-              </>
-            )}
-            {feature.entries.length > 0 && <EntryRenderer entries={feature.entries} />}
+            <PrivateArtwork.Provider value={privateArt || Boolean(feature.privateArt)}>
+              {feature.subclass && (
+                <>
+                  <SubclassImage subclass={feature.subclass} />
+                  {feature.subclass.lore && (
+                    <EntryRenderer entries={feature.subclass.lore} />
+                  )}
+                </>
+              )}
+              {feature.entries.length > 0 && <EntryRenderer entries={feature.entries} />}
+            </PrivateArtwork.Provider>
           </div>
         ))}
       </section>
@@ -1694,7 +1832,7 @@ function SectionGroup({
   return (
     <section className="flex flex-col gap-3">
       {title && (
-        <h2 className="border-b border-ember-500/40 pb-1 font-display text-lg font-bold text-ember-400">
+        <h2 className="border-b border-ember-500/40 pb-1 text-ember-400 section-title">
           {title}
         </h2>
       )}
@@ -1727,17 +1865,22 @@ export function MonsterDetail({ monster }: { monster: MonsterEntry }) {
     [t('compendium.detail.abbrCha'), monster.cha],
   ] as const;
 
-  const crText = monster.crDisplay || monster.cr;
+  const crText =
+    localizeCompendiumValue(monster.crDisplay || monster.cr, locale, 'crDisplay') ??
+    (monster.crDisplay || monster.cr);
   const crMatch = crText.match(/^([^ (]+)(.*)$/);
   const habitat = monster._englishHabitat ?? monster.habitat;
 
   return (
     <article className="flex flex-col gap-4">
       <header>
-        <h1 className="font-display text-2xl font-bold text-ink-50">
-          {monster.name}{' '}
-          <OriginalName name={monster.englishName} className="ml-2 text-lg" />
-        </h1>
+        <div className="flex flex-wrap items-center gap-2">
+          <h1 className="text-ink-50 detail-title">
+            {monster.name}{' '}
+            <OriginalName name={monster.englishName} className="ml-2 text-lg" />
+          </h1>
+          <DetailBadges />
+        </div>
         <p className="text-sm italic text-ink-300">
           {localizedSize && (
             <RulesLink rule="size">
@@ -1759,9 +1902,10 @@ export function MonsterDetail({ monster }: { monster: MonsterEntry }) {
           )}
         </p>
       </header>
+      <DetailArtwork />
 
-      <div className="flex flex-col gap-3 rounded-lg border border-ink-700 bg-ink-900 p-4">
-        <div className="flex flex-col gap-1">
+      <div className="statblock flex flex-col gap-3 rounded-lg border border-ink-700 bg-ink-900 p-4">
+        <MetadataList>
           <MetaRow label={t('compendium.detail.ac')} value={monster.ac} />
           <RollableRow
             label={t('compendium.detail.initiative')}
@@ -1777,7 +1921,7 @@ export function MonsterDetail({ monster }: { monster: MonsterEntry }) {
               localizeCompendiumValue(monster.speed, locale, 'speed') ?? monster.speed
             }
           />
-        </div>
+        </MetadataList>
 
         <dl className="grid grid-cols-6 gap-2 border-y border-ink-700 py-3 text-center">
           {abilities.map(([label, score]) => {
@@ -1800,12 +1944,19 @@ export function MonsterDetail({ monster }: { monster: MonsterEntry }) {
           })}
         </dl>
 
-        <div className="flex flex-col gap-1">
+        <MetadataList>
           <RollableRow
             label={t('compendium.detail.savingThrows')}
-            value={monster.saves}
+            value={
+              localizeCompendiumValue(monster.saves, locale, 'saves') ?? monster.saves
+            }
           />
-          <RollableRow label={t('compendium.detail.skills')} value={monster.skills} />
+          <RollableRow
+            label={t('compendium.detail.skills')}
+            value={
+              localizeCompendiumValue(monster.skills, locale, 'skills') ?? monster.skills
+            }
+          />
           <MetaRow
             label={t('compendium.detail.vulnerabilities')}
             value={
@@ -1881,7 +2032,7 @@ export function MonsterDetail({ monster }: { monster: MonsterEntry }) {
               </Link>
             </p>
           )}
-        </div>
+        </MetadataList>
       </div>
 
       <SectionGroup sections={monster.traits} />
@@ -1897,7 +2048,7 @@ export function MonsterDetail({ monster }: { monster: MonsterEntry }) {
       />
       {monster.legendaryActions.length > 0 && (
         <section className="flex flex-col gap-3">
-          <h2 className="border-b border-ember-500/40 pb-1 font-display text-lg font-bold text-ember-400">
+          <h2 className="border-b border-ember-500/40 pb-1 text-ember-400 section-title">
             {t('compendium.detail.legendaryActions')}
           </h2>
           {monster.legendaryIntro && (
@@ -1919,7 +2070,7 @@ export function MonsterDetail({ monster }: { monster: MonsterEntry }) {
       )}
       {monster.lairActions.length > 0 && (
         <section className="flex flex-col gap-2">
-          <h2 className="border-b border-ember-500/40 pb-1 font-display text-lg font-bold text-ember-400">
+          <h2 className="border-b border-ember-500/40 pb-1 text-ember-400 section-title">
             {t('compendium.detail.lairActions')}
           </h2>
           <EntryRenderer entries={monster.lairActions} />
@@ -1927,7 +2078,7 @@ export function MonsterDetail({ monster }: { monster: MonsterEntry }) {
       )}
       {monster.regionalEffects.length > 0 && (
         <section className="flex flex-col gap-2">
-          <h2 className="border-b border-ember-500/40 pb-1 font-display text-lg font-bold text-ember-400">
+          <h2 className="border-b border-ember-500/40 pb-1 text-ember-400 section-title">
             {t('compendium.detail.regionalEffects')}
           </h2>
           <EntryRenderer entries={monster.regionalEffects} />
@@ -1941,15 +2092,19 @@ export function ConditionDetail({ condition }: { condition: ConditionEntry }) {
   const { locale } = useT();
   return (
     <article className="flex flex-col gap-5">
-      <header className="flex items-center gap-3">
-        <h1 className="font-display text-2xl font-bold text-ink-50">
-          {condition.name}{' '}
-          <OriginalName name={condition.englishName} className="ml-2 text-lg" />
-        </h1>
-        <span className="rounded-full border border-ink-600 px-2 py-0.5 text-xs uppercase tracking-wide text-ink-300">
+      <header className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <h1 className="text-ink-50 detail-title">
+            {condition.name}{' '}
+            <OriginalName name={condition.englishName} className="ml-2 text-lg" />
+          </h1>
+          <DetailBadges />
+        </div>
+        <span className="badge ">
           {localizeCompendiumValue(condition.kind, locale, 'conditionKind')}
         </span>
       </header>
+      <DetailArtwork />
       <div className="flex flex-col gap-3">
         <EntryRenderer entries={condition.entries} />
       </div>
@@ -2010,7 +2165,7 @@ export function LanguageDetail({ language }: { language: LanguageEntry }) {
             language.languageType,
         })}
       />
-      <div className="flex flex-col gap-1">
+      <MetadataList>
         <MetaRow
           label={t('compendium.detail.script')}
           value={
@@ -2028,7 +2183,10 @@ export function LanguageDetail({ language }: { language: LanguageEntry }) {
             ) ?? language.typicalSpeakers
           }
         />
-      </div>
+      </MetadataList>
+      {language.entries.length === 0 && (
+        <p className="text-sm text-ink-400">{t('compendium.catalog.noDescription')}</p>
+      )}
       {language.entries.length > 0 && (
         <div className="flex flex-col gap-3">
           <EntryRenderer entries={language.entries} />
@@ -2072,7 +2230,7 @@ export function FacilityDetail({ facility }: { facility: FacilityEntry }) {
             facility.facilityType,
         })}
       />
-      <div className="flex flex-col gap-1">
+      <MetadataList>
         <MetaRow label={t('compendium.detail.level')} value={facility.level} />
         <MetaRow
           label={t('compendium.detail.prerequisite')}
@@ -2090,7 +2248,7 @@ export function FacilityDetail({ facility }: { facility: FacilityEntry }) {
             localizeCompendiumValue(facility.orders, locale, 'orders') ?? facility.orders
           }
         />
-      </div>
+      </MetadataList>
       <div className="flex flex-col gap-3">
         <EntryRenderer entries={facility.entries} />
       </div>
@@ -2110,7 +2268,7 @@ export function RecipeDetail({ recipe }: { recipe: RecipeEntry }) {
           recipe.recipeType
         }
       />
-      <div className="flex flex-col gap-1">
+      <MetadataList>
         <MetaRow
           label={t('compendium.detail.serves')}
           value={
@@ -2121,7 +2279,7 @@ export function RecipeDetail({ recipe }: { recipe: RecipeEntry }) {
           label={t('compendium.detail.diet')}
           value={localizeCompendiumValue(recipe.diet, locale, 'diet') ?? recipe.diet}
         />
-      </div>
+      </MetadataList>
       <div className="flex flex-col gap-3">
         <EntryRenderer entries={recipe.entries} />
       </div>
@@ -2152,11 +2310,11 @@ export function ObjectDetail({ object }: { object: ObjectEntry }) {
           .filter(Boolean)
           .join(' ')}
       />
-      <div className="flex flex-col gap-3 rounded-lg border border-ink-700 bg-ink-900 p-4">
-        <div className="flex flex-col gap-1">
+      <div className="statblock flex flex-col gap-3 rounded-lg border border-ink-700 bg-ink-900 p-4">
+        <MetadataList>
           <MetaRow label={t('compendium.detail.ac')} value={object.ac} />
           <MetaRow label={t('compendium.detail.hp')} value={object.hp} />
-        </div>
+        </MetadataList>
         <dl className="grid grid-cols-6 gap-2 border-y border-ink-700 py-3 text-center">
           {abilities.map(([label, score]) => (
             <div key={label}>
@@ -2167,7 +2325,7 @@ export function ObjectDetail({ object }: { object: ObjectEntry }) {
             </div>
           ))}
         </dl>
-        <div className="flex flex-col gap-1">
+        <MetadataList>
           <MetaRow
             label={t('compendium.detail.immunities')}
             value={
@@ -2175,7 +2333,7 @@ export function ObjectDetail({ object }: { object: ObjectEntry }) {
             }
           />
           <MetaRow label={t('compendium.detail.senses')} value={object.senses} />
-        </div>
+        </MetadataList>
       </div>
       <SectionGroup title={t('compendium.detail.actions')} sections={object.actions} />
     </article>
@@ -2255,14 +2413,14 @@ export function CharOptionDetail({ option }: { option: CharOptionEntry }) {
           option.optionType
         }
       />
-      <div className="flex flex-col gap-1">
+      <MetadataList>
         {option.prerequisite && (
           <MetaRow
             label={t('compendium.detail.prerequisite')}
             value={<ClassReferenceText text={option.prerequisite} />}
           />
         )}
-      </div>
+      </MetadataList>
       <div className="flex flex-col gap-3">
         <EntryRenderer entries={option.entries} />
       </div>
@@ -2271,7 +2429,7 @@ export function CharOptionDetail({ option }: { option: CharOptionEntry }) {
 }
 
 export function TableDetail({ table }: { table: TableEntry }) {
-  const { t, locale } = useT();
+  const { t } = useT();
   return (
     <article className="flex flex-col gap-4">
       <DetailHeader
@@ -2279,35 +2437,16 @@ export function TableDetail({ table }: { table: TableEntry }) {
         original={table.englishName}
         subtitle={t('compendium.detail.table')}
       />
-      <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-left text-sm text-ink-200">
-          {table.colLabels.length > 0 && (
-            <thead>
-              <tr className="bg-ink-950/60">
-                {table.colLabels.map((label, index) => (
-                  <th
-                    key={index}
-                    className="border-b border-ink-700 px-2 py-1 font-semibold text-ink-50"
-                  >
-                    {parseMarkup(label, locale)}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-          )}
-          <tbody>
-            {table.rows.map((row, rowIndex) => (
-              <tr key={rowIndex} className="odd:bg-ink-950 even:bg-ink-800/60">
-                {row.map((cell, cellIndex) => (
-                  <td key={cellIndex} className="border-b border-ink-800 px-2 py-1">
-                    {typeof cell === 'string' ? parseMarkup(cell, locale) : ''}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <EntryRenderer
+        entries={[
+          {
+            type: 'table',
+            caption: table.caption,
+            colLabels: table.colLabels,
+            rows: table.rows,
+          },
+        ]}
+      />
     </article>
   );
 }
@@ -2324,6 +2463,30 @@ export function DeckDetail({ deck }: { deck: DeckEntry }) {
       <div className="flex flex-col gap-3">
         <EntryRenderer entries={deck.entries} />
       </div>
+      {deck.cards?.length ? (
+        <section className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-ember-400 section-title">
+              {t('compendium.detail.deckCardList')}
+            </h2>
+            <Link to={`/dm/decks?deck=${deck.id}`} className="document-link">
+              {t('compendium.detail.drawCards')}
+            </Link>
+          </div>
+          <ul className="flex flex-col gap-4">
+            {deck.cards.map((card, index) => (
+              <li key={`${card.name}-${index}`} className="flex flex-col gap-2">
+                <h3 className="font-display text-lg font-semibold text-ink-50">
+                  {card.name}
+                </h3>
+                {card.entries.length > 0 && (
+                  <EntryRenderer entries={card.entries} headingLevel={4} />
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </article>
   );
 }

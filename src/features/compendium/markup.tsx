@@ -1498,7 +1498,7 @@ function localizePolishTitle(text: string): string | undefined {
     return undefined;
   }
   let changes = 0;
-  const localized = trimmed.replace(/[\p{L}][\p{L}'’-]*/gu, (word) => {
+  const localized = trimmed.replace(/[\p{L}][\p{L}''-]*/gu, (word) => {
     const value = POLISH_TITLE_WORDS[word.toLowerCase()];
     if (value === undefined) return word;
     changes += 1;
@@ -1594,7 +1594,7 @@ function bookReference(
       key={key}
       to={{
         pathname: `/books/${book.id}${chapterPath}`,
-        ...(parts[3] ? { hash: bookAnchorHash(undefined, display) } : {}),
+        ...(parts[3] ? { hash: bookAnchorHash(undefined, parts[3]) } : {}),
       }}
       className="text-arcane-300 underline decoration-arcane-500/50 underline-offset-2 hover:text-arcane-200"
       data-reference-type={tag}

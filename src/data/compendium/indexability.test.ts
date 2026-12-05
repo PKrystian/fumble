@@ -1,38 +1,49 @@
 import { describe, expect, it } from 'vitest';
 import {
-  isCompendiumEntryIndexable,
+  compendiumPrintingSeo as printingSeo,
   isCompendiumSubclassIndexable,
 } from './indexability';
 
+const compendiumPrintingSeo = (
+  item: Parameters<typeof printingSeo>[0],
+  siblings: Parameters<typeof printingSeo>[1],
+  category = 'spells',
+) => printingSeo(item, siblings, category);
+
 const entry = (
   id: string,
-  options: Partial<Parameters<typeof isCompendiumEntryIndexable>[0]> = {},
-) => ({ id, name: 'Acid Splash', source: 'PHB', ...options });
+  options: Partial<Parameters<typeof compendiumPrintingSeo>[0]> & {
+    entries?: string[];
+  } = {},
+) => ({ id, name: 'Acid Splash', source: 'PHB', srd: true, ...options });
 
 describe('compendium entry indexability', () => {
   it('indexes visible entries', () => {
-    expect(isCompendiumEntryIndexable(entry('acid-splash-phb', { hidden: false }))).toBe(
-      true,
-    );
+    expect(
+      compendiumPrintingSeo(entry('acid-splash-phb', { hidden: false }), []),
+    ).toEqual({ indexable: true });
   });
 
-  it('indexes hidden entries with another printing', () => {
+  it('keeps hidden entries with another printing out of search indexes', () => {
     expect(
-      isCompendiumEntryIndexable({
-        ...entry('acid-splash-phb', { hidden: true }),
-        hidden: true,
-        otherVersions: [{ id: 'acid-splash-xphb', source: 'XPHB' }],
-      }),
-    ).toBe(true);
+      compendiumPrintingSeo(
+        {
+          ...entry('acid-splash-phb', { hidden: true }),
+          hidden: true,
+          otherVersions: [{ id: 'acid-splash-xphb', source: 'XPHB' }],
+        },
+        [],
+      ),
+    ).toEqual({ indexable: false });
   });
 
   it('keeps hidden entries without another printing out of search indexes', () => {
-    expect(isCompendiumEntryIndexable(entry('acid-splash-phb', { hidden: true }))).toBe(
-      false,
+    expect(compendiumPrintingSeo(entry('acid-splash-phb', { hidden: true }), [])).toEqual(
+      { indexable: false },
     );
   });
 
-  it('keeps same-source aliases out while indexing one canonical printing', () => {
+  it('keeps same-source aliases out of search indexes', () => {
     const first = entry('oghma-phb', {
       hidden: true,
       name: 'Oghma',
@@ -49,19 +60,84 @@ describe('compendium entry indexability', () => {
         { id: 'oghma', source: 'FRHoF' },
       ],
     });
-    expect(isCompendiumEntryIndexable(first, [first, second])).toBe(true);
-    expect(isCompendiumEntryIndexable(second, [first, second])).toBe(false);
+    expect(compendiumPrintingSeo(first, [first, second]).indexable).toBe(false);
+    expect(compendiumPrintingSeo(second, [first, second]).indexable).toBe(false);
     expect(
-      isCompendiumEntryIndexable(second, [
-        first,
-        { ...entry('oghma', { name: 'Oghma' }) },
-      ]),
-    ).toBe(false);
+      compendiumPrintingSeo(second, [first, { ...entry('oghma', { name: 'Oghma' }) }]),
+    ).toEqual({ indexable: false });
   });
 
-  it('keeps duplicate subclass routes under a hidden parent out of indexes', () => {
-    expect(isCompendiumSubclassIndexable({ hidden: true }, true)).toBe(false);
-    expect(isCompendiumSubclassIndexable({ hidden: true }, false)).toBe(true);
-    expect(isCompendiumSubclassIndexable({ hidden: false }, true)).toBe(true);
+  it('consolidates an identical printing and keeps changed core rules independent', () => {
+    const modern = entry('acid-splash', { source: 'XPHB', entries: ['New rules'] });
+    const older = entry('acid-splash-phb', {
+      hidden: true,
+      otherVersions: [{ id: modern.id, source: modern.source }],
+      entries: ['New rules'],
+    });
+    expect(compendiumPrintingSeo(older, [modern])).toEqual({
+      indexable: false,
+      canonicalId: modern.id,
+    });
+    const changed = { ...older, entries: ['Original rules'] };
+    expect(compendiumPrintingSeo(changed, [modern])).toEqual({ indexable: true });
+    expect(compendiumPrintingSeo(changed, [modern], 'deities')).toEqual({
+      indexable: false,
+    });
+    const oldItem = { ...older, variant: { source: 'DMG' } };
+    const modernItem = { ...modern, variant: { source: 'XDMG' } };
+    expect(compendiumPrintingSeo(oldItem, [modernItem], 'items')).toEqual({
+      indexable: false,
+    });
+    expect(compendiumPrintingSeo({ ...changed, source: 'TCE' }, [modern])).toEqual({
+      indexable: false,
+    });
+    expect(compendiumPrintingSeo({ ...changed, source: 'DMG' }, [modern])).toEqual({
+      indexable: false,
+    });
+    const reprint = entry('acid-splash-tce', { source: 'TCE', entries: ['Other rules'] });
+    expect(
+      compendiumPrintingSeo(
+        {
+          ...older,
+          otherVersions: [
+            { id: reprint.id, source: reprint.source },
+            { id: modern.id, source: modern.source },
+          ],
+        },
+        [reprint, { ...modern, hidden: true }],
+      ),
+    ).toEqual({ indexable: false });
+  });
+
+  it('indexes only entries from the SRD', () => {
+    expect(compendiumPrintingSeo(entry('acid-splash-xphb', { srd: false }), [])).toEqual({
+      indexable: false,
+    });
+    expect(
+      compendiumPrintingSeo(entry('acid-splash-phb', { srd: false, hidden: true }), []),
+    ).toEqual({ indexable: false });
+  });
+
+  it('indexes only SRD subclasses and skips duplicate routes under a hidden parent', () => {
+    const subclass = 'champion-xphb';
+    expect(
+      isCompendiumSubclassIndexable({ hidden: true, srd: true }, true, subclass),
+    ).toBe(false);
+    expect(
+      isCompendiumSubclassIndexable({ hidden: true, srd: true }, false, subclass),
+    ).toBe(true);
+    expect(
+      isCompendiumSubclassIndexable({ hidden: false, srd: true }, true, subclass),
+    ).toBe(true);
+    expect(
+      isCompendiumSubclassIndexable(
+        { hidden: false, srd: true },
+        true,
+        'battle-master-xphb',
+      ),
+    ).toBe(false);
+    expect(
+      isCompendiumSubclassIndexable({ hidden: false, srd: false }, true, subclass),
+    ).toBe(false);
   });
 });

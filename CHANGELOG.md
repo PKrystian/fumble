@@ -4,6 +4,476 @@ All notable user-facing changes will be recorded here.
 
 This project follows Semantic Versioning.
 
+## 1.53.0 - 2026-12-05
+
+- Use hexes on the Battle Map: switch the grid between squares and hexes at any time, with distances, fog, and token sizes that follow the hex grid.
+
+## 1.52.0 - 2026-12-05
+
+- Run fights on the new Battle Map: a grid with tokens from Initiative or added by name, drag or arrow keys to move, a ruler that measures in feet, and your own background image.
+- Hide the map under fog of war and reveal it by painting squares or around a token.
+- Open the player view on a second screen. Players see only the revealed squares, the visible tokens, the round, and whose turn it is.
+
+## 1.51.0 - 2026-12-05
+
+- Track conditions and effects in Initiative: add conditions from a list, give effects a duration in rounds that counts down on its own, and get a reminder for saving throws at the end of a turn. Monsters can concentrate too, and damage reminds you of the Constitution save.
+- Run legendary creatures: legendary actions refresh at the start of the creature's turn, Legendary Resistance is a counter, and a creature in its lair can bring a lair actions entry at initiative 20. All of it comes from the stat block when you add a monster from the Bestiary or the Encounter Builder.
+- Resolve area effects such as Fireball in one step: pick the targets, roll the damage and everyone's saving throws, apply half damage on a success and resistances, and subtract the hit points.
+- Work out crafting time and cost with the 2024 rules for gear, magic items, spell scrolls, and potions of healing in the new Crafting and Downtime tool.
+- Track downtime projects on the new Downtime tab of the character sheet, spend days, move the campaign calendar along, and add the finished item to the inventory.
+
+## 1.50.0 - 2026-12-05
+
+- Multiclass your characters: add more classes on the sheet with their own levels and subclasses. Features, proficiencies, hit dice, and spell slots follow every class, and the sheet warns when a class needs higher ability scores.
+- Level up a chosen class or take a level in a new one from the level up dialog. A level plan picks the class for you.
+- D&D Beyond imports keep every class of a multiclass character instead of moving the others to the notes.
+
+## 1.49.0 - 2026-12-05
+
+- Level up from the character sheet: roll or take average hit points, pick your subclass, raise abilities or take a feat, choose epic boons and fighting styles, see the new features, and update spell slots. A level plan from the Level Planner fills in your choices.
+- Keep companions, familiars, mounts, summons, and Wild Shape or Polymorph forms on the new Companions tab, with their own hit points, stat blocks from the bestiary, and one click to add them to Initiative. Your active form shows in the status bar.
+- Import a character from D&D Beyond on the Data backup page by pasting its character data or choosing the file.
+- Fixed translated subclasses not showing as chosen for characters made in the Character Creator in Polish.
+
+## 1.48.0 - 2026-12-04
+
+- Create a custom background in the Character Creator with the 2024 rules: pick three abilities, an origin feat, two skills, a tool, and your own equipment or 50 GP.
+- Turn any character into an NPC stat block from the character sheet's export menu. The Monster Builder fills in abilities, skills, Armor Class, hit points, weapon attacks, Multiattack, spellcasting, and features, and estimates the challenge rating, ready to save to the bestiary.
+
+## 1.47.0 - 2026-12-04
+
+- Plan real game nights in the new Session Schedule: date, start time, length, place or link, a private plan, and a recap for players. Repeat a session every week, every 2 weeks, or every 4 weeks in one step.
+- See the next session and the days to go, browse a month calendar with planned dates and Session Log entries, and pick a day to read what happened.
+- Link past dates to Session Log entries, create an entry for a date, and copy its summary as the player recap.
+- Share the schedule with players as a link, without your plans, or download the upcoming dates as an .ics file for Google Calendar, Apple Calendar, or Outlook.
+
+## 1.46.0 - 2026-12-04
+
+- Roll initiative with advantage or disadvantage. Each participant keeps an initiative modifier and a roll mode, and the result shows both d20s and the one that counts.
+- Roll for all monsters and NPCs, or for everyone, from the new Initiative rolls window, without opening any stat blocks.
+- Monsters whose traits grant advantage on initiative get it automatically, and their fixed initiative score includes the +5. Characters get it from the Invisible condition or a feature such as Feral Instinct.
+- Changing the roll mode on a fixed stat block score adds or subtracts 5 for you.
+
+## 1.45.0 - 2026-12-04
+
+- Keep the party loot in the new Party Treasury. Send results from the Loot Generator or the Encounter Builder there, or add coins and items yourself.
+- Split the loot: share coins evenly among the chosen characters, decide who gets each item, and hand everything out to the character sheets in one step.
+- Send each player a loot link. They open it, pick their character, and the coins and items are added to their own sheet without any account or server.
+- Roll treasure for an encounter in the Encounter Builder, either individual treasure or a hoard for the party level.
+
+## 1.44.0 - 2026-12-04
+
+- Roll weapon attacks from the character sheet. Equipped weapons appear under Attacks with their attack bonus, damage, and a critical damage roll, next to an Unarmed Strike.
+- Track charges on magic items, such as a Wand of Magic Missiles, and restore them with the Dawn button on the sheet or for the whole party on the DM screen, rolling the regained charges for you.
+- Put items in containers like a Backpack or a Bag of Holding and see the carried weight, including coins, against the carrying capacity.
+- Give items bonuses to Armor Class, saving throws, attack, or damage without homebrew. Magic items added from the Compendium fill these in from their description.
+- Add boons, blessings, and supernatural gifts to a character from the Compendium or the Features tab.
+- Fix the text color of the offline notice.
+
+## 1.43.0 - 2026-12-04
+
+- Use Fumble without internet. Pages and data you open are kept for offline use, and the new Offline use section on Data backup downloads the tools, the compendium, the books, and the wiki ahead of a session, with sizes, progress, and a way to remove them again.
+- See when you are offline, and reload when a new version of Fumble is ready instead of being switched mid-session.
+- Update the privacy policy to describe the offline copies kept in the browser.
+
+## 1.42.0 - 2026-12-04
+
+- Show the turn order to players on a second monitor or a TV with the new player screen in Initiative. It updates as you run combat, shows who acts now and next in large type, and switches to full screen.
+- Choose what players see: exact hit points or a status for player characters, Unhurt, Wounded, Bloodied, or Down for monsters, and conditions. Armor class and exact monster hit points never appear.
+- Hide a participant from players, for example an ambush, and reveal it when it joins the fight.
+
+## 1.41.0 - 2026-12-04
+
+- Add spells, items, and feats to a character straight from the Compendium. Pick the character, set the quantity for items, and jump to the right tab of the sheet afterwards.
+- Choose what a character concentrates on from their concentration spells instead of typing it. Taking damage while concentrating asks for a Constitution saving throw with the right DC, and concentration ends at 0 hit points or when the character becomes incapacitated.
+- Track conditions and exhaustion on the character sheet with one click. Active effects appear in the sheet's status bar, on the DM screen, and when adding the character to Initiative.
+- Track limited uses such as Rage or Channel Divinity in a new panel; rests restore them.
+- Mark attuned items in the inventory, with a warning above three.
+
+## 1.40.0 - 2026-12-04
+
+- Generate a whole encounter in the Encounter Calculator: pick a style (mixed group, one strong monster, leader with minions, or horde) and get monsters that fill the budget for the party and target difficulty, from the current search and habitat. Leaders get minions of the same kind, and named characters from adventures stay out unless you include them.
+- Align the content, language, and reading buttons in the sidebar to the left, like the search field and the menu.
+
+## 1.39.0 - 2026-12-04
+
+- Add a Character Creator for D&D 2024: choose a class and starting level, a background with its ability score increases, and a species with its size, lineage, skill, or origin feat. Generate scores with the standard array, point buy, 4d6 rolls, or by hand, with suggested scores for each class. Pick class skills, starting equipment from your class and background, languages, cantrips, and prepared spells, then review everything before the sheet is created with hit points, spell slots, spells, inventory, gold, and languages filled in.
+- New Character now opens the creator; a blank sheet is still one click away.
+- Add reading settings for every page: the Atkinson Hyperlegible or OpenDyslexic font, larger text up to 150%, and wider letter and line spacing.
+- The character sheet can set maximum hit points to the average for the level, and a long rest now restores all spent Hit Point Dice, as in the 2024 rules.
+- Translate the lair XP in Polish challenge ratings.
+
+## 1.38.0 - 2026-12-04
+
+- Split the DM screen into tabs such as Combat, Travel, or Town. Rename, reorder, and remove tabs; each tab keeps its own panels and columns.
+- Add rule cheat sheets to the DM screen: short summaries of turns, actions, cover, grappling, movement, dying, concentration, travel pace, light, jumping, hazards, objects, influence, DCs, improvised damage, and resting, in English and Polish. Show or hide each one, reorder them, rename the panel, and write your own cheat sheets next to them.
+- Rules tab sets up a ready tab with combat, exploration, and social cheat sheets in one click.
+
+## 1.37.0 - 2026-12-04
+
+- Add Monster Cards: print poker-size cards for any creature in the bestiary, including your homebrew, or save them as PDF. Each card shows the AC, initiative, hit points, speed, challenge rating, and ability scores at a glance, and long stat blocks continue on extra cards.
+- Add every creature of a saved encounter at once, sort the cards by challenge rating, or open them straight from a bestiary entry or the Encounter Calculator.
+- Translate the lair XP in Polish challenge ratings.
+
+## 1.36.0 - 2026-12-04
+
+- Add NPCs: keep every character your party meets with species, role, location, faction, status, and attitude toward the party, plus appearance, voice and mannerisms, personality, motivation, and a secret for the DM. Each field can roll a ready idea in English or Polish.
+- Link an NPC to a bestiary stat block, to other NPCs as family, rivals, or employers, and record meetings with the date from the Campaign Calendar. Search and filter NPCs by faction and status.
+- The Faction Tracker lists the NPCs of each faction and can add new ones, the Name Generator can save any name as an NPC, and NPCs can be shared by link without their secrets.
+- Fix searching names that start with a capital Ł in the Damage Calculator monster search.
+
+## 1.35.0 - 2026-12-04
+
+- Add Session Zero tools: rate 23 common topics and your own as Fine, Ask first, Veil, or Line, write notes for the group, and send your answers to the DM with a share link.
+- The DM sees every answer combined, with the strictest rating for each topic and how many players gave it, and can copy a summary for the group chat.
+- Set campaign expectations for tone, character death, conflict between characters, the balance of combat, social interaction, and exploration, the safety tools in use, house rules, and schedule. Table cards show the X-Card, Rewind, Pause, and Fast forward full screen.
+
+## 1.34.0 - 2026-12-04
+
+- Add the Faction Tracker: keep the guilds, cults, noble houses, and secret societies of your campaign with leaders, headquarters, goals, members, and relations between factions.
+- Track the party's standing with each faction from Hostile to Allied and its renown with named ranks. Every change can carry a reason and is written to the faction's history with the date from the Campaign Calendar.
+- Follow faction plans with goal clocks of 4 to 12 segments, and run a faction turn that rolls for every unfinished clock. Factions can be shared with a link.
+
+## 1.33.0 - 2026-12-04
+
+- Add share links: send a character, spellbook, level plan, saved encounter, random table, shop, Damage Calculator setup, or Monster Builder draft to someone else as a link. The data travels inside the link itself, so nothing is uploaded and no account is needed.
+- Opening a share link shows what was shared and adds a copy to your own tools only after you confirm. Shared shops open directly in the Shop and Tavern Generator.
+
+## 1.32.0 - 2026-12-04
+
+- Add the Campaign Calendar: track the in-game date and time with the Calendar of Harptos, the Galifar Calendar, the Gregorian calendar, or a custom calendar with your own months, weekdays, moon cycle, and year suffix. Advance by an hour, a Long Rest, a day, a week, or any amount, or set the date directly.
+- Plan events, sessions, deadlines, and journeys on any day, see upcoming and past events, and follow seasons and moon phases.
+- Roll the daily weather for the climate and season with its rules effects, and plan journeys on foot, mounted, or by ship or airship with travel time, supplies, and forced march saves. Starting a journey records it and moves the calendar to the arrival time.
+
+## 1.31.0 - 2026-12-04
+
+- Add the Damage Calculator: average damage per round against a target, with hit and critical hit chances, advantage, disadvantage, Elven Accuracy, Halfling Luck, expanded critical ranges, extra critical dice, damage on a miss, and Great Weapon Fighting or Elemental Adept dice.
+- Saving throw attacks use the target's save bonus with half damage on a success, automatic hits cover spells like Magic Missile, and once-per-turn damage such as Sneak Attack is added to the first hit. Resistance, vulnerability, and target hit points show how many rounds it takes to drop the target.
+- Compare up to four setups in a table and a chart against AC 10 to 25, and add monster attacks from the bestiary or weapon attacks from the Compendium.
+- Fix Polish monster action names that showed a leftover placeholder instead of the recharge note, such as Fire Breath of red dragons and hell hounds.
+
+## 1.30.0 - 2026-12-04
+
+- Add the Shop and Tavern Generator for Dungeon Masters: magic item shops, a scriptorium with spell scrolls, alchemists, blacksmiths and armorers, general stores, and taverns with lodging, meals, house specials, drinks, patrons, rumors, and entertainment.
+- Stock follows the settlement size, the party level, and the surroundings: larger settlements and higher levels unlock rarer magic items and higher spell scroll levels, and coastal, mountain, forest, desert, arctic, arcane, holy, and criminal settings favor fitting items and spells.
+- Prices use the 2024 rules for magic items and spell scrolls, with bargain or expensive shops. The scriptorium filters scrolls by class, level, and name, shows what a wizard pays to copy each spell, and links to spell cards. Save shops to keep them and track what is left in stock.
+
+## 1.29.0 - 2026-12-04
+
+- Add the Monster Builder for Dungeon Masters: build a creature stat block with hit dice, Armor Class, ability scores, saving throws, traits, actions, bonus actions, reactions, and legendary actions, with a live preview in the print style.
+- Calculate challenge rating with the Dungeon Master's Guide (2014) method from hit points, Armor Class, damage per round, and attack bonus or save DC, including resistances, flying, saving throw proficiencies, Magic Resistance, and Legendary Resistance.
+- Add attacks with a helper that works out the attack bonus and average damage, start from any creature in the bestiary, and save monsters as homebrew so they appear in the compendium, the encounter builder, and the print view.
+
+## 1.28.0 - 2026-12-03
+
+- Print any compendium entry or save it as PDF in a layout styled after The Homebrewery, on a white page: spells, items, feats, rules, classes, species, and every other category. Creatures print as framed stat blocks. Choose A4 or US Letter and one or two columns.
+- Add Spell Cards: print spell cards or save them as PDF, adding every spell from a spellbook or picking spells by name. Long spells shrink to fit and continue on extra cards. Spellbooks and spell entries in the compendium link straight to their cards.
+- Add Polish letters to the print fonts so Polish text prints in the same typefaces as English.
+
+## 1.27.0 - 2026-12-03
+
+- Add the Level Planner: plan a character from level 1 to 20 one level at a time, with single class or multiclass builds for D&D 2024 or 2014. Each level shows the class features gained, average hit points, proficiency bonus, spell slots, and extra class table columns, with a notes field for feats and choices.
+- Pick a subclass for each class to see its features, get a notice with the multiclassing rules when taking a new class, and create a spellbook for the planned build with one click.
+- Level plans are kept in this browser, included in full backups, and can be backed up and restored on their own on the data page.
+
+## 1.26.0 - 2026-12-03
+
+- Add the DM Screen, a page of panels for running a session: initiative with the current turn and Next turn, the party with AC, hit points, passive Perception, Insight, and Investigation, and spell save DC, quick dice, conditions with their rules, pinned compendium entries such as spells, monsters, or rules, a random table, and notes.
+- Add, reorder, and remove panels, choose one to three columns, and restore the default layout. The layout and its notes are kept in this browser.
+
+## 1.25.0 - 2026-12-03
+
+- Add Random Tables for Dungeon Masters: build your own tables for encounters, loot, names, or rumors, set the weight of each row or use dice such as 2d6, and roll once or several times with one click. Rows can roll dice with [[2d6]] and roll on another table with [[@Table name]], and the last twenty results are kept.
+- Paste rows as text with optional ranges such as 01-50, copy a table as text, reorder rows, and start from example tables that build tavern names.
+- Save any rollable table from the compendium or the books to your own tables with one click.
+- Random tables are kept in this browser, included in full backups, and can be backed up and restored on their own on the data page.
+
+## 1.24.0 - 2026-12-03
+
+- Add Bastions under Player, a tracker for D&D 2024 bastions. Create a bastion for a character, choose special facilities up to the limit for its level with their space and hirelings, add or enlarge basic facilities with their cost and time, and keep notes for each facility.
+- Take bastion turns: issue each special facility one of its orders, or give the whole bastion the Maintain order to roll a bastion event. Events roll their own details, remove or add Bastion Defenders, shut down facilities for the next turn, and ask for decisions such as paying for an extraordinary opportunity or sending defenders to answer a request for aid. Defensive walls reduce the attack dice.
+- Bastions are kept in this browser, included in full backups, and can be backed up and restored on their own on the data page.
+- Facilities in the data now include their level, spaces, hirelings, and orders as structured fields, and the bastion event and order rules are available in English and Polish.
+
+## 1.23.0 - 2026-12-03
+
+- Add the Backstory Generator under Player: roll a character's parents, birthplace, siblings, family, childhood home and memories, the reasons for their background and class, and life events with the This Is Your Life tables, including follow-up rolls such as the cause of death or a crime and its punishment. Choose the race, background, class, and age or leave them random, copy the result as text, or add it to a character's notes.
+- Add the Name Generator for Dungeon Masters: generate one to twenty names from the name tables of each species, with an optional clan or family name, and copy one name or all of them.
+- Add Card Decks for Dungeon Masters: draw from the Deck of Many Things, the Tarokka deck, and other decks with card art and text. Drawn cards leave the deck until it is shuffled, unless the card returns to the deck, and the last thirty draws are kept in this browser.
+- List the cards of each deck on its Compendium page with a link to draw from it. The cards of the Deck of Many Things (2024) are translated into Polish.
+
+## 1.22.0 - 2026-12-03
+
+- Add the Ability Score Generator under Player: roll scores with any number of dice (4d6 dropping the lowest by default, with an optional bonus, extra scores, and rerolling ones), assign the standard array, buy scores with points and a custom budget, or type them in.
+- Add D&D 2024 background bonuses (+2 and +1, or +1 to all three) and other bonuses for 2014 species, feats, or rewards, with totals, modifiers, and a warning above 20.
+- Use the generated scores on a character from the generator or with From the generator on the character sheet, with a preview of the changes and an undo on the sheet.
+
+## 1.21.0 - 2026-12-03
+
+- Add multiclassing to spellbooks: add more classes with their own subclass, level, and spellcasting modifier. The character level sets the proficiency bonus, every spellcasting class gets its own save DC, attack, and limits, and shared spell slots follow the Multiclass Spellcaster table of D&D 2024 or 2014.
+- Assign each spell in a spellbook to one of its classes or keep it as an extra spell that is always prepared and does not count toward limits. Browse the spell list of every class in the book.
+- Adjust spell slots and Pact Magic of a spellbook, for example a slot granted by the DM or one spent permanently on crafting. The change stays when the level or class changes.
+- Add a spell to a spellbook from its Compendium page. The version of the book's edition is added.
+- Show the D&D 2024 Multiclassing rules and other generated 5etools rules in the Compendium, including Weapon Mastery Properties and Dungeon Master's Guide 2024 rules, with Polish translations. The 2014 versions stay available as other printings.
+- Fix numbers missing from Compendium tables, such as the 2014 Multiclass Spellcaster table.
+- Spellbooks saved before this version are migrated automatically.
+
+## 1.20.0 - 2026-12-03
+
+- Add sound effects to the Soundboard: save fragments of YouTube videos with a start and an optional end time and play them over the music. Each click layers another effect, and the start time can be read from the link.
+- Loop a fragment until it is stopped, for example rain or a storm behind the music.
+- Set the effects volume separately from the music and stop every effect with one action.
+- Add a music volume slider to the Soundboard player, so the volume no longer has to be set in the small YouTube player. Both volumes are remembered in this browser.
+- Include sound effects in soundboard backups on the Data backup page and keep both volumes in full backups.
+
+## 1.19.1 - 2026-12-02
+
+- Update dependencies, including TypeScript 7.0, jsdom 31, Vite 8.4, Vitest 5.1, Prettier 3.10, Tailwind CSS 4.3.5, lucide-react 1.86, zustand 5.1, DOMPurify 3.5.1, and React 19.3.1.
+- Type-check with the native TypeScript 7 compiler. typescript-eslint keeps using the TypeScript 6.0 compatibility package until it supports TypeScript 7.
+- Remove the React Router audit exception because the installed release is no longer affected.
+
+## 1.19.0 - 2026-12-02
+
+- Add Spellbooks under Player: keep the spells of a character for D&D 2024 or 2014 with its class, subclass, level, and spellcasting modifier. Each book shows the save DC, spell attack, proficiency bonus, cantrip and prepared or known spell limits, the wizard spellbook size, and spell slots with Pact Magic, short rests, and long rests.
+- List spells granted by class and subclass features as always prepared. They do not count toward limits and can be hidden and shown again.
+- Browse the spell list of the class in each book, filter it by name and level, and add or remove spells with one action.
+- Download and restore spellbooks on the Data backup page. Full backups count and validate them.
+- Create spellbooks for the Fumble homebrew Witch and Apothecary classes, with their own spell lists, and choose Fumble subclasses such as the Great Serpent patron for official classes.
+- Show the Witch covens and other Fumble subclass spell lists in the Compendium subclass filter, with subclass names translated into Polish.
+- List Compendium spells from cantrips to 9th level by default. Sorting by name is still available.
+- Update React Router to 7.18.7 and cross-spawn to 7.1.2 to fix reported security advisories.
+
+## 1.18.0 - 2026-11-21
+
+- Build the wiki from several Obsidian vaults at once by repeating `--input`, so a separate setting vault no longer replaces the other campaigns.
+- Add a wiki settings note per campaign: hide pages by default, mask the names of hidden pages in links, facts and map pins, and keep a list of revealed keys.
+- Reveal pages and `:::locked` blocks with keys. Adding a key to the settings note publishes every page and block that uses it.
+- Write private parts as Obsidian callouts: `> [!secret]`, `> [!dm]` and `> [!locked|key]`. Empty callouts from templates are left out.
+- Never publish Obsidian `%% comments %%`, folders starting with `_`, or plugin blocks such as statblocks, encounters, dice and Dataview queries. Inline dice rolls become plain formulas.
+- Read Obsidian property lists for tags, aliases, reveal keys and facts. Links to an alias or a heading of a page now resolve, and embedded notes become links instead of broken images.
+- List the pages that became visible or stopped being published after each build.
+
+## 1.17.1 - 2026-11-14
+
+- Fix older Compendium printing metadata, mobile filter controls, and E2E selectors after page announcements were added.
+
+## 1.17.2 - 2026-11-15
+
+- Expand the ability scores panel before editing core stats in the mobile end-to-end test.
+
+## 1.17.0 - 2026-11-14
+
+- Download or restore the data of a single tool on the Data backup page: characters, session journal, soundboard, initiative, encounters, loot, and personal Homebrew. Tool pages now show only their saved status and recovery actions. Character import and Export all moved there from the Characters page.
+- See the date of the last full backup and how much browser storage is in use, with a warning when it is almost full.
+- Protect the session journal: opening it no longer writes, an unreadable journal is kept until you replace it, and a journal changed in another tab is never overwritten without your choice. Unsaved sessions are included in full backups.
+- Follow changes made in another tab in loot, encounters, the soundboard, saved rolls, and roll history.
+- Recover from a page that fails to load with a localized screen that offers a reload, the home page, and a data backup. Fumble reloads once on its own after an update.
+- Use the search palette with a screen reader: results are announced and Enter always opens the highlighted result.
+- Search from the mobile header, return home from the logo, and open the Compendium from the menu. Page changes are announced and focus moves to the new content.
+- Return focus to the language and edition buttons after closing their lists with Escape.
+- Use one name for each destination in the menu and on its page: Characters, Encounter Builder, and in Polish Postacie, Zaklęcia, Pochodzenia, and Kreator starć.
+- Show quotations in a bordered block instead of an edge strip, and use the shared buttons on the missing page and in storage and search notices.
+- Ask search engines to index only Fumble tools, Fumble's own content, and Compendium entries from the SRD 5.2 in both languages. Books and entries outside the SRD stay available but are marked noindex and left out of the sitemap.
+- Keep Compendium filters, sorting, and the random entry action on one row in every category, center the delete action in loot history, and use the standard label size for menu sections.
+
+## 1.16.0 - 2026-11-13
+
+- Continue from the home page: recently edited characters, the last book, the session journal, a running initiative, and an encounter draft. New browsers get a short Start here section.
+- Search from the home page on any screen, and find Fumble tools and pages in the search palette by name or description in both languages.
+- Use compact home navigation on phones, with descriptions on large screens, a Compendium card, and a separate Backgrounds icon.
+- See a small, dismissible reminder on the home page when local data has had no full backup for 30 days. It never blocks the page.
+- Keep the Skip to content link from shifting the layout, and mark the current menu item without an edge strip.
+
+## 1.15.0 - 2026-11-12
+
+- Search, filter, sort, and page saved characters. Duplicate or export a single character, export all characters, and undo deletions.
+- Preview character imports and full backups before writing. Import duplicates as copies unless replacement is chosen, and apply a panel layout only on request.
+- Keep manual speed, saving throw, and proficiency changes. Class, species, and background data synchronize only after those choices or the level change, with named restore actions.
+- Track hit points with validated amounts, temporary hit points, death saves, hit dice, and short and long rests that summarize their effects.
+- Roll checks, saves, skills, and initiative from the sheet into the shared roll dock and history. Keep armor class, hit points, inspiration, and the roll mode in a sticky status bar.
+- Use keyboard tabs with the selected tab in the URL, a panel layout menu, and collapsible panels on narrow screens.
+- Track coins, group spells by level, filter prepared spells, mark concentration, and open entries in the compendium. Synchronized features are read-only and can be copied.
+- Fill PDF character sheets with Polish characters and localized class, species, and background names, and correct the 2024 sheet field mapping.
+- Protect unreadable character storage and changes from other tabs. Retry failed writes and include unsaved characters in full backups.
+
+## 1.14.0 - 2026-11-10
+
+- Browse personal Homebrew with bilingual search, filters, sorting, and pagination.
+- Edit entries and subclass features in keyboard-accessible dialogs and undo deletions.
+- Preview imports and scoped restores, report skipped entries and duplicates, and preserve artwork and identifiers in backups.
+- Protect unreadable storage and changes from other tabs. Retry failed writes and include pending Homebrew changes in full backups.
+- Validate imported entries and preserve both languages when changing the source language.
+- Open local subclasses directly in either language. Load remote Homebrew artwork on request and adjust local crops with the keyboard.
+
+## 1.13.0 - 2026-11-10
+
+- Browse books and adventures with localized search, sorting, compact filters, and a preserved return to the catalog.
+- Jump through chapters and sections on mobile and desktop, with stable links across languages and clear approximate source jumps.
+- Read large books in chapter batches and recover from unavailable content, translations, or covers.
+- Resume reading with local history and preferences included in Fumble backups.
+
+## 1.12.0 - 2026-11-09
+
+- Keep turn controls visible, announce the active participant, and allow stable tie reordering.
+- Continue in order after removing the active participant. Confirm removals and offer undo.
+- Validate and edit combatant stats, distinguish missing values from zero, and preview additions from characters, the Bestiary, and the encounter builder.
+- Search and filter saved characters, and jump to a participant without changing the queue.
+- Protect unreadable initiative data and changes made in other tabs. Retry failed writes and include changes still in memory in backups.
+- Preview and restore initiative backups without replacing other Fumble data.
+
+## 1.11.0 - 2026-11-09
+
+- Save the encounter draft locally and keep a library of named encounters with duplication.
+- Validate party groups and distinguish missing XP from zero XP. Support lair XP and random creatures within the remaining budget.
+- Browse and sort the creature catalog by localized and original name, habitat, and challenge rating with shared edition and Homebrew settings.
+- Keep totals and controls readable on narrow screens and restore keyboard focus after roster changes.
+- Include encounters in full backups, preview encounter-only restores, and recover drafts after storage failures.
+- Preview and append encounter creatures to Initiative while retaining the current round and turn.
+
+## 1.10.0 - 2026-11-09
+
+- Preserve loot settings and the latest fifty named rewards across navigation, refresh, modes, and languages.
+- Use canonical item metadata, matching Polish and English rarity pools, and the selected content edition.
+- Skip incomplete homebrew without changing it, require opt-in for unranked rarities, and validate party levels and counts.
+- Search, filter, sort, and select saved party members in bounded, paginated lists with wrapping names and default party-only selection.
+- Keep original reward parameters during item rerolls, display sources and attunement requirements, and choose concrete variant bases.
+- Total coins and valuables, optionally divide them with an explicit remainder, and copy or download complete rewards.
+- Report local save failures, retry writes, preserve unreadable storage, and export current in-memory loot data.
+- Include loot in general backups and preview scoped loot restores that preserve all other application data.
+- Add distinct loading, empty, and error states, keyboard focus recovery, and localized result announcements.
+
+## 1.9.0 - 2026-11-08
+
+- Search localized and original soundtrack names, sort independently, browse fifty cards per page, and mark favorites.
+- Edit track names, YouTube videos and playlists, and categories with explicit save and cancel.
+- Confirm named deletions with initial Cancel focus and undo, preserving tracks when removing categories.
+- Report local save failures, retry writing, export current in-memory data, and preserve unreadable original storage.
+- Validate soundboard identifiers and category references, migrate existing libraries, and restore scoped backups without replacing other Fumble data.
+- Keep a compact visible YouTube player with loading, playing, paused, blocked, and error states and stop playback when removing its track.
+- Add keyboard reordering, named move actions, localized announcements, wrapping cards, and usable forms at 320 px.
+
+## 1.8.0 - 2026-11-08
+
+- Search campaign pages by title and content, filter categories, and browse fifty results per page with URL state.
+- Keep campaign introductions visible on mobile and add a keyboard-accessible page catalog and article contents.
+- Preserve localized article links, native new-tab actions, readable facts, and empty campaign states.
+- Publish complete sanitized wiki articles and campaign navigation in static HTML, including the Chult map.
+- Validate private Obsidian blocks before publication, omit local vault paths, and publish only referenced player-visible assets.
+- Show local map draft save failures, retry saving, download the current draft, and protect unsaved navigation and deletion.
+- Add keyboard map panning, single-stop hex navigation, and page scrolling over the map at base zoom.
+- Explain the campaign content language when using the English interface.
+
+## 1.7.1 - 2026-11-08
+
+- Remove decorative left-edge accents from selected list rows and document the shared selection style.
+- Inset dropdown chevrons consistently across the application and reserve space between labels and icons.
+
+## 1.7.0 - 2026-11-08
+
+- Add named campaign context collections that can be shared across sessions, edited, and included in AI prompts and exports.
+- Organize session notes, transcripts, and summaries into separate views with campaign metadata, content search, filtering, sorting, and pagination.
+- Bind transcription callbacks, queued audio, language, and elapsed time to the session where capture started.
+- Add speech mode selection, recoverable transcription failures, pending fragment counts, and safe navigation while finishing capture.
+- Edit, search, add, delete, and restore transcript fragments, with optional follow mode and incremental reading.
+- Preview and copy selected content or download TXT and Markdown files with optional campaign context.
+- Report local save failures, retry saving, and download an emergency backup from current in-memory data.
+- Preserve existing sessions and include campaign context collections in versioned backups.
+- Update privacy information for campaign context, summaries, and local speech recognition choices.
+
+## 1.6.0 - 2026-11-07
+
+- Organize the footer into project, discovery, and help links with accessible touch targets.
+- Add a localized site map linking every Compendium catalog and a local release history generated from this changelog.
+- Render complete legal documents, the site map, and release history in static HTML before JavaScript loads.
+- Clarify local data retention, unencrypted backups, external connection triggers, licensing, and reporting channels.
+- Add named legal references, document-specific revision dates, and SRD 5.2 attribution.
+
+## 1.5.0 - 2026-11-07
+
+- Browse the full Compendium in the application with paginated cards and optional description search.
+- Add searchable, collapsible facets with result counts, stable values across languages, removable unavailable selections, and mobile-safe dialog actions.
+- Add category-specific filters and numeric sorting for prices, weights, distances, durations, levels, speed, and card counts.
+- Remove empty metadata panels and inherit missing subspecies mechanics only from the matching source printing.
+- Repair translated collection identifiers, category codes, selected Polish names, and missing translated source sections.
+- Unify table rolls, percentile 00 handling, structured cells, result announcements, and navigation among multiple tables.
+- Add subclass search and persistent view modes, article contents, unique anchors, proportional artwork, and a return link to the Fumble library.
+
+## 1.4.0 - 2026-11-07
+
+- Sort the Fumble homebrew library by localized names or content types and browse fifty entries per page.
+- Search names, subtitles, campaign labels, prerequisites, and card excerpts, prioritizing name matches.
+- Add card excerpts, subclass labels, compact mobile filters, and accessible result counts and recovery actions.
+- Separate library browsing from Compendium visibility settings and fix clipped dialog actions on narrow screens.
+
+## 1.3.1 - 2026-11-07
+
+- Use the damage type color for the full panel border instead of a left accent.
+- List physical damage types first and sort the remaining labels in the selected language.
+
+## 1.3.0 - 2026-11-07
+
+- Build mixed damage rolls from named sources with all thirteen damage types and target defenses.
+- Show individual dice, kept and discarded results, arithmetic, and damage before and after defenses.
+- Save, edit, and undo removal of roll recipes, preserving existing saved rolls.
+- Keep the last fifty rolls in local storage and backups, with details, copying, and consistent rerolls.
+- Add bounded expression validation, pool quantity controls, examples, and accessible inline results.
+- Keep the result dock compact on other tools and avoid overlaying the dice page.
+
+## 1.2.133 - 2026-11-07
+
+- Preview backup contents and creation dates before replacing local data.
+- Offer a current-data download before restore and require acknowledgement for empty backups.
+- Validate stored data structures and versions, explain import and export errors, and fix keyboard file selection.
+- Show local data counts and explain how to move backups between browsers and devices.
+
+## 1.2.132 - 2026-11-07
+
+- Let dice roll modes wrap on narrow screens with wider system fonts.
+- Check English and Polish mode controls at 320 pixels with wider text.
+
+## 1.2.131 - 2026-11-07
+
+- Fix Polish data loading and book navigation after punctuation replacements.
+- Keep reference previews within their length limit when using three plain dots.
+- Check all shipped JSON assets for syntax errors in the test suite.
+
+## 1.2.130 - 2026-11-07
+
+- Unify page layouts, typography, controls, filters, tables, badges, and legal documents.
+- Improve mobile navigation, character editing, keyboard focus, and failed artwork layouts.
+- Give static catalogs the application navigation and footer while keeping their readable HTML.
+- Document interface rules and check theme tokens, control sizing, and contrast in CI.
+
+## 1.2.129 - 2026-11-07
+
+- Update React, Transformers, development tooling, and GitHub Actions dependencies.
+
+## 1.2.128 - 2026-11-06
+
+- Show full stat blocks without waiting for artwork or downloading the full bestiary.
+- Render complete book chapters with their tables and headings in static HTML.
+- Link published entries to source and attribution information and let DMs add a creature directly to initiative.
+
+## 1.2.127 - 2026-11-06
+
+- Preserve search metadata and readable fallback pages while compendium and book data loads or fails to load.
+- Index distinct core rules printings and consolidate identical printings under their preferred address.
+- Add browsable static catalogs, cleaner internal links, and edition labels based on each entry's source.
+- Make the initiative tracker discoverable and link creatures to the encounter builder.
+- Update locked dependencies to clear the high and critical advisories reported by CI.
+
+## 1.2.126 - 2026-09-25
+
+- Kept duplicate compendium printings and repeated book chapters available while marking non-canonical routes noindex and removing them from sitemaps.
+
+## 1.2.125 - 2026-09-23
+
+- Corrected Polish compendium metadata without allowing translated values to change game mechanics.
+- Restored missing creature and vehicle movement modes, senses, languages, hit points, saving throws, skills, and item values.
+- Added metadata integrity checks and safe dependency updates.
+- Updated sharp to the patched version required by the dependency audit.
+- Kept optional WASM dependencies complete for clean CI installs.
+
 ## 1.2.124 - 2026-08-28
 
 - Added normal and long ranges to weapon data and removed raw 5etools markup from compendium metadata.

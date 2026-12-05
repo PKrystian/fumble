@@ -1,17 +1,22 @@
+import { Button, IconButton } from '@/features/ui/primitives';
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { RollResultDock } from '@/features/dice/RollResultDock';
 import { ConfirmDialog } from '@/features/ui/ConfirmDialog';
 import { Lightbox } from '@/features/ui/Lightbox';
+import '@/features/ui/readingStore';
 import { useSidebarStore } from '@/features/ui/sidebarStore';
 import { Logo } from '@/features/ui/Logo';
 import { useSearchStore } from '@/features/search/searchStore';
+import { Link } from '@/i18n/path';
+import { stripLocale } from '@/i18n/pathUtils';
 import { useT } from '@/i18n/useT';
 import { LegalFooter } from '@/features/legal/LegalFooter';
 import { revealApp } from '@/seo/prerendered';
 import { STORAGE_ERROR_EVENT } from '@/features/storage/safeStorage';
 import { useDialogFocus } from '@/features/ui/useDialogFocus';
+import { OfflineNotices } from '@/features/offline/OfflineNotices';
 import { Sidebar } from './Sidebar';
 
 const SearchPalette = lazy(() =>
@@ -37,14 +42,20 @@ function StorageNotice() {
       role="alert"
       className="fixed bottom-4 left-4 right-4 z-[90] flex items-center justify-between gap-3 rounded-lg border border-red-400/50 bg-ink-900 p-3 text-sm text-red-200 shadow-xl md:left-auto md:max-w-md"
     >
-      <span>{t('common.storageError')}</span>
-      <button
+      <span>
+        {t('common.storageError')}{' '}
+        <Link to="/data" className="font-medium text-ink-50 underline">
+          {t('home.backupReminder.open')}
+        </Link>
+      </span>
+      <Button
         type="button"
         onClick={() => setVisible(false)}
-        className="shrink-0 rounded-md border border-red-400/50 px-2 py-1 text-red-100 hover:bg-red-400/10"
+        size="sm"
+        className="shrink-0"
       >
         {t('common.close')}
-      </button>
+      </Button>
     </div>
   );
 }
@@ -61,13 +72,21 @@ function classRouteKey(pathname: string): string | undefined {
   return segments[compendiumIndex + 2];
 }
 
+function sectionOf(pathname: string): string {
+  return stripLocale(pathname).rest.split('/')[1] ?? '';
+}
+
 export function AppLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const mobileDialogRef = useDialogFocus(mobileOpen);
+  const mobileDialogRef = useDialogFocus(mobileOpen, () => setMobileOpen(false));
   const collapsed = useSidebarStore((s) => s.collapsed);
   const searchOpen = useSearchStore((s) => s.open);
+  const setSearchOpen = useSearchStore((s) => s.setOpen);
   const location = useLocation();
   const previousPathname = useRef(location.pathname);
+  const announcedPathname = useRef(location.pathname);
+  const initialPathname = useRef(location.pathname);
+  const [announcement, setAnnouncement] = useState('');
   const { t } = useT();
 
   useEffect(() => {
@@ -75,16 +94,10 @@ export function AppLayout() {
   }, [location.pathname]);
 
   useEffect(() => {
-    if (!mobileOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMobileOpen(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [mobileOpen]);
-
-  useEffect(() => {
-    if (!location.pathname.includes('/compendium/')) {
+    if (
+      !location.pathname.includes('/compendium/') &&
+      !/^\/(?:pl\/)?books\/[^/]+/.test(location.pathname)
+    ) {
       revealApp();
     }
   }, [location.pathname]);
@@ -99,23 +112,48 @@ export function AppLayout() {
     )
       return;
 
-    const main = document.getElementById('main-content');
+    const main = document.getElementById('app-scroll');
     if (!main) return;
     main.scrollTop = 0;
     main.scrollLeft = 0;
   }, [location.pathname]);
 
+  useEffect(() => {
+    const previous = announcedPathname.current;
+    if (previous === location.pathname) return;
+    announcedPathname.current = location.pathname;
+    setAnnouncement(document.title);
+    const main = document.getElementById('main-content');
+    const active = document.activeElement;
+    if (
+      main &&
+      (active === document.body ||
+        (sectionOf(previous) !== sectionOf(location.pathname) && !main.contains(active)))
+    )
+      main.focus({ preventScroll: true });
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const observer = new MutationObserver(() => {
+      if (announcedPathname.current !== initialPathname.current)
+        setAnnouncement(document.title);
+    });
+    observer.observe(document.head, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+    });
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="flex h-full">
-      <a
-        href="#main-content"
-        className="sr-only fixed left-3 top-3 z-[100] rounded-md bg-ink-50 px-3 py-2 text-ink-950 focus:not-sr-only"
-      >
+    <div className="flex h-full print:block print:h-auto">
+      <a href="#main-content" className="skip-link">
         {t('common.skipToContent')}
       </a>
       <aside
         className={[
-          'hidden shrink-0 border-r border-ink-700 bg-ink-900 transition-[width] md:block',
+          'hidden shrink-0 border-r border-ink-700 bg-ink-900 transition-[width] md:block print:hidden',
           collapsed ? 'w-16' : 'w-64',
         ].join(' ')}
       >
@@ -139,37 +177,64 @@ export function AppLayout() {
             className="absolute inset-y-0 left-0 w-72 max-w-[80vw] border-r border-ink-700 bg-ink-900 shadow-xl"
           >
             <Sidebar onNavigate={() => setMobileOpen(false)} collapsible={false} />
+            <Button
+              aria-label={t('common.closeMenu')}
+              onClick={() => setMobileOpen(false)}
+              variant="ghost"
+              size="sm"
+              iconOnly
+              className="absolute right-3 top-3"
+            >
+              <X size={20} aria-hidden="true" />
+            </Button>
           </div>
         </div>
       )}
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-3 border-b border-ink-700 bg-ink-900 px-4 py-3 md:hidden">
-          <button
+      <div className="flex min-w-0 flex-1 flex-col print:block">
+        <header className="flex items-center gap-3 border-b border-ink-700 bg-ink-900 px-4 py-3 md:hidden print:hidden">
+          <Button
             type="button"
             aria-label={mobileOpen ? t('common.closeMenu') : t('common.openMenu')}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((open) => !open)}
-            className="rounded-md p-1 text-ink-200 hover:bg-ink-800 hover:text-ink-50"
+            variant="ghost"
+            size="sm"
+            iconOnly
           >
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
-          <span className="flex items-center gap-1.5 font-display text-xl font-black tracking-tight text-ink-50">
+          </Button>
+          <Link
+            to="/"
+            aria-label={t('common.returnHome')}
+            className="flex items-center gap-1.5 rounded-md font-display text-xl font-black tracking-tight text-ink-50"
+          >
             <Logo className="h-7 w-7 text-ink-50" />
             Fumble
-          </span>
+          </Link>
+          <IconButton
+            label={t('search.title')}
+            variant="ghost"
+            size="sm"
+            className="ml-auto"
+            onClick={() => setSearchOpen(true)}
+          >
+            <Search size={20} aria-hidden="true" />
+          </IconButton>
         </header>
 
-        <main
-          id="main-content"
-          className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto"
-          tabIndex={-1}
-        >
-          <div className="flex-1">
-            <Outlet />
-          </div>
+        <div id="app-scroll" className="app-scroll">
+          <main
+            id="main-content"
+            className="flex min-h-min min-w-0 flex-col focus:outline-none print:block"
+            tabIndex={-1}
+          >
+            <div className="flex-1">
+              <Outlet />
+            </div>
+          </main>
           <LegalFooter />
-        </main>
+        </div>
       </div>
 
       {searchOpen && (
@@ -177,10 +242,14 @@ export function AppLayout() {
           <SearchPalette />
         </Suspense>
       )}
+      <p className="sr-only" role="status" aria-live="polite">
+        {announcement}
+      </p>
       <RollResultDock />
       <Lightbox />
       <ConfirmDialog />
       <StorageNotice />
+      <OfflineNotices />
     </div>
   );
 }

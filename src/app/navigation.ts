@@ -1,23 +1,47 @@
 import {
+  Backpack,
   BookMarked,
+  BookOpen,
+  Castle,
   Calculator,
+  CalendarClock,
+  CalendarDays,
+  ChartNoAxesColumnIncreasing,
   CircleAlert,
   Coins,
+  Crosshair,
+  HandCoins,
   Dices,
+  Feather,
+  Flag,
   FlaskConical,
+  Grid3x3,
+  Hammer,
   GraduationCap,
   HardDriveDownload,
+  IdCard,
+  Layers,
+  LayoutDashboard,
+  LibraryBig,
   ListTree,
   Mic,
   MousePointerClick,
   Music,
   Package,
   PawPrint,
+  Route,
+  Skull,
+  Store,
+  SquareStack,
   ScrollText,
   Shield,
+  ShieldCheck,
+  Signature,
+  Table2,
   Sparkles,
   Swords,
   UserRound,
+  UsersRound,
   WandSparkles,
   type LucideIcon,
 } from 'lucide-react';
@@ -34,7 +58,6 @@ export interface NavItem {
 
 export interface NavSection {
   titleKey: string;
-  descriptionKey: string;
   accent: NavAccent;
   items: NavItem[];
 }
@@ -42,7 +65,6 @@ export interface NavSection {
 export const navSections: NavSection[] = [
   {
     titleKey: 'nav.sectionPlayer',
-    descriptionKey: 'home.sections.player',
     accent: 'arcane',
     items: [
       {
@@ -50,6 +72,48 @@ export const navSections: NavSection[] = [
         descriptionKey: 'home.cards.character',
         to: '/character',
         icon: ScrollText,
+      },
+      {
+        labelKey: 'nav.spellbooks',
+        descriptionKey: 'home.cards.spellbooks',
+        to: '/spellbooks',
+        icon: BookOpen,
+      },
+      {
+        labelKey: 'nav.planner',
+        descriptionKey: 'home.cards.planner',
+        to: '/plans',
+        icon: Route,
+      },
+      {
+        labelKey: 'nav.spellCards',
+        descriptionKey: 'home.cards.spellCards',
+        to: '/spell-cards',
+        icon: SquareStack,
+      },
+      {
+        labelKey: 'nav.bastions',
+        descriptionKey: 'home.cards.bastions',
+        to: '/bastions',
+        icon: Castle,
+      },
+      {
+        labelKey: 'nav.crafting',
+        descriptionKey: 'home.cards.crafting',
+        to: '/crafting',
+        icon: Hammer,
+      },
+      {
+        labelKey: 'nav.statgen',
+        descriptionKey: 'home.cards.statgen',
+        to: '/stat-generator',
+        icon: ChartNoAxesColumnIncreasing,
+      },
+      {
+        labelKey: 'nav.backstory',
+        descriptionKey: 'home.cards.backstory',
+        to: '/backstory',
+        icon: Feather,
       },
       {
         labelKey: 'nav.species',
@@ -67,7 +131,7 @@ export const navSections: NavSection[] = [
         labelKey: 'nav.backgrounds',
         descriptionKey: 'home.cards.backgrounds',
         to: '/compendium/backgrounds',
-        icon: BookMarked,
+        icon: Backpack,
       },
       {
         labelKey: 'nav.feats',
@@ -97,7 +161,6 @@ export const navSections: NavSection[] = [
   },
   {
     titleKey: 'nav.sectionRules',
-    descriptionKey: 'home.sections.rules',
     accent: 'teal',
     items: [
       {
@@ -128,9 +191,14 @@ export const navSections: NavSection[] = [
   },
   {
     titleKey: 'nav.sectionDm',
-    descriptionKey: 'home.sections.dm',
     accent: 'violet',
     items: [
+      {
+        labelKey: 'nav.dmScreen',
+        descriptionKey: 'home.cards.dmScreen',
+        to: '/dm/screen',
+        icon: LayoutDashboard,
+      },
       {
         labelKey: 'nav.bestiary',
         descriptionKey: 'home.cards.bestiary',
@@ -144,16 +212,64 @@ export const navSections: NavSection[] = [
         icon: Swords,
       },
       {
+        labelKey: 'nav.battleMap',
+        descriptionKey: 'home.cards.battleMap',
+        to: '/dm/battle-map',
+        icon: Grid3x3,
+      },
+      {
         labelKey: 'nav.encounterCr',
         descriptionKey: 'home.cards.encounter',
         to: '/dm/encounter',
         icon: Calculator,
       },
       {
+        labelKey: 'nav.monsterBuilder',
+        descriptionKey: 'home.cards.monsterBuilder',
+        to: '/dm/monster-builder',
+        icon: Skull,
+      },
+      {
+        labelKey: 'nav.monsterCards',
+        descriptionKey: 'home.cards.monsterCards',
+        to: '/dm/monster-cards',
+        icon: IdCard,
+      },
+      {
         labelKey: 'nav.lootGenerator',
         descriptionKey: 'home.cards.loot',
         to: '/dm/loot',
         icon: Coins,
+      },
+      {
+        labelKey: 'nav.treasury',
+        descriptionKey: 'home.cards.treasury',
+        to: '/dm/treasury',
+        icon: HandCoins,
+      },
+      {
+        labelKey: 'nav.shops',
+        descriptionKey: 'home.cards.shops',
+        to: '/dm/shops',
+        icon: Store,
+      },
+      {
+        labelKey: 'nav.names',
+        descriptionKey: 'home.cards.names',
+        to: '/dm/names',
+        icon: Signature,
+      },
+      {
+        labelKey: 'nav.decks',
+        descriptionKey: 'home.cards.decks',
+        to: '/dm/decks',
+        icon: Layers,
+      },
+      {
+        labelKey: 'nav.tables',
+        descriptionKey: 'home.cards.tables',
+        to: '/dm/tables',
+        icon: Table2,
       },
       {
         labelKey: 'nav.soundboard',
@@ -165,7 +281,6 @@ export const navSections: NavSection[] = [
   },
   {
     titleKey: 'nav.sectionCampaign',
-    descriptionKey: 'home.sections.campaign',
     accent: 'ember',
     items: [
       {
@@ -181,6 +296,36 @@ export const navSections: NavSection[] = [
         icon: Mic,
       },
       {
+        labelKey: 'nav.schedule',
+        descriptionKey: 'home.cards.schedule',
+        to: '/schedule',
+        icon: CalendarClock,
+      },
+      {
+        labelKey: 'nav.calendar',
+        descriptionKey: 'home.cards.calendar',
+        to: '/calendar',
+        icon: CalendarDays,
+      },
+      {
+        labelKey: 'nav.factions',
+        descriptionKey: 'home.cards.factions',
+        to: '/factions',
+        icon: Flag,
+      },
+      {
+        labelKey: 'nav.npcs',
+        descriptionKey: 'home.cards.npcs',
+        to: '/npcs',
+        icon: UsersRound,
+      },
+      {
+        labelKey: 'nav.sessionZero',
+        descriptionKey: 'home.cards.sessionZero',
+        to: '/session-zero',
+        icon: ShieldCheck,
+      },
+      {
         labelKey: 'nav.fumbleHomebrew',
         descriptionKey: 'home.cards.fumbleHomebrew',
         to: '/fumble-homebrew',
@@ -190,7 +335,6 @@ export const navSections: NavSection[] = [
   },
   {
     titleKey: 'nav.sectionUtilities',
-    descriptionKey: 'home.sections.utilities',
     accent: 'slate',
     items: [
       {
@@ -198,6 +342,12 @@ export const navSections: NavSection[] = [
         descriptionKey: 'home.cards.dice',
         to: '/dice',
         icon: Dices,
+      },
+      {
+        labelKey: 'nav.dpr',
+        descriptionKey: 'home.cards.dpr',
+        to: '/damage-calculator',
+        icon: Crosshair,
       },
       {
         labelKey: 'nav.data',
@@ -208,5 +358,20 @@ export const navSections: NavSection[] = [
     ],
   },
 ];
+
+export const navAccentText: Record<NavAccent, string> = {
+  arcane: 'text-arcane-300',
+  teal: 'text-cyan-300',
+  violet: 'text-violet-300',
+  ember: 'text-ember-400',
+  slate: 'text-ink-300',
+};
+
+export const compendiumNavItem: NavItem = {
+  labelKey: 'nav.compendium',
+  descriptionKey: 'home.cards.compendium',
+  to: '/compendium',
+  icon: LibraryBig,
+};
 
 export const allNavItems: NavItem[] = navSections.flatMap((section) => section.items);

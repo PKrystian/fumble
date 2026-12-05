@@ -3,22 +3,32 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
+  rmSync,
   statSync,
   writeFileSync,
 } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createServer } from 'vite';
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES, type Locale } from '../../src/i18n/locales';
 import {
   getCompendiumCategorySeo,
   getCompendiumEntrySeo,
 } from '../../src/data/compendium/seo';
 import {
-  isCompendiumEntryIndexable,
+  compendiumPrintingSeo,
   isCompendiumSubclassIndexable,
 } from '../../src/data/compendium/indexability';
-import type { ClassSubclass, CompendiumEntryBase } from '../../src/data/compendium/types';
-import { localizeSubclasses } from '../../src/data/compendium/localize';
+import type {
+  ClassSubclass,
+  CompendiumEntryBase,
+  MonsterEntry,
+} from '../../src/data/compendium/types';
+import type { Entry } from '../../src/data/compendium/entry';
+import type { MonsterSnapshot } from '../../src/data/compendium/monsterSnapshot';
+import { referencePreview } from '../../src/data/compendium/referencePreview';
+import { bookAnchorHash } from '../../src/features/books/readerAnchor';
+import { localizeItems, localizeSubclasses } from '../../src/data/compendium/localize';
 import { localizeCompendiumValue } from '../../src/data/compendium/localizeValue';
 import {
   IMAGE_HOST,
@@ -28,16 +38,18 @@ import {
 } from '../../src/data/compendium/images';
 import { withEnglishName } from '../../src/data/compendium/searchText';
 import { translate } from '../../src/i18n/translate';
-import { CAMPAIGN_MAPS } from '../../src/features/campaign-map/maps';
+import { removeScriptElements } from '../../src/seo/removeScriptElements';
+import {
+  CAMPAIGN_MAPS,
+  expandRevealedRanges,
+  getHexGridPath,
+} from '../../src/features/campaign-map/maps';
+import { renderWikiArticle } from '../wiki/render';
 import {
   fumbleHomebrewItems,
   fumbleParentClassId,
 } from '../../src/features/homebrew/fumbleHomebrew';
 import { slugify } from '../../src/data/transform/util';
-import {
-  isBookChapterIndexable,
-  isBookChapterNameIndexable,
-} from '../../src/features/books/chapterSeo';
 import { normalizeBookChapterTitles } from '../../src/features/books/chapterTitle';
 import {
   isWikiPageIndexable,
@@ -58,26 +70,44 @@ interface PageInfo {
   title: string;
   description: string;
   content?: string;
+  wikiHtml?: string;
+  discoverable?: boolean;
   heading?: string;
+  linkTitle?: string;
   breadcrumbTitle?: string;
   modified?: string;
   image?: string;
   kind: 'website' | 'article' | 'book';
   indexable?: boolean;
   redirectTo?: string;
+  canonicalTo?: string;
+  links?: Array<{ path: string; title: string }>;
+  sections?: Array<{ title: string; text: string }>;
+  staticOnly?: boolean;
+  monster?: MonsterEntry;
+  chapter?: Entry;
+  source?: { label: string; bookId?: string; page?: number; name: string };
   parent?: { path: string; title: string };
+}
+
+interface StaticEntryRenderer {
+  renderPublicPage: (path: string) => string | null;
+  renderStaticShell: (content: string, path: string) => string;
+  renderBookChapter: (entry: Entry, path: string) => string;
+  renderMonster: (monster: MonsterEntry, path: string) => string;
 }
 
 interface CompendiumItem {
   id: string;
   name: string;
   englishName?: string;
+  srd: boolean;
   hidden?: boolean;
   otherVersions?: Array<{ id: string; source: string }>;
   entries?: unknown;
   body?: unknown;
   subtitle?: unknown;
-  source?: unknown;
+  source: string;
   [key: string]: unknown;
 }
 
@@ -120,6 +150,18 @@ interface WikiCampaign {
 
 const STATIC_PAGES: PageInfo[] = [
   {
+    path: '/site-map',
+    title: 'Site map - Fumble',
+    description: 'Browse Fumble pages and complete Compendium catalogs.',
+    kind: 'website',
+  },
+  {
+    path: '/changelog',
+    title: 'Changelog - Fumble',
+    description: 'Release history of the Fumble toolkit.',
+    kind: 'website',
+  },
+  {
     path: '/',
     title: 'Fumble',
     description:
@@ -130,6 +172,62 @@ const STATIC_PAGES: PageInfo[] = [
     path: '/character',
     title: 'Character Sheets - Fumble',
     description: 'Create and manage private D&D 2024 character sheets in your browser.',
+    kind: 'website',
+  },
+  {
+    path: '/character/new',
+    title: 'Free D&D 2024 Character Creator - Fumble',
+    description:
+      'Create a D&D 2024 character step by step for free: class, background, species, ability scores, skills, starting equipment, and spells.',
+    kind: 'website',
+  },
+  {
+    path: '/spellbooks',
+    title: 'Spellbooks - Fumble',
+    description:
+      'Track known and prepared D&D 2024 and 2014 spells, limits, save DC, and spell slots.',
+    kind: 'website',
+  },
+  {
+    path: '/plans',
+    title: 'D&D Character Level Planner - Fumble',
+    description:
+      'Plan a D&D character from level 1 to 20, including multiclassing, features, hit points, and spell slots at every level.',
+    kind: 'website',
+  },
+  {
+    path: '/spell-cards',
+    title: 'Printable D&D Spell Cards - Fumble',
+    description:
+      'Print D&D 2024 and 2014 spell cards or save them as PDF, from a spellbook or any spells you pick.',
+    kind: 'website',
+  },
+  {
+    path: '/crafting',
+    title: 'D&D 2024 Crafting and Downtime Calculator - Fumble',
+    description:
+      'Work out D&D 2024 crafting time and cost for gear, magic items, spell scrolls, and potions of healing, then track the days on a character sheet.',
+    kind: 'website',
+  },
+  {
+    path: '/bastions',
+    title: 'D&D 2024 Bastion Tracker - Fumble',
+    description:
+      'Track D&D 2024 bastions: special and basic facilities, orders, bastion turns, defenders, and events.',
+    kind: 'website',
+  },
+  {
+    path: '/stat-generator',
+    title: 'Ability Score Generator - Fumble',
+    description:
+      'Generate D&D ability scores by rolling 4d6, the standard array, point buy, or manual entry, with background bonuses.',
+    kind: 'website',
+  },
+  {
+    path: '/backstory',
+    title: 'Character Backstory Generator - Fumble',
+    description:
+      'Roll a D&D character backstory with the This Is Your Life tables: parents, siblings, childhood, and life events.',
     kind: 'website',
   },
   {
@@ -163,6 +261,13 @@ const STATIC_PAGES: PageInfo[] = [
     kind: 'website',
   },
   {
+    path: '/damage-calculator',
+    title: 'D&D Damage per Round Calculator - Fumble',
+    description:
+      'Calculate D&D damage per round with hit chance, critical hits, advantage, saving throw spells, and resistance, and compare builds.',
+    kind: 'website',
+  },
+  {
     path: '/data',
     title: 'Data Backup - Fumble',
     description: 'Export or restore all local Fumble data in one backup file.',
@@ -172,6 +277,48 @@ const STATIC_PAGES: PageInfo[] = [
     path: '/session-log',
     title: 'Session Log - Fumble',
     description: 'Keep local D&D session transcripts, notes, and summaries.',
+    kind: 'website',
+  },
+  {
+    path: '/schedule',
+    title: 'D&D Session Scheduler and Recaps - Fumble',
+    description:
+      'Plan D&D game nights with real dates, repeat weekly sessions, export them to Google Calendar, link session log recaps, and share the schedule with players.',
+    kind: 'website',
+  },
+  {
+    path: '/npcs',
+    title: 'D&D NPC Tracker - Fumble',
+    description:
+      'D&D NPC tracker: appearance, voice, personality, motivation, and secrets with random ideas, linked factions, stat blocks, relationships, and meetings.',
+    kind: 'website',
+  },
+  {
+    path: '/session-zero',
+    title: 'D&D Session Zero Tools - Fumble',
+    description:
+      'Session zero tools for D&D: lines and veils checklist, campaign expectations, safety tools, combined player answers, and X-Card and Script Change cards.',
+    kind: 'website',
+  },
+  {
+    path: '/factions',
+    title: 'D&D Faction Tracker - Fumble',
+    description:
+      'Track D&D factions: party standing and renown with ranks, progress clocks for faction goals, faction turns, members, relations, and history.',
+    kind: 'website',
+  },
+  {
+    path: '/calendar',
+    title: 'D&D Campaign Calendar - Fumble',
+    description:
+      'Track the in-game date with the Calendar of Harptos, Galifar, or your own calendar, plan events, roll the weather, and calculate travel time.',
+    kind: 'website',
+  },
+  {
+    path: '/dm/battle-map',
+    title: 'D&D Battle Map with Fog of War - Fumble',
+    description:
+      'Run D&D fights on a simple grid: tokens from the initiative tracker, fog of war, distance in feet, and a separate view for players on a second screen.',
     kind: 'website',
   },
   {
@@ -188,9 +335,65 @@ const STATIC_PAGES: PageInfo[] = [
     kind: 'website',
   },
   {
+    path: '/dm/treasury',
+    title: 'D&D Party Treasury and Loot Split - Fumble',
+    description:
+      'Collect D&D loot in a party treasury, split coins evenly, hand out items, and send each player a loot link for their character sheet.',
+    kind: 'website',
+  },
+  {
+    path: '/dm/shops',
+    title: 'D&D Shop and Tavern Generator - Fumble',
+    description:
+      'Generate D&D magic item shops, spell scroll shops, smiths, general stores, and taverns with prices, stock, and rumors.',
+    kind: 'website',
+  },
+  {
+    path: '/dm/names',
+    title: 'D&D Name Generator - Fumble',
+    description:
+      'Generate names for D&D characters and NPCs from the official name tables.',
+    kind: 'website',
+  },
+  {
+    path: '/dm/decks',
+    title: 'Deck of Many Things and Card Decks - Fumble',
+    description:
+      'Draw cards from the Deck of Many Things, Tarokka, and other D&D decks, with history and reshuffling.',
+    kind: 'website',
+  },
+  {
+    path: '/dm/screen',
+    title: 'D&D DM Screen - Fumble',
+    description:
+      'A customizable D&D DM screen with initiative, party overview, dice, conditions, pinned rules, random tables, and notes.',
+    kind: 'website',
+  },
+  {
+    path: '/dm/tables',
+    title: 'Custom Random Tables for D&D - Fumble',
+    description:
+      'Create your own random tables for D&D, roll them with one click, and nest dice and other tables in the results.',
+    kind: 'website',
+  },
+  {
     path: '/dm/encounter',
     title: 'Encounter Calculator - Fumble',
     description: 'Build D&D encounters and compare monster XP with the party budget.',
+    kind: 'website',
+  },
+  {
+    path: '/dm/monster-builder',
+    title: 'D&D Monster Builder and CR Calculator - Fumble',
+    description:
+      'Build a D&D monster stat block, calculate its challenge rating from HP, AC, damage, and attack bonus, and save it as homebrew.',
+    kind: 'website',
+  },
+  {
+    path: '/dm/monster-cards',
+    title: 'Printable D&D Monster Cards - Fumble',
+    description:
+      'Print D&D 2024 and 2014 monster cards or save them as PDF, from a saved encounter or any creatures you pick.',
     kind: 'website',
   },
   {
@@ -350,6 +553,7 @@ const POLISH_SOURCE_NAMES = existsSync(join(GENERATED_DIR, 'pl', 'sources.json')
 const BOOKS = JSON.parse(
   readFileSync(join(GENERATED_DIR, 'books.json'), 'utf8'),
 ) as Array<{ id: string; source: string }>;
+const BOOK_IDS_BY_SOURCE = new Map(BOOKS.map((book) => [book.source, book.id]));
 const POLISH_BOOKS = existsSync(join(GENERATED_DIR, 'pl', 'books.json'))
   ? (JSON.parse(readFileSync(join(GENERATED_DIR, 'pl', 'books.json'), 'utf8')) as Record<
       string,
@@ -385,6 +589,46 @@ const POLISH_STATIC_PAGES: Record<string, Pick<PageInfo, 'title' | 'description'
     description:
       'Twórz i przechowuj prywatne karty postaci D&D 2024 w swojej przeglądarce.',
   },
+  '/character/new': {
+    title: 'Darmowy kreator postaci D&D 2024 - Fumble',
+    description:
+      'Stwórz za darmo postać D&D 2024 krok po kroku: klasa, pochodzenie, gatunek, wartości cech, umiejętności, wyposażenie startowe i zaklęcia.',
+  },
+  '/spellbooks': {
+    title: 'Księgi zaklęć - Fumble',
+    description:
+      'Śledź znane i przygotowane zaklęcia D&D 2024 i 2014, limity, ST i komórki zaklęć.',
+  },
+  '/plans': {
+    title: 'Planer rozwoju postaci D&D - Fumble',
+    description:
+      'Zaplanuj postać D&D od 1. do 20. poziomu, z wieloklasowością, cechami, punktami wytrzymałości i komórkami zaklęć na każdym poziomie.',
+  },
+  '/spell-cards': {
+    title: 'Karty zaklęć D&D do druku - Fumble',
+    description:
+      'Wydrukuj karty zaklęć D&D 2024 i 2014 albo zapisz je jako PDF, z księgi zaklęć lub z wybranych zaklęć.',
+  },
+  '/crafting': {
+    title: 'Kalkulator rzemiosła i czasu wolnego D&D 2024 - Fumble',
+    description:
+      'Policz czas i koszt wytwarzania ekwipunku, magicznych przedmiotów, zwojów i mikstur leczenia w D&D 2024 i śledź dni na karcie postaci.',
+  },
+  '/bastions': {
+    title: 'Bastiony D&D 2024 - Fumble',
+    description:
+      'Prowadź bastiony D&D 2024: pomieszczenia specjalne i podstawowe, rozkazy, tury bastionu, obrońców i wydarzenia.',
+  },
+  '/stat-generator': {
+    title: 'Generator cech - Fumble',
+    description:
+      'Wygeneruj wartości cech postaci D&D rzutem 4k6, standardowym zestawem, kupowaniem punktów lub ręcznie, z premiami tła.',
+  },
+  '/backstory': {
+    title: 'Generator historii postaci - Fumble',
+    description:
+      'Wylosuj historię postaci D&D z tabel Oto twoje życie: rodzice, rodzeństwo, dzieciństwo i wydarzenia.',
+  },
   '/compendium': {
     title: 'Kompendium D&D 2024 - Fumble',
     description: 'Przeglądaj czary, przedmioty, stworzenia, klasy, zasady i inne treści.',
@@ -405,6 +649,11 @@ const POLISH_STATIC_PAGES: Record<string, Pick<PageInfo, 'title' | 'description'
     title: 'Rzuty kośćmi - Fumble',
     description: 'Wykonuj rzuty kośćmi, wyrażenia i zapisane pule w przeglądarce.',
   },
+  '/damage-calculator': {
+    title: 'Kalkulator obrażeń na rundę D&D - Fumble',
+    description:
+      'Oblicz obrażenia na rundę w D&D z szansą trafienia, trafieniami krytycznymi, przewagą, zaklęciami z rzutem obronnym i odpornością oraz porównaj buildy.',
+  },
   '/data': {
     title: 'Kopia danych - Fumble',
     description: 'Eksportuj lub przywracaj wszystkie lokalne dane Fumble w jednym pliku.',
@@ -412,6 +661,36 @@ const POLISH_STATIC_PAGES: Record<string, Pick<PageInfo, 'title' | 'description'
   '/session-log': {
     title: 'Dziennik sesji - Fumble',
     description: 'Przechowuj lokalne transkrypcje, notatki i podsumowania sesji D&D.',
+  },
+  '/schedule': {
+    title: 'Harmonogram sesji D&D z podsumowaniami - Fumble',
+    description:
+      'Planuj spotkania D&D z prawdziwymi datami, powtarzaj sesje co tydzień, eksportuj je do Kalendarza Google, łącz podsumowania z dziennika i udostępniaj harmonogram graczom.',
+  },
+  '/npcs': {
+    title: 'Bohaterowie niezależni D&D - Fumble',
+    description:
+      'Notatnik BN do D&D: wygląd, głos, osobowość, motywacja i sekrety z losowymi pomysłami, powiązane frakcje, statystyki, relacje i spotkania.',
+  },
+  '/session-zero': {
+    title: 'Narzędzia na sesję zero D&D - Fumble',
+    description:
+      'Narzędzia na sesję zero do D&D: lista linii i zasłon, oczekiwania wobec kampanii, narzędzia bezpieczeństwa, odpowiedzi graczy oraz karty X i zmiany scenariusza.',
+  },
+  '/factions': {
+    title: 'Tracker frakcji D&D - Fumble',
+    description:
+      'Śledź frakcje w D&D: reputację i renomę drużyny z rangami, zegary celów, tury frakcji, członków, relacje i historię.',
+  },
+  '/calendar': {
+    title: 'Kalendarz kampanii D&D - Fumble',
+    description:
+      'Śledź datę w świecie gry z Kalendarzem Harptosa, Galifaru albo własnym, planuj wydarzenia, losuj pogodę i obliczaj czas podróży.',
+  },
+  '/dm/battle-map': {
+    title: 'Mapa bitwy D&D z mgłą wojny - Fumble',
+    description:
+      'Prowadź walki D&D na prostej siatce: żetony z Inicjatywy, mgła wojny, odległości w stopach i osobny widok dla graczy na drugim ekranie.',
   },
   '/dm/initiative': {
     title: 'Inicjatywa - Fumble',
@@ -421,9 +700,48 @@ const POLISH_STATIC_PAGES: Record<string, Pick<PageInfo, 'title' | 'description'
     title: 'Generator łupów - Fumble',
     description: 'Generuj skarby i nagrody dla drużyny według poziomu i rzadkości.',
   },
+  '/dm/treasury': {
+    title: 'Skarbnica drużyny i podział łupów D&D - Fumble',
+    description:
+      'Zbieraj łupy D&D w skarbnicy drużyny, dziel monety po równo, rozdawaj przedmioty i wysyłaj graczom linki z łupami do kart postaci.',
+  },
+  '/dm/shops': {
+    title: 'Generator sklepów i karczm D&D - Fumble',
+    description:
+      'Generuj sklepy z magicznymi przedmiotami D&D, skryptoria ze zwojami zaklęć, kuźnie, sklepy ogólne i karczmy z cenami, towarem i plotkami.',
+  },
+  '/dm/names': {
+    title: 'Generator imion D&D - Fumble',
+    description: 'Generuj imiona postaci i BN-ów D&D z oficjalnych tabel imion.',
+  },
+  '/dm/decks': {
+    title: 'Talia Wielu Rzeczy i inne talie - Fumble',
+    description:
+      'Dobieraj karty z Talii Wielu Rzeczy, Tarokki i innych talii D&D, z historią i tasowaniem.',
+  },
+  '/dm/screen': {
+    title: 'Ekran MG do D&D - Fumble',
+    description:
+      'Własny ekran MG do D&D z inicjatywą, przeglądem drużyny, kośćmi, stanami, przypiętymi zasadami, tabelami losowymi i notatkami.',
+  },
+  '/dm/tables': {
+    title: 'Własne tabele losowe D&D - Fumble',
+    description:
+      'Twórz własne tabele losowe do D&D, rzucaj na nie jednym kliknięciem i zagnieżdżaj w wynikach kości oraz inne tabele.',
+  },
   '/dm/encounter': {
     title: 'Kalkulator starć - Fumble',
     description: 'Buduj starcia D&D i porównuj PD potworów z budżetem drużyny.',
+  },
+  '/dm/monster-builder': {
+    title: 'Kreator potworów i kalkulator SW D&D - Fumble',
+    description:
+      'Stwórz statblock potwora D&D, policz jego skalę wyzwania z PW, KP, obrażeń i premii do ataku i zapisz go jako zawartość własną.',
+  },
+  '/dm/monster-cards': {
+    title: 'Karty potworów D&D do druku - Fumble',
+    description:
+      'Wydrukuj karty potworów D&D 2024 i 2014 albo zapisz je jako PDF, z zapisanego starcia lub z wybranych stworzeń.',
   },
   '/dm/soundboard': {
     title: 'Panel dźwięków - Fumble',
@@ -467,11 +785,45 @@ const STATIC_SEO_KEYS: Record<
   string,
   { title: string; description: string; indexable?: boolean }
 > = {
+  '/site-map': { title: 'siteMap.title', description: 'siteMap.description' },
+  '/changelog': { title: 'changelog.title', description: 'changelog.description' },
   '/': { title: 'seo.homeTitle', description: 'seo.homeDescription' },
   '/character': {
     title: 'seo.pageTitles.character',
     description: 'seo.pageDescriptions.character',
     indexable: false,
+  },
+  '/character/new': {
+    title: 'seo.pageTitles.creator',
+    description: 'seo.pageDescriptions.creator',
+  },
+  '/spellbooks': {
+    title: 'seo.pageTitles.spellbooks',
+    description: 'seo.pageDescriptions.spellbooks',
+  },
+  '/plans': {
+    title: 'seo.pageTitles.planner',
+    description: 'seo.pageDescriptions.planner',
+  },
+  '/spell-cards': {
+    title: 'seo.pageTitles.spellCards',
+    description: 'seo.pageDescriptions.spellCards',
+  },
+  '/crafting': {
+    title: 'seo.pageTitles.crafting',
+    description: 'seo.pageDescriptions.crafting',
+  },
+  '/bastions': {
+    title: 'seo.pageTitles.bastions',
+    description: 'seo.pageDescriptions.bastions',
+  },
+  '/stat-generator': {
+    title: 'seo.pageTitles.statgen',
+    description: 'seo.pageDescriptions.statgen',
+  },
+  '/backstory': {
+    title: 'seo.pageTitles.backstory',
+    description: 'seo.pageDescriptions.backstory',
   },
   '/compendium': {
     title: 'seo.pageTitles.compendium',
@@ -489,10 +841,15 @@ const STATIC_SEO_KEYS: Record<
   '/books': {
     title: 'seo.pageTitles.books',
     description: 'seo.pageDescriptions.books',
+    indexable: false,
   },
   '/dice': {
     title: 'seo.pageTitles.dice',
     description: 'seo.pageDescriptions.dice',
+  },
+  '/damage-calculator': {
+    title: 'seo.pageTitles.dpr',
+    description: 'seo.pageDescriptions.dpr',
   },
   '/data': {
     title: 'seo.pageTitles.data',
@@ -504,18 +861,73 @@ const STATIC_SEO_KEYS: Record<
     description: 'seo.pageDescriptions.sessionLog',
     indexable: false,
   },
+  '/schedule': {
+    title: 'seo.pageTitles.schedule',
+    description: 'seo.pageDescriptions.schedule',
+  },
+  '/npcs': {
+    title: 'seo.pageTitles.npcs',
+    description: 'seo.pageDescriptions.npcs',
+  },
+  '/session-zero': {
+    title: 'seo.pageTitles.sessionZero',
+    description: 'seo.pageDescriptions.sessionZero',
+  },
+  '/factions': {
+    title: 'seo.pageTitles.factions',
+    description: 'seo.pageDescriptions.factions',
+  },
+  '/calendar': {
+    title: 'seo.pageTitles.calendar',
+    description: 'seo.pageDescriptions.calendar',
+  },
+  '/dm/battle-map': {
+    title: 'seo.pageTitles.battleMap',
+    description: 'seo.pageDescriptions.battleMap',
+  },
   '/dm/initiative': {
     title: 'seo.pageTitles.initiative',
     description: 'seo.pageDescriptions.initiative',
-    indexable: false,
   },
   '/dm/loot': {
     title: 'seo.pageTitles.loot',
     description: 'seo.pageDescriptions.loot',
   },
+  '/dm/treasury': {
+    title: 'seo.pageTitles.treasury',
+    description: 'seo.pageDescriptions.treasury',
+  },
+  '/dm/shops': {
+    title: 'seo.pageTitles.shops',
+    description: 'seo.pageDescriptions.shops',
+  },
+  '/dm/names': {
+    title: 'seo.pageTitles.names',
+    description: 'seo.pageDescriptions.names',
+  },
+  '/dm/decks': {
+    title: 'seo.pageTitles.decks',
+    description: 'seo.pageDescriptions.decks',
+  },
+  '/dm/screen': {
+    title: 'seo.pageTitles.dmScreen',
+    description: 'seo.pageDescriptions.dmScreen',
+  },
+  '/dm/tables': {
+    title: 'seo.pageTitles.tables',
+    description: 'seo.pageDescriptions.tables',
+  },
   '/dm/encounter': {
     title: 'seo.pageTitles.encounter',
     description: 'seo.pageDescriptions.encounter',
+  },
+  '/dm/monster-builder': {
+    title: 'seo.pageTitles.monsterBuilder',
+    description: 'seo.pageDescriptions.monsterBuilder',
+  },
+  '/dm/monster-cards': {
+    title: 'seo.pageTitles.monsterCards',
+    description: 'seo.pageDescriptions.monsterCards',
   },
   '/dm/soundboard': {
     title: 'seo.pageTitles.soundboard',
@@ -704,14 +1116,6 @@ function bookChapterContext(
     .join('. ');
 }
 
-function isBookChapterIndexableForLocale(
-  baseChapter: BookChapter,
-  chapter: BookChapter,
-): boolean {
-  if (!isBookChapterNameIndexable(baseChapter.name)) return false;
-  return isBookChapterIndexable(chapter);
-}
-
 function bookDataPath(book: Book, locale: Locale): string {
   return locale === DEFAULT_LOCALE
     ? join(ROOT, 'public/data', book.type, `${book.id}.json`)
@@ -826,6 +1230,28 @@ function compendiumContext(item: CompendiumItem, locale: Locale): string {
     .join(' ');
 }
 
+function compendiumSections(category: string, item: CompendiumItem, locale: Locale) {
+  const fields =
+    category === 'bestiary'
+      ? [
+          ['traits', 'seo.traits'],
+          ['actions', 'compendium.detail.actions'],
+          ['bonusActions', 'compendium.detail.bonusActions'],
+          ['reactions', 'compendium.detail.reactions'],
+          ['legendaryActions', 'compendium.detail.legendaryActions'],
+        ]
+      : category === 'spells'
+        ? [
+            ['entries', ''],
+            ['entriesHigherLevel', 'seo.higherLevels'],
+          ]
+        : [];
+  return fields.flatMap(([field, key]) => {
+    const text = plainText(item[field!], locale);
+    return text ? [{ title: key ? translate(locale, key) : '', text }] : [];
+  });
+}
+
 function subclassRouteKey(subclass: {
   id?: unknown;
   englishName?: unknown;
@@ -935,20 +1361,16 @@ function collectPages(locale: Locale): PageInfo[] {
             string,
             CompendiumItem
           >);
-    const items = (raw.items ?? []).map((baseItem) => ({
+    const localizedItems = localizeItems(
+      (raw.items ?? []) as unknown as CompendiumEntryBase[],
+      overlay,
+      locale,
+    ) as unknown as CompendiumItem[];
+    const items = (raw.items ?? []).map((baseItem, index) => ({
       baseItem,
-      item: { ...baseItem, ...(overlay[baseItem.id] ?? {}) },
+      item: localizedItems[index]!,
     }));
-    const rawIndexabilityItems = items.map(({ baseItem }) => ({
-      id: baseItem.id,
-      name: baseItem.name,
-      ...(typeof baseItem.englishName === 'string'
-        ? { englishName: baseItem.englishName }
-        : {}),
-      source: plainText(baseItem.source),
-      ...(baseItem.hidden !== undefined ? { hidden: baseItem.hidden } : {}),
-      ...(baseItem.otherVersions ? { otherVersions: baseItem.otherVersions } : {}),
-    }));
+    const rawIndexabilityItems = raw.items ?? [];
     const visibleSubclassKeys = new Set(
       items
         .filter(({ baseItem }) => !baseItem.hidden)
@@ -964,12 +1386,17 @@ function collectPages(locale: Locale): PageInfo[] {
       localizedIdentityCounts.set(key, (localizedIdentityCounts.get(key) ?? 0) + 1);
     }
     for (const [index, { baseItem, item }] of items.entries()) {
-      const baseIndexable = isCompendiumEntryIndexable(
+      const printing = compendiumPrintingSeo(
         rawIndexabilityItems[index]!,
         rawIndexabilityItems,
+        categoryId,
       );
+      const hasTranslation = locale === DEFAULT_LOCALE || Boolean(overlay[baseItem.id]);
+      const canonicalId = printing.canonicalId;
+      const sections = compendiumSections(categoryId, item, locale);
       const context = compendiumContext(item, locale);
       const source = plainText(item.source);
+      const sourceBookId = BOOK_IDS_BY_SOURCE.get(source);
       const localizedIdentity = `${item.name}|${source}`;
       const translationQualifier =
         locale !== DEFAULT_LOCALE &&
@@ -987,19 +1414,43 @@ function collectPages(locale: Locale): PageInfo[] {
       });
       pages.push({
         path: `${categoryPath}/${item.id}`,
+        ...(categoryId === 'bestiary'
+          ? {
+              monster: localizeItems(
+                [baseItem as unknown as MonsterEntry],
+                overlay,
+                locale,
+              )[0]!,
+            }
+          : {}),
         title: `${seo.title} - Fumble`,
         description: seo.description,
-        content: excerpt(
-          [seo.description, context].filter(Boolean).join(' '),
-          seo.description,
-        ),
+        content:
+          sections.length > 0
+            ? seo.description
+            : excerpt(
+                [seo.description, context].filter(Boolean).join(' '),
+                seo.description,
+              ),
         heading: displayName,
+        source: {
+          label: sourceLabel(source, locale),
+          name: item.name,
+          ...(sourceBookId ? { bookId: sourceBookId } : {}),
+          ...(typeof item.page === 'number' ? { page: item.page } : {}),
+        },
+        ...(item.otherVersions?.length
+          ? { linkTitle: `${displayName} (${sourceLabel(source, locale)})` }
+          : {}),
+        sections,
         breadcrumbTitle: displayName,
-        modified: raw.meta?.generatedAt,
         ...(typeof item.image === 'string' ? { image: item.image } : {}),
         kind: 'article',
-        ...(!baseIndexable || (locale !== DEFAULT_LOCALE && !overlay[baseItem.id])
-          ? { indexable: false }
+        ...(!printing.indexable || !hasTranslation ? { indexable: false } : {}),
+        ...(canonicalId &&
+        hasTranslation &&
+        (locale === DEFAULT_LOCALE || overlay[canonicalId])
+          ? { canonicalTo: `${categoryPath}/${canonicalId}` }
           : {}),
         parent: { path: categoryPath, title: displayCategory },
       });
@@ -1044,6 +1495,7 @@ function collectPages(locale: Locale): PageInfo[] {
           const subclassIndexable = isCompendiumSubclassIndexable(
             baseItem,
             visibleSubclassKeys.has(subclassKey),
+            subclassKey,
           );
           pages.push({
             path: `${categoryPath}/${item.id}/${subclassKey}`,
@@ -1061,12 +1513,9 @@ function collectPages(locale: Locale): PageInfo[] {
             ),
             heading: `${item.name}: ${subclassName}`,
             breadcrumbTitle: `${item.name}: ${subclassName}`,
-            modified: raw.meta?.generatedAt,
             ...(typeof subclass.image === 'string' ? { image: subclass.image } : {}),
             kind: 'article',
-            ...(!baseIndexable ||
-            !subclassIndexable ||
-            (locale !== DEFAULT_LOCALE && !overlay[baseItem.id])
+            ...(!printing.indexable || !subclassIndexable || !hasTranslation
               ? { indexable: false }
               : {}),
             parent: { path: `${categoryPath}/${item.id}`, title: item.name },
@@ -1098,6 +1547,9 @@ function collectPages(locale: Locale): PageInfo[] {
         path: parentClassId
           ? `${categoryPath}/${parentClassId}/${item.id}`
           : `${categoryPath}/${item.id}`,
+        ...(categoryId === 'bestiary'
+          ? { monster: item as unknown as MonsterEntry }
+          : {}),
         title: `${seo.title} - Fumble`,
         description: seo.description,
         content: excerpt(
@@ -1132,8 +1584,6 @@ function collectPages(locale: Locale): PageInfo[] {
     const book = { ...baseBook, ...(bookOverlay[baseBook.id] ?? {}) };
     const bookPath = `/books/${book.id}`;
     const localizedChapters = loadBookChapters(book, locale);
-    const indexableBook =
-      locale === DEFAULT_LOCALE || existsSync(bookDataPath(book, locale));
     const bookContextSource =
       locale === DEFAULT_LOCALE ? book.contents : localizedChapters;
     const bookContext = bookContextSource
@@ -1153,7 +1603,7 @@ function collectPages(locale: Locale): PageInfo[] {
       ),
       ...(typeof book.cover === 'string' ? { image: book.cover } : {}),
       kind: 'book',
-      ...(indexableBook ? {} : { indexable: false }),
+      indexable: false,
       parent: { path: '/books', title: translate(locale, 'seo.pageTitles.books') },
     });
     book.contents.forEach((baseChapter, index) => {
@@ -1163,6 +1613,9 @@ function collectPages(locale: Locale): PageInfo[] {
       const chapterContext = bookChapterContext(chapter, true, locale);
       pages.push({
         path: `${bookPath}/${index}`,
+        ...(localizedChapters[index]
+          ? { chapter: localizedChapters[index] as unknown as Entry }
+          : {}),
         title: `${chapterName} - ${book.name} - Fumble`,
         description: translate(locale, 'seo.bookChapterDescription', {
           chapter: chapterName,
@@ -1176,9 +1629,7 @@ function collectPages(locale: Locale): PageInfo[] {
           }),
         ),
         kind: 'book',
-        ...(indexableBook && isBookChapterIndexableForLocale(baseChapter, chapter)
-          ? {}
-          : { indexable: false }),
+        indexable: false,
         parent: { path: bookPath, title: book.name },
       });
     });
@@ -1189,15 +1640,32 @@ function collectPages(locale: Locale): PageInfo[] {
     pages?: WikiPage[];
   };
   for (const campaign of wiki.campaigns ?? []) {
-    const localizedCampaignName = campaignName(campaign.id, campaign.title, locale);
+    const localizedCampaignName =
+      campaign.title || campaignName(campaign.id, campaign.id, locale);
     const campaignPages = campaign.pages ?? [];
     const hasIndexablePage =
-      locale === WIKI_CONTENT_LOCALE && campaignPages.some(isWikiPageIndexable);
+      locale === WIKI_CONTENT_LOCALE &&
+      (campaignPages.some(isWikiPageIndexable) ||
+        CAMPAIGN_MAPS.some((map) => map.campaignId === campaign.id));
+    const home =
+      campaignPages.find((page) => page.slug === 'home' && isWikiPageIndexable(page)) ??
+      campaignPages.find(isWikiPageIndexable);
     pages.push({
       path: `/wiki/${campaign.id}`,
+      heading: home?.title ?? localizedCampaignName,
       title: `${localizedCampaignName} - ${translate(locale, 'seo.pageTitles.wiki')} - Fumble`,
       description: `${translate(locale, 'seo.pageDescriptions.wiki')} ${localizedCampaignName}.`,
       kind: 'website',
+      discoverable: true,
+      ...(home
+        ? {
+            wikiHtml: renderWikiArticle(
+              home.html ?? '',
+              locale,
+              process.env.BASE_PATH ?? '/',
+            ),
+          }
+        : {}),
       ...(hasIndexablePage ? {} : { indexable: false }),
       parent: { path: '/wiki', title: translate(locale, 'seo.pageTitles.wiki') },
     });
@@ -1205,7 +1673,8 @@ function collectPages(locale: Locale): PageInfo[] {
       const image = firstImageSource(page.html ?? '');
       pages.push({
         path: `/wiki/${campaign.id}/${page.slug}`,
-        title: `${page.title} - ${localizedCampaignName} - Fumble`,
+        heading: isWikiPageIndexable(page) ? page.title : localizedCampaignName,
+        title: `${isWikiPageIndexable(page) ? page.title : localizedCampaignName} - ${localizedCampaignName} - Fumble`,
         description: concise(
           plainText(page.html, locale),
           `${page.title}${page.category ? ` in ${page.category}` : ''} - Fumble campaign wiki.`,
@@ -1216,6 +1685,10 @@ function collectPages(locale: Locale): PageInfo[] {
         ),
         ...(image ? { image } : {}),
         kind: 'article',
+        discoverable: isWikiPageIndexable(page),
+        wikiHtml: isWikiPageIndexable(page)
+          ? renderWikiArticle(page.html ?? '', locale, process.env.BASE_PATH ?? '/')
+          : `<p class="empty-state">${escapeHtml(translate(locale, 'wiki.campaignNoPages'))}</p>`,
         ...(!isWikiPageIndexable(page) || locale !== WIKI_CONTENT_LOCALE
           ? { indexable: false }
           : {}),
@@ -1224,13 +1697,12 @@ function collectPages(locale: Locale): PageInfo[] {
     }
   }
   for (const map of CAMPAIGN_MAPS) {
-    const localizedCampaignName = campaignName(map.campaignId, map.campaignTitle, locale);
     const wikiCampaign = (wiki.campaigns ?? []).find(
       (campaign) => campaign.id === map.campaignId,
     );
-    const hasIndexableWikiPage =
-      locale === WIKI_CONTENT_LOCALE &&
-      (wikiCampaign?.pages?.some(isWikiPageIndexable) ?? false);
+    const localizedCampaignName =
+      wikiCampaign?.title || campaignName(map.campaignId, map.campaignTitle, locale);
+    const hasIndexableWikiPage = locale === WIKI_CONTENT_LOCALE;
     const mapTitle = translate(
       locale,
       map.id === 'chult' ? 'seo.pageTitles.map' : 'seo.pageTitles.campaignMap',
@@ -1241,26 +1713,124 @@ function collectPages(locale: Locale): PageInfo[] {
         ? 'seo.pageDescriptions.map'
         : 'seo.pageDescriptions.campaignMap',
     );
+    const home =
+      wikiCampaign?.pages?.find(
+        (page) => page.slug === 'home' && isWikiPageIndexable(page),
+      ) ?? wikiCampaign?.pages?.find(isWikiPageIndexable);
     pages.push({
       path: `/wiki/${map.campaignId}`,
+      heading: home?.title ?? localizedCampaignName,
       title: `${localizedCampaignName} - ${translate(locale, 'seo.pageTitles.wiki')} - Fumble`,
       description: `${translate(locale, 'seo.pageDescriptions.wiki')} ${localizedCampaignName}.`,
       kind: 'website',
+      discoverable: true,
+      ...(home
+        ? {
+            wikiHtml: renderWikiArticle(
+              home.html ?? '',
+              locale,
+              process.env.BASE_PATH ?? '/',
+            ),
+          }
+        : { content: translate(locale, 'wiki.campaignNoPages') }),
       ...(hasIndexableWikiPage ? {} : { indexable: false }),
       parent: { path: '/wiki', title: translate(locale, 'seo.pageTitles.wiki') },
     });
+    const revealed = expandRevealedRanges(map.revealedRanges, map.columns * map.rows);
+    const hidden = new Set(
+      Array.from({ length: map.columns * map.rows }, (_, index) => index).filter(
+        (index) => !revealed.has(index),
+      ),
+    );
     pages.push({
       path: `/wiki/${map.campaignId}/map`,
       title: `${mapTitle} - ${localizedCampaignName} - Fumble`,
       description: mapDescription,
       content: mapDescription,
       image: `/${map.imagePath}`,
+      discoverable: true,
+      wikiHtml: `<p>${escapeHtml(mapDescription)}</p><div class="wiki-chult-map__viewport"><div class="wiki-chult-map__canvas"><img class="wiki-chult-map__image" src="${escapeHtml((process.env.BASE_PATH ?? '/') + map.imagePath)}" alt="${escapeHtml(translate(locale, 'wiki.chultMapAlt'))}" /><svg class="wiki-chult-map__hidden-grid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="wiki-chult-map__hidden-hexes" d="${getHexGridPath(map.columns, map.rows, hidden)}" /></svg></div></div>`,
       kind: 'article',
       parent: { path: `/wiki/${map.campaignId}`, title: localizedCampaignName },
     });
   }
 
-  return [...new Map(pages.map((page) => [page.path, page])).values()];
+  return addDiscoveryLinks(
+    [...new Map(pages.map((page) => [page.path, page])).values()],
+    locale,
+  );
+}
+
+const BROWSE_PAGE_SIZE = 200;
+
+function addDiscoveryLinks(pages: PageInfo[], locale: Locale): PageInfo[] {
+  const children = new Map<string, PageInfo[]>();
+  for (const page of pages) {
+    if ((page.indexable === false && !page.discoverable) || !page.parent) continue;
+    const siblings = children.get(page.parent.path) ?? [];
+    siblings.push(page);
+    children.set(page.parent.path, siblings);
+  }
+  const link = (page: PageInfo) => ({
+    path: page.path,
+    title: page.linkTitle ?? pageHeading(page),
+  });
+  const catalogs: PageInfo[] = [];
+  for (const page of pages) {
+    if (page.path === '/') {
+      page.links = pages
+        .filter(
+          (candidate) =>
+            candidate.indexable !== false &&
+            /^\/(?:compendium|books|wiki|dice|fumble-homebrew|dm\/(?:initiative|encounter|loot))$/.test(
+              candidate.path,
+            ),
+        )
+        .map(link);
+      continue;
+    }
+    const entries = children.get(page.path) ?? [];
+    if (!/^\/compendium\/[^/]+$/.test(page.path)) {
+      page.links = entries.map(link);
+      continue;
+    }
+    const path = `${page.path}/browse`;
+    const browseTitle = translate(locale, 'compendium.browseAll');
+    page.links = [{ path: `${path}/1`, title: browseTitle }];
+    const sorted = entries
+      .map(link)
+      .sort((a, b) => a.title.localeCompare(b.title, locale));
+    const count = Math.max(1, Math.ceil(sorted.length / BROWSE_PAGE_SIZE));
+    const category = pageHeading(page);
+    for (let number = 1; number <= count; number++) {
+      const heading = translate(locale, 'compendium.browsePage', { category, number });
+      const links = sorted.slice(
+        (number - 1) * BROWSE_PAGE_SIZE,
+        number * BROWSE_PAGE_SIZE,
+      );
+      if (number > 1)
+        links.unshift({
+          path: `${path}/${number - 1}`,
+          title: translate(locale, 'compendium.browsePrevious'),
+        });
+      if (number < count)
+        links.push({
+          path: `${path}/${number + 1}`,
+          title: translate(locale, 'compendium.browseNext'),
+        });
+      catalogs.push({
+        path: `${path}/${number}`,
+        heading,
+        title: `${heading} - Fumble`,
+        description: page.description,
+        parent: { path: page.path, title: category },
+        kind: 'website',
+        staticOnly: true,
+        links,
+      });
+    }
+  }
+  return [...pages, ...catalogs];
 }
 
 function absolute(path: string, locale: string): string {
@@ -1301,7 +1871,7 @@ function compendiumPreloadHints(page: PageInfo): string[] {
   const category = /^\/compendium\/([^/]+)/.exec(page.path)?.[1];
   if (!category) return [];
   const routeAsset = findBuiltAsset('CompendiumPage', 'js');
-  const dataAsset = findGeneratedAsset(category);
+  const dataAsset = page.monster ? undefined : findGeneratedAsset(category);
   return [
     routeAsset
       ? `<link rel="modulepreload" crossorigin href="/assets/${routeAsset}" />`
@@ -1332,20 +1902,23 @@ function buildSitemap(pages: PageInfo[], pagesByLocale: Map<string, PageInfo[]>)
       (entry): entry is { code: Locale; page: PageInfo } =>
         entry.page !== undefined && entry.page.indexable !== false,
     );
-    const defaultAlternate = pagesByLocale
-      .get(DEFAULT_LOCALE)
-      ?.some((candidate) => candidate.path === page.path && candidate.indexable !== false)
-      ? `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(absolute(page.path, DEFAULT_LOCALE))}"/>`
-      : '';
-    const alternates = [
-      ...localizedPages.map(
-        ({ code }) =>
-          `    <xhtml:link rel="alternate" hreflang="${escapeXml(code)}" href="${escapeXml(absolute(page.path, code))}"/>`,
-      ),
-      defaultAlternate,
-    ]
-      .filter(Boolean)
-      .join('\n');
+    const defaultAlternate =
+      !page.staticOnly &&
+      localizedPages.length > 1 &&
+      localizedPages.some(({ code }) => code === DEFAULT_LOCALE)
+        ? `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(absolute(page.path, DEFAULT_LOCALE))}"/>`
+        : '';
+    const alternates = page.staticOnly
+      ? ''
+      : [
+          ...localizedPages.map(
+            ({ code }) =>
+              `    <xhtml:link rel="alternate" hreflang="${escapeXml(code)}" href="${escapeXml(absolute(page.path, code))}"/>`,
+          ),
+          defaultAlternate,
+        ]
+          .filter(Boolean)
+          .join('\n');
     return localizedPages.map(({ code, page: localizedPage }) => {
       const lastmod = localizedPage.modified
         ? `    <lastmod>${escapeXml(localizedPage.modified)}</lastmod>\n`
@@ -1454,11 +2027,6 @@ function structuredData(page: PageInfo, locale: string) {
       inLanguage: locale,
       articleSection: page.parent?.title,
       mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-      author: {
-        '@type': 'Person',
-        name: 'Krystian Pińczak',
-        url: 'https://github.com/PKrystian',
-      },
       publisher: {
         '@type': 'Organization',
         name: 'Fumble',
@@ -1533,7 +2101,10 @@ function buildRedirectHtml(template: string, page: PageInfo, locale: string): st
   const title = escapeHtml(page.title);
   const description = escapeHtml(concise(page.description, page.title));
   const target = absolute(page.redirectTo!, locale);
-  let html = template.replace(/<html lang="[^"]+"/, `<html lang="${locale}"`);
+  let html = removeScriptElements(template).replace(
+    /<html lang="[^"]+"/,
+    `<html lang="${locale}"`,
+  );
   html = html.replace(/<title>.*?<\/title>/, `<title>${title}</title>`);
   html = replaceMeta(
     html,
@@ -1561,14 +2132,17 @@ function buildRedirectHtml(template: string, page: PageInfo, locale: string): st
 function buildHtml(
   template: string,
   page: PageInfo,
-  locale: string,
+  locale: Locale,
   indexablePaths: Map<string, Set<string>>,
+  render: StaticEntryRenderer,
 ): string {
   if (page.redirectTo) return buildRedirectHtml(template, page, locale);
   const url = absolute(page.path, locale);
+  const canonical = page.canonicalTo ? absolute(page.canonicalTo, locale) : url;
   const title = escapeHtml(page.title);
   const description = escapeHtml(concise(page.description, page.title));
-  const robots = page.indexable === false ? 'noindex, nofollow' : 'index, follow';
+  const robots =
+    page.indexable === false && !page.canonicalTo ? 'noindex, nofollow' : 'index, follow';
   const content = escapeHtml(page.content ?? page.description);
   const heading = escapeHtml(pageHeading(page));
   const socialImage = page.image ? imagePreloadUrl(page.image) : `${SITE_URL}/og.png`;
@@ -1583,7 +2157,65 @@ function buildHtml(
   const fallbackImage = page.image
     ? `<div class="relative mb-4 inline-block min-h-80 max-w-full"><img src="${escapeHtml(imagePreloadUrl(page.image))}" alt="${heading}" width="${PRIMARY_IMAGE_WIDTH}" height="${PRIMARY_IMAGE_HEIGHT}" loading="eager" fetchpriority="high" decoding="async" class="h-auto max-h-80 max-w-full rounded-lg border border-ink-700 object-contain" /></div>`
     : '';
-  const fallback = `<main id="prerendered-content" data-prerendered="true"><nav aria-label="Breadcrumb">${breadcrumbs}</nav>${fallbackImage}<h1>${heading}</h1><p>${content}</p></main>`;
+  const sections = (page.sections ?? [])
+    .map(
+      ({ title, text }) =>
+        `${title ? `<h2>${escapeHtml(title)}</h2>` : ''}<p>${escapeHtml(text)}</p>`,
+    )
+    .join('');
+  const links = page.links?.length
+    ? `<ul>${page.links
+        .map(
+          ({ path, title }) =>
+            `<li><a href="${escapeHtml(absolute(path, locale))}">${escapeHtml(title)}</a></li>`,
+        )
+        .join('')}</ul>`
+    : '';
+  const retry =
+    (/^\/compendium\//.test(page.path) || /^\/books\//.test(page.path)) &&
+    !page.staticOnly
+      ? `<p data-prerendered-retry hidden>${escapeHtml(translate(locale, 'compendium.failedToLoad'))} <a href="${escapeHtml(url)}">${escapeHtml(translate(locale, 'common.retry'))}</a></p>`
+      : '';
+  const pathname = localizePath(page.path, locale);
+  const body =
+    page.wikiHtml ??
+    (page.chapter
+      ? render.renderBookChapter(page.chapter, pathname)
+      : page.monster
+        ? render.renderMonster(page.monster, pathname)
+        : `<p>${content}</p>${sections}`);
+  const source = page.source;
+  const sourceTitle = source
+    ? escapeHtml(
+        source.label +
+          (source.page
+            ? `, ${translate(locale, 'seo.sourcePage', { page: source.page })}`
+            : ''),
+      )
+    : '';
+  const attribution = source
+    ? `<p>${escapeHtml(translate(locale, 'compendium.source'))} ${
+        source.bookId
+          ? `<a href="${escapeHtml(absolute(`/books/${source.bookId}`, locale) + bookAnchorHash(source.page, source.name))}">${sourceTitle}</a>`
+          : sourceTitle
+      } - <a href="${absolute('/legal/licenses', locale)}">${escapeHtml(translate(locale, 'legal.licenses.title'))}</a></p>`
+    : '';
+  const encounter = page.monster
+    ? `<p><a href="${escapeHtml(absolute('/dm/encounter', locale) + '?' + new URLSearchParams({ monster: page.monster.id }))}">${escapeHtml(translate(locale, 'encounter.openForMonster'))}</a></p>`
+    : '';
+  const contentHtml = page.monster
+    ? `${body}${encounter}${fallbackImage}`
+    : `<h1 class="page-title">${heading}</h1>${page.wikiHtml !== undefined ? '' : fallbackImage}${body}`;
+  const staticContent = `<nav class="mb-4 text-sm" aria-label="${escapeHtml(translate(locale, 'seo.breadcrumb'))}">${breadcrumbs}</nav>${retry}${contentHtml}${attribution}${links}`;
+  const publicContent =
+    page.path === '/wiki' || page.path.startsWith('/wiki/')
+      ? render.renderStaticShell(staticContent, pathname)
+      : render.renderPublicPage(pathname);
+  const fallback = publicContent
+    ? `<div id="prerendered-content" data-prerendered="true" data-path="${escapeHtml(pathname)}">${publicContent}</div>`
+    : page.staticOnly
+      ? render.renderStaticShell(staticContent, pathname)
+      : `<main id="prerendered-content" data-prerendered="true" data-path="${escapeHtml(pathname)}"><article class="page-shell reading-content">${staticContent}</article></main>`;
   const imagePreload = page.image
     ? `<link rel="preload" as="image" href="${escapeHtml(imagePreloadUrl(page.image))}" fetchpriority="high" />`
     : '';
@@ -1591,8 +2223,16 @@ function buildHtml(
     page.image && usesImageHost(page.image)
       ? '<link rel="preconnect" href="https://5e.tools" crossorigin />'
       : '';
-  let html = template.replace(/<html lang="[^"]+"/, `<html lang="${locale}"`);
-  const headHints = [imagePreconnect, imagePreload, ...compendiumPreloadHints(page)]
+  let html = (
+    page.staticOnly
+      ? removeScriptElements(template).replace(/<link rel="modulepreload"[^>]*>/g, '')
+      : template
+  ).replace(/<html lang="[^"]+"/, `<html lang="${locale}"`);
+  const headHints = [
+    imagePreconnect,
+    imagePreload,
+    ...(page.staticOnly ? [] : compendiumPreloadHints(page)),
+  ]
     .filter(Boolean)
     .join('\n    ');
   if (headHints) html = html.replace('<head>', `<head>\n    ${headHints}`);
@@ -1610,7 +2250,7 @@ function buildHtml(
   html = replaceMeta(
     html,
     /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/,
-    `<link rel="canonical" href="${url}" />`,
+    `<link rel="canonical" href="${canonical}" />`,
   );
   html = replaceMeta(
     html,
@@ -1625,7 +2265,7 @@ function buildHtml(
   html = replaceMeta(
     html,
     /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/,
-    `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:url" content="${canonical}" />`,
   );
   html = replaceMeta(
     html,
@@ -1672,7 +2312,7 @@ function buildHtml(
     '',
   );
   const alternates =
-    page.indexable === false
+    page.indexable === false || page.staticOnly
       ? ''
       : [
           ...SUPPORTED_LOCALES.filter(({ code }) =>
@@ -1681,21 +2321,36 @@ function buildHtml(
             ({ code }) =>
               `<link rel="alternate" hreflang="${code}" href="${absolute(page.path, code)}" />`,
           ),
-          ...(indexablePaths.get(DEFAULT_LOCALE)?.has(page.path)
+          ...(SUPPORTED_LOCALES.every(({ code }) =>
+            indexablePaths.get(code)?.has(page.path),
+          )
             ? [
                 `<link rel="alternate" hreflang="x-default" href="${absolute(page.path, DEFAULT_LOCALE)}" />`,
               ]
             : []),
         ].join('\n    ');
-  if (page.indexable === false) {
+  if (page.indexable === false && !page.canonicalTo) {
     html = html.replace(/\s*<link\s+rel="canonical"\s+href="[^"]+"\s*\/?>(?:\s*)?/g, '');
   }
   const additions = [
     alternates,
+    ...(page.monster
+      ? [
+          `<script type="application/json" id="fumble-monster-snapshot">${JSON.stringify({
+            path: pathname,
+            item: page.monster,
+            indexable: page.indexable !== false,
+            locales: SUPPORTED_LOCALES.map(({ code }) => code).filter((code) =>
+              indexablePaths.get(code)?.has(page.path),
+            ),
+            ...(page.canonicalTo ? { canonicalPath: page.canonicalTo } : {}),
+          } satisfies MonsterSnapshot).replaceAll('<', '\\u003c')}</script>`,
+        ]
+      : []),
     ...(page.indexable === false
       ? []
       : [
-          `<script type="application/ld+json" id="fumble-seo-structured-data">${JSON.stringify(structuredData(page, locale)).replaceAll('<', '\\u003c')}</script>`,
+          `<script type="application/ld+json" id="fumble-seo-structured-data" data-prerendered-url="${escapeHtml(url)}">${JSON.stringify(structuredData(page, locale)).replaceAll('<', '\\u003c')}</script>`,
         ]),
     ...(GOOGLE_VERIFICATION
       ? [
@@ -1709,7 +2364,9 @@ function buildHtml(
   html = html.replace('</head>', `    ${additions}\n  </head>`);
   return html.replace(
     '<div id="root"><div id="app-root" data-app-ready="false"></div></div>',
-    `<div id="root"><div id="app-root" data-app-ready="false"></div>${fallback}</div>`,
+    page.staticOnly
+      ? `<div id="root">${fallback}</div>`
+      : `<div id="root"><div id="app-root" data-app-ready="false"></div>${fallback}</div>`,
   );
 }
 
@@ -1871,13 +2528,26 @@ const pagesByLocale = new Map(
 const indexablePaths = indexablePathMap(pagesByLocale);
 const pages = pagesByLocale.get(DEFAULT_LOCALE)!;
 const template = readFileSync(join(OUT_DIR, 'index.html'), 'utf8');
-for (const { code } of SUPPORTED_LOCALES) {
-  for (const page of pagesByLocale.get(code) ?? []) {
-    writeRoute(
-      localizePath(page.path, code),
-      buildHtml(template, page, code, indexablePaths),
-    );
+const renderer = await createServer({
+  root: ROOT,
+  server: { middlewareMode: true, watch: null, hmr: false },
+  optimizeDeps: { noDiscovery: true, include: [] },
+  appType: 'custom',
+});
+try {
+  const render = (await renderer.ssrLoadModule(
+    '/src/seo/staticEntryRenderer.tsx',
+  )) as StaticEntryRenderer;
+  for (const { code } of SUPPORTED_LOCALES) {
+    for (const page of pagesByLocale.get(code) ?? []) {
+      writeRoute(
+        localizePath(page.path, code),
+        buildHtml(template, page, code, indexablePaths, render),
+      );
+    }
   }
+} finally {
+  await renderer.close();
 }
 const sitemapGroups = new Map<string, PageInfo[]>([
   ['sitemap-pages.xml', []],
@@ -1909,16 +2579,43 @@ for (const page of sitemapPages) {
         : 'sitemap-pages.xml';
   sitemapGroups.get(file)!.push(page);
 }
+const sitemapFiles: string[] = [];
 for (const [file, group] of sitemapGroups) {
+  if (group.length === 0) {
+    rmSync(join(OUT_DIR, file), { force: true });
+    continue;
+  }
   writeFileSync(join(OUT_DIR, file), buildSitemap(group, pagesByLocale));
+  sitemapFiles.push(file);
 }
-writeFileSync(join(OUT_DIR, 'sitemap.xml'), buildSitemapIndex([...sitemapGroups.keys()]));
+writeFileSync(join(OUT_DIR, 'sitemap.xml'), buildSitemapIndex(sitemapFiles));
 writeFileSync(
   join(OUT_DIR, 'llms-full.txt'),
   buildLlmsFull(pages.filter((page) => page.indexable !== false)),
 );
 for (const { code } of SUPPORTED_LOCALES) {
   writeFileSync(join(OUT_DIR, `search-index-${code}.json`), buildSearchIndex(code));
+  const bestiaryReferences = (pagesByLocale.get(code) ?? []).flatMap(({ monster }) => {
+    if (!monster) return [];
+    const { id, name, englishName, source, srd, size, creatureType, cr } = monster;
+    return [
+      {
+        id,
+        name,
+        englishName,
+        source,
+        srd,
+        size,
+        creatureType,
+        cr,
+        entries: [referencePreview(monster)],
+      },
+    ];
+  });
+  writeFileSync(
+    join(OUT_DIR, `bestiary-references-${code}.json`),
+    JSON.stringify(bestiaryReferences),
+  );
 }
 console.log(
   `Wrote ${pages.length * SUPPORTED_LOCALES.length} static pages and ${sitemapPages.reduce(

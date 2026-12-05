@@ -1,4 +1,6 @@
+import { subclassFilterLabel } from './subclassLabels';
 import type { ReactNode } from 'react';
+import { configureCatalog, codeLabel } from './catalogFacets';
 import type {
   ActionEntry,
   BackgroundEntry,
@@ -82,6 +84,7 @@ export interface CategoryFilter {
   id: string;
   label: string;
   includeAny?: boolean;
+  description?: string;
 
   valuesFor: (item: CompendiumEntryBase) => string[];
 
@@ -108,6 +111,7 @@ export interface CompendiumCategory {
   renderDetail: (item: CompendiumEntryBase) => ReactNode;
 
   filters?: CategoryFilter[];
+  sorts?: CategoryFilter[];
 }
 
 function field<T>(
@@ -250,9 +254,7 @@ export const categories: CompendiumCategory[] = [
     load: loader<FeatEntry>('feats'),
     subtitle: (item, t, locale = 'en') =>
       t('compendium.detail.featCategory', {
-        category:
-          localizeCompendiumValue((item as FeatEntry).category, locale, 'featCategory') ??
-          (item as FeatEntry).category,
+        category: codeLabel((item as FeatEntry).category, locale),
       }),
     renderDetail: (item) => <FeatDetail feat={item as FeatEntry} />,
   },
@@ -261,11 +263,7 @@ export const categories: CompendiumCategory[] = [
     label: 'Options & Features',
     load: loader<OptionalFeatureEntry>('optionalfeatures'),
     subtitle: (item, _, locale = 'en') =>
-      localizeCompendiumValue(
-        (item as OptionalFeatureEntry).featureType,
-        locale,
-        'featureType',
-      ) ?? '',
+      codeLabel((item as OptionalFeatureEntry).featureType, locale),
     renderDetail: (item) => (
       <OptionalFeatureDetail feature={item as OptionalFeatureEntry} />
     ),
@@ -278,7 +276,7 @@ export const categories: CompendiumCategory[] = [
       const spell = item as SpellEntry;
       const school =
         localizeCompendiumValue(spell.school, locale, 'school') ?? spell.school;
-      return `${spellLevel(spell.level, t)} · ${school}`;
+      return `${spellLevel(spell.level, t)} - ${school}`;
     },
     renderDetail: (item) => <SpellDetail spell={item as SpellEntry} />,
   },
@@ -290,7 +288,7 @@ export const categories: CompendiumCategory[] = [
       const it = item as ItemEntry;
       return [itemTypeLabel(it.type, locale), itemRarityLabel(it.rarity, locale)]
         .filter(Boolean)
-        .join(' · ');
+        .join(' - ');
     },
     renderDetail: (item) => <ItemDetail item={item as ItemEntry} />,
   },
@@ -302,7 +300,7 @@ export const categories: CompendiumCategory[] = [
       const it = item as ItemEntry;
       return [itemTypeLabel(it.type, locale), itemRarityLabel(it.rarity, locale)]
         .filter(Boolean)
-        .join(' · ');
+        .join(' - ');
     },
     renderDetail: (item) => <ItemDetail item={item as ItemEntry} />,
   },
@@ -318,7 +316,7 @@ export const categories: CompendiumCategory[] = [
       const size = localizedSize
         ? agreeSize(localizedSize, localizedCreatureType)
         : localizedSize;
-      return `${t('compendium.detail.crValue', { cr: m.cr })} · ${[size, localizedCreatureType].filter(Boolean).join(' ')}`;
+      return `${t('compendium.detail.crValue', { cr: m.cr })} - ${[size, localizedCreatureType].filter(Boolean).join(' ')}`;
     },
     renderDetail: (item) => <MonsterDetail monster={item as MonsterEntry} />,
   },
@@ -326,7 +324,9 @@ export const categories: CompendiumCategory[] = [
     id: 'actions',
     label: 'Actions',
     load: loader<ActionEntry>('actions'),
-    subtitle: (item, t) => (item as ActionEntry).time || t('compendium.detail.action'),
+    subtitle: (item, t, locale = 'en') =>
+      localizeCompendiumValue((item as ActionEntry).time, locale, 'actionTime') ||
+      t('compendium.detail.action'),
     renderDetail: (item) => <ActionDetail action={item as ActionEntry} />,
   },
   {
@@ -430,7 +430,7 @@ export const categories: CompendiumCategory[] = [
         f.level && t('compendium.detail.levelValue', { level: f.level }),
       ]
         .filter(Boolean)
-        .join(' · ');
+        .join(' - ');
     },
     renderDetail: (item) => <FacilityDetail facility={item as FacilityEntry} />,
   },
@@ -588,7 +588,10 @@ function isFightingStyle(item: CompendiumEntryBase): boolean {
   const featureType = (item as OptionalFeatureEntry).featureType ?? '';
   return featureType
     .split(', ')
-    .some((value) => value === 'Fighting Style' || value === 'Styl walki');
+    .some(
+      (value) =>
+        value === 'Fighting Style' || value === 'Styl walki' || value.startsWith('FS:'),
+    );
 }
 
 const FILTERS_BY_ID: Partial<Record<CompendiumCategoryId, CategoryFilter[]>> = {
@@ -643,6 +646,7 @@ const FILTERS_BY_ID: Partial<Record<CompendiumCategoryId, CategoryFilter[]>> = {
       id: 'subclass',
       label: filterLabel('subclass'),
       valuesFor: (i) => (i as SpellEntry).subclasses?.map((value) => String(value)) ?? [],
+      labelFor: (value, locale) => subclassFilterLabel(value, locale ?? 'en'),
     },
     {
       id: 'level',
@@ -922,6 +926,7 @@ for (const category of categories) {
       (category.id === 'firearms' ? FILTERS_BY_ID.items! : [])),
     sourceFilter,
   ];
+  configureCatalog(category);
 }
 
 export function getCategory(id: string | undefined): CompendiumCategory | undefined {

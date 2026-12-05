@@ -51,6 +51,28 @@ contained in the dataset.
 Files under `public/character-sheets` are third-party form templates. They are not covered
 by the Fumble MIT License. Their original notices and form structure must be preserved.
 
+## Character sheet font
+
+`public/fonts/fumble-sheet-sans.ttf` is a renamed Latin subset of Liberation Sans 2.1.5,
+used to fill PDF character sheets. It is licensed under the SIL Open Font License 1.1,
+included in `public/fonts/OFL.txt`, and is not covered by the Fumble MIT License.
+
+## Reading fonts
+
+Files under `public/fonts/reading` are Atkinson Hyperlegible by the Braille Institute of America
+and OpenDyslexic by Abbie Gonzalez, taken from the Fontsource packages. Both are licensed under
+the SIL Open Font License 1.1; the license texts are in `public/fonts/reading`. They are not
+covered by the Fumble MIT License.
+
+## Print fonts and decorations
+
+Files under `public/fonts/homebrewery` are fonts from The Homebrewery, based on the D&D 5e
+fonts by Solbera and licensed under Creative Commons Attribution-ShareAlike 4.0
+International. Fumble added Polish letters to them; the changed fonts keep the same
+license. Files under `public/print` are images from The Homebrewery under its MIT License.
+Details and the license text are in `public/fonts/homebrewery/LICENSE.txt`. These files are
+not covered by the Fumble MIT License.
+
 ## YouTube and Bardify
 
 The soundboard contains links and metadata for videos hosted by YouTube. Video and audio
