@@ -1,6 +1,6 @@
 import { Button, IconButton } from '@/features/ui/primitives';
 import { ArrowLeft, Map as MapIcon, X } from 'lucide-react';
-import { useEffect, useMemo, useState, type MouseEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 import { Link } from '@/i18n/path';
 import { useNavigate } from '@/i18n/pathUtils';
@@ -18,6 +18,7 @@ import { useWiki } from './useWiki';
 import { WikiCatalog } from './WikiCatalog';
 import { wikiPageCount } from './catalog';
 import { wikiText } from './content';
+import { useStackedTables } from '@/features/ui/useStackedTable';
 import type { WikiPage as WikiPageData } from './types';
 import { isWikiPageIndexable, WIKI_CONTENT_LOCALE } from './indexability';
 
@@ -239,6 +240,8 @@ function WikiArticle({ page }: { page: WikiPageData }) {
     }));
     return { html, headings };
   }, [page.html, locale, search, t]);
+  const contentRef = useRef<HTMLDivElement>(null);
+  useStackedTables(contentRef, '.wiki-table-scroll', html);
   useEffect(() => {
     if (!hash) return;
     const target = document.getElementById(hash.slice(1));
@@ -295,6 +298,7 @@ function WikiArticle({ page }: { page: WikiPageData }) {
         </details>
       )}
       <div
+        ref={contentRef}
         className="wiki-content reading-content"
         lang={WIKI_CONTENT_LOCALE}
         onClick={handleClick}

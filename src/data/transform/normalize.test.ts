@@ -617,6 +617,10 @@ describe('data normalizers', () => {
           source: 'HB',
           className: 'Wizard',
           subclassFeatures: [{ subclassFeature: 'Sub Known|Wizard|HB|School|1' }],
+          subclassTableGroups: [
+            { colLabels: ['{@filter Cantrips|spells}'], rows: [[0], [2]] },
+            { colLabels: ['1st'], rowsSpellProgression: [[0], [2]] },
+          ],
         },
         {
           name: 'School',
@@ -639,6 +643,14 @@ describe('data normalizers', () => {
     expect(result[0]?.features).toHaveLength(1);
     expect(result[0]?.subclasses).toHaveLength(1);
     expect(result[0]?.table.rows[0]).toEqual(['1', '+2', 'Known', '-', '2', '-', '-']);
+    const subclassTable = result[0]?.subclasses[0]?.table;
+    expect(subclassTable?.headers).toEqual(['Cantrips', '1st']);
+    expect(subclassTable?.rows).toHaveLength(20);
+    expect(subclassTable?.rows.slice(0, 3)).toEqual([
+      ['0', '-'],
+      ['2', '2'],
+      ['-', '-'],
+    ]);
     expect(
       normalize.normalizeStandaloneSubclasses({
         ...data,

@@ -49,6 +49,7 @@ import {
 } from './data';
 import { NOTES_LIMIT, PIN_LIMIT, type Pin, type ScreenWidget } from './model';
 import { useScreenStore } from './store';
+import { FitTable } from '@/features/ui/FitTable';
 
 const DICE = ['d4', 'd6', 'd8', 'd10', 'd12', 'd20', 'd100'] as const;
 
@@ -182,60 +183,56 @@ export function PartyWidget() {
           </p>
         </div>
       )}
-      <div
-        className="table-scroll"
+      <FitTable
         tabIndex={0}
         role="region"
         aria-label={t('common.tableScroll')}
+        tableClassName="text-sm"
       >
-        <table className="data-table text-sm">
-          <thead>
-            <tr>
-              <th scope="col">{t('dmScreen.party.name')}</th>
-              <th scope="col">{t('dmScreen.party.ac')}</th>
-              <th scope="col">{t('dmScreen.party.hp')}</th>
-              <th scope="col">{t('dmScreen.party.perception')}</th>
-              <th scope="col">{t('dmScreen.party.insight')}</th>
-              <th scope="col">{t('dmScreen.party.investigation')}</th>
-              <th scope="col">{t('dmScreen.party.dc')}</th>
+        <thead>
+          <tr>
+            <th scope="col">{t('dmScreen.party.name')}</th>
+            <th scope="col">{t('dmScreen.party.ac')}</th>
+            <th scope="col">{t('dmScreen.party.hp')}</th>
+            <th scope="col">{t('dmScreen.party.perception')}</th>
+            <th scope="col">{t('dmScreen.party.insight')}</th>
+            <th scope="col">{t('dmScreen.party.investigation')}</th>
+            <th scope="col">{t('dmScreen.party.dc')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {party.map((character) => (
+            <tr key={character.id}>
+              <th scope="row" className="text-left font-semibold">
+                <Link to={`/character/${character.id}`} className="document-link">
+                  {character.name.trim() || t('character.unnamed')}
+                </Link>
+                {conditionSummary(character, t) && (
+                  <span className="block text-xs font-normal text-ember-400">
+                    {conditionSummary(character, t)}
+                  </span>
+                )}
+                {character.concentration && (
+                  <span className="block text-xs font-normal text-arcane-300">
+                    {t('character.sheet.effects.concentrating', {
+                      name: character.concentration,
+                    })}
+                  </span>
+                )}
+              </th>
+              <td className="tabular-nums">{armorClass(character)}</td>
+              <td className="tabular-nums">
+                {character.hp.current}/{effectiveMaxHp(character.hp)}
+                {character.hp.temp > 0 ? ` +${character.hp.temp}` : ''}
+              </td>
+              <td className="tabular-nums">{passiveScore(character, 'perception')}</td>
+              <td className="tabular-nums">{passiveScore(character, 'insight')}</td>
+              <td className="tabular-nums">{passiveScore(character, 'investigation')}</td>
+              <td className="tabular-nums">{spellSaveDc(character) ?? '-'}</td>
             </tr>
-          </thead>
-          <tbody>
-            {party.map((character) => (
-              <tr key={character.id}>
-                <th scope="row" className="text-left font-semibold">
-                  <Link to={`/character/${character.id}`} className="document-link">
-                    {character.name.trim() || t('character.unnamed')}
-                  </Link>
-                  {conditionSummary(character, t) && (
-                    <span className="block text-xs font-normal text-ember-400">
-                      {conditionSummary(character, t)}
-                    </span>
-                  )}
-                  {character.concentration && (
-                    <span className="block text-xs font-normal text-arcane-300">
-                      {t('character.sheet.effects.concentrating', {
-                        name: character.concentration,
-                      })}
-                    </span>
-                  )}
-                </th>
-                <td className="tabular-nums">{armorClass(character)}</td>
-                <td className="tabular-nums">
-                  {character.hp.current}/{effectiveMaxHp(character.hp)}
-                  {character.hp.temp > 0 ? ` +${character.hp.temp}` : ''}
-                </td>
-                <td className="tabular-nums">{passiveScore(character, 'perception')}</td>
-                <td className="tabular-nums">{passiveScore(character, 'insight')}</td>
-                <td className="tabular-nums">
-                  {passiveScore(character, 'investigation')}
-                </td>
-                <td className="tabular-nums">{spellSaveDc(character) ?? '-'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+          ))}
+        </tbody>
+      </FitTable>
     </div>
   );
 }

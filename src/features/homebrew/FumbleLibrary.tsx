@@ -290,7 +290,7 @@ export function FumbleLibrary({ page = false }: { page?: boolean }) {
                 : '',
             ]
               .filter(Boolean)
-              .join(' · ')}
+              .join(', ')}
           </p>
         )}
         <div

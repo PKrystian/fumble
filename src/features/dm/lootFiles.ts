@@ -79,7 +79,7 @@ export function formatLootText(
   lines.push('', `${t('dm.loot.coins')}: ${number(result.gold)} ${unit}`);
   if (result.gemCount)
     lines.push(
-      `${t('dm.loot.gemsAndArt')}: ${result.gemCount} × ${number(result.gemValue)} ${unit}`,
+      `${t('dm.loot.gemsAndArt')}: ${result.gemCount} x ${number(result.gemValue)} ${unit}`,
     );
   lines.push(
     `${t('dm.loot.knownValue')}: ${number(knownLootValue(result))} ${unit}`,

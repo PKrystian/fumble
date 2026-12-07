@@ -168,6 +168,15 @@ Filter behavior:
 - Omit empty metadata containers. Preserve the exact source when inheriting species fields.
 - Long details use a collapsible table of contents. Subclass search and view mode belong
   in the URL. Keep printing sources alongside subclass names without duplicating them.
+- From tablet width up, a selected entry shows a Hide list / Show list button above its
+  detail. Hiding the list gives the detail the full width; the choice lives under
+  `fumble-sidebar` and the list always shows when no entry is selected.
+- The catalog toolbar is one row at every width: Filters, the sort field filling the free
+  space, the sort direction, active filter actions, and random entry.
+- A class progression adds the columns of every selected subclass that has its own table
+  (spellcasting, slots, psionic dice), under a column group named after the subclass. When
+  the progression does not fit, each level becomes a row with its features, the extra
+  columns as label and value pairs, and spell slots joined on one line.
 - Tables have one named roll action, an announced result, and a highlighted matching row.
   Percentile ranges treat 00 as 100. Article illustrations retain their natural proportions.
 
@@ -212,6 +221,13 @@ with equal thickness on every side.
 - Place a short subtitle below the title with `page-description`.
 - Major page sections use 24 to 32 px vertical separation.
 - Toolbars wrap on narrow screens. Do not allow actions to overflow horizontally.
+- No horizontal scrolling on mobile for anything people read: text, details, and tables.
+  Horizontal scrolling is allowed only for short rows of choices people scan to find one
+  item, such as the Compendium category chips.
+- Data tables use `FitTable` (or `useStackedTable` / `useStackedTables` for custom or
+  rendered HTML). A table that does not fit its container switches to stacked rows: each
+  row becomes a block of header label and value pairs, and returns to a table once the
+  container is wide enough again.
 - Dialogs use a dark overlay, an `ink-900` panel, an `ink-700` border, and a maximum height
   with internal scrolling.
 - On mobile, keep the primary action visible and move secondary actions below it when
@@ -264,6 +280,26 @@ with equal thickness on every side.
   use, with a warning from 80 percent.
 - Stores reload silently when another tab changes their key and nothing is unsaved here.
   With unsaved or conflicting data they stop writing and ask the user which version to keep.
+
+### Google Drive sync
+
+- Data backup shows a Google Drive section only when the build has a Google client id
+  (`VITE_GOOGLE_CLIENT_ID`). It follows the export and import panels.
+- Connecting asks Google for the app folder scope only. Fumble keeps one file there and
+  never sees other Drive files. The access token lives in memory for the open tab and is
+  never stored.
+- After connecting, the section shows the date of the copy on Drive, the last sync from
+  this browser, and one plan notice: no copy yet, local changes, newer copy on Drive, the
+  same data, or a conflict when both sides changed since the last sync.
+- Send to Drive is the primary action unless Drive has the newer copy. When the copy on
+  Drive has changes this browser lacks, the action becomes Replace copy on Drive with the
+  danger variant and asks for confirmation.
+- Download from Drive never writes data directly. It opens the shared backup preview with
+  Google Drive as the file name, so restore follows the backup import rules above.
+- Automatic sending is an opt-in checkbox. While the tab is connected it sends changes every
+  minute and pauses with a warning when the copy on Drive changed on another device.
+- Delete copy from Drive uses a confirmation and leaves local data unchanged. Disconnect
+  revokes the token.
 
 ### Offline use
 
@@ -733,6 +769,8 @@ with equal thickness on every side.
 
 - The sidebar controls above the navigation (search, content, language, reading) are full
   width and left aligned: icon and label on the left, a chevron or shortcut on the right.
+- In the collapsed sidebar, the content and language lists open beside their button, to the
+  right of the sidebar and above the page, so they are never clipped.
 - The Reading button in the sidebar opens a dialog with radio groups for the font (default,
   Atkinson Hyperlegible, OpenDyslexic), text size (100 to 150%), and spacing. Settings live
   under `fumble-reading` and set `data-font`, `data-spacing`, and the root font size on
@@ -820,6 +858,9 @@ with equal thickness on every side.
   merged.
 - Table cards open as a full screen dialog with X-Card, Rewind, Pause, and Fast forward. Each
   card fills the screen with a short message for the table and returns to the card grid.
+  On phones the four cards form a 2 by 2 grid that fills the screen below the title, so all
+  of them are visible without scrolling; the dialog still scrolls vertically on very short
+  screens.
 
 ### Faction tracker
 
@@ -1212,7 +1253,7 @@ before changing a recurring pattern at individual call sites.
 - Original names always use `OriginalName`. Place content badges in the detail header.
 - Tables use `data-table`: 14 px text, 8 px cell padding, ink-700 header boundary,
   ink-800 row boundaries, subtle alternating backgrounds, and top-aligned cells.
-  Set header scope and put wide tables in a keyboard-accessible horizontal scroll area.
+  Set header scope and render tables with `FitTable` so wide tables stack on narrow screens.
 - Quotations use `quote-block`: an ink-900 surface with a uniform ink-700 border on every
   side, 8 px radius, and italic text. Do not mark quotations with an edge strip.
 - Use the same `reading-content` typography for legal text, wiki, books, and rendered

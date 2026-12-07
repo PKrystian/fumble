@@ -1,6 +1,8 @@
 import { DetailPresentation } from '@/features/ui/detailPresentationContext';
 import { DetailArtwork, DetailBadges } from '@/features/ui/detailPresentation';
 import { MetadataList } from '@/features/ui/MetadataList';
+import { useStackedTable } from '@/features/ui/useStackedTable';
+import { FitTable } from '@/features/ui/FitTable';
 import { Button, SearchField, Select, ToggleChip } from '@/features/ui/primitives';
 import { normalizeSearchText } from '@/data/compendium/searchText';
 import { codeLabel, dataValueLabel } from './catalogFacets';
@@ -1225,57 +1227,196 @@ export function ItemDetail({
   );
 }
 
+interface SubclassColumns {
+  key: string;
+  name: string;
+  table: ClassTable;
+}
+
+const SLOT_HEADER = /^\d(?:st|nd|rd|th|\.)$/;
+const FEATURE_COLUMN = 2;
+
 function ProgressionTable({
   table,
   featuresByLevel,
+  subclassColumns = [],
 }: {
   table: ClassTable;
   featuresByLevel: Map<number, string[]>;
+  subclassColumns?: SubclassColumns[];
 }) {
   const { t, locale } = useT();
-  const featureCol = table.headers.indexOf('Features');
+  const fit = useStackedTable();
+  const rows = table.rows.map((row, rowIndex) => {
+    const merged = featuresByLevel.get(rowIndex + 1)?.join(', ');
+    return row.map((cell, cellIndex) =>
+      cellIndex === FEATURE_COLUMN && merged ? merged : cell,
+    );
+  });
+  const groups = [
+    { key: '', name: '', headers: table.headers.slice(FEATURE_COLUMN + 1) },
+    ...subclassColumns.map((sub) => ({
+      key: sub.key,
+      name: sub.name,
+      headers: sub.table.headers,
+    })),
+  ];
+  const valuesFor = (rowIndex: number, group: number): string[] =>
+    group === 0
+      ? rows[rowIndex]!.slice(FEATURE_COLUMN + 1)
+      : subclassColumns[group - 1]!.table.rows[rowIndex]!;
+
   return (
     <section className="flex flex-col gap-3">
       <h2 className="text-ember-400 section-title">
         {t('compendium.detail.progression')}
       </h2>
       <div
-        tabIndex={0}
+        ref={fit.wrapRef}
+        tabIndex={fit.stacked ? undefined : 0}
         role="region"
-        aria-label={t('common.tableScroll')}
+        aria-label={t(
+          fit.stacked ? 'compendium.detail.progression' : 'common.tableScroll',
+        )}
         className="table-scroll"
       >
-        <table className="data-table">
-          <thead>
-            <tr className="bg-ink-950/60">
-              {table.headers.map((header) => (
-                <th scope="col" key={header} className="whitespace-nowrap font-semibold">
-                  {parseMarkup(header, locale)}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {table.rows.map((row, rowIndex) => {
-              const merged = featuresByLevel.get(rowIndex + 1)?.join(', ');
-              return (
+        {fit.stacked ? (
+          <ol className="flex flex-col">
+            {rows.map((row, rowIndex) => (
+              <li
+                key={rowIndex}
+                className="flex flex-col gap-1 border-b border-ink-800 px-3 py-2 text-sm text-ink-200 odd:bg-ink-950 even:bg-ink-800/60"
+              >
+                <p className="flex flex-wrap items-baseline gap-x-3">
+                  <span className="font-semibold text-ink-50">
+                    {t('compendium.detail.progressionLevel', { level: row[0]! })}
+                  </span>
+                  <span className="text-ink-400">
+                    {parseMarkup(table.headers[1]!, locale)} {row[1]}
+                  </span>
+                </p>
+                {row[FEATURE_COLUMN] !== '-' && (
+                  <p>{parseMarkup(row[FEATURE_COLUMN]!, locale)}</p>
+                )}
+                {groups.map((group, groupIndex) => {
+                  const values = valuesFor(rowIndex, groupIndex);
+                  const slots = group.headers.flatMap((header, index) =>
+                    SLOT_HEADER.test(header) && values[index] !== '-'
+                      ? [`${header.replace(/\.$/, '')}: ${values[index]}`]
+                      : [],
+                  );
+                  const other = group.headers.flatMap((header, index) =>
+                    SLOT_HEADER.test(header) ? [] : [{ header, value: values[index]! }],
+                  );
+                  if (!slots.length && !other.length) return null;
+                  return (
+                    <dl
+                      key={group.key}
+                      className="flex flex-wrap gap-x-4 gap-y-1 text-xs"
+                    >
+                      {group.name && (
+                        <div className="w-full font-semibold text-arcane-300">
+                          <dt className="sr-only">
+                            {t('compendium.classDetail.subclass')}
+                          </dt>
+                          <dd>{group.name}</dd>
+                        </div>
+                      )}
+                      {other.map((item) => (
+                        <div key={item.header} className="flex gap-1">
+                          <dt className="text-ink-400">
+                            {parseMarkup(item.header, locale)}:
+                          </dt>
+                          <dd className="tabular-nums text-ink-100">{item.value}</dd>
+                        </div>
+                      ))}
+                      {slots.length > 0 && (
+                        <div className="flex gap-1">
+                          <dt className="text-ink-400">
+                            {t('compendium.detail.progressionSlots')}:
+                          </dt>
+                          <dd className="tabular-nums text-ink-100">
+                            {slots.join(', ')}
+                          </dd>
+                        </div>
+                      )}
+                    </dl>
+                  );
+                })}
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <table ref={fit.tableRef} className="data-table">
+            <thead>
+              {subclassColumns.length > 0 && (
+                <tr className="bg-ink-950/60">
+                  <td
+                    colSpan={table.headers.length}
+                    className="border-ink-700 bg-ink-800"
+                  />
+                  {subclassColumns.map((sub) => (
+                    <th
+                      key={sub.key}
+                      scope="colgroup"
+                      colSpan={sub.table.headers.length}
+                      className="whitespace-nowrap border-l border-ink-700 text-center text-arcane-300"
+                    >
+                      {sub.name}
+                    </th>
+                  ))}
+                </tr>
+              )}
+              <tr className="bg-ink-950/60">
+                {table.headers.map((header) => (
+                  <th
+                    scope="col"
+                    key={header}
+                    className="whitespace-nowrap font-semibold"
+                  >
+                    {parseMarkup(header, locale)}
+                  </th>
+                ))}
+                {subclassColumns.flatMap((sub) =>
+                  sub.table.headers.map((header, index) => (
+                    <th
+                      scope="col"
+                      key={`${sub.key}-${header}`}
+                      className={[
+                        'whitespace-nowrap font-semibold',
+                        index === 0 ? 'border-l border-ink-700' : '',
+                      ].join(' ')}
+                    >
+                      {parseMarkup(header, locale)}
+                    </th>
+                  )),
+                )}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, rowIndex) => (
                 <tr
                   key={rowIndex}
                   className="align-top odd:bg-ink-950 even:bg-ink-800/60"
                 >
                   {row.map((cell, cellIndex) => (
-                    <td key={cellIndex} className="">
-                      {parseMarkup(
-                        cellIndex === featureCol && merged ? merged : cell,
-                        locale,
-                      )}
-                    </td>
+                    <td key={cellIndex}>{parseMarkup(cell, locale)}</td>
                   ))}
+                  {subclassColumns.flatMap((sub) =>
+                    sub.table.headers.map((header, index) => (
+                      <td
+                        key={`${sub.key}-${header}`}
+                        className={index === 0 ? 'border-l border-ink-700' : ''}
+                      >
+                        {sub.table.rows[rowIndex]![index]}
+                      </td>
+                    )),
+                  )}
                 </tr>
-              );
-            })}
-          </tbody>
-        </table>
+              ))}
+            </tbody>
+          </table>
+        )}
       </div>
     </section>
   );
@@ -1333,46 +1474,39 @@ function ArtificerSubclassComparison({ cls }: { cls: ClassEntry }) {
       <h2 id="artificer-subclass-comparison" className="text-ember-400 section-title">
         {t('compendium.classDetail.subclassComparison')}
       </h2>
-      <div
-        tabIndex={0}
-        role="region"
-        aria-label={t('common.tableScroll')}
-        className="table-scroll"
-      >
-        <table className="data-table">
-          <thead>
-            <tr className="bg-ink-950/60">
-              <th scope="col" className="font-semibold">
-                {t('compendium.classDetail.subclass')}
+      <FitTable tabIndex={0} role="region" aria-label={t('common.tableScroll')}>
+        <thead>
+          <tr className="bg-ink-950/60">
+            <th scope="col" className="font-semibold">
+              {t('compendium.classDetail.subclass')}
+            </th>
+            <th scope="col" className="font-semibold">
+              {t('compendium.classDetail.subclassRole')}
+            </th>
+            <th scope="col" className="font-semibold">
+              {t('compendium.classDetail.subclassPlaystyle')}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((subclass) => (
+            <tr
+              key={subclass.key}
+              className="align-top odd:bg-ink-950 even:bg-ink-800/60"
+            >
+              <th scope="row" className="whitespace-nowrap font-semibold">
+                {subclass.name}
               </th>
-              <th scope="col" className="font-semibold">
-                {t('compendium.classDetail.subclassRole')}
-              </th>
-              <th scope="col" className="font-semibold">
-                {t('compendium.classDetail.subclassPlaystyle')}
-              </th>
+              <td className="">
+                {t(`compendium.classDetail.subclasses.${subclass.key}.role`)}
+              </td>
+              <td className="">
+                {t(`compendium.classDetail.subclasses.${subclass.key}.playstyle`)}
+              </td>
             </tr>
-          </thead>
-          <tbody>
-            {rows.map((subclass) => (
-              <tr
-                key={subclass.key}
-                className="align-top odd:bg-ink-950 even:bg-ink-800/60"
-              >
-                <th scope="row" className="whitespace-nowrap font-semibold">
-                  {subclass.name}
-                </th>
-                <td className="">
-                  {t(`compendium.classDetail.subclasses.${subclass.key}.role`)}
-                </td>
-                <td className="">
-                  {t(`compendium.classDetail.subclasses.${subclass.key}.playstyle`)}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+          ))}
+        </tbody>
+      </FitTable>
     </section>
   );
 }
@@ -1661,7 +1795,25 @@ export function ClassDetail({
         />
       )}
 
-      <ProgressionTable table={cls.table} featuresByLevel={featuresByLevel} />
+      <ProgressionTable
+        table={cls.table}
+        featuresByLevel={featuresByLevel}
+        subclassColumns={selectedSubs.flatMap((sub) =>
+          sub.table
+            ? [
+                {
+                  key: subKey(sub),
+                  name: selectedSubs.some(
+                    (other) => other !== sub && other.name === sub.name,
+                  )
+                    ? `${sub.name} (${sub.source})`
+                    : sub.name,
+                  table: sub.table,
+                },
+              ]
+            : [],
+        )}
+      />
 
       {cls.id === 'artificer' && <ArtificerSubclassComparison cls={cls} />}
 

@@ -158,7 +158,7 @@ export function normalizeClassName(value: string): string {
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')
     .replaceAll('ł', 'l')
-    .replaceAll('’', "'")
+    .replaceAll('\u2019', "'")
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/[']/g, '');

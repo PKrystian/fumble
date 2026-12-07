@@ -9,6 +9,7 @@ import {
   SPELLBOOKS_KEY,
 } from '@/features/spellbook/model';
 import { useSpellbookStore } from '@/features/spellbook/store';
+import { useSidebarStore } from '@/features/ui/sidebarStore';
 import { generatedItems } from '@/features/spellbook/testCatalog';
 import { CompendiumPage } from './CompendiumPage';
 
@@ -500,6 +501,32 @@ describe('CompendiumPage', () => {
     expect(screen.getByTestId('location')).toHaveTextContent(
       '/compendium/species/dragon/',
     );
+  });
+
+  it('hides and restores the entry list beside a selected entry', () => {
+    useSidebarStore.setState({ listCollapsed: false });
+    renderPage('/compendium/species/dragon');
+    const search = screen.getByRole('searchbox');
+    expect(search.closest('section')).toHaveClass('md:flex');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Hide list' }));
+    expect(useSidebarStore.getState().listCollapsed).toBe(true);
+    expect(search.closest('section')).not.toHaveClass('md:flex');
+    expect(screen.getByRole('button', { name: 'Show list' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Show list' }));
+    expect(search.closest('section')).toHaveClass('md:flex');
+  });
+
+  it('keeps the entry list visible without a selected entry', () => {
+    useSidebarStore.setState({ listCollapsed: true });
+    renderPage('/compendium/species');
+    expect(screen.getByRole('searchbox').closest('section')).toHaveClass('flex');
+    expect(screen.queryByRole('button', { name: 'Show list' })).not.toBeInTheDocument();
+    useSidebarStore.setState({ listCollapsed: false });
   });
 
   it('keeps a direct Fumble link available while the library is hidden', () => {

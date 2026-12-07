@@ -136,7 +136,7 @@ export function LootResultPanel({
           <div className={panelClass('min-w-0 p-4')}>
             <h3 className="field-label">{t('dm.loot.gemsAndArt')}</h3>
             <p className="text-2xl font-bold text-ink-50 tabular-nums [overflow-wrap:anywhere]">
-              {result.gemCount} × {number(result.gemValue)} {unit}
+              {result.gemCount} x {number(result.gemValue)} {unit}
             </p>
           </div>
         )}

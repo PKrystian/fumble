@@ -5,49 +5,20 @@ import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
 import { Button } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
-import { useSoundboardStore } from '@/features/soundboard/store';
-import { useLootStore, serializeLoot } from '@/features/dm/lootStore';
-import { LOOT_KEY } from '@/features/dm/lootData';
-import { ENCOUNTER_KEY, parseStoredEncounter } from '@/features/dm/encounterModel';
-import { serializeEncounter, useEncounterStore } from '@/features/dm/encounterStore';
-import {
-  INITIATIVE_KEY,
-  parseStoredInitiative,
-  serializeInitiative,
-} from '@/features/initiative/model';
+import { useEncounterStore } from '@/features/dm/encounterStore';
 import { useInitiativeStore } from '@/features/initiative/store';
 import { useCharacterStore } from '@/features/character/store';
 import { DdbImportPanel } from './DdbImportPanel';
-import {
-  CHARACTERS_KEY,
-  parseStoredCharacters,
-  serializeCharacters,
-} from '@/features/character/characterData';
 import { Link } from '@/i18n/path';
 import {
   HOMEBREW_KEY,
-  parseStoredHomebrew,
-  serializeHomebrew,
   useHomebrewStore,
   withHomebrewWrite,
 } from '@/features/homebrew/store';
 import {
-  BOOK_READING_KEY,
-  emptyBookReading,
-  parseBookReading,
-  serializeBookReading,
-} from '@/features/books/readingData';
-import { useBookReading } from '@/features/books/readingStore';
-import {
-  getSoundboardSaveStatus,
-  serializeSoundboard,
-  SOUNDBOARD_KEY,
-} from '@/features/soundboard/persistence';
-import {
   MAX_BACKUP_BYTES,
   SUMMARY_GROUPS,
   backupFilename,
-  createBackup,
   parseBackup,
   restoreBackup,
   serializeBackup,
@@ -56,15 +27,12 @@ import {
   type BackupSummary,
   type FumbleBackup,
 } from './backup';
+import { currentBackup } from './currentBackup';
 import { readBackupReminder, recordFullBackup } from './backupReminder';
 import { ToolBackups } from './ToolBackups';
 import { OfflinePanel } from '@/features/offline/OfflinePanel';
-import {
-  SESSIONS_KEY,
-  useSessionSaveStatus,
-  getSessionSaveStatus,
-} from '@/features/session-log/persistence';
-import { serializeSessions } from '@/features/session-log/store';
+import { useSessionSaveStatus } from '@/features/session-log/persistence';
+import { DrivePanel } from '@/features/drive/DrivePanel';
 
 type Status =
   | 'idle'
@@ -77,62 +45,13 @@ type Status =
   | 'readError'
   | 'exportError'
   | 'storageError';
-type Selection = { backup: FumbleBackup; summary: BackupSummary; filename: string };
-
-function currentBackup() {
-  const stored = createBackup(localStorage);
-  let backup = { ...stored, data: { ...stored.data } };
-  const homebrew = useHomebrewStore.getState();
-  if (homebrew.dirty) backup.data[HOMEBREW_KEY] = serializeHomebrew(homebrew.entries);
-  else if (!parseStoredHomebrew(backup.data[HOMEBREW_KEY] ?? null))
-    delete backup.data[HOMEBREW_KEY];
-  const reading = useBookReading.getState();
-  const readingRaw = backup.data[BOOK_READING_KEY];
-  if (reading.status !== 'ready' && reading.data !== emptyBookReading) {
-    backup.data[BOOK_READING_KEY] = serializeBookReading(reading.data);
-  } else if (readingRaw !== undefined && !parseBookReading(readingRaw)) {
-    delete backup.data[BOOK_READING_KEY];
-  }
-  const characters = useCharacterStore.getState();
-  const charactersRaw = backup.data[CHARACTERS_KEY];
-  if (characters.dirty) backup.data[CHARACTERS_KEY] = serializeCharacters(characters);
-  else if (charactersRaw !== undefined && !parseStoredCharacters(charactersRaw))
-    delete backup.data[CHARACTERS_KEY];
-  const initiative = useInitiativeStore.getState();
-  const initiativeRaw = backup.data[INITIATIVE_KEY];
-  if (initiative.dirty) backup.data[INITIATIVE_KEY] = serializeInitiative(initiative);
-  else if (initiativeRaw !== undefined && !parseStoredInitiative(initiativeRaw))
-    delete backup.data[INITIATIVE_KEY];
-  const encounter = useEncounterStore.getState();
-  const encounterRaw = backup.data[ENCOUNTER_KEY];
-  if (
-    encounter.blocked &&
-    encounterRaw !== undefined &&
-    !parseStoredEncounter(encounterRaw)
-  )
-    delete backup.data[ENCOUNTER_KEY];
-  if (!encounter.blocked && !encounter.saved)
-    backup.data[ENCOUNTER_KEY] = serializeEncounter(encounter.data);
-  const sessions = getSessionSaveStatus().state;
-  if (sessions === 'unreadable') delete backup.data[SESSIONS_KEY];
-  else if (sessions !== 'saved') backup.data[SESSIONS_KEY] = serializeSessions();
-  const loot = useLootStore.getState();
-  if (!loot.saved && !loot.blocked)
-    backup = {
-      ...backup,
-      data: { ...backup.data, [LOOT_KEY]: serializeLoot(loot.data) },
-    };
-  const status = getSoundboardSaveStatus();
-  if (!status.saved && !status.blocked)
-    return {
-      ...backup,
-      data: {
-        ...backup.data,
-        [SOUNDBOARD_KEY]: serializeSoundboard(useSoundboardStore.getState()),
-      },
-    };
-  return backup;
+export interface BackupSelection {
+  backup: FumbleBackup;
+  summary: BackupSummary;
+  filename: string;
+  onRestored?: () => void;
 }
+type Selection = BackupSelection;
 
 function readCurrent() {
   try {
@@ -294,6 +213,7 @@ export function DataManagementPage() {
           throw new Error('homebrew-conflict');
         restoreBackup(localStorage, selected.backup);
       });
+      selected.onRestored?.();
       window.location.reload();
     } catch {
       setStatus('storageError');
@@ -422,6 +342,16 @@ export function DataManagementPage() {
           </Button>
         </section>
       </div>
+
+      <DrivePanel
+        disabled={busy}
+        onPreview={(selected) => {
+          setStatus('idle');
+          setEmptyAccepted(false);
+          setSelection(selected);
+        }}
+        onUploaded={() => setCurrent(readCurrent())}
+      />
 
       <OfflinePanel />
 

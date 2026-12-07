@@ -336,7 +336,7 @@ export function BackgroundStep({ data, draft, resolved }: StepProps) {
           en.source !== CORE && en.source,
         ]
           .filter(Boolean)
-          .join(' · '),
+          .join(', '),
       };
     },
   );
@@ -375,7 +375,7 @@ export function SpeciesStep({ data, draft, resolved }: StepProps) {
     name: local.name,
     meta: [local.size, local.speed, en.source !== CORE && en.source]
       .filter(Boolean)
-      .join(' · '),
+      .join(', '),
   }));
   const sizes = sizeOptions(resolved);
   const skills = builderSpecies?.skills;

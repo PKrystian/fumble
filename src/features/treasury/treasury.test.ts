@@ -177,7 +177,7 @@ describe('treasury model', () => {
     });
     expect(result.packages.map((pack) => [pack.name, bundleText(pack, t, 'en')])).toEqual(
       [
-        ['Mira', '5 gp, 2 × sword'],
+        ['Mira', '5 gp, 2 x sword'],
         ['Tor', '5 gp'],
         ['Ola', 'cloak'],
       ],

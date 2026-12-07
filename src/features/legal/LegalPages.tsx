@@ -166,6 +166,7 @@ export function ConnectionsPage() {
     'browserSpeech',
     'huggingFace',
     'youtube',
+    'googleDrive',
     'remoteMedia',
   ] as const;
 

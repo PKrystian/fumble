@@ -5,6 +5,7 @@ import { FormDialog } from '@/features/ui/FormDialog';
 import { Button, Select } from '@/features/ui/primitives';
 import { useT } from '@/i18n/useT';
 import { characterLabel, type Scores } from './model';
+import { FitTable } from '@/features/ui/FitTable';
 
 export function ApplyScoresDialog({
   scores,
@@ -79,41 +80,34 @@ export function ApplyScoresDialog({
             <p className="text-sm text-ink-300">
               {t('statgen.apply.hint', { name: characterLabel(character, t) })}
             </p>
-            <div
-              tabIndex={0}
-              role="region"
-              aria-label={t('statgen.apply.preview')}
-              className="table-scroll"
-            >
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th scope="col">{t('statgen.table.ability')}</th>
-                    <th scope="col">{t('statgen.apply.current')}</th>
-                    <th scope="col">{t('statgen.apply.new')}</th>
+            <FitTable tabIndex={0} role="region" aria-label={t('statgen.apply.preview')}>
+              <thead>
+                <tr>
+                  <th scope="col">{t('statgen.table.ability')}</th>
+                  <th scope="col">{t('statgen.apply.current')}</th>
+                  <th scope="col">{t('statgen.apply.new')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ABILITY_KEYS.map((key) => (
+                  <tr key={key}>
+                    <th scope="row" className="font-medium">
+                      {t(`character.sheet.abilities.${key}`)}
+                    </th>
+                    <td>{character.abilities[key]}</td>
+                    <td
+                      className={
+                        character.abilities[key] === scores[key]
+                          ? undefined
+                          : 'font-semibold text-ink-50'
+                      }
+                    >
+                      {scores[key]}
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  {ABILITY_KEYS.map((key) => (
-                    <tr key={key}>
-                      <th scope="row" className="font-medium">
-                        {t(`character.sheet.abilities.${key}`)}
-                      </th>
-                      <td>{character.abilities[key]}</td>
-                      <td
-                        className={
-                          character.abilities[key] === scores[key]
-                            ? undefined
-                            : 'font-semibold text-ink-50'
-                        }
-                      >
-                        {scores[key]}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </FitTable>
           </>
         )}
       </form>

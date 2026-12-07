@@ -62,7 +62,7 @@ describe('loot reward history', () => {
     await waitFor(() => expect(confirm).toHaveBeenCalledOnce());
     expect(useLootStore.getState().data.history).toHaveLength(2);
     expect(confirm).toHaveBeenCalledWith(
-      'Delete “Dragon” from reward history?',
+      'Delete "Dragon" from reward history?',
       expect.objectContaining({ initialFocus: 'cancel', tone: 'danger' }),
     );
     confirm.mockResolvedValue(true);

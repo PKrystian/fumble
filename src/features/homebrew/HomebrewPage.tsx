@@ -481,7 +481,7 @@ export function HomebrewPage() {
                       <div className="mt-1 flex flex-wrap gap-1">
                         {entry.kind === 'imported' && (
                           <span className="badge">
-                            {t('homebrew.fromEtoolsBadge')} ·{' '}
+                            {t('homebrew.fromEtoolsBadge')},{' '}
                             {entry.baseLocale.toUpperCase()}
                           </span>
                         )}

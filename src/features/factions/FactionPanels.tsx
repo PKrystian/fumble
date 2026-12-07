@@ -577,7 +577,7 @@ export function LogPanel({ faction }: { faction: Faction }) {
                 <p className="text-xs text-ink-400">
                   {[entry.date, t(`factions.logKinds.${entry.kind}`)]
                     .filter(Boolean)
-                    .join(' · ')}
+                    .join(', ')}
                 </p>
                 <p className="whitespace-pre-wrap text-ink-100">{entry.text}</p>
               </div>

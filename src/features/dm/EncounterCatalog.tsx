@@ -68,7 +68,7 @@ function CreatureResult({
               : t('encounter.xpValue', { xp: item.xp.toLocaleString(locale) }),
           ]
             .filter(Boolean)
-            .join(' · ')}
+            .join(', ')}
         </p>
       </div>
       <Button

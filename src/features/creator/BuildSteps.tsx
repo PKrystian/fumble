@@ -49,6 +49,7 @@ import {
 import { CheckGroup, StepSection } from './parts';
 import type { Resolved } from './resolve';
 import { useCreatorStore } from './store';
+import { FitTable } from '@/features/ui/FitTable';
 
 interface StepProps {
   data: CreatorData;
@@ -233,53 +234,49 @@ export function AbilitiesStep({ draft, resolved }: Omit<StepProps, 'data'>) {
           })}
         </p>
       )}
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[32rem] text-left text-sm">
-          <thead className="text-xs uppercase text-ink-400">
-            <tr>
-              <th scope="col" className="py-2 pr-3 font-semibold">
-                {t('creator.abilities.ability')}
-              </th>
-              <th scope="col" className="py-2 pr-3 font-semibold">
-                {t('creator.abilities.base')}
-              </th>
-              <th scope="col" className="py-2 pr-3 font-semibold">
-                {t('creator.abilities.bonus')}
-              </th>
-              <th scope="col" className="py-2 pr-3 font-semibold">
-                {t('creator.abilities.total')}
-              </th>
-              <th scope="col" className="py-2 font-semibold">
-                {t('creator.abilities.modifier')}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {ABILITY_KEYS.map((key) => {
-              const total = resolved.scores[key];
-              return (
-                <tr key={key} className="border-t border-ink-800">
-                  <th scope="row" className="py-2 pr-3 font-semibold text-ink-50">
-                    {t(`character.sheet.abilities.${key}`)}
-                  </th>
-                  <td className="py-2 pr-3">
-                    <ScoreControl draft={draft} ability={key} />
-                  </td>
-                  <td className="py-2 pr-3 tabular-nums text-ink-200">
-                    {bonus[key] ? `+${bonus[key]}` : '-'}
-                  </td>
-                  <td className="py-2 pr-3 font-semibold tabular-nums text-ink-50">
-                    {total ?? '-'}
-                  </td>
-                  <td className="py-2 tabular-nums text-ink-200">
-                    {total === null ? '-' : formatModifier(abilityModifier(total))}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+      <FitTable tabIndex={0} role="region" aria-label={t('common.tableScroll')}>
+        <thead>
+          <tr>
+            <th scope="col" className="font-semibold">
+              {t('creator.abilities.ability')}
+            </th>
+            <th scope="col" className="font-semibold">
+              {t('creator.abilities.base')}
+            </th>
+            <th scope="col" className="font-semibold">
+              {t('creator.abilities.bonus')}
+            </th>
+            <th scope="col" className="font-semibold">
+              {t('creator.abilities.total')}
+            </th>
+            <th scope="col" className="font-semibold">
+              {t('creator.abilities.modifier')}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {ABILITY_KEYS.map((key) => {
+            const total = resolved.scores[key];
+            return (
+              <tr key={key}>
+                <th scope="row" className="font-semibold text-ink-50">
+                  {t(`character.sheet.abilities.${key}`)}
+                </th>
+                <td>
+                  <ScoreControl draft={draft} ability={key} />
+                </td>
+                <td className="tabular-nums text-ink-200">
+                  {bonus[key] ? `+${bonus[key]}` : '-'}
+                </td>
+                <td className="font-semibold tabular-nums text-ink-50">{total ?? '-'}</td>
+                <td className="tabular-nums text-ink-200">
+                  {total === null ? '-' : formatModifier(abilityModifier(total))}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </FitTable>
       {!resolved.backgroundPair && (
         <p className="text-sm text-ink-400">{t('creator.abilities.noBackground')}</p>
       )}
@@ -308,7 +305,7 @@ function EquipmentChoice({
       {options.map((option) => {
         const items = option.items.map((item) => {
           const label = (item.id && data.items.get(item.id)?.name) || item.name;
-          return item.quantity > 1 ? `${item.quantity} × ${label}` : label;
+          return item.quantity > 1 ? `${item.quantity} x ${label}` : label;
         });
         items.push(t('creator.equipment.gp', { gp: option.gp }));
         return (
@@ -470,7 +467,7 @@ function SpellGroup({
               spell.ritual && t('creator.spells.ritual'),
             ]
               .filter(Boolean)
-              .join(' · '),
+              .join(', '),
           };
         })}
         value={value}

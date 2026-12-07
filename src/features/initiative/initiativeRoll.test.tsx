@@ -535,7 +535,7 @@ describe('encounter initiative', () => {
         />
       </MemoryRouter>,
     );
-    expect(screen.getByText(/Init 16 · Advantage/)).toBeVisible();
+    expect(screen.getByText(/Init 16, Advantage/)).toBeVisible();
     fireEvent.click(screen.getByRole('button', { name: 'Add combatants (1)' }));
     expect(useInitiativeStore.getState().combatants).toMatchObject([
       {

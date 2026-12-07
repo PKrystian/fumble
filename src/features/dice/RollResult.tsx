@@ -53,7 +53,7 @@ export function RollDetails({ outcome }: { outcome: RollOutcome }) {
                       .join(' + ') || t('dice.normalDamage')}
               </span>
               <span className="font-semibold text-ink-50 tabular-nums">
-                {group.raw} → {group.total}
+                {group.raw} = {group.total}
               </span>
             </div>
           ))}

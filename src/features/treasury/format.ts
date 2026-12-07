@@ -17,7 +17,7 @@ export function bundleText(
   return [
     coinText(bundle.coins, t, locale),
     ...bundle.items.map((item) =>
-      item.quantity > 1 ? `${item.quantity} × ${item.name}` : item.name,
+      item.quantity > 1 ? `${item.quantity} x ${item.name}` : item.name,
     ),
   ]
     .filter(Boolean)

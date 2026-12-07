@@ -97,7 +97,7 @@ export function diceCoverage(table: Pick<RandomTable, 'dice' | 'rows'>): {
   return dice ? { min: dice.count, max: dice.count * dice.sides } : null;
 }
 
-const LINE = /^\s*(\d+)(?:\s*[-–]\s*(\d+))?\s*(?:[|.:)\t]|\s)\s*(.+)$/;
+const LINE = /^\s*(\d+)(?:\s*[-\u2013]\s*(\d+))?\s*(?:[|.:)\t]|\s)\s*(.+)$/;
 
 export function parseRows(text: string, makeId: () => string): TableRow[] {
   return text
@@ -222,7 +222,7 @@ export function rowsFromRanges(
   percentile: boolean,
 ): Array<Omit<TableRow, 'id'>> {
   return rows.slice(0, ROW_LIMIT).map(({ range, text }) => {
-    const match = /^(\d+)(?:\s*[-–]\s*(\d+))?$/.exec(range.trim());
+    const match = /^(\d+)(?:\s*[-\u2013]\s*(\d+))?$/.exec(range.trim());
     const number = (value: string) =>
       percentile && Number(value) === 0 ? 100 : Number(value);
     const weight = match

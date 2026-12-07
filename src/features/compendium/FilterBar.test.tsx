@@ -72,6 +72,16 @@ function setup(
 }
 
 describe('FilterBar', () => {
+  it('keeps filters, sorting and random entry in one toolbar row', () => {
+    setup({ size: ['Size 1'] });
+    const row = screen.getByRole('button', { name: /Filters/ }).parentElement!;
+    expect(row).not.toHaveClass('flex-wrap');
+    expect(within(row).getByRole('combobox', { name: 'Sort by' })).toHaveClass('flex-1');
+    expect(
+      within(row).getByRole('button', { name: 'Jump to a random entry' }),
+    ).toBeVisible();
+  });
+
   it('uses checkbox lists for large facets and collapses sections', () => {
     const many = Array.from({ length: 45 }, (_, index) => ({
       ...items[0]!,

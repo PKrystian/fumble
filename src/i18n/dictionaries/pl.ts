@@ -404,7 +404,7 @@ const pl: Dictionary = {
         'Fumble nie ustawia własnych plików cookie i nie zawiera analityki, reklam ani pikseli śledzących. Dostawcy zewnętrzni mogą przetwarzać dane żądań albo używać własnej pamięci zgodnie ze swoimi zasadami. Usługi, momenty połączenia i możliwości ich ograniczenia opisuje strona [[connections]].',
       retentionHeading: 'Przechowywanie, eksport i usuwanie',
       retentionBody:
-        'Dane lokalne pozostają do ich usunięcia w Fumble, wyczyszczenia danych strony, usunięcia profilu przeglądarki albo utraty urządzenia. Strona [[backup]] pozwala pobrać i przywrócić wersjonowaną kopię JSON lokalnych danych aplikacji. Plik nie jest szyfrowany i może zawierać prywatne notatki oraz dane postaci. Przechowuj go w bezpiecznym miejscu.\n\nUsunięcie danych witryny nie usuwa wcześniej pobranych plików kopii. Fumble nie może odzyskać usuniętych danych. Pamięcią podręczną, plikami statycznymi i pobranymi modelami zarządza przeglądarka.',
+        'Dane lokalne pozostają do ich usunięcia w Fumble, wyczyszczenia danych strony, usunięcia profilu przeglądarki albo utraty urządzenia. Strona [[backup]] pozwala pobrać i przywrócić wersjonowaną kopię JSON lokalnych danych aplikacji. Plik nie jest szyfrowany i może zawierać prywatne notatki oraz dane postaci. Przechowuj go w bezpiecznym miejscu.\n\nJeśli połączysz Dysk Google, ta sama kopia zostanie zapisana jako jeden plik w folderze aplikacji na Twoim Dysku i pozostanie tam, dopóki nie usuniesz jej na stronie kopii danych lub w Dysku Google. Tę kopię obejmują warunki i polityka prywatności Google.\n\nUsunięcie danych witryny nie usuwa wcześniej pobranych plików kopii. Fumble nie może odzyskać usuniętych danych. Pamięcią podręczną, plikami statycznymi i pobranymi modelami zarządza przeglądarka.',
       rightsHeading: 'Twoje wybory i prawa',
       rightsBody:
         'Dane aplikacji możesz sprawdzić lub usunąć przez Fumble i ustawienia danych witryny w przeglądarce. Utrzymujący projekt nie ma serwerowego rekordu aplikacyjnego do udostępnienia, poprawienia lub przeniesienia. Żądania dotyczące logów GitHub Pages albo innego dostawcy należy kierować do tego dostawcy.',
@@ -437,12 +437,15 @@ const pl: Dictionary = {
       youtubeTitle: 'YouTube',
       youtubeBody:
         'Uruchomienie: dodanie lub odtworzenie elementu YouTube w panelu dźwięków oraz wczytanie miniatury lub odtwarzacza. Cel: pokazanie i odtworzenie mediów. Odbiorca: Google/YouTube. Dostawca może otrzymać adres IP, czas żądania, identyfikator filmu lub playlisty, nagłówki i interakcje z odtwarzaczem. YouTube może używać własnych plików cookie lub pamięci lokalnej.',
+      googleDriveTitle: 'Dysk Google',
+      googleDriveBody:
+        'Wyzwalacz: połączenie Dysku Google na stronie kopii danych oraz wysyłanie, pobieranie, sprawdzanie lub usuwanie kopii synchronizacji. Cel: przechowanie danych Fumble na Twoim Dysku. Odbiorca: Google. Otrzymuje logowanie Google i pełną kopię Fumble zapisaną jako jeden plik w folderze aplikacji na Twoim Dysku.',
       remoteMediaTitle: 'Zdalne media wskazane przez użytkownika',
       remoteMediaBody:
         'Uruchomienie: otwarcie strony własnej wiki lub importowanej treści zawierającej adres obrazu HTTPS. Cel: wyświetlenie wskazanego obrazu. Odbiorca: operator domeny z podanego adresu. Może on otrzymać adres IP, czas żądania, adres obrazu, nagłówki i stronę odsyłającą w zakresie dozwolonym przez przeglądarkę. Używaj mediów wyłącznie z zaufanych serwerów.',
       controlHeading: 'Jak ograniczyć połączenia',
       controlBody:
-        'Podstawowe narzędzia działają bez transkrypcji i YouTube. Unikaj wpisów ze zdalnymi grafikami, aby zapobiec tym żądaniom. Blokowanie treści, filtrowanie DNS albo wersja działająca na własnym hostingu z usuniętymi integracjami dają większą kontrolę. Blokada dostawcy może wyłączyć obrazy, transkrypcję lub media.',
+        'Podstawowe narzędzia działają bez transkrypcji, YouTube i Dysku Google. Unikaj wpisów ze zdalnymi grafikami, aby zapobiec tym żądaniom. Blokowanie treści, filtrowanie DNS albo wersja działająca na własnym hostingu z usuniętymi integracjami dają większą kontrolę. Blokada dostawcy może wyłączyć obrazy, transkrypcję lub media.',
       githubPolicy: 'Polityka prywatności GitHub',
       huggingFacePolicy: 'Polityka prywatności Hugging Face',
       googlePolicy: 'Polityka prywatności Google',
@@ -490,6 +493,14 @@ const pl: Dictionary = {
           data: 'Adres IP, czas żądania, identyfikator filmu lub playlisty i nagłówki. Odtwarzacz może przekazywać interakcje i korzystać z pamięci lub plików cookie zgodnie z polityką dostawcy.',
           control:
             'Unikaj panelu dźwięków z kartami YouTube lub blokuj domeny dostawcy. Blokowanie może wyłączyć miniatury i odtwarzanie.',
+        },
+        googleDrive: {
+          trigger:
+            'Połączenie Dysku Google na stronie kopii danych, a potem wysyłanie, pobieranie, sprawdzanie lub usuwanie kopii synchronizacji. Przed połączeniem nic nie jest wysyłane.',
+          recipient: 'Google, przez logowanie Google i interfejs Google Drive API.',
+          data: 'Adres IP, czas żądania i nagłówki przeglądarki, logowanie Google oraz pełna kopia Fumble z postaciami, notatkami i innymi danymi lokalnymi, zapisana jako jeden nieszyfrowany plik w folderze aplikacji na Twoim Dysku.',
+          control:
+            'Nie łącz Dysku albo usuń kopię i rozłącz go na stronie kopii danych. Dostęp Fumble możesz też odebrać w ustawieniach konta Google.',
         },
         remoteMedia: {
           trigger:
@@ -596,6 +607,8 @@ const pl: Dictionary = {
     backLink: 'Wróć do bezpiecznego miejsca',
   },
   compendium: {
+    showList: 'Pokaż listę',
+    hideList: 'Ukryj listę',
     catalog: {
       compactView: 'Widok kompaktowy',
       resultCount: '{{count}} wpisów',
@@ -1018,6 +1031,8 @@ const pl: Dictionary = {
       weight: 'Waga',
       value: 'Wartość',
       progression: 'Rozwój',
+      progressionLevel: 'Poziom {{level}}',
+      progressionSlots: 'Komórki zaklęć',
       ac: 'KP',
       initiative: 'Inicjatywa',
       hp: 'Wytrzymałość',
@@ -2249,7 +2264,7 @@ const pl: Dictionary = {
       saveName: 'Zapisz nazwę',
       viewResult: 'Otwórz nagrodę: {{name}}',
       deleteResult: 'Usuń nagrodę: {{name}}',
-      confirmDelete: 'Usunąć nagrodę „{{name}}” z historii?',
+      confirmDelete: 'Usunąć nagrodę "{{name}}" z historii?',
       selectedResult: 'Wybrana nagroda',
       copy: 'Kopiuj nagrodę',
       download: 'Pobierz nagrodę',
@@ -2433,6 +2448,72 @@ const pl: Dictionary = {
         'Rzut przekracza limity: do 1000 kości, 1000000 ścian na kość, 500 znaków w wyrażeniu i 12 składników obrażeń.',
       division: 'Nie można dzielić przez zero. Zmień dzielnik i spróbuj ponownie.',
       overflow: 'Wynik jest zbyt duży do dokładnego obliczenia. Użyj mniejszych liczb.',
+    },
+  },
+  drive: {
+    title: 'Synchronizacja z Dyskiem Google',
+    body: 'Trzymaj kopię wszystkich danych Fumble na swoim Dysku Google i kontynuuj w innej przeglądarce lub na innym urządzeniu. Połącz Dysk na każdym urządzeniu, wyślij zmiany z jednego i pobierz je na drugim.',
+    privacy:
+      'Fumble zapisuje jeden plik w ukrytym folderze aplikacji na Twoim Dysku i widzi tylko ten plik, a nie inne Twoje pliki. Połączenie trwa, dopóki ta karta jest otwarta, najdłużej około godziny. Plik nie jest szyfrowany.',
+    connect: 'Połącz z Dyskiem Google',
+    loading: 'Wczytywanie logowania Google...',
+    retryLoad: 'Spróbuj ponownie',
+    remoteCopy: 'Kopia na Dysku',
+    remoteNone: 'Jeszcze brak',
+    lastSync: 'Ostatnia synchronizacja z tej przeglądarki',
+    lastSyncValue: 'Ostatnia synchronizacja z tej przeglądarki: {{date}}',
+    never: 'Nigdy',
+    upload: 'Wyślij na Dysk',
+    download: 'Pobierz z Dysku',
+    check: 'Sprawdź ponownie',
+    deleteAction: 'Usuń kopię z Dysku',
+    deleteTitle: 'Usunąć kopię z Dysku?',
+    deleteConfirm:
+      'Plik Fumble na Twoim Dysku Google zostanie usunięty. Dane w tej przeglądarce pozostaną bez zmian.',
+    disconnect: 'Rozłącz',
+    auto: 'Wysyłaj zmiany na Dysk automatycznie co minutę, dopóki ta karta jest połączona',
+    replaceRemoteAction: 'Zastąp kopię na Dysku',
+    replaceRemoteTitle: 'Zastąpić kopię na Dysku?',
+    replaceRemoteConfirm:
+      'Kopia na Dysku ma zmiany, których nie ma ta przeglądarka. Wysłanie zastąpi ją danymi z tej przeglądarki i te zmiany przepadną. Jeśli chcesz je sprawdzić, najpierw pobierz kopię z Dysku.',
+    previewName: 'Dysk Google',
+    plans: {
+      first: 'Na Dysku nie ma jeszcze kopii. Wyślij dane, aby ją utworzyć.',
+      upload: 'Ta przeglądarka ma zmiany, których jeszcze nie ma na Dysku.',
+      download:
+        'Na Dysku jest nowsza wersja z innego urządzenia. Pobierz ją, aby kontynuować tutaj.',
+      inSync: 'Ta przeglądarka i Dysk mają te same dane.',
+      conflict:
+        'Od ostatniej synchronizacji dane zmieniły się i tutaj, i na Dysku. Wybierz, którą wersję zachować: pobierz kopię z Dysku albo zastąp ją danymi z tej przeglądarki.',
+    },
+    activity: {
+      connecting: 'Czekam na logowanie Google...',
+      checking: 'Sprawdzanie kopii na Dysku...',
+      uploading: 'Wysyłanie danych na Dysk...',
+      downloading: 'Pobieranie kopii z Dysku...',
+      deleting: 'Usuwanie kopii z Dysku...',
+    },
+    messages: {
+      uploaded: 'Dane zapisano na Dysku.',
+      deleted: 'Kopia na Dysku została usunięta.',
+      remoteChanged:
+        'W międzyczasie kopia na Dysku się zmieniła, więc nic nie wysłano. Sprawdź wersje powyżej.',
+      autoPaused:
+        'Automatyczne wysyłanie wstrzymano, bo kopia na Dysku zmieniła się na innym urządzeniu. Wybierz, którą wersję zachować.',
+      expired: 'Połączenie z Dyskiem Google wygasło. Połącz ponownie, aby kontynuować.',
+      denied:
+        'Google nie pozwolił na dostęp do Dysku. Połącz ponownie i pozwól Fumble zapisać swój plik.',
+      closed: 'Logowanie Google zamknięto przed jego zakończeniem.',
+      scope:
+        'Fumble potrzebuje zgody na zapis pliku w folderze aplikacji. Połącz ponownie i zostaw to uprawnienie zaznaczone.',
+      authLoad:
+        'Nie udało się wczytać logowania Google. Sprawdź połączenie lub blokery treści i spróbuj ponownie.',
+      network:
+        'Nie udało się połączyć z Dyskiem Google. Sprawdź połączenie i spróbuj ponownie.',
+      tooLarge: 'Dane przekraczają limit kopii 10 MB i nie można ich wysłać.',
+      invalid:
+        'Kopia na Dysku nie jest prawidłową kopią Fumble. Możesz zastąpić ją danymi z tej przeglądarki.',
+      error: 'Dysk Google zwrócił błąd. Spróbuj ponownie za chwilę.',
     },
   },
   offline: {
@@ -3168,7 +3249,7 @@ const pl: Dictionary = {
     emergencyError:
       'Nie udało się utworzyć kopii. Skopiuj lub wyeksportuj tekst sesji poniżej.',
     deleteNamedSession:
-      'Usunąć sesję „{{name}}” z notatkami, podsumowaniem i {{count}} fragmentami transkrypcji?',
+      'Usunąć sesję "{{name}}" z notatkami, podsumowaniem i {{count}} fragmentami transkrypcji?',
     sessionDeleted: 'Usunięto sesję.',
     cannotDeleteRecording:
       'Zatrzymaj transkrypcję i przetwórz lub odrzuć oczekujący dźwięk przed usunięciem jej sesji.',
@@ -3187,13 +3268,13 @@ const pl: Dictionary = {
     contextChoose: 'Edytuj zestaw',
     contextEmpty:
       'Nie ma jeszcze zestawów stałych informacji. Utwórz pierwszy dla swojej kampanii.',
-    contextSelect: 'Dołącz „{{name}}” do tej sesji',
+    contextSelect: 'Dołącz "{{name}}" do tej sesji',
     contextSelected: 'Wybrane zestawy: {{count}}',
     contextNameRequired: 'Podaj nazwę zestawu.',
     contextUntitled: 'Zestaw bez nazwy',
     contextDelete: 'Usuń zestaw',
     contextDeleteConfirm:
-      'Usunąć „{{name}}”? Zestaw zostanie odłączony od {{count}} sesji. Notatki i transkrypcje sesji pozostaną.',
+      'Usunąć "{{name}}"? Zestaw zostanie odłączony od {{count}} sesji. Notatki i transkrypcje sesji pozostaną.',
     contextDeleted: 'Usunięto zestaw stałych informacji.',
     contextAppend: 'Dopisz informację z tej sesji',
     contextTarget: 'Zestaw do uzupełnienia',
@@ -3226,7 +3307,7 @@ const pl: Dictionary = {
       individual: 'Wylosuj skarb indywidualny',
       hoard: 'Wylosuj skarbiec',
       coins: '{{gold}} {{unit}}',
-      gems: 'oraz {{count}} × {{value}} {{unit}} w klejnotach lub dziełach sztuki',
+      gems: 'oraz {{count}} x {{value}} {{unit}} w klejnotach lub dziełach sztuki',
       openGenerator: 'Otwórz w Generatorze łupów',
     },
     description:
@@ -3297,7 +3378,7 @@ const pl: Dictionary = {
     copySuffix: ' (kopia)',
     duplicated: 'Dodano kopię do biblioteki.',
     deleteNamed: 'Usuń zapisane starcie {{name}}',
-    confirmDeleteNamed: 'Usunąć zapisane starcie „{{name}}”?',
+    confirmDeleteNamed: 'Usunąć zapisane starcie "{{name}}"?',
     namedDeleted: 'Usunięto zapisane starcie.',
     confirmDraft:
       'Zastąpić robocze starcie? Zostaną zachowane tylko zmiany zapisane w nazwanym starciu.',
@@ -3338,7 +3419,7 @@ const pl: Dictionary = {
     monsterCards: 'Karty potworów',
     transferHelp:
       'Wybierz grupy stworzeń do dopisania. Obecni uczestnicy, runda i tura pozostaną na miejscu.',
-    transferCreature: '{{name}} × {{count}}',
+    transferCreature: '{{name}} x {{count}}',
     transferMissing:
       'Brakuje części statystyk. W Inicjatywie pozostaną nieustalone, dopóki ich nie uzupełnisz.',
     transferLimit: 'Wybierz maksymalnie {{limit}} uczestników na jedno przekazanie.',
@@ -3439,9 +3520,9 @@ const pl: Dictionary = {
     dragTrack: 'Zmień kolejność: {{name}}',
     downloaded: 'Rozpoczęto pobieranie kopii. Zachowaj plik w bezpiecznym miejscu.',
     confirmTitle: 'Zmienić panel dźwięków?',
-    removeTrackConfirm: 'Usunąć „{{name}}” z panelu dźwięków?',
+    removeTrackConfirm: 'Usunąć "{{name}}" z panelu dźwięków?',
     removeCategoryConfirm:
-      'Usunąć kategorię „{{name}}”? Jej utwory ({{count}}) zostaną przeniesione do Moich utworów.',
+      'Usunąć kategorię "{{name}}"? Jej utwory ({{count}}) zostaną przeniesione do Moich utworów.',
     removed: 'Usunięto: {{name}}',
     resetDone: 'Panel został zastąpiony.',
     moved: 'Zapisano kolejność: {{name}}',
@@ -3459,7 +3540,7 @@ const pl: Dictionary = {
     emergencyExport: 'Pobierz bieżącą bibliotekę',
     downloadError: 'Nie udało się pobrać kopii. Nie zamykaj strony i spróbuj ponownie.',
     addTrack: 'Dodaj utwór lub playlistę',
-    added: 'Dodano „{{name}}” do kategorii „{{category}}”.',
+    added: 'Dodano "{{name}}" do kategorii "{{category}}".',
     showAdded: 'Pokaż dodaną pozycję',
     library: 'Biblioteka',
     search: 'Szukaj w polskich i oryginalnych nazwach',
@@ -5173,7 +5254,7 @@ const pl: Dictionary = {
       description:
         'Klasa to to, w czym twoja postać jest najlepsza. Wybierz poziom początkowy; od 3. poziomu wybierasz też podklasę.',
       level: 'Poziom początkowy',
-      meta: 'Kość wytrzymałości {{die}} · {{ability}}',
+      meta: 'Kość wytrzymałości {{die}}, {{ability}}',
     },
     background: {
       description:
@@ -6060,7 +6141,7 @@ const pl: Dictionary = {
       'Pola w wersji {{language}} nie pasują do wybranej kategorii lub przekraczają limit wpisu.',
     discardDraft: 'Odrzucić zmiany w edytorze?',
     discard: 'Odrzuć zmiany',
-    deletedEntry: 'Usunięto „{{name}}”.',
+    deletedEntry: 'Usunięto "{{name}}".',
     undoDelete: 'Cofnij usunięcie',
     deleteUndone: 'Przywrócono wpis.',
     returnPersonal: 'Wróć do Zawartości własnej',

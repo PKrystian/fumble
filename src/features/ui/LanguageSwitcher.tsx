@@ -6,6 +6,7 @@ import { localizePath, stripLocale, useLocale } from '@/i18n/pathUtils';
 import { useT } from '@/i18n/useT';
 import { useLocaleStore } from '@/i18n/store';
 import { Button } from './primitives';
+import { useSidePopover } from './sidePopover';
 
 interface LanguageSwitcherProps {
   compact?: boolean;
@@ -21,6 +22,7 @@ export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const sideStyle = useSidePopover(compact && open, buttonRef);
 
   useEffect(() => {
     if (!open) return;
@@ -109,7 +111,11 @@ export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
         <ul
           role="listbox"
           aria-label={t('common.language')}
-          className="absolute left-0 top-full z-20 mt-1 w-40 overflow-hidden rounded-md border border-ink-700 bg-ink-900 py-1 shadow-xl"
+          style={sideStyle}
+          className={[
+            compact ? 'fixed z-50' : 'absolute left-0 top-full z-20 mt-1',
+            'w-40 overflow-hidden rounded-md border border-ink-700 bg-ink-900 py-1 shadow-xl',
+          ].join(' ')}
         >
           {SUPPORTED_LOCALES.map((l, i) => (
             <li key={l.code} role="presentation">

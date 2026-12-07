@@ -531,7 +531,7 @@ describe('custom backgrounds', () => {
 
   it('reads equipment lines and links Compendium items', () => {
     expect(
-      parseCustomItems('Dagger\n\n2x Sztylet\r\npouch × 3\nLucky spoon', items),
+      parseCustomItems('Dagger\n\n2x Sztylet\r\npouch \u00d7 3\nLucky spoon', items),
     ).toEqual([
       { id: 'dagger', name: 'Dagger', quantity: 1 },
       { id: 'dagger', name: 'Sztylet', quantity: 2 },

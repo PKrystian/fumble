@@ -21,6 +21,16 @@ A service worker keeps Fumble's own pages and data files in the browser's Cache 
 after they are opened or downloaded for offline use. These copies contain no personal data.
 They can be removed in Data backup or by clearing site data.
 
+## Google Drive sync
+
+Google Drive sync is optional and starts only when the user connects Drive on the Data
+backup page. Fumble asks Google for the `drive.appdata` scope, which allows it to store one
+file in a hidden app folder of the user's own Drive and does not allow it to see other
+files. The file contains the full Fumble backup and is not encrypted. The access token is
+kept only in the memory of the open tab. The copy stays on Drive until the user deletes it
+on the Data backup page or in Google Drive, and access can be removed in the Google Account
+settings. Google's terms and privacy policy apply to that copy.
+
 ## Microphone
 
 Speech transcription requests microphone access only after the user starts recording.
@@ -37,6 +47,8 @@ The application may contact:
 - `huggingface.co` and its subdomains to download the speech model
 - `5e.tools` to display compendium images
 - `youtube.com`, `youtube-nocookie.com`, and `img.youtube.com` for the soundboard
+- `accounts.google.com` and `www.googleapis.com` for Google Drive sync, only after the user
+  connects Drive
 - any HTTPS image host referenced by user-provided wiki or imported content
 
 Those providers receive normal web request information such as IP address, browser headers,
