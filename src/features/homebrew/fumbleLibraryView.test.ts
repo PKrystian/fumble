@@ -69,10 +69,10 @@ describe('homebrew library results', () => {
       { ...item, entries: ['A short sentence. '.repeat(30)] },
       'en',
     );
-    expect(excerpt).toHaveLength(180);
-    expect(excerpt.endsWith('…')).toBe(true);
+    expect(excerpt.length).toBeLessThanOrEqual(180);
+    expect(excerpt.endsWith('...')).toBe(true);
     expect(libraryExcerpt({ ...item, entries: ['x'.repeat(181)] }, 'en')).toBe(
-      `${'x'.repeat(180)}…`,
+      `${'x'.repeat(177)}...`,
     );
   });
 

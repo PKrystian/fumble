@@ -1184,7 +1184,7 @@ interface RawVehicle {
 }
 
 function weaponSection(weapon: RawWeapon): StatBlockSection {
-  const label = weapon.count && weapon.count > 1 ? ` (×${weapon.count})` : '';
+  const label = weapon.count && weapon.count > 1 ? ` (x${weapon.count})` : '';
   const statBits: string[] = [];
   if (weapon.ac != null) statBits.push(`AC ${weapon.ac}`);
   if (weapon.hp != null) statBits.push(`HP ${weapon.hp}`);

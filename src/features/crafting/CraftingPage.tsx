@@ -33,6 +33,7 @@ import {
   type MagicCategory,
   type Rarity,
 } from './model';
+import { FitTable } from '@/features/ui/FitTable';
 
 function parsePrice(text: string): number | null {
   const value = text.trim().replace(',', '.');
@@ -405,70 +406,66 @@ export function CraftingPage() {
             <h3 className="text-sm font-semibold text-ink-100">
               {t('crafting.magicTable')}
             </h3>
-            <div
-              className="table-scroll"
+            <FitTable
               tabIndex={0}
               aria-label={t('crafting.magicTable')}
+              tableClassName="w-full"
             >
-              <table className="data-table w-full">
-                <thead>
-                  <tr>
-                    <th scope="col">{t('crafting.rarity')}</th>
-                    <th scope="col">{t('crafting.time')}</th>
-                    <th scope="col">{t('crafting.cost')}</th>
+              <thead>
+                <tr>
+                  <th scope="col">{t('crafting.rarity')}</th>
+                  <th scope="col">{t('crafting.time')}</th>
+                  <th scope="col">{t('crafting.cost')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {RARITIES.map((value) => (
+                  <tr key={value}>
+                    <th scope="row">{t('crafting.rarities.' + value)}</th>
+                    <td className="tabular-nums">
+                      {t('crafting.daysShort', {
+                        count: fmt(MAGIC_ITEM_PLANS[value].days),
+                      })}
+                    </td>
+                    <td className="tabular-nums">
+                      {t('crafting.gp', { value: fmt(MAGIC_ITEM_PLANS[value].cost) })}
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  {RARITIES.map((value) => (
-                    <tr key={value}>
-                      <th scope="row">{t('crafting.rarities.' + value)}</th>
-                      <td className="tabular-nums">
-                        {t('crafting.daysShort', {
-                          count: fmt(MAGIC_ITEM_PLANS[value].days),
-                        })}
-                      </td>
-                      <td className="tabular-nums">
-                        {t('crafting.gp', { value: fmt(MAGIC_ITEM_PLANS[value].cost) })}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </FitTable>
             <p className="text-xs text-ink-400">{t('crafting.consumableNote')}</p>
           </div>
           <div className="min-w-0 space-y-2">
             <h3 className="text-sm font-semibold text-ink-100">
               {t('crafting.scrollTable')}
             </h3>
-            <div
-              className="table-scroll"
+            <FitTable
               tabIndex={0}
               aria-label={t('crafting.scrollTable')}
+              tableClassName="w-full"
             >
-              <table className="data-table w-full">
-                <thead>
-                  <tr>
-                    <th scope="col">{t('crafting.spellLevel')}</th>
-                    <th scope="col">{t('crafting.time')}</th>
-                    <th scope="col">{t('crafting.cost')}</th>
+              <thead>
+                <tr>
+                  <th scope="col">{t('crafting.spellLevel')}</th>
+                  <th scope="col">{t('crafting.time')}</th>
+                  <th scope="col">{t('crafting.cost')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {SPELL_SCROLL_PLANS.map((value, index) => (
+                  <tr key={index}>
+                    <th scope="row">{t('crafting.levels.' + index)}</th>
+                    <td className="tabular-nums">
+                      {t('crafting.daysShort', { count: fmt(value.days) })}
+                    </td>
+                    <td className="tabular-nums">
+                      {t('crafting.gp', { value: fmt(value.cost) })}
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  {SPELL_SCROLL_PLANS.map((value, index) => (
-                    <tr key={index}>
-                      <th scope="row">{t('crafting.levels.' + index)}</th>
-                      <td className="tabular-nums">
-                        {t('crafting.daysShort', { count: fmt(value.days) })}
-                      </td>
-                      <td className="tabular-nums">
-                        {t('crafting.gp', { value: fmt(value.cost) })}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </FitTable>
           </div>
         </div>
         <p className="text-sm text-ink-300">{t('crafting.nonmagicalRule')}</p>

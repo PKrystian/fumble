@@ -353,12 +353,12 @@ export function FilterBar({
   );
   return (
     <div className="border-b border-ink-700">
-      <div className="flex flex-wrap items-center gap-2 px-3 py-2">
+      <div className="flex items-center gap-1 px-3 py-2">
         {groups.length > 0 && (
           <Button
             variant="ghost"
             size="sm"
-            className="w-full sm:w-auto"
+            className="mr-1 shrink-0"
             onClick={() => setModalOpen(true)}
           >
             <SlidersHorizontal size={15} aria-hidden="true" />
@@ -366,70 +366,68 @@ export function FilterBar({
             {activeCount > 0 && <span className="badge tabular-nums">{activeCount}</span>}
           </Button>
         )}
-        <div className="flex w-full min-w-0 flex-1 flex-wrap items-center justify-end gap-1 sm:w-auto">
-          <Select
-            size="sm"
-            value={sortField}
-            onChange={(event) => onSortField(event.target.value)}
-            aria-label={t('compendium.sort.label')}
-            className="max-w-40 flex-1 truncate"
-          >
-            <option value="name">{t('compendium.sort.byName')}</option>
-            {sortOptions.map((filter) => (
-              <option key={filter.id} value={filter.id}>
-                {t(filter.label)}
-              </option>
-            ))}
-          </Select>
-          <IconButton
-            variant="ghost"
-            size="sm"
-            label={t(
-              sortDir === 'asc'
-                ? 'compendium.sort.ascending'
-                : 'compendium.sort.descending',
-            )}
-            title={t('compendium.sort.toggleDirection')}
-            onClick={onToggleSortDir}
-          >
-            {sortDir === 'asc' ? (
-              <ArrowUpNarrowWide size={14} />
-            ) : (
-              <ArrowDownWideNarrow size={14} />
-            )}
-          </IconButton>
-          {activeCount > 0 && (
-            <>
-              <IconButton
-                variant="ghost"
-                size="sm"
-                label={t('compendium.filters.toggleSummary')}
-                aria-pressed={summaryOpen}
-                onClick={() => setSummaryOpen(!summaryOpen)}
-              >
-                <SlidersHorizontal size={14} />
-              </IconButton>
-              <IconButton
-                variant="ghost"
-                size="sm"
-                label={t('compendium.filters.resetFilters')}
-                onClick={onClear}
-              >
-                <RotateCcw size={14} />
-              </IconButton>
-            </>
+        <Select
+          size="sm"
+          value={sortField}
+          onChange={(event) => onSortField(event.target.value)}
+          aria-label={t('compendium.sort.label')}
+          className="min-w-0 flex-1 truncate sm:ml-auto sm:max-w-40 sm:flex-none"
+        >
+          <option value="name">{t('compendium.sort.byName')}</option>
+          {sortOptions.map((filter) => (
+            <option key={filter.id} value={filter.id}>
+              {t(filter.label)}
+            </option>
+          ))}
+        </Select>
+        <IconButton
+          variant="ghost"
+          size="sm"
+          label={t(
+            sortDir === 'asc'
+              ? 'compendium.sort.ascending'
+              : 'compendium.sort.descending',
           )}
-          <IconButton
-            variant="ghost"
-            size="sm"
-            label={t('compendium.filters.jumpRandom')}
-            title={t('compendium.filters.randomEntry')}
-            onClick={onRandom}
-            disabled={resultCount === 0}
-          >
-            <Shuffle size={14} />
-          </IconButton>
-        </div>
+          title={t('compendium.sort.toggleDirection')}
+          onClick={onToggleSortDir}
+        >
+          {sortDir === 'asc' ? (
+            <ArrowUpNarrowWide size={14} />
+          ) : (
+            <ArrowDownWideNarrow size={14} />
+          )}
+        </IconButton>
+        {activeCount > 0 && (
+          <>
+            <IconButton
+              variant="ghost"
+              size="sm"
+              label={t('compendium.filters.toggleSummary')}
+              aria-pressed={summaryOpen}
+              onClick={() => setSummaryOpen(!summaryOpen)}
+            >
+              <SlidersHorizontal size={14} />
+            </IconButton>
+            <IconButton
+              variant="ghost"
+              size="sm"
+              label={t('compendium.filters.resetFilters')}
+              onClick={onClear}
+            >
+              <RotateCcw size={14} />
+            </IconButton>
+          </>
+        )}
+        <IconButton
+          variant="ghost"
+          size="sm"
+          label={t('compendium.filters.jumpRandom')}
+          title={t('compendium.filters.randomEntry')}
+          onClick={onRandom}
+          disabled={resultCount === 0}
+        >
+          <Shuffle size={14} />
+        </IconButton>
       </div>
       {summaryOpen && activeCount > 0 && (
         <div className="flex flex-wrap gap-1 border-t border-ink-800 px-3 py-2">

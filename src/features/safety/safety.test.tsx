@@ -161,6 +161,9 @@ describe('session zero', () => {
     mount();
     fireEvent.click(screen.getByRole('button', { name: 'Table cards' }));
     const dialog = screen.getByRole('dialog', { name: 'Table cards' });
+    expect(dialog).toHaveClass('overflow-y-auto');
+    const fastForward = within(dialog).getByRole('button', { name: /^Fast forward/ });
+    expect(fastForward.parentElement).toHaveClass('grid-cols-2', 'grid-rows-2');
     fireEvent.click(within(dialog).getByRole('button', { name: /^X-Card/ }));
     expect(within(dialog).getByRole('status')).toHaveTextContent(
       'Skip that and move on. No explanation needed.',

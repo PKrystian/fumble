@@ -2,6 +2,7 @@ import { useT } from '@/i18n/useT';
 import { panelClass } from '@/features/ui/styles';
 import { formatNumber, formatPercent, type SetupResult } from './math';
 import { AC_RANGE, type DprSetup, type DprTarget } from './model';
+import { FitTable } from '@/features/ui/FitTable';
 
 const LINE_STYLES = [
   { className: 'text-arcane-300', dash: undefined },
@@ -105,56 +106,58 @@ export function ResultsPanel({
       {rows.length === 0 ? (
         <p className="empty-state">{t('dpr.attacks.empty')}</p>
       ) : (
-        <div className="table-scroll" tabIndex={0} aria-label={t('dpr.results.table')}>
-          <table className="data-table w-full">
-            <thead>
-              <tr>
-                <th scope="col">{t('dpr.results.columns.attack')}</th>
-                <th scope="col">{t('dpr.results.columns.chance')}</th>
-                <th scope="col">{t('dpr.results.columns.damage')}</th>
-                <th scope="col" className="whitespace-nowrap text-right">
-                  {t('dpr.results.columns.total')}
+        <FitTable
+          tabIndex={0}
+          aria-label={t('dpr.results.table')}
+          tableClassName="w-full"
+        >
+          <thead>
+            <tr>
+              <th scope="col">{t('dpr.results.columns.attack')}</th>
+              <th scope="col">{t('dpr.results.columns.chance')}</th>
+              <th scope="col">{t('dpr.results.columns.damage')}</th>
+              <th scope="col" className="whitespace-nowrap text-right">
+                {t('dpr.results.columns.total')}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.id}>
+                <th scope="row" className="font-semibold text-ink-100">
+                  {row.name}
                 </th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.id}>
-                  <th scope="row" className="font-semibold text-ink-100">
-                    {row.name}
-                  </th>
-                  {row.valid ? (
-                    <>
-                      <td className="whitespace-nowrap tabular-nums">
-                        {row.chance}
-                        {row.chanceCrit && (
-                          <span className="block text-xs text-ink-400">
-                            {row.chanceCrit}
-                          </span>
-                        )}
-                      </td>
-                      <td className="whitespace-nowrap tabular-nums">
-                        {row.damage}
-                        {row.damageCrit && (
-                          <span className="block text-xs text-ink-400">
-                            {row.damageCrit}
-                          </span>
-                        )}
-                      </td>
-                    </>
-                  ) : (
-                    <td colSpan={2} className="text-red-300">
-                      {t('dpr.results.invalid')}
+                {row.valid ? (
+                  <>
+                    <td className="whitespace-nowrap tabular-nums">
+                      {row.chance}
+                      {row.chanceCrit && (
+                        <span className="block text-xs text-ink-400">
+                          {row.chanceCrit}
+                        </span>
+                      )}
                     </td>
-                  )}
-                  <td className="whitespace-nowrap text-right tabular-nums">
-                    {number(row.total)}
+                    <td className="whitespace-nowrap tabular-nums">
+                      {row.damage}
+                      {row.damageCrit && (
+                        <span className="block text-xs text-ink-400">
+                          {row.damageCrit}
+                        </span>
+                      )}
+                    </td>
+                  </>
+                ) : (
+                  <td colSpan={2} className="text-red-300">
+                    {t('dpr.results.invalid')}
                   </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+                )}
+                <td className="whitespace-nowrap text-right tabular-nums">
+                  {number(row.total)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </FitTable>
       )}
       <p className="text-xs text-ink-400">{t('dpr.results.note')}</p>
     </section>
@@ -296,78 +299,75 @@ export function ComparisonPanel({
   return (
     <section className={panelClass('flex flex-col gap-4 p-4')}>
       <h2 className="text-lg font-semibold text-ink-50">{t('dpr.compare.title')}</h2>
-      <div className="table-scroll" tabIndex={0} aria-label={t('dpr.compare.title')}>
-        <table className="data-table w-full">
-          <thead>
-            <tr>
-              <th scope="col">{t('dpr.compare.setup')}</th>
+      <FitTable tabIndex={0} aria-label={t('dpr.compare.title')} tableClassName="w-full">
+        <thead>
+          <tr>
+            <th scope="col">{t('dpr.compare.setup')}</th>
+            <th scope="col" className="text-right">
+              {t('dpr.compare.dpr', { ac: target.ac })}
+            </th>
+            {target.hp > 0 && (
               <th scope="col" className="text-right">
-                {t('dpr.compare.dpr', { ac: target.ac })}
+                {t('dpr.compare.rounds')}
               </th>
+            )}
+          </tr>
+        </thead>
+        <tbody>
+          {entries.map(({ id, name, result }) => (
+            <tr key={id} aria-current={id === active || undefined}>
+              <th
+                scope="row"
+                className={id === active ? 'font-semibold text-ink-50' : 'font-normal'}
+              >
+                {name}
+              </th>
+              <td className="text-right tabular-nums">{number(result.total)}</td>
               {target.hp > 0 && (
-                <th scope="col" className="text-right">
-                  {t('dpr.compare.rounds')}
-                </th>
+                <td className="text-right tabular-nums">
+                  {result.rounds === null
+                    ? t('dpr.results.never')
+                    : number(result.rounds)}
+                </td>
               )}
             </tr>
-          </thead>
-          <tbody>
-            {entries.map(({ id, name, result }) => (
-              <tr key={id} aria-current={id === active || undefined}>
-                <th
-                  scope="row"
-                  className={id === active ? 'font-semibold text-ink-50' : 'font-normal'}
-                >
-                  {name}
-                </th>
-                <td className="text-right tabular-nums">{number(result.total)}</td>
-                {target.hp > 0 && (
-                  <td className="text-right tabular-nums">
-                    {result.rounds === null
-                      ? t('dpr.results.never')
-                      : number(result.rounds)}
-                  </td>
-                )}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+          ))}
+        </tbody>
+      </FitTable>
       <Chart entries={entries} ac={target.ac} />
       <details className="text-sm">
         <summary className="cursor-pointer text-ink-200">
           {t('dpr.compare.values')}
         </summary>
-        <div
-          className="table-scroll mt-2"
+        <FitTable
+          className="mt-2"
           tabIndex={0}
           aria-label={t('dpr.compare.values')}
+          tableClassName="w-full"
         >
-          <table className="data-table w-full">
-            <thead>
-              <tr>
-                <th scope="col">{t('dpr.compare.ac')}</th>
-                {entries.map(({ id, name }) => (
-                  <th key={id} scope="col" className="text-right">
-                    {name}
-                  </th>
+          <thead>
+            <tr>
+              <th scope="col">{t('dpr.compare.ac')}</th>
+              {entries.map(({ id, name }) => (
+                <th key={id} scope="col" className="text-right">
+                  {name}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {AC_RANGE.map((ac, step) => (
+              <tr key={ac}>
+                <th scope="row">{ac}</th>
+                {entries.map(({ id, curve }) => (
+                  <td key={id} className="text-right tabular-nums">
+                    {number(curve[step]!)}
+                  </td>
                 ))}
               </tr>
-            </thead>
-            <tbody>
-              {AC_RANGE.map((ac, step) => (
-                <tr key={ac}>
-                  <th scope="row">{ac}</th>
-                  {entries.map(({ id, curve }) => (
-                    <td key={id} className="text-right tabular-nums">
-                      {number(curve[step]!)}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+            ))}
+          </tbody>
+        </FitTable>
       </details>
     </section>
   );

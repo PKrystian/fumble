@@ -954,7 +954,7 @@ export interface RawVehicle {
 }
 
 function weaponSection(weapon: RawWeapon, locale: Locale = 'en'): StatBlockSection {
-  const label = weapon.count && weapon.count > 1 ? ` (×${weapon.count})` : '';
+  const label = weapon.count && weapon.count > 1 ? ` (x${weapon.count})` : '';
   const statBits: string[] = [];
   if (weapon.ac != null) statBits.push(`${locale === 'pl' ? 'KP' : 'AC'} ${weapon.ac}`);
   if (weapon.hp != null) statBits.push(`${locale === 'pl' ? 'PW' : 'HP'} ${weapon.hp}`);
@@ -1017,6 +1017,7 @@ interface RawSubclass {
   shortName?: string;
   className?: string;
   subclassFeatures?: Array<string | RawFeatureRef>;
+  subclassTableGroups?: RawTableGroup[];
 }
 
 export interface RawClassFile {
@@ -1044,39 +1045,43 @@ function slotCount(value: unknown): string {
   return typeof value === 'number' && value > 0 ? `${value}` : '-';
 }
 
+function tableGroupColumns(groups: RawTableGroup[]): ClassTable {
+  const headers = groups.flatMap((group) => (group.colLabels ?? []).map(stripMarkup));
+  const rows: string[][] = [];
+  for (let level = 1; level <= CLASS_TABLE_ROWS; level += 1) {
+    rows.push(
+      groups.flatMap((group) => {
+        const cells = (group.rowsSpellProgression ?? group.rows ?? [])[level - 1] ?? [];
+        return (group.colLabels ?? []).map((_, col) =>
+          group.rowsSpellProgression ? slotCount(cells[col]) : cellToString(cells[col]),
+        );
+      }),
+    );
+  }
+  return { headers, rows };
+}
+
 function buildClassTable(
   raw: RawClass,
   features: ClassFeature[],
   locale: Locale = 'en',
 ): ClassTable {
-  const headers =
+  const base =
     locale === 'pl'
       ? ['Poziom', 'Premia biegłości', 'Cechy']
       : ['Level', 'Prof. Bonus', 'Features'];
-  const groups = raw.classTableGroups ?? [];
-  for (const group of groups) {
-    for (const label of group.colLabels ?? []) headers.push(stripMarkup(label));
-  }
-  const rows: string[][] = [];
-  for (let level = 1; level <= CLASS_TABLE_ROWS; level += 1) {
-    const featureNames = features
-      .filter((f) => f.level === level)
-      .map((f) => f.name)
-      .join(', ');
-    const row = [`${level}`, proficiencyBonus(level), featureNames || '-'];
-    for (const group of groups) {
-      const labelCount = (group.colLabels ?? []).length;
-      const source = group.rowsSpellProgression ?? group.rows ?? [];
-      const cells = source[level - 1] ?? [];
-      for (let col = 0; col < labelCount; col += 1) {
-        row.push(
-          group.rowsSpellProgression ? slotCount(cells[col]) : cellToString(cells[col]),
-        );
-      }
-    }
-    rows.push(row);
-  }
-  return { headers, rows };
+  const columns = tableGroupColumns(raw.classTableGroups ?? []);
+  return {
+    headers: [...base, ...columns.headers],
+    rows: columns.rows.map((cells, index) => {
+      const level = index + 1;
+      const featureNames = features
+        .filter((f) => f.level === level)
+        .map((f) => f.name)
+        .join(', ');
+      return [`${level}`, proficiencyBonus(level), featureNames || '-', ...cells];
+    }),
+  };
 }
 
 function parseFeatureRef(ref: string | RawFeatureRef): {
@@ -1255,6 +1260,9 @@ function buildSubclasses(
           sub.source,
           sub.shortName,
         ),
+        ...(sub.subclassTableGroups?.length
+          ? { table: tableGroupColumns(sub.subclassTableGroups) }
+          : {}),
       };
     })
     .sort((a, b) => a.name.localeCompare(b.name) || a.source.localeCompare(b.source));

@@ -8,6 +8,7 @@ import { Link } from '@/i18n/path';
 import { useT } from '@/i18n/useT';
 import type { ShopCatalog } from './catalog';
 import { formatPrice, type Shop, type StockLine } from './model';
+import { FitTable } from '@/features/ui/FitTable';
 
 const GROUP_ORDER = [
   'magic',
@@ -186,82 +187,80 @@ export function ShopView({
       {groups.map(({ group, rows: list }) => (
         <section key={group} className="flex flex-col gap-2">
           <h3 className="section-title">{t(`shops.groups.${group}`)}</h3>
-          <div className="table-scroll">
-            <table className="data-table w-full text-sm">
-              <thead>
-                <tr>
-                  <th scope="col">
-                    {t(services ? 'shops.view.offer' : 'shops.view.item')}
-                  </th>
-                  {!services && <th scope="col">{t('shops.view.details')}</th>}
-                  <th scope="col">{t('shops.view.price')}</th>
-                  {scrolls && <th scope="col">{t('shops.scrolls.copy')}</th>}
-                  {!services && <th scope="col">{t('shops.view.stock')}</th>}
-                </tr>
-              </thead>
-              <tbody>
-                {list.map(({ line, index }) => {
-                  const name = nameOf(line);
-                  return (
-                    <tr key={`${line.id}-${index}`}>
+          <FitTable tableClassName="w-full text-sm">
+            <thead>
+              <tr>
+                <th scope="col">
+                  {t(services ? 'shops.view.offer' : 'shops.view.item')}
+                </th>
+                {!services && <th scope="col">{t('shops.view.details')}</th>}
+                <th scope="col">{t('shops.view.price')}</th>
+                {scrolls && <th scope="col">{t('shops.scrolls.copy')}</th>}
+                {!services && <th scope="col">{t('shops.view.stock')}</th>}
+              </tr>
+            </thead>
+            <tbody>
+              {list.map(({ line, index }) => {
+                const name = nameOf(line);
+                return (
+                  <tr key={`${line.id}-${index}`}>
+                    <td>
+                      {line.kind === 'service' ? (
+                        name
+                      ) : (
+                        <Link
+                          to={`/compendium/${line.kind === 'spell' ? 'spells' : 'items'}/${line.id}`}
+                          className="text-arcane-300 underline"
+                        >
+                          {name}
+                        </Link>
+                      )}
+                    </td>
+                    {!services && <td className="text-ink-300">{detail(line)}</td>}
+                    <td className="whitespace-nowrap tabular-nums">
+                      {price(line.price)}
+                    </td>
+                    {scrolls && (
+                      <td className="whitespace-nowrap tabular-nums text-ink-300">
+                        {line.level
+                          ? t('shops.scrolls.copyCost', {
+                              hours: line.level * 2,
+                              price: price(line.level * 5000),
+                            })
+                          : '-'}
+                      </td>
+                    )}
+                    {!services && (
                       <td>
-                        {line.kind === 'service' ? (
-                          name
-                        ) : (
-                          <Link
-                            to={`/compendium/${line.kind === 'spell' ? 'spells' : 'items'}/${line.id}`}
-                            className="text-arcane-300 underline"
+                        <div className="flex items-center gap-1">
+                          <IconButton
+                            label={t('shops.view.fewer', { name })}
+                            variant="ghost"
+                            size="sm"
+                            disabled={line.quantity === 0}
+                            onClick={() => onQuantity(index, line.quantity - 1)}
                           >
-                            {name}
-                          </Link>
-                        )}
+                            <Minus size={14} aria-hidden="true" />
+                          </IconButton>
+                          <span className="min-w-8 text-center tabular-nums">
+                            {line.quantity || t('shops.view.soldOut')}
+                          </span>
+                          <IconButton
+                            label={t('shops.view.more', { name })}
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => onQuantity(index, line.quantity + 1)}
+                          >
+                            <Plus size={14} aria-hidden="true" />
+                          </IconButton>
+                        </div>
                       </td>
-                      {!services && <td className="text-ink-300">{detail(line)}</td>}
-                      <td className="whitespace-nowrap tabular-nums">
-                        {price(line.price)}
-                      </td>
-                      {scrolls && (
-                        <td className="whitespace-nowrap tabular-nums text-ink-300">
-                          {line.level
-                            ? t('shops.scrolls.copyCost', {
-                                hours: line.level * 2,
-                                price: price(line.level * 5000),
-                              })
-                            : '-'}
-                        </td>
-                      )}
-                      {!services && (
-                        <td>
-                          <div className="flex items-center gap-1">
-                            <IconButton
-                              label={t('shops.view.fewer', { name })}
-                              variant="ghost"
-                              size="sm"
-                              disabled={line.quantity === 0}
-                              onClick={() => onQuantity(index, line.quantity - 1)}
-                            >
-                              <Minus size={14} aria-hidden="true" />
-                            </IconButton>
-                            <span className="min-w-8 text-center tabular-nums">
-                              {line.quantity || t('shops.view.soldOut')}
-                            </span>
-                            <IconButton
-                              label={t('shops.view.more', { name })}
-                              variant="ghost"
-                              size="sm"
-                              onClick={() => onQuantity(index, line.quantity + 1)}
-                            >
-                              <Plus size={14} aria-hidden="true" />
-                            </IconButton>
-                          </div>
-                        </td>
-                      )}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                    )}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </FitTable>
         </section>
       ))}
 

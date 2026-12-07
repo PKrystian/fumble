@@ -18,17 +18,25 @@ file that ships to GitHub (anything not gitignored):
 1. **No emoji.** Not in code, docs, README, UI strings, or commit messages.
 2. **No em-dash (`-`) or en-dash (`-`). Use a plain hyphen `-`.** Applies to UI strings in
    `src/i18n/dictionaries/*.ts` too.
-3. **No comments, except functional ones.** Keep only: `eslint-disable*`, `@ts-ignore` /
+3. **No other typographic symbols.** No middle dot (`·`), multiplication sign (`×`),
+   curly or low quotes (`“ ” „ ’`), ellipsis character (`…`), or arrows (`→`). Use a comma
+   to separate metadata (`d8, Intelligence`), `x` for counts (`2 x Rope`), straight quotes
+   (`"` and `'`), three dots (`...`), and `=` for results (`2d6 = 7`). Where code must
+   match such a character in data or user input, write it as an escape (`\u00d7`).
+   Allowed: Polish letters, accented letters in proper names from the data (`Faerûn`),
+   the degree sign in temperatures, and `©` in the footer.
+4. **No comments, except functional ones.** Keep only: `eslint-disable*`, `@ts-ignore` /
    `@ts-expect-error` / `@ts-nocheck`, `/// <reference />`, `prettier-ignore`,
    `@vite-ignore`, `@preserve` / `@license`, and a short comment inside an intentionally
    empty `catch {}` (ESLint `no-empty` treats a commented block as non-empty).
    No explanatory comments, no JSDoc on trivial functions, no `// --- section ---`
    banners, no `{/* JSX markers */}`. Do not "helpfully" re-add them.
-4. Avoid other AI tells: over-defensive `try/catch`, triple null guards, `=== true` where
+5. Avoid other AI tells: over-defensive `try/catch`, triple null guards, `=== true` where
    truthiness works, debug `console.log`, unused imports, catch blocks that only log.
 
-**Exception:** `src/data/generated/**` is generated D&D data. Its `-` cells are meaningful
-table content ("none"). Never hand-edit or de-dash those files.
+**Exception:** `src/data/generated/**` and `public/data/**` are generated D&D data. Their
+`-` cells are meaningful table content ("none"), and their text keeps the characters of
+the source books. Never hand-edit, de-dash, or replace symbols in those files.
 
 ## Quality gates - all must pass before opening or updating a PR
 
@@ -88,6 +96,9 @@ static page rendering. Use the shared UI components and semantic classes defined
 Extend the shared pattern and update that document before introducing a new recurring
 pattern. Do not copy local control styles or override a control's size with conflicting
 Tailwind classes. Check both locales, mobile reflow, keyboard focus, and static HTML.
+On mobile, nothing people read may scroll horizontally: tables use `FitTable` and stack
+when they do not fit. Horizontal scrolling is only for short rows of choices people scan
+to find one item, such as the Compendium category chips.
 
 ## Layout
 

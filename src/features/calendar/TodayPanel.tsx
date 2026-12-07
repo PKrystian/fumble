@@ -74,7 +74,7 @@ export function TodayPanel({ def }: { def: CalendarDef }) {
             moon ? t('calendar.moon', { phase: t(`calendar.moonPhases.${moon}`) }) : null,
           ]
             .filter(Boolean)
-            .join(' · ')}
+            .join(', ')}
         </p>
       </div>
       <div className="flex flex-wrap gap-2">

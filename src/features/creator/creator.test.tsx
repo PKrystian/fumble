@@ -222,7 +222,7 @@ describe('character creator', () => {
     expect(screen.getByRole('checkbox', { name: /^Religion/ })).toBeDisabled();
     fireEvent.click(screen.getAllByRole('radio', { name: /^Option A/ })[0]!);
     fireEvent.click(screen.getAllByRole('radio', { name: /^Option B/ })[1]!);
-    expect(screen.getByText(/2 × Dagger/)).toBeInTheDocument();
+    expect(screen.getByText(/2 x Dagger/)).toBeInTheDocument();
     check('Elvish', 'Draconic');
     expect(screen.getByText('You know Common.')).toBeInTheDocument();
     next();
@@ -503,7 +503,7 @@ describe('custom background', () => {
     });
     step('Skills');
     expect(screen.getByText(/Athletics, Survival/)).toBeInTheDocument();
-    const option = screen.getByText(/Dagger, 2 × Pouch, 3 × Lucky spoon, 12 GP/);
+    const option = screen.getByText(/Dagger, 2 x Pouch, 3 x Lucky spoon, 12 GP/);
     fireEvent.click(option);
     step('Name');
     expect(screen.getByText("Ship's Cook")).toBeInTheDocument();

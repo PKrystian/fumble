@@ -232,16 +232,22 @@ describe('shops page', () => {
   });
 
   it('shows cantrips and Polish prices', async () => {
+    let seed = 1;
+    vi.spyOn(Math, 'random').mockImplementation(() => {
+      seed = (seed * 16807) % 2147483647;
+      return (seed - 1) / 2147483646;
+    });
     mount('/pl/dm/shops');
     const button = await screen.findByRole('button', { name: 'Generuj' });
     await waitFor(() => expect(button).toBeEnabled());
     fireEvent.change(screen.getByLabelText('Rodzaj'), { target: { value: 'scrolls' } });
     fireEvent.click(button);
     const cantrips = within(shop()).queryAllByText(/^Sztuczka/);
+    expect(cantrips.length).toBeGreaterThan(0);
     fireEvent.change(within(shop()).getByLabelText('Krąg zaklęcia'), {
       target: { value: '0' },
     });
-    expect(within(shop()).getAllByText('-').length).toBe(cantrips.length);
+    expect(within(shop()).queryAllByText('-')).toHaveLength(cantrips.length);
     expect(within(shop()).getByRole('option', { name: 'Sztuczki' })).toBeInTheDocument();
     expect(within(shop()).getAllByText(/ sz$/).length).toBeGreaterThan(0);
   });

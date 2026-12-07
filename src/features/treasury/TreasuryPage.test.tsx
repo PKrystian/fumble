@@ -119,7 +119,7 @@ describe('TreasuryPage', () => {
     expect(screen.getByText('Mira:').parentElement).toHaveTextContent(
       'Mira: 11 gp, Ring',
     );
-    expect(screen.getByText('Unnamed:').parentElement).toHaveTextContent('2 × Rope');
+    expect(screen.getByText('Unnamed:').parentElement).toHaveTextContent('2 x Rope');
     fireEvent.click(screen.getByRole('checkbox', { name: 'Unnamed' }));
     fireEvent.change(
       screen.getByRole('combobox', { name: 'Coins that do not split evenly' }),
@@ -128,7 +128,7 @@ describe('TreasuryPage', () => {
       },
     );
     expect(screen.getByText('Unnamed:').parentElement).toHaveTextContent(
-      '6 gp, 2 × Rope',
+      '6 gp, 2 x Rope',
     );
 
     fireEvent.click(screen.getByRole('button', { name: 'Remove Rope' }));
@@ -161,7 +161,7 @@ describe('TreasuryPage', () => {
         .map((row) => row.textContent),
     ).toEqual([
       expect.stringContaining('Mira5 gp, Ring'),
-      expect.stringContaining('Unnamed6 gp, 2 × Rope'),
+      expect.stringContaining('Unnamed6 gp, 2 x Rope'),
     ]);
     expect(
       screen.getByRole('button', { name: 'Share the loot for Mira' }),

@@ -105,7 +105,7 @@ export function EncounterCalculatorPage() {
     });
     setFeedback(
       t('encounter.generated', {
-        list: picks.map(({ item, count }) => `${count} × ${item.name}`).join(', '),
+        list: picks.map(({ item, count }) => `${count} x ${item.name}`).join(', '),
         xp: picks
           .reduce((sum, { xp, count }) => sum + xp * count, 0)
           .toLocaleString(locale),
@@ -406,7 +406,7 @@ export function EncounterCalculatorPage() {
                           monster.name !== monster.original ? monster.original : undefined
                         }
                       />
-                      <p className="mt-1 text-xs text-ink-300">{metadata.join(' · ')}</p>
+                      <p className="mt-1 text-xs text-ink-300">{metadata.join(', ')}</p>
                       {!known && catalog.status === 'ready' && (
                         <p className="text-xs text-ink-300">{t('encounter.snapshot')}</p>
                       )}

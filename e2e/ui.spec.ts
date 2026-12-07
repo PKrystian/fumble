@@ -128,3 +128,21 @@ test('reduced motion also disables smooth scrolling', async ({ page }) => {
   await page.goto('/dice/');
   await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
 });
+
+test('class progression and table cards fit a phone screen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto('/compendium/classes/wizard/');
+  const progression = page.getByRole('region', { name: 'Progression' });
+  await expect(progression.getByRole('listitem').first()).toContainText('Level 1');
+  const dimensions = await progression.evaluate((region) => ({
+    width: region.clientWidth,
+    content: region.scrollWidth,
+  }));
+  expect(dimensions.content).toBeLessThanOrEqual(dimensions.width + 1);
+
+  await page.goto('/session-zero/');
+  await page.getByRole('button', { name: 'Table cards' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Table cards' });
+  for (const card of [/^X-Card/, /^Rewind/, /^Pause/, /^Fast forward/])
+    await expect(dialog.getByRole('button', { name: card })).toBeInViewport({ ratio: 1 });
+});

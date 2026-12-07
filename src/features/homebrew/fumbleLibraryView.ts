@@ -36,8 +36,8 @@ export function libraryExcerpt(item: FumbleHomebrewItem, locale: Locale): string
   }
   text = text.replace(/\s+/g, ' ').trim();
   if (text.length <= 180) return text;
-  const boundary = text.lastIndexOf(' ', 180);
-  return `${text.slice(0, boundary > 0 ? boundary : 180)}…`;
+  const boundary = text.lastIndexOf(' ', 177);
+  return `${text.slice(0, boundary > 0 ? boundary : 177)}...`;
 }
 
 export function librarySearchRank(

@@ -116,7 +116,7 @@ export function EncounterTransfer({ monsters, onClose, onTransfer }: Props) {
                       </span>
                       {stats.length > 0 && (
                         <span className="block text-xs text-ink-300">
-                          {stats.join(' · ')}
+                          {stats.join(', ')}
                         </span>
                       )}
                       {missing && (

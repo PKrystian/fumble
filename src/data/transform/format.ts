@@ -1545,7 +1545,7 @@ export function formatVehicleType(
 }
 
 export function formatDimensions(dimensions: string[] | undefined): string {
-  return dimensions?.length ? dimensions.join(' × ') : '';
+  return dimensions?.length ? dimensions.join(' x ') : '';
 }
 
 export function formatPace(

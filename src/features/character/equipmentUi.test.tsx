@@ -304,8 +304,8 @@ describe('AttacksSection', () => {
     );
     const rows = screen.getAllByRole('listitem');
     expect(rows.map((row) => row.textContent)).toEqual([
-      'LongswordStrength · Versatile · Mastery: Sap · Not proficient+41d8+4 slashing',
-      'Unnamed entryDexterity · 20/60 ft.+31d4+1',
+      'LongswordStrength, Versatile, Mastery: Sap, Not proficient+41d8+4 slashing',
+      'Unnamed entryDexterity, 20/60 ft.+31d4+1',
       'Unarmed StrikeStrength+54 bludgeoning',
     ]);
     fireEvent.click(

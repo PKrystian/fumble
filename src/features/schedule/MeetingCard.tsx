@@ -44,7 +44,7 @@ export function MeetingCard({
   const recap = linked ? sessionRecap(linked) : '';
   const details = [meeting.title && meeting.campaign, meeting.place]
     .filter(Boolean)
-    .join(' · ');
+    .join(', ');
   const options = [...sessions].sort(
     (a, b) =>
       Number(sessionDate(b) === meeting.date) - Number(sessionDate(a) === meeting.date) ||

@@ -351,7 +351,7 @@ describe('shared loot', () => {
       readShared({ kind: 'loot', data: { name: 'x', coins: {}, items: [] } }),
     ).toBeNull();
     expect(shareName(loot)).toBe('Mira');
-    expect(shareSummary(loot, t)).toBe('12 treasury.short.gp, 2 × Rope');
+    expect(shareSummary(loot, t)).toBe('12 treasury.short.gp, 2 x Rope');
   });
 
   it('adds loot to a chosen character', () => {

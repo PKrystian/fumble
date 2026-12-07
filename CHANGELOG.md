@@ -4,6 +4,24 @@ All notable user-facing changes will be recorded here.
 
 This project follows Semantic Versioning.
 
+## 1.59.0 - 2026-12-07
+
+- Sync your data through your own Google Drive on the Data backup page. Connect Drive, send all Fumble data to it, and download it in another browser or on another device through the usual backup preview.
+- Fumble stores one file in a hidden app folder on your Drive and cannot see your other files. It shows when the copy on Drive is newer, when this browser has newer changes, and asks which version to keep when both changed.
+- Turn on automatic sending to save changes to Drive every minute while the tab is connected. It pauses if the copy changed on another device.
+- Delete the copy from Drive or disconnect at any time. The privacy policy and external connections pages describe the new connection.
+
+## 1.58.0 - 2026-12-07
+
+- With the sidebar collapsed, the content edition and language lists open beside their button instead of being cut off.
+- A Compendium entry has a Hide list button on tablets and computers, so the details can use the full width. The choice is remembered and the list comes back with Show list.
+- Filters and sorting in the Compendium stay on one row on phones, like on a computer.
+- Subclasses with their own table add its columns to the class progression, as on 5etools: spell slots, cantrips and prepared spells of the Eldritch Knight and Arcane Trickster, and the energy dice of the Psi Warrior and Soulknife.
+- In Polish, the features of selected subclasses now appear in the Features column of the class progression.
+- Tables no longer scroll sideways on phones. A class progression that does not fit shows one row per level with its features, extra columns, and spell slots on one line; other tables in the Compendium, books, wiki, crafting, shops, DM screen, Damage calculator, character creator, and ability scores show each row as a list of labels and values.
+- Details are separated with commas instead of middle dots (for example "Hit die d8, Intelligence"), counts use "2 x Rope", quotes in messages are straight, and dice results read "2d6 = 7".
+- Table cards in Session zero fit on short phone screens: all four cards are visible in a 2 by 2 grid, and the dialog scrolls if the screen is even shorter.
+
 ## 1.57.0 - 2026-12-05
 
 - Skills on the character sheet are grouped by ability, Strength first and Charisma last, as on the paper sheet.

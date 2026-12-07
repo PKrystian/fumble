@@ -126,7 +126,7 @@ export function SchedulePage() {
             <p className="text-sm text-ink-200">
               {[dateText(next.date, locale, true), next.time, next.place]
                 .filter(Boolean)
-                .join(' · ')}
+                .join(', ')}
             </p>
             <p className="badge self-start">
               {next.date === today
