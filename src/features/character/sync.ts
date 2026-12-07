@@ -10,6 +10,7 @@ import {
   useSpeciesEntryPair,
   useSpellIndex,
   type ProficiencyLabel,
+  type SpellIndex,
 } from './compendiumSync';
 
 export const SYNCED_KEYS: Record<SyncedField, keyof Character> = {
@@ -19,6 +20,13 @@ export const SYNCED_KEYS: Record<SyncedField, keyof Character> = {
   weaponProficiencies: 'weaponProficiencies',
   toolProficiencies: 'toolProficiencies',
 };
+
+const DERIVED_KEYS = new Set<keyof Character>([
+  'features',
+  'spells',
+  'hp',
+  'unarmoredDefense',
+]);
 
 const MANUAL_BY_KEY = new Map(
   Object.entries(SYNCED_KEYS).map(([field, key]) => [key, field as SyncedField]),
@@ -51,6 +59,13 @@ export function buildSyncPatch(
   const patch: Partial<Character> = {};
   if (computed.features) patch.features = computed.features;
   if (computed.spells) patch.spells = computed.spells;
+  if (computed.hp) patch.hp = computed.hp;
+  if (
+    computed.unarmoredDefense !== undefined &&
+    JSON.stringify(computed.unarmoredDefense) !==
+      JSON.stringify(character.unarmoredDefense)
+  )
+    patch.unarmoredDefense = computed.unarmoredDefense;
   const signature = syncSignature(character);
   const changed =
     force ||
@@ -59,7 +74,7 @@ export function buildSyncPatch(
     for (const [key, value] of Object.entries(computed) as Array<
       [keyof Character, Character[keyof Character]]
     >) {
-      if (key === 'features' || key === 'spells') continue;
+      if (DERIVED_KEYS.has(key)) continue;
       const field = MANUAL_BY_KEY.get(key);
       if (!force && field && character.manualFields.includes(field)) continue;
       Object.assign(patch, { [key]: value });
@@ -100,6 +115,7 @@ export function markManual(
 export interface SheetSync {
   computed: Partial<Character> | null;
   ready: boolean;
+  spellIndex: SpellIndex;
 }
 
 export function useSheetSync(
@@ -168,6 +184,7 @@ export function useSheetSync(
               cls: classPair.english,
               background: backgroundPair.english,
               subclass: subclassPair.english,
+              species: speciesPair.english,
               spellIndex: spells.index,
               multiclass: extras,
               proficiencyLabels,
@@ -182,6 +199,7 @@ export function useSheetSync(
       subclassPair.localized,
       subclassPair.english,
       speciesPair.localized,
+      speciesPair.english,
       backgroundPair.localized,
       backgroundPair.english,
       spells.index,
@@ -195,7 +213,7 @@ export function useSheetSync(
     update(buildSyncPatch(character, computed));
   }, [character, computed, update]);
 
-  return { computed, ready };
+  return { computed, ready, spellIndex: spells.index };
 }
 
 export const SheetSyncContext = createContext<Partial<Character> | null>(null);

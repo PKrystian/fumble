@@ -171,6 +171,15 @@ describe('compendium entry hooks', () => {
     expect(mocks.loadLocalizedItems).not.toHaveBeenCalled();
   });
 
+  it('stays not ready when the compendium cannot be loaded', async () => {
+    mocks.loadLocalizedItems.mockRejectedValue(new Error('offline'));
+    const classes = renderHook(() => useClassLists());
+    const spells = renderHook(() => useSpellIndex());
+    await act(async () => undefined);
+    expect(classes.result.current.ready).toBe(false);
+    expect(spells.result.current.ready).toBe(false);
+  });
+
   it('does not update an entry after unmounting', async () => {
     let resolve: (items: unknown[]) => void = () => undefined;
     mocks.loadLocalizedItems.mockReturnValue(

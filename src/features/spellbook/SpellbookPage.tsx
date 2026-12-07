@@ -3,6 +3,7 @@ import { ArrowLeft, Pencil, SquareStack } from 'lucide-react';
 import { useParams } from 'react-router-dom';
 import type { SpellEntry } from '@/data/compendium/types';
 import { formatModifier } from '@/features/character/model';
+import { useCharacterStore } from '@/features/character/store';
 import { Button } from '@/features/ui/primitives';
 import { buttonClass } from '@/features/ui/styles';
 import { useUrlSearchState } from '@/features/ui/useUrlSearchState';
@@ -301,6 +302,7 @@ function SpellbookView({ book }: { book: Spellbook }) {
         <div className="min-w-0">
           <h1 className="page-title">{book.name.trim() || t('spellbook.defaultName')}</h1>
           <p className="page-description">{bookSummary(book, catalog, t)}</p>
+          <LinkedCharacters bookId={book.id} />
         </div>
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-end">
           {rows.length > 0 && (
@@ -479,5 +481,28 @@ function SpellbookView({ book }: { book: Spellbook }) {
         />
       )}
     </div>
+  );
+}
+
+function LinkedCharacters({ bookId }: { bookId: string }) {
+  const { t } = useT();
+  const characters = useCharacterStore((state) => state.characters);
+  const linked = Object.values(characters).filter(
+    (character) => character.spellbookId === bookId,
+  );
+  if (linked.length === 0) return null;
+  return (
+    <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-ink-300">
+      {t('spellbook.linkedCharacters')}
+      {linked.map((character) => (
+        <Link
+          key={character.id}
+          to={`/character/${character.id}`}
+          className="text-arcane-300 underline underline-offset-4 hover:text-arcane-200"
+        >
+          {character.name.trim() || t('character.unnamed')}
+        </Link>
+      ))}
+    </p>
   );
 }

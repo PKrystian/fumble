@@ -52,6 +52,7 @@ import { SheetStatusBar } from './SheetStatusBar';
 import { SortablePanel, SortableZone } from './SortablePanel';
 import { useWideLayout } from './layoutMeta';
 import { SheetSyncContext, useSheetSync } from './sync';
+import { useLinkedSpellbook } from './spellbookLink';
 import { SheetTabs } from './tabs';
 import { useCharacter, useCharacterStore } from './store';
 import { useCharacterLabels } from './useCharacterLabels';
@@ -69,6 +70,7 @@ export function CharacterSheetPage() {
     [id, updateCharacter],
   );
   const sync = useSheetSync(character, update);
+  useLinkedSpellbook(character, update, sync.spellIndex);
   useSeo(character?.name || t('character.unnamed'), undefined, false);
 
   if (!character) {

@@ -23,6 +23,7 @@ import {
   applyHealing,
   effectiveMaxHp,
   setMaxHpBonus,
+  withFeatureHp,
   armorClass,
   armorClassBreakdown,
   createCharacter,
@@ -190,6 +191,25 @@ describe('hit points, rests and death saves', () => {
     });
     expect(clamp(5, 1, 3)).toBe(3);
     expect(clamp(-1, 0, 3)).toBe(0);
+  });
+
+  it('applies hit points granted by features', () => {
+    const base = { current: 20, max: 30, temp: 0, maxBonus: 2 };
+    const gifted = withFeatureHp(base, 4.6, ['Crimson Gift']);
+    expect(gifted).toEqual({
+      ...base,
+      current: 24,
+      featureBonus: 4,
+      featureSources: ['Crimson Gift'],
+    });
+    expect(effectiveMaxHp(gifted)).toBe(36);
+    expect(withFeatureHp({ ...gifted, current: 36 }, 2, ['Crimson Gift']).current).toBe(
+      34,
+    );
+    expect(withFeatureHp({ ...gifted, current: 36 }, 0, [])).toEqual({
+      ...base,
+      current: 32,
+    });
   });
 
   it('adds a temporary maximum hit point bonus', () => {

@@ -367,6 +367,19 @@ describe('character sheet sections', () => {
     expect(useRollStore.getState().log[0]!.outcome.expression).toBe('1d20');
   });
 
+  it('groups skills under their abilities in sheet order', () => {
+    mount(SkillsPanel, createCharacter(''));
+    expect(
+      screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent),
+    ).toEqual(['Strength', 'Dexterity', 'Intelligence', 'Wisdom', 'Charisma']);
+    const dexterity = screen.getByRole('heading', { name: 'Dexterity' }).parentElement!;
+    expect(
+      within(dexterity)
+        .getAllByRole('listitem')
+        .map((item) => item.lastElementChild!.textContent),
+    ).toEqual(['Acrobatics', 'Sleight of Hand', 'Stealth']);
+  });
+
   it('edits combat values, speeds and armor class overrides', () => {
     const computed = {
       speed: { walk: 25, swim: 0, climb: 0, fly: 0 },

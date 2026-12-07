@@ -567,6 +567,12 @@ with equal thickness on every side.
   date, names, and counts. Import duplicates as copies unless the user explicitly selects
   replacement. Apply a panel layout from a file only after opting in. Full Fumble backups
   can restore characters without touching other data.
+- A character can link one spellbook in the Spells tab, pick an existing book, or create
+  one from its class, subclass, levels, and spellcasting modifier. While linked, the book
+  is the source of the spells picked from the Compendium: adding, removing, and preparing
+  on the sheet change the book, and the sheet mirrors the book. Spells typed in by hand
+  stay on the character. Unlinking keeps every spell on the character, and a deleted
+  book leaves a notice with Unlink. The spellbook page links back to linked characters.
 - Synchronize class, species, and background data only after those choices or the level
   change. A manually edited synchronized value stays manual until its named restore
   action. Synchronized features and spells are read-only, collapsible, and can be copied
@@ -574,8 +580,16 @@ with equal thickness on every side.
 - Keep a sticky status bar with armor class, hit points, initiative, speed, inspiration,
   and the roll mode. Rolls from the bar, panels, and the Rolls tab use the shared roll
   dock and history with the character name in the label.
-- Hit point changes accept positive whole amounts only. Show current, maximum, and
+- Hit point changes accept positive whole amounts only. The amount field is a number input
+  with step arrows so it can be changed with the mouse. Show current, maximum, and
   temporary values as text and a labelled meter. Show death saves at zero hit points.
+- Skills are grouped under Strength, Dexterity, Intelligence, Wisdom, and Charisma in that
+  order, as on the paper sheet, and sorted by their localized name inside each group.
+- Class, subclass, and species features that set a base armor class (Unarmored Defense,
+  Crimson Gift) or raise the hit point maximum per level (Draconic Resilience, Dwarven
+  Toughness, Crimson Gift) are read from their text, also from list items, and stay
+  current on every open while synchronization is on. The feature bonus is stored apart
+  from Max bonus and named in a note under the hit point fields.
 - A Max bonus field holds temporary maximum hit point increases such as Aid. Raising it
   raises current hit points by the same amount; lowering it caps current at the new
   maximum. Everything that shows or heals to a maximum uses the maximum plus the bonus. A
