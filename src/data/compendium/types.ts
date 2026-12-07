@@ -189,6 +189,7 @@ export interface ClassSubclass {
   gallery?: GalleryImage[];
   features: ClassFeature[];
   lore?: Entry[];
+  table?: ClassTable;
 }
 
 export interface ClassTable {

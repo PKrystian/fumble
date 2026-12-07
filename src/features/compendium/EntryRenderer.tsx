@@ -17,6 +17,7 @@ import { bookAnchorName, bookEntryReference } from '@/features/books/readerAncho
 import { EntryLanguage } from './entryLanguage';
 import { PrivateArtwork } from '@/features/homebrew/artworkPolicy';
 import { HomebrewArtwork } from '@/features/homebrew/HomebrewImage';
+import { FitTable } from '@/features/ui/FitTable';
 
 const STATBLOCK_CATEGORY: Record<string, string> = {
   creature: 'bestiary',
@@ -473,82 +474,83 @@ function RollableTable({ node }: { node: EntryNode }) {
   };
 
   return (
-    <div
+    <FitTable
       tabIndex={0}
       role="region"
       aria-label={translate(locale, 'common.tableScroll')}
-      className="table-scroll"
+      labelledBy={node.caption ? captionId : undefined}
+      before={
+        <>
+          {node.caption && (
+            <p
+              id={captionId}
+              data-table-caption
+              className="mb-1 font-semibold text-ink-50"
+            >
+              {parseMarkup(node.caption, locale)}
+            </p>
+          )}
+          {!staticReading && dice && (
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <p role="status" aria-atomic="true" className="text-sm text-arcane-300">
+                {rolled !== null &&
+                  translate(locale, 'compendium.catalog.tableResult', { result: rolled })}
+              </p>
+              <SaveTable node={node} dice={dice} />
+            </div>
+          )}
+        </>
+      }
     >
-      {node.caption && (
-        <p id={captionId} data-table-caption className="mb-1 font-semibold text-ink-50">
-          {parseMarkup(node.caption, locale)}
-        </p>
+      {node.colLabels && (
+        <thead>
+          <tr className="bg-ink-950/60">
+            {node.colLabels.map((label, index) => {
+              const content = parseMarkup(label, locale);
+              return (
+                <th scope="col" key={index} className="font-semibold">
+                  {!staticReading && index === 0 && dice ? (
+                    <button
+                      type="button"
+                      onClick={doRoll}
+                      title={translate(locale, 'compendium.detail.rollOnTable', {
+                        dice,
+                      })}
+                      className="cursor-pointer text-arcane-300 underline decoration-dotted underline-offset-2 hover:text-arcane-500"
+                    >
+                      {localizePlainText(dice, locale).replace(/^1(?=[dk])/i, '')}
+                    </button>
+                  ) : (
+                    content
+                  )}
+                </th>
+              );
+            })}
+          </tr>
+        </thead>
       )}
-      {!staticReading && dice && (
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <p role="status" aria-atomic="true" className="text-sm text-arcane-300">
-            {rolled !== null &&
-              translate(locale, 'compendium.catalog.tableResult', { result: rolled })}
-          </p>
-          <SaveTable node={node} dice={dice} />
-        </div>
-      )}
-      <table
-        className="data-table"
-        {...(node.caption ? { 'aria-labelledby': captionId } : {})}
-      >
-        {node.colLabels && (
-          <thead>
-            <tr className="bg-ink-950/60">
-              {node.colLabels.map((label, index) => {
-                const content = parseMarkup(label, locale);
-                return (
-                  <th scope="col" key={index} className="font-semibold">
-                    {!staticReading && index === 0 && dice ? (
-                      <button
-                        type="button"
-                        onClick={doRoll}
-                        title={translate(locale, 'compendium.detail.rollOnTable', {
-                          dice,
-                        })}
-                        className="cursor-pointer text-arcane-300 underline decoration-dotted underline-offset-2 hover:text-arcane-500"
-                      >
-                        {localizePlainText(dice, locale).replace(/^1(?=[dk])/i, '')}
-                      </button>
-                    ) : (
-                      content
-                    )}
-                  </th>
-                );
-              })}
+      <tbody>
+        {rows.map((rawRow, rowIndex) => {
+          const { cells, indentFirst } = rowCells(rawRow);
+          const hit =
+            dice &&
+            rolled != null &&
+            rowMatches(cells[0] ?? '', rolled, /d100$/i.test(dice));
+          const zebra = rowIndex % 2 === 1 ? 'bg-ink-800/60' : 'bg-ink-950';
+          return (
+            <tr key={rowIndex} className={hit ? 'bg-arcane-700/30' : zebra}>
+              {cells.map((cell, cellIndex) => (
+                <td
+                  key={cellIndex}
+                  className={['', cellIndex === 0 && indentFirst ? 'pl-6' : ''].join(' ')}
+                >
+                  {typeof cell === 'number' ? cell : renderListItem(cell, locale)}
+                </td>
+              ))}
             </tr>
-          </thead>
-        )}
-        <tbody>
-          {rows.map((rawRow, rowIndex) => {
-            const { cells, indentFirst } = rowCells(rawRow);
-            const hit =
-              dice &&
-              rolled != null &&
-              rowMatches(cells[0] ?? '', rolled, /d100$/i.test(dice));
-            const zebra = rowIndex % 2 === 1 ? 'bg-ink-800/60' : 'bg-ink-950';
-            return (
-              <tr key={rowIndex} className={hit ? 'bg-arcane-700/30' : zebra}>
-                {cells.map((cell, cellIndex) => (
-                  <td
-                    key={cellIndex}
-                    className={['', cellIndex === 0 && indentFirst ? 'pl-6' : ''].join(
-                      ' ',
-                    )}
-                  >
-                    {typeof cell === 'number' ? cell : renderListItem(cell, locale)}
-                  </td>
-                ))}
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
+          );
+        })}
+      </tbody>
+    </FitTable>
   );
 }

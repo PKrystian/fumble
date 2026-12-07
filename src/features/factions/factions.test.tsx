@@ -188,7 +188,7 @@ describe('faction tracker', () => {
     ).toBeVisible();
     expect(within(history).getByText('Standing is now +2, Friendly')).toBeVisible();
     expect(within(history).getByText('Standing is now +1, Neutral')).toBeVisible();
-    expect(within(history).getAllByText('1 Hammer 1492 DR · Standing')).toHaveLength(3);
+    expect(within(history).getAllByText('1 Hammer 1492 DR, Standing')).toHaveLength(3);
 
     fireEvent.click(within(standing).getByText('Ranks (0)'));
     click('Add rank', standing);
@@ -311,7 +311,7 @@ describe('faction tracker', () => {
     change(within(history).getByLabelText('Date'), 'Spring 1492');
     change(within(history).getByLabelText('What happened'), 'Met in Waterdeep');
     click('Add entry', history);
-    expect(within(history).getByText('Spring 1492 · Note')).toBeVisible();
+    expect(within(history).getByText('Spring 1492, Note')).toBeVisible();
     expect(within(history).getByText('Met in Waterdeep')).toBeVisible();
     change(within(history).getByLabelText('Date'), ' ');
     change(within(history).getByLabelText('What happened'), 'Undated');

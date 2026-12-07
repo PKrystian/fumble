@@ -44,7 +44,7 @@ describe('LanguageSwitcher', () => {
     expect(screen.queryByText('English')).not.toBeInTheDocument();
     fireEvent.click(trigger);
     fireEvent.click(screen.getByRole('listbox'));
-    expect(screen.getByRole('listbox')).toBeInTheDocument();
+    expect(screen.getByRole('listbox')).toHaveClass('fixed');
     fireEvent.keyDown(window, { key: 'Enter' });
     expect(screen.getByRole('listbox')).toBeInTheDocument();
     fireEvent.keyDown(window, { key: 'Escape' });

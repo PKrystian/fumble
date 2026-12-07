@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ClassEntry } from '@/data/compendium/types';
@@ -945,6 +945,143 @@ describe('compendium detail renderers', () => {
       />,
     );
     expect(screen.getAllByText('-')).toHaveLength(2);
+  });
+
+  it('adds subclass table columns and stacks the progression when it does not fit', () => {
+    let resize: ResizeObserverCallback = () => undefined;
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback: ResizeObserverCallback) {
+          resize = callback;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    const slots = (prepared: string) => ({
+      headers: ['Spells Prepared', '1st', '2nd'],
+      rows: [
+        ['0', '-', '-'],
+        [prepared, '2', '-'],
+      ],
+    });
+    const cls: ClassEntry = {
+      id: 'fighter',
+      name: 'Fighter',
+      source: 'XPHB',
+      srd: false,
+      hitDie: 'd10',
+      primaryAbility: 'Strength',
+      savingThrows: 'Strength, Constitution',
+      proficiencies: '',
+      armorProficiencies: '',
+      weaponProficiencies: '',
+      toolProficiencies: '',
+      subclassTitle: 'Martial Archetype',
+      table: {
+        headers: ['Level', 'Prof. Bonus', 'Features', 'Second Wind'],
+        rows: [
+          ['1', '+2', 'Fighting Style', '2'],
+          ['2', '+2', '-', '2'],
+        ],
+      },
+      features: [{ level: 1, name: 'Fighting Style', entries: ['Fight.'] }],
+      subclasses: [
+        { name: 'Eldritch Knight', source: 'XPHB', features: [], table: slots('3') },
+        { name: 'Eldritch Knight', source: 'PHB', features: [], table: slots('4') },
+        { name: 'Champion', source: 'XPHB', features: [] },
+      ],
+    };
+    show(<ClassDetail cls={cls} />);
+    fireEvent.change(screen.getByRole('combobox', { name: 'Subclass view' }), {
+      target: { value: 'all' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: "Champion (PHB'24)" }));
+    expect(
+      screen.queryByRole('columnheader', { name: /Eldritch Knight/ }),
+    ).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: "Eldritch Knight (PHB'24)" }));
+    expect(screen.getByRole('columnheader', { name: 'Eldritch Knight' })).toBeVisible();
+    expect(screen.getAllByRole('columnheader', { name: '1st' })).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: "Eldritch Knight (PHB'14)" }));
+    expect(
+      screen.getByRole('columnheader', { name: 'Eldritch Knight (XPHB)' }),
+    ).toBeVisible();
+    expect(screen.getAllByRole('columnheader', { name: '1st' })).toHaveLength(2);
+    expect(screen.getAllByRole('cell', { name: '4' })[0]).toHaveAttribute(
+      'data-label',
+      'Spells Prepared',
+    );
+
+    const region = screen.getByRole('region', {
+      name: 'Table, scroll horizontally if needed',
+    });
+    Object.defineProperty(region, 'scrollWidth', { configurable: true, value: 900 });
+    Object.defineProperty(region, 'clientWidth', { configurable: true, value: 320 });
+    act(() => resize([], {} as ResizeObserver));
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
+    const levels = screen.getAllByRole('listitem');
+    expect(levels[0]).toHaveTextContent('Level 1');
+    expect(levels[0]).toHaveTextContent('Fighting Style');
+    expect(levels[0]).toHaveTextContent('Second Wind:2');
+    expect(levels[1]).toHaveTextContent('Spell slots:1st: 2');
+    expect(levels[1]).toHaveTextContent('Spells Prepared:4');
+
+    Object.defineProperty(region, 'scrollWidth', { configurable: true, value: 1000 });
+    Object.defineProperty(region, 'clientWidth', { configurable: true, value: 1000 });
+    act(() => resize([], {} as ResizeObserver));
+    expect(screen.getByRole('table')).toBeVisible();
+    vi.unstubAllGlobals();
+  });
+
+  it('stacks a progression without extra columns', () => {
+    let resize: ResizeObserverCallback = () => undefined;
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback: ResizeObserverCallback) {
+          resize = callback;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    show(
+      <ClassDetail
+        cls={{
+          id: 'plain',
+          name: 'Plain',
+          source: 'HB',
+          srd: false,
+          hitDie: 'd8',
+          primaryAbility: '',
+          savingThrows: '',
+          proficiencies: '',
+          armorProficiencies: '',
+          weaponProficiencies: '',
+          toolProficiencies: '',
+          subclassTitle: 'Path',
+          table: {
+            headers: ['Level', 'Prof. Bonus', 'Features'],
+            rows: [['1', '+2', '-']],
+          },
+          features: [],
+          subclasses: [],
+        }}
+      />,
+    );
+    const region = screen.getByRole('region', {
+      name: 'Table, scroll horizontally if needed',
+    });
+    Object.defineProperty(region, 'scrollWidth', { configurable: true, value: 500 });
+    Object.defineProperty(region, 'clientWidth', { configurable: true, value: 300 });
+    act(() => resize([], {} as ResizeObserver));
+    expect(screen.getByRole('listitem')).toHaveTextContent('Level 1Prof. Bonus +2');
+    expect(screen.getByRole('region', { name: 'Progression' })).not.toHaveAttribute(
+      'tabindex',
+    );
+    vi.unstubAllGlobals();
   });
 
   it('renders media for a selected subclass', () => {

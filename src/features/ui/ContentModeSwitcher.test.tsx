@@ -50,6 +50,7 @@ describe('ContentModeSwitcher', () => {
     const trigger = screen.getByRole('button', { name: 'Content edition' });
 
     fireEvent.keyDown(trigger, { key: 'Enter' });
+    expect(screen.getByRole('listbox')).toHaveClass('fixed');
     fireEvent.click(screen.getByRole('listbox'));
     fireEvent.click(screen.getByRole('option', { name: 'D&D 2024 & newer' }));
     expect(useContentModeStore.getState().mode).toBe('2024');

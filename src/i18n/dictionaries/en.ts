@@ -399,7 +399,7 @@ const en = {
         'Fumble does not set its own cookies and does not include analytics, advertising, or tracking pixels. External providers may process request data or use their own storage under their policies. [[connections]] lists the services, connection triggers, and ways to limit them.',
       retentionHeading: 'Retention, export, and deletion',
       retentionBody:
-        'Local data remains until you delete it in Fumble, clear site data, remove the browser profile, or lose the device. [[backup]] lets you download and restore a versioned JSON copy of local application data. The file is not encrypted and may contain private notes and character data. Store it securely.\n\nClearing site data does not delete backup files already downloaded. Fumble cannot recover deleted data. Browser settings control caches, static files, and downloaded models.',
+        'Local data remains until you delete it in Fumble, clear site data, remove the browser profile, or lose the device. [[backup]] lets you download and restore a versioned JSON copy of local application data. The file is not encrypted and may contain private notes and character data. Store it securely.\n\nIf you connect Google Drive, the same backup is saved as one file in the app folder of your Drive and stays there until you delete it on Data backup or in Google Drive. The Google terms and privacy policy apply to that copy.\n\nClearing site data does not delete backup files already downloaded. Fumble cannot recover deleted data. Browser settings control caches, static files, and downloaded models.',
       rightsHeading: 'Your choices and data rights',
       rightsBody:
         'You can inspect or delete local application data through Fumble and browser site-data controls. The maintainer has no server-side application record to retrieve, correct, or transfer. Requests about GitHub Pages logs or another provider must be directed to that provider.',
@@ -432,12 +432,15 @@ const en = {
       youtubeTitle: 'YouTube',
       youtubeBody:
         'Trigger: adding or playing a YouTube soundboard item and loading its thumbnail or player. Purpose: show and play selected media. Recipient: Google/YouTube. It can normally receive the IP address, request time, video or playlist identifier, browser headers, and player interactions. YouTube may use its own cookies or local storage.',
+      googleDriveTitle: 'Google Drive',
+      googleDriveBody:
+        'Trigger: connecting Google Drive on Data backup and sending, downloading, checking, or deleting the sync copy. Purpose: keep your Fumble data in your own Drive. Recipient: Google. It receives your Google sign-in and the full Fumble backup, stored as one file in the app folder of your Drive.',
       remoteMediaTitle: 'User-provided remote media',
       remoteMediaBody:
         'Trigger: opening a self-hosted wiki page or imported content that contains an HTTPS image URL. Purpose: display the referenced image. Recipient: the operator of the domain in that URL. It can normally receive the IP address, request time, image URL, browser headers, and referring site subject to browser policy. Only use remote media from a host you trust.',
       controlHeading: 'How to limit connections',
       controlBody:
-        'Core tools work without transcription or YouTube. Avoid entries with remote artwork to prevent those image requests. Browser content blocking, DNS filtering, or a self-hosted build with integrations removed can provide stricter control. Blocking a provider may disable images, transcription, or media playback.',
+        'Core tools work without transcription, YouTube, or Google Drive. Avoid entries with remote artwork to prevent those image requests. Browser content blocking, DNS filtering, or a self-hosted build with integrations removed can provide stricter control. Blocking a provider may disable images, transcription, or media playback.',
       githubPolicy: 'GitHub Privacy Statement',
       huggingFacePolicy: 'Hugging Face Privacy Policy',
       googlePolicy: 'Google Privacy Policy',
@@ -485,6 +488,14 @@ const en = {
           data: 'IP address, request time, video or playlist identifier and headers. The player may send interactions and use storage or cookies under its provider policy.',
           control:
             'Avoid the soundboard with YouTube cards or block the provider domains. Blocking may disable thumbnails and playback.',
+        },
+        googleDrive: {
+          trigger:
+            'Connecting Google Drive on Data backup, then sending, downloading, checking, or deleting the sync copy. Nothing is sent before you connect.',
+          recipient: 'Google, through Google sign-in and the Google Drive API.',
+          data: 'IP address, request time and browser headers, your Google sign-in, and the full Fumble backup with characters, notes, and other local data, stored as one unencrypted file in the app folder of your Drive.',
+          control:
+            'Do not connect Drive, or delete the copy and disconnect on Data backup. You can also remove Fumble access in your Google Account settings.',
         },
         remoteMedia: {
           trigger:
@@ -591,6 +602,8 @@ const en = {
     backLink: 'Back to safety',
   },
   compendium: {
+    showList: 'Show list',
+    hideList: 'Hide list',
     catalog: {
       compactView: 'Compact view',
       resultCount: '{{count}} entries',
@@ -1006,6 +1019,8 @@ const en = {
       weight: 'Weight',
       value: 'Value',
       progression: 'Progression',
+      progressionLevel: 'Level {{level}}',
+      progressionSlots: 'Spell slots',
       ac: 'AC',
       initiative: 'Initiative',
       hp: 'HP',
@@ -2189,7 +2204,7 @@ const en = {
       parameters: '{{reward}} - {{tier}} - {{edition}}',
       resultParty: '{{count}} characters, average level {{level}}',
       pendingChanges:
-        'The form has changed. Generate a new reward to use these settings. Item rerolls keep this result’s original parameters.',
+        "The form has changed. Generate a new reward to use these settings. Item rerolls keep this result's original parameters.",
       initialResult: 'Generate a reward to see coins, valuables, and items here.',
       matchedCharacters: 'Proficiency matches: {{names}}',
       proficiencyHelp:
@@ -2222,7 +2237,7 @@ const en = {
       saveName: 'Save name',
       viewResult: 'Open reward: {{name}}',
       deleteResult: 'Delete reward: {{name}}',
-      confirmDelete: 'Delete “{{name}}” from reward history?',
+      confirmDelete: 'Delete "{{name}}" from reward history?',
       selectedResult: 'Selected reward',
       copy: 'Copy reward',
       download: 'Download reward',
@@ -2404,6 +2419,71 @@ const en = {
         'This roll exceeds the limits. Use up to 1,000 dice, 1,000,000 sides per die, 500 characters per expression and 12 damage components.',
       division: 'Cannot divide by zero. Change the divisor and try again.',
       overflow: 'The result is too large to calculate accurately. Use smaller numbers.',
+    },
+  },
+  drive: {
+    title: 'Google Drive sync',
+    body: 'Keep a copy of all Fumble data on your Google Drive and continue in another browser or on another device. Connect on each device, send changes from one and download them on the other.',
+    privacy:
+      'Fumble saves one file in a hidden app folder on your Drive and can see only that file, not your other files. The connection lasts while this tab is open, up to about an hour. The file is not encrypted.',
+    connect: 'Connect Google Drive',
+    loading: 'Loading Google sign-in...',
+    retryLoad: 'Try again',
+    remoteCopy: 'Copy on Drive',
+    remoteNone: 'None yet',
+    lastSync: 'Last sync from this browser',
+    lastSyncValue: 'Last sync from this browser: {{date}}',
+    never: 'Never',
+    upload: 'Send to Drive',
+    download: 'Download from Drive',
+    check: 'Check again',
+    deleteAction: 'Delete copy from Drive',
+    deleteTitle: 'Delete the copy from Drive?',
+    deleteConfirm:
+      'The Fumble file on your Google Drive will be deleted. Data in this browser stays as it is.',
+    disconnect: 'Disconnect',
+    auto: 'Send changes to Drive automatically every minute while this tab is connected',
+    replaceRemoteAction: 'Replace copy on Drive',
+    replaceRemoteTitle: 'Replace the copy on Drive?',
+    replaceRemoteConfirm:
+      'The copy on Drive has changes this browser does not have. Sending replaces it with the data from this browser, and those changes will be lost. Download from Drive first if you want to check them.',
+    previewName: 'Google Drive',
+    plans: {
+      first: 'There is no copy on Drive yet. Send your data to create one.',
+      upload: 'This browser has changes that are not on Drive yet.',
+      download:
+        'Drive has a newer version from another device. Download it to continue with it here.',
+      inSync: 'This browser and Drive have the same data.',
+      conflict:
+        "Data changed both here and on Drive since the last sync. Choose which version to keep: download the copy from Drive or replace it with this browser's data.",
+    },
+    activity: {
+      connecting: 'Waiting for Google sign-in...',
+      checking: 'Checking the copy on Drive...',
+      uploading: 'Sending data to Drive...',
+      downloading: 'Downloading the copy from Drive...',
+      deleting: 'Deleting the copy from Drive...',
+    },
+    messages: {
+      uploaded: 'Data saved on Drive.',
+      deleted: 'The copy on Drive was deleted.',
+      remoteChanged:
+        'The copy on Drive changed in the meantime, so nothing was sent. Check the versions above.',
+      autoPaused:
+        'Automatic sending is paused because the copy on Drive changed on another device. Choose which version to keep.',
+      expired: 'The Google Drive connection has ended. Connect again to continue.',
+      denied:
+        'Google did not allow access to Drive. Connect again and allow Fumble to store its file.',
+      closed: 'Google sign-in was closed before it finished.',
+      scope:
+        'Fumble needs permission to store its file in the app folder. Connect again and keep that permission selected.',
+      authLoad:
+        'Google sign-in could not be loaded. Check the connection or content blockers and try again.',
+      network: 'Google Drive could not be reached. Check the connection and try again.',
+      tooLarge: 'Your data exceeds the 10 MB backup limit and cannot be sent.',
+      invalid:
+        'The copy on Drive is not a valid Fumble backup. You can replace it with the data from this browser.',
+      error: 'Google Drive returned an error. Try again in a moment.',
     },
   },
   offline: {
@@ -3193,7 +3273,7 @@ const en = {
       individual: 'Roll individual treasure',
       hoard: 'Roll a treasure hoard',
       coins: '{{gold}} {{unit}}',
-      gems: 'and {{count}} × {{value}} {{unit}} in gems or art',
+      gems: 'and {{count}} x {{value}} {{unit}} in gems or art',
       openGenerator: 'Open in the Loot Generator',
     },
     description:
@@ -3264,7 +3344,7 @@ const en = {
     copySuffix: ' (copy)',
     duplicated: 'Created a copy in the library.',
     deleteNamed: 'Delete saved encounter {{name}}',
-    confirmDeleteNamed: 'Delete the saved encounter “{{name}}”?',
+    confirmDeleteNamed: 'Delete the saved encounter "{{name}}"?',
     namedDeleted: 'Removed the named encounter.',
     confirmDraft:
       'Replace the current draft? Only changes saved to a named encounter will be kept.',
@@ -3306,7 +3386,7 @@ const en = {
     monsterCards: 'Monster cards',
     transferHelp:
       'Choose creature groups to append. Current combatants, round, and turn stay in place.',
-    transferCreature: '{{name}} × {{count}}',
+    transferCreature: '{{name}} x {{count}}',
     transferMissing:
       'Some stats are missing. They stay unknown in Initiative until you fill them in.',
     transferLimit: 'Select at most {{limit}} combatants per transfer.',
@@ -5127,7 +5207,7 @@ const en = {
       description:
         'Your class is what your character does best. Pick a starting level; at level 3 you also choose a subclass.',
       level: 'Starting level',
-      meta: 'Hit die {{die}} · {{ability}}',
+      meta: 'Hit die {{die}}, {{ability}}',
     },
     background: {
       description:
@@ -6017,7 +6097,7 @@ const en = {
       '{{language}} has fields that do not match the selected category or exceed the entry limit.',
     discardDraft: 'Discard the changes in this editor?',
     discard: 'Discard changes',
-    deletedEntry: 'Deleted “{{name}}”.',
+    deletedEntry: 'Deleted "{{name}}".',
     undoDelete: 'Undo deletion',
     deleteUndone: 'Entry restored.',
     returnPersonal: 'Back to Homebrew',

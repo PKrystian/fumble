@@ -17,6 +17,7 @@ import { revealApp } from '@/seo/prerendered';
 import { STORAGE_ERROR_EVENT } from '@/features/storage/safeStorage';
 import { useDialogFocus } from '@/features/ui/useDialogFocus';
 import { OfflineNotices } from '@/features/offline/OfflineNotices';
+import { DriveAutoSync } from '@/features/drive/DriveAutoSync';
 import { Sidebar } from './Sidebar';
 
 const SearchPalette = lazy(() =>
@@ -250,6 +251,7 @@ export function AppLayout() {
       <ConfirmDialog />
       <StorageNotice />
       <OfflineNotices />
+      <DriveAutoSync />
     </div>
   );
 }

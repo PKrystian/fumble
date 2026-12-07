@@ -169,6 +169,30 @@
   .reading-content table tbody tr:nth-child(even) {
     @apply bg-ink-800/50;
   }
+  .data-table[data-stacked] :is(thead, tbody, tr, td, tbody th) {
+    @apply block;
+  }
+  .data-table[data-stacked] thead {
+    @apply sr-only;
+  }
+  .data-table[data-stacked] tr {
+    @apply border-b border-ink-800 py-2;
+  }
+  .data-table[data-stacked] tbody :is(td, th) {
+    @apply grid grid-cols-[minmax(6rem,40%)_1fr] gap-3 border-0 py-1;
+  }
+  .data-table[data-stacked] tbody :is(td, th)::before {
+    content: attr(data-label);
+    @apply font-semibold text-ink-300;
+  }
+  .data-table[data-stacked] tbody :is(td, th):is([data-label=''], :not([data-label])) {
+    @apply grid-cols-1;
+  }
+  .data-table[data-stacked]
+    tbody
+    :is(td, th):is([data-label=''], :not([data-label]))::before {
+    @apply hidden;
+  }
   .roll-history-row {
     @apply flex items-center justify-between gap-3 rounded-lg border border-ink-700 bg-ink-900 px-3 py-2 text-sm;
   }

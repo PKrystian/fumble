@@ -109,7 +109,7 @@ function BookTile({
         : 'books.chapterOther',
     { count },
   );
-  const metadata = [doc.published?.slice(0, 4), doc.source].filter(Boolean).join(' · ');
+  const metadata = [doc.published?.slice(0, 4), doc.source].filter(Boolean).join(', ');
 
   return (
     <li className="min-w-0">

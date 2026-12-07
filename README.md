@@ -15,6 +15,7 @@ Live site: https://fumble.krystianpinczak.com/
 - Dice expressions, dice pools, advantage, disadvantage, and roll history
 - Session notes and local speech-to-text transcription
 - Import and export for characters and homebrew content
+- Optional sync of all data through your own Google Drive
 
 ### Dungeon Masters
 
@@ -60,6 +61,11 @@ Some features contact third-party services:
 - Hugging Face hosts the optional speech-to-text model.
 - 5e.tools hosts compendium images.
 - YouTube hosts soundboard embeds and thumbnails.
+- Google sign-in and the Google Drive API are used only after the user connects Drive.
+
+With Google Drive sync, a full backup is stored as one file in the app folder of the
+user's own Google Drive. Fumble requests only the `drive.appdata` scope and cannot see other
+Drive files.
 
 See [PRIVACY.md](PRIVACY.md) for details. The deployed application also provides permanent
 privacy, external-connections, terms, and licensing pages under `/legal`.
@@ -115,6 +121,25 @@ and trailing slashes:
 ```bash
 BASE_PATH=/tools/fumble/ npm run build
 ```
+
+### Google Drive sync
+
+The Drive section on the Data backup page appears only when the build has a Google OAuth
+client id. To enable it:
+
+1. In Google Cloud Console, create a project, enable the Google Drive API, and configure the
+   OAuth consent screen with the `https://www.googleapis.com/auth/drive.appdata` scope.
+2. Create an OAuth client of the Web application type and add every origin that serves
+   Fumble, such as `https://fumble.example.com` and `http://localhost:5173`, as an
+   authorized JavaScript origin.
+3. Build with the client id:
+
+```bash
+VITE_GOOGLE_CLIENT_ID=123-abc.apps.googleusercontent.com npm run build
+```
+
+The GitHub Pages workflow reads it from the `GOOGLE_CLIENT_ID` repository variable. The
+client id is public and is not a secret.
 
 Serve the contents of `dist` from any static host. Configure unknown paths to return
 `index.html` so React Router can handle deep links.

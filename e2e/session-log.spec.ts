@@ -115,7 +115,7 @@ for (const locale of ['', '/pl']) {
     await page
       .getByRole('checkbox', {
         name: pl
-          ? 'Dołącz „The Ring” do tej sesji'
+          ? 'Dołącz "The Ring" do tej sesji'
           : 'Include "The Ring" in this session',
       })
       .check();

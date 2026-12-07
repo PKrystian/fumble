@@ -64,7 +64,7 @@ export function AttacksSection({ character }: { character: Character }) {
                 </p>
                 <p className="text-xs text-ink-400 [overflow-wrap:anywhere]">
                   {[t(`character.sheet.abilities.${attack.ability}`), ...details].join(
-                    ' · ',
+                    ', ',
                   )}
                 </p>
               </div>

@@ -211,7 +211,7 @@ describe('EncounterCalculatorPage', () => {
     fireEvent.change(screen.getByLabelText('Style'), { target: { value: 'leader' } });
     fireEvent.click(screen.getByRole('button', { name: 'Generate encounter' }));
     expect(
-      screen.getByText('Generated 1 × Goblin Boss, 4 × Goblin: 400 of 400 XP.'),
+      screen.getByText('Generated 1 x Goblin Boss, 4 x Goblin: 400 of 400 XP.'),
     ).toBeVisible();
     expect(useEncounterStore.getState().data.draft.monsters).toHaveLength(2);
     fireEvent.change(screen.getByLabelText('Style'), { target: { value: 'horde' } });

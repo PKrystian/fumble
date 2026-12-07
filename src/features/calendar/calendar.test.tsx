@@ -53,9 +53,7 @@ describe('campaign calendar', () => {
       screen.getByRole('heading', { level: 1, name: 'Campaign Calendar' }),
     ).toBeVisible();
     expect(todayText()).toBe('1 Hammer 1492 DR');
-    expect(todayPanel()).toHaveTextContent(
-      '8:00 AM · Day 1 of the tenday · Winter · Moon:',
-    );
+    expect(todayPanel()).toHaveTextContent('8:00 AM, Day 1 of the tenday, Winter, Moon:');
     click('+1 hour');
     click('Long Rest (8 hours)');
     expect(todayPanel()).toHaveTextContent('5:00 PM');
@@ -385,7 +383,7 @@ describe('campaign calendar', () => {
     expect(panel('Dzisiaj').querySelector('[aria-live]')!.textContent).toBe(
       '1 stycznia 1492',
     );
-    expect(panel('Dzisiaj')).toHaveTextContent('8:00 \u00b7 wtorek');
+    expect(panel('Dzisiaj')).toHaveTextContent('8:00, wtorek');
     change(within(panel('Pogoda')).getByLabelText('Klimat'), 'tropical');
     click('Wylosuj dzisiejszą pogodę', panel('Pogoda'));
     expect(within(panel('Pogoda')).getByText(/°C/)).toBeVisible();

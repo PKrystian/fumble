@@ -110,7 +110,7 @@ describe('BooksPage', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('presentation')).toHaveAttribute('src', '/images/cover.webp');
     expect(screen.getByText('Saga')).toBeInTheDocument();
-    expect(screen.getByText('2024 · XPHB')).toBeInTheDocument();
+    expect(screen.getByText('2024, XPHB')).toBeInTheDocument();
     expect(screen.getByText('books.chapterOther')).toBeInTheDocument();
     expect(screen.getByText('mystery (1)')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /New Core/ })).toHaveAttribute(

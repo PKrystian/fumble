@@ -41,8 +41,8 @@ for (const locale of ['', '/pl']) {
     await page.getByRole('button', { name: labels.roll, exact: true }).click();
     const latest = page.getByRole('region', { name: labels.latest });
     await expect(latest.locator('p.text-5xl')).toContainText('6');
-    await expect(latest.getByText('5 → 2', { exact: true })).toBeVisible();
-    await expect(latest.getByText('2 → 4', { exact: true })).toBeVisible();
+    await expect(latest.getByText('5 = 2', { exact: true })).toBeVisible();
+    await expect(latest.getByText('2 = 4', { exact: true })).toBeVisible();
     await expect(
       page.getByRole('complementary', { name: pl ? 'Wynik Rzutu' : 'Dice Result' }),
     ).toHaveCount(0);

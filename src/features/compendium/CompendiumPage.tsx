@@ -1,7 +1,14 @@
 import { DetailPresentation } from '@/features/ui/detailPresentationContext';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
-import { ArrowLeft, IdCard, Printer, SquareStack } from 'lucide-react';
+import {
+  ArrowLeft,
+  IdCard,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Printer,
+  SquareStack,
+} from 'lucide-react';
 import {
   type CategoryFilter,
   type CompendiumCategory,
@@ -49,6 +56,7 @@ import { bookAnchorHash } from '@/features/books/readerAnchor';
 import { NotFoundPage } from '@/features/NotFoundPage';
 import { useLightbox } from '@/features/ui/lightboxStore';
 import { useContentModeStore } from '@/features/ui/contentModeStore';
+import { useSidebarStore } from '@/features/ui/sidebarStore';
 import { OriginalName } from '@/features/ui/OriginalName';
 import { Link, Navigate } from '@/i18n/path';
 import { buttonClass } from '@/features/ui/styles';
@@ -413,6 +421,9 @@ function CompendiumBrowser({
     : -1;
   const browseAll = params.get('view') === 'all';
   const fullCatalog = browseAll && !selectedId;
+  const listCollapsed = useSidebarStore((state) => state.listCollapsed);
+  const toggleList = useSidebarStore((state) => state.toggleList);
+  const listHidden = listCollapsed && Boolean(selectedId);
   const requestedPage = Number(params.get('page') ?? '1');
   const pageCount = Math.max(1, Math.ceil(sorted.length / 50));
   const pageNumber =
@@ -618,7 +629,7 @@ function CompendiumBrowser({
             fullCatalog
               ? 'flex min-h-0 w-full flex-col'
               : 'flex min-h-0 w-full flex-col border-r border-ink-700 md:w-80 lg:w-96',
-            selectedId ? 'hidden md:flex' : 'flex',
+            listHidden ? 'hidden' : selectedId ? 'hidden md:flex' : 'flex',
           ].join(' ')}
         >
           <div className="border-b border-ink-700 p-3">
@@ -722,7 +733,7 @@ function CompendiumBrowser({
             >
               {t('compendium.catalog.resultCount', { count: sorted.length })}
               {browseAll &&
-                ` · ${t('compendium.catalog.page', { page: pageNumber, total: pageCount })}`}
+                `, ${t('compendium.catalog.page', { page: pageNumber, total: pageCount })}`}
             </p>
           )}
           <ul
@@ -872,6 +883,23 @@ function CompendiumBrowser({
           >
             <ArrowLeft size={16} aria-hidden="true" /> {t('compendium.back')}
           </Link>
+          {selected && (
+            <div className="mb-3 hidden md:flex">
+              <Button
+                variant="ghost"
+                size="sm"
+                aria-pressed={listCollapsed}
+                onClick={toggleList}
+              >
+                {listCollapsed ? (
+                  <PanelLeftOpen size={16} aria-hidden="true" />
+                ) : (
+                  <PanelLeftClose size={16} aria-hidden="true" />
+                )}
+                {t(listCollapsed ? 'compendium.showList' : 'compendium.hideList')}
+              </Button>
+            </div>
+          )}
 
           {selected ? (
             <PrivateArtwork.Provider value={Boolean(privateEntry)}>

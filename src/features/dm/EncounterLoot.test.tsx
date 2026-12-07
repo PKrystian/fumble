@@ -66,7 +66,7 @@ describe('EncounterLoot', () => {
       screen.getByText(/Rolls treasure for tier 1, from the party level 3\./),
     ).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Roll a treasure hoard' }));
-    expect(screen.getByText(/gp and 8 × 10 gp in gems or art/)).toBeInTheDocument();
+    expect(screen.getByText(/gp and 8 x 10 gp in gems or art/)).toBeInTheDocument();
     expect(screen.getAllByRole('listitem').length).toBeGreaterThan(0);
     const history = useLootStore.getState().data.history;
     expect(history[0]).toMatchObject({

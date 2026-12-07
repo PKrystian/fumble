@@ -275,8 +275,8 @@ export function parseCustomItems(
     .filter(Boolean)
     .slice(0, 40)
     .map((line) => {
-      const lead = /^(\d{1,3})\s*[x×]?\s+(.+)$/i.exec(line);
-      const trail = /^(.+?)\s*[x×]\s*(\d{1,3})$/i.exec(line);
+      const lead = /^(\d{1,3})\s*[x\u00d7]?\s+(.+)$/i.exec(line);
+      const trail = /^(.+?)\s*[x\u00d7]\s*(\d{1,3})$/i.exec(line);
       const quantity = Math.max(1, Number(lead?.[1] ?? trail?.[2] ?? 1));
       const name = (lead?.[2] ?? trail?.[1] ?? line).trim().slice(0, 120);
       return { id: byName.get(name.toLowerCase()) ?? null, name, quantity };
