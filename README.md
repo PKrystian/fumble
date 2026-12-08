@@ -10,17 +10,28 @@ Live site: https://fumble.krystianpinczak.com/
 
 ### Players
 
-- Editable character roster and character sheets
-- Compendium with English and Polish content
-- Dice expressions, dice pools, advantage, disadvantage, and roll history
+- Editable character roster and character sheets, with folders and tags
+- Experience points on the sheet with a level up prompt
+- Premade level 1 characters for every class and guides for new players and DMs
+- Dark and light themes
+- Compendium with English and Polish content, favorites, and your own notes on entries
+- 2014 vs 2024 comparisons for spells, classes, feats, species, and backgrounds
+- Dice expressions, dice pools, advantage, disadvantage, and roll history, with optional
+  animated dice
 - Session notes and local speech-to-text transcription
 - Import and export for characters and homebrew content
+- Export characters and monster builder creatures to Foundry VTT and Roll20
 - Optional sync of all data through your own Google Drive
+- Live session: players connect to the DM and share hit points, conditions, and rolls
+- Discord webhooks for rolls, turns, rounds, loot, level ups, and live session links
+- Campaigns: allowed sources, Fumble extras, blocked entries, multiclassing, and house rules
+  that apply across the app and can be shared with players
 
 ### Dungeon Masters
 
+- Party overview with every player character's numbers, one click to initiative
 - Initiative tracker
-- Encounter calculator backed by the bestiary
+- Encounter calculator backed by the bestiary, with XP awards for the party
 - Loot generator
 - YouTube soundboard
 - Searchable books, adventures, rules, creatures, items, and spells
@@ -62,6 +73,9 @@ Some features contact third-party services:
 - 5e.tools hosts compendium images.
 - YouTube hosts soundboard embeds and thumbnails.
 - Google sign-in and the Google Drive API are used only after the user connects Drive.
+- Discord webhooks post to `discord.com` only after the user saves a webhook URL.
+- Live session uses the public PeerJS server (`0.peerjs.com`) and STUN and TURN servers to
+  connect browsers with WebRTC, only after a room is opened or joined.
 
 With Google Drive sync, a full backup is stored as one file in the app folder of the
 user's own Google Drive. Fumble requests only the `drive.appdata` scope and cannot see other

@@ -8,7 +8,10 @@ import {
   type HomebrewImportedEntry,
   type HomebrewManualEntry,
 } from '@/features/homebrew/store';
-import { applyContentMode } from '@/features/compendium/contentFilter';
+import {
+  applyContentMode,
+  type ContentFilter,
+} from '@/features/compendium/contentFilter';
 import type { ContentMode } from '@/features/ui/contentModeStore';
 import type { WikiData } from '@/features/wiki/types';
 import { translate } from '@/i18n/useT';
@@ -230,7 +233,7 @@ export function loadSearchIndex(locale: Locale): Promise<SearchIndex> {
 
 export function buildPool(
   index: SearchIndex,
-  mode: ContentMode,
+  mode: ContentMode | ContentFilter,
   locale: Locale,
   fumbleVisible: boolean | ((id: string) => boolean) = false,
 ): SearchResult[] {

@@ -28,6 +28,11 @@ describe('character data', () => {
       manualFields: [],
     });
     expect(character).not.toHaveProperty('extra');
+    expect(character?.xp).toBe(2700);
+    expect(readCharacter({ id: 'old', level: 25 })?.xp).toBe(355000);
+    expect(readCharacter({ id: 'kept', level: 4, xp: 10 })?.xp).toBe(10);
+    expect(readCharacter({ id: 'bad', xp: -1 })).toBeNull();
+    expect(readCharacter({ id: 'odd', level: 'x' })).toBeNull();
     expect(readCharacter({ id: 'unnamed' })?.name).toBe('');
   });
 

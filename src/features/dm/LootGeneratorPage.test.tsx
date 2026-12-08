@@ -5,6 +5,7 @@ import { createCharacter, type Character } from '@/features/character/model';
 import type { ItemEntry } from '@/data/compendium/types';
 import { translate } from '@/i18n/translate';
 import { useContentModeStore } from '@/features/ui/contentModeStore';
+import { useDiscordSettings } from '@/features/discord/settings';
 import { LootGeneratorPage } from './LootGeneratorPage';
 import { emptyLootData } from './lootData';
 import { useLootStore } from './lootStore';
@@ -40,6 +41,11 @@ vi.mock('@/i18n/useT', () => ({
   }),
 }));
 vi.mock('@/seo/useSeo', () => ({ useSeo: vi.fn() }));
+const discord = vi.hoisted(() => vi.fn());
+vi.mock('@/features/discord/webhook', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/features/discord/webhook')>()),
+  sendToDiscord: discord,
+}));
 
 function item(id: string, rarity: string, extra: Partial<ItemEntry> = {}): ItemEntry {
   return {
@@ -407,6 +413,16 @@ describe('loot generator workflow', () => {
     writeText.mockRejectedValueOnce(new Error('denied'));
     fireEvent.click(button('Copy reward'));
     await waitFor(() => expect(screen.getByText(/could not be copied/)).toBeVisible());
+    discord.mockResolvedValue(true);
+    act(() =>
+      useDiscordSettings
+        .getState()
+        .setUrl('https://discord.com/api/webhooks/123456/abcdefghijklmnopqrstuvwxyz'),
+    );
+    fireEvent.click(button('Send to Discord'));
+    await waitFor(() => expect(screen.getByText('Sent to Discord.')).toBeVisible());
+    expect(discord.mock.calls[0]![0].embeds[0]).toMatchObject({ title: 'Dragon hoard' });
+    act(() => useDiscordSettings.getState().clear());
     fireEvent.click(button('Download reward'));
     expect(click).toHaveBeenCalledOnce();
     click.mockImplementation(() => {

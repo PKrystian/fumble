@@ -3,7 +3,7 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act } from 'react';
 import { useCharacterStore } from '@/features/character/store';
-import { useFumbleHomebrewStore } from '@/features/homebrew/fumbleHomebrewStore';
+import { setExtras } from '@/features/campaign/testCampaign';
 import { clearSpellbookCatalog } from './catalog';
 import {
   createSpellbook,
@@ -457,11 +457,11 @@ describe('spellbook page', () => {
     const search = within(list).getByRole('searchbox');
     fireEvent.change(search, { target: { value: 'belladonna' } });
     expect(within(list).queryByRole('link', { name: 'Breath of Belladonna' })).toBeNull();
-    act(() => useFumbleHomebrewStore.getState().setShowInCompendium(true));
+    act(() => setExtras(true));
     expect(
       within(list).getByRole('link', { name: 'Breath of Belladonna' }),
     ).toBeInTheDocument();
-    act(() => useFumbleHomebrewStore.getState().setShowInCompendium(false));
+    act(() => setExtras(false));
     fireEvent.click(screen.getByRole('button', { name: 'Edit spellbook' }));
     const dialog = screen.getByRole('dialog');
     const className = within(dialog).getByRole('combobox', { name: 'Class' });

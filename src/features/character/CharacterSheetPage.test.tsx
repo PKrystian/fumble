@@ -211,6 +211,31 @@ describe('CharacterSheetPage', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
+  it('opens the level up from the experience prompt', () => {
+    const hero = { ...createCharacter('Mira'), className: 'barbarian', xp: 400 };
+    seed(hero);
+    mount(hero.id);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Level up: 2 reached' })[0]!);
+    expect(screen.getByRole('dialog', { name: 'Level up' })).toBeInTheDocument();
+  });
+
+  it('opens the virtual tabletop export', () => {
+    const hero = { ...createCharacter('Mira'), className: 'barbarian' };
+    seed(hero);
+    mount(hero.id);
+    fireEvent.click(screen.getByRole('button', { name: 'Export options' }));
+    fireEvent.click(
+      screen.getByRole('menuitem', { name: 'Export to Foundry VTT or Roll20' }),
+    );
+    const dialog = screen.getByRole('dialog', { name: /Mira/ });
+    fireEvent.click(
+      within(dialog).getByRole('button', { name: 'Download for Foundry VTT' }),
+    );
+    expect(mocks.download).toHaveBeenCalledWith(expect.any(String), 'mira-foundry.json');
+    fireEvent.click(within(dialog).getAllByRole('button', { name: 'Close' }).at(-1)!);
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
   it('exports JSON and filled PDFs with clear feedback', async () => {
     const hero = {
       ...createCharacter('Mira/Ola'),

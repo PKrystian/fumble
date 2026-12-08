@@ -20,6 +20,7 @@ import {
   type SharedSchedule,
 } from '@/features/schedule/model';
 import { dateText } from '@/features/schedule/format';
+import { readProfile, type CampaignProfile } from '@/features/campaign/model';
 import type { SharePayload } from './codec';
 
 export type ShareEntry =
@@ -35,7 +36,8 @@ export type ShareEntry =
   | { kind: 'safety'; data: SafetySheet }
   | { kind: 'npc'; data: Npc }
   | { kind: 'loot'; data: LootBundle }
-  | { kind: 'schedule'; data: SharedSchedule };
+  | { kind: 'schedule'; data: SharedSchedule }
+  | { kind: 'campaign'; data: CampaignProfile };
 
 const READERS: { [K in ShareEntry['kind']]: (value: unknown) => boolean } = {
   character: (value) => readCharacter(value) !== null,
@@ -51,12 +53,15 @@ const READERS: { [K in ShareEntry['kind']]: (value: unknown) => boolean } = {
   npc: isNpc,
   loot: isLootBundle,
   schedule: isSharedSchedule,
+  campaign: (value) => readProfile(value) !== null,
 };
 
 export function readShared(payload: SharePayload): ShareEntry | null {
   if (!READERS[payload.kind](payload.data)) return null;
   if (payload.kind === 'character')
     return { kind: 'character', data: readCharacter(payload.data)! };
+  if (payload.kind === 'campaign')
+    return { kind: 'campaign', data: readProfile(payload.data)! };
   return payload as ShareEntry;
 }
 
@@ -134,5 +139,17 @@ export function shareSummary(entry: ShareEntry, t: Translate, locale = 'en'): st
         date: next ? dateText(next.date, locale) : '',
       });
     }
+    case 'campaign':
+      return [
+        entry.data.sources === null
+          ? t('campaigns.summary.allSources')
+          : t('campaigns.summary.sources', { count: entry.data.sources.length }),
+        entry.data.blocked.length > 0
+          ? t('campaigns.summary.blocked', { count: entry.data.blocked.length })
+          : '',
+        entry.data.multiclass ? '' : t('campaigns.summary.noMulticlass'),
+      ]
+        .filter(Boolean)
+        .join(', ');
   }
 }

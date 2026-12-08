@@ -4,7 +4,7 @@ import { NumberField } from '@/features/character/fields';
 import { applyContentMode } from '@/features/compendium/contentFilter';
 import { DataStatusNotice } from '@/features/generators/DataStatus';
 import { useLocalizedData } from '@/features/generators/useLocalizedData';
-import { useContentModeStore } from '@/features/ui/contentModeStore';
+import { useContentFilter } from '@/features/campaign/store';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { Button, IconButton, Select } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
@@ -54,7 +54,7 @@ export function ShopsPage() {
   useSeo(t('shops.title'), t('shops.seoDescription'));
   const catalogState = useLocalizedData(loadShopCatalog);
   const flavorState = useLocalizedData(loadFlavor);
-  const mode = useContentModeStore((state) => state.mode);
+  const mode = useContentFilter();
   const saved = useShopsStore((state) => state.shops);
   const [searchParams] = useSearchParams();
   const [settings, setSettings] = useState<ShopSettings>({

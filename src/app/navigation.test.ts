@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Logo } from '@/features/ui/Logo';
+import { Map as MapIcon } from 'lucide-react';
 import { allNavItems, compendiumNavItem, navAccentText, navSections } from './navigation';
 
 describe('navigation', () => {
@@ -27,7 +27,7 @@ describe('navigation', () => {
     expect(allNavItems).not.toContain(compendiumNavItem);
   });
 
-  it('places the Fumble homebrew page after the campaign references', () => {
+  it('places campaigns after the campaign references', () => {
     const campaign = navSections.find(
       (section) => section.titleKey === 'nav.sectionCampaign',
     );
@@ -36,13 +36,14 @@ describe('navigation', () => {
     expect(paths).toEqual([
       '/wiki',
       '/session-log',
+      '/live',
       '/schedule',
       '/calendar',
       '/factions',
       '/npcs',
       '/session-zero',
-      '/fumble-homebrew',
+      '/campaigns',
     ]);
-    expect(campaign?.items.at(-1)?.icon).toBe(Logo);
+    expect(campaign?.items.at(-1)?.icon).toBe(MapIcon);
   });
 });

@@ -24,7 +24,8 @@ import { useNavigate } from '@/i18n/pathUtils';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
 import { AbilitiesStep, EquipmentStep, NameField, SpellsStep } from './BuildSteps';
-import { loadCreatorData, type CreatorData } from './data';
+import { useActiveProfile } from '@/features/campaign/store';
+import { campaignCreatorData, loadCreatorData, type CreatorData } from './data';
 import {
   buildCharacter,
   ISSUE_STEP,
@@ -186,6 +187,11 @@ export function CreatorPage() {
   const body = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
   const resolved = useMemo(() => (data ? resolve(data, draft) : null), [data, draft]);
+  const profile = useActiveProfile();
+  const choices = useMemo(
+    () => (data ? campaignCreatorData(data, profile, draft) : null),
+    [data, profile, draft],
+  );
   const index = STEPS.indexOf(draft.step);
 
   useEffect(() => {
@@ -254,7 +260,7 @@ export function CreatorPage() {
     navigate(`/character/${character.id}`);
   };
 
-  const stepProps = resolved && data ? { data, draft, resolved } : null;
+  const stepProps = resolved && choices ? { data: choices, draft, resolved } : null;
 
   return (
     <div className="page-shell">

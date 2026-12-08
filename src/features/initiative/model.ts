@@ -11,6 +11,7 @@ export const INITIATIVE_MODES = ['normal', 'advantage', 'disadvantage'] as const
 export const INITIATIVE_BONUS_LIMIT = 100;
 export const EFFECT_LIMIT = 20;
 export const EFFECT_NAME_LIMIT = 120;
+export const CHARACTER_ID_LIMIT = 200;
 export const EFFECT_SAVE_LIMIT = 120;
 export const EFFECT_ROUNDS_LIMIT = 10000;
 export const USE_LIMIT = 20;
@@ -52,6 +53,7 @@ export interface Combatant {
   resistance?: UseCounter | undefined;
   lair?: boolean | undefined;
   saves?: SaveBonuses | undefined;
+  characterId?: string | undefined;
 }
 
 export type NewCombatant = Omit<Combatant, 'id'>;
@@ -149,6 +151,7 @@ export function compactCombatant<T extends NewCombatant>(row: T): T {
     resistance,
     lair,
     saves,
+    characterId,
     ...rest
   } = row;
   return {
@@ -162,6 +165,7 @@ export function compactCombatant<T extends NewCombatant>(row: T): T {
     ...(resistance ? { resistance } : {}),
     ...(lair ? { lair } : {}),
     ...(saves && Object.keys(saves).length ? { saves } : {}),
+    ...(characterId ? { characterId } : {}),
   } as T;
 }
 
@@ -186,6 +190,7 @@ function readCombatant(value: unknown, legacy: boolean): Combatant | null {
     resistance,
     lair,
     saves,
+    characterId,
   } = value;
   if (
     typeof id !== 'string' ||
@@ -217,7 +222,9 @@ function readCombatant(value: unknown, legacy: boolean): Combatant | null {
     (legendary !== undefined && !isUseCounter(legendary)) ||
     (resistance !== undefined && !isUseCounter(resistance)) ||
     (lair !== undefined && typeof lair !== 'boolean') ||
-    (saves !== undefined && !isSaves(saves))
+    (saves !== undefined && !isSaves(saves)) ||
+    (characterId !== undefined &&
+      (typeof characterId !== 'string' || characterId.length > CHARACTER_ID_LIMIT))
   )
     return null;
   return compactCombatant<Combatant>({
@@ -239,6 +246,7 @@ function readCombatant(value: unknown, legacy: boolean): Combatant | null {
     resistance: resistance as UseCounter | undefined,
     lair: lair as boolean | undefined,
     saves: saves as SaveBonuses | undefined,
+    characterId: characterId as string | undefined,
   });
 }
 

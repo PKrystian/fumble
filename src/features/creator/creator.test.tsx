@@ -12,7 +12,7 @@ import {
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useCharacterStore } from '@/features/character/store';
-import { useFumbleHomebrewStore } from '@/features/homebrew/fumbleHomebrewStore';
+import { setExtras } from '@/features/campaign/testCampaign';
 import { clearSpellbookCatalog } from '@/features/spellbook/catalog';
 import { generatedItems } from '@/features/spellbook/testCatalog';
 import { defaultStatgen } from '@/features/statgen/model';
@@ -423,9 +423,9 @@ describe('character creator', () => {
     act(() => store().edit({ spells: ['breath-of-belladonna'] }));
     expect(screen.getByText('Breath of Belladonna')).toBeInTheDocument();
     act(() => store().edit({ spells: [] }));
-    act(() => useFumbleHomebrewStore.getState().setShowInCompendium(true));
+    act(() => setExtras(true));
     expect(screen.getByText('Breath of Belladonna')).toBeInTheDocument();
-    act(() => useFumbleHomebrewStore.getState().setShowInCompendium(false));
+    act(() => setExtras(false));
   });
 
   it('loads in Polish and retries after an error', async () => {

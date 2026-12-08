@@ -75,6 +75,7 @@ export function AttacksSection({ character }: { character: Character }) {
                   rollCheck(
                     t('character.sheet.attacks.attackWith', { name }),
                     attack.toHit,
+                    { target: 'attack', ability: attack.ability },
                   )
                 }
               />

@@ -178,6 +178,41 @@ const INCAPACITATING: readonly ConditionId[] = [
 
 export const MAX_EXHAUSTION = 6;
 
+export const EFFECT_TARGETS = [
+  'ac',
+  'attack',
+  'damage',
+  'save',
+  'check',
+  'initiative',
+  'speed',
+] as const;
+export type EffectTarget = (typeof EFFECT_TARGETS)[number];
+export const EFFECT_ROLLS = ['normal', 'advantage', 'disadvantage'] as const;
+export type EffectRoll = (typeof EFFECT_ROLLS)[number];
+export type EffectScope = AbilityKey | 'all';
+export const EFFECT_LIMIT = 30;
+export const EFFECT_MODIFIER_LIMIT = 10;
+export const EFFECT_NAME_MAX = 120;
+export const EFFECT_BONUS_MAX = 50;
+export const EFFECT_DICE_PATTERN = /^-?\d{0,2}d(4|6|8|10|12|20|100)$/;
+
+export interface EffectModifier {
+  target: EffectTarget;
+  scope: EffectScope;
+  bonus: number;
+  dice: string;
+  roll: EffectRoll;
+}
+
+export interface ActiveEffect {
+  id: string;
+  name: string;
+  active: boolean;
+  concentration: boolean;
+  modifiers: EffectModifier[];
+}
+
 export const RESOURCE_RESETS = ['short', 'long', 'none'] as const;
 
 export type ResourceReset = (typeof RESOURCE_RESETS)[number];
@@ -302,6 +337,8 @@ export interface Character {
   portrait: string;
 
   role?: CharacterRole;
+  folder: string;
+  tags: string[];
 
   abilities: Record<AbilityKey, number>;
   savingThrowProficiencies: AbilityKey[];
@@ -319,6 +356,7 @@ export interface Character {
   hitDiceUsed: number;
   deathSaves: DeathSaves;
   inspiration: boolean;
+  xp: number;
 
   spellcastingAbility: AbilityKey | null;
   spellSlots: SpellSlotLevel[];
@@ -343,6 +381,7 @@ export interface Character {
   conditionIds: ConditionId[];
   exhaustion: number;
   concentration: string;
+  effects: ActiveEffect[];
   resources: Resource[];
   companions: Companion[];
   activeForm: string | null;
@@ -370,6 +409,8 @@ export function createCharacter(name = 'New Character'): Character {
     background: '',
     portrait: '',
     role: 'party',
+    folder: '',
+    tags: [],
     abilities: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 },
     savingThrowProficiencies: [],
     skillProficiencies: [],
@@ -385,6 +426,7 @@ export function createCharacter(name = 'New Character'): Character {
     hitDiceUsed: 0,
     deathSaves: { successes: 0, failures: 0 },
     inspiration: false,
+    xp: 0,
     spellcastingAbility: null,
     spellSlots: [],
     spells: [],
@@ -404,6 +446,7 @@ export function createCharacter(name = 'New Character'): Character {
     conditionIds: [],
     exhaustion: 0,
     concentration: '',
+    effects: [],
     resources: [],
     companions: [],
     activeForm: null,
@@ -412,6 +455,120 @@ export function createCharacter(name = 'New Character'): Character {
     createdAt: now,
     updatedAt: now,
   };
+}
+
+export function activeEffects(character: Character): ActiveEffect[] {
+  const concentration = character.concentration.trim();
+  return character.effects.filter(
+    (effect) =>
+      effect.active && (!effect.concentration || effect.name.trim() === concentration),
+  );
+}
+
+function effectModifiers(
+  character: Character,
+  target: EffectTarget,
+  ability?: AbilityKey,
+): EffectModifier[] {
+  return activeEffects(character).flatMap((effect) =>
+    effect.modifiers.filter(
+      (modifier) =>
+        modifier.target === target &&
+        (modifier.scope === 'all' || modifier.scope === ability),
+    ),
+  );
+}
+
+export function effectBonus(
+  character: Character,
+  target: EffectTarget,
+  ability?: AbilityKey,
+): number {
+  return effectModifiers(character, target, ability).reduce(
+    (sum, modifier) => sum + modifier.bonus,
+    0,
+  );
+}
+
+export function effectDice(
+  character: Character,
+  target: EffectTarget,
+  ability?: AbilityKey,
+): string {
+  return effectModifiers(character, target, ability)
+    .filter((modifier) => modifier.dice)
+    .map((modifier) =>
+      modifier.dice.startsWith('-') ? modifier.dice : `+${modifier.dice}`,
+    )
+    .join('');
+}
+
+export function effectRoll(
+  character: Character,
+  target: EffectTarget,
+  ability?: AbilityKey,
+): EffectRoll {
+  const rolls = new Set(effectModifiers(character, target, ability).map((m) => m.roll));
+  const advantage = rolls.has('advantage');
+  const disadvantage = rolls.has('disadvantage');
+  if (advantage === disadvantage) return 'normal';
+  return advantage ? 'advantage' : 'disadvantage';
+}
+
+export function combineRolls(a: EffectRoll, b: EffectRoll): EffectRoll {
+  if (a === 'normal') return b;
+  if (b === 'normal' || a === b) return a;
+  return 'normal';
+}
+
+export function walkingSpeed(character: Character): number {
+  return Math.max(0, character.speed.walk + effectBonus(character, 'speed'));
+}
+
+export function abilityCheckBonus(character: Character, ability: AbilityKey): number {
+  return (
+    abilityModifier(character.abilities[ability]) +
+    effectBonus(character, 'check', ability)
+  );
+}
+
+export const XP_THRESHOLDS = [
+  0, 300, 900, 2700, 6500, 14000, 23000, 34000, 48000, 64000, 85000, 100000, 120000,
+  140000, 165000, 195000, 225000, 265000, 305000, 355000,
+] as const;
+
+export const XP_MAX = 99_999_999;
+
+export function xpForLevel(level: number): number {
+  return XP_THRESHOLDS[Math.min(20, Math.max(1, Math.floor(level))) - 1]!;
+}
+
+export function levelForXp(xp: number): number {
+  return XP_THRESHOLDS.filter((threshold) => xp >= threshold).length || 1;
+}
+
+export interface XpProgress {
+  xp: number;
+  floor: number;
+  next: number | null;
+  ready: boolean;
+  reachedLevel: number;
+}
+
+export function xpProgress(character: Pick<Character, 'xp' | 'level'>): XpProgress {
+  const next = character.level >= 20 ? null : xpForLevel(character.level + 1);
+  const reachedLevel = levelForXp(character.xp);
+  return {
+    xp: character.xp,
+    floor: xpForLevel(character.level),
+    next,
+    ready: next !== null && character.xp >= next,
+    reachedLevel,
+  };
+}
+
+export function clampXp(value: number): number {
+  return Math.min(XP_MAX, Math.max(0, Math.round(value)));
 }
 
 export function isDmCharacter(character: Character): boolean {
@@ -444,12 +601,15 @@ export function savingThrowBonus(character: Character, ability: AbilityKey): num
   const base = abilityModifier(character.abilities[ability]);
   const proficient = character.savingThrowProficiencies.includes(ability);
   return (
-    base + (proficient ? proficiencyBonus(character) : 0) + itemBonus(character, 'save')
+    base +
+    (proficient ? proficiencyBonus(character) : 0) +
+    itemBonus(character, 'save') +
+    effectBonus(character, 'save', ability)
   );
 }
 
 export function skillBonus(character: Character, skill: Skill): number {
-  const base = abilityModifier(character.abilities[skill.ability]);
+  const base = abilityCheckBonus(character, skill.ability);
   const pb = proficiencyBonus(character);
   if (character.skillExpertise.includes(skill.id)) return base + pb * 2;
   if (character.skillProficiencies.includes(skill.id)) return base + pb;
@@ -489,8 +649,22 @@ export function armorClassBreakdown(
   character: Character,
   labels: ArmorClassLabels = DEFAULT_AC_LABELS,
 ): ArmorClassBreakdown {
+  const effects = activeEffects(character).flatMap((effect) => {
+    const bonus = effect.modifiers
+      .filter((modifier) => modifier.target === 'ac')
+      .reduce((sum, modifier) => sum + modifier.bonus, 0);
+    return bonus ? [{ name: effect.name, bonus }] : [];
+  });
+  const effectTotal = effects.reduce((sum, effect) => sum + effect.bonus, 0);
+  const effectParts = effects.map(
+    (effect) => `${effect.name} ${formatModifier(effect.bonus)}`,
+  );
   if (character.acOverride !== null) {
-    return { total: character.acOverride, parts: ['manual'], manual: true };
+    return {
+      total: character.acOverride + effectTotal,
+      parts: ['manual', ...effectParts],
+      manual: true,
+    };
   }
 
   const dex = abilityModifier(character.abilities.dex);
@@ -541,7 +715,7 @@ export function armorClassBreakdown(
     parts.push(`${item.name} ${formatModifier(bonus)}`);
   }
 
-  return { total, parts, manual: false };
+  return { total: total + effectTotal, parts: [...parts, ...effectParts], manual: false };
 }
 
 export function armorClass(character: Character): number {
@@ -549,7 +723,10 @@ export function armorClass(character: Character): number {
 }
 
 export function initiativeBonus(character: Character): number {
-  return character.initiativeOverride ?? abilityModifier(character.abilities.dex);
+  return (
+    (character.initiativeOverride ?? abilityModifier(character.abilities.dex)) +
+    effectBonus(character, 'initiative')
+  );
 }
 
 export function spellSaveDc(character: Character): number | null {
@@ -565,7 +742,8 @@ export function spellAttackBonus(character: Character): number | null {
   if (!character.spellcastingAbility) return null;
   return (
     proficiencyBonus(character) +
-    abilityModifier(character.abilities[character.spellcastingAbility])
+    abilityModifier(character.abilities[character.spellcastingAbility]) +
+    effectBonus(character, 'attack', character.spellcastingAbility)
   );
 }
 
@@ -736,14 +914,18 @@ export function weaponAttack(
         ? 'dex'
         : 'str';
   const modifier = ability === 'str' ? str : dex;
-  const dice = weapon.damage.trim().replace(/\s+/g, '') || '1';
-  const damageBonus = modifier + (bonuses.damage ?? 0);
+  const dice =
+    (weapon.damage.trim().replace(/\s+/g, '') || '1') +
+    effectDice(character, 'damage', ability);
+  const damageBonus =
+    modifier + (bonuses.damage ?? 0) + effectBonus(character, 'damage', ability);
   return {
     ability,
     toHit:
       modifier +
       (weapon.proficient ? proficiencyBonus(character) : 0) +
-      (bonuses.attack ?? 0),
+      (bonuses.attack ?? 0) +
+      effectBonus(character, 'attack', ability),
     damage: withModifier(dice, damageBonus),
     critical: withModifier(
       dice.replace(
@@ -757,12 +939,19 @@ export function weaponAttack(
 
 export function unarmedStrike(character: Character): WeaponAttack {
   const modifier = abilityModifier(character.abilities.str);
-  const damage = String(Math.max(0, 1 + modifier));
+  const flat = String(
+    Math.max(0, 1 + modifier + effectBonus(character, 'damage', 'str')),
+  );
+  const dice = effectDice(character, 'damage', 'str');
   return {
     ability: 'str',
-    toHit: modifier + proficiencyBonus(character),
-    damage,
-    critical: damage,
+    toHit:
+      modifier + proficiencyBonus(character) + effectBonus(character, 'attack', 'str'),
+    damage: `${flat}${dice}`,
+    critical: `${flat}${dice.replace(
+      /(\d*)d(\d+)/gi,
+      (_, count: string, sides: string) => `${(Number(count) || 1) * 2}d${sides}`,
+    )}`,
   };
 }
 

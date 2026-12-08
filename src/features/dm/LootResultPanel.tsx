@@ -19,6 +19,8 @@ import {
 import { knownLootValue, snapshotItem, splitLootValue } from './lootGenerator';
 import { useLootStore } from './lootStore';
 import { SendToTreasury } from '@/features/treasury/SendToTreasury';
+import { DiscordShareButton } from '@/features/discord/DiscordShareButton';
+import { textMessage } from '@/features/discord/messages';
 
 interface Props {
   result: LootResult;
@@ -355,6 +357,9 @@ export function LootResultPanel({
           <Copy size={16} aria-hidden="true" />
           {t('dm.loot.copy')}
         </Button>
+        <DiscordShareButton
+          build={() => textMessage(title, formatLootText(result, catalog, locale))}
+        />
         <Button
           onClick={() => {
             void exportResult(false);

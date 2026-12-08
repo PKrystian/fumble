@@ -116,7 +116,7 @@
   .selection-row[aria-current],
   .selection-row[aria-pressed='true'],
   .selection-row[aria-selected='true'] {
-    @apply bg-arcane-950 font-semibold text-white;
+    @apply bg-arcane-950 font-semibold text-ink-50;
   }
   .reading-content {
     @apply text-base leading-7 text-ink-200;
@@ -300,11 +300,64 @@
     sans-serif;
 }
 
+:root {
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-ink-950: #ffffff;
+  --color-ink-900: #f6f6f4;
+  --color-ink-800: #ebebe8;
+  --color-ink-700: #d4d4cf;
+  --color-ink-600: #8c8c86;
+  --color-ink-500: #6b6b66;
+  --color-ink-400: #57574f;
+  --color-ink-300: #45453f;
+  --color-ink-200: #33332e;
+  --color-ink-100: #22221f;
+  --color-ink-50: #111110;
+
+  --color-arcane-200: #0b3f80;
+  --color-arcane-300: #0a58b0;
+  --color-arcane-400: #0a58b0;
+  --color-arcane-500: #1f6feb;
+  --color-arcane-600: #1b5fc7;
+  --color-arcane-700: #1f6feb;
+  --color-arcane-950: #e3eefd;
+
+  --color-ember-200: #6b4204;
+  --color-ember-300: #7a4a04;
+  --color-ember-400: #855000;
+  --color-ember-500: #a86b00;
+  --color-ember-950: #fdf3dc;
+
+  --color-red-200: #7f1d1d;
+  --color-red-300: #b91c1c;
+  --color-red-400: #b91c1c;
+  --color-red-950: #fef2f2;
+  --color-rose-200: #881337;
+  --color-rose-300: #be123c;
+  --color-amber-200: #78350f;
+  --color-amber-300: #92400e;
+  --color-emerald-100: #064e3b;
+  --color-emerald-200: #065f46;
+  --color-emerald-300: #047857;
+  --color-green-400: #15803d;
+  --color-cyan-300: #0e7490;
+  --color-violet-300: #6d28d9;
+}
+
+:root[data-theme='light'] .damage-badge {
+  color: color-mix(in oklab, var(--damage-accent) 40%, black);
+}
+
 html,
 body,
 #root {
   height: 100%;
   overflow: hidden;
+  overflow: clip;
 }
 
 #root {
@@ -492,6 +545,54 @@ body {
   }
 }
 .animate-fade-in-up {
+  animation: fade-in-up 0.2s ease-out both;
+}
+
+@keyframes dice-roll {
+  0% {
+    opacity: 0;
+    transform: translate(-40vw, -30vh) rotate(-540deg) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+  }
+  70% {
+    transform: translate(0, 0) rotate(18deg) scale(1.08);
+  }
+  85% {
+    transform: rotate(-6deg) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes dice-wobble {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+@keyframes dice-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+.dice-overlay {
+  animation: dice-fade-out 0.3s ease-in 1.9s both;
+}
+.dice-roll {
+  display: block;
+  animation: dice-roll 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.dice-die {
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.45));
+  animation: dice-wobble 0.14s linear 4;
+}
+.dice-total {
   animation: fade-in-up 0.2s ease-out both;
 }
 

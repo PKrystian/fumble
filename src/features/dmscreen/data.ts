@@ -1,6 +1,7 @@
 import type { CompendiumEntryBase, ConditionEntry } from '@/data/compendium/types';
 import { loadLocalizedItems } from '@/data/compendium/overlay';
 import { getCategory } from '@/features/compendium/categories';
+import type { ContentFilter } from '@/features/compendium/contentFilter';
 import type { ContentMode } from '@/features/ui/contentModeStore';
 import { cachedLoader } from '@/features/generators/useLocalizedData';
 import {
@@ -43,7 +44,7 @@ export const loadReferenceIndex = cachedLoader((locale) => loadSearchIndex(local
 
 export function referenceResults(
   index: SearchIndex,
-  mode: ContentMode,
+  mode: ContentMode | ContentFilter,
   locale: Locale,
   query: string,
 ): ReferenceResult[] {

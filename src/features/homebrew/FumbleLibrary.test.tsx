@@ -1,8 +1,8 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, useLocation, useNavigate } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { FumbleLibrary } from './FumbleLibrary';
-import { useFumbleHomebrewStore } from './fumbleHomebrewStore';
+import { setExtras } from '@/features/campaign/testCampaign';
 
 const entryLinks = () =>
   screen.getAllByRole('link').filter((link) => !link.closest('header'));
@@ -25,11 +25,7 @@ describe('FumbleLibrary', { timeout: 30_000 }, () => {
   beforeEach(() => {
     HTMLElement.prototype.scrollIntoView = vi.fn();
     localStorage.clear();
-    useFumbleHomebrewStore.setState({
-      showInCompendium: false,
-      compendiumCampaigns: null,
-      compendiumCategories: null,
-    });
+    setExtras(false);
   });
 
   it('lists localized entries and links them to Compendium routes', () => {
@@ -56,55 +52,29 @@ describe('FumbleLibrary', { timeout: 30_000 }, () => {
     expect(screen.queryByRole('link', { name: /Oathbreaker/ })).not.toBeInTheDocument();
   });
 
-  it('toggles Compendium visibility and handles an empty search', () => {
+  it('points to campaigns and handles an empty search', () => {
     render(
       <MemoryRouter>
         <FumbleLibrary />
       </MemoryRouter>,
     );
 
-    fireEvent.click(screen.getByRole('button', { name: 'Hidden in Fumble' }));
-    const toggle = screen.getByRole('checkbox', {
-      name: /Show campaign extras in Fumble/,
-    });
-    expect(toggle).not.toBeChecked();
-    fireEvent.click(toggle);
-    expect(toggle).toBeChecked();
+    expect(screen.getByText(/These entries are hidden in Fumble/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Manage campaigns' })).toHaveAttribute(
+      'href',
+      '/campaigns/',
+    );
+    act(() => setExtras(true));
+    expect(
+      screen.getByText('The campaign in use shows 364 of these entries in Fumble.'),
+    ).toBeInTheDocument();
 
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search' }), {
       target: { value: 'no such entry' },
     });
     expect(screen.getByText('No Fumble entries match this search.')).toBeInTheDocument();
-    expect(
-      screen.getByRole('button', { name: 'Shown in Fumble: 364 entries' }),
-    ).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole('button', { name: 'Clear search' }).at(-1)!);
     expect(screen.getByRole('searchbox')).toHaveValue('');
-  });
-
-  it('configures the campaigns and content types shown in the Compendium', () => {
-    render(
-      <MemoryRouter>
-        <FumbleLibrary />
-      </MemoryRouter>,
-    );
-
-    fireEvent.click(screen.getByRole('button', { name: 'Hidden in Fumble' }));
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Choose campaigns and content types' }),
-    );
-    expect(
-      screen.getByRole('dialog', { name: 'Configure campaign extras' }),
-    ).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Tomb of Annihilation' }));
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Classes' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Save visibility' }));
-
-    expect(useFumbleHomebrewStore.getState()).toMatchObject({
-      compendiumCampaigns: expect.not.arrayContaining(['grobowiec-zaglady']),
-      compendiumCategories: expect.not.arrayContaining(['classes']),
-    });
   });
 
   it('filters the catalog by category', () => {
@@ -358,36 +328,5 @@ describe('FumbleLibrary', { timeout: 30_000 }, () => {
     expect(
       screen.getByRole('link', { name: /^WitchCampaign extra/ }),
     ).toBeInTheDocument();
-  });
-
-  it('keeps visibility settings separate from browsing and cancels unsaved changes', () => {
-    render(
-      <MemoryRouter initialEntries={['/fumble-homebrew?q=Witch']}>
-        <FumbleLibrary />
-      </MemoryRouter>,
-    );
-    fireEvent.click(screen.getByRole('button', { name: 'Hidden in Fumble' }));
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Choose campaigns and content types' }),
-    );
-    expect(screen.getByText(/Saving keeps your selection/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Clear campaigns' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
-    expect(useFumbleHomebrewStore.getState().compendiumCampaigns).toBeNull();
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Choose campaigns and content types' }),
-    );
-    fireEvent.click(screen.getByRole('button', { name: 'Clear content types' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Save visibility' }));
-    expect(useFumbleHomebrewStore.getState().showInCompendium).toBe(false);
-    expect(
-      screen.getByRole('link', { name: /^WitchCampaign extra/ }),
-    ).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('checkbox'));
-    expect(
-      screen.getByRole('button', { name: 'Shown in Fumble: 0 entries' }),
-    ).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Shown in Fumble: 0 entries' }));
-    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
   });
 });

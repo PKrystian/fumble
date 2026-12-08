@@ -3,7 +3,7 @@ import { applyContentMode } from '@/features/compendium/contentFilter';
 import { getCategory } from '@/features/compendium/categories';
 import { useCategoryItems } from '@/features/compendium/useCategoryItems';
 import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
-import { useContentModeStore } from '@/features/ui/contentModeStore';
+import { useContentFilter } from '@/features/campaign/store';
 import {
   creatureHabitats,
   creatureSearchNames,
@@ -13,7 +13,7 @@ import {
 const bestiary = getCategory('bestiary');
 
 export function useEncounterCatalog(selectedId: string | undefined, retryKey: number) {
-  const mode = useContentModeStore((state) => state.mode);
+  const mode = useContentFilter();
   const fumbleVisible = useFumbleVisible();
   const { items, status } = useCategoryItems(
     bestiary,

@@ -6,6 +6,8 @@ import { ABILITY_KEYS, SKILLS, type AbilityKey } from '@/features/character/mode
 import { TextInput } from '@/features/ui/primitives';
 import { inputClass } from '@/features/ui/styles';
 import { SelectField } from '@/features/dpr/Fields';
+import { allowsEntry } from '@/features/campaign/model';
+import { useActiveProfile } from '@/features/campaign/store';
 import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
 import { useT } from '@/i18n/useT';
 import type { CreatorData, Pair } from './data';
@@ -74,6 +76,7 @@ export function ClassStep({ data, draft, resolved }: StepProps) {
   const { t, locale } = useT();
   const { clsPair } = resolved;
   const visible = useFumbleVisible();
+  const profile = useActiveProfile();
   const options = data.classes.map(({ id, local }) => ({
     id,
     name: local.name,
@@ -83,7 +86,10 @@ export function ClassStep({ data, draft, resolved }: StepProps) {
   clsPair?.en.subclasses
     .map((subclass, index) => ({ subclass, local: clsPair.local.subclasses[index]! }))
     .filter(
-      ({ subclass }) => visible(subclass.id) || subclassKey(subclass) === draft.subclass,
+      ({ subclass }) =>
+        subclassKey(subclass) === draft.subclass ||
+        (visible(subclass.id) &&
+          allowsEntry({ id: subclass.id ?? '', source: subclass.source }, profile)),
     )
     .sort((a, b) => sourceRank(b.subclass.source) - sourceRank(a.subclass.source))
     .forEach(({ subclass, local }) => {

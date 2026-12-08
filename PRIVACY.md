@@ -31,6 +31,30 @@ kept only in the memory of the open tab. The copy stays on Drive until the user 
 on the Data backup page or in Google Drive, and access can be removed in the Google Account
 settings. Google's terms and privacy policy apply to that copy.
 
+## Live session
+
+Live session is optional and starts only when a Dungeon Master opens a room or a player
+joins one. Browsers connect with WebRTC. The public PeerJS server (`0.peerjs.com`) helps
+them find each other, the Google STUN server helps find a network route, and PeerJS TURN
+servers relay encrypted traffic when a direct route is not possible. A player's browser
+sends the character sheet with the portrait but without notes, and the rolls made
+while connected, to the DM's browser. The DM's browser can send private messages, items,
+and hit point and condition changes back to a connected player, and the campaign in use (its name, notes, allowed sources, Fumble extras, blocked entries, and rules), which the player can choose to use. Nothing is stored by Fumble, and the DM's copy disappears
+when the room closes or the page is reloaded. Each side can see the other's IP address, as
+in any direct WebRTC connection. The room code, and for a player the chosen character, are
+kept in the tab's session storage so a reload can rejoin the room; closing the tab removes
+them.
+
+## Discord webhooks
+
+Discord posting is optional and starts only after the user saves a Discord webhook URL on
+the Discord page. The events the user turns on there (rolls, initiative turns and rounds,
+characters dropping to 0 hit points, level ups, loot handed out, live session links) and
+posts sent with a Send to Discord button go from the browser straight to Discord, and only
+while the Fumble tab is in front. Discord and everyone who can read the channel receive
+the text of each post. The webhook URL is stored only in this browser's localStorage under
+a key that is left out of backups and Google Drive sync.
+
 ## Microphone
 
 Speech transcription requests microphone access only after the user starts recording.
@@ -49,6 +73,9 @@ The application may contact:
 - `youtube.com`, `youtube-nocookie.com`, and `img.youtube.com` for the soundboard
 - `accounts.google.com` and `www.googleapis.com` for Google Drive sync, only after the user
   connects Drive
+- `0.peerjs.com`, the Google STUN server, and PeerJS TURN servers for Live session, only
+  after a room is opened or joined
+- `discord.com` for Discord webhooks, only after the user saves a webhook URL
 - any HTTPS image host referenced by user-provided wiki or imported content
 
 Those providers receive normal web request information such as IP address, browser headers,

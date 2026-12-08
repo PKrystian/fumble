@@ -22,7 +22,7 @@ import {
   type Character,
   type ClassLevel,
   type SyncedField,
-  abilityModifier,
+  abilityCheckBonus,
   armorClassBreakdown,
   formatModifier,
   getSpellSlot,
@@ -520,7 +520,7 @@ export function AbilityScoresPanel({ character, update }: SectionProps) {
     <Panel title={t('character.sheet.panels.abilityScores')}>
       <div className="grid grid-cols-2 gap-2 min-[380px]:grid-cols-3 sm:grid-cols-6 lg:grid-cols-2 xl:grid-cols-3">
         {ABILITY_KEYS.map((key) => {
-          const mod = abilityModifier(character.abilities[key]);
+          const mod = abilityCheckBonus(character, key);
           const name = t(`character.sheet.abilities.${key}`);
           return (
             <div key={key} className="stat-tile gap-1">
@@ -531,7 +531,10 @@ export function AbilityScoresPanel({ character, update }: SectionProps) {
                 label={t('character.sheet.checkLabel', { ability: name })}
                 bonus={mod}
                 onRoll={() =>
-                  rollCheck(t('character.sheet.checkLabel', { ability: name }), mod)
+                  rollCheck(t('character.sheet.checkLabel', { ability: name }), mod, {
+                    target: 'check',
+                    ability: key,
+                  })
                 }
                 className="text-2xl"
               />
@@ -578,7 +581,7 @@ export function SavingThrowsPanel({ character, update }: SectionProps) {
               <RollValue
                 label={label}
                 bonus={bonus}
-                onRoll={() => rollCheck(label, bonus)}
+                onRoll={() => rollCheck(label, bonus, { target: 'save', ability: key })}
               />
               <label className="flex min-w-0 flex-1 items-center gap-2 text-ink-200">
                 <input
@@ -678,7 +681,12 @@ export function SkillsPanel({ character, update }: SectionProps) {
                     <RollValue
                       label={skillName}
                       bonus={bonus}
-                      onRoll={() => rollCheck(skillName, bonus)}
+                      onRoll={() =>
+                        rollCheck(skillName, bonus, {
+                          target: 'check',
+                          ability: skill.ability,
+                        })
+                      }
                     />
                     <span className="min-w-0 text-ink-200 [overflow-wrap:anywhere]">
                       {skillName}
@@ -723,7 +731,11 @@ export function CombatPanel({ character, update }: SectionProps) {
             label={t('character.sheet.combat.initiative')}
             bonus={initiative}
             className="text-lg"
-            onRoll={() => rollCheck(t('character.sheet.combat.initiative'), initiative)}
+            onRoll={() =>
+              rollCheck(t('character.sheet.combat.initiative'), initiative, {
+                target: 'initiative',
+              })
+            }
           />
         </div>
         <ArmorClassField character={character} update={update} />

@@ -17,6 +17,7 @@ import { defaultSafety, SAFETY_KEY } from '@/features/safety/model';
 import { emptyNpcs, NPCS_KEY } from '@/features/npcs/model';
 import { emptyTreasury, TREASURY_KEY } from '@/features/treasury/model';
 import { emptySchedule, SCHEDULE_KEY } from '@/features/schedule/model';
+import { CAMPAIGNS_KEY } from '@/features/campaign/model';
 import { CREATOR_KEY, emptyDraft } from '@/features/creator/model';
 import { defaultReading, READING_KEY } from '@/features/ui/readingStore';
 import { defaultScreen, DM_SCREEN_KEY } from '@/features/dmscreen/model';
@@ -143,6 +144,7 @@ const snapshots = {
   'fumble-sound-effects': { version: 1, state: { volume: 0.5, musicVolume: 0.7 } },
   'fumble-sidebar': { version: 1, state: { collapsed: true } },
   'fumble-content-mode': { version: 1, state: { mode: '2024' } },
+  'fumble-theme': { version: 1, state: { theme: 'light' } },
   'fumble-homebrew-visibility': {
     version: 2,
     state: {
@@ -418,6 +420,18 @@ describe('backup data validation', () => {
     ).not.toThrow();
     expect(() =>
       validateBackupEntry(TREASURY_KEY, { version: 1, state: { coins: 'x' } }),
+    ).toThrow('backup-invalid-data');
+  });
+
+  it('validates campaigns', () => {
+    expect(() =>
+      validateBackupEntry(CAMPAIGNS_KEY, {
+        version: 1,
+        state: { profiles: [{ id: 'a', name: 'A' }], activeId: 'a' },
+      }),
+    ).not.toThrow();
+    expect(() =>
+      validateBackupEntry(CAMPAIGNS_KEY, { version: 1, state: { profiles: 'x' } }),
     ).toThrow('backup-invalid-data');
   });
 

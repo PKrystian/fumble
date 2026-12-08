@@ -3,6 +3,8 @@ import { CalendarPlus, Download } from 'lucide-react';
 import { downloadJournalFile } from '@/features/session-log/journal';
 import { useSessionStore } from '@/features/session-log/store';
 import { ShareButton } from '@/features/share/ShareButton';
+import { DiscordShareButton } from '@/features/discord/DiscordShareButton';
+import { textMessage } from '@/features/discord/messages';
 import { Button, Select } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
 import { useT } from '@/i18n/useT';
@@ -135,6 +137,22 @@ export function SchedulePage() {
                   ? t('schedule.tomorrow')
                   : t('schedule.inDays', { count: daysBetween(today, next.date) })}
             </p>
+            <DiscordShareButton
+              size="sm"
+              build={() =>
+                textMessage(
+                  t('discord.messages.session', { name: meetingName(next, fallback) }),
+                  [
+                    dateText(next.date, locale, true),
+                    next.time,
+                    next.hours ? t('discord.messages.hours', { hours: next.hours }) : '',
+                    next.place,
+                  ]
+                    .filter(Boolean)
+                    .join('\n'),
+                )
+              }
+            />
           </>
         ) : (
           <p className="empty-state">{t('schedule.noNext')}</p>

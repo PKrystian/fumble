@@ -53,6 +53,10 @@ const en = {
     backupFailed: 'The backup could not be created.',
   },
   nav: {
+    compare: '2014 vs 2024',
+    guides: 'Guides',
+    party: 'Party overview',
+    favorites: 'Favorites and notes',
     sectionPlayer: 'Player',
     sectionRules: 'Rules and references',
     sectionDm: 'Dungeon Master',
@@ -81,11 +85,16 @@ const en = {
     diceRoller: 'Dice Roller',
     dpr: 'Damage Calculator',
     sessionLog: 'Session Log',
+    live: 'Live session',
     schedule: 'Session Schedule',
     calendar: 'Campaign Calendar',
     factions: 'Faction Tracker',
     sessionZero: 'Session Zero',
     npcs: 'NPCs',
+    premades: 'Premade characters',
+    firstCharacter: 'First character guide',
+    settings: 'Settings',
+    campaigns: 'Campaigns',
     fumbleHomebrew: 'Campaign extras',
     initiative: 'Initiative',
     battleMap: 'Battle Map',
@@ -103,6 +112,7 @@ const en = {
     soundboard: 'Soundboard',
     books: 'Books',
     wiki: 'Wiki',
+    discord: 'Discord',
     data: 'Data Backup',
   },
   content: {
@@ -125,6 +135,13 @@ const en = {
   home: {
     summary: 'A suite of tools for Dungeons & Dragons players and Dungeon Masters.',
     cards: {
+      compare:
+        'What changed in spells, classes, feats, species, and backgrounds between 2014 and 2024.',
+      guides:
+        'Your first character, your first session as DM, choosing a class, and how d20 rolls work.',
+      party:
+        'Armor Class, hit points, passive scores, and conditions of every player character.',
+      favorites: 'Compendium entries you starred or wrote notes on.',
       spellbooks: 'Track known and prepared spells, limits, save DC, and spell slots.',
       planner: 'Plan a character level by level, with multiclassing and spell slots.',
       spellCards: 'Print spell cards from a spellbook or any spells you pick.',
@@ -162,15 +179,19 @@ const en = {
       soundboard: 'Organize campaign ambience and combat tracks from YouTube.',
       wiki: 'Browse the player-safe campaign wiki generated from Obsidian.',
       sessionLog: 'Keep local transcripts, session notes, and summaries.',
+      live: 'Connect players to the DM for live hit points, conditions, and rolls.',
       schedule: 'Plan real session dates, recaps, and player calendars.',
       calendar: 'Track the in-game date, events, weather, and travel time.',
       factions: 'Track party standing, faction goals, members, and relations.',
       sessionZero: 'Agree on lines, veils, tone, and table safety tools before play.',
       npcs: 'Keep every NPC with portrayal, secrets, factions, and meetings.',
-      fumbleHomebrew:
-        'Optional classes, options, and items from the Fumble creators campaigns. Hidden until you turn them on.',
+      premades: 'Twelve ready level 1 characters, one per class, and a quiz to pick one.',
+      settings: 'Content edition, campaign in use, reading, and app install.',
+      campaigns:
+        'Set allowed sources, Fumble extras, bans, and house rules for your table.',
       dice: 'Roll expressions, advantage, dice pools, and saved shortcuts.',
       dpr: 'Compare damage per round of builds, spells, and monsters against any AC.',
+      discord: 'Post rolls, turns, loot, and level ups to your Discord channel.',
       data: 'Export or restore all local Fumble data in one backup file.',
     },
     searchPlaceholder: 'Search spells, monsters, and tools',
@@ -393,7 +414,7 @@ const en = {
         "Characters, character images, layouts, initiative state, session transcripts, notes and summaries, campaign context collections, homebrew, saved rolls and roll history, local maps, and application settings are stored in this site's localStorage. Imported files are processed in the browser. Fumble does not receive a copy.\n\nData stays within the browser profile and the domain where it was created. Other people using that profile may have access. Avoid storing secrets on shared devices.\n\nFumble's own pages and data files that you open or download for offline use are kept in the browser's cache storage. They hold no personal data and can be removed in Data backup or by clearing site data.",
       permissionsHeading: 'Microphone and clipboard',
       permissionsBody:
-        'Microphone access is requested only after you start transcription. You can choose the browser service or a local model. Browser recognition may send audio to its provider. Automatic mode prefers that service and may fall back to Whisper. Local mode downloads Whisper from Hugging Face and processes audio on the device. Fumble does not archive audio files or upload them to its own server. Pending audio fragments exist only in the open page memory. Clipboard access is used when you choose a copy action; you transfer copied material and campaign context to your chosen AI yourself.',
+        'Microphone access is requested only after you start transcription. You can choose the browser service or a local model. Browser recognition may send audio to its provider. Automatic mode prefers that service and may fall back to Whisper. Local mode downloads Whisper from Hugging Face and processes audio on the device. Fumble does not archive audio files or upload them to its own server. Pending audio fragments exist only in the open page memory. In Live session, the character sheet with the portrait but without notes, and the rolls you make, are sent directly to the browsers in the room and are not stored by Fumble. If you save a Discord webhook, the events you choose are posted to that Discord channel; the webhook URL stays in this browser and is left out of backups. Clipboard access is used when you choose a copy action; you transfer copied material and campaign context to your chosen AI yourself.',
       cookiesHeading: 'Cookies and analytics',
       cookiesBody:
         'Fumble does not set its own cookies and does not include analytics, advertising, or tracking pixels. External providers may process request data or use their own storage under their policies. [[connections]] lists the services, connection triggers, and ways to limit them.',
@@ -435,12 +456,18 @@ const en = {
       googleDriveTitle: 'Google Drive',
       googleDriveBody:
         'Trigger: connecting Google Drive on Data backup and sending, downloading, checking, or deleting the sync copy. Purpose: keep your Fumble data in your own Drive. Recipient: Google. It receives your Google sign-in and the full Fumble backup, stored as one file in the app folder of your Drive.',
+      peerjsTitle: 'Live session connections',
+      peerjsBody:
+        'Trigger: opening or joining a room in Live session. Purpose: connect the browsers of the DM and the players. Recipients: the public PeerJS server, the STUN and TURN servers used to find a route, and the other browsers in the room.',
+      discordTitle: 'Discord webhooks',
+      discordBody:
+        'Trigger: posting to a Discord channel after you save a webhook URL on the Discord page. Purpose: share rolls and game events with your group. Recipient: Discord.',
       remoteMediaTitle: 'User-provided remote media',
       remoteMediaBody:
         'Trigger: opening a self-hosted wiki page or imported content that contains an HTTPS image URL. Purpose: display the referenced image. Recipient: the operator of the domain in that URL. It can normally receive the IP address, request time, image URL, browser headers, and referring site subject to browser policy. Only use remote media from a host you trust.',
       controlHeading: 'How to limit connections',
       controlBody:
-        'Core tools work without transcription, YouTube, or Google Drive. Avoid entries with remote artwork to prevent those image requests. Browser content blocking, DNS filtering, or a self-hosted build with integrations removed can provide stricter control. Blocking a provider may disable images, transcription, or media playback.',
+        'Core tools work without transcription, YouTube, Google Drive, Live session, or Discord. Avoid entries with remote artwork to prevent those image requests. Browser content blocking, DNS filtering, or a self-hosted build with integrations removed can provide stricter control. Blocking a provider may disable images, transcription, or media playback.',
       githubPolicy: 'GitHub Privacy Statement',
       huggingFacePolicy: 'Hugging Face Privacy Policy',
       googlePolicy: 'Google Privacy Policy',
@@ -496,6 +523,23 @@ const en = {
           data: 'IP address, request time and browser headers, your Google sign-in, and the full Fumble backup with characters, notes, and other local data, stored as one unencrypted file in the app folder of your Drive.',
           control:
             'Do not connect Drive, or delete the copy and disconnect on Data backup. You can also remove Fumble access in your Google Account settings.',
+        },
+        peerjs: {
+          trigger:
+            'Opening or joining a room in Live session. Nothing is sent before that.',
+          recipient:
+            'The public PeerJS server (0.peerjs.com), the Google STUN server, PeerJS TURN servers when a direct route is not possible, and the other browsers in the room.',
+          data: 'IP addresses, request time, browser headers, and a random connection identifier. The character sheet with the portrait but without notes, and rolls made while connected, travel encrypted to the other browser, directly or through a TURN relay.',
+          control:
+            'Do not use Live session. Disconnecting or closing the room ends all connections.',
+        },
+        discord: {
+          trigger:
+            'Saving a webhook URL on the Discord page, then the events you turn on there or a Send to Discord button. Only while the tab is in front.',
+          recipient: 'Discord, and everyone who can read the chosen channel.',
+          data: 'IP address, request time and browser headers, and the text of each post: roll labels and results, names of characters and creatures in Initiative, loot, level ups, live session links, and session details you send.',
+          control:
+            'Do not save a webhook, turn events off, or disconnect on the Discord page. Delete the webhook in Discord to stop it for good.',
         },
         remoteMedia: {
           trigger:
@@ -616,7 +660,7 @@ const en = {
         'Includes conditional resistances and immunities. Check the full description before applying them.',
       anyLanguage: 'Any language',
       homebrewDisabled:
-        'Firearms are part of the campaign extras. Enable them in their visibility settings.',
+        'Firearms come from the example campaigns. Use one of them, or add Fumble extras to your own campaign.',
       contents: 'On this page',
       searchContent: 'Search descriptions too',
       subclassSearch: 'Search subclasses and sources',
@@ -1237,6 +1281,38 @@ const en = {
     },
   },
   character: {
+    organize: {
+      open: 'Folder and tags for {{name}}',
+      title: 'Folder and tags: {{name}}',
+      folder: 'Folder',
+      folderPlaceholder: 'No folder',
+      allFolders: 'All folders',
+      noFolder: 'No folder',
+      tags: 'Tags',
+      tagsOf: 'Tags of {{name}}',
+      tagFilter: 'Show characters with a tag',
+      tagPlaceholder: 'For example: one-shot, retired',
+      addTag: 'Add tag',
+      removeTag: 'Remove tag {{tag}}',
+      tagHint: 'Separate tags with commas. Up to {{limit}} tags.',
+      tagsFull: 'This character has {{limit}} tags, the most allowed.',
+      saved: 'Saved the folder and tags of {{name}}.',
+    },
+    xp: {
+      label: 'XP',
+      title: 'Experience points',
+      short: '{{xp}} / {{next}}',
+      edit: 'Experience points: {{value}}. Change',
+      progress: 'Progress to level {{level}}',
+      total: '{{xp}} XP. Level {{level}} at {{next}} XP.',
+      totalMax: '{{xp}} XP. Highest level reached.',
+      amount: 'Amount',
+      add: 'Add',
+      subtract: 'Subtract',
+      set: 'Set as total',
+      levelStart: 'Level {{level}} starts at {{xp}} XP.',
+      ready: 'Level up: {{level}} reached',
+    },
     downtime: {
       intro:
         'Track crafting, training, research, and other work done between adventures, one day of 8 hours at a time.',
@@ -1492,6 +1568,66 @@ const en = {
       copyName: '{{name}} (copy)',
       exportLabel: 'Export {{name}}',
     },
+    effects: {
+      open: 'Effects',
+      title: 'Active effects',
+      body: 'Effects change the numbers on the sheet while they are on: armor class, attack and damage rolls, saving throws, ability checks and skills, initiative, and speed. Dice and advantage are added when you roll from the sheet.',
+      preset: 'Ready-made effect',
+      addPreset: 'Add and turn on',
+      newEffect: 'New effect',
+      newTitle: 'New effect',
+      editTitle: 'Edit effect',
+      name: 'Name',
+      concentration: 'Requires concentration',
+      concentrationTag: 'concentration',
+      modifiers: 'What it changes',
+      modifierNumber: 'Change {{number}}',
+      target: 'Applies to',
+      scope: 'Ability',
+      scopeAll: 'All',
+      bonus: 'Bonus',
+      dice: 'Dice',
+      roll: 'Roll',
+      addModifier: 'Add a change',
+      removeModifier: 'Remove change {{number}}',
+      help: 'Bonus from -{{max}} to {{max}}. Dice such as 1d4, or -1d4 to subtract.',
+      invalid:
+        'Give the effect a name and at least one change. Check that bonuses are whole numbers and dice look like 1d4.',
+      empty: 'No effects yet. Add a ready-made one or create your own.',
+      limit: 'A character can keep up to {{max}} effects.',
+      suppressed: 'Not working now: the character is not concentrating on it.',
+      edit: 'Edit {{name}}',
+      remove: 'Remove {{name}}',
+      end: 'Turn off {{name}}',
+      targets: {
+        ac: 'Armor class',
+        attack: 'Attack rolls',
+        damage: 'Damage',
+        save: 'Saving throws',
+        check: 'Ability checks',
+        initiative: 'Initiative',
+        speed: 'Speed',
+      },
+      rolls: {
+        normal: 'Normal',
+        advantage: 'advantage',
+        disadvantage: 'disadvantage',
+      },
+      presets: {
+        rage: 'Rage',
+        recklessAttack: 'Reckless Attack',
+        bless: 'Bless',
+        bane: 'Bane',
+        guidance: 'Guidance',
+        shieldOfFaith: 'Shield of Faith',
+        shield: 'Shield',
+        haste: 'Haste',
+        huntersMark: "Hunter's Mark",
+        hex: 'Hex',
+        divineFavor: 'Divine Favor',
+        longstrider: 'Longstrider',
+      },
+    },
     add: {
       open: 'Add to character',
       title: 'Add {{name}} to a character',
@@ -1502,6 +1638,10 @@ const en = {
       ownedItems: '{{name}} already carries {{count}}. Adding raises the quantity.',
       done: 'Added {{name}} to {{character}}.',
       openSheet: 'Open the sheet',
+      liveHint:
+        '{{name}} is connected to your live session. The item goes straight to the player.',
+      sentLive: 'Sent {{name}} to {{character}} through the live session.',
+      liveFailed: '{{character}} is no longer connected, so {{name}} was not sent.',
     },
     sheet: {
       itemDetails: {
@@ -2486,6 +2626,237 @@ const en = {
       error: 'Google Drive returned an error. Try again in a moment.',
     },
   },
+  live: {
+    title: 'Live session',
+    description:
+      'Connect players with the Dungeon Master. Player hit points, conditions, and rolls appear for the DM as they change.',
+    privacy:
+      'Browsers connect directly with WebRTC. A public PeerJS server only helps them find each other. The DM receives the character sheet with the portrait but without notes, and the rolls made while connected. Nothing is kept after the room closes.',
+    badge: 'live',
+    sheet: {
+      join: 'Join live session',
+      connected: 'Live in room {{code}}',
+    },
+    hp: {
+      damage: 'The DM dealt {{amount}} damage to {{name}}.',
+      healing: 'The DM restored {{amount}} hit points to {{name}}.',
+    },
+    loot: {
+      received: 'The DM sent loot to {{name}}: {{loot}}',
+      open: 'Open the sheet',
+    },
+    note: {
+      title: 'Message to {{name}}',
+      titleAll: 'Message to all players',
+      everyone: 'all players',
+      label: 'Message',
+      help: 'Only this player sees it. Up to 1000 characters.',
+      send: 'Send',
+      sent: 'Message sent to {{name}}.',
+      failed: 'The player is no longer connected. The message was not sent.',
+      received: 'Message from the DM',
+    },
+    details: {
+      none: 'None',
+      portrait: 'Portrait of {{name}}',
+      combat: 'Combat',
+      speed: 'Speed (ft)',
+      initiative: 'Initiative',
+      proficiency: 'Proficiency bonus',
+      inspiration: 'Heroic inspiration',
+      yes: 'Yes',
+      no: 'No',
+      deathSaves: 'Death saves',
+      deathSavesValue: '{{successes}} successes, {{failures}} failures',
+      state: 'Conditions',
+      effects: 'Active effects: {{list}}',
+      abilities: 'Abilities',
+      abilityValue: '{{score}} ({{modifier}}), save {{save}}',
+      skills: 'Skills',
+      proficient: 'proficient',
+      expertise: 'expertise',
+      passives:
+        'Passive Perception {{perception}}, Insight {{insight}}, Investigation {{investigation}}',
+      spells: 'Spells',
+      spellStats: 'Save DC {{dc}}, spell attack {{attack}}',
+      slot: 'level {{level}}: {{left}} of {{max}}',
+      cantrip: 'cantrip',
+      level: 'level {{level}}',
+      prepared: 'prepared',
+      inventory: 'Inventory',
+      equipped: 'equipped',
+      attuned: 'attuned',
+      features: 'Features',
+      resources: 'Limited uses',
+    },
+    host: {
+      title: 'Run a session',
+      body: 'Open a room and send the code or link to your players. Keep this tab open during the session, because closing it ends the room.',
+      open: 'Open a room',
+      opening: 'Opening the room...',
+      code: 'Room code',
+      copyLink: 'Copy player link',
+      copied: 'Link copied.',
+      copyFailed: 'The link could not be copied. Share the room code instead.',
+      close: 'Close room',
+      closeTitle: 'Close the room?',
+      closeConfirm: 'All connected players will be disconnected.',
+      players: 'Players ({{count}} of {{limit}})',
+      empty: 'No one has joined yet. Send the code or link to your players.',
+      waiting: 'Joining...',
+      name: 'Character',
+      hp: 'HP',
+      ac: 'AC',
+      conditions: 'Conditions',
+      actions: 'Actions',
+      remove: 'Disconnect {{name}}',
+      removeShort: 'Disconnect',
+      details: 'Show the sheet of {{name}}',
+      detailsShort: 'Sheet',
+      note: 'Send a message to {{name}}',
+      noteShort: 'Message',
+      noteAll: 'Message all players',
+      partyHint:
+        'Connected characters also appear in the Party panel of the DM Screen and in Add from roster in Initiative.',
+      rolls: 'Player rolls',
+      noRolls: 'Rolls made by connected players appear here.',
+      clearRolls: 'Clear rolls',
+      errors: {
+        network:
+          'The connection server could not be reached. Check the connection and try again.',
+        unsupported:
+          'This browser does not support live sessions. Use a current version of Chrome, Edge, Firefox, or Safari.',
+        server: 'The room could not be opened. Try again in a moment.',
+      },
+    },
+    player: {
+      title: 'Join as a player',
+      body: 'Choose your character and enter the room code from your Dungeon Master.',
+      character: 'Character',
+      code: 'Room code',
+      join: 'Join',
+      connecting: 'Connecting to room {{code}}...',
+      reconnecting:
+        'Connection to room {{code}} lost. Reconnecting, attempt {{attempt}} of {{max}}...',
+      cancel: 'Cancel',
+      connected: 'Connected to room {{code}} as {{name}}.',
+      connectedBody:
+        'Changes to your character sheet and every roll you make are sent to the DM while this tab stays open.',
+      leave: 'Disconnect',
+      notes: 'Messages from the DM',
+      noCharacters: 'Create a character first to join a session.',
+      openCharacters: 'Characters',
+      errors: {
+        invalidCode: 'Enter the 6-character room code.',
+        notFound: 'No open room has this code. Check it with your DM.',
+        full: 'This room is full.',
+        closed: 'The DM closed the room or disconnected you.',
+        lost: 'The connection to the DM was lost. Join again to reconnect.',
+        network:
+          'The connection server could not be reached. Check the connection and try again.',
+        unsupported:
+          'This browser does not support live sessions. Use a current version of Chrome, Edge, Firefox, or Safari.',
+        version:
+          'The DM uses a different version of Fumble. Reload both pages and try again.',
+      },
+    },
+  },
+  discord: {
+    title: 'Discord',
+    description:
+      'Post rolls, turns, rounds, loot, and other moments of your game to a Discord channel through a webhook.',
+    setupTitle: 'Connect a channel',
+    stepServer:
+      'In Discord, open the settings of the channel, then Integrations, then Webhooks. You need the Manage Webhooks permission.',
+    stepCreate: 'Choose New Webhook, give it a name, and copy the webhook URL.',
+    stepPaste: 'Paste the URL here and save. Send a test message to check it.',
+    url: 'Webhook URL',
+    urlHelp:
+      'Anyone with this URL can post to the channel, so keep it private. It stays in this browser and is not part of backups or Google Drive sync.',
+    name: 'Name shown in Discord',
+    save: 'Save',
+    test: 'Send a test message',
+    clear: 'Disconnect',
+    clearTitle: 'Disconnect Discord?',
+    clearConfirm:
+      'Fumble will forget the webhook URL and stop posting. The webhook itself stays in Discord until you delete it there.',
+    testTitle: 'Fumble is connected',
+    testBody: 'Rolls and other events from Fumble will appear in this channel.',
+    privacy:
+      'Posts go straight from this browser to Discord. Only the events you turn on below are sent, and only while this tab is in front.',
+    lastFailed:
+      'The last post to Discord failed. Check the webhook URL and the connection.',
+    eventsTitle: 'What to post',
+    eventsBody:
+      'Turn on the events that should appear in the channel. Hidden creatures in Initiative are never posted.',
+    manualHint:
+      'Loot results and the next session on the Session Schedule also get a Send to Discord button.',
+    share: 'Send to Discord',
+    sent: 'Sent to Discord.',
+    failed: 'Could not send to Discord.',
+    feedback: {
+      saved: 'Saved. Fumble will post to this channel.',
+      invalid:
+        'This is not a Discord webhook URL. It should start with https://discord.com/api/webhooks/.',
+      testing: 'Sending a test message...',
+      tested: 'Test message sent. Check the channel.',
+      testFailed:
+        'Discord did not accept the test message. Check that the webhook still exists.',
+      cleared: 'Discord disconnected.',
+    },
+    events: {
+      rolls: {
+        title: 'Rolls',
+        body: 'Every roll made in this browser: dice roller, character sheet, attacks, and saves.',
+      },
+      liveRolls: {
+        title: 'Rolls of connected players',
+        body: 'Rolls players make during your live session, with their character names.',
+      },
+      turns: {
+        title: 'Turns in Initiative',
+        body: 'Whose turn it is and who goes next.',
+      },
+      rounds: {
+        title: 'Combat start, rounds, and end',
+        body: 'The initiative order when combat starts, each new round, and the end of combat.',
+      },
+      down: {
+        title: 'Characters falling and getting up',
+        body: 'When a character drops to 0 hit points or is back on their feet.',
+      },
+      levelUp: {
+        title: 'Level ups',
+        body: 'When a character reaches a new level.',
+      },
+      loot: {
+        title: 'Loot handed out',
+        body: 'Who got what when you hand out loot from the Party Treasury.',
+      },
+      live: {
+        title: 'Live session room',
+        body: 'The room code and a join link when you open a live session.',
+      },
+    },
+    messages: {
+      roll: '{{label}}: {{total}}',
+      mode: { advantage: 'With advantage', disadvantage: 'With disadvantage' },
+      turn: "{{name}}'s turn",
+      roundNumber: 'Round {{round}}',
+      next: 'Next: {{name}}',
+      combatStart: 'Combat starts!',
+      round: 'Round {{round}}',
+      combatEnd: 'Combat is over',
+      down: '{{name}} drops to 0 hit points!',
+      up: '{{name}} is back on their feet',
+      levelUp: '{{name}} reached level {{level}}!',
+      loot: 'Loot handed out',
+      live: 'Live session is open: {{code}}',
+      liveBody: 'Join with your character: {{link}}',
+      session: 'Next session: {{name}}',
+      hours: '{{hours}} h',
+    },
+  },
   offline: {
     title: 'Offline use',
     body: 'Fumble keeps the parts you open so they also work without internet. Download them all here before a session without a connection, for example in a basement or on a trip. Your characters and notes are always stored in this browser.',
@@ -3265,6 +3636,16 @@ const en = {
     noSessions: 'No saved sessions yet.',
   },
   encounter: {
+    award: {
+      open: 'Award XP to characters',
+      title: 'Award experience points',
+      characters: 'Characters who took part',
+      summary: '{{total}} XP split among {{count}}: {{share}} XP each.',
+      current: '{{xp}} XP now',
+      submit: 'Award XP',
+      noCharacters: 'There are no player characters yet. Create one in Characters first.',
+      done: 'Awarded {{xp}} XP to each of {{count}} characters.',
+    },
     loot: {
       title: 'Loot for this encounter',
       hint: 'Rolls treasure for tier {{tier}}, from the party level {{level}}. The result is also saved in the Loot Generator.',
@@ -4519,6 +4900,9 @@ const en = {
       'These shares are added to the characters in this browser and removed from the treasury:\n{{summary}}',
     distributed:
       'Loot handed out to {{count}} characters. Send the links below to players who keep their own sheets.',
+    sentLive: 'Loot for {{count}} connected players was sent through the live session.',
+    liveFailed:
+      '{{count}} connected players could not be reached. Send them the loot link below.',
     packages: 'Loot links',
     packagesHint:
       'A player opens the link, picks their character, and the coins and items are added to their sheet. The data travels inside the link.',
@@ -4550,6 +4934,7 @@ const en = {
     privacy:
       'The link itself carries the data. Nothing was uploaded, and nothing is saved until you add it.',
     monsterReplace: 'This replaces the monster you are editing in the Monster Builder.',
+    campaignActivate: 'The campaign is added to your campaigns and put in use.',
     scheduleMerge:
       'The dates go to your Session Schedule. Dates you added from this schedule before are updated, and your own dates stay.',
     encounterReplace:
@@ -4568,6 +4953,7 @@ const en = {
       npc: 'NPC',
       loot: 'Loot',
       schedule: 'Session schedule',
+      campaign: 'Campaign',
     },
     summary: {
       character: 'Level {{level}} {{details}}',
@@ -4945,6 +5331,160 @@ const en = {
       ac: 'AC',
     },
   },
+  vtt: {
+    action: 'Export to Foundry VTT or Roll20',
+    title: 'Export to a virtual tabletop: {{name}}',
+    character: 'Unnamed character',
+    monster: 'Unnamed monster',
+    description:
+      'Download a file for your virtual tabletop. Names, numbers, proficiencies, features, spells, and items come along; automation such as attack rolls and damage formulas is up to the tabletop.',
+    failed: 'The file could not be downloaded. Try again.',
+    foundry: {
+      title: 'Foundry VTT (D&D Fifth Edition system)',
+      step1: 'Download the file below.',
+      step2:
+        'In Foundry, create a new actor of the same kind (character or NPC) in the Actors tab.',
+      step3: 'Right-click the actor, choose Import Data, and pick the file.',
+      download: 'Download for Foundry VTT',
+      done: 'Foundry VTT file downloaded.',
+    },
+    roll20: {
+      title: 'Roll20 (D&D 5E by Roll20 sheet)',
+      step1: 'Install the VTT Enhancement Suite browser extension and open your game.',
+      step2:
+        'Make sure the game uses the D&D 5E by Roll20 sheet (2014), not the 2024 sheet.',
+      step3:
+        'In the Journal tab, use Import Characters & Handouts and pick the downloaded file.',
+      note: 'Roll20 has no built-in import, so this route needs the extension.',
+      download: 'Download for Roll20',
+      done: 'Roll20 file downloaded.',
+    },
+  },
+  bookmarks: {
+    title: 'Favorites and notes',
+    description:
+      'Compendium entries you starred or wrote notes on. They stay in this browser and are part of backups.',
+    favorite: 'Add to favorites',
+    favorited: 'In favorites',
+    unfavorite: 'Remove from favorites',
+    addNote: 'Add note',
+    editNote: 'Edit note',
+    deleteNote: 'Delete note',
+    noteTitle: 'Your note',
+    noteLabel: 'Your note on {{name}}',
+    noteHint: '{{count}} of {{max}} characters. Only you see this note.',
+    full: 'You have reached the limit of saved entries. Remove some on Favorites and notes first.',
+    empty:
+      'Nothing here yet. Open any entry in the Compendium and add it to favorites or write a note.',
+    openCompendium: 'Open the Compendium',
+    toolbar: 'Find favorites and notes',
+    search: 'Search favorites and notes',
+    searchPlaceholder: 'Name or note text',
+    show: 'Show',
+    views: { all: 'All', favorites: 'Favorites', notes: 'With notes' },
+    noMatches: 'No entries match.',
+    remove: 'Remove {{name}}',
+    removeConfirm: 'Remove {{name}} and your note on it?',
+    removed: 'Removed {{name}}.',
+    unfavorited: 'Removed {{name}} from favorites. Your note stays.',
+  },
+  diceAnimation: {
+    title: 'Dice',
+    description:
+      'Show dice tumbling across the screen when you roll. The result appears as usual; the animation only adds the picture and never blocks the page.',
+    enable: 'Animate dice rolls',
+    preview: 'Try the animation',
+    reducedMotion:
+      'Your system asks for reduced motion, so dice are not animated even when this is on.',
+  },
+  party: {
+    title: 'Party overview',
+    description:
+      'Armor Class, hit points, passive scores, and conditions of every player character, with live session players included.',
+    empty: 'There are no player characters yet. Create them in Characters first.',
+    summary: 'Party summary',
+    members: 'Characters',
+    averageLevel: 'Average level',
+    bestPerception: 'Best passive Perception',
+    toInitiative: 'Add party to initiative',
+    toEncounter: 'Use in encounter calculator',
+    openInitiative: 'Open initiative',
+    added: 'Added {{count}} characters to initiative. Already there: {{skipped}}.',
+    allTracked: 'Every character shown is already in initiative.',
+    addFailed: 'Initiative could not be saved. Open the tracker to see why.',
+    hpOf: 'Hit points of {{name}}',
+    statusOf: 'Status of {{name}}',
+    down: 'Down: {{successes}} successes, {{failures}} failures',
+    speed: 'Speed',
+    spellDc: 'Spell DC',
+    perception: 'Perception',
+    insight: 'Insight',
+    investigation: 'Investigation',
+    languages: 'Languages: {{languages}}',
+  },
+  compare: {
+    action: 'Compare 2014 and 2024',
+    title: '{{name}}: D&D 2014 vs 2024',
+    description:
+      "What changed in {{name}} between the 2014 and the 2024 Player's Handbook: every rule detail side by side, with both texts.",
+    intro:
+      'How {{name}} changed from the {{legacy}} to the {{modern}}. The summary lists every difference, and the full texts of both versions follow below.',
+    summary: 'What changed',
+    noChanges: 'The rule details are the same in both versions.',
+    changedRow: '{{field}}: {{legacy}} in 2014, {{modern}} in 2024.',
+    textChanged: 'The rules text was rewritten; compare both versions below.',
+    details: 'Side by side',
+    field: 'Detail',
+    legacyShort: '2014',
+    modernShort: '2024',
+    legacy: '2014 version',
+    modern: '2024 version',
+    changed: 'Changed',
+    openModern: 'Open the 2024 version',
+    openLegacy: 'Open the 2014 version',
+    yes: 'Yes',
+    no: 'No',
+    none: 'None',
+    cantrip: 'Cantrip',
+    spellLevel: 'Level {{level}}',
+    level: 'Level {{level}} features',
+    fields: {
+      level: 'Spell level',
+      school: 'School',
+      castingTime: 'Casting time',
+      range: 'Range',
+      components: 'Components',
+      duration: 'Duration',
+      concentration: 'Concentration',
+      ritual: 'Ritual',
+      classes: 'Classes',
+      hitDie: 'Hit die',
+      primaryAbility: 'Primary ability',
+      savingThrows: 'Saving throws',
+      armorProficiencies: 'Armor training',
+      weaponProficiencies: 'Weapon proficiencies',
+      toolProficiencies: 'Tool proficiencies',
+      subclassTitle: 'Subclass name',
+      category: 'Feat category',
+      prerequisite: 'Prerequisite',
+      size: 'Size',
+      speed: 'Speed',
+      creatureType: 'Creature type',
+      abilityScores: 'Ability scores',
+      skills: 'Skills',
+      tools: 'Tools',
+      feat: 'Feat',
+    },
+    index: {
+      title: 'D&D 2014 vs 2024',
+      description:
+        "What changed between the 2014 and the 2024 Player's Handbook: spells, classes, feats, species, and backgrounds compared side by side.",
+      intro:
+        "Every spell, class, feat, species, and background that appears in both the 2014 and the 2024 Player's Handbook, with a summary of what changed and both texts side by side.",
+      search: 'Search comparisons',
+      searchPlaceholder: 'For example: Fireball, Fighter',
+    },
+  },
   npcStatblock: {
     action: 'Make an NPC stat block',
     confirm:
@@ -5155,7 +5695,6 @@ const en = {
     continued: '{{name}} (cont.)',
   },
   reading: {
-    button: 'Reading',
     title: 'Reading settings',
     description:
       'Change the font, text size, and spacing on every page. Atkinson Hyperlegible keeps letters easy to tell apart; OpenDyslexic gives letters heavier bottoms but shows some accented letters less clearly. Settings stay in this browser.',
@@ -5841,12 +6380,15 @@ const en = {
       character: 'D&D 2024 Character Sheets',
       compendium: 'D&D 2024 Compendium',
       homebrew: 'D&D 2024 Homebrew',
+      campaigns: 'D&D Campaign Settings: Sources, Bans, and House Rules',
       fumbleHomebrew: 'Fumble Campaign Extras',
       books: 'D&D Books and Adventures',
       dice: 'D&D Dice Roller',
       dpr: 'D&D Damage per Round Calculator',
+      discord: 'D&D Discord Webhook for Rolls and Combat',
       data: 'Data Backup',
       sessionLog: 'D&D Session Log',
+      live: 'Live D&D Session for Players and DM',
       schedule: 'D&D Session Scheduler and Recaps',
       calendar: 'D&D Campaign Calendar',
       factions: 'D&D Faction Tracker',
@@ -5891,15 +6433,20 @@ const en = {
         'Browse D&D 2024 spells, items, creatures, classes, rules, and every available reference category.',
       homebrew:
         'Create, import, translate, and manage D&D homebrew entries stored locally in your browser.',
+      campaigns:
+        'Set the D&D sources, banned options, multiclassing, and house rules for your campaign, share them with players, and see only what your table allows.',
       fumbleHomebrew:
-        'Optional rules, classes, subclasses, feats, flaws, and items from the campaigns of the Fumble creators group, hidden everywhere until you turn them on.',
+        'Optional rules, classes, subclasses, feats, flaws, and items from the campaigns of the Fumble creators group, shown when you use one of the example campaigns.',
       books:
         'Browse and read indexed D&D rulebooks and adventures by edition, category, and chapter.',
       dice: 'Roll D&D dice, expressions, advantage checks, and reusable dice pools in your browser.',
       dpr: 'Calculate D&D damage per round with hit chance, critical hits, advantage, saving throw spells, Sneak Attack, and resistance, and compare builds against any Armor Class.',
+      discord:
+        'Send D&D dice rolls, initiative turns, rounds, loot, level ups, and live session links to a Discord channel with a webhook, straight from your browser.',
       data: 'Export or restore all local Fumble characters, settings, notes, and tool data in one backup file.',
       sessionLog:
         'Record D&D session transcripts, notes, and summaries locally in your browser without an account.',
+      live: 'Connect D&D players with the Dungeon Master in the browser. Player hit points, armor class, conditions, and dice rolls appear live on the DM screen and in initiative, without an account.',
       schedule:
         'Plan D&D game nights with real dates, repeat weekly sessions, export them to Google Calendar, link session log recaps, and share the schedule with players.',
       calendar:
@@ -6193,7 +6740,7 @@ const en = {
       'Fill in a translation for this language. Empty fields fall back to the base content.',
     fumbleTitle: 'Campaign extras',
     fumbleIntro:
-      'Rules, classes, subclasses, feats, flaws, spells, and items made for the campaigns played by the group that builds Fumble. They are not official D&D content and are hidden across Fumble by default. If you play in one of these campaigns, turn them on below and pick your campaigns. Everyone else can ignore this page.',
+      'Rules, classes, subclasses, feats, flaws, spells, and items made for the campaigns played by the group that builds Fumble. They are not official D&D content. Each campaign is an example on the Campaigns page, where you can use it or copy it into your own.',
     fumbleIntroHomebrew: 'To add your own entries, use [[homebrew]].',
     fumbleIntroHomebrewLink: 'Homebrew',
     fumbleBrowse: 'Browse campaign extras',
@@ -6208,29 +6755,10 @@ const en = {
     fumblePage: 'Page {{page}} of {{total}}',
     fumblePrevious: 'Previous',
     fumbleNext: 'Next',
-    fumbleVisibilityOn: 'Shown in Fumble: {{count}} entries',
-    fumbleVisibilityOff: 'Hidden in Fumble',
-    fumbleVisibilityHint:
-      'This choice applies across Fumble: the Compendium, search, spellbooks, level plans, the character creator, and DM tools. Entries already used in your books, plans, or characters stay available. This page always lists every campaign extra.',
-    fumbleVisibilityInactive:
-      'Campaign extras are hidden. Saving keeps your selection ready for when you turn them on; it does not show them.',
-    showFumbleInCompendium: 'Show campaign extras in Fumble',
-    editFumbleVisibility: 'Choose campaigns and content types',
-    fumbleVisibilityDialog: 'Configure campaign extras',
-    fumbleVisibilityDescription:
-      'Choose the campaigns and content types available when campaign extras are shown.',
-    fumbleVisibilityCampaigns: 'Campaigns',
+    fumbleVisibilityOn: 'The campaign in use shows {{count}} of these entries in Fumble.',
+    fumbleVisibilityOff:
+      'These entries are hidden in Fumble. Use one of the example campaigns, or add Fumble extras to your own campaign.',
     fumbleVisibilityCategories: 'Content types',
-    fumbleVisibilitySelectAllCampaigns: 'Select all campaigns',
-    fumbleVisibilityClearCampaigns: 'Clear campaigns',
-    fumbleVisibilitySelectAllCategories: 'Select all content types',
-    fumbleVisibilityClearCategories: 'Clear content types',
-    fumbleVisibilitySelected: '{{count}} Fumble entries selected',
-    fumbleVisibilityNoSelection:
-      'No entries will be shown. Select at least one campaign and content type, or select all.',
-    fumbleVisibilityCancel: 'Cancel',
-    fumbleVisibilitySave: 'Save visibility',
-    fumbleVisibilityClose: 'Close visibility settings',
     searchFumble: 'Search',
     allFumbleCategories: 'All Fumble content',
     fumbleShowing: '{{count}} of {{total}}',
@@ -6243,6 +6771,527 @@ const en = {
       dragonHunger: "Dragon's Hunger",
       sevenFugitives: 'Seven Fugitives',
       borderWanderers: 'Border Wanderers',
+    },
+  },
+  theme: {
+    label: 'Theme',
+    change: 'Change theme',
+    system: 'Like the system',
+    dark: 'Dark',
+    light: 'Light',
+  },
+  settings: {
+    title: 'Settings',
+    description:
+      'Choose the content edition and campaign in use, adjust reading, and install Fumble as an app. Settings stay in this browser.',
+    status: 'Edition: {{edition}}. Campaign: {{campaign}}.',
+    change: 'Change',
+    content: {
+      title: 'Content edition',
+      description:
+        'Which rules show up in the Compendium, search, the character creator, and DM tools.',
+    },
+    campaign: {
+      title: 'Campaign in use',
+      description:
+        'The campaign limits sources, adds Fumble extras, and blocks entries across Fumble.',
+    },
+  },
+  install: {
+    title: 'Install Fumble',
+    description:
+      'Install Fumble as an app on your phone, tablet, or computer. It opens in its own window with its own icon, starts faster, and works offline once you download the data on Data backup. Your data stays the same, in this browser.',
+    button: 'Install app',
+    installed: 'Fumble is installed on this device.',
+    manual:
+      'This browser does not offer a one-click install here. In Chrome or Edge, use the install icon in the address bar or Install in the browser menu. In Safari on a Mac, choose File, then Add to Dock.',
+    ios: {
+      intro: 'Safari installs Fumble from the Share menu:',
+      share: 'Tap the Share button at the bottom or top of Safari.',
+      add: 'Choose Add to Home Screen.',
+      confirm: 'Tap Add. Fumble appears on your home screen like an app.',
+    },
+  },
+  guides: {
+    index: {
+      title: 'D&D guides',
+      description:
+        'Plain guides for new Dungeons & Dragons players and Dungeon Masters with the 2024 rules: your first character, your first session as DM, choosing a class, and how d20 rolls work.',
+      intro:
+        'Short, practical guides for players and Dungeon Masters who are new to Dungeons & Dragons with the 2024 rules. Each one links to the Fumble tools that do the work for you.',
+      more: 'More guides',
+      summary: 'In short',
+      contents: 'Contents',
+    },
+    articles: {
+      'first-session-dm': {
+        title: 'How to run your first D&D session as a Dungeon Master',
+        description:
+          'A practical guide to your first session as a Dungeon Master with the D&D 2024 rules: what to prepare, session zero, when to ask for rolls, running combat, improvising, and ending well.',
+        intro:
+          'Running your first game feels like a lot, but the job is simpler than it looks: describe the world, let the players say what they do, and decide what happens. This guide walks you through one evening, from preparing to wrapping up, with the tools in Fumble that take the bookkeeping off your hands.',
+        summary:
+          '- Start with a short adventure for 3 to 5 players and plan one evening, not a campaign.\n- Talk with the players before you start about tone, limits, and what they want.\n- Ask for a roll only when failure would be interesting; otherwise the action just works.\n- Use difficulty 10 for easy, 15 for medium, and 20 for hard tasks.\n- In combat, track initiative and hit points with a tool so you can focus on the story.\n- End on a high point and write down three things that happened.',
+        sections: {
+          prepare: {
+            title: '1. Prepare a small adventure',
+            body: 'For the first evening, pick a short adventure: a single dungeon, a rescue, or a mystery in one village. Free one-shot adventures and starter sets are made for this. A first session usually lasts three to four hours, and that is enough time for one or two fights, one conversation that matters, and one puzzle or trap.\n\nYou do not need to memorize the adventure. Read it once, then note on one page the names of the important characters, what the villain wants, and the two or three places the party will visit. If the players go somewhere you did not prepare, that page is enough to improvise.\n\nPrepare stat blocks for every monster you expect and keep them in one place. The fewer pages you flip through at the table, the smoother the game.',
+          },
+          sessionZero: {
+            title: '2. Start with a session zero',
+            body: 'A session zero is a short conversation before the game: what kind of story the group wants, how dark it can get, and what nobody wants to see at the table. Agree on simple safety tools, for example that anyone can say "let us skip this" and the scene moves on without explanation.\n\nThis is also the moment to make characters together or hand out premade ones, and to explain why the party is together. A shared reason to adventure saves the first hour of the game.',
+          },
+          rolls: {
+            title: '3. Ask for rolls only when it matters',
+            body: 'Not every action needs a roll. If a character opens an unlocked door or walks across a room, it simply happens. Ask for a roll when the outcome is uncertain and failure would change the story.\n\nWhen you ask for an ability check, choose a Difficulty Class (DC):\n- 5: very easy\n- 10: easy\n- 15: medium\n- 20: hard\n- 25: very hard\n- 30: nearly impossible\n\nIf you are not sure, use 15. Say which ability and skill applies, for example "Make a Dexterity (Stealth) check", and describe the result whether it succeeds or fails. A failed check should still move the story forward: the door opens, but the guards hear it.',
+          },
+          combat: {
+            title: '4. Run combat without stress',
+            body: 'When a fight starts, everyone rolls initiative, a Dexterity check, and acts from the highest result to the lowest. On a turn a creature can move and take one action, such as attacking or casting a spell, and it may also have a bonus action and a reaction.\n\nThe hardest part of combat for a new DM is the bookkeeping: whose turn it is, how many hit points each monster has, and which conditions are active. Let a tool do it. An initiative tracker keeps order, rounds, hit points, and conditions, and an encounter calculator tells you before the game whether a fight will be easy or deadly for your party.\n\nDescribe hits and misses with one short sentence, not only numbers. "The goblin ducks under your blade" keeps everyone in the story.',
+          },
+          improvise: {
+            title: '5. Improvise with "yes, and"',
+            body: 'Players will do things you did not expect. That is the fun part. When an idea is reasonable, say yes and add a consequence or a complication. If they want to bribe the guard, the guard takes the money and asks for a favor later.\n\nKeep a short list of names ready for the innkeeper or merchant the players suddenly want to talk to. A name and one detail, such as a nervous laugh or a missing tooth, is enough to make a character feel real.\n\nIf you forget a rule, make a quick ruling and look it up after the session. Keeping the game moving matters more than being exactly right.',
+          },
+          ending: {
+            title: '6. End well and take notes',
+            body: 'Stop the session at a high point: right after a victory, a revelation, or a cliffhanger. Players leave with energy and come back for the next session.\n\nAt the end, ask everyone what they liked most. Then write down a few notes: what happened, which characters the players met, and what they plan next. Those notes are your preparation for the next session, and they help you remember names weeks later.',
+          },
+        },
+        links: {
+          prepare: 'Read the free books in Fumble',
+          sessionZero: 'Plan your session zero',
+          rolls: 'Difficulty Class in the rules',
+          combat: 'Open the initiative tracker',
+          improvise: 'Generate names on the spot',
+          ending: 'Keep session notes',
+        },
+        cta: {
+          title: 'Your DM toolbox',
+          body: 'Fumble keeps your notes, monsters, initiative, and the rules in one place, in your browser, with no account. Open the DM screen during the game and the encounter calculator while you prepare.',
+          screen: 'Open the DM screen',
+          encounter: 'Plan an encounter',
+        },
+      },
+      'choosing-a-class': {
+        title: 'Which D&D 2024 class should a beginner choose?',
+        description:
+          'A beginner friendly guide to the twelve D&D 2024 classes: what each one does, how complex it is to play, and which class fits the way you want to play.',
+        intro:
+          'There is no wrong class in D&D 2024, and every class can do well in any party. The right one for you depends on what you enjoy and how much you want to track during the game. This guide sorts the twelve classes by the role they play and by how easy they are to learn.',
+        summary:
+          '- Choose by the role you enjoy: fighting up front, scouting and tricks, supporting the party, or casting spells.\n- Easiest to learn: Fighter, Barbarian, and Rogue.\n- A good first spellcaster: Cleric or Warlock.\n- Most complex: Wizard, Druid, and Sorcerer, because of their many spells and choices.\n- Party balance matters less than having fun; the DM can adjust encounters.',
+        sections: {
+          role: {
+            title: 'Start with the role you enjoy',
+            body: 'Think about the moments you are looking forward to. Do you want to stand in front of the party and take the hits? Sneak ahead, open locks, and find traps? Keep your friends alive and make them stronger? Or solve problems with magic nobody else has?\n\nEach class is built around one or two of these roles. Once you know which role sounds fun, the choice usually narrows to two or three classes.',
+          },
+          simple: {
+            title: 'The easiest classes to learn',
+            body: 'A Fighter has a lot of hit points, wears heavy armor, and attacks more than once per turn from level 5. In the 2024 rules every Fighter also gets Weapon Mastery, which adds a simple effect to each attack, such as pushing or slowing the target.\n\nA Barbarian has even more hit points and uses Rage to deal extra damage and shrug off weapon damage. There are only a few things to remember, which makes it a great first class.\n\nA Rogue is easy to play and very effective: Sneak Attack adds a lot of damage once per turn, and Expertise makes the Rogue the best at a few skills. Cunning Action lets it hide or dash away as a bonus action.',
+          },
+          martial: {
+            title: 'Other front line classes',
+            body: "A Paladin is a strong fighter with a few healing and support spells and Divine Smite for bursts of damage. It is a little more complex than a Fighter, but forgiving.\n\nA Monk moves fast and attacks several times per turn without weapons. It is fun, but it has less armor and needs good Dexterity and Wisdom.\n\nA Ranger fights well with a bow, knows the wilderness, and casts Hunter's Mark and other nature spells. It is a good middle ground between a fighter and a caster.",
+          },
+          skills: {
+            title: 'Classes for scouting and tricks',
+            body: 'If you like to explore, talk, and solve problems outside combat, look at the Rogue, the Bard, and the Ranger. They get the most skills, and the Rogue and the Bard get Expertise, which doubles the proficiency bonus for a few skills.\n\nA Bard is also a spellcaster and a support class, so it is great in conversations and useful in every kind of scene.',
+          },
+          support: {
+            title: 'Classes that keep the party alive',
+            body: 'A Cleric heals, protects, and still fights well in armor. It prepares spells from the whole Cleric list every day, so it is flexible, but its spells are mostly straightforward. It is one of the best first spellcasters.\n\nA Bard and a Druid can heal too. A Druid also turns into animals with Wild Shape, which is great fun once you know the shapes you like.',
+          },
+          casters: {
+            title: 'Classes for spellcasting',
+            body: 'A Warlock has few spell slots, but they come back after a Short Rest, and Eldritch Blast, the cantrip most Warlocks pick, is a reliable attack every turn. That makes it a simple first caster.\n\nA Sorcerer knows fewer spells but can bend them with Metamagic. A Wizard has the biggest choice of spells in the game and learns new ones from scrolls and spellbooks. Both are powerful and rewarding, but you will read more spell descriptions than with any other class.\n\nIf you want magic but not a lot of reading, start with a Cleric or a Warlock, or play a Fighter or a Rogue with a subclass that adds a few spells.',
+          },
+          party: {
+            title: 'Do not worry about party balance',
+            body: 'A classic party has someone in front, someone who heals, someone with skills, and someone with magic, but any group can work. The DM can adjust fights, and many classes cover more than one role.\n\nIf you still cannot decide, try a premade character: each one is a complete level 1 character with ability scores, skills, and spells already chosen, and a short quiz suggests three that fit how you want to play.',
+          },
+        },
+        links: {
+          simple: 'Compare all classes in the Compendium',
+          party: 'Take the quiz and pick a premade character',
+        },
+        cta: {
+          title: 'Try a class right away',
+          body: 'Open a premade character for the class you like, or build your own with the character creator. You can change everything later.',
+          premades: 'Premade characters',
+          creator: 'Character creator',
+        },
+      },
+      'ability-checks-and-saving-throws': {
+        title: 'Ability checks, saving throws, and attack rolls in D&D 2024',
+        description:
+          'How d20 rolls work in D&D 2024: ability checks, saving throws, and attack rolls, Difficulty Class, Advantage and Disadvantage, critical hits, passive Perception, and Heroic Inspiration.',
+        intro:
+          'Almost every important moment in D&D comes down to one roll of a twenty sided die. The 2024 rules call these rolls D20 Tests and treat them the same way, which makes them easy to learn. This guide explains the three kinds of D20 Tests and the rules that change them.',
+        summary:
+          '- A D20 Test is an ability check, a saving throw, or an attack roll.\n- Roll a d20, add the ability modifier, and add your Proficiency Bonus if you are proficient.\n- Meet or beat the Difficulty Class (DC) or the Armor Class to succeed.\n- Advantage: roll two d20s and keep the higher; Disadvantage: keep the lower. They never stack and they cancel each other.\n- A natural 20 on an attack roll is a Critical Hit; a 20 on a check or save has no extra effect.\n- Passive Perception is 10 plus your Perception bonus.',
+        sections: {
+          d20: {
+            title: 'What a D20 Test is',
+            body: 'Ability checks, saving throws, and attack rolls are the three D20 Tests. Each of them works the same way: roll a d20, add the relevant ability modifier, add your Proficiency Bonus if you are proficient, and add any other bonuses. Then compare the total with a target number.\n\nAnything that affects D20 Tests affects all three kinds of rolls. For example, each level of Exhaustion gives -2 to every D20 Test.',
+          },
+          checks: {
+            title: 'Ability checks',
+            body: "An ability check tests whether a character can do something difficult: climb a wall, spot a hidden door, or persuade a guard. The DM says which ability applies and often which skill, for example a Strength (Athletics) check.\n\nIf you are proficient in the skill, add your Proficiency Bonus; with Expertise, add it twice. Some checks use a tool instead of a skill, such as Thieves' Tools to open a lock.",
+          },
+          dc: {
+            title: 'Difficulty Class',
+            body: "The target number for an ability check or a saving throw is the Difficulty Class (DC). Typical values are 5 for very easy, 10 for easy, 15 for medium, 20 for hard, 25 for very hard, and 30 for nearly impossible.\n\nFor a spell, the DC is the caster's spell save DC: 8 plus the spellcasting ability modifier plus the Proficiency Bonus. Your character sheet in Fumble calculates it for you.",
+          },
+          advantage: {
+            title: 'Advantage and Disadvantage',
+            body: 'With Advantage you roll two d20s and use the higher roll; with Disadvantage you use the lower. Several sources of Advantage do not add up, and if you have both Advantage and Disadvantage on the same roll, they cancel each other and you roll one d20.\n\nYou typically gain Advantage when someone uses the Help action for you, when you attack an enemy that cannot see you, or when a spell or feature grants it.',
+          },
+          saves: {
+            title: 'Saving throws',
+            body: "A saving throw is an attempt to avoid or resist a threat, such as a dragon's breath or a charm spell. The effect tells you which ability to roll and what happens on a success or a failure.\n\nEvery class makes you proficient in two saving throws, and they appear first on your character sheet. You can also choose to fail a save without rolling, for example to let an ally's spell affect you.",
+          },
+          attacks: {
+            title: 'Attack rolls and Critical Hits',
+            body: "An attack roll hits if the total equals or beats the target's Armor Class. Melee and ranged weapon attacks usually add Strength or Dexterity, and spell attacks add your spellcasting ability.\n\nIf the d20 shows 20 on an attack roll, it is a Critical Hit: the attack hits no matter the modifiers or the Armor Class, and you roll the attack's damage dice twice. In the 2024 rules, a 20 on an ability check or a saving throw has no special effect; you add your modifiers as usual.",
+          },
+          passive: {
+            title: 'Passive Perception and passive checks',
+            body: "Sometimes the DM needs to know whether a character notices something without asking for a roll. Passive Perception is 10 plus the character's Wisdom (Perception) bonus, with +5 for Advantage on such checks and -5 for Disadvantage.\n\nFor example, a level 1 character with Wisdom 15 and proficiency in Perception has a Passive Perception of 14 (10 + 2 + 2). The DM compares it with the Stealth of a hiding creature or the DC of a hidden trap.",
+          },
+          inspiration: {
+            title: 'Heroic Inspiration',
+            body: 'The DM can give Heroic Inspiration for clever play or great roleplaying, and some features grant it too. You can expend it to reroll any die right after rolling it, and you must use the new roll.\n\nYou can have only one Heroic Inspiration at a time. If you gain it while you already have it, you can give it to another player character who does not have it.',
+          },
+        },
+        links: {
+          d20: 'D20 Test in the rules',
+          checks: 'Ability Check in the rules',
+          dc: 'Difficulty Class in the rules',
+          advantage: 'Advantage in the rules',
+          saves: 'Saving Throw in the rules',
+          attacks: 'Critical Hit in the rules',
+          passive: 'Passive Perception in the rules',
+          inspiration: 'Heroic Inspiration in the rules',
+        },
+        cta: {
+          title: 'Roll it yourself',
+          body: 'Use the dice roller to try Advantage and Disadvantage, or open the rules glossary for every term in this guide.',
+          dice: 'Open the dice roller',
+          rules: 'Browse the rules',
+        },
+      },
+    },
+    first: {
+      title: 'How to make your first D&D 2024 character',
+      description:
+        'A step by step guide to your first Dungeons & Dragons character with the 2024 rules: class, background, species, ability scores, skills, equipment, and spells.',
+      intro:
+        'Your first character needs seven decisions, and each of them has a safe choice. Read this once, then open the character creator next to it, or start from a premade character and change only what you want. Everything here follows the free System Reference Document 5.2, so it works at any 2024 table.',
+      steps: 'Steps',
+      sections: {
+        class: {
+          title: '1. Pick a class',
+          body: 'The class is what your character does best, in a fight and outside it. It decides your hit points, the armor and weapons you can use, and whether you cast spells.\n\nIf you are not sure, choose by the role you want. A Fighter or a Barbarian stands in front and hits hard. A Rogue or a Ranger strikes from a distance and finds traps. A Cleric or a Bard keeps the party alive. A Wizard, a Sorcerer, or a Warlock solves problems with magic. A Fighter and a Barbarian are the easiest to play, because they have few resources to track.',
+        },
+        background: {
+          title: '2. Pick a background',
+          body: 'The background is what your character did before the adventure. In the 2024 rules it gives three things: a +2 and a +1 to two of its three abilities (or +1 to all three), an origin feat, and two skills with a tool and some starting equipment.\n\nPick one whose abilities match your class. A Soldier fits fighters and barbarians, a Criminal fits rogues and monks, a Sage fits wizards and druids, and an Acolyte fits clerics and anyone who uses Charisma. If a background gives Magic Initiate, choose its two cantrips and one 1st level spell on the sheet after you create the character.',
+        },
+        species: {
+          title: '3. Pick a species',
+          body: 'The species is your people: human, elf, dwarf, halfling, and others. In the 2024 rules a species no longer changes your ability scores, so you can take any species with any class without falling behind.\n\nRead the traits and pick what sounds fun: darkvision, a breath weapon, extra luck, or the chance to grow large for a while. Some species ask for a choice, such as an elven lineage or the size of a human.',
+        },
+        abilities: {
+          title: '4. Set your ability scores',
+          body: 'The simplest method is the standard array: 15, 14, 13, 12, 10, and 8. Put 15 into the main ability of your class (Strength for a Fighter, Dexterity for a Rogue, Intelligence for a Wizard, Wisdom for a Cleric, Charisma for a Bard), 14 into Constitution or your second ability, and 8 into what your character needs least.\n\nThen add the +2 and the +1 from your background, usually to your main ability and Constitution. A 17 in your main ability at level 1 is a great start.',
+        },
+        skills: {
+          title: '5. Choose skills and equipment',
+          body: 'Your class lets you choose two to four skills, and your background adds two more. Pick skills your class is not already good at, so the party covers more. Perception is the most rolled skill in most games.\n\nFor equipment, take the first package of your class and of your background. It has everything you need at level 1, and you can buy more later with the gold left over.',
+        },
+        spells: {
+          title: '6. Prepare spells',
+          body: 'If your class casts spells, choose its cantrips (spells you can cast at will) and its prepared 1st level spells. Take one spell that deals damage, one that protects or heals, and one that solves a problem outside a fight, such as Detect Magic or Charm Person.\n\nPaladins and Rangers start with prepared spells but no cantrips. Wizards write spells in a spellbook and prepare some of them each day.',
+        },
+        details: {
+          title: '7. Name and personality',
+          body: 'Give your character a name, a reason to adventure, and one thing they care about. That is enough to play the first session. Ask the DM what the campaign is about and tie your reason to it.',
+        },
+      },
+      links: {
+        class: 'Browse all classes',
+        background: 'Browse backgrounds',
+        species: 'Browse species',
+        abilities: 'Open the ability score generator',
+        spells: 'Browse spells',
+      },
+      mistakes: {
+        title: 'Common mistakes',
+        body: 'Putting a low score into Constitution, which makes you go down fast.\n\nTaking only damage spells and nothing that helps outside a fight.\n\nForgetting to equip armor and a shield on the sheet, which leaves your Armor Class too low.\n\nPlanning the whole build to level 20 before the first session. Play first, then plan.',
+      },
+      cta: {
+        title: 'Ready to build?',
+        body: 'The character creator walks through the same seven steps and fills in the sheet for you.',
+        creator: 'Open the character creator',
+        premades: 'Start from a premade character',
+      },
+    },
+    premades: {
+      title: 'Premade D&D 2024 characters for level 1',
+      description:
+        'Twelve ready level 1 characters for the D&D 2024 rules, one for every class, built from the free SRD 5.2. Open one in the character creator and play right away.',
+      intro:
+        'One ready character for every class, built only from the free System Reference Document 5.2. Open a character to see how it plays, then use it: it opens in the character creator with every choice filled in, and you can change anything before you save it.',
+      guide: 'How to make your first character',
+      all: 'All premade characters',
+      back: 'Premade characters',
+      quiz: {
+        title: 'Which character fits you?',
+        hint: 'Answer three questions and get three characters to try.',
+        style: {
+          label: 'How do you want to fight?',
+          melee: 'Up close, with weapons',
+          ranged: 'From a distance, with bows or tricks',
+          magic: 'With powerful spells',
+          support: 'Helping and healing the party',
+        },
+        scene: {
+          label: 'What do you enjoy outside fights?',
+          talk: 'Talking, persuading, and lying',
+          explore: 'Exploring and surviving outdoors',
+          lore: 'Knowledge, secrets, and religion',
+        },
+        complexity: {
+          label: 'How much do you want to track?',
+          simple: 'As little as possible',
+          medium: 'Some abilities and spells',
+          complex: 'Many options, I like planning',
+        },
+        result: 'Characters for you',
+        empty: 'Answer at least one question to see suggestions.',
+        reset: 'Start over',
+      },
+      style: {
+        melee: 'Close combat',
+        ranged: 'Ranged combat',
+        magic: 'Magic',
+        support: 'Support',
+      },
+      complexity: {
+        simple: 'Easy to play',
+        medium: 'Medium',
+        complex: 'Many options',
+      },
+      heading: '{{name}}, {{title}}',
+      concept: 'Concept',
+      forWho: 'Good for you if',
+      howToPlay: 'How to play at level 1',
+      abilities: 'Ability scores',
+      skills: 'Skills',
+      cantrips: 'Cantrips',
+      spells: 'Prepared spells',
+      use: 'Use this character',
+      useHint:
+        'It opens in the character creator with every choice filled in. Check it and save it as your character.',
+      replace:
+        'The character creator already has a character in progress. Replace it with {{name}}?',
+      replaceConfirm: 'Replace',
+      items: {
+        barbarian: {
+          title: 'goliath barbarian, a former soldier',
+          concept:
+            'A giant-blooded warrior who left the army to fight for something worth it. Brakka hits harder than anyone and shrugs off blows that would drop others.',
+          forWho:
+            'you want to be in the middle of every fight and keep your turns simple.',
+          tips: 'Start Rage as a bonus action at the beginning of a hard fight: you take half damage from weapons and deal extra damage with Strength attacks.\nAttack with the greataxe every turn and use its mastery effect.\nThrow handaxes at enemies you cannot reach.\nYour goliath Giant Ancestry gives you an extra trick a few times per day: use it.',
+          seoDescription:
+            'A ready level 1 goliath barbarian for D&D 2024 with ability scores, skills, equipment, and tips. Open it in the character creator and play.',
+        },
+        bard: {
+          title: 'tiefling bard, a temple singer',
+          concept:
+            'A tiefling who sang in a temple choir until the songs started to work as magic. Melis talks the party out of trouble and keeps everyone standing.',
+          forWho: 'you like talking to characters and helping your friends shine.',
+          tips: 'Give Bardic Inspiration to an ally as a bonus action before a hard roll.\nUse Healing Word to bring back an ally who dropped to 0 hit points from range.\nVicious Mockery deals damage and gives the target disadvantage on its next attack.\nYou are the best talker in the party: take the lead in conversations.',
+          seoDescription:
+            'A ready level 1 tiefling bard for D&D 2024 with spells, skills, and tips. Open it in the character creator and play.',
+        },
+        cleric: {
+          title: 'dwarf cleric, a temple acolyte',
+          concept:
+            'A dwarf raised in a mountain temple, sent out to protect those who cannot protect themselves. Thora heals, blesses, and holds the line in armor.',
+          forWho: 'you want to keep the party alive and still hit hard when needed.',
+          tips: 'Choose your Divine Order on the sheet: Protector gives heavy armor and martial weapons.\nCast Bless at the start of a fight: three allies add 1d4 to attacks and saving throws.\nHealing Word works from range as a bonus action, so you can still attack.\nGuiding Bolt deals good damage and gives the next attack against the target advantage.',
+          seoDescription:
+            'A ready level 1 dwarf cleric for D&D 2024 with spells, skills, and tips. Open it in the character creator and play.',
+        },
+        druid: {
+          title: 'wood elf druid, a scholar of nature',
+          concept:
+            'A wood elf who studied old texts about the wild and then left the library to see it. Faelar controls the battlefield with plants and storms.',
+          forWho: 'you like nature, clever magic, and controlling where enemies can go.',
+          tips: 'Choose your Primal Order on the sheet: Warden gives medium armor, Magician gives an extra cantrip.\nEntangle stops a group of enemies in place.\nGoodberry gives the party healing for the whole day.\nAt level 2 you learn Wild Shape and can turn into animals.',
+          seoDescription:
+            'A ready level 1 wood elf druid for D&D 2024 with spells, skills, and tips. Open it in the character creator and play.',
+        },
+        fighter: {
+          title: 'orc fighter, a veteran soldier',
+          concept:
+            'An orc veteran who has seen many battles and walked away from all of them. Ruk is tough, reliable, and good with every weapon.',
+          forWho: 'you are new to the game and want a strong, simple character.',
+          tips: 'Pick a Fighting Style on the sheet, such as Great Weapon Fighting for the greatsword.\nUse Second Wind as a bonus action to heal when you get low.\nEvery weapon you master has a mastery effect: use it on every hit.\nAdrenaline Rush lets you Dash as a bonus action and gives temporary hit points.',
+          seoDescription:
+            'A ready level 1 orc fighter for D&D 2024 with ability scores, skills, equipment, and tips. Open it in the character creator and play.',
+        },
+        monk: {
+          title: 'human monk, a former street thief',
+          concept:
+            'A human who learned to fight in the streets and then found discipline in a monastery. Sena moves fast and strikes many times a turn.',
+          forWho: 'you want a quick, mobile fighter who does not need armor or weapons.',
+          tips: 'Martial Arts lets you make an unarmed strike as a bonus action after you attack.\nYour Armor Class uses Dexterity and Wisdom, so you need no armor.\nStay mobile: hit the enemy spellcaster and move away.\nAt level 2 you get Focus Points for Flurry of Blows and Patient Defense.',
+          seoDescription:
+            'A ready level 1 human monk for D&D 2024 with ability scores, skills, and tips. Open it in the character creator and play.',
+        },
+        paladin: {
+          title: 'dragonborn paladin, a sworn soldier',
+          concept:
+            'A dragonborn who swore an oath on the battlefield to protect the weak. Kava wears heavy armor, heals with a touch, and strikes with divine power.',
+          forWho: 'you want to be a hero in heavy armor and protect your friends.',
+          tips: 'Lay on Hands heals an ally with a touch as a bonus action.\nCast Divine Smite after you hit to add radiant damage.\nUse your Breath Weapon against groups of enemies.\nStay next to the weakest ally and keep enemies on you.',
+          seoDescription:
+            'A ready level 1 dragonborn paladin for D&D 2024 with spells, skills, and tips. Open it in the character creator and play.',
+        },
+        ranger: {
+          title: 'wood elf ranger, a hunter on the run',
+          concept:
+            'A wood elf who left a past life in the city for the forest. Lirael tracks prey, shoots straight, and knows how to survive anywhere.',
+          forWho: 'you like the outdoors, tracking, and fighting with a bow.',
+          tips: "Hunter's Mark is always prepared and adds damage to every hit: cast it at the start of a fight.\nShoot with the longbow from a distance and switch to swords up close.\nEnsnaring Strike holds a fleeing enemy in place.\nUse your skills to scout ahead of the party.",
+          seoDescription:
+            'A ready level 1 wood elf ranger for D&D 2024 with spells, skills, and tips. Open it in the character creator and play.',
+        },
+        rogue: {
+          title: 'halfling rogue, a lucky thief',
+          concept:
+            'A halfling thief who always seems to land on their feet. Pip picks locks, finds traps, and hits hard when the enemy is not looking.',
+          forWho: 'you like sneaking, clever plans, and one big hit per turn.',
+          tips: 'Sneak Attack adds damage once per turn when you have advantage or an ally is next to the target.\nPick two skills for Expertise on the sheet: Stealth and Perception are safe choices.\nShoot with the shortbow and stay out of reach.\nLucky lets you reroll a 1 on a d20.',
+          seoDescription:
+            'A ready level 1 halfling rogue for D&D 2024 with ability scores, skills, and tips. Open it in the character creator and play.',
+        },
+        sorcerer: {
+          title: 'dragonborn sorcerer, a temple orphan',
+          concept:
+            'A dragonborn raised by priests, whose draconic blood woke up as raw magic. Vyrex casts fewer spells than a wizard but casts them with more power.',
+          forWho: 'you want big magic without a spellbook full of choices.',
+          tips: 'Innate Sorcery makes your spells stronger for a minute: use it in a hard fight.\nFire Bolt is your main attack every turn.\nShield adds 5 to your Armor Class as a reaction when you are hit.\nMagic Missile never misses.',
+          seoDescription:
+            'A ready level 1 dragonborn sorcerer for D&D 2024 with spells, skills, and tips. Open it in the character creator and play.',
+        },
+        warlock: {
+          title: 'drow warlock, bound by a pact',
+          concept:
+            'A drow who made a deal with a powerful being for a scrap of its power. Nyx has few spells but gets them back after every short rest.',
+          forWho:
+            'you like dark stories, deals with strange powers, and planning your options.',
+          tips: 'Eldritch Blast is your main attack, and it gets stronger with your level.\nCast Hex as a bonus action to add damage to every hit against one enemy.\nYour spell slots come back after a short rest: ask the party for one.\nChoose your Eldritch Invocation on the sheet.',
+          seoDescription:
+            'A ready level 1 drow warlock for D&D 2024 with spells, skills, and tips. Open it in the character creator and play.',
+        },
+        wizard: {
+          title: 'human wizard, a scholar of the arcane',
+          concept:
+            'A human scholar who learned magic from books and never stopped reading. Elara knows a spell for almost every problem.',
+          forWho: 'you like knowledge, preparation, and having the right answer.',
+          tips: 'Write six spells in your spellbook and prepare four of them each day.\nSleep and Magic Missile end many fights at level 1.\nShield protects you when an enemy reaches you.\nArcane Recovery gives back spell slots after a short rest.',
+          seoDescription:
+            'A ready level 1 human wizard for D&D 2024 with spells, skills, and tips. Open it in the character creator and play.',
+        },
+      },
+    },
+  },
+  campaigns: {
+    title: 'Campaigns',
+    description:
+      'Set what your table plays with: the rules edition, the books you allow, Fumble extras, banned entries, and house rules. The campaign in use applies across Fumble: the Compendium, search, the character creator, level ups, spellbooks, and DM tools.',
+    active: 'Campaign in use',
+    none: 'No campaign',
+    noneHint: 'Every source is available and Fumble extras are hidden.',
+    switcher: 'Campaign: {{name}}',
+    manage: 'Manage campaigns',
+    yours: 'Your campaigns',
+    empty: 'You have no campaigns yet. Create one, or copy one of the examples below.',
+    examples: 'Example campaigns',
+    examplesHint:
+      'Campaigns played by the group that builds Fumble. Each one adds its own classes, subclasses, feats, spells, items, and rules. They are not official D&D content. Use one as it is, or copy it and change it.',
+    create: 'New campaign',
+    use: 'Use',
+    using: 'In use',
+    stop: 'Stop using',
+    edit: 'Edit',
+    copy: 'Copy as my own',
+    copyName: '{{name}} (copy)',
+    browse: 'Browse its content',
+    remove: 'Delete',
+    removeNamed: 'Delete {{name}}',
+    removed: 'Deleted {{name}}.',
+    undo: 'Undo',
+    saved: 'Campaign saved.',
+    created: 'Campaign created and in use.',
+    limit: 'You can keep up to {{count}} campaigns. Delete one to add another.',
+    untitled: 'Untitled campaign',
+    block: 'Block in {{name}}',
+    unblock: 'Unblock in {{name}}',
+    noMulticlass: 'Multiclassing is off in {{name}}.',
+    summary: {
+      edition2024: '2024 rules',
+      edition2014: '2014 rules',
+      allSources: 'All sources',
+      sources: 'Sources: {{count}}',
+      extras: 'Fumble extras: {{count}}',
+      blocked: 'Blocked: {{count}}',
+      noMulticlass: 'No multiclassing',
+    },
+    dialog: {
+      create: 'New campaign',
+      edit: 'Edit campaign',
+      name: 'Name',
+      nameRequired: 'Enter a name.',
+      edition: 'Rules edition',
+      notes: 'House rules and notes',
+      notesHint:
+        'Players see this on the Campaigns page when you share the campaign with them.',
+      sources: 'Sources',
+      allSources: 'Every source',
+      someSources: 'Only the sources I choose',
+      sourceSearch: 'Search sources',
+      selected: 'Selected sources: {{count}} of {{total}}',
+      noSources: 'Choose at least one source.',
+      selectGroup: 'Select all',
+      clearGroup: 'Clear',
+      groups: {
+        '2024': '2024 books',
+        '2014': '2014 books',
+        adventures: 'Adventures',
+        ua: 'Unearthed Arcana',
+      },
+      extras: 'Fumble extras',
+      extrasHint:
+        'Add content from the example campaigns. Your own homebrew is always available.',
+      extraTypes: 'Content types',
+      rules: 'Rules',
+      multiclass: 'Allow multiclassing',
+      blocked: 'Blocked entries',
+      blockedHint:
+        'Open an entry in the Compendium while this campaign is in use and choose Block. Blocked entries disappear from lists, search, the character creator, and level ups.',
+      blockedEmpty: 'Nothing is blocked.',
+      unblockEntry: 'Unblock {{name}}',
+    },
+    live: {
+      offer: 'The DM uses the campaign {{name}}.',
+      use: 'Use it',
+      dismiss: 'Not now',
     },
   },
   siteMap: {

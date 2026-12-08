@@ -167,6 +167,8 @@ export function ConnectionsPage() {
     'huggingFace',
     'youtube',
     'googleDrive',
+    'peerjs',
+    'discord',
     'remoteMedia',
   ] as const;
 

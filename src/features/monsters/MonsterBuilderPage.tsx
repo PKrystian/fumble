@@ -1,4 +1,12 @@
-import { BookOpen, FilePlus2, Printer, Save, Swords, Wand2 } from 'lucide-react';
+import {
+  BookOpen,
+  FilePlus2,
+  Printer,
+  MonitorUp,
+  Save,
+  Swords,
+  Wand2,
+} from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { type HomebrewImportedEntry, useHomebrewStore } from '@/features/homebrew/store';
@@ -23,6 +31,7 @@ import { SECTION_KINDS, toMonsterEntry } from './model';
 import { StartFromPanel } from './StartFromPanel';
 import { useMonsterBuilderStore } from './store';
 import { ShareButton } from '@/features/share/ShareButton';
+import { MonsterVttDialog } from '@/features/vtt/VttExportDialog';
 
 type Message = { text: string; tone: 'success' | 'error' };
 
@@ -43,6 +52,7 @@ export function MonsterBuilderPage() {
   );
   const [starting, setStarting] = useState(params.has('from'));
   const [message, setMessage] = useState<Message | null>(null);
+  const [vttOpen, setVttOpen] = useState(false);
 
   const startNew = async () => {
     if (
@@ -121,12 +131,16 @@ export function MonsterBuilderPage() {
             <Save size={16} aria-hidden="true" />
             {saved ? t('monsterBuilder.saveChanges') : t('monsterBuilder.save')}
           </Button>
+          <Button className="w-full sm:w-auto" onClick={() => setVttOpen(true)}>
+            <MonitorUp size={16} aria-hidden="true" /> {t('vtt.action')}
+          </Button>
           <ShareButton
             className="w-full sm:w-auto"
             entry={{ kind: 'monster', data: draft }}
           />
         </div>
       </header>
+      {vttOpen && <MonsterVttDialog draft={draft} onClose={() => setVttOpen(false)} />}
 
       {message && (
         <div
