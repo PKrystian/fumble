@@ -122,7 +122,9 @@ describe('bookmark store', () => {
     await act(async () => {
       window.dispatchEvent(new StorageEvent('storage', { key: BOOKMARKS_KEY }));
     });
-    expect(Object.keys(useBookmarkStore.getState().bookmarks)).toEqual(['spells/fireball']);
+    expect(Object.keys(useBookmarkStore.getState().bookmarks)).toEqual([
+      'spells/fireball',
+    ]);
     localStorage.removeItem(BOOKMARKS_KEY);
   });
 });
