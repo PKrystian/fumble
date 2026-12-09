@@ -133,7 +133,8 @@ const en = {
     couldNotLoad: 'Search data could not be loaded.',
   },
   home: {
-    summary: 'A suite of tools for Dungeons & Dragons players and Dungeon Masters.',
+    summary:
+      'Free D&D 2024 character sheets, compendium, and tools for players and Dungeon Masters. No login, works offline, in English and Polish.',
     cards: {
       compare:
         'What changed in spells, classes, feats, species, and backgrounds between 2014 and 2024.',
@@ -6363,12 +6364,11 @@ const en = {
     },
   },
   seo: {
-    homeTitle: 'Fumble',
+    homeTitle: 'Free D&D 2024 Character Sheet, Compendium, DM Tools',
     defaultDescription:
       'Free, no-login Dungeons & Dragons 2024 toolkit with character sheets, compendium, dice, DM tools, books, and a campaign wiki.',
     homeDescription:
-      'Free, no-login D&D 2024 toolkit: character sheets, compendium, dice, DM screen, ' +
-      'and an Obsidian-powered campaign wiki.',
+      'Free D&D 2024 toolkit, no login: character sheet and creator, spells and monsters compendium, dice roller, initiative tracker, encounter builder, battle map.',
     pageTitles: {
       spellbooks: 'D&D Spellbooks',
       planner: 'D&D Character Level Planner',

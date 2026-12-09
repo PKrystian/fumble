@@ -76,6 +76,36 @@ describe('HomePage', () => {
     useRollStore.setState({ log: [], dockOpen: false });
   });
 
+  it('describes the toolkit with search keywords in both languages', async () => {
+    const description = () =>
+      document.querySelector('meta[name="description"]')?.getAttribute('content');
+    const { unmount } = renderHome();
+    await waitFor(() =>
+      expect(document.title).toBe(
+        'Free D&D 2024 Character Sheet, Compendium, DM Tools - Fumble',
+      ),
+    );
+    expect(description()).toBe(
+      'Free D&D 2024 toolkit, no login: character sheet and creator, spells and monsters compendium, dice roller, initiative tracker, encounter builder, battle map.',
+    );
+    expect(
+      screen.getByText(
+        'Free D&D 2024 character sheets, compendium, and tools for players and Dungeon Masters. No login, works offline, in English and Polish.',
+      ),
+    ).toBeVisible();
+    unmount();
+    renderHome('/pl/');
+    await waitFor(() =>
+      expect(document.title).toBe(
+        'Karta postaci D&D 2024, kompendium i narzędzia MG - Fumble',
+      ),
+    );
+    expect(description()).toBe(
+      'Darmowe narzędzia D&D 2024 bez logowania: karta i kreator postaci, kompendium zaklęć i potworów, kości, inicjatywa, kreator spotkań i mapa bitwy.',
+    );
+    expect(screen.getByRole('heading', { level: 1, name: 'Fumble' })).toBeVisible();
+  });
+
   it('shows the first steps, search and every tool without local data', () => {
     renderHome();
     expect(screen.getByRole('heading', { level: 1, name: 'Fumble' })).toBeVisible();
