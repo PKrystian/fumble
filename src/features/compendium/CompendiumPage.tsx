@@ -1056,17 +1056,23 @@ function CompendiumBrowser({
                   <Link
                     to={`/print/${categoryId}/${selected.id}${selectedSubclassId ? `/${selectedSubclassId}` : ''}`}
                     className={buttonClass({ size: 'sm' })}
+                    aria-label={t('compendium.printEntry')}
+                    title={t('compendium.printEntry')}
                   >
                     <Printer size={16} aria-hidden="true" />
-                    {t('compendium.printEntry')}
+                    <span className="hidden sm:inline">{t('compendium.printEntry')}</span>
                   </Link>
                   {categoryId === 'spells' && (
                     <Link
                       to={{ pathname: '/spell-cards', search: `spells=${selected.id}` }}
                       className={buttonClass({ size: 'sm' })}
+                      aria-label={t('compendium.spellCard')}
+                      title={t('compendium.spellCard')}
                     >
                       <SquareStack size={16} aria-hidden="true" />
-                      {t('compendium.spellCard')}
+                      <span className="hidden sm:inline">
+                        {t('compendium.spellCard')}
+                      </span>
                     </Link>
                   )}
                   {categoryId === 'bestiary' && (
@@ -1076,18 +1082,24 @@ function CompendiumBrowser({
                         search: `monsters=${selected.id}`,
                       }}
                       className={buttonClass({ size: 'sm' })}
+                      aria-label={t('compendium.monsterCard')}
+                      title={t('compendium.monsterCard')}
                     >
                       <IdCard size={16} aria-hidden="true" />
-                      {t('compendium.monsterCard')}
+                      <span className="hidden sm:inline">
+                        {t('compendium.monsterCard')}
+                      </span>
                     </Link>
                   )}
                   {comparison && (
                     <Link
                       to={`/compare/${categoryId}/${comparison.modern.id}`}
                       className={buttonClass({ size: 'sm' })}
+                      aria-label={t('compare.action')}
+                      title={t('compare.action')}
                     >
                       <GitCompare size={16} aria-hidden="true" />
-                      {t('compare.action')}
+                      <span className="hidden sm:inline">{t('compare.action')}</span>
                     </Link>
                   )}
                   <CampaignBlockButton entry={selected} category={category.id} />

@@ -4,6 +4,11 @@ All notable user-facing changes will be recorded here.
 
 This project follows Semantic Versioning.
 
+## 1.78.2 - 2026-12-09
+
+- On a phone, the actions above a compendium entry (print, cards, comparison, favorite, note) show only their icons, so the entry title is no longer pushed below the first screen. Each action keeps its full name for screen readers and as a tooltip.
+- Settings from before campaign profiles are moved over reliably again: showing Fumble extras in the compendium becomes an active campaign with all Fumble extras on the first load.
+
 ## 1.78.1 - 2026-12-09
 
 - The compendium list sticks beside the entry and scrolls on its own from tablet width up. Choosing an entry far down the list no longer loses your place in the list; the entry itself still scrolls with the page. Opening an entry also no longer shifts the whole page or the sidebar sideways or leaves empty space below the footer: the page frame can no longer be scrolled by code, and the sidebar snaps back if anything scrolls it sideways.

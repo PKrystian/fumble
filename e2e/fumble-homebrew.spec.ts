@@ -73,6 +73,7 @@ for (const locale of ['', '/pl']) {
         exact: true,
       })
       .click();
+    await expect(filters).toBeVisible();
     await expect(search).toHaveValue('no-such-fumble-entry');
     await page
       .getByRole('button', {
@@ -83,41 +84,17 @@ for (const locale of ['', '/pl']) {
       .click();
     await expect(page.locator('main .catalog-card')).toHaveCount(50);
 
-    const settings = page.getByRole('button', {
-      name: polish ? 'Ukryte w Fumble' : 'Hidden in Fumble',
+    await expect(
+      page.getByText(
+        polish ? 'Te wpisy są ukryte w Fumble.' : 'These entries are hidden in Fumble.',
+        { exact: false },
+      ),
+    ).toBeVisible();
+    const manage = page.getByRole('link', {
+      name: polish ? 'Zarządzaj kampaniami' : 'Manage campaigns',
       exact: true,
     });
-    await settings.click();
-    const configure = page.getByRole('button', {
-      name: polish
-        ? 'Wybierz kampanie i typy zawartości'
-        : 'Choose campaigns and content types',
-      exact: true,
-    });
-    await configure.click();
-    const dialog = page.getByRole('dialog');
-    await expect(dialog).toContainText(
-      polish ? 'Dodatki kampanii są ukryte.' : 'Campaign extras are hidden.',
-    );
-    for (const button of await dialog.getByRole('button').all()) {
-      const box = await button.boundingBox();
-      expect(box).not.toBeNull();
-      expect(box!.x).toBeGreaterThanOrEqual(0);
-      expect(box!.x + box!.width).toBeLessThanOrEqual(320);
-    }
-    await dialog
-      .getByRole('button', {
-        name: polish ? 'Wyczyść kampanie' : 'Clear campaigns',
-        exact: true,
-      })
-      .click();
-    await expect(dialog.getByRole('status')).toHaveText(
-      polish ? 'Wybrano wpisów Fumble: 0' : '0 Fumble entries selected',
-    );
-    await page.keyboard.press('Escape');
-    await expect(dialog).not.toBeVisible();
-    await expect(configure).toBeFocused();
-    await expect(settings).toHaveText(polish ? 'Ukryte w Fumble' : 'Hidden in Fumble');
+    await expect(manage).toHaveAttribute('href', `${locale}/campaigns/`);
     const dimensions = await page
       .locator('main')
       .evaluate((main) => ({ width: main.clientWidth, content: main.scrollWidth }));

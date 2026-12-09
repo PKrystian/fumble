@@ -17,6 +17,8 @@ export function FavoriteButton({ target }: { target: BookmarkTarget }) {
         size="sm"
         variant={favorite ? 'secondary' : 'ghost'}
         aria-pressed={favorite}
+        aria-label={t(favorite ? 'bookmarks.favorited' : 'bookmarks.favorite')}
+        title={t(favorite ? 'bookmarks.favorited' : 'bookmarks.favorite')}
         onClick={() => setFailed(!useBookmarkStore.getState().toggleFavorite(target))}
       >
         <Star
@@ -24,7 +26,6 @@ export function FavoriteButton({ target }: { target: BookmarkTarget }) {
           aria-hidden="true"
           className={favorite ? 'fill-current text-amber-300' : undefined}
         />
-        {t(favorite ? 'bookmarks.favorited' : 'bookmarks.favorite')}
       </Button>
       {failed && (
         <p role="alert" className="notice notice-error w-full">
@@ -46,9 +47,14 @@ export function NoteButton({
   const bookmark = useBookmark(target.category, target.id);
   if (bookmark?.note) return null;
   return (
-    <Button size="sm" variant="ghost" onClick={onOpen}>
+    <Button
+      size="sm"
+      variant="ghost"
+      aria-label={t('bookmarks.addNote')}
+      title={t('bookmarks.addNote')}
+      onClick={onOpen}
+    >
       <NotebookPen size={16} aria-hidden="true" />
-      {t('bookmarks.addNote')}
     </Button>
   );
 }

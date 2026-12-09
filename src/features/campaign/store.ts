@@ -123,7 +123,7 @@ export const useCampaignStore = create<CampaignState>()(
         ...current,
         ...(readCampaigns(persisted) ?? emptyCampaigns()),
       }),
-      onRehydrateStorage: () => () => migrateLegacy(),
+      onRehydrateStorage: () => () => queueMicrotask(migrateLegacy),
     },
   ),
 );

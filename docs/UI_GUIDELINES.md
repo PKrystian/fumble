@@ -247,6 +247,7 @@ with equal thickness on every side.
 - Native button type defaults to `button` through the shared component. Set `type="submit"`
   only in a form submission flow.
 - Icon-only controls need an accessible label and normally a tooltip through `title`.
+- Action rows above an entry show icons only below the `sm` breakpoint: wrap the visible text in `hidden sm:inline` and keep `aria-label` and `title` on the control, so the row stays on one line on a phone.
 - Disabled controls remain readable and use the shared disabled treatment.
 - Do not hide an essential action until hover. If a secondary card action is visually
   hidden on desktop, reveal it on `group-focus-within` and keep it visible on touch layouts.
