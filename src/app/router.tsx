@@ -147,6 +147,61 @@ const appRouteChildren: RouteObject[] = [
     lazy: lazyComponent(() => import('@/features/homebrew/HomebrewPage'), 'HomebrewPage'),
   },
   {
+    path: 'guides/first-character',
+    lazy: lazyComponent(
+      () => import('@/features/guides/FirstCharacterGuidePage'),
+      'FirstCharacterGuidePage',
+    ),
+  },
+  {
+    path: 'guides',
+    lazy: lazyComponent(() => import('@/features/guides/GuidesPage'), 'GuidesPage'),
+  },
+  {
+    path: 'guides/:slug',
+    lazy: lazyComponent(
+      () => import('@/features/guides/GuideArticlePage'),
+      'GuideArticlePage',
+    ),
+  },
+  {
+    path: 'premade-characters',
+    lazy: lazyComponent(() => import('@/features/guides/PremadesPage'), 'PremadesPage'),
+  },
+  {
+    path: 'premade-characters/:id',
+    lazy: lazyComponent(() => import('@/features/guides/PremadePage'), 'PremadePage'),
+  },
+  {
+    path: 'compare',
+    lazy: lazyComponent(
+      () => import('@/features/compare/CompareIndexPage'),
+      'CompareIndexPage',
+    ),
+  },
+  {
+    path: 'compare/:category/:id',
+    lazy: lazyComponent(() => import('@/features/compare/ComparePage'), 'ComparePage'),
+  },
+  {
+    path: 'favorites',
+    lazy: lazyComponent(
+      () => import('@/features/bookmarks/FavoritesPage'),
+      'FavoritesPage',
+    ),
+  },
+  {
+    path: 'settings',
+    lazy: lazyComponent(() => import('@/features/settings/SettingsPage'), 'SettingsPage'),
+  },
+  {
+    path: 'campaigns',
+    lazy: lazyComponent(
+      () => import('@/features/campaign/CampaignsPage'),
+      'CampaignsPage',
+    ),
+  },
+  {
     path: 'fumble-homebrew',
     lazy: lazyComponent(
       () => import('@/features/homebrew/FumbleHomebrewPage'),
@@ -194,6 +249,14 @@ const appRouteChildren: RouteObject[] = [
     ),
   },
   {
+    path: 'discord',
+    lazy: lazyComponent(() => import('@/features/discord/DiscordPage'), 'DiscordPage'),
+  },
+  {
+    path: 'live',
+    lazy: lazyComponent(() => import('@/features/live/LivePage'), 'LivePage'),
+  },
+  {
     path: 'schedule',
     lazy: lazyComponent(() => import('@/features/schedule/SchedulePage'), 'SchedulePage'),
   },
@@ -219,6 +282,10 @@ const appRouteChildren: RouteObject[] = [
   {
     path: 'share',
     lazy: lazyComponent(() => import('@/features/share/SharePage'), 'SharePage'),
+  },
+  {
+    path: 'dm/party',
+    lazy: lazyComponent(() => import('@/features/party/PartyPage'), 'PartyPage'),
   },
   {
     path: 'dm/initiative',

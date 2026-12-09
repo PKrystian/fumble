@@ -160,7 +160,11 @@ export function CombatantForm({
             initiativeBonus: bonus,
             initiativeMode: rollMode,
             ...(mode === 'preview'
-              ? { saves: initial.saves, conditionIds: initial.conditionIds }
+              ? {
+                  saves: initial.saves,
+                  conditionIds: initial.conditionIds,
+                  characterId: initial.characterId,
+                }
               : {}),
             legendary: counter(uses.legendary, initial.legendary),
             resistance: counter(uses.resistance, initial.resistance),

@@ -5,14 +5,23 @@ import {
   CHARGE_RESETS,
   DOWNTIME_KINDS,
   CONDITION_IDS,
+  EFFECT_BONUS_MAX,
+  EFFECT_DICE_PATTERN,
+  EFFECT_LIMIT,
+  EFFECT_MODIFIER_LIMIT,
+  EFFECT_NAME_MAX,
+  EFFECT_ROLLS,
+  EFFECT_TARGETS,
   WEAPON_ABILITIES,
   LEGACY_SYNC,
   RESOURCE_RESETS,
   SYNCED_FIELDS,
   createCharacter,
+  xpForLevel,
   uid,
   type Character,
 } from './model';
+import { isFolder, isTagList } from './organize';
 
 export const CHARACTERS_KEY = 'fumble-characters';
 export const CHARACTER_VERSION = 3;
@@ -94,6 +103,26 @@ const inventoryItem: Check = shape({
   ),
 });
 
+const effectModifier: Check = shape({
+  target: oneOf(...EFFECT_TARGETS),
+  scope: oneOf(...ABILITY_KEYS, 'all'),
+  bonus: (value) =>
+    Number.isSafeInteger(value) && Math.abs(value as number) <= EFFECT_BONUS_MAX,
+  dice: (value) =>
+    typeof value === 'string' && (value === '' || EFFECT_DICE_PATTERN.test(value)),
+  roll: oneOf(...EFFECT_ROLLS),
+});
+
+const effect: Check = shape({
+  id: text,
+  name: (value) =>
+    typeof value === 'string' && value.trim() !== '' && value.length <= EFFECT_NAME_MAX,
+  active: boolean,
+  concentration: boolean,
+  modifiers: (value) =>
+    list(effectModifier)(value) && (value as unknown[]).length <= EFFECT_MODIFIER_LIMIT,
+});
+
 export function isInventoryItem(value: unknown): boolean {
   return inventoryItem(value);
 }
@@ -109,6 +138,8 @@ const characterFields: Record<string, Check> = {
   background: text,
   portrait: text,
   role: optional(oneOf('party', 'dm')),
+  folder: isFolder,
+  tags: isTagList,
   abilities: shape(Object.fromEntries(ABILITY_KEYS.map((key) => [key, number]))),
   savingThrowProficiencies: list(ability),
   skillProficiencies: list(text),
@@ -133,6 +164,7 @@ const characterFields: Record<string, Check> = {
   hitDiceUsed: number,
   deathSaves: shape({ successes: number, failures: number }),
   inspiration: boolean,
+  xp: (value) => Number.isSafeInteger(value) && (value as number) >= 0,
   spellcastingAbility: nullable(ability),
   spellSlots: list(
     shape({
@@ -182,6 +214,7 @@ const characterFields: Record<string, Check> = {
   conditionIds: list(oneOf(...CONDITION_IDS)),
   exhaustion: number,
   concentration: text,
+  effects: (value) => list(effect)(value) && (value as unknown[]).length <= EFFECT_LIMIT,
   resources: list(
     shape({
       id: text,
@@ -233,6 +266,9 @@ export function readCharacter(value: unknown): Character | null {
   };
   for (const [key, item] of Object.entries(value)) {
     if (item !== undefined && Object.hasOwn(characterFields, key)) merged[key] = item;
+  }
+  if (value.xp === undefined && typeof merged.level === 'number') {
+    merged.xp = xpForLevel(merged.level);
   }
   return isCharacter(merged) ? (merged as unknown as Character) : null;
 }

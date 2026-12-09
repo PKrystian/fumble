@@ -1,5 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Copy, Download, Plus, Trash2, Upload, UserRound } from 'lucide-react';
+import {
+  Copy,
+  Download,
+  FolderInput,
+  Plus,
+  Trash2,
+  Upload,
+  UserRound,
+} from 'lucide-react';
 import { normalizeSearchText } from '@/data/compendium/searchText';
 import { downloadTextFile } from '@/features/storage/downloadFile';
 import { confirmDialog } from '@/features/ui/confirmStore';
@@ -15,11 +23,15 @@ import { characterFileText, safeFilename } from './characterData';
 import { type Character, isDmCharacter } from './model';
 import { useCharacterList, useCharacterStore } from './store';
 import { useCharacterLabels } from './useCharacterLabels';
+import { OrganizeDialog } from './OrganizeDialog';
+import { folderNames, hasTag, tagNames } from './organize';
 
 export const CHARACTER_PAGE_SIZE = 50;
 const SORTS = ['manual', 'name', 'updated', 'level'] as const;
 type CharacterSort = (typeof SORTS)[number];
 const ROLES = ['all', 'party', 'dm'] as const;
+const ALL_FOLDERS = 'all';
+const NO_FOLDER = 'none';
 type RoleFilter = (typeof ROLES)[number];
 
 export function CharacterListPage() {
@@ -34,6 +46,7 @@ export function CharacterListPage() {
   const resultsRef = useRef<HTMLParagraphElement>(null);
   const [query, setQuery] = useState('');
   const [message, setMessage] = useState<{ text: string; error: boolean } | null>(null);
+  const [organizing, setOrganizing] = useState<Character | null>(null);
 
   const sort = (SORTS as readonly string[]).includes(params.get('sort') ?? '')
     ? (params.get('sort') as CharacterSort)
@@ -42,6 +55,18 @@ export function CharacterListPage() {
     ? (params.get('role') as RoleFilter)
     : 'all';
   const requestedPage = Number.parseInt(params.get('page') ?? '1', 10);
+  const folders = useMemo(() => folderNames(characters, locale), [characters, locale]);
+  const allTags = useMemo(() => tagNames(characters, locale), [characters, locale]);
+  const unfiled = params.get('unfiled') === '1';
+  const folderParam = params.get('folder');
+  const folder = unfiled
+    ? null
+    : folders.includes(folderParam ?? '')
+      ? folderParam
+      : null;
+  const tagParam = params.get('tag');
+  const tag = allTags.find((item) => item === tagParam) ?? null;
+  const grouped = folders.length > 0 && !unfiled && folder === null;
 
   useEffect(() => {
     useCharacterStore.getState().checkStorage();
@@ -55,6 +80,9 @@ export function CharacterListPage() {
     const matches = characters.filter((character) => {
       if (role === 'dm' && !isDmCharacter(character)) return false;
       if (role === 'party' && isDmCharacter(character)) return false;
+      if (unfiled && character.folder) return false;
+      if (folder !== null && character.folder !== folder) return false;
+      if (tag !== null && !hasTag(character.tags, tag)) return false;
       if (!term) return true;
       const label = labels(character);
       return [
@@ -64,16 +92,37 @@ export function CharacterListPage() {
         label.background,
         label.englishClass,
         label.englishSpecies,
+        character.folder,
+        ...character.tags,
       ].some((value) => normalizeSearchText(value).includes(term));
     });
-    if (sort === 'manual') return matches;
     const collator = new Intl.Collator(locale, { sensitivity: 'base', numeric: true });
-    return [...matches].sort((a, b) => {
-      if (sort === 'updated') return b.updatedAt - a.updatedAt;
-      if (sort === 'level' && a.level !== b.level) return b.level - a.level;
-      return collator.compare(a.name.trim() || unnamed, b.name.trim() || unnamed);
-    });
-  }, [characters, query, role, sort, labels, locale, unnamed]);
+    const ordered =
+      sort === 'manual'
+        ? matches
+        : [...matches].sort((a, b) => {
+            if (sort === 'updated') return b.updatedAt - a.updatedAt;
+            if (sort === 'level' && a.level !== b.level) return b.level - a.level;
+            return collator.compare(a.name.trim() || unnamed, b.name.trim() || unnamed);
+          });
+    if (!grouped) return ordered;
+    const rank = (character: Character) =>
+      character.folder ? folders.indexOf(character.folder) : folders.length;
+    return [...ordered].sort((a, b) => rank(a) - rank(b));
+  }, [
+    characters,
+    query,
+    role,
+    sort,
+    labels,
+    locale,
+    unnamed,
+    unfiled,
+    folder,
+    tag,
+    grouped,
+    folders,
+  ]);
 
   const pageCount = Math.max(1, Math.ceil(filtered.length / CHARACTER_PAGE_SIZE));
   const page = Number.isInteger(requestedPage)
@@ -137,7 +186,34 @@ export function CharacterListPage() {
 
   const setView = (values: Record<string, string | null>) =>
     update({ ...values, page: null }, true);
-  const filtersActive = role !== 'all';
+  const filtersActive = role !== 'all' || unfiled || folder !== null || tag !== null;
+  const resetFilters = () =>
+    setView({ role: null, folder: null, unfiled: null, tag: null });
+  const groups = visible.reduce<Array<{ folder: string; items: Character[] }>>(
+    (list, character) => {
+      const key = grouped ? character.folder : '';
+      const last = list.at(-1);
+      if (last && last.folder === key) last.items.push(character);
+      else list.push({ folder: key, items: [character] });
+      return list;
+    },
+    [],
+  );
+
+  const saveOrganize = (patch: Pick<Character, 'folder' | 'tags'>) => {
+    const character = organizing!;
+    useCharacterStore.getState().updateCharacter(character.id, patch);
+    setOrganizing(null);
+    setMessage({
+      text: t('character.organize.saved', { name: displayName(character) }),
+      error: false,
+    });
+    requestAnimationFrame(() =>
+      document
+        .querySelector<HTMLElement>(`[data-character-open="${character.id}"]`)
+        ?.focus(),
+    );
+  };
 
   return (
     <div className="page-shell">
@@ -228,11 +304,66 @@ export function CharacterListPage() {
                 </ToggleChip>
               ))}
               {filtersActive && (
-                <Button size="sm" variant="ghost" onClick={() => setView({ role: null })}>
+                <Button size="sm" variant="ghost" onClick={resetFilters}>
                   {t('character.list.resetFilters')}
                 </Button>
               )}
             </div>
+            {(folders.length > 0 || allTags.length > 0) && (
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+                {folders.length > 0 && (
+                  <label className="flex flex-col gap-1 sm:w-56">
+                    <span className="field-label">{t('character.organize.folder')}</span>
+                    <select
+                      className={inputClass()}
+                      value={
+                        unfiled
+                          ? NO_FOLDER
+                          : folder === null
+                            ? ALL_FOLDERS
+                            : `f:${folder}`
+                      }
+                      onChange={(event) => {
+                        const value = event.target.value;
+                        setView({
+                          unfiled: value === NO_FOLDER ? '1' : null,
+                          folder: value.startsWith('f:') ? value.slice(2) : null,
+                        });
+                      }}
+                    >
+                      <option value={ALL_FOLDERS}>
+                        {t('character.organize.allFolders')}
+                      </option>
+                      {folders.map((item) => (
+                        <option key={item} value={`f:${item}`}>
+                          {item}
+                        </option>
+                      ))}
+                      <option value={NO_FOLDER}>
+                        {t('character.organize.noFolder')}
+                      </option>
+                    </select>
+                  </label>
+                )}
+                {allTags.length > 0 && (
+                  <div
+                    className="flex min-w-0 flex-wrap items-center gap-2"
+                    role="group"
+                    aria-label={t('character.organize.tagFilter')}
+                  >
+                    {allTags.map((item) => (
+                      <ToggleChip
+                        key={item}
+                        active={tag === item}
+                        onClick={() => setView({ tag: tag === item ? null : item })}
+                      >
+                        {item}
+                      </ToggleChip>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
             <p
               ref={resultsRef}
               tabIndex={-1}
@@ -260,109 +391,160 @@ export function CharacterListPage() {
                   </Button>
                 )}
                 {filtersActive && (
-                  <Button size="sm" onClick={() => setView({ role: null })}>
+                  <Button size="sm" onClick={resetFilters}>
                     {t('character.list.resetFilters')}
                   </Button>
                 )}
               </div>
             </div>
           ) : (
-            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {visible.map((character) => {
-                const label = labels(character);
-                const name = displayName(character);
-                const summary = [
-                  t('character.list.level', { level: character.level }),
-                  label.className,
-                  label.species,
-                ]
-                  .filter(Boolean)
-                  .join(' - ');
-                return (
-                  <li key={character.id} className="min-w-0">
-                    <article
-                      className={panelClass(
-                        'flex h-full min-w-0 flex-col gap-3 p-4 transition-colors duration-150 hover:border-arcane-500 hover:bg-ink-800',
-                      )}
-                    >
-                      <button
-                        type="button"
-                        data-character-open={character.id}
-                        onClick={() => navigate(`/character/${character.id}`)}
-                        className="flex min-w-0 items-start gap-3 rounded-lg text-left"
-                      >
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-ink-700 bg-ink-950">
-                          {character.portrait ? (
-                            <img
-                              src={character.portrait}
-                              alt=""
-                              width={44}
-                              height={44}
-                              className="h-full w-full object-cover"
-                            />
-                          ) : (
-                            <UserRound
-                              className="text-arcane-300"
-                              size={24}
-                              aria-hidden="true"
-                            />
-                          )}
-                        </span>
-                        <span className="flex min-w-0 flex-1 flex-col gap-1">
-                          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-display text-lg font-semibold text-ink-50">
-                            <span className="min-w-0 [overflow-wrap:anywhere]">
-                              {name}
-                            </span>
-                            {isDmCharacter(character) && (
-                              <span className="badge border-ember-500/50 text-ember-400">
-                                {t('character.dmBadge')}
-                              </span>
+            <div className="flex flex-col gap-6">
+              {groups.map((group, index) => (
+                <section key={`${group.folder}-${index}`} className="flex flex-col gap-3">
+                  {grouped && (
+                    <h2 className="section-title [overflow-wrap:anywhere]">
+                      {group.folder || t('character.organize.noFolder')}
+                    </h2>
+                  )}
+                  <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {group.items.map((character) => {
+                      const label = labels(character);
+                      const name = displayName(character);
+                      const summary = [
+                        t('character.list.level', { level: character.level }),
+                        label.className,
+                        label.species,
+                      ]
+                        .filter(Boolean)
+                        .join(' - ');
+                      return (
+                        <li key={character.id} className="min-w-0">
+                          <article
+                            className={panelClass(
+                              'flex h-full min-w-0 flex-col gap-3 p-4 transition-colors duration-150 hover:border-arcane-500 hover:bg-ink-800',
                             )}
-                          </span>
-                          <span className="text-sm text-ink-300 [overflow-wrap:anywhere]">
-                            {summary}
-                          </span>
-                          <span className="text-xs text-ink-400">
-                            {t('character.list.updated', {
-                              date: new Date(character.updatedAt).toLocaleDateString(
-                                locale,
-                              ),
-                            })}
-                          </span>
-                        </span>
-                      </button>
-                      <div className="mt-auto flex flex-wrap justify-end gap-1">
-                        <IconButton
-                          label={t('character.list.duplicateLabel', { name })}
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => duplicate(character)}
-                        >
-                          <Copy size={16} aria-hidden="true" />
-                        </IconButton>
-                        <IconButton
-                          label={t('character.list.exportLabel', { name })}
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => exportOne(character)}
-                        >
-                          <Download size={16} aria-hidden="true" />
-                        </IconButton>
-                        <IconButton
-                          label={t('character.list.deleteLabel', { name })}
-                          variant="ghost"
-                          size="sm"
-                          className="hover:text-red-300"
-                          onClick={() => void remove(character)}
-                        >
-                          <Trash2 size={16} aria-hidden="true" />
-                        </IconButton>
-                      </div>
-                    </article>
-                  </li>
-                );
-              })}
-            </ul>
+                          >
+                            <button
+                              type="button"
+                              data-character-open={character.id}
+                              onClick={() => navigate(`/character/${character.id}`)}
+                              className="flex min-w-0 items-start gap-3 rounded-lg text-left"
+                            >
+                              <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-ink-700 bg-ink-950">
+                                {character.portrait ? (
+                                  <img
+                                    src={character.portrait}
+                                    alt=""
+                                    width={44}
+                                    height={44}
+                                    className="h-full w-full object-cover"
+                                  />
+                                ) : (
+                                  <UserRound
+                                    className="text-arcane-300"
+                                    size={24}
+                                    aria-hidden="true"
+                                  />
+                                )}
+                              </span>
+                              <span className="flex min-w-0 flex-1 flex-col gap-1">
+                                <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-display text-lg font-semibold text-ink-50">
+                                  <span className="min-w-0 [overflow-wrap:anywhere]">
+                                    {name}
+                                  </span>
+                                  {isDmCharacter(character) && (
+                                    <span className="badge border-ember-500/50 text-ember-400">
+                                      {t('character.dmBadge')}
+                                    </span>
+                                  )}
+                                </span>
+                                <span className="text-sm text-ink-300 [overflow-wrap:anywhere]">
+                                  {summary}
+                                </span>
+                                <span className="text-xs text-ink-400">
+                                  {t('character.list.updated', {
+                                    date: new Date(
+                                      character.updatedAt,
+                                    ).toLocaleDateString(locale),
+                                  })}
+                                </span>
+                              </span>
+                            </button>
+                            {character.tags.length > 0 && (
+                              <ul
+                                className="flex flex-wrap gap-1.5"
+                                aria-label={t('character.organize.tagsOf', { name })}
+                              >
+                                {character.tags.map((item) => (
+                                  <li key={item}>
+                                    <button
+                                      type="button"
+                                      className="badge border-ink-600 text-ink-200 hover:border-arcane-500"
+                                      aria-pressed={tag === item}
+                                      onClick={() =>
+                                        setView({ tag: tag === item ? null : item })
+                                      }
+                                    >
+                                      {item}
+                                    </button>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                            <div className="mt-auto flex flex-wrap justify-end gap-1">
+                              <IconButton
+                                label={t('character.organize.open', { name })}
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => setOrganizing(character)}
+                              >
+                                <FolderInput size={16} aria-hidden="true" />
+                              </IconButton>
+                              <IconButton
+                                label={t('character.list.duplicateLabel', { name })}
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => duplicate(character)}
+                              >
+                                <Copy size={16} aria-hidden="true" />
+                              </IconButton>
+                              <IconButton
+                                label={t('character.list.exportLabel', { name })}
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => exportOne(character)}
+                              >
+                                <Download size={16} aria-hidden="true" />
+                              </IconButton>
+                              <IconButton
+                                label={t('character.list.deleteLabel', { name })}
+                                variant="ghost"
+                                size="sm"
+                                className="hover:text-red-300"
+                                onClick={() => void remove(character)}
+                              >
+                                <Trash2 size={16} aria-hidden="true" />
+                              </IconButton>
+                            </div>
+                          </article>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          )}
+
+          {organizing && (
+            <OrganizeDialog
+              character={organizing}
+              name={displayName(organizing)}
+              folders={folders}
+              tags={allTags}
+              onSave={saveOrganize}
+              onClose={() => setOrganizing(null)}
+            />
           )}
 
           {filtered.length > CHARACTER_PAGE_SIZE && (

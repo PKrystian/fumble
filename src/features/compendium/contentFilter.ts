@@ -2,7 +2,13 @@ import type { CompendiumEntryBase } from '@/data/compendium/types';
 import { sourceEdition, sourceRank } from '@/data/compendium/sources';
 import { HOMEBREW_SOURCE } from '@/features/homebrew/store';
 import { isFumbleHomebrew } from '@/features/homebrew/fumbleHomebrew';
+import { allowsEntry, type CampaignProfile } from '@/features/campaign/model';
 import type { ContentMode } from '@/features/ui/contentModeStore';
+
+export interface ContentFilter {
+  mode: ContentMode;
+  profile: CampaignProfile | null;
+}
 
 function alwaysShown(source: string): boolean {
   return source === HOMEBREW_SOURCE;
@@ -10,8 +16,21 @@ function alwaysShown(source: string): boolean {
 
 export function applyContentMode<T extends CompendiumEntryBase>(
   items: T[],
-  mode: ContentMode,
+  filter: ContentMode | ContentFilter,
   fumbleVisible: boolean | ((id: string) => boolean) = false,
+  keep: (id: string) => boolean = () => false,
+): T[] {
+  const { mode, profile } =
+    typeof filter === 'string' ? { mode: filter, profile: null } : filter;
+  return editionItems(items, mode, fumbleVisible).filter(
+    (item) => keep(item.id) || allowsEntry(item, profile),
+  );
+}
+
+function editionItems<T extends CompendiumEntryBase>(
+  items: T[],
+  mode: ContentMode,
+  fumbleVisible: boolean | ((id: string) => boolean),
 ): T[] {
   const showFumble = (item: T) =>
     typeof fumbleVisible === 'function' ? fumbleVisible(item.id) : fumbleVisible;

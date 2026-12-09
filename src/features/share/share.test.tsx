@@ -18,6 +18,9 @@ import { encodeShare } from './codec';
 import type { ShareEntry } from './entries';
 import { ShareButton } from './ShareButton';
 import { SharePage } from './SharePage';
+import { PROFILE_LIMIT } from '@/features/campaign/model';
+import { activeProfile, useCampaignStore } from '@/features/campaign/store';
+import { setExtras, testProfile } from '@/features/campaign/testCampaign';
 
 function Where() {
   const location = useLocation();
@@ -253,5 +256,37 @@ describe('shared schedule page', () => {
     expect(screen.getByText(/The dates go to your Session Schedule/)).toBeVisible();
     fireEvent.click(screen.getByRole('button', { name: 'Add to my Fumble' }));
     expect(screen.getByTestId('where')).toHaveTextContent('/schedule/');
+  });
+  it('adds a shared campaign and puts it in use', async () => {
+    setExtras(false);
+    mountPage(
+      `/share#${await encodeShare('campaign', testProfile({ id: 'dm', name: 'Strahd', sources: ['XPHB'], blocked: [{ id: 'a', name: 'A', category: 'spells' }], multiclass: false }))}`,
+    );
+    expect(
+      await screen.findByText('Sources: 1, Blocked: 1, No multiclassing'),
+    ).toBeVisible();
+    expect(screen.getByText(/added to your campaigns and put in use/)).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Add to my Fumble' }));
+    expect(screen.getByTestId('where')).toHaveTextContent('/campaigns/');
+    expect(activeProfile()).toMatchObject({ name: 'Strahd', sources: ['XPHB'] });
+    expect(activeProfile()!.id).not.toBe('dm');
+  });
+
+  it('describes a campaign that allows everything and rejects a broken one', async () => {
+    useCampaignStore.setState({
+      profiles: Array.from({ length: PROFILE_LIMIT }, (_, index) =>
+        testProfile({ id: `p${index}` }),
+      ),
+    });
+    mountPage(`/share#${await encodeShare('campaign', testProfile({ name: 'Open' }))}`);
+    expect(await screen.findByText('All sources')).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Add to my Fumble' }));
+    expect(screen.getByRole('alert')).toHaveTextContent(/no room left/);
+    setExtras(false);
+  });
+
+  it('refuses a shared campaign without an id', async () => {
+    mountPage(`/share#${await encodeShare('campaign', { name: 'Broken' })}`);
+    expect(await screen.findByText(/link is broken/)).toBeVisible();
   });
 });

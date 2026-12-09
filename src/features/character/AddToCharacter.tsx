@@ -10,6 +10,8 @@ import type {
 } from '@/data/compendium/types';
 import { FormDialog } from '@/features/ui/FormDialog';
 import { Button, Select } from '@/features/ui/primitives';
+import { sendLiveLoot, useLiveCharacters } from '@/features/live/hostStore';
+import { noCoins } from '@/features/treasury/model';
 import { Link } from '@/i18n/path';
 import { useT } from '@/i18n/useT';
 import { LIMITS, type Character } from './model';
@@ -90,13 +92,15 @@ function AddDialog({
   kind,
   entry,
   characters,
+  live,
   onAdded,
   onClose,
 }: {
   kind: CompendiumKind;
   entry: Entry;
   characters: Character[];
-  onAdded: (character: Character) => void;
+  live: Character[];
+  onAdded: (character: Character, sent: boolean | null) => void;
   onClose: () => void;
 }) {
   const { t, locale } = useT();
@@ -111,16 +115,27 @@ function AddDialog({
   const owned = ownedEntry(character, kind, entry.id);
   const blocked = Boolean(owned) && kind !== 'items';
 
+  const isLive = live.includes(character);
+
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (blocked) return;
+    if (isLive) {
+      const sent = sendLiveLoot(character.id, {
+        name,
+        coins: noCoins(),
+        items: [itemRow(entry as ItemEntry, quantity, character.weaponProficiencies)],
+      });
+      onAdded(character, sent);
+      return;
+    }
     useCharacterStore
       .getState()
       .updateCharacter(
         character.id,
         addPatch(character, kind, entry, quantity, sourceLabel(kind, entry, locale, t)),
       );
-    onAdded(character);
+    onAdded(character, null);
   };
 
   return (
@@ -149,7 +164,9 @@ function AddDialog({
           >
             {characters.map((item) => (
               <option key={item.id} value={item.id}>
-                {characterName(item, t('character.unnamed'))}
+                {live.includes(item)
+                  ? `${characterName(item, t('character.unnamed'))} (${t('live.badge')})`
+                  : characterName(item, t('character.unnamed'))}
               </option>
             ))}
           </Select>
@@ -163,6 +180,11 @@ function AddDialog({
             className="w-32"
             onChange={setQuantity}
           />
+        )}
+        {isLive && (
+          <p role="status" className="notice">
+            {t('character.add.liveHint', { name })}
+          </p>
         )}
         {owned && (
           <p role="status" className="notice">
@@ -178,10 +200,20 @@ function AddDialog({
 
 export function AddToCharacter({ kind, entry }: { kind: CompendiumKind; entry: Entry }) {
   const { t } = useT();
-  const characters = useCharacterList();
+  const local = useCharacterList();
+  const connected = useLiveCharacters();
   const status = useCharacterStore((state) => state.status);
   const [open, setOpen] = useState(false);
-  const [added, setAdded] = useState<{ id: string; text: string } | null>(null);
+  const [added, setAdded] = useState<{
+    id: string | null;
+    text: string;
+    error?: boolean;
+  } | null>(null);
+  const live =
+    kind === 'items'
+      ? connected.filter((character) => !local.some((row) => row.id === character.id))
+      : [];
+  const characters = [...local, ...live];
 
   if (status === 'unreadable' || characters.length === 0) return null;
   return (
@@ -194,14 +226,16 @@ export function AddToCharacter({ kind, entry }: { kind: CompendiumKind; entry: E
       </div>
       <div role="status" className="min-h-0 text-sm">
         {added && (
-          <span className="text-ink-300">
+          <span className={added.error ? 'text-ember-300' : 'text-ink-300'}>
             {added.text}{' '}
-            <Link
-              to={`/character/${added.id}?tab=${SHEET_TAB[kind]}`}
-              className="document-link"
-            >
-              {t('character.add.openSheet')}
-            </Link>
+            {added.id && (
+              <Link
+                to={`/character/${added.id}?tab=${SHEET_TAB[kind]}`}
+                className="document-link"
+              >
+                {t('character.add.openSheet')}
+              </Link>
+            )}
           </span>
         )}
       </div>
@@ -210,15 +244,25 @@ export function AddToCharacter({ kind, entry }: { kind: CompendiumKind; entry: E
           kind={kind}
           entry={entry}
           characters={characters}
-          onAdded={(character) => {
+          live={live}
+          onAdded={(character, sent) => {
             setOpen(false);
-            setAdded({
-              id: character.id,
-              text: t('character.add.done', {
-                name: entry.name,
-                character: characterName(character, t('character.unnamed')),
-              }),
-            });
+            const values = {
+              name: entry.name,
+              character: characterName(character, t('character.unnamed')),
+            };
+            setAdded(
+              sent === null
+                ? { id: character.id, text: t('character.add.done', values) }
+                : {
+                    id: null,
+                    text: t(
+                      sent ? 'character.add.sentLive' : 'character.add.liveFailed',
+                      values,
+                    ),
+                    error: !sent,
+                  },
+            );
           }}
           onClose={() => setOpen(false)}
         />

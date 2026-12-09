@@ -141,7 +141,10 @@ function ConcentrationCheck({
   const { dc, name } = check;
 
   const roll = () => {
-    const outcome = rollCheck(t('character.sheet.concentrationCheck.rollLabel'), bonus);
+    const outcome = rollCheck(t('character.sheet.concentrationCheck.rollLabel'), bonus, {
+      target: 'save',
+      ability: 'con',
+    });
     if (!outcome) return;
     const kept = outcome.total >= dc;
     if (!kept) update({ concentration: '' });

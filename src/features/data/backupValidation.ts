@@ -21,6 +21,8 @@ import { isSafetyBackup, SAFETY_KEY } from '@/features/safety/model';
 import { isNpcsBackup, NPCS_KEY } from '@/features/npcs/model';
 import { isTreasuryBackup, TREASURY_KEY } from '@/features/treasury/model';
 import { isScheduleBackup, SCHEDULE_KEY } from '@/features/schedule/model';
+import { BOOKMARKS_KEY, isBookmarksBackup } from '@/features/bookmarks/model';
+import { CAMPAIGNS_KEY, isCampaignsBackup } from '@/features/campaign/model';
 import { isPlansBackup, PLANS_KEY } from '@/features/planner/model';
 import { BACKSTORY_KEY, isBackstoryBackup } from '@/features/generators/backstoryStore';
 import { DECKS_KEY, isDecksBackup } from '@/features/generators/decks';
@@ -153,6 +155,8 @@ const schemas: Record<
   'fumble-locale': { version: 1, fields: { locale: choice('en', 'pl') } },
   'fumble-sidebar': { version: 1, fields: { collapsed: boolean } },
   'fumble-content-mode': { version: 1, fields: { mode: choice('all', '2014', '2024') } },
+  'fumble-theme': { version: 1, fields: { theme: choice('system', 'dark', 'light') } },
+  'fumble-dice-animation': { version: 1, fields: { enabled: boolean } },
   'fumble-homebrew-visibility': {
     version: 2,
     migrate: true,
@@ -226,6 +230,14 @@ export function validateBackupEntry(key: string, value: unknown): void {
   }
   if (key === SCHEDULE_KEY) {
     if (!isScheduleBackup(value)) throw new Error('backup-invalid-data');
+    return;
+  }
+  if (key === BOOKMARKS_KEY) {
+    if (!isBookmarksBackup(value)) throw new Error('backup-invalid-data');
+    return;
+  }
+  if (key === CAMPAIGNS_KEY) {
+    if (!isCampaignsBackup(value)) throw new Error('backup-invalid-data');
     return;
   }
   if (key === SAFETY_KEY) {

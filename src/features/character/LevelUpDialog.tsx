@@ -19,6 +19,9 @@ import {
   useClassLists,
 } from './compendiumSync';
 import { meetsRequirement, multiclassRequirement } from './multiclass';
+import { allowsEntry } from '@/features/campaign/model';
+import { profileName } from '@/features/campaign/labels';
+import { useActiveProfile } from '@/features/campaign/store';
 import { NumberField } from './fields';
 import {
   FEAT_CATEGORIES,
@@ -98,6 +101,8 @@ export function LevelUpDialog({
     ? sourceEdition(primaryPair.english.source)
     : '2024';
   const { rollExpression } = useSheetRoll(character, t('character.unnamed'));
+  const campaign = useActiveProfile();
+  const multiclassAllowed = campaign?.multiclass !== false;
 
   const plannedTarget = (): LevelTarget => {
     const classId = planned?.classId;
@@ -123,6 +128,8 @@ export function LevelUpDialog({
   const newClassOptions = classLists.english
     .filter(
       (entry) =>
+        multiclassAllowed &&
+        allowsEntry(entry, campaign) &&
         !entry.hidden &&
         isMulticlassOption(entry, primaryEdition) &&
         ![character.className, ...character.multiclass.map((item) => item.className)]
@@ -407,11 +414,16 @@ export function LevelUpDialog({
                     })}
                   </option>
                 ))}
-                {newClassOptions.length > 0 && (
+                {(newClassOptions.length > 0 || target.kind === 'new') && (
                   <option value="new">{t('character.levelUp.newClass')}</option>
                 )}
               </Select>
             </label>
+            {!multiclassAllowed && (
+              <p className="text-xs text-ink-400">
+                {t('campaigns.noMulticlass', { name: profileName(campaign!, t) })}
+              </p>
+            )}
             {target.kind === 'new' && (
               <label className="flex min-w-0 flex-col gap-1 text-sm sm:max-w-md">
                 <span className="field-label">{t('character.levelUp.newClassName')}</span>

@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useSessionStore, type Session } from '@/features/session-log/store';
+import { useDiscordSettings } from '@/features/discord/settings';
 import { MEETING_LIMIT, type Meeting } from './model';
 import { SchedulePage } from './SchedulePage';
 import { useScheduleStore } from './store';
@@ -20,6 +21,12 @@ vi.mock('@/features/share/ShareButton', () => ({
       Share {entry.data.name}
     </button>
   ),
+}));
+
+const discord = vi.hoisted(() => vi.fn());
+vi.mock('@/features/discord/webhook', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/features/discord/webhook')>()),
+  sendToDiscord: discord,
 }));
 
 const NOW = Date.parse('2026-12-04T12:00:00');
@@ -194,6 +201,28 @@ describe('session schedule', () => {
       within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancel' }),
     );
     expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('sends the next session to Discord', async () => {
+    const user = userEvent.setup();
+    discord.mockReset();
+    discord.mockResolvedValue(true);
+    useDiscordSettings
+      .getState()
+      .setUrl('https://discord.com/api/webhooks/123456/abcdefghijklmnopqrstuvwxyz');
+    seed([meeting({ hours: 0, place: '', time: '' })]);
+    open();
+    await user.click(button('Send to Discord'));
+    expect(discord.mock.calls[0]![0].embeds[0]).toMatchObject({
+      title: 'Next session: Sunken Temple',
+    });
+    expect(discord.mock.calls[0]![0].embeds[0].description).not.toContain('\n');
+    act(() => seed([meeting()]));
+    await user.click(button('Send to Discord'));
+    expect(discord.mock.calls[1]![0].embeds[0].description).toMatch(
+      /18:00\n4 h\nDiscord$/,
+    );
+    useDiscordSettings.getState().clear();
   });
 
   it('links past dates to the session log and copies the recap', async () => {

@@ -171,6 +171,14 @@ Filter behavior:
 - From tablet width up, a selected entry shows a Hide list / Show list button above its
   detail. Hiding the list gives the detail the full width; the choice lives under
   `fumble-sidebar` and the list always shows when no entry is selected.
+- From tablet width up the entry list sticks to the top of the window at full window
+  height and scrolls on its own, while the detail scrolls with the page, so there is only
+  one scroll bar for the entry. The list keeps its scroll position per category, also when
+  the route changes, brings the selected entry into view, and returns to the top only when
+  the browse page changes. The page returns to the top for every new entry.
+- Every element with its own scroll area that sits inside a sticky or other positioned
+  box must be `relative` itself. Otherwise absolutely positioned descendants, such as
+  `sr-only` labels, escape its clipping and stretch the page with empty space.
 - The catalog toolbar is one row at every width: Filters, the sort field filling the free
   space, the sort direction, active filter actions, and random entry.
 - A class progression adds the columns of every selected subclass that has its own table
@@ -239,6 +247,7 @@ with equal thickness on every side.
 - Native button type defaults to `button` through the shared component. Set `type="submit"`
   only in a form submission flow.
 - Icon-only controls need an accessible label and normally a tooltip through `title`.
+- Action rows above an entry show icons only below the `sm` breakpoint: wrap the visible text in `hidden sm:inline` and keep `aria-label` and `title` on the control, so the row stays on one line on a phone.
 - Disabled controls remain readable and use the shared disabled treatment.
 - Do not hide an essential action until hover. If a secondary card action is visually
   hidden on desktop, reveal it on `group-focus-within` and keep it visible on touch layouts.
@@ -300,6 +309,52 @@ with equal thickness on every side.
   minute and pauses with a warning when the copy on Drive changed on another device.
 - Delete copy from Drive uses a confirmation and leaves local data unchanged. Disconnect
   revokes the token.
+
+### Live session
+
+- Live session (`/live`) has a host panel and a join panel. A link with `?join=CODE`
+  puts the join panel first and fills in the code.
+- The host opens a room with one primary action. The open room shows the six-character
+  code in large monospace type, Copy player link, and Close room with the danger variant.
+  Closing asks for confirmation only while players are connected.
+- Connected players appear in a `FitTable` with HP, AC, conditions, and a named Disconnect
+  action. A player who has not sent a character yet reads as joining. Player rolls appear
+  newest first with the character name, the roll label, the result, and the time.
+- Players pick one of their party characters and type the code. Connecting, connected, and
+  error states replace the form with a status notice and Cancel or Disconnect.
+- Connected characters also appear in the Party panel of the DM Screen and in Add from
+  roster in Initiative, marked with a "live" label. They are not added to the DM's roster.
+- An Initiative row added from a character keeps its character id. While that character
+  is connected, its HP, maximum HP, AC, conditions, and concentration follow the player's
+  sheet; DM edits to those fields are replaced on the next update from the player.
+- The character sheet header has a Join live session link (`/live?character=ID`, which
+  selects the character). While the sheet's character is connected it reads Live in room
+  CODE and links to the session page.
+- In the Party Treasury, connected characters are recipients with a "live" label. Handing
+  out loot sends their share through the session instead of changing the DM's roster, and
+  the status names how many were sent and how many need the loot link instead.
+- A player who receives loot gets it added to the sheet at once and sees a status toast in
+  the place of the offline toast, with Open the sheet and Close.
+- Each connected player row has Sheet, Message, and Disconnect actions with accessible
+  names that include the character. Sheet opens a read-only `FormDialog` with the
+  portrait, combat values, conditions, abilities, skills and passives, spells and slots,
+  inventory with coins, features, and limited uses. It follows live changes and closes
+  when the player leaves.
+- Message opens a `FormDialog` with one labelled textarea (up to 1000 characters) and Send.
+  The player sees it in a status toast titled Message from the DM and in a Messages from
+  the DM list on the Live session page. Live toasts stack above each other.
+- HP and condition changes the DM makes in Initiative on a linked connected row go to the
+  player's sheet: damage uses temporary hit points first, and the player sees a status
+  toast naming the damage or healing. Changes that came from the player are not sent back.
+- Message all players appears under the player table once someone is connected and opens
+  the same message dialog for everyone at once.
+- A tab remembers its room for the session. After a reload the DM reopens the same code
+  and the player rejoins automatically. A player who loses the connection retries up to
+  six times with growing pauses, shown as a warning notice with the attempt number and
+  Cancel; closing the room, a full room, or a version mismatch end it without retrying.
+- Add to character in the Compendium also lists connected characters for items, with a
+  "live" label and a notice that the item goes straight to the player. The status says
+  whether it was sent; there is no sheet link for a connected character.
 
 ### Offline use
 
@@ -719,6 +774,20 @@ with equal thickness on every side.
   the Compendium adds the full item, otherwise a plain item with its name. The tab links
   to the crafting calculator.
 
+- Active effects open from an Effects button in the sheet status controls, in a
+  `FormDialog` rendered into `document.body` with a portal, because the sticky status
+  bar uses a backdrop filter that would otherwise trap the fixed overlay inside it. Ready-made effects come from one select with Add and turn on; New effect
+  opens an inline editor form with a name, a concentration checkbox, and up to ten
+  labelled change groups (applies to, ability, bonus, dice, roll). Ability, dice, and roll
+  fields appear only for targets that use them. Each effect row has an active checkbox,
+  a summary of its changes, and named Edit and Remove icon actions.
+- An active effect is a badge in the status bar with a named Turn off action. A
+  concentration effect works only while the character concentrates on its name; turning
+  it on starts that concentration, and the dialog marks it as not working otherwise.
+- Effects change AC (with the effect named in the breakdown), saving throws, ability
+  checks, skills and passives, initiative, walking speed, and weapon and spell attacks.
+  Effect dice and advantage or disadvantage are added only to rolls made from the sheet.
+
 ### Crafting and downtime
 
 - The calculator (`/crafting`, in the Player section) has a kind select (nonmagical item,
@@ -767,11 +836,11 @@ with equal thickness on every side.
 
 ### Reading settings
 
-- The sidebar controls above the navigation (search, content, language, reading) are full
-  width and left aligned: icon and label on the left, a chevron or shortcut on the right.
-- In the collapsed sidebar, the content and language lists open beside their button, to the
-  right of the sidebar and above the page, so they are never clipped.
-- The Reading button in the sidebar opens a dialog with radio groups for the font (default,
+- The sidebar controls above the navigation (search and language) are full width and left
+  aligned: icon and label on the left, a chevron or shortcut on the right.
+- In the collapsed sidebar, the language list opens beside its button, to the right of the
+  sidebar and above the page, so it is never clipped.
+- The Reading panel on Settings has radio groups for the font (default,
   Atkinson Hyperlegible, OpenDyslexic), text size (100 to 150%), and spacing. Settings live
   under `fumble-reading` and set `data-font`, `data-spacing`, and the root font size on
   `<html>`, so every rem-based size scales. Print views keep their own fonts and spacing.
@@ -981,6 +1050,116 @@ with equal thickness on every side.
   unarmed strike stands in when there are no weapons. The rating and calculator inputs are
   estimated from these numbers.
 
+### Party overview
+
+- `/dm/party` (not indexed) lists player characters (not the DM character) in roster
+  order, followed by characters of live session players that are not saved locally, marked
+  live and without a sheet link. A Folder select appears when characters have folders.
+- Each card shows the portrait, name, level and class, hit points with a labelled bar and
+  temporary hit points, a `Down` line with death saves at 0 hit points, AC, speed, spell save
+  DC (`-` without spellcasting), passive Perception, Insight, and Investigation, a labelled
+  status list (concentration, conditions, exhaustion, Heroic Inspiration), and languages.
+- The summary shows the number of characters, the average level, and the best passive
+  Perception. Add party to initiative adds the shown characters through the same builder as
+  the tracker's character picker (`characterCombatant`), skips ones already linked by
+  character id, and reports counts with a link to the tracker. Use in encounter calculator
+  replaces the encounter party with one group per level and opens the calculator.
+
+### Animated dice
+
+- Animated dice are off by default and switched on in Settings (`fumble-dice-animation`,
+  part of backups). Settings also has Try the animation, which plays a sample without
+  adding to the roll history. With `prefers-reduced-motion: reduce` nothing animates and
+  Settings says why.
+- `DiceAnimation` lives in the app layout and reacts only to rolls made after the page
+  loaded. It draws up to 12 dice as outlined shapes by die size (triangle d4, square d6,
+  diamond d8, kite d10, pentagon d12, hexagon d20, circle for others) with `+N` for the
+  rest. Faces change for 0.7 s while the dice tumble in, then show the real values and the
+  total; the overlay fades after about 2 s.
+- The overlay is `aria-hidden` and `pointer-events: none`: it never takes focus or clicks,
+  and the result is still announced by the roll dock or page as before. Dropped dice are
+  dimmed, a kept natural 20 uses the arcane color, and a kept natural 1 uses red.
+
+### 2014 vs 2024 comparisons
+
+- `src/features/compare/compare.ts` pairs a visible SRD entry from the 2024 Player's
+  Handbook (`XPHB`) with its hidden 2014 printing (`PHB`) through `otherVersions`, for
+  spells, classes, feats, species, and backgrounds. Only these pairs get a page, which keeps
+  the comparisons inside the same indexing rules as the compendium entries.
+- `/compare/:category/:id` (the 2024 id) shows the title `Name: D&D 2014 vs 2024`, a What
+  changed panel that lists each changed detail as a sentence and notes rewritten rules text,
+  a three column table (detail, 2014, 2024) with a Changed badge and the 2024 value in bold
+  for changed rows, both texts side by side (not for classes), and buttons to open each
+  version. Classes add one row per level with the feature names.
+- `/compare` lists the comparisons by category with a search field. Compendium entries in
+  a pair show Compare 2014 and 2024 in their action row. Comparison pages are prerendered
+  with the summary as text and are indexable only where both entries are translated.
+
+### Favorites and notes
+
+- Bookmarks live under `fumble-bookmarks`, keyed by `category/id`, with the entry name at
+  the time of saving, a favorite flag, a note of up to 5,000 characters, and the time of the
+  last change. A bookmark with no favorite and an empty note is removed. At most 2,000 are
+  kept; past that, adding shows an alert and existing ones stay editable.
+- An entry's action row has Add to favorites (a pressed toggle that reads In favorites) and
+  Add note while the entry has no note. The note panel sits under the action row: the note as
+  plain text with Edit note and Delete note, or a labelled text area with a character count,
+  Save, and Cancel. Notes are plain text; nothing is rendered as markup.
+- Favorite entries show a star with an accessible name in the compendium list.
+- The Favorites and notes page (`/favorites`, not indexed) groups bookmarks by category with
+  headings, sorted by name, with search over names and notes and All, Favorites, and With
+  notes chips. Remove asks for confirmation only when it would delete a note; Remove from
+  favorites keeps the note.
+
+### Character folders and tags
+
+- Characters keep one `folder` (up to 40 characters, empty for none) and `tags` (up to 12,
+  each up to 24 characters, unique without regard to case). Spaces are collapsed and commas
+  never appear inside a tag. Older characters read with an empty folder and no tags.
+- Each card on the character list has a Folder and tags button that opens a dialog: a folder
+  field that suggests existing folders, the tags as removable chips, and a tag field that
+  suggests existing tags and adds on Enter, comma separated. Save confirms with a status
+  message and returns focus to the card.
+- When any character has a folder and no folder filter is set, the list groups cards under
+  folder headings, sorted by name, with No folder last; the chosen sort applies inside each
+  group. A Folder select (All folders, each folder, No folder) and tag chips filter the list
+  and are kept in the address as `folder`, `unfiled`, and `tag`; unknown values are ignored.
+  Tags on a card are buttons that toggle the same tag filter. Reset filters clears them.
+
+### Experience points
+
+- Characters keep `xp`, a whole number from 0 to 99,999,999. Characters saved before XP
+  existed start at the threshold of their level, so the bar does not read as far behind.
+  Thresholds follow the 2024 Player's Handbook table in `XP_THRESHOLDS`.
+- The status bar shows XP as `current / next` with a small labelled progress bar for the
+  current level; at level 20 it shows the total alone. The DM character has no XP. The
+  value is a button that opens a dialog with one amount field and Add, Subtract, and Set as
+  total; Enter adds. Totals never go below 0.
+- When the XP reaches the next threshold, a primary Level up button with the reached level
+  appears with the status controls and opens the level up dialog. Leveling never changes
+  XP, and XP never changes the level on its own.
+- The encounter calculator's Award XP to characters button is enabled once the encounter
+  has known XP. Its dialog lists player characters, all checked, with their current XP,
+  and splits the total evenly, rounding down. A status line confirms the award.
+
+### Virtual tabletop export
+
+- Export to Foundry VTT or Roll20 sits in a character sheet's export menu and as a button
+  in the monster builder. It opens a dialog with one panel per tabletop: numbered import
+  steps and a download button. Files are named `<name>-foundry.json` and
+  `<name>-roll20.json` with the name reduced to ASCII letters, digits, and dashes.
+- The Foundry file is an actor for the D&D Fifth Edition system (`character` or `npc`).
+  Classes, subclasses, species, background, features, spells, and items become embedded
+  items; Armor Class is flat; text the system keeps as lists (languages, proficiencies,
+  defenses) goes into the custom fields. Monster speeds and senses are read from the
+  builder text in English or Polish.
+- The Roll20 file is the VTT Enhancement Suite format (`schema_version` 2) for the
+  D&D 5E by Roll20 sheet: plain attributes plus repeating rows for traits, spells,
+  inventory, and NPC sections. The dialog says that the extension and the 2014 sheet are
+  needed, since Roll20 has no built-in import.
+- The character download waits for the spell list so spell schools and descriptions come
+  along. Nothing is sent anywhere; the files only download.
+
 ### Print views
 
 - Print views use the Homebrewery look on a white page: the fonts in
@@ -1096,6 +1275,91 @@ with equal thickness on every side.
   the text follows the language. Results are panels of labeled lines with indented
   follow-up rolls. Copy as text and Add to character notes (appended after a blank line)
   share the same plain text.
+
+### Light theme
+
+- Themes are Dark (default), Light, and Like the system, kept under `fumble-theme`.
+  `public/theme.js` sets `data-theme` on `<html>` before the first paint, and the theme
+  store keeps it in sync and follows the system setting when that option is chosen.
+- The light theme only overrides color tokens on `:root[data-theme='light']`: the ink scale
+  is inverted (950 is the page background, 50 the strongest text), and arcane, ember, and
+  the status colors used for text move to darker shades. Components keep using the same
+  token names and never check the theme.
+- Text on tinted backgrounds uses `text-ink-50`, not `text-white`; `text-white` is only for
+  text on solid arcane buttons and highlights, which stay the same in both themes.
+- Damage badges mix their accent with black in the light theme so the label stays readable.
+
+### Sidebar and settings
+
+- The sidebar holds only the brand and three controls above the navigation: search, the
+  language switcher, and the theme switcher. Nothing else is added there; other global
+  choices live on Settings.
+- Settings (`/settings`, Utilities) is a reading page of panels: content edition (radio
+  group), campaign in use (campaign switcher and a Manage campaigns link), reading (font,
+  size, spacing, preview, and reset inline), and Install Fumble.
+- Install Fumble always explains the benefit and shows the matching state: installed, the
+  install button for browsers with a one-click prompt, the Safari steps on iPhone and iPad,
+  or the browser menu instructions elsewhere.
+- Compendium pages show one muted line with the edition and campaign in use and a Change
+  link to Settings, because both decide what the lists show.
+
+### Guides and premade characters
+
+- Guide articles live in `src/features/guides/articles.ts` (slug, section keys, links, and
+  call to action buttons) with their text under `guides.articles.<slug>` in both
+  dictionaries. `/guides/:slug` renders the title, intro, an In short summary panel, a
+  numbered table of contents with anchors, the sections, an optional link under each
+  section, a call to action panel, and More guides. A block of lines starting with `- ` in a
+  guide text renders as a list. Every article is prerendered and listed in the sitemap as an
+  article with `/guides` as its parent. To add a guide, add its entry to `GUIDE_ARTICLES`
+  and its texts in both languages; the tests check that every key exists.
+- Guides are reading pages (`page-shell-reading`): title, intro, a panel with the numbered
+  step list as anchor links, then one section per step with paragraphs and an optional
+  link to the related tool, a list of common mistakes, and a closing panel with primary
+  and secondary links. Guide text lives in the dictionaries with paragraphs separated by
+  a blank line.
+- Premade characters (`/premade-characters`) has a quiz panel with one `ToggleChip` group
+  per question (clicking the active chip clears it) and a polite live region with the top
+  three matches, then the full grid of `catalog-card` links.
+- A premade page shows badges for style and complexity, the concept, a panel with the
+  primary Use this character button and its hint, ability tiles, skills, spell badges that
+  link to the Compendium, and the tips as a list. Using it fills the character creator
+  draft and opens the last step; a draft in progress is replaced only after a confirm.
+- Guides, the premade list, and every premade page are prerendered in both languages.
+
+### Campaigns
+
+- Campaigns (`/campaigns`, Campaign section) shows the campaign in use in a panel with New
+  campaign, then Your campaigns and Example campaigns as card grids. A card has the name,
+  a one-line summary (edition, sources, Fumble extras, blocked entries, multiclassing), the
+  notes, and actions: Use or Stop using, then Edit, Share, and Delete for your own, or
+  Browse its content and Copy as my own for examples. Deleting offers Undo.
+- The editor is a form dialog: name and rules edition, notes, then fieldsets for sources
+  (Every source or Only the sources I choose, with a search field and one collapsible group
+  per 2024 books, 2014 books, adventures, and Unearthed Arcana, each with Select all and
+  Clear), Fumble extras (campaign checkboxes, then content types), rules, and the blocked
+  entries list with an icon button to unblock.
+- The campaign switcher on Settings is a listbox of No campaign, your campaigns, and the
+  examples, with a Manage campaigns link at the end.
+- The campaign in use filters every catalog through `applyContentMode` with
+  `useContentFilter()`. Entries already chosen (in a sheet, the creator draft, a spellbook,
+  or the open Compendium entry) stay available. Own homebrew is never filtered by source.
+- A Compendium entry shows Block in the campaign in use (ghost button, `aria-pressed`) only
+  for your own campaign, never for examples, homebrew, or Fumble extras.
+
+### Discord webhooks
+
+- Discord (`/discord`, Utilities) explains the setup in numbered steps, then has a
+  password-type field for the webhook URL, a name field, Save, Send test, and a danger
+  Disconnect that asks first. Only Discord webhook addresses are accepted; feedback
+  appears in one status line, errors as alerts.
+- Event toggles are checkbox rows with a title and one sentence, inside a fieldset that
+  is disabled until a webhook is saved. Automatic posts are sent only while the tab is
+  in front and never mention anyone.
+- `DiscordShareButton` adds Send to Discord next to Copy or Share where content is worth
+  posting. It renders nothing without a webhook and reports the result next to the
+  button.
+- The webhook is kept under `fumble.discord`, so it stays out of backups and Drive sync.
 
 ### Action menus
 

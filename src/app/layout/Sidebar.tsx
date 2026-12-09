@@ -11,8 +11,7 @@ import { stripLocale } from '@/i18n/pathUtils';
 import { Link, NavLink } from '@/i18n/path';
 import { useT } from '@/i18n/useT';
 import { LanguageSwitcher } from '@/features/ui/LanguageSwitcher';
-import { ContentModeSwitcher } from '@/features/ui/ContentModeSwitcher';
-import { ReadingSettings } from '@/features/ui/ReadingSettings';
+import { ThemeSwitcher } from '@/features/ui/ThemeSwitcher';
 import { Logo } from '@/features/ui/Logo';
 import { GlobalSearch } from '@/features/search/GlobalSearch';
 import { useSidebarStore } from '@/features/ui/sidebarStore';
@@ -42,6 +41,9 @@ export function Sidebar({ onNavigate, collapsible = true }: SidebarProps) {
   return (
     <nav
       aria-label={t('common.primaryNav')}
+      onScroll={(event) => {
+        if (event.currentTarget.scrollLeft) event.currentTarget.scrollLeft = 0;
+      }}
       className={[
         'flex h-full flex-col gap-1 overflow-y-auto overflow-x-hidden py-4',
         showLabels ? '' : 'items-center',
@@ -85,15 +87,11 @@ export function Sidebar({ onNavigate, collapsible = true }: SidebarProps) {
       </div>
 
       <div className={showLabels ? 'mb-2 px-4' : 'mb-2 px-2'}>
-        <ContentModeSwitcher compact={!showLabels} />
-      </div>
-
-      <div className={showLabels ? 'mb-2 px-4' : 'mb-2 px-2'}>
         <LanguageSwitcher compact={!showLabels} />
       </div>
 
       <div className={showLabels ? 'mb-4 px-4' : 'mb-4 px-2'}>
-        <ReadingSettings compact={!showLabels} />
+        <ThemeSwitcher compact={!showLabels} />
       </div>
 
       <NavLink

@@ -177,6 +177,8 @@ export function summarizeBackup(backup: FumbleBackup): BackupSummary {
         'fumble-locale',
         'fumble-sidebar',
         'fumble-content-mode',
+        'fumble-theme',
+        'fumble-dice-animation',
         'fumble-sheet-layout',
         'fumble-homebrew-visibility',
         SOUND_EFFECTS_KEY,

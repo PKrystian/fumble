@@ -4,6 +4,10 @@ import { fumbleStorage } from '@/features/storage/safeStorage';
 
 export type ContentMode = '2024' | '2014' | 'all';
 
+export function contentModeLabel(mode: ContentMode): string {
+  return `content.${mode === 'all' ? 'all' : `e${mode}`}`;
+}
+
 interface ContentModeState {
   mode: ContentMode;
   setMode: (mode: ContentMode) => void;

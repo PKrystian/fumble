@@ -2,16 +2,12 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { FumbleHomebrewPage } from './FumbleHomebrewPage';
-import { useFumbleHomebrewStore } from './fumbleHomebrewStore';
+import { setExtras } from '@/features/campaign/testCampaign';
 
 describe('FumbleHomebrewPage', () => {
   beforeEach(() => {
     localStorage.clear();
-    useFumbleHomebrewStore.setState({
-      showInCompendium: false,
-      compendiumCampaigns: null,
-      compendiumCategories: null,
-    });
+    setExtras(false);
   });
 
   it('renders the campaign homebrew library as its own page', () => {

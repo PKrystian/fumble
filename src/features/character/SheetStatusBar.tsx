@@ -1,16 +1,45 @@
-import { X } from 'lucide-react';
-import { ToggleChip } from '@/features/ui/primitives';
+import { useState } from 'react';
+import { createPortal } from 'react-dom';
+import { Sparkles, X } from 'lucide-react';
+import { Button, ToggleChip } from '@/features/ui/primitives';
 import { Link } from '@/i18n/path';
 import { useT } from '@/i18n/useT';
-import { armorClass, effectiveMaxHp, initiativeBonus } from './model';
+import {
+  activeEffects,
+  armorClass,
+  effectiveMaxHp,
+  initiativeBonus,
+  isDmCharacter,
+  walkingSpeed,
+} from './model';
+import { EffectsDialog } from './EffectsDialog';
+import { setEffectActive } from './effects';
 import { RollValue, type SectionProps } from './sections';
 import { RollModeChips } from './tabs';
 import { useSheetRoll } from './rolls';
+import { LevelUpReady, XpTracker } from './XpTracker';
 
-function StatusControls({ character, update }: SectionProps) {
+type StatusBarProps = SectionProps & { onLevelUp?: (() => void) | undefined };
+
+function StatusControls({ character, update, onLevelUp }: StatusBarProps) {
   const { t } = useT();
+  const [open, setOpen] = useState(false);
   return (
     <>
+      {onLevelUp && <LevelUpReady character={character} onLevelUp={onLevelUp} />}
+      <Button size="sm" onClick={() => setOpen(true)}>
+        <Sparkles size={14} aria-hidden="true" />
+        {t('character.effects.open')}
+      </Button>
+      {open &&
+        createPortal(
+          <EffectsDialog
+            character={character}
+            update={update}
+            onClose={() => setOpen(false)}
+          />,
+          document.body,
+        )}
       <ToggleChip
         active={character.inspiration}
         onClick={() => update({ inspiration: !character.inspiration })}
@@ -28,7 +57,14 @@ function ActiveEffects({ character, update }: SectionProps) {
   const form = character.companions.find(
     (companion) => companion.id === character.activeForm && companion.kind === 'form',
   );
-  if (!concentration && conditionIds.length === 0 && exhaustion === 0 && !form)
+  const effects = activeEffects(character);
+  if (
+    !concentration &&
+    conditionIds.length === 0 &&
+    exhaustion === 0 &&
+    !form &&
+    effects.length === 0
+  )
     return null;
   const link = 'rounded-full hover:text-arcane-200';
   return (
@@ -72,6 +108,20 @@ function ActiveEffects({ character, update }: SectionProps) {
           </button>
         </li>
       )}
+      {effects.map((effect) => (
+        <li key={effect.id} className="badge border-arcane-500 pr-0.5 text-arcane-200">
+          <span>{effect.name}</span>
+          <button
+            type="button"
+            className="inline-flex size-6 items-center justify-center rounded-full hover:bg-ink-800"
+            aria-label={t('character.effects.end', { name: effect.name })}
+            title={t('character.effects.end', { name: effect.name })}
+            onClick={() => update(setEffectActive(character, effect.id, false))}
+          >
+            <X size={12} aria-hidden="true" />
+          </button>
+        </li>
+      ))}
       {conditionIds.map((id) => (
         <li key={id} className="badge border-ember-500 text-ember-200">
           <Link to={`/compendium/conditions/${id}`} className={link}>
@@ -90,7 +140,7 @@ function ActiveEffects({ character, update }: SectionProps) {
   );
 }
 
-export function SheetStatusBar({ character, update }: SectionProps) {
+export function SheetStatusBar({ character, update, onLevelUp }: StatusBarProps) {
   const { t } = useT();
   const { rollCheck } = useSheetRoll(character, t('character.unnamed'));
   const initiative = initiativeBonus(character);
@@ -125,7 +175,9 @@ export function SheetStatusBar({ character, update }: SectionProps) {
                 label={t('character.sheet.combat.initiative')}
                 bonus={initiative}
                 onRoll={() =>
-                  rollCheck(t('character.sheet.combat.initiative'), initiative)
+                  rollCheck(t('character.sheet.combat.initiative'), initiative, {
+                    target: 'initiative',
+                  })
                 }
               />
             </dd>
@@ -133,17 +185,20 @@ export function SheetStatusBar({ character, update }: SectionProps) {
           <div className="flex items-baseline gap-1.5">
             <dt className="field-label">{t('character.sheet.combat.walk')}</dt>
             <dd className="tabular-nums text-ink-50">
-              {t('character.sheet.speedValue', { speed: character.speed.walk })}
+              {t('character.sheet.speedValue', { speed: walkingSpeed(character) })}
             </dd>
           </div>
+          {!isDmCharacter(character) && (
+            <XpTracker character={character} update={update} />
+          )}
         </dl>
         <ActiveEffects character={character} update={update} />
         <div className="hidden flex-wrap items-center gap-2 lg:flex">
-          <StatusControls character={character} update={update} />
+          <StatusControls character={character} update={update} onLevelUp={onLevelUp} />
         </div>
       </section>
       <div className="mb-4 flex flex-wrap items-center gap-2 lg:hidden">
-        <StatusControls character={character} update={update} />
+        <StatusControls character={character} update={update} onLevelUp={onLevelUp} />
       </div>
     </>
   );

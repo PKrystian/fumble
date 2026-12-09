@@ -17,6 +17,7 @@ import {
   spellSaveDc,
 } from '@/features/character/model';
 import { useCharacterStore } from '@/features/character/store';
+import { useLiveCharacters } from '@/features/live/hostStore';
 import { conditionSummary } from '@/features/character/conditionSummary';
 import { applyContentMode } from '@/features/compendium/contentFilter';
 import { EntryRenderer } from '@/features/compendium/EntryRenderer';
@@ -29,7 +30,7 @@ import { sortCombatants } from '@/features/initiative/model';
 import { useInitiativeStore } from '@/features/initiative/store';
 import { tableDice, diceLabel } from '@/features/tables/model';
 import { useTablesStore } from '@/features/tables/store';
-import { useContentModeStore } from '@/features/ui/contentModeStore';
+import { useContentFilter } from '@/features/campaign/store';
 import {
   Button,
   IconButton,
@@ -96,7 +97,7 @@ export function InitiativeWidget() {
             key={combatant.id}
             aria-current={combatant.id === turnId ? 'true' : undefined}
             className={`grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-2 rounded-lg px-2 py-1 text-sm ${
-              combatant.id === turnId ? 'bg-arcane-950 text-white' : 'text-ink-200'
+              combatant.id === turnId ? 'bg-arcane-950 text-ink-50' : 'text-ink-200'
             }`}
           >
             <span className="font-semibold tabular-nums">
@@ -138,8 +139,9 @@ export function PartyWidget() {
     const character = characters[id];
     return character && !isDmCharacter(character) ? [character] : [];
   });
+  const live = useLiveCharacters().filter((character) => !characters[character.id]);
 
-  if (!party.length)
+  if (!party.length && !live.length)
     return (
       <p className="text-sm text-ink-400">
         {t('dmScreen.party.empty')}{' '}
@@ -201,12 +203,21 @@ export function PartyWidget() {
           </tr>
         </thead>
         <tbody>
-          {party.map((character) => (
+          {[...party, ...live].map((character) => (
             <tr key={character.id}>
               <th scope="row" className="text-left font-semibold">
-                <Link to={`/character/${character.id}`} className="document-link">
-                  {character.name.trim() || t('character.unnamed')}
-                </Link>
+                {live.includes(character) ? (
+                  <>
+                    {character.name.trim() || t('character.unnamed')}
+                    <span className="ml-2 text-xs font-normal text-arcane-300">
+                      {t('live.badge')}
+                    </span>
+                  </>
+                ) : (
+                  <Link to={`/character/${character.id}`} className="document-link">
+                    {character.name.trim() || t('character.unnamed')}
+                  </Link>
+                )}
                 {conditionSummary(character, t) && (
                   <span className="block text-xs font-normal text-ember-400">
                     {conditionSummary(character, t)}
@@ -295,7 +306,7 @@ export function DiceWidget() {
 export function ConditionsWidget() {
   const { t, locale } = useT();
   const { status, data, retry } = useLocalizedData(loadConditions);
-  const mode = useContentModeStore((state) => state.mode);
+  const mode = useContentFilter();
   const [selected, setSelected] = useState('');
   const collator = new Intl.Collator(locale, { sensitivity: 'base' });
   const conditions = applyContentMode(data ?? [], mode)
@@ -379,7 +390,7 @@ function PinnedEntry({ widget, pin }: { widget: ScreenWidget; pin: Pin }) {
 
 export function ReferenceWidget({ widget }: { widget: ScreenWidget }) {
   const { t, locale } = useT();
-  const mode = useContentModeStore((state) => state.mode);
+  const mode = useContentFilter();
   const [query, setQuery] = useState('');
   const index = useLocalizedData(loadReferenceIndex);
   const pins = widget.pins ?? [];

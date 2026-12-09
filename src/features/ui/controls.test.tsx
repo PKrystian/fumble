@@ -3,7 +3,6 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { alertDialog, confirmDialog, useDialogStore } from './confirmStore';
 import { ConfirmDialog } from './ConfirmDialog';
-import { ContentModeSwitcher } from './ContentModeSwitcher';
 import { useContentModeStore } from './contentModeStore';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Lightbox } from './Lightbox';
@@ -47,32 +46,15 @@ describe('UI controls', () => {
     expect(screen.getByTestId('location')).toHaveTextContent('/pl/compendium/spells/');
   });
 
-  it('closes language and content menus with Escape or outside clicks', () => {
-    renderAt(
-      <>
-        <LanguageSwitcher compact />
-        <ContentModeSwitcher compact />
-      </>,
-    );
+  it('closes the language menu with Escape', () => {
+    renderAt(<LanguageSwitcher compact />);
     fireEvent.click(screen.getByRole('button', { name: 'Change language' }));
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByRole('listbox', { name: 'Language' })).toBeNull();
-
-    fireEvent.click(screen.getByRole('button', { name: 'Content edition' }));
-    fireEvent.keyDown(window, { key: 'Escape' });
-    expect(screen.queryByRole('listbox', { name: 'Content edition' })).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Content edition' }));
-    fireEvent.click(document.body);
-    expect(screen.queryByRole('listbox', { name: 'Content edition' })).toBeNull();
   });
 
   it('keeps menus open for inside clicks and unrelated keys', () => {
-    renderAt(
-      <>
-        <LanguageSwitcher />
-        <ContentModeSwitcher />
-      </>,
-    );
+    renderAt(<LanguageSwitcher />);
     fireEvent.click(screen.getByRole('button', { name: 'Change language' }));
     const languageMenu = screen.getByRole('listbox', { name: 'Language' });
     fireEvent.click(languageMenu);
@@ -80,19 +62,6 @@ describe('UI controls', () => {
     expect(languageMenu).toBeVisible();
     fireEvent.click(screen.getByRole('option', { name: 'English' }));
     expect(screen.getByTestId('location')).toHaveTextContent('/');
-
-    fireEvent.click(screen.getByRole('button', { name: 'Content edition' }));
-    const contentMenu = screen.getByRole('listbox', { name: 'Content edition' });
-    fireEvent.click(contentMenu);
-    fireEvent.keyDown(window, { key: 'Enter' });
-    expect(contentMenu).toBeVisible();
-  });
-
-  it('changes the selected content edition', () => {
-    renderAt(<ContentModeSwitcher />);
-    fireEvent.click(screen.getByRole('button', { name: 'Content edition' }));
-    fireEvent.click(screen.getByRole('option', { name: 'D&D 2014 only' }));
-    expect(useContentModeStore.getState().mode).toBe('2014');
   });
 
   it('renders and resolves confirmation and alert dialogs', async () => {

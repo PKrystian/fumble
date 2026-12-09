@@ -5,6 +5,7 @@ import type { CompendiumEntryBase } from '@/data/compendium/types';
 import { createCharacter, type Character } from '@/features/character/model';
 import { useCharacterStore } from '@/features/character/store';
 import type { LootResult } from '@/features/dm/lootData';
+import { useDiscordSettings } from '@/features/discord/settings';
 import { ConfirmDialog } from '@/features/ui/ConfirmDialog';
 import { useDialogStore } from '@/features/ui/confirmStore';
 import { TREASURY_ITEM_LIMIT, emptyTreasury, noCoins } from './model';
@@ -13,6 +14,11 @@ import { useTreasuryStore } from './store';
 import { TreasuryPage } from './TreasuryPage';
 
 vi.mock('@/seo/useSeo', () => ({ useSeo: vi.fn() }));
+const discord = vi.hoisted(() => vi.fn());
+vi.mock('@/features/discord/webhook', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/features/discord/webhook')>()),
+  sendToDiscord: discord,
+}));
 vi.mock('@/features/character/CompendiumPicker', () => ({
   CompendiumPicker: ({
     label,
@@ -210,6 +216,10 @@ describe('TreasuryPage defaults', () => {
         },
       ],
     });
+    discord.mockReset();
+    useDiscordSettings
+      .getState()
+      .setUrl('https://discord.com/api/webhooks/123456/abcdefghijklmnopqrstuvwxyz');
     mount();
     const select = screen.getByRole('combobox', { name: 'Rope goes to' });
     fireEvent.change(select, { target: { value: mira.id } });
@@ -223,6 +233,11 @@ describe('TreasuryPage defaults', () => {
     await answer(true);
     expect(useCharacterStore.getState().characters[mira.id]!.currency.gp).toBe(3);
     expect(screen.queryByText('Unnamed entry removed from the treasury.')).toBeNull();
+    expect(discord.mock.calls[0]![0].embeds[0]).toMatchObject({
+      title: 'Loot handed out',
+    });
+    expect(discord.mock.calls[0]![0].embeds[0].description).toContain('Mira');
+    useDiscordSettings.getState().clear();
   });
 });
 

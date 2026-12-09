@@ -107,6 +107,9 @@ export function SharePage() {
           {state.entry.kind === 'monster' && (
             <p className="notice notice-warning text-sm">{t('share.monsterReplace')}</p>
           )}
+          {state.entry.kind === 'campaign' && (
+            <p className="notice text-sm">{t('share.campaignActivate')}</p>
+          )}
           {state.entry.kind === 'schedule' && (
             <p className="notice text-sm">{t('share.scheduleMerge')}</p>
           )}

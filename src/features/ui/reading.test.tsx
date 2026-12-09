@@ -11,10 +11,10 @@ import {
   useReadingStore,
 } from './readingStore';
 
-function mount(compact = false) {
+function mount() {
   render(
     <MemoryRouter>
-      <ReadingSettings compact={compact} />
+      <ReadingSettings />
     </MemoryRouter>,
   );
 }
@@ -47,11 +47,9 @@ describe('reading settings', () => {
     expect(root.style.fontSize).toBe('');
   });
 
-  it('changes and resets the settings from the dialog', async () => {
+  it('changes and resets the settings', async () => {
     mount();
-    fireEvent.click(screen.getByRole('button', { name: 'Reading settings' }));
-    expect(screen.getByRole('dialog', { name: 'Reading settings' })).toBeInTheDocument();
-    expect(screen.getByLabelText('Default')).toHaveFocus();
+    expect(screen.getByLabelText('Default')).toBeChecked();
     fireEvent.click(screen.getByLabelText('Atkinson Hyperlegible'));
     fireEvent.click(screen.getByLabelText('150%'));
     fireEvent.click(screen.getByLabelText('Wider letters and lines'));
@@ -64,15 +62,9 @@ describe('reading settings', () => {
     expect(JSON.parse(localStorage.getItem(READING_KEY)!).state.size).toBe(150);
     fireEvent.click(screen.getByRole('button', { name: 'Restore defaults' }));
     expect(useReadingStore.getState().font).toBe('default');
-    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
-    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('shows an icon button when compact and follows other tabs', async () => {
-    mount(true);
-    expect(
-      screen.getByRole('button', { name: 'Reading settings' }),
-    ).not.toHaveTextContent('Reading');
+  it('follows other tabs', async () => {
     const rehydrate = vi.spyOn(useReadingStore.persist, 'rehydrate');
     localStorage.setItem(
       READING_KEY,

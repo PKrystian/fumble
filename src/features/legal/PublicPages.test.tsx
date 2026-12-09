@@ -135,7 +135,7 @@ describe('public documents', () => {
         expect(document.querySelector('footer')).not.toBeNull();
         expect(main.textContent).not.toContain('[[');
         expect(main.textContent!.length).toBeGreaterThan(600);
-        if (page === 'connections') expect(main.querySelectorAll('dl')).toHaveLength(7);
+        if (page === 'connections') expect(main.querySelectorAll('dl')).toHaveLength(9);
         if (page === 'contact')
           expect(main.querySelectorAll('a').length).toBeGreaterThan(6);
       }

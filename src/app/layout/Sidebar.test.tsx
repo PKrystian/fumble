@@ -8,11 +8,6 @@ vi.mock('@/features/search/GlobalSearch', () => ({
     <span>{compact ? 'Compact search' : 'Full search'}</span>
   ),
 }));
-vi.mock('@/features/ui/ContentModeSwitcher', () => ({
-  ContentModeSwitcher: ({ compact }: { compact: boolean }) => (
-    <span>{compact ? 'Compact content' : 'Full content'}</span>
-  ),
-}));
 vi.mock('@/features/ui/LanguageSwitcher', () => ({
   LanguageSwitcher: ({ compact }: { compact: boolean }) => (
     <span>{compact ? 'Compact language' : 'Full language'}</span>
@@ -35,6 +30,9 @@ describe('Sidebar', () => {
       '/',
     );
     expect(screen.getByText('Full search')).toBeInTheDocument();
+    expect(screen.getByText('Full language')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Change theme' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Campaign|Reading|Install/ })).toBeNull();
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute(
       'aria-current',
       'page',
@@ -52,11 +50,23 @@ describe('Sidebar', () => {
     useSidebarStore.setState({ collapsed: true });
     renderSidebar(<Sidebar collapsible={false} onNavigate={onNavigate} />, '/dice/');
     expect(screen.getByText('Full language')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Change theme' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /sidebar/i })).toBeNull();
     fireEvent.click(screen.getByRole('link', { name: 'Return to home page' }));
     expect(onNavigate).toHaveBeenCalledTimes(1);
     fireEvent.click(screen.getByRole('link', { name: 'Home' }));
     expect(onNavigate).toHaveBeenCalledTimes(2);
+  });
+
+  it('never stays scrolled sideways', () => {
+    renderSidebar(<Sidebar />);
+    const nav = screen.getByRole('navigation', { name: 'Primary' });
+    nav.scrollLeft = 12;
+    fireEvent.scroll(nav);
+    expect(nav.scrollLeft).toBe(0);
+    nav.scrollTop = 40;
+    fireEvent.scroll(nav);
+    expect(nav.scrollTop).toBe(40);
   });
 
   it('marks the current page without an edge strip', () => {

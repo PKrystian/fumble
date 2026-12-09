@@ -5,7 +5,7 @@ import { useT } from '@/i18n/useT';
 import {
   ABILITY_KEYS,
   SKILLS,
-  abilityModifier,
+  abilityCheckBonus,
   formatModifier,
   initiativeBonus,
   savingThrowBonus,
@@ -17,7 +17,13 @@ import { Panel, TextArea, TextField } from './fields';
 import type { SectionProps } from './sections';
 import { AddButton, RemoveButton, RemovedNotice } from './rows';
 import { focusNewRow, useRowRemoval } from './rowRemoval';
-import { ROLL_MODES, ROLL_MODE_KEYS, useSheetRoll, useSheetRollMode } from './rolls';
+import {
+  ROLL_MODES,
+  ROLL_MODE_KEYS,
+  useSheetRoll,
+  useSheetRollMode,
+  type RollKind,
+} from './rolls';
 import { SpellsTab } from './SpellsTab';
 import { InventoryTab } from './InventoryTab';
 import { FeaturesTab } from './FeaturesTab';
@@ -197,6 +203,7 @@ function RollsTab({ character }: { character: Character }) {
         <RollButton
           label={t('character.sheet.combat.initiative')}
           bonus={initiativeBonus(character)}
+          kind={{ target: 'initiative' }}
           onRoll={rollCheck}
         />
       </RollGroup>
@@ -208,7 +215,8 @@ function RollsTab({ character }: { character: Character }) {
             label={t('character.sheet.checkLabel', {
               ability: t(`character.sheet.abilities.${key}`),
             })}
-            bonus={abilityModifier(character.abilities[key])}
+            bonus={abilityCheckBonus(character, key)}
+            kind={{ target: 'check', ability: key }}
             onRoll={rollCheck}
           />
         ))}
@@ -222,6 +230,7 @@ function RollsTab({ character }: { character: Character }) {
               ability: t(`character.sheet.abilities.${key}`),
             })}
             bonus={savingThrowBonus(character, key)}
+            kind={{ target: 'save', ability: key }}
             onRoll={rollCheck}
           />
         ))}
@@ -233,6 +242,7 @@ function RollsTab({ character }: { character: Character }) {
             key={skill.id}
             label={t(`character.sheet.skillNames.${skill.id}`)}
             bonus={skillBonus(character, skill)}
+            kind={{ target: 'check', ability: skill.ability }}
             onRoll={rollCheck}
           />
         ))}
@@ -253,14 +263,16 @@ function RollGroup({ title, children }: { title: string; children: ReactNode }) 
 function RollButton({
   label,
   bonus,
+  kind,
   onRoll,
 }: {
   label: string;
   bonus: number;
-  onRoll: (label: string, bonus: number) => void;
+  kind: RollKind;
+  onRoll: (label: string, bonus: number, kind: RollKind) => void;
 }) {
   return (
-    <Button size="sm" onClick={() => onRoll(label, bonus)}>
+    <Button size="sm" onClick={() => onRoll(label, bonus, kind)}>
       {label}
       <span className="font-mono tabular-nums text-arcane-300">
         {formatModifier(bonus)}

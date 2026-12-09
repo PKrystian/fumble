@@ -1,13 +1,22 @@
 import { DetailPresentation } from '@/features/ui/detailPresentationContext';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
+  GitCompare,
   IdCard,
   PanelLeftClose,
   PanelLeftOpen,
   Printer,
   SquareStack,
+  Star,
 } from 'lucide-react';
 import {
   type CategoryFilter,
@@ -47,15 +56,14 @@ import {
   fumbleParentClassId,
   isFumbleHomebrew,
 } from '@/features/homebrew/fumbleHomebrew';
-import {
-  useFumbleHomebrewStore,
-  useFumbleVisible,
-} from '@/features/homebrew/fumbleHomebrewStore';
+import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
+import { useContentFilter } from '@/features/campaign/store';
+import { CampaignBlockButton } from '@/features/campaign/CampaignBlockButton';
+import { ContentStatus } from '@/features/settings/ContentStatus';
 import { getBook } from '@/features/books/data';
 import { bookAnchorHash } from '@/features/books/readerAnchor';
 import { NotFoundPage } from '@/features/NotFoundPage';
 import { useLightbox } from '@/features/ui/lightboxStore';
-import { useContentModeStore } from '@/features/ui/contentModeStore';
 import { useSidebarStore } from '@/features/ui/sidebarStore';
 import { OriginalName } from '@/features/ui/OriginalName';
 import { Link, Navigate } from '@/i18n/path';
@@ -77,6 +85,17 @@ import type { ClassEntry, MonsterEntry, SpellEntry } from '@/data/compendium/typ
 import { BestiaryInitiativeAction } from '@/features/initiative/BestiaryInitiativeDialog';
 import { AddToSpellbook } from '@/features/spellbook/AddToSpellbook';
 import { AddToCharacter } from '@/features/character/AddToCharacter';
+import {
+  EntryNote,
+  FavoriteButton,
+  NoteButton,
+} from '@/features/bookmarks/BookmarkControls';
+import { useFavoriteIds } from '@/features/bookmarks/store';
+import {
+  comparePairFor,
+  isCompareCategory,
+  type ComparableItem,
+} from '@/features/compare/compare';
 import type { CompendiumKind } from '@/features/character/compendiumRows';
 
 const ADD_TO_CHARACTER = new Set<string>([
@@ -100,6 +119,19 @@ function categoryLabel(category: CompendiumCategory, t: (key: string) => string)
 
 const NO_FILTERS: CategoryFilter[] = [];
 const LIST_PAGE_SIZE = 200;
+const LIST_SCROLL = new Map<string, number>();
+
+function centerInside(container: HTMLElement, item: HTMLElement, axis: 'x' | 'y') {
+  const box = container.getBoundingClientRect();
+  const rect = item.getBoundingClientRect();
+  if (axis === 'x') {
+    if (rect.left >= box.left && rect.right <= box.right) return;
+    container.scrollLeft += rect.left - box.left - (box.width - rect.width) / 2;
+    return;
+  }
+  if (rect.top >= box.top && rect.bottom <= box.bottom) return;
+  container.scrollTop += rect.top - box.top - (box.height - rect.height) / 2;
+}
 
 const LEGACY_ENTRY_ALIASES: Record<string, string> = {
   'items/danoth-s-visor': 'items/danoth-s-visor-dormant',
@@ -120,6 +152,7 @@ function CompendiumLandingPage() {
         <p className="mt-2 max-w-3xl text-ink-300">
           {t('seo.pageDescriptions.compendium')}
         </p>
+        <ContentStatus />
       </header>
       <nav aria-label={t('compendium.categoriesNav')}>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -178,9 +211,9 @@ function CompendiumBrowser({
   const categoryNavRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   useEffect(() => {
-    categoryNavRef.current
-      ?.querySelector<HTMLElement>('[aria-current="page"]')
-      ?.scrollIntoView({ block: 'nearest', inline: 'center' });
+    const nav = categoryNavRef.current;
+    const chip = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (nav && chip) centerInside(nav, chip, 'x');
   }, [categoryId]);
   const filters = category.filters ?? NO_FILTERS;
   const { params, update } = useUrlSearchState();
@@ -190,6 +223,7 @@ function CompendiumBrowser({
   const queryUpdateTimerRef = useRef<number | null>(null);
   const updateRef = useRef(update);
   const [retryKey, setRetryKey] = useState(0);
+  const [noteEditing, setNoteEditing] = useState<string | null>(null);
   updateRef.current = update;
 
   useEffect(() => {
@@ -305,6 +339,17 @@ function CompendiumBrowser({
   const status = entrySnapshot ? 'ready' : result.status;
   const { baseItems, overlay } = result;
   const selected = selectedId ? items.find((item) => item.id === selectedId) : undefined;
+  const favorites = useFavoriteIds(categoryId);
+  const comparison = useMemo(
+    () =>
+      selected && isCompareCategory(categoryId)
+        ? comparePairFor(items as unknown as ComparableItem[], selected.id)
+        : null,
+    [selected, categoryId, items],
+  );
+  const bookmarkTarget = selected
+    ? { category: categoryId, id: selected.id, name: selected.name }
+    : null;
   const prerendered = hasPrerenderedPage(pathname);
 
   useEffect(() => {
@@ -342,17 +387,17 @@ function CompendiumBrowser({
     update({ includeAny: includeAny[filterId] ? null : '1', page: null });
   };
 
-  const contentMode = useContentModeStore((s) => s.mode);
-  const showFumbleHomebrew = useFumbleHomebrewStore((s) => s.showInCompendium);
+  const contentFilter = useContentFilter();
   const fumbleVisible = useFumbleVisible();
   const visibleItems = useMemo(
     () =>
       applyContentMode(
         items,
-        contentMode,
+        contentFilter,
         (id) => fumbleVisible(id) || id === selected?.id,
+        (id) => id === selected?.id,
       ),
-    [items, contentMode, selected, fumbleVisible],
+    [items, contentFilter, selected, fumbleVisible],
   );
   const normalizedNames = useMemo(
     () =>
@@ -405,8 +450,9 @@ function CompendiumBrowser({
     query,
     sortField,
     sortDir,
-    contentMode,
-    showFumbleHomebrew,
+    contentFilter.mode,
+    contentFilter.profile?.id ?? '',
+    contentFilter.profile?.updatedAt ?? 0,
     ...filters.flatMap((filter) => [filter.id, ...(selectedFilters[filter.id] ?? [])]),
     ...filters.flatMap((filter) =>
       filter.includeAny ? [filter.id, String(includeAny[filter.id] ?? false)] : [],
@@ -430,9 +476,21 @@ function CompendiumBrowser({
     Number.isSafeInteger(requestedPage) && requestedPage > 0
       ? Math.min(requestedPage, pageCount)
       : 1;
+  const shownPage = useRef(pageNumber);
   useEffect(() => {
+    if (shownPage.current === pageNumber) return;
+    shownPage.current = pageNumber;
     if (listRef.current) listRef.current.scrollTop = 0;
   }, [pageNumber]);
+  const listRestored = useRef(false);
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (listRestored.current || status !== 'ready' || !list) return;
+    listRestored.current = true;
+    list.scrollTop = LIST_SCROLL.get(categoryId) ?? 0;
+    const current = list.querySelector<HTMLElement>('[aria-current="page"]');
+    if (current) centerInside(list, current, 'y');
+  }, [status, categoryId]);
   const listItems = browseAll
     ? sorted.slice((pageNumber - 1) * 50, pageNumber * 50)
     : sorted.slice(0, Math.max(visibleCount, selectedIndex + 1));
@@ -569,6 +627,7 @@ function CompendiumBrowser({
         <p className="mt-1 text-xs text-ink-400">
           {t('compendium.revision', { version: packageInfo.version })}
         </p>
+        <ContentStatus />
         <nav
           ref={categoryNavRef}
           className="mt-3 flex gap-2 overflow-x-auto p-1 md:flex-wrap"
@@ -628,7 +687,7 @@ function CompendiumBrowser({
           className={[
             fullCatalog
               ? 'flex min-h-0 w-full flex-col'
-              : 'flex min-h-0 w-full flex-col border-r border-ink-700 md:w-80 lg:w-96',
+              : 'flex min-h-0 w-full flex-col border-r border-ink-700 md:sticky md:top-0 md:h-dvh md:w-80 md:self-start lg:w-96',
             listHidden ? 'hidden' : selectedId ? 'hidden md:flex' : 'flex',
           ].join(' ')}
         >
@@ -738,10 +797,13 @@ function CompendiumBrowser({
           )}
           <ul
             ref={listRef}
+            onScroll={(event) =>
+              LIST_SCROLL.set(categoryId, event.currentTarget.scrollTop)
+            }
             className={
               fullCatalog
-                ? 'grid min-h-0 grid-cols-1 gap-2 overflow-y-auto p-3 md:grid-cols-2 xl:grid-cols-3'
-                : 'min-h-0 flex-1 overflow-y-auto'
+                ? 'relative grid min-h-0 grid-cols-1 gap-2 overflow-y-auto p-3 md:grid-cols-2 xl:grid-cols-3'
+                : 'relative min-h-0 flex-1 overflow-y-auto'
             }
             data-category={categoryId}
           >
@@ -765,14 +827,17 @@ function CompendiumBrowser({
             {!entrySnapshot && status === 'ready' && sorted.length === 0 && (
               <li className="flex flex-col items-start gap-3 p-4 text-sm text-ink-400">
                 <p>{t('compendium.noMatches')}</p>
-                {categoryId === 'firearms' && !showFumbleHomebrew && (
-                  <>
-                    <p>{t('compendium.catalog.homebrewDisabled')}</p>
-                    <Link to="/fumble-homebrew" className="text-arcane-300 underline">
-                      {t('homebrew.editFumbleVisibility')}
-                    </Link>
-                  </>
-                )}
+                {categoryId === 'firearms' &&
+                  !items.some(
+                    (item) => isFumbleHomebrew(item) && fumbleVisible(item.id),
+                  ) && (
+                    <>
+                      <p>{t('compendium.catalog.homebrewDisabled')}</p>
+                      <Link to="/campaigns" className="text-arcane-300 underline">
+                        {t('campaigns.manage')}
+                      </Link>
+                    </>
+                  )}
               </li>
             )}
             {listItems.map((item) => (
@@ -811,6 +876,14 @@ function CompendiumBrowser({
                       </span>
                     )}
                     {isFumbleHomebrew(item) && <FumbleBadge compact />}
+                    {favorites.has(item.id) && (
+                      <Star
+                        size={14}
+                        className="self-center fill-current text-amber-300"
+                        aria-label={t('bookmarks.favorited')}
+                        role="img"
+                      />
+                    )}
                     {(isUaSource(item.source) || item.ua) && (
                       <span className="badge border-arcane-500/50 text-arcane-300">
                         {t('compendium.uaBadge')}
@@ -870,7 +943,7 @@ function CompendiumBrowser({
 
         <section
           className={[
-            'min-h-0 flex-1 overflow-y-auto p-5',
+            'min-w-0 flex-1 p-5',
             fullCatalog ? 'hidden' : selectedId ? 'block' : 'hidden md:block',
           ].join(' ')}
         >
@@ -983,17 +1056,23 @@ function CompendiumBrowser({
                   <Link
                     to={`/print/${categoryId}/${selected.id}${selectedSubclassId ? `/${selectedSubclassId}` : ''}`}
                     className={buttonClass({ size: 'sm' })}
+                    aria-label={t('compendium.printEntry')}
+                    title={t('compendium.printEntry')}
                   >
                     <Printer size={16} aria-hidden="true" />
-                    {t('compendium.printEntry')}
+                    <span className="hidden sm:inline">{t('compendium.printEntry')}</span>
                   </Link>
                   {categoryId === 'spells' && (
                     <Link
                       to={{ pathname: '/spell-cards', search: `spells=${selected.id}` }}
                       className={buttonClass({ size: 'sm' })}
+                      aria-label={t('compendium.spellCard')}
+                      title={t('compendium.spellCard')}
                     >
                       <SquareStack size={16} aria-hidden="true" />
-                      {t('compendium.spellCard')}
+                      <span className="hidden sm:inline">
+                        {t('compendium.spellCard')}
+                      </span>
                     </Link>
                   )}
                   {categoryId === 'bestiary' && (
@@ -1003,12 +1082,41 @@ function CompendiumBrowser({
                         search: `monsters=${selected.id}`,
                       }}
                       className={buttonClass({ size: 'sm' })}
+                      aria-label={t('compendium.monsterCard')}
+                      title={t('compendium.monsterCard')}
                     >
                       <IdCard size={16} aria-hidden="true" />
-                      {t('compendium.monsterCard')}
+                      <span className="hidden sm:inline">
+                        {t('compendium.monsterCard')}
+                      </span>
                     </Link>
                   )}
+                  {comparison && (
+                    <Link
+                      to={`/compare/${categoryId}/${comparison.modern.id}`}
+                      className={buttonClass({ size: 'sm' })}
+                      aria-label={t('compare.action')}
+                      title={t('compare.action')}
+                    >
+                      <GitCompare size={16} aria-hidden="true" />
+                      <span className="hidden sm:inline">{t('compare.action')}</span>
+                    </Link>
+                  )}
+                  <CampaignBlockButton entry={selected} category={category.id} />
+                  <FavoriteButton target={bookmarkTarget!} />
+                  <NoteButton
+                    target={bookmarkTarget!}
+                    onOpen={() => setNoteEditing(selected.id)}
+                  />
                 </div>
+                <EntryNote
+                  key={selected.id}
+                  target={bookmarkTarget!}
+                  editing={noteEditing === selected.id}
+                  onEditingChange={(editing) =>
+                    setNoteEditing(editing ? selected.id : null)
+                  }
+                />
                 <DetailContents key={selected.id}>
                   {isFumbleHomebrew(selected) ? (
                     <FumbleDetail item={selected} />

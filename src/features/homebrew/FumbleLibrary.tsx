@@ -1,5 +1,5 @@
 import { useId, useMemo, useRef, useState } from 'react';
-import { ChevronDown, SlidersHorizontal } from 'lucide-react';
+import { Map as MapIcon, SlidersHorizontal } from 'lucide-react';
 import { categories } from '@/features/compendium/categories';
 import { classFilterLabel } from '@/features/compendium/classNames';
 import { useUrlSearchState } from '@/features/ui/useUrlSearchState';
@@ -7,19 +7,16 @@ import { Link } from '@/i18n/path';
 import { useLocale } from '@/i18n/pathUtils';
 import { useT } from '@/i18n/useT';
 import { Button, SearchField, Select, ToggleChip } from '@/features/ui/primitives';
+import { buttonClass } from '@/features/ui/styles';
 import { OriginalName } from '@/features/ui/OriginalName';
 import { FumbleBadge } from './FumbleBadge';
-import { FumbleVisibilityModal } from './FumbleVisibilityModal';
 import {
   FUMBLE_CAMPAIGNS,
   fumbleHomebrewItems,
   fumbleParentClassId,
   isFumbleHomebrew,
 } from './fumbleHomebrew';
-import {
-  fumbleItemMatchesVisibility,
-  useFumbleHomebrewStore,
-} from './fumbleHomebrewStore';
+import { useFumbleVisible } from './fumbleHomebrewStore';
 import {
   FUMBLE_LIBRARY_PAGE_SIZE,
   libraryExcerpt,
@@ -40,13 +37,8 @@ export function FumbleLibrary({ page = false }: { page?: boolean }) {
   const { params, update } = useUrlSearchState();
   const id = useId();
   const toolbarRef = useRef<HTMLDivElement>(null);
-  const [visibilityOpen, setVisibilityOpen] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const showInCompendium = useFumbleHomebrewStore((s) => s.showInCompendium);
-  const setShowInCompendium = useFumbleHomebrewStore((s) => s.setShowInCompendium);
-  const compendiumCampaigns = useFumbleHomebrewStore((s) => s.compendiumCampaigns);
-  const compendiumCategories = useFumbleHomebrewStore((s) => s.compendiumCategories);
+  const fumbleVisible = useFumbleVisible();
   const items = useMemo(
     () => fumbleHomebrewItems(locale).filter(isFumbleHomebrew),
     [locale],
@@ -142,15 +134,7 @@ export function FumbleLibrary({ page = false }: { page?: boolean }) {
   const currentPage = libraryPage(params.get('page'), visible.length);
   const totalPages = Math.max(1, Math.ceil(visible.length / FUMBLE_LIBRARY_PAGE_SIZE));
   const start = (currentPage - 1) * FUMBLE_LIBRARY_PAGE_SIZE;
-  const selectedCount = items.filter((item) =>
-    fumbleItemMatchesVisibility(item, {
-      campaigns: compendiumCampaigns,
-      categories: compendiumCategories,
-    }),
-  ).length;
-  const visibilityStatus = showInCompendium
-    ? t('homebrew.fumbleVisibilityOn', { count: selectedCount })
-    : t('homebrew.fumbleVisibilityOff');
+  const activeExtras = items.filter((item) => fumbleVisible(item.id)).length;
   const Heading = page ? 'h1' : 'h2';
   const changePage = (next: number) => {
     update({ page: next === 1 ? null : String(next) });
@@ -180,51 +164,21 @@ export function FumbleLibrary({ page = false }: { page?: boolean }) {
           </Link>
           {introAfter}
         </p>
-      </header>
-
-      <div className="rounded-xl border border-ink-700 bg-ink-900 p-3">
-        <Button
-          variant="ghost"
-          aria-expanded={settingsOpen}
-          aria-label={visibilityStatus}
-          aria-controls={`${id}-settings`}
-          onClick={() => setSettingsOpen(!settingsOpen)}
-          className="w-full whitespace-normal text-left"
-        >
-          <span role="status" className="flex-1">
-            {visibilityStatus}
-          </span>
-          <ChevronDown
-            size={16}
-            aria-hidden="true"
-            className={settingsOpen ? 'shrink-0 rotate-180' : 'shrink-0'}
-          />
-        </Button>
-        <div id={`${id}-settings`} hidden={!settingsOpen}>
-          <p className="mt-3 text-sm text-ink-300">
-            {t('homebrew.fumbleVisibilityHint')}
+        <div className="notice mt-3 flex flex-wrap items-center justify-between gap-3">
+          <p className="min-w-0 flex-1">
+            {activeExtras > 0
+              ? t('homebrew.fumbleVisibilityOn', { count: activeExtras })
+              : t('homebrew.fumbleVisibilityOff')}
           </p>
-          <div className="mt-3 flex flex-wrap items-start gap-2">
-            <label className="flex min-h-10 max-w-sm items-center gap-2 text-sm text-ink-200">
-              <input
-                type="checkbox"
-                checked={showInCompendium}
-                onChange={(event) => setShowInCompendium(event.target.checked)}
-                className="accent-arcane-500"
-              />
-              <span>{t('homebrew.showFumbleInCompendium')}</span>
-            </label>
-            <Button
-              variant="secondary"
-              onClick={() => setVisibilityOpen(true)}
-              className="max-w-full whitespace-normal"
-            >
-              <SlidersHorizontal size={16} aria-hidden="true" className="shrink-0" />
-              {t('homebrew.editFumbleVisibility')}
-            </Button>
-          </div>
+          <Link
+            to="/campaigns"
+            className={buttonClass({ variant: 'secondary', size: 'sm' })}
+          >
+            <MapIcon size={16} aria-hidden="true" />
+            {t('campaigns.manage')}
+          </Link>
         </div>
-      </div>
+      </header>
 
       <div
         className="catalog-toolbar scroll-mt-4"
@@ -422,9 +376,6 @@ export function FumbleLibrary({ page = false }: { page?: boolean }) {
             {t('homebrew.fumbleNext')}
           </Button>
         </nav>
-      )}
-      {visibilityOpen && (
-        <FumbleVisibilityModal items={items} onClose={() => setVisibilityOpen(false)} />
       )}
     </section>
   );

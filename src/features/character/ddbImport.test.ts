@@ -8,6 +8,7 @@ import type {
   SpellEntry,
 } from '@/data/compendium/types';
 import { generatedItems } from '@/features/spellbook/testCatalog';
+import { xpForLevel } from './model';
 import sample from './__fixtures__/ddbCharacter.json';
 import {
   DDB_TEXT_LIMIT,
@@ -91,6 +92,7 @@ describe('D&D Beyond import', () => {
       hitDiceUsed: 1,
       deathSaves: { successes: 2, failures: 1 },
       inspiration: true,
+      xp: 7000,
       spellcastingAbility: 'int',
       currency: { cp: 12, sp: 3, ep: 0, gp: 45, pp: 1 },
       armorProficiencies: 'Light Armor',
@@ -200,11 +202,13 @@ describe('D&D Beyond import', () => {
         traits: null,
         notes: null,
         inspiration: false,
+        currentXp: null,
       }),
       catalog,
       labels,
     );
     expect(warnings).toEqual(['class', 'species', 'background']);
+    expect(character.xp).toBe(xpForLevel(character.level));
     expect(character.multiclass).toEqual([
       expect.objectContaining({ className: 'Hexblade Thing', subclass: 'Odd', level: 1 }),
     ]);

@@ -13,7 +13,7 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createCharacter } from '@/features/character/model';
 import { useCharacterStore } from '@/features/character/store';
-import { useFumbleHomebrewStore } from '@/features/homebrew/fumbleHomebrewStore';
+import { setExtras } from '@/features/campaign/testCampaign';
 import { clearSpellbookCatalog } from '@/features/spellbook/catalog';
 import { useSpellbookStore } from '@/features/spellbook/store';
 import { generatedItems } from '@/features/spellbook/testCatalog';
@@ -397,9 +397,9 @@ describe('plan page', () => {
     expect(
       within(subclass).queryByRole('option', { name: 'Celestial Patron' }),
     ).not.toBeNull();
-    act(() => useFumbleHomebrewStore.getState().setShowInCompendium(true));
+    act(() => setExtras(true));
     expect(within(next).getByRole('option', { name: 'Witch' })).toBeInTheDocument();
-    act(() => useFumbleHomebrewStore.getState().setShowInCompendium(false));
+    act(() => setExtras(false));
   });
 
   it('shows Polish class names', async () => {

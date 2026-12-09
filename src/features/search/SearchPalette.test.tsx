@@ -53,6 +53,8 @@ vi.mock('./searchIndex', () => ({
 }));
 
 vi.mock('@/features/homebrew/store', () => ({
+  HOMEBREW_SOURCE: 'Homebrew',
+  isHomebrew: () => false,
   useHomebrewStore: (selector: (state: { entries: never[] }) => unknown) =>
     selector({ entries: [] }),
 }));
