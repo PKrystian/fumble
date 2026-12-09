@@ -173,9 +173,10 @@ const STATIC_PAGES: PageInfo[] = [
   },
   {
     path: '/',
-    title: 'Fumble',
+    title: 'Free D&D 2024 Character Sheet, Compendium, DM Tools - Fumble',
+    heading: 'Fumble',
     description:
-      'Free, no-login Dungeons & Dragons 2024 toolkit with character sheets, compendium, dice, DM tools, books, and an Obsidian-powered campaign wiki.',
+      'Free D&D 2024 toolkit, no login: character sheet and creator, spells and monsters compendium, dice roller, initiative tracker, encounter builder, battle map.',
     kind: 'website',
   },
   {
@@ -671,9 +672,9 @@ function campaignName(id: string, fallback: string, locale: Locale): string {
 
 const POLISH_STATIC_PAGES: Record<string, Pick<PageInfo, 'title' | 'description'>> = {
   '/': {
-    title: 'Fumble',
+    title: 'Karta postaci D&D 2024, kompendium i narzędzia MG - Fumble',
     description:
-      'Darmowe narzędzia do Dungeons & Dragons 2024 bez logowania: karty postaci, kompendium, kości, narzędzia MG, księgi i wiki kampanii z Obsidiana.',
+      'Darmowe narzędzia D&D 2024 bez logowania: karta i kreator postaci, kompendium zaklęć i potworów, kości, inicjatywa, kreator spotkań i mapa bitwy.',
   },
   '/character': {
     title: 'Karty postaci - Fumble',
@@ -2040,7 +2041,7 @@ function addDiscoveryLinks(pages: PageInfo[], locale: Locale): PageInfo[] {
         .filter(
           (candidate) =>
             candidate.indexable !== false &&
-            /^\/(?:compendium|books|wiki|dice|fumble-homebrew|dm\/(?:initiative|encounter|loot))$/.test(
+            /^\/(?:compendium|books|wiki|dice|fumble-homebrew|character\/new|spellbooks|stat-generator|premade-characters|guides|compare|dm\/(?:initiative|encounter|loot|battle-map|screen|monster-builder))$/.test(
               candidate.path,
             ),
         )
