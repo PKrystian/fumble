@@ -137,7 +137,8 @@ const pl: Dictionary = {
     couldNotLoad: 'Nie udało się wczytać danych wyszukiwania.',
   },
   home: {
-    summary: 'Zestaw narzędzi dla graczy i Mistrzów Gry Dungeons & Dragons.',
+    summary:
+      'Darmowe karty postaci D&D 2024, kompendium i narzędzia dla graczy i Mistrzów Gry. Bez logowania, działa offline, po polsku i angielsku.',
     cards: {
       compare:
         'Co zmieniło się w zaklęciach, klasach, atutach, gatunkach i pochodzeniach między 2014 a 2024.',
@@ -6408,12 +6409,11 @@ const pl: Dictionary = {
     },
   },
   seo: {
-    homeTitle: 'Fumble',
+    homeTitle: 'Karta postaci D&D 2024, kompendium i narzędzia MG',
     defaultDescription:
       'Darmowy, niewymagający logowania zestaw narzędzi Dungeons & Dragons 2024 z kartami postaci, kompendium, rzutami kośćmi, narzędziami MG, księgami i wiki kampanii.',
     homeDescription:
-      'Darmowe narzędzie D&D 2024 bez logowania: karty postaci, kompendium, kości, ' +
-      'ekran MG i wiki kampanii Obsidian.',
+      'Darmowe narzędzia D&D 2024 bez logowania: karta i kreator postaci, kompendium zaklęć i potworów, kości, inicjatywa, kreator spotkań i mapa bitwy.',
     pageTitles: {
       spellbooks: 'Księgi zaklęć D&D',
       planner: 'Planer rozwoju postaci D&D',

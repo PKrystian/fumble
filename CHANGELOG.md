@@ -4,6 +4,12 @@ All notable user-facing changes will be recorded here.
 
 This project follows Semantic Versioning.
 
+## 1.78.3 - 2026-12-09
+
+- The home page tells search engines and link previews what Fumble is: its title reads "Free D&D 2024 Character Sheet, Compendium, DM Tools" in English and "Karta postaci D&D 2024, kompendium i narzędzia MG" in Polish, with a description listing the main tools.
+- The line under the Fumble heading on the home page names what you get: character sheets, the compendium, and tools for players and Dungeon Masters, with no login, offline use, and both languages.
+- The static home page links to more tools: the character creator, spellbooks, ability scores, premade characters, guides, 2014 vs 2024 comparisons, the battle map, the DM screen, and the monster builder.
+
 ## 1.78.2 - 2026-12-09
 
 - On a phone, the actions above a compendium entry (print, cards, comparison, favorite, note) show only their icons, so the entry title is no longer pushed below the first screen. Each action keeps its full name for screen readers and as a tooltip.
