@@ -60,7 +60,7 @@ describe('VttExportDialog', () => {
         { id: 'm', name: 'Missing', level: 1, prepared: true, spellId: 'gone' },
         { id: 'c', name: 'Custom', level: 2, prepared: true },
       ],
-      multiclass: [{ className: 'homebrew-class', subclass: '', level: 1 }],
+      multiclass: [{ id: 'm1', className: 'homebrew-class', subclass: '', level: 1 }],
     };
     const onClose = vi.fn();
     const { rerender } = render(

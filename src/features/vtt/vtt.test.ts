@@ -193,11 +193,11 @@ describe('Foundry VTT export', () => {
     const actor = characterToFoundry(hero(), context);
     expect(actor).toMatchObject({ name: 'Ilya', type: 'character' });
     expect(actor.system.abilities.int).toEqual({ value: 16, proficient: 1 });
-    expect(actor.system.abilities.str.proficient).toBe(0);
-    expect(actor.system.skills.arc.value).toBe(2);
+    expect(actor.system.abilities.str?.proficient).toBe(0);
+    expect(actor.system.skills.arc?.value).toBe(2);
     expect(actor.system.details.xp.value).toBe(0);
-    expect(actor.system.skills.his.value).toBe(1);
-    expect(actor.system.skills.ste.value).toBe(0);
+    expect(actor.system.skills.his?.value).toBe(1);
+    expect(actor.system.skills.ste?.value).toBe(0);
     expect(actor.system.attributes.ac).toEqual({ calc: 'flat', flat: 13 });
     expect(actor.system.attributes.movement).toMatchObject({
       walk: '30',
@@ -246,7 +246,7 @@ describe('Foundry VTT export', () => {
         name: ' ',
         className: 'warlock',
         subclass: '',
-        multiclass: [{ className: 'Warlock', subclass: '', level: 1 }],
+        multiclass: [{ id: 'm1', className: 'Warlock', subclass: '', level: 1 }],
         spellcastingAbility: null,
         speed: { walk: 30, swim: 10, climb: 15, fly: 20 },
         hp: { current: 5, max: 9, temp: 2 },
@@ -294,7 +294,7 @@ describe('Foundry VTT export', () => {
   it('builds an NPC actor from the monster builder', () => {
     const actor = monsterToFoundry(monster());
     expect(actor).toMatchObject({ name: 'Ash Drake', type: 'npc' });
-    expect(actor.system.abilities.dex.proficient).toBe(1);
+    expect(actor.system.abilities.dex?.proficient).toBe(1);
     expect(actor.system.attributes.movement).toMatchObject({
       walk: '30',
       fly: '60',
@@ -350,7 +350,9 @@ describe('Roll20 export', () => {
   it('builds a character for the D&D 5E by Roll20 sheet', () => {
     const file = characterToRoll20(
       hero({
-        multiclass: [{ className: 'fighter', subclass: 'Champion|XPHB', level: 1 }],
+        multiclass: [
+          { id: 'm1', className: 'fighter', subclass: 'Champion|XPHB', level: 1 },
+        ],
         inspiration: true,
         exhaustion: 1,
         deathSaves: { successes: 2, failures: 1 },
