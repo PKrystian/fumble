@@ -4,7 +4,7 @@ import { FlaskConical, LayoutGrid, Search, Shield, X } from 'lucide-react';
 import { useHomebrewStore } from '@/features/homebrew/store';
 import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
 import { OriginalName } from '@/features/ui/OriginalName';
-import { useContentModeStore } from '@/features/ui/contentModeStore';
+import { useContentFilter } from '@/features/campaign/store';
 import { useLocale, useNavigate } from '@/i18n/pathUtils';
 import { useT } from '@/i18n/useT';
 import { Button, IconButton, SearchField } from '@/features/ui/primitives';
@@ -44,7 +44,7 @@ export function SearchPalette() {
   const navigate = useNavigate();
   const { t } = useT();
   const homebrew = useHomebrewStore((s) => s.entries);
-  const contentMode = useContentModeStore((s) => s.mode);
+  const contentMode = useContentFilter();
   const fumbleVisible = useFumbleVisible();
 
   const [index, setIndex] = useState<SearchIndex | null>(null);

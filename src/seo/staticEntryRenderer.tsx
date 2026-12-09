@@ -20,6 +20,13 @@ import {
 } from '@/features/legal/LegalPages';
 import { SiteMapPage } from '@/features/legal/SiteMapPage';
 import { ChangelogPage } from '@/features/legal/ChangelogPage';
+import { isGuideSlug } from '@/features/guides/articles';
+import { FirstCharacterGuidePage } from '@/features/guides/FirstCharacterGuidePage';
+import { GuideArticlePage } from '@/features/guides/GuideArticlePage';
+import { GuidesPage } from '@/features/guides/GuidesPage';
+import { PremadePage } from '@/features/guides/PremadePage';
+import { PremadesPage } from '@/features/guides/PremadesPage';
+import { findPremade } from '@/features/guides/premades';
 import { stripLocale } from '@/i18n/pathUtils';
 
 const PUBLIC_DOCUMENTS = {
@@ -32,19 +39,23 @@ const PUBLIC_DOCUMENTS = {
   '/legal/contact': ContactPage,
   '/site-map': SiteMapPage,
   '/changelog': ChangelogPage,
+  '/guides': GuidesPage,
+  '/guides/first-character': FirstCharacterGuidePage,
+  '/premade-characters': PremadesPage,
 };
 
+function publicElement(rest: string): ReactNode {
+  const premade = /^\/premade-characters\/([^/]+)$/.exec(rest)?.[1];
+  if (premade && findPremade(premade)) return <PremadePage id={premade} />;
+  const guide = /^\/guides\/([^/]+)$/.exec(rest)?.[1];
+  if (isGuideSlug(guide)) return <GuideArticlePage slug={guide} />;
+  const Page = PUBLIC_DOCUMENTS[rest as keyof typeof PUBLIC_DOCUMENTS];
+  return Page ? <Page /> : null;
+}
+
 export function renderPublicPage(path: string): string | null {
-  const key = stripLocale(path).rest.replace(/\/+$/, '') as keyof typeof PUBLIC_DOCUMENTS;
-  const Page = PUBLIC_DOCUMENTS[key];
-  return Page
-    ? renderReading(
-        <StaticShell>
-          <Page />
-        </StaticShell>,
-        path,
-      )
-    : null;
+  const page = publicElement(stripLocale(path).rest.replace(/\/+$/, ''));
+  return page ? renderReading(<StaticShell>{page}</StaticShell>, path) : null;
 }
 
 export function renderStaticShell(content: string, path: string): string {

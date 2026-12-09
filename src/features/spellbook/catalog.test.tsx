@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ClassEntry } from '@/data/compendium/types';
-import { useFumbleHomebrewStore } from '@/features/homebrew/fumbleHomebrewStore';
+import { setExtras } from '@/features/campaign/testCampaign';
 import {
   bookContext,
   bookKeep,
@@ -215,7 +215,7 @@ describe('visible spellbook catalog', () => {
   });
 
   it('follows the Fumble visibility setting', () => {
-    useFumbleHomebrewStore.setState({ showInCompendium: false });
+    setExtras(false);
     const { result, rerender } = renderHook(
       ({ source, keep }: { source: SpellbookCatalog | null; keep?: string[] }) =>
         useVisibleSpellbookCatalog(source, keep),
@@ -231,9 +231,9 @@ describe('visible spellbook catalog', () => {
     expect(result.current!.spells.map((item) => item.id)).toEqual(['fireball']);
     rerender({ source: catalog, keep: ['cackle'] });
     expect(result.current!.spells.map((item) => item.id)).toEqual(['fireball', 'cackle']);
-    act(() => useFumbleHomebrewStore.getState().setShowInCompendium(true));
+    act(() => setExtras(true));
     rerender({ source: catalog });
     expect(result.current!.classes.map((item) => item.id)).toContain('witch');
-    act(() => useFumbleHomebrewStore.getState().setShowInCompendium(false));
+    act(() => setExtras(false));
   });
 });

@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
-import { useFumbleHomebrewStore } from '@/features/homebrew/fumbleHomebrewStore';
+import { setExtras } from '@/features/campaign/testCampaign';
 import { useContentModeStore } from '@/features/ui/contentModeStore';
 import { useEncounterCatalog } from './useEncounterCatalog';
 
@@ -28,16 +28,11 @@ it('uses the shared edition and Fumble visibility while retaining local Homebrew
   expect(ids()).toEqual(['modern', 'legacy', 'manual']);
   act(() => useContentModeStore.getState().setMode('2014'));
   expect(ids()).toEqual(['legacy', 'manual']);
-  act(() => useFumbleHomebrewStore.getState().setShowInCompendium(true));
+  act(() => setExtras(true));
   expect(ids()).toEqual(['legacy', 'allied-hunter', 'manual']);
   act(() => useContentModeStore.getState().setMode('2024'));
   expect(ids()).toEqual(['modern', 'allied-hunter', 'manual']);
-  act(() =>
-    useFumbleHomebrewStore.getState().setCompendiumFilters({
-      campaigns: ['grobowiec-zaglady'],
-      categories: null,
-    }),
-  );
+  act(() => setExtras(true, ['grobowiec-zaglady']));
   expect(ids()).toEqual(['modern', 'manual']);
   const selected = renderHook(() => useEncounterCatalog('allied-hunter', 0));
   expect(selected.result.current.rows.map(({ creature }) => creature.id)).toEqual([

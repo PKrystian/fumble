@@ -11,8 +11,8 @@ export const LEGAL_PAGES = [
 export type LegalPageId = (typeof LEGAL_PAGES)[number];
 export const LEGAL_DATES: Record<LegalPageId, string> = {
   overview: '2026-11-07',
-  privacy: '2026-12-07',
-  connections: '2026-12-07',
+  privacy: '2026-12-08',
+  connections: '2026-12-08',
   terms: '2026-08-28',
   licenses: '2026-11-07',
   accessibility: '2026-08-28',
@@ -63,6 +63,9 @@ export const LEGAL_LINKS: Record<string, { to: string; label: string }> = {
 export const DISCOVERY_LINKS = [
   { to: '/compendium', label: 'nav.compendium' },
   { to: '/books', label: 'nav.books' },
+  { to: '/guides', label: 'nav.guides' },
+  { to: '/guides/first-character', label: 'nav.firstCharacter' },
+  { to: '/premade-characters', label: 'nav.premades' },
   { to: '/fumble-homebrew', label: 'nav.fumbleHomebrew' },
   { to: '/wiki', label: 'nav.wiki' },
   { to: '/dice', label: 'nav.diceRoller' },

@@ -8,6 +8,8 @@ import {
   fumbleSubclass,
   type FumbleHomebrewItem,
 } from '@/features/homebrew/fumbleHomebrew';
+import { allowsEntry, type CampaignProfile } from '@/features/campaign/model';
+import { useActiveProfile } from '@/features/campaign/store';
 import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
 import type { Locale } from '@/i18n/locales';
 import { useLocale } from '@/i18n/pathUtils';
@@ -110,13 +112,18 @@ export function visibleSpellbookCatalog(
   catalog: SpellbookCatalog,
   visible: (id: string) => boolean,
   keep: ReadonlySet<string>,
+  profile: CampaignProfile | null = null,
 ): SpellbookCatalog {
-  const shown = (id: string) => visible(id) || keep.has(id);
+  const shown = (entry: { id: string; source: string }) =>
+    keep.has(entry.id) || (visible(entry.id) && allowsEntry(entry, profile));
   const masks = new Map<string, boolean[]>();
   const classes = catalog.classes.flatMap((cls) => {
-    if (!shown(cls.id)) return [];
+    if (!shown(cls)) return [];
     const mask = cls.subclasses.map(
-      (sub) => !sub.id || shown(sub.id) || keep.has(subclassValue(sub)),
+      (sub) =>
+        !sub.id ||
+        shown({ id: sub.id, source: sub.source }) ||
+        keep.has(subclassValue(sub)),
     );
     masks.set(cls.id, mask);
     return mask.every(Boolean)
@@ -130,7 +137,7 @@ export function visibleSpellbookCatalog(
       ? [cls]
       : [{ ...cls, subclasses: cls.subclasses.filter((_, index) => mask[index]) }];
   });
-  const spells = catalog.spells.filter((spell) => shown(spell.id));
+  const spells = catalog.spells.filter(shown);
   return { classes, localizedClasses, spells };
 }
 
@@ -139,13 +146,19 @@ export function useVisibleSpellbookCatalog(
   keep: readonly string[] = [],
 ): SpellbookCatalog | null {
   const visible = useFumbleVisible();
+  const profile = useActiveProfile();
   const key = keep.join('\n');
   return useMemo(
     () =>
       catalog
-        ? visibleSpellbookCatalog(catalog, visible, new Set(key ? key.split('\n') : []))
+        ? visibleSpellbookCatalog(
+            catalog,
+            visible,
+            new Set(key ? key.split('\n') : []),
+            profile,
+          )
         : null,
-    [catalog, visible, key],
+    [catalog, visible, key, profile],
   );
 }
 

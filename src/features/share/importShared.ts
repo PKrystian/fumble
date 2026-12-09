@@ -16,6 +16,7 @@ import { TABLE_LIMIT } from '@/features/tables/model';
 import { useTablesStore } from '@/features/tables/store';
 import { receiveBundle } from '@/features/treasury/model';
 import { useScheduleStore } from '@/features/schedule/store';
+import { useCampaignStore } from '@/features/campaign/store';
 import type { ShareEntry } from './entries';
 
 export type ImportResult =
@@ -115,5 +116,12 @@ export function importShared(entry: ShareEntry, characterId?: string): ImportRes
       return useScheduleStore.getState().importShared(entry.data.meetings)
         ? { ok: true, path: '/schedule' }
         : limit;
+    case 'campaign': {
+      const store = useCampaignStore.getState();
+      const created = store.create(entry.data);
+      if (!created) return limit;
+      store.activate(created);
+      return { ok: true, path: '/campaigns' };
+    }
   }
 }

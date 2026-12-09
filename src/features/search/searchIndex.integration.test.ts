@@ -24,6 +24,8 @@ vi.mock('@/features/compendium/categories', () => ({
       : undefined,
 }));
 vi.mock('@/features/homebrew/store', () => ({
+  HOMEBREW_SOURCE: 'Homebrew',
+  isHomebrew: () => false,
   homebrewToItem: (entry: {
     id: string;
     name: string;

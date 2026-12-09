@@ -4,6 +4,120 @@ All notable user-facing changes will be recorded here.
 
 This project follows Semantic Versioning.
 
+## 1.78.2 - 2026-12-09
+
+- On a phone, the actions above a compendium entry (print, cards, comparison, favorite, note) show only their icons, so the entry title is no longer pushed below the first screen. Each action keeps its full name for screen readers and as a tooltip.
+- Settings from before campaign profiles are moved over reliably again: showing Fumble extras in the compendium becomes an active campaign with all Fumble extras on the first load.
+
+## 1.78.1 - 2026-12-09
+
+- The compendium list sticks beside the entry and scrolls on its own from tablet width up. Choosing an entry far down the list no longer loses your place in the list; the entry itself still scrolls with the page. Opening an entry also no longer shifts the whole page or the sidebar sideways or leaves empty space below the footer: the page frame can no longer be scrolled by code, and the sidebar snaps back if anything scrolls it sideways.
+
+## 1.78.0 - 2026-12-08
+
+- D&D 2014 vs 2024 comparisons. Every spell, class, feat, species, and background that is in both Player's Handbooks has its own page with a summary of what changed, the rule details side by side, and both texts. Classes compare their features level by level.
+- Compendium entries with both versions have a Compare 2014 and 2024 button, and the new 2014 vs 2024 page lists every comparison with search.
+
+## 1.77.0 - 2026-12-08
+
+- Three new guides in English and Polish: How to run your first D&D session as a Dungeon Master, Which D&D 2024 class should a beginner choose, and Ability checks, saving throws, and attack rolls in D&D 2024. Each starts with a short summary and links to the rules and tools it mentions.
+- New Guides page lists every guide and the premade characters, and each guide links to the others.
+
+## 1.76.0 - 2026-12-08
+
+- Party overview for the DM. See every player character at a glance: Armor Class, hit points with a bar, passive Perception, Insight, and Investigation, spell save DC, speed, conditions, concentration, exhaustion, and death saves. Players connected to a live session are included, and a folder can narrow the party.
+- Add the whole party to initiative in one click (characters already in the tracker are skipped), or send its levels to the encounter calculator.
+
+## 1.75.0 - 2026-12-08
+
+- Optional animated dice. Turn on Animate dice rolls in Settings to see dice tumble across the screen and settle on the result whenever you roll anywhere in Fumble. It is off by default, never blocks the page, and stays off when your system asks for reduced motion.
+
+## 1.74.0 - 2026-12-08
+
+- Favorites and notes in the Compendium. Star any entry and write your own note on it; starred entries show a star in the list.
+- New Favorites and notes page lists everything you starred or noted, grouped by category, with search and filters. Both stay in this browser and are part of backups.
+
+## 1.73.0 - 2026-12-08
+
+- Folders and tags for characters. Put each character in a folder and give it up to 12 tags from the character list. The list groups characters by folder and can show one folder, characters without a folder, or characters with a chosen tag. Search also finds folders and tags.
+
+## 1.72.0 - 2026-12-08
+
+- Experience points on the character sheet. Add, subtract, or set XP from the status bar, see progress to the next level, and get a level up button once the character has enough XP.
+- Award an encounter's XP to the party from the encounter calculator. Choose who took part and the XP is split evenly.
+- XP comes along in D&D Beyond imports, PDF sheets, and Foundry VTT and Roll20 exports. Existing characters start at the XP for their current level.
+
+## 1.71.0 - 2026-12-08
+
+- Export characters and monsters from the monster builder to Foundry VTT and Roll20. Foundry files import onto an actor with Import Data in the D&D Fifth Edition system. Roll20 files import with the VTT Enhancement Suite extension into the D&D 5E by Roll20 sheet.
+
+## 1.70.0 - 2026-12-08
+
+- Light theme. Choose Dark, Light, or Like the system from the sidebar. The choice stays in this browser and is part of backups.
+
+## 1.69.0 - 2026-12-08
+
+- The sidebar holds only search and language. Content edition, the campaign in use, reading settings, and app install moved to the new Settings page.
+- Compendium pages show the edition and campaign in use with a link to change them.
+
+## 1.68.0 - 2026-12-08
+
+- Install Fumble as an app with one click from the sidebar when your browser offers it. On iPhone and iPad the button shows how to add Fumble to the home screen from Safari.
+- Data backup explains how to install Fumble in every browser and shows when it is already installed.
+
+## 1.67.0 - 2026-12-08
+
+- New guide: How to make your first D&D 2024 character, step by step, in English and Polish.
+- Twelve premade level 1 characters, one for every class, built from the free SRD 5.2. Each has its ability scores, skills, spells, and tips for the first session, and opens in the character creator with every choice filled in.
+- Answer three questions on Premade characters to get three characters that fit how you want to play.
+
+## 1.66.0 - 2026-12-08
+
+- Campaigns: set what your table plays with in one place. Pick the rules edition, the books you allow, Fumble extras, entries you block, whether multiclassing is allowed, and house rules for your players.
+- The campaign in use applies across Fumble: the Compendium, search, the character creator, level ups, spellbooks, level plans, and DM tools only offer what it allows. Switch it from the sidebar.
+- Block any entry from its Compendium page while your campaign is in use.
+- The five Fumble campaigns are now example campaigns. Use one as it is, or copy it and change it. They replace the old Campaign extras visibility settings, and your previous choice carries over.
+- Share a campaign with a link. In a live session, players are offered the DM's campaign.
+
+## 1.65.0 - 2026-12-08
+
+- Connect a Discord channel through a webhook on the new Discord page and choose what gets posted there: your rolls, rolls of players in a live session, turns, new rounds, the start and end of combat, characters falling to 0 hit points and getting back up, level ups, loot handed out from the Party Treasury, and the live session room link.
+- Send a loot result or the next session from the Session Schedule to Discord with one button.
+- The webhook stays in this browser only. It is not part of backups or Drive sync, and posts never mention anyone.
+
+## 1.64.0 - 2026-12-08
+
+- Damage, healing, and conditions the DM applies in Initiative to a connected player's character now reach the player's sheet. Damage takes temporary hit points first, and the player sees what the DM changed.
+- Send one message to all connected players at once.
+- Live sessions survive a reload: the DM's room reopens with the same code and players rejoin it on their own. A player who loses the connection tries to reconnect several times before giving up.
+
+## 1.63.0 - 2026-12-08
+
+- Turn on effects that change the numbers on the character sheet: Rage, Reckless Attack, Bless, Bane, Guidance, Shield of Faith, Shield, Haste, Hunter's Mark, Hex, Divine Favor, and Longstrider, or create your own.
+- Effects change armor class, attack and damage rolls, saving throws, ability checks, skills and passives, initiative, and speed. Dice such as the 1d4 of Bless and advantage are added when you roll from the sheet.
+- Effects that need concentration start it when you turn them on and stop working when concentration ends.
+- Active effects show in the sheet status bar, where you can turn them off, and in the live session sheet the DM sees.
+
+## 1.62.0 - 2026-12-08
+
+- See the full sheet of a connected player from the live session: portrait, combat values, conditions, abilities, skills, spells and slots, inventory, features, and limited uses, updated as the player plays.
+- Send a private message to one connected player. It appears only on that player's screen and in their list of messages from the DM.
+- Give an item from the Compendium straight to a connected player with Add to character, the same way as to your own characters.
+- Live session now shares the character portrait.
+
+## 1.61.0 - 2026-12-08
+
+- Hand out loot to connected players from the Party Treasury. Their share goes straight to their sheets through the live session, and they see what they received. Players who cannot be reached keep the loot link as before.
+- Initiative rows added for a connected character follow the player's hit points, armor class, conditions, and concentration as they change.
+- Join a live session from the character sheet with the new Join live session button, which picks that character for you. While connected, the button shows the room code.
+
+## 1.60.0 - 2026-12-08
+
+- Run a live session: the Dungeon Master opens a room on the new Live session page and shares a six-character code or link, and players join with one of their characters.
+- Player hit points, armor class, conditions, concentration, and other sheet values reach the DM as they change, and every roll a player makes appears in the DM's list of player rolls.
+- Connected characters appear in the Party panel of the DM Screen and in Add from roster in Initiative, marked as live.
+- Browsers connect directly with WebRTC, without an account. The privacy policy and external connections pages describe the connection.
+
 ## 1.59.0 - 2026-12-07
 
 - Sync your data through your own Google Drive on the Data backup page. Connect Drive, send all Fumble data to it, and download it in another browser or on another device through the usual backup preview.

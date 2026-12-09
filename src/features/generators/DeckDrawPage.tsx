@@ -5,7 +5,7 @@ import { sourceAbbrev } from '@/data/compendium/sources';
 import { applyContentMode } from '@/features/compendium/contentFilter';
 import { EntryRenderer } from '@/features/compendium/EntryRenderer';
 import { Panel } from '@/features/character/fields';
-import { useContentModeStore } from '@/features/ui/contentModeStore';
+import { useContentFilter } from '@/features/campaign/store';
 import { useLightbox } from '@/features/ui/lightboxStore';
 import { Button, Select } from '@/features/ui/primitives';
 import { useUrlSearchState } from '@/features/ui/useUrlSearchState';
@@ -176,7 +176,7 @@ export function DeckDrawPage() {
   const { t, locale } = useT();
   useSeo(t('seo.pageTitles.decks'), t('seo.pageDescriptions.decks'));
   const { status, data, retry } = useLocalizedData(loadPlayableDecks);
-  const mode = useContentModeStore((state) => state.mode);
+  const mode = useContentFilter();
   const storedId = useDeckStore((state) => state.deckId);
   const select = useDeckStore((state) => state.select);
   const { params, update } = useUrlSearchState();

@@ -1,8 +1,16 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { useFumbleHomebrewStore } from '@/features/homebrew/fumbleHomebrewStore';
+import { setExtras } from '@/features/campaign/testCampaign';
 import {
   createSpellbook,
   serializeSpellbooks,
@@ -10,6 +18,7 @@ import {
 } from '@/features/spellbook/model';
 import { useSpellbookStore } from '@/features/spellbook/store';
 import { useSidebarStore } from '@/features/ui/sidebarStore';
+import { useBookmarkStore } from '@/features/bookmarks/store';
 import { generatedItems } from '@/features/spellbook/testCatalog';
 import { CompendiumPage } from './CompendiumPage';
 
@@ -53,6 +62,14 @@ const mocks = vi.hoisted(() => ({
     label: 'Items',
     load: vi.fn(),
     subtitle: (item: { size?: string }) => item.size ?? '',
+    renderDetail: (item: { name: string }): ReactNode => `Detail ${item.name}`,
+    filters: [],
+  },
+  firearmsCategory: {
+    id: 'firearms',
+    label: 'Firearms',
+    load: vi.fn(),
+    subtitle: () => 'Firearm',
     renderDetail: (item: { name: string }): ReactNode => `Detail ${item.name}`,
     filters: [],
   },
@@ -104,7 +121,9 @@ vi.mock('./categories', async () => {
               ? mocks.bestiaryCategory
               : id === 'spells'
                 ? mocks.spellsCategory
-                : undefined,
+                : id === 'firearms'
+                  ? mocks.firearmsCategory
+                  : undefined,
   };
 });
 
@@ -225,15 +244,39 @@ const fumble = {
 describe('CompendiumPage', () => {
   beforeEach(() => {
     mocks.result = { status: 'ready', items: [official] };
-    useFumbleHomebrewStore.setState({
-      showInCompendium: false,
-      compendiumCampaigns: null,
-      compendiumCategories: null,
-    });
+    setExtras(false);
     mocks.openLightbox.mockReset();
     mocks.getBook.mockReset();
     mocks.getBook.mockReturnValue({ id: 'xphb' });
     vi.spyOn(Math, 'random').mockReturnValue(0);
+  });
+
+  it('points to campaigns when no firearms are shown', () => {
+    mocks.result = {
+      status: 'ready',
+      items: [
+        {
+          id: 'pneumatic-pistol',
+          name: 'Pneumatic Pistol',
+          source: 'Fumble',
+          _fumble: true,
+          category: 'firearms',
+          subtitle: 'Firearm',
+          entries: [],
+        },
+      ],
+    };
+    const hidden = renderPage('/compendium/firearms');
+    expect(screen.getByRole('link', { name: 'Manage campaigns' })).toHaveAttribute(
+      'href',
+      '/campaigns/',
+    );
+    hidden.unmount();
+    setExtras(true);
+    renderPage('/compendium/firearms?q=nothing');
+    expect(
+      screen.queryByRole('link', { name: 'Manage campaigns' }),
+    ).not.toBeInTheDocument();
   });
 
   it('renders a landing page and a not found page for invalid categories', () => {
@@ -339,6 +382,29 @@ describe('CompendiumPage', () => {
     renderPage('/compendium/species');
     expect(screen.getByText('No matches.')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Random' }));
+  });
+
+  it('keeps the list scroll position and resets it only on a new page', () => {
+    mocks.result = {
+      status: 'ready',
+      items: Array.from({ length: 120 }, (_, index) => ({
+        ...official,
+        id: `dragon-${index}`,
+        name: `Dragon ${index}`,
+      })),
+    };
+    const list = () => document.querySelector<HTMLElement>('ul[data-category]')!;
+    const first = renderPage('/compendium/species?view=all');
+    list().scrollTop = 240;
+    fireEvent.scroll(list());
+    first.unmount();
+    renderPage('/compendium/species/dragon-3');
+    expect(list().scrollTop).toBe(240);
+    cleanup();
+    renderPage('/compendium/species?view=all');
+    expect(list().scrollTop).toBe(240);
+    fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+    expect(list().scrollTop).toBe(0);
   });
 
   it('renders long lists in progressive batches', () => {
@@ -501,6 +567,59 @@ describe('CompendiumPage', () => {
     expect(screen.getByTestId('location')).toHaveTextContent(
       '/compendium/species/dragon/',
     );
+  });
+
+  it('adds an entry to favorites and keeps a note on it', async () => {
+    useBookmarkStore.setState({ bookmarks: {} });
+    renderPage('/compendium/species/dragon');
+    expect(screen.queryByRole('img', { name: 'In favorites' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Add to favorites' }));
+    expect(screen.getByRole('button', { name: 'In favorites' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getByRole('img', { name: 'In favorites' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Add note' }));
+    const note = await screen.findByRole('textbox', { name: /Your note on/ });
+    await waitFor(() => expect(note).toHaveFocus());
+    fireEvent.change(note, { target: { value: 'Breath  weapon\nrecharge' } });
+    expect(
+      screen.getByText('23 of 5000 characters. Only you see this note.'),
+    ).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(screen.queryByRole('textbox', { name: /Your note on/ })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Add note' }));
+    fireEvent.change(screen.getByRole('textbox', { name: /Your note on/ }), {
+      target: { value: 'Breath weapon' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(screen.getByText('Breath weapon')).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Add note' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Edit note' }));
+    expect(screen.getByRole('textbox', { name: /Your note on/ })).toHaveValue(
+      'Breath weapon',
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Delete note' }));
+    expect(screen.queryByText('Breath weapon')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'In favorites' }));
+    expect(useBookmarkStore.getState().bookmarks).toEqual({});
+  });
+
+  it('reports a full bookmark store', () => {
+    useBookmarkStore.setState({ bookmarks: {} });
+    const original = useBookmarkStore.getState();
+    useBookmarkStore.setState({
+      toggleFavorite: () => false,
+      setNote: () => false,
+    });
+    renderPage('/compendium/species/dragon');
+    fireEvent.click(screen.getByRole('button', { name: 'Add to favorites' }));
+    expect(screen.getByRole('alert')).toHaveTextContent('limit of saved entries');
+    fireEvent.click(screen.getByRole('button', { name: 'Add note' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(screen.getAllByRole('alert')).toHaveLength(2);
+    useBookmarkStore.setState(original, true);
   });
 
   it('hides and restores the entry list beside a selected entry', () => {

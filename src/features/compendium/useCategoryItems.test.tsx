@@ -2,7 +2,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { CompendiumCategory } from './categories';
 import { useHomebrewStore } from '@/features/homebrew/store';
-import { useFumbleHomebrewStore } from '@/features/homebrew/fumbleHomebrewStore';
+import { setExtras } from '@/features/campaign/testCampaign';
 import { useCategoryItems } from './useCategoryItems';
 
 const loadLocalizedItems = vi.fn();
@@ -44,11 +44,7 @@ describe('useCategoryItems', () => {
     loadLocalizedItems.mockReset();
     localeMock.value = 'en';
     useHomebrewStore.setState({ entries: [] });
-    useFumbleHomebrewStore.setState({
-      showInCompendium: false,
-      compendiumCampaigns: null,
-      compendiumCategories: null,
-    });
+    setExtras(false);
   });
 
   it('loads category items and combines sorted homebrew entries', async () => {
@@ -83,7 +79,7 @@ describe('useCategoryItems', () => {
   });
 
   it('adds the static Fumble entries when requested', async () => {
-    useFumbleHomebrewStore.setState({ showInCompendium: true });
+    setExtras(true);
     loadLocalizedItems.mockResolvedValue([
       { id: 'official', name: 'Official', source: 'XPHB', srd: true },
     ]);
@@ -97,13 +93,7 @@ describe('useCategoryItems', () => {
 
   it('filters Fumble entries by configured campaign and content type', async () => {
     loadLocalizedItems.mockResolvedValue([]);
-    act(() =>
-      useFumbleHomebrewStore.setState({
-        showInCompendium: true,
-        compendiumCampaigns: ['grobowiec-zaglady'],
-        compendiumCategories: ['feats'],
-      }),
-    );
+    act(() => setExtras(true, ['grobowiec-zaglady'], ['feats']));
 
     const { result } = renderHook(() => useCategoryItems(category, true));
     await waitFor(() => expect(result.current.status).toBe('ready'));
@@ -115,13 +105,7 @@ describe('useCategoryItems', () => {
 
   it('keeps a directly selected Fumble entry visible outside the configured filters', async () => {
     loadLocalizedItems.mockResolvedValue([]);
-    act(() =>
-      useFumbleHomebrewStore.setState({
-        showInCompendium: true,
-        compendiumCampaigns: ['grobowiec-zaglady'],
-        compendiumCategories: ['rules'],
-      }),
-    );
+    act(() => setExtras(true, ['grobowiec-zaglady'], ['rules']));
 
     const { result } = renderHook(() =>
       useCategoryItems(category, true, 'potent-spirit-form'),
@@ -134,7 +118,7 @@ describe('useCategoryItems', () => {
   });
 
   it('keeps Fumble entries from duplicating official IDs', async () => {
-    useFumbleHomebrewStore.setState({ showInCompendium: true });
+    setExtras(true);
     loadLocalizedItems.mockResolvedValue([
       { id: 'flanking', name: 'Official Flanking', source: 'DMG' },
       { id: 'official', name: 'Official', source: 'XPHB' },
@@ -151,7 +135,7 @@ describe('useCategoryItems', () => {
   });
 
   it('adds Witch to the official spells from its class list', async () => {
-    useFumbleHomebrewStore.setState({ showInCompendium: true });
+    setExtras(true);
     loadLocalizedItems.mockResolvedValue([
       {
         id: 'acid-splash',
@@ -200,7 +184,7 @@ describe('useCategoryItems', () => {
   });
 
   it('localizes the Witch class filter value for Polish spells', async () => {
-    useFumbleHomebrewStore.setState({ showInCompendium: true });
+    setExtras(true);
     localeMock.value = 'pl';
     loadLocalizedItems.mockResolvedValue([
       {
@@ -229,7 +213,7 @@ describe('useCategoryItems', () => {
   });
 
   it('adds Fumble subclass spell lists to the subclass filter', async () => {
-    useFumbleHomebrewStore.setState({ showInCompendium: true });
+    setExtras(true);
     loadLocalizedItems.mockResolvedValue([
       {
         id: 'animal-friendship',
@@ -303,7 +287,7 @@ describe('useCategoryItems', () => {
   });
 
   it('localizes Fumble subclass tags for Polish spells', async () => {
-    useFumbleHomebrewStore.setState({ showInCompendium: true });
+    setExtras(true);
     localeMock.value = 'pl';
     loadLocalizedItems.mockResolvedValue([
       {
@@ -377,7 +361,7 @@ describe('useCategoryItems', () => {
       expect.objectContaining({ name: 'Warrior of Mercy' }),
     ]);
 
-    act(() => useFumbleHomebrewStore.getState().setShowInCompendium(true));
+    act(() => setExtras(true));
 
     await waitFor(() => {
       const monk = hook.result.current.items.find(

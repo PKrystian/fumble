@@ -546,7 +546,7 @@ const POLISH_ABILITY_ABBREVIATIONS: Record<string, string> = {
   Cha: 'Cha',
 };
 
-const POLISH_SKILL_NAMES: Record<string, string> = {
+export const POLISH_SKILL_NAMES: Record<string, string> = {
   Acrobatics: 'Akrobatyka',
   'Animal Handling': 'Obchodzenie się ze zwierzętami',
   Arcana: 'Wiedza Tajemna',

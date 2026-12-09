@@ -2,10 +2,12 @@ import { Button, IconButton } from '@/features/ui/primitives';
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Menu, Search, X } from 'lucide-react';
+import { DiceAnimation } from '@/features/dice/DiceAnimation';
 import { RollResultDock } from '@/features/dice/RollResultDock';
 import { ConfirmDialog } from '@/features/ui/ConfirmDialog';
 import { Lightbox } from '@/features/ui/Lightbox';
 import '@/features/ui/readingStore';
+import '@/features/ui/themeStore';
 import { useSidebarStore } from '@/features/ui/sidebarStore';
 import { Logo } from '@/features/ui/Logo';
 import { useSearchStore } from '@/features/search/searchStore';
@@ -18,6 +20,8 @@ import { STORAGE_ERROR_EVENT } from '@/features/storage/safeStorage';
 import { useDialogFocus } from '@/features/ui/useDialogFocus';
 import { OfflineNotices } from '@/features/offline/OfflineNotices';
 import { DriveAutoSync } from '@/features/drive/DriveAutoSync';
+import { LiveNotices } from '@/features/live/LiveWidgets';
+import { DiscordWatchers } from '@/features/discord/DiscordWatchers';
 import { Sidebar } from './Sidebar';
 
 const SearchPalette = lazy(() =>
@@ -247,11 +251,14 @@ export function AppLayout() {
         {announcement}
       </p>
       <RollResultDock />
+      <DiceAnimation />
       <Lightbox />
       <ConfirmDialog />
       <StorageNotice />
       <OfflineNotices />
       <DriveAutoSync />
+      <LiveNotices />
+      <DiscordWatchers />
     </div>
   );
 }

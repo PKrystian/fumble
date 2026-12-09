@@ -1,6 +1,14 @@
 import { useCallback, useState, type ReactNode } from 'react';
 import { useParams } from 'react-router-dom';
-import { ArrowLeft, Download, FileText, Settings, Skull, TrendingUp } from 'lucide-react';
+import {
+  ArrowLeft,
+  Download,
+  FileText,
+  MonitorUp,
+  Settings,
+  Skull,
+  TrendingUp,
+} from 'lucide-react';
 import {
   DndContext,
   type DragEndEvent,
@@ -26,6 +34,7 @@ import { CharacterDataNotice } from './CharacterDataNotice';
 import { CharacterSettingsModal } from './CharacterSettingsModal';
 import { HitPointsPanel } from './HitPointsPanel';
 import { LevelUpDialog } from './LevelUpDialog';
+import { CharacterVttDialog } from '@/features/vtt/VttExportDialog';
 import { MAX_CHARACTER_LEVEL } from './levelUp';
 import {
   LAYOUT_ZONES,
@@ -57,6 +66,7 @@ import { SheetTabs } from './tabs';
 import { useCharacter, useCharacterStore } from './store';
 import { useCharacterLabels } from './useCharacterLabels';
 import { ShareButton } from '@/features/share/ShareButton';
+import { LiveSheetButton } from '@/features/live/LiveWidgets';
 
 type SheetEdition = '2024' | '2014';
 
@@ -113,6 +123,7 @@ function CharacterSheetBody({
   const [levelUpOpen, setLevelUpOpen] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [message, setMessage] = useState<{ text: string; error: boolean } | null>(null);
+  const [vttOpen, setVttOpen] = useState(false);
   const [layoutMessage, setLayoutMessage] = useState('');
   const [exporting, setExporting] = useState<SheetEdition | null>(null);
   const zones = useLayoutStore((s) => s.zones);
@@ -252,12 +263,19 @@ function CharacterSheetBody({
                 icon: <Skull size={16} aria-hidden="true" />,
                 onSelect: () => void toStatblock(),
               },
+              {
+                id: 'vtt',
+                label: t('vtt.action'),
+                icon: <MonitorUp size={16} aria-hidden="true" />,
+                onSelect: () => setVttOpen(true),
+              },
             ]}
           />
           <ShareButton
             entry={{ kind: 'character', data: character }}
             className="w-full sm:w-auto"
           />
+          <LiveSheetButton characterId={character.id} />
         </div>
       </header>
 
@@ -271,8 +289,15 @@ function CharacterSheetBody({
         </p>
       )}
 
-      <SheetStatusBar character={character} update={update} />
+      <SheetStatusBar
+        character={character}
+        update={update}
+        onLevelUp={() => setLevelUpOpen(true)}
+      />
 
+      {vttOpen && (
+        <CharacterVttDialog character={character} onClose={() => setVttOpen(false)} />
+      )}
       {levelUpOpen && (
         <LevelUpDialog
           character={character}

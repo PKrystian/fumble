@@ -50,6 +50,16 @@ import {
   fumbleParentClassId,
 } from '../../src/features/homebrew/fumbleHomebrew';
 import { slugify } from '../../src/data/transform/util';
+import { GUIDE_SLUGS } from '../../src/features/guides/articles';
+import {
+  comparePairs,
+  compareRows,
+  isCompareCategory,
+  textChanged,
+  type ComparableItem,
+  type CompareFormat,
+} from '../../src/features/compare/compare';
+import { PREMADE_CLASSES, PREMADE_NAMES } from '../../src/features/guides/ids';
 import { normalizeBookChapterTitles } from '../../src/features/books/chapterTitle';
 import {
   isWikiPageIndexable,
@@ -243,6 +253,53 @@ const STATIC_PAGES: PageInfo[] = [
     kind: 'website',
   },
   {
+    path: '/dm/party',
+    title: 'Party overview - Fumble',
+    description: 'See the whole party at a glance and add it to initiative.',
+    kind: 'website',
+  },
+  {
+    path: '/favorites',
+    title: 'Favorites and notes - Fumble',
+    description: 'Your favorite compendium entries and your notes on them.',
+    kind: 'website',
+  },
+  {
+    path: '/settings',
+    title: 'Settings - Fumble',
+    description:
+      'Choose the content edition and campaign in use, adjust reading, and install Fumble as an app.',
+    kind: 'website',
+  },
+  {
+    path: '/guides',
+    title: 'D&D guides - Fumble',
+    description:
+      'Plain guides for new Dungeons & Dragons players and Dungeon Masters with the 2024 rules.',
+    kind: 'website',
+  },
+  {
+    path: '/guides/first-character',
+    title: 'How to make your first D&D 2024 character - Fumble',
+    description:
+      'A step by step guide to your first Dungeons & Dragons character with the 2024 rules: class, background, species, ability scores, skills, equipment, and spells.',
+    kind: 'article',
+  },
+  {
+    path: '/premade-characters',
+    title: 'Premade D&D 2024 characters for level 1 - Fumble',
+    description:
+      'Twelve ready level 1 characters for the D&D 2024 rules, one for every class, built from the free SRD 5.2.',
+    kind: 'website',
+  },
+  {
+    path: '/campaigns',
+    title: 'D&D Campaign Settings: Sources, Bans, and House Rules - Fumble',
+    description:
+      'Set the D&D sources, banned options, multiclassing, and house rules for your campaign, share them with players, and see only what your table allows.',
+    kind: 'website',
+  },
+  {
     path: '/fumble-homebrew',
     title: 'Fumble Homebrew Library - Fumble',
     description: 'Browse campaign homebrew maintained by the Fumble creators.',
@@ -277,6 +334,20 @@ const STATIC_PAGES: PageInfo[] = [
     path: '/session-log',
     title: 'Session Log - Fumble',
     description: 'Keep local D&D session transcripts, notes, and summaries.',
+    kind: 'website',
+  },
+  {
+    path: '/discord',
+    title: 'D&D Discord Webhook for Rolls and Combat - Fumble',
+    description:
+      'Send D&D dice rolls, initiative turns, rounds, loot, level ups, and live session links to a Discord channel with a webhook, straight from your browser.',
+    kind: 'website',
+  },
+  {
+    path: '/live',
+    title: 'Live D&D Session for Players and DM - Fumble',
+    description:
+      'Connect D&D players with the Dungeon Master in the browser. Player hit points, armor class, conditions, and dice rolls appear live on the DM screen and in initiative, without an account.',
     kind: 'website',
   },
   {
@@ -657,6 +728,11 @@ const POLISH_STATIC_PAGES: Record<string, Pick<PageInfo, 'title' | 'description'
     title: 'Zawartość własna - Fumble',
     description: 'Twórz, importuj, tłumacz i przechowuj lokalną zawartość do D&D.',
   },
+  '/campaigns': {
+    title: 'Ustawienia kampanii D&D: źródła, zakazy i zasady domowe - Fumble',
+    description:
+      'Ustal źródła D&D, zakazane opcje, multiklasowanie i zasady domowe kampanii, udostępnij je graczom i widz tylko to, na co pozwala stół.',
+  },
   '/fumble-homebrew': {
     title: 'Biblioteka homebrew Fumble - Fumble',
     description: 'Przeglądaj homebrew kampanii utrzymywane przez twórców Fumble.',
@@ -681,6 +757,16 @@ const POLISH_STATIC_PAGES: Record<string, Pick<PageInfo, 'title' | 'description'
   '/session-log': {
     title: 'Dziennik sesji - Fumble',
     description: 'Przechowuj lokalne transkrypcje, notatki i podsumowania sesji D&D.',
+  },
+  '/discord': {
+    title: 'Webhook Discorda do rzutów i walki w D&D - Fumble',
+    description:
+      'Wysyłaj rzuty kośćmi D&D, tury inicjatywy, rundy, łupy, awanse i linki do sesji na żywo na kanał Discorda przez webhook, prosto z przeglądarki.',
+  },
+  '/live': {
+    title: 'Sesja D&D na żywo dla graczy i MG - Fumble',
+    description:
+      'Połącz graczy D&D z Mistrzem Gry w przeglądarce. Punkty wytrzymałości, KP, stany i rzuty graczy pojawiają się na żywo na ekranie MG i w inicjatywie, bez zakładania konta.',
   },
   '/schedule': {
     title: 'Harmonogram sesji D&D z podsumowaniami - Fumble',
@@ -854,6 +940,37 @@ const STATIC_SEO_KEYS: Record<
     description: 'seo.pageDescriptions.homebrew',
     indexable: false,
   },
+  '/dm/party': {
+    title: 'party.title',
+    description: 'party.description',
+    indexable: false,
+  },
+  '/favorites': {
+    title: 'bookmarks.title',
+    description: 'bookmarks.description',
+    indexable: false,
+  },
+  '/settings': {
+    title: 'settings.title',
+    description: 'settings.description',
+    indexable: false,
+  },
+  '/guides': {
+    title: 'guides.index.title',
+    description: 'guides.index.description',
+  },
+  '/guides/first-character': {
+    title: 'guides.first.title',
+    description: 'guides.first.description',
+  },
+  '/premade-characters': {
+    title: 'guides.premades.title',
+    description: 'guides.premades.description',
+  },
+  '/campaigns': {
+    title: 'seo.pageTitles.campaigns',
+    description: 'seo.pageDescriptions.campaigns',
+  },
   '/fumble-homebrew': {
     title: 'seo.pageTitles.fumbleHomebrew',
     description: 'seo.pageDescriptions.fumbleHomebrew',
@@ -880,6 +997,14 @@ const STATIC_SEO_KEYS: Record<
     title: 'seo.pageTitles.sessionLog',
     description: 'seo.pageDescriptions.sessionLog',
     indexable: false,
+  },
+  '/discord': {
+    title: 'seo.pageTitles.discord',
+    description: 'seo.pageDescriptions.discord',
+  },
+  '/live': {
+    title: 'seo.pageTitles.live',
+    description: 'seo.pageDescriptions.live',
   },
   '/schedule': {
     title: 'seo.pageTitles.schedule',
@@ -1336,6 +1461,26 @@ function collectPages(locale: Locale): PageInfo[] {
           : {}),
       };
     }),
+    ...GUIDE_SLUGS.map((slug) => ({
+      path: `/guides/${slug}`,
+      title: `${translate(locale, `guides.articles.${slug}.title`)} - Fumble`,
+      description: translate(locale, `guides.articles.${slug}.description`),
+      kind: 'article' as const,
+      parent: { path: '/guides', title: translate(locale, 'guides.index.title') },
+    })),
+    ...PREMADE_CLASSES.map((id) => ({
+      path: `/premade-characters/${id}`,
+      title: `${translate(locale, 'guides.premades.heading', {
+        name: PREMADE_NAMES[id],
+        title: translate(locale, `guides.premades.items.${id}.title`),
+      })} - D&D 2024 - Fumble`,
+      description: translate(locale, `guides.premades.items.${id}.seoDescription`),
+      kind: 'article' as const,
+      parent: {
+        path: '/premade-characters',
+        title: translate(locale, 'guides.premades.back'),
+      },
+    })),
     ...Object.entries(LEGACY_REDIRECTS).map(([path, redirectTo]) => ({
       path,
       title: translate(locale, 'notFound.title'),
@@ -1356,6 +1501,7 @@ function collectPages(locale: Locale): PageInfo[] {
     ...readdirSync(GENERATED_DIR).filter((file) => file.endsWith('.json')),
     'firearms.json',
   ]);
+  const compareLinks: Array<{ path: string; title: string }> = [];
   for (const file of categoryFiles) {
     const categoryId = file.replace(/\.json$/, '');
     if (!file.endsWith('.json') || !COMPENDIUM_CATEGORIES.has(categoryId)) continue;
@@ -1558,6 +1704,73 @@ function collectPages(locale: Locale): PageInfo[] {
         }
       }
     }
+    if (isCompareCategory(categoryId)) {
+      const localizedById = new Map(items.map(({ item }) => [item.id, item]));
+      const compareFormat: CompareFormat = {
+        yes: translate(locale, 'compare.yes'),
+        no: translate(locale, 'compare.no'),
+        none: translate(locale, 'compare.none'),
+        spellLevel: (level) =>
+          level === 0
+            ? translate(locale, 'compare.cantrip')
+            : translate(locale, 'compare.spellLevel', { level }),
+        featureLevel: (level) => translate(locale, 'compare.level', { level }),
+      };
+      for (const pair of comparePairs((raw.items ?? []) as unknown as ComparableItem[])) {
+        const modern = localizedById.get(pair.modern.id) as unknown as ComparableItem;
+        const legacy = localizedById.get(pair.legacy.id) as unknown as ComparableItem;
+        const name = modern.name;
+        const rows = compareRows(categoryId, { modern, legacy }, compareFormat);
+        const changes = rows
+          .filter((row) => row.changed)
+          .map((row) =>
+            translate(locale, 'compare.changedRow', {
+              field: row.label ?? translate(locale, `compare.fields.${row.field}`),
+              legacy: row.legacy,
+              modern: row.modern,
+            }),
+          );
+        const translated =
+          locale === DEFAULT_LOCALE ||
+          (Boolean(overlay[pair.modern.id]) && Boolean(overlay[pair.legacy.id]));
+        const path = `/compare/${categoryId}/${pair.modern.id}`;
+        const title = translate(locale, 'compare.title', { name });
+        compareLinks.push({ path, title });
+        pages.push({
+          path,
+          title: `${title} - Fumble`,
+          description: translate(locale, 'compare.description', { name }),
+          content: translate(locale, 'compare.description', { name }),
+          heading: title,
+          breadcrumbTitle: title,
+          kind: 'article',
+          sections: [
+            {
+              title: translate(locale, 'compare.summary'),
+              text:
+                [
+                  ...changes,
+                  ...(textChanged(pair)
+                    ? [translate(locale, 'compare.textChanged')]
+                    : []),
+                ].join(' ') || translate(locale, 'compare.noChanges'),
+            },
+          ],
+          links: [
+            {
+              path: `${categoryPath}/${pair.modern.id}`,
+              title: translate(locale, 'compare.openModern'),
+            },
+            {
+              path: `${categoryPath}/${pair.legacy.id}`,
+              title: translate(locale, 'compare.openLegacy'),
+            },
+          ],
+          ...(translated ? {} : { indexable: false }),
+          parent: { path: '/compare', title: translate(locale, 'compare.index.title') },
+        });
+      }
+    }
     for (const item of fumbleHomebrewItems(locale).filter(
       (entry) => entry.category === categoryId,
     )) {
@@ -1603,6 +1816,16 @@ function collectPages(locale: Locale): PageInfo[] {
       });
     }
   }
+  pages.push({
+    path: '/compare',
+    title: `${translate(locale, 'compare.index.title')} - Fumble`,
+    description: translate(locale, 'compare.index.description'),
+    content: translate(locale, 'compare.index.intro'),
+    heading: translate(locale, 'compare.index.title'),
+    breadcrumbTitle: translate(locale, 'compare.index.title'),
+    kind: 'website',
+    links: compareLinks,
+  });
 
   const books = JSON.parse(
     readFileSync(join(GENERATED_DIR, 'books.json'), 'utf8'),

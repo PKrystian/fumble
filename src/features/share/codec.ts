@@ -16,6 +16,7 @@ export const SHARE_KINDS = [
   'npc',
   'loot',
   'schedule',
+  'campaign',
 ] as const;
 
 export type ShareKind = (typeof SHARE_KINDS)[number];

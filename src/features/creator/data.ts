@@ -15,7 +15,9 @@ import { getCategory } from '@/features/compendium/categories';
 import { cachedLoader } from '@/features/generators/useLocalizedData';
 import { loadSpellbookCatalog } from '@/features/spellbook/catalog';
 import { editionSpells } from '@/features/spellbook/casting';
+import { allowsEntry, type CampaignProfile } from '@/features/campaign/model';
 import type { Locale } from '@/i18n/locales';
+import type { CreatorDraft } from './model';
 
 export interface Pair<T> {
   id: string;
@@ -96,3 +98,32 @@ export const loadCreatorData = cachedLoader(async (locale): Promise<CreatorData>
     languages: new Map(languages.local.map((entry) => [entry.id, entry.name])),
   };
 });
+
+export function campaignCreatorData(
+  data: CreatorData,
+  profile: CampaignProfile | null,
+  draft: CreatorDraft,
+): CreatorData {
+  if (!profile) return data;
+  const kept = new Set([
+    draft.classId,
+    draft.backgroundId,
+    draft.speciesId,
+    draft.originFeat,
+    draft.custom?.feat ?? '',
+    ...draft.spells,
+    ...draft.cantrips,
+  ]);
+  const allowed = (entry: CompendiumEntryBase) =>
+    kept.has(entry.id) || allowsEntry(entry, profile);
+  const pairs = <T extends CompendiumEntryBase>(list: Pair<T>[]) =>
+    list.filter((pair) => allowed(pair.en));
+  return {
+    ...data,
+    classes: pairs(data.classes),
+    backgrounds: pairs(data.backgrounds),
+    species: pairs(data.species),
+    originFeats: pairs(data.originFeats),
+    spells: data.spells.filter(allowed),
+  };
+}

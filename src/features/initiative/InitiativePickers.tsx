@@ -1,20 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { normalizeSearchText } from '@/data/compendium/searchText';
-import {
-  ABILITY_KEYS,
-  armorClass,
-  effectiveMaxHp,
-  initiativeBonus,
-  isDmCharacter,
-  savingThrowBonus,
-} from '@/features/character/model';
+import { isDmCharacter } from '@/features/character/model';
 import { useCharacterList } from '@/features/character/store';
+import { useLiveCharacters } from '@/features/live/hostStore';
 import { Button, SearchField, Select } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
 import { Link } from '@/i18n/path';
 import { useT } from '@/i18n/useT';
 import { CombatantForm } from './CombatantForm';
-import { characterInitiativeMode } from './initiativeRoll';
+import { characterCombatant } from './characterCombatant';
 import { InitiativeDialog } from './InitiativeDialog';
 import type { Combatant, NewCombatant } from './model';
 
@@ -86,7 +80,11 @@ export function CharacterPicker({
   blocked: boolean;
 }) {
   const { t, locale } = useT();
-  const characters = useCharacterList();
+  const local = useCharacterList();
+  const live = useLiveCharacters().filter(
+    (character) => !local.some((row) => row.id === character.id),
+  );
+  const characters = [...local, ...live];
   const [selectedId, setSelectedId] = useState('');
   const [query, setQuery] = useState('');
   const [role, setRole] = useState('all');
@@ -121,30 +119,7 @@ export function CharacterPicker({
             key={selected.id}
             mode="preview"
             disabled={blocked}
-            initial={{
-              name: nameOf(selected.name),
-              initiative: null,
-              initiativeBonus: initiativeBonus(selected),
-              initiativeMode: characterInitiativeMode(selected),
-              ac: armorClass(selected),
-              hpCurrent: selected.hp.current,
-              hpMax: effectiveMaxHp(selected.hp),
-              conditions: [
-                selected.exhaustion > 0
-                  ? t('character.sheet.effects.exhaustion', {
-                      level: selected.exhaustion,
-                    })
-                  : '',
-                selected.conditions.trim(),
-              ]
-                .filter(Boolean)
-                .join(', '),
-              conditionIds: selected.conditionIds,
-              saves: Object.fromEntries(
-                ABILITY_KEYS.map((key) => [key, savingThrowBonus(selected, key)]),
-              ),
-              isPlayer: !isDmCharacter(selected),
-            }}
+            initial={characterCombatant(selected, t)}
             onSubmit={onAdd}
             onCancel={onClose}
           />
@@ -204,6 +179,7 @@ export function CharacterPicker({
                             ? 'initiative.dmRole'
                             : 'initiative.partyRole',
                         )}
+                        {live.includes(row) && `, ${t('live.badge')}`}
                       </span>
                     </span>
                   </Button>

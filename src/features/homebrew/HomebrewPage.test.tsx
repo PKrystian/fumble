@@ -156,7 +156,7 @@ describe('personal Homebrew', () => {
       image: artwork,
       translations: { pl: { name: 'Dar Magii', body: '' } },
     });
-    expect(button('New entry')).toHaveFocus();
+    await waitFor(() => expect(button('New entry')).toHaveFocus());
     click('Edit Arcane Gift');
     type('Name', 'New name');
     click('Remove');

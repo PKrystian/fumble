@@ -59,11 +59,13 @@ describe('character PDF export', () => {
     ];
     character.inventory = [{ id: 'i', name: 'Spellbook', notes: '', quantity: 1 }];
     character.notes = 'A travelling scholar.';
+    character.xp = 6789;
 
     const result = await fillCharacterSheetPdf(character, edition);
     expect(result).toBeInstanceOf(Blob);
     expect(result.type).toBe('application/pdf');
     expect(setText).toHaveBeenCalledWith('Aria');
+    expect(setText).toHaveBeenCalledWith('6789');
     expect(check).toHaveBeenCalled();
     expect(save).toHaveBeenCalledWith({ updateFieldAppearances: false });
     expect(registerFontkit).toHaveBeenCalled();

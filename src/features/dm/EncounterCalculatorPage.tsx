@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { IdCard, Minus, Plus, Trash2 } from 'lucide-react';
+import { Award, IdCard, Minus, Plus, Trash2 } from 'lucide-react';
 import { sourceName } from '@/data/compendium/sources';
 import { Link } from '@/i18n/path';
 import { useT } from '@/i18n/useT';
@@ -8,6 +8,7 @@ import { OriginalName } from '@/features/ui/OriginalName';
 import { Button, IconButton, Select, TextInput } from '@/features/ui/primitives';
 import { buttonClass, panelClass } from '@/features/ui/styles';
 import { useUrlSearchState } from '@/features/ui/useUrlSearchState';
+import { AwardXpDialog } from './AwardXpDialog';
 import { EncounterCatalog } from './EncounterCatalog';
 import { EncounterLoot } from './EncounterLoot';
 import { useEncounterCatalog } from './useEncounterCatalog';
@@ -36,6 +37,7 @@ export function EncounterCalculatorPage() {
   const [retry, setRetry] = useState(0);
   const [feedback, setFeedback] = useState('');
   const [transferOpen, setTransferOpen] = useState(false);
+  const [awardOpen, setAwardOpen] = useState(false);
   const [transferred, setTransferred] = useState<{ count: number; saved: boolean }>();
   const catalog = useEncounterCatalog(params.get('monster') ?? undefined, retry);
   const addGroup = useRef<HTMLButtonElement>(null);
@@ -189,10 +191,25 @@ export function EncounterCalculatorPage() {
             {t('encounter.incompleteXp')}
           </p>
         )}
+        <Button disabled={incomplete || total === 0} onClick={() => setAwardOpen(true)}>
+          <Award size={16} aria-hidden="true" /> {t('encounter.award.open')}
+        </Button>
         <p role="status" className="text-sm text-ink-300">
           {feedback}
         </p>
       </section>
+      {awardOpen && (
+        <AwardXpDialog
+          total={total}
+          onClose={() => setAwardOpen(false)}
+          onAwarded={(share, count) => {
+            setAwardOpen(false);
+            setFeedback(
+              t('encounter.award.done', { xp: share.toLocaleString(locale), count }),
+            );
+          }}
+        />
+      )}
       <EncounterDataControls />
       <EncounterLibrary
         valid={valid}

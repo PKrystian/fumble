@@ -343,6 +343,19 @@ describe('monster builder', () => {
     );
   });
 
+  it('opens the virtual tabletop export', () => {
+    mount();
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Export to Foundry VTT or Roll20' }),
+    );
+    const dialog = screen.getByRole('dialog', { name: /Unnamed monster/ });
+    expect(
+      within(dialog).getByRole('button', { name: 'Download for Roll20' }),
+    ).toBeEnabled();
+    fireEvent.click(within(dialog).getAllByRole('button', { name: 'Close' }).at(-1)!);
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
   it('starts new monsters with confirmation', async () => {
     mount();
     fireEvent.click(screen.getByRole('button', { name: 'New monster' }));

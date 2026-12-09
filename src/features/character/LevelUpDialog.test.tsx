@@ -1,6 +1,8 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { useCampaignStore } from '@/features/campaign/store';
+import { setExtras, testProfile } from '@/features/campaign/testCampaign';
 import type { ClassEntry } from '@/data/compendium/types';
 import { usePlansStore } from '@/features/planner/store';
 import { generatedItems } from '@/features/spellbook/testCatalog';
@@ -312,6 +314,26 @@ describe('level up dialog', () => {
       }),
     );
     expect(onDone.mock.calls[0]![0]).not.toHaveProperty('subclass');
+  });
+
+  it('follows the multiclassing rule of the campaign in use', () => {
+    plan(['fighter', 'fighter', 'fighter', 'fighter', 'cleric']);
+    act(() =>
+      useCampaignStore.setState({
+        profiles: [testProfile({ name: 'Strahd', multiclass: false })],
+        activeId: 'test-campaign',
+      }),
+    );
+    open(
+      hero({
+        level: 4,
+        abilities: { str: 16, dex: 12, con: 14, int: 13, wis: 13, cha: 8 },
+      }),
+    );
+    expect(screen.getByText('Multiclassing is off in Strahd.')).toBeVisible();
+    expect(screen.getByLabelText('Class to level up')).toHaveValue('new');
+    expect(screen.getByLabelText('New class')).toHaveValue('cleric');
+    setExtras(false);
   });
 
   it('levels an extra class, switches targets, and picks another new class', () => {

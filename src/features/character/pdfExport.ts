@@ -123,6 +123,7 @@ function build2024Fields(character: Character, names: SheetNames): FieldMap {
     Text8: names.species,
     Text9: names.subclass,
     Text11: String(character.level),
+    Text12: String(character.xp),
     Text19: formatModifier(proficiencyBonus(character)),
     Text13: String(character.ac),
     Text26: formatModifier(initiativeBonus(character)),
@@ -231,6 +232,7 @@ function build2014Fields(character: Character, names: SheetNames): FieldMap {
       .filter(Boolean)
       .join(' '),
     Background: names.background,
+    XP: String(character.xp),
     'Race ': names.species,
     ProfBonus: formatModifier(proficiencyBonus(character)),
     AC: String(character.ac),

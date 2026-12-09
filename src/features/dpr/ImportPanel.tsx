@@ -7,7 +7,7 @@ import { applyContentMode } from '@/features/compendium/contentFilter';
 import { useCategoryItems } from '@/features/compendium/useCategoryItems';
 import { DataStatusNotice } from '@/features/generators/DataStatus';
 import { useLocalizedData } from '@/features/generators/useLocalizedData';
-import { useContentModeStore } from '@/features/ui/contentModeStore';
+import { useContentFilter } from '@/features/campaign/store';
 import { Button, SearchField, ToggleChip } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
 import { useT } from '@/i18n/useT';
@@ -117,7 +117,7 @@ function MonsterImport({ notify }: { notify: Notify }) {
 function WeaponImport({ notify }: { notify: Notify }) {
   const { t, locale } = useT();
   const state = useLocalizedData(loadWeapons);
-  const mode = useContentModeStore((value) => value.mode);
+  const mode = useContentFilter();
   const weapons = useMemo(
     () =>
       applyContentMode(state.data ?? [], mode).sort((a, b) =>

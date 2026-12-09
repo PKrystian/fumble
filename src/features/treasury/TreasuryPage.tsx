@@ -13,6 +13,10 @@ import {
 } from '@/features/character/model';
 import { AddButton, RemoveButton } from '@/features/character/rows';
 import { useCharacterList, useCharacterStore } from '@/features/character/store';
+import { sendLiveLoot, useLiveCharacters } from '@/features/live/hostStore';
+import { lootMessage } from '@/features/discord/messages';
+import { discordEnabled } from '@/features/discord/settings';
+import { sendToDiscord } from '@/features/discord/webhook';
 import { ShareButton } from '@/features/share/ShareButton';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { Button, IconButton, Select } from '@/features/ui/primitives';
@@ -42,7 +46,14 @@ export function TreasuryPage() {
   useSeo(t('seo.pageTitles.treasury'), t('seo.pageDescriptions.treasury'));
   const treasury = useTreasuryStore();
   const characters = useCharacterList();
-  const party = characters.filter((character) => !isDmCharacter(character));
+  const live = useLiveCharacters().filter(
+    (character) => !characters.some((row) => row.id === character.id),
+  );
+  const party = [...characters.filter((character) => !isDmCharacter(character)), ...live];
+  const labelOf = (character: Character) =>
+    live.includes(character)
+      ? `${nameOf(character, t)} (${t('live.badge')})`
+      : nameOf(character, t);
   const [chosen, setChosen] = useState<string[] | null>(null);
   const [remainderTo, setRemainderTo] = useState('');
   const [removed, setRemoved] = useState<{ entry: TreasuryItem; index: number } | null>(
@@ -66,10 +77,14 @@ export function TreasuryPage() {
   const updateItem = treasury.updateItem;
 
   const share = async () => {
+    const lines = plan.map(
+      ({ character, bundle }) =>
+        `${nameOf(character, t)}: ${bundleText(bundle, t, locale)}`,
+    );
     const summary = plan
       .map(
         ({ character, bundle }) =>
-          `${nameOf(character, t)}: ${bundleText(bundle, t, locale)}`,
+          `${labelOf(character)}: ${bundleText(bundle, t, locale)}`,
       )
       .join('\n');
     const ok = await confirmDialog(t('treasury.confirm', { summary }), {
@@ -84,11 +99,25 @@ export function TreasuryPage() {
       remainder || null,
       (character) => nameOf(character, t),
     );
+    const liveIds = new Set(live.map((character) => character.id));
     for (const { id, patch } of result.updates)
-      useCharacterStore.getState().updateCharacter(id, patch);
+      if (!liveIds.has(id)) useCharacterStore.getState().updateCharacter(id, patch);
+    const remote = result.packages.filter((entry) => liveIds.has(entry.characterId));
+    const sent = remote.filter(({ characterId, name, coins, items }) =>
+      sendLiveLoot(characterId, { name, coins, items }),
+    ).length;
     treasury.replace(result.treasury);
+    if (discordEnabled('loot')) void sendToDiscord(lootMessage(lines, t));
     setRemoved(null);
-    setMessage(t('treasury.distributed', { count: result.packages.length }));
+    setMessage(
+      [
+        t('treasury.distributed', { count: result.packages.length }),
+        sent > 0 && t('treasury.sentLive', { count: sent }),
+        remote.length > sent && t('treasury.liveFailed', { count: remote.length - sent }),
+      ]
+        .filter(Boolean)
+        .join(' '),
+    );
   };
 
   return (
@@ -211,7 +240,7 @@ export function TreasuryPage() {
                     <option value="">{t('treasury.keep')}</option>
                     {party.map((character) => (
                       <option key={character.id} value={character.id}>
-                        {nameOf(character, t)}
+                        {labelOf(character)}
                       </option>
                     ))}
                   </Select>
@@ -271,7 +300,7 @@ export function TreasuryPage() {
                       )
                     }
                   />
-                  {nameOf(character, t)}
+                  {labelOf(character)}
                 </label>
               ))}
             </fieldset>
@@ -289,7 +318,7 @@ export function TreasuryPage() {
                   .filter((character) => recipients.includes(character.id))
                   .map((character) => (
                     <option key={character.id} value={character.id}>
-                      {nameOf(character, t)}
+                      {labelOf(character)}
                     </option>
                   ))}
               </Select>
@@ -301,7 +330,7 @@ export function TreasuryPage() {
                 {plan.map(({ character, bundle }) => (
                   <li key={character.id}>
                     <span className="font-semibold text-ink-50">
-                      {nameOf(character, t)}:
+                      {labelOf(character)}:
                     </span>{' '}
                     {bundleText(bundle, t, locale)}
                   </li>

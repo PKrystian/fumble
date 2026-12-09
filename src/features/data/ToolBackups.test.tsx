@@ -111,9 +111,13 @@ describe('tool backups', () => {
     expect(click).toHaveBeenCalledOnce();
     fireEvent.change(input(), { target: { files: [] } });
     const preview = await choose(file('{"a":1}', 'saved.json'));
-    expect(
-      within(preview).getByRole('heading', { name: 'Check the backup: Loot Generator' }),
-    ).toHaveFocus();
+    await waitFor(() =>
+      expect(
+        within(preview).getByRole('heading', {
+          name: 'Check the backup: Loot Generator',
+        }),
+      ).toHaveFocus(),
+    );
     expect(within(preview).getByText('saved.json')).toBeVisible();
     expect(within(preview).getByText('Rewards')).toBeVisible();
     expect(preview.querySelector('.notice-warning')).not.toBeEmptyDOMElement();
@@ -124,6 +128,7 @@ describe('tool backups', () => {
 
     mocks.confirm.mockResolvedValueOnce(false);
     fireEvent.click(button('Replace and restore'));
+    await waitFor(() => expect(mocks.confirm).toHaveBeenCalledOnce());
     await waitFor(() => expect(button('Replace and restore')).toBeEnabled());
     expect(apply).not.toHaveBeenCalled();
     expect(mocks.confirm).toHaveBeenCalledWith(

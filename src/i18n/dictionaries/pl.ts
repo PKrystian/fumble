@@ -57,6 +57,10 @@ const pl: Dictionary = {
     backupFailed: 'Nie udało się utworzyć kopii.',
   },
   nav: {
+    compare: '2014 a 2024',
+    guides: 'Poradniki',
+    party: 'Przegląd drużyny',
+    favorites: 'Ulubione i notatki',
     sectionPlayer: 'Gracz',
     sectionRules: 'Zasady i źródła',
     sectionDm: 'Mistrz Gry',
@@ -85,11 +89,16 @@ const pl: Dictionary = {
     diceRoller: 'Rzuty kośćmi',
     dpr: 'Kalkulator obrażeń',
     sessionLog: 'Dziennik sesji',
+    live: 'Sesja na żywo',
     schedule: 'Harmonogram sesji',
     calendar: 'Kalendarz kampanii',
     factions: 'Tracker frakcji',
     sessionZero: 'Sesja zero',
     npcs: 'Bohaterowie niezależni',
+    premades: 'Gotowe postacie',
+    firstCharacter: 'Poradnik: pierwsza postać',
+    settings: 'Ustawienia',
+    campaigns: 'Kampanie',
     fumbleHomebrew: 'Dodatki kampanii',
     initiative: 'Inicjatywa',
     battleMap: 'Mapa bitwy',
@@ -107,6 +116,7 @@ const pl: Dictionary = {
     soundboard: 'Panel dźwięków',
     books: 'Księgi',
     wiki: 'Wiki',
+    discord: 'Discord',
     data: 'Kopia danych',
   },
   content: {
@@ -129,6 +139,13 @@ const pl: Dictionary = {
   home: {
     summary: 'Zestaw narzędzi dla graczy i Mistrzów Gry Dungeons & Dragons.',
     cards: {
+      compare:
+        'Co zmieniło się w zaklęciach, klasach, atutach, gatunkach i pochodzeniach między 2014 a 2024.',
+      guides:
+        'Pierwsza postać, pierwsza sesja jako MG, wybór klasy i to, jak działają rzuty k20.',
+      party:
+        'KP, punkty wytrzymałości, wartości pasywne i stany wszystkich postaci graczy.',
+      favorites: 'Wpisy kompendium oznaczone gwiazdką lub z twoimi notatkami.',
       spellbooks: 'Śledź znane i przygotowane zaklęcia, limity, ST i komórki zaklęć.',
       planner:
         'Rozpisz postać poziom po poziomie, z wieloklasowością i komórkami zaklęć.',
@@ -167,15 +184,19 @@ const pl: Dictionary = {
       soundboard: 'Organizuj muzykę kampanii i walki pochodzącą z YouTube.',
       wiki: 'Przeglądaj bezpieczną dla graczy wiki wygenerowaną z Obsidiana.',
       sessionLog: 'Przechowuj lokalne transkrypcje, notatki i podsumowania sesji.',
+      live: 'Połącz graczy z MG: punkty wytrzymałości, stany i rzuty na żywo.',
       schedule: 'Planuj prawdziwe terminy sesji, podsumowania i kalendarz graczy.',
       calendar: 'Śledź datę w świecie gry, wydarzenia, pogodę i czas podróży.',
       factions: 'Śledź reputację drużyny, cele frakcji, członków i relacje.',
       sessionZero: 'Ustalcie linie, zasłony, ton i narzędzia bezpieczeństwa przed grą.',
       npcs: 'Zapisuj BN z odgrywaniem, sekretami, frakcjami i spotkaniami.',
-      fumbleHomebrew:
-        'Opcjonalne klasy, opcje i przedmioty z kampanii twórców Fumble. Ukryte, dopóki ich nie włączysz.',
+      premades:
+        'Dwanaście gotowych postaci na 1. poziom, po jednej na klasę, i quiz do wyboru.',
+      settings: 'Edycja treści, używana kampania, czytelność i instalacja aplikacji.',
+      campaigns: 'Ustal dozwolone źródła, dodatki Fumble, zakazy i zasady domowe stołu.',
       dice: 'Wykonuj rzuty, testy z ułatwieniem, pule kości i zapisane skróty.',
       dpr: 'Porównuj obrażenia na rundę buildów, zaklęć i potworów przy dowolnej KP.',
+      discord: 'Wysyłaj rzuty, tury, łupy i awanse na swój kanał Discorda.',
       data: 'Eksportuj lub przywracaj wszystkie lokalne dane Fumble w jednym pliku.',
     },
     searchPlaceholder: 'Szukaj czarów, potworów i narzędzi',
@@ -398,7 +419,7 @@ const pl: Dictionary = {
         'Postacie, obrazy postaci, układy, stan inicjatywy, transkrypcje, notatki i podsumowania sesji, zestawy stałych informacji o kampaniach, własna zawartość, zapisane rzuty i ich historia, lokalne mapy oraz ustawienia aplikacji są zapisywane w localStorage tej strony. Importowane pliki są przetwarzane w przeglądarce. Fumble nie otrzymuje ich kopii.\n\nDane pozostają w profilu przeglądarki i w obrębie domeny, w której je utworzono. Inni użytkownicy tego samego profilu mogą mieć do nich dostęp. Nie zapisuj sekretów na współdzielonym urządzeniu.\n\nWłasne strony i pliki danych Fumble, które otwierasz albo pobierasz do pracy offline, są przechowywane w pamięci podręcznej przeglądarki. Nie zawierają danych osobowych i można je usunąć w Kopii danych albo czyszcząc dane witryny.',
       permissionsHeading: 'Mikrofon i schowek',
       permissionsBody:
-        'Dostęp do mikrofonu jest wymagany dopiero po uruchomieniu transkrypcji. Możesz wybrać usługę przeglądarki lub model lokalny. Usługa przeglądarki może przekazywać dźwięk swojemu dostawcy. Tryb automatyczny preferuje tę usługę i może przełączyć się na Whisper. Tryb lokalny pobiera model Whisper z Hugging Face i przetwarza dźwięk na urządzeniu. Fumble nie zapisuje plików audio ani nie wysyła ich do swojego serwera. Oczekujące fragmenty dźwięku pozostają wyłącznie w pamięci otwartej strony. Schowek jest używany po wybraniu funkcji kopiowania; skopiowane materiały i kontekst kampanii przekazujesz wybranemu AI samodzielnie.',
+        'Dostęp do mikrofonu jest wymagany dopiero po uruchomieniu transkrypcji. Możesz wybrać usługę przeglądarki lub model lokalny. Usługa przeglądarki może przekazywać dźwięk swojemu dostawcy. Tryb automatyczny preferuje tę usługę i może przełączyć się na Whisper. Tryb lokalny pobiera model Whisper z Hugging Face i przetwarza dźwięk na urządzeniu. Fumble nie zapisuje plików audio ani nie wysyła ich do swojego serwera. Oczekujące fragmenty dźwięku pozostają wyłącznie w pamięci otwartej strony. W Sesji na żywo karta postaci z portretem, ale bez notatek, oraz Twoje rzuty trafiają bezpośrednio do przeglądarek w pokoju i nie są przechowywane przez Fumble. Jeśli zapiszesz webhook Discorda, wybrane zdarzenia trafiają na ten kanał Discorda; adres webhooka zostaje w tej przeglądarce i nie trafia do kopii danych. Schowek jest używany po wybraniu funkcji kopiowania; skopiowane materiały i kontekst kampanii przekazujesz wybranemu AI samodzielnie.',
       cookiesHeading: 'Pliki cookie i analityka',
       cookiesBody:
         'Fumble nie ustawia własnych plików cookie i nie zawiera analityki, reklam ani pikseli śledzących. Dostawcy zewnętrzni mogą przetwarzać dane żądań albo używać własnej pamięci zgodnie ze swoimi zasadami. Usługi, momenty połączenia i możliwości ich ograniczenia opisuje strona [[connections]].',
@@ -440,12 +461,18 @@ const pl: Dictionary = {
       googleDriveTitle: 'Dysk Google',
       googleDriveBody:
         'Wyzwalacz: połączenie Dysku Google na stronie kopii danych oraz wysyłanie, pobieranie, sprawdzanie lub usuwanie kopii synchronizacji. Cel: przechowanie danych Fumble na Twoim Dysku. Odbiorca: Google. Otrzymuje logowanie Google i pełną kopię Fumble zapisaną jako jeden plik w folderze aplikacji na Twoim Dysku.',
+      peerjsTitle: 'Połączenia sesji na żywo',
+      peerjsBody:
+        'Wyzwalacz: otwarcie pokoju lub dołączenie do niego w Sesji na żywo. Cel: połączenie przeglądarek MG i graczy. Odbiorcy: publiczny serwer PeerJS, serwery STUN i TURN używane do znalezienia trasy oraz pozostałe przeglądarki w pokoju.',
+      discordTitle: 'Webhooki Discorda',
+      discordBody:
+        'Wyzwalacz: wysyłanie na kanał Discorda po zapisaniu adresu webhooka na stronie Discord. Cel: dzielenie się rzutami i zdarzeniami z gry z drużyną. Odbiorca: Discord.',
       remoteMediaTitle: 'Zdalne media wskazane przez użytkownika',
       remoteMediaBody:
         'Uruchomienie: otwarcie strony własnej wiki lub importowanej treści zawierającej adres obrazu HTTPS. Cel: wyświetlenie wskazanego obrazu. Odbiorca: operator domeny z podanego adresu. Może on otrzymać adres IP, czas żądania, adres obrazu, nagłówki i stronę odsyłającą w zakresie dozwolonym przez przeglądarkę. Używaj mediów wyłącznie z zaufanych serwerów.',
       controlHeading: 'Jak ograniczyć połączenia',
       controlBody:
-        'Podstawowe narzędzia działają bez transkrypcji, YouTube i Dysku Google. Unikaj wpisów ze zdalnymi grafikami, aby zapobiec tym żądaniom. Blokowanie treści, filtrowanie DNS albo wersja działająca na własnym hostingu z usuniętymi integracjami dają większą kontrolę. Blokada dostawcy może wyłączyć obrazy, transkrypcję lub media.',
+        'Podstawowe narzędzia działają bez transkrypcji, YouTube, Dysku Google, Sesji na żywo i Discorda. Unikaj wpisów ze zdalnymi grafikami, aby zapobiec tym żądaniom. Blokowanie treści, filtrowanie DNS albo wersja działająca na własnym hostingu z usuniętymi integracjami dają większą kontrolę. Blokada dostawcy może wyłączyć obrazy, transkrypcję lub media.',
       githubPolicy: 'Polityka prywatności GitHub',
       huggingFacePolicy: 'Polityka prywatności Hugging Face',
       googlePolicy: 'Polityka prywatności Google',
@@ -501,6 +528,23 @@ const pl: Dictionary = {
           data: 'Adres IP, czas żądania i nagłówki przeglądarki, logowanie Google oraz pełna kopia Fumble z postaciami, notatkami i innymi danymi lokalnymi, zapisana jako jeden nieszyfrowany plik w folderze aplikacji na Twoim Dysku.',
           control:
             'Nie łącz Dysku albo usuń kopię i rozłącz go na stronie kopii danych. Dostęp Fumble możesz też odebrać w ustawieniach konta Google.',
+        },
+        peerjs: {
+          trigger:
+            'Otwarcie pokoju lub dołączenie do niego w Sesji na żywo. Wcześniej nic nie jest wysyłane.',
+          recipient:
+            'Publiczny serwer PeerJS (0.peerjs.com), serwer STUN Google, serwery TURN PeerJS, gdy bezpośrednia trasa nie jest możliwa, oraz pozostałe przeglądarki w pokoju.',
+          data: 'Adresy IP, czas żądania, nagłówki przeglądarki i losowy identyfikator połączenia. Karta postaci z portretem, ale bez notatek, oraz rzuty wykonane w czasie połączenia trafiają w postaci zaszyfrowanej do drugiej przeglądarki, bezpośrednio lub przez przekaźnik TURN.',
+          control:
+            'Nie korzystaj z Sesji na żywo. Rozłączenie lub zamknięcie pokoju kończy wszystkie połączenia.',
+        },
+        discord: {
+          trigger:
+            'Zapisanie adresu webhooka na stronie Discord, a potem włączone tam zdarzenia albo przycisk Wyślij na Discorda. Tylko gdy karta jest na wierzchu.',
+          recipient: 'Discord oraz wszyscy, którzy widzą wybrany kanał.',
+          data: 'Adres IP, czas żądania i nagłówki przeglądarki oraz treść każdej wiadomości: opisy i wyniki rzutów, imiona postaci i istot z Inicjatywy, łupy, awanse, linki do sesji na żywo i wysyłane szczegóły sesji.',
+          control:
+            'Nie zapisuj webhooka, wyłącz zdarzenia albo odłącz go na stronie Discord. Aby zatrzymać go na stałe, usuń webhook w Discordzie.',
         },
         remoteMedia: {
           trigger:
@@ -621,7 +665,7 @@ const pl: Dictionary = {
         'Obejmuje też odporności warunkowe. Przed ich zastosowaniem sprawdź pełny opis.',
       anyLanguage: 'Dowolny język',
       homebrewDisabled:
-        'Broń palna należy do dodatków kampanii. Włącz ją w ich ustawieniach widoczności.',
+        'Broń palna pochodzi z przykładowych kampanii. Użyj jednej z nich albo dodaj dodatki Fumble do własnej kampanii.',
       contents: 'Na tej stronie',
       searchContent: 'Szukaj również w opisach',
       subclassSearch: 'Szukaj podklas i podręczników',
@@ -1246,6 +1290,38 @@ const pl: Dictionary = {
     },
   },
   character: {
+    organize: {
+      open: 'Folder i tagi: {{name}}',
+      title: 'Folder i tagi: {{name}}',
+      folder: 'Folder',
+      folderPlaceholder: 'Bez folderu',
+      allFolders: 'Wszystkie foldery',
+      noFolder: 'Bez folderu',
+      tags: 'Tagi',
+      tagsOf: 'Tagi: {{name}}',
+      tagFilter: 'Pokaż postacie z tagiem',
+      tagPlaceholder: 'Na przykład: one-shot, emerytowana',
+      addTag: 'Dodaj tag',
+      removeTag: 'Usuń tag {{tag}}',
+      tagHint: 'Oddzielaj tagi przecinkami. Najwyżej {{limit}} tagów.',
+      tagsFull: 'Ta postać ma {{limit}} tagów, czyli maksimum.',
+      saved: 'Zapisano folder i tagi postaci {{name}}.',
+    },
+    xp: {
+      label: 'PD',
+      title: 'Punkty doświadczenia',
+      short: '{{xp}} / {{next}}',
+      edit: 'Punkty doświadczenia: {{value}}. Zmień',
+      progress: 'Postęp do poziomu {{level}}',
+      total: '{{xp}} PD. Poziom {{level}} od {{next}} PD.',
+      totalMax: '{{xp}} PD. Osiągnięto najwyższy poziom.',
+      amount: 'Liczba',
+      add: 'Dodaj',
+      subtract: 'Odejmij',
+      set: 'Ustaw jako sumę',
+      levelStart: 'Poziom {{level}} zaczyna się od {{xp}} PD.',
+      ready: 'Awansuj: osiągnięto poziom {{level}}',
+    },
     downtime: {
       intro:
         'Śledź rzemiosło, trening, badania i inną pracę między przygodami, dzień po 8 godzin.',
@@ -1501,6 +1577,66 @@ const pl: Dictionary = {
       copyName: '{{name}} (kopia)',
       exportLabel: 'Eksportuj {{name}}',
     },
+    effects: {
+      open: 'Efekty',
+      title: 'Aktywne efekty',
+      body: 'Efekty zmieniają liczby na karcie, dopóki są włączone: KP, rzuty ataku i obrażeń, rzuty obronne, testy atrybutów i umiejętności, inicjatywę oraz szybkość. Kości i przewaga są dodawane, gdy rzucasz z karty.',
+      preset: 'Gotowy efekt',
+      addPreset: 'Dodaj i włącz',
+      newEffect: 'Nowy efekt',
+      newTitle: 'Nowy efekt',
+      editTitle: 'Edytuj efekt',
+      name: 'Nazwa',
+      concentration: 'Wymaga koncentracji',
+      concentrationTag: 'koncentracja',
+      modifiers: 'Co zmienia',
+      modifierNumber: 'Zmiana {{number}}',
+      target: 'Dotyczy',
+      scope: 'Atrybut',
+      scopeAll: 'Wszystkie',
+      bonus: 'Premia',
+      dice: 'Kości',
+      roll: 'Rzut',
+      addModifier: 'Dodaj zmianę',
+      removeModifier: 'Usuń zmianę {{number}}',
+      help: 'Premia od -{{max}} do {{max}}. Kości w formie 1d4 albo -1d4, aby odjąć.',
+      invalid:
+        'Nadaj efektowi nazwę i dodaj co najmniej jedną zmianę. Premie muszą być liczbami całkowitymi, a kości mieć postać 1d4.',
+      empty: 'Nie ma jeszcze efektów. Dodaj gotowy albo utwórz własny.',
+      limit: 'Postać może mieć najwyżej {{max}} efektów.',
+      suppressed: 'Teraz nie działa: postać się na nim nie koncentruje.',
+      edit: 'Edytuj: {{name}}',
+      remove: 'Usuń: {{name}}',
+      end: 'Wyłącz: {{name}}',
+      targets: {
+        ac: 'KP',
+        attack: 'Rzuty ataku',
+        damage: 'Obrażenia',
+        save: 'Rzuty obronne',
+        check: 'Testy atrybutów',
+        initiative: 'Inicjatywa',
+        speed: 'Szybkość',
+      },
+      rolls: {
+        normal: 'Zwykły',
+        advantage: 'przewaga',
+        disadvantage: 'utrudnienie',
+      },
+      presets: {
+        rage: 'Szał',
+        recklessAttack: 'Brawurowy Atak',
+        bless: 'Błogosławieństwo',
+        bane: 'Klątwa',
+        guidance: 'Wskazówka',
+        shieldOfFaith: 'Tarcza Wiary',
+        shield: 'Tarcza',
+        haste: 'Przyspieszenie',
+        huntersMark: 'Znak Łowcy',
+        hex: 'Klątwa Wiedźmy',
+        divineFavor: 'Boskie Błogosławieństwo',
+        longstrider: 'Długi Krok',
+      },
+    },
     add: {
       open: 'Dodaj do postaci',
       title: 'Dodaj {{name}} do postaci',
@@ -1511,6 +1647,11 @@ const pl: Dictionary = {
       ownedItems: '{{name}} ma już {{count}} szt. Dodanie zwiększy liczbę.',
       done: 'Dodano {{name}} do postaci {{character}}.',
       openSheet: 'Otwórz kartę',
+      liveHint:
+        '{{name}} jest połączona z Twoją sesją na żywo. Przedmiot trafi prosto do gracza.',
+      sentLive: 'Wysłano {{name}} do postaci {{character}} przez sesję na żywo.',
+      liveFailed:
+        'Postać {{character}} nie jest już połączona, więc nie wysłano: {{name}}.',
     },
     sheet: {
       itemDetails: {
@@ -2516,6 +2657,236 @@ const pl: Dictionary = {
       error: 'Dysk Google zwrócił błąd. Spróbuj ponownie za chwilę.',
     },
   },
+  live: {
+    title: 'Sesja na żywo',
+    description:
+      'Połącz graczy z Mistrzem Gry. Punkty wytrzymałości, stany i rzuty graczy pojawiają się u MG, gdy tylko się zmienią.',
+    privacy:
+      'Przeglądarki łączą się bezpośrednio przez WebRTC. Publiczny serwer PeerJS pomaga im tylko się odnaleźć. MG otrzymuje kartę postaci z portretem, ale bez notatek, oraz rzuty wykonane w czasie połączenia. Po zamknięciu pokoju nic nie zostaje zapisane.',
+    badge: 'na żywo',
+    sheet: {
+      join: 'Dołącz do sesji na żywo',
+      connected: 'Na żywo w pokoju {{code}}',
+    },
+    hp: {
+      damage: 'MG zadał postaci {{name}} {{amount}} obrażeń.',
+      healing: 'MG przywrócił postaci {{name}} {{amount}} PW.',
+    },
+    loot: {
+      received: 'MG przesłał łup dla postaci {{name}}: {{loot}}',
+      open: 'Otwórz kartę',
+    },
+    note: {
+      title: 'Wiadomość dla: {{name}}',
+      titleAll: 'Wiadomość do wszystkich graczy',
+      everyone: 'wszyscy gracze',
+      label: 'Wiadomość',
+      help: 'Zobaczy ją tylko ten gracz. Do 1000 znaków.',
+      send: 'Wyślij',
+      sent: 'Wysłano wiadomość: {{name}}.',
+      failed: 'Gracz nie jest już połączony. Wiadomość nie została wysłana.',
+      received: 'Wiadomość od MG',
+    },
+    details: {
+      none: 'Brak',
+      portrait: 'Portret: {{name}}',
+      combat: 'Walka',
+      speed: 'Szybkość (stopy)',
+      initiative: 'Inicjatywa',
+      proficiency: 'Premia z biegłości',
+      inspiration: 'Bohaterska inspiracja',
+      yes: 'Tak',
+      no: 'Nie',
+      deathSaves: 'Rzuty przeciw śmierci',
+      deathSavesValue: 'sukcesy: {{successes}}, porażki: {{failures}}',
+      state: 'Stany',
+      effects: 'Aktywne efekty: {{list}}',
+      abilities: 'Atrybuty',
+      abilityValue: '{{score}} ({{modifier}}), rzut obronny {{save}}',
+      skills: 'Umiejętności',
+      proficient: 'biegłość',
+      expertise: 'specjalizacja',
+      passives:
+        'Pasywna Percepcja {{perception}}, Intuicja {{insight}}, Śledztwo {{investigation}}',
+      spells: 'Zaklęcia',
+      spellStats: 'ST {{dc}}, atak zaklęciem {{attack}}',
+      slot: 'krąg {{level}}: {{left}} z {{max}}',
+      cantrip: 'sztuczka',
+      level: 'krąg {{level}}',
+      prepared: 'przygotowane',
+      inventory: 'Ekwipunek',
+      equipped: 'założone',
+      attuned: 'zestrojone',
+      features: 'Cechy i zdolności',
+      resources: 'Ograniczone użycia',
+    },
+    host: {
+      title: 'Prowadź sesję',
+      body: 'Otwórz pokój i wyślij graczom kod lub link. Nie zamykaj tej karty w trakcie sesji, bo jej zamknięcie kończy pokój.',
+      open: 'Otwórz pokój',
+      opening: 'Otwieranie pokoju...',
+      code: 'Kod pokoju',
+      copyLink: 'Kopiuj link dla graczy',
+      copied: 'Skopiowano link.',
+      copyFailed: 'Nie udało się skopiować linku. Podaj graczom kod pokoju.',
+      close: 'Zamknij pokój',
+      closeTitle: 'Zamknąć pokój?',
+      closeConfirm: 'Wszyscy połączeni gracze zostaną rozłączeni.',
+      players: 'Gracze ({{count}} z {{limit}})',
+      empty: 'Nikt jeszcze nie dołączył. Wyślij graczom kod lub link.',
+      waiting: 'Dołącza...',
+      name: 'Postać',
+      hp: 'PW',
+      ac: 'KP',
+      conditions: 'Stany',
+      actions: 'Akcje',
+      remove: 'Rozłącz: {{name}}',
+      removeShort: 'Rozłącz',
+      details: 'Pokaż kartę: {{name}}',
+      detailsShort: 'Karta',
+      note: 'Wyślij wiadomość: {{name}}',
+      noteShort: 'Wiadomość',
+      noteAll: 'Wiadomość do wszystkich',
+      partyHint:
+        'Połączone postacie widać też w panelu Drużyna na ekranie MG oraz w opcji Dodaj z listy postaci w Inicjatywie.',
+      rolls: 'Rzuty graczy',
+      noRolls: 'Tutaj pojawią się rzuty połączonych graczy.',
+      clearRolls: 'Wyczyść rzuty',
+      errors: {
+        network:
+          'Nie udało się połączyć z serwerem połączeń. Sprawdź połączenie i spróbuj ponownie.',
+        unsupported:
+          'Ta przeglądarka nie obsługuje sesji na żywo. Użyj aktualnej wersji Chrome, Edge, Firefox lub Safari.',
+        server: 'Nie udało się otworzyć pokoju. Spróbuj ponownie za chwilę.',
+      },
+    },
+    player: {
+      title: 'Dołącz jako gracz',
+      body: 'Wybierz swoją postać i wpisz kod pokoju od Mistrza Gry.',
+      character: 'Postać',
+      code: 'Kod pokoju',
+      join: 'Dołącz',
+      connecting: 'Łączenie z pokojem {{code}}...',
+      reconnecting:
+        'Utracono połączenie z pokojem {{code}}. Łączę ponownie, próba {{attempt}} z {{max}}...',
+      cancel: 'Anuluj',
+      connected: 'Połączono z pokojem {{code}} jako {{name}}.',
+      connectedBody:
+        'Zmiany na karcie postaci i każdy Twój rzut trafiają do MG, dopóki ta karta jest otwarta.',
+      leave: 'Rozłącz',
+      notes: 'Wiadomości od MG',
+      noCharacters: 'Aby dołączyć do sesji, najpierw utwórz postać.',
+      openCharacters: 'Postacie',
+      errors: {
+        invalidCode: 'Wpisz 6-znakowy kod pokoju.',
+        notFound: 'Nie ma otwartego pokoju z tym kodem. Sprawdź go z MG.',
+        full: 'Ten pokój jest pełny.',
+        closed: 'MG zamknął pokój albo Cię rozłączył.',
+        lost: 'Połączenie z MG zostało przerwane. Dołącz ponownie, aby się połączyć.',
+        network:
+          'Nie udało się połączyć z serwerem połączeń. Sprawdź połączenie i spróbuj ponownie.',
+        unsupported:
+          'Ta przeglądarka nie obsługuje sesji na żywo. Użyj aktualnej wersji Chrome, Edge, Firefox lub Safari.',
+        version: 'MG używa innej wersji Fumble. Odśwież obie strony i spróbuj ponownie.',
+      },
+    },
+  },
+  discord: {
+    title: 'Discord',
+    description:
+      'Wysyłaj rzuty, tury, rundy, łupy i inne chwile z gry na kanał Discorda przez webhook.',
+    setupTitle: 'Podłącz kanał',
+    stepServer:
+      'W Discordzie otwórz ustawienia kanału, potem Integracje i Webhooki. Potrzebujesz uprawnienia Zarządzanie webhookami.',
+    stepCreate: 'Wybierz Nowy webhook, nadaj mu nazwę i skopiuj adres URL webhooka.',
+    stepPaste: 'Wklej adres tutaj i zapisz. Wyślij wiadomość testową, aby to sprawdzić.',
+    url: 'Adres URL webhooka',
+    urlHelp:
+      'Każdy, kto zna ten adres, może pisać na kanale, więc go nie udostępniaj. Zostaje w tej przeglądarce i nie trafia do kopii danych ani na Dysk Google.',
+    name: 'Nazwa widoczna w Discordzie',
+    save: 'Zapisz',
+    test: 'Wyślij wiadomość testową',
+    clear: 'Odłącz',
+    clearTitle: 'Odłączyć Discorda?',
+    clearConfirm:
+      'Fumble zapomni adres webhooka i przestanie wysyłać wiadomości. Sam webhook zostanie w Discordzie, dopóki go tam nie usuniesz.',
+    testTitle: 'Fumble jest podłączony',
+    testBody: 'Na tym kanale będą pojawiać się rzuty i inne zdarzenia z Fumble.',
+    privacy:
+      'Wiadomości idą prosto z tej przeglądarki do Discorda. Wysyłane są tylko zdarzenia włączone poniżej i tylko wtedy, gdy ta karta jest na wierzchu.',
+    lastFailed:
+      'Ostatnia wiadomość do Discorda nie dotarła. Sprawdź adres webhooka i połączenie.',
+    eventsTitle: 'Co wysyłać',
+    eventsBody:
+      'Włącz zdarzenia, które mają pojawiać się na kanale. Ukryte istoty z Inicjatywy nigdy nie są wysyłane.',
+    manualHint:
+      'Wyniki generatora łupów i najbliższa sesja w Harmonogramie sesji mają też przycisk Wyślij na Discorda.',
+    share: 'Wyślij na Discorda',
+    sent: 'Wysłano na Discorda.',
+    failed: 'Nie udało się wysłać na Discorda.',
+    feedback: {
+      saved: 'Zapisano. Fumble będzie pisać na tym kanale.',
+      invalid:
+        'To nie jest adres webhooka Discorda. Powinien zaczynać się od https://discord.com/api/webhooks/.',
+      testing: 'Wysyłanie wiadomości testowej...',
+      tested: 'Wysłano wiadomość testową. Sprawdź kanał.',
+      testFailed:
+        'Discord nie przyjął wiadomości testowej. Sprawdź, czy webhook nadal istnieje.',
+      cleared: 'Odłączono Discorda.',
+    },
+    events: {
+      rolls: {
+        title: 'Rzuty',
+        body: 'Każdy rzut w tej przeglądarce: rzucanie kośćmi, karta postaci, ataki i rzuty obronne.',
+      },
+      liveRolls: {
+        title: 'Rzuty połączonych graczy',
+        body: 'Rzuty graczy w trakcie Twojej sesji na żywo, z nazwami ich postaci.',
+      },
+      turns: {
+        title: 'Tury w Inicjatywie',
+        body: 'Czyja jest tura i kto idzie następny.',
+      },
+      rounds: {
+        title: 'Początek walki, rundy i koniec',
+        body: 'Kolejność inicjatywy na początku walki, każda nowa runda i koniec walki.',
+      },
+      down: {
+        title: 'Upadki i powroty postaci',
+        body: 'Gdy postać spada do 0 PW albo wraca na nogi.',
+      },
+      levelUp: {
+        title: 'Awanse',
+        body: 'Gdy postać osiąga nowy poziom.',
+      },
+      loot: {
+        title: 'Rozdane łupy',
+        body: 'Kto co dostał, gdy rozdajesz łup ze Skarbca drużyny.',
+      },
+      live: {
+        title: 'Pokój sesji na żywo',
+        body: 'Kod pokoju i link do dołączenia, gdy otwierasz sesję na żywo.',
+      },
+    },
+    messages: {
+      roll: '{{label}}: {{total}}',
+      mode: { advantage: 'Z przewagą', disadvantage: 'Z utrudnieniem' },
+      turn: 'Tura: {{name}}',
+      roundNumber: 'Runda {{round}}',
+      next: 'Następny: {{name}}',
+      combatStart: 'Walka się zaczyna!',
+      round: 'Runda {{round}}',
+      combatEnd: 'Koniec walki',
+      down: '{{name}} spada do 0 PW!',
+      up: '{{name}} wraca na nogi',
+      levelUp: '{{name}} osiąga poziom {{level}}!',
+      loot: 'Rozdano łupy',
+      live: 'Sesja na żywo otwarta: {{code}}',
+      liveBody: 'Dołącz swoją postacią: {{link}}',
+      session: 'Najbliższa sesja: {{name}}',
+      hours: '{{hours}} godz.',
+    },
+  },
   offline: {
     title: 'Tryb offline',
     body: 'Fumble zapamiętuje otwierane części, więc działają też bez internetu. Tutaj pobierzesz wszystko przed sesją bez zasięgu, na przykład w piwnicy albo w podróży. Postacie i notatki zawsze są zapisane w tej przeglądarce.',
@@ -3299,6 +3670,16 @@ const pl: Dictionary = {
     noSessions: 'Brak zapisanych sesji.',
   },
   encounter: {
+    award: {
+      open: 'Przyznaj PD postaciom',
+      title: 'Przyznaj punkty doświadczenia',
+      characters: 'Postacie biorące udział',
+      summary: '{{total}} PD na {{count}}: po {{share}} PD.',
+      current: 'teraz {{xp}} PD',
+      submit: 'Przyznaj PD',
+      noCharacters: 'Nie ma jeszcze postaci graczy. Najpierw utwórz postać w Postaciach.',
+      done: 'Przyznano po {{xp}} PD {{count}} postaciom.',
+    },
     loot: {
       title: 'Łup za to starcie',
       hint: 'Losuje skarb dla progu {{tier}}, na podstawie poziomu drużyny {{level}}. Wynik trafia też do Generatora łupów.',
@@ -4557,6 +4938,9 @@ const pl: Dictionary = {
       'Te części trafią do postaci w tej przeglądarce i znikną ze skarbnicy:\n{{summary}}',
     distributed:
       'Rozdano łupy dla {{count}} postaci. Graczom z własnymi kartami wyślij linki poniżej.',
+    sentLive: 'Łupy dla połączonych graczy ({{count}}) wysłano przez sesję na żywo.',
+    liveFailed:
+      'Nie udało się dotrzeć do połączonych graczy ({{count}}). Wyślij im link z łupem poniżej.',
     packages: 'Linki z łupami',
     packagesHint:
       'Gracz otwiera link, wybiera swoją postać, a monety i przedmioty dopisują się do jego karty. Dane podróżują w samym linku.',
@@ -4587,6 +4971,7 @@ const pl: Dictionary = {
     lootCreate: 'Utwórz postać',
     privacy:
       'Dane są zapisane w samym linku. Nic nie zostało wysłane i nic nie zostanie zapisane, dopóki tego nie dodasz.',
+    campaignActivate: 'Kampania trafi do Twoich kampanii i zacznie być używana.',
     scheduleMerge:
       'Terminy trafią do twojego harmonogramu sesji. Terminy dodane wcześniej z tego harmonogramu zostaną zaktualizowane, a twoje własne zostaną bez zmian.',
     monsterReplace: 'To zastąpi potwora, którego edytujesz w kreatorze potworów.',
@@ -4606,6 +4991,7 @@ const pl: Dictionary = {
       npc: 'BN',
       loot: 'Łupy',
       schedule: 'Harmonogram sesji',
+      campaign: 'Kampania',
     },
     summary: {
       character: 'Poziom {{level}} {{details}}',
@@ -4985,6 +5371,161 @@ const pl: Dictionary = {
       ac: 'KP',
     },
   },
+  vtt: {
+    action: 'Eksport do Foundry VTT lub Roll20',
+    title: 'Eksport na wirtualny stół: {{name}}',
+    character: 'Postać bez nazwy',
+    monster: 'Potwór bez nazwy',
+    description:
+      'Pobierz plik dla wirtualnego stołu. Przenoszą się nazwy, liczby, biegłości, cechy, czary i przedmioty; automatyzację, taką jak rzuty ataku i wzory obrażeń, ustawisz już na stole.',
+    failed: 'Nie udało się pobrać pliku. Spróbuj ponownie.',
+    foundry: {
+      title: 'Foundry VTT (system D&D Fifth Edition)',
+      step1: 'Pobierz plik poniżej.',
+      step2:
+        'W Foundry utwórz w zakładce Aktorzy nowego aktora tego samego rodzaju (postać lub BN).',
+      step3: 'Kliknij aktora prawym przyciskiem, wybierz Importuj dane i wskaż plik.',
+      download: 'Pobierz dla Foundry VTT',
+      done: 'Pobrano plik dla Foundry VTT.',
+    },
+    roll20: {
+      title: 'Roll20 (karta D&D 5E by Roll20)',
+      step1:
+        'Zainstaluj rozszerzenie przeglądarki VTT Enhancement Suite i otwórz swoją grę.',
+      step2: 'Upewnij się, że gra używa karty D&D 5E by Roll20 (2014), a nie karty 2024.',
+      step3:
+        'W zakładce Dziennik użyj Import Characters & Handouts i wskaż pobrany plik.',
+      note: 'Roll20 nie ma wbudowanego importu, dlatego ta droga wymaga rozszerzenia.',
+      download: 'Pobierz dla Roll20',
+      done: 'Pobrano plik dla Roll20.',
+    },
+  },
+  bookmarks: {
+    title: 'Ulubione i notatki',
+    description:
+      'Wpisy kompendium oznaczone gwiazdką lub z twoimi notatkami. Zostają w tej przeglądarce i trafiają do kopii zapasowej.',
+    favorite: 'Dodaj do ulubionych',
+    favorited: 'W ulubionych',
+    unfavorite: 'Usuń z ulubionych',
+    addNote: 'Dodaj notatkę',
+    editNote: 'Edytuj notatkę',
+    deleteNote: 'Usuń notatkę',
+    noteTitle: 'Twoja notatka',
+    noteLabel: 'Twoja notatka: {{name}}',
+    noteHint: '{{count}} z {{max}} znaków. Tę notatkę widzisz tylko ty.',
+    full: 'Osiągnięto limit zapisanych wpisów. Najpierw usuń część w Ulubionych i notatkach.',
+    empty:
+      'Na razie nic tu nie ma. Otwórz dowolny wpis w Kompendium i dodaj go do ulubionych albo napisz notatkę.',
+    openCompendium: 'Otwórz Kompendium',
+    toolbar: 'Szukaj w ulubionych i notatkach',
+    search: 'Szukaj w ulubionych i notatkach',
+    searchPlaceholder: 'Nazwa lub treść notatki',
+    show: 'Pokaż',
+    views: { all: 'Wszystko', favorites: 'Ulubione', notes: 'Z notatkami' },
+    noMatches: 'Brak pasujących wpisów.',
+    remove: 'Usuń {{name}}',
+    removeConfirm: 'Usunąć {{name}} razem z twoją notatką?',
+    removed: 'Usunięto {{name}}.',
+    unfavorited: 'Usunięto {{name}} z ulubionych. Notatka zostaje.',
+  },
+  diceAnimation: {
+    title: 'Kości',
+    description:
+      'Pokazuj kości toczące się po ekranie przy rzucie. Wynik pojawia się jak zwykle; animacja tylko dodaje obraz i nigdy nie blokuje strony.',
+    enable: 'Animuj rzuty kośćmi',
+    preview: 'Wypróbuj animację',
+    reducedMotion:
+      'Twój system prosi o ograniczenie ruchu, więc kości nie są animowane, nawet gdy to jest włączone.',
+  },
+  party: {
+    title: 'Przegląd drużyny',
+    description:
+      'KP, punkty wytrzymałości, wartości pasywne i stany wszystkich postaci graczy, razem z graczami z sesji na żywo.',
+    empty: 'Nie ma jeszcze postaci graczy. Najpierw utwórz je w Postaciach.',
+    summary: 'Podsumowanie drużyny',
+    members: 'Postacie',
+    averageLevel: 'Średni poziom',
+    bestPerception: 'Najlepsza pasywna Spostrzegawczość',
+    toInitiative: 'Dodaj drużynę do inicjatywy',
+    toEncounter: 'Użyj w kalkulatorze spotkań',
+    openInitiative: 'Otwórz inicjatywę',
+    added: 'Dodano do inicjatywy postaci: {{count}}. Już tam były: {{skipped}}.',
+    allTracked: 'Wszystkie widoczne postacie są już w inicjatywie.',
+    addFailed:
+      'Nie udało się zapisać inicjatywy. Otwórz tracker, żeby zobaczyć dlaczego.',
+    hpOf: 'Punkty wytrzymałości: {{name}}',
+    statusOf: 'Stan: {{name}}',
+    down: 'Nieprzytomna: sukcesy {{successes}}, porażki {{failures}}',
+    speed: 'Szybkość',
+    spellDc: 'ST zaklęć',
+    perception: 'Spostrzegawczość',
+    insight: 'Wnikliwość',
+    investigation: 'Dochodzenie',
+    languages: 'Języki: {{languages}}',
+  },
+  compare: {
+    action: 'Porównaj 2014 i 2024',
+    title: '{{name}}: D&D 2014 a 2024',
+    description:
+      '{{name}}: co zmieniło się między Podręcznikiem Gracza 2014 a 2024. Wszystkie szczegóły zasad obok siebie, razem z oboma tekstami.',
+    intro:
+      '{{name}} w dwóch wersjach: {{legacy}} oraz {{modern}}. Podsumowanie wymienia każdą różnicę, a niżej są pełne teksty obu wersji.',
+    summary: 'Co się zmieniło',
+    noChanges: 'Szczegóły zasad są takie same w obu wersjach.',
+    changedRow: '{{field}}: {{legacy}} w 2014, {{modern}} w 2024.',
+    textChanged: 'Tekst zasad został napisany od nowa; porównaj obie wersje poniżej.',
+    details: 'Obok siebie',
+    field: 'Szczegół',
+    legacyShort: '2014',
+    modernShort: '2024',
+    legacy: 'Wersja 2014',
+    modern: 'Wersja 2024',
+    changed: 'Zmiana',
+    openModern: 'Otwórz wersję 2024',
+    openLegacy: 'Otwórz wersję 2014',
+    yes: 'Tak',
+    no: 'Nie',
+    none: 'Brak',
+    cantrip: 'Sztuczka',
+    spellLevel: 'Krąg {{level}}',
+    level: 'Cechy na poziomie {{level}}',
+    fields: {
+      level: 'Krąg zaklęcia',
+      school: 'Szkoła',
+      castingTime: 'Czas rzucania',
+      range: 'Zasięg',
+      components: 'Komponenty',
+      duration: 'Czas trwania',
+      concentration: 'Koncentracja',
+      ritual: 'Rytuał',
+      classes: 'Klasy',
+      hitDie: 'Kość wytrzymałości',
+      primaryAbility: 'Główna cecha',
+      savingThrows: 'Rzuty obronne',
+      armorProficiencies: 'Szkolenie w pancerzach',
+      weaponProficiencies: 'Biegłość w broni',
+      toolProficiencies: 'Biegłość w narzędziach',
+      subclassTitle: 'Nazwa podklasy',
+      category: 'Kategoria atutu',
+      prerequisite: 'Wymagania',
+      size: 'Rozmiar',
+      speed: 'Szybkość',
+      creatureType: 'Typ istoty',
+      abilityScores: 'Wartości cech',
+      skills: 'Umiejętności',
+      tools: 'Narzędzia',
+      feat: 'Atut',
+    },
+    index: {
+      title: 'D&D 2014 a 2024',
+      description:
+        'Co zmieniło się między Podręcznikiem Gracza 2014 a 2024: zaklęcia, klasy, atuty, gatunki i pochodzenia porównane obok siebie.',
+      intro:
+        'Każde zaklęcie, klasa, atut, gatunek i pochodzenie, które występuje zarówno w Podręczniku Gracza 2014, jak i 2024, z podsumowaniem zmian i oboma tekstami obok siebie.',
+      search: 'Szukaj porównań',
+      searchPlaceholder: 'Na przykład: Kula ognia, Wojownik',
+    },
+  },
   npcStatblock: {
     action: 'Utwórz statblock BN',
     confirm:
@@ -5202,7 +5743,6 @@ const pl: Dictionary = {
     continued: '{{name}} (cd.)',
   },
   reading: {
-    button: 'Czytelność',
     title: 'Ustawienia czytelności',
     description:
       'Zmień czcionkę, rozmiar tekstu i odstępy na wszystkich stronach. Atkinson Hyperlegible ułatwia odróżnianie liter; OpenDyslexic ma pogrubione dolne części liter, ale gorzej wyświetla polskie znaki. Ustawienia zostają w tej przeglądarce.',
@@ -5885,12 +6425,15 @@ const pl: Dictionary = {
       character: 'Karty postaci D&D 2024',
       compendium: 'Kompendium D&D 2024',
       homebrew: 'Własna zawartość D&D 2024',
+      campaigns: 'Ustawienia kampanii D&D: źródła, zakazy i zasady domowe',
       fumbleHomebrew: 'Dodatki kampanii Fumble',
       books: 'Księgi i przygody D&D',
       dice: 'Rzuty kośćmi D&D',
       dpr: 'Kalkulator obrażeń na rundę D&D',
+      discord: 'Webhook Discorda do rzutów i walki w D&D',
       data: 'Kopia danych',
       sessionLog: 'Dziennik sesji D&D',
+      live: 'Sesja D&D na żywo dla graczy i MG',
       schedule: 'Harmonogram sesji D&D z podsumowaniami',
       calendar: 'Kalendarz kampanii D&D',
       factions: 'Tracker frakcji D&D',
@@ -5935,15 +6478,20 @@ const pl: Dictionary = {
         'Przeglądaj zaklęcia, przedmioty, stworzenia, klasy, zasady i wszystkie kategorie kompendium D&D 2024.',
       homebrew:
         'Twórz, importuj, tłumacz i przechowuj własne wpisy D&D lokalnie w przeglądarce.',
+      campaigns:
+        'Ustal źródła D&D, zakazane opcje, wieloklasowość i zasady domowe kampanii, udostępnij je graczom i widz tylko to, na co pozwala stół.',
       fumbleHomebrew:
-        'Opcjonalne zasady, klasy, podklasy, atuty, wady i przedmioty z kampanii grupy twórców Fumble, ukryte w całej aplikacji, dopóki ich nie włączysz.',
+        'Opcjonalne zasady, klasy, podklasy, atuty, wady i przedmioty z kampanii grupy twórców Fumble, widoczne, gdy używasz jednej z przykładowych kampanii.',
       books:
         'Przeglądaj i czytaj zindeksowane podręczniki oraz przygody D&D według edycji i rozdziałów.',
       dice: 'Rzucaj kośćmi D&D, wyrażeniami, z przewagą i zapisanymi pulami w przeglądarce.',
       dpr: 'Oblicz obrażenia na rundę w D&D z szansą trafienia, trafieniami krytycznymi, przewagą, zaklęciami z rzutem obronnym, Skrytym Atakiem i odpornością oraz porównaj buildy przy dowolnej Klasie Pancerza.',
+      discord:
+        'Wysyłaj rzuty kośćmi D&D, tury inicjatywy, rundy, łupy, awanse i linki do sesji na żywo na kanał Discorda przez webhook, prosto z przeglądarki.',
       data: 'Eksportuj lub przywracaj lokalne postacie, ustawienia, notatki i dane narzędzi Fumble w jednym pliku.',
       sessionLog:
         'Zapisuj lokalnie transkrypcje, notatki i podsumowania sesji D&D bez zakładania konta.',
+      live: 'Połącz graczy D&D z Mistrzem Gry w przeglądarce. Punkty wytrzymałości, KP, stany i rzuty graczy pojawiają się na żywo na ekranie MG i w inicjatywie, bez zakładania konta.',
       schedule:
         'Planuj spotkania D&D z prawdziwymi datami, powtarzaj sesje co tydzień, eksportuj je do Kalendarza Google, łącz podsumowania z dziennika i udostępniaj harmonogram graczom.',
       calendar:
@@ -6244,7 +6792,7 @@ const pl: Dictionary = {
       'Uzupełnij tłumaczenie dla tego języka. Puste pola korzystają z treści podstawowej.',
     fumbleTitle: 'Dodatki kampanii',
     fumbleIntro:
-      'Zasady, klasy, podklasy, atuty, wady, zaklęcia i przedmioty stworzone do kampanii, w które gra grupa tworząca Fumble. To nie jest oficjalna zawartość D&D i domyślnie jest ukryta w całym Fumble. Jeśli grasz w jednej z tych kampanii, włącz ją poniżej i wybierz swoje kampanie. Pozostali mogą pominąć tę stronę.',
+      'Zasady, klasy, podklasy, atuty, wady, zaklęcia i przedmioty stworzone do kampanii, w które gra grupa tworząca Fumble. To nie jest oficjalna zawartość D&D. Każda kampania jest przykładem na stronie Kampanie, gdzie możesz jej użyć albo skopiować ją do własnej.',
     fumbleIntroHomebrew: 'Własne wpisy dodasz w sekcji [[homebrew]].',
     fumbleIntroHomebrewLink: 'Zawartość własna',
     fumbleBrowse: 'Przeglądaj dodatki kampanii',
@@ -6259,29 +6807,10 @@ const pl: Dictionary = {
     fumblePage: 'Strona {{page}} z {{total}}',
     fumblePrevious: 'Poprzednia',
     fumbleNext: 'Następna',
-    fumbleVisibilityOn: 'Widoczne w Fumble (wpisy: {{count}})',
-    fumbleVisibilityOff: 'Ukryte w Fumble',
-    fumbleVisibilityHint:
-      'Ten wybór działa w całym Fumble: w Kompendium, wyszukiwarce, księgach zaklęć, planach rozwoju, kreatorze postaci i narzędziach MG. Wpisy już użyte w Twoich księgach, planach lub postaciach pozostają dostępne. Ta strona zawsze pokazuje wszystkie dodatki kampanii.',
-    fumbleVisibilityInactive:
-      'Dodatki kampanii są ukryte. Zapis zachowa wybór do późniejszego włączenia, ale ich nie pokaże.',
-    showFumbleInCompendium: 'Pokazuj dodatki kampanii w Fumble',
-    editFumbleVisibility: 'Wybierz kampanie i typy zawartości',
-    fumbleVisibilityDialog: 'Konfiguruj dodatki kampanii',
-    fumbleVisibilityDescription:
-      'Wybierz kampanie i typy zawartości dostępne, gdy dodatki kampanii są pokazywane.',
-    fumbleVisibilityCampaigns: 'Kampanie',
+    fumbleVisibilityOn: 'Używana kampania pokazuje w Fumble wpisy: {{count}}.',
+    fumbleVisibilityOff:
+      'Te wpisy są ukryte w Fumble. Użyj jednej z przykładowych kampanii albo dodaj dodatki Fumble do własnej kampanii.',
     fumbleVisibilityCategories: 'Typy zawartości',
-    fumbleVisibilitySelectAllCampaigns: 'Zaznacz wszystkie kampanie',
-    fumbleVisibilityClearCampaigns: 'Wyczyść kampanie',
-    fumbleVisibilitySelectAllCategories: 'Zaznacz wszystkie typy zawartości',
-    fumbleVisibilityClearCategories: 'Wyczyść typy zawartości',
-    fumbleVisibilitySelected: 'Wybrano wpisów Fumble: {{count}}',
-    fumbleVisibilityNoSelection:
-      'Nie zostanie pokazany żaden wpis. Wybierz co najmniej jedną kampanię i typ zawartości albo zaznacz wszystko.',
-    fumbleVisibilityCancel: 'Anuluj',
-    fumbleVisibilitySave: 'Zapisz widoczność',
-    fumbleVisibilityClose: 'Zamknij ustawienia widoczności',
     searchFumble: 'Szukaj',
     allFumbleCategories: 'Cała zawartość Fumble',
     fumbleShowing: '{{count}} z {{total}}',
@@ -6294,6 +6823,526 @@ const pl: Dictionary = {
       dragonHunger: 'Głód Smoka',
       sevenFugitives: 'Siedmiu Zbiegów',
       borderWanderers: 'Wędrowcy Granic',
+    },
+  },
+  theme: {
+    label: 'Motyw',
+    change: 'Zmień motyw',
+    system: 'Jak w systemie',
+    dark: 'Ciemny',
+    light: 'Jasny',
+  },
+  settings: {
+    title: 'Ustawienia',
+    description:
+      'Wybierz edycję treści i używaną kampanię, dostosuj czytelność i zainstaluj Fumble jako aplikację. Ustawienia zostają w tej przeglądarce.',
+    status: 'Edycja: {{edition}}. Kampania: {{campaign}}.',
+    change: 'Zmień',
+    content: {
+      title: 'Edycja treści',
+      description:
+        'Które zasady pokazują się w Kompendium, wyszukiwarce, kreatorze postaci i narzędziach MG.',
+    },
+    campaign: {
+      title: 'Używana kampania',
+      description:
+        'Kampania ogranicza źródła, dodaje dodatki Fumble i blokuje wpisy w całym Fumble.',
+    },
+  },
+  install: {
+    title: 'Zainstaluj Fumble',
+    description:
+      'Zainstaluj Fumble jako aplikację na telefonie, tablecie albo komputerze. Otwiera się we własnym oknie z własną ikoną, uruchamia się szybciej i działa bez internetu, gdy pobierzesz dane na stronie Kopia danych. Twoje dane zostają te same, w tej przeglądarce.',
+    button: 'Zainstaluj aplikację',
+    installed: 'Fumble jest zainstalowany na tym urządzeniu.',
+    manual:
+      'Ta przeglądarka nie oferuje tu instalacji jednym kliknięciem. W Chrome albo Edge użyj ikony instalacji w pasku adresu albo opcji Zainstaluj w menu przeglądarki. W Safari na Macu wybierz Plik, a potem Dodaj do Docka.',
+    ios: {
+      intro: 'Safari instaluje Fumble z menu Udostępnij:',
+      share: 'Stuknij przycisk Udostępnij na dole albo na górze Safari.',
+      add: 'Wybierz Do ekranu początkowego.',
+      confirm: 'Stuknij Dodaj. Fumble pojawi się na ekranie początkowym jak aplikacja.',
+    },
+  },
+  guides: {
+    index: {
+      title: 'Poradniki D&D',
+      description:
+        'Proste poradniki dla nowych graczy i Mistrzów Gry w Dungeons & Dragons według zasad 2024: pierwsza postać, pierwsza sesja jako MG, wybór klasy i to, jak działają rzuty k20.',
+      intro:
+        'Krótkie, praktyczne poradniki dla graczy i Mistrzów Gry, którzy zaczynają przygodę z Dungeons & Dragons według zasad 2024. Każdy prowadzi do narzędzi Fumble, które odwalą za Ciebie robotę.',
+      more: 'Więcej poradników',
+      summary: 'W skrócie',
+      contents: 'Spis treści',
+    },
+    articles: {
+      'first-session-dm': {
+        title: 'Jak poprowadzić pierwszą sesję D&D jako Mistrz Gry',
+        description:
+          'Praktyczny poradnik do pierwszej sesji jako Mistrz Gry według zasad D&D 2024: co przygotować, sesja zero, kiedy prosić o rzut, prowadzenie walki, improwizacja i dobre zakończenie.',
+        intro:
+          'Pierwsza sesja jako Mistrz Gry wydaje się ogromnym zadaniem, ale ta rola jest prostsza, niż wygląda: opisujesz świat, gracze mówią, co robią, a Ty decydujesz, co się dzieje. Ten poradnik przeprowadzi Cię przez jeden wieczór, od przygotowań do zakończenia, razem z narzędziami Fumble, które zdejmą z Ciebie liczenie.',
+        summary:
+          '- Zacznij od krótkiej przygody dla 3 do 5 graczy i zaplanuj jeden wieczór, a nie całą kampanię.\n- Przed grą porozmawiaj z graczami o klimacie, granicach i tym, czego chcą.\n- Proś o rzut tylko wtedy, gdy porażka byłaby ciekawa; w przeciwnym razie akcja po prostu się udaje.\n- Używaj trudności 10 dla łatwych, 15 dla średnich i 20 dla trudnych zadań.\n- W walce śledź inicjatywę i punkty wytrzymałości w narzędziu, żeby skupić się na opowieści.\n- Zakończ w mocnym momencie i zapisz trzy rzeczy, które się wydarzyły.',
+        sections: {
+          prepare: {
+            title: '1. Przygotuj małą przygodę',
+            body: 'Na pierwszy wieczór wybierz krótką przygodę: jeden loch, ratunek albo zagadkę w jednej wiosce. Darmowe jednostrzały i zestawy startowe powstały właśnie po to. Pierwsza sesja trwa zwykle trzy do czterech godzin, a to wystarczy na jedną lub dwie walki, jedną ważną rozmowę i jedną zagadkę albo pułapkę.\n\nNie musisz uczyć się przygody na pamięć. Przeczytaj ją raz, a potem zapisz na jednej stronie imiona ważnych postaci, to, czego chce złoczyńca, oraz dwa lub trzy miejsca, które odwiedzi drużyna. Jeśli gracze pójdą gdzieś, czego nie przygotowałeś, ta jedna strona wystarczy do improwizacji.\n\nPrzygotuj bloki statystyk wszystkich potworów, których się spodziewasz, i trzymaj je w jednym miejscu. Im mniej kartek przewracasz przy stole, tym płynniej idzie gra.',
+          },
+          sessionZero: {
+            title: '2. Zacznij od sesji zero',
+            body: 'Sesja zero to krótka rozmowa przed grą: jaką historię chce opowiedzieć grupa, jak mroczna może być i czego nikt nie chce widzieć przy stole. Ustalcie proste narzędzia bezpieczeństwa, na przykład że każdy może powiedzieć "pomińmy to" i scena idzie dalej bez tłumaczenia.\n\nTo też dobry moment, żeby wspólnie stworzyć postacie albo rozdać gotowe i ustalić, dlaczego drużyna jest razem. Wspólny powód do przygody oszczędza pierwszą godzinę gry.',
+          },
+          rolls: {
+            title: '3. Proś o rzut tylko wtedy, gdy to ważne',
+            body: 'Nie każda akcja wymaga rzutu. Jeśli postać otwiera niezamknięte drzwi albo przechodzi przez pokój, to po prostu się dzieje. Proś o rzut, gdy wynik jest niepewny, a porażka zmieniłaby historię.\n\nGdy prosisz o test cechy, wybierz Klasę Trudności (ST):\n- 5: bardzo łatwe\n- 10: łatwe\n- 15: średnie\n- 20: trudne\n- 25: bardzo trudne\n- 30: prawie niemożliwe\n\nJeśli nie masz pewności, wybierz 15. Powiedz, której cechy i umiejętności dotyczy rzut, na przykład "Wykonaj test Zręczności (Skradanie się)", i opisz wynik zarówno przy sukcesie, jak i przy porażce. Nieudany test i tak powinien popchnąć historię do przodu: drzwi się otwierają, ale strażnicy to słyszą.',
+          },
+          combat: {
+            title: '4. Prowadź walkę bez stresu',
+            body: 'Gdy zaczyna się walka, wszyscy rzucają na inicjatywę, czyli test Zręczności, i działają od najwyższego wyniku do najniższego. W swojej turze istota może się przemieścić i wykonać jedną akcję, na przykład atak albo rzucenie zaklęcia, a do tego może mieć akcję dodatkową i reakcję.\n\nNajtrudniejsze w walce dla nowego MG jest liczenie: czyja jest tura, ile punktów wytrzymałości ma każdy potwór i jakie stany są aktywne. Zostaw to narzędziu. Tracker inicjatywy pilnuje kolejności, rund, punktów wytrzymałości i stanów, a kalkulator spotkań jeszcze przed grą powie Ci, czy walka będzie łatwa, czy śmiertelna dla Twojej drużyny.\n\nOpisuj trafienia i pudła jednym krótkim zdaniem, a nie samymi liczbami. "Goblin uchyla się pod Twoim ostrzem" trzyma wszystkich w opowieści.',
+          },
+          improvise: {
+            title: '5. Improwizuj według zasady "tak, i"',
+            body: 'Gracze zrobią rzeczy, których się nie spodziewasz. To najlepsza część zabawy. Gdy pomysł ma sens, zgódź się i dodaj konsekwencję albo komplikację. Jeśli chcą przekupić strażnika, strażnik bierze pieniądze i później prosi o przysługę.\n\nMiej pod ręką krótką listę imion dla karczmarza albo kupca, z którym gracze nagle chcą porozmawiać. Imię i jeden szczegół, na przykład nerwowy śmiech albo brak zęba, wystarczą, żeby postać wydała się prawdziwa.\n\nJeśli zapomnisz zasady, podejmij szybką decyzję i sprawdź ją po sesji. Płynna gra jest ważniejsza niż idealna dokładność.',
+          },
+          ending: {
+            title: '6. Dobrze zakończ i zrób notatki',
+            body: 'Zakończ sesję w mocnym momencie: tuż po zwycięstwie, odkryciu albo w chwili napięcia. Gracze wychodzą z energią i chętnie wracają na kolejną sesję.\n\nNa koniec zapytaj wszystkich, co podobało im się najbardziej. Potem zapisz kilka notatek: co się wydarzyło, kogo gracze poznali i co planują dalej. Te notatki to Twoje przygotowanie do następnej sesji i pomogą Ci pamiętać imiona po wielu tygodniach.',
+          },
+        },
+        links: {
+          prepare: 'Czytaj darmowe podręczniki w Fumble',
+          sessionZero: 'Zaplanuj sesję zero',
+          rolls: 'Klasa Trudności w zasadach',
+          combat: 'Otwórz tracker inicjatywy',
+          improvise: 'Generuj imiona na bieżąco',
+          ending: 'Prowadź notatki z sesji',
+        },
+        cta: {
+          title: 'Twoje narzędzia MG',
+          body: 'Fumble trzyma notatki, potwory, inicjatywę i zasady w jednym miejscu, w Twojej przeglądarce, bez zakładania konta. W trakcie gry otwórz ekran MG, a podczas przygotowań kalkulator spotkań.',
+          screen: 'Otwórz ekran MG',
+          encounter: 'Zaplanuj spotkanie',
+        },
+      },
+      'choosing-a-class': {
+        title: 'Jaką klasę w D&D 2024 wybrać na początek?',
+        description:
+          'Przyjazny poradnik dla początkujących o dwunastu klasach D&D 2024: co robi każda z nich, jak trudno nią grać i która pasuje do Twojego stylu gry.',
+        intro:
+          'W D&D 2024 nie ma złej klasy, a każda dobrze sprawdza się w dowolnej drużynie. Właściwa dla Ciebie zależy od tego, co lubisz i ile chcesz pilnować w trakcie gry. Ten poradnik dzieli dwanaście klas według roli w drużynie i według tego, jak łatwo się ich nauczyć.',
+        summary:
+          '- Wybieraj według roli, którą lubisz: walka z przodu, zwiad i sztuczki, wspieranie drużyny albo rzucanie zaklęć.\n- Najłatwiejsze do nauczenia: Wojownik, Barbarzyńca i Łotrzyk.\n- Dobry pierwszy czarujący: Kapłan albo Czarownik.\n- Najbardziej złożone: Czarodziej, Druid i Zaklinacz, przez liczbę zaklęć i wyborów.\n- Balans drużyny jest mniej ważny niż dobra zabawa; MG może dopasować walki.',
+        sections: {
+          role: {
+            title: 'Zacznij od roli, którą lubisz',
+            body: 'Pomyśl o chwilach, na które czekasz. Chcesz stać na czele drużyny i przyjmować ciosy? Skradać się przodem, otwierać zamki i znajdować pułapki? Utrzymywać przyjaciół przy życiu i czynić ich silniejszymi? A może rozwiązywać problemy magią, której nie ma nikt inny?\n\nKażda klasa jest zbudowana wokół jednej lub dwóch takich ról. Gdy wiesz, która rola brzmi zabawnie, wybór zwykle zawęża się do dwóch lub trzech klas.',
+          },
+          simple: {
+            title: 'Najłatwiejsze klasy do nauczenia',
+            body: 'Wojownik ma dużo punktów wytrzymałości, nosi ciężki pancerz i od 5. poziomu atakuje więcej niż raz w turze. W zasadach 2024 każdy Wojownik ma też Mistrzostwo Broni, które dodaje do każdego ataku prosty efekt, na przykład odepchnięcie albo spowolnienie celu.\n\nBarbarzyńca ma jeszcze więcej punktów wytrzymałości i używa Szału, żeby zadawać dodatkowe obrażenia i lepiej znosić ciosy broni. Ma niewiele rzeczy do zapamiętania, dlatego to świetna pierwsza klasa.\n\nŁotrzyk jest prosty w grze i bardzo skuteczny: Skrytobójczy Atak raz na turę dodaje dużo obrażeń, a Ekspertyza czyni go najlepszym w kilku umiejętnościach. Sprytna Akcja pozwala mu ukryć się albo odskoczyć jako akcją dodatkową.',
+          },
+          martial: {
+            title: 'Inne klasy do walki z przodu',
+            body: 'Paladyn to mocny wojownik z kilkoma zaklęciami leczenia i wsparcia oraz Boskim Uderzeniem na nagłe zrywy obrażeń. Jest trochę bardziej złożony niż Wojownik, ale wybacza błędy.\n\nMnich porusza się szybko i atakuje kilka razy w turze bez broni. Daje dużo frajdy, ale ma słabszą ochronę i potrzebuje dobrej Zręczności oraz Mądrości.\n\nŁowca dobrze walczy łukiem, zna dzicz i rzuca Znak Łowcy oraz inne zaklęcia natury. To dobry środek między wojownikiem a czarującym.',
+          },
+          skills: {
+            title: 'Klasy do zwiadu i sztuczek',
+            body: 'Jeśli lubisz eksplorować, rozmawiać i rozwiązywać problemy poza walką, spójrz na Łotrzyka, Barda i Łowcę. Dostają najwięcej umiejętności, a Łotrzyk i Bard mają Ekspertyzę, która podwaja premię z biegłości do kilku umiejętności.\n\nBard rzuca też zaklęcia i wspiera drużynę, więc świetnie radzi sobie w rozmowach i przydaje się w każdej scenie.',
+          },
+          support: {
+            title: 'Klasy, które utrzymują drużynę przy życiu',
+            body: 'Kapłan leczy, chroni i nadal dobrze walczy w pancerzu. Codziennie przygotowuje zaklęcia z całej listy Kapłana, więc jest elastyczny, a jego zaklęcia są w większości proste. To jeden z najlepszych pierwszych czarujących.\n\nBard i Druid też potrafią leczyć. Druid dodatkowo zmienia się w zwierzęta dzięki Dzikiej Postaci, co daje mnóstwo zabawy, gdy już wiesz, które formy lubisz.',
+          },
+          casters: {
+            title: 'Klasy do rzucania zaklęć',
+            body: 'Czarownik ma mało komórek zaklęć, ale wracają one po Krótkim Odpoczynku, a Upiorny Wybuch, sztuczka wybierana przez większość Czarowników, to niezawodny atak w każdej turze. Dzięki temu jest prostym pierwszym czarującym.\n\nZaklinacz zna mniej zaklęć, ale potrafi je naginać Metamagią. Czarodziej ma największy wybór zaklęć w grze i uczy się nowych ze zwojów i ksiąg zaklęć. Obaj są potężni i satysfakcjonujący, ale przeczytasz więcej opisów zaklęć niż przy jakiejkolwiek innej klasie.\n\nJeśli chcesz magii, ale bez dużej ilości czytania, zacznij od Kapłana albo Czarownika, albo zagraj Wojownikiem lub Łotrzykiem z podklasą, która dodaje kilka zaklęć.',
+          },
+          party: {
+            title: 'Nie przejmuj się balansem drużyny',
+            body: 'Klasyczna drużyna ma kogoś z przodu, kogoś, kto leczy, kogoś z umiejętnościami i kogoś z magią, ale każda grupa może zadziałać. MG może dopasować walki, a wiele klas pełni więcej niż jedną rolę.\n\nJeśli nadal nie możesz się zdecydować, wypróbuj gotową postać: każda to kompletna postać 1. poziomu z wybranymi wartościami cech, umiejętnościami i zaklęciami, a krótki quiz podpowie trzy, które pasują do Twojego stylu gry.',
+          },
+        },
+        links: {
+          simple: 'Porównaj wszystkie klasy w Kompendium',
+          party: 'Rozwiąż quiz i wybierz gotową postać',
+        },
+        cta: {
+          title: 'Wypróbuj klasę od razu',
+          body: 'Otwórz gotową postać klasy, która Ci się podoba, albo zbuduj własną w kreatorze postaci. Wszystko możesz zmienić później.',
+          premades: 'Gotowe postacie',
+          creator: 'Kreator postaci',
+        },
+      },
+      'ability-checks-and-saving-throws': {
+        title: 'Testy cech, rzuty obronne i rzuty ataku w D&D 2024',
+        description:
+          'Jak działają rzuty k20 w D&D 2024: testy cech, rzuty obronne i rzuty ataku, Klasa Trudności, Przewaga i Utrudnienie, trafienia krytyczne, pasywna Percepcja i Bohaterska Inspiracja.',
+        intro:
+          'Prawie każdy ważny moment w D&D sprowadza się do jednego rzutu kością dwudziestościenną. Zasady 2024 nazywają te rzuty Testami K20 i traktują je jednakowo, dzięki czemu łatwo się ich nauczyć. Ten poradnik wyjaśnia trzy rodzaje Testów K20 i zasady, które je zmieniają.',
+        summary:
+          '- Test K20 to test cechy, rzut obronny albo rzut ataku.\n- Rzuć k20, dodaj modyfikator cechy i premię z biegłości, jeśli masz biegłość.\n- Osiągnij albo przebij Klasę Trudności (ST) lub Klasę Pancerza, żeby odnieść sukces.\n- Przewaga: rzuć dwiema k20 i weź wyższy wynik; Utrudnienie: weź niższy. Nigdy się nie kumulują i znoszą się nawzajem.\n- Naturalna 20 w rzucie ataku to Trafienie Krytyczne; 20 w teście cechy lub rzucie obronnym nie ma dodatkowego efektu.\n- Pasywna Percepcja to 10 plus Twoja premia do Spostrzegawczości.',
+        sections: {
+          d20: {
+            title: 'Czym jest Test K20',
+            body: 'Testy cech, rzuty obronne i rzuty ataku to trzy rodzaje Testów K20. Każdy działa tak samo: rzucasz k20, dodajesz modyfikator odpowiedniej cechy, premię z biegłości, jeśli masz biegłość, oraz inne premie. Potem porównujesz wynik z liczbą docelową.\n\nWszystko, co wpływa na Testy K20, wpływa na wszystkie trzy rodzaje rzutów. Na przykład każdy poziom Wyczerpania daje -2 do każdego Testu K20.',
+          },
+          checks: {
+            title: 'Testy cech',
+            body: 'Test cechy sprawdza, czy postać da radę zrobić coś trudnego: wspiąć się na mur, dostrzec ukryte drzwi albo przekonać strażnika. MG mówi, której cechy dotyczy test, a często też której umiejętności, na przykład test Siły (Atletyka).\n\nJeśli masz biegłość w umiejętności, dodajesz premię z biegłości; z Ekspertyzą dodajesz ją dwukrotnie. Niektóre testy używają narzędzi zamiast umiejętności, na przykład narzędzi złodziejskich do otwarcia zamka.',
+          },
+          dc: {
+            title: 'Klasa Trudności',
+            body: 'Liczba docelowa testu cechy lub rzutu obronnego to Klasa Trudności (ST). Typowe wartości to 5 dla bardzo łatwych zadań, 10 dla łatwych, 15 dla średnich, 20 dla trudnych, 25 dla bardzo trudnych i 30 dla prawie niemożliwych.\n\nPrzy zaklęciu ST to ST zaklęć rzucającego: 8 plus modyfikator cechy rzucania zaklęć plus premia z biegłości. Karta postaci w Fumble liczy go za Ciebie.',
+          },
+          advantage: {
+            title: 'Przewaga i Utrudnienie',
+            body: 'Z Przewagą rzucasz dwiema k20 i bierzesz wyższy wynik; z Utrudnieniem niższy. Kilka źródeł Przewagi się nie sumuje, a jeśli masz jednocześnie Przewagę i Utrudnienie w tym samym rzucie, znoszą się i rzucasz jedną k20.\n\nPrzewagę zwykle dostajesz, gdy ktoś użyje dla Ciebie akcji Pomocy, gdy atakujesz wroga, który Cię nie widzi, albo gdy daje ją zaklęcie lub zdolność.',
+          },
+          saves: {
+            title: 'Rzuty obronne',
+            body: 'Rzut obronny to próba uniknięcia zagrożenia albo oparcia mu się, na przykład oddechowi smoka albo zaklęciu zauroczenia. Efekt mówi, którą cechą rzucasz i co dzieje się przy sukcesie lub porażce.\n\nKażda klasa daje biegłość w dwóch rzutach obronnych i są one na początku Twojej karty postaci. Możesz też celowo oblać rzut obronny bez rzucania, na przykład żeby zadziałało na Ciebie zaklęcie sojusznika.',
+          },
+          attacks: {
+            title: 'Rzuty ataku i Trafienia Krytyczne',
+            body: 'Rzut ataku trafia, jeśli wynik jest równy Klasie Pancerza celu albo wyższy. Ataki bronią w zwarciu i dystansowe zwykle dodają Siłę lub Zręczność, a ataki zaklęciami dodają cechę rzucania zaklęć.\n\nJeśli na k20 wypadnie 20 w rzucie ataku, to Trafienie Krytyczne: atak trafia niezależnie od modyfikatorów i Klasy Pancerza, a kości obrażeń ataku rzucasz dwukrotnie. W zasadach 2024 wynik 20 w teście cechy albo rzucie obronnym nie ma specjalnego efektu; dodajesz modyfikatory jak zwykle.',
+          },
+          passive: {
+            title: 'Pasywna Percepcja i testy pasywne',
+            body: 'Czasem MG musi wiedzieć, czy postać coś zauważa, bez proszenia o rzut. Pasywna Percepcja to 10 plus premia postaci do testów Mądrości (Spostrzegawczość), z +5 za Przewagę w takich testach i -5 za Utrudnienie.\n\nNa przykład postać 1. poziomu z Mądrością 15 i biegłością w Spostrzegawczości ma pasywną Percepcję 14 (10 + 2 + 2). MG porównuje ją ze Skradaniem się ukrywającej się istoty albo z ST ukrytej pułapki.',
+          },
+          inspiration: {
+            title: 'Bohaterska Inspiracja',
+            body: 'MG może dać Bohaterską Inspirację za sprytną grę albo świetne odgrywanie, a dają ją też niektóre zdolności. Możesz ją wydać, żeby przerzucić dowolną kość tuż po rzucie, i musisz użyć nowego wyniku.\n\nMożesz mieć naraz tylko jedną Bohaterską Inspirację. Jeśli dostajesz ją, gdy już ją masz, możesz oddać ją innej postaci gracza, która jej nie ma.',
+          },
+        },
+        links: {
+          d20: 'Test K20 w zasadach',
+          checks: 'Test cechy w zasadach',
+          dc: 'Klasa Trudności w zasadach',
+          advantage: 'Przewaga w zasadach',
+          saves: 'Rzut obronny w zasadach',
+          attacks: 'Trafienie Krytyczne w zasadach',
+          passive: 'Pasywna Percepcja w zasadach',
+          inspiration: 'Bohaterska Inspiracja w zasadach',
+        },
+        cta: {
+          title: 'Rzuć samodzielnie',
+          body: 'Wypróbuj Przewagę i Utrudnienie w rzucaniu kośćmi albo otwórz słownik zasad z każdym pojęciem z tego poradnika.',
+          dice: 'Otwórz rzucanie kośćmi',
+          rules: 'Przeglądaj zasady',
+        },
+      },
+    },
+    first: {
+      title: 'Jak stworzyć pierwszą postać w D&D 2024',
+      description:
+        'Poradnik krok po kroku do pierwszej postaci w Dungeons & Dragons według zasad 2024: klasa, pochodzenie, gatunek, wartości cech, umiejętności, ekwipunek i zaklęcia.',
+      intro:
+        'Pierwsza postać wymaga siedmiu decyzji i przy każdej jest bezpieczny wybór. Przeczytaj to raz, a potem otwórz obok kreator postaci albo zacznij od gotowej postaci i zmień tylko to, co chcesz. Wszystko tutaj opiera się na darmowym System Reference Document 5.2, więc pasuje do każdego stołu grającego według zasad 2024.',
+      steps: 'Kroki',
+      sections: {
+        class: {
+          title: '1. Wybierz klasę',
+          body: 'Klasa to to, co postać robi najlepiej, w walce i poza nią. Decyduje o punktach wytrzymałości, pancerzach i broni, których możesz używać, oraz o tym, czy rzucasz zaklęcia.\n\nJeśli nie wiesz, wybierz rolę, którą chcesz pełnić. Wojownik albo Barbarzyńca stoi z przodu i mocno bije. Łotrzyk albo Łowca atakuje z dystansu i znajduje pułapki. Kapłan albo Bard utrzymuje drużynę przy życiu. Czarodziej, Zaklinacz albo Czarownik rozwiązuje problemy magią. Wojownik i Barbarzyńca są najprostsi, bo mają niewiele zasobów do pilnowania.',
+        },
+        background: {
+          title: '2. Wybierz pochodzenie',
+          body: 'Pochodzenie to to, czym postać zajmowała się przed przygodą. W zasadach 2024 daje trzy rzeczy: +2 i +1 do dwóch z trzech jego cech (albo +1 do wszystkich trzech), atut pochodzenia oraz dwie umiejętności z narzędziem i trochę ekwipunku na start.\n\nWybierz takie, którego cechy pasują do klasy. Żołnierz pasuje do wojowników i barbarzyńców, Przestępca do łotrzyków i mnichów, Mędrzec do czarodziejów i druidów, a Akolita do kapłanów i każdego, kto korzysta z Charyzmy. Jeśli pochodzenie daje atut Adept Magii, po utworzeniu postaci wybierz na karcie jego dwie sztuczki i jedno zaklęcie 1. kręgu.',
+        },
+        species: {
+          title: '3. Wybierz gatunek',
+          body: 'Gatunek to Twój lud: człowiek, elf, krasnolud, niziołek i inne. W zasadach 2024 gatunek nie zmienia już wartości cech, więc możesz połączyć dowolny gatunek z dowolną klasą i nie zostaniesz w tyle.\n\nPrzeczytaj cechy gatunku i wybierz to, co brzmi ciekawie: widzenie w ciemności, zionięcie, dodatkowe szczęście albo możliwość urośnięcia na chwilę. Niektóre gatunki wymagają wyboru, na przykład elfiej linii albo rozmiaru człowieka.',
+        },
+        abilities: {
+          title: '4. Ustal wartości cech',
+          body: 'Najprostsza metoda to standardowy zestaw: 15, 14, 13, 12, 10 i 8. Wpisz 15 w główną cechę klasy (Siła dla Wojownika, Zręczność dla Łotrzyka, Inteligencja dla Czarodzieja, Mądrość dla Kapłana, Charyzma dla Barda), 14 w Kondycję albo drugą ważną cechę, a 8 w to, czego postać potrzebuje najmniej.\n\nPotem dodaj +2 i +1 z pochodzenia, zwykle do głównej cechy i Kondycji. 17 w głównej cesze na 1. poziomie to świetny start.',
+        },
+        skills: {
+          title: '5. Wybierz umiejętności i ekwipunek',
+          body: 'Klasa pozwala wybrać od dwóch do czterech umiejętności, a pochodzenie dodaje dwie kolejne. Wybieraj te, w których klasa nie jest już dobra, żeby drużyna miała ich więcej. Percepcja to w większości gier najczęściej rzucana umiejętność.\n\nZ ekwipunku weź pierwszy zestaw klasy i pochodzenia. Masz w nim wszystko, czego potrzebujesz na 1. poziomie, a resztę dokupisz później za pozostałe złoto.',
+        },
+        spells: {
+          title: '6. Przygotuj zaklęcia',
+          body: 'Jeśli klasa rzuca zaklęcia, wybierz jej sztuczki (zaklęcia rzucane bez ograniczeń) i przygotowane zaklęcia 1. kręgu. Weź jedno zaklęcie zadające obrażenia, jedno chroniące albo leczące i jedno, które rozwiązuje problem poza walką, na przykład Wykryj Magię albo Oczarowanie Osoby.\n\nPaladyni i Łowcy zaczynają z przygotowanymi zaklęciami, ale bez sztuczek. Czarodzieje zapisują zaklęcia w księdze i co dzień przygotowują część z nich.',
+        },
+        details: {
+          title: '7. Imię i charakter',
+          body: 'Nadaj postaci imię, powód do przygód i jedną rzecz, na której jej zależy. To wystarczy na pierwszą sesję. Zapytaj MG, o czym jest kampania, i połącz z nią swój powód.',
+        },
+      },
+      links: {
+        class: 'Przeglądaj wszystkie klasy',
+        background: 'Przeglądaj pochodzenia',
+        species: 'Przeglądaj gatunki',
+        abilities: 'Otwórz generator cech',
+        spells: 'Przeglądaj zaklęcia',
+      },
+      mistakes: {
+        title: 'Częste błędy',
+        body: 'Niska Kondycja, przez którą postać szybko pada.\n\nSame zaklęcia zadające obrażenia i nic, co pomaga poza walką.\n\nZapomniany pancerz i tarcza na karcie, przez co Klasa Pancerza jest za niska.\n\nPlanowanie całego rozwoju do 20. poziomu przed pierwszą sesją. Najpierw zagraj, potem planuj.',
+      },
+      cta: {
+        title: 'Gotowy, żeby zacząć?',
+        body: 'Kreator postaci prowadzi przez tych samych siedem kroków i sam wypełnia kartę.',
+        creator: 'Otwórz kreator postaci',
+        premades: 'Zacznij od gotowej postaci',
+      },
+    },
+    premades: {
+      title: 'Gotowe postacie D&D 2024 na 1. poziom',
+      description:
+        'Dwanaście gotowych postaci na 1. poziom według zasad D&D 2024, po jednej na każdą klasę, zbudowanych z darmowego SRD 5.2. Otwórz jedną w kreatorze postaci i graj od razu.',
+      intro:
+        'Jedna gotowa postać dla każdej klasy, zbudowana wyłącznie z darmowego System Reference Document 5.2. Otwórz postać, żeby zobaczyć, jak się nią gra, a potem jej użyj: otworzy się w kreatorze postaci z wypełnionymi wyborami i przed zapisaniem możesz zmienić wszystko.',
+      guide: 'Jak stworzyć pierwszą postać',
+      all: 'Wszystkie gotowe postacie',
+      back: 'Gotowe postacie',
+      quiz: {
+        title: 'Która postać do Ciebie pasuje?',
+        hint: 'Odpowiedz na trzy pytania i dostań trzy postacie do wypróbowania.',
+        style: {
+          label: 'Jak chcesz walczyć?',
+          melee: 'Z bliska, bronią',
+          ranged: 'Z dystansu, łukiem albo sprytem',
+          magic: 'Potężnymi zaklęciami',
+          support: 'Pomagając i lecząc drużynę',
+        },
+        scene: {
+          label: 'Co lubisz poza walką?',
+          talk: 'Rozmowy, przekonywanie i kłamstwa',
+          explore: 'Odkrywanie i przetrwanie w dziczy',
+          lore: 'Wiedzę, tajemnice i religię',
+        },
+        complexity: {
+          label: 'Ile chcesz pilnować?',
+          simple: 'Jak najmniej',
+          medium: 'Trochę zdolności i zaklęć',
+          complex: 'Dużo opcji, lubię planować',
+        },
+        result: 'Postacie dla Ciebie',
+        empty: 'Odpowiedz na co najmniej jedno pytanie, żeby zobaczyć propozycje.',
+        reset: 'Zacznij od nowa',
+      },
+      style: {
+        melee: 'Walka wręcz',
+        ranged: 'Walka z dystansu',
+        magic: 'Magia',
+        support: 'Wsparcie',
+      },
+      complexity: {
+        simple: 'Łatwa',
+        medium: 'Średnia',
+        complex: 'Dużo opcji',
+      },
+      heading: '{{name}}, {{title}}',
+      concept: 'Pomysł',
+      forWho: 'Dla Ciebie, jeśli',
+      howToPlay: 'Jak grać na 1. poziomie',
+      abilities: 'Wartości cech',
+      skills: 'Umiejętności',
+      cantrips: 'Sztuczki',
+      spells: 'Przygotowane zaklęcia',
+      use: 'Użyj tej postaci',
+      useHint:
+        'Otworzy się w kreatorze postaci z wypełnionymi wyborami. Sprawdź ją i zapisz jako swoją postać.',
+      replace:
+        'W kreatorze postaci jest już rozpoczęta postać. Zastąpić ją postacią {{name}}?',
+      replaceConfirm: 'Zastąp',
+      items: {
+        barbarian: {
+          title: 'goliat barbarzyńca, dawny żołnierz',
+          concept:
+            'Wojownik z krwią olbrzymów, który odszedł z wojska, żeby walczyć o coś, co ma sens. Brakka bije mocniej niż ktokolwiek i znosi ciosy, które powaliłyby innych.',
+          forWho: 'chcesz być w środku każdej walki, a tury mają być proste.',
+          tips: 'Na początku trudnej walki wejdź w Szał akcją dodatkową: dostajesz połowę obrażeń od broni i zadajesz więcej obrażeń atakami opartymi na Sile.\nW każdej turze atakuj toporem dwuręcznym i korzystaj z jego mistrzostwa broni.\nRzucaj toporkami we wrogów, do których nie dojdziesz.\nOlbrzymie dziedzictwo goliata daje kilka razy dziennie dodatkową zdolność: korzystaj z niej.',
+          seoDescription:
+            'Gotowy goliat barbarzyńca na 1. poziom do D&D 2024 z wartościami cech, umiejętnościami, ekwipunkiem i wskazówkami. Otwórz go w kreatorze postaci i graj.',
+        },
+        bard: {
+          title: 'diabelstwo bard, świątynny śpiewak',
+          concept:
+            'Diabelstwo, które śpiewało w świątynnym chórze, aż pieśni zaczęły działać jak magia. Melis wyciąga drużynę z kłopotów rozmową i utrzymuje wszystkich na nogach.',
+          forWho: 'lubisz rozmawiać z postaciami i pomagać innym błyszczeć.',
+          tips: 'Przed trudnym rzutem daj sojusznikowi Bardowską Inspirację akcją dodatkową.\nSłowem Leczenia podniesiesz z dystansu sojusznika, który spadł do 0 punktów wytrzymałości.\nZłośliwe Szyderstwo zadaje obrażenia i daje celowi utrudnienie w następnym ataku.\nJesteś najlepszym rozmówcą w drużynie: prowadź rozmowy.',
+          seoDescription:
+            'Gotowy bard diabelstwo na 1. poziom do D&D 2024 z zaklęciami, umiejętnościami i wskazówkami. Otwórz go w kreatorze postaci i graj.',
+        },
+        cleric: {
+          title: 'krasnoludzka kapłanka, akolitka świątyni',
+          concept:
+            'Krasnoludka wychowana w górskiej świątyni, wysłana w świat, żeby chronić tych, którzy sami się nie obronią. Thora leczy, błogosławi i trzyma linię w pancerzu.',
+          forWho: 'chcesz utrzymać drużynę przy życiu, a w razie potrzeby mocno uderzyć.',
+          tips: 'Wybierz na karcie Boski Porządek: Obrońca daje ciężki pancerz i broń żołnierską.\nNa początku walki rzuć Błogosławieństwo: trzech sojuszników dodaje 1k4 do ataków i rzutów obronnych.\nSłowo Leczenia działa z dystansu akcją dodatkową, więc wciąż możesz zaatakować.\nProwadzący Pocisk zadaje sporo obrażeń, a następny atak na cel ma ułatwienie.',
+          seoDescription:
+            'Gotowa krasnoludzka kapłanka na 1. poziom do D&D 2024 z zaklęciami, umiejętnościami i wskazówkami. Otwórz ją w kreatorze postaci i graj.',
+        },
+        druid: {
+          title: 'leśny elf druid, badacz natury',
+          concept:
+            'Leśny elf, który studiował stare teksty o dziczy, a potem wyszedł z biblioteki, żeby ją zobaczyć. Faelar kontroluje pole bitwy roślinami i burzami.',
+          forWho: 'lubisz naturę, sprytną magię i decydowanie, gdzie mogą iść wrogowie.',
+          tips: 'Wybierz na karcie Prymalny Zakon: Strażnik daje średni pancerz, Mag dodatkową sztuczkę.\nOplątanie zatrzymuje w miejscu grupę wrogów.\nDobra Jagoda daje drużynie leczenie na cały dzień.\nNa 2. poziomie poznasz Dzikią Postać i zamienisz się w zwierzęta.',
+          seoDescription:
+            'Gotowy druid leśny elf na 1. poziom do D&D 2024 z zaklęciami, umiejętnościami i wskazówkami. Otwórz go w kreatorze postaci i graj.',
+        },
+        fighter: {
+          title: 'ork wojownik, weteran wielu bitew',
+          concept:
+            'Orczy weteran, który widział wiele bitew i z każdej wrócił. Ruk jest twardy, niezawodny i dobrze radzi sobie z każdą bronią.',
+          forWho: 'zaczynasz grać i chcesz silnej, prostej postaci.',
+          tips: 'Wybierz na karcie Styl Walki, na przykład walkę bronią dwuręczną do miecza dwuręcznego.\nGdy masz mało punktów wytrzymałości, użyj Drugiego Oddechu akcją dodatkową.\nKażda broń, której mistrzostwo znasz, ma swój efekt: korzystaj z niego przy każdym trafieniu.\nPrzypływ Adrenaliny pozwala biec akcją dodatkową i daje tymczasowe punkty wytrzymałości.',
+          seoDescription:
+            'Gotowy ork wojownik na 1. poziom do D&D 2024 z wartościami cech, umiejętnościami, ekwipunkiem i wskazówkami. Otwórz go w kreatorze postaci i graj.',
+        },
+        monk: {
+          title: 'ludzka mniszka, dawna złodziejka',
+          concept:
+            'Kobieta, która nauczyła się walczyć na ulicy, a potem znalazła dyscyplinę w klasztorze. Sena porusza się szybko i uderza kilka razy w turze.',
+          forWho:
+            'chcesz szybkiej, ruchliwej postaci, która nie potrzebuje pancerza ani broni.',
+          tips: 'Sztuki Walki pozwalają po ataku wykonać akcją dodatkową uderzenie bez broni.\nTwoja Klasa Pancerza korzysta ze Zręczności i Mądrości, więc pancerz nie jest Ci potrzebny.\nBądź w ruchu: uderz wrogiego czarującego i odskocz.\nNa 2. poziomie dostaniesz punkty Skupienia Mnicha na Grad Ciosów i Cierpliwą Obronę.',
+          seoDescription:
+            'Gotowa ludzka mniszka na 1. poziom do D&D 2024 z wartościami cech, umiejętnościami i wskazówkami. Otwórz ją w kreatorze postaci i graj.',
+        },
+        paladin: {
+          title: 'smokorodzony paladyn, żołnierz pod przysięgą',
+          concept:
+            'Smokorodzony, który na polu bitwy przysiągł chronić słabszych. Kava nosi ciężki pancerz, leczy dotykiem i uderza boską mocą.',
+          forWho: 'chcesz być bohaterem w ciężkim pancerzu i chronić przyjaciół.',
+          tips: 'Nakładanie Rąk leczy sojusznika dotykiem akcją dodatkową.\nPo trafieniu rzuć Boskie Uderzenie, żeby dodać obrażenia od promieniowania.\nUżyj zionięcia przeciw grupie wrogów.\nStój przy najsłabszym sojuszniku i ściągaj wrogów na siebie.',
+          seoDescription:
+            'Gotowy smokorodzony paladyn na 1. poziom do D&D 2024 z zaklęciami, umiejętnościami i wskazówkami. Otwórz go w kreatorze postaci i graj.',
+        },
+        ranger: {
+          title: 'leśna elfka łowczyni, uciekinierka z miasta',
+          concept:
+            'Leśna elfka, która zostawiła dawne życie w mieście dla lasu. Lirael tropi zwierzynę, celnie strzela i przetrwa wszędzie.',
+          forWho: 'lubisz dzicz, tropienie i walkę łukiem.',
+          tips: 'Znak Łowcy jest zawsze przygotowany i dodaje obrażenia do każdego trafienia: rzuć go na początku walki.\nStrzelaj z długiego łuku z dystansu, a z bliska przejdź na miecze.\nUsidlające Uderzenie zatrzyma uciekającego wroga.\nUżywaj umiejętności, żeby zwiadem wyprzedzać drużynę.',
+          seoDescription:
+            'Gotowa łowczyni leśna elfka na 1. poziom do D&D 2024 z zaklęciami, umiejętnościami i wskazówkami. Otwórz ją w kreatorze postaci i graj.',
+        },
+        rogue: {
+          title: 'niziołek łotrzyk, złodziej ze szczęściem',
+          concept:
+            'Niziołek złodziej, który zawsze spada na cztery łapy. Pip otwiera zamki, znajduje pułapki i mocno uderza, gdy wróg nie patrzy.',
+          forWho: 'lubisz skradanie się, sprytne plany i jeden mocny cios na turę.',
+          tips: 'Skrytobójczy Atak raz na turę dodaje obrażenia, gdy masz ułatwienie albo sojusznik stoi obok celu.\nWybierz na karcie dwie umiejętności do Ekspertyzy: Skradanie się i Percepcja to bezpieczny wybór.\nStrzelaj z krótkiego łuku i trzymaj się poza zasięgiem.\nSzczęście pozwala przerzucić 1 na k20.',
+          seoDescription:
+            'Gotowy niziołek łotrzyk na 1. poziom do D&D 2024 z wartościami cech, umiejętnościami i wskazówkami. Otwórz go w kreatorze postaci i graj.',
+        },
+        sorcerer: {
+          title: 'smokorodzony zaklinacz, sierota ze świątyni',
+          concept:
+            'Smokorodzony wychowany przez kapłanów, w którym smocza krew obudziła się jako surowa magia. Vyrex zna mniej zaklęć niż czarodziej, ale rzuca je z większą mocą.',
+          forWho: 'chcesz potężnej magii bez księgi pełnej wyborów.',
+          tips: 'Wrodzone Zaklinaczstwo na minutę wzmacnia Twoje zaklęcia: użyj jej w trudnej walce.\nPłomienny Pocisk to Twój główny atak w każdej turze.\nTarcza dodaje 5 do Klasy Pancerza reakcją, gdy ktoś Cię trafi.\nCzarodziejski Pocisk nigdy nie chybia.',
+          seoDescription:
+            'Gotowy smokorodzony zaklinacz na 1. poziom do D&D 2024 z zaklęciami, umiejętnościami i wskazówkami. Otwórz go w kreatorze postaci i graj.',
+        },
+        warlock: {
+          title: 'drowka czarownica, związana paktem',
+          concept:
+            'Drowka, która zawarła umowę z potężną istotą w zamian za odrobinę jej mocy. Nyx ma niewiele zaklęć, ale odzyskuje je po każdym krótkim odpoczynku.',
+          forWho: 'lubisz mroczne historie, układy z dziwnymi mocami i planowanie opcji.',
+          tips: 'Upiorny Wybuch to Twój główny atak i rośnie razem z poziomem.\nRzuć Klątwę Wiedźmy akcją dodatkową, żeby dodać obrażenia do każdego trafienia w jednego wroga.\nTwoje komórki zaklęć wracają po krótkim odpoczynku: poproś o niego drużynę.\nWybierz na karcie Mroczną Inwokację.',
+          seoDescription:
+            'Gotowa czarownica drowka na 1. poziom do D&D 2024 z zaklęciami, umiejętnościami i wskazówkami. Otwórz ją w kreatorze postaci i graj.',
+        },
+        wizard: {
+          title: 'ludzka czarodziejka, badaczka magii',
+          concept:
+            'Uczona, która nauczyła się magii z ksiąg i nigdy nie przestała czytać. Elara zna zaklęcie na prawie każdy problem.',
+          forWho: 'lubisz wiedzę, przygotowania i posiadanie właściwej odpowiedzi.',
+          tips: 'Zapisz w księdze sześć zaklęć i co dzień przygotuj cztery z nich.\nSen i Czarodziejski Pocisk kończą wiele walk na 1. poziomie.\nTarcza chroni Cię, gdy wróg do Ciebie dotrze.\nMagiczna Regeneracja oddaje komórki zaklęć po krótkim odpoczynku.',
+          seoDescription:
+            'Gotowa ludzka czarodziejka na 1. poziom do D&D 2024 z zaklęciami, umiejętnościami i wskazówkami. Otwórz ją w kreatorze postaci i graj.',
+        },
+      },
+    },
+  },
+  campaigns: {
+    title: 'Kampanie',
+    description:
+      'Ustal, z czym gra Twój stół: edycję zasad, dozwolone podręczniki, dodatki Fumble, zakazane wpisy i zasady domowe. Używana kampania działa w całym Fumble: w Kompendium, wyszukiwarce, kreatorze postaci, przy awansie, w księgach zaklęć i narzędziach MG.',
+    active: 'Używana kampania',
+    none: 'Bez kampanii',
+    noneHint: 'Wszystkie źródła są dostępne, a dodatki Fumble są ukryte.',
+    switcher: 'Kampania: {{name}}',
+    manage: 'Zarządzaj kampaniami',
+    yours: 'Twoje kampanie',
+    empty:
+      'Nie masz jeszcze kampanii. Utwórz własną albo skopiuj jeden z przykładów poniżej.',
+    examples: 'Przykładowe kampanie',
+    examplesHint:
+      'Kampanie, w które gra grupa tworząca Fumble. Każda dodaje własne klasy, podklasy, atuty, zaklęcia, przedmioty i zasady. To nie jest oficjalna zawartość D&D. Użyj przykładu bez zmian albo skopiuj go i dostosuj.',
+    create: 'Nowa kampania',
+    use: 'Używaj',
+    using: 'Używana',
+    stop: 'Przestań używać',
+    edit: 'Edytuj',
+    copy: 'Skopiuj jako własną',
+    copyName: '{{name}} (kopia)',
+    browse: 'Przeglądaj zawartość',
+    remove: 'Usuń',
+    removeNamed: 'Usuń {{name}}',
+    removed: 'Usunięto {{name}}.',
+    undo: 'Cofnij',
+    saved: 'Zapisano kampanię.',
+    created: 'Utworzono kampanię i jest używana.',
+    limit: 'Możesz mieć najwyżej {{count}} kampanii. Usuń jedną, żeby dodać kolejną.',
+    untitled: 'Kampania bez nazwy',
+    block: 'Zablokuj w kampanii {{name}}',
+    unblock: 'Odblokuj w kampanii {{name}}',
+    noMulticlass: 'Wieloklasowość jest wyłączona w kampanii {{name}}.',
+    summary: {
+      edition2024: 'Zasady 2024',
+      edition2014: 'Zasady 2014',
+      allSources: 'Wszystkie źródła',
+      sources: 'Źródła: {{count}}',
+      extras: 'Dodatki Fumble: {{count}}',
+      blocked: 'Zablokowane: {{count}}',
+      noMulticlass: 'Bez wieloklasowości',
+    },
+    dialog: {
+      create: 'Nowa kampania',
+      edit: 'Edytuj kampanię',
+      name: 'Nazwa',
+      nameRequired: 'Wpisz nazwę.',
+      edition: 'Edycja zasad',
+      notes: 'Zasady domowe i notatki',
+      notesHint: 'Gracze zobaczą to na stronie Kampanie, gdy udostępnisz im kampanię.',
+      sources: 'Źródła',
+      allSources: 'Wszystkie źródła',
+      someSources: 'Tylko wybrane źródła',
+      sourceSearch: 'Szukaj źródeł',
+      selected: 'Wybrane źródła: {{count}} z {{total}}',
+      noSources: 'Wybierz co najmniej jedno źródło.',
+      selectGroup: 'Zaznacz wszystkie',
+      clearGroup: 'Wyczyść',
+      groups: {
+        '2024': 'Podręczniki 2024',
+        '2014': 'Podręczniki 2014',
+        adventures: 'Przygody',
+        ua: 'Unearthed Arcana',
+      },
+      extras: 'Dodatki Fumble',
+      extrasHint:
+        'Dodaj zawartość z przykładowych kampanii. Twoja własna zawartość jest zawsze dostępna.',
+      extraTypes: 'Typy zawartości',
+      rules: 'Zasady',
+      multiclass: 'Pozwól na wieloklasowość',
+      blocked: 'Zablokowane wpisy',
+      blockedHint:
+        'Otwórz wpis w Kompendium, gdy ta kampania jest używana, i wybierz Zablokuj. Zablokowane wpisy znikają z list, wyszukiwarki, kreatora postaci i awansu.',
+      blockedEmpty: 'Nic nie jest zablokowane.',
+      unblockEntry: 'Odblokuj {{name}}',
+    },
+    live: {
+      offer: 'MG używa kampanii {{name}}.',
+      use: 'Używaj jej',
+      dismiss: 'Nie teraz',
     },
   },
   siteMap: {

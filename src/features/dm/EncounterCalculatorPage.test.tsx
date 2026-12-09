@@ -2,6 +2,8 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { formatMonsterCrDisplay } from '@/data/transform/format';
+import { createCharacter } from '@/features/character/model';
+import { useCharacterStore } from '@/features/character/store';
 import { useDialogStore } from '@/features/ui/confirmStore';
 import { emptyEncounterData } from './encounterModel';
 import { useEncounterStore } from './encounterStore';
@@ -79,6 +81,58 @@ describe('EncounterCalculatorPage', () => {
     expect(within(summary()).getByText('500 XP remaining')).toBeVisible();
     fireEvent.click(screen.getByRole('button', { name: 'Remove party group 2' }));
     await waitFor(() => expect(addGroup).toHaveFocus());
+  });
+
+  it('awards encounter XP to the chosen characters', () => {
+    const mira = { ...createCharacter('Mira'), xp: 100 };
+    const bo = { ...createCharacter(''), xp: 0 };
+    const dm = { ...createCharacter('Dungeon Master'), role: 'dm' as const };
+    useCharacterStore.setState({
+      characters: { [mira.id]: mira, [bo.id]: bo, [dm.id]: dm },
+      order: [mira.id, bo.id, dm.id, 'missing'],
+    });
+    mocks.items = [monster('wolf', 'Wolf', '1')];
+    renderPage();
+    const award = within(summary()).getByRole('button', {
+      name: 'Award XP to characters',
+    });
+    expect(award).toBeDisabled();
+    search('wolf');
+    add('Wolf');
+    add('Wolf');
+    fireEvent.click(award);
+    const dialog = screen.getByRole('dialog', { name: 'Award experience points' });
+    expect(within(dialog).queryByText('Dungeon Master')).toBeNull();
+    expect(within(dialog).getByRole('status')).toHaveTextContent(
+      '400 XP split among 2: 200 XP each.',
+    );
+    fireEvent.click(within(dialog).getByRole('checkbox', { name: /Unnamed/ }));
+    expect(within(dialog).getByRole('status')).toHaveTextContent('400 XP each.');
+    fireEvent.click(within(dialog).getByRole('checkbox', { name: /Mira/ }));
+    expect(within(dialog).getByRole('button', { name: 'Award XP' })).toBeDisabled();
+    fireEvent.submit(dialog.querySelector('form')!);
+    fireEvent.click(within(dialog).getByRole('checkbox', { name: /Mira/ }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Award XP' }));
+    expect(useCharacterStore.getState().characters[mira.id]!.xp).toBe(500);
+    expect(useCharacterStore.getState().characters[bo.id]!.xp).toBe(0);
+    expect(
+      within(summary()).getByText('Awarded 400 XP to each of 1 characters.'),
+    ).toBeVisible();
+    fireEvent.click(award);
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('explains when there are no player characters to award', () => {
+    useCharacterStore.setState({ characters: {}, order: [] });
+    mocks.items = [monster('wolf', 'Wolf', '1')];
+    renderPage();
+    search('wolf');
+    add('Wolf');
+    fireEvent.click(screen.getByRole('button', { name: 'Award XP to characters' }));
+    expect(screen.getByRole('dialog')).toHaveTextContent(
+      'There are no player characters yet.',
+    );
   });
 
   it('handles zero, missing, and alternative XP and moves focus after roster edits', async () => {

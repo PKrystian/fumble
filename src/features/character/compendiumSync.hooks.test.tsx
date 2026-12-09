@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ClassEntry, SpellEntry } from '@/data/compendium/types';
-import { useFumbleHomebrewStore } from '@/features/homebrew/fumbleHomebrewStore';
+import { setExtras } from '@/features/campaign/testCampaign';
 import {
   findSubclass,
   useBackgroundEntryPair,
@@ -46,11 +46,7 @@ const localizedClass = {
 
 describe('compendium entry hooks', () => {
   beforeEach(() => {
-    useFumbleHomebrewStore.setState({
-      showInCompendium: false,
-      compendiumCampaigns: null,
-      compendiumCategories: null,
-    });
+    setExtras(false);
     mocks.locale = 'pl';
     mocks.load.mockReset();
     mocks.loadLocalizedItems.mockReset();
@@ -154,7 +150,7 @@ describe('compendium entry hooks', () => {
     const hiddenWitch = resolvePair(result.current, 'Wiedźma');
     expect(hiddenWitch.localized).toMatchObject({ id: 'witch', hidden: true });
 
-    act(() => useFumbleHomebrewStore.setState({ showInCompendium: true }));
+    act(() => setExtras(true));
     const witch = resolvePair(result.current, 'Wiedźma');
     expect(witch.localized?.hidden).toBeUndefined();
     expect(witch.english?.name).toBe('Witch');

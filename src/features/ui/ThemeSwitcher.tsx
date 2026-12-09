@@ -1,21 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, ChevronDown, Layers } from 'lucide-react';
+import { Check, ChevronDown, Monitor, Moon, Sun } from 'lucide-react';
 import { useT } from '@/i18n/useT';
-import { type ContentMode, useContentModeStore } from './contentModeStore';
+import { THEMES, useThemeStore, type Theme } from './themeStore';
 import { Button } from './primitives';
 import { useSidePopover } from './sidePopover';
 
-interface ContentModeSwitcherProps {
+const ICONS = { system: Monitor, dark: Moon, light: Sun };
+
+interface ThemeSwitcherProps {
   compact?: boolean;
 }
 
-const MODES: ContentMode[] = ['all', '2024', '2014'];
-
-export function ContentModeSwitcher({ compact = false }: ContentModeSwitcherProps) {
+export function ThemeSwitcher({ compact = false }: ThemeSwitcherProps) {
   const { t } = useT();
   const [open, setOpen] = useState(false);
-  const mode = useContentModeStore((s) => s.mode);
-  const setMode = useContentModeStore((s) => s.setMode);
+  const theme = useThemeStore((state) => state.theme);
   const containerRef = useRef<HTMLDivElement>(null);
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -39,23 +38,23 @@ export function ContentModeSwitcher({ compact = false }: ContentModeSwitcherProp
     };
   }, [open]);
 
-  const label = (m: ContentMode) => t(`content.${m === 'all' ? 'all' : `e${m}`}`);
-  const currentIndex = MODES.indexOf(mode);
+  const currentIndex = THEMES.indexOf(theme);
+  const Icon = ICONS[theme];
 
   useEffect(() => {
     if (open) optionRefs.current[currentIndex]?.focus();
   }, [currentIndex, open]);
 
-  const choose = (m: ContentMode) => {
+  const switchTo = (value: Theme) => {
     setOpen(false);
     buttonRef.current?.focus();
-    setMode(m);
+    useThemeStore.getState().setTheme(value);
   };
 
   const handleOptionKeyDown = (event: React.KeyboardEvent, index: number) => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      choose(MODES[index]!);
+      switchTo(THEMES[index]!);
       return;
     }
     if (
@@ -70,8 +69,9 @@ export function ContentModeSwitcher({ compact = false }: ContentModeSwitcherProp
       event.key === 'Home'
         ? 0
         : event.key === 'End'
-          ? MODES.length - 1
-          : (index + (event.key === 'ArrowDown' ? 1 : -1) + MODES.length) % MODES.length;
+          ? THEMES.length - 1
+          : (index + (event.key === 'ArrowDown' ? 1 : -1) + THEMES.length) %
+            THEMES.length;
     optionRefs.current[next]?.focus();
   };
 
@@ -88,48 +88,47 @@ export function ContentModeSwitcher({ compact = false }: ContentModeSwitcherProp
         }}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={t('content.aria')}
-        title={t('content.aria')}
+        aria-label={t('theme.change')}
         iconOnly={compact}
         className={compact ? '' : 'w-full justify-start'}
       >
         <span className="flex items-center gap-2">
-          <Layers size={16} aria-hidden="true" />
-          {!compact && <span>{label(mode)}</span>}
+          <Icon size={16} aria-hidden="true" />
+          {!compact && <span>{t(`theme.${theme}`)}</span>}
         </span>
         {!compact && <ChevronDown size={14} className="ml-auto" aria-hidden="true" />}
       </Button>
       {open && (
         <ul
           role="listbox"
-          aria-label={t('content.aria')}
+          aria-label={t('theme.label')}
           style={sideStyle}
           className={[
             compact ? 'fixed z-50' : 'absolute left-0 top-full z-20 mt-1',
-            'w-48 overflow-hidden rounded-md border border-ink-700 bg-ink-900 py-1 shadow-xl',
+            'w-40 overflow-hidden rounded-md border border-ink-700 bg-ink-900 py-1 shadow-xl',
           ].join(' ')}
         >
-          {MODES.map((m, i) => (
-            <li key={m} role="presentation">
+          {THEMES.map((item, i) => (
+            <li key={item} role="presentation">
               <button
                 type="button"
                 role="option"
-                aria-selected={m === mode}
-                tabIndex={m === mode ? 0 : -1}
+                aria-selected={item === theme}
+                tabIndex={item === theme ? 0 : -1}
                 ref={(element) => {
                   optionRefs.current[i] = element;
                 }}
-                onClick={() => choose(m)}
+                onClick={() => switchTo(item)}
                 onKeyDown={(event) => handleOptionKeyDown(event, i)}
                 className={[
                   'flex w-full items-center justify-between px-3 py-1.5 text-left text-sm',
-                  m === mode
+                  item === theme
                     ? 'bg-arcane-700 text-white'
                     : 'text-ink-200 hover:bg-ink-800 hover:text-ink-50',
                 ].join(' ')}
               >
-                {label(m)}
-                {m === mode && (
+                {t(`theme.${item}`)}
+                {item === theme && (
                   <Check size={14} className="text-white" aria-hidden="true" />
                 )}
               </button>
