@@ -92,6 +92,16 @@ function ItemRow({
           />
         )}
         <div className="flex flex-wrap items-center gap-3">
+          {item.consumable && (
+            <Button
+              size="sm"
+              aria-label={t('character.sheet.inventoryTab.useOne', { name })}
+              disabled={item.quantity < 1}
+              onClick={() => onPatch({ quantity: item.quantity - 1 })}
+            >
+              {t('character.sheet.inventoryTab.use')}
+            </Button>
+          )}
           {equippable && (
             <label className="flex items-center gap-2 text-sm text-ink-300">
               <input

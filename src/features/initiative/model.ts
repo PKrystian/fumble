@@ -52,6 +52,7 @@ export interface Combatant {
   legendary?: UseCounter | undefined;
   resistance?: UseCounter | undefined;
   lair?: boolean | undefined;
+  lairOf?: string | undefined;
   saves?: SaveBonuses | undefined;
   characterId?: string | undefined;
 }
@@ -70,8 +71,14 @@ export function emptyInitiative(): InitiativeData {
 
 export function sortCombatants(list: Combatant[]): Combatant[] {
   return [...list].sort(
-    (a, b) => (b.initiative ?? -Infinity) - (a.initiative ?? -Infinity) || 0,
+    (a, b) =>
+      (b.initiative ?? -Infinity) - (a.initiative ?? -Infinity) ||
+      Number(Boolean(a.lair)) - Number(Boolean(b.lair)),
   );
+}
+
+export function tied(a: Combatant, b: Combatant | undefined): b is Combatant {
+  return b?.initiative === a.initiative && Boolean(b.lair) === Boolean(a.lair);
 }
 
 function record(value: unknown): value is Record<string, unknown> {
@@ -150,6 +157,7 @@ export function compactCombatant<T extends NewCombatant>(row: T): T {
     legendary,
     resistance,
     lair,
+    lairOf,
     saves,
     characterId,
     ...rest
@@ -164,6 +172,7 @@ export function compactCombatant<T extends NewCombatant>(row: T): T {
     ...(legendary ? { legendary } : {}),
     ...(resistance ? { resistance } : {}),
     ...(lair ? { lair } : {}),
+    ...(lair && lairOf ? { lairOf } : {}),
     ...(saves && Object.keys(saves).length ? { saves } : {}),
     ...(characterId ? { characterId } : {}),
   } as T;
@@ -189,6 +198,7 @@ function readCombatant(value: unknown, legacy: boolean): Combatant | null {
     legendary,
     resistance,
     lair,
+    lairOf,
     saves,
     characterId,
   } = value;
@@ -222,6 +232,8 @@ function readCombatant(value: unknown, legacy: boolean): Combatant | null {
     (legendary !== undefined && !isUseCounter(legendary)) ||
     (resistance !== undefined && !isUseCounter(resistance)) ||
     (lair !== undefined && typeof lair !== 'boolean') ||
+    (lairOf !== undefined &&
+      (typeof lairOf !== 'string' || lairOf.length > CHARACTER_ID_LIMIT)) ||
     (saves !== undefined && !isSaves(saves)) ||
     (characterId !== undefined &&
       (typeof characterId !== 'string' || characterId.length > CHARACTER_ID_LIMIT))
@@ -245,6 +257,7 @@ function readCombatant(value: unknown, legacy: boolean): Combatant | null {
     legendary: legendary as UseCounter | undefined,
     resistance: resistance as UseCounter | undefined,
     lair: lair as boolean | undefined,
+    lairOf: lairOf as string | undefined,
     saves: saves as SaveBonuses | undefined,
     characterId: characterId as string | undefined,
   });

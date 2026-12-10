@@ -7,6 +7,7 @@ import {
   parseStoredInitiative,
   serializeInitiative,
   sortCombatants,
+  tied,
   type CombatEffect,
   type Combatant,
   type InitiativeData,
@@ -256,7 +257,7 @@ export function createInitiativeStore() {
         const index = ordered.findIndex((row) => row.id === id);
         const row = ordered[index];
         const neighbor = ordered[index + offset];
-        if (!row || !neighbor || row.initiative !== neighbor.initiative) return;
+        if (!row || !tied(row, neighbor)) return;
         const combatants = data.combatants.map((item) =>
           item.id === row.id ? neighbor : item.id === neighbor.id ? row : item,
         );

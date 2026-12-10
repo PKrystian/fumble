@@ -1,41 +1,19 @@
 import { useId, useRef, useState } from 'react';
 import { ExternalLink, UserRoundPlus } from 'lucide-react';
-import type {
-  BackgroundEntry,
-  ClassEntry,
-  FeatEntry,
-  ItemEntry,
-  SpeciesEntry,
-  SpellEntry,
-} from '@/data/compendium/types';
 import {
   DDB_TEXT_LIMIT,
   ddbCharacterId,
   ddbJsonUrl,
   fromDdb,
   readDdbJson,
-  type DdbCatalog,
   type DdbWarning,
 } from '@/features/character/ddbImport';
 import { useCharacterStore } from '@/features/character/store';
-import { getCategory } from '@/features/compendium/categories';
 import { Button, TextInput } from '@/features/ui/primitives';
 import { inputClass, panelClass } from '@/features/ui/styles';
 import { Link } from '@/i18n/path';
 import { useT } from '@/i18n/useT';
-
-async function loadCatalog(): Promise<DdbCatalog> {
-  const load = <T,>(id: string) => getCategory(id)!.load() as Promise<T[]>;
-  const [classes, species, backgrounds, feats, items, spells] = await Promise.all([
-    load<ClassEntry>('classes'),
-    load<SpeciesEntry>('species'),
-    load<BackgroundEntry>('backgrounds'),
-    load<FeatEntry>('feats'),
-    load<ItemEntry>('items'),
-    load<SpellEntry>('spells'),
-  ]);
-  return { classes, species, backgrounds, feats, items, spells };
-}
+import { loadCatalog } from './importCatalog';
 
 type Result =
   | { kind: 'done'; id: string; name: string; warnings: DdbWarning[] }

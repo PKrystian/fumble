@@ -5,6 +5,7 @@ import { inputClass, panelClass } from '@/features/ui/styles';
 import { useT } from '@/i18n/useT';
 import { parseCombatStat, statText } from './combatStats';
 import { ConditionControls, CounterControls, EffectControls } from './CombatantExtras';
+import { LairActions } from './LairActions';
 import { EFFECT_NAME_LIMIT, type Combatant } from './model';
 import { useInitiativeStore } from './store';
 
@@ -138,7 +139,10 @@ export function CombatantRow({
         </div>
       </div>
       {row.lair ? (
-        <p className="text-sm text-ink-300">{t('initiative.lairHint')}</p>
+        <>
+          <p className="text-sm text-ink-300">{t('initiative.lairHint')}</p>
+          {row.lairOf && <LairActions monsterId={row.lairOf} active={active} />}
+        </>
       ) : (
         <>
           <div className="grid items-start gap-3 sm:grid-cols-[10rem_minmax(0,1fr)]">

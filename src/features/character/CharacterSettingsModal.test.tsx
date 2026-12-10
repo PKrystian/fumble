@@ -6,6 +6,25 @@ import { CharacterSettingsModal } from './CharacterSettingsModal';
 import { DEFAULT_ZONES, useLayoutStore } from './layoutStore';
 import { createCharacter, type Character } from './model';
 
+vi.mock('@/features/ui/ImageCropperModal', () => ({
+  ImageCropperModal: ({
+    onSave,
+    onCancel,
+  }: {
+    onSave: (value: string) => void;
+    onCancel: () => void;
+  }) => (
+    <div>
+      <button type="button" onClick={() => onSave('data:image/jpeg;base64,b')}>
+        save crop
+      </button>
+      <button type="button" onClick={onCancel}>
+        cancel crop
+      </button>
+    </div>
+  ),
+}));
+
 function mount(character: Character, computed: Partial<Character> | null) {
   const update = vi.fn();
   const onClose = vi.fn();
@@ -29,6 +48,43 @@ async function answer(value: boolean) {
 describe('CharacterSettingsModal', () => {
   beforeEach(() => {
     useLayoutStore.getState().reset();
+  });
+
+  it('changes the accent color and the header background', () => {
+    const { update } = mount(createCharacter('Hero'), null);
+    expect(screen.getByRole('radio', { name: 'Blue' })).toBeChecked();
+    fireEvent.click(screen.getByRole('radio', { name: 'Red' }));
+    expect(update).toHaveBeenCalledWith({ accent: 'crimson' });
+    expect(screen.queryByRole('img', { name: 'Header background preview' })).toBeNull();
+    const input = screen.getByLabelText('Choose an image', { selector: 'input' });
+    const pick = vi.spyOn(input, 'click');
+    fireEvent.click(screen.getByRole('button', { name: 'Choose an image' }));
+    expect(pick).toHaveBeenCalled();
+    const file = new File(['x'], 'back.png', { type: 'image/png' });
+    fireEvent.change(input, { target: { files: [] } });
+    fireEvent.change(input, { target: { files: [file] } });
+    fireEvent.click(screen.getByText('cancel crop'));
+    fireEvent.change(input, { target: { files: [file] } });
+    fireEvent.click(screen.getByText('save crop'));
+    expect(update).toHaveBeenCalledWith({ backdrop: 'data:image/jpeg;base64,b' });
+  });
+
+  it('resets the accent and removes the header background', () => {
+    const { update } = mount(
+      {
+        ...createCharacter('Hero'),
+        accent: 'teal',
+        backdrop: 'data:image/jpeg;base64,b',
+      },
+      null,
+    );
+    expect(screen.getByRole('radio', { name: 'Teal' })).toBeChecked();
+    expect(screen.getByRole('img', { name: 'Header background preview' })).toBeVisible();
+    fireEvent.click(screen.getByRole('radio', { name: 'Blue' }));
+    expect(update).toHaveBeenCalledWith({ accent: undefined });
+    fireEvent.click(screen.getByRole('button', { name: 'Change image' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Remove image' }));
+    expect(update).toHaveBeenCalledWith({ backdrop: undefined });
   });
 
   it('changes preferences and applies synchronization on request', async () => {

@@ -9,6 +9,7 @@ import { SelectField } from '@/features/dpr/Fields';
 import { allowsEntry } from '@/features/campaign/model';
 import { useActiveProfile } from '@/features/campaign/store';
 import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
+import { HOMEBREW_SOURCE } from '@/features/homebrew/store';
 import { useT } from '@/i18n/useT';
 import type { CreatorData, Pair } from './data';
 import {
@@ -43,7 +44,13 @@ function core<T extends { source: string }>(
   more: boolean,
   selected: string,
 ) {
-  return pairs.filter((pair) => more || pair.en.source === CORE || pair.id === selected);
+  return pairs.filter(
+    (pair) =>
+      more ||
+      pair.en.source === CORE ||
+      pair.en.source === HOMEBREW_SOURCE ||
+      pair.id === selected,
+  );
 }
 
 function MoreToggle({

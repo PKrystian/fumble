@@ -6,9 +6,10 @@ import type {
 } from '@/data/compendium/types';
 import { isUaSource, sourceEdition, sourceRank } from '@/data/compendium/sources';
 import { collectGrantedSpellSlugs } from '@/features/character/compendiumSync';
-import type { AbilityKey } from '@/features/character/model';
+import { ABILITY_KEYS, type AbilityKey } from '@/features/character/model';
 import { applyContentMode } from '@/features/compendium/contentFilter';
 import { isFumbleHomebrew } from '@/features/homebrew/fumbleHomebrew';
+import { HOMEBREW_SOURCE } from '@/features/homebrew/store';
 import { SPELL_LEVELS, type Spellbook, type SpellbookEdition } from './model';
 
 export const CASTER_ABILITIES: Readonly<Record<string, AbilityKey>> = {
@@ -84,10 +85,23 @@ export function proficiencyBonus(level: number): number {
   return 2 + Math.floor((level - 1) / 4);
 }
 
+function anyEdition(cls: ClassEntry): boolean {
+  return isFumbleHomebrew(cls) || cls.source === HOMEBREW_SOURCE;
+}
+
+export function casterAbility(cls: ClassEntry): AbilityKey | undefined {
+  return (
+    CASTER_ABILITIES[englishName(cls)] ??
+    (cls.spellcastingAbility && ABILITY_KEYS.includes(cls.spellcastingAbility)
+      ? cls.spellcastingAbility
+      : undefined)
+  );
+}
+
 export function isSpellcastingClass(cls: ClassEntry, edition: SpellbookEdition): boolean {
   return (
-    Boolean(CASTER_ABILITIES[englishName(cls)]) &&
-    (isFumbleHomebrew(cls) || sourceEdition(cls.source) === edition)
+    Boolean(casterAbility(cls)) &&
+    (anyEdition(cls) || sourceEdition(cls.source) === edition)
   );
 }
 
@@ -146,7 +160,7 @@ export function castingProfile(
   totalLevel = level,
 ): CastingProfile | null {
   const className = englishName(cls);
-  const ability = CASTER_ABILITIES[className];
+  const ability = casterAbility(cls);
   if (!ability) return null;
   const bonus = proficiencyBonus(totalLevel);
   const base = {
@@ -208,7 +222,7 @@ export function castingProfile(
     slots,
     pact,
     maxSpellLevel,
-    listClass: className,
+    listClass: cls.spellListClass ?? className,
     spellList: classSpellList(cls),
   };
 }
@@ -359,7 +373,7 @@ export function adjustedSlots(base: number[], bonus: readonly number[]): number[
 export function isMulticlassOption(cls: ClassEntry, edition: SpellbookEdition): boolean {
   return (
     !/sidekick/i.test(englishName(cls)) &&
-    (isFumbleHomebrew(cls) ||
+    (anyEdition(cls) ||
       (!isUaSource(cls.source) && sourceEdition(cls.source) === edition))
   );
 }

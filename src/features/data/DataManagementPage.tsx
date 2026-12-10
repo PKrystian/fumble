@@ -9,6 +9,7 @@ import { useEncounterStore } from '@/features/dm/encounterStore';
 import { useInitiativeStore } from '@/features/initiative/store';
 import { useCharacterStore } from '@/features/character/store';
 import { DdbImportPanel } from './DdbImportPanel';
+import { VttImportPanel } from './VttImportPanel';
 import { Link } from '@/i18n/path';
 import {
   HOMEBREW_KEY,
@@ -356,6 +357,8 @@ export function DataManagementPage() {
       <OfflinePanel />
 
       <DdbImportPanel />
+
+      <VttImportPanel />
 
       {!selection && <ToolBackups onChange={() => setCurrent(readCurrent())} />}
       {selection && (

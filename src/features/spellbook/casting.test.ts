@@ -2,12 +2,15 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { ClassEntry, SpellEntry } from '@/data/compendium/types';
+import { blankForm, formData, type ClassForm } from '@/features/homebrew/forms';
 import {
+  casterAbility,
   castingProfile,
   editionSpells,
   englishName,
   findBookSubclass,
   grantedSpells,
+  isMulticlassOption,
   isSpellcastingClass,
   onSpellList,
   proficiencyBonus,
@@ -28,7 +31,59 @@ const cls = (id: string) => classes.find((item) => item.id === id)!;
 const sub = (classId: string, name: string, source: string) =>
   cls(classId).subclasses.find((item) => item.name === name && item.source === source);
 
+const homebrewClass = (changes: Partial<ClassForm>) =>
+  ({
+    ...formData(
+      {
+        ...(blankForm('class') as ClassForm),
+        name: { en: 'Emberwright' },
+        primaryAbilities: ['wis'],
+        savingThrows: ['wis', 'con'],
+        ...changes,
+      },
+      'en',
+      'en',
+    ),
+    id: 'hb-emberwright',
+    source: 'Homebrew',
+  }) as unknown as ClassEntry;
+
 describe('spellcasting profiles', () => {
+  it('casts with homebrew classes in any edition', () => {
+    const half = homebrewClass({
+      casting: 'half',
+      castingAbility: 'wis',
+      spellList: 'Ranger',
+    });
+    expect(casterAbility(half)).toBe('wis');
+    expect(casterAbility(cls('wizard'))).toBe('int');
+    expect(casterAbility(homebrewClass({}))).toBeUndefined();
+    expect(
+      casterAbility({ ...half, spellcastingAbility: 'luck' } as unknown as ClassEntry),
+    ).toBeUndefined();
+    expect(isSpellcastingClass(half, '2014')).toBe(true);
+    expect(isSpellcastingClass(half, '2024')).toBe(true);
+    expect(isMulticlassOption(half, '2014')).toBe(true);
+    expect(castingProfile(half, undefined, 5, 3, '2024')).toMatchObject({
+      ability: 'wis',
+      saveDc: 14,
+      limit: 6,
+      cantrips: 0,
+      slots: [4, 2, 0, 0, 0, 0, 0, 0, 0],
+      maxSpellLevel: 2,
+      listClass: 'Ranger',
+      pact: null,
+    });
+    const pact = homebrewClass({ casting: 'pact', castingAbility: 'cha', cantrips: 2 });
+    expect(castingProfile(pact, undefined, 11, 0, '2024')).toMatchObject({
+      cantrips: 4,
+      limit: 11,
+      pact: { count: 3, level: 5, magic: false },
+      listClass: 'Wizard',
+    });
+    expect(castingProfile(homebrewClass({}), undefined, 5, 3, '2024')).toBeNull();
+  });
+
   it('computes proficiency, save DC and attack bonus', () => {
     expect([1, 4, 5, 9, 13, 17, 20].map(proficiencyBonus)).toEqual([2, 2, 3, 4, 5, 6, 6]);
     const profile = castingProfile(cls('wizard'), undefined, 5, 4, '2024')!;

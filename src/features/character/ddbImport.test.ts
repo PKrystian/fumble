@@ -191,6 +191,8 @@ describe('D&D Beyond import', () => {
           { definition: { name: 'Odd Shield', armorTypeId: 4 } },
           { definition: { filterType: 'Weapon' } },
           {},
+          { quantity: 5, definition: { name: 'Torch' } },
+          { definition: { name: 'Odd Snack', isConsumable: true } },
         ],
         classSpells: [
           {
@@ -239,7 +241,10 @@ describe('D&D Beyond import', () => {
       expect.not.objectContaining({ baseAc: expect.anything() }),
       expect.objectContaining({ name: '?' }),
       expect.objectContaining({ name: '?', quantity: 1 }),
+      expect.objectContaining({ name: 'Torch', quantity: 5, consumable: true }),
+      expect.objectContaining({ name: 'Odd Snack', consumable: true }),
     ]);
+    expect(character.inventory[0]).not.toHaveProperty('consumable');
     expect(character.inventory[2]).not.toHaveProperty('weapon');
     expect(character.spells.map((spell) => spell.name)).toEqual(['Fire Bolt']);
   });

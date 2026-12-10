@@ -5,6 +5,7 @@ import { useRollStore } from '@/features/dice/rollStore';
 import { useSessionStore } from '@/features/session-log/store';
 import { defaultStatgen } from '@/features/statgen/model';
 import { useStatgenStore } from '@/features/statgen/store';
+import { useLightbox } from '@/features/ui/lightboxStore';
 import { createCharacter, setSpellSlot, type Character } from './model';
 import {
   AbilityScoresPanel,
@@ -183,9 +184,36 @@ describe('character sheet sections', () => {
     fireEvent.change(input, { target: { files: [file] } });
     fireEvent.click(screen.getByText('save crop'));
     expect(currentCharacter().portrait).toBe('data:image/jpeg;base64,x');
-    expect(screen.getByRole('button', { name: 'Change portrait' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'View portrait' }));
+    expect(useLightbox.getState()).toMatchObject({
+      src: 'data:image/jpeg;base64,x',
+      caption: 'Mira',
+    });
+    act(() => useLightbox.getState().close());
+    const pick = vi.spyOn(input, 'click');
+    fireEvent.click(screen.getByRole('button', { name: 'Change portrait' }));
+    expect(pick).toHaveBeenCalled();
+    fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), {
+      target: { value: ' ' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'View portrait' }));
+    expect(useLightbox.getState().caption).toBe('Unnamed');
+    act(() => useLightbox.getState().close());
     fireEvent.click(screen.getByRole('button', { name: 'Remove portrait' }));
     expect(currentCharacter().portrait).toBe('');
+  });
+
+  it('shows the header background behind the identity fields', () => {
+    mount(IdentityHeader, {
+      ...createCharacter('Hero'),
+      className: 'wizard',
+      backdrop: 'data:image/jpeg;base64,b',
+    });
+    const section = screen.getByRole('region', { name: 'Character identity' });
+    expect(section).toHaveClass('sheet-backdrop');
+    expect(section.style.getPropertyValue('--backdrop')).toBe(
+      'url("data:image/jpeg;base64,b")',
+    );
   });
 
   it('adds, edits and removes extra classes for multiclassing', () => {

@@ -49,7 +49,7 @@ export function EncounterTransfer({ monsters, onClose, onTransfer }: Props) {
           ),
         ),
         ...(monster.inLair && monster.combat?.lairActions
-          ? [lairCombatant(t('initiative.lairName', { name: monster.name }))]
+          ? [lairCombatant(t('initiative.lairName', { name: monster.name }), monster.id)]
           : []),
       ]),
     );

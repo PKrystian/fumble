@@ -1,4 +1,4 @@
-import { act, renderHook } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -13,8 +13,11 @@ import {
   useVisibleSpellbookCatalog,
   visibleSpellbookCatalog,
   withFumbleClasses,
+  withHomebrew,
   type SpellbookCatalog,
 } from './catalog';
+import { blankForm, type ClassForm, type SpellForm } from '@/features/homebrew/forms';
+import { useHomebrewStore } from '@/features/homebrew/store';
 import { generatedItems } from './testCatalog';
 
 const mocks = vi.hoisted(() => ({
@@ -57,6 +60,80 @@ describe('spellbook catalog', () => {
     const first = loadSpellbookCatalog('en');
     expect(loadSpellbookCatalog('en')).toBe(first);
     expect((await first).spells.length).toBeGreaterThan(100);
+  });
+
+  it('adds personal homebrew spells to loaded catalogs', async () => {
+    const store = useHomebrewStore.getState();
+    const form = {
+      ...blankForm('spell'),
+      name: { en: 'Ember' },
+      classes: ['Wizard'],
+    } as SpellForm;
+    const id = store.addForm(form, 'en');
+    store.addManual({ category: 'spells', name: 'Notes', subtitle: '', body: '' });
+    const { result } = renderHook(() => useSpellbookCatalog(), { wrapper });
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    const spell = result.current.catalog!.spells.find((entry) => entry.id === id);
+    expect(spell).toMatchObject({ name: 'Ember', level: 1, classes: ['Wizard'] });
+    expect(result.current.catalog!.spells.some((entry) => entry.name === 'Notes')).toBe(
+      false,
+    );
+    const classId = store.addForm(
+      {
+        ...(blankForm('class') as ClassForm),
+        name: { en: 'Emberwright', pl: 'Żarotwórca' },
+        primaryAbilities: ['wis'],
+        savingThrows: ['wis', 'con'],
+        casting: 'full',
+        castingAbility: 'wis',
+      },
+      'en',
+    );
+    store.addSubclass({
+      className: 'Emberwright',
+      parentClassId: classId,
+      name: 'Forge',
+      source: 'HB',
+      features: [],
+    });
+    store.addImported(
+      [
+        {
+          category: 'classes',
+          data: { id: 'broken', name: 'Broken', source: 'HB', srd: false },
+        },
+      ],
+      'en',
+    );
+    await waitFor(() =>
+      expect(result.current.catalog!.classes.some((entry) => entry.id === classId)).toBe(
+        true,
+      ),
+    );
+    expect(
+      result.current.catalog!.classes.find((entry) => entry.id === classId),
+    ).toMatchObject({
+      name: 'Emberwright',
+      spellcastingAbility: 'wis',
+      subclasses: [expect.objectContaining({ name: 'Forge' })],
+    });
+    expect(result.current.catalog!.classes.some((entry) => entry.name === 'Broken')).toBe(
+      false,
+    );
+    expect(
+      result.current.catalog!.localizedClasses.find((entry) => entry.id === classId),
+    ).toMatchObject({ name: 'Emberwright' });
+    const empty = { classes: [], localizedClasses: [], spells: [] };
+    expect(withHomebrew(empty, [], 'en')).toBe(empty);
+    const onlyClass = withHomebrew(
+      empty,
+      useHomebrewStore.getState().entries.filter((entry) => entry.id === classId),
+      'pl',
+    );
+    expect(onlyClass.localizedClasses).toEqual([
+      expect.objectContaining({ name: 'Żarotwórca', subclasses: [] }),
+    ]);
+    useHomebrewStore.setState({ entries: [] });
   });
 
   it('ignores results that arrive after unmounting', async () => {

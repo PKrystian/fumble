@@ -1,5 +1,7 @@
 import type { FeatEntry, ItemEntry, SpellEntry } from '@/data/compendium/types';
 import {
+  BONUS_KEYS,
+  CHARGE_RESETS,
   parseArmorType,
   uid,
   type Character,
@@ -61,6 +63,35 @@ function itemBonuses(body: string): ItemBonuses | undefined {
   return Object.keys(bonuses).length ? bonuses : undefined;
 }
 
+function explicitBonuses(entry: ItemEntry): ItemBonuses | undefined {
+  const bonuses: ItemBonuses = {};
+  for (const key of BONUS_KEYS) {
+    const value = entry.bonuses?.[key];
+    if (Number.isInteger(value) && value! > 0 && value! <= 10) bonuses[key] = value!;
+  }
+  return Object.keys(bonuses).length ? bonuses : undefined;
+}
+
+function explicitCharges(entry: ItemEntry): ItemCharges | undefined {
+  const charges = entry.charges;
+  if (
+    !charges ||
+    !Number.isInteger(charges.max) ||
+    charges.max < 1 ||
+    charges.max > 100 ||
+    !CHARGE_RESETS.includes(charges.reset)
+  )
+    return undefined;
+  return {
+    max: charges.max,
+    used: 0,
+    reset: charges.reset,
+    ...(typeof charges.regain === 'string' && charges.regain
+      ? { regain: charges.regain }
+      : {}),
+  };
+}
+
 export function isProficient(entry: ItemEntry, proficiencies: string): boolean {
   const known = proficiencies.toLowerCase();
   const category = entry.weaponCategory ?? '';
@@ -68,6 +99,31 @@ export function isProficient(entry: ItemEntry, proficiencies: string): boolean {
     (/martial|wojen|wojsk/i.test(category) && /martial|wojen|wojsk/.test(known)) ||
     (/simple|prost/i.test(category) && /simple|prost/.test(known)) ||
     (entry.name.trim() !== '' && known.includes(entry.name.trim().toLowerCase()))
+  );
+}
+
+const CONSUMABLE_TYPES = new Set([
+  'Potion',
+  'Mikstura',
+  'Scroll',
+  'Zwój',
+  'Ammunition',
+  'Amunicja',
+  'Ammunition (Firearm)',
+  'Amunicja (Broń Palna)',
+  'Explosive',
+  'Materiał wybuchowy',
+  'Food and Drink',
+  'Jedzenie i napoje',
+]);
+const GEAR_TYPES = new Set(['Adventuring Gear', 'Ekwipunek podróżny']);
+const CONSUMABLE_GEAR =
+  /^(?:acid|alchemist-s-fire|antitoxin|basic-poison|holy-water|oil|rations|torch|candle)(?:-|$)/;
+
+export function consumableEntry(entry: ItemEntry): boolean {
+  return (
+    CONSUMABLE_TYPES.has(entry.type) ||
+    (GEAR_TYPES.has(entry.type) && CONSUMABLE_GEAR.test(entry.id))
   );
 }
 
@@ -98,14 +154,15 @@ export function itemRow(
   const baseAc = Number.parseInt(entry.ac, 10);
   const body = text(entry);
   const weight = firstNumber(entry.weight ?? '');
-  const charges = itemCharges(body);
-  const bonuses = itemBonuses(body);
+  const charges = explicitCharges(entry) ?? itemCharges(body);
+  const bonuses = explicitBonuses(entry) ?? itemBonuses(body);
   const weapon = weaponStats(entry, proficiencies);
   const weightless =
     /regardless of its contents|niezależnie od (?:jej |jego |swojej )?zawartości/i.test(
       body,
     );
   const container = weightless || /holds up to|can hold|mieści/i.test(body);
+  const consumable = !charges && consumableEntry(entry);
   return {
     id: uid(),
     name: entry.name,
@@ -119,6 +176,7 @@ export function itemRow(
     ...(weight ? { weight } : {}),
     ...(container ? { container } : {}),
     ...(weightless ? { weightless } : {}),
+    ...(consumable ? { consumable } : {}),
     ...(charges ? { charges } : {}),
     ...(bonuses ? { bonuses } : {}),
     ...(weapon ? { weapon } : {}),

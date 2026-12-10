@@ -160,6 +160,8 @@ export interface ItemEntry extends CompendiumEntryBase {
   mastery?: string;
   masteryRefs?: string[];
   variant?: JsonObject;
+  bonuses?: Partial<Record<'ac' | 'attack' | 'damage' | 'save', number>>;
+  charges?: { max: number; reset: 'dawn' | 'long' | 'short' | 'none'; regain?: string };
   entries: Entry[];
 }
 
@@ -211,6 +213,8 @@ export interface ClassEntry extends CompendiumEntryBase {
   table: ClassTable;
   features: ClassFeature[];
   subclasses: ClassSubclass[];
+  spellcastingAbility?: 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha';
+  spellListClass?: string;
 }
 
 export interface ActionEntry extends CompendiumEntryBase {

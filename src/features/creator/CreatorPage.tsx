@@ -2,6 +2,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
+  Dices,
   FilePlus2,
   RotateCcw,
   UserRoundPlus,
@@ -25,7 +26,13 @@ import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
 import { AbilitiesStep, EquipmentStep, NameField, SpellsStep } from './BuildSteps';
 import { useActiveProfile } from '@/features/campaign/store';
-import { campaignCreatorData, loadCreatorData, type CreatorData } from './data';
+import {
+  campaignCreatorData,
+  loadCreatorData,
+  withHomebrewCreatorData,
+  type CreatorData,
+} from './data';
+import { useHomebrewStore } from '@/features/homebrew/store';
 import {
   buildCharacter,
   ISSUE_STEP,
@@ -37,7 +44,10 @@ import {
 } from './model';
 import { BackgroundStep, ClassStep, SpeciesStep } from './OriginSteps';
 import { StepSection } from './parts';
+import { randomDraft, randomName } from './random';
 import { resolve, type Resolved } from './resolve';
+import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
+import { loadNameSets, type NameSet } from '@/features/generators/names';
 import { useCreatorStore } from './store';
 
 const store = () => useCreatorStore.getState();
@@ -173,21 +183,56 @@ function Review({
           {t('creator.details.ready')}
         </p>
       )}
+      {resolved.warnings.length > 0 && (
+        <div className="notice flex flex-col gap-2">
+          <p className="font-semibold">{t('creator.warnings.title')}</p>
+          <ul className="flex flex-col gap-1">
+            {resolved.warnings.map((warning) => (
+              <li
+                key={`${warning.kind}-${'skill' in warning ? warning.skill : ''}-${warning.step}`}
+                className="flex flex-wrap items-center gap-2"
+              >
+                <span>
+                  {t(`creator.warnings.${warning.kind}`, {
+                    ...('skill' in warning
+                      ? { skill: t(`character.sheet.skillNames.${warning.skill}`) }
+                      : {}),
+                    ...('ability' in warning
+                      ? { ability: t(`character.sheet.abilities.${warning.ability}`) }
+                      : {}),
+                    ...('score' in warning ? { score: warning.score } : {}),
+                    ...(clsPair ? { name: clsPair.local.name } : {}),
+                  })}
+                </span>
+                <Button size="sm" variant="ghost" onClick={() => onGo(warning.step)}>
+                  {t('creator.details.fix', { step: t(`creator.steps.${warning.step}`) })}
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <p className="text-xs text-ink-400">{t('creator.details.later')}</p>
     </StepSection>
   );
 }
 
 export function CreatorPage() {
-  const { t } = useT();
+  const { t, locale } = useT();
   useSeo(t('seo.pageTitles.creator'), t('seo.pageDescriptions.creator'));
   const draft = useCreatorStore((state) => state.draft);
-  const { status, data, retry } = useLocalizedData(loadCreatorData);
+  const { status, data: loaded, retry } = useLocalizedData(loadCreatorData);
+  const homebrew = useHomebrewStore((state) => state.entries);
+  const data = useMemo(
+    () => (loaded ? withHomebrewCreatorData(loaded, homebrew, locale) : null),
+    [loaded, homebrew, locale],
+  );
   const navigate = useNavigate();
   const body = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
   const resolved = useMemo(() => (data ? resolve(data, draft) : null), [data, draft]);
   const profile = useActiveProfile();
+  const visible = useFumbleVisible();
   const choices = useMemo(
     () => (data ? campaignCreatorData(data, profile, draft) : null),
     [data, profile, draft],
@@ -203,6 +248,25 @@ export function CreatorPage() {
   const go = (step: Step) => {
     moved.current = true;
     store().edit({ step });
+  };
+
+  const randomize = async () => {
+    if (
+      (draft.classId || draft.backgroundId || draft.speciesId || draft.name) &&
+      !(await confirmDialog(t('creator.randomConfirm'), {
+        confirmLabel: t('creator.random'),
+        initialFocus: 'cancel',
+      }))
+    )
+      return;
+    const next = randomDraft(choices!, { rng: Math.random, level: draft.level, visible });
+    const species = choices!.species.find((pair) => pair.id === next.speciesId);
+    const sets = await loadNameSets(locale).catch((): NameSet[] => []);
+    moved.current = true;
+    store().edit({
+      ...next,
+      name: species ? randomName(sets, species.en.name, Math.random) : '',
+    });
   };
 
   const restart = async () => {
@@ -273,6 +337,9 @@ export function CreatorPage() {
           <p className="page-description">{t('creator.description')}</p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Button disabled={!choices} onClick={() => void randomize()}>
+            <Dices size={16} aria-hidden="true" /> {t('creator.random')}
+          </Button>
           <Button onClick={() => void restart()}>
             <RotateCcw size={16} aria-hidden="true" /> {t('creator.restart')}
           </Button>

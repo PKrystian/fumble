@@ -220,7 +220,7 @@ function CharacterSheetBody({
   };
 
   return (
-    <div className="page-shell page-shell-wide">
+    <div className="page-shell page-shell-wide" data-accent={character.accent}>
       <Link to="/character" className="back-link">
         <ArrowLeft size={16} aria-hidden="true" /> {t('character.list.title')}
       </Link>

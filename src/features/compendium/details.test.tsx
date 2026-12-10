@@ -512,6 +512,32 @@ describe('compendium detail renderers', () => {
     expect(typeTableView.getByText('I')).toBeVisible();
   });
 
+  it('shows homebrew item bonuses and charges', () => {
+    const item = (changes: object) =>
+      ({ ...normalize.normalizeItem(base), ...changes }) as never;
+    const view = show(
+      <ItemDetail
+        item={item({
+          bonuses: { ac: 1, attack: 2, damage: 2, save: 1 },
+          charges: { max: 7, reset: 'dawn', regain: '1d6+1' },
+        })}
+      />,
+    );
+    expect(
+      screen.getByText(
+        '+1 Armor Class, +2 attack rolls, +2 damage rolls, +1 saving throws',
+      ),
+    ).toBeVisible();
+    expect(screen.getByText(/7, regains/)).toHaveTextContent('7, regains 1d6+1 at dawn');
+    view.unmount();
+    const ret = show(<ItemDetail item={item({ charges: { max: 3, reset: 'long' } })} />);
+    expect(screen.getByText('3, all return after a Long Rest')).toBeVisible();
+    expect(screen.queryByText('Bonuses:')).toBeNull();
+    ret.unmount();
+    show(<ItemDetail item={item({ charges: { max: 2, reset: 'none' } })} />);
+    expect(screen.getByText('Charges:').parentElement).toHaveTextContent('Charges: 2');
+  });
+
   it('renders populated monster, item, table and vehicle fields', () => {
     const monster = normalize.normalizeMonster({
       ...base,

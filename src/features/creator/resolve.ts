@@ -16,9 +16,11 @@ import {
   emptyCustom,
   finalScores,
   issues,
+  warnings,
   type CreatorDraft,
   type CreatorEntries,
   type Issue,
+  type Warning,
 } from './model';
 
 export interface Resolved extends CreatorEntries {
@@ -31,6 +33,13 @@ export interface Resolved extends CreatorEntries {
   scores: Record<AbilityKey, number | null>;
   profile: CastingProfile | null;
   issues: Issue[];
+  warnings: Warning[];
+}
+
+const REPEATABLE = /\brepeatable\b|\bpowtarzaln/i;
+
+export function repeatableFeat(pair: Pair<FeatEntry> | undefined): boolean {
+  return Boolean(pair && REPEATABLE.test(JSON.stringify(pair.en.entries ?? [])));
 }
 
 export function resolve(data: CreatorData, draft: CreatorDraft): Resolved {
@@ -63,6 +72,7 @@ export function resolve(data: CreatorData, draft: CreatorDraft): Resolved {
   };
   const bonusAbilities = (entries.builderBackground?.abilities ?? []) as AbilityKey[];
   const scores = finalScores(draft, bonusAbilities);
+  const profile = casting(entries, draft.level, scores);
   return {
     ...entries,
     clsPair,
@@ -72,7 +82,10 @@ export function resolve(data: CreatorData, draft: CreatorDraft): Resolved {
     backgroundFeatPair: custom ? customFeat : undefined,
     bonusAbilities,
     scores,
-    profile: casting(entries, draft.level, scores),
+    profile,
     issues: issues(draft, entries),
+    warnings: warnings(draft, entries, scores, profile, (id) =>
+      repeatableFeat(data.originFeats.find((pair) => pair.id === id)),
+    ),
   };
 }

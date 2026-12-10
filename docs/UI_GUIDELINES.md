@@ -278,9 +278,26 @@ with equal thickness on every side.
   to 5 MB, adds a new character, links to its sheet, and lists what could not be matched
   (unknown class, species, or background stay as text). The starting class becomes the
   main class and every other class becomes a multiclass row with its level and subclass;
-  spell slots follow the multiclass table.
+  spell slots follow the multiclass table. Import from Foundry VTT or Roll20 follows it
+  with the same text box, file button, result, and warnings: it recognizes a Foundry VTT
+  dnd5e actor export or a Roll20 character JSON (5e sheet attributes, as Fumble exports
+  them) and matches class, subclass, species, background, feats, spells, and items
+  against the Compendium in the current language. Matched items get their Compendium
+  stats; the rest stay as text.
   Personal Homebrew keeps
   its own import and export for exchanging content.
+- The Homebrew editor offers rules forms for spells, items, feats, species,
+  backgrounds, and classes next to the plain compendium entry and the subclass. A rules form shows the language buttons first. In the
+  base language it lists the rules fields (selects, checkboxes in bordered groups, number
+  fields with a hint below the field) and then the texts; in another language it shows only
+  the name and texts, with the base text as the placeholder. Saving writes the entry in
+  every language, and an entry made with a form opens in the same form, not as JSON.
+- Repeating parts of a rules form, such as species traits, are bordered groups with a
+  numbered legend and a danger icon button to remove them, plus an Add button below the
+  last group. Lists with a required count (three ability scores, two skills) are checkbox
+  groups; the count is named in the legend and checked when saving.
+- The character creator lists personal Homebrew species and backgrounds with the core
+  options, without the More options toggle.
 - Tool pages show the saved status as text. Recovery actions (retry, current-memory
   download, original download, reload, explicit replacement) appear only while saving
   failed, the stored data is unreadable, or another tab changed it, with a link to Data
@@ -599,7 +616,11 @@ with equal thickness on every side.
   for none) and keep uses already spent up to the new count. The Bestiary preview offers
   Fight in its lair when the lair changes the counts or adds lair actions. Lair entries
   show a Lair actions badge and the initiative 20 rule instead of hit points, armor class,
-  conditions, and effects.
+  conditions, and effects. They always come after other combatants on the same count, so
+  they get no tie buttons next to them. An entry made from a Bestiary creature or an
+  encounter keeps the creature id and has a Show lair actions button with the creature's
+  lair actions from the Bestiary; the text opens on its own when the entry's turn comes.
+  Add lair actions next to Add from roster adds a plain entry for homebrew or custom lairs.
 - Area effect opens a dialog with the effect name, damage (a number, or dice rolled into
   the shared roll dock), a saving throw select with No saving throw, the DC (required to
   roll saves), and Half damage on a successful save. Targets are unchecked checkboxes,
@@ -658,6 +679,16 @@ with equal thickness on every side.
   date, names, and counts. Import duplicates as copies unless the user explicitly selects
   replacement. Apply a panel layout from a file only after opting in. Full Fumble backups
   can restore characters without touching other data.
+- The portrait opens full size in the shared image viewer; a small Change portrait
+  button at its lower right picks a new image (cropped square, 640 px) and the one at
+  the upper right removes it. Without a portrait the frame adds one.
+- Character Settings has Sheet appearance: an accent color radio group (Blue, the
+  default, plus Green, Red, Violet, Gold, and Teal) and a header background image
+  (cropped 4:1, 1200 px). The sheet page sets `data-accent`, which swaps the `arcane`
+  color tokens for the whole page in both themes; each preset keeps the arcane contrast
+  pairs. The header background sits behind the identity panel under an ink overlay
+  (`.sheet-backdrop`) so the fields stay readable. Both live on the character and travel
+  with its exports.
 - A character can link one spellbook in the Spells tab, pick an existing book, or create
   one from its class, subclass, levels, and spellcasting modifier. While linked, the book
   is the source of the spells picked from the Compendium: adding, removing, and preparing
@@ -725,6 +756,11 @@ with equal thickness on every side.
   15 and coin weight (50 coins per pound) and warns above capacity. Dawn restores dawn
   charges, rolling the regain dice when set, and announces what it restored; the DM
   screen party widget offers the same for every party character.
+- Consumable items show a small Use button (named Use one and the item) that lowers the
+  quantity by one and is disabled at zero. Items from the Compendium are consumable when
+  they are potions, scrolls, ammunition, explosives, food, or single-use gear such as
+  torches, oil, acid, and rations, unless they have charges; D&D Beyond imports keep their
+  consumable flag. Details has a checkbox to turn it on or off for any item.
 - Item bonuses apply only while the item is equipped and, if it needs attunement,
   attuned: Armor Class and saving throws for the character, attack and damage for that
   weapon. Adding an item from the Compendium reads weight, weapon stats, charges, regain
@@ -833,6 +869,15 @@ with equal thickness on every side.
   increase choice appears once three abilities are chosen. The created character keeps the
   background name as text, the tool, a feature with the description, and the feat with its
   id. Switching to another background keeps the custom draft.
+- Below the missing choices, the review shows a "Worth checking" notice for choices that are
+  allowed but likely mistakes: the same skill twice, the background Origin feat taken again
+  when it is not repeatable, a main class ability below 13, a spellcasting ability below 13,
+  and Constitution below 10. Each item has a button to its step; it never blocks Create.
+- Random character in the creator header fills every step from the visible content: class
+  (and subclass from level 3), background with increases for the class's main abilities,
+  species without repeated skills, the suggested standard array, equipment, languages,
+  spells, and a name from the species name table. It keeps the level and opens the review.
+  When the draft already has a class, background, species, or name, it asks first.
 
 ### Reading settings
 

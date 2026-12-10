@@ -9,7 +9,7 @@ import { Button, Select, TextInput } from '@/features/ui/primitives';
 import { Link } from '@/i18n/path';
 import { useT } from '@/i18n/useT';
 import {
-  CASTER_ABILITIES,
+  casterAbility,
   englishName,
   isMulticlassOption,
   isSpellcastingClass,
@@ -59,7 +59,7 @@ function MulticlassRow({
   const subclassId = useId();
   const errorId = useId();
   const selected = catalog.classes.find((cls) => cls.id === entry.classId);
-  const ability = selected ? CASTER_ABILITIES[englishName(selected)] : undefined;
+  const ability = selected ? casterAbility(selected) : undefined;
   const options = catalog.classes
     .filter(
       (cls) =>
@@ -220,7 +220,7 @@ export function SpellbookDialog({
   const classValid = classOptions.some((option) => option.id === form.classId);
   const subclassValid =
     !thirdCaster || subclassOptions.some((option) => option.value === form.subclass);
-  const ability = CASTER_ABILITIES[className];
+  const ability = selectedClass ? casterAbility(selectedClass) : undefined;
   const profile = bookContext(catalog, form).profile;
   const total = characterLevel(form);
   const taken = new Set([form.classId, ...form.multiclass.map((entry) => entry.classId)]);

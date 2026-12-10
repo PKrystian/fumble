@@ -10,14 +10,31 @@ import type {
   SpeciesEntry,
   SpellEntry,
 } from '@/data/compendium/types';
-import type { BuilderData } from '@/data/transform/builder';
+import type {
+  BuilderBackground,
+  BuilderClass,
+  BuilderData,
+  BuilderSpecies,
+} from '@/data/transform/builder';
 import { getCategory } from '@/features/compendium/categories';
 import { cachedLoader } from '@/features/generators/useLocalizedData';
-import { loadSpellbookCatalog } from '@/features/spellbook/catalog';
+import { homebrewSpells, loadSpellbookCatalog } from '@/features/spellbook/catalog';
+import {
+  homebrewSubclassesFor,
+  homebrewToItem,
+  type HomebrewEntry,
+  type HomebrewImportedEntry,
+} from '@/features/homebrew/store';
 import { editionSpells } from '@/features/spellbook/casting';
 import { allowsEntry, type CampaignProfile } from '@/features/campaign/model';
 import type { Locale } from '@/i18n/locales';
-import type { CreatorDraft } from './model';
+import { parseCustomItems, type CreatorDraft } from './model';
+import {
+  BACKGROUND_OPTION_B_GOLD,
+  type BackgroundForm,
+  type ClassForm,
+  type SpeciesForm,
+} from '@/features/homebrew/forms';
 
 export interface Pair<T> {
   id: string;
@@ -125,5 +142,153 @@ export function campaignCreatorData(
     species: pairs(data.species),
     originFeats: pairs(data.originFeats),
     spells: data.spells.filter(allowed),
+  };
+}
+
+function homebrewPairs<T extends CompendiumEntryBase>(
+  entries: HomebrewEntry[],
+  category: string,
+  locale: Locale,
+): Array<Pair<T> & { form: HomebrewImportedEntry['form'] }> {
+  return entries
+    .filter(
+      (entry): entry is HomebrewImportedEntry =>
+        entry.kind === 'imported' && entry.category === category,
+    )
+    .map((entry) => ({
+      id: entry.id,
+      en: homebrewToItem(entry, 'en', entries),
+      local: homebrewToItem(entry, locale, entries),
+      form: entry.form,
+    }))
+    .filter((pair) => !pair.en._manual)
+    .map((pair) => pair as unknown as Pair<T> & { form: HomebrewImportedEntry['form'] });
+}
+
+function speciesBuilder(form: SpeciesForm): BuilderSpecies {
+  return {
+    skills: form.skillChoices ? { count: form.skillChoices, from: null } : null,
+    originFeat: form.originFeat,
+    lineages: [],
+    spells: [],
+  };
+}
+
+function classBuilder(
+  form: ClassForm,
+  items: ReadonlyMap<string, ItemEntry>,
+): BuilderClass {
+  return {
+    skills: form.skillCount
+      ? {
+          count: form.skillCount,
+          from: form.skillOptions.length ? form.skillOptions : null,
+        }
+      : null,
+    spellcastingAbility: form.casting === 'none' ? null : form.castingAbility,
+    cantrips: null,
+    prepared: null,
+    equipment: [
+      { key: 'A', items: parseCustomItems(form.equipment, items), gp: form.gold },
+      { key: 'B', items: [], gp: form.goldB },
+    ],
+  };
+}
+
+function backgroundBuilder(
+  form: BackgroundForm,
+  items: ReadonlyMap<string, ItemEntry>,
+): BuilderBackground {
+  return {
+    abilities: form.abilities,
+    feat: form.feat,
+    featLabel: '',
+    skills: form.skills,
+    equipment: [
+      { key: 'A', items: parseCustomItems(form.equipment, items), gp: form.gold },
+      { key: 'B', items: [], gp: BACKGROUND_OPTION_B_GOLD },
+    ],
+  };
+}
+
+export function withHomebrewCreatorData(
+  data: CreatorData,
+  entries: HomebrewEntry[],
+  locale: Locale,
+): CreatorData {
+  const feats = homebrewPairs<FeatEntry>(entries, 'feats', locale).filter(
+    (pair) => pair.en.category === 'Origin',
+  );
+  const species = homebrewPairs<SpeciesEntry>(entries, 'species', locale);
+  const backgrounds = homebrewPairs<BackgroundEntry>(
+    entries,
+    'backgrounds',
+    locale,
+  ).flatMap((pair) =>
+    pair.form?.kind === 'background' ? [{ ...pair, form: pair.form }] : [],
+  );
+  const withSubclasses = (cls: ClassEntry) => ({
+    ...cls,
+    subclasses: [...cls.subclasses, ...homebrewSubclassesFor(entries, cls)],
+  });
+  const classes = homebrewPairs<ClassEntry>(entries, 'classes', locale).flatMap((pair) =>
+    pair.form?.kind === 'class'
+      ? [
+          {
+            id: pair.id,
+            en: withSubclasses(pair.en),
+            local: withSubclasses(pair.local),
+            form: pair.form,
+          },
+        ]
+      : [],
+  );
+  const spells = homebrewSpells(entries, locale);
+  if (
+    !feats.length &&
+    !species.length &&
+    !backgrounds.length &&
+    !classes.length &&
+    !spells.length
+  )
+    return data;
+  const collator = new Intl.Collator(locale);
+  const sorted = <T extends CompendiumEntryBase>(list: Pair<T>[]) =>
+    list.sort((a, b) => collator.compare(a.local.name, b.local.name));
+  const strip = <T extends CompendiumEntryBase>({ id, en, local }: Pair<T>): Pair<T> => ({
+    id,
+    en,
+    local,
+  });
+  return {
+    ...data,
+    builder: {
+      ...data.builder,
+      classes: {
+        ...data.builder.classes,
+        ...Object.fromEntries(
+          classes.map((pair) => [pair.id, classBuilder(pair.form, data.items)]),
+        ),
+      },
+      species: {
+        ...data.builder.species,
+        ...Object.fromEntries(
+          species.flatMap((pair) =>
+            pair.form?.kind === 'species' ? [[pair.id, speciesBuilder(pair.form)]] : [],
+          ),
+        ),
+      },
+      backgrounds: {
+        ...data.builder.backgrounds,
+        ...Object.fromEntries(
+          backgrounds.map((pair) => [pair.id, backgroundBuilder(pair.form, data.items)]),
+        ),
+      },
+    },
+    classes: sorted([...data.classes, ...classes.map(strip)]),
+    originFeats: sorted([...data.originFeats, ...feats.map(strip)]),
+    species: sorted([...data.species, ...species.map(strip)]),
+    backgrounds: sorted([...data.backgrounds, ...backgrounds.map(strip)]),
+    spells: [...data.spells, ...spells],
   };
 }

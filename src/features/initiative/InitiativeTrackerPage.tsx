@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Castle,
   ChevronLeft,
   ChevronRight,
   Dices,
@@ -22,7 +23,8 @@ import { InitiativeDialog } from './InitiativeDialog';
 import { InitiativeRollDialog } from './InitiativeRollDialog';
 import { PlayerScreenControls } from './PlayerScreenControls';
 import { CharacterPicker, CombatantPicker } from './InitiativePickers';
-import { INITIATIVE_KEY, sortCombatants } from './model';
+import { INITIATIVE_KEY, sortCombatants, tied } from './model';
+import { lairCombatant } from './monsterCombatant';
 import { useInitiativeStore } from './store';
 
 export function InitiativeTrackerPage() {
@@ -185,10 +187,19 @@ export function InitiativeTrackerPage() {
           <h2 className="section-title" id="initiative-add-title">
             {t('initiative.addTitle')}
           </h2>
-          <Button onClick={() => setDialog('roster')} disabled={blocked}>
-            <UserPlus size={16} aria-hidden="true" />
-            {t('initiative.addFromRoster')}
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              onClick={() => addCombatant(lairCombatant(t('initiative.lairManualName')))}
+              disabled={blocked}
+            >
+              <Castle size={16} aria-hidden="true" />
+              {t('initiative.addLair')}
+            </Button>
+            <Button onClick={() => setDialog('roster')} disabled={blocked}>
+              <UserPlus size={16} aria-hidden="true" />
+              {t('initiative.addFromRoster')}
+            </Button>
+          </div>
         </div>
         <details
           className={panelClass('space-y-4 p-4')}
@@ -272,8 +283,8 @@ export function InitiativeTrackerPage() {
                 row={row}
                 active={row.id === turnId}
                 blocked={blocked}
-                moveUp={sorted[index - 1]?.initiative === row.initiative}
-                moveDown={sorted[index + 1]?.initiative === row.initiative}
+                moveUp={tied(row, sorted[index - 1])}
+                moveDown={tied(row, sorted[index + 1])}
                 rowRef={(element) => {
                   if (element) rowHeadings.current.set(row.id, element);
                   else rowHeadings.current.delete(row.id);

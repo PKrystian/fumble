@@ -1,5 +1,6 @@
 import {
   ABILITY_KEYS,
+  ACCENTS,
   BONUS_KEYS,
   COMPANION_KINDS,
   CHARGE_RESETS,
@@ -77,6 +78,7 @@ const inventoryItem: Check = shape({
   containerId: optional(text),
   container: optional(boolean),
   weightless: optional(boolean),
+  consumable: optional(boolean),
   charges: optional(
     shape({
       max: number,
@@ -137,6 +139,8 @@ const characterFields: Record<string, Check> = {
   species: text,
   background: text,
   portrait: text,
+  accent: optional(oneOf(...ACCENTS)),
+  backdrop: optional(text),
   role: optional(oneOf('party', 'dm')),
   folder: isFolder,
   tags: isTagList,
