@@ -72,7 +72,12 @@ export function BestiaryInitiativeAction({
                 .addCombatants([
                   data,
                   ...(inLair && combat.lairActions
-                    ? [lairCombatant(t('initiative.lairName', { name: data.name }))]
+                    ? [
+                        lairCombatant(
+                          t('initiative.lairName', { name: data.name }),
+                          monster.id,
+                        ),
+                      ]
                     : []),
                 ]);
               if (added) {

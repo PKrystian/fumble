@@ -309,6 +309,7 @@ describe('initiative form', () => {
     const user = userEvent.setup();
     const onAdded = vi.fn();
     const monster = {
+      id: 'lich',
       name: 'Lich',
       initiative: '+7 (17)',
       dex: 16,
@@ -336,7 +337,7 @@ describe('initiative form', () => {
     expect(onAdded).toHaveBeenCalled();
     expect(useInitiativeStore.getState().combatants).toMatchObject([
       { name: 'Lich', legendary: { max: 4, used: 0 }, resistance: { max: 5, used: 0 } },
-      { name: 'Lair actions: Lich', initiative: 20, lair: true },
+      { name: 'Lair actions: Lich', initiative: 20, lair: true, lairOf: 'lich' },
     ]);
   });
 
@@ -616,7 +617,7 @@ describe('encounter initiative', () => {
     expect(useInitiativeStore.getState().combatants).toMatchObject([
       { name: 'Lich 1', legendary: { max: 3, used: 0 }, resistance: { max: 3, used: 0 } },
       { name: 'Lich 2', legendary: { max: 3, used: 0 } },
-      { name: 'Lair actions: Lich', initiative: 20, lair: true },
+      { name: 'Lair actions: Lich', initiative: 20, lair: true, lairOf: 'lich-mm' },
     ]);
   });
 });

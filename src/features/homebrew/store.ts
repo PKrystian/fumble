@@ -14,6 +14,7 @@ import {
   isHomebrewDescription,
   isHomebrewFeature,
 } from './validateImported';
+import { formEntryParts, normalizeForm, type HomebrewForm } from './forms';
 
 export interface HomebrewTranslation {
   name: string;
@@ -49,6 +50,8 @@ export interface HomebrewImportedEntry {
   data: CompendiumEntryBase & Record<string, unknown>;
   translations?: Partial<Record<Locale, CompendiumEntryBase & Record<string, unknown>>>;
   createdAt: number;
+
+  form?: HomebrewForm;
 }
 
 export interface HomebrewSubclassEntry {
@@ -215,6 +218,7 @@ function isImportedEntry(value: unknown): value is HomebrewImportedEntry {
   )
     return false;
   if (value.ua !== undefined && typeof value.ua !== 'boolean') return false;
+  if (value.form !== undefined && !normalizeForm(value.form)) return false;
   if (value.translations !== undefined) {
     if (!isRecord(value.translations)) return false;
     for (const [locale, translation] of Object.entries(value.translations)) {
@@ -395,6 +399,8 @@ interface HomebrewState {
   updateImported: (id: string, patch: ImportedPatch) => boolean;
   addSubclass: (input: SubclassInput) => string;
   updateSubclass: (id: string, input: SubclassInput) => boolean;
+  addForm: (form: HomebrewForm, baseLocale: Locale) => string;
+  updateForm: (id: string, form: HomebrewForm, baseLocale: Locale) => boolean;
   addImported: (
     list: Array<{ category: CompendiumCategoryId; data: CompendiumEntryBase }>,
     baseLocale: Locale,
@@ -688,6 +694,41 @@ export function createHomebrewStore() {
         update(id, 'manual', (entry) => ({ ...entry, ...patch })),
       updateImported: (id, patch) =>
         update(id, 'imported', (entry) => ({ ...entry, ...patch })),
+      addForm: (form, baseLocale) => {
+        const parts = formEntryParts(form, baseLocale, '');
+        const id = makeId(parts.name);
+        const { data, translations } = formEntryParts(form, baseLocale, id);
+        return append([
+          {
+            kind: 'imported',
+            id,
+            category: parts.category,
+            name: parts.name,
+            baseLocale,
+            data,
+            translations,
+            createdAt: Date.now(),
+            form,
+          },
+        ])
+          ? id
+          : '';
+      },
+      updateForm: (id, form, baseLocale) =>
+        update(id, 'imported', (entry) => {
+          const parts = formEntryParts(form, baseLocale, entry.id);
+          const updated: HomebrewImportedEntry = {
+            ...entry,
+            category: parts.category,
+            name: parts.name,
+            baseLocale,
+            data: parts.data,
+            translations: parts.translations,
+            form,
+          };
+          delete updated.ua;
+          return updated;
+        }),
       addSubclass: (input) => {
         const id = makeId(input.name);
         return append([

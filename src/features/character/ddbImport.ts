@@ -8,6 +8,7 @@ import type {
 } from '@/data/compendium/types';
 import { sourceEdition } from '@/data/compendium/sources';
 import { castingProfile } from '@/features/spellbook/casting';
+import { consumableEntry } from './compendiumRows';
 import { subclassKey } from './compendiumSync';
 import { combinedCasting, slotsFromProfile } from './levelUp';
 import {
@@ -46,16 +47,16 @@ export interface DdbResult {
   warnings: DdbWarning[];
 }
 
-type Raw = Record<string, unknown>;
+export type Raw = Record<string, unknown>;
 
-const record = (value: unknown): value is Raw =>
+export const record = (value: unknown): value is Raw =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 const list = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
-const records = (value: unknown): Raw[] => list(value).filter(record);
-const str = (value: unknown): string => (typeof value === 'string' ? value : '');
-const num = (value: unknown): number | null =>
+export const records = (value: unknown): Raw[] => list(value).filter(record);
+export const str = (value: unknown): string => (typeof value === 'string' ? value : '');
+export const num = (value: unknown): number | null =>
   typeof value === 'number' && Number.isFinite(value) ? value : null;
-const child = (value: unknown, key: string): Raw =>
+export const child = (value: unknown, key: string): Raw =>
   record(value) && record(value[key]) ? value[key] : {};
 
 const ABILITY_BY_ID: Record<number, AbilityKey> = {
@@ -152,7 +153,7 @@ export function readDdbJson(text: string): Raw | null {
   }
 }
 
-function byName<T extends { name: string; englishName?: string; source: string }>(
+export function byName<T extends { name: string; englishName?: string; source: string }>(
   entries: T[],
   name: string,
 ): T | undefined {
@@ -269,6 +270,9 @@ function inventory(data: Raw, items: ItemEntry[]): InventoryItem[] {
       ...(entry.isAttuned === true ? { attuned: true } : {}),
       ...(weight ? { weight } : {}),
       ...(definition.isContainer === true ? { container: true } : {}),
+      ...(definition.isConsumable === true || (match && consumableEntry(match))
+        ? { consumable: true }
+        : {}),
       ...(armorType ? { armorType } : {}),
       ...(armorType && baseAc !== null ? { baseAc } : {}),
       ...(weapon ? { weapon } : {}),
@@ -339,6 +343,69 @@ export interface DdbLabels {
   feat: string;
 }
 
+export interface ImportedClass {
+  name: string;
+  subclass: string;
+  level: number;
+  id?: string;
+}
+
+export function importClasses(classes: ClassEntry[], list: ImportedClass[]) {
+  const total = Math.min(
+    20,
+    Math.max(
+      1,
+      list.reduce((sum, entry) => sum + entry.level, 0),
+    ),
+  );
+  const matched = list.map((entry) => {
+    const key = (entry.id ?? entry.name).trim().toLowerCase();
+    const found = classes.find((cls) => cls.id === key) ?? byName(classes, entry.name);
+    const sub =
+      found && entry.subclass ? byName(found.subclasses, entry.subclass) : undefined;
+    return { entry, cls: found, subclass: sub };
+  });
+  const casters = matched.flatMap((item) => (item.cls ? [item] : []));
+  const profile = casters
+    .map((item) =>
+      castingProfile(
+        item.cls!,
+        item.subclass,
+        item.entry.level,
+        0,
+        sourceEdition(item.cls!.source),
+        total,
+      ),
+    )
+    .find(Boolean);
+  const slots = combinedCasting(
+    casters.map((item) => ({
+      cls: item.cls!,
+      subclass: item.subclass,
+      level: item.entry.level,
+      modifier: 0,
+    })),
+    total,
+  );
+  const [first] = matched;
+  return {
+    level: total,
+    unmatched: matched.some((item) => !item.cls),
+    className: first?.cls?.id ?? first?.entry.name ?? '',
+    subclass: first?.subclass
+      ? subclassKey(first.subclass)
+      : (first?.entry.subclass ?? ''),
+    multiclass: matched.slice(1).map((item) => ({
+      id: uid(),
+      className: item.cls?.id ?? item.entry.name,
+      subclass: item.subclass ? subclassKey(item.subclass) : item.entry.subclass,
+      level: item.entry.level,
+    })),
+    spellcastingAbility: profile?.ability ?? null,
+    spellSlots: slots ? slotsFromProfile(slots, []) : [],
+  };
+}
+
 export function fromDdb(data: Raw, catalog: DdbCatalog, labels: DdbLabels): DdbResult {
   const warnings: DdbWarning[] = [];
   const classes = records(data.classes)
@@ -355,28 +422,9 @@ export function fromDdb(data: Raw, catalog: DdbCatalog, labels: DdbLabels): DdbR
     (a, b) => Number(b.starting) - Number(a.starting) || b.level - a.level,
   );
   const primary = ordered[0] ?? null;
-  const total = Math.min(
-    20,
-    Math.max(
-      1,
-      classes.reduce((sum, entry) => sum + entry.level, 0),
-    ),
-  );
-  const matched = ordered.map((entry) => {
-    const found = byName(catalog.classes, entry.name);
-    const sub =
-      found && entry.subclass ? byName(found.subclasses, entry.subclass) : undefined;
-    return { entry, cls: found, subclass: sub };
-  });
-  if (matched.some((item) => !item.cls)) warnings.push('class');
-  const cls = matched[0]?.cls;
-  const subclass = matched[0]?.subclass;
-  const multiclass = matched.slice(1).map((item) => ({
-    id: uid(),
-    className: item.cls?.id ?? item.entry.name,
-    subclass: item.subclass ? subclassKey(item.subclass) : item.entry.subclass,
-    level: item.entry.level,
-  }));
+  const setup = importClasses(catalog.classes, ordered);
+  if (setup.unmatched) warnings.push('class');
+  const total = setup.level;
   const race = child(data, 'race');
   const speciesName = str(race.baseRaceName) || str(race.fullName);
   const species =
@@ -427,35 +475,13 @@ export function fromDdb(data: Raw, catalog: DdbCatalog, labels: DdbLabels): DdbR
   const castingAbility = primary?.ability
     ? (ABILITY_BY_ID[primary.ability] ?? null)
     : null;
-  const casters = matched.flatMap((item) => (item.cls ? [item] : []));
-  const profile = casters
-    .map((item) =>
-      castingProfile(
-        item.cls!,
-        item.subclass,
-        item.entry.level,
-        0,
-        sourceEdition(item.cls!.source),
-        total,
-      ),
-    )
-    .find(Boolean);
-  const slots = combinedCasting(
-    casters.map((item) => ({
-      cls: item.cls!,
-      subclass: item.subclass,
-      level: item.entry.level,
-      modifier: 0,
-    })),
-    total,
-  );
   const deathSaves = child(data, 'deathSaves');
   const character: Character = {
     ...base,
-    className: cls?.id ?? primary?.name ?? '',
-    subclass: subclass ? subclassKey(subclass) : (primary?.subclass ?? ''),
+    className: setup.className,
+    subclass: setup.subclass,
     level: total,
-    multiclass,
+    multiclass: setup.multiclass,
     species: species?.id ?? speciesName,
     background: background?.id ?? backgroundName,
     abilities,
@@ -480,8 +506,8 @@ export function fromDdb(data: Raw, catalog: DdbCatalog, labels: DdbLabels): DdbR
     },
     inspiration: data.inspiration === true,
     xp: clampXp(num(data.currentXp) ?? xpForLevel(total)),
-    spellcastingAbility: profile?.ability ?? castingAbility,
-    spellSlots: slots ? slotsFromProfile(slots, []) : [],
+    spellcastingAbility: setup.spellcastingAbility ?? castingAbility,
+    spellSlots: setup.spellSlots,
     spells: knownSpells,
     currency: {
       cp: coin('cp'),

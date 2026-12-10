@@ -1,5 +1,13 @@
-import { useMemo, useRef, useState } from 'react';
-import { ChevronDown, ChevronRight, RotateCcw, Send, UserRound, X } from 'lucide-react';
+import { useMemo, useRef, useState, type CSSProperties } from 'react';
+import {
+  ChevronDown,
+  ChevronRight,
+  ImageUp,
+  RotateCcw,
+  Send,
+  UserRound,
+  X,
+} from 'lucide-react';
 import { useSessionStore } from '@/features/session-log/store';
 import { getCategory } from '@/features/compendium/categories';
 import { useCategoryItems } from '@/features/compendium/useCategoryItems';
@@ -7,6 +15,7 @@ import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
 import { sourceRank } from '@/data/compendium/sources';
 import type { ClassSubclass } from '@/data/compendium/types';
 import { ImageCropperModal } from '@/features/ui/ImageCropperModal';
+import { useLightbox } from '@/features/ui/lightboxStore';
 import { Button, IconButton, Select } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
 import { Link } from '@/i18n/path';
@@ -260,24 +269,28 @@ function MulticlassRequirement({
 
 function PortraitField({ character, update }: SectionProps) {
   const { t } = useT();
+  const openLightbox = useLightbox((state) => state.open);
   const fileInput = useRef<HTMLInputElement>(null);
   const [pendingFile, setPendingFile] = useState<File | null>(null);
+
+  const label = character.portrait
+    ? t('character.sheet.viewPortrait')
+    : t('character.sheet.addPortrait');
 
   return (
     <div className="relative shrink-0 self-start">
       <button
         type="button"
-        onClick={() => fileInput.current?.click()}
-        aria-label={
+        onClick={() =>
           character.portrait
-            ? t('character.sheet.changePortrait')
-            : t('character.sheet.addPortrait')
+            ? openLightbox(
+                character.portrait,
+                character.name.trim() || t('character.unnamed'),
+              )
+            : fileInput.current?.click()
         }
-        title={
-          character.portrait
-            ? t('character.sheet.changePortrait')
-            : t('character.sheet.addPortrait')
-        }
+        aria-label={label}
+        title={label}
         className="portrait-button"
       >
         {character.portrait ? (
@@ -305,21 +318,32 @@ function PortraitField({ character, update }: SectionProps) {
         }}
       />
       {character.portrait && (
-        <IconButton
-          label={t('character.sheet.removePortrait')}
-          onClick={() => update({ portrait: '' })}
-          variant="secondary"
-          size="sm"
-          className="absolute -right-3 -top-3"
-        >
-          <X size={14} aria-hidden="true" />
-        </IconButton>
+        <>
+          <IconButton
+            label={t('character.sheet.removePortrait')}
+            onClick={() => update({ portrait: '' })}
+            variant="secondary"
+            size="sm"
+            className="absolute -right-3 -top-3"
+          >
+            <X size={14} aria-hidden="true" />
+          </IconButton>
+          <IconButton
+            label={t('character.sheet.changePortrait')}
+            onClick={() => fileInput.current?.click()}
+            variant="secondary"
+            size="sm"
+            className="absolute -bottom-3 -right-3"
+          >
+            <ImageUp size={14} aria-hidden="true" />
+          </IconButton>
+        </>
       )}
       {pendingFile && (
         <ImageCropperModal
           file={pendingFile}
           aspect={1}
-          outputWidth={320}
+          outputWidth={640}
           title={t('character.sheet.adjustPortrait')}
           onCancel={() => setPendingFile(null)}
           onSave={(dataUrl) => {
@@ -354,7 +378,12 @@ export function IdentityHeader({ character, update }: SectionProps) {
   return (
     <section
       aria-label={t('character.sheet.identity')}
-      className="flex flex-col gap-4 rounded-xl border border-ink-700 bg-ink-900 p-4 sm:flex-row"
+      className={`flex flex-col gap-4 rounded-xl border border-ink-700 bg-ink-900 p-4 sm:flex-row${character.backdrop ? ' sheet-backdrop' : ''}`}
+      style={
+        character.backdrop
+          ? ({ '--backdrop': `url("${character.backdrop}")` } as CSSProperties)
+          : undefined
+      }
     >
       {!wide && (
         <button

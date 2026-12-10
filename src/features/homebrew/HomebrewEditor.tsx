@@ -46,8 +46,13 @@ import {
   isHomebrewFeature,
 } from './validateImported';
 import { HomebrewImage } from './HomebrewImage';
+import { FormFields } from './FormFields';
+import { FORM_KINDS, type HomebrewFormKind } from './forms';
 
 export type EditorTarget = { kind: 'new' } | HomebrewEntry;
+type EditorKind = 'manual' | 'subclass' | HomebrewFormKind;
+const isFormKind = (kind: EditorKind): kind is HomebrewFormKind =>
+  (FORM_KINDS as readonly string[]).includes(kind);
 type Saved = (name: string, created: boolean, subclass?: boolean) => void;
 
 export function HomebrewEditor({
@@ -60,7 +65,9 @@ export function HomebrewEditor({
   onSaved: Saved;
 }) {
   const { t } = useT();
-  const [kind, setKind] = useState(target.kind === 'subclass' ? 'subclass' : 'manual');
+  const [kind, setKind] = useState<EditorKind>(
+    target.kind === 'subclass' ? 'subclass' : 'manual',
+  );
   const [dirty, setDirty] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -153,11 +160,13 @@ export function HomebrewEditor({
             <Button variant="primary" type="submit" form={activeFormId} disabled={busy}>
               {target.kind !== 'new'
                 ? t('homebrew.saveChanges')
-                : t(
-                    kind === 'subclass'
-                      ? 'homebrew.createSubclass'
-                      : 'homebrew.createEntry',
-                  )}
+                : isFormKind(kind)
+                  ? t(`homebrew.form.create.${kind}`)
+                  : t(
+                      kind === 'subclass'
+                        ? 'homebrew.createSubclass'
+                        : 'homebrew.createEntry',
+                    )}
             </Button>
           </>
         }
@@ -185,6 +194,16 @@ export function HomebrewEditor({
             >
               {t('homebrew.subclass')}
             </Button>
+            {FORM_KINDS.map((formKind) => (
+              <Button
+                key={formKind}
+                aria-pressed={kind === formKind}
+                variant={kind === formKind ? 'primary' : 'secondary'}
+                onClick={() => setKind(formKind)}
+              >
+                {t(`homebrew.form.types.${formKind}`)}
+              </Button>
+            ))}
           </div>
         )}
         {error && (
@@ -192,8 +211,19 @@ export function HomebrewEditor({
             {error}
           </p>
         )}
-        {target.kind === 'imported' && (
-          <ImportedFields {...formProps} entry={target} id={formId} />
+        {target.kind === 'imported' &&
+          (target.form ? (
+            <FormFields
+              {...formProps}
+              kind={target.form.kind}
+              entry={target}
+              id={formId}
+            />
+          ) : (
+            <ImportedFields {...formProps} entry={target} id={formId} />
+          ))}
+        {target.kind === 'new' && isFormKind(kind) && (
+          <FormFields {...formProps} key={kind} kind={kind} id={formId + '-' + kind} />
         )}
         {(target.kind === 'new' || target.kind === 'manual') && (
           <div hidden={kind !== 'manual'}>

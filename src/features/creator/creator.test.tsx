@@ -20,8 +20,16 @@ import { useStatgenStore } from '@/features/statgen/store';
 import { useDialogStore } from '@/features/ui/confirmStore';
 import { CreatorPage } from './CreatorPage';
 import { loadCreatorData } from './data';
+import { loadNameSets } from '@/features/generators/names';
 import { CREATOR_KEY, emptyDraft } from './model';
 import { useCreatorStore } from './store';
+import {
+  blankForm,
+  type BackgroundForm,
+  type ClassForm,
+  type SpeciesForm,
+} from '@/features/homebrew/forms';
+import { useHomebrewStore } from '@/features/homebrew/store';
 
 const mocks = vi.hoisted(() => ({ fail: false }));
 
@@ -443,6 +451,75 @@ describe('character creator', () => {
   });
 });
 
+describe('random characters and warnings', () => {
+  it('fills a random character and asks before replacing choices', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.42);
+    mount();
+    await screen.findByRole('radio', { name: /^Wizard/ });
+    fireEvent.click(screen.getByRole('button', { name: 'Random character' }));
+    await waitFor(() => expect(store().draft.name).not.toBe(''));
+    expect(useDialogStore.getState().request).toBeNull();
+    expect(store().draft.step).toBe('details');
+    expect(
+      screen.getByText('Everything is chosen. Create the character to open its sheet.'),
+    ).toBeInTheDocument();
+    const first = store().draft;
+    act(() => store().edit({ name: 'Mine' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Random character' }));
+    await act(async () => useDialogStore.getState().respond(false));
+    expect(store().draft.name).toBe('Mine');
+    fireEvent.click(screen.getByRole('button', { name: 'Random character' }));
+    await act(async () => useDialogStore.getState().respond(true));
+    await waitFor(() => expect(store().draft.name).toBe(first.name));
+    expect(store().draft.classId).toBe(first.classId);
+  });
+
+  it('leaves the name empty when no names can be loaded', async () => {
+    loadNameSets.clear();
+    mount();
+    await screen.findByRole('radio', { name: /^Wizard/ });
+    mocks.fail = true;
+    fireEvent.click(screen.getByRole('button', { name: 'Random character' }));
+    await waitFor(() => expect(store().draft.classId).not.toBe(''));
+    expect(store().draft.name).toBe('');
+    expect(screen.getByText('A name')).toBeInTheDocument();
+  });
+
+  it('lists choices worth checking with a way back to their step', async () => {
+    act(() =>
+      store().edit({
+        step: 'details',
+        classId: 'wizard',
+        backgroundId: 'sage',
+        plus2: 'wis',
+        plus1: 'con',
+        speciesId: 'elf',
+        lineage: 'High Elf',
+        speciesSkills: ['arcana'],
+        arrayAssign: { str: 0, dex: 1, con: 5, int: 4, wis: 2, cha: 3 },
+        classSkills: ['history', 'investigation'],
+        name: 'Ash',
+      }),
+    );
+    mount();
+    expect(await screen.findByText('Worth checking')).toBeInTheDocument();
+    expect(
+      screen.getByText('You are proficient in Arcana twice. Pick another skill instead.'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Intelligence is the main ability of your class (Wizard), but it is only 10. Most characters start with 15 or more there.',
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('Constitution 9 lowers your hit points at every level.'),
+    ).toBeInTheDocument();
+    const item = screen.getByText(/proficient in History twice/).closest('li')!;
+    fireEvent.click(within(item).getByRole('button', { name: /^Go to/ }));
+    expect(store().draft.step).toBe('equipment');
+  });
+});
+
 describe('custom background', () => {
   it('builds a 2024 custom background and puts it on the character', async () => {
     act(() =>
@@ -538,6 +615,130 @@ describe('custom background', () => {
         expect.objectContaining({ name: 'Lucky spoon', quantity: 3 }),
       ]),
     );
+  });
+
+  it('lists homebrew species and backgrounds next to the core options', async () => {
+    useHomebrewStore.getState().loadStored();
+    const homebrew = useHomebrewStore.getState();
+    const speciesId = homebrew.addForm(
+      {
+        ...(blankForm('species') as SpeciesForm),
+        name: { en: 'Emberkin' },
+        skillChoices: 1,
+      },
+      'en',
+    );
+    const backgroundId = homebrew.addForm(
+      {
+        ...(blankForm('background') as BackgroundForm),
+        name: { en: 'Ember Keeper' },
+        abilities: ['str', 'con', 'cha'],
+        skills: ['athletics', 'survival'],
+        feat: 'alert',
+        featName: { en: 'Alert' },
+        equipment: 'Dagger',
+        gold: 5,
+      },
+      'en',
+    );
+    act(() =>
+      store().edit({
+        step: 'background',
+        classId: 'fighter',
+        arrayAssign: { str: 0, dex: 2, con: 1, int: 5, wis: 3, cha: 4 },
+        classSkills: ['acrobatics', 'perception'],
+        classEquipment: 'C',
+        languages: ['orc', 'giant'],
+        name: 'Ash',
+      }),
+    );
+    mount();
+    const background = await screen.findByRole('radio', { name: /^Ember Keeper/ });
+    expect(background).toHaveAccessibleName(/Strength, Constitution, Charisma, Alert/);
+    fireEvent.click(background);
+    fireEvent.change(screen.getByLabelText('Increase by 2'), {
+      target: { value: 'str' },
+    });
+    fireEvent.change(screen.getByLabelText('Increase by 1'), {
+      target: { value: 'con' },
+    });
+    step('Species');
+    fireEvent.click(screen.getByRole('radio', { name: /^Emberkin/ }));
+    check('History');
+    step('Skills');
+    fireEvent.click(screen.getByText(/Dagger, 5 GP/));
+    step('Name');
+    fireEvent.click(screen.getByRole('button', { name: 'Create character' }));
+    const id = useCharacterStore.getState().order[0]!;
+    const ash = useCharacterStore.getState().characters[id]!;
+    expect(ash).toMatchObject({ background: backgroundId, species: speciesId });
+    expect(ash.skillProficiencies).toEqual(
+      expect.arrayContaining(['athletics', 'survival', 'history']),
+    );
+    useHomebrewStore.setState({ entries: [] });
+  });
+
+  it('creates a character with a homebrew class and its subclass', async () => {
+    useHomebrewStore.getState().loadStored();
+    const homebrew = useHomebrewStore.getState();
+    const classId = homebrew.addForm(
+      {
+        ...(blankForm('class') as ClassForm),
+        name: { en: 'Emberwright' },
+        hitDie: 'd10',
+        primaryAbilities: ['str'],
+        savingThrows: ['str', 'con'],
+        skillCount: 2,
+        skillOptions: ['athletics', 'history', 'survival'],
+        features: [{ level: 1, name: { en: 'Kindle' }, description: { en: 'Fire.' } }],
+        equipment: 'Dagger',
+        gold: 2,
+      },
+      'en',
+    );
+    homebrew.addSubclass({
+      className: 'Emberwright',
+      parentClassId: classId,
+      name: 'Forge',
+      source: 'HB',
+      features: [{ level: 3, name: 'Anvil', entries: ['Strike.'] }],
+    });
+    act(() =>
+      store().edit({
+        step: 'class',
+        classId,
+        level: 3,
+        backgroundId: 'sage',
+        plus2: 'con',
+        plus1: 'int',
+        speciesId: 'dwarf',
+        arrayAssign: { str: 0, dex: 2, con: 1, int: 3, wis: 5, cha: 4 },
+        classSkills: ['athletics', 'survival'],
+        classEquipment: 'A',
+        backgroundEquipment: 'A',
+        languages: ['elvish', 'giant'],
+        name: 'Brann',
+      }),
+    );
+    mount();
+    expect(await screen.findByRole('radio', { name: /^Emberwright/ })).toBeChecked();
+    const subclass = screen.getByLabelText('Emberwright Subclass');
+    const forge = within(subclass).getByRole('option', {
+      name: 'Forge',
+    }) as HTMLOptionElement;
+    fireEvent.change(subclass, { target: { value: forge.value } });
+    step('Skills');
+    expect(screen.getByText(/Dagger, 2 GP/)).toBeInTheDocument();
+    step('Name');
+    expect(screen.getByRole('button', { name: 'Create character' })).toBeEnabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Create character' }));
+    const id = useCharacterStore.getState().order[0]!;
+    expect(useCharacterStore.getState().characters[id]).toMatchObject({
+      className: classId,
+      subclass: forge.value,
+      level: 3,
+    });
+    useHomebrewStore.setState({ entries: [] });
   });
 
   it('shows the background name fallback and keeps the custom draft when switching', async () => {

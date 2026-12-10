@@ -242,6 +242,39 @@ describe('InventoryTab equipment', () => {
     ).toBe('0rem');
   });
 
+  it('uses up one consumable item at a time', () => {
+    mount(
+      hero({
+        inventory: [item('Potion', { consumable: true, quantity: 2 }), item('Rope')],
+      }),
+    );
+    const use = screen.getByRole('button', { name: 'Use one Potion' });
+    expect(screen.queryByRole('button', { name: 'Use one Rope' })).toBeNull();
+    fireEvent.click(use);
+    expect(currentCharacter().inventory[0]!.quantity).toBe(1);
+    fireEvent.click(use);
+    expect(currentCharacter().inventory[0]!.quantity).toBe(0);
+    expect(use).toBeDisabled();
+    fireEvent.click(screen.getByText('Details of Rope'));
+    fireEvent.click(
+      within(screen.getByText('Details of Rope').closest('details')!).getByRole(
+        'checkbox',
+        { name: 'Used up on use (shows a Use button)' },
+      ),
+    );
+    expect(currentCharacter().inventory[1]!.consumable).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Use one Rope' }));
+    expect(currentCharacter().inventory[1]!.quantity).toBe(0);
+    fireEvent.click(screen.getByText('Details of Potion'));
+    fireEvent.click(
+      within(screen.getByText('Details of Potion').closest('details')!).getByRole(
+        'checkbox',
+        { name: 'Used up on use (shows a Use button)' },
+      ),
+    );
+    expect(currentCharacter().inventory[0]).not.toHaveProperty('consumable');
+  });
+
   it('reports a dawn with nothing to restore and hides the button without charges', () => {
     mount(
       hero({

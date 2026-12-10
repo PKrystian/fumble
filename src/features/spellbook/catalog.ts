@@ -11,6 +11,13 @@ import {
 import { allowsEntry, type CampaignProfile } from '@/features/campaign/model';
 import { useActiveProfile } from '@/features/campaign/store';
 import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
+import {
+  homebrewSubclassesFor,
+  homebrewToItem,
+  useHomebrewStore,
+  type HomebrewEntry,
+  type HomebrewImportedEntry,
+} from '@/features/homebrew/store';
 import type { Locale } from '@/i18n/locales';
 import { useLocale } from '@/i18n/pathUtils';
 import {
@@ -102,6 +109,55 @@ export function loadSpellbookCatalog(locale: Locale): Promise<SpellbookCatalog> 
     if (cache.get(locale) === promise) cache.delete(locale);
   });
   return promise;
+}
+
+export function homebrewSpells(entries: HomebrewEntry[], locale: Locale): SpellEntry[] {
+  return entries
+    .filter(
+      (entry): entry is HomebrewImportedEntry =>
+        entry.kind === 'imported' && entry.category === 'spells',
+    )
+    .map((entry) => homebrewToItem(entry, locale, entries))
+    .filter(
+      (item) => !item._manual && Number.isInteger(item.level),
+    ) as unknown as SpellEntry[];
+}
+
+export function homebrewClasses(entries: HomebrewEntry[], locale: Locale): ClassEntry[] {
+  return entries
+    .filter(
+      (entry): entry is HomebrewImportedEntry =>
+        entry.kind === 'imported' && entry.category === 'classes',
+    )
+    .map((entry) => homebrewToItem(entry, locale, entries) as unknown as ClassEntry)
+    .filter(
+      (cls) =>
+        !(cls as unknown as { _manual: boolean })._manual &&
+        Array.isArray(cls.table?.headers) &&
+        Array.isArray(cls.features),
+    )
+    .map((cls) => ({
+      ...cls,
+      subclasses: [
+        ...(Array.isArray(cls.subclasses) ? cls.subclasses : []),
+        ...homebrewSubclassesFor(entries, cls),
+      ],
+    }));
+}
+
+export function withHomebrew(
+  catalog: SpellbookCatalog,
+  entries: HomebrewEntry[],
+  locale: Locale,
+): SpellbookCatalog {
+  const spells = homebrewSpells(entries, locale);
+  const classes = homebrewClasses(entries, 'en');
+  if (!spells.length && !classes.length) return catalog;
+  return {
+    classes: [...catalog.classes, ...classes],
+    localizedClasses: [...catalog.localizedClasses, ...homebrewClasses(entries, locale)],
+    spells: [...catalog.spells, ...spells],
+  };
 }
 
 export function clearSpellbookCatalog(): void {
@@ -202,9 +258,16 @@ export function useSpellbookCatalog() {
     setAttempt((value) => value + 1);
   }, []);
 
+  const homebrew = useHomebrewStore((store) => store.entries);
+  const loaded = state.locale === locale ? state.catalog : null;
+  const catalog = useMemo(
+    () => (loaded ? withHomebrew(loaded, homebrew, locale) : null),
+    [loaded, homebrew, locale],
+  );
+
   return {
     status: state.locale === locale ? state.status : 'loading',
-    catalog: state.locale === locale ? state.catalog : null,
+    catalog,
     retry,
   } as const;
 }

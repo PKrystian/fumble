@@ -4,6 +4,53 @@ All notable user-facing changes will be recorded here.
 
 This project follows Semantic Versioning.
 
+## 1.86.0 - 2026-12-10
+
+- Click a portrait on the character sheet to see it full size. A new button next to it changes the image, and new portraits are saved sharper.
+- Give each character its own look in Character Settings: pick an accent color for buttons, tabs, and highlights on the sheet, and add a header background image behind the portrait and name.
+
+## 1.85.0 - 2026-12-10
+
+- Import characters from Foundry VTT and Roll20 on the Data backup page. Paste or choose a Foundry VTT actor export (D&D 5e system) or a Roll20 character JSON, and the format is recognized on its own.
+- The import brings classes and subclasses with spell slots, ability scores, saving throws, skills and Expertise, hit points, speed, coins, experience, proficiencies, languages, features, spells, inventory, and notes. Classes, species, backgrounds, feats, spells, and items found in the Compendium are linked to it, and anything else stays as text.
+
+## 1.84.0 - 2026-12-10
+
+- Use potions, scrolls, ammunition, rations, torches, and other consumables with one click: the Use button in the inventory takes one away from the quantity.
+- Items added from the Compendium or imported from D&D Beyond know whether they are consumable. Turn it on or off for any item in its details, for example for items already on your sheet.
+
+## 1.83.0 - 2026-12-10
+
+- Lair actions in the initiative tracker show the creature's lair actions from the Bestiary. The text opens on its own on initiative count 20 and can be shown or hidden at any time.
+- Lair actions now lose ties on initiative count 20, as the rules say: creatures with 20 go first.
+- Add lair actions by hand from the tracker, for example for a homebrew villain.
+
+## 1.82.0 - 2026-12-10
+
+- The character creator review lists choices worth checking before you create the character: a skill you are proficient in twice, the background Origin feat taken again from your species, a low main class ability, a low spellcasting ability, or low Constitution. Each one has a button to its step and none of them blocks creation.
+- Random character in the creator fills every step with a valid build: class (and subclass from level 3), background with increases that fit the class, species, the suggested ability scores, skills without repeats, equipment, languages, spells, and a name for the species. It keeps the chosen level and asks before replacing a started character.
+
+## 1.81.0 - 2026-12-09
+
+- Create classes in Homebrew with a rules form: Hit Die, primary abilities, saving throws, armor training and weapon proficiencies, tools, skills to choose and the list they come from, the level of the subclass and its name, features by level, starting equipment options A and B, and spellcasting.
+- Spellcasting follows the 2024 tables: full caster like a Cleric, half caster like a Paladin, or Pact Magic like a Warlock, with the spellcasting ability, the spell list of an official class, and cantrips that grow at levels 4 and 10. The class table with spell slots and prepared spells is built from these choices.
+- Ability Score Improvements at levels 4, 8, 12, and 16 and an Epic Boon at level 19 are added on their own and can be turned off.
+- Homebrew classes work in the character creator, spellbooks (including multiclassing), level plans, and spell cards, and your homebrew subclasses attach to them.
+
+## 1.80.0 - 2026-12-09
+
+- Create species and backgrounds in Homebrew with rules forms. Species take their size, creature type, walking, flying, swimming, and climbing speeds, Darkvision, skills of choice, an Origin feat of choice, and named traits. Backgrounds take three ability scores, an Origin feat (official or your own), two skills, a tool proficiency, and equipment option A with its gold.
+- Homebrew species and backgrounds appear in the character creator next to the Player's Handbook options and work like them: ability score increases, skills, the Origin feat, and starting equipment go onto the new character. Items in the equipment that match a Compendium name are added as that item.
+- Translate trait names and texts, the tool, and the description in the same form. Rules fields fill both languages on their own.
+
+## 1.79.0 - 2026-12-09
+
+- Create spells, items, and feats in Homebrew with rules forms instead of plain text. Spells take their level, school, casting time, range, components, duration, concentration, ritual, classes, and higher-level text. Items take their type, rarity, attunement, weight, price, weapon damage, category, properties, range, and mastery, Armor Class, bonuses, and charges. Feats take their category and prerequisite.
+- Item bonuses to Armor Class, attack and damage rolls, and saving throws, and charges with how they return, go onto the character sheet with the item. The Compendium shows them on the item page.
+- Translate the name and texts in the same form. Rules fields fill both languages on their own.
+- Homebrew spells appear in spellbooks, level plans, spell cards, and the character creator, and homebrew origin feats in the character creator.
+- Entries made with a form open in the same form when you edit them.
+
 ## 1.78.3 - 2026-12-09
 
 - The home page tells search engines and link previews what Fumble is: its title reads "Free D&D 2024 Character Sheet, Compendium, DM Tools" in English and "Karta postaci D&D 2024, kompendium i narzędzia MG" in Polish, with a description listing the main tools.

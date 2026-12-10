@@ -1229,3 +1229,132 @@ html[data-spacing='wide'] .hb * {
   letter-spacing: normal;
   word-spacing: normal;
 }
+
+[data-accent='arcane'] {
+  --accent-200: #a8d5ff;
+  --accent-300: #79c0ff;
+  --accent-400: #79c0ff;
+  --accent-500: #58a6ff;
+  --accent-600: #1b5fc7;
+  --accent-700: #1f6feb;
+  --accent-950: #0b1930;
+}
+:root[data-theme='light'] [data-accent='arcane'] {
+  --accent-200: #0b3f80;
+  --accent-300: #0a58b0;
+  --accent-400: #0a58b0;
+  --accent-500: #1f6feb;
+  --accent-600: #1b5fc7;
+  --accent-700: #1f6feb;
+  --accent-950: #e3eefd;
+}
+[data-accent='emerald'] {
+  --accent-200: #a7f3d0;
+  --accent-300: #6ee7b7;
+  --accent-400: #6ee7b7;
+  --accent-500: #34d399;
+  --accent-600: #047857;
+  --accent-700: #047857;
+  --accent-950: #062a1f;
+}
+:root[data-theme='light'] [data-accent='emerald'] {
+  --accent-200: #064e3b;
+  --accent-300: #047857;
+  --accent-400: #047857;
+  --accent-500: #059669;
+  --accent-600: #047857;
+  --accent-700: #065f46;
+  --accent-950: #e3f8ef;
+}
+[data-accent='crimson'] {
+  --accent-200: #fecdd3;
+  --accent-300: #fda4af;
+  --accent-400: #fda4af;
+  --accent-500: #fb7185;
+  --accent-600: #be123c;
+  --accent-700: #be123c;
+  --accent-950: #30101a;
+}
+:root[data-theme='light'] [data-accent='crimson'] {
+  --accent-200: #881337;
+  --accent-300: #be123c;
+  --accent-400: #be123c;
+  --accent-500: #e11d48;
+  --accent-600: #be123c;
+  --accent-700: #9f1239;
+  --accent-950: #fdeef1;
+}
+[data-accent='violet'] {
+  --accent-200: #ddd6fe;
+  --accent-300: #c4b5fd;
+  --accent-400: #c4b5fd;
+  --accent-500: #a78bfa;
+  --accent-600: #6d28d9;
+  --accent-700: #7c3aed;
+  --accent-950: #1e1236;
+}
+:root[data-theme='light'] [data-accent='violet'] {
+  --accent-200: #4c1d95;
+  --accent-300: #6d28d9;
+  --accent-400: #6d28d9;
+  --accent-500: #7c3aed;
+  --accent-600: #6d28d9;
+  --accent-700: #5b21b6;
+  --accent-950: #f1ecfe;
+}
+[data-accent='amber'] {
+  --accent-200: #fde68a;
+  --accent-300: #fcd34d;
+  --accent-400: #fcd34d;
+  --accent-500: #f59e0b;
+  --accent-600: #92400e;
+  --accent-700: #b45309;
+  --accent-950: #2a1a05;
+}
+:root[data-theme='light'] [data-accent='amber'] {
+  --accent-200: #78350f;
+  --accent-300: #92400e;
+  --accent-400: #92400e;
+  --accent-500: #d97706;
+  --accent-600: #92400e;
+  --accent-700: #78350f;
+  --accent-950: #fdf3dc;
+}
+[data-accent='teal'] {
+  --accent-200: #99f6e4;
+  --accent-300: #5eead4;
+  --accent-400: #5eead4;
+  --accent-500: #2dd4bf;
+  --accent-600: #0f766e;
+  --accent-700: #0f766e;
+  --accent-950: #04282a;
+}
+:root[data-theme='light'] [data-accent='teal'] {
+  --accent-200: #134e4a;
+  --accent-300: #0f766e;
+  --accent-400: #0f766e;
+  --accent-500: #0d9488;
+  --accent-600: #0f766e;
+  --accent-700: #115e59;
+  --accent-950: #e0f7f4;
+}
+[data-accent] {
+  --color-arcane-200: var(--accent-200);
+  --color-arcane-300: var(--accent-300);
+  --color-arcane-400: var(--accent-400);
+  --color-arcane-500: var(--accent-500);
+  --color-arcane-600: var(--accent-600);
+  --color-arcane-700: var(--accent-700);
+  --color-arcane-950: var(--accent-950);
+}
+
+.sheet-backdrop {
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--color-ink-900) 84%, transparent),
+      color-mix(in srgb, var(--color-ink-900) 84%, transparent)
+    ),
+    var(--backdrop);
+  background-position: center;
+  background-size: cover;
+}

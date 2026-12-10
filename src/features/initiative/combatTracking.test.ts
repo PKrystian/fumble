@@ -10,6 +10,8 @@ import {
   isUseCounter,
   parseStoredInitiative,
   serializeInitiative,
+  sortCombatants,
+  tied,
   type Combatant,
 } from './model';
 import { createInitiativeStore } from './store';
@@ -39,6 +41,21 @@ const t = (key: string, values?: Record<string, string | number>) =>
 beforeEach(() => localStorage.removeItem(INITIATIVE_KEY));
 
 describe('combat tracking data', () => {
+  it('puts lair actions after creatures with the same initiative', () => {
+    const lair = row('lair', 20, { lair: true });
+    const fighter = row('fighter', 20);
+    const rogue = row('rogue', 21);
+    expect(sortCombatants([lair, fighter, rogue]).map((item) => item.id)).toEqual([
+      'rogue',
+      'fighter',
+      'lair',
+    ]);
+    expect(tied(fighter, row('wizard', 20))).toBe(true);
+    expect(tied(fighter, lair)).toBe(false);
+    expect(tied(fighter, rogue)).toBe(false);
+    expect(tied(fighter, undefined)).toBe(false);
+  });
+
   it('keeps valid conditions, effects, counters, lair entries and saves', () => {
     const full = row('a', 10, {
       conditionIds: ['prone', 'poisoned'],
@@ -47,6 +64,7 @@ describe('combat tracking data', () => {
       legendary: { max: 3, used: 1 },
       resistance: { max: 3, used: 0 },
       lair: true,
+      lairOf: 'lich',
       saves: { dex: 2, wis: -1 },
     });
     expect(
@@ -66,6 +84,7 @@ describe('combat tracking data', () => {
           concentration: ' ',
           legendary: undefined,
           lair: false,
+          lairOf: 'lich',
           saves: {},
         }),
       ),
@@ -104,6 +123,8 @@ describe('combat tracking data', () => {
     { legendary: { max: 3, used: 4 } },
     { resistance: { max: 0, used: 0 } },
     { lair: 'yes' },
+    { lair: true, lairOf: 4 },
+    { lair: true, lairOf: 'x'.repeat(201) },
     { saves: { luck: 1 } },
     { saves: { dex: 51 } },
     { saves: [] },

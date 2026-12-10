@@ -1,12 +1,107 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { ImageCropperModal } from '@/features/ui/ImageCropperModal';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { FormDialog } from '@/features/ui/FormDialog';
 import { Button } from '@/features/ui/primitives';
 import { useT } from '@/i18n/useT';
-import { type Character, isDmCharacter } from './model';
+import { ACCENTS, type Character, isDmCharacter } from './model';
 import type { UpdateCharacter } from './sections';
 import { useLayoutStore } from './layoutStore';
 import { buildSyncPatch } from './sync';
+
+function AppearanceSettings({
+  character,
+  update,
+}: {
+  character: Character;
+  update: UpdateCharacter;
+}) {
+  const { t } = useT();
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [pendingFile, setPendingFile] = useState<File | null>(null);
+  const current = character.accent ?? 'arcane';
+  return (
+    <section className="flex flex-col gap-3">
+      <h3 className="panel-title">{t('character.sheet.settingsModal.appearance')}</h3>
+      <fieldset className="flex flex-col gap-2">
+        <legend className="field-label mb-1">
+          {t('character.sheet.settingsModal.accent')}
+        </legend>
+        <div className="flex flex-wrap gap-x-4 gap-y-2">
+          {ACCENTS.map((accent) => (
+            <label key={accent} className="flex items-center gap-2" data-accent={accent}>
+              <input
+                type="radio"
+                name={`accent-${character.id}`}
+                checked={current === accent}
+                onChange={() =>
+                  update({ accent: accent === 'arcane' ? undefined : accent })
+                }
+                className="accent-arcane-500"
+              />
+              <span
+                aria-hidden="true"
+                className="h-4 w-4 rounded-full border border-ink-600 bg-arcane-500"
+              />
+              {t(`character.sheet.settingsModal.accents.${accent}`)}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div className="flex flex-col gap-2">
+        <span className="field-label">{t('character.sheet.settingsModal.backdrop')}</span>
+        <p className="text-ink-400">{t('character.sheet.settingsModal.backdropHelp')}</p>
+        {character.backdrop && (
+          <img
+            src={character.backdrop}
+            alt={t('character.sheet.settingsModal.backdropPreview')}
+            className="aspect-[4/1] w-full max-w-sm rounded-lg border border-ink-700 object-cover"
+          />
+        )}
+        <div className="flex flex-wrap gap-2">
+          <Button onClick={() => fileInput.current?.click()}>
+            {t(
+              character.backdrop
+                ? 'character.sheet.settingsModal.changeBackdrop'
+                : 'character.sheet.settingsModal.addBackdrop',
+            )}
+          </Button>
+          {character.backdrop && (
+            <Button onClick={() => update({ backdrop: undefined })}>
+              {t('character.sheet.settingsModal.removeBackdrop')}
+            </Button>
+          )}
+        </div>
+        <input
+          ref={fileInput}
+          type="file"
+          accept="image/*"
+          hidden
+          tabIndex={-1}
+          aria-label={t('character.sheet.settingsModal.addBackdrop')}
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            if (file) setPendingFile(file);
+            event.target.value = '';
+          }}
+        />
+      </div>
+      {pendingFile && (
+        <ImageCropperModal
+          file={pendingFile}
+          aspect={4}
+          outputWidth={1200}
+          title={t('character.sheet.settingsModal.adjustBackdrop')}
+          onCancel={() => setPendingFile(null)}
+          onSave={(dataUrl) => {
+            update({ backdrop: dataUrl });
+            setPendingFile(null);
+          }}
+        />
+      )}
+    </section>
+  );
+}
 
 interface CharacterSettingsModalProps {
   character: Character;
@@ -76,6 +171,8 @@ export function CharacterSettingsModal({
             {t('character.sheet.settingsModal.apply')}
           </Button>
         </section>
+
+        <AppearanceSettings character={character} update={update} />
 
         <section className="flex flex-col gap-3">
           <h3 className="panel-title">

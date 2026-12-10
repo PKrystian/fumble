@@ -12,7 +12,8 @@ import {
   useHomebrewStore,
   withHomebrewWrite,
 } from './store';
-import type { HomebrewEntry } from './store';
+import type { HomebrewEntry, HomebrewImportedEntry } from './store';
+import { blankForm, type SpellForm } from './forms';
 
 describe('homebrew store', () => {
   beforeEach(() => useHomebrewStore.setState({ entries: [] }));
@@ -536,6 +537,47 @@ describe('Homebrew persistence', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
     localStorage.clear();
+  });
+
+  it('saves rules forms with every language and rejects malformed stored forms', () => {
+    const store = createHomebrewStore();
+    const form = { ...blankForm('spell'), name: { en: 'Ember' } } as SpellForm;
+    const id = store.getState().addForm(form, 'en');
+    expect(store.getState().entries[0]).toMatchObject({
+      id,
+      kind: 'imported',
+      category: 'spells',
+      name: 'Ember',
+      form,
+      data: { id, name: 'Ember', level: 1 },
+      translations: { pl: { id, name: 'Ember', school: 'Wywoływanie' } },
+    });
+    const item = homebrewToItem(
+      store.getState().entries[0] as HomebrewImportedEntry,
+      'pl',
+      store.getState().entries,
+    );
+    expect(item).toMatchObject({ id, source: 'Homebrew', _manual: false, level: 1 });
+    expect(store.getState().updateForm(id, { ...form, name: { pl: 'Żar' } }, 'pl')).toBe(
+      true,
+    );
+    expect(store.getState().entries[0]).toMatchObject({
+      id,
+      name: 'Żar',
+      baseLocale: 'pl',
+      translations: { en: { name: 'Żar' } },
+    });
+    expect(store.getState().updateForm('missing', form, 'en')).toBe(false);
+    const stored = store.getState().entries[0]!;
+    expect(parseStoredHomebrew(serializeHomebrew([stored]))).toHaveLength(1);
+    expect(
+      parseStoredHomebrew(
+        serializeHomebrew([{ ...stored, form: { kind: 'spell' } } as never]),
+      ),
+    ).toBeNull();
+    const second = createHomebrewStore();
+    store.getState().addManual(draft);
+    expect(second.getState().addForm(form, 'en')).toBe('');
   });
 
   it('keeps unsaved writes in memory and retries without creating another entry', () => {
