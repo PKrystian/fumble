@@ -149,7 +149,7 @@ export function hasLairVariant(combat: MonsterCombat) {
   );
 }
 
-export function lairCombatant(name: string): NewCombatant {
+export function lairCombatant(name: string, lairOf?: string): NewCombatant {
   return {
     name,
     initiative: LAIR_INITIATIVE,
@@ -159,6 +159,7 @@ export function lairCombatant(name: string): NewCombatant {
     conditions: '',
     isPlayer: false,
     lair: true,
+    ...(lairOf ? { lairOf } : {}),
   };
 }
 

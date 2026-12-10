@@ -140,6 +140,11 @@ export function ItemDetails({
             onChange={(weightless) => onPatch({ weightless: weightless || undefined })}
           />
         )}
+        <Check
+          label={t(key('consumable'))}
+          checked={Boolean(item.consumable)}
+          onChange={(consumable) => onPatch({ consumable: consumable || undefined })}
+        />
       </fieldset>
 
       <fieldset className="grid gap-2 sm:grid-cols-3">

@@ -134,6 +134,7 @@ export interface InventoryItem extends NamedItem {
   containerId?: string;
   container?: boolean;
   weightless?: boolean;
+  consumable?: boolean;
   charges?: ItemCharges;
   bonuses?: ItemBonuses;
   weapon?: WeaponStats;
@@ -317,6 +318,16 @@ export interface HitPoints {
 
 export type CharacterRole = 'party' | 'dm';
 
+export const ACCENTS = [
+  'arcane',
+  'emerald',
+  'crimson',
+  'violet',
+  'amber',
+  'teal',
+] as const;
+export type Accent = (typeof ACCENTS)[number];
+
 export interface ClassLevel {
   id: string;
   className: string;
@@ -335,6 +346,8 @@ export interface Character {
   background: string;
 
   portrait: string;
+  accent?: Accent | undefined;
+  backdrop?: string | undefined;
 
   role?: CharacterRole;
   folder: string;

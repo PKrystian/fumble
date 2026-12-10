@@ -452,6 +452,63 @@ export function sizeOptions(entries: CreatorEntries): Size[] {
   return speciesSizes(entries.species?.size ?? '');
 }
 
+export const PRIMARY_MINIMUM = 13;
+export const CONSTITUTION_MINIMUM = 10;
+
+export type Warning =
+  | { kind: 'duplicateSkill'; skill: string; step: Step }
+  | { kind: 'duplicateFeat'; step: Step }
+  | { kind: 'lowPrimary'; ability: AbilityKey; score: number; step: Step }
+  | { kind: 'lowCasting'; ability: AbilityKey; score: number; step: Step }
+  | { kind: 'lowConstitution'; score: number; step: Step };
+
+export function warnings(
+  draft: CreatorDraft,
+  entries: CreatorEntries,
+  scores: Record<AbilityKey, number | null>,
+  profile: CastingProfile | null,
+  repeatable: (featId: string) => boolean,
+): Warning[] {
+  const list: Warning[] = [];
+  const background = entries.builderBackground?.skills ?? [];
+  for (const skill of draft.speciesSkills)
+    if (background.includes(skill))
+      list.push({ kind: 'duplicateSkill', skill, step: 'species' });
+  for (const skill of draft.classSkills)
+    if (background.includes(skill) || draft.speciesSkills.includes(skill))
+      list.push({ kind: 'duplicateSkill', skill, step: 'equipment' });
+  const feat = entries.builderBackground?.feat;
+  if (draft.originFeat && draft.originFeat === feat && !repeatable(feat))
+    list.push({ kind: 'duplicateFeat', step: 'species' });
+  const primaries = entries.cls ? abilitiesIn(entries.cls.primaryAbility) : [];
+  const best = primaries
+    .filter((ability) => scores[ability] !== null)
+    .sort((a, b) => scores[b]! - scores[a]!)[0];
+  if (best && scores[best]! < PRIMARY_MINIMUM)
+    list.push({
+      kind: 'lowPrimary',
+      ability: best,
+      score: scores[best]!,
+      step: 'abilities',
+    });
+  const castingScore = profile ? scores[profile.ability] : null;
+  if (
+    profile &&
+    castingScore !== null &&
+    !primaries.includes(profile.ability) &&
+    castingScore < PRIMARY_MINIMUM
+  )
+    list.push({
+      kind: 'lowCasting',
+      ability: profile.ability,
+      score: castingScore,
+      step: 'abilities',
+    });
+  if (scores.con !== null && scores.con < CONSTITUTION_MINIMUM)
+    list.push({ kind: 'lowConstitution', score: scores.con, step: 'abilities' });
+  return list;
+}
+
 export function issues(draft: CreatorDraft, entries: CreatorEntries): Issue[] {
   const list: Issue[] = [];
   const abilities = (entries.builderBackground?.abilities ?? []) as AbilityKey[];

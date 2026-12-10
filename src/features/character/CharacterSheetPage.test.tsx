@@ -211,6 +211,19 @@ describe('CharacterSheetPage', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
+  it('uses the accent color of the character', () => {
+    const hero = {
+      ...createCharacter('Mira'),
+      className: 'barbarian',
+      accent: 'crimson' as const,
+    };
+    seed(hero);
+    mount(hero.id);
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Mira' }).closest('[data-accent]'),
+    ).toHaveAttribute('data-accent', 'crimson');
+  });
+
   it('opens the level up from the experience prompt', () => {
     const hero = { ...createCharacter('Mira'), className: 'barbarian', xp: 400 };
     seed(hero);

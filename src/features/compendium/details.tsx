@@ -1151,6 +1151,31 @@ export function BoonDetail({ boon }: { boon: BoonEntry }) {
   );
 }
 
+type Translate = (key: string, vars?: Record<string, string | number>) => string;
+
+function itemBonusText(item: ItemEntry, t: Translate): string {
+  return (['ac', 'attack', 'damage', 'save'] as const)
+    .filter((key) => item.bonuses?.[key])
+    .map((key) =>
+      t(`compendium.detail.bonusValues.${key}`, { value: item.bonuses![key]! }),
+    )
+    .join(', ');
+}
+
+function itemChargesText(item: ItemEntry, t: Translate): string {
+  const charges = item.charges;
+  if (!charges?.max) return '';
+  if (charges.reset === 'none') return String(charges.max);
+  const reset = t(`compendium.detail.chargesResets.${charges.reset}`);
+  return charges.regain
+    ? t('compendium.detail.chargesRegain', {
+        count: charges.max,
+        regain: `{@dice ${charges.regain}}`,
+        reset,
+      })
+    : t('compendium.detail.chargesReturn', { count: charges.max, reset });
+}
+
 export function ItemDetail({
   item,
   subtitle,
@@ -1205,6 +1230,11 @@ export function ItemDetail({
         )}
         <MetaRow label={t('compendium.detail.weight')} value={item.weight} />
         <MetaRow label={t('compendium.detail.value')} value={item.value} />
+        <MetaRow label={t('compendium.detail.bonuses')} value={itemBonusText(item, t)} />
+        <MetaRow
+          label={t('compendium.detail.charges')}
+          value={itemChargesText(item, t)}
+        />
       </MetadataList>
       {entries.length > 0 && (
         <div className="flex flex-col gap-3">

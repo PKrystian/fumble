@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import type { FeatEntry, ItemEntry, SpellEntry } from '@/data/compendium/types';
 import { createCharacter } from './model';
-import { featRow, itemRow, ownedEntry, spellRow } from './compendiumRows';
+import {
+  consumableEntry,
+  featRow,
+  itemRow,
+  ownedEntry,
+  spellRow,
+} from './compendiumRows';
 import { conditionSummary } from './conditionSummary';
 
 const item = (changes: Partial<ItemEntry>) =>
@@ -16,6 +22,35 @@ const item = (changes: Partial<ItemEntry>) =>
   }) as ItemEntry;
 
 describe('compendium rows', () => {
+  it('marks items that are used up', () => {
+    expect(itemRow(item({ id: 'potion-of-healing', type: 'Potion' }))).toMatchObject({
+      consumable: true,
+    });
+    expect(itemRow(item({}))).not.toHaveProperty('consumable');
+    expect(consumableEntry(item({ id: 'spell-scroll-level-1', type: 'Zwój' }))).toBe(
+      true,
+    );
+    expect(consumableEntry(item({ id: 'torch-phb', type: 'Adventuring Gear' }))).toBe(
+      true,
+    );
+    expect(consumableEntry(item({ id: 'rations', type: 'Ekwipunek podróżny' }))).toBe(
+      true,
+    );
+    expect(consumableEntry(item({ id: 'rope', type: 'Adventuring Gear' }))).toBe(false);
+    expect(
+      consumableEntry(item({ id: 'candle-of-invocation', type: 'Wondrous Item' })),
+    ).toBe(false);
+    expect(
+      itemRow(
+        item({
+          id: 'potion-of-many',
+          type: 'Potion',
+          charges: { max: 3, reset: 'none' },
+        }),
+      ),
+    ).not.toHaveProperty('consumable');
+  });
+
   it('builds sheet rows from compendium entries', () => {
     expect(
       spellRow({
@@ -49,6 +84,39 @@ describe('compendium rows', () => {
       featId: 'alert',
       notes: '',
     });
+  });
+
+  it('prefers explicit item bonuses and charges over the description', () => {
+    const ring = itemRow(
+      item({
+        bonuses: { ac: 2, save: 1, attack: 0 },
+        charges: { max: 5, reset: 'long', regain: '1d4' },
+        entries: ['You gain a +1 bonus to Armor Class. It has 3 charges.'],
+      }),
+    );
+    expect(ring).toMatchObject({
+      equipped: true,
+      bonuses: { ac: 2, save: 1 },
+      charges: { max: 5, used: 0, reset: 'long', regain: '1d4' },
+    });
+    expect(ring.bonuses).not.toHaveProperty('attack');
+    const fallback = itemRow(
+      item({
+        bonuses: { ac: 11 },
+        charges: { max: 0, reset: 'dawn' },
+        entries: ['You gain a +1 bonus to Armor Class. It has 3 charges.'],
+      }),
+    );
+    expect(fallback).toMatchObject({ bonuses: { ac: 1 }, charges: { max: 3 } });
+    for (const charges of [
+      { max: 101, reset: 'dawn' },
+      { max: 2.5, reset: 'dawn' },
+      { max: 2, reset: 'week' },
+    ])
+      expect(itemRow(item({ charges } as never))).not.toHaveProperty('charges');
+    expect(
+      itemRow(item({ charges: { max: 2, reset: 'none', regain: '' } })).charges,
+    ).toEqual({ max: 2, used: 0, reset: 'none' });
   });
 
   it('finds entries already on the sheet', () => {

@@ -215,6 +215,7 @@ describe('initiative from a stat block', () => {
       isPlayer: false,
       lair: true,
     });
+    expect(lairCombatant('Lair actions: Lich', 'lich')).toMatchObject({ lairOf: 'lich' });
     expect(isMonsterCombat(combat)).toBe(true);
     expect(isMonsterCombat(null)).toBe(false);
     expect(isMonsterCombat([])).toBe(false);
