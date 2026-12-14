@@ -237,9 +237,9 @@ export function AppLayout() {
           >
             <div className="flex-1">
               <Outlet />
-              <ToolGuide />
             </div>
           </main>
+          <ToolGuide />
           <LegalFooter />
         </div>
       </div>

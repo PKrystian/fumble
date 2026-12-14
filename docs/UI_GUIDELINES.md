@@ -1379,7 +1379,8 @@ with equal thickness on every side.
 ### Tool guides
 
 - Every indexable tool page ends with a How to use panel rendered by `ToolGuide` in
-  `AppLayout`, below the page. `src/features/toolGuides/guides.ts` maps the route to a guide
+  `AppLayout` as an `aside` after `main`, so it never adds lists or headings to the tool
+  itself; `main` stops stretching to full height when a guide follows it. `src/features/toolGuides/guides.ts` maps the route to a guide
   id, and the texts live under `toolGuides.items.<id>` in both dictionaries: `name` (used
   in the heading, in the grammatical form the heading needs), `intro`, `step1` to `step4`,
   and `q1`/`a1` to `q3`/`a3`.

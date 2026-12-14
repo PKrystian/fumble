@@ -13,7 +13,7 @@ export function ToolGuideContent({ id }: { id: ToolGuideId }) {
   const { t } = useT();
   const base = `toolGuides.items.${id}`;
   return (
-    <section
+    <aside
       aria-labelledby="tool-guide-title"
       className="page-shell page-shell-reading print:hidden"
       data-tool-guide={id}
@@ -44,7 +44,7 @@ export function ToolGuideContent({ id }: { id: ToolGuideId }) {
           </dl>
         </div>
       </div>
-    </section>
+    </aside>
   );
 }
 
