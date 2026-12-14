@@ -11,6 +11,7 @@ import { useSeo } from '@/seo/useSeo';
 import {
   compareRows,
   isCompareCategory,
+  relatedPairs,
   textChanged,
   type ComparableItem,
   type CompareCategory,
@@ -46,6 +47,8 @@ function Comparison({ category, id }: { category: CompareCategory; id: string })
 
   const rows = compareRows(category, pair, format);
   const changed = rows.filter((row) => row.changed);
+  const same = rows.filter((row) => !row.changed);
+  const related = relatedPairs(pairs, pair);
   const bodyChanged = textChanged(pair);
   const label = (field: string, fallback?: string) =>
     fallback ?? t(`compare.fields.${field}`);
@@ -68,12 +71,20 @@ function Comparison({ category, id }: { category: CompareCategory; id: string })
             modern: sourceName(pair.modern.source, locale),
           })}
         </p>
+        <p className="mt-2 text-sm leading-6 text-ink-300">
+          {t(`compare.about.${category}`)}
+        </p>
       </header>
 
       <section aria-labelledby="compare-summary" className={panelClass('p-4')}>
         <h2 id="compare-summary" className="section-title text-ink-100">
           {t('compare.summary')}
         </h2>
+        <p className="mt-2 text-sm text-ink-300">
+          {changed.length
+            ? t('compare.verdict', { changed: changed.length, total: rows.length })
+            : t('compare.verdictNone', { total: rows.length })}
+        </p>
         {changed.length === 0 && !bodyChanged ? (
           <p className="mt-2 text-sm text-ink-300">{t('compare.noChanges')}</p>
         ) : (
@@ -88,6 +99,26 @@ function Comparison({ category, id }: { category: CompareCategory; id: string })
               </li>
             ))}
             {bodyChanged && <li>{t('compare.textChanged')}</li>}
+          </ul>
+        )}
+      </section>
+
+      <section aria-labelledby="compare-same" className={panelClass('p-4')}>
+        <h2 id="compare-same" className="section-title text-ink-100">
+          {t('compare.same')}
+        </h2>
+        {same.length === 0 ? (
+          <p className="mt-2 text-sm text-ink-300">{t('compare.sameNone')}</p>
+        ) : (
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-ink-200">
+            {same.map((row) => (
+              <li key={row.field}>
+                {t('compare.sameRow', {
+                  field: label(row.field, row.label),
+                  value: row.modern,
+                })}
+              </li>
+            ))}
           </ul>
         )}
       </section>
@@ -166,6 +197,26 @@ function Comparison({ category, id }: { category: CompareCategory; id: string })
           {t('compare.openLegacy')}
         </Link>
       </div>
+
+      {related.length > 0 && (
+        <nav aria-labelledby="compare-related">
+          <h2 id="compare-related" className="section-title text-ink-100">
+            {t('compare.related')}
+          </h2>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+            {related.map((item) => (
+              <li key={item.modern.id}>
+                <Link
+                  to={`/compare/${category}/${item.modern.id}`}
+                  className="text-arcane-300 underline underline-offset-4"
+                >
+                  {t('compare.title', { name: item.modern.name })}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </article>
   );
 }

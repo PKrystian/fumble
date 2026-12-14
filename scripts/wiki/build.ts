@@ -1,3 +1,4 @@
+import '../../src/i18n/allDictionaries';
 import {
   copyFileSync,
   existsSync,

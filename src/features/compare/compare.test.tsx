@@ -5,6 +5,7 @@ import {
   comparePairFor,
   comparePairs,
   compareRows,
+  relatedPairs,
   isCompareCategory,
   textChanged,
   type ComparableItem,
@@ -116,6 +117,30 @@ function mount(path: string) {
 }
 
 describe('comparison data', () => {
+  it('orders related comparisons by shared level and school', () => {
+    const make = (id: string, level: number, school: string) => ({
+      modern: { id, name: id, source: 'XPHB', level, school },
+      legacy: { id: `${id}-phb`, name: id, source: 'PHB', hidden: true },
+    });
+    const current = make('fireball', 3, 'Evocation');
+    const pairs = [
+      current,
+      make('zeta', 3, 'Evocation'),
+      make('alpha', 1, 'Abjuration'),
+      make('beta', 3, 'Illusion'),
+      make('gamma', 1, 'Evocation'),
+      { modern: { id: 'plain', name: 'plain', source: 'XPHB' }, legacy: current.legacy },
+    ];
+    expect(relatedPairs(pairs, current).map((pair) => pair.modern.id)).toEqual([
+      'zeta',
+      'beta',
+      'gamma',
+      'alpha',
+      'plain',
+    ]);
+    expect(relatedPairs(pairs, current, 2)).toHaveLength(2);
+  });
+
   it('pairs only visible SRD 2024 entries with their hidden 2014 printing', () => {
     const items = [modernFireball, legacyFireball, shield, shieldOld, ...unpaired];
     expect(comparePairs(items).map((pair) => pair.modern.id)).toEqual([
@@ -252,6 +277,49 @@ describe('comparison pages', () => {
     expect(
       screen.getByText('The rule details are the same in both versions.'),
     ).toBeVisible();
+    expect(screen.getByText('None of the 9 rule details changed.')).toBeVisible();
+  });
+
+  it('adds a verdict, unchanged details, context, and related comparisons', () => {
+    mount('/compare/spells/fireball');
+    expect(screen.getByText('1 of 9 rule details changed.')).toBeVisible();
+    expect(
+      screen.getByText(/The 2024 Player's Handbook revised many spells/),
+    ).toBeVisible();
+    const same = screen.getByRole('region', { name: 'What stayed the same' });
+    expect(within(same).getAllByRole('listitem')).toHaveLength(8);
+    expect(within(same).getByText('Range: 150 feet.')).toBeVisible();
+    const related = screen.getByRole('navigation', { name: 'More comparisons' });
+    expect(
+      within(related).getByRole('link', { name: 'Shield: D&D 2014 vs 2024' }),
+    ).toHaveAttribute('href', '/compare/spells/shield/');
+  });
+
+  it('says when every detail changed and skips related links without other pairs', () => {
+    mocks.items.feats = [
+      {
+        id: 'alert',
+        name: 'Alert',
+        source: 'XPHB',
+        srd: true,
+        category: 'Origin',
+        prerequisite: 'None',
+        otherVersions: [{ id: 'alert-phb', source: 'PHB' }],
+      },
+      {
+        id: 'alert-phb',
+        name: 'Alert',
+        source: 'PHB',
+        hidden: true,
+        category: 'General',
+        prerequisite: 'Level 4',
+        otherVersions: [{ id: 'alert', source: 'XPHB' }],
+      },
+    ];
+    mount('/compare/feats/alert');
+    expect(screen.getByText('Every rule detail changed.')).toBeVisible();
+    expect(screen.getByText('2 of 2 rule details changed.')).toBeVisible();
+    expect(screen.queryByRole('navigation', { name: 'More comparisons' })).toBeNull();
   });
 
   it('hides full texts for classes', () => {

@@ -24,7 +24,7 @@ describe('LanguageSwitcher', () => {
     useLocaleStore.setState({ locale: 'en' });
   });
 
-  it('opens, keeps the current locale and navigates to another locale', () => {
+  it('opens, keeps the current locale and navigates to another locale', async () => {
     renderSwitcher();
     const trigger = screen.getByRole('button', { name: 'Change language' });
     fireEvent.click(trigger);
@@ -34,7 +34,7 @@ describe('LanguageSwitcher', () => {
 
     fireEvent.click(trigger);
     fireEvent.click(screen.getByRole('option', { name: 'Polski' }));
-    expect(screen.getByText('/pl/compendium/?q=spell')).toBeInTheDocument();
+    expect(await screen.findByText('/pl/compendium/?q=spell')).toBeInTheDocument();
     expect(useLocaleStore.getState().locale).toBe('pl');
   });
 
@@ -55,7 +55,7 @@ describe('LanguageSwitcher', () => {
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
   });
 
-  it('supports keyboard navigation and selecting the other locale', () => {
+  it('supports keyboard navigation and selecting the other locale', async () => {
     renderSwitcher();
     const trigger = screen.getByRole('button', { name: 'Change language' });
 
@@ -74,6 +74,6 @@ describe('LanguageSwitcher', () => {
     fireEvent.keyDown(trigger, { key: 'Enter' });
     fireEvent.keyDown(screen.getByRole('option', { name: 'Polski' }), { key: ' ' });
     expect(useLocaleStore.getState().locale).toBe('pl');
-    expect(screen.getByText('/pl/compendium/?q=spell')).toBeInTheDocument();
+    expect(await screen.findByText('/pl/compendium/?q=spell')).toBeInTheDocument();
   });
 });

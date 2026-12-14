@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { alertDialog, confirmDialog, useDialogStore } from './confirmStore';
@@ -39,11 +39,13 @@ describe('UI controls', () => {
     useSidebarStore.setState({ collapsed: false });
   });
 
-  it('switches locale while preserving the route', () => {
+  it('switches locale while preserving the route', async () => {
     renderAt(<LanguageSwitcher />, '/compendium/spells?level=1');
     fireEvent.click(screen.getByRole('button', { name: 'Change language' }));
     fireEvent.click(screen.getByRole('option', { name: 'Polski' }));
-    expect(screen.getByTestId('location')).toHaveTextContent('/pl/compendium/spells/');
+    await waitFor(() =>
+      expect(screen.getByTestId('location')).toHaveTextContent('/pl/compendium/spells/'),
+    );
   });
 
   it('closes the language menu with Escape', () => {

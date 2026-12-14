@@ -137,6 +137,19 @@ jobs:
           VITE_GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
           BING_SITE_VERIFICATION: ${{ secrets.BING_SITE_VERIFICATION }}
 
+      - name: Check GitHub Pages size limit
+        run: |
+          size=$(du -sb dist | cut -f1)
+          files=$(find dist -type f | wc -l)
+          echo "dist: $((size / 1048576)) MB in ${files} files"
+          if [ "$size" -gt 1073741824 ]; then
+            echo "::error::dist is over 1 GB; GitHub Pages publishes at most 1 GB"
+            exit 1
+          fi
+          if [ "$size" -gt 943718400 ]; then
+            echo "::warning::dist is over 900 MB; GitHub Pages publishes at most 1 GB"
+          fi
+
       - uses: actions/configure-pages@v6
 
       - uses: actions/upload-pages-artifact@v5

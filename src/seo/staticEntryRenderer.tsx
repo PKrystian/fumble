@@ -1,3 +1,4 @@
+import '@/i18n/allDictionaries';
 import { StaticShell } from './StaticShell';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
@@ -28,6 +29,8 @@ import { PremadePage } from '@/features/guides/PremadePage';
 import { PremadesPage } from '@/features/guides/PremadesPage';
 import { findPremade } from '@/features/guides/premades';
 import { stripLocale } from '@/i18n/pathUtils';
+import { ToolGuideContent } from '@/features/toolGuides/ToolGuide';
+import { toolGuideFor } from '@/features/toolGuides/guides';
 
 const PUBLIC_DOCUMENTS = {
   '/legal': LegalOverviewPage,
@@ -56,6 +59,11 @@ function publicElement(rest: string): ReactNode {
 export function renderPublicPage(path: string): string | null {
   const page = publicElement(stripLocale(path).rest.replace(/\/+$/, ''));
   return page ? renderReading(<StaticShell>{page}</StaticShell>, path) : null;
+}
+
+export function renderToolGuide(path: string): string {
+  const id = toolGuideFor(stripLocale(path).rest);
+  return id ? renderReading(<ToolGuideContent id={id} />, path) : '';
 }
 
 export function renderStaticShell(content: string, path: string): string {

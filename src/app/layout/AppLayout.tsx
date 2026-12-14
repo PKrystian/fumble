@@ -22,6 +22,7 @@ import { OfflineNotices } from '@/features/offline/OfflineNotices';
 import { DriveAutoSync } from '@/features/drive/DriveAutoSync';
 import { LiveNotices } from '@/features/live/LiveWidgets';
 import { DiscordWatchers } from '@/features/discord/DiscordWatchers';
+import { ToolGuide } from '@/features/toolGuides/ToolGuide';
 import { Sidebar } from './Sidebar';
 
 const SearchPalette = lazy(() =>
@@ -236,6 +237,7 @@ export function AppLayout() {
           >
             <div className="flex-1">
               <Outlet />
+              <ToolGuide />
             </div>
           </main>
           <LegalFooter />

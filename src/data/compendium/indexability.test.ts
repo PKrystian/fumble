@@ -116,6 +116,18 @@ describe('compendium entry indexability', () => {
     expect(
       compendiumPrintingSeo(entry('acid-splash-phb', { srd: false, hidden: true }), []),
     ).toEqual({ indexable: false });
+    const modern = entry('cloud-of-daggers', { source: 'XPHB', entries: ['New rules'] });
+    expect(
+      compendiumPrintingSeo(
+        entry('cloud-of-daggers-phb', {
+          srd: false,
+          hidden: true,
+          otherVersions: [{ id: modern.id, source: modern.source }],
+          entries: ['Original rules'],
+        }),
+        [modern],
+      ),
+    ).toEqual({ indexable: false });
   });
 
   it('indexes only SRD subclasses and skips duplicate routes under a hidden parent', () => {

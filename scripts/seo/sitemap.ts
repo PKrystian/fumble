@@ -1,3 +1,4 @@
+import '../../src/i18n/allDictionaries';
 import {
   existsSync,
   mkdirSync,
@@ -55,6 +56,7 @@ import {
   comparePairs,
   compareRows,
   isCompareCategory,
+  relatedPairs,
   textChanged,
   type ComparableItem,
   type CompareFormat,
@@ -93,6 +95,8 @@ interface PageInfo {
   canonicalTo?: string;
   links?: Array<{ path: string; title: string }>;
   sections?: Array<{ title: string; text: string }>;
+  html?: string;
+  appendix?: { title: string; entry: Entry };
   staticOnly?: boolean;
   monster?: MonsterEntry;
   chapter?: Entry;
@@ -102,6 +106,7 @@ interface PageInfo {
 
 interface StaticEntryRenderer {
   renderPublicPage: (path: string) => string | null;
+  renderToolGuide: (path: string) => string;
   renderStaticShell: (content: string, path: string) => string;
   renderBookChapter: (entry: Entry, path: string) => string;
   renderMonster: (monster: MonsterEntry, path: string) => string;
@@ -1717,11 +1722,48 @@ function collectPages(locale: Locale): PageInfo[] {
             : translate(locale, 'compare.spellLevel', { level }),
         featureLevel: (level) => translate(locale, 'compare.level', { level }),
       };
-      for (const pair of comparePairs((raw.items ?? []) as unknown as ComparableItem[])) {
+      const allPairs = comparePairs((raw.items ?? []) as unknown as ComparableItem[]);
+      for (const pair of allPairs) {
         const modern = localizedById.get(pair.modern.id) as unknown as ComparableItem;
         const legacy = localizedById.get(pair.legacy.id) as unknown as ComparableItem;
         const name = modern.name;
         const rows = compareRows(categoryId, { modern, legacy }, compareFormat);
+        const fieldLabel = (row: (typeof rows)[number]) =>
+          row.label ?? translate(locale, `compare.fields.${row.field}`);
+        const changedCount = rows.filter((row) => row.changed).length;
+        const sameRows = rows
+          .filter((row) => !row.changed)
+          .map((row) =>
+            translate(locale, 'compare.sameRow', {
+              field: fieldLabel(row),
+              value: row.modern,
+            }),
+          );
+        const table = `<h2>${escapeHtml(translate(locale, 'compare.details'))}</h2><table><thead><tr><th>${escapeHtml(translate(locale, 'compare.field'))}</th><th>${escapeHtml(translate(locale, 'compare.legacyShort'))}</th><th>${escapeHtml(translate(locale, 'compare.modernShort'))}</th></tr></thead><tbody>${rows
+          .map(
+            (row) =>
+              `<tr><th scope="row">${escapeHtml(fieldLabel(row))}</th><td>${escapeHtml(row.legacy)}</td><td>${escapeHtml(row.modern)}</td></tr>`,
+          )
+          .join('')}</tbody></table>`;
+        const modernEntries = [
+          ...(Array.isArray(modern.entries) ? modern.entries : []),
+          ...(Array.isArray(modern.entriesHigherLevel) ? modern.entriesHigherLevel : []),
+        ] as Entry[];
+        const appendix =
+          categoryId !== 'classes' && modernEntries.length
+            ? {
+                appendix: {
+                  title: translate(locale, 'compare.modernText'),
+                  entry: { type: 'entries', entries: modernEntries } as unknown as Entry,
+                },
+              }
+            : {};
+        const related = relatedPairs(allPairs, pair).map((item) => ({
+          path: `/compare/${categoryId}/${item.modern.id}`,
+          title: translate(locale, 'compare.title', {
+            name: (localizedById.get(item.modern.id) ?? item.modern).name,
+          }),
+        }));
         const changes = rows
           .filter((row) => row.changed)
           .map((row) =>
@@ -1741,7 +1783,7 @@ function collectPages(locale: Locale): PageInfo[] {
           path,
           title: `${title} - Fumble`,
           description: translate(locale, 'compare.description', { name }),
-          content: translate(locale, 'compare.description', { name }),
+          content: `${translate(locale, 'compare.description', { name })} ${translate(locale, `compare.about.${categoryId}`)}`,
           heading: title,
           breadcrumbTitle: title,
           kind: 'article',
@@ -1750,13 +1792,25 @@ function collectPages(locale: Locale): PageInfo[] {
               title: translate(locale, 'compare.summary'),
               text:
                 [
+                  changedCount
+                    ? translate(locale, 'compare.verdict', {
+                        changed: changedCount,
+                        total: rows.length,
+                      })
+                    : translate(locale, 'compare.verdictNone', { total: rows.length }),
                   ...changes,
                   ...(textChanged(pair)
                     ? [translate(locale, 'compare.textChanged')]
                     : []),
                 ].join(' ') || translate(locale, 'compare.noChanges'),
             },
+            {
+              title: translate(locale, 'compare.same'),
+              text: sameRows.join(' ') || translate(locale, 'compare.sameNone'),
+            },
           ],
+          html: table,
+          ...appendix,
           links: [
             {
               path: `${categoryPath}/${pair.modern.id}`,
@@ -1766,6 +1820,7 @@ function collectPages(locale: Locale): PageInfo[] {
               path: `${categoryPath}/${pair.legacy.id}`,
               title: translate(locale, 'compare.openLegacy'),
             },
+            ...related,
           ],
           ...(translated ? {} : { indexable: false }),
           parent: { path: '/compare', title: translate(locale, 'compare.index.title') },
@@ -2442,7 +2497,11 @@ function buildHtml(
       ? render.renderBookChapter(page.chapter, pathname)
       : page.monster
         ? render.renderMonster(page.monster, pathname)
-        : `<p>${content}</p>${sections}`);
+        : `<p>${content}</p>${sections}${page.html ?? ''}${
+            page.appendix
+              ? `<h2>${escapeHtml(page.appendix.title)}</h2>${render.renderBookChapter(page.appendix.entry, pathname)}`
+              : ''
+          }`);
   const source = page.source;
   const sourceTitle = source
     ? escapeHtml(
@@ -2465,7 +2524,8 @@ function buildHtml(
   const contentHtml = page.monster
     ? `${body}${encounter}${fallbackImage}`
     : `<h1 class="page-title">${heading}</h1>${page.wikiHtml !== undefined ? '' : fallbackImage}${body}`;
-  const staticContent = `<nav class="mb-4 text-sm" aria-label="${escapeHtml(translate(locale, 'seo.breadcrumb'))}">${breadcrumbs}</nav>${retry}${contentHtml}${attribution}${links}`;
+  const toolGuide = page.indexable === false ? '' : render.renderToolGuide(pathname);
+  const staticContent = `<nav class="mb-4 text-sm" aria-label="${escapeHtml(translate(locale, 'seo.breadcrumb'))}">${breadcrumbs}</nav>${retry}${contentHtml}${attribution}${links}${toolGuide}`;
   const publicContent =
     page.path === '/wiki' || page.path.startsWith('/wiki/')
       ? render.renderStaticShell(staticContent, pathname)

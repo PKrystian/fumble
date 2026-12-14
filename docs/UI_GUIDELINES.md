@@ -1139,6 +1139,10 @@ with equal thickness on every side.
 - `/compare` lists the comparisons by category with a search field. Compendium entries in
   a pair show Compare 2014 and 2024 in their action row. Comparison pages are prerendered
   with the summary as text and are indexable only where both entries are translated.
+- Below the summary a comparison states how many rule details changed, lists what stayed
+  the same, adds a short note on how the category changed in 2024 (`compare.about.<category>`),
+  and ends with up to six related comparisons, preferring the same spell level and school.
+  The prerendered page also carries the side by side table and the 2024 rules text.
 
 ### Favorites and notes
 
@@ -1371,6 +1375,21 @@ with equal thickness on every side.
   link to the Compendium, and the tips as a list. Using it fills the character creator
   draft and opens the last step; a draft in progress is replaced only after a confirm.
 - Guides, the premade list, and every premade page are prerendered in both languages.
+
+### Tool guides
+
+- Every indexable tool page ends with a How to use panel rendered by `ToolGuide` in
+  `AppLayout`, below the page. `src/features/toolGuides/guides.ts` maps the route to a guide
+  id, and the texts live under `toolGuides.items.<id>` in both dictionaries: `name` (used
+  in the heading, in the grammatical form the heading needs), `intro`, `step1` to `step4`,
+  and `q1`/`a1` to `q3`/`a3`.
+- The panel is a reading-width section with the numbered steps as an ordered list and the
+  questions as a description list. It is hidden when printing. The same markup is
+  prerendered into the static HTML of the page, so search engines read it without
+  JavaScript.
+- Guide text describes only what the tool really does. When a tool changes, update its
+  guide in both languages; the tests check that every key exists and that no typographic
+  symbols slip in.
 
 ### Campaigns
 
