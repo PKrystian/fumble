@@ -68,8 +68,7 @@ export function compendiumPrintingSeo(
     siblings.some((candidate) => candidate.id === version.id && !candidate.hidden),
   )?.id;
   const visible = siblings.find((candidate) => candidate.id === visibleId);
-  if (!visible) return { indexable: false };
-  if (!item.srd) return { indexable: true };
+  if (!visible || !item.srd) return { indexable: false };
 
   const content = printingContent(item);
   if (content === '[]') return { indexable: false };

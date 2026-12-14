@@ -164,3 +164,23 @@ export function textChanged({ legacy, modern }: ComparePair): boolean {
     JSON.stringify([item.entries ?? null, item.entriesHigherLevel ?? null]);
   return body(legacy) !== body(modern);
 }
+
+export function relatedPairs<T extends ComparableItem>(
+  pairs: readonly ComparePair<T>[],
+  current: ComparePair<T>,
+  limit = 6,
+): ComparePair<T>[] {
+  const score = ({ modern }: ComparePair<T>) =>
+    (modern.level !== undefined && modern.level === current.modern.level ? 2 : 0) +
+    (modern.school !== undefined && modern.school === current.modern.school ? 1 : 0);
+  return pairs
+    .filter((pair) => pair.modern.id !== current.modern.id)
+    .map((pair) => ({ pair, score: score(pair) }))
+    .sort(
+      (left, right) =>
+        right.score - left.score ||
+        left.pair.modern.name.localeCompare(right.pair.modern.name),
+    )
+    .slice(0, limit)
+    .map(({ pair }) => pair);
+}

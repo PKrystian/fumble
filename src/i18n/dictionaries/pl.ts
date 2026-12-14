@@ -5541,6 +5541,25 @@ const pl: Dictionary = {
     noChanges: 'Szczegóły zasad są takie same w obu wersjach.',
     changedRow: '{{field}}: {{legacy}} w 2014, {{modern}} w 2024.',
     textChanged: 'Tekst zasad został napisany od nowa; porównaj obie wersje poniżej.',
+    verdict: 'Zmienione szczegóły zasad: {{changed}} z {{total}}.',
+    verdictNone: 'Żaden z {{total}} szczegółów zasad się nie zmienił.',
+    same: 'Co zostało bez zmian',
+    sameRow: '{{field}}: {{value}}.',
+    sameNone: 'Zmienił się każdy szczegół zasad.',
+    related: 'Więcej porównań',
+    modernText: 'Tekst zasad 2024',
+    about: {
+      spells:
+        'Podręcznik Gracza 2024 zmienił wiele zaklęć: części zmieniono czas rzucania, zasięg lub komponenty, a wiele opisano od nowa, żeby były jaśniejsze. Jeśli przy stole łączycie podręczniki, korzystajcie z wersji wybranej przez MG dla kampanii.',
+      classes:
+        'Podręcznik Gracza 2024 przebudował każdą klasę: wszystkie podklasy zaczynają się na 3. poziomie, klasy walczące zyskały mistrzostwo broni, a wiele cech przeniesiono na inne poziomy.',
+      feats:
+        'W zasadach 2024 atuty są podzielone na kategorie, na przykład atuty pochodzenia i ogólne, a wiele z nich ma nowe wymagania lub efekty.',
+      species:
+        'W zasadach 2024 premie do wartości cech przeszły z gatunku do pochodzenia, więc gatunek opisuje teraz głównie rozmiar, szybkość i cechy.',
+      backgrounds:
+        'W zasadach 2024 każde pochodzenie daje premie do wartości cech, atut pochodzenia, dwie umiejętności i narzędzie, więc ten wybór znaczy więcej niż wcześniej.',
+    },
     details: 'Obok siebie',
     field: 'Szczegół',
     legacyShort: '2014',
@@ -7723,6 +7742,539 @@ const pl: Dictionary = {
     originalLanguage:
       'Opisy wydań pochodzą z oryginalnego, angielskiego dziennika projektu.',
     empty: 'Brak wpisów historii zmian. Dziennik jest dostępny w repozytorium.',
+  },
+  toolGuides: {
+    title: 'Jak korzystać z {{tool}}',
+    faqTitle: 'Pytania i odpowiedzi',
+    items: {
+      creator: {
+        name: 'kreatora postaci',
+        intro:
+          'Kreator postaci prowadzi przez tworzenie postaci D&D 2024 w siedmiu krokach i zamienia wynik w gotową kartę postaci. Działa w przeglądarce, nie wymaga konta i zapamiętuje szkic, dopóki nie utworzysz postaci.',
+        step1:
+          'Wybierz klasę, potem pochodzenie i gatunek. Długie listy mają wyszukiwarkę, a każda karta pokazuje najważniejsze fakty w jednej linii.',
+        step2:
+          'Ustal wartości cech: standardowy zestaw, kupowanie punktów albo rzuty kośćmi, i dodaj premie z pochodzenia (+2 i +1 albo +1 do trzech cech).',
+        step3:
+          'Wybierz umiejętności, ekwipunek startowy, języki i zaklęcia. Lista kroków oznacza ukończone kroki, a między krokami możesz przechodzić w dowolnej kolejności.',
+        step4:
+          'Otwórz podsumowanie, uzupełnij brakujące wybory, przeczytaj uwagi Warto sprawdzić i kliknij Utwórz postać, aby otworzyć gotową kartę.',
+        q1: 'Czy mogę stworzyć postać bez wybierania wszystkiego samodzielnie?',
+        a1: 'Tak. Losowa postać wypełnia każdy krok z dostępnej zawartości: klasę, pochodzenie, gatunek, cechy, ekwipunek, zaklęcia i imię. Każdy krok możesz potem zmienić.',
+        q2: 'Czy mogę użyć własnego pochodzenia?',
+        a2: 'Tak. Własne pochodzenie to pierwsza karta na liście i działa według zasad 2024: trzy cechy do premii, atut pochodzenia, dwie umiejętności, narzędzie oraz własny ekwipunek albo 50 sz.',
+        q3: 'Gdzie zapisuje się moja postać?',
+        a3: 'Tylko w tej przeglądarce. Zrób kopię na stronie Kopia danych albo włącz synchronizację z Dyskiem Google, aby mieć postacie na innych urządzeniach.',
+      },
+      spellbooks: {
+        name: 'ksiąg zaklęć',
+        intro:
+          'Księga zaklęć śledzi magiczną część postaci: znane i przygotowane zaklęcia, limity, ST, premię do ataku i komórki zaklęć. Działa z zasadami D&D 2024 i 2014, także dla postaci wieloklasowych.',
+        step1:
+          'Utwórz księgę i wybierz edycję, klasę, podklasę, poziom i modyfikator cechy rzucania zaklęć. Postać wieloklasowa dostaje kolejne klasy w tym samym oknie.',
+        step2:
+          'Otwórz zakładkę z listą zaklęć klasy i dodaj zaklęcia, które postać zna lub przygotowuje. Zaklęcia z cech klasy lub podklasy są zawsze przygotowane.',
+        step3:
+          'Sprawdź liczniki sztuczek i przygotowanych zaklęć. Fumble ostrzega po przekroczeniu limitu, ale go nie blokuje, więc zasady domowe nadal działają.',
+        step4:
+          'W trakcie gry wydawaj i odzyskuj komórki zaklęć. Krótki odpoczynek przywraca Magię paktu, a długi wszystkie komórki.',
+        q1: 'Jak liczone są komórki zaklęć przy wieloklasowości?',
+        a1: 'Komórki z co najmniej dwóch klas rzucających zaklęcia pochodzą z tabeli wieloklasowego czarującego wybranej edycji. Magia paktu jest liczona osobno, zgodnie z zasadami.',
+        q2: 'Czy mogę dodać zaklęcie spoza listy mojej klasy?',
+        a2: 'Tak. Dodaj je jako dodatkowe zaklęcie z Kompendium przyciskiem Dodaj do księgi zaklęć. Dodatkowe zaklęcia są zawsze przygotowane i nie liczą się do limitów.',
+        q3: 'Czy MG może dać mi dodatkowe komórki?',
+        a3: 'Tak. Okno Dostosuj komórki pozwala dodać lub odjąć komórki na każdym kręgu ponad wartości z tabeli klasy, a zmiana jest widoczna przy każdym wierszu.',
+      },
+      planner: {
+        name: 'planera rozwoju postaci',
+        intro:
+          'Planer rozwoju rozkłada postać D&D 2024 lub 2014 od 1. do 20. poziomu, po jednej karcie na poziom. Pokazuje cechy klasy, punkty wytrzymałości, premię z biegłości i komórki zaklęć, więc wieloklasowość zaplanujesz przed decyzją.',
+        step1: 'Utwórz plan, wybierz edycję i klasę na 1. poziomie.',
+        step2:
+          'Dodawaj kolejne poziomy. Domyślnie wybrana jest ostatnia klasa, a nowa klasa pokazuje link do zasad wieloklasowości.',
+        step3:
+          'Rozwiń cechy na każdej karcie, aby zobaczyć, co zyskujesz, i wybierz podklasy w panelu podsumowania.',
+        step4:
+          'Dopisz notatki do dowolnego poziomu, a gdy plan jest gotowy, jednym przyciskiem utwórz z niego księgę zaklęć.',
+        q1: 'Czy planer pokazuje punkty wytrzymałości?',
+        a1: 'Tak. Każda karta pokazuje średni przyrost PW na danym poziomie i sumę, a panel podsumowania sumę dla całego planu.',
+        q2: 'Czy mogę zaplanować postać wieloklasową?',
+        a2: 'Tak. Na dowolnym nowym poziomie wybierz inną klasę. Planer liczy poziomy każdej klasy osobno i zaznacza wzrost premii z biegłości.',
+        q3: 'Czy mogę udostępnić plan?',
+        a3: 'Tak. Przycisk Udostępnij kopiuje link z planem w środku. Nic nie trafia na serwer, dane są w samym linku.',
+      },
+      spellCards: {
+        name: 'kart zaklęć',
+        intro:
+          'Karty zaklęć zamieniają zaklęcia D&D 2024 i 2014 w karty do druku wielkości karty do gry. Każda karta ma czas rzucania, zasięg, komponenty, czas trwania i pełny opis.',
+        step1:
+          'Wybierz zaklęcia albo wczytaj wszystkie zaklęcia z jednej ze swoich ksiąg zaklęć.',
+        step2:
+          'Sprawdź podgląd. Długie opisy się zmniejszają, a zaklęcie, które dalej się nie mieści, przechodzi na kolejną kartę oznaczoną jako ciąg dalszy.',
+        step3: 'Wybierz rozmiar papieru na pasku narzędzi.',
+        step4:
+          'Kliknij przycisk drukowania i wydrukuj karty albo zapisz je jako PDF w oknie drukowania przeglądarki.',
+        q1: 'Jaki rozmiar mają karty?',
+        a1: '63,5 na 88,9 mm, czyli rozmiar zwykłej karty do gry, więc pasują do popularnych koszulek.',
+        q2: 'Czy mogę wydrukować karty całej księgi zaklęć naraz?',
+        a2: 'Tak. Wczytaj księgę, a każde zaklęcie z niej stanie się kartą na jednym arkuszu.',
+        q3: 'Czy do zrobienia PDF muszę coś instalować?',
+        a3: 'Nie. Użyj opcji Zapisz jako PDF w oknie drukowania przeglądarki.',
+      },
+      crafting: {
+        name: 'kalkulatora rzemiosła',
+        intro:
+          'Kalkulator rzemiosła liczy czas i koszt wytwarzania według zasad D&D 2024 dla zwykłego ekwipunku, magicznych przedmiotów, zwojów zaklęć i mikstur leczenia.',
+        step1:
+          'Wybierz, co tworzysz: zwykły przedmiot, magiczny przedmiot, zwój zaklęcia albo miksturę leczenia.',
+        step2:
+          'Wybierz przedmiot z Kompendium albo wpisz jego cenę, rzadkość lub krąg zaklęcia. Fumble uzupełni to, co odczyta z przedmiotu.',
+        step3:
+          'Ustaw liczbę pracujących postaci. Pomocnicy dzielą czas, a czas dla jednej postaci pozostaje widoczny.',
+        step4:
+          'Odczytaj czas, koszt i potrzebne narzędzie, a potem dodaj pracę jako projekt czasu wolnego na karcie postaci.',
+        q1: 'Jak liczony jest czas wytwarzania?',
+        a1: 'Zwykły przedmiot zajmuje jeden dzień na każde 10 sz ceny, w zaokrągleniu w górę, i wymaga materiałów za połowę ceny. Magiczne przedmioty korzystają z tabeli rzadkości, a materiały eksploatacyjne inne niż zwoje mają czas o połowę krótszy.',
+        q2: 'Czy kalkulator obsługuje zwoje zaklęć?',
+        a2: 'Tak. Zwoje korzystają z tabeli kosztów zwojów z zasad 2024, według kręgu zaklęcia.',
+        q3: 'Czy mogę śledzić dni pracy?',
+        a3: 'Tak. Przycisk Dodaj jako projekt umieszcza pracę w zakładce Czas wolny na karcie postaci, gdzie zaznaczasz wykorzystane dni.',
+      },
+      bastions: {
+        name: 'trackera bastionów',
+        intro:
+          'Tracker bastionów prowadzi bastiony z D&D 2024: specjalne i podstawowe pomieszczenia, rozkazy na każdą turę bastionu, obrońców i wydarzenia z automatycznymi rzutami.',
+        step1:
+          'Utwórz bastion i ustaw jego poziom, żeby tracker znał limit specjalnych pomieszczeń.',
+        step2:
+          'Dodaj specjalne pomieszczenia z listy z wyszukiwarką oraz podstawowe pomieszczenia z kosztem i czasem budowy.',
+        step3:
+          'W każdej turze bastionu wydaj rozkaz każdemu specjalnemu pomieszczeniu albo wydaj Rozkaz Utrzymania dla całego bastionu.',
+        step4:
+          'Kliknij Zakończ turę bastionu. Rozkaz Utrzymania losuje wydarzenie i stosuje jego skutki, na przykład utratę lub zysk obrońców, a wszystko trafia do historii.',
+        q1: 'Czy wydarzenia bastionu są losowane automatycznie?',
+        a1: 'Tak. Przy utrzymaniu tracker rzuca k100, pokazuje szczegóły wydarzenia i pyta o decyzję tam, gdzie wydarzenie jej wymaga.',
+        q2: 'Ile specjalnych pomieszczeń mogę mieć?',
+        a2: 'Tracker liczy je względem limitu dla twojego poziomu i blokuje pomieszczenia, które już masz.',
+        q3: 'Czy mogę prowadzić kilka bastionów?',
+        a3: 'Tak. Każdy bastion ma własną kartę na liście, własną historię i notatki.',
+      },
+      statgen: {
+        name: 'generatora wartości cech',
+        intro:
+          'Generator wartości cech tworzy cechy postaci D&D na cztery sposoby: rzut 4k6 z odrzuceniem najniższej kości, standardowy zestaw, kupowanie punktów albo ręczne wpisanie. Dolicza premie z pochodzenia i przenosi wynik na postać.',
+        step1:
+          'Wybierz metodę w zakładkach: rzut kośćmi, standardowy zestaw, kupowanie punktów albo ręcznie.',
+        step2:
+          'Przypisz wartości do cech. Wybranie wartości, którą ma już inna cecha, zamienia je miejscami, a kupowanie punktów pokazuje koszt i pozostałe punkty.',
+        step3:
+          'Dodaj premie z pochodzenia (+2 i +1 albo +1 do trzech cech w D&D 2024) i inne premie.',
+        step4:
+          'Sprawdź sumy i modyfikatory, a potem użyj wyników na postaci. Najpierw zobaczysz podgląd obecnych i nowych wartości.',
+        q1: 'Jak działają rzuty?',
+        a1: 'Każda cecha to rzut 4k6 z odrzuceniem najniższej kości. Odrzucona kość jest przekreślona, więc łatwo sprawdzić rzut.',
+        q2: 'Ile punktów daje kupowanie punktów?',
+        a2: 'Standardowe 27 punktów i wartości od 8 do 15 przed premiami. Podwyżki, na które brakuje punktów, są wyłączone.',
+        q3: 'Czy cecha może przekroczyć 20?',
+        a3: 'Generator pokazuje ostrzeżenie przy sumie powyżej 20, ale jej nie blokuje, więc działa też ze specjalnymi nagrodami.',
+      },
+      backstory: {
+        name: 'generatora historii postaci',
+        intro:
+          'Generator historii losuje przeszłość postaci D&D z tabel Oto twoje życie: rodziców, rodzeństwo, dzieciństwo, powody wyboru tła i klasy oraz ważne wydarzenia.',
+        step1: 'Wybierz gatunek, tło, klasę i wiek albo zostaw dowolne z nich na Losowo.',
+        step2: 'Wpisz modyfikator Charyzmy, z którego korzystają niektóre tabele.',
+        step3:
+          'Wylosuj historię. Każda jej część pojawia się w osobnym panelu, a dodatkowe rzuty są wcięte pod nią.',
+        step4:
+          'Skopiuj wynik jako tekst albo dodaj go do notatek postaci, a potem opisz go własnymi słowami.',
+        q1: 'Skąd pochodzą tabele?',
+        a1: "Z tabel Oto twoje życie z Xanathar's Guide to Everything.",
+        q2: 'Czy wynik zmienia język razem ze stroną?',
+        a2: 'Tak. Wynik jest zapisany jako odwołania do tabel, więc po zmianie języka ta sama historia pojawia się w nowym języku.',
+        q3: 'Czy mogę zachować udaną historię?',
+        a3: 'Tak. Dodaj do notatek postaci dopisuje ją do karty postaci, a ostatni wynik zostaje zapamiętany w tej przeglądarce.',
+      },
+      campaigns: {
+        name: 'ustawień kampanii',
+        intro:
+          'Ustawienia kampanii pozwalają MG zdecydować, z jakiej zawartości D&D korzysta stół: źródła, zakazane opcje, wieloklasowość i zasady domowe. Gracze korzystający z kampanii widzą tylko to, na co stół pozwala.',
+        step1: 'Utwórz kampanię i wybierz edycję oraz dozwolone podręczniki.',
+        step2:
+          'Zablokuj niechciane wpisy, ustaw, czy wieloklasowość jest dozwolona, i zapisz zasady domowe w notatkach.',
+        step3: 'Udostępnij kampanię graczom jako link.',
+        step4:
+          'Używaj kampanii. Kompendium, kreator postaci i inne narzędzia pokażą wtedy tylko dozwoloną zawartość.',
+        q1: 'Czy gracze potrzebują konta, żeby użyć mojej kampanii?',
+        a1: 'Nie. Otwierają link i dodają kampanię do swojego Fumble w przeglądarce.',
+        q2: 'Czym są przykładowe kampanie?',
+        a2: 'Gotowymi kampaniami do wypróbowania. Niektóre zawierają własne opcjonalne zasady, klasy i przedmioty Fumble.',
+        q3: 'Czy mogę wrócić do całej zawartości?',
+        a3: 'Tak. Przestań używać kampanii, a każde narzędzie znowu pokaże wszystko.',
+      },
+      dice: {
+        name: 'rzutów kośćmi',
+        intro:
+          'Rzuty kośćmi pozwalają rzucać dowolnymi kośćmi D&D w przeglądarce: pojedynczymi kośćmi, całymi wyrażeniami jak 2k6 + 3, z ułatwieniem i utrudnieniem, oraz zapisanymi pulami kości.',
+        step1: 'Kliknij kość albo wpisz wyrażenie, na przykład 1k20 + 5 albo 8k6.',
+        step2: 'Rzuć z ułatwieniem lub utrudnieniem, gdy potrzebujesz dwóch k20.',
+        step3:
+          'Zapisz pule, którymi rzucasz często, na przykład atak bronią i jego obrażenia.',
+        step4: 'Sprawdź ostatni wynik i historię pod nim.',
+        q1: 'Czy rzuty są uczciwe?',
+        a1: 'Tak. Każda kość jest rzucana osobno i pokazana oddzielnie, nie tylko suma, więc możesz sprawdzić każdy rzut.',
+        q2: 'Czy mogę zapisywać kości po polsku?',
+        a2: 'Tak. Wyrażenia jak 2k6 działają tak samo jak 2d6.',
+        q3: 'Czy mogę wysyłać rzuty na Discorda?',
+        a3: 'Tak. Podłącz webhook Discorda na stronie Discord, a rzuty trafią na twój kanał.',
+      },
+      dpr: {
+        name: 'kalkulatora obrażeń',
+        intro:
+          'Kalkulator obrażeń liczy średnie obrażenia na rundę dla buildów D&D. Uwzględnia szansę trafienia, trafienia krytyczne, ułatwienie, zaklęcia z rzutem obronnym, Atak z zaskoczenia i odporności, a do czterech zestawów porównuje dla dowolnej KP.',
+        step1:
+          'Utwórz zestaw i dodaj jego ataki: rzuty ataku, rzuty obronne albo automatyczne trafienia.',
+        step2:
+          'Wpisz premię do ataku albo ST i obrażenia jako kości, na przykład 2k6 + 4.',
+        step3: 'Dodaj drugi, trzeci lub czwarty zestaw, aby porównać buildy.',
+        step4:
+          'Odczytaj średnie i wykres, który pokazuje każdy zestaw dla KP od 10 do 25.',
+        q1: 'Czy kalkulator uwzględnia trafienia krytyczne?',
+        a1: 'Tak. Trafienie krytyczne podwaja kości obrażeń, a ułatwienie i utrudnienie zmieniają szansę na trafienie i na krytyk.',
+        q2: 'Czy mogę dodać atak potwora?',
+        a2: 'Tak. Ataki potworów i broni dodasz z Kompendium.',
+        q3: 'Czy mogę udostępnić zestaw?',
+        a3: 'Tak. Udostępnij kopiuje link ze wszystkimi zestawami w środku.',
+      },
+      discord: {
+        name: 'webhooka Discorda',
+        intro:
+          'Fumble może wysyłać na kanał Discorda rzuty kośćmi, tury inicjatywy, rundy, łupy, awanse i linki do sesji na żywo przez webhook, prosto z przeglądarki.',
+        step1:
+          'W Discordzie otwórz ustawienia kanału, wybierz Integracje i utwórz webhook. Skopiuj jego adres.',
+        step2: 'Wklej adres w Fumble, nadaj nazwę i zapisz.',
+        step3: 'Kliknij Wyślij wiadomość testową, aby sprawdzić, czy wiadomość dociera.',
+        step4:
+          'Włącz zdarzenia wysyłane automatycznie i korzystaj z przycisków Wyślij na Discorda w innych narzędziach.',
+        q1: 'Czy mój webhook trafia do kogoś innego?',
+        a1: 'Nie. Jest przechowywany tylko w tej przeglądarce i pominięty w kopiach danych oraz synchronizacji z Dyskiem.',
+        q2: 'Czy Fumble oznacza ludzi na serwerze?',
+        a2: 'Nie. Automatyczne wiadomości nigdy nikogo nie oznaczają.',
+        q3: 'Dlaczego automatyczna wiadomość nie dotarła?',
+        a3: 'Automatyczne wiadomości są wysyłane tylko wtedy, gdy karta Fumble jest na pierwszym planie, żeby dwie otwarte karty nie wysyłały ich podwójnie.',
+      },
+      live: {
+        name: 'sesji na żywo',
+        intro:
+          'Sesja na żywo łączy graczy z MG w przeglądarce. PW, KP, stany i rzuty graczy pojawiają się na ekranie MG i w inicjatywie na bieżąco, bez zakładania konta.',
+        step1: 'MG otwiera pokój i udostępnia sześcioznakowy kod albo link dla graczy.',
+        step2: 'Każdy gracz wybiera jedną ze swoich postaci i wpisuje kod.',
+        step3:
+          'W trakcie gry MG widzi PW, KP, stany i rzuty każdego gracza, a obrażenia z inicjatywy trafiają od razu na kartę gracza.',
+        step4: 'MG może wysyłać graczom wiadomości i łupy. Po sesji zamknij pokój.',
+        q1: 'Czy gracze potrzebują konta?',
+        a1: 'Nie. Potrzebują kodu i postaci w Fumble we własnej przeglądarce.',
+        q2: 'Co jeśli ktoś straci połączenie?',
+        a2: 'Gracz po odświeżeniu łączy się ponownie automatycznie, a utracone połączenie Fumble próbuje odzyskać kilka razy.',
+        q3: 'Czy MG widzi całą kartę gracza?',
+        a3: 'Tak. Przycisk Karta otwiera podgląd podłączonej postaci tylko do odczytu, który śledzi zmiany na żywo.',
+      },
+      schedule: {
+        name: 'harmonogramu sesji',
+        intro:
+          'Harmonogram sesji planuje spotkania D&D w prawdziwych datach. Powtarza cotygodniowe sesje, eksportuje daty do Kalendarza Google lub innej aplikacji, łączy podsumowania z dziennika sesji i udostępnia plan graczom.',
+        step1:
+          'Dodaj termin z godziną rozpoczęcia, długością, tytułem, kampanią oraz miejscem lub linkiem.',
+        step2:
+          'Powtórz go co 1, 2 lub 4 tygodnie, aby od razu zaplanować kolejne miesiące.',
+        step3:
+          'Przy każdym terminie zapisz prywatny plan dla siebie i podsumowanie dla graczy.',
+        step4:
+          'Udostępnij harmonogram graczom albo pobierz terminy jako plik .ics do kalendarza.',
+        q1: 'Czy gracze mogą dodać terminy do swojego kalendarza?',
+        a1: 'Tak. Plik .ics działa z Kalendarzem Google, Kalendarzem Apple i Outlookiem.',
+        q2: 'Czy gracze widzą mój prywatny plan?',
+        a2: 'Nie. Udostępniony harmonogram i plik kalendarza pomijają plany i linki do dziennika sesji.',
+        q3: 'Czy mogę połączyć termin z wpisem w dzienniku sesji?',
+        a3: 'Tak. Przy minionych terminach możesz wybrać lub utworzyć wpis w dzienniku i użyć go jako podsumowania dla graczy.',
+      },
+      npcs: {
+        name: 'trackera BN',
+        intro:
+          'Tracker bohaterów niezależnych przechowuje wszystkich BN kampanii: wygląd, głos, osobowość, motywację i sekrety, z losowymi pomysłami, frakcjami, statystykami, relacjami i spotkaniami.',
+        step1: 'Dodaj BN i nadaj mu imię.',
+        step2:
+          'Wypełnij pola opisu samodzielnie albo wylosuj pomysły do dowolnego pola. Wypełnij puste pola losuje tylko pola, które zostały puste.',
+        step3: 'Połącz frakcję, statystyki z bestiariusza i relacje z innymi BN.',
+        step4:
+          'Zapisuj spotkania z drużyną, żeby pamiętać, co padło, gdy BN pojawi się znowu.',
+        q1: 'Ilu BN mogę przechowywać?',
+        a1: 'Do 500, z wyszukiwarką i filtrami według frakcji i statusu.',
+        q2: 'Czy mogę udostępnić BN graczom?',
+        a2: 'Tak. Udostępniony BN nie zawiera sekretu, frakcji ani relacji.',
+        q3: 'Czy wygenerowane imię mogę zamienić w BN?',
+        a3: 'Tak. Generator imion zapisuje dowolne imię jako BN.',
+      },
+      sessionZero: {
+        name: 'narzędzi na sesję zero',
+        intro:
+          'Narzędzia na sesję zero pomagają stołowi D&D uzgodnić treści przed grą: lista linii i zasłon, oczekiwania wobec kampanii, narzędzia bezpieczeństwa, wspólne odpowiedzi oraz karty X-Card i Script Change.',
+        step1:
+          'Oceń każdy temat jako W porządku, Najpierw zapytaj, Zasłona albo Linia i dodaj własne tematy.',
+        step2: 'Zapisz oczekiwania wobec kampanii dla całej grupy.',
+        step3: 'Wyślij arkusz graczom jako link i dodaj ich odpowiedzi, gdy je odeślą.',
+        step4:
+          'Przeczytaj odpowiedzi grupy, które pokazują najostrzejszą ocenę każdego tematu, i miej karty stołu pod ręką w trakcie gry.',
+        q1: 'Czy gracze widzą odpowiedzi innych?',
+        a1: 'Widok grupy pokazuje najostrzejszą ocenę i liczbę osób, które ją wybrały, ale nie ich imiona.',
+        q2: 'Czym są karty stołu?',
+        a2: 'To karty X-Card, Cofnij, Pauza i Przewiń na pełnym ekranie, dzięki którym każdy może zatrzymać lub zmienić scenę bez tłumaczenia się.',
+        q3: 'Ile odpowiedzi graczy mogę zebrać?',
+        a3: 'Do 12 arkuszy graczy oraz twój własny.',
+      },
+      factions: {
+        name: 'trackera frakcji',
+        intro:
+          'Tracker frakcji śledzi stosunek i renomę drużyny w każdej frakcji, cele frakcji jako zegary postępu, tury frakcji, członków, relacje i historię.',
+        step1: 'Dodaj frakcję z jej celami i nastawieniem.',
+        step2:
+          'Zmieniaj stosunek drużyny od -10 do +10 i jej renomę w miarę rozwoju fabuły, z powodem każdej zmiany.',
+        step3: 'Dodaj zegary celów z 4, 6, 8 lub 12 segmentami.',
+        step4:
+          'Między sesjami rozegraj turę frakcji, aby wylosować postęp każdego niedokończonego zegara.',
+        q1: 'Jak działa tura frakcji?',
+        a1: 'Każdy niedokończony zegar rzuca k6: od 1 do 3 brak postępu, 4 lub 5 to jeden segment, a 6 to dwa. Wyniki trafiają do historii każdej frakcji.',
+        q2: 'Co oznaczają wartości stosunku?',
+        a2: 'Od -10 do +10 odpowiadają nastawieniom Wrogie, Nieprzyjazne, Neutralne, Przyjazne i Sojusznicze.',
+        q3: 'Czy mogę przypisać BN do frakcji?',
+        a3: 'Tak. Frakcja pokazuje swoich BN i pozwala dodać nowego.',
+      },
+      calendar: {
+        name: 'kalendarza kampanii',
+        intro:
+          'Kalendarz kampanii śledzi datę w świecie gry według Kalendarza Harptos, kalendarza Galifar albo własnego kalendarza. Pozwala też planować wydarzenia, losować pogodę i liczyć czas podróży.',
+        step1:
+          'Wybierz gotowy kalendarz albo zbuduj własny z nazwami i długościami miesięcy.',
+        step2: 'Ustaw bieżącą datę w świecie gry i przesuwaj ją, gdy mijają dni.',
+        step3:
+          'Dodawaj wydarzenia w dowolnych dniach, na przykład święta, terminy albo punkt startu następnej sesji.',
+        step4:
+          'Losuj pogodę dla klimatu i pory roku oraz licz czas podróży według tempa lub pojazdu.',
+        q1: 'Czy mogę później zmienić kalendarz?',
+        a1: 'Tak. Daty, wydarzenia i pogoda są zapisane jako liczba dni, więc zmiana zachowuje rok i dzień roku.',
+        q2: 'W jakich jednostkach jest pogoda?',
+        a2: 'W stopniach Celsjusza po polsku i Fahrenheita po angielsku. Podróże są liczone w milach.',
+        q3: 'Czy inne narzędzia korzystają z daty kalendarza?',
+        a3: 'Tak. Spotkania z BN i historia frakcji zapisują bieżącą datę gry, gdy kalendarz jest w użyciu.',
+      },
+      battleMap: {
+        name: 'mapy bitwy',
+        intro:
+          'Mapa bitwy prowadzi walki D&D na prostej siatce: żetony z inicjatywy, mgła wojny, odległości w stopach i osobny widok dla graczy na drugim ekranie.',
+        step1:
+          'Ustaw rozmiar siatki i liczbę stóp na pole w Ustawieniach mapy oraz dodaj tło, jeśli je masz.',
+        step2: 'Dodaj żetony z inicjatywy albo żetony z nazwą.',
+        step3:
+          'Przesuwaj żetony myszą lub strzałkami i mierz odległości narzędziem Zmierz.',
+        step4:
+          'Włącz mgłę wojny, odsłaniaj obszary w miarę eksploracji i otwórz widok graczy na drugim ekranie.',
+        q1: 'Czy mapa obsługuje heksy?',
+        a1: 'Tak. Wybierz Heksy w polu Siatka. Odległości są wtedy liczone w heksach zamiast pól.',
+        q2: 'Co widzą gracze?',
+        a2: 'Widok graczy pokazuje odsłonięte obszary, widoczne żetony, rundę i to, czyja jest tura. Ukryte żetony i mgła pozostają ukryte.',
+        q3: 'Czy mapa jest połączona z inicjatywą?',
+        a3: 'Tak. Żetony z inicjatywy mają nazwę uczestnika, aktywną turę zaznaczają złotym pierścieniem i blakną przy 0 PW.',
+      },
+      initiative: {
+        name: 'śledzenia inicjatywy',
+        intro:
+          'Śledzenie inicjatywy prowadzi walkę w D&D: kolejność, punkty wytrzymałości, rundy, tury, stany, efekty, koncentrację i akcje legendarne, z osobnym ekranem dla graczy.',
+        step1:
+          'Dodaj uczestników ze swoich postaci, bestiariusza lub zapisanego starcia albo wpisz ich ręcznie.',
+        step2:
+          'Rzuć inicjatywę za potwory i BN albo za wszystkich, z ułatwieniem tam, gdzie przysługuje.',
+        step3:
+          'Rozpocznij walkę i przechodź między turami. Śledź PW, stany i efekty, które same odliczają rundy.',
+        step4:
+          'Otwórz ekran graczy, aby pokazać kolejność i stan zdrowia bez zdradzania dokładnych PW potworów.',
+        q1: 'Czy tracker przypomina o testach koncentracji?',
+        a1: 'Tak. Gdy koncentrujące się stworzenie otrzyma obrażenia, tracker pokazuje ST rzutu na Kondycję i pyta, czy koncentracja została utrzymana.',
+        q2: 'Czy mogę ukryć potwora przed graczami?',
+        a2: 'Tak. Ukryte wiersze nie pojawiają się na ekranie graczy i są dla ciebie oznaczone.',
+        q3: 'Czy mogę zadać obrażenia obszarowe wielu stworzeniom?',
+        a3: 'Tak. Efekt obszarowy rzuca rzuty obronne wybranych celów i zadaje pełne lub połowiczne obrażenia z uwzględnieniem odporności i podatności.',
+      },
+      loot: {
+        name: 'generatora łupów',
+        intro:
+          'Generator łupów tworzy skarby D&D: łupy indywidualne, skarbce, nagrody i magiczne przedmioty według poziomu drużyny i rzadkości, z przedmiotów w Kompendium.',
+        step1: 'Wybierz rodzaj skarbu i poziom lub próg drużyny.',
+        step2: 'Ustaw rzadkość i inne ograniczenia.',
+        step3:
+          'Wygeneruj łup i przelosuj przedmioty, które ci nie pasują. Wynik zachowuje ustawienia, z którymi powstał.',
+        step4: 'Wyślij wynik do skarbnicy drużyny albo go skopiuj i pobierz.',
+        q1: 'Czy generator wycenia magiczne przedmioty?',
+        a1: 'Nie. Pokazuje monety, klejnoty i dzieła sztuki z wartością. Magiczne przedmioty mają podaną rzadkość i dostrojenie.',
+        q2: 'Czy moje poprzednie wyniki są zapisywane?',
+        a2: 'Tak. Ostatnie 50 wyników zostaje zapisanych z nazwą i datą.',
+        q3: 'Czy mogę użyć własnych przedmiotów homebrew?',
+        a3: 'Tak. Kompletne przedmioty homebrew trafiają do puli. Niekompletne są pomijane z linkiem do poprawienia.',
+      },
+      treasury: {
+        name: 'skarbnicy drużyny',
+        intro:
+          'Skarbnica drużyny zbiera łupy w jednym miejscu. Dzieli monety po równo, rozdaje przedmioty postaciom i wysyła każdemu graczowi link z łupem do karty postaci.',
+        step1:
+          'Dodaj monety i przedmioty z generatora łupów, kreatora starć, Kompendium albo ręcznie.',
+        step2: 'Wybierz, kto dostaje każdy przedmiot i które postacie dzielą monety.',
+        step3: 'Sprawdź podgląd każdego udziału i monet, które nie dzielą się po równo.',
+        step4:
+          'Rozdaj łupy. Postacie w tej przeglądarce dostają je od razu, a pozostali gracze dostają link z łupem.',
+        q1: 'Co dzieje się z monetami, które nie dzielą się po równo?',
+        a1: 'Zostają w skarbnicy albo trafiają do wybranej postaci.',
+        q2: 'Jak gracze odbierają swoją część?',
+        a2: 'Otwierają swój link z łupem i wybierają postać. Monety i przedmioty trafiają na jej kartę.',
+        q3: 'Czy skarbnica działa w sesji na żywo?',
+        a3: 'Tak. Podłączeni gracze dostają swoją część od razu przez sesję.',
+      },
+      shops: {
+        name: 'generatora sklepów',
+        intro:
+          'Generator sklepów tworzy sklepy z magicznymi przedmiotami, sklepy ze zwojami, alchemików, kowali, sklepy ogólne i karczmy, z cenami, towarem, właścicielami, menu i plotkami pasującymi do osady i poziomu drużyny.',
+        step1: 'Wybierz rodzaj sklepu i wielkość osady.',
+        step2: 'Ustaw poziom drużyny, otoczenie i poziom cen.',
+        step3: 'Wygeneruj sklep. Nazwy przedmiotów i zwojów prowadzą do Kompendium.',
+        step4:
+          'Zmieniaj ilość towaru, gdy drużyna kupuje, i zapisz sklep, aby wrócić do niego później.',
+        q1: 'Jak ustalane są ceny magicznych przedmiotów?',
+        a1: 'Według rzadkości, na podstawie wartości z D&D 2024, a materiały eksploatacyjne kosztują połowę.',
+        q2: 'Czy mogę zachować sklep między sesjami?',
+        a2: 'Tak. Zapiszesz do 50 sklepów, a każdy możesz udostępnić jako link.',
+        q3: 'Co zawiera karczma?',
+        a3: 'Menu, gości i plotki zamiast ilości towaru.',
+      },
+      names: {
+        name: 'generatora imion',
+        intro:
+          'Generator imion tworzy imiona postaci i BN do D&D z oficjalnych tabel imion, z opcjonalnymi nazwiskami.',
+        step1: 'Wybierz listę imion i tabelę.',
+        step2: 'Dodaj tabelę nazwisk, jeśli chcesz nazwy rodów lub klanów.',
+        step3: 'Wybierz liczbę imion i losuj.',
+        step4: 'Skopiuj jedno imię lub wszystkie albo zapisz imię jako BN.',
+        q1: 'Skąd pochodzą imiona?',
+        a1: 'Z oficjalnych tabel imion D&D w Kompendium.',
+        q2: 'Czy mogę wygenerować wiele imion naraz?',
+        a2: 'Tak. Ustaw liczbę, a potem skopiuj wszystkie imiona jednym przyciskiem.',
+        q3: 'Czy mogę zachować imię, które mi się podoba?',
+        a3: 'Tak. Zapisz je jako BN i uzupełnij resztę w trackerze BN.',
+      },
+      decks: {
+        name: 'talii kart',
+        intro:
+          'Talie kart pozwalają ciągnąć karty z Talii wielu rzeczy, talii Tarokka i innych talii D&D. Narzędzie zapamiętuje historię wyciągniętych kart i pozwala je przetasować.',
+        step1: 'Wybierz talię.',
+        step2: 'Wyciągnij kartę. Zobaczysz jej grafikę i tekst.',
+        step3: 'Wyciągnięte karty opuszczają talię, chyba że karta mówi, że wraca.',
+        step4:
+          'Przejrzyj historię ostatnich 30 kart i przetasuj wszystkie karty, gdy zaczynasz od nowa.',
+        q1: 'Czy Talia wielu rzeczy poprawnie usuwa karty?',
+        a1: 'Tak. Wyciągnięta karta opuszcza talię, chyba że wraca, o czym mówi oznaczenie.',
+        q2: 'Czy mogę otworzyć talię z Kompendium?',
+        a2: 'Tak. Wpisy talii w Kompendium pokazują karty i link Dobieraj karty.',
+        q3: 'Czy historia ciągnięcia jest zapisywana?',
+        a3: 'Tak. Zostaje w tej przeglądarce, dopóki nie przetasujesz wszystkich kart.',
+      },
+      dmScreen: {
+        name: 'ekranu MG',
+        intro:
+          'Ekran MG to konfigurowalna strona z panelami do prowadzenia D&D: inicjatywa, przegląd drużyny z wartościami pasywnymi, kości, stany, przypięte wpisy z Kompendium, tabele losowe, skróty zasad i notatki.',
+        step1:
+          'Dodaj potrzebne panele z listy i ułóż je w jednej, dwóch lub trzech kolumnach.',
+        step2:
+          'Przypnij wpisy z Kompendium, które mogą się przydać, na przykład dzisiejsze potwory lub zaklęcia.',
+        step3: 'Dodaj zakładki na różne części sesji, maksymalnie 12.',
+        step4:
+          'Prowadź grę z ekranu. Każdy panel prowadzi do pełnego narzędzia, gdy potrzebujesz więcej.',
+        q1: 'Czy ekran MG kopiuje moje dane?',
+        a1: 'Nie. Panele korzystają z tej samej inicjatywy, postaci i tabel co pełne narzędzia.',
+        q2: 'Czy skróty zasad to cytaty z podręczników?',
+        a2: 'Nie. To krótkie streszczenia zasad 2024, a do tego możesz dodać własne notatki.',
+        q3: 'Czy mogę wrócić do domyślnego układu?',
+        a3: 'Tak. Przywróć domyślny układ najpierw pyta o zgodę, a potem resetuje zakładkę.',
+      },
+      tables: {
+        name: 'tabel losowych',
+        intro:
+          'Tabele losowe pozwalają budować własne tabele do D&D, rzucać nimi jednym kliknięciem, zagnieżdżać w wynikach kości i inne tabele oraz zapisywać tabele z Kompendium i podręczników.',
+        step1: 'Utwórz tabelę albo zacznij od jednej z przykładowych.',
+        step2:
+          'Dodaj wiersze z tekstem i wagą. Zakresy liczą się z wag, możesz też wkleić wiersze z zakresami.',
+        step3:
+          'Wpisz w tekst wiersza kości jak [[2k6]] albo inne tabele jak [[@Nazwa tabeli]].',
+        step4:
+          'Rzuć tabelą. Wylosowany wiersz jest podświetlony, a ostatnie 20 wyników zostaje w historii.',
+        q1: 'Czy tabela może losować z innej tabeli?',
+        a1: 'Tak. Zagnieżdżone tabele są rozwijane do pięciu poziomów w głąb.',
+        q2: 'Czy mogę zapisać tabelę z podręcznika?',
+        a2: 'Tak. Tabele losowe w Kompendium i podręcznikach mają przycisk Zapisz w moich tabelach.',
+        q3: 'Czy mogę udostępnić tabelę?',
+        a3: 'Tak. Udostępnij kopiuje link z całą tabelą w środku.',
+      },
+      encounter: {
+        name: 'kreatora starć',
+        intro:
+          'Kreator starć planuje walki w D&D. Dodaj potwory, porównaj PD starcia z budżetem drużyny i wyślij wszystko do śledzenia inicjatywy.',
+        step1:
+          'Wpisz drużynę: ile postaci na każdym poziomie. Przegląd drużyny może to uzupełnić z twoich postaci.',
+        step2:
+          'Szukaj stworzeń po nazwie, źródle lub środowisku i dodawaj je do starcia.',
+        step3:
+          'Obserwuj sumę i pozostały budżet dla wybranej trudności albo wygeneruj całe starcie w jednym z czterech stylów.',
+        step4:
+          'Zapisz starcie, wylosuj do niego łup i dodaj wszystkie stworzenia do inicjatywy razem ze statystykami.',
+        q1: 'Z jakich zasad korzysta budżet?',
+        a1: 'Z budżetu PD dla poziomów drużyny i wybranej trudności. Zero PD jest oddzielone od brakujących PD.',
+        q2: 'Czy kreator może zbudować starcie za mnie?',
+        a2: 'Tak. Wygeneruj starcie tworzy mieszaną grupę, jednego silnego potwora, przywódcę z poplecznikami albo hordę, nie przekraczając budżetu.',
+        q3: 'Czy kreator obsługuje legowiska?',
+        a3: 'Tak. Potwory oznaczone W legowisku korzystają z wartości legowiska i dodają wpis Akcje legowiska z inicjatywą 20.',
+      },
+      monsterBuilder: {
+        name: 'kreatora potworów',
+        intro:
+          'Kreator potworów tworzy blok statystyk potwora D&D i liczy jego skalę wyzwania z PW, KP, obrażeń na rundę i premii do ataku. Zapisz potwora jako homebrew, aby używać go w bestiariuszu i starciach.',
+        step1:
+          'Uzupełnij podstawy: nazwę, rozmiar, typ, wartości cech i kości wytrzymałości.',
+        step2:
+          'Dodaj KP, szybkość, zmysły, cechy i akcje. PW, rzuty obronne i inicjatywa liczą się same.',
+        step3:
+          'Sprawdź kalkulator skali wyzwania i zastosuj sugerowaną SW, jeśli różni się od twojej.',
+        step4:
+          'Zapisz potwora. Pojawi się w Kompendium, kreatorze starć i widoku do druku.',
+        q1: 'Jak liczona jest skala wyzwania?',
+        a1: 'Z oceny obronnej i ofensywnej według tabeli z Przewodnika Mistrza Podziemi, z poprawkami za KP, premię do ataku i ST, a potem uśredniona.',
+        q2: 'Czy mogę zacząć od istniejącego potwora?',
+        a2: 'Tak. Skopiuj stworzenie z bestiariusza do kreatora i zmień to, czego potrzebujesz.',
+        q3: 'Czy mogę użyć potwora w Foundry VTT lub Roll20?',
+        a3: 'Tak. Kreator eksportuje potwora do obu.',
+      },
+      monsterCards: {
+        name: 'kart potworów',
+        intro:
+          'Karty potworów zamieniają stworzenia z D&D 2024 i 2014 w karty do druku wielkości karty do gry, z zapisanego starcia albo dowolnych wybranych stworzeń.',
+        step1: 'Wybierz stworzenia albo dodaj wszystkie stworzenia z zapisanego starcia.',
+        step2:
+          'Sprawdź podgląd. Pierwsza karta ma najważniejsze liczby i wartości cech, a długie bloki statystyk przechodzą na kolejne karty.',
+        step3: 'Wybierz rozmiar papieru.',
+        step4: 'Wydrukuj karty albo zapisz je jako PDF w oknie drukowania przeglądarki.',
+        q1: 'Co jest na każdej karcie?',
+        a1: 'Typ, KP, inicjatywa, PW, szybkość, SW, sześć wartości cech, a dalej cechy i akcje, razem z akcjami legowiska.',
+        q2: 'Czy mogę otworzyć karty z bestiariusza?',
+        a2: 'Tak. Wpisy bestiariusza i kreator starć prowadzą prosto do kart potworów.',
+        q3: 'Jaki rozmiar mają karty?',
+        a3: '63,5 na 88,9 mm, czyli rozmiar zwykłej karty do gry.',
+      },
+    },
   },
 };
 

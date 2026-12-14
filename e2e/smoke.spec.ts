@@ -116,10 +116,11 @@ test('compendium links to older printings', async ({ page }) => {
   await page.goto('/compendium/spells/fireball-phb');
   await expect(page.getByRole('heading', { name: 'Fireball' })).toBeVisible();
   await expect(page.getByText('Source:')).toContainText("Player's Handbook (2014)");
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-    'href',
-    'https://fumble.krystianpinczak.com/compendium/spells/fireball-phb/',
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    'content',
+    'noindex, nofollow',
   );
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
   await expect(page).toHaveTitle(/Fireball D&D 2014/);
 });
 

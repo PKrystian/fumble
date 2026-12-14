@@ -4,6 +4,14 @@ All notable user-facing changes will be recorded here.
 
 This project follows Semantic Versioning.
 
+## 1.87.0 - 2026-12-14
+
+- Every tool page now ends with a short How to use guide in four steps and answers to common questions, in English and Polish.
+- 2014 vs 2024 comparisons show how many rule details changed, what stayed the same, a short note on how the category changed in 2024, and links to related comparisons.
+- Search engines are now offered only System Reference Document entries from the Compendium. Older printings outside the SRD stay available but are no longer indexed.
+- Pages in English load faster: the Polish texts are downloaded only when you use Polish.
+- Added a favicon.ico for browsers and apps that do not read the SVG icon.
+
 ## 1.86.0 - 2026-12-10
 
 - Click a portrait on the character sheet to see it full size. A new button next to it changes the image, and new portraits are saved sharper.

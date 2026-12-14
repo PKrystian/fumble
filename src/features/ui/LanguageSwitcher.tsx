@@ -5,6 +5,7 @@ import { SUPPORTED_LOCALES } from '@/i18n/locales';
 import { localizePath, stripLocale, useLocale } from '@/i18n/pathUtils';
 import { useT } from '@/i18n/useT';
 import { useLocaleStore } from '@/i18n/store';
+import { loadDictionary } from '@/i18n/translate';
 import { Button } from './primitives';
 import { useSidePopover } from './sidePopover';
 
@@ -55,9 +56,11 @@ export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
     if (code === locale) return;
     const { rest } = stripLocale(location.pathname);
     setLocale(code);
-    navigate(localizePath(rest, code) + location.search + location.hash, {
-      state: location.state,
-    });
+    void loadDictionary(code).finally(() =>
+      navigate(localizePath(rest, code) + location.search + location.hash, {
+        state: location.state,
+      }),
+    );
   };
 
   const handleOptionKeyDown = (event: React.KeyboardEvent, index: number) => {
