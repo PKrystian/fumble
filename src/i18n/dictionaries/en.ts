@@ -5499,6 +5499,25 @@ const en = {
     noChanges: 'The rule details are the same in both versions.',
     changedRow: '{{field}}: {{legacy}} in 2014, {{modern}} in 2024.',
     textChanged: 'The rules text was rewritten; compare both versions below.',
+    verdict: '{{changed}} of {{total}} rule details changed.',
+    verdictNone: 'None of the {{total}} rule details changed.',
+    same: 'What stayed the same',
+    sameRow: '{{field}}: {{value}}.',
+    sameNone: 'Every rule detail changed.',
+    related: 'More comparisons',
+    modernText: '2024 rules text',
+    about: {
+      spells:
+        "The 2024 Player's Handbook revised many spells: some changed their casting time, range, or components, and many were rewritten to be clearer. If your table mixes books, use the version your DM picks for the campaign.",
+      classes:
+        "The 2024 Player's Handbook rebuilt every class: all subclasses start at level 3, martial classes gain weapon mastery, and many features moved to other levels.",
+      feats:
+        'In the 2024 rules feats are grouped into categories such as Origin and General, and many have new prerequisites or effects.',
+      species:
+        'In the 2024 rules ability score increases moved from species to backgrounds, so species now focus on size, speed, and traits.',
+      backgrounds:
+        'In the 2024 rules every background gives the ability score increases, an Origin feat, two skills, and a tool, so the choice matters more than before.',
+    },
     details: 'Side by side',
     field: 'Detail',
     legacyShort: '2014',
@@ -7669,6 +7688,539 @@ const en = {
     originalLanguage: 'Release notes use the original project language.',
     empty:
       'No release notes are available. The changelog is available in the repository.',
+  },
+  toolGuides: {
+    title: 'How to use {{tool}}',
+    faqTitle: 'Questions and answers',
+    items: {
+      creator: {
+        name: 'the character creator',
+        intro:
+          'The character creator walks you through a D&D 2024 character in seven steps and turns the result into a ready character sheet. It runs in your browser, needs no account, and keeps your draft until you create the character.',
+        step1:
+          'Pick a class, then a background and a species. Long lists have a search field, and each card shows one line of facts so you can compare options quickly.',
+        step2:
+          'Set your ability scores with the standard array, point buy, or rolled values, and add the background increases (+2 and +1, or +1 to three abilities).',
+        step3:
+          'Choose skills, starting equipment, languages, and spells. The step list marks each finished step with a check, and you can jump between steps in any order.',
+        step4:
+          'Open the review, fix anything listed as missing, read the Worth checking notes, and press Create character to open the finished sheet.',
+        q1: 'Can I make a character without choosing everything myself?',
+        a1: 'Yes. Random character fills every step from the content you can see: class, background, species, ability scores, equipment, spells, and a name. You can change any step afterwards.',
+        q2: 'Can I use a custom background?',
+        a2: 'Yes. Custom background is the first background card and follows the 2024 rules: three abilities for the increases, an origin feat, two skills, a tool, and your own equipment or 50 GP.',
+        q3: 'Where is my character saved?',
+        a3: 'In this browser only. Back up your characters on the Data backup page, or turn on Google Drive sync to use them on other devices.',
+      },
+      spellbooks: {
+        name: 'spellbooks',
+        intro:
+          'A spellbook tracks the spellcasting side of a character: known and prepared spells, limits, save DC, attack bonus, and spell slots. It works for D&D 2024 and 2014 rules, including multiclass casters.',
+        step1:
+          'Create a spellbook and choose the edition, class, subclass, level, and spellcasting ability modifier. Add more classes in the same dialog for a multiclass character.',
+        step2:
+          'Open the class spell list tab and add the spells your character knows or prepares. Spells granted by class or subclass features appear as always prepared.',
+        step3:
+          'Check the counters for cantrips and prepared spells. Fumble warns you when you go over a limit but never blocks you, so house rules still work.',
+        step4:
+          'Spend and recover spell slots during play. A short rest restores Pact Magic and a long rest restores every slot.',
+        q1: 'How are multiclass spell slots calculated?',
+        a1: 'Slots from two or more spellcasting classes come from the Multiclass Spellcaster table of the edition you chose. Pact Magic stays separate, as in the rules.',
+        q2: 'Can I add a spell that is not on my class list?',
+        a2: 'Yes. Add it as an extra spell from the Compendium with Add to a spellbook. Extra spells are always prepared and do not count toward your limits.',
+        q3: 'Can my DM give me extra spell slots?',
+        a3: 'Yes. Adjust slots lets you add or remove slots per spell level on top of the class table, and the change is shown next to each row.',
+      },
+      planner: {
+        name: 'the level planner',
+        intro:
+          'The level planner lays out a D&D 2024 or 2014 character from level 1 to 20, one card per level. It shows class features, hit points, proficiency bonus, and spell slots, so you can plan multiclassing before you commit.',
+        step1: 'Create a plan, pick the edition, and choose the class for level 1.',
+        step2:
+          'Add levels one at a time. The class select defaults to the last class, and taking a new class shows a link to the multiclassing rules.',
+        step3:
+          'Open the features on each card to see what you gain, and pick subclasses in the summary panel above the cards.',
+        step4:
+          'Write notes on any level, then turn the plan into a spellbook with one button when you are ready to play.',
+        q1: 'Does the planner show hit points?',
+        a1: 'Yes. Each card shows the average hit point gain for that level and the running total, and the summary panel shows the total for the whole plan.',
+        q2: 'Can I plan a multiclass character?',
+        a2: 'Yes. Choose a different class on any new level. The planner tracks each class level separately and calls out when your proficiency bonus rises.',
+        q3: 'Can I share a plan?',
+        a3: 'Yes. Use Share to copy a link with the plan inside it. Nothing is uploaded; the data travels in the link itself.',
+      },
+      spellCards: {
+        name: 'spell cards',
+        intro:
+          'Spell cards turn D&D 2024 and 2014 spells into printable cards the size of a playing card. Each card shows casting time, range, components, duration, and the full spell text.',
+        step1:
+          'Pick the spells you want, or load all the spells from one of your spellbooks.',
+        step2:
+          'Check the preview. Long spells shrink to fit, and a spell that still does not fit continues on a second card marked as continued.',
+        step3: 'Choose the paper size in the toolbar.',
+        step4:
+          "Press the print button and print the cards or save them as a PDF from your browser's print dialog.",
+        q1: 'What size are the cards?',
+        a1: '63.5 by 88.9 mm, the size of a standard playing card, so they fit common card sleeves.',
+        q2: 'Can I print the cards for my whole spellbook at once?',
+        a2: 'Yes. Load a spellbook and every spell in it becomes a card in one sheet.',
+        q3: 'Do I need to install anything to make a PDF?',
+        a3: "No. Use Save as PDF in your browser's print dialog.",
+      },
+      crafting: {
+        name: 'the crafting calculator',
+        intro:
+          'The crafting calculator works out how long crafting takes and what it costs under the D&D 2024 rules, for mundane gear, magic items, spell scrolls, and Potions of Healing.',
+        step1:
+          'Choose what you are making: a nonmagical item, a magic item, a spell scroll, or a Potion of Healing.',
+        step2:
+          'Pick the item from the Compendium or type its price, rarity, or spell level. Fumble fills in what it can from the item.',
+        step3:
+          'Set how many characters are working on it. Helpers divide the time, and the time for one character stays visible.',
+        step4:
+          'Read the time, cost, and required tool, then add the work as a downtime project on a character sheet.',
+        q1: 'How is the crafting time calculated?',
+        a1: 'A nonmagical item takes one day per 10 GP of its price, rounded up, and needs materials worth half the price. Magic items use the rarity table, halved for consumables other than spell scrolls.',
+        q2: 'Does it cover spell scrolls?',
+        a2: 'Yes. Scrolls use the Spell Scroll Costs table from the 2024 rules, by spell level.',
+        q3: 'Can I track the crafting days?',
+        a3: "Yes. Add as a project puts the work on a character's Downtime tab, where you can mark the days you spend.",
+      },
+      bastions: {
+        name: 'the bastion tracker',
+        intro:
+          'The bastion tracker runs D&D 2024 bastions: special and basic facilities, orders for each bastion turn, Bastion Defenders, and bastion events with automatic rolls.',
+        step1:
+          'Create a bastion and set its level, so the tracker knows how many special facilities you may have.',
+        step2:
+          'Add special facilities from the searchable list and basic facilities with their cost and building time.',
+        step3:
+          'Each bastion turn, give every special facility an order, or give the whole bastion the Maintain order.',
+        step4:
+          'Press End bastion turn. The Maintain order rolls a bastion event and applies its effects, such as lost or gained defenders, and everything goes into the history.',
+        q1: 'Are bastion events rolled for me?',
+        a1: 'Yes. When you maintain the bastion, the tracker rolls the d100 event, shows the details, and asks you to decide where the event needs a choice.',
+        q2: 'How many special facilities can I have?',
+        a2: 'The tracker counts them against the limit for your level and disables facilities you have already built.',
+        q3: 'Can I keep more than one bastion?',
+        a3: 'Yes. The list page holds every bastion as its own card, and each has its own history and notes.',
+      },
+      statgen: {
+        name: 'the ability score generator',
+        intro:
+          'The ability score generator creates D&D ability scores in four ways: rolling 4d6 drop the lowest, the standard array, point buy, or manual entry. It adds background bonuses and can send the scores to a character.',
+        step1:
+          'Pick a method from the tabs: roll dice, standard array, point buy, or manual.',
+        step2:
+          'Assign the values to abilities. Choosing a value that another ability holds swaps the two, and point buy shows the cost and the points left.',
+        step3:
+          'Add the background bonuses (+2 and +1, or +1 to three abilities in D&D 2024) and any other bonuses.',
+        step4:
+          'Check the totals and modifiers, then use the scores on a character. A preview shows the current and new scores first.',
+        q1: 'How does rolling work?',
+        a1: 'Each score rolls 4d6 and drops the lowest die. The dropped die is shown struck through, so the roll is easy to check.',
+        q2: 'What point buy budget does it use?',
+        a2: 'The standard 27 point budget, with scores from 8 to 15 before bonuses. Raises you cannot afford are disabled.',
+        q3: 'Can a score go above 20?',
+        a3: 'The generator shows a warning badge on totals above 20 but does not block them, so it also works with special rewards.',
+      },
+      backstory: {
+        name: 'the backstory generator',
+        intro:
+          'The backstory generator rolls a D&D character history from the This Is Your Life tables: parents, siblings, childhood, why you chose your background and class, and life events.',
+        step1:
+          'Choose the species, background, class, and age, or leave any of them on Random.',
+        step2: 'Enter the Charisma modifier, which some tables use.',
+        step3:
+          'Roll the backstory. Each part of the history appears as a panel, with follow-up rolls indented under it.',
+        step4:
+          "Copy the result as text or add it to a character's notes, then rewrite it in your own words.",
+        q1: 'Where do the tables come from?',
+        a1: "From the This Is Your Life tables of Xanathar's Guide to Everything.",
+        q2: 'Does the result change language with the site?',
+        a2: 'Yes. The result is stored as table references, so switching between English and Polish keeps the same backstory in the new language.',
+        q3: 'Can I keep a backstory I like?',
+        a3: 'Yes. Add to character notes appends it to a character sheet, and the last result is remembered in this browser.',
+      },
+      campaigns: {
+        name: 'campaigns',
+        intro:
+          'Campaigns let a Dungeon Master decide which D&D content a table uses: sources, banned options, multiclassing, and house rules. Players who use the campaign see only what the table allows.',
+        step1: 'Create a campaign and choose the edition and the books it allows.',
+        step2:
+          'Block entries you do not want, set whether multiclassing is allowed, and write your house rules in the notes.',
+        step3: 'Share the campaign with your players as a link.',
+        step4:
+          'Use the campaign. The Compendium, the character creator, and other tools then show only allowed content.',
+        q1: 'Do players need an account to use my campaign?',
+        a1: 'No. They open the share link and add the campaign to their own Fumble in their browser.',
+        q2: 'What are the example campaigns?',
+        a2: "Ready campaigns you can try. Some of them include Fumble's own optional rules, classes, and items.",
+        q3: 'Can I switch back to everything?',
+        a3: 'Yes. Stop using the campaign and every tool shows all content again.',
+      },
+      dice: {
+        name: 'the dice roller',
+        intro:
+          'The dice roller rolls any D&D dice in your browser: single dice, full expressions like 2d6 + 3, advantage and disadvantage, and dice pools you can save and reuse.',
+        step1: 'Tap a die or type an expression such as 1d20 + 5 or 8d6.',
+        step2: 'Roll with advantage or disadvantage when you need two d20s.',
+        step3: 'Save pools you roll often, such as a weapon attack and its damage.',
+        step4: 'Check the latest result and the history below it.',
+        q1: 'Are the rolls fair?',
+        a1: 'Yes. Every die is rolled separately and shown on its own, not only the total, so you can check each roll.',
+        q2: 'Can I write dice in Polish notation?',
+        a2: 'Yes. Expressions like 2k6 work as well as 2d6.',
+        q3: 'Can I post rolls to Discord?',
+        a3: 'Yes. Connect a Discord webhook on the Discord page and rolls can be sent to your channel.',
+      },
+      dpr: {
+        name: 'the damage calculator',
+        intro:
+          'The damage calculator works out average damage per round for D&D builds. It counts hit chance, critical hits, advantage, saving throw spells, Sneak Attack, and resistance, and compares up to four setups against any Armor Class.',
+        step1:
+          'Create a setup and add its attacks: attack rolls, saving throws, or automatic hits.',
+        step2:
+          'Enter the attack bonus or save DC and the damage as dice, such as 2d6 + 4.',
+        step3: 'Add a second, third, or fourth setup to compare builds.',
+        step4:
+          'Read the averages and the chart, which draws every setup against Armor Class 10 to 25.',
+        q1: 'Does it include critical hits?',
+        a1: 'Yes. Critical hits double the damage dice, and advantage or disadvantage changes both the hit and the critical chance.',
+        q2: "Can I add a monster's attack?",
+        a2: 'Yes. Monster and weapon attacks can be added from the Compendium.',
+        q3: 'Can I share a setup?',
+        a3: 'Yes. Share copies a link with every setup inside it.',
+      },
+      discord: {
+        name: 'Discord webhooks',
+        intro:
+          'Fumble can post D&D dice rolls, initiative turns, rounds, loot, level ups, and live session links to a Discord channel through a webhook, straight from your browser.',
+        step1:
+          'In Discord, open the channel settings, choose Integrations, and create a webhook. Copy its URL.',
+        step2: 'Paste the URL into Fumble, give the poster a name, and save.',
+        step3: 'Press Send a test message to check that the message arrives.',
+        step4:
+          'Turn on the events you want posted automatically, and use Send to Discord buttons in other tools.',
+        q1: 'Is my webhook shared with anyone?',
+        a1: 'No. It is kept only in this browser and left out of backups and Drive sync.',
+        q2: 'Will Fumble mention people in my server?',
+        a2: 'No. Automatic posts never mention anyone.',
+        q3: 'Why did an automatic post not arrive?',
+        a3: 'Automatic posts are sent only while the Fumble tab is in front, so that two open tabs do not post twice.',
+      },
+      live: {
+        name: 'live sessions',
+        intro:
+          'A live session connects players with the Dungeon Master in the browser. Player hit points, Armor Class, conditions, and dice rolls appear on the DM screen and in initiative as they change, without an account.',
+        step1:
+          'The DM opens a room and shares the six-character code or the player link.',
+        step2: 'Each player picks one of their characters and enters the code.',
+        step3:
+          "During play, the DM sees every player's hit points, Armor Class, conditions, and rolls, and damage from initiative goes straight to the player's sheet.",
+        step4:
+          'The DM can send messages and loot to players. Close the room when the session ends.',
+        q1: 'Do players need an account?',
+        a1: 'No. They need the code and a character in Fumble in their own browser.',
+        q2: 'What happens if someone loses the connection?',
+        a2: 'A player rejoins automatically after a reload, and Fumble retries a lost connection a few times before giving up.',
+        q3: "Can the DM see a player's full sheet?",
+        a3: 'Yes. Sheet opens a read-only view of the connected character that follows live changes.',
+      },
+      schedule: {
+        name: 'the session schedule',
+        intro:
+          'The session schedule plans D&D game nights with real dates. It repeats weekly sessions, exports dates to Google Calendar or any calendar app, links session log recaps, and shares the schedule with players.',
+        step1:
+          'Add a date with a start time, length, title, campaign, and place or link.',
+        step2: 'Repeat it every 1, 2, or 4 weeks to fill the next months in one go.',
+        step3: 'Keep a private plan for yourself and a recap for players on each date.',
+        step4:
+          'Share the schedule with players or download the dates as an .ics file for your calendar.',
+        q1: 'Can players add the dates to their calendar?',
+        a1: 'Yes. The .ics download works with Google Calendar, Apple Calendar, and Outlook.',
+        q2: 'Do players see my private plan?',
+        a2: 'No. Shared schedules and calendar files leave out plans and session log links.',
+        q3: 'Can I link a session log entry?',
+        a3: 'Yes. Past dates can link or create a session log entry and use it as the player recap.',
+      },
+      npcs: {
+        name: 'the NPC tracker',
+        intro:
+          'The NPC tracker keeps every non-player character of a campaign: appearance, voice, personality, motivation, and secrets, with random ideas, factions, stat blocks, relationships, and meetings.',
+        step1: 'Add an NPC and give it a name.',
+        step2:
+          'Fill in the portrayal fields yourself, or roll ideas for any field. Fill empty fields rolls only the ones you left blank.',
+        step3:
+          'Link a faction, a stat block from the bestiary, and relationships to other NPCs.',
+        step4:
+          'Record meetings with the party, so you remember what was said the next time they show up.',
+        q1: 'How many NPCs can I keep?',
+        a1: 'Up to 500, with search and filters by faction and status.',
+        q2: 'Can I share an NPC with players?',
+        a2: 'Yes. A shared NPC leaves out the secret, the faction, and the relationships.',
+        q3: 'Can I turn a generated name into an NPC?',
+        a3: 'Yes. The name generator can save any name as an NPC.',
+      },
+      sessionZero: {
+        name: 'session zero tools',
+        intro:
+          'Session zero tools help a D&D table agree on content before play: a lines and veils checklist, campaign expectations, safety tools, combined answers, and X-Card and Script Change cards.',
+        step1:
+          'Rate each topic as Fine, Ask first, Veil, or Line, and add your own topics.',
+        step2: 'Write down the campaign expectations for the group.',
+        step3:
+          'Send the sheet to players as a link and add their answers when they send theirs back.',
+        step4:
+          'Read the group answers, which show the strictest rating for each topic, and keep the table cards ready during play.',
+        q1: "Do players see each other's answers?",
+        a1: 'The combined view shows the strictest rating and how many players chose it, not who chose it.',
+        q2: 'What are the table cards?',
+        a2: 'X-Card, Rewind, Pause, and Fast forward cards that fill the screen, so anyone can stop or change a scene without explaining why.',
+        q3: 'How many player answers can I collect?',
+        a3: 'Up to 12 player sheets, plus your own.',
+      },
+      factions: {
+        name: 'the faction tracker',
+        intro:
+          "The faction tracker follows the party's standing and renown with each faction, the goals factions work toward as progress clocks, faction turns, members, relations, and history.",
+        step1: 'Add a faction with its goals and attitude.',
+        step2:
+          "Change the party's standing from -10 to +10 and its renown as the story goes, with a reason for each change.",
+        step3: 'Add goal clocks with 4, 6, 8, or 12 segments.',
+        step4:
+          'Run a faction turn between sessions to roll progress on every unfinished clock.',
+        q1: 'How does a faction turn work?',
+        a1: "Each unfinished clock rolls a d6: 1 to 3 is no progress, 4 or 5 fills one segment, and 6 fills two. The results go into each faction's history.",
+        q2: 'What do the standing values mean?',
+        a2: 'They read as Hostile, Unfriendly, Neutral, Friendly, or Allied, from -10 to +10.',
+        q3: 'Can I link NPCs to a faction?',
+        a3: 'Yes. The faction lists its NPCs and can create a new one.',
+      },
+      calendar: {
+        name: 'the campaign calendar',
+        intro:
+          'The campaign calendar tracks the in-game date with the Calendar of Harptos, the Galifar calendar, or your own calendar. It also plans events, rolls the weather, and calculates travel time.',
+        step1: 'Choose a preset calendar or build your own with month names and lengths.',
+        step2: 'Set the current in-game date and move it forward as days pass.',
+        step3:
+          "Add events on any day, such as festivals, deadlines, or the next session's starting point.",
+        step4:
+          'Roll the weather for the climate and season, and work out travel time by pace or vehicle.',
+        q1: 'Can I switch calendars later?',
+        a1: 'Yes. Dates, events, and weather are kept as a count of days, so switching keeps the year and day of the year.',
+        q2: 'Which units does the weather use?',
+        a2: 'Fahrenheit in English and Celsius in Polish. Travel uses miles.',
+        q3: 'Do other tools use the calendar date?',
+        a3: 'Yes. NPC meetings and faction history take the current in-game date once the calendar is in use.',
+      },
+      battleMap: {
+        name: 'the battle map',
+        intro:
+          'The battle map runs D&D fights on a simple grid: tokens from the initiative tracker, fog of war, distances in feet, and a separate view for players on a second screen.',
+        step1:
+          'Set the grid size and feet per space in Map settings, and add a background image if you have one.',
+        step2: 'Add tokens from Initiative, or add tokens by name.',
+        step3:
+          'Move tokens by dragging or with the arrow keys, and measure distances with the Measure tool.',
+        step4:
+          'Turn on fog of war, reveal areas as the party explores, and open the player view on a second screen.',
+        q1: 'Does it support hexes?',
+        a1: 'Yes. Choose Hexes in the Grid select. Distances then count hexes instead of squares.',
+        q2: 'What do players see?',
+        a2: 'The player view shows revealed areas, visible tokens, the round, and whose turn it is. Hidden tokens and fog stay hidden.',
+        q3: 'Is the map linked to initiative?',
+        a3: "Yes. Tokens from Initiative use the participant's name, show the active turn with a gold ring, and fade at 0 hit points.",
+      },
+      initiative: {
+        name: 'the initiative tracker',
+        intro:
+          'The initiative tracker runs D&D combat: initiative order, hit points, rounds, turns, conditions, effects, concentration, and legendary actions, with a separate screen for players.',
+        step1:
+          'Add combatants from your characters, the bestiary, or a saved encounter, or type them in.',
+        step2:
+          'Roll initiative for monsters and NPCs, or for everyone, with advantage where it applies.',
+        step3:
+          'Start the fight and move through turns. Track hit points, conditions, and effects that count down on their own.',
+        step4:
+          'Open the player screen to show the order and health statuses without revealing exact monster hit points.',
+        q1: 'Does it remind me of concentration checks?',
+        a1: 'Yes. When a concentrating creature takes damage, the tracker shows the Constitution DC and asks whether concentration was kept.',
+        q2: 'Can I hide a monster from players?',
+        a2: 'Yes. Hidden rows stay out of the player screen and are marked for you.',
+        q3: 'Can I apply area damage to many creatures?',
+        a3: 'Yes. Area effect rolls saving throws for the chosen targets and applies full or half damage with resistance or vulnerability.',
+      },
+      loot: {
+        name: 'the loot generator',
+        intro:
+          'The loot generator creates D&D treasure: individual treasure, hoards, rewards, and magic items by party tier and rarity, using the items in the Compendium.',
+        step1: 'Choose the kind of treasure and the party level or tier.',
+        step2: 'Set the rarity and any other limits you want.',
+        step3:
+          'Generate the loot and reroll items you do not like. The result keeps the settings it was made with.',
+        step4: 'Send the result to the party treasury, or copy and download it.',
+        q1: 'Does it price magic items?',
+        a1: 'No. It shows coins, gems, and art with their value. Magic items are listed with their rarity and attunement.',
+        q2: 'Are my old results kept?',
+        a2: 'Yes. The last 50 results are saved with their names and dates.',
+        q3: 'Can I use my own homebrew items?',
+        a3: 'Yes. Complete homebrew items join the pool. Incomplete ones are skipped with a link to fix them.',
+      },
+      treasury: {
+        name: 'the party treasury',
+        intro:
+          "The party treasury collects the party's loot in one place. It splits coins evenly, hands out items to characters, and sends each player a loot link for their character sheet.",
+        step1:
+          'Add coins and items from the loot generator, the encounter builder, the Compendium, or by hand.',
+        step2: 'Choose who gets each item and which characters share the coins.',
+        step3: 'Check the preview of every share and the coins that do not split evenly.',
+        step4:
+          'Hand out the loot. Characters in this browser get it at once, and other players get a loot link.',
+        q1: 'What happens to coins that do not split evenly?',
+        a1: 'They stay in the treasury or go to a character you choose.',
+        q2: 'How do players get their share?',
+        a2: 'They open their loot link and pick a character. The coins and items are added to that sheet.',
+        q3: 'Does it work in a live session?',
+        a3: 'Yes. Connected players receive their share through the session right away.',
+      },
+      shops: {
+        name: 'the shop generator',
+        intro:
+          'The shop generator creates D&D magic item shops, spell scroll shops, alchemists, blacksmiths, general stores, and taverns, with prices, stock, owners, menus, and rumors that fit the settlement and party level.',
+        step1: 'Choose the shop type and the size of the settlement.',
+        step2: 'Set the party level, the surroundings, and the price level.',
+        step3: 'Generate the shop. Item and scroll names link to the Compendium.',
+        step4:
+          'Adjust stock counts as the party buys, and save the shop to use it again.',
+        q1: 'How are magic item prices set?',
+        a1: 'By rarity, using the D&D 2024 values, halved for consumables.',
+        q2: 'Can I keep a shop between sessions?',
+        a2: 'Yes. Up to 50 shops are saved, and each can be shared as a link.',
+        q3: 'What does a tavern include?',
+        a3: 'A menu, patrons, and rumors instead of stock counts.',
+      },
+      names: {
+        name: 'the name generator',
+        intro:
+          'The name generator creates D&D character and NPC names from the official name tables, with optional surnames.',
+        step1: 'Pick a name list and a table.',
+        step2: 'Add a surname table if you want family or clan names.',
+        step3: 'Choose how many names to generate and roll.',
+        step4: 'Copy one name or all of them, or save a name as an NPC.',
+        q1: 'Where do the names come from?',
+        a1: 'From the official D&D name tables in the Compendium.',
+        q2: 'Can I generate many names at once?',
+        a2: 'Yes. Set the count, then copy all the names with one button.',
+        q3: 'Can I keep a name I like?',
+        a3: 'Yes. Save it as an NPC and fill in the rest in the NPC tracker.',
+      },
+      decks: {
+        name: 'the deck tool',
+        intro:
+          'The deck tool draws cards from the Deck of Many Things, the Tarokka deck, and other D&D decks. It keeps the history of drawn cards and lets you shuffle them back.',
+        step1: 'Choose a deck.',
+        step2: 'Draw a card. It shows the card art and its text.',
+        step3: 'Drawn cards leave the deck unless the card says it returns.',
+        step4:
+          'Check the history of the last 30 draws, and shuffle all cards back when you start over.',
+        q1: 'Does the Deck of Many Things remove cards correctly?',
+        a1: 'Yes. A drawn card leaves the deck unless it returns, and a badge says when it does.',
+        q2: 'Can I open a deck from the Compendium?',
+        a2: 'Yes. Deck entries in the Compendium list the cards and link to Draw cards.',
+        q3: 'Is my draw history kept?',
+        a3: 'Yes. It is saved in this browser until you shuffle all cards back.',
+      },
+      dmScreen: {
+        name: 'the DM screen',
+        intro:
+          'The DM screen is a customizable page of panels for running D&D: initiative, a party overview with passive scores, dice, conditions, pinned Compendium entries, random tables, rule summaries, and notes.',
+        step1:
+          'Add the panels you need from the select and arrange them in one to three columns.',
+        step2:
+          'Pin the Compendium entries you expect to need, such as monsters or spells for tonight.',
+        step3: 'Add tabs for different parts of the session, up to 12.',
+        step4:
+          'Run the game from the screen. Each panel links to the full tool when you need more.',
+        q1: 'Does the DM screen copy my data?',
+        a1: 'No. Panels read the same initiative, characters, and tables as the full tools.',
+        q2: 'Are the rule summaries quotes from the books?',
+        a2: 'No. They are short summaries of the 2024 rules, and you can add your own snippets.',
+        q3: 'Can I go back to the default layout?',
+        a3: 'Yes. Restore default layout asks first, then resets the tab.',
+      },
+      tables: {
+        name: 'random tables',
+        intro:
+          'Random tables let you build your own D&D tables, roll them with one click, nest dice and other tables in the results, and save tables from the Compendium and books.',
+        step1: 'Create a table, or start from one of the example tables.',
+        step2:
+          'Add rows with text and a weight. Ranges are worked out from the weights, or you can paste rows with ranges.',
+        step3:
+          'Put dice like [[2d6]] or other tables like [[@Table name]] inside row text.',
+        step4:
+          'Roll the table. The rolled row is highlighted and the last 20 results stay in the history.',
+        q1: 'Can a table roll another table?',
+        a1: 'Yes. Nested tables are resolved up to five levels deep.',
+        q2: 'Can I save a table from a book?',
+        a2: 'Yes. Rollable tables in the Compendium and books have Save to my tables.',
+        q3: 'Can I share a table?',
+        a3: 'Yes. Share copies a link with the whole table inside it.',
+      },
+      encounter: {
+        name: 'the encounter builder',
+        intro:
+          "The encounter builder plans D&D combat encounters. Add monsters, compare the encounter XP with the party's budget, and send everything to the initiative tracker.",
+        step1:
+          'Enter the party: how many characters at each level. The Party overview can fill this in from your characters.',
+        step2:
+          'Search the creatures by name, source, or habitat and add them to the encounter.',
+        step3:
+          'Watch the total and the remaining budget for the difficulty you want, or generate a whole encounter in one of four styles.',
+        step4:
+          'Save the encounter, roll loot for it, and add every creature to initiative with its stats.',
+        q1: 'Which rules does the budget use?',
+        a1: "The XP budget for the party's levels and the difficulty you choose, with zero XP kept apart from missing XP.",
+        q2: 'Can it build an encounter for me?',
+        a2: 'Yes. Generate encounter makes a mixed group, one strong monster, a leader with minions, or a horde that stays within the budget.',
+        q3: 'Does it handle lairs?',
+        a3: 'Yes. Monsters set to In its lair use their lair values and add a Lair actions entry at initiative 20.',
+      },
+      monsterBuilder: {
+        name: 'the monster builder',
+        intro:
+          'The monster builder creates a D&D monster stat block and calculates its challenge rating from hit points, Armor Class, damage per round, and attack bonus. Save it as homebrew to use it in the bestiary and encounters.',
+        step1: 'Fill in the basics: name, size, type, ability scores, and hit dice.',
+        step2:
+          'Add Armor Class, speed, senses, traits, and actions. Hit points, saving throws, and initiative are calculated for you.',
+        step3:
+          'Check the challenge rating calculator and apply the suggested rating if it differs from yours.',
+        step4:
+          'Save the monster. It appears in the Compendium, the encounter builder, and the print view.',
+        q1: 'How is the challenge rating calculated?',
+        a1: "With the defensive and offensive ratings from the Dungeon Master's Guide table, adjusted for Armor Class, attack bonus, and save DC, then averaged.",
+        q2: 'Can I start from an existing monster?',
+        a2: 'Yes. Copy a creature from the bestiary into the builder and change what you need.',
+        q3: 'Can I use my monster in Foundry VTT or Roll20?',
+        a3: 'Yes. The builder can export the monster for both.',
+      },
+      monsterCards: {
+        name: 'monster cards',
+        intro:
+          'Monster cards turn D&D 2024 and 2014 creatures into printable cards the size of a playing card, from a saved encounter or any creatures you pick.',
+        step1: 'Pick the creatures, or add every creature from a saved encounter.',
+        step2:
+          'Check the preview. The first card holds the core numbers and ability scores, and long stat blocks continue on more cards.',
+        step3: 'Choose the paper size.',
+        step4: "Print the cards or save them as a PDF from your browser's print dialog.",
+        q1: 'What is on each card?',
+        a1: 'Type, Armor Class, initiative, hit points, speed, challenge rating, the six ability scores, then traits and actions, with lair actions.',
+        q2: 'Can I open cards from the bestiary?',
+        a2: 'Yes. Bestiary entries and the encounter calculator link straight to monster cards.',
+        q3: 'What size are the cards?',
+        a3: '63.5 by 88.9 mm, the size of a standard playing card.',
+      },
+    },
   },
 };
 

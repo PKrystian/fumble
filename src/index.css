@@ -427,6 +427,12 @@ body,
   min-height: 100%;
   flex-shrink: 0;
 }
+.app-scroll > main:has(+ aside) {
+  min-height: 0;
+}
+.app-scroll > aside {
+  flex: 1 0 auto;
+}
 .app-scroll > footer {
   flex-shrink: 0;
 }

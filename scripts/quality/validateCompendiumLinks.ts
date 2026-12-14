@@ -1,3 +1,4 @@
+import '../../src/i18n/allDictionaries';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';

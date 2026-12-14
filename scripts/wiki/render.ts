@@ -1,3 +1,4 @@
+import '../../src/i18n/allDictionaries';
 import { JSDOM } from 'jsdom';
 import createDOMPurify from 'dompurify';
 import { prepareWikiRoot } from '../../src/features/wiki/content';
