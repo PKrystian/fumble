@@ -16,7 +16,7 @@
                 "items": [
                   "Masz przewagę w rzutach obronnych przeciwko byciu {@condition poisoned} i masz odporność na obrażenia od trucizn.",
                   "Nie musisz jeść, pić ani oddychać.",
-                  "Jesteś odporny na choroby.",
+                  "Jesteś niewrażliwy na choroby.",
                   "Nie musisz spać, a magia nie może cię uśpić."
                 ]
               }
@@ -93,7 +93,7 @@
         "rows": [
           [
             "1",
-            "Moja dusza jest połączona z duszą osoby gdzieś indziej, być może w innej domenie, świecie lub płaszczyźnie."
+            "Moja dusza jest połączona z duszą osoby gdzieś indziej, być może w innej domenie, świecie lub planie."
           ],
           [
             "2",
@@ -138,7 +138,7 @@
             "type": "entries",
             "name": "Natrętne Echa",
             "entries": [
-              "Natychmiast po tym, jak wykonasz test ataku, test cechy lub rzut obronny i wyrzucisz 1 na {@dice d20}, wspomnienia twojej duszy wyłaniają się i przejmują twoje postrzeganie oraz doświadczenia. Możesz zobaczyć osoby wokół siebie jako kogoś innego niż są naprawdę, albo dezorientuje cię podwójne doświadczanie otaczającego świata. Rzuć na tabelę Natrętne Echa, by określić efekt tych żywych wspomnień i wrażeń. Gdy raz wystąpi jeden z tych efektów, natrętne echa nie mogą się ponownie objawić, dopóki nie skończysz krótkiego lub długiego odpoczynku.",
+              "Natychmiast po tym, jak wykonasz rzut ataku, test cechy lub rzut obronny i wyrzucisz 1 na {@dice d20}, wspomnienia twojej duszy wyłaniają się i przejmują twoje postrzeganie oraz doświadczenia. Możesz zobaczyć osoby wokół siebie jako kogoś innego niż są naprawdę, albo dezorientuje cię podwójne doświadczanie otaczającego świata. Rzuć na tabelę Natrętne Echa, by określić efekt tych żywych wspomnień i wrażeń. Gdy raz wystąpi jeden z tych efektów, natrętne echa nie mogą się ponownie objawić, dopóki nie skończysz krótkiego lub długiego odpoczynku.",
               {
                 "type": "table",
                 "caption": "Natrętne Echa",
@@ -173,7 +173,7 @@
                   ],
                   [
                     "6",
-                    "Twoje wspomnienie jest wspomnieniem triumfu. Możesz przerzucić test cechy, test ataku lub rzut obronny, który właśnie wykonałeś. Musisz użyć nowego wyniku."
+                    "Twoje wspomnienie jest wspomnieniem triumfu. Możesz przerzucić test cechy, rzut ataku lub rzut obronny, który właśnie wykonałeś. Musisz użyć nowego wyniku."
                   ]
                 ]
               }
@@ -188,7 +188,7 @@
   "gathered-whispers": {
     "name": "Zgromadzone Szepty",
     "entries": [
-      "Nawiedzają cię istoty duchowe - czy to dusze zmarłych, czy jestestwa z innej płaszczyzny. Ich głosy nieustannie szepczą, drwią lub namawiają, czasem wznosząc się do nieziemskich wycia. Tylko ty potrafisz dostrzec te duchy, chyba że pozwolisz im przemawiać przez siebie. Duchy są niematerialne i niewidzialne; każdy, kto widzi istoty {@condition invisible}, dostrzega jedynie ulotne przebłyski tych duchów, gdy cię nawiedzają.",
+      "Nawiedzają cię istoty duchowe - czy to dusze zmarłych, czy jestestwa z innego planu. Ich głosy nieustannie szepczą, drwią lub namawiają, czasem wznosząc się do nieziemskich wycia. Tylko ty potrafisz dostrzec te duchy, chyba że pozwolisz im przemawiać przez siebie. Duchy są niematerialne i niewidzialne; każdy, kto widzi istoty {@condition invisible}, dostrzega jedynie ulotne przebłyski tych duchów, gdy cię nawiedzają.",
       "Rzuć kością lub wybierz opcję z tabeli Szepczące Duchy, by określić, co cię nawiedza. Dodatkowo zyskujesz poniższe cechy.",
       {
         "type": "table",
@@ -235,21 +235,21 @@
             "type": "entries",
             "name": "Szepty Ducha",
             "entries": [
-              "Poznajesz sztuczkę {@spell message}, jeśli jeszcze jej nie znasz, i nie potrzebujesz komponentów, by ją rzucić. Gdy rzucasz to zaklęcie, wiadomości są przekazywane przez jednego z twoich szepczących duchów, a nie przez twój głos lub głos celu. Twoją zdolnością rzucania zaklęć dla tego zaklęcia jest Inteligencja, Mądrość lub Charyzma (wybierasz w momencie zdobycia tego Mrocznego Daru)."
+              "Poznajesz sztuczkę {@spell message}, jeśli jeszcze jej nie znasz, i nie potrzebujesz komponentów, by ją rzucić. Gdy rzucasz to zaklęcie, wiadomości są przekazywane przez jednego z twoich szepczących duchów, a nie przez twój głos lub głos celu. Twoją cechą rzucania zaklęć dla tego zaklęcia jest Inteligencja, Mądrość lub Charyzma (wybierasz w momencie zdobycia tego Mrocznego Daru)."
             ]
           },
           {
             "type": "entries",
             "name": "Nagła Kakofonia",
             "entries": [
-              "Gdy zostajesz trafiony testem ataku, możesz użyć reakcji, by przywołać nawiedzające cię duchy, pozwalając ich głosom zawyć przez ciebie. Jeśli atakujący nie ma stanu {@condition deafened}, dodaj swój premia biegłości do swojej KP przeciwko temu atakowi, co może sprawić, że chybi. Gdy ta cecha raz sprawi, że atak chybi, nie możesz jej ponownie użyć, dopóki nie skończysz długiego odpoczynku."
+              "Gdy zostajesz trafiony rzutem ataku, możesz użyć reakcji, by przywołać nawiedzające cię duchy, pozwalając ich głosom zawyć przez ciebie. Jeśli atakujący nie ma stanu {@condition deafened}, dodaj swój premia biegłości do swojej KP przeciwko temu atakowi, co może sprawić, że chybi. Gdy ta cecha raz sprawi, że atak chybi, nie możesz jej ponownie użyć, dopóki nie skończysz długiego odpoczynku."
             ]
           },
           {
             "type": "entries",
             "name": "Głosy Zza Grobu",
             "entries": [
-              "Natychmiast po tym, jak wykonasz test ataku, test cechy lub rzut obronny i wyrzucisz 1 na {@dice d20}, nawiedzające głosy stają się zbyt głośne, by je zignorować. Rzuć na tabelę Głosy Zza Grobu, by określić efekt tych głosów. Gdy raz wystąpi jeden z tych efektów, żaden z nawiedzających głosów nie objawi się ponownie, dopóki nie skończysz krótkiego lub długiego odpoczynku.",
+              "Natychmiast po tym, jak wykonasz rzut ataku, test cechy lub rzut obronny i wyrzucisz 1 na {@dice d20}, nawiedzające głosy stają się zbyt głośne, by je zignorować. Rzuć na tabelę Głosy Zza Grobu, by określić efekt tych głosów. Gdy raz wystąpi jeden z tych efektów, żaden z nawiedzających głosów nie objawi się ponownie, dopóki nie skończysz krótkiego lub długiego odpoczynku.",
               {
                 "type": "table",
                 "caption": "Głosy Zza Grobu",
@@ -264,7 +264,7 @@
                 "rows": [
                   [
                     "1",
-                    "Masz utrudnienie w następnym teście ataku, teście cechy lub rzucie obronnym, który wykonasz."
+                    "Masz utrudnienie w następnym rzucie ataku, teście cechy lub rzucie obronnym, który wykonasz."
                   ],
                   [
                     "2",
@@ -272,7 +272,7 @@
                   ],
                   [
                     "3",
-                    "Jesteś {@condition frightened} stworzenia najbliżej ciebie, innego niż ty, aż do końca twojej następnej tury.Jeśli najbliżej jest kilka stworzeń, DM wybiera, do którego stworzenia ty należysz {@condition frightened}."
+                    "Jesteś {@condition frightened} stworzenia najbliżej ciebie, innego niż ty, aż do końca twojej następnej tury. Jeśli najbliżej jest kilka stworzeń, MG wybiera, do którego stworzenia ty należysz {@condition frightened}."
                   ],
                   [
                     "4",
@@ -299,7 +299,7 @@
             "type": "entries",
             "name": "Przeciwstawienie się Śmierci",
             "entries": [
-              "Masz przewagę na rzuty obronne przed śmiercią."
+              "Masz przewagę na rzuty przeciw śmierci."
             ]
           },
           {
@@ -371,7 +371,7 @@
             "type": "entries",
             "name": "Trzymanie się Życia",
             "entries": [
-              "Gdy wykonujesz rzut obronny przed śmiercią i wyrzucisz 16 lub więcej, odzyskujesz 1 punkt wytrzymałości."
+              "Gdy wykonujesz rzut przeciw śmierci i wyrzucisz 16 lub więcej, odzyskujesz 1 punkt wytrzymałości."
             ]
           },
           {
@@ -385,7 +385,7 @@
             "type": "entries",
             "name": "Niepokojąca Obecność",
             "entries": [
-              "Jako akcję, możesz zaniepokoić widoczne stworzenie w promieniu 15 stóp od siebie. Cel ma utrudnienie w następnym rzucie obronnym, jaki wykona w ciągu następnej minuty. Konstrukty, nieumarli i stworzenia, które nie mogą otrzymać stanu {@condition frightened}, są odporne na tę cechę. Gdy raz użyjesz tej cechy, nie możesz jej użyć ponownie, dopóki nie skończysz długiego odpoczynku."
+              "Jako akcję, możesz zaniepokoić widoczne stworzenie w promieniu 15 stóp od siebie. Cel ma utrudnienie w następnym rzucie obronnym, jaki wykona w ciągu następnej minuty. Konstrukty, nieumarli i stworzenia, które nie mogą otrzymać stanu {@condition frightened}, są niewrażliwe na tę cechę. Gdy raz użyjesz tej cechy, nie możesz jej użyć ponownie, dopóki nie skończysz długiego odpoczynku."
             ]
           }
         ]
@@ -407,14 +407,14 @@
             "name": "Oświecona Ochrona",
             "page": 12,
             "entries": [
-              "Dzięki tej cesze możesz rzucić {@spell protection from evil and good}, celując wyłącznie w siebie i nie potrzebując komponentów materialnych. Gdy to zrobisz, nie możesz ponownie rzucić go w ten sposób, dopóki nie skończysz długiego odpoczynku. Mądrość jest twoją zdolnością rzucania zaklęć dla tej cechy."
+              "Dzięki tej cesze możesz rzucić {@spell protection from evil and good}, celując wyłącznie w siebie i nie potrzebując komponentów materialnych. Gdy to zrobisz, nie możesz ponownie rzucić go w ten sposób, dopóki nie skończysz długiego odpoczynku. Mądrość jest twoją cechą rzucania zaklęć dla tej cechy."
             ]
           },
           {
             "type": "entries",
             "name": "Odrzucenie Bogów",
             "entries": [
-              "Nie możesz zyskiwać ani tracić pobożności wobec żadnego boga. Zamiast tego zyskujesz poniższe cechy na poziomie postaci podanym przy każdej z nich. Mądrość jest twoją zdolnością rzucania zaklęć dla każdego zaklęcia rzucanego dzięki tym cechom."
+              "Nie możesz zyskiwać ani tracić pobożności wobec żadnego boga. Zamiast tego zyskujesz poniższe cechy na poziomie postaci podanym przy każdej z nich. Mądrość jest twoją cechą rzucania zaklęć dla każdego zaklęcia rzucanego dzięki tym cechom."
             ]
           }
         ]
@@ -518,7 +518,7 @@
             "name": "Całun Sfinksa",
             "page": 14,
             "entries": [
-              "Jesteś odporny na wszelkie efekty pozwalające innym stworzeniom wyczuwać twoje emocje lub czytać myśli. Testy Mądrości ({@skill Insight}) wykonywane w celu ustalenia twoich intencji lub szczerości mają utrudnienie.",
+              "Jesteś niewrażliwy na wszelkie efekty pozwalające innym stworzeniom wyczuwać twoje emocje lub czytać myśli. Testy Mądrości ({@skill Insight}) wykonywane w celu ustalenia twoich intencji lub szczerości mają utrudnienie.",
               {
                 "type": "table",
                 "caption": "Cechy Niezgłębionego",
@@ -537,7 +537,7 @@
                   ],
                   [
                     "2",
-                    "Jestem żarliwym wyznawcą jednej ze szkół filozoficznych Meletis (opisanych w {@book chapter 3|MOT|3|Meletis})."
+                    "Jestem żarliwym wyznawcą jednej ze szkół filozoficznych Meletis (opisanych w {@book chapter 3|MOT|3|Sieczne})."
                   ],
                   [
                     "3",
@@ -584,7 +584,7 @@
             "type": "entries",
             "name": "Ochrona Towarzysza",
             "entries": [
-              "Gdy widoczne stworzenie w promieniu 5 stóp od ciebie zostaje trafione testem ataku, możesz użyć reakcji, by sprawić, że atak trafi zamiast tego w ciebie. Gdy raz użyjesz tej cechy, nie możesz jej użyć ponownie, dopóki nie skończysz długiego odpoczynku."
+              "Gdy widoczne stworzenie w promieniu 5 stóp od ciebie zostaje trafione rzutem ataku, możesz użyć reakcji, by sprawić, że atak trafi zamiast tego w ciebie. Gdy raz użyjesz tej cechy, nie możesz jej użyć ponownie, dopóki nie skończysz długiego odpoczynku."
             ]
           }
         ]
@@ -681,21 +681,21 @@
             "type": "entries",
             "name": "Chwytająca Dłoń",
             "entries": [
-              "Poznajesz sztuczkę {@spell mage hand}, jeśli jeszcze jej nie znasz, i nie potrzebujesz komponentów, by ją rzucić. Dłoń stworzona przez zaklęcie jest cienista, lecz nie jest związana z twoim rzeczywistym cieniem. Twoją zdolnością rzucania zaklęć dla tego zaklęcia jest Inteligencja, Mądrość lub Charyzma (wybierasz w momencie zdobycia tego Mrocznego Daru)."
+              "Poznajesz sztuczkę {@spell mage hand}, jeśli jeszcze jej nie znasz, i nie potrzebujesz komponentów, by ją rzucić. Dłoń stworzona przez zaklęcie jest cienista, lecz nie jest związana z twoim rzeczywistym cieniem. Twoją cechą rzucania zaklęć dla tego zaklęcia jest Inteligencja, Mądrość lub Charyzma (wybierasz w momencie zdobycia tego Mrocznego Daru)."
             ]
           },
           {
             "type": "entries",
             "name": "Uderzenie Cienia",
             "entries": [
-              "Gdy wykonujesz test ataku w zwarciu, możesz zwiększyć zasięg tego ataku o 10 stóp. Twój cień rozciąga się i wyprowadza atak, jakby to on był tobą. Możesz użyć tej cechy liczbę razy równą twojemu premii biegłości, a wszystkie zużyte użycia odzyskujesz po zakończeniu długiego odpoczynku."
+              "Gdy wykonujesz rzut ataku w zwarciu, możesz zwiększyć zasięg tego ataku o 10 stóp. Twój cień rozciąga się i wyprowadza atak, jakby to on był tobą. Możesz użyć tej cechy liczbę razy równą twojemu premii biegłości, a wszystkie zużyte użycia odzyskujesz po zakończeniu długiego odpoczynku."
             ]
           },
           {
             "type": "entries",
             "name": "Złowieszcza Wola",
             "entries": [
-              "Natychmiast po tym, jak wykonasz test ataku, test cechy lub rzut obronny i wyrzucisz 1 na {@dice d20}, twój cień okazuje własną wolę i może wspomóc lub utrudnić działania tobie lub osobom wokół ciebie. Następnym razem, gdy ty lub widoczne stworzenie w promieniu 30 stóp od ciebie wykona test ataku, test cechy lub rzut obronny, rzuć {@dice d4}. Jeśli liczba jest nieparzysta, zmniejsz wynik o wyrzuconą liczbę. Jeśli liczba jest parzysta, zwiększ wynik o wyrzuconą liczbę. Gdy raz wystąpi ten efekt, nie może się powtórzyć, dopóki nie skończysz krótkiego lub długiego odpoczynku."
+              "Natychmiast po tym, jak wykonasz rzut ataku, test cechy lub rzut obronny i wyrzucisz 1 na {@dice d20}, twój cień okazuje własną wolę i może wspomóc lub utrudnić działania tobie lub osobom wokół ciebie. Następnym razem, gdy ty lub widoczne stworzenie w promieniu 30 stóp od ciebie wykona rzut ataku, test cechy lub rzut obronny, rzuć {@dice d4}. Jeśli liczba jest nieparzysta, zmniejsz wynik o wyrzuconą liczbę. Jeśli liczba jest parzysta, zwiększ wynik o wyrzuconą liczbę. Gdy raz wystąpi ten efekt, nie może się powtórzyć, dopóki nie skończysz krótkiego lub długiego odpoczynku."
             ]
           }
         ]
@@ -746,7 +746,7 @@
             "type": "entries",
             "name": "Mglisty Krok",
             "entries": [
-              "Możesz rzucić zaklęcie {@spell misty step}, nie potrzebując miejsca czarodziejskiego, i musisz skończyć długi odpoczynek, zanim ponownie rzucisz je w ten sposób. Twoją zdolnością rzucania zaklęć dla tego zaklęcia jest Inteligencja, Mądrość lub Charyzma (wybierasz w momencie zdobycia tego Mrocznego Daru). Jeśli masz miejsca czarodziejskie 2. poziomu lub wyższe, możesz rzucić to zaklęcie, korzystając z nich."
+              "Możesz rzucić zaklęcie {@spell misty step}, nie potrzebując miejsca czarodziejskiego, i musisz skończyć długi odpoczynek, zanim ponownie rzucisz je w ten sposób. Twoją cechą rzucania zaklęć dla tego zaklęcia jest Inteligencja, Mądrość lub Charyzma (wybierasz w momencie zdobycia tego Mrocznego Daru). Jeśli masz miejsca czarodziejskie 2. poziomu lub wyższe, możesz rzucić to zaklęcie, korzystając z nich."
             ]
           },
           {
@@ -760,7 +760,7 @@
             "type": "entries",
             "name": "Zatrute Korzenie",
             "entries": [
-              "Gdy kończysz długi odpoczynek, świat wokół ciebie w promieniu 10 mil staje się ujściem, które w końcu wyssie twoją witalność. Możesz bezpiecznie pozostać w tym obszarze przez liczbę tygodni równą twojemu modyfikatorowi Kondycji (minimum 1 tydzień). Później, za każdym razem, gdy kończysz długi odpoczynek na tym obszarze, musisz wykonać udany rzut obronny Kondycji o {@dc 15} lub zyskać 1 poziom {@condition exhaustion}, którego nie można usunąć, dopóki pozostajesz na tym obszarze."
+              "Gdy kończysz długi odpoczynek, świat wokół ciebie w promieniu 10 mil staje się ujściem, które w końcu wyssie twoją witalność. Możesz bezpiecznie pozostać w tym obszarze przez liczbę tygodni równą twojemu modyfikatorowi Kondycji (minimum 1 tydzień). Później, za każdym razem, gdy kończysz długi odpoczynek na tym obszarze, musisz wykonać udany rzut obronny na Kondycję o {@dc 15} lub zyskać 1 poziom {@condition exhaustion}, którego nie można usunąć, dopóki pozostajesz na tym obszarze."
             ]
           }
         ]
@@ -791,7 +791,7 @@
             "type": "entries",
             "name": "Płaszcz Gwiazd",
             "entries": [
-              "Jako akcję, otulasz się gwiaździstym płaszczem, przybierając wygląd sylwetki utworzonej z nocnego nieba. Gdy to zrobisz, testy ataku przeciwko tobie mają utrudnienie. Ten płaszcz trwa 1 minutę, dopóki go nie zdejmiesz (bez wymaganej akcji) lub dopóki nie umrzesz. Gdy raz użyjesz tej cechy, nie możesz jej użyć ponownie, dopóki nie skończysz długiego odpoczynku."
+              "Jako akcję, otulasz się gwiaździstym płaszczem, przybierając wygląd sylwetki utworzonej z nocnego nieba. Gdy to zrobisz, rzuty ataku przeciwko tobie mają utrudnienie. Ten płaszcz trwa 1 minutę, dopóki go nie zdejmiesz (bez wymaganej akcji) lub dopóki nie umrzesz. Gdy raz użyjesz tej cechy, nie możesz jej użyć ponownie, dopóki nie skończysz długiego odpoczynku."
             ]
           },
           {
@@ -901,7 +901,7 @@
           },
           {
             "type": "entries",
-            "name": "Wgląd Wyroczni",
+            "name": "Intuicja Wyroczni",
             "entries": [
               "Bogowie obdarzają cię przebłyskami wglądu, które pomagają doprowadzić twoje wysiłki do skutku. Gdy wykonujesz test cechy, możesz rzucić {@dice d10} i dodać wyrzuconą liczbę do testu. Możesz zaczekać z decyzją o dodaniu {@dice d20} aż po rzuceniu {@dice d10}, lecz musisz zdecydować, zanim MG oznajmi, czy rzut się powiódł. Gdy raz użyjesz tej cechy, nie możesz jej użyć ponownie, dopóki nie skończysz krótkiego lub długiego odpoczynku."
             ]
@@ -912,7 +912,7 @@
             "page": 16,
             "entries": [
               "Twoje wyroczniane zdolności poprawiają się wraz ze wzrostem wyniku pobożności. Zamiast zyskiwać korzyści pobożności związane z jakimkolwiek bogiem (opisane w {@book chapter 2|MOT|2|Pobożność}), zyskujesz poniższe cechy po osiągnięciu podanego wyniku pobożności.",
-              "Mądrość jest twoją zdolnością rzucania zaklęć dla każdego zaklęcia rzucanego dzięki tym cechom."
+              "Mądrość jest twoją cechą rzucania zaklęć dla każdego zaklęcia rzucanego dzięki tym cechom."
             ]
           }
         ]
@@ -1127,7 +1127,7 @@
             "type": "entries",
             "name": "Transformacja",
             "entries": [
-              "Możesz rzucić zaklęcie {@spell alter self}, by przybrać swoją drugą formę. Gdy to robisz, zyskujesz efekty opcji Zmiana Wyglądu tego zaklęcia i nie możesz zakończyć jej, by uzyskać korzyści innej opcji. Rzucenie {@spell alter self} w ten sposób nie wymaga miejsca czarodziejskiego, i musisz skończyć długi odpoczynek, zanim ponownie rzucisz je w ten sposób. Twoją zdolnością rzucania zaklęć dla tego zaklęcia jest Inteligencja, Mądrość lub Charyzma (wybierasz w momencie zdobycia tego Mrocznego Daru). Jeśli masz miejsca czarodziejskie 2. poziomu lub wyższe, możesz rzucić to zaklęcie, korzystając z nich.",
+              "Możesz rzucić zaklęcie {@spell alter self}, by przybrać swoją drugą formę. Gdy to robisz, zyskujesz efekty opcji Zmiana Wyglądu tego zaklęcia i nie możesz zakończyć jej, by uzyskać korzyści innej opcji. Rzucenie {@spell alter self} w ten sposób nie wymaga miejsca czarodziejskiego, i musisz skończyć długi odpoczynek, zanim ponownie rzucisz je w ten sposób. Twoją cechą rzucania zaklęć dla tego zaklęcia jest Inteligencja, Mądrość lub Charyzma (wybierasz w momencie zdobycia tego Mrocznego Daru). Jeśli masz miejsca czarodziejskie 2. poziomu lub wyższe, możesz rzucić to zaklęcie, korzystając z nich.",
               "Gdy rzucasz {@spell alter self} dzięki tej cesze, jakiś kosmetyczny aspekt twojej drugiej formy pozostaje po zakończeniu zaklęcia. Widocznie cię naznacza, chyba że aktywnie go ukryjesz lub zamaskujesz. Znak jest dostrzegalną zmianą, taką jak łuskowata skóra, uwstecznione skrzydła, oczy bez źrenic lub rogi. Znak znika po zakończeniu długiego odpoczynku."
             ]
           },
@@ -1135,7 +1135,7 @@
             "type": "entries",
             "name": "Mimowolna Zmiana",
             "entries": [
-              "Pewne okoliczności mogą aktywować twój Mroczny Dar. Po doświadczeniu tego katalizatora, na początku swojej następnej tury musisz wykonać udany rzut obronny Charyzmy o {@dc 15} lub użyć swojej akcji, by rzucić {@spell alter self} zgodnie z opisem cechy Transformacja, nawet jeśli już jej użyłeś.",
+              "Pewne okoliczności mogą aktywować twój Mroczny Dar. Po doświadczeniu tego katalizatora, na początku swojej następnej tury musisz wykonać udany rzut obronny na Charyzmę o {@dc 15} lub użyć swojej akcji, by rzucić {@spell alter self} zgodnie z opisem cechy Transformacja, nawet jeśli już jej użyłeś.",
               "Rzuć kością lub wybierz opcję z tabeli Katalizator Zmiany, by określić, co wywołuje twoją mimowolną zmianę.",
               {
                 "type": "table",
@@ -1258,7 +1258,7 @@
             "type": "entries",
             "name": "Cel Symbionta",
             "entries": [
-              "Twój symbiont kieruje się własnym celem i oczekuje, że pomożesz mu go osiągnąć. To, jak wyrozumiały lub cierpliwy jest w dążeniu do swojego celu, zależy od jego osobowości (ustal te szczegóły z MG). Jeśli masz okazję wspomóc jego cel i tego nie zrobisz, symbiont może spróbować wymusić na tobie działanie. Musisz wykonać udany rzut obronny Charyzmy ({@dc 12} + modyfikator Charyzmy symbionta) lub otrzymać od symbionta stan {@condition charmed} na {@dice 1d12} godzin. Będąc {@condition charmed}, musisz starać się wykonywać polecenia symbionta. Jeśli otrzymasz obrażenia, które nie są zadane przez ciebie samego, możesz powtórzyć rzut obronny, kończąc efekt przy sukcesie.",
+              "Twój symbiont kieruje się własnym celem i oczekuje, że pomożesz mu go osiągnąć. To, jak wyrozumiały lub cierpliwy jest w dążeniu do swojego celu, zależy od jego osobowości (ustal te szczegóły z MG). Jeśli masz okazję wspomóc jego cel i tego nie zrobisz, symbiont może spróbować wymusić na tobie działanie. Musisz wykonać udany rzut obronny na Charyzmę ({@dc 12} + modyfikator Charyzmy symbionta) lub otrzymać od symbionta stan {@condition charmed} na {@dice 1d12} godzin. Będąc {@condition charmed}, musisz starać się wykonywać polecenia symbionta. Jeśli otrzymasz obrażenia, które nie są zadane przez ciebie samego, możesz powtórzyć rzut obronny, kończąc efekt przy sukcesie.",
               "Rzuć na tabelę Cel Symbionta lub wybierz z niej opcję, by określić cel symbionta, współpracując z MG przy ustalaniu szczegółów lub tworzeniu innego celu.",
               {
                 "type": "table",
@@ -1363,7 +1363,7 @@
             "type": "entries",
             "name": "Nieuchronna Śmierć",
             "entries": [
-              "Gdy trafisz cel testem ataku i zadasz obrażenia nekrotyczne, ignorujesz odporność celu na te obrażenia."
+              "Gdy trafisz cel rzutem ataku i zadasz obrażenia nekrotyczne, ignorujesz odporność celu na te obrażenia."
             ]
           },
           {
@@ -1564,7 +1564,7 @@
   "dragon-scholar": {
     "name": "Uczony Smoków",
     "entries": [
-      "Od wielu lat studiujesz smoki i wiedzę o nich. Potrafisz automatycznie rozpoznać miejsca zbudowane lub używane przez smoki oraz rozpoznać smocze jaja i łuski na pierwszy rzut oka. Jeśli oblejesz test Inteligencji na przypomnienie sobie wiedzy dotyczącej smoków, wiesz, kogo lub jaką księgę możesz skonsultować w poszukiwaniu odpowiedzi, chyba że MP orzeknie, że dana wiedza jest nieznana."
+      "Od wielu lat studiujesz smoki i wiedzę o nich. Potrafisz automatycznie rozpoznać miejsca zbudowane lub używane przez smoki oraz rozpoznać smocze jaja i łuski na pierwszy rzut oka. Jeśli oblejesz test Inteligencji na przypomnienie sobie wiedzy dotyczącej smoków, wiesz, kogo lub jaką księgę możesz skonsultować w poszukiwaniu odpowiedzi, chyba że MG orzeknie, że dana wiedza jest nieznana."
     ],
     "prerequisite": "",
     "optionType": "Cecha gatunku pochodzenia"
@@ -1696,7 +1696,7 @@
   "underdark-experience": {
     "name": "Doświadczenie w Podmroku",
     "entries": [
-      "Nie jesteś przypadkowym gościem w Podmroku, lecz spędziłeś tam sporo czasu, poznając jego zwyczaje. Jesteś zaznajomiony z rozmaitymi rasami, cywilizacjami i osadami Podmroku, a także jego głównymi szlakami podróżnymi. Jeśli oblejesz test Inteligencji na przypomnienie sobie jakiejś wiedzy o Podmroku, znasz źródło, które możesz skonsultować w poszukiwaniu odpowiedzi, chyba że MP orzeknie, że dana wiedza jest nieznana."
+      "Nie jesteś przypadkowym gościem w Podmroku, lecz spędziłeś tam sporo czasu, poznając jego zwyczaje. Jesteś zaznajomiony z rozmaitymi rasami, cywilizacjami i osadami Podmroku, a także jego głównymi szlakami podróżnymi. Jeśli oblejesz test Inteligencji na przypomnienie sobie jakiejś wiedzy o Podmroku, znasz źródło, które możesz skonsultować w poszukiwaniu odpowiedzi, chyba że MG orzeknie, że dana wiedza jest nieznana."
     ],
     "prerequisite": "",
     "optionType": "Cecha gatunku pochodzenia"

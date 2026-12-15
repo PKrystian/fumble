@@ -6,19 +6,19 @@
     "rows": [
       [
         "Kwas",
-        "Żrący rozprysk oddechu czarnego smoka oraz rozpuszczające enzymy wydzielane przez czarną maź zadają obrażenia Kwasem."
+        "Żrący rozprysk oddechu czarnego smoka oraz rozpuszczające enzymy wydzielane przez czarną maź zadają obrażenia od kwasu."
       ],
       [
         "Obuchowe",
-        "Ataki tępą siłą - młoty, upadki, zaciskanie i tym podobne - zadają obrażenia Obuchowe."
+        "Ataki tępą siłą - młoty, upadki, zaciskanie i tym podobne - zadają obrażenia obuchowe."
       ],
       [
         "Zimno",
-        "Piekielny chłód promieniujący z włóczni diabła lodu oraz mroźny podmuch oddechu białego smoka zadają obrażenia Zimnem."
+        "Piekielny chłód promieniujący z włóczni diabła lodu oraz mroźny podmuch oddechu białego smoka zadają obrażenia od zimna."
       ],
       [
         "Ogień",
-        "Czerwone smoki oddychają ogniem, a wiele zaklęć przywołuje płomienie, by zadawać obrażenia Ogniem."
+        "Czerwone smoki oddychają ogniem, a wiele zaklęć przywołuje płomienie, by zadawać obrażenia od ognia."
       ],
       [
         "Moc",
@@ -30,27 +30,27 @@
       ],
       [
         "Nekrotyczne",
-        "Obrażenia Nekrotyczne, zadawane przez pewne nieumarłe i niektóre zaklęcia, wysuszają materię, a nawet duszę."
+        "Obrażenia nekrotyczne, zadawane przez pewne nieumarłe i niektóre zaklęcia, wysuszają materię, a nawet duszę."
       ],
       [
         "Kłute",
-        "Ataki przebijające i przeszywające, w tym włócznie oraz ugryzienia potworów, zadają obrażenia Kłute."
+        "Ataki przebijające i przeszywające, w tym włócznie oraz ugryzienia potworów, zadają obrażenia kłute."
       ],
       [
         "Trucizna",
-        "Jadowite żądła oraz toksyczny gaz z oddechu zielonego smoka zadają obrażenia Trucizną."
+        "Jadowite żądła oraz toksyczny gaz z oddechu zielonego smoka zadają obrażenia od trucizny."
       ],
       [
         "Psychiczne",
-        "Zdolności umysłowe, takie jak psioniczny wybuch pożeracza umysłów, zadają obrażenia Psychiczne."
+        "Zdolności umysłowe, takie jak psioniczny wybuch pożeracza umysłów, zadają obrażenia psychiczne."
       ],
       [
         "Promieniste",
-        "Obrażenia promieniste, zadawane przez zaklęcie płomień ognia rzucane przez kleryka lub broń niszczącego zło anioła, palą ciało niczym ogień i przeciążają ducha mocą."
+        "Obrażenia promieniste, zadawane przez zaklęcie płomień ognia rzucane przez kapłana lub broń niszczącego zło anioła, palą ciało niczym ogień i przeciążają ducha mocą."
       ],
       [
         "Sieczne",
-        "Miecze, topory oraz szpony potworów zadają obrażenia Sieczne."
+        "Miecze, topory oraz szpony potworów zadają obrażenia sieczne."
       ],
       [
         "Gromu",
@@ -158,7 +158,7 @@
     "rows": [
       [
         "1",
-        "Kwaśna Skóra. Każdy stwór, który dotknie krasis lub trafi go atakiem wręcz, znajdując się w promieniu 5 stóp od niego, otrzymuje 2 (1d4) obrażeń kwasem (kategoria 1), 4 (1d8) obrażeń kwasem (kategoria 2) lub 6 (1d12) obrażeń kwasem (kategoria 3)."
+        "Kwaśna Skóra. Każdy stwór, który dotknie krasis lub trafi go atakiem wręcz, znajdując się w promieniu 5 stóp od niego, otrzymuje 2 (1d4) obrażeń od kwasu (kategoria 1), 4 (1d8) obrażeń od kwasu (kategoria 2) lub 6 (1d12) obrażeń od kwasu (kategoria 3)."
       ],
       [
         "2",
@@ -178,11 +178,11 @@
       ],
       [
         "6",
-        "Hipnotyczny Pokaz {@recharge 5}. Jako akcję, krasis tworzy wokół siebie hipnotyzujące kolory i kształty. Każdy stwór w promieniu 15 stóp od niego, który go widzi, musi zdać rzut obronny Mądrości ({@dc 12} dla kategorii 1, {@dc 14} dla kategorii 2 i {@dc 18} dla kategorii 3) albo zostaje {@condition stunned} na 1 minutę. Stwór {@condition stunned} może powtórzyć rzut obronny na koniec każdej swojej tury, kończąc efekt w przypadku sukcesu. Stwór, który zda rzut obronny przeciwko temu efektowi, staje się odporny na Hipnotyczny Pokaz wszystkich krasis na 24 godziny."
+        "Hipnotyczny Pokaz {@recharge 5}. Jako akcję, krasis tworzy wokół siebie hipnotyzujące kolory i kształty. Każdy stwór w promieniu 15 stóp od niego, który go widzi, musi zdać rzut obronny na Mądrość ({@dc 12} dla kategorii 1, {@dc 14} dla kategorii 2 i {@dc 18} dla kategorii 3) albo zostaje {@condition stunned} na 1 minutę. Stwór {@condition stunned} może powtórzyć rzut obronny na koniec każdej swojej tury, kończąc efekt w przypadku sukcesu. Stwór, który zda rzut obronny przeciwko temu efektowi, staje się niewrażliwy na Hipnotyczny Pokaz wszystkich krasis na 24 godziny."
       ],
       [
         "7",
-        "Jadowite Żądło. Gdy krasis trafi stwora swoimi szponami, stwór musi zdać rzut obronny Kondycji ({@dc 12} dla kategorii 1, {@dc 14} dla kategorii 2 i {@dc 18} dla kategorii 3) albo zostaje {@condition poisoned} na 1 minutę. Jeśli krasis jest kategorii 2 lub 3, stwór jest {@condition paralyzed}, podczas gdy jest w ten sposób {@condition poisoned}. Stwór {@condition poisoned} może powtórzyć rzut obronny na koniec każdej swojej tury, kończąc efekt w przypadku sukcesu."
+        "Jadowite Żądło. Gdy krasis trafi stwora swoimi szponami, stwór musi zdać rzut obronny na Kondycję ({@dc 12} dla kategorii 1, {@dc 14} dla kategorii 2 i {@dc 18} dla kategorii 3) albo zostaje {@condition poisoned} na 1 minutę. Jeśli krasis jest kategorii 2 lub 3, stwór jest {@condition paralyzed}, podczas gdy jest w ten sposób {@condition poisoned}. Stwór {@condition poisoned} może powtórzyć rzut obronny na koniec każdej swojej tury, kończąc efekt w przypadku sukcesu."
       ],
       [
         "8",
@@ -228,7 +228,7 @@
       ],
       [
         "8",
-        "Stabilizujące Nogi. Krasis ma kilka krabopodobnych nóg. Dzięki temu ma przewagę na rzutach obronnych Siły i Zręczności wykonywanych przeciwko efektom, które nadałyby mu stan {@condition prone}."
+        "Stabilizujące Nogi. Krasis ma kilka krabopodobnych nóg. Dzięki temu ma przewagę na rzutach obronnych na Siłę i Zręczności wykonywanych przeciwko efektom, które nadałyby mu stan {@condition prone}."
       ]
     ]
   },
@@ -542,7 +542,7 @@
       ],
       [
         "31-40",
-        "W obrębie swojego dzieła możesz raz dziennie rzucić stworzenie pożywienia i wody bez użycia komórki zaklęcia."
+        "W obrębie swojego dzieła możesz raz dziennie rzucić stworzenie pożywienia i wody bez użycia miejsca zaklęć."
       ],
       [
         "41-50",
@@ -566,7 +566,7 @@
       ],
       [
         "91-00",
-        "Masz korzyść do swojej biernej Spostrzegawczości w obrębie swojego dzieła."
+        "Masz przewagę do swojej pasywnej percepcji w obrębie swojego dzieła."
       ]
     ]
   },
@@ -588,7 +588,7 @@
       ],
       [
         "31-40",
-        "Twoje dzieło ma niezwykle długie dni lub noce (MP decyduje)."
+        "Twoje dzieło ma niezwykle długie dni lub noce (MG decyduje)."
       ],
       [
         "41-50",
@@ -596,11 +596,11 @@
       ],
       [
         "51-60",
-        "Bestie albo zasiedlają, albo unikają twojego dzieła (MP decyduje)."
+        "Bestie albo zasiedlają, albo unikają twojego dzieła (MG decyduje)."
       ],
       [
         "61-70",
-        "W twoim dziele występują dziwne wzorce pogodowe (MP decyduje, jakie i kiedy)."
+        "W twoim dziele występują dziwne wzorce pogodowe (MG decyduje, jakie i kiedy)."
       ],
       [
         "71-80",
@@ -612,7 +612,7 @@
       ],
       [
         "91-00",
-        "Masz utrudnienie do swojej biernej Spostrzegawczości w obrębie swojego dzieła."
+        "Masz utrudnienie do swojej pasywnej percepcji w obrębie swojego dzieła."
       ]
     ]
   },

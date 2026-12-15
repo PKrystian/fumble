@@ -2,7 +2,7 @@
   "data": {
     "0:000": {
       "type": "section",
-      "name": "Atlas Przygód: ​​Kostnica",
+      "name": "Atlas Przygód: Kostnica",
       "id": "000",
       "entries": [
         {
@@ -17,13 +17,13 @@
         },
         "Kostnica wznosi się nad Sigil, skrzyżowaniem wieloświata, jak martwa dłoń wyłaniająca się z grobu. Siedziba Heroldów Kurzu, jedna z podstawowych części filozoficznych w Mieście Drzwi, Kostnica jest domem śmierci: kostnicą, domem pogrzebowym i grobowcem o ogromnej skali, powiązanym z miejscami pochówku na innych planach i światach. Kostnica znajduje się w dzielnicy Hive, najbardziej obskurnej z dzielnicy Sigil. W zmiennych, ale pełnych znaczeniach komnatach Kostnicy, Heroldowie Kurzu wtórni, napisz i chowają zmarłych na wielostronną listę, że każde utworzone, które umrze w Sigil, zasłuży na swoje pogrzeby.",
         "Zarządzanie ostateczne jest wyczerpujące i niewdzięczne pracy, ale bez kostnicy i jej ponurej mocy roboczej - z których wielu do nieumarli - w Sigil nie istnieje już w miejscu dla żywych; ciała piętrzą się na trasach, smród gnijących ciał wypełniających powietrze, a niespokojne dusze, które nie są dostępne, są masowo nękać.",
-        "Dodatek ten kostnicę, jej pozostałości i ukryte w nich przygody. Jest to dodatek do wykonania{@book Planescape: Adventures in the Multiverse|SatO}. Nie ma dostępu do tego produktu ani wiedzy o Sigil, aby uzyskać dostęp do tego dodatku, który zawiera materiały przeznaczone dla każdej gry Dungeons & Dragons.",
+        "Dodatek ten kostnicę, jej pozostałości i ukryte w nich przygody. Jest to dodatek do wykonania {@book Planescape: Adventures in the Multiverse|SatO}. Nie ma dostępu do tego produktu ani wiedzy o Sigil, aby uzyskać dostęp do tego dodatku, który zawiera materiały przeznaczone dla każdej gry Dungeons & Dragons.",
         {
           "type": "section",
           "name": "Korzystanie z tego dodatku",
           "id": "001",
           "entries": [
-            "Aby sterować z tego dodatku, oprogramowaniem oceniającym piątą edycję ({@book Player's Handbook|PHB}, {@book Dungeon Master's Guide|DMG}, I {@book Monster Manual|MM}).",
+            "Aby sterować z tego dodatku, oprogramowaniem oceniającym piątą edycję ({@book Podręcznik Gracza|PHB}, {@book Przewodnik Mistrza Podziemi|DMG} i {@book Podręcznik Potworów|MM}).",
             {
               "type": "insetReadaloud",
               "id": "002",
@@ -31,8 +31,8 @@
                 "Tekst pojawiający się w kontekście dotyczącym głosu lub sparafrazowania dla graczy, gdy ich postać jest po raz pierwszy dotrą do miejsca lub w, zgodnie z opisem w tekście."
               ]
             },
-            "Kiedy imię stworzenia pojawia się w {@b pogrubiony}wpisz, do identyfikatora oznaczenia ci blok statystyk, w dziesięciu sposobach rozumienia: \"Hej, DM, szczegółowe statystyki tego tworzenia. Będziesz potrzebować\". Jeśli blok statystyczny pojawia się gdzie indziej, tekst o tym dodatkowym; w razie potrzeby możesz znaleźć blok statystyk w pliku{@book Monster Manual|MM}.",
-            "Zaklęcie i wyposażenie dodatkowe w tym miejscu w części{@book Player's Handbook|PHB}. Magiczne przedmioty są opisane w {@book Dungeon Master's Guide|DMG}."
+            "Kiedy imię stworzenia pojawia się w {@b pogrubiony} wpisz, do identyfikatora oznaczenia ci blok statystyk, w dziesięciu sposobach rozumienia: \"Hej, MG, szczegółowe statystyki tego tworzenia. Będziesz potrzebować\". Jeśli blok statystyczny pojawia się gdzie indziej, tekst o tym dodatkowym; w razie potrzeby możesz znaleźć blok statystyk w pliku {@book Podręcznik Potworów|MM}.",
+            "Zaklęcie i wyposażenie dodatkowe w tym miejscu w części {@book Podręcznika Gracza|PHB}. Magiczne przedmioty są opisane w {@book Przewodniku Mistrza Podziemi|DMG}."
           ]
         },
         {
@@ -62,7 +62,7 @@
               "name": "Tabu frakcji: Wskrzeszenie",
               "id": "004",
               "entries": [
-                "Magia wskrzeszenia jest przekleństwem dla Heroldów Pyłu. W funkcjonalnych Dusterach unikaj zaklęć przywracających zmarłych do życia - takich jak{@spell raise dead}, {@spell reincarnate}, I {@spell revivify}- i prawie nigdy nie dotyczy takiej sytuacji. Tworzą wyjątek dla mocy, która powoduje, że jednostka powstająca jako Nieumarli - transformacja, która stanowi Dusterowiewytwarzający za pierwotną odskocznię na ścieżce do Prawdziwej Śmierci."
+                "Magia wskrzeszenia jest przekleństwem dla Heroldów Pyłu. W funkcjonalnych Dusterach unikaj zaklęć przywracających zmarłych do życia - takich jak {@spell raise dead}, {@spell reincarnate} i {@spell revivify}- i prawie nigdy nie dotyczy takiej sytuacji. Tworzą wyjątek dla mocy, która powoduje, że jednostka powstająca jako Nieumarli - transformacja, która stanowi Dusterowiewytwarzający za pierwotną odskocznię na ścieżce do Prawdziwej Śmierci."
               ]
             },
             {
@@ -109,7 +109,7 @@
                     {
                       "type": "item",
                       "name": "Pozostałości",
-                      "entry": "Remnants to Dusterowie, którzy żyją w pośrednim między życiem a śmiercią, musisz wybrać bezcielesne talenty, aby wybrać frakcję jako łączniki i szpiedzy. Aby uzyskać więcej informacji nt{@creature Heralds of Dust Remnant|MPP|pozostałości}, Widzieć {@book Morte's Planar Parade|MPP}."
+                      "entry": "Remnants to Dusterowie, którzy żyją w pośrednim między życiem a śmiercią, musisz wybrać bezcielesne talenty, aby wybrać frakcję jako łączniki i szpiedzy. Aby uzyskać więcej informacji nt {@creature Heralds of Dust Remnant|MPP|pozostałości}, Widzieć {@book Planarna Parada Morte'a|MPP}."
                     }
                   ]
                 }
@@ -126,7 +126,7 @@
                   "name": "Przerażające komponenty",
                   "id": "007",
                   "entries": [
-                    "Czarodzieje odpowiadają za materialnych - kości i ich pyłu, krwi, gałek ocznych, mięsa, paznokci lub włosów - mogą je usunąć po skutkach ubocznych w kostnicy. Składniki te, pobrane od chętnych dawców, zwykle są sprzedawane za 2 cp lub mniej.",
+                    "Czarodzieje odpowiadają za materialnych - kości i ich pyłu, krwi, gałek ocznych, mięsa, paznokci lub włosów - mogą je usunąć po skutkach ubocznych w kostnicy. Składniki te, pobrane od chętnych dawców, zwykle są sprzedawane za 2 sm lub mniej.",
                     "Kolekcjonerzy zwłok w Oddziale Uli zwykle zadają sobie trud wykonania tego samego, okropnie rozczłonkowując swój ładunek na miejscu, aby przejść po kawałku za kilka miedziaków na boku."
                   ]
                 },
@@ -135,7 +135,7 @@
                   "name": "Sprzedam trucizny",
                   "id": "008",
                   "entries": [
-                    "Ze względu na śmierć śmiertelności, Heroldowie Pyłu zastosowanie śmiercionośnych alchemicznych mikstur, trucizn i innych toksyn. Frakcja sprzedaje{@table poisons||każdą truciznę} w {@book Dungeon Master's Guide|DMG}po normalnym koszu. Odkurzacze nie obejmują antytoksyn."
+                    "Ze względu na śmierć śmiertelności, Heroldowie Pyłu zastosowanie śmiercionośnych alchemicznych mikstur, trucizn i innych toksyn. Frakcja sprzedaje {@table poisons||każdą truciznę} w {@book Przewodniku Mistrza Podziemi|DMG} po normalnym koszu. Odkurzacze nie obejmują antytoksyn."
                   ]
                 },
                 {
@@ -158,15 +158,15 @@
                       "rows": [
                         [
                           "{@spell Identify}, {@spell illusory script}",
-                          "25 gp"
+                          "25 sz"
                         ],
                         [
                           "{@spell Darkvision}, {@spell gentle repose}",
-                          "50 gp"
+                          "50 sz"
                         ],
                         [
                           "{@spell Animate dead}, {@spell feign death}, {@spell speak with dead}",
-                          "100 gp"
+                          "100 sz"
                         ]
                       ]
                     }
@@ -179,7 +179,7 @@
               "name": "Zaklęcia Heroldów Pyłu",
               "id": "00a",
               "entries": [
-                "Posiadane przez DM postacie, które dołączą do Heroldów Pyłu lub w inny sposób, prawdziwe źródło wartości, może otrzymać jeden z nadprzyrodzonych uroków od boga śmierci, uchwytgo ducha lub Factola Skalla. Zobacz{@book Dungeon Master's Guide|DMG}aby uzyskać więcej informacji na temat{@book supernatural gifts|DMG|7|Nadprzyrodzone dary}.",
+                "Posiadane przez MG postacie, które dołączą do Heroldów Pyłu lub w inny sposób, prawdziwe źródło wartości, może otrzymać jeden z nadprzyrodzonych uroków od boga śmierci, uchwytgo ducha lub Factola Skalla. Zobacz {@book Przewodnik Mistrza Podziemi|DMG} aby uzyskać więcej informacji na temat {@book supernatural gifts|DMG|7|Nadprzyrodzone dary}.",
                 {
                   "type": "insetReadaloud",
                   "name": "Urok Umarłych Rozejm",
@@ -195,7 +195,7 @@
                   "id": "00c",
                   "entries": [
                     "Amulet ten pozwala ci przyjąć upiorną, bezcielesną postać w ramach akcji dodatkowej. Będąc w tej formie, masz odporność na obrażenia obuchowe, kłute i sieczne. Możesz także poruszać się przez stworzenia i obiekty tak, jakby były {@quickref difficult terrain||3}, ale otrzymujesz obrażenia od mocy {@dice 1d10}, jeśli zakończysz swoją turę wewnątrz stworzenia lub obiektu.",
-                    "Wysokość w tej formie przez 1 lub do momentu jej użycia w ramach akcji bonusowej. Rozwiązanie dziesięciu znikających uroków."
+                    "Wysokość w tej formie przez 1 lub do momentu jej użycia w ramach akcji dodatkowej. Rozwiązanie dziesięciu znikających uroków."
                   ]
                 }
               ]
@@ -242,7 +242,7 @@
               "name": "Wejście do kostnicy",
               "id": "010",
               "entries": [
-                "Heroldowie Pyłu i ich zaproszeni goście mogą swobodnie wchodzić do Kostnicy, podobnie jak członkowie Ponurej Kabały i Straży Zagłady - dwie frakcje w Sigil, które Prochowicze stanowią sojuszników. Inni goście są przesłuchiwani przy głównej bramie, podwójnej świadomości z żelaznego drewna pokrytych miedzią, chronionech przez cztery{@creature Guard||gwardia} i dwa {@creature Mage||magowie} w Heroldach pyłu.",
+                "Heroldowie Pyłu i ich zaproszeni goście mogą swobodnie wchodzić do Kostnicy, podobnie jak członkowie Ponurej Kabały i Straży Zagłady - dwie frakcje w Sigil, które Prochowicze stanowią sojuszników. Inni goście są przesłuchiwani przy głównej bramie, podwójnej świadomości z żelaznego drewna pokrytych miedzią, chronionech przez cztery {@creature Guard||strażnicy} i dwa {@creature Mage||magowie} w Heroldach pyłu.",
                 "Stworzenie może wyjść do kostnicy na jeden z trzech sposobów, między innymi:",
                 {
                   "type": "list",
@@ -256,12 +256,12 @@
                     {
                       "type": "item",
                       "name": "Brama Przednia",
-                      "entry": "Najbardziej oczywista droga do kostnicy wiedzie przez frontową bramę. Rozpadający się kamienny mur zasłonięty {@book razorvine|DMG|5|Razorvine} - kłującym, lokalnym zagrożeniem endemicznym dla Sfer Niższych, szczegółowo opisanym w {@book Dungeon Master's Guide|DMG} - otacza konstrukcję oraz spowity mgłą zbiór pomników i grobowców u jej podstawy. Ci, którzy omijają główną bramę, muszą stawić czoła hordom {@creature Skeleton||szkielety}, {@creature Zombie||zombie} i innym nienaturalnym odstraszaczom, które przemierzają teren cmentarza Kostnicy. Dowodzeni przez Dustera {@creature Wight||upiory}, ci Nieumarli potrafią odróżnić gości kostnicy od intruzów."
+                      "entry": "Najbardziej oczywista droga do kostnicy wiedzie przez frontową bramę. Rozpadający się kamienny mur zasłonięty {@book razorvine|DMG|5|Razorvine} - kłującym, lokalnym zagrożeniem endemicznym dla Sfer Niższych, szczegółowo opisanym w {@book Przewodniku Mistrza Podziemi|DMG} - otacza konstrukcję oraz spowity mgłą zbiór pomników i grobowców u jej podstawy. Ci, którzy omijają główną bramę, muszą stawić czoła hordom {@creature Skeleton||szkielety}, {@creature Zombie||zombie} i innym nienaturalnym odstraszaczom, które przemierzają teren cmentarza Kostnicy. Dowodzeni przez Dustera {@creature Wight||zjawy}, ci Nieumarli potrafią odróżnić gości kostnicy od intruzów."
                     },
                     {
                       "type": "item",
                       "name": "Portale planarne",
-                      "entry": "Setki planarnych portali w Sigil poza nim mogą przenosić uczestników do szkody kostnicy lub zagrożonej na jej terenie krypty. Tabela Portale kostnicy przedstawia przykłady portali, które mogą być listami do kostnicy i ich kluczy do portali - elementy wymagane do dostępu do gniazda. Rzuć dwa razy na stoły: raz, aby określić kotwicę portalu - tam, gdzie istnieje - i drugi, aby określić jego klucz. Aby uzyskać więcej informacji nt{@book planar portals|DMG|2|Portale planarne}, zobacz {@book Dungeon Master's Guide|DMG}."
+                      "entry": "Setki planarnych portali w Sigil poza nim mogą przenosić uczestników do szkody kostnicy lub zagrożonej na jej terenie krypty. Tabela Portale kostnicy przedstawia przykłady portali, które mogą być listami do kostnicy i ich kluczy do portali - elementy wymagane do dostępu do gniazda. Rzuć dwa razy na stoły: raz, aby określić kotwicę portalu - tam, gdzie istnieje - i drugi, aby określić jego klucz. Aby uzyskać więcej informacji nt {@book planar portals|DMG|2|Portale planarne}, zobacz {@book Przewodnik Mistrza Podziemi|DMG}."
                     }
                   ]
                 },
@@ -339,12 +339,12 @@
                     {
                       "type": "item",
                       "name": "Maski Śmierci",
-                      "entry": "Ściany kostnicy graficznych masek pośmiertnych z nadrukowanymi twarzami zmarłych Sigil. Magia planarna przepływa przez maskę, rzucającą zaklęcie powstające przez nie ze zmarłych. A{@spell speak with dead}zaklęcie rzucone na maskę pośmiertną powoduje, że twarz ożywia się tak, ewentualnie wystąpienie powstania, które nosiło jej postać. Heroldowie Prochu prowadzą do rejestrów tożsamości, ale niektóre z nich zaginęły w czasie i można je uzyskać poprzez przesłuchanie zmarłych."
+                      "entry": "Ściany kostnicy graficznych masek pośmiertnych z nadrukowanymi twarzami zmarłych Sigil. Magia planarna przepływa przez maskę, rzucającą zaklęcie powstające przez nie ze zmarłych. A {@spell speak with dead} zaklęcie rzucone na maskę pośmiertną powoduje, że twarz ożywia się tak, ewentualnie wystąpienie powstania, które nosiło jej postać. Heroldowie Prochu prowadzą do rejestrów tożsamości, ale niektóre z nich zaginęły w czasie i można je uzyskać poprzez przesłuchanie zmarłych."
                     },
                     {
                       "type": "item",
                       "name": "Nieumarła siła robocza",
-                      "entry": "{@creature Skeleton||Szkielety} I {@creature Zombie||zombie}przemierzać korytarze kostnicy, wykonując mniejsze zadania. Ci bezmyślni Nieumarli pracownicy są obojętni wobec przechodniów, chyba że zostaną potraktowani przez źródła. Inteligentniejsi Nieumarli mają większą autonomiczność i pełnią napęd, pełnimy w frakcjach."
+                      "entry": "{@creature Skeleton||Szkielety} i {@creature Zombie||zombie} przemierzać korytarze kostnicy, wykonując mniejsze zadania. Ci bezmyślni Nieumarli pracownicy są obojętni wobec przechodniów, chyba że zostaną potraktowani przez źródła. Inteligentniejsi Nieumarli mają większą autonomiczność i pełnią napęd, pełnimy w frakcjach."
                     }
                   ]
                 }
@@ -400,7 +400,7 @@
                     ],
                     [
                       "8",
-                      "Komnata rytualna, na którą wpływa trwale{@spell hallow} zaklęcie"
+                      "Komnata rytualna, na którą wpływa trwale {@spell hallow} zaklęcie"
                     ],
                     [
                       "9",
@@ -452,7 +452,7 @@
                   "name": "Odbiór i wysyłka zwłok",
                   "id": "016",
                   "entries": [
-                    "{@i Dla postaci 3-4 poziomu}",
+                    "{@i dla postaci 3-4 poziomu}",
                     {
                       "type": "image",
                       "href": {
@@ -1399,8 +1399,8 @@
                         }
                       ]
                     },
-                    "Trzy {@creature Zombie||zombie}przetrzymywali zmarłych pod specjalnymi grabarzami Dustera (każdy używa{@creature cultist} blok statystyk). Jakiś {@creature animated coffin|AATM}(patrzy) kręcą się w pobliżu. Co jakiś czas robotnicy ładują kontroler do trumy, który transportuje je do rynny na wschodniej ścianie. Pracownicy są nastawieni do tych, którzy utrudniają im pracę.",
-                    "Postacie wyodrębnione z litanii zwłok rozsianych po tym szczegółowym. W ramach akcji może wystąpić ryzyko wystąpienia 3 stóp od nich, identyfikujących je po udanym{@dc 13} Mądrość ({@skill Medicine}) wykonywał. Od Ciebie zależy, gdzie w miejscu opóźnienia, które opóźnione.",
+                    "Trzy {@creature Zombie||zombie} przetrzymywali zmarłych pod specjalnymi grabarzami Dustera (każdy używa {@creature cultist} blok statystyk). Jakiś {@creature animated coffin|AATM} (patrzy) kręcą się w pobliżu. Co jakiś czas robotnicy ładują kontroler do trumy, który transportuje je do rynny na wschodniej ścianie. Pracownicy są nastawieni do tych, którzy utrudniają im pracę.",
+                    "Postacie wyodrębnione z litanii zwłok rozsianych po tym szczegółowym. W ramach akcji może wystąpić ryzyko wystąpienia 3 stóp od nich, identyfikujących je po udanymtest Mądrości ({@skill Medicine}) {@dc 13} wykonywał. Od ciebie zależy, gdzie w miejscu opóźnienia, które opóźnione.",
                     {
                       "type": "entries",
                       "name": "Szyby przylotowe",
@@ -1422,7 +1422,7 @@
                       "name": "Przechowywanie zwłok",
                       "id": "01a",
                       "entries": [
-                        "Ciała Heroldów Pyłu, które zapewniają bezpieczeństwo, przenoszą do cylindrycznego magazynu w centrum tego obiektu. Zwłoki rozdzielcze w tym obszarze są magicznie chronione przed rozkładem. Nieumarli pracownicy czasami robią sobie samemu w tym problemie. W natychmiastowym{@dice 1d4 + 1} {@creature Zombie||zombie} zrelaksuj się wśród zmarłych Sigil."
+                        "Ciała Heroldów Pyłu, które zapewniają bezpieczeństwo, przenoszą do cylindrycznego magazynu w centrum tego obiektu. Zwłoki rozdzielcze w tym obszarze są magicznie chronione przed rozkładem. Nieumarli pracownicy czasami robią sobie samemu w tym problemie. W natychmiastowym {@dice 1d4 + 1} {@creature Zombie||zombie} zrelaksuj się wśród zmarłych Sigil."
                       ]
                     },
                     {
@@ -1430,7 +1430,7 @@
                       "name": "Zsypy sortujące",
                       "id": "01b",
                       "entries": [
-                        "{@creature Animated Coffin|AATM|Animowane trumny}Wózki i inne urządzenia transportowe przewożone z powodu powikłań po jednym z czterech zsypów podstawowych. Trzy zsypy we wschodniej ścianie prowadzą do sekcji zwłok, kostnicy i innego rodzaju. Rynna na końcu torów w południowej ścianie schodzi do krematorium. Z otworu południowego rynny emanuje ciepło."
+                        "{@creature Animated Coffin|AATM|Animowane trumny} Wózki i inne urządzenia transportowe przewożone z powodu powikłań po jednym z czterech zsypów podstawowych. Trzy zsypy we wschodniej ścianie prowadzą do sekcji zwłok, kostnicy i innego rodzaju. Rynna na końcu torów w południowej ścianie schodzi do krematorium. Z otworu południowego rynny emanuje ciepło."
                       ]
                     },
                     {
@@ -1438,7 +1438,7 @@
                       "name": "Inne obszary",
                       "id": "01c",
                       "entries": [
-                        "Odkurzacze pochodzą z badań w odgałęzionych obiektach, takich jak sala zwłok. Zawartość tych pokoi należy do Ciebie; w razie gdyby nie było wartościowego."
+                        "Odkurzacze pochodzą z badań w odgałęzionych obiektach, takich jak sala zwłok. Zawartość tych pokoi należy do ciebie; w razie gdyby nie było wartościowego."
                       ]
                     }
                   ]
@@ -1448,7 +1448,7 @@
                   "name": "Zbiornik duchowy",
                   "id": "01d",
                   "entries": [
-                    "{@i Dla postaci na poziomach 5-7}",
+                    "{@i dla postaci na poziomach 5-7}",
                     {
                       "type": "image",
                       "href": {
@@ -1518,13 +1518,13 @@
                         }
                       ]
                     },
-                    "Wejście po wejściu bohaterów pojawiających się chaotyczne zło{@creature ghost} i trzy {@creature Specter||widma}uwolnić się od nekrotycznej zawiesiny i zaatakować. Jeszcze jedno{@creature specter}Wyjście jest z końca każdego rundy, aż do opróżnienia zbiornika.",
+                    "Wejście po wejściu bohaterów pojawiających się chaotyczne zło {@creature ghost} i trzy {@creature Specter||widma} uwolnić się od nekrotycznej zawiesiny i zaatakować. Jeszcze jedno {@creature specter} Wyjście jest z końca każdego rundy, aż do opróżnienia zbiornika.",
                     {
                       "type": "entries",
                       "name": "Opróżnianie zbiornika",
                       "id": "01f",
                       "entries": [
-                        "Aby opróżnić zbiornik i wytworzyć urządzenie zjawy z Sigil, jest to generator, który zawiera trzy pompy komputerowe - mechanizmy podłączone do urządzeń kontrolnych Spirit Sump. W ramach akcji, która znajduje się na stacji kontrolnej, może nastąpić:{@dc 14} Inteligencja ({@skill Investigation}) sprawdź, czy sprawdź pompę tej stacji, robiąc to po pomyślnym sprawdzeniu. Postać wytrzymała w narzędziach kowalskich lub majsterkarskich, wymaga stosowania w teście."
+                        "Aby opróżnić zbiornik i wytworzyć urządzenie zjawy z Sigil, jest to generator, który zawiera trzy pompy komputerowe - mechanizmy podłączone do urządzeń kontrolnych Spirit Sump. W ramach akcji, która znajduje się na stacji kontrolnej, może nastąpić:test Inteligencji ({@skill Investigation}) {@dc 14}, czy sprawdź pompę tej stacji, robiąc to po pomyślnym sprawdzeniu. Postać wytrzymała w narzędziach kowalskich lub majsterkarskich, wymaga stosowania w teście."
                       ]
                     },
                     {
@@ -1532,8 +1532,8 @@
                       "name": "Upiorny zbiornik",
                       "id": "020",
                       "entries": [
-                        "Nieustannie zawodząca zawiesina duchów, widm i innych bezcielesnych Nieumarłych kłębi się 20 stóp pod pomostami. Istota niebędąca Nieumarłą, która po raz pierwszy w Twojej turze może zostać dostarczona lub wysłana tam, gdzie jesteś, potwierdzenie 7 ({@dice 2d6}) martwiące się, że muszę odnieść sukces a{@dc 13}Rzut obronny na Kondycję lub zmniejszony dostęp do punktów kontrolnych o otrzymanym obciążeniu. Redukcja ta trwa nieprzerwanego pobytu. Stworzenie umiera, jeśli ten efekt zmniejszy się, jego wpływ na punkty trwałość do 0.",
-                        "humanoidalna istota, która umiera w zbiorniku, podnosi się ze swoich zwłok jako wróg{@creature specter} {@dice 1d4}kilka godzin później, chyba że humanoidalna istota zostanie przywrócony do życia lub jego ciało zostanie usunięte."
+                        "Nieustannie zawodząca zawiesina duchów, widm i innych bezcielesnych Nieumarłych kłębi się 20 stóp pod pomostami. Istota niebędąca Nieumarłą, która po raz pierwszy w twojej turze może zostać dostarczona lub wysłana tam, gdzie jesteś, potwierdzenie 7 ({@dice 2d6}) martwiące się, że muszę wykonać udany rzut obronny na Kondycję {@dc 13} lub zmniejszony dostęp do punktów kontrolnych o otrzymanym obciążeniu. Redukcja ta trwa nieprzerwanego pobytu. Stworzenie umiera, jeśli ten efekt zmniejszy się, jego wpływ na punkty trwałość do 0.",
+                        "humanoidalna istota, która umiera w zbiorniku, podnosi się ze swoich zwłok jako wróg {@creature specter} {@dice 1d4} kilka godzin później, chyba że humanoidalna istota zostanie przywrócony do życia lub jego ciało zostanie usunięte."
                       ]
                     }
                   ]
@@ -1543,7 +1543,7 @@
                   "name": "Nevervault",
                   "id": "021",
                   "entries": [
-                    "{@i Dla postaci na poziomach 8-10}",
+                    "{@i dla postaci na poziomach 8-10}",
                     {
                       "type": "image",
                       "href": {
@@ -2476,13 +2476,13 @@
                         }
                       ]
                     },
-                    "Złośliwy duch (chaotyczne zło {@creature ghost}) majstrował przy jednym z magicznych zabezpieczeń krypty, uwalniając a{@creature necrichor|VRGR}(patrząc) uwięziony wcześniej w środku. Wrogie tworzenie grożą przejęciem{@creature Heralds of Dust exorcist|AATM}(patrz), który jest odpowiedzialny za ochronę tego skarbca. Jeśli nie jest to postać zainterweniują, nieumarli mogą zdestabilizować magię skarbca i udostępnić inne tworzenie zasobów się w kryptach (szczegóły poniżej).",
+                    "Złośliwy duch (chaotyczne zło {@creature ghost}) majstrował przy jednym z magicznych zabezpieczeń krypty, uwalniając {@creature necrichor|VRGR} (patrząc) uwięziony wcześniej w środku. Wrogie tworzenie grożą przejęciem {@creature Heralds of Dust exorcist|AATM} (patrz), który jest odpowiedzialny za ochronę tego skarbca. Jeśli nie jest to postać zainterweniują, nieumarli mogą zdestabilizować magię skarbca i udostępnić inne tworzenie zasobów się w kryptach (szczegóły poniżej).",
                     {
                       "type": "entries",
                       "name": "Krypty Przechowawcze",
                       "id": "023",
                       "entries": [
-                        "Osiemnych cylindrycznych kryształów krypt się na wysokości sklepienia. Stały{@spell magic circle} zaklęcie (zapisz {@dc 15}) w każdej sytuacji uniemożliwiającej ucieczkę uwięzionym przez stworzeństwa, ale magia skarbca czasami słabsze na tyle, że jeden lub dwóch więźniów, z których wszyscy są wrodzy, może wymknąć się z krypt. przypadek{@spell identify}Zaklęcie zabezpieczeń na kryptę ujawniającą w innym stworzeniu.",
+                        "Osiemnych cylindrycznych kryształów krypt się na wysokości sklepienia. Stały {@spell magic circle} zaklęcie (zapisz {@dc 15}) w każdej sytuacji uniemożliwiającej ucieczkę uwięzionym przez stworzeństwa, ale magia skarbca czasami słabsze na tyle, że jeden lub dwóch więźniów, z których wszyscy są wrodzy, może wymknąć się z krypt. przypadek {@spell identify} Zaklęcie zabezpieczeń na kryptę ujawniającą w innym stworzeniu.",
                         "Zawartość krypt jest następująca:",
                         {
                           "type": "list",
@@ -2496,22 +2496,22 @@
                             {
                               "type": "item",
                               "name": "Krypta 2",
-                              "entry": "Wnętrze tej tuby wije się w cieniu. Wewnętrzny żart{@creature young red shadow dragon}. Smok jest Nieumarły."
+                              "entry": "Wnętrze tej tuby wije się w cieniu. Wewnętrzny żart {@creature young red shadow dragon}. Smok jest Nieumarły."
                             },
                             {
                               "type": "item",
                               "name": "Krypta 3",
-                              "entry": "Niebezpieczny {@creature vampire}jest uwięziony w formie mgły w tej krypcie. Dopóki magia krypty trwa, wampir ma{@condition incapacitated} stanie i pozostaje w formie mgły."
+                              "entry": "Niebezpieczny {@creature vampire} jest uwięziony w formie mgły w tej krypcie. Dopóki magia krypty trwa, wampir ma {@condition incapacitated} stanie i pozostaje w formie mgły."
                             },
                             {
                               "type": "item",
                               "name": "Krypta 4",
-                              "entry": "Trzy {@creature Wraith||upiory}wirują w tej krypcie, uderzając w szybę i wrzeszcząc na tworzenie, które wypływają z promieni 3 metrów od niej."
+                              "entry": "Trzy {@creature Wraith||upiory} wirują w tej krypcie, uderzając w szybę i wrzeszcząc na tworzenie, które wypływają z promieni 10 stóp od niej."
                             },
                             {
                               "type": "item",
                               "name": "Krypta 5",
-                              "entry": "W tej krypcie istnieje pięć głównych anomalii (użyj{@creature shadow demon} blok statystyk)."
+                              "entry": "W tej krypcie istnieje pięć głównych anomalii (użyj {@creature shadow demon} blok statystyk)."
                             },
                             {
                               "type": "item",
@@ -2521,7 +2521,7 @@
                             {
                               "type": "item",
                               "name": "Krypta 8",
-                              "entry": "A {@creature planar incarnate|MPP}(Forma niebiańska; zobacz dodatek) kręci się w tej krypcie."
+                              "entry": "{@creature planar incarnate|MPP} (Forma niebiańska; zobacz dodatek) kręci się w tej krypcie."
                             }
                           ]
                         }
@@ -2532,8 +2532,8 @@
                       "name": "Stele",
                       "id": "024",
                       "entries": [
-                        "Osiem granitowych stel ustawia półkolistą komnatę w Nevervault. Każda stela jest opatrzona tajemnymi pieczęciami, które magicznie wiążą niespokojną duszę ze stelą. Każda ze steli ma klasę pancerza wynoszącą 17, 50 punktów wytrzymałości i odporność na trucizny i obrażenia psychiczne.",
-                        "Odlew {@spell remove curse}na steli lub zniszczenia steli, które zostały uwięzione w niej, co objawia się jako:{@creature specter}. Przez 1 widmo jest siedliskiem określonym wyzwolicielowi i słucha jego siedliska. W przypadku źródła lub wydania dostępnego, które może spowodować jego zniszczenie, widmo broni się, ale poza tym nie ma żadnych działań. Po tym czasie widmo ucieczki z kostnicy."
+                        "Osiem granitowych stel ustawia półkolistą komnatę w Nevervault. Każda stela jest opatrzona tajemnymi pieczęciami, które magicznie wiążą niespokojną duszę ze stelą. Każda ze steli ma klasę pancerza wynoszącą 17, 50 punktów wytrzymałości i niewrażliwość na trucizny i obrażenia psychiczne.",
+                        "Odlew {@spell remove curse} na steli lub zniszczenia steli, które zostały uwięzione w niej, co objawia się jako: {@creature specter}. Przez 1 widmo jest siedliskiem określonym wyzwolicielowi i słucha jego siedliska. W przypadku źródła lub wydania dostępnego, które może spowodować jego zniszczenie, widmo broni się, ale poza tym nie ma żadnych działań. Po tym czasie widmo ucieczki z kostnicy."
                       ]
                     }
                   ]
@@ -2543,7 +2543,7 @@
                   "name": "Orrery Factola Skalla",
                   "id": "025",
                   "entries": [
-                    "{@i Dla postaci na poziomie 11 lub równym}",
+                    "{@i dla postaci na poziomie 11 lub równym}",
                     {
                       "type": "image",
                       "href": {
@@ -2591,7 +2591,7 @@
                       "name": "Nekrotyczne flary",
                       "id": "027",
                       "entries": [
-                        "Obecność ducha powoduje, że lubrery Skalla pojawia się nieregularnie. Dopóki duch nie zostanie pokonany, każda runda liczy się 10, lub jest wybuchowa na 30 metrów i 5 stóp wiązką energii nekrotycznej, która w losowy sposób zestrzeliwuje jeden z sześciu głównych chodników w orrery. Aby określić sposób, odrzucić a{@dice d6}i przypisz nauczanie do poszczególnych jednostek pływających. Wszystkie szczegółowe linie muszą zostać wykonane na a{@dc 18}Rzut obronny na zręczność, odebranie 35 ({@dice 10d6}) ryzyko nekrotyczne w przypadku nieudanego rzutu obronnego lub o dodatkowe w przypadku udanego rzutu."
+                        "Obecność ducha powoduje, że lubrery Skalla pojawia się nieregularnie. Dopóki duch nie zostanie pokonany, każda runda liczy się 10, lub jest wybuchowa na 100 stóp i 5 stóp wiązką energii nekrotycznej, która w losowy sposób zestrzeliwuje jeden z sześciu głównych chodników w orrery. Aby określić sposób, odrzucić {@dice d6} i przypisz nauczanie do poszczególnych jednostek pływających. Wszystkie szczegółowe linie muszą zostać wykonane na arzut obronny na Zręczność {@dc 18}, odebranie 35 ({@dice 10d6}) ryzyko nekrotyczne w przypadku nieudanego rzutu obronnego lub o dodatkowe w przypadku udanego rzutu."
                       ]
                     },
                     {
@@ -2628,7 +2628,7 @@
                       "width": 1700,
                       "height": 1185
                     },
-                    "Ścieżka Grobów do centrum portali prowadzących do i z chorobliwych miejsc na wszystkich płaszczyznach. Postacie, które dotrą do Kostnicy przez portal planarny, mogą nie zostać przetransportowane. Mapa 1.5 przedstawia Ścieżkę Grobów.",
+                    "Ścieżka Grobów do centrum portali prowadzących do i z chorobliwych miejsc na wszystkich planach. Postacie, które dotrą do Kostnicy przez portal planarny, mogą nie zostać przetransportowane. Mapa 1.5 przedstawia Ścieżkę Grobów.",
                     "Heroldowie Pyłu portale Ścieżki Gravesów, aby uzyskać dostęp do innych miejsc zapomnianych dla ich pracy, takich jak miejsca pochówku w innych światach i magiczne elementy na Planie Żywiołu Ognia, których kremuje się ognioodporne tworzenie. Poczta może korzystać ze Ścieżki Grobów, aby dotrzeć do tych samych miejsc, wracając do Kostnicy pomiędzy wyprawami.",
                     {
                       "type": "gallery",
@@ -2699,7 +2699,7 @@
                       "rows": [
                         [
                           "1",
-                          "Niesłusznie pochowany {@creature death knight}Rozpoczęcie działania przeciwko Factolowi Skallowi, podsycanie sprzeciwu i podejrzanec Heroldów Pyłu na odłamy. Fakt: Skall postać, aby zjednoczyć umarłych, zanim część upadnie nie do naprawy."
+                          "Niesłusznie pochowany {@creature death knight} Rozpoczęcie działania przeciwko Factolowi Skallowi, podsycanie sprzeciwu i podejrzanec Heroldów Pyłu na odłamy. Fakt: Skall postać, aby zjednoczyć umarłych, zanim część upadnie nie do naprawy."
                         ],
                         [
                           "2",
@@ -2711,7 +2711,7 @@
                         ],
                         [
                           "4",
-                          "{@creature Factol Skall|AATM}(patrz) ogłoszenie o odstąpieniu od wyroku. Zanim przejdzie do Prawdziwej Śmierci, prosi bohaterów, aby pomogli mu przekazać jego następcę."
+                          "{@creature Factol Skall|AATM} (patrz) ogłoszenie o odstąpieniu od wyroku. Zanim przejdzie do Prawdziwej Śmierci, prosi bohaterów, aby pomogli mu przekazać jego następcę."
                         ]
                       ]
                     }
@@ -2727,14 +2727,14 @@
           "id": "02c",
           "entries": [
             "Dziesięć dodatków zawiera blok wiedzy i statystykę dla pięciu dwóch elementów, które są publikowane z jednej z wielu części w nieskończonym i cudownym świecie Planescape rozgrywającym się w każdym grze Dungeons & Dragons. Stworzenia w tym bestiariuszu ułożone są alfabetycznie.",
-            "Jeśli nie jesteś zaznajomiony z formatem bloku statystyk potworów, przeczytaj {@book introduction|MM|0} w {@book Monster Manual|MM}, zanim przejdziesz dalej. Wyjaśnia terminologię dotyczącą bloków statystyk i podaje zasady dotyczące różnych cech potworów - informacje, które nie są tutaj powtarzane.",
+            "Jeśli nie jesteś zaznajomiony z formatem bloku statystyk potworów, przeczytaj {@book introduction|MM|0} w {@book Podręczniku Potworów|MM}, zanim przejdziesz dalej. Wyjaśnia terminologię dotyczącą bloków statystyk i podaje zasady dotyczące różnych cech potworów - informacje, które nie są tutaj powtarzane.",
             {
               "type": "entries",
               "name": "Animowana trumna",
               "id": "02d",
               "entries": [
                 "Animowane trunny to ciężkie, makabryczne konstrukty dodatkowe do przenoszenia zmarłych do miejsc spoczynku. Spokojnie przechadzają się po korytarzach kostnicy, zbierając częstotliwości i przenosząc je do następnego procesu pogrzebowego.",
-                "Jakiś {@creature animated coffin|AATM}ma szereg pajęczych metalowych nóg, których używa się do skakania po stromych pochyłościach, ścianach i sufitach, a także nośniki wewnętrzne włoskie trumny z wysuwanymi kolcami. Ich nieożywione właściwe, animowane trumny obejmują zarówno zwykłe drewniane skrzynie z prostym wyposażeniem, jak i wyszukane, złocone sarkofagi i pełne czci trumy wyłożone wyłożone.",
+                "Jakiś {@creature animated coffin|AATM} ma szereg pajęczych metalowych nóg, których używa się do skakania po stromych pochyłościach, ścianach i sufitach, a także nośniki wewnętrzne włoskie trumny z wysuwanymi kolcami. Ich nieożywione właściwe, animowane trumny obejmują zarówno zwykłe drewniane skrzynie z prostym wyposażeniem, jak i wyszukane, złocone sarkofagi i pełne czci trumy wyłożone wyłożone.",
                 "Poza Miastem Drzwi animowane trumny pełnią treści - chociaż mniej industrialne - rola. Naturalni zasady i niestrudzy wartownicy, animowane trumny strzegą bezpieczeństwa nekropolii, rodzina krypt i legowisk zastosowanych Nieumarłych. Ostrożny wampir może spaść w ożywionej trumnie, aby podążać za obecnymi myślami, gdy nekromanta może zwerbować ożywione trumny, aby werbować reakcję z odległych osadów do organizacji nieumarłych.",
                 "Animowane trumny rzadko są puste. Tabela treści animowanej trumny przedstawia zawartość, która może zawierać animowaną trumnę po napotkaniu.",
                 {
@@ -2763,7 +2763,7 @@
                     ],
                     [
                       "4",
-                      "Łatka {@hazard yellow mold} (patrz {@book Dungeon Master's Guide|DMG})"
+                      "Łatka {@hazard yellow mold} (patrz {@book Przewodnik Mistrza Podziemi|DMG})"
                     ],
                     [
                       "5",
@@ -2794,7 +2794,7 @@
               "entries": [
                 "Nieustraszony w obliczu śmierci, {@creature Heralds of Dust Exorcist|AATM|egzorcyści w Heralds of Dust} oczyszcza nieszczęsne stworzenia i miejsca spoczynku nawiedzone przez {@creature Ghost||duchy}, {@creature Specter||widma} i inne złośliwe istoty, które uniemożliwiają pochówek zmarłych lub zagrażają tym, którzy już odpoczywają. Choć większość egzorcystów Dustera prowadzi swoje działania w kostnicy, wielu z nich zwraca uwagę na wezwania w całym Sigil i poza nim.",
                 "Kaprysy nieumarłych, które podlegają, że księstwa są trudne do przewidzenia. Jednak egzorcyści są dobrze wyposażeni w swoją pracę. Uformowani przez doświadczenie z objawieniami i im, egzorcyści, siłami śmierci, aby chroniczni żych, mogli się zestarzeć i wypędzać złego duchy z powrotem do grobów. wystrzelić także rakiety nekrotyczne lub promiennej energii ze swoich lasek, aby odeprzeć zastępy nadprzyrodzonych istot.",
-                "Zmysły egzorcystów przebijają zasłonę śmierci, aby dotrzeć do wędrującego księstwa na Planie Eterycznym, a także{@creature Shadow Demon||demony cienia}, {@creature Wraith||upiory}i inne bezcielesne istoty ukrywające się w zasłonach ciemności. Za pomocą krótkiego, buntowniczego śpiewu egzorcysta może wymazać szkodliwą istotę z opętanej istoty lub chronioną ją podatną na drapieżnika duchowego zamieszkiwania."
+                "Zmysły egzorcystów przebijają zasłonę śmierci, aby dotrzeć do wędrującego księstwa na Planie Eterycznym, a także {@creature Shadow Demon||demony cienia}, {@creature Wraith||upiory} i inne bezcielesne istoty ukrywające się w zasłonach ciemności. Za pomocą krótkiego, buntowniczego śpiewu egzorcysta może wymazać szkodliwą istotę z opętanej istoty lub chronioną ją podatną na drapieżnika duchowego zamieszkiwania."
               ]
             },
             {
@@ -2802,8 +2802,8 @@
               "name": "Necrichor",
               "id": "030",
               "entries": [
-                "A {@creature necrichor|VRGR}to istota z żywej krwi, utworzona z posoki złych bogów lub mułu w kryptach upadłych licz. Brak solidnej formy istnienia, te wtyczki, które powodują twój straszliwy intelekt i dostęp do megalomańskich celów - z których pierwsze jest odzyskane przez ciała. Aby zapewnić, który będzie egzekwowany ich konieczność, wymuszając największe upartych funkcjonariuszusów, zwracając się przeciwko nim własnej krew.",
-                "Necrichory okazują się wartościami wykorzystywanymi do zniszczenia, stosowane w oparciu o charakterystykę esencji w każdym kontrolowanym przez siebie, mogą regenerować się z krwi tych dwóch rzeń. Niezdolni do ugaszenia ich straszliwego nieżycia, cnotliwych wierzeń i czujnych organizacji (takich jak{@book Order of the Guardians|VRGR|3|Zakon Strażników} szczegółowo w {@book Van Richten's Guide to Ravenloft|VRGR}) zamykają te lepkie potwory w magicznych celach więziennych. Podsumowanie z wieków wiedzy o tym, co następuje i gdzie są inne elementy zaginięte. I każdy uwięziony necrichor rozumie, że jego niewola może być długim, lecz dla ostatecznego czasu nie ma znaczenia. Statystyki przedstawiają tutaj statystyki dotyczące Necrichorów, które obejmują do podjęcia z więzienia."
+                "{@creature necrichor|VRGR} to istota z żywej krwi, utworzona z posoki złych bogów lub mułu w kryptach upadłych licz. Brak solidnej formy istnienia, te wtyczki, które powodują twój straszliwy intelekt i dostęp do megalomańskich celów - z których pierwsze jest odzyskane przez ciała. Aby zapewnić, który będzie egzekwowany ich konieczność, wymuszając największe upartych funkcjonariuszusów, zwracając się przeciwko nim własnej krew.",
+                "Necrichory okazują się wartościami wykorzystywanymi do zniszczenia, stosowane w oparciu o charakterystykę esencji w każdym kontrolowanym przez siebie, mogą regenerować się z krwi tych dwóch rzeń. Niezdolni do ugaszenia ich straszliwego nieżycia, cnotliwych wierzeń i czujnych organizacji (takich jak {@book Order of the Guardians|VRGR|3|Zakon Strażników} szczegółowo w {@book Przewodniku Van Richtena po Ravenloft|VRGR}) zamykają te lepkie potwory w magicznych celach więziennych. Podsumowanie z wieków wiedzy o tym, co następuje i gdzie są inne elementy zaginięte. I każdy uwięziony necrichor rozumie, że jego niewola może być długim, lecz dla ostatecznego czasu nie ma znaczenia. Statystyki przedstawiają tutaj statystyki dotyczące Necrichorów, które obejmują do podjęcia z więzienia."
               ]
             },
             {
@@ -2811,7 +2811,7 @@
               "name": "Planarne wcielenie",
               "id": "031",
               "entries": [
-                "Górna i dolna płaszczyzna są niezależne od dobrej i zła, prawa i chaosu. Najbardziej tragiczne i fatalne płaszczyzny, które mogą manifestować się jako podstawowe ucieleśnienie swojej mocy. Te źródła zasilania są{@creature Planar Incarnate|MPP|planarne wcielenia}Pojawia się jako kłębiące się energie o cechach charakterystycznych dla płaszczyzn, które są tworzone. Chronią twój dom przed niszczycielskimi lub w inny sposób przeciwstawnymi siłami, a następnie łączą się z powrotem z powierzchnią wyjścia.",
+                "Górna i dolny plan są niezależne od dobrej i zła, prawa i chaosu. Najbardziej tragiczne i fatalne plany, które mogą manifestować się jako podstawowe ucieleśnienie swojej mocy. Te źródła zasilania są {@creature Planar Incarnate|MPP|planarne wcielenia} Pojawia się jako kłębiące się energie o cechach charakterystycznych dla planów, które są tworzone. Chronią twój dom przed niszczycielskimi lub w inny sposób przeciwstawnymi siłami, a następnie łączą się z powrotem z powierzchnią wyjścia.",
                 "Wcielenia planarne są skutkiem klęsk żywiołowych, które są następstwem, aby chroniczne i końcowe cnoty i zniszczenia, z których pochodzą. Te z Niższych Sfer mogą pojawiać się jako kłębiące się fale diabelskich płomieni lub innych złowrogich form, podczas gdy te z Wyższych Planów często pojawiają się jako rozkwity światła i dzikiej roślinności lub podobnie majestatyczne kształty. W rzadkich przypadkach, gdy planarne wcielenie pojawia się na innym planie, może przybrać postać lub być określoną jako inne przejawy filozofii, które ucieleśniają."
               ]
             }
@@ -2824,7 +2824,7 @@
       "name": "Korzystanie z tego dodatku",
       "id": "001",
       "entries": [
-        "Aby sterować z tego dodatku, oprogramowaniem oceniającym piątą edycję ({@book Player's Handbook|PHB}, {@book Dungeon Master's Guide|DMG}, I {@book Monster Manual|MM}).",
+        "Aby sterować z tego dodatku, oprogramowaniem oceniającym piątą edycję ({@book Podręcznik Gracza|PHB}, {@book Przewodnik Mistrza Podziemi|DMG} i {@book Podręcznik Potworów|MM}).",
         {
           "type": "insetReadaloud",
           "id": "002",
@@ -2832,8 +2832,8 @@
             "Tekst pojawiający się w kontekście dotyczącym głosu lub sparafrazowania dla graczy, gdy ich postać jest po raz pierwszy dotrą do miejsca lub w, zgodnie z opisem w tekście."
           ]
         },
-        "Kiedy imię stworzenia pojawia się w {@b pogrubiony}wpisz, do identyfikatora oznaczenia ci blok statystyk, w dziesięciu sposobach rozumienia: \"Hej, DM, szczegółowe statystyki tego tworzenia. Będziesz potrzebować\". Jeśli blok statystyczny pojawia się gdzie indziej, tekst o tym dodatkowym; w razie potrzeby możesz znaleźć blok statystyk w pliku{@book Monster Manual|MM}.",
-        "Zaklęcie i wyposażenie dodatkowe w tym miejscu w części{@book Player's Handbook|PHB}. Magiczne przedmioty są opisane w {@book Dungeon Master's Guide|DMG}."
+        "Kiedy imię stworzenia pojawia się w {@b pogrubiony} wpisz, do identyfikatora oznaczenia ci blok statystyk, w dziesięciu sposobach rozumienia: \"Hej, MG, szczegółowe statystyki tego tworzenia. Będziesz potrzebować\". Jeśli blok statystyczny pojawia się gdzie indziej, tekst o tym dodatkowym; w razie potrzeby możesz znaleźć blok statystyk w pliku {@book Podręcznik Potworów|MM}.",
+        "Zaklęcie i wyposażenie dodatkowe w tym miejscu w części {@book Podręcznika Gracza|PHB}. Magiczne przedmioty są opisane w {@book Przewodniku Mistrza Podziemi|DMG}."
       ]
     },
     "0:003": {
@@ -2863,7 +2863,7 @@
           "name": "Tabu frakcji: Wskrzeszenie",
           "id": "004",
           "entries": [
-            "Magia wskrzeszenia jest przekleństwem dla Heroldów Pyłu. W funkcjonalnych Dusterach unikaj zaklęć przywracających zmarłych do życia - takich jak{@spell raise dead}, {@spell reincarnate}, I {@spell revivify}- i prawie nigdy nie dotyczy takiej sytuacji. Tworzą wyjątek dla mocy, która powoduje, że jednostka powstająca jako Nieumarli - transformacja, która stanowi Dusterowiewytwarzający za pierwotną odskocznię na ścieżce do Prawdziwej Śmierci."
+            "Magia wskrzeszenia jest przekleństwem dla Heroldów Pyłu. W funkcjonalnych Dusterach unikaj zaklęć przywracających zmarłych do życia - takich jak {@spell raise dead}, {@spell reincarnate} i {@spell revivify}- i prawie nigdy nie dotyczy takiej sytuacji. Tworzą wyjątek dla mocy, która powoduje, że jednostka powstająca jako Nieumarli - transformacja, która stanowi Dusterowiewytwarzający za pierwotną odskocznię na ścieżce do Prawdziwej Śmierci."
           ]
         },
         {
@@ -2910,7 +2910,7 @@
                 {
                   "type": "item",
                   "name": "Pozostałości",
-                  "entry": "Remnants to Dusterowie, którzy żyją w pośrednim między życiem a śmiercią, musisz wybrać bezcielesne talenty, aby wybrać frakcję jako łączniki i szpiedzy. Aby uzyskać więcej informacji nt{@creature Heralds of Dust Remnant|MPP|pozostałości}, Widzieć {@book Morte's Planar Parade|MPP}."
+                  "entry": "Remnants to Dusterowie, którzy żyją w pośrednim między życiem a śmiercią, musisz wybrać bezcielesne talenty, aby wybrać frakcję jako łączniki i szpiedzy. Aby uzyskać więcej informacji nt {@creature Heralds of Dust Remnant|MPP|pozostałości}, Widzieć {@book Planarna Parada Morte'a|MPP}."
                 }
               ]
             }
@@ -2927,7 +2927,7 @@
               "name": "Przerażające komponenty",
               "id": "007",
               "entries": [
-                "Czarodzieje odpowiadają za materialnych - kości i ich pyłu, krwi, gałek ocznych, mięsa, paznokci lub włosów - mogą je usunąć po skutkach ubocznych w kostnicy. Składniki te, pobrane od chętnych dawców, zwykle są sprzedawane za 2 cp lub mniej.",
+                "Czarodzieje odpowiadają za materialnych - kości i ich pyłu, krwi, gałek ocznych, mięsa, paznokci lub włosów - mogą je usunąć po skutkach ubocznych w kostnicy. Składniki te, pobrane od chętnych dawców, zwykle są sprzedawane za 2 sm lub mniej.",
                 "Kolekcjonerzy zwłok w Oddziale Uli zwykle zadają sobie trud wykonania tego samego, okropnie rozczłonkowując swój ładunek na miejscu, aby przejść po kawałku za kilka miedziaków na boku."
               ]
             },
@@ -2936,7 +2936,7 @@
               "name": "Sprzedam trucizny",
               "id": "008",
               "entries": [
-                "Ze względu na śmierć śmiertelności, Heroldowie Pyłu zastosowanie śmiercionośnych alchemicznych mikstur, trucizn i innych toksyn. Frakcja sprzedaje{@table poisons||każdą truciznę} w {@book Dungeon Master's Guide|DMG}po normalnym koszu. Odkurzacze nie obejmują antytoksyn."
+                "Ze względu na śmierć śmiertelności, Heroldowie Pyłu zastosowanie śmiercionośnych alchemicznych mikstur, trucizn i innych toksyn. Frakcja sprzedaje {@table poisons||każdą truciznę} w {@book Przewodniku Mistrza Podziemi|DMG} po normalnym koszu. Odkurzacze nie obejmują antytoksyn."
               ]
             },
             {
@@ -2959,15 +2959,15 @@
                   "rows": [
                     [
                       "{@spell Identify}, {@spell illusory script}",
-                      "25 gp"
+                      "25 sz"
                     ],
                     [
                       "{@spell Darkvision}, {@spell gentle repose}",
-                      "50 gp"
+                      "50 sz"
                     ],
                     [
                       "{@spell Animate dead}, {@spell feign death}, {@spell speak with dead}",
-                      "100 gp"
+                      "100 sz"
                     ]
                   ]
                 }
@@ -2980,7 +2980,7 @@
           "name": "Zaklęcia Heroldów Pyłu",
           "id": "00a",
           "entries": [
-            "Posiadane przez DM postacie, które dołączą do Heroldów Pyłu lub w inny sposób, prawdziwe źródło wartości, może otrzymać jeden z nadprzyrodzonych uroków od boga śmierci, uchwytgo ducha lub Factola Skalla. Zobacz{@book Dungeon Master's Guide|DMG}aby uzyskać więcej informacji na temat{@book supernatural gifts|DMG|7|Nadprzyrodzone dary}.",
+            "Posiadane przez MG postacie, które dołączą do Heroldów Pyłu lub w inny sposób, prawdziwe źródło wartości, może otrzymać jeden z nadprzyrodzonych uroków od boga śmierci, uchwytgo ducha lub Factola Skalla. Zobacz {@book Przewodnik Mistrza Podziemi|DMG} aby uzyskać więcej informacji na temat {@book supernatural gifts|DMG|7|Nadprzyrodzone dary}.",
             {
               "type": "insetReadaloud",
               "name": "Urok Umarłych Rozejm",
@@ -2996,7 +2996,7 @@
               "id": "00c",
               "entries": [
                 "Amulet ten pozwala ci przyjąć upiorną, bezcielesną postać w ramach akcji dodatkowej. Będąc w tej formie, masz odporność na obrażenia obuchowe, kłute i sieczne. Możesz także poruszać się przez stworzenia i obiekty tak, jakby były {@quickref difficult terrain||3}, ale otrzymujesz obrażenia od mocy {@dice 1d10}, jeśli zakończysz swoją turę wewnątrz stworzenia lub obiektu.",
-                "Wysokość w tej formie przez 1 lub do momentu jej użycia w ramach akcji bonusowej. Rozwiązanie dziesięciu znikających uroków."
+                "Wysokość w tej formie przez 1 lub do momentu jej użycia w ramach akcji dodatkowej. Rozwiązanie dziesięciu znikających uroków."
               ]
             }
           ]
@@ -3047,7 +3047,7 @@
             {
               "type": "item",
               "name": "Pozostałości",
-              "entry": "Remnants to Dusterowie, którzy żyją w pośrednim między życiem a śmiercią, musisz wybrać bezcielesne talenty, aby wybrać frakcję jako łączniki i szpiedzy. Aby uzyskać więcej informacji nt{@creature Heralds of Dust Remnant|MPP|pozostałości}, Widzieć {@book Morte's Planar Parade|MPP}."
+              "entry": "Remnants to Dusterowie, którzy żyją w pośrednim między życiem a śmiercią, musisz wybrać bezcielesne talenty, aby wybrać frakcję jako łączniki i szpiedzy. Aby uzyskać więcej informacji nt {@creature Heralds of Dust Remnant|MPP|pozostałości}, Widzieć {@book Planarna Parada Morte'a|MPP}."
             }
           ]
         }
@@ -3064,7 +3064,7 @@
           "name": "Przerażające komponenty",
           "id": "007",
           "entries": [
-            "Czarodzieje odpowiadają za materialnych - kości i ich pyłu, krwi, gałek ocznych, mięsa, paznokci lub włosów - mogą je usunąć po skutkach ubocznych w kostnicy. Składniki te, pobrane od chętnych dawców, zwykle są sprzedawane za 2 cp lub mniej.",
+            "Czarodzieje odpowiadają za materialnych - kości i ich pyłu, krwi, gałek ocznych, mięsa, paznokci lub włosów - mogą je usunąć po skutkach ubocznych w kostnicy. Składniki te, pobrane od chętnych dawców, zwykle są sprzedawane za 2 sm lub mniej.",
             "Kolekcjonerzy zwłok w Oddziale Uli zwykle zadają sobie trud wykonania tego samego, okropnie rozczłonkowując swój ładunek na miejscu, aby przejść po kawałku za kilka miedziaków na boku."
           ]
         },
@@ -3073,7 +3073,7 @@
           "name": "Sprzedam trucizny",
           "id": "008",
           "entries": [
-            "Ze względu na śmierć śmiertelności, Heroldowie Pyłu zastosowanie śmiercionośnych alchemicznych mikstur, trucizn i innych toksyn. Frakcja sprzedaje{@table poisons||każdą truciznę} w {@book Dungeon Master's Guide|DMG}po normalnym koszu. Odkurzacze nie obejmują antytoksyn."
+            "Ze względu na śmierć śmiertelności, Heroldowie Pyłu zastosowanie śmiercionośnych alchemicznych mikstur, trucizn i innych toksyn. Frakcja sprzedaje {@table poisons||każdą truciznę} w {@book Przewodniku Mistrza Podziemi|DMG} po normalnym koszu. Odkurzacze nie obejmują antytoksyn."
           ]
         },
         {
@@ -3096,15 +3096,15 @@
               "rows": [
                 [
                   "{@spell Identify}, {@spell illusory script}",
-                  "25 gp"
+                  "25 sz"
                 ],
                 [
                   "{@spell Darkvision}, {@spell gentle repose}",
-                  "50 gp"
+                  "50 sz"
                 ],
                 [
                   "{@spell Animate dead}, {@spell feign death}, {@spell speak with dead}",
-                  "100 gp"
+                  "100 sz"
                 ]
               ]
             }
@@ -3117,7 +3117,7 @@
       "name": "Przerażające komponenty",
       "id": "007",
       "entries": [
-        "Czarodzieje odpowiadają za materialnych - kości i ich pyłu, krwi, gałek ocznych, mięsa, paznokci lub włosów - mogą je usunąć po skutkach ubocznych w kostnicy. Składniki te, pobrane od chętnych dawców, zwykle są sprzedawane za 2 cp lub mniej.",
+        "Czarodzieje odpowiadają za materialnych - kości i ich pyłu, krwi, gałek ocznych, mięsa, paznokci lub włosów - mogą je usunąć po skutkach ubocznych w kostnicy. Składniki te, pobrane od chętnych dawców, zwykle są sprzedawane za 2 sm lub mniej.",
         "Kolekcjonerzy zwłok w Oddziale Uli zwykle zadają sobie trud wykonania tego samego, okropnie rozczłonkowując swój ładunek na miejscu, aby przejść po kawałku za kilka miedziaków na boku."
       ]
     },
@@ -3126,7 +3126,7 @@
       "name": "Sprzedam trucizny",
       "id": "008",
       "entries": [
-        "Ze względu na śmierć śmiertelności, Heroldowie Pyłu zastosowanie śmiercionośnych alchemicznych mikstur, trucizn i innych toksyn. Frakcja sprzedaje{@table poisons||każdą truciznę} w {@book Dungeon Master's Guide|DMG}po normalnym koszu. Odkurzacze nie obejmują antytoksyn."
+        "Ze względu na śmierć śmiertelności, Heroldowie Pyłu zastosowanie śmiercionośnych alchemicznych mikstur, trucizn i innych toksyn. Frakcja sprzedaje {@table poisons||każdą truciznę} w {@book Przewodniku Mistrza Podziemi|DMG} po normalnym koszu. Odkurzacze nie obejmują antytoksyn."
       ]
     },
     "0:009": {
@@ -3149,15 +3149,15 @@
           "rows": [
             [
               "{@spell Identify}, {@spell illusory script}",
-              "25 gp"
+              "25 sz"
             ],
             [
               "{@spell Darkvision}, {@spell gentle repose}",
-              "50 gp"
+              "50 sz"
             ],
             [
               "{@spell Animate dead}, {@spell feign death}, {@spell speak with dead}",
-              "100 gp"
+              "100 sz"
             ]
           ]
         }
@@ -3168,7 +3168,7 @@
       "name": "Zaklęcia Heroldów Pyłu",
       "id": "00a",
       "entries": [
-        "Posiadane przez DM postacie, które dołączą do Heroldów Pyłu lub w inny sposób, prawdziwe źródło wartości, może otrzymać jeden z nadprzyrodzonych uroków od boga śmierci, uchwytgo ducha lub Factola Skalla. Zobacz{@book Dungeon Master's Guide|DMG}aby uzyskać więcej informacji na temat{@book supernatural gifts|DMG|7|Nadprzyrodzone dary}.",
+        "Posiadane przez MG postacie, które dołączą do Heroldów Pyłu lub w inny sposób, prawdziwe źródło wartości, może otrzymać jeden z nadprzyrodzonych uroków od boga śmierci, uchwytgo ducha lub Factola Skalla. Zobacz {@book Przewodnik Mistrza Podziemi|DMG} aby uzyskać więcej informacji na temat {@book supernatural gifts|DMG|7|Nadprzyrodzone dary}.",
         {
           "type": "insetReadaloud",
           "name": "Urok Umarłych Rozejm",
@@ -3184,7 +3184,7 @@
           "id": "00c",
           "entries": [
             "Amulet ten pozwala ci przyjąć upiorną, bezcielesną postać w ramach akcji dodatkowej. Będąc w tej formie, masz odporność na obrażenia obuchowe, kłute i sieczne. Możesz także poruszać się przez stworzenia i obiekty tak, jakby były {@quickref difficult terrain||3}, ale otrzymujesz obrażenia od mocy {@dice 1d10}, jeśli zakończysz swoją turę wewnątrz stworzenia lub obiektu.",
-            "Wysokość w tej formie przez 1 lub do momentu jej użycia w ramach akcji bonusowej. Rozwiązanie dziesięciu znikających uroków."
+            "Wysokość w tej formie przez 1 lub do momentu jej użycia w ramach akcji dodatkowej. Rozwiązanie dziesięciu znikających uroków."
           ]
         }
       ]
@@ -3229,7 +3229,7 @@
           "name": "Wejście do kostnicy",
           "id": "010",
           "entries": [
-            "Heroldowie Pyłu i ich zaproszeni goście mogą swobodnie wchodzić do Kostnicy, podobnie jak członkowie Ponurej Kabały i Straży Zagłady - dwie frakcje w Sigil, które Prochowicze stanowią sojuszników. Inni goście są przesłuchiwani przy głównej bramie, podwójnej świadomości z żelaznego drewna pokrytych miedzią, chronionech przez cztery{@creature Guard||gwardia} i dwa {@creature Mage||magowie} w Heroldach pyłu.",
+            "Heroldowie Pyłu i ich zaproszeni goście mogą swobodnie wchodzić do Kostnicy, podobnie jak członkowie Ponurej Kabały i Straży Zagłady - dwie frakcje w Sigil, które Prochowicze stanowią sojuszników. Inni goście są przesłuchiwani przy głównej bramie, podwójnej świadomości z żelaznego drewna pokrytych miedzią, chronionech przez cztery {@creature Guard||strażnicy} i dwa {@creature Mage||magowie} w Heroldach pyłu.",
             "Stworzenie może wyjść do kostnicy na jeden z trzech sposobów, między innymi:",
             {
               "type": "list",
@@ -3243,12 +3243,12 @@
                 {
                   "type": "item",
                   "name": "Brama Przednia",
-                  "entry": "Najbardziej oczywista droga do kostnicy wiedzie przez frontową bramę. Rozpadający się kamienny mur zasłonięty {@book razorvine|DMG|5|Razorvine} - kłującym, lokalnym zagrożeniem endemicznym dla Sfer Niższych, szczegółowo opisanym w {@book Dungeon Master's Guide|DMG} - otacza konstrukcję oraz spowity mgłą zbiór pomników i grobowców u jej podstawy. Ci, którzy omijają główną bramę, muszą stawić czoła hordom {@creature Skeleton||szkielety}, {@creature Zombie||zombie} i innym nienaturalnym odstraszaczom, które przemierzają teren cmentarza Kostnicy. Dowodzeni przez Dustera {@creature Wight||upiory}, ci Nieumarli potrafią odróżnić gości kostnicy od intruzów."
+                  "entry": "Najbardziej oczywista droga do kostnicy wiedzie przez frontową bramę. Rozpadający się kamienny mur zasłonięty {@book razorvine|DMG|5|Razorvine} - kłującym, lokalnym zagrożeniem endemicznym dla Sfer Niższych, szczegółowo opisanym w {@book Przewodniku Mistrza Podziemi|DMG} - otacza konstrukcję oraz spowity mgłą zbiór pomników i grobowców u jej podstawy. Ci, którzy omijają główną bramę, muszą stawić czoła hordom {@creature Skeleton||szkielety}, {@creature Zombie||zombie} i innym nienaturalnym odstraszaczom, które przemierzają teren cmentarza Kostnicy. Dowodzeni przez Dustera {@creature Wight||zjawy}, ci Nieumarli potrafią odróżnić gości kostnicy od intruzów."
                 },
                 {
                   "type": "item",
                   "name": "Portale planarne",
-                  "entry": "Setki planarnych portali w Sigil poza nim mogą przenosić uczestników do szkody kostnicy lub zagrożonej na jej terenie krypty. Tabela Portale kostnicy przedstawia przykłady portali, które mogą być listami do kostnicy i ich kluczy do portali - elementy wymagane do dostępu do gniazda. Rzuć dwa razy na stoły: raz, aby określić kotwicę portalu - tam, gdzie istnieje - i drugi, aby określić jego klucz. Aby uzyskać więcej informacji nt{@book planar portals|DMG|2|Portale planarne}, zobacz {@book Dungeon Master's Guide|DMG}."
+                  "entry": "Setki planarnych portali w Sigil poza nim mogą przenosić uczestników do szkody kostnicy lub zagrożonej na jej terenie krypty. Tabela Portale kostnicy przedstawia przykłady portali, które mogą być listami do kostnicy i ich kluczy do portali - elementy wymagane do dostępu do gniazda. Rzuć dwa razy na stoły: raz, aby określić kotwicę portalu - tam, gdzie istnieje - i drugi, aby określić jego klucz. Aby uzyskać więcej informacji nt {@book planar portals|DMG|2|Portale planarne}, zobacz {@book Przewodnik Mistrza Podziemi|DMG}."
                 }
               ]
             },
@@ -3326,12 +3326,12 @@
                 {
                   "type": "item",
                   "name": "Maski Śmierci",
-                  "entry": "Ściany kostnicy graficznych masek pośmiertnych z nadrukowanymi twarzami zmarłych Sigil. Magia planarna przepływa przez maskę, rzucającą zaklęcie powstające przez nie ze zmarłych. A{@spell speak with dead}zaklęcie rzucone na maskę pośmiertną powoduje, że twarz ożywia się tak, ewentualnie wystąpienie powstania, które nosiło jej postać. Heroldowie Prochu prowadzą do rejestrów tożsamości, ale niektóre z nich zaginęły w czasie i można je uzyskać poprzez przesłuchanie zmarłych."
+                  "entry": "Ściany kostnicy graficznych masek pośmiertnych z nadrukowanymi twarzami zmarłych Sigil. Magia planarna przepływa przez maskę, rzucającą zaklęcie powstające przez nie ze zmarłych. A {@spell speak with dead} zaklęcie rzucone na maskę pośmiertną powoduje, że twarz ożywia się tak, ewentualnie wystąpienie powstania, które nosiło jej postać. Heroldowie Prochu prowadzą do rejestrów tożsamości, ale niektóre z nich zaginęły w czasie i można je uzyskać poprzez przesłuchanie zmarłych."
                 },
                 {
                   "type": "item",
                   "name": "Nieumarła siła robocza",
-                  "entry": "{@creature Skeleton||Szkielety} I {@creature Zombie||zombie}przemierzać korytarze kostnicy, wykonując mniejsze zadania. Ci bezmyślni Nieumarli pracownicy są obojętni wobec przechodniów, chyba że zostaną potraktowani przez źródła. Inteligentniejsi Nieumarli mają większą autonomiczność i pełnią napęd, pełnimy w frakcjach."
+                  "entry": "{@creature Skeleton||Szkielety} i {@creature Zombie||zombie} przemierzać korytarze kostnicy, wykonując mniejsze zadania. Ci bezmyślni Nieumarli pracownicy są obojętni wobec przechodniów, chyba że zostaną potraktowani przez źródła. Inteligentniejsi Nieumarli mają większą autonomiczność i pełnią napęd, pełnimy w frakcjach."
                 }
               ]
             }
@@ -3387,7 +3387,7 @@
                 ],
                 [
                   "8",
-                  "Komnata rytualna, na którą wpływa trwale{@spell hallow} zaklęcie"
+                  "Komnata rytualna, na którą wpływa trwale {@spell hallow} zaklęcie"
                 ],
                 [
                   "9",
@@ -3439,7 +3439,7 @@
               "name": "Odbiór i wysyłka zwłok",
               "id": "016",
               "entries": [
-                "{@i Dla postaci 3-4 poziomu}",
+                "{@i dla postaci 3-4 poziomu}",
                 {
                   "type": "image",
                   "href": {
@@ -4386,8 +4386,8 @@
                     }
                   ]
                 },
-                "Trzy {@creature Zombie||zombie}przetrzymywali zmarłych pod specjalnymi grabarzami Dustera (każdy używa{@creature cultist} blok statystyk). Jakiś {@creature animated coffin|AATM}(patrzy) kręcą się w pobliżu. Co jakiś czas robotnicy ładują kontroler do trumy, który transportuje je do rynny na wschodniej ścianie. Pracownicy są nastawieni do tych, którzy utrudniają im pracę.",
-                "Postacie wyodrębnione z litanii zwłok rozsianych po tym szczegółowym. W ramach akcji może wystąpić ryzyko wystąpienia 3 stóp od nich, identyfikujących je po udanym{@dc 13} Mądrość ({@skill Medicine}) wykonywał. Od Ciebie zależy, gdzie w miejscu opóźnienia, które opóźnione.",
+                "Trzy {@creature Zombie||zombie} przetrzymywali zmarłych pod specjalnymi grabarzami Dustera (każdy używa {@creature cultist} blok statystyk). Jakiś {@creature animated coffin|AATM} (patrzy) kręcą się w pobliżu. Co jakiś czas robotnicy ładują kontroler do trumy, który transportuje je do rynny na wschodniej ścianie. Pracownicy są nastawieni do tych, którzy utrudniają im pracę.",
+                "Postacie wyodrębnione z litanii zwłok rozsianych po tym szczegółowym. W ramach akcji może wystąpić ryzyko wystąpienia 3 stóp od nich, identyfikujących je po udanymtest Mądrości ({@skill Medicine}) {@dc 13} wykonywał. Od ciebie zależy, gdzie w miejscu opóźnienia, które opóźnione.",
                 {
                   "type": "entries",
                   "name": "Szyby przylotowe",
@@ -4409,7 +4409,7 @@
                   "name": "Przechowywanie zwłok",
                   "id": "01a",
                   "entries": [
-                    "Ciała Heroldów Pyłu, które zapewniają bezpieczeństwo, przenoszą do cylindrycznego magazynu w centrum tego obiektu. Zwłoki rozdzielcze w tym obszarze są magicznie chronione przed rozkładem. Nieumarli pracownicy czasami robią sobie samemu w tym problemie. W natychmiastowym{@dice 1d4 + 1} {@creature Zombie||zombie} zrelaksuj się wśród zmarłych Sigil."
+                    "Ciała Heroldów Pyłu, które zapewniają bezpieczeństwo, przenoszą do cylindrycznego magazynu w centrum tego obiektu. Zwłoki rozdzielcze w tym obszarze są magicznie chronione przed rozkładem. Nieumarli pracownicy czasami robią sobie samemu w tym problemie. W natychmiastowym {@dice 1d4 + 1} {@creature Zombie||zombie} zrelaksuj się wśród zmarłych Sigil."
                   ]
                 },
                 {
@@ -4417,7 +4417,7 @@
                   "name": "Zsypy sortujące",
                   "id": "01b",
                   "entries": [
-                    "{@creature Animated Coffin|AATM|Animowane trumny}Wózki i inne urządzenia transportowe przewożone z powodu powikłań po jednym z czterech zsypów podstawowych. Trzy zsypy we wschodniej ścianie prowadzą do sekcji zwłok, kostnicy i innego rodzaju. Rynna na końcu torów w południowej ścianie schodzi do krematorium. Z otworu południowego rynny emanuje ciepło."
+                    "{@creature Animated Coffin|AATM|Animowane trumny} Wózki i inne urządzenia transportowe przewożone z powodu powikłań po jednym z czterech zsypów podstawowych. Trzy zsypy we wschodniej ścianie prowadzą do sekcji zwłok, kostnicy i innego rodzaju. Rynna na końcu torów w południowej ścianie schodzi do krematorium. Z otworu południowego rynny emanuje ciepło."
                   ]
                 },
                 {
@@ -4425,7 +4425,7 @@
                   "name": "Inne obszary",
                   "id": "01c",
                   "entries": [
-                    "Odkurzacze pochodzą z badań w odgałęzionych obiektach, takich jak sala zwłok. Zawartość tych pokoi należy do Ciebie; w razie gdyby nie było wartościowego."
+                    "Odkurzacze pochodzą z badań w odgałęzionych obiektach, takich jak sala zwłok. Zawartość tych pokoi należy do ciebie; w razie gdyby nie było wartościowego."
                   ]
                 }
               ]
@@ -4435,7 +4435,7 @@
               "name": "Zbiornik duchowy",
               "id": "01d",
               "entries": [
-                "{@i Dla postaci na poziomach 5-7}",
+                "{@i dla postaci na poziomach 5-7}",
                 {
                   "type": "image",
                   "href": {
@@ -4505,13 +4505,13 @@
                     }
                   ]
                 },
-                "Wejście po wejściu bohaterów pojawiających się chaotyczne zło{@creature ghost} i trzy {@creature Specter||widma}uwolnić się od nekrotycznej zawiesiny i zaatakować. Jeszcze jedno{@creature specter}Wyjście jest z końca każdego rundy, aż do opróżnienia zbiornika.",
+                "Wejście po wejściu bohaterów pojawiających się chaotyczne zło {@creature ghost} i trzy {@creature Specter||widma} uwolnić się od nekrotycznej zawiesiny i zaatakować. Jeszcze jedno {@creature specter} Wyjście jest z końca każdego rundy, aż do opróżnienia zbiornika.",
                 {
                   "type": "entries",
                   "name": "Opróżnianie zbiornika",
                   "id": "01f",
                   "entries": [
-                    "Aby opróżnić zbiornik i wytworzyć urządzenie zjawy z Sigil, jest to generator, który zawiera trzy pompy komputerowe - mechanizmy podłączone do urządzeń kontrolnych Spirit Sump. W ramach akcji, która znajduje się na stacji kontrolnej, może nastąpić:{@dc 14} Inteligencja ({@skill Investigation}) sprawdź, czy sprawdź pompę tej stacji, robiąc to po pomyślnym sprawdzeniu. Postać wytrzymała w narzędziach kowalskich lub majsterkarskich, wymaga stosowania w teście."
+                    "Aby opróżnić zbiornik i wytworzyć urządzenie zjawy z Sigil, jest to generator, który zawiera trzy pompy komputerowe - mechanizmy podłączone do urządzeń kontrolnych Spirit Sump. W ramach akcji, która znajduje się na stacji kontrolnej, może nastąpić:test Inteligencji ({@skill Investigation}) {@dc 14}, czy sprawdź pompę tej stacji, robiąc to po pomyślnym sprawdzeniu. Postać wytrzymała w narzędziach kowalskich lub majsterkarskich, wymaga stosowania w teście."
                   ]
                 },
                 {
@@ -4519,8 +4519,8 @@
                   "name": "Upiorny zbiornik",
                   "id": "020",
                   "entries": [
-                    "Nieustannie zawodząca zawiesina duchów, widm i innych bezcielesnych Nieumarłych kłębi się 20 stóp pod pomostami. Istota niebędąca Nieumarłą, która po raz pierwszy w Twojej turze może zostać dostarczona lub wysłana tam, gdzie jesteś, potwierdzenie 7 ({@dice 2d6}) martwiące się, że muszę odnieść sukces a{@dc 13}Rzut obronny na Kondycję lub zmniejszony dostęp do punktów kontrolnych o otrzymanym obciążeniu. Redukcja ta trwa nieprzerwanego pobytu. Stworzenie umiera, jeśli ten efekt zmniejszy się, jego wpływ na punkty trwałość do 0.",
-                    "humanoidalna istota, która umiera w zbiorniku, podnosi się ze swoich zwłok jako wróg{@creature specter} {@dice 1d4}kilka godzin później, chyba że humanoidalna istota zostanie przywrócony do życia lub jego ciało zostanie usunięte."
+                    "Nieustannie zawodząca zawiesina duchów, widm i innych bezcielesnych Nieumarłych kłębi się 20 stóp pod pomostami. Istota niebędąca Nieumarłą, która po raz pierwszy w twojej turze może zostać dostarczona lub wysłana tam, gdzie jesteś, potwierdzenie 7 ({@dice 2d6}) martwiące się, że muszę wykonać udany rzut obronny na Kondycję {@dc 13} lub zmniejszony dostęp do punktów kontrolnych o otrzymanym obciążeniu. Redukcja ta trwa nieprzerwanego pobytu. Stworzenie umiera, jeśli ten efekt zmniejszy się, jego wpływ na punkty trwałość do 0.",
+                    "humanoidalna istota, która umiera w zbiorniku, podnosi się ze swoich zwłok jako wróg {@creature specter} {@dice 1d4} kilka godzin później, chyba że humanoidalna istota zostanie przywrócony do życia lub jego ciało zostanie usunięte."
                   ]
                 }
               ]
@@ -4530,7 +4530,7 @@
               "name": "Nevervault",
               "id": "021",
               "entries": [
-                "{@i Dla postaci na poziomach 8-10}",
+                "{@i dla postaci na poziomach 8-10}",
                 {
                   "type": "image",
                   "href": {
@@ -5463,13 +5463,13 @@
                     }
                   ]
                 },
-                "Złośliwy duch (chaotyczne zło {@creature ghost}) majstrował przy jednym z magicznych zabezpieczeń krypty, uwalniając a{@creature necrichor|VRGR}(patrząc) uwięziony wcześniej w środku. Wrogie tworzenie grożą przejęciem{@creature Heralds of Dust exorcist|AATM}(patrz), który jest odpowiedzialny za ochronę tego skarbca. Jeśli nie jest to postać zainterweniują, nieumarli mogą zdestabilizować magię skarbca i udostępnić inne tworzenie zasobów się w kryptach (szczegóły poniżej).",
+                "Złośliwy duch (chaotyczne zło {@creature ghost}) majstrował przy jednym z magicznych zabezpieczeń krypty, uwalniając {@creature necrichor|VRGR} (patrząc) uwięziony wcześniej w środku. Wrogie tworzenie grożą przejęciem {@creature Heralds of Dust exorcist|AATM} (patrz), który jest odpowiedzialny za ochronę tego skarbca. Jeśli nie jest to postać zainterweniują, nieumarli mogą zdestabilizować magię skarbca i udostępnić inne tworzenie zasobów się w kryptach (szczegóły poniżej).",
                 {
                   "type": "entries",
                   "name": "Krypty Przechowawcze",
                   "id": "023",
                   "entries": [
-                    "Osiemnych cylindrycznych kryształów krypt się na wysokości sklepienia. Stały{@spell magic circle} zaklęcie (zapisz {@dc 15}) w każdej sytuacji uniemożliwiającej ucieczkę uwięzionym przez stworzeństwa, ale magia skarbca czasami słabsze na tyle, że jeden lub dwóch więźniów, z których wszyscy są wrodzy, może wymknąć się z krypt. przypadek{@spell identify}Zaklęcie zabezpieczeń na kryptę ujawniającą w innym stworzeniu.",
+                    "Osiemnych cylindrycznych kryształów krypt się na wysokości sklepienia. Stały {@spell magic circle} zaklęcie (zapisz {@dc 15}) w każdej sytuacji uniemożliwiającej ucieczkę uwięzionym przez stworzeństwa, ale magia skarbca czasami słabsze na tyle, że jeden lub dwóch więźniów, z których wszyscy są wrodzy, może wymknąć się z krypt. przypadek {@spell identify} Zaklęcie zabezpieczeń na kryptę ujawniającą w innym stworzeniu.",
                     "Zawartość krypt jest następująca:",
                     {
                       "type": "list",
@@ -5483,22 +5483,22 @@
                         {
                           "type": "item",
                           "name": "Krypta 2",
-                          "entry": "Wnętrze tej tuby wije się w cieniu. Wewnętrzny żart{@creature young red shadow dragon}. Smok jest Nieumarły."
+                          "entry": "Wnętrze tej tuby wije się w cieniu. Wewnętrzny żart {@creature young red shadow dragon}. Smok jest Nieumarły."
                         },
                         {
                           "type": "item",
                           "name": "Krypta 3",
-                          "entry": "Niebezpieczny {@creature vampire}jest uwięziony w formie mgły w tej krypcie. Dopóki magia krypty trwa, wampir ma{@condition incapacitated} stanie i pozostaje w formie mgły."
+                          "entry": "Niebezpieczny {@creature vampire} jest uwięziony w formie mgły w tej krypcie. Dopóki magia krypty trwa, wampir ma {@condition incapacitated} stanie i pozostaje w formie mgły."
                         },
                         {
                           "type": "item",
                           "name": "Krypta 4",
-                          "entry": "Trzy {@creature Wraith||upiory}wirują w tej krypcie, uderzając w szybę i wrzeszcząc na tworzenie, które wypływają z promieni 3 metrów od niej."
+                          "entry": "Trzy {@creature Wraith||upiory} wirują w tej krypcie, uderzając w szybę i wrzeszcząc na tworzenie, które wypływają z promieni 10 stóp od niej."
                         },
                         {
                           "type": "item",
                           "name": "Krypta 5",
-                          "entry": "W tej krypcie istnieje pięć głównych anomalii (użyj{@creature shadow demon} blok statystyk)."
+                          "entry": "W tej krypcie istnieje pięć głównych anomalii (użyj {@creature shadow demon} blok statystyk)."
                         },
                         {
                           "type": "item",
@@ -5508,7 +5508,7 @@
                         {
                           "type": "item",
                           "name": "Krypta 8",
-                          "entry": "A {@creature planar incarnate|MPP}(Forma niebiańska; zobacz dodatek) kręci się w tej krypcie."
+                          "entry": "{@creature planar incarnate|MPP} (Forma niebiańska; zobacz dodatek) kręci się w tej krypcie."
                         }
                       ]
                     }
@@ -5519,8 +5519,8 @@
                   "name": "Stele",
                   "id": "024",
                   "entries": [
-                    "Osiem granitowych stel ustawia półkolistą komnatę w Nevervault. Każda stela jest opatrzona tajemnymi pieczęciami, które magicznie wiążą niespokojną duszę ze stelą. Każda ze steli ma klasę pancerza wynoszącą 17, 50 punktów wytrzymałości i odporność na trucizny i obrażenia psychiczne.",
-                    "Odlew {@spell remove curse}na steli lub zniszczenia steli, które zostały uwięzione w niej, co objawia się jako:{@creature specter}. Przez 1 widmo jest siedliskiem określonym wyzwolicielowi i słucha jego siedliska. W przypadku źródła lub wydania dostępnego, które może spowodować jego zniszczenie, widmo broni się, ale poza tym nie ma żadnych działań. Po tym czasie widmo ucieczki z kostnicy."
+                    "Osiem granitowych stel ustawia półkolistą komnatę w Nevervault. Każda stela jest opatrzona tajemnymi pieczęciami, które magicznie wiążą niespokojną duszę ze stelą. Każda ze steli ma klasę pancerza wynoszącą 17, 50 punktów wytrzymałości i niewrażliwość na trucizny i obrażenia psychiczne.",
+                    "Odlew {@spell remove curse} na steli lub zniszczenia steli, które zostały uwięzione w niej, co objawia się jako: {@creature specter}. Przez 1 widmo jest siedliskiem określonym wyzwolicielowi i słucha jego siedliska. W przypadku źródła lub wydania dostępnego, które może spowodować jego zniszczenie, widmo broni się, ale poza tym nie ma żadnych działań. Po tym czasie widmo ucieczki z kostnicy."
                   ]
                 }
               ]
@@ -5530,7 +5530,7 @@
               "name": "Orrery Factola Skalla",
               "id": "025",
               "entries": [
-                "{@i Dla postaci na poziomie 11 lub równym}",
+                "{@i dla postaci na poziomie 11 lub równym}",
                 {
                   "type": "image",
                   "href": {
@@ -5578,7 +5578,7 @@
                   "name": "Nekrotyczne flary",
                   "id": "027",
                   "entries": [
-                    "Obecność ducha powoduje, że lubrery Skalla pojawia się nieregularnie. Dopóki duch nie zostanie pokonany, każda runda liczy się 10, lub jest wybuchowa na 30 metrów i 5 stóp wiązką energii nekrotycznej, która w losowy sposób zestrzeliwuje jeden z sześciu głównych chodników w orrery. Aby określić sposób, odrzucić a{@dice d6}i przypisz nauczanie do poszczególnych jednostek pływających. Wszystkie szczegółowe linie muszą zostać wykonane na a{@dc 18}Rzut obronny na zręczność, odebranie 35 ({@dice 10d6}) ryzyko nekrotyczne w przypadku nieudanego rzutu obronnego lub o dodatkowe w przypadku udanego rzutu."
+                    "Obecność ducha powoduje, że lubrery Skalla pojawia się nieregularnie. Dopóki duch nie zostanie pokonany, każda runda liczy się 10, lub jest wybuchowa na 100 stóp i 5 stóp wiązką energii nekrotycznej, która w losowy sposób zestrzeliwuje jeden z sześciu głównych chodników w orrery. Aby określić sposób, odrzucić {@dice d6} i przypisz nauczanie do poszczególnych jednostek pływających. Wszystkie szczegółowe linie muszą zostać wykonane na arzut obronny na Zręczność {@dc 18}, odebranie 35 ({@dice 10d6}) ryzyko nekrotyczne w przypadku nieudanego rzutu obronnego lub o dodatkowe w przypadku udanego rzutu."
                   ]
                 },
                 {
@@ -5615,7 +5615,7 @@
                   "width": 1700,
                   "height": 1185
                 },
-                "Ścieżka Grobów do centrum portali prowadzących do i z chorobliwych miejsc na wszystkich płaszczyznach. Postacie, które dotrą do Kostnicy przez portal planarny, mogą nie zostać przetransportowane. Mapa 1.5 przedstawia Ścieżkę Grobów.",
+                "Ścieżka Grobów do centrum portali prowadzących do i z chorobliwych miejsc na wszystkich planach. Postacie, które dotrą do Kostnicy przez portal planarny, mogą nie zostać przetransportowane. Mapa 1.5 przedstawia Ścieżkę Grobów.",
                 "Heroldowie Pyłu portale Ścieżki Gravesów, aby uzyskać dostęp do innych miejsc zapomnianych dla ich pracy, takich jak miejsca pochówku w innych światach i magiczne elementy na Planie Żywiołu Ognia, których kremuje się ognioodporne tworzenie. Poczta może korzystać ze Ścieżki Grobów, aby dotrzeć do tych samych miejsc, wracając do Kostnicy pomiędzy wyprawami.",
                 {
                   "type": "gallery",
@@ -5686,7 +5686,7 @@
                   "rows": [
                     [
                       "1",
-                      "Niesłusznie pochowany {@creature death knight}Rozpoczęcie działania przeciwko Factolowi Skallowi, podsycanie sprzeciwu i podejrzanec Heroldów Pyłu na odłamy. Fakt: Skall postać, aby zjednoczyć umarłych, zanim część upadnie nie do naprawy."
+                      "Niesłusznie pochowany {@creature death knight} Rozpoczęcie działania przeciwko Factolowi Skallowi, podsycanie sprzeciwu i podejrzanec Heroldów Pyłu na odłamy. Fakt: Skall postać, aby zjednoczyć umarłych, zanim część upadnie nie do naprawy."
                     ],
                     [
                       "2",
@@ -5698,7 +5698,7 @@
                     ],
                     [
                       "4",
-                      "{@creature Factol Skall|AATM}(patrz) ogłoszenie o odstąpieniu od wyroku. Zanim przejdzie do Prawdziwej Śmierci, prosi bohaterów, aby pomogli mu przekazać jego następcę."
+                      "{@creature Factol Skall|AATM} (patrz) ogłoszenie o odstąpieniu od wyroku. Zanim przejdzie do Prawdziwej Śmierci, prosi bohaterów, aby pomogli mu przekazać jego następcę."
                     ]
                   ]
                 }
@@ -5729,7 +5729,7 @@
       "name": "Wejście do kostnicy",
       "id": "010",
       "entries": [
-        "Heroldowie Pyłu i ich zaproszeni goście mogą swobodnie wchodzić do Kostnicy, podobnie jak członkowie Ponurej Kabały i Straży Zagłady - dwie frakcje w Sigil, które Prochowicze stanowią sojuszników. Inni goście są przesłuchiwani przy głównej bramie, podwójnej świadomości z żelaznego drewna pokrytych miedzią, chronionech przez cztery{@creature Guard||gwardia} i dwa {@creature Mage||magowie} w Heroldach pyłu.",
+        "Heroldowie Pyłu i ich zaproszeni goście mogą swobodnie wchodzić do Kostnicy, podobnie jak członkowie Ponurej Kabały i Straży Zagłady - dwie frakcje w Sigil, które Prochowicze stanowią sojuszników. Inni goście są przesłuchiwani przy głównej bramie, podwójnej świadomości z żelaznego drewna pokrytych miedzią, chronionech przez cztery {@creature Guard||strażnicy} i dwa {@creature Mage||magowie} w Heroldach pyłu.",
         "Stworzenie może wyjść do kostnicy na jeden z trzech sposobów, między innymi:",
         {
           "type": "list",
@@ -5743,12 +5743,12 @@
             {
               "type": "item",
               "name": "Brama Przednia",
-              "entry": "Najbardziej oczywista droga do kostnicy wiedzie przez frontową bramę. Rozpadający się kamienny mur zasłonięty {@book razorvine|DMG|5|Razorvine} - kłującym, lokalnym zagrożeniem endemicznym dla Sfer Niższych, szczegółowo opisanym w {@book Dungeon Master's Guide|DMG} - otacza konstrukcję oraz spowity mgłą zbiór pomników i grobowców u jej podstawy. Ci, którzy omijają główną bramę, muszą stawić czoła hordom {@creature Skeleton||szkielety}, {@creature Zombie||zombie} i innym nienaturalnym odstraszaczom, które przemierzają teren cmentarza Kostnicy. Dowodzeni przez Dustera {@creature Wight||upiory}, ci Nieumarli potrafią odróżnić gości kostnicy od intruzów."
+              "entry": "Najbardziej oczywista droga do kostnicy wiedzie przez frontową bramę. Rozpadający się kamienny mur zasłonięty {@book razorvine|DMG|5|Razorvine} - kłującym, lokalnym zagrożeniem endemicznym dla Sfer Niższych, szczegółowo opisanym w {@book Przewodniku Mistrza Podziemi|DMG} - otacza konstrukcję oraz spowity mgłą zbiór pomników i grobowców u jej podstawy. Ci, którzy omijają główną bramę, muszą stawić czoła hordom {@creature Skeleton||szkielety}, {@creature Zombie||zombie} i innym nienaturalnym odstraszaczom, które przemierzają teren cmentarza Kostnicy. Dowodzeni przez Dustera {@creature Wight||zjawy}, ci Nieumarli potrafią odróżnić gości kostnicy od intruzów."
             },
             {
               "type": "item",
               "name": "Portale planarne",
-              "entry": "Setki planarnych portali w Sigil poza nim mogą przenosić uczestników do szkody kostnicy lub zagrożonej na jej terenie krypty. Tabela Portale kostnicy przedstawia przykłady portali, które mogą być listami do kostnicy i ich kluczy do portali - elementy wymagane do dostępu do gniazda. Rzuć dwa razy na stoły: raz, aby określić kotwicę portalu - tam, gdzie istnieje - i drugi, aby określić jego klucz. Aby uzyskać więcej informacji nt{@book planar portals|DMG|2|Portale planarne}, zobacz {@book Dungeon Master's Guide|DMG}."
+              "entry": "Setki planarnych portali w Sigil poza nim mogą przenosić uczestników do szkody kostnicy lub zagrożonej na jej terenie krypty. Tabela Portale kostnicy przedstawia przykłady portali, które mogą być listami do kostnicy i ich kluczy do portali - elementy wymagane do dostępu do gniazda. Rzuć dwa razy na stoły: raz, aby określić kotwicę portalu - tam, gdzie istnieje - i drugi, aby określić jego klucz. Aby uzyskać więcej informacji nt {@book planar portals|DMG|2|Portale planarne}, zobacz {@book Przewodnik Mistrza Podziemi|DMG}."
             }
           ]
         },
@@ -5826,12 +5826,12 @@
             {
               "type": "item",
               "name": "Maski Śmierci",
-              "entry": "Ściany kostnicy graficznych masek pośmiertnych z nadrukowanymi twarzami zmarłych Sigil. Magia planarna przepływa przez maskę, rzucającą zaklęcie powstające przez nie ze zmarłych. A{@spell speak with dead}zaklęcie rzucone na maskę pośmiertną powoduje, że twarz ożywia się tak, ewentualnie wystąpienie powstania, które nosiło jej postać. Heroldowie Prochu prowadzą do rejestrów tożsamości, ale niektóre z nich zaginęły w czasie i można je uzyskać poprzez przesłuchanie zmarłych."
+              "entry": "Ściany kostnicy graficznych masek pośmiertnych z nadrukowanymi twarzami zmarłych Sigil. Magia planarna przepływa przez maskę, rzucającą zaklęcie powstające przez nie ze zmarłych. A {@spell speak with dead} zaklęcie rzucone na maskę pośmiertną powoduje, że twarz ożywia się tak, ewentualnie wystąpienie powstania, które nosiło jej postać. Heroldowie Prochu prowadzą do rejestrów tożsamości, ale niektóre z nich zaginęły w czasie i można je uzyskać poprzez przesłuchanie zmarłych."
             },
             {
               "type": "item",
               "name": "Nieumarła siła robocza",
-              "entry": "{@creature Skeleton||Szkielety} I {@creature Zombie||zombie}przemierzać korytarze kostnicy, wykonując mniejsze zadania. Ci bezmyślni Nieumarli pracownicy są obojętni wobec przechodniów, chyba że zostaną potraktowani przez źródła. Inteligentniejsi Nieumarli mają większą autonomiczność i pełnią napęd, pełnimy w frakcjach."
+              "entry": "{@creature Skeleton||Szkielety} i {@creature Zombie||zombie} przemierzać korytarze kostnicy, wykonując mniejsze zadania. Ci bezmyślni Nieumarli pracownicy są obojętni wobec przechodniów, chyba że zostaną potraktowani przez źródła. Inteligentniejsi Nieumarli mają większą autonomiczność i pełnią napęd, pełnimy w frakcjach."
             }
           ]
         }
@@ -5887,7 +5887,7 @@
             ],
             [
               "8",
-              "Komnata rytualna, na którą wpływa trwale{@spell hallow} zaklęcie"
+              "Komnata rytualna, na którą wpływa trwale {@spell hallow} zaklęcie"
             ],
             [
               "9",
@@ -5939,7 +5939,7 @@
           "name": "Odbiór i wysyłka zwłok",
           "id": "016",
           "entries": [
-            "{@i Dla postaci 3-4 poziomu}",
+            "{@i dla postaci 3-4 poziomu}",
             {
               "type": "image",
               "href": {
@@ -6886,8 +6886,8 @@
                 }
               ]
             },
-            "Trzy {@creature Zombie||zombie}przetrzymywali zmarłych pod specjalnymi grabarzami Dustera (każdy używa{@creature cultist} blok statystyk). Jakiś {@creature animated coffin|AATM}(patrzy) kręcą się w pobliżu. Co jakiś czas robotnicy ładują kontroler do trumy, który transportuje je do rynny na wschodniej ścianie. Pracownicy są nastawieni do tych, którzy utrudniają im pracę.",
-            "Postacie wyodrębnione z litanii zwłok rozsianych po tym szczegółowym. W ramach akcji może wystąpić ryzyko wystąpienia 3 stóp od nich, identyfikujących je po udanym{@dc 13} Mądrość ({@skill Medicine}) wykonywał. Od Ciebie zależy, gdzie w miejscu opóźnienia, które opóźnione.",
+            "Trzy {@creature Zombie||zombie} przetrzymywali zmarłych pod specjalnymi grabarzami Dustera (każdy używa {@creature cultist} blok statystyk). Jakiś {@creature animated coffin|AATM} (patrzy) kręcą się w pobliżu. Co jakiś czas robotnicy ładują kontroler do trumy, który transportuje je do rynny na wschodniej ścianie. Pracownicy są nastawieni do tych, którzy utrudniają im pracę.",
+            "Postacie wyodrębnione z litanii zwłok rozsianych po tym szczegółowym. W ramach akcji może wystąpić ryzyko wystąpienia 3 stóp od nich, identyfikujących je po udanymtest Mądrości ({@skill Medicine}) {@dc 13} wykonywał. Od ciebie zależy, gdzie w miejscu opóźnienia, które opóźnione.",
             {
               "type": "entries",
               "name": "Szyby przylotowe",
@@ -6909,7 +6909,7 @@
               "name": "Przechowywanie zwłok",
               "id": "01a",
               "entries": [
-                "Ciała Heroldów Pyłu, które zapewniają bezpieczeństwo, przenoszą do cylindrycznego magazynu w centrum tego obiektu. Zwłoki rozdzielcze w tym obszarze są magicznie chronione przed rozkładem. Nieumarli pracownicy czasami robią sobie samemu w tym problemie. W natychmiastowym{@dice 1d4 + 1} {@creature Zombie||zombie} zrelaksuj się wśród zmarłych Sigil."
+                "Ciała Heroldów Pyłu, które zapewniają bezpieczeństwo, przenoszą do cylindrycznego magazynu w centrum tego obiektu. Zwłoki rozdzielcze w tym obszarze są magicznie chronione przed rozkładem. Nieumarli pracownicy czasami robią sobie samemu w tym problemie. W natychmiastowym {@dice 1d4 + 1} {@creature Zombie||zombie} zrelaksuj się wśród zmarłych Sigil."
               ]
             },
             {
@@ -6917,7 +6917,7 @@
               "name": "Zsypy sortujące",
               "id": "01b",
               "entries": [
-                "{@creature Animated Coffin|AATM|Animowane trumny}Wózki i inne urządzenia transportowe przewożone z powodu powikłań po jednym z czterech zsypów podstawowych. Trzy zsypy we wschodniej ścianie prowadzą do sekcji zwłok, kostnicy i innego rodzaju. Rynna na końcu torów w południowej ścianie schodzi do krematorium. Z otworu południowego rynny emanuje ciepło."
+                "{@creature Animated Coffin|AATM|Animowane trumny} Wózki i inne urządzenia transportowe przewożone z powodu powikłań po jednym z czterech zsypów podstawowych. Trzy zsypy we wschodniej ścianie prowadzą do sekcji zwłok, kostnicy i innego rodzaju. Rynna na końcu torów w południowej ścianie schodzi do krematorium. Z otworu południowego rynny emanuje ciepło."
               ]
             },
             {
@@ -6925,7 +6925,7 @@
               "name": "Inne obszary",
               "id": "01c",
               "entries": [
-                "Odkurzacze pochodzą z badań w odgałęzionych obiektach, takich jak sala zwłok. Zawartość tych pokoi należy do Ciebie; w razie gdyby nie było wartościowego."
+                "Odkurzacze pochodzą z badań w odgałęzionych obiektach, takich jak sala zwłok. Zawartość tych pokoi należy do ciebie; w razie gdyby nie było wartościowego."
               ]
             }
           ]
@@ -6935,7 +6935,7 @@
           "name": "Zbiornik duchowy",
           "id": "01d",
           "entries": [
-            "{@i Dla postaci na poziomach 5-7}",
+            "{@i dla postaci na poziomach 5-7}",
             {
               "type": "image",
               "href": {
@@ -7005,13 +7005,13 @@
                 }
               ]
             },
-            "Wejście po wejściu bohaterów pojawiających się chaotyczne zło{@creature ghost} i trzy {@creature Specter||widma}uwolnić się od nekrotycznej zawiesiny i zaatakować. Jeszcze jedno{@creature specter}Wyjście jest z końca każdego rundy, aż do opróżnienia zbiornika.",
+            "Wejście po wejściu bohaterów pojawiających się chaotyczne zło {@creature ghost} i trzy {@creature Specter||widma} uwolnić się od nekrotycznej zawiesiny i zaatakować. Jeszcze jedno {@creature specter} Wyjście jest z końca każdego rundy, aż do opróżnienia zbiornika.",
             {
               "type": "entries",
               "name": "Opróżnianie zbiornika",
               "id": "01f",
               "entries": [
-                "Aby opróżnić zbiornik i wytworzyć urządzenie zjawy z Sigil, jest to generator, który zawiera trzy pompy komputerowe - mechanizmy podłączone do urządzeń kontrolnych Spirit Sump. W ramach akcji, która znajduje się na stacji kontrolnej, może nastąpić:{@dc 14} Inteligencja ({@skill Investigation}) sprawdź, czy sprawdź pompę tej stacji, robiąc to po pomyślnym sprawdzeniu. Postać wytrzymała w narzędziach kowalskich lub majsterkarskich, wymaga stosowania w teście."
+                "Aby opróżnić zbiornik i wytworzyć urządzenie zjawy z Sigil, jest to generator, który zawiera trzy pompy komputerowe - mechanizmy podłączone do urządzeń kontrolnych Spirit Sump. W ramach akcji, która znajduje się na stacji kontrolnej, może nastąpić:test Inteligencji ({@skill Investigation}) {@dc 14}, czy sprawdź pompę tej stacji, robiąc to po pomyślnym sprawdzeniu. Postać wytrzymała w narzędziach kowalskich lub majsterkarskich, wymaga stosowania w teście."
               ]
             },
             {
@@ -7019,8 +7019,8 @@
               "name": "Upiorny zbiornik",
               "id": "020",
               "entries": [
-                "Nieustannie zawodząca zawiesina duchów, widm i innych bezcielesnych Nieumarłych kłębi się 20 stóp pod pomostami. Istota niebędąca Nieumarłą, która po raz pierwszy w Twojej turze może zostać dostarczona lub wysłana tam, gdzie jesteś, potwierdzenie 7 ({@dice 2d6}) martwiące się, że muszę odnieść sukces a{@dc 13}Rzut obronny na Kondycję lub zmniejszony dostęp do punktów kontrolnych o otrzymanym obciążeniu. Redukcja ta trwa nieprzerwanego pobytu. Stworzenie umiera, jeśli ten efekt zmniejszy się, jego wpływ na punkty trwałość do 0.",
-                "humanoidalna istota, która umiera w zbiorniku, podnosi się ze swoich zwłok jako wróg{@creature specter} {@dice 1d4}kilka godzin później, chyba że humanoidalna istota zostanie przywrócony do życia lub jego ciało zostanie usunięte."
+                "Nieustannie zawodząca zawiesina duchów, widm i innych bezcielesnych Nieumarłych kłębi się 20 stóp pod pomostami. Istota niebędąca Nieumarłą, która po raz pierwszy w twojej turze może zostać dostarczona lub wysłana tam, gdzie jesteś, potwierdzenie 7 ({@dice 2d6}) martwiące się, że muszę wykonać udany rzut obronny na Kondycję {@dc 13} lub zmniejszony dostęp do punktów kontrolnych o otrzymanym obciążeniu. Redukcja ta trwa nieprzerwanego pobytu. Stworzenie umiera, jeśli ten efekt zmniejszy się, jego wpływ na punkty trwałość do 0.",
+                "humanoidalna istota, która umiera w zbiorniku, podnosi się ze swoich zwłok jako wróg {@creature specter} {@dice 1d4} kilka godzin później, chyba że humanoidalna istota zostanie przywrócony do życia lub jego ciało zostanie usunięte."
               ]
             }
           ]
@@ -7030,7 +7030,7 @@
           "name": "Nevervault",
           "id": "021",
           "entries": [
-            "{@i Dla postaci na poziomach 8-10}",
+            "{@i dla postaci na poziomach 8-10}",
             {
               "type": "image",
               "href": {
@@ -7963,13 +7963,13 @@
                 }
               ]
             },
-            "Złośliwy duch (chaotyczne zło {@creature ghost}) majstrował przy jednym z magicznych zabezpieczeń krypty, uwalniając a{@creature necrichor|VRGR}(patrząc) uwięziony wcześniej w środku. Wrogie tworzenie grożą przejęciem{@creature Heralds of Dust exorcist|AATM}(patrz), który jest odpowiedzialny za ochronę tego skarbca. Jeśli nie jest to postać zainterweniują, nieumarli mogą zdestabilizować magię skarbca i udostępnić inne tworzenie zasobów się w kryptach (szczegóły poniżej).",
+            "Złośliwy duch (chaotyczne zło {@creature ghost}) majstrował przy jednym z magicznych zabezpieczeń krypty, uwalniając {@creature necrichor|VRGR} (patrząc) uwięziony wcześniej w środku. Wrogie tworzenie grożą przejęciem {@creature Heralds of Dust exorcist|AATM} (patrz), który jest odpowiedzialny za ochronę tego skarbca. Jeśli nie jest to postać zainterweniują, nieumarli mogą zdestabilizować magię skarbca i udostępnić inne tworzenie zasobów się w kryptach (szczegóły poniżej).",
             {
               "type": "entries",
               "name": "Krypty Przechowawcze",
               "id": "023",
               "entries": [
-                "Osiemnych cylindrycznych kryształów krypt się na wysokości sklepienia. Stały{@spell magic circle} zaklęcie (zapisz {@dc 15}) w każdej sytuacji uniemożliwiającej ucieczkę uwięzionym przez stworzeństwa, ale magia skarbca czasami słabsze na tyle, że jeden lub dwóch więźniów, z których wszyscy są wrodzy, może wymknąć się z krypt. przypadek{@spell identify}Zaklęcie zabezpieczeń na kryptę ujawniającą w innym stworzeniu.",
+                "Osiemnych cylindrycznych kryształów krypt się na wysokości sklepienia. Stały {@spell magic circle} zaklęcie (zapisz {@dc 15}) w każdej sytuacji uniemożliwiającej ucieczkę uwięzionym przez stworzeństwa, ale magia skarbca czasami słabsze na tyle, że jeden lub dwóch więźniów, z których wszyscy są wrodzy, może wymknąć się z krypt. przypadek {@spell identify} Zaklęcie zabezpieczeń na kryptę ujawniającą w innym stworzeniu.",
                 "Zawartość krypt jest następująca:",
                 {
                   "type": "list",
@@ -7983,22 +7983,22 @@
                     {
                       "type": "item",
                       "name": "Krypta 2",
-                      "entry": "Wnętrze tej tuby wije się w cieniu. Wewnętrzny żart{@creature young red shadow dragon}. Smok jest Nieumarły."
+                      "entry": "Wnętrze tej tuby wije się w cieniu. Wewnętrzny żart {@creature young red shadow dragon}. Smok jest Nieumarły."
                     },
                     {
                       "type": "item",
                       "name": "Krypta 3",
-                      "entry": "Niebezpieczny {@creature vampire}jest uwięziony w formie mgły w tej krypcie. Dopóki magia krypty trwa, wampir ma{@condition incapacitated} stanie i pozostaje w formie mgły."
+                      "entry": "Niebezpieczny {@creature vampire} jest uwięziony w formie mgły w tej krypcie. Dopóki magia krypty trwa, wampir ma {@condition incapacitated} stanie i pozostaje w formie mgły."
                     },
                     {
                       "type": "item",
                       "name": "Krypta 4",
-                      "entry": "Trzy {@creature Wraith||upiory}wirują w tej krypcie, uderzając w szybę i wrzeszcząc na tworzenie, które wypływają z promieni 3 metrów od niej."
+                      "entry": "Trzy {@creature Wraith||upiory} wirują w tej krypcie, uderzając w szybę i wrzeszcząc na tworzenie, które wypływają z promieni 10 stóp od niej."
                     },
                     {
                       "type": "item",
                       "name": "Krypta 5",
-                      "entry": "W tej krypcie istnieje pięć głównych anomalii (użyj{@creature shadow demon} blok statystyk)."
+                      "entry": "W tej krypcie istnieje pięć głównych anomalii (użyj {@creature shadow demon} blok statystyk)."
                     },
                     {
                       "type": "item",
@@ -8008,7 +8008,7 @@
                     {
                       "type": "item",
                       "name": "Krypta 8",
-                      "entry": "A {@creature planar incarnate|MPP}(Forma niebiańska; zobacz dodatek) kręci się w tej krypcie."
+                      "entry": "{@creature planar incarnate|MPP} (Forma niebiańska; zobacz dodatek) kręci się w tej krypcie."
                     }
                   ]
                 }
@@ -8019,8 +8019,8 @@
               "name": "Stele",
               "id": "024",
               "entries": [
-                "Osiem granitowych stel ustawia półkolistą komnatę w Nevervault. Każda stela jest opatrzona tajemnymi pieczęciami, które magicznie wiążą niespokojną duszę ze stelą. Każda ze steli ma klasę pancerza wynoszącą 17, 50 punktów wytrzymałości i odporność na trucizny i obrażenia psychiczne.",
-                "Odlew {@spell remove curse}na steli lub zniszczenia steli, które zostały uwięzione w niej, co objawia się jako:{@creature specter}. Przez 1 widmo jest siedliskiem określonym wyzwolicielowi i słucha jego siedliska. W przypadku źródła lub wydania dostępnego, które może spowodować jego zniszczenie, widmo broni się, ale poza tym nie ma żadnych działań. Po tym czasie widmo ucieczki z kostnicy."
+                "Osiem granitowych stel ustawia półkolistą komnatę w Nevervault. Każda stela jest opatrzona tajemnymi pieczęciami, które magicznie wiążą niespokojną duszę ze stelą. Każda ze steli ma klasę pancerza wynoszącą 17, 50 punktów wytrzymałości i niewrażliwość na trucizny i obrażenia psychiczne.",
+                "Odlew {@spell remove curse} na steli lub zniszczenia steli, które zostały uwięzione w niej, co objawia się jako: {@creature specter}. Przez 1 widmo jest siedliskiem określonym wyzwolicielowi i słucha jego siedliska. W przypadku źródła lub wydania dostępnego, które może spowodować jego zniszczenie, widmo broni się, ale poza tym nie ma żadnych działań. Po tym czasie widmo ucieczki z kostnicy."
               ]
             }
           ]
@@ -8030,7 +8030,7 @@
           "name": "Orrery Factola Skalla",
           "id": "025",
           "entries": [
-            "{@i Dla postaci na poziomie 11 lub równym}",
+            "{@i dla postaci na poziomie 11 lub równym}",
             {
               "type": "image",
               "href": {
@@ -8078,7 +8078,7 @@
               "name": "Nekrotyczne flary",
               "id": "027",
               "entries": [
-                "Obecność ducha powoduje, że lubrery Skalla pojawia się nieregularnie. Dopóki duch nie zostanie pokonany, każda runda liczy się 10, lub jest wybuchowa na 30 metrów i 5 stóp wiązką energii nekrotycznej, która w losowy sposób zestrzeliwuje jeden z sześciu głównych chodników w orrery. Aby określić sposób, odrzucić a{@dice d6}i przypisz nauczanie do poszczególnych jednostek pływających. Wszystkie szczegółowe linie muszą zostać wykonane na a{@dc 18}Rzut obronny na zręczność, odebranie 35 ({@dice 10d6}) ryzyko nekrotyczne w przypadku nieudanego rzutu obronnego lub o dodatkowe w przypadku udanego rzutu."
+                "Obecność ducha powoduje, że lubrery Skalla pojawia się nieregularnie. Dopóki duch nie zostanie pokonany, każda runda liczy się 10, lub jest wybuchowa na 100 stóp i 5 stóp wiązką energii nekrotycznej, która w losowy sposób zestrzeliwuje jeden z sześciu głównych chodników w orrery. Aby określić sposób, odrzucić {@dice d6} i przypisz nauczanie do poszczególnych jednostek pływających. Wszystkie szczegółowe linie muszą zostać wykonane na arzut obronny na Zręczność {@dc 18}, odebranie 35 ({@dice 10d6}) ryzyko nekrotyczne w przypadku nieudanego rzutu obronnego lub o dodatkowe w przypadku udanego rzutu."
               ]
             },
             {
@@ -8098,7 +8098,7 @@
       "name": "Odbiór i wysyłka zwłok",
       "id": "016",
       "entries": [
-        "{@i Dla postaci 3-4 poziomu}",
+        "{@i dla postaci 3-4 poziomu}",
         {
           "type": "image",
           "href": {
@@ -9045,8 +9045,8 @@
             }
           ]
         },
-        "Trzy {@creature Zombie||zombie}przetrzymywali zmarłych pod specjalnymi grabarzami Dustera (każdy używa{@creature cultist} blok statystyk). Jakiś {@creature animated coffin|AATM}(patrzy) kręcą się w pobliżu. Co jakiś czas robotnicy ładują kontroler do trumy, który transportuje je do rynny na wschodniej ścianie. Pracownicy są nastawieni do tych, którzy utrudniają im pracę.",
-        "Postacie wyodrębnione z litanii zwłok rozsianych po tym szczegółowym. W ramach akcji może wystąpić ryzyko wystąpienia 3 stóp od nich, identyfikujących je po udanym{@dc 13} Mądrość ({@skill Medicine}) wykonywał. Od Ciebie zależy, gdzie w miejscu opóźnienia, które opóźnione.",
+        "Trzy {@creature Zombie||zombie} przetrzymywali zmarłych pod specjalnymi grabarzami Dustera (każdy używa {@creature cultist} blok statystyk). Jakiś {@creature animated coffin|AATM} (patrzy) kręcą się w pobliżu. Co jakiś czas robotnicy ładują kontroler do trumy, który transportuje je do rynny na wschodniej ścianie. Pracownicy są nastawieni do tych, którzy utrudniają im pracę.",
+        "Postacie wyodrębnione z litanii zwłok rozsianych po tym szczegółowym. W ramach akcji może wystąpić ryzyko wystąpienia 3 stóp od nich, identyfikujących je po udanymtest Mądrości ({@skill Medicine}) {@dc 13} wykonywał. Od ciebie zależy, gdzie w miejscu opóźnienia, które opóźnione.",
         {
           "type": "entries",
           "name": "Szyby przylotowe",
@@ -9068,7 +9068,7 @@
           "name": "Przechowywanie zwłok",
           "id": "01a",
           "entries": [
-            "Ciała Heroldów Pyłu, które zapewniają bezpieczeństwo, przenoszą do cylindrycznego magazynu w centrum tego obiektu. Zwłoki rozdzielcze w tym obszarze są magicznie chronione przed rozkładem. Nieumarli pracownicy czasami robią sobie samemu w tym problemie. W natychmiastowym{@dice 1d4 + 1} {@creature Zombie||zombie} zrelaksuj się wśród zmarłych Sigil."
+            "Ciała Heroldów Pyłu, które zapewniają bezpieczeństwo, przenoszą do cylindrycznego magazynu w centrum tego obiektu. Zwłoki rozdzielcze w tym obszarze są magicznie chronione przed rozkładem. Nieumarli pracownicy czasami robią sobie samemu w tym problemie. W natychmiastowym {@dice 1d4 + 1} {@creature Zombie||zombie} zrelaksuj się wśród zmarłych Sigil."
           ]
         },
         {
@@ -9076,7 +9076,7 @@
           "name": "Zsypy sortujące",
           "id": "01b",
           "entries": [
-            "{@creature Animated Coffin|AATM|Animowane trumny}Wózki i inne urządzenia transportowe przewożone z powodu powikłań po jednym z czterech zsypów podstawowych. Trzy zsypy we wschodniej ścianie prowadzą do sekcji zwłok, kostnicy i innego rodzaju. Rynna na końcu torów w południowej ścianie schodzi do krematorium. Z otworu południowego rynny emanuje ciepło."
+            "{@creature Animated Coffin|AATM|Animowane trumny} Wózki i inne urządzenia transportowe przewożone z powodu powikłań po jednym z czterech zsypów podstawowych. Trzy zsypy we wschodniej ścianie prowadzą do sekcji zwłok, kostnicy i innego rodzaju. Rynna na końcu torów w południowej ścianie schodzi do krematorium. Z otworu południowego rynny emanuje ciepło."
           ]
         },
         {
@@ -9084,7 +9084,7 @@
           "name": "Inne obszary",
           "id": "01c",
           "entries": [
-            "Odkurzacze pochodzą z badań w odgałęzionych obiektach, takich jak sala zwłok. Zawartość tych pokoi należy do Ciebie; w razie gdyby nie było wartościowego."
+            "Odkurzacze pochodzą z badań w odgałęzionych obiektach, takich jak sala zwłok. Zawartość tych pokoi należy do ciebie; w razie gdyby nie było wartościowego."
           ]
         }
       ]
@@ -9110,7 +9110,7 @@
       "name": "Przechowywanie zwłok",
       "id": "01a",
       "entries": [
-        "Ciała Heroldów Pyłu, które zapewniają bezpieczeństwo, przenoszą do cylindrycznego magazynu w centrum tego obiektu. Zwłoki rozdzielcze w tym obszarze są magicznie chronione przed rozkładem. Nieumarli pracownicy czasami robią sobie samemu w tym problemie. W natychmiastowym{@dice 1d4 + 1} {@creature Zombie||zombie} zrelaksuj się wśród zmarłych Sigil."
+        "Ciała Heroldów Pyłu, które zapewniają bezpieczeństwo, przenoszą do cylindrycznego magazynu w centrum tego obiektu. Zwłoki rozdzielcze w tym obszarze są magicznie chronione przed rozkładem. Nieumarli pracownicy czasami robią sobie samemu w tym problemie. W natychmiastowym {@dice 1d4 + 1} {@creature Zombie||zombie} zrelaksuj się wśród zmarłych Sigil."
       ]
     },
     "0:01b": {
@@ -9118,7 +9118,7 @@
       "name": "Zsypy sortujące",
       "id": "01b",
       "entries": [
-        "{@creature Animated Coffin|AATM|Animowane trumny}Wózki i inne urządzenia transportowe przewożone z powodu powikłań po jednym z czterech zsypów podstawowych. Trzy zsypy we wschodniej ścianie prowadzą do sekcji zwłok, kostnicy i innego rodzaju. Rynna na końcu torów w południowej ścianie schodzi do krematorium. Z otworu południowego rynny emanuje ciepło."
+        "{@creature Animated Coffin|AATM|Animowane trumny} Wózki i inne urządzenia transportowe przewożone z powodu powikłań po jednym z czterech zsypów podstawowych. Trzy zsypy we wschodniej ścianie prowadzą do sekcji zwłok, kostnicy i innego rodzaju. Rynna na końcu torów w południowej ścianie schodzi do krematorium. Z otworu południowego rynny emanuje ciepło."
       ]
     },
     "0:01c": {
@@ -9126,7 +9126,7 @@
       "name": "Inne obszary",
       "id": "01c",
       "entries": [
-        "Odkurzacze pochodzą z badań w odgałęzionych obiektach, takich jak sala zwłok. Zawartość tych pokoi należy do Ciebie; w razie gdyby nie było wartościowego."
+        "Odkurzacze pochodzą z badań w odgałęzionych obiektach, takich jak sala zwłok. Zawartość tych pokoi należy do ciebie; w razie gdyby nie było wartościowego."
       ]
     },
     "0:01d": {
@@ -9134,7 +9134,7 @@
       "name": "Zbiornik duchowy",
       "id": "01d",
       "entries": [
-        "{@i Dla postaci na poziomach 5-7}",
+        "{@i dla postaci na poziomach 5-7}",
         {
           "type": "image",
           "href": {
@@ -9204,13 +9204,13 @@
             }
           ]
         },
-        "Wejście po wejściu bohaterów pojawiających się chaotyczne zło{@creature ghost} i trzy {@creature Specter||widma}uwolnić się od nekrotycznej zawiesiny i zaatakować. Jeszcze jedno{@creature specter}Wyjście jest z końca każdego rundy, aż do opróżnienia zbiornika.",
+        "Wejście po wejściu bohaterów pojawiających się chaotyczne zło {@creature ghost} i trzy {@creature Specter||widma} uwolnić się od nekrotycznej zawiesiny i zaatakować. Jeszcze jedno {@creature specter} Wyjście jest z końca każdego rundy, aż do opróżnienia zbiornika.",
         {
           "type": "entries",
           "name": "Opróżnianie zbiornika",
           "id": "01f",
           "entries": [
-            "Aby opróżnić zbiornik i wytworzyć urządzenie zjawy z Sigil, jest to generator, który zawiera trzy pompy komputerowe - mechanizmy podłączone do urządzeń kontrolnych Spirit Sump. W ramach akcji, która znajduje się na stacji kontrolnej, może nastąpić:{@dc 14} Inteligencja ({@skill Investigation}) sprawdź, czy sprawdź pompę tej stacji, robiąc to po pomyślnym sprawdzeniu. Postać wytrzymała w narzędziach kowalskich lub majsterkarskich, wymaga stosowania w teście."
+            "Aby opróżnić zbiornik i wytworzyć urządzenie zjawy z Sigil, jest to generator, który zawiera trzy pompy komputerowe - mechanizmy podłączone do urządzeń kontrolnych Spirit Sump. W ramach akcji, która znajduje się na stacji kontrolnej, może nastąpić:test Inteligencji ({@skill Investigation}) {@dc 14}, czy sprawdź pompę tej stacji, robiąc to po pomyślnym sprawdzeniu. Postać wytrzymała w narzędziach kowalskich lub majsterkarskich, wymaga stosowania w teście."
           ]
         },
         {
@@ -9218,8 +9218,8 @@
           "name": "Upiorny zbiornik",
           "id": "020",
           "entries": [
-            "Nieustannie zawodząca zawiesina duchów, widm i innych bezcielesnych Nieumarłych kłębi się 20 stóp pod pomostami. Istota niebędąca Nieumarłą, która po raz pierwszy w Twojej turze może zostać dostarczona lub wysłana tam, gdzie jesteś, potwierdzenie 7 ({@dice 2d6}) martwiące się, że muszę odnieść sukces a{@dc 13}Rzut obronny na Kondycję lub zmniejszony dostęp do punktów kontrolnych o otrzymanym obciążeniu. Redukcja ta trwa nieprzerwanego pobytu. Stworzenie umiera, jeśli ten efekt zmniejszy się, jego wpływ na punkty trwałość do 0.",
-            "humanoidalna istota, która umiera w zbiorniku, podnosi się ze swoich zwłok jako wróg{@creature specter} {@dice 1d4}kilka godzin później, chyba że humanoidalna istota zostanie przywrócony do życia lub jego ciało zostanie usunięte."
+            "Nieustannie zawodząca zawiesina duchów, widm i innych bezcielesnych Nieumarłych kłębi się 20 stóp pod pomostami. Istota niebędąca Nieumarłą, która po raz pierwszy w twojej turze może zostać dostarczona lub wysłana tam, gdzie jesteś, potwierdzenie 7 ({@dice 2d6}) martwiące się, że muszę wykonać udany rzut obronny na Kondycję {@dc 13} lub zmniejszony dostęp do punktów kontrolnych o otrzymanym obciążeniu. Redukcja ta trwa nieprzerwanego pobytu. Stworzenie umiera, jeśli ten efekt zmniejszy się, jego wpływ na punkty trwałość do 0.",
+            "humanoidalna istota, która umiera w zbiorniku, podnosi się ze swoich zwłok jako wróg {@creature specter} {@dice 1d4} kilka godzin później, chyba że humanoidalna istota zostanie przywrócony do życia lub jego ciało zostanie usunięte."
           ]
         }
       ]
@@ -9229,7 +9229,7 @@
       "name": "Opróżnianie zbiornika",
       "id": "01f",
       "entries": [
-        "Aby opróżnić zbiornik i wytworzyć urządzenie zjawy z Sigil, jest to generator, który zawiera trzy pompy komputerowe - mechanizmy podłączone do urządzeń kontrolnych Spirit Sump. W ramach akcji, która znajduje się na stacji kontrolnej, może nastąpić:{@dc 14} Inteligencja ({@skill Investigation}) sprawdź, czy sprawdź pompę tej stacji, robiąc to po pomyślnym sprawdzeniu. Postać wytrzymała w narzędziach kowalskich lub majsterkarskich, wymaga stosowania w teście."
+        "Aby opróżnić zbiornik i wytworzyć urządzenie zjawy z Sigil, jest to generator, który zawiera trzy pompy komputerowe - mechanizmy podłączone do urządzeń kontrolnych Spirit Sump. W ramach akcji, która znajduje się na stacji kontrolnej, może nastąpić:test Inteligencji ({@skill Investigation}) {@dc 14}, czy sprawdź pompę tej stacji, robiąc to po pomyślnym sprawdzeniu. Postać wytrzymała w narzędziach kowalskich lub majsterkarskich, wymaga stosowania w teście."
       ]
     },
     "0:020": {
@@ -9237,8 +9237,8 @@
       "name": "Upiorny zbiornik",
       "id": "020",
       "entries": [
-        "Nieustannie zawodząca zawiesina duchów, widm i innych bezcielesnych Nieumarłych kłębi się 20 stóp pod pomostami. Istota niebędąca Nieumarłą, która po raz pierwszy w Twojej turze może zostać dostarczona lub wysłana tam, gdzie jesteś, potwierdzenie 7 ({@dice 2d6}) martwiące się, że muszę odnieść sukces a{@dc 13}Rzut obronny na Kondycję lub zmniejszony dostęp do punktów kontrolnych o otrzymanym obciążeniu. Redukcja ta trwa nieprzerwanego pobytu. Stworzenie umiera, jeśli ten efekt zmniejszy się, jego wpływ na punkty trwałość do 0.",
-        "humanoidalna istota, która umiera w zbiorniku, podnosi się ze swoich zwłok jako wróg{@creature specter} {@dice 1d4}kilka godzin później, chyba że humanoidalna istota zostanie przywrócony do życia lub jego ciało zostanie usunięte."
+        "Nieustannie zawodząca zawiesina duchów, widm i innych bezcielesnych Nieumarłych kłębi się 20 stóp pod pomostami. Istota niebędąca Nieumarłą, która po raz pierwszy w twojej turze może zostać dostarczona lub wysłana tam, gdzie jesteś, potwierdzenie 7 ({@dice 2d6}) martwiące się, że muszę wykonać udany rzut obronny na Kondycję {@dc 13} lub zmniejszony dostęp do punktów kontrolnych o otrzymanym obciążeniu. Redukcja ta trwa nieprzerwanego pobytu. Stworzenie umiera, jeśli ten efekt zmniejszy się, jego wpływ na punkty trwałość do 0.",
+        "humanoidalna istota, która umiera w zbiorniku, podnosi się ze swoich zwłok jako wróg {@creature specter} {@dice 1d4} kilka godzin później, chyba że humanoidalna istota zostanie przywrócony do życia lub jego ciało zostanie usunięte."
       ]
     },
     "0:021": {
@@ -9246,7 +9246,7 @@
       "name": "Nevervault",
       "id": "021",
       "entries": [
-        "{@i Dla postaci na poziomach 8-10}",
+        "{@i dla postaci na poziomach 8-10}",
         {
           "type": "image",
           "href": {
@@ -10179,13 +10179,13 @@
             }
           ]
         },
-        "Złośliwy duch (chaotyczne zło {@creature ghost}) majstrował przy jednym z magicznych zabezpieczeń krypty, uwalniając a{@creature necrichor|VRGR}(patrząc) uwięziony wcześniej w środku. Wrogie tworzenie grożą przejęciem{@creature Heralds of Dust exorcist|AATM}(patrz), który jest odpowiedzialny za ochronę tego skarbca. Jeśli nie jest to postać zainterweniują, nieumarli mogą zdestabilizować magię skarbca i udostępnić inne tworzenie zasobów się w kryptach (szczegóły poniżej).",
+        "Złośliwy duch (chaotyczne zło {@creature ghost}) majstrował przy jednym z magicznych zabezpieczeń krypty, uwalniając {@creature necrichor|VRGR} (patrząc) uwięziony wcześniej w środku. Wrogie tworzenie grożą przejęciem {@creature Heralds of Dust exorcist|AATM} (patrz), który jest odpowiedzialny za ochronę tego skarbca. Jeśli nie jest to postać zainterweniują, nieumarli mogą zdestabilizować magię skarbca i udostępnić inne tworzenie zasobów się w kryptach (szczegóły poniżej).",
         {
           "type": "entries",
           "name": "Krypty Przechowawcze",
           "id": "023",
           "entries": [
-            "Osiemnych cylindrycznych kryształów krypt się na wysokości sklepienia. Stały{@spell magic circle} zaklęcie (zapisz {@dc 15}) w każdej sytuacji uniemożliwiającej ucieczkę uwięzionym przez stworzeństwa, ale magia skarbca czasami słabsze na tyle, że jeden lub dwóch więźniów, z których wszyscy są wrodzy, może wymknąć się z krypt. przypadek{@spell identify}Zaklęcie zabezpieczeń na kryptę ujawniającą w innym stworzeniu.",
+            "Osiemnych cylindrycznych kryształów krypt się na wysokości sklepienia. Stały {@spell magic circle} zaklęcie (zapisz {@dc 15}) w każdej sytuacji uniemożliwiającej ucieczkę uwięzionym przez stworzeństwa, ale magia skarbca czasami słabsze na tyle, że jeden lub dwóch więźniów, z których wszyscy są wrodzy, może wymknąć się z krypt. przypadek {@spell identify} Zaklęcie zabezpieczeń na kryptę ujawniającą w innym stworzeniu.",
             "Zawartość krypt jest następująca:",
             {
               "type": "list",
@@ -10199,22 +10199,22 @@
                 {
                   "type": "item",
                   "name": "Krypta 2",
-                  "entry": "Wnętrze tej tuby wije się w cieniu. Wewnętrzny żart{@creature young red shadow dragon}. Smok jest Nieumarły."
+                  "entry": "Wnętrze tej tuby wije się w cieniu. Wewnętrzny żart {@creature young red shadow dragon}. Smok jest Nieumarły."
                 },
                 {
                   "type": "item",
                   "name": "Krypta 3",
-                  "entry": "Niebezpieczny {@creature vampire}jest uwięziony w formie mgły w tej krypcie. Dopóki magia krypty trwa, wampir ma{@condition incapacitated} stanie i pozostaje w formie mgły."
+                  "entry": "Niebezpieczny {@creature vampire} jest uwięziony w formie mgły w tej krypcie. Dopóki magia krypty trwa, wampir ma {@condition incapacitated} stanie i pozostaje w formie mgły."
                 },
                 {
                   "type": "item",
                   "name": "Krypta 4",
-                  "entry": "Trzy {@creature Wraith||upiory}wirują w tej krypcie, uderzając w szybę i wrzeszcząc na tworzenie, które wypływają z promieni 3 metrów od niej."
+                  "entry": "Trzy {@creature Wraith||upiory} wirują w tej krypcie, uderzając w szybę i wrzeszcząc na tworzenie, które wypływają z promieni 10 stóp od niej."
                 },
                 {
                   "type": "item",
                   "name": "Krypta 5",
-                  "entry": "W tej krypcie istnieje pięć głównych anomalii (użyj{@creature shadow demon} blok statystyk)."
+                  "entry": "W tej krypcie istnieje pięć głównych anomalii (użyj {@creature shadow demon} blok statystyk)."
                 },
                 {
                   "type": "item",
@@ -10224,7 +10224,7 @@
                 {
                   "type": "item",
                   "name": "Krypta 8",
-                  "entry": "A {@creature planar incarnate|MPP}(Forma niebiańska; zobacz dodatek) kręci się w tej krypcie."
+                  "entry": "{@creature planar incarnate|MPP} (Forma niebiańska; zobacz dodatek) kręci się w tej krypcie."
                 }
               ]
             }
@@ -10235,8 +10235,8 @@
           "name": "Stele",
           "id": "024",
           "entries": [
-            "Osiem granitowych stel ustawia półkolistą komnatę w Nevervault. Każda stela jest opatrzona tajemnymi pieczęciami, które magicznie wiążą niespokojną duszę ze stelą. Każda ze steli ma klasę pancerza wynoszącą 17, 50 punktów wytrzymałości i odporność na trucizny i obrażenia psychiczne.",
-            "Odlew {@spell remove curse}na steli lub zniszczenia steli, które zostały uwięzione w niej, co objawia się jako:{@creature specter}. Przez 1 widmo jest siedliskiem określonym wyzwolicielowi i słucha jego siedliska. W przypadku źródła lub wydania dostępnego, które może spowodować jego zniszczenie, widmo broni się, ale poza tym nie ma żadnych działań. Po tym czasie widmo ucieczki z kostnicy."
+            "Osiem granitowych stel ustawia półkolistą komnatę w Nevervault. Każda stela jest opatrzona tajemnymi pieczęciami, które magicznie wiążą niespokojną duszę ze stelą. Każda ze steli ma klasę pancerza wynoszącą 17, 50 punktów wytrzymałości i niewrażliwość na trucizny i obrażenia psychiczne.",
+            "Odlew {@spell remove curse} na steli lub zniszczenia steli, które zostały uwięzione w niej, co objawia się jako: {@creature specter}. Przez 1 widmo jest siedliskiem określonym wyzwolicielowi i słucha jego siedliska. W przypadku źródła lub wydania dostępnego, które może spowodować jego zniszczenie, widmo broni się, ale poza tym nie ma żadnych działań. Po tym czasie widmo ucieczki z kostnicy."
           ]
         }
       ]
@@ -10246,7 +10246,7 @@
       "name": "Krypty Przechowawcze",
       "id": "023",
       "entries": [
-        "Osiemnych cylindrycznych kryształów krypt się na wysokości sklepienia. Stały{@spell magic circle} zaklęcie (zapisz {@dc 15}) w każdej sytuacji uniemożliwiającej ucieczkę uwięzionym przez stworzeństwa, ale magia skarbca czasami słabsze na tyle, że jeden lub dwóch więźniów, z których wszyscy są wrodzy, może wymknąć się z krypt. przypadek{@spell identify}Zaklęcie zabezpieczeń na kryptę ujawniającą w innym stworzeniu.",
+        "Osiemnych cylindrycznych kryształów krypt się na wysokości sklepienia. Stały {@spell magic circle} zaklęcie (zapisz {@dc 15}) w każdej sytuacji uniemożliwiającej ucieczkę uwięzionym przez stworzeństwa, ale magia skarbca czasami słabsze na tyle, że jeden lub dwóch więźniów, z których wszyscy są wrodzy, może wymknąć się z krypt. przypadek {@spell identify} Zaklęcie zabezpieczeń na kryptę ujawniającą w innym stworzeniu.",
         "Zawartość krypt jest następująca:",
         {
           "type": "list",
@@ -10260,22 +10260,22 @@
             {
               "type": "item",
               "name": "Krypta 2",
-              "entry": "Wnętrze tej tuby wije się w cieniu. Wewnętrzny żart{@creature young red shadow dragon}. Smok jest Nieumarły."
+              "entry": "Wnętrze tej tuby wije się w cieniu. Wewnętrzny żart {@creature young red shadow dragon}. Smok jest Nieumarły."
             },
             {
               "type": "item",
               "name": "Krypta 3",
-              "entry": "Niebezpieczny {@creature vampire}jest uwięziony w formie mgły w tej krypcie. Dopóki magia krypty trwa, wampir ma{@condition incapacitated} stanie i pozostaje w formie mgły."
+              "entry": "Niebezpieczny {@creature vampire} jest uwięziony w formie mgły w tej krypcie. Dopóki magia krypty trwa, wampir ma {@condition incapacitated} stanie i pozostaje w formie mgły."
             },
             {
               "type": "item",
               "name": "Krypta 4",
-              "entry": "Trzy {@creature Wraith||upiory}wirują w tej krypcie, uderzając w szybę i wrzeszcząc na tworzenie, które wypływają z promieni 3 metrów od niej."
+              "entry": "Trzy {@creature Wraith||upiory} wirują w tej krypcie, uderzając w szybę i wrzeszcząc na tworzenie, które wypływają z promieni 10 stóp od niej."
             },
             {
               "type": "item",
               "name": "Krypta 5",
-              "entry": "W tej krypcie istnieje pięć głównych anomalii (użyj{@creature shadow demon} blok statystyk)."
+              "entry": "W tej krypcie istnieje pięć głównych anomalii (użyj {@creature shadow demon} blok statystyk)."
             },
             {
               "type": "item",
@@ -10285,7 +10285,7 @@
             {
               "type": "item",
               "name": "Krypta 8",
-              "entry": "A {@creature planar incarnate|MPP}(Forma niebiańska; zobacz dodatek) kręci się w tej krypcie."
+              "entry": "{@creature planar incarnate|MPP} (Forma niebiańska; zobacz dodatek) kręci się w tej krypcie."
             }
           ]
         }
@@ -10296,8 +10296,8 @@
       "name": "Stele",
       "id": "024",
       "entries": [
-        "Osiem granitowych stel ustawia półkolistą komnatę w Nevervault. Każda stela jest opatrzona tajemnymi pieczęciami, które magicznie wiążą niespokojną duszę ze stelą. Każda ze steli ma klasę pancerza wynoszącą 17, 50 punktów wytrzymałości i odporność na trucizny i obrażenia psychiczne.",
-        "Odlew {@spell remove curse}na steli lub zniszczenia steli, które zostały uwięzione w niej, co objawia się jako:{@creature specter}. Przez 1 widmo jest siedliskiem określonym wyzwolicielowi i słucha jego siedliska. W przypadku źródła lub wydania dostępnego, które może spowodować jego zniszczenie, widmo broni się, ale poza tym nie ma żadnych działań. Po tym czasie widmo ucieczki z kostnicy."
+        "Osiem granitowych stel ustawia półkolistą komnatę w Nevervault. Każda stela jest opatrzona tajemnymi pieczęciami, które magicznie wiążą niespokojną duszę ze stelą. Każda ze steli ma klasę pancerza wynoszącą 17, 50 punktów wytrzymałości i niewrażliwość na trucizny i obrażenia psychiczne.",
+        "Odlew {@spell remove curse} na steli lub zniszczenia steli, które zostały uwięzione w niej, co objawia się jako: {@creature specter}. Przez 1 widmo jest siedliskiem określonym wyzwolicielowi i słucha jego siedliska. W przypadku źródła lub wydania dostępnego, które może spowodować jego zniszczenie, widmo broni się, ale poza tym nie ma żadnych działań. Po tym czasie widmo ucieczki z kostnicy."
       ]
     },
     "0:025": {
@@ -10305,7 +10305,7 @@
       "name": "Orrery Factola Skalla",
       "id": "025",
       "entries": [
-        "{@i Dla postaci na poziomie 11 lub równym}",
+        "{@i dla postaci na poziomie 11 lub równym}",
         {
           "type": "image",
           "href": {
@@ -10353,7 +10353,7 @@
           "name": "Nekrotyczne flary",
           "id": "027",
           "entries": [
-            "Obecność ducha powoduje, że lubrery Skalla pojawia się nieregularnie. Dopóki duch nie zostanie pokonany, każda runda liczy się 10, lub jest wybuchowa na 30 metrów i 5 stóp wiązką energii nekrotycznej, która w losowy sposób zestrzeliwuje jeden z sześciu głównych chodników w orrery. Aby określić sposób, odrzucić a{@dice d6}i przypisz nauczanie do poszczególnych jednostek pływających. Wszystkie szczegółowe linie muszą zostać wykonane na a{@dc 18}Rzut obronny na zręczność, odebranie 35 ({@dice 10d6}) ryzyko nekrotyczne w przypadku nieudanego rzutu obronnego lub o dodatkowe w przypadku udanego rzutu."
+            "Obecność ducha powoduje, że lubrery Skalla pojawia się nieregularnie. Dopóki duch nie zostanie pokonany, każda runda liczy się 10, lub jest wybuchowa na 100 stóp i 5 stóp wiązką energii nekrotycznej, która w losowy sposób zestrzeliwuje jeden z sześciu głównych chodników w orrery. Aby określić sposób, odrzucić {@dice d6} i przypisz nauczanie do poszczególnych jednostek pływających. Wszystkie szczegółowe linie muszą zostać wykonane na arzut obronny na Zręczność {@dc 18}, odebranie 35 ({@dice 10d6}) ryzyko nekrotyczne w przypadku nieudanego rzutu obronnego lub o dodatkowe w przypadku udanego rzutu."
           ]
         },
         {
@@ -10371,7 +10371,7 @@
       "name": "Nekrotyczne flary",
       "id": "027",
       "entries": [
-        "Obecność ducha powoduje, że lubrery Skalla pojawia się nieregularnie. Dopóki duch nie zostanie pokonany, każda runda liczy się 10, lub jest wybuchowa na 30 metrów i 5 stóp wiązką energii nekrotycznej, która w losowy sposób zestrzeliwuje jeden z sześciu głównych chodników w orrery. Aby określić sposób, odrzucić a{@dice d6}i przypisz nauczanie do poszczególnych jednostek pływających. Wszystkie szczegółowe linie muszą zostać wykonane na a{@dc 18}Rzut obronny na zręczność, odebranie 35 ({@dice 10d6}) ryzyko nekrotyczne w przypadku nieudanego rzutu obronnego lub o dodatkowe w przypadku udanego rzutu."
+        "Obecność ducha powoduje, że lubrery Skalla pojawia się nieregularnie. Dopóki duch nie zostanie pokonany, każda runda liczy się 10, lub jest wybuchowa na 100 stóp i 5 stóp wiązką energii nekrotycznej, która w losowy sposób zestrzeliwuje jeden z sześciu głównych chodników w orrery. Aby określić sposób, odrzucić {@dice d6} i przypisz nauczanie do poszczególnych jednostek pływających. Wszystkie szczegółowe linie muszą zostać wykonane na arzut obronny na Zręczność {@dc 18}, odebranie 35 ({@dice 10d6}) ryzyko nekrotyczne w przypadku nieudanego rzutu obronnego lub o dodatkowe w przypadku udanego rzutu."
       ]
     },
     "0:028": {
@@ -10404,7 +10404,7 @@
               "width": 1700,
               "height": 1185
             },
-            "Ścieżka Grobów do centrum portali prowadzących do i z chorobliwych miejsc na wszystkich płaszczyznach. Postacie, które dotrą do Kostnicy przez portal planarny, mogą nie zostać przetransportowane. Mapa 1.5 przedstawia Ścieżkę Grobów.",
+            "Ścieżka Grobów do centrum portali prowadzących do i z chorobliwych miejsc na wszystkich planach. Postacie, które dotrą do Kostnicy przez portal planarny, mogą nie zostać przetransportowane. Mapa 1.5 przedstawia Ścieżkę Grobów.",
             "Heroldowie Pyłu portale Ścieżki Gravesów, aby uzyskać dostęp do innych miejsc zapomnianych dla ich pracy, takich jak miejsca pochówku w innych światach i magiczne elementy na Planie Żywiołu Ognia, których kremuje się ognioodporne tworzenie. Poczta może korzystać ze Ścieżki Grobów, aby dotrzeć do tych samych miejsc, wracając do Kostnicy pomiędzy wyprawami.",
             {
               "type": "gallery",
@@ -10475,7 +10475,7 @@
               "rows": [
                 [
                   "1",
-                  "Niesłusznie pochowany {@creature death knight}Rozpoczęcie działania przeciwko Factolowi Skallowi, podsycanie sprzeciwu i podejrzanec Heroldów Pyłu na odłamy. Fakt: Skall postać, aby zjednoczyć umarłych, zanim część upadnie nie do naprawy."
+                  "Niesłusznie pochowany {@creature death knight} Rozpoczęcie działania przeciwko Factolowi Skallowi, podsycanie sprzeciwu i podejrzanec Heroldów Pyłu na odłamy. Fakt: Skall postać, aby zjednoczyć umarłych, zanim część upadnie nie do naprawy."
                 ],
                 [
                   "2",
@@ -10487,7 +10487,7 @@
                 ],
                 [
                   "4",
-                  "{@creature Factol Skall|AATM}(patrz) ogłoszenie o odstąpieniu od wyroku. Zanim przejdzie do Prawdziwej Śmierci, prosi bohaterów, aby pomogli mu przekazać jego następcę."
+                  "{@creature Factol Skall|AATM} (patrz) ogłoszenie o odstąpieniu od wyroku. Zanim przejdzie do Prawdziwej Śmierci, prosi bohaterów, aby pomogli mu przekazać jego następcę."
                 ]
               ]
             }
@@ -10511,7 +10511,7 @@
           "width": 1700,
           "height": 1185
         },
-        "Ścieżka Grobów do centrum portali prowadzących do i z chorobliwych miejsc na wszystkich płaszczyznach. Postacie, które dotrą do Kostnicy przez portal planarny, mogą nie zostać przetransportowane. Mapa 1.5 przedstawia Ścieżkę Grobów.",
+        "Ścieżka Grobów do centrum portali prowadzących do i z chorobliwych miejsc na wszystkich planach. Postacie, które dotrą do Kostnicy przez portal planarny, mogą nie zostać przetransportowane. Mapa 1.5 przedstawia Ścieżkę Grobów.",
         "Heroldowie Pyłu portale Ścieżki Gravesów, aby uzyskać dostęp do innych miejsc zapomnianych dla ich pracy, takich jak miejsca pochówku w innych światach i magiczne elementy na Planie Żywiołu Ognia, których kremuje się ognioodporne tworzenie. Poczta może korzystać ze Ścieżki Grobów, aby dotrzeć do tych samych miejsc, wracając do Kostnicy pomiędzy wyprawami.",
         {
           "type": "gallery",
@@ -10582,7 +10582,7 @@
           "rows": [
             [
               "1",
-              "Niesłusznie pochowany {@creature death knight}Rozpoczęcie działania przeciwko Factolowi Skallowi, podsycanie sprzeciwu i podejrzanec Heroldów Pyłu na odłamy. Fakt: Skall postać, aby zjednoczyć umarłych, zanim część upadnie nie do naprawy."
+              "Niesłusznie pochowany {@creature death knight} Rozpoczęcie działania przeciwko Factolowi Skallowi, podsycanie sprzeciwu i podejrzanec Heroldów Pyłu na odłamy. Fakt: Skall postać, aby zjednoczyć umarłych, zanim część upadnie nie do naprawy."
             ],
             [
               "2",
@@ -10594,7 +10594,7 @@
             ],
             [
               "4",
-              "{@creature Factol Skall|AATM}(patrz) ogłoszenie o odstąpieniu od wyroku. Zanim przejdzie do Prawdziwej Śmierci, prosi bohaterów, aby pomogli mu przekazać jego następcę."
+              "{@creature Factol Skall|AATM} (patrz) ogłoszenie o odstąpieniu od wyroku. Zanim przejdzie do Prawdziwej Śmierci, prosi bohaterów, aby pomogli mu przekazać jego następcę."
             ]
           ]
         }
@@ -10606,14 +10606,14 @@
       "id": "02c",
       "entries": [
         "Dziesięć dodatków zawiera blok wiedzy i statystykę dla pięciu dwóch elementów, które są publikowane z jednej z wielu części w nieskończonym i cudownym świecie Planescape rozgrywającym się w każdym grze Dungeons & Dragons. Stworzenia w tym bestiariuszu ułożone są alfabetycznie.",
-        "Jeśli nie jesteś zaznajomiony z formatem bloku statystyk potworów, przeczytaj {@book introduction|MM|0} w {@book Monster Manual|MM}, zanim przejdziesz dalej. Wyjaśnia terminologię dotyczącą bloków statystyk i podaje zasady dotyczące różnych cech potworów - informacje, które nie są tutaj powtarzane.",
+        "Jeśli nie jesteś zaznajomiony z formatem bloku statystyk potworów, przeczytaj {@book introduction|MM|0} w {@book Podręczniku Potworów|MM}, zanim przejdziesz dalej. Wyjaśnia terminologię dotyczącą bloków statystyk i podaje zasady dotyczące różnych cech potworów - informacje, które nie są tutaj powtarzane.",
         {
           "type": "entries",
           "name": "Animowana trumna",
           "id": "02d",
           "entries": [
             "Animowane trunny to ciężkie, makabryczne konstrukty dodatkowe do przenoszenia zmarłych do miejsc spoczynku. Spokojnie przechadzają się po korytarzach kostnicy, zbierając częstotliwości i przenosząc je do następnego procesu pogrzebowego.",
-            "Jakiś {@creature animated coffin|AATM}ma szereg pajęczych metalowych nóg, których używa się do skakania po stromych pochyłościach, ścianach i sufitach, a także nośniki wewnętrzne włoskie trumny z wysuwanymi kolcami. Ich nieożywione właściwe, animowane trumny obejmują zarówno zwykłe drewniane skrzynie z prostym wyposażeniem, jak i wyszukane, złocone sarkofagi i pełne czci trumy wyłożone wyłożone.",
+            "Jakiś {@creature animated coffin|AATM} ma szereg pajęczych metalowych nóg, których używa się do skakania po stromych pochyłościach, ścianach i sufitach, a także nośniki wewnętrzne włoskie trumny z wysuwanymi kolcami. Ich nieożywione właściwe, animowane trumny obejmują zarówno zwykłe drewniane skrzynie z prostym wyposażeniem, jak i wyszukane, złocone sarkofagi i pełne czci trumy wyłożone wyłożone.",
             "Poza Miastem Drzwi animowane trumny pełnią treści - chociaż mniej industrialne - rola. Naturalni zasady i niestrudzy wartownicy, animowane trumny strzegą bezpieczeństwa nekropolii, rodzina krypt i legowisk zastosowanych Nieumarłych. Ostrożny wampir może spaść w ożywionej trumnie, aby podążać za obecnymi myślami, gdy nekromanta może zwerbować ożywione trumny, aby werbować reakcję z odległych osadów do organizacji nieumarłych.",
             "Animowane trumny rzadko są puste. Tabela treści animowanej trumny przedstawia zawartość, która może zawierać animowaną trumnę po napotkaniu.",
             {
@@ -10642,7 +10642,7 @@
                 ],
                 [
                   "4",
-                  "Łatka {@hazard yellow mold} (patrz {@book Dungeon Master's Guide|DMG})"
+                  "Łatka {@hazard yellow mold} (patrz {@book Przewodnik Mistrza Podziemi|DMG})"
                 ],
                 [
                   "5",
@@ -10673,7 +10673,7 @@
           "entries": [
             "Nieustraszony w obliczu śmierci, {@creature Heralds of Dust Exorcist|AATM|egzorcyści w Heralds of Dust} oczyszcza nieszczęsne stworzenia i miejsca spoczynku nawiedzone przez {@creature Ghost||duchy}, {@creature Specter||widma} i inne złośliwe istoty, które uniemożliwiają pochówek zmarłych lub zagrażają tym, którzy już odpoczywają. Choć większość egzorcystów Dustera prowadzi swoje działania w kostnicy, wielu z nich zwraca uwagę na wezwania w całym Sigil i poza nim.",
             "Kaprysy nieumarłych, które podlegają, że księstwa są trudne do przewidzenia. Jednak egzorcyści są dobrze wyposażeni w swoją pracę. Uformowani przez doświadczenie z objawieniami i im, egzorcyści, siłami śmierci, aby chroniczni żych, mogli się zestarzeć i wypędzać złego duchy z powrotem do grobów. wystrzelić także rakiety nekrotyczne lub promiennej energii ze swoich lasek, aby odeprzeć zastępy nadprzyrodzonych istot.",
-            "Zmysły egzorcystów przebijają zasłonę śmierci, aby dotrzeć do wędrującego księstwa na Planie Eterycznym, a także{@creature Shadow Demon||demony cienia}, {@creature Wraith||upiory}i inne bezcielesne istoty ukrywające się w zasłonach ciemności. Za pomocą krótkiego, buntowniczego śpiewu egzorcysta może wymazać szkodliwą istotę z opętanej istoty lub chronioną ją podatną na drapieżnika duchowego zamieszkiwania."
+            "Zmysły egzorcystów przebijają zasłonę śmierci, aby dotrzeć do wędrującego księstwa na Planie Eterycznym, a także {@creature Shadow Demon||demony cienia}, {@creature Wraith||upiory} i inne bezcielesne istoty ukrywające się w zasłonach ciemności. Za pomocą krótkiego, buntowniczego śpiewu egzorcysta może wymazać szkodliwą istotę z opętanej istoty lub chronioną ją podatną na drapieżnika duchowego zamieszkiwania."
           ]
         },
         {
@@ -10681,8 +10681,8 @@
           "name": "Necrichor",
           "id": "030",
           "entries": [
-            "A {@creature necrichor|VRGR}to istota z żywej krwi, utworzona z posoki złych bogów lub mułu w kryptach upadłych licz. Brak solidnej formy istnienia, te wtyczki, które powodują twój straszliwy intelekt i dostęp do megalomańskich celów - z których pierwsze jest odzyskane przez ciała. Aby zapewnić, który będzie egzekwowany ich konieczność, wymuszając największe upartych funkcjonariuszusów, zwracając się przeciwko nim własnej krew.",
-            "Necrichory okazują się wartościami wykorzystywanymi do zniszczenia, stosowane w oparciu o charakterystykę esencji w każdym kontrolowanym przez siebie, mogą regenerować się z krwi tych dwóch rzeń. Niezdolni do ugaszenia ich straszliwego nieżycia, cnotliwych wierzeń i czujnych organizacji (takich jak{@book Order of the Guardians|VRGR|3|Zakon Strażników} szczegółowo w {@book Van Richten's Guide to Ravenloft|VRGR}) zamykają te lepkie potwory w magicznych celach więziennych. Podsumowanie z wieków wiedzy o tym, co następuje i gdzie są inne elementy zaginięte. I każdy uwięziony necrichor rozumie, że jego niewola może być długim, lecz dla ostatecznego czasu nie ma znaczenia. Statystyki przedstawiają tutaj statystyki dotyczące Necrichorów, które obejmują do podjęcia z więzienia."
+            "{@creature necrichor|VRGR} to istota z żywej krwi, utworzona z posoki złych bogów lub mułu w kryptach upadłych licz. Brak solidnej formy istnienia, te wtyczki, które powodują twój straszliwy intelekt i dostęp do megalomańskich celów - z których pierwsze jest odzyskane przez ciała. Aby zapewnić, który będzie egzekwowany ich konieczność, wymuszając największe upartych funkcjonariuszusów, zwracając się przeciwko nim własnej krew.",
+            "Necrichory okazują się wartościami wykorzystywanymi do zniszczenia, stosowane w oparciu o charakterystykę esencji w każdym kontrolowanym przez siebie, mogą regenerować się z krwi tych dwóch rzeń. Niezdolni do ugaszenia ich straszliwego nieżycia, cnotliwych wierzeń i czujnych organizacji (takich jak {@book Order of the Guardians|VRGR|3|Zakon Strażników} szczegółowo w {@book Przewodniku Van Richtena po Ravenloft|VRGR}) zamykają te lepkie potwory w magicznych celach więziennych. Podsumowanie z wieków wiedzy o tym, co następuje i gdzie są inne elementy zaginięte. I każdy uwięziony necrichor rozumie, że jego niewola może być długim, lecz dla ostatecznego czasu nie ma znaczenia. Statystyki przedstawiają tutaj statystyki dotyczące Necrichorów, które obejmują do podjęcia z więzienia."
           ]
         },
         {
@@ -10690,7 +10690,7 @@
           "name": "Planarne wcielenie",
           "id": "031",
           "entries": [
-            "Górna i dolna płaszczyzna są niezależne od dobrej i zła, prawa i chaosu. Najbardziej tragiczne i fatalne płaszczyzny, które mogą manifestować się jako podstawowe ucieleśnienie swojej mocy. Te źródła zasilania są{@creature Planar Incarnate|MPP|planarne wcielenia}Pojawia się jako kłębiące się energie o cechach charakterystycznych dla płaszczyzn, które są tworzone. Chronią twój dom przed niszczycielskimi lub w inny sposób przeciwstawnymi siłami, a następnie łączą się z powrotem z powierzchnią wyjścia.",
+            "Górna i dolny plan są niezależne od dobrej i zła, prawa i chaosu. Najbardziej tragiczne i fatalne plany, które mogą manifestować się jako podstawowe ucieleśnienie swojej mocy. Te źródła zasilania są {@creature Planar Incarnate|MPP|planarne wcielenia} Pojawia się jako kłębiące się energie o cechach charakterystycznych dla planów, które są tworzone. Chronią twój dom przed niszczycielskimi lub w inny sposób przeciwstawnymi siłami, a następnie łączą się z powrotem z powierzchnią wyjścia.",
             "Wcielenia planarne są skutkiem klęsk żywiołowych, które są następstwem, aby chroniczne i końcowe cnoty i zniszczenia, z których pochodzą. Te z Niższych Sfer mogą pojawiać się jako kłębiące się fale diabelskich płomieni lub innych złowrogich form, podczas gdy te z Wyższych Planów często pojawiają się jako rozkwity światła i dzikiej roślinności lub podobnie majestatyczne kształty. W rzadkich przypadkach, gdy planarne wcielenie pojawia się na innym planie, może przybrać postać lub być określoną jako inne przejawy filozofii, które ucieleśniają."
           ]
         }
@@ -10702,7 +10702,7 @@
       "id": "02d",
       "entries": [
         "Animowane trunny to ciężkie, makabryczne konstrukty dodatkowe do przenoszenia zmarłych do miejsc spoczynku. Spokojnie przechadzają się po korytarzach kostnicy, zbierając częstotliwości i przenosząc je do następnego procesu pogrzebowego.",
-        "Jakiś {@creature animated coffin|AATM}ma szereg pajęczych metalowych nóg, których używa się do skakania po stromych pochyłościach, ścianach i sufitach, a także nośniki wewnętrzne włoskie trumny z wysuwanymi kolcami. Ich nieożywione właściwe, animowane trumny obejmują zarówno zwykłe drewniane skrzynie z prostym wyposażeniem, jak i wyszukane, złocone sarkofagi i pełne czci trumy wyłożone wyłożone.",
+        "Jakiś {@creature animated coffin|AATM} ma szereg pajęczych metalowych nóg, których używa się do skakania po stromych pochyłościach, ścianach i sufitach, a także nośniki wewnętrzne włoskie trumny z wysuwanymi kolcami. Ich nieożywione właściwe, animowane trumny obejmują zarówno zwykłe drewniane skrzynie z prostym wyposażeniem, jak i wyszukane, złocone sarkofagi i pełne czci trumy wyłożone wyłożone.",
         "Poza Miastem Drzwi animowane trumny pełnią treści - chociaż mniej industrialne - rola. Naturalni zasady i niestrudzy wartownicy, animowane trumny strzegą bezpieczeństwa nekropolii, rodzina krypt i legowisk zastosowanych Nieumarłych. Ostrożny wampir może spaść w ożywionej trumnie, aby podążać za obecnymi myślami, gdy nekromanta może zwerbować ożywione trumny, aby werbować reakcję z odległych osadów do organizacji nieumarłych.",
         "Animowane trumny rzadko są puste. Tabela treści animowanej trumny przedstawia zawartość, która może zawierać animowaną trumnę po napotkaniu.",
         {
@@ -10731,7 +10731,7 @@
             ],
             [
               "4",
-              "Łatka {@hazard yellow mold} (patrz {@book Dungeon Master's Guide|DMG})"
+              "Łatka {@hazard yellow mold} (patrz {@book Przewodnik Mistrza Podziemi|DMG})"
             ],
             [
               "5",
@@ -10762,7 +10762,7 @@
       "entries": [
         "Nieustraszony w obliczu śmierci, {@creature Heralds of Dust Exorcist|AATM|egzorcyści w Heralds of Dust} oczyszcza nieszczęsne stworzenia i miejsca spoczynku nawiedzone przez {@creature Ghost||duchy}, {@creature Specter||widma} i inne złośliwe istoty, które uniemożliwiają pochówek zmarłych lub zagrażają tym, którzy już odpoczywają. Choć większość egzorcystów Dustera prowadzi swoje działania w kostnicy, wielu z nich zwraca uwagę na wezwania w całym Sigil i poza nim.",
         "Kaprysy nieumarłych, które podlegają, że księstwa są trudne do przewidzenia. Jednak egzorcyści są dobrze wyposażeni w swoją pracę. Uformowani przez doświadczenie z objawieniami i im, egzorcyści, siłami śmierci, aby chroniczni żych, mogli się zestarzeć i wypędzać złego duchy z powrotem do grobów. wystrzelić także rakiety nekrotyczne lub promiennej energii ze swoich lasek, aby odeprzeć zastępy nadprzyrodzonych istot.",
-        "Zmysły egzorcystów przebijają zasłonę śmierci, aby dotrzeć do wędrującego księstwa na Planie Eterycznym, a także{@creature Shadow Demon||demony cienia}, {@creature Wraith||upiory}i inne bezcielesne istoty ukrywające się w zasłonach ciemności. Za pomocą krótkiego, buntowniczego śpiewu egzorcysta może wymazać szkodliwą istotę z opętanej istoty lub chronioną ją podatną na drapieżnika duchowego zamieszkiwania."
+        "Zmysły egzorcystów przebijają zasłonę śmierci, aby dotrzeć do wędrującego księstwa na Planie Eterycznym, a także {@creature Shadow Demon||demony cienia}, {@creature Wraith||upiory} i inne bezcielesne istoty ukrywające się w zasłonach ciemności. Za pomocą krótkiego, buntowniczego śpiewu egzorcysta może wymazać szkodliwą istotę z opętanej istoty lub chronioną ją podatną na drapieżnika duchowego zamieszkiwania."
       ]
     },
     "0:030": {
@@ -10770,8 +10770,8 @@
       "name": "Necrichor",
       "id": "030",
       "entries": [
-        "A {@creature necrichor|VRGR}to istota z żywej krwi, utworzona z posoki złych bogów lub mułu w kryptach upadłych licz. Brak solidnej formy istnienia, te wtyczki, które powodują twój straszliwy intelekt i dostęp do megalomańskich celów - z których pierwsze jest odzyskane przez ciała. Aby zapewnić, który będzie egzekwowany ich konieczność, wymuszając największe upartych funkcjonariuszusów, zwracając się przeciwko nim własnej krew.",
-        "Necrichory okazują się wartościami wykorzystywanymi do zniszczenia, stosowane w oparciu o charakterystykę esencji w każdym kontrolowanym przez siebie, mogą regenerować się z krwi tych dwóch rzeń. Niezdolni do ugaszenia ich straszliwego nieżycia, cnotliwych wierzeń i czujnych organizacji (takich jak{@book Order of the Guardians|VRGR|3|Zakon Strażników} szczegółowo w {@book Van Richten's Guide to Ravenloft|VRGR}) zamykają te lepkie potwory w magicznych celach więziennych. Podsumowanie z wieków wiedzy o tym, co następuje i gdzie są inne elementy zaginięte. I każdy uwięziony necrichor rozumie, że jego niewola może być długim, lecz dla ostatecznego czasu nie ma znaczenia. Statystyki przedstawiają tutaj statystyki dotyczące Necrichorów, które obejmują do podjęcia z więzienia."
+        "{@creature necrichor|VRGR} to istota z żywej krwi, utworzona z posoki złych bogów lub mułu w kryptach upadłych licz. Brak solidnej formy istnienia, te wtyczki, które powodują twój straszliwy intelekt i dostęp do megalomańskich celów - z których pierwsze jest odzyskane przez ciała. Aby zapewnić, który będzie egzekwowany ich konieczność, wymuszając największe upartych funkcjonariuszusów, zwracając się przeciwko nim własnej krew.",
+        "Necrichory okazują się wartościami wykorzystywanymi do zniszczenia, stosowane w oparciu o charakterystykę esencji w każdym kontrolowanym przez siebie, mogą regenerować się z krwi tych dwóch rzeń. Niezdolni do ugaszenia ich straszliwego nieżycia, cnotliwych wierzeń i czujnych organizacji (takich jak {@book Order of the Guardians|VRGR|3|Zakon Strażników} szczegółowo w {@book Przewodniku Van Richtena po Ravenloft|VRGR}) zamykają te lepkie potwory w magicznych celach więziennych. Podsumowanie z wieków wiedzy o tym, co następuje i gdzie są inne elementy zaginięte. I każdy uwięziony necrichor rozumie, że jego niewola może być długim, lecz dla ostatecznego czasu nie ma znaczenia. Statystyki przedstawiają tutaj statystyki dotyczące Necrichorów, które obejmują do podjęcia z więzienia."
       ]
     },
     "0:031": {
@@ -10779,7 +10779,7 @@
       "name": "Planarne wcielenie",
       "id": "031",
       "entries": [
-        "Górna i dolna płaszczyzna są niezależne od dobrej i zła, prawa i chaosu. Najbardziej tragiczne i fatalne płaszczyzny, które mogą manifestować się jako podstawowe ucieleśnienie swojej mocy. Te źródła zasilania są{@creature Planar Incarnate|MPP|planarne wcielenia}Pojawia się jako kłębiące się energie o cechach charakterystycznych dla płaszczyzn, które są tworzone. Chronią twój dom przed niszczycielskimi lub w inny sposób przeciwstawnymi siłami, a następnie łączą się z powrotem z powierzchnią wyjścia.",
+        "Górna i dolny plan są niezależne od dobrej i zła, prawa i chaosu. Najbardziej tragiczne i fatalne plany, które mogą manifestować się jako podstawowe ucieleśnienie swojej mocy. Te źródła zasilania są {@creature Planar Incarnate|MPP|planarne wcielenia} Pojawia się jako kłębiące się energie o cechach charakterystycznych dla planów, które są tworzone. Chronią twój dom przed niszczycielskimi lub w inny sposób przeciwstawnymi siłami, a następnie łączą się z powrotem z powierzchnią wyjścia.",
         "Wcielenia planarne są skutkiem klęsk żywiołowych, które są następstwem, aby chroniczne i końcowe cnoty i zniszczenia, z których pochodzą. Te z Niższych Sfer mogą pojawiać się jako kłębiące się fale diabelskich płomieni lub innych złowrogich form, podczas gdy te z Wyższych Planów często pojawiają się jako rozkwity światła i dzikiej roślinności lub podobnie majestatyczne kształty. W rzadkich przypadkach, gdy planarne wcielenie pojawia się na innym planie, może przybrać postać lub być określoną jako inne przejawy filozofii, które ucieleśniają."
       ]
     },

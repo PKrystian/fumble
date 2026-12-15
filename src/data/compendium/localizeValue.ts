@@ -15,7 +15,7 @@ const POLISH_VALUES: Record<string, Record<string, string>> = {
     Wisdom: 'Mądrość',
   },
   alignment: {
-    'Any Alignment': 'Dowolne nastawienie',
+    'Any Alignment': 'Dowolny charakter',
     'Chaotic Evil': 'Chaotyczny Zły',
     'Chaotic Good': 'Chaotyczny Dobry',
     'Chaotic Neutral': 'Chaotyczny Neutralny',
@@ -25,9 +25,9 @@ const POLISH_VALUES: Record<string, Record<string, string>> = {
     Neutral: 'Neutralny',
     'Neutral Evil': 'Neutralny Zły',
     'Neutral Good': 'Neutralny Dobry',
-    Unaligned: 'Niezestrojony',
-    "as the eidolon's alignment": 'Zgodnie z nastawieniem eidolona',
-    "host's alignment": 'Nastawienie gospodarza',
+    Unaligned: 'Bez charakteru',
+    "as the eidolon's alignment": 'Zgodnie z charakterem eidolona',
+    "host's alignment": 'Charakter gospodarza',
     'chaotic silly': 'Chaotyczne figlarne',
     'chaotic sticky': 'Chaotyczne lepkie',
     'lawful grumpy': 'Praworządne marudne',
@@ -483,8 +483,8 @@ const POLISH_LANGUAGE_NAMES: Record<string, string> = {
   Draconic: 'Smoczy',
   Dwarvish: 'Krasnoludzki',
   Elvish: 'Elficki',
-  Giant: 'Gigantów',
-  Gianta: 'Gigantów',
+  Giant: 'Olbrzymi',
+  Gianta: 'Olbrzymi',
   Gnomish: 'Gnomi',
   Gnome: 'Gnomi',
   Gnom: 'Gnomi',
@@ -526,11 +526,11 @@ const POLISH_LANGUAGE_NAMES: Record<string, string> = {
   Goblinski: 'Gobliński',
   Goblinowy: 'Gobliński',
   Goblinie: 'Gobliński',
-  Gigancki: 'Gigantów',
-  Gigant: 'Gigantów',
-  Olbrzymi: 'Gigantów',
-  Gigantyczny: 'Gigantów',
-  Gigantyczna: 'Gigantów',
+  Gigancki: 'Olbrzymi',
+  Gigant: 'Olbrzymi',
+  Olbrzymi: 'Olbrzymi',
+  Gigantyczny: 'Olbrzymi',
+  Gigantyczna: 'Olbrzymi',
   Infernalny: 'Piekielny',
   Druidzki: 'Druidyczny',
   Druidyzm: 'Druidyczny',
@@ -548,23 +548,23 @@ const POLISH_ABILITY_ABBREVIATIONS: Record<string, string> = {
 
 export const POLISH_SKILL_NAMES: Record<string, string> = {
   Acrobatics: 'Akrobatyka',
-  'Animal Handling': 'Obchodzenie się ze zwierzętami',
-  Arcana: 'Wiedza Tajemna',
+  'Animal Handling': 'Opieka nad zwierzętami',
+  Arcana: 'Wiedza tajemna',
   Athletics: 'Atletyka',
   Deception: 'Oszustwo',
   History: 'Historia',
-  Insight: 'Wnikliwość',
+  Insight: 'Intuicja',
   Intimidation: 'Zastraszanie',
-  Investigation: 'Dochodzenie',
+  Investigation: 'Śledztwo',
   Medicine: 'Medycyna',
   Nature: 'Przyroda',
-  Perception: 'Spostrzegawczość',
+  Perception: 'Percepcja',
   Performance: 'Występy',
   Persuasion: 'Perswazja',
   Religion: 'Religia',
-  'Sleight of Hand': 'Zręczne Palce',
+  'Sleight of Hand': 'Zwinne dłonie',
   Stealth: 'Skradanie się',
-  Survival: 'Przetrwanie',
+  Survival: 'Sztuka przetrwania',
 };
 
 const POLISH_HABITATS: Record<string, string> = {
@@ -921,7 +921,7 @@ const CREATURE_DESCRIPTOR_VALUES: Record<string, string> = {
   Troglodyte: 'Troglodyta',
   Vampire: 'Wampir',
   Warforged: 'Warforged',
-  Warlock: 'Czarnoksiężnik',
+  Warlock: 'Czarownik',
   Wizard: 'Czarodziej',
   Xvart: 'Xvart',
   'Yuan-ti': 'Yuan-ti',
@@ -1129,9 +1129,10 @@ function localizeSenses(value: string): string {
     localizeSpeed(
       localizeKnownWords(
         value
-          .replace(/\bPassive Perception\b/gi, 'Percepcja pasywna')
-          .replace(/\bBierna Percepcja\b/gi, 'Percepcja pasywna')
-          .replace(/\bPercepcja bierna\b/gi, 'Percepcja pasywna'),
+          .replace(/\bPassive Perception\b/gi, 'Pasywna Percepcja')
+          .replace(/\bBierna Percepcja\b/gi, 'Pasywna Percepcja')
+          .replace(/\bPercepcja (?:bierna|pasywna)\b/gi, 'Pasywna Percepcja')
+          .replace(/\b(?:Bierna|Pasywna) Spostrzegawczość\b/gi, 'Pasywna Percepcja'),
         {
           ...POLISH_SENSES,
           Passive: 'Pasywna',

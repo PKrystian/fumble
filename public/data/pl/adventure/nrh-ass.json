@@ -46,7 +46,7 @@
               "page": 3,
               "entries": [
                 "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
-                "W przypadku przedwczesnej śmierci możesz poprosić pomocnego NPC (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
+                "W przypadku przedwczesnej śmierci możesz poprosić pomocnego BN (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
               ],
               "id": "003"
             }
@@ -77,7 +77,7 @@
           "page": 3,
           "entries": [
             "Wręcz kartę postaci (patrz \"Orange the Fighter\" poniżej) swojemu graczowi i pozwól mu zapoznać się z Orange.",
-            "Wszystkie stworzenia lub NPC wyróżnione pogrubioną czcionką posiadają bloki statystyk, które są dołączane na koniec przygody wraz ze wszelkimi magicznymi przedmiotami, które postacie mogą zdobyć.",
+            "Wszystkie stworzenia lub BN wyróżnione pogrubioną czcionką posiadają bloki statystyk, które są dołączane na koniec przygody wraz ze wszelkimi magicznymi przedmiotami, które postacie mogą zdobyć.",
             "Kiedy oboje będziecie gotowi, możecie rozpocząć sesję."
           ],
           "id": "005"
@@ -99,9 +99,9 @@
               "id": "007"
             },
             "Dwóch {@creature goon|NRH-ASS|zbiry} zacznij dumnie podchodzić do Orange, gotowy do walki. Zostały wysłane przez pana Graystone'a, aby schwytać lub zabić Orange. Emo Beholder widział, jak pan Honeycutt rekrutuje wszystkich bohaterów Harmonii do poszukiwania Klejnotów Mocy i chcą położyć kres szansom Honeycutta na pokrzyżowanie ich głównego planu.",
-            "Orange może spróbować zastraszyć tych dwóch twardzieli, ale będzie to trudne, ponieważ są dość zdeterminowani, aby wykonać swoje ponure zadanie. Aby ich zastraszyć, Orange musi odnieść sukces {@dc 15} Charyzma ({@skill Intimidation}) sprawdzenie zakończone sukcesem {@dc 15} Wytrzymałość ({@skill Athletics}) sprawdź, aby pokazać, jak potężni są. Jeśli oba testy się powiodą, zbiry uciekną, zostawiając miecze.",
-            "Jeśli Orange weźmie zbirów żywcem, nie będą rozmawiać ani ujawniać, kto ich wysłał, chyba że Orange odniesie sukces {@dc 15} Charyzma ({@skill Intimidation}) sprawdzać. Jeśli Orange nakłoni ich do rozmowy, wyjaśniają, że zostali wynajęci do zabicia Orange przez wielkiego, cienistego mężczyznę, który miał na sobie szary płaszcz i mówił lodowatym szeptem.",
-            "Jeśli Orange wpadnie w kłopoty podczas walki ze zbirami, miej wojownika z Towarzystwa Strażników Wiedzy (a {@creature guard}), który jest byłym uczniem Orange, wyważa drzwi i przychodzi na ratunek.",
+            "Orange może spróbować zastraszyć tych dwóch twardzieli, ale będzie to trudne, ponieważ są dość zdeterminowani, aby wykonać swoje ponure zadanie. Aby ich zastraszyć, Orange musi wykonać udany test Charyzmy ({@skill Intimidation}) {@dc 15} zakończone sukcesem test Siły ({@skill Athletics}) {@dc 15}, aby pokazać, jak potężni są. Jeśli oba testy się powiodą, zbiry uciekną, zostawiając miecze.",
+            "Jeśli Orange weźmie zbirów żywcem, nie będą rozmawiać ani ujawniać, kto ich wysłał, chyba że Orange wykona udany test Charyzmy ({@skill Intimidation}) {@dc 15}. Jeśli Orange nakłoni ich do rozmowy, wyjaśniają, że zostali wynajęci do zabicia Orange przez wielkiego, cienistego mężczyznę, który miał na sobie szary płaszcz i mówił lodowatym szeptem.",
+            "Jeśli Orange wpadnie w kłopoty podczas walki ze zbirami, miej wojownika z Towarzystwa Strażników Wiedzy (a {@creature guard}), który jestym uczniem Orange, wyważa drzwi i przychodzi na ratunek.",
             "Jeśli Orange zostanie znokautowany przez spadek do 0 punktów wytrzymałości, obudzą się i zastaną nad nimi pana Honeycutta.",
             {
               "type": "entries",
@@ -116,7 +116,7 @@
                   "page": 4,
                   "entries": [
                     "Po wielu badaniach pan Honeycutt twierdzi, że w końcu ustalił, gdzie znajduje się Brzoskwiniowy Klejnot: jest ukryty w zrujnowanym mauzoleum słynącym z aktywności potworów. Potrzebuje wojownika takiego jak Orange, który wejdzie do mauzoleum, zwróci klejnot Towarzystwu Lorekeeperów i pomoże mu rozwiązać zagadkę przerw w dostawie kolorów.",
-                    "Jeśli Orange zgodzi się pomóc, pan Honeycutt oferuje nagrodę w wysokości 20 sz za zwrot klejnotu. Daje także Orange a {@item necklace of fireballs} z pozostawieniem jednego koralika. Oddając przedmiot firmie Orange, pan Honeycutt mówi: \"Mam nadzieję, że nigdy nie będziesz musiał z tego korzystać\"."
+                    "Jeśli Orange zgodzi się pomóc, pan Honeycutt oferuje nagrodę w wysokości 20 sz za zwrot klejnotu. Daje także Orange {@item necklace of fireballs} z pozostawieniem jednego koralika. Oddając przedmiot firmie Orange, pan Honeycutt mówi: \"Mam nadzieję, że nigdy nie będziesz musiał z tego korzystać\"."
                   ],
                   "id": "009"
                 }
@@ -137,12 +137,12 @@
               "page": 4,
               "entries": [
                 "Widzisz rozpadający się budynek, który las odzyskuje. Kamienne ściany przebijają się przez roślinność, a płyty dziedzińca są pokryte liśćmi i połamane korzeniami drzew.",
-                "Co dziwne, ptaki tu nie śpiewają, co sprawia, że ​​okolica jest nienaturalnie cicha."
+                "Co dziwne, ptaki tu nie śpiewają, co sprawia, że okolica jest nienaturalnie cicha."
               ],
               "id": "00b"
             },
-            "Wejście (obszar M1) odnajdziesz dzięki szybkiemu przeszukaniu wnętrza zawalonych ścian mauzoleum. Odgarniając gęste porośnięte winoroślą, Orange znajduje żelazną bramę ze starą, zardzewiałą kłódką. Złamanie kłódki wymaga powodzenia {@dc 12} Kontrola siły. Jeśli Orange ma narzędzie takie jak łom lub w kreatywny sposób otwiera kłódkę, ma przewagę na czeku.",
-            "Wszystkie drzwi w mauzoleum są wykonane z gnijącego drewna. Mają KP 10, 8 punktów wytrzymałości oraz odporność na trucizny i obrażenia psychiczne.",
+            "Wejście (obszar M1) odnajdziesz dzięki szybkiemu przeszukaniu wnętrza zawalonych ścian mauzoleum. Odgarniając gęste porośnięte winoroślą, Orange znajduje żelazną bramę ze starą, zardzewiałą kłódką. Złamanie kłódki wymaga udanego testu Siły {@dc 12}. Jeśli Orange ma narzędzie takie jak łom lub w kreatywny sposób otwiera kłódkę, ma przewagę na teście.",
+            "Wszystkie drzwi w mauzoleum są wykonane z gnijącego drewna. Mają KP 10, 8 punktów wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne.",
             {
               "type": "entries",
               "name": "Eksploracja Mauzoleum",
@@ -390,7 +390,7 @@
                       "name": "Wymiary i teren",
                       "page": 4,
                       "entries": [
-                        "Każdy grobowiec (A - D) to pomieszczenie o szerokości 3 metrów i długości 5 metrów, z kamiennym sarkofagiem na drugim końcu. Ze względu na śliski charakter szlamu, podłogi są uważane za {@quickref difficult terrain||3}."
+                        "Każdy grobowiec (A - D) to pomieszczenie o szerokości 10 stóp i długości 15 stóp, z kamiennym sarkofagiem na drugim końcu. Ze względu na śliski charakter szlamu, podłogi są uważane za {@quickref difficult terrain||3}."
                       ],
                       "id": "014"
                     }
@@ -463,7 +463,7 @@
                       "name": "Pokonanie Kostki",
                       "page": 5,
                       "entries": [
-                        "Nawet przy osłabionych statystykach galaretowata kostka nie jest łatwym zadaniem. Miejmy nadzieję, że Orange wykorzysta ostatni koralik naszyjnika z kul ognistych, aby wykończyć kostkę. Jeśli to nie zadziała, zrób to {@creature Mr. Honeycutt|NRH-TCMC} przyjechać z czterema {@creature guard||gwardia} aby pomóc Orange pokonać kostkę. Niech kostka najpierw zaatakuje strażników, zanim zaatakuje pana Honeycutta lub Orange."
+                        "Nawet przy osłabionych statystykach galaretowata kostka nie jest łatwym zadaniem. Miejmy nadzieję, że Orange wykorzysta ostatni koralik naszyjnika z kul ognistych, aby wykończyć kostkę. Jeśli to nie zadziała, zrób to {@creature Mr. Honeycutt|NRH-TCMC} przyjechać z czterema {@creature guard||strażnicy} aby pomóc Orange pokonać kostkę. Niech kostka najpierw zaatakuje strażników, zanim zaatakuje pana Honeycutta lub Orange."
                       ],
                       "id": "01c"
                     },
@@ -473,7 +473,7 @@
                       "page": 5,
                       "entries": [
                         "Galaretowata kostka to kropla sięgająca od podłogi do sufitu. Ze względu na problemy trawienne ten jest chorobliwie zielony. Niezależnie od tego, jego pseudopody wymiatają w poszukiwaniu większej ilości rzeczy do strawienia, poruszając się powoli jak zamiatarka ulic. Jeśli wyczuje żywą istotę, porusza się w jej stronę z pełną prędkością i wykorzystuje akcję Pochłonięcia tak szybko, jak to możliwe.",
-                        "Jeśli Pomarańcza zostanie pochłonięta, wojownik może spróbować złapać przedmioty z galaretowatej kostki. Rzuć a {@dice d6} (przerzucanie duplikatów), aby określić, co Orange pobiera z poniższej tabeli:",
+                        "Jeśli Pomarańcza zostanie pochłonięta, wojownik może spróbować złapać przedmioty z galaretowatej kostki. Rzuć {@dice d6} (przerzucanie duplikatów), aby określić, co Orange pobiera z poniższej tabeli:",
                         {
                           "type": "table",
                           "caption": "Skarby w galaretowatych kostkach",
@@ -512,7 +512,7 @@
                             ]
                           ]
                         },
-                        "Kiedy galaretowata kostka spadnie do 24 lub mniej punktów wytrzymałości, wypluwa {@item +1 greatsword}, {@item potion of healing}i świecący pomarańczowy klejnot (Brzoskwiniowy Klejnot) i ucieka, doskakując."
+                        "Kiedy galaretowata kostka spadnie do 24 lub mniej punktów wytrzymałości, wypluwa {@item +1 greatsword}, {@item potion of healing} i świecący pomarańczowy klejnot (Brzoskwiniowy Klejnot) i ucieka, doskakując."
                       ],
                       "id": "01d"
                     },
@@ -626,7 +626,7 @@
           "page": 3,
           "entries": [
             "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
-            "W przypadku przedwczesnej śmierci możesz poprosić pomocnego NPC (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
+            "W przypadku przedwczesnej śmierci możesz poprosić pomocnego BN (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
           ],
           "id": "003"
         }
@@ -639,7 +639,7 @@
       "page": 3,
       "entries": [
         "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
-        "W przypadku przedwczesnej śmierci możesz poprosić pomocnego NPC (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
+        "W przypadku przedwczesnej śmierci możesz poprosić pomocnego BN (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
       ],
       "id": "003"
     },
@@ -667,7 +667,7 @@
       "page": 3,
       "entries": [
         "Wręcz kartę postaci (patrz \"Orange the Fighter\" poniżej) swojemu graczowi i pozwól mu zapoznać się z Orange.",
-        "Wszystkie stworzenia lub NPC wyróżnione pogrubioną czcionką posiadają bloki statystyk, które są dołączane na koniec przygody wraz ze wszelkimi magicznymi przedmiotami, które postacie mogą zdobyć.",
+        "Wszystkie stworzenia lub BN wyróżnione pogrubioną czcionką posiadają bloki statystyk, które są dołączane na koniec przygody wraz ze wszelkimi magicznymi przedmiotami, które postacie mogą zdobyć.",
         "Kiedy oboje będziecie gotowi, możecie rozpocząć sesję."
       ],
       "id": "005"
@@ -689,9 +689,9 @@
           "id": "007"
         },
         "Dwóch {@creature goon|NRH-ASS|zbiry} zacznij dumnie podchodzić do Orange, gotowy do walki. Zostały wysłane przez pana Graystone'a, aby schwytać lub zabić Orange. Emo Beholder widział, jak pan Honeycutt rekrutuje wszystkich bohaterów Harmonii do poszukiwania Klejnotów Mocy i chcą położyć kres szansom Honeycutta na pokrzyżowanie ich głównego planu.",
-        "Orange może spróbować zastraszyć tych dwóch twardzieli, ale będzie to trudne, ponieważ są dość zdeterminowani, aby wykonać swoje ponure zadanie. Aby ich zastraszyć, Orange musi odnieść sukces {@dc 15} Charyzma ({@skill Intimidation}) sprawdzenie zakończone sukcesem {@dc 15} Wytrzymałość ({@skill Athletics}) sprawdź, aby pokazać, jak potężni są. Jeśli oba testy się powiodą, zbiry uciekną, zostawiając miecze.",
-        "Jeśli Orange weźmie zbirów żywcem, nie będą rozmawiać ani ujawniać, kto ich wysłał, chyba że Orange odniesie sukces {@dc 15} Charyzma ({@skill Intimidation}) sprawdzać. Jeśli Orange nakłoni ich do rozmowy, wyjaśniają, że zostali wynajęci do zabicia Orange przez wielkiego, cienistego mężczyznę, który miał na sobie szary płaszcz i mówił lodowatym szeptem.",
-        "Jeśli Orange wpadnie w kłopoty podczas walki ze zbirami, miej wojownika z Towarzystwa Strażników Wiedzy (a {@creature guard}), który jest byłym uczniem Orange, wyważa drzwi i przychodzi na ratunek.",
+        "Orange może spróbować zastraszyć tych dwóch twardzieli, ale będzie to trudne, ponieważ są dość zdeterminowani, aby wykonać swoje ponure zadanie. Aby ich zastraszyć, Orange musi wykonać udany test Charyzmy ({@skill Intimidation}) {@dc 15} zakończone sukcesem test Siły ({@skill Athletics}) {@dc 15}, aby pokazać, jak potężni są. Jeśli oba testy się powiodą, zbiry uciekną, zostawiając miecze.",
+        "Jeśli Orange weźmie zbirów żywcem, nie będą rozmawiać ani ujawniać, kto ich wysłał, chyba że Orange wykona udany test Charyzmy ({@skill Intimidation}) {@dc 15}. Jeśli Orange nakłoni ich do rozmowy, wyjaśniają, że zostali wynajęci do zabicia Orange przez wielkiego, cienistego mężczyznę, który miał na sobie szary płaszcz i mówił lodowatym szeptem.",
+        "Jeśli Orange wpadnie w kłopoty podczas walki ze zbirami, miej wojownika z Towarzystwa Strażników Wiedzy (a {@creature guard}), który jestym uczniem Orange, wyważa drzwi i przychodzi na ratunek.",
         "Jeśli Orange zostanie znokautowany przez spadek do 0 punktów wytrzymałości, obudzą się i zastaną nad nimi pana Honeycutta.",
         {
           "type": "entries",
@@ -706,7 +706,7 @@
               "page": 4,
               "entries": [
                 "Po wielu badaniach pan Honeycutt twierdzi, że w końcu ustalił, gdzie znajduje się Brzoskwiniowy Klejnot: jest ukryty w zrujnowanym mauzoleum słynącym z aktywności potworów. Potrzebuje wojownika takiego jak Orange, który wejdzie do mauzoleum, zwróci klejnot Towarzystwu Lorekeeperów i pomoże mu rozwiązać zagadkę przerw w dostawie kolorów.",
-                "Jeśli Orange zgodzi się pomóc, pan Honeycutt oferuje nagrodę w wysokości 20 sz za zwrot klejnotu. Daje także Orange a {@item necklace of fireballs} z pozostawieniem jednego koralika. Oddając przedmiot firmie Orange, pan Honeycutt mówi: \"Mam nadzieję, że nigdy nie będziesz musiał z tego korzystać\"."
+                "Jeśli Orange zgodzi się pomóc, pan Honeycutt oferuje nagrodę w wysokości 20 sz za zwrot klejnotu. Daje także Orange {@item necklace of fireballs} z pozostawieniem jednego koralika. Oddając przedmiot firmie Orange, pan Honeycutt mówi: \"Mam nadzieję, że nigdy nie będziesz musiał z tego korzystać\"."
               ],
               "id": "009"
             }
@@ -729,7 +729,7 @@
           "page": 4,
           "entries": [
             "Po wielu badaniach pan Honeycutt twierdzi, że w końcu ustalił, gdzie znajduje się Brzoskwiniowy Klejnot: jest ukryty w zrujnowanym mauzoleum słynącym z aktywności potworów. Potrzebuje wojownika takiego jak Orange, który wejdzie do mauzoleum, zwróci klejnot Towarzystwu Lorekeeperów i pomoże mu rozwiązać zagadkę przerw w dostawie kolorów.",
-            "Jeśli Orange zgodzi się pomóc, pan Honeycutt oferuje nagrodę w wysokości 20 sz za zwrot klejnotu. Daje także Orange a {@item necklace of fireballs} z pozostawieniem jednego koralika. Oddając przedmiot firmie Orange, pan Honeycutt mówi: \"Mam nadzieję, że nigdy nie będziesz musiał z tego korzystać\"."
+            "Jeśli Orange zgodzi się pomóc, pan Honeycutt oferuje nagrodę w wysokości 20 sz za zwrot klejnotu. Daje także Orange {@item necklace of fireballs} z pozostawieniem jednego koralika. Oddając przedmiot firmie Orange, pan Honeycutt mówi: \"Mam nadzieję, że nigdy nie będziesz musiał z tego korzystać\"."
           ],
           "id": "009"
         }
@@ -742,7 +742,7 @@
       "page": 4,
       "entries": [
         "Po wielu badaniach pan Honeycutt twierdzi, że w końcu ustalił, gdzie znajduje się Brzoskwiniowy Klejnot: jest ukryty w zrujnowanym mauzoleum słynącym z aktywności potworów. Potrzebuje wojownika takiego jak Orange, który wejdzie do mauzoleum, zwróci klejnot Towarzystwu Lorekeeperów i pomoże mu rozwiązać zagadkę przerw w dostawie kolorów.",
-        "Jeśli Orange zgodzi się pomóc, pan Honeycutt oferuje nagrodę w wysokości 20 sz za zwrot klejnotu. Daje także Orange a {@item necklace of fireballs} z pozostawieniem jednego koralika. Oddając przedmiot firmie Orange, pan Honeycutt mówi: \"Mam nadzieję, że nigdy nie będziesz musiał z tego korzystać\"."
+        "Jeśli Orange zgodzi się pomóc, pan Honeycutt oferuje nagrodę w wysokości 20 sz za zwrot klejnotu. Daje także Orange {@item necklace of fireballs} z pozostawieniem jednego koralika. Oddając przedmiot firmie Orange, pan Honeycutt mówi: \"Mam nadzieję, że nigdy nie będziesz musiał z tego korzystać\"."
       ],
       "id": "009"
     },
@@ -757,12 +757,12 @@
           "page": 4,
           "entries": [
             "Widzisz rozpadający się budynek, który las odzyskuje. Kamienne ściany przebijają się przez roślinność, a płyty dziedzińca są pokryte liśćmi i połamane korzeniami drzew.",
-            "Co dziwne, ptaki tu nie śpiewają, co sprawia, że ​​okolica jest nienaturalnie cicha."
+            "Co dziwne, ptaki tu nie śpiewają, co sprawia, że okolica jest nienaturalnie cicha."
           ],
           "id": "00b"
         },
-        "Wejście (obszar M1) odnajdziesz dzięki szybkiemu przeszukaniu wnętrza zawalonych ścian mauzoleum. Odgarniając gęste porośnięte winoroślą, Orange znajduje żelazną bramę ze starą, zardzewiałą kłódką. Złamanie kłódki wymaga powodzenia {@dc 12} Kontrola siły. Jeśli Orange ma narzędzie takie jak łom lub w kreatywny sposób otwiera kłódkę, ma przewagę na czeku.",
-        "Wszystkie drzwi w mauzoleum są wykonane z gnijącego drewna. Mają KP 10, 8 punktów wytrzymałości oraz odporność na trucizny i obrażenia psychiczne.",
+        "Wejście (obszar M1) odnajdziesz dzięki szybkiemu przeszukaniu wnętrza zawalonych ścian mauzoleum. Odgarniając gęste porośnięte winoroślą, Orange znajduje żelazną bramę ze starą, zardzewiałą kłódką. Złamanie kłódki wymaga udanego testu Siły {@dc 12}. Jeśli Orange ma narzędzie takie jak łom lub w kreatywny sposób otwiera kłódkę, ma przewagę na teście.",
+        "Wszystkie drzwi w mauzoleum są wykonane z gnijącego drewna. Mają KP 10, 8 punktów wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne.",
         {
           "type": "entries",
           "name": "Eksploracja Mauzoleum",
@@ -1010,7 +1010,7 @@
                   "name": "Wymiary i teren",
                   "page": 4,
                   "entries": [
-                    "Każdy grobowiec (A - D) to pomieszczenie o szerokości 3 metrów i długości 5 metrów, z kamiennym sarkofagiem na drugim końcu. Ze względu na śliski charakter szlamu, podłogi są uważane za {@quickref difficult terrain||3}."
+                    "Każdy grobowiec (A - D) to pomieszczenie o szerokości 10 stóp i długości 15 stóp, z kamiennym sarkofagiem na drugim końcu. Ze względu na śliski charakter szlamu, podłogi są uważane za {@quickref difficult terrain||3}."
                   ],
                   "id": "014"
                 }
@@ -1083,7 +1083,7 @@
                   "name": "Pokonanie Kostki",
                   "page": 5,
                   "entries": [
-                    "Nawet przy osłabionych statystykach galaretowata kostka nie jest łatwym zadaniem. Miejmy nadzieję, że Orange wykorzysta ostatni koralik naszyjnika z kul ognistych, aby wykończyć kostkę. Jeśli to nie zadziała, zrób to {@creature Mr. Honeycutt|NRH-TCMC} przyjechać z czterema {@creature guard||gwardia} aby pomóc Orange pokonać kostkę. Niech kostka najpierw zaatakuje strażników, zanim zaatakuje pana Honeycutta lub Orange."
+                    "Nawet przy osłabionych statystykach galaretowata kostka nie jest łatwym zadaniem. Miejmy nadzieję, że Orange wykorzysta ostatni koralik naszyjnika z kul ognistych, aby wykończyć kostkę. Jeśli to nie zadziała, zrób to {@creature Mr. Honeycutt|NRH-TCMC} przyjechać z czterema {@creature guard||strażnicy} aby pomóc Orange pokonać kostkę. Niech kostka najpierw zaatakuje strażników, zanim zaatakuje pana Honeycutta lub Orange."
                   ],
                   "id": "01c"
                 },
@@ -1093,7 +1093,7 @@
                   "page": 5,
                   "entries": [
                     "Galaretowata kostka to kropla sięgająca od podłogi do sufitu. Ze względu na problemy trawienne ten jest chorobliwie zielony. Niezależnie od tego, jego pseudopody wymiatają w poszukiwaniu większej ilości rzeczy do strawienia, poruszając się powoli jak zamiatarka ulic. Jeśli wyczuje żywą istotę, porusza się w jej stronę z pełną prędkością i wykorzystuje akcję Pochłonięcia tak szybko, jak to możliwe.",
-                    "Jeśli Pomarańcza zostanie pochłonięta, wojownik może spróbować złapać przedmioty z galaretowatej kostki. Rzuć a {@dice d6} (przerzucanie duplikatów), aby określić, co Orange pobiera z poniższej tabeli:",
+                    "Jeśli Pomarańcza zostanie pochłonięta, wojownik może spróbować złapać przedmioty z galaretowatej kostki. Rzuć {@dice d6} (przerzucanie duplikatów), aby określić, co Orange pobiera z poniższej tabeli:",
                     {
                       "type": "table",
                       "caption": "Skarby w galaretowatych kostkach",
@@ -1132,7 +1132,7 @@
                         ]
                       ]
                     },
-                    "Kiedy galaretowata kostka spadnie do 24 lub mniej punktów wytrzymałości, wypluwa {@item +1 greatsword}, {@item potion of healing}i świecący pomarańczowy klejnot (Brzoskwiniowy Klejnot) i ucieka, doskakując."
+                    "Kiedy galaretowata kostka spadnie do 24 lub mniej punktów wytrzymałości, wypluwa {@item +1 greatsword}, {@item potion of healing} i świecący pomarańczowy klejnot (Brzoskwiniowy Klejnot) i ucieka, doskakując."
                   ],
                   "id": "01d"
                 },
@@ -1454,7 +1454,7 @@
               "name": "Wymiary i teren",
               "page": 4,
               "entries": [
-                "Każdy grobowiec (A - D) to pomieszczenie o szerokości 3 metrów i długości 5 metrów, z kamiennym sarkofagiem na drugim końcu. Ze względu na śliski charakter szlamu, podłogi są uważane za {@quickref difficult terrain||3}."
+                "Każdy grobowiec (A - D) to pomieszczenie o szerokości 10 stóp i długości 15 stóp, z kamiennym sarkofagiem na drugim końcu. Ze względu na śliski charakter szlamu, podłogi są uważane za {@quickref difficult terrain||3}."
               ],
               "id": "014"
             }
@@ -1527,7 +1527,7 @@
               "name": "Pokonanie Kostki",
               "page": 5,
               "entries": [
-                "Nawet przy osłabionych statystykach galaretowata kostka nie jest łatwym zadaniem. Miejmy nadzieję, że Orange wykorzysta ostatni koralik naszyjnika z kul ognistych, aby wykończyć kostkę. Jeśli to nie zadziała, zrób to {@creature Mr. Honeycutt|NRH-TCMC} przyjechać z czterema {@creature guard||gwardia} aby pomóc Orange pokonać kostkę. Niech kostka najpierw zaatakuje strażników, zanim zaatakuje pana Honeycutta lub Orange."
+                "Nawet przy osłabionych statystykach galaretowata kostka nie jest łatwym zadaniem. Miejmy nadzieję, że Orange wykorzysta ostatni koralik naszyjnika z kul ognistych, aby wykończyć kostkę. Jeśli to nie zadziała, zrób to {@creature Mr. Honeycutt|NRH-TCMC} przyjechać z czterema {@creature guard||strażnicy} aby pomóc Orange pokonać kostkę. Niech kostka najpierw zaatakuje strażników, zanim zaatakuje pana Honeycutta lub Orange."
               ],
               "id": "01c"
             },
@@ -1537,7 +1537,7 @@
               "page": 5,
               "entries": [
                 "Galaretowata kostka to kropla sięgająca od podłogi do sufitu. Ze względu na problemy trawienne ten jest chorobliwie zielony. Niezależnie od tego, jego pseudopody wymiatają w poszukiwaniu większej ilości rzeczy do strawienia, poruszając się powoli jak zamiatarka ulic. Jeśli wyczuje żywą istotę, porusza się w jej stronę z pełną prędkością i wykorzystuje akcję Pochłonięcia tak szybko, jak to możliwe.",
-                "Jeśli Pomarańcza zostanie pochłonięta, wojownik może spróbować złapać przedmioty z galaretowatej kostki. Rzuć a {@dice d6} (przerzucanie duplikatów), aby określić, co Orange pobiera z poniższej tabeli:",
+                "Jeśli Pomarańcza zostanie pochłonięta, wojownik może spróbować złapać przedmioty z galaretowatej kostki. Rzuć {@dice d6} (przerzucanie duplikatów), aby określić, co Orange pobiera z poniższej tabeli:",
                 {
                   "type": "table",
                   "caption": "Skarby w galaretowatych kostkach",
@@ -1576,7 +1576,7 @@
                     ]
                   ]
                 },
-                "Kiedy galaretowata kostka spadnie do 24 lub mniej punktów wytrzymałości, wypluwa {@item +1 greatsword}, {@item potion of healing}i świecący pomarańczowy klejnot (Brzoskwiniowy Klejnot) i ucieka, doskakując."
+                "Kiedy galaretowata kostka spadnie do 24 lub mniej punktów wytrzymałości, wypluwa {@item +1 greatsword}, {@item potion of healing} i świecący pomarańczowy klejnot (Brzoskwiniowy Klejnot) i ucieka, doskakując."
               ],
               "id": "01d"
             },
@@ -1621,7 +1621,7 @@
           "name": "Wymiary i teren",
           "page": 4,
           "entries": [
-            "Każdy grobowiec (A - D) to pomieszczenie o szerokości 3 metrów i długości 5 metrów, z kamiennym sarkofagiem na drugim końcu. Ze względu na śliski charakter szlamu, podłogi są uważane za {@quickref difficult terrain||3}."
+            "Każdy grobowiec (A - D) to pomieszczenie o szerokości 10 stóp i długości 15 stóp, z kamiennym sarkofagiem na drugim końcu. Ze względu na śliski charakter szlamu, podłogi są uważane za {@quickref difficult terrain||3}."
           ],
           "id": "014"
         }
@@ -1633,7 +1633,7 @@
       "name": "Wymiary i teren",
       "page": 4,
       "entries": [
-        "Każdy grobowiec (A - D) to pomieszczenie o szerokości 3 metrów i długości 5 metrów, z kamiennym sarkofagiem na drugim końcu. Ze względu na śliski charakter szlamu, podłogi są uważane za {@quickref difficult terrain||3}."
+        "Każdy grobowiec (A - D) to pomieszczenie o szerokości 10 stóp i długości 15 stóp, z kamiennym sarkofagiem na drugim końcu. Ze względu na śliski charakter szlamu, podłogi są uważane za {@quickref difficult terrain||3}."
       ],
       "id": "014"
     },
@@ -1721,7 +1721,7 @@
           "name": "Pokonanie Kostki",
           "page": 5,
           "entries": [
-            "Nawet przy osłabionych statystykach galaretowata kostka nie jest łatwym zadaniem. Miejmy nadzieję, że Orange wykorzysta ostatni koralik naszyjnika z kul ognistych, aby wykończyć kostkę. Jeśli to nie zadziała, zrób to {@creature Mr. Honeycutt|NRH-TCMC} przyjechać z czterema {@creature guard||gwardia} aby pomóc Orange pokonać kostkę. Niech kostka najpierw zaatakuje strażników, zanim zaatakuje pana Honeycutta lub Orange."
+            "Nawet przy osłabionych statystykach galaretowata kostka nie jest łatwym zadaniem. Miejmy nadzieję, że Orange wykorzysta ostatni koralik naszyjnika z kul ognistych, aby wykończyć kostkę. Jeśli to nie zadziała, zrób to {@creature Mr. Honeycutt|NRH-TCMC} przyjechać z czterema {@creature guard||strażnicy} aby pomóc Orange pokonać kostkę. Niech kostka najpierw zaatakuje strażników, zanim zaatakuje pana Honeycutta lub Orange."
           ],
           "id": "01c"
         },
@@ -1731,7 +1731,7 @@
           "page": 5,
           "entries": [
             "Galaretowata kostka to kropla sięgająca od podłogi do sufitu. Ze względu na problemy trawienne ten jest chorobliwie zielony. Niezależnie od tego, jego pseudopody wymiatają w poszukiwaniu większej ilości rzeczy do strawienia, poruszając się powoli jak zamiatarka ulic. Jeśli wyczuje żywą istotę, porusza się w jej stronę z pełną prędkością i wykorzystuje akcję Pochłonięcia tak szybko, jak to możliwe.",
-            "Jeśli Pomarańcza zostanie pochłonięta, wojownik może spróbować złapać przedmioty z galaretowatej kostki. Rzuć a {@dice d6} (przerzucanie duplikatów), aby określić, co Orange pobiera z poniższej tabeli:",
+            "Jeśli Pomarańcza zostanie pochłonięta, wojownik może spróbować złapać przedmioty z galaretowatej kostki. Rzuć {@dice d6} (przerzucanie duplikatów), aby określić, co Orange pobiera z poniższej tabeli:",
             {
               "type": "table",
               "caption": "Skarby w galaretowatych kostkach",
@@ -1770,7 +1770,7 @@
                 ]
               ]
             },
-            "Kiedy galaretowata kostka spadnie do 24 lub mniej punktów wytrzymałości, wypluwa {@item +1 greatsword}, {@item potion of healing}i świecący pomarańczowy klejnot (Brzoskwiniowy Klejnot) i ucieka, doskakując."
+            "Kiedy galaretowata kostka spadnie do 24 lub mniej punktów wytrzymałości, wypluwa {@item +1 greatsword}, {@item potion of healing} i świecący pomarańczowy klejnot (Brzoskwiniowy Klejnot) i ucieka, doskakując."
           ],
           "id": "01d"
         },
@@ -1800,7 +1800,7 @@
       "name": "Pokonanie Kostki",
       "page": 5,
       "entries": [
-        "Nawet przy osłabionych statystykach galaretowata kostka nie jest łatwym zadaniem. Miejmy nadzieję, że Orange wykorzysta ostatni koralik naszyjnika z kul ognistych, aby wykończyć kostkę. Jeśli to nie zadziała, zrób to {@creature Mr. Honeycutt|NRH-TCMC} przyjechać z czterema {@creature guard||gwardia} aby pomóc Orange pokonać kostkę. Niech kostka najpierw zaatakuje strażników, zanim zaatakuje pana Honeycutta lub Orange."
+        "Nawet przy osłabionych statystykach galaretowata kostka nie jest łatwym zadaniem. Miejmy nadzieję, że Orange wykorzysta ostatni koralik naszyjnika z kul ognistych, aby wykończyć kostkę. Jeśli to nie zadziała, zrób to {@creature Mr. Honeycutt|NRH-TCMC} przyjechać z czterema {@creature guard||strażnicy} aby pomóc Orange pokonać kostkę. Niech kostka najpierw zaatakuje strażników, zanim zaatakuje pana Honeycutta lub Orange."
       ],
       "id": "01c"
     },
@@ -1810,7 +1810,7 @@
       "page": 5,
       "entries": [
         "Galaretowata kostka to kropla sięgająca od podłogi do sufitu. Ze względu na problemy trawienne ten jest chorobliwie zielony. Niezależnie od tego, jego pseudopody wymiatają w poszukiwaniu większej ilości rzeczy do strawienia, poruszając się powoli jak zamiatarka ulic. Jeśli wyczuje żywą istotę, porusza się w jej stronę z pełną prędkością i wykorzystuje akcję Pochłonięcia tak szybko, jak to możliwe.",
-        "Jeśli Pomarańcza zostanie pochłonięta, wojownik może spróbować złapać przedmioty z galaretowatej kostki. Rzuć a {@dice d6} (przerzucanie duplikatów), aby określić, co Orange pobiera z poniższej tabeli:",
+        "Jeśli Pomarańcza zostanie pochłonięta, wojownik może spróbować złapać przedmioty z galaretowatej kostki. Rzuć {@dice d6} (przerzucanie duplikatów), aby określić, co Orange pobiera z poniższej tabeli:",
         {
           "type": "table",
           "caption": "Skarby w galaretowatych kostkach",
@@ -1849,7 +1849,7 @@
             ]
           ]
         },
-        "Kiedy galaretowata kostka spadnie do 24 lub mniej punktów wytrzymałości, wypluwa {@item +1 greatsword}, {@item potion of healing}i świecący pomarańczowy klejnot (Brzoskwiniowy Klejnot) i ucieka, doskakując."
+        "Kiedy galaretowata kostka spadnie do 24 lub mniej punktów wytrzymałości, wypluwa {@item +1 greatsword}, {@item potion of healing} i świecący pomarańczowy klejnot (Brzoskwiniowy Klejnot) i ucieka, doskakując."
       ],
       "id": "01d"
     },

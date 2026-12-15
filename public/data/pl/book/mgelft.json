@@ -148,7 +148,7 @@
           "page": 9,
           "style": "text-center",
           "entries": [
-            "Zaklęcie {@b CZĘŚĆ}jest tym, czego, aby rzucić zaklęcie.",
+            "Zaklęcie {@b CZĘŚĆ} jest tym, czego, aby rzucić zaklęcie.",
             "Ale nie zawsze są na przedmioty!",
             "Czasami jest to magiczne zdanie lub gest.",
             "Jakie składniki można wykorzystać do zaklęcia?",
@@ -237,7 +237,7 @@
           "title": "Niektóre przedmioty można znaleźć w Dankwood",
           "credit": "Emi Tanji",
           "expectsLightBackground": true,
-          "altText": "Niektóre przedmioty można znaleźć w Dankwood. Śmierdzące, szare obcięte paznokcie. Szklany słój, w którym znajduje się pojedyncza drzemka pszczoła miodna. Prawdopodobnie magiczny kij. Kępy grubych, lepkich sieci pająków. Hej! #1 DumDum, tajemniczy napar z wioski Dum-Dum Goblinów. To drogi elficki zwój, który został skradziony. lśniąca skała. Do MOJA błyszcząca skała. Rodzina śpiewających grzybów. Pióro niedźwiedzia sowy. Rozdarta i tajemnicza fortuna. \"Wyje czarny wiatr\".",
+          "altText": "Niektóre przedmioty można znaleźć w Dankwood. Śmierdzące, szare obcięte paznokcie. Szklany słój, w którym znajduje się pojedyncza drzemka pszczoła miodna. Prawdopodobnie magiczny kij. Kępy grubych, lepkich sieci pająków. Hej! #1 DumDum, tajemniczy napar z wioski Dum-Dum Goblinów. To drogi elficki zwój, który został skradziony. lśniąca skała. Do MOJA błyszcząca skała. Rodzina śpiewających grzybów. Pióro sowoniedźwiedzia. Rozdarta i tajemnicza fortuna. \"Wyje czarny wiatr\".",
           "width": 1280,
           "height": 1655
         },
@@ -308,7 +308,7 @@
               "width": 1280,
               "height": 1655
             },
-            "Pomoc naszemu poszukiwaczowi, który może wystąpić w przypadku ataku{@b bezpieczeństwo!}",
+            "Pomoc naszemu poszukiwaczowi, który może wystąpić w przypadku ataku {@b bezpieczeństwo!}",
             "zatonął strzałek wiru, aby przyspieszyć łodzią Muka w dół rzeki.",
             "Potrafią poruszać się po skałach, kłodach i wyboistej wodzie. Ale jeśli trafią w potwora (pokazane na {@b X}), będzie to bardzo mokra podróż."
           ],
@@ -320,7 +320,7 @@
           "page": 15,
           "entries": [
             "Uważaj na {@creature vargouille|VGM|Vargouillesa}!",
-            "Malutkie dziwadła, z którymi latają{@b podobny do nietoperza}skrzydła tam, gdzie mogą być uszy! Fuj!",
+            "Malutkie dziwadła, z którymi latają {@b podobny do nietoperza} skrzydła tam, gdzie mogą być uszy! Fuj!",
             {
               "type": "image",
               "href": {
@@ -333,7 +333,7 @@
               "height": 1653
             },
             "Najprawdopodobniej powinien wspinać się Muk, aby dać mu NAJWIĘCEJ owoców?",
-            "Pospiesz się {@creature vargouille|VGM|Vargouilles} zaczynają się roić!"
+            "Pospiesz się {@creature vargouille|VGM|Varguly} zaczynają się roić!"
           ],
           "id": "00a"
         },
@@ -483,7 +483,7 @@
               "name": "Zabawny fakt",
               "page": 20,
               "entries": [
-                "{@creature Tasha the Witch|VEoR|Tasza}jest adoptowany. Wychowała ją słynna wiedźma Baba Jaga, która mieszka w chacie na gigantycznych udkach kurczaka!"
+                "{@creature Tasha the Witch|VEoR|Tasza} jest adoptowany. Wychowała ją słynna wiedźma Baba Jaga, która mieszka w chacie na gigantycznych udkach kurczaka!"
               ],
               "id": "00e"
             }
@@ -706,8 +706,8 @@
               "page": 22,
               "style": "text-center",
               "entries": [
-                "Byłem trochę {@footnote _______________|ADJECTIVE} kiedy Tasha pierwsza {@footnote _______________|VERB, PAST TENSE} do Dankwood. Ona jest taka {@footnote _______________|ADJECTIVE}i spotkanie z nią po raz pierwszy dokonało nas{@footnote _______________|PART OF THE BODY (PLURAL)} {@footnote _______________|VERB}!",
-                "Najsłynniejsze zaklęcie Taszy zwane się{@spell Tasha's hideous laughter}. Z jej pomocą udało mi się stworzyć własne zaklęcie: Muk{@footnote _______________|ADJECTIVE} {@footnote _______________|NOUN}. Jest inteligentne i wymaga dostępu:{@footnote _______________|NUMBER} winnieberry, garść {@footnote _______________|ADJECTIVE} {@footnote _______________|PLURAL NOUN}, dwa {@footnote _______________|COLOR} {@footnote _______________|PLURAL NOUN}rozmiar A{@footnote _______________|NOUN}. Połącz je ze sobą w dużą całość {@footnote _______________|TYPE OF CONTAINER} i zaśpiewaj: \"Och {@footnote _______________|PERSON IN ROOM}, pożycz mi swoje {@footnote _______________|NOUN}!\"",
+                "Byłem trochę {@footnote _______________|ADJECTIVE} kiedy Tasha pierwsza {@footnote _______________|VERB, PAST TENSE} do Dankwood. Ona jest taka {@footnote _______________|ADJECTIVE} i spotkanie z nią po raz pierwszy dokonało nas {@footnote _______________|PART OF THE BODY (PLURAL)} {@footnote _______________|VERB}!",
+                "Najsłynniejsze zaklęcie Taszy zwane się {@spell Tasha's hideous laughter}. Z jej pomocą udało mi się stworzyć własne zaklęcie: Muk {@footnote _______________|ADJECTIVE} {@footnote _______________|NOUN}. Jest inteligentne i wymaga dostępu: {@footnote _______________|NUMBER} winnieberry, garść {@footnote _______________|ADJECTIVE} {@footnote _______________|PLURAL NOUN}, dwa {@footnote _______________|COLOR} {@footnote _______________|PLURAL NOUN} rozmiar A {@footnote _______________|NOUN}. Połącz je ze sobą w dużą całość {@footnote _______________|TYPE OF CONTAINER} i zaśpiewaj: \"Och {@footnote _______________|PERSON IN ROOM}, pożycz mi swoje {@footnote _______________|NOUN}!\"",
                 "Ciesz się moim magicznym zaklęciem!"
               ],
               "id": "013"
@@ -738,14 +738,14 @@
           "type": "entries",
           "page": 23,
           "entries": [
-            "Zaklęcie pochodzące od rzucającego i może nie być uwzględnione w jego wynikach lub cech! Jak wygląda Twoje zaklęcia? Pachnieć?",
+            "Zaklęcie pochodzące od rzucającego i może nie być uwzględnione w jego wynikach lub cech! Jak wygląda twoje zaklęcia? Pachnieć?",
             {
               "type": "image",
               "href": {
                 "type": "internal",
                 "path": "book/MGELFT/00023.webp"
               },
-              "title": "Muka {@spell Shield of Faith}zaklęcie pojawia się jako olbrzym, widmo{@creature Birdsquirrel|AWM}, gotowy do ochrony!",
+              "title": "Muka {@spell Shield of Faith} zaklęcie pojawia się jako olbrzym, widmo {@creature Birdsquirrel|AWM}, gotowy do ochrony!",
               "credit": "Emi Tanji",
               "expectsLightBackground": true,
               "altText": "Zaklęcie Tarcza Wiary Muka pojawia się jako gigantyczna, widmowa Ptasia Wiewiórka, gotowa do ochrony!",
@@ -1051,17 +1051,17 @@
                     "BABA JAGA",
                     "BARD",
                     "KOCIOŁ",
-                    "DUCHOWNY",
+                    "KAPŁAN",
                     "DRUID",
-                    "Kraina Wróżek",
+                    "Kraina Feerii",
                     "KOBOLD",
                     "MAGIA",
                     "POMOCNIK",
-                    "CZAROWNIK",
+                    "ZAKLINACZ",
                     "ZAKLĘCIE",
                     "KSIĘGA CZASÓW",
                     "TASZA",
-                    "CZARODZIEJ",
+                    "Czarownik",
                     "CZAROWNICA",
                     "CZARODZIEJ"
                   ]
@@ -1075,7 +1075,7 @@
                 "type": "internal",
                 "path": "book/MGELFT/00023a.webp"
               },
-              "title": "{@creature Birdsquirrel|AWM}NADAL nie umie dobrze czytać. Czy możesz pomóc?",
+              "title": "{@creature Birdsquirrel|AWM} NADAL nie umie dobrze czytać. Czy możesz pomóc?",
               "credit": "Emi Tanji",
               "expectsLightBackground": true,
               "altText": "Ptasia Wiewiórka NADAL nie potrafi zbyt dobrze czytać... Czy można było to zrobić?",
@@ -1193,7 +1193,7 @@
       "page": 9,
       "style": "text-center",
       "entries": [
-        "Zaklęcie {@b CZĘŚĆ}jest tym, czego, aby rzucić zaklęcie.",
+        "Zaklęcie {@b CZĘŚĆ} jest tym, czego, aby rzucić zaklęcie.",
         "Ale nie zawsze są na przedmioty!",
         "Czasami jest to magiczne zdanie lub gest.",
         "Jakie składniki można wykorzystać do zaklęcia?",
@@ -1327,7 +1327,7 @@
           "width": 1280,
           "height": 1655
         },
-        "Pomoc naszemu poszukiwaczowi, który może wystąpić w przypadku ataku{@b bezpieczeństwo!}",
+        "Pomoc naszemu poszukiwaczowi, który może wystąpić w przypadku ataku {@b bezpieczeństwo!}",
         "zatonął strzałek wiru, aby przyspieszyć łodzią Muka w dół rzeki.",
         "Potrafią poruszać się po skałach, kłodach i wyboistej wodzie. Ale jeśli trafią w potwora (pokazane na {@b X}), będzie to bardzo mokra podróż."
       ],
@@ -1339,7 +1339,7 @@
       "page": 15,
       "entries": [
         "Uważaj na {@creature vargouille|VGM|Vargouillesa}!",
-        "Malutkie dziwadła, z którymi latają{@b podobny do nietoperza}skrzydła tam, gdzie mogą być uszy! Fuj!",
+        "Malutkie dziwadła, z którymi latają {@b podobny do nietoperza} skrzydła tam, gdzie mogą być uszy! Fuj!",
         {
           "type": "image",
           "href": {
@@ -1352,7 +1352,7 @@
           "height": 1653
         },
         "Najprawdopodobniej powinien wspinać się Muk, aby dać mu NAJWIĘCEJ owoców?",
-        "Pospiesz się {@creature vargouille|VGM|Vargouilles} zaczynają się roić!"
+        "Pospiesz się {@creature vargouille|VGM|Varguly} zaczynają się roić!"
       ],
       "id": "00a"
     },
@@ -1463,7 +1463,7 @@
           "name": "Zabawny fakt",
           "page": 20,
           "entries": [
-            "{@creature Tasha the Witch|VEoR|Tasza}jest adoptowany. Wychowała ją słynna wiedźma Baba Jaga, która mieszka w chacie na gigantycznych udkach kurczaka!"
+            "{@creature Tasha the Witch|VEoR|Tasza} jest adoptowany. Wychowała ją słynna wiedźma Baba Jaga, która mieszka w chacie na gigantycznych udkach kurczaka!"
           ],
           "id": "00e"
         }
@@ -1686,8 +1686,8 @@
           "page": 22,
           "style": "text-center",
           "entries": [
-            "Byłem trochę {@footnote _______________|ADJECTIVE} kiedy Tasha pierwsza {@footnote _______________|VERB, PAST TENSE} do Dankwood. Ona jest taka {@footnote _______________|ADJECTIVE}i spotkanie z nią po raz pierwszy dokonało nas{@footnote _______________|PART OF THE BODY (PLURAL)} {@footnote _______________|VERB}!",
-            "Najsłynniejsze zaklęcie Taszy zwane się{@spell Tasha's hideous laughter}. Z jej pomocą udało mi się stworzyć własne zaklęcie: Muk{@footnote _______________|ADJECTIVE} {@footnote _______________|NOUN}. Jest inteligentne i wymaga dostępu:{@footnote _______________|NUMBER} winnieberry, garść {@footnote _______________|ADJECTIVE} {@footnote _______________|PLURAL NOUN}, dwa {@footnote _______________|COLOR} {@footnote _______________|PLURAL NOUN}rozmiar A{@footnote _______________|NOUN}. Połącz je ze sobą w dużą całość {@footnote _______________|TYPE OF CONTAINER} i zaśpiewaj: \"Och {@footnote _______________|PERSON IN ROOM}, pożycz mi swoje {@footnote _______________|NOUN}!\"",
+            "Byłem trochę {@footnote _______________|ADJECTIVE} kiedy Tasha pierwsza {@footnote _______________|VERB, PAST TENSE} do Dankwood. Ona jest taka {@footnote _______________|ADJECTIVE} i spotkanie z nią po raz pierwszy dokonało nas {@footnote _______________|PART OF THE BODY (PLURAL)} {@footnote _______________|VERB}!",
+            "Najsłynniejsze zaklęcie Taszy zwane się {@spell Tasha's hideous laughter}. Z jej pomocą udało mi się stworzyć własne zaklęcie: Muk {@footnote _______________|ADJECTIVE} {@footnote _______________|NOUN}. Jest inteligentne i wymaga dostępu: {@footnote _______________|NUMBER} winnieberry, garść {@footnote _______________|ADJECTIVE} {@footnote _______________|PLURAL NOUN}, dwa {@footnote _______________|COLOR} {@footnote _______________|PLURAL NOUN} rozmiar A {@footnote _______________|NOUN}. Połącz je ze sobą w dużą całość {@footnote _______________|TYPE OF CONTAINER} i zaśpiewaj: \"Och {@footnote _______________|PERSON IN ROOM}, pożycz mi swoje {@footnote _______________|NOUN}!\"",
             "Ciesz się moim magicznym zaklęciem!"
           ],
           "id": "013"
@@ -1718,14 +1718,14 @@
       "type": "entries",
       "page": 23,
       "entries": [
-        "Zaklęcie pochodzące od rzucającego i może nie być uwzględnione w jego wynikach lub cech! Jak wygląda Twoje zaklęcia? Pachnieć?",
+        "Zaklęcie pochodzące od rzucającego i może nie być uwzględnione w jego wynikach lub cech! Jak wygląda twoje zaklęcia? Pachnieć?",
         {
           "type": "image",
           "href": {
             "type": "internal",
             "path": "book/MGELFT/00023.webp"
           },
-          "title": "Muka {@spell Shield of Faith}zaklęcie pojawia się jako olbrzym, widmo{@creature Birdsquirrel|AWM}, gotowy do ochrony!",
+          "title": "Muka {@spell Shield of Faith} zaklęcie pojawia się jako olbrzym, widmo {@creature Birdsquirrel|AWM}, gotowy do ochrony!",
           "credit": "Emi Tanji",
           "expectsLightBackground": true,
           "altText": "Zaklęcie Tarcza Wiary Muka pojawia się jako gigantyczna, widmowa Ptasia Wiewiórka, gotowa do ochrony!",
@@ -2031,17 +2031,17 @@
                 "BABA JAGA",
                 "BARD",
                 "KOCIOŁ",
-                "DUCHOWNY",
+                "KAPŁAN",
                 "DRUID",
-                "Kraina Wróżek",
+                "Kraina Feerii",
                 "KOBOLD",
                 "MAGIA",
                 "POMOCNIK",
-                "CZAROWNIK",
+                "ZAKLINACZ",
                 "ZAKLĘCIE",
                 "KSIĘGA CZASÓW",
                 "TASZA",
-                "CZARODZIEJ",
+                "Czarownik",
                 "CZAROWNICA",
                 "CZARODZIEJ"
               ]
@@ -2055,7 +2055,7 @@
             "type": "internal",
             "path": "book/MGELFT/00023a.webp"
           },
-          "title": "{@creature Birdsquirrel|AWM}NADAL nie umie dobrze czytać. Czy możesz pomóc?",
+          "title": "{@creature Birdsquirrel|AWM} NADAL nie umie dobrze czytać. Czy możesz pomóc?",
           "credit": "Emi Tanji",
           "expectsLightBackground": true,
           "altText": "Ptasia Wiewiórka NADAL nie potrafi zbyt dobrze czytać... Czy można było to zrobić?",
@@ -2180,15 +2180,15 @@
           "name": "Pomysły na przygodę",
           "page": 30,
           "entries": [
-            "Rozwiązanie problemu w Dankwood, które można zastosować bez uciekania się do walki. Gobliny potrafią wymknąć się z nieumiejętności, umieć się twardo i blefować, rozwiązując problemy, a także są znane z tego, że potrafią zaprzyjaźnić się z każdym każdym (nawet){@creature Dankwood Grung|MGELFT|zrzędliwy grung}!).",
-            "Przeczytaj tematy związane z przygodami, aby zapoznać się z problemami lub tajemnicami, a następnie zapoznać się z pytaniami. Pytania te dotyczą graczy, którzy opracowali własne, innowacyjne systemy, rozwiązania i ponosili odpowiedzialność za własną historię Dankwood. Nieskończona liczba urządzeń końcowych została przekazana każdej historii, więc wypuść, aby Twoja wyobraźnia poprowadziła Cię!",
+            "Rozwiązanie problemu w Dankwood, które można zastosować bez uciekania się do walki. Gobliny potrafią wymknąć się z nieumiejętności, umieć się twardo i blefować, rozwiązując problemy, a także są znane z tego, że potrafią zaprzyjaźnić się z każdym każdym (nawet) {@creature Dankwood Grung|MGELFT|zrzędliwy grung}!).",
+            "Przeczytaj tematy związane z przygodami, aby zapoznać się z problemami lub tajemnicami, a następnie zapoznać się z pytaniami. Pytania te dotyczą graczy, którzy opracowali własne, innowacyjne systemy, rozwiązania i ponosili odpowiedzialność za własną historię Dankwood. Nieskończona liczba urządzeń końcowych została przekazana każdej historii, więc wypuść, aby twoja wyobraźnia poprowadziła cię!",
             {
               "type": "entries",
               "name": "Impreza Taszy",
               "page": 30,
               "entries": [
-                "Tasza potrzebna pomoc! Chce urządzić urządzenia i swoje urządzenia zupę Green Bubble. Wszyscy w Gob-Town są podekscytowani, ale Tasha mówi, że do wykonania zupy Green Bubble wymagają lepkich pajęczyn z rzadkich i nieuchwytnych gatunków.{@creature spiderfrog|MGELFT}. Czy wiesz, gdzie jest możliwe dla niej trochę?",
-                "Słyszeliście, że {@creature King Robbit the Slimy|MGELFT|grungowy król, Robbit Śluzowaty}, może wiedzieć, gdzie je uzasadniono - albo na i{@creature Dankwood Grung|MGELFT|jego pomruki}może nawet mieć kilka sieci do handlu.",
+                "Tasza potrzebna pomoc! Chce urządzić urządzenia i swoje urządzenia zupę Green Bubble. Wszyscy w Gob-Town są podekscytowani, ale Tasha mówi, że do wykonania zupy Green Bubble wymagają lepkich pajęczyn z rzadkich i nieuchwytnych gatunków. {@creature spiderfrog|MGELFT}. Czy wiesz, gdzie jest możliwe dla niej trochę?",
+                "Słyszeliście, że {@creature King Robbit the Slimy|MGELFT|grungowy król, Robbit Śluzowaty}, może wiedzieć, gdzie je uzasadniono - albo na i {@creature Dankwood Grung|MGELFT|jego pomruki} może nawet mieć kilka sieci do handlu.",
                 {
                   "type": "entries",
                   "name": "Pytania, które należy zadać:",
@@ -2198,8 +2198,8 @@
                       "type": "list",
                       "page": 30,
                       "items": [
-                        "Co robi {@creature King Robbit the Slimy|MGELFT|Król Robbit}Chcę w zamian za informację o lokalizacji{@creature spiderfrog|MGELFT|pająki}lub (jeśli masz) do sieci? Jeśli się wiesz, co mu się podoba, być może będziesz mógł z nim handlować.",
-                        "Jeśli {@creature Dankwood Grung|MGELFT|grubo}są zbyt zrzędliwi, aby kto wiedziałby, gdzie ich szukać{@creature spiderfrog|MGELFT}sieć w Dankwood? Kogo należy przekazać, aby wyciągnąć takie informacje? Jest mnóstwo przyjaciół goblinów, którzy zajmują się różnymi rzeczami!"
+                        "Co robi {@creature King Robbit the Slimy|MGELFT|Król Robbit} Chcę w zamian za informację o lokalizacji {@creature spiderfrog|MGELFT|pajęczaby} lub (jeśli masz) do sieci? Jeśli się wiesz, co mu się podoba, być może będziesz mógł z nim handlować.",
+                        "Jeśli {@creature Dankwood Grung|MGELFT|grubo} są zbyt zrzędliwi, aby kto wiedziałby, gdzie ich szukać {@creature spiderfrog|MGELFT} sieć w Dankwood? Kogo należy przekazać, aby wyciągnąć takie informacje? Jest mnóstwo przyjaciół goblinów, którzy zajmują się różnymi rzeczami!"
                       ]
                     }
                   ],
@@ -2210,8 +2210,8 @@
                   "name": "Zapytaj w mieście Gob! znajdź rzeczy!",
                   "page": 30,
                   "entries": [
-                    "{@creature King Robbit the Slimy|MGELFT|Król Robbit} jest sprytny i {@creature Dankwood Grung|MGELFT|pomruki}są bardzo zrzędliwi. Nie będzie łatwo go naprawić{@creature spiderfrog|MGELFT|żaba pająk} z nich sieci.",
-                    "Tasza o tym wie {@creature spiderfrog|MGELFT|pająki}przędą swoje sieci obok ścieków, nieruchomych stawów, w których odbijają się światło księżyca. Wydają się również wysokie, piskliwy dźwięk podczas pełni księżyca."
+                    "{@creature King Robbit the Slimy|MGELFT|Król Robbit} jest sprytny i {@creature Dankwood Grung|MGELFT|pomruki} są bardzo zrzędliwi. Nie będzie łatwo go naprawić {@creature spiderfrog|MGELFT|żaba pająk} z nich sieci.",
+                    "Tasza o tym wie {@creature spiderfrog|MGELFT|pajęczaby} przędą swoje sieci obok ścieków, nieruchomych stawów, w których odbijają się światło księżyca. Wydają się również wysokie, piskliwy dźwięk podczas pełni księżyca."
                   ],
                   "id": "01c"
                 },
@@ -2235,14 +2235,14 @@
               "page": 30,
               "entries": [
                 "Wędrując po Dankwood, znalazłeś {@creature yeti tyke|MGELFT}. To małe, smutne stworzenie, ale prawdopodobnie dzieje się tak, że po prostu tęskni za rodziną.",
-                "Jesteś pewien, że jego rodzina mieszka w Snowy Hills na północy. To długa podróż, ale jeśli to{@creature yeti tyke|MGELFT|urwis}wrócił do domu, ktoś musi mu uciec.",
+                "Jesteś pewien, że jego rodzina mieszka w Snowy Hills na północy. To długa podróż, ale jeśli to {@creature yeti tyke|MGELFT|urwis} wrócił do domu, ktoś musi mu uciec.",
                 {
                   "type": "entries",
                   "name": "Prawdziwa historia!",
                   "page": 30,
                   "entries": [
                     "Yeti tyke został oddzielony od rodziców przez grupę {@creature Dankwood Duergar|MGELFT|zrzędliwy duergar}. Yeti żyją w jaskini, ale ta jaskinia zawiera sekretne drzwi prowadzące do podziemnego labiryntu, w którym ukryty jest starożytny skarb. Yeti nie wiedziały o sekretnych drzwiach ani o skarbie, ale {@creature Dankwood Duergar|MGELFT|duergar} z pewnością wiedział i wypędził je z jaskini, aby mogły polować na łup.",
-                    "Kiedy bohaterowie zwracają {@creature yeti tyke|MGELFT|urwis} rodzicom Yeti opowiadają im o {@creature Dankwood Duergar|MGELFT|zrzędliwy duergar}i jak już wypędzeni z domu. Czy nasi bohaterowie mogą pomóc Yeti z powrotem w ich domu, dać duergarom buta i może dostarczyć trochę skarbu, który jest wymagany przez duergarzy?"
+                    "Kiedy bohaterowie zwracają {@creature yeti tyke|MGELFT|urwis} rodzicom Yeti opowiadają im o {@creature Dankwood Duergar|MGELFT|zrzędliwy duergar} i jak już wypędzeni z domu. Czy nasi bohaterowie mogą pomóc Yeti z powrotem w ich domu, dać duergarom buta i może dostarczyć trochę skarbu, który jest wymagany przez duergarzy?"
                   ],
                   "id": "01e"
                 },
@@ -2283,7 +2283,7 @@
               "name": "Przeklęta wiosna",
               "page": 30,
               "entries": [
-                "Bohaterowie spotykają m.in{@creature pixie}który płacze przy źródle śmierdzącego błota i bulgoczącego mułu. Jeśli pytają, co się dzieje, odpowiada im, że jej piękne źródło jest przeklęte przez zło{@creature sludge hag|MGELFT}który przeniósł się do Dankwood. Pytania, czy bohaterowie mogą pomóc w rozwiązaniu problemu klątwę.",
+                "Bohaterowie spotykają m.in {@creature pixie} który płacze przy źródle śmierdzącego błota i bulgoczącego mułu. Jeśli pytają, co się dzieje, odpowiada im, że jej piękne źródło jest przeklęte przez zło {@creature sludge hag|MGELFT} który przeniósł się do Dankwood. Pytania, czy bohaterowie mogą pomóc w rozwiązaniu problemu klątwę.",
                 {
                   "type": "entries",
                   "name": "Pytania, które należy zadać:",
@@ -2293,10 +2293,10 @@
                       "type": "list",
                       "page": 30,
                       "items": [
-                        "Czy można {@creature sludge hag|MGELFT|wiedźma}targować się? Każdy ma coś, czego pragnie lub pragnie. Może istnieje sposób, aby uzyskać dostęp, co to jest{@creature sludge hag|MGELFT|wiedźma} pragnienia ponad wszystko inne.",
-                        "Czy można się zaprzyjaźnić z {@creature sludge hag|MGELFT|wiedźma}? Być może nikt nigdy tego nie leczył{@creature sludge hag|MGELFT|wiedźma}z wdzięcznością - świeże pieczone ciasto może być trudne!",
-                        "Czy można {@creature sludge hag|MGELFT|wiedźma}dać się oszukać? Może być słabość do wypływającego i urządzenia, które jest dobre, może ich pokonać w grze losowej.",
-                        "Czy możesz pomóc swojemu przyjaciołom? Twoja przyjaciółka, Tasha, jest całkiem potężną czarownicą. Może ona wie coś o{@creature sludge hag|MGELFT|wiedźma} słabość, którą możesz wykorzystać."
+                        "Czy można {@creature sludge hag|MGELFT|wiedźma} targować się? Każdy ma coś, czego pragnie lub pragnie. Może istnieje sposób, aby uzyskać dostęp, co to jest {@creature sludge hag|MGELFT|wiedźma} pragnienia ponad wszystko inne.",
+                        "Czy można się zaprzyjaźnić z {@creature sludge hag|MGELFT|wiedźma}? Być może nikt nigdy tego nie leczył {@creature sludge hag|MGELFT|wiedźma} z wdzięcznością - świeże pieczone ciasto może być trudne!",
+                        "Czy można {@creature sludge hag|MGELFT|wiedźma} dać się oszukać? Może być słabość do wypływającego i urządzenia, które jest dobre, może ich pokonać w grze losowej.",
+                        "Czy możesz pomóc swojemu przyjaciołom? Twoja przyjaciółka, Tasha, jest całkiem potężną czarownicą. Może ona wie coś o {@creature sludge hag|MGELFT|wiedźma} słabość, którą możesz wykorzystać."
                       ]
                     }
                   ],
@@ -2329,7 +2329,7 @@
               "rows": [
                 [
                   "1",
-                  "Flet, na doświadczenie gra się, przy użyciu:{@creature pegasus}. (Gdzie jest {@creature pegasus}polecieć, jeśli wpadniesz na jego grzbiet?)"
+                  "Flet, na doświadczenie gra się, przy użyciu: {@creature pegasus}. (Gdzie jest {@creature pegasus} polecieć, jeśli wpadniesz na jego grzbiet?)"
                 ],
                 [
                   "2",
@@ -2337,7 +2337,7 @@
                 ],
                 [
                   "3",
-                  "A {@creature pixie}Podlatuje do ciebie i pyta, czy możesz gonić A{@creature troll}z dala od swojej wioski. (Jak się ujawnigo trolla?)"
+                  "{@creature pixie} Podlatuje do ciebie i pyta, czy możesz gonić A {@creature troll} z dala od swojej wioski. (Jak się ujawnigo trolla?)"
                 ],
                 [
                   "4",
@@ -2353,7 +2353,7 @@
                 ],
                 [
                   "7",
-                  "Jedna z kobiet w sieci jest trzymana a{@creature tiger}. Gdy zastanawiasz się, co z tym zrobić,{@creature tiger}mówi, że był to związek niziołek, który został przeklęty przez złego czarodzieja."
+                  "Jedna z kobiet w sieci jest trzymana {@creature tiger}. Gdy zastanawiasz się, co z tym zrobić, {@creature tiger} mówi, że był to związek niziołek, który został przeklęty przez złego czarodzieja."
                 ],
                 [
                   "8",
@@ -2544,7 +2544,7 @@
                   "page": 35,
                   "entries": [
                     "{@i Mały Dankwood Almiraj}",
-                    "Winky-Bix jako pierwszy pomaga w potrzebie. Potrafią rzucić kantrip{@spell Light}, raz na każdy dłuższy odpoczynek.",
+                    "Winky-Bix jako pierwszy pomaga w potrzebie. Potrafią rzucić kantrip {@spell Light}, raz na każdy dłuższy odpoczynek.",
                     {
                       "type": "hr"
                     },
@@ -2566,7 +2566,7 @@
                       ],
                       "id": "027"
                     },
-                    "{@skillCheck nature 2} Do {@skill Nature} sprawdza"
+                    "{@skillCheck nature 2} do {@skill Nature} sprawdza"
                   ],
                   "id": "025"
                 },
@@ -2609,7 +2609,7 @@
                       ],
                       "id": "02a"
                     },
-                    "{@skillCheck perception 2} Do {@skill Perception} sprawdza"
+                    "{@skillCheck perception 2} do {@skill Perception} sprawdza"
                   ],
                   "id": "028"
                 },
@@ -2652,7 +2652,7 @@
                       ],
                       "id": "02d"
                     },
-                    "{@d20 3} do testów charyzmy"
+                    "{@d20 3} do testów Charyzmy"
                   ],
                   "id": "02b"
                 },
@@ -2673,7 +2673,7 @@
                   "page": 35,
                   "entries": [
                     "{@i Mały Sprite}",
-                    "Pippy jest zawzięty {@creature sprite}wojownik przestrzegający obroną Dankwood. Jeśli Pippy jest emitowany na odległość 3 metrów, nie możesz{@condition frightened}.",
+                    "Pippy jest zawzięty {@creature sprite} wojownik przestrzegający obroną Dankwood. Jeśli Pippy jest emitowany na odległość 10 stóp, nie możesz {@condition frightened}.",
                     {
                       "type": "hr"
                     },
@@ -2768,7 +2768,7 @@
                 "Rozwiń, a następnie złóż na pół wszerz",
                 "Rozłóż, a następnie złóż krawędzie do środka",
                 "Twój papier powinien mieć takie zagniecenia.",
-                "Złóż na pół wszerz i wykonaj nacięcie w połowie długości{@color X|ee1c25}",
+                "Złóż na pół wszerz i wykonaj nacięcie w połowie długości {@color X|ee1c25}",
                 "Rozwiń, a następnie złóż elektryczny i wepchnij końce w kierunku środkowym",
                 "Złóż wszystkie strony razem w swojej mini księgę zaklęć!",
                 "Ta-da!"
@@ -2797,10 +2797,10 @@
             "type": "internal",
             "path": "book/MGELFT/00030.webp"
           },
-          "title": "Ja ❤️ Extra Life i sowie niedźwiedzie",
+          "title": "Ja ❤️ Extra Life i sowoniedźwiedzie",
           "credit": "Emi Tanji",
           "expectsLightBackground": true,
-          "altText": "Ja ❤️ Extra Life i sowie niedźwiedzie",
+          "altText": "Ja ❤️ Extra Life i sowoniedźwiedzie",
           "width": 1655,
           "height": 1278
         },
@@ -2814,7 +2814,7 @@
               "entries": [
                 "Można nie być niezależnym jak ty, a ty możesz nie być niezależny jak ja. Ale ta wielka różnorodność należy celebrować i dostrzegać.",
                 "{@style Dziękuję|large}",
-                "za dołączenie do Muk, {@creature Birdsquirrel|AWM}i ja na innym przygodzie w Dankwood - naszym świecie dodatkowym, dostępnymi talentami Adama Lee i Chrisa Lindsaya.",
+                "za dołączenie do Muk, {@creature Birdsquirrel|AWM} i ja na innym przygodzie w Dankwood - naszym świecie dodatkowym, dostępnymi talentami Adama Lee i Chrisa Lindsaya.",
                 "Dziękujemy wszystkim za doping, wsparcie i czas z nami. Wspólne występy do niezastąpionego skarbu.",
                 "Razem możemy podziękować, podziękować, uśmiech i wsparcie, które kultywuje społeczność Dungeons & Dragons. Bądźmy życzliwi, czyńmy dobro i wspólnie opowiadajmy nasze historie."
               ],
@@ -2842,15 +2842,15 @@
       "name": "Pomysły na przygodę",
       "page": 30,
       "entries": [
-        "Rozwiązanie problemu w Dankwood, które można zastosować bez uciekania się do walki. Gobliny potrafią wymknąć się z nieumiejętności, umieć się twardo i blefować, rozwiązując problemy, a także są znane z tego, że potrafią zaprzyjaźnić się z każdym każdym (nawet){@creature Dankwood Grung|MGELFT|zrzędliwy grung}!).",
-        "Przeczytaj tematy związane z przygodami, aby zapoznać się z problemami lub tajemnicami, a następnie zapoznać się z pytaniami. Pytania te dotyczą graczy, którzy opracowali własne, innowacyjne systemy, rozwiązania i ponosili odpowiedzialność za własną historię Dankwood. Nieskończona liczba urządzeń końcowych została przekazana każdej historii, więc wypuść, aby Twoja wyobraźnia poprowadziła Cię!",
+        "Rozwiązanie problemu w Dankwood, które można zastosować bez uciekania się do walki. Gobliny potrafią wymknąć się z nieumiejętności, umieć się twardo i blefować, rozwiązując problemy, a także są znane z tego, że potrafią zaprzyjaźnić się z każdym każdym (nawet) {@creature Dankwood Grung|MGELFT|zrzędliwy grung}!).",
+        "Przeczytaj tematy związane z przygodami, aby zapoznać się z problemami lub tajemnicami, a następnie zapoznać się z pytaniami. Pytania te dotyczą graczy, którzy opracowali własne, innowacyjne systemy, rozwiązania i ponosili odpowiedzialność za własną historię Dankwood. Nieskończona liczba urządzeń końcowych została przekazana każdej historii, więc wypuść, aby twoja wyobraźnia poprowadziła cię!",
         {
           "type": "entries",
           "name": "Impreza Taszy",
           "page": 30,
           "entries": [
-            "Tasza potrzebna pomoc! Chce urządzić urządzenia i swoje urządzenia zupę Green Bubble. Wszyscy w Gob-Town są podekscytowani, ale Tasha mówi, że do wykonania zupy Green Bubble wymagają lepkich pajęczyn z rzadkich i nieuchwytnych gatunków.{@creature spiderfrog|MGELFT}. Czy wiesz, gdzie jest możliwe dla niej trochę?",
-            "Słyszeliście, że {@creature King Robbit the Slimy|MGELFT|grungowy król, Robbit Śluzowaty}, może wiedzieć, gdzie je uzasadniono - albo na i{@creature Dankwood Grung|MGELFT|jego pomruki}może nawet mieć kilka sieci do handlu.",
+            "Tasza potrzebna pomoc! Chce urządzić urządzenia i swoje urządzenia zupę Green Bubble. Wszyscy w Gob-Town są podekscytowani, ale Tasha mówi, że do wykonania zupy Green Bubble wymagają lepkich pajęczyn z rzadkich i nieuchwytnych gatunków. {@creature spiderfrog|MGELFT}. Czy wiesz, gdzie jest możliwe dla niej trochę?",
+            "Słyszeliście, że {@creature King Robbit the Slimy|MGELFT|grungowy król, Robbit Śluzowaty}, może wiedzieć, gdzie je uzasadniono - albo na i {@creature Dankwood Grung|MGELFT|jego pomruki} może nawet mieć kilka sieci do handlu.",
             {
               "type": "entries",
               "name": "Pytania, które należy zadać:",
@@ -2860,8 +2860,8 @@
                   "type": "list",
                   "page": 30,
                   "items": [
-                    "Co robi {@creature King Robbit the Slimy|MGELFT|Król Robbit}Chcę w zamian za informację o lokalizacji{@creature spiderfrog|MGELFT|pająki}lub (jeśli masz) do sieci? Jeśli się wiesz, co mu się podoba, być może będziesz mógł z nim handlować.",
-                    "Jeśli {@creature Dankwood Grung|MGELFT|grubo}są zbyt zrzędliwi, aby kto wiedziałby, gdzie ich szukać{@creature spiderfrog|MGELFT}sieć w Dankwood? Kogo należy przekazać, aby wyciągnąć takie informacje? Jest mnóstwo przyjaciół goblinów, którzy zajmują się różnymi rzeczami!"
+                    "Co robi {@creature King Robbit the Slimy|MGELFT|Król Robbit} Chcę w zamian za informację o lokalizacji {@creature spiderfrog|MGELFT|pajęczaby} lub (jeśli masz) do sieci? Jeśli się wiesz, co mu się podoba, być może będziesz mógł z nim handlować.",
+                    "Jeśli {@creature Dankwood Grung|MGELFT|grubo} są zbyt zrzędliwi, aby kto wiedziałby, gdzie ich szukać {@creature spiderfrog|MGELFT} sieć w Dankwood? Kogo należy przekazać, aby wyciągnąć takie informacje? Jest mnóstwo przyjaciół goblinów, którzy zajmują się różnymi rzeczami!"
                   ]
                 }
               ],
@@ -2872,8 +2872,8 @@
               "name": "Zapytaj w mieście Gob! znajdź rzeczy!",
               "page": 30,
               "entries": [
-                "{@creature King Robbit the Slimy|MGELFT|Król Robbit} jest sprytny i {@creature Dankwood Grung|MGELFT|pomruki}są bardzo zrzędliwi. Nie będzie łatwo go naprawić{@creature spiderfrog|MGELFT|żaba pająk} z nich sieci.",
-                "Tasza o tym wie {@creature spiderfrog|MGELFT|pająki}przędą swoje sieci obok ścieków, nieruchomych stawów, w których odbijają się światło księżyca. Wydają się również wysokie, piskliwy dźwięk podczas pełni księżyca."
+                "{@creature King Robbit the Slimy|MGELFT|Król Robbit} jest sprytny i {@creature Dankwood Grung|MGELFT|pomruki} są bardzo zrzędliwi. Nie będzie łatwo go naprawić {@creature spiderfrog|MGELFT|żaba pająk} z nich sieci.",
+                "Tasza o tym wie {@creature spiderfrog|MGELFT|pajęczaby} przędą swoje sieci obok ścieków, nieruchomych stawów, w których odbijają się światło księżyca. Wydają się również wysokie, piskliwy dźwięk podczas pełni księżyca."
               ],
               "id": "01c"
             },
@@ -2897,14 +2897,14 @@
           "page": 30,
           "entries": [
             "Wędrując po Dankwood, znalazłeś {@creature yeti tyke|MGELFT}. To małe, smutne stworzenie, ale prawdopodobnie dzieje się tak, że po prostu tęskni za rodziną.",
-            "Jesteś pewien, że jego rodzina mieszka w Snowy Hills na północy. To długa podróż, ale jeśli to{@creature yeti tyke|MGELFT|urwis}wrócił do domu, ktoś musi mu uciec.",
+            "Jesteś pewien, że jego rodzina mieszka w Snowy Hills na północy. To długa podróż, ale jeśli to {@creature yeti tyke|MGELFT|urwis} wrócił do domu, ktoś musi mu uciec.",
             {
               "type": "entries",
               "name": "Prawdziwa historia!",
               "page": 30,
               "entries": [
                 "Yeti tyke został oddzielony od rodziców przez grupę {@creature Dankwood Duergar|MGELFT|zrzędliwy duergar}. Yeti żyją w jaskini, ale ta jaskinia zawiera sekretne drzwi prowadzące do podziemnego labiryntu, w którym ukryty jest starożytny skarb. Yeti nie wiedziały o sekretnych drzwiach ani o skarbie, ale {@creature Dankwood Duergar|MGELFT|duergar} z pewnością wiedział i wypędził je z jaskini, aby mogły polować na łup.",
-                "Kiedy bohaterowie zwracają {@creature yeti tyke|MGELFT|urwis} rodzicom Yeti opowiadają im o {@creature Dankwood Duergar|MGELFT|zrzędliwy duergar}i jak już wypędzeni z domu. Czy nasi bohaterowie mogą pomóc Yeti z powrotem w ich domu, dać duergarom buta i może dostarczyć trochę skarbu, który jest wymagany przez duergarzy?"
+                "Kiedy bohaterowie zwracają {@creature yeti tyke|MGELFT|urwis} rodzicom Yeti opowiadają im o {@creature Dankwood Duergar|MGELFT|zrzędliwy duergar} i jak już wypędzeni z domu. Czy nasi bohaterowie mogą pomóc Yeti z powrotem w ich domu, dać duergarom buta i może dostarczyć trochę skarbu, który jest wymagany przez duergarzy?"
               ],
               "id": "01e"
             },
@@ -2945,7 +2945,7 @@
           "name": "Przeklęta wiosna",
           "page": 30,
           "entries": [
-            "Bohaterowie spotykają m.in{@creature pixie}który płacze przy źródle śmierdzącego błota i bulgoczącego mułu. Jeśli pytają, co się dzieje, odpowiada im, że jej piękne źródło jest przeklęte przez zło{@creature sludge hag|MGELFT}który przeniósł się do Dankwood. Pytania, czy bohaterowie mogą pomóc w rozwiązaniu problemu klątwę.",
+            "Bohaterowie spotykają m.in {@creature pixie} który płacze przy źródle śmierdzącego błota i bulgoczącego mułu. Jeśli pytają, co się dzieje, odpowiada im, że jej piękne źródło jest przeklęte przez zło {@creature sludge hag|MGELFT} który przeniósł się do Dankwood. Pytania, czy bohaterowie mogą pomóc w rozwiązaniu problemu klątwę.",
             {
               "type": "entries",
               "name": "Pytania, które należy zadać:",
@@ -2955,10 +2955,10 @@
                   "type": "list",
                   "page": 30,
                   "items": [
-                    "Czy można {@creature sludge hag|MGELFT|wiedźma}targować się? Każdy ma coś, czego pragnie lub pragnie. Może istnieje sposób, aby uzyskać dostęp, co to jest{@creature sludge hag|MGELFT|wiedźma} pragnienia ponad wszystko inne.",
-                    "Czy można się zaprzyjaźnić z {@creature sludge hag|MGELFT|wiedźma}? Być może nikt nigdy tego nie leczył{@creature sludge hag|MGELFT|wiedźma}z wdzięcznością - świeże pieczone ciasto może być trudne!",
-                    "Czy można {@creature sludge hag|MGELFT|wiedźma}dać się oszukać? Może być słabość do wypływającego i urządzenia, które jest dobre, może ich pokonać w grze losowej.",
-                    "Czy możesz pomóc swojemu przyjaciołom? Twoja przyjaciółka, Tasha, jest całkiem potężną czarownicą. Może ona wie coś o{@creature sludge hag|MGELFT|wiedźma} słabość, którą możesz wykorzystać."
+                    "Czy można {@creature sludge hag|MGELFT|wiedźma} targować się? Każdy ma coś, czego pragnie lub pragnie. Może istnieje sposób, aby uzyskać dostęp, co to jest {@creature sludge hag|MGELFT|wiedźma} pragnienia ponad wszystko inne.",
+                    "Czy można się zaprzyjaźnić z {@creature sludge hag|MGELFT|wiedźma}? Być może nikt nigdy tego nie leczył {@creature sludge hag|MGELFT|wiedźma} z wdzięcznością - świeże pieczone ciasto może być trudne!",
+                    "Czy można {@creature sludge hag|MGELFT|wiedźma} dać się oszukać? Może być słabość do wypływającego i urządzenia, które jest dobre, może ich pokonać w grze losowej.",
+                    "Czy możesz pomóc swojemu przyjaciołom? Twoja przyjaciółka, Tasha, jest całkiem potężną czarownicą. Może ona wie coś o {@creature sludge hag|MGELFT|wiedźma} słabość, którą możesz wykorzystać."
                   ]
                 }
               ],
@@ -2975,8 +2975,8 @@
       "name": "Impreza Taszy",
       "page": 30,
       "entries": [
-        "Tasza potrzebna pomoc! Chce urządzić urządzenia i swoje urządzenia zupę Green Bubble. Wszyscy w Gob-Town są podekscytowani, ale Tasha mówi, że do wykonania zupy Green Bubble wymagają lepkich pajęczyn z rzadkich i nieuchwytnych gatunków.{@creature spiderfrog|MGELFT}. Czy wiesz, gdzie jest możliwe dla niej trochę?",
-        "Słyszeliście, że {@creature King Robbit the Slimy|MGELFT|grungowy król, Robbit Śluzowaty}, może wiedzieć, gdzie je uzasadniono - albo na i{@creature Dankwood Grung|MGELFT|jego pomruki}może nawet mieć kilka sieci do handlu.",
+        "Tasza potrzebna pomoc! Chce urządzić urządzenia i swoje urządzenia zupę Green Bubble. Wszyscy w Gob-Town są podekscytowani, ale Tasha mówi, że do wykonania zupy Green Bubble wymagają lepkich pajęczyn z rzadkich i nieuchwytnych gatunków. {@creature spiderfrog|MGELFT}. Czy wiesz, gdzie jest możliwe dla niej trochę?",
+        "Słyszeliście, że {@creature King Robbit the Slimy|MGELFT|grungowy król, Robbit Śluzowaty}, może wiedzieć, gdzie je uzasadniono - albo na i {@creature Dankwood Grung|MGELFT|jego pomruki} może nawet mieć kilka sieci do handlu.",
         {
           "type": "entries",
           "name": "Pytania, które należy zadać:",
@@ -2986,8 +2986,8 @@
               "type": "list",
               "page": 30,
               "items": [
-                "Co robi {@creature King Robbit the Slimy|MGELFT|Król Robbit}Chcę w zamian za informację o lokalizacji{@creature spiderfrog|MGELFT|pająki}lub (jeśli masz) do sieci? Jeśli się wiesz, co mu się podoba, być może będziesz mógł z nim handlować.",
-                "Jeśli {@creature Dankwood Grung|MGELFT|grubo}są zbyt zrzędliwi, aby kto wiedziałby, gdzie ich szukać{@creature spiderfrog|MGELFT}sieć w Dankwood? Kogo należy przekazać, aby wyciągnąć takie informacje? Jest mnóstwo przyjaciół goblinów, którzy zajmują się różnymi rzeczami!"
+                "Co robi {@creature King Robbit the Slimy|MGELFT|Król Robbit} Chcę w zamian za informację o lokalizacji {@creature spiderfrog|MGELFT|pajęczaby} lub (jeśli masz) do sieci? Jeśli się wiesz, co mu się podoba, być może będziesz mógł z nim handlować.",
+                "Jeśli {@creature Dankwood Grung|MGELFT|grubo} są zbyt zrzędliwi, aby kto wiedziałby, gdzie ich szukać {@creature spiderfrog|MGELFT} sieć w Dankwood? Kogo należy przekazać, aby wyciągnąć takie informacje? Jest mnóstwo przyjaciół goblinów, którzy zajmują się różnymi rzeczami!"
               ]
             }
           ],
@@ -2998,8 +2998,8 @@
           "name": "Zapytaj w mieście Gob! znajdź rzeczy!",
           "page": 30,
           "entries": [
-            "{@creature King Robbit the Slimy|MGELFT|Król Robbit} jest sprytny i {@creature Dankwood Grung|MGELFT|pomruki}są bardzo zrzędliwi. Nie będzie łatwo go naprawić{@creature spiderfrog|MGELFT|żaba pająk} z nich sieci.",
-            "Tasza o tym wie {@creature spiderfrog|MGELFT|pająki}przędą swoje sieci obok ścieków, nieruchomych stawów, w których odbijają się światło księżyca. Wydają się również wysokie, piskliwy dźwięk podczas pełni księżyca."
+            "{@creature King Robbit the Slimy|MGELFT|Król Robbit} jest sprytny i {@creature Dankwood Grung|MGELFT|pomruki} są bardzo zrzędliwi. Nie będzie łatwo go naprawić {@creature spiderfrog|MGELFT|żaba pająk} z nich sieci.",
+            "Tasza o tym wie {@creature spiderfrog|MGELFT|pajęczaby} przędą swoje sieci obok ścieków, nieruchomych stawów, w których odbijają się światło księżyca. Wydają się również wysokie, piskliwy dźwięk podczas pełni księżyca."
           ],
           "id": "01c"
         },
@@ -3026,8 +3026,8 @@
           "type": "list",
           "page": 30,
           "items": [
-            "Co robi {@creature King Robbit the Slimy|MGELFT|Król Robbit}Chcę w zamian za informację o lokalizacji{@creature spiderfrog|MGELFT|pająki}lub (jeśli masz) do sieci? Jeśli się wiesz, co mu się podoba, być może będziesz mógł z nim handlować.",
-            "Jeśli {@creature Dankwood Grung|MGELFT|grubo}są zbyt zrzędliwi, aby kto wiedziałby, gdzie ich szukać{@creature spiderfrog|MGELFT}sieć w Dankwood? Kogo należy przekazać, aby wyciągnąć takie informacje? Jest mnóstwo przyjaciół goblinów, którzy zajmują się różnymi rzeczami!"
+            "Co robi {@creature King Robbit the Slimy|MGELFT|Król Robbit} Chcę w zamian za informację o lokalizacji {@creature spiderfrog|MGELFT|pajęczaby} lub (jeśli masz) do sieci? Jeśli się wiesz, co mu się podoba, być może będziesz mógł z nim handlować.",
+            "Jeśli {@creature Dankwood Grung|MGELFT|grubo} są zbyt zrzędliwi, aby kto wiedziałby, gdzie ich szukać {@creature spiderfrog|MGELFT} sieć w Dankwood? Kogo należy przekazać, aby wyciągnąć takie informacje? Jest mnóstwo przyjaciół goblinów, którzy zajmują się różnymi rzeczami!"
           ]
         }
       ],
@@ -3039,14 +3039,14 @@
       "page": 30,
       "entries": [
         "Wędrując po Dankwood, znalazłeś {@creature yeti tyke|MGELFT}. To małe, smutne stworzenie, ale prawdopodobnie dzieje się tak, że po prostu tęskni za rodziną.",
-        "Jesteś pewien, że jego rodzina mieszka w Snowy Hills na północy. To długa podróż, ale jeśli to{@creature yeti tyke|MGELFT|urwis}wrócił do domu, ktoś musi mu uciec.",
+        "Jesteś pewien, że jego rodzina mieszka w Snowy Hills na północy. To długa podróż, ale jeśli to {@creature yeti tyke|MGELFT|urwis} wrócił do domu, ktoś musi mu uciec.",
         {
           "type": "entries",
           "name": "Prawdziwa historia!",
           "page": 30,
           "entries": [
             "Yeti tyke został oddzielony od rodziców przez grupę {@creature Dankwood Duergar|MGELFT|zrzędliwy duergar}. Yeti żyją w jaskini, ale ta jaskinia zawiera sekretne drzwi prowadzące do podziemnego labiryntu, w którym ukryty jest starożytny skarb. Yeti nie wiedziały o sekretnych drzwiach ani o skarbie, ale {@creature Dankwood Duergar|MGELFT|duergar} z pewnością wiedział i wypędził je z jaskini, aby mogły polować na łup.",
-            "Kiedy bohaterowie zwracają {@creature yeti tyke|MGELFT|urwis} rodzicom Yeti opowiadają im o {@creature Dankwood Duergar|MGELFT|zrzędliwy duergar}i jak już wypędzeni z domu. Czy nasi bohaterowie mogą pomóc Yeti z powrotem w ich domu, dać duergarom buta i może dostarczyć trochę skarbu, który jest wymagany przez duergarzy?"
+            "Kiedy bohaterowie zwracają {@creature yeti tyke|MGELFT|urwis} rodzicom Yeti opowiadają im o {@creature Dankwood Duergar|MGELFT|zrzędliwy duergar} i jak już wypędzeni z domu. Czy nasi bohaterowie mogą pomóc Yeti z powrotem w ich domu, dać duergarom buta i może dostarczyć trochę skarbu, który jest wymagany przez duergarzy?"
           ],
           "id": "01e"
         },
@@ -3088,7 +3088,7 @@
       "page": 30,
       "entries": [
         "Yeti tyke został oddzielony od rodziców przez grupę {@creature Dankwood Duergar|MGELFT|zrzędliwy duergar}. Yeti żyją w jaskini, ale ta jaskinia zawiera sekretne drzwi prowadzące do podziemnego labiryntu, w którym ukryty jest starożytny skarb. Yeti nie wiedziały o sekretnych drzwiach ani o skarbie, ale {@creature Dankwood Duergar|MGELFT|duergar} z pewnością wiedział i wypędził je z jaskini, aby mogły polować na łup.",
-        "Kiedy bohaterowie zwracają {@creature yeti tyke|MGELFT|urwis} rodzicom Yeti opowiadają im o {@creature Dankwood Duergar|MGELFT|zrzędliwy duergar}i jak już wypędzeni z domu. Czy nasi bohaterowie mogą pomóc Yeti z powrotem w ich domu, dać duergarom buta i może dostarczyć trochę skarbu, który jest wymagany przez duergarzy?"
+        "Kiedy bohaterowie zwracają {@creature yeti tyke|MGELFT|urwis} rodzicom Yeti opowiadają im o {@creature Dankwood Duergar|MGELFT|zrzędliwy duergar} i jak już wypędzeni z domu. Czy nasi bohaterowie mogą pomóc Yeti z powrotem w ich domu, dać duergarom buta i może dostarczyć trochę skarbu, który jest wymagany przez duergarzy?"
       ],
       "id": "01e"
     },
@@ -3115,7 +3115,7 @@
       "name": "Przeklęta wiosna",
       "page": 30,
       "entries": [
-        "Bohaterowie spotykają m.in{@creature pixie}który płacze przy źródle śmierdzącego błota i bulgoczącego mułu. Jeśli pytają, co się dzieje, odpowiada im, że jej piękne źródło jest przeklęte przez zło{@creature sludge hag|MGELFT}który przeniósł się do Dankwood. Pytania, czy bohaterowie mogą pomóc w rozwiązaniu problemu klątwę.",
+        "Bohaterowie spotykają m.in {@creature pixie} który płacze przy źródle śmierdzącego błota i bulgoczącego mułu. Jeśli pytają, co się dzieje, odpowiada im, że jej piękne źródło jest przeklęte przez zło {@creature sludge hag|MGELFT} który przeniósł się do Dankwood. Pytania, czy bohaterowie mogą pomóc w rozwiązaniu problemu klątwę.",
         {
           "type": "entries",
           "name": "Pytania, które należy zadać:",
@@ -3125,10 +3125,10 @@
               "type": "list",
               "page": 30,
               "items": [
-                "Czy można {@creature sludge hag|MGELFT|wiedźma}targować się? Każdy ma coś, czego pragnie lub pragnie. Może istnieje sposób, aby uzyskać dostęp, co to jest{@creature sludge hag|MGELFT|wiedźma} pragnienia ponad wszystko inne.",
-                "Czy można się zaprzyjaźnić z {@creature sludge hag|MGELFT|wiedźma}? Być może nikt nigdy tego nie leczył{@creature sludge hag|MGELFT|wiedźma}z wdzięcznością - świeże pieczone ciasto może być trudne!",
-                "Czy można {@creature sludge hag|MGELFT|wiedźma}dać się oszukać? Może być słabość do wypływającego i urządzenia, które jest dobre, może ich pokonać w grze losowej.",
-                "Czy możesz pomóc swojemu przyjaciołom? Twoja przyjaciółka, Tasha, jest całkiem potężną czarownicą. Może ona wie coś o{@creature sludge hag|MGELFT|wiedźma} słabość, którą możesz wykorzystać."
+                "Czy można {@creature sludge hag|MGELFT|wiedźma} targować się? Każdy ma coś, czego pragnie lub pragnie. Może istnieje sposób, aby uzyskać dostęp, co to jest {@creature sludge hag|MGELFT|wiedźma} pragnienia ponad wszystko inne.",
+                "Czy można się zaprzyjaźnić z {@creature sludge hag|MGELFT|wiedźma}? Być może nikt nigdy tego nie leczył {@creature sludge hag|MGELFT|wiedźma} z wdzięcznością - świeże pieczone ciasto może być trudne!",
+                "Czy można {@creature sludge hag|MGELFT|wiedźma} dać się oszukać? Może być słabość do wypływającego i urządzenia, które jest dobre, może ich pokonać w grze losowej.",
+                "Czy możesz pomóc swojemu przyjaciołom? Twoja przyjaciółka, Tasha, jest całkiem potężną czarownicą. Może ona wie coś o {@creature sludge hag|MGELFT|wiedźma} słabość, którą możesz wykorzystać."
               ]
             }
           ],
@@ -3146,10 +3146,10 @@
           "type": "list",
           "page": 30,
           "items": [
-            "Czy można {@creature sludge hag|MGELFT|wiedźma}targować się? Każdy ma coś, czego pragnie lub pragnie. Może istnieje sposób, aby uzyskać dostęp, co to jest{@creature sludge hag|MGELFT|wiedźma} pragnienia ponad wszystko inne.",
-            "Czy można się zaprzyjaźnić z {@creature sludge hag|MGELFT|wiedźma}? Być może nikt nigdy tego nie leczył{@creature sludge hag|MGELFT|wiedźma}z wdzięcznością - świeże pieczone ciasto może być trudne!",
-            "Czy można {@creature sludge hag|MGELFT|wiedźma}dać się oszukać? Może być słabość do wypływającego i urządzenia, które jest dobre, może ich pokonać w grze losowej.",
-            "Czy możesz pomóc swojemu przyjaciołom? Twoja przyjaciółka, Tasha, jest całkiem potężną czarownicą. Może ona wie coś o{@creature sludge hag|MGELFT|wiedźma} słabość, którą możesz wykorzystać."
+            "Czy można {@creature sludge hag|MGELFT|wiedźma} targować się? Każdy ma coś, czego pragnie lub pragnie. Może istnieje sposób, aby uzyskać dostęp, co to jest {@creature sludge hag|MGELFT|wiedźma} pragnienia ponad wszystko inne.",
+            "Czy można się zaprzyjaźnić z {@creature sludge hag|MGELFT|wiedźma}? Być może nikt nigdy tego nie leczył {@creature sludge hag|MGELFT|wiedźma} z wdzięcznością - świeże pieczone ciasto może być trudne!",
+            "Czy można {@creature sludge hag|MGELFT|wiedźma} dać się oszukać? Może być słabość do wypływającego i urządzenia, które jest dobre, może ich pokonać w grze losowej.",
+            "Czy możesz pomóc swojemu przyjaciołom? Twoja przyjaciółka, Tasha, jest całkiem potężną czarownicą. Może ona wie coś o {@creature sludge hag|MGELFT|wiedźma} słabość, którą możesz wykorzystać."
           ]
         }
       ],
@@ -3176,7 +3176,7 @@
           "rows": [
             [
               "1",
-              "Flet, na doświadczenie gra się, przy użyciu:{@creature pegasus}. (Gdzie jest {@creature pegasus}polecieć, jeśli wpadniesz na jego grzbiet?)"
+              "Flet, na doświadczenie gra się, przy użyciu: {@creature pegasus}. (Gdzie jest {@creature pegasus} polecieć, jeśli wpadniesz na jego grzbiet?)"
             ],
             [
               "2",
@@ -3184,7 +3184,7 @@
             ],
             [
               "3",
-              "A {@creature pixie}Podlatuje do ciebie i pyta, czy możesz gonić A{@creature troll}z dala od swojej wioski. (Jak się ujawnigo trolla?)"
+              "{@creature pixie} Podlatuje do ciebie i pyta, czy możesz gonić A {@creature troll} z dala od swojej wioski. (Jak się ujawnigo trolla?)"
             ],
             [
               "4",
@@ -3200,7 +3200,7 @@
             ],
             [
               "7",
-              "Jedna z kobiet w sieci jest trzymana a{@creature tiger}. Gdy zastanawiasz się, co z tym zrobić,{@creature tiger}mówi, że był to związek niziołek, który został przeklęty przez złego czarodzieja."
+              "Jedna z kobiet w sieci jest trzymana {@creature tiger}. Gdy zastanawiasz się, co z tym zrobić, {@creature tiger} mówi, że był to związek niziołek, który został przeklęty przez złego czarodzieja."
             ],
             [
               "8",
@@ -3391,7 +3391,7 @@
               "page": 35,
               "entries": [
                 "{@i Mały Dankwood Almiraj}",
-                "Winky-Bix jako pierwszy pomaga w potrzebie. Potrafią rzucić kantrip{@spell Light}, raz na każdy dłuższy odpoczynek.",
+                "Winky-Bix jako pierwszy pomaga w potrzebie. Potrafią rzucić kantrip {@spell Light}, raz na każdy dłuższy odpoczynek.",
                 {
                   "type": "hr"
                 },
@@ -3413,7 +3413,7 @@
                   ],
                   "id": "027"
                 },
-                "{@skillCheck nature 2} Do {@skill Nature} sprawdza"
+                "{@skillCheck nature 2} do {@skill Nature} sprawdza"
               ],
               "id": "025"
             },
@@ -3456,7 +3456,7 @@
                   ],
                   "id": "02a"
                 },
-                "{@skillCheck perception 2} Do {@skill Perception} sprawdza"
+                "{@skillCheck perception 2} do {@skill Perception} sprawdza"
               ],
               "id": "028"
             },
@@ -3499,7 +3499,7 @@
                   ],
                   "id": "02d"
                 },
-                "{@d20 3} do testów charyzmy"
+                "{@d20 3} do testów Charyzmy"
               ],
               "id": "02b"
             },
@@ -3520,7 +3520,7 @@
               "page": 35,
               "entries": [
                 "{@i Mały Sprite}",
-                "Pippy jest zawzięty {@creature sprite}wojownik przestrzegający obroną Dankwood. Jeśli Pippy jest emitowany na odległość 3 metrów, nie możesz{@condition frightened}.",
+                "Pippy jest zawzięty {@creature sprite} wojownik przestrzegający obroną Dankwood. Jeśli Pippy jest emitowany na odległość 10 stóp, nie możesz {@condition frightened}.",
                 {
                   "type": "hr"
                 },
@@ -3602,7 +3602,7 @@
             "Rozwiń, a następnie złóż na pół wszerz",
             "Rozłóż, a następnie złóż krawędzie do środka",
             "Twój papier powinien mieć takie zagniecenia.",
-            "Złóż na pół wszerz i wykonaj nacięcie w połowie długości{@color X|ee1c25}",
+            "Złóż na pół wszerz i wykonaj nacięcie w połowie długości {@color X|ee1c25}",
             "Rozwiń, a następnie złóż elektryczny i wepchnij końce w kierunku środkowym",
             "Złóż wszystkie strony razem w swojej mini księgę zaklęć!",
             "Ta-da!"

@@ -100,11 +100,11 @@ interface FumbleOverlay {
 
 const POLISH_PREREQUISITES: Record<string, string> = {
   'General feat': 'Atut ogólny',
-  'Spellcasting or Pact Magic feature': 'Cecha rzucania czarów lub Magia Paktu',
+  'Spellcasting or Pact Magic feature': 'Cecha rzucania zaklęć lub Magia Paktu',
   'Martial class: Fighter, Ranger, Paladin, Barbarian, or Blood Hunter':
     'Klasa wojownicza: Wojownik, Łowca, Paladyn, Barbarzyńca lub Łowca Krwi',
   'Full caster class: Cleric, Bard, Warlock, Wizard, Druid, or Sorcerer':
-    'Klasa pełnego rzucania czarów: Kleryk, Bard, Czarnoksiężnik, Czarodziej, Druid lub Zaklinacz',
+    'Klasa pełnego rzucania zaklęć: Kapłan, Bard, Czarownik, Czarodziej, Druid lub Zaklinacz',
   'Origin feat': 'Atut pochodzenia',
 };
 

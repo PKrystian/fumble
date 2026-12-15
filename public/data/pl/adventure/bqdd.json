@@ -6,15 +6,15 @@
       "id": "000",
       "entries": [
         "{@i Krótka przygoda dla postaci z poziomu 1}",
-        "{@i Zadanie Borderlands: Niebezpieczeństwo sztyletu} to przygoda Dungeons & Dragons, która wprowadza do gry czterech lub pięciu nowych graczy i uczy Cię, Mistrza Podziemi, jak ją dla nich uruchomić. Gra w tę krótką przygodę ma zająć dwie godziny.",
+        "{@i Zadanie Borderlands: Niebezpieczeństwo sztyletu} to przygoda Dungeons & Dragons, która wprowadza do gry czterech lub pięciu nowych graczy i uczy cię, Mistrza Gry, jak ją dla nich uruchomić. Gra w tę krótką przygodę ma zająć dwie godziny.",
         "Przygoda wykorzystuje elementy z {@adventure D&D Starter Set: Heroes of the Borderlands|HotB}, umożliwiając osobom posiadającym ten zestaw włączenie tych elementów, jeśli zajdzie taka potrzeba.",
         {
           "type": "inset",
           "name": "Podstawy",
           "id": "001",
           "entries": [
-            "Dungeons & Dragons (D&D) to gra oparta na opowiadaniu historii i odgrywaniu ról. Każdy gracz wciela się w postać poszukiwacza przygód: ​​bohatera posiadającego umiejętności i wiedzę - a czasem magię - która pozwala mu pokonać wyzwania i osiągnąć wielkość!",
-            "Jeden z uczestników zabawy wciela się w rolę Mistrz Gry (MG). DM pełni rolę głównego gawędziarza, strażnika tajemnic i sędziego. Ten dokument zawiera wszystko, co musisz wiedzieć, aby rozpocząć pracę jako DM.",
+            "Dungeons & Dragons (D&D) to gra oparta na opowiadaniu historii i odgrywaniu ról. Każdy gracz wciela się w postać poszukiwacza przygód: bohatera posiadającego umiejętności i wiedzę - a czasem magię - która pozwala mu pokonać wyzwania i osiągnąć wielkość!",
+            "Jeden z uczestników zabawy wciela się w rolę Mistrz Gry (MG). MG pełni rolę głównego gawędziarza, strażnika tajemnic i sędziego. Ten dokument zawiera wszystko, co musisz wiedzieć, aby rozpocząć pracę jako MG.",
             {
               "type": "entries",
               "name": "Zasady",
@@ -28,7 +28,7 @@
               "name": "Narzędzia",
               "id": "003",
               "entries": [
-                "Aby zagrać w tę grę, potrzebujesz tej przygody i kości: a {@dice d20}, {@dice d12}, {@dice d10}, {@dice d8}, {@dice d6}, I {@dice d4}. Jeśli nie masz tych kości, możesz znaleźć cyfrowe rolki do gry w Internecie. Każdy gracz powinien także mieć możliwość robienia notatek i śledzenia zmian na karcie postaci w miarę postępów w grze."
+                "Aby zagrać w tę grę, potrzebujesz tej przygody i kości: a {@dice d20}, {@dice d12}, {@dice d10}, {@dice d8}, {@dice d6} i {@dice d4}. Jeśli nie masz tych kości, możesz znaleźć cyfrowe kości do gry w Internecie. Każdy gracz powinien także mieć możliwość robienia notatek i śledzenia zmian na karcie postaci w miarę postępów w grze."
               ]
             }
           ]
@@ -96,7 +96,7 @@
           "name": "Prowadzenie gry w tej przygodzie",
           "id": "009",
           "entries": [
-            "Aby rozegrać tę przygodę, będziesz potrzebować: {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024} lub {@book Player's Handbook|XPHB}, {@book Dungeon Master's Guide|XDMG}, I {@book Monster Manual|XMM}.",
+            "Aby rozegrać tę przygodę, będziesz potrzebować: {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024} lub {@book Podręcznik Gracza|XPHB}, {@book Przewodnik Mistrza Podziemi|XDMG} i {@book Podręcznik Potworów|XMM}.",
             {
               "type": "entries",
               "name": "Pomocne paski boczne",
@@ -138,7 +138,7 @@
           "id": "00d",
           "entries": [
             "Aby rozpocząć tę przygodę, najpierw pokaż graczom karty postaci i przeczytaj na głos poniższy tekst, który omawia podstawy karty postaci.",
-            "Powinieneś użyć {@link gotowe znaki|https://www.dndbeyond.com/characters/premade} dostępny w D&D Beyond. Jeśli jesteś doświadczonym Mistrzem Podziemi, możesz chcieć stworzyć kolejną grupę postaci poziomu 1, aby Twoi gracze mogli przejąć je w D&D Beyond.",
+            "Powinieneś użyć {@link gotowe znaki|https://www.dndbeyond.com/characters/premade} dostępny w D&D Beyond. Jeśli jesteś doświadczonym Mistrzem Gry, możesz chcieć stworzyć kolejną grupę postaci poziomu 1, aby Twoi gracze mogli przejąć je w D&D Beyond.",
             {
               "type": "insetReadaloud",
               "id": "00e",
@@ -157,7 +157,7 @@
                   "name": "Gatunek, tło i klasa",
                   "id": "010",
                   "entries": [
-                    "Każda postać w D&D ma {@book Species|XPHB|4|Opisy gatunków}, {@book Background|XPHB|4|Opisy tła} i {@book Class|XPHB|3}, które pomagają określić, kim jest dana postać i co robi najlepiej. Inne informacje na karcie postaci opierają się na tych trzech elementach."
+                    "Każda postać w D&D ma {@book Species|XPHB|4|Opisy gatunków}, {@book Background|XPHB|4|Opisy Podłoży} i {@book Class|XPHB|3}, które pomagają określić, kim jest dana postać i co robi najlepiej. Inne informacje na karcie postaci opierają się na tych trzech elementach."
                   ]
                 },
                 {
@@ -165,8 +165,8 @@
                   "name": "Zdolności i wyniki umiejętności",
                   "id": "011",
                   "entries": [
-                    "Wszystkie stworzenia (łącznie z twoimi postaciami) mają sześć zdolności: Siłę, Zręczność, Kondycję, Inteligencję, Mądrość i Charyzmę. Każdy wynik zdolności reguluje określoną cechę. Siła to siła fizyczna; Zręczność to zwinność, refleks i równowaga; Konstytucja to zdrowie i wytrzymałość; Inteligencja to rozumowanie i pamięć; Mądrość to spostrzegawczość i hart ducha, a Charyzma to pewność siebie, opanowanie i urok.",
-                    "Każda umiejętność ma wynik od 1 do 20, chociaż twoje postacie będą miały wyniki od 8 (słabsze niż średnia ludzka) do 16 lub więcej (silne zdolności). Obok każdego z tych wyników znajduje się modyfikator zdolności. Za każdym razem, gdy robisz {@variantrule D20 Test|XPHB} (a {@dice d20} rzut, aby określić sukces lub porażkę) z określoną zdolnością, zmodyfikujesz rzut o liczbę tam występującą."
+                    "Wszystkie stworzenia (łącznie z twoimi postaciami) mają sześć zdolności: Siłę, Zręczność, Kondycję, Inteligencję, Mądrość i Charyzmę. Każdy wynik zdolności reguluje określoną cechę. Siła to siła fizyczna; Zręczność to zwinność, refleks i równowaga; Kondycja to zdrowie i wytrzymałość; Inteligencja to rozumowanie i pamięć; Mądrość to spostrzegawczość i hart ducha, a Charyzma to pewność siebie, opanowanie i urok.",
+                    "Każda umiejętność ma wynik od 1 do 20, chociaż twoje postacie będą miały wyniki od 8 (słabsze niż średnia ludzka) do 16 lub więcej (silne zdolności). Obok każdego z tych wyników znajduje się modyfikator cechy. Za każdym razem, gdy robisz {@variantrule D20 Test|XPHB} (a {@dice d20} rzut, aby określić sukces lub porażkę) z określoną zdolnością, zmodyfikujesz rzut o liczbę tam występującą."
                   ]
                 },
                 {
@@ -174,7 +174,7 @@
                   "name": "Inicjatywa",
                   "id": "012",
                   "entries": [
-                    "Każda postać ma {@variantrule Initiative|XPHB} modyfikator. Kiedy dotrzemy do punktu przygody, w którym będziemy musieli na zmianę - szczególnie podczas walki - powiem ci, żebyś \"rzucił Inicjatywę\". Kiedy to się stanie, rzuć a {@dice d20} i dodaj modyfikator Inicjatywy swojej postaci.",
+                    "Każda postać ma {@variantrule Initiative|XPHB} modyfikator. Kiedy dotrzemy do punktu przygody, w którym będziemy musieli na zmianę - szczególnie podczas walki - powiem ci, żebyś \"rzucił Inicjatywę\". Kiedy to się stanie, rzuć {@dice d20} i dodaj modyfikator Inicjatywy swojej postaci.",
                     "Gdy już zdobędziemy Inicjatywę wszystkich, uporządkuję je w odpowiedniej kolejności, zaczynając od postaci z najwyższym wynikiem na Inicjatywę. Od tego momentu będziesz działać w kolejności malejącej. Gdy wszyscy wykonają swoje czynności, runda się kończy. Kolejność Inicjatywy pozostaje taka sama z rundy na rundę przez całą walkę. Jeśli będzie remis, zadecyduję, która postać lub stworzenie zajmie pierwsze miejsce."
                   ]
                 }
@@ -208,7 +208,7 @@
                   "name": "Klasa pancerza i punkty wytrzymałości",
                   "id": "016",
                   "entries": [
-                    "Każda postać ma {@variantrule Armor Class|XPHB} (zwany także AC) i {@variantrule Hit Points|XPHB} (zwany także HP). Klasa Pancerza postaci opiera się na jej szybkości, pancerzu i innych czynnikach i opisuje, jak trudno jest trafić ją rzutem ataku. Im wyższe AC, tym trudniej je trafić. Punkty Wytrzymałości określają, ile obrażeń może przyjąć postać. Kiedy twoja postać otrzymuje obrażenia, odejmujesz je od jej punktów wytrzymałości. Jeśli Punkty Życia postaci osiągną 0, postać traci przytomność. W dalszej części gry dowiesz się, jak odzyskać punkty wytrzymałości."
+                    "Każda postać ma {@variantrule Armor Class|XPHB} (zwany także KP) i {@variantrule Hit Points|XPHB} (zwany także PW). Klasa Pancerza postaci opiera się na jej szybkości, pancerzu i innych czynnikach i opisuje, jak trudno jest trafić ją rzutem ataku. Im wyższe KP, tym trudniej je trafić. Punkty Wytrzymałości określają, ile obrażeń może przyjąć postać. Kiedy twoja postać otrzymuje obrażenia, odejmujesz je od jej punktów wytrzymałości. Jeśli Punkty Wytrzymałości postaci osiągną 0, postać traci przytomność. W dalszej części gry dowiesz się, jak odzyskać punkty wytrzymałości."
                   ]
                 },
                 {
@@ -216,7 +216,7 @@
                   "name": "Umiejętności",
                   "id": "017",
                   "entries": [
-                    "Każda postać może korzystać z umiejętności wymienionych na jej karcie postaci. Liczba znajdująca się po umiejętności pokazuje, co gracz dodaje do umiejętności {@dice d20} rolka. Im wyższa liczba, tym lepsza postać w danej umiejętności. Jeśli postać chce użyć umiejętności, której nie ma na jej karcie postaci, gracz rzuca 20-ścienną kością, dodając modyfikator wyniku zdolności, jeśli DM powie jej, że zdolność ma zastosowanie."
+                    "Każda postać może korzystać z umiejętności wymienionych na jej karcie postaci. Liczba znajdująca się po umiejętności pokazuje, co gracz dodaje do umiejętności {@dice d20} rzut. Im wyższa liczba, tym lepsza postać w danej umiejętności. Jeśli postać chce użyć umiejętności, której nie ma na jej karcie postaci, gracz rzuca 20-ścienną kością, dodając modyfikator wyniku zdolności, jeśli MG powie jej, że zdolność ma zastosowanie."
                   ]
                 },
                 {
@@ -232,7 +232,7 @@
                   "name": "Zaklęcia lub inne zdolności",
                   "id": "019",
                   "entries": [
-                    "Każda postać ma zaklęcia, cechy specjalne i inne zdolności. Możesz wybrać, kiedy twoja postać użyje swoich zaklęć lub zdolności specjalnych. Jednakże każda postać może używać swoich zaklęć i zdolności specjalnych ograniczoną liczbę razy lub tylko w szczególnych okolicznościach. Jeśli obok czaru lub zdolności znajduje się małe pole, oznacza to, że możesz go użyć tylko tyle razy. Zaznacz pole podczas korzystania z niego, aby śledzić liczbę pozostałych użyć."
+                    "Każda postać ma zaklęcia, cechy specjalne i inne zdolności. Możesz wybrać, kiedy twoja postać użyje swoich zaklęć lub zdolności specjalnych. Jednakże każda postać może używać swoich zaklęć i zdolności specjalnych ograniczoną liczbę razy lub tylko w szczególnych okolicznościach. Jeśli obok zaklęcia lub zdolności znajduje się małe pole, oznacza to, że możesz go użyć tylko tyle razy. Zaznacz pole podczas korzystania z niego, aby śledzić liczbę pozostałych użyć."
                   ]
                 }
               ]
@@ -244,7 +244,7 @@
           "name": "Wskazówki dla Mistrzów Lochów",
           "id": "01a",
           "entries": [
-            "Oto kilka ogólnych wskazówek dla nowych Mistrzów Podziemi.",
+            "Oto kilka ogólnych wskazówek dla nowych Mistrzów Gry.",
             {
               "type": "entries",
               "id": "01b",
@@ -266,7 +266,7 @@
                       "name": "Bądź wsparciem",
                       "id": "01e",
                       "entries": [
-                        "Gracze i DM są w tej samej drużynie. DM nie grają przeciwko postaciom. DM wygrywa, gdy gracze dobrze się bawią, a historia jest ekscytująca i zapadająca w pamięć.",
+                        "Gracze i MG są w tej samej drużynie. MG nie grają przeciwko postaciom. MG wygrywa, gdy gracze dobrze się bawią, a historia jest ekscytująca i zapadająca w pamięć.",
                         "{@b Użyj \"Tak i...\" lub \"Nie, ale...\"} Pozwól graczom odnieść jak największy sukces i uczestniczyć w historii. Jeśli chcą spróbować czegoś nieoczekiwanego, spróbuj powiedzieć \"tak\" i wprowadź swoje pomysły w historię. Jeśli musisz powiedzieć \"nie\" jakiemuś pomysłowi, zasugeruj opcje, które mogą zadziałać."
                       ]
                     },
@@ -275,15 +275,15 @@
                       "name": "Użyj swojej wyobraźni",
                       "id": "01f",
                       "entries": [
-                        "Przygody są zarysem Twojej gry. Zmień lub dodaj wszystko, co sprawi, że gra będzie przyjemniejsza. Jak pachnie potwór? To zależy od Ciebie lub możesz zapytać graczy, co myślą!"
+                        "Przygody są zarysem twojej gry. Zmień lub dodaj wszystko, co sprawi, że gra będzie przyjemniejsza. Jak pachnie potwór? To zależy od ciebie lub możesz zapytać graczy, co myślą!"
                       ]
                     },
                     {
                       "type": "entries",
-                      "name": "NPC są Twoim głosem",
+                      "name": "BN są twoim głosem",
                       "id": "020",
                       "entries": [
-                        "Podczas gdy gracze decydują, co robią ich postacie, DM kontroluje pozostałe postacie w grze. Postacie niezależne (znane również jako NPC) to świetne narzędzie, które pomaga postaciom zrozumieć grę i historię oraz płynnie wprowadzać informacje do historii."
+                        "Podczas gdy gracze decydują, co robią ich postacie, MG kontroluje pozostałe postacie w grze. Postacie niezależne (znane również jako BN) to świetne narzędzie, które pomaga postaciom zrozumieć grę i historię oraz płynnie wprowadzać informacje do historii."
                       ]
                     },
                     {
@@ -302,16 +302,16 @@
                         "Zachęcaj graczy, aby rozmawiali z tobą publicznie lub prywatnie, jeśli coś w grze ich zdenerwuje. Następnie zareaguj odpowiednio. Na przykład możesz pominąć niepokojące tematy, szybko opowiadając rozwiązanie danej sceny, a następnie przechodząc do następnej części historii.",
                         {
                           "type": "inset",
-                          "name": "Więcej porad DM",
+                          "name": "Więcej porad MG",
                           "id": "023",
                           "entries": [
-                            "Oto kilka bardziej zaawansowanych wskazówek dla Mistrzów Podziemi.",
+                            "Oto kilka bardziej zaawansowanych wskazówek dla Mistrzów Gry.",
                             {
                               "type": "entries",
                               "name": "Czas gry",
                               "id": "024",
                               "entries": [
-                                "Nauka wyznaczania tempa przygody, aby mieć pewność, że przebiegnie ona w ustalonych ramach czasowych, wymaga praktyki, ale oto kilka wskazówek, które mogą Ci w tym pomóc.",
+                                "Nauka wyznaczania tempa przygody, aby mieć pewność, że przebiegnie ona w ustalonych ramach czasowych, wymaga praktyki, ale oto kilka wskazówek, które mogą ci w tym pomóc.",
                                 "Daj każdemu możliwość komentowania i omawiania gry w jej trakcie. Gdy wszyscy będą mieli okazję wyrazić swoją opinię, zadać pytania i omówić sytuację w grze, poproś graczy o podjęcie decyzji i kontynuowanie gry.",
                                 "Aby podpowiedzieć graczom, podsumuj sytuację tak, jak ją rozumieją, a następnie powiedz: \"Co robisz?\""
                               ]
@@ -329,10 +329,10 @@
                               "name": "Przepływ gry",
                               "id": "026",
                               "entries": [
-                                "Sesja D&D rozpoczyna się od rozmowy DM i innych graczy. DM wyjaśnia sytuację, w której znajdują się postacie. Gracze mogą zadawać pytania na temat sytuacji, a DM odpowiada na te pytania, aby zapewnić jasność. Następnie DM zadaje najważniejsze pytanie z zestawu narzędzi DM:",
+                                "Sesja D&D rozpoczyna się od rozmowy MG i innych graczy. MG wyjaśnia sytuację, w której znajdują się postacie. Gracze mogą zadawać pytania na temat sytuacji, a MG odpowiada na te pytania, aby zapewnić jasność. Następnie MG zadaje najważniejsze pytanie z zestawu narzędzi MG:",
                                 "{@b \"Co robisz?\"} W tym momencie gracze wyjaśniają, czego chcą od swoich postaci. (Jeśli to, co chcą zrobić, jest niemożliwe, powiedz im o tym i poproś, aby wybrali inną akcję. Na przykład postać nie może przejść przez ścianę, chyba że ma jakąś specjalną zdolność lub magię, która jej na to pozwala.)",
-                                "Jeśli akcja jest bardzo łatwa do wykonania, postać automatycznie odnosi sukces. Otwarcie odblokowanych drzwi lub podniesienie lekkiego przedmiotu nie wymaga heroicznego wysiłku, więc nie {@dice d20} rolka jest konieczna.",
-                                "Kiedy działanie jest gdzieś pomiędzy łatwym a niemożliwym, próba jego wykonania może prowadzić do sukcesu lub porażki. Wtedy DM wzywa do {@dice d20} rolka. (Zobacz sekcję Testy D20 wcześniej w tym dokumencie.) Ten rzut wraz z jego modyfikatorami określa, czy postać odniesie sukces, czy porażkę. Co sukces lub porażka oznacza dla przygody? Tutaj Ty i gracze możecie wspólnie opowiedzieć historię!"
+                                "Jeśli akcja jest bardzo łatwa do wykonania, postać automatycznie odnosi sukces. Otwarcie odblokowanych drzwi lub podniesienie lekkiego przedmiotu nie wymaga heroicznego wysiłku, więc nie {@dice d20} rzut jest konieczna.",
+                                "Kiedy działanie jest gdzieś pomiędzy łatwym a niemożliwym, próba jego wykonania może prowadzić do sukcesu lub porażki. Wtedy MG wzywa do {@dice d20} rzut. (Zobacz sekcję Testy k20 wcześniej w tym dokumencie.) Ten rzut wraz z jego modyfikatorami określa, czy postać odniesie sukces, czy porażkę. Co sukces lub porażka oznacza dla przygody? Tutaj ty i gracze możecie wspólnie opowiedzieć historię!"
                               ]
                             },
                             {
@@ -340,8 +340,8 @@
                               "name": "Opowiadanie o sukcesach i porażkach",
                               "id": "027",
                               "entries": [
-                                "Kiedy A {@dice d20} rzut zakończy się sukcesem lub porażką, DM i gracze mogą przekształcić ten wynik w część toczącej się historii. Jak to wygląda, gdy potwór zostaje pokonany? Co powie lub zrobi Gnom Barbarzyńca, jeśli ciężki głaz blokujący jaskinię nie ustąpi? Te punkty w grze mogą zapoczątkować wspaniałe momenty w opowiadaniu historii i aktorstwie.",
-                                "Pamiętaj jednak, że częścią pracy DM jest kontynuowanie historii gry. Jeśli opisywanie każdego rzutu ataku w długiej walce staje się nudne, po prostu powiedz, ile obrażeń zadaje atak i przejdź do następnego ekscytującego momentu."
+                                "Kiedy A {@dice d20} rzut zakończy się sukcesem lub porażką, MG i gracze mogą przekształcić ten wynik w część toczącej się historii. Jak to wygląda, gdy potwór zostaje pokonany? Co powie lub zrobi Gnom Barbarzyńca, jeśli ciężki głaz blokujący jaskinię nie ustąpi? Te punkty w grze mogą zapoczątkować wspaniałe momenty w opowiadaniu historii i aktorstwie.",
+                                "Pamiętaj jednak, że częścią pracy MG jest kontynuowanie historii gry. Jeśli opisywanie każdego rzutu ataku w długiej walce staje się nudne, po prostu powiedz, ile obrażeń zadaje atak i przejdź do następnego ekscytującego momentu."
                               ]
                             }
                           ]
@@ -364,9 +364,9 @@
               "type": "insetReadaloud",
               "id": "029",
               "entries": [
-                "Teraz, gdy znasz już swoje postacie i podstawy zasad, rozegramy krótką przygodę, która wprowadzi Cię w Dungeons & Dragons. Jako Mistrz Podziemi mówię ci, co dzieje się w otaczającym cię świecie, a także na podstawie zasad i rzutów kośćmi określam, co wydarzy się w tej historii. Jednak najważniejszym aspektem gry jest Twój wkład. Pomagasz opowiadać historię przygód swoich bohaterów.",
-                "Za chwilę opiszę scenę, w której się znajdujesz, a potem powiesz mi, co chcesz, żeby zrobiła twoja postać. Twoja postać może próbować zrobić wszystko, ale każda postać jest specjalnie wyszkolona, ​​aby dobrze wykonywać określone czynności, więc zastanów się, w czym Twoja postać może odnieść większy sukces. Ich umiejętności, broń, zaklęcia, wyposażenie i zdolności są wyszczególnione i opisane na twojej karcie postaci.",
-                "Kiedy twoja postać zrobi coś, co może zakończyć się sukcesem lub porażką, poproszę cię o rzucenie jedną z tych 20-ściennych kości i dodanie do niej liczby. Nazywa się to {@variantrule D20 Test|XPHB}, a dodana liczba wskazuje, jak dobra jest twoja postać w tym, co próbuje zrobić. Wynik powie mi, czy Twoja postać odniesie sukces, czy porażkę. Potem opiszę wynik i historia potoczy się do przodu. Teraz zacznijmy grać w tę przygodę! Nazywa się {@i Zadanie Borderlands: Niebezpieczeństwo sztyletu}!"
+                "Teraz, gdy znasz już swoje postacie i podstawy zasad, rozegramy krótką przygodę, która wprowadzi cię w Dungeons & Dragons. Jako Mistrz Gry mówię ci, co dzieje się w otaczającym cię świecie, a także na podstawie zasad i rzutów kośćmi określam, co wydarzy się w tej historii. Jednak najważniejszym aspektem gry jest twój wkład. Pomagasz opowiadać historię przygód swoich bohaterów.",
+                "Za chwilę opiszę scenę, w której się znajdujesz, a potem powiesz mi, co chcesz, żeby zrobiła twoja postać. Twoja postać może próbować zrobić wszystko, ale każda postać jest specjalnie wyszkolona, aby dobrze wykonywać określone czynności, więc zastanów się, w czym twoja postać może odnieść większy sukces. Ich umiejętności, broń, zaklęcia, wyposażenie i zdolności są wyszczególnione i opisane na twojej karcie postaci.",
+                "Kiedy twoja postać zrobi coś, co może zakończyć się sukcesem lub porażką, poproszę cię o rzucenie jedną z tych 20-ściennych kości i dodanie do niej liczby. Nazywa się to {@variantrule D20 Test|XPHB}, a dodana liczba wskazuje, jak dobra jest twoja postać w tym, co próbuje zrobić. Wynik powie mi, czy twoja postać odniesie sukces, czy porażkę. Potem opiszę wynik i historia potoczy się do przodu. Teraz zacznijmy grać w tę przygodę! Nazywa się {@i Zadanie Borderlands: Niebezpieczeństwo sztyletu}!"
               ]
             },
             {
@@ -381,7 +381,7 @@
                   "items": [
                     {
                       "type": "item",
-                      "name": "Testy D20",
+                      "name": "Testy k20",
                       "entry": "20-ścienna kostka ({@dice d20}) to najczęściej używana kość w D&D. Rzuca się nim za każdym razem, gdy postać lub stworzenie próbuje zrobić coś ważnego. Rzeczy, które postać może próbować wykonać, są wymienione w sekcjach \"Ataki\" i \"Umiejętności\" na karcie postaci. Jeśli postać ma zostać zaatakowana lub pod wpływem efektu fizycznego lub psychicznego, może potrzebować \"{@variantrule Saving Throw|XPHB}.\""
                     }
                   ]
@@ -395,30 +395,30 @@
                     {
                       "type": "item",
                       "name": "Klasa pancerza",
-                      "entry": "Liczba, którą postać stara się wyrównać lub przekroczyć w rzucie ataku, nazywana jest klasą pancerza (zwaną także AC). Im wyższa klasa pancerza stworzenia, tym trudniej jest je trafić. W poprzednim przykładzie rzut ataku trafiłby istotę z klasą pancerza 15 lub niższą."
+                      "entry": "Liczba, którą postać stara się wyrównać lub przekroczyć w rzucie ataku, nazywana jest klasą pancerza (zwaną także KP). Im wyższa klasa pancerza stworzenia, tym trudniej jest je trafić. W poprzednim przykładzie rzut ataku trafiłby istotę z klasą pancerza 15 lub niższą."
                     },
                     {
                       "type": "item",
                       "name": "Szkoda",
-                      "entry": "Kiedy rzut ataku trafi, zadaje obrażenia. Rzut na obrażenia pojawia się po ataku na karcie postaci. Jeśli Wielki Topór to zrobi \"{@dice 1d12 + 3} Cięcie\", gracz rzuca jedną 12-ścienną kością ({@dice d12}) i dodaj 3 do rzutu kostką. DM odejmuje sumę od Punktów Wytrzymałości stworzenia."
+                      "entry": "Kiedy rzut ataku trafi, zadaje obrażenia. Rzut na obrażenia pojawia się po ataku na karcie postaci. Jeśli Wielki Topór to zrobi \"{@dice 1d12 + 3} Cięcie\", gracz rzuca jedną 12-ścienną kością ({@dice d12}) i dodaj 3 do rzutu kostką. MG odejmuje sumę od Punktów Wytrzymałości stworzenia."
                     },
                     {
                       "type": "item",
-                      "name": "Punkty życia",
+                      "name": "Punkty wytrzymałości",
                       "entry": "Każde stworzenie w D&D ma ich pewną liczbę {@variantrule Hit Points|XPHB}. Liczba ta odzwierciedla obrażenia, jakie może przyjąć istota, zanim straci przytomność lub zostanie pokonana. Kiedy postać lub stworzenie zostaje ranne w wyniku ataku, pułapki lub zagrożenia w grze, ilość zadanych obrażeń jest odejmowana od Punktów Wytrzymałości tej postaci lub stworzenia."
                     }
                   ]
                 },
                 "Jeśli stworzenie osiągnie 0 Punktów Wytrzymałości, zostaje pokonane. Gracze mogą zdecydować, czy oznacza to, że stworzenie jest martwe, czy po prostu {@condition Unconscious|XPHB}.",
-                "Kiedy postać osiągnie 0 Punktów Życia, traci przytomność. W tej przygodzie postać posiadająca 0 Punktów Wytrzymałości pozostaje nieprzytomna, dopóki nie odzyska Punktów Wytrzymałości poprzez leczenie lub do końca spotkania, kiedy to automatycznie odzyskuje 1 Punkt Wytrzymałości. Przygoda szczegółowo opisuje inne sposoby odzyskiwania punktów wytrzymałości.",
+                "Kiedy postać osiągnie 0 Punktów Wytrzymałości, traci przytomność. W tej przygodzie postać posiadająca 0 Punktów Wytrzymałości pozostaje nieprzytomna, dopóki nie odzyska Punktów Wytrzymałości poprzez leczenie lub do końca spotkania, kiedy to automatycznie odzyskuje 1 Punkt Wytrzymałości. Przygoda szczegółowo opisuje inne sposoby odzyskiwania punktów wytrzymałości.",
                 {
                   "type": "list",
                   "style": "list-hang-notitle",
                   "items": [
                     {
                       "type": "item",
-                      "name": "Klasa trudności",
-                      "entry": "Podobnie jak klasa pancerza określająca, czy rzut ataku zakończy się sukcesem, czy niepowodzeniem, klasa trudności (DC) określa, czy test zdolności lub rzut obronny powiodą się, czy nie. ST testu zdolności lub rzutu obronnego to liczba, której rzut gracza musi być równy lub przekraczany, aby odnieść sukces."
+                      "name": "Stopień Trudności",
+                      "entry": "Podobnie jak klasa pancerza określająca, czy rzut ataku zakończy się sukcesem, czy niepowodzeniem, Stopień Trudności (ST) określa, czy test cechy lub rzut obronny powiodą się, czy nie. ST testu cechy lub rzutu obronnego to liczba, której rzut gracza musi być równy lub przekraczany, aby odnieść sukces."
                     }
                   ]
                 }
@@ -450,7 +450,7 @@
               "entries": [
                 "Haczyk przygodowy to wyzwanie, szansa, sytuacja lub konflikt, który \"wciąga\" graczy w przygodę, motywując ich do kontynuowania jej. Wprowadza bohaterów w przygodę: co się dzieje, gdzie są, co wiedzą, jakie są ich cele i tak dalej.",
                 "Ten haczyk przygodowy rozpoczyna przygodę z postaciami w momencie, w którym wykonały już część pracy związanej ze znalezieniem lokalizacji i są gotowe do rozpoczęcia głównej części przygody. Rozpoczynanie przygody w ten sposób zazwyczaj szybciej wciąga graczy w akcję, ale może też wiązać się z pewnymi pytaniami.",
-                "Czasami tekst przygody odpowiada na te pytania, a innym razem nie - ponieważ w tekście nie ma możliwości uwzględnienia wszystkich pytań, które gracz może zadać. Jednym z wyzwań i radości bycia Mistrzem Podziemi jest dodanie własnej wyobraźni do historii."
+                "Czasami tekst przygody odpowiada na te pytania, a innym razem nie - ponieważ w tekście nie ma możliwości uwzględnienia wszystkich pytań, które gracz może zadać. Jednym z wyzwań i radości bycia Mistrzem Gry jest dodanie własnej wyobraźni do historii."
               ]
             }
           ]
@@ -867,7 +867,7 @@
               "items": [
                 "{@b Sufity}. Sufity jaskini mają wysokość 10 stóp.",
                 "{@b Środowisko}. Jaskinia ma szorstkie kamienne ściany i gruntową podłogę. Podłoga jest zaśmiecona obgryzionymi kośćmi zwierząt i śmieciami pozostawionymi przez koboldy.",
-                "{@b Oświetlenie}. Jaskinia jest nieoświetlona, ​​a jej mieszkańcy polegają na {@sense Darkvision|XPHB} lub innych środkach widzenia. W opisach obszarów zakłada się, że postacie posiadają źródło światła lub inny sposób widzenia w {@variantrule Darkness|XPHB}."
+                "{@b Oświetlenie}. Jaskinia jest nieoświetlona, a jej mieszkańcy polegają na {@sense Darkvision|XPHB} lub innych środkach widzenia. W opisach obszarów zakłada się, że postacie posiadają źródło światła lub inny sposób widzenia w {@variantrule Darkness|XPHB}."
               ],
               "style": "list-hang-notitle"
             },
@@ -877,12 +877,12 @@
               "id": "02f",
               "entries": [
                 "Rozpoczęcie gry tuż przy wejściu do jaskini pozwala na szybsze przejście do akcji, co podoba się wielu graczom. Niektórzy gracze chcą jednak wiedzieć, co wiedzą ich postacie, łącznie z tym, co mogli zrobić lub o co zapytali w czasie pomiędzy przeczytaniem wpisu o zadaniu a przybyciem do jaskini. Dobre radzenie sobie z pytaniami związanymi z retrospekcjami wymaga doświadczenia. Oto kilka potencjalnych pytań i sposoby radzenia sobie z nimi:",
-                "{@i Czy mogłem coś kupić przed wyjazdem?}",
-                "Jeśli przedmiot był czymś, co Twoim zdaniem byłoby powszechnym elementem wyposażenia poszukiwaczy przygód o wartości 10 GP lub mniej, pozwól graczowi odjąć koszt i dodać go do swojego ekwipunku. Listę pozycji nadających się do zakupu można znaleźć w {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024} w sekcji \"{@book Equipment|XPHB|6}\".",
-                "{@i Czy moglibyśmy dowiedzieć się więcej o Jaskiniach Chaosu?}?",
+                "{@i czy mogłem coś kupić przed wyjazdem?}",
+                "Jeśli przedmiot był czymś, co twoim zdaniem byłoby powszechnym elementem wyposażenia poszukiwaczy przygód o wartości 10 sz lub mniej, pozwól graczowi odjąć koszt i dodać go do swojego ekwipunku. Listę pozycji nadających się do zakupu można znaleźć w {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024} w sekcji \"{@book Equipment|XPHB|6}\".",
+                "{@i czy moglibyśmy dowiedzieć się więcej o Jaskiniach Chaosu?}?",
                 "Jaskinie znajdują się w pobliżu twierdzy i wiadomo, że zamieszkują je niebezpieczne stworzenia. Nikt, z kim bohaterowie mogli rozmawiać, nie wie konkretnie o Jaskini Koboldów.",
-                "{@i Czy wiemy coś o Quintannie Zorn?}?",
-                "Bohaterowie nie znają Zorn osobiście, a osoby, które o nią pytają, twierdzą, że jest godną zaufania, doświadczoną poszukiwaczką przygód. Możesz uzupełnić pozostałe szczegóły lub zmienić je, aby pasowały do ​​historii, którą chcesz opowiedzieć."
+                "{@i czy wiemy coś o Quintannie Zorn?}?",
+                "Bohaterowie nie znają Zorn osobiście, a osoby, które o nią pytają, twierdzą, że jest godną zaufania, doświadczoną poszukiwaczką przygód. Możesz uzupełnić pozostałe szczegóły lub zmienić je, aby pasowały do historii, którą chcesz opowiedzieć."
               ]
             },
             {
@@ -902,8 +902,8 @@
                 {
                   "type": "list",
                   "items": [
-                    "{@b Przeszukiwanie okolicy}. Nie jest potrzebny test D20, aby dowiedzieć się, że tym wejściem nie podróżowano ostatnio zbyt często. Jeśli postać wykona akcję {@action Search|XPHB} i pomyślnie wykona test {@dc 15} Mądrości ({@skill Perception|XPHB} lub {@skill Survival|XPHB}), zauważy kilka śladów butów wielkości człowieka prowadzących od jaskini wraz ze śladami pazurów. Pomyślne sprawdzenie {@dc 10} Inteligencja ({@skill Nature|XPHB}) pozwala zidentyfikować te ślady jako ślady małego smoka. Do jaskini prowadzi jedna para torów wielkości człowieka i jedna para nieco większych, nieuruchomionych torów, chociaż podjęto kroki, aby je ukryć. Te słabsze ślady wskazują, że do jaskini weszły dwie istoty: istota wielkości człowieka około cztery dni temu i bugbear zaledwie kilka godzin temu.",
-                    "{@b Badanie wejścia do jaskini}. Świecąc światłem lub zaglądając do wejścia do jaskini, postacie mogą lepiej przyjrzeć się wilgotnemu obszarowi. Postać podejmująca akcję {@action Study|XPHB} i pomyślnie przechodząca test inteligencji {@dc 15} ({@skill Investigation|XPHB}) zdaje sobie sprawę, że wilgoć to nie woda: to tłusta substancja, która może spowodować poślizg osoby wskakującej w ten obszar po wylądowaniu."
+                    "{@b Przeszukiwanie okolicy}. Nie jest potrzebny test k20, aby dowiedzieć się, że tym wejściem nie podróżowano ostatnio zbyt często. Jeśli postać wykona akcję {@action Search|XPHB} i pomyślnie wykona test Mądrości ({@skill Perception|XPHB} lub {@skill Survival|XPHB}) {@dc 15}, zauważy kilka śladów butów wielkości człowieka prowadzących od jaskini wraz ze śladami pazurów. Pomyślne test Inteligencji ({@skill Nature|XPHB}) {@dc 10} pozwala zidentyfikować te ślady jako ślady małego smoka. Do jaskini prowadzi jedna para torów wielkości człowieka i jedna para nieco większych, nieuruchomionych torów, chociaż podjęto kroki, aby je ukryć. Te słabsze ślady wskazują, że do jaskini weszły dwie istoty: istota wielkości człowieka około cztery dni temu i straszak zaledwie kilka godzin temu.",
+                    "{@b Badanie wejścia do jaskini}. Świecąc światłem lub zaglądając do wejścia do jaskini, postacie mogą lepiej przyjrzeć się wilgotnemu obszarowi. Postać podejmująca akcję {@action Study|XPHB} i pomyślnie przechodząca test Inteligencji ({@skill Investigation|XPHB}) {@dc 15} zdaje sobie sprawę, że wilgoć to nie woda: to tłusta substancja, która może spowodować poślizg osoby wskakującej w ten obszar po wylądowaniu."
                   ],
                   "style": "list-hang-notitle"
                 },
@@ -912,7 +912,7 @@
                   "name": "Bycie zmysłami bohaterów",
                   "id": "032",
                   "entries": [
-                    "Jako Mistrz Podziemi pełnisz funkcję zmysłów bohaterów - nie mogą oni dowiedzieć się niczego o świecie ani sytuacji, jeśli im tego nie powiesz. Opisz graczom wszystko, czego doświadczą ich postacie, i od czasu do czasu skontaktuj się z graczami, aby upewnić się, że wszyscy rozumieją, co czują ich postacie."
+                    "Jako Mistrz Gry pełnisz funkcję zmysłów bohaterów - nie mogą oni dowiedzieć się niczego o świecie ani sytuacji, jeśli im tego nie powiesz. Opisz graczom wszystko, czego doświadczą ich postacie, i od czasu do czasu skontaktuj się z graczami, aby upewnić się, że wszyscy rozumieją, co czują ich postacie."
                   ]
                 },
                 {
@@ -920,8 +920,8 @@
                   "name": "Szukaj a nauka",
                   "id": "033",
                   "entries": [
-                    "Są to dwa podobne, ale różne działania {@action Search|XPHB} I {@action Study|XPHB}. Szukanie to test umiejętności Mądrości, z którego zazwyczaj korzysta się {@skill Perception|XPHB} coś zauważyć lub {@skill Survival|XPHB} zauważyć ślady. Badanie to test zdolności Inteligencji, który wykorzystuje takie umiejętności jak {@skill Investigation|XPHB} interpretować ślady, które już zostały zaobserwowane.",
-                    "W tym przypadku postacie mogą skorzystać z akcji Przeszukiwania, aby rozejrzeć się po okolicy i zauważyć rzeczy, które mogły przeoczyć za pierwszym razem. Rozwiązuje się je za pomocą testu D20 w \"Przeszukiwaniu terenu\". Postacie wykorzystają akcję badania, jak pokazano w \"Badanie wejścia do jaskini\", aby zdać sobie sprawę, że wilgoć wewnątrz jaskini to tak naprawdę tłuszcz, który może spowodować poślizg postaci, jeśli przeskoczy przez dół."
+                    "Są to dwa podobne, ale różne działania {@action Search|XPHB} i {@action Study|XPHB}. Szukanie to test umiejętności Mądrości, z którego zazwyczaj korzysta się {@skill Perception|XPHB} coś zauważyć lub {@skill Survival|XPHB} zauważyć ślady. Badanie to test cechy Inteligencji, który wykorzystuje takie umiejętności jak {@skill Investigation|XPHB} interpretować ślady, które już zostały zaobserwowane.",
+                    "W tym przypadku postacie mogą skorzystać z akcji Przeszukiwania, aby rozejrzeć się po okolicy i zauważyć rzeczy, które mogły przeoczyć za pierwszym razem. Rozwiązuje się je za pomocą testu k20 w \"Przeszukiwaniu terenu\". Postacie wykorzystają akcję badania, jak pokazano w \"Badanie wejścia do jaskini\", aby zdać sobie sprawę, że wilgoć wewnątrz jaskini to tak naprawdę tłuszcz, który może spowodować poślizg postaci, jeśli przeskoczy przez dół."
                   ]
                 },
                 {
@@ -929,14 +929,14 @@
                   "name": "Przeprawa przez Pit",
                   "id": "034",
                   "entries": [
-                    "Postać z Siłą 10 lub wyższą może przeskoczyć przepaść, jeśli wystartuje z biegu na odległość co najmniej 3 metrów. Jeśli jednak to zrobią, wylądują na tłustym obszarze (pułapka zastawiona przez nowego pana tych jaskiń) i muszą odnieść sukces {@dc 10} Rzuć lub poślizgnij się na smarze i wsuń się w ścianę na północ od dołu, zabierając 3 ({@dice 1d6}) Zadawanie obrażeń obuchowych i posiadanie {@condition Prone|XPHB} stanie, dopóki nie wstaną.",
+                    "Postać z Siłą 10 lub wyższą może przeskoczyć przepaść, jeśli wystartuje z biegu na odległość co najmniej 10 stóp. Jeśli jednak to zrobią, wylądują na tłustym obszarze (pułapka zastawiona przez nowego pana tych jaskiń) i muszą odnieść {@dc 10} Rzuć lub poślizgnij się na smarze i wsuń się w ścianę na północ od dołu, zabierając 3 ({@dice 1d6}) Zadawanie obrażeń obuchowych i posiadanie {@condition Prone|XPHB} stanie, dopóki nie wstaną.",
                     "Jeśli postać spróbuje przejść przez dół, schodząc do dołu lub wzdłuż ścian tunelu, może to zrobić bez konieczności wykonywania {@variantrule D20 Test|XPHB} jeśli poruszają się z połową prędkości i nie ślizgają się w smarze.",
                     {
                       "type": "inset",
                       "name": "Skoki",
                       "id": "035",
                       "entries": [
-                        "Kiedy zrobisz {@variantrule Long Jump|XPHB}, skaczesz poziomo o liczbę stóp przekraczającą Twój wynik Siły, jeśli bezpośrednio przed skokiem przesuniesz się co najmniej 3 metry. Kiedy wykonujesz skok w dal z miejsca, możesz przeskoczyć tylko połowę tej odległości. Tak czy inaczej, każda stopa, którą przeskoczysz, kosztuje stopę ruchu."
+                        "Kiedy zrobisz {@variantrule Long Jump|XPHB}, skaczesz poziomo o liczbę stóp przekraczającą twój wynik Siły, jeśli bezpośrednio przed skokiem przesuniesz się co najmniej 10 stóp. Kiedy wykonujesz skok w dal z miejsca, możesz przeskoczyć tylko połowę tej odległości. Tak czy inaczej, każda stopa, którą przeskoczysz, kosztuje stopę ruchu."
                       ]
                     }
                   ]
@@ -945,7 +945,7 @@
             },
             {
               "type": "entries",
-              "name": "A2: Ukryty Bugbear",
+              "name": "A2: Ukryty Straszak",
               "id": "036",
               "entries": [
                 {
@@ -966,14 +966,14 @@
                     "Na północny wschód od tego obszaru znajduje się zacieniony zakątek. Korytarz biegnie na wschód, a następnie powoli skręca na południowy wschód. Przejście biegnie również na zachód i jest wówczas zasłonięte paciorkową kurtyną."
                   ]
                 },
-                "Korytarze prowadzą do jaskini zablokowanej koralikową zasłoną ({@area area A3|03e|x}) i jaskini zawierającej głównie śmieci ({@area area A4|043|x}).",
+                "Korytarze prowadzą do jaskini zablokowanej koralikową zasłoną ({@area obszar A3|03e|x}) i jaskini zawierającej głównie śmieci ({@area obszar A4|043|x}).",
                 {
                   "type": "entries",
                   "id": "038",
                   "entries": [
                     {
                       "type": "entries",
-                      "name": "Ukryty Bugbear",
+                      "name": "Ukryty Straszak",
                       "id": "039",
                       "entries": [
                         "Ługa, A {@creature Bugbear Warrior|XMM}, chowa się w cieniu zakamarka. Wychodzi na korytarz i atakuje, gdy pierwsza postać wejdzie na tłusty obszar. Jeśli postać(y), która jako pierwsza przekroczyła pit, ma {@variantrule Passive Perception|XPHB} 16 lub więcej, nie są {@status Surprised|XPHB}. W przeciwnym razie są zaskoczeni. Rzuć inicjatywę!",
@@ -982,7 +982,7 @@
                           "name": "Niespodzianka",
                           "id": "03a",
                           "entries": [
-                            "Jeśli postać(y) przechodzące przez dół nie zauważą ukrywającego się bugbeara, na początku walki zostają zaskoczone i zaskoczone. Oznacza to, że mają {@variantrule Disadvantage|XPHB} na ich {@variantrule Initiative|XPHB} rolka: rzucają {@dice d20} dwukrotnie i należy użyć dolnej rolki."
+                            "Jeśli postać(y) przechodzące przez dół nie zauważą ukrywającego się straszaka, na początku walki zostają zaskoczone i zaskoczone. Oznacza to, że mają {@variantrule Disadvantage|XPHB} na ich rzut na {@variantrule Initiative|XPHB}: rzucają {@dice d20} dwukrotnie i należy użyć niższego wyniku."
                           ]
                         },
                         {
@@ -990,7 +990,7 @@
                           "name": "Przygotowanie do walki",
                           "id": "03b",
                           "entries": [
-                            "W tej scenie bohaterowie spotykają stworzenie (bugbeara Luggę), które wdaje się w walkę. Chociaż walka może zakończyć się wcześniej, nadal musisz być przygotowany na jej prowadzenie! Oto jak to się przedstawia:",
+                            "W tej scenie bohaterowie spotykają stworzenie (straszaka Luggę), które wdaje się w walkę. Chociaż walka może zakończyć się wcześniej, nadal musisz być przygotowany na jej prowadzenie! Oto jak to się przedstawia:",
                             {
                               "type": "list",
                               "style": "list-hang-notitle",
@@ -1003,7 +1003,7 @@
                                 {
                                   "type": "item",
                                   "name": "Rzut inicjatywy",
-                                  "entry": "Każdy z graczy rzuca a {@dice d20} i dodaj ich modyfikator Inicjatywy. Postać z najwyższym wynikiem idzie pierwsza, a postacie działają w kolejności malejącej. Bugbear Lugga wykonuje swój rzut na Inicjatywę zgodnie z kolejnością Inicjatywy."
+                                  "entry": "Każdy z graczy rzuca {@dice d20} i dodaj ich modyfikator Inicjatywy. Postać z najwyższym wynikiem idzie pierwsza, a postacie działają w kolejności malejącej. Straszak Lugga wykonuje swój rzut na Inicjatywę zgodnie z kolejnością Inicjatywy."
                                 },
                                 {
                                   "type": "item",
@@ -1023,16 +1023,16 @@
                   "name": "Radzenie sobie z Luggą",
                   "id": "03c",
                   "entries": [
-                    "Chociaż Lugga początkowo atakuje, nie jest ona nierozsądna i można ją uzasadnić, jak opisano poniżej. Została wyrzucona ze swojego klanu za kłótnię z przywódcą i przybyła tutaj w poszukiwaniu innych bugbearów.",
+                    "Chociaż Lugga początkowo atakuje, nie jest ona nierozsądna i można ją uzasadnić, jak opisano poniżej. Została wyrzucona ze swojego klanu za kłótnię z przywódcą i przybyła tutaj w poszukiwaniu innych straszaków.",
                     {
                       "type": "list",
                       "items": [
-                        "{@b Walka z Luggą}. Lugga jest {@variantrule Hostile [Attitude]|XPHB|Wrogi} i atakuje. Kontynuuje atak, dopóki nie zostanie pokonana, jest {@status Bloodied|XPHB} lub postać wykonuje akcję {@action Influence|XPHB} i kończy się sukcesem w teście {@dc 10} Charyzmy ({@skill Persuasion|XPHB} lub {@skill Intimidation|XPHB}). W tym momencie kontynuuj korzystanie z \"Rozmowy z Luggą\".",
+                        "{@b Walka z Luggą}. Lugga jest {@variantrule Hostile [Attitude]|XPHB|Wrogi} i atakuje. Kontynuuje atak, dopóki nie zostanie pokonana, jest {@status Bloodied|XPHB} lub postać wykonuje akcję {@action Influence|XPHB} i kończy się sukcesem w teście Charyzmy ({@skill Persuasion|XPHB} lub {@skill Intimidation|XPHB}) {@dc 10}. W tym momencie kontynuuj korzystanie z \"Rozmowy z Luggą\".",
                         "{@b Rozmowa z Luggą}. Lugga poddaje się, jeśli jest zakrwawiona. Alternatywnie może przestać atakować, jeśli postać pomyślnie przejdzie test Perswazji lub Zastraszenia i uczyni ją {@variantrule Indifferent [Attitude]|XPHB|Obojętny}."
                       ],
                       "style": "list-hang-notitle"
                     },
-                    "Niezależnie od tego, czy podda się, czy przestanie atakować, Lugga opowiada bohaterom swoją historię. Dodaje następującą informację, jeśli postać ponownie wykona akcję Wpływów i uda jej się a {@dc 15} Charyzma ({@skill Persuasion|XPHB}) sprawdź, żeby ją zrobić {@variantrule Friendly [Attitude]|XPHB|Przyjazny}:",
+                    "Niezależnie od tego, czy podda się, czy przestanie atakować, Lugga opowiada bohaterom swoją historię. Dodaje następującą informację, jeśli postać ponownie wykona akcję Wpływów i uda jej się test Charyzmy ({@skill Persuasion|XPHB}) {@dc 15}, żeby ją zrobić {@variantrule Friendly [Attitude]|XPHB|Przyjazny}:",
                     {
                       "type": "list",
                       "items": [
@@ -1048,8 +1048,8 @@
                       "id": "03d",
                       "entries": [
                         "Kiedy odgrywasz jakąś postać lub stworzenie, określasz, jak myślą, zachowują się i mówią. Odgrywanie ról jest częścią całej gry, ale wysuwa się na pierwszy plan podczas interakcji społecznych.",
-                        "Powinieneś wykorzystać osobowość, historię i cele NPC (postaci niezależnej), a także działania postaci, aby określić, jak NPC reaguje na postacie. Co ważniejsze, gracze wykorzystują Twój wizerunek NPC, aby poznać swoje cele, a następnie wykorzystują te informacje do wpływania na NPC lub interakcji z nimi.",
-                        "Jeśli postacie oferują NPC coś, czego chcą lub wykorzystują ich sympatię lub lęki, mogą nawiązać przyjaźnie, odeprzeć przemoc lub poznać kluczowe informacje. Alternatywnie, jeśli postacie obrażają, grożą lub rozgniewają NPC, ten NPC może zdradzić lub zaatakować postacie."
+                        "Powinieneś wykorzystać osobowość, historię i cele BN (postaci niezależnej), a także działania postaci, aby określić, jak BN reaguje na postacie. Co ważniejsze, gracze wykorzystują twój wizerunek BN, aby poznać swoje cele, a następnie wykorzystują te informacje do wpływania na BN lub interakcji z nimi.",
+                        "Jeśli postacie oferują BN coś, czego chcą lub wykorzystują ich sympatię lub lęki, mogą nawiązać przyjaźnie, odeprzeć przemoc lub poznać kluczowe informacje. Alternatywnie, jeśli postacie obrażają, grożą lub rozgniewają BN, ten BN może zdradzić lub zaatakować postacie."
                       ]
                     }
                   ]
@@ -1079,7 +1079,7 @@
                       "name": "Skarb",
                       "id": "041",
                       "entries": [
-                        "Dwa {@item Potion of Healing|XDMG|Mikstury uzdrawiające} zostały ukryte przez Grotha Złego w śmieciach w tym pokoju.",
+                        "Dwa {@item Potion of Healing|XDMG|Mikstury leczenia} zostały ukryte przez Grotha Złego w śmieciach w tym pokoju.",
                         {
                           "type": "inset",
                           "name": "Dostosowywanie trudności spotkania",
@@ -1159,7 +1159,7 @@
                           "name": "A co jeśli bohaterowie najpierw pójdą na wschód?",
                           "id": "04a",
                           "entries": [
-                            "Jeśli postacie pójdą na wschód przed sprawdzeniem komnaty ({@area area A3|03e|x}), zombie nie wyjdą stamtąd, dopóki postacie nie spróbują opuścić lochu.",
+                            "Jeśli postacie pójdą na wschód przed sprawdzeniem komnaty ({@area obszar A3|03e|x}), zombie nie wyjdą stamtąd, dopóki postacie nie spróbują opuścić lochu.",
                             "Alternatywnie, jeśli postacie zostaną ciężko ranne, zombie pozostają w obszarze A3 i nie wychodzą z nich. Zamiast tego odnajdują je kolejni odkrywcy!"
                           ]
                         },
@@ -1213,7 +1213,7 @@
                       "name": "Eksperyment alchemiczny",
                       "id": "04f",
                       "entries": [
-                        "Groth próbuje przygotować miksturę, która uczyni pijącego odpornym na obrażenia Nekrotyczne. Jego pracę przerwali bohaterowie i teraz eksperyment jest niebezpieczny. Eksperyment trwa trzy rundy, chyba że bohaterowie dodadzą do mieszanki ostatni składnik: gałązkę wilczego ziela. Postać musi przyjąć {@action Study|XPHB} działać i odnieść sukces na {@dc 15} Inteligencja ({@skill Arcana|XPHB} Lub {@skill Nature|XPHB}) sprawdź, aby wiedzieć, jak postępować. Jeśli eksperyment eksploduje, każde stworzenie w pomieszczeniu otrzymuje 7 ({@dice 2d6}) Uszkodzenie kwasem. Jeśli postacie dodadzą wilczą zgubę, pomyślnie ukończą miksturę (patrz \"Skarb\" poniżej)."
+                        "Groth próbuje przygotować miksturę, która uczyni pijącego odpornym na obrażenia nekrotyczne. Jego pracę przerwali bohaterowie i teraz eksperyment jest niebezpieczny. Eksperyment trwa trzy rundy, chyba że bohaterowie dodadzą do mieszanki ostatni składnik: gałązkę wilczego ziela. Postać musi przyjąć {@action Study|XPHB} działać i wykonać udany test Inteligencji ({@skill Arcana|XPHB} lub {@skill Nature|XPHB}) {@dc 15}, aby wiedzieć, jak postępować. Jeśli eksperyment eksploduje, każde stworzenie w pomieszczeniu otrzymuje 7 ({@dice 2d6}) Uszkodzenie kwasem. Jeśli postacie dodadzą wilczą zgubę, pomyślnie ukończą miksturę (patrz \"Skarb\" poniżej)."
                       ]
                     },
                     {
@@ -1221,7 +1221,7 @@
                       "name": "Gnom Więzień",
                       "id": "050",
                       "entries": [
-                        "Groth trzymał gnoma o imieniu Gooster ({@creature Commoner|XMM}) jako więźnia, planując wykorzystać go jako obiekt doświadczalny w eksperymentach. Aby go uwolnić, postać musi wziąć {@action Utilize|XPHB} działać i odnieść sukces na {@dc 15} Zręczność ({@skill Sleight of Hand|XPHB}) sprawdź używając {@item Thieves' Tools|XPHB} aby odblokować blokady. Postać może także wykonać akcję i odnieść sukces {@dc 15} Wytrzymałość ({@skill Athletics|XPHB}) sprawdź, czy zerwać łańcuchy. Łańcuchy mają 10 AC, 15 punktów wytrzymałości i {@variantrule damage threshold|XPHB} z 5."
+                        "Groth trzymał gnoma o imieniu Gooster ({@creature Commoner|XMM}) jako więźnia, planując wykorzystać go jako obiekt doświadczalny w eksperymentach. Aby go uwolnić, postać musi wziąć {@action Utilize|XPHB} działać i wykonać udany test Zręczności ({@skill Sleight of Hand|XPHB}) {@dc 15} używając {@item Thieves' Tools|XPHB} aby odblokować blokady. Postać może także wykonać akcję i odnieść test Siły ({@skill Athletics|XPHB}) {@dc 15}, czy zerwać łańcuchy. Łańcuchy mają 10 KP, 15 punktów wytrzymałości i {@variantrule damage threshold|XPHB} z 5."
                       ]
                     },
                     {
@@ -1229,7 +1229,7 @@
                       "name": "Skarb",
                       "id": "051",
                       "entries": [
-                        "Warsztat Grotha zawiera 100 GP. Jeśli postacie pomyślnie ukończą projekt alchemiczny rozpoczęty przez Grotha, mają do dyspozycji: {@item Potion of Necrotic Resistance|XDMG}. Gooster dodatkowo daje grupie 20 GP za uratowanie go.",
+                        "Warsztat Grotha zawiera 100 sz. Jeśli postacie pomyślnie ukończą projekt alchemiczny rozpoczęty przez Grotha, mają do dyspozycji: {@item Potion of Necrotic Resistance|XDMG}. Gooster dodatkowo daje grupie 20 sz za uratowanie go.",
                         {
                           "type": "inset",
                           "name": "Podjęcie wyzwania niezwiązanego z walką",
@@ -1244,7 +1244,7 @@
                                 {
                                   "type": "item",
                                   "name": "Korzystanie z akcji Pomoc",
-                                  "entry": "Postacie, które nie wykonują aktywnie testów zdolności, mogą skorzystać z {@action Help|XPHB} w swojej turze, aby pomóc tym, którzy próbują zakończyć eksperyment lub uwolnić gnoma. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Ta postać ma {@variantrule Advantage|XPHB} podczas testu zdolności lub rzutu ataku."
+                                  "entry": "Postacie, które nie wykonują aktywnie testów cechy, mogą skorzystać z {@action Help|XPHB} w swojej turze, aby pomóc tym, którzy próbują zakończyć eksperyment lub uwolnić gnoma. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Ta postać ma {@variantrule Advantage|XPHB} podczas testu cechy lub rzutu ataku."
                                 }
                               ]
                             }
@@ -1255,7 +1255,7 @@
                           "name": "Niszczące przedmioty",
                           "id": "053",
                           "entries": [
-                            "Stworzenie lub przedmiot, który ma {@variantrule damage threshold|XPHB} ma odporność na wszystkie obrażenia, chyba że otrzyma ilość obrażeń od pojedynczego ataku lub efektu równą lub większą niż jego próg obrażeń - w takim przypadku otrzymuje całe obrażenia. Wszelkie uszkodzenia, które nie spełniają lub przekraczają próg obrażeń, są powierzchowne i nie zmniejszają się {@variantrule Hit Points|XPHB}. W tym przypadku łańcuch nie otrzymuje żadnych obrażeń, chyba że zostanie mu zadanych co najmniej 5 obrażeń dowolnego typu. W tym momencie otrzymuje pełne obrażenia, a te Punkty Wytrzymałości są odejmowane od całkowitej liczby Punktów Wytrzymałości łańcucha."
+                            "Stworzenie lub przedmiot, który ma {@variantrule damage threshold|XPHB} ma niewrażliwość na wszystkie obrażenia, chyba że otrzyma ilość obrażeń od pojedynczego ataku lub efektu równą lub większą niż jego próg obrażeń - w takim przypadku otrzymuje całe obrażenia. Wszelkie uszkodzenia, które nie spełniają lub przekraczają próg obrażeń, są powierzchowne i nie zmniejszają się {@variantrule Hit Points|XPHB}. W tym przypadku łańcuch nie otrzymuje żadnych obrażeń, chyba że zostanie mu zadanych co najmniej 5 obrażeń dowolnego typu. W tym momencie otrzymuje pełne obrażenia, a te Punkty Wytrzymałości są odejmowane od całkowitej liczby Punktów Wytrzymałości łańcucha."
                           ]
                         }
                       ]
@@ -1279,10 +1279,10 @@
               "entries": [
                 "Jeśli postacie pomyślnie ukończą tę przygodę, masz wiele możliwości kontynuowania ich przygód. Oto tylko kilka. Wszystko to jest dostępne cyfrowo lub fizycznie {@adventure D&D Beyond|HotDQ} oraz w lokalnym sklepie z grami.",
                 "Sprawdź {@adventure D&D Starter Set: Heroes of the Borderlands|HotB}, który jest tematycznie powiązany z tą przygodą i ma wszystko, czego potrzebujesz, aby rozpocząć grę D&D z nowymi graczami!",
-                "Podnieś {@book Player's Handbook|XPHB} aby uzyskać solidną podstawę do wszelkiego rodzaju przygód!",
+                "Podnieś {@book Podręcznik Gracza|XPHB} aby uzyskać solidną podstawę do wszelkiego rodzaju przygód!",
                 "Aby zapoznać się z antologią przygód ze smokami, {@adventure Dragon Delves|DrDe-DaS} oferuje grę na poziomach 1-12!",
                 "Jeśli chcesz zanurzyć się w świecie D&D, {@book Forgotten Realms: Adventures in Faerûn|FRAiF} ma cały świat do odkrycia!",
-                "Jeśli upiorne gry sprawiają przyjemność Tobie i Twoim graczom, {@link Ravenloft: Wewnętrzne horrory|https://marketplace.dndbeyond.com/category/6015000} oferuje przerażająco dobrą inspirację w tematyce horroru!"
+                "Jeśli upiorne gry sprawiają przyjemność tobie i twoim graczom, {@link Ravenloft: Wewnętrzne horrory|https://marketplace.dndbeyond.com/category/6015000} oferuje przerażająco dobrą inspirację w tematyce horroru!"
               ]
             }
           ]
@@ -1355,7 +1355,7 @@
       "name": "Narzędzia",
       "id": "003",
       "entries": [
-        "Aby zagrać w tę grę, potrzebujesz tej przygody i kości: a {@dice d20}, {@dice d12}, {@dice d10}, {@dice d8}, {@dice d6}, I {@dice d4}. Jeśli nie masz tych kości, możesz znaleźć cyfrowe rolki do gry w Internecie. Każdy gracz powinien także mieć możliwość robienia notatek i śledzenia zmian na karcie postaci w miarę postępów w grze."
+        "Aby zagrać w tę grę, potrzebujesz tej przygody i kości: a {@dice d20}, {@dice d12}, {@dice d10}, {@dice d8}, {@dice d6} i {@dice d4}. Jeśli nie masz tych kości, możesz znaleźć cyfrowe kości do gry w Internecie. Każdy gracz powinien także mieć możliwość robienia notatek i śledzenia zmian na karcie postaci w miarę postępów w grze."
       ]
     },
     "0:004": {
@@ -1520,7 +1520,7 @@
       "name": "Prowadzenie gry w tej przygodzie",
       "id": "009",
       "entries": [
-        "Aby rozegrać tę przygodę, będziesz potrzebować: {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024} lub {@book Player's Handbook|XPHB}, {@book Dungeon Master's Guide|XDMG}, I {@book Monster Manual|XMM}.",
+        "Aby rozegrać tę przygodę, będziesz potrzebować: {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024} lub {@book Podręcznik Gracza|XPHB}, {@book Przewodnik Mistrza Podziemi|XDMG} i {@book Podręcznik Potworów|XMM}.",
         {
           "type": "entries",
           "name": "Pomocne paski boczne",
@@ -1595,7 +1595,7 @@
       "id": "00d",
       "entries": [
         "Aby rozpocząć tę przygodę, najpierw pokaż graczom karty postaci i przeczytaj na głos poniższy tekst, który omawia podstawy karty postaci.",
-        "Powinieneś użyć {@link gotowe znaki|https://www.dndbeyond.com/characters/premade} dostępny w D&D Beyond. Jeśli jesteś doświadczonym Mistrzem Podziemi, możesz chcieć stworzyć kolejną grupę postaci poziomu 1, aby Twoi gracze mogli przejąć je w D&D Beyond.",
+        "Powinieneś użyć {@link gotowe znaki|https://www.dndbeyond.com/characters/premade} dostępny w D&D Beyond. Jeśli jesteś doświadczonym Mistrzem Gry, możesz chcieć stworzyć kolejną grupę postaci poziomu 1, aby Twoi gracze mogli przejąć je w D&D Beyond.",
         {
           "type": "insetReadaloud",
           "id": "00e",
@@ -1614,7 +1614,7 @@
               "name": "Gatunek, tło i klasa",
               "id": "010",
               "entries": [
-                "Każda postać w D&D ma {@book Species|XPHB|4|Opisy gatunków}, {@book Background|XPHB|4|Opisy tła} i {@book Class|XPHB|3}, które pomagają określić, kim jest dana postać i co robi najlepiej. Inne informacje na karcie postaci opierają się na tych trzech elementach."
+                "Każda postać w D&D ma {@book Species|XPHB|4|Opisy gatunków}, {@book Background|XPHB|4|Opisy Podłoży} i {@book Class|XPHB|3}, które pomagają określić, kim jest dana postać i co robi najlepiej. Inne informacje na karcie postaci opierają się na tych trzech elementach."
               ]
             },
             {
@@ -1622,8 +1622,8 @@
               "name": "Zdolności i wyniki umiejętności",
               "id": "011",
               "entries": [
-                "Wszystkie stworzenia (łącznie z twoimi postaciami) mają sześć zdolności: Siłę, Zręczność, Kondycję, Inteligencję, Mądrość i Charyzmę. Każdy wynik zdolności reguluje określoną cechę. Siła to siła fizyczna; Zręczność to zwinność, refleks i równowaga; Konstytucja to zdrowie i wytrzymałość; Inteligencja to rozumowanie i pamięć; Mądrość to spostrzegawczość i hart ducha, a Charyzma to pewność siebie, opanowanie i urok.",
-                "Każda umiejętność ma wynik od 1 do 20, chociaż twoje postacie będą miały wyniki od 8 (słabsze niż średnia ludzka) do 16 lub więcej (silne zdolności). Obok każdego z tych wyników znajduje się modyfikator zdolności. Za każdym razem, gdy robisz {@variantrule D20 Test|XPHB} (a {@dice d20} rzut, aby określić sukces lub porażkę) z określoną zdolnością, zmodyfikujesz rzut o liczbę tam występującą."
+                "Wszystkie stworzenia (łącznie z twoimi postaciami) mają sześć zdolności: Siłę, Zręczność, Kondycję, Inteligencję, Mądrość i Charyzmę. Każdy wynik zdolności reguluje określoną cechę. Siła to siła fizyczna; Zręczność to zwinność, refleks i równowaga; Kondycja to zdrowie i wytrzymałość; Inteligencja to rozumowanie i pamięć; Mądrość to spostrzegawczość i hart ducha, a Charyzma to pewność siebie, opanowanie i urok.",
+                "Każda umiejętność ma wynik od 1 do 20, chociaż twoje postacie będą miały wyniki od 8 (słabsze niż średnia ludzka) do 16 lub więcej (silne zdolności). Obok każdego z tych wyników znajduje się modyfikator cechy. Za każdym razem, gdy robisz {@variantrule D20 Test|XPHB} (a {@dice d20} rzut, aby określić sukces lub porażkę) z określoną zdolnością, zmodyfikujesz rzut o liczbę tam występującą."
               ]
             },
             {
@@ -1631,7 +1631,7 @@
               "name": "Inicjatywa",
               "id": "012",
               "entries": [
-                "Każda postać ma {@variantrule Initiative|XPHB} modyfikator. Kiedy dotrzemy do punktu przygody, w którym będziemy musieli na zmianę - szczególnie podczas walki - powiem ci, żebyś \"rzucił Inicjatywę\". Kiedy to się stanie, rzuć a {@dice d20} i dodaj modyfikator Inicjatywy swojej postaci.",
+                "Każda postać ma {@variantrule Initiative|XPHB} modyfikator. Kiedy dotrzemy do punktu przygody, w którym będziemy musieli na zmianę - szczególnie podczas walki - powiem ci, żebyś \"rzucił Inicjatywę\". Kiedy to się stanie, rzuć {@dice d20} i dodaj modyfikator Inicjatywy swojej postaci.",
                 "Gdy już zdobędziemy Inicjatywę wszystkich, uporządkuję je w odpowiedniej kolejności, zaczynając od postaci z najwyższym wynikiem na Inicjatywę. Od tego momentu będziesz działać w kolejności malejącej. Gdy wszyscy wykonają swoje czynności, runda się kończy. Kolejność Inicjatywy pozostaje taka sama z rundy na rundę przez całą walkę. Jeśli będzie remis, zadecyduję, która postać lub stworzenie zajmie pierwsze miejsce."
               ]
             }
@@ -1665,7 +1665,7 @@
               "name": "Klasa pancerza i punkty wytrzymałości",
               "id": "016",
               "entries": [
-                "Każda postać ma {@variantrule Armor Class|XPHB} (zwany także AC) i {@variantrule Hit Points|XPHB} (zwany także HP). Klasa Pancerza postaci opiera się na jej szybkości, pancerzu i innych czynnikach i opisuje, jak trudno jest trafić ją rzutem ataku. Im wyższe AC, tym trudniej je trafić. Punkty Wytrzymałości określają, ile obrażeń może przyjąć postać. Kiedy twoja postać otrzymuje obrażenia, odejmujesz je od jej punktów wytrzymałości. Jeśli Punkty Życia postaci osiągną 0, postać traci przytomność. W dalszej części gry dowiesz się, jak odzyskać punkty wytrzymałości."
+                "Każda postać ma {@variantrule Armor Class|XPHB} (zwany także KP) i {@variantrule Hit Points|XPHB} (zwany także PW). Klasa Pancerza postaci opiera się na jej szybkości, pancerzu i innych czynnikach i opisuje, jak trudno jest trafić ją rzutem ataku. Im wyższe KP, tym trudniej je trafić. Punkty Wytrzymałości określają, ile obrażeń może przyjąć postać. Kiedy twoja postać otrzymuje obrażenia, odejmujesz je od jej punktów wytrzymałości. Jeśli Punkty Wytrzymałości postaci osiągną 0, postać traci przytomność. W dalszej części gry dowiesz się, jak odzyskać punkty wytrzymałości."
               ]
             },
             {
@@ -1673,7 +1673,7 @@
               "name": "Umiejętności",
               "id": "017",
               "entries": [
-                "Każda postać może korzystać z umiejętności wymienionych na jej karcie postaci. Liczba znajdująca się po umiejętności pokazuje, co gracz dodaje do umiejętności {@dice d20} rolka. Im wyższa liczba, tym lepsza postać w danej umiejętności. Jeśli postać chce użyć umiejętności, której nie ma na jej karcie postaci, gracz rzuca 20-ścienną kością, dodając modyfikator wyniku zdolności, jeśli DM powie jej, że zdolność ma zastosowanie."
+                "Każda postać może korzystać z umiejętności wymienionych na jej karcie postaci. Liczba znajdująca się po umiejętności pokazuje, co gracz dodaje do umiejętności {@dice d20} rzut. Im wyższa liczba, tym lepsza postać w danej umiejętności. Jeśli postać chce użyć umiejętności, której nie ma na jej karcie postaci, gracz rzuca 20-ścienną kością, dodając modyfikator wyniku zdolności, jeśli MG powie jej, że zdolność ma zastosowanie."
               ]
             },
             {
@@ -1689,7 +1689,7 @@
               "name": "Zaklęcia lub inne zdolności",
               "id": "019",
               "entries": [
-                "Każda postać ma zaklęcia, cechy specjalne i inne zdolności. Możesz wybrać, kiedy twoja postać użyje swoich zaklęć lub zdolności specjalnych. Jednakże każda postać może używać swoich zaklęć i zdolności specjalnych ograniczoną liczbę razy lub tylko w szczególnych okolicznościach. Jeśli obok czaru lub zdolności znajduje się małe pole, oznacza to, że możesz go użyć tylko tyle razy. Zaznacz pole podczas korzystania z niego, aby śledzić liczbę pozostałych użyć."
+                "Każda postać ma zaklęcia, cechy specjalne i inne zdolności. Możesz wybrać, kiedy twoja postać użyje swoich zaklęć lub zdolności specjalnych. Jednakże każda postać może używać swoich zaklęć i zdolności specjalnych ograniczoną liczbę razy lub tylko w szczególnych okolicznościach. Jeśli obok zaklęcia lub zdolności znajduje się małe pole, oznacza to, że możesz go użyć tylko tyle razy. Zaznacz pole podczas korzystania z niego, aby śledzić liczbę pozostałych użyć."
               ]
             }
           ]
@@ -1709,7 +1709,7 @@
       "name": "Gatunek, tło i klasa",
       "id": "010",
       "entries": [
-        "Każda postać w D&D ma {@book Species|XPHB|4|Opisy gatunków}, {@book Background|XPHB|4|Opisy tła} i {@book Class|XPHB|3}, które pomagają określić, kim jest dana postać i co robi najlepiej. Inne informacje na karcie postaci opierają się na tych trzech elementach."
+        "Każda postać w D&D ma {@book Species|XPHB|4|Opisy gatunków}, {@book Background|XPHB|4|Opisy Podłoży} i {@book Class|XPHB|3}, które pomagają określić, kim jest dana postać i co robi najlepiej. Inne informacje na karcie postaci opierają się na tych trzech elementach."
       ]
     },
     "0:011": {
@@ -1717,8 +1717,8 @@
       "name": "Zdolności i wyniki umiejętności",
       "id": "011",
       "entries": [
-        "Wszystkie stworzenia (łącznie z twoimi postaciami) mają sześć zdolności: Siłę, Zręczność, Kondycję, Inteligencję, Mądrość i Charyzmę. Każdy wynik zdolności reguluje określoną cechę. Siła to siła fizyczna; Zręczność to zwinność, refleks i równowaga; Konstytucja to zdrowie i wytrzymałość; Inteligencja to rozumowanie i pamięć; Mądrość to spostrzegawczość i hart ducha, a Charyzma to pewność siebie, opanowanie i urok.",
-        "Każda umiejętność ma wynik od 1 do 20, chociaż twoje postacie będą miały wyniki od 8 (słabsze niż średnia ludzka) do 16 lub więcej (silne zdolności). Obok każdego z tych wyników znajduje się modyfikator zdolności. Za każdym razem, gdy robisz {@variantrule D20 Test|XPHB} (a {@dice d20} rzut, aby określić sukces lub porażkę) z określoną zdolnością, zmodyfikujesz rzut o liczbę tam występującą."
+        "Wszystkie stworzenia (łącznie z twoimi postaciami) mają sześć zdolności: Siłę, Zręczność, Kondycję, Inteligencję, Mądrość i Charyzmę. Każdy wynik zdolności reguluje określoną cechę. Siła to siła fizyczna; Zręczność to zwinność, refleks i równowaga; Kondycja to zdrowie i wytrzymałość; Inteligencja to rozumowanie i pamięć; Mądrość to spostrzegawczość i hart ducha, a Charyzma to pewność siebie, opanowanie i urok.",
+        "Każda umiejętność ma wynik od 1 do 20, chociaż twoje postacie będą miały wyniki od 8 (słabsze niż średnia ludzka) do 16 lub więcej (silne zdolności). Obok każdego z tych wyników znajduje się modyfikator cechy. Za każdym razem, gdy robisz {@variantrule D20 Test|XPHB} (a {@dice d20} rzut, aby określić sukces lub porażkę) z określoną zdolnością, zmodyfikujesz rzut o liczbę tam występującą."
       ]
     },
     "0:012": {
@@ -1726,7 +1726,7 @@
       "name": "Inicjatywa",
       "id": "012",
       "entries": [
-        "Każda postać ma {@variantrule Initiative|XPHB} modyfikator. Kiedy dotrzemy do punktu przygody, w którym będziemy musieli na zmianę - szczególnie podczas walki - powiem ci, żebyś \"rzucił Inicjatywę\". Kiedy to się stanie, rzuć a {@dice d20} i dodaj modyfikator Inicjatywy swojej postaci.",
+        "Każda postać ma {@variantrule Initiative|XPHB} modyfikator. Kiedy dotrzemy do punktu przygody, w którym będziemy musieli na zmianę - szczególnie podczas walki - powiem ci, żebyś \"rzucił Inicjatywę\". Kiedy to się stanie, rzuć {@dice d20} i dodaj modyfikator Inicjatywy swojej postaci.",
         "Gdy już zdobędziemy Inicjatywę wszystkich, uporządkuję je w odpowiedniej kolejności, zaczynając od postaci z najwyższym wynikiem na Inicjatywę. Od tego momentu będziesz działać w kolejności malejącej. Gdy wszyscy wykonają swoje czynności, runda się kończy. Kolejność Inicjatywy pozostaje taka sama z rundy na rundę przez całą walkę. Jeśli będzie remis, zadecyduję, która postać lub stworzenie zajmie pierwsze miejsce."
       ]
     },
@@ -1752,7 +1752,7 @@
       "name": "Klasa pancerza i punkty wytrzymałości",
       "id": "016",
       "entries": [
-        "Każda postać ma {@variantrule Armor Class|XPHB} (zwany także AC) i {@variantrule Hit Points|XPHB} (zwany także HP). Klasa Pancerza postaci opiera się na jej szybkości, pancerzu i innych czynnikach i opisuje, jak trudno jest trafić ją rzutem ataku. Im wyższe AC, tym trudniej je trafić. Punkty Wytrzymałości określają, ile obrażeń może przyjąć postać. Kiedy twoja postać otrzymuje obrażenia, odejmujesz je od jej punktów wytrzymałości. Jeśli Punkty Życia postaci osiągną 0, postać traci przytomność. W dalszej części gry dowiesz się, jak odzyskać punkty wytrzymałości."
+        "Każda postać ma {@variantrule Armor Class|XPHB} (zwany także KP) i {@variantrule Hit Points|XPHB} (zwany także PW). Klasa Pancerza postaci opiera się na jej szybkości, pancerzu i innych czynnikach i opisuje, jak trudno jest trafić ją rzutem ataku. Im wyższe KP, tym trudniej je trafić. Punkty Wytrzymałości określają, ile obrażeń może przyjąć postać. Kiedy twoja postać otrzymuje obrażenia, odejmujesz je od jej punktów wytrzymałości. Jeśli Punkty Wytrzymałości postaci osiągną 0, postać traci przytomność. W dalszej części gry dowiesz się, jak odzyskać punkty wytrzymałości."
       ]
     },
     "0:017": {
@@ -1760,7 +1760,7 @@
       "name": "Umiejętności",
       "id": "017",
       "entries": [
-        "Każda postać może korzystać z umiejętności wymienionych na jej karcie postaci. Liczba znajdująca się po umiejętności pokazuje, co gracz dodaje do umiejętności {@dice d20} rolka. Im wyższa liczba, tym lepsza postać w danej umiejętności. Jeśli postać chce użyć umiejętności, której nie ma na jej karcie postaci, gracz rzuca 20-ścienną kością, dodając modyfikator wyniku zdolności, jeśli DM powie jej, że zdolność ma zastosowanie."
+        "Każda postać może korzystać z umiejętności wymienionych na jej karcie postaci. Liczba znajdująca się po umiejętności pokazuje, co gracz dodaje do umiejętności {@dice d20} rzut. Im wyższa liczba, tym lepsza postać w danej umiejętności. Jeśli postać chce użyć umiejętności, której nie ma na jej karcie postaci, gracz rzuca 20-ścienną kością, dodając modyfikator wyniku zdolności, jeśli MG powie jej, że zdolność ma zastosowanie."
       ]
     },
     "0:018": {
@@ -1776,7 +1776,7 @@
       "name": "Zaklęcia lub inne zdolności",
       "id": "019",
       "entries": [
-        "Każda postać ma zaklęcia, cechy specjalne i inne zdolności. Możesz wybrać, kiedy twoja postać użyje swoich zaklęć lub zdolności specjalnych. Jednakże każda postać może używać swoich zaklęć i zdolności specjalnych ograniczoną liczbę razy lub tylko w szczególnych okolicznościach. Jeśli obok czaru lub zdolności znajduje się małe pole, oznacza to, że możesz go użyć tylko tyle razy. Zaznacz pole podczas korzystania z niego, aby śledzić liczbę pozostałych użyć."
+        "Każda postać ma zaklęcia, cechy specjalne i inne zdolności. Możesz wybrać, kiedy twoja postać użyje swoich zaklęć lub zdolności specjalnych. Jednakże każda postać może używać swoich zaklęć i zdolności specjalnych ograniczoną liczbę razy lub tylko w szczególnych okolicznościach. Jeśli obok zaklęcia lub zdolności znajduje się małe pole, oznacza to, że możesz go użyć tylko tyle razy. Zaznacz pole podczas korzystania z niego, aby śledzić liczbę pozostałych użyć."
       ]
     },
     "0:01a": {
@@ -1784,7 +1784,7 @@
       "name": "Wskazówki dla Mistrzów Lochów",
       "id": "01a",
       "entries": [
-        "Oto kilka ogólnych wskazówek dla nowych Mistrzów Podziemi.",
+        "Oto kilka ogólnych wskazówek dla nowych Mistrzów Gry.",
         {
           "type": "entries",
           "id": "01b",
@@ -1806,7 +1806,7 @@
                   "name": "Bądź wsparciem",
                   "id": "01e",
                   "entries": [
-                    "Gracze i DM są w tej samej drużynie. DM nie grają przeciwko postaciom. DM wygrywa, gdy gracze dobrze się bawią, a historia jest ekscytująca i zapadająca w pamięć.",
+                    "Gracze i MG są w tej samej drużynie. MG nie grają przeciwko postaciom. MG wygrywa, gdy gracze dobrze się bawią, a historia jest ekscytująca i zapadająca w pamięć.",
                     "{@b Użyj \"Tak i...\" lub \"Nie, ale...\"} Pozwól graczom odnieść jak największy sukces i uczestniczyć w historii. Jeśli chcą spróbować czegoś nieoczekiwanego, spróbuj powiedzieć \"tak\" i wprowadź swoje pomysły w historię. Jeśli musisz powiedzieć \"nie\" jakiemuś pomysłowi, zasugeruj opcje, które mogą zadziałać."
                   ]
                 },
@@ -1815,15 +1815,15 @@
                   "name": "Użyj swojej wyobraźni",
                   "id": "01f",
                   "entries": [
-                    "Przygody są zarysem Twojej gry. Zmień lub dodaj wszystko, co sprawi, że gra będzie przyjemniejsza. Jak pachnie potwór? To zależy od Ciebie lub możesz zapytać graczy, co myślą!"
+                    "Przygody są zarysem twojej gry. Zmień lub dodaj wszystko, co sprawi, że gra będzie przyjemniejsza. Jak pachnie potwór? To zależy od ciebie lub możesz zapytać graczy, co myślą!"
                   ]
                 },
                 {
                   "type": "entries",
-                  "name": "NPC są Twoim głosem",
+                  "name": "BN są twoim głosem",
                   "id": "020",
                   "entries": [
-                    "Podczas gdy gracze decydują, co robią ich postacie, DM kontroluje pozostałe postacie w grze. Postacie niezależne (znane również jako NPC) to świetne narzędzie, które pomaga postaciom zrozumieć grę i historię oraz płynnie wprowadzać informacje do historii."
+                    "Podczas gdy gracze decydują, co robią ich postacie, MG kontroluje pozostałe postacie w grze. Postacie niezależne (znane również jako BN) to świetne narzędzie, które pomaga postaciom zrozumieć grę i historię oraz płynnie wprowadzać informacje do historii."
                   ]
                 },
                 {
@@ -1842,16 +1842,16 @@
                     "Zachęcaj graczy, aby rozmawiali z tobą publicznie lub prywatnie, jeśli coś w grze ich zdenerwuje. Następnie zareaguj odpowiednio. Na przykład możesz pominąć niepokojące tematy, szybko opowiadając rozwiązanie danej sceny, a następnie przechodząc do następnej części historii.",
                     {
                       "type": "inset",
-                      "name": "Więcej porad DM",
+                      "name": "Więcej porad MG",
                       "id": "023",
                       "entries": [
-                        "Oto kilka bardziej zaawansowanych wskazówek dla Mistrzów Podziemi.",
+                        "Oto kilka bardziej zaawansowanych wskazówek dla Mistrzów Gry.",
                         {
                           "type": "entries",
                           "name": "Czas gry",
                           "id": "024",
                           "entries": [
-                            "Nauka wyznaczania tempa przygody, aby mieć pewność, że przebiegnie ona w ustalonych ramach czasowych, wymaga praktyki, ale oto kilka wskazówek, które mogą Ci w tym pomóc.",
+                            "Nauka wyznaczania tempa przygody, aby mieć pewność, że przebiegnie ona w ustalonych ramach czasowych, wymaga praktyki, ale oto kilka wskazówek, które mogą ci w tym pomóc.",
                             "Daj każdemu możliwość komentowania i omawiania gry w jej trakcie. Gdy wszyscy będą mieli okazję wyrazić swoją opinię, zadać pytania i omówić sytuację w grze, poproś graczy o podjęcie decyzji i kontynuowanie gry.",
                             "Aby podpowiedzieć graczom, podsumuj sytuację tak, jak ją rozumieją, a następnie powiedz: \"Co robisz?\""
                           ]
@@ -1869,10 +1869,10 @@
                           "name": "Przepływ gry",
                           "id": "026",
                           "entries": [
-                            "Sesja D&D rozpoczyna się od rozmowy DM i innych graczy. DM wyjaśnia sytuację, w której znajdują się postacie. Gracze mogą zadawać pytania na temat sytuacji, a DM odpowiada na te pytania, aby zapewnić jasność. Następnie DM zadaje najważniejsze pytanie z zestawu narzędzi DM:",
+                            "Sesja D&D rozpoczyna się od rozmowy MG i innych graczy. MG wyjaśnia sytuację, w której znajdują się postacie. Gracze mogą zadawać pytania na temat sytuacji, a MG odpowiada na te pytania, aby zapewnić jasność. Następnie MG zadaje najważniejsze pytanie z zestawu narzędzi MG:",
                             "{@b \"Co robisz?\"} W tym momencie gracze wyjaśniają, czego chcą od swoich postaci. (Jeśli to, co chcą zrobić, jest niemożliwe, powiedz im o tym i poproś, aby wybrali inną akcję. Na przykład postać nie może przejść przez ścianę, chyba że ma jakąś specjalną zdolność lub magię, która jej na to pozwala.)",
-                            "Jeśli akcja jest bardzo łatwa do wykonania, postać automatycznie odnosi sukces. Otwarcie odblokowanych drzwi lub podniesienie lekkiego przedmiotu nie wymaga heroicznego wysiłku, więc nie {@dice d20} rolka jest konieczna.",
-                            "Kiedy działanie jest gdzieś pomiędzy łatwym a niemożliwym, próba jego wykonania może prowadzić do sukcesu lub porażki. Wtedy DM wzywa do {@dice d20} rolka. (Zobacz sekcję Testy D20 wcześniej w tym dokumencie.) Ten rzut wraz z jego modyfikatorami określa, czy postać odniesie sukces, czy porażkę. Co sukces lub porażka oznacza dla przygody? Tutaj Ty i gracze możecie wspólnie opowiedzieć historię!"
+                            "Jeśli akcja jest bardzo łatwa do wykonania, postać automatycznie odnosi sukces. Otwarcie odblokowanych drzwi lub podniesienie lekkiego przedmiotu nie wymaga heroicznego wysiłku, więc nie {@dice d20} rzut jest konieczna.",
+                            "Kiedy działanie jest gdzieś pomiędzy łatwym a niemożliwym, próba jego wykonania może prowadzić do sukcesu lub porażki. Wtedy MG wzywa do {@dice d20} rzut. (Zobacz sekcję Testy k20 wcześniej w tym dokumencie.) Ten rzut wraz z jego modyfikatorami określa, czy postać odniesie sukces, czy porażkę. Co sukces lub porażka oznacza dla przygody? Tutaj ty i gracze możecie wspólnie opowiedzieć historię!"
                           ]
                         },
                         {
@@ -1880,8 +1880,8 @@
                           "name": "Opowiadanie o sukcesach i porażkach",
                           "id": "027",
                           "entries": [
-                            "Kiedy A {@dice d20} rzut zakończy się sukcesem lub porażką, DM i gracze mogą przekształcić ten wynik w część toczącej się historii. Jak to wygląda, gdy potwór zostaje pokonany? Co powie lub zrobi Gnom Barbarzyńca, jeśli ciężki głaz blokujący jaskinię nie ustąpi? Te punkty w grze mogą zapoczątkować wspaniałe momenty w opowiadaniu historii i aktorstwie.",
-                            "Pamiętaj jednak, że częścią pracy DM jest kontynuowanie historii gry. Jeśli opisywanie każdego rzutu ataku w długiej walce staje się nudne, po prostu powiedz, ile obrażeń zadaje atak i przejdź do następnego ekscytującego momentu."
+                            "Kiedy A {@dice d20} rzut zakończy się sukcesem lub porażką, MG i gracze mogą przekształcić ten wynik w część toczącej się historii. Jak to wygląda, gdy potwór zostaje pokonany? Co powie lub zrobi Gnom Barbarzyńca, jeśli ciężki głaz blokujący jaskinię nie ustąpi? Te punkty w grze mogą zapoczątkować wspaniałe momenty w opowiadaniu historii i aktorstwie.",
+                            "Pamiętaj jednak, że częścią pracy MG jest kontynuowanie historii gry. Jeśli opisywanie każdego rzutu ataku w długiej walce staje się nudne, po prostu powiedz, ile obrażeń zadaje atak i przejdź do następnego ekscytującego momentu."
                           ]
                         }
                       ]
@@ -1915,7 +1915,7 @@
               "name": "Bądź wsparciem",
               "id": "01e",
               "entries": [
-                "Gracze i DM są w tej samej drużynie. DM nie grają przeciwko postaciom. DM wygrywa, gdy gracze dobrze się bawią, a historia jest ekscytująca i zapadająca w pamięć.",
+                "Gracze i MG są w tej samej drużynie. MG nie grają przeciwko postaciom. MG wygrywa, gdy gracze dobrze się bawią, a historia jest ekscytująca i zapadająca w pamięć.",
                 "{@b Użyj \"Tak i...\" lub \"Nie, ale...\"} Pozwól graczom odnieść jak największy sukces i uczestniczyć w historii. Jeśli chcą spróbować czegoś nieoczekiwanego, spróbuj powiedzieć \"tak\" i wprowadź swoje pomysły w historię. Jeśli musisz powiedzieć \"nie\" jakiemuś pomysłowi, zasugeruj opcje, które mogą zadziałać."
               ]
             },
@@ -1924,15 +1924,15 @@
               "name": "Użyj swojej wyobraźni",
               "id": "01f",
               "entries": [
-                "Przygody są zarysem Twojej gry. Zmień lub dodaj wszystko, co sprawi, że gra będzie przyjemniejsza. Jak pachnie potwór? To zależy od Ciebie lub możesz zapytać graczy, co myślą!"
+                "Przygody są zarysem twojej gry. Zmień lub dodaj wszystko, co sprawi, że gra będzie przyjemniejsza. Jak pachnie potwór? To zależy od ciebie lub możesz zapytać graczy, co myślą!"
               ]
             },
             {
               "type": "entries",
-              "name": "NPC są Twoim głosem",
+              "name": "BN są twoim głosem",
               "id": "020",
               "entries": [
-                "Podczas gdy gracze decydują, co robią ich postacie, DM kontroluje pozostałe postacie w grze. Postacie niezależne (znane również jako NPC) to świetne narzędzie, które pomaga postaciom zrozumieć grę i historię oraz płynnie wprowadzać informacje do historii."
+                "Podczas gdy gracze decydują, co robią ich postacie, MG kontroluje pozostałe postacie w grze. Postacie niezależne (znane również jako BN) to świetne narzędzie, które pomaga postaciom zrozumieć grę i historię oraz płynnie wprowadzać informacje do historii."
               ]
             },
             {
@@ -1951,16 +1951,16 @@
                 "Zachęcaj graczy, aby rozmawiali z tobą publicznie lub prywatnie, jeśli coś w grze ich zdenerwuje. Następnie zareaguj odpowiednio. Na przykład możesz pominąć niepokojące tematy, szybko opowiadając rozwiązanie danej sceny, a następnie przechodząc do następnej części historii.",
                 {
                   "type": "inset",
-                  "name": "Więcej porad DM",
+                  "name": "Więcej porad MG",
                   "id": "023",
                   "entries": [
-                    "Oto kilka bardziej zaawansowanych wskazówek dla Mistrzów Podziemi.",
+                    "Oto kilka bardziej zaawansowanych wskazówek dla Mistrzów Gry.",
                     {
                       "type": "entries",
                       "name": "Czas gry",
                       "id": "024",
                       "entries": [
-                        "Nauka wyznaczania tempa przygody, aby mieć pewność, że przebiegnie ona w ustalonych ramach czasowych, wymaga praktyki, ale oto kilka wskazówek, które mogą Ci w tym pomóc.",
+                        "Nauka wyznaczania tempa przygody, aby mieć pewność, że przebiegnie ona w ustalonych ramach czasowych, wymaga praktyki, ale oto kilka wskazówek, które mogą ci w tym pomóc.",
                         "Daj każdemu możliwość komentowania i omawiania gry w jej trakcie. Gdy wszyscy będą mieli okazję wyrazić swoją opinię, zadać pytania i omówić sytuację w grze, poproś graczy o podjęcie decyzji i kontynuowanie gry.",
                         "Aby podpowiedzieć graczom, podsumuj sytuację tak, jak ją rozumieją, a następnie powiedz: \"Co robisz?\""
                       ]
@@ -1978,10 +1978,10 @@
                       "name": "Przepływ gry",
                       "id": "026",
                       "entries": [
-                        "Sesja D&D rozpoczyna się od rozmowy DM i innych graczy. DM wyjaśnia sytuację, w której znajdują się postacie. Gracze mogą zadawać pytania na temat sytuacji, a DM odpowiada na te pytania, aby zapewnić jasność. Następnie DM zadaje najważniejsze pytanie z zestawu narzędzi DM:",
+                        "Sesja D&D rozpoczyna się od rozmowy MG i innych graczy. MG wyjaśnia sytuację, w której znajdują się postacie. Gracze mogą zadawać pytania na temat sytuacji, a MG odpowiada na te pytania, aby zapewnić jasność. Następnie MG zadaje najważniejsze pytanie z zestawu narzędzi MG:",
                         "{@b \"Co robisz?\"} W tym momencie gracze wyjaśniają, czego chcą od swoich postaci. (Jeśli to, co chcą zrobić, jest niemożliwe, powiedz im o tym i poproś, aby wybrali inną akcję. Na przykład postać nie może przejść przez ścianę, chyba że ma jakąś specjalną zdolność lub magię, która jej na to pozwala.)",
-                        "Jeśli akcja jest bardzo łatwa do wykonania, postać automatycznie odnosi sukces. Otwarcie odblokowanych drzwi lub podniesienie lekkiego przedmiotu nie wymaga heroicznego wysiłku, więc nie {@dice d20} rolka jest konieczna.",
-                        "Kiedy działanie jest gdzieś pomiędzy łatwym a niemożliwym, próba jego wykonania może prowadzić do sukcesu lub porażki. Wtedy DM wzywa do {@dice d20} rolka. (Zobacz sekcję Testy D20 wcześniej w tym dokumencie.) Ten rzut wraz z jego modyfikatorami określa, czy postać odniesie sukces, czy porażkę. Co sukces lub porażka oznacza dla przygody? Tutaj Ty i gracze możecie wspólnie opowiedzieć historię!"
+                        "Jeśli akcja jest bardzo łatwa do wykonania, postać automatycznie odnosi sukces. Otwarcie odblokowanych drzwi lub podniesienie lekkiego przedmiotu nie wymaga heroicznego wysiłku, więc nie {@dice d20} rzut jest konieczna.",
+                        "Kiedy działanie jest gdzieś pomiędzy łatwym a niemożliwym, próba jego wykonania może prowadzić do sukcesu lub porażki. Wtedy MG wzywa do {@dice d20} rzut. (Zobacz sekcję Testy k20 wcześniej w tym dokumencie.) Ten rzut wraz z jego modyfikatorami określa, czy postać odniesie sukces, czy porażkę. Co sukces lub porażka oznacza dla przygody? Tutaj ty i gracze możecie wspólnie opowiedzieć historię!"
                       ]
                     },
                     {
@@ -1989,8 +1989,8 @@
                       "name": "Opowiadanie o sukcesach i porażkach",
                       "id": "027",
                       "entries": [
-                        "Kiedy A {@dice d20} rzut zakończy się sukcesem lub porażką, DM i gracze mogą przekształcić ten wynik w część toczącej się historii. Jak to wygląda, gdy potwór zostaje pokonany? Co powie lub zrobi Gnom Barbarzyńca, jeśli ciężki głaz blokujący jaskinię nie ustąpi? Te punkty w grze mogą zapoczątkować wspaniałe momenty w opowiadaniu historii i aktorstwie.",
-                        "Pamiętaj jednak, że częścią pracy DM jest kontynuowanie historii gry. Jeśli opisywanie każdego rzutu ataku w długiej walce staje się nudne, po prostu powiedz, ile obrażeń zadaje atak i przejdź do następnego ekscytującego momentu."
+                        "Kiedy A {@dice d20} rzut zakończy się sukcesem lub porażką, MG i gracze mogą przekształcić ten wynik w część toczącej się historii. Jak to wygląda, gdy potwór zostaje pokonany? Co powie lub zrobi Gnom Barbarzyńca, jeśli ciężki głaz blokujący jaskinię nie ustąpi? Te punkty w grze mogą zapoczątkować wspaniałe momenty w opowiadaniu historii i aktorstwie.",
+                        "Pamiętaj jednak, że częścią pracy MG jest kontynuowanie historii gry. Jeśli opisywanie każdego rzutu ataku w długiej walce staje się nudne, po prostu powiedz, ile obrażeń zadaje atak i przejdź do następnego ekscytującego momentu."
                       ]
                     }
                   ]
@@ -2018,7 +2018,7 @@
           "name": "Bądź wsparciem",
           "id": "01e",
           "entries": [
-            "Gracze i DM są w tej samej drużynie. DM nie grają przeciwko postaciom. DM wygrywa, gdy gracze dobrze się bawią, a historia jest ekscytująca i zapadająca w pamięć.",
+            "Gracze i MG są w tej samej drużynie. MG nie grają przeciwko postaciom. MG wygrywa, gdy gracze dobrze się bawią, a historia jest ekscytująca i zapadająca w pamięć.",
             "{@b Użyj \"Tak i...\" lub \"Nie, ale...\"} Pozwól graczom odnieść jak największy sukces i uczestniczyć w historii. Jeśli chcą spróbować czegoś nieoczekiwanego, spróbuj powiedzieć \"tak\" i wprowadź swoje pomysły w historię. Jeśli musisz powiedzieć \"nie\" jakiemuś pomysłowi, zasugeruj opcje, które mogą zadziałać."
           ]
         },
@@ -2027,15 +2027,15 @@
           "name": "Użyj swojej wyobraźni",
           "id": "01f",
           "entries": [
-            "Przygody są zarysem Twojej gry. Zmień lub dodaj wszystko, co sprawi, że gra będzie przyjemniejsza. Jak pachnie potwór? To zależy od Ciebie lub możesz zapytać graczy, co myślą!"
+            "Przygody są zarysem twojej gry. Zmień lub dodaj wszystko, co sprawi, że gra będzie przyjemniejsza. Jak pachnie potwór? To zależy od ciebie lub możesz zapytać graczy, co myślą!"
           ]
         },
         {
           "type": "entries",
-          "name": "NPC są Twoim głosem",
+          "name": "BN są twoim głosem",
           "id": "020",
           "entries": [
-            "Podczas gdy gracze decydują, co robią ich postacie, DM kontroluje pozostałe postacie w grze. Postacie niezależne (znane również jako NPC) to świetne narzędzie, które pomaga postaciom zrozumieć grę i historię oraz płynnie wprowadzać informacje do historii."
+            "Podczas gdy gracze decydują, co robią ich postacie, MG kontroluje pozostałe postacie w grze. Postacie niezależne (znane również jako BN) to świetne narzędzie, które pomaga postaciom zrozumieć grę i historię oraz płynnie wprowadzać informacje do historii."
           ]
         },
         {
@@ -2054,16 +2054,16 @@
             "Zachęcaj graczy, aby rozmawiali z tobą publicznie lub prywatnie, jeśli coś w grze ich zdenerwuje. Następnie zareaguj odpowiednio. Na przykład możesz pominąć niepokojące tematy, szybko opowiadając rozwiązanie danej sceny, a następnie przechodząc do następnej części historii.",
             {
               "type": "inset",
-              "name": "Więcej porad DM",
+              "name": "Więcej porad MG",
               "id": "023",
               "entries": [
-                "Oto kilka bardziej zaawansowanych wskazówek dla Mistrzów Podziemi.",
+                "Oto kilka bardziej zaawansowanych wskazówek dla Mistrzów Gry.",
                 {
                   "type": "entries",
                   "name": "Czas gry",
                   "id": "024",
                   "entries": [
-                    "Nauka wyznaczania tempa przygody, aby mieć pewność, że przebiegnie ona w ustalonych ramach czasowych, wymaga praktyki, ale oto kilka wskazówek, które mogą Ci w tym pomóc.",
+                    "Nauka wyznaczania tempa przygody, aby mieć pewność, że przebiegnie ona w ustalonych ramach czasowych, wymaga praktyki, ale oto kilka wskazówek, które mogą ci w tym pomóc.",
                     "Daj każdemu możliwość komentowania i omawiania gry w jej trakcie. Gdy wszyscy będą mieli okazję wyrazić swoją opinię, zadać pytania i omówić sytuację w grze, poproś graczy o podjęcie decyzji i kontynuowanie gry.",
                     "Aby podpowiedzieć graczom, podsumuj sytuację tak, jak ją rozumieją, a następnie powiedz: \"Co robisz?\""
                   ]
@@ -2081,10 +2081,10 @@
                   "name": "Przepływ gry",
                   "id": "026",
                   "entries": [
-                    "Sesja D&D rozpoczyna się od rozmowy DM i innych graczy. DM wyjaśnia sytuację, w której znajdują się postacie. Gracze mogą zadawać pytania na temat sytuacji, a DM odpowiada na te pytania, aby zapewnić jasność. Następnie DM zadaje najważniejsze pytanie z zestawu narzędzi DM:",
+                    "Sesja D&D rozpoczyna się od rozmowy MG i innych graczy. MG wyjaśnia sytuację, w której znajdują się postacie. Gracze mogą zadawać pytania na temat sytuacji, a MG odpowiada na te pytania, aby zapewnić jasność. Następnie MG zadaje najważniejsze pytanie z zestawu narzędzi MG:",
                     "{@b \"Co robisz?\"} W tym momencie gracze wyjaśniają, czego chcą od swoich postaci. (Jeśli to, co chcą zrobić, jest niemożliwe, powiedz im o tym i poproś, aby wybrali inną akcję. Na przykład postać nie może przejść przez ścianę, chyba że ma jakąś specjalną zdolność lub magię, która jej na to pozwala.)",
-                    "Jeśli akcja jest bardzo łatwa do wykonania, postać automatycznie odnosi sukces. Otwarcie odblokowanych drzwi lub podniesienie lekkiego przedmiotu nie wymaga heroicznego wysiłku, więc nie {@dice d20} rolka jest konieczna.",
-                    "Kiedy działanie jest gdzieś pomiędzy łatwym a niemożliwym, próba jego wykonania może prowadzić do sukcesu lub porażki. Wtedy DM wzywa do {@dice d20} rolka. (Zobacz sekcję Testy D20 wcześniej w tym dokumencie.) Ten rzut wraz z jego modyfikatorami określa, czy postać odniesie sukces, czy porażkę. Co sukces lub porażka oznacza dla przygody? Tutaj Ty i gracze możecie wspólnie opowiedzieć historię!"
+                    "Jeśli akcja jest bardzo łatwa do wykonania, postać automatycznie odnosi sukces. Otwarcie odblokowanych drzwi lub podniesienie lekkiego przedmiotu nie wymaga heroicznego wysiłku, więc nie {@dice d20} rzut jest konieczna.",
+                    "Kiedy działanie jest gdzieś pomiędzy łatwym a niemożliwym, próba jego wykonania może prowadzić do sukcesu lub porażki. Wtedy MG wzywa do {@dice d20} rzut. (Zobacz sekcję Testy k20 wcześniej w tym dokumencie.) Ten rzut wraz z jego modyfikatorami określa, czy postać odniesie sukces, czy porażkę. Co sukces lub porażka oznacza dla przygody? Tutaj ty i gracze możecie wspólnie opowiedzieć historię!"
                   ]
                 },
                 {
@@ -2092,8 +2092,8 @@
                   "name": "Opowiadanie o sukcesach i porażkach",
                   "id": "027",
                   "entries": [
-                    "Kiedy A {@dice d20} rzut zakończy się sukcesem lub porażką, DM i gracze mogą przekształcić ten wynik w część toczącej się historii. Jak to wygląda, gdy potwór zostaje pokonany? Co powie lub zrobi Gnom Barbarzyńca, jeśli ciężki głaz blokujący jaskinię nie ustąpi? Te punkty w grze mogą zapoczątkować wspaniałe momenty w opowiadaniu historii i aktorstwie.",
-                    "Pamiętaj jednak, że częścią pracy DM jest kontynuowanie historii gry. Jeśli opisywanie każdego rzutu ataku w długiej walce staje się nudne, po prostu powiedz, ile obrażeń zadaje atak i przejdź do następnego ekscytującego momentu."
+                    "Kiedy A {@dice d20} rzut zakończy się sukcesem lub porażką, MG i gracze mogą przekształcić ten wynik w część toczącej się historii. Jak to wygląda, gdy potwór zostaje pokonany? Co powie lub zrobi Gnom Barbarzyńca, jeśli ciężki głaz blokujący jaskinię nie ustąpi? Te punkty w grze mogą zapoczątkować wspaniałe momenty w opowiadaniu historii i aktorstwie.",
+                    "Pamiętaj jednak, że częścią pracy MG jest kontynuowanie historii gry. Jeśli opisywanie każdego rzutu ataku w długiej walce staje się nudne, po prostu powiedz, ile obrażeń zadaje atak i przejdź do następnego ekscytującego momentu."
                   ]
                 }
               ]
@@ -2115,7 +2115,7 @@
       "name": "Bądź wsparciem",
       "id": "01e",
       "entries": [
-        "Gracze i DM są w tej samej drużynie. DM nie grają przeciwko postaciom. DM wygrywa, gdy gracze dobrze się bawią, a historia jest ekscytująca i zapadająca w pamięć.",
+        "Gracze i MG są w tej samej drużynie. MG nie grają przeciwko postaciom. MG wygrywa, gdy gracze dobrze się bawią, a historia jest ekscytująca i zapadająca w pamięć.",
         "{@b Użyj \"Tak i...\" lub \"Nie, ale...\"} Pozwól graczom odnieść jak największy sukces i uczestniczyć w historii. Jeśli chcą spróbować czegoś nieoczekiwanego, spróbuj powiedzieć \"tak\" i wprowadź swoje pomysły w historię. Jeśli musisz powiedzieć \"nie\" jakiemuś pomysłowi, zasugeruj opcje, które mogą zadziałać."
       ]
     },
@@ -2124,15 +2124,15 @@
       "name": "Użyj swojej wyobraźni",
       "id": "01f",
       "entries": [
-        "Przygody są zarysem Twojej gry. Zmień lub dodaj wszystko, co sprawi, że gra będzie przyjemniejsza. Jak pachnie potwór? To zależy od Ciebie lub możesz zapytać graczy, co myślą!"
+        "Przygody są zarysem twojej gry. Zmień lub dodaj wszystko, co sprawi, że gra będzie przyjemniejsza. Jak pachnie potwór? To zależy od ciebie lub możesz zapytać graczy, co myślą!"
       ]
     },
     "0:020": {
       "type": "entries",
-      "name": "NPC są Twoim głosem",
+      "name": "BN są twoim głosem",
       "id": "020",
       "entries": [
-        "Podczas gdy gracze decydują, co robią ich postacie, DM kontroluje pozostałe postacie w grze. Postacie niezależne (znane również jako NPC) to świetne narzędzie, które pomaga postaciom zrozumieć grę i historię oraz płynnie wprowadzać informacje do historii."
+        "Podczas gdy gracze decydują, co robią ich postacie, MG kontroluje pozostałe postacie w grze. Postacie niezależne (znane również jako BN) to świetne narzędzie, które pomaga postaciom zrozumieć grę i historię oraz płynnie wprowadzać informacje do historii."
       ]
     },
     "0:021": {
@@ -2151,16 +2151,16 @@
         "Zachęcaj graczy, aby rozmawiali z tobą publicznie lub prywatnie, jeśli coś w grze ich zdenerwuje. Następnie zareaguj odpowiednio. Na przykład możesz pominąć niepokojące tematy, szybko opowiadając rozwiązanie danej sceny, a następnie przechodząc do następnej części historii.",
         {
           "type": "inset",
-          "name": "Więcej porad DM",
+          "name": "Więcej porad MG",
           "id": "023",
           "entries": [
-            "Oto kilka bardziej zaawansowanych wskazówek dla Mistrzów Podziemi.",
+            "Oto kilka bardziej zaawansowanych wskazówek dla Mistrzów Gry.",
             {
               "type": "entries",
               "name": "Czas gry",
               "id": "024",
               "entries": [
-                "Nauka wyznaczania tempa przygody, aby mieć pewność, że przebiegnie ona w ustalonych ramach czasowych, wymaga praktyki, ale oto kilka wskazówek, które mogą Ci w tym pomóc.",
+                "Nauka wyznaczania tempa przygody, aby mieć pewność, że przebiegnie ona w ustalonych ramach czasowych, wymaga praktyki, ale oto kilka wskazówek, które mogą ci w tym pomóc.",
                 "Daj każdemu możliwość komentowania i omawiania gry w jej trakcie. Gdy wszyscy będą mieli okazję wyrazić swoją opinię, zadać pytania i omówić sytuację w grze, poproś graczy o podjęcie decyzji i kontynuowanie gry.",
                 "Aby podpowiedzieć graczom, podsumuj sytuację tak, jak ją rozumieją, a następnie powiedz: \"Co robisz?\""
               ]
@@ -2178,10 +2178,10 @@
               "name": "Przepływ gry",
               "id": "026",
               "entries": [
-                "Sesja D&D rozpoczyna się od rozmowy DM i innych graczy. DM wyjaśnia sytuację, w której znajdują się postacie. Gracze mogą zadawać pytania na temat sytuacji, a DM odpowiada na te pytania, aby zapewnić jasność. Następnie DM zadaje najważniejsze pytanie z zestawu narzędzi DM:",
+                "Sesja D&D rozpoczyna się od rozmowy MG i innych graczy. MG wyjaśnia sytuację, w której znajdują się postacie. Gracze mogą zadawać pytania na temat sytuacji, a MG odpowiada na te pytania, aby zapewnić jasność. Następnie MG zadaje najważniejsze pytanie z zestawu narzędzi MG:",
                 "{@b \"Co robisz?\"} W tym momencie gracze wyjaśniają, czego chcą od swoich postaci. (Jeśli to, co chcą zrobić, jest niemożliwe, powiedz im o tym i poproś, aby wybrali inną akcję. Na przykład postać nie może przejść przez ścianę, chyba że ma jakąś specjalną zdolność lub magię, która jej na to pozwala.)",
-                "Jeśli akcja jest bardzo łatwa do wykonania, postać automatycznie odnosi sukces. Otwarcie odblokowanych drzwi lub podniesienie lekkiego przedmiotu nie wymaga heroicznego wysiłku, więc nie {@dice d20} rolka jest konieczna.",
-                "Kiedy działanie jest gdzieś pomiędzy łatwym a niemożliwym, próba jego wykonania może prowadzić do sukcesu lub porażki. Wtedy DM wzywa do {@dice d20} rolka. (Zobacz sekcję Testy D20 wcześniej w tym dokumencie.) Ten rzut wraz z jego modyfikatorami określa, czy postać odniesie sukces, czy porażkę. Co sukces lub porażka oznacza dla przygody? Tutaj Ty i gracze możecie wspólnie opowiedzieć historię!"
+                "Jeśli akcja jest bardzo łatwa do wykonania, postać automatycznie odnosi sukces. Otwarcie odblokowanych drzwi lub podniesienie lekkiego przedmiotu nie wymaga heroicznego wysiłku, więc nie {@dice d20} rzut jest konieczna.",
+                "Kiedy działanie jest gdzieś pomiędzy łatwym a niemożliwym, próba jego wykonania może prowadzić do sukcesu lub porażki. Wtedy MG wzywa do {@dice d20} rzut. (Zobacz sekcję Testy k20 wcześniej w tym dokumencie.) Ten rzut wraz z jego modyfikatorami określa, czy postać odniesie sukces, czy porażkę. Co sukces lub porażka oznacza dla przygody? Tutaj ty i gracze możecie wspólnie opowiedzieć historię!"
               ]
             },
             {
@@ -2189,8 +2189,8 @@
               "name": "Opowiadanie o sukcesach i porażkach",
               "id": "027",
               "entries": [
-                "Kiedy A {@dice d20} rzut zakończy się sukcesem lub porażką, DM i gracze mogą przekształcić ten wynik w część toczącej się historii. Jak to wygląda, gdy potwór zostaje pokonany? Co powie lub zrobi Gnom Barbarzyńca, jeśli ciężki głaz blokujący jaskinię nie ustąpi? Te punkty w grze mogą zapoczątkować wspaniałe momenty w opowiadaniu historii i aktorstwie.",
-                "Pamiętaj jednak, że częścią pracy DM jest kontynuowanie historii gry. Jeśli opisywanie każdego rzutu ataku w długiej walce staje się nudne, po prostu powiedz, ile obrażeń zadaje atak i przejdź do następnego ekscytującego momentu."
+                "Kiedy A {@dice d20} rzut zakończy się sukcesem lub porażką, MG i gracze mogą przekształcić ten wynik w część toczącej się historii. Jak to wygląda, gdy potwór zostaje pokonany? Co powie lub zrobi Gnom Barbarzyńca, jeśli ciężki głaz blokujący jaskinię nie ustąpi? Te punkty w grze mogą zapoczątkować wspaniałe momenty w opowiadaniu historii i aktorstwie.",
+                "Pamiętaj jednak, że częścią pracy MG jest kontynuowanie historii gry. Jeśli opisywanie każdego rzutu ataku w długiej walce staje się nudne, po prostu powiedz, ile obrażeń zadaje atak i przejdź do następnego ekscytującego momentu."
               ]
             }
           ]
@@ -2202,7 +2202,7 @@
       "name": "Czas gry",
       "id": "024",
       "entries": [
-        "Nauka wyznaczania tempa przygody, aby mieć pewność, że przebiegnie ona w ustalonych ramach czasowych, wymaga praktyki, ale oto kilka wskazówek, które mogą Ci w tym pomóc.",
+        "Nauka wyznaczania tempa przygody, aby mieć pewność, że przebiegnie ona w ustalonych ramach czasowych, wymaga praktyki, ale oto kilka wskazówek, które mogą ci w tym pomóc.",
         "Daj każdemu możliwość komentowania i omawiania gry w jej trakcie. Gdy wszyscy będą mieli okazję wyrazić swoją opinię, zadać pytania i omówić sytuację w grze, poproś graczy o podjęcie decyzji i kontynuowanie gry.",
         "Aby podpowiedzieć graczom, podsumuj sytuację tak, jak ją rozumieją, a następnie powiedz: \"Co robisz?\""
       ]
@@ -2220,10 +2220,10 @@
       "name": "Przepływ gry",
       "id": "026",
       "entries": [
-        "Sesja D&D rozpoczyna się od rozmowy DM i innych graczy. DM wyjaśnia sytuację, w której znajdują się postacie. Gracze mogą zadawać pytania na temat sytuacji, a DM odpowiada na te pytania, aby zapewnić jasność. Następnie DM zadaje najważniejsze pytanie z zestawu narzędzi DM:",
+        "Sesja D&D rozpoczyna się od rozmowy MG i innych graczy. MG wyjaśnia sytuację, w której znajdują się postacie. Gracze mogą zadawać pytania na temat sytuacji, a MG odpowiada na te pytania, aby zapewnić jasność. Następnie MG zadaje najważniejsze pytanie z zestawu narzędzi MG:",
         "{@b \"Co robisz?\"} W tym momencie gracze wyjaśniają, czego chcą od swoich postaci. (Jeśli to, co chcą zrobić, jest niemożliwe, powiedz im o tym i poproś, aby wybrali inną akcję. Na przykład postać nie może przejść przez ścianę, chyba że ma jakąś specjalną zdolność lub magię, która jej na to pozwala.)",
-        "Jeśli akcja jest bardzo łatwa do wykonania, postać automatycznie odnosi sukces. Otwarcie odblokowanych drzwi lub podniesienie lekkiego przedmiotu nie wymaga heroicznego wysiłku, więc nie {@dice d20} rolka jest konieczna.",
-        "Kiedy działanie jest gdzieś pomiędzy łatwym a niemożliwym, próba jego wykonania może prowadzić do sukcesu lub porażki. Wtedy DM wzywa do {@dice d20} rolka. (Zobacz sekcję Testy D20 wcześniej w tym dokumencie.) Ten rzut wraz z jego modyfikatorami określa, czy postać odniesie sukces, czy porażkę. Co sukces lub porażka oznacza dla przygody? Tutaj Ty i gracze możecie wspólnie opowiedzieć historię!"
+        "Jeśli akcja jest bardzo łatwa do wykonania, postać automatycznie odnosi sukces. Otwarcie odblokowanych drzwi lub podniesienie lekkiego przedmiotu nie wymaga heroicznego wysiłku, więc nie {@dice d20} rzut jest konieczna.",
+        "Kiedy działanie jest gdzieś pomiędzy łatwym a niemożliwym, próba jego wykonania może prowadzić do sukcesu lub porażki. Wtedy MG wzywa do {@dice d20} rzut. (Zobacz sekcję Testy k20 wcześniej w tym dokumencie.) Ten rzut wraz z jego modyfikatorami określa, czy postać odniesie sukces, czy porażkę. Co sukces lub porażka oznacza dla przygody? Tutaj ty i gracze możecie wspólnie opowiedzieć historię!"
       ]
     },
     "0:027": {
@@ -2231,8 +2231,8 @@
       "name": "Opowiadanie o sukcesach i porażkach",
       "id": "027",
       "entries": [
-        "Kiedy A {@dice d20} rzut zakończy się sukcesem lub porażką, DM i gracze mogą przekształcić ten wynik w część toczącej się historii. Jak to wygląda, gdy potwór zostaje pokonany? Co powie lub zrobi Gnom Barbarzyńca, jeśli ciężki głaz blokujący jaskinię nie ustąpi? Te punkty w grze mogą zapoczątkować wspaniałe momenty w opowiadaniu historii i aktorstwie.",
-        "Pamiętaj jednak, że częścią pracy DM jest kontynuowanie historii gry. Jeśli opisywanie każdego rzutu ataku w długiej walce staje się nudne, po prostu powiedz, ile obrażeń zadaje atak i przejdź do następnego ekscytującego momentu."
+        "Kiedy A {@dice d20} rzut zakończy się sukcesem lub porażką, MG i gracze mogą przekształcić ten wynik w część toczącej się historii. Jak to wygląda, gdy potwór zostaje pokonany? Co powie lub zrobi Gnom Barbarzyńca, jeśli ciężki głaz blokujący jaskinię nie ustąpi? Te punkty w grze mogą zapoczątkować wspaniałe momenty w opowiadaniu historii i aktorstwie.",
+        "Pamiętaj jednak, że częścią pracy MG jest kontynuowanie historii gry. Jeśli opisywanie każdego rzutu ataku w długiej walce staje się nudne, po prostu powiedz, ile obrażeń zadaje atak i przejdź do następnego ekscytującego momentu."
       ]
     },
     "0:028": {
@@ -2245,9 +2245,9 @@
           "type": "insetReadaloud",
           "id": "029",
           "entries": [
-            "Teraz, gdy znasz już swoje postacie i podstawy zasad, rozegramy krótką przygodę, która wprowadzi Cię w Dungeons & Dragons. Jako Mistrz Podziemi mówię ci, co dzieje się w otaczającym cię świecie, a także na podstawie zasad i rzutów kośćmi określam, co wydarzy się w tej historii. Jednak najważniejszym aspektem gry jest Twój wkład. Pomagasz opowiadać historię przygód swoich bohaterów.",
-            "Za chwilę opiszę scenę, w której się znajdujesz, a potem powiesz mi, co chcesz, żeby zrobiła twoja postać. Twoja postać może próbować zrobić wszystko, ale każda postać jest specjalnie wyszkolona, ​​aby dobrze wykonywać określone czynności, więc zastanów się, w czym Twoja postać może odnieść większy sukces. Ich umiejętności, broń, zaklęcia, wyposażenie i zdolności są wyszczególnione i opisane na twojej karcie postaci.",
-            "Kiedy twoja postać zrobi coś, co może zakończyć się sukcesem lub porażką, poproszę cię o rzucenie jedną z tych 20-ściennych kości i dodanie do niej liczby. Nazywa się to {@variantrule D20 Test|XPHB}, a dodana liczba wskazuje, jak dobra jest twoja postać w tym, co próbuje zrobić. Wynik powie mi, czy Twoja postać odniesie sukces, czy porażkę. Potem opiszę wynik i historia potoczy się do przodu. Teraz zacznijmy grać w tę przygodę! Nazywa się {@i Zadanie Borderlands: Niebezpieczeństwo sztyletu}!"
+            "Teraz, gdy znasz już swoje postacie i podstawy zasad, rozegramy krótką przygodę, która wprowadzi cię w Dungeons & Dragons. Jako Mistrz Gry mówię ci, co dzieje się w otaczającym cię świecie, a także na podstawie zasad i rzutów kośćmi określam, co wydarzy się w tej historii. Jednak najważniejszym aspektem gry jest twój wkład. Pomagasz opowiadać historię przygód swoich bohaterów.",
+            "Za chwilę opiszę scenę, w której się znajdujesz, a potem powiesz mi, co chcesz, żeby zrobiła twoja postać. Twoja postać może próbować zrobić wszystko, ale każda postać jest specjalnie wyszkolona, aby dobrze wykonywać określone czynności, więc zastanów się, w czym twoja postać może odnieść większy sukces. Ich umiejętności, broń, zaklęcia, wyposażenie i zdolności są wyszczególnione i opisane na twojej karcie postaci.",
+            "Kiedy twoja postać zrobi coś, co może zakończyć się sukcesem lub porażką, poproszę cię o rzucenie jedną z tych 20-ściennych kości i dodanie do niej liczby. Nazywa się to {@variantrule D20 Test|XPHB}, a dodana liczba wskazuje, jak dobra jest twoja postać w tym, co próbuje zrobić. Wynik powie mi, czy twoja postać odniesie sukces, czy porażkę. Potem opiszę wynik i historia potoczy się do przodu. Teraz zacznijmy grać w tę przygodę! Nazywa się {@i Zadanie Borderlands: Niebezpieczeństwo sztyletu}!"
           ]
         },
         {
@@ -2262,7 +2262,7 @@
               "items": [
                 {
                   "type": "item",
-                  "name": "Testy D20",
+                  "name": "Testy k20",
                   "entry": "20-ścienna kostka ({@dice d20}) to najczęściej używana kość w D&D. Rzuca się nim za każdym razem, gdy postać lub stworzenie próbuje zrobić coś ważnego. Rzeczy, które postać może próbować wykonać, są wymienione w sekcjach \"Ataki\" i \"Umiejętności\" na karcie postaci. Jeśli postać ma zostać zaatakowana lub pod wpływem efektu fizycznego lub psychicznego, może potrzebować \"{@variantrule Saving Throw|XPHB}.\""
                 }
               ]
@@ -2276,30 +2276,30 @@
                 {
                   "type": "item",
                   "name": "Klasa pancerza",
-                  "entry": "Liczba, którą postać stara się wyrównać lub przekroczyć w rzucie ataku, nazywana jest klasą pancerza (zwaną także AC). Im wyższa klasa pancerza stworzenia, tym trudniej jest je trafić. W poprzednim przykładzie rzut ataku trafiłby istotę z klasą pancerza 15 lub niższą."
+                  "entry": "Liczba, którą postać stara się wyrównać lub przekroczyć w rzucie ataku, nazywana jest klasą pancerza (zwaną także KP). Im wyższa klasa pancerza stworzenia, tym trudniej jest je trafić. W poprzednim przykładzie rzut ataku trafiłby istotę z klasą pancerza 15 lub niższą."
                 },
                 {
                   "type": "item",
                   "name": "Szkoda",
-                  "entry": "Kiedy rzut ataku trafi, zadaje obrażenia. Rzut na obrażenia pojawia się po ataku na karcie postaci. Jeśli Wielki Topór to zrobi \"{@dice 1d12 + 3} Cięcie\", gracz rzuca jedną 12-ścienną kością ({@dice d12}) i dodaj 3 do rzutu kostką. DM odejmuje sumę od Punktów Wytrzymałości stworzenia."
+                  "entry": "Kiedy rzut ataku trafi, zadaje obrażenia. Rzut na obrażenia pojawia się po ataku na karcie postaci. Jeśli Wielki Topór to zrobi \"{@dice 1d12 + 3} Cięcie\", gracz rzuca jedną 12-ścienną kością ({@dice d12}) i dodaj 3 do rzutu kostką. MG odejmuje sumę od Punktów Wytrzymałości stworzenia."
                 },
                 {
                   "type": "item",
-                  "name": "Punkty życia",
+                  "name": "Punkty wytrzymałości",
                   "entry": "Każde stworzenie w D&D ma ich pewną liczbę {@variantrule Hit Points|XPHB}. Liczba ta odzwierciedla obrażenia, jakie może przyjąć istota, zanim straci przytomność lub zostanie pokonana. Kiedy postać lub stworzenie zostaje ranne w wyniku ataku, pułapki lub zagrożenia w grze, ilość zadanych obrażeń jest odejmowana od Punktów Wytrzymałości tej postaci lub stworzenia."
                 }
               ]
             },
             "Jeśli stworzenie osiągnie 0 Punktów Wytrzymałości, zostaje pokonane. Gracze mogą zdecydować, czy oznacza to, że stworzenie jest martwe, czy po prostu {@condition Unconscious|XPHB}.",
-            "Kiedy postać osiągnie 0 Punktów Życia, traci przytomność. W tej przygodzie postać posiadająca 0 Punktów Wytrzymałości pozostaje nieprzytomna, dopóki nie odzyska Punktów Wytrzymałości poprzez leczenie lub do końca spotkania, kiedy to automatycznie odzyskuje 1 Punkt Wytrzymałości. Przygoda szczegółowo opisuje inne sposoby odzyskiwania punktów wytrzymałości.",
+            "Kiedy postać osiągnie 0 Punktów Wytrzymałości, traci przytomność. W tej przygodzie postać posiadająca 0 Punktów Wytrzymałości pozostaje nieprzytomna, dopóki nie odzyska Punktów Wytrzymałości poprzez leczenie lub do końca spotkania, kiedy to automatycznie odzyskuje 1 Punkt Wytrzymałości. Przygoda szczegółowo opisuje inne sposoby odzyskiwania punktów wytrzymałości.",
             {
               "type": "list",
               "style": "list-hang-notitle",
               "items": [
                 {
                   "type": "item",
-                  "name": "Klasa trudności",
-                  "entry": "Podobnie jak klasa pancerza określająca, czy rzut ataku zakończy się sukcesem, czy niepowodzeniem, klasa trudności (DC) określa, czy test zdolności lub rzut obronny powiodą się, czy nie. ST testu zdolności lub rzutu obronnego to liczba, której rzut gracza musi być równy lub przekraczany, aby odnieść sukces."
+                  "name": "Stopień Trudności",
+                  "entry": "Podobnie jak klasa pancerza określająca, czy rzut ataku zakończy się sukcesem, czy niepowodzeniem, Stopień Trudności (ST) określa, czy test cechy lub rzut obronny powiodą się, czy nie. ST testu cechy lub rzutu obronnego to liczba, której rzut gracza musi być równy lub przekraczany, aby odnieść sukces."
                 }
               ]
             }
@@ -2331,7 +2331,7 @@
           "entries": [
             "Haczyk przygodowy to wyzwanie, szansa, sytuacja lub konflikt, który \"wciąga\" graczy w przygodę, motywując ich do kontynuowania jej. Wprowadza bohaterów w przygodę: co się dzieje, gdzie są, co wiedzą, jakie są ich cele i tak dalej.",
             "Ten haczyk przygodowy rozpoczyna przygodę z postaciami w momencie, w którym wykonały już część pracy związanej ze znalezieniem lokalizacji i są gotowe do rozpoczęcia głównej części przygody. Rozpoczynanie przygody w ten sposób zazwyczaj szybciej wciąga graczy w akcję, ale może też wiązać się z pewnymi pytaniami.",
-            "Czasami tekst przygody odpowiada na te pytania, a innym razem nie - ponieważ w tekście nie ma możliwości uwzględnienia wszystkich pytań, które gracz może zadać. Jednym z wyzwań i radości bycia Mistrzem Podziemi jest dodanie własnej wyobraźni do historii."
+            "Czasami tekst przygody odpowiada na te pytania, a innym razem nie - ponieważ w tekście nie ma możliwości uwzględnienia wszystkich pytań, które gracz może zadać. Jednym z wyzwań i radości bycia Mistrzem Gry jest dodanie własnej wyobraźni do historii."
           ]
         }
       ]
@@ -2748,7 +2748,7 @@
           "items": [
             "{@b Sufity}. Sufity jaskini mają wysokość 10 stóp.",
             "{@b Środowisko}. Jaskinia ma szorstkie kamienne ściany i gruntową podłogę. Podłoga jest zaśmiecona obgryzionymi kośćmi zwierząt i śmieciami pozostawionymi przez koboldy.",
-            "{@b Oświetlenie}. Jaskinia jest nieoświetlona, ​​a jej mieszkańcy polegają na {@sense Darkvision|XPHB} lub innych środkach widzenia. W opisach obszarów zakłada się, że postacie posiadają źródło światła lub inny sposób widzenia w {@variantrule Darkness|XPHB}."
+            "{@b Oświetlenie}. Jaskinia jest nieoświetlona, a jej mieszkańcy polegają na {@sense Darkvision|XPHB} lub innych środkach widzenia. W opisach obszarów zakłada się, że postacie posiadają źródło światła lub inny sposób widzenia w {@variantrule Darkness|XPHB}."
           ],
           "style": "list-hang-notitle"
         },
@@ -2758,12 +2758,12 @@
           "id": "02f",
           "entries": [
             "Rozpoczęcie gry tuż przy wejściu do jaskini pozwala na szybsze przejście do akcji, co podoba się wielu graczom. Niektórzy gracze chcą jednak wiedzieć, co wiedzą ich postacie, łącznie z tym, co mogli zrobić lub o co zapytali w czasie pomiędzy przeczytaniem wpisu o zadaniu a przybyciem do jaskini. Dobre radzenie sobie z pytaniami związanymi z retrospekcjami wymaga doświadczenia. Oto kilka potencjalnych pytań i sposoby radzenia sobie z nimi:",
-            "{@i Czy mogłem coś kupić przed wyjazdem?}",
-            "Jeśli przedmiot był czymś, co Twoim zdaniem byłoby powszechnym elementem wyposażenia poszukiwaczy przygód o wartości 10 GP lub mniej, pozwól graczowi odjąć koszt i dodać go do swojego ekwipunku. Listę pozycji nadających się do zakupu można znaleźć w {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024} w sekcji \"{@book Equipment|XPHB|6}\".",
-            "{@i Czy moglibyśmy dowiedzieć się więcej o Jaskiniach Chaosu?}?",
+            "{@i czy mogłem coś kupić przed wyjazdem?}",
+            "Jeśli przedmiot był czymś, co twoim zdaniem byłoby powszechnym elementem wyposażenia poszukiwaczy przygód o wartości 10 sz lub mniej, pozwól graczowi odjąć koszt i dodać go do swojego ekwipunku. Listę pozycji nadających się do zakupu można znaleźć w {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024} w sekcji \"{@book Equipment|XPHB|6}\".",
+            "{@i czy moglibyśmy dowiedzieć się więcej o Jaskiniach Chaosu?}?",
             "Jaskinie znajdują się w pobliżu twierdzy i wiadomo, że zamieszkują je niebezpieczne stworzenia. Nikt, z kim bohaterowie mogli rozmawiać, nie wie konkretnie o Jaskini Koboldów.",
-            "{@i Czy wiemy coś o Quintannie Zorn?}?",
-            "Bohaterowie nie znają Zorn osobiście, a osoby, które o nią pytają, twierdzą, że jest godną zaufania, doświadczoną poszukiwaczką przygód. Możesz uzupełnić pozostałe szczegóły lub zmienić je, aby pasowały do ​​historii, którą chcesz opowiedzieć."
+            "{@i czy wiemy coś o Quintannie Zorn?}?",
+            "Bohaterowie nie znają Zorn osobiście, a osoby, które o nią pytają, twierdzą, że jest godną zaufania, doświadczoną poszukiwaczką przygód. Możesz uzupełnić pozostałe szczegóły lub zmienić je, aby pasowały do historii, którą chcesz opowiedzieć."
           ]
         },
         {
@@ -2783,8 +2783,8 @@
             {
               "type": "list",
               "items": [
-                "{@b Przeszukiwanie okolicy}. Nie jest potrzebny test D20, aby dowiedzieć się, że tym wejściem nie podróżowano ostatnio zbyt często. Jeśli postać wykona akcję {@action Search|XPHB} i pomyślnie wykona test {@dc 15} Mądrości ({@skill Perception|XPHB} lub {@skill Survival|XPHB}), zauważy kilka śladów butów wielkości człowieka prowadzących od jaskini wraz ze śladami pazurów. Pomyślne sprawdzenie {@dc 10} Inteligencja ({@skill Nature|XPHB}) pozwala zidentyfikować te ślady jako ślady małego smoka. Do jaskini prowadzi jedna para torów wielkości człowieka i jedna para nieco większych, nieuruchomionych torów, chociaż podjęto kroki, aby je ukryć. Te słabsze ślady wskazują, że do jaskini weszły dwie istoty: istota wielkości człowieka około cztery dni temu i bugbear zaledwie kilka godzin temu.",
-                "{@b Badanie wejścia do jaskini}. Świecąc światłem lub zaglądając do wejścia do jaskini, postacie mogą lepiej przyjrzeć się wilgotnemu obszarowi. Postać podejmująca akcję {@action Study|XPHB} i pomyślnie przechodząca test inteligencji {@dc 15} ({@skill Investigation|XPHB}) zdaje sobie sprawę, że wilgoć to nie woda: to tłusta substancja, która może spowodować poślizg osoby wskakującej w ten obszar po wylądowaniu."
+                "{@b Przeszukiwanie okolicy}. Nie jest potrzebny test k20, aby dowiedzieć się, że tym wejściem nie podróżowano ostatnio zbyt często. Jeśli postać wykona akcję {@action Search|XPHB} i pomyślnie wykona test Mądrości ({@skill Perception|XPHB} lub {@skill Survival|XPHB}) {@dc 15}, zauważy kilka śladów butów wielkości człowieka prowadzących od jaskini wraz ze śladami pazurów. Pomyślne test Inteligencji ({@skill Nature|XPHB}) {@dc 10} pozwala zidentyfikować te ślady jako ślady małego smoka. Do jaskini prowadzi jedna para torów wielkości człowieka i jedna para nieco większych, nieuruchomionych torów, chociaż podjęto kroki, aby je ukryć. Te słabsze ślady wskazują, że do jaskini weszły dwie istoty: istota wielkości człowieka około cztery dni temu i straszak zaledwie kilka godzin temu.",
+                "{@b Badanie wejścia do jaskini}. Świecąc światłem lub zaglądając do wejścia do jaskini, postacie mogą lepiej przyjrzeć się wilgotnemu obszarowi. Postać podejmująca akcję {@action Study|XPHB} i pomyślnie przechodząca test Inteligencji ({@skill Investigation|XPHB}) {@dc 15} zdaje sobie sprawę, że wilgoć to nie woda: to tłusta substancja, która może spowodować poślizg osoby wskakującej w ten obszar po wylądowaniu."
               ],
               "style": "list-hang-notitle"
             },
@@ -2793,7 +2793,7 @@
               "name": "Bycie zmysłami bohaterów",
               "id": "032",
               "entries": [
-                "Jako Mistrz Podziemi pełnisz funkcję zmysłów bohaterów - nie mogą oni dowiedzieć się niczego o świecie ani sytuacji, jeśli im tego nie powiesz. Opisz graczom wszystko, czego doświadczą ich postacie, i od czasu do czasu skontaktuj się z graczami, aby upewnić się, że wszyscy rozumieją, co czują ich postacie."
+                "Jako Mistrz Gry pełnisz funkcję zmysłów bohaterów - nie mogą oni dowiedzieć się niczego o świecie ani sytuacji, jeśli im tego nie powiesz. Opisz graczom wszystko, czego doświadczą ich postacie, i od czasu do czasu skontaktuj się z graczami, aby upewnić się, że wszyscy rozumieją, co czują ich postacie."
               ]
             },
             {
@@ -2801,8 +2801,8 @@
               "name": "Szukaj a nauka",
               "id": "033",
               "entries": [
-                "Są to dwa podobne, ale różne działania {@action Search|XPHB} I {@action Study|XPHB}. Szukanie to test umiejętności Mądrości, z którego zazwyczaj korzysta się {@skill Perception|XPHB} coś zauważyć lub {@skill Survival|XPHB} zauważyć ślady. Badanie to test zdolności Inteligencji, który wykorzystuje takie umiejętności jak {@skill Investigation|XPHB} interpretować ślady, które już zostały zaobserwowane.",
-                "W tym przypadku postacie mogą skorzystać z akcji Przeszukiwania, aby rozejrzeć się po okolicy i zauważyć rzeczy, które mogły przeoczyć za pierwszym razem. Rozwiązuje się je za pomocą testu D20 w \"Przeszukiwaniu terenu\". Postacie wykorzystają akcję badania, jak pokazano w \"Badanie wejścia do jaskini\", aby zdać sobie sprawę, że wilgoć wewnątrz jaskini to tak naprawdę tłuszcz, który może spowodować poślizg postaci, jeśli przeskoczy przez dół."
+                "Są to dwa podobne, ale różne działania {@action Search|XPHB} i {@action Study|XPHB}. Szukanie to test umiejętności Mądrości, z którego zazwyczaj korzysta się {@skill Perception|XPHB} coś zauważyć lub {@skill Survival|XPHB} zauważyć ślady. Badanie to test cechy Inteligencji, który wykorzystuje takie umiejętności jak {@skill Investigation|XPHB} interpretować ślady, które już zostały zaobserwowane.",
+                "W tym przypadku postacie mogą skorzystać z akcji Przeszukiwania, aby rozejrzeć się po okolicy i zauważyć rzeczy, które mogły przeoczyć za pierwszym razem. Rozwiązuje się je za pomocą testu k20 w \"Przeszukiwaniu terenu\". Postacie wykorzystają akcję badania, jak pokazano w \"Badanie wejścia do jaskini\", aby zdać sobie sprawę, że wilgoć wewnątrz jaskini to tak naprawdę tłuszcz, który może spowodować poślizg postaci, jeśli przeskoczy przez dół."
               ]
             },
             {
@@ -2810,14 +2810,14 @@
               "name": "Przeprawa przez Pit",
               "id": "034",
               "entries": [
-                "Postać z Siłą 10 lub wyższą może przeskoczyć przepaść, jeśli wystartuje z biegu na odległość co najmniej 3 metrów. Jeśli jednak to zrobią, wylądują na tłustym obszarze (pułapka zastawiona przez nowego pana tych jaskiń) i muszą odnieść sukces {@dc 10} Rzuć lub poślizgnij się na smarze i wsuń się w ścianę na północ od dołu, zabierając 3 ({@dice 1d6}) Zadawanie obrażeń obuchowych i posiadanie {@condition Prone|XPHB} stanie, dopóki nie wstaną.",
+                "Postać z Siłą 10 lub wyższą może przeskoczyć przepaść, jeśli wystartuje z biegu na odległość co najmniej 10 stóp. Jeśli jednak to zrobią, wylądują na tłustym obszarze (pułapka zastawiona przez nowego pana tych jaskiń) i muszą odnieść {@dc 10} Rzuć lub poślizgnij się na smarze i wsuń się w ścianę na północ od dołu, zabierając 3 ({@dice 1d6}) Zadawanie obrażeń obuchowych i posiadanie {@condition Prone|XPHB} stanie, dopóki nie wstaną.",
                 "Jeśli postać spróbuje przejść przez dół, schodząc do dołu lub wzdłuż ścian tunelu, może to zrobić bez konieczności wykonywania {@variantrule D20 Test|XPHB} jeśli poruszają się z połową prędkości i nie ślizgają się w smarze.",
                 {
                   "type": "inset",
                   "name": "Skoki",
                   "id": "035",
                   "entries": [
-                    "Kiedy zrobisz {@variantrule Long Jump|XPHB}, skaczesz poziomo o liczbę stóp przekraczającą Twój wynik Siły, jeśli bezpośrednio przed skokiem przesuniesz się co najmniej 3 metry. Kiedy wykonujesz skok w dal z miejsca, możesz przeskoczyć tylko połowę tej odległości. Tak czy inaczej, każda stopa, którą przeskoczysz, kosztuje stopę ruchu."
+                    "Kiedy zrobisz {@variantrule Long Jump|XPHB}, skaczesz poziomo o liczbę stóp przekraczającą twój wynik Siły, jeśli bezpośrednio przed skokiem przesuniesz się co najmniej 10 stóp. Kiedy wykonujesz skok w dal z miejsca, możesz przeskoczyć tylko połowę tej odległości. Tak czy inaczej, każda stopa, którą przeskoczysz, kosztuje stopę ruchu."
                   ]
                 }
               ]
@@ -2826,7 +2826,7 @@
         },
         {
           "type": "entries",
-          "name": "A2: Ukryty Bugbear",
+          "name": "A2: Ukryty Straszak",
           "id": "036",
           "entries": [
             {
@@ -2847,14 +2847,14 @@
                 "Na północny wschód od tego obszaru znajduje się zacieniony zakątek. Korytarz biegnie na wschód, a następnie powoli skręca na południowy wschód. Przejście biegnie również na zachód i jest wówczas zasłonięte paciorkową kurtyną."
               ]
             },
-            "Korytarze prowadzą do jaskini zablokowanej koralikową zasłoną ({@area area A3|03e|x}) i jaskini zawierającej głównie śmieci ({@area area A4|043|x}).",
+            "Korytarze prowadzą do jaskini zablokowanej koralikową zasłoną ({@area obszar A3|03e|x}) i jaskini zawierającej głównie śmieci ({@area obszar A4|043|x}).",
             {
               "type": "entries",
               "id": "038",
               "entries": [
                 {
                   "type": "entries",
-                  "name": "Ukryty Bugbear",
+                  "name": "Ukryty Straszak",
                   "id": "039",
                   "entries": [
                     "Ługa, A {@creature Bugbear Warrior|XMM}, chowa się w cieniu zakamarka. Wychodzi na korytarz i atakuje, gdy pierwsza postać wejdzie na tłusty obszar. Jeśli postać(y), która jako pierwsza przekroczyła pit, ma {@variantrule Passive Perception|XPHB} 16 lub więcej, nie są {@status Surprised|XPHB}. W przeciwnym razie są zaskoczeni. Rzuć inicjatywę!",
@@ -2863,7 +2863,7 @@
                       "name": "Niespodzianka",
                       "id": "03a",
                       "entries": [
-                        "Jeśli postać(y) przechodzące przez dół nie zauważą ukrywającego się bugbeara, na początku walki zostają zaskoczone i zaskoczone. Oznacza to, że mają {@variantrule Disadvantage|XPHB} na ich {@variantrule Initiative|XPHB} rolka: rzucają {@dice d20} dwukrotnie i należy użyć dolnej rolki."
+                        "Jeśli postać(y) przechodzące przez dół nie zauważą ukrywającego się straszaka, na początku walki zostają zaskoczone i zaskoczone. Oznacza to, że mają {@variantrule Disadvantage|XPHB} na ich rzut na {@variantrule Initiative|XPHB}: rzucają {@dice d20} dwukrotnie i należy użyć niższego wyniku."
                       ]
                     },
                     {
@@ -2871,7 +2871,7 @@
                       "name": "Przygotowanie do walki",
                       "id": "03b",
                       "entries": [
-                        "W tej scenie bohaterowie spotykają stworzenie (bugbeara Luggę), które wdaje się w walkę. Chociaż walka może zakończyć się wcześniej, nadal musisz być przygotowany na jej prowadzenie! Oto jak to się przedstawia:",
+                        "W tej scenie bohaterowie spotykają stworzenie (straszaka Luggę), które wdaje się w walkę. Chociaż walka może zakończyć się wcześniej, nadal musisz być przygotowany na jej prowadzenie! Oto jak to się przedstawia:",
                         {
                           "type": "list",
                           "style": "list-hang-notitle",
@@ -2884,7 +2884,7 @@
                             {
                               "type": "item",
                               "name": "Rzut inicjatywy",
-                              "entry": "Każdy z graczy rzuca a {@dice d20} i dodaj ich modyfikator Inicjatywy. Postać z najwyższym wynikiem idzie pierwsza, a postacie działają w kolejności malejącej. Bugbear Lugga wykonuje swój rzut na Inicjatywę zgodnie z kolejnością Inicjatywy."
+                              "entry": "Każdy z graczy rzuca {@dice d20} i dodaj ich modyfikator Inicjatywy. Postać z najwyższym wynikiem idzie pierwsza, a postacie działają w kolejności malejącej. Straszak Lugga wykonuje swój rzut na Inicjatywę zgodnie z kolejnością Inicjatywy."
                             },
                             {
                               "type": "item",
@@ -2904,16 +2904,16 @@
               "name": "Radzenie sobie z Luggą",
               "id": "03c",
               "entries": [
-                "Chociaż Lugga początkowo atakuje, nie jest ona nierozsądna i można ją uzasadnić, jak opisano poniżej. Została wyrzucona ze swojego klanu za kłótnię z przywódcą i przybyła tutaj w poszukiwaniu innych bugbearów.",
+                "Chociaż Lugga początkowo atakuje, nie jest ona nierozsądna i można ją uzasadnić, jak opisano poniżej. Została wyrzucona ze swojego klanu za kłótnię z przywódcą i przybyła tutaj w poszukiwaniu innych straszaków.",
                 {
                   "type": "list",
                   "items": [
-                    "{@b Walka z Luggą}. Lugga jest {@variantrule Hostile [Attitude]|XPHB|Wrogi} i atakuje. Kontynuuje atak, dopóki nie zostanie pokonana, jest {@status Bloodied|XPHB} lub postać wykonuje akcję {@action Influence|XPHB} i kończy się sukcesem w teście {@dc 10} Charyzmy ({@skill Persuasion|XPHB} lub {@skill Intimidation|XPHB}). W tym momencie kontynuuj korzystanie z \"Rozmowy z Luggą\".",
+                    "{@b Walka z Luggą}. Lugga jest {@variantrule Hostile [Attitude]|XPHB|Wrogi} i atakuje. Kontynuuje atak, dopóki nie zostanie pokonana, jest {@status Bloodied|XPHB} lub postać wykonuje akcję {@action Influence|XPHB} i kończy się sukcesem w teście Charyzmy ({@skill Persuasion|XPHB} lub {@skill Intimidation|XPHB}) {@dc 10}. W tym momencie kontynuuj korzystanie z \"Rozmowy z Luggą\".",
                     "{@b Rozmowa z Luggą}. Lugga poddaje się, jeśli jest zakrwawiona. Alternatywnie może przestać atakować, jeśli postać pomyślnie przejdzie test Perswazji lub Zastraszenia i uczyni ją {@variantrule Indifferent [Attitude]|XPHB|Obojętny}."
                   ],
                   "style": "list-hang-notitle"
                 },
-                "Niezależnie od tego, czy podda się, czy przestanie atakować, Lugga opowiada bohaterom swoją historię. Dodaje następującą informację, jeśli postać ponownie wykona akcję Wpływów i uda jej się a {@dc 15} Charyzma ({@skill Persuasion|XPHB}) sprawdź, żeby ją zrobić {@variantrule Friendly [Attitude]|XPHB|Przyjazny}:",
+                "Niezależnie od tego, czy podda się, czy przestanie atakować, Lugga opowiada bohaterom swoją historię. Dodaje następującą informację, jeśli postać ponownie wykona akcję Wpływów i uda jej się test Charyzmy ({@skill Persuasion|XPHB}) {@dc 15}, żeby ją zrobić {@variantrule Friendly [Attitude]|XPHB|Przyjazny}:",
                 {
                   "type": "list",
                   "items": [
@@ -2929,8 +2929,8 @@
                   "id": "03d",
                   "entries": [
                     "Kiedy odgrywasz jakąś postać lub stworzenie, określasz, jak myślą, zachowują się i mówią. Odgrywanie ról jest częścią całej gry, ale wysuwa się na pierwszy plan podczas interakcji społecznych.",
-                    "Powinieneś wykorzystać osobowość, historię i cele NPC (postaci niezależnej), a także działania postaci, aby określić, jak NPC reaguje na postacie. Co ważniejsze, gracze wykorzystują Twój wizerunek NPC, aby poznać swoje cele, a następnie wykorzystują te informacje do wpływania na NPC lub interakcji z nimi.",
-                    "Jeśli postacie oferują NPC coś, czego chcą lub wykorzystują ich sympatię lub lęki, mogą nawiązać przyjaźnie, odeprzeć przemoc lub poznać kluczowe informacje. Alternatywnie, jeśli postacie obrażają, grożą lub rozgniewają NPC, ten NPC może zdradzić lub zaatakować postacie."
+                    "Powinieneś wykorzystać osobowość, historię i cele BN (postaci niezależnej), a także działania postaci, aby określić, jak BN reaguje na postacie. Co ważniejsze, gracze wykorzystują twój wizerunek BN, aby poznać swoje cele, a następnie wykorzystują te informacje do wpływania na BN lub interakcji z nimi.",
+                    "Jeśli postacie oferują BN coś, czego chcą lub wykorzystują ich sympatię lub lęki, mogą nawiązać przyjaźnie, odeprzeć przemoc lub poznać kluczowe informacje. Alternatywnie, jeśli postacie obrażają, grożą lub rozgniewają BN, ten BN może zdradzić lub zaatakować postacie."
                   ]
                 }
               ]
@@ -2960,7 +2960,7 @@
                   "name": "Skarb",
                   "id": "041",
                   "entries": [
-                    "Dwa {@item Potion of Healing|XDMG|Mikstury uzdrawiające} zostały ukryte przez Grotha Złego w śmieciach w tym pokoju.",
+                    "Dwa {@item Potion of Healing|XDMG|Mikstury leczenia} zostały ukryte przez Grotha Złego w śmieciach w tym pokoju.",
                     {
                       "type": "inset",
                       "name": "Dostosowywanie trudności spotkania",
@@ -3040,7 +3040,7 @@
                       "name": "A co jeśli bohaterowie najpierw pójdą na wschód?",
                       "id": "04a",
                       "entries": [
-                        "Jeśli postacie pójdą na wschód przed sprawdzeniem komnaty ({@area area A3|03e|x}), zombie nie wyjdą stamtąd, dopóki postacie nie spróbują opuścić lochu.",
+                        "Jeśli postacie pójdą na wschód przed sprawdzeniem komnaty ({@area obszar A3|03e|x}), zombie nie wyjdą stamtąd, dopóki postacie nie spróbują opuścić lochu.",
                         "Alternatywnie, jeśli postacie zostaną ciężko ranne, zombie pozostają w obszarze A3 i nie wychodzą z nich. Zamiast tego odnajdują je kolejni odkrywcy!"
                       ]
                     },
@@ -3094,7 +3094,7 @@
                   "name": "Eksperyment alchemiczny",
                   "id": "04f",
                   "entries": [
-                    "Groth próbuje przygotować miksturę, która uczyni pijącego odpornym na obrażenia Nekrotyczne. Jego pracę przerwali bohaterowie i teraz eksperyment jest niebezpieczny. Eksperyment trwa trzy rundy, chyba że bohaterowie dodadzą do mieszanki ostatni składnik: gałązkę wilczego ziela. Postać musi przyjąć {@action Study|XPHB} działać i odnieść sukces na {@dc 15} Inteligencja ({@skill Arcana|XPHB} Lub {@skill Nature|XPHB}) sprawdź, aby wiedzieć, jak postępować. Jeśli eksperyment eksploduje, każde stworzenie w pomieszczeniu otrzymuje 7 ({@dice 2d6}) Uszkodzenie kwasem. Jeśli postacie dodadzą wilczą zgubę, pomyślnie ukończą miksturę (patrz \"Skarb\" poniżej)."
+                    "Groth próbuje przygotować miksturę, która uczyni pijącego odpornym na obrażenia nekrotyczne. Jego pracę przerwali bohaterowie i teraz eksperyment jest niebezpieczny. Eksperyment trwa trzy rundy, chyba że bohaterowie dodadzą do mieszanki ostatni składnik: gałązkę wilczego ziela. Postać musi przyjąć {@action Study|XPHB} działać i wykonać udany test Inteligencji ({@skill Arcana|XPHB} lub {@skill Nature|XPHB}) {@dc 15}, aby wiedzieć, jak postępować. Jeśli eksperyment eksploduje, każde stworzenie w pomieszczeniu otrzymuje 7 ({@dice 2d6}) Uszkodzenie kwasem. Jeśli postacie dodadzą wilczą zgubę, pomyślnie ukończą miksturę (patrz \"Skarb\" poniżej)."
                   ]
                 },
                 {
@@ -3102,7 +3102,7 @@
                   "name": "Gnom Więzień",
                   "id": "050",
                   "entries": [
-                    "Groth trzymał gnoma o imieniu Gooster ({@creature Commoner|XMM}) jako więźnia, planując wykorzystać go jako obiekt doświadczalny w eksperymentach. Aby go uwolnić, postać musi wziąć {@action Utilize|XPHB} działać i odnieść sukces na {@dc 15} Zręczność ({@skill Sleight of Hand|XPHB}) sprawdź używając {@item Thieves' Tools|XPHB} aby odblokować blokady. Postać może także wykonać akcję i odnieść sukces {@dc 15} Wytrzymałość ({@skill Athletics|XPHB}) sprawdź, czy zerwać łańcuchy. Łańcuchy mają 10 AC, 15 punktów wytrzymałości i {@variantrule damage threshold|XPHB} z 5."
+                    "Groth trzymał gnoma o imieniu Gooster ({@creature Commoner|XMM}) jako więźnia, planując wykorzystać go jako obiekt doświadczalny w eksperymentach. Aby go uwolnić, postać musi wziąć {@action Utilize|XPHB} działać i wykonać udany test Zręczności ({@skill Sleight of Hand|XPHB}) {@dc 15} używając {@item Thieves' Tools|XPHB} aby odblokować blokady. Postać może także wykonać akcję i odnieść test Siły ({@skill Athletics|XPHB}) {@dc 15}, czy zerwać łańcuchy. Łańcuchy mają 10 KP, 15 punktów wytrzymałości i {@variantrule damage threshold|XPHB} z 5."
                   ]
                 },
                 {
@@ -3110,7 +3110,7 @@
                   "name": "Skarb",
                   "id": "051",
                   "entries": [
-                    "Warsztat Grotha zawiera 100 GP. Jeśli postacie pomyślnie ukończą projekt alchemiczny rozpoczęty przez Grotha, mają do dyspozycji: {@item Potion of Necrotic Resistance|XDMG}. Gooster dodatkowo daje grupie 20 GP za uratowanie go.",
+                    "Warsztat Grotha zawiera 100 sz. Jeśli postacie pomyślnie ukończą projekt alchemiczny rozpoczęty przez Grotha, mają do dyspozycji: {@item Potion of Necrotic Resistance|XDMG}. Gooster dodatkowo daje grupie 20 sz za uratowanie go.",
                     {
                       "type": "inset",
                       "name": "Podjęcie wyzwania niezwiązanego z walką",
@@ -3125,7 +3125,7 @@
                             {
                               "type": "item",
                               "name": "Korzystanie z akcji Pomoc",
-                              "entry": "Postacie, które nie wykonują aktywnie testów zdolności, mogą skorzystać z {@action Help|XPHB} w swojej turze, aby pomóc tym, którzy próbują zakończyć eksperyment lub uwolnić gnoma. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Ta postać ma {@variantrule Advantage|XPHB} podczas testu zdolności lub rzutu ataku."
+                              "entry": "Postacie, które nie wykonują aktywnie testów cechy, mogą skorzystać z {@action Help|XPHB} w swojej turze, aby pomóc tym, którzy próbują zakończyć eksperyment lub uwolnić gnoma. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Ta postać ma {@variantrule Advantage|XPHB} podczas testu cechy lub rzutu ataku."
                             }
                           ]
                         }
@@ -3136,7 +3136,7 @@
                       "name": "Niszczące przedmioty",
                       "id": "053",
                       "entries": [
-                        "Stworzenie lub przedmiot, który ma {@variantrule damage threshold|XPHB} ma odporność na wszystkie obrażenia, chyba że otrzyma ilość obrażeń od pojedynczego ataku lub efektu równą lub większą niż jego próg obrażeń - w takim przypadku otrzymuje całe obrażenia. Wszelkie uszkodzenia, które nie spełniają lub przekraczają próg obrażeń, są powierzchowne i nie zmniejszają się {@variantrule Hit Points|XPHB}. W tym przypadku łańcuch nie otrzymuje żadnych obrażeń, chyba że zostanie mu zadanych co najmniej 5 obrażeń dowolnego typu. W tym momencie otrzymuje pełne obrażenia, a te Punkty Wytrzymałości są odejmowane od całkowitej liczby Punktów Wytrzymałości łańcucha."
+                        "Stworzenie lub przedmiot, który ma {@variantrule damage threshold|XPHB} ma niewrażliwość na wszystkie obrażenia, chyba że otrzyma ilość obrażeń od pojedynczego ataku lub efektu równą lub większą niż jego próg obrażeń - w takim przypadku otrzymuje całe obrażenia. Wszelkie uszkodzenia, które nie spełniają lub przekraczają próg obrażeń, są powierzchowne i nie zmniejszają się {@variantrule Hit Points|XPHB}. W tym przypadku łańcuch nie otrzymuje żadnych obrażeń, chyba że zostanie mu zadanych co najmniej 5 obrażeń dowolnego typu. W tym momencie otrzymuje pełne obrażenia, a te Punkty Wytrzymałości są odejmowane od całkowitej liczby Punktów Wytrzymałości łańcucha."
                       ]
                     }
                   ]
@@ -3164,8 +3164,8 @@
         {
           "type": "list",
           "items": [
-            "{@b Przeszukiwanie okolicy}. Nie jest potrzebny test D20, aby dowiedzieć się, że tym wejściem nie podróżowano ostatnio zbyt często. Jeśli postać wykona akcję {@action Search|XPHB} i pomyślnie wykona test {@dc 15} Mądrości ({@skill Perception|XPHB} lub {@skill Survival|XPHB}), zauważy kilka śladów butów wielkości człowieka prowadzących od jaskini wraz ze śladami pazurów. Pomyślne sprawdzenie {@dc 10} Inteligencja ({@skill Nature|XPHB}) pozwala zidentyfikować te ślady jako ślady małego smoka. Do jaskini prowadzi jedna para torów wielkości człowieka i jedna para nieco większych, nieuruchomionych torów, chociaż podjęto kroki, aby je ukryć. Te słabsze ślady wskazują, że do jaskini weszły dwie istoty: istota wielkości człowieka około cztery dni temu i bugbear zaledwie kilka godzin temu.",
-            "{@b Badanie wejścia do jaskini}. Świecąc światłem lub zaglądając do wejścia do jaskini, postacie mogą lepiej przyjrzeć się wilgotnemu obszarowi. Postać podejmująca akcję {@action Study|XPHB} i pomyślnie przechodząca test inteligencji {@dc 15} ({@skill Investigation|XPHB}) zdaje sobie sprawę, że wilgoć to nie woda: to tłusta substancja, która może spowodować poślizg osoby wskakującej w ten obszar po wylądowaniu."
+            "{@b Przeszukiwanie okolicy}. Nie jest potrzebny test k20, aby dowiedzieć się, że tym wejściem nie podróżowano ostatnio zbyt często. Jeśli postać wykona akcję {@action Search|XPHB} i pomyślnie wykona test Mądrości ({@skill Perception|XPHB} lub {@skill Survival|XPHB}) {@dc 15}, zauważy kilka śladów butów wielkości człowieka prowadzących od jaskini wraz ze śladami pazurów. Pomyślne test Inteligencji ({@skill Nature|XPHB}) {@dc 10} pozwala zidentyfikować te ślady jako ślady małego smoka. Do jaskini prowadzi jedna para torów wielkości człowieka i jedna para nieco większych, nieuruchomionych torów, chociaż podjęto kroki, aby je ukryć. Te słabsze ślady wskazują, że do jaskini weszły dwie istoty: istota wielkości człowieka około cztery dni temu i straszak zaledwie kilka godzin temu.",
+            "{@b Badanie wejścia do jaskini}. Świecąc światłem lub zaglądając do wejścia do jaskini, postacie mogą lepiej przyjrzeć się wilgotnemu obszarowi. Postać podejmująca akcję {@action Study|XPHB} i pomyślnie przechodząca test Inteligencji ({@skill Investigation|XPHB}) {@dc 15} zdaje sobie sprawę, że wilgoć to nie woda: to tłusta substancja, która może spowodować poślizg osoby wskakującej w ten obszar po wylądowaniu."
           ],
           "style": "list-hang-notitle"
         },
@@ -3174,7 +3174,7 @@
           "name": "Bycie zmysłami bohaterów",
           "id": "032",
           "entries": [
-            "Jako Mistrz Podziemi pełnisz funkcję zmysłów bohaterów - nie mogą oni dowiedzieć się niczego o świecie ani sytuacji, jeśli im tego nie powiesz. Opisz graczom wszystko, czego doświadczą ich postacie, i od czasu do czasu skontaktuj się z graczami, aby upewnić się, że wszyscy rozumieją, co czują ich postacie."
+            "Jako Mistrz Gry pełnisz funkcję zmysłów bohaterów - nie mogą oni dowiedzieć się niczego o świecie ani sytuacji, jeśli im tego nie powiesz. Opisz graczom wszystko, czego doświadczą ich postacie, i od czasu do czasu skontaktuj się z graczami, aby upewnić się, że wszyscy rozumieją, co czują ich postacie."
           ]
         },
         {
@@ -3182,8 +3182,8 @@
           "name": "Szukaj a nauka",
           "id": "033",
           "entries": [
-            "Są to dwa podobne, ale różne działania {@action Search|XPHB} I {@action Study|XPHB}. Szukanie to test umiejętności Mądrości, z którego zazwyczaj korzysta się {@skill Perception|XPHB} coś zauważyć lub {@skill Survival|XPHB} zauważyć ślady. Badanie to test zdolności Inteligencji, który wykorzystuje takie umiejętności jak {@skill Investigation|XPHB} interpretować ślady, które już zostały zaobserwowane.",
-            "W tym przypadku postacie mogą skorzystać z akcji Przeszukiwania, aby rozejrzeć się po okolicy i zauważyć rzeczy, które mogły przeoczyć za pierwszym razem. Rozwiązuje się je za pomocą testu D20 w \"Przeszukiwaniu terenu\". Postacie wykorzystają akcję badania, jak pokazano w \"Badanie wejścia do jaskini\", aby zdać sobie sprawę, że wilgoć wewnątrz jaskini to tak naprawdę tłuszcz, który może spowodować poślizg postaci, jeśli przeskoczy przez dół."
+            "Są to dwa podobne, ale różne działania {@action Search|XPHB} i {@action Study|XPHB}. Szukanie to test umiejętności Mądrości, z którego zazwyczaj korzysta się {@skill Perception|XPHB} coś zauważyć lub {@skill Survival|XPHB} zauważyć ślady. Badanie to test cechy Inteligencji, który wykorzystuje takie umiejętności jak {@skill Investigation|XPHB} interpretować ślady, które już zostały zaobserwowane.",
+            "W tym przypadku postacie mogą skorzystać z akcji Przeszukiwania, aby rozejrzeć się po okolicy i zauważyć rzeczy, które mogły przeoczyć za pierwszym razem. Rozwiązuje się je za pomocą testu k20 w \"Przeszukiwaniu terenu\". Postacie wykorzystają akcję badania, jak pokazano w \"Badanie wejścia do jaskini\", aby zdać sobie sprawę, że wilgoć wewnątrz jaskini to tak naprawdę tłuszcz, który może spowodować poślizg postaci, jeśli przeskoczy przez dół."
           ]
         },
         {
@@ -3191,14 +3191,14 @@
           "name": "Przeprawa przez Pit",
           "id": "034",
           "entries": [
-            "Postać z Siłą 10 lub wyższą może przeskoczyć przepaść, jeśli wystartuje z biegu na odległość co najmniej 3 metrów. Jeśli jednak to zrobią, wylądują na tłustym obszarze (pułapka zastawiona przez nowego pana tych jaskiń) i muszą odnieść sukces {@dc 10} Rzuć lub poślizgnij się na smarze i wsuń się w ścianę na północ od dołu, zabierając 3 ({@dice 1d6}) Zadawanie obrażeń obuchowych i posiadanie {@condition Prone|XPHB} stanie, dopóki nie wstaną.",
+            "Postać z Siłą 10 lub wyższą może przeskoczyć przepaść, jeśli wystartuje z biegu na odległość co najmniej 10 stóp. Jeśli jednak to zrobią, wylądują na tłustym obszarze (pułapka zastawiona przez nowego pana tych jaskiń) i muszą odnieść {@dc 10} Rzuć lub poślizgnij się na smarze i wsuń się w ścianę na północ od dołu, zabierając 3 ({@dice 1d6}) Zadawanie obrażeń obuchowych i posiadanie {@condition Prone|XPHB} stanie, dopóki nie wstaną.",
             "Jeśli postać spróbuje przejść przez dół, schodząc do dołu lub wzdłuż ścian tunelu, może to zrobić bez konieczności wykonywania {@variantrule D20 Test|XPHB} jeśli poruszają się z połową prędkości i nie ślizgają się w smarze.",
             {
               "type": "inset",
               "name": "Skoki",
               "id": "035",
               "entries": [
-                "Kiedy zrobisz {@variantrule Long Jump|XPHB}, skaczesz poziomo o liczbę stóp przekraczającą Twój wynik Siły, jeśli bezpośrednio przed skokiem przesuniesz się co najmniej 3 metry. Kiedy wykonujesz skok w dal z miejsca, możesz przeskoczyć tylko połowę tej odległości. Tak czy inaczej, każda stopa, którą przeskoczysz, kosztuje stopę ruchu."
+                "Kiedy zrobisz {@variantrule Long Jump|XPHB}, skaczesz poziomo o liczbę stóp przekraczającą twój wynik Siły, jeśli bezpośrednio przed skokiem przesuniesz się co najmniej 10 stóp. Kiedy wykonujesz skok w dal z miejsca, możesz przeskoczyć tylko połowę tej odległości. Tak czy inaczej, każda stopa, którą przeskoczysz, kosztuje stopę ruchu."
               ]
             }
           ]
@@ -3210,21 +3210,21 @@
       "name": "Przeprawa przez Pit",
       "id": "034",
       "entries": [
-        "Postać z Siłą 10 lub wyższą może przeskoczyć przepaść, jeśli wystartuje z biegu na odległość co najmniej 3 metrów. Jeśli jednak to zrobią, wylądują na tłustym obszarze (pułapka zastawiona przez nowego pana tych jaskiń) i muszą odnieść sukces {@dc 10} Rzuć lub poślizgnij się na smarze i wsuń się w ścianę na północ od dołu, zabierając 3 ({@dice 1d6}) Zadawanie obrażeń obuchowych i posiadanie {@condition Prone|XPHB} stanie, dopóki nie wstaną.",
+        "Postać z Siłą 10 lub wyższą może przeskoczyć przepaść, jeśli wystartuje z biegu na odległość co najmniej 10 stóp. Jeśli jednak to zrobią, wylądują na tłustym obszarze (pułapka zastawiona przez nowego pana tych jaskiń) i muszą odnieść {@dc 10} Rzuć lub poślizgnij się na smarze i wsuń się w ścianę na północ od dołu, zabierając 3 ({@dice 1d6}) Zadawanie obrażeń obuchowych i posiadanie {@condition Prone|XPHB} stanie, dopóki nie wstaną.",
         "Jeśli postać spróbuje przejść przez dół, schodząc do dołu lub wzdłuż ścian tunelu, może to zrobić bez konieczności wykonywania {@variantrule D20 Test|XPHB} jeśli poruszają się z połową prędkości i nie ślizgają się w smarze.",
         {
           "type": "inset",
           "name": "Skoki",
           "id": "035",
           "entries": [
-            "Kiedy zrobisz {@variantrule Long Jump|XPHB}, skaczesz poziomo o liczbę stóp przekraczającą Twój wynik Siły, jeśli bezpośrednio przed skokiem przesuniesz się co najmniej 3 metry. Kiedy wykonujesz skok w dal z miejsca, możesz przeskoczyć tylko połowę tej odległości. Tak czy inaczej, każda stopa, którą przeskoczysz, kosztuje stopę ruchu."
+            "Kiedy zrobisz {@variantrule Long Jump|XPHB}, skaczesz poziomo o liczbę stóp przekraczającą twój wynik Siły, jeśli bezpośrednio przed skokiem przesuniesz się co najmniej 10 stóp. Kiedy wykonujesz skok w dal z miejsca, możesz przeskoczyć tylko połowę tej odległości. Tak czy inaczej, każda stopa, którą przeskoczysz, kosztuje stopę ruchu."
           ]
         }
       ]
     },
     "0:036": {
       "type": "entries",
-      "name": "A2: Ukryty Bugbear",
+      "name": "A2: Ukryty Straszak",
       "id": "036",
       "entries": [
         {
@@ -3245,14 +3245,14 @@
             "Na północny wschód od tego obszaru znajduje się zacieniony zakątek. Korytarz biegnie na wschód, a następnie powoli skręca na południowy wschód. Przejście biegnie również na zachód i jest wówczas zasłonięte paciorkową kurtyną."
           ]
         },
-        "Korytarze prowadzą do jaskini zablokowanej koralikową zasłoną ({@area area A3|03e|x}) i jaskini zawierającej głównie śmieci ({@area area A4|043|x}).",
+        "Korytarze prowadzą do jaskini zablokowanej koralikową zasłoną ({@area obszar A3|03e|x}) i jaskini zawierającej głównie śmieci ({@area obszar A4|043|x}).",
         {
           "type": "entries",
           "id": "038",
           "entries": [
             {
               "type": "entries",
-              "name": "Ukryty Bugbear",
+              "name": "Ukryty Straszak",
               "id": "039",
               "entries": [
                 "Ługa, A {@creature Bugbear Warrior|XMM}, chowa się w cieniu zakamarka. Wychodzi na korytarz i atakuje, gdy pierwsza postać wejdzie na tłusty obszar. Jeśli postać(y), która jako pierwsza przekroczyła pit, ma {@variantrule Passive Perception|XPHB} 16 lub więcej, nie są {@status Surprised|XPHB}. W przeciwnym razie są zaskoczeni. Rzuć inicjatywę!",
@@ -3261,7 +3261,7 @@
                   "name": "Niespodzianka",
                   "id": "03a",
                   "entries": [
-                    "Jeśli postać(y) przechodzące przez dół nie zauważą ukrywającego się bugbeara, na początku walki zostają zaskoczone i zaskoczone. Oznacza to, że mają {@variantrule Disadvantage|XPHB} na ich {@variantrule Initiative|XPHB} rolka: rzucają {@dice d20} dwukrotnie i należy użyć dolnej rolki."
+                    "Jeśli postać(y) przechodzące przez dół nie zauważą ukrywającego się straszaka, na początku walki zostają zaskoczone i zaskoczone. Oznacza to, że mają {@variantrule Disadvantage|XPHB} na ich rzut na {@variantrule Initiative|XPHB}: rzucają {@dice d20} dwukrotnie i należy użyć niższego wyniku."
                   ]
                 },
                 {
@@ -3269,7 +3269,7 @@
                   "name": "Przygotowanie do walki",
                   "id": "03b",
                   "entries": [
-                    "W tej scenie bohaterowie spotykają stworzenie (bugbeara Luggę), które wdaje się w walkę. Chociaż walka może zakończyć się wcześniej, nadal musisz być przygotowany na jej prowadzenie! Oto jak to się przedstawia:",
+                    "W tej scenie bohaterowie spotykają stworzenie (straszaka Luggę), które wdaje się w walkę. Chociaż walka może zakończyć się wcześniej, nadal musisz być przygotowany na jej prowadzenie! Oto jak to się przedstawia:",
                     {
                       "type": "list",
                       "style": "list-hang-notitle",
@@ -3282,7 +3282,7 @@
                         {
                           "type": "item",
                           "name": "Rzut inicjatywy",
-                          "entry": "Każdy z graczy rzuca a {@dice d20} i dodaj ich modyfikator Inicjatywy. Postać z najwyższym wynikiem idzie pierwsza, a postacie działają w kolejności malejącej. Bugbear Lugga wykonuje swój rzut na Inicjatywę zgodnie z kolejnością Inicjatywy."
+                          "entry": "Każdy z graczy rzuca {@dice d20} i dodaj ich modyfikator Inicjatywy. Postać z najwyższym wynikiem idzie pierwsza, a postacie działają w kolejności malejącej. Straszak Lugga wykonuje swój rzut na Inicjatywę zgodnie z kolejnością Inicjatywy."
                         },
                         {
                           "type": "item",
@@ -3302,16 +3302,16 @@
           "name": "Radzenie sobie z Luggą",
           "id": "03c",
           "entries": [
-            "Chociaż Lugga początkowo atakuje, nie jest ona nierozsądna i można ją uzasadnić, jak opisano poniżej. Została wyrzucona ze swojego klanu za kłótnię z przywódcą i przybyła tutaj w poszukiwaniu innych bugbearów.",
+            "Chociaż Lugga początkowo atakuje, nie jest ona nierozsądna i można ją uzasadnić, jak opisano poniżej. Została wyrzucona ze swojego klanu za kłótnię z przywódcą i przybyła tutaj w poszukiwaniu innych straszaków.",
             {
               "type": "list",
               "items": [
-                "{@b Walka z Luggą}. Lugga jest {@variantrule Hostile [Attitude]|XPHB|Wrogi} i atakuje. Kontynuuje atak, dopóki nie zostanie pokonana, jest {@status Bloodied|XPHB} lub postać wykonuje akcję {@action Influence|XPHB} i kończy się sukcesem w teście {@dc 10} Charyzmy ({@skill Persuasion|XPHB} lub {@skill Intimidation|XPHB}). W tym momencie kontynuuj korzystanie z \"Rozmowy z Luggą\".",
+                "{@b Walka z Luggą}. Lugga jest {@variantrule Hostile [Attitude]|XPHB|Wrogi} i atakuje. Kontynuuje atak, dopóki nie zostanie pokonana, jest {@status Bloodied|XPHB} lub postać wykonuje akcję {@action Influence|XPHB} i kończy się sukcesem w teście Charyzmy ({@skill Persuasion|XPHB} lub {@skill Intimidation|XPHB}) {@dc 10}. W tym momencie kontynuuj korzystanie z \"Rozmowy z Luggą\".",
                 "{@b Rozmowa z Luggą}. Lugga poddaje się, jeśli jest zakrwawiona. Alternatywnie może przestać atakować, jeśli postać pomyślnie przejdzie test Perswazji lub Zastraszenia i uczyni ją {@variantrule Indifferent [Attitude]|XPHB|Obojętny}."
               ],
               "style": "list-hang-notitle"
             },
-            "Niezależnie od tego, czy podda się, czy przestanie atakować, Lugga opowiada bohaterom swoją historię. Dodaje następującą informację, jeśli postać ponownie wykona akcję Wpływów i uda jej się a {@dc 15} Charyzma ({@skill Persuasion|XPHB}) sprawdź, żeby ją zrobić {@variantrule Friendly [Attitude]|XPHB|Przyjazny}:",
+            "Niezależnie od tego, czy podda się, czy przestanie atakować, Lugga opowiada bohaterom swoją historię. Dodaje następującą informację, jeśli postać ponownie wykona akcję Wpływów i uda jej się test Charyzmy ({@skill Persuasion|XPHB}) {@dc 15}, żeby ją zrobić {@variantrule Friendly [Attitude]|XPHB|Przyjazny}:",
             {
               "type": "list",
               "items": [
@@ -3327,8 +3327,8 @@
               "id": "03d",
               "entries": [
                 "Kiedy odgrywasz jakąś postać lub stworzenie, określasz, jak myślą, zachowują się i mówią. Odgrywanie ról jest częścią całej gry, ale wysuwa się na pierwszy plan podczas interakcji społecznych.",
-                "Powinieneś wykorzystać osobowość, historię i cele NPC (postaci niezależnej), a także działania postaci, aby określić, jak NPC reaguje na postacie. Co ważniejsze, gracze wykorzystują Twój wizerunek NPC, aby poznać swoje cele, a następnie wykorzystują te informacje do wpływania na NPC lub interakcji z nimi.",
-                "Jeśli postacie oferują NPC coś, czego chcą lub wykorzystują ich sympatię lub lęki, mogą nawiązać przyjaźnie, odeprzeć przemoc lub poznać kluczowe informacje. Alternatywnie, jeśli postacie obrażają, grożą lub rozgniewają NPC, ten NPC może zdradzić lub zaatakować postacie."
+                "Powinieneś wykorzystać osobowość, historię i cele BN (postaci niezależnej), a także działania postaci, aby określić, jak BN reaguje na postacie. Co ważniejsze, gracze wykorzystują twój wizerunek BN, aby poznać swoje cele, a następnie wykorzystują te informacje do wpływania na BN lub interakcji z nimi.",
+                "Jeśli postacie oferują BN coś, czego chcą lub wykorzystują ich sympatię lub lęki, mogą nawiązać przyjaźnie, odeprzeć przemoc lub poznać kluczowe informacje. Alternatywnie, jeśli postacie obrażają, grożą lub rozgniewają BN, ten BN może zdradzić lub zaatakować postacie."
               ]
             }
           ]
@@ -3341,7 +3341,7 @@
       "entries": [
         {
           "type": "entries",
-          "name": "Ukryty Bugbear",
+          "name": "Ukryty Straszak",
           "id": "039",
           "entries": [
             "Ługa, A {@creature Bugbear Warrior|XMM}, chowa się w cieniu zakamarka. Wychodzi na korytarz i atakuje, gdy pierwsza postać wejdzie na tłusty obszar. Jeśli postać(y), która jako pierwsza przekroczyła pit, ma {@variantrule Passive Perception|XPHB} 16 lub więcej, nie są {@status Surprised|XPHB}. W przeciwnym razie są zaskoczeni. Rzuć inicjatywę!",
@@ -3350,7 +3350,7 @@
               "name": "Niespodzianka",
               "id": "03a",
               "entries": [
-                "Jeśli postać(y) przechodzące przez dół nie zauważą ukrywającego się bugbeara, na początku walki zostają zaskoczone i zaskoczone. Oznacza to, że mają {@variantrule Disadvantage|XPHB} na ich {@variantrule Initiative|XPHB} rolka: rzucają {@dice d20} dwukrotnie i należy użyć dolnej rolki."
+                "Jeśli postać(y) przechodzące przez dół nie zauważą ukrywającego się straszaka, na początku walki zostają zaskoczone i zaskoczone. Oznacza to, że mają {@variantrule Disadvantage|XPHB} na ich rzut na {@variantrule Initiative|XPHB}: rzucają {@dice d20} dwukrotnie i należy użyć niższego wyniku."
               ]
             },
             {
@@ -3358,7 +3358,7 @@
               "name": "Przygotowanie do walki",
               "id": "03b",
               "entries": [
-                "W tej scenie bohaterowie spotykają stworzenie (bugbeara Luggę), które wdaje się w walkę. Chociaż walka może zakończyć się wcześniej, nadal musisz być przygotowany na jej prowadzenie! Oto jak to się przedstawia:",
+                "W tej scenie bohaterowie spotykają stworzenie (straszaka Luggę), które wdaje się w walkę. Chociaż walka może zakończyć się wcześniej, nadal musisz być przygotowany na jej prowadzenie! Oto jak to się przedstawia:",
                 {
                   "type": "list",
                   "style": "list-hang-notitle",
@@ -3371,7 +3371,7 @@
                     {
                       "type": "item",
                       "name": "Rzut inicjatywy",
-                      "entry": "Każdy z graczy rzuca a {@dice d20} i dodaj ich modyfikator Inicjatywy. Postać z najwyższym wynikiem idzie pierwsza, a postacie działają w kolejności malejącej. Bugbear Lugga wykonuje swój rzut na Inicjatywę zgodnie z kolejnością Inicjatywy."
+                      "entry": "Każdy z graczy rzuca {@dice d20} i dodaj ich modyfikator Inicjatywy. Postać z najwyższym wynikiem idzie pierwsza, a postacie działają w kolejności malejącej. Straszak Lugga wykonuje swój rzut na Inicjatywę zgodnie z kolejnością Inicjatywy."
                     },
                     {
                       "type": "item",
@@ -3388,7 +3388,7 @@
     },
     "0:039": {
       "type": "entries",
-      "name": "Ukryty Bugbear",
+      "name": "Ukryty Straszak",
       "id": "039",
       "entries": [
         "Ługa, A {@creature Bugbear Warrior|XMM}, chowa się w cieniu zakamarka. Wychodzi na korytarz i atakuje, gdy pierwsza postać wejdzie na tłusty obszar. Jeśli postać(y), która jako pierwsza przekroczyła pit, ma {@variantrule Passive Perception|XPHB} 16 lub więcej, nie są {@status Surprised|XPHB}. W przeciwnym razie są zaskoczeni. Rzuć inicjatywę!",
@@ -3397,7 +3397,7 @@
           "name": "Niespodzianka",
           "id": "03a",
           "entries": [
-            "Jeśli postać(y) przechodzące przez dół nie zauważą ukrywającego się bugbeara, na początku walki zostają zaskoczone i zaskoczone. Oznacza to, że mają {@variantrule Disadvantage|XPHB} na ich {@variantrule Initiative|XPHB} rolka: rzucają {@dice d20} dwukrotnie i należy użyć dolnej rolki."
+            "Jeśli postać(y) przechodzące przez dół nie zauważą ukrywającego się straszaka, na początku walki zostają zaskoczone i zaskoczone. Oznacza to, że mają {@variantrule Disadvantage|XPHB} na ich rzut na {@variantrule Initiative|XPHB}: rzucają {@dice d20} dwukrotnie i należy użyć niższego wyniku."
           ]
         },
         {
@@ -3405,7 +3405,7 @@
           "name": "Przygotowanie do walki",
           "id": "03b",
           "entries": [
-            "W tej scenie bohaterowie spotykają stworzenie (bugbeara Luggę), które wdaje się w walkę. Chociaż walka może zakończyć się wcześniej, nadal musisz być przygotowany na jej prowadzenie! Oto jak to się przedstawia:",
+            "W tej scenie bohaterowie spotykają stworzenie (straszaka Luggę), które wdaje się w walkę. Chociaż walka może zakończyć się wcześniej, nadal musisz być przygotowany na jej prowadzenie! Oto jak to się przedstawia:",
             {
               "type": "list",
               "style": "list-hang-notitle",
@@ -3418,7 +3418,7 @@
                 {
                   "type": "item",
                   "name": "Rzut inicjatywy",
-                  "entry": "Każdy z graczy rzuca a {@dice d20} i dodaj ich modyfikator Inicjatywy. Postać z najwyższym wynikiem idzie pierwsza, a postacie działają w kolejności malejącej. Bugbear Lugga wykonuje swój rzut na Inicjatywę zgodnie z kolejnością Inicjatywy."
+                  "entry": "Każdy z graczy rzuca {@dice d20} i dodaj ich modyfikator Inicjatywy. Postać z najwyższym wynikiem idzie pierwsza, a postacie działają w kolejności malejącej. Straszak Lugga wykonuje swój rzut na Inicjatywę zgodnie z kolejnością Inicjatywy."
                 },
                 {
                   "type": "item",
@@ -3436,16 +3436,16 @@
       "name": "Radzenie sobie z Luggą",
       "id": "03c",
       "entries": [
-        "Chociaż Lugga początkowo atakuje, nie jest ona nierozsądna i można ją uzasadnić, jak opisano poniżej. Została wyrzucona ze swojego klanu za kłótnię z przywódcą i przybyła tutaj w poszukiwaniu innych bugbearów.",
+        "Chociaż Lugga początkowo atakuje, nie jest ona nierozsądna i można ją uzasadnić, jak opisano poniżej. Została wyrzucona ze swojego klanu za kłótnię z przywódcą i przybyła tutaj w poszukiwaniu innych straszaków.",
         {
           "type": "list",
           "items": [
-            "{@b Walka z Luggą}. Lugga jest {@variantrule Hostile [Attitude]|XPHB|Wrogi} i atakuje. Kontynuuje atak, dopóki nie zostanie pokonana, jest {@status Bloodied|XPHB} lub postać wykonuje akcję {@action Influence|XPHB} i kończy się sukcesem w teście {@dc 10} Charyzmy ({@skill Persuasion|XPHB} lub {@skill Intimidation|XPHB}). W tym momencie kontynuuj korzystanie z \"Rozmowy z Luggą\".",
+            "{@b Walka z Luggą}. Lugga jest {@variantrule Hostile [Attitude]|XPHB|Wrogi} i atakuje. Kontynuuje atak, dopóki nie zostanie pokonana, jest {@status Bloodied|XPHB} lub postać wykonuje akcję {@action Influence|XPHB} i kończy się sukcesem w teście Charyzmy ({@skill Persuasion|XPHB} lub {@skill Intimidation|XPHB}) {@dc 10}. W tym momencie kontynuuj korzystanie z \"Rozmowy z Luggą\".",
             "{@b Rozmowa z Luggą}. Lugga poddaje się, jeśli jest zakrwawiona. Alternatywnie może przestać atakować, jeśli postać pomyślnie przejdzie test Perswazji lub Zastraszenia i uczyni ją {@variantrule Indifferent [Attitude]|XPHB|Obojętny}."
           ],
           "style": "list-hang-notitle"
         },
-        "Niezależnie od tego, czy podda się, czy przestanie atakować, Lugga opowiada bohaterom swoją historię. Dodaje następującą informację, jeśli postać ponownie wykona akcję Wpływów i uda jej się a {@dc 15} Charyzma ({@skill Persuasion|XPHB}) sprawdź, żeby ją zrobić {@variantrule Friendly [Attitude]|XPHB|Przyjazny}:",
+        "Niezależnie od tego, czy podda się, czy przestanie atakować, Lugga opowiada bohaterom swoją historię. Dodaje następującą informację, jeśli postać ponownie wykona akcję Wpływów i uda jej się test Charyzmy ({@skill Persuasion|XPHB}) {@dc 15}, żeby ją zrobić {@variantrule Friendly [Attitude]|XPHB|Przyjazny}:",
         {
           "type": "list",
           "items": [
@@ -3461,8 +3461,8 @@
           "id": "03d",
           "entries": [
             "Kiedy odgrywasz jakąś postać lub stworzenie, określasz, jak myślą, zachowują się i mówią. Odgrywanie ról jest częścią całej gry, ale wysuwa się na pierwszy plan podczas interakcji społecznych.",
-            "Powinieneś wykorzystać osobowość, historię i cele NPC (postaci niezależnej), a także działania postaci, aby określić, jak NPC reaguje na postacie. Co ważniejsze, gracze wykorzystują Twój wizerunek NPC, aby poznać swoje cele, a następnie wykorzystują te informacje do wpływania na NPC lub interakcji z nimi.",
-            "Jeśli postacie oferują NPC coś, czego chcą lub wykorzystują ich sympatię lub lęki, mogą nawiązać przyjaźnie, odeprzeć przemoc lub poznać kluczowe informacje. Alternatywnie, jeśli postacie obrażają, grożą lub rozgniewają NPC, ten NPC może zdradzić lub zaatakować postacie."
+            "Powinieneś wykorzystać osobowość, historię i cele BN (postaci niezależnej), a także działania postaci, aby określić, jak BN reaguje na postacie. Co ważniejsze, gracze wykorzystują twój wizerunek BN, aby poznać swoje cele, a następnie wykorzystują te informacje do wpływania na BN lub interakcji z nimi.",
+            "Jeśli postacie oferują BN coś, czego chcą lub wykorzystują ich sympatię lub lęki, mogą nawiązać przyjaźnie, odeprzeć przemoc lub poznać kluczowe informacje. Alternatywnie, jeśli postacie obrażają, grożą lub rozgniewają BN, ten BN może zdradzić lub zaatakować postacie."
           ]
         }
       ]
@@ -3490,7 +3490,7 @@
               "name": "Skarb",
               "id": "041",
               "entries": [
-                "Dwa {@item Potion of Healing|XDMG|Mikstury uzdrawiające} zostały ukryte przez Grotha Złego w śmieciach w tym pokoju.",
+                "Dwa {@item Potion of Healing|XDMG|Mikstury leczenia} zostały ukryte przez Grotha Złego w śmieciach w tym pokoju.",
                 {
                   "type": "inset",
                   "name": "Dostosowywanie trudności spotkania",
@@ -3516,7 +3516,7 @@
           "name": "Skarb",
           "id": "041",
           "entries": [
-            "Dwa {@item Potion of Healing|XDMG|Mikstury uzdrawiające} zostały ukryte przez Grotha Złego w śmieciach w tym pokoju.",
+            "Dwa {@item Potion of Healing|XDMG|Mikstury leczenia} zostały ukryte przez Grotha Złego w śmieciach w tym pokoju.",
             {
               "type": "inset",
               "name": "Dostosowywanie trudności spotkania",
@@ -3536,7 +3536,7 @@
       "name": "Skarb",
       "id": "041",
       "entries": [
-        "Dwa {@item Potion of Healing|XDMG|Mikstury uzdrawiające} zostały ukryte przez Grotha Złego w śmieciach w tym pokoju.",
+        "Dwa {@item Potion of Healing|XDMG|Mikstury leczenia} zostały ukryte przez Grotha Złego w śmieciach w tym pokoju.",
         {
           "type": "inset",
           "name": "Dostosowywanie trudności spotkania",
@@ -3612,7 +3612,7 @@
                   "name": "A co jeśli bohaterowie najpierw pójdą na wschód?",
                   "id": "04a",
                   "entries": [
-                    "Jeśli postacie pójdą na wschód przed sprawdzeniem komnaty ({@area area A3|03e|x}), zombie nie wyjdą stamtąd, dopóki postacie nie spróbują opuścić lochu.",
+                    "Jeśli postacie pójdą na wschód przed sprawdzeniem komnaty ({@area obszar A3|03e|x}), zombie nie wyjdą stamtąd, dopóki postacie nie spróbują opuścić lochu.",
                     "Alternatywnie, jeśli postacie zostaną ciężko ranne, zombie pozostają w obszarze A3 i nie wychodzą z nich. Zamiast tego odnajdują je kolejni odkrywcy!"
                   ]
                 },
@@ -3681,7 +3681,7 @@
               "name": "A co jeśli bohaterowie najpierw pójdą na wschód?",
               "id": "04a",
               "entries": [
-                "Jeśli postacie pójdą na wschód przed sprawdzeniem komnaty ({@area area A3|03e|x}), zombie nie wyjdą stamtąd, dopóki postacie nie spróbują opuścić lochu.",
+                "Jeśli postacie pójdą na wschód przed sprawdzeniem komnaty ({@area obszar A3|03e|x}), zombie nie wyjdą stamtąd, dopóki postacie nie spróbują opuścić lochu.",
                 "Alternatywnie, jeśli postacie zostaną ciężko ranne, zombie pozostają w obszarze A3 i nie wychodzą z nich. Zamiast tego odnajdują je kolejni odkrywcy!"
               ]
             },
@@ -3744,7 +3744,7 @@
           "name": "A co jeśli bohaterowie najpierw pójdą na wschód?",
           "id": "04a",
           "entries": [
-            "Jeśli postacie pójdą na wschód przed sprawdzeniem komnaty ({@area area A3|03e|x}), zombie nie wyjdą stamtąd, dopóki postacie nie spróbują opuścić lochu.",
+            "Jeśli postacie pójdą na wschód przed sprawdzeniem komnaty ({@area obszar A3|03e|x}), zombie nie wyjdą stamtąd, dopóki postacie nie spróbują opuścić lochu.",
             "Alternatywnie, jeśli postacie zostaną ciężko ranne, zombie pozostają w obszarze A3 i nie wychodzą z nich. Zamiast tego odnajdują je kolejni odkrywcy!"
           ]
         },
@@ -3794,7 +3794,7 @@
               "name": "Eksperyment alchemiczny",
               "id": "04f",
               "entries": [
-                "Groth próbuje przygotować miksturę, która uczyni pijącego odpornym na obrażenia Nekrotyczne. Jego pracę przerwali bohaterowie i teraz eksperyment jest niebezpieczny. Eksperyment trwa trzy rundy, chyba że bohaterowie dodadzą do mieszanki ostatni składnik: gałązkę wilczego ziela. Postać musi przyjąć {@action Study|XPHB} działać i odnieść sukces na {@dc 15} Inteligencja ({@skill Arcana|XPHB} Lub {@skill Nature|XPHB}) sprawdź, aby wiedzieć, jak postępować. Jeśli eksperyment eksploduje, każde stworzenie w pomieszczeniu otrzymuje 7 ({@dice 2d6}) Uszkodzenie kwasem. Jeśli postacie dodadzą wilczą zgubę, pomyślnie ukończą miksturę (patrz \"Skarb\" poniżej)."
+                "Groth próbuje przygotować miksturę, która uczyni pijącego odpornym na obrażenia nekrotyczne. Jego pracę przerwali bohaterowie i teraz eksperyment jest niebezpieczny. Eksperyment trwa trzy rundy, chyba że bohaterowie dodadzą do mieszanki ostatni składnik: gałązkę wilczego ziela. Postać musi przyjąć {@action Study|XPHB} działać i wykonać udany test Inteligencji ({@skill Arcana|XPHB} lub {@skill Nature|XPHB}) {@dc 15}, aby wiedzieć, jak postępować. Jeśli eksperyment eksploduje, każde stworzenie w pomieszczeniu otrzymuje 7 ({@dice 2d6}) Uszkodzenie kwasem. Jeśli postacie dodadzą wilczą zgubę, pomyślnie ukończą miksturę (patrz \"Skarb\" poniżej)."
               ]
             },
             {
@@ -3802,7 +3802,7 @@
               "name": "Gnom Więzień",
               "id": "050",
               "entries": [
-                "Groth trzymał gnoma o imieniu Gooster ({@creature Commoner|XMM}) jako więźnia, planując wykorzystać go jako obiekt doświadczalny w eksperymentach. Aby go uwolnić, postać musi wziąć {@action Utilize|XPHB} działać i odnieść sukces na {@dc 15} Zręczność ({@skill Sleight of Hand|XPHB}) sprawdź używając {@item Thieves' Tools|XPHB} aby odblokować blokady. Postać może także wykonać akcję i odnieść sukces {@dc 15} Wytrzymałość ({@skill Athletics|XPHB}) sprawdź, czy zerwać łańcuchy. Łańcuchy mają 10 AC, 15 punktów wytrzymałości i {@variantrule damage threshold|XPHB} z 5."
+                "Groth trzymał gnoma o imieniu Gooster ({@creature Commoner|XMM}) jako więźnia, planując wykorzystać go jako obiekt doświadczalny w eksperymentach. Aby go uwolnić, postać musi wziąć {@action Utilize|XPHB} działać i wykonać udany test Zręczności ({@skill Sleight of Hand|XPHB}) {@dc 15} używając {@item Thieves' Tools|XPHB} aby odblokować blokady. Postać może także wykonać akcję i odnieść test Siły ({@skill Athletics|XPHB}) {@dc 15}, czy zerwać łańcuchy. Łańcuchy mają 10 KP, 15 punktów wytrzymałości i {@variantrule damage threshold|XPHB} z 5."
               ]
             },
             {
@@ -3810,7 +3810,7 @@
               "name": "Skarb",
               "id": "051",
               "entries": [
-                "Warsztat Grotha zawiera 100 GP. Jeśli postacie pomyślnie ukończą projekt alchemiczny rozpoczęty przez Grotha, mają do dyspozycji: {@item Potion of Necrotic Resistance|XDMG}. Gooster dodatkowo daje grupie 20 GP za uratowanie go.",
+                "Warsztat Grotha zawiera 100 sz. Jeśli postacie pomyślnie ukończą projekt alchemiczny rozpoczęty przez Grotha, mają do dyspozycji: {@item Potion of Necrotic Resistance|XDMG}. Gooster dodatkowo daje grupie 20 sz za uratowanie go.",
                 {
                   "type": "inset",
                   "name": "Podjęcie wyzwania niezwiązanego z walką",
@@ -3825,7 +3825,7 @@
                         {
                           "type": "item",
                           "name": "Korzystanie z akcji Pomoc",
-                          "entry": "Postacie, które nie wykonują aktywnie testów zdolności, mogą skorzystać z {@action Help|XPHB} w swojej turze, aby pomóc tym, którzy próbują zakończyć eksperyment lub uwolnić gnoma. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Ta postać ma {@variantrule Advantage|XPHB} podczas testu zdolności lub rzutu ataku."
+                          "entry": "Postacie, które nie wykonują aktywnie testów cechy, mogą skorzystać z {@action Help|XPHB} w swojej turze, aby pomóc tym, którzy próbują zakończyć eksperyment lub uwolnić gnoma. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Ta postać ma {@variantrule Advantage|XPHB} podczas testu cechy lub rzutu ataku."
                         }
                       ]
                     }
@@ -3836,7 +3836,7 @@
                   "name": "Niszczące przedmioty",
                   "id": "053",
                   "entries": [
-                    "Stworzenie lub przedmiot, który ma {@variantrule damage threshold|XPHB} ma odporność na wszystkie obrażenia, chyba że otrzyma ilość obrażeń od pojedynczego ataku lub efektu równą lub większą niż jego próg obrażeń - w takim przypadku otrzymuje całe obrażenia. Wszelkie uszkodzenia, które nie spełniają lub przekraczają próg obrażeń, są powierzchowne i nie zmniejszają się {@variantrule Hit Points|XPHB}. W tym przypadku łańcuch nie otrzymuje żadnych obrażeń, chyba że zostanie mu zadanych co najmniej 5 obrażeń dowolnego typu. W tym momencie otrzymuje pełne obrażenia, a te Punkty Wytrzymałości są odejmowane od całkowitej liczby Punktów Wytrzymałości łańcucha."
+                    "Stworzenie lub przedmiot, który ma {@variantrule damage threshold|XPHB} ma niewrażliwość na wszystkie obrażenia, chyba że otrzyma ilość obrażeń od pojedynczego ataku lub efektu równą lub większą niż jego próg obrażeń - w takim przypadku otrzymuje całe obrażenia. Wszelkie uszkodzenia, które nie spełniają lub przekraczają próg obrażeń, są powierzchowne i nie zmniejszają się {@variantrule Hit Points|XPHB}. W tym przypadku łańcuch nie otrzymuje żadnych obrażeń, chyba że zostanie mu zadanych co najmniej 5 obrażeń dowolnego typu. W tym momencie otrzymuje pełne obrażenia, a te Punkty Wytrzymałości są odejmowane od całkowitej liczby Punktów Wytrzymałości łańcucha."
                   ]
                 }
               ]
@@ -3854,7 +3854,7 @@
           "name": "Eksperyment alchemiczny",
           "id": "04f",
           "entries": [
-            "Groth próbuje przygotować miksturę, która uczyni pijącego odpornym na obrażenia Nekrotyczne. Jego pracę przerwali bohaterowie i teraz eksperyment jest niebezpieczny. Eksperyment trwa trzy rundy, chyba że bohaterowie dodadzą do mieszanki ostatni składnik: gałązkę wilczego ziela. Postać musi przyjąć {@action Study|XPHB} działać i odnieść sukces na {@dc 15} Inteligencja ({@skill Arcana|XPHB} Lub {@skill Nature|XPHB}) sprawdź, aby wiedzieć, jak postępować. Jeśli eksperyment eksploduje, każde stworzenie w pomieszczeniu otrzymuje 7 ({@dice 2d6}) Uszkodzenie kwasem. Jeśli postacie dodadzą wilczą zgubę, pomyślnie ukończą miksturę (patrz \"Skarb\" poniżej)."
+            "Groth próbuje przygotować miksturę, która uczyni pijącego odpornym na obrażenia nekrotyczne. Jego pracę przerwali bohaterowie i teraz eksperyment jest niebezpieczny. Eksperyment trwa trzy rundy, chyba że bohaterowie dodadzą do mieszanki ostatni składnik: gałązkę wilczego ziela. Postać musi przyjąć {@action Study|XPHB} działać i wykonać udany test Inteligencji ({@skill Arcana|XPHB} lub {@skill Nature|XPHB}) {@dc 15}, aby wiedzieć, jak postępować. Jeśli eksperyment eksploduje, każde stworzenie w pomieszczeniu otrzymuje 7 ({@dice 2d6}) Uszkodzenie kwasem. Jeśli postacie dodadzą wilczą zgubę, pomyślnie ukończą miksturę (patrz \"Skarb\" poniżej)."
           ]
         },
         {
@@ -3862,7 +3862,7 @@
           "name": "Gnom Więzień",
           "id": "050",
           "entries": [
-            "Groth trzymał gnoma o imieniu Gooster ({@creature Commoner|XMM}) jako więźnia, planując wykorzystać go jako obiekt doświadczalny w eksperymentach. Aby go uwolnić, postać musi wziąć {@action Utilize|XPHB} działać i odnieść sukces na {@dc 15} Zręczność ({@skill Sleight of Hand|XPHB}) sprawdź używając {@item Thieves' Tools|XPHB} aby odblokować blokady. Postać może także wykonać akcję i odnieść sukces {@dc 15} Wytrzymałość ({@skill Athletics|XPHB}) sprawdź, czy zerwać łańcuchy. Łańcuchy mają 10 AC, 15 punktów wytrzymałości i {@variantrule damage threshold|XPHB} z 5."
+            "Groth trzymał gnoma o imieniu Gooster ({@creature Commoner|XMM}) jako więźnia, planując wykorzystać go jako obiekt doświadczalny w eksperymentach. Aby go uwolnić, postać musi wziąć {@action Utilize|XPHB} działać i wykonać udany test Zręczności ({@skill Sleight of Hand|XPHB}) {@dc 15} używając {@item Thieves' Tools|XPHB} aby odblokować blokady. Postać może także wykonać akcję i odnieść test Siły ({@skill Athletics|XPHB}) {@dc 15}, czy zerwać łańcuchy. Łańcuchy mają 10 KP, 15 punktów wytrzymałości i {@variantrule damage threshold|XPHB} z 5."
           ]
         },
         {
@@ -3870,7 +3870,7 @@
           "name": "Skarb",
           "id": "051",
           "entries": [
-            "Warsztat Grotha zawiera 100 GP. Jeśli postacie pomyślnie ukończą projekt alchemiczny rozpoczęty przez Grotha, mają do dyspozycji: {@item Potion of Necrotic Resistance|XDMG}. Gooster dodatkowo daje grupie 20 GP za uratowanie go.",
+            "Warsztat Grotha zawiera 100 sz. Jeśli postacie pomyślnie ukończą projekt alchemiczny rozpoczęty przez Grotha, mają do dyspozycji: {@item Potion of Necrotic Resistance|XDMG}. Gooster dodatkowo daje grupie 20 sz za uratowanie go.",
             {
               "type": "inset",
               "name": "Podjęcie wyzwania niezwiązanego z walką",
@@ -3885,7 +3885,7 @@
                     {
                       "type": "item",
                       "name": "Korzystanie z akcji Pomoc",
-                      "entry": "Postacie, które nie wykonują aktywnie testów zdolności, mogą skorzystać z {@action Help|XPHB} w swojej turze, aby pomóc tym, którzy próbują zakończyć eksperyment lub uwolnić gnoma. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Ta postać ma {@variantrule Advantage|XPHB} podczas testu zdolności lub rzutu ataku."
+                      "entry": "Postacie, które nie wykonują aktywnie testów cechy, mogą skorzystać z {@action Help|XPHB} w swojej turze, aby pomóc tym, którzy próbują zakończyć eksperyment lub uwolnić gnoma. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Ta postać ma {@variantrule Advantage|XPHB} podczas testu cechy lub rzutu ataku."
                     }
                   ]
                 }
@@ -3896,7 +3896,7 @@
               "name": "Niszczące przedmioty",
               "id": "053",
               "entries": [
-                "Stworzenie lub przedmiot, który ma {@variantrule damage threshold|XPHB} ma odporność na wszystkie obrażenia, chyba że otrzyma ilość obrażeń od pojedynczego ataku lub efektu równą lub większą niż jego próg obrażeń - w takim przypadku otrzymuje całe obrażenia. Wszelkie uszkodzenia, które nie spełniają lub przekraczają próg obrażeń, są powierzchowne i nie zmniejszają się {@variantrule Hit Points|XPHB}. W tym przypadku łańcuch nie otrzymuje żadnych obrażeń, chyba że zostanie mu zadanych co najmniej 5 obrażeń dowolnego typu. W tym momencie otrzymuje pełne obrażenia, a te Punkty Wytrzymałości są odejmowane od całkowitej liczby Punktów Wytrzymałości łańcucha."
+                "Stworzenie lub przedmiot, który ma {@variantrule damage threshold|XPHB} ma niewrażliwość na wszystkie obrażenia, chyba że otrzyma ilość obrażeń od pojedynczego ataku lub efektu równą lub większą niż jego próg obrażeń - w takim przypadku otrzymuje całe obrażenia. Wszelkie uszkodzenia, które nie spełniają lub przekraczają próg obrażeń, są powierzchowne i nie zmniejszają się {@variantrule Hit Points|XPHB}. W tym przypadku łańcuch nie otrzymuje żadnych obrażeń, chyba że zostanie mu zadanych co najmniej 5 obrażeń dowolnego typu. W tym momencie otrzymuje pełne obrażenia, a te Punkty Wytrzymałości są odejmowane od całkowitej liczby Punktów Wytrzymałości łańcucha."
               ]
             }
           ]
@@ -3908,7 +3908,7 @@
       "name": "Eksperyment alchemiczny",
       "id": "04f",
       "entries": [
-        "Groth próbuje przygotować miksturę, która uczyni pijącego odpornym na obrażenia Nekrotyczne. Jego pracę przerwali bohaterowie i teraz eksperyment jest niebezpieczny. Eksperyment trwa trzy rundy, chyba że bohaterowie dodadzą do mieszanki ostatni składnik: gałązkę wilczego ziela. Postać musi przyjąć {@action Study|XPHB} działać i odnieść sukces na {@dc 15} Inteligencja ({@skill Arcana|XPHB} Lub {@skill Nature|XPHB}) sprawdź, aby wiedzieć, jak postępować. Jeśli eksperyment eksploduje, każde stworzenie w pomieszczeniu otrzymuje 7 ({@dice 2d6}) Uszkodzenie kwasem. Jeśli postacie dodadzą wilczą zgubę, pomyślnie ukończą miksturę (patrz \"Skarb\" poniżej)."
+        "Groth próbuje przygotować miksturę, która uczyni pijącego odpornym na obrażenia nekrotyczne. Jego pracę przerwali bohaterowie i teraz eksperyment jest niebezpieczny. Eksperyment trwa trzy rundy, chyba że bohaterowie dodadzą do mieszanki ostatni składnik: gałązkę wilczego ziela. Postać musi przyjąć {@action Study|XPHB} działać i wykonać udany test Inteligencji ({@skill Arcana|XPHB} lub {@skill Nature|XPHB}) {@dc 15}, aby wiedzieć, jak postępować. Jeśli eksperyment eksploduje, każde stworzenie w pomieszczeniu otrzymuje 7 ({@dice 2d6}) Uszkodzenie kwasem. Jeśli postacie dodadzą wilczą zgubę, pomyślnie ukończą miksturę (patrz \"Skarb\" poniżej)."
       ]
     },
     "0:050": {
@@ -3916,7 +3916,7 @@
       "name": "Gnom Więzień",
       "id": "050",
       "entries": [
-        "Groth trzymał gnoma o imieniu Gooster ({@creature Commoner|XMM}) jako więźnia, planując wykorzystać go jako obiekt doświadczalny w eksperymentach. Aby go uwolnić, postać musi wziąć {@action Utilize|XPHB} działać i odnieść sukces na {@dc 15} Zręczność ({@skill Sleight of Hand|XPHB}) sprawdź używając {@item Thieves' Tools|XPHB} aby odblokować blokady. Postać może także wykonać akcję i odnieść sukces {@dc 15} Wytrzymałość ({@skill Athletics|XPHB}) sprawdź, czy zerwać łańcuchy. Łańcuchy mają 10 AC, 15 punktów wytrzymałości i {@variantrule damage threshold|XPHB} z 5."
+        "Groth trzymał gnoma o imieniu Gooster ({@creature Commoner|XMM}) jako więźnia, planując wykorzystać go jako obiekt doświadczalny w eksperymentach. Aby go uwolnić, postać musi wziąć {@action Utilize|XPHB} działać i wykonać udany test Zręczności ({@skill Sleight of Hand|XPHB}) {@dc 15} używając {@item Thieves' Tools|XPHB} aby odblokować blokady. Postać może także wykonać akcję i odnieść test Siły ({@skill Athletics|XPHB}) {@dc 15}, czy zerwać łańcuchy. Łańcuchy mają 10 KP, 15 punktów wytrzymałości i {@variantrule damage threshold|XPHB} z 5."
       ]
     },
     "0:051": {
@@ -3924,7 +3924,7 @@
       "name": "Skarb",
       "id": "051",
       "entries": [
-        "Warsztat Grotha zawiera 100 GP. Jeśli postacie pomyślnie ukończą projekt alchemiczny rozpoczęty przez Grotha, mają do dyspozycji: {@item Potion of Necrotic Resistance|XDMG}. Gooster dodatkowo daje grupie 20 GP za uratowanie go.",
+        "Warsztat Grotha zawiera 100 sz. Jeśli postacie pomyślnie ukończą projekt alchemiczny rozpoczęty przez Grotha, mają do dyspozycji: {@item Potion of Necrotic Resistance|XDMG}. Gooster dodatkowo daje grupie 20 sz za uratowanie go.",
         {
           "type": "inset",
           "name": "Podjęcie wyzwania niezwiązanego z walką",
@@ -3939,7 +3939,7 @@
                 {
                   "type": "item",
                   "name": "Korzystanie z akcji Pomoc",
-                  "entry": "Postacie, które nie wykonują aktywnie testów zdolności, mogą skorzystać z {@action Help|XPHB} w swojej turze, aby pomóc tym, którzy próbują zakończyć eksperyment lub uwolnić gnoma. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Ta postać ma {@variantrule Advantage|XPHB} podczas testu zdolności lub rzutu ataku."
+                  "entry": "Postacie, które nie wykonują aktywnie testów cechy, mogą skorzystać z {@action Help|XPHB} w swojej turze, aby pomóc tym, którzy próbują zakończyć eksperyment lub uwolnić gnoma. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Ta postać ma {@variantrule Advantage|XPHB} podczas testu cechy lub rzutu ataku."
                 }
               ]
             }
@@ -3950,7 +3950,7 @@
           "name": "Niszczące przedmioty",
           "id": "053",
           "entries": [
-            "Stworzenie lub przedmiot, który ma {@variantrule damage threshold|XPHB} ma odporność na wszystkie obrażenia, chyba że otrzyma ilość obrażeń od pojedynczego ataku lub efektu równą lub większą niż jego próg obrażeń - w takim przypadku otrzymuje całe obrażenia. Wszelkie uszkodzenia, które nie spełniają lub przekraczają próg obrażeń, są powierzchowne i nie zmniejszają się {@variantrule Hit Points|XPHB}. W tym przypadku łańcuch nie otrzymuje żadnych obrażeń, chyba że zostanie mu zadanych co najmniej 5 obrażeń dowolnego typu. W tym momencie otrzymuje pełne obrażenia, a te Punkty Wytrzymałości są odejmowane od całkowitej liczby Punktów Wytrzymałości łańcucha."
+            "Stworzenie lub przedmiot, który ma {@variantrule damage threshold|XPHB} ma niewrażliwość na wszystkie obrażenia, chyba że otrzyma ilość obrażeń od pojedynczego ataku lub efektu równą lub większą niż jego próg obrażeń - w takim przypadku otrzymuje całe obrażenia. Wszelkie uszkodzenia, które nie spełniają lub przekraczają próg obrażeń, są powierzchowne i nie zmniejszają się {@variantrule Hit Points|XPHB}. W tym przypadku łańcuch nie otrzymuje żadnych obrażeń, chyba że zostanie mu zadanych co najmniej 5 obrażeń dowolnego typu. W tym momencie otrzymuje pełne obrażenia, a te Punkty Wytrzymałości są odejmowane od całkowitej liczby Punktów Wytrzymałości łańcucha."
           ]
         }
       ]
@@ -3968,10 +3968,10 @@
           "entries": [
             "Jeśli postacie pomyślnie ukończą tę przygodę, masz wiele możliwości kontynuowania ich przygód. Oto tylko kilka. Wszystko to jest dostępne cyfrowo lub fizycznie {@adventure D&D Beyond|HotDQ} oraz w lokalnym sklepie z grami.",
             "Sprawdź {@adventure D&D Starter Set: Heroes of the Borderlands|HotB}, który jest tematycznie powiązany z tą przygodą i ma wszystko, czego potrzebujesz, aby rozpocząć grę D&D z nowymi graczami!",
-            "Podnieś {@book Player's Handbook|XPHB} aby uzyskać solidną podstawę do wszelkiego rodzaju przygód!",
+            "Podnieś {@book Podręcznik Gracza|XPHB} aby uzyskać solidną podstawę do wszelkiego rodzaju przygód!",
             "Aby zapoznać się z antologią przygód ze smokami, {@adventure Dragon Delves|DrDe-DaS} oferuje grę na poziomach 1-12!",
             "Jeśli chcesz zanurzyć się w świecie D&D, {@book Forgotten Realms: Adventures in Faerûn|FRAiF} ma cały świat do odkrycia!",
-            "Jeśli upiorne gry sprawiają przyjemność Tobie i Twoim graczom, {@link Ravenloft: Wewnętrzne horrory|https://marketplace.dndbeyond.com/category/6015000} oferuje przerażająco dobrą inspirację w tematyce horroru!"
+            "Jeśli upiorne gry sprawiają przyjemność tobie i twoim graczom, {@link Ravenloft: Wewnętrzne horrory|https://marketplace.dndbeyond.com/category/6015000} oferuje przerażająco dobrą inspirację w tematyce horroru!"
           ]
         }
       ]

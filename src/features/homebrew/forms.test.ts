@@ -321,13 +321,13 @@ describe('homebrew forms', () => {
       entries: ['Shiny.'],
     });
     expect(formData(ring, 'pl', 'en')).toMatchObject({
-      attunement: 'Wymaga zestrojenia przez czarodzieja',
+      attunement: 'Wymaga dostrojenia przez czarodzieja',
       weight: '0.5 funta',
     });
     expect(
       formData(item({ attunement: true, charges: 2, chargeReset: 'none' }), 'pl', 'en'),
     ).toMatchObject({
-      attunement: 'Wymaga zestrojenia',
+      attunement: 'Wymaga dostrojenia',
       charges: { max: 2, reset: 'none' },
     });
     for (const [weight, label] of [
@@ -430,7 +430,7 @@ describe('homebrew forms', () => {
     });
     expect(formData(form, 'pl', 'en')).toMatchObject({
       abilityScores: 'Siła, Kondycja, Charyzma',
-      skills: 'Atletyka, Przetrwanie',
+      skills: 'Atletyka, Sztuka przetrwania',
       tools: 'Narzędzia kowala',
       feat: 'Czujny',
       entries: [
@@ -639,7 +639,7 @@ describe('homebrew forms', () => {
       armorProficiencies: 'Lekki, Tarcza',
       weaponProficiencies: 'Prosta, Wojskowa, Hand Crossbow',
       proficiencies:
-        'Pancerz: Lekki, Tarcza - Broń: Prosta, Wojskowa, Hand Crossbow - Narzędzia: Narzędzia kowala - Umiejętności: wybierz 2 spośród Atletyka, Przetrwanie',
+        'Pancerz: Lekki, Tarcza - Broń: Prosta, Wojskowa, Hand Crossbow - Narzędzia: Narzędzia kowala - Umiejętności: wybierz 2 spośród Atletyka, Sztuka przetrwania',
       subclassTitle: 'Podklasa: Żarotwórca',
       features: expect.arrayContaining([
         expect.objectContaining({ name: 'Rozpałka' }),

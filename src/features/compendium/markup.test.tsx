@@ -36,7 +36,7 @@ describe('parseMarkup', () => {
   it('localizes variables in summon formulas', () => {
     expect(
       renderMarkup('{@damage 1d8 + summonSpellLevel}', 'pl').container,
-    ).toHaveTextContent('1d8 + poziom czaru');
+    ).toHaveTextContent('1d8 + poziom zaklęcia');
     expect(renderMarkup('{@damage 1d8 + PB}', 'pl').container).toHaveTextContent(
       '1d8 + Bonus Biegłości',
     );
@@ -327,9 +327,9 @@ describe('parseMarkup', () => {
       '{@creature Piercer||piercing} {@creature Shadow Demon||demon} {@creature Chardalyn Dragon|IDRotF|Chardalyn Dragon}',
       'pl',
     );
-    expect(screen.getByRole('link', { name: 'Przebijak' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Przebijacz' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Demon Cienia' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Smok chardalynowy' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Smok z chardalynu' })).toBeInTheDocument();
   });
 
   it('repairs mixed English and Polish reference labels', () => {
@@ -338,7 +338,7 @@ describe('parseMarkup', () => {
         '{@feat Fey-Touched|XPHB|Fey Dotknął} {@class Ranger|XPHB|Fey Wędrowiec}',
         'pl',
       ).container,
-    ).toHaveTextContent('Dotknięty przez Fejów Wróżkowy Wędrowiec');
+    ).toHaveTextContent('Dotknięty przez Wróżki Wróżkowy Wędrowiec');
   });
 
   it('localizes remaining mixed creature display labels', () => {

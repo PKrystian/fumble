@@ -22,7 +22,7 @@
         "type": "entries",
         "name": "Wypaczające Ciało",
         "entries": [
-          "Natychmiast po wykonaniu {@variantrule D20 Test|XPHB} i wyrzuceniu 1 na {@dice d20}, aberracyjny wpływ infekujący twoją formę rozbłyskuje, wyrywając kontrolę nad twoim ciałem. Wykonaj rzut obronny Kondycji (KT 13 plus twoja {@variantrule Proficiency|XPHB|Premia Biegłości}). Przy nieudanym rzucie masz stan {@condition Stunned|XPHB} do końca swojej następnej tury."
+          "Natychmiast po wykonaniu {@variantrule D20 Test|XPHB} i wyrzuceniu 1 na {@dice d20}, aberracyjny wpływ infekujący twoją formę rozbłyskuje, wyrywając kontrolę nad twoim ciałem. Wykonaj rzut obronny na Kondycję (ST 13 plus twoja {@variantrule Proficiency|XPHB|Premia Biegłości}). Przy nieudanym rzucie masz stan {@condition Stunned|XPHB} do końca swojej następnej tury."
         ]
       }
     ],
@@ -44,19 +44,19 @@
         "type": "entries",
         "name": "Aberracyjna Wytrzymałość",
         "entries": [
-          "Gdy nie zdasz rzutu obronnego Kondycji, możesz wykonać {@variantrule Reaction|XPHB}, by rzucić {@dice 1d4} i dodać wyrzucony wynik do rzutu, potencjalnie zamieniając porażkę w sukces. Gdy raz użyjesz tej korzyści, nie możesz jej użyć ponownie, dopóki nie ukończysz {@variantrule Long Rest|XPHB}."
+          "Gdy nie zdasz rzutu obronnego na Kondycję, możesz wykonać {@variantrule Reaction|XPHB}, by rzucić {@dice 1d4} i dodać wyrzucony wynik do rzutu, potencjalnie zamieniając porażkę w sukces. Gdy raz użyjesz tej korzyści, nie możesz jej użyć ponownie, dopóki nie ukończysz {@variantrule Long Rest|XPHB}."
         ]
       },
       {
         "type": "entries",
         "name": "Aberracyjna Magia",
         "entries": [
-          "Znasz jedną {@filter sztuczkę wedle wyboru z listy zaklęć Czarodzieja Wrodzonego|spells|level=0|class=Sorcerer}. Wybierz też zaklęcie poziomu 1 z tej listy zaklęć. Zawsze masz przygotowane to zaklęcie. Możesz rzucić je raz bez miejsca zaklęcia, a odzyskujesz zdolność rzucania go w ten sposób, gdy ukończysz {@variantrule Short Rest|XPHB|Krótki} lub {@variantrule Long Rest|XPHB}. Możesz też rzucić to zaklęcie, wykorzystując dowolne posiadane miejsca zaklęć. Kondycja jest twoją zdolnością czarodziejską dla tego zaklęcia."
+          "Znasz jedną {@filter sztuczkę wedle wyboru z listy zaklęć Zaklinacza|spells|level=0|class=Sorcerer}. Wybierz też zaklęcie poziomu 1 z tej listy zaklęć. Zawsze masz przygotowane to zaklęcie. Możesz rzucić je raz bez miejsca zaklęcia, a odzyskujesz zdolność rzucania go w ten sposób, gdy ukończysz {@variantrule Short Rest|XPHB|Krótki} lub {@variantrule Long Rest|XPHB}. Możesz też rzucić to zaklęcie, wykorzystując dowolne posiadane miejsca zaklęć. Kondycja jest twoją zdolnością czarodziejską dla tego zaklęcia."
         ]
       },
       {
         "type": "entries",
-        "name": "Aberracyjny Wybuch",
+        "name": "Aberracyjny Skok",
         "entries": [
           "Gdy rzucasz zaklęcie poziomu 1 z tego atutu, możesz zużyć jedną ze swoich {@variantrule Hit Point Dice|XPHB} i ją rzucić. Jeśli wyrzucisz liczbę parzystą, zyskujesz liczbę {@variantrule Temporary Hit Points|XPHB} równą wyrzuconej liczbie. Jeśli wyrzucisz liczbę nieparzystą, jeden stwór w promieniu 30 stóp od ciebie (nie licząc ciebie) otrzymuje obrażenia od mocy równe wyrzuconej liczbie. Jeśli żadne inne stwory nie znajdują się w zasięgu, ty otrzymujesz te obrażenia."
         ]
@@ -66,9 +66,9 @@
     "prerequisite": ""
   },
   "ability-score-improvement": {
-    "name": "Poprawa Wartości Zdolności",
+    "name": "Zwiększenie Wartości Cech",
     "entries": [
-      "Zwiększ jedną wybraną przez siebie wartość zdolności o 2, albo zwiększ dwie wybrane przez siebie wartości zdolności o 1. Ten atut nie może zwiększyć wartości zdolności powyżej 20.",
+      "Zwiększ jedną wybraną przez siebie wartość cech o 2, albo zwiększ dwie wybrane przez siebie wartości cech o 1. Ten atut nie może zwiększyć wartości cech powyżej 20.",
       {
         "type": "entries",
         "name": "Powtarzalny",
@@ -93,7 +93,7 @@
       },
       {
         "type": "entries",
-        "name": "Naśladowanie",
+        "name": "Mimikra",
         "entries": [
           "Możesz naśladować dźwięki innych stworów, w tym mowę. Stwór, który usłyszy naśladownictwo, musi zdać test Mądrości ({@skill Insight|XPHB}), by rozpoznać, że efekt jest podrobiony ({@dc 8} plus twój modyfikator Charyzmy i {@variantrule Proficiency|XPHB|Premia Biegłości})."
         ]
@@ -114,7 +114,7 @@
             "type": "item",
             "name": "Uderzenie Stazy",
             "entries": [
-              "Raz na turę, gdy zadajesz obrażenia widocznemu przez ciebie w promieniu 60 stóp stworowi, możesz zadać dodatkowe {@damage 1d8} obrażeń od mocy celowi, a on musi wykonać rzut obronny Mądrości (KT równa 8 + twoja premia biegłości + modyfikator zdolności czarodziejskiej wybranej dla atutu Latorośl Płaszczyzn Zewnętrznych), gdy widmowe więzy próbują go usidlić. Przy udanym rzucie cel się wyrywa. Przy nieudanym rzucie cel ma stan unieruchomiony do początku twojej następnej tury. Te więzy przejawiają się jako łańcuchy lub inny symbol stazy. Możesz użyć tej korzyści liczbę razy równą twojej premii biegłości, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz długi odpoczynek."
+              "Raz na turę, gdy zadajesz obrażenia widocznemu przez ciebie w promieniu 60 stóp stworowi, możesz zadać dodatkowe {@damage 1d8} obrażeń od mocy celowi, a on musi wykonać rzut obronny na Mądrość (ST równa 8 + twoja premia biegłości + modyfikator zdolności czarodziejskiej wybranej dla atutu Latorośl Planów Zewnętrznych), gdy widmowe więzy próbują go usidlić. Przy udanym rzucie cel się wyrywa. Przy nieudanym rzucie cel ma stan unieruchomiony do początku twojej następnej tury. Te więzy przejawiają się jako łańcuchy lub inny symbol stazy. Możesz użyć tej korzyści liczbę razy równą twojej premii biegłości, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz długi odpoczynek."
             ]
           }
         ]
@@ -148,13 +148,13 @@
   "archery": {
     "name": "Łucznictwo",
     "entries": [
-      "Zyskujesz premię +2 do rzutów na atak wykonywanych bronią Dystansową."
+      "Zyskujesz premię +2 do rzutów ataku wykonywanych bronią Dystansową."
     ],
     "category": "Styl walki",
     "prerequisite": ""
   },
   "artificer-initiate": {
-    "name": "Adept Artificera",
+    "name": "Adept Rzemieślnika",
     "entries": [
       "Poznałeś część pomysłowości artificera:",
       {
@@ -222,13 +222,13 @@
   "blessed-warrior": {
     "name": "Błogosławiony Wojownik",
     "entries": [
-      "Uczysz się dwóch {@filter sztuczek Kleryka|spells|level=0|class=Cleric} wedle wyboru. Zalecane są {@spell Guidance|XPHB} i {@spell Sacred Flame|XPHB}. Wybrane sztuczki liczą się dla ciebie jako zaklęcia Paladyna, a Charyzma jest twoją zdolnością czarodziejską dla nich. Ilekroć zdobędziesz poziom Paladyna, możesz zastąpić jedną z tych sztuczek inną sztuczką Kleryka."
+      "Uczysz się dwóch {@filter sztuczek Kapłana|spells|level=0|class=Cleric} wedle wyboru. Zalecane są {@spell Guidance|XPHB} i {@spell Sacred Flame|XPHB}. Wybrane sztuczki liczą się dla ciebie jako zaklęcia Paladyna, a Charyzma jest twoją zdolnością czarodziejską dla nich. Ilekroć zdobędziesz poziom Paladyna, możesz zastąpić jedną z tych sztuczek inną sztuczką Kapłana."
     ],
     "category": "FS:P",
     "prerequisite": ""
   },
   "blind-fighting": {
-    "name": "Walka w Ciemności",
+    "name": "Walka po Omacku",
     "entries": [
       "Masz {@sense Blindsight|XPHB} o zasięgu 10 stóp."
     ],
@@ -250,7 +250,7 @@
         "type": "entries",
         "name": "Krwawa Uczta",
         "entries": [
-          "Raz na turę, gdy trafisz rzutem na atak stwora {@status Bloodied|XPHB}, który nie jest Konstruktem ani Nieumarłym, możesz zużyć {@variantrule Hit Point Dice|XPHB|Kość Wytrzymałości}, rzucić nią i odzyskać liczbę {@variantrule Hit Points|XPHB} równą wyrzuconej liczbie plus twój modyfikator Kondycji.",
+          "Raz na turę, gdy trafisz rzutem ataku stwora {@status Bloodied|XPHB}, który nie jest Konstruktem ani Nieumarłym, możesz zużyć {@variantrule Hit Point Dice|XPHB|Kość Wytrzymałości}, rzucić nią i odzyskać liczbę {@variantrule Hit Points|XPHB} równą wyrzuconej liczbie plus twój modyfikator Kondycji.",
           "Możesz użyć tej cechy liczbę razy równą twojej {@variantrule Proficiency|XPHB|Premii Biegłości}, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz {@variantrule Long Rest|XPHB}."
         ]
       }
@@ -273,7 +273,7 @@
         "type": "entries",
         "name": "Dalekie Strzały",
         "entries": [
-          "Atakowanie na dalekim dystansie nie nakłada {@variantrule Disadvantage|XPHB} na twoje rzuty na atak bronią z właściwością {@itemProperty T|XPHB|Rzucana}."
+          "Atakowanie na dalekim dystansie nie nakłada {@variantrule Disadvantage|XPHB} na twoje rzuty ataku bronią z właściwością {@itemProperty T|XPHB|Rzucana}."
         ]
       }
     ],
@@ -324,7 +324,7 @@
         "type": "entries",
         "name": "Moc z Bólu",
         "entries": [
-          "Raz na turę, gdy wykonujesz rzut na atak, będąc {@status Bloodied|XPHB}, możesz zadać celowi dodatkowe obrażenia równe twojej {@variantrule Proficiency|XPHB|Premii Biegłości}. Rodzaj dodatkowych obrażeń jest taki sam jak rodzaj obrażeń ataku."
+          "Raz na turę, gdy wykonujesz rzut ataku, będąc {@status Bloodied|XPHB}, możesz zadać celowi dodatkowe obrażenia równe twojej {@variantrule Proficiency|XPHB|Premii Biegłości}. Rodzaj dodatkowych obrażeń jest taki sam jak rodzaj obrażeń ataku."
         ]
       }
     ],
@@ -361,7 +361,7 @@
         "type": "entries",
         "name": "Niezrównany Cel",
         "entries": [
-          "Gdy chybisz rzutem na atak, możesz zamiast tego trafić. Gdy raz użyjesz tej korzyści, nie możesz jej użyć ponownie do początku swojej następnej tury."
+          "Gdy chybisz rzutem ataku, możesz zamiast tego trafić. Gdy raz użyjesz tej korzyści, nie możesz jej użyć ponownie do początku swojej następnej tury."
         ]
       }
     ],
@@ -376,7 +376,7 @@
         "type": "entries",
         "name": "Przebiegły Mówca",
         "entries": [
-          "Nie masz {@variantrule Disadvantage|XPHB} na testach zdolności mających wpłynąć na stwory {@variantrule Hostile [Attitude]|XPHB|Wrogo Nastawione}."
+          "Nie masz {@variantrule Disadvantage|XPHB} na testach cechy mających wpłynąć na stwory {@variantrule Hostile [Attitude]|XPHB|Wrogo Nastawione}."
         ]
       },
       {
@@ -442,7 +442,7 @@
         "type": "entries",
         "name": "Przekierowanie Energii",
         "entries": [
-          "Gdy otrzymasz obrażenia jednego z rodzajów wybranych dla korzyści Odporności na Energię, możesz wykonać {@variantrule Reaction|XPHB}, by skierować obrażenia tego samego rodzaju w innego widocznego przez ciebie w promieniu 60 stóp stwora, który nie znajduje się za {@variantrule Cover|XPHB|Całkowitą Osłoną}. Jeśli to zrobisz, ten stwór musi zdać rzut obronny Zręczności ({@dc 8} plus twój modyfikator Kondycji i {@variantrule Proficiency|XPHB|Premia Biegłości}) albo otrzyma obrażenia równe {@dice 2d12} plus twój modyfikator Kondycji."
+          "Gdy otrzymasz obrażenia jednego z rodzajów wybranych dla korzyści Odporności na Energię, możesz wykonać {@variantrule Reaction|XPHB}, by skierować obrażenia tego samego rodzaju w innego widocznego przez ciebie w promieniu 60 stóp stwora, który nie znajduje się za {@variantrule Cover|XPHB|Pełną osłoną}. Jeśli to zrobisz, ten stwór musi zdać rzut obronny na Zręczność ({@dc 8} plus twój modyfikator Kondycji i {@variantrule Proficiency|XPHB|Premia Biegłości}) albo otrzyma obrażenia równe {@dice 2d12} plus twój modyfikator Kondycji."
         ]
       }
     ],
@@ -498,7 +498,7 @@
       "Zyskujesz następujące korzyści.",
       {
         "type": "entries",
-        "name": "Zmiennokształtny",
+        "name": "Zmiennokształtność",
         "entries": [
           "Możesz wykonać akcję {@action Magic|XPHB}, by przekształcić się w Zwierzę, humanoidalną istotę lub Monstrum o {@variantrule Challenge Rating|XPHB} nie wyższym niż 10. Gdy się przekształcasz, zyskujesz liczbę {@variantrule Temporary Hit Points|XPHB} równą {@variantrule Hit Points|XPHB} tej formy. Efekt przemiany trwa 1 godzinę i kończy się wcześniej, jeśli nie masz już {@variantrule Temporary Hit Points|XPHB} lub wykonasz akcję {@action Magic|XPHB}, by powrócić do swojej prawdziwej formy.",
           "Twoje statystyki gry zostają zastąpione kartą statystyk wybranej formy, ale zachowujesz swój typ stwora; nastawienie; osobowość; wartości Inteligencji, Mądrości i Charyzmy; {@variantrule Hit Points|XPHB}; {@variantrule Hit Point Dice|XPHB}; biegłości; oraz zdolność komunikowania się. Jeśli masz cechę Rzucanie Zaklęć lub Magię Paktu, zachowujesz ją również. Podczas przekształcania decydujesz, czy twoje wyposażenie spada na ziemię, czy zmienia rozmiar i kształt, by dopasować się do nowej formy, gdy w niej jesteś.",
@@ -554,14 +554,14 @@
         "type": "entries",
         "name": "Przełam Obrony",
         "entries": [
-          "Zadawane przez ciebie obrażenia Obuchowe, Kłute i Sieczne zawsze ignorują {@variantrule Resistance|XPHB}."
+          "Zadawane przez ciebie obrażenia obuchowe, Kłute i Sieczne zawsze ignorują {@variantrule Resistance|XPHB}."
         ]
       },
       {
         "type": "entries",
         "name": "Przytłaczające Uderzenie",
         "entries": [
-          "Gdy wyrzucisz 20 na {@dice d20} dla rzutu na atak, możesz zadać celowi dodatkowe obrażenia równe wartości zdolności zwiększonej tym atutem. Rodzaj dodatkowych obrażeń jest taki sam jak rodzaj obrażeń ataku."
+          "Gdy wyrzucisz 20 na {@dice d20} dla rzutu ataku, możesz zadać celowi dodatkowe obrażenia równe wartości cech zwiększonej tym atutem. Rodzaj dodatkowych obrażeń jest taki sam jak rodzaj obrażeń ataku."
         ]
       }
     ],
@@ -598,7 +598,7 @@
         "type": "entries",
         "name": "Gazowa Forma",
         "entries": [
-          "Jeśli spadniesz do 0 {@variantrule Hit Points|XPHB}, ale nie zostaniesz zabity od razu, możesz zamiast tego spaść do 1 {@variantrule Hit Points|XPHB|Punktu Wytrzymałości} i rzucić {@spell Gaseous Form|XPHB} bez wydawania miejsca zaklęcia (bez wymaganej akcji). Gdy rzucasz to zaklęcie w ten sposób, możesz obrać za cel tylko siebie, twoja {@variantrule Fly Speed|XPHB} wynosi 20 stóp, a odzyskujesz 10 {@variantrule Hit Points|XPHB} na początku każdej swojej tury przez czas działania zaklęcia. Zdolnością czarodziejską tego zaklęcia jest zdolność zwiększona tym atutem.",
+          "Jeśli spadniesz do 0 {@variantrule Hit Points|XPHB}, ale nie zostaniesz zabity od razu, możesz zamiast tego spaść do 1 {@variantrule Hit Points|XPHB|Punktu Wytrzymałości} i rzucić {@spell Gaseous Form|XPHB} bez wydawania miejsca zaklęcia (bez wymaganej akcji). Gdy rzucasz to zaklęcie w ten sposób, możesz obrać za cel tylko siebie, twoja {@variantrule Fly Speed|XPHB} wynosi 20 stóp, a odzyskujesz 10 {@variantrule Hit Points|XPHB} na początku każdej swojej tury przez czas działania zaklęcia. Zdolnością czarodziejską tego zaklęcia jest cecha zwiększona tym atutem.",
           "Gdy raz użyjesz tej korzyści, nie możesz jej użyć ponownie, dopóki nie ukończysz {@variantrule Long Rest|XPHB}."
         ]
       }
@@ -614,14 +614,14 @@
         "type": "entries",
         "name": "Antytoksyczność",
         "entries": [
-          "Masz {@variantrule Immunity|XPHB} na obrażenia Trucizną i stan {@condition Poisoned|XPHB}."
+          "Masz {@variantrule Immunity|XPHB} na obrażenia od trucizny i stan {@condition Poisoned|XPHB}."
         ]
       },
       {
         "type": "entries",
         "name": "Doskonały Truciciel",
         "entries": [
-          "Raz na turę, gdy rzucasz kośćmi, by określić obrażenia Trucizną otrzymywane przez stwora od twojego ataku, zaklęcia lub cechy, możesz zamiast tego użyć najwyższej możliwej wartości dla każdej kości."
+          "Raz na turę, gdy rzucasz kośćmi, by określić obrażenia od trucizny otrzymywane przez stwora od twojego ataku, zaklęcia lub cechy, możesz zamiast tego użyć najwyższej możliwej wartości dla każdej kości."
         ]
       }
     ],
@@ -681,7 +681,7 @@
         "type": "entries",
         "name": "Aberracyjna Magia",
         "entries": [
-          "Wybierz zaklęcie poziomu 8 lub niższego z {@filter listy zaklęć Czarodzieja Wrodzonego|spells|class=Sorcerer|level=0;1;2;3;4;5;6;7;8} lub zaklęcie z tabeli Zaklęcia Znaku Siberys (tabela zawiera sugestie znaków, jeśli chcesz powiązać zaklęcie z jednym z nich). Zawsze masz przygotowane to zaklęcie. Możesz rzucić je raz bez miejsca zaklęcia ani składników zaklęcia, a odzyskujesz zdolność rzucania go w ten sposób, gdy ukończysz {@variantrule Short Rest|XPHB|Krótki} lub {@variantrule Long Rest|XPHB}. Możesz też rzucić to zaklęcie, wykorzystując dowolne posiadane miejsca zaklęć odpowiedniego poziomu. Inteligencja, Mądrość lub Charyzma jest twoją zdolnością czarodziejską dla tego zaklęcia (wybierz, gdy zyskasz ten atut).",
+          "Wybierz zaklęcie poziomu 8 lub niższego z {@filter listy zaklęć Zaklinacza|spells|class=Sorcerer|level=0;1;2;3;4;5;6;7;8} lub zaklęcie z tabeli Zaklęcia Znaku Siberys (tabela zawiera sugestie znaków, jeśli chcesz powiązać zaklęcie z jednym z nich). Zawsze masz przygotowane to zaklęcie. Możesz rzucić je raz bez miejsca zaklęcia ani składników zaklęcia, a odzyskujesz zdolność rzucania go w ten sposób, gdy ukończysz {@variantrule Short Rest|XPHB|Krótki} lub {@variantrule Long Rest|XPHB}. Możesz też rzucić to zaklęcie, wykorzystując dowolne posiadane miejsca zaklęć odpowiedniego poziomu. Inteligencja, Mądrość lub Charyzma jest twoją zdolnością czarodziejską dla tego zaklęcia (wybierz, gdy zyskasz ten atut).",
           {
             "type": "table",
             "caption": "Zaklęcia Znaku Siberys",
@@ -844,7 +844,7 @@
         "type": "entries",
         "name": "Uciekajcie, Głupcy!",
         "entries": [
-          "Gdy stwór ze stanem {@condition Frightened|XPHB} rozpocznie swoją turę w promieniu 60 stóp od ciebie, możesz wykonać {@variantrule Reaction|XPHB}, by rozniecić jego przerażenie, o ile widzisz stwora, a on nie znajduje się za {@variantrule Cover|XPHB|Całkowitą Osłoną}. Jeśli to zrobisz, stwór musi zdać rzut obronny Mądrości (KT 8 plus twój modyfikator Charyzmy i twoja {@variantrule Proficiency|XPHB|Premia Biegłości}) albo wykorzysta swoją turę na oddalanie się od ciebie najszybszym dostępnym sposobem. Gdy raz użyjesz tej korzyści, nie możesz jej użyć ponownie, dopóki nie ukończysz {@variantrule Short Rest|XPHB|Krótkiego} lub {@variantrule Long Rest|XPHB}."
+          "Gdy stwór ze stanem {@condition Frightened|XPHB} rozpocznie swoją turę w promieniu 60 stóp od ciebie, możesz wykonać {@variantrule Reaction|XPHB}, by rozniecić jego przerażenie, o ile widzisz stwora, a on nie znajduje się za {@variantrule Cover|XPHB|Pełną osłoną}. Jeśli to zrobisz, stwór musi zdać rzut obronny na Mądrość (ST 8 plus twój modyfikator Charyzmy i twoja {@variantrule Proficiency|XPHB|Premia Biegłości}) albo wykorzysta swoją turę na oddalanie się od ciebie najszybszym dostępnym sposobem. Gdy raz użyjesz tej korzyści, nie możesz jej użyć ponownie, dopóki nie ukończysz {@variantrule Short Rest|XPHB|Krótkiego} lub {@variantrule Long Rest|XPHB}."
         ]
       },
       {
@@ -915,7 +915,7 @@
       },
       {
         "type": "entries",
-        "name": "Cienista Forma",
+        "name": "Cienista Postać",
         "entries": [
           "Będąc w {@variantrule Dim Light|XPHB} lub {@variantrule Darkness|XPHB}, masz {@variantrule Resistance|XPHB} na wszystkie obrażenia poza Psychicznymi i Promieniste."
         ]
@@ -932,7 +932,7 @@
         "type": "entries",
         "name": "Odporność Grobu",
         "entries": [
-          "Masz {@variantrule Resistance|XPHB} na obrażenia Zimnem i obrażenia Nekrotyczne."
+          "Masz {@variantrule Resistance|XPHB} na obrażenia od zimna i obrażenia nekrotyczne."
         ]
       },
       {
@@ -1014,7 +1014,7 @@
         "type": "entries",
         "name": "Atak z Szarży",
         "entries": [
-          "Jeśli przemieścisz się co najmniej 10 stóp po linii prostej w kierunku celu bezpośrednio przed trafieniem go rzutem na atak wręcz jako część akcji {@action Attack|XPHB}, wybierz jeden z następujących efektów: zyskaj premię {@dice 1d8} do rzutu na obrażenia ataku, albo odepchnij cel o maksymalnie 10 stóp, jeśli jest nie więcej niż o jeden rozmiar większy od ciebie. Możesz użyć tej korzyści tylko raz w każdej swojej turze."
+          "Jeśli przemieścisz się co najmniej 10 stóp po linii prostej w kierunku celu bezpośrednio przed trafieniem go rzutem ataku wręcz jako część akcji {@action Attack|XPHB}, wybierz jeden z następujących efektów: zyskaj premię {@dice 1d8} do rzutu na obrażenia ataku, albo odepchnij cel o maksymalnie 10 stóp, jeśli jest nie więcej niż o jeden rozmiar większy od ciebie. Możesz użyć tej korzyści tylko raz w każdej swojej turze."
         ]
       }
     ],
@@ -1081,7 +1081,7 @@
         "type": "entries",
         "name": "Powstań, Mgło",
         "entries": [
-          "Zawsze masz przygotowane zaklęcie {@spell Fog Cloud|XPHB}. Możesz rzucić je bez miejsca zaklęcia, a musisz ukończyć {@variantrule Long Rest|XPHB}, zanim będziesz mógł ponownie rzucić je w ten sposób. Możesz też rzucić je, wykorzystując posiadane miejsca zaklęć odpowiedniego poziomu. Twoją zdolnością czarodziejską dla tego zaklęcia jest zdolność zwiększona tym atutem."
+          "Zawsze masz przygotowane zaklęcie {@spell Fog Cloud|XPHB}. Możesz rzucić je bez miejsca zaklęcia, a musisz ukończyć {@variantrule Long Rest|XPHB}, zanim będziesz mógł ponownie rzucić je w ten sposób. Możesz też rzucić je, wykorzystując posiadane miejsca zaklęć odpowiedniego poziomu. Twoją zdolnością czarodziejską dla tego zaklęcia jest cecha zwiększona tym atutem."
         ]
       },
       {
@@ -1122,7 +1122,7 @@
                 "rows": [
                   [
                     "1",
-                    "{@b Bitewny Szał.} Wybrany przez ciebie widoczny stwór wypełnia się nieopanowaną furią. Ma przewagę na rzutach na atak i utrudnienie na testach zdolności"
+                    "{@b Bitewny Szał.} Wybrany przez ciebie widoczny stwór wypełnia się nieopanowaną furią. Ma przewagę na rzutach ataku i utrudnienie na testach cechy"
                   ],
                   [
                     "2",
@@ -1130,11 +1130,11 @@
                   ],
                   [
                     "3",
-                    "{@b Nieskrępowany.} Gdy się poruszasz, możesz wykorzystać część lub całość swojej prędkości marszu, by teleportować się raz, wraz z całym noszonym lub niesionym wyposażeniem, na odległość wykorzystanego dystansu do widocznej przez ciebie wolnej przestrzeni"
+                    "{@b Nieskrępowany.} gdy się poruszasz, możesz wykorzystać część lub całość swojej prędkości marszu, by teleportować się raz, wraz z całym noszonym lub niesionym wyposażeniem, na odległość wykorzystanego dystansu do widocznej przez ciebie wolnej przestrzeni"
                   ],
                   [
                     "4",
-                    "{@b Zawodzące Wichry.} Wichry wirują w 15-stopowej promienia kuli wyśrodkowanej na tobie. Ty i wszelkie inne stwory w tym obszarze macie utrudnienie na rzutach obronnych Mądrości"
+                    "{@b Zawodzące Wichry.} Wichry wirują w 15-stopowej promienia kuli wyśrodkowanej na tobie. Ty i wszelkie inne stwory w tym obszarze macie utrudnienie na rzutach obronnych na Mądrość"
                   ]
                 ]
               }
@@ -1154,14 +1154,14 @@
         "type": "entries",
         "name": "Sztuczka",
         "entries": [
-          "Uczysz się sztuczki {@spell Ray of Frost|XPHB}. Jeśli już ją znasz, uczysz się innej wybranej przez ciebie sztuczki Czarodzieja. Zdolnością czarodziejską zaklęcia jest zdolność zwiększona tym atutem."
+          "Uczysz się sztuczki {@spell Ray of Frost|XPHB}. Jeśli już ją znasz, uczysz się innej wybranej przez ciebie sztuczki Czarodzieja. Zdolnością czarodziejską zaklęcia jest cecha zwiększona tym atutem."
         ]
       },
       {
         "type": "entries",
         "name": "Odmrożenie",
         "entries": [
-          "Raz na turę, gdy trafisz stwora rzutem na atak i zadasz obrażenia Zimnem, możesz tymczasowo osłabić obronę stwora. Stwór odejmuje {@dice 1d4} od następnego rzutu obronnego, który wykona przed końcem twojej następnej tury."
+          "Raz na turę, gdy trafisz stwora rzutem ataku i zadasz obrażenia od zimna, możesz tymczasowo osłabić obronę stwora. Stwór odejmuje {@dice 1d4} od następnego rzutu obronnego, który wykona przed końcem twojej następnej tury."
         ]
       }
     ],
@@ -1169,7 +1169,7 @@
     "category": "Ogólny"
   },
   "crafter": {
-    "name": "Rzemieślnik",
+    "name": "Wytwórca",
     "entries": [
       "Zyskujesz następujące korzyści.",
       {
@@ -1258,14 +1258,14 @@
         "type": "entries",
         "name": "Strzelanie w Zwarciu",
         "entries": [
-          "Znajdowanie się w promieniu 5 stóp od wroga nie nakłada {@variantrule Disadvantage|XPHB} na twoje rzuty na atak kuszami."
+          "Znajdowanie się w promieniu 5 stóp od wroga nie nakłada {@variantrule Disadvantage|XPHB} na twoje rzuty ataku kuszami."
         ]
       },
       {
         "type": "entries",
         "name": "Walka Dwiema Broniami",
         "entries": [
-          "Gdy wykonujesz dodatkowy atak z właściwości {@itemProperty L|XPHB|Lekka}, możesz dodać swój modyfikator zdolności do obrażeń dodatkowego ataku, jeśli ten atak jest wykonany kuszą z właściwością {@itemProperty L|XPHB|Lekka}, a jeszcze nie dodajesz tego modyfikatora do obrażeń."
+          "Gdy wykonujesz dodatkowy atak z właściwości {@itemProperty L|XPHB|Lekka}, możesz dodać swój modyfikator cechy do obrażeń dodatkowego ataku, jeśli ten atak jest wykonany kuszą z właściwością {@itemProperty L|XPHB|Lekka}, a jeszcze nie dodajesz tego modyfikatora do obrażeń."
         ]
       }
     ],
@@ -1280,14 +1280,14 @@
         "type": "entries",
         "name": "Odepchnięcie",
         "entries": [
-          "Raz na turę, gdy trafisz stwora atakiem zadającym obrażenia Obuchowe, możesz przesunąć go o 5 stóp do wolnej przestrzeni, jeśli cel jest nie więcej niż o jeden rozmiar większy od ciebie."
+          "Raz na turę, gdy trafisz stwora atakiem zadającym obrażenia obuchowe, możesz przesunąć go o 5 stóp do wolnej przestrzeni, jeśli cel jest nie więcej niż o jeden rozmiar większy od ciebie."
         ]
       },
       {
         "type": "entries",
         "name": "Wzmocnione Trafienie Krytyczne",
         "entries": [
-          "Gdy zadasz {@variantrule Critical Hit|XPHB} zadające obrażenia Obuchowe stworowi, rzuty na atak przeciwko temu stworowi mają {@variantrule Advantage|XPHB} do początku twojej następnej tury."
+          "Gdy zadasz {@variantrule Critical Hit|XPHB} zadające obrażenia obuchowe stworowi, rzuty ataku przeciwko temu stworowi mają {@variantrule Advantage|XPHB} do początku twojej następnej tury."
         ]
       }
     ],
@@ -1309,7 +1309,7 @@
         "type": "entries",
         "name": "Groza Smoka",
         "entries": [
-          "Możesz wykonać akcję {@action Magic|XPHB}, by wzbudzić grozę w widocznym przez ciebie w promieniu 30 stóp stworze. Cel musi zdać rzut obronny Mądrości (KT 8 plus twój modyfikator Mądrości i {@variantrule Proficiency|XPHB|Premia Biegłości}) albo otrzyma stan {@condition Frightened|XPHB} do końca twojej następnej tury. Jeśli cel zda rzut lub gdy efekt się na nim skończy, cel jest odporny na ten efekt przez 24 godziny."
+          "Możesz wykonać akcję {@action Magic|XPHB}, by wzbudzić grozę w widocznym przez ciebie w promieniu 30 stóp stworze. Cel musi zdać rzut obronny na Mądrość (ST 8 plus twój modyfikator Mądrości i {@variantrule Proficiency|XPHB|Premia Biegłości}) albo otrzyma stan {@condition Frightened|XPHB} do końca twojej następnej tury. Jeśli cel zda rzut lub gdy efekt się na nim skończy, cel jest niewrażliwy na ten efekt przez 24 godziny."
         ]
       },
       {
@@ -1354,7 +1354,7 @@
         "type": "entries",
         "name": "Zahartowane Ciało",
         "entries": [
-          "Natychmiast po otrzymaniu obrażeń Obuchowych, Kłutych lub Siecznych, możesz wykonać {@variantrule Reaction|XPHB}, by zyskać {@variantrule Resistance|XPHB} na obrażenia Obuchowe, Kłute i Sieczne do początku swojej następnej tury. Gdy raz użyjesz tej korzyści, nie możesz jej użyć ponownie, dopóki nie ukończysz {@variantrule Short Rest|XPHB|Krótkiego} lub {@variantrule Long Rest|XPHB}."
+          "Natychmiast po otrzymaniu obrażeń obuchowych, Kłutych lub Siecznych, możesz wykonać {@variantrule Reaction|XPHB}, by zyskać {@variantrule Resistance|XPHB} na obrażenia obuchowe, Kłute i Sieczne do początku swojej następnej tury. Gdy raz użyjesz tej korzyści, nie możesz jej użyć ponownie, dopóki nie ukończysz {@variantrule Short Rest|XPHB|Krótkiego} lub {@variantrule Long Rest|XPHB}."
         ]
       }
     ],
@@ -1368,7 +1368,7 @@
       {
         "type": "list",
         "items": [
-          "Zamiast wydychać niszczycielską energię, możesz zużyć użycie swojej cechy Broń Oddechowa, by ryknąć, zmuszając każdego wybranego przez ciebie stwora w promieniu 30 stóp od siebie do wykonania rzutu obronnego Mądrości ({@dc 8} + twoja premia biegłości + twój modyfikator Charyzmy). Cel automatycznie zdaje rzut, jeśli nie może cię usłyszeć ani zobaczyć. Przy nieudanym rzucie cel otrzymuje stan {@condition frightened} wobec ciebie na 1 minutę. Jeśli {@condition frightened} cel otrzyma jakiekolwiek obrażenia, może powtórzyć rzut obronny, kończąc efekt na sobie w przypadku sukcesu."
+          "Zamiast wydychać niszczycielską energię, możesz zużyć użycie swojej cechy Broń Oddechowa, by ryknąć, zmuszając każdego wybranego przez ciebie stwora w promieniu 30 stóp od siebie do wykonania rzutu obronnego na Mądrość ({@dc 8} + twoja premia biegłości + twój modyfikator Charyzmy). Cel automatycznie zdaje rzut, jeśli nie może cię usłyszeć ani zobaczyć. Przy nieudanym rzucie cel otrzymuje stan {@condition frightened} wobec ciebie na 1 minutę. Jeśli {@condition frightened} cel otrzyma jakiekolwiek obrażenia, może powtórzyć rzut obronny, kończąc efekt na sobie w przypadku sukcesu."
         ]
       }
     ],
@@ -1436,7 +1436,7 @@
         "type": "entries",
         "name": "Wzmocniona Walka Dwiema Broniami",
         "entries": [
-          "Gdy wykonujesz akcję {@action Attack|XPHB} w swojej turze i atakujesz bronią z właściwością {@itemProperty L|XPHB|Lekka}, możesz wykonać jeden dodatkowy atak jako {@variantrule Bonus Action|XPHB} później w tej samej turze inną bronią, która musi być bronią Wręcz bez właściwości {@itemProperty 2H|XPHB|Dwuręczna}. Nie dodajesz swojego modyfikatora zdolności do obrażeń dodatkowego ataku, chyba że ten modyfikator jest ujemny."
+          "Gdy wykonujesz akcję {@action Attack|XPHB} w swojej turze i atakujesz bronią z właściwością {@itemProperty L|XPHB|Lekka}, możesz wykonać jeden dodatkowy atak jako {@variantrule Bonus Action|XPHB} później w tej samej turze inną bronią, która musi być bronią Wręcz bez właściwości {@itemProperty 2H|XPHB|Dwuręczna}. Nie dodajesz swojego modyfikatora cechy do obrażeń dodatkowego ataku, chyba że ten modyfikator jest ujemny."
         ]
       },
       {
@@ -1483,7 +1483,7 @@
         "type": "entries",
         "name": "Przekorna Śmierć",
         "entries": [
-          "Masz {@variantrule Advantage|XPHB} na {@variantrule Death Saving Throw|XPHB|Rzutach Obronnych przed Śmiercią}."
+          "Masz {@variantrule Advantage|XPHB} na {@variantrule Death Saving Throw|XPHB|rzutach przeciw śmierci}."
         ]
       },
       {
@@ -1534,7 +1534,7 @@
         "type": "entries",
         "name": "Natrętne Echa",
         "entries": [
-          "Natychmiast po wykonaniu {@variantrule D20 Test|XPHB} i wyrzuceniu 1 na {@dice d20}, wspomnienia i doznania z innego życia twojej duszy grożą, że cię przytłoczą. Wykonaj rzut obronny Kondycji (KT 13 plus twoja {@variantrule Proficiency|XPHB|Premia Biegłości}). Przy nieudanym rzucie masz stan {@condition Incapacitated|XPHB} do końca swojej następnej tury. Będąc w ten sposób {@condition Incapacitated|XPHB}, twoja {@variantrule Speed|XPHB} jest zmniejszona o połowę."
+          "Natychmiast po wykonaniu {@variantrule D20 Test|XPHB} i wyrzuceniu 1 na {@dice d20}, wspomnienia i doznania z innego życia twojej duszy grożą, że cię przytłoczą. Wykonaj rzut obronny na Kondycję (ST 13 plus twoja {@variantrule Proficiency|XPHB|Premia Biegłości}). Przy nieudanym rzucie masz stan {@condition Incapacitated|XPHB} do końca swojej następnej tury. Będąc w ten sposób {@condition Incapacitated|XPHB}, twoja {@variantrule Speed|XPHB} jest zmniejszona o połowę."
         ]
       }
     ],
@@ -1542,7 +1542,7 @@
     "prerequisite": ""
   },
   "eldritch-adept": {
-    "name": "Adept Eldritch",
+    "name": "Mroczny Adept",
     "entries": [
       "Studiując okultystyczną wiedzę, uczysz się jednej wybranej przez ciebie opcji {@filter Inwokacji Eldritch|optionalfeatures|Feature Type=EI} z klasy czarownika. Twoją zdolnością czarodziejską dla inwokacji jest Inteligencja, Mądrość lub Charyzma (wybierz, gdy wybierasz ten atut). Jeśli inwokacja ma jakikolwiek warunek wstępny, możesz wybrać tę inwokację tylko wtedy, gdy jesteś czarownikiem spełniającym ten warunek wstępny.",
       "Ilekroć zdobędziesz poziom, możesz zastąpić inwokację inną z klasy czarownika."
@@ -1595,7 +1595,7 @@
   "ember-of-the-fire-giant": {
     "name": "Żar Ognistego Olbrzyma",
     "entries": [
-      "Przejawiłeś ognistą walkę charakterystyczną dla ognistych olbrzymów, dającą ci następujące korzyści:",
+      "Przejawiłeś ognistą walkę charakterystyczną dla Ognistych Olbrzymów, dającą ci następujące korzyści:",
       {
         "type": "list",
         "style": "list-hang-notitle",
@@ -1604,14 +1604,14 @@
             "type": "item",
             "name": "Zrodzony z Płomienia",
             "entries": [
-              "Masz odporność na obrażenia ogniem."
+              "Masz odporność na obrażenia od ognia."
             ]
           },
           {
             "type": "item",
             "name": "Palący Zapłon",
             "entries": [
-              "Kiedy w swojej turze wykonasz akcję {@action Attack}, możesz zastąpić pojedynczy atak magicznym wybuchem płomieni.Każde wybrane przez ciebie stworzenie w sferze o promieniu 5 stóp, którego środkiem jest ty, musisz wykonać rzut obronny na Zręczność (ST wynosi 8 + twoja premia do biegłości + modyfikator zdolności zwiększonej przez ten atut).W przypadku nieudanego rzutu obronnego, istota otrzymuje obrażenia od ognia równe {@damage 1d8} + twoja premia do biegłości i pozostaje oślepiona do początku twojej następnej tury.Po udanym rzucie obronnym stworzenie otrzymuje tylko o połowę mniejsze obrażenia.Możesz użyć Płonącego Zapłonu tyle razy, ile wynosi twoja premia za biegłość (ale nie częściej niż raz na turę), a wszystkie wykorzystane użycia odzyskujesz po zakończeniu długiego odpoczynku."
+              "Kiedy w swojej turze wykonasz akcję {@action Attack}, możesz zastąpić pojedynczy atak magicznym wybuchem płomieni. Każde wybrane przez ciebie stworzenie w sferze o promieniu 5 stóp, którego środkiem jest ty, musisz wykonać rzut obronny na Zręczność (ST wynosi 8 + twoja premia biegłości + modyfikator cechy zwiększonej przez ten atut).W przypadku nieudanego rzutu obronnego, istota otrzymuje obrażenia od ognia równe {@damage 1d8} + twoja premia biegłości i pozostaje oślepiona do początku twojej następnej tury. Po udanym rzucie obronnym stworzenie otrzymuje tylko o połowę mniejsze obrażenia. Możesz użyć Płonącego Zapłonu tyle razy, ile wynosi twoja premia biegłości (ale nie częściej niż raz na turę), a wszystkie wykorzystane użycia odzyskujesz po zakończeniu długiego odpoczynku."
             ]
           }
         ]
@@ -1650,14 +1650,14 @@
         "type": "entries",
         "name": "Przyjaciel Zwierząt",
         "entries": [
-          "Masz {@variantrule Advantage|XPHB} na testach zdolności podczas wykonywania akcji {@action Influence|XPHB} ze Zwierzętami."
+          "Masz {@variantrule Advantage|XPHB} na testach cechy podczas wykonywania akcji {@action Influence|XPHB} ze Zwierzętami."
         ]
       },
       {
         "type": "entries",
         "name": "Dwa Serca, Jeden Umysł",
         "entries": [
-          "Zawsze masz przygotowane zaklęcie {@spell Beast Sense|XPHB}. Możesz rzucić je raz bez miejsca zaklęcia, a odzyskujesz zdolność rzucania go w ten sposób, gdy ukończysz {@variantrule Long Rest|XPHB}. Gdy rzucasz je bez miejsca zaklęcia, wykorzystując tę cechę, nie wymaga ono {@status Concentration|XPHB}. Możesz też rzucić to zaklęcie, wykorzystując dowolne posiadane miejsca zaklęć odpowiedniego poziomu. Zdolnością czarodziejską zaklęcia jest zdolność zwiększona tym atutem."
+          "Zawsze masz przygotowane zaklęcie {@spell Beast Sense|XPHB}. Możesz rzucić je raz bez miejsca zaklęcia, a odzyskujesz zdolność rzucania go w ten sposób, gdy ukończysz {@variantrule Long Rest|XPHB}. Gdy rzucasz je bez miejsca zaklęcia, wykorzystując tę cechę, nie wymaga ono {@status Concentration|XPHB}. Możesz też rzucić to zaklęcie, wykorzystując dowolne posiadane miejsca zaklęć odpowiedniego poziomu. Zdolnością czarodziejską zaklęcia jest cecha zwiększona tym atutem."
         ]
       }
     ],
@@ -1671,7 +1671,7 @@
       {
         "type": "list",
         "items": [
-          "Natychmiast po otrzymaniu obrażeń, możesz wykorzystać reakcję, by magicznie stać się {@condition invisible} do końca swojej następnej tury lub dopóki nie zaatakujesz, nie zadasz obrażeń, lub nie zmusisz kogoś do wykonania rzutu obronnego. Gdy raz użyjesz tej zdolności, nie możesz jej użyć ponownie, dopóki nie ukończysz krótkiego lub długiego odpoczynku."
+          "Natychmiast po otrzymaniu obrażeń, możesz wykorzystać reakcję, by magicznie stać się {@condition invisible||niewidzialnym} do końca swojej następnej tury lub dopóki nie zaatakujesz, nie zadasz obrażeń, lub nie zmusisz kogoś do wykonania rzutu obronnego. Gdy raz użyjesz tej zdolności, nie możesz jej użyć ponownie, dopóki nie ukończysz krótkiego lub długiego odpoczynku."
         ]
       }
     ],
@@ -1693,7 +1693,7 @@
         "type": "entries",
         "name": "Oszałamiające Uderzenie",
         "entries": [
-          "Gdy trafisz stwora rzutem na atak, możesz spróbować go oszołomić. Cel musi zdać rzut obronny Mądrości (KT 8 plus modyfikator zdolności zwiększonej tym atutem i twoja {@variantrule Proficiency|XPHB|Premia Biegłości}) albo będzie mieć {@variantrule Disadvantage|XPHB} na rzutach obronnych do końca twojej następnej tury.",
+          "Gdy trafisz stwora rzutem ataku, możesz spróbować go oszołomić. Cel musi zdać rzut obronny na Mądrość (ST 8 plus modyfikator cechy zwiększonej tym atutem i twoja {@variantrule Proficiency|XPHB|Premia Biegłości}) albo będzie mieć {@variantrule Disadvantage|XPHB} na rzutach obronnych do końca twojej następnej tury.",
           "Możesz użyć tej korzyści liczbę razy równą twojej {@variantrule Proficiency|XPHB|Premii Biegłości}, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz {@variantrule Long Rest|XPHB}."
         ]
       }
@@ -1723,7 +1723,7 @@
       {
         "type": "list",
         "items": [
-          "Uczysz się zaklęcia {@spell misty step} oraz jednego wybranego przez ciebie {@filter zaklęcia poziomu 1|spells|level=1|school=E;D}. {@filter Zaklęcie poziomu 1|spells|level=1|school=E;D} musi być ze szkoły magii wróżbiarstwa lub oczarowania. Możesz rzucić każde z tych zaklęć bez zużywania miejsca zaklęcia. Gdy raz rzucisz jedno z tych zaklęć w ten sposób, nie możesz ponownie rzucić go w ten sposób, dopóki nie ukończysz długiego odpoczynku. Możesz też rzucić te zaklęcia, wykorzystując posiadane miejsca zaklęć odpowiedniego poziomu. Zdolnością czarodziejską tych zaklęć jest zdolność zwiększona tym atutem."
+          "Uczysz się zaklęcia {@spell misty step} oraz jednego wybranego przez ciebie {@filter zaklęcia poziomu 1|spells|level=1|school=E;D}. {@filter Zaklęcie poziomu 1|spells|level=1|school=E;D} musi być ze szkoły magii wróżbiarstwa lub oczarowania. Możesz rzucić każde z tych zaklęć bez zużywania miejsca zaklęcia. Gdy raz rzucisz jedno z tych zaklęć w ten sposób, nie możesz ponownie rzucić go w ten sposób, dopóki nie ukończysz długiego odpoczynku. Możesz też rzucić te zaklęcia, wykorzystując posiadane miejsca zaklęć odpowiedniego poziomu. Zdolnością czarodziejską tych zaklęć jest cecha zwiększona tym atutem."
         ]
       }
     ],
@@ -1738,7 +1738,7 @@
         "type": "entries",
         "name": "Wróżkowa Magia",
         "entries": [
-          "Wybierz jedno {@filter zaklęcie poziomu 1 ze szkoły Wróżbiarstwa lub Oczarowania|spells|level=1|school=E;D}. Zawsze masz przygotowane to zaklęcie oraz zaklęcie {@spell Misty Step|XPHB}. Możesz rzucić każde z tych zaklęć bez zużywania miejsca zaklęcia. Gdy raz rzucisz jedno z nich w ten sposób, nie możesz ponownie rzucić go w ten sposób, dopóki nie ukończysz {@variantrule Long Rest|XPHB}. Możesz też rzucić te zaklęcia, wykorzystując posiadane miejsca zaklęć odpowiedniego poziomu. Zdolnością czarodziejską tych zaklęć jest zdolność zwiększona tym atutem."
+          "Wybierz jedno {@filter zaklęcie poziomu 1 ze szkoły Wróżbiarstwa lub Oczarowania|spells|level=1|school=E;D}. Zawsze masz przygotowane to zaklęcie oraz zaklęcie {@spell Misty Step|XPHB}. Możesz rzucić każde z tych zaklęć bez zużywania miejsca zaklęcia. Gdy raz rzucisz jedno z nich w ten sposób, nie możesz ponownie rzucić go w ten sposób, dopóki nie ukończysz {@variantrule Long Rest|XPHB}. Możesz też rzucić te zaklęcia, wykorzystując posiadane miejsca zaklęć odpowiedniego poziomu. Zdolnością czarodziejską tych zaklęć jest cecha zwiększona tym atutem."
         ]
       }
     ],
@@ -1755,7 +1755,7 @@
     "name": "Adept Walki",
     "entries": [
       "Twój wojskowy trening pomógł ci wykształcić szczególny styl walki. W rezultacie uczysz się jednej wybranej przez ciebie opcji {@filter Stylu Walki|optionalfeatures|Feature Type=FS:F} z klasy wojownika. Jeśli masz już styl, wybrany musi być inny.",
-      "Ilekroć osiągniesz poziom przyznający cechę Poprawa Wartości Zdolności, możesz zastąpić styl walki tego atutu innym z klasy wojownika, którego nie posiadasz."
+      "Ilekroć osiągniesz poziom przyznający cechę Zwiększenie Wartości Cech, możesz zastąpić styl walki tego atutu innym z klasy wojownika, którego nie posiadasz."
     ],
     "category": "Atut",
     "prerequisite": ""
@@ -1767,8 +1767,8 @@
       {
         "type": "list",
         "items": [
-          "Gdy rzucasz obrażenia ogniem dla rzucanego przez ciebie zaklęcia, możesz przerzucić dowolny wynik 1 na kościach obrażeń ognia, ale musisz użyć nowego wyniku, nawet jeśli to znów 1.",
-          "Ilekroć rzucasz zaklęcie zadające obrażenia ogniem, możesz sprawić, że płomienie owiną cię do końca twojej następnej tury. Płomienie nie krzywdzą ciebie ani twojego mienia i rzucają jasne światło na 30 stóp oraz słabe światło na dodatkowe 30 stóp. Dopóki płomienie są obecne, każdy stwór w promieniu 5 stóp od ciebie, który trafi cię atakiem wręcz, otrzymuje {@damage 1d4} obrażeń ognia."
+          "Gdy rzucasz obrażenia od ognia dla rzucanego przez ciebie zaklęcia, możesz przerzucić dowolny wynik 1 na kościach obrażeń od ognia, ale musisz użyć nowego wyniku, nawet jeśli to znów 1.",
+          "Ilekroć rzucasz zaklęcie zadające obrażenia od ognia, możesz sprawić, że płomienie owiną cię do końca twojej następnej tury. Płomienie nie krzywdzą ciebie ani twojego mienia i rzucają jasne światło na 30 stóp oraz słabe światło na dodatkowe 30 stóp. Dopóki płomienie są obecne, każdy stwór w promieniu 5 stóp od ciebie, który trafi cię atakiem wręcz, otrzymuje {@damage 1d4} obrażeń od ognia."
         ]
       }
     ],
@@ -1776,9 +1776,9 @@
     "prerequisite": ""
   },
   "fury-of-the-frost-giant": {
-    "name": "Furia Lodowego Olbrzyma",
+    "name": "Furia Mroźnego Olbrzyma",
     "entries": [
-      "Przejawiłeś lodowatą potęgę charakterystyczną dla lodowych olbrzymów, dającą ci następujące korzyści:",
+      "Przejawiłeś lodowatą potęgę charakterystyczną dla Mroźnych Olbrzymów, dającą ci następujące korzyści:",
       {
         "type": "list",
         "style": "list-hang-notitle",
@@ -1787,14 +1787,14 @@
             "type": "item",
             "name": "Zrodzony z Lodu",
             "entries": [
-              "Masz odporność na obrażenia zimnem."
+              "Masz odporność na obrażenia od zimna."
             ]
           },
           {
             "type": "item",
             "name": "Mroźny Odwet",
             "entries": [
-              "Natychmiast po tym, jak widoczny przez ciebie w promieniu 30 stóp stwór trafi cię rzutem na atak i zada obrażenia, możesz wykorzystać swoją reakcję, by odpowiedzieć przywołanym wybuchem lodu. Stwór musi wykonać rzut obronny Kondycji (KT równa 8 + twoja premia biegłości + modyfikator zdolności zwiększonej tym atutem). Przy nieudanym rzucie stwór otrzymuje obrażenia zimnem równe {@damage 1d8} + twoja premia biegłości, a jego prędkość zostaje zredukowana do 0 do początku jego następnej tury. Możesz użyć tej reakcji liczbę razy równą twojej premii biegłości, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz długi odpoczynek."
+              "Natychmiast po tym, jak widoczny przez ciebie w promieniu 30 stóp stwór trafi cię rzutem ataku i zada obrażenia, możesz wykorzystać swoją reakcję, by odpowiedzieć przywołanym wybuchem lodu. Stwór musi wykonać rzut obronny na Kondycję (ST równa 8 + twoja premia biegłości + modyfikator cechy zwiększonej tym atutem). Przy nieudanym rzucie stwór otrzymuje obrażenia od zimna równe {@damage 1d8} + twoja premia biegłości, a jego prędkość zostaje zredukowana do 0 do początku jego następnej tury. Możesz użyć tej reakcji liczbę razy równą twojej premii biegłości, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz długi odpoczynek."
             ]
           }
         ]
@@ -1824,14 +1824,14 @@
         "type": "entries",
         "name": "Nieziemski Krzyk",
         "entries": [
-          "Gdy zostaniesz trafiony rzutem na atak, możesz wykonać {@variantrule Reaction|XPHB}, by skanalizować swoje nawiedzające duchy w ochronny, nieziemski krzyk. Możesz dodać swoją {@variantrule Proficiency|XPHB|Premię Biegłości} do swojej KP przeciwko temu atakowi, potencjalnie sprawiając, że cię nie trafi. Możesz użyć tej korzyści liczbę razy równą twojej {@variantrule Proficiency|XPHB|Premii Biegłości}, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz {@variantrule Long Rest|XPHB}."
+          "Gdy zostaniesz trafiony rzutem ataku, możesz wykonać {@variantrule Reaction|XPHB}, by skanalizować swoje nawiedzające duchy w ochronny, nieziemski krzyk. Możesz dodać swoją {@variantrule Proficiency|XPHB|Premię Biegłości} do swojej KP przeciwko temu atakowi, potencjalnie sprawiając, że cię nie trafi. Możesz użyć tej korzyści liczbę razy równą twojej {@variantrule Proficiency|XPHB|Premii Biegłości}, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz {@variantrule Long Rest|XPHB}."
         ]
       },
       {
         "type": "entries",
         "name": "Głosy Zza Grobu",
         "entries": [
-          "Natychmiast po wykonaniu {@variantrule D20 Test|XPHB} i wyrzuceniu 1 na {@dice d20}, nawiedzające głosy wznoszą się do upiornej głośności. Wykonaj rzut obronny Mądrości (KT 13 plus twoja {@variantrule Proficiency|XPHB|Premia Biegłości}). Przy nieudanym rzucie masz stan {@condition Deafened|XPHB} do końca swojej następnej tury. Będąc {@condition Deafened|XPHB}, masz {@variantrule Disadvantage|XPHB} na testach zdolności i rzutach na atak."
+          "Natychmiast po wykonaniu {@variantrule D20 Test|XPHB} i wyrzuceniu 1 na {@dice d20}, nawiedzające głosy wznoszą się do upiornej głośności. Wykonaj rzut obronny na Mądrość (ST 13 plus twoja {@variantrule Proficiency|XPHB|Premia Biegłości}). Przy nieudanym rzucie masz stan {@condition Deafened|XPHB} do końca swojej następnej tury. Będąc {@condition Deafened|XPHB}, masz {@variantrule Disadvantage|XPHB} na testach cechy i rzutach ataku."
         ]
       }
     ],
@@ -1846,7 +1846,7 @@
         "type": "entries",
         "name": "Magia Życzeń",
         "entries": [
-          "Jako akcję {@action Magic|XPHB}, możesz rzucić {@filter zaklęcie poziomu 1 wedle wyboru z listy zaklęć Czarodzieja Wrodzonego|spells|level=1|class=Sorcerer}, które ma czas rzucania równy akcji. Gdy raz użyjesz tej korzyści, nie możesz jej użyć ponownie, dopóki nie ukończysz {@variantrule Long Rest|XPHB}. Zdolnością czarodziejską zaklęcia jest zdolność zwiększona tym atutem.",
+          "Jako akcję {@action Magic|XPHB}, możesz rzucić {@filter zaklęcie poziomu 1 wedle wyboru z listy zaklęć Zaklinacza|spells|level=1|class=Sorcerer}, które ma czas rzucania równy akcji. Gdy raz użyjesz tej korzyści, nie możesz jej użyć ponownie, dopóki nie ukończysz {@variantrule Long Rest|XPHB}. Zdolnością czarodziejską zaklęcia jest cecha zwiększona tym atutem.",
           "Gdy osiągniesz poziom 11, zaklęcie rzucane tym atutem jest rzucane tak, jakby użyto miejsca zaklęcia poziomu 2.",
           "Gdy osiągniesz poziom 17, zaklęcie jest rzucane tak, jakby użyto miejsca zaklęcia poziomu 3."
         ]
@@ -1874,7 +1874,7 @@
             "type": "item",
             "name": "Reaktywna Odporność",
             "entries": [
-              "Gdy otrzymasz obrażenia kwasem, zimnem, ogniem, piorunem lub trucizną, możesz wykorzystać swoją reakcję, by nadać sobie odporność na te konkretne obrażenia. Możesz użyć tej reakcji liczbę razy równą twojej premii biegłości, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz długi odpoczynek."
+              "Gdy otrzymasz obrażenia od kwasu, zimnem, ogniem, piorunem lub trucizną, możesz wykorzystać swoją reakcję, by nadać sobie odporność na te konkretne obrażenia. Możesz użyć tej reakcji liczbę razy równą twojej premii biegłości, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz długi odpoczynek."
             ]
           }
         ]
@@ -1895,7 +1895,7 @@
             "type": "item",
             "name": "Telekinetyczny Odwet",
             "entries": [
-              "Gdy otrzymasz obrażenia od stwora w promieniu 10 stóp od ciebie, możesz wykorzystać swoją reakcję, by wyemanować telekinetyczną energię. Stwór, który zadał ci obrażenia, musi wykonać rzut obronny Siły (KT równa 8 + twoja premia biegłości + modyfikator zdolności zwiększonej tym atutem). Przy nieudanym rzucie stwór otrzymuje {@damage 2d8} obrażeń od mocy i zostaje odepchnięty o maksymalnie 10 stóp od ciebie. Przy udanym rzucie stwór otrzymuje połowę obrażeń i nie zostaje odepchnięty. Możesz użyć tej reakcji liczbę razy równą twojej premii biegłości, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz długi odpoczynek."
+              "Gdy otrzymasz obrażenia od stwora w promieniu 10 stóp od ciebie, możesz wykorzystać swoją reakcję, by wyemanować telekinetyczną energię. Stwór, który zadał ci obrażenia, musi wykonać rzut obronny na Siłę (ST równa 8 + twoja premia biegłości + modyfikator cechy zwiększonej tym atutem). Przy nieudanym rzucie stwór otrzymuje {@damage 2d8} obrażeń od mocy i zostaje odepchnięty o maksymalnie 10 stóp od ciebie. Przy udanym rzucie stwór otrzymuje połowę obrażeń i nie zostaje odepchnięty. Możesz użyć tej reakcji liczbę razy równą twojej premii biegłości, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz długi odpoczynek."
             ]
           }
         ]
@@ -1923,7 +1923,7 @@
             "type": "item",
             "name": "Ochronne Skrzydła",
             "entries": [
-              "Możesz przejawić ochronne skrzydła, które mogą osłonić ciebie lub innych. Gdy ty lub inny widoczny przez ciebie w promieniu 5 stóp stwór zostanie trafiony rzutem na atak, możesz wykorzystać swoją reakcję, by na chwilę przejawić widmowe skrzydła ze swoich pleców. Nadajesz premię do KP celu równą twojej premii biegłości przeciwko temu rzutowi na atak, potencjalnie sprawiając, że cię nie trafi. Możesz użyć tej reakcji liczbę razy równą twojej premii biegłości, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz długi odpoczynek."
+              "Możesz przejawić ochronne skrzydła, które mogą osłonić ciebie lub innych. Gdy ty lub inny widoczny przez ciebie w promieniu 5 stóp stwór zostanie trafiony rzutem ataku, możesz wykorzystać swoją reakcję, by na chwilę przejawić widmowe skrzydła ze swoich pleców. Nadajesz premię do KP celu równą twojej premii biegłości przeciwko temu rzutowi ataku, potencjalnie sprawiając, że cię nie trafi. Możesz użyć tej reakcji liczbę razy równą twojej premii biegłości, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz długi odpoczynek."
             ]
           }
         ]
@@ -1947,7 +1947,7 @@
         "type": "entries",
         "name": "Przewaga w Ataku",
         "entries": [
-          "Masz {@variantrule Advantage|XPHB} na rzutach na atak przeciwko stworowi {@condition Grappled|XPHB} przez ciebie."
+          "Masz {@variantrule Advantage|XPHB} na rzutach ataku przeciwko stworowi {@condition Grappled|XPHB} przez ciebie."
         ]
       },
       {
@@ -1982,7 +1982,7 @@
       },
       {
         "type": "entries",
-        "name": "Cięcie",
+        "name": "Rąbacz",
         "entries": [
           "Natychmiast po zadaniu {@variantrule Critical Hit|XPHB} bronią Wręcz lub zredukowaniu nią stwora do 0 {@variantrule Hit Points|XPHB}, możesz wykonać jeden atak tą samą bronią jako {@variantrule Bonus Action|XPHB}."
         ]
@@ -2092,7 +2092,7 @@
         "type": "entries",
         "name": "Ujarzmij Zwierzę",
         "entries": [
-          "Jako akcję {@action Magic|XPHB}, sprawujesz kontrolę nad jednym widocznym przez ciebie w promieniu 30 stóp Zwierzęciem lub Monstrum. Cel musi zdać rzut obronny Mądrości (KT 8 plus twój modyfikator Mądrości i {@variantrule Proficiency|XPHB|Premia Biegłości}) albo otrzyma stan {@condition Frightened|XPHB} do początku twojej następnej tury. Możesz użyć tej korzyści liczbę razy równą twojej {@variantrule Proficiency|XPHB|Premii Biegłości}, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz {@variantrule Long Rest|XPHB}."
+          "Jako akcję {@action Magic|XPHB}, sprawujesz kontrolę nad jednym widocznym przez ciebie w promieniu 30 stóp Zwierzęciem lub Monstrum. Cel musi zdać rzut obronny na Mądrość (ST 8 plus twój modyfikator Mądrości i {@variantrule Proficiency|XPHB|Premia Biegłości}) albo otrzyma stan {@condition Frightened|XPHB} do początku twojej następnej tury. Możesz użyć tej korzyści liczbę razy równą twojej {@variantrule Proficiency|XPHB|Premii Biegłości}, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz {@variantrule Long Rest|XPHB}."
         ]
       }
     ],
@@ -2314,7 +2314,7 @@
         "type": "entries",
         "name": "Ulepszona Osłona",
         "entries": [
-          "Gdy stwór wykona rzut na atak przeciwko tobie lub widocznemu przez ciebie w promieniu 30 stóp stworowi, możesz wykonać {@variantrule Reaction|XPHB}, by nałożyć {@variantrule Disadvantage|XPHB} na ten rzut. Możesz użyć tej korzyści liczbę razy równą twojej {@variantrule Proficiency|XPHB|Premii Biegłości}, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz {@variantrule Long Rest|XPHB}."
+          "Gdy stwór wykona rzut ataku przeciwko tobie lub widocznemu przez ciebie w promieniu 30 stóp stworowi, możesz wykonać {@variantrule Reaction|XPHB}, by nałożyć {@variantrule Disadvantage|XPHB} na ten rzut. Możesz użyć tej korzyści liczbę razy równą twojej {@variantrule Proficiency|XPHB|Premii Biegłości}, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz {@variantrule Long Rest|XPHB}."
         ]
       }
     ],
@@ -2324,7 +2324,7 @@
   "guile-of-the-cloud-giant": {
     "name": "Chytrość Chmurnego Olbrzyma",
     "entries": [
-      "Przejawiłeś mylącą magię charakterystyczną dla chmurnych olbrzymów, dającą ci następujące korzyści:",
+      "Przejawiłeś mylącą magię charakterystyczną dla Chmurnych Olbrzymów, dającą ci następujące korzyści:",
       {
         "type": "list",
         "style": "list-hang-notitle",
@@ -2333,7 +2333,7 @@
             "type": "item",
             "name": "Chmurna Ucieczka",
             "entries": [
-              "Gdy widoczny przez ciebie stwór trafi cię rzutem na atak, możesz wykorzystać swoją reakcję, by nadać sobie odporność na obrażenia tego ataku. Następnie teleportujesz się do widocznej przez ciebie wolnej przestrzeni w promieniu 30 stóp od siebie. Możesz użyć tej reakcji liczbę razy równą twojej premii biegłości, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz długi odpoczynek."
+              "Gdy widoczny przez ciebie stwór trafi cię rzutem ataku, możesz wykorzystać swoją reakcję, by nadać sobie odporność na obrażenia tego ataku. Następnie teleportujesz się do widocznej przez ciebie wolnej przestrzeni w promieniu 30 stóp od siebie. Możesz użyć tej reakcji liczbę razy równą twojej premii biegłości, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz długi odpoczynek."
             ]
           }
         ]
@@ -2349,9 +2349,9 @@
       {
         "type": "list",
         "items": [
-          "Zyskujesz biegłość w broni palnej (patrz \"{@variantrule Firearms|DMG}\" w Podręczniku Mistrza Podziemi).",
+          "Zyskujesz biegłość w broni palnej (patrz \"{@variantrule Firearms|DMG}\" w Przewodniku Mistrza Podziemi).",
           "Ignorujesz właściwość {@itemProperty LD|PHB|ładowanie} broni palnej.",
-          "Znajdowanie się w promieniu 5 stóp od wrogiego stwora nie nakłada utrudnienia na twoje rzuty na atak dystansowy."
+          "Znajdowanie się w promieniu 5 stóp od wrogiego stwora nie nakłada utrudnienia na twoje rzuty ataku dystansowy."
         ]
       }
     ],
@@ -2380,7 +2380,7 @@
         "type": "entries",
         "name": "Rozpraszająca Melodia",
         "entries": [
-          "Gdy wykonujesz akcję {@action Help|XPHB}, by wesprzeć rzut na atak sojusznika, rozpraszany przez ciebie wróg może znajdować się w promieniu 30 stóp od ciebie, zamiast w promieniu 5 stóp, o ile wróg może cię widzieć lub słyszeć."
+          "Gdy wykonujesz akcję {@action Help|XPHB}, by wesprzeć rzut ataku sojusznika, rozpraszany przez ciebie wróg może znajdować się w promieniu 30 stóp od ciebie, zamiast w promieniu 5 stóp, o ile wróg może cię widzieć lub słyszeć."
         ]
       }
     ],
@@ -2395,7 +2395,7 @@
         "type": "entries",
         "name": "Więdnące Słowa",
         "entries": [
-          "Gdy wykonujesz akcję {@action Help|XPHB}, by wesprzeć rzut na atak sojusznika przeciwko wrogowi, ten wróg ma również {@variantrule Disadvantage|XPHB} na pierwszym rzucie obronnym, który wykona przed początkiem twojej następnej tury."
+          "Gdy wykonujesz akcję {@action Help|XPHB}, by wesprzeć rzut ataku sojusznika przeciwko wrogowi, ten wróg ma również {@variantrule Disadvantage|XPHB} na pierwszym rzucie obronnym, który wykona przed początkiem twojej następnej tury."
         ]
       },
       {
@@ -2460,7 +2460,7 @@
         "type": "entries",
         "name": "Redukcja Obrażeń",
         "entries": [
-          "Gdy zostaniesz trafiony atakiem, będąc odzianym w Ciężki pancerz, wszelkie zadane ci przez ten atak obrażenia Obuchowe, Kłute i Sieczne zostają zredukowane o wartość równą twojej {@variantrule Proficiency|XPHB|Premii Biegłości}."
+          "Gdy zostaniesz trafiony atakiem, będąc odzianym w Ciężki pancerz, wszelkie zadane ci przez ten atak obrażenia obuchowe, Kłute i Sieczne zostają zredukowane o wartość równą twojej {@variantrule Proficiency|XPHB|Premii Biegłości}."
         ]
       }
     ],
@@ -2474,7 +2474,7 @@
       {
         "type": "list",
         "items": [
-          "Masz odporność na obrażenia zimnem i trucizną.",
+          "Masz odporność na obrażenia od zimna i trucizną.",
           "Masz przewagę na rzutach obronnych mających uniknąć stanu {@condition poisoned}."
         ]
       }
@@ -2500,7 +2500,7 @@
   "interception": {
     "name": "Przechwycenie",
     "entries": [
-      "Gdy widoczny przez ciebie stwór trafi rzutem na atak inny stwór w promieniu 5 stóp od ciebie, możesz wykonać {@variantrule Reaction|XPHB}, by zredukować zadane celowi obrażenia o {@dice 1d10} plus twoja {@variantrule Proficiency|XPHB|Premia Biegłości}. Musisz trzymać {@item Shield|XPHB} lub broń Prostą albo Wojskową, by użyć tej {@variantrule Reaction|XPHB}."
+      "Gdy widoczny przez ciebie stwór trafi rzutem ataku inny stwór w promieniu 5 stóp od ciebie, możesz wykonać {@variantrule Reaction|XPHB}, by zredukować zadane celowi obrażenia o {@dice 1d10} plus twoja {@variantrule Proficiency|XPHB|Premia Biegłości}. Musisz trzymać {@item Shield|XPHB} lub broń Prostą albo Wojskową, by użyć tej {@variantrule Reaction|XPHB}."
     ],
     "category": "Styl walki",
     "prerequisite": ""
@@ -2530,7 +2530,7 @@
   "keenness-of-the-stone-giant": {
     "name": "Bystrość Kamiennego Olbrzyma",
     "entries": [
-      "Przejawiłeś fizyczne talenty charakterystyczne dla kamiennych olbrzymów, dające ci następujące korzyści:",
+      "Przejawiłeś fizyczne talenty charakterystyczne dla Kamiennych Olbrzymów, dające ci następujące korzyści:",
       {
         "type": "list",
         "style": "list-hang-notitle",
@@ -2546,7 +2546,7 @@
             "type": "item",
             "name": "Rzut Kamieniem",
             "entries": [
-              "Jako akcję dodatkową, możesz wziąć kamień i wykonać nim magiczny atak. Atak jest atakiem zaklęciem dystansowym o zasięgu 60 stóp, wykorzystującym jako zdolność czarodziejską zdolność zwiększoną tym atutem. W przypadku trafienia kamień zadaje {@damage 1d10} obrażeń od mocy, a cel musi zdać rzut obronny Siły (KT równa 8 + twoja premia biegłości + modyfikator zdolności czarodziejskiej) albo otrzyma stan powalony. Możesz użyć tej akcji dodatkowej liczbę razy równą twojej premii biegłości, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz długi odpoczynek."
+              "Jako akcję dodatkową, możesz wziąć kamień i wykonać nim magiczny atak. Atak jest atakiem zaklęciem dystansowym o zasięgu 60 stóp, wykorzystującym jako zdolność czarodziejską cecha zwiększona tym atutem. W przypadku trafienia kamień zadaje {@damage 1d10} obrażeń od mocy, a cel musi zdać rzut obronny na Siłę (ST równa 8 + twoja premia biegłości + modyfikator cechy czarodziejskiej) albo otrzyma stan powalony. Możesz użyć tej akcji dodatkowej liczbę razy równą twojej premii biegłości, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz długi odpoczynek."
             ]
           }
         ]
@@ -2563,7 +2563,7 @@
         "type": "entries",
         "name": "Święta Magia",
         "entries": [
-          "Uczysz się zaklęcia {@spell Light|XPHB} i możesz rzucić je bez składników Materialnych. Jeśli znasz już tę sztuczkę, uczysz się innej wybranej przez ciebie sztuczki Kleryka. Zdolnością czarodziejską zaklęcia jest zdolność zwiększona tym atutem."
+          "Uczysz się zaklęcia {@spell Light|XPHB} i możesz rzucić je bez składników Materialnych. Jeśli znasz już tę sztuczkę, uczysz się innej wybranej przez ciebie sztuczki Kapłana. Zdolnością czarodziejską zaklęcia jest cecha zwiększona tym atutem."
         ]
       },
       {
@@ -2607,7 +2607,7 @@
         "type": "list",
         "items": [
           "Uczysz się trzech wybranych przez ciebie języków.",
-          "Potrafisz umiejętnie tworzyć pisemne szyfry. Inni nie mogą rozszyfrować stworzonego przez ciebie kodu, chyba że ich nauczysz, zdadzą test Inteligencji (KT równa twojej wartości Inteligencji + twoja premia biegłości), lub użyją magii, by go rozszyfrować."
+          "Potrafisz umiejętnie tworzyć pisemne szyfry. Inni nie mogą rozszyfrować stworzonego przez ciebie kodu, chyba że ich nauczysz, zdadzą test Inteligencji (ST równa twojej wartości Inteligencji + twoja premia biegłości), lub użyją magii, by go rozszyfrować."
         ]
       }
     ],
@@ -2629,14 +2629,14 @@
         "type": "entries",
         "name": "Wydłużone Uderzenie",
         "entries": [
-          "Gdy wykonujesz rzut na atak wręcz jako część akcji {@action Attack|XPHB} lub {@action Magic|XPHB} w swojej turze, możesz zwiększyć swój zasięg dla tego ataku o 10 stóp, gdy twój cień się rozciąga, by ci pomóc. Możesz użyć tej cechy liczbę razy równą twojej {@variantrule Proficiency|XPHB|Premii Biegłości}, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz {@variantrule Long Rest|XPHB}."
+          "Gdy wykonujesz rzut ataku wręcz jako część akcji {@action Attack|XPHB} lub {@action Magic|XPHB} w swojej turze, możesz zwiększyć swój zasięg dla tego ataku o 10 stóp, gdy twój cień się rozciąga, by ci pomóc. Możesz użyć tej cechy liczbę razy równą twojej {@variantrule Proficiency|XPHB|Premii Biegłości}, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz {@variantrule Long Rest|XPHB}."
         ]
       },
       {
         "type": "entries",
         "name": "Złowroga Wola",
         "entries": [
-          "Natychmiast po wykonaniu {@variantrule D20 Test|XPHB} i wyrzuceniu 1 na {@dice d20}, twój cień próbuje narzucić swoją wolę. Wykonaj rzut obronny Mądrości (KT 13 plus twoja {@variantrule Proficiency|XPHB|Premia Biegłości}). Przy nieudanym rzucie masz stan {@condition Incapacitated|XPHB} do początku swojej następnej tury, w którym to momencie musisz rzucić na tabeli Wola Cienia, by określić, co robisz w tej turze.",
+          "Natychmiast po wykonaniu {@variantrule D20 Test|XPHB} i wyrzuceniu 1 na {@dice d20}, twój cień próbuje narzucić swoją wolę. Wykonaj rzut obronny na Mądrość (ST 13 plus twoja {@variantrule Proficiency|XPHB|Premia Biegłości}). Przy nieudanym rzucie masz stan {@condition Incapacitated|XPHB} do początku swojej następnej tury, w którym to momencie musisz rzucić na tabeli Wola Cienia, by określić, co robisz w tej turze.",
           {
             "type": "table",
             "caption": "Wola Cienia",
@@ -2693,7 +2693,7 @@
     "category": "Ogólny"
   },
   "lords-alliance-agent": {
-    "name": "Agent Sojuszu Władców",
+    "name": "Agent Sojuszu Panów",
     "entries": [
       "Zyskujesz następujące korzyści.",
       {
@@ -2751,7 +2751,7 @@
         "type": "entries",
         "name": "Utrudnienie",
         "entries": [
-          "Gdy stwór rzuca {@dice d20} dla rzutu na atak przeciwko tobie, możesz wydać 1 Punkt Szczęścia, by nałożyć {@variantrule Disadvantage|XPHB} na ten rzut."
+          "Gdy stwór rzuca {@dice d20} dla rzutu ataku przeciwko tobie, możesz wydać 1 Punkt Szczęścia, by nałożyć {@variantrule Disadvantage|XPHB} na ten rzut."
         ]
       }
     ],
@@ -2773,7 +2773,7 @@
         "type": "entries",
         "name": "Strzeżony Umysł",
         "entries": [
-          "Jeśli nie zdasz rzutu obronnego Inteligencji, Mądrości lub Charyzmy, możesz sprawić, że zamiast tego go zdasz. Gdy raz użyjesz tej korzyści, nie możesz jej użyć ponownie, dopóki nie ukończysz {@variantrule Short Rest|XPHB|Krótkiego} lub {@variantrule Long Rest|XPHB}."
+          "Jeśli nie zdasz rzutu obronnego na Inteligencję, Mądrości lub Charyzmy, możesz sprawić, że zamiast tego go zdasz. Gdy raz użyjesz tej korzyści, nie możesz jej użyć ponownie, dopóki nie ukończysz {@variantrule Short Rest|XPHB|Krótkiego} lub {@variantrule Long Rest|XPHB}."
         ]
       }
     ],
@@ -2788,7 +2788,7 @@
         "type": "entries",
         "name": "Dwie Sztuczki",
         "entries": [
-          "Uczysz się dwóch wybranych przez ciebie sztuczek z listy zaklęć {@filter Kleryka|spells|level=0;1|class=Cleric}, {@filter Druida|spells|level=0;1|class=Druid} lub {@filter Czarodzieja|spells|level=0;1|class=Wizard}. Inteligencja, Mądrość lub Charyzma jest twoją zdolnością czarodziejską dla zaklęć tego atutu (wybierz, gdy wybierasz ten atut)."
+          "Uczysz się dwóch wybranych przez ciebie sztuczek z listy zaklęć {@filter Kapłana|spells|level=0;1|class=Cleric}, {@filter Druida|spells|level=0;1|class=Druid} lub {@filter Czarodzieja|spells|level=0;1|class=Wizard}. Inteligencja, Mądrość lub Charyzma jest twoją zdolnością czarodziejską dla zaklęć tego atutu (wybierz, gdy wybierasz ten atut)."
         ]
       },
       {
@@ -2822,9 +2822,9 @@
       "Zyskujesz następujące korzyści.",
       {
         "type": "entries",
-        "name": "Dedukcyjna Intuicja",
+        "name": "Intuicja Dedukcyjna",
         "entries": [
-          "Gdy wykonujesz test Inteligencji ({@skill Investigation|XPHB}) lub Mądrości ({@skill Insight|XPHB}), możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do testu zdolności."
+          "Gdy wykonujesz test Inteligencji ({@skill Investigation|XPHB}) lub Mądrości ({@skill Insight|XPHB}), możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do testu cechy."
         ]
       },
       {
@@ -2837,7 +2837,7 @@
       },
       {
         "type": "entries",
-        "name": "Zaklęcia Znaku",
+        "name": "Zaklęcia Znamienia",
         "entries": [
           "Jeśli masz cechę klasy Rzucanie Zaklęć lub Magia Paktu, zaklęcia z tabeli Zaklęcia Znaku Wykrywania zostają dodane do listy zaklęć tej cechy.",
           {
@@ -2894,12 +2894,12 @@
         "type": "entries",
         "name": "Intuicja Łowcy",
         "entries": [
-          "Gdy wykonujesz test Mądrości ({@skill Perception|XPHB} lub {@skill Survival|XPHB}), możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do testu zdolności."
+          "Gdy wykonujesz test Mądrości ({@skill Perception|XPHB} lub {@skill Survival|XPHB}), możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do testu cechy."
         ]
       },
       {
         "type": "entries",
-        "name": "Magia Odnajdującego",
+        "name": "Magia Odnajdywania",
         "entries": [
           "Zawsze masz przygotowane zaklęcie {@spell Hunter's Mark|XPHB}. Możesz rzucić je raz bez miejsca zaklęcia, a odzyskujesz zdolność rzucania go w ten sposób, gdy ukończysz {@variantrule Long Rest|XPHB}. Możesz też rzucić je, wykorzystując dowolne posiadane miejsca zaklęć odpowiedniego poziomu. Inteligencja, Mądrość lub Charyzma jest twoją zdolnością czarodziejską dla tego zaklęcia (wybierz, gdy wybierasz ten atut).",
           "Gdy osiągniesz poziom postaci 3, zawsze masz też przygotowane zaklęcie {@spell Locate Object|XPHB} i możesz je rzucić w ten sam sposób."
@@ -2907,7 +2907,7 @@
       },
       {
         "type": "entries",
-        "name": "Zaklęcia Znaku",
+        "name": "Zaklęcia Znamienia",
         "entries": [
           "Jeśli masz cechę klasy Rzucanie Zaklęć lub Magia Paktu, zaklęcia z tabeli Zaklęcia Znaku Odnajdywania zostają dodane do listy zaklęć tej cechy.",
           {
@@ -2964,7 +2964,7 @@
         "type": "entries",
         "name": "Dzika Intuicja",
         "entries": [
-          "Gdy wykonujesz test Inteligencji ({@skill Nature|XPHB}) lub Mądrości ({@skill Animal Handling|XPHB}), możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do testu zdolności."
+          "Gdy wykonujesz test Inteligencji ({@skill Nature|XPHB}) lub Mądrości ({@skill Animal Handling|XPHB}), możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do testu cechy."
         ]
       },
       {
@@ -2983,7 +2983,7 @@
       },
       {
         "type": "entries",
-        "name": "Zaklęcia Znaku",
+        "name": "Zaklęcia Znamienia",
         "entries": [
           "Jeśli masz cechę klasy Rzucanie Zaklęć lub Magia Paktu, zaklęcia z tabeli Zaklęcia Znaku Obchodzenia się zostają dodane do listy zaklęć tej cechy.",
           {
@@ -3038,9 +3038,9 @@
       "Zyskujesz następujące korzyści.",
       {
         "type": "entries",
-        "name": "Medyczna Intuicja",
+        "name": "Intuicja Medyczna",
         "entries": [
-          "Gdy wykonujesz test Mądrości ({@skill Medicine|XPHB}) lub test zdolności z użyciem {@item Herbalism Kit|XPHB}, możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do testu zdolności."
+          "Gdy wykonujesz test Mądrości ({@skill Medicine|XPHB}) lub test cechy z użyciem {@item Herbalism Kit|XPHB}, możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do testu cechy."
         ]
       },
       {
@@ -3053,7 +3053,7 @@
       },
       {
         "type": "entries",
-        "name": "Zaklęcia Znaku",
+        "name": "Zaklęcia Znamienia",
         "entries": [
           "Jeśli masz cechę klasy Rzucanie Zaklęć lub Magia Paktu, zaklęcia z tabeli Zaklęcia Znaku Uzdrawiania zostają dodane do listy zaklęć tej cechy.",
           {
@@ -3110,7 +3110,7 @@
         "type": "entries",
         "name": "Zawsze Gościnny",
         "entries": [
-          "Gdy wykonujesz test Charyzmy ({@skill Persuasion|XPHB}) lub test zdolności z użyciem {@item Brewer's Supplies|XPHB} lub {@item Cook's Utensils|XPHB}, możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do testu zdolności."
+          "Gdy wykonujesz test Charyzmy ({@skill Persuasion|XPHB}) lub test cechy z użyciem {@item Brewer's Supplies|XPHB} lub {@item Cook's Utensils|XPHB}, możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do testu cechy."
         ]
       },
       {
@@ -3123,7 +3123,7 @@
       },
       {
         "type": "entries",
-        "name": "Zaklęcia Znaku",
+        "name": "Zaklęcia Znamienia",
         "entries": [
           "Jeśli masz cechę klasy Rzucanie Zaklęć lub Magia Paktu, zaklęcia z tabeli Zaklęcia Znaku Gościnności zostają dodane do listy zaklęć tej cechy.",
           {
@@ -3178,21 +3178,21 @@
       "Zyskujesz następujące korzyści.",
       {
         "type": "entries",
-        "name": "Rzemieślnicza Intuicja",
+        "name": "Intuicja Rzemieślnika",
         "entries": [
-          "Gdy wykonujesz test Inteligencji ({@skill Arcana|XPHB}) lub test zdolności z użyciem {@item Artisan's Tools|XPHB}, możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do testu zdolności."
+          "Gdy wykonujesz test Inteligencji ({@skill Arcana|XPHB}) lub test cechy z użyciem {@item Artisan's Tools|XPHB}, możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do testu cechy."
         ]
       },
       {
         "type": "entries",
-        "name": "Zaklinacz Broni",
+        "name": "Kowal Zaklęć",
         "entries": [
           "Znasz sztuczkę {@spell Mending|XPHB}. Zawsze masz też przygotowane zaklęcie {@spell Magic Weapon|XPHB}. Możesz rzucić je raz bez miejsca zaklęcia, a odzyskujesz zdolność rzucania go w ten sposób, gdy ukończysz {@variantrule Long Rest|XPHB}. Możesz też rzucić je, wykorzystując dowolne posiadane miejsca zaklęć. Inteligencja, Mądrość lub Charyzma jest twoją zdolnością czarodziejską dla tych zaklęć (wybierz, gdy wybierasz ten atut)."
         ]
       },
       {
         "type": "entries",
-        "name": "Zaklęcia Znaku",
+        "name": "Zaklęcia Znamienia",
         "entries": [
           "Jeśli masz cechę klasy Rzucanie Zaklęć lub Magia Paktu, zaklęcia z tabeli Zaklęcia Znaku Tworzenia zostają dodane do listy zaklęć tej cechy.",
           {
@@ -3256,7 +3256,7 @@
         "type": "entries",
         "name": "Intuicyjny Ruch",
         "entries": [
-          "Gdy wykonujesz test Siły ({@skill Athletics|XPHB}) lub Zręczności ({@skill Acrobatics|XPHB}), możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do testu zdolności."
+          "Gdy wykonujesz test Siły ({@skill Athletics|XPHB}) lub Zręczności ({@skill Acrobatics|XPHB}), możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do testu cechy."
         ]
       },
       {
@@ -3268,7 +3268,7 @@
       },
       {
         "type": "entries",
-        "name": "Zaklęcia Znaku",
+        "name": "Zaklęcia Znamienia",
         "entries": [
           "Jeśli masz cechę klasy Rzucanie Zaklęć lub Magia Paktu, zaklęcia z tabeli Zaklęcia Znaku Przejścia zostają dodane do listy zaklęć tej cechy.",
           {
@@ -3325,12 +3325,12 @@
         "type": "entries",
         "name": "Utalentowany Skryba",
         "entries": [
-          "Gdy wykonujesz test Inteligencji ({@skill History|XPHB}) lub test zdolności z użyciem {@item Calligrapher's Supplies|XPHB}, możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do testu zdolności."
+          "Gdy wykonujesz test Inteligencji ({@skill History|XPHB}) lub test cechy z użyciem {@item Calligrapher's Supplies|XPHB}, możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do testu cechy."
         ]
       },
       {
         "type": "entries",
-        "name": "Wgląd Skryby",
+        "name": "Intuicja Skryby",
         "entries": [
           "Znasz sztuczkę {@spell Message|XPHB}. Zawsze masz też przygotowane zaklęcie {@spell Comprehend Languages|XPHB}. Możesz rzucić je raz bez miejsca zaklęcia, a odzyskujesz zdolność rzucania go w ten sposób, gdy ukończysz {@variantrule Long Rest|XPHB}. Możesz też rzucić je, wykorzystując dowolne posiadane miejsca zaklęć odpowiedniego poziomu. Inteligencja, Mądrość lub Charyzma jest twoją zdolnością czarodziejską dla tego zaklęcia (wybierz, gdy wybierasz ten atut).",
           "Gdy osiągniesz poziom postaci 3, zawsze masz też przygotowane zaklęcie {@spell Magic Mouth|XPHB} i możesz je rzucić w ten sam sposób."
@@ -3338,7 +3338,7 @@
       },
       {
         "type": "entries",
-        "name": "Zaklęcia Znaku",
+        "name": "Zaklęcia Znamienia",
         "entries": [
           "Jeśli masz cechę klasy Rzucanie Zaklęć lub Magia Paktu, zaklęcia z tabeli Zaklęcia Znaku Pisania zostają dodane do listy zaklęć tej cechy.",
           {
@@ -3393,28 +3393,28 @@
       "Zyskujesz następujące korzyści.",
       {
         "type": "entries",
-        "name": "Intuicja Wartownika",
+        "name": "Intuicja Strażnika",
         "entries": [
-          "Gdy wykonujesz test Mądrości ({@skill Insight|XPHB} lub {@skill Perception|XPHB}), możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do testu zdolności."
+          "Gdy wykonujesz test Mądrości ({@skill Insight|XPHB} lub {@skill Perception|XPHB}), możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do testu cechy."
         ]
       },
       {
         "type": "entries",
-        "name": "Tarcza Strażnika",
+        "name": "Tarcza Obrońcy",
         "entries": [
           "Zawsze masz przygotowane zaklęcie {@spell Shield|XPHB}. Możesz rzucić je raz bez miejsca zaklęcia, a odzyskujesz zdolność rzucania go w ten sposób, gdy ukończysz {@variantrule Long Rest|XPHB}. Możesz też rzucić je, wykorzystując dowolne posiadane miejsca zaklęć. Inteligencja, Mądrość lub Charyzma jest twoją zdolnością czarodziejską dla tego zaklęcia (wybierz, gdy wybierasz ten atut)."
         ]
       },
       {
         "type": "entries",
-        "name": "Czujny Strażnik",
+        "name": "Czujny Obrońca",
         "entries": [
-          "Gdy widoczny przez ciebie w promieniu 5 stóp stwór zostanie trafiony rzutem na atak, możesz wykonać {@variantrule Reaction|XPHB}, by zamienić się miejscami z tym stworem, a ty zostajesz trafiony atakiem zamiast niego. Możesz użyć tej cechy liczbę razy równą twojej {@variantrule Proficiency|XPHB|Premii Biegłości} i odzyskujesz wszystkie zużyte użycia, gdy ukończysz {@variantrule Long Rest|XPHB}."
+          "Gdy widoczny przez ciebie w promieniu 5 stóp stwór zostanie trafiony rzutem ataku, możesz wykonać {@variantrule Reaction|XPHB}, by zamienić się miejscami z tym stworem, a ty zostajesz trafiony atakiem zamiast niego. Możesz użyć tej cechy liczbę razy równą twojej {@variantrule Proficiency|XPHB|Premii Biegłości} i odzyskujesz wszystkie zużyte użycia, gdy ukończysz {@variantrule Long Rest|XPHB}."
         ]
       },
       {
         "type": "entries",
-        "name": "Zaklęcia Znaku",
+        "name": "Zaklęcia Znamienia",
         "entries": [
           "Jeśli masz cechę klasy Rzucanie Zaklęć lub Magia Paktu, zaklęcia z tabeli Zaklęcia Znaku Wartownika zostają dodane do listy zaklęć tej cechy.",
           {
@@ -3471,19 +3471,19 @@
         "type": "entries",
         "name": "Przebiegła Intuicja",
         "entries": [
-          "Gdy wykonujesz test Zręczności ({@skill Stealth|XPHB}) lub Charyzmy ({@skill Performance|XPHB}), możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do testu zdolności."
+          "Gdy wykonujesz test Zręczności ({@skill Stealth|XPHB}) lub Charyzmy ({@skill Performance|XPHB}), możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do testu cechy."
         ]
       },
       {
         "type": "entries",
-        "name": "Kształtuj Cienie",
+        "name": "Kształtowanie Cieni",
         "entries": [
           "Znasz sztuczkę {@spell Minor Illusion|XPHB}. Zawsze masz też przygotowane zaklęcie {@spell Invisibility|XPHB}. Możesz rzucić je raz bez miejsca zaklęcia, a odzyskujesz zdolność rzucania go w ten sposób, gdy ukończysz {@variantrule Long Rest|XPHB}. Możesz też rzucić je, wykorzystując dowolne posiadane miejsca zaklęć odpowiedniego poziomu. Inteligencja, Mądrość lub Charyzma jest twoją zdolnością czarodziejską dla tych zaklęć (wybierz, gdy wybierasz ten atut)."
         ]
       },
       {
         "type": "entries",
-        "name": "Zaklęcia Znaku",
+        "name": "Zaklęcia Znamienia",
         "entries": [
           "Jeśli masz cechę klasy Rzucanie Zaklęć lub Magia Paktu, zaklęcia z tabeli Zaklęcia Znaku Cienia zostają dodane do listy zaklęć tej cechy.",
           {
@@ -3540,7 +3540,7 @@
         "type": "entries",
         "name": "Intuicja Sternika Wiatru",
         "entries": [
-          "Gdy wykonujesz test Zręczności ({@skill Acrobatics|XPHB}) lub test zdolności z użyciem {@item Navigator's Tools|XPHB}, możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do testu zdolności."
+          "Gdy wykonujesz test Zręczności ({@skill Acrobatics|XPHB}) lub test cechy z użyciem {@item Navigator's Tools|XPHB}, możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do testu cechy."
         ]
       },
       {
@@ -3559,7 +3559,7 @@
       },
       {
         "type": "entries",
-        "name": "Zaklęcia Znaku",
+        "name": "Zaklęcia Znamienia",
         "entries": [
           "Jeśli masz cechę klasy Rzucanie Zaklęć lub Magia Paktu, zaklęcia z tabeli Zaklęcia Znaku Burzy zostają dodane do listy zaklęć tej cechy.",
           {
@@ -3616,12 +3616,12 @@
         "type": "entries",
         "name": "Intuicja Strażnika",
         "entries": [
-          "Gdy wykonujesz test Inteligencji ({@skill Investigation|XPHB}) lub test zdolności z użyciem {@item Thieves' Tools|XPHB}, możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do testu zdolności."
+          "Gdy wykonujesz test Inteligencji ({@skill Investigation|XPHB}) lub test cechy z użyciem {@item Thieves' Tools|XPHB}, możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do testu cechy."
         ]
       },
       {
         "type": "entries",
-        "name": "Osłony i Pieczęcie",
+        "name": "Ochrony i Pieczęcie",
         "entries": [
           "Zawsze masz przygotowane zaklęcia {@spell Alarm|XPHB} i {@spell Mage Armor|XPHB}. Możesz rzucić każde zaklęcie raz bez miejsca zaklęcia, a odzyskujesz zdolność rzucania go w ten sposób, gdy ukończysz {@variantrule Long Rest|XPHB}.",
           "Możesz też rzucić te zaklęcia, wykorzystując dowolne posiadane miejsca zaklęć odpowiedniego poziomu. Inteligencja, Mądrość lub Charyzma jest twoją zdolnością czarodziejską dla tych zaklęć (wybierz, gdy wybierasz ten atut).",
@@ -3630,7 +3630,7 @@
       },
       {
         "type": "entries",
-        "name": "Zaklęcia Znaku",
+        "name": "Zaklęcia Znamienia",
         "entries": [
           "Jeśli masz cechę klasy Rzucanie Zaklęć lub Magia Paktu, zaklęcia z tabeli Zaklęcia Znaku Osłony zostają dodane do listy zaklęć tej cechy.",
           {
@@ -3680,13 +3680,13 @@
     ]
   },
   "martial-adept": {
-    "name": "Adept Wojskowości",
+    "name": "Adept Sztuk Walki",
     "entries": [
       "Masz wojskowy trening, który pozwala ci wykonywać specjalne manewry bojowe. Zyskujesz następujące korzyści:",
       {
         "type": "list",
         "items": [
-          "Uczysz się dwóch wybranych przez ciebie {@filter manewrów|optionalfeatures|feature type=MV:B} spośród dostępnych archetypowi {@class fighter|phb|2-0|Battle Master|phb|2-0} w klasie wojownika. Jeśli użyty przez ciebie manewr wymaga, by twój cel wykonał rzut obronny, by oprzeć się jego efektom, klasa trudności rzutu obronnego równa się 8 + twoja premia biegłości + twój modyfikator Siły lub Zręczności (twój wybór).",
+          "Uczysz się dwóch wybranych przez ciebie {@filter manewrów|optionalfeatures|feature type=MV:B} spośród dostępnych archetypowi {@class fighter|phb|2-0|Battle Master|phb|2-0} w klasie wojownika. Jeśli użyty przez ciebie manewr wymaga, by twój cel wykonał rzut obronny, by oprzeć się jego efektom, Stopień Trudności rzutu obronnego równa się 8 + twoja premia biegłości + twój modyfikator Siły lub Zręczności (twój wybór).",
           "Zyskujesz jedną kość przewagi, która jest {@dice d6} (ta kość zostaje dodana do wszelkich posiadanych przez ciebie kości przewagi z innego źródła). Ta kość napędza twoje manewry. Kość przewagi zostaje zużyta, gdy jej użyjesz. Odzyskujesz zużyte kości przewagi, gdy ukończysz krótki lub długi odpoczynek."
         ]
       }
@@ -3731,7 +3731,7 @@
       {
         "type": "list",
         "items": [
-          "Uczysz się dwóch wybranych przez ciebie opcji {@filter Metamagii|optionalfeatures|Feature Type=MM} z klasy czarodzieja wrodzonego. Możesz użyć tylko jednej opcji Metamagii na zaklęciu, gdy je rzucasz, chyba że opcja stanowi inaczej. Ilekroć osiągniesz poziom przyznający cechę Poprawa Wartości Zdolności, możesz zastąpić jedną z tych opcji Metamagii inną z klasy czarodzieja wrodzonego.",
+          "Uczysz się dwóch wybranych przez ciebie opcji {@filter Metamagii|optionalfeatures|Feature Type=MM} z klasy zaklinacza. Możesz użyć tylko jednej opcji Metamagii na zaklęciu, gdy je rzucasz, chyba że opcja stanowi inaczej. Ilekroć osiągniesz poziom przyznający cechę Zwiększenie Wartości Cech, możesz zastąpić jedną z tych opcji Metamagii inną z klasy zaklinacza.",
           "Zyskujesz 2 punkty magii do wydania na Metamagię (te punkty zostają dodane do wszelkich posiadanych przez ciebie punktów magii z innego źródła, ale mogą zostać użyte tylko na Metamagię). Odzyskujesz wszystkie wydane punkty magii, gdy ukończysz długi odpoczynek."
         ]
       }
@@ -3740,7 +3740,7 @@
     "category": "Atut"
   },
   "mist-walker": {
-    "name": "Wędrowiec Mgieł",
+    "name": "Kroczący we Mgle",
     "entries": [
       "Wiesz, jak wymknąć się z uścisku Mgieł, ale ta wolność ma swoją cenę: jeśli pozostaniesz zbyt długo w jednym obszarze, Mgły cię znajdą i wyssą twoją siłę życiową. Zyskujesz następujące cechy.",
       {
@@ -3761,7 +3761,7 @@
         "type": "entries",
         "name": "Zatrute Korzenie",
         "entries": [
-          "Gdy kończysz {@variantrule Long Rest|XPHB}, świat wokół ciebie w promieniu 10 mil staje się syfonem, który wysysa twoją witalność. Ilekroć kończysz {@variantrule Short Rest|XPHB} w tym obszarze, wykonaj rzut obronny Kondycji (KT 13 plus twoja {@variantrule Proficiency|XPHB|Premia Biegłości}). Przy nieudanym rzucie nie zyskujesz żadnych korzyści z ukończenia tego odpoczynku."
+          "Gdy kończysz {@variantrule Long Rest|XPHB}, świat wokół ciebie w promieniu 10 mil staje się syfonem, który wysysa twoją witalność. Ilekroć kończysz {@variantrule Short Rest|XPHB} w tym obszarze, wykonaj rzut obronny na Kondycję (ST 13 plus twoja {@variantrule Proficiency|XPHB|Premia Biegłości}). Przy nieudanym rzucie nie zyskujesz żadnych korzyści z ukończenia tego odpoczynku."
         ]
       }
     ],
@@ -3776,7 +3776,7 @@
         "type": "list",
         "items": [
           "Twoja prędkość zwiększa się o 10 stóp.",
-          "Gdy wykonujesz akcję {@action Dash}, {@quickref difficult terrain||difficult terrain} nie kosztuje cię dodatkowego ruchu w tej turze.",
+          "Gdy wykonujesz akcję {@action Dash}, {@quickref difficult terrain||3||trudny teren} nie kosztuje cię dodatkowego ruchu w tej turze.",
           "Gdy wykonujesz atak wręcz przeciwko stworowi, nie prowokujesz od niego ataków okazyjnych do końca tury, niezależnie od tego, czy trafisz."
         ]
       }
@@ -3807,14 +3807,14 @@
         "type": "entries",
         "name": "Uderzenie Wierzchem",
         "entries": [
-          "Będąc {@book mounted|XPHB|1|Walka konna}, masz {@variantrule Advantage|XPHB} na rzutach na atak przeciwko każdemu niesiodłanemu stworowi w promieniu 5 stóp od twojego wierzchowca, które jest co najmniej o jeden rozmiar mniejsze niż wierzchowiec."
+          "Będąc {@book mounted|XPHB|1|Walka konna}, masz {@variantrule Advantage|XPHB} na rzutach ataku przeciwko każdemu niesiodłanemu stworowi w promieniu 5 stóp od twojego wierzchowca, które jest co najmniej o jeden rozmiar mniejsze niż wierzchowiec."
         ]
       },
       {
         "type": "entries",
         "name": "Unik w Bok",
         "entries": [
-          "Jeśli twój wierzchowiec zostanie poddany efektowi pozwalającemu na wykonanie rzutu obronnego Zręczności, by otrzymać tylko połowę obrażeń, zamiast tego nie otrzymuje żadnych obrażeń, jeśli zda rzut obronny, i tylko połowę obrażeń, jeśli go nie zda. By twój wierzchowiec zyskał tę korzyść, musisz go dosiadać, a żadne z was nie może mieć stanu {@condition Incapacitated|XPHB}."
+          "Jeśli twój wierzchowiec zostanie poddany efektowi pozwalającemu na wykonanie rzutu obronnego na Zręczność, by otrzymać tylko połowę obrażeń, zamiast tego nie otrzymuje żadnych obrażeń, jeśli zda rzut obronny, i tylko połowę obrażeń, jeśli go nie zda. By twój wierzchowiec zyskał tę korzyść, musisz go dosiadać, a żadne z was nie może mieć stanu {@condition Incapacitated|XPHB}."
         ]
       },
       {
@@ -3857,7 +3857,7 @@
         "type": "entries",
         "name": "Osłona Mythal",
         "entries": [
-          "Jeśli trafi cię atak zaklęcia lub nie uda ci się wykonać rzutu obronnego na zaklęcie, możesz wziąć {@variantrule Reaction|XPHB}, aby rzucić na stół {@action Magic|XPHB} Dotknięty Mythalem, aby stworzyć magiczny efekt.Jeśli efekt wymaga rzutu obronnego, ST wynosi 8 plus modyfikator zdolności zwiększonej o ten atut i twoje {@variantrule Proficiency|XPHB|Premia za biegłość}.",
+          "Jeśli trafi cię atak zaklęcia lub nie uda ci się wykonać rzutu obronnego na zaklęcie, możesz wziąć {@variantrule Reaction|XPHB}, aby rzucić w tabeli {@action Magic|XPHB} Dotknięty Mythalem, aby stworzyć magiczny efekt. Jeśli efekt wymaga rzutu obronnego, ST wynosi 8 plus modyfikator cechy zwiększonej o ten atut i twoje {@variantrule Proficiency|XPHB|Premia Biegłości}.",
           "Możesz użyć tej korzyści liczbę razy równą twojej {@variantrule Proficiency|XPHB|Premii Biegłości}, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz {@variantrule Long Rest|XPHB}.",
           {
             "type": "table",
@@ -3873,7 +3873,7 @@
             "rows": [
               [
                 "1-2",
-                "Ty i każdy stwór w promieniu 15 stóp od ciebie wykonujecie rzut obronny Zręczności, otrzymując obrażenia od mocy równe {@dice 1d8} razy poziom wyzwalającego zaklęcia przy nieudanym rzucie lub połowę obrażeń przy udanym."
+                "Ty i każdy stwór w promieniu 15 stóp od ciebie wykonujecie rzut obronny na Zręczność, otrzymując obrażenia od mocy równe {@dice 1d8} razy poziom wyzwalającego zaklęcia przy nieudanym rzucie lub połowę obrażeń przy udanym."
               ],
               [
                 "3-7",
@@ -3885,7 +3885,7 @@
               ],
               [
                 "11-13",
-                "Ty i rzucający wyzwalające zaklęcie wykonujecie każdy rzut obronny Kondycji. Przy nieudanym rzucie stwór ma stan {@condition Stunned|XPHB} do końca swojej następnej tury."
+                "Ty i rzucający wyzwalające zaklęcie wykonujecie każdy rzut obronny na Kondycję. Przy nieudanym rzucie stwór ma stan {@condition Stunned|XPHB} do końca swojej następnej tury."
               ],
               [
                 "14-17",
@@ -3893,7 +3893,7 @@
               ],
               [
                 "18-19",
-                "Każdy łatwopalny, niemagiczny przedmiot w promieniu 10 stóp od rzucającego wyzwalające zaklęcie, który nie jest noszony ani niesiony przez innego stwora, staje w płomieniach, otrzymuje {@damage 1d4} obrażeń Ognia i płonie."
+                "Każdy łatwopalny, niemagiczny przedmiot w promieniu 10 stóp od rzucającego wyzwalające zaklęcie, które nie jest noszony ani niesiony przez innego stwora, staje w płomieniach, otrzymuje {@damage 1d4} obrażeń od ognia i płonie."
               ],
               [
                 "20",
@@ -3959,7 +3959,7 @@
         "type": "entries",
         "name": "Silniejsi Razem",
         "entries": [
-          "Jeśli znajdujesz się w promieniu 5 stóp od sojusznika, który nie ma stanu {@condition Incapacitated|XPHB}, ty i ten sojusznik macie {@variantrule Advantage|XPHB} na rzutach obronnych Siły. Nie możesz użyć tej korzyści, mając stan {@condition Incapacitated|XPHB}."
+          "Jeśli znajdujesz się w promieniu 5 stóp od sojusznika, który nie ma stanu {@condition Incapacitated|XPHB}, ty i ten sojusznik macie {@variantrule Advantage|XPHB} na rzutach obronnych na Siłę. Nie możesz użyć tej korzyści, mając stan {@condition Incapacitated|XPHB}."
         ]
       }
     ],
@@ -3978,7 +3978,7 @@
             "type": "item",
             "name": "Wysłannik Skrzyżowań",
             "entries": [
-              "Uczysz się zaklęć {@spell misty step} i {@spell tongues}. Możesz rzucić każde zaklęcie raz, wykorzystując ten atut, bez miejsca zaklęcia, a musisz ukończyć długi odpoczynek, zanim będziesz mógł ponownie rzucić to zaklęcie w ten sposób. Gdy rzucasz {@spell tongues} tym atutem, nie wymagasz składników materialnych. Możesz też rzucić te zaklęcia, wykorzystując posiadane miejsca zaklęć odpowiedniego poziomu. Zdolnością czarodziejską tych zaklęć jest ta wybrana, gdy zdobyłeś atut Latorośl Płaszczyzn Zewnętrznych."
+              "Uczysz się zaklęć {@spell misty step} i {@spell tongues}. Możesz rzucić każde zaklęcie raz, wykorzystując ten atut, bez miejsca zaklęcia, a musisz ukończyć długi odpoczynek, zanim będziesz mógł ponownie rzucić to zaklęcie w ten sposób. Gdy rzucasz {@spell tongues} tym atutem, nie wymagasz składników materialnych. Możesz też rzucić te zaklęcia, wykorzystując posiadane miejsca zaklęć odpowiedniego poziomu. Zdolnością czarodziejską tych zaklęć jest ta wybrana, gdy zdobyłeś atut Latorośl Planów Zewnętrznych."
             ]
           }
         ]
@@ -3995,14 +3995,14 @@
         "type": "entries",
         "name": "Przekłucie",
         "entries": [
-          "Raz na turę, gdy trafisz stwora atakiem zadającym obrażenia Kłute, możesz przerzucić jedną z kości obrażeń ataku, a musisz użyć nowego wyniku."
+          "Raz na turę, gdy trafisz stwora atakiem zadającym obrażenia kłute, możesz przerzucić jedną z kości obrażeń ataku, a musisz użyć nowego wyniku."
         ]
       },
       {
         "type": "entries",
         "name": "Wzmocnione Trafienie Krytyczne",
         "entries": [
-          "Gdy zadasz {@variantrule Critical Hit|XPHB} zadające obrażenia Kłute stworowi, możesz rzucić jedną dodatkową kością obrażeń, określając dodatkowe obrażenia Kłute otrzymywane przez cel."
+          "Gdy zadasz {@variantrule Critical Hit|XPHB} zadające obrażenia kłute stworowi, możesz rzucić jedną dodatkową kością obrażeń, określając dodatkowe obrażenia kłute otrzymywane przez cel."
         ]
       }
     ],
@@ -4035,7 +4035,7 @@
             "type": "item",
             "name": "Wyczucie Portalu",
             "entries": [
-              "Znasz kierunek do ostatniego użytego przez ciebie planarnego portalu, dopóki ty i portal znajdujecie się na tej samej płaszczyźnie egzystencji. Ponadto, jako akcję, możesz wykryć lokalizację dowolnych portali w promieniu 30 stóp od siebie, które nie znajdują się za {@quickref Cover||total cover||total cover}. Gdy raz wykryjesz portal tą akcją, nie możesz ponownie użyć tej akcji, dopóki nie ukończysz długiego odpoczynku."
+              "Znasz kierunek do ostatniego użytego przez ciebie planarnego portalu, dopóki ty i portal znajdujecie się na tym samym planie egzystencji. Ponadto, jako akcję, możesz wykryć lokalizację dowolnych portali w promieniu 30 stóp od siebie, które nie znajdują się za {@quickref Cover||3||pełna osłona}. Gdy raz wykryjesz portal tą akcją, nie możesz ponownie użyć tej akcji, dopóki nie ukończysz długiego odpoczynku."
             ]
           }
         ]
@@ -4059,14 +4059,14 @@
         "type": "entries",
         "name": "Silna Trucizna",
         "entries": [
-          "Gdy rzucasz na obrażenia zadające obrażenia Trucizną, ignorują one {@variantrule Resistance|XPHB} na obrażenia Trucizną."
+          "Gdy rzucasz na obrażenia zadające obrażenia od trucizny, ignorują one {@variantrule Resistance|XPHB} na obrażenia od trucizny."
         ]
       },
       {
         "type": "entries",
         "name": "Warzenie Trucizny",
         "entries": [
-          "Zyskujesz biegłość w {@item Poisoner's Kit|XPHB}. Poświęcając 1 godzinę pracy z użyciem takiego zestawu i zużywając materiały warte 50 SZ, możesz stworzyć liczbę dawek trucizny równą twojej {@variantrule Proficiency|XPHB|Premii Biegłości}. Jako {@variantrule Bonus Action|XPHB}, możesz nałożyć dawkę trucizny na broń lub kawałek amunicji. Po nałożeniu, trucizna zachowuje swoją moc przez 1 minutę lub dopóki nie zadasz obrażeń zatrutym przedmiotem, w zależności od tego, co nastąpi wcześniej. Gdy stwór otrzyma obrażenia od zatrutego przedmiotu, ten stwór musi zdać rzut obronny Kondycji ({@dc 8} plus modyfikator zdolności zwiększonej tym atutem i twoja {@variantrule Proficiency|XPHB|Premia Biegłości}) albo otrzyma {@damage 2d8} obrażeń Trucizną i będzie mieć stan {@condition Poisoned|XPHB} do końca twojej następnej tury."
+          "Zyskujesz biegłość w {@item Poisoner's Kit|XPHB}. Poświęcając 1 godzinę pracy z użyciem takiego zestawu i zużywając materiały warte 50 sz, możesz stworzyć liczbę dawek trucizny równą twojej {@variantrule Proficiency|XPHB|Premii Biegłości}. Jako {@variantrule Bonus Action|XPHB}, możesz nałożyć dawkę trucizny na broń lub kawałek amunicji. Po nałożeniu, trucizna zachowuje swoją moc przez 1 minutę lub dopóki nie zadasz obrażeń zatrutym przedmiotem, w zależności od tego, co nastąpi wcześniej. Gdy stwór otrzyma obrażenia od zatrutego przedmiotu, ten stwór musi zdać rzut obronny na Kondycję ({@dc 8} plus modyfikator cechy zwiększonej tym atutem i twoja {@variantrule Proficiency|XPHB|Premia Biegłości}) albo otrzyma {@damage 2d8} obrażeń od trucizny i będzie mieć stan {@condition Poisoned|XPHB} do końca twojej następnej tury."
         ]
       }
     ],
@@ -4087,7 +4087,7 @@
         "type": "entries",
         "name": "Uderzenie Drzewcem",
         "entries": [
-          "Natychmiast po wykonaniu akcji {@action Attack|XPHB} i zaatakowaniu {@item Quarterstaff|XPHB}, {@item Spear|XPHB} lub {@filter bronią z właściwościami Ciężka i Zwiększony Zasięg|items|type=melee weapon;ranged weapon|property=heavy;reach=sand}, możesz wykorzystać {@variantrule Bonus Action|XPHB}, by wykonać atak wręcz przeciwległym końcem broni. Broń zadaje obrażenia Obuchowe, a kość obrażeń broni dla tego ataku to {@dice d4}."
+          "Natychmiast po wykonaniu akcji {@action Attack|XPHB} i zaatakowaniu {@item Quarterstaff|XPHB}, {@item Spear|XPHB} lub {@filter bronią z właściwościami Ciężka i Zwiększony Zasięg|items|type=melee weapon;ranged weapon|property=heavy;reach=sand}, możesz wykorzystać {@variantrule Bonus Action|XPHB}, by wykonać atak wręcz przeciwległym końcem broni. Broń zadaje obrażenia obuchowe, a kość obrażeń broni dla tego ataku to {@dice d4}."
         ]
       },
       {
@@ -4131,7 +4131,7 @@
         "type": "list",
         "items": [
           "Zyskujesz jedną wybraną przez ciebie {@table skills|phb|biegłość w umiejętności}, jedną wybraną przez ciebie {@filter biegłość w narzędziu|items|type=tool;artisan's tools} oraz biegłość w jednym wybranym przez ciebie języku.",
-          "Wybierz jedną umiejętność, w której masz biegłość. Zyskujesz w niej ekspertyzę, co oznacza, że twoja premia biegłości jest podwojona dla każdego testu zdolności, który z nią wykonujesz. Wybrana umiejętność musi być taką, która nie korzysta już z cechy, takiej jak Ekspertyza, podwajającej twoją premię biegłości."
+          "Wybierz jedną umiejętność, w której masz biegłość. Zyskujesz w niej ekspertyzę, co oznacza, że twoja premia biegłości jest podwojona dla każdego testu cechy, który z nią wykonujesz. Wybrana umiejętność musi być taką, która nie korzysta już z cechy, takiej jak Ekspertyza, podwajającej twoją premię biegłości."
         ]
       }
     ],
@@ -4141,7 +4141,7 @@
   "protection": {
     "name": "Ochrona",
     "entries": [
-      "Gdy widoczny przez ciebie stwór atakuje cel inny niż ty, który znajduje się w promieniu 5 stóp od ciebie, możesz wykonać {@variantrule Reaction|XPHB}, by zasłonić się swoją {@item Shield|XPHB}, jeśli ją trzymasz. Nakładasz {@variantrule Disadvantage|XPHB} na wyzwalający rzut na atak i wszystkie inne rzuty na atak przeciwko celowi do początku swojej następnej tury, jeśli pozostaniesz w promieniu 5 stóp od celu."
+      "Gdy widoczny przez ciebie stwór atakuje cel inny niż ty, który znajduje się w promieniu 5 stóp od ciebie, możesz wykonać {@variantrule Reaction|XPHB}, by zasłonić się swoją {@item Shield|XPHB}, jeśli ją trzymasz. Nakładasz {@variantrule Disadvantage|XPHB} na wyzwalający rzut ataku i wszystkie inne rzuty ataku przeciwko celowi do początku swojej następnej tury, jeśli pozostaniesz w promieniu 5 stóp od celu."
     ],
     "category": "Styl walki",
     "prerequisite": ""
@@ -4153,14 +4153,14 @@
         "type": "entries",
         "name": "Zachęć Sojusznika",
         "entries": [
-          "Jako {@variantrule Bonus Action|XPHB}, wzmacniasz jednego widocznego przez ciebie w promieniu 30 stóp sojusznika. Sojusznik zyskuje {@variantrule Temporary Hit Points|XPHB} równe {@dice 2d6} plus modyfikator zdolności zwiększonej tym atutem. Możesz wykonać tę {@variantrule Bonus Action|XPHB} liczbę razy równą twojej {@variantrule Proficiency|XPHB|Premii Biegłości}, a odzyskujesz wszystkie użycia, gdy ukończysz {@variantrule Long Rest|XPHB}."
+          "Jako {@variantrule Bonus Action|XPHB}, wzmacniasz jednego widocznego przez ciebie w promieniu 30 stóp sojusznika. Sojusznik zyskuje {@variantrule Temporary Hit Points|XPHB} równe {@dice 2d6} plus modyfikator cechy zwiększonej tym atutem. Możesz wykonać tę {@variantrule Bonus Action|XPHB} liczbę razy równą twojej {@variantrule Proficiency|XPHB|Premii Biegłości}, a odzyskujesz wszystkie użycia, gdy ukończysz {@variantrule Long Rest|XPHB}."
         ]
       },
       {
         "type": "entries",
         "name": "Ostatnia Szansa",
         "entries": [
-          "Masz {@variantrule Advantage|XPHB} na rzutach na atak, będąc {@status Bloodied|XPHB}."
+          "Masz {@variantrule Advantage|XPHB} na rzutach ataku, będąc {@status Bloodied|XPHB}."
         ]
       }
     ],
@@ -4168,7 +4168,7 @@
     "category": "Ogólny"
   },
   "purple-dragon-rook": {
-    "name": "Wieża Purpurowych Smoków",
+    "name": "Rekrut Purpurowych Smoków",
     "entries": [
       "Zyskujesz następujące korzyści.",
       {
@@ -4180,7 +4180,7 @@
       },
       {
         "type": "entries",
-        "name": "Zjednujący Okrzyk",
+        "name": "Mobilizujący Okrzyk",
         "entries": [
           "Gdy rzucasz na {@variantrule Initiative|XPHB} i nie masz stanu {@condition Incapacitated|XPHB}, możesz wybrać liczbę widocznych przez ciebie w promieniu 30 stóp stworów równą twojej {@variantrule Proficiency|XPHB|Premii Biegłości}. Te stwory zyskują {@variantrule Heroic Inspiration|XPHB}.",
           "Gdy raz użyjesz tej korzyści, nie możesz jej użyć ponownie, dopóki nie ukończysz {@variantrule Long Rest|XPHB}."
@@ -4198,7 +4198,7 @@
         "type": "entries",
         "name": "Nekroza",
         "entries": [
-          "Gdy rzucasz na obrażenia zadające obrażenia Nekrotyczne, możesz sprawić, że jeden stwór otrzymujący te obrażenia zyska stan {@condition Poisoned|XPHB} do początku twojej następnej tury. Gdy raz użyjesz tej korzyści, nie możesz jej użyć ponownie, dopóki nie ukończysz {@variantrule Short Rest|XPHB|Krótkiego} lub {@variantrule Long Rest|XPHB}."
+          "Gdy rzucasz na obrażenia zadające obrażenia nekrotyczne, możesz sprawić, że jeden stwór otrzymujący te obrażenia zyska stan {@condition Poisoned|XPHB} do początku twojej następnej tury. Gdy raz użyjesz tej korzyści, nie możesz jej użyć ponownie, dopóki nie ukończysz {@variantrule Short Rest|XPHB|Krótkiego} lub {@variantrule Long Rest|XPHB}."
         ]
       }
     ],
@@ -4215,21 +4215,21 @@
       "Gdy tworzysz urządzenie, wybierz jedną z następujących opcji:",
       {
         "type": "entries",
-        "name": "Zegarowa Zabawka",
+        "name": "Mechaniczna Zabawka",
         "entries": [
           "Ta zabawka to zegarowe zwierzę, potwór lub osoba, taka jak żaba, mysz, ptak, smok lub żołnierz. Umieszczona na ziemi, zabawka przemieszcza się o 5 stóp po ziemi w każdej swojej turze w losowym kierunku. Wydaje dźwięki odpowiednie dla reprezentowanego stwora."
         ]
       },
       {
         "type": "entries",
-        "name": "Rozpalacz Ognia",
+        "name": "Krzesiwo",
         "entries": [
           "To urządzenie produkuje miniaturowy płomień, którego możesz użyć, by zapalić świecę, pochodnię lub ognisko. Użycie urządzenia wymaga twojej akcji."
         ]
       },
       {
         "type": "entries",
-        "name": "Szkatułka Muzyczna",
+        "name": "Pozytywka",
         "entries": [
           "Otwarta, ta szkatułka muzyczna gra pojedynczą pieśń przy umiarkowanej głośności. Szkatułka przestaje grać, gdy dotrze do końca pieśni lub gdy zostanie zamknięta."
         ]
@@ -4244,7 +4244,7 @@
       "Zyskujesz następujące korzyści.",
       {
         "type": "entries",
-        "name": "Blaskowe Uderzenie",
+        "name": "Promieniste Uderzenie",
         "entries": [
           "Gdy rzucasz na obrażenia zadające obrażenia promieniste, możesz sprawić, że jeden Ogromny lub mniejszy stwór otrzymujący te obrażenia zyska stan {@condition Prone|XPHB}. Gdy raz użyjesz tej korzyści, nie możesz jej użyć ponownie, dopóki nie ukończysz {@variantrule Short Rest|XPHB|Krótkiego} lub {@variantrule Long Rest|XPHB}."
         ]
@@ -4312,7 +4312,7 @@
         "type": "entries",
         "name": "Zaklęcia Rytualne",
         "entries": [
-          "Wybierz liczbę zaklęć poziomu 1 równą twojej {@variantrule Proficiency|XPHB|Premii Biegłości}, które posiadają {@filter znacznik Rytuału|spells|level=1|components & miscellaneous=ritual}. Zawsze masz przygotowane te zaklęcia i możesz je rzucić dowolnymi posiadanymi miejscami zaklęć. Zdolnością czarodziejską tych zaklęć jest zdolność zwiększona tym atutem. Ilekroć twoja {@variantrule Proficiency|XPHB|Premia Biegłości} następnie się zwiększy, możesz dodać dodatkowe zaklęcie poziomu 1 ze znacznikiem {@variantrule Ritual|XPHB} do zaklęć zawsze przygotowanych dzięki tej cesze."
+          "Wybierz liczbę zaklęć poziomu 1 równą twojej {@variantrule Proficiency|XPHB|Premii Biegłości}, które posiadają {@filter znacznik Rytuału|spells|level=1|components & miscellaneous=ritual}. Zawsze masz przygotowane te zaklęcia i możesz je rzucić dowolnymi posiadanymi miejscami zaklęć. Zdolnością czarodziejską tych zaklęć jest cecha zwiększona tym atutem. Ilekroć twoja {@variantrule Proficiency|XPHB|Premia Biegłości} następnie się zwiększy, możesz dodać dodatkowe zaklęcie poziomu 1 ze znacznikiem {@variantrule Ritual|XPHB} do zaklęć zawsze przygotowanych dzięki tej cesze."
         ]
       },
       {
@@ -4436,9 +4436,9 @@
     "prerequisite": ""
   },
   "scion-of-the-outer-planes": {
-    "name": "Latorośl Płaszczyzn Zewnętrznych",
+    "name": "Latorośl Planów Zewnętrznych",
     "entries": [
-      "Twoje powiązanie z Płaszczyzną Zewnętrzną przesyca cię tamtejszą energią. Wybierz rodzaj płaszczyzny wymieniony w tabeli Planarne Przesycenie. Twój wybór daje ci odporność na rodzaj obrażeń oraz zdolność rzucania sztuczki, jak podano w tabeli. Możesz rzucić tę sztuczkę bez składników materialnych, a twoją zdolnością czarodziejską dla niej jest Inteligencja, Mądrość lub Charyzma (wybierz, gdy wybierasz ten atut).",
+      "Twoje powiązanie z Planem Zewnętrznym przesyca cię tamtejszą energią. Wybierz rodzaj planu wymieniony w tabeli Planarne Przesycenie. Twój wybór daje ci odporność na rodzaj obrażeń oraz zdolność rzucania sztuczki, jak podano w tabeli. Możesz rzucić tę sztuczkę bez składników materialnych, a twoją zdolnością czarodziejską dla niej jest Inteligencja, Mądrość lub Charyzma (wybierz, gdy wybierasz ten atut).",
       {
         "type": "table",
         "colStyles": [
@@ -4447,28 +4447,28 @@
           "col-4"
         ],
         "colLabels": [
-          "Płaszczyzna",
+          "Plan",
           "Odporność na Obrażenia",
           "Sztuczka"
         ],
         "rows": [
           [
-            "Chaotyczna Płaszczyzna Zewnętrzna",
+            "Chaotyczna Plan Zewnętrzny",
             "Trucizna",
             "{@spell Minor illusion}"
           ],
           [
-            "Zła Płaszczyzna Zewnętrzna",
+            "Zła Plan Zewnętrzny",
             "Nekrotyczne",
             "{@spell Chill touch}"
           ],
           [
-            "Dobra Płaszczyzna Zewnętrzna",
+            "Dobra Plan Zewnętrzny",
             "Promieniste",
             "{@spell Sacred flame}"
           ],
           [
-            "Praworządna Płaszczyzna Zewnętrzna",
+            "Praworządna Plan Zewnętrzny",
             "Moc",
             "{@spell Guidance}"
           ],
@@ -4490,7 +4490,7 @@
       {
         "type": "list",
         "items": [
-          "Gdy widoczny przez ciebie stwór trafi cię rzutem na atak, możesz wykorzystać swoją reakcję, by zmusić ten stwór do powtórzenia rzutu. Gdy raz użyjesz tej zdolności, nie możesz jej użyć ponownie, dopóki nie rzucisz na inicjatywę na początku walki lub nie ukończysz krótkiego lub długiego odpoczynku."
+          "Gdy widoczny przez ciebie stwór trafi cię rzutem ataku, możesz wykorzystać swoją reakcję, by zmusić ten stwór do powtórzenia rzutu. Gdy raz użyjesz tej zdolności, nie możesz jej użyć ponownie, dopóki nie rzucisz na inicjatywę na początku walki lub nie ukończysz krótkiego lub długiego odpoczynku."
         ]
       }
     ],
@@ -4514,7 +4514,7 @@
         "name": "Niedobrowolna Zmiana",
         "entries": [
           "Pewne okoliczności mogą mimowolnie wyzwolić twoją przemianę. Gdy wybierasz ten atut, rzuć na tabeli Katalizator Zmiany, by określić, co wyzwala twoją zmianę.",
-          "Po doświadczeniu katalizatora, na początku swojej następnej tury, wykonaj rzut obronny Charyzmy (KT 13 plus twoja {@variantrule Proficiency|XPHB|Premia Biegłości}). Przy nieudanym rzucie natychmiast używasz Alternatywnej Formy, by rzucić {@spell Alter Self|XPHB} bez miejsca zaklęcia. Jeśli już zużyłeś użycie tej cechy, zamiast tego masz stan {@condition Stunned|XPHB} do początku swojej następnej tury.",
+          "Po doświadczeniu katalizatora, na początku swojej następnej tury, wykonaj rzut obronny na Charyzmę (ST 13 plus twoja {@variantrule Proficiency|XPHB|Premia Biegłości}). Przy nieudanym rzucie natychmiast używasz Alternatywnej Formy, by rzucić {@spell Alter Self|XPHB} bez miejsca zaklęcia. Jeśli już zużyłeś użycie tej cechy, zamiast tego masz stan {@condition Stunned|XPHB} do początku swojej następnej tury.",
           {
             "type": "table",
             "caption": "Katalizator Zmiany",
@@ -4572,7 +4572,7 @@
       },
       {
         "type": "entries",
-        "name": "Zatrzymanie",
+        "name": "Stój",
         "entries": [
           "Gdy trafisz stwora {@action Opportunity Attack|XPHB}, {@variantrule Speed|XPHB} stwora staje się 0 do końca obecnej tury."
         ]
@@ -4584,8 +4584,8 @@
   "servo-crafting": {
     "name": "Konstruowanie Servo",
     "entries": [
-      "Jesteś biegły w tworzeniu {@creature servo|psk|servo} - maleńkich konstruktów pełniących funkcję osobistych asystentów. Możesz rzucić zaklęcie {@spell find familiar} jako rytuał, tworząc {@creature servo|psk} służące jako twój chowaniec zamiast zwierzęcia. Statystyki {@creature servo|psk} pojawiają się w sekcji \"Stwory-Artefakty\" tego dokumentu. Pod każdym innym względem servo-chowaniec funkcjonuje tak, jak opisano w zaklęciu {@spell find familiar}.",
-      "Możesz komunikować się telepatycznie ze swoim servo-chowańcem i postrzegać jego zmysłami, dopóki jesteście na tej samej płaszczyźnie egzystencji. Możesz mówić przez swoje servo swoim własnym głosem.",
+      "Jesteś biegły w tworzeniu {@creature servo|psk|serwo} - maleńkich konstruktów pełniących funkcję osobistych asystentów. Możesz rzucić zaklęcie {@spell find familiar} jako rytuał, tworząc {@creature servo|psk} służące jako twój chowaniec zamiast zwierzęcia. Statystyki {@creature servo|psk} pojawiają się w sekcji \"Stwory-Artefakty\" tego dokumentu. Pod każdym innym względem servo-chowaniec funkcjonuje tak, jak opisano w zaklęciu {@spell find familiar}.",
+      "Możesz komunikować się telepatycznie ze swoim servo-chowańcem i postrzegać jego zmysłami, dopóki jesteście na tym samym planie egzystencji. Możesz mówić przez swoje servo swoim własnym głosem.",
       "Dodatkowo, gdy wykonujesz akcję {@action Attack}, możesz zrezygnować z jednego ze swoich ataków, by pozwolić swojemu servo-chowańcowi wykonać jeden własny atak."
     ],
     "prerequisite": "Inteligencja 13+",
@@ -4605,7 +4605,7 @@
       {
         "type": "list",
         "items": [
-          "Uczysz się zaklęcia {@spell invisibility} oraz jednego wybranego przez ciebie {@filter zaklęcia poziomu 1|spells|level=1|school=I;N}. {@filter Zaklęcie poziomu 1|spells|level=1|school=I;N} musi być ze szkoły magii iluzji lub nekromancji. Możesz rzucić każde z tych zaklęć bez zużywania miejsca zaklęcia. Gdy raz rzucisz jedno z tych zaklęć w ten sposób, nie możesz ponownie rzucić go w ten sposób, dopóki nie ukończysz długiego odpoczynku. Możesz też rzucić te zaklęcia, wykorzystując posiadane miejsca zaklęć odpowiedniego poziomu. Zdolnością czarodziejską tych zaklęć jest zdolność zwiększona tym atutem."
+          "Uczysz się zaklęcia {@spell invisibility} oraz jednego wybranego przez ciebie {@filter zaklęcia poziomu 1|spells|level=1|school=I;N}. {@filter Zaklęcie poziomu 1|spells|level=1|school=I;N} musi być ze szkoły magii iluzji lub nekromancji. Możesz rzucić każde z tych zaklęć bez zużywania miejsca zaklęcia. Gdy raz rzucisz jedno z tych zaklęć w ten sposób, nie możesz ponownie rzucić go w ten sposób, dopóki nie ukończysz długiego odpoczynku. Możesz też rzucić te zaklęcia, wykorzystując posiadane miejsca zaklęć odpowiedniego poziomu. Zdolnością czarodziejską tych zaklęć jest cecha zwiększona tym atutem."
         ]
       }
     ],
@@ -4620,7 +4620,7 @@
         "type": "entries",
         "name": "Magia Cienia",
         "entries": [
-          "Wybierz jedno {@filter zaklęcie poziomu 1 ze szkoły Iluzji lub Nekromancji|spells|level=1|school=I;N}. Zawsze masz przygotowane to zaklęcie oraz zaklęcie {@spell Invisibility|XPHB}. Możesz rzucić każde z tych zaklęć bez zużywania miejsca zaklęcia. Gdy raz rzucisz jedno z nich w ten sposób, nie możesz ponownie rzucić go w ten sposób, dopóki nie ukończysz {@variantrule Long Rest|XPHB}. Możesz też rzucić te zaklęcia, wykorzystując posiadane miejsca zaklęć odpowiedniego poziomu. Zdolnością czarodziejską tych zaklęć jest zdolność zwiększona tym atutem."
+          "Wybierz jedno {@filter zaklęcie poziomu 1 ze szkoły Iluzji lub Nekromancji|spells|level=1|school=I;N}. Zawsze masz przygotowane to zaklęcie oraz zaklęcie {@spell Invisibility|XPHB}. Możesz rzucić każde z tych zaklęć bez zużywania miejsca zaklęcia. Gdy raz rzucisz jedno z nich w ten sposób, nie możesz ponownie rzucić go w ten sposób, dopóki nie ukończysz {@variantrule Long Rest|XPHB}. Możesz też rzucić te zaklęcia, wykorzystując posiadane miejsca zaklęć odpowiedniego poziomu. Zdolnością czarodziejską tych zaklęć jest cecha zwiększona tym atutem."
         ]
       }
     ],
@@ -4633,7 +4633,7 @@
       "Zyskujesz następujące korzyści.",
       {
         "type": "entries",
-        "name": "Klątwa",
+        "name": "Urok",
         "entries": [
           "Zawsze masz przygotowane zaklęcie {@spell Hex|XPHB}. Inteligencja, Mądrość lub Charyzma jest twoją zdolnością czarodziejską dla tego zaklęcia (wybierz, gdy wybierasz ten atut). Możesz rzucić je raz bez miejsca zaklęcia, a odzyskujesz zdolność rzucania go w ten sposób, gdy ukończysz {@variantrule Long Rest|XPHB}. Możesz też rzucić to zaklęcie, wykorzystując dowolne posiadane miejsca zaklęć."
         ]
@@ -4642,7 +4642,7 @@
         "type": "entries",
         "name": "Magia Klątwy",
         "entries": [
-          "Gdy stwór, którego przekląłeś zaklęciem {@spell Hex|XPHB}, trafi cię rzutem na atak, stwór otrzymuje obrażenia Psychiczne równe twojej {@variantrule Proficiency|XPHB|Premii Biegłości}. Stwór otrzymuje te obrażenia tylko raz na turę."
+          "Gdy stwór, którego przekląłeś zaklęciem {@spell Hex|XPHB}, trafi cię rzutem ataku, stwór otrzymuje obrażenia psychiczne równe twojej {@variantrule Proficiency|XPHB|Premii Biegłości}. Stwór otrzymuje te obrażenia tylko raz na turę."
         ]
       }
     ],
@@ -4672,14 +4672,14 @@
         "type": "entries",
         "name": "Strzelanie w Zwarciu",
         "entries": [
-          "Znajdowanie się w promieniu 5 stóp od wroga nie nakłada {@variantrule Disadvantage|XPHB} na twoje rzuty na atak bronią Dystansową."
+          "Znajdowanie się w promieniu 5 stóp od wroga nie nakłada {@variantrule Disadvantage|XPHB} na twoje rzuty ataku bronią Dystansową."
         ]
       },
       {
         "type": "entries",
         "name": "Dalekie Strzały",
         "entries": [
-          "Atakowanie na dalekim dystansie nie nakłada {@variantrule Disadvantage|XPHB} na twoje rzuty na atak bronią Dystansową."
+          "Atakowanie na dalekim dystansie nie nakłada {@variantrule Disadvantage|XPHB} na twoje rzuty ataku bronią Dystansową."
         ]
       }
     ],
@@ -4694,14 +4694,14 @@
         "type": "entries",
         "name": "Uderzenie Tarczą",
         "entries": [
-          "Jeśli atakujesz stwora w promieniu 5 stóp od siebie jako część akcji {@action Attack|XPHB} i trafisz bronią Wręcz, możesz natychmiast uderzyć cel swoją {@item Shield|XPHB}, jeśli jest wyposażona, zmuszając cel do wykonania rzutu obronnego Siły ({@dc 8} plus twój modyfikator Siły i {@variantrule Proficiency|XPHB|Premia Biegłości}). Przy nieudanym rzucie albo odpychasz cel o 5 stóp od siebie, albo sprawiasz, że otrzymuje stan {@condition Prone|XPHB} (twój wybór). Możesz użyć tej korzyści tylko raz w każdej swojej turze."
+          "Jeśli atakujesz stwora w promieniu 5 stóp od siebie jako część akcji {@action Attack|XPHB} i trafisz bronią Wręcz, możesz natychmiast uderzyć cel swoją {@item Shield|XPHB}, jeśli jest wyposażona, zmuszając cel do wykonania rzutu obronnego na Siłę ({@dc 8} plus twój modyfikator Siły i {@variantrule Proficiency|XPHB|Premia Biegłości}). Przy nieudanym rzucie albo odpychasz cel o 5 stóp od siebie, albo sprawiasz, że otrzymuje stan {@condition Prone|XPHB} (twój wybór). Możesz użyć tej korzyści tylko raz w każdej swojej turze."
         ]
       },
       {
         "type": "entries",
         "name": "Zasłoń się Tarczą",
         "entries": [
-          "Jeśli zostaniesz poddany efektowi pozwalającemu na wykonanie rzutu obronnego Zręczności, by otrzymać tylko połowę obrażeń, możesz wykonać {@variantrule Reaction|XPHB}, by nie otrzymać żadnych obrażeń, jeśli zdasz rzut obronny i trzymasz {@item Shield|XPHB}."
+          "Jeśli zostaniesz poddany efektowi pozwalającemu na wykonanie rzutu obronnego na Zręczność, by otrzymać tylko połowę obrażeń, możesz wykonać {@variantrule Reaction|XPHB}, by nie otrzymać żadnych obrażeń, jeśli zdasz rzut obronny i trzymasz {@item Shield|XPHB}."
         ]
       }
     ],
@@ -4746,7 +4746,7 @@
     "prerequisite": ""
   },
   "skulker": {
-    "name": "Cichodajny",
+    "name": "Skradacz",
     "entries": [
       "Zyskujesz następujące korzyści.",
       {
@@ -4767,7 +4767,7 @@
         "type": "entries",
         "name": "Snajper",
         "entries": [
-          "Jeśli wykonasz rzut na atak, będąc ukrytym, a rzut chybi, wykonanie rzutu na atak nie zdradza twojej lokalizacji."
+          "Jeśli wykonasz rzut ataku, będąc ukrytym, a rzut chybi, wykonanie rzutu ataku nie zdradza twojej lokalizacji."
         ]
       }
     ],
@@ -4782,14 +4782,14 @@
         "type": "entries",
         "name": "Podcięcie Ścięgna",
         "entries": [
-          "Raz na turę, gdy trafisz stwora atakiem zadającym obrażenia Sieczne, możesz zmniejszyć {@variantrule Speed|XPHB} tego stwora o 10 stóp do początku swojej następnej tury."
+          "Raz na turę, gdy trafisz stwora atakiem zadającym obrażenia sieczne, możesz zmniejszyć {@variantrule Speed|XPHB} tego stwora o 10 stóp do początku swojej następnej tury."
         ]
       },
       {
         "type": "entries",
         "name": "Wzmocnione Trafienie Krytyczne",
         "entries": [
-          "Gdy zadasz {@variantrule Critical Hit|XPHB} zadające obrażenia Sieczne stworowi, ma ono {@variantrule Disadvantage|XPHB} na rzutach na atak do początku twojej następnej tury."
+          "Gdy zadasz {@variantrule Critical Hit|XPHB} zadające obrażenia sieczne stworowi, ma ono {@variantrule Disadvantage|XPHB} na rzutach ataku do początku twojej następnej tury."
         ]
       }
     ],
@@ -4799,7 +4799,7 @@
   "soul-of-the-storm-giant": {
     "name": "Dusza Sztormowego Olbrzyma",
     "entries": [
-      "Przejawiłeś magię burzy charakterystyczną dla sztormowych olbrzymów, dającą ci następujące korzyści:",
+      "Przejawiłeś magię burzy charakterystyczną dla Sztormowych Olbrzymów, dającą ci następujące korzyści:",
       {
         "type": "list",
         "style": "list-hang-notitle",
@@ -4808,7 +4808,7 @@
             "type": "item",
             "name": "Aura Nawałnicy",
             "entries": [
-              "Jako akcję dodatkową, otaczasz się aurą magicznego wiatru i błyskawic, która rozciąga się na 10 stóp od ciebie we wszystkich kierunkach, ale nie przez {@quickref Cover||total cover||total cover}. Aura utrzymuje się do początku twojej następnej tury lub dopóki nie masz stanu bezradny. Dopóki aura jest aktywna, masz odporność na obrażenia od pioruna i gromu. Dodatkowo rzuty na atak przeciwko tobie mają utrudnienie, a ilekroć inny stwór rozpocznie swoją turę w aurze, możesz zmusić stwora do wykonania rzutu obronnego Siły (KT równa 8 + twoja premia biegłości + modyfikator zdolności zwiększonej tym atutem). Przy nieudanym rzucie prędkość stwora zostaje zmniejszona o połowę do początku jego następnej tury. Możesz użyć tej akcji dodatkowej liczbę razy równą twojej premii biegłości, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz długi odpoczynek."
+              "Jako akcję dodatkową, otaczasz się aurą magicznego wiatru i błyskawic, która rozciąga się na 10 stóp od ciebie we wszystkich kierunkach, ale nie przez {@quickref Cover||3||pełna osłona}. Aura utrzymuje się do początku twojej następnej tury lub dopóki nie masz stanu bezradny. Dopóki aura jest aktywna, masz odporność na obrażenia od pioruna i gromu. Dodatkowo rzuty ataku przeciwko tobie mają utrudnienie, a ilekroć inny stwór rozpocznie swoją turę w aurze, możesz zmusić stwora do wykonania rzutu obronnego na Siłę (ST równa 8 + twoja premia biegłości + modyfikator cechy zwiększonej tym atutem). Przy nieudanym rzucie prędkość stwora zostaje zmniejszona o połowę do początku jego następnej tury. Możesz użyć tej akcji dodatkowej liczbę razy równą twojej premii biegłości, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz długi odpoczynek."
             ]
           }
         ]
@@ -4854,21 +4854,21 @@
         "type": "entries",
         "name": "Ominięcie Osłony",
         "entries": [
-          "Twoje rzuty na atak zaklęciami ignorują {@variantrule Cover|XPHB|Połowiczną Osłonę} i {@variantrule Cover|XPHB|Trzy Czwarte Osłony}."
+          "Twoje rzuty ataku zaklęciami ignorują {@variantrule Cover|XPHB|Połowiczną Osłonę} i {@variantrule Cover|XPHB|Trzy Czwarte Osłony}."
         ]
       },
       {
         "type": "entries",
         "name": "Rzucanie w Zwarciu",
         "entries": [
-          "Znajdowanie się w promieniu 5 stóp od wroga nie nakłada {@variantrule Disadvantage|XPHB} na twoje rzuty na atak zaklęciami."
+          "Znajdowanie się w promieniu 5 stóp od wroga nie nakłada {@variantrule Disadvantage|XPHB} na twoje rzuty ataku zaklęciami."
         ]
       },
       {
         "type": "entries",
         "name": "Zwiększony Zasięg",
         "entries": [
-          "Gdy rzucasz zaklęcie, które ma zasięg co najmniej 10 stóp i wymaga wykonania rzutu na atak, możesz zwiększyć zasięg zaklęcia o 60 stóp."
+          "Gdy rzucasz zaklęcie, które ma zasięg co najmniej 10 stóp i wymaga wykonania rzutu ataku, możesz zwiększyć zasięg zaklęcia o 60 stóp."
         ]
       }
     ],
@@ -4943,14 +4943,14 @@
         "type": "entries",
         "name": "Duszenie",
         "entries": [
-          "Twoi sojusznicy mają {@variantrule Advantage|XPHB} na rzutach na atak przeciwko stworowi {@condition Grappled|XPHB} przez ciebie."
+          "Twoi sojusznicy mają {@variantrule Advantage|XPHB} na rzutach ataku przeciwko stworowi {@condition Grappled|XPHB} przez ciebie."
         ]
       },
       {
         "type": "entries",
         "name": "Solidny Węzeł",
         "entries": [
-          "Gdy używasz {@item Chain|XPHB}, {@item Manacles|XPHB} lub {@item Rope|XPHB}, by związać stwora, dodaj swoją {@variantrule Proficiency|XPHB|Premię Biegłości} do KT ucieczki lub zerwania {@item Chain|XPHB}, {@item Manacles|XPHB} lub {@item Rope|XPHB}."
+          "Gdy używasz {@item Chain|XPHB}, {@item Manacles|XPHB} lub {@item Rope|XPHB}, by związać stwora, dodaj swoją {@variantrule Proficiency|XPHB|Premię Biegłości} do ST ucieczki lub zerwania {@item Chain|XPHB}, {@item Manacles|XPHB} lub {@item Rope|XPHB}."
         ]
       },
       {
@@ -4972,43 +4972,43 @@
         "type": "entries",
         "name": "Uderzenie Chmury",
         "entries": [
-          "Cel otrzymuje dodatkowe {@damage 1d4} obrażeń od gromu. Jeśli cel jest stworem, musi zdać rzut obronny Mądrości, w przeciwnym razie stajesz się dla niego niewidzialny do początku twojej następnej tury lub dopóki nie wykonasz rzutu na atak lub nie rzucisz zaklęcia."
+          "Cel otrzymuje dodatkowe {@damage 1d4} obrażeń od gromu. Jeśli cel jest stworem, musi zdać rzut obronny na Mądrość, w przeciwnym razie stajesz się dla niego niewidzialny do początku twojej następnej tury lub dopóki nie wykonasz rzutu ataku lub nie rzucisz zaklęcia."
         ]
       },
       {
         "type": "entries",
-        "name": "Uderzenie Ognia",
+        "name": "Ogniste Uderzenie",
         "entries": [
-          "Cel otrzymuje dodatkowe {@damage 1d10} obrażeń ognia."
+          "Cel otrzymuje dodatkowe {@damage 1d10} obrażeń od ognia."
         ]
       },
       {
         "type": "entries",
         "name": "Uderzenie Mrozu",
         "entries": [
-          "Cel otrzymuje dodatkowe {@damage 1d6} obrażeń zimna. Jeśli cel jest stworem, musi zdać rzut obronny Kondycji, w przeciwnym razie jego prędkość zostaje zredukowana do 0 do początku twojej następnej tury."
+          "Cel otrzymuje dodatkowe {@damage 1d6} obrażeń od zimna. Jeśli cel jest stworem, musi zdać rzut obronny na Kondycję, w przeciwnym razie jego prędkość zostaje zredukowana do 0 do początku twojej następnej tury."
         ]
       },
       {
         "type": "entries",
         "name": "Uderzenie Wzgórza",
         "entries": [
-          "Cel otrzymuje dodatkowe {@damage 1d6} obrażeń rodzaju broni. Jeśli cel jest stworem, musi zdać rzut obronny Siły albo otrzyma stan powalony."
+          "Cel otrzymuje dodatkowe {@damage 1d6} obrażeń rodzaju broni. Jeśli cel jest stworem, musi zdać rzut obronny na Siłę albo otrzyma stan powalony."
         ]
       },
       {
         "type": "entries",
         "name": "Uderzenie Kamienia",
         "entries": [
-          "Cel otrzymuje dodatkowe {@damage 1d6} obrażeń od mocy. Jeśli cel jest stworem, musi zdać rzut obronny Siły albo zostanie odepchnięty o 10 stóp od ciebie po linii prostej."
+          "Cel otrzymuje dodatkowe {@damage 1d6} obrażeń od mocy. Jeśli cel jest stworem, musi zdać rzut obronny na Siłę albo zostanie odepchnięty o 10 stóp od ciebie po linii prostej."
         ]
       },
       {
         "type": "entries",
         "name": "Uderzenie Burzy",
         "entries": [
-          "Cel otrzymuje dodatkowe {@damage 1d6} obrażeń od pioruna. Jeśli cel jest stworem, musi zdać rzut obronny Kondycji, w przeciwnym razie ma utrudnienie na rzutach na atak do początku twojej następnej tury.",
-          "Klasa trudności rzutu obronnego dla tych efektów wynosi 8 + twoja premia biegłości + twój modyfikator Siły lub Kondycji.",
+          "Cel otrzymuje dodatkowe {@damage 1d6} obrażeń od pioruna. Jeśli cel jest stworem, musi zdać rzut obronny na Kondycję, w przeciwnym razie ma utrudnienie na rzutach ataku do początku twojej następnej tury.",
+          "Stopień Trudności rzutu obronnego dla tych efektów wynosi 8 + twoja premia biegłości + twój modyfikator Siły lub Kondycji.",
           "Możesz użyć tego atutu liczbę razy równą twojej premii biegłości, a odzyskujesz wszystkie zużyte użycia, gdy ukończysz długi odpoczynek."
         ]
       }
@@ -5040,12 +5040,12 @@
           [
             "Lorehold",
             "Wybierz dwie z {@spell light}, {@spell sacred flame} i {@spell thaumaturgy}.",
-            "Wybierz jedno {@filter zaklęcie poziomu 1 kleryka lub czarodzieja|spells|level=1|class=cleric;wizard}."
+            "Wybierz jedno {@filter zaklęcie poziomu 1 kapłana lub czarodzieja|spells|level=1|class=cleric;wizard}."
           ],
           [
             "Prismari",
             "Wybierz dwie z {@spell fire bolt}, {@spell prestidigitation} i {@spell ray of frost}.",
-            "Wybierz jedno {@filter zaklęcie poziomu 1 barda lub czarodzieja wrodzonego|spells|level=1|class=bard;sorcerer}."
+            "Wybierz jedno {@filter zaklęcie poziomu 1 barda lub zaklinacza|spells|level=1|class=bard;sorcerer}."
           ],
           [
             "Quandrix",
@@ -5055,7 +5055,7 @@
           [
             "Silverquill",
             "Wybierz dwie z {@spell sacred flame}, {@spell thaumaturgy} i {@spell vicious mockery}.",
-            "Wybierz jedno {@filter zaklęcie poziomu 1 barda lub kleryka|spells|level=1|class=bard;cleric}."
+            "Wybierz jedno {@filter zaklęcie poziomu 1 barda lub kapłana|spells|level=1|class=bard;cleric}."
           ],
           [
             "Więdnący kwiat",
@@ -5110,7 +5110,7 @@
   "svirfneblin-magic": {
     "name": "Magia Svirfneblinów",
     "entries": [
-      "Odziedziczyłeś wrodzoną zdolność rzucania zaklęć swoich przodków. Ta zdolność pozwala ci rzucać {@spell nondetection} na siebie dowolnie, bez potrzeby składnika materialnego. Możesz też rzucić każde z poniższych zaklęć raz z tą zdolnością: {@spell blindness/deafness}, {@spell blur} i {@spell disguise self}. Odzyskujesz zdolność rzucania tych zaklęć, gdy ukończysz długi odpoczynek.",
+      "Odziedziczyłeś wrodzoną cecha rzucania zaklęć swoich przodków. Ta zdolność pozwala ci rzucać {@spell nondetection} na siebie dowolnie, bez potrzeby składnika materialnego. Możesz też rzucić każde z poniższych zaklęć raz z tą zdolnością: {@spell blindness/deafness}, {@spell blur} i {@spell disguise self}. Odzyskujesz zdolność rzucania tych zaklęć, gdy ukończysz długi odpoczynek.",
       "Inteligencja jest twoją zdolnością czarodziejską dla tych zaklęć, a rzucasz je na ich najniższych możliwych poziomach."
     ],
     "category": "Atut",
@@ -5146,7 +5146,7 @@
         "type": "entries",
         "name": "Agenda Symbiotyczna",
         "entries": [
-          "Natychmiast po wykonaniu {@variantrule D20 Test|XPHB} i wyrzuceniu 1 na {@dice d20}, twój symbiont próbuje przejąć kontrolę. Wykonaj rzut obronny Charyzmy (KT 13 plus twoja {@variantrule Proficiency|XPHB|Premia Biegłości}). Przy nieudanym rzucie masz stan {@condition Charmed|XPHB} przez {@dice 1d12} godzin. Będąc {@condition Charmed|XPHB}, musisz starać się podążać za poleceniami symbionta i realizować jego cele, zgodnie z decyzją MG. Ilekroć otrzymasz obrażenia, możesz powtórzyć ten rzut obronny, kończąc efekt w przypadku sukcesu.",
+          "Natychmiast po wykonaniu {@variantrule D20 Test|XPHB} i wyrzuceniu 1 na {@dice d20}, twój symbiont próbuje przejąć kontrolę. Wykonaj rzut obronny na Charyzmę (ST 13 plus twoja {@variantrule Proficiency|XPHB|Premia Biegłości}). Przy nieudanym rzucie masz stan {@condition Charmed|XPHB} przez {@dice 1d12} godzin. Będąc {@condition Charmed|XPHB}, musisz starać się podążać za poleceniami symbionta i realizować jego cele, zgodnie z decyzją MG. Ilekroć otrzymasz obrażenia, możesz powtórzyć ten rzut obronny, kończąc efekt w przypadku sukcesu.",
           "Wedle uznania MG, możesz wykonać ten rzut obronny, ilekroć działasz wbrew agendzie symbionta."
         ]
       }
@@ -5162,7 +5162,7 @@
         "type": "entries",
         "name": "Wzmocniony Atak bez Broni",
         "entries": [
-          "Gdy trafisz swoim {@variantrule Unarmed Strike|XPHB} i zadasz obrażenia, możesz zadać obrażenia Obuchowe równe {@damage 1d4} plus twój modyfikator Siły zamiast normalnych obrażeń {@variantrule Unarmed Strike|XPHB}."
+          "Gdy trafisz swoim {@variantrule Unarmed Strike|XPHB} i zadasz obrażenia, możesz zadać obrażenia obuchowe równe {@damage 1d4} plus twój modyfikator Siły zamiast normalnych obrażeń {@variantrule Unarmed Strike|XPHB}."
         ]
       },
       {
@@ -5198,14 +5198,14 @@
         "type": "entries",
         "name": "Mniejsza Telekineza",
         "entries": [
-          "Uczysz się zaklęcia {@spell Mage Hand|XPHB}. Możesz rzucić je bez składników Werbalnych ani Somatycznych, możesz sprawić, że widmowa dłoń otrzyma stan {@condition Invisible|XPHB}, a jej zasięg i odległość, na jaką może się od ciebie oddalić, zwiększają się o 30 stóp, gdy je rzucasz. Zdolnością czarodziejską zaklęcia jest zdolność zwiększona tym atutem."
+          "Uczysz się zaklęcia {@spell Mage Hand|XPHB}. Możesz rzucić je bez składników Werbalnych ani Somatycznych, możesz sprawić, że widmowa dłoń otrzyma stan {@condition Invisible|XPHB}, a jej zasięg i odległość, na jaką może się od ciebie oddalić, zwiększają się o 30 stóp, gdy je rzucasz. Zdolnością czarodziejską zaklęcia jest cecha zwiększona tym atutem."
         ]
       },
       {
         "type": "entries",
-        "name": "Telekinetyczne Pchnięcie",
+        "name": "Pchnięcie telekinetyczne",
         "entries": [
-          "Jako {@variantrule Bonus Action|XPHB}, możesz telekinetycznie popchnąć jednego widocznego przez ciebie w promieniu 30 stóp stwora. Gdy to zrobisz, cel musi zdać rzut obronny Siły ({@dc 8} plus modyfikator zdolności zwiększonej tym atutem i twoja {@variantrule Proficiency|XPHB|Premia Biegłości}) albo zostanie przesunięty o 5 stóp w twoim kierunku lub od ciebie."
+          "Jako {@variantrule Bonus Action|XPHB}, możesz telekinetycznie popchnąć jednego widocznego przez ciebie w promieniu 30 stóp stwora. Gdy to zrobisz, cel musi zdać rzut obronny na Siłę ({@dc 8} plus modyfikator cechy zwiększonej tym atutem i twoja {@variantrule Proficiency|XPHB|Premia Biegłości}) albo zostanie przesunięty o 5 stóp w twoim kierunku lub od ciebie."
         ]
       }
     ],
@@ -5227,7 +5227,7 @@
         "type": "entries",
         "name": "Wykrycie Myśli",
         "entries": [
-          "Zawsze masz przygotowane zaklęcie {@spell Detect Thoughts|XPHB}. Możesz rzucić je bez miejsca zaklęcia ani składników zaklęcia, a musisz ukończyć {@variantrule Long Rest|XPHB}, zanim będziesz mógł ponownie rzucić je w ten sposób. Możesz też rzucić je, wykorzystując posiadane miejsca zaklęć odpowiedniego poziomu. Twoją zdolnością czarodziejską dla zaklęcia jest zdolność zwiększona tym atutem."
+          "Zawsze masz przygotowane zaklęcie {@spell Detect Thoughts|XPHB}. Możesz rzucić je bez miejsca zaklęcia ani składników zaklęcia, a musisz ukończyć {@variantrule Long Rest|XPHB}, zanim będziesz mógł ponownie rzucić je w ten sposób. Możesz też rzucić je, wykorzystując posiadane miejsca zaklęć odpowiedniego poziomu. Twoją zdolnością czarodziejską dla zaklęcia jest cecha zwiększona tym atutem."
         ]
       }
     ],
@@ -5237,7 +5237,7 @@
   "thrown-weapon-fighting": {
     "name": "Walka Bronią Rzucaną",
     "entries": [
-      "Gdy trafisz rzutem na atak dystansowy bronią z właściwością {@itemProperty T|XPHB|Rzucana}, zyskujesz premię +2 do rzutu na obrażenia."
+      "Gdy trafisz rzutem ataku dystansowy bronią z właściwością {@itemProperty T|XPHB|Rzucana}, zyskujesz premię +2 do rzutu na obrażenia."
     ],
     "category": "Styl walki",
     "prerequisite": ""
@@ -5256,16 +5256,16 @@
       "W tobie rezyduje śmiertelna moc, wybuchająca przy najmniejszej prowokacji. Zyskujesz następujące cechy.",
       {
         "type": "entries",
-        "name": "Śmiertelny Dotyk",
+        "name": "Dotyk Śmierci",
         "entries": [
-          "Uczysz się zaklęcia {@spell Chill Touch|XPHB} i możesz je rzucić bez składników zaklęcia. Obrażenia Nekrotyczne zadawane przez ciebie tym zaklęciem ignorują {@spell Resistance|XPHB}. Inteligencja, Mądrość lub Charyzma jest twoją zdolnością czarodziejską dla tego zaklęcia (wybierz, gdy wybierasz ten atut)."
+          "Uczysz się zaklęcia {@spell Chill Touch|XPHB} i możesz je rzucić bez składników zaklęcia. Obrażenia nekrotyczne zadawane przez ciebie tym zaklęciem ignorują {@spell Resistance|XPHB}. Inteligencja, Mądrość lub Charyzma jest twoją zdolnością czarodziejską dla tego zaklęcia (wybierz, gdy wybierasz ten atut)."
         ]
       },
       {
         "type": "entries",
         "name": "Zew Grobu",
         "entries": [
-          "Masz {@variantrule Disadvantage|XPHB} na {@variantrule Death Saving Throw|XPHB|Rzutach Obronnych przed Śmiercią}."
+          "Masz {@variantrule Disadvantage|XPHB} na {@variantrule Death Saving Throw|XPHB|rzutach przeciw śmierci}."
         ]
       }
     ],
@@ -5286,16 +5286,16 @@
       "Zyskujesz następujące korzyści.",
       {
         "type": "entries",
-        "name": "Czarująca Obecność",
+        "name": "Zaczarowująca Obecność",
         "entries": [
-          "Zawsze masz przygotowane zaklęcie {@spell Charm Person|XPHB}. Możesz rzucić je bez miejsca zaklęcia, a musisz ukończyć {@variantrule Long Rest|XPHB}, zanim będziesz mógł ponownie rzucić je w ten sposób. Możesz też rzucić je, wykorzystując posiadane miejsca zaklęć odpowiedniego poziomu. Twoją zdolnością czarodziejską dla zaklęcia jest zdolność zwiększona tym atutem."
+          "Zawsze masz przygotowane zaklęcie {@spell Charm Person|XPHB}. Możesz rzucić je bez miejsca zaklęcia, a musisz ukończyć {@variantrule Long Rest|XPHB}, zanim będziesz mógł ponownie rzucić je w ten sposób. Możesz też rzucić je, wykorzystując posiadane miejsca zaklęć odpowiedniego poziomu. Twoją zdolnością czarodziejską dla zaklęcia jest cecha zwiększona tym atutem."
         ]
       },
       {
         "type": "entries",
         "name": "Nieunikniona Zdrada",
         "entries": [
-          "Masz {@variantrule Advantage|XPHB} na rzutach na atak przeciwko stworom ze stanem {@condition Charmed|XPHB}."
+          "Masz {@variantrule Advantage|XPHB} na rzutach ataku przeciwko stworom ze stanem {@condition Charmed|XPHB}."
         ]
       }
     ],
@@ -5305,7 +5305,7 @@
   "two-weapon-fighting": {
     "name": "Walka Dwiema Broniami",
     "entries": [
-      "Gdy wykonujesz dodatkowy atak w wyniku użycia broni z właściwością {@itemProperty L|XPHB|Lekka}, możesz dodać swój modyfikator zdolności do obrażeń tego ataku, jeśli jeszcze go nie dodajesz do obrażeń."
+      "Gdy wykonujesz dodatkowy atak w wyniku użycia broni z właściwością {@itemProperty L|XPHB|Lekka}, możesz dodać swój modyfikator cechy do obrażeń tego ataku, jeśli jeszcze go nie dodajesz do obrażeń."
     ],
     "category": "Styl walki",
     "prerequisite": "",
@@ -5331,7 +5331,7 @@
         "type": "entries",
         "name": "Czujny",
         "entries": [
-          "Gdy wykonujesz akcję {@action Ready|XPHB}, następny rzut na atak przeciwko tobie ma {@variantrule Disadvantage|XPHB} przed początkiem twojej następnej tury."
+          "Gdy wykonujesz akcję {@action Ready|XPHB}, następny rzut ataku przeciwko tobie ma {@variantrule Disadvantage|XPHB} przed początkiem twojej następnej tury."
         ]
       }
     ],
@@ -5341,8 +5341,8 @@
   "unarmed-fighting": {
     "name": "Walka bez Broni",
     "entries": [
-      "Gdy trafisz swoim {@variantrule Unarmed Strike|XPHB} i zadasz obrażenia, możesz zadać obrażenia Obuchowe równe {@damage 1d6} plus twój modyfikator Siły zamiast normalnych obrażeń {@variantrule Unarmed Strike|XPHB}. Jeśli nie trzymasz żadnej broni ani {@item Shield|XPHB}, gdy wykonujesz rzut na atak, {@dice d6} staje się {@dice d8}.",
-      "Na początku każdej swojej tury możesz zadać {@damage 1d4} obrażeń Obuchowych jednemu stworowi {@condition Grappled|XPHB} przez ciebie."
+      "Gdy trafisz swoim {@variantrule Unarmed Strike|XPHB} i zadasz obrażenia, możesz zadać obrażenia obuchowe równe {@damage 1d6} plus twój modyfikator Siły zamiast normalnych obrażeń {@variantrule Unarmed Strike|XPHB}. Jeśli nie trzymasz żadnej broni ani {@item Shield|XPHB}, gdy wykonujesz rzut ataku, {@dice d6} staje się {@dice d8}.",
+      "Na początku każdej swojej tury możesz zadać {@damage 1d4} obrażeń obuchowych jednemu stworowi {@condition Grappled|XPHB} przez ciebie."
     ],
     "category": "Styl walki",
     "prerequisite": ""
@@ -5362,7 +5362,7 @@
         "type": "entries",
         "name": "Straż Witalności",
         "entries": [
-          "Gdy otrzymasz obrażenia Nekrotyczne, możesz wykonać {@variantrule Reaction|XPHB}, by je złagodzić. Rzuć liczbą k6 równą twojej {@variantrule Proficiency|XPHB|Premii Biegłości} i zsumuj je. Zredukuj otrzymywane obrażenia Nekrotyczne o tę sumę. Gdy raz użyjesz tej korzyści, nie możesz jej użyć ponownie, dopóki nie ukończysz {@variantrule Short Rest|XPHB|Krótkiego} lub {@variantrule Long Rest|XPHB}."
+          "Gdy otrzymasz obrażenia nekrotyczne, możesz wykonać {@variantrule Reaction|XPHB}, by je złagodzić. Rzuć liczbą k6 równą twojej {@variantrule Proficiency|XPHB|Premii Biegłości} i zsumuj je. Zredukuj otrzymywane obrażenia nekrotyczne o tę sumę. Gdy raz użyjesz tej korzyści, nie możesz jej użyć ponownie, dopóki nie ukończysz {@variantrule Short Rest|XPHB|Krótkiego} lub {@variantrule Long Rest|XPHB}."
         ]
       }
     ],
@@ -5377,7 +5377,7 @@
         "type": "entries",
         "name": "Magia Wampira",
         "entries": [
-          "Wybierz jedno zaklęcie poziomu 1 ze szkoły magii Oczarowania lub Iluzji. Zawsze masz przygotowane to zaklęcie oraz zaklęcie {@spell Spider Climb|XPHB}. Możesz rzucić każde z tych zaklęć bez zużywania miejsca zaklęcia, ale gdy rzucasz {@spell Spider Climb|XPHB} w ten sposób, musisz obrać za cel siebie, a musisz ukończyć {@variantrule Long Rest|XPHB}, zanim będziesz mógł ponownie rzucić każde z tych zaklęć w ten sposób. Możesz też rzucić dowolne z tych zaklęć, wykorzystując posiadane miejsca zaklęć odpowiedniego poziomu. Twoją zdolnością czarodziejską dla tych zaklęć jest zdolność zwiększona tym atutem."
+          "Wybierz jedno zaklęcie poziomu 1 ze szkoły magii Oczarowania lub Iluzji. Zawsze masz przygotowane to zaklęcie oraz zaklęcie {@spell Spider Climb|XPHB}. Możesz rzucić każde z tych zaklęć bez zużywania miejsca zaklęcia, ale gdy rzucasz {@spell Spider Climb|XPHB} w ten sposób, musisz obrać za cel siebie, a musisz ukończyć {@variantrule Long Rest|XPHB}, zanim będziesz mógł ponownie rzucić każde z tych zaklęć w ten sposób. Możesz też rzucić dowolne z tych zaklęć, wykorzystując posiadane miejsca zaklęć odpowiedniego poziomu. Twoją zdolnością czarodziejską dla tych zaklęć jest cecha zwiększona tym atutem."
         ]
       }
     ],
@@ -5404,9 +5404,9 @@
       },
       {
         "type": "entries",
-        "name": "Wampiryczne Połączenie",
+        "name": "Wampirze Połączenie",
         "entries": [
-          "MG określa los twojego byłego wampirzego mistrza. Dopóki ty i twój były wampirzy mistrz znajdujecie się na tej samej płaszczyźnie egzystencji, wampir może komunikować się z tobą telepatycznie, a ty możesz zdecydować, by pozwolić wampirowi postrzegać twoimi zmysłami."
+          "MG określa los twojego byłego wampirzego mistrza. Dopóki ty i twój były wampirzy mistrz znajdujecie się na tym samym planie egzystencji, wampir może komunikować się z tobą telepatycznie, a ty możesz zdecydować, by pozwolić wampirowi postrzegać twoimi zmysłami."
         ]
       }
     ],
@@ -5424,7 +5424,7 @@
   "vigor-of-the-hill-giant": {
     "name": "Wigor Wzgórzowego Olbrzyma",
     "entries": [
-      "Przejawiłeś odporność charakterystyczną dla wzgórzowych olbrzymów, dającą ci następujące korzyści:",
+      "Przejawiłeś odporność charakterystyczną dla Wzgórzowych Olbrzymów, dającą ci następujące korzyści:",
       {
         "type": "list",
         "style": "list-hang-notitle",
@@ -5457,7 +5457,7 @@
         "type": "entries",
         "name": "Koncentracja",
         "entries": [
-          "Masz {@variantrule Advantage|XPHB} na rzutach obronnych Kondycji, które wykonujesz, by utrzymać {@status Concentration|XPHB}."
+          "Masz {@variantrule Advantage|XPHB} na rzutach obronnych na Kondycję, które wykonujesz, by utrzymać {@status Concentration|XPHB}."
         ]
       },
       {
@@ -5493,7 +5493,7 @@
         "type": "entries",
         "name": "Wzmożona Podejrzliwość",
         "entries": [
-          "Ilekroć wykonujesz akcję {@action Search|XPHB}, możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do dowolnego testu zdolności wykonanego jako część tej akcji."
+          "Ilekroć wykonujesz akcję {@action Search|XPHB}, możesz rzucić {@dice 1d4} i dodać wyrzuconą liczbę do dowolnego testu cechy wykonanego jako część tej akcji."
         ]
       },
       {
@@ -5501,7 +5501,7 @@
         "name": "Nieustanni Obserwatorzy",
         "entries": [
           "Masz {@variantrule Disadvantage|XPHB} na rzutach obronnych przeciwko zaklęciu {@spell Scrying|XPHB}.",
-          "Dodatkowo, natychmiast po wykonaniu {@variantrule D20 Test|XPHB} i wyrzuceniu 1 na {@dice d20}, paranoja grozi, że cię przytłoczy. Wykonaj rzut obronny Mądrości (KT 13 plus twoja {@variantrule Proficiency|XPHB|Premia Biegłości}). Przy nieudanym rzucie masz {@variantrule Disadvantage|XPHB} na {@variantrule D20 Test|XPHB|Testach D20} przez 1 minutę. Możesz powtórzyć rzut obronny na koniec każdej swojej tury, kończąc efekt wcześniej w przypadku sukcesu."
+          "Dodatkowo, natychmiast po wykonaniu {@variantrule D20 Test|XPHB} i wyrzuceniu 1 na {@dice d20}, paranoja grozi, że cię przytłoczy. Wykonaj rzut obronny na Mądrość (ST 13 plus twoja {@variantrule Proficiency|XPHB|Premia Biegłości}). Przy nieudanym rzucie masz {@variantrule Disadvantage|XPHB} na {@variantrule D20 Test|XPHB|Testach k20} przez 1 minutę. Możesz powtórzyć rzut obronny na koniec każdej swojej tury, kończąc efekt wcześniej w przypadku sukcesu."
         ]
       }
     ],
@@ -5595,7 +5595,7 @@
       {
         "type": "list",
         "items": [
-          "Uczysz się jednej {@filter sztuczki wedle wyboru z listy zaklęć czarodzieja wrodzonego|spells|level=0|class=Sorcerer}. Dodatkowo wybierz {@filter zaklęcie 1 poziomu z listy zaklęć czarodzieja wrodzonego|spells|level=1|class=Sorcerer}. Uczysz się tego zaklęcia i możesz rzucić je poprzez swój znak. Gdy raz je rzucisz, musisz ukończyć krótki lub długi odpoczynek, zanim znów rzucisz je w ten sposób poprzez znak. Kondycja jest twoją zdolnością czarodziejską dla tych zaklęć.",
+          "Uczysz się jednej {@filter sztuczki wedle wyboru z listy zaklęć zaklinacza|spells|level=0|class=Sorcerer}. Dodatkowo wybierz {@filter zaklęcie 1 poziomu z listy zaklęć zaklinacza|spells|level=1|class=Sorcerer}. Uczysz się tego zaklęcia i możesz rzucić je poprzez swój znak. Gdy raz je rzucisz, musisz ukończyć krótki lub długi odpoczynek, zanim znów rzucisz je w ten sposób poprzez znak. Kondycja jest twoją zdolnością czarodziejską dla tych zaklęć.",
           "Gdy rzucasz zaklęcie 1 poziomu poprzez swój znak, możesz zużyć jedną ze swoich Kości Wytrzymałości i ją rzucić. Jeśli wyrzucisz liczbę parzystą, zyskujesz liczbę tymczasowych punktów wytrzymałości równą wyrzuconej liczbie. Jeśli wyrzucisz liczbę nieparzystą, jeden losowy stwór w promieniu 30 stóp od ciebie (nie licząc ciebie) otrzymuje obrażenia od mocy równe wyrzuconej liczbie. Jeśli żaden inny stwór nie znajduje się w zasięgu, ty otrzymujesz te obrażenia."
         ]
       },
@@ -5656,7 +5656,7 @@
                 "type": "entries",
                 "name": "Opcja: Większe Aberracyjne Moce",
                 "entries": [
-                  "Wedle uznania MG, postać posiadająca atut Aberracyjny Znak Smoka ma szansę na ujawnienie większej mocy. Po osiągnięciu 10 poziomu, taka postać ma {@chance 10} szansy na zyskanie {@filter epickiego daru|rewards|type=boon} spośród opcji z rozdziału 7 {@book Dungeon Master's Guide|DMG|Podręcznika Mistrza Gry}. Jeśli postać nie zyska daru, ma {@chance 10} szansy przy następnym zdobyciu poziomu.",
+                  "Wedle uznania MG, postać posiadająca atut Aberracyjny Znak Smoka ma szansę na ujawnienie większej mocy. Po osiągnięciu 10 poziomu, taka postać ma {@chance 10} szansy na zyskanie {@filter epickiego daru|rewards|type=boon} spośród opcji z rozdziału 7 {@book Przewodnika Mistrza Podziemi|DMG}. Jeśli postać nie zyska daru, ma {@chance 10} szansy przy następnym zdobyciu poziomu.",
                   "Jeśli postać zyska dar, MG go wybiera lub określa losowo. Postać traci też trwale jedną ze swoich Kości Wytrzymałości, a jej maksymalna liczba punktów wytrzymałości zmniejsza się o wartość równą rzutowi tą kością plus jej modyfikator Kondycji (minimalna redukcja wynosi 1). Tej redukcji nie da się w żaden sposób cofnąć."
                 ]
               }
@@ -5691,7 +5691,7 @@
         "items": [
           "Zyskujesz premię +5 do inicjatywy.",
           "Nie możesz zostać {@status surprised}, dopóki jesteś przytomny.",
-          "Inne stwory nie zyskują przewagi na rzutach na atak przeciwko tobie w wyniku tego, że jesteś przez nie niewidziany."
+          "Inne stwory nie zyskują przewagi na rzutach ataku przeciwko tobie w wyniku tego, że jesteś przez nie niewidziany."
         ]
       }
     ],
@@ -5743,7 +5743,7 @@
         "type": "list",
         "items": [
           "Ignorujesz właściwość ładowania kusz, w których masz biegłość.",
-          "Znajdowanie się w promieniu 5 stóp od wrogiego stwora nie nakłada utrudnienia na twoje rzuty na atak dystansowy.",
+          "Znajdowanie się w promieniu 5 stóp od wrogiego stwora nie nakłada utrudnienia na twoje rzuty ataku dystansowy.",
           "Gdy wykonujesz akcję {@action Attack} i atakujesz bronią jednoręczną, możesz wykorzystać akcję dodatkową, by zaatakować trzymaną {@item hand crossbow|phb}."
         ]
       }
@@ -5758,7 +5758,7 @@
         "type": "list",
         "items": [
           "Raz na turę, gdy trafisz stwora atakiem zadającym obrażenia obuchowe, możesz przesunąć go o 5 stóp do wolnej przestrzeni, o ile cel jest nie więcej niż o jeden rozmiar większy od ciebie.",
-          "Gdy zadasz trafienie krytyczne zadające obrażenia obuchowe stworowi, rzuty na atak przeciwko temu stworowi są wykonywane z przewagą do początku twojej następnej tury."
+          "Gdy zadasz trafienie krytyczne zadające obrażenia obuchowe stworowi, rzuty ataku przeciwko temu stworowi są wykonywane z przewagą do początku twojej następnej tury."
         ]
       }
     ],
@@ -5817,7 +5817,7 @@
       {
         "type": "list",
         "items": [
-          "Masz przewagę na rzutach na atak przeciwko stworowi, które chwytasz.",
+          "Masz przewagę na rzutach ataku przeciwko stworowi, które chwytasz.",
           "Możesz wykorzystać swoją akcję, by spróbować przygwoździć stwora {@condition grappled} przez ciebie. W tym celu wykonaj kolejny test chwytu. Jeśli ci się powiedzie, zarówno ty, jak i ten stwór macie stan {@condition restrained}, dopóki chwyt trwa."
         ]
       }
@@ -5833,7 +5833,7 @@
         "type": "list",
         "items": [
           "W swojej turze, gdy zadasz trafienie krytyczne bronią wręcz lub zredukujesz nią stwora do 0 punktów wytrzymałości, możesz wykonać jeden atak bronią wręcz jako akcję dodatkową.",
-          "Zanim wykonasz atak wręcz ciężką bronią, w której masz biegłość, możesz zdecydować się przyjąć karę -5 do rzutu na atak. Jeśli atak trafi, dodajesz +10 do obrażeń ataku."
+          "Zanim wykonasz atak wręcz ciężką bronią, w której masz biegłość, możesz zdecydować się przyjąć karę -5 do rzutu ataku. Jeśli atak trafi, dodajesz +10 do obrażeń ataku."
         ]
       }
     ],
@@ -5919,8 +5919,8 @@
     "name": "Szczęściarz",
     "entries": [
       "Masz niewytłumaczalne szczęście, które zdaje się objawiać w najodpowiedniejszej chwili.",
-      "Masz 3 punkty szczęścia. Ilekroć wykonujesz rzut na atak, test zdolności lub rzut obronny, możesz wydać jeden punkt szczęścia, by rzucić dodatkową {@dice d20}. Możesz zdecydować się wydać jeden ze swoich punktów szczęścia po wykonaniu rzutu kością, ale przed poznaniem wyniku. Wybierasz, która z {@dice d20} zostaje użyta do rzutu na atak, testu zdolności lub rzutu obronnego.",
-      "Możesz też wydać jeden punkt szczęścia, gdy rzut na atak zostaje wykonany przeciwko tobie. Rzuć {@dice d20}, a następnie wybierz, czy atak wykorzystuje rzut atakującego, czy twój. Jeśli więcej niż jeden stwór wyda punkt szczęścia, by wpłynąć na wynik tego samego rzutu, punkty się znoszą i nie rzuca się dodatkowymi kośćmi.",
+      "Masz 3 punkty szczęścia. Ilekroć wykonujesz rzut ataku, test cechy lub rzut obronny, możesz wydać jeden punkt szczęścia, by rzucić dodatkową {@dice d20}. Możesz zdecydować się wydać jeden ze swoich punktów szczęścia po wykonaniu rzutu kością, ale przed poznaniem wyniku. Wybierasz, która z {@dice d20} zostaje użyta do rzutu ataku, testu cechy lub rzutu obronnego.",
+      "Możesz też wydać jeden punkt szczęścia, gdy rzut ataku zostaje wykonany przeciwko tobie. Rzuć {@dice d20}, a następnie wybierz, czy atak wykorzystuje rzut atakującego, czy twój. Jeśli więcej niż jeden stwór wyda punkt szczęścia, by wpłynąć na wynik tego samego rzutu, punkty się znoszą i nie rzuca się dodatkowymi kośćmi.",
       "Odzyskujesz zużyte punkty szczęścia, gdy kończysz długi odpoczynek."
     ],
     "category": "Atut"
@@ -5943,9 +5943,9 @@
   "magic-initiate-phb": {
     "name": "Adept Magii",
     "entries": [
-      "Wybierz klasę: {@filter barda|spells|level=0;1|class=bard}, {@filter kleryka|spells|level=0;1|class=cleric}, {@filter druida|spells|level=0;1|class=druid}, {@filter czarodzieja wrodzonego|spells|level=0;1|class=sorcerer}, {@filter czarownika|spells|level=0;1|class=warlock} lub {@filter czarodzieja|spells|level=0;1|class=wizard}. Uczysz się dwóch wybranych przez ciebie sztuczek z listy zaklęć tej klasy.",
+      "Wybierz klasę: {@filter barda|spells|level=0;1|class=bard}, {@filter kapłana|spells|level=0;1|class=cleric}, {@filter druida|spells|level=0;1|class=druid}, {@filter zaklinacza|spells|level=0;1|class=sorcerer}, {@filter czarownika|spells|level=0;1|class=warlock} lub {@filter czarodzieja|spells|level=0;1|class=wizard}. Uczysz się dwóch wybranych przez ciebie sztuczek z listy zaklęć tej klasy.",
       "Dodatkowo wybierz jedno zaklęcie 1 poziomu do nauczenia się z tej samej listy. Dzięki temu atutowi możesz rzucić to zaklęcie raz na jego najniższym poziomie, a musisz ukończyć długi odpoczynek, zanim znów rzucisz je w ten sposób.",
-      "Twoja zdolność rzucania tych zaklęć zależy od wybranej klasy: Charyzma dla {@filter bard|spells|level=0;1|class=bard}, {@filter czarownik|spells|level=0;1|class=sorcerer} lub {@filter czarodziej|spells|level=0;1|class=warlock}; Mądrość dla {@filter duchowny|spells|level=0;1|class=cleric} lub {@filter druid|spells|level=0;1|class=druid}; lub Inteligencja dla {@filter czarodziej|spells|level=0;1|class=wizard}."
+      "Twoja zdolność rzucania tych zaklęć zależy od wybranej klasy: Charyzma dla {@filter bard|spells|level=0;1|class=bard}, {@filter czarownik|spells|level=0;1|class=sorcerer} lub {@filter czarodziej|spells|level=0;1|class=warlock}; Mądrość dla {@filter kapłan|spells|level=0;1|class=cleric} lub {@filter druid|spells|level=0;1|class=druid}; lub Inteligencja dla {@filter czarodziej|spells|level=0;1|class=wizard}."
     ],
     "category": "Atut"
   },
@@ -5983,9 +5983,9 @@
       {
         "type": "list",
         "items": [
-          "Masz przewagę na rzutach na atak wręcz przeciwko każdemu niesiodłanemu stworowi mniejszemu od twojego wierzchowca.",
+          "Masz przewagę na rzutach ataku wręcz przeciwko każdemu niesiodłanemu stworowi mniejszemu od twojego wierzchowca.",
           "Możesz sprawić, że atak wymierzony w twojego wierzchowca trafi zamiast tego ciebie.",
-          "Jeśli twój wierzchowiec zostanie poddany efektowi pozwalającemu na wykonanie rzutu obronnego Zręczności, by otrzymać tylko połowę obrażeń, zamiast tego nie otrzymuje żadnych obrażeń, jeśli zda rzut obronny, i tylko połowę obrażeń, jeśli go nie zda."
+          "Jeśli twój wierzchowiec zostanie poddany efektowi pozwalającemu na wykonanie rzutu obronnego na Zręczność, by otrzymać tylko połowę obrażeń, zamiast tego nie otrzymuje żadnych obrażeń, jeśli zda rzut obronny, i tylko połowę obrażeń, jeśli go nie zda."
         ]
       }
     ],
@@ -6026,9 +6026,9 @@
       {
         "type": "list",
         "items": [
-          "Gdy rzucasz na obrażenia zadające obrażenia trucizną, ignorują one odporność na obrażenia trucizną.",
+          "Gdy rzucasz na obrażenia zadające obrażenia od trucizny, ignorują one odporność na obrażenia od trucizny.",
           "Możesz nałożyć truciznę na broń lub kawałek amunicji jako akcję dodatkową, zamiast akcji.",
-          "Zyskujesz biegłość w {@item poisoner's kit|phb}, jeśli jeszcze jej nie masz. Poświęcając godzinę pracy z użyciem {@item poisoner's kit|phb} i zużywając materiały warte 50 sz, możesz stworzyć liczbę dawek silnej trucizny równą twojej premii biegłości. Po nałożeniu na broń lub kawałek amunicji, trucizna zachowuje swoją moc przez 1 minutę lub dopóki nie trafisz tą bronią lub amunicją. Gdy stwór otrzyma obrażenia od zatrutej broni lub amunicji, musi zdać rzut obronny Kondycji ({@dc 14}) albo otrzymać {@damage 2d8} obrażeń trucizną i otrzymać stan {@condition poisoned} do końca twojej następnej tury."
+          "Zyskujesz biegłość w {@item poisoner's kit|phb}, jeśli jeszcze jej nie masz. Poświęcając godzinę pracy z użyciem {@item poisoner's kit|phb} i zużywając materiały warte 50 sz, możesz stworzyć liczbę dawek silnej trucizny równą twojej premii biegłości. Po nałożeniu na broń lub kawałek amunicji, trucizna zachowuje swoją moc przez 1 minutę lub dopóki nie trafisz tą bronią lub amunicją. Gdy stwór otrzyma obrażenia od zatrutej broni lub amunicji, musi zdać rzut obronny na Kondycję ({@dc 14}) albo otrzymać {@damage 2d8} obrażeń od trucizny i otrzymać stan {@condition poisoned} do końca twojej następnej tury."
         ]
       }
     ],
@@ -6041,7 +6041,7 @@
       {
         "type": "list",
         "items": [
-          "Gdy wykonujesz akcję {@action Attack} i atakujesz wyłącznie {@item glaive|phb}, {@item halberd|phb}, {@item quarterstaff|phb} lub {@item spear|phb}, możesz wykorzystać akcję dodatkową, by wykonać atak wręcz przeciwległym końcem broni; ten atak wykorzystuje ten sam modyfikator zdolności co atak podstawowy. Kość obrażeń tej broni dla tego ataku to {@dice d4}, a atak zadaje obrażenia obuchowe.",
+          "Gdy wykonujesz akcję {@action Attack} i atakujesz wyłącznie {@item glaive|phb}, {@item halberd|phb}, {@item quarterstaff|phb} lub {@item spear|phb}, możesz wykorzystać akcję dodatkową, by wykonać atak wręcz przeciwległym końcem broni; ten atak wykorzystuje ten sam modyfikator cechy co atak podstawowy. Kość obrażeń tej broni dla tego ataku to {@dice d4}, a atak zadaje obrażenia obuchowe.",
           "Gdy władasz {@item glaive|phb}, {@item halberd|phb}, {@item pike|phb}, {@item quarterstaff|phb} lub {@item spear|phb}, inne stwory prowokują z twojej strony atak okazyjny, gdy wejdą w zasięg, jaki posiadasz z tą bronią."
         ]
       }
@@ -6065,7 +6065,7 @@
     "name": "Rzucający Rytuały",
     "entries": [
       "Nauczyłeś się szeregu zaklęć, które możesz rzucać jako rytuały. Zaklęcia te są zapisane w księdze rytuałów, którą musisz trzymać w dłoni podczas rzucania jednego z nich.",
-      "Gdy wybierasz ten atut, zdobywasz księgę rytuałów zawierającą dwa wybrane przez ciebie zaklęcia 1 poziomu. Wybierz jedną z następujących klas: {@filter barda|spells|level=1|class=bard|components & miscellaneous=ritual}, {@filter kleryka|spells|level=1|class=cleric|components & miscellaneous=ritual}, {@filter druida|spells|level=1|class=druid|components & miscellaneous=ritual}, {@filter czarodzieja wrodzonego|spells|level=1|class=sorcerer|components & miscellaneous=ritual}, {@filter czarownika|spells|level=1|class=warlock|components & miscellaneous=ritual} lub {@filter czarodzieja|spells|level=1|class=wizard|components & miscellaneous=ritual}. Musisz wybrać swoje zaklęcia z listy zaklęć tej klasy, a wybrane zaklęcia muszą mieć znacznik rytuału. Wybrana klasa określa też twoją zdolność czarodziejską dla tych zaklęć: Charyzma dla barda, czarodzieja wrodzonego lub czarownika; Mądrość dla kleryka lub druida; lub Inteligencja dla czarodzieja.",
+      "Gdy wybierasz ten atut, zdobywasz księgę rytuałów zawierającą dwa wybrane przez ciebie zaklęcia 1 poziomu. Wybierz jedną z następujących klas: {@filter barda|spells|level=1|class=bard|components & miscellaneous=ritual}, {@filter kapłana|spells|level=1|class=cleric|components & miscellaneous=ritual}, {@filter druida|spells|level=1|class=druid|components & miscellaneous=ritual}, {@filter zaklinacza|spells|level=1|class=sorcerer|components & miscellaneous=ritual}, {@filter czarownika|spells|level=1|class=warlock|components & miscellaneous=ritual} lub {@filter czarodzieja|spells|level=1|class=wizard|components & miscellaneous=ritual}. Musisz wybrać swoje zaklęcia z listy zaklęć tej klasy, a wybrane zaklęcia muszą mieć znacznik rytuału. Wybrana klasa określa też twoją zdolność czarodziejską dla tych zaklęć: Charyzma dla barda, zaklinacza lub czarownika; Mądrość dla kapłana lub druida; lub Inteligencja dla czarodzieja.",
       "Jeśli natkniesz się na zaklęcie w formie pisemnej, takiej jak magiczny {@item spell scroll} lub księga zaklęć czarodzieja, możesz zdołać dodać je do swojej księgi rytuałów. Zaklęcie musi znajdować się na liście zaklęć wybranej przez ciebie klasy, jego poziom nie może przekraczać połowy twojego poziomu (zaokrąglonej w górę), a musi mieć znacznik rytuału. Proces przepisywania zaklęcia do księgi rytuałów zajmuje 2 godziny za każdy poziom zaklęcia i kosztuje 50 sz za poziom. Koszt ten stanowi materiałowe komponenty zużywane podczas eksperymentowania z zaklęciem w celu jego opanowania, a także drogocenne atramenty potrzebne do jego zapisania."
     ],
     "prerequisite": "Inteligencja 13+, Mądrość 13+",
@@ -6100,9 +6100,9 @@
       {
         "type": "list",
         "items": [
-          "Atakowanie na dalekim dystansie nie nakłada utrudnienia na twoje rzuty na atak bronią dystansową.",
-          "Twoje ataki bronią dystansową ignorują {@quickref Cover||half cover||half cover} i {@quickref Cover||three-quarters cover||three-quarters cover}.",
-          "Zanim wykonasz atak bronią dystansową, w której masz biegłość, możesz zdecydować się przyjąć karę -5 do rzutu na atak. Jeśli atak trafi, dodajesz +10 do obrażeń ataku."
+          "Atakowanie na dalekim dystansie nie nakłada utrudnienia na twoje rzuty ataku bronią dystansową.",
+          "Twoje ataki bronią dystansową ignorują {@quickref Cover||3||połowiczna osłona} i {@quickref Cover||3||osłona trzech czwartych}.",
+          "Zanim wykonasz atak bronią dystansową, w której masz biegłość, możesz zdecydować się przyjąć karę -5 do rzutu ataku. Jeśli atak trafi, dodajesz +10 do obrażeń ataku."
         ]
       }
     ],
@@ -6116,8 +6116,8 @@
         "type": "list",
         "items": [
           "Jeśli w swojej turze wykonujesz akcję {@action Attack}, możesz wykorzystać akcję dodatkową, by spróbować {@action shove} tarczą stwora w promieniu 5 stóp od siebie.",
-          "Jeśli nie masz stanu {@condition incapacitated}, możesz dodać premię do KP z tarczy do dowolnego rzutu obronnego Zręczności, który wykonujesz przeciwko zaklęciu lub innemu szkodliwemu efektowi, który obiera za cel wyłącznie ciebie.",
-          "Jeśli zostaniesz poddany efektowi pozwalającemu na wykonanie rzutu obronnego Zręczności, by otrzymać tylko połowę obrażeń, możesz wykorzystać swoją reakcję, by nie otrzymać żadnych obrażeń, jeśli zdasz rzut obronny, zasłaniając się tarczą przed źródłem efektu."
+          "Jeśli nie masz stanu {@condition incapacitated}, możesz dodać premię do KP z tarczy do dowolnego rzutu obronnego na Zręczność, który wykonujesz przeciwko zaklęciu lub innemu szkodliwemu efektowi, który obiera za cel wyłącznie ciebie.",
+          "Jeśli zostaniesz poddany efektowi pozwalającemu na wykonanie rzutu obronnego na Zręczność, by otrzymać tylko połowę obrażeń, możesz wykorzystać swoją reakcję, by nie otrzymać żadnych obrażeń, jeśli zdasz rzut obronny, zasłaniając się tarczą przed źródłem efektu."
         ]
       }
     ],
@@ -6131,7 +6131,7 @@
         "type": "list",
         "items": [
           "Zyskujesz biegłość w jednej wybranej przez ciebie {@table skills|phb|umiejętność}.",
-          "Wybierz jedną umiejętność, w której masz biegłość. Zyskujesz w niej ekspertyzę, co oznacza, że twoja premia biegłości jest podwojona dla dowolnego testu zdolności, jaki nią wykonujesz. Wybrana umiejętność musi być taką, która nie korzysta już z cechy, takiej jak Ekspertyza, podwajającej twoją premię biegłości."
+          "Wybierz jedną umiejętność, w której masz biegłość. Zyskujesz w niej ekspertyzę, co oznacza, że twoja premia biegłości jest podwojona dla dowolnego testu cechy, jaki nią wykonujesz. Wybrana umiejętność musi być taką, która nie korzysta już z cechy, takiej jak Ekspertyza, podwajającej twoją premię biegłości."
         ]
       }
     ],
@@ -6145,7 +6145,7 @@
     "category": "Atut"
   },
   "skulker-phb": {
-    "name": "Cichodajny",
+    "name": "Skradacz",
     "entries": [
       "Jesteś ekspertem w skradaniu się przez cienie. Zyskujesz następujące korzyści:",
       {
@@ -6168,7 +6168,7 @@
         "type": "list",
         "items": [
           "Raz na turę, gdy trafisz stwora atakiem zadającym obrażenia sieczne, możesz zmniejszyć prędkość celu o 10 stóp do początku swojej następnej tury.",
-          "Gdy zadasz trafienie krytyczne zadające obrażenia sieczne stworowi, dotkliwie je ranisz. Do początku twojej następnej tury cel ma utrudnienie na wszystkich rzutach na atak."
+          "Gdy zadasz trafienie krytyczne zadające obrażenia sieczne stworowi, dotkliwie je ranisz. Do początku twojej następnej tury cel ma utrudnienie na wszystkich rzutach ataku."
         ]
       }
     ],
@@ -6181,9 +6181,9 @@
       {
         "type": "list",
         "items": [
-          "Gdy rzucasz zaklęcie wymagające wykonania rzutu na atak, zasięg tego zaklęcia zostaje podwojony.",
-          "Twoje dystansowe ataki zaklęciami ignorują {@quickref Cover||half cover||half cover} i {@quickref Cover||three-quarters cover||three-quarters cover}.",
-          "Uczysz się jednej sztuczki wymagającej wykonania rzutu na atak. Wybierz tę sztuczkę z listy zaklęć {@filter barda|spells|level=0|class=bard|spell attack=m;r;o}, {@filter kleryka|spells|level=0|class=cleric|spell attack=m;r;o}, {@filter druida|spells|level=0|class=druid|spell attack=m;r;o}, {@filter czarodzieja wrodzonego|spells|level=0|class=sorcerer|spell attack=m;r;o}, {@filter czarownika|spells|level=0|class=warlock|spell attack=m;r;o} lub {@filter czarodzieja|spells|level=0|class=wizard|spell attack=m;r;o}. Twoja zdolność czarodziejska dla tej sztuczki zależy od wybranej listy zaklęć: Charyzma dla barda, czarodzieja wrodzonego lub czarownika; Mądrość dla kleryka lub druida; lub Inteligencja dla czarodzieja."
+          "Gdy rzucasz zaklęcie wymagające wykonania rzutu ataku, zasięg tego zaklęcia zostaje podwojony.",
+          "Twoje dystansowe ataki zaklęciami ignorują {@quickref Cover||3||połowiczna osłona} i {@quickref Cover||3||osłona trzech czwartych}.",
+          "Uczysz się jednej sztuczki wymagającej wykonania rzutu ataku. Wybierz tę sztuczkę z listy zaklęć {@filter barda|spells|level=0|class=bard|spell attack=m;r;o}, {@filter kapłana|spells|level=0|class=cleric|spell attack=m;r;o}, {@filter druida|spells|level=0|class=druid|spell attack=m;r;o}, {@filter zaklinacza|spells|level=0|class=sorcerer|spell attack=m;r;o}, {@filter czarownika|spells|level=0|class=warlock|spell attack=m;r;o} lub {@filter czarodzieja|spells|level=0|class=wizard|spell attack=m;r;o}. Twoja zdolność czarodziejska dla tej sztuczki zależy od wybranej listy zaklęć: Charyzma dla barda, zaklinacza lub czarownika; Mądrość dla kapłana lub druida; lub Inteligencja dla czarodzieja."
         ]
       }
     ],
@@ -6212,8 +6212,8 @@
       {
         "type": "list",
         "items": [
-          "Uczysz się sztuczki {@spell mage hand}. Możesz rzucić ją bez składników werbalnych ani somatycznych, a widmowa dłoń może otrzymać stan {@condition invisible}. Jeśli już znasz to zaklęcie, jego zasięg zwiększa się o 30 stóp, gdy je rzucasz. Jego zdolnością czarodziejską jest zdolność zwiększona tym atutem.",
-          "Jako akcję dodatkową, możesz spróbować telekinetycznie popchnąć jednego widocznego przez ciebie w promieniu 30 stóp stwora. Gdy to zrobisz, cel musi zdać rzut obronny Siły ({@dc 8} plus twoja premia biegłości plus modyfikator zdolności zwiększonej tym atutem) albo zostanie przesunięty o 5 stóp w twoim kierunku lub od ciebie. Stwór może dobrowolnie nie zdać tego rzutu obronnego."
+          "Uczysz się sztuczki {@spell mage hand}. Możesz rzucić ją bez składników werbalnych ani somatycznych, a widmowa dłoń może otrzymać stan {@condition invisible}. Jeśli już znasz to zaklęcie, jego zasięg zwiększa się o 30 stóp, gdy je rzucasz. Jego zdolnością czarodziejską jest cecha zwiększona tym atutem.",
+          "Jako akcję dodatkową, możesz spróbować telekinetycznie popchnąć jednego widocznego przez ciebie w promieniu 30 stóp stwora. Gdy to zrobisz, cel musi zdać rzut obronny na Siłę ({@dc 8} plus twoja premia biegłości plus modyfikator cechy zwiększonej tym atutem) albo zostanie przesunięty o 5 stóp w twoim kierunku lub od ciebie. Stwór może dobrowolnie nie zdać tego rzutu obronnego."
         ]
       }
     ],
@@ -6227,7 +6227,7 @@
         "type": "list",
         "items": [
           "Możesz mówić telepatycznie do dowolnego widocznego przez ciebie w promieniu 60 stóp stwora. Twoje telepatyczne wypowiedzi są w znanym ci języku, a stwór rozumie cię tylko wtedy, gdy zna ten język. Twoja komunikacja nie daje stworowi zdolności telepatycznej odpowiedzi tobie.",
-          "Możesz rzucić zaklęcie {@spell detect thoughts}, nie wymagając miejsca zaklęcia ani składników, a musisz ukończyć długi odpoczynek, zanim znów rzucisz je w ten sposób. Twoją zdolnością czarodziejską dla tego zaklęcia jest zdolność zwiększona tym atutem. Jeśli masz miejsca zaklęć 2 poziomu lub wyższe, możesz rzucić to zaklęcie, wykorzystując je."
+          "Możesz rzucić zaklęcie {@spell detect thoughts}, nie wymagając miejsca zaklęcia ani składników, a musisz ukończyć długi odpoczynek, zanim znów rzucisz je w ten sposób. Twoją zdolnością czarodziejską dla tego zaklęcia jest cecha zwiększona tym atutem. Jeśli masz miejsca zaklęć 2 poziomu lub wyższe, możesz rzucić to zaklęcie, wykorzystując je."
         ]
       }
     ],
@@ -6235,7 +6235,7 @@
     "gallery": [
       {
         "path": "feats/TCE/Telepathic.webp",
-        "title": "Telepatyczny bard, siedzący na jednorożcu, inspiruje swojego czarnoksiężnika.",
+        "title": "Telepatyczny bard, siedzący na jednorożcu, inspiruje swojego czarodzieja.",
         "credit": "Zoltana Borosa"
       }
     ]
@@ -6254,7 +6254,7 @@
       {
         "type": "list",
         "items": [
-          "Masz przewagę na rzutach obronnych Kondycji, które wykonujesz, by utrzymać {@status concentration}, gdy otrzymujesz obrażenia.",
+          "Masz przewagę na rzutach obronnych na Kondycję, które wykonujesz, by utrzymać {@status concentration}, gdy otrzymujesz obrażenia.",
           "Możesz wykonywać składniki somatyczne zaklęć, nawet gdy trzymasz broń lub {@item shield|phb} w jednej lub obu dłoniach.",
           "Gdy ruch wrogiego stwora prowokuje z twojej strony atak okazyjny, możesz wykorzystać swoją reakcję, by rzucić zaklęcie w tego stwora, zamiast wykonywać atak okazyjny. Zaklęcie musi mieć czas rzucania równy jednej akcji i musi obierać za cel tylko tego stwora."
         ]
@@ -6288,7 +6288,7 @@
             "type": "item",
             "name": "Ambitna Magia",
             "entries": [
-              "Uczysz się jednego wybranego zaklęcia 2. poziomu. {@filter Zaklęcie 2. poziomu|spells|level=2|school=E;N} musi pochodzić ze szkoły magii zaczarowania lub nekromancji. Możesz rzucić to zaklęcie 2. poziomu z tego atutu bez komórki zaklęcia i musisz zakończyć długi odpoczynek, zanim będziesz mógł rzucić je w ten sposób ponownie. Możesz też rzucać to zaklęcie z użyciem posiadanych komórek zaklęć odpowiedniego poziomu. Współczynnikiem rzucania zaklęć dla tego zaklęcia jest ten wybrany, gdy zdobyłeś atut {@feat Initiate of High Sorcery|DSotDQ}."
+              "Uczysz się jednego wybranego zaklęcia 2. poziomu. {@filter Zaklęcie 2. poziomu|spells|level=2|school=E;N} musi pochodzić ze szkoły magii zaczarowania lub nekromancji. Możesz rzucić to zaklęcie 2. poziomu z tego atutu bez miejsca zaklęć i musisz zakończyć długi odpoczynek, zanim będziesz mógł rzucić je w ten sposób ponownie. Możesz też rzucać to zaklęcie z użyciem posiadanych miejsc zaklęć odpowiedniego poziomu. Współczynnikiem rzucania zaklęć dla tego zaklęcia jest ten wybrany, gdy zdobyłeś atut {@feat Initiate of High Sorcery|DSotDQ}."
             ]
           },
           {
@@ -6323,14 +6323,14 @@
             "type": "item",
             "name": "Wnikliwa Magia",
             "entries": [
-              "Uczysz się jednego wybranego zaklęcia 2. poziomu. {@filter Zaklęcie 2. poziomu|spells|level=2|school=I;T} musi pochodzić ze szkoły magii iluzji lub przemiany. Możesz rzucić to zaklęcie 2. poziomu z tego atutu bez komórki zaklęcia i musisz zakończyć długi odpoczynek, zanim będziesz mógł rzucić je w ten sposób ponownie. Możesz też rzucać to zaklęcie z użyciem posiadanych komórek zaklęć odpowiedniego poziomu. Współczynnikiem rzucania zaklęć dla tego zaklęcia jest ten wybrany, gdy zdobyłeś atut {@feat Initiate of High Sorcery|DSotDQ}."
+              "Uczysz się jednego wybranego zaklęcia 2. poziomu. {@filter Zaklęcie 2. poziomu|spells|level=2|school=I;T} musi pochodzić ze szkoły magii iluzji lub przemiany. Możesz rzucić to zaklęcie 2. poziomu z tego atutu bez miejsca zaklęć i musisz zakończyć długi odpoczynek, zanim będziesz mógł rzucić je w ten sposób ponownie. Możesz też rzucać to zaklęcie z użyciem posiadanych miejsc zaklęć odpowiedniego poziomu. Współczynnikiem rzucania zaklęć dla tego zaklęcia jest ten wybrany, gdy zdobyłeś atut {@feat Initiate of High Sorcery|DSotDQ}."
             ]
           },
           {
             "type": "item",
             "name": "Magiczna Równowaga",
             "entries": [
-              "Gdy wykonujesz rzut na atak lub test współczynnika i wyrzucisz 9 lub mniej na {@dice d20}, możesz zrównoważyć los i potraktować wynik jako 10. Możesz równoważyć los w ten sposób tyle razy, ile wynosi twoja premia biegłości, i odzyskujesz wszystkie wydane użycia, gdy kończysz długi odpoczynek."
+              "Gdy wykonujesz rzut ataku lub test współczynnika i wyrzucisz 9 lub mniej na {@dice d20}, możesz zrównoważyć los i potraktować wynik jako 10. Możesz równoważyć los w ten sposób tyle razy, ile wynosi twoja premia biegłości, i odzyskujesz wszystkie wydane użycia, gdy kończysz długi odpoczynek."
             ]
           }
         ]
@@ -6358,14 +6358,14 @@
             "type": "item",
             "name": "Ochronna Magia",
             "entries": [
-              "Uczysz się jednego wybranego zaklęcia 2. poziomu. {@filter Zaklęcie 2. poziomu|spells|level=2|school=A;D} musi pochodzić ze szkoły magii osłony lub wróżbiarstwa. Możesz rzucić to zaklęcie 2. poziomu z tego atutu bez komórki zaklęcia i musisz zakończyć długi odpoczynek, zanim będziesz mógł rzucić je w ten sposób ponownie. Możesz też rzucać to zaklęcie z użyciem posiadanych komórek zaklęć odpowiedniego poziomu. Współczynnikiem rzucania zaklęć dla tego zaklęcia jest ten wybrany, gdy zdobyłeś atut {@feat Initiate of High Sorcery|DSotDQ}."
+              "Uczysz się jednego wybranego zaklęcia 2. poziomu. {@filter Zaklęcie 2. poziomu|spells|level=2|school=A;D} musi pochodzić ze szkoły magii osłony lub wróżbiarstwa. Możesz rzucić to zaklęcie 2. poziomu z tego atutu bez miejsca zaklęć i musisz zakończyć długi odpoczynek, zanim będziesz mógł rzucić je w ten sposób ponownie. Możesz też rzucać to zaklęcie z użyciem posiadanych miejsc zaklęć odpowiedniego poziomu. Współczynnikiem rzucania zaklęć dla tego zaklęcia jest ten wybrany, gdy zdobyłeś atut {@feat Initiate of High Sorcery|DSotDQ}."
             ]
           },
           {
             "type": "item",
             "name": "Ochronne Zabezpieczenie",
             "entries": [
-              "Gdy ty lub stworzenie, które widzisz w promieniu 30 stóp od ciebie, otrzymuje obrażenia, możesz użyć reakcji, by wydać komórkę zaklęcia i utkać wokół celu ochronną magię. Rzuć liczbą k6 równą poziomowi wydanej komórki zaklęcia i zmniejsz obrażenia otrzymane przez cel o sumę wyrzuconą na tych kościach + modyfikator twojego współczynnika rzucania zaklęć."
+              "Gdy ty lub stworzenie, które widzisz w promieniu 30 stóp od ciebie, otrzymuje obrażenia, możesz użyć reakcji, by wydać miejsce zaklęcia i utkać wokół celu ochronną magię. Rzuć liczbą k6 równą poziomowi wydanej miejsca zaklęć i zmniejsz obrażenia otrzymane przez cel o sumę wyrzuconą na tych kościach + modyfikator twojego współczynnika rzucania zaklęć."
             ]
           }
         ]
@@ -6400,7 +6400,7 @@
         "rows": [
           [
             "Zły",
-            "Wybierz jedno {@filter zaklęcie czarnoksiężnika 1. poziomu|spells|level=1|class=warlock}"
+            "Wybierz jedno {@filter zaklęcie czarownika 1. poziomu|spells|level=1|class=warlock}"
           ],
           [
             "Dobry",
@@ -6412,7 +6412,7 @@
           ]
         ]
       },
-      "Możesz rzucić wybrane zaklęcie 1. poziomu oraz zaklęcie {@spell augury} bez komórki zaklęcia i musisz zakończyć długi odpoczynek, zanim będziesz mógł rzucić którekolwiek z tych zaklęć w ten sposób ponownie. Możesz też rzucać te zaklęcia z użyciem posiadanych komórek zaklęć odpowiedniego poziomu.",
+      "Możesz rzucić wybrane zaklęcie 1. poziomu oraz zaklęcie {@spell augury} bez miejsca zaklęć i musisz zakończyć długi odpoczynek, zanim będziesz mógł rzucić którekolwiek z tych zaklęć w ten sposób ponownie. Możesz też rzucać te zaklęcia z użyciem posiadanych miejsc zaklęć odpowiedniego poziomu.",
       "Twoim współczynnikiem rzucania zaklęć dla zaklęć z tego atutu jest Inteligencja, Roztropność lub Charyzma (wybierz, gdy wybierasz ten atut).",
       "Ponadto możesz używać świętego symbolu jako ogniskowej do rzucania zaklęć dla dowolnego rzucanego przez siebie zaklęcia, które używa współczynnika rzucania zaklęć wybranego przy wyborze tego atutu."
     ],
@@ -6450,7 +6450,7 @@
           ]
         ]
       },
-      "Możesz rzucić każde z wybranych zaklęć 1. poziomu bez komórki zaklęcia i musisz zakończyć długi odpoczynek, zanim będziesz mógł rzucić je w ten sposób ponownie. Możesz też rzucać te zaklęcia z użyciem dowolnych posiadanych komórek zaklęć.",
+      "Możesz rzucić każde z wybranych zaklęć 1. poziomu bez miejsca zaklęć i musisz zakończyć długi odpoczynek, zanim będziesz mógł rzucić je w ten sposób ponownie. Możesz też rzucać te zaklęcia z użyciem dowolnych posiadanych miejsc zaklęć.",
       "Twoim współczynnikiem rzucania zaklęć dla zaklęć z tego atutu jest Inteligencja, Roztropność lub Charyzma (wybierz, gdy wybierasz ten atut)."
     ],
     "prerequisite": "",
@@ -6531,7 +6531,7 @@
             "type": "item",
             "name": "Demoralizujące Uderzenie",
             "entries": [
-              "Raz na turę, gdy trafisz stworzenie rzutem na atak bronią, możesz spróbować przestraszyć ten cel. Cel musi wykonać rzut obronny Roztropności (ST równe 8 + twoja premia biegłości + modyfikator współczynnika zwiększonego tym atutem). Przy niepowodzeniu cel jest {@condition frightened} tobą do końca twojej następnej tury. Przy powodzeniu cel ma utrudnienie na następny rzut na atak, który wykona przed końcem swojej następnej tury. Możesz użyć tej korzyści tyle razy, ile wynosi twoja premia biegłości, i odzyskujesz wszystkie wydane użycia, gdy kończysz długi odpoczynek."
+              "Raz na turę, gdy trafisz stworzenie rzutem ataku bronią, możesz spróbować przestraszyć ten cel. Cel musi wykonać rzut obronny Roztropności (ST równe 8 + twoja premia biegłości + modyfikator współczynnika zwiększonego tym atutem). Przy niepowodzeniu cel jest {@condition frightened} tobą do końca twojej następnej tury. Przy powodzeniu cel ma utrudnienie na następny rzut ataku, który wykona przed końcem swojej następnej tury. Możesz użyć tej korzyści tyle razy, ile wynosi twoja premia biegłości, i odzyskujesz wszystkie wydane użycia, gdy kończysz długi odpoczynek."
             ]
           }
         ]
@@ -6566,7 +6566,7 @@
             "type": "item",
             "name": "Precyzyjne Uderzenie",
             "entries": [
-              "Raz na turę, gdy wykonujesz rzut na atak bronią przeciwko stworzeniu, możesz sprawić, by rzut na atak miał korzyść. Jeśli atak trafi, rzucasz {@dice d8} i dodajesz wyrzuconą liczbę jako premię do rzutu na obrażenia ataku. Możesz użyć tej korzyści tyle razy, ile wynosi twoja premia biegłości, ale użycie jest wydawane tylko wtedy, gdy atak trafi. Odzyskujesz wszystkie wydane użycia, gdy kończysz długi odpoczynek."
+              "Raz na turę, gdy wykonujesz rzut ataku bronią przeciwko stworzeniu, możesz sprawić, by rzut ataku miał korzyść. Jeśli atak trafi, rzucasz {@dice d8} i dodajesz wyrzuconą liczbę jako premię do rzutu na obrażenia ataku. Możesz użyć tej korzyści tyle razy, ile wynosi twoja premia biegłości, ale użycie jest wydawane tylko wtedy, gdy atak trafi. Odzyskujesz wszystkie wydane użycia, gdy kończysz długi odpoczynek."
             ]
           }
         ]

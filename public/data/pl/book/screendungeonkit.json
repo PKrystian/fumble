@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "table",
-          "caption": "Ustawianie DC",
+          "caption": "Ustawianie ST",
           "colLabels": [
             "Poziom trudności",
             "DC"
@@ -212,7 +212,7 @@
         },
         {
           "type": "table",
-          "caption": "Punkty życia obiektu",
+          "caption": "Punkty wytrzymałości obiektu",
           "colLabels": [
             "Rozmiar",
             "Kruchy",
@@ -368,7 +368,7 @@
                 "Rzucasz kolejne zaklęcie wymagające koncentracji.",
                 "Otrzymujesz obrażenia. Wykonaj udany rzut obronny na Kondycję, aby utrzymać koncentrację, ze ST równym 10 lub połowie otrzymanych obrażeń (zaokrąglając w dół), w zależności od tego, która liczba jest wyższa.",
                 "jesteś {@condition incapacitated} lub zabity.",
-                "Jesteś przytłoczony ogromnym rozproszeniem, takim jak uderzająca w ciebie fala. Odnieś sukces na {@dc 10} Rzut obronny na Kondycję, aby utrzymać koncentrację."
+                "Jesteś przytłoczony ogromnym rozproszeniem, takim jak uderzająca w ciebie fala. Odnieś sukces na rzut obronny na Kondycję {@dc 10}, aby utrzymać koncentrację."
               ]
             }
           ],
@@ -403,7 +403,7 @@
                 ],
                 [
                   "4",
-                  "Maksymalna liczba punktów życia zmniejszona o połowę"
+                  "Maksymalna liczba punktów wytrzymałości zmniejszona o połowę"
                 ],
                 [
                   "5",
@@ -456,7 +456,7 @@
           "type": "entries",
           "name": "Stan ruiny",
           "entries": [
-            "Rzuć na ten stół, aby losowo określić ogólne warunki obszaru lochu.",
+            "Rzuć na ta tabela, aby losowo określić ogólne warunki obszaru lochu.",
             {
               "type": "table",
               "colLabels": [
@@ -478,7 +478,7 @@
                 [
                   "2",
                   "Kruszący się",
-                  "Obszary w sekcji lochów są zasypane gruzem i mają {@chance 50} szansę na {@quickref difficult terrain||3}. {@quickref Cover||3||Half cover} i kryjówek jest mnóstwo."
+                  "Obszary w sekcji lochów są zasypane gruzem i mają {@chance 50} szansę na {@quickref difficult terrain||3}. {@quickref Cover||3||połowiczną osłonę} i kryjówek jest mnóstwo."
                 ],
                 [
                   "3",
@@ -488,12 +488,12 @@
                 [
                   "4",
                   "Opuszczony",
-                  "Większość lochów jest pusta i cicha jak grobowiec. Zręczność ({@skill Stealth}) kontrole mają tę wadę, że wszelkie dźwięki wyróżniają się jako niezwykłe."
+                  "Większość lochów jest pusta i cicha jak grobowiec. Zręczność ({@skill Stealth}) kontrole mają tę utrudnienie, że wszelkie dźwięki wyróżniają się jako niezwykłe."
                 ],
                 [
                   "5",
                   "Bezpieczny",
-                  "Kontrole umiejętności przeprowadzane w celu wyważenia drzwi, otwarcia zamków lub podobnych czynności włamań i włamań mają wadę."
+                  "Kontrole umiejętności przeprowadzane w celu wyważenia drzwi, otwarcia zamków lub podobnych czynności włamań i włamań mają utrudnienie."
                 ],
                 [
                   "6",
@@ -523,15 +523,15 @@
               "rows": [
                 [
                   "1",
-                  "Pojawia się samotna, potężna istota! Wybierasz stworzenie, wybierając takiego, którego poziom wyzwania jest o 1-3 wyższy niż poziom postaci gracza. Stworzenie żyje w lochach lub przez nie przechodzi i jest wrogie wobec grupy tylko wtedy, gdy je sprowokuje."
+                  "Pojawia się samotna, potężna istota! Wybierasz stworzenie, wybierając takiego, którego skala wyzwania jest o 1-3 wyższa niż poziom postaci gracza. Stworzenie żyje w lochach lub przez nie przechodzi i jest wrogie wobec grupy tylko wtedy, gdy je sprowokuje."
                 ],
                 [
                   "2-4",
-                  "Wrogie stworzenia grasują w pobliżu! Wybierasz stworzenia, wybierając pięć z poziomem wyzwania równym poziomowi postaci gracza. Te stworzenia to albo potwory zamieszkujące lochy, albo wrodzy odkrywcy."
+                  "Wrogie stworzenia grasują w pobliżu! Wybierasz stworzenia, wybierając pięć z skalą wyzwania równym poziomowi postaci gracza. Te stworzenia to albo potwory zamieszkujące lochy, albo wrodzy odkrywcy."
                 ],
                 [
                   "5",
-                  "Łatka {@hazard brown mold}, {@hazard green slime}, Lub {@hazard yellow mold} leży w pobliżu. "
+                  "Łatka {@hazard brown mold}, {@hazard green slime} lub {@hazard yellow mold} leży w pobliżu. "
                 ],
                 [
                   "6",
@@ -853,15 +853,15 @@
           ],
           "rows": [
             [
-              "{@quickref Cover||3||Half cover}",
+              "{@quickref Cover||3||połowiczną osłonę}",
               "Premia +2 do rzutów obronnych na KP i Zręczność przeciwko atakom i efektom mającym swój początek po przeciwnej stronie osłony"
             ],
             [
-              "{@quickref Cover||3||Three-quarters cover}",
+              "{@quickref Cover||3||trzy czwarte osłony}",
               "Premia +5 do rzutów obronnych na KP i Zręczność przeciwko atakom i efektom mającym swój początek po przeciwnej stronie osłony"
             ],
             [
-              "{@quickref Cover||3||Total cover}",
+              "{@quickref Cover||3||całkowitą osłonę}",
               "Nie może być celem bezpośredniego ataku ani zaklęcia"
             ]
           ]
@@ -872,7 +872,7 @@
           "colLabels": [
             "Źródło",
             "Jasne Światło",
-            "Przyćmione światło",
+            "Słabe światło",
             "Czas trwania"
           ],
           "colStyles": [
@@ -939,12 +939,12 @@
           ],
           "rows": [
             [
-              "{@quickref Vision and Light||2||Lightly obscured}",
-              "Stworzenia mają wadę Mądrości ({@skill Perception}) testy polegające na wzroku.",
-              "{@quickref Vision and Light||2||Dim light}, niejednolita mgła, umiarkowane liście"
+              "{@quickref Vision and Light||2||lekko przesłonięty}",
+              "Stworzenia mają utrudnienie Mądrości ({@skill Perception}) testy polegające na wzroku.",
+              "{@quickref Vision and Light||2||słabe światło}, niejednolita mgła, umiarkowane liście"
             ],
             [
-              "{@quickref Vision and Light||2||Heavily obscured}",
+              "{@quickref Vision and Light||2||silnie przesłonięty}",
               "Wizja jest zablokowana; stworzenia są skuteczne {@condition blinded}.",
               "Ciemność, nieprzejrzysta mgła, gęste liście"
             ]
@@ -1061,7 +1061,7 @@
               "style": "row-indent-first",
               "row": [
                 "{@item Ale (Gallon)|PHB|Galon}",
-                "2 sp"
+                "2 ss"
               ]
             },
             {
@@ -1074,7 +1074,7 @@
             },
             [
               "Bankiet (za osobę)",
-              "10 gp"
+              "10 sz"
             ],
             [
               "{@item loaf of bread|phb|Chleb, bochenek}",
@@ -1082,7 +1082,7 @@
             ],
             [
               "{@item hunk of cheese|phb|Ser, przystojniaku}",
-              "1 sp"
+              "1 ss"
             ],
             [
               "{@i Pobyt w karczmie (za dzień)}",
@@ -1101,7 +1101,7 @@
               "style": "row-indent-first",
               "row": [
                 "Słaby",
-                "1 sp"
+                "1 ss"
               ]
             },
             {
@@ -1109,7 +1109,7 @@
               "style": "row-indent-first",
               "row": [
                 "Skromny",
-                "5 sp"
+                "5 ss"
               ]
             },
             {
@@ -1117,7 +1117,7 @@
               "style": "row-indent-first",
               "row": [
                 "Wygodny",
-                "8 sp"
+                "8 ss"
               ]
             },
             {
@@ -1125,7 +1125,7 @@
               "style": "row-indent-first",
               "row": [
                 "Bogaty",
-                "2 gp"
+                "2 sz"
               ]
             },
             {
@@ -1133,7 +1133,7 @@
               "style": "row-indent-first",
               "row": [
                 "Arystokratyczny",
-                "4 gp"
+                "4 sz"
               ]
             },
             [
@@ -1161,7 +1161,7 @@
               "style": "row-indent-first",
               "row": [
                 "Skromny",
-                "3 sp"
+                "3 ss"
               ]
             },
             {
@@ -1169,7 +1169,7 @@
               "style": "row-indent-first",
               "row": [
                 "Wygodny",
-                "5 sp"
+                "5 ss"
               ]
             },
             {
@@ -1177,7 +1177,7 @@
               "style": "row-indent-first",
               "row": [
                 "Bogaty",
-                "8 sp"
+                "8 ss"
               ]
             },
             {
@@ -1185,12 +1185,12 @@
               "style": "row-indent-first",
               "row": [
                 "Arystokratyczny",
-                "2 gp"
+                "2 sz"
               ]
             },
             [
               "{@item chunk of meat|phb|Mięso, kawałek}",
-              "3 sp"
+              "3 ss"
             ],
             [
               "{@i Wino}",
@@ -1201,7 +1201,7 @@
               "style": "row-indent-first",
               "row": [
                 "{@item common wine (pitcher)|phb|Wspólne (dzban)}",
-                "2 sp"
+                "2 ss"
               ]
             },
             {
@@ -1209,14 +1209,14 @@
               "style": "row-indent-first",
               "row": [
                 "{@item fine wine (bottle)|phb|Dobra (butelka)}",
-                "10 gp"
+                "10 sz"
               ]
             }
           ]
         },
         {
           "type": "table",
-          "caption": "Żerowanie DC",
+          "caption": "Żerowanie ST",
           "colLabels": [
             "Dostępność żywności i wody",
             "DC"
@@ -1279,7 +1279,7 @@
             "Rzucasz kolejne zaklęcie wymagające koncentracji.",
             "Otrzymujesz obrażenia. Wykonaj udany rzut obronny na Kondycję, aby utrzymać koncentrację, ze ST równym 10 lub połowie otrzymanych obrażeń (zaokrąglając w dół), w zależności od tego, która liczba jest wyższa.",
             "jesteś {@condition incapacitated} lub zabity.",
-            "Jesteś przytłoczony ogromnym rozproszeniem, takim jak uderzająca w ciebie fala. Odnieś sukces na {@dc 10} Rzut obronny na Kondycję, aby utrzymać koncentrację."
+            "Jesteś przytłoczony ogromnym rozproszeniem, takim jak uderzająca w ciebie fala. Odnieś sukces na rzut obronny na Kondycję {@dc 10}, aby utrzymać koncentrację."
           ]
         }
       ],
@@ -1314,7 +1314,7 @@
             ],
             [
               "4",
-              "Maksymalna liczba punktów życia zmniejszona o połowę"
+              "Maksymalna liczba punktów wytrzymałości zmniejszona o połowę"
             ],
             [
               "5",
@@ -1367,7 +1367,7 @@
       "type": "entries",
       "name": "Stan ruiny",
       "entries": [
-        "Rzuć na ten stół, aby losowo określić ogólne warunki obszaru lochu.",
+        "Rzuć na ta tabela, aby losowo określić ogólne warunki obszaru lochu.",
         {
           "type": "table",
           "colLabels": [
@@ -1389,7 +1389,7 @@
             [
               "2",
               "Kruszący się",
-              "Obszary w sekcji lochów są zasypane gruzem i mają {@chance 50} szansę na {@quickref difficult terrain||3}. {@quickref Cover||3||Half cover} i kryjówek jest mnóstwo."
+              "Obszary w sekcji lochów są zasypane gruzem i mają {@chance 50} szansę na {@quickref difficult terrain||3}. {@quickref Cover||3||połowiczną osłonę} i kryjówek jest mnóstwo."
             ],
             [
               "3",
@@ -1399,12 +1399,12 @@
             [
               "4",
               "Opuszczony",
-              "Większość lochów jest pusta i cicha jak grobowiec. Zręczność ({@skill Stealth}) kontrole mają tę wadę, że wszelkie dźwięki wyróżniają się jako niezwykłe."
+              "Większość lochów jest pusta i cicha jak grobowiec. Zręczność ({@skill Stealth}) kontrole mają tę utrudnienie, że wszelkie dźwięki wyróżniają się jako niezwykłe."
             ],
             [
               "5",
               "Bezpieczny",
-              "Kontrole umiejętności przeprowadzane w celu wyważenia drzwi, otwarcia zamków lub podobnych czynności włamań i włamań mają wadę."
+              "Kontrole umiejętności przeprowadzane w celu wyważenia drzwi, otwarcia zamków lub podobnych czynności włamań i włamań mają utrudnienie."
             ],
             [
               "6",
@@ -1434,15 +1434,15 @@
           "rows": [
             [
               "1",
-              "Pojawia się samotna, potężna istota! Wybierasz stworzenie, wybierając takiego, którego poziom wyzwania jest o 1-3 wyższy niż poziom postaci gracza. Stworzenie żyje w lochach lub przez nie przechodzi i jest wrogie wobec grupy tylko wtedy, gdy je sprowokuje."
+              "Pojawia się samotna, potężna istota! Wybierasz stworzenie, wybierając takiego, którego skala wyzwania jest o 1-3 wyższa niż poziom postaci gracza. Stworzenie żyje w lochach lub przez nie przechodzi i jest wrogie wobec grupy tylko wtedy, gdy je sprowokuje."
             ],
             [
               "2-4",
-              "Wrogie stworzenia grasują w pobliżu! Wybierasz stworzenia, wybierając pięć z poziomem wyzwania równym poziomowi postaci gracza. Te stworzenia to albo potwory zamieszkujące lochy, albo wrodzy odkrywcy."
+              "Wrogie stworzenia grasują w pobliżu! Wybierasz stworzenia, wybierając pięć z skalą wyzwania równym poziomowi postaci gracza. Te stworzenia to albo potwory zamieszkujące lochy, albo wrodzy odkrywcy."
             ],
             [
               "5",
-              "Łatka {@hazard brown mold}, {@hazard green slime}, Lub {@hazard yellow mold} leży w pobliżu. "
+              "Łatka {@hazard brown mold}, {@hazard green slime} lub {@hazard yellow mold} leży w pobliżu. "
             ],
             [
               "6",

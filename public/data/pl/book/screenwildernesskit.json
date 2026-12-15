@@ -9,7 +9,7 @@
           "type": "entries",
           "name": "Cykle podróży",
           "entries": [
-            "Podróż odbywa się w cyklach, z których każdy reprezentuje dni spędzone wędrówce po pustyni. DM najpierw decyduje, czy podróż będzie krótka, czy długa, w zależności od tego, ile czasu zajmie postaciom dotarcie do celu. Długość podróży określa, ile dni reprezentuje cykl; każdy cykl to jeden dzień w przypadku krótkiej podróży lub 7 dni w przypadku długiej.",
+            "Podróż odbywa się w cyklach, z których każdy reprezentuje dni spędzone wędrówce po pustyni. MG najpierw decyduje, czy podróż będzie krótka, czy długa, w zależności od tego, ile czasu zajmie postaciom dotarcie do celu. Długość podróży określa, ile dni reprezentuje cykl; każdy cykl to jeden dzień w przypadku krótkiej podróży lub 7 dni w przypadku długiej.",
             "Dla każdego cyklu wykonaj następujące kroki w kolejności:",
             {
               "type": "list",
@@ -18,22 +18,22 @@
                 {
                   "type": "item",
                   "name": "1. Pogoda",
-                  "entry": "DM określa dominujące warunki pogodowe dla Cyklu. Albo wybierasz pogodę, albo rzucasz na nią {@table Weather|DMG} {@note ({@table weather; precipitation|DMG|Opady}; {@table weather; wind|DMG|Wiatr})} tabela na ekranie DM."
+                  "entry": "MG określa dominujące warunki pogodowe dla Cyklu. Albo wybierasz pogodę, albo rzucasz na nią {@table Weather|DMG} {@note ({@table weather; precipitation|DMG|Opady}; {@table weather; wind|DMG|Wiatr})} tabela na ekranie MG."
                 },
                 {
                   "type": "item",
                   "name": "2. Tempo",
-                  "entry": "gracze wybierają tempo podróży grup w cyklu: wolne, normalne lub szybkie. Zobacz {@table Travel Pace|PHB} tabeli na ekranie DM, aby uzyskać szczegółowe informacje na temat każdego tempa."
+                  "entry": "gracze wybierają tempo podróży grup w cyklu: wolne, normalne lub szybkie. Zobacz {@table Travel Pace|PHB} tabeli na ekranie MG, aby uzyskać szczegółowe informacje na temat każdego tempa."
                 },
                 {
                   "type": "item",
                   "name": "3. Nawiguj",
-                  "entry": "DM decyduje, czy poszukiwaczom przygód grozi zagubienie się, postępując zgodnie ze wskazówkami zawartymi w sekcji \"Zagubienie się\" poniżej."
+                  "entry": "MG decyduje, czy poszukiwaczom przygód grozi zagubienie się, postępując zgodnie ze wskazówkami zawartymi w sekcji \"Zagubienie się\" poniżej."
                 },
                 {
                   "type": "item",
                   "name": "4. Spotkanie",
-                  "entry": "Rzuć a {@dice d10}. Na 1 postacie napotykają coś w tym cyklu. DM albo decyduje, co się stanie, albo rzuca na stół Spotkań w Dziczy."
+                  "entry": "Rzuć {@dice d10}. Na 1 postacie napotykają coś w tym cyklu. MG albo decyduje, co się stanie, albo rzuca w tabeli Spotkań w Dziczy."
                 },
                 {
                   "type": "item",
@@ -66,8 +66,8 @@
                 "Podróżowanie po morzu, gdy nie można zobaczyć nieba ani żadnego znanego lądu."
               ]
             },
-            "MG informuje grupę, kiedy znajduje się w jednej lub kilku z tych sytuacji, a następnie postacie wybierają spośród siebie jednego, który musi wyrobić Mądrość ({@skill Survival}) sprawdź w DC odpowiednim dla terenu (patrz \"Nawigacja w dziczy\" na ekranie DM). Pozostali członkowie grupy mogą wziąć udział w {@action Help} normalne działanie w ramach tego testu, a podróżowanie z dużą szybkością powoduje niekorzystne skutki testu.",
-            "Jeśli czek się nie powiedzie, grupa wydaje {@dice 1d6} godziny (krótki cykl) lub {@dice 1d6} dni (długi cykl) podróżowania w losowym kierunku. DM może rzucić kostką, aby określić, na którym heksie na mapie znajdzie się grupa, np. w tym zestawie."
+            "MG informuje grupę, kiedy znajduje się w jednej lub kilku z tych sytuacji, a następnie postacie wybierają spośród siebie jednego, który musi wyrobić Mądrość ({@skill Survival}) w ST odpowiednim dla terenu (patrz \"Nawigacja w dziczy\" na ekranie MG). Pozostali członkowie grupy mogą wziąć udział w {@action Help} normalne działanie w ramach tego testu, a podróżowanie z dużą szybkością powoduje niekorzystne skutki testu.",
+            "Jeśli test się nie powiedzie, grupa wydaje {@dice 1d6} godziny (krótki cykl) lub {@dice 1d6} dni (długi cykl) podróżowania w losowym kierunku. MG może rzucić kostką, aby określić, na którym heksie na mapie znajdzie się grupa, np. w tym zestawie."
           ],
           "id": "002"
         },
@@ -75,7 +75,7 @@
           "type": "entries",
           "name": "Przypadkowe spotkanie",
           "entries": [
-            "Jeśli dojdzie do losowego spotkania, DM może rzucić na stół z książki takiej jak Xanathar's Guide to Everything lub skorzystać z tabeli Spotkań w Dziczy, znajdującej się tutaj.",
+            "Jeśli dojdzie do losowego spotkania, MG może rzucić w tabeli z książki takiej jak Xanathar's Guide to Everything lub skorzystać z tabeli Spotkań w Dziczy, znajdującej się tutaj.",
             {
               "type": "table",
               "caption": "Spotkanie z dziką przyrodą",
@@ -90,11 +90,11 @@
               "rows": [
                 [
                   "1",
-                  "Pojawia się samotna, potężna istota! DM wybiera stworzenie, wybierając takiego, którego poziom wyzwania jest o 1-3 wyższy niż poziom grupy. Stworzenie żyje w okolicy lub przez nią przechodzi i jest wrogie wobec grupy tylko wtedy, gdy ją sprowokuje."
+                  "Pojawia się samotna, potężna istota! MG wybiera stworzenie, wybierając takiego, którego skala wyzwania jest o 1-3 wyższa niż poziom grupy. Stworzenie żyje w okolicy lub przez nią przechodzi i jest wrogie wobec grupy tylko wtedy, gdy ją sprowokuje."
                 ],
                 [
                   "2-4",
-                  "Wrogie stworzenia grasują w pobliżu! DM wybiera stworzenia, wybierając pięć z poziomem wyzwania równym poziomowi grupy. Te stworzenia to albo potwory zamieszkujące dany obszar, albo wrodzy podróżnicy"
+                  "Wrogie stworzenia grasują w pobliżu! MG wybiera stworzenia, wybierając pięć z skalą wyzwania równym poziomowi grupy. Te stworzenia to albo potwory zamieszkujące dany obszar, albo wrodzy podróżnicy"
                 ],
                 [
                   "5-6",
@@ -205,7 +205,7 @@
             ],
             [
               "3",
-              "Strefa dzikiej magii (rolka na {@table Wild Magic Surge|PHB} tabela w Podręczniku Gracza, ilekroć w strefie rzucone zostanie zaklęcie)"
+              "Strefa dzikiej magii (rzuć na {@table Wild Magic Surge|PHB} tabela w Podręczniku Gracza, ilekroć w strefie rzucone zostanie zaklęcie)"
             ],
             [
               "4",
@@ -253,7 +253,7 @@
             ],
             [
               "18",
-              "Las z {@condition petrified} Lub {@creature awakened tree||przebudzone drzewa}"
+              "Las z {@condition petrified} lub {@creature awakened tree||przebudzone drzewa}"
             ],
             [
               "19",
@@ -309,38 +309,38 @@
                     [
                       "Malutki",
                       "1/4 jednostki",
-                      "1 sp., 2 sp",
-                      "7 sp., 5 kp"
+                      "1 ss., 2 sp",
+                      "7 ss., 5 kp"
                     ],
                     [
                       "Mały",
                       "1 jednostka",
-                      "5 sp",
-                      "3 gp, 5 sp"
+                      "5 ss",
+                      "3 sz, 5 ss"
                     ],
                     [
                       "Średni",
                       "1 jednostka",
-                      "5 sp",
-                      "3 gp, 5 sp"
+                      "5 ss",
+                      "3 sz, 5 ss"
                     ],
                     [
                       "Duży",
                       "4 jednostki",
-                      "2 gp",
-                      "14 gp"
+                      "2 sz",
+                      "14 sz"
                     ],
                     [
                       "Ogromny",
                       "16 jednostek",
-                      "8 gp",
-                      "56 gp"
+                      "8 sz",
+                      "56 sz"
                     ],
                     [
                       "Olbrzymi",
                       "64 jednostki",
-                      "32 gp",
-                      "224 gp"
+                      "32 sz",
+                      "224 sz"
                     ]
                   ]
                 }
@@ -360,7 +360,7 @@
               "type": "entries",
               "name": "Żerowanie",
               "entries": [
-                "Postacie mogą polować lub zbierać żywność i wodę, podczas gdy drużyna podróżuje w normalnym lub wolnym tempie. Postać żerująca tworzy Mądrość ({@skill Survival}) sprawdź przeciwko DC określonemu przez teren (patrz tabela Żerowania na ekranie DM). Po udanym teście postać gromadzi równe jednostki żywności {@dice 1d6} + ich modyfikator Mądrości. Powtórz rzut dla wody pitnej."
+                "Postacie mogą polować lub zbierać żywność i wodę, podczas gdy drużyna podróżuje w normalnym lub wolnym tempie. Postać żerująca tworzy Mądrość ({@skill Survival}) przeciwko ST określonemu przez teren (patrz tabela Żerowania na ekranie MG). Po udanym teście postać gromadzi równe jednostki żywności {@dice 1d6} + ich modyfikator Mądrości. Powtórz rzut dla wody pitnej."
               ],
               "id": "007"
             }
@@ -374,7 +374,7 @@
       "type": "entries",
       "name": "Cykle podróży",
       "entries": [
-        "Podróż odbywa się w cyklach, z których każdy reprezentuje dni spędzone wędrówce po pustyni. DM najpierw decyduje, czy podróż będzie krótka, czy długa, w zależności od tego, ile czasu zajmie postaciom dotarcie do celu. Długość podróży określa, ile dni reprezentuje cykl; każdy cykl to jeden dzień w przypadku krótkiej podróży lub 7 dni w przypadku długiej.",
+        "Podróż odbywa się w cyklach, z których każdy reprezentuje dni spędzone wędrówce po pustyni. MG najpierw decyduje, czy podróż będzie krótka, czy długa, w zależności od tego, ile czasu zajmie postaciom dotarcie do celu. Długość podróży określa, ile dni reprezentuje cykl; każdy cykl to jeden dzień w przypadku krótkiej podróży lub 7 dni w przypadku długiej.",
         "Dla każdego cyklu wykonaj następujące kroki w kolejności:",
         {
           "type": "list",
@@ -383,22 +383,22 @@
             {
               "type": "item",
               "name": "1. Pogoda",
-              "entry": "DM określa dominujące warunki pogodowe dla Cyklu. Albo wybierasz pogodę, albo rzucasz na nią {@table Weather|DMG} {@note ({@table weather; precipitation|DMG|Opady}; {@table weather; wind|DMG|Wiatr})} tabela na ekranie DM."
+              "entry": "MG określa dominujące warunki pogodowe dla Cyklu. Albo wybierasz pogodę, albo rzucasz na nią {@table Weather|DMG} {@note ({@table weather; precipitation|DMG|Opady}; {@table weather; wind|DMG|Wiatr})} tabela na ekranie MG."
             },
             {
               "type": "item",
               "name": "2. Tempo",
-              "entry": "gracze wybierają tempo podróży grup w cyklu: wolne, normalne lub szybkie. Zobacz {@table Travel Pace|PHB} tabeli na ekranie DM, aby uzyskać szczegółowe informacje na temat każdego tempa."
+              "entry": "gracze wybierają tempo podróży grup w cyklu: wolne, normalne lub szybkie. Zobacz {@table Travel Pace|PHB} tabeli na ekranie MG, aby uzyskać szczegółowe informacje na temat każdego tempa."
             },
             {
               "type": "item",
               "name": "3. Nawiguj",
-              "entry": "DM decyduje, czy poszukiwaczom przygód grozi zagubienie się, postępując zgodnie ze wskazówkami zawartymi w sekcji \"Zagubienie się\" poniżej."
+              "entry": "MG decyduje, czy poszukiwaczom przygód grozi zagubienie się, postępując zgodnie ze wskazówkami zawartymi w sekcji \"Zagubienie się\" poniżej."
             },
             {
               "type": "item",
               "name": "4. Spotkanie",
-              "entry": "Rzuć a {@dice d10}. Na 1 postacie napotykają coś w tym cyklu. DM albo decyduje, co się stanie, albo rzuca na stół Spotkań w Dziczy."
+              "entry": "Rzuć {@dice d10}. Na 1 postacie napotykają coś w tym cyklu. MG albo decyduje, co się stanie, albo rzuca w tabeli Spotkań w Dziczy."
             },
             {
               "type": "item",
@@ -431,8 +431,8 @@
             "Podróżowanie po morzu, gdy nie można zobaczyć nieba ani żadnego znanego lądu."
           ]
         },
-        "MG informuje grupę, kiedy znajduje się w jednej lub kilku z tych sytuacji, a następnie postacie wybierają spośród siebie jednego, który musi wyrobić Mądrość ({@skill Survival}) sprawdź w DC odpowiednim dla terenu (patrz \"Nawigacja w dziczy\" na ekranie DM). Pozostali członkowie grupy mogą wziąć udział w {@action Help} normalne działanie w ramach tego testu, a podróżowanie z dużą szybkością powoduje niekorzystne skutki testu.",
-        "Jeśli czek się nie powiedzie, grupa wydaje {@dice 1d6} godziny (krótki cykl) lub {@dice 1d6} dni (długi cykl) podróżowania w losowym kierunku. DM może rzucić kostką, aby określić, na którym heksie na mapie znajdzie się grupa, np. w tym zestawie."
+        "MG informuje grupę, kiedy znajduje się w jednej lub kilku z tych sytuacji, a następnie postacie wybierają spośród siebie jednego, który musi wyrobić Mądrość ({@skill Survival}) w ST odpowiednim dla terenu (patrz \"Nawigacja w dziczy\" na ekranie MG). Pozostali członkowie grupy mogą wziąć udział w {@action Help} normalne działanie w ramach tego testu, a podróżowanie z dużą szybkością powoduje niekorzystne skutki testu.",
+        "Jeśli test się nie powiedzie, grupa wydaje {@dice 1d6} godziny (krótki cykl) lub {@dice 1d6} dni (długi cykl) podróżowania w losowym kierunku. MG może rzucić kostką, aby określić, na którym heksie na mapie znajdzie się grupa, np. w tym zestawie."
       ],
       "id": "002"
     },
@@ -440,7 +440,7 @@
       "type": "entries",
       "name": "Przypadkowe spotkanie",
       "entries": [
-        "Jeśli dojdzie do losowego spotkania, DM może rzucić na stół z książki takiej jak Xanathar's Guide to Everything lub skorzystać z tabeli Spotkań w Dziczy, znajdującej się tutaj.",
+        "Jeśli dojdzie do losowego spotkania, MG może rzucić w tabeli z książki takiej jak Xanathar's Guide to Everything lub skorzystać z tabeli Spotkań w Dziczy, znajdującej się tutaj.",
         {
           "type": "table",
           "caption": "Spotkanie z dziką przyrodą",
@@ -455,11 +455,11 @@
           "rows": [
             [
               "1",
-              "Pojawia się samotna, potężna istota! DM wybiera stworzenie, wybierając takiego, którego poziom wyzwania jest o 1-3 wyższy niż poziom grupy. Stworzenie żyje w okolicy lub przez nią przechodzi i jest wrogie wobec grupy tylko wtedy, gdy ją sprowokuje."
+              "Pojawia się samotna, potężna istota! MG wybiera stworzenie, wybierając takiego, którego skala wyzwania jest o 1-3 wyższa niż poziom grupy. Stworzenie żyje w okolicy lub przez nią przechodzi i jest wrogie wobec grupy tylko wtedy, gdy ją sprowokuje."
             ],
             [
               "2-4",
-              "Wrogie stworzenia grasują w pobliżu! DM wybiera stworzenia, wybierając pięć z poziomem wyzwania równym poziomowi grupy. Te stworzenia to albo potwory zamieszkujące dany obszar, albo wrodzy podróżnicy"
+              "Wrogie stworzenia grasują w pobliżu! MG wybiera stworzenia, wybierając pięć z skalą wyzwania równym poziomowi grupy. Te stworzenia to albo potwory zamieszkujące dany obszar, albo wrodzy podróżnicy"
             ],
             [
               "5-6",
@@ -522,38 +522,38 @@
                 [
                   "Malutki",
                   "1/4 jednostki",
-                  "1 sp., 2 sp",
-                  "7 sp., 5 kp"
+                  "1 ss., 2 sp",
+                  "7 ss., 5 kp"
                 ],
                 [
                   "Mały",
                   "1 jednostka",
-                  "5 sp",
-                  "3 gp, 5 sp"
+                  "5 ss",
+                  "3 sz, 5 ss"
                 ],
                 [
                   "Średni",
                   "1 jednostka",
-                  "5 sp",
-                  "3 gp, 5 sp"
+                  "5 ss",
+                  "3 sz, 5 ss"
                 ],
                 [
                   "Duży",
                   "4 jednostki",
-                  "2 gp",
-                  "14 gp"
+                  "2 sz",
+                  "14 sz"
                 ],
                 [
                   "Ogromny",
                   "16 jednostek",
-                  "8 gp",
-                  "56 gp"
+                  "8 sz",
+                  "56 sz"
                 ],
                 [
                   "Olbrzymi",
                   "64 jednostki",
-                  "32 gp",
-                  "224 gp"
+                  "32 sz",
+                  "224 sz"
                 ]
               ]
             }
@@ -573,7 +573,7 @@
           "type": "entries",
           "name": "Żerowanie",
           "entries": [
-            "Postacie mogą polować lub zbierać żywność i wodę, podczas gdy drużyna podróżuje w normalnym lub wolnym tempie. Postać żerująca tworzy Mądrość ({@skill Survival}) sprawdź przeciwko DC określonemu przez teren (patrz tabela Żerowania na ekranie DM). Po udanym teście postać gromadzi równe jednostki żywności {@dice 1d6} + ich modyfikator Mądrości. Powtórz rzut dla wody pitnej."
+            "Postacie mogą polować lub zbierać żywność i wodę, podczas gdy drużyna podróżuje w normalnym lub wolnym tempie. Postać żerująca tworzy Mądrość ({@skill Survival}) przeciwko ST określonemu przez teren (patrz tabela Żerowania na ekranie MG). Po udanym teście postać gromadzi równe jednostki żywności {@dice 1d6} + ich modyfikator Mądrości. Powtórz rzut dla wody pitnej."
           ],
           "id": "007"
         }
@@ -621,38 +621,38 @@
             [
               "Malutki",
               "1/4 jednostki",
-              "1 sp., 2 sp",
-              "7 sp., 5 kp"
+              "1 ss., 2 sp",
+              "7 ss., 5 kp"
             ],
             [
               "Mały",
               "1 jednostka",
-              "5 sp",
-              "3 gp, 5 sp"
+              "5 ss",
+              "3 sz, 5 ss"
             ],
             [
               "Średni",
               "1 jednostka",
-              "5 sp",
-              "3 gp, 5 sp"
+              "5 ss",
+              "3 sz, 5 ss"
             ],
             [
               "Duży",
               "4 jednostki",
-              "2 gp",
-              "14 gp"
+              "2 sz",
+              "14 sz"
             ],
             [
               "Ogromny",
               "16 jednostek",
-              "8 gp",
-              "56 gp"
+              "8 sz",
+              "56 sz"
             ],
             [
               "Olbrzymi",
               "64 jednostki",
-              "32 gp",
-              "224 gp"
+              "32 sz",
+              "224 sz"
             ]
           ]
         }
@@ -672,7 +672,7 @@
       "type": "entries",
       "name": "Żerowanie",
       "entries": [
-        "Postacie mogą polować lub zbierać żywność i wodę, podczas gdy drużyna podróżuje w normalnym lub wolnym tempie. Postać żerująca tworzy Mądrość ({@skill Survival}) sprawdź przeciwko DC określonemu przez teren (patrz tabela Żerowania na ekranie DM). Po udanym teście postać gromadzi równe jednostki żywności {@dice 1d6} + ich modyfikator Mądrości. Powtórz rzut dla wody pitnej."
+        "Postacie mogą polować lub zbierać żywność i wodę, podczas gdy drużyna podróżuje w normalnym lub wolnym tempie. Postać żerująca tworzy Mądrość ({@skill Survival}) przeciwko ST określonemu przez teren (patrz tabela Żerowania na ekranie MG). Po udanym teście postać gromadzi równe jednostki żywności {@dice 1d6} + ich modyfikator Mądrości. Powtórz rzut dla wody pitnej."
       ],
       "id": "007"
     },
@@ -680,7 +680,7 @@
       "type": "section",
       "name": "Pościgi w dziczy",
       "entries": [
-        "Kiedy pościg rozpoczyna się na pustyni, DM może skorzystać z tych zasad, aby określić, czy ścigający dogoni swoją zdobycz.",
+        "Kiedy pościg rozpoczyna się na pustyni, MG może skorzystać z tych zasad, aby określić, czy ścigający dogoni swoją zdobycz.",
         {
           "type": "entries",
           "name": "Gra w pościg",
@@ -694,7 +694,7 @@
                 {
                   "type": "item",
                   "name": "1. Ustal stanowiska",
-                  "entry": "Określ, jak daleko od siebie znajduje się ofiara i prześladowca. Ofiara i prześladowca mogą być pojedynczą osobą lub grupą. W trakcie pościgu DM śledzi tę odległość. W tym zestawie możesz użyć suchościeralnej mapy szesnastkowej, aby śledzić odległość. Jeśli to zrobisz, określasz, ile stóp reprezentuje każdy heks: 5 stóp, 10 stóp lub więcej."
+                  "entry": "Określ, jak daleko od siebie znajduje się ofiara i prześladowca. Ofiara i prześladowca mogą być pojedynczą osobą lub grupą. W trakcie pościgu MG śledzi tę odległość. W tym zestawie możesz użyć suchościeralnej mapy szesnastkowej, aby śledzić odległość. Jeśli to zrobisz, określasz, ile stóp reprezentuje każdy heks: 5 stóp, 10 stóp lub więcej."
                 },
                 {
                   "type": "item",
@@ -704,7 +704,7 @@
                 {
                   "type": "item",
                   "name": "3. Rzuć okiem na komplikację",
-                  "entry": "Kiedy zaczyna się Twoja tura, rzuć a {@dice d20} i sprawdź tabelę Komplikacje pościgu w dziczy, aby sprawdzić, czy nieoczekiwane wydarzenie nie skomplikuje Twojej tury."
+                  "entry": "Kiedy zaczyna się twoja tura, rzuć {@dice d20} i sprawdź tabelę Komplikacje pościgu w dziczy, aby sprawdzić, czy nieoczekiwane wydarzenie nie skomplikuje twojej tury."
                 },
                 {
                   "type": "item",
@@ -714,7 +714,7 @@
                 {
                   "type": "item",
                   "name": "5. Rozpocznij następną rundę",
-                  "entry": "Kiedy wszyscy biorący udział w pościgu wykonają swoją turę, runda się kończy, a DM ustala, czy pościg się zakończy, jak opisano w sekcji \"Zakończenie pościgu\" na drugiej stronie tego arkusza. Jeśli pościg się nie zakończy, powtarzaj kroki 3-5, aż dobiegnie końca."
+                  "entry": "Kiedy wszyscy biorący udział w pościgu wykonają swoją turę, runda się kończy, a MG ustala, czy pościg się zakończy, jak opisano w sekcji \"Zakończenie pościgu\" na drugiej stronie tego arkusza. Jeśli pościg się nie zakończy, powtarzaj kroki 3-5, aż dobiegnie końca."
                 }
               ]
             },
@@ -732,43 +732,43 @@
               "rows": [
                 [
                   1,
-                  "Twoja ścieżka prowadzi przez nierówny kawałek zarośli. Wykonaj {@dc 10} test Siły ({@skill Athletics}) lub Zręczności ({@skill Acrobatics}) (twój wybór), aby ominąć zarośla. W przypadku niepowodzenia kontroli szczotka liczy się jako 5 stóp {@quickref difficult terrain||3}."
+                  "Twoja ścieżka prowadzi przez nierówny kawałek zarośli. Wykonaj test Siły ({@skill Athletics}) {@dc 10} lub Zręczności ({@skill Acrobatics}) (twój wybór), aby ominąć zarośla. W przypadku niepowodzenia kontroli szczotka liczy się jako 5 stóp {@quickref difficult terrain||3}."
                 ],
                 [
                   2,
-                  "Nierówny teren może spowolnić Twoje postępy. Wykonaj test Zręczności {@dc 10} ({@skill Acrobatics}), aby poruszać się po obszarze. W przypadku niepowodzenia kontroli grunt liczy się jako 3 metry {@quickref difficult terrain||3}."
+                  "Nierówny teren może spowolnić twoje postępy. Wykonaj test Zręczności ({@skill Acrobatics}) {@dc 10}, aby poruszać się po obszarze. W przypadku niepowodzenia kontroli grunt liczy się jako 10 stóp {@quickref difficult terrain||3}."
                 ],
                 [
                   3,
-                  "Biegasz przez {@creature swarm of insects} (zobacz Księgę Potworów, aby zapoznać się ze statystykami gry). Rój wykonuje przeciwko tobie atak okazyjny ({@hit 3} uderzyć; {@damage 4d4} obrażenia kłute przy trafieniu)."
+                  "Biegasz przez {@creature swarm of insects} (zobacz Księgę Potworów, aby zapoznać się ze statystykami gry). Rój wykonuje przeciwko tobie atak okazyjny ({@hit 3} do trafienia; {@damage 4d4} obrażenia kłute przy trafieniu)."
                 ],
                 [
                   4,
-                  "Strumień, wąwóz lub koryto skalne blokuje twoją ścieżkę. Wykonaj {@dc 10} test Siły ({@skill Athletics}) lub Zręczności ({@skill Acrobatics}) (twój wybór), aby przekroczyć przeszkodę. W przypadku nieudanego testu przeszkoda liczy się jako 10 stóp {@quickref difficult terrain||3}."
+                  "Strumień, wąwóz lub koryto skalne blokuje twoją ścieżkę. Wykonaj test Siły ({@skill Athletics}) {@dc 10} lub Zręczności ({@skill Acrobatics}) (twój wybór), aby przekroczyć przeszkodę. W przypadku nieudanego testu przeszkoda liczy się jako 10 stóp {@quickref difficult terrain||3}."
                 ],
                 [
                   5,
-                  "Zrób {@dc 10} Rzut obronny na konstytucję. Ona nie udało się zapisać, jesteś {@condition blinded} wydmuchując piasek, ziemię, popiół, śnieg lub pyłki do końca swojej tury. Chwila {@condition blinded} w ten sposób Twoja prędkość zostanie zmniejszona o połowę."
+                  "Zrób rzut obronny na Kondycję {@dc 10}. Ona nie udało się zapisać, jesteś {@condition blinded} wydmuchując piasek, ziemię, popiół, śnieg lub pyłki do końca swojej tury. Chwila {@condition blinded} w ten sposób twoja prędkość zostanie zmniejszona o połowę."
                 ],
                 [
                   6,
-                  "Nagły spadek zaskakuje Cię. Zrób {@dc 10} Rzut obronny na zręczność pozwalający ominąć przeszkodę. W przypadku nieudanego zapisu spadasz {@dice 1d4 x 5} stopy, biorąc {@damage 1d6} obrażenia obuchowe na każde 3 metry upadku w normalny sposób i ląduje {@condition prone}."
+                  "Nagły spadek zaskakuje cię. Zrób rzut obronny na Zręczność {@dc 10} pozwalający ominąć przeszkodę. W przypadku nieudanego zapisu spadasz {@dice 1d4 x 5} stopy, biorąc {@damage 1d6} obrażenia obuchowe na każde 10 stóp upadku w normalny sposób i ląduje {@condition prone}."
                 ],
                 [
                   7,
-                  "Wpadasz w pułapkę. Zrób {@dc 15} Rzut obronny na zręczność. W przypadku nieudanego zapisu zostajesz złapany w sidła i {@condition restrained}. W ramach akcji ty lub osoba znajdująca się w promieniu 5 stóp od ciebie możesz wykonać: {@dc 10} Test siły, uwalniający cię od sukcesu. Sidła można również zniszczyć; ma KP 10 i 5 punktów wytrzymałości i jest odporny na trucizny i obrażenia psychiczne. Powikłanie"
+                  "Wpadasz w pułapkę. Zrób rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego zapisu zostajesz złapany w sidła i {@condition restrained}. W ramach akcji ty lub osoba znajdująca się w promieniu 5 stóp od ciebie możesz wykonać: test Siły {@dc 10}, uwalniający cię od sukcesu. Sidła można również zniszczyć; ma KP 10 i 5 punktów wytrzymałości i jest niewrażliwy na trucizny i obrażenia psychiczne. Powikłanie"
                 ],
                 [
                   8,
-                  "Wpadasz w panikę przestraszonych zwierząt. Zrób {@dc 10} Rzut obronny na zręczność. Gdy nie udało się zapisać, zostajesz przewrócony i zabrany {@damage 1d4} obrażenia obuchowe i {@damage 1d4} kłute obrażenia."
+                  "Wpadasz w panikę przestraszonych zwierząt. Zrób rzut obronny na Zręczność {@dc 10}. Gdy nie udało się zapisać, zostajesz przewrócony i zabrany {@damage 1d4} obrażenia obuchowe i {@damage 1d4} kłute obrażenia."
                 ],
                 [
                   9,
-                  "Twoja ścieżka prowadzi w pobliżu kępy brzytwy. Zrób {@dc 15} Rzut obronny na zręczność lub wykonaj 3 metry ruchu (twój wybór), aby uniknąć brzytwy. W przypadku nieudanego zapisu bierzesz {@damage 1d10} obrażenia sieczne."
+                  "Twoja ścieżka prowadzi w pobliżu kępy brzytwy. Zrób rzut obronny na Zręczność {@dc 15} lub wykonaj 10 stóp ruchu (twój wybór), aby uniknąć brzytwy. W przypadku nieudanego zapisu bierzesz {@damage 1d10} obrażenia sieczne."
                 ],
                 [
                   10,
-                  "Jedno lub więcej stworzeń w okolicy goni cię! DM wybiera tych ścigających lub rzuca a {@dice d8} aby je określić: (1) 2 {@creature brown bear||niedźwiedzie brunatne}, (2) {@dice 2d4} {@creature giant toad||gigantyczne ropuchy}, (3) {@dice 1d4} {@creature poisonous snake||jadowite węże}, (4) {@dice 2d4} {@creature wolf||wilki}, (5) 1 {@creature giant boar}, (6) 2 {@creature dire wolf||straszne wilki}, (7) {@creature griffon}lub (8) {@dice 1d12} {@creature giant rat||gigantyczne szczury} (patrz {@book Monster Manual|MM} dla statystyk gry stworzeń)."
+                  "Jedno lub więcej stworzeń w okolicy goni cię! MG wybiera tych ścigających lub rzuca {@dice d8} aby je określić: (1) 2 {@creature brown bear||niedźwiedzie brunatne}, (2) {@dice 2d4} {@creature giant toad||olbrzymie ropuchy}, (3) {@dice 1d4} {@creature poisonous snake||jadowite węże}, (4) {@dice 2d4} {@creature wolf||wilki}, (5) 1 {@creature giant boar}, (6) 2 {@creature dire wolf||straszliwe wilki}, (7) {@creature griffon} lub (8) {@dice 1d12} {@creature giant rat||olbrzymie szczury} (patrz {@book Podręcznik Potworów|MM} dla statystyk gry stworzeń)."
                 ],
                 [
                   "11-20",
@@ -780,8 +780,8 @@
               "type": "entries",
               "name": "Ozdobny",
               "entries": [
-                "W trakcie pościgu możesz zabrać {@action Dash} wykonaj ograniczoną liczbę razy, zanim podejmiesz ryzyko {@condition exhaustion}. Liczba ta równa się 3 + twój modyfikator Kondycji. Każde dodatkowe {@action Dash} akcja, którą podejmiesz po tej liczbie podczas pościgu, wymaga powodzenia na a {@dc 10} Sprawdź Kondycję na koniec swojej tury lub zyskaj 1 poziom {@condition exhaustion}.",
-                "Wycofujesz się z pościgu, jeśli {@condition exhaustion} osiągnie poziom 5, ponieważ Twoja prędkość wynosi 0. Kończąc krótki lub długi odpoczynek, możesz usunąć wszystkie poziomy {@condition exhaustion} zyskałeś, biorąc {@action Dash} akcję dodatkowe razy podczas pościgu."
+                "W trakcie pościgu możesz zabrać {@action Dash} wykonaj ograniczoną liczbę razy, zanim podejmiesz ryzyko {@condition exhaustion}. Liczba ta równa się 3 + twój modyfikator Kondycji. Każde dodatkowe {@action Dash} akcja, którą podejmiesz po tej liczbie podczas pościgu, wymaga powodzenia na {@dc 10} Sprawdź Kondycję na koniec swojej tury lub zyskaj 1 poziom {@condition exhaustion}.",
+                "Wycofujesz się z pościgu, jeśli {@condition exhaustion} osiągnie poziom 5, ponieważ twoja prędkość wynosi 0. Kończąc krótki lub długi odpoczynek, możesz usunąć wszystkie poziomy {@condition exhaustion} zyskałeś, biorąc {@action Dash} akcję dodatkowe razy podczas pościgu."
               ],
               "id": "00a"
             },
@@ -801,8 +801,8 @@
           "name": "Zakończenie pościgu",
           "entries": [
             "Pościg kończy się, gdy jedna lub druga strona zatrzyma się, gdy ofiara ucieknie lub gdy przynajmniej jeden prześladowca znajdzie się w promieniu 5 stóp od ofiary.",
-            "Jeśli żadna ze stron nie zrezygnuje z pościgu, ofiara może wykonać Zręczność ({@skill Stealth}) sprawdź na koniec każdej rundy, gdy każdy uczestnik pościgu wykona swoją turę. Jakiś {@condition incapacitated} kamieniołom nie może tego sprawdzić, ani kamieniołom, który nie ma za czym się ukryć. Suma testu jest porównywana z pasywną Mądrością ({@skill Perception}) Wyniki prześladowców. Jeśli kamieniołom składa się z wielu stworzeń, wszystkie one wykonują test. Jeśli suma testów kamieniołomu jest większa niż najwyższy wynik pasywny, kamieniołom ucieka i nie uczestniczy już w pościgu.",
-            "W wyniku sprawdzenia, w oparciu o panujące okoliczności, kamieniołom zyskuje przewagę lub niekorzyść, jak pokazano w tabeli Współczynników ucieczki. Jeśli jeden lub więcej czynników daje kamieniołomowi zarówno przewagę, jak i wadę, to kamieniołom, jak zwykle, nie ma żadnego.",
+            "Jeśli żadna ze stron nie zrezygnuje z pościgu, ofiara może wykonać Zręczność ({@skill Stealth}) na koniec każdej rundy, gdy każdy uczestnik pościgu wykona swoją turę. Jakiś {@condition incapacitated} kamieniołom nie może tego sprawdzić, ani kamieniołom, który nie ma za czym się ukryć. Suma testu jest porównywana z pasywną Mądrością ({@skill Perception}) Wyniki prześladowców. Jeśli kamieniołom składa się z wielu stworzeń, wszystkie one wykonują test. Jeśli suma testów kamieniołomu jest większa niż najwyższy wynik pasywny, kamieniołom ucieka i nie uczestniczy już w pościgu.",
+            "W wyniku sprawdzenia, w oparciu o panujące okoliczności, kamieniołom zyskuje przewagę lub utrudnienie, jak pokazano w tabeli Współczynników ucieczki. Jeśli jeden lub więcej czynników daje kamieniołomowi zarówno przewagę, jak i utrudnienie, to kamieniołom, jak zwykle, nie ma żadnego.",
             {
               "type": "table",
               "caption": "Czynniki ucieczki",
@@ -825,15 +825,15 @@
                 ],
                 [
                   "Quarry nie ma za czym się ukryć",
-                  "Niekorzyść"
+                  "Utrudnienie"
                 ],
                 [
                   "Kamieniołom znajduje się w niezatłoczonej lub cichej okolicy",
-                  "Niekorzyść"
+                  "Utrudnienie"
                 ],
                 [
                   "Główny ścigający jest łowcą lub ma biegłość w {@skill Survival}",
-                  "Niekorzyść"
+                  "Utrudnienie"
                 ]
               ]
             },
@@ -873,7 +873,7 @@
             {
               "type": "item",
               "name": "1. Ustal stanowiska",
-              "entry": "Określ, jak daleko od siebie znajduje się ofiara i prześladowca. Ofiara i prześladowca mogą być pojedynczą osobą lub grupą. W trakcie pościgu DM śledzi tę odległość. W tym zestawie możesz użyć suchościeralnej mapy szesnastkowej, aby śledzić odległość. Jeśli to zrobisz, określasz, ile stóp reprezentuje każdy heks: 5 stóp, 10 stóp lub więcej."
+              "entry": "Określ, jak daleko od siebie znajduje się ofiara i prześladowca. Ofiara i prześladowca mogą być pojedynczą osobą lub grupą. W trakcie pościgu MG śledzi tę odległość. W tym zestawie możesz użyć suchościeralnej mapy szesnastkowej, aby śledzić odległość. Jeśli to zrobisz, określasz, ile stóp reprezentuje każdy heks: 5 stóp, 10 stóp lub więcej."
             },
             {
               "type": "item",
@@ -883,7 +883,7 @@
             {
               "type": "item",
               "name": "3. Rzuć okiem na komplikację",
-              "entry": "Kiedy zaczyna się Twoja tura, rzuć a {@dice d20} i sprawdź tabelę Komplikacje pościgu w dziczy, aby sprawdzić, czy nieoczekiwane wydarzenie nie skomplikuje Twojej tury."
+              "entry": "Kiedy zaczyna się twoja tura, rzuć {@dice d20} i sprawdź tabelę Komplikacje pościgu w dziczy, aby sprawdzić, czy nieoczekiwane wydarzenie nie skomplikuje twojej tury."
             },
             {
               "type": "item",
@@ -893,7 +893,7 @@
             {
               "type": "item",
               "name": "5. Rozpocznij następną rundę",
-              "entry": "Kiedy wszyscy biorący udział w pościgu wykonają swoją turę, runda się kończy, a DM ustala, czy pościg się zakończy, jak opisano w sekcji \"Zakończenie pościgu\" na drugiej stronie tego arkusza. Jeśli pościg się nie zakończy, powtarzaj kroki 3-5, aż dobiegnie końca."
+              "entry": "Kiedy wszyscy biorący udział w pościgu wykonają swoją turę, runda się kończy, a MG ustala, czy pościg się zakończy, jak opisano w sekcji \"Zakończenie pościgu\" na drugiej stronie tego arkusza. Jeśli pościg się nie zakończy, powtarzaj kroki 3-5, aż dobiegnie końca."
             }
           ]
         },
@@ -911,43 +911,43 @@
           "rows": [
             [
               1,
-              "Twoja ścieżka prowadzi przez nierówny kawałek zarośli. Wykonaj {@dc 10} test Siły ({@skill Athletics}) lub Zręczności ({@skill Acrobatics}) (twój wybór), aby ominąć zarośla. W przypadku niepowodzenia kontroli szczotka liczy się jako 5 stóp {@quickref difficult terrain||3}."
+              "Twoja ścieżka prowadzi przez nierówny kawałek zarośli. Wykonaj test Siły ({@skill Athletics}) {@dc 10} lub Zręczności ({@skill Acrobatics}) (twój wybór), aby ominąć zarośla. W przypadku niepowodzenia kontroli szczotka liczy się jako 5 stóp {@quickref difficult terrain||3}."
             ],
             [
               2,
-              "Nierówny teren może spowolnić Twoje postępy. Wykonaj test Zręczności {@dc 10} ({@skill Acrobatics}), aby poruszać się po obszarze. W przypadku niepowodzenia kontroli grunt liczy się jako 3 metry {@quickref difficult terrain||3}."
+              "Nierówny teren może spowolnić twoje postępy. Wykonaj test Zręczności ({@skill Acrobatics}) {@dc 10}, aby poruszać się po obszarze. W przypadku niepowodzenia kontroli grunt liczy się jako 10 stóp {@quickref difficult terrain||3}."
             ],
             [
               3,
-              "Biegasz przez {@creature swarm of insects} (zobacz Księgę Potworów, aby zapoznać się ze statystykami gry). Rój wykonuje przeciwko tobie atak okazyjny ({@hit 3} uderzyć; {@damage 4d4} obrażenia kłute przy trafieniu)."
+              "Biegasz przez {@creature swarm of insects} (zobacz Księgę Potworów, aby zapoznać się ze statystykami gry). Rój wykonuje przeciwko tobie atak okazyjny ({@hit 3} do trafienia; {@damage 4d4} obrażenia kłute przy trafieniu)."
             ],
             [
               4,
-              "Strumień, wąwóz lub koryto skalne blokuje twoją ścieżkę. Wykonaj {@dc 10} test Siły ({@skill Athletics}) lub Zręczności ({@skill Acrobatics}) (twój wybór), aby przekroczyć przeszkodę. W przypadku nieudanego testu przeszkoda liczy się jako 10 stóp {@quickref difficult terrain||3}."
+              "Strumień, wąwóz lub koryto skalne blokuje twoją ścieżkę. Wykonaj test Siły ({@skill Athletics}) {@dc 10} lub Zręczności ({@skill Acrobatics}) (twój wybór), aby przekroczyć przeszkodę. W przypadku nieudanego testu przeszkoda liczy się jako 10 stóp {@quickref difficult terrain||3}."
             ],
             [
               5,
-              "Zrób {@dc 10} Rzut obronny na konstytucję. Ona nie udało się zapisać, jesteś {@condition blinded} wydmuchując piasek, ziemię, popiół, śnieg lub pyłki do końca swojej tury. Chwila {@condition blinded} w ten sposób Twoja prędkość zostanie zmniejszona o połowę."
+              "Zrób rzut obronny na Kondycję {@dc 10}. Ona nie udało się zapisać, jesteś {@condition blinded} wydmuchując piasek, ziemię, popiół, śnieg lub pyłki do końca swojej tury. Chwila {@condition blinded} w ten sposób twoja prędkość zostanie zmniejszona o połowę."
             ],
             [
               6,
-              "Nagły spadek zaskakuje Cię. Zrób {@dc 10} Rzut obronny na zręczność pozwalający ominąć przeszkodę. W przypadku nieudanego zapisu spadasz {@dice 1d4 x 5} stopy, biorąc {@damage 1d6} obrażenia obuchowe na każde 3 metry upadku w normalny sposób i ląduje {@condition prone}."
+              "Nagły spadek zaskakuje cię. Zrób rzut obronny na Zręczność {@dc 10} pozwalający ominąć przeszkodę. W przypadku nieudanego zapisu spadasz {@dice 1d4 x 5} stopy, biorąc {@damage 1d6} obrażenia obuchowe na każde 10 stóp upadku w normalny sposób i ląduje {@condition prone}."
             ],
             [
               7,
-              "Wpadasz w pułapkę. Zrób {@dc 15} Rzut obronny na zręczność. W przypadku nieudanego zapisu zostajesz złapany w sidła i {@condition restrained}. W ramach akcji ty lub osoba znajdująca się w promieniu 5 stóp od ciebie możesz wykonać: {@dc 10} Test siły, uwalniający cię od sukcesu. Sidła można również zniszczyć; ma KP 10 i 5 punktów wytrzymałości i jest odporny na trucizny i obrażenia psychiczne. Powikłanie"
+              "Wpadasz w pułapkę. Zrób rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego zapisu zostajesz złapany w sidła i {@condition restrained}. W ramach akcji ty lub osoba znajdująca się w promieniu 5 stóp od ciebie możesz wykonać: test Siły {@dc 10}, uwalniający cię od sukcesu. Sidła można również zniszczyć; ma KP 10 i 5 punktów wytrzymałości i jest niewrażliwy na trucizny i obrażenia psychiczne. Powikłanie"
             ],
             [
               8,
-              "Wpadasz w panikę przestraszonych zwierząt. Zrób {@dc 10} Rzut obronny na zręczność. Gdy nie udało się zapisać, zostajesz przewrócony i zabrany {@damage 1d4} obrażenia obuchowe i {@damage 1d4} kłute obrażenia."
+              "Wpadasz w panikę przestraszonych zwierząt. Zrób rzut obronny na Zręczność {@dc 10}. Gdy nie udało się zapisać, zostajesz przewrócony i zabrany {@damage 1d4} obrażenia obuchowe i {@damage 1d4} kłute obrażenia."
             ],
             [
               9,
-              "Twoja ścieżka prowadzi w pobliżu kępy brzytwy. Zrób {@dc 15} Rzut obronny na zręczność lub wykonaj 3 metry ruchu (twój wybór), aby uniknąć brzytwy. W przypadku nieudanego zapisu bierzesz {@damage 1d10} obrażenia sieczne."
+              "Twoja ścieżka prowadzi w pobliżu kępy brzytwy. Zrób rzut obronny na Zręczność {@dc 15} lub wykonaj 10 stóp ruchu (twój wybór), aby uniknąć brzytwy. W przypadku nieudanego zapisu bierzesz {@damage 1d10} obrażenia sieczne."
             ],
             [
               10,
-              "Jedno lub więcej stworzeń w okolicy goni cię! DM wybiera tych ścigających lub rzuca a {@dice d8} aby je określić: (1) 2 {@creature brown bear||niedźwiedzie brunatne}, (2) {@dice 2d4} {@creature giant toad||gigantyczne ropuchy}, (3) {@dice 1d4} {@creature poisonous snake||jadowite węże}, (4) {@dice 2d4} {@creature wolf||wilki}, (5) 1 {@creature giant boar}, (6) 2 {@creature dire wolf||straszne wilki}, (7) {@creature griffon}lub (8) {@dice 1d12} {@creature giant rat||gigantyczne szczury} (patrz {@book Monster Manual|MM} dla statystyk gry stworzeń)."
+              "Jedno lub więcej stworzeń w okolicy goni cię! MG wybiera tych ścigających lub rzuca {@dice d8} aby je określić: (1) 2 {@creature brown bear||niedźwiedzie brunatne}, (2) {@dice 2d4} {@creature giant toad||olbrzymie ropuchy}, (3) {@dice 1d4} {@creature poisonous snake||jadowite węże}, (4) {@dice 2d4} {@creature wolf||wilki}, (5) 1 {@creature giant boar}, (6) 2 {@creature dire wolf||straszliwe wilki}, (7) {@creature griffon} lub (8) {@dice 1d12} {@creature giant rat||olbrzymie szczury} (patrz {@book Podręcznik Potworów|MM} dla statystyk gry stworzeń)."
             ],
             [
               "11-20",
@@ -959,8 +959,8 @@
           "type": "entries",
           "name": "Ozdobny",
           "entries": [
-            "W trakcie pościgu możesz zabrać {@action Dash} wykonaj ograniczoną liczbę razy, zanim podejmiesz ryzyko {@condition exhaustion}. Liczba ta równa się 3 + twój modyfikator Kondycji. Każde dodatkowe {@action Dash} akcja, którą podejmiesz po tej liczbie podczas pościgu, wymaga powodzenia na a {@dc 10} Sprawdź Kondycję na koniec swojej tury lub zyskaj 1 poziom {@condition exhaustion}.",
-            "Wycofujesz się z pościgu, jeśli {@condition exhaustion} osiągnie poziom 5, ponieważ Twoja prędkość wynosi 0. Kończąc krótki lub długi odpoczynek, możesz usunąć wszystkie poziomy {@condition exhaustion} zyskałeś, biorąc {@action Dash} akcję dodatkowe razy podczas pościgu."
+            "W trakcie pościgu możesz zabrać {@action Dash} wykonaj ograniczoną liczbę razy, zanim podejmiesz ryzyko {@condition exhaustion}. Liczba ta równa się 3 + twój modyfikator Kondycji. Każde dodatkowe {@action Dash} akcja, którą podejmiesz po tej liczbie podczas pościgu, wymaga powodzenia na {@dc 10} Sprawdź Kondycję na koniec swojej tury lub zyskaj 1 poziom {@condition exhaustion}.",
+            "Wycofujesz się z pościgu, jeśli {@condition exhaustion} osiągnie poziom 5, ponieważ twoja prędkość wynosi 0. Kończąc krótki lub długi odpoczynek, możesz usunąć wszystkie poziomy {@condition exhaustion} zyskałeś, biorąc {@action Dash} akcję dodatkowe razy podczas pościgu."
           ],
           "id": "00a"
         },
@@ -979,8 +979,8 @@
       "type": "entries",
       "name": "Ozdobny",
       "entries": [
-        "W trakcie pościgu możesz zabrać {@action Dash} wykonaj ograniczoną liczbę razy, zanim podejmiesz ryzyko {@condition exhaustion}. Liczba ta równa się 3 + twój modyfikator Kondycji. Każde dodatkowe {@action Dash} akcja, którą podejmiesz po tej liczbie podczas pościgu, wymaga powodzenia na a {@dc 10} Sprawdź Kondycję na koniec swojej tury lub zyskaj 1 poziom {@condition exhaustion}.",
-        "Wycofujesz się z pościgu, jeśli {@condition exhaustion} osiągnie poziom 5, ponieważ Twoja prędkość wynosi 0. Kończąc krótki lub długi odpoczynek, możesz usunąć wszystkie poziomy {@condition exhaustion} zyskałeś, biorąc {@action Dash} akcję dodatkowe razy podczas pościgu."
+        "W trakcie pościgu możesz zabrać {@action Dash} wykonaj ograniczoną liczbę razy, zanim podejmiesz ryzyko {@condition exhaustion}. Liczba ta równa się 3 + twój modyfikator Kondycji. Każde dodatkowe {@action Dash} akcja, którą podejmiesz po tej liczbie podczas pościgu, wymaga powodzenia na {@dc 10} Sprawdź Kondycję na koniec swojej tury lub zyskaj 1 poziom {@condition exhaustion}.",
+        "Wycofujesz się z pościgu, jeśli {@condition exhaustion} osiągnie poziom 5, ponieważ twoja prędkość wynosi 0. Kończąc krótki lub długi odpoczynek, możesz usunąć wszystkie poziomy {@condition exhaustion} zyskałeś, biorąc {@action Dash} akcję dodatkowe razy podczas pościgu."
       ],
       "id": "00a"
     },
@@ -997,8 +997,8 @@
       "name": "Zakończenie pościgu",
       "entries": [
         "Pościg kończy się, gdy jedna lub druga strona zatrzyma się, gdy ofiara ucieknie lub gdy przynajmniej jeden prześladowca znajdzie się w promieniu 5 stóp od ofiary.",
-        "Jeśli żadna ze stron nie zrezygnuje z pościgu, ofiara może wykonać Zręczność ({@skill Stealth}) sprawdź na koniec każdej rundy, gdy każdy uczestnik pościgu wykona swoją turę. Jakiś {@condition incapacitated} kamieniołom nie może tego sprawdzić, ani kamieniołom, który nie ma za czym się ukryć. Suma testu jest porównywana z pasywną Mądrością ({@skill Perception}) Wyniki prześladowców. Jeśli kamieniołom składa się z wielu stworzeń, wszystkie one wykonują test. Jeśli suma testów kamieniołomu jest większa niż najwyższy wynik pasywny, kamieniołom ucieka i nie uczestniczy już w pościgu.",
-        "W wyniku sprawdzenia, w oparciu o panujące okoliczności, kamieniołom zyskuje przewagę lub niekorzyść, jak pokazano w tabeli Współczynników ucieczki. Jeśli jeden lub więcej czynników daje kamieniołomowi zarówno przewagę, jak i wadę, to kamieniołom, jak zwykle, nie ma żadnego.",
+        "Jeśli żadna ze stron nie zrezygnuje z pościgu, ofiara może wykonać Zręczność ({@skill Stealth}) na koniec każdej rundy, gdy każdy uczestnik pościgu wykona swoją turę. Jakiś {@condition incapacitated} kamieniołom nie może tego sprawdzić, ani kamieniołom, który nie ma za czym się ukryć. Suma testu jest porównywana z pasywną Mądrością ({@skill Perception}) Wyniki prześladowców. Jeśli kamieniołom składa się z wielu stworzeń, wszystkie one wykonują test. Jeśli suma testów kamieniołomu jest większa niż najwyższy wynik pasywny, kamieniołom ucieka i nie uczestniczy już w pościgu.",
+        "W wyniku sprawdzenia, w oparciu o panujące okoliczności, kamieniołom zyskuje przewagę lub utrudnienie, jak pokazano w tabeli Współczynników ucieczki. Jeśli jeden lub więcej czynników daje kamieniołomowi zarówno przewagę, jak i utrudnienie, to kamieniołom, jak zwykle, nie ma żadnego.",
         {
           "type": "table",
           "caption": "Czynniki ucieczki",
@@ -1021,15 +1021,15 @@
             ],
             [
               "Quarry nie ma za czym się ukryć",
-              "Niekorzyść"
+              "Utrudnienie"
             ],
             [
               "Kamieniołom znajduje się w niezatłoczonej lub cichej okolicy",
-              "Niekorzyść"
+              "Utrudnienie"
             ],
             [
               "Główny ścigający jest łowcą lub ma biegłość w {@skill Survival}",
-              "Niekorzyść"
+              "Utrudnienie"
             ]
           ]
         },

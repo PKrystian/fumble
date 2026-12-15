@@ -20,7 +20,7 @@
         "type": "entries",
         "name": "Jąkanie",
         "entries": [
-          "Zmniejsz Charyzmę o 1. Masz {@variantrule Disadvantage|XPHB} w testach Charyzmy wymagających mówienia. Gdy rzucasz zaklęcie z komponentem werbalnym, rzuć {@dice d6}. Przy wyniku 1 lub 2 zaklęcie nie działa, a Akcja przepada, ale nie zużywasz komórki czaru."
+          "Zmniejsz Charyzmę o 1. Masz {@variantrule Disadvantage|XPHB} w testach Charyzmy wymagających mówienia. Gdy rzucasz zaklęcie z komponentem werbalnym, rzuć {@dice d6}. Przy wyniku 1 lub 2 zaklęcie nie działa, a Akcja przepada, ale nie zużywasz miejsca zaklęć."
         ]
       }
     ]
@@ -128,7 +128,7 @@
         ]
       }
     ],
-    "prerequisite": "Cecha rzucania czarów lub Magia Paktu"
+    "prerequisite": "Cecha rzucania zaklęć lub Magia Paktu"
   },
   "starting-flaw-weak-sight": {
     "name": "Słaby wzrok",
@@ -151,18 +151,18 @@
         "type": "entries",
         "name": "Nie umiesz tego używać",
         "entries": [
-          "Zmniejsz Siłę lub Zręczność o 1. Trwale tracisz Biegłość w broni żołnierskiej i najwyższej kategorii zbroi, w której masz Biegłość. Na przykład Wojownik traci Biegłość w ciężkich zbrojach i broni żołnierskiej, a Barbarzyńca traci Biegłość w średnich zbrojach i broni żołnierskiej. Nie możesz odzyskać tych biegłości przez {@variantrule Multiclassing|XPHB|wieloklasowość}."
+          "Zmniejsz Siłę lub Zręczność o 1. Trwale tracisz Biegłość w broni wojskowej i najwyższej kategorii zbroi, w której masz Biegłość. Na przykład Wojownik traci Biegłość w ciężkich zbrojach i broni wojskowej, a Barbarzyńca traci Biegłość w średnich zbrojach i broni wojskowej. Nie możesz odzyskać tych biegłości przez {@variantrule Multiclassing|XPHB|wieloklasowość}."
         ]
       }
     ]
   },
   "starting-flaw-only-big-spells": {
-    "name": "Tylko wielkie czary",
+    "name": "Tylko wielkie zaklęcia",
     "subtitle": "Atut ogólny",
     "entries": [
       {
         "type": "entries",
-        "name": "Tylko wielkie czary",
+        "name": "Tylko wielkie zaklęcia",
         "entries": [
           "Tracisz zdolność rzucania jakichkolwiek zadających obrażenia sztuczek."
         ]
@@ -233,7 +233,7 @@
         "name": "Potężna forma spiryta",
         "entries": [
           "Wymaganie: Kielich. Zwiększ jedną cechę o 1. Po udanym rzucie obronnym na Mądrość podczas przemiany w spiryta możesz wzmocnić formę. Jeśli nie zdałeś tego rzutu, decyzję podejmuje spiryt.",
-          "Jednocześnie z przemianą wzmocniona forma rzuca na siebie {@spell Haste|XPHB|Pośpiech} bez zużywania komórki czaru i utrzymuje na sobie Koncentrację na tym zaklęciu. Zyskuje także tymczasowe PW równe dwukrotności twojego poziomu. Możesz użyć tej cechy tyle razy, ile wynosi twoja premia biegłości na {@variantrule Long Rest|XPHB|Długi Odpoczynek}.",
+          "Jednocześnie z przemianą wzmocniona forma rzuca na siebie {@spell Haste|XPHB|Pośpiech} bez zużywania miejsca zaklęć i utrzymuje na sobie Koncentrację na tym zaklęciu. Zyskuje także tymczasowe PW równe dwukrotności twojego poziomu. Możesz użyć tej cechy tyle razy, ile wynosi twoja premia biegłości na {@variantrule Long Rest|XPHB|Długi Odpoczynek}.",
           "Po powrocie do swojej formy wykonaj {@variantrule Save|XPHB} na Kondycję o ST 10 + SW spiryta. Przy porażce zyskujesz 1 poziom Wyczerpania."
         ]
       }
@@ -260,7 +260,7 @@
         "type": "entries",
         "name": "Kojąca magia księżyca",
         "entries": [
-          "Wymaganie: linia rodowa Ciemia z wrodzoną cechą owadzią oraz cecha {@variantrule Spellcasting|XGE|Czarowanie} lub Magia Paktu. Zwiększ Inteligencję, Mądrość lub Charyzmę o 1. Możesz bez ograniczeń rzucać {@spell Detect Evil and Good|XPHB|Wykrycie dobra i zła}. Uczysz się zaklęć {@spell Aid|XPHB|Pomoc} i {@spell Prayer of Healing|XPHB|Modlitwa o uzdrowienie}. Możesz raz rzucić każde z tych zaklęć bez zużywania komórki czaru, a możliwość takiego rzucenia odzyskujesz po zakończeniu {@variantrule Long Rest|XPHB|długiego odpoczynku}. Mądrość jest twoją cechą czarowania dla wszystkich trzech zaklęć."
+          "Wymaganie: linia rodowa Ciemia z wrodzoną cechą owadzią oraz cecha {@variantrule Spellcasting|XGE|Czarowanie} lub Magia Paktu. Zwiększ Inteligencję, Mądrość lub Charyzmę o 1. Możesz bez ograniczeń rzucać {@spell Detect Evil and Good|XPHB|Wykrycie dobra i zła}. Uczysz się zaklęć {@spell Aid|XPHB|Wsparcie} i {@spell Prayer of Healing|XPHB|Modlitwa o uzdrowienie}. Możesz raz rzucić każde z tych zaklęć bez zużywania miejsca zaklęć, a możliwość takiego rzucenia odzyskujesz po zakończeniu {@variantrule Long Rest|XPHB|długiego odpoczynku}. Mądrość jest twoją cechą czarowania dla wszystkich trzech zaklęć."
         ]
       }
     ]
@@ -286,7 +286,7 @@
         "type": "entries",
         "name": "Cztery bronie",
         "entries": [
-          "Wymaganie: linia krwi Ciemia z cechą Dodatkowe ramiona. Zwiększ Siłę lub Zręczność o 1. Możesz używać wszystkich czterech rąk bez ograniczeń, także trzymając tarczę, broń dwuręczną i fokus czarów."
+          "Wymaganie: linia krwi Ciemia z cechą Dodatkowe ramiona. Zwiększ Siłę lub Zręczność o 1. Możesz używać wszystkich czterech rąk bez ograniczeń, także trzymając tarczę, broń dwuręczną i fokus zaklęć."
         ]
       }
     ]
@@ -313,7 +313,7 @@
         "type": "list",
         "items": [
           "Masz przewagę w rzutach obronnych na Kondycję wykonywanych w celu utrzymania {@status concentration} na twoich aktywnych mocach, gdy otrzymujesz obrażenia.",
-          "Kiedy ruch wrogiej istoty prowokuje twój atak okazyjny, możesz wykorzystać swoją reakcję na {@action Manifest a Power|TalPsi|manifest a power}, który celuje w to stworzenie, zamiast wykonywać atak okazyjny. Moc musi mieć czas manifestacji równy 1 akcji i musi obierać za cel tylko to stworzenie.",
+          "Kiedy ruch wrogiej istoty prowokuje twój atak okazyjny, możesz wykorzystać swoją reakcję na {@action Manifest a Power|TalPsi|manifestowanie mocy}, który celuje w to stworzenie, zamiast wykonywać atak okazyjny. Moc musi mieć czas manifestacji równy 1 akcji i musi obierać za cel tylko to stworzenie.",
           "Za każdym razem, gdy wzrasta napięcie, stres uruchamia bufor ochronny, który zapewnia tymczasowe punkty wytrzymałości {@dice 1d4}."
         ]
       }

@@ -166,7 +166,7 @@ describe('localizeCompendiumValue', () => {
     );
     expect(
       localizeCompendiumValue('darkvision 60 ft., Passive Perception 12', 'pl', 'senses'),
-    ).toBe('widzenie w ciemności 60 stóp, Percepcja pasywna 12');
+    ).toBe('widzenie w ciemności 60 stóp, Pasywna Percepcja 12');
     expect(localizeCompendiumValue('Life, Trickery', 'pl', 'domains')).toBe(
       'Życie, Oszustwo',
     );
@@ -207,7 +207,7 @@ describe('localizeCompendiumValue', () => {
     );
     expect(
       localizeCompendiumValue('rozumie Gianta i Common, ale nie mówi', 'pl', 'languages'),
-    ).toBe('rozumie Gigantów i Wspólny, ale nie mówi');
+    ).toBe('rozumie Olbrzymi i Wspólny, ale nie mówi');
     expect(localizeCompendiumValue('telepathy 120 ft.', 'pl', 'languages')).toBe(
       'telepatia 120 stóp',
     );
@@ -220,7 +220,7 @@ describe('localizeCompendiumValue', () => {
         'pl',
         'skills',
       ),
-    ).toBe('Wnikliwość +14, Spostrzegawczość +22, Perswazja +18');
+    ).toBe('Intuicja +14, Percepcja +22, Perswazja +18');
     expect(localizeCompendiumValue('4 (XP 1,100; PB +2)', 'pl', 'crDisplay')).toBe(
       '4 (PD 1,100; Premia biegłości +2)',
     );

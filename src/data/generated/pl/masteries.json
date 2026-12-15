@@ -2,13 +2,13 @@
   "cleave": {
     "name": "Rozłupanie",
     "entries": [
-      "Jeśli trafisz stwora atakiem wręcz przy użyciu tej broni, możesz wykonać rzut na atak wręcz tą samą bronią przeciwko drugiemu stworowi w promieniu 5 stóp od pierwszego, który również znajduje się w twoim zasięgu. W przypadku trafienia drugi stwór otrzymuje obrażenia od broni, lecz nie dodajesz do nich swojego modyfikatora cechy, chyba że modyfikator ten jest ujemny. Możesz wykonać ten dodatkowy atak tylko raz na turę."
+      "Jeśli trafisz stwora atakiem wręcz przy użyciu tej broni, możesz wykonać rzut ataku wręcz tą samą bronią przeciwko drugiemu stworowi w promieniu 5 stóp od pierwszego, który również znajduje się w twoim zasięgu. W przypadku trafienia drugi stwór otrzymuje obrażenia od broni, lecz nie dodajesz do nich swojego modyfikatora cechy, chyba że modyfikator ten jest ujemny. Możesz wykonać ten dodatkowy atak tylko raz na turę."
     ]
   },
   "graze": {
     "name": "Musnięcie",
     "entries": [
-      "Jeśli twój rzut na atak tą bronią chybi stwora, możesz zadać temu stworowi obrażenia równe modyfikatorowi cechy użytemu do wykonania rzutu na atak. Obrażenia te są tego samego typu, co obrażenia zadawane przez broń, a ich wartość można zwiększyć wyłącznie poprzez zwiększenie modyfikatora cechy."
+      "Jeśli twój rzut ataku tą bronią chybi stwora, możesz zadać temu stworowi obrażenia równe modyfikatorowi cechy użytemu do wykonania rzutu ataku. Obrażenia te są tego samego typu, co obrażenia zadawane przez broń, a ich wartość można zwiększyć wyłącznie poprzez zwiększenie modyfikatora cechy."
     ]
   },
   "nick": {
@@ -26,7 +26,7 @@
   "sap": {
     "name": "Osłabienie",
     "entries": [
-      "Jeśli trafisz stwora tą bronią, ten stwór ma {@variantrule Disadvantage|XPHB} na swój następny rzut na atak przed początkiem twojej następnej tury."
+      "Jeśli trafisz stwora tą bronią, ten stwór ma {@variantrule Disadvantage|XPHB} na swój następny rzut ataku przed początkiem twojej następnej tury."
     ]
   },
   "slow": {
@@ -38,13 +38,13 @@
   "topple": {
     "name": "Powalenie",
     "entries": [
-      "Jeśli trafisz stwora tą bronią, możesz zmusić go do wykonania rzutu obronnego Kondycji ({@dc 8} plus modyfikator cechy użyty do wykonania rzutu na atak oraz twój {@variantrule Proficiency|XPHB|Bonus Biegłości}). W przypadku nieudanego rzutu obronnego stwór otrzymuje stan {@condition Prone|XPHB}."
+      "Jeśli trafisz stwora tą bronią, możesz zmusić go do wykonania rzutu obronnego na Kondycję ({@dc 8} plus modyfikator cechy użyty do wykonania rzutu ataku oraz twój {@variantrule Proficiency|XPHB|Premia Biegłości}). W przypadku nieudanego rzutu obronnego stwór otrzymuje stan {@condition Prone|XPHB}."
     ]
   },
   "vex": {
     "name": "Zmylenie",
     "entries": [
-      "Jeśli trafisz stwora tą bronią i zadasz mu obrażenia, masz {@variantrule Advantage|XPHB} na swój następny rzut na atak przeciwko temu stworowi przed końcem swojej następnej tury."
+      "Jeśli trafisz stwora tą bronią i zadasz mu obrażenia, masz {@variantrule Advantage|XPHB} na swój następny rzut ataku przeciwko temu stworowi przed końcem swojej następnej tury."
     ]
   }
 }

@@ -7,14 +7,14 @@
     "ability": "Zręczność"
   },
   "animal-handling": {
-    "name": "Obchodzenie się ze Zwierzętami",
+    "name": "Opieka nad zwierzętami",
     "entries": [
       "Uspokój lub wytresuj zwierzę, albo skłoń zwierzę do zachowania się w określony sposób."
     ],
     "ability": "Mądrość"
   },
   "arcana": {
-    "name": "Wiedza Tajemna",
+    "name": "Wiedza tajemna",
     "entries": [
       "Przywołaj wiedzę o zaklęciach, magicznych przedmiotach i planach istnienia."
     ],
@@ -42,7 +42,7 @@
     "ability": "Inteligencja"
   },
   "insight": {
-    "name": "Wnikliwość",
+    "name": "Intuicja",
     "entries": [
       "Rozpoznaj nastrój i intencje danej osoby."
     ],
@@ -56,7 +56,7 @@
     "ability": "Charyzma"
   },
   "investigation": {
-    "name": "Dochodzenie",
+    "name": "Śledztwo",
     "entries": [
       "Znajdź mało znaną informację w księgach lub wywnioskuj, jak coś działa."
     ],
@@ -70,7 +70,7 @@
     "ability": "Mądrość"
   },
   "nature": {
-    "name": "Natura",
+    "name": "Przyroda",
     "entries": [
       "Przywołaj wiedzę o terenie, roślinach, zwierzętach i pogodzie."
     ],
@@ -105,7 +105,7 @@
     "ability": "Inteligencja"
   },
   "sleight-of-hand": {
-    "name": "Zręczne Palce",
+    "name": "Zwinne dłonie",
     "entries": [
       "Okradnij czyjąś kieszeń, ukryj trzymany przedmiot lub wykonaj sztuczkę zręcznościową."
     ],
@@ -119,7 +119,7 @@
     "ability": "Zręczność"
   },
   "survival": {
-    "name": "Przetrwanie",
+    "name": "Sztuka przetrwania",
     "entries": [
       "Podążaj tropami, zdobywaj pożywienie, odnajdź szlak lub unikaj naturalnych zagrożeń."
     ],
@@ -133,16 +133,16 @@
     "ability": "Zręczność"
   },
   "animal-handling-phb": {
-    "name": "Obchodzenie się ze Zwierzętami",
+    "name": "Opieka nad zwierzętami",
     "entries": [
-      "Gdy pojawia się wątpliwość, czy potrafisz uspokoić oswierzone zwierzę, powstrzymać wierzchowca przed spłoszeniem się lub wyczuć intencje zwierzęcia, Mistrz Gry może poprosić o test Mądrości ({@skill Animal Handling||Obchodzenie się ze zwierzętami}). Wykonujesz też test Mądrości ({@skill Animal Handling||Obchodzenie się ze zwierzętami}), by kontrolować swojego wierzchowca podczas próby wykonania ryzykownego manewru."
+      "Gdy pojawia się wątpliwość, czy potrafisz uspokoić oswierzone zwierzę, powstrzymać wierzchowca przed spłoszeniem się lub wyczuć intencje zwierzęcia, Mistrz Gry może poprosić o test Mądrości ({@skill Animal Handling||Opieka nad zwierzętami}). Wykonujesz też test Mądrości ({@skill Animal Handling||Opieka nad zwierzętami}), by kontrolować swojego wierzchowca podczas próby wykonania ryzykownego manewru."
     ],
     "ability": "Mądrość"
   },
   "arcana-phb": {
-    "name": "Wiedza Tajemna",
+    "name": "Wiedza tajemna",
     "entries": [
-      "Test Inteligencji ({@skill Arcana||Wiedza Tajemna}) mierzy twoją zdolność do przywoływania wiedzy o zaklęciach, magicznych przedmiotach, mrocznych symbolach, tradycjach magicznych, planach istnienia oraz mieszkańcach tych planów."
+      "Test Inteligencji ({@skill Arcana||Wiedza tajemna}) mierzy twoją zdolność do przywoływania wiedzy o zaklęciach, magicznych przedmiotach, mrocznych symbolach, tradycjach magicznych, planach istnienia oraz mieszkańcach tych planów."
     ],
     "ability": "Inteligencja"
   },
@@ -176,9 +176,9 @@
     "ability": "Inteligencja"
   },
   "insight-phb": {
-    "name": "Wnikliwość",
+    "name": "Intuicja",
     "entries": [
-      "Test Mądrości ({@skill Insight||Wnikliwość}) decyduje, czy potrafisz określić prawdziwe intencje danej istoty, na przykład podczas wykrywania kłamstwa lub przewidywania czyjegoś następnego ruchu. Wymaga to wychwytywania wskazówek z mowy ciała, sposobu mówienia i zmian w zachowaniu."
+      "Test Mądrości ({@skill Insight||Intuicja}) decyduje, czy potrafisz określić prawdziwe intencje danej istoty, na przykład podczas wykrywania kłamstwa lub przewidywania czyjegoś następnego ruchu. Wymaga to wychwytywania wskazówek z mowy ciała, sposobu mówienia i zmian w zachowaniu."
     ],
     "ability": "Mądrość"
   },
@@ -190,9 +190,9 @@
     "ability": "Charyzma"
   },
   "investigation-phb": {
-    "name": "Dochodzenie",
+    "name": "Śledztwo",
     "entries": [
-      "Gdy rozglądasz się w poszukiwaniu poszlak i wyciągasz wnioski na ich podstawie, wykonujesz test Inteligencji ({@skill Investigation||Dochodzenie}). Możesz w ten sposób odgadnąć położenie ukrytego przedmiotu, rozpoznać po wyglądzie rany, jaka broń ją zadała, lub określić najsłabszy punkt tunelu, który mógłby spowodować jego zawalenie. Przekopywanie się przez starożytne zwoje w poszukiwaniu ukrytego fragmentu wiedzy może również wymagać testu Inteligencji ({@skill Investigation||Dochodzenie})."
+      "Gdy rozglądasz się w poszukiwaniu poszlak i wyciągasz wnioski na ich podstawie, wykonujesz test Inteligencji ({@skill Investigation||Śledztwo}). Możesz w ten sposób odgadnąć położenie ukrytego przedmiotu, rozpoznać po wyglądzie rany, jaka broń ją zadała, lub określić najsłabszy punkt tunelu, który mógłby spowodować jego zawalenie. Przekopywanie się przez starożytne zwoje w poszukiwaniu ukrytego fragmentu wiedzy może również wymagać testu Inteligencji ({@skill Investigation||Śledztwo})."
     ],
     "ability": "Inteligencja"
   },
@@ -204,7 +204,7 @@
     "ability": "Mądrość"
   },
   "nature-phb": {
-    "name": "Natura",
+    "name": "Przyroda",
     "entries": [
       "Test Inteligencji ({@skill Nature||Natura}) mierzy twoją zdolność do przywoływania wiedzy o terenie, roślinach i zwierzętach, pogodzie oraz naturalnych cyklach."
     ],
@@ -240,7 +240,7 @@
     "ability": "Inteligencja"
   },
   "sleight-of-hand-phb": {
-    "name": "Zręczne Palce",
+    "name": "Zwinne dłonie",
     "entries": [
       "Ilekroć próbujesz dokonać aktu zręczności manualnej lub podstępu, na przykład podrzucić coś komuś innemu lub ukryć przedmiot przy sobie, wykonaj test Zręczności ({@skill Sleight of Hand||Pałac Zręczny}). Mistrz Gry może również poprosić o test Zręczności ({@skill Sleight of Hand||Pałac Zręczny}), by ustalić, czy potrafisz zwinąć komuś sakiewkę lub wyciągnąć coś z czyjejś kieszeni."
     ],
@@ -254,9 +254,9 @@
     "ability": "Zręczność"
   },
   "survival-phb": {
-    "name": "Przetrwanie",
+    "name": "Sztuka przetrwania",
     "entries": [
-      "Mistrz Gry może poprosić cię o test Mądrości ({@skill Survival||Przetrwanie}), by podążać tropami, polować na dziką zwierzynę, prowadzić grupę przez zamarznięte pustkowia, rozpoznać oznaki obecności sów-niedźwiedzi w pobliżu, przewidzieć pogodę lub uniknąć ruchomych piasków i innych naturalnych zagrożeń."
+      "Mistrz Gry może poprosić cię o test Mądrości ({@skill Survival||Sztuka przetrwania}), by podążać tropami, polować na dziką zwierzynę, prowadzić grupę przez zamarznięte pustkowia, rozpoznać oznaki obecności sów-niedźwiedzi w pobliżu, przewidzieć pogodę lub uniknąć ruchomych piasków i innych naturalnych zagrożeń."
     ],
     "ability": "Mądrość"
   }

@@ -4,6 +4,23 @@ All notable user-facing changes will be recorded here.
 
 This project follows Semantic Versioning.
 
+## 1.87.1 - 2026-12-14
+- Polish class names are now consistent everywhere: spell class lists, spell filters, subclass labels, books, adventures, and Compendium texts use Czarownik for Warlock, Zaklinacz for Sorcerer, Kapłan for Cleric, Łowca for Ranger, Łotrzyk for Rogue, Rzemieślnik for Artificer, and Wojownik for Fighter.
+- Polish spells no longer list Sorcerer spells under Czarownik, so the class filter shows the right spells for both classes, and Druid is capitalized in spell class lists.
+- Polish names of spells, items, and monsters are now the same in the 2014 and 2024 versions, and different entries no longer share one name (for example Raise Dead, Resurrection, and Revivify, or Bane and Hex). Rods are now Berło, Summon spells are Przyzwij, and dragon wyrmlings are Pisklę.
+- Giants and hags use one naming pattern everywhere, and several wrong monster names were fixed, such as Redcap, Worg, Wyvern, and Rock Gnome Recluse.
+- Links to monsters, items, and rules inside Polish books, adventures, and Compendium texts no longer show broken machine translations, such as Stirge shown as a verb or Spell Scroll shown as scrolling.
+- Polish rules terms are consistent: Thunder damage is grom, Disadvantage is utrudnienie, Advantage is przewaga, a Cantrip is a sztuczka, Hit Point Dice are kości wytrzymałości, and Tremorsense is wyczuwanie drgań.
+- Sidekick classes are now named Kompan-Wojak, Kompan-Ekspert, and Kompan-Czarujący, so they no longer share names with the Fighter and Sorcerer classes.
+- Hex is now Urok and Bugbear is Straszak everywhere in Polish.
+- Polish monster stat blocks are consistent again: saving throws, skills, senses, languages, speed, damage and condition immunities, and habitats use the same terms as the rest of the app. This fixes garbled values such as saving throws shown as "Wewnętrzne +6, Inteligentne +4".
+- Polish skill names follow the Polish 5e character sheet everywhere, including the character sheet itself: Percepcja, Intuicja, Śledztwo, Wiedza tajemna, Przyroda, Zwinne dłonie, Opieka nad zwierzętami, Sztuka przetrwania, Skradanie się, and Atletyka. Passive checks are Pasywna Percepcja, Pasywna Intuicja, and Pasywne Śledztwo.
+- Spell slots are called miejsca zaklęć everywhere, including the character sheet and Spellbook. Difficulty Class is Stopień Trudności (ST), an ability check is a test cechy, and English DC, AC, HP, and XP in Polish texts now read ST, KP, PW, and PD.
+- Names of characters, gods, and species no longer appear in the wrong grammatical case (for example Bahamut, Balor, Aasimar, Strahd von Zarovich), several mistranslated names were fixed, and monsters, feats, and spells that shared a Polish name with a class or another entry were renamed.
+- Polish class features and subclasses have one name each across the Compendium, spell lists, filters, and the character sheet. This fixes labels such as Forge Domain and Order Domain shown as verbs, Weapon Mastery shown as a proficiency, and wizard schools that did not match the spell school names.
+- Attunement is consistently dostrojenie, Unaligned is Bez charakteru, Any Alignment is Dowolny charakter, and the Alignment field is Charakter instead of the word used for attitudes.
+- Smaller fixes in Polish: copper piece prices, decimal weights, spell components (W, S, M), Polymorph as Przemiana, and several class feature, tool, vehicle, and condition names in the interface that did not match the Compendium.
+
 ## 1.87.0 - 2026-12-14
 
 - Every tool page now ends with a short How to use guide in four steps and answers to common questions, in English and Polish.

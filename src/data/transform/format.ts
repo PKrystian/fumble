@@ -861,13 +861,13 @@ export function formatItemType(
 }
 
 const PL_RARITIES: Record<string, string> = {
-  common: 'Pospolity',
-  uncommon: 'Niepospolity',
-  rare: 'Rzadki',
-  'very rare': 'Bardzo rzadki',
-  legendary: 'Legendarny',
+  common: 'Pospolita',
+  uncommon: 'Niepospolita',
+  rare: 'Rzadka',
+  'very rare': 'Bardzo rzadka',
+  legendary: 'Legendarna',
   artifact: 'Artefakt',
-  varies: 'Różny',
+  varies: 'Zmienna',
 };
 
 export function formatRarity(rarity: string | undefined, locale: Locale = 'en'): string {
@@ -982,8 +982,8 @@ const PL_ALIGNMENTS: Record<string, string> = {
   C: 'Chaotyczny',
   G: 'Dobry',
   E: 'Zły',
-  U: 'Niezestrojony',
-  A: 'Dowolne nastawienie',
+  U: 'Bez charakteru',
+  A: 'Dowolny charakter',
 };
 
 export function formatMonsterType(
@@ -1095,7 +1095,7 @@ export function formatSenses(
   );
   if (passive != null)
     parts.push(
-      `${locale === 'pl' ? 'Percepcja pasywna' : 'Passive Perception'} ${passive}`,
+      `${locale === 'pl' ? 'Pasywna Percepcja' : 'Passive Perception'} ${passive}`,
     );
   return parts.join(', ');
 }
@@ -1143,7 +1143,7 @@ export function formatMonsterCrDisplay(
       `${locale === 'pl' ? 'PD' : 'XP'} ${xp.toLocaleString(locale === 'pl' ? 'pl-PL' : 'en-US')}` +
         (xpLair != null
           ? locale === 'pl'
-            ? ` lub ${xpLair.toLocaleString('pl-PL')} w leżu`
+            ? ` lub ${xpLair.toLocaleString('pl-PL')} w legowisku`
             : `, or ${xpLair.toLocaleString('en-US')} in lair`
           : ''),
     );
@@ -1250,7 +1250,7 @@ const PL_LANGUAGES: Record<string, string> = {
   Draconic: 'Smoczy',
   Dwarvish: 'Krasnoludzki',
   Elvish: 'Elficki',
-  Giant: 'Gigantów',
+  Giant: 'Olbrzymi',
   Gnomish: 'Gnomi',
   Goblin: 'Gobliński',
   Halfling: 'Niziołczy',

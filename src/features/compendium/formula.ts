@@ -6,7 +6,7 @@ const FORMULA_TERMS: Record<Locale, Record<string, string>> = {
     PB: 'Proficiency Bonus',
   },
   pl: {
-    summonSpellLevel: 'poziom czaru',
+    summonSpellLevel: 'poziom zaklęcia',
     PB: 'Bonus Biegłości',
   },
 };
@@ -20,16 +20,16 @@ export function localizeFormula(text: string, locale: Locale): string {
   return result
     .replace(
       /the steed has a number of Hit Dice \[k10s?\] equal to the spell's level/gi,
-      'wierzchowiec ma liczbę Kości Wytrzymałości [k10] równą poziomowi czaru',
+      'wierzchowiec ma liczbę Kości Wytrzymałości [k10] równą poziomowi zaklęcia',
     )
     .replace(
       /the steed has a number of Hit Dice \[d10s?\] equal to the spell's level/gi,
-      'wierzchowiec ma liczbę Kości Wytrzymałości [k10] równą poziomowi czaru',
+      'wierzchowiec ma liczbę Kości Wytrzymałości [k10] równą poziomowi zaklęcia',
     )
-    .replace(/per spell level/gi, 'za każdy poziom czaru')
+    .replace(/per spell level/gi, 'za każdy poziom zaklęcia')
     .replace(
       /for each spell level above (\d+)(?:st|nd|rd|th)?/gi,
-      'za każdy poziom czaru powyżej $1',
+      'za każdy poziom zaklęcia powyżej $1',
     )
     .replace(/\bHit Dice\b/g, 'Kości Wytrzymałości');
 }

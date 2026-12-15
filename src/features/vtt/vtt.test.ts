@@ -181,7 +181,7 @@ describe('vtt helpers', () => {
       custom: 'Bog spirit',
     });
     expect(creatureType('')).toEqual({ value: '', subtype: '', custom: '' });
-    expect(monsterSkills('Stealth +6, Spostrzegawczość + 3', skillIds())).toEqual([
+    expect(monsterSkills('Stealth +6, Percepcja + 3', skillIds())).toEqual([
       { id: 'stealth', bonus: 6 },
       { id: 'perception', bonus: 3 },
     ]);

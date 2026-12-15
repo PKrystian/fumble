@@ -21,7 +21,7 @@ describe('data formatters', () => {
     expect(format.formatSize(['S', 'M'], 'pl')).toBe('Mały lub Średni');
     expect(format.formatSpeed({ walk: 30, fly: 60 }, 'pl')).toBe('30 stóp, lot 60 stóp');
     expect(format.formatItemType('HA', 'rare', 'pl')).toBe('Ciężki pancerz');
-    expect(format.formatRarity('very rare', 'pl')).toBe('Bardzo rzadki');
+    expect(format.formatRarity('very rare', 'pl')).toBe('Bardzo rzadka');
     expect(format.formatWeaponDamage('1d8', 'S', 'pl')).toBe('1d8 sieczne');
     expect(format.formatWeaponDamage('1d8', 'O', 'pl')).toBe('1d8 moc');
     expect(format.formatMonsterType('dragon', 'pl')).toBe('Smok');
@@ -523,10 +523,10 @@ describe('data formatters', () => {
     expect(format.formatKeyedBonuses({ str: '+2', luck: '+1' }, false, 'pl')).toContain(
       'Luck',
     );
-    expect(format.formatSenses(['darkvision'], 12, 'pl')).toContain('Percepcja');
+    expect(format.formatSenses(['darkvision'], 12, 'pl')).toContain('Pasywna Percepcja');
     expect(
       format.formatMonsterCrDisplay({ cr: '5', xp: 1000, xpLair: 2000 }, 'pl'),
-    ).toContain('leżu');
+    ).toContain('legowisku');
     expect(
       format.formatDamageTypes(
         ['fire', { resist: ['cold'], note: 'note' }, { special: 'special' }, 'unknown'],

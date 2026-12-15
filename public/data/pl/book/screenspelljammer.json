@@ -5,7 +5,7 @@
       "entries": [
         {
           "type": "table",
-          "caption": "Ustawianie DC",
+          "caption": "Ustawianie ST",
           "colLabels": [
             "Poziom trudności",
             "DC",
@@ -132,7 +132,7 @@
                   "type": "entries",
                   "name": "Utrudniona walka wręcz",
                   "entries": [
-                    "Wykonując atak wręcz bronią, istota, która nie ma prędkości latania ani pływania (naturalnej lub zapewnianej przez magię), ma wadę w rzucie ataku, chyba że broń zadaje obrażenia kłute."
+                    "Wykonując atak wręcz bronią, istota, która nie ma prędkości latania ani pływania (naturalnej lub zapewnianej przez magię), ma utrudnienie w rzucie ataku, chyba że broń zadaje obrażenia kłute."
                   ],
                   "id": "004"
                 },
@@ -178,8 +178,8 @@
           "name": "Spotkania Astralne",
           "id": "009",
           "entries": [
-            "Możesz wygenerować losowe spotkanie na Planie Astralnym, rzucając odpowiednio na tabelę Spotkań w Dzikiej Przestrzeni lub tabeli Spotkań na Morzu Astralnym, lub wybierając spotkanie, które Ci się podoba. Jeśli spotkanie odbywa się ze statkiem zakłócającym zaklęcia, możesz rzucić na Spotkania Statków, aby określić statek i jego załogę, lub możesz stworzyć własne spotkanie ze statkiem (patrz {@book Astral Adventurer's Guide|AAG} dla {@book ship descriptions|AAG|2|Statki Spelljammer}).",
-            "W tej książce pojawiają się stworzenia oznaczone gwiazdką (*); reszta opisana jest w {@book Monster Manual|MM}. Każde stworzenie oznaczone sztyletem (†) może służyć jako zakłócacz zaklęć, ponieważ jest rzucającym zaklęcia.",
+            "Możesz wygenerować losowe spotkanie na Planie Astralnym, rzucając odpowiednio na tabelę Spotkań w Dzikiej Przestrzeni lub tabeli Spotkań na Morzu Astralnym, lub wybierając spotkanie, które ci się podoba. Jeśli spotkanie odbywa się ze statkiem zakłócającym zaklęcia, możesz rzucić na Spotkania Statków, aby określić statek i jego załogę, lub możesz stworzyć własne spotkanie ze statkiem (patrz {@book Przewodnik Astralnego Poszukiwacza Przygód|AAG} dla {@book ship descriptions|AAG|2|Statki Spelljammer}).",
+            "W tej książce pojawiają się stworzenia oznaczone gwiazdką (*); reszta opisana jest w {@book Podręczniku Potworów|MM}. Każde stworzenie oznaczone sztyletem (†) może służyć jako zakłócacz zaklęć, ponieważ jest rzucającym zaklęcia.",
             "Jeśli humanoidalna istota nie ma określonej rasy, może należeć do dowolnej rasy, którą wybierzesz.",
             {
               "type": "entries",
@@ -294,7 +294,7 @@
                     ],
                     [
                       "40-44",
-                      "{@dice 1d4} {@creature Brown Scavver|BAM|brązowe śmieciarze}*",
+                      "{@dice 1d4} {@creature Brown Scavver|BAM|brunatne ścierwojady}*",
                       "{@dice 1d8}"
                     ],
                     [
@@ -309,7 +309,7 @@
                     ],
                     [
                       "51-52",
-                      "Wrak statku, na którym wciąż może znajdować się skarb lub stworzenia (wybierz statek z {@book chapter 2|AAG|2|Statki Spelljammer} z {@book Astral Adventurer's Guide|AAG})",
+                      "Wrak statku, na którym wciąż może znajdować się skarb lub stworzenia (wybierz statek z {@book chapter 2|AAG|2|Statki Spelljammer} z {@book Przewodnika Astralnego Poszukiwacza Przygód|AAG})",
                       "-"
                     ],
                     [
@@ -329,7 +329,7 @@
                     ],
                     [
                       "61-64",
-                      "{@dice 3d6} {@creature Stirge||porusza się}, które nie muszą oddychać powietrzem",
+                      "{@dice 3d6} {@creature Stirge||stirge}, które nie muszą oddychać powietrzem",
                       "{@dice 1d6}"
                     ],
                     [
@@ -339,7 +339,7 @@
                     ],
                     [
                       "71-00",
-                      "1 statek zakłócający zaklęcia (rolka na {@book Ship Encounters table|BAM|0|Spotkania Statkowe})",
+                      "1 statek zakłócający zaklęcia (rzuć na {@book Ship Encounters table|BAM|0|Spotkania Statkowe})",
                       "-"
                     ]
                   ],
@@ -485,7 +485,7 @@
                     ],
                     [
                       "71-00",
-                      "1 statek zakłócający zaklęcia (rzut na stół Spotkań Statków)",
+                      "1 statek zakłócający zaklęcia (rzut w tabeli Spotkań Statków)",
                       "-"
                     ]
                   ],
@@ -511,7 +511,7 @@
                   "rows": [
                     [
                       "01-07",
-                      "{@vehicle Bombard|AAG} Lewiatan, którego kapitanem jest Myrtle Hunt ({@creature giff warlord|BAM}*), a załoga składa się z 8 {@creature Giff Shipmate|BAM|towarzysze gifów}* i 3 {@creature Mage||magowie}†",
+                      "{@vehicle Bombard|AAG} Lewiatan, którego kapitanem jest Myrtle Hunt ({@creature giff warlord|BAM}*), a załoga składa się z 8 {@creature Giff Shipmate|BAM|giffowie marynarze}* i 3 {@creature Mage||magowie}†",
                       "{@dice 1d10 + 2}"
                     ],
                     [
@@ -551,7 +551,7 @@
                     ],
                     [
                       "51-55",
-                      "{@vehicle Scorpion ship|AAG} Claws of Huraj, dowodzony przez Huraja ({@creature hobgoblin captain}) i załoga: 1 {@creature bugbear} (pierwszy oficer), 8 {@creature Hobgoblin||hobgobliny} i 2 hobgobliny {@creature Priest||księża}†",
+                      "{@vehicle Scorpion ship|AAG} Claws of Huraj, dowodzony przez Huraja ({@creature hobgoblin captain}) i załoga: 1 {@creature bugbear} (pierwszy oficer), 8 {@creature Hobgoblin||hobgobliny} i 2 hobgobliny {@creature Priest||duchowni}†",
                       "{@dice 1d12}"
                     ],
                     [
@@ -571,7 +571,7 @@
                     ],
                     [
                       "73-78",
-                      "{@vehicle Squid ship|AAG} Syken's Reach, dowodzony przez pirata Arviglasa Sykena (człowiek {@creature bandit captain}), a załoga składa się z 1 {@creature cambion}† (córka Sykena, Tenebra) i 11 {@creature Thug||bandyci}",
+                      "{@vehicle Squid ship|AAG} Syken's Reach, dowodzony przez pirata Arviglasa Sykena (człowiek {@creature bandit captain}), a załoga składa się z 1 {@creature cambion}† (córka Sykena, Tenebra) i 11 {@creature Thug||zbiry}",
                       "{@dice 1d12}"
                     ],
                     [
@@ -607,7 +607,7 @@
               "type": "entries",
               "name": "Odległość początkowa od statku do statku",
               "entries": [
-                "Na początku starcia DM decyduje, jak daleko statek znajduje się od wrogów. W tabeli Dystans spotkania początkowego podane są trzy możliwości. Im krótszy dystans, tym mniej czasu załogi mają na załadowanie broni i inne przygotowania.",
+                "Na początku starcia MG decyduje, jak daleko statek znajduje się od wrogów. W tabeli Dystans spotkania początkowego podane są trzy możliwości. Im krótszy dystans, tym mniej czasu załogi mają na załadowanie broni i inne przygotowania.",
                 {
                   "type": "table",
                   "colLabels": [
@@ -621,11 +621,11 @@
                   "rows": [
                     [
                       "250 stóp",
-                      "Daleki zasięg dla {@object ballista||balisty}, {@object Mangonel||mangonele}, {@item shortbow|phb|krótkie łuki}, {@item longbow|phb|długie łuki}, {@item light crossbow|phb|lekkie kusze}, I {@item heavy crossbow|phb|ciężkie kusze}"
+                      "Daleki zasięg dla {@object ballista||balisty}, {@object Mangonel||mangonele}, {@item shortbow|phb|krótkie łuki}, {@item longbow|phb|długie łuki}, {@item light crossbow|phb|lekkie kusze} i {@item heavy crossbow|phb|ciężkie kusze}"
                     ],
                     [
                       "500 stóp",
-                      "Daleki zasięg dla {@item longbow|phb|długie łuki} I {@object Mangonel||mangonele}; poza zasięgiem {@object ballista||balisty} i kusze"
+                      "Daleki zasięg dla {@item longbow|phb|długie łuki} i {@object Mangonel||mangonele}; poza zasięgiem {@object ballista||balisty} i kusze"
                     ],
                     [
                       "1000 stóp",
@@ -676,7 +676,7 @@
           "type": "entries",
           "name": "Zadania na pokładzie statku",
           "entries": [
-            "Podczas spokojnej części podróży kapitan statku zakłócającego zaklęcia może zmusić członków załogi do pracy na kilka sposobów. Jeśli postać szuka pracy do wykonania lub jeśli kapitan chce zająć jakąś postać, rzuć w tabeli Zadania na statku, aby określić, co należy zrobić. Czas potrzebny na wykonanie zadania wynosi co najmniej 1 godzinę, a niektóre zadania mogą zająć więcej czasu, według Twojego uznania.",
+            "Podczas spokojnej części podróży kapitan statku zakłócającego zaklęcia może zmusić członków załogi do pracy na kilka sposobów. Jeśli postać szuka pracy do wykonania lub jeśli kapitan chce zająć jakąś postać, rzuć w tabeli Zadania na statku, aby określić, co należy zrobić. Czas potrzebny na wykonanie zadania wynosi co najmniej 1 godzinę, a niektóre zadania mogą zająć więcej czasu, według twojego uznania.",
             {
               "type": "table",
               "caption": "Zadania na pokładzie statku",
@@ -809,7 +809,7 @@
           "name": "Ładunek statku",
           "entries": [
             "Aby losowo określić, co znajduje się w ładowni statku zakłócającego zaklęcia, wykonaj rzut {@dice 1d6} razy na tabeli Tani ładunek i {@dice 1d4-1} razy w tabeli Drogie ładunki. Zduplikowany wynik wskazuje, że statek ma więcej tego samego ładunku.",
-            "Jeśli kontener ładunkowy jest zamknięty, klucz do niego ma przynajmniej jeden członek załogi (zwykle kapitan). Postać może podjąć próbę odblokowania pojemnika za pomocą narzędzi złodziei, co zakończy się sukcesem {@dc 20} Kontrola zręczności.",
+            "Jeśli kontener ładunkowy jest zamknięty, klucz do niego ma przynajmniej jeden członek załogi (zwykle kapitan). Postać może podjąć próbę odblokowania pojemnika za pomocą narzędzi złodziei, co zakończy się sukcesem test Zręczności {@dc 20}.",
             {
               "type": "table",
               "caption": "Tani ładunek",
@@ -868,7 +868,7 @@
                 ],
                 [
                   "12",
-                  "Dziesięć 40-litrowych beczek piwa (4 gp każda)"
+                  "Dziesięć 40-litrowych beczek piwa (4 sz każda)"
                 ]
               ]
             },
@@ -890,11 +890,11 @@
                 ],
                 [
                   "2",
-                  "Skrzynia zawierająca sto {@item Ink (1-ounce bottle)|PHB|Butelki z atramentem o pojemności 1 uncji} (10 gp każdy) i tysiąc arkuszy {@item Parchment (one sheet)|PHB|pergamin} (1 sp. każdy)"
+                  "Skrzynia zawierająca sto {@item Ink (1-ounce bottle)|PHB|Butelki z atramentem o pojemności 1 uncji} (10 sz każdy) i tysiąc arkuszy {@item Parchment (one sheet)|PHB|pergamin} (1 ss. każdy)"
                 ],
                 [
                   "3",
-                  "Skrzynia zawierająca dwadzieścia {@item Potion of Healing||mikstury lecznicze}, {@item Alchemist's Fire (flask)|PHB|kolby ognia alchemika}, Lub {@item Antitoxin (vial)|PHB|fiolki z antytoksyną} (50 sz za sztukę)"
+                  "Skrzynia zawierająca dwadzieścia {@item Potion of Healing||mikstury leczenia}, {@item Alchemist's Fire (flask)|PHB|flakony ognia alchemika} lub {@item Antitoxin (vial)|PHB|fiolki z antytoksyną} (50 sz za sztukę)"
                 ],
                 [
                   "4",
@@ -914,7 +914,7 @@
                 ],
                 [
                   "8",
-                  "Zamknięty kufer zawierający dziesięć {@item Bomb||bomby} (150 sz każdy; patrz \"{@book Explosives|DMG|9|Materiały wybuchowe}\" w {@book Dungeon Master's Guide|DMG})"
+                  "Zamknięty kufer zawierający dziesięć {@item Bomb||bomby} (150 sz każdy; patrz \"{@book Explosives|DMG|9|Materiały wybuchowe}\" w {@book Przewodniku Mistrza Podziemi|DMG})"
                 ],
                 [
                   "9",
@@ -930,7 +930,7 @@
                 ],
                 [
                   "12",
-                  "Dziesięć 20-funtowych {@item Gunpowder Keg||beczki prochu} (250 sz każdy; patrz \"{@book Explosives|DMG|9|Materiały wybuchowe}\" w {@book Dungeon Master's Guide|DMG})"
+                  "Dziesięć 20-funtowych {@item Gunpowder Keg||beczki prochu} (250 sz każdy; patrz \"{@book Explosives|DMG|9|Materiały wybuchowe}\" w {@book Przewodniku Mistrza Podziemi|DMG})"
                 ]
               ]
             }
@@ -961,7 +961,7 @@
               "type": "entries",
               "name": "Utrudniona walka wręcz",
               "entries": [
-                "Wykonując atak wręcz bronią, istota, która nie ma prędkości latania ani pływania (naturalnej lub zapewnianej przez magię), ma wadę w rzucie ataku, chyba że broń zadaje obrażenia kłute."
+                "Wykonując atak wręcz bronią, istota, która nie ma prędkości latania ani pływania (naturalnej lub zapewnianej przez magię), ma utrudnienie w rzucie ataku, chyba że broń zadaje obrażenia kłute."
               ],
               "id": "004"
             },
@@ -986,7 +986,7 @@
           "type": "entries",
           "name": "Utrudniona walka wręcz",
           "entries": [
-            "Wykonując atak wręcz bronią, istota, która nie ma prędkości latania ani pływania (naturalnej lub zapewnianej przez magię), ma wadę w rzucie ataku, chyba że broń zadaje obrażenia kłute."
+            "Wykonując atak wręcz bronią, istota, która nie ma prędkości latania ani pływania (naturalnej lub zapewnianej przez magię), ma utrudnienie w rzucie ataku, chyba że broń zadaje obrażenia kłute."
           ],
           "id": "004"
         },
@@ -1005,7 +1005,7 @@
       "type": "entries",
       "name": "Utrudniona walka wręcz",
       "entries": [
-        "Wykonując atak wręcz bronią, istota, która nie ma prędkości latania ani pływania (naturalnej lub zapewnianej przez magię), ma wadę w rzucie ataku, chyba że broń zadaje obrażenia kłute."
+        "Wykonując atak wręcz bronią, istota, która nie ma prędkości latania ani pływania (naturalnej lub zapewnianej przez magię), ma utrudnienie w rzucie ataku, chyba że broń zadaje obrażenia kłute."
       ],
       "id": "004"
     },
@@ -1022,8 +1022,8 @@
       "name": "Spotkania Astralne",
       "id": "009",
       "entries": [
-        "Możesz wygenerować losowe spotkanie na Planie Astralnym, rzucając odpowiednio na tabelę Spotkań w Dzikiej Przestrzeni lub tabeli Spotkań na Morzu Astralnym, lub wybierając spotkanie, które Ci się podoba. Jeśli spotkanie odbywa się ze statkiem zakłócającym zaklęcia, możesz rzucić na Spotkania Statków, aby określić statek i jego załogę, lub możesz stworzyć własne spotkanie ze statkiem (patrz {@book Astral Adventurer's Guide|AAG} dla {@book ship descriptions|AAG|2|Statki Spelljammer}).",
-        "W tej książce pojawiają się stworzenia oznaczone gwiazdką (*); reszta opisana jest w {@book Monster Manual|MM}. Każde stworzenie oznaczone sztyletem (†) może służyć jako zakłócacz zaklęć, ponieważ jest rzucającym zaklęcia.",
+        "Możesz wygenerować losowe spotkanie na Planie Astralnym, rzucając odpowiednio na tabelę Spotkań w Dzikiej Przestrzeni lub tabeli Spotkań na Morzu Astralnym, lub wybierając spotkanie, które ci się podoba. Jeśli spotkanie odbywa się ze statkiem zakłócającym zaklęcia, możesz rzucić na Spotkania Statków, aby określić statek i jego załogę, lub możesz stworzyć własne spotkanie ze statkiem (patrz {@book Przewodnik Astralnego Poszukiwacza Przygód|AAG} dla {@book ship descriptions|AAG|2|Statki Spelljammer}).",
+        "W tej książce pojawiają się stworzenia oznaczone gwiazdką (*); reszta opisana jest w {@book Podręczniku Potworów|MM}. Każde stworzenie oznaczone sztyletem (†) może służyć jako zakłócacz zaklęć, ponieważ jest rzucającym zaklęcia.",
         "Jeśli humanoidalna istota nie ma określonej rasy, może należeć do dowolnej rasy, którą wybierzesz.",
         {
           "type": "entries",
@@ -1138,7 +1138,7 @@
                 ],
                 [
                   "40-44",
-                  "{@dice 1d4} {@creature Brown Scavver|BAM|brązowe śmieciarze}*",
+                  "{@dice 1d4} {@creature Brown Scavver|BAM|brunatne ścierwojady}*",
                   "{@dice 1d8}"
                 ],
                 [
@@ -1153,7 +1153,7 @@
                 ],
                 [
                   "51-52",
-                  "Wrak statku, na którym wciąż może znajdować się skarb lub stworzenia (wybierz statek z {@book chapter 2|AAG|2|Statki Spelljammer} z {@book Astral Adventurer's Guide|AAG})",
+                  "Wrak statku, na którym wciąż może znajdować się skarb lub stworzenia (wybierz statek z {@book chapter 2|AAG|2|Statki Spelljammer} z {@book Przewodnika Astralnego Poszukiwacza Przygód|AAG})",
                   "-"
                 ],
                 [
@@ -1173,7 +1173,7 @@
                 ],
                 [
                   "61-64",
-                  "{@dice 3d6} {@creature Stirge||porusza się}, które nie muszą oddychać powietrzem",
+                  "{@dice 3d6} {@creature Stirge||stirge}, które nie muszą oddychać powietrzem",
                   "{@dice 1d6}"
                 ],
                 [
@@ -1183,7 +1183,7 @@
                 ],
                 [
                   "71-00",
-                  "1 statek zakłócający zaklęcia (rolka na {@book Ship Encounters table|BAM|0|Spotkania Statkowe})",
+                  "1 statek zakłócający zaklęcia (rzuć na {@book Ship Encounters table|BAM|0|Spotkania Statkowe})",
                   "-"
                 ]
               ],
@@ -1329,7 +1329,7 @@
                 ],
                 [
                   "71-00",
-                  "1 statek zakłócający zaklęcia (rzut na stół Spotkań Statków)",
+                  "1 statek zakłócający zaklęcia (rzut w tabeli Spotkań Statków)",
                   "-"
                 ]
               ],
@@ -1355,7 +1355,7 @@
               "rows": [
                 [
                   "01-07",
-                  "{@vehicle Bombard|AAG} Lewiatan, którego kapitanem jest Myrtle Hunt ({@creature giff warlord|BAM}*), a załoga składa się z 8 {@creature Giff Shipmate|BAM|towarzysze gifów}* i 3 {@creature Mage||magowie}†",
+                  "{@vehicle Bombard|AAG} Lewiatan, którego kapitanem jest Myrtle Hunt ({@creature giff warlord|BAM}*), a załoga składa się z 8 {@creature Giff Shipmate|BAM|giffowie marynarze}* i 3 {@creature Mage||magowie}†",
                   "{@dice 1d10 + 2}"
                 ],
                 [
@@ -1395,7 +1395,7 @@
                 ],
                 [
                   "51-55",
-                  "{@vehicle Scorpion ship|AAG} Claws of Huraj, dowodzony przez Huraja ({@creature hobgoblin captain}) i załoga: 1 {@creature bugbear} (pierwszy oficer), 8 {@creature Hobgoblin||hobgobliny} i 2 hobgobliny {@creature Priest||księża}†",
+                  "{@vehicle Scorpion ship|AAG} Claws of Huraj, dowodzony przez Huraja ({@creature hobgoblin captain}) i załoga: 1 {@creature bugbear} (pierwszy oficer), 8 {@creature Hobgoblin||hobgobliny} i 2 hobgobliny {@creature Priest||duchowni}†",
                   "{@dice 1d12}"
                 ],
                 [
@@ -1415,7 +1415,7 @@
                 ],
                 [
                   "73-78",
-                  "{@vehicle Squid ship|AAG} Syken's Reach, dowodzony przez pirata Arviglasa Sykena (człowiek {@creature bandit captain}), a załoga składa się z 1 {@creature cambion}† (córka Sykena, Tenebra) i 11 {@creature Thug||bandyci}",
+                  "{@vehicle Squid ship|AAG} Syken's Reach, dowodzony przez pirata Arviglasa Sykena (człowiek {@creature bandit captain}), a załoga składa się z 1 {@creature cambion}† (córka Sykena, Tenebra) i 11 {@creature Thug||zbiry}",
                   "{@dice 1d12}"
                 ],
                 [
@@ -1451,7 +1451,7 @@
           "type": "entries",
           "name": "Odległość początkowa od statku do statku",
           "entries": [
-            "Na początku starcia DM decyduje, jak daleko statek znajduje się od wrogów. W tabeli Dystans spotkania początkowego podane są trzy możliwości. Im krótszy dystans, tym mniej czasu załogi mają na załadowanie broni i inne przygotowania.",
+            "Na początku starcia MG decyduje, jak daleko statek znajduje się od wrogów. W tabeli Dystans spotkania początkowego podane są trzy możliwości. Im krótszy dystans, tym mniej czasu załogi mają na załadowanie broni i inne przygotowania.",
             {
               "type": "table",
               "colLabels": [
@@ -1465,11 +1465,11 @@
               "rows": [
                 [
                   "250 stóp",
-                  "Daleki zasięg dla {@object ballista||balisty}, {@object Mangonel||mangonele}, {@item shortbow|phb|krótkie łuki}, {@item longbow|phb|długie łuki}, {@item light crossbow|phb|lekkie kusze}, I {@item heavy crossbow|phb|ciężkie kusze}"
+                  "Daleki zasięg dla {@object ballista||balisty}, {@object Mangonel||mangonele}, {@item shortbow|phb|krótkie łuki}, {@item longbow|phb|długie łuki}, {@item light crossbow|phb|lekkie kusze} i {@item heavy crossbow|phb|ciężkie kusze}"
                 ],
                 [
                   "500 stóp",
-                  "Daleki zasięg dla {@item longbow|phb|długie łuki} I {@object Mangonel||mangonele}; poza zasięgiem {@object ballista||balisty} i kusze"
+                  "Daleki zasięg dla {@item longbow|phb|długie łuki} i {@object Mangonel||mangonele}; poza zasięgiem {@object ballista||balisty} i kusze"
                 ],
                 [
                   "1000 stóp",
@@ -1629,7 +1629,7 @@
             ],
             [
               "40-44",
-              "{@dice 1d4} {@creature Brown Scavver|BAM|brązowe śmieciarze}*",
+              "{@dice 1d4} {@creature Brown Scavver|BAM|brunatne ścierwojady}*",
               "{@dice 1d8}"
             ],
             [
@@ -1644,7 +1644,7 @@
             ],
             [
               "51-52",
-              "Wrak statku, na którym wciąż może znajdować się skarb lub stworzenia (wybierz statek z {@book chapter 2|AAG|2|Statki Spelljammer} z {@book Astral Adventurer's Guide|AAG})",
+              "Wrak statku, na którym wciąż może znajdować się skarb lub stworzenia (wybierz statek z {@book chapter 2|AAG|2|Statki Spelljammer} z {@book Przewodnika Astralnego Poszukiwacza Przygód|AAG})",
               "-"
             ],
             [
@@ -1664,7 +1664,7 @@
             ],
             [
               "61-64",
-              "{@dice 3d6} {@creature Stirge||porusza się}, które nie muszą oddychać powietrzem",
+              "{@dice 3d6} {@creature Stirge||stirge}, które nie muszą oddychać powietrzem",
               "{@dice 1d6}"
             ],
             [
@@ -1674,7 +1674,7 @@
             ],
             [
               "71-00",
-              "1 statek zakłócający zaklęcia (rolka na {@book Ship Encounters table|BAM|0|Spotkania Statkowe})",
+              "1 statek zakłócający zaklęcia (rzuć na {@book Ship Encounters table|BAM|0|Spotkania Statkowe})",
               "-"
             ]
           ],
@@ -1820,7 +1820,7 @@
             ],
             [
               "71-00",
-              "1 statek zakłócający zaklęcia (rzut na stół Spotkań Statków)",
+              "1 statek zakłócający zaklęcia (rzut w tabeli Spotkań Statków)",
               "-"
             ]
           ],
@@ -1846,7 +1846,7 @@
           "rows": [
             [
               "01-07",
-              "{@vehicle Bombard|AAG} Lewiatan, którego kapitanem jest Myrtle Hunt ({@creature giff warlord|BAM}*), a załoga składa się z 8 {@creature Giff Shipmate|BAM|towarzysze gifów}* i 3 {@creature Mage||magowie}†",
+              "{@vehicle Bombard|AAG} Lewiatan, którego kapitanem jest Myrtle Hunt ({@creature giff warlord|BAM}*), a załoga składa się z 8 {@creature Giff Shipmate|BAM|giffowie marynarze}* i 3 {@creature Mage||magowie}†",
               "{@dice 1d10 + 2}"
             ],
             [
@@ -1886,7 +1886,7 @@
             ],
             [
               "51-55",
-              "{@vehicle Scorpion ship|AAG} Claws of Huraj, dowodzony przez Huraja ({@creature hobgoblin captain}) i załoga: 1 {@creature bugbear} (pierwszy oficer), 8 {@creature Hobgoblin||hobgobliny} i 2 hobgobliny {@creature Priest||księża}†",
+              "{@vehicle Scorpion ship|AAG} Claws of Huraj, dowodzony przez Huraja ({@creature hobgoblin captain}) i załoga: 1 {@creature bugbear} (pierwszy oficer), 8 {@creature Hobgoblin||hobgobliny} i 2 hobgobliny {@creature Priest||duchowni}†",
               "{@dice 1d12}"
             ],
             [
@@ -1906,7 +1906,7 @@
             ],
             [
               "73-78",
-              "{@vehicle Squid ship|AAG} Syken's Reach, dowodzony przez pirata Arviglasa Sykena (człowiek {@creature bandit captain}), a załoga składa się z 1 {@creature cambion}† (córka Sykena, Tenebra) i 11 {@creature Thug||bandyci}",
+              "{@vehicle Squid ship|AAG} Syken's Reach, dowodzony przez pirata Arviglasa Sykena (człowiek {@creature bandit captain}), a załoga składa się z 1 {@creature cambion}† (córka Sykena, Tenebra) i 11 {@creature Thug||zbiry}",
               "{@dice 1d12}"
             ],
             [
@@ -1942,7 +1942,7 @@
       "type": "entries",
       "name": "Odległość początkowa od statku do statku",
       "entries": [
-        "Na początku starcia DM decyduje, jak daleko statek znajduje się od wrogów. W tabeli Dystans spotkania początkowego podane są trzy możliwości. Im krótszy dystans, tym mniej czasu załogi mają na załadowanie broni i inne przygotowania.",
+        "Na początku starcia MG decyduje, jak daleko statek znajduje się od wrogów. W tabeli Dystans spotkania początkowego podane są trzy możliwości. Im krótszy dystans, tym mniej czasu załogi mają na załadowanie broni i inne przygotowania.",
         {
           "type": "table",
           "colLabels": [
@@ -1956,11 +1956,11 @@
           "rows": [
             [
               "250 stóp",
-              "Daleki zasięg dla {@object ballista||balisty}, {@object Mangonel||mangonele}, {@item shortbow|phb|krótkie łuki}, {@item longbow|phb|długie łuki}, {@item light crossbow|phb|lekkie kusze}, I {@item heavy crossbow|phb|ciężkie kusze}"
+              "Daleki zasięg dla {@object ballista||balisty}, {@object Mangonel||mangonele}, {@item shortbow|phb|krótkie łuki}, {@item longbow|phb|długie łuki}, {@item light crossbow|phb|lekkie kusze} i {@item heavy crossbow|phb|ciężkie kusze}"
             ],
             [
               "500 stóp",
-              "Daleki zasięg dla {@item longbow|phb|długie łuki} I {@object Mangonel||mangonele}; poza zasięgiem {@object ballista||balisty} i kusze"
+              "Daleki zasięg dla {@item longbow|phb|długie łuki} i {@object Mangonel||mangonele}; poza zasięgiem {@object ballista||balisty} i kusze"
             ],
             [
               "1000 stóp",
@@ -2009,7 +2009,7 @@
       "type": "entries",
       "name": "Zadania na pokładzie statku",
       "entries": [
-        "Podczas spokojnej części podróży kapitan statku zakłócającego zaklęcia może zmusić członków załogi do pracy na kilka sposobów. Jeśli postać szuka pracy do wykonania lub jeśli kapitan chce zająć jakąś postać, rzuć w tabeli Zadania na statku, aby określić, co należy zrobić. Czas potrzebny na wykonanie zadania wynosi co najmniej 1 godzinę, a niektóre zadania mogą zająć więcej czasu, według Twojego uznania.",
+        "Podczas spokojnej części podróży kapitan statku zakłócającego zaklęcia może zmusić członków załogi do pracy na kilka sposobów. Jeśli postać szuka pracy do wykonania lub jeśli kapitan chce zająć jakąś postać, rzuć w tabeli Zadania na statku, aby określić, co należy zrobić. Czas potrzebny na wykonanie zadania wynosi co najmniej 1 godzinę, a niektóre zadania mogą zająć więcej czasu, według twojego uznania.",
         {
           "type": "table",
           "caption": "Zadania na pokładzie statku",
@@ -2142,7 +2142,7 @@
       "name": "Ładunek statku",
       "entries": [
         "Aby losowo określić, co znajduje się w ładowni statku zakłócającego zaklęcia, wykonaj rzut {@dice 1d6} razy na tabeli Tani ładunek i {@dice 1d4-1} razy w tabeli Drogie ładunki. Zduplikowany wynik wskazuje, że statek ma więcej tego samego ładunku.",
-        "Jeśli kontener ładunkowy jest zamknięty, klucz do niego ma przynajmniej jeden członek załogi (zwykle kapitan). Postać może podjąć próbę odblokowania pojemnika za pomocą narzędzi złodziei, co zakończy się sukcesem {@dc 20} Kontrola zręczności.",
+        "Jeśli kontener ładunkowy jest zamknięty, klucz do niego ma przynajmniej jeden członek załogi (zwykle kapitan). Postać może podjąć próbę odblokowania pojemnika za pomocą narzędzi złodziei, co zakończy się sukcesem test Zręczności {@dc 20}.",
         {
           "type": "table",
           "caption": "Tani ładunek",
@@ -2201,7 +2201,7 @@
             ],
             [
               "12",
-              "Dziesięć 40-litrowych beczek piwa (4 gp każda)"
+              "Dziesięć 40-litrowych beczek piwa (4 sz każda)"
             ]
           ]
         },
@@ -2223,11 +2223,11 @@
             ],
             [
               "2",
-              "Skrzynia zawierająca sto {@item Ink (1-ounce bottle)|PHB|Butelki z atramentem o pojemności 1 uncji} (10 gp każdy) i tysiąc arkuszy {@item Parchment (one sheet)|PHB|pergamin} (1 sp. każdy)"
+              "Skrzynia zawierająca sto {@item Ink (1-ounce bottle)|PHB|Butelki z atramentem o pojemności 1 uncji} (10 sz każdy) i tysiąc arkuszy {@item Parchment (one sheet)|PHB|pergamin} (1 ss. każdy)"
             ],
             [
               "3",
-              "Skrzynia zawierająca dwadzieścia {@item Potion of Healing||mikstury lecznicze}, {@item Alchemist's Fire (flask)|PHB|kolby ognia alchemika}, Lub {@item Antitoxin (vial)|PHB|fiolki z antytoksyną} (50 sz za sztukę)"
+              "Skrzynia zawierająca dwadzieścia {@item Potion of Healing||mikstury leczenia}, {@item Alchemist's Fire (flask)|PHB|flakony ognia alchemika} lub {@item Antitoxin (vial)|PHB|fiolki z antytoksyną} (50 sz za sztukę)"
             ],
             [
               "4",
@@ -2247,7 +2247,7 @@
             ],
             [
               "8",
-              "Zamknięty kufer zawierający dziesięć {@item Bomb||bomby} (150 sz każdy; patrz \"{@book Explosives|DMG|9|Materiały wybuchowe}\" w {@book Dungeon Master's Guide|DMG})"
+              "Zamknięty kufer zawierający dziesięć {@item Bomb||bomby} (150 sz każdy; patrz \"{@book Explosives|DMG|9|Materiały wybuchowe}\" w {@book Przewodniku Mistrza Podziemi|DMG})"
             ],
             [
               "9",
@@ -2263,7 +2263,7 @@
             ],
             [
               "12",
-              "Dziesięć 20-funtowych {@item Gunpowder Keg||beczki prochu} (250 sz każdy; patrz \"{@book Explosives|DMG|9|Materiały wybuchowe}\" w {@book Dungeon Master's Guide|DMG})"
+              "Dziesięć 20-funtowych {@item Gunpowder Keg||beczki prochu} (250 sz każdy; patrz \"{@book Explosives|DMG|9|Materiały wybuchowe}\" w {@book Przewodniku Mistrza Podziemi|DMG})"
             ]
           ]
         }

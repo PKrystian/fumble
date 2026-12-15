@@ -2,15 +2,15 @@
   "agonizing-blast": {
     "name": "Bolesny Wybuch",
     "entries": [
-      "Wybierz jeden ze znanych ci {@filter Zaklęć Prostych Czarownika|spells|level=0|class=Warlock|damage type=acid;bludgeoning;cold;fire;force;lightning;necrotic;piercing;poison;psychic;radiant;slashing;thunder}, który zadaje obrażenia. Możesz dodać swój modyfikator Charyzmy do rzutów obrażeń tego zaklęcia.",
+      "Wybierz jeden ze znanych ci {@filter Sztuczek Czarownika|spells|level=0|class=Warlock|damage type=acid;bludgeoning;cold;fire;force;lightning;necrotic;piercing;poison;psychic;radiant;slashing;thunder}, który zadaje obrażenia. Możesz dodać swój modyfikator Charyzmy do rzutów obrażeń tego zaklęcia.",
       {
         "type": "entries",
         "entries": [
           {
             "type": "entries",
-            "name": "Powtarzalna",
+            "name": "Powtarzalny",
             "entries": [
-              "Możesz zdobyć tę inwokację więcej niż raz. Za każdym razem wybierz inne kwalifikujące się zaklęcie proste."
+              "Możesz zdobyć tę inwokację więcej niż raz. Za każdym razem wybierz inne kwalifikujące się sztuczka."
             ]
           }
         ]
@@ -62,7 +62,7 @@
   "archery": {
     "name": "Łucznictwo",
     "entries": [
-      "Zyskujesz premię +2 do rzutów na atak wykonywanych bronią dystansową."
+      "Zyskujesz premię +2 do rzutów ataku wykonywanych bronią dystansową."
     ],
     "prerequisite": "",
     "featureType": "Styl walki, FS:R"
@@ -74,7 +74,7 @@
       {
         "type": "list",
         "items": [
-          "Gdy noszący wykonuje test Siły lub rzut obronny Siły, może wydać 1 ładunek, by dodać do rzutu premię równą jego modyfikatorowi Inteligencji.",
+          "Gdy noszący wykonuje test Siły lub rzut obronny na Siłę, może wydać 1 ładunek, by dodać do rzutu premię równą jego modyfikatorowi Inteligencji.",
           "Jeśli stwór miałby zostać powalony ({@condition prone}), może użyć reakcji, by wydać 1 ładunek i uniknąć powalenia."
         ]
       },
@@ -141,7 +141,7 @@
   "banishing-arrow": {
     "name": "Wygnańcza Strzała",
     "entries": [
-      "Używasz magii abjuracji, by spróbować tymczasowo wygnać swój cel do nieszkodliwego miejsca na Krainie Wróżek. Stwór trafiony strzałą musi także zdać rzut obronny Charyzmy lub zostać wygnany. Podczas wygnania w ten sposób prędkość celu wynosi 0, a cel jest {@condition incapacitated}. Pod koniec swojej następnej tury cel pojawia się ponownie w opuszczonej przestrzeni lub w najbliższej wolnej przestrzeni, jeśli tamta jest zajęta.",
+      "Używasz magii abjuracji, by spróbować tymczasowo wygnać swój cel do nieszkodliwego miejsca na Krainie Feerii. Stwór trafiony strzałą musi także zdać rzut obronny na Charyzmę lub zostać wygnany. Podczas wygnania w ten sposób prędkość celu wynosi 0, a cel jest {@condition incapacitated}. Pod koniec swojej następnej tury cel pojawia się ponownie w opuszczonej przestrzeni lub w najbliższej wolnej przestrzeni, jeśli tamta jest zajęta.",
       "Po osiągnięciu 18. poziomu w tej klasie cel otrzymuje także {@damage 2d6} obrażeń od mocy, gdy strzała go trafi."
     ],
     "featureType": "AS",
@@ -158,7 +158,7 @@
   "beguiling-arrow": {
     "name": "Zwodnicza Strzała",
     "entries": [
-      "Twoja magia zaklęć powoduje, że ta strzała tymczasowo oczarowuje cel.Stworzenie trafione strzałą otrzymuje dodatkowe obrażenia psychiczne {@damage 2d6} i wybierz jednego ze swoich sojuszników w promieniu 30 stóp od celu.Cel musi odnieść sukces w rzucie obronnym na Mądrość lub jest to {@condition charmed} wybranego sojusznika do początku twojej następnej tury.Efekt ten kończy się wcześniej, jeśli wybrany sojusznik zaatakuje cel {@condition charmed}, zada mu obrażenia lub zmusi go do wykonania rzutu obronnego.",
+      "Twoja magia zaklęć powoduje, że ta strzała tymczasowo oczarowuje cel. Stworzenie trafione strzałą otrzymuje dodatkowe obrażenia psychiczne {@damage 2d6} i wybierz jednego ze swoich sojuszników w promieniu 30 stóp od celu. Cel musi zdać rzut obronny na Mądrość lub jest to {@condition charmed} wybranego sojusznika do początku twojej następnej tury. Efekt ten kończy się wcześniej, jeśli wybrany sojusznik zaatakuje cel {@condition charmed}, zada mu obrażenia lub zmusi go do wykonania rzutu obronnego.",
       "Obrażenia psychiczne wzrastają do {@damage 4d6}, gdy osiągniesz 18. poziom w tej klasie."
     ],
     "featureType": "AS",
@@ -183,7 +183,7 @@
   "blessed-warrior": {
     "name": "Błogosławiony Wojownik",
     "entries": [
-      "Uczysz się dwóch zaklęć prostych do wyboru z {@filter listy zaklęć kapłana|spells|level=0|class=Cleric}. Liczą się dla ciebie jako zaklęcia paladyna, a twoją zdolnością czarodziejską dla nich jest Charyzma. Za każdym razem, gdy zdobywasz poziom w tej klasie, możesz zamienić jedno z tych zaklęć prostych na inne z listy zaklęć kapłana."
+      "Uczysz się dwóch sztuczek do wyboru z {@filter listy zaklęć kapłana|spells|level=0|class=Cleric}. Liczą się dla ciebie jako zaklęcia paladyna, a twoją zdolnością czarodziejską dla nich jest Charyzma. Za każdym razem, gdy zdobywasz poziom w tej klasie, możesz zamienić jedno z tych sztuczek na inne z listy zaklęć kapłana."
     ],
     "featureType": "FS:P",
     "prerequisite": ""
@@ -191,7 +191,7 @@
   "blind-fighting": {
     "name": "Walka po Omacku",
     "entries": [
-      "Masz {@sense blindsight} o zasięgu 10 stóp. W tym zasięgu możesz efektywnie widzieć wszystko, co nie znajduje się za {@quickref Cover||pełną osłoną||total cover}, nawet jeśli jesteś {@condition blinded} lub w ciemności. Ponadto możesz widzieć {@condition invisible} stwora w tym zasięgu, chyba że stwór skutecznie się przed tobą ukrywa."
+      "Masz {@sense blindsight} o zasięgu 10 stóp. W tym zasięgu możesz efektywnie widzieć wszystko, co nie znajduje się za {@quickref Cover||3||pełną osłoną}, nawet jeśli jesteś {@condition blinded} lub w ciemności. Ponadto możesz widzieć {@condition invisible} stwora w tym zasięgu, chyba że stwór skutecznie się przed tobą ukrywa."
     ],
     "prerequisite": "",
     "featureType": "Styl walki, FS:P, FS:R"
@@ -297,8 +297,8 @@
   "cloak-of-flies": {
     "name": "Płaszcz Much",
     "entries": [
-      "Jako akcję dodatkową możesz otoczyć się magiczną aurą przypominającą brzęczące muchy. Aura rozciąga się na 5 stóp od ciebie we wszystkich kierunkach, ale nie przez {@quickref Cover||pełną osłonę||total cover}. Trwa, dopóki nie staniesz się {@condition incapacitated} lub nie odwołasz jej jako akcję dodatkową.",
-      "Aura daje ci przewagę w testach Charyzmy ({@skill Intimidation}), ale utrudnienie we wszystkich innych testach Charyzmy. Każdy inny stwór, który zaczyna swoją turę w aurze, otrzymuje obrażenia trucizną równe twojemu modyfikatorowi Charyzmy (minimum 0 obrażeń).",
+      "Jako akcję dodatkową możesz otoczyć się magiczną aurą przypominającą brzęczące muchy. Aura rozciąga się na 5 stóp od ciebie we wszystkich kierunkach, ale nie przez {@quickref Cover||3||pełną osłonę}. Trwa, dopóki nie staniesz się {@condition incapacitated} lub nie odwołasz jej jako akcję dodatkową.",
+      "Aura daje ci przewagę w testach Charyzmy ({@skill Intimidation}), ale utrudnienie we wszystkich innych testach Charyzmy. Każdy inny stwór, który zaczyna swoją turę w aurze, otrzymuje obrażenia od trucizny równe twojemu modyfikatorowi Charyzmy (minimum 0 obrażeń).",
       "Gdy raz użyjesz tej inwokacji, nie możesz jej użyć ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
     ],
     "prerequisite": "",
@@ -308,7 +308,7 @@
     "name": "Runa Chmury",
     "entries": [
       "Ta runa naśladuje zwodniczą magię używaną przez niektórych olbrzymów chmur. Nosząc lub trzymając przedmiot naznaczony tą runą, masz przewagę w testach Zręczności ({@skill Sleight of Hand}) i Charyzmy ({@skill Deception}).",
-      "Dodatkowo, gdy ty lub widoczny przez ciebie stwór w promieniu 30 stóp od ciebie zostaje trafiony rzutem na atak, możesz użyć reakcji, by przywołać runę i wybrać innego stwora w promieniu 30 stóp od ciebie, innego niż atakujący. Wybrany stwór staje się celem ataku, przy użyciu tego samego rzutu. Ta magia może przenieść efekty ataku niezależnie od jego zasięgu. Gdy raz przywołasz tę runę, nie możesz zrobić tego ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
+      "Dodatkowo, gdy ty lub widoczny przez ciebie stwór w promieniu 30 stóp od ciebie zostaje trafiony rzutem ataku, możesz użyć reakcji, by przywołać runę i wybrać innego stwora w promieniu 30 stóp od ciebie, innego niż atakujący. Wybrany stwór staje się celem ataku, przy użyciu tego samego rzutu. Ta magia może przenieść efekty ataku niezależnie od jego zasięgu. Gdy raz przywołasz tę runę, nie możesz zrobić tego ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
     ],
     "prerequisite": "",
     "featureType": "Runa"
@@ -339,7 +339,7 @@
   "commanding-presence-tce": {
     "name": "Rozkazująca Obecność",
     "entries": [
-      "Gdy wykonujesz test Charyzmy ({@skill Intimidation}), Charyzmy ({@skill Performance}) lub Charyzmy ({@skill Persuasion}), możesz wydać jedną kość przewagi i dodać ją do testu zdolności."
+      "Gdy wykonujesz test Charyzmy ({@skill Intimidation}), Charyzmy ({@skill Performance}) lub Charyzmy ({@skill Persuasion}), możesz wydać jedną kość przewagi i dodać ją do testu cechy."
     ],
     "featureType": "Manewr"
   },
@@ -377,7 +377,7 @@
   "disarming-attack": {
     "name": "Rozbrajający Atak",
     "entries": [
-      "Gdy trafisz stwora rzutem na atak, możesz wydać jedną Kość Przewagi, by spróbować rozbroić cel. Dodaj wynik rzutu Kością Przewagi do rzutu obrażeń ataku. Cel musi zdać rzut obronny Siły lub upuścić jeden wybrany przez ciebie przedmiot, który trzyma, przy czym przedmiot ląduje w jego przestrzeni."
+      "Gdy trafisz stwora rzutem ataku, możesz wydać jedną Kość Przewagi, by spróbować rozbroić cel. Dodaj wynik rzutu Kością Przewagi do rzutu obrażeń ataku. Cel musi zdać rzut obronny na Siłę lub upuścić jeden wybrany przez ciebie przedmiot, który trzyma, przy czym przedmiot ląduje w jego przestrzeni."
     ],
     "prerequisite": "",
     "featureType": "Manewr"
@@ -385,7 +385,7 @@
   "disarming-attack-phb": {
     "name": "Rozbrajający Atak",
     "entries": [
-      "Gdy trafisz stwora atakiem bronią, możesz wydać jedną kość przewagi, by spróbować rozbroić cel, zmuszając go do upuszczenia jednego wybranego przez ciebie przedmiotu, który trzyma. Dodajesz kość przewagi do rzutu obrażeń ataku, a cel musi wykonać rzut obronny Siły. Przy nieudanym rzucie upuszcza wybrany przez ciebie przedmiot. Przedmiot ląduje u jego stóp."
+      "Gdy trafisz stwora atakiem bronią, możesz wydać jedną kość przewagi, by spróbować rozbroić cel, zmuszając go do upuszczenia jednego wybranego przez ciebie przedmiotu, który trzyma. Dodajesz kość przewagi do rzutu obrażeń ataku, a cel musi wykonać rzut obronny na Siłę. Przy nieudanym rzucie upuszcza wybrany przez ciebie przedmiot. Przedmiot ląduje u jego stóp."
     ],
     "featureType": "Manewr"
   },
@@ -408,7 +408,7 @@
   "distracting-strike": {
     "name": "Rozpraszające Uderzenie",
     "entries": [
-      "Gdy trafisz stwora rzutem na atak, możesz wydać jedną Kość Przewagi, by rozproszyć cel. Dodaj wynik rzutu Kością Przewagi do rzutu obrażeń ataku. Następny rzut na atak przeciwko celowi wykonany przez atakującego innego niż ty ma {@variantrule Advantage|XPHB}, jeśli atak zostanie wykonany przed początkiem twojej następnej tury."
+      "Gdy trafisz stwora rzutem ataku, możesz wydać jedną Kość Przewagi, by rozproszyć cel. Dodaj wynik rzutu Kością Przewagi do rzutu obrażeń ataku. Następny rzut ataku przeciwko celowi wykonany przez atakującego innego niż ty ma {@variantrule Advantage|XPHB}, jeśli atak zostanie wykonany przed początkiem twojej następnej tury."
     ],
     "prerequisite": "",
     "featureType": "Manewr"
@@ -416,7 +416,7 @@
   "distracting-strike-phb": {
     "name": "Rozpraszające Uderzenie",
     "entries": [
-      "Gdy trafisz stwora atakiem bronią, możesz wydać jedną kość przewagi, by rozproszyć stwora, dając twoim sojusznikom okazję. Dodajesz kość przewagi do rzutu obrażeń ataku. Następny rzut na atak przeciwko celowi wykonany przez atakującego innego niż ty ma przewagę, jeśli atak zostanie wykonany przed początkiem twojej następnej tury."
+      "Gdy trafisz stwora atakiem bronią, możesz wydać jedną kość przewagi, by rozproszyć stwora, dając twoim sojusznikom okazję. Dodajesz kość przewagi do rzutu obrażeń ataku. Następny rzut ataku przeciwko celowi wykonany przez atakującego innego niż ty ma przewagę, jeśli atak zostanie wykonany przed początkiem twojej następnej tury."
     ],
     "featureType": "Manewr"
   },
@@ -431,7 +431,7 @@
   "druidic-warrior": {
     "name": "Druidzki Wojownik",
     "entries": [
-      "Uczysz się dwóch zaklęć prostych do wyboru z {@filter listy zaklęć druida|spells|level=0|class=druid}. Liczą się dla ciebie jako zaklęcia łowcy, a twoją zdolnością czarodziejską dla nich jest Mądrość. Za każdym razem, gdy zdobywasz poziom w tej klasie, możesz zamienić jedno z tych zaklęć prostych na inne z listy zaklęć druida."
+      "Uczysz się dwóch sztuczek do wyboru z {@filter listy zaklęć druida|spells|level=0|class=druid}. Liczą się dla ciebie jako zaklęcia łowcy, a twoją zdolnością czarodziejską dla nich jest Mądrość. Za każdym razem, gdy zdobywasz poziom w tej klasie, możesz zamienić jedno z tych sztuczek na inne z listy zaklęć druida."
     ],
     "featureType": "FS:R",
     "prerequisite": ""
@@ -447,7 +447,7 @@
   "eldritch-mind": {
     "name": "Mroczny Umysł",
     "entries": [
-      "Masz {@variantrule Advantage|XPHB} w rzutach obronnych Kondycji wykonywanych, by utrzymać {@status Concentration|XPHB}."
+      "Masz {@variantrule Advantage|XPHB} w rzutach obronnych na Kondycję wykonywanych, by utrzymać {@status Concentration|XPHB}."
     ],
     "prerequisite": "",
     "featureType": "Inwokacja nadnaturalna"
@@ -455,7 +455,7 @@
   "eldritch-mind-tce": {
     "name": "Mroczny Umysł",
     "entries": [
-      "Masz przewagę w rzutach obronnych Kondycji wykonywanych, by utrzymać {@status concentration} na zaklęciu."
+      "Masz przewagę w rzutach obronnych na Kondycję wykonywanych, by utrzymać {@status concentration} na zaklęciu."
     ],
     "featureType": "Inwokacja nadnaturalna"
   },
@@ -486,15 +486,15 @@
   "eldritch-spear": {
     "name": "Mroczna Włócznia",
     "entries": [
-      "Wybierz jedno ze znanych ci {@filter Zaklęć Prostych Czarownika|spells|level=0|class=Warlock|damage type=acid;bludgeoning;cold;fire;force;lightning;necrotic;piercing;poison;psychic;radiant;slashing;thunder|range=point}, które zadaje obrażenia i ma zasięg co najmniej 10 stóp. Gdy rzucasz to zaklęcie, jego zasięg zwiększa się o liczbę stóp równą 30 razy twój poziom Czarownika.",
+      "Wybierz jedno ze znanych ci {@filter Sztuczek Czarownika|spells|level=0|class=Warlock|damage type=acid;bludgeoning;cold;fire;force;lightning;necrotic;piercing;poison;psychic;radiant;slashing;thunder|range=point}, które zadaje obrażenia i ma zasięg co najmniej 10 stóp. Gdy rzucasz to zaklęcie, jego zasięg zwiększa się o liczbę stóp równą 30 razy twój poziom Czarownika.",
       {
         "type": "entries",
         "entries": [
           {
             "type": "entries",
-            "name": "Powtarzalna",
+            "name": "Powtarzalny",
             "entries": [
-              "Możesz zdobyć tę inwokację więcej niż raz. Za każdym razem wybierz inne kwalifikujące się zaklęcie proste."
+              "Możesz zdobyć tę inwokację więcej niż raz. Za każdym razem wybierz inne kwalifikujące się sztuczka."
             ]
           }
         ]
@@ -548,7 +548,7 @@
   "enfeebling-arrow": {
     "name": "Osłabiająca Strzała",
     "entries": [
-      "Wplatasz magię nekromancji w swoją strzałę. Stwór trafiony strzałą otrzymuje dodatkowe {@damage 2d6} obrażeń nekrotycznych. Cel musi także zdać rzut obronny Kondycji, w przeciwnym razie obrażenia zadawane przez jego ataki bronią zostają zmniejszone o połowę do początku twojej następnej tury.",
+      "Wplatasz magię nekromancji w swoją strzałę. Stwór trafiony strzałą otrzymuje dodatkowe {@damage 2d6} obrażeń nekrotycznych. Cel musi także zdać rzut obronny na Kondycję, w przeciwnym razie obrażenia zadawane przez jego ataki bronią zostają zmniejszone o połowę do początku twojej następnej tury.",
       "Obrażenia nekrotyczne wzrastają do {@damage 4d6}, gdy osiągniesz 18. poziom w tej klasie."
     ],
     "featureType": "AS",
@@ -557,7 +557,7 @@
   "enhanced-arcane-focus": {
     "name": "Ulepszone Ognisko Arkaniczne",
     "entries": [
-      "Trzymając ten przedmiot, stwór zyskuje premię +1 do rzutów na atak zaklęciem. Dodatkowo stwór ignoruje {@quickref Cover||połowiczną osłonę||half cover} podczas ataku zaklęciem.",
+      "Trzymając ten przedmiot, stwór zyskuje premię +1 do rzutów ataku zaklęciem. Dodatkowo stwór ignoruje {@quickref Cover||3||połowiczną osłonę} podczas ataku zaklęciem.",
       "Premia wzrasta do +2, gdy osiągniesz 10. poziom w tej klasie."
     ],
     "prerequisite": "",
@@ -631,7 +631,7 @@
   "fangs-of-the-fire-snake": {
     "name": "Kły Ognistego Węża",
     "entries": [
-      "Gdy podejmujesz akcję {@action Attack} podczas swojej tury, możesz wydać 1 punkt ki, by wywołać macki płomienia rozciągające się od pięści i stóp. Twój zasięg dla uderzeń bez broni zwiększa się o 10 stóp na tę akcję oraz resztę tury. Trafienie takim atakiem zadaje obrażenia ogniem zamiast obuchowych, a jeśli wydasz 1 punkt ki, gdy atak trafi, zadaje także dodatkowe {@damage 1d10} obrażeń ognia."
+      "Gdy podejmujesz akcję {@action Attack} podczas swojej tury, możesz wydać 1 punkt ki, by wywołać macki płomienia rozciągające się od pięści i stóp. Twój zasięg dla uderzeń bez broni zwiększa się o 10 stóp na tę akcję oraz resztę tury. Trafienie takim atakiem zadaje obrażenia od ognia zamiast obuchowych, a jeśli wydasz 1 punkt ki, gdy atak trafi, zadaje także dodatkowe {@damage 1d10} obrażeń od ognia."
     ],
     "featureType": "ED",
     "prerequisite": ""
@@ -695,8 +695,8 @@
   "fire-rune": {
     "name": "Runa Ognia",
     "entries": [
-      "Magia tej runy kanalizuje mistrzowskie rzemiosło wielkich kowali. Nosząc lub trzymając przedmiot naznaczony tą runą, twoja premia biegłości jest podwojona dla każdego testu zdolności, który wykorzystuje twoją biegłość w narzędziu.",
-      "Dodatkowo, gdy trafisz istotę atakiem z użyciem broni, możesz przywołać runę, aby przywołać ogniste kajdany: cel otrzymuje dodatkowe obrażenia od ognia {@damage 2d6} i musi odnieść sukces w rzucie obronnym na Siłę lub mieć {@condition restrained} przez 1 minutę.Trzymając {@condition restrained} za kajdany, cel otrzymuje obrażenia od ognia {@damage 2d6} na początku każdej swojej tury.Cel może powtórzyć rzut obronny na koniec każdej swojej tury, po udanym zrzuceniu kajdan.Gdy raz przywołasz tę runę, nie możesz tego zrobić ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
+      "Magia tej runy kanalizuje mistrzowskie rzemiosło wielkich kowali. Nosząc lub trzymając przedmiot naznaczony tą runą, twoja premia biegłości jest podwojona dla każdego testu cechy, który wykorzystuje twoją biegłość w narzędziu.",
+      "Dodatkowo, gdy trafisz istotę atakiem z użyciem broni, możesz przywołać runę, aby przywołać ogniste kajdany: cel otrzymuje dodatkowe obrażenia od ognia {@damage 2d6} i musi zdać rzut obronny na Siłę lub mieć {@condition restrained} przez 1 minutę. Trzymając {@condition restrained} za kajdany, cel otrzymuje obrażenia od ognia {@damage 2d6} na początku każdej swojej tury. Cel może powtórzyć rzut obronny na koniec każdej swojej tury, po udanym zrzuceniu kajdan. Gdy raz przywołasz tę runę, nie możesz tego zrobić ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
     ],
     "prerequisite": "",
     "featureType": "Runa"
@@ -721,7 +721,7 @@
     "name": "Runa Mrozu",
     "entries": [
       "Magia tej runy przywołuje moc tych, którzy przetrwają w mroźnej dziczy, takich jak olbrzymy mrozu. Nosząc lub trzymając przedmiot naznaczony tą runą, masz przewagę w testach Mądrości ({@skill Animal Handling}) i Charyzmy ({@skill Intimidation}).",
-      "Dodatkowo możesz przywołać runę jako akcję dodatkową, by zwiększyć swoją wytrzymałość. Przez 10 minut zyskujesz premię +2 do wszystkich testów zdolności i rzutów obronnych wykorzystujących Siłę lub Kondycję. Gdy raz przywołasz tę runę, nie możesz zrobić tego ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
+      "Dodatkowo możesz przywołać runę jako akcję dodatkową, by zwiększyć swoją wytrzymałość. Przez 10 minut zyskujesz premię +2 do wszystkich testów cechy i rzutów obronnych wykorzystujących Siłę lub Kondycję. Gdy raz przywołasz tę runę, nie możesz zrobić tego ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
     ],
     "prerequisite": "",
     "featureType": "Runa"
@@ -745,7 +745,7 @@
   "ghostly-gaze": {
     "name": "Widmowe Spojrzenie",
     "entries": [
-      "W ramach akcji zyskujesz zdolność widzenia przez obiekty stałe na odległość 30 stóp.W tym zakresie masz {@sense darkvision}, jeśli jeszcze go nie masz.Ten specjalny widok trwa przez 1 minutę lub do zakończenia działania {@status concentration} (jakbyś był {@status concentration||koncentrując się} pod wpływem zaklęcia).W tym czasie postrzegasz obiekty jako upiorne, przezroczyste obrazy.",
+      "W ramach akcji zyskujesz zdolność widzenia przez obiekty stałe na odległość 30 stóp.W tym zakresie masz {@sense darkvision}, jeśli jeszcze go nie masz. Ten specjalny widok trwa przez 1 minutę lub do zakończenia działania {@status concentration} (jakbyś był {@status concentration||koncentrując się} pod wpływem zaklęcia).W tym czasie postrzegasz obiekty jako upiorne, przezroczyste obrazy.",
       "Gdy raz użyjesz tej inwokacji, nie możesz jej użyć ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
     ],
     "prerequisite": "",
@@ -794,12 +794,12 @@
       "Jako akcję możesz magicznie usunąć imię ze strony, dotykając go."
     ],
     "featureType": "Inwokacja nadnaturalna",
-    "prerequisite": "Pakt Tomu"
+    "prerequisite": "Pakt Księgi"
   },
   "goading-attack": {
     "name": "Prowokujący Atak",
     "entries": [
-      "Gdy trafisz stwora rzutem na atak, możesz wydać jedną Kość Przewagi, by spróbować sprowokować cel do zaatakowania ciebie. Dodaj Kość Przewagi do rzutu obrażeń ataku. Cel musi zdać rzut obronny Mądrości, w przeciwnym razie ma {@variantrule Disadvantage|XPHB} w rzutach na atak przeciwko celom innym niż ty do końca twojej następnej tury."
+      "Gdy trafisz stwora rzutem ataku, możesz wydać jedną Kość Przewagi, by spróbować sprowokować cel do zaatakowania ciebie. Dodaj Kość Przewagi do rzutu obrażeń ataku. Cel musi zdać rzut obronny na Mądrość, w przeciwnym razie ma {@variantrule Disadvantage|XPHB} w rzutach ataku przeciwko celom innym niż ty do końca twojej następnej tury."
     ],
     "prerequisite": "",
     "featureType": "Manewr"
@@ -807,7 +807,7 @@
   "goading-attack-phb": {
     "name": "Prowokujący Atak",
     "entries": [
-      "Gdy trafisz stwora atakiem bronią, możesz wydać jedną kość przewagi, by spróbować sprowokować cel do zaatakowania ciebie. Dodajesz kość przewagi do rzutu obrażeń ataku, a cel musi wykonać rzut obronny Mądrości. Przy nieudanym rzucie cel ma utrudnienie we wszystkich rzutach na atak przeciwko celom innym niż ty do końca twojej następnej tury."
+      "Gdy trafisz stwora atakiem bronią, możesz wydać jedną kość przewagi, by spróbować sprowokować cel do zaatakowania ciebie. Dodajesz kość przewagi do rzutu obrażeń ataku, a cel musi wykonać rzut obronny na Mądrość. Przy nieudanym rzucie cel ma utrudnienie we wszystkich rzutach ataku przeciwko celom innym niż ty do końca twojej następnej tury."
     ],
     "featureType": "Manewr"
   },
@@ -833,13 +833,13 @@
       "Raz w każdej swojej turze, gdy trafisz stwora swoim {@spell eldritch blast}, możesz przesunąć tego stwora po linii prostej o 10 stóp bliżej siebie."
     ],
     "featureType": "Inwokacja nadnaturalna",
-    "prerequisite": "niesamowity wybuch#c"
+    "prerequisite": "Upiorny Wybuch#c"
   },
   "grasping-arrow": {
     "name": "Chwytająca Strzała",
     "entries": [
-      "Gdy ta strzała trafia w cel, magia przywołania tworzy chwytające, zatrute ciernie, które owijają się wokół celu. Stwór trafiony strzałą otrzymuje dodatkowe {@damage 2d6} obrażeń trucizną, jego prędkość zmniejsza się o 10 stóp, a otrzymuje {@damage 2d6} obrażeń siecznych za pierwszym razem w każdej turze, gdy porusza się o 1 stopę lub więcej bez teleportacji. Cel lub dowolny stwór, który może go dosięgnąć, może użyć swojej akcji, by usunąć ciernie udanym testem Siły ({@skill Athletics}) przeciwko twojej CT Arkanicznego Strzału. W przeciwnym razie ciernie utrzymują się przez 1 minutę lub do czasu, gdy ponownie użyjesz tej opcji.",
-      "Zarówno obrażenia trucizną, jak i sieczne wzrastają do {@damage 4d6}, gdy osiągniesz 18. poziom w tej klasie."
+      "Gdy ta strzała trafia w cel, magia przywołania tworzy chwytające, zatrute ciernie, które owijają się wokół celu. Stwór trafiony strzałą otrzymuje dodatkowe {@damage 2d6} obrażeń od trucizny, jego prędkość zmniejsza się o 10 stóp, a otrzymuje {@damage 2d6} obrażeń siecznych za pierwszym razem w każdej turze, gdy porusza się o 1 stopę lub więcej bez teleportacji. Cel lub dowolny stwór, który może go dosięgnąć, może użyć swojej akcji, by usunąć ciernie udanym testem Siły ({@skill Athletics}) przeciwko twojej CT Arkanicznego Strzału. W przeciwnym razie ciernie utrzymują się przez 1 minutę lub do czasu, gdy ponownie użyjesz tej opcji.",
+      "Zarówno obrażenia od trucizny, jak i sieczne wzrastają do {@damage 4d6}, gdy osiągniesz 18. poziom w tej klasie."
     ],
     "featureType": "AS",
     "prerequisite": ""
@@ -878,7 +878,7 @@
   "hill-rune": {
     "name": "Runa Wzgórz",
     "entries": [
-      "Magia tej runy obdarza odpornością przywodzącą na myśl olbrzyma wzgórz. Nosząc lub trzymając przedmiot naznaczony tą runą, masz przewagę w rzutach obronnych przeciwko zostaniu {@condition poisoned} i posiadasz odporność na obrażenia trucizną.",
+      "Magia tej runy obdarza odpornością przywodzącą na myśl olbrzyma wzgórz. Nosząc lub trzymając przedmiot naznaczony tą runą, masz przewagę w rzutach obronnych przeciwko zostaniu {@condition poisoned} i posiadasz odporność na obrażenia od trucizny.",
       "Dodatkowo możesz przywołać runę jako akcję dodatkową, zyskując odporność na obrażenia obuchowe, kłujące i sieczne na 1 minutę. Gdy raz przywołasz tę runę, nie możesz zrobić tego ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
     ],
     "prerequisite": "",
@@ -942,16 +942,16 @@
           },
           {
             "type": "entries",
-            "name": "Obrażenia Nekrotyczne lub Promieniste",
+            "name": "Obrażenia nekrotyczne lub Promieniste",
             "entries": [
-              "Za każdym razem, gdy zwierzak zadaje obrażenia Obuchowe, Kłujące lub Sieczne, możesz sprawić, że zada zamiast tego obrażenia Nekrotyczne lub Promieniste."
+              "Za każdym razem, gdy zwierzak zadaje obrażenia obuchowe, Kłujące lub Sieczne, możesz sprawić, że zada zamiast tego obrażenia nekrotyczne lub Promieniste."
             ]
           },
           {
             "type": "entries",
             "name": "Twoja CT Rzutu Obronnego",
             "entries": [
-              "Jeśli zwierzak zmusza stwora do wykonania rzutu obronnego, używa twojej CT rzutu obronnego zaklęć."
+              "Jeśli zwierzak zmusza stwora do wykonania rzutu obronnego, używa twojej ST rzutu obronnego zaklęć."
             ]
           },
           {
@@ -977,7 +977,7 @@
           "Zwierzak zyskuje albo prędkość lotu, albo prędkość pływania (twój wybór) wynoszącą 40 stóp.",
           "Jako akcję dodatkową możesz rozkazać zwierzakowi podjąć akcję {@action Attack}.",
           "Ataki bronią zwierzaka są uznawane za magiczne dla celów pokonywania immunitetu i odporności na niemagiczne ataki.",
-          "Jeśli zwierzak zmusza stwora do wykonania rzutu obronnego, używa twojej CT rzutu obronnego zaklęć.",
+          "Jeśli zwierzak zmusza stwora do wykonania rzutu obronnego, używa twojej ST rzutu obronnego zaklęć.",
           "Gdy zwierzak otrzymuje obrażenia, możesz użyć reakcji, by dać mu odporność na te obrażenia."
         ]
       }
@@ -991,7 +991,7 @@
       "Raz w każdej swojej turze, gdy trafisz stwora swoim {@spell eldritch blast}, możesz zmniejszyć prędkość tego stwora o 10 stóp do końca swojej następnej tury."
     ],
     "featureType": "Inwokacja nadnaturalna",
-    "prerequisite": "niesamowity wybuch#c"
+    "prerequisite": "Upiorny Wybuch#c"
   },
   "lessons-of-the-first-ones": {
     "name": "Lekcje Pierwszych",
@@ -1002,7 +1002,7 @@
         "entries": [
           {
             "type": "entries",
-            "name": "Powtarzalna",
+            "name": "Powtarzalny",
             "entries": [
               "Możesz zdobyć tę inwokację więcej niż raz. Za każdym razem wybierz inną cechę Pochodzenia."
             ]
@@ -1016,7 +1016,7 @@
   "lifedrinker": {
     "name": "Pożeracz Życia",
     "entries": [
-      "Raz na turę, gdy trafisz stwora swoją bronią paktu, możesz zadać dodatkowe {@damage 1d6} obrażeń Nekrotycznych, Psychicznych lub Blaskiem (twój wybór) temu stworowi i możesz wydać jedną ze swoich {@variantrule Hit Point Dice|XPHB}, by ją rzucić i odzyskać liczbę {@variantrule Hit Points|XPHB} równą wynikowi plus twój modyfikator Kondycji (minimum 1 {@variantrule Hit Points|XPHB|Punkt Wytrzymałości})."
+      "Raz na turę, gdy trafisz stwora swoją bronią paktu, możesz zadać dodatkowe {@damage 1d6} obrażeń nekrotycznych, Psychicznych lub Blaskiem (twój wybór) temu stworowi i możesz wydać jedną ze swoich {@variantrule Hit Point Dice|XPHB}, by ją rzucić i odzyskać liczbę {@variantrule Hit Points|XPHB} równą wynikowi plus twój modyfikator Kondycji (minimum 1 {@variantrule Hit Points|XPHB|Punkt Wytrzymałości})."
     ],
     "prerequisite": "",
     "featureType": "Inwokacja nadnaturalna"
@@ -1045,7 +1045,7 @@
     "featureType": "Manewr"
   },
   "maddening-hex": {
-    "name": "Szalejąca Klątwa",
+    "name": "Szalejący Urok",
     "entries": [
       "Jako akcję dodatkową wywołujesz psychiczne zaburzenie wokół celu przeklętego twoim zaklęciem {@spell hex} lub cechą czarownika, taką jak Klątwa Ostrza Sześcioostrza lub Znak Złej Wróżby. Gdy to robisz, zadajesz obrażenia psychiczne przeklętemu celowi oraz każdemu wybranemu przez ciebie widocznemu stworowi w promieniu 5 stóp od niego. Obrażenia psychiczne są równe twojemu modyfikatorowi Charyzmy (minimum 1 obrażenie). Aby użyć tej inwokacji, musisz widzieć przeklęty cel, a on musi znajdować się w promieniu 30 stóp od ciebie."
     ],
@@ -1055,7 +1055,7 @@
   "maneuvering-attack": {
     "name": "Manewrujący Atak",
     "entries": [
-      "Gdy trafisz stwora rzutem na atak, możesz wydać jedną Kość Przewagi, by przemanewrować jednego z twoich towarzyszy w inną pozycję. Dodaj wynik rzutu Kością Przewagi do rzutu obrażeń ataku i wybierz chętny stwór, który cię widzi lub słyszy. Ten stwór może użyć swojej {@variantrule Reaction|XPHB}, by poruszyć się o połowę swojej {@variantrule Speed|XPHB}, nie prowokując {@action Opportunity Attack|XPHB} od celu twojego ataku."
+      "Gdy trafisz stwora rzutem ataku, możesz wydać jedną Kość Przewagi, by przemanewrować jednego z twoich towarzyszy w inną pozycję. Dodaj wynik rzutu Kością Przewagi do rzutu obrażeń ataku i wybierz chętny stwór, który cię widzi lub słyszy. Ten stwór może użyć swojej {@variantrule Reaction|XPHB}, by poruszyć się o połowę swojej {@variantrule Speed|XPHB}, nie prowokując {@action Opportunity Attack|XPHB} od celu twojego ataku."
     ],
     "prerequisite": "",
     "featureType": "Manewr"
@@ -1100,7 +1100,7 @@
   "menacing-attack": {
     "name": "Groźny Atak",
     "entries": [
-      "Gdy trafisz stwora rzutem na atak, możesz wydać jedną Kość Przewagi, by spróbować przestraszyć cel. Dodaj Kość Przewagi do rzutu obrażeń ataku. Cel musi zdać rzut obronny Mądrości, w przeciwnym razie uzyskuje stan {@condition Frightened|XPHB} do końca twojej następnej tury."
+      "Gdy trafisz stwora rzutem ataku, możesz wydać jedną Kość Przewagi, by spróbować przestraszyć cel. Dodaj Kość Przewagi do rzutu obrażeń ataku. Cel musi zdać rzut obronny na Mądrość, w przeciwnym razie uzyskuje stan {@condition Frightened|XPHB} do końca twojej następnej tury."
     ],
     "prerequisite": "",
     "featureType": "Manewr"
@@ -1108,14 +1108,14 @@
   "menacing-attack-phb": {
     "name": "Groźny Atak",
     "entries": [
-      "Gdy trafisz stwora atakiem bronią, możesz wydać jedną kość przewagi, by spróbować przestraszyć cel. Dodajesz kość przewagi do rzutu obrażeń ataku, a cel musi wykonać rzut obronny Mądrości. Przy nieudanym rzucie jest {@condition frightened} tobą do końca twojej następnej tury."
+      "Gdy trafisz stwora atakiem bronią, możesz wydać jedną kość przewagi, by spróbować przestraszyć cel. Dodajesz kość przewagi do rzutu obrażeń ataku, a cel musi wykonać rzut obronny na Mądrość. Przy nieudanym rzucie jest {@condition frightened} tobą do końca twojej następnej tury."
     ],
     "featureType": "Manewr"
   },
   "mind-sharpener": {
     "name": "Wyostrzacz Umysłu",
     "entries": [
-      "Naznaczony przedmiot może wysłać impuls do noszącego, by naostrzyć jego umysł. Przedmiot ma 4 ładunki. Gdy noszący nie zda rzutu obronnego Kondycji, by utrzymać {@status concentration} na zaklęciu, może użyć reakcji, by wydać 1 ładunek przedmiotu i zamiast tego zdać rzut. Przedmiot odzyskuje {@dice 1d4} wydanych ładunków codziennie o świcie."
+      "Naznaczony przedmiot może wysłać impuls do noszącego, by naostrzyć jego umysł. Przedmiot ma 4 ładunki. Gdy noszący nie zda rzutu obronnego na Kondycję, by utrzymać {@status concentration} na zaklęciu, może użyć reakcji, by wydać 1 ładunek przedmiotu i zamiast tego zdać rzut. Przedmiot odzyskuje {@dice 1d4} wydanych ładunków codziennie o świcie."
     ],
     "prerequisite": "",
     "featureType": "Infuzja artificera"
@@ -1170,7 +1170,7 @@
   "one-with-shadows-phb": {
     "name": "Jedność z Cieniami",
     "entries": [
-      "Gdy jesteś w obszarze półmroku lub ciemności, możesz użyć akcji, by stać się {@condition invisible}, dopóki się nie poruszysz lub nie podejmiesz akcji bądź reakcji."
+      "Gdy jesteś w obszarze półmroku lub ciemności, możesz użyć akcji, by stać się {@condition invisible||niewidzialnym}, dopóki się nie poruszysz lub nie podejmiesz akcji bądź reakcji."
     ],
     "featureType": "Inwokacja nadnaturalna"
   },
@@ -1193,7 +1193,7 @@
     "name": "Pakt Ostrza",
     "entries": [
       "Jako {@variantrule Bonus Action|XPHB}, możesz przyzwać broń paktu w swojej dłoni - wybraną przez ciebie prostą lub wojskową broń do walki wręcz, z którą się wiążesz - lub stworzyć więź z magiczną bronią, której dotykasz; nie możesz związać się z magiczną bronią, jeśli ktoś inny jest z nią dostrojony lub inny Czarownik jest z nią związany. Dopóki więź trwa, masz biegłość w tej broni i możesz jej używać jako {@variantrule Spellcasting Focus|XPHB}.",
-      "Za każdym razem, gdy atakujesz związaną bronią, możesz użyć modyfikatora Charyzmy do rzutów na atak i obrażenia zamiast Siły lub Zręczności; oraz możesz sprawić, że broń zadaje obrażenia Nekrotyczne, Psychiczne lub Promieniste, bądź swój normalny typ obrażeń.",
+      "Za każdym razem, gdy atakujesz związaną bronią, możesz użyć modyfikatora Charyzmy do rzutów na atak i obrażenia zamiast Siły lub Zręczności; oraz możesz sprawić, że broń zadaje obrażenia nekrotyczne, Psychiczne lub Promieniste, bądź swój normalny typ obrażeń.",
       "Twoja więź z bronią kończy się, jeśli ponownie użyjesz {@variantrule Bonus Action|XPHB} tej cechy, jeśli broń znajdzie się dalej niż 5 stóp od ciebie przez 1 minutę lub dłużej, lub jeśli umrzesz. Przyzwana broń znika, gdy więź się kończy."
     ],
     "prerequisite": "",
@@ -1230,14 +1230,14 @@
   "pact-of-the-talisman": {
     "name": "Pakt Talizmanu",
     "entries": [
-      "Twój patron daje ci amulet, talizman, który może pomóc noszącemu, gdy potrzeba jest wielka. Gdy noszący nie zda testu zdolności, może dodać {@dice d4} do rzutu, potencjalnie zamieniając rzut w sukces. Z tej korzyści można skorzystać liczbę razy równą twojej premii biegłości, a wszystkie wydane użycia odnawiają się, gdy kończysz długi odpoczynek.",
+      "Twój patron daje ci amulet, talizman, który może pomóc noszącemu, gdy potrzeba jest wielka. Gdy noszący nie zda testu cechy, może dodać {@dice d4} do rzutu, potencjalnie zamieniając rzut w sukces. Z tej korzyści można skorzystać liczbę razy równą twojej premii biegłości, a wszystkie wydane użycia odnawiają się, gdy kończysz długi odpoczynek.",
       "Jeśli zgubisz talizman, możesz odprawić godzinną ceremonię, by otrzymać zamiennik od swojego patrona. Tę ceremonię można odprawić podczas krótkiego lub długiego odpoczynku, a niszczy ona poprzedni amulet. Talizman zamienia się w popiół, gdy umierasz."
     ],
     "prerequisite": "",
     "featureType": "Dar paktu"
   },
   "pact-of-the-tome": {
-    "name": "Pakt Tomu",
+    "name": "Pakt Księgi",
     "entries": [
       "Splatając pasma cienia, przyzywasz w dłoni księgę pod koniec {@variantrule Short Rest|XPHB|Krótkiego} lub {@variantrule Long Rest|XPHB}. Ta Księga Cieni (ty określasz jej wygląd) zawiera mroczną magię, do której tylko ty masz dostęp, dając ci poniższe korzyści. Księga znika, jeśli przyzwiesz inną księgę dzięki tej cesze lub jeśli umrzesz.",
       {
@@ -1245,9 +1245,9 @@
         "entries": [
           {
             "type": "entries",
-            "name": "Zaklęcia Proste i Rytuały",
+            "name": "Sztuczki i Rytuały",
             "entries": [
-              "Gdy księga się pojawia, wybierz trzy {@filter zaklęcia proste|spells|level=0} i wybierz dwa {@filter zaklęcia 1. poziomu|spells|level=1|components & miscellaneous=ritual} posiadające znacznik {@variantrule Ritual|XPHB}. Zaklęcia mogą pochodzić z dowolnej listy zaklęć jakiejkolwiek klasy i muszą być zaklęciami, których jeszcze nie masz przygotowanych. Gdy masz księgę przy sobie, wybrane zaklęcia są dla ciebie przygotowane i funkcjonują jako zaklęcia Czarownika."
+              "Gdy księga się pojawia, wybierz trzy {@filter sztuczki|spells|level=0} i wybierz dwa {@filter zaklęcia 1. poziomu|spells|level=1|components & miscellaneous=ritual} posiadające znacznik {@variantrule Ritual|XPHB}. Zaklęcia mogą pochodzić z dowolnej listy zaklęć jakiejkolwiek klasy i muszą być zaklęciami, których jeszcze nie masz przygotowanych. Gdy masz księgę przy sobie, wybrane zaklęcia są dla ciebie przygotowane i funkcjonują jako zaklęcia Czarownika."
             ]
           },
           {
@@ -1264,16 +1264,16 @@
     "featureType": "Inwokacja nadnaturalna"
   },
   "pact-of-the-tome-phb": {
-    "name": "Pakt Tomu",
+    "name": "Pakt Księgi",
     "entries": [
-      "Twój patron daje ci grimuar zwany Księgą Cieni. Gdy zdobywasz tę cechę, wybierz trzy {@filter zaklęcia proste|spells|level=0} z dowolnej listy zaklęć jakiejkolwiek klasy. Zaklęcia proste nie muszą pochodzić z tej samej listy. Gdy masz księgę przy sobie, możesz rzucać te zaklęcia proste dowolną liczbę razy. Nie liczą się do liczby znanych ci zaklęć prostych. Każde zaklęcie proste, które rzucasz dzięki tej cesze, uznawane jest za twoje zaklęcie proste czarownika. Jeśli zgubisz swoją Księgę Cieni, możesz odprawić godzinną ceremonię, by otrzymać zamiennik od swojego patrona. Tę ceremonię można odprawić podczas krótkiego lub długiego odpoczynku, a niszczy ona poprzednią księgę. Księga zamienia się w popiół, gdy umierasz."
+      "Twój patron daje ci grimuar zwany Księgą Cieni. Gdy zdobywasz tę cechę, wybierz trzy {@filter sztuczki|spells|level=0} z dowolnej listy zaklęć jakiejkolwiek klasy. Sztuczki nie muszą pochodzić z tej samej listy. Gdy masz księgę przy sobie, możesz rzucać te sztuczki dowolną liczbę razy. Nie liczą się do liczby znanych ci sztuczek. Każde sztuczka, które rzucasz dzięki tej cesze, uznawane jest za twoje sztuczka czarownika. Jeśli zgubisz swoją Księgę Cieni, możesz odprawić godzinną ceremonię, by otrzymać zamiennik od swojego patrona. Tę ceremonię można odprawić podczas krótkiego lub długiego odpoczynku, a niszczy ona poprzednią księgę. Księga zamienia się w popiół, gdy umierasz."
     ],
     "featureType": "Dar paktu"
   },
   "parry": {
     "name": "Parowanie",
     "entries": [
-      "Gdy inny stwór zadaje ci obrażenia rzutem na atak w walce wręcz, możesz podjąć {@variantrule Reaction|XPHB} i wydać jedną Kość Przewagi, by zmniejszyć obrażenia o liczbę wyrzuconą na Kości Przewagi plus twój modyfikator Siły lub Zręczności (twój wybór)."
+      "Gdy inny stwór zadaje ci obrażenia rzutem ataku w walce wręcz, możesz podjąć {@variantrule Reaction|XPHB} i wydać jedną Kość Przewagi, by zmniejszyć obrażenia o liczbę wyrzuconą na Kości Przewagi plus twój modyfikator Siły lub Zręczności (twój wybór)."
     ],
     "prerequisite": "",
     "featureType": "Manewr"
@@ -1288,7 +1288,7 @@
   "piercing-arrow": {
     "name": "Przeszywająca Strzała",
     "entries": [
-      "Używasz magii transmutacji, by nadać swojej strzale eteryczną właściwość. Gdy używasz tej opcji, nie wykonujesz rzutu na atak. Zamiast tego strzała leci naprzód po linii o szerokości 1 stopy i długości 30 stóp, po czym znika. Strzała przechodzi nieszkodliwie przez przedmioty, ignorując osłonę. Każdy stwór w tej linii musi wykonać rzut obronny Zręczności. Przy nieudanym rzucie stwór otrzymuje obrażenia, jakby został trafiony strzałą, plus dodatkowe {@damage 1d6} obrażeń kłutych. Przy udanym rzucie cel otrzymuje połowę tych obrażeń.",
+      "Używasz magii transmutacji, by nadać swojej strzale eteryczną właściwość. Gdy używasz tej opcji, nie wykonujesz rzutu ataku. Zamiast tego strzała leci naprzód po linii o szerokości 1 stopy i długości 30 stóp, po czym znika. Strzała przechodzi nieszkodliwie przez przedmioty, ignorując osłonę. Każdy stwór w tej linii musi wykonać rzut obronny na Zręczność. Przy nieudanym rzucie stwór otrzymuje obrażenia, jakby został trafiony strzałą, plus dodatkowe {@damage 1d6} obrażeń kłutych. Przy udanym rzucie cel otrzymuje połowę tych obrażeń.",
       "Obrażenia kłute wzrastają do {@damage 2d6}, gdy osiągniesz 18. poziom w tej klasie."
     ],
     "featureType": "AS",
@@ -1297,7 +1297,7 @@
   "precision-attack": {
     "name": "Precyzyjny Atak",
     "entries": [
-      "Gdy chybisz rzutem na atak, możesz wydać jedną Kość Przewagi, rzucić nią i dodać ją do rzutu na atak, potencjalnie sprawiając, że atak trafi."
+      "Gdy chybisz rzutem ataku, możesz wydać jedną Kość Przewagi, rzucić nią i dodać ją do rzutu ataku, potencjalnie sprawiając, że atak trafi."
     ],
     "prerequisite": "",
     "featureType": "Manewr"
@@ -1305,7 +1305,7 @@
   "precision-attack-phb": {
     "name": "Precyzyjny Atak",
     "entries": [
-      "Gdy wykonujesz rzut na atak bronią przeciwko stworowi, możesz wydać jedną kość przewagi, by dodać ją do rzutu. Możesz użyć tego manewru przed lub po wykonaniu rzutu na atak, ale przed zastosowaniem jakichkolwiek efektów ataku."
+      "Gdy wykonujesz rzut ataku bronią przeciwko stworowi, możesz wydać jedną kość przewagi, by dodać ją do rzutu. Możesz użyć tego manewru przed lub po wykonaniu rzutu ataku, ale przed zastosowaniem jakichkolwiek efektów ataku."
     ],
     "featureType": "Manewr"
   },
@@ -1328,7 +1328,7 @@
   "protection": {
     "name": "Ochrona",
     "entries": [
-      "Gdy widoczny przez ciebie stwór atakuje cel inny niż ty, znajdujący się w promieniu 5 stóp od ciebie, możesz użyć reakcji, by nałożyć utrudnienie na rzut na atak. Musisz władać tarczą."
+      "Gdy widoczny przez ciebie stwór atakuje cel inny niż ty, znajdujący się w promieniu 5 stóp od ciebie, możesz użyć reakcji, by nałożyć utrudnienie na rzut ataku. Musisz władać tarczą."
     ],
     "prerequisite": "",
     "featureType": "Styl walki, FS:P"
@@ -1344,7 +1344,7 @@
   "pushing-attack": {
     "name": "Odpychający Atak",
     "entries": [
-      "Gdy trafisz stwora rzutem na atak bronią lub {@variantrule Unarmed Strike|XPHB}, możesz wydać jedną Kość Przewagi, by spróbować odepchnąć cel. Dodaj Kość Przewagi do rzutu obrażeń ataku. Jeśli cel jest Duży lub mniejszy, musi zdać rzut obronny Siły lub zostać odepchnięty na odległość do 15 stóp bezpośrednio od ciebie."
+      "Gdy trafisz stwora rzutem ataku bronią lub {@variantrule Unarmed Strike|XPHB}, możesz wydać jedną Kość Przewagi, by spróbować odepchnąć cel. Dodaj Kość Przewagi do rzutu obrażeń ataku. Jeśli cel jest Duży lub mniejszy, musi zdać rzut obronny na Siłę lub zostać odepchnięty na odległość do 15 stóp bezpośrednio od ciebie."
     ],
     "prerequisite": "",
     "featureType": "Manewr"
@@ -1352,7 +1352,7 @@
   "pushing-attack-phb": {
     "name": "Odpychający Atak",
     "entries": [
-      "Gdy trafisz stwora atakiem bronią, możesz wydać jedną kość przewagi, by spróbować odepchnąć cel. Dodajesz kość przewagi do rzutu obrażeń ataku, a jeśli cel jest Duży lub mniejszy, musi wykonać rzut obronny Siły. Przy nieudanym rzucie odpychasz cel na odległość do 15 stóp od siebie."
+      "Gdy trafisz stwora atakiem bronią, możesz wydać jedną kość przewagi, by spróbować odepchnąć cel. Dodajesz kość przewagi do rzutu obrażeń ataku, a jeśli cel jest Duży lub mniejszy, musi wykonać rzut obronny na Siłę. Przy nieudanym rzucie odpychasz cel na odległość do 15 stóp od siebie."
     ],
     "featureType": "Manewr"
   },
@@ -1383,7 +1383,7 @@
     "name": "Świetlista Broń",
     "entries": [
       "Ta magiczna broń daje premię +1 do rzutów na atak i obrażenia wykonywanych nią. Trzymając ją, władający może użyć akcji dodatkowej, by sprawić, że rzuca jasne światło w promieniu 30 stóp i półmrok w dodatkowym promieniu 30 stóp. Władający może zgasić światło jako akcję dodatkową.",
-      "Broń ma 4 ładunki. Jako reakcję natychmiast po trafieniu atakiem władający może wydać 1 ładunek, by sprawić, że atakujący zostanie {@condition blinded} do końca swojej następnej tury, chyba że atakujący zda rzut obronny Kondycji przeciwko twojej CT rzutu obronnego zaklęć. Broń odzyskuje {@dice 1d4} wydanych ładunków codziennie o świcie."
+      "Broń ma 4 ładunki. Jako reakcję natychmiast po trafieniu atakiem władający może wydać 1 ładunek, by sprawić, że atakujący zostanie {@condition blinded} do końca swojej następnej tury, chyba że atakujący zda rzut obronny na Kondycję przeciwko twojej ST rzutu obronnego zaklęć. Broń odzyskuje {@dice 1d4} wydanych ładunków codziennie o świcie."
     ],
     "prerequisite": "",
     "featureType": "Infuzja artificera"
@@ -1429,7 +1429,7 @@
     "prerequisite": ""
   },
   "relentless-hex": {
-    "name": "Nieustępliwa Klątwa",
+    "name": "Nieustępliwy Urok",
     "entries": [
       "Twoja klątwa tworzy tymczasową więź między tobą a twoim celem. Jako akcję dodatkową możesz magicznie teleportować się na odległość do 30 stóp do wolnej, widocznej przez ciebie przestrzeni w promieniu 5 stóp od celu przeklętego twoim zaklęciem {@spell hex} lub cechą czarownika, taką jak Klątwa Ostrza Sześcioostrza lub Znak Złej Wróżby. By teleportować się w ten sposób, musisz widzieć przeklęty cel."
     ],
@@ -1448,15 +1448,15 @@
   "repelling-blast": {
     "name": "Odpychający Wybuch",
     "entries": [
-      "Wybierz jedno ze znanych ci {@filter Zaklęć Prostych Czarownika|spells|level=0|class=Warlock|spell attack=m;r;o}, które wymaga rzutu na atak. Gdy trafisz Dużego lub mniejszego stwora tym zaklęciem prostym, możesz odepchnąć stwora na odległość do 10 stóp po linii prostej od siebie.",
+      "Wybierz jedno ze znanych ci {@filter Sztuczek Czarownika|spells|level=0|class=Warlock|spell attack=m;r;o}, które wymaga rzutu ataku. Gdy trafisz Dużego lub mniejszego stwora tym sztuczką, możesz odepchnąć stwora na odległość do 10 stóp po linii prostej od siebie.",
       {
         "type": "entries",
         "entries": [
           {
             "type": "entries",
-            "name": "Powtarzalna",
+            "name": "Powtarzalny",
             "entries": [
-              "Możesz zdobyć tę inwokację więcej niż raz. Za każdym razem wybierz inne kwalifikujące się zaklęcie proste."
+              "Możesz zdobyć tę inwokację więcej niż raz. Za każdym razem wybierz inne kwalifikujące się sztuczka."
             ]
           }
         ]
@@ -1477,7 +1477,7 @@
     "name": "Replikacja Magicznego Przedmiotu",
     "entries": [
       "Dzięki tej infuzji replikujesz konkretny magiczny przedmiot. Możesz nauczyć się tej infuzji wielokrotnie; za każdym razem wybierz magiczny przedmiot, który możesz nią stworzyć, spośród poniższych tabel Przedmiotów do Replikacji. Tytuł tabeli mówi, na jakim poziomie w klasie musisz być, by wybrać z niej przedmiot. Alternatywnie możesz wybrać magiczny przedmiot spośród {@filter zwykłych magicznych przedmiotów|items|type=!potion;!scroll|rarity=wspólny} w grze, z wyłączeniem mikstur i zwojów.",
-      "W tabelach wpis przedmiotu informuje, czy przedmiot wymaga dostrojenia. Zobacz opis przedmiotu w {@book Dungeon Master's Guide|DMG|Podręczniku Mistrza Podziemi}, by dowiedzieć się więcej, w tym o rodzaju obiektu potrzebnego do jego wykonania.",
+      "W tabelach wpis przedmiotu informuje, czy przedmiot wymaga dostrojenia. Zobacz opis przedmiotu w {@book Przewodniku Mistrza Podziemi|DMG}, by dowiedzieć się więcej, w tym o rodzaju obiektu potrzebnego do jego wykonania.",
       {
         "type": "table",
         "caption": "Przedmioty do Replikacji (2. poziom Artificera)",
@@ -1663,7 +1663,7 @@
             "Tak"
           ],
           [
-            "{@item Ventilating lungs|ERLW} (opisane w {@book chapter 5|ERLW|13})",
+            "{@item Ventilating lungs|ERLW} (opisane w {@book rozdziale 5|ERLW|13})",
             "Tak"
           ],
           [
@@ -1689,7 +1689,7 @@
             "Tak"
           ],
           [
-            "{@item Arcane propulsion arm|ERLW} (opisane w {@book chapter 5|ERLW|13})",
+            "{@item Arcane propulsion arm|ERLW} (opisane w {@book rozdziale 5|ERLW|13})",
             "Tak"
           ],
           [
@@ -1778,7 +1778,7 @@
   "riposte": {
     "name": "Riposta",
     "entries": [
-      "Gdy stwór chybia cię rzutem na atak w walce wręcz, możesz podjąć {@variantrule Reaction|XPHB} i wydać jedną Kość Przewagi, by wykonać rzut na atak w walce wręcz bronią lub {@variantrule Unarmed Strike|XPHB} przeciwko temu stworowi. Jeśli trafisz, dodaj Kość Przewagi do obrażeń ataku."
+      "Gdy stwór chybia cię rzutem ataku w walce wręcz, możesz podjąć {@variantrule Reaction|XPHB} i wydać jedną Kość Przewagi, by wykonać rzut ataku w walce wręcz bronią lub {@variantrule Unarmed Strike|XPHB} przeciwko temu stworowi. Jeśli trafisz, dodaj Kość Przewagi do obrażeń ataku."
     ],
     "prerequisite": "",
     "featureType": "Manewr"
@@ -1817,7 +1817,7 @@
   "seeking-arrow": {
     "name": "Poszukująca Strzała",
     "entries": [
-      "Używając magii wróżbiarstwa, dajesz swojej strzale zdolność wyszukiwania celu. Gdy używasz tej opcji, nie wykonujesz rzutu na atak. Zamiast tego wybierz jeden stwór, którego widziałeś w ciągu ostatniej minuty. Strzała leci w kierunku tego stwora, omijając w razie potrzeby rogi i ignorując {@quickref Cover||trzy czwarte osłony||three-quarters cover} oraz {@quickref Cover||połowiczną osłonę||half cover}. Jeśli cel znajduje się w zasięgu broni i istnieje wystarczająco duża droga dla strzały, by dotrzeć do celu, cel musi wykonać rzut obronny Zręczności. W przeciwnym razie strzała znika po przebyciu maksymalnego dystansu. Przy nieudanym rzucie cel otrzymuje obrażenia, jakby został trafiony strzałą, plus dodatkowe {@damage 1d6} obrażeń od mocy, a ty poznajesz obecne położenie celu. Przy udanym rzucie cel otrzymuje połowę tych obrażeń, a ty nie poznajesz jego położenia.",
+      "Używając magii wróżbiarstwa, dajesz swojej strzale zdolność wyszukiwania celu. Gdy używasz tej opcji, nie wykonujesz rzutu ataku. Zamiast tego wybierz jeden stwór, którego widziałeś w ciągu ostatniej minuty. Strzała leci w kierunku tego stwora, omijając w razie potrzeby rogi i ignorując {@quickref Cover||3||trzy czwarte osłony} oraz {@quickref Cover||3||połowiczną osłonę}. Jeśli cel znajduje się w zasięgu broni i istnieje wystarczająco duża droga dla strzały, by dotrzeć do celu, cel musi wykonać rzut obronny na Zręczność. W przeciwnym razie strzała znika po przebyciu maksymalnego dystansu. Przy nieudanym rzucie cel otrzymuje obrażenia, jakby został trafiony strzałą, plus dodatkowe {@damage 1d6} obrażeń od mocy, a ty poznajesz obecne położenie celu. Przy udanym rzucie cel otrzymuje połowę tych obrażeń, a ty nie poznajesz jego położenia.",
       "Obrażenia od mocy wzrastają do {@damage 2d6}, gdy osiągniesz 18. poziom w tej klasie."
     ],
     "featureType": "AS",
@@ -1826,7 +1826,7 @@
   "seeking-spell": {
     "name": "Poszukujące Zaklęcie",
     "entries": [
-      "Jeśli wykonujesz rzut na atak zaklęciem i chybisz, możesz wydać 1 Punkt Czarodziejstwa, by przerzucić {@dice d20}, i musisz użyć nowego wyniku.",
+      "Jeśli wykonujesz rzut ataku zaklęciem i chybisz, możesz wydać 1 Punkt Czarodziejstwa, by przerzucić {@dice d20}, i musisz użyć nowego wyniku.",
       "Możesz użyć Poszukującego Zaklęcia, nawet jeśli użyłeś już innej opcji Metamagii podczas rzucania tego zaklęcia."
     ],
     "prerequisite": "",
@@ -1835,7 +1835,7 @@
   "seeking-spell-tce": {
     "name": "Poszukujące Zaklęcie",
     "entries": [
-      "Jeśli wykonujesz rzut na atak zaklęciem i chybisz, możesz wydać 2 punkty czarodziejstwa, by przerzucić {@dice d20}, i musisz użyć nowego wyniku.",
+      "Jeśli wykonujesz rzut ataku zaklęciem i chybisz, możesz wydać 2 punkty czarodziejstwa, by przerzucić {@dice d20}, i musisz użyć nowego wyniku.",
       "Możesz użyć Poszukującego Zaklęcia, nawet jeśli użyłeś już innej opcji Metamagii podczas rzucania tego zaklęcia."
     ],
     "featureType": "Metamagia"
@@ -1843,7 +1843,7 @@
   "shadow-arrow": {
     "name": "Cienista Strzała",
     "entries": [
-      "Wplatasz magię iluzji w swoją strzałę, przesłaniając cieniami wzrok wroga. Stwór trafiony strzałą otrzymuje dodatkowe {@damage 2d6} obrażeń psychicznych i musi zdać rzut obronny Mądrości, w przeciwnym razie nie widzi niczego dalej niż 5 stóp do początku twojej następnej tury.",
+      "Wplatasz magię iluzji w swoją strzałę, przesłaniając cieniami wzrok wroga. Stwór trafiony strzałą otrzymuje dodatkowe {@damage 2d6} obrażeń psychicznych i musi zdać rzut obronny na Mądrość, w przeciwnym razie nie widzi niczego dalej niż 5 stóp do początku twojej następnej tury.",
       "Obrażenia psychiczne wzrastają do {@damage 4d6}, gdy osiągniesz 18. poziom w tej klasie."
     ],
     "featureType": "AS",
@@ -1885,7 +1885,7 @@
     "name": "Runa Kamienia",
     "entries": [
       "Magia tej runy kanalizuje roztropność kojarzoną z olbrzymami kamienia. Nosząc lub trzymając przedmiot naznaczony tą runą, masz przewagę w testach Mądrości ({@skill Insight}) i posiadasz {@sense darkvision} na odległość do 120 stóp.",
-      "Dodatkowo, gdy istota, którą widzisz, zakończy swoją turę w promieniu 30 stóp od ciebie, możesz użyć swojej reakcji, aby przywołać runę i zmusić tę istotę do wykonania rzutu obronnego na Mądrość.Jeśli rzut obronny się nie powiedzie, stworzenie będzie przez ciebie {@condition charmed} na 1 minutę.Podczas {@condition charmed} w ten sposób istota ma prędkość 0 i jest {@condition incapacitated}, popadając w senne odrętwienie.Stworzenie powtarza rzut obronny na koniec każdej swojej tury, kończąc efekt sukcesem.Gdy raz przywołasz tę runę, nie możesz tego zrobić ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
+      "Dodatkowo, gdy istota, którą widzisz, zakończy swoją turę w promieniu 30 stóp od ciebie, możesz użyć swojej reakcji, aby przywołać runę i zmusić tę istotę do wykonania rzutu obronnego na Mądrość. Jeśli rzut obronny się nie powiedzie, stworzenie będzie przez ciebie {@condition charmed} na 1 minutę. Podczas {@condition charmed} w ten sposób istota ma prędkość 0 i jest {@condition incapacitated}, popadając w senne odrętwienie. Stworzenie powtarza rzut obronny na koniec każdej swojej tury, kończąc efekt sukcesem. Gdy raz przywołasz tę runę, nie możesz tego zrobić ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
     ],
     "prerequisite": "",
     "featureType": "Runa"
@@ -1894,7 +1894,7 @@
     "name": "Runa Burzy",
     "entries": [
       "Używając tej runy, możesz dostrzec przyszłość jak jasnowidz olbrzymów burzy. Nosząc lub trzymając przedmiot naznaczony tą runą, masz przewagę w testach Inteligencji ({@skill Arcana}) i nie możesz zostać {@status surprised}, dopóki nie jesteś {@condition incapacitated}.",
-      "Dodatkowo możesz przywołać runę jako akcję dodatkową, by wejść w prorocze stan na 1 minutę lub dopóki nie staniesz się {@condition incapacitated}. Dopóki ten stan trwa, gdy ty lub widoczny przez ciebie stwór w promieniu 60 stóp wykonuje rzut na atak, rzut obronny lub test zdolności, możesz użyć reakcji, by sprawić, że rzut ma przewagę lub utrudnienie. Gdy raz przywołasz tę runę, nie możesz zrobić tego ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
+      "Dodatkowo możesz przywołać runę jako akcję dodatkową, by wejść w prorocze stan na 1 minutę lub dopóki nie staniesz się {@condition incapacitated}. Dopóki ten stan trwa, gdy ty lub widoczny przez ciebie stwór w promieniu 60 stóp wykonuje rzut ataku, rzut obronny lub test cechy, możesz użyć reakcji, by sprawić, że rzut ma przewagę lub utrudnienie. Gdy raz przywołasz tę runę, nie możesz zrobić tego ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
     ],
     "prerequisite": "",
     "featureType": "Runa"
@@ -1917,7 +1917,7 @@
   "superior-technique": {
     "name": "Doskonała Technika",
     "entries": [
-      "Uczysz się jednego wybranego {@filter manewru|optionalfeatures|feature type=MV:B} spośród dostępnych dla archetypu {@class fighter|phb|2-0|Battle Master|phb|2-0}. Jeśli użyty przez ciebie manewr wymaga od celu wykonania rzutu obronnego, by oprzeć się jego efektom, CT rzutu obronnego wynosi 8 + twoja premia biegłości + twój modyfikator Siły lub Zręczności (twój wybór).",
+      "Uczysz się jednego wybranego {@filter manewru|optionalfeatures|feature type=MV:B} spośród dostępnych dla archetypu {@class fighter|phb|2-0|Battle Master|phb|2-0}. Jeśli użyty przez ciebie manewr wymaga od celu wykonania rzutu obronnego, by oprzeć się jego efektom, ST rzutu obronnego wynosi 8 + twoja premia biegłości + twój modyfikator Siły lub Zręczności (twój wybór).",
       "Zyskujesz jedną kość przewagi, którą jest {@dice d6} (ta kość jest dodawana do wszelkich kości przewagi, które posiadasz z innego źródła). Ta kość zasila twoje manewry. Kość przewagi zostaje wydana, gdy jej użyjesz. Odzyskujesz wydane kości przewagi, gdy kończysz krótki lub długi odpoczynek."
     ],
     "prerequisite": "",
@@ -1926,7 +1926,7 @@
   "sweeping-attack": {
     "name": "Szeroki Atak",
     "entries": [
-      "Gdy trafisz stwora rzutem na atak w walce wręcz bronią lub {@variantrule Unarmed Strike|XPHB}, możesz wydać jedną Kość Przewagi, by spróbować zranić innego stwora. Wybierz innego stwora w promieniu 5 stóp od pierwotnego celu i w swoim zasięgu. Jeśli pierwotny rzut na atak trafiłby drugiego stwora, otrzymuje on obrażenia równe liczbie wyrzuconej na Kości Przewagi. Obrażenia są tego samego typu, co zadane pierwotnym atakiem."
+      "Gdy trafisz stwora rzutem ataku w walce wręcz bronią lub {@variantrule Unarmed Strike|XPHB}, możesz wydać jedną Kość Przewagi, by spróbować zranić innego stwora. Wybierz innego stwora w promieniu 5 stóp od pierwotnego celu i w swoim zasięgu. Jeśli pierwotny rzut ataku trafiłby drugiego stwora, otrzymuje on obrażenia równe liczbie wyrzuconej na Kości Przewagi. Obrażenia są tego samego typu, co zadane pierwotnym atakiem."
     ],
     "prerequisite": "",
     "featureType": "Manewr"
@@ -1934,7 +1934,7 @@
   "sweeping-attack-phb": {
     "name": "Szeroki Atak",
     "entries": [
-      "Gdy trafisz stwora atakiem bronią w walce wręcz, możesz wydać jedną kość przewagi, by spróbować zranić tym samym atakiem innego stwora. Wybierz innego stwora w promieniu 5 stóp od pierwotnego celu i w swoim zasięgu. Jeśli pierwotny rzut na atak trafiłby drugiego stwora, otrzymuje on obrażenia równe liczbie wyrzuconej na kości przewagi. Obrażenia są tego samego typu, co zadane pierwotnym atakiem."
+      "Gdy trafisz stwora atakiem bronią w walce wręcz, możesz wydać jedną kość przewagi, by spróbować zranić tym samym atakiem innego stwora. Wybierz innego stwora w promieniu 5 stóp od pierwotnego celu i w swoim zasięgu. Jeśli pierwotny rzut ataku trafiłby drugiego stwora, otrzymuje on obrażenia równe liczbie wyrzuconej na kości przewagi. Obrażenia są tego samego typu, co zadane pierwotnym atakiem."
     ],
     "featureType": "Manewr"
   },
@@ -1949,7 +1949,7 @@
   "tactical-assessment": {
     "name": "Ocena Taktyczna",
     "entries": [
-      "Gdy wykonujesz test Inteligencji ({@skill History|XPHB} lub {@skill Investigation|XPHB}) lub test Mądrości ({@skill Insight|XPHB}), możesz wydać jedną Kość Przewagi i dodać ją do testu zdolności."
+      "Gdy wykonujesz test Inteligencji ({@skill History|XPHB} lub {@skill Investigation|XPHB}) lub test Mądrości ({@skill Insight|XPHB}), możesz wydać jedną Kość Przewagi i dodać ją do testu cechy."
     ],
     "prerequisite": "",
     "featureType": "Manewr"
@@ -1957,7 +1957,7 @@
   "tactical-assessment-tce": {
     "name": "Ocena Taktyczna",
     "entries": [
-      "Gdy wykonujesz test Inteligencji ({@skill Investigation}), Inteligencji ({@skill History}) lub Mądrości ({@skill Insight}), możesz wydać jedną kość przewagi i dodać ją do testu zdolności."
+      "Gdy wykonujesz test Inteligencji ({@skill Investigation}), Inteligencji ({@skill History}) lub Mądrości ({@skill Insight}), możesz wydać jedną kość przewagi i dodać ją do testu cechy."
     ],
     "featureType": "Manewr"
   },
@@ -1997,7 +1997,7 @@
   "tomb-of-levistus": {
     "name": "Grobowiec Levistusa",
     "entries": [
-      "Jako reakcję, gdy otrzymujesz obrażenia, możesz zamknąć się w lodzie, który topnieje pod koniec twojej następnej tury. Zyskujesz 10 tymczasowych punktów wytrzymałości za poziom czarownika, które pochłaniają jak najwięcej wywołujących ten efekt obrażeń. Natychmiast po otrzymaniu obrażeń zyskujesz podatność na obrażenia ogniem, twoja prędkość spada do 0, a jesteś {@condition incapacitated}. Te efekty, wraz z pozostałymi tymczasowymi punktami wytrzymałości, kończą się, gdy lód topnieje.",
+      "Jako reakcję, gdy otrzymujesz obrażenia, możesz zamknąć się w lodzie, który topnieje pod koniec twojej następnej tury. Zyskujesz 10 tymczasowych punktów wytrzymałości za poziom czarownika, które pochłaniają jak najwięcej wywołujących ten efekt obrażeń. Natychmiast po otrzymaniu obrażeń zyskujesz podatność na obrażenia od ognia, twoja prędkość spada do 0, a jesteś {@condition incapacitated}. Te efekty, wraz z pozostałymi tymczasowymi punktami wytrzymałości, kończą się, gdy lód topnieje.",
       "Gdy raz użyjesz tej inwokacji, nie możesz jej użyć ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
     ],
     "prerequisite": "",
@@ -2029,7 +2029,7 @@
   "trip-attack": {
     "name": "Atak Podcinający",
     "entries": [
-      "Gdy trafisz stwora rzutem na atak bronią lub {@variantrule Unarmed Strike|XPHB}, możesz wydać jedną Kość Przewagi i dodać ją do rzutu obrażeń ataku. Jeśli cel jest Duży lub mniejszy, musi zdać rzut obronny Siły, w przeciwnym razie uzyskuje stan {@condition Prone|XPHB}."
+      "Gdy trafisz stwora rzutem ataku bronią lub {@variantrule Unarmed Strike|XPHB}, możesz wydać jedną Kość Przewagi i dodać ją do rzutu obrażeń ataku. Jeśli cel jest Duży lub mniejszy, musi zdać rzut obronny na Siłę, w przeciwnym razie uzyskuje stan {@condition Prone|XPHB}."
     ],
     "prerequisite": "",
     "featureType": "Manewr"
@@ -2037,7 +2037,7 @@
   "trip-attack-phb": {
     "name": "Atak Podcinający",
     "entries": [
-      "Gdy trafisz stwora atakiem bronią, możesz wydać jedną kość przewagi, by spróbować powalić cel. Dodajesz kość przewagi do rzutu obrażeń ataku, a jeśli cel jest Duży lub mniejszy, musi wykonać rzut obronny Siły. Przy nieudanym rzucie powalasz cel na ziemię ({@condition prone})."
+      "Gdy trafisz stwora atakiem bronią, możesz wydać jedną kość przewagi, by spróbować powalić cel. Dodajesz kość przewagi do rzutu obrażeń ataku, a jeśli cel jest Duży lub mniejszy, musi wykonać rzut obronny na Siłę. Przy nieudanym rzucie powalasz cel na ziemię ({@condition prone})."
     ],
     "featureType": "Manewr"
   },
@@ -2052,7 +2052,7 @@
   "twinned-spell-phb": {
     "name": "Podwojone Zaklęcie",
     "entries": [
-      "Gdy rzucasz zaklęcie celujące tylko w jeden stwór i niemające zasięgu samego siebie, możesz wydać liczbę punktów czarodziejstwa równą poziomowi zaklęcia, by objąć nim drugi stwór w zasięgu tym samym zaklęciem (1 punkt czarodziejstwa, jeśli zaklęcie jest zaklęciem prostym).",
+      "Gdy rzucasz zaklęcie celujące tylko w jeden stwór i niemające zasięgu samego siebie, możesz wydać liczbę punktów czarodziejstwa równą poziomowi zaklęcia, by objąć nim drugi stwór w zasięgu tym samym zaklęciem (1 punkt czarodziejstwa, jeśli zaklęcie jest sztuczką).",
       "By kwalifikować się, zaklęcie nie może być zdolne do objęcia więcej niż jednego stwora na obecnym poziomie zaklęcia. Na przykład {@spell magic missile} i {@spell scorching ray} nie kwalifikują się, ale {@spell ray of frost} i {@spell chromatic orb} tak."
     ],
     "featureType": "Metamagia"
@@ -2060,7 +2060,7 @@
   "two-weapon-fighting": {
     "name": "Walka Dwiema Broniami",
     "entries": [
-      "Gdy walczysz dwiema broniami, możesz dodać swój modyfikator zdolności do obrażeń drugiego ataku."
+      "Gdy walczysz dwiema broniami, możesz dodać swój modyfikator cechy do obrażeń drugiego ataku."
     ],
     "prerequisite": "",
     "featureType": "Styl walki, FS:B, FS:R"
@@ -2068,7 +2068,7 @@
   "unarmed-fighting": {
     "name": "Walka Wręcz",
     "entries": [
-      "Twoje uderzenia bez broni mogą zadawać obrażenia obuchowe równe {@damage 1d6} + twój modyfikator Siły przy trafieniu. Jeśli nie władasz żadną bronią ani {@item shield|phb}, gdy wykonujesz rzut na atak, {@damage d6} zamienia się w {@damage d8}.",
+      "Twoje uderzenia bez broni mogą zadawać obrażenia obuchowe równe {@damage 1d6} + twój modyfikator Siły przy trafieniu. Jeśli nie władasz żadną bronią ani {@item shield|phb}, gdy wykonujesz rzut ataku, {@damage d6} zamienia się w {@damage d8}.",
       "Na początku każdej swojej tury możesz zadać {@damage 1d4} obrażeń obuchowych jednemu stworowi {@condition grappled} przez ciebie."
     ],
     "prerequisite": "",
@@ -2077,7 +2077,7 @@
   "unbroken-air": {
     "name": "Nieprzerwane Powietrze",
     "entries": [
-      "Możesz wytworzyć podmuch sprężonego powietrza, który uderza niczym potężna pięść.W ramach akcji możesz wydać 2 punkty ki i wybrać stworzenie znajdujące się w promieniu 30 stóp od ciebie.To stworzenie musi wykonać rzut obronny na Siłę.W przypadku nieudanego rzutu obronnego, istota otrzymuje {@damage 3d10} obrażenia obuchowe oraz dodatkowe obrażenia obuchowe {@damage 1d10} za każdy dodatkowy punkt ki, który wydasz, i możesz odepchnąć stworzenie na odległość do 20 stóp od siebie i powalić je {@condition prone}.Po udanym rzucie, stworzenie otrzymuje o połowę mniejsze obrażenia, a ty nie możesz go popychać ani powalać {@condition prone} ."
+      "Możesz wytworzyć podmuch sprężonego powietrza, który uderza niczym potężna pięść.W ramach akcji możesz wydać 2 punkty ki i wybrać stworzenie znajdujące się w promieniu 30 stóp od ciebie. To stworzenie musi wykonać rzut obronny na Siłę.W przypadku nieudanego rzutu obronnego, istota otrzymuje {@damage 3d10} obrażenia obuchowe oraz dodatkowe obrażenia obuchowe {@damage 1d10} za każdy dodatkowy punkt ki, który wydasz, i możesz odepchnąć stworzenie na odległość do 20 stóp od siebie i powalić je {@condition prone}.Po udanym rzucie, stworzenie otrzymuje o połowę mniejsze obrażenia, a ty nie możesz go popychać ani powalać {@condition prone}."
     ],
     "featureType": "ED",
     "prerequisite": ""
@@ -2116,7 +2116,7 @@
   "water-whip": {
     "name": "Wodny Bicz",
     "entries": [
-      "Możesz wydać 2 punkty ki w ramach akcji, aby stworzyć bicz z wody, który popycha i przyciąga stworzenie, wytrącając je z równowagi.Stworzenie, które widzisz i które znajduje się w promieniu 30 stóp od ciebie, musi wykonać rzut obronny na Zręczność.W przypadku nieudanego rzutu obronnego, stworzenie otrzymuje {@damage 3d10} obrażenia obuchowe oraz dodatkowe obrażenia obuchowe {@damage 1d10} za każdy dodatkowy wydany punkt ki i możesz je powalić {@condition prone} lub przyciągnąć do 25 stóp bliżej siebie.Po udanym rzucie stwór otrzymuje o połowę mniejsze obrażenia, a ty nie możesz go ciągnąć ani powalać {@condition prone} ."
+      "Możesz wydać 2 punkty ki w ramach akcji, aby stworzyć bicz z wody, który popycha i przyciąga stworzenie, wytrącając je z równowagi. Stworzenie, które widzisz i które znajduje się w promieniu 30 stóp od ciebie, musi wykonać rzut obronny na Zręczność.W przypadku nieudanego rzutu obronnego, stworzenie otrzymuje {@damage 3d10} obrażenia obuchowe oraz dodatkowe obrażenia obuchowe {@damage 1d10} za każdy dodatkowy wydany punkt ki i możesz je powalić {@condition prone} lub przyciągnąć do 25 stóp bliżej siebie. Po udanym rzucie stwór otrzymuje o połowę mniejsze obrażenia, a ty nie możesz go ciągnąć ani powalać {@condition prone}."
     ],
     "featureType": "ED",
     "prerequisite": ""

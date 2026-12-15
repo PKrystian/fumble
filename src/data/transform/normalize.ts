@@ -515,7 +515,7 @@ export function normalizeMonster(
     legendaryIntro =
       locale === 'pl'
         ? `Wykorzystania legendarnych akcji: ${uses}${
-            lair != null ? ` (${lair} w leżu)` : ''
+            lair != null ? ` (${lair} w legowisku)` : ''
           }. Bezpośrednio po turze innego stworzenia to stworzenie może wykorzystać jedno ` +
           'wykorzystanie, aby wykonać jedną z poniższych akcji; odzyskuje wszystkie ' +
           'wykorzystania na początku każdej swojej tury.'

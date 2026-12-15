@@ -23,7 +23,7 @@ describe('FumbleDetail', () => {
     expect(
       fumbleHomebrewItems('pl').find((entry) => entry.id === 'starting-flaw-stuttering')
         ?.prerequisite,
-    ).toBe('Cecha rzucania czarów lub Magia Paktu');
+    ).toBe('Cecha rzucania zaklęć lub Magia Paktu');
   });
 
   it('renders class progression, features, and subclasses', () => {

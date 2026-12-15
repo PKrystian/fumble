@@ -27,7 +27,10 @@
       {
         "type": "table",
         "caption": "Metody zwiększania PW",
-        "colLabels": ["Metoda", "Zasada"],
+        "colLabels": [
+          "Metoda",
+          "Zasada"
+        ],
         "rows": [
           [
             "Rzut z przewagą",
@@ -94,7 +97,7 @@
     "name": "Częściowy długi odpoczynek",
     "entries": [
       "Poza bezpieczną strefą postać odzyskuje jedną trzecią wydanych Kości Wytrzymałości zamiast połowy, odnawia zdolności odnawiane po Krótkim Odpoczynku i nie usuwa Wyczerpania. nie zyskuje też Wyczerpania za brak pełnego Długiego Odpoczynku.",
-      "Czarujący odzyskuje komórki czarów o łącznym poziomie równym połowie poziomu klasy, zaokrąglonej w górę. Przed pełnym Długim Odpoczynkiem postać może wykonać jeden {@variantrule Short Rest|XPHB} odnawiający zdolności, a jeśli ta opcja była już dostępna, jeden dodatkowy, maksymalnie dwa."
+      "Czarujący odzyskuje miejsca zaklęć o łącznym poziomie równym połowie poziomu klasy, zaokrąglonej w górę. Przed pełnym Długim Odpoczynkiem postać może wykonać jeden {@variantrule Short Rest|XPHB} odnawiający zdolności, a jeśli ta opcja była już dostępna, jeden dodatkowy, maksymalnie dwa."
     ],
     "subtitle": "Zasada Fumble"
   },
@@ -164,9 +167,9 @@
     "subtitle": "Zasada Fumble"
   },
   "heroic-inspiration-reroll": {
-    "name": "Heroiczna Inspiracja",
+    "name": "Bohaterska inspiracja",
     "entries": [
-      "Można mieć maksymalnie 3 punkty Heroicznej Inspiracji, tak jak Mistrzowskiej Inspiracji. Inspirację można wykorzystać do przerzutu dowolnego rzutu {@dice d20||k20} po rzucie, ale przed poznaniem wyniku. Po użyciu trzeba przyjąć nowy wynik, zgodnie z zasadą Szczęścia niziołka."
+      "Można mieć maksymalnie 3 punkty Bohaterskiej inspiracji, tak jak Mistrzowskiej Inspiracji. Inspirację można wykorzystać do przerzutu dowolnego rzutu {@dice d20||k20} po rzucie, ale przed poznaniem wyniku. Po użyciu trzeba przyjąć nowy wynik, zgodnie z zasadą Szczęścia niziołka."
     ],
     "subtitle": "Zasada Fumble"
   },
@@ -175,9 +178,9 @@
     "entries": [
       {
         "type": "entries",
-        "name": "Heroiczna Inspiracja",
+        "name": "Bohaterska inspiracja",
         "entries": [
-          "W tej kampanii możesz mieć maksymalnie 3 punkty {@variantrule Heroic Inspiration|XPHB|Heroicznej Inspiracji}. Na pojedynczy rzut {@dice d20||k20} można wydać tylko 1 punkt Heroicznej Inspiracji, po rzucie, ale przed poznaniem wyniku. Trzeba przyjąć nowy wynik. Heroiczna Inspiracja jest nagrodą narracyjną i nie może zostać przyznana w odpowiedzi na rzut wyłącznie po to, aby umożliwić natychmiastowy przerzut."
+          "W tej kampanii możesz mieć maksymalnie 3 punkty {@variantrule Heroic Inspiration|XPHB|Bohaterskiej inspiracji}. Na pojedynczy rzut {@dice d20||k20} można wydać tylko 1 punkt Bohaterskiej inspiracji, po rzucie, ale przed poznaniem wyniku. Trzeba przyjąć nowy wynik. Bohaterska inspiracja jest nagrodą narracyjną i nie może zostać przyznana w odpowiedzi na rzut wyłącznie po to, aby umożliwić natychmiastowy przerzut."
         ]
       },
       {
@@ -185,7 +188,7 @@
         "name": "Mistrzowska Inspiracja",
         "entries": [
           "Mistrz Gry może przyznać Mistrzowską Inspirację za działania wspierające kampanię, takie jak przygotowywanie podsumowań sesji, przypominanie wcześniejszych wydarzeń, porządkowanie informacji drużynowych lub kroniki kampanii oraz pomoc logistyczną i kreatywną między sesjami.",
-          "Możesz mieć maksymalnie 3 punkty Mistrzowskiej Inspiracji i przekazać punkt innej postaci w dowolnym momencie, nawet jeśli ta postać ma już Heroiczną Inspirację. Punkt Mistrzowskiej Inspiracji pozwala przerzucić własny rzut {@dice d20||k20} po rzucie, ale przed poznaniem wyniku; trzeba przyjąć nowy wynik. Możesz też zmusić przeciwnika do przerzutu {@dice d20||k20} i wybrać niższy wynik albo uzyskać efekt narracyjny lub taktyczny, jeśli Mistrz Gry wyrazi zgodę."
+          "Możesz mieć maksymalnie 3 punkty Mistrzowskiej Inspiracji i przekazać punkt innej postaci w dowolnym momencie, nawet jeśli ta postać ma już Bohaterską inspirację. Punkt Mistrzowskiej Inspiracji pozwala przerzucić własny rzut {@dice d20||k20} po rzucie, ale przed poznaniem wyniku; trzeba przyjąć nowy wynik. Możesz też zmusić przeciwnika do przerzutu {@dice d20||k20} i wybrać niższy wynik albo uzyskać efekt narracyjny lub taktyczny, jeśli Mistrz Gry wyrazi zgodę."
         ]
       }
     ],
@@ -212,7 +215,7 @@
         "type": "entries",
         "name": "Heksy Chult i woda",
         "entries": [
-          "Każdy heks mapy Chult przedstawia 10 mil, około 15 km. Pieszo w normalnym tempie drużyna pokonuje 1 heks dziennie. Kajakiem można pokonać 2 heksy dziennie po rzece lub jeziorze oraz 1 heks przez bagno. Każda postać musi wypić co najmniej 2 galony świeżej wody, około 8 litrów, dziennie. Wodę z naturalnych źródeł trzeba przegotować albo uzdatnić. Przy niedoborze wody wykonuje się pod koniec dnia {@variantrule Save|XPHB} na Kondycję o ST 15, z Utrudnieniem w średniej lub ciężkiej zbroi i karą -5 przy szybkim tempie. Porażka oznacza 1 poziom Wyczerpania."
+          "Każdy heks mapy Chult przedstawia 10 mil, około 10 mil. Pieszo w normalnym tempie drużyna pokonuje 1 heks dziennie. Kajakiem można pokonać 2 heksy dziennie po rzece lub jeziorze oraz 1 heks przez bagno. Każda postać musi wypić co najmniej 2 galony świeżej wody, około 8 litrów, dziennie. Wodę z naturalnych źródeł trzeba przegotować albo uzdatnić. Przy niedoborze wody wykonuje się pod koniec dnia {@variantrule Save|XPHB} na Kondycję o ST 15, z Utrudnieniem w średniej lub ciężkiej zbroi i karą -5 przy szybkim tempie. Porażka oznacza 1 poziom Wyczerpania."
         ]
       },
       {
@@ -260,7 +263,7 @@
                 "Wodne",
                 "Jeziora, rzeki, wybrzeża, bagna",
                 "Mądrość",
-                "{@item Cook's Utensils|XPHB|Zestaw kucharski}, {@item Fishing Tackle|PHB|zestaw wędkarski}, {@skill Athletics|XPHB|Atletyka}, {@skill Perception|XPHB|Percepcja}, {@skill Survival|XPHB|Sztuka Przetrwania}"
+                "{@item Cook's Utensils|XPHB|Zestaw kucharski}, {@item Fishing Tackle|PHB|zestaw wędkarski}, {@skill Athletics|XPHB|Atletyka}, {@skill Perception|XPHB|Percepcja}, {@skill Survival|XPHB|Sztuka przetrwania}"
               ],
               [
                 "Roślinne",
@@ -272,37 +275,37 @@
                 "Minerały i kamienie",
                 "Góry, klify, kopalnie, jaskinie",
                 "Siła lub Inteligencja",
-                "{@item Mason's Tools|XPHB|Narzędzia kamieniarza}, {@item Smith's Tools|XPHB|narzędzia kowala}, {@skill History|XPHB|Historia}, {@skill Nature|XPHB|Natura}"
+                "{@item Mason's Tools|XPHB|Narzędzia murarza}, {@item Smith's Tools|XPHB|narzędzia kowala}, {@skill History|XPHB|Historia}, {@skill Nature|XPHB|Natura}"
               ],
               [
                 "Polowanie",
                 "Równiny, lasy, pustkowia, tundry",
                 "Zręczność lub Mądrość",
-                "{@skill Stealth|XPHB|Skradanie się}, {@skill Perception|XPHB|Percepcja}, {@item Longbow|XPHB|łuk długi}, biegłość w kuszach, {@skill Survival|XPHB|Sztuka Przetrwania}"
+                "{@skill Stealth|XPHB|Skradanie się}, {@skill Perception|XPHB|Percepcja}, {@item Longbow|XPHB|łuk długi}, biegłość w kuszach, {@skill Survival|XPHB|Sztuka przetrwania}"
               ],
               [
                 "Pustynne",
                 "Pustynie, stepy, ruiny",
                 "Mądrość",
-                "{@skill Nature|XPHB|Natura}, {@skill Perception|XPHB|Percepcja}, {@item Cook's Utensils|XPHB|zestaw kucharski}, {@item Cartographer's Tools|XPHB|zestaw kartografa}, {@skill Survival|XPHB|Sztuka Przetrwania}"
+                "{@skill Nature|XPHB|Natura}, {@skill Perception|XPHB|Percepcja}, {@item Cook's Utensils|XPHB|zestaw kucharski}, {@item Cartographer's Tools|XPHB|zestaw kartografa}, {@skill Survival|XPHB|Sztuka przetrwania}"
               ],
               [
                 "Leśne ogólne",
                 "Lasy mieszane, dzikie puszcze",
                 "Mądrość",
-                "{@skill Nature|XPHB|Natura}, {@skill Perception|XPHB|Percepcja}, {@skill Survival|XPHB|Sztuka Przetrwania}"
+                "{@skill Nature|XPHB|Natura}, {@skill Perception|XPHB|Percepcja}, {@skill Survival|XPHB|Sztuka przetrwania}"
               ],
               [
                 "Jaskiniowe",
                 "Jaskinie, ruiny podziemne, tunele",
                 "Inteligencja",
-                "{@skill Investigation|XPHB|Śledztwo}, {@item Mason's Tools|XPHB|narzędzia kamieniarza}, {@item Thieves' Tools|XPHB|zestaw złodzieja}, {@skill Perception|XPHB|Percepcja}"
+                "{@skill Investigation|XPHB|Śledztwo}, {@item Mason's Tools|XPHB|narzędzia murarza}, {@item Thieves' Tools|XPHB|zestaw złodzieja}, {@skill Perception|XPHB|Percepcja}"
               ],
               [
                 "Arktyczne",
                 "Obszary polarne, zmarzliny, lodowe pustkowia",
                 "Kondycja lub Mądrość",
-                "{@item Cook's Utensils|XPHB|zestaw kucharski}, {@skill Perception|XPHB|Percepcja}, {@skill Nature|XPHB|Natura}, {@item Weaver's Tools|XPHB|zestaw tkacki}, {@skill Survival|XPHB|Sztuka Przetrwania}"
+                "{@item Cook's Utensils|XPHB|zestaw kucharski}, {@skill Perception|XPHB|Percepcja}, {@skill Nature|XPHB|Natura}, {@item Weaver's Tools|XPHB|zestaw tkacki}, {@skill Survival|XPHB|Sztuka przetrwania}"
               ]
             ]
           }
@@ -434,11 +437,11 @@
               ],
               [
                 "Zwoje czarów",
-                "{@item Calligrapher's Supplies|XPHB|zestaw kaligrafa}, {@item Tinker's Tools|XPHB|zestaw majsterkowicza} i znajomość zaklęcia (Inteligencja)"
+                "{@item Calligrapher's Supplies|XPHB|przybory kaligraficzne}, {@item Tinker's Tools|XPHB|zestaw majsterkowicza} i znajomość zaklęcia (Inteligencja)"
               ],
               [
                 "Broń niestandardowa",
-                "{@item Smith's Tools|XPHB|zestaw kowala} (Zręczność/Siła), {@item Alchemist's Supplies|XPHB|zestaw alchemika} (Zręczność/Inteligencja), {@item Tinker's Tools|XPHB|zestaw majsterkowicza} (Zręczność/Inteligencja) lub {@item Woodcarver's Tools|XPHB|zestaw rzeźbiarza w drewnie} (Zręczność/Siła)"
+                "{@item Smith's Tools|XPHB|zestaw kowala} (Zręczność/Siła), {@item Alchemist's Supplies|XPHB|przybory alchemika} (Zręczność/Inteligencja), {@item Tinker's Tools|XPHB|zestaw majsterkowicza} (Zręczność/Inteligencja) lub {@item Woodcarver's Tools|XPHB|zestaw rzeźbiarza w drewnie} (Zręczność/Siła)"
               ],
               [
                 "Zbroje",
@@ -446,7 +449,7 @@
               ],
               [
                 "Biżuteria magiczna",
-                "{@item Jeweler's Tools|XPHB|zestaw jubilera} (Charyzma/Zręczność), {@item Painter's Supplies|XPHB|zestaw malarza} (Charyzma/Zręczność), {@item Calligrapher's Supplies|XPHB|zestaw kaligrafa} (Zręczność/Inteligencja) lub {@item Weaver's Tools|XPHB|zestaw tkacza} (Zręczność/Mądrość)"
+                "{@item Jeweler's Tools|XPHB|zestaw jubilera} (Charyzma/Zręczność), {@item Painter's Supplies|XPHB|przybory malarskie} (Charyzma/Zręczność), {@item Calligrapher's Supplies|XPHB|przybory kaligraficzne} (Zręczność/Inteligencja) lub {@item Weaver's Tools|XPHB|zestaw tkacza} (Zręczność/Mądrość)"
               ],
               [
                 "Urządzenia mechaniczne",
@@ -458,23 +461,23 @@
               ],
               [
                 "Ulepszanie broni i zbroi",
-                "{@item Smith's Tools|XPHB|zestaw kowala} (Siła/Inteligencja), {@item Alchemist's Supplies|XPHB|zestaw alchemika} (Inteligencja) lub {@item Calligrapher's Supplies|XPHB|zestaw kaligrafa} (Inteligencja)"
+                "{@item Smith's Tools|XPHB|zestaw kowala} (Siła/Inteligencja), {@item Alchemist's Supplies|XPHB|przybory alchemika} (Inteligencja) lub {@item Calligrapher's Supplies|XPHB|przybory kaligraficzne} (Inteligencja)"
               ],
               [
                 "Ubrania",
-                "{@item Weaver's Tools|XPHB|zestaw tkacza} (Zręczność/Inteligencja), {@item Cobbler's Tools|XPHB|zestaw szewca} (Zręczność/Inteligencja) lub {@item Painter's Supplies|XPHB|zestaw malarza} (Charyzma/Zręczność/Inteligencja)"
+                "{@item Weaver's Tools|XPHB|zestaw tkacza} (Zręczność/Inteligencja), {@item Cobbler's Tools|XPHB|zestaw szewca} (Zręczność/Inteligencja) lub {@item Painter's Supplies|XPHB|przybory malarskie} (Charyzma/Zręczność/Inteligencja)"
               ],
               [
                 "Jedzenie o magicznych efektach",
-                "{@item Cook's Utensils|XPHB|zestaw kucharski} (Mądrość/Zręczność), {@item Herbalism Kit|XPHB|zestaw zielarski} (Inteligencja/Mądrość) lub {@item Alchemist's Supplies|XPHB|zestaw alchemika} (Inteligencja)"
+                "{@item Cook's Utensils|XPHB|zestaw kucharski} (Mądrość/Zręczność), {@item Herbalism Kit|XPHB|zestaw zielarski} (Inteligencja/Mądrość) lub {@item Alchemist's Supplies|XPHB|przybory alchemika} (Inteligencja)"
               ],
               [
                 "Eliksiry transformacji",
-                "{@item Alchemist's Supplies|XPHB|zestaw alchemika} (Inteligencja) lub {@item Herbalism Kit|XPHB|zestaw zielarski} (Inteligencja)"
+                "{@item Alchemist's Supplies|XPHB|przybory alchemika} (Inteligencja) lub {@item Herbalism Kit|XPHB|zestaw zielarski} (Inteligencja)"
               ],
               [
                 "Runiczne przedmioty",
-                "{@item Calligrapher's Supplies|XPHB|zestaw kaligrafa} (Zręczność/Inteligencja)"
+                "{@item Calligrapher's Supplies|XPHB|przybory kaligraficzne} (Zręczność/Inteligencja)"
               ],
               [
                 "Artefakty",
@@ -714,9 +717,9 @@
     "subtitle": "Zasada Fumble"
   },
   "gathering-survival-proficiency": {
-    "name": "Sztuka Przetrwania w zbieractwie",
+    "name": "Sztuka Sztuki przetrwania w zbieractwie",
     "entries": [
-      "Dodaj Sztukę Przetrwania do przykładowych biegłości dla zbieractwa wodnego, polowania, pustynnego, leśnego ogólnego i arktycznego. Nie dodawaj jej do kategorii roślinnej, mineralnej ani jaskiniowej."
+      "Dodaj Sztukę Sztuki przetrwania do przykładowych biegłości dla zbieractwa wodnego, polowania, pustynnego, leśnego ogólnego i arktycznego. Nie dodawaj jej do kategorii roślinnej, mineralnej ani jaskiniowej."
     ],
     "subtitle": "Zasada Fumble"
   },
@@ -779,7 +782,7 @@
                 "Siła, Zręczność lub Kondycja, wybrane przez gracza"
               ],
               [
-                "Broń żołnierska",
+                "Broń wojskowa",
                 "Siła lub Zręczność, zależnie od dominującego typu obrażeń"
               ],
               [
@@ -991,7 +994,7 @@
                 "100"
               ],
               [
-                "Broń żołnierska",
+                "Broń wojskowa",
                 "40"
               ],
               [
@@ -1247,7 +1250,7 @@
                 "20"
               ],
               [
-                "{@firearm Flashbang Grenade|Fumble|Flashbang}",
+                "{@firearm Flashbang Grenade|Fumble|Granat hukowy}",
                 "{@spell Confusion|XPHB}",
                 "Czas trwania skrócony do 1 rundy",
                 "60"

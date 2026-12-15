@@ -9,13 +9,13 @@ describe('localizeFormula', () => {
         'pl',
       ),
     ).toBe(
-      '5 + 10 za każdy poziom czaru (wierzchowiec ma liczbę Kości Wytrzymałości [k10] równą poziomowi czaru)',
+      '5 + 10 za każdy poziom zaklęcia (wierzchowiec ma liczbę Kości Wytrzymałości [k10] równą poziomowi zaklęcia)',
     );
   });
 
   it('translates generic spell scaling formulas', () => {
     expect(localizeFormula('40 + 10 for each spell level above 4th', 'pl')).toBe(
-      '40 + 10 za każdy poziom czaru powyżej 4',
+      '40 + 10 za każdy poziom zaklęcia powyżej 4',
     );
   });
 });

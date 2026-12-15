@@ -3,7 +3,7 @@
     "name": "Wypływ Arkaniczny",
     "entries": [
       "Zepsute mikstury, potłuczone magiczne przedmioty lub ścieki z magicznych warsztatów mogą zanieczyszczać cieki wodne, tworząc szlam zwany wypływem arkanicznym. Wielu Niskich Netherilczyków rozpoznaje charakterystyczny fioletowy połysk wypływu, ale nieostrożni Wysocy Netherilscy magowie zwykle nawet nie wiedzą o istnieniu takiego zanieczyszczenia.",
-      "Jedna plama wypływu arkanicznego zajmuje kwadrat o boku 5 stóp, a stwory w promieniu 30 stóp od niej mogą wyczuć jej gryzący, nienaturalny odór. Stwór, który zetknie się z wypływem arkanicznym, otrzymuje 3 ({@dice 1d6}) obrażeń Kwasem. Stwór otrzymuje te obrażenia ponownie na początku każdej swojej tury, dopóki wypływ nie zostanie zeskrobany (co wymaga akcji) lub zniszczony.",
+      "Jedna plama wypływu arkanicznego zajmuje kwadrat o boku 5 stóp, a stwory w promieniu 30 stóp od niej mogą wyczuć jej gryzący, nienaturalny odór. Stwór, który zetknie się z wypływem arkanicznym, otrzymuje 3 ({@dice 1d6}) obrażeń od kwasu. Stwór otrzymuje te obrażenia ponownie na początku każdej swojej tury, dopóki wypływ nie zostanie zeskrobany (co wymaga akcji) lub zniszczony.",
       "Zaklęcie {@spell Dispel Magic|XPHB} lub podobny efekt niszczy wypływ arkaniczny."
     ],
     "hazardType": "Zagrożenie"
@@ -12,9 +12,9 @@
     "name": "Lawina",
     "entries": [
       "Typowa lawina (lub obsuwisko skalne) ma 300 stóp szerokości, 150 stóp długości i 30 stóp grubości. Stwory na drodze lawiny mogą jej uniknąć lub uciec, jeśli znajdują się blisko jej krawędzi, ale ucieczka przed nią jest niemal niemożliwa.",
-      "Gdy dochodzi do lawiny, wszystkie pobliskie stwory muszą rzucić na inicjatywę. Dwa razy w każdej rundzie, przy liczbach inicjatywy 10 i 0, lawina przemieszcza się o 300 stóp, dopóki nie będzie mogła posunąć się dalej. Gdy lawina się porusza, każdy stwór w jej przestrzeni porusza się razem z nią i pada na ziemię ({@condition prone}), a stwór musi wykonać rzut obronny Siły ({@dc 15}), otrzymując {@damage 1d10} obrażeń obuchowych przy nieudanym rzucie lub połowę tych obrażeń przy udanym.",
-      "Kiedy lawina ustanie, śnieg i inne śmieci osiadają i grzebią stworzenia.Istota pochowana w ten sposób to {@condition blinded} i {@condition restrained} oraz posiada {@quickref Cover||3||total cover}.Stworzenie zyskuje 1 poziom {@condition exhaustion} za każde 5 minut spędzonych w zakopaniu.Może spróbować wydostać się na wolność w ramach akcji, wynurzając się na powierzchnię i kończąc ciążące na sobie warunki {@condition blinded} i {@condition restrained} udanym testem Siły {@dc 15} ({@skill Athletics}).Stworzenie, któremu trzykrotnie nie powiedzie się ten test, nie może ponownie próbować się wykopać.",
-      "Stworzenie inne niż {@condition restrained} lub {@condition incapacitated} może spędzić 1 minutę na uwalnianiu zakopanego stworzenia.Po uwolnieniu ta istota nie jest już {@condition blinded} ani {@condition restrained} przez lawinę."
+      "Gdy dochodzi do lawiny, wszystkie pobliskie stwory muszą rzucić na inicjatywę. Dwa razy w każdej rundzie, przy liczbach inicjatywy 10 i 0, lawina przemieszcza się o 300 stóp, dopóki nie będzie mogła posunąć się dalej. Gdy lawina się porusza, każdy stwór w jej przestrzeni porusza się razem z nią i pada na ziemię ({@condition prone}), a stwór musi wykonać rzut obronny na Siłę ({@dc 15}), otrzymując {@damage 1d10} obrażeń obuchowych przy nieudanym rzucie lub połowę tych obrażeń przy udanym.",
+      "Kiedy lawina ustanie, śnieg i inne śmieci osiadają i grzebią stworzenia. Istota pochowana w ten sposób to {@condition blinded} i {@condition restrained} oraz posiada {@quickref Cover||3||całkowitą osłonę}.Stworzenie zyskuje 1 poziom {@condition exhaustion} za każde 5 minut spędzonych w zakopaniu. Może spróbować wydostać się na wolność w ramach akcji, wynurzając się na powierzchnię i kończąc ciążące na sobie stany {@condition blinded} i {@condition restrained} udanym testem Siły ({@skill Athletics}) {@dc 15}.Stworzenie, któremu trzykrotnie nie powiedzie się ten test, nie może ponownie próbować się wykopać.",
+      "Stworzenie inne niż {@condition restrained} lub {@condition incapacitated} może spędzić 1 minutę na uwalnianiu zakopanego stworzenia. Po uwolnieniu ta istota nie jest już {@condition blinded} ani {@condition restrained} przez lawinę."
     ],
     "hazardType": "Zagrożenie dziczy"
   },
@@ -39,7 +39,7 @@
         "type": "entries",
         "name": "Belka Równoważna",
         "entries": [
-          "Belka równoważna to {@book difficult terrain|PHB|8|Trudny Teren}. Stwór, który kończy swoją turę na belce lub znajduje się na niej, gdy się ona przechyla, musi wykonać rzut obronny Zręczności ({@dc 12}), by utrzymać równowagę. Jeśli ściany są namagnesowane (patrz niżej), a stwór nosi metalową zbroję lub trzyma metalowy sprzęt, ma utrudnienie w tym rzucie. Stwór, który nie zda rzutu o 4 lub mniej, ślizga się, lądując na belce i uzyskuje stan {@condition prone}. Stwór, który nie zda tego rzutu o 5 lub więcej, wpada do dołu z trybami (patrz \"Dół z Trybami\" poniżej)."
+          "Belka równoważna to {@book difficult terrain|PHB|8|Trudny Teren}. Stwór, który kończy swoją turę na belce lub znajduje się na niej, gdy się ona przechyla, musi wykonać rzut obronny na Zręczność ({@dc 12}), by utrzymać równowagę. Jeśli ściany są namagnesowane (patrz niżej), a stwór nosi metalową zbroję lub trzyma metalowy sprzęt, ma utrudnienie w tym rzucie. Stwór, który nie zda rzutu o 4 lub mniej, ślizga się, lądując na belce i uzyskuje stan {@condition prone}. Stwór, który nie zda tego rzutu o 5 lub więcej, wpada do dołu z trybami (patrz \"Dół z Trybami\" poniżej)."
         ]
       },
       {
@@ -53,7 +53,7 @@
         "type": "entries",
         "name": "Dół z Trybami",
         "entries": [
-          "Ilekroć stworzenie wpadnie do dołu lub zakończy tam swoją turę, stworzenie to musi wykonać pomyślny rzut obronny na Zręczność {@dc 17} lub otrzymać 55 ( {@damage 10d10} ) obrażeń obuchowych i posiadać stan {@condition prone}.Istota posiadająca {@condition prone} na zębatkach nie może użyć ruchu, aby wstać, bez uprzedniego wykonania akcji i małego obiektu, który zablokuje znajdujące się pod nią przekładnie.Te koła zębate pozostają zablokowane do końca tury postaci, po czym Mały obiekt spada, spada przez koła zębate i ginie."
+          "Ilekroć stworzenie wpadnie do dołu lub zakończy tam swoją turę, stworzenie to musi wykonać pomyślny rzut obronny na Zręczność {@dc 17} lub otrzymać 55 ( {@damage 10d10} ) obrażeń obuchowych i posiadać stan {@condition prone}.Istota posiadająca {@condition prone} na zębatkach nie może użyć ruchu, aby wstać, bez uprzedniego wykonania akcji i małego obiektu, który zablokuje znajdujące się pod nią przekładnie. Te koła zębate pozostają zablokowane do końca tury postaci, po czym Mały obiekt spada, spada przez koła zębate i ginie."
         ]
       }
     ],
@@ -70,7 +70,7 @@
     "name": "Żółciowy Porost",
     "entries": [
       "Żółciowy porost to toksyczna, zielono-żółta substancja przypominająca wymiociny. Rozwija się tam, gdzie mieszają się skrajne upały i mrozy, na przykład przy otworach kominów parowych w Dolina Lodowego Wichru w Podmroku. Jedna plama żółciowego porostu zajmuje kwadrat o boku 5 stóp.",
-      "Jeśli plama żółciowego porostu zostanie dotknięta, uwalnia chmurę zarodników, która wypełnia dziesięciostopowy {@variantrule Cube [Area of Effect]|XPHB|Sześcian} i rozprasza się po {@dice 1d4} godzinach. Gdy stwór wchodzi do tej chmury po raz pierwszy w danej turze lub zaczyna w niej swoją turę, wykonuje rzut obronny Kondycji ({@dc 14}), otrzymując 11 ({@dice 2d10}) obrażeń Trucizną i zarażając się {@disease Lichen Plague|FRAiF} przy nieudanym rzucie (patrz \"{@book Magical Contagions|FRAiF|3|Magiczne Zarazy}\" dalej w tym rozdziale). Przy udanym rzucie stwór otrzymuje jedynie połowę tych obrażeń."
+      "Jeśli plama żółciowego porostu zostanie dotknięta, uwalnia chmurę zarodników, która wypełnia dziesięciostopowy {@variantrule Cube [Area of Effect]|XPHB|Sześcian} i rozprasza się po {@dice 1d4} godzinach. Gdy stwór wchodzi do tej chmury po raz pierwszy w danej turze lub zaczyna w niej swoją turę, wykonuje rzut obronny na Kondycję ({@dc 14}), otrzymując 11 ({@dice 2d10}) obrażeń od trucizny i zarażając się {@disease Lichen Plague|FRAiF} przy nieudanym rzucie (patrz \"{@book Magical Contagions|FRAiF|3|Magiczne Zarazy}\" dalej w tym rozdziale). Przy udanym rzucie stwór otrzymuje jedynie połowę tych obrażeń."
     ],
     "hazardType": "Zagrożenie"
   },
@@ -78,8 +78,8 @@
     "name": "Brązowa Pleśń",
     "entries": [
       "Brązowa pleśń przypomina futrzasty, jasnobrązowy dywan. Ten grzyb żywi się ciepłem, wysysając je z otoczenia. Jedna plama brązowej pleśni zajmuje kwadrat o boku 10 stóp, a temperatura w promieniu 30 stóp od niej jest zawsze mroźna.",
-      "Gdy stwór wejdzie w przestrzeń w promieniu 5 stóp od pleśni po raz pierwszy w danej turze lub zaczyna w niej swoją turę, wykonuje rzut obronny Kondycji ({@dc 12}), otrzymując 22 ({@damage 4d10}) obrażeń Zimnem przy nieudanym rzucie lub połowę tych obrażeń przy udanym.",
-      "Brązowa pleśń ma {@variantrule Immunity|XPHB} na obrażenia Ogniem, a każde źródło ognia przyniesione w promieniu 5 stóp od niej powoduje, że pleśń natychmiast rozprzestrzenia się po powierzchni w kierunku ognia, tworząc nową plamę zajmującą kwadrat o boku 10 stóp. Plama brązowej pleśni wystawiona na działanie efektu zadającego jakiekolwiek obrażenia Zimnem jest natychmiast niszczona."
+      "Gdy stwór wejdzie w przestrzeń w promieniu 5 stóp od pleśni po raz pierwszy w danej turze lub zaczyna w niej swoją turę, wykonuje rzut obronny na Kondycję ({@dc 12}), otrzymując 22 ({@damage 4d10}) obrażenia od zimna przy nieudanym rzucie lub połowę tych obrażeń przy udanym.",
+      "Brązowa pleśń ma {@variantrule Immunity|XPHB} na obrażenia od ognia, a każde źródło ognia przyniesione w promieniu 5 stóp od niej powoduje, że pleśń natychmiast rozprzestrzenia się po powierzchni w kierunku ognia, tworząc nową plamę zajmującą kwadrat o boku 10 stóp. Plama brązowej pleśni wystawiona na działanie efektu zadającego jakiekolwiek obrażenia od zimna jest natychmiast niszczona."
     ],
     "hazardType": "Zagrożenie"
   },
@@ -87,15 +87,15 @@
     "name": "Brązowa Pleśń",
     "entries": [
       "Brązowa pleśń żywi się ciepłem, wysysając je z otoczenia. Plama brązowej pleśni zwykle zajmuje kwadrat o boku 10 stóp, a temperatura w promieniu 30 stóp od niej jest zawsze mroźna.",
-      "Gdy stwór przesunie się w promień 5 stóp od pleśni po raz pierwszy w danej turze lub zaczyna w nim swoją turę, musi zdać rzut obronny Kondycji ({@dc 12}), otrzymując 22 ({@damage 4d10}) obrażeń zimnem przy nieudanym rzucie lub połowę tych obrażeń przy udanym.",
-      "Brązowa pleśń jest odporna na ogień, a każde źródło ognia przyniesione w promieniu 5 stóp od plamy powoduje, że natychmiast rozrasta się ona w kierunku ognia, obejmując obszar kwadratu o boku 10 stóp (ze źródłem ognia w centrum tego obszaru). Plama brązowej pleśni wystawiona na działanie efektu zadającego obrażenia zimnem zostaje natychmiast zniszczona."
+      "Gdy stwór przesunie się w promień 5 stóp od pleśni po raz pierwszy w danej turze lub zaczyna w nim swoją turę, musi zdać rzut obronny na Kondycję ({@dc 12}), otrzymując 22 ({@damage 4d10}) obrażenia od zimna przy nieudanym rzucie lub połowę tych obrażeń przy udanym.",
+      "Brązowa pleśń jest niewrażliwa na ogień, a każde źródło ognia przyniesione w promieniu 5 stóp od plamy powoduje, że natychmiast rozrasta się ona w kierunku ognia, obejmując obszar kwadratu o boku 10 stóp (ze źródłem ognia w centrum tego obszaru). Plama brązowej pleśni wystawiona na działanie efektu zadającego obrażenia od zimna zostaje natychmiast zniszczona."
     ],
     "hazardType": "Zagrożenie"
   },
   "burning": {
     "name": "Płonięcie",
     "entries": [
-      "Płonący stwór lub przedmiot otrzymuje {@damage 1d4} obrażeń Ogniem na początku każdej swojej tury. Jako akcję możesz zgasić ogień na sobie, przyjmując stan {@condition Prone|XPHB} i tocząc się po ziemi. Ogień gaśnie również, gdy zostanie polany wodą, zanurzony lub uduszony."
+      "Płonący stwór lub przedmiot otrzymuje {@damage 1d4} obrażeń od ognia na początku każdej swojej tury. Jako akcję możesz zgasić ogień na sobie, przyjmując stan {@condition Prone|XPHB} i tocząc się po ziemi. Ogień gaśnie również, gdy zostanie polany wodą, zanurzony lub uduszony."
     ],
     "hazardType": "Zagrożenie"
   },
@@ -103,7 +103,7 @@
     "name": "Burza Piaskowa Calim",
     "entries": [
       "Burze piaskowe powstają szybko na pustyni Calim, raniąc ciała tych, którzy zostają w nich uwięzieni. Burza piaskowa Calim ma zwykle co najmniej 300 stóp średnicy i trwa {@b {@dice 1d6}} godzin.",
-      "Obszar burzy piaskowej Calim jest {@variantrule Heavily Obscured|XPHB}, a otwarte płomienie w tym obszarze gasną. Stwór wykonuje rzut obronny Kondycji ({@dc 10}) po każdej godzinie spędzonej w obszarze burzy. Przy nieudanym rzucie stwór zyskuje 1 poziom {@condition Exhaustion|XPHB}."
+      "Obszar burzy piaskowej Calim jest {@variantrule Heavily Obscured|XPHB}, a otwarte płomienie w tym obszarze gasną. Stwór wykonuje rzut obronny na Kondycję ({@dc 10}) po każdej godzinie spędzonej w obszarze burzy. Przy nieudanym rzucie stwór zyskuje 1 poziom {@condition Exhaustion|XPHB}."
     ],
     "hazardType": "Zagrożenie środowiskowe"
   },
@@ -111,24 +111,24 @@
     "name": "Zawalający się Sufit",
     "entries": [
       "Ta pułapka wykorzystuje drut potykacz, by zawalić niestabilny fragment sufitu. Drut potykacz znajduje się 3 cale nad ziemią i rozciąga się między dwoma słabymi podporami, które przewracają się, gdy drut zostanie pociągnięty.",
-      "Pierwszy stwór, który przekroczy drut potykacz, powoduje, że podpory się przewracają, a niestabilny fragment sufitu zawala się. Każdy stwór pod niestabilnym fragmentem sufitu musi zdać rzut obronny Zręczności ({@dc 13}), otrzymując 11 ({@damage 2d10}) obrażeń obuchowych przy nieudanym rzucie lub połowę tych obrażeń przy udanym. Gruz z zawalenia zamienia uwięziony obszar w {@variantrule Difficult Terrain|XPHB}.",
+      "Pierwszy stwór, który przekroczy drut potykacz, powoduje, że podpory się przewracają, a niestabilny fragment sufitu zawala się. Każdy stwór pod niestabilnym fragmentem sufitu musi zdać rzut obronny na Zręczność ({@dc 13}), otrzymując 11 ({@damage 2d10}) obrażeń obuchowych przy nieudanym rzucie lub połowę tych obrażeń przy udanym. Gruz z zawalenia zamienia uwięziony obszar w {@variantrule Difficult Terrain|XPHB}.",
       {
         "type": "entries",
         "name": "Wykrycie i Rozbrojenie",
         "entries": [
-          "Jako akcję {@action Search|XPHB}, stwór może zbadać zapułapkowany obszar i wykonać test Mądrości ({@skill Perception|XPHB}) ({@dc 11}), wykrywając przy udanym teście drut potykacz i niestabilny fragment sufitu. Po wykryciu drut potykacz można łatwo przeciąć lub ominąć (bez wymaganego testu zdolności)."
+          "Jako akcję {@action Search|XPHB}, stwór może zbadać zapułapkowany obszar i wykonać test Mądrości ({@skill Perception|XPHB}) ({@dc 11}), wykrywając przy udanym teście drut potykacz i niestabilny fragment sufitu. Po wykryciu drut potykacz można łatwo przeciąć lub ominąć (bez wymaganego testu cechy)."
         ]
       },
       {
         "type": "entries",
         "name": "Na Wyższych Poziomach",
         "entries": [
-          "Możesz skalować tę pułapkę na wyższe poziomy, zwiększając obrażenia i CT rzutu obronnego, jak pokazano w poniższej tabeli.",
+          "Możesz skalować tę pułapkę na wyższe poziomy, zwiększając obrażenia i ST rzutu obronnego, jak pokazano w poniższej tabeli.",
           {
             "type": "table",
             "colLabels": [
               "Poziomy",
-              "Obrażenia Obuchowe",
+              "Obrażenia obuchowe",
               "CT Rzutu Obronnego"
             ],
             "colStyles": [
@@ -163,10 +163,10 @@
     "name": "Zawalający się Sufit",
     "entries": [
       "Ta pułapka wykorzystuje drut potykacz, by zawalić podpory utrzymujące niestabilny fragment sufitu.",
-      "Przewód wyzwalający znajduje się 3 cale nad ziemią i rozciąga się pomiędzy dwiema belkami nośnymi. DC umożliwiający wykrycie przewodu wyzwalającego wynosi 10. Pomyślna kontrola zręczności {@dc 15} przy użyciu {@item thieves' tools|phb} powoduje nieszkodliwe wyłączenie przewodu wyzwalającego. Postać bez {@item thieves' tools|phb} może wykonać ten test z niekorzyścią, używając dowolnej ostrej broni lub ostrego narzędzia. W przypadku nieudanego testu uruchamiana jest pułapka.",
+      "Przewód wyzwalający znajduje się 3 cale nad ziemią i rozciąga się pomiędzy dwiema belkami nośnymi. ST umożliwiający wykrycie przewodu wyzwalającego wynosi 10. Pomyślna test Zręczności {@dc 15} przy użyciu {@item thieves' tools|phb} powoduje nieszkodliwe wyłączenie przewodu wyzwalającego. Postać bez {@item thieves' tools|phb} może wykonać ten test z utrudnieniem, używając dowolnej ostrej broni lub ostrego narzędzia. W przypadku nieudanego testu uruchamiana jest pułapka.",
       "Każdy, kto zbada belki, może łatwo stwierdzić, że są jedynie zaklinowane na miejscu. Jako akcję postać może przewrócić belkę, powodując uruchomienie pułapki.",
       "Sufit nad drutem potykaczem jest w złym stanie, a każdy, kto go widzi, może stwierdzić, że grozi zawaleniem.",
-      "Gdy pułapka zostaje uruchomiona, niestabilny sufit zawala się. Każdy stwór w obszarze pod niestabilnym fragmentem musi zdać rzut obronny Zręczności ({@dc 15}), otrzymując 22 ({@damage 4d10}) obrażeń obuchowych przy nieudanym rzucie lub połowę tych obrażeń przy udanym. Po uruchomieniu pułapki podłoga obszaru pokrywa się gruzem i staje się {@quickref difficult terrain||3}."
+      "Gdy pułapka zostaje uruchomiona, niestabilny sufit zawala się. Każdy stwór w obszarze pod niestabilnym fragmentem musi zdać rzut obronny na Zręczność ({@dc 15}), otrzymując 22 ({@damage 4d10}) obrażenia obuchowe przy nieudanym rzucie lub połowę tych obrażeń przy udanym. Po uruchomieniu pułapki podłoga obszaru pokrywa się gruzem i staje się {@quickref difficult terrain||3}."
     ],
     "hazardType": "Pułapka mechaniczna"
   },
@@ -180,7 +180,7 @@
   "danse-macabre": {
     "name": "Danse Macabre",
     "entries": [
-      "Ta {@variantrule haunted traps|VRGR|nawiedzona pułapka} obejmuje sferę o promieniu 20 stóp wyśrodkowaną na starożytnym, lecz nieskazitelnym instrumencie. Gdy stwór wchodzi do tego obszaru, emanacja pułapki przejawia się jako dźwięk odległej, żałobnej muzyki. Rundę później pojawia się widmowy wykonawca i zaczyna grać na instrumencie przez kolejną minutę. Podczas gdy wykonawca gra, każdy stwór, który wchodzi lub zaczyna swoją turę w obszarze nawiedzonej pułapki, musi zdać rzut obronny Mądrości ({@dc 14}) lub uniesie się 20 stóp w powietrze i zostanie dotknięty zaklęciem {@spell Otto's irresistible dance}. Tam dołączają do niego iluzoryczni tancerze, z którymi tańczy do końca pieśni wykonawcy. Jako akcję tańczący stwór może powtórzyć rzut obronny, by zakończyć na sobie ten efekt, po czym spada z wysokości 20 stóp i otrzymuje {@damage 2d6} obrażeń obuchowych. Jeśli rzut obronny stwora przeciwko pułapce lub próba zaprzestania tańca zakończy się sukcesem, stwór jest odporny na tę nawiedzoną pułapkę przez następne 24 godziny.",
+      "Ta {@variantrule haunted traps|VRGR|nawiedzona pułapka} obejmuje sferę o promieniu 20 stóp wyśrodkowaną na starożytnym, lecz nieskazitelnym instrumencie. Gdy stwór wchodzi do tego obszaru, emanacja pułapki przejawia się jako dźwięk odległej, żałobnej muzyki. Rundę później pojawia się widmowy wykonawca i zaczyna grać na instrumencie przez kolejną minutę. Podczas gdy wykonawca gra, każdy stwór, który wchodzi lub zaczyna swoją turę w obszarze nawiedzonej pułapki, musi zdać rzut obronny na Mądrość ({@dc 14}) lub uniesie się 20 stóp w powietrze i zostanie dotknięty zaklęciem {@spell Otto's irresistible dance}. Tam dołączają do niego iluzoryczni tancerze, z którymi tańczy do końca pieśni wykonawcy. Jako akcję tańczący stwór może powtórzyć rzut obronny, by zakończyć na sobie ten efekt, po czym spada z wysokości 20 stóp i otrzymuje {@damage 2d6} obrażeń obuchowych. Jeśli rzut obronny stwora przeciwko pułapce lub próba zaprzestania tańca zakończy się sukcesem, stwór jest odporny na tę nawiedzoną pułapkę przez następne 24 godziny.",
       "Podczas gdy widmowy wykonawca gra, każdy stwór w obszarze nawiedzonej pułapki może użyć akcji, by spróbować przekonać wykonawcę do zaprzestania gry, czyniąc to poprzez udany test Charyzmy ({@skill Persuasion}) ({@dc 14}). Gdy wykonawca przestaje grać, wszystkie stwory dotknięte nawiedzoną pułapką zostają uwolnione od jej efektów i bezpiecznie opadają na ziemię."
     ],
     "hazardType": "Pułapka"
@@ -195,7 +195,7 @@
   "deep-water": {
     "name": "Głęboka Woda",
     "entries": [
-      "Pływanie w głębokiej wodzie (ponad 100 stóp głębokości) stwarza dodatkowe trudności ze względu na ciśnienie wody i niską temperaturę. Po każdej godzinie pływania w głębokiej wodzie stwór, który nie ma Prędkości Pływania, musi zdać rzut obronny Kondycji ({@dc 10}) lub zyskać 1 poziom {@condition Exhaustion|XPHB}."
+      "Pływanie w głębokiej wodzie (ponad 100 stóp głębokości) stwarza dodatkowe trudności ze względu na ciśnienie wody i niską temperaturę. Po każdej godzinie pływania w głębokiej wodzie stwór, który nie ma Prędkości Pływania, musi zdać rzut obronny na Kondycję ({@dc 10}) lub zyskać 1 poziom {@condition Exhaustion|XPHB}."
     ],
     "hazardType": "Zagrożenie środowiskowe"
   },
@@ -256,43 +256,43 @@
   "extreme-cold": {
     "name": "Skrajny Mróz",
     "entries": [
-      "Gdy temperatura wynosi 0 stopni Fahrenheita lub mniej, stwór wystawiony na skrajny mróz musi zdać rzut obronny Kondycji ({@dc 10}) pod koniec każdej godziny lub zyskać 1 poziom {@condition Exhaustion|XPHB}. Stwory posiadające {@variantrule Resistance|XPHB} lub {@variantrule Immunity|XPHB} na obrażenia Zimnem automatycznie zdają ten rzut."
+      "Gdy temperatura wynosi 0 stopni Fahrenheita lub mniej, stwór wystawiony na skrajny mróz musi zdać rzut obronny na Kondycję ({@dc 10}) pod koniec każdej godziny lub zyskać 1 poziom {@condition Exhaustion|XPHB}. Stwory posiadające {@variantrule Resistance|XPHB} lub {@variantrule Immunity|XPHB} na obrażenia od zimna automatycznie zdają ten rzut."
     ],
     "hazardType": "Zagrożenie środowiskowe"
   },
   "extreme-cold-dmg": {
     "name": "Skrajny Mróz",
     "entries": [
-      "Gdy temperatura wynosi 0 stopni Fahrenheita lub mniej, stwór wystawiony na mróz musi zdać rzut obronny Kondycji ({@dc 10}) pod koniec każdej godziny lub zyskać jeden poziom {@condition exhaustion}. Stwory odporne lub uodpornione na obrażenia zimnem automatycznie zdają ten rzut obronny, podobnie jak stwory noszące odzież na zimno (grube płaszcze, rękawice itp.) oraz stwory naturalnie przystosowane do zimnego klimatu."
+      "Gdy temperatura wynosi 0 stopni Fahrenheita lub mniej, stwór wystawiony na mróz musi zdać rzut obronny na Kondycję ({@dc 10}) pod koniec każdej godziny lub zyskać jeden poziom {@condition exhaustion}. Stwory odporne lub uodpornione na obrażenia od zimna automatycznie zdają ten rzut obronny, podobnie jak stwory noszące odzież na zimno (grube płaszcze, rękawice itp.) oraz stwory naturalnie przystosowane do zimnego klimatu."
     ],
     "hazardType": "Pogoda"
   },
   "extreme-heat": {
     "name": "Skrajny Upał",
     "entries": [
-      "Gdy temperatura wynosi 100 stopni Fahrenheita lub więcej, stwór wystawiony na skrajny upał i niemający dostępu do wody pitnej musi zdać rzut obronny Kondycji pod koniec każdej godziny lub zyskać 1 poziom {@condition Exhaustion|XPHB}. CT wynosi 5 dla pierwszej godziny i wzrasta o 1 za każdą kolejną godzinę. Stwory noszące Średnią lub Ciężką zbroję mają {@variantrule Disadvantage|XPHB} w tym rzucie. Stwory posiadające {@variantrule Resistance|XPHB} lub {@variantrule Immunity|XPHB} na obrażenia Ogniem automatycznie zdają ten rzut."
+      "Gdy temperatura wynosi 100 stopni Fahrenheita lub więcej, stwór wystawiony na skrajny upał i niemający dostępu do wody pitnej musi zdać rzut obronny na Kondycję pod koniec każdej godziny lub zyskać 1 poziom {@condition Exhaustion|XPHB}. CT wynosi 5 dla pierwszej godziny i wzrasta o 1 za każdą kolejną godzinę. Stwory noszące Średnią lub Ciężką zbroję mają {@variantrule Disadvantage|XPHB} w tym rzucie. Stwory posiadające {@variantrule Resistance|XPHB} lub {@variantrule Immunity|XPHB} na obrażenia od ognia automatycznie zdają ten rzut."
     ],
     "hazardType": "Zagrożenie środowiskowe"
   },
   "extreme-heat-dmg": {
     "name": "Skrajny Upał",
     "entries": [
-      "Gdy temperatura wynosi 100 stopni Fahrenheita lub więcej, stwór wystawiony na upał i niemający dostępu do wody pitnej musi zdać rzut obronny Kondycji pod koniec każdej godziny lub zyskać jeden poziom {@condition exhaustion}. CT wynosi 5 dla pierwszej godziny i wzrasta o 1 za każdą kolejną godzinę.",
-      "Stwory noszące średnią lub ciężką zbroję, lub odziane w ciepłą odzież, mają utrudnienie w tym rzucie obronnym. Stwory odporne lub uodpornione na obrażenia ogniem automatycznie zdają ten rzut, podobnie jak stwory naturalnie przystosowane do gorącego klimatu."
+      "Gdy temperatura wynosi 100 stopni Fahrenheita lub więcej, stwór wystawiony na upał i niemający dostępu do wody pitnej musi zdać rzut obronny na Kondycję pod koniec każdej godziny lub zyskać jeden poziom {@condition exhaustion}. CT wynosi 5 dla pierwszej godziny i wzrasta o 1 za każdą kolejną godzinę.",
+      "Stwory noszące średnią lub ciężką zbroję, lub odziane w ciepłą odzież, mają utrudnienie w tym rzucie obronnym. Stwory odporne lub uodpornione na obrażenia od ognia automatycznie zdają ten rzut, podobnie jak stwory naturalnie przystosowane do gorącego klimatu."
     ],
     "hazardType": "Pogoda"
   },
   "faceless-malice": {
     "name": "Bezlica Złość",
     "entries": [
-      "Ta {@variantrule haunted traps|VRGR|nawiedzona pułapka} obejmuje sześcian o boku 15 stóp przed zdobionym lustrem wiszącym na ścianie. Gdy widoczny stwór wchodzi do tego obszaru, emanacja pułapki przejawia się jako zniekształcone odbicie stwora w lustrze. Jeśli ten stwór wciąż znajduje się w obszarze na początku swojej następnej tury, musi zdać rzut obronny Mądrości ({@dc 12}) lub zostaje {@condition blinded}, {@condition deafened} i pozbawiony możliwości mówienia przez 1 minutę. Dodatkowo iluzja sprawia, że wygląda, jakby twarz stwora została wymazana. Zaklęcie {@spell remove curse} kończy ten efekt, podobnie jak zniszczenie lustra. Lustro ma KP 12, 10 punktów wytrzymałości, podatność na obrażenia obuchowe oraz immunitet na obrażenia trucizną i psychiczne. Po tym, jak stwór nie zda rzutu obronnego przeciwko pułapce, pułapka nie aktywuje się ponownie przez 24 godziny."
+      "Ta {@variantrule haunted traps|VRGR|nawiedzona pułapka} obejmuje sześcian o boku 15 stóp przed zdobionym lustrem wiszącym na ścianie. Gdy widoczny stwór wchodzi do tego obszaru, emanacja pułapki przejawia się jako zniekształcone odbicie stwora w lustrze. Jeśli ten stwór wciąż znajduje się w obszarze na początku swojej następnej tury, musi zdać rzut obronny na Mądrość ({@dc 12}) lub zostaje {@condition blinded}, {@condition deafened} i pozbawiony możliwości mówienia przez 1 minutę. Dodatkowo iluzja sprawia, że wygląda, jakby twarz stwora została wymazana. Zaklęcie {@spell remove curse} kończy ten efekt, podobnie jak zniszczenie lustra. Lustro ma KP 12, 10 punktów wytrzymałości, podatność na obrażenia obuchowe oraz niewrażliwość na obrażenia od trucizny i psychiczne. Po tym, jak stwór nie zda rzutu obronnego przeciwko pułapce, pułapka nie aktywuje się ponownie przez 24 godziny."
     ],
     "hazardType": "Pułapka"
   },
   "falling": {
     "name": "Upadek",
     "entries": [
-      "Stwór, który spada, otrzymuje {@damage 1d6} obrażeń Obuchowych pod koniec upadku za każde 10 stóp, które przeleciał, maksymalnie {@damage 20d6}. Gdy stwór ląduje, uzyskuje stan {@condition Prone|XPHB}, chyba że uniknie otrzymania jakichkolwiek obrażeń z upadku.",
+      "Stwór, który spada, otrzymuje {@damage 1d6} obrażeń obuchowych pod koniec upadku za każde 10 stóp, które przeleciał, maksymalnie {@damage 20d6}. Gdy stwór ląduje, uzyskuje stan {@condition Prone|XPHB}, chyba że uniknie otrzymania jakichkolwiek obrażeń z upadku.",
       "Stwór, który wpada do wody lub innej cieczy, może użyć swojej {@variantrule Reaction|XPHB}, by wykonać test Siły ({@skill Athletics|XPHB}) lub Zręczności ({@skill Athletics|XPHB}) ({@dc 15}), by uderzyć w powierzchnię głową lub stopami do przodu. Przy udanym teście wszelkie obrażenia wynikające z upadku zostają zmniejszone o połowę."
     ],
     "hazardType": "Zagrożenie"
@@ -308,19 +308,19 @@
     "name": "Opadająca Sieć",
     "entries": [
       "Pułapka z opadającą siecią wykorzystuje drut potykacz, by zwolnić obciążoną, dziesięciostopową {@item Net|XPHB} zawieszoną u sufitu. Drut potykacz znajduje się 3 cale nad ziemią i rozciąga się między dwiema kolumnami lub drzewami.",
-      "Pierwszy stwór, który przekroczy drut potykacz, powoduje opadnięcie sieci na niego. Cel musi zdać rzut obronny Zręczności ({@dc 10}) lub uzyskać stan {@condition Restrained|XPHB}, dopóki się nie uwolni. Cel automatycznie osiąga sukces, jeśli jest Wielki lub większy. Stwór może poświęcić akcję na wykonanie testu Siły ({@skill Athletics|XPHB}) ({@dc 10}), uwalniając siebie lub inny stwór w swoim zasięgu z sieci przy udanym teście.",
+      "Pierwszy stwór, który przekroczy drut potykacz, powoduje opadnięcie sieci na niego. Cel musi zdać rzut obronny na Zręczność ({@dc 10}) lub uzyskać stan {@condition Restrained|XPHB}, dopóki się nie uwolni. Cel automatycznie osiąga sukces, jeśli jest Wielki lub większy. Stwór może poświęcić akcję na wykonanie testu Siły ({@skill Athletics|XPHB}) ({@dc 10}), uwalniając siebie lub inny stwór w swoim zasięgu z sieci przy udanym teście.",
       {
         "type": "entries",
         "name": "Wykrycie i Rozbrojenie",
         "entries": [
-          "Jako akcję {@action Search|XPHB}, stwór może zbadać zapułapkowany obszar i wykonać test Mądrości ({@skill Perception|XPHB}) ({@dc 11}), wykrywając przy udanym teście drut potykacz i zawieszoną Sieć. Po wykryciu drut potykacz można łatwo przeciąć lub ominąć (bez wymaganego testu zdolności)."
+          "Jako akcję {@action Search|XPHB}, stwór może zbadać zapułapkowany obszar i wykonać test Mądrości ({@skill Perception|XPHB}) ({@dc 11}), wykrywając przy udanym teście drut potykacz i zawieszoną Sieć. Po wykryciu drut potykacz można łatwo przeciąć lub ominąć (bez wymaganego testu cechy)."
         ]
       },
       {
         "type": "entries",
         "name": "Zniszczenie Sieci",
         "entries": [
-          "Zredukowanie Sieci do 0 punktów wytrzymałości uwalnia każdego stwora w niej uwięzionego (statystyki {@item Net|XPHB|Sieci} znajdziesz w {@book Player's Handbook|XPHB|Podręczniku Gracza})."
+          "Zredukowanie Sieci do 0 punktów wytrzymałości uwalnia każdego stwora w niej uwięzionego (statystyki {@item Net|XPHB|Sieci} znajdziesz w {@book Podręczniku Gracza|XPHB})."
         ]
       },
       {
@@ -334,7 +334,7 @@
         "type": "entries",
         "name": "Na Wyższych Poziomach",
         "entries": [
-          "Możesz skalować tę pułapkę na wyższe poziomy, zwiększając ciężar Sieci, co zwiększa CT rzutu obronnego oraz CT testu Siły ({@skill Athletics|XPHB}) w następujący sposób: {@dc 12} na poziomach 5-10, {@dc 14} na poziomach 11-16, lub {@dc 16} na poziomach 17-20."
+          "Możesz skalować tę pułapkę na wyższe poziomy, zwiększając ciężar Sieci, co zwiększa ST rzutu obronnego oraz CT testu Siły ({@skill Athletics|XPHB}) w następujący sposób: {@dc 12} na poziomach 5-10, {@dc 14} na poziomach 11-16, lub {@dc 16} na poziomach 17-20."
         ]
       }
     ],
@@ -345,7 +345,7 @@
     "entries": [
       "Ta pułapka wykorzystuje drut potykacz, by zwolnić sieć zawieszoną u sufitu.",
       "Drut potykacz znajduje się 3 cale nad ziemią i rozciąga się między dwiema kolumnami lub drzewami. Sieć jest ukryta pod pajęczynami lub liśćmi. CT wykrycia drutu potykacza i sieci wynosi 10. Udany test Zręczności ({@dc 15}) z użyciem złodziejskich narzędzi nieszkodliwie zrywa drut potykacz. Postać bez złodziejskich narzędzi może wykonać ten test z utrudnieniem, używając dowolnej broni lub narzędzia z ostrzem. Przy nieudanym teście pułapka zostaje uruchomiona.",
-      "Gdy pułapka zostaje uruchomiona, sieć opada, pokrywając obszar o boku 10 stóp. Ci, którzy znajdą się w tym obszarze, zostają uwięzieni pod siecią i {@condition restrained}, a ci, którzy nie zdadzą rzutu obronnego Siły ({@dc 10}), zostają również powaleni na ziemię ({@condition prone}).",
+      "Gdy pułapka zostaje uruchomiona, sieć opada, pokrywając obszar o boku 10 stóp. Ci, którzy znajdą się w tym obszarze, zostają uwięzieni pod siecią i {@condition restrained}, a ci, którzy nie zdadzą rzutu obronnego na Siłę ({@dc 10}), zostają również powaleni na ziemię ({@condition prone}).",
       "Stwór może użyć akcji, by wykonać test Siły ({@dc 10}), uwalniając siebie lub inny stwór w swoim zasięgu przy sukcesie. Sieć ma KP 10 i 20 punktów wytrzymałości.",
       "Zadanie sieci 5 obrażeń siecznych (KP 10) niszczy jej pięciostopowy fragment, uwalniając każdego stwora w nim uwięzionego."
     ],
@@ -354,7 +354,7 @@
   "falling-onto-a-creature": {
     "name": "Upadek na Stwora",
     "entries": [
-      "Jeśli stworzenie wpadnie na przestrzeń drugiego stworzenia, a żadne z nich nie jest Malutkie, drugie stworzenie musi wykonać udany rzut obronny na Zręczność {@dc 15}, w przeciwnym razie zostanie uderzone przez spadające stworzenie, a wszelkie obrażenia powstałe w wyniku upadku zostaną równo podzielone pomiędzy nie.Uderzona istota również zostaje powalona na {@condition prone}, chyba że jest o dwa lub więcej rozmiarów większa od spadającej istoty."
+      "Jeśli stworzenie wpadnie na przestrzeń drugiego stworzenia, a żadne z nich nie jest Malutkie, drugie stworzenie musi wykonać udany rzut obronny na Zręczność {@dc 15}, w przeciwnym razie zostanie uderzone przez spadające stworzenie, a wszelkie obrażenia powstałe w wyniku upadku zostaną równo podzielone pomiędzy nie. Uderzona istota również zostaje powalona na {@condition prone}, chyba że jest o dwa lub więcej rozmiarów większa od spadającej istoty."
     ],
     "hazardType": "Zagrożenie dziczy"
   },
@@ -377,7 +377,7 @@
     "entries": [
       "Ta pułapka jest aktywowana, gdy intruz stanie na ukrytej płytce naciskowej, uwalniając magiczny podmuch ognia z pobliskiego posągu. Posąg może przedstawiać dowolną postać, w tym smoka lub czarodzieja rzucającego zaklęcie.",
       "CT wykrycia płytki naciskowej wynosi 15, podobnie jak wykrycie słabych śladów przypalenia na podłodze i ścianach. Zaklęcie lub inny efekt zdolny wyczuć obecność magii, taki jak wykrycie magii, ujawnia aurę magii ewokacji wokół posągu.",
-      "Pułapka aktywuje się, gdy na płytce naciskowej umieszczony zostanie ciężar przekraczający 20 funtów, powodując uwolnienie przez posąg trzydziestostopowego stożka ognia. Każdy stwór w ogniu musi wykonać rzut obronny Zręczności ({@dc 13}), otrzymując 22 ({@damage 4d10}) obrażeń ognia przy nieudanym rzucie lub połowę tych obrażeń przy udanym.",
+      "Pułapka aktywuje się, gdy na płytce naciskowej umieszczony zostanie ciężar przekraczający 20 funtów, powodując uwolnienie przez posąg trzydziestostopowego stożka ognia. Każdy stwór w ogniu musi wykonać rzut obronny na Zręczność ({@dc 13}), otrzymując 22 ({@damage 4d10}) obrażenia od ognia przy nieudanym rzucie lub połowę tych obrażeń przy udanym.",
       "Zaklinowanie żelaznego kolca lub innego przedmiotu pod płytką naciskową uniemożliwia aktywację pułapki. Udane rzucenie zaklęcia {@spell dispel magic} ({@dc 13}) na posąg niszczy pułapkę."
     ],
     "hazardType": "Pułapka magiczna"
@@ -385,7 +385,7 @@
   "fire-casting-statue": {
     "name": "Rzucający Ogniem Posąg",
     "entries": [
-      "Gdy stwór wejdzie na płytkę naciskową tej pułapki po raz pierwszy w danej turze lub zaczyna na niej swoją turę, pobliski posąg wydycha piętnastostopowy {@variantrule Cone [Area of Effect]|XPHB|Stożek} magicznego ognia. Posąg może wyglądać dowolnie, na przykład jak smok lub czarodziej. Każdy stwór w Stożku musi zdać rzut obronny Zręczności ({@dc 15}), otrzymując 11 ({@damage 2d10}) obrażeń Ogniem przy nieudanym rzucie lub połowę tych obrażeń przy udanym.",
+      "Gdy stwór wejdzie na płytkę naciskową tej pułapki po raz pierwszy w danej turze lub zaczyna na niej swoją turę, pobliski posąg wydycha piętnastostopowy {@variantrule Cone [Area of Effect]|XPHB|Stożek} magicznego ognia. Posąg może wyglądać dowolnie, na przykład jak smok lub czarodziej. Każdy stwór w Stożku musi zdać rzut obronny na Zręczność ({@dc 15}), otrzymując 11 ({@damage 2d10}) obrażeń od ognia przy nieudanym rzucie lub połowę tych obrażeń przy udanym.",
       {
         "type": "entries",
         "name": "Wykrycie i Rozbrojenie",
@@ -403,7 +403,7 @@
             "type": "table",
             "colLabels": [
               "Poziomy",
-              "Obrażenia Ogniem",
+              "Obrażenia od ognia",
               "Obszar Działania"
             ],
             "colStyles": [
@@ -438,7 +438,7 @@
     "name": "Grzyb Kuli Ognia",
     "entries": [
       "Grzyb kuli ognia to Mały, nieożywiony grzyb, który może wyrastać wszędzie tam, gdzie grzyby występują obficie. Jego świecący, pomarańczowy kapelusz rzuca {@variantrule Bright Light|XPHB} w promieniu 15 stóp oraz {@variantrule Dim Light|XPHB} w dodatkowym promieniu 15 stóp.",
-      "Grzyb kuli ognia ma KP 10, 6 pw oraz {@variantrule Immunity|XPHB} na obrażenia Psychiczne. Gdy spadnie do 0 punktów wytrzymałości, grzyb eksploduje, jakby zaklęcie {@spell Fireball|XPHB} (rzut obronny {@dc 15}) zostało wyśrodkowane na nim.",
+      "Grzyb kuli ognia ma KP 10, 6 pw oraz {@variantrule Immunity|XPHB} na obrażenia psychiczne. Gdy spadnie do 0 punktów wytrzymałości, grzyb eksploduje, jakby zaklęcie {@spell Fireball|XPHB} (rzut obronny {@dc 15}) zostało wyśrodkowane na nim.",
       {
         "type": "entries",
         "name": "Na Wyższych Poziomach",
@@ -452,7 +452,7 @@
   "flame-storm": {
     "name": "Ognista Burza",
     "entries": [
-      "Zakopcone chmury burzowe przeszyte czerwonymi i pomarańczowymi błyskawicami uwalniają potok ognistych kropli. Każdy stwór schwytany w płonącym deszczu otrzymuje {@damage 2d6} obrażeń ognia na początku każdej swojej tury. Krople podpalają wszelkie łatwopalne przedmioty, które nie są noszone ani trzymane; w przeciwnym razie krople natychmiast gasną. Dym, sadza, trzaskanie i niski ryk burzy nakładają utrudnienie na testy Mądrości ({@skill Perception}) i rzuty na atak dystansowy.",
+      "Zakopcone chmury burzowe przeszyte czerwonymi i pomarańczowymi błyskawicami uwalniają potok ognistych kropli. Każdy stwór schwytany w płonącym deszczu otrzymuje {@damage 2d6} obrażeń od ognia na początku każdej swojej tury. Krople podpalają wszelkie łatwopalne przedmioty, które nie są noszone ani trzymane; w przeciwnym razie krople natychmiast gasną. Dym, sadza, trzaskanie i niski ryk burzy nakładają utrudnienie na testy Mądrości ({@skill Perception}) i rzuty ataku dystansowy.",
       "Ognista burza trwa zwykle {@dice 2d4} minuty, choć chmury burzowe, z których się wywodzi, mogą utrzymywać się przez wiele dni, tworząc wiele ognistych burz."
     ],
     "hazardType": "Burza nadnaturalna"
@@ -468,24 +468,24 @@
   "frigid-water": {
     "name": "Lodowata Woda",
     "entries": [
-      "Stwór może być zanurzony w lodowatej wodzie przez liczbę minut równą jego wartości Kondycji, zanim dotkną go jakiekolwiek negatywne efekty. Każda dodatkowa minuta spędzona w lodowatej wodzie wymaga od stwora zdania rzutu obronnego Kondycji ({@dc 10}) lub zyskania 1 poziomu {@condition Exhaustion|XPHB}. Stwory posiadające {@variantrule Resistance|XPHB} lub {@variantrule Immunity|XPHB} na obrażenia Zimnem automatycznie zdają ten rzut, podobnie jak stwory naturalnie przystosowane do życia w lodowatej wodzie."
+      "Stwór może być zanurzony w lodowatej wodzie przez liczbę minut równą jego wartości Kondycji, zanim dotkną go jakiekolwiek negatywne efekty. Każda dodatkowa minuta spędzona w lodowatej wodzie wymaga od stwora zdania rzutu obronnego na Kondycję ({@dc 10}) lub zyskania 1 poziomu {@condition Exhaustion|XPHB}. Stwory posiadające {@variantrule Resistance|XPHB} lub {@variantrule Immunity|XPHB} na obrażenia od zimna automatycznie zdają ten rzut, podobnie jak stwory naturalnie przystosowane do życia w lodowatej wodzie."
     ],
     "hazardType": "Zagrożenie środowiskowe"
   },
   "frigid-water-dmg": {
     "name": "Lodowata Woda",
     "entries": [
-      "Stwór może być zanurzony w lodowatej wodzie przez liczbę minut równą jego wartości Kondycji, zanim dotkną go jakiekolwiek negatywne efekty. Każda dodatkowa minuta spędzona w lodowatej wodzie wymaga od stwora zdania rzutu obronnego Kondycji ({@dc 10}) lub zyskania jednego poziomu {@condition exhaustion}. Stwory odporne lub uodpornione na obrażenia zimnem automatycznie zdają ten rzut, podobnie jak stwory naturalnie przystosowane do życia w lodowatej wodzie."
+      "Stwór może być zanurzony w lodowatej wodzie przez liczbę minut równą jego wartości Kondycji, zanim dotkną go jakiekolwiek negatywne efekty. Każda dodatkowa minuta spędzona w lodowatej wodzie wymaga od stwora zdania rzutu obronnego na Kondycję ({@dc 10}) lub zyskania jednego poziomu {@condition exhaustion}. Stwory odporne lub uodpornione na obrażenia od zimna automatycznie zdają ten rzut, podobnie jak stwory naturalnie przystosowane do życia w lodowatej wodzie."
     ],
     "hazardType": "Zagrożenie dziczy"
   },
   "glittermoss": {
     "name": "Blaskomech",
     "entries": [
-      "Intensywne pola niestabilnej magii mogą wytwarzać skrzący się, wielobarwny mech zwany blaskomchem. Jedna plama blaskomchu zajmuje kwadrat o boku 5 stóp. Blaskomech często można znaleźć w pobliżu {@book communal telepathy zones|NF|2|Strefy Wspólnej Telepatii} (patrz wcześniej w tym rozdziale), choć nie rośnie w bezpośrednim świetle słonecznym.",
-      "Stwór, który zetknie się z blaskomchem, wykonuje rzut obronny Kondycji ({@dc 12}). Przy nieudanym rzucie stwór otrzymuje 11 ({@dice 2d10}) obrażeń promienistych i uzyskuje stan {@condition Blinded|XPHB}. Będąc Oślepiony w ten sposób, stwór jest oświetlany przez skrzące się zarodniki i rzuca {@variantrule Bright Light|XPHB} w promieniu 10 stóp oraz {@variantrule Dim Light|XPHB} w dodatkowym promieniu 10 stóp. Stwór powtarza rzut obronny pod koniec każdej swojej tury, kończąc na sobie efekt przy sukcesie.",
-      "Zarodniki blaskomchu mogą przeskakiwać na pobliskie stwory. Podczas gdy dotknięty stwór jest Oślepiony przez blaskomech, każdy stwór, który zaczyna swoją turę w Jasnym Świetle rzucanym przez dotkniętego stwora, wykonuje rzut obronny Kondycji ({@dc 12}), otrzymując 11 ({@dice 2d10}) obrażeń promienistych przy nieudanym rzucie lub połowę tych obrażeń przy udanym.",
-      "Jakakolwiek ilość obrażeń Ogniem lub Nekrotycznych natychmiast niszczy plamę blaskomchu."
+      "Intensywne pola niestabilnej magii mogą wytwarzać skrzący się, wielobarwny mech zwany blaskomchem. Jedna plama blaskomchu zajmuje kwadrat o boku 5 stóp. Blaskomech często można znaleźć w pobliżu {@book communal telepathy zones|NF|2|Społeczna Strefa Telepatii} (patrz wcześniej w tym rozdziale), choć nie rośnie w bezpośrednim świetle słonecznym.",
+      "Stwór, który zetknie się z blaskomchem, wykonuje rzut obronny na Kondycję ({@dc 12}). Przy nieudanym rzucie stwór otrzymuje 11 ({@dice 2d10}) obrażeń promienistych i uzyskuje stan {@condition Blinded|XPHB}. Będąc Oślepiony w ten sposób, stwór jest oświetlany przez skrzące się zarodniki i rzuca {@variantrule Bright Light|XPHB} w promieniu 10 stóp oraz {@variantrule Dim Light|XPHB} w dodatkowym promieniu 10 stóp. Stwór powtarza rzut obronny pod koniec każdej swojej tury, kończąc na sobie efekt przy sukcesie.",
+      "Zarodniki blaskomchu mogą przeskakiwać na pobliskie stwory. Podczas gdy dotknięty stwór jest Oślepiony przez blaskomech, każdy stwór, który zaczyna swoją turę w Jasnym Świetle rzucanym przez dotkniętego stwora, wykonuje rzut obronny na Kondycję ({@dc 12}), otrzymując 11 ({@dice 2d10}) obrażeń promienistych przy nieudanym rzucie lub połowę tych obrażeń przy udanym.",
+      "Jakakolwiek ilość obrażeń od ognia lub Nekrotycznych natychmiast niszczy plamę blaskomchu."
     ],
     "hazardType": "Zagrożenie"
   },
@@ -494,8 +494,8 @@
     "entries": [
       "Kwaśny zielony śluz pożera ciało, materię organiczną i metal przy kontakcie. Jasnozielony, mokry i lepki, przywiera do ścian, podłóg i sufitów w postaci plam.",
       "Jedna plama zielonego śluzu zajmuje kwadrat o boku 5 stóp. Zielony śluz ma {@sense Blindsight|XPHB} o zasięgu 30 stóp i opada ze ścian oraz sufitów, gdy wykryje ruch poniżej siebie. Poza tym nie może się poruszać. Stwór świadomy obecności śluzu może uniknąć uderzenia nim przy udanym rzucie obronnym Zręczności ({@dc 10}).",
-      "Stwór, który zetknie się z zielonym śluzem, otrzymuje 5 ({@damage 1d10}) obrażeń Kwasem. Stwór otrzymuje te obrażenia ponownie na początku każdej swojej tury, dopóki śluz nie zostanie zeskrobany (co wymaga akcji) lub zniszczony. Wobec drewna lub metalu zielony śluz zadaje 11 ({@damage 2d10}) obrażeń Kwasem na rundę, a każdy niemagiczny drewniany lub metalowy przedmiot użyty do zeskrobania zielonego śluzu ulega zniszczeniu.",
-      "Bezpośrednie światło słoneczne lub jakakolwiek ilość obrażeń Zimnem, Ogniem lub Blaskiem niszczy plamę zielonego śluzu."
+      "Stwór, który zetknie się z zielonym śluzem, otrzymuje 5 ({@damage 1d10}) obrażeń od kwasu. Stwór otrzymuje te obrażenia ponownie na początku każdej swojej tury, dopóki śluz nie zostanie zeskrobany (co wymaga akcji) lub zniszczony. Wobec drewna lub metalu zielony śluz zadaje 11 ({@damage 2d10}) obrażeń od kwasu na rundę, a każdy niemagiczny drewniany lub metalowy przedmiot użyty do zeskrobania zielonego śluzu ulega zniszczeniu.",
+      "Bezpośrednie światło słoneczne lub jakakolwiek ilość obrażeń od zimna, Ogniem lub Blaskiem niszczy plamę zielonego śluzu."
     ],
     "hazardType": "Zagrożenie"
   },
@@ -504,15 +504,15 @@
     "entries": [
       "Ten kwaśny śluz pożera ciało, materię organiczną i metal przy kontakcie. Jasnozielony, mokry i lepki, przywiera do ścian, podłóg i sufitów w postaci plam.",
       "Plama zielonego szlamu pokrywa obszar o powierzchni 5 stóp, ma zasięg {@sense blindsight} do 30 stóp i spada ze ścian i sufitów, gdy wykryje ruch pod sobą. Poza tym nie ma możliwości poruszania się. Istota świadoma obecności śluzu może uniknąć uderzenia, wykonując udany rzut obronny na Zręczność {@dc 10}. W przeciwnym razie nie da się uniknąć spadającego śluzu.",
-      "Stwór, który zetknie się z zielonym śluzem, otrzymuje 5 ({@damage 1d10}) obrażeń kwasem. Stwór otrzymuje te obrażenia ponownie na początku każdej swojej tury, dopóki śluz nie zostanie zeskrobany lub zniszczony. Wobec drewna lub metalu zielony śluz zadaje 11 ({@damage 2d10}) obrażeń kwasem na rundę, a każda niemagiczna drewniana lub metalowa broń lub narzędzie użyte do zeskrobania śluzu ulega zniszczeniu.",
-      "Światło słoneczne, każdy efekt leczący choroby oraz każdy efekt zadający obrażenia zimnem, ogniem lub promieniste niszczy plamę zielonego śluzu."
+      "Stwór, który zetknie się z zielonym śluzem, otrzymuje 5 ({@damage 1d10}) obrażeń od kwasu. Stwór otrzymuje te obrażenia ponownie na początku każdej swojej tury, dopóki śluz nie zostanie zeskrobany lub zniszczony. Wobec drewna lub metalu zielony śluz zadaje 11 ({@damage 2d10}) obrażeń od kwasu na rundę, a każda niemagiczna drewniana lub metalowa broń lub narzędzie użyte do zeskrobania śluzu ulega zniszczeniu.",
+      "Światło słoneczne, każdy efekt leczący choroby oraz każdy efekt zadający obrażenia od zimna, ogniem lub promieniste niszczy plamę zielonego śluzu."
     ],
     "hazardType": "Zagrożenie"
   },
   "hailstorm": {
     "name": "Grad",
     "entries": [
-      "Burze gradowe zasypują podróżników opadającym lodem. Stwory wystawione na takie warunki muszą zdać rzut obronny Kondycji pod koniec każdej godziny lub zyskać 1 poziom Wyczerpania. CT wynosi 5 dla pierwszej godziny i wzrasta o 1 za każdą kolejną godzinę. Stwory noszące Średnią lub Ciężką zbroję mają Przewagę w tym rzucie."
+      "Burze gradowe zasypują podróżników opadającym lodem. Stwory wystawione na takie warunki muszą zdać rzut obronny na Kondycję pod koniec każdej godziny lub zyskać 1 poziom Wyczerpania. CT wynosi 5 dla pierwszej godziny i wzrasta o 1 za każdą kolejną godzinę. Stwory noszące Średnią lub Ciężką zbroję mają Przewagę w tym rzucie."
     ],
     "hazardType": "Zagrożenie środowiskowe"
   },
@@ -534,7 +534,7 @@
     "name": "Ukryty Dół",
     "entries": [
       "Ten dziesięciostopowy dół ma zawiaskową pokrywę wykonaną z materiału identycznego z otaczającą podłogą. Gdy stwór wejdzie na pokrywę, otwiera się ona jak klapa, powodując wpadnięcie stwora do dołu. Pokrywa pozostaje potem otwarta.",
-      "Stwór, który wpadnie do dołu, otrzymuje 3 ({@damage 1d6}) obrażeń Obuchowych z upadku.",
+      "Stwór, który wpadnie do dołu, otrzymuje 3 ({@damage 1d6}) obrażenia obuchowe z upadku.",
       {
         "type": "entries",
         "name": "Wykrycie i Rozbrojenie",
@@ -559,7 +559,7 @@
             "colLabels": [
               "Poziomy",
               "Głębokość Dołu",
-              "Obrażenia Obuchowe"
+              "Obrażenia obuchowe"
             ],
             "colStyles": [
               "col-2 text-center",
@@ -592,7 +592,7 @@
   "high-altitude": {
     "name": "Duża Wysokość",
     "entries": [
-      "Podróżowanie na wysokościach 10,000 stóp lub więcej nad poziomem morza jest wyczerpujące dla większości stworów ze względu na obniżoną ilość tlenu w powietrzu. Każda godzina spędzona przez takiego stwora na podróżowaniu na dużej wysokości liczy się jako 2 godziny dla celów ustalenia, jak długo taki stwór może podróżować (patrz \"{@book Travel Pace|XDMG|1|Tempo Podróży}\" w {@book chapter 2|XDMG|1}).",
+      "Podróżowanie na wysokościach 10,000 stóp lub więcej nad poziomem morza jest wyczerpujące dla większości stworów ze względu na obniżoną ilość tlenu w powietrzu. Każda godzina spędzona przez takiego stwora na podróżowaniu na dużej wysokości liczy się jako 2 godziny dla celów ustalenia, jak długo taki stwór może podróżować (patrz \"{@book Travel Pace|XDMG|1|Tempo Podróży}\" w {@book rozdziale 2|XDMG|1}).",
       "Stwory mogą przystosować się do dużej wysokości, spędzając na niej 30 dni lub więcej. Stwory nie mogą przystosować się do wysokości powyżej 20,000 stóp, chyba że są rdzennymi mieszkańcami takich środowisk."
     ],
     "hazardType": "Zagrożenie środowiskowe"
@@ -615,7 +615,7 @@
   "icon-of-the-lower-aerial-kingdoms": {
     "name": "Ikona Niższych Powietrznych Królestw",
     "entries": [
-      "Ten {@variantrule haunted traps|VRGR|nawiedzona pułapka} jest przywiązany do kuli o promieniu 3 metrów otaczającej złowieszczy posąg o wysokości 1 stopy przedstawiający groźną, czteroskrzydłą postać przypominającą ptaka.Raz dziennie, gdy stworzenie wejdzie na ten obszar, emanacja pułapki objawia się dźwiękiem odległych trzepoczących skrzydeł i podmuchem ciepłego powietrza.Jeśli na początku swojej następnej tury to stworzenie nadal znajduje się na tym obszarze, musi wykonać udany rzut obronny na Mądrość {@dc 16} lub być {@condition charmed} i {@condition incapacitated} przez 1 minutę.Warunki te trwają do czasu, aż stwór otrzyma obrażenia lub ktoś inny wykona akcję, aby nim wstrząsnąć.Jeśli dotknięta istota pozostaje {@condition charmed} przez pełną minutę, zostaje następnie dotknięta zaklęciem {@spell magic jar} , a jej dusza wchodzi do posągu i zostaje zastąpiona przez ducha bezcielesnego czarta.Efekt ten kończy się, gdy na dotkniętą istotę zostanie rzucony {@spell dispel evil and good} lub podobny czar, lub gdy posąg zostanie zniszczony.Posąg ma KP 17, 15 punktów wytrzymałości oraz odporność na trucizny i obrażenia psychiczne.",
+      "Ten {@variantrule haunted traps|VRGR|nawiedzona pułapka} jest przywiązany do kuli o promieniu 10 stóp otaczającej złowieszczy posąg o wysokości 1 stopy przedstawiający groźną, czteroskrzydłą postać przypominającą ptaka. Raz dziennie, gdy stworzenie wejdzie na ten obszar, emanacja pułapki objawia się dźwiękiem odległych trzepoczących skrzydeł i podmuchem ciepłego powietrza. Jeśli na początku swojej następnej tury to stworzenie nadal znajduje się na tym obszarze, musi wykonać udany rzut obronny na Mądrość {@dc 16} lub zostać {@condition charmed} i {@condition incapacitated} przez 1 minutę. Warunki te trwają do czasu, aż stwór otrzyma obrażenia lub ktoś inny wykona akcję, aby nim wstrząsnąć. Jeśli dotknięta istota pozostaje {@condition charmed} przez pełną minutę, zostaje następnie dotknięta zaklęciem {@spell magic jar}, a jej dusza wchodzi do posągu i zostaje zastąpiona przez ducha bezcielesnego czarta. Efekt ten kończy się, gdy na dotkniętą istotę zostanie rzucony {@spell dispel evil and good} lub podobne zaklęcie, lub gdy posąg zostanie zniszczony. Posąg ma KP 17, 15 punktów wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne.",
       "Ta nawiedzona pułapka przejawia się w wyniku diabelskiego wpływu. Rzucenie {@spell dispel evil and good} na posąg trwale rozbraja nawiedzoną pułapkę."
     ],
     "hazardType": "Pułapka"
@@ -658,7 +658,7 @@
           ],
           [
             "{@damage 24d10}",
-            "Wpadnięcie w wir ognia na {@book Elemental Plane of Fire|XDMG|5|Elementarnym Planie Ognia}, zmiażdżenie w szczękach boskiego stwora lub potwora wielkości księżyca"
+            "Wpadnięcie w wir ognia na {@book Elemental Plane of Fire|XDMG|5|Plan Żywiołów Ognia}, zmiażdżenie w szczękach boskiego stwora lub potwora wielkości księżyca"
           ]
         ]
       },
@@ -800,15 +800,15 @@
     "entries": [
       "Za każdym razem, gdy niekontrolowany ogień się rozprzestrzenia, może stworzyć inferno, które szybko pochłania stwory, przedmioty i roślinność.",
       "Inferno składa się z co najmniej czterech przylegających do siebie dziesięciostopowych {@variantrule Cube [Area of Effect]|XPHB|Sześcianów} ognia. Każdy z dziesięciostopowych Sześcianów inferna można zalać 10 galonami wody. Wystawienie na silny wiatr przez 1 minutę powoduje rozrost inferna, dodając {@dice 1d4} nowych dziesięciostopowych Sześcianów do jego objętości. Inferno pozbawione paliwa wypala się po {@dice 1d10} minutach.",
-      "Inferno uszkadza każdą roślinność lub przedmiot, który nie jest noszony ani trzymany, a którego dotyka, zadając natychmiast 22 ({@damage 4d10}) obrażeń Ogniem i ponownie pod koniec każdej minuty. Każdy stwór, który wchodzi do inferna po raz pierwszy w danej turze lub zaczyna w nim swoją turę, otrzymuje 22 ({@damage 4d10}) obrażeń Ogniem i zaczyna płonąć."
+      "Inferno uszkadza każdą roślinność lub przedmiot, który nie jest noszony ani trzymany, a którego dotyka, zadając natychmiast 22 ({@damage 4d10}) obrażeń od ognia i ponownie pod koniec każdej minuty. Każdy stwór, który wchodzi do inferna po raz pierwszy w danej turze lub zaczyna w nim swoją turę, otrzymuje 22 ({@damage 4d10}) obrażenia od ognia i zaczyna płonąć."
     ],
     "hazardType": "Zagrożenie"
   },
   "lightning-strikes": {
     "name": "Uderzenia Piorunów",
     "entries": [
-      "Za każdym razem, gdy obszar Pustyni Calim zostaje poddany zarówno silnemu wiatrowi, jak i ulewnym opadom (patrz {@book Calim Desert Weather table|FRAiF|4|Pogoda Pustyni Calim}), istnieje 25-procentowa szansa na powstanie burzy z piorunami. Stwory w obszarze takiej burzy są narażone na uderzenia piorunów.",
-      "Burza z piorunami trwa 1 godzinę. Po każdej minucie spędzonej w obszarze burzy z piorunami stwór rzuca {@b {@dice 1d6}}; przy wyniku 1 piorun uderza w stwora. Stwór wykonuje rzut obronny Zręczności ({@dc 15}), otrzymując {@b {@dice 3d10}} obrażeń od pioruna przy nieudanym rzucie lub połowę tych obrażeń przy udanym.",
+      "Za każdym razem, gdy obszar Pustyni Calim zostaje poddany zarówno silnemu wiatrowi, jak i ulewnym opadom (patrz {@book Calim Desert Weather table|FRAiF|4|Cicha pogoda na pustyni}), istnieje 25-procentowa szansa na powstanie burzy z piorunami. Stwory w obszarze takiej burzy są narażone na uderzenia piorunów.",
+      "Burza z piorunami trwa 1 godzinę. Po każdej minucie spędzonej w obszarze burzy z piorunami stwór rzuca {@b {@dice 1d6}}; przy wyniku 1 piorun uderza w stwora. Stwór wykonuje rzut obronny na Zręczność ({@dc 15}), otrzymując {@b {@dice 3d10}} obrażeń od pioruna przy nieudanym rzucie lub połowę tych obrażeń przy udanym.",
       {
         "type": "entries",
         "name": "Wykrywanie Burz z Piorunami",
@@ -884,15 +884,15 @@
   "morbid-memory": {
     "name": "Ponure Wspomnienie",
     "entries": [
-      "Pułapka ponurego wspomnienia nie stanowi wielkiego zagrożenia, ale okazuje się przydatna do ujawnienia ważnych i niepokojących obrazów przeszłości danego obszaru. Ta {@variantrule haunted traps|VRGR|nawiedzona pułapka} obejmuje pojedyncze pomieszczenie lub obszar o boku 30 stóp. Gdy stwór wchodzi do tego obszaru, emanacja pułapki przejawia się jako słabe, bezcielesne szepty. Jeśli ten stwór wciąż znajduje się w obszarze na początku swojej następnej tury, rozgrywa się iluzoryczna scena, powtarzająca jakieś straszliwe wydarzenie, które miało miejsce w tym miejscu. Ta wizja trwa zwykle 1 minutę. Gdy wizja się kończy, wszystkie stwory w tym obszarze, które widziały iluzję, muszą zdać rzut obronny Mądrości ({@dc 10}) lub zostają {@condition frightened} obszarem przez kolejne {@dice 1d4} rund. {@condition Frightened} stwory muszą podjąć akcję {@action Dash} i oddalić się od nawiedzonego obszaru najbezpieczniejszą dostępną drogą w każdej swojej turze, chyba że nie ma dokąd się przemieścić. Po aktywacji nawiedzonej pułapki nie aktywuje się ona ponownie przez 24 godziny."
+      "Pułapka ponurego wspomnienia nie stanowi wielkiego zagrożenia, ale okazuje się przydatna do ujawnienia ważnych i niepokojących obrazów przeszłości danego obszaru. Ta {@variantrule haunted traps|VRGR|nawiedzona pułapka} obejmuje pojedyncze pomieszczenie lub obszar o boku 30 stóp. Gdy stwór wchodzi do tego obszaru, emanacja pułapki przejawia się jako słabe, bezcielesne szepty. Jeśli ten stwór wciąż znajduje się w obszarze na początku swojej następnej tury, rozgrywa się iluzoryczna scena, powtarzająca jakieś straszliwe wydarzenie, które miało miejsce w tym miejscu. Ta wizja trwa zwykle 1 minutę. Gdy wizja się kończy, wszystkie stwory w tym obszarze, które widziały iluzję, muszą zdać rzut obronny na Mądrość ({@dc 10}) lub zostają {@condition frightened} obszarem przez kolejne {@dice 1d4} rund. {@condition Frightened} stwory muszą podjąć akcję {@action Dash} i oddalić się od nawiedzonego obszaru najbezpieczniejszą dostępną drogą w każdej swojej turze, chyba że nie ma dokąd się przemieścić. Po aktywacji nawiedzonej pułapki nie aktywuje się ona ponownie przez 24 godziny."
     ],
     "hazardType": "Pułapka"
   },
   "necrotic-tempest": {
-    "name": "Nekrotyczna Tempest",
+    "name": "Nekrotyczna Nawałnica",
     "entries": [
-      "Burze przesiąknięte esencją śmierci kłębią się mrocznymi chmurami, które przejawiają szczerzące zęby czaszki i kościano-białe błyskawice. Każdy stwór wystawiony na burzę, który nie jest konstruktem ani nieumarłym, musi zdać rzut obronny Kondycji ({@dc 13}) pod koniec każdej minuty lub otrzymać {@damage 3d6} obrażeń nekrotycznych.",
-      "Stwór, który umiera w nekrotycznej tempest, powstaje jako {@creature skeleton} lub {@creature zombie} (wybór DM-a) {@dice 1d10} minut później.",
+      "Burze przesiąknięte esencją śmierci kłębią się mrocznymi chmurami, które przejawiają szczerzące zęby czaszki i kościano-białe błyskawice. Każdy stwór wystawiony na burzę, który nie jest konstruktem ani nieumarłym, musi zdać rzut obronny na Kondycję ({@dc 13}) pod koniec każdej minuty lub otrzymać {@damage 3d6} obrażeń nekrotycznych.",
+      "Stwór, który umiera w nekrotycznej tempest, powstaje jako {@creature skeleton} lub {@creature zombie} (wybór MG-a) {@dice 1d10} minut później.",
       "Nekrotyczna tempest trwa {@dice 1d4} godzin i pozostawia po sobie zwiędłe uprawy oraz niezdatne do picia studnie na {@dice 1d4} dni po jej przejściu."
     ],
     "hazardType": "Burza nadnaturalna"
@@ -959,7 +959,7 @@
         "type": "entries",
         "name": "Nabijany Dół",
         "entries": [
-          "Ta pułapka z dołem to prosty, ukryty lub zamykający się dół z zaostrzonymi drewnianymi lub żelaznymi kolcami na dnie. Stwór wpadający do dołu otrzymuje 11 ({@damage 2d10}) obrażeń kłutych od kolców, oprócz wszelkich obrażeń z upadku. Jeszcze bardziej nieprzyjemne wersje mają kolce posmarowane trucizną. W takim przypadku każdy, kto otrzymuje obrażenia kłute od kolców, musi także zdać rzut obronny Kondycji ({@dc 13}), otrzymując 22 ({@damage 4d10}) obrażeń trucizną przy nieudanym rzucie, lub połowę tych obrażeń przy udanym."
+          "Ta pułapka z dołem to prosty, ukryty lub zamykający się dół z zaostrzonymi drewnianymi lub żelaznymi kolcami na dnie. Stwór wpadający do dołu otrzymuje 11 ({@damage 2d10}) obrażeń kłutych od kolców, oprócz wszelkich obrażeń z upadku. Jeszcze bardziej nieprzyjemne wersje mają kolce posmarowane trucizną. W takim przypadku każdy, kto otrzymuje obrażenia kłute od kolców, musi także zdać rzut obronny na Kondycję ({@dc 13}), otrzymując 22 ({@damage 4d10}) obrażenia od trucizny przy nieudanym rzucie, lub połowę tych obrażeń przy udanym."
         ]
       }
     ],
@@ -968,40 +968,40 @@
   "planar-effects": {
     "name": "Efekty Planarne",
     "entries": [
-      "Niektóre plany istnienia - oraz obszary na Planie Materialnym pozostające pod ich wpływem - mają nadnaturalne efekty na przebywające w nich stwory. Kilka przykładów przedstawiono poniżej. Zobacz {@book chapter 6|XDMG|5}, by dowiedzieć się więcej o planach istnienia.",
+      "Niektóre plany istnienia - oraz obszary na Planie Materialnym pozostające pod ich wpływem - mają nadnaturalne efekty na przebywające w nich stwory. Kilka przykładów przedstawiono poniżej. Zobacz {@book rozdział 6|XDMG|5}, by dowiedzieć się więcej o planach istnienia.",
       {
         "type": "entries",
         "name": "Acheronowa Żądza Krwi",
         "entries": [
-          "Plan {@book Acheron|XDMG|5|Acheronu} nagradza stwora za krzywdzenie innych stworów, obdarzając go siłą, by mógł walczyć dalej. Będąc na Acheronie lub w regionie pod jego wpływem, stwór zyskuje {@variantrule Temporary Hit Points|XPHB} równe połowie maksymalnej liczby jego punktów wytrzymałości za każdym razem, gdy sprowadzi inny stwór do 0 punktów wytrzymałości."
+          "Plan {@book Acheron|XDMG|5|Acherona} nagradza stwora za krzywdzenie innych stworów, obdarzając go siłą, by mógł walczyć dalej. Będąc na Acheronie lub w regionie pod jego wpływem, stwór zyskuje {@variantrule Temporary Hit Points|XPHB} równe połowie maksymalnej liczby jego punktów wytrzymałości za każdym razem, gdy sprowadzi inny stwór do 0 punktów wytrzymałości."
         ]
       },
       {
         "type": "entries",
         "name": "Arkadyjska Witalność",
         "entries": [
-          "Na planie {@book Arcadia|XDMG|5|Arkadii} i w regionach odczuwających jej wpływ stwory korzystają z nadnaturalnej witalności, która daje im {@variantrule Immunity|XPHB} na stany {@condition Frightened|XPHB} i {@condition Poisoned|XPHB}."
+          "Na planie {@book Arcadia|XDMG|5|Arkadia} i w regionach odczuwających jej wpływ stwory korzystają z nadnaturalnej witalności, która daje im {@variantrule Immunity|XPHB} na stany {@condition Frightened|XPHB} i {@condition Poisoned|XPHB}."
         ]
       },
       {
         "type": "entries",
         "name": "Błogosławiona Życzliwość",
         "entries": [
-          "Na planie {@book Mount Celestia|XDMG|5|Góry Celestii} i w regionach odczuwających jej wpływ stwory są błogosławione wszechobecną życzliwością planu. Stwory inne niż Czarty i Nieumarli zyskują korzyść zaklęcia {@spell Bless|XPHB}, dopóki pozostają w obszarze błogosławionej życzliwości. Dodatkowo taki stwór, który zakończy Długi Odpoczynek w tym obszarze, zyskuje korzyść zaklęcia {@spell Lesser Restoration|XPHB}."
+          "Na planie {@book Mount Celestia|XDMG|5|Góra Celestia} i w regionach odczuwających jej wpływ stwory są błogosławione wszechobecną życzliwością planu. Stwory inne niż Czarty i Nieumarli zyskują korzyść zaklęcia {@spell Bless|XPHB}, dopóki pozostają w obszarze błogosławionej życzliwości. Dodatkowo taki stwór, który zakończy Długi Odpoczynek w tym obszarze, zyskuje korzyść zaklęcia {@spell Lesser Restoration|XPHB}."
         ]
       },
       {
         "type": "entries",
         "name": "Gehennańskie Okrucieństwo",
         "entries": [
-          "Na planie {@book Gehenna|XDMG|5|Gehenny} i w regionach odczuwających jej wpływ stwory są zmuszane do nienawiści wobec wzajemnej pomocy. Za każdym razem, gdy stwór podlegający gehennańskiemu okrucieństwu rzuca zaklęcie, w tym zaklęcie przywracające punkty wytrzymałości lub usuwające stan inny niż {@condition Invisible|XPHB}, rzucający musi zdać rzut obronny Charyzmy ({@dc 10}), w przeciwnym razie zaklęcie zawodzi i zostaje zmarnowane."
+          "Na planie {@book Gehenna|XDMG|5|gehenna} i w regionach odczuwających jej wpływ stwory są zmuszane do nienawiści wobec wzajemnej pomocy. Za każdym razem, gdy stwór podlegający gehennańskiemu okrucieństwu rzuca zaklęcie, w tym zaklęcie przywracające punkty wytrzymałości lub usuwające stan inny niż {@condition Invisible|XPHB}, rzucający musi zdać rzut obronny na Charyzmę ({@dc 10}), w przeciwnym razie zaklęcie zawodzi i zostaje zmarnowane."
         ]
       },
       {
         "type": "entries",
         "name": "Wiatry Pandemonium",
         "entries": [
-          "Wiatry {@book Pandemonium|XDMG|5|Pandemonium} są powszechne w Pandemonium i regionach odczuwających jego wpływ, w tym w niektórych częściach Podmroku. Stwór wykonuje rzut obronny Mądrości ({@dc 10}) po każdej godzinie spędzonej wśród wyjących wiatrów. Przy nieudanym rzucie stwór zyskuje 1 poziom {@condition Exhaustion|XPHB}. Wiatry nie mogą zwiększyć poziomu {@condition Exhaustion|XPHB} stwora powyżej 3. Zakończenie Długiego Odpoczynku nie zmniejsza poziomu Wyczerpania stwora, chyba że stwór może w jakiś sposób uciec przed wiatrami."
+          "Wiatry {@book Pandemonium|XDMG|5|Pandemonium} są powszechne w Pandemonium i regionach odczuwających jego wpływ, w tym w niektórych częściach Podmroku. Stwór wykonuje rzut obronny na Mądrość ({@dc 10}) po każdej godzinie spędzonej wśród wyjących wiatrów. Przy nieudanym rzucie stwór zyskuje 1 poziom {@condition Exhaustion|XPHB}. Wiatry nie mogą zwiększyć poziomu {@condition Exhaustion|XPHB} stwora powyżej 3. Zakończenie Długiego Odpoczynku nie zmniejsza poziomu Wyczerpania stwora, chyba że stwór może w jakiś sposób uciec przed wiatrami."
         ]
       }
     ],
@@ -1012,7 +1012,7 @@
     "entries": [
       "Gdy stwór nadepnie na ukrytą płytkę naciskową, zatrute strzałki wystrzeliwują ze sprężynowych lub ciśnieniowych rurek zręcznie osadzonych w otaczających ścianach. Obszar może zawierać wiele płytek naciskowych, z których każda jest połączona z własnym zestawem strzałek.",
       "Drobne otwory w ścianach są zamaskowane kurzem i pajęczynami, lub przebiegle ukryte wśród płaskorzeźb, murali lub fresków zdobiących ściany. CT wykrycia wynosi 15. Udany test Inteligencji ({@skill Investigation}) ({@dc 15}) pozwala postaci wywnioskować obecność płytki naciskowej na podstawie różnic w zaprawie i kamieniu użytym do jej stworzenia w porównaniu z otaczającą podłogą. Zaklinowanie żelaznego kolca lub innego przedmiotu pod płytką naciskową uniemożliwia aktywację pułapki. Zatkanie otworów szmatami lub woskiem uniemożliwia wystrzelenie znajdujących się w nich strzałek.",
-      "Pułapka aktywuje się, gdy na płytce naciskowej umieszczony zostanie ciężar przekraczający 20 funtów, uwalniając cztery strzałki. Każda strzałka wykonuje atak dystansowy z premią +8 przeciwko losowemu celowi w promieniu 10 stóp od płytki naciskowej (wzrok jest nieistotny dla tego rzutu na atak). (Jeśli w obszarze nie ma celów, strzałki w nic nie trafiają.) Trafiony cel otrzymuje 2 ({@damage 1d4}) obrażenia kłute i musi zdać rzut obronny Kondycji ({@dc 15}), otrzymując 11 ({@damage 2d10}) obrażeń trucizną przy nieudanym rzucie, lub połowę tych obrażeń przy udanym."
+      "Pułapka aktywuje się, gdy na płytce naciskowej umieszczony zostanie ciężar przekraczający 20 funtów, uwalniając cztery strzałki. Każda strzałka wykonuje atak dystansowy z premią +8 przeciwko losowemu celowi w promieniu 10 stóp od płytki naciskowej (wzrok jest nieistotny dla tego rzutu ataku). (Jeśli w obszarze nie ma celów, strzałki w nic nie trafiają.) Trafiony cel otrzymuje 2 ({@damage 1d4}) obrażenia kłute i musi zdać rzut obronny na Kondycję ({@dc 15}), otrzymując 11 ({@damage 2d10}) obrażeń od trucizny przy nieudanym rzucie, lub połowę tych obrażeń przy udanym."
     ],
     "hazardType": "Pułapka mechaniczna"
   },
@@ -1020,7 +1020,7 @@
     "name": "Zatruta Igła",
     "entries": [
       "Zatruta igła jest ukryta w zamku skrzyni ze skarbem, lub innym przedmiocie, który stwór może otworzyć. Otwarcie skrzyni bez właściwego klucza powoduje wysunięcie się igły, dostarczając dawkę trucizny.",
-      "Gdy pułapka zostaje uruchomiona, igła wysuwa się 3 cale prosto z zamka. Stwór w zasięgu otrzymuje 1 obrażenie kłute i 11 ({@damage 2d10}) obrażeń trucizną, i musi zdać rzut obronny Kondycji ({@dc 15}) lub zostać {@condition poisoned} na 1 godzinę.",
+      "Gdy pułapka zostaje uruchomiona, igła wysuwa się 3 cale prosto z zamka. Stwór w zasięgu otrzymuje 1 obrażenie kłute i 11 ({@damage 2d10}) obrażeń od trucizny, i musi zdać rzut obronny na Kondycję ({@dc 15}) lub zostać {@condition poisoned} na 1 godzinę.",
       "Udany test Inteligencji ({@skill Investigation}) ({@dc 20}) pozwala postaci wywnioskować obecność pułapki na podstawie zmian dokonanych w zamku, by pomieścić igłę.",
       "Udany test Zręczności ({@dc 15}) z użyciem {@item thieves' tools|phb} rozbraja pułapkę, usuwając igłę z zamka. Nieudana próba otwarcia zamka wytrychem uruchamia pułapkę."
     ],
@@ -1037,7 +1037,7 @@
     "name": "Zatrute Strzałki",
     "entries": [
       "Gdy stwór wejdzie na płytkę naciskową tej pułapki po raz pierwszy w danej turze, zatrute strzałki wystrzeliwują z rurek osadzonych w otaczających ścianach. Otwory mieszczące te rurki są zamaskowane kurzem i pajęczynami, lub zręcznie ukryte wśród płaskorzeźb, murali lub fresków.",
-      "Każdy stwór na drodze strzałek musi zdać rzut obronny Zręczności ({@dc 13}) lub zostać trafiony przez {@dice 1d3} strzałki, otrzymując 3 ({@damage 1d6}) obrażenia Trucizną za każdą strzałkę.",
+      "Każdy stwór na drodze strzałek musi zdać rzut obronny na Zręczność ({@dc 13}) lub zostać trafiony przez {@dice 1d3} strzałki, otrzymując 3 ({@damage 1d6}) obrażenia od trucizny za każdą strzałkę.",
       {
         "type": "entries",
         "name": "Wykrycie i Rozbrojenie",
@@ -1050,7 +1050,7 @@
         "type": "entries",
         "name": "Na Wyższych Poziomach",
         "entries": [
-          "Możesz skalować tę pułapkę na wyższe poziomy, zwiększając obrażenia Trucizną każdej strzałki w następujący sposób: 7 ({@dice 2d6}) na poziomach 5-10, 14 ({@dice 4d6}) na poziomach 11-16, lub 24 ({@dice 7d6}) na poziomach 17-20."
+          "Możesz skalować tę pułapkę na wyższe poziomy, zwiększając obrażenia od trucizny każdej strzałki w następujący sposób: 7 ({@dice 2d6}) na poziomach 5-10, 14 ({@dice 4d6}) na poziomach 11-16, lub 24 ({@dice 7d6}) na poziomach 17-20."
         ]
       }
     ],
@@ -1059,7 +1059,7 @@
   "poisoned-needle": {
     "name": "Zatruta Igła",
     "entries": [
-      "Zatruta igła jest ukryta w zamku. Gdy stwór otworzy zamek jakimkolwiek przedmiotem innym niż właściwy klucz, igła wysuwa się i wbija się w stwora. Stwór wykonuje rzut obronny Kondycji ({@dc 11}). Przy nieudanym rzucie stwór otrzymuje 5 ({@damage 1d10}) obrażeń Trucizną i uzyskuje stan {@condition Poisoned|XPHB} na 1 godzinę. Przy udanym rzucie stwór otrzymuje jedynie połowę tych obrażeń.",
+      "Zatruta igła jest ukryta w zamku. Gdy stwór otworzy zamek jakimkolwiek przedmiotem innym niż właściwy klucz, igła wysuwa się i wbija się w stwora. Stwór wykonuje rzut obronny na Kondycję ({@dc 11}). Przy nieudanym rzucie stwór otrzymuje 5 ({@damage 1d10}) obrażeń od trucizny i uzyskuje stan {@condition Poisoned|XPHB} na 1 godzinę. Przy udanym rzucie stwór otrzymuje jedynie połowę tych obrażeń.",
       {
         "type": "entries",
         "name": "Uniknięcie",
@@ -1078,12 +1078,12 @@
         "type": "entries",
         "name": "Na Wyższych Poziomach",
         "entries": [
-          "Możesz skalować tę pułapkę na wyższe poziomy, zwiększając obrażenia i CT rzutu obronnego, jak pokazano w poniższej tabeli.",
+          "Możesz skalować tę pułapkę na wyższe poziomy, zwiększając obrażenia i ST rzutu obronnego, jak pokazano w poniższej tabeli.",
           {
             "type": "table",
             "colLabels": [
               "Poziomy",
-              "Obrażenia Trucizną",
+              "Obrażenia od trucizny",
               "CT Rzutu Obronnego"
             ],
             "colStyles": [
@@ -1115,7 +1115,7 @@
     "hazardType": "Pułapka"
   },
   "poisoned-tempest": {
-    "name": "Zatruta Tempest",
+    "name": "Zatruta Nawałnica",
     "entries": [
       "Ta diabelska pułapka została zbudowana, by eliminować intruzów wdzierających się do świątyni yuan-ti. Pułapka to pomieszczenie o boku 60 stóp, z pięciostopowymi kamiennymi drzwiami pośrodku każdej ściany. W każdym rogu pomieszczenia stoi dziesięciostopowy posąg wielkiego węża, zwiniętego i gotowego do ataku. Oczy każdego posągu to rubiny warte 200 sz każdy."
     ],
@@ -1125,17 +1125,17 @@
     "name": "Trujący Gaz",
     "entries": [
       "Trujący gaz zwykle spotyka się w zamkniętej przestrzeni, takiej jak kanał ściekowy lub zapieczętowany grobowiec. Gaz wypełnia tyle miejsca, ile może, do maksymalnie dziesięciu dziesięciostopowych {@variantrule Cube [Area of Effect]|XPHB|Sześcianów}. Przezroczysty gaz niesie ze sobą cuchnący odór. Gaz jest stale lub okresowo uzupełniany przez jakieś naturalne lub magiczne źródło, choć silny wiatr rozprasza gaz na 1 minutę.",
-      "Każdy stwór, który wejdzie w trujący gaz po raz pierwszy w danej turze lub zaczyna w nim swoją turę, wykonuje rzut obronny Kondycji ({@dc 12}), otrzymując 5 ({@damage 1d10}) obrażeń Trucizną przy nieudanym rzucie lub połowę tych obrażeń przy udanym. Stwory w gazie mają także {@variantrule Disadvantage|XPHB} w {@variantrule Death Saving Throw|XPHB|Rzutach Obronnych przed Śmiercią}.",
+      "Każdy stwór, który wejdzie w trujący gaz po raz pierwszy w danej turze lub zaczyna w nim swoją turę, wykonuje rzut obronny na Kondycję ({@dc 12}), otrzymując 5 ({@damage 1d10}) obrażeń od trucizny przy nieudanym rzucie lub połowę tych obrażeń przy udanym. Stwory w gazie mają także {@variantrule Disadvantage|XPHB} w {@variantrule Death Saving Throw|XPHB|rzutach przeciw śmierci}.",
       {
         "type": "entries",
         "name": "Na Wyższych Poziomach",
         "entries": [
-          "Możesz skalować to zagrożenie na wyższe poziomy, zwiększając obrażenia Trucizną i CT rzutu obronnego, jak pokazano w poniższej tabeli.",
+          "Możesz skalować to zagrożenie na wyższe poziomy, zwiększając obrażenia od trucizny i ST rzutu obronnego, jak pokazano w poniższej tabeli.",
           {
             "type": "table",
             "colLabels": [
               "Poziomy",
-              "Obrażenia Trucizną",
+              "Obrażenia od trucizny",
               "CT Rzutu Obronnego"
             ],
             "colStyles": [
@@ -1169,7 +1169,7 @@
   "psionic-field": {
     "name": "Pole Psioniczne",
     "entries": [
-      "Rezonanse z Podmroku dotykają tych, którzy zapuszczają się zbyt głęboko pod ziemię. Każdy stwór w polu psionicznym musi zdać rzut obronny Inteligencji pod koniec każdej godziny lub zyskać 1 poziom Wyczerpania. CT wynosi 5 dla pierwszej godziny i wzrasta o 1 za każdą kolejną godzinę.",
+      "Rezonanse z Podmroku dotykają tych, którzy zapuszczają się zbyt głęboko pod ziemię. Każdy stwór w polu psionicznym musi zdać rzut obronny na Inteligencję pod koniec każdej godziny lub zyskać 1 poziom Wyczerpania. CT wynosi 5 dla pierwszej godziny i wzrasta o 1 za każdą kolejną godzinę.",
       "Stwór, który zaczyna i kończy Długi Odpoczynek w polu psionicznym, doświadcza niepokojących snów i wyraźnych halucynacji. Stwór ma stan {@condition Frightened|XPHB} przez {@dice 1d10} minut po Długim Odpoczynku, przy czym źródłem jego strachu jest pierwszy stwór, którego zobaczył po zakończeniu Długiego Odpoczynku."
     ],
     "hazardType": "Zagrożenie środowiskowe"
@@ -1177,7 +1177,7 @@
   "quicksand": {
     "name": "Ruchome Piaski",
     "entries": [
-      "Dół z ruchomymi piaskami pokrywa ziemię na obszarze mniej więcej dziesięciostopowego kwadratu i ma zwykle 10 stóp głębokości. Gdy stwór wchodzi do tego obszaru, zapada się na {@dice 1d4+1} stóp w ruchome piaski i staje się {@condition restrained}. Na początku każdej swojej tury stwór zapada się o kolejne {@dice 1d4} stóp. Dopóki stwór nie jest całkowicie zanurzony w ruchomych piaskach, może się uwolnić, używając akcji i zdając test Siły. CT wynosi 10 plus liczba stóp, o które stwór zapadł się w ruchome piaski. Stwór całkowicie zanurzony w ruchomych piaskach nie może oddychać (patrz zasady {@book suffocation|phb|8|duszenia się} w {@i Podręczniku Gracza}).",
+      "Dół z ruchomymi piaskami pokrywa ziemię na obszarze mniej więcej dziesięciostopowego kwadratu i ma zwykle 10 stóp głębokości. Gdy stwór wchodzi do tego obszaru, zapada się na {@dice 1d4+1} stóp w ruchome piaski i staje się {@condition restrained||unieruchomionym}. Na początku każdej swojej tury stwór zapada się o kolejne {@dice 1d4} stóp. Dopóki stwór nie jest całkowicie zanurzony w ruchomych piaskach, może się uwolnić, używając akcji i zdając test Siły. CT wynosi 10 plus liczba stóp, o które stwór zapadł się w ruchome piaski. Stwór całkowicie zanurzony w ruchomych piaskach nie może oddychać (patrz zasady {@book suffocation|phb|8|Duszące} w {@i Podręczniku Gracza}).",
       "Stwór może wyciągnąć inny stwór w swoim zasięgu z dołu z ruchomymi piaskami, używając akcji i zdając test Siły. CT wynosi 5 plus liczba stóp, o które docelowy stwór zapadł się w ruchome piaski."
     ],
     "hazardType": "Zagrożenie dziczy"
@@ -1230,40 +1230,40 @@
   "razorvine": {
     "name": "Brzytwolist",
     "entries": [
-      "Brzytwolist to roślina, która rośnie w dzikich zaroślach i żywopłotach. Przywiera także do boków budynków i innych powierzchni jak bluszcz. Dziesięciostopowej wysokości, dziesięciostopowej szerokości, pięciostopowej grubości ściana lub żywopłot brzytwolistu ma KP 11, 25 pw oraz {@variantrule Immunity|XPHB} na obrażenia Obuchowe, Kłujące i Psychiczne.",
-      "Gdy stwór zetknie się z brzytwolistem po raz pierwszy w danej turze, musi zdać rzut obronny Zręczności ({@dc 10}) lub otrzymać 5 ({@damage 1d10}) obrażeń siecznych od ostrych jak brzytwa cierni."
+      "Brzytwolist to roślina, która rośnie w dzikich zaroślach i żywopłotach. Przywiera także do boków budynków i innych powierzchni jak bluszcz. Dziesięciostopowej wysokości, dziesięciostopowej szerokości, pięciostopowej grubości ściana lub żywopłot brzytwolistu ma KP 11, 25 pw oraz {@variantrule Immunity|XPHB} na obrażenia obuchowe, Kłujące i Psychiczne.",
+      "Gdy stwór zetknie się z brzytwolistem po raz pierwszy w danej turze, musi zdać rzut obronny na Zręczność ({@dc 10}) lub otrzymać 5 ({@damage 1d10}) obrażeń siecznych od ostrych jak brzytwa cierni."
     ],
     "hazardType": "Zagrożenie"
   },
   "razorvine-dmg": {
     "name": "Brzytwolist",
     "entries": [
-      "Brzytwolist to roślina, która rośnie w dzikich zaroślach i żywopłotach. Przywiera także do boków budynków i innych powierzchni jak bluszcz. Dziesięciostopowej wysokości, dziesięciostopowej szerokości, pięciostopowej grubości ściana lub żywopłot brzytwolistu ma KP 11, 25 punktów wytrzymałości oraz immunitet na obrażenia obuchowe, kłujące i psychiczne.",
-      "Gdy stwór zetknie się bezpośrednio z brzytwolistem po raz pierwszy w danej turze, musi zdać rzut obronny Zręczności ({@dc 10}) lub otrzymać 5 ({@damage 1d10}) obrażeń siecznych od ostrych jak brzytwa cierni brzytwolistu."
+      "Brzytwolist to roślina, która rośnie w dzikich zaroślach i żywopłotach. Przywiera także do boków budynków i innych powierzchni jak bluszcz. Dziesięciostopowej wysokości, dziesięciostopowej szerokości, pięciostopowej grubości ściana lub żywopłot brzytwolistu ma KP 11, 25 punktów wytrzymałości oraz niewrażliwość na obrażenia obuchowe, kłujące i psychiczne.",
+      "Gdy stwór zetknie się bezpośrednio z brzytwolistem po raz pierwszy w danej turze, musi zdać rzut obronny na Zręczność ({@dc 10}) lub otrzymać 5 ({@damage 1d10}) obrażeń siecznych od ostrych jak brzytwa cierni brzytwolistu."
     ],
     "hazardType": "Zagrożenie dziczy"
   },
   "river-styx": {
     "name": "Rzeka Styks",
     "entries": [
-      "{@book River Styx|XDMG|5|Rzeka Styks} przepływa przez Niższe Plany. Skosztowanie lub dotknięcie jej wód może roztrzaskać intelekt i osobowość stwora, a także wymazać jego wspomnienia. Niektóre Czarty są odporne na efekty rzeki",
-      "O ile nie są odporne na efekty rzeki, stwory, które piją ze Styksu, wchodzą do rzeki lub zaczynają w niej swoją turę, wykonują rzut obronny Inteligencji ({@dc 20}). Przy nieudanym rzucie stwór otrzymuje 19 ({@damage 3d12}) obrażeń Psychicznych i nie może rzucać zaklęć ani podejmować akcji {@action Magic|XPHB} przez 30 dni. Dotknięty stwór może pić ze Styksu i pływać w jego wodach, nie doznając żadnych dodatkowych efektów.",
+      "{@book River Styx|XDMG|5|Rzeka Styks} przepływa przez Niższe Plany. Skosztowanie lub dotknięcie jej wód może roztrzaskać intelekt i osobowość stwora, a także wymazać jego wspomnienia. Niektóre Czarty są niewrażliwe na efekty rzeki",
+      "O ile nie są niewrażliwe na efekty rzeki, stwory, które piją ze Styksu, wchodzą do rzeki lub zaczynają w niej swoją turę, wykonują rzut obronny na Inteligencję ({@dc 20}). Przy nieudanym rzucie stwór otrzymuje 19 ({@damage 3d12}) obrażeń psychicznych i nie może rzucać zaklęć ani podejmować akcji {@action Magic|XPHB} przez 30 dni. Dotknięty stwór może pić ze Styksu i pływać w jego wodach, nie doznając żadnych dodatkowych efektów.",
       "Efekt można zakończyć jedynie zaklęciem {@spell Greater Restoration|XPHB}, {@spell Heal|XPHB} lub {@spell Wish|XPHB}. Jeśli efekt nie zostanie zakończony po 30 dniach, staje się trwały, a stwór traci wszystkie swoje wspomnienia. W tym momencie nic poza zaklęciem {@spell Wish|XPHB} lub boską interwencją nie może cofnąć tego efektu.",
-      "Woda pobrana z Rzeki Styks traci swoją moc po 24 godzinach, stając się nieszkodliwym, cuchnącym płynem. Arkanaloty, nocne wiedźmy i inne złowrogie stwory mogą znać rytuały zdolne przedłużyć moc wody, według uznania DM-a."
+      "Woda pobrana z Rzeki Styks traci swoją moc po 24 godzinach, stając się nieszkodliwym, cuchnącym płynem. Arkanaloty, nocne wiedźmy i inne złowrogie stwory mogą znać rytuały zdolne przedłużyć moc wody, według uznania MG-a."
     ],
     "hazardType": "Zagrożenie"
   },
   "rockslide": {
     "name": "Obsuwisko Skalne",
     "entries": [
-      "Gdy dochodzi do obsuwiska skalnego, każdy stwór na jego drodze wykonuje rzut obronny Zręczności ({@dc 15}). Przy nieudanym rzucie stwór otrzymuje 11 ({@damage 2d10}) obrażeń Obuchowych, uzyskuje stan {@condition Prone|XPHB} i porusza się razem z obsuwiskiem. Przy udanym rzucie stwór otrzymuje jedynie połowę tych obrażeń.",
+      "Gdy dochodzi do obsuwiska skalnego, każdy stwór na jego drodze wykonuje rzut obronny na Zręczność ({@dc 15}). Przy nieudanym rzucie stwór otrzymuje 11 ({@damage 2d10}) obrażeń obuchowych, uzyskuje stan {@condition Prone|XPHB} i porusza się razem z obsuwiskiem. Przy udanym rzucie stwór otrzymuje jedynie połowę tych obrażeń.",
       "Gdy obsuwisko się zatrzymuje, jego przestrzeń staje się {@variantrule Difficult Terrain|XPHB}, a wszystkie Powalone stwory w jego przestrzeni zostają zasypane skałami i gruzem. Stwór zasypany w ten sposób ma stan {@condition Restrained|XPHB} i posiada {@table Cover|XPHB|Pełną Osłonę}. Jako akcję stwór może spróbować wyczołgać się spod stosu skał. Jeśli zda udany test Siły ({@skill Athletics|XPHB}) ({@dc 15}), nie jest już Unieruchomiony; zamiast tego uzyskuje stan {@condition Prone|XPHB} i znajduje się na wierzchu stosu skał. Jeśli test się nie powiedzie, stwór pozostaje zasypany i zyskuje 1 poziom {@condition Exhaustion|XPHB}.",
       "Stwór, który nie ma stanu Bezradny ani Unieruchomiony, może spędzić 1 minutę na uwalnianiu innego stwora zasypanego przez obsuwisko.",
       {
         "type": "entries",
         "name": "Na Wyższych Poziomach",
         "entries": [
-          "Możesz skalować to zagrożenie na wyższe poziomy, zwiększając obrażenia Obuchowe w następujący sposób: 22 ({@dice 4d10}) na poziomach 5-10, 55 ({@dice 10d10}) na poziomach 11-16, i 99 ({@dice 18d10}) na poziomach 17-20."
+          "Możesz skalować to zagrożenie na wyższe poziomy, zwiększając obrażenia obuchowe w następujący sposób: 22 ({@dice 4d10}) na poziomach 5-10, 55 ({@dice 10d10}) na poziomach 11-16, i 99 ({@dice 18d10}) na poziomach 17-20."
         ]
       }
     ],
@@ -1276,7 +1276,7 @@
       "Przy udanym teście Mądrości ({@skill Perception}) ({@dc 15}) postać może dostrzec klapę i płytkę naciskową.",
       "Przeszukanie podłogi wraz z udanym testem Inteligencji ({@skill Investigation}) ({@dc 15}) ujawnia różnice w zaprawie i kamieniu, które zdradzają obecność płytki naciskowej. Ten sam test wykonany podczas badania sufitu wykrywa różnice w kamieniarce, które ujawniają klapę. Zaklinowanie żelaznego kolca lub innego przedmiotu pod płytką naciskową uniemożliwia aktywację pułapki.",
       "Aktywacja kuli wymaga rzutu na inicjatywę od wszystkich obecnych stworów. Kula rzuca na inicjatywę z premią {@hit +8}. W swojej turze porusza się o 60 stóp w linii prostej.",
-      "Kula może poruszać się po przestrzeniach stworzeń, a istoty mogą poruszać się po jej przestrzeni, traktując ją jako {@quickref difficult terrain||3}.Ilekroć kula wejdzie na przestrzeń istoty lub istota wejdzie na jej przestrzeń podczas toczenia, ta istota musi wykonać udany rzut obronny na Zręczność {@dc 15} lub otrzymać 55 ( {@damage 10d10} ) obrażeń obuchowych i zostać powalona {@condition prone} .",
+      "Kula może poruszać się po przestrzeniach stworzeń, a istoty mogą poruszać się po jej przestrzeni, traktując ją jako {@quickref difficult terrain||3}.Ilekroć kula wejdzie na przestrzeń istoty lub istota wejdzie na jej przestrzeń podczas toczenia, ta istota musi wykonać udany rzut obronny na Zręczność {@dc 15} lub otrzymać 55 ( {@damage 10d10} ) obrażeń obuchowych i zostać powalona {@condition prone}.",
       "Kula zatrzymuje się, gdy uderzy w ścianę lub podobną przeszkodę. Nie może skręcać za rogi, ale sprytni budowniczowie lochów wbudowują łagodne, zakrzywione zakręty w pobliskie korytarze, umożliwiające kuli dalsze toczenie się.",
       "Jako akcję stwór w promieniu 5 stóp od kuli może spróbować ją spowolnić testem Siły ({@dc 20}). Przy udanym teście prędkość kuli zmniejsza się o 15 stóp. Jeśli prędkość kuli spadnie do 0, przestaje się poruszać i nie stanowi już zagrożenia."
     ],
@@ -1286,7 +1286,7 @@
     "name": "Toczący się Kamień",
     "entries": [
       "Gdy stwór wejdzie na ukrytą płytkę naciskową, z tajnej wnęki uwalnia się pięciostopowa kula z litego kamienia i zaczyna się toczyć. Kamień i wszystkie pobliskie stwory wykonują rzut na Inicjatywę; kamień otrzymuje premię +8 do rzutu na Inicjatywę.",
-      "W swojej turze kamień porusza się o 60 stóp w jednym kierunku, zmieniając kurs, jeśli zostanie przekierowany przez przeszkodę. Kamień może przemieszczać się przez przestrzenie stworów, a stwory mogą przemieszczać się przez jego przestrzeń, traktując ją jako {@variantrule Difficult Terrain|XPHB}. Za każdym razem, gdy kamień wjeżdża w przestrzeń stwora po raz pierwszy w danej turze lub stwór wchodzi w przestrzeń kamienia podczas toczenia się, ten stwór musi zdać rzut obronny Zręczności ({@dc 15}) lub otrzymać 55 ({@damage 10d10}) obrażeń Obuchowych i uzyskać stan {@condition Prone|XPHB}.",
+      "W swojej turze kamień porusza się o 60 stóp w jednym kierunku, zmieniając kurs, jeśli zostanie przekierowany przez przeszkodę. Kamień może przemieszczać się przez przestrzenie stworów, a stwory mogą przemieszczać się przez jego przestrzeń, traktując ją jako {@variantrule Difficult Terrain|XPHB}. Za każdym razem, gdy kamień wjeżdża w przestrzeń stwora po raz pierwszy w danej turze lub stwór wchodzi w przestrzeń kamienia podczas toczenia się, ten stwór musi zdać rzut obronny na Zręczność ({@dc 15}) lub otrzymać 55 ({@damage 10d10}) obrażeń obuchowych i uzyskać stan {@condition Prone|XPHB}.",
       "Kamień zatrzymuje się, gdy uderzy w ścianę lub podobną przeszkodę. Nie może skręcać za rogi, ale kreatywni budowniczowie lochów wbudowują zakrzywione zakręty w pobliskie korytarze, umożliwiające kamieniowi dalsze toczenie się.",
       {
         "type": "entries",
@@ -1299,7 +1299,7 @@
         "type": "entries",
         "name": "Zniszczenie Kamienia",
         "entries": [
-          "Kamień to Duży przedmiot posiadający KP 17, 100 pw, {@variantrule Damage Threshold|XPHB} równy 10 oraz {@variantrule Immunity|XPHB} na obrażenia Trucizną i Psychiczne."
+          "Kamień to Duży przedmiot posiadający KP 17, 100 pw, {@variantrule Damage Threshold|XPHB} równy 10 oraz {@variantrule Immunity|XPHB} na obrażenia od trucizny i Psychiczne."
         ]
       },
       {
@@ -1338,14 +1338,14 @@
         "type": "entries",
         "name": "Efekty Pleśni",
         "entries": [
-          "Każde stworzenie, które zbliży się na odległość mniejszą niż 5 stóp od rdzawej pleśni, musi wykonać rzut obronny na Kondycję {@dc 13}, ponieważ pleśń wydziela kłęby zarodników.W przypadku nieudanego zapisu stworzeniem jest {@condition poisoned} .Podczas {@condition poisoned} w ten sposób stworzenie otrzymuje 7 ( {@damage 2d6} ) obrażeń od trucizny na początku każdej swojej tury.Stworzenie może powtórzyć rzut obronny na koniec każdej swojej tury, kończąc efekt na sobie w przypadku sukcesu.Każda magia neutralizująca truciznę lub lecząca choroby zabija plagę.Istota zredukowana do 0 punktów wytrzymałości przez pleśń umiera.Jeśli martwe stworzenie jest Bestią, Gigantem lub humanoidalną istotą, 24 godziny później z jego ciała wyłania się jeden lub więcej wegepygmów: jeden z małych zwłok, dwa z średnich, cztery z dużych zwłok, osiem z ogromnych zwłok lub szesnaście z gigantycznych zwłok."
+          "Każde stworzenie, które zbliży się na odległość mniejszą niż 5 stóp od rdzawej pleśni, musi wykonać rzut obronny na Kondycję {@dc 13}, ponieważ pleśń wydziela kłęby zarodników.W przypadku nieudanego zapisu stworzeniem jest {@condition poisoned} .Podczas {@condition poisoned} w ten sposób stworzenie otrzymuje 7 ( {@damage 2d6} ) obrażeń od trucizny na początku każdej swojej tury. Stworzenie może powtórzyć rzut obronny na koniec każdej swojej tury, kończąc efekt na sobie w przypadku sukcesu. Każda magia neutralizująca truciznę lub lecząca choroby zabija plagę. Istota zredukowana do 0 punktów wytrzymałości przez pleśń umiera. Jeśli martwe stworzenie jest Bestią, Gigantem lub humanoidalną istotą, 24 godziny później z jego ciała wyłania się jeden lub więcej wegepygmów: jeden z małych zwłok, dwa z średnich, cztery z dużych zwłok, osiem z ogromnych zwłok lub szesnaście z gigantycznych zwłok."
         ]
       },
       {
         "type": "entries",
         "name": "Niszczenie Pleśni",
         "entries": [
-          "Rdzawą pleśń trudno zabić, ponieważ broń i większość rodzajów obrażeń jej nie szkodzi. Efekty zadające obrażenia kwasem, nekrotyczne lub promieniste zabijają 1 stopę kwadratową rdzawej pleśni za każdy 1 punkt obrażeń. Funt soli, galon alkoholu lub magia leczenia chorób zabija rdzawą pleśń na kwadratowym obszarze o boku 10 stóp. Światło słoneczne zabija każdą rdzawą pleśń w obszarze światła."
+          "Rdzawą pleśń trudno zabić, ponieważ broń i większość rodzajów obrażeń jej nie szkodzi. Efekty zadające obrażenia od kwasu, nekrotyczne lub promieniste zabijają 1 stopę kwadratową rdzawej pleśni za każdy 1 punkt obrażeń. Funt soli, galon alkoholu lub magia leczenia chorób zabija rdzawą pleśń na kwadratowym obszarze o boku 10 stóp. Światło słoneczne zabija każdą rdzawą pleśń w obszarze światła."
         ]
       }
     ],
@@ -1362,18 +1362,18 @@
     "name": "Cienista Kora",
     "entries": [
       "Latające miasta Netherilu rzucają ogromne cienie na ziemię poniżej, czasami odcinając drzewa od światła słonecznego na tygodnie lub miesiące. Ze względu na magię emanującą z tych latających miast, drzewa poniżej czasami wytwarzają cienistą korę: fioletowo-czarną, przypominającą mech powłokę, wyglądającą jak plamista siniaczyzna.",
-      "Każdy stwór, który wejdzie w przestrzeń w promieniu 5 stóp od cienistej kory po raz pierwszy w danej turze lub zaczyna w niej swoją turę, wykonuje rzut obronny Kondycji ({@dc 12}). Przy nieudanym rzucie stwór otrzymuje 5 ({@dice 1d10}) obrażeń Nekrotycznych i nie może odzyskiwać punktów wytrzymałości do początku swojej następnej tury. Przy udanym rzucie stwór otrzymuje jedynie połowę tych obrażeń.",
+      "Każdy stwór, który wejdzie w przestrzeń w promieniu 5 stóp od cienistej kory po raz pierwszy w danej turze lub zaczyna w niej swoją turę, wykonuje rzut obronny na Kondycję ({@dc 12}). Przy nieudanym rzucie stwór otrzymuje 5 ({@dice 1d10}) obrażeń nekrotycznych i nie może odzyskiwać punktów wytrzymałości do początku swojej następnej tury. Przy udanym rzucie stwór otrzymuje jedynie połowę tych obrażeń.",
       "Jakakolwiek ilość obrażeń promienistych natychmiast niszczy cienistą korę.",
       {
         "type": "entries",
         "name": "Na Wyższych Poziomach",
         "entries": [
-          "Cienista kora może szybko rozprzestrzeniać się w lesie, zyskując na sile. Możesz skalować to zagrożenie na wyższe poziomy, zwiększając obrażenia Nekrotyczne i CT rzutu obronnego, jak pokazano w poniższej tabeli.",
+          "Cienista kora może szybko rozprzestrzeniać się w lesie, zyskując na sile. Możesz skalować to zagrożenie na wyższe poziomy, zwiększając obrażenia nekrotyczne i ST rzutu obronnego, jak pokazano w poniższej tabeli.",
           {
             "type": "table",
             "colLabels": [
               "Poziomy",
-              "Obrażenia Nekrotyczne",
+              "Obrażenia nekrotyczne",
               "CT Rzutu Obronnego"
             ],
             "colStyles": [
@@ -1455,7 +1455,7 @@
   "slippery-ice": {
     "name": "Śliski Lód",
     "entries": [
-      "Śliski lód to {@variantrule Difficult Terrain|XPHB}. Stwór, który wejdzie na śliski lód po raz pierwszy w danej turze lub zaczyna na nim swoją turę, musi zdać rzut obronny Zręczności ({@dc 10}) lub uzyskać stan {@condition Prone|XPHB}."
+      "Śliski lód to {@variantrule Difficult Terrain|XPHB}. Stwór, który wejdzie na śliski lód po raz pierwszy w danej turze lub zaczyna na nim swoją turę, musi zdać rzut obronny na Zręczność ({@dc 10}) lub uzyskać stan {@condition Prone|XPHB}."
     ],
     "hazardType": "Zagrożenie środowiskowe"
   },
@@ -1486,7 +1486,7 @@
     "name": "Nabijany Dół",
     "entries": [
       "Dziesięciostopowy dół ma zawiaskową pokrywę wykonaną z materiału identycznego z otaczającą podłogą. Gdy stwór wejdzie na pokrywę, otwiera się ona jak klapa, powodując wpadnięcie stwora do dołu, na którego dnie znajdują się zaostrzone drewniane lub metalowe kolce. Pokrywa pozostaje potem otwarta.",
-      "Stwór, który wpadnie do dołu, ląduje na dnie i otrzymuje 3 ({@damage 1d6}) obrażeń Obuchowych z upadku plus 9 ({@damage 2d8}) obrażeń kłutych od kolców.",
+      "Stwór, który wpadnie do dołu, ląduje na dnie i otrzymuje 3 ({@damage 1d6}) obrażenia obuchowe z upadku plus 9 ({@damage 2d8}) obrażeń kłutych od kolców.",
       {
         "type": "entries",
         "name": "Wykrycie i Rozbrojenie",
@@ -1544,7 +1544,7 @@
   "strong-wind": {
     "name": "Silny Wiatr",
     "entries": [
-      "Silny wiatr nakłada {@variantrule Disadvantage|XPHB} na rzuty na atak bronią dystansową. Gasi także otwarte płomienie i rozprasza mgłę. Latający stwór w silnym wietrze musi wylądować pod koniec swojej tury lub spaść.",
+      "Silny wiatr nakłada {@variantrule Disadvantage|XPHB} na rzuty ataku bronią dystansową. Gasi także otwarte płomienie i rozprasza mgłę. Latający stwór w silnym wietrze musi wylądować pod koniec swojej tury lub spaść.",
       "Silny wiatr na pustyni może wywołać burzę piaskową, nakładającą Utrudnienie na testy Mądrości ({@skill Perception|XPHB})."
     ],
     "hazardType": "Zagrożenie środowiskowe"
@@ -1552,7 +1552,7 @@
   "strong-wind-dmg": {
     "name": "Silny Wiatr",
     "entries": [
-      "Silny wiatr nakłada utrudnienie na rzuty na atak bronią dystansową oraz testy Mądrości ({@skill Perception}) opierające się na słuchu. Silny wiatr gasi także otwarte płomienie, rozprasza mgłę i sprawia, że latanie środkami niemagicznymi jest niemal niemożliwe. Latający stwór w silnym wietrze musi wylądować pod koniec swojej tury lub spaść.",
+      "Silny wiatr nakłada utrudnienie na rzuty ataku bronią dystansową oraz testy Mądrości ({@skill Perception}) opierające się na słuchu. Silny wiatr gasi także otwarte płomienie, rozprasza mgłę i sprawia, że latanie środkami niemagicznymi jest niemal niemożliwe. Latający stwór w silnym wietrze musi wylądować pod koniec swojej tury lub spaść.",
       "Silny wiatr na pustyni może wywołać burzę piaskową, nakładającą utrudnienie na testy Mądrości ({@skill Perception}) opierające się na wzroku."
     ],
     "hazardType": "Pogoda"
@@ -1587,8 +1587,8 @@
         "type": "entries",
         "name": "Piedestał ze Szponami",
         "entries": [
-          "Srebrnej kuli, mającej 1 stopę średnicy, nie można usunąć, dopóki szpony ją ściskają. Piedestał jest zapułapkowany. Dotknięcie srebrnej kuli powoduje, że szpony się zaciskają. Stwór, który próbuje zabrać kulę, otrzymuje 11 ({@damage 2d10}) obrażeń siecznych i uzyskuje stan {@condition grappled} (ucieczka {@dc 15}), gdy szpony go chwytają, uwalniając kulę. Szpony mają KP 19, 10 punktów wytrzymałości oraz immunitet na obrażenia trucizną i psychiczne.",
-          "Po udanym teście Mądrości {@dc 12} ({@skill Perception}) postać może dostrzec płytę dociskową aktywującą szpony przez wąską szczelinę po wschodniej stronie piedestału.Postać może wyłączyć płytę dociskową, wykonując udany test Zręczności {@dc 13} przy użyciu narzędzi złodziei, co powoduje otwarcie szponów.Średnie lub małe stworzenie {@condition grappled} za szpony nie może dosięgnąć tej płyty dociskowej.",
+          "Srebrnej kuli, mającej 1 stopę średnicy, nie można usunąć, dopóki szpony ją ściskają. Piedestał jest zapułapkowany. Dotknięcie srebrnej kuli powoduje, że szpony się zaciskają. Stwór, który próbuje zabrać kulę, otrzymuje 11 ({@damage 2d10}) obrażeń siecznych i uzyskuje stan {@condition grappled} (ucieczka {@dc 15}), gdy szpony go chwytają, uwalniając kulę. Szpony mają KP 19, 10 punktów wytrzymałości oraz niewrażliwość na obrażenia od trucizny i psychiczne.",
+          "Po udanym teście Mądrości ({@skill Perception}) {@dc 12} postać może dostrzec płytę dociskową aktywującą szpony przez wąską szczelinę po wschodniej stronie piedestału. Postać może wyłączyć płytę dociskową, wykonując udany test Zręczności {@dc 13} przy użyciu narzędzi złodziei, co powoduje otwarcie szponów. Średnie lub małe stworzenie {@condition grappled} za szpony nie może dosięgnąć tej płyty dociskowej.",
           "Nieuszkodzona srebrna kula to cenny przedmiot artystyczny wart 500 sz."
         ]
       },
@@ -1631,7 +1631,7 @@
         "type": "entries",
         "name": "Metalowa Misa",
         "entries": [
-          "Misa ma 30 stóp szerokości i 20 stóp głębokości i waży 2000 funtów. Jej gładka faktura i kształt czynią ją trudnym terenem. Stwór, który wejdzie do misy lub zakończy w niej swoją turę, musi zdać rzut obronny Zręczności ({@dc 15}) lub uzyskać stan {@condition prone}. Wydostanie się z misy bez pomocy, takiej jak lina lub magia, jest niemożliwe. Krawędź misy jest zrównana z podłogą, ale misa lekko się kołysze, gdy jest popychana."
+          "Misa ma 30 stóp szerokości i 20 stóp głębokości i waży 2000 funtów. Jej gładka faktura i kształt czynią ją trudnym terenem. Stwór, który wejdzie do misy lub zakończy w niej swoją turę, musi zdać rzut obronny na Zręczność ({@dc 15}) lub uzyskać stan {@condition prone}. Wydostanie się z misy bez pomocy, takiej jak lina lub magia, jest niemożliwe. Krawędź misy jest zrównana z podłogą, ale misa lekko się kołysze, gdy jest popychana."
         ]
       },
       {
@@ -1683,8 +1683,8 @@
   "thrym-s-howl": {
     "name": "Wycie Thryma",
     "entries": [
-      "Te przenikające do szpiku kości zamiecie prowadzą ścianę wiatru i śniegu niczym żywy lodowiec. Burza rzutuje {@hazard extreme cold|} (patrz {@book Dungeon Master's Guide|DMG|Podręcznik Mistrza Podziemi}). Ze względu na wyjący wiatr i gęste, niebiesko-białe cząsteczki lodu, obszar w burzy jest silnie przesłonięty, a rzuty na atak dystansowy i testy Mądrości ({@skill Perception}) wykonane w niej mają utrudnienie.",
-      "Każdy stwór wystawiony na burzę na początku swojej tury otrzymuje {@damage 2d6} obrażeń zimna i nie może odzyskiwać punktów wytrzymałości, dopóki nie spędzi co najmniej 1 godziny w ciepłym środowisku. Stwór, który umiera w burzy, zamarza na kamień. Stwory odporne na obrażenia zimna są odporne na efekty burzy i mogą w niej normalnie widzieć.",
+      "Te przenikające do szpiku kości zamiecie prowadzą ścianę wiatru i śniegu niczym żywy lodowiec. Burza rzutuje {@hazard extreme cold|} (patrz {@book Przewodnik Mistrza Podziemi|DMG}). Ze względu na wyjący wiatr i gęste, niebiesko-białe cząsteczki lodu, obszar w burzy jest silnie przesłonięty, a rzuty ataku dystansowy i testy Mądrości ({@skill Perception}) wykonane w niej mają utrudnienie.",
+      "Każdy stwór wystawiony na burzę na początku swojej tury otrzymuje {@damage 2d6} obrażeń od zimna i nie może odzyskiwać punktów wytrzymałości, dopóki nie spędzi co najmniej 1 godziny w ciepłym środowisku. Stwór, który umiera w burzy, zamarza na kamień. Stwory niewrażliwe na obrażenia od zimna są niewrażliwe na efekty burzy i mogą w niej normalnie widzieć.",
       "Wycie Thryma trwa zwykle {@dice 2d10} godzin."
     ],
     "hazardType": "Burza nadnaturalna"
@@ -1693,18 +1693,18 @@
     "name": "Zjadliwe Pnącze",
     "entries": [
       "Zjadliwe pnącza są ożywiane magią. Często oplatają wejścia, łuki, ściany i posągi. Dopóki zjadliwe pnącze się nie poruszy, nie różni się niczym od nieożywionego pnącza.",
-      "Każde zjadliwe pnącze ma KP 11, 16 pw oraz Immunitet na obrażenia Obuchowe, Kłujące i Psychiczne. Gdy stwór wejdzie w przestrzeń w promieniu 5 stóp od pnącza po raz pierwszy w danej turze lub zaczyna w niej swoją turę, pnącze próbuje owinąć się wokół tego stwora. Cel musi zdać rzut obronny Zręczności ({@dc 12}) lub uzyskać stan {@condition Grappled|XPHB} (ucieczka {@dc 12}). Będąc Chwycony w ten sposób, cel otrzymuje 5 ({@damage 1d10}) obrażeń Nekrotycznych od wysysających życie cierni pnącza na początku każdej swojej tury. Pnącze może chwycić tylko jednego stwora naraz.",
+      "Każde zjadliwe pnącze ma KP 11, 16 pw oraz Niewrażliwość na obrażenia obuchowe, Kłujące i Psychiczne. Gdy stwór wejdzie w przestrzeń w promieniu 5 stóp od pnącza po raz pierwszy w danej turze lub zaczyna w niej swoją turę, pnącze próbuje owinąć się wokół tego stwora. Cel musi zdać rzut obronny na Zręczność ({@dc 12}) lub uzyskać stan {@condition Grappled|XPHB} (ucieczka {@dc 12}). Będąc Chwycony w ten sposób, cel otrzymuje 5 ({@damage 1d10}) obrażeń nekrotycznych od wysysających życie cierni pnącza na początku każdej swojej tury. Pnącze może chwycić tylko jednego stwora naraz.",
       "Jako akcję {@action Influence|XPHB}, postać dotknięta efektem zaklęcia {@spell Speak with Plants|XPHB} lub podobnej magii może spróbować przekonać pnącze, by uwolniło swoją ofiarę, czyniąc to poprzez udany test Charyzmy ({@skill Persuasion|XPHB}) ({@dc 10}). Stwór uwolniony w ten sposób przez pnącze nie zostanie przez nie ponownie zaatakowany przez następne 24 godziny.",
       {
         "type": "entries",
         "name": "Na Wyższych Poziomach",
         "entries": [
-          "Możesz skalować to zagrożenie na wyższe poziomy, zwiększając obrażenia Nekrotyczne, CT rzutu obronnego i CT ucieczki, jak pokazano w poniższej tabeli.",
+          "Możesz skalować to zagrożenie na wyższe poziomy, zwiększając obrażenia nekrotyczne, ST rzutu obronnego i CT ucieczki, jak pokazano w poniższej tabeli.",
           {
             "type": "table",
             "colLabels": [
               "Poziomy",
-              "Obrażenia Nekrotyczne",
+              "Obrażenia nekrotyczne",
               "CT Rzutu Obronnego/Ucieczki"
             ],
             "colStyles": [
@@ -1739,16 +1739,16 @@
     "name": "Pajęczyny",
     "entries": [
       "Wielkie pająki tkają grube, lepkie pajęczyny w poprzek przejść oraz na dnie dołów, by chwytać zdobycz. Te wypełnione pajęczynami obszary to {@variantrule Difficult Terrain|XPHB}.",
-      "Stwór, który wejdzie do obszaru wypełnionego pajęczynami po raz pierwszy w danej turze lub zaczyna w nim swoją turę, musi zdać rzut obronny Zręczności ({@dc 12}) lub uzyskać stan {@condition Restrained|XPHB}. Jako akcję stwór Unieruchomiony przez pajęczyny może spróbować się z nich uwolnić, czyniąc to poprzez udany test Siły ({@skill Athletics|XPHB}) lub Zręczności ({@skill Athletics|XPHB}) ({@dc 12}).",
-      "Każdy dziesięciostopowy {@variantrule Cube [Area of Effect]|XPHB|Sześcian} pajęczyn ma KP 10, 15 pw, Podatność na obrażenia Ogniem oraz Immunitet na obrażenia kłute, Trucizną i Psychiczne."
+      "Stwór, który wejdzie do obszaru wypełnionego pajęczynami po raz pierwszy w danej turze lub zaczyna w nim swoją turę, musi zdać rzut obronny na Zręczność ({@dc 12}) lub uzyskać stan {@condition Restrained|XPHB}. Jako akcję stwór Unieruchomiony przez pajęczyny może spróbować się z nich uwolnić, czyniąc to poprzez udany test Siły ({@skill Athletics|XPHB}) lub Zręczności ({@skill Athletics|XPHB}) ({@dc 12}).",
+      "Każdy dziesięciostopowy {@variantrule Cube [Area of Effect]|XPHB|Sześcian} pajęczyn ma KP 10, 15 pw, Podatność na obrażenia od ognia oraz Niewrażliwość na obrażenia kłute, Trucizną i Psychiczne."
     ],
     "hazardType": "Zagrożenie"
   },
   "webs-dmg": {
     "name": "Pajęczyny",
     "entries": [
-      "Gigantyczne pająki tkają grube, lepkie sieci w przejściach i na dnie dołów, aby złapać ofiarę w sidła. Te obszary wypełnione siecią to {@quickref difficult terrain||3}. Co więcej, istota wchodząca do obszaru sieci po raz pierwszy w swojej turze lub rozpoczynająca tam swoją turę musi wykonać rzut obronny na Zręczność {@dc 12}, w przeciwnym razie zostanie {@condition restrained} przez sieci. Stworzenie {@condition restrained} może wykorzystać swoją akcję, aby spróbować uciec, po udanym teście {@dc 12} Siły ({@skill Athletics}) lub Zręczności ({@skill Acrobatics}).",
-      "Każdy dziesięciostopowy sześcian wielkich pajęczyn ma KP 10, 15 punktów wytrzymałości, podatność na ogień oraz immunitet na obrażenia obuchowe, kłujące i psychiczne."
+      "Gigantyczne pająki tkają grube, lepkie sieci w przejściach i na dnie dołów, aby złapać ofiarę w sidła. Te obszary wypełnione siecią to {@quickref difficult terrain||3}. Co więcej, istota wchodząca do obszaru sieci po raz pierwszy w swojej turze lub rozpoczynająca tam swoją turę musi wykonać rzut obronny na Zręczność {@dc 12}, w przeciwnym razie zostanie {@condition restrained} przez sieci. Stworzenie {@condition restrained} może wykorzystać swoją akcję, aby spróbować uciec, po udanym teście Siły ({@skill Athletics}) {@dc 12} lub Zręczności ({@skill Acrobatics}).",
+      "Każdy dziesięciostopowy sześcian wielkich pajęczyn ma KP 10, 15 punktów wytrzymałości, podatność na ogień oraz niewrażliwość na obrażenia obuchowe, kłujące i psychiczne."
     ],
     "hazardType": "Zagrożenie"
   },
@@ -1756,7 +1756,7 @@
     "name": "Strefa Dzikiej Magii",
     "entries": [
       "Dawna magiczna katastrofa lub niekontrolowany wybuch mocy w danym miejscu może spowodować rozerwanie tkanki magii, tworząc strefę dzikiej magii. W takim obszarze, zwykle nie większym niż 300 stóp średnicy, magia zachowuje się nieprzewidywalnie.",
-      "Za każdym razem, gdy stwór wydaje miejsce zaklęcia, by rzucić zaklęcie w strefie dzikiej magii, rzuć {@dice 1d20}. Jeśli wyrzucisz 20 na kości, rzuć na tabeli {@table Wild Magic Surge|XPHB} w {@book Player's Handbook|XPHB|Podręczniku Gracza}, by stworzyć magiczny efekt."
+      "Za każdym razem, gdy stwór wydaje miejsce zaklęcia, by rzucić zaklęcie w strefie dzikiej magii, rzuć {@dice 1d20}. Jeśli wyrzucisz 20 na kości, rzuć na tabeli {@table Wild Magic Surge|XPHB} w {@book Podręczniku Gracza|XPHB}, by stworzyć magiczny efekt."
     ],
     "hazardType": "Zagrożenie środowiskowe"
   },
@@ -1779,23 +1779,23 @@
         "rows": [
           [
             "1-2",
-            "Dzika burza staje się chwilowo zapalna wokół stwora. Stwór otrzymuje 2 ({@dice 1d4}) obrażenia Ogniem i zaczyna płonąć."
+            "Dzika burza staje się chwilowo zapalna wokół stwora. Stwór otrzymuje 2 ({@dice 1d4}) obrażenia od ognia i zaczyna płonąć."
           ],
           [
             "3-6",
-            "Odłamki magicznej siły wirują obok stwora. Stwór wykonuje rzut obronny Zręczności ({@dc 12}), otrzymując 5 ({@dice 1d10}) obrażeń od mocy przy nieudanym rzucie lub połowę tych obrażeń przy udanym."
+            "Odłamki magicznej siły wirują obok stwora. Stwór wykonuje rzut obronny na Zręczność ({@dc 12}), otrzymując 5 ({@dice 1d10}) obrażeń od mocy przy nieudanym rzucie lub połowę tych obrażeń przy udanym."
           ],
           [
             "7-10",
-            "Dzika burza chwilowo przejawia toksyczne opary wokół stwora. Stwór musi zdać rzut obronny Kondycji ({@dc 12}) lub uzyskać stan {@condition Poisoned|XPHB} na 1 minutę. Jeśli stwór już ma stan Zatruty, zamiast tego otrzymuje 5 ({@dice 2d4}) obrażeń Trucizną."
+            "Dzika burza chwilowo przejawia toksyczne opary wokół stwora. Stwór musi zdać rzut obronny na Kondycję ({@dc 12}) lub uzyskać stan {@condition Poisoned|XPHB} na 1 minutę. Jeśli stwór już ma stan Zatruty, zamiast tego otrzymuje 5 ({@dice 2d4}) obrażeń od trucizny."
           ],
           [
             "11-13",
-            "Stwór słyszy mentalną kakofonię i wykonuje rzut obronny Mądrości ({@dc 12}), otrzymując 5 ({@dice 1d10}) obrażeń Psychicznych przy nieudanym rzucie lub połowę tych obrażeń przy udanym. Niezależnie od tego, czy rzut obronny się powiódł, stwór zyskuje telepatię o zasięgu 10 stóp na 1 minutę."
+            "Stwór słyszy mentalną kakofonię i wykonuje rzut obronny na Mądrość ({@dc 12}), otrzymując 5 ({@dice 1d10}) obrażeń psychicznych przy nieudanym rzucie lub połowę tych obrażeń przy udanym. Niezależnie od tego, czy rzut obronny się powiódł, stwór zyskuje telepatię o zasięgu 10 stóp na 1 minutę."
           ],
           [
             "14-17",
-            "Burza czyni stwora bardziej podatnym na jej pozostałe nieprzewidywalne efekty. Stwór ma Podatność na obrażenia Ogniem, Siłą, Trucizną i Psychiczne na 1 minutę."
+            "Burza czyni stwora bardziej podatnym na jej pozostałe nieprzewidywalne efekty. Stwór ma Podatność na obrażenia od ognia, Siłą, Trucizną i Psychiczne na 1 minutę."
           ],
           [
             "18-19",
@@ -1814,31 +1814,31 @@
     "name": "Wiedźmiciernie",
     "entries": [
       "Niektóre Niskie Netherilskie wiedźmy mogą zaczarować kępę cierni, by atakowała przechodniów. Te zaczarowane kępy cierni, zwane wiedźmiciernami, są często przeznaczone do usidlania Netherilskich magów, którzy źle traktują swoich pracowników, choć wiedźmiciernie nie robią różnicy, gdy już zostaną ożywione. Wiedźmiciernie przypominają zwykłą kępę lub żywopłot cierniowych pnączy.",
-      "Kępa wiedźmiciernia zajmuje dziesięciostopowy {@variantrule Cube [Area of Effect]|XPHB|Sześcian} i ma KP 11, 30 pw oraz Immunitet na obrażenia Obuchowe, Kłujące i Psychiczne. Gdy stwór rzuca zaklęcie z użyciem miejsca zaklęcia w promieniu 10 stóp od wiedźmiciernia, cierniste pnącza sięgają, by oplatać stwora. Stwór musi zdać rzut obronny Siły ({@dc 14}) lub uzyskać stan {@condition Grappled|XPHB} (ucieczka {@dc 14}). Druidzi automatycznie zdają ten rzut obronny. Podczas gdy cel jest Chwycony w ten sposób, ma stan {@condition Restrained|XPHB} i otrzymuje 11 ({@dice 2d10}) obrażeń kłutych na początku każdej swojej tury. Jedna kępa wiedźmiciernia może chwycić do czterech stworów naraz.",
-      "Jakakolwiek ilość obrażeń Ogniem natychmiast niszczy kępę wiedźmiciernia."
+      "Kępa wiedźmiciernia zajmuje dziesięciostopowy {@variantrule Cube [Area of Effect]|XPHB|Sześcian} i ma KP 11, 30 pw oraz Niewrażliwość na obrażenia obuchowe, Kłujące i Psychiczne. Gdy stwór rzuca zaklęcie z użyciem miejsca zaklęcia w promieniu 10 stóp od wiedźmiciernia, cierniste pnącza sięgają, by oplatać stwora. Stwór musi zdać rzut obronny na Siłę ({@dc 14}) lub uzyskać stan {@condition Grappled|XPHB} (ucieczka {@dc 14}). Druidzi automatycznie zdają ten rzut obronny. Podczas gdy cel jest Chwycony w ten sposób, ma stan {@condition Restrained|XPHB} i otrzymuje 11 ({@dice 2d10}) obrażeń kłutych na początku każdej swojej tury. Jedna kępa wiedźmiciernia może chwycić do czterech stworów naraz.",
+      "Jakakolwiek ilość obrażeń od ognia natychmiast niszczy kępę wiedźmiciernia."
     ],
     "hazardType": "Zagrożenie"
   },
   "yellow-mold": {
     "name": "Żółta Pleśń",
     "entries": [
-      "Żółta pleśń rośnie w ciemnych miejscach, a jedna plama zajmuje kwadrat o boku 5 stóp. Jeśli zostanie dotknięta, pleśń wyrzuca chmurę zarodników, która wypełnia dziesięciostopowy {@variantrule Cube [Area of Effect]|XPHB|Sześcian}. Każdy stwór w tym obszarze musi zdać rzut obronny Kondycji ({@dc 15}) lub otrzymać 11 ({@damage 2d10}) obrażeń Trucizną i uzyskać stan {@condition Poisoned|XPHB} na 1 minutę. Będąc Zatruty w ten sposób, stwór otrzymuje 5 ({@damage 1d10}) obrażeń Trucizną na początku każdej swojej tury. Stwór powtarza rzut obronny pod koniec każdej swojej tury, kończąc na sobie efekt przy sukcesie.",
-      "Bezpośrednie światło słoneczne lub jakakolwiek ilość obrażeń Ogniem niszczy plamę żółtej pleśni."
+      "Żółta pleśń rośnie w ciemnych miejscach, a jedna plama zajmuje kwadrat o boku 5 stóp. Jeśli zostanie dotknięta, pleśń wyrzuca chmurę zarodników, która wypełnia dziesięciostopowy {@variantrule Cube [Area of Effect]|XPHB|Sześcian}. Każdy stwór w tym obszarze musi zdać rzut obronny na Kondycję ({@dc 15}) lub otrzymać 11 ({@damage 2d10}) obrażeń od trucizny i uzyskać stan {@condition Poisoned|XPHB} na 1 minutę. Będąc Zatruty w ten sposób, stwór otrzymuje 5 ({@damage 1d10}) obrażeń od trucizny na początku każdej swojej tury. Stwór powtarza rzut obronny pod koniec każdej swojej tury, kończąc na sobie efekt przy sukcesie.",
+      "Bezpośrednie światło słoneczne lub jakakolwiek ilość obrażeń od ognia niszczy plamę żółtej pleśni."
     ],
     "hazardType": "Zagrożenie"
   },
   "yellow-mold-dmg": {
     "name": "Żółta Pleśń",
     "entries": [
-      "Żółta pleśń rośnie w ciemnych miejscach, a jedna łata zajmuje kwadrat o powierzchni 5 stóp. Po dotknięciu pleśń wyrzuca chmurę zarodników, która wypełnia 3-metrowy sześcian powstały z pleśni. Każde stworzenie na obszarze musi odnieść sukces w rzucie obronnym na Kondycję {@dc 15} lub otrzymać 11 ({@damage 2d10}) obrażeń od trucizny i stać się {@condition poisoned} na 1 minutę. Podczas {@condition poisoned} w ten sposób stworzenie otrzymuje 5 ({@damage 1d10}) obrażeń od trucizny na początku każdej swojej tury. Stworzenie może powtórzyć rzut obronny na koniec każdej swojej tury, kończąc efekt na sobie po udanym rzucie obronnym.",
-      "Światło słoneczne lub jakakolwiek ilość obrażeń ogniem natychmiast niszczy plamę żółtej pleśni."
+      "Żółta pleśń rośnie w ciemnych miejscach, a jedna łata zajmuje kwadrat o powierzchni 5 stóp. Po dotknięciu pleśń wyrzuca chmurę zarodników, która wypełnia 10-stopowy sześcian powstały z pleśni. Każde stworzenie na obszarze musi zdać rzut obronny na Kondycję {@dc 15} lub otrzymać 11 ({@damage 2d10}) obrażeń od trucizny i stać się {@condition poisoned||zatrutym} na 1 minutę. Podczas {@condition poisoned} w ten sposób stworzenie otrzymuje 5 ({@damage 1d10}) obrażeń od trucizny na początku każdej swojej tury. Stworzenie może powtórzyć rzut obronny na koniec każdej swojej tury, kończąc efekt na sobie po udanym rzucie obronnym.",
+      "Światło słoneczne lub jakakolwiek ilość obrażeń od ognia natychmiast niszczy plamę żółtej pleśni."
     ],
     "hazardType": "Zagrożenie"
   },
   "zlanic-chardalyn": {
     "name": "Zlański Chardalyn",
     "entries": [
-      "Gdy {@creature Zlan|FRAiF} skupia się na kawałku chardalynu, materiał ładuje się negatywną energią i działa jako przewodnik woli Zlana. Stwór dotykający naładowanego w ten sposób chardalynu wykonuje rzut obronny Charyzmy ({@dc 12}). Przy nieudanym rzucie stwór podlega jednemu z poniższych efektów (wybór DM-a), z których każdy kończy się 1 minutę po tym, jak stwór przestanie dotykać kamienia:",
+      "Gdy {@creature Zlan|FRAiF} skupia się na kawałku chardalynu, materiał ładuje się negatywną energią i działa jako przewodnik woli Zlana. Stwór dotykający naładowanego w ten sposób chardalynu wykonuje rzut obronny na Charyzmę ({@dc 12}). Przy nieudanym rzucie stwór podlega jednemu z poniższych efektów (wybór MG-a), z których każdy kończy się 1 minutę po tym, jak stwór przestanie dotykać kamienia:",
       {
         "type": "list",
         "items": [
@@ -1855,8 +1855,8 @@
     "entries": [
       "Poniższych zasad można używać zarówno dla osuwisk skalnych, jak i lawin.",
       "Lawina to masa śniegu i gruzu spadająca gwałtownie w dół zbocza góry. Typowa lawina ma 300 stóp szerokości, 150 stóp długości i 30 stóp grubości. Stworzenia na drodze lawiny mogą jej uniknąć lub przed nią uciec, jeśli są blisko jej krawędzi, ale prześcignięcie jej jest niemal niemożliwe.",
-      "Gdy dochodzi do lawiny, wszystkie pobliskie stworzenia muszą wykonać rzut na inicjatywę. Dwa razy na rundę, na wynikach inicjatywy 10 i 0, lawina przemieszcza się o 300 stóp, dopóki nie może już się przemieszczać. Gdy lawina się porusza, każde stworzenie w jej przestrzeni porusza się wraz z nią i pada {@condition prone}, a stworzenie musi wykonać rzut obronny Siły o {@dc 15}, otrzymując {@damage 1d10} obrażeń obuchowych przy niepowodzeniu lub połowę tych obrażeń przy powodzeniu.",
-      "Gdy lawina się zatrzymuje, śnieg osiada i zasypuje w niej stworzenia. Stworzenie zasypane w ten sposób jest {@condition blinded} i {@condition restrained} oraz ma {@quickref Cover||3||total cover}. Stworzenie zyskuje jeden poziom {@condition exhaustion} za każde 5 minut spędzone zasypane w śniegu. Może próbować się odkopać w ramach akcji, przebijając się na powierzchnię i kończąc na sobie stany oślepienia i unieruchomienia przy udanym teście Siły ({@skill Athletics}) o {@dc 15}. Stworzenie, które obleje ten test trzy razy, nie może już próbować się odkopać.",
+      "Gdy dochodzi do lawiny, wszystkie pobliskie stworzenia muszą wykonać rzut na inicjatywę. Dwa razy na rundę, na wynikach inicjatywy 10 i 0, lawina przemieszcza się o 300 stóp, dopóki nie może już się przemieszczać. Gdy lawina się porusza, każde stworzenie w jej przestrzeni porusza się wraz z nią i pada {@condition prone}, a stworzenie musi wykonać rzut obronny na Siłę o {@dc 15}, otrzymując {@damage 1d10} obrażeń obuchowych przy niepowodzeniu lub połowę tych obrażeń przy powodzeniu.",
+      "Gdy lawina się zatrzymuje, śnieg osiada i zasypuje w niej stworzenia. Stworzenie zasypane w ten sposób jest {@condition blinded} i {@condition restrained} oraz ma {@quickref Cover||3||całkowitą osłonę}. Stworzenie zyskuje jeden poziom {@condition exhaustion} za każde 5 minut spędzone zasypane w śniegu. Może próbować się odkopać w ramach akcji, przebijając się na powierzchnię i kończąc na sobie stany oślepienia i unieruchomienia przy udanym teście Siły ({@skill Athletics}) o {@dc 15}. Stworzenie, które obleje ten test trzy razy, nie może już próbować się odkopać.",
       "Stworzenie, które nie jest unieruchomione ani {@condition incapacitated}, może poświęcić 1 minutę, by uwolnić inne stworzenie zasypane w śniegu. Po uwolnieniu tamto stworzenie nie jest już oślepione ani unieruchomione przez lawinę."
     ],
     "hazardType": "Zagrożenie dziczy"
@@ -1865,15 +1865,15 @@
     "name": "Zamieć",
     "entries": [
       "Zamiecie, które pustoszą Dolinę Lodowego Wichru i nękają podróżnych na górskiej przełęczy, są odbiciem narzuconej sobie izolacji Auril. Zamieć w Dolinie Lodowego Wichru trwa zwykle {@dice 2d4} godzin, a ilekroć postacie zostaną nią zaskoczone, obowiązują następujące zasady, dopóki się nie skończy.",
-      "Wyjący wiatr zamieci ogranicza słyszenie do zasięgu 100 stóp i narzuca utrudnienie na rzuty na atak bronią dystansową. Narzuca również utrudnienie na testy Roztropności ({@skill Perception}) opierające się na słuchu. Wiatr gasi otwarte płomienie, rozprasza mgłę, zaciera ślady na śniegu i sprawia, że latanie sposobami niemagicznymi jest niemal niemożliwe. Stworzenie spada na koniec swojej tury, jeśli lata sposobem niemagicznym i nie potrafi się unosić.",
+      "Wyjący wiatr zamieci ogranicza słyszenie do zasięgu 100 stóp i narzuca utrudnienie na rzuty ataku bronią dystansową. Narzuca również utrudnienie na testy Roztropności ({@skill Perception}) opierające się na słuchu. Wiatr gasi otwarte płomienie, rozprasza mgłę, zaciera ślady na śniegu i sprawia, że latanie sposobami niemagicznymi jest niemal niemożliwe. Stworzenie spada na koniec swojej tury, jeśli lata sposobem niemagicznym i nie potrafi się unosić.",
       "Widoczność w zamieci jest ograniczona do 30 stóp. Stworzenia bez gogli lub innej ochrony oczu mają utrudnienie na testy Roztropności ({@skill Perception}) opierające się na wzroku z powodu wiejącego śniegu.",
-      "Każde stworzenie {@status concentration||koncentrujące się} na zaklęciu w zamieci musi wykonać udany rzut obronny Kondycji o {@dc 10} na koniec swojej tury albo utraci {@status concentration} na zaklęciu, chyba że stworzenie jest osłonięte przed żywiołami (na przykład w igloo).",
+      "Każde stworzenie {@status concentration||koncentrujące się} na zaklęciu w zamieci musi wykonać udany rzut obronny na Kondycję o {@dc 10} na koniec swojej tury albo utraci {@status concentration} na zaklęciu, chyba że stworzenie jest osłonięte przed żywiołami (na przykład w igloo).",
       {
         "type": "entries",
         "name": "Zejście z Kursu",
         "entries": [
           "Łatwo zejść z kursu podczas podróży przez zamieć, a członkowie drużyny łatwo też mogą się od siebie oddzielić, dlatego najmądrzejszym rozwiązaniem jest pozostać w miejscu i przeczekać zamieć.",
-          "Jeśli postacie podróżują podczas zamieci, poproś graczy o wyznaczenie jednego członka drużyny na nawigatora. Na koniec każdej godziny podróży przez zamieć MP wykonuje w imieniu nawigatora test Roztropności ({@skill Survival}) o {@dc 15}. Przy udanym teście drużyna pozostaje na kursie. Przy niepowodzeniu drużyna schodzi z kursu, przez co jej członkowie nie znajdują się bliżej celu niż na początku tej godziny. Jeśli test zostanie oblany o 5 lub więcej, a członkowie drużyny nie są ze sobą związani, jeden losowo wyznaczony członek drużyny gubi się w zamieci i zostaje oddzielony od pozostałych. Jeśli grupa próbuje połączyć się ze swoim zaginionym członkiem, poproś członków drużyny (w tym zaginionego) o wykonanie grupowego testu Roztropności ({@skill Survival}) o {@dc 15} na koniec każdej godziny. Jeśli ten test grupowy się powiedzie, zaginiony członek drużyny zostaje odnaleziony, ale w tej godzinie nie czyni się postępu w kierunku zamierzonego celu grupy. Test grupowy można powtarzać po każdej godzinie spędzonej na poszukiwaniu zaginionego członka drużyny."
+          "Jeśli postacie podróżują podczas zamieci, poproś graczy o wyznaczenie jednego członka drużyny na nawigatora. Na koniec każdej godziny podróży przez zamieć MG wykonuje w imieniu nawigatora test Roztropności ({@skill Survival}) o {@dc 15}. Przy udanym teście drużyna pozostaje na kursie. Przy niepowodzeniu drużyna schodzi z kursu, przez co jej członkowie nie znajdują się bliżej celu niż na początku tej godziny. Jeśli test zostanie oblany o 5 lub więcej, a członkowie drużyny nie są ze sobą związani, jeden losowo wyznaczony członek drużyny gubi się w zamieci i zostaje oddzielony od pozostałych. Jeśli grupa próbuje połączyć się ze swoim zaginionym członkiem, poproś członków drużyny (w tym zaginionego) o wykonanie grupowego testu Roztropności ({@skill Survival}) o {@dc 15} na koniec każdej godziny. Jeśli ten test grupowy się powiedzie, zaginiony członek drużyny zostaje odnaleziony, ale w tej godzinie nie czyni się postępu w kierunku zamierzonego celu grupy. Test grupowy można powtarzać po każdej godzinie spędzonej na poszukiwaniu zaginionego członka drużyny."
         ]
       }
     ],
@@ -1890,8 +1890,8 @@
     "name": "Demoniczny Ichor",
     "entries": [
       "Demoniczny ichor to to, co pozostaje po śmierci demona. To wywar z demonicznej krwi, wnętrzności i płynów ustrojowych o konsystencji i zapachu żółci.",
-      "W Avernusie ginie tyle demonów, że ich ichor tworzy kałuże i małe jeziora. Choć na większości planów egzystencji ichor jest nieszkodliwy, na Niższych Planach potrafi wypaczać stworzenia. Diabły i inne stworzenia znalazły sposoby wykorzystania demonicznego ichoru w rytuałach oraz do poprawy osiągów piekielnych machin wojennych (jak opisano w {@adventure appendix B|BGDIA|11}).",
-      "Gdy stworzenie w Avernusie zetknie się bezpośrednio z demonicznym ichorem, musi wykonać rzut obronny Kondycji o {@dc 10}. Czarty, mazie, rośliny i nieumarli automatycznie zdają ten rzut. Przy niepowodzeniu stworzenie zostaje magicznie wypaczone przez ichor, co ustala się rzutem na tabeli Wypaczenia Ciała. Zaklęcie usuwające klątwę kończy wszystkie związane z ichorem efekty wypaczenia na stworzeniu.",
+      "W Avernusie ginie tyle demonów, że ich ichor tworzy kałuże i małe jeziora. Choć na większości planów egzystencji ichor jest nieszkodliwy, na Niższych Planach potrafi wypaczać stworzenia. Diabły i inne stworzenia znalazły sposoby wykorzystania demonicznego ichoru w rytuałach oraz do poprawy osiągów piekielnych machin wojennych (jak opisano w {@adventure dodatku B|BGDIA|11}).",
+      "Gdy stworzenie w Avernusie zetknie się bezpośrednio z demonicznym ichorem, musi wykonać rzut obronny na Kondycję o {@dc 10}. Czarty, mazie, rośliny i nieumarli automatycznie zdają ten rzut. Przy niepowodzeniu stworzenie zostaje magicznie wypaczone przez ichor, co ustala się rzutem na tabeli Wypaczenia Ciała. Zaklęcie usuwające klątwę kończy wszystkie związane z ichorem efekty wypaczenia na stworzeniu.",
       {
         "type": "entries",
         "name": "Broń Powleczona Ichorem",
@@ -1929,7 +1929,7 @@
           ],
           [
             "21-25",
-            "Oczy celu stają się latarniami, wypełniając stożek 15 stóp przyćmionym światłem, gdy są otwarte."
+            "Oczy celu stają się latarniami, wypełniając stożek 15 stóp słabym światłem, gdy są otwarte."
           ],
           [
             "26-30",
@@ -1989,7 +1989,7 @@
           ],
           [
             "96-00",
-            "Celowi wyrasta kolejna głowa, dzięki czemu ma korzyść na rzuty obronne przeciwko byciu {@condition charmed}, {@condition frightened} lub {@condition stunned}."
+            "Celowi wyrasta kolejna głowa, dzięki czemu ma przewagę na rzuty obronne przeciwko byciu {@condition charmed}, {@condition frightened} lub {@condition stunned}."
           ]
         ]
       }

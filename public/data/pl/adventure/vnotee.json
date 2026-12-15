@@ -6,7 +6,7 @@
       "id": "000",
       "entries": [
         "{@i Vecna: Gniazdo Niesamowitego Oka} to piąta edycja przygody Dungeons & Dragons dla czterech do sześciu postaci na poziomie 3. Ta przygoda rozgrywa się w mieście Neverwinter na Wybrzeżu Mieczy. Złowrogi kult wkradł się do wnętrzności miasta, a bohaterowie muszą zinfiltrować kryjówkę kultu i wykorzenić jego członków, zanim miasto spotka krzywda.",
-        "Informacje przedstawione tutaj są przeznaczone wyłącznie dla oczu DM. Jeśli planujesz rozegrać tę przygodę z kimś innym jako DM, przestań czytać teraz!",
+        "Informacje przedstawione tutaj są przeznaczone wyłącznie dla oczu MG. Jeśli planujesz rozegrać tę przygodę z kimś innym jako MG, przestań czytać teraz!",
         {
           "type": "image",
           "href": {
@@ -30,7 +30,7 @@
                 "Tekst pojawiający się w takim ramce należy przeczytać na głos lub sparafrazować dla graczy, gdy ich postacie po raz pierwszy dotrą do miejsca lub w określonych okolicznościach, zgodnie z opisem w tekście."
               ]
             },
-            "Kiedy nazwa stworzenia pojawia się w typie {@b pogrubiony}, jest to wizualna wskazówka wskazująca ci jego blok statystyk, w formie powiedzenia: \"Hej, DM, przygotuj blok statystyk tego stworzenia. Będziesz go potrzebować\". Wszystkie bloki statystyk potworów, o których mowa w tej przygodzie, można znaleźć w {@book Monster Manual|MM}.",
+            "Kiedy nazwa stworzenia pojawia się w typie {@b pogrubiony}, jest to wizualna wskazówka wskazująca ci jego blok statystyk, w formie powiedzenia: \"Hej, MG, przygotuj blok statystyk tego stworzenia. Będziesz go potrzebować\". Wszystkie bloki statystyk potworów, o których mowa w tej przygodzie, można znaleźć w {@book Podręczniku Potworów|MM}.",
             "Możesz ułatwić lub utrudnić przygodę, dostosować ją do mniejszych lub większych grup postaci gracza, dostosowując liczbę potworów lub dodając lub usuwając spotkania."
           ]
         },
@@ -48,7 +48,7 @@
                 "Przywództwo w Neverwinter należy do Dagulta Neverembera, lorda protektora miasta - i twojego pracodawcy. W mieście brakuje formalnej milicji, dlatego Lord Neverember często zatrudnia najemników i poszukiwaczy przygód, takich jak wy, aby zapewnić bezpieczeństwo miastu."
               ]
             },
-            "Niezależnie od tego, czy bohaterowie znali się przed przybyciem do Neverwinter, ich zadaniem jest wspólne patrolowanie miasta. Pierwsze dni patrolu przebiegają spokojnie (chyba, że ​​postanowisz inaczej), pozwalając bohaterom na zapoznanie się z miastem."
+            "Niezależnie od tego, czy bohaterowie znali się przed przybyciem do Neverwinter, ich zadaniem jest wspólne patrolowanie miasta. Pierwsze dni patrolu przebiegają spokojnie (chyba, że postanowisz inaczej), pozwalając bohaterom na zapoznanie się z miastem."
           ]
         },
         {
@@ -65,7 +65,7 @@
                 "Z głuchym uderzeniem wyschnięta gałka oczna wysuwa się z dłoni zmarłego."
               ]
             },
-            "Zmarły to Delvin Fearnehart, śledczy zatrudniony przez Lorda Neverembera; kobieta trzymająca jego ciało to Kevori Fearnehart, siostra Delvina. Postać, która odniesie sukces na {@dc 8} Inteligencja ({@skill History}) sprawdzenie rozpoznaje Delvina i Kevoriego jako najemników zatrudnionych przez Lorda Neverembera do patrolowania miasta.",
+            "Zmarły to Delvin Fearnehart, śledczy zatrudniony przez Lorda Neverembera; kobieta trzymająca jego ciało to Kevori Fearnehart, siostra Delvina. Postać, która wykona udany test Inteligencji ({@skill History}) {@dc 8} rozpoznaje Delvina i Kevoriego jako najemników zatrudnionych przez Lorda Neverembera do patrolowania miasta.",
             "Jeśli bohaterowie kwestionują Kevori (neutralny dobry, ludzki {@creature scout}), dzieli się następującymi informacjami:",
             {
               "type": "entries",
@@ -110,7 +110,7 @@
               "id": "00c",
               "entries": [
                 "Gałka oczna służy zarówno jako mapa, jak i klucz do kryjówki kultu. Kiedy istota trzymająca gałkę oczną wypowiada kluczową frazę \"Witaj Nieumarłym\", gałka oczna zaczyna świecić zielonym światłem, po czym obraca się i spogląda w stronę kryjówki kultu (działa jak kompas).",
-                "A {@spell Detect Magic} zaklęcie lub podobny efekt ujawnia aurę magii wróżbiarskiej wokół gałki ocznej. Odlew {@spell Identify} podczas celowania w gałkę oczną ujawnia się jej funkcja i fraza kluczowa. Alternatywnie postać może przeszukać kieszenie Delvina i znaleźć kawałek pergaminu z nabazgraną kluczową frazą.",
+                "{@spell Detect Magic} zaklęcie lub podobny efekt ujawnia aurę magii wróżbiarskiej wokół gałki ocznej. Odlew {@spell Identify} podczas celowania w gałkę oczną ujawnia się jej funkcja i fraza kluczowa. Alternatywnie postać może przeszukać kieszenie Delvina i znaleźć kawałek pergaminu z nabazgraną kluczową frazą.",
                 "Podążanie za wskazówkami aktywowanego oka prowadzi bohaterów do wejścia do katakumb w jednej z wciąż zrujnowanych części Neverwinter (patrz \"Do katakumb Neverwinter\")."
               ]
             }
@@ -130,7 +130,7 @@
                 "Zwiędła gałka oczna kieruje swój pusty wzrok w alejkę zasypaną gruzami. Szczury biegają pomiędzy kawałkami starego kamienia i zakurzonymi skrzyniami. Z tyłu alejki znajduje się zestaw butwiejących desek, podpartych na tyle, aby blokować ciemny tunel prowadzący pod powierzchnię."
               ]
             },
-            "Deski blokujące wejście do katakumb można łatwo przesunąć, odsłaniając pochyły tunel ({@area area N1|011|x}).",
+            "Deski blokujące wejście do katakumb można łatwo przesunąć, odsłaniając pochyły tunel ({@area obszar N1|011|x}).",
             {
               "type": "entries",
               "name": "Funkcje obszaru",
@@ -144,12 +144,12 @@
                     {
                       "type": "item",
                       "name": "Sufity",
-                      "entry": "Sufity w katakumbach mają wysokość 3 metrów i są wykonane z grubo ciosanego kamienia."
+                      "entry": "Sufity w katakumbach mają wysokość 10 stóp i są wykonane z grubo ciosanego kamienia."
                     },
                     {
                       "type": "item",
                       "name": "Kompas gałki ocznej",
-                      "entry": "Aktywowana gałka oczna stale wskazuje kierunek wejścia do kryjówki kultu ({@area area N11|02d|x}). Gałka oczna jest także potrzebna do odblokowania drzwi w obszarze N11."
+                      "entry": "Aktywowana gałka oczna stale wskazuje kierunek wejścia do kryjówki kultu ({@area obszar N11|02d|x}). Gałka oczna jest także potrzebna do odblokowania drzwi w obszarze N11."
                     },
                     {
                       "type": "item",
@@ -2149,13 +2149,13 @@
                         "Miękkie pluskanie wody odbija się echem w tej szerokiej komorze. W okolicy zalegają pozostałości drewna i kamienia z zawalonych budynków. Słona woda zalewa prawie połowę komory, zagłębiając się w ciemny tunel na zachodzie."
                       ]
                     },
-                    "Postacie posiadające pasywną Mądrość ({@skill Perception}) na poziomie 12 lub wyższym zauważają wejście do ciasnego tunelu ukrytego za zawalonym gruzem na południu. Postać, która spędzi 1 minutę na sprzątaniu gruzów, otwiera wejście do przestrzeni podpełzającej ({@area area N7|024|x}).",
+                    "Postacie posiadające pasywną Mądrość ({@skill Perception}) na poziomie 12 lub wyższym zauważają wejście do ciasnego tunelu ukrytego za zawalonym gruzem na południu. Postać, która spędzi 1 minutę na sprzątaniu gruzów, otwiera wejście do przestrzeni podpełzającej ({@area obszar N7|024|x}).",
                     {
                       "type": "entries",
                       "name": "Tworzenie skiffa",
                       "id": "014",
                       "entries": [
-                        "Postacie mają możliwość zbudowania prowizorycznej łódki z gruzów znajdujących się tutaj, aby ułatwić poruszanie się po zalanym terenie. Postać próbująca złożyć skiff musi wykonać a {@dc 11} Mądrość ({@skill Survival}) sprawdzać. Po udanym teście postać tworzy łódź wystarczająco mocną, aby pomieścić do dwóch średnich lub mniejszych stworzeń.",
+                        "Postacie mają możliwość zbudowania prowizorycznej łódki z gruzów znajdujących się tutaj, aby ułatwić poruszanie się po zalanym terenie. Postać próbująca złożyć skiff musi wykonać test Mądrości ({@skill Survival}) {@dc 11}. Po udanym teście postać tworzy łódź wystarczająco mocną, aby pomieścić do dwóch średnich lub mniejszych stworzeń.",
                         "Jadąc na skifie, istota może wykorzystać swój ruch do popchnięcia łódki na odległość do 20 stóp w wybranym przez siebie kierunku."
                       ]
                     }
@@ -2173,7 +2173,7 @@
                       "id": "016",
                       "entries": [
                         "Neutralne zło {@creature water weird} czai się tutaj. Próbuje zaatakować i zabić każde stworzenie, które wejdzie do tunelu.",
-                        "Po wejściu do tunelu po raz pierwszy postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 15 lub więcej zauważa dziwne fale i prądy, które sugerują obecność stworzenia w wodzie. Jeśli pasywna Mądrość postaci ({@skill Perception}) wynik jest niższy niż 15, postać ma wadę w rzucie na inicjatywę, gdy wodny dziwak atakuje."
+                        "Po wejściu do tunelu po raz pierwszy postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 15 lub więcej zauważa dziwne fale i prądy, które sugerują obecność stworzenia w wodzie. Jeśli pasywna Mądrość postaci ({@skill Perception}) wynik jest niższy niż 15, postać ma utrudnienie w rzucie na inicjatywę, gdy wodny dziwak atakuje."
                       ]
                     }
                   ]
@@ -2196,7 +2196,7 @@
                       "name": "Odkrywanie tożsamości Ducha",
                       "id": "019",
                       "entries": [
-                        "Duch to duch rycerza pochowany w {@area area N6|01f|x}. Wskazówki dotyczące tożsamości ducha można znaleźć w obszarach N5 i N6. Postać przeszukująca rotundę przez 10 minut nie znajduje żadnych wskazówek związanych z duchem przebywającym w tym pomieszczeniu.",
+                        "Duch to duch rycerza pochowany w {@area obszarze N6|01f|x}. Wskazówki dotyczące tożsamości ducha można znaleźć w obszarach N5 i N6. Postać przeszukująca rotundę przez 10 minut nie znajduje żadnych wskazówek związanych z duchem przebywającym w tym pomieszczeniu.",
                         "Aby odzyskać swoją tożsamość, duch musi usłyszeć swoje pełne imię i nazwisko: Chanelle Hallwinter. Jeśli postać wypowie to imię na głos w promieniu 20 stóp od ducha, pozbawiona wyrazu kula głowy ducha zlewa się z twarzą ludzkiej kobiety w średnim wieku z splecionymi włosami, a wspomnienia ducha powracają. Duch jest wdzięczny bohaterom i postanawia im pomóc."
                       ]
                     },
@@ -2257,7 +2257,7 @@
                             {
                               "type": "item",
                               "name": "Złoty medalion",
-                              "entry": "Na jednej z półek z książkami stoi złoty medalion w kształcie serca. Medalion jest zamknięty, ale można go pomyślnie otworzyć {@dc 11} Wytrzymałość ({@skill Athletics}) sprawdź lub otwórz z sukcesem {@dc 10} Zręczność ({@skill Sleight of Hand}) sprawdź za pomocą narzędzi złodziei. Wewnątrz znajduje się niewielki portret ludzkiej kobiety, obok którego widnieje napis: \"Moja najdroższa Chanelle\"."
+                              "entry": "Na jednej z półek z książkami stoi złoty medalion w kształcie serca. Medalion jest zamknięty, ale można go pomyślnie otworzyć test Siły ({@skill Athletics}) {@dc 11} lub otwórz z sukcesem w teście Zręczności ({@skill Sleight of Hand}) {@dc 10} za pomocą narzędzi złodziei. Wewnątrz znajduje się niewielki portret ludzkiej kobiety, obok którego widnieje napis: \"Moja najdroższa Chanelle\"."
                             },
                             {
                               "type": "item",
@@ -2273,7 +2273,7 @@
                       "name": "Skarb",
                       "id": "01e",
                       "entries": [
-                        "Pomiędzy półkami na książki leży pięć kadzidełek (o wartości 10 sztuk każdy) i a {@item component pouch|PHB}. Postać, która sprawdza obszar i odnosi sukces {@dc 15} Inteligencja ({@skill Investigation}) sprawdza również znajduje ukrytą przegródkę w jednej z książek na półce. Wewnątrz znajduje się A {@item Spell Scroll} z {@spell Protection from Evil and Good}."
+                        "Pomiędzy półkami na książki leży pięć kadzidełek (o wartości 10 sztuk każdy) i {@item component pouch|PHB}. Postać, która sprawdza obszar i zdaje test Inteligencji ({@skill Investigation}) {@dc 15} również znajduje ukrytą przegródkę w jednej z książek na półce. Wewnątrz znajduje się A {@item Spell Scroll} z {@spell Protection from Evil and Good}."
                       ]
                     }
                   ]
@@ -2290,7 +2290,7 @@
                         "Pośrodku tego grobowca znajduje się kamienny, pomalowany na złoto sarkofag. Na bokach sarkofagu widnieje płaskorzeźba przedstawiająca dwie kobiety spoglądające z miłością na pole i miasto, a na wieczku wyryty jest słabo rozpoznawalny herb rodzinny. Stare bronie i zdobione zbroje zdobią ściany tego pokoju."
                       ]
                     },
-                    "To jest grobowiec Chanelle Hallwinter, ludzkiej rycerzyki i partnerki maga pochowanego w obszarze N5. Jest to także grobowiec ducha znaleziony w {@area area N4|017|x}.",
+                    "To jest grobowiec Chanelle Hallwinter, ludzkiej rycerzyki i partnerki maga pochowanego w obszarze N5. Jest to także grobowiec ducha znaleziony w {@area obszarze N4|017|x}.",
                     {
                       "type": "entries",
                       "name": "Odkrywanie tożsamości Ducha",
@@ -2304,7 +2304,7 @@
                             {
                               "type": "item",
                               "name": "Herb rodzinny",
-                              "entry": "Na wieczku sarkofagu wyryty jest herb przedstawiający stępioną sześcioramienną koronę. Postać, która odniesie sukces na {@dc 10} Inteligencja ({@skill History}) test rozpoznaje ten symbol jako herb rodziny Hallwinter, której ród wydał na świat słynnych rycerzy na całym Wybrzeżu Mieczy."
+                              "entry": "Na wieczku sarkofagu wyryty jest herb przedstawiający stępioną sześcioramienną koronę. Postać, która wykona udany test Inteligencji ({@skill History}) {@dc 10} rozpoznaje ten symbol jako herb rodziny Hallwinter, której ród wydał na świat słynnych rycerzy na całym Wybrzeżu Mieczy."
                             },
                             {
                               "type": "item",
@@ -2328,7 +2328,7 @@
                       "name": "Sekretne przejście",
                       "id": "023",
                       "entries": [
-                        "Postać, która przeszukuje grobowiec w poszukiwaniu sekretnych drzwi i pomyślnie wykona test {@dc 14} Mądrości ({@skill Perception}), widzi słaby zarys drzwi z tyłu grobowca. Drzwi są odblokowane, otwierają się po delikatnym pchnięciu i prowadzą do {@area area N8|026|x}."
+                        "Postać, która przeszukuje grobowiec w poszukiwaniu sekretnych drzwi i pomyślnie wykona test Mądrości ({@skill Perception}) {@dc 14}, widzi słaby zarys drzwi z tyłu grobowca. Drzwi są odblokowane, otwierają się po delikatnym pchnięciu i prowadzą do {@area obszaru N8|026|x}."
                       ]
                     }
                   ]
@@ -2344,7 +2344,7 @@
                       "name": "Zaburzony gruz",
                       "id": "025",
                       "entries": [
-                        "Kiedy istota wchodzi do przestrzeni pełzającej po raz pierwszy, jej ruch zakłóca część gruzów powyżej. Stworzenie musi odnieść sukces na a {@dc 12} Rzut obronny na zręczność pozwalający bez szwanku przedostać się na drugą stronę przepaści. W przypadku nieudanego rzutu obronnego stworzenie otrzymuje 7 ({@dice 3d4}) obrażenia obuchowe od spadającego gruzu."
+                        "Kiedy istota wchodzi do przestrzeni pełzającej po raz pierwszy, jej ruch zakłóca część gruzów powyżej. Stworzenie musi wykonać udany rzut obronny na Zręczność {@dc 12} pozwalający bez szwanku przedostać się na drugą stronę przepaści. W przypadku nieudanego rzutu obronnego stworzenie otrzymuje 7 ({@dice 3d4}) obrażenia obuchowe od spadającego gruzu."
                       ]
                     }
                   ]
@@ -2392,19 +2392,19 @@
                         "To, co kiedyś było spokojną kryptą, teraz leży w ruinie. Sklepiony strop podtrzymują dwa popękane kamienne filary. Grobowce są popękane, a po pokoju krążą ożywione zwłoki. Pośrodku tylnej ściany pomieszczenia znajduje się brudna i zbezczeszczona kapliczka, na której widnieje wizerunek pustego zwoju."
                       ]
                     },
-                    "Osiem {@creature Zombie||zombie} kręcić się po tej krypcie. Zombie są głodne i natychmiast atakują, gdy zobaczą stworzenie, chyba że temu stworzeniu się uda {@dc 16} Zręczność ({@skill Stealth}) sprawdzać.",
+                    "Osiem {@creature Zombie||zombie} kręcić się po tej krypcie. Zombie są głodne i natychmiast atakują, gdy zobaczą stworzenie, chyba że temu stworzeniu się uda test Zręczności ({@skill Stealth}) {@dc 16}.",
                     {
                       "type": "entries",
                       "name": "Świątynia Oghmy",
                       "id": "02c",
                       "entries": [
-                        "Postać, która zbada kapliczkę i odniesie sukces {@dc 10} Inteligencja ({@skill Religion}) test rozpoznaje wizerunek w świątyni jako święty symbol Oghmy, boga wiedzy i patrona bardów i czarodziejów. Jeśli test zakończy się sukcesem na poziomie 3 lub więcej, postać przeczuwa, że ​​ponowne poświęcenie świątyni Oghmie może pomóc w walce z zombie w okolicy.",
+                        "Postać, która zbada kapliczkę i wykona udany test Inteligencji ({@skill Religion}) {@dc 10} rozpoznaje wizerunek w świątyni jako święty symbol Oghmy, boga wiedzy i patrona bardów i czarodziejów. Jeśli test zakończy się sukcesem na poziomie 3 lub więcej, postać przeczuwa, że ponowne poświęcenie świątyni Oghmie może pomóc w walce z zombie w okolicy.",
                         "Aby ponownie poświęcić świątynię, istota musi najpierw wykonać akcję oczyszczenia jej. Po oczyszczeniu brudu istota może wykonać jedną z poniższych akcji:",
                         {
                           "type": "list",
                           "items": [
-                            "Zrób {@dc 14} Charyzma ({@skill Performance}) sprawdź, używając instrumentu w promieniu 5 stóp od świątyni, wykonując piosenkę poświęconą Oghmie.",
-                            "Dotknij kapliczki i wykorzystaj miejsce na zaklęcie 1. lub wyższego poziomu."
+                            "Zrób test Charyzmy ({@skill Performance}) {@dc 14}, używając instrumentu w promieniu 5 stóp od świątyni, wykonując piosenkę poświęconą Oghmie.",
+                            "Dotknij kapliczki i wykorzystaj miejsce zaklęcia 1. lub wyższego poziomu."
                           ]
                         },
                         "Gdy jedna z dwóch opcji zostanie pomyślnie wykonana, kapliczka zaświeci się białym światłem, a wszystkie zombie w okolicy natychmiast ulegną zniszczeniu. {@condition unconscious} stanie przez 24 godziny. Stan ten kończy się wcześniej w przypadku zombie, jeśli otrzyma obrażenia."
@@ -2440,7 +2440,7 @@
                         "Dolna część schodów otwiera się na szerokie sanktuarium ze sklepionym sufitem. Kamienne ławki ułożone są w uporządkowanych rzędach. Czarne świece płonące zielonym płomieniem zajmują nisze wzdłuż ścian. Na szczycie ambony w drugim końcu sali stoi postrzępiona rzeźba wychudzonej dłoni z jednym gałką oczną na dłoni."
                       ]
                     },
-                    "Postać, która odniesie sukces na {@dc 11} Inteligencja ({@skill Religion}) test rozpoznaje rzeźbę jako symbol Vecny, potężnego licza i boga tajemnic znanych i budzących strach na wielu światach.",
+                    "Postać, która wykona udany test Inteligencji ({@skill Religion}) {@dc 11} rozpoznaje rzeźbę jako symbol Vecny, potężnego licza i boga tajemnic znanych i budzących strach na wielu światach.",
                     "Wszelkie głośne dźwięki budzą kultystów z obszaru N13, którzy natychmiast rozpoczynają śledztwo."
                   ]
                 },
@@ -2463,8 +2463,8 @@
                       "name": "Bycie podstępnym",
                       "id": "033",
                       "entries": [
-                        "Aby przejść przez te pomieszczenia bez budzenia kultystów, istota musi odnieść sukces na: {@dc 14} Zręczność ({@skill Stealth}) sprawdzać. W przypadku nieudanej kontroli {@dice 1d4} kultystów się obudziło.",
-                        "Kultyści Przebudzenia są wrogo nastawieni, ale łatwo ich zastraszyć. Postać może wykorzystać akcję, aby wykonać: {@dc 12} Charyzma ({@skill Intimidation}) sprawdzać. Po pomyślnym teście wszyscy przebudzeni kultyści, którzy widzą lub słyszą postać, poddają się."
+                        "Aby przejść przez te pomieszczenia bez budzenia kultystów, istota musi wykonać udany test Zręczności ({@skill Stealth}) {@dc 14}. W przypadku nieudanej kontroli {@dice 1d4} kultystów się obudziło.",
+                        "Kultyści Przebudzenia są wrogo nastawieni, ale łatwo ich zastraszyć. Postać może wykorzystać akcję, aby wykonać: test Charyzmy ({@skill Intimidation}) {@dc 12}. Po pomyślnym teście wszyscy przebudzeni kultyści, którzy widzą lub słyszą postać, poddają się."
                       ]
                     },
                     {
@@ -2472,7 +2472,7 @@
                       "name": "Przesłuchiwanie kultystów",
                       "id": "034",
                       "entries": [
-                        "Postacie mogą próbować uzyskać więcej informacji od schwytanych kultystów, wykonując tzw {@dc 10} Charyzma ({@skill Intimidation} Lub {@skill Persuasion}) sprawdzać. Po pomyślnym teście postać dowiaduje się jednej z następujących informacji:",
+                        "Postacie mogą próbować uzyskać więcej informacji od schwytanych kultystów, wykonując tzw test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 10}. Po pomyślnym teście postać dowiaduje się jednej z następujących informacji:",
                         {
                           "type": "list",
                           "style": "list-hang-notitle",
@@ -2480,7 +2480,7 @@
                             {
                               "type": "item",
                               "name": "Przywódca Kultu",
-                              "entry": "Przywódcą kultu jest Zalryr, który przeprowadza profanacyjny eksperyment w komnacie rytualnej ({@area area N15|039|x}). Celem Zalryra jest \"wyciąganie tajemnic z głębin śmiertelnej duszy\"."
+                              "entry": "Przywódcą kultu jest Zalryr, który przeprowadza profanacyjny eksperyment w komnacie rytualnej ({@area obszar N15|039|x}). Celem Zalryra jest \"wyciąganie tajemnic z głębin śmiertelnej duszy\"."
                             },
                             {
                               "type": "item",
@@ -2490,7 +2490,7 @@
                             {
                               "type": "item",
                               "name": "Los Delvina",
-                              "entry": "Zalryr niedawno odkrył obecność szpiega. Szpiega tego wypędzono z katakumb i zamordowano za swoje przestępstwo. Opis szpiega sporządzony przez kultystów potwierdza, że ​​był to Delvin Fearnehart."
+                              "entry": "Zalryr niedawno odkrył obecność szpiega. Szpiega tego wypędzono z katakumb i zamordowano za swoje przestępstwo. Opis szpiega sporządzony przez kultystów potwierdza, że był to Delvin Fearnehart."
                             }
                           ]
                         }
@@ -2501,7 +2501,7 @@
                       "name": "Skarb",
                       "id": "035",
                       "entries": [
-                        "Postać, która przeszukuje te pokoje i odnosi sukcesy {@dc 12} Inteligencja ({@skill Investigation}) podczas sprawdzania znajdują się dwie szare szaty kultystów i trzy jaskrawe pierścienie wysadzane klejnotami, warte 10 sz każdy. Jeśli test zakończy się sukcesem i wyniesie 3 lub więcej, postać również znajdzie {@item Hat of Disguise} schowany pod jednym z nieużywanych łóżeczek."
+                        "Postać, która przeszukuje te pokoje i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 12} podczas sprawdzania znajdują się dwie szare szaty kultystów i trzy jaskrawe pierścienie wysadzane klejnotami, warte 10 sz każdy. Jeśli test zakończy się sukcesem i wyniesie 3 lub więcej, postać również znajdzie {@item Hat of Disguise} schowany pod jednym z nieużywanych łóżeczek."
                       ]
                     }
                   ]
@@ -2526,12 +2526,12 @@
                         {
                           "type": "item",
                           "name": "Eksperymenty kultowe",
-                          "entry": "Przywódca sekty, Zalryr, eksperymentuje ze sposobami magicznego wyssania sekretów z duszy jednostki. Wczesne eksperymenty zamieniły ochotników w sterty nekrotycznego osadu, które wrzucono do ścieków ({@area area N9|028|x})."
+                          "entry": "Przywódca sekty, Zalryr, eksperymentuje ze sposobami magicznego wyssania sekretów z duszy jednostki. Wczesne eksperymenty zamieniły ochotników w sterty nekrotycznego osadu, które wrzucono do ścieków ({@area obszar N9|028|x})."
                         },
                         {
                           "type": "item",
                           "name": "Inni?",
-                          "entry": "Tutejsi kultyści to tylko jedna z wielu sekt, które przeniknęły do ​​Neverwinter. Pozostałe sekty wybrały różne obszary katakumb miasta jako swoje kryjówki."
+                          "entry": "Tutejsi kultyści to tylko jedna z wielu sekt, które przeniknęły do Neverwinter. Pozostałe sekty wybrały różne obszary katakumb miasta jako swoje kryjówki."
                         }
                       ]
                     },
@@ -2540,9 +2540,9 @@
                       "name": "Uwięziona skrytka",
                       "id": "038",
                       "entries": [
-                        "Postać, która sprawdza półki i odnosi sukcesy {@dc 10} Inteligencja ({@skill Investigation}) test znajduje małe hebanowe pudełko. Pudełko jest zamknięte; Klucz ma Zalryr w obszarze N15. Skrzynia może zostać otwarta przez istotę, która odniesie sukces {@dc 13} Zręczność ({@skill Sleight of Hand}) sprawdź za pomocą narzędzi złodziei, w przeciwnym razie uda Ci się je wyważyć {@dc 15} Wytrzymałość ({@skill Athletics}) sprawdzać.",
-                        "Pudełko jest uwięzione. Istota, która otwiera pudełko w inny sposób niż za pomocą odpowiedniego klucza, musi wykonać a {@dc 13} Rzut obronny na Kondycję, wykonanie 7 ({@dice 2d6}) obrażenia nekrotyczne przy nieudanym zapisie lub o połowę mniejsze obrażenia przy udanym. Pułapki tej nie można wykryć ani rozbroić.",
-                        "W pudełku są dwa {@item Potion of Greater Healing||Mikstury Leczenia (większe)}."
+                        "Postać, która sprawdza półki i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 10} znajduje małe hebanowe pudełko. Pudełko jest zamknięte; Klucz ma Zalryr w obszarze N15. Skrzynia może zostać otwarta przez istotę, która wykona udany test Zręczności ({@skill Sleight of Hand}) {@dc 13} za pomocą narzędzi złodziei, w przeciwnym razie uda ci się je wyważyć test Siły ({@skill Athletics}) {@dc 15}.",
+                        "Pudełko jest uwięzione. Istota, która otwiera pudełko w inny sposób niż za pomocą odpowiedniego klucza, musi wykonać rzut obronny na Kondycję {@dc 13}, wykonanie 7 ({@dice 2d6}) obrażenia nekrotyczne przy nieudanym zapisie lub o połowę mniejsze obrażenia przy udanym. Pułapki tej nie można wykryć ani rozbroić.",
+                        "W pudełku są dwa {@item Potion of Greater Healing||Mikstury Większego Leczenia}."
                       ]
                     }
                   ]
@@ -2577,7 +2577,7 @@
                             "Zjawa przemawia syczącym barytonem. \"Dobre wieści, Zalryr. Chociaż twoje wysiłki były rozczarowujące, przyniosłeś mi nowe... interesujące miejsca\". Zjawa obraca się, aby spojrzeć na każdego z was po kolei. \"Tak, jest tu ogromny potencjał. Obyśmy się jeszcze spotkali, ale do tego czasu mam cię na oku\". Zjawa następnie eksploduje w smugi cienia, przechodząc przez każdego z was z szeptanym krzykiem, zanim zniknie."
                           ]
                         },
-                        "Vecna ​​obdarza każdą postać jednym z dwóch nadprzyrodzonych darów. Niech każdy gracz rzuci kostką, a wynik określi, jaki urok otrzyma jego postać: {@reward Charm of the Creeping Hand|VNotEE} jeśli wynik rzutu kostką jest liczbą nieparzystą lub {@reward Charm of the Eldritch Eye|VNotEE} jeśli wynik rzutu kostką jest liczbą parzystą. Posiadając którykolwiek z uroków, postać ma niezachwiane poczucie, że jest obserwowana. Opisy tych amuletów znajdziesz w następnej sekcji."
+                        "Vecna obdarza każdą postać jednym z dwóch nadprzyrodzonych darów. Niech każdy gracz rzuci kostką, a wynik określi, jaki urok otrzyma jego postać: {@reward Charm of the Creeping Hand|VNotEE} jeśli wynik rzutu kostką jest liczbą nieparzystą lub {@reward Charm of the Eldritch Eye|VNotEE} jeśli wynik rzutu kostką jest liczbą parzystą. Posiadając którykolwiek z uroków, postać ma niezachwiane poczucie, że jest obserwowana. Opisy tych amuletów znajdziesz w następnej sekcji."
                       ]
                     }
                   ]
@@ -2589,7 +2589,7 @@
               "name": "Nadprzyrodzone dary Vecny",
               "id": "03d",
               "entries": [
-                "Vecna ​​jest znany z obdarzania śmiertelników nadprzyrodzonymi darami, które robią na nim wrażenie, niezależnie od ich przynależności. Poniższe amulety to dwa z jego ulubionych.",
+                "Vecna jest znany z obdarzania śmiertelników nadprzyrodzonymi darami, które robią na nim wrażenie, niezależnie od ich przynależności. Poniższe amulety to dwa z jego ulubionych.",
                 {
                   "type": "list",
                   "items": [
@@ -2760,7 +2760,7 @@
             "Tekst pojawiający się w takim ramce należy przeczytać na głos lub sparafrazować dla graczy, gdy ich postacie po raz pierwszy dotrą do miejsca lub w określonych okolicznościach, zgodnie z opisem w tekście."
           ]
         },
-        "Kiedy nazwa stworzenia pojawia się w typie {@b pogrubiony}, jest to wizualna wskazówka wskazująca ci jego blok statystyk, w formie powiedzenia: \"Hej, DM, przygotuj blok statystyk tego stworzenia. Będziesz go potrzebować\". Wszystkie bloki statystyk potworów, o których mowa w tej przygodzie, można znaleźć w {@book Monster Manual|MM}.",
+        "Kiedy nazwa stworzenia pojawia się w typie {@b pogrubiony}, jest to wizualna wskazówka wskazująca ci jego blok statystyk, w formie powiedzenia: \"Hej, MG, przygotuj blok statystyk tego stworzenia. Będziesz go potrzebować\". Wszystkie bloki statystyk potworów, o których mowa w tej przygodzie, można znaleźć w {@book Podręczniku Potworów|MM}.",
         "Możesz ułatwić lub utrudnić przygodę, dostosować ją do mniejszych lub większych grup postaci gracza, dostosowując liczbę potworów lub dodając lub usuwając spotkania."
       ]
     },
@@ -2778,7 +2778,7 @@
             "Przywództwo w Neverwinter należy do Dagulta Neverembera, lorda protektora miasta - i twojego pracodawcy. W mieście brakuje formalnej milicji, dlatego Lord Neverember często zatrudnia najemników i poszukiwaczy przygód, takich jak wy, aby zapewnić bezpieczeństwo miastu."
           ]
         },
-        "Niezależnie od tego, czy bohaterowie znali się przed przybyciem do Neverwinter, ich zadaniem jest wspólne patrolowanie miasta. Pierwsze dni patrolu przebiegają spokojnie (chyba, że ​​postanowisz inaczej), pozwalając bohaterom na zapoznanie się z miastem."
+        "Niezależnie od tego, czy bohaterowie znali się przed przybyciem do Neverwinter, ich zadaniem jest wspólne patrolowanie miasta. Pierwsze dni patrolu przebiegają spokojnie (chyba, że postanowisz inaczej), pozwalając bohaterom na zapoznanie się z miastem."
       ]
     },
     "0:005": {
@@ -2795,7 +2795,7 @@
             "Z głuchym uderzeniem wyschnięta gałka oczna wysuwa się z dłoni zmarłego."
           ]
         },
-        "Zmarły to Delvin Fearnehart, śledczy zatrudniony przez Lorda Neverembera; kobieta trzymająca jego ciało to Kevori Fearnehart, siostra Delvina. Postać, która odniesie sukces na {@dc 8} Inteligencja ({@skill History}) sprawdzenie rozpoznaje Delvina i Kevoriego jako najemników zatrudnionych przez Lorda Neverembera do patrolowania miasta.",
+        "Zmarły to Delvin Fearnehart, śledczy zatrudniony przez Lorda Neverembera; kobieta trzymająca jego ciało to Kevori Fearnehart, siostra Delvina. Postać, która wykona udany test Inteligencji ({@skill History}) {@dc 8} rozpoznaje Delvina i Kevoriego jako najemników zatrudnionych przez Lorda Neverembera do patrolowania miasta.",
         "Jeśli bohaterowie kwestionują Kevori (neutralny dobry, ludzki {@creature scout}), dzieli się następującymi informacjami:",
         {
           "type": "entries",
@@ -2840,7 +2840,7 @@
           "id": "00c",
           "entries": [
             "Gałka oczna służy zarówno jako mapa, jak i klucz do kryjówki kultu. Kiedy istota trzymająca gałkę oczną wypowiada kluczową frazę \"Witaj Nieumarłym\", gałka oczna zaczyna świecić zielonym światłem, po czym obraca się i spogląda w stronę kryjówki kultu (działa jak kompas).",
-            "A {@spell Detect Magic} zaklęcie lub podobny efekt ujawnia aurę magii wróżbiarskiej wokół gałki ocznej. Odlew {@spell Identify} podczas celowania w gałkę oczną ujawnia się jej funkcja i fraza kluczowa. Alternatywnie postać może przeszukać kieszenie Delvina i znaleźć kawałek pergaminu z nabazgraną kluczową frazą.",
+            "{@spell Detect Magic} zaklęcie lub podobny efekt ujawnia aurę magii wróżbiarskiej wokół gałki ocznej. Odlew {@spell Identify} podczas celowania w gałkę oczną ujawnia się jej funkcja i fraza kluczowa. Alternatywnie postać może przeszukać kieszenie Delvina i znaleźć kawałek pergaminu z nabazgraną kluczową frazą.",
             "Podążanie za wskazówkami aktywowanego oka prowadzi bohaterów do wejścia do katakumb w jednej z wciąż zrujnowanych części Neverwinter (patrz \"Do katakumb Neverwinter\")."
           ]
         }
@@ -2945,7 +2945,7 @@
       "id": "00c",
       "entries": [
         "Gałka oczna służy zarówno jako mapa, jak i klucz do kryjówki kultu. Kiedy istota trzymająca gałkę oczną wypowiada kluczową frazę \"Witaj Nieumarłym\", gałka oczna zaczyna świecić zielonym światłem, po czym obraca się i spogląda w stronę kryjówki kultu (działa jak kompas).",
-        "A {@spell Detect Magic} zaklęcie lub podobny efekt ujawnia aurę magii wróżbiarskiej wokół gałki ocznej. Odlew {@spell Identify} podczas celowania w gałkę oczną ujawnia się jej funkcja i fraza kluczowa. Alternatywnie postać może przeszukać kieszenie Delvina i znaleźć kawałek pergaminu z nabazgraną kluczową frazą.",
+        "{@spell Detect Magic} zaklęcie lub podobny efekt ujawnia aurę magii wróżbiarskiej wokół gałki ocznej. Odlew {@spell Identify} podczas celowania w gałkę oczną ujawnia się jej funkcja i fraza kluczowa. Alternatywnie postać może przeszukać kieszenie Delvina i znaleźć kawałek pergaminu z nabazgraną kluczową frazą.",
         "Podążanie za wskazówkami aktywowanego oka prowadzi bohaterów do wejścia do katakumb w jednej z wciąż zrujnowanych części Neverwinter (patrz \"Do katakumb Neverwinter\")."
       ]
     },
@@ -2963,7 +2963,7 @@
             "Zwiędła gałka oczna kieruje swój pusty wzrok w alejkę zasypaną gruzami. Szczury biegają pomiędzy kawałkami starego kamienia i zakurzonymi skrzyniami. Z tyłu alejki znajduje się zestaw butwiejących desek, podpartych na tyle, aby blokować ciemny tunel prowadzący pod powierzchnię."
           ]
         },
-        "Deski blokujące wejście do katakumb można łatwo przesunąć, odsłaniając pochyły tunel ({@area area N1|011|x}).",
+        "Deski blokujące wejście do katakumb można łatwo przesunąć, odsłaniając pochyły tunel ({@area obszar N1|011|x}).",
         {
           "type": "entries",
           "name": "Funkcje obszaru",
@@ -2977,12 +2977,12 @@
                 {
                   "type": "item",
                   "name": "Sufity",
-                  "entry": "Sufity w katakumbach mają wysokość 3 metrów i są wykonane z grubo ciosanego kamienia."
+                  "entry": "Sufity w katakumbach mają wysokość 10 stóp i są wykonane z grubo ciosanego kamienia."
                 },
                 {
                   "type": "item",
                   "name": "Kompas gałki ocznej",
-                  "entry": "Aktywowana gałka oczna stale wskazuje kierunek wejścia do kryjówki kultu ({@area area N11|02d|x}). Gałka oczna jest także potrzebna do odblokowania drzwi w obszarze N11."
+                  "entry": "Aktywowana gałka oczna stale wskazuje kierunek wejścia do kryjówki kultu ({@area obszar N11|02d|x}). Gałka oczna jest także potrzebna do odblokowania drzwi w obszarze N11."
                 },
                 {
                   "type": "item",
@@ -4982,13 +4982,13 @@
                     "Miękkie pluskanie wody odbija się echem w tej szerokiej komorze. W okolicy zalegają pozostałości drewna i kamienia z zawalonych budynków. Słona woda zalewa prawie połowę komory, zagłębiając się w ciemny tunel na zachodzie."
                   ]
                 },
-                "Postacie posiadające pasywną Mądrość ({@skill Perception}) na poziomie 12 lub wyższym zauważają wejście do ciasnego tunelu ukrytego za zawalonym gruzem na południu. Postać, która spędzi 1 minutę na sprzątaniu gruzów, otwiera wejście do przestrzeni podpełzającej ({@area area N7|024|x}).",
+                "Postacie posiadające pasywną Mądrość ({@skill Perception}) na poziomie 12 lub wyższym zauważają wejście do ciasnego tunelu ukrytego za zawalonym gruzem na południu. Postać, która spędzi 1 minutę na sprzątaniu gruzów, otwiera wejście do przestrzeni podpełzającej ({@area obszar N7|024|x}).",
                 {
                   "type": "entries",
                   "name": "Tworzenie skiffa",
                   "id": "014",
                   "entries": [
-                    "Postacie mają możliwość zbudowania prowizorycznej łódki z gruzów znajdujących się tutaj, aby ułatwić poruszanie się po zalanym terenie. Postać próbująca złożyć skiff musi wykonać a {@dc 11} Mądrość ({@skill Survival}) sprawdzać. Po udanym teście postać tworzy łódź wystarczająco mocną, aby pomieścić do dwóch średnich lub mniejszych stworzeń.",
+                    "Postacie mają możliwość zbudowania prowizorycznej łódki z gruzów znajdujących się tutaj, aby ułatwić poruszanie się po zalanym terenie. Postać próbująca złożyć skiff musi wykonać test Mądrości ({@skill Survival}) {@dc 11}. Po udanym teście postać tworzy łódź wystarczająco mocną, aby pomieścić do dwóch średnich lub mniejszych stworzeń.",
                     "Jadąc na skifie, istota może wykorzystać swój ruch do popchnięcia łódki na odległość do 20 stóp w wybranym przez siebie kierunku."
                   ]
                 }
@@ -5006,7 +5006,7 @@
                   "id": "016",
                   "entries": [
                     "Neutralne zło {@creature water weird} czai się tutaj. Próbuje zaatakować i zabić każde stworzenie, które wejdzie do tunelu.",
-                    "Po wejściu do tunelu po raz pierwszy postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 15 lub więcej zauważa dziwne fale i prądy, które sugerują obecność stworzenia w wodzie. Jeśli pasywna Mądrość postaci ({@skill Perception}) wynik jest niższy niż 15, postać ma wadę w rzucie na inicjatywę, gdy wodny dziwak atakuje."
+                    "Po wejściu do tunelu po raz pierwszy postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 15 lub więcej zauważa dziwne fale i prądy, które sugerują obecność stworzenia w wodzie. Jeśli pasywna Mądrość postaci ({@skill Perception}) wynik jest niższy niż 15, postać ma utrudnienie w rzucie na inicjatywę, gdy wodny dziwak atakuje."
                   ]
                 }
               ]
@@ -5029,7 +5029,7 @@
                   "name": "Odkrywanie tożsamości Ducha",
                   "id": "019",
                   "entries": [
-                    "Duch to duch rycerza pochowany w {@area area N6|01f|x}. Wskazówki dotyczące tożsamości ducha można znaleźć w obszarach N5 i N6. Postać przeszukująca rotundę przez 10 minut nie znajduje żadnych wskazówek związanych z duchem przebywającym w tym pomieszczeniu.",
+                    "Duch to duch rycerza pochowany w {@area obszarze N6|01f|x}. Wskazówki dotyczące tożsamości ducha można znaleźć w obszarach N5 i N6. Postać przeszukująca rotundę przez 10 minut nie znajduje żadnych wskazówek związanych z duchem przebywającym w tym pomieszczeniu.",
                     "Aby odzyskać swoją tożsamość, duch musi usłyszeć swoje pełne imię i nazwisko: Chanelle Hallwinter. Jeśli postać wypowie to imię na głos w promieniu 20 stóp od ducha, pozbawiona wyrazu kula głowy ducha zlewa się z twarzą ludzkiej kobiety w średnim wieku z splecionymi włosami, a wspomnienia ducha powracają. Duch jest wdzięczny bohaterom i postanawia im pomóc."
                   ]
                 },
@@ -5090,7 +5090,7 @@
                         {
                           "type": "item",
                           "name": "Złoty medalion",
-                          "entry": "Na jednej z półek z książkami stoi złoty medalion w kształcie serca. Medalion jest zamknięty, ale można go pomyślnie otworzyć {@dc 11} Wytrzymałość ({@skill Athletics}) sprawdź lub otwórz z sukcesem {@dc 10} Zręczność ({@skill Sleight of Hand}) sprawdź za pomocą narzędzi złodziei. Wewnątrz znajduje się niewielki portret ludzkiej kobiety, obok którego widnieje napis: \"Moja najdroższa Chanelle\"."
+                          "entry": "Na jednej z półek z książkami stoi złoty medalion w kształcie serca. Medalion jest zamknięty, ale można go pomyślnie otworzyć test Siły ({@skill Athletics}) {@dc 11} lub otwórz z sukcesem w teście Zręczności ({@skill Sleight of Hand}) {@dc 10} za pomocą narzędzi złodziei. Wewnątrz znajduje się niewielki portret ludzkiej kobiety, obok którego widnieje napis: \"Moja najdroższa Chanelle\"."
                         },
                         {
                           "type": "item",
@@ -5106,7 +5106,7 @@
                   "name": "Skarb",
                   "id": "01e",
                   "entries": [
-                    "Pomiędzy półkami na książki leży pięć kadzidełek (o wartości 10 sztuk każdy) i a {@item component pouch|PHB}. Postać, która sprawdza obszar i odnosi sukces {@dc 15} Inteligencja ({@skill Investigation}) sprawdza również znajduje ukrytą przegródkę w jednej z książek na półce. Wewnątrz znajduje się A {@item Spell Scroll} z {@spell Protection from Evil and Good}."
+                    "Pomiędzy półkami na książki leży pięć kadzidełek (o wartości 10 sztuk każdy) i {@item component pouch|PHB}. Postać, która sprawdza obszar i zdaje test Inteligencji ({@skill Investigation}) {@dc 15} również znajduje ukrytą przegródkę w jednej z książek na półce. Wewnątrz znajduje się A {@item Spell Scroll} z {@spell Protection from Evil and Good}."
                   ]
                 }
               ]
@@ -5123,7 +5123,7 @@
                     "Pośrodku tego grobowca znajduje się kamienny, pomalowany na złoto sarkofag. Na bokach sarkofagu widnieje płaskorzeźba przedstawiająca dwie kobiety spoglądające z miłością na pole i miasto, a na wieczku wyryty jest słabo rozpoznawalny herb rodzinny. Stare bronie i zdobione zbroje zdobią ściany tego pokoju."
                   ]
                 },
-                "To jest grobowiec Chanelle Hallwinter, ludzkiej rycerzyki i partnerki maga pochowanego w obszarze N5. Jest to także grobowiec ducha znaleziony w {@area area N4|017|x}.",
+                "To jest grobowiec Chanelle Hallwinter, ludzkiej rycerzyki i partnerki maga pochowanego w obszarze N5. Jest to także grobowiec ducha znaleziony w {@area obszarze N4|017|x}.",
                 {
                   "type": "entries",
                   "name": "Odkrywanie tożsamości Ducha",
@@ -5137,7 +5137,7 @@
                         {
                           "type": "item",
                           "name": "Herb rodzinny",
-                          "entry": "Na wieczku sarkofagu wyryty jest herb przedstawiający stępioną sześcioramienną koronę. Postać, która odniesie sukces na {@dc 10} Inteligencja ({@skill History}) test rozpoznaje ten symbol jako herb rodziny Hallwinter, której ród wydał na świat słynnych rycerzy na całym Wybrzeżu Mieczy."
+                          "entry": "Na wieczku sarkofagu wyryty jest herb przedstawiający stępioną sześcioramienną koronę. Postać, która wykona udany test Inteligencji ({@skill History}) {@dc 10} rozpoznaje ten symbol jako herb rodziny Hallwinter, której ród wydał na świat słynnych rycerzy na całym Wybrzeżu Mieczy."
                         },
                         {
                           "type": "item",
@@ -5161,7 +5161,7 @@
                   "name": "Sekretne przejście",
                   "id": "023",
                   "entries": [
-                    "Postać, która przeszukuje grobowiec w poszukiwaniu sekretnych drzwi i pomyślnie wykona test {@dc 14} Mądrości ({@skill Perception}), widzi słaby zarys drzwi z tyłu grobowca. Drzwi są odblokowane, otwierają się po delikatnym pchnięciu i prowadzą do {@area area N8|026|x}."
+                    "Postać, która przeszukuje grobowiec w poszukiwaniu sekretnych drzwi i pomyślnie wykona test Mądrości ({@skill Perception}) {@dc 14}, widzi słaby zarys drzwi z tyłu grobowca. Drzwi są odblokowane, otwierają się po delikatnym pchnięciu i prowadzą do {@area obszaru N8|026|x}."
                   ]
                 }
               ]
@@ -5177,7 +5177,7 @@
                   "name": "Zaburzony gruz",
                   "id": "025",
                   "entries": [
-                    "Kiedy istota wchodzi do przestrzeni pełzającej po raz pierwszy, jej ruch zakłóca część gruzów powyżej. Stworzenie musi odnieść sukces na a {@dc 12} Rzut obronny na zręczność pozwalający bez szwanku przedostać się na drugą stronę przepaści. W przypadku nieudanego rzutu obronnego stworzenie otrzymuje 7 ({@dice 3d4}) obrażenia obuchowe od spadającego gruzu."
+                    "Kiedy istota wchodzi do przestrzeni pełzającej po raz pierwszy, jej ruch zakłóca część gruzów powyżej. Stworzenie musi wykonać udany rzut obronny na Zręczność {@dc 12} pozwalający bez szwanku przedostać się na drugą stronę przepaści. W przypadku nieudanego rzutu obronnego stworzenie otrzymuje 7 ({@dice 3d4}) obrażenia obuchowe od spadającego gruzu."
                   ]
                 }
               ]
@@ -5225,19 +5225,19 @@
                     "To, co kiedyś było spokojną kryptą, teraz leży w ruinie. Sklepiony strop podtrzymują dwa popękane kamienne filary. Grobowce są popękane, a po pokoju krążą ożywione zwłoki. Pośrodku tylnej ściany pomieszczenia znajduje się brudna i zbezczeszczona kapliczka, na której widnieje wizerunek pustego zwoju."
                   ]
                 },
-                "Osiem {@creature Zombie||zombie} kręcić się po tej krypcie. Zombie są głodne i natychmiast atakują, gdy zobaczą stworzenie, chyba że temu stworzeniu się uda {@dc 16} Zręczność ({@skill Stealth}) sprawdzać.",
+                "Osiem {@creature Zombie||zombie} kręcić się po tej krypcie. Zombie są głodne i natychmiast atakują, gdy zobaczą stworzenie, chyba że temu stworzeniu się uda test Zręczności ({@skill Stealth}) {@dc 16}.",
                 {
                   "type": "entries",
                   "name": "Świątynia Oghmy",
                   "id": "02c",
                   "entries": [
-                    "Postać, która zbada kapliczkę i odniesie sukces {@dc 10} Inteligencja ({@skill Religion}) test rozpoznaje wizerunek w świątyni jako święty symbol Oghmy, boga wiedzy i patrona bardów i czarodziejów. Jeśli test zakończy się sukcesem na poziomie 3 lub więcej, postać przeczuwa, że ​​ponowne poświęcenie świątyni Oghmie może pomóc w walce z zombie w okolicy.",
+                    "Postać, która zbada kapliczkę i wykona udany test Inteligencji ({@skill Religion}) {@dc 10} rozpoznaje wizerunek w świątyni jako święty symbol Oghmy, boga wiedzy i patrona bardów i czarodziejów. Jeśli test zakończy się sukcesem na poziomie 3 lub więcej, postać przeczuwa, że ponowne poświęcenie świątyni Oghmie może pomóc w walce z zombie w okolicy.",
                     "Aby ponownie poświęcić świątynię, istota musi najpierw wykonać akcję oczyszczenia jej. Po oczyszczeniu brudu istota może wykonać jedną z poniższych akcji:",
                     {
                       "type": "list",
                       "items": [
-                        "Zrób {@dc 14} Charyzma ({@skill Performance}) sprawdź, używając instrumentu w promieniu 5 stóp od świątyni, wykonując piosenkę poświęconą Oghmie.",
-                        "Dotknij kapliczki i wykorzystaj miejsce na zaklęcie 1. lub wyższego poziomu."
+                        "Zrób test Charyzmy ({@skill Performance}) {@dc 14}, używając instrumentu w promieniu 5 stóp od świątyni, wykonując piosenkę poświęconą Oghmie.",
+                        "Dotknij kapliczki i wykorzystaj miejsce zaklęcia 1. lub wyższego poziomu."
                       ]
                     },
                     "Gdy jedna z dwóch opcji zostanie pomyślnie wykonana, kapliczka zaświeci się białym światłem, a wszystkie zombie w okolicy natychmiast ulegną zniszczeniu. {@condition unconscious} stanie przez 24 godziny. Stan ten kończy się wcześniej w przypadku zombie, jeśli otrzyma obrażenia."
@@ -5273,7 +5273,7 @@
                     "Dolna część schodów otwiera się na szerokie sanktuarium ze sklepionym sufitem. Kamienne ławki ułożone są w uporządkowanych rzędach. Czarne świece płonące zielonym płomieniem zajmują nisze wzdłuż ścian. Na szczycie ambony w drugim końcu sali stoi postrzępiona rzeźba wychudzonej dłoni z jednym gałką oczną na dłoni."
                   ]
                 },
-                "Postać, która odniesie sukces na {@dc 11} Inteligencja ({@skill Religion}) test rozpoznaje rzeźbę jako symbol Vecny, potężnego licza i boga tajemnic znanych i budzących strach na wielu światach.",
+                "Postać, która wykona udany test Inteligencji ({@skill Religion}) {@dc 11} rozpoznaje rzeźbę jako symbol Vecny, potężnego licza i boga tajemnic znanych i budzących strach na wielu światach.",
                 "Wszelkie głośne dźwięki budzą kultystów z obszaru N13, którzy natychmiast rozpoczynają śledztwo."
               ]
             },
@@ -5296,8 +5296,8 @@
                   "name": "Bycie podstępnym",
                   "id": "033",
                   "entries": [
-                    "Aby przejść przez te pomieszczenia bez budzenia kultystów, istota musi odnieść sukces na: {@dc 14} Zręczność ({@skill Stealth}) sprawdzać. W przypadku nieudanej kontroli {@dice 1d4} kultystów się obudziło.",
-                    "Kultyści Przebudzenia są wrogo nastawieni, ale łatwo ich zastraszyć. Postać może wykorzystać akcję, aby wykonać: {@dc 12} Charyzma ({@skill Intimidation}) sprawdzać. Po pomyślnym teście wszyscy przebudzeni kultyści, którzy widzą lub słyszą postać, poddają się."
+                    "Aby przejść przez te pomieszczenia bez budzenia kultystów, istota musi wykonać udany test Zręczności ({@skill Stealth}) {@dc 14}. W przypadku nieudanej kontroli {@dice 1d4} kultystów się obudziło.",
+                    "Kultyści Przebudzenia są wrogo nastawieni, ale łatwo ich zastraszyć. Postać może wykorzystać akcję, aby wykonać: test Charyzmy ({@skill Intimidation}) {@dc 12}. Po pomyślnym teście wszyscy przebudzeni kultyści, którzy widzą lub słyszą postać, poddają się."
                   ]
                 },
                 {
@@ -5305,7 +5305,7 @@
                   "name": "Przesłuchiwanie kultystów",
                   "id": "034",
                   "entries": [
-                    "Postacie mogą próbować uzyskać więcej informacji od schwytanych kultystów, wykonując tzw {@dc 10} Charyzma ({@skill Intimidation} Lub {@skill Persuasion}) sprawdzać. Po pomyślnym teście postać dowiaduje się jednej z następujących informacji:",
+                    "Postacie mogą próbować uzyskać więcej informacji od schwytanych kultystów, wykonując tzw test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 10}. Po pomyślnym teście postać dowiaduje się jednej z następujących informacji:",
                     {
                       "type": "list",
                       "style": "list-hang-notitle",
@@ -5313,7 +5313,7 @@
                         {
                           "type": "item",
                           "name": "Przywódca Kultu",
-                          "entry": "Przywódcą kultu jest Zalryr, który przeprowadza profanacyjny eksperyment w komnacie rytualnej ({@area area N15|039|x}). Celem Zalryra jest \"wyciąganie tajemnic z głębin śmiertelnej duszy\"."
+                          "entry": "Przywódcą kultu jest Zalryr, który przeprowadza profanacyjny eksperyment w komnacie rytualnej ({@area obszar N15|039|x}). Celem Zalryra jest \"wyciąganie tajemnic z głębin śmiertelnej duszy\"."
                         },
                         {
                           "type": "item",
@@ -5323,7 +5323,7 @@
                         {
                           "type": "item",
                           "name": "Los Delvina",
-                          "entry": "Zalryr niedawno odkrył obecność szpiega. Szpiega tego wypędzono z katakumb i zamordowano za swoje przestępstwo. Opis szpiega sporządzony przez kultystów potwierdza, że ​​był to Delvin Fearnehart."
+                          "entry": "Zalryr niedawno odkrył obecność szpiega. Szpiega tego wypędzono z katakumb i zamordowano za swoje przestępstwo. Opis szpiega sporządzony przez kultystów potwierdza, że był to Delvin Fearnehart."
                         }
                       ]
                     }
@@ -5334,7 +5334,7 @@
                   "name": "Skarb",
                   "id": "035",
                   "entries": [
-                    "Postać, która przeszukuje te pokoje i odnosi sukcesy {@dc 12} Inteligencja ({@skill Investigation}) podczas sprawdzania znajdują się dwie szare szaty kultystów i trzy jaskrawe pierścienie wysadzane klejnotami, warte 10 sz każdy. Jeśli test zakończy się sukcesem i wyniesie 3 lub więcej, postać również znajdzie {@item Hat of Disguise} schowany pod jednym z nieużywanych łóżeczek."
+                    "Postać, która przeszukuje te pokoje i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 12} podczas sprawdzania znajdują się dwie szare szaty kultystów i trzy jaskrawe pierścienie wysadzane klejnotami, warte 10 sz każdy. Jeśli test zakończy się sukcesem i wyniesie 3 lub więcej, postać również znajdzie {@item Hat of Disguise} schowany pod jednym z nieużywanych łóżeczek."
                   ]
                 }
               ]
@@ -5359,12 +5359,12 @@
                     {
                       "type": "item",
                       "name": "Eksperymenty kultowe",
-                      "entry": "Przywódca sekty, Zalryr, eksperymentuje ze sposobami magicznego wyssania sekretów z duszy jednostki. Wczesne eksperymenty zamieniły ochotników w sterty nekrotycznego osadu, które wrzucono do ścieków ({@area area N9|028|x})."
+                      "entry": "Przywódca sekty, Zalryr, eksperymentuje ze sposobami magicznego wyssania sekretów z duszy jednostki. Wczesne eksperymenty zamieniły ochotników w sterty nekrotycznego osadu, które wrzucono do ścieków ({@area obszar N9|028|x})."
                     },
                     {
                       "type": "item",
                       "name": "Inni?",
-                      "entry": "Tutejsi kultyści to tylko jedna z wielu sekt, które przeniknęły do ​​Neverwinter. Pozostałe sekty wybrały różne obszary katakumb miasta jako swoje kryjówki."
+                      "entry": "Tutejsi kultyści to tylko jedna z wielu sekt, które przeniknęły do Neverwinter. Pozostałe sekty wybrały różne obszary katakumb miasta jako swoje kryjówki."
                     }
                   ]
                 },
@@ -5373,9 +5373,9 @@
                   "name": "Uwięziona skrytka",
                   "id": "038",
                   "entries": [
-                    "Postać, która sprawdza półki i odnosi sukcesy {@dc 10} Inteligencja ({@skill Investigation}) test znajduje małe hebanowe pudełko. Pudełko jest zamknięte; Klucz ma Zalryr w obszarze N15. Skrzynia może zostać otwarta przez istotę, która odniesie sukces {@dc 13} Zręczność ({@skill Sleight of Hand}) sprawdź za pomocą narzędzi złodziei, w przeciwnym razie uda Ci się je wyważyć {@dc 15} Wytrzymałość ({@skill Athletics}) sprawdzać.",
-                    "Pudełko jest uwięzione. Istota, która otwiera pudełko w inny sposób niż za pomocą odpowiedniego klucza, musi wykonać a {@dc 13} Rzut obronny na Kondycję, wykonanie 7 ({@dice 2d6}) obrażenia nekrotyczne przy nieudanym zapisie lub o połowę mniejsze obrażenia przy udanym. Pułapki tej nie można wykryć ani rozbroić.",
-                    "W pudełku są dwa {@item Potion of Greater Healing||Mikstury Leczenia (większe)}."
+                    "Postać, która sprawdza półki i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 10} znajduje małe hebanowe pudełko. Pudełko jest zamknięte; Klucz ma Zalryr w obszarze N15. Skrzynia może zostać otwarta przez istotę, która wykona udany test Zręczności ({@skill Sleight of Hand}) {@dc 13} za pomocą narzędzi złodziei, w przeciwnym razie uda ci się je wyważyć test Siły ({@skill Athletics}) {@dc 15}.",
+                    "Pudełko jest uwięzione. Istota, która otwiera pudełko w inny sposób niż za pomocą odpowiedniego klucza, musi wykonać rzut obronny na Kondycję {@dc 13}, wykonanie 7 ({@dice 2d6}) obrażenia nekrotyczne przy nieudanym zapisie lub o połowę mniejsze obrażenia przy udanym. Pułapki tej nie można wykryć ani rozbroić.",
+                    "W pudełku są dwa {@item Potion of Greater Healing||Mikstury Większego Leczenia}."
                   ]
                 }
               ]
@@ -5410,7 +5410,7 @@
                         "Zjawa przemawia syczącym barytonem. \"Dobre wieści, Zalryr. Chociaż twoje wysiłki były rozczarowujące, przyniosłeś mi nowe... interesujące miejsca\". Zjawa obraca się, aby spojrzeć na każdego z was po kolei. \"Tak, jest tu ogromny potencjał. Obyśmy się jeszcze spotkali, ale do tego czasu mam cię na oku\". Zjawa następnie eksploduje w smugi cienia, przechodząc przez każdego z was z szeptanym krzykiem, zanim zniknie."
                       ]
                     },
-                    "Vecna ​​obdarza każdą postać jednym z dwóch nadprzyrodzonych darów. Niech każdy gracz rzuci kostką, a wynik określi, jaki urok otrzyma jego postać: {@reward Charm of the Creeping Hand|VNotEE} jeśli wynik rzutu kostką jest liczbą nieparzystą lub {@reward Charm of the Eldritch Eye|VNotEE} jeśli wynik rzutu kostką jest liczbą parzystą. Posiadając którykolwiek z uroków, postać ma niezachwiane poczucie, że jest obserwowana. Opisy tych amuletów znajdziesz w następnej sekcji."
+                    "Vecna obdarza każdą postać jednym z dwóch nadprzyrodzonych darów. Niech każdy gracz rzuci kostką, a wynik określi, jaki urok otrzyma jego postać: {@reward Charm of the Creeping Hand|VNotEE} jeśli wynik rzutu kostką jest liczbą nieparzystą lub {@reward Charm of the Eldritch Eye|VNotEE} jeśli wynik rzutu kostką jest liczbą parzystą. Posiadając którykolwiek z uroków, postać ma niezachwiane poczucie, że jest obserwowana. Opisy tych amuletów znajdziesz w następnej sekcji."
                   ]
                 }
               ]
@@ -5422,7 +5422,7 @@
           "name": "Nadprzyrodzone dary Vecny",
           "id": "03d",
           "entries": [
-            "Vecna ​​jest znany z obdarzania śmiertelników nadprzyrodzonymi darami, które robią na nim wrażenie, niezależnie od ich przynależności. Poniższe amulety to dwa z jego ulubionych.",
+            "Vecna jest znany z obdarzania śmiertelników nadprzyrodzonymi darami, które robią na nim wrażenie, niezależnie od ich przynależności. Poniższe amulety to dwa z jego ulubionych.",
             {
               "type": "list",
               "items": [
@@ -5447,12 +5447,12 @@
             {
               "type": "item",
               "name": "Sufity",
-              "entry": "Sufity w katakumbach mają wysokość 3 metrów i są wykonane z grubo ciosanego kamienia."
+              "entry": "Sufity w katakumbach mają wysokość 10 stóp i są wykonane z grubo ciosanego kamienia."
             },
             {
               "type": "item",
               "name": "Kompas gałki ocznej",
-              "entry": "Aktywowana gałka oczna stale wskazuje kierunek wejścia do kryjówki kultu ({@area area N11|02d|x}). Gałka oczna jest także potrzebna do odblokowania drzwi w obszarze N11."
+              "entry": "Aktywowana gałka oczna stale wskazuje kierunek wejścia do kryjówki kultu ({@area obszar N11|02d|x}). Gałka oczna jest także potrzebna do odblokowania drzwi w obszarze N11."
             },
             {
               "type": "item",
@@ -7452,13 +7452,13 @@
                 "Miękkie pluskanie wody odbija się echem w tej szerokiej komorze. W okolicy zalegają pozostałości drewna i kamienia z zawalonych budynków. Słona woda zalewa prawie połowę komory, zagłębiając się w ciemny tunel na zachodzie."
               ]
             },
-            "Postacie posiadające pasywną Mądrość ({@skill Perception}) na poziomie 12 lub wyższym zauważają wejście do ciasnego tunelu ukrytego za zawalonym gruzem na południu. Postać, która spędzi 1 minutę na sprzątaniu gruzów, otwiera wejście do przestrzeni podpełzającej ({@area area N7|024|x}).",
+            "Postacie posiadające pasywną Mądrość ({@skill Perception}) na poziomie 12 lub wyższym zauważają wejście do ciasnego tunelu ukrytego za zawalonym gruzem na południu. Postać, która spędzi 1 minutę na sprzątaniu gruzów, otwiera wejście do przestrzeni podpełzającej ({@area obszar N7|024|x}).",
             {
               "type": "entries",
               "name": "Tworzenie skiffa",
               "id": "014",
               "entries": [
-                "Postacie mają możliwość zbudowania prowizorycznej łódki z gruzów znajdujących się tutaj, aby ułatwić poruszanie się po zalanym terenie. Postać próbująca złożyć skiff musi wykonać a {@dc 11} Mądrość ({@skill Survival}) sprawdzać. Po udanym teście postać tworzy łódź wystarczająco mocną, aby pomieścić do dwóch średnich lub mniejszych stworzeń.",
+                "Postacie mają możliwość zbudowania prowizorycznej łódki z gruzów znajdujących się tutaj, aby ułatwić poruszanie się po zalanym terenie. Postać próbująca złożyć skiff musi wykonać test Mądrości ({@skill Survival}) {@dc 11}. Po udanym teście postać tworzy łódź wystarczająco mocną, aby pomieścić do dwóch średnich lub mniejszych stworzeń.",
                 "Jadąc na skifie, istota może wykorzystać swój ruch do popchnięcia łódki na odległość do 20 stóp w wybranym przez siebie kierunku."
               ]
             }
@@ -7476,7 +7476,7 @@
               "id": "016",
               "entries": [
                 "Neutralne zło {@creature water weird} czai się tutaj. Próbuje zaatakować i zabić każde stworzenie, które wejdzie do tunelu.",
-                "Po wejściu do tunelu po raz pierwszy postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 15 lub więcej zauważa dziwne fale i prądy, które sugerują obecność stworzenia w wodzie. Jeśli pasywna Mądrość postaci ({@skill Perception}) wynik jest niższy niż 15, postać ma wadę w rzucie na inicjatywę, gdy wodny dziwak atakuje."
+                "Po wejściu do tunelu po raz pierwszy postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 15 lub więcej zauważa dziwne fale i prądy, które sugerują obecność stworzenia w wodzie. Jeśli pasywna Mądrość postaci ({@skill Perception}) wynik jest niższy niż 15, postać ma utrudnienie w rzucie na inicjatywę, gdy wodny dziwak atakuje."
               ]
             }
           ]
@@ -7499,7 +7499,7 @@
               "name": "Odkrywanie tożsamości Ducha",
               "id": "019",
               "entries": [
-                "Duch to duch rycerza pochowany w {@area area N6|01f|x}. Wskazówki dotyczące tożsamości ducha można znaleźć w obszarach N5 i N6. Postać przeszukująca rotundę przez 10 minut nie znajduje żadnych wskazówek związanych z duchem przebywającym w tym pomieszczeniu.",
+                "Duch to duch rycerza pochowany w {@area obszarze N6|01f|x}. Wskazówki dotyczące tożsamości ducha można znaleźć w obszarach N5 i N6. Postać przeszukująca rotundę przez 10 minut nie znajduje żadnych wskazówek związanych z duchem przebywającym w tym pomieszczeniu.",
                 "Aby odzyskać swoją tożsamość, duch musi usłyszeć swoje pełne imię i nazwisko: Chanelle Hallwinter. Jeśli postać wypowie to imię na głos w promieniu 20 stóp od ducha, pozbawiona wyrazu kula głowy ducha zlewa się z twarzą ludzkiej kobiety w średnim wieku z splecionymi włosami, a wspomnienia ducha powracają. Duch jest wdzięczny bohaterom i postanawia im pomóc."
               ]
             },
@@ -7560,7 +7560,7 @@
                     {
                       "type": "item",
                       "name": "Złoty medalion",
-                      "entry": "Na jednej z półek z książkami stoi złoty medalion w kształcie serca. Medalion jest zamknięty, ale można go pomyślnie otworzyć {@dc 11} Wytrzymałość ({@skill Athletics}) sprawdź lub otwórz z sukcesem {@dc 10} Zręczność ({@skill Sleight of Hand}) sprawdź za pomocą narzędzi złodziei. Wewnątrz znajduje się niewielki portret ludzkiej kobiety, obok którego widnieje napis: \"Moja najdroższa Chanelle\"."
+                      "entry": "Na jednej z półek z książkami stoi złoty medalion w kształcie serca. Medalion jest zamknięty, ale można go pomyślnie otworzyć test Siły ({@skill Athletics}) {@dc 11} lub otwórz z sukcesem w teście Zręczności ({@skill Sleight of Hand}) {@dc 10} za pomocą narzędzi złodziei. Wewnątrz znajduje się niewielki portret ludzkiej kobiety, obok którego widnieje napis: \"Moja najdroższa Chanelle\"."
                     },
                     {
                       "type": "item",
@@ -7576,7 +7576,7 @@
               "name": "Skarb",
               "id": "01e",
               "entries": [
-                "Pomiędzy półkami na książki leży pięć kadzidełek (o wartości 10 sztuk każdy) i a {@item component pouch|PHB}. Postać, która sprawdza obszar i odnosi sukces {@dc 15} Inteligencja ({@skill Investigation}) sprawdza również znajduje ukrytą przegródkę w jednej z książek na półce. Wewnątrz znajduje się A {@item Spell Scroll} z {@spell Protection from Evil and Good}."
+                "Pomiędzy półkami na książki leży pięć kadzidełek (o wartości 10 sztuk każdy) i {@item component pouch|PHB}. Postać, która sprawdza obszar i zdaje test Inteligencji ({@skill Investigation}) {@dc 15} również znajduje ukrytą przegródkę w jednej z książek na półce. Wewnątrz znajduje się A {@item Spell Scroll} z {@spell Protection from Evil and Good}."
               ]
             }
           ]
@@ -7593,7 +7593,7 @@
                 "Pośrodku tego grobowca znajduje się kamienny, pomalowany na złoto sarkofag. Na bokach sarkofagu widnieje płaskorzeźba przedstawiająca dwie kobiety spoglądające z miłością na pole i miasto, a na wieczku wyryty jest słabo rozpoznawalny herb rodzinny. Stare bronie i zdobione zbroje zdobią ściany tego pokoju."
               ]
             },
-            "To jest grobowiec Chanelle Hallwinter, ludzkiej rycerzyki i partnerki maga pochowanego w obszarze N5. Jest to także grobowiec ducha znaleziony w {@area area N4|017|x}.",
+            "To jest grobowiec Chanelle Hallwinter, ludzkiej rycerzyki i partnerki maga pochowanego w obszarze N5. Jest to także grobowiec ducha znaleziony w {@area obszarze N4|017|x}.",
             {
               "type": "entries",
               "name": "Odkrywanie tożsamości Ducha",
@@ -7607,7 +7607,7 @@
                     {
                       "type": "item",
                       "name": "Herb rodzinny",
-                      "entry": "Na wieczku sarkofagu wyryty jest herb przedstawiający stępioną sześcioramienną koronę. Postać, która odniesie sukces na {@dc 10} Inteligencja ({@skill History}) test rozpoznaje ten symbol jako herb rodziny Hallwinter, której ród wydał na świat słynnych rycerzy na całym Wybrzeżu Mieczy."
+                      "entry": "Na wieczku sarkofagu wyryty jest herb przedstawiający stępioną sześcioramienną koronę. Postać, która wykona udany test Inteligencji ({@skill History}) {@dc 10} rozpoznaje ten symbol jako herb rodziny Hallwinter, której ród wydał na świat słynnych rycerzy na całym Wybrzeżu Mieczy."
                     },
                     {
                       "type": "item",
@@ -7631,7 +7631,7 @@
               "name": "Sekretne przejście",
               "id": "023",
               "entries": [
-                "Postać, która przeszukuje grobowiec w poszukiwaniu sekretnych drzwi i pomyślnie wykona test {@dc 14} Mądrości ({@skill Perception}), widzi słaby zarys drzwi z tyłu grobowca. Drzwi są odblokowane, otwierają się po delikatnym pchnięciu i prowadzą do {@area area N8|026|x}."
+                "Postać, która przeszukuje grobowiec w poszukiwaniu sekretnych drzwi i pomyślnie wykona test Mądrości ({@skill Perception}) {@dc 14}, widzi słaby zarys drzwi z tyłu grobowca. Drzwi są odblokowane, otwierają się po delikatnym pchnięciu i prowadzą do {@area obszaru N8|026|x}."
               ]
             }
           ]
@@ -7647,7 +7647,7 @@
               "name": "Zaburzony gruz",
               "id": "025",
               "entries": [
-                "Kiedy istota wchodzi do przestrzeni pełzającej po raz pierwszy, jej ruch zakłóca część gruzów powyżej. Stworzenie musi odnieść sukces na a {@dc 12} Rzut obronny na zręczność pozwalający bez szwanku przedostać się na drugą stronę przepaści. W przypadku nieudanego rzutu obronnego stworzenie otrzymuje 7 ({@dice 3d4}) obrażenia obuchowe od spadającego gruzu."
+                "Kiedy istota wchodzi do przestrzeni pełzającej po raz pierwszy, jej ruch zakłóca część gruzów powyżej. Stworzenie musi wykonać udany rzut obronny na Zręczność {@dc 12} pozwalający bez szwanku przedostać się na drugą stronę przepaści. W przypadku nieudanego rzutu obronnego stworzenie otrzymuje 7 ({@dice 3d4}) obrażenia obuchowe od spadającego gruzu."
               ]
             }
           ]
@@ -7695,19 +7695,19 @@
                 "To, co kiedyś było spokojną kryptą, teraz leży w ruinie. Sklepiony strop podtrzymują dwa popękane kamienne filary. Grobowce są popękane, a po pokoju krążą ożywione zwłoki. Pośrodku tylnej ściany pomieszczenia znajduje się brudna i zbezczeszczona kapliczka, na której widnieje wizerunek pustego zwoju."
               ]
             },
-            "Osiem {@creature Zombie||zombie} kręcić się po tej krypcie. Zombie są głodne i natychmiast atakują, gdy zobaczą stworzenie, chyba że temu stworzeniu się uda {@dc 16} Zręczność ({@skill Stealth}) sprawdzać.",
+            "Osiem {@creature Zombie||zombie} kręcić się po tej krypcie. Zombie są głodne i natychmiast atakują, gdy zobaczą stworzenie, chyba że temu stworzeniu się uda test Zręczności ({@skill Stealth}) {@dc 16}.",
             {
               "type": "entries",
               "name": "Świątynia Oghmy",
               "id": "02c",
               "entries": [
-                "Postać, która zbada kapliczkę i odniesie sukces {@dc 10} Inteligencja ({@skill Religion}) test rozpoznaje wizerunek w świątyni jako święty symbol Oghmy, boga wiedzy i patrona bardów i czarodziejów. Jeśli test zakończy się sukcesem na poziomie 3 lub więcej, postać przeczuwa, że ​​ponowne poświęcenie świątyni Oghmie może pomóc w walce z zombie w okolicy.",
+                "Postać, która zbada kapliczkę i wykona udany test Inteligencji ({@skill Religion}) {@dc 10} rozpoznaje wizerunek w świątyni jako święty symbol Oghmy, boga wiedzy i patrona bardów i czarodziejów. Jeśli test zakończy się sukcesem na poziomie 3 lub więcej, postać przeczuwa, że ponowne poświęcenie świątyni Oghmie może pomóc w walce z zombie w okolicy.",
                 "Aby ponownie poświęcić świątynię, istota musi najpierw wykonać akcję oczyszczenia jej. Po oczyszczeniu brudu istota może wykonać jedną z poniższych akcji:",
                 {
                   "type": "list",
                   "items": [
-                    "Zrób {@dc 14} Charyzma ({@skill Performance}) sprawdź, używając instrumentu w promieniu 5 stóp od świątyni, wykonując piosenkę poświęconą Oghmie.",
-                    "Dotknij kapliczki i wykorzystaj miejsce na zaklęcie 1. lub wyższego poziomu."
+                    "Zrób test Charyzmy ({@skill Performance}) {@dc 14}, używając instrumentu w promieniu 5 stóp od świątyni, wykonując piosenkę poświęconą Oghmie.",
+                    "Dotknij kapliczki i wykorzystaj miejsce zaklęcia 1. lub wyższego poziomu."
                   ]
                 },
                 "Gdy jedna z dwóch opcji zostanie pomyślnie wykonana, kapliczka zaświeci się białym światłem, a wszystkie zombie w okolicy natychmiast ulegną zniszczeniu. {@condition unconscious} stanie przez 24 godziny. Stan ten kończy się wcześniej w przypadku zombie, jeśli otrzyma obrażenia."
@@ -7743,7 +7743,7 @@
                 "Dolna część schodów otwiera się na szerokie sanktuarium ze sklepionym sufitem. Kamienne ławki ułożone są w uporządkowanych rzędach. Czarne świece płonące zielonym płomieniem zajmują nisze wzdłuż ścian. Na szczycie ambony w drugim końcu sali stoi postrzępiona rzeźba wychudzonej dłoni z jednym gałką oczną na dłoni."
               ]
             },
-            "Postać, która odniesie sukces na {@dc 11} Inteligencja ({@skill Religion}) test rozpoznaje rzeźbę jako symbol Vecny, potężnego licza i boga tajemnic znanych i budzących strach na wielu światach.",
+            "Postać, która wykona udany test Inteligencji ({@skill Religion}) {@dc 11} rozpoznaje rzeźbę jako symbol Vecny, potężnego licza i boga tajemnic znanych i budzących strach na wielu światach.",
             "Wszelkie głośne dźwięki budzą kultystów z obszaru N13, którzy natychmiast rozpoczynają śledztwo."
           ]
         },
@@ -7766,8 +7766,8 @@
               "name": "Bycie podstępnym",
               "id": "033",
               "entries": [
-                "Aby przejść przez te pomieszczenia bez budzenia kultystów, istota musi odnieść sukces na: {@dc 14} Zręczność ({@skill Stealth}) sprawdzać. W przypadku nieudanej kontroli {@dice 1d4} kultystów się obudziło.",
-                "Kultyści Przebudzenia są wrogo nastawieni, ale łatwo ich zastraszyć. Postać może wykorzystać akcję, aby wykonać: {@dc 12} Charyzma ({@skill Intimidation}) sprawdzać. Po pomyślnym teście wszyscy przebudzeni kultyści, którzy widzą lub słyszą postać, poddają się."
+                "Aby przejść przez te pomieszczenia bez budzenia kultystów, istota musi wykonać udany test Zręczności ({@skill Stealth}) {@dc 14}. W przypadku nieudanej kontroli {@dice 1d4} kultystów się obudziło.",
+                "Kultyści Przebudzenia są wrogo nastawieni, ale łatwo ich zastraszyć. Postać może wykorzystać akcję, aby wykonać: test Charyzmy ({@skill Intimidation}) {@dc 12}. Po pomyślnym teście wszyscy przebudzeni kultyści, którzy widzą lub słyszą postać, poddają się."
               ]
             },
             {
@@ -7775,7 +7775,7 @@
               "name": "Przesłuchiwanie kultystów",
               "id": "034",
               "entries": [
-                "Postacie mogą próbować uzyskać więcej informacji od schwytanych kultystów, wykonując tzw {@dc 10} Charyzma ({@skill Intimidation} Lub {@skill Persuasion}) sprawdzać. Po pomyślnym teście postać dowiaduje się jednej z następujących informacji:",
+                "Postacie mogą próbować uzyskać więcej informacji od schwytanych kultystów, wykonując tzw test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 10}. Po pomyślnym teście postać dowiaduje się jednej z następujących informacji:",
                 {
                   "type": "list",
                   "style": "list-hang-notitle",
@@ -7783,7 +7783,7 @@
                     {
                       "type": "item",
                       "name": "Przywódca Kultu",
-                      "entry": "Przywódcą kultu jest Zalryr, który przeprowadza profanacyjny eksperyment w komnacie rytualnej ({@area area N15|039|x}). Celem Zalryra jest \"wyciąganie tajemnic z głębin śmiertelnej duszy\"."
+                      "entry": "Przywódcą kultu jest Zalryr, który przeprowadza profanacyjny eksperyment w komnacie rytualnej ({@area obszar N15|039|x}). Celem Zalryra jest \"wyciąganie tajemnic z głębin śmiertelnej duszy\"."
                     },
                     {
                       "type": "item",
@@ -7793,7 +7793,7 @@
                     {
                       "type": "item",
                       "name": "Los Delvina",
-                      "entry": "Zalryr niedawno odkrył obecność szpiega. Szpiega tego wypędzono z katakumb i zamordowano za swoje przestępstwo. Opis szpiega sporządzony przez kultystów potwierdza, że ​​był to Delvin Fearnehart."
+                      "entry": "Zalryr niedawno odkrył obecność szpiega. Szpiega tego wypędzono z katakumb i zamordowano za swoje przestępstwo. Opis szpiega sporządzony przez kultystów potwierdza, że był to Delvin Fearnehart."
                     }
                   ]
                 }
@@ -7804,7 +7804,7 @@
               "name": "Skarb",
               "id": "035",
               "entries": [
-                "Postać, która przeszukuje te pokoje i odnosi sukcesy {@dc 12} Inteligencja ({@skill Investigation}) podczas sprawdzania znajdują się dwie szare szaty kultystów i trzy jaskrawe pierścienie wysadzane klejnotami, warte 10 sz każdy. Jeśli test zakończy się sukcesem i wyniesie 3 lub więcej, postać również znajdzie {@item Hat of Disguise} schowany pod jednym z nieużywanych łóżeczek."
+                "Postać, która przeszukuje te pokoje i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 12} podczas sprawdzania znajdują się dwie szare szaty kultystów i trzy jaskrawe pierścienie wysadzane klejnotami, warte 10 sz każdy. Jeśli test zakończy się sukcesem i wyniesie 3 lub więcej, postać również znajdzie {@item Hat of Disguise} schowany pod jednym z nieużywanych łóżeczek."
               ]
             }
           ]
@@ -7829,12 +7829,12 @@
                 {
                   "type": "item",
                   "name": "Eksperymenty kultowe",
-                  "entry": "Przywódca sekty, Zalryr, eksperymentuje ze sposobami magicznego wyssania sekretów z duszy jednostki. Wczesne eksperymenty zamieniły ochotników w sterty nekrotycznego osadu, które wrzucono do ścieków ({@area area N9|028|x})."
+                  "entry": "Przywódca sekty, Zalryr, eksperymentuje ze sposobami magicznego wyssania sekretów z duszy jednostki. Wczesne eksperymenty zamieniły ochotników w sterty nekrotycznego osadu, które wrzucono do ścieków ({@area obszar N9|028|x})."
                 },
                 {
                   "type": "item",
                   "name": "Inni?",
-                  "entry": "Tutejsi kultyści to tylko jedna z wielu sekt, które przeniknęły do ​​Neverwinter. Pozostałe sekty wybrały różne obszary katakumb miasta jako swoje kryjówki."
+                  "entry": "Tutejsi kultyści to tylko jedna z wielu sekt, które przeniknęły do Neverwinter. Pozostałe sekty wybrały różne obszary katakumb miasta jako swoje kryjówki."
                 }
               ]
             },
@@ -7843,9 +7843,9 @@
               "name": "Uwięziona skrytka",
               "id": "038",
               "entries": [
-                "Postać, która sprawdza półki i odnosi sukcesy {@dc 10} Inteligencja ({@skill Investigation}) test znajduje małe hebanowe pudełko. Pudełko jest zamknięte; Klucz ma Zalryr w obszarze N15. Skrzynia może zostać otwarta przez istotę, która odniesie sukces {@dc 13} Zręczność ({@skill Sleight of Hand}) sprawdź za pomocą narzędzi złodziei, w przeciwnym razie uda Ci się je wyważyć {@dc 15} Wytrzymałość ({@skill Athletics}) sprawdzać.",
-                "Pudełko jest uwięzione. Istota, która otwiera pudełko w inny sposób niż za pomocą odpowiedniego klucza, musi wykonać a {@dc 13} Rzut obronny na Kondycję, wykonanie 7 ({@dice 2d6}) obrażenia nekrotyczne przy nieudanym zapisie lub o połowę mniejsze obrażenia przy udanym. Pułapki tej nie można wykryć ani rozbroić.",
-                "W pudełku są dwa {@item Potion of Greater Healing||Mikstury Leczenia (większe)}."
+                "Postać, która sprawdza półki i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 10} znajduje małe hebanowe pudełko. Pudełko jest zamknięte; Klucz ma Zalryr w obszarze N15. Skrzynia może zostać otwarta przez istotę, która wykona udany test Zręczności ({@skill Sleight of Hand}) {@dc 13} za pomocą narzędzi złodziei, w przeciwnym razie uda ci się je wyważyć test Siły ({@skill Athletics}) {@dc 15}.",
+                "Pudełko jest uwięzione. Istota, która otwiera pudełko w inny sposób niż za pomocą odpowiedniego klucza, musi wykonać rzut obronny na Kondycję {@dc 13}, wykonanie 7 ({@dice 2d6}) obrażenia nekrotyczne przy nieudanym zapisie lub o połowę mniejsze obrażenia przy udanym. Pułapki tej nie można wykryć ani rozbroić.",
+                "W pudełku są dwa {@item Potion of Greater Healing||Mikstury Większego Leczenia}."
               ]
             }
           ]
@@ -7880,7 +7880,7 @@
                     "Zjawa przemawia syczącym barytonem. \"Dobre wieści, Zalryr. Chociaż twoje wysiłki były rozczarowujące, przyniosłeś mi nowe... interesujące miejsca\". Zjawa obraca się, aby spojrzeć na każdego z was po kolei. \"Tak, jest tu ogromny potencjał. Obyśmy się jeszcze spotkali, ale do tego czasu mam cię na oku\". Zjawa następnie eksploduje w smugi cienia, przechodząc przez każdego z was z szeptanym krzykiem, zanim zniknie."
                   ]
                 },
-                "Vecna ​​obdarza każdą postać jednym z dwóch nadprzyrodzonych darów. Niech każdy gracz rzuci kostką, a wynik określi, jaki urok otrzyma jego postać: {@reward Charm of the Creeping Hand|VNotEE} jeśli wynik rzutu kostką jest liczbą nieparzystą lub {@reward Charm of the Eldritch Eye|VNotEE} jeśli wynik rzutu kostką jest liczbą parzystą. Posiadając którykolwiek z uroków, postać ma niezachwiane poczucie, że jest obserwowana. Opisy tych amuletów znajdziesz w następnej sekcji."
+                "Vecna obdarza każdą postać jednym z dwóch nadprzyrodzonych darów. Niech każdy gracz rzuci kostką, a wynik określi, jaki urok otrzyma jego postać: {@reward Charm of the Creeping Hand|VNotEE} jeśli wynik rzutu kostką jest liczbą nieparzystą lub {@reward Charm of the Eldritch Eye|VNotEE} jeśli wynik rzutu kostką jest liczbą parzystą. Posiadając którykolwiek z uroków, postać ma niezachwiane poczucie, że jest obserwowana. Opisy tych amuletów znajdziesz w następnej sekcji."
               ]
             }
           ]
@@ -7907,13 +7907,13 @@
             "Miękkie pluskanie wody odbija się echem w tej szerokiej komorze. W okolicy zalegają pozostałości drewna i kamienia z zawalonych budynków. Słona woda zalewa prawie połowę komory, zagłębiając się w ciemny tunel na zachodzie."
           ]
         },
-        "Postacie posiadające pasywną Mądrość ({@skill Perception}) na poziomie 12 lub wyższym zauważają wejście do ciasnego tunelu ukrytego za zawalonym gruzem na południu. Postać, która spędzi 1 minutę na sprzątaniu gruzów, otwiera wejście do przestrzeni podpełzającej ({@area area N7|024|x}).",
+        "Postacie posiadające pasywną Mądrość ({@skill Perception}) na poziomie 12 lub wyższym zauważają wejście do ciasnego tunelu ukrytego za zawalonym gruzem na południu. Postać, która spędzi 1 minutę na sprzątaniu gruzów, otwiera wejście do przestrzeni podpełzającej ({@area obszar N7|024|x}).",
         {
           "type": "entries",
           "name": "Tworzenie skiffa",
           "id": "014",
           "entries": [
-            "Postacie mają możliwość zbudowania prowizorycznej łódki z gruzów znajdujących się tutaj, aby ułatwić poruszanie się po zalanym terenie. Postać próbująca złożyć skiff musi wykonać a {@dc 11} Mądrość ({@skill Survival}) sprawdzać. Po udanym teście postać tworzy łódź wystarczająco mocną, aby pomieścić do dwóch średnich lub mniejszych stworzeń.",
+            "Postacie mają możliwość zbudowania prowizorycznej łódki z gruzów znajdujących się tutaj, aby ułatwić poruszanie się po zalanym terenie. Postać próbująca złożyć skiff musi wykonać test Mądrości ({@skill Survival}) {@dc 11}. Po udanym teście postać tworzy łódź wystarczająco mocną, aby pomieścić do dwóch średnich lub mniejszych stworzeń.",
             "Jadąc na skifie, istota może wykorzystać swój ruch do popchnięcia łódki na odległość do 20 stóp w wybranym przez siebie kierunku."
           ]
         }
@@ -7924,7 +7924,7 @@
       "name": "Tworzenie skiffa",
       "id": "014",
       "entries": [
-        "Postacie mają możliwość zbudowania prowizorycznej łódki z gruzów znajdujących się tutaj, aby ułatwić poruszanie się po zalanym terenie. Postać próbująca złożyć skiff musi wykonać a {@dc 11} Mądrość ({@skill Survival}) sprawdzać. Po udanym teście postać tworzy łódź wystarczająco mocną, aby pomieścić do dwóch średnich lub mniejszych stworzeń.",
+        "Postacie mają możliwość zbudowania prowizorycznej łódki z gruzów znajdujących się tutaj, aby ułatwić poruszanie się po zalanym terenie. Postać próbująca złożyć skiff musi wykonać test Mądrości ({@skill Survival}) {@dc 11}. Po udanym teście postać tworzy łódź wystarczająco mocną, aby pomieścić do dwóch średnich lub mniejszych stworzeń.",
         "Jadąc na skifie, istota może wykorzystać swój ruch do popchnięcia łódki na odległość do 20 stóp w wybranym przez siebie kierunku."
       ]
     },
@@ -7940,7 +7940,7 @@
           "id": "016",
           "entries": [
             "Neutralne zło {@creature water weird} czai się tutaj. Próbuje zaatakować i zabić każde stworzenie, które wejdzie do tunelu.",
-            "Po wejściu do tunelu po raz pierwszy postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 15 lub więcej zauważa dziwne fale i prądy, które sugerują obecność stworzenia w wodzie. Jeśli pasywna Mądrość postaci ({@skill Perception}) wynik jest niższy niż 15, postać ma wadę w rzucie na inicjatywę, gdy wodny dziwak atakuje."
+            "Po wejściu do tunelu po raz pierwszy postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 15 lub więcej zauważa dziwne fale i prądy, które sugerują obecność stworzenia w wodzie. Jeśli pasywna Mądrość postaci ({@skill Perception}) wynik jest niższy niż 15, postać ma utrudnienie w rzucie na inicjatywę, gdy wodny dziwak atakuje."
           ]
         }
       ]
@@ -7951,7 +7951,7 @@
       "id": "016",
       "entries": [
         "Neutralne zło {@creature water weird} czai się tutaj. Próbuje zaatakować i zabić każde stworzenie, które wejdzie do tunelu.",
-        "Po wejściu do tunelu po raz pierwszy postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 15 lub więcej zauważa dziwne fale i prądy, które sugerują obecność stworzenia w wodzie. Jeśli pasywna Mądrość postaci ({@skill Perception}) wynik jest niższy niż 15, postać ma wadę w rzucie na inicjatywę, gdy wodny dziwak atakuje."
+        "Po wejściu do tunelu po raz pierwszy postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 15 lub więcej zauważa dziwne fale i prądy, które sugerują obecność stworzenia w wodzie. Jeśli pasywna Mądrość postaci ({@skill Perception}) wynik jest niższy niż 15, postać ma utrudnienie w rzucie na inicjatywę, gdy wodny dziwak atakuje."
       ]
     },
     "0:017": {
@@ -7972,7 +7972,7 @@
           "name": "Odkrywanie tożsamości Ducha",
           "id": "019",
           "entries": [
-            "Duch to duch rycerza pochowany w {@area area N6|01f|x}. Wskazówki dotyczące tożsamości ducha można znaleźć w obszarach N5 i N6. Postać przeszukująca rotundę przez 10 minut nie znajduje żadnych wskazówek związanych z duchem przebywającym w tym pomieszczeniu.",
+            "Duch to duch rycerza pochowany w {@area obszarze N6|01f|x}. Wskazówki dotyczące tożsamości ducha można znaleźć w obszarach N5 i N6. Postać przeszukująca rotundę przez 10 minut nie znajduje żadnych wskazówek związanych z duchem przebywającym w tym pomieszczeniu.",
             "Aby odzyskać swoją tożsamość, duch musi usłyszeć swoje pełne imię i nazwisko: Chanelle Hallwinter. Jeśli postać wypowie to imię na głos w promieniu 20 stóp od ducha, pozbawiona wyrazu kula głowy ducha zlewa się z twarzą ludzkiej kobiety w średnim wieku z splecionymi włosami, a wspomnienia ducha powracają. Duch jest wdzięczny bohaterom i postanawia im pomóc."
           ]
         },
@@ -8012,7 +8012,7 @@
       "name": "Odkrywanie tożsamości Ducha",
       "id": "019",
       "entries": [
-        "Duch to duch rycerza pochowany w {@area area N6|01f|x}. Wskazówki dotyczące tożsamości ducha można znaleźć w obszarach N5 i N6. Postać przeszukująca rotundę przez 10 minut nie znajduje żadnych wskazówek związanych z duchem przebywającym w tym pomieszczeniu.",
+        "Duch to duch rycerza pochowany w {@area obszarze N6|01f|x}. Wskazówki dotyczące tożsamości ducha można znaleźć w obszarach N5 i N6. Postać przeszukująca rotundę przez 10 minut nie znajduje żadnych wskazówek związanych z duchem przebywającym w tym pomieszczeniu.",
         "Aby odzyskać swoją tożsamość, duch musi usłyszeć swoje pełne imię i nazwisko: Chanelle Hallwinter. Jeśli postać wypowie to imię na głos w promieniu 20 stóp od ducha, pozbawiona wyrazu kula głowy ducha zlewa się z twarzą ludzkiej kobiety w średnim wieku z splecionymi włosami, a wspomnienia ducha powracają. Duch jest wdzięczny bohaterom i postanawia im pomóc."
       ]
     },
@@ -8071,7 +8071,7 @@
                 {
                   "type": "item",
                   "name": "Złoty medalion",
-                  "entry": "Na jednej z półek z książkami stoi złoty medalion w kształcie serca. Medalion jest zamknięty, ale można go pomyślnie otworzyć {@dc 11} Wytrzymałość ({@skill Athletics}) sprawdź lub otwórz z sukcesem {@dc 10} Zręczność ({@skill Sleight of Hand}) sprawdź za pomocą narzędzi złodziei. Wewnątrz znajduje się niewielki portret ludzkiej kobiety, obok którego widnieje napis: \"Moja najdroższa Chanelle\"."
+                  "entry": "Na jednej z półek z książkami stoi złoty medalion w kształcie serca. Medalion jest zamknięty, ale można go pomyślnie otworzyć test Siły ({@skill Athletics}) {@dc 11} lub otwórz z sukcesem w teście Zręczności ({@skill Sleight of Hand}) {@dc 10} za pomocą narzędzi złodziei. Wewnątrz znajduje się niewielki portret ludzkiej kobiety, obok którego widnieje napis: \"Moja najdroższa Chanelle\"."
                 },
                 {
                   "type": "item",
@@ -8087,7 +8087,7 @@
           "name": "Skarb",
           "id": "01e",
           "entries": [
-            "Pomiędzy półkami na książki leży pięć kadzidełek (o wartości 10 sztuk każdy) i a {@item component pouch|PHB}. Postać, która sprawdza obszar i odnosi sukces {@dc 15} Inteligencja ({@skill Investigation}) sprawdza również znajduje ukrytą przegródkę w jednej z książek na półce. Wewnątrz znajduje się A {@item Spell Scroll} z {@spell Protection from Evil and Good}."
+            "Pomiędzy półkami na książki leży pięć kadzidełek (o wartości 10 sztuk każdy) i {@item component pouch|PHB}. Postać, która sprawdza obszar i zdaje test Inteligencji ({@skill Investigation}) {@dc 15} również znajduje ukrytą przegródkę w jednej z książek na półce. Wewnątrz znajduje się A {@item Spell Scroll} z {@spell Protection from Evil and Good}."
           ]
         }
       ]
@@ -8105,7 +8105,7 @@
             {
               "type": "item",
               "name": "Złoty medalion",
-              "entry": "Na jednej z półek z książkami stoi złoty medalion w kształcie serca. Medalion jest zamknięty, ale można go pomyślnie otworzyć {@dc 11} Wytrzymałość ({@skill Athletics}) sprawdź lub otwórz z sukcesem {@dc 10} Zręczność ({@skill Sleight of Hand}) sprawdź za pomocą narzędzi złodziei. Wewnątrz znajduje się niewielki portret ludzkiej kobiety, obok którego widnieje napis: \"Moja najdroższa Chanelle\"."
+              "entry": "Na jednej z półek z książkami stoi złoty medalion w kształcie serca. Medalion jest zamknięty, ale można go pomyślnie otworzyć test Siły ({@skill Athletics}) {@dc 11} lub otwórz z sukcesem w teście Zręczności ({@skill Sleight of Hand}) {@dc 10} za pomocą narzędzi złodziei. Wewnątrz znajduje się niewielki portret ludzkiej kobiety, obok którego widnieje napis: \"Moja najdroższa Chanelle\"."
             },
             {
               "type": "item",
@@ -8121,7 +8121,7 @@
       "name": "Skarb",
       "id": "01e",
       "entries": [
-        "Pomiędzy półkami na książki leży pięć kadzidełek (o wartości 10 sztuk każdy) i a {@item component pouch|PHB}. Postać, która sprawdza obszar i odnosi sukces {@dc 15} Inteligencja ({@skill Investigation}) sprawdza również znajduje ukrytą przegródkę w jednej z książek na półce. Wewnątrz znajduje się A {@item Spell Scroll} z {@spell Protection from Evil and Good}."
+        "Pomiędzy półkami na książki leży pięć kadzidełek (o wartości 10 sztuk każdy) i {@item component pouch|PHB}. Postać, która sprawdza obszar i zdaje test Inteligencji ({@skill Investigation}) {@dc 15} również znajduje ukrytą przegródkę w jednej z książek na półce. Wewnątrz znajduje się A {@item Spell Scroll} z {@spell Protection from Evil and Good}."
       ]
     },
     "0:01f": {
@@ -8136,7 +8136,7 @@
             "Pośrodku tego grobowca znajduje się kamienny, pomalowany na złoto sarkofag. Na bokach sarkofagu widnieje płaskorzeźba przedstawiająca dwie kobiety spoglądające z miłością na pole i miasto, a na wieczku wyryty jest słabo rozpoznawalny herb rodzinny. Stare bronie i zdobione zbroje zdobią ściany tego pokoju."
           ]
         },
-        "To jest grobowiec Chanelle Hallwinter, ludzkiej rycerzyki i partnerki maga pochowanego w obszarze N5. Jest to także grobowiec ducha znaleziony w {@area area N4|017|x}.",
+        "To jest grobowiec Chanelle Hallwinter, ludzkiej rycerzyki i partnerki maga pochowanego w obszarze N5. Jest to także grobowiec ducha znaleziony w {@area obszarze N4|017|x}.",
         {
           "type": "entries",
           "name": "Odkrywanie tożsamości Ducha",
@@ -8150,7 +8150,7 @@
                 {
                   "type": "item",
                   "name": "Herb rodzinny",
-                  "entry": "Na wieczku sarkofagu wyryty jest herb przedstawiający stępioną sześcioramienną koronę. Postać, która odniesie sukces na {@dc 10} Inteligencja ({@skill History}) test rozpoznaje ten symbol jako herb rodziny Hallwinter, której ród wydał na świat słynnych rycerzy na całym Wybrzeżu Mieczy."
+                  "entry": "Na wieczku sarkofagu wyryty jest herb przedstawiający stępioną sześcioramienną koronę. Postać, która wykona udany test Inteligencji ({@skill History}) {@dc 10} rozpoznaje ten symbol jako herb rodziny Hallwinter, której ród wydał na świat słynnych rycerzy na całym Wybrzeżu Mieczy."
                 },
                 {
                   "type": "item",
@@ -8174,7 +8174,7 @@
           "name": "Sekretne przejście",
           "id": "023",
           "entries": [
-            "Postać, która przeszukuje grobowiec w poszukiwaniu sekretnych drzwi i pomyślnie wykona test {@dc 14} Mądrości ({@skill Perception}), widzi słaby zarys drzwi z tyłu grobowca. Drzwi są odblokowane, otwierają się po delikatnym pchnięciu i prowadzą do {@area area N8|026|x}."
+            "Postać, która przeszukuje grobowiec w poszukiwaniu sekretnych drzwi i pomyślnie wykona test Mądrości ({@skill Perception}) {@dc 14}, widzi słaby zarys drzwi z tyłu grobowca. Drzwi są odblokowane, otwierają się po delikatnym pchnięciu i prowadzą do {@area obszaru N8|026|x}."
           ]
         }
       ]
@@ -8192,7 +8192,7 @@
             {
               "type": "item",
               "name": "Herb rodzinny",
-              "entry": "Na wieczku sarkofagu wyryty jest herb przedstawiający stępioną sześcioramienną koronę. Postać, która odniesie sukces na {@dc 10} Inteligencja ({@skill History}) test rozpoznaje ten symbol jako herb rodziny Hallwinter, której ród wydał na świat słynnych rycerzy na całym Wybrzeżu Mieczy."
+              "entry": "Na wieczku sarkofagu wyryty jest herb przedstawiający stępioną sześcioramienną koronę. Postać, która wykona udany test Inteligencji ({@skill History}) {@dc 10} rozpoznaje ten symbol jako herb rodziny Hallwinter, której ród wydał na świat słynnych rycerzy na całym Wybrzeżu Mieczy."
             },
             {
               "type": "item",
@@ -8216,7 +8216,7 @@
       "name": "Sekretne przejście",
       "id": "023",
       "entries": [
-        "Postać, która przeszukuje grobowiec w poszukiwaniu sekretnych drzwi i pomyślnie wykona test {@dc 14} Mądrości ({@skill Perception}), widzi słaby zarys drzwi z tyłu grobowca. Drzwi są odblokowane, otwierają się po delikatnym pchnięciu i prowadzą do {@area area N8|026|x}."
+        "Postać, która przeszukuje grobowiec w poszukiwaniu sekretnych drzwi i pomyślnie wykona test Mądrości ({@skill Perception}) {@dc 14}, widzi słaby zarys drzwi z tyłu grobowca. Drzwi są odblokowane, otwierają się po delikatnym pchnięciu i prowadzą do {@area obszaru N8|026|x}."
       ]
     },
     "0:024": {
@@ -8230,7 +8230,7 @@
           "name": "Zaburzony gruz",
           "id": "025",
           "entries": [
-            "Kiedy istota wchodzi do przestrzeni pełzającej po raz pierwszy, jej ruch zakłóca część gruzów powyżej. Stworzenie musi odnieść sukces na a {@dc 12} Rzut obronny na zręczność pozwalający bez szwanku przedostać się na drugą stronę przepaści. W przypadku nieudanego rzutu obronnego stworzenie otrzymuje 7 ({@dice 3d4}) obrażenia obuchowe od spadającego gruzu."
+            "Kiedy istota wchodzi do przestrzeni pełzającej po raz pierwszy, jej ruch zakłóca część gruzów powyżej. Stworzenie musi wykonać udany rzut obronny na Zręczność {@dc 12} pozwalający bez szwanku przedostać się na drugą stronę przepaści. W przypadku nieudanego rzutu obronnego stworzenie otrzymuje 7 ({@dice 3d4}) obrażenia obuchowe od spadającego gruzu."
           ]
         }
       ]
@@ -8240,7 +8240,7 @@
       "name": "Zaburzony gruz",
       "id": "025",
       "entries": [
-        "Kiedy istota wchodzi do przestrzeni pełzającej po raz pierwszy, jej ruch zakłóca część gruzów powyżej. Stworzenie musi odnieść sukces na a {@dc 12} Rzut obronny na zręczność pozwalający bez szwanku przedostać się na drugą stronę przepaści. W przypadku nieudanego rzutu obronnego stworzenie otrzymuje 7 ({@dice 3d4}) obrażenia obuchowe od spadającego gruzu."
+        "Kiedy istota wchodzi do przestrzeni pełzającej po raz pierwszy, jej ruch zakłóca część gruzów powyżej. Stworzenie musi wykonać udany rzut obronny na Zręczność {@dc 12} pozwalający bez szwanku przedostać się na drugą stronę przepaści. W przypadku nieudanego rzutu obronnego stworzenie otrzymuje 7 ({@dice 3d4}) obrażenia obuchowe od spadającego gruzu."
       ]
     },
     "0:026": {
@@ -8286,19 +8286,19 @@
             "To, co kiedyś było spokojną kryptą, teraz leży w ruinie. Sklepiony strop podtrzymują dwa popękane kamienne filary. Grobowce są popękane, a po pokoju krążą ożywione zwłoki. Pośrodku tylnej ściany pomieszczenia znajduje się brudna i zbezczeszczona kapliczka, na której widnieje wizerunek pustego zwoju."
           ]
         },
-        "Osiem {@creature Zombie||zombie} kręcić się po tej krypcie. Zombie są głodne i natychmiast atakują, gdy zobaczą stworzenie, chyba że temu stworzeniu się uda {@dc 16} Zręczność ({@skill Stealth}) sprawdzać.",
+        "Osiem {@creature Zombie||zombie} kręcić się po tej krypcie. Zombie są głodne i natychmiast atakują, gdy zobaczą stworzenie, chyba że temu stworzeniu się uda test Zręczności ({@skill Stealth}) {@dc 16}.",
         {
           "type": "entries",
           "name": "Świątynia Oghmy",
           "id": "02c",
           "entries": [
-            "Postać, która zbada kapliczkę i odniesie sukces {@dc 10} Inteligencja ({@skill Religion}) test rozpoznaje wizerunek w świątyni jako święty symbol Oghmy, boga wiedzy i patrona bardów i czarodziejów. Jeśli test zakończy się sukcesem na poziomie 3 lub więcej, postać przeczuwa, że ​​ponowne poświęcenie świątyni Oghmie może pomóc w walce z zombie w okolicy.",
+            "Postać, która zbada kapliczkę i wykona udany test Inteligencji ({@skill Religion}) {@dc 10} rozpoznaje wizerunek w świątyni jako święty symbol Oghmy, boga wiedzy i patrona bardów i czarodziejów. Jeśli test zakończy się sukcesem na poziomie 3 lub więcej, postać przeczuwa, że ponowne poświęcenie świątyni Oghmie może pomóc w walce z zombie w okolicy.",
             "Aby ponownie poświęcić świątynię, istota musi najpierw wykonać akcję oczyszczenia jej. Po oczyszczeniu brudu istota może wykonać jedną z poniższych akcji:",
             {
               "type": "list",
               "items": [
-                "Zrób {@dc 14} Charyzma ({@skill Performance}) sprawdź, używając instrumentu w promieniu 5 stóp od świątyni, wykonując piosenkę poświęconą Oghmie.",
-                "Dotknij kapliczki i wykorzystaj miejsce na zaklęcie 1. lub wyższego poziomu."
+                "Zrób test Charyzmy ({@skill Performance}) {@dc 14}, używając instrumentu w promieniu 5 stóp od świątyni, wykonując piosenkę poświęconą Oghmie.",
+                "Dotknij kapliczki i wykorzystaj miejsce zaklęcia 1. lub wyższego poziomu."
               ]
             },
             "Gdy jedna z dwóch opcji zostanie pomyślnie wykonana, kapliczka zaświeci się białym światłem, a wszystkie zombie w okolicy natychmiast ulegną zniszczeniu. {@condition unconscious} stanie przez 24 godziny. Stan ten kończy się wcześniej w przypadku zombie, jeśli otrzyma obrażenia."
@@ -8311,13 +8311,13 @@
       "name": "Świątynia Oghmy",
       "id": "02c",
       "entries": [
-        "Postać, która zbada kapliczkę i odniesie sukces {@dc 10} Inteligencja ({@skill Religion}) test rozpoznaje wizerunek w świątyni jako święty symbol Oghmy, boga wiedzy i patrona bardów i czarodziejów. Jeśli test zakończy się sukcesem na poziomie 3 lub więcej, postać przeczuwa, że ​​ponowne poświęcenie świątyni Oghmie może pomóc w walce z zombie w okolicy.",
+        "Postać, która zbada kapliczkę i wykona udany test Inteligencji ({@skill Religion}) {@dc 10} rozpoznaje wizerunek w świątyni jako święty symbol Oghmy, boga wiedzy i patrona bardów i czarodziejów. Jeśli test zakończy się sukcesem na poziomie 3 lub więcej, postać przeczuwa, że ponowne poświęcenie świątyni Oghmie może pomóc w walce z zombie w okolicy.",
         "Aby ponownie poświęcić świątynię, istota musi najpierw wykonać akcję oczyszczenia jej. Po oczyszczeniu brudu istota może wykonać jedną z poniższych akcji:",
         {
           "type": "list",
           "items": [
-            "Zrób {@dc 14} Charyzma ({@skill Performance}) sprawdź, używając instrumentu w promieniu 5 stóp od świątyni, wykonując piosenkę poświęconą Oghmie.",
-            "Dotknij kapliczki i wykorzystaj miejsce na zaklęcie 1. lub wyższego poziomu."
+            "Zrób test Charyzmy ({@skill Performance}) {@dc 14}, używając instrumentu w promieniu 5 stóp od świątyni, wykonując piosenkę poświęconą Oghmie.",
+            "Dotknij kapliczki i wykorzystaj miejsce zaklęcia 1. lub wyższego poziomu."
           ]
         },
         "Gdy jedna z dwóch opcji zostanie pomyślnie wykonana, kapliczka zaświeci się białym światłem, a wszystkie zombie w okolicy natychmiast ulegną zniszczeniu. {@condition unconscious} stanie przez 24 godziny. Stan ten kończy się wcześniej w przypadku zombie, jeśli otrzyma obrażenia."
@@ -8351,7 +8351,7 @@
             "Dolna część schodów otwiera się na szerokie sanktuarium ze sklepionym sufitem. Kamienne ławki ułożone są w uporządkowanych rzędach. Czarne świece płonące zielonym płomieniem zajmują nisze wzdłuż ścian. Na szczycie ambony w drugim końcu sali stoi postrzępiona rzeźba wychudzonej dłoni z jednym gałką oczną na dłoni."
           ]
         },
-        "Postać, która odniesie sukces na {@dc 11} Inteligencja ({@skill Religion}) test rozpoznaje rzeźbę jako symbol Vecny, potężnego licza i boga tajemnic znanych i budzących strach na wielu światach.",
+        "Postać, która wykona udany test Inteligencji ({@skill Religion}) {@dc 11} rozpoznaje rzeźbę jako symbol Vecny, potężnego licza i boga tajemnic znanych i budzących strach na wielu światach.",
         "Wszelkie głośne dźwięki budzą kultystów z obszaru N13, którzy natychmiast rozpoczynają śledztwo."
       ]
     },
@@ -8374,8 +8374,8 @@
           "name": "Bycie podstępnym",
           "id": "033",
           "entries": [
-            "Aby przejść przez te pomieszczenia bez budzenia kultystów, istota musi odnieść sukces na: {@dc 14} Zręczność ({@skill Stealth}) sprawdzać. W przypadku nieudanej kontroli {@dice 1d4} kultystów się obudziło.",
-            "Kultyści Przebudzenia są wrogo nastawieni, ale łatwo ich zastraszyć. Postać może wykorzystać akcję, aby wykonać: {@dc 12} Charyzma ({@skill Intimidation}) sprawdzać. Po pomyślnym teście wszyscy przebudzeni kultyści, którzy widzą lub słyszą postać, poddają się."
+            "Aby przejść przez te pomieszczenia bez budzenia kultystów, istota musi wykonać udany test Zręczności ({@skill Stealth}) {@dc 14}. W przypadku nieudanej kontroli {@dice 1d4} kultystów się obudziło.",
+            "Kultyści Przebudzenia są wrogo nastawieni, ale łatwo ich zastraszyć. Postać może wykorzystać akcję, aby wykonać: test Charyzmy ({@skill Intimidation}) {@dc 12}. Po pomyślnym teście wszyscy przebudzeni kultyści, którzy widzą lub słyszą postać, poddają się."
           ]
         },
         {
@@ -8383,7 +8383,7 @@
           "name": "Przesłuchiwanie kultystów",
           "id": "034",
           "entries": [
-            "Postacie mogą próbować uzyskać więcej informacji od schwytanych kultystów, wykonując tzw {@dc 10} Charyzma ({@skill Intimidation} Lub {@skill Persuasion}) sprawdzać. Po pomyślnym teście postać dowiaduje się jednej z następujących informacji:",
+            "Postacie mogą próbować uzyskać więcej informacji od schwytanych kultystów, wykonując tzw test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 10}. Po pomyślnym teście postać dowiaduje się jednej z następujących informacji:",
             {
               "type": "list",
               "style": "list-hang-notitle",
@@ -8391,7 +8391,7 @@
                 {
                   "type": "item",
                   "name": "Przywódca Kultu",
-                  "entry": "Przywódcą kultu jest Zalryr, który przeprowadza profanacyjny eksperyment w komnacie rytualnej ({@area area N15|039|x}). Celem Zalryra jest \"wyciąganie tajemnic z głębin śmiertelnej duszy\"."
+                  "entry": "Przywódcą kultu jest Zalryr, który przeprowadza profanacyjny eksperyment w komnacie rytualnej ({@area obszar N15|039|x}). Celem Zalryra jest \"wyciąganie tajemnic z głębin śmiertelnej duszy\"."
                 },
                 {
                   "type": "item",
@@ -8401,7 +8401,7 @@
                 {
                   "type": "item",
                   "name": "Los Delvina",
-                  "entry": "Zalryr niedawno odkrył obecność szpiega. Szpiega tego wypędzono z katakumb i zamordowano za swoje przestępstwo. Opis szpiega sporządzony przez kultystów potwierdza, że ​​był to Delvin Fearnehart."
+                  "entry": "Zalryr niedawno odkrył obecność szpiega. Szpiega tego wypędzono z katakumb i zamordowano za swoje przestępstwo. Opis szpiega sporządzony przez kultystów potwierdza, że był to Delvin Fearnehart."
                 }
               ]
             }
@@ -8412,7 +8412,7 @@
           "name": "Skarb",
           "id": "035",
           "entries": [
-            "Postać, która przeszukuje te pokoje i odnosi sukcesy {@dc 12} Inteligencja ({@skill Investigation}) podczas sprawdzania znajdują się dwie szare szaty kultystów i trzy jaskrawe pierścienie wysadzane klejnotami, warte 10 sz każdy. Jeśli test zakończy się sukcesem i wyniesie 3 lub więcej, postać również znajdzie {@item Hat of Disguise} schowany pod jednym z nieużywanych łóżeczek."
+            "Postać, która przeszukuje te pokoje i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 12} podczas sprawdzania znajdują się dwie szare szaty kultystów i trzy jaskrawe pierścienie wysadzane klejnotami, warte 10 sz każdy. Jeśli test zakończy się sukcesem i wyniesie 3 lub więcej, postać również znajdzie {@item Hat of Disguise} schowany pod jednym z nieużywanych łóżeczek."
           ]
         }
       ]
@@ -8422,8 +8422,8 @@
       "name": "Bycie podstępnym",
       "id": "033",
       "entries": [
-        "Aby przejść przez te pomieszczenia bez budzenia kultystów, istota musi odnieść sukces na: {@dc 14} Zręczność ({@skill Stealth}) sprawdzać. W przypadku nieudanej kontroli {@dice 1d4} kultystów się obudziło.",
-        "Kultyści Przebudzenia są wrogo nastawieni, ale łatwo ich zastraszyć. Postać może wykorzystać akcję, aby wykonać: {@dc 12} Charyzma ({@skill Intimidation}) sprawdzać. Po pomyślnym teście wszyscy przebudzeni kultyści, którzy widzą lub słyszą postać, poddają się."
+        "Aby przejść przez te pomieszczenia bez budzenia kultystów, istota musi wykonać udany test Zręczności ({@skill Stealth}) {@dc 14}. W przypadku nieudanej kontroli {@dice 1d4} kultystów się obudziło.",
+        "Kultyści Przebudzenia są wrogo nastawieni, ale łatwo ich zastraszyć. Postać może wykorzystać akcję, aby wykonać: test Charyzmy ({@skill Intimidation}) {@dc 12}. Po pomyślnym teście wszyscy przebudzeni kultyści, którzy widzą lub słyszą postać, poddają się."
       ]
     },
     "0:034": {
@@ -8431,7 +8431,7 @@
       "name": "Przesłuchiwanie kultystów",
       "id": "034",
       "entries": [
-        "Postacie mogą próbować uzyskać więcej informacji od schwytanych kultystów, wykonując tzw {@dc 10} Charyzma ({@skill Intimidation} Lub {@skill Persuasion}) sprawdzać. Po pomyślnym teście postać dowiaduje się jednej z następujących informacji:",
+        "Postacie mogą próbować uzyskać więcej informacji od schwytanych kultystów, wykonując tzw test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 10}. Po pomyślnym teście postać dowiaduje się jednej z następujących informacji:",
         {
           "type": "list",
           "style": "list-hang-notitle",
@@ -8439,7 +8439,7 @@
             {
               "type": "item",
               "name": "Przywódca Kultu",
-              "entry": "Przywódcą kultu jest Zalryr, który przeprowadza profanacyjny eksperyment w komnacie rytualnej ({@area area N15|039|x}). Celem Zalryra jest \"wyciąganie tajemnic z głębin śmiertelnej duszy\"."
+              "entry": "Przywódcą kultu jest Zalryr, który przeprowadza profanacyjny eksperyment w komnacie rytualnej ({@area obszar N15|039|x}). Celem Zalryra jest \"wyciąganie tajemnic z głębin śmiertelnej duszy\"."
             },
             {
               "type": "item",
@@ -8449,7 +8449,7 @@
             {
               "type": "item",
               "name": "Los Delvina",
-              "entry": "Zalryr niedawno odkrył obecność szpiega. Szpiega tego wypędzono z katakumb i zamordowano za swoje przestępstwo. Opis szpiega sporządzony przez kultystów potwierdza, że ​​był to Delvin Fearnehart."
+              "entry": "Zalryr niedawno odkrył obecność szpiega. Szpiega tego wypędzono z katakumb i zamordowano za swoje przestępstwo. Opis szpiega sporządzony przez kultystów potwierdza, że był to Delvin Fearnehart."
             }
           ]
         }
@@ -8460,7 +8460,7 @@
       "name": "Skarb",
       "id": "035",
       "entries": [
-        "Postać, która przeszukuje te pokoje i odnosi sukcesy {@dc 12} Inteligencja ({@skill Investigation}) podczas sprawdzania znajdują się dwie szare szaty kultystów i trzy jaskrawe pierścienie wysadzane klejnotami, warte 10 sz każdy. Jeśli test zakończy się sukcesem i wyniesie 3 lub więcej, postać również znajdzie {@item Hat of Disguise} schowany pod jednym z nieużywanych łóżeczek."
+        "Postać, która przeszukuje te pokoje i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 12} podczas sprawdzania znajdują się dwie szare szaty kultystów i trzy jaskrawe pierścienie wysadzane klejnotami, warte 10 sz każdy. Jeśli test zakończy się sukcesem i wyniesie 3 lub więcej, postać również znajdzie {@item Hat of Disguise} schowany pod jednym z nieużywanych łóżeczek."
       ]
     },
     "0:036": {
@@ -8483,12 +8483,12 @@
             {
               "type": "item",
               "name": "Eksperymenty kultowe",
-              "entry": "Przywódca sekty, Zalryr, eksperymentuje ze sposobami magicznego wyssania sekretów z duszy jednostki. Wczesne eksperymenty zamieniły ochotników w sterty nekrotycznego osadu, które wrzucono do ścieków ({@area area N9|028|x})."
+              "entry": "Przywódca sekty, Zalryr, eksperymentuje ze sposobami magicznego wyssania sekretów z duszy jednostki. Wczesne eksperymenty zamieniły ochotników w sterty nekrotycznego osadu, które wrzucono do ścieków ({@area obszar N9|028|x})."
             },
             {
               "type": "item",
               "name": "Inni?",
-              "entry": "Tutejsi kultyści to tylko jedna z wielu sekt, które przeniknęły do ​​Neverwinter. Pozostałe sekty wybrały różne obszary katakumb miasta jako swoje kryjówki."
+              "entry": "Tutejsi kultyści to tylko jedna z wielu sekt, które przeniknęły do Neverwinter. Pozostałe sekty wybrały różne obszary katakumb miasta jako swoje kryjówki."
             }
           ]
         },
@@ -8497,9 +8497,9 @@
           "name": "Uwięziona skrytka",
           "id": "038",
           "entries": [
-            "Postać, która sprawdza półki i odnosi sukcesy {@dc 10} Inteligencja ({@skill Investigation}) test znajduje małe hebanowe pudełko. Pudełko jest zamknięte; Klucz ma Zalryr w obszarze N15. Skrzynia może zostać otwarta przez istotę, która odniesie sukces {@dc 13} Zręczność ({@skill Sleight of Hand}) sprawdź za pomocą narzędzi złodziei, w przeciwnym razie uda Ci się je wyważyć {@dc 15} Wytrzymałość ({@skill Athletics}) sprawdzać.",
-            "Pudełko jest uwięzione. Istota, która otwiera pudełko w inny sposób niż za pomocą odpowiedniego klucza, musi wykonać a {@dc 13} Rzut obronny na Kondycję, wykonanie 7 ({@dice 2d6}) obrażenia nekrotyczne przy nieudanym zapisie lub o połowę mniejsze obrażenia przy udanym. Pułapki tej nie można wykryć ani rozbroić.",
-            "W pudełku są dwa {@item Potion of Greater Healing||Mikstury Leczenia (większe)}."
+            "Postać, która sprawdza półki i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 10} znajduje małe hebanowe pudełko. Pudełko jest zamknięte; Klucz ma Zalryr w obszarze N15. Skrzynia może zostać otwarta przez istotę, która wykona udany test Zręczności ({@skill Sleight of Hand}) {@dc 13} za pomocą narzędzi złodziei, w przeciwnym razie uda ci się je wyważyć test Siły ({@skill Athletics}) {@dc 15}.",
+            "Pudełko jest uwięzione. Istota, która otwiera pudełko w inny sposób niż za pomocą odpowiedniego klucza, musi wykonać rzut obronny na Kondycję {@dc 13}, wykonanie 7 ({@dice 2d6}) obrażenia nekrotyczne przy nieudanym zapisie lub o połowę mniejsze obrażenia przy udanym. Pułapki tej nie można wykryć ani rozbroić.",
+            "W pudełku są dwa {@item Potion of Greater Healing||Mikstury Większego Leczenia}."
           ]
         }
       ]
@@ -8509,9 +8509,9 @@
       "name": "Uwięziona skrytka",
       "id": "038",
       "entries": [
-        "Postać, która sprawdza półki i odnosi sukcesy {@dc 10} Inteligencja ({@skill Investigation}) test znajduje małe hebanowe pudełko. Pudełko jest zamknięte; Klucz ma Zalryr w obszarze N15. Skrzynia może zostać otwarta przez istotę, która odniesie sukces {@dc 13} Zręczność ({@skill Sleight of Hand}) sprawdź za pomocą narzędzi złodziei, w przeciwnym razie uda Ci się je wyważyć {@dc 15} Wytrzymałość ({@skill Athletics}) sprawdzać.",
-        "Pudełko jest uwięzione. Istota, która otwiera pudełko w inny sposób niż za pomocą odpowiedniego klucza, musi wykonać a {@dc 13} Rzut obronny na Kondycję, wykonanie 7 ({@dice 2d6}) obrażenia nekrotyczne przy nieudanym zapisie lub o połowę mniejsze obrażenia przy udanym. Pułapki tej nie można wykryć ani rozbroić.",
-        "W pudełku są dwa {@item Potion of Greater Healing||Mikstury Leczenia (większe)}."
+        "Postać, która sprawdza półki i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 10} znajduje małe hebanowe pudełko. Pudełko jest zamknięte; Klucz ma Zalryr w obszarze N15. Skrzynia może zostać otwarta przez istotę, która wykona udany test Zręczności ({@skill Sleight of Hand}) {@dc 13} za pomocą narzędzi złodziei, w przeciwnym razie uda ci się je wyważyć test Siły ({@skill Athletics}) {@dc 15}.",
+        "Pudełko jest uwięzione. Istota, która otwiera pudełko w inny sposób niż za pomocą odpowiedniego klucza, musi wykonać rzut obronny na Kondycję {@dc 13}, wykonanie 7 ({@dice 2d6}) obrażenia nekrotyczne przy nieudanym zapisie lub o połowę mniejsze obrażenia przy udanym. Pułapki tej nie można wykryć ani rozbroić.",
+        "W pudełku są dwa {@item Potion of Greater Healing||Mikstury Większego Leczenia}."
       ]
     },
     "0:039": {
@@ -8544,7 +8544,7 @@
                 "Zjawa przemawia syczącym barytonem. \"Dobre wieści, Zalryr. Chociaż twoje wysiłki były rozczarowujące, przyniosłeś mi nowe... interesujące miejsca\". Zjawa obraca się, aby spojrzeć na każdego z was po kolei. \"Tak, jest tu ogromny potencjał. Obyśmy się jeszcze spotkali, ale do tego czasu mam cię na oku\". Zjawa następnie eksploduje w smugi cienia, przechodząc przez każdego z was z szeptanym krzykiem, zanim zniknie."
               ]
             },
-            "Vecna ​​obdarza każdą postać jednym z dwóch nadprzyrodzonych darów. Niech każdy gracz rzuci kostką, a wynik określi, jaki urok otrzyma jego postać: {@reward Charm of the Creeping Hand|VNotEE} jeśli wynik rzutu kostką jest liczbą nieparzystą lub {@reward Charm of the Eldritch Eye|VNotEE} jeśli wynik rzutu kostką jest liczbą parzystą. Posiadając którykolwiek z uroków, postać ma niezachwiane poczucie, że jest obserwowana. Opisy tych amuletów znajdziesz w następnej sekcji."
+            "Vecna obdarza każdą postać jednym z dwóch nadprzyrodzonych darów. Niech każdy gracz rzuci kostką, a wynik określi, jaki urok otrzyma jego postać: {@reward Charm of the Creeping Hand|VNotEE} jeśli wynik rzutu kostką jest liczbą nieparzystą lub {@reward Charm of the Eldritch Eye|VNotEE} jeśli wynik rzutu kostką jest liczbą parzystą. Posiadając którykolwiek z uroków, postać ma niezachwiane poczucie, że jest obserwowana. Opisy tych amuletów znajdziesz w następnej sekcji."
           ]
         }
       ]
@@ -8563,7 +8563,7 @@
             "Zjawa przemawia syczącym barytonem. \"Dobre wieści, Zalryr. Chociaż twoje wysiłki były rozczarowujące, przyniosłeś mi nowe... interesujące miejsca\". Zjawa obraca się, aby spojrzeć na każdego z was po kolei. \"Tak, jest tu ogromny potencjał. Obyśmy się jeszcze spotkali, ale do tego czasu mam cię na oku\". Zjawa następnie eksploduje w smugi cienia, przechodząc przez każdego z was z szeptanym krzykiem, zanim zniknie."
           ]
         },
-        "Vecna ​​obdarza każdą postać jednym z dwóch nadprzyrodzonych darów. Niech każdy gracz rzuci kostką, a wynik określi, jaki urok otrzyma jego postać: {@reward Charm of the Creeping Hand|VNotEE} jeśli wynik rzutu kostką jest liczbą nieparzystą lub {@reward Charm of the Eldritch Eye|VNotEE} jeśli wynik rzutu kostką jest liczbą parzystą. Posiadając którykolwiek z uroków, postać ma niezachwiane poczucie, że jest obserwowana. Opisy tych amuletów znajdziesz w następnej sekcji."
+        "Vecna obdarza każdą postać jednym z dwóch nadprzyrodzonych darów. Niech każdy gracz rzuci kostką, a wynik określi, jaki urok otrzyma jego postać: {@reward Charm of the Creeping Hand|VNotEE} jeśli wynik rzutu kostką jest liczbą nieparzystą lub {@reward Charm of the Eldritch Eye|VNotEE} jeśli wynik rzutu kostką jest liczbą parzystą. Posiadając którykolwiek z uroków, postać ma niezachwiane poczucie, że jest obserwowana. Opisy tych amuletów znajdziesz w następnej sekcji."
       ]
     },
     "0:03d": {
@@ -8571,7 +8571,7 @@
       "name": "Nadprzyrodzone dary Vecny",
       "id": "03d",
       "entries": [
-        "Vecna ​​jest znany z obdarzania śmiertelników nadprzyrodzonymi darami, które robią na nim wrażenie, niezależnie od ich przynależności. Poniższe amulety to dwa z jego ulubionych.",
+        "Vecna jest znany z obdarzania śmiertelników nadprzyrodzonymi darami, które robią na nim wrażenie, niezależnie od ich przynależności. Poniższe amulety to dwa z jego ulubionych.",
         {
           "type": "list",
           "items": [
