@@ -23,7 +23,7 @@ describe('FumbleDetail', () => {
     expect(
       fumbleHomebrewItems('pl').find((entry) => entry.id === 'starting-flaw-stuttering')
         ?.prerequisite,
-    ).toBe('Cecha rzucania czarów lub Magia Paktu');
+    ).toBe('Cecha rzucania zaklęć lub Magia Paktu');
   });
 
   it('renders class progression, features, and subclasses', () => {
@@ -73,7 +73,7 @@ describe('FumbleDetail', () => {
 
     expect(
       screen
-        .getAllByRole('link', { name: 'skupienia rzucającego zaklęcia' })
+        .getAllByRole('link', { name: 'ogniska magicznego rzucającego zaklęcia' })
         .every(
           (link) => link.getAttribute('href') === '/compendium/rules/spellcasting-focus/',
         ),

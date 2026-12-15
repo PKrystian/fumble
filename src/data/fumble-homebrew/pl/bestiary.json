@@ -7,21 +7,21 @@
     "ac": "11 + poziom zaklęcia",
     "hp": "20 (tylko Powietrze) albo 30 (tylko Ląd i Woda) + 10 za każdy poziom zaklęcia powyżej 3",
     "speed": "30 stóp; Wspinaczka 30 stóp (tylko Ląd); Latanie 40 stóp (tylko Powietrze); Pływanie 30 stóp (tylko Woda)",
-    "skills": "Skradanie się +1 + PB, Przetrwanie +2 + PB",
-    "senses": "Ciemnowidzenie 60 stóp, bierna Percepcja 12",
+    "skills": "Skradanie się +1 + PB, Sztuka przetrwania +2 + PB",
+    "senses": "Ciemnowidzenie 60 stóp, pasywna percepcja 12",
     "languages": "Rozumie języki, którymi władasz",
-    "crDisplay": "Brak (PD 0; PB równa się twojej premii z biegłości)",
+    "crDisplay": "Brak (PD 0; PB równa się twojej premii biegłości)",
     "traits": [
       {
         "name": "Sprytny Sprzymierzeniec",
         "entries": [
-          "Łowca ma {@variantrule Advantage|XPHB} w rzutach na atak przeciwko istocie, która ma stan {@condition Frightened|XPHB}, {@condition Grappled|XPHB} albo {@condition Incapacitated|XPHB}, albo jest pod wpływem nałożonej przez ciebie klątwy lub zaklęcia klątwy rzuconego przez ciebie."
+          "Łowca ma {@variantrule Advantage|XPHB} w rzutach ataku przeciwko istocie, która ma stan {@condition Frightened|XPHB}, {@condition Grappled|XPHB} albo {@condition Incapacitated|XPHB}, albo jest pod wpływem nałożonej przez ciebie klątwy lub zaklęcia klątwy rzuconego przez ciebie."
         ]
       },
       {
         "name": "Pożeracz Klątw",
         "entries": [
-          "Raz na turę, gdy łowca zada obrażenia istocie będącej pod wpływem nałożonej przez ciebie klątwy albo zaklęcia klątwy rzuconego przez ciebie, odzyskuje PW równe twojej premii z biegłości."
+          "Raz na turę, gdy łowca zada obrażenia istocie będącej pod wpływem nałożonej przez ciebie klątwy albo zaklęcia klątwy rzuconego przez ciebie, odzyskuje PW równe twojej premii biegłości."
         ]
       },
       {
@@ -68,20 +68,20 @@
   },
   "chronopath-expert": {
     "name": "Ekspert Chronopata",
-    "subtitle": "Humanoidalny (Talent), stopień wyzwania 8",
+    "subtitle": "Humanoidalny (Talent), skala wyzwania 8",
     "size": "Średni",
     "creatureType": "Humanoidalny (Talent)",
-    "alignment": "Dowolne nastawienie",
+    "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +7, Mądrość +4",
-    "skills": "Arkana +7, Historia +7",
+    "skills": "Wiedza tajemna +7, Historia +7",
     "vulnerabilities": "",
     "resistances": "",
     "immunities": "",
     "conditionImmunities": "oczarowany; przestraszony",
-    "senses": "Percepcja bierna 11",
+    "senses": "Pasywna percepcja 11",
     "languages": "dowolne cztery języki",
-    "crDisplay": "8 (3900 XP; PB +3)",
+    "crDisplay": "8 (PD 3900; PB +3)",
     "habitat": "",
     "treasure": "",
     "traits": [
@@ -107,7 +107,7 @@
       {
         "name": "Psioniczny pocisk (moc 1. kręgu)",
         "entries": [
-          "{@atk rp} +7 do trafienia, zasięg 30 metrów, jeden cel. {@h}10 ({@damage 3d6}) powoduje obrażenia od mocy i jeśli cel jest duży lub mniejszy, zostaje odepchnięty na odległość 5 stóp od chronopaty."
+          "{@atk rp} +7 do trafienia, zasięg 120 stóp, jeden cel. {@h}10 ({@damage 3d6}) powoduje obrażenia od mocy i jeśli cel jest duży lub mniejszy, zostaje odepchnięty na odległość 5 stóp od chronopaty."
         ]
       },
       {
@@ -120,7 +120,7 @@
       {
         "name": "Śmierć świadka (3/dzień; moc 5. kręgu)",
         "entries": [
-          "Chronopata wybiera maksymalnie trzy stworzenia, które widzi w promieniu 30 stóp od siebie, a każde z nich musi wykonać rzut obronny na Mądrość {@dc 15}. W przypadku nieudanego rzutu obronnego cel otrzymuje 36 ({@damage 8d8}) obrażeń psychicznych i na 1 minutę staje się {@condition frightened} chronopaty. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie jest to {@condition frightened}."
+          "Chronopata wybiera maksymalnie trzy stworzenia, które widzi w promieniu 30 stóp od siebie, a każde z nich musi wykonać rzut obronny na Mądrość {@dc 15}. W przypadku nieudanego rzutu obronnego cel otrzymuje 36 ({@damage 8d8}) obrażeń psychicznych i na 1 minutę staje się {@condition frightened||przestraszonym} chronopaty. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie jest to {@condition frightened}."
         ]
       }
     ],
@@ -147,20 +147,20 @@
   },
   "chronopath-master": {
     "name": "Mistrz Chronopata",
-    "subtitle": "Humanoidalny (Talent), stopień wyzwania 12",
+    "subtitle": "Humanoidalny (Talent), skala wyzwania 12",
     "size": "Średni",
     "creatureType": "Humanoidalny (Talent)",
-    "alignment": "Dowolne nastawienie",
+    "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +9, Mądrość +5",
-    "skills": "Arkana +9, Historia +9",
+    "skills": "Wiedza tajemna +9, Historia +9",
     "vulnerabilities": "",
     "resistances": "psychiczny",
     "immunities": "",
     "conditionImmunities": "oczarowany; przestraszony",
-    "senses": "Percepcja bierna 11",
+    "senses": "Pasywna percepcja 11",
     "languages": "dowolne pięć języków",
-    "crDisplay": "12 (XP 8400; PB +4)",
+    "crDisplay": "12 (PD 8400; PB +4)",
     "habitat": "",
     "treasure": "",
     "traits": [
@@ -186,7 +186,7 @@
       {
         "name": "Psioniczny pocisk (moc 1. kręgu)",
         "entries": [
-          "{@atk rp} +9 do trafienia, zasięg 30 metrów, jeden cel. {@h}14 ({@damage 4d6}) powoduje obrażenia od mocy i jeśli cel jest duży lub mniejszy, zostaje odepchnięty na odległość 5 stóp od chronopaty."
+          "{@atk rp} +9 do trafienia, zasięg 120 stóp, jeden cel. {@h}14 ({@damage 4d6}) powoduje obrażenia od mocy i jeśli cel jest duży lub mniejszy, zostaje odepchnięty na odległość 5 stóp od chronopaty."
         ]
       },
       {
@@ -199,13 +199,13 @@
       {
         "name": "Śmierć świadka (3/dzień; moc 5. kręgu)",
         "entries": [
-          "Chronopata wybiera maksymalnie trzy stworzenia, które widzi w promieniu 30 stóp od siebie, a każde z nich musi wykonać rzut obronny na Mądrość {@dc 17}. W przypadku nieudanego rzutu obronnego cel otrzymuje 36 ({@damage 8d8}) obrażeń psychicznych i na 1 minutę staje się {@condition frightened} chronopaty. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie jest to {@condition frightened}."
+          "Chronopata wybiera maksymalnie trzy stworzenia, które widzi w promieniu 30 stóp od siebie, a każde z nich musi wykonać rzut obronny na Mądrość {@dc 17}. W przypadku nieudanego rzutu obronnego cel otrzymuje 36 ({@damage 8d8}) obrażeń psychicznych i na 1 minutę staje się {@condition frightened||przestraszonym} chronopaty. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie jest to {@condition frightened}."
         ]
       },
       {
         "name": "Sojusznik Czasu (1/dzień; Moc 6. kręgu; Koncentracja)",
         "entries": [
-          "Chronopata zmienia czas w sześcianie o boku 40 stóp w odległości 30 metrów od nich. Ilekroć stworzenie rozpoczyna swoją turę w kostce, chronopata wybiera jeden z następujących efektów:",
+          "Chronopata zmienia czas w sześcianie o boku 40 stóp w odległości 120 stóp od nich. Ilekroć stworzenie rozpoczyna swoją turę w kostce, chronopata wybiera jeden z następujących efektów:",
           {
             "type": "list",
             "style": "list-hang-notitle",
@@ -221,7 +221,7 @@
                 "type": "item",
                 "name": "Zmniejszać prędkość",
                 "entries": [
-                  "Cel musi odnieść sukces w rzucie obronnym na Mądrość {@dc 17}, w przeciwnym razie do początku swojej następnej tury otrzyma następujące efekty: jego prędkość spada o połowę, ma karę -2 do KP, ma gorszą sytuację w rzutach obronnych na Zręczność i nie może używać reakcji. Dodatkowo, istota może wykonać akcję lub akcję dodatkową w swojej bieżącej turze, ale nie obie, i nie może wykonać więcej niż jednego ataku, niezależnie od cech lub magicznych przedmiotów."
+                  "Cel musi zdać rzut obronny na Mądrość {@dc 17}, w przeciwnym razie do początku swojej następnej tury otrzyma następujące efekty: jego prędkość spada o połowę, ma karę -2 do KP, ma gorszą sytuację w rzutach obronnych na Zręczność i nie może używać reakcji. Dodatkowo, istota może wykonać akcję lub akcję dodatkową w swojej bieżącej turze, ale nie obie, i nie może wykonać więcej niż jednego ataku, niezależnie od cech lub magicznych przedmiotów."
                 ]
               }
             ]
@@ -252,20 +252,20 @@
   },
   "chronopath-talent": {
     "name": "Talent Chronopaty",
-    "subtitle": "Humanoidalny (Talent), stopień wyzwania 4",
+    "subtitle": "Humanoidalny (Talent), skala wyzwania 4",
     "size": "Średni",
     "creatureType": "Humanoidalny (Talent)",
-    "alignment": "Dowolne nastawienie",
+    "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +5, Mądrość +3",
-    "skills": "Arkana +5, Historia +5",
+    "skills": "Wiedza tajemna +5, Historia +5",
     "vulnerabilities": "",
     "resistances": "",
     "immunities": "",
     "conditionImmunities": "",
-    "senses": "Percepcja bierna 11",
+    "senses": "Pasywna percepcja 11",
     "languages": "dowolne trzy języki",
-    "crDisplay": "4 (XP 1100; PB +2)",
+    "crDisplay": "4 (PD 1100; PB +2)",
     "habitat": "",
     "treasure": "",
     "traits": [],
@@ -284,7 +284,7 @@
       {
         "name": "Psioniczny pocisk (moc 1. kręgu)",
         "entries": [
-          "{@atk rp} +5 do trafienia, zasięg 30 metrów, jeden cel. {@h}10 ({@damage 3d6}) powoduje obrażenia od mocy i jeśli cel jest duży lub mniejszy, zostaje odepchnięty na odległość 5 stóp od chronopaty."
+          "{@atk rp} +5 do trafienia, zasięg 120 stóp, jeden cel. {@h}10 ({@damage 3d6}) powoduje obrażenia od mocy i jeśli cel jest duży lub mniejszy, zostaje odepchnięty na odległość 5 stóp od chronopaty."
         ]
       },
       {
@@ -317,20 +317,20 @@
   },
   "maverick-expert": {
     "name": "Ekspert Mavericka",
-    "subtitle": "Humanoidalny (Talent), stopień wyzwania 8",
+    "subtitle": "Humanoidalny (Talent), skala wyzwania 8",
     "size": "Średni",
     "creatureType": "Humanoidalny (Talent)",
-    "alignment": "Dowolne nastawienie",
+    "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +7, Mądrość +4",
-    "skills": "Arkana +7, Wnikliwość +4",
+    "skills": "Wiedza tajemna +7, Intuicja +4",
     "vulnerabilities": "",
     "resistances": "",
     "immunities": "",
     "conditionImmunities": "oczarowany; przestraszony",
-    "senses": "Percepcja bierna 11",
+    "senses": "Pasywna percepcja 11",
     "languages": "dowolne cztery języki",
-    "crDisplay": "8 (3900 XP; PB +3)",
+    "crDisplay": "8 (PD 3900; PB +3)",
     "habitat": "",
     "treasure": "",
     "traits": [
@@ -356,19 +356,19 @@
       {
         "name": "Psychiczne dźgnięcie (moc 1. kręgu)",
         "entries": [
-          "Jedno stworzenie, które indywidualista widzi w promieniu 30 metrów od niego, musi wykonać pomyślny rzut obronny na Inteligencję {@dc 15} lub otrzymać 20 ({@damage 3d10 + 4}) obrażeń psychicznych."
+          "Jedno stworzenie, które indywidualista widzi w promieniu 120 stóp od niego, musi wykonać pomyślny rzut obronny na Inteligencję {@dc 15} lub otrzymać 20 ({@damage 3d10 + 4}) obrażeń psychicznych."
         ]
       },
       {
         "name": "Rozszarpanie (3/dzień; moc 4. kręgu)",
         "entries": [
-          "Indywidualista wystrzeliwuje 5-metrowy stożek czystej energii psionicznej. Każda istota na obszarze musi wykonać rzut obronny na Inteligencję {@dc 15}, zadając 21 ({@damage 6d6}) obrażeń psychicznych przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
+          "Indywidualista wystrzeliwuje 15-stopowy stożek czystej energii psionicznej. Każda istota na obszarze musi wykonać rzut obronny na Inteligencję {@dc 15}, zadając 21 ({@damage 6d6}) obrażeń psychicznych przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
       },
       {
         "name": "Ikona Strachu (1/dzień; Moc 3. kręgu; Koncentracja)",
         "entries": [
-          "Indywidualista wybiera jedno stworzenie, które widzi w promieniu 30 metrów od siebie. Każde wybrane przez indywidualistę stworzenie w promieniu 30 stóp od celu musi odnieść sukces w rzucie obronnym na Mądrość {@dc 15} lub być {@condition frightened} celu przez 1 minutę (końce rzutu obronnego na koniec tury)."
+          "Indywidualista wybiera jedno stworzenie, które widzi w promieniu 120 stóp od siebie. Każde wybrane przez indywidualistę stworzenie w promieniu 30 stóp od celu musi zdać rzut obronny na Mądrość {@dc 15} lub być {@condition frightened} celu przez 1 minutę (końce rzutu obronnego na koniec tury)."
         ]
       },
       {
@@ -394,20 +394,20 @@
   },
   "maverick-master": {
     "name": "Mistrz Mavericka",
-    "subtitle": "Humanoidalny (Talent), stopień wyzwania 12",
+    "subtitle": "Humanoidalny (Talent), skala wyzwania 12",
     "size": "Średni",
     "creatureType": "Humanoidalny (Talent)",
-    "alignment": "Dowolne nastawienie",
+    "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +9, Mądrość +5",
-    "skills": "Arkana +9, Wnikliwość +5",
+    "skills": "Wiedza tajemna +9, Intuicja +5",
     "vulnerabilities": "",
     "resistances": "psychiczny",
     "immunities": "",
     "conditionImmunities": "oczarowany; przestraszony",
-    "senses": "Percepcja bierna 11",
+    "senses": "Pasywna percepcja 11",
     "languages": "dowolne pięć języków",
-    "crDisplay": "12 (XP 8400; PB +4)",
+    "crDisplay": "12 (PD 8400; PB +4)",
     "habitat": "",
     "treasure": "",
     "traits": [
@@ -439,13 +439,13 @@
       {
         "name": "Psychiczne dźgnięcie (moc 1. kręgu)",
         "entries": [
-          "Jedno stworzenie, które indywidualista widzi w promieniu 30 metrów od niego, musi wykonać rzut obronny na Inteligencję {@dc 17} lub otrzymać 27 ({@damage 4d10 + 5}) obrażeń psychicznych."
+          "Jedno stworzenie, które indywidualista widzi w promieniu 120 stóp od niego, musi wykonać rzut obronny na Inteligencję {@dc 17} lub otrzymać 27 ({@damage 4d10 + 5}) obrażeń psychicznych."
         ]
       },
       {
         "name": "Rozszarpanie (3/dzień; moc 5. kręgu)",
         "entries": [
-          "Indywidualista wystrzeliwuje 5-metrowy stożek czystej energii psionicznej. Każda istota na obszarze musi wykonać rzut obronny na Inteligencję {@dc 17}, zadając 28 ({@damage 8d6}) obrażeń psychicznych przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
+          "Indywidualista wystrzeliwuje 15-stopowy stożek czystej energii psionicznej. Każda istota na obszarze musi wykonać rzut obronny na Inteligencję {@dc 17}, zadając 28 ({@damage 8d6}) obrażeń psychicznych przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
       },
       {
@@ -457,7 +457,7 @@
       {
         "name": "Ikona Strachu (1/dzień; Moc 3. kręgu; Koncentracja)",
         "entries": [
-          "Indywidualista wybiera jedno stworzenie, które widzi w promieniu 30 metrów od siebie. Każde wybrane przez indywidualistę stworzenie w promieniu 30 stóp od celu musi odnieść sukces w rzucie obronnym na Mądrość {@dc 17} lub być {@condition frightened} celu przez 1 minutę (końce rzutu obronnego na koniec tury)."
+          "Indywidualista wybiera jedno stworzenie, które widzi w promieniu 120 stóp od siebie. Każde wybrane przez indywidualistę stworzenie w promieniu 30 stóp od celu musi zdać rzut obronny na Mądrość {@dc 17} lub być {@condition frightened} celu przez 1 minutę (końce rzutu obronnego na koniec tury)."
         ]
       }
     ],
@@ -477,20 +477,20 @@
   },
   "maverick-talent": {
     "name": "Talent Mavericka",
-    "subtitle": "Humanoidalny (Talent), stopień wyzwania 4",
+    "subtitle": "Humanoidalny (Talent), skala wyzwania 4",
     "size": "Średni",
     "creatureType": "Humanoidalny (Talent)",
-    "alignment": "Dowolne nastawienie",
+    "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +5, Mądrość +3",
-    "skills": "Arkana +5, Wnikliwość +3",
+    "skills": "Wiedza tajemna +5, Intuicja +3",
     "vulnerabilities": "",
     "resistances": "",
     "immunities": "",
     "conditionImmunities": "",
-    "senses": "Percepcja bierna 11",
+    "senses": "Pasywna percepcja 11",
     "languages": "dowolne trzy języki",
-    "crDisplay": "4 (XP 1100; PB +2)",
+    "crDisplay": "4 (PD 1100; PB +2)",
     "habitat": "",
     "treasure": "",
     "traits": [],
@@ -509,19 +509,19 @@
       {
         "name": "Psychiczne dźgnięcie (moc 1. kręgu)",
         "entries": [
-          "Jedno stworzenie, które indywidualista widzi w promieniu 30 metrów od niego, musi wykonać rzut obronny na Inteligencję {@dc 13} lub otrzymać 19 ({@damage 3d10 + 3}) obrażeń psychicznych."
+          "Jedno stworzenie, które indywidualista widzi w promieniu 120 stóp od niego, musi wykonać rzut obronny na Inteligencję {@dc 13} lub otrzymać 19 ({@damage 3d10 + 3}) obrażeń psychicznych."
         ]
       },
       {
         "name": "Rozszarpanie (3/dzień; moc 3. kręgu)",
         "entries": [
-          "Indywidualista wystrzeliwuje 5-metrowy stożek czystej energii psionicznej. Każda istota na obszarze musi wykonać rzut obronny na Inteligencję {@dc 13}, zadając 14 ({@damage 4d6}) obrażeń psychicznych przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
+          "Indywidualista wystrzeliwuje 15-stopowy stożek czystej energii psionicznej. Każda istota na obszarze musi wykonać rzut obronny na Inteligencję {@dc 13}, zadając 14 ({@damage 4d6}) obrażeń psychicznych przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
       },
       {
         "name": "Ikona Strachu (1/dzień; Moc 3. kręgu; Koncentracja)",
         "entries": [
-          "Indywidualista wybiera jedno stworzenie, które widzi w promieniu 30 metrów od siebie. Każde wybrane przez indywidualistę stworzenie w promieniu 30 stóp od celu musi odnieść sukces w rzucie obronnym na Mądrość {@dc 13} lub być {@condition frightened} celu przez 1 minutę (końce rzutu obronnego na koniec tury)."
+          "Indywidualista wybiera jedno stworzenie, które widzi w promieniu 120 stóp od siebie. Każde wybrane przez indywidualistę stworzenie w promieniu 30 stóp od celu musi zdać rzut obronny na Mądrość {@dc 13} lub być {@condition frightened} celu przez 1 minutę (końce rzutu obronnego na koniec tury)."
         ]
       }
     ],
@@ -541,20 +541,20 @@
   },
   "metamorph-expert": {
     "name": "Ekspert Metamorfozy",
-    "subtitle": "Humanoidalny (Talent), stopień wyzwania 8",
+    "subtitle": "Humanoidalny (Talent), skala wyzwania 8",
     "size": "Średni",
     "creatureType": "Humanoidalny (Talent)",
-    "alignment": "Dowolne nastawienie",
+    "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +7, Mądrość +3",
-    "skills": "Arkana +7, Percepcja +6",
+    "skills": "Wiedza tajemna +7, Percepcja +6",
     "vulnerabilities": "",
     "resistances": "",
     "immunities": "",
     "conditionImmunities": "oczarowany; przestraszony",
-    "senses": "Percepcja bierna 16",
+    "senses": "Pasywna percepcja 16",
     "languages": "dowolne cztery języki",
-    "crDisplay": "8 (3900 XP; PB +3)",
+    "crDisplay": "8 (PD 3900; PB +3)",
     "habitat": "",
     "treasure": "",
     "traits": [],
@@ -579,19 +579,19 @@
       {
         "name": "Sztylet",
         "entries": [
-          "{@atk mw,rw} +5 do trafienia, osiągnięcia zasięgu 5 stóp lub zasięgu 20/60 stóp, jeden cel. {@h}4 ({@damage 1d4 + 2}) uszkodzenie kłute."
+          "{@atk mw,rw} +5 do trafienia, osiągnięcia zasięgu 5 stóp lub zasięgu 20/60 stóp, jeden cel. {@h}4 ({@damage 1d4 + 2}) obrażenia kłute."
         ]
       },
       {
         "name": "Psioniczny pocisk (moc 1. kręgu)",
         "entries": [
-          "{@atk rp} +7 do trafienia, zasięg 30 metrów, jeden cel. {@h}10 ({@damage 3d6}) obrażenia od mocy, a jeśli cel jest duży lub mniejszy, zostaje odepchnięty na 5 stóp od metamorfy."
+          "{@atk rp} +7 do trafienia, zasięg 120 stóp, jeden cel. {@h}10 ({@damage 3d6}) obrażeń od mocy, a jeśli cel jest duży lub mniejszy, zostaje odepchnięty na 5 stóp od metamorfy."
         ]
       },
       {
         "name": "Promienne spojrzenie (3/dzień; moc 4. kręgu)",
         "entries": [
-          "Metamorfa uwalnia obrzydliwy promień mocy w stronę istoty, którą widzą w promieniu 30 metrów od siebie. Cel musi wykonać rzut obronny na Kondycję {@dc 15}, zadając 27 ({@damage 5d10}) obrażeń od mocy przy nieudanym rzucie lub połowę mniej przy udanym rzucie. W przypadku nieudanego rzutu obronnego, cel podlega także wybranemu przez metamorfę jednemu z poniższych efektów przez 1 minutę (obrona kończy się na koniec tury):",
+          "Metamorfa uwalnia obrzydliwy promień mocy w stronę istoty, którą widzą w promieniu 120 stóp od siebie. Cel musi wykonać rzut obronny na Kondycję {@dc 15}, zadając 27 ({@damage 5d10}) obrażeń od mocy przy nieudanym rzucie lub połowę mniej przy udanym rzucie. W przypadku nieudanego rzutu obronnego, cel podlega także wybranemu przez metamorfę jednemu z poniższych efektów przez 1 minutę (obrona kończy się na koniec tury):",
           {
             "type": "list",
             "items": [
@@ -605,7 +605,7 @@
       {
         "name": "Rozszarpanie (3/dzień; moc 4. kręgu)",
         "entries": [
-          "Metamorfa wystrzeliwuje 5-metrowy stożek czystej energii psionicznej. Każda istota na obszarze musi wykonać rzut obronny na Inteligencję {@dc 15}, zadając 21 ({@damage 6d6}) obrażeń psychicznych przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
+          "Metamorfa wystrzeliwuje 15-stopowy stożek czystej energii psionicznej. Każda istota na obszarze musi wykonać rzut obronny na Inteligencję {@dc 15}, zadając 21 ({@damage 6d6}) obrażeń psychicznych przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
       },
       {
@@ -631,20 +631,20 @@
   },
   "metamorph-master": {
     "name": "Mistrz Metamorfów",
-    "subtitle": "Humanoidalny (Talent), stopień wyzwania 12",
+    "subtitle": "Humanoidalny (Talent), skala wyzwania 12",
     "size": "Średni",
     "creatureType": "Humanoidalny (Talent)",
-    "alignment": "Dowolne nastawienie",
+    "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +9, Mądrość +4",
-    "skills": "Arkana +9, Percepcja +8",
+    "skills": "Wiedza tajemna +9, Percepcja +8",
     "vulnerabilities": "",
     "resistances": "psychiczny",
     "immunities": "",
     "conditionImmunities": "oczarowany; przestraszony",
-    "senses": "Percepcja bierna 18",
+    "senses": "Pasywna percepcja 18",
     "languages": "dowolne pięć języków",
-    "crDisplay": "12 (XP 8400; PB +4)",
+    "crDisplay": "12 (PD 8400; PB +4)",
     "habitat": "",
     "treasure": "",
     "traits": [],
@@ -669,19 +669,19 @@
       {
         "name": "Sztylet",
         "entries": [
-          "{@atk mw,rw} +7 do trafienia, osiągnięcia zasięgu 5 stóp lub zasięgu 20/60 stóp, jeden cel. {@h}5 ({@damage 1d4 + 3}) uszkodzenie kłute."
+          "{@atk mw,rw} +7 do trafienia, osiągnięcia zasięgu 5 stóp lub zasięgu 20/60 stóp, jeden cel. {@h}5 ({@damage 1d4 + 3}) obrażeń kłutych."
         ]
       },
       {
         "name": "Psioniczny pocisk (moc 1. kręgu)",
         "entries": [
-          "{@atk rp} +9 do trafienia, zasięg 30 metrów, jeden cel. {@h}14 ({@damage 4d6}) obrażenia od mocy, a jeśli cel jest duży lub mniejszy, zostaje odepchnięty na 5 stóp od metamorfy."
+          "{@atk rp} +9 do trafienia, zasięg 120 stóp, jeden cel. {@h}14 ({@damage 4d6}) obrażeń od mocy, a jeśli cel jest duży lub mniejszy, zostaje odepchnięty na 5 stóp od metamorfy."
         ]
       },
       {
         "name": "Promienne spojrzenie (3/dzień; moc 5. kręgu)",
         "entries": [
-          "Metamorfa uwalnia obrzydliwy promień mocy w stronę istoty, którą widzą w promieniu 30 metrów od siebie. Cel musi wykonać rzut obronny na Kondycję {@dc 17}, zadając 38 ({@damage 7d10}) obrażeń od mocy przy nieudanym rzucie lub połowę mniej przy udanym rzucie. W przypadku nieudanego rzutu obronnego, cel podlega także wybranemu przez metamorfę jednemu z poniższych efektów przez 1 minutę (obrona kończy się na koniec tury):",
+          "Metamorfa uwalnia obrzydliwy promień mocy w stronę istoty, którą widzą w promieniu 120 stóp od siebie. Cel musi wykonać rzut obronny na Kondycję {@dc 17}, zadając 38 ({@damage 7d10}) obrażeń od mocy przy nieudanym rzucie lub połowę mniej przy udanym rzucie. W przypadku nieudanego rzutu obronnego, cel podlega także wybranemu przez metamorfę jednemu z poniższych efektów przez 1 minutę (obrona kończy się na koniec tury):",
           {
             "type": "list",
             "items": [
@@ -695,7 +695,7 @@
       {
         "name": "Rozszarpanie (3/dzień; moc 5. kręgu)",
         "entries": [
-          "Metamorfa wystrzeliwuje 5-metrowy stożek czystej energii psionicznej. Każda istota na obszarze musi wykonać rzut obronny na Inteligencję {@dc 17}, zadając 28 ({@damage 8d6}) obrażeń psychicznych przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
+          "Metamorfa wystrzeliwuje 15-stopowy stożek czystej energii psionicznej. Każda istota na obszarze musi wykonać rzut obronny na Inteligencję {@dc 17}, zadając 28 ({@damage 8d6}) obrażeń psychicznych przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
       },
       {
@@ -736,20 +736,20 @@
   },
   "metamorph-talent": {
     "name": "Talent Metamorfozy",
-    "subtitle": "Humanoidalny (Talent), stopień wyzwania 4",
+    "subtitle": "Humanoidalny (Talent), skala wyzwania 4",
     "size": "Średni",
     "creatureType": "Humanoidalny (Talent)",
-    "alignment": "Dowolne nastawienie",
+    "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +5, Mądrość +2",
-    "skills": "Arkana +5, Percepcja +4",
+    "skills": "Wiedza tajemna +5, Percepcja +4",
     "vulnerabilities": "",
     "resistances": "",
     "immunities": "",
     "conditionImmunities": "",
-    "senses": "Percepcja bierna 14",
+    "senses": "Pasywna percepcja 14",
     "languages": "dowolne trzy języki",
-    "crDisplay": "4 (XP 1100; PB +2)",
+    "crDisplay": "4 (PD 1100; PB +2)",
     "habitat": "",
     "treasure": "",
     "traits": [],
@@ -774,19 +774,19 @@
       {
         "name": "Sztylet",
         "entries": [
-          "{@atk mw,rw} +3 do trafienia, osiągnięcia zasięgu 5 stóp lub zasięgu 20/60 stóp, jeden cel. {@h}3 ({@damage 1d4 + 1}) uszkodzenie kłute."
+          "{@atk mw,rw} +3 do trafienia, osiągnięcia zasięgu 5 stóp lub zasięgu 20/60 stóp, jeden cel. {@h}3 ({@damage 1d4 + 1}) obrażenia kłute."
         ]
       },
       {
         "name": "Psioniczny pocisk (moc 1. kręgu)",
         "entries": [
-          "{@atk rp} +5 do trafienia, zasięg 30 metrów, jeden cel. {@h}10 ({@damage 3d6}) obrażenia od mocy, a jeśli cel jest duży lub mniejszy, zostaje odepchnięty na 5 stóp od metamorfy."
+          "{@atk rp} +5 do trafienia, zasięg 120 stóp, jeden cel. {@h}10 ({@damage 3d6}) obrażeń od mocy, a jeśli cel jest duży lub mniejszy, zostaje odepchnięty na 5 stóp od metamorfy."
         ]
       },
       {
         "name": "Promienne spojrzenie (3/dzień; moc 3. kręgu)",
         "entries": [
-          "Metamorfa uwalnia obrzydliwy promień mocy w stronę istoty, którą widzą w promieniu 30 metrów od siebie. Cel musi wykonać rzut obronny na Kondycję {@dc 13}, zadając 16 ({@damage 3d10}) obrażeń od mocy przy nieudanym rzucie lub o połowę mniej przy udanym rzucie. W przypadku nieudanego rzutu obronnego, cel podlega także wybranemu przez metamorfę jednemu z poniższych efektów przez 1 minutę (obrona kończy się na koniec tury):",
+          "Metamorfa uwalnia obrzydliwy promień mocy w stronę istoty, którą widzą w promieniu 120 stóp od siebie. Cel musi wykonać rzut obronny na Kondycję {@dc 13}, zadając 16 ({@damage 3d10}) obrażeń od mocy przy nieudanym rzucie lub o połowę mniej przy udanym rzucie. W przypadku nieudanego rzutu obronnego, cel podlega także wybranemu przez metamorfę jednemu z poniższych efektów przez 1 minutę (obrona kończy się na koniec tury):",
           {
             "type": "list",
             "items": [
@@ -820,20 +820,20 @@
   },
   "pyrokinetic-expert": {
     "name": "Ekspert pirokinetyczny",
-    "subtitle": "Humanoidalny (Talent), stopień wyzwania 8",
+    "subtitle": "Humanoidalny (Talent), skala wyzwania 8",
     "size": "Średni",
     "creatureType": "Humanoidalny (Talent)",
-    "alignment": "Dowolne nastawienie",
+    "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +7, Mądrość +3",
-    "skills": "Arkana +7, Percepcja +3",
+    "skills": "Wiedza tajemna +7, Percepcja +3",
     "vulnerabilities": "",
     "resistances": "",
     "immunities": "",
     "conditionImmunities": "oczarowany; przestraszony",
-    "senses": "Percepcja bierna 13",
+    "senses": "Pasywna percepcja 13",
     "languages": "dowolne cztery języki",
-    "crDisplay": "8 (3900 XP; PB +3)",
+    "crDisplay": "8 (PD 3900; PB +3)",
     "habitat": "",
     "treasure": "",
     "traits": [],
@@ -870,7 +870,7 @@
       {
         "name": "Rozpalanie (3/dzień; moc 4. kręgu; koncentracja)",
         "entries": [
-          "Pirokinetyk wybiera trzy średnie lub mniejsze stworzenia lub obiekty w promieniu 30 stóp od nich. Wskazana istota musi odnieść sukces w rzucie obronnym na Kondycję {@dc 15} lub podlegać odpowiedniemu efektowi przez 1 minutę (wybrany obiekt automatycznie otrzymuje efekt):",
+          "Pirokinetyk wybiera trzy średnie lub mniejsze stworzenia lub obiekty w promieniu 30 stóp od nich. Wskazana istota musi zdać rzut obronny na Kondycję {@dc 15} lub podlegać odpowiedniemu efektowi przez 1 minutę (wybrany obiekt automatycznie otrzymuje efekt):",
           {
             "type": "list",
             "items": [
@@ -895,7 +895,7 @@
             "type": "list",
             "items": [
               "Mają prędkość lotu 60 stóp.",
-              "Mają odporność na obrażenia od zimna i ognia.",
+              "Mają niewrażliwość na obrażenia od zimna i ognia.",
               "Ilekroć stworzenie w promieniu 5 stóp od pirokinetyki dotknie ich po raz pierwszy w turze lub uderzy je atakiem wręcz, to stworzenie otrzymuje 3 ({@damage 1d6}) obrażenia od ognia.",
               "Ataki mocy, ataki bronią i ataki bez broni pirokinetyki zadają dodatkowe 3 ({@damage 1d6}) obrażenia od ognia."
             ]
@@ -912,20 +912,20 @@
   },
   "pyrokinetic-master": {
     "name": "Mistrz pirokinetyczny",
-    "subtitle": "Humanoidalny (Talent), stopień wyzwania 12",
+    "subtitle": "Humanoidalny (Talent), skala wyzwania 12",
     "size": "Średni",
     "creatureType": "Humanoidalny (Talent)",
-    "alignment": "Dowolne nastawienie",
+    "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +9, Mądrość +4",
-    "skills": "Arkana +9, Percepcja +4",
+    "skills": "Wiedza tajemna +9, Percepcja +4",
     "vulnerabilities": "",
     "resistances": "ogień; psychiczny",
     "immunities": "",
     "conditionImmunities": "oczarowany; przestraszony",
-    "senses": "Percepcja bierna 14",
+    "senses": "Pasywna percepcja 14",
     "languages": "dowolne pięć języków",
-    "crDisplay": "12 (XP 8400; PB +4)",
+    "crDisplay": "12 (PD 8400; PB +4)",
     "habitat": "",
     "treasure": "",
     "traits": [],
@@ -962,7 +962,7 @@
       {
         "name": "Rozpalanie (3/dzień; moc 5. kręgu; koncentracja)",
         "entries": [
-          "Pirokinetyk wybiera cztery średnie lub mniejsze stworzenia lub obiekty w promieniu 30 stóp od nich. Wskazana istota musi odnieść sukces w rzucie obronnym na Kondycję {@dc 17} lub podlegać odpowiedniemu efektowi przez 1 minutę (wybrany obiekt automatycznie otrzymuje efekt):",
+          "Pirokinetyk wybiera cztery średnie lub mniejsze stworzenia lub obiekty w promieniu 30 stóp od nich. Wskazana istota musi zdać rzut obronny na Kondycję {@dc 17} lub podlegać odpowiedniemu efektowi przez 1 minutę (wybrany obiekt automatycznie otrzymuje efekt):",
           {
             "type": "list",
             "items": [
@@ -982,7 +982,7 @@
       {
         "name": "Tygiel (1/dzień; moc 6. kręgu; koncentracja)",
         "entries": [
-          "Pirokinetyk zapala obszar o powierzchni 50 stóp kwadratowych, wysoki na 3 metry i wyśrodkowany w punkcie na ziemi w odległości 50 metrów od nich, widocznym dla ludzi i który pali się przez 1 minutę. Każde stworzenie, które rozpoczyna swoją turę na tym obszarze, musi wykonać {@dc 17} rzut obronny na Zręczność, otrzymując 38 ({@damage 7d10}) obrażeń od ognia w przypadku nieudanego rzutu lub połowę mniej w przypadku udanego rzutu. Na początku każdej tury pirokinetyki mogą spowodować, że ogień rozprzestrzeni się na odległość 5 stóp ze wszystkich stron (nie jest wymagane żadne działanie), rozszerzając obszar na dowolną powierzchnię z wyjątkiem niepalnej cieczy.",
+          "Pirokinetyk zapala obszar o powierzchni 50 stóp kwadratowych, wysoki na 10 stóp i wyśrodkowany w punkcie na ziemi w odległości 150 stóp od nich, widocznym dla ludzi i który pali się przez 1 minutę. Każde stworzenie, które rozpoczyna swoją turę na tym obszarze, musi wykonać rzut obronny na Zręczność {@dc 17}, otrzymując 38 ({@damage 7d10}) obrażeń od ognia w przypadku nieudanego rzutu lub połowę mniej w przypadku udanego rzutu. Na początku każdej tury pirokinetyki mogą spowodować, że ogień rozprzestrzeni się na odległość 5 stóp ze wszystkich stron (nie jest wymagane żadne działanie), rozszerzając obszar na dowolną powierzchnię z wyjątkiem niepalnej cieczy.",
           "Ogień uszkadza obiekty w okolicy i zapala łatwopalne przedmioty, które nie są noszone ani noszone."
         ]
       },
@@ -994,7 +994,7 @@
             "type": "list",
             "items": [
               "Mają prędkość lotu 60 stóp.",
-              "Mają odporność na obrażenia od zimna i ognia.",
+              "Mają niewrażliwość na obrażenia od zimna i ognia.",
               "Ilekroć stworzenie w promieniu 5 stóp od pirokinetyki dotknie ich po raz pierwszy w turze lub uderzy je atakiem wręcz, to stworzenie otrzymuje 3 ({@damage 1d6}) obrażenia od ognia.",
               "Ataki mocy, ataki bronią i ataki bez broni pirokinetyki zadają dodatkowe 3 ({@damage 1d6}) obrażenia od ognia."
             ]
@@ -1011,20 +1011,20 @@
   },
   "pyrokinetic-talent": {
     "name": "Talent pirokinetyczny",
-    "subtitle": "Humanoidalny (Talent), stopień wyzwania 4",
+    "subtitle": "Humanoidalny (Talent), skala wyzwania 4",
     "size": "Średni",
     "creatureType": "Humanoidalny (Talent)",
-    "alignment": "Dowolne nastawienie",
+    "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +5, Mądrość +2",
-    "skills": "Arkana +5, Percepcja +2",
+    "skills": "Wiedza tajemna +5, Percepcja +2",
     "vulnerabilities": "",
     "resistances": "",
     "immunities": "",
     "conditionImmunities": "",
-    "senses": "Percepcja bierna 12",
+    "senses": "Pasywna percepcja 12",
     "languages": "dowolne trzy języki",
-    "crDisplay": "4 (XP 1100; PB +2)",
+    "crDisplay": "4 (PD 1100; PB +2)",
     "habitat": "",
     "treasure": "",
     "traits": [],
@@ -1062,7 +1062,7 @@
       {
         "name": "Rozpalanie (3/dzień; moc 3. kręgu; koncentracja)",
         "entries": [
-          "Pirokinetyk wybiera dwa średnie lub mniejsze stworzenia lub obiekty w promieniu 30 stóp od nich. Wskazana istota musi odnieść sukces w rzucie obronnym na Kondycję {@dc 13} lub otrzymać odpowiedni efekt przez 1 minutę (cel automatycznie otrzymuje efekt): - Jeśli cel jest odporny na obrażenia od ognia, zamiast tego ma odporność na obrażenia od ognia.",
+          "Pirokinetyk wybiera dwa średnie lub mniejsze stworzenia lub obiekty w promieniu 30 stóp od nich. Wskazana istota musi zdać rzut obronny na Kondycję {@dc 13} lub otrzymać odpowiedni efekt przez 1 minutę (cel automatycznie otrzymuje efekt): - Jeśli cel jest odporny na obrażenia od ognia, zamiast tego ma odporność na obrażenia od ognia.",
           {
             "type": "list",
             "items": [
@@ -1088,20 +1088,20 @@
   },
   "resopath-expert": {
     "name": "Ekspert Resopatii",
-    "subtitle": "Humanoidalny (Talent), stopień wyzwania 8",
+    "subtitle": "Humanoidalny (Talent), skala wyzwania 8",
     "size": "Średni",
     "creatureType": "Humanoidalny (Talent)",
-    "alignment": "Dowolne nastawienie",
+    "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +7, Mądrość +3",
-    "skills": "Arkana +7, Oszustwo +4",
+    "skills": "Wiedza tajemna +7, Oszustwo +4",
     "vulnerabilities": "",
     "resistances": "",
     "immunities": "",
     "conditionImmunities": "oczarowany; przestraszony",
-    "senses": "Percepcja bierna 10",
+    "senses": "Pasywna percepcja 10",
     "languages": "dowolne cztery języki",
-    "crDisplay": "8 (3900 XP; PB +3)",
+    "crDisplay": "8 (PD 3900; PB +3)",
     "habitat": "",
     "treasure": "",
     "traits": [
@@ -1133,13 +1133,13 @@
       {
         "name": "Sztylet",
         "entries": [
-          "{@atk mw,rw} +5 do trafienia, osiągnięcia zasięgu 5 stóp lub zasięgu 20/60 stóp, jeden cel. {@h}4 ({@damage 1d4 + 2}) uszkodzenie kłute."
+          "{@atk mw,rw} +5 do trafienia, osiągnięcia zasięgu 5 stóp lub zasięgu 20/60 stóp, jeden cel. {@h}4 ({@damage 1d4 + 2}) obrażenia kłute."
         ]
       },
       {
         "name": "Psioniczny pocisk (moc 1. kręgu)",
         "entries": [
-          "{@atk rp} +7 do trafienia, zasięg 30 metrów, jeden cel. {@h}10 ({@damage 3d6}) obrażenia od mocy, a jeśli cel jest duży lub mniejszy, zostaje odepchnięty na 5 stóp od rezopaty."
+          "{@atk rp} +7 do trafienia, zasięg 120 stóp, jeden cel. {@h}10 ({@damage 3d6}) obrażeń od mocy, a jeśli cel jest duży lub mniejszy, zostaje odepchnięty na 5 stóp od rezopaty."
         ]
       },
       {
@@ -1151,7 +1151,7 @@
       {
         "name": "Chwilowy brak rozsądku (3/dzień; moc 4. kręgu)",
         "entries": [
-          "Rezopata wybiera jedno stworzenie lub obiekt, które widzi w promieniu 30 metrów od siebie. Każde stworzenie wybrane przez rezopatę w promieniu 30 stóp od celu musi wykonać rzut obronny na Mądrość {@dc 15}. W przypadku nieudanego rzutu obronnego istota upuszcza wszystko, co trzyma i wykorzystuje swoją reakcję, jeśli jest dostępna, aby zwiększyć swoją prędkość w kierunku celu najbardziej bezpośrednią drogą. Jeśli stworzenie zbliży się na mniej niż 5 stóp od celu, przestanie się poruszać i upadnie {@condition prone}. Stworzenia, które nie mogą być {@condition charmed}, są odporne na tę moc."
+          "Rezopata wybiera jedno stworzenie lub obiekt, które widzi w promieniu 120 stóp od siebie. Każde stworzenie wybrane przez rezopatę w promieniu 30 stóp od celu musi wykonać rzut obronny na Mądrość {@dc 15}. W przypadku nieudanego rzutu obronnego istota upuszcza wszystko, co trzyma i wykorzystuje swoją reakcję, jeśli jest dostępna, aby zwiększyć swoją prędkość w kierunku celu najbardziej bezpośrednią drogą. Jeśli stworzenie zbliży się na mniej niż 5 stóp od celu, przestanie się poruszać i upadnie {@condition prone}. Stworzenia, które nie mogą być {@condition charmed}, są niewrażliwe na tę moc."
         ]
       }
     ],
@@ -1171,20 +1171,20 @@
   },
   "resopath-master": {
     "name": "Mistrz Rezopaty",
-    "subtitle": "Humanoidalny (Talent), stopień wyzwania 12",
+    "subtitle": "Humanoidalny (Talent), skala wyzwania 12",
     "size": "Średni",
     "creatureType": "Humanoidalny (Talent)",
-    "alignment": "Dowolne nastawienie",
+    "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +9, Mądrość +4",
-    "skills": "Arkana +9, Oszustwo +5",
+    "skills": "Wiedza tajemna +9, Oszustwo +5",
     "vulnerabilities": "",
     "resistances": "psychiczny",
     "immunities": "",
     "conditionImmunities": "oczarowany; przestraszony",
-    "senses": "Percepcja bierna 10",
+    "senses": "Pasywna percepcja 10",
     "languages": "dowolne pięć języków",
-    "crDisplay": "12 (XP 8400; PB +4)",
+    "crDisplay": "12 (PD 8400; PB +4)",
     "habitat": "",
     "treasure": "",
     "traits": [
@@ -1216,13 +1216,13 @@
       {
         "name": "Sztylet",
         "entries": [
-          "{@atk mw,rw} +7 do trafienia, osiągnięcia zasięgu 5 stóp lub zasięgu 20/60 stóp, jeden cel. {@h}5 ({@damage 1d4 + 3}) uszkodzenie kłute."
+          "{@atk mw,rw} +7 do trafienia, osiągnięcia zasięgu 5 stóp lub zasięgu 20/60 stóp, jeden cel. {@h}5 ({@damage 1d4 + 3}) obrażeń kłutych."
         ]
       },
       {
         "name": "Psioniczny pocisk (moc 1. kręgu)",
         "entries": [
-          "{@atk rp} +9 do trafienia, zasięg 30 metrów, jeden cel. {@h}14 ({@damage 4d6}) obrażenia od mocy, a jeśli cel jest duży lub mniejszy, zostaje odepchnięty na 5 stóp od rezopaty."
+          "{@atk rp} +9 do trafienia, zasięg 120 stóp, jeden cel. {@h}14 ({@damage 4d6}) obrażeń od mocy, a jeśli cel jest duży lub mniejszy, zostaje odepchnięty na 5 stóp od rezopaty."
         ]
       },
       {
@@ -1234,7 +1234,7 @@
       {
         "name": "Chwilowy brak rozsądku (3/dzień; moc 4. kręgu)",
         "entries": [
-          "Rezopata wybiera jedno stworzenie lub obiekt, które widzi w promieniu 30 metrów od siebie. Każde stworzenie wybrane przez rezopatę w promieniu 30 stóp od celu musi wykonać rzut obronny na Mądrość {@dc 17}. W przypadku nieudanego rzutu obronnego istota upuszcza wszystko, co trzyma i wykorzystuje swoją reakcję, jeśli jest dostępna, aby zwiększyć swoją prędkość w kierunku celu najbardziej bezpośrednią drogą. Jeśli stworzenie zbliży się na mniej niż 5 stóp od celu, przestanie się poruszać i upadnie {@condition prone}. Stworzenia, które nie mogą być {@condition charmed}, są odporne na tę moc."
+          "Rezopata wybiera jedno stworzenie lub obiekt, które widzi w promieniu 120 stóp od siebie. Każde stworzenie wybrane przez rezopatę w promieniu 30 stóp od celu musi wykonać rzut obronny na Mądrość {@dc 17}. W przypadku nieudanego rzutu obronnego istota upuszcza wszystko, co trzyma i wykorzystuje swoją reakcję, jeśli jest dostępna, aby zwiększyć swoją prędkość w kierunku celu najbardziej bezpośrednią drogą. Jeśli stworzenie zbliży się na mniej niż 5 stóp od celu, przestanie się poruszać i upadnie {@condition prone}. Stworzenia, które nie mogą być {@condition charmed}, są niewrażliwe na tę moc."
         ]
       },
       {
@@ -1260,20 +1260,20 @@
   },
   "resopath-talent": {
     "name": "Talent Resopaty",
-    "subtitle": "Humanoidalny (Talent), stopień wyzwania 4",
+    "subtitle": "Humanoidalny (Talent), skala wyzwania 4",
     "size": "Średni",
     "creatureType": "Humanoidalny (Talent)",
-    "alignment": "Dowolne nastawienie",
+    "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +5, Mądrość +2",
-    "skills": "Arkana +5, Oszustwo +3",
+    "skills": "Wiedza tajemna +5, Oszustwo +3",
     "vulnerabilities": "",
     "resistances": "",
     "immunities": "",
     "conditionImmunities": "",
-    "senses": "Percepcja bierna 10",
+    "senses": "Pasywna percepcja 10",
     "languages": "dowolne trzy języki",
-    "crDisplay": "4 (XP 1100; PB +2)",
+    "crDisplay": "4 (PD 1100; PB +2)",
     "habitat": "",
     "treasure": "",
     "traits": [
@@ -1305,13 +1305,13 @@
       {
         "name": "Sztylet",
         "entries": [
-          "{@atk mw,rw} +3 do trafienia, osiągnięcia zasięgu 5 stóp lub zasięgu 20/60 stóp, jeden cel. {@h}3 ({@damage 1d4 + 1}) uszkodzenie kłute."
+          "{@atk mw,rw} +3 do trafienia, osiągnięcia zasięgu 5 stóp lub zasięgu 20/60 stóp, jeden cel. {@h}3 ({@damage 1d4 + 1}) obrażenia kłute."
         ]
       },
       {
         "name": "Psioniczny pocisk (moc 1. kręgu)",
         "entries": [
-          "{@atk rp} +5 do trafienia, zasięg 30 metrów, jeden cel. {@h}10 ({@damage 3d6}) obrażenia od mocy, a jeśli cel jest duży lub mniejszy, zostaje odepchnięty na 5 stóp od rezopaty."
+          "{@atk rp} +5 do trafienia, zasięg 120 stóp, jeden cel. {@h}10 ({@damage 3d6}) obrażeń od mocy, a jeśli cel jest duży lub mniejszy, zostaje odepchnięty na 5 stóp od rezopaty."
         ]
       },
       {
@@ -1336,20 +1336,20 @@
   },
   "telekinetic-expert": {
     "name": "Ekspert telekinetyczny",
-    "subtitle": "Humanoidalny (Talent), stopień wyzwania 8",
+    "subtitle": "Humanoidalny (Talent), skala wyzwania 8",
     "size": "Średni",
     "creatureType": "Humanoidalny (Talent)",
-    "alignment": "Dowolne nastawienie",
+    "alignment": "Dowolny charakter",
     "speed": "30 stóp, lataj 60 stóp.",
     "saves": "Inteligencja +7, Mądrość +4",
-    "skills": "Arkana +7, Śledztwo +7",
+    "skills": "Wiedza tajemna +7, Śledztwo +7",
     "vulnerabilities": "",
     "resistances": "",
     "immunities": "",
     "conditionImmunities": "oczarowany; przestraszony",
-    "senses": "Percepcja bierna 11",
+    "senses": "Pasywna percepcja 11",
     "languages": "dowolne cztery języki",
-    "crDisplay": "8 (3900 XP; PB +3)",
+    "crDisplay": "8 (PD 3900; PB +3)",
     "habitat": "",
     "treasure": "",
     "traits": [],
@@ -1374,7 +1374,7 @@
       {
         "name": "Wstrząsające Uderzenie (Moc 1. kręgu)",
         "entries": [
-          "Jedna istota w promieniu 30 stóp od telekinetyka musi wykonać {@dc 15} rzut obronny na Siłę, w przeciwnym razie otrzyma 7 ({@damage 3d4}) obrażeń od mocy i upadnie {@condition prone}."
+          "Jedna istota w promieniu 30 stóp od telekinetyka musi wykonać rzut obronny na Siłę {@dc 15}, w przeciwnym razie otrzyma 7 ({@damage 3d4}) obrażeń od mocy i upadnie {@condition prone}."
         ]
       },
       {
@@ -1386,13 +1386,13 @@
       {
         "name": "Wybuch telekinetyczny (3/dzień; moc 4. kręgu)",
         "entries": [
-          "Telekinetyk uwalnia kulę mocy o promieniu 20 stóp, skupioną w punkcie widocznym w promieniu 30 stóp od nich. Każde stworzenie na obszarze musi wykonać rzut obronny na {@dc 15} na Zręczność. W przypadku nieudanego rzutu obronnego cel otrzymuje 24 ({@damage 7d6}) obrażeń od mocy i zostaje odepchnięty na 3 metry od środka obszaru. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie jest odpychany."
+          "Telekinetyk uwalnia kulę mocy o promieniu 20 stóp, skupioną w punkcie widocznym w promieniu 30 stóp od nich. Każde stworzenie na obszarze musi wykonać rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego cel otrzymuje 24 ({@damage 7d6}) obrażenia od mocy i zostaje odepchnięty na 10 stóp od środka obszaru. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie jest odpychany."
         ]
       },
       {
         "name": "Masowe dławienie (1/dzień; moc 6. kręgu; koncentracja)",
         "entries": [
-          "Każde stworzenie wybrane przez telekinetyka w promieniu 30 stóp od nich musi odnieść sukces w rzucie obronnym na Zręczność {@dc 15} lub stać się {@condition restrained} na 1 minutę (końce rzutu obronnego na koniec tury). Stworzenie {@condition restrained} w ten sposób otrzymuje 22 ({@damage 5d8}) obrażenia od mocy na początku każdej swojej tury."
+          "Każde stworzenie wybrane przez telekinetyka w promieniu 30 stóp od nich musi zdać rzut obronny na Zręczność {@dc 15} lub stać się {@condition restrained||unieruchomionym} na 1 minutę (końce rzutu obronnego na koniec tury). Stworzenie {@condition restrained} w ten sposób otrzymuje 22 ({@damage 5d8}) obrażenia od mocy na początku każdej swojej tury."
         ]
       }
     ],
@@ -1401,7 +1401,7 @@
       {
         "name": "Odblaskowa zbroja (3/dzień)",
         "entries": [
-          "Kiedy telekinetyk lub istota, którą widzą w promieniu 30 stóp od nich, zostanie trafiony atakiem, cel ataku zyskuje premię +4 do KP, łącznie z atakiem wyzwalającym, aż do rozpoczęcia następnej tury telekinetyka. Jeśli atak aktywujący spudłuje, telekinetyk wykonuje rzut na atak mocy (+7) przeciwko atakującemu. Jeśli ten atak trafi, atakujący zostaje trafiony atakiem wyzwalającym, który zadaje dodatkowe 4 obrażenia."
+          "Kiedy telekinetyk lub istota, którą widzą w promieniu 30 stóp od nich, zostanie trafiony atakiem, cel ataku zyskuje premię +4 do KP, łącznie z atakiem wyzwalającym, aż do rozpoczęcia następnej tury telekinetyka. Jeśli atak aktywujący spudłuje, telekinetyk wykonuje rzut ataku mocy (+7) przeciwko atakującemu. Jeśli ten atak trafi, atakujący zostaje trafiony atakiem wyzwalającym, który zadaje dodatkowe 4 obrażenia."
         ]
       }
     ],
@@ -1412,20 +1412,20 @@
   },
   "telekinetic-master": {
     "name": "Mistrz telekinetyczny",
-    "subtitle": "Humanoidalny (Talent), stopień wyzwania 12",
+    "subtitle": "Humanoidalny (Talent), skala wyzwania 12",
     "size": "Średni",
     "creatureType": "Humanoidalny (Talent)",
-    "alignment": "Dowolne nastawienie",
+    "alignment": "Dowolny charakter",
     "speed": "30 stóp, lataj 60 stóp.",
     "saves": "Inteligencja +9, Mądrość +5",
-    "skills": "Arkana +9, Śledztwo +9",
+    "skills": "Wiedza tajemna +9, Śledztwo +9",
     "vulnerabilities": "",
     "resistances": "psychiczny",
     "immunities": "",
     "conditionImmunities": "oczarowany; przestraszony",
-    "senses": "Percepcja bierna 11",
+    "senses": "Pasywna percepcja 11",
     "languages": "dowolne pięć języków",
-    "crDisplay": "12 (XP 8400; PB +4)",
+    "crDisplay": "12 (PD 8400; PB +4)",
     "habitat": "",
     "treasure": "",
     "traits": [],
@@ -1450,7 +1450,7 @@
       {
         "name": "Wstrząsające Uderzenie (Moc 1. kręgu)",
         "entries": [
-          "Jedna istota w promieniu 30 stóp od telekinetyka musi wykonać {@dc 17} rzut obronny na Siłę, w przeciwnym razie otrzyma 10 ({@damage 4d4}) obrażeń od mocy i upadnie {@condition prone}."
+          "Jedna istota w promieniu 30 stóp od telekinetyka musi wykonać rzut obronny na Siłę {@dc 17}, w przeciwnym razie otrzyma 10 ({@damage 4d4}) obrażeń od mocy i upadnie {@condition prone}."
         ]
       },
       {
@@ -1462,19 +1462,19 @@
       {
         "name": "Wybuch telekinetyczny (3/dzień; moc 5. kręgu)",
         "entries": [
-          "Telekinetyk uwalnia kulę mocy o promieniu 20 stóp, skupioną w punkcie widocznym w promieniu 30 stóp od nich. Każde stworzenie na obszarze musi wykonać rzut obronny na {@dc 17} na Zręczność. W przypadku nieudanego rzutu obronnego cel otrzymuje 31 ({@damage 9d6}) obrażeń od mocy i zostaje odepchnięty na 3 metry od środka obszaru. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie jest odpychany."
+          "Telekinetyk uwalnia kulę mocy o promieniu 20 stóp, skupioną w punkcie widocznym w promieniu 30 stóp od nich. Każde stworzenie na obszarze musi wykonać rzut obronny na Zręczność {@dc 17}. W przypadku nieudanego rzutu obronnego cel otrzymuje 31 ({@damage 9d6}) obrażeń od mocy i zostaje odepchnięty na 10 stóp od środka obszaru. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie jest odpychany."
         ]
       },
       {
         "name": "Fala Wstrząsowa (1/dzień; moc 6. kręgu)",
         "entries": [
-          "Każde stworzenie wybrane przez telekinetyka w promieniu 30 stóp od nich musi wykonać rzut obronny na Siłę {@dc 17} lub zostać wyrzucone na odległość do 30 metrów w pionie i na odległość do 30 stóp od telekinetyka. Każde stworzenie zostaje następnie uderzone w ziemię, otrzymując {@damage 1d6} obrażenia obuchowe przy upadku z wysokości 3 metrów i lądujące {@condition prone}."
+          "Każde stworzenie wybrane przez telekinetyka w promieniu 30 stóp od nich musi wykonać rzut obronny na Siłę {@dc 17} lub zostać wyrzucone na odległość do 90 stóp w pionie i na odległość do 30 stóp od telekinetyka. Każde stworzenie zostaje następnie uderzone w ziemię, otrzymując {@damage 1d6} obrażenia obuchowe przy upadku z wysokości 10 stóp i lądujące {@condition prone}."
         ]
       },
       {
         "name": "Masowe dławienie (1/dzień; moc 6. kręgu; koncentracja)",
         "entries": [
-          "Każde stworzenie wybrane przez telekinetyka w promieniu 30 stóp od nich musi odnieść sukces w rzucie obronnym na Zręczność {@dc 17} lub stać się {@condition restrained} na 1 minutę (końce rzutu obronnego na koniec tury). Stworzenie {@condition restrained} w ten sposób otrzymuje 22 ({@damage 5d8}) obrażenia od mocy na początku każdej swojej tury."
+          "Każde stworzenie wybrane przez telekinetyka w promieniu 30 stóp od nich musi zdać rzut obronny na Zręczność {@dc 17} lub stać się {@condition restrained||unieruchomionym} na 1 minutę (końce rzutu obronnego na koniec tury). Stworzenie {@condition restrained} w ten sposób otrzymuje 22 ({@damage 5d8}) obrażenia od mocy na początku każdej swojej tury."
         ]
       }
     ],
@@ -1483,7 +1483,7 @@
       {
         "name": "Odblaskowa zbroja (3/dzień)",
         "entries": [
-          "Kiedy telekinetyk lub istota, którą widzą w promieniu 30 stóp od nich, zostanie trafiony atakiem, cel ataku zyskuje premię +5 do KP, łącznie z atakiem wyzwalającym, aż do początku następnej tury telekinetyka. Jeśli atak aktywujący spudłuje, telekinetyk wykonuje rzut na atak mocy (+9) przeciwko atakującemu. Jeśli ten atak trafi, atakujący zostaje trafiony atakiem wyzwalającym, który zadaje dodatkowe 5 obrażeń."
+          "Kiedy telekinetyk lub istota, którą widzą w promieniu 30 stóp od nich, zostanie trafiony atakiem, cel ataku zyskuje premię +5 do KP, łącznie z atakiem wyzwalającym, aż do początku następnej tury telekinetyka. Jeśli atak aktywujący spudłuje, telekinetyk wykonuje rzut ataku mocy (+9) przeciwko atakującemu. Jeśli ten atak trafi, atakujący zostaje trafiony atakiem wyzwalającym, który zadaje dodatkowe 5 obrażeń."
         ]
       }
     ],
@@ -1494,20 +1494,20 @@
   },
   "telekinetic-talent": {
     "name": "Talent telekinetyczny",
-    "subtitle": "Humanoidalny (Talent), stopień wyzwania 4",
+    "subtitle": "Humanoidalny (Talent), skala wyzwania 4",
     "size": "Średni",
     "creatureType": "Humanoidalny (Talent)",
-    "alignment": "Dowolne nastawienie",
+    "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +5, Mądrość +3",
-    "skills": "Arkana +5, Śledztwo +5",
+    "skills": "Wiedza tajemna +5, Śledztwo +5",
     "vulnerabilities": "",
     "resistances": "",
     "immunities": "",
     "conditionImmunities": "",
-    "senses": "Percepcja bierna 11",
+    "senses": "Pasywna percepcja 11",
     "languages": "dowolne trzy języki",
-    "crDisplay": "4 (XP 1100; PB +2)",
+    "crDisplay": "4 (PD 1100; PB +2)",
     "habitat": "",
     "treasure": "",
     "traits": [],
@@ -1532,7 +1532,7 @@
       {
         "name": "Wstrząsające Uderzenie (Moc 1. kręgu)",
         "entries": [
-          "Jedna istota w promieniu 30 stóp od telekinetyka musi wykonać {@dc 13} rzut obronny na Siłę, w przeciwnym razie otrzyma 7 ({@damage 3d4}) obrażeń od mocy i upadnie {@condition prone}."
+          "Jedna istota w promieniu 30 stóp od telekinetyka musi wykonać rzut obronny na Siłę {@dc 13}, w przeciwnym razie otrzyma 7 ({@damage 3d4}) obrażeń od mocy i upadnie {@condition prone}."
         ]
       },
       {
@@ -1544,7 +1544,7 @@
       {
         "name": "Wybuch telekinetyczny (3/dzień; moc 3. kręgu)",
         "entries": [
-          "Telekinetyk uwalnia kulę mocy o promieniu 20 stóp, skupioną w punkcie widocznym w promieniu 30 stóp od nich. Każde stworzenie na obszarze musi wykonać rzut obronny na {@dc 13} na Zręczność. W przypadku nieudanego rzutu obronnego cel otrzymuje 17 ({@damage 5d6}) obrażeń od mocy i zostaje odepchnięty na 3 metry od środka obszaru. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie jest odpychany."
+          "Telekinetyk uwalnia kulę mocy o promieniu 20 stóp, skupioną w punkcie widocznym w promieniu 30 stóp od nich. Każde stworzenie na obszarze musi wykonać rzut obronny na Zręczność {@dc 13}. W przypadku nieudanego rzutu obronnego cel otrzymuje 17 ({@damage 5d6}) obrażeń od mocy i zostaje odepchnięty na 10 stóp od środka obszaru. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie jest odpychany."
         ]
       }
     ],
@@ -1553,7 +1553,7 @@
       {
         "name": "Odblaskowa zbroja (3/dzień)",
         "entries": [
-          "Kiedy telekinetyk lub istota, którą widzą w promieniu 30 stóp od nich, zostanie trafiony atakiem, cel ataku zyskuje premię +3 do KP, łącznie z atakiem wyzwalającym, aż do początku następnej tury telekinetyka. Jeśli atak aktywujący spudłuje, telekinetyk wykonuje rzut na atak mocy (+5) przeciwko atakującemu. Jeśli ten atak trafi, atakujący zostaje trafiony atakiem wyzwalającym, który zadaje dodatkowe 3 obrażenia."
+          "Kiedy telekinetyk lub istota, którą widzą w promieniu 30 stóp od nich, zostanie trafiony atakiem, cel ataku zyskuje premię +3 do KP, łącznie z atakiem wyzwalającym, aż do początku następnej tury telekinetyka. Jeśli atak aktywujący spudłuje, telekinetyk wykonuje rzut ataku mocy (+5) przeciwko atakującemu. Jeśli ten atak trafi, atakujący zostaje trafiony atakiem wyzwalającym, który zadaje dodatkowe 3 obrażenia."
         ]
       }
     ],
@@ -1564,20 +1564,20 @@
   },
   "telepath-expert": {
     "name": "Ekspert telepaty",
-    "subtitle": "Humanoidalny (Talent), stopień wyzwania 8",
+    "subtitle": "Humanoidalny (Talent), skala wyzwania 8",
     "size": "Średni",
     "creatureType": "Humanoidalny (Talent)",
-    "alignment": "Dowolne nastawienie",
+    "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +7, Mądrość +3",
-    "skills": "Arkana +7, Perswazja +7",
+    "skills": "Wiedza tajemna +7, Perswazja +7",
     "vulnerabilities": "",
     "resistances": "",
     "immunities": "",
     "conditionImmunities": "",
-    "senses": "Percepcja bierna 10",
+    "senses": "Pasywna percepcja 10",
     "languages": "dowolne cztery języki, telepatia 30 stóp.",
-    "crDisplay": "8 (3900 XP; PB +3)",
+    "crDisplay": "8 (PD 3900; PB +3)",
     "habitat": "",
     "treasure": "",
     "traits": [],
@@ -1596,29 +1596,29 @@
       {
         "name": "Psychiczne dźgnięcie (moc 1. kręgu)",
         "entries": [
-          "Jedna istota, którą telepata widzi w promieniu 30 metrów od niej, musi wykonać rzut obronny na Inteligencję {@dc 15}, w przeciwnym razie otrzyma 16 ({@damage 3d10}) obrażeń psychicznych."
+          "Jedna istota, którą telepata widzi w promieniu 120 stóp od niej, musi wykonać rzut obronny na Inteligencję {@dc 15}, w przeciwnym razie otrzyma 16 ({@damage 3d10}) obrażeń psychicznych."
         ]
       },
       {
         "name": "Sztylet Umysłu (3/dzień; moc 4. kręgu)",
         "entries": [
-          "Telepata wybiera jedno stworzenie, które widzi w promieniu 60 stóp od siebie i które musi wykonać rzut obronny na Inteligencję {@dc 15}. W przypadku nieudanego rzutu obronnego cel otrzymuje 33 ({@damage 6d10}) obrażeń psychicznych i w swojej następnej turze może wykonać tylko akcje Doskoku, Wycofania się lub Uniku. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i może normalnie rozegrać swoją turę."
+          "Telepata wybiera jedno stworzenie, które widzi w promieniu 60 stóp od siebie i które musi wykonać rzut obronny na Inteligencję {@dc 15}. W przypadku nieudanego rzutu obronnego cel otrzymuje 33 ({@damage 6d10}) obrażenia psychiczne i w swojej następnej turze może wykonać tylko akcje Doskoku, Wycofania się lub Uniku. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i może normalnie rozegrać swoją turę."
         ]
       },
       {
         "name": "Złamanie (1/dzień; moc 5. kręgu)",
         "entries": [
-          "Każda istota w kuli o promieniu 20 stóp, której środek znajduje się w odległości 30 metrów od telepaty, musi wykonać rzut obronny na Inteligencję {@dc 15}. W przypadku nieudanego rzutu obronnego, istota otrzymuje 27 ({@damage 6d8}) obrażeń psychicznych i zostaje złamana na 1 minutę (obrona kończy się na końcu tury). W przypadku powodzenia, stworzenie otrzymuje o połowę mniejsze obrażenia i nie ulega złamaniu.",
-          "Po złamaniu prędkość stworzenia zmniejsza się o połowę; mają wadę w testach zdolności, rzutach ataku i rzutach obronnych; i rzuty ataku przeciwko nim mają przewagę."
+          "Każda istota w kuli o promieniu 20 stóp, której środek znajduje się w odległości 90 stóp od telepaty, musi wykonać rzut obronny na Inteligencję {@dc 15}. W przypadku nieudanego rzutu obronnego, istota otrzymuje 27 ({@damage 6d8}) obrażeń psychicznych i zostaje złamana na 1 minutę (obrona kończy się na końcu tury). W przypadku powodzenia, stworzenie otrzymuje o połowę mniejsze obrażenia i nie ulega złamaniu.",
+          "Po złamaniu prędkość stworzenia zmniejsza się o połowę; mają utrudnienie w testach cechy, rzutach ataku i rzutach obronnych; i rzuty ataku przeciwko nim mają przewagę."
         ]
       },
       {
         "name": "Arlekin (1/dzień; moc 4. kręgu; koncentracja)",
         "entries": [
-          "Telepata wybiera jedną humanoidalną istotę, którego widzi w promieniu 30 metrów od niego, który musi wykonać udany rzut obronny na Mądrość {@dc 15} lub być {@condition charmed} przez telepatę przez 1 godzinę. Podczas gdy celem jest w ten sposób {@condition charmed}, telepata ma z nimi połączenie telepatyczne, o ile obaj znajdują się na tej samej płaszczyźnie istnienia.",
+          "Telepata wybiera jedną humanoidalną istotę, którego widzi w promieniu 120 stóp od niego, który musi wykonać udany rzut obronny na Mądrość {@dc 15} lub zostać {@condition charmed} przez telepatę przez 1 godzinę. Podczas gdy celem jest w ten sposób {@condition charmed}, telepata ma z nimi połączenie telepatyczne, o ile obaj znajdują się na tym samym planie istnienia.",
           "Mogą używać tego połączenia telepatycznego do wydawania celowi poleceń (nie wymaga to żadnego działania), których cel stara się przestrzegać. Jeśli cel wykona rozkaz i nie otrzyma dalszych wskazówek od telepaty, broni się i zachowuje najlepiej jak potrafi.",
           "Telepata może użyć akcji, aby przejąć całkowitą i precyzyjną kontrolę nad celem {@condition charmed}. Do końca następnej tury telepaty cel wykonuje tylko te akcje, które telepata wybierze i nie robi nic więcej. W tym czasie telepata może również spowodować, że cel użyje reakcji, ale wymaga to, aby telepata również użył swojej reakcji.",
-          "Za każdym razem, gdy cel otrzymuje obrażenia, wykonuje nowy rzut obronny na Mądrość. Jeśli rzut obronny się powiedzie, warunek {@condition charmed} kończy się."
+          "Za każdym razem, gdy cel otrzymuje obrażenia, wykonuje nowy rzut obronny na Mądrość. Jeśli rzut obronny się powiedzie, stan {@condition charmed} kończy się."
         ]
       }
     ],
@@ -1639,20 +1639,20 @@
   },
   "telepath-master": {
     "name": "Mistrz Telepaty",
-    "subtitle": "Humanoidalny (Talent), stopień wyzwania 12",
+    "subtitle": "Humanoidalny (Talent), skala wyzwania 12",
     "size": "Średni",
     "creatureType": "Humanoidalny (Talent)",
-    "alignment": "Dowolne nastawienie",
+    "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +9, Mądrość +4",
-    "skills": "Arkana +9, Perswazja +9",
+    "skills": "Wiedza tajemna +9, Perswazja +9",
     "vulnerabilities": "",
     "resistances": "",
     "immunities": "",
     "conditionImmunities": "",
-    "senses": "Percepcja bierna 10",
+    "senses": "Pasywna percepcja 10",
     "languages": "dowolne pięć języków, telepatia 30 stóp.",
-    "crDisplay": "12 (XP 8400; PB +4)",
+    "crDisplay": "12 (PD 8400; PB +4)",
     "habitat": "",
     "treasure": "",
     "traits": [],
@@ -1671,34 +1671,34 @@
       {
         "name": "Psychiczne dźgnięcie (moc 1. kręgu)",
         "entries": [
-          "Jedna istota, którą telepata widzi w promieniu 30 metrów od niej, musi wykonać rzut obronny na Inteligencję {@dc 17}, w przeciwnym razie otrzyma 22 ({@damage 4d10}) obrażeń psychicznych."
+          "Jedna istota, którą telepata widzi w promieniu 120 stóp od niej, musi wykonać rzut obronny na Inteligencję {@dc 17}, w przeciwnym razie otrzyma 22 ({@damage 4d10}) obrażeń psychicznych."
         ]
       },
       {
         "name": "Sztylet Umysłu (3/dzień; moc 5. kręgu)",
         "entries": [
-          "Telepata wybiera jedno stworzenie, które widzi w promieniu 60 stóp od siebie i które musi wykonać rzut obronny na Inteligencję {@dc 17}. W przypadku nieudanego rzutu obronnego cel otrzymuje 44 ({@damage 8d10}) obrażeń psychicznych i w swojej następnej turze może wykonać tylko akcje Doskoku, Wycofania się lub Uniku. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i może normalnie rozegrać swoją turę."
+          "Telepata wybiera jedno stworzenie, które widzi w promieniu 60 stóp od siebie i które musi wykonać rzut obronny na Inteligencję {@dc 17}. W przypadku nieudanego rzutu obronnego cel otrzymuje 44 ({@damage 8d10}) obrażenia psychiczne i w swojej następnej turze może wykonać tylko akcje Doskoku, Wycofania się lub Uniku. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i może normalnie rozegrać swoją turę."
         ]
       },
       {
         "name": "Złamanie (3/dzień; moc 6. kręgu)",
         "entries": [
-          "Każda istota w kuli o promieniu 20 stóp, której środek znajduje się w odległości 30 metrów od telepaty, musi wykonać rzut obronny na Inteligencję {@dc 17}. W przypadku nieudanego rzutu obronnego, istota otrzymuje 36 ({@damage 8d8}) obrażeń psychicznych i zostaje złamana na 1 minutę (obrona kończy się na koniec tury). W przypadku powodzenia, stworzenie otrzymuje o połowę mniejsze obrażenia i nie ulega złamaniu.",
-          "Po złamaniu prędkość stworzenia zmniejsza się o połowę; mają wadę w testach zdolności, rzutach ataku i rzutach obronnych; i rzuty ataku przeciwko nim mają przewagę."
+          "Każda istota w kuli o promieniu 20 stóp, której środek znajduje się w odległości 90 stóp od telepaty, musi wykonać rzut obronny na Inteligencję {@dc 17}. W przypadku nieudanego rzutu obronnego, istota otrzymuje 36 ({@damage 8d8}) obrażeń psychicznych i zostaje złamana na 1 minutę (obrona kończy się na koniec tury). W przypadku powodzenia, stworzenie otrzymuje o połowę mniejsze obrażenia i nie ulega złamaniu.",
+          "Po złamaniu prędkość stworzenia zmniejsza się o połowę; mają utrudnienie w testach cechy, rzutach ataku i rzutach obronnych; i rzuty ataku przeciwko nim mają przewagę."
         ]
       },
       {
         "name": "Arlekin (3/dzień; moc 4. kręgu; koncentracja)",
         "entries": [
-          "Telepata wybiera jedną humanoidalną istotę, którego widzi w promieniu 30 metrów od niego, który musi wykonać udany rzut obronny na Mądrość {@dc 17} lub być {@condition charmed} przez telepatę przez 1 godzinę. Podczas gdy celem jest w ten sposób {@condition charmed}, telepata ma z nimi połączenie telepatyczne, o ile obaj znajdują się na tej samej płaszczyźnie istnienia. Mogą używać tego połączenia telepatycznego do wydawania celowi poleceń (nie wymaga to żadnego działania), których cel stara się przestrzegać. Jeśli cel wykona rozkaz i nie otrzyma dalszych wskazówek od telepaty, broni się i zachowuje najlepiej jak potrafi.",
+          "Telepata wybiera jedną humanoidalną istotę, którego widzi w promieniu 120 stóp od niego, który musi wykonać udany rzut obronny na Mądrość {@dc 17} lub zostać {@condition charmed} przez telepatę przez 1 godzinę. Podczas gdy celem jest w ten sposób {@condition charmed}, telepata ma z nimi połączenie telepatyczne, o ile obaj znajdują się na tym samym planie istnienia. Mogą używać tego połączenia telepatycznego do wydawania celowi poleceń (nie wymaga to żadnego działania), których cel stara się przestrzegać. Jeśli cel wykona rozkaz i nie otrzyma dalszych wskazówek od telepaty, broni się i zachowuje najlepiej jak potrafi.",
           "Telepata może użyć akcji, aby przejąć całkowitą i precyzyjną kontrolę nad celem {@condition charmed}. Do końca następnej tury telepaty cel wykonuje tylko te akcje, które telepata wybierze i nie robi nic więcej. W tym czasie telepata może również spowodować, że cel użyje reakcji, ale wymaga to, aby telepata również użył swojej reakcji.",
-          "Za każdym razem, gdy cel otrzymuje obrażenia, wykonuje nowy rzut obronny na Mądrość. Jeśli rzut obronny się powiedzie, warunek {@condition charmed} kończy się."
+          "Za każdym razem, gdy cel otrzymuje obrażenia, wykonuje nowy rzut obronny na Mądrość. Jeśli rzut obronny się powiedzie, stan {@condition charmed} kończy się."
         ]
       },
       {
         "name": "Wymazanie Umysłu (1/dzień; Moc 6. kręgu; Koncentracja)",
         "entries": [
-          "Telepata wybiera stworzenie, które widzi w promieniu 60 stóp od niego, które musi wykonać rzut obronny na Mądrość {@dc 17}. W przypadku powodzenia cel otrzymuje 16 ({@damage 3d10}) obrażeń psychicznych. W przypadku niepowodzenia premia za biegłość celu wynosi +0 (zmniejsza premię dodaną do testów umiejętności, rzutów ataku i rzutów obronnych, które wykonuje z biegłością) i nie może on rzucać zaklęć, manifestować mocy, rozumieć języka ani komunikować się w żaden zrozumiały sposób. Wszystkie te efekty utrzymują się przez 1 minutę."
+          "Telepata wybiera stworzenie, które widzi w promieniu 60 stóp od niego, które musi wykonać rzut obronny na Mądrość {@dc 17}. W przypadku powodzenia cel otrzymuje 16 ({@damage 3d10}) obrażeń psychicznych. W przypadku niepowodzenia premia biegłości celu wynosi +0 (zmniejsza premię dodaną do testów umiejętności, rzutów ataku i rzutów obronnych, które wykonuje z biegłością) i nie może on rzucać zaklęć, manifestować mocy, rozumieć języka ani komunikować się w żaden zrozumiały sposób. Wszystkie te efekty utrzymują się przez 1 minutę."
         ]
       }
     ],
@@ -1719,20 +1719,20 @@
   },
   "telepath-talent": {
     "name": "Talent telepaty",
-    "subtitle": "Humanoidalny (Talent), stopień wyzwania 4",
+    "subtitle": "Humanoidalny (Talent), skala wyzwania 4",
     "size": "Średni",
     "creatureType": "Humanoidalny (Talent)",
-    "alignment": "Dowolne nastawienie",
+    "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +5, Mądrość +2",
-    "skills": "Arkana +5, Perswazja +5",
+    "skills": "Wiedza tajemna +5, Perswazja +5",
     "vulnerabilities": "",
     "resistances": "",
     "immunities": "",
     "conditionImmunities": "",
-    "senses": "Percepcja bierna 10",
+    "senses": "Pasywna percepcja 10",
     "languages": "dowolne trzy języki, telepatia 30 stóp.",
-    "crDisplay": "4 (XP 1100; PB +2)",
+    "crDisplay": "4 (PD 1100; PB +2)",
     "habitat": "",
     "treasure": "",
     "traits": [],
@@ -1751,22 +1751,22 @@
       {
         "name": "Psychiczne dźgnięcie (moc 1. kręgu)",
         "entries": [
-          "Jedna istota, którą telepata widzi w promieniu 30 metrów od niej, musi wykonać rzut obronny na Inteligencję {@dc 13}, w przeciwnym razie otrzyma 16 ({@damage 3d10}) obrażeń psychicznych."
+          "Jedna istota, którą telepata widzi w promieniu 120 stóp od niej, musi wykonać rzut obronny na Inteligencję {@dc 13}, w przeciwnym razie otrzyma 16 ({@damage 3d10}) obrażeń psychicznych."
         ]
       },
       {
         "name": "Sztylet Umysłu (3/dzień; moc 3. kręgu)",
         "entries": [
-          "Telepata wybiera jedno stworzenie, które widzi w promieniu 60 stóp od siebie i które musi wykonać rzut obronny na Inteligencję {@dc 13}. W przypadku nieudanego rzutu obronnego cel otrzymuje 22 ({@damage 4d10}) obrażeń psychicznych i w swojej następnej turze może wykonać tylko akcje Doskoku, Wycofania się lub Uniku. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i może normalnie rozegrać swoją turę."
+          "Telepata wybiera jedno stworzenie, które widzi w promieniu 60 stóp od siebie i które musi wykonać rzut obronny na Inteligencję {@dc 13}. W przypadku nieudanego rzutu obronnego cel otrzymuje 22 ({@damage 4d10}) obrażenia psychiczne i w swojej następnej turze może wykonać tylko akcje Doskoku, Wycofania się lub Uniku. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i może normalnie rozegrać swoją turę."
         ]
       },
       {
         "name": "Arlekin (1/dzień; moc 4. kręgu; koncentracja)",
         "entries": [
-          "Telepata wybiera jedną humanoidalną istotę, którego widzi w promieniu 30 metrów od niego, który musi wykonać udany rzut obronny na Mądrość {@dc 13} lub być {@condition charmed} przez telepatę przez 1 godzinę.",
-          "Podczas gdy celem jest w ten sposób {@condition charmed}, telepata ma z nimi połączenie telepatyczne, o ile obaj znajdują się na tej samej płaszczyźnie istnienia. Telepata może używać tego łącza telepatycznego do wydawania celowi poleceń (nie wymaga to żadnego działania), których cel stara się przestrzegać. Jeśli cel wykona rozkaz i nie otrzyma dalszych wskazówek od telepaty, broni się i zachowuje najlepiej jak potrafi.",
+          "Telepata wybiera jedną humanoidalną istotę, którego widzi w promieniu 120 stóp od niego, który musi wykonać udany rzut obronny na Mądrość {@dc 13} lub zostać {@condition charmed} przez telepatę przez 1 godzinę.",
+          "Podczas gdy celem jest w ten sposób {@condition charmed}, telepata ma z nimi połączenie telepatyczne, o ile obaj znajdują się na tym samym planie istnienia. Telepata może używać tego łącza telepatycznego do wydawania celowi poleceń (nie wymaga to żadnego działania), których cel stara się przestrzegać. Jeśli cel wykona rozkaz i nie otrzyma dalszych wskazówek od telepaty, broni się i zachowuje najlepiej jak potrafi.",
           "Telepata może użyć akcji, aby przejąć całkowitą i precyzyjną kontrolę nad celem {@condition charmed}. Do końca następnej tury telepaty cel wykonuje tylko te akcje, które telepata wybierze i nie robi nic więcej. W tym czasie telepata może również spowodować, że cel użyje reakcji, ale wymaga to, aby telepata również użył swojej reakcji.",
-          "Za każdym razem, gdy cel otrzymuje obrażenia, wykonuje nowy rzut obronny na Mądrość. Jeśli rzut obronny się powiedzie, warunek {@condition charmed} kończy się."
+          "Za każdym razem, gdy cel otrzymuje obrażenia, wykonuje nowy rzut obronny na Mądrość. Jeśli rzut obronny się powiedzie, stan {@condition charmed} kończy się."
         ]
       }
     ],
@@ -1787,7 +1787,7 @@
   },
   "corpsewrought-creature": {
     "name": "Trupi konstrukt",
-    "subtitle": "Konstrukt, stopień wyzwania -",
+    "subtitle": "Konstrukt, skala wyzwania -",
     "size": "Średni",
     "creatureType": "Konstrukt",
     "alignment": "",
@@ -1799,7 +1799,7 @@
     "resistances": "",
     "immunities": "trucizna; piorun",
     "conditionImmunities": "zatruty",
-    "senses": "widzenie w ciemnościach na odległość 60 stóp, percepcja pasywna 11",
+    "senses": "widzenie w ciemnościach na odległość 60 stóp, pasywna percepcja 11",
     "languages": "rozumie języki swego twórcy, lecz nie potrafi mówić",
     "crDisplay": "-",
     "habitat": "",

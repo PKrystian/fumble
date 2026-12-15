@@ -319,7 +319,7 @@ describe('compendium rows for equipment', () => {
 
   it('checks weapon proficiency', () => {
     expect(isProficient(entry({ weaponCategory: 'simple' }), 'Prosta')).toBe(true);
-    expect(isProficient(entry({ weaponCategory: 'wojenny' }), 'Prosta')).toBe(false);
+    expect(isProficient(entry({ weaponCategory: 'wojskowy' }), 'Prosta')).toBe(false);
     expect(isProficient(entry({ name: 'Whip' }), 'whips, whip')).toBe(true);
     expect(isProficient(entry({ name: ' ' }), ' ')).toBe(false);
     expect(isProficient(entry({}), 'Simple')).toBe(false);

@@ -129,7 +129,7 @@ const pl: Dictionary = {
     title: 'Szukaj',
     placeholder: 'Szukaj',
     shortcut: 'Ctrl K',
-    hint: 'Przeszukaj narzędzia, czary, potwory, przedmioty, własną zawartość, strony wiki i więcej.',
+    hint: 'Przeszukaj narzędzia, zaklęcia, potwory, przedmioty, własną zawartość, strony wiki i więcej.',
     toolCategory: 'Narzędzie',
     noResults: 'Brak wyników.',
     results: 'Wyniki wyszukiwania',
@@ -146,10 +146,10 @@ const pl: Dictionary = {
         'Pierwsza postać, pierwsza sesja jako MG, wybór klasy i to, jak działają rzuty k20.',
       party:
         'KP, punkty wytrzymałości, wartości pasywne i stany wszystkich postaci graczy.',
-      favorites: 'Wpisy kompendium oznaczone gwiazdką lub z twoimi notatkami.',
-      spellbooks: 'Śledź znane i przygotowane zaklęcia, limity, ST i komórki zaklęć.',
+      favorites: 'Wpisy kompendium oznaczone gwiazdką lub z Twoimi notatkami.',
+      spellbooks: 'Śledź znane i przygotowane zaklęcia, limity, ST i miejsca zaklęć.',
       planner:
-        'Rozpisz postać poziom po poziomie, z wieloklasowością i komórkami zaklęć.',
+        'Rozpisz postać poziom po poziomie, z wieloklasowością i miejscami zaklęć.',
       spellCards: 'Drukuj karty zaklęć z księgi zaklęć lub wybranych zaklęć.',
       bastions: 'Prowadź bastiony D&D 2024: pomieszczenia, rozkazy, tury i wydarzenia.',
       crafting: 'Licz czas i koszt rzemiosła i śledź dni czasu wolnego.',
@@ -161,7 +161,7 @@ const pl: Dictionary = {
       backgrounds: 'Znajduj pochodzenia, cechy, biegłości i wyposażenie początkowe.',
       feats: 'Przeszukuj atuty pochodzenia, ogólne, style walki i epickie dary.',
       items: 'Przeglądaj ekwipunek, magiczne przedmioty, broń, pancerze i narzędzia.',
-      spells: 'Filtruj czary według klasy, kręgu, szkoły, źródła i sposobu rzucania.',
+      spells: 'Filtruj zaklęcia według klasy, kręgu, szkoły, źródła i sposobu rzucania.',
       homebrew: 'Twórz, importuj, tłumacz i zarządzaj własną zawartością.',
       compendium: 'Otwieraj wszystkie kategorie z jednego przeszukiwalnego indeksu.',
       books: 'Czytaj zindeksowane podręczniki i przygody rozdział po rozdziale.',
@@ -172,7 +172,7 @@ const pl: Dictionary = {
       initiative: 'Śledź uczestników, punkty wytrzymałości, tury, rundy i stany.',
       battleMap: 'Przesuwaj żetony na siatce z mgłą wojny i pokazuj ją graczom.',
       encounter: 'Buduj starcia i porównuj PD potworów z budżetem drużyny.',
-      monsterBuilder: 'Twórz statblocki potworów i sprawdzaj ich skalę wyzwania.',
+      monsterBuilder: 'Twórz bloki statystyk potworów i sprawdzaj ich skalę wyzwania.',
       monsterCards: 'Drukuj karty potworów z bestiariusza lub zapisanego starcia.',
       loot: 'Generuj skarby, nagrody, łupy i magiczne przedmioty.',
       treasury: 'Zbieraj łupy drużyny, dziel monety i wysyłaj graczom ich części.',
@@ -195,12 +195,12 @@ const pl: Dictionary = {
         'Dwanaście gotowych postaci na 1. poziom, po jednej na klasę, i quiz do wyboru.',
       settings: 'Edycja treści, używana kampania, czytelność i instalacja aplikacji.',
       campaigns: 'Ustal dozwolone źródła, dodatki Fumble, zakazy i zasady domowe stołu.',
-      dice: 'Wykonuj rzuty, testy z ułatwieniem, pule kości i zapisane skróty.',
+      dice: 'Wykonuj rzuty, testy z przewagą, pule kości i zapisane skróty.',
       dpr: 'Porównuj obrażenia na rundę buildów, zaklęć i potworów przy dowolnej KP.',
       discord: 'Wysyłaj rzuty, tury, łupy i awanse na swój kanał Discorda.',
       data: 'Eksportuj lub przywracaj wszystkie lokalne dane Fumble w jednym pliku.',
     },
-    searchPlaceholder: 'Szukaj czarów, potworów i narzędzi',
+    searchPlaceholder: 'Szukaj zaklęć, potworów i narzędzi',
     continue: {
       title: 'Kontynuuj',
       character: 'Postać, poziom {{level}}',
@@ -792,11 +792,10 @@ const pl: Dictionary = {
         firearms:
           'Przeglądaj broń palną Fumble, efekty amunicji, granaty, spreje i modyfikacje broni.',
         bestiary:
-          'Przeglądaj potwory i stworzenia D&D 2024 według stopnia wyzwania, typu, rozmiaru i cech.',
+          'Przeglądaj potwory i stworzenia D&D 2024 według skali wyzwania, typu, rozmiaru i cech.',
         actions: 'Przeglądaj akcje D&D 2024 i zasady ich wykonywania podczas gry.',
         conditions: 'Przeglądaj stany, choroby i statusy D&D 2024 wraz z ich efektami.',
-        rules:
-          'Przeglądaj zasady D&D 2024 i odnośniki dla graczy oraz Mistrzów Podziemi.',
+        rules: 'Przeglądaj zasady D&D 2024 i odnośniki dla graczy oraz Mistrzów Gry.',
         deities: 'Przeglądaj bóstwa D&D, panteony, domeny i powiązane informacje.',
         hazards:
           'Przeglądaj zagrożenia D&D i niebezpieczeństwa środowiskowe dla przygód.',
@@ -881,7 +880,7 @@ const pl: Dictionary = {
         damage: 'obrażenia {{value}}',
         armorClass: 'klasa pancerza {{value}}',
         hitPoints: 'punkty wytrzymałości {{value}}',
-        challengeRating: 'stopień wyzwania {{value}}',
+        challengeRating: 'skala wyzwania {{value}}',
         abilityScores: 'wartości cech {{value}}',
         skills: 'umiejętności {{value}}',
         tools: 'narzędzia {{value}}',
@@ -894,7 +893,7 @@ const pl: Dictionary = {
         domains: 'domeny {{value}}',
         hazardType: 'typ zagrożenia {{value}}',
         boonType: 'typ daru {{value}}',
-        ability: 'zdolność {{value}}',
+        ability: 'cecha {{value}}',
         languageType: 'typ języka {{value}}',
         script: 'pismo {{value}}',
         typicalSpeakers: 'typowi użytkownicy {{value}}',
@@ -979,8 +978,8 @@ const pl: Dictionary = {
         weight: 'Masa',
         vulnerabilities: 'Podatności',
         legendaryActions: 'Akcje legendarne',
-        lairActions: 'Akcje leża',
-        spellcasting: 'Rzucanie czarów',
+        lairActions: 'Akcje legowiska',
+        spellcasting: 'Rzucanie zaklęć',
         hp: 'Punkty wytrzymałości',
         ac: 'Klasa pancerza',
         time: 'Koszt akcji',
@@ -1010,18 +1009,18 @@ const pl: Dictionary = {
         ritual: 'Rytuał',
         type: 'Typ',
         rarity: 'Rzadkość',
-        attunement: 'Zestrojenie',
+        attunement: 'Dostrojenie',
         properties: 'Właściwości',
         cr: 'SW',
-        alignment: 'Nastawienie',
+        alignment: 'Charakter',
         habitat: 'Siedlisko',
         resistances: 'Odporności',
-        immunities: 'Immunitety',
+        immunities: 'Niewrażliwości',
         conditionImmunities: 'Odporności na stany',
         languages: 'Języki',
         kind: 'Rodzaj',
         pantheon: 'Panteon',
-        ability: 'Zdolność',
+        ability: 'Cecha',
         source: 'Źródło',
       },
     },
@@ -1084,7 +1083,7 @@ const pl: Dictionary = {
       ruleType: 'Zasada ({{type}})',
       action: 'Akcja',
       time: 'Czas',
-      alignment: 'Nastawienie',
+      alignment: 'Charakter',
       domains: 'Domeny',
       symbol: 'Symbol',
       rollOnTable: 'Rzuć {{dice}} na tej tabeli',
@@ -1094,7 +1093,7 @@ const pl: Dictionary = {
       armorClass: 'Klasa Pancerza',
       properties: 'Właściwości',
       mastery: 'Mistrzostwo broni',
-      attunement: 'Zestrojenie',
+      attunement: 'Dostrojenie',
       weight: 'Waga',
       value: 'Wartość',
       bonuses: 'Premie',
@@ -1114,7 +1113,7 @@ const pl: Dictionary = {
       },
       progression: 'Rozwój',
       progressionLevel: 'Poziom {{level}}',
-      progressionSlots: 'Komórki zaklęć',
+      progressionSlots: 'Miejsca zaklęć',
       ac: 'KP',
       initiative: 'Inicjatywa',
       hp: 'Wytrzymałość',
@@ -1122,7 +1121,7 @@ const pl: Dictionary = {
       skills: 'Umiejętności',
       vulnerabilities: 'Podatności',
       resistances: 'Odporności',
-      immunities: 'Immunitety',
+      immunities: 'Niewrażliwości',
       conditionImmunities: 'Odporności na stany',
       senses: 'Zmysły',
       languages: 'Języki',
@@ -1213,8 +1212,8 @@ const pl: Dictionary = {
         coins: 'Monety',
         concentration: 'Koncentracja',
         cp: 'Miedziane',
-        crMax: 'Maks. stopień wyzwania',
-        crMin: 'Min. stopień wyzwania',
+        crMax: 'Maks. skala wyzwania',
+        crMin: 'Min. skala wyzwania',
         designers: 'Projektanci',
         dpr: 'Obrażenia na rundę',
         effect: 'Efekt',
@@ -1368,7 +1367,7 @@ const pl: Dictionary = {
       empty: 'Brak projektów czasu wolnego.',
       add: 'Dodaj projekt',
       name: 'Nazwa projektu',
-      namePlaceholder: 'Zbroja płytowa, trening z narzędziami złodzieja...',
+      namePlaceholder: 'Zbroja płytowa, trening z złodziejskimi narzędziami...',
       kind: 'Rodzaj',
       kinds: {
         item: 'Przedmiot niemagiczny',
@@ -1411,13 +1410,13 @@ const pl: Dictionary = {
         simple: 'Prosta',
         martial: 'Wojskowa',
         shortswords: 'Krótki miecz',
-        thievesTools: 'Narzędzia złodziei',
+        thievesTools: 'Złodziejskie narzędzia',
         tinkersTools: 'Narzędzia majsterkowicza',
       },
     },
     companions: {
       intro:
-        'Prowadź chowańce, zwierzęcych towarzyszy, wierzchowce, przywołańców oraz formy Dzikiej Postaci i Polimorfii z ich własnymi PW. Wybierz stworzenie z bestiariusza albo dodaj własne.',
+        'Prowadź chowańce, zwierzęcych towarzyszy, wierzchowce, przywołańców oraz formy Dzikiej Postaci i Przemiany z ich własnymi PW. Wybierz stworzenie z bestiariusza albo dodaj własne.',
       newKind: 'Dodaj jako',
       fromBestiary: 'Stworzenie z bestiariusza',
       search: 'Szukaj stworzeń',
@@ -1445,10 +1444,10 @@ const pl: Dictionary = {
       added: 'Dodano do Inicjatywy.',
       openInitiative: 'Otwórz Inicjatywę',
       combatantName: '{{name}} ({{owner}})',
-      showStatblock: 'Pokaż statblok',
-      hideStatblock: 'Ukryj statblok',
+      showStatblock: 'Pokaż blok statystyk',
+      hideStatblock: 'Ukryj blok statystyk',
       openBestiary: 'Otwórz w Bestiariuszu',
-      loading: 'Wczytywanie statbloku...',
+      loading: 'Wczytywanie bloku statystyk...',
       missing: 'Tego stworzenia nie ma już w bestiariuszu.',
     },
     levelUp: {
@@ -1500,8 +1499,8 @@ const pl: Dictionary = {
       spells: 'Rzucanie zaklęć',
       spellCounts:
         'Sztuczki: {{cantripsBefore}} na {{cantrips}}. Przygotowane lub znane zaklęcia: {{limitBefore}} na {{limit}}.',
-      slots: 'Komórki zaklęć według poziomu: teraz {{before}}, po awansie {{after}}.',
-      updateSlots: 'Zaktualizuj komórki zaklęć na karcie',
+      slots: 'Miejsca zaklęć według poziomu: teraz {{before}}, po awansie {{after}}.',
+      updateSlots: 'Zaktualizuj miejsca zaklęć na karcie',
     },
     unnamed: 'Bez imienia',
     dmBadge: 'MG',
@@ -1664,14 +1663,14 @@ const pl: Dictionary = {
         rage: 'Szał',
         recklessAttack: 'Brawurowy Atak',
         bless: 'Błogosławieństwo',
-        bane: 'Klątwa',
+        bane: 'Zmora',
         guidance: 'Wskazówka',
         shieldOfFaith: 'Tarcza Wiary',
         shield: 'Tarcza',
         haste: 'Przyspieszenie',
         huntersMark: 'Znak Łowcy',
-        hex: 'Klątwa Wiedźmy',
-        divineFavor: 'Boskie Błogosławieństwo',
+        hex: 'Urok',
+        divineFavor: 'Boska Łaska',
         longstrider: 'Długi Krok',
       },
     },
@@ -1719,7 +1718,7 @@ const pl: Dictionary = {
           save: 'Rzuty obronne',
         },
         bonusHint:
-          'Premie działają, gdy przedmiot jest założony, a jeśli wymaga zestrojenia, także zestrojony. Atak i obrażenia dotyczą tylko tej broni.',
+          'Premie działają, gdy przedmiot jest założony, a jeśli wymaga dostrojenia, także dostrojony. Atak i obrażenia dotyczą tylko tej broni.',
         weapon: 'Broń',
         isWeapon: 'Atakuj tym przedmiotem',
         damage: 'Kości obrażeń',
@@ -1789,7 +1788,7 @@ const pl: Dictionary = {
       },
       resources: {
         empty:
-          'Śledź zdolności o ograniczonej liczbie użyć, np. Szał, Boski kanał albo Bardyczną inspirację.',
+          'Śledź zdolności o ograniczonej liczbie użyć, np. Szał, Boski Kanał albo Bardowską Inspirację.',
         add: 'Dodaj zdolność',
         edit: 'Edytuj',
         done: 'Gotowe',
@@ -1905,7 +1904,7 @@ const pl: Dictionary = {
         swim: 'Pływanie',
         climb: 'Wspinaczka',
         fly: 'Lot',
-        heroicInspiration: 'Heroiczna Inspiracja',
+        heroicInspiration: 'Bohaterska inspiracja',
       },
       hp: {
         summary: '{{current}} z {{max}} punktów wytrzymałości, tymczasowe: {{temp}}',
@@ -1971,16 +1970,16 @@ const pl: Dictionary = {
         shortTitle: 'Krótki odpoczynek?',
         longTitle: 'Długi odpoczynek?',
         shortSummary:
-          'Odnowione zostaną komórki zaklęć, zdolności i ładunki przedmiotów odzyskiwane po krótkim odpoczynku. Kości wytrzymałości wydajesz osobno, aby się leczyć.',
+          'Odnowione zostaną miejsca zaklęć, zdolności i ładunki przedmiotów odzyskiwane po krótkim odpoczynku. Kości wytrzymałości wydajesz osobno, aby się leczyć.',
         longSummary:
-          'PW wrócą do {{max}}, tymczasowe PW i rzuty przeciw śmierci zostaną wyczyszczone, odnowią się wszystkie komórki zaklęć, zdolności oraz ładunki przedmiotów odnawiane po odpoczynku, wyczerpanie spadnie o jeden poziom, a odzyskane kości wytrzymałości: {{dice}}.',
+          'PW wrócą do {{max}}, tymczasowe PW i rzuty przeciw śmierci zostaną wyczyszczone, odnowią się wszystkie miejsca zaklęć, zdolności oraz ładunki przedmiotów odnawiane po odpoczynku, wyczerpanie spadnie o jeden poziom, a odzyskane kości wytrzymałości: {{dice}}.',
         shortDone: 'Zakończono krótki odpoczynek.',
         longDone: 'Zakończono długi odpoczynek.',
       },
       passives: {
-        perception: 'Spostrzegawczość',
-        insight: 'Wnikliwość',
-        investigation: 'Dochodzenie',
+        perception: 'Percepcja',
+        insight: 'Intuicja',
+        investigation: 'Śledztwo',
       },
       proficiencies: {
         armor: 'Pancerz',
@@ -2007,15 +2006,15 @@ const pl: Dictionary = {
         exhaustionDeath: 'Na poziomie 6 postać umiera.',
         endedIncapacitated:
           'Koncentracja zakończona ({{name}}), bo postać jest bezradna.',
-        resistancesImmunities: 'Odporności / Immunitety',
+        resistancesImmunities: 'Odporności / Niewrażliwości',
       },
       spellcasting: {
         notSpellcaster:
-          'Nie rzuca zaklęć. Wybierz zdolność rzucania zaklęć w zakładce Zaklęcia.',
-        ability: 'Zdolność',
+          'Nie rzuca zaklęć. Wybierz cechę rzucania zaklęć w zakładce Zaklęcia.',
+        ability: 'Cecha',
         saveDc: 'ST Rzutu',
         attack: 'Atak',
-        noSlots: 'Nie skonfigurowano komórek zaklęć.',
+        noSlots: 'Nie skonfigurowano miejsc zaklęć.',
         remaining: '{{remaining}} z {{max}}',
       },
       sessionQuick: {
@@ -2060,23 +2059,23 @@ const pl: Dictionary = {
       },
       skillNames: {
         acrobatics: 'Akrobatyka',
-        'animal-handling': 'Obchodzenie się ze Zwierzętami',
-        arcana: 'Wiedza Tajemna',
+        'animal-handling': 'Opieka nad zwierzętami',
+        arcana: 'Wiedza tajemna',
         athletics: 'Atletyka',
         deception: 'Oszustwo',
         history: 'Historia',
-        insight: 'Wnikliwość',
+        insight: 'Intuicja',
         intimidation: 'Zastraszanie',
-        investigation: 'Dochodzenie',
+        investigation: 'Śledztwo',
         medicine: 'Medycyna',
         nature: 'Przyroda',
-        perception: 'Spostrzegawczość',
+        perception: 'Percepcja',
         performance: 'Występy',
         persuasion: 'Perswazja',
         religion: 'Religia',
-        'sleight-of-hand': 'Zręczne Palce',
+        'sleight-of-hand': 'Zwinne dłonie',
         stealth: 'Skradanie się',
-        survival: 'Przetrwanie',
+        survival: 'Sztuka przetrwania',
       },
       tabs: {
         actions: 'Akcje',
@@ -2123,7 +2122,7 @@ const pl: Dictionary = {
         namePlaceholder: 'Nazwa przedmiotu',
         descPlaceholder: 'Krótki opis',
         add: 'Dodaj przedmiot',
-        attuned: 'Zestrojony',
+        attuned: 'Dostrojony',
         details: 'Szczegóły: {{name}}',
         itemWeight: '{{weight}} funta za sztukę',
         carrying: 'Niesiesz {{weight}} z {{capacity}} funtów.',
@@ -2134,10 +2133,10 @@ const pl: Dictionary = {
         dawnDone: 'Świt: {{list}}.',
         dawnNothing: 'Świt: brak ładunków do odnowienia.',
         regained: '{{name}} +{{count}}',
-        attunedTo: 'Zestrojony z {{name}}',
-        attunement: 'Zestrojenie z {{count}} z {{max}} magicznych przedmiotów.',
+        attunedTo: 'Dostrojony z {{name}}',
+        attunement: 'Dostrojenie z {{count}} z {{max}} magicznych przedmiotów.',
         attunementOver:
-          'Zestrojenie z {{count}} przedmiotami. Postać może być zestrojona najwyżej z {{max}} magicznymi przedmiotami naraz.',
+          'Dostrojenie z {{count}} przedmiotami. Postać może być dostrojona najwyżej z {{max}} magicznymi przedmiotami naraz.',
       },
       featuresTab: {
         search: 'Szukaj cech',
@@ -2151,7 +2150,7 @@ const pl: Dictionary = {
         noMatches: 'Żadna cecha nie pasuje do wyszukiwania.',
         noDescription: 'Brak opisu.',
         copy: 'Skopiuj do moich cech',
-        copied: 'Skopiowano do twoich cech: {{name}}.',
+        copied: 'Skopiowano do Twoich cech: {{name}}.',
         featSource: 'Atut',
         openFeat: 'Otwórz {{name}} w kompendium',
         addFromCompendium: 'Dodaj atut z kompendium...',
@@ -2165,22 +2164,22 @@ const pl: Dictionary = {
         add: 'Dodaj cechę',
       },
       spellsTab: {
-        spellcastingAbility: 'Zdolność rzucania zaklęć',
+        spellcastingAbility: 'Cecha rzucania zaklęć',
         none: 'Brak',
         saveDc: 'ST rzutu obronnego',
         attack: 'Atak zaklęciem',
-        slots: 'Komórki zaklęć',
-        editSlots: 'Edytuj komórki',
+        slots: 'Miejsca zaklęć',
+        editSlots: 'Edytuj miejsca',
         slotsHelp:
-          'Ustaw liczbę komórek każdego poziomu. Komórki długiego odpoczynku wracają po długim odpoczynku, a komórki krótkiego odpoczynku, np. Magia Paktu, po każdym odpoczynku.',
-        longRestSlots: 'Komórki poziomu {{level}} (długi odpoczynek)',
-        shortRestSlots: 'Komórki poziomu {{level}} (krótki odpoczynek)',
-        noSlotsHint: 'Nie skonfigurowano jeszcze komórek zaklęć. Użyj Edytuj komórki.',
-        restHint: 'Krótki i długi odpoczynek w panelu PW odnawiają komórki zaklęć.',
+          'Ustaw liczbę miejsc każdego poziomu. Miejsca długiego odpoczynku wracają po długim odpoczynku, a miejsca krótkiego odpoczynku, np. Magia Paktu, po każdym odpoczynku.',
+        longRestSlots: 'Miejsca poziomu {{level}} (długi odpoczynek)',
+        shortRestSlots: 'Miejsca poziomu {{level}} (krótki odpoczynek)',
+        noSlotsHint: 'Nie skonfigurowano jeszcze miejsc zaklęć. Użyj Edytuj miejsca.',
+        restHint: 'Krótki i długi odpoczynek w panelu PW odnawiają miejsca zaklęć.',
         level: 'Poziom {{level}}',
         cantrips: 'Sztuczki',
-        spendSlot: 'Zużyj komórkę poziomu {{level}}',
-        recoverSlot: 'Odzyskaj komórkę poziomu {{level}}',
+        spendSlot: 'Zużyj miejsce poziomu {{level}}',
+        recoverSlot: 'Odzyskaj miejsce poziomu {{level}}',
         spells: 'Zaklęcia',
         filterLabel: 'Pokaż zaklęcia',
         all: 'Wszystkie ({{count}})',
@@ -2530,7 +2529,7 @@ const pl: Dictionary = {
     orTypeExpression: 'Lub wpisz wyrażenie',
     expressionPlaceholder: 'np. (2k6 + 4) / 2',
     savedRolls: 'Zapisane rzuty',
-    savedRollsHelp: 'Zapisz nazwane wyrażenia dla broni, czarów i częstych rzutów.',
+    savedRollsHelp: 'Zapisz nazwane wyrażenia dla broni, zaklęć i częstych rzutów.',
     savedRollName: 'Nazwa',
     savedRollNamePlaceholder: 'Miecz długi',
     savedRollExpression: 'Wyrażenie',
@@ -2557,7 +2556,7 @@ const pl: Dictionary = {
     rechargeRolled: 'wyrzucono {{result}} - {{status}}',
     rollTitle: 'Rzuć {{expression}}',
     description:
-      'Przygotuj rzut, połącz typy obrażeń lub użyj zapisanego zestawu broni i czarów.',
+      'Przygotuj rzut, połącz typy obrażeń lub użyj zapisanego zestawu broni i zaklęć.',
     prepareRoll: 'Przygotuj rzut',
     editRoll: 'Edytuj zapisany rzut',
     composerLabel: 'Sposób przygotowania rzutu',
@@ -2618,10 +2617,10 @@ const pl: Dictionary = {
       'Ustawienia dotyczą wszystkich składników danego typu. Nie zapisują się z bronią. Przerzut wyniku z historii powtarza ustawienia celu zapisane przy tym wyniku.',
     resistance: 'Odporność (połowa)',
     vulnerability: 'Podatność (podwójne)',
-    immunity: 'Immunitet (zero)',
+    immunity: 'Niewrażliwość (zero)',
     normalDamage: 'Zwykłe obrażenia',
     defenseOrder:
-      'Najpierw sumowane są obrażenia tego samego typu. Odporność dzieli je na pół z zaokrągleniem w dół, a podatność następnie podwaja. Immunitet zeruje obrażenia, także przy zaznaczonych pozostałych polach.',
+      'Najpierw sumowane są obrażenia tego samego typu. Odporność dzieli je na pół z zaokrągleniem w dół, a podatność następnie podwaja. Niewrażliwość zeruje obrażenia, także przy zaznaczonych pozostałych polach.',
     rollDamage: 'Rzuć obrażenia',
     swordExample: 'Miecz długi',
     smiteExample: 'Boskie Uderzenie',
@@ -2753,7 +2752,7 @@ const pl: Dictionary = {
       combat: 'Walka',
       speed: 'Szybkość (stopy)',
       initiative: 'Inicjatywa',
-      proficiency: 'Premia z biegłości',
+      proficiency: 'Premia biegłości',
       inspiration: 'Bohaterska inspiracja',
       yes: 'Tak',
       no: 'Nie',
@@ -2761,7 +2760,7 @@ const pl: Dictionary = {
       deathSavesValue: 'sukcesy: {{successes}}, porażki: {{failures}}',
       state: 'Stany',
       effects: 'Aktywne efekty: {{list}}',
-      abilities: 'Atrybuty',
+      abilities: 'Cechy',
       abilityValue: '{{score}} ({{modifier}}), rzut obronny {{save}}',
       skills: 'Umiejętności',
       proficient: 'biegłość',
@@ -2776,7 +2775,7 @@ const pl: Dictionary = {
       prepared: 'przygotowane',
       inventory: 'Ekwipunek',
       equipped: 'założone',
-      attuned: 'zestrojone',
+      attuned: 'dostrojone',
       features: 'Cechy i zdolności',
       resources: 'Ograniczone użycia',
     },
@@ -3032,7 +3031,7 @@ const pl: Dictionary = {
       health: {
         unhurt: 'Bez ran',
         wounded: 'Ranny',
-        bloodied: 'Krwawiący',
+        bloodied: 'Skrwawiony',
         down: 'Pokonany',
       },
     },
@@ -3161,7 +3160,7 @@ const pl: Dictionary = {
     addEffect: 'Dodaj efekt',
     addEffectFor: 'Dodaj efekt uczestnikowi {{name}}',
     effectName: 'Efekt',
-    effectNamePlaceholder: 'Błogosławieństwo, Unieruchomienie osoby...',
+    effectNamePlaceholder: 'Błogosławieństwo, Spętanie osoby...',
     effectNameRequired: 'Wpisz nazwę efektu.',
     effectRounds: 'Czas trwania w rundach',
     effectRoundsHint:
@@ -3191,20 +3190,20 @@ const pl: Dictionary = {
     legendaryMax: 'Akcje legendarne',
     resistanceMax: 'Legendarna Odporność',
     invalidUses: 'Wpisz liczbę całkowitą od 0 do {{limit}} albo zostaw puste.',
-    lairBadge: 'Akcje leża',
-    lairHint: 'Akcje leża odbywają się na inicjatywie 20 i przegrywają remisy.',
-    lairName: 'Akcje leża: {{name}}',
-    lairShow: 'Pokaż akcje leża',
-    lairHide: 'Ukryj akcje leża',
-    lairLoading: 'Wczytywanie akcji leża',
+    lairBadge: 'Akcje legowiska',
+    lairHint: 'Akcje legowiska odbywają się na inicjatywie 20 i przegrywają remisy.',
+    lairName: 'Akcje legowiska: {{name}}',
+    lairShow: 'Pokaż akcje legowiska',
+    lairHide: 'Ukryj akcje legowiska',
+    lairLoading: 'Wczytywanie akcji legowiska',
     lairError: 'Nie udało się wczytać bestiariusza.',
     lairMissing: 'Tego stworzenia nie ma już w bestiariuszu.',
-    addLair: 'Dodaj akcje leża',
-    lairManualName: 'Akcje leża',
-    inLair: 'Walka w leżu',
-    inLairHint: 'Używa wyższych liczników legendarnych dla stworzenia w leżu.',
+    addLair: 'Dodaj akcje legowiska',
+    lairManualName: 'Akcje legowiska',
+    inLair: 'Walka w legowisku',
+    inLairHint: 'Używa wyższych liczników legendarnych dla stworzenia w legowisku.',
     inLairActions:
-      'Używa liczników dla stworzenia w leżu i dodaje wpis akcji leża na inicjatywie 20.',
+      'Używa liczników dla stworzenia w legowisku i dodaje wpis akcji legowiska na inicjatywie 20.',
     reminders: 'Przypomnienia',
     alertExpired: 'Efekt {{effect}} u uczestnika {{name}} się skończył.',
     alertSave:
@@ -3370,20 +3369,20 @@ const pl: Dictionary = {
     invalidPrice: 'Wpisz cenę w sz, na przykład 50 albo 0.5.',
     rarity: 'Rzadkość',
     rarities: {
-      common: 'Pospolity',
-      uncommon: 'Niepospolity',
-      rare: 'Rzadki',
-      veryRare: 'Bardzo rzadki',
-      legendary: 'Legendarny',
+      common: 'Pospolita',
+      uncommon: 'Niepospolita',
+      rare: 'Rzadka',
+      veryRare: 'Bardzo rzadka',
+      legendary: 'Legendarna',
     },
     category: 'Kategoria przedmiotu',
     categories: {
       armor: 'Zbroja',
       potion: 'Mikstura',
       ring: 'Pierścień',
-      rod: 'Pręt',
+      rod: 'Berło',
       scroll: 'Zwój',
-      staff: 'Kostur',
+      staff: 'Laska',
       wand: 'Różdżka',
       weapon: 'Broń',
       wondrous: 'Cudowny przedmiot',
@@ -3421,7 +3420,7 @@ const pl: Dictionary = {
         'Biegłość w narzędziu podanym przy przedmiocie. Dla przedmiotów bez takiego narzędzia wybiera je MG.',
       assist:
         'Surowce kosztują połowę ceny zakupu, a pomocnicy potrzebują biegłości w tym samym narzędziu.',
-      arcana: 'Biegłość w Wiedzy tajemnej dla ciebie i każdego pomocnika.',
+      arcana: 'Biegłość w Wiedzy tajemnej dla Ciebie i każdego pomocnika.',
       magicTool: 'Biegłość w: {{tool}}.',
       baseItem:
         'Jeśli przedmiot to broń lub zbroja z ceną, zapłać też tę cenę albo najpierw wytwórz przedmiot.',
@@ -3429,21 +3428,21 @@ const pl: Dictionary = {
         'Każde zaklęcie, które przedmiot może rzucać, musi być przygotowane w każdym dniu pracy.',
       materials:
         'W mieście surowce są dostępne w 75 procentach przypadków, w innych osadach w 25 procentach. W przeciwnym razie sprawdź ponownie po 7 dniach.',
-      scribe: 'Biegłość w Wiedzy tajemnej albo w przyborach kaligrafa.',
+      scribe: 'Biegłość w Wiedzy tajemnej albo w przyborach kaligraficznych.',
       prepared: 'Zaklęcie przygotowane w każdym dniu pracy.',
       components:
         'Komponenty materialne pod ręką. Zużywane komponenty przepadają po ukończeniu zwoju.',
       herbalism: 'Biegłość w zestawie zielarza.',
     },
     tools: {
-      armor: 'narzędzia rymarza, narzędzia kowala albo narzędzia tkacza',
+      armor: 'narzędzia skórnika, narzędzia kowala albo narzędzia tkacza',
       potion: 'przybory alchemika albo zestaw zielarza',
-      ring: 'narzędzia jubilera',
+      ring: 'narzędzia jubilerskie',
       rod: 'narzędzia snycerza',
-      scroll: 'przybory kaligrafa',
+      scroll: 'przybory kaligraficzne',
       staff: 'narzędzia snycerza',
       wand: 'narzędzia snycerza',
-      weapon: 'narzędzia rymarza, narzędzia kowala albo narzędzia snycerza',
+      weapon: 'narzędzia skórnika, narzędzia kowala albo narzędzia snycerza',
       wondrous: 'narzędzia majsterkowicza albo narzędzie dla przedmiotu bazowego',
     },
     projectTitle: 'Śledź na karcie postaci',
@@ -3478,7 +3477,7 @@ const pl: Dictionary = {
     editTitle: 'Edytuj termin sesji',
     ics: 'Pobierz terminy (.ics)',
     shareHint:
-      'Udostępnianie wysyła daty, miejsca i podsumowania dla graczy, ale nie twoje plany. Plik .ics dodaje nadchodzące terminy do Kalendarza Google, Apple albo Outlooka.',
+      'Udostępnianie wysyła daty, miejsca i podsumowania dla graczy, ale nie Twoje plany. Plik .ics dodaje nadchodzące terminy do Kalendarza Google, Apple albo Outlooka.',
     added: 'Dodane terminy: {{count}}.',
     addedPartly:
       'Dodane terminy: {{count}}. Harmonogram mieści najwyżej {{limit}} terminów.',
@@ -3496,7 +3495,7 @@ const pl: Dictionary = {
     placePlaceholder: 'U Ani, Discord, link do Foundry...',
     plan: 'Plan dla MG',
     planHint:
-      'Tylko dla ciebie. Plany nie trafiają do udostępnianych linków ani plików kalendarza.',
+      'Tylko dla Ciebie. Plany nie trafiają do udostępnianych linków ani plików kalendarza.',
     recap: 'Podsumowanie dla graczy',
     recapHint:
       'Widoczne dla graczy. Możesz je skopiować z połączonego wpisu w dzienniku sesji.',
@@ -3577,7 +3576,7 @@ const pl: Dictionary = {
     notes: 'Notatki z sesji',
     notesPlaceholder: 'Imiona, wskazówki, decyzje, przypomnienia...',
     transcriptEmptyState:
-      'Transkrypcja twojej sesji pojawi się tutaj, gdy zaczniesz mówić...',
+      'Transkrypcja Twojej sesji pojawi się tutaj, gdy zaczniesz mówić...',
 
     description: 'Notatki, transkrypcje i wiedza o kampanii zapisane na tym urządzeniu.',
     untitled: 'Sesja bez tytułu',
@@ -4081,7 +4080,7 @@ const pl: Dictionary = {
     },
     footerNote:
       'Kolekcje Bardify odtwarzają playlisty YouTube, a pojedyncze utwory są zapętlane. ' +
-      'Przeciągaj kafelki, aby zmienić ich kolejność; twoja lista jest zapisywana w tej ' +
+      'Przeciągaj kafelki, aby zmienić ich kolejność; Twoja lista jest zapisywana w tej ' +
       'przeglądarce.',
   },
   bastion: {
@@ -4300,7 +4299,7 @@ const pl: Dictionary = {
       copy: 'Kopiuj wyniki',
       empty: 'Dodaj wiersze, aby rzucać na tę tabelę.',
       syntax:
-        'W wierszu [[2d6]] rzuca kośćmi, a [[@Nazwa tabeli]] rzuca na inną z twoich tabel.',
+        'W wierszu [[2d6]] rzuca kośćmi, a [[@Nazwa tabeli]] rzuca na inną z Twoich tabel.',
     },
     rows: {
       title: 'Wiersze ({{count}})',
@@ -4392,9 +4391,9 @@ const pl: Dictionary = {
       name: 'Postać',
       ac: 'KP',
       hp: 'PW',
-      perception: 'Bierna Spostrzegawczość',
-      insight: 'Bierna Wnikliwość',
-      investigation: 'Bierne Dochodzenie',
+      perception: 'Pasywna Percepcja',
+      insight: 'Pasywna Intuicja',
+      investigation: 'Pasywne Śledztwo',
       dc: 'ST zaklęć',
     },
     dice: {
@@ -5040,7 +5039,7 @@ const pl: Dictionary = {
       'Dane są zapisane w samym linku. Nic nie zostało wysłane i nic nie zostanie zapisane, dopóki tego nie dodasz.',
     campaignActivate: 'Kampania trafi do Twoich kampanii i zacznie być używana.',
     scheduleMerge:
-      'Terminy trafią do twojego harmonogramu sesji. Terminy dodane wcześniej z tego harmonogramu zostaną zaktualizowane, a twoje własne zostaną bez zmian.',
+      'Terminy trafią do Twojego harmonogramu sesji. Terminy dodane wcześniej z tego harmonogramu zostaną zaktualizowane, a Twoje własne zostaną bez zmian.',
     monsterReplace: 'To zastąpi potwora, którego edytujesz w kreatorze potworów.',
     encounterReplace:
       'Starcie trafi do zapisanych starć i zastąpi obecny szkic w kreatorze starć.',
@@ -5068,7 +5067,7 @@ const pl: Dictionary = {
       table: 'Wiersze: {{count}}, rzut {{dice}}',
       shop: 'Oferty: {{count}}',
       dpr: 'Ataki: {{count}}',
-      monster: 'Stopień wyzwania {{cr}}',
+      monster: 'Skala wyzwania {{cr}}',
       faction: 'Zegary: {{clocks}}, członkowie: {{members}}',
       safety: 'Linie: {{lines}}, zasłony: {{veils}}',
       schedule: 'Terminy: {{count}}',
@@ -5256,10 +5255,10 @@ const pl: Dictionary = {
         'Dni w drodze: {{days}}. Jedzenie: {{food}} funtów. Woda: {{water}} galonów.',
       modes: {
         foot: 'Pieszo lub konno',
-        airship: 'Statek powietrzny',
+        airship: 'Sterowiec',
         galley: 'Galera',
-        keelboat: 'Łódź rzeczna',
-        longship: 'Łódź wikingów',
+        keelboat: 'Łódź kilowa',
+        longship: 'Drakkar',
         rowboat: 'Łódź wiosłowa',
         sailingShip: 'Żaglowiec',
         warship: 'Okręt wojenny',
@@ -5298,7 +5297,7 @@ const pl: Dictionary = {
     description:
       'Oblicz średnie obrażenia na rundę przeciwko celowi. Porównuj buildy, bronie, zaklęcia i ataki potworów obok siebie.',
     seoDescription:
-      'Oblicz obrażenia na rundę w D&D z szansą trafienia, trafieniami krytycznymi, przewagą, zaklęciami z rzutem obronnym, Skrytym Atakiem i odpornością oraz porównaj buildy.',
+      'Oblicz obrażenia na rundę w D&D z szansą trafienia, trafieniami krytycznymi, przewagą, zaklęciami z rzutem obronnym, Skrytobójczym Atakiem i odpornością oraz porównaj buildy.',
     reset: 'Zacznij od nowa',
     resetConfirm: 'Zacząć od nowa? Wszystkie zestawy i cel zostaną zresetowane.',
     kinds: {
@@ -5370,7 +5369,7 @@ const pl: Dictionary = {
     riders: {
       title: 'Raz na turę',
       description:
-        'Obrażenia dodawane do pierwszego trafienia w turze, na przykład Skryty Atak. Trafienie krytyczne podwaja ich kości.',
+        'Obrażenia dodawane do pierwszego trafienia w turze, na przykład Skrytobójczy Atak. Trafienie krytyczne podwaja ich kości.',
       add: 'Dodaj obrażenia',
       default: 'Dodatkowe obrażenia {{n}}',
       name: 'Nazwa',
@@ -5380,7 +5379,7 @@ const pl: Dictionary = {
     import: {
       title: 'Dodaj z Kompendium',
       description:
-        'Dodaj ataki potwora z bestiariusza albo atak bronią na podstawie modyfikatora cechy i premii z biegłości. Zdolności z ładowaniem liczą się tak, jakby były używane co rundę, więc usuń je, by zobaczyć stałe obrażenia.',
+        'Dodaj ataki potwora z bestiariusza albo atak bronią na podstawie modyfikatora cechy i premii biegłości. Zdolności z ładowaniem liczą się tak, jakby były używane co rundę, więc usuń je, by zobaczyć stałe obrażenia.',
       monsterTab: 'Ataki potwora',
       weaponTab: 'Broń',
       monsterSearch: 'Szukaj potworów',
@@ -5393,7 +5392,7 @@ const pl: Dictionary = {
       weapon: 'Broń',
       weaponOption: '{{name}} ({{dice}})',
       ability: 'Modyfikator cechy',
-      proficiency: 'Premia z biegłości',
+      proficiency: 'Premia biegłości',
       magic: 'Premia magiczna',
       weaponAdd: 'Dodaj atak bronią',
       weaponAdded: 'Dodano {{name}}.',
@@ -5444,7 +5443,7 @@ const pl: Dictionary = {
     character: 'Postać bez nazwy',
     monster: 'Potwór bez nazwy',
     description:
-      'Pobierz plik dla wirtualnego stołu. Przenoszą się nazwy, liczby, biegłości, cechy, czary i przedmioty; automatyzację, taką jak rzuty ataku i wzory obrażeń, ustawisz już na stole.',
+      'Pobierz plik dla wirtualnego stołu. Przenoszą się nazwy, liczby, biegłości, cechy, zaklęcia i przedmioty; automatyzację, taką jak rzuty ataku i wzory obrażeń, ustawisz już na stole.',
     failed: 'Nie udało się pobrać pliku. Spróbuj ponownie.',
     foundry: {
       title: 'Foundry VTT (system D&D Fifth Edition)',
@@ -5470,7 +5469,7 @@ const pl: Dictionary = {
   bookmarks: {
     title: 'Ulubione i notatki',
     description:
-      'Wpisy kompendium oznaczone gwiazdką lub z twoimi notatkami. Zostają w tej przeglądarce i trafiają do kopii zapasowej.',
+      'Wpisy kompendium oznaczone gwiazdką lub z Twoimi notatkami. Zostają w tej przeglądarce i trafiają do kopii zapasowej.',
     favorite: 'Dodaj do ulubionych',
     favorited: 'W ulubionych',
     unfavorite: 'Usuń z ulubionych',
@@ -5479,7 +5478,7 @@ const pl: Dictionary = {
     deleteNote: 'Usuń notatkę',
     noteTitle: 'Twoja notatka',
     noteLabel: 'Twoja notatka: {{name}}',
-    noteHint: '{{count}} z {{max}} znaków. Tę notatkę widzisz tylko ty.',
+    noteHint: '{{count}} z {{max}} znaków. Tę notatkę widzisz tylko Ty.',
     full: 'Osiągnięto limit zapisanych wpisów. Najpierw usuń część w Ulubionych i notatkach.',
     empty:
       'Na razie nic tu nie ma. Otwórz dowolny wpis w Kompendium i dodaj go do ulubionych albo napisz notatkę.',
@@ -5491,7 +5490,7 @@ const pl: Dictionary = {
     views: { all: 'Wszystko', favorites: 'Ulubione', notes: 'Z notatkami' },
     noMatches: 'Brak pasujących wpisów.',
     remove: 'Usuń {{name}}',
-    removeConfirm: 'Usunąć {{name}} razem z twoją notatką?',
+    removeConfirm: 'Usunąć {{name}} razem z Twoją notatką?',
     removed: 'Usunięto {{name}}.',
     unfavorited: 'Usunięto {{name}} z ulubionych. Notatka zostaje.',
   },
@@ -5512,7 +5511,7 @@ const pl: Dictionary = {
     summary: 'Podsumowanie drużyny',
     members: 'Postacie',
     averageLevel: 'Średni poziom',
-    bestPerception: 'Najlepsza pasywna Spostrzegawczość',
+    bestPerception: 'Najlepsza pasywna Percepcja',
     toInitiative: 'Dodaj drużynę do inicjatywy',
     toEncounter: 'Użyj w kalkulatorze spotkań',
     openInitiative: 'Otwórz inicjatywę',
@@ -5525,9 +5524,9 @@ const pl: Dictionary = {
     down: 'Nieprzytomna: sukcesy {{successes}}, porażki {{failures}}',
     speed: 'Szybkość',
     spellDc: 'ST zaklęć',
-    perception: 'Spostrzegawczość',
-    insight: 'Wnikliwość',
-    investigation: 'Dochodzenie',
+    perception: 'Percepcja',
+    insight: 'Intuicja',
+    investigation: 'Śledztwo',
     languages: 'Języki: {{languages}}',
   },
   compare: {
@@ -5613,9 +5612,9 @@ const pl: Dictionary = {
     },
   },
   npcStatblock: {
-    action: 'Utwórz statblock BN',
+    action: 'Utwórz blok statystyk BN',
     confirm:
-      'Kreator potworów zawiera już: {{current}}. Zastąpić go statblokiem utworzonym z postaci {{name}}?',
+      'Kreator potworów zawiera już: {{current}}. Zastąpić go blokiem statystyk utworzonym z postaci {{name}}?',
     unarmed: 'Atak bez broni',
     unarmedText:
       '{@atkr m} {@hit {{bonus}}}, zasięg 5 stóp. {@h}{{average}} obrażeń obuchowych.',
@@ -5626,23 +5625,23 @@ const pl: Dictionary = {
       '{{name}} rzuca zaklęcia. Cecha do rzucania zaklęć: {{ability}}, ST testu przeciw zaklęciom {@dc {{dc}}}, {@hit {{bonus}}} do trafienia atakami zaklęciami.',
     cantrips: 'Sztuczki: {{list}}',
     spellLevel: 'Poziom {{level}}: {{list}}',
-    spellLevelSlots: 'Poziom {{level}} (komórki: {{slots}}): {{list}}',
+    spellLevelSlots: 'Poziom {{level}} (miejsca: {{slots}}): {{list}}',
     speed: {
       walk: '{{value}} stóp',
       swim: 'pływanie {{value}} stóp',
       climb: 'wspinaczka {{value}} stóp',
       fly: 'latanie {{value}} stóp',
     },
-    passive: 'Bierna Percepcja {{value}}',
+    passive: 'Pasywna Percepcja {{value}}',
     humanoid: 'Humanoidalny',
     humanoidOf: 'Humanoidalny ({{species}})',
   },
   monsterBuilder: {
     title: 'Kreator potworów',
     description:
-      'Zbuduj statblock stworzenia, sprawdź jego skalę wyzwania metodą z Przewodnika Mistrza Podziemi (2014) i zapisz go jako zawartość własną dla bestiariusza i kreatora starć.',
+      'Zbuduj blok statystyk stworzenia, sprawdź jego skalę wyzwania metodą z Przewodnika Mistrza Podziemi (2014) i zapisz go jako zawartość własną dla bestiariusza i kreatora starć.',
     seoDescription:
-      'Stwórz statblock potwora D&D, policz jego skalę wyzwania z PW, KP, obrażeń i premii do ataku i zapisz go jako zawartość własną.',
+      'Stwórz blok statystyk potwora D&D, policz jego skalę wyzwania z PW, KP, obrażeń i premii do ataku i zapisz go jako zawartość własną.',
     newMonster: 'Nowy potwór',
     newConfirm: 'Zacząć nowego potwora? Obecny szkic zostanie wyczyszczony.',
     save: 'Zapisz jako zawartość własną',
@@ -5656,7 +5655,7 @@ const pl: Dictionary = {
     openCompendium: 'Otwórz w kompendium',
     encounter: 'Dodaj do starcia',
     print: 'Drukuj lub zapisz jako PDF',
-    preview: 'Podgląd statblocka',
+    preview: 'Podgląd bloku statystyk',
     crDisplay: '{{cr}} (PD {{xp}}; Premia biegłości {{pb}})',
     legendaryIntro:
       'Użycia akcji legendarnych: {{uses}}. Zaraz po turze innego stworzenia ten stwór może wydać jedno użycie, aby wykonać jedną z poniższych akcji; odzyskuje wszystkie wydane użycia na początku każdej swojej tury.',
@@ -5714,12 +5713,12 @@ const pl: Dictionary = {
     details: {
       title: 'Szczegóły',
       placeholders: {
-        skills: 'Percepcja +4, Ukrywanie się +6',
+        skills: 'Percepcja +4, Skradanie się +6',
         vulnerabilities: 'Ogień',
         resistances: 'Zimno; Trucizna',
         immunities: 'Nekrotyczne',
-        conditionImmunities: 'Zauroczony, Przestraszony',
-        senses: 'Widzenie w ciemności 60 stóp; Bierna Percepcja 14',
+        conditionImmunities: 'Oczarowany, Przestraszony',
+        senses: 'Widzenie w ciemności 60 stóp; Pasywna Percepcja 14',
         languages: 'Wspólny, Smoczy',
       },
     },
@@ -5758,24 +5757,24 @@ const pl: Dictionary = {
         '{@atkr r} {@hit {{bonus}}}, zasięg {{distance}} stóp. {@h}{{average}} ({@damage {{dice}}}) obrażeń {{type}}.',
     },
     damageTypes: {
-      acid: 'od Kwasu',
+      acid: 'od kwasu',
       bludgeoning: 'obuchowych',
-      cold: 'od Zimna',
-      fire: 'od Ognia',
-      force: 'od Mocy',
-      lightning: 'od Elektryczności',
+      cold: 'od zimna',
+      fire: 'od ognia',
+      force: 'od mocy',
+      lightning: 'od pioruna',
       necrotic: 'nekrotycznych',
       piercing: 'kłutych',
-      poison: 'od Trucizny',
+      poison: 'od trucizny',
       psychic: 'psychicznych',
       radiant: 'promienistych',
-      slashing: 'ciętych',
-      thunder: 'od Grzmotu',
+      slashing: 'siecznych',
+      thunder: 'od gromu',
     },
     cr: {
       title: 'Kalkulator skali wyzwania',
       method:
-        'Metoda z Przewodnika Mistrza Podziemi (2014): skala obronna z punktów wytrzymałości i KP, skala ofensywna z obrażeń i premii do ataku albo ST rzutu obronnego, a potem ich średnia. Punkty wytrzymałości i KP pochodzą ze statblocka.',
+        'Metoda z Przewodnika Mistrza Podziemi (2014): skala obronna z punktów wytrzymałości i KP, skala ofensywna z obrażeń i premii do ataku albo ST rzutu obronnego, a potem ich średnia. Punkty wytrzymałości i KP pochodzą ze bloku statystyk.',
       dpr: 'Obrażenia na rundę',
       dprHint: 'Średnie obrażenia z pierwszych trzech rund.',
       offense: 'Ofensywa używa',
@@ -5785,7 +5784,7 @@ const pl: Dictionary = {
       defenses: {
         none: 'Brak lub nieliczne',
         resistant: 'Odporność na kilka rodzajów',
-        immune: 'Immunitet na kilka rodzajów',
+        immune: 'Niewrażliwość na kilka rodzajów',
       },
       legendaryResistance: 'Użycia Legendarnej Odporności',
       flying: 'Lata i zadaje obrażenia z dystansu',
@@ -5881,7 +5880,7 @@ const pl: Dictionary = {
     },
     class: {
       description:
-        'Klasa to to, w czym twoja postać jest najlepsza. Wybierz poziom początkowy; od 3. poziomu wybierasz też podklasę.',
+        'Klasa to to, w czym Twoja postać jest najlepsza. Wybierz poziom początkowy; od 3. poziomu wybierasz też podklasę.',
       level: 'Poziom początkowy',
       meta: 'Kość wytrzymałości {{die}}, {{ability}}',
     },
@@ -5908,7 +5907,7 @@ const pl: Dictionary = {
       customSkills: 'Biegłość w umiejętnościach',
       customTool: 'Biegłość w narzędziu',
       customItems: 'Wyposażenie w opcji A, jeden przedmiot w wierszu',
-      customItemsPlaceholder: 'Sztylet\nPrzybory kucharskie\n2 Sakiewka',
+      customItemsPlaceholder: 'Sztylet\nPrzybory kuchenne\n2 Sakiewka',
       customItemsHint:
         'Jeśli potrzebujesz kilku sztuk, wpisz liczbę przed nazwą. Nazwy z Kompendium łączą się z przedmiotami. Opcja B to zawsze {{gp}} sz.',
       customGold: 'Monety w opcji A (sz)',
@@ -5973,7 +5972,7 @@ const pl: Dictionary = {
       gp: '{{gp}} sz',
       languages: 'Języki',
       common: 'Znasz język {{name}}.',
-      classLanguage: 'Klasa uczy cię też języka: {{name}}.',
+      classLanguage: 'Klasa uczy Cię też języka: {{name}}.',
     },
     spells: {
       none: 'Twoja klasa nie rzuca zaklęć na tym poziomie. Możesz pominąć ten krok.',
@@ -6008,11 +6007,11 @@ const pl: Dictionary = {
       duplicateFeat:
         'Gatunek i pochodzenie dają ten sam atut pochodzenia, a nie można go wziąć dwa razy. Wybierz inny atut.',
       lowPrimary:
-        'Główna cecha twojej klasy ({{name}}) to {{ability}}, a masz tylko {{score}}. Większość postaci zaczyna tam od 15 lub więcej.',
+        'Główna cecha Twojej klasy ({{name}}) to {{ability}}, a masz tylko {{score}}. Większość postaci zaczyna tam od 15 lub więcej.',
       lowCasting:
-        'Rzucasz zaklęcia za pomocą cechy {{ability}}, a masz tylko {{score}}, więc twoim zaklęciom łatwiej się oprzeć i częściej chybiają.',
+        'Rzucasz zaklęcia za pomocą cechy {{ability}}, a masz tylko {{score}}, więc Twoim zaklęciom łatwiej się oprzeć i częściej chybiają.',
       lowConstitution:
-        'Kondycja {{score}} obniża twoje punkty wytrzymałości na każdym poziomie.',
+        'Kondycja {{score}} obniża Twoje punkty wytrzymałości na każdym poziomie.',
     },
     issues: {
       class: 'Klasa',
@@ -6039,7 +6038,7 @@ const pl: Dictionary = {
   monsterCards: {
     title: 'Karty potworów',
     description:
-      'Drukuj karty potworów na stół albo zapisz je jako PDF. Dodaj potwory z zapisanego starcia lub wybierz stworzenia z bestiariusza, także własne. Długie statblocki mają dodatkowe karty.',
+      'Drukuj karty potworów na stół albo zapisz je jako PDF. Dodaj potwory z zapisanego starcia lub wybierz stworzenia z bestiariusza, także własne. Długie bloki statystyk mają dodatkowe karty.',
     add: 'Dodaj potwory',
     fromEncounter: 'Zapisane starcie',
     addEncounter: 'Dodaj potwory ze starcia',
@@ -6057,7 +6056,7 @@ const pl: Dictionary = {
   planner: {
     title: 'Planer rozwoju',
     description:
-      'Rozpisz postać poziom po poziomie: klasy i wieloklasowość, zdobywane cechy, punkty wytrzymałości i komórki zaklęć. Wszystko zostaje w tej przeglądarce.',
+      'Rozpisz postać poziom po poziomie: klasy i wieloklasowość, zdobywane cechy, punkty wytrzymałości i miejsca zaklęć. Wszystko zostaje w tej przeglądarce.',
     newPlan: 'Nowy plan',
     untitled: 'Plan bez nazwy',
     back: 'Wszystkie plany',
@@ -6108,8 +6107,8 @@ const pl: Dictionary = {
       classLevel: '{{name}} {{level}}',
       hp: 'PW +{{gain}} ({{total}})',
       proficiency: 'Biegłość +{{bonus}}',
-      proficiencyUp: 'Premia z biegłości rośnie do +{{bonus}}.',
-      slots: 'Komórki zaklęć {{slots}}',
+      proficiencyUp: 'Premia biegłości rośnie do +{{bonus}}.',
+      slots: 'Miejsca zaklęć {{slots}}',
       pact: 'Magia Paktu {{count}} x poziom {{level}}',
       multiclass:
         'Nowa klasa: sprawdź warunki wieloklasowości i biegłości, które zyskujesz.',
@@ -6270,7 +6269,7 @@ const pl: Dictionary = {
   backstory: {
     title: 'Generator historii postaci',
     description:
-      'Wylosuj pochodzenie postaci, powody wyboru tła i klasy oraz wydarzenia z jej życia z tabel Oto twoje życie.',
+      'Wylosuj pochodzenie postaci, powody wyboru tła i klasy oraz wydarzenia z jej życia z tabel Oto Twoje życie.',
     options: 'Opcje',
     random: 'Losowo',
     charisma: 'Modyfikator Charyzmy',
@@ -6325,7 +6324,7 @@ const pl: Dictionary = {
   spellbook: {
     title: 'Księgi zaklęć',
     description:
-      'Śledź zaklęcia, które postać zna i przygotowuje, razem z ST, premią do ataku, limitami i komórkami zaklęć dla D&D 2024 i 2014.',
+      'Śledź zaklęcia, które postać zna i przygotowuje, razem z ST, premią do ataku, limitami i miejscami zaklęć dla D&D 2024 i 2014.',
     newBook: 'Nowa księga zaklęć',
     defaultName: 'Księga zaklęć',
     linkedCharacters: 'Połączona z postacią:',
@@ -6395,7 +6394,7 @@ const pl: Dictionary = {
     stats: {
       saveDc: 'ST rzutu obronnego',
       attack: 'Atak zaklęciem',
-      proficiency: 'Premia z biegłości',
+      proficiency: 'Premia biegłości',
       cantrips: 'Sztuczki',
       inBook: 'Zaklęcia w księdze',
       known: 'Znane zaklęcia',
@@ -6431,29 +6430,29 @@ const pl: Dictionary = {
       openBook: 'Otwórz księgę',
     },
     slots: {
-      title: 'Komórki zaklęć',
+      title: 'Miejsca zaklęć',
       remaining: '{{remaining}} / {{max}}',
       level: 'Poziom {{level}}',
-      spend: 'Zużyj komórkę poziomu {{level}}',
-      recover: 'Odzyskaj komórkę poziomu {{level}}',
+      spend: 'Zużyj miejsce poziomu {{level}}',
+      recover: 'Odzyskaj miejsce poziomu {{level}}',
       pact: 'Magia Paktu, poziom {{level}}',
-      shortRestSlots: 'Komórki krótkiego odpoczynku, poziom {{level}}',
-      spendPact: 'Zużyj komórkę poziomu {{level}} odnawianą krótkim odpoczynkiem',
-      recoverPact: 'Odzyskaj komórkę poziomu {{level}} odnawianą krótkim odpoczynkiem',
+      shortRestSlots: 'Miejsca krótkiego odpoczynku, poziom {{level}}',
+      spendPact: 'Zużyj miejsce poziomu {{level}} odnawiane krótkim odpoczynkiem',
+      recoverPact: 'Odzyskaj miejsce poziomu {{level}} odnawiane krótkim odpoczynkiem',
       shortRest: 'Krótki odpoczynek',
       longRest: 'Długi odpoczynek',
-      shortRested: 'Odnowiono komórki odnawiane krótkim odpoczynkiem.',
-      longRested: 'Odnowiono wszystkie komórki zaklęć.',
-      none: 'Brak komórek zaklęć na tym poziomie.',
-      adjust: 'Dostosuj komórki',
-      adjustTitle: 'Dostosuj komórki zaklęć',
+      shortRested: 'Odnowiono miejsca odnawiane krótkim odpoczynkiem.',
+      longRested: 'Odnowiono wszystkie miejsca zaklęć.',
+      none: 'Brak miejsc zaklęć na tym poziomie.',
+      adjust: 'Dostosuj miejsca',
+      adjustTitle: 'Dostosuj miejsca zaklęć',
       adjustHint:
-        'Dodaj albo odejmij komórki każdego poziomu, np. nagrodę od MG albo komórkę na stałe zużytą na tworzenie przedmiotów. Zmiana zostaje po zmianie poziomu lub klasy.',
+        'Dodaj albo odejmij miejsca każdego poziomu, np. nagrodę od MG albo miejsce na stałe zużytą na tworzenie przedmiotów. Zmiana zostaje po zmianie poziomu lub klasy.',
       adjustTotal: 'Z tabeli {{base}}, razem {{total}}',
       adjusted: '{{label}} ({{bonus}})',
       reset: 'Wyzeruj zmiany',
       shared:
-        'Komórki wszystkich klas rzucających zaklęcia pochodzą z tabeli multiklasowego rzucającego zaklęcia.',
+        'Miejsca wszystkich klas rzucających zaklęcia pochodzą z tabeli multiklasowego rzucającego zaklęcia.',
     },
     tabs: {
       label: 'Sekcje księgi zaklęć',
@@ -6560,9 +6559,9 @@ const pl: Dictionary = {
     },
     pageDescriptions: {
       spellbooks:
-        'Twórz księgi zaklęć D&D 2024 i 2014 z przygotowanymi zaklęciami, limitami, ST, premią do ataku i komórkami zaklęć w przeglądarce.',
+        'Twórz księgi zaklęć D&D 2024 i 2014 z przygotowanymi zaklęciami, limitami, ST, premią do ataku i miejscami zaklęć w przeglądarce.',
       planner:
-        'Zaplanuj postać D&D 2024 lub 2014 od 1. do 20. poziomu: klasy i wieloklasowość, podklasa i cechy klasowe, punkty wytrzymałości, premia z biegłości i komórki zaklęć na każdym poziomie.',
+        'Zaplanuj postać D&D 2024 lub 2014 od 1. do 20. poziomu: klasy i wieloklasowość, podklasa i cechy klasowe, punkty wytrzymałości, premia biegłości i miejsca zaklęć na każdym poziomie.',
       spellCards:
         'Wydrukuj karty zaklęć D&D 2024 i 2014 albo zapisz je jako PDF, z księgi zaklęć lub z wybranych zaklęć. Każda karta ma czas rzucania, zasięg, komponenty, czas trwania i pełny opis.',
       crafting:
@@ -6572,7 +6571,7 @@ const pl: Dictionary = {
       statgen:
         'Generuj wartości cech postaci D&D rzutem 4k6 z odrzuceniem najniższej kości, standardowym zestawem, kupowaniem punktów lub ręcznie, dodaj premie tła i użyj ich w postaci.',
       backstory:
-        'Wygeneruj historię postaci D&D z tabel Oto twoje życie: rodzice, rodzeństwo, dzieciństwo, powody wyboru tła i klasy oraz wydarzenia z życia.',
+        'Wygeneruj historię postaci D&D z tabel Oto Twoje życie: rodzice, rodzeństwo, dzieciństwo, powody wyboru tła i klasy oraz wydarzenia z życia.',
       character:
         'Twórz, importuj, eksportuj i przechowuj prywatne karty postaci D&D 2024 w przeglądarce.',
       compendium:
@@ -6586,7 +6585,7 @@ const pl: Dictionary = {
       books:
         'Przeglądaj i czytaj zindeksowane podręczniki oraz przygody D&D według edycji i rozdziałów.',
       dice: 'Rzucaj kośćmi D&D, wyrażeniami, z przewagą i zapisanymi pulami w przeglądarce.',
-      dpr: 'Oblicz obrażenia na rundę w D&D z szansą trafienia, trafieniami krytycznymi, przewagą, zaklęciami z rzutem obronnym, Skrytym Atakiem i odpornością oraz porównaj buildy przy dowolnej Klasie Pancerza.',
+      dpr: 'Oblicz obrażenia na rundę w D&D z szansą trafienia, trafieniami krytycznymi, przewagą, zaklęciami z rzutem obronnym, Skrytobójczym Atakiem i odpornością oraz porównaj buildy przy dowolnej Klasie Pancerza.',
       discord:
         'Wysyłaj rzuty kośćmi D&D, tury inicjatywy, rundy, łupy, awanse i linki do sesji na żywo na kanał Discorda przez webhook, prosto z przeglądarki.',
       data: 'Eksportuj lub przywracaj lokalne postacie, ustawienia, notatki i dane narzędzi Fumble w jednym pliku.',
@@ -6622,7 +6621,7 @@ const pl: Dictionary = {
       encounter:
         'Buduj starcia D&D, dodawaj potwory i porównuj doświadczenie starcia z budżetem drużyny.',
       monsterBuilder:
-        'Stwórz statblock potwora D&D, policz jego skalę wyzwania z punktów wytrzymałości, KP, obrażeń na rundę i premii do ataku i zapisz go jako zawartość własną dla bestiariusza i starć.',
+        'Stwórz blok statystyk potwora D&D, policz jego skalę wyzwania z punktów wytrzymałości, KP, obrażeń na rundę i premii do ataku i zapisz go jako zawartość własną dla bestiariusza i starć.',
       creator:
         'Stwórz za darmo postać D&D 2024 krok po kroku: klasa, pochodzenie, gatunek, wartości cech, umiejętności, wyposażenie startowe i zaklęcia, z gotową kartą postaci.',
       monsterCards:
@@ -6846,7 +6845,7 @@ const pl: Dictionary = {
       school: 'Szkoła',
       castingTime: 'Czas rzucania',
       castingNote: 'Warunek czasu rzucania, opcjonalnie',
-      castingNotePlaceholder: 'którą wykonujesz, gdy trafi cię atak',
+      castingNotePlaceholder: 'którą wykonujesz, gdy trafi Cię atak',
       range: 'Zasięg',
       rangeFeet: 'Zasięg w stopach',
       components: 'Komponenty',
@@ -6865,8 +6864,8 @@ const pl: Dictionary = {
       type: 'Rodzaj',
       rarity: 'Rzadkość',
       mundane: 'Brak (zwykły)',
-      attunement: 'Wymaga zestrojenia',
-      attunedBy: 'Zestrojenie przez, opcjonalnie',
+      attunement: 'Wymaga dostrojenia',
+      attunedBy: 'Dostrojenie przez, opcjonalnie',
       attunedByPlaceholder: 'czarodzieja',
       weight: 'Waga (funty)',
       price: 'Cena',
@@ -6876,7 +6875,7 @@ const pl: Dictionary = {
       damageType: 'Rodzaj obrażeń',
       weaponCategory: 'Kategoria',
       simple: 'Prosta',
-      martial: 'Wojenna',
+      martial: 'Wojskowa',
       properties: 'Właściwości',
       normalRange: 'Zasięg normalny (stopy), opcjonalnie',
       longRange: 'Zasięg daleki (stopy), opcjonalnie',
@@ -6975,7 +6974,7 @@ const pl: Dictionary = {
         none: 'Brak',
         full: 'Pełny, jak Kapłan (zaklęcia do 9. kręgu)',
         half: 'Połowiczny, jak Paladyn (zaklęcia do 5. kręgu)',
-        pact: 'Magia Paktu, jak Czarnoksiężnik',
+        pact: 'Magia Paktu, jak Czarownik',
       },
       castingAbility: 'Cecha do rzucania zaklęć',
       spellList: 'Lista zaklęć',
@@ -6983,7 +6982,7 @@ const pl: Dictionary = {
       castingHint:
         'Miejsca zaklęć i przygotowane zaklęcia idą według tabeli 2024 dla tego postępu. Kolejną sztuczkę dostajesz na poziomach 4 i 10.',
       standardFeats:
-        'Zwiększenie Współczynnika na poziomach 4, 8, 12 i 16 oraz Epicki Dar na poziomie 19',
+        'Zwiększenie Wartości Cech na poziomach 4, 8, 12 i 16 oraz Epicki Dar na poziomie 19',
       subclassTitle: 'Nazwa podklasy, opcjonalnie',
       otherWeapons: 'Inne biegłości w broni, opcjonalnie',
       otherWeaponsPlaceholder: 'Kusza ręczna',
@@ -7026,8 +7025,8 @@ const pl: Dictionary = {
         },
         subclassTitle: 'Podklasa: {{name}}',
         subclassText:
-          'Zdobywasz wybraną podklasę ({{title}}). Podklasa to specjalizacja, która nadaje ci cechy na określonych poziomach klasy {{name}}.',
-        improvement: 'Zwiększenie Współczynnika',
+          'Zdobywasz wybraną podklasę ({{title}}). Podklasa to specjalizacja, która nadaje Ci cechy na określonych poziomach klasy {{name}}.',
+        improvement: 'Zwiększenie Wartości Cech',
         improvementText:
           'Zdobywasz atut {@feat Ability Score Improvement|XPHB} lub inny {@5etools atut|feats.html} według wyboru, do którego się kwalifikujesz.',
         epicBoon: 'Epicki Dar',
@@ -7090,15 +7089,15 @@ const pl: Dictionary = {
         },
         higherLevel: 'Użycie Miejsca Zaklęcia Wyższego Poziomu',
         cantripUpgrade: 'Ulepszenie Sztuczki',
-        attunement: 'Wymaga zestrojenia',
-        attunementBy: 'Wymaga zestrojenia przez {{who}}',
+        attunement: 'Wymaga dostrojenia',
+        attunementBy: 'Wymaga dostrojenia przez {{who}}',
         weightOne: '{{count}} funt',
         weightFew: '{{count}} funty',
         weightMany: '{{count}} funtów',
         weightFraction: '{{count}} funta',
         coins: { cp: 'sm', sp: 'ss', gp: 'sz', pp: 'sp' },
         weaponRange: '{{normal}}/{{long}} stóp',
-        weaponCategories: { simple: 'prosty', martial: 'wojenny' },
+        weaponCategories: { simple: 'prosty', martial: 'wojskowy' },
       },
     },
     category: 'Kategoria',
@@ -7150,10 +7149,10 @@ const pl: Dictionary = {
     artworkOptional: 'Grafika (opcjonalnie)',
     artworkShownOn: 'Wyświetlana na stronie wpisu w Kompendium.',
     removeImage: 'Usuń',
-    subtitlePlaceholder: 'np. Rzadka broń (wymaga zestrojenia)',
+    subtitlePlaceholder: 'np. Rzadka broń (wymaga dostrojenia)',
     descriptionPlaceholder:
       'Zadajesz dodatkowe {@damage 1d6} obrażeń promienistych przy trafieniu.\n\n' +
-      'Podczas zestrojenia masz stan {@condition Blessed}.',
+      'Podczas dostrojenia masz stan {@condition Blessed}.',
     adjustArtwork: 'Dostosuj grafikę',
     subclassNamePlaceholder: 'np. Przysięga Rozłamu',
     sourcePlaceholder: 'np. Własna zawartość',
@@ -7277,7 +7276,7 @@ const pl: Dictionary = {
           },
           rolls: {
             title: '3. Proś o rzut tylko wtedy, gdy to ważne',
-            body: 'Nie każda akcja wymaga rzutu. Jeśli postać otwiera niezamknięte drzwi albo przechodzi przez pokój, to po prostu się dzieje. Proś o rzut, gdy wynik jest niepewny, a porażka zmieniłaby historię.\n\nGdy prosisz o test cechy, wybierz Klasę Trudności (ST):\n- 5: bardzo łatwe\n- 10: łatwe\n- 15: średnie\n- 20: trudne\n- 25: bardzo trudne\n- 30: prawie niemożliwe\n\nJeśli nie masz pewności, wybierz 15. Powiedz, której cechy i umiejętności dotyczy rzut, na przykład "Wykonaj test Zręczności (Skradanie się)", i opisz wynik zarówno przy sukcesie, jak i przy porażce. Nieudany test i tak powinien popchnąć historię do przodu: drzwi się otwierają, ale strażnicy to słyszą.',
+            body: 'Nie każda akcja wymaga rzutu. Jeśli postać otwiera niezamknięte drzwi albo przechodzi przez pokój, to po prostu się dzieje. Proś o rzut, gdy wynik jest niepewny, a porażka zmieniłaby historię.\n\nGdy prosisz o test cechy, wybierz Stopień Trudności (ST):\n- 5: bardzo łatwe\n- 10: łatwe\n- 15: średnie\n- 20: trudne\n- 25: bardzo trudne\n- 30: prawie niemożliwe\n\nJeśli nie masz pewności, wybierz 15. Powiedz, której cechy i umiejętności dotyczy rzut, na przykład "Wykonaj test Zręczności (Skradanie się)", i opisz wynik zarówno przy sukcesie, jak i przy porażce. Nieudany test i tak powinien popchnąć historię do przodu: drzwi się otwierają, ale strażnicy to słyszą.',
           },
           combat: {
             title: '4. Prowadź walkę bez stresu',
@@ -7295,7 +7294,7 @@ const pl: Dictionary = {
         links: {
           prepare: 'Czytaj darmowe podręczniki w Fumble',
           sessionZero: 'Zaplanuj sesję zero',
-          rolls: 'Klasa Trudności w zasadach',
+          rolls: 'Stopień Trudności w zasadach',
           combat: 'Otwórz tracker inicjatywy',
           improvise: 'Generuj imiona na bieżąco',
           ending: 'Prowadź notatki z sesji',
@@ -7330,7 +7329,7 @@ const pl: Dictionary = {
           },
           skills: {
             title: 'Klasy do zwiadu i sztuczek',
-            body: 'Jeśli lubisz eksplorować, rozmawiać i rozwiązywać problemy poza walką, spójrz na Łotrzyka, Barda i Łowcę. Dostają najwięcej umiejętności, a Łotrzyk i Bard mają Ekspertyzę, która podwaja premię z biegłości do kilku umiejętności.\n\nBard rzuca też zaklęcia i wspiera drużynę, więc świetnie radzi sobie w rozmowach i przydaje się w każdej scenie.',
+            body: 'Jeśli lubisz eksplorować, rozmawiać i rozwiązywać problemy poza walką, spójrz na Łotrzyka, Barda i Łowcę. Dostają najwięcej umiejętności, a Łotrzyk i Bard mają Ekspertyzę, która podwaja premię biegłości do kilku umiejętności.\n\nBard rzuca też zaklęcia i wspiera drużynę, więc świetnie radzi sobie w rozmowach i przydaje się w każdej scenie.',
           },
           support: {
             title: 'Klasy, które utrzymują drużynę przy życiu',
@@ -7338,7 +7337,7 @@ const pl: Dictionary = {
           },
           casters: {
             title: 'Klasy do rzucania zaklęć',
-            body: 'Czarownik ma mało komórek zaklęć, ale wracają one po Krótkim Odpoczynku, a Upiorny Wybuch, sztuczka wybierana przez większość Czarowników, to niezawodny atak w każdej turze. Dzięki temu jest prostym pierwszym czarującym.\n\nZaklinacz zna mniej zaklęć, ale potrafi je naginać Metamagią. Czarodziej ma największy wybór zaklęć w grze i uczy się nowych ze zwojów i ksiąg zaklęć. Obaj są potężni i satysfakcjonujący, ale przeczytasz więcej opisów zaklęć niż przy jakiejkolwiek innej klasie.\n\nJeśli chcesz magii, ale bez dużej ilości czytania, zacznij od Kapłana albo Czarownika, albo zagraj Wojownikiem lub Łotrzykiem z podklasą, która dodaje kilka zaklęć.',
+            body: 'Czarownik ma mało miejsc zaklęć, ale wracają one po Krótkim Odpoczynku, a Upiorny Wybuch, sztuczka wybierana przez większość Czarowników, to niezawodny atak w każdej turze. Dzięki temu jest prostym pierwszym czarującym.\n\nZaklinacz zna mniej zaklęć, ale potrafi je naginać Metamagią. Czarodziej ma największy wybór zaklęć w grze i uczy się nowych ze zwojów i ksiąg zaklęć. Obaj są potężni i satysfakcjonujący, ale przeczytasz więcej opisów zaklęć niż przy jakiejkolwiek innej klasie.\n\nJeśli chcesz magii, ale bez dużej ilości czytania, zacznij od Kapłana albo Czarownika, albo zagraj Wojownikiem lub Łotrzykiem z podklasą, która dodaje kilka zaklęć.',
           },
           party: {
             title: 'Nie przejmuj się balansem drużyny',
@@ -7359,23 +7358,23 @@ const pl: Dictionary = {
       'ability-checks-and-saving-throws': {
         title: 'Testy cech, rzuty obronne i rzuty ataku w D&D 2024',
         description:
-          'Jak działają rzuty k20 w D&D 2024: testy cech, rzuty obronne i rzuty ataku, Klasa Trudności, Przewaga i Utrudnienie, trafienia krytyczne, pasywna Percepcja i Bohaterska Inspiracja.',
+          'Jak działają rzuty k20 w D&D 2024: testy cech, rzuty obronne i rzuty ataku, Stopień Trudności, Przewaga i Utrudnienie, trafienia krytyczne, pasywna Percepcja i Bohaterska Inspiracja.',
         intro:
           'Prawie każdy ważny moment w D&D sprowadza się do jednego rzutu kością dwudziestościenną. Zasady 2024 nazywają te rzuty Testami K20 i traktują je jednakowo, dzięki czemu łatwo się ich nauczyć. Ten poradnik wyjaśnia trzy rodzaje Testów K20 i zasady, które je zmieniają.',
         summary:
-          '- Test K20 to test cechy, rzut obronny albo rzut ataku.\n- Rzuć k20, dodaj modyfikator cechy i premię z biegłości, jeśli masz biegłość.\n- Osiągnij albo przebij Klasę Trudności (ST) lub Klasę Pancerza, żeby odnieść sukces.\n- Przewaga: rzuć dwiema k20 i weź wyższy wynik; Utrudnienie: weź niższy. Nigdy się nie kumulują i znoszą się nawzajem.\n- Naturalna 20 w rzucie ataku to Trafienie Krytyczne; 20 w teście cechy lub rzucie obronnym nie ma dodatkowego efektu.\n- Pasywna Percepcja to 10 plus Twoja premia do Spostrzegawczości.',
+          '- Test K20 to test cechy, rzut obronny albo rzut ataku.\n- Rzuć k20, dodaj modyfikator cechy i premię biegłości, jeśli masz biegłość.\n- Osiągnij albo przebij Stopień Trudności (ST) lub Klasę Pancerza, żeby odnieść sukces.\n- Przewaga: rzuć dwiema k20 i weź wyższy wynik; Utrudnienie: weź niższy. Nigdy się nie kumulują i znoszą się nawzajem.\n- Naturalna 20 w rzucie ataku to Trafienie Krytyczne; 20 w teście cechy lub rzucie obronnym nie ma dodatkowego efektu.\n- Pasywna Percepcja to 10 plus Twoja premia do Percepcji.',
         sections: {
           d20: {
             title: 'Czym jest Test K20',
-            body: 'Testy cech, rzuty obronne i rzuty ataku to trzy rodzaje Testów K20. Każdy działa tak samo: rzucasz k20, dodajesz modyfikator odpowiedniej cechy, premię z biegłości, jeśli masz biegłość, oraz inne premie. Potem porównujesz wynik z liczbą docelową.\n\nWszystko, co wpływa na Testy K20, wpływa na wszystkie trzy rodzaje rzutów. Na przykład każdy poziom Wyczerpania daje -2 do każdego Testu K20.',
+            body: 'Testy cech, rzuty obronne i rzuty ataku to trzy rodzaje Testów K20. Każdy działa tak samo: rzucasz k20, dodajesz modyfikator odpowiedniej cechy, premię biegłości, jeśli masz biegłość, oraz inne premie. Potem porównujesz wynik z liczbą docelową.\n\nWszystko, co wpływa na Testy K20, wpływa na wszystkie trzy rodzaje rzutów. Na przykład każdy poziom Wyczerpania daje -2 do każdego Testu K20.',
           },
           checks: {
             title: 'Testy cech',
-            body: 'Test cechy sprawdza, czy postać da radę zrobić coś trudnego: wspiąć się na mur, dostrzec ukryte drzwi albo przekonać strażnika. MG mówi, której cechy dotyczy test, a często też której umiejętności, na przykład test Siły (Atletyka).\n\nJeśli masz biegłość w umiejętności, dodajesz premię z biegłości; z Ekspertyzą dodajesz ją dwukrotnie. Niektóre testy używają narzędzi zamiast umiejętności, na przykład narzędzi złodziejskich do otwarcia zamka.',
+            body: 'Test cechy sprawdza, czy postać da radę zrobić coś trudnego: wspiąć się na mur, dostrzec ukryte drzwi albo przekonać strażnika. MG mówi, której cechy dotyczy test, a często też której umiejętności, na przykład test Siły (Atletyka).\n\nJeśli masz biegłość w umiejętności, dodajesz premię biegłości; z Ekspertyzą dodajesz ją dwukrotnie. Niektóre testy używają narzędzi zamiast umiejętności, na przykład narzędzi złodziejskich do otwarcia zamka.',
           },
           dc: {
-            title: 'Klasa Trudności',
-            body: 'Liczba docelowa testu cechy lub rzutu obronnego to Klasa Trudności (ST). Typowe wartości to 5 dla bardzo łatwych zadań, 10 dla łatwych, 15 dla średnich, 20 dla trudnych, 25 dla bardzo trudnych i 30 dla prawie niemożliwych.\n\nPrzy zaklęciu ST to ST zaklęć rzucającego: 8 plus modyfikator cechy rzucania zaklęć plus premia z biegłości. Karta postaci w Fumble liczy go za Ciebie.',
+            title: 'Stopień Trudności',
+            body: 'Liczba docelowa testu cechy lub rzutu obronnego to Stopień Trudności (ST). Typowe wartości to 5 dla bardzo łatwych zadań, 10 dla łatwych, 15 dla średnich, 20 dla trudnych, 25 dla bardzo trudnych i 30 dla prawie niemożliwych.\n\nPrzy zaklęciu ST to ST zaklęć rzucającego: 8 plus modyfikator cechy rzucania zaklęć plus premia biegłości. Karta postaci w Fumble liczy go za Ciebie.',
           },
           advantage: {
             title: 'Przewaga i Utrudnienie',
@@ -7391,7 +7390,7 @@ const pl: Dictionary = {
           },
           passive: {
             title: 'Pasywna Percepcja i testy pasywne',
-            body: 'Czasem MG musi wiedzieć, czy postać coś zauważa, bez proszenia o rzut. Pasywna Percepcja to 10 plus premia postaci do testów Mądrości (Spostrzegawczość), z +5 za Przewagę w takich testach i -5 za Utrudnienie.\n\nNa przykład postać 1. poziomu z Mądrością 15 i biegłością w Spostrzegawczości ma pasywną Percepcję 14 (10 + 2 + 2). MG porównuje ją ze Skradaniem się ukrywającej się istoty albo z ST ukrytej pułapki.',
+            body: 'Czasem MG musi wiedzieć, czy postać coś zauważa, bez proszenia o rzut. Pasywna Percepcja to 10 plus premia postaci do testów Mądrości (Percepcja), z +5 za Przewagę w takich testach i -5 za Utrudnienie.\n\nNa przykład postać 1. poziomu z Mądrością 15 i biegłością w Percepcji ma pasywną Percepcję 14 (10 + 2 + 2). MG porównuje ją ze Skradaniem się ukrywającej się istoty albo z ST ukrytej pułapki.',
           },
           inspiration: {
             title: 'Bohaterska Inspiracja',
@@ -7401,7 +7400,7 @@ const pl: Dictionary = {
         links: {
           d20: 'Test K20 w zasadach',
           checks: 'Test cechy w zasadach',
-          dc: 'Klasa Trudności w zasadach',
+          dc: 'Stopień Trudności w zasadach',
           advantage: 'Przewaga w zasadach',
           saves: 'Rzut obronny w zasadach',
           attacks: 'Trafienie Krytyczne w zasadach',
@@ -7555,7 +7554,7 @@ const pl: Dictionary = {
           concept:
             'Krasnoludka wychowana w górskiej świątyni, wysłana w świat, żeby chronić tych, którzy sami się nie obronią. Thora leczy, błogosławi i trzyma linię w pancerzu.',
           forWho: 'chcesz utrzymać drużynę przy życiu, a w razie potrzeby mocno uderzyć.',
-          tips: 'Wybierz na karcie Boski Porządek: Obrońca daje ciężki pancerz i broń żołnierską.\nNa początku walki rzuć Błogosławieństwo: trzech sojuszników dodaje 1k4 do ataków i rzutów obronnych.\nSłowo Leczenia działa z dystansu akcją dodatkową, więc wciąż możesz zaatakować.\nProwadzący Pocisk zadaje sporo obrażeń, a następny atak na cel ma ułatwienie.',
+          tips: 'Wybierz na karcie Boski Porządek: Obrońca daje ciężki pancerz i broń żołnierską.\nNa początku walki rzuć Błogosławieństwo: trzech sojuszników dodaje 1k4 do ataków i rzutów obronnych.\nSłowo Leczenia działa z dystansu akcją dodatkową, więc wciąż możesz zaatakować.\nProwadzący Pocisk zadaje sporo obrażeń, a następny atak na cel ma przewagę.',
           seoDescription:
             'Gotowa krasnoludzka kapłanka na 1. poziom do D&D 2024 z zaklęciami, umiejętnościami i wskazówkami. Otwórz ją w kreatorze postaci i graj.',
         },
@@ -7573,7 +7572,7 @@ const pl: Dictionary = {
           concept:
             'Orczy weteran, który widział wiele bitew i z każdej wrócił. Ruk jest twardy, niezawodny i dobrze radzi sobie z każdą bronią.',
           forWho: 'zaczynasz grać i chcesz silnej, prostej postaci.',
-          tips: 'Wybierz na karcie Styl Walki, na przykład walkę bronią dwuręczną do miecza dwuręcznego.\nGdy masz mało punktów wytrzymałości, użyj Drugiego Oddechu akcją dodatkową.\nKażda broń, której mistrzostwo znasz, ma swój efekt: korzystaj z niego przy każdym trafieniu.\nPrzypływ Adrenaliny pozwala biec akcją dodatkową i daje tymczasowe punkty wytrzymałości.',
+          tips: 'Wybierz na karcie Styl Walki, na przykład Walkę Wielką Bronią do wielkiego miecza.\nGdy masz mało punktów wytrzymałości, użyj Drugiego Oddechu akcją dodatkową.\nKażda broń, której mistrzostwo znasz, ma swój efekt: korzystaj z niego przy każdym trafieniu.\nPrzypływ Adrenaliny pozwala biec akcją dodatkową i daje tymczasowe punkty wytrzymałości.',
           seoDescription:
             'Gotowy ork wojownik na 1. poziom do D&D 2024 z wartościami cech, umiejętnościami, ekwipunkiem i wskazówkami. Otwórz go w kreatorze postaci i graj.',
         },
@@ -7610,7 +7609,7 @@ const pl: Dictionary = {
           concept:
             'Niziołek złodziej, który zawsze spada na cztery łapy. Pip otwiera zamki, znajduje pułapki i mocno uderza, gdy wróg nie patrzy.',
           forWho: 'lubisz skradanie się, sprytne plany i jeden mocny cios na turę.',
-          tips: 'Skrytobójczy Atak raz na turę dodaje obrażenia, gdy masz ułatwienie albo sojusznik stoi obok celu.\nWybierz na karcie dwie umiejętności do Ekspertyzy: Skradanie się i Percepcja to bezpieczny wybór.\nStrzelaj z krótkiego łuku i trzymaj się poza zasięgiem.\nSzczęście pozwala przerzucić 1 na k20.',
+          tips: 'Skrytobójczy Atak raz na turę dodaje obrażenia, gdy masz przewagę albo sojusznik stoi obok celu.\nWybierz na karcie dwie umiejętności do Ekspertyzy: Skradanie się i Percepcja to bezpieczny wybór.\nStrzelaj z krótkiego łuku i trzymaj się poza zasięgiem.\nSzczęście pozwala przerzucić 1 na k20.',
           seoDescription:
             'Gotowy niziołek łotrzyk na 1. poziom do D&D 2024 z wartościami cech, umiejętnościami i wskazówkami. Otwórz go w kreatorze postaci i graj.',
         },
@@ -7619,7 +7618,7 @@ const pl: Dictionary = {
           concept:
             'Smokorodzony wychowany przez kapłanów, w którym smocza krew obudziła się jako surowa magia. Vyrex zna mniej zaklęć niż czarodziej, ale rzuca je z większą mocą.',
           forWho: 'chcesz potężnej magii bez księgi pełnej wyborów.',
-          tips: 'Wrodzone Zaklinaczstwo na minutę wzmacnia Twoje zaklęcia: użyj jej w trudnej walce.\nPłomienny Pocisk to Twój główny atak w każdej turze.\nTarcza dodaje 5 do Klasy Pancerza reakcją, gdy ktoś Cię trafi.\nCzarodziejski Pocisk nigdy nie chybia.',
+          tips: 'Wrodzone Zaklinaczstwo na minutę wzmacnia Twoje zaklęcia: użyj jej w trudnej walce.\nPłomienny Pocisk to Twój główny atak w każdej turze.\nTarcza dodaje 5 do Klasy Pancerza reakcją, gdy ktoś Cię trafi.\nMagiczny Pocisk nigdy nie chybia.',
           seoDescription:
             'Gotowy smokorodzony zaklinacz na 1. poziom do D&D 2024 z zaklęciami, umiejętnościami i wskazówkami. Otwórz go w kreatorze postaci i graj.',
         },
@@ -7628,7 +7627,7 @@ const pl: Dictionary = {
           concept:
             'Drowka, która zawarła umowę z potężną istotą w zamian za odrobinę jej mocy. Nyx ma niewiele zaklęć, ale odzyskuje je po każdym krótkim odpoczynku.',
           forWho: 'lubisz mroczne historie, układy z dziwnymi mocami i planowanie opcji.',
-          tips: 'Upiorny Wybuch to Twój główny atak i rośnie razem z poziomem.\nRzuć Klątwę Wiedźmy akcją dodatkową, żeby dodać obrażenia do każdego trafienia w jednego wroga.\nTwoje komórki zaklęć wracają po krótkim odpoczynku: poproś o niego drużynę.\nWybierz na karcie Mroczną Inwokację.',
+          tips: 'Upiorny Wybuch to Twój główny atak i rośnie razem z poziomem.\nRzuć Klątwę Wiedźmy akcją dodatkową, żeby dodać obrażenia do każdego trafienia w jednego wroga.\nTwoje miejsca zaklęć wracają po krótkim odpoczynku: poproś o niego drużynę.\nWybierz na karcie Mroczną Inwokację.',
           seoDescription:
             'Gotowa czarownica drowka na 1. poziom do D&D 2024 z zaklęciami, umiejętnościami i wskazówkami. Otwórz ją w kreatorze postaci i graj.',
         },
@@ -7637,7 +7636,7 @@ const pl: Dictionary = {
           concept:
             'Uczona, która nauczyła się magii z ksiąg i nigdy nie przestała czytać. Elara zna zaklęcie na prawie każdy problem.',
           forWho: 'lubisz wiedzę, przygotowania i posiadanie właściwej odpowiedzi.',
-          tips: 'Zapisz w księdze sześć zaklęć i co dzień przygotuj cztery z nich.\nSen i Czarodziejski Pocisk kończą wiele walk na 1. poziomie.\nTarcza chroni Cię, gdy wróg do Ciebie dotrze.\nMagiczna Regeneracja oddaje komórki zaklęć po krótkim odpoczynku.',
+          tips: 'Zapisz w księdze sześć zaklęć i co dzień przygotuj cztery z nich.\nSen i Magiczny Pocisk kończą wiele walk na 1. poziomie.\nTarcza chroni Cię, gdy wróg do Ciebie dotrze.\nMagiczna Regeneracja oddaje miejsca zaklęć po krótkim odpoczynku.',
           seoDescription:
             'Gotowa ludzka czarodziejka na 1. poziom do D&D 2024 z zaklęciami, umiejętnościami i wskazówkami. Otwórz ją w kreatorze postaci i graj.',
         },
@@ -7769,7 +7768,7 @@ const pl: Dictionary = {
       spellbooks: {
         name: 'ksiąg zaklęć',
         intro:
-          'Księga zaklęć śledzi magiczną część postaci: znane i przygotowane zaklęcia, limity, ST, premię do ataku i komórki zaklęć. Działa z zasadami D&D 2024 i 2014, także dla postaci wieloklasowych.',
+          'Księga zaklęć śledzi magiczną część postaci: znane i przygotowane zaklęcia, limity, ST, premię do ataku i miejsca zaklęć. Działa z zasadami D&D 2024 i 2014, także dla postaci wieloklasowych.',
         step1:
           'Utwórz księgę i wybierz edycję, klasę, podklasę, poziom i modyfikator cechy rzucania zaklęć. Postać wieloklasowa dostaje kolejne klasy w tym samym oknie.',
         step2:
@@ -7777,18 +7776,18 @@ const pl: Dictionary = {
         step3:
           'Sprawdź liczniki sztuczek i przygotowanych zaklęć. Fumble ostrzega po przekroczeniu limitu, ale go nie blokuje, więc zasady domowe nadal działają.',
         step4:
-          'W trakcie gry wydawaj i odzyskuj komórki zaklęć. Krótki odpoczynek przywraca Magię paktu, a długi wszystkie komórki.',
-        q1: 'Jak liczone są komórki zaklęć przy wieloklasowości?',
-        a1: 'Komórki z co najmniej dwóch klas rzucających zaklęcia pochodzą z tabeli wieloklasowego czarującego wybranej edycji. Magia paktu jest liczona osobno, zgodnie z zasadami.',
+          'W trakcie gry wydawaj i odzyskuj miejsca zaklęć. Krótki odpoczynek przywraca Magię paktu, a długi wszystkie miejsca.',
+        q1: 'Jak liczone są miejsca zaklęć przy wieloklasowości?',
+        a1: 'Miejsca z co najmniej dwóch klas rzucających zaklęcia pochodzą z tabeli wieloklasowego czarującego wybranej edycji. Magia paktu jest liczona osobno, zgodnie z zasadami.',
         q2: 'Czy mogę dodać zaklęcie spoza listy mojej klasy?',
         a2: 'Tak. Dodaj je jako dodatkowe zaklęcie z Kompendium przyciskiem Dodaj do księgi zaklęć. Dodatkowe zaklęcia są zawsze przygotowane i nie liczą się do limitów.',
-        q3: 'Czy MG może dać mi dodatkowe komórki?',
-        a3: 'Tak. Okno Dostosuj komórki pozwala dodać lub odjąć komórki na każdym kręgu ponad wartości z tabeli klasy, a zmiana jest widoczna przy każdym wierszu.',
+        q3: 'Czy MG może dać mi dodatkowe miejsca?',
+        a3: 'Tak. Okno Dostosuj miejsca pozwala dodać lub odjąć miejsca na każdym kręgu ponad wartości z tabeli klasy, a zmiana jest widoczna przy każdym wierszu.',
       },
       planner: {
         name: 'planera rozwoju postaci',
         intro:
-          'Planer rozwoju rozkłada postać D&D 2024 lub 2014 od 1. do 20. poziomu, po jednej karcie na poziom. Pokazuje cechy klasy, punkty wytrzymałości, premię z biegłości i komórki zaklęć, więc wieloklasowość zaplanujesz przed decyzją.',
+          'Planer rozwoju rozkłada postać D&D 2024 lub 2014 od 1. do 20. poziomu, po jednej karcie na poziom. Pokazuje cechy klasy, punkty wytrzymałości, premię biegłości i miejsca zaklęć, więc wieloklasowość zaplanujesz przed decyzją.',
         step1: 'Utwórz plan, wybierz edycję i klasę na 1. poziomie.',
         step2:
           'Dodawaj kolejne poziomy. Domyślnie wybrana jest ostatnia klasa, a nowa klasa pokazuje link do zasad wieloklasowości.',
@@ -7799,7 +7798,7 @@ const pl: Dictionary = {
         q1: 'Czy planer pokazuje punkty wytrzymałości?',
         a1: 'Tak. Każda karta pokazuje średni przyrost PW na danym poziomie i sumę, a panel podsumowania sumę dla całego planu.',
         q2: 'Czy mogę zaplanować postać wieloklasową?',
-        a2: 'Tak. Na dowolnym nowym poziomie wybierz inną klasę. Planer liczy poziomy każdej klasy osobno i zaznacza wzrost premii z biegłości.',
+        a2: 'Tak. Na dowolnym nowym poziomie wybierz inną klasę. Planer liczy poziomy każdej klasy osobno i zaznacza wzrost premii biegłości.',
         q3: 'Czy mogę udostępnić plan?',
         a3: 'Tak. Przycisk Udostępnij kopiuje link z planem w środku. Nic nie trafia na serwer, dane są w samym linku.',
       },
@@ -7855,7 +7854,7 @@ const pl: Dictionary = {
         q1: 'Czy wydarzenia bastionu są losowane automatycznie?',
         a1: 'Tak. Przy utrzymaniu tracker rzuca k100, pokazuje szczegóły wydarzenia i pyta o decyzję tam, gdzie wydarzenie jej wymaga.',
         q2: 'Ile specjalnych pomieszczeń mogę mieć?',
-        a2: 'Tracker liczy je względem limitu dla twojego poziomu i blokuje pomieszczenia, które już masz.',
+        a2: 'Tracker liczy je względem limitu dla Twojego poziomu i blokuje pomieszczenia, które już masz.',
         q3: 'Czy mogę prowadzić kilka bastionów?',
         a3: 'Tak. Każdy bastion ma własną kartę na liście, własną historię i notatki.',
       },
@@ -7881,7 +7880,7 @@ const pl: Dictionary = {
       backstory: {
         name: 'generatora historii postaci',
         intro:
-          'Generator historii losuje przeszłość postaci D&D z tabel Oto twoje życie: rodziców, rodzeństwo, dzieciństwo, powody wyboru tła i klasy oraz ważne wydarzenia.',
+          'Generator historii losuje przeszłość postaci D&D z tabel Oto Twoje życie: rodziców, rodzeństwo, dzieciństwo, powody wyboru tła i klasy oraz ważne wydarzenia.',
         step1: 'Wybierz gatunek, tło, klasę i wiek albo zostaw dowolne z nich na Losowo.',
         step2: 'Wpisz modyfikator Charyzmy, z którego korzystają niektóre tabele.',
         step3:
@@ -7889,7 +7888,7 @@ const pl: Dictionary = {
         step4:
           'Skopiuj wynik jako tekst albo dodaj go do notatek postaci, a potem opisz go własnymi słowami.',
         q1: 'Skąd pochodzą tabele?',
-        a1: "Z tabel Oto twoje życie z Xanathar's Guide to Everything.",
+        a1: 'Z tabel Oto Twoje życie z Przewodnika Xanathara po Wszystkim.',
         q2: 'Czy wynik zmienia język razem ze stroną?',
         a2: 'Tak. Wynik jest zapisany jako odwołania do tabel, więc po zmianie języka ta sama historia pojawia się w nowym języku.',
         q3: 'Czy mogę zachować udaną historię?',
@@ -7915,9 +7914,9 @@ const pl: Dictionary = {
       dice: {
         name: 'rzutów kośćmi',
         intro:
-          'Rzuty kośćmi pozwalają rzucać dowolnymi kośćmi D&D w przeglądarce: pojedynczymi kośćmi, całymi wyrażeniami jak 2k6 + 3, z ułatwieniem i utrudnieniem, oraz zapisanymi pulami kości.',
+          'Rzuty kośćmi pozwalają rzucać dowolnymi kośćmi D&D w przeglądarce: pojedynczymi kośćmi, całymi wyrażeniami jak 2k6 + 3, z przewagą i utrudnieniem, oraz zapisanymi pulami kości.',
         step1: 'Kliknij kość albo wpisz wyrażenie, na przykład 1k20 + 5 albo 8k6.',
-        step2: 'Rzuć z ułatwieniem lub utrudnieniem, gdy potrzebujesz dwóch k20.',
+        step2: 'Rzuć z przewagą lub utrudnieniem, gdy potrzebujesz dwóch k20.',
         step3:
           'Zapisz pule, którymi rzucasz często, na przykład atak bronią i jego obrażenia.',
         step4: 'Sprawdź ostatni wynik i historię pod nim.',
@@ -7926,12 +7925,12 @@ const pl: Dictionary = {
         q2: 'Czy mogę zapisywać kości po polsku?',
         a2: 'Tak. Wyrażenia jak 2k6 działają tak samo jak 2d6.',
         q3: 'Czy mogę wysyłać rzuty na Discorda?',
-        a3: 'Tak. Podłącz webhook Discorda na stronie Discord, a rzuty trafią na twój kanał.',
+        a3: 'Tak. Podłącz webhook Discorda na stronie Discord, a rzuty trafią na Twój kanał.',
       },
       dpr: {
         name: 'kalkulatora obrażeń',
         intro:
-          'Kalkulator obrażeń liczy średnie obrażenia na rundę dla buildów D&D. Uwzględnia szansę trafienia, trafienia krytyczne, ułatwienie, zaklęcia z rzutem obronnym, Atak z zaskoczenia i odporności, a do czterech zestawów porównuje dla dowolnej KP.',
+          'Kalkulator obrażeń liczy średnie obrażenia na rundę dla buildów D&D. Uwzględnia szansę trafienia, trafienia krytyczne, przewagę, zaklęcia z rzutem obronnym, Atak z zaskoczenia i odporności, a do czterech zestawów porównuje dla dowolnej KP.',
         step1:
           'Utwórz zestaw i dodaj jego ataki: rzuty ataku, rzuty obronne albo automatyczne trafienia.',
         step2:
@@ -7940,7 +7939,7 @@ const pl: Dictionary = {
         step4:
           'Odczytaj średnie i wykres, który pokazuje każdy zestaw dla KP od 10 do 25.',
         q1: 'Czy kalkulator uwzględnia trafienia krytyczne?',
-        a1: 'Tak. Trafienie krytyczne podwaja kości obrażeń, a ułatwienie i utrudnienie zmieniają szansę na trafienie i na krytyk.',
+        a1: 'Tak. Trafienie krytyczne podwaja kości obrażeń, a przewaga i utrudnienie zmieniają szansę na trafienie i na krytyk.',
         q2: 'Czy mogę dodać atak potwora?',
         a2: 'Tak. Ataki potworów i broni dodasz z Kompendium.',
         q3: 'Czy mogę udostępnić zestaw?',
@@ -8030,7 +8029,7 @@ const pl: Dictionary = {
         q2: 'Czym są karty stołu?',
         a2: 'To karty X-Card, Cofnij, Pauza i Przewiń na pełnym ekranie, dzięki którym każdy może zatrzymać lub zmienić scenę bez tłumaczenia się.',
         q3: 'Ile odpowiedzi graczy mogę zebrać?',
-        a3: 'Do 12 arkuszy graczy oraz twój własny.',
+        a3: 'Do 12 arkuszy graczy oraz Twój własny.',
       },
       factions: {
         name: 'trackera frakcji',
@@ -8092,7 +8091,7 @@ const pl: Dictionary = {
         step1:
           'Dodaj uczestników ze swoich postaci, bestiariusza lub zapisanego starcia albo wpisz ich ręcznie.',
         step2:
-          'Rzuć inicjatywę za potwory i BN albo za wszystkich, z ułatwieniem tam, gdzie przysługuje.',
+          'Rzuć inicjatywę za potwory i BN albo za wszystkich, z przewagą tam, gdzie przysługuje.',
         step3:
           'Rozpocznij walkę i przechodź między turami. Śledź PW, stany i efekty, które same odliczają rundy.',
         step4:
@@ -8100,7 +8099,7 @@ const pl: Dictionary = {
         q1: 'Czy tracker przypomina o testach koncentracji?',
         a1: 'Tak. Gdy koncentrujące się stworzenie otrzyma obrażenia, tracker pokazuje ST rzutu na Kondycję i pyta, czy koncentracja została utrzymana.',
         q2: 'Czy mogę ukryć potwora przed graczami?',
-        a2: 'Tak. Ukryte wiersze nie pojawiają się na ekranie graczy i są dla ciebie oznaczone.',
+        a2: 'Tak. Ukryte wiersze nie pojawiają się na ekranie graczy i są dla Ciebie oznaczone.',
         q3: 'Czy mogę zadać obrażenia obszarowe wielu stworzeniom?',
         a3: 'Tak. Efekt obszarowy rzuca rzuty obronne wybranych celów i zadaje pełne lub połowiczne obrażenia z uwzględnieniem odporności i podatności.',
       },
@@ -8111,7 +8110,7 @@ const pl: Dictionary = {
         step1: 'Wybierz rodzaj skarbu i poziom lub próg drużyny.',
         step2: 'Ustaw rzadkość i inne ograniczenia.',
         step3:
-          'Wygeneruj łup i przelosuj przedmioty, które ci nie pasują. Wynik zachowuje ustawienia, z którymi powstał.',
+          'Wygeneruj łup i przelosuj przedmioty, które Ci nie pasują. Wynik zachowuje ustawienia, z którymi powstał.',
         step4: 'Wyślij wynik do skarbnicy drużyny albo go skopiuj i pobierz.',
         q1: 'Czy generator wycenia magiczne przedmioty?',
         a1: 'Nie. Pokazuje monety, klejnoty i dzieła sztuki z wartością. Magiczne przedmioty mają podaną rzadkość i dostrojenie.',
@@ -8225,7 +8224,7 @@ const pl: Dictionary = {
         intro:
           'Kreator starć planuje walki w D&D. Dodaj potwory, porównaj PD starcia z budżetem drużyny i wyślij wszystko do śledzenia inicjatywy.',
         step1:
-          'Wpisz drużynę: ile postaci na każdym poziomie. Przegląd drużyny może to uzupełnić z twoich postaci.',
+          'Wpisz drużynę: ile postaci na każdym poziomie. Przegląd drużyny może to uzupełnić z Twoich postaci.',
         step2:
           'Szukaj stworzeń po nazwie, źródle lub środowisku i dodawaj je do starcia.',
         step3:
@@ -8248,7 +8247,7 @@ const pl: Dictionary = {
         step2:
           'Dodaj KP, szybkość, zmysły, cechy i akcje. PW, rzuty obronne i inicjatywa liczą się same.',
         step3:
-          'Sprawdź kalkulator skali wyzwania i zastosuj sugerowaną SW, jeśli różni się od twojej.',
+          'Sprawdź kalkulator skali wyzwania i zastosuj sugerowaną SW, jeśli różni się od Twojej.',
         step4:
           'Zapisz potwora. Pojawi się w Kompendium, kreatorze starć i widoku do druku.',
         q1: 'Jak liczona jest skala wyzwania?',

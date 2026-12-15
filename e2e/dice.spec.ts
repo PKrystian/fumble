@@ -15,7 +15,7 @@ for (const locale of ['', '/pl']) {
     history: pl ? 'Historia' : 'History',
     resistance: pl ? 'Odporność (połowa)' : 'Resistance (half)',
     vulnerable: pl ? 'Podatność (podwójne)' : 'Vulnerability (double)',
-    immune: pl ? 'Immunitet (zero)' : 'Immunity (zero)',
+    immune: pl ? 'Niewrażliwość (zero)' : 'Immunity (zero)',
   };
   test(`typed sword and smite recipe, target defenses, edit and persistent history: ${locale || 'en'}`, async ({
     page,

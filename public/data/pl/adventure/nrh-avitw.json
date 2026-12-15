@@ -44,7 +44,7 @@
               "name": "TPK: Całkowite zniszczenie drużyny",
               "entries": [
                 "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
-                "W przypadku przedwczesnej śmierci możesz poprosić pomocnego NPC (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
+                "W przypadku przedwczesnej śmierci możesz poprosić pomocnego BN (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
               ],
               "id": "003"
             }
@@ -75,7 +75,7 @@
           "page": 3,
           "entries": [
             "Wręcz kartę postaci (patrz \"Red the Ranger\" poniżej) swojemu graczowi i pozwól mu zapoznać się z Redem.",
-            "Wszystkie stworzenia lub NPC wyróżnione pogrubioną czcionką posiadają bloki statystyk, które są dołączane na koniec przygody wraz ze wszelkimi magicznymi przedmiotami, które postacie mogą zdobyć. Kiedy oboje będziecie gotowi, możecie rozpocząć sesję."
+            "Wszystkie stworzenia lub BN wyróżnione pogrubioną czcionką posiadają bloki statystyk, które są dołączane na koniec przygody wraz ze wszelkimi magicznymi przedmiotami, które postacie mogą zdobyć. Kiedy oboje będziecie gotowi, możecie rozpocząć sesję."
           ],
           "id": "005"
         },
@@ -90,11 +90,11 @@
               "page": 3,
               "entries": [
                 "Jesteś w lasach na obrzeżach miasta Harmony i badasz, jak lokalni mieszkańcy nazywają \"przerwy w dostawie kolorów\", występujące w całym mieście. Las jest zwykle wypełniony bujnymi kolorami roślin i dzikiej przyrody zamieszkującej ten obszar, ale zauważyłeś, że dziwne przerwy w kolorystyce przytępiające miasto również dały się we znaki - blaknięcie kwiatów i szarzenie liści.",
-                "Powierzono Ci ochronę i zachowanie lasu, więc szukałeś naturalnych przyczyn, które mogły stać za awariami, ale jak dotąd nie udało Ci się ustalić ich źródła. Gdy szukasz dalszych wskazówek, obok ciebie ląduje mały ptaszek z małym kawałkiem pergaminu w dziobie."
+                "Powierzono ci ochronę i zachowanie lasu, więc szukałeś naturalnych przyczyn, które mogły stać za awariami, ale jak dotąd nie udało ci się ustalić ich źródła. Gdy szukasz dalszych wskazówek, obok ciebie ląduje mały ptaszek z małym kawałkiem pergaminu w dziobie."
               ],
               "id": "007"
             },
-            "Jeśli Czerwony odniesie sukces {@dc 12} Mądrość ({@skill Animal Handling}) sprawdź, ptak podlatuje i wrzuca im pergamin do ręki, po czym odlatuje. Jeśli Czerwony wyciągnie palec niczym żerdź lub zaoferuje ptakowi smaczne nasiona, ma przewagę w szachu. Jeśli Red otworzy notatkę, przeczytaj:",
+            "Jeśli Czerwony wykona udany test Mądrości ({@skill Animal Handling}) {@dc 12}, ptak podlatuje i wrzuca im pergamin do ręki, po czym odlatuje. Jeśli Czerwony wyciągnie palec niczym żerdź lub zaoferuje ptakowi smaczne nasiona, ma przewagę w szachu. Jeśli Red otworzy notatkę, przeczytaj:",
             {
               "type": "insetReadaloud",
               "page": 3,
@@ -110,7 +110,7 @@
               "id": "008"
             },
             "Red zna pana Honeycutta jako życzliwego bibliotekarza o łagodnym głosie w Bibliotece Harmony.",
-            "Red wie też, gdzie jest Old Oak Grove. Z sukcesem {@dc 12} Inteligencja ({@skill Nature}) sprawdź, Czerwony pamięta, jak się tam dostać w mniej niż 15 minut i przybywa, zanim Elowen wpadnie w zasadzkę (patrz \"Przybycie przed zasadzką\" poniżej). W przypadku nieudanego testu dotarcie na miejsce zajmuje Czerwonemu 25 minut i pojawia się, gdy Elowen znajduje się w zasadzce (patrz \"Przybycie podczas zasadzki\" poniżej)."
+            "Red wie też, gdzie jest Old Oak Grove. Z sukcesem w teście Inteligencji ({@skill Nature}) {@dc 12}, Czerwony pamięta, jak się tam dostać w mniej niż 15 minut i przybywa, zanim Elowen wpadnie w zasadzkę (patrz \"Przybycie przed zasadzką\" poniżej). W przypadku nieudanego testu dotarcie na miejsce zajmuje Czerwonemu 25 minut i pojawia się, gdy Elowen znajduje się w zasadzce (patrz \"Przybycie podczas zasadzki\" poniżej)."
           ],
           "id": "006"
         },
@@ -161,7 +161,7 @@
                     "Towarzystwo Lorekeeperów to starożytna i tajna grupa zajmująca się obroną Harmonii.",
                     "Karmazynowy Klejnot ma coś wspólnego z pomaganiem w powstrzymaniu przerw w dostawie kolorów w Harmonii.",
                     "Szkarłatny Strażnik to starożytny posąg, który dawno temu Towarzystwo Strażników Wiedzy magicznie zaczarowało, aby chronić Karmazynowy Klejnot. Ale sposób na dezaktywację już dawno został utracony.",
-                    "Kilku złoczyńców również szuka Karmazynowego Klejnotu i pan Honeycutt uważa, że ​​to oni są odpowiedzialni za niedawne przerwy w dostawie kolorów. Nie wie jednak, kim oni są.",
+                    "Kilku złoczyńców również szuka Karmazynowego Klejnotu i pan Honeycutt uważa, że to oni są odpowiedzialni za niedawne przerwy w dostawie kolorów. Nie wie jednak, kim oni są.",
                     "Ma postrzępioną mapę (patrz \"Mapa Elowen\" poniżej) z biblioteki Towarzystwa Lorekeeperów, ale nie rozpoznaje miejsca, do którego odnosi się mapa."
                   ]
                 },
@@ -175,7 +175,7 @@
               "page": 4,
               "entries": [
                 "Jeśli Red zgodzi się pomóc Towarzystwu Strażników Wiedzy, Elowen pokazuje Redowi poszarpaną pergaminową mapę. Mapa ilustruje przybliżoną lokalizację czegoś, co może być wejściem do jaskini lub wejściem.",
-                "Czerwony rozpoznaje również unikalny kształt drzew przedstawionych na mapie jako należących do drzewa cytrynowego. Red uważa, że ​​najbardziej prawdopodobną lokalizacją są Lemondrop Ledges - miejsce głęboko w dziczy, o którym Red słyszał, ale nigdy nie odkrył. Niektórzy mówią, że dawno temu w skałach wykuto świątynie i Red często zastanawiał się, czy te pogłoski są prawdziwe.",
+                "Czerwony rozpoznaje również unikalny kształt drzew przedstawionych na mapie jako należących do drzewa cytrynowego. Red uważa, że najbardziej prawdopodobną lokalizacją są Lemondrop Ledges - miejsce głęboko w dziczy, o którym Red słyszał, ale nigdy nie odkrył. Niektórzy mówią, że dawno temu w skałach wykuto świątynie i Red często zastanawiał się, czy te pogłoski są prawdziwe.",
                 "Ponadto, obok drzwi na mapie narysowane są tajemnicze glify:",
                 "🦊🧤",
                 "🕷️🌿",
@@ -209,9 +209,9 @@
               ],
               "id": "012"
             },
-            "Sukces {@dc 10} Inteligencja ({@skill Nature}) sprawdzenie ujawnia, że ​​cierniowych krzaków jest dwa {@creature twig blight||zaraza gałązek}, podczas gdy {@condition frightened} drzewko noszące zieloną szarfę z naszytymi naszywkami to m.in {@creature awakened shrub}, Elowen Greenleaf.",
-            "Czerwony może radzić sobie z zarazą gałązek na wiele sposobów. Próba zastraszenia lub przekonania ich jest trudna i Czerwony musi odnieść sukces {@dc 15} Charyzma ({@skill Intimidation} Lub {@skill Persuasion}) sprawdź, czy zmienili zdanie.",
-            "{@creature twig blight||zaraza gałązek} mają rozkaz od mrocznego pana Greystone'a, aby odnaleźć Szkarłatnego Strażnika i odzyskać Karmazynowy Klejnot. Nie wiedzą, w jakim celu, ale wiedzą, że sprowadzenie Elowen Greenleaf z powrotem do ich pana to dobry pierwszy krok na drodze do odnalezienia klejnotu.",
+            "Sukces w teście Inteligencji ({@skill Nature}) {@dc 10} ujawnia, że cierniowych krzaków jest dwa {@creature twig blight||skazy gałęzi}, podczas gdy {@condition frightened} drzewko noszące zieloną szarfę z naszytymi naszywkami to m.in {@creature awakened shrub}, Elowen Greenleaf.",
+            "Czerwony może radzić sobie z zarazą gałązek na wiele sposobów. Próba zastraszenia lub przekonania ich jest trudna i Czerwony musi wykonać udany test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 15}, czy zmienili zdanie.",
+            "{@creature twig blight||skazy gałęzi} mają rozkaz od mrocznego pana Greystone'a, aby odnaleźć Szkarłatnego Strażnika i odzyskać Karmazynowy Klejnot. Nie wiedzą, w jakim celu, ale wiedzą, że sprowadzenie Elowen Greenleaf z powrotem do ich pana to dobry pierwszy krok na drodze do odnalezienia klejnotu.",
             "Jeśli wszystko przebiegnie pomyślnie, po konflikcie spotkają się Red i Elowen (patrz \"Spotkanie z Elowen\" powyżej)."
           ],
           "id": "011"
@@ -221,14 +221,14 @@
           "name": "Podróż do Lemondrop Ledges",
           "page": 5,
           "entries": [
-            "Jeśli Red zdecyduje się pomóc Elowen, wyruszają do Lemondrop Ledges, które jest dwugodzinną wędrówką od Old Oak Grove. Podczas podróży Red zauważa, że ​​przerwy w wyświetlaniu kolorów rozciągają się na pustynię. Nawet zwierzęta są zauważalnie bardziej matowe, a niektóre mają teraz tylko odcienie szarości. Czerwony zauważa również a {@creature chimeric fox|NRH-AVitW} który zdaje się ich śledzić. Lis jest ciekawski i może nawet trochę wścibski, ale jest płochliwy i nie przepada za głośnymi dźwiękami. Jeśli Czerwony jest miły dla lisa, towarzyszy mu przez resztę przygody i pomaga drużynie najlepiej, jak potrafi - szczekając, gdy istnieje niebezpieczeństwo, lub odwracając uwagę niebezpiecznego wroga.",
-            "Jest to również dobre miejsce, aby Red odkrył rośliny lecznicze, z których Red (lub Elowen) może zaparzyć {@item potion of healing}. Znalezienie roślin leczniczych wymaga powodzenia {@dc 14} Inteligencja ({@skill Nature}) sprawdź, albo możesz pozwolić Redowi automatycznie znaleźć rośliny i uwarzyć miksturę.",
+            "Jeśli Red zdecyduje się pomóc Elowen, wyruszają do Lemondrop Ledges, które jest dwugodzinną wędrówką od Old Oak Grove. Podczas podróży Red zauważa, że przerwy w wyświetlaniu kolorów rozciągają się na pustynię. Nawet zwierzęta są zauważalnie bardziej matowe, a niektóre mają teraz tylko odcienie szarości. Czerwony zauważa również {@creature chimeric fox|NRH-AVitW} który zdaje się ich śledzić. Lis jest ciekawski i może nawet trochę wścibski, ale jest płochliwy i nie przepada za głośnymi dźwiękami. Jeśli Czerwony jest miły dla lisa, towarzyszy mu przez resztę przygody i pomaga drużynie najlepiej, jak potrafi - szczekając, gdy istnieje niebezpieczeństwo, lub odwracając uwagę niebezpiecznego wroga.",
+            "Jest to również dobre miejsce, aby Red odkrył rośliny lecznicze, z których Red (lub Elowen) może zaparzyć {@item potion of healing}. Znalezienie roślin leczniczych wymaga powodzenia w teście Inteligencji ({@skill Nature}) {@dc 14}, albo możesz pozwolić Redowi automatycznie znaleźć rośliny i uwarzyć miksturę.",
             {
               "type": "entries",
               "name": "Znalezienie półek",
               "page": 5,
               "entries": [
-                "Aby znaleźć Lemondrop Ledges, Czerwony musi odnieść sukces w trzech kolejnych próbach {@dc 12} Mądrość ({@skill Survival}) sprawdza. Jeśli Czerwony użyje mapy Elowen, ma przewagę w testach. Jeśli test się nie powiedzie, Elowen może pomóc, przetaczając się, ale ponieważ nie ukończyła jeszcze kursu na orientację Sapling Scout, nie ma przewagi w swoim rzucie."
+                "Aby znaleźć Lemondrop Ledges, Czerwony musi odnieść sukces w trzech kolejnych próbach test Mądrości ({@skill Survival}) {@dc 12}. Jeśli Czerwony użyje mapy Elowen, ma przewagę w testach. Jeśli test się nie powiedzie, Elowen może pomóc, przetaczając się, ale ponieważ nie ukończyła jeszcze kursu na orientację Sapling Scout, nie ma przewagi w swoim rzucie."
               ],
               "id": "014"
             },
@@ -237,7 +237,7 @@
               "name": "Dojazd do Ledges",
               "page": 5,
               "entries": [
-                "W końcu zaczynają czuć zapach świeżych cytryn, gdy docierają na szczyt urwiska porośniętego drzewami cytrynowymi. Strome klify opadają 30 metrów od urwiska do wąwozu poniżej.",
+                "W końcu zaczynają czuć zapach świeżych cytryn, gdy docierają na szczyt urwiska porośniętego drzewami cytrynowymi. Strome klify opadają 100 stóp od urwiska do wąwozu poniżej.",
                 {
                   "type": "inset",
                   "name": "Drzewa cytrynowe",
@@ -255,8 +255,8 @@
               "name": "Znalezienie wejścia",
               "page": 5,
               "entries": [
-                "Wejście do Świątyni Szkarłatnego Strażnika znajduje się w ścianie klifu po drugiej stronie wąwozu od Lemondrop Ledges i wymaga udanego {@dc 14} Mądrość ({@skill Perception}) sprawdź, czy widzisz. Jeśli Elowen lub Czerwony pamiętają o użyciu lornetki, którą Elowen ma w swoim zestawie Sapling Scout, mają przewagę w teście. Jeśli test się nie powiedzie, nadal znajdują wejście, ale dwie zarazy gałązek podkradają się do nich i atakują, gdy są zajęci ich szukaniem.",
-                "Dotarcie do wejścia oznacza zejście w dół po 30-metrowym klifie do wąwozu, przejście przez wąwóz i wspięcie się do połowy na drugą stronę. Jednakże na północy niebezpiecznie wyglądający most linowy przecina wąwóz, jeśli poszukiwacze przygód wybiorą tę ścieżkę."
+                "Wejście do Świątyni Szkarłatnego Strażnika znajduje się w ścianie klifu po drugiej stronie wąwozu od Lemondrop Ledges i wymaga udanego testu Mądrości ({@skill Perception}) {@dc 14}, czy widzisz. Jeśli Elowen lub Czerwony pamiętają o użyciu lornetki, którą Elowen ma w swoim zestawie Sapling Scout, mają przewagę w teście. Jeśli test się nie powiedzie, nadal znajdują wejście, ale dwie zarazy gałązek podkradają się do nich i atakują, gdy są zajęci ich szukaniem.",
+                "Dotarcie do wejścia oznacza zejście w dół po 100-stopowym klifie do wąwozu, przejście przez wąwóz i wspięcie się do połowy na drugą stronę. Jednakże na północy niebezpiecznie wyglądający most linowy przecina wąwóz, jeśli poszukiwacze przygód wybiorą tę ścieżkę."
               ],
               "id": "017"
             },
@@ -265,7 +265,7 @@
               "name": "Wspinaczka na klify",
               "page": 5,
               "entries": [
-                "Niezależnie od tego, czy Czerwony wspina się po klifie, czy zjeżdża po nim na linie, musi wykonać a {@dc 12} Wytrzymałość ({@skill Athletics}) sprawdzaj co 15 stóp ruchu (zaokrąglone w górę). Korzystanie ze sprzętu wspinaczkowego lub zakotwienie się na drzewie za pomocą liny daje im przewagę w teście. Jeśli test się nie powiedzie i postać nie jest przytwierdzona liną do drzewa, każda spadająca postać otrzymuje 3 ({@damage 1d6}) obrażenia obuchowe za każde upadek z 3 metrów.",
+                "Niezależnie od tego, czy Czerwony wspina się po klifie, czy zjeżdża po nim na linie, musi wykonać test Siły ({@skill Athletics}) {@dc 12} sprawdzaj co 15 stóp ruchu (zaokrąglone w górę). Korzystanie ze sprzętu wspinaczkowego lub zakotwienie się na drzewie za pomocą liny daje im przewagę w teście. Jeśli test się nie powiedzie i postać nie jest przytwierdzona liną do drzewa, każda spadająca postać otrzymuje 3 ({@damage 1d6}) obrażenia obuchowe za każde upadek z 10 stóp.",
                 "Przeprawa przez podstawę wąwozu nie sprawia Redowi żadnych trudności."
               ],
               "id": "018"
@@ -868,7 +868,7 @@
                   "name": "Otwieranie drzwi",
                   "page": 6,
                   "entries": [
-                    "Jeśli Czerwony odniesie sukces {@dc 12} Inteligencja ({@skill Nature}) sprawdzają, znajdują wyryte na drzwiach te same trzy gatunki roślin przedstawione na mapie: naparstnica, pająk i kocia łapa.",
+                    "Jeśli Czerwony wykona udany test Inteligencji ({@skill Nature}) {@dc 12} sprawdzają, znajdują wyryte na drzwiach te same trzy gatunki roślin przedstawione na mapie: naparstnica, pająk i kocia łapa.",
                     "Naciśnięcie ich w tej kolejności uruchamia magię drzwi. Świecące linie wyłaniają się wokół łuku, gdy w litym kamieniu tworzy się szew, a następnie kamień szlifuje o kamień, gdy drzwi się otwierają.",
                     "Jeśli gracz ma trudności z rozwiązaniem zagadki, poproś Elowen o przekazanie Redowi istotnej wskazówki, która naprowadzi go na właściwą drogę."
                   ],
@@ -905,7 +905,7 @@
                   "type": "insetReadaloud",
                   "page": 6,
                   "entries": [
-                    "Na środku pokoju widzisz słabo świecący czerwony kamień szlachetny unoszący się nad wysokim na 3 metry posągiem wojownika, który stoi na kamiennym podwyższeniu. Blask klejnotu słabo oświetla pomieszczenie. Na podłodze duży czerwony okrąg z wyrytymi dziwnymi pieczęciami otacza posąg i rozciąga się przez większą część pomieszczenia, pozostawiając jedynie ścieżkę szeroką na 5 stóp wokół krawędzi okrągłej komnaty. Jakby wyczuwając twoją obecność, oczy posągu otwierają się i świecą na czerwono."
+                    "Na środku pokoju widzisz słabo świecący czerwony kamień szlachetny unoszący się nad wysokim na 12 stóp posągiem wojownika, który stoi na kamiennym podwyższeniu. Blask klejnotu słabo oświetla pomieszczenie. Na podłodze duży czerwony okrąg z wyrytymi dziwnymi pieczęciami otacza posąg i rozciąga się przez większą część pomieszczenia, pozostawiając jedynie ścieżkę szeroką na 5 stóp wokół krawędzi okrągłej komnaty. Jakby wyczuwając twoją obecność, oczy posągu otwierają się i świecą na czerwono."
                   ],
                   "id": "021"
                 },
@@ -919,7 +919,7 @@
                     {
                       "type": "list",
                       "items": [
-                        "Czerwony może wystrzelić unoszący się w powietrzu klejnot strzałą, aby wyrzucić go poza czerwone kółko. Klejnot ma KP 18, 3 punkty wytrzymałości oraz odporność na trucizny i obrażenia psychiczne. Czerwony musi umieścić podkładkę na grocie strzały, w przeciwnym razie Czerwony ryzykuje rozbicie klejnotu. Jeśli Czerwony trafi w klejnot zwykłą strzałą, gracz musi rzucić obrażenia. Jeśli Czerwony zada klejnotowi 4 lub więcej obrażeń, klejnot pęknie, a Elowen wyje z rozpaczy. Klejnot można ostatecznie naprawić, jeśli części zostaną zabrane z powrotem {@creature Mr. Honeycutt|NRH-TCMC}, ale wpada w panikę, kiedy po raz pierwszy widzi klejnot, zanim przypomni sobie, że zna czarodzieja, który może mu pomóc go przywrócić. Trafienie w klejnot wyściełaną strzałą odrzuca klejnot w stronę krawędzi. Niech gracz rzuci a {@dice d6}. Przy wyniku 1-4 klejnot wylatuje poza czerwone koło, przy wyniku 5 lub 6 klejnot wpada do koła, gdzie Czerwony może go ponownie uderzyć.",
+                        "Czerwony może wystrzelić unoszący się w powietrzu klejnot strzałą, aby wyrzucić go poza czerwone kółko. Klejnot ma KP 18, 3 punkty wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne. Czerwony musi umieścić podkładkę na grocie strzały, w przeciwnym razie Czerwony ryzykuje rozbicie klejnotu. Jeśli Czerwony trafi w klejnot zwykłą strzałą, gracz musi rzucić obrażenia. Jeśli Czerwony zada klejnotowi 4 lub więcej obrażeń, klejnot pęknie, a Elowen wyje z rozpaczy. Klejnot można ostatecznie naprawić, jeśli części zostaną zabrane z powrotem {@creature Mr. Honeycutt|NRH-TCMC}, ale wpada w panikę, kiedy po raz pierwszy widzi klejnot, zanim przypomni sobie, że zna czarodzieja, który może mu pomóc go przywrócić. Trafienie w klejnot wyściełaną strzałą odrzuca klejnot w stronę krawędzi. Niech gracz rzuci {@dice d6}. Przy wyniku 1-4 klejnot wylatuje poza czerwone koło, przy wyniku 5 lub 6 klejnot wpada do koła, gdzie Czerwony może go ponownie uderzyć.",
                         "Red i Elowen mogą współpracować z jednym z nich, odciągając strażnika, podczas gdy drugi chwyta klejnot siecią lub długą tyczką. Wymaga to szybkiego i bezbłędnego wykonania, ponieważ jedno trafienie strażnika może oznaczać pewną śmierć."
                       ]
                     }
@@ -1003,7 +1003,7 @@
           "name": "TPK: Całkowite zniszczenie drużyny",
           "entries": [
             "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
-            "W przypadku przedwczesnej śmierci możesz poprosić pomocnego NPC (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
+            "W przypadku przedwczesnej śmierci możesz poprosić pomocnego BN (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
           ],
           "id": "003"
         }
@@ -1015,7 +1015,7 @@
       "name": "TPK: Całkowite zniszczenie drużyny",
       "entries": [
         "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
-        "W przypadku przedwczesnej śmierci możesz poprosić pomocnego NPC (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
+        "W przypadku przedwczesnej śmierci możesz poprosić pomocnego BN (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
       ],
       "id": "003"
     },
@@ -1043,7 +1043,7 @@
       "page": 3,
       "entries": [
         "Wręcz kartę postaci (patrz \"Red the Ranger\" poniżej) swojemu graczowi i pozwól mu zapoznać się z Redem.",
-        "Wszystkie stworzenia lub NPC wyróżnione pogrubioną czcionką posiadają bloki statystyk, które są dołączane na koniec przygody wraz ze wszelkimi magicznymi przedmiotami, które postacie mogą zdobyć. Kiedy oboje będziecie gotowi, możecie rozpocząć sesję."
+        "Wszystkie stworzenia lub BN wyróżnione pogrubioną czcionką posiadają bloki statystyk, które są dołączane na koniec przygody wraz ze wszelkimi magicznymi przedmiotami, które postacie mogą zdobyć. Kiedy oboje będziecie gotowi, możecie rozpocząć sesję."
       ],
       "id": "005"
     },
@@ -1058,11 +1058,11 @@
           "page": 3,
           "entries": [
             "Jesteś w lasach na obrzeżach miasta Harmony i badasz, jak lokalni mieszkańcy nazywają \"przerwy w dostawie kolorów\", występujące w całym mieście. Las jest zwykle wypełniony bujnymi kolorami roślin i dzikiej przyrody zamieszkującej ten obszar, ale zauważyłeś, że dziwne przerwy w kolorystyce przytępiające miasto również dały się we znaki - blaknięcie kwiatów i szarzenie liści.",
-            "Powierzono Ci ochronę i zachowanie lasu, więc szukałeś naturalnych przyczyn, które mogły stać za awariami, ale jak dotąd nie udało Ci się ustalić ich źródła. Gdy szukasz dalszych wskazówek, obok ciebie ląduje mały ptaszek z małym kawałkiem pergaminu w dziobie."
+            "Powierzono ci ochronę i zachowanie lasu, więc szukałeś naturalnych przyczyn, które mogły stać za awariami, ale jak dotąd nie udało ci się ustalić ich źródła. Gdy szukasz dalszych wskazówek, obok ciebie ląduje mały ptaszek z małym kawałkiem pergaminu w dziobie."
           ],
           "id": "007"
         },
-        "Jeśli Czerwony odniesie sukces {@dc 12} Mądrość ({@skill Animal Handling}) sprawdź, ptak podlatuje i wrzuca im pergamin do ręki, po czym odlatuje. Jeśli Czerwony wyciągnie palec niczym żerdź lub zaoferuje ptakowi smaczne nasiona, ma przewagę w szachu. Jeśli Red otworzy notatkę, przeczytaj:",
+        "Jeśli Czerwony wykona udany test Mądrości ({@skill Animal Handling}) {@dc 12}, ptak podlatuje i wrzuca im pergamin do ręki, po czym odlatuje. Jeśli Czerwony wyciągnie palec niczym żerdź lub zaoferuje ptakowi smaczne nasiona, ma przewagę w szachu. Jeśli Red otworzy notatkę, przeczytaj:",
         {
           "type": "insetReadaloud",
           "page": 3,
@@ -1078,7 +1078,7 @@
           "id": "008"
         },
         "Red zna pana Honeycutta jako życzliwego bibliotekarza o łagodnym głosie w Bibliotece Harmony.",
-        "Red wie też, gdzie jest Old Oak Grove. Z sukcesem {@dc 12} Inteligencja ({@skill Nature}) sprawdź, Czerwony pamięta, jak się tam dostać w mniej niż 15 minut i przybywa, zanim Elowen wpadnie w zasadzkę (patrz \"Przybycie przed zasadzką\" poniżej). W przypadku nieudanego testu dotarcie na miejsce zajmuje Czerwonemu 25 minut i pojawia się, gdy Elowen znajduje się w zasadzce (patrz \"Przybycie podczas zasadzki\" poniżej)."
+        "Red wie też, gdzie jest Old Oak Grove. Z sukcesem w teście Inteligencji ({@skill Nature}) {@dc 12}, Czerwony pamięta, jak się tam dostać w mniej niż 15 minut i przybywa, zanim Elowen wpadnie w zasadzkę (patrz \"Przybycie przed zasadzką\" poniżej). W przypadku nieudanego testu dotarcie na miejsce zajmuje Czerwonemu 25 minut i pojawia się, gdy Elowen znajduje się w zasadzce (patrz \"Przybycie podczas zasadzki\" poniżej)."
       ],
       "id": "006"
     },
@@ -1129,7 +1129,7 @@
                 "Towarzystwo Lorekeeperów to starożytna i tajna grupa zajmująca się obroną Harmonii.",
                 "Karmazynowy Klejnot ma coś wspólnego z pomaganiem w powstrzymaniu przerw w dostawie kolorów w Harmonii.",
                 "Szkarłatny Strażnik to starożytny posąg, który dawno temu Towarzystwo Strażników Wiedzy magicznie zaczarowało, aby chronić Karmazynowy Klejnot. Ale sposób na dezaktywację już dawno został utracony.",
-                "Kilku złoczyńców również szuka Karmazynowego Klejnotu i pan Honeycutt uważa, że ​​to oni są odpowiedzialni za niedawne przerwy w dostawie kolorów. Nie wie jednak, kim oni są.",
+                "Kilku złoczyńców również szuka Karmazynowego Klejnotu i pan Honeycutt uważa, że to oni są odpowiedzialni za niedawne przerwy w dostawie kolorów. Nie wie jednak, kim oni są.",
                 "Ma postrzępioną mapę (patrz \"Mapa Elowen\" poniżej) z biblioteki Towarzystwa Lorekeeperów, ale nie rozpoznaje miejsca, do którego odnosi się mapa."
               ]
             },
@@ -1143,7 +1143,7 @@
           "page": 4,
           "entries": [
             "Jeśli Red zgodzi się pomóc Towarzystwu Strażników Wiedzy, Elowen pokazuje Redowi poszarpaną pergaminową mapę. Mapa ilustruje przybliżoną lokalizację czegoś, co może być wejściem do jaskini lub wejściem.",
-            "Czerwony rozpoznaje również unikalny kształt drzew przedstawionych na mapie jako należących do drzewa cytrynowego. Red uważa, że ​​najbardziej prawdopodobną lokalizacją są Lemondrop Ledges - miejsce głęboko w dziczy, o którym Red słyszał, ale nigdy nie odkrył. Niektórzy mówią, że dawno temu w skałach wykuto świątynie i Red często zastanawiał się, czy te pogłoski są prawdziwe.",
+            "Czerwony rozpoznaje również unikalny kształt drzew przedstawionych na mapie jako należących do drzewa cytrynowego. Red uważa, że najbardziej prawdopodobną lokalizacją są Lemondrop Ledges - miejsce głęboko w dziczy, o którym Red słyszał, ale nigdy nie odkrył. Niektórzy mówią, że dawno temu w skałach wykuto świątynie i Red często zastanawiał się, czy te pogłoski są prawdziwe.",
             "Ponadto, obok drzwi na mapie narysowane są tajemnicze glify:",
             "🦊🧤",
             "🕷️🌿",
@@ -1195,7 +1195,7 @@
             "Towarzystwo Lorekeeperów to starożytna i tajna grupa zajmująca się obroną Harmonii.",
             "Karmazynowy Klejnot ma coś wspólnego z pomaganiem w powstrzymaniu przerw w dostawie kolorów w Harmonii.",
             "Szkarłatny Strażnik to starożytny posąg, który dawno temu Towarzystwo Strażników Wiedzy magicznie zaczarowało, aby chronić Karmazynowy Klejnot. Ale sposób na dezaktywację już dawno został utracony.",
-            "Kilku złoczyńców również szuka Karmazynowego Klejnotu i pan Honeycutt uważa, że ​​to oni są odpowiedzialni za niedawne przerwy w dostawie kolorów. Nie wie jednak, kim oni są.",
+            "Kilku złoczyńców również szuka Karmazynowego Klejnotu i pan Honeycutt uważa, że to oni są odpowiedzialni za niedawne przerwy w dostawie kolorów. Nie wie jednak, kim oni są.",
             "Ma postrzępioną mapę (patrz \"Mapa Elowen\" poniżej) z biblioteki Towarzystwa Lorekeeperów, ale nie rozpoznaje miejsca, do którego odnosi się mapa."
           ]
         },
@@ -1209,7 +1209,7 @@
       "page": 4,
       "entries": [
         "Jeśli Red zgodzi się pomóc Towarzystwu Strażników Wiedzy, Elowen pokazuje Redowi poszarpaną pergaminową mapę. Mapa ilustruje przybliżoną lokalizację czegoś, co może być wejściem do jaskini lub wejściem.",
-        "Czerwony rozpoznaje również unikalny kształt drzew przedstawionych na mapie jako należących do drzewa cytrynowego. Red uważa, że ​​najbardziej prawdopodobną lokalizacją są Lemondrop Ledges - miejsce głęboko w dziczy, o którym Red słyszał, ale nigdy nie odkrył. Niektórzy mówią, że dawno temu w skałach wykuto świątynie i Red często zastanawiał się, czy te pogłoski są prawdziwe.",
+        "Czerwony rozpoznaje również unikalny kształt drzew przedstawionych na mapie jako należących do drzewa cytrynowego. Red uważa, że najbardziej prawdopodobną lokalizacją są Lemondrop Ledges - miejsce głęboko w dziczy, o którym Red słyszał, ale nigdy nie odkrył. Niektórzy mówią, że dawno temu w skałach wykuto świątynie i Red często zastanawiał się, czy te pogłoski są prawdziwe.",
         "Ponadto, obok drzwi na mapie narysowane są tajemnicze glify:",
         "🦊🧤",
         "🕷️🌿",
@@ -1249,9 +1249,9 @@
           ],
           "id": "012"
         },
-        "Sukces {@dc 10} Inteligencja ({@skill Nature}) sprawdzenie ujawnia, że ​​cierniowych krzaków jest dwa {@creature twig blight||zaraza gałązek}, podczas gdy {@condition frightened} drzewko noszące zieloną szarfę z naszytymi naszywkami to m.in {@creature awakened shrub}, Elowen Greenleaf.",
-        "Czerwony może radzić sobie z zarazą gałązek na wiele sposobów. Próba zastraszenia lub przekonania ich jest trudna i Czerwony musi odnieść sukces {@dc 15} Charyzma ({@skill Intimidation} Lub {@skill Persuasion}) sprawdź, czy zmienili zdanie.",
-        "{@creature twig blight||zaraza gałązek} mają rozkaz od mrocznego pana Greystone'a, aby odnaleźć Szkarłatnego Strażnika i odzyskać Karmazynowy Klejnot. Nie wiedzą, w jakim celu, ale wiedzą, że sprowadzenie Elowen Greenleaf z powrotem do ich pana to dobry pierwszy krok na drodze do odnalezienia klejnotu.",
+        "Sukces w teście Inteligencji ({@skill Nature}) {@dc 10} ujawnia, że cierniowych krzaków jest dwa {@creature twig blight||skazy gałęzi}, podczas gdy {@condition frightened} drzewko noszące zieloną szarfę z naszytymi naszywkami to m.in {@creature awakened shrub}, Elowen Greenleaf.",
+        "Czerwony może radzić sobie z zarazą gałązek na wiele sposobów. Próba zastraszenia lub przekonania ich jest trudna i Czerwony musi wykonać udany test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 15}, czy zmienili zdanie.",
+        "{@creature twig blight||skazy gałęzi} mają rozkaz od mrocznego pana Greystone'a, aby odnaleźć Szkarłatnego Strażnika i odzyskać Karmazynowy Klejnot. Nie wiedzą, w jakim celu, ale wiedzą, że sprowadzenie Elowen Greenleaf z powrotem do ich pana to dobry pierwszy krok na drodze do odnalezienia klejnotu.",
         "Jeśli wszystko przebiegnie pomyślnie, po konflikcie spotkają się Red i Elowen (patrz \"Spotkanie z Elowen\" powyżej)."
       ],
       "id": "011"
@@ -1261,14 +1261,14 @@
       "name": "Podróż do Lemondrop Ledges",
       "page": 5,
       "entries": [
-        "Jeśli Red zdecyduje się pomóc Elowen, wyruszają do Lemondrop Ledges, które jest dwugodzinną wędrówką od Old Oak Grove. Podczas podróży Red zauważa, że ​​przerwy w wyświetlaniu kolorów rozciągają się na pustynię. Nawet zwierzęta są zauważalnie bardziej matowe, a niektóre mają teraz tylko odcienie szarości. Czerwony zauważa również a {@creature chimeric fox|NRH-AVitW} który zdaje się ich śledzić. Lis jest ciekawski i może nawet trochę wścibski, ale jest płochliwy i nie przepada za głośnymi dźwiękami. Jeśli Czerwony jest miły dla lisa, towarzyszy mu przez resztę przygody i pomaga drużynie najlepiej, jak potrafi - szczekając, gdy istnieje niebezpieczeństwo, lub odwracając uwagę niebezpiecznego wroga.",
-        "Jest to również dobre miejsce, aby Red odkrył rośliny lecznicze, z których Red (lub Elowen) może zaparzyć {@item potion of healing}. Znalezienie roślin leczniczych wymaga powodzenia {@dc 14} Inteligencja ({@skill Nature}) sprawdź, albo możesz pozwolić Redowi automatycznie znaleźć rośliny i uwarzyć miksturę.",
+        "Jeśli Red zdecyduje się pomóc Elowen, wyruszają do Lemondrop Ledges, które jest dwugodzinną wędrówką od Old Oak Grove. Podczas podróży Red zauważa, że przerwy w wyświetlaniu kolorów rozciągają się na pustynię. Nawet zwierzęta są zauważalnie bardziej matowe, a niektóre mają teraz tylko odcienie szarości. Czerwony zauważa również {@creature chimeric fox|NRH-AVitW} który zdaje się ich śledzić. Lis jest ciekawski i może nawet trochę wścibski, ale jest płochliwy i nie przepada za głośnymi dźwiękami. Jeśli Czerwony jest miły dla lisa, towarzyszy mu przez resztę przygody i pomaga drużynie najlepiej, jak potrafi - szczekając, gdy istnieje niebezpieczeństwo, lub odwracając uwagę niebezpiecznego wroga.",
+        "Jest to również dobre miejsce, aby Red odkrył rośliny lecznicze, z których Red (lub Elowen) może zaparzyć {@item potion of healing}. Znalezienie roślin leczniczych wymaga powodzenia w teście Inteligencji ({@skill Nature}) {@dc 14}, albo możesz pozwolić Redowi automatycznie znaleźć rośliny i uwarzyć miksturę.",
         {
           "type": "entries",
           "name": "Znalezienie półek",
           "page": 5,
           "entries": [
-            "Aby znaleźć Lemondrop Ledges, Czerwony musi odnieść sukces w trzech kolejnych próbach {@dc 12} Mądrość ({@skill Survival}) sprawdza. Jeśli Czerwony użyje mapy Elowen, ma przewagę w testach. Jeśli test się nie powiedzie, Elowen może pomóc, przetaczając się, ale ponieważ nie ukończyła jeszcze kursu na orientację Sapling Scout, nie ma przewagi w swoim rzucie."
+            "Aby znaleźć Lemondrop Ledges, Czerwony musi odnieść sukces w trzech kolejnych próbach test Mądrości ({@skill Survival}) {@dc 12}. Jeśli Czerwony użyje mapy Elowen, ma przewagę w testach. Jeśli test się nie powiedzie, Elowen może pomóc, przetaczając się, ale ponieważ nie ukończyła jeszcze kursu na orientację Sapling Scout, nie ma przewagi w swoim rzucie."
           ],
           "id": "014"
         },
@@ -1277,7 +1277,7 @@
           "name": "Dojazd do Ledges",
           "page": 5,
           "entries": [
-            "W końcu zaczynają czuć zapach świeżych cytryn, gdy docierają na szczyt urwiska porośniętego drzewami cytrynowymi. Strome klify opadają 30 metrów od urwiska do wąwozu poniżej.",
+            "W końcu zaczynają czuć zapach świeżych cytryn, gdy docierają na szczyt urwiska porośniętego drzewami cytrynowymi. Strome klify opadają 100 stóp od urwiska do wąwozu poniżej.",
             {
               "type": "inset",
               "name": "Drzewa cytrynowe",
@@ -1295,8 +1295,8 @@
           "name": "Znalezienie wejścia",
           "page": 5,
           "entries": [
-            "Wejście do Świątyni Szkarłatnego Strażnika znajduje się w ścianie klifu po drugiej stronie wąwozu od Lemondrop Ledges i wymaga udanego {@dc 14} Mądrość ({@skill Perception}) sprawdź, czy widzisz. Jeśli Elowen lub Czerwony pamiętają o użyciu lornetki, którą Elowen ma w swoim zestawie Sapling Scout, mają przewagę w teście. Jeśli test się nie powiedzie, nadal znajdują wejście, ale dwie zarazy gałązek podkradają się do nich i atakują, gdy są zajęci ich szukaniem.",
-            "Dotarcie do wejścia oznacza zejście w dół po 30-metrowym klifie do wąwozu, przejście przez wąwóz i wspięcie się do połowy na drugą stronę. Jednakże na północy niebezpiecznie wyglądający most linowy przecina wąwóz, jeśli poszukiwacze przygód wybiorą tę ścieżkę."
+            "Wejście do Świątyni Szkarłatnego Strażnika znajduje się w ścianie klifu po drugiej stronie wąwozu od Lemondrop Ledges i wymaga udanego testu Mądrości ({@skill Perception}) {@dc 14}, czy widzisz. Jeśli Elowen lub Czerwony pamiętają o użyciu lornetki, którą Elowen ma w swoim zestawie Sapling Scout, mają przewagę w teście. Jeśli test się nie powiedzie, nadal znajdują wejście, ale dwie zarazy gałązek podkradają się do nich i atakują, gdy są zajęci ich szukaniem.",
+            "Dotarcie do wejścia oznacza zejście w dół po 100-stopowym klifie do wąwozu, przejście przez wąwóz i wspięcie się do połowy na drugą stronę. Jednakże na północy niebezpiecznie wyglądający most linowy przecina wąwóz, jeśli poszukiwacze przygód wybiorą tę ścieżkę."
           ],
           "id": "017"
         },
@@ -1305,7 +1305,7 @@
           "name": "Wspinaczka na klify",
           "page": 5,
           "entries": [
-            "Niezależnie od tego, czy Czerwony wspina się po klifie, czy zjeżdża po nim na linie, musi wykonać a {@dc 12} Wytrzymałość ({@skill Athletics}) sprawdzaj co 15 stóp ruchu (zaokrąglone w górę). Korzystanie ze sprzętu wspinaczkowego lub zakotwienie się na drzewie za pomocą liny daje im przewagę w teście. Jeśli test się nie powiedzie i postać nie jest przytwierdzona liną do drzewa, każda spadająca postać otrzymuje 3 ({@damage 1d6}) obrażenia obuchowe za każde upadek z 3 metrów.",
+            "Niezależnie od tego, czy Czerwony wspina się po klifie, czy zjeżdża po nim na linie, musi wykonać test Siły ({@skill Athletics}) {@dc 12} sprawdzaj co 15 stóp ruchu (zaokrąglone w górę). Korzystanie ze sprzętu wspinaczkowego lub zakotwienie się na drzewie za pomocą liny daje im przewagę w teście. Jeśli test się nie powiedzie i postać nie jest przytwierdzona liną do drzewa, każda spadająca postać otrzymuje 3 ({@damage 1d6}) obrażenia obuchowe za każde upadek z 10 stóp.",
             "Przeprawa przez podstawę wąwozu nie sprawia Redowi żadnych trudności."
           ],
           "id": "018"
@@ -1336,7 +1336,7 @@
       "name": "Znalezienie półek",
       "page": 5,
       "entries": [
-        "Aby znaleźć Lemondrop Ledges, Czerwony musi odnieść sukces w trzech kolejnych próbach {@dc 12} Mądrość ({@skill Survival}) sprawdza. Jeśli Czerwony użyje mapy Elowen, ma przewagę w testach. Jeśli test się nie powiedzie, Elowen może pomóc, przetaczając się, ale ponieważ nie ukończyła jeszcze kursu na orientację Sapling Scout, nie ma przewagi w swoim rzucie."
+        "Aby znaleźć Lemondrop Ledges, Czerwony musi odnieść sukces w trzech kolejnych próbach test Mądrości ({@skill Survival}) {@dc 12}. Jeśli Czerwony użyje mapy Elowen, ma przewagę w testach. Jeśli test się nie powiedzie, Elowen może pomóc, przetaczając się, ale ponieważ nie ukończyła jeszcze kursu na orientację Sapling Scout, nie ma przewagi w swoim rzucie."
       ],
       "id": "014"
     },
@@ -1345,7 +1345,7 @@
       "name": "Dojazd do Ledges",
       "page": 5,
       "entries": [
-        "W końcu zaczynają czuć zapach świeżych cytryn, gdy docierają na szczyt urwiska porośniętego drzewami cytrynowymi. Strome klify opadają 30 metrów od urwiska do wąwozu poniżej.",
+        "W końcu zaczynają czuć zapach świeżych cytryn, gdy docierają na szczyt urwiska porośniętego drzewami cytrynowymi. Strome klify opadają 100 stóp od urwiska do wąwozu poniżej.",
         {
           "type": "inset",
           "name": "Drzewa cytrynowe",
@@ -1363,8 +1363,8 @@
       "name": "Znalezienie wejścia",
       "page": 5,
       "entries": [
-        "Wejście do Świątyni Szkarłatnego Strażnika znajduje się w ścianie klifu po drugiej stronie wąwozu od Lemondrop Ledges i wymaga udanego {@dc 14} Mądrość ({@skill Perception}) sprawdź, czy widzisz. Jeśli Elowen lub Czerwony pamiętają o użyciu lornetki, którą Elowen ma w swoim zestawie Sapling Scout, mają przewagę w teście. Jeśli test się nie powiedzie, nadal znajdują wejście, ale dwie zarazy gałązek podkradają się do nich i atakują, gdy są zajęci ich szukaniem.",
-        "Dotarcie do wejścia oznacza zejście w dół po 30-metrowym klifie do wąwozu, przejście przez wąwóz i wspięcie się do połowy na drugą stronę. Jednakże na północy niebezpiecznie wyglądający most linowy przecina wąwóz, jeśli poszukiwacze przygód wybiorą tę ścieżkę."
+        "Wejście do Świątyni Szkarłatnego Strażnika znajduje się w ścianie klifu po drugiej stronie wąwozu od Lemondrop Ledges i wymaga udanego testu Mądrości ({@skill Perception}) {@dc 14}, czy widzisz. Jeśli Elowen lub Czerwony pamiętają o użyciu lornetki, którą Elowen ma w swoim zestawie Sapling Scout, mają przewagę w teście. Jeśli test się nie powiedzie, nadal znajdują wejście, ale dwie zarazy gałązek podkradają się do nich i atakują, gdy są zajęci ich szukaniem.",
+        "Dotarcie do wejścia oznacza zejście w dół po 100-stopowym klifie do wąwozu, przejście przez wąwóz i wspięcie się do połowy na drugą stronę. Jednakże na północy niebezpiecznie wyglądający most linowy przecina wąwóz, jeśli poszukiwacze przygód wybiorą tę ścieżkę."
       ],
       "id": "017"
     },
@@ -1373,7 +1373,7 @@
       "name": "Wspinaczka na klify",
       "page": 5,
       "entries": [
-        "Niezależnie od tego, czy Czerwony wspina się po klifie, czy zjeżdża po nim na linie, musi wykonać a {@dc 12} Wytrzymałość ({@skill Athletics}) sprawdzaj co 15 stóp ruchu (zaokrąglone w górę). Korzystanie ze sprzętu wspinaczkowego lub zakotwienie się na drzewie za pomocą liny daje im przewagę w teście. Jeśli test się nie powiedzie i postać nie jest przytwierdzona liną do drzewa, każda spadająca postać otrzymuje 3 ({@damage 1d6}) obrażenia obuchowe za każde upadek z 3 metrów.",
+        "Niezależnie od tego, czy Czerwony wspina się po klifie, czy zjeżdża po nim na linie, musi wykonać test Siły ({@skill Athletics}) {@dc 12} sprawdzaj co 15 stóp ruchu (zaokrąglone w górę). Korzystanie ze sprzętu wspinaczkowego lub zakotwienie się na drzewie za pomocą liny daje im przewagę w teście. Jeśli test się nie powiedzie i postać nie jest przytwierdzona liną do drzewa, każda spadająca postać otrzymuje 3 ({@damage 1d6}) obrażenia obuchowe za każde upadek z 10 stóp.",
         "Przeprawa przez podstawę wąwozu nie sprawia Redowi żadnych trudności."
       ],
       "id": "018"
@@ -1973,7 +1973,7 @@
               "name": "Otwieranie drzwi",
               "page": 6,
               "entries": [
-                "Jeśli Czerwony odniesie sukces {@dc 12} Inteligencja ({@skill Nature}) sprawdzają, znajdują wyryte na drzwiach te same trzy gatunki roślin przedstawione na mapie: naparstnica, pająk i kocia łapa.",
+                "Jeśli Czerwony wykona udany test Inteligencji ({@skill Nature}) {@dc 12} sprawdzają, znajdują wyryte na drzwiach te same trzy gatunki roślin przedstawione na mapie: naparstnica, pająk i kocia łapa.",
                 "Naciśnięcie ich w tej kolejności uruchamia magię drzwi. Świecące linie wyłaniają się wokół łuku, gdy w litym kamieniu tworzy się szew, a następnie kamień szlifuje o kamień, gdy drzwi się otwierają.",
                 "Jeśli gracz ma trudności z rozwiązaniem zagadki, poproś Elowen o przekazanie Redowi istotnej wskazówki, która naprowadzi go na właściwą drogę."
               ],
@@ -2010,7 +2010,7 @@
               "type": "insetReadaloud",
               "page": 6,
               "entries": [
-                "Na środku pokoju widzisz słabo świecący czerwony kamień szlachetny unoszący się nad wysokim na 3 metry posągiem wojownika, który stoi na kamiennym podwyższeniu. Blask klejnotu słabo oświetla pomieszczenie. Na podłodze duży czerwony okrąg z wyrytymi dziwnymi pieczęciami otacza posąg i rozciąga się przez większą część pomieszczenia, pozostawiając jedynie ścieżkę szeroką na 5 stóp wokół krawędzi okrągłej komnaty. Jakby wyczuwając twoją obecność, oczy posągu otwierają się i świecą na czerwono."
+                "Na środku pokoju widzisz słabo świecący czerwony kamień szlachetny unoszący się nad wysokim na 12 stóp posągiem wojownika, który stoi na kamiennym podwyższeniu. Blask klejnotu słabo oświetla pomieszczenie. Na podłodze duży czerwony okrąg z wyrytymi dziwnymi pieczęciami otacza posąg i rozciąga się przez większą część pomieszczenia, pozostawiając jedynie ścieżkę szeroką na 5 stóp wokół krawędzi okrągłej komnaty. Jakby wyczuwając twoją obecność, oczy posągu otwierają się i świecą na czerwono."
               ],
               "id": "021"
             },
@@ -2024,7 +2024,7 @@
                 {
                   "type": "list",
                   "items": [
-                    "Czerwony może wystrzelić unoszący się w powietrzu klejnot strzałą, aby wyrzucić go poza czerwone kółko. Klejnot ma KP 18, 3 punkty wytrzymałości oraz odporność na trucizny i obrażenia psychiczne. Czerwony musi umieścić podkładkę na grocie strzały, w przeciwnym razie Czerwony ryzykuje rozbicie klejnotu. Jeśli Czerwony trafi w klejnot zwykłą strzałą, gracz musi rzucić obrażenia. Jeśli Czerwony zada klejnotowi 4 lub więcej obrażeń, klejnot pęknie, a Elowen wyje z rozpaczy. Klejnot można ostatecznie naprawić, jeśli części zostaną zabrane z powrotem {@creature Mr. Honeycutt|NRH-TCMC}, ale wpada w panikę, kiedy po raz pierwszy widzi klejnot, zanim przypomni sobie, że zna czarodzieja, który może mu pomóc go przywrócić. Trafienie w klejnot wyściełaną strzałą odrzuca klejnot w stronę krawędzi. Niech gracz rzuci a {@dice d6}. Przy wyniku 1-4 klejnot wylatuje poza czerwone koło, przy wyniku 5 lub 6 klejnot wpada do koła, gdzie Czerwony może go ponownie uderzyć.",
+                    "Czerwony może wystrzelić unoszący się w powietrzu klejnot strzałą, aby wyrzucić go poza czerwone kółko. Klejnot ma KP 18, 3 punkty wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne. Czerwony musi umieścić podkładkę na grocie strzały, w przeciwnym razie Czerwony ryzykuje rozbicie klejnotu. Jeśli Czerwony trafi w klejnot zwykłą strzałą, gracz musi rzucić obrażenia. Jeśli Czerwony zada klejnotowi 4 lub więcej obrażeń, klejnot pęknie, a Elowen wyje z rozpaczy. Klejnot można ostatecznie naprawić, jeśli części zostaną zabrane z powrotem {@creature Mr. Honeycutt|NRH-TCMC}, ale wpada w panikę, kiedy po raz pierwszy widzi klejnot, zanim przypomni sobie, że zna czarodzieja, który może mu pomóc go przywrócić. Trafienie w klejnot wyściełaną strzałą odrzuca klejnot w stronę krawędzi. Niech gracz rzuci {@dice d6}. Przy wyniku 1-4 klejnot wylatuje poza czerwone koło, przy wyniku 5 lub 6 klejnot wpada do koła, gdzie Czerwony może go ponownie uderzyć.",
                     "Red i Elowen mogą współpracować z jednym z nich, odciągając strażnika, podczas gdy drugi chwyta klejnot siecią lub długą tyczką. Wymaga to szybkiego i bezbłędnego wykonania, ponieważ jedno trafienie strażnika może oznaczać pewną śmierć."
                   ]
                 }
@@ -2048,7 +2048,7 @@
           "name": "Otwieranie drzwi",
           "page": 6,
           "entries": [
-            "Jeśli Czerwony odniesie sukces {@dc 12} Inteligencja ({@skill Nature}) sprawdzają, znajdują wyryte na drzwiach te same trzy gatunki roślin przedstawione na mapie: naparstnica, pająk i kocia łapa.",
+            "Jeśli Czerwony wykona udany test Inteligencji ({@skill Nature}) {@dc 12} sprawdzają, znajdują wyryte na drzwiach te same trzy gatunki roślin przedstawione na mapie: naparstnica, pająk i kocia łapa.",
             "Naciśnięcie ich w tej kolejności uruchamia magię drzwi. Świecące linie wyłaniają się wokół łuku, gdy w litym kamieniu tworzy się szew, a następnie kamień szlifuje o kamień, gdy drzwi się otwierają.",
             "Jeśli gracz ma trudności z rozwiązaniem zagadki, poproś Elowen o przekazanie Redowi istotnej wskazówki, która naprowadzi go na właściwą drogę."
           ],
@@ -2062,7 +2062,7 @@
       "name": "Otwieranie drzwi",
       "page": 6,
       "entries": [
-        "Jeśli Czerwony odniesie sukces {@dc 12} Inteligencja ({@skill Nature}) sprawdzają, znajdują wyryte na drzwiach te same trzy gatunki roślin przedstawione na mapie: naparstnica, pająk i kocia łapa.",
+        "Jeśli Czerwony wykona udany test Inteligencji ({@skill Nature}) {@dc 12} sprawdzają, znajdują wyryte na drzwiach te same trzy gatunki roślin przedstawione na mapie: naparstnica, pająk i kocia łapa.",
         "Naciśnięcie ich w tej kolejności uruchamia magię drzwi. Świecące linie wyłaniają się wokół łuku, gdy w litym kamieniu tworzy się szew, a następnie kamień szlifuje o kamień, gdy drzwi się otwierają.",
         "Jeśli gracz ma trudności z rozwiązaniem zagadki, poproś Elowen o przekazanie Redowi istotnej wskazówki, która naprowadzi go na właściwą drogę."
       ],
@@ -2096,7 +2096,7 @@
           "type": "insetReadaloud",
           "page": 6,
           "entries": [
-            "Na środku pokoju widzisz słabo świecący czerwony kamień szlachetny unoszący się nad wysokim na 3 metry posągiem wojownika, który stoi na kamiennym podwyższeniu. Blask klejnotu słabo oświetla pomieszczenie. Na podłodze duży czerwony okrąg z wyrytymi dziwnymi pieczęciami otacza posąg i rozciąga się przez większą część pomieszczenia, pozostawiając jedynie ścieżkę szeroką na 5 stóp wokół krawędzi okrągłej komnaty. Jakby wyczuwając twoją obecność, oczy posągu otwierają się i świecą na czerwono."
+            "Na środku pokoju widzisz słabo świecący czerwony kamień szlachetny unoszący się nad wysokim na 12 stóp posągiem wojownika, który stoi na kamiennym podwyższeniu. Blask klejnotu słabo oświetla pomieszczenie. Na podłodze duży czerwony okrąg z wyrytymi dziwnymi pieczęciami otacza posąg i rozciąga się przez większą część pomieszczenia, pozostawiając jedynie ścieżkę szeroką na 5 stóp wokół krawędzi okrągłej komnaty. Jakby wyczuwając twoją obecność, oczy posągu otwierają się i świecą na czerwono."
           ],
           "id": "021"
         },
@@ -2110,7 +2110,7 @@
             {
               "type": "list",
               "items": [
-                "Czerwony może wystrzelić unoszący się w powietrzu klejnot strzałą, aby wyrzucić go poza czerwone kółko. Klejnot ma KP 18, 3 punkty wytrzymałości oraz odporność na trucizny i obrażenia psychiczne. Czerwony musi umieścić podkładkę na grocie strzały, w przeciwnym razie Czerwony ryzykuje rozbicie klejnotu. Jeśli Czerwony trafi w klejnot zwykłą strzałą, gracz musi rzucić obrażenia. Jeśli Czerwony zada klejnotowi 4 lub więcej obrażeń, klejnot pęknie, a Elowen wyje z rozpaczy. Klejnot można ostatecznie naprawić, jeśli części zostaną zabrane z powrotem {@creature Mr. Honeycutt|NRH-TCMC}, ale wpada w panikę, kiedy po raz pierwszy widzi klejnot, zanim przypomni sobie, że zna czarodzieja, który może mu pomóc go przywrócić. Trafienie w klejnot wyściełaną strzałą odrzuca klejnot w stronę krawędzi. Niech gracz rzuci a {@dice d6}. Przy wyniku 1-4 klejnot wylatuje poza czerwone koło, przy wyniku 5 lub 6 klejnot wpada do koła, gdzie Czerwony może go ponownie uderzyć.",
+                "Czerwony może wystrzelić unoszący się w powietrzu klejnot strzałą, aby wyrzucić go poza czerwone kółko. Klejnot ma KP 18, 3 punkty wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne. Czerwony musi umieścić podkładkę na grocie strzały, w przeciwnym razie Czerwony ryzykuje rozbicie klejnotu. Jeśli Czerwony trafi w klejnot zwykłą strzałą, gracz musi rzucić obrażenia. Jeśli Czerwony zada klejnotowi 4 lub więcej obrażeń, klejnot pęknie, a Elowen wyje z rozpaczy. Klejnot można ostatecznie naprawić, jeśli części zostaną zabrane z powrotem {@creature Mr. Honeycutt|NRH-TCMC}, ale wpada w panikę, kiedy po raz pierwszy widzi klejnot, zanim przypomni sobie, że zna czarodzieja, który może mu pomóc go przywrócić. Trafienie w klejnot wyściełaną strzałą odrzuca klejnot w stronę krawędzi. Niech gracz rzuci {@dice d6}. Przy wyniku 1-4 klejnot wylatuje poza czerwone koło, przy wyniku 5 lub 6 klejnot wpada do koła, gdzie Czerwony może go ponownie uderzyć.",
                 "Red i Elowen mogą współpracować z jednym z nich, odciągając strażnika, podczas gdy drugi chwyta klejnot siecią lub długą tyczką. Wymaga to szybkiego i bezbłędnego wykonania, ponieważ jedno trafienie strażnika może oznaczać pewną śmierć."
               ]
             }
@@ -2129,7 +2129,7 @@
         {
           "type": "list",
           "items": [
-            "Czerwony może wystrzelić unoszący się w powietrzu klejnot strzałą, aby wyrzucić go poza czerwone kółko. Klejnot ma KP 18, 3 punkty wytrzymałości oraz odporność na trucizny i obrażenia psychiczne. Czerwony musi umieścić podkładkę na grocie strzały, w przeciwnym razie Czerwony ryzykuje rozbicie klejnotu. Jeśli Czerwony trafi w klejnot zwykłą strzałą, gracz musi rzucić obrażenia. Jeśli Czerwony zada klejnotowi 4 lub więcej obrażeń, klejnot pęknie, a Elowen wyje z rozpaczy. Klejnot można ostatecznie naprawić, jeśli części zostaną zabrane z powrotem {@creature Mr. Honeycutt|NRH-TCMC}, ale wpada w panikę, kiedy po raz pierwszy widzi klejnot, zanim przypomni sobie, że zna czarodzieja, który może mu pomóc go przywrócić. Trafienie w klejnot wyściełaną strzałą odrzuca klejnot w stronę krawędzi. Niech gracz rzuci a {@dice d6}. Przy wyniku 1-4 klejnot wylatuje poza czerwone koło, przy wyniku 5 lub 6 klejnot wpada do koła, gdzie Czerwony może go ponownie uderzyć.",
+            "Czerwony może wystrzelić unoszący się w powietrzu klejnot strzałą, aby wyrzucić go poza czerwone kółko. Klejnot ma KP 18, 3 punkty wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne. Czerwony musi umieścić podkładkę na grocie strzały, w przeciwnym razie Czerwony ryzykuje rozbicie klejnotu. Jeśli Czerwony trafi w klejnot zwykłą strzałą, gracz musi rzucić obrażenia. Jeśli Czerwony zada klejnotowi 4 lub więcej obrażeń, klejnot pęknie, a Elowen wyje z rozpaczy. Klejnot można ostatecznie naprawić, jeśli części zostaną zabrane z powrotem {@creature Mr. Honeycutt|NRH-TCMC}, ale wpada w panikę, kiedy po raz pierwszy widzi klejnot, zanim przypomni sobie, że zna czarodzieja, który może mu pomóc go przywrócić. Trafienie w klejnot wyściełaną strzałą odrzuca klejnot w stronę krawędzi. Niech gracz rzuci {@dice d6}. Przy wyniku 1-4 klejnot wylatuje poza czerwone koło, przy wyniku 5 lub 6 klejnot wpada do koła, gdzie Czerwony może go ponownie uderzyć.",
             "Red i Elowen mogą współpracować z jednym z nich, odciągając strażnika, podczas gdy drugi chwyta klejnot siecią lub długą tyczką. Wymaga to szybkiego i bezbłędnego wykonania, ponieważ jedno trafienie strażnika może oznaczać pewną śmierć."
           ]
         }

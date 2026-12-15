@@ -192,7 +192,7 @@ const ARMOR_KEYWORDS: Record<string, string[]> = {
 
 const WEAPON_KEYWORDS: Record<'simple' | 'martial', string[]> = {
   simple: ['simple', 'prosty', 'prostą', 'proste', 'all weapons', 'wszystk'],
-  martial: ['martial', 'wojen', 'bojow', 'all weapons', 'wszystk'],
+  martial: ['martial', 'wojsk', 'wojen', 'bojow', 'all weapons', 'wszystk'],
 };
 
 function matchesKeyword(proficiencyText: string, keywords: string[]): boolean {
@@ -227,7 +227,7 @@ export function isUsableBy(
       item.weaponCategory.toLowerCase().includes('prosty')
         ? 'simple'
         : item.weaponCategory.toLowerCase().includes('martial') ||
-            item.weaponCategory.toLowerCase().includes('wojen')
+            /wojsk|wojen/.test(item.weaponCategory.toLowerCase())
           ? 'martial'
           : undefined;
     if (!category) return true;

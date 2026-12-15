@@ -17,11 +17,11 @@ describe('subclass filter labels', () => {
     rememberSpellSubclassLabels(
       [
         {
-          subclasses: ['Kleryk: Domena Burzy', 'Kleryk: Domena Życia'],
+          subclasses: ['Kapłan: Domena Burzy', 'Kapłan: Domena Życia'],
           _englishSubclasses: ['Cleric: Tempest Domain', 'Cleric: Life Domain'],
         },
-        { subclasses: ['Kleryk: A'], _englishSubclasses: [] },
-        { subclasses: ['Kleryk: B'] },
+        { subclasses: ['Kapłan: A'], _englishSubclasses: [] },
+        { subclasses: ['Kapłan: B'] },
       ] as unknown as SpellEntry[],
       'pl',
     );
@@ -30,7 +30,7 @@ describe('subclass filter labels', () => {
       'en',
     );
     expect(subclassFilterLabel('Cleric: Tempest Domain', 'pl')).toBe(
-      'Kleryk: Domena Burzy',
+      'Kapłan: Domena Burzy',
     );
     expect(subclassFilterLabel('y', 'en')).toBe('y');
     expect(subclassFilterLabel('Cleric: Tempest Domain')).toBe('Cleric: Tempest Domain');
@@ -64,7 +64,7 @@ describe('subclass filter labels', () => {
     const serpent = [...polish.values()]
       .flat()
       .find((tag) => tag.english === 'Warlock: Great Serpent');
-    expect(serpent?.label).toMatch(/^Czarnoksiężnik: /);
+    expect(serpent?.label).toMatch(/^Czarownik: /);
   });
 
   it('skips incomplete homebrew class data and falls back to English names', () => {

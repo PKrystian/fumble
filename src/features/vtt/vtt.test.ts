@@ -164,7 +164,7 @@ describe('vtt helpers', () => {
       ranges: { darkvision: 18, blindsight: null, tremorsense: null, truesight: null },
       special: 'tremorsense, odd',
     });
-    expect(skillIds().get('spostrzegawczość')).toBe('perception');
+    expect(skillIds().get('percepcja')).toBe('perception');
     expect(fileSlug('Żółć Łuk!', 'x')).toBe('zolc-luk');
     expect(fileSlug('***', 'fallback')).toBe('fallback');
   });
@@ -181,7 +181,7 @@ describe('vtt helpers', () => {
       custom: 'Bog spirit',
     });
     expect(creatureType('')).toEqual({ value: '', subtype: '', custom: '' });
-    expect(monsterSkills('Stealth +6, Spostrzegawczość + 3', skillIds())).toEqual([
+    expect(monsterSkills('Stealth +6, Percepcja + 3', skillIds())).toEqual([
       { id: 'stealth', bonus: 6 },
       { id: 'perception', bonus: 3 },
     ]);

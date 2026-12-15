@@ -2,7 +2,7 @@
   "attack": {
     "name": "Atak",
     "entries": [
-      "Gdy podejmujesz akcję Atak, możesz wykonać jeden rzut na atak bronią lub {@variantrule Unarmed Strike|XPHB}.",
+      "Gdy podejmujesz akcję Atak, możesz wykonać jeden rzut ataku bronią lub {@variantrule Unarmed Strike|XPHB}.",
       {
         "type": "entries",
         "entries": [
@@ -26,9 +26,9 @@
     "time": "1 akcja"
   },
   "cast-a-spell": {
-    "name": "Rzuć Zaklęcie",
+    "name": "Rzucenie Zaklęcia",
     "entries": [
-      "Osoby rzucające zaklęcia, takie jak czarodzieje i duchowni, a także wiele potworów, mają dostęp do zaklęć i mogą ich używać z wielkim skutkiem w walce. Każde zaklęcie ma czas rzucania, który określa, czy rzucający musi użyć akcji, reakcji, minut, czy nawet godzin, aby rzucić zaklęcie. Rzucanie zaklęcia nie jest zatem koniecznie akcją. Czas rzucania większości czarów wynosi 1 akcję, więc osoba rzucająca często wykorzystuje swoją akcję w walce, aby rzucić takie zaklęcie. Zobacz {@book chapter 10|phb|10|rzucanie zaklęcia}, aby zapoznać się z zasadami rzucania zaklęć."
+      "Osoby rzucające zaklęcia, takie jak czarodzieje i kapłani, a także wiele potworów, mają dostęp do zaklęć i mogą ich używać z wielkim skutkiem w walce. Każde zaklęcie ma czas rzucania, który określa, czy rzucający musi użyć akcji, reakcji, minut, czy nawet godzin, aby rzucić zaklęcie. Rzucanie zaklęcia nie jest zatem koniecznie akcją. Czas rzucania większości zaklęć wynosi 1 akcję, więc osoba rzucająca często wykorzystuje swoją akcję w walce, aby rzucić takie zaklęcie. Zobacz {@book chapter 10|phb|10|rzucanie zaklęcia}, aby zapoznać się z zasadami rzucania zaklęć."
     ],
     "time": "niezdefiniowany nieokreślony"
   },
@@ -50,7 +50,7 @@
   "dodge": {
     "name": "Unik",
     "entries": [
-      "Jeśli podejmujesz akcję Unik, zyskujesz następujące korzyści: do początku swojej następnej tury każdy rzut na atak wykonany przeciwko tobie ma {@variantrule Disadvantage|XPHB}, jeśli widzisz atakującego, a ty wykonujesz {@variantrule Saving Throw|XPHB|rzuty obronne} Zręczności z {@variantrule Advantage|XPHB}.",
+      "Jeśli podejmujesz akcję Unik, zyskujesz następujące korzyści: do początku swojej następnej tury każdy rzut ataku wykonany przeciwko tobie ma {@variantrule Disadvantage|XPHB}, jeśli widzisz atakującego, a ty wykonujesz {@variantrule Saving Throw|XPHB|rzuty obronne} Zręczności z {@variantrule Advantage|XPHB}.",
       "Tracisz te korzyści, jeśli masz stan {@condition Incapacitated|XPHB} lub jeśli twoja {@variantrule Speed|XPHB} wynosi 0."
     ],
     "time": "1 akcja"
@@ -86,23 +86,23 @@
           },
           {
             "type": "entries",
-            "name": "Wsparcie rzutu na atak",
+            "name": "Wsparcie rzutu ataku",
             "entries": [
               "Na chwilę rozpraszasz wroga znajdującego się w promieniu 5 stóp od ciebie, dając {@variantrule Advantage|XPHB} przy następnym rzucie na atak jednego z twoich sojuszników przeciwko temu wrogowi. Ta korzyść wygasa na początku twojej następnej tury."
             ]
           }
         ]
       },
-      "{@note Dodatkowo akcja Pomoc może zostać użyta, aby {@book stabilize a creature|XPHB|1|Stabilizacja postaci}.}"
+      "{@note Dodatkowo akcja Pomoc może zostać użyta, aby}{@book stabilize a creature|XPHB|1|Stabilizowanie Postaci}.}"
     ],
     "time": "1 akcja"
   },
   "hide": {
     "name": "Ukrycie",
     "entries": [
-      "Za pomocą akcji Ukrycie próbujesz się ukryć. Aby to zrobić, musisz zdać test {@dc 15} Zręczności ({@skill Stealth|XPHB}), będąc {@variantrule Heavily Obscured|XPHB} lub za {@variantrule Cover|XPHB|Trzy Czwarte Osłony lub Pełną Osłoną}, i musisz znajdować się poza polem widzenia każdego wroga; jeśli widzisz jakiegoś stwora, możesz stwierdzić, czy on widzi ciebie.",
-      "Przy udanym teście masz stan {@condition Invisible|XPHB}, dopóki jesteś ukryty. Zanotuj wynik swojego testu, który stanowi KT dla stwora próbującego cię odnaleźć za pomocą testu Mądrości ({@skill Perception|XPHB}).",
-      "Przestajesz być ukryty natychmiast po wystąpieniu jednego z poniższych zdarzeń: wydajesz dźwięk głośniejszy niż szept, wróg cię odnajduje, wykonujesz rzut na atak lub rzucasz zaklęcie ze składnikiem Werbalnym."
+      "Za pomocą akcji Ukrycie próbujesz się ukryć. Aby to zrobić, musisz zdać test Zręczności ({@skill Stealth|XPHB}) {@dc 15}, będąc {@variantrule Heavily Obscured|XPHB} lub za {@variantrule Cover|XPHB|Trzy Czwarte Osłony lub Pełną Osłoną}, i musisz znajdować się poza polem widzenia każdego wroga; jeśli widzisz jakiegoś stwora, możesz stwierdzić, czy on widzi ciebie.",
+      "Przy udanym teście masz stan {@condition Invisible|XPHB}, dopóki jesteś ukryty. Zanotuj wynik swojego testu, który stanowi ST dla stwora próbującego cię odnaleźć za pomocą testu Mądrości ({@skill Perception|XPHB}).",
+      "Przestajesz być ukryty natychmiast po wystąpieniu jednego z poniższych zdarzeń: wydajesz dźwięk głośniejszy niż szept, wróg cię odnajduje, wykonujesz rzut ataku lub rzucasz zaklęcie ze składnikiem Werbalnym."
     ],
     "time": "1 akcja"
   },
@@ -131,7 +131,7 @@
             "type": "entries",
             "name": "Niezdecydowany",
             "entries": [
-              "Jeśli nakłaniasz potwora do zrobienia czegoś, wobec czego jest niezdecydowany, musisz wykonać test umiejętności, na który wpływa nastawienie potwora: Obojętne, Przyjazne lub Wrogie, z których każde zdefiniowano w tym słowniku. Tabela Testy Wpływu podpowiada, jaki test umiejętności wykonać w zależności od sposobu interakcji z potworem. MG wybiera test, który ma domyślną KT równą 15 lub wartości Inteligencji potwora, zależnie od tego, która wartość jest wyższa. Przy udanym teście potwór postępuje zgodnie z prośbą. Przy nieudanym teście musisz odczekać 24 godziny (lub czas określony przez MG), zanim ponownie spróbujesz nakłonić go w ten sam sposób."
+              "Jeśli nakłaniasz potwora do zrobienia czegoś, wobec czego jest niezdecydowany, musisz wykonać test umiejętności, na który wpływa nastawienie potwora: Obojętne, Przyjazne lub Wrogie, z których każde zdefiniowano w tym słowniku. Tabela Testy Wpływu podpowiada, jaki test umiejętności wykonać w zależności od sposobu interakcji z potworem. MG wybiera test, który ma domyślną ST równą 15 lub wartości Inteligencji potwora, zależnie od tego, która wartość jest wyższa. Przy udanym teście potwór postępuje zgodnie z prośbą. Przy nieudanym teście musisz odczekać 24 godziny (lub czas określony przez MG), zanim ponownie spróbujesz nakłonić go w ten sam sposób."
             ]
           },
           {
@@ -177,7 +177,7 @@
     "name": "Magia",
     "entries": [
       "Gdy podejmujesz akcję {@action Magic|XPHB}, rzucasz zaklęcie o czasie rzucania równym akcji lub używasz cechy albo magicznego przedmiotu wymagającego akcji {@action Magic|XPHB} do aktywacji.",
-      "Jeśli rzucasz zaklęcie o czasie rzucania wynoszącym 1 minutę lub dłużej, musisz podejmować akcję {@action Magic|XPHB} w każdej turze tego rzucania i musisz utrzymywać {@status Concentration|XPHB} przez cały ten czas. Jeśli twoja {@status Concentration|XPHB} zostanie przerwana, zaklęcie zawodzi, ale nie zużywasz miejsca na zaklęcie."
+      "Jeśli rzucasz zaklęcie o czasie rzucania wynoszącym 1 minutę lub dłużej, musisz podejmować akcję {@action Magic|XPHB} w każdej turze tego rzucania i musisz utrzymywać {@status Concentration|XPHB} przez cały ten czas. Jeśli twoja {@status Concentration|XPHB} zostanie przerwana, zaklęcie zawodzi, ale nie zużywasz miejsca zaklęć."
     ],
     "time": "1 akcja"
   },
@@ -286,7 +286,7 @@
     "time": "1 akcja"
   },
   "two-weapon-fighting": {
-    "name": "Walka Dwoma Broniami",
+    "name": "Walka Dwiema Broniami",
     "entries": [
       "Kiedy w swojej turze wykonasz akcję {@action Attack|XPHB} i zaatakujesz Lekką bronią, możesz wykonać jeden dodatkowy atak jako {@variantrule Bonus Action|XPHB} później w tej samej turze. Ten dodatkowy atak musi zostać wykonany inną bronią lekką i nie dodajesz swojego modyfikatora umiejętności do obrażeń dodatkowego ataku, chyba że ten modyfikator jest ujemny. Na przykład, możesz atakować {@item Shortsword|XPHB} w jednej ręce i {@item Dagger|XPHB} w drugiej, używając akcji {@action Attack|XPHB} i {@variantrule Bonus Action|XPHB}, ale nie dodajesz swojego modyfikatora Siły lub Zręczności do rzutu obrażeń {@variantrule Bonus Action|XPHB}, chyba że ten modyfikator jest ujemny."
     ],
@@ -322,9 +322,9 @@
         "type": "entries",
         "name": "Zaklęcia",
         "entries": [
-          "Niektóre magiczne przedmioty pozwalają użytkownikowi rzucić zaklęcie z przedmiotu, często poprzez zużycie jego ładunków. Zaklęcie zostaje rzucone na najniższym możliwym poziomie zaklęcia i poziomie zaklinacza, nie zużywa żadnego miejsca na zaklęcie użytkownika i nie wymaga żadnych komponentów, chyba że opis przedmiotu stanowi inaczej. Zaklęcie korzysta ze swojego normalnego czasu rzucania, zasięgu i czasu trwania, a użytkownik przedmiotu musi utrzymywać {@status concentration}, jeśli zaklęcie tego wymaga. Niektóre przedmioty stanowią wyjątki od tych zasad, zmieniając czas rzucania, czas trwania lub inne elementy zaklęcia.",
+          "Niektóre magiczne przedmioty pozwalają użytkownikowi rzucić zaklęcie z przedmiotu, często poprzez zużycie jego ładunków. Zaklęcie zostaje rzucone na najniższym możliwym poziomie zaklęcia i poziomie zaklinacza, nie zużywa żadnego miejsca zaklęć użytkownika i nie wymaga żadnych komponentów, chyba że opis przedmiotu stanowi inaczej. Zaklęcie korzysta ze swojego normalnego czasu rzucania, zasięgu i czasu trwania, a użytkownik przedmiotu musi utrzymywać {@status concentration}, jeśli zaklęcie tego wymaga. Niektóre przedmioty stanowią wyjątki od tych zasad, zmieniając czas rzucania, czas trwania lub inne elementy zaklęcia.",
           "Wiele przedmiotów, takich jak eliksiry, pomija rzucanie zaklęcia i po prostu nadaje jego efekty. Taki przedmiot nadal korzysta z czasu trwania zaklęcia, chyba że opis przedmiotu stanowi inaczej.",
-          "Magiczny przedmiot, taki jak niektóre laski, może wymagać użycia twojej własnej zdolności rzucania zaklęć podczas rzucania zaklęcia z przedmiotu. Jeśli posiadasz więcej niż jedną zdolność rzucania zaklęć, wybierasz, której użyć w przypadku danego przedmiotu. Jeśli nie posiadasz zdolności rzucania zaklęć - być może jesteś łotrzykiem posiadającym cechę Użycie Magicznego Urządzenia - twój modyfikator zdolności rzucania zaklęć dla tego przedmiotu wynosi +0, a twój premia biegłości nadal ma zastosowanie."
+          "Magiczny przedmiot, taki jak niektóre laski, może wymagać użycia twojej własnej cechy rzucania zaklęć podczas rzucania zaklęcia z przedmiotu. Jeśli posiadasz więcej niż jedną cecha rzucania zaklęć, wybierasz, której użyć w przypadku danego przedmiotu. Jeśli nie posiadasz cechy rzucania zaklęć - być może jesteś łotrzykiem posiadającym cechę Użycie Magicznego Urządzenia - twój modyfikator cechy rzucania zaklęć dla tego przedmiotu wynosi +0, a twój premia biegłości nadal ma zastosowanie."
         ]
       },
       {
@@ -350,8 +350,8 @@
     "name": "Wspinaczka na Większego Stwora",
     "entries": [
       "Jeśli jeden stwór chce wskoczyć na drugiego, może to zrobić poprzez {@action grapple||chwyt}. Mały lub Średni stwór ma jednak niewielkie szanse na udany chwyt Ogromnego lub Kolosalnego stwora, chyba że magia obdarzyła chwytającego nadnaturalną mocą.",
-      "Alternatywnie, odpowiednio duży przeciwnik może zostać potraktowany jak teren na potrzeby wskoczenia na jego plecy lub uczepienia się jego kończyny. Po wykonaniu wszelkich testów cech niezbędnych, by zająć pozycję i wspiąć się na większego stwora, mniejszy stwór używa swojej akcji, by wykonać test Siły ({@skill Athletics}) lub Zręczności ({@skill Acrobatics}) przeciwstawiony testowi Zręczności ({@skill Acrobatics}) celu. Jeśli wygra tę rywalizację, mniejszy stwór z powodzeniem przemieszcza się do przestrzeni celu, porusza się razem z celem i ma przewagę na rzutach na atak przeciwko niemu.",
-      "Mniejszy stwór może poruszać się w obrębie przestrzeni większego stwora, traktując tę przestrzeń jako {@quickref difficult terrain||trudny teren}. Zdolność większego stwora do zaatakowania mniejszego zależy od położenia mniejszego stwora i pozostaje w gestii MG. Większy stwór może zrzucić z siebie mniejszego stwora jako akcję - strącając go, ocierając nim o ścianę lub chwytając i rzucając nim - wykonując test Siły ({@skill Athletics}) przeciwstawiony testowi Siły ({@skill Athletics}) lub Zręczności ({@skill Acrobatics}) mniejszego stwora. Mniejszy stwór wybiera, której cechy użyć."
+      "Alternatywnie, odpowiednio duży przeciwnik może zostać potraktowany jak teren na potrzeby wskoczenia na jego plecy lub uczepienia się jego kończyny. Po wykonaniu wszelkich testów cech niezbędnych, by zająć pozycję i wspiąć się na większego stwora, mniejszy stwór używa swojej akcji, by wykonać test Siły ({@skill Athletics}) lub Zręczności ({@skill Acrobatics}) przeciwstawiony testowi Zręczności ({@skill Acrobatics}) celu. Jeśli wygra tę rywalizację, mniejszy stwór z powodzeniem przemieszcza się do przestrzeni celu, porusza się razem z celem i ma przewagę na rzutach ataku przeciwko niemu.",
+      "Mniejszy stwór może poruszać się w obrębie przestrzeni większego stwora, traktując tę przestrzeń jako {@quickref difficult terrain||3||trudny teren}. Zdolność większego stwora do zaatakowania mniejszego zależy od położenia mniejszego stwora i pozostaje w gestii MG. Większy stwór może zrzucić z siebie mniejszego stwora jako akcję - strącając go, ocierając nim o ścianę lub chwytając i rzucając nim - wykonując test Siły ({@skill Athletics}) przeciwstawiony testowi Siły ({@skill Athletics}) lub Zręczności ({@skill Acrobatics}) mniejszego stwora. Mniejszy stwór wybiera, której cechy użyć."
     ],
     "time": "1 akcja"
   },
@@ -366,7 +366,7 @@
   "disarm": {
     "name": "Rozbrojenie",
     "entries": [
-      "Stwór może użyć ataku bronią, by wytrącić broń lub inny przedmiot z uchwytu celu. Atakujący wykonuje rzut na atak przeciwstawiony testowi Siły ({@skill Athletics}) lub Zręczności ({@skill Acrobatics}) celu. Jeśli atakujący wygra tę rywalizację, atak nie zadaje obrażeń ani nie wywołuje innego negatywnego efektu, ale obrońca upuszcza przedmiot.",
+      "Stwór może użyć ataku bronią, by wytrącić broń lub inny przedmiot z uchwytu celu. Atakujący wykonuje rzut ataku przeciwstawiony testowi Siły ({@skill Athletics}) lub Zręczności ({@skill Acrobatics}) celu. Jeśli atakujący wygra tę rywalizację, atak nie zadaje obrażeń ani nie wywołuje innego negatywnego efektu, ale obrońca upuszcza przedmiot.",
       "Atakujący ma utrudnienie przy rzucie na atak, jeśli cel trzyma przedmiot dwiema lub więcej rękami. Cel ma przewagę na teście cechy, jeśli jest większy od atakującego stwora, lub utrudnienie, jeśli jest mniejszy."
     ],
     "time": "1 akcja"
@@ -381,7 +381,7 @@
   "dodge-phb": {
     "name": "Unik",
     "entries": [
-      "Gdy podejmujesz akcję Unik, koncentrujesz się wyłącznie na unikaniu ataków. Do początku twojej następnej tury każdy rzut na atak wykonany przeciwko tobie ma utrudnienie, jeśli widzisz atakującego, a ty wykonujesz rzuty obronne Zręczności z przewagą. Tracisz tę korzyść, jeśli jesteś bezradny (jak wyjaśniono w dodatku) lub jeśli twoja prędkość spada do 0."
+      "Gdy podejmujesz akcję Unik, koncentrujesz się wyłącznie na unikaniu ataków. Do początku twojej następnej tury każdy rzut ataku wykonany przeciwko tobie ma utrudnienie, jeśli widzisz atakującego, a ty wykonujesz rzuty obronne na Zręczność z przewagą. Tracisz tę korzyść, jeśli jesteś bezradny (jak wyjaśniono w dodatku) lub jeśli twoja prędkość spada do 0."
     ],
     "time": "1 akcja"
   },
@@ -416,7 +416,7 @@
   "escape-a-grapple": {
     "name": "Ucieczka z Chwytu",
     "entries": [
-      "Chwycone stworzenie może wykorzystać swoją akcję do wykonania testu Siły ({@skill Athletics|XPHB}) lub Zręczności ({@skill Acrobatics|XPHB}) przeciwko DC ucieczki chwytaka, kończąc na sobie {@variantrule Condition|XPHB|stan} po sukcesie. {@variantrule Condition|XPHB|stan} kończy się również, jeśli chwytak ma stan {@condition Incapacitated|XPHB} lub jeśli odległość pomiędzy chwytanym celem a chwytakiem przekracza zasięg chwytaka."
+      "Chwycone stworzenie może wykorzystać swoją akcję do wykonania testu Siły ({@skill Athletics|XPHB}) lub Zręczności ({@skill Acrobatics|XPHB}) przeciwko ST ucieczki chwytaka, kończąc na sobie {@variantrule Condition|XPHB|stan} po sukcesie. {@variantrule Condition|XPHB|stan} kończy się również, jeśli chwytak ma stan {@condition Incapacitated|XPHB} lub jeśli odległość pomiędzy chwytanym celem a chwytakiem przekracza zasięg chwytaka."
     ],
     "time": "1 akcja"
   },
@@ -439,7 +439,7 @@
     "name": "Pomoc",
     "entries": [
       "Możesz udzielić pomocy innemu stworowi w wykonaniu zadania. Gdy podejmujesz akcję Pomoc, stwór, któremu pomagasz, zyskuje przewagę przy następnym teście cechy, który wykonuje w ramach zadania, w którym mu pomagasz, pod warunkiem że wykona ten test przed początkiem twojej następnej tury.",
-      "Alternatywnie możesz pomóc przyjaznemu stworowi w ataku na stwora znajdującego się w promieniu 5 stóp od ciebie. Zwodzisz, rozpraszasz cel lub w inny sposób współdziałasz, by uczynić atak twojego sojusznika bardziej skutecznym. Jeśli twój sojusznik zaatakuje cel przed twoją następną turą, pierwszy rzut na atak wykonywany jest z przewagą."
+      "Alternatywnie możesz pomóc przyjaznemu stworowi w ataku na stwora znajdującego się w promieniu 5 stóp od ciebie. Zwodzisz, rozpraszasz cel lub w inny sposób współdziałasz, by uczynić atak twojego sojusznika bardziej skutecznym. Jeśli twój sojusznik zaatakuje cel przed twoją następną turą, pierwszy rzut ataku wykonywany jest z przewagą."
     ],
     "time": "1 akcja"
   },
@@ -454,8 +454,8 @@
     "name": "Rozpoznanie Zaklęcia",
     "entries": [
       "Czasami postać chce rozpoznać zaklęcie, które ktoś inny rzuca lub już rzucił. Aby to zrobić, postać może użyć swojej reakcji, by rozpoznać zaklęcie w trakcie jego rzucania, albo może użyć akcji w swojej turze, by rozpoznać zaklęcie po jego efekcie już po tym, jak zostało rzucone.",
-      "Jeśli postać zaobserwowała rzucanie zaklęcia, jego efekt, lub jedno i drugie, może wykonać test Inteligencji ({@skill Arcana}) z reakcją lub akcją. KT wynosi 15 plus poziom zaklęcia. Jeśli zaklęcie zostało rzucone jako zaklęcie klasowe, a postać jest członkiem tej klasy, test wykonywany jest z przewagą. Na przykład, jeśli zaklinający rzuca zaklęcie jako kleryk, inny kleryk ma przewagę przy teście rozpoznania zaklęcia. Niektóre zaklęcia nie są powiązane z żadną klasą podczas ich rzucania, na przykład gdy potwór korzysta ze swojej cechy Wrodzone Rzucanie Zaklęć.",
-      "Ten test Inteligencji ({@skill Arcana}) odzwierciedla fakt, że rozpoznanie zaklęcia wymaga bystrego umysłu i znajomości teorii oraz praktyki rzucania zaklęć. Dotyczy to nawet postaci, której zdolnością rzucania zaklęć jest Mądrość lub Charyzma. Sama umiejętność rzucania zaklęć nie czyni cię jeszcze biegłym w dokładnym wywnioskowaniu, co robią inni, gdy rzucają swoje zaklęcia."
+      "Jeśli postać zaobserwowała rzucanie zaklęcia, jego efekt, lub jedno i drugie, może wykonać test Inteligencji ({@skill Arcana}) z reakcją lub akcją. ST wynosi 15 plus poziom zaklęcia. Jeśli zaklęcie zostało rzucone jako zaklęcie klasowe, a postać jest członkiem tej klasy, test wykonywany jest z przewagą. Na przykład, jeśli zaklinający rzuca zaklęcie jako kapłan, inny kapłan ma przewagę przy teście rozpoznania zaklęcia. Niektóre zaklęcia nie są powiązane z żadną klasą podczas ich rzucania, na przykład gdy potwór korzysta ze swojej cechy Wrodzone Rzucanie Zaklęć.",
+      "Ten test Inteligencji ({@skill Arcana}) odzwierciedla fakt, że rozpoznanie zaklęcia wymaga bystrego umysłu i znajomości teorii oraz praktyki rzucania zaklęć. Dotyczy to nawet postaci, której cechą rzucania zaklęć jest Mądrość lub Charyzma. Sama umiejętność rzucania zaklęć nie czyni cię jeszcze biegłym w dokładnym wywnioskowaniu, co robią inni, gdy rzucają swoje zaklęcia."
     ],
     "time": "1 reakcja lub 1 akcja"
   },
@@ -469,7 +469,7 @@
   "improvising-an-action-phb": {
     "name": "Improwizowanie Akcji",
     "entries": [
-      "Twoja postać może robić rzeczy, które nie są ujęte w akcjach opisanych w tym rozdziale, takie jak wyważanie drzwi, zastraszanie wrogów, wyczuwanie słabych punktów magicznej obrony lub wzywanie do pertraktacji z wrogiem. Jedynymi ograniczeniami działań, jakie możesz podjąć, są Twoja wyobraźnia i wyniki umiejętności Twojej postaci. Zobacz opisy wyników umiejętności w {@book chapter 7|phb|7|Wyniki umiejętności i modyfikatory}, aby uzyskać inspirację podczas improwizacji.",
+      "Twoja postać może robić rzeczy, które nie są ujęte w akcjach opisanych w tym rozdziale, takie jak wyważanie drzwi, zastraszanie wrogów, wyczuwanie słabych punktów magicznej obrony lub wzywanie do pertraktacji z wrogiem. Jedynymi ograniczeniami działań, jakie możesz podjąć, są twoja wyobraźnia i wyniki umiejętności twojej postaci. Zobacz opisy wyników umiejętności w {@book chapter 7|phb|7|Wyniki umiejętności i modyfikatory}, aby uzyskać inspirację podczas improwizacji.",
       "Gdy opisujesz akcję nieszczegółowo opisaną nigdzie indziej w zasadach, MG mówi ci, czy taka akcja jest możliwa i jakiego rodzaju rzut musisz wykonać, jeśli w ogóle, by ustalić sukces lub porażkę."
     ],
     "time": "-"
@@ -478,7 +478,7 @@
     "name": "Oznaczenie",
     "entries": [
       "Ta opcja ułatwia walczącym wręcz nękanie się nawzajem atakami okazyjnymi.",
-      "Kiedy stworzenie wykonuje atak wręcz, może również oznaczyć swój cel. Do końca następnej tury atakującego każdy atak okazyjny, jaki wykonuje na oznaczony cel, ma przewagę. Atak okazyjny nie zużywa reakcji atakującego, ale atakujący nie może wykonać ataku, jeśli cokolwiek, na przykład warunek {@condition incapacitated} lub zaklęcie {@spell shocking grasp}, uniemożliwia mu przyjęcie reakcji. Atakujący może wykonać jeden atak okazyjny na turę."
+      "Kiedy stworzenie wykonuje atak wręcz, może również oznaczyć swój cel. Do końca następnej tury atakującego każdy atak okazyjny, jaki wykonuje na oznaczony cel, ma przewagę. Atak okazyjny nie zużywa reakcji atakującego, ale atakujący nie może wykonać ataku, jeśli cokolwiek, na przykład stan {@condition incapacitated} lub zaklęcie {@spell shocking grasp}, uniemożliwia mu przyjęcie reakcji. Atakujący może wykonać jeden atak okazyjny na turę."
     ],
     "time": ""
   },
@@ -501,7 +501,7 @@
       "MG może wymagać od ciebie użycia akcji na dowolną z tych czynności, gdy wymaga ona szczególnej ostrożności lub stanowi nietypową przeszkodę. Na przykład MG może zasadnie oczekiwać, że użyjesz akcji, by otworzyć zacięte drzwi lub obrócić korbę, by opuścić most zwodzony.",
       {
         "type": "inset",
-        "name": "Interakcja z Przedmiotami wokół Ciebie",
+        "name": "Interakcja z Przedmiotami wokół ciebie",
         "entries": [
           "Oto kilka przykładów rzeczy, które możesz zrobić w połączeniu ze swoim ruchem i akcją:",
           {
@@ -511,7 +511,7 @@
               "otworzyć lub zamknąć drzwi",
               "wyjąć eliksir z plecaka",
               "podnieść upuszczony topór",
-              "wziąć błyskotkę ze stołu",
+              "wziąć błyskotkę z tabeli",
               "zdjąć pierścień z palca",
               "wpakować sobie jedzenie do ust",
               "wbić sztandar w ziemię",
@@ -563,15 +563,15 @@
   "shove-aside": {
     "name": "Odepchnięcie na Bok",
     "entries": [
-      "Dzięki tej opcji istota używa specjalnego ataku {@action shove} z {@book Player's Handbook|PHB|9|Popychanie stworzenia}, aby zmusić cel do odsunięcia się na bok, a nie do oddalenia. Atakujący ma wtedy wadę w teście Siły ({@skill Athletics}). Jeśli ten test wypadnie pomyślnie, atakujący przesuwa cel na odległość 5 stóp na inne miejsce w jego zasięgu."
+      "Dzięki tej opcji istota używa specjalnego ataku {@action shove} z {@book Player's Handbook|PHB|9|Popychanie stworzenia}, aby zmusić cel do odsunięcia się na bok, a nie do oddalenia. Atakujący ma wtedy utrudnienie w teście Siły ({@skill Athletics}). Jeśli ten test wypadnie pomyślnie, atakujący przesuwa cel na odległość 5 stóp na inne miejsce w jego zasięgu."
     ],
     "time": "1 akcja"
   },
   "stabilize-a-creature": {
     "name": "Stabilizacja Stwora",
     "entries": [
-      "Możesz użyć swojej akcji, by udzielić pierwszej pomocy {@condition unconscious} stworowi i spróbować go ustabilizować, co wymaga udanego testu Mądrości ({@skill Medicine}) o KT {@dc 10}.",
-      "Ustabilizowany stwór nie wykonuje rzutów obronnych przed śmiercią, mimo że ma 0 punktów wytrzymałości, ale pozostaje {@condition unconscious}. Stwór przestaje być ustabilizowany i musi ponownie zacząć wykonywać rzuty obronne przed śmiercią, jeśli otrzyma jakiekolwiek obrażenia. Ustabilizowany stwór, który nie zostaje uzdrowiony, odzyskuje 1 punkt wytrzymałości po {@dice 1d4} godzinach."
+      "Możesz użyć swojej akcji, by udzielić pierwszej pomocy {@condition unconscious} stworowi i spróbować go ustabilizować, co wymaga udanego testu Mądrości ({@skill Medicine}) o ST {@dc 10}.",
+      "Ustabilizowany stwór nie wykonuje rzutów przeciw śmierci, mimo że ma 0 punktów wytrzymałości, ale pozostaje {@condition unconscious}. Stwór przestaje być ustabilizowany i musi ponownie zacząć wykonywać rzuty przeciw śmierci, jeśli otrzyma jakiekolwiek obrażenia. Ustabilizowany stwór, który nie zostaje uzdrowiony, odzyskuje 1 punkt wytrzymałości po {@dice 1d4} godzinach."
     ],
     "time": "1 akcja"
   },
@@ -583,7 +583,7 @@
     "time": "1 akcja lub 1 akcja dodatkowa"
   },
   "two-weapon-fighting-phb": {
-    "name": "Walka Dwoma Broniami",
+    "name": "Walka Dwiema Broniami",
     "entries": [
       "Gdy podejmujesz akcję {@action Attack} i atakujesz Lekką bronią wręcz, którą trzymasz w jednej ręce, możesz użyć akcji dodatkowej, by zaatakować inną Lekką bronią wręcz, którą trzymasz w drugiej ręce. Nie dodajesz swojego modyfikatora cechy do obrażeń ataku wykonanego akcją dodatkową, chyba że modyfikator ten jest ujemny.",
       "Jeśli którakolwiek z broni posiada właściwość rzucaną, możesz rzucić tą bronią zamiast wykonywać nią atak wręcz."

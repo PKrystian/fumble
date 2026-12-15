@@ -654,7 +654,7 @@ describe('multiclass synchronization', () => {
     level: 1,
     cls: makeClass({
       id: 'rogue',
-      name: 'Łotr',
+      name: 'Łotrzyk',
       hitDie: 'd8',
       features: [{ level: 1, name: 'Atak z ukrycia', entries: [] }],
     }),
@@ -729,7 +729,7 @@ describe('multiclass synchronization', () => {
     });
     expect(patch.features?.map((feature) => [feature.name, feature.source])).toEqual([
       ['Spellcasting', 'Wizard 1'],
-      ['Atak z ukrycia', 'Łotr 1'],
+      ['Atak z ukrycia', 'Łotrzyk 1'],
       ['Unarmored Defense', 'Paladin 1'],
       ['Oath Spells', 'Oath of Redemption 3'],
       ['Calm', 'Monk 1'],

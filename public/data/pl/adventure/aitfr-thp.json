@@ -34,7 +34,7 @@
           "page": 2,
           "entries": [
             "Ta przygoda została napisana jako druga z pięcioczęściowej serii. Niezależnie od tego, czy grasz w tę przygodę w ramach naszej serii przygodowej, czy też wplatasz ją w inną kampanię, przeczytaj \"Część 4: Co dalej?\" aby zorientować się, dokąd prowadzą niektóre z tych wątków i jak można je zmienić, aby dostosować je do swojej kampanii.",
-            "Ta przygoda zapowiada powracającego złoczyńcę o imieniu Tyreus. Więcej o jego planach i metodach dowiecie się z przyszłych przygód. Jeśli wolisz nie czekać lub chcesz zastąpić naszego innego złoczyńcę, możesz dostosować tę przygodę tak, aby nawiązywała do własnego nikczemnego NPC.",
+            "Ta przygoda zapowiada powracającego złoczyńcę o imieniu Tyreus. Więcej o jego planach i metodach dowiecie się z przyszłych przygód. Jeśli wolisz nie czekać lub chcesz zastąpić naszego innego złoczyńcę, możesz dostosować tę przygodę tak, aby nawiązywała do własnego nikczemnego BN.",
             "Łącząc bezpośredniość wyborów graczy z tajemniczymi historiami i ambicjami kluczowych postaci niezależnych, scenariusz ten bada kwestie perspektywy, komfortu i żalu. Przyszłe przygody z tej serii rozszerzają ten temat, aby zbadać przeszłość i konsekwencje wyborów graczy po drodze.",
             "Zakończenie tej przygody jest kamieniem milowym w zdobywaniu kolejnych poziomów. Kolejna przygoda z serii przeznaczona jest dla postaci z dziewiątego poziomu."
           ],
@@ -67,7 +67,7 @@
               "entries": [
                 "Poprzednia przygoda z tej serii miała miejsce w opuszczonym, tajnym sanktuarium na Wysokich Wrzosowiskach Królestw, pochowanym w miejscu zwanym Kurhanem Czarodzieja. Tyreus splądrował bibliotekę tego sanktuarium i pozostawił potwory, aby zniszczyć to, co z niej zostało.",
                 "Sylvene była jednym z czarodziejów, którzy kilkadziesiąt lat wcześniej nauczali i praktykowali magię w Czarodziejskiej Kurzenie. Chroniły go uwięzione stele, podobne do kamienia emitującego z części 1 tej przygody.",
-                "Jeśli poprzednia przygoda nie jest częścią Twojej kampanii, ten scenariusz może po raz pierwszy zaangażować postacie Twoich graczy lub zapewnić proste, samodzielne doświadczenie magii i niebezpieczeństw."
+                "Jeśli poprzednia przygoda nie jest częścią twojej kampanii, ten scenariusz może po raz pierwszy zaangażować postacie twoich graczy lub zapewnić proste, samodzielne doświadczenie magii i niebezpieczeństw."
               ],
               "id": "005"
             }
@@ -107,7 +107,7 @@
                   "name": "Misja tajemnicy",
                   "page": 4,
                   "entries": [
-                    "Być może poszukiwacze przygód zostają wynajęci do odnalezienia i otwarcia sekretnych drzwi przez mędrca, który dla dobra potomności próbuje poznać sekretną historię Sylvene i jej byłej kadry czarodziejów. Mędrzec wysyła poszukiwaczy przygód do opuszczonej kamienicy Sylvene, która została dobrze splądrowana, z wyjątkiem nieodkrytych wcześniej sekretnych drzwi w piwnicy - ​​teraz jeszcze bardziej widocznych po krzykach strażników."
+                    "Być może poszukiwacze przygód zostają wynajęci do odnalezienia i otwarcia sekretnych drzwi przez mędrca, który dla dobra potomności próbuje poznać sekretną historię Sylvene i jej byłej kadry czarodziejów. Mędrzec wysyła poszukiwaczy przygód do opuszczonej kamienicy Sylvene, która została dobrze splądrowana, z wyjątkiem nieodkrytych wcześniej sekretnych drzwi w piwnicy - teraz jeszcze bardziej widocznych po krzykach strażników."
                   ],
                   "id": "00a"
                 }
@@ -122,7 +122,7 @@
           "name": "Wiedza do nauki",
           "page": 4,
           "entries": [
-            "W różnych momentach gry poszukiwacze przygód mogą odkryć wiedzę o Tyreusie, jego planach i historii pozaplanarnego schronienia Sylvene przed strażnikami półplanu lub przed {@creature Morwena Veilmist|AitFR-THP}, którego Tyreus porzucił w półplanecie. Ujawniaj wiedzę w odpowiedzi na pytania, które poszukiwacze przygód zadają tym NPC-om lub inne odpowiednie wskazówki dotyczące odgrywania ról. Ogólnie rzecz biorąc, chociaż NPC może ujawnić wiele fragmentów wiedzy na raz, staraj się odkrywać wiedzę w podanej kolejności.",
+            "W różnych momentach gry poszukiwacze przygód mogą odkryć wiedzę o Tyreusie, jego planach i historii pozaplanarnego schronienia Sylvene przed strażnikami półplanu lub przed {@creature Morwena Veilmist|AitFR-THP}, którego Tyreus porzucił w półplanecie. Ujawniaj wiedzę w odpowiedzi na pytania, które poszukiwacze przygód zadają tym BN-om lub inne odpowiednie wskazówki dotyczące odgrywania ról. Ogólnie rzecz biorąc, chociaż BN może ujawnić wiele fragmentów wiedzy na raz, staraj się odkrywać wiedzę w podanej kolejności.",
             {
               "type": "entries",
               "name": "Co wiedzą Strażnicy",
@@ -148,14 +148,14 @@
               "name": "Co Morwena wie",
               "page": 4,
               "entries": [
-                "Morwena wie wiele o Tyreusie z czasu, jaki z nim spędziła od czasu poprzedniej przygody. Można ją przekonać, aby podzieliła się częścią lub całością tej wiedzy z poszukiwaczami przygód, jeśli uważa, że ​​jest to dla niej korzystne:",
+                "Morwena wie wiele o Tyreusie z czasu, jaki z nim spędziła od czasu poprzedniej przygody. Można ją przekonać, aby podzieliła się częścią lub całością tej wiedzy z poszukiwaczami przygód, jeśli uważa, że jest to dla niej korzystne:",
                 {
                   "type": "list",
                   "items": [
                     "Tyreus wierzy, że moc jest najwyższą cechą maga i ta moc usprawiedliwia się. Nie obchodzi go, kogo skrzywdzi, jeśli to go wzmocni.",
                     "Tyreus obwinia rodziców za odmowę mu \"dziedzictwa\" w postaci magicznej mocy, którą powinien był odziedziczyć po swojej babci Sylvene.",
                     "Tyreus jest osobą wściekłą i czasami drażliwą. Myśli, że jeśli zbierze wystarczającą moc, uda mu się stworzyć dla siebie miejsce w świecie, w którym będzie silny i wreszcie odnajdzie szczęście.",
-                    "Kiedy Tyreus patrzy na Królestwa, widzi jedynie miejsce, które można podbić lub splądrować na złość. Morwena próbowała (bez powodzenia) przekonać go, że Królestwa mogą uczynić go potężnym - że mógłby wykroić część Wybrzeża Mieczy, aby mogły razem rządzić - i wtedy wiedziała, że ​​Tyreus nie podzieli się władzą.",
+                    "Kiedy Tyreus patrzy na Królestwa, widzi jedynie miejsce, które można podbić lub splądrować na złość. Morwena próbowała (bez powodzenia) przekonać go, że Królestwa mogą uczynić go potężnym - że mógłby wykroić część Wybrzeża Mieczy, aby mogły razem rządzić - i wtedy wiedziała, że Tyreus nie podzieli się władzą.",
                     "Morwena i Tyreus kłócili się, ale gniew Tyreusa nie pozwolił mu jej zaufać. Porzucił ją w półplanie, ponieważ mu groziła - i ponieważ uważał, że może jej później potrzebować.",
                     "Morwena nie pomoże już Tyreusowi. \"On jest tu tylko dla siebie\" - mówi. \"Jest już potężnym magiem, ale nie widzi siebie ani innych na tyle dobrze, by rozpoznać, jak niebezpieczny jest. Co za strata.\""
                   ]
@@ -186,7 +186,7 @@
       "page": 2,
       "entries": [
         "Ta przygoda została napisana jako druga z pięcioczęściowej serii. Niezależnie od tego, czy grasz w tę przygodę w ramach naszej serii przygodowej, czy też wplatasz ją w inną kampanię, przeczytaj \"Część 4: Co dalej?\" aby zorientować się, dokąd prowadzą niektóre z tych wątków i jak można je zmienić, aby dostosować je do swojej kampanii.",
-        "Ta przygoda zapowiada powracającego złoczyńcę o imieniu Tyreus. Więcej o jego planach i metodach dowiecie się z przyszłych przygód. Jeśli wolisz nie czekać lub chcesz zastąpić naszego innego złoczyńcę, możesz dostosować tę przygodę tak, aby nawiązywała do własnego nikczemnego NPC.",
+        "Ta przygoda zapowiada powracającego złoczyńcę o imieniu Tyreus. Więcej o jego planach i metodach dowiecie się z przyszłych przygód. Jeśli wolisz nie czekać lub chcesz zastąpić naszego innego złoczyńcę, możesz dostosować tę przygodę tak, aby nawiązywała do własnego nikczemnego BN.",
         "Łącząc bezpośredniość wyborów graczy z tajemniczymi historiami i ambicjami kluczowych postaci niezależnych, scenariusz ten bada kwestie perspektywy, komfortu i żalu. Przyszłe przygody z tej serii rozszerzają ten temat, aby zbadać przeszłość i konsekwencje wyborów graczy po drodze.",
         "Zakończenie tej przygody jest kamieniem milowym w zdobywaniu kolejnych poziomów. Kolejna przygoda z serii przeznaczona jest dla postaci z dziewiątego poziomu."
       ],
@@ -219,7 +219,7 @@
           "entries": [
             "Poprzednia przygoda z tej serii miała miejsce w opuszczonym, tajnym sanktuarium na Wysokich Wrzosowiskach Królestw, pochowanym w miejscu zwanym Kurhanem Czarodzieja. Tyreus splądrował bibliotekę tego sanktuarium i pozostawił potwory, aby zniszczyć to, co z niej zostało.",
             "Sylvene była jednym z czarodziejów, którzy kilkadziesiąt lat wcześniej nauczali i praktykowali magię w Czarodziejskiej Kurzenie. Chroniły go uwięzione stele, podobne do kamienia emitującego z części 1 tej przygody.",
-            "Jeśli poprzednia przygoda nie jest częścią Twojej kampanii, ten scenariusz może po raz pierwszy zaangażować postacie Twoich graczy lub zapewnić proste, samodzielne doświadczenie magii i niebezpieczeństw."
+            "Jeśli poprzednia przygoda nie jest częścią twojej kampanii, ten scenariusz może po raz pierwszy zaangażować postacie twoich graczy lub zapewnić proste, samodzielne doświadczenie magii i niebezpieczeństw."
           ],
           "id": "005"
         }
@@ -245,7 +245,7 @@
       "entries": [
         "Poprzednia przygoda z tej serii miała miejsce w opuszczonym, tajnym sanktuarium na Wysokich Wrzosowiskach Królestw, pochowanym w miejscu zwanym Kurhanem Czarodzieja. Tyreus splądrował bibliotekę tego sanktuarium i pozostawił potwory, aby zniszczyć to, co z niej zostało.",
         "Sylvene była jednym z czarodziejów, którzy kilkadziesiąt lat wcześniej nauczali i praktykowali magię w Czarodziejskiej Kurzenie. Chroniły go uwięzione stele, podobne do kamienia emitującego z części 1 tej przygody.",
-        "Jeśli poprzednia przygoda nie jest częścią Twojej kampanii, ten scenariusz może po raz pierwszy zaangażować postacie Twoich graczy lub zapewnić proste, samodzielne doświadczenie magii i niebezpieczeństw."
+        "Jeśli poprzednia przygoda nie jest częścią twojej kampanii, ten scenariusz może po raz pierwszy zaangażować postacie twoich graczy lub zapewnić proste, samodzielne doświadczenie magii i niebezpieczeństw."
       ],
       "id": "005"
     },
@@ -282,7 +282,7 @@
               "name": "Misja tajemnicy",
               "page": 4,
               "entries": [
-                "Być może poszukiwacze przygód zostają wynajęci do odnalezienia i otwarcia sekretnych drzwi przez mędrca, który dla dobra potomności próbuje poznać sekretną historię Sylvene i jej byłej kadry czarodziejów. Mędrzec wysyła poszukiwaczy przygód do opuszczonej kamienicy Sylvene, która została dobrze splądrowana, z wyjątkiem nieodkrytych wcześniej sekretnych drzwi w piwnicy - ​​teraz jeszcze bardziej widocznych po krzykach strażników."
+                "Być może poszukiwacze przygód zostają wynajęci do odnalezienia i otwarcia sekretnych drzwi przez mędrca, który dla dobra potomności próbuje poznać sekretną historię Sylvene i jej byłej kadry czarodziejów. Mędrzec wysyła poszukiwaczy przygód do opuszczonej kamienicy Sylvene, która została dobrze splądrowana, z wyjątkiem nieodkrytych wcześniej sekretnych drzwi w piwnicy - teraz jeszcze bardziej widocznych po krzykach strażników."
               ],
               "id": "00a"
             }
@@ -319,7 +319,7 @@
           "name": "Misja tajemnicy",
           "page": 4,
           "entries": [
-            "Być może poszukiwacze przygód zostają wynajęci do odnalezienia i otwarcia sekretnych drzwi przez mędrca, który dla dobra potomności próbuje poznać sekretną historię Sylvene i jej byłej kadry czarodziejów. Mędrzec wysyła poszukiwaczy przygód do opuszczonej kamienicy Sylvene, która została dobrze splądrowana, z wyjątkiem nieodkrytych wcześniej sekretnych drzwi w piwnicy - ​​teraz jeszcze bardziej widocznych po krzykach strażników."
+            "Być może poszukiwacze przygód zostają wynajęci do odnalezienia i otwarcia sekretnych drzwi przez mędrca, który dla dobra potomności próbuje poznać sekretną historię Sylvene i jej byłej kadry czarodziejów. Mędrzec wysyła poszukiwaczy przygód do opuszczonej kamienicy Sylvene, która została dobrze splądrowana, z wyjątkiem nieodkrytych wcześniej sekretnych drzwi w piwnicy - teraz jeszcze bardziej widocznych po krzykach strażników."
           ],
           "id": "00a"
         }
@@ -350,7 +350,7 @@
       "name": "Misja tajemnicy",
       "page": 4,
       "entries": [
-        "Być może poszukiwacze przygód zostają wynajęci do odnalezienia i otwarcia sekretnych drzwi przez mędrca, który dla dobra potomności próbuje poznać sekretną historię Sylvene i jej byłej kadry czarodziejów. Mędrzec wysyła poszukiwaczy przygód do opuszczonej kamienicy Sylvene, która została dobrze splądrowana, z wyjątkiem nieodkrytych wcześniej sekretnych drzwi w piwnicy - ​​teraz jeszcze bardziej widocznych po krzykach strażników."
+        "Być może poszukiwacze przygód zostają wynajęci do odnalezienia i otwarcia sekretnych drzwi przez mędrca, który dla dobra potomności próbuje poznać sekretną historię Sylvene i jej byłej kadry czarodziejów. Mędrzec wysyła poszukiwaczy przygód do opuszczonej kamienicy Sylvene, która została dobrze splądrowana, z wyjątkiem nieodkrytych wcześniej sekretnych drzwi w piwnicy - teraz jeszcze bardziej widocznych po krzykach strażników."
       ],
       "id": "00a"
     },
@@ -359,7 +359,7 @@
       "name": "Wiedza do nauki",
       "page": 4,
       "entries": [
-        "W różnych momentach gry poszukiwacze przygód mogą odkryć wiedzę o Tyreusie, jego planach i historii pozaplanarnego schronienia Sylvene przed strażnikami półplanu lub przed {@creature Morwena Veilmist|AitFR-THP}, którego Tyreus porzucił w półplanecie. Ujawniaj wiedzę w odpowiedzi na pytania, które poszukiwacze przygód zadają tym NPC-om lub inne odpowiednie wskazówki dotyczące odgrywania ról. Ogólnie rzecz biorąc, chociaż NPC może ujawnić wiele fragmentów wiedzy na raz, staraj się odkrywać wiedzę w podanej kolejności.",
+        "W różnych momentach gry poszukiwacze przygód mogą odkryć wiedzę o Tyreusie, jego planach i historii pozaplanarnego schronienia Sylvene przed strażnikami półplanu lub przed {@creature Morwena Veilmist|AitFR-THP}, którego Tyreus porzucił w półplanecie. Ujawniaj wiedzę w odpowiedzi na pytania, które poszukiwacze przygód zadają tym BN-om lub inne odpowiednie wskazówki dotyczące odgrywania ról. Ogólnie rzecz biorąc, chociaż BN może ujawnić wiele fragmentów wiedzy na raz, staraj się odkrywać wiedzę w podanej kolejności.",
         {
           "type": "entries",
           "name": "Co wiedzą Strażnicy",
@@ -385,14 +385,14 @@
           "name": "Co Morwena wie",
           "page": 4,
           "entries": [
-            "Morwena wie wiele o Tyreusie z czasu, jaki z nim spędziła od czasu poprzedniej przygody. Można ją przekonać, aby podzieliła się częścią lub całością tej wiedzy z poszukiwaczami przygód, jeśli uważa, że ​​jest to dla niej korzystne:",
+            "Morwena wie wiele o Tyreusie z czasu, jaki z nim spędziła od czasu poprzedniej przygody. Można ją przekonać, aby podzieliła się częścią lub całością tej wiedzy z poszukiwaczami przygód, jeśli uważa, że jest to dla niej korzystne:",
             {
               "type": "list",
               "items": [
                 "Tyreus wierzy, że moc jest najwyższą cechą maga i ta moc usprawiedliwia się. Nie obchodzi go, kogo skrzywdzi, jeśli to go wzmocni.",
                 "Tyreus obwinia rodziców za odmowę mu \"dziedzictwa\" w postaci magicznej mocy, którą powinien był odziedziczyć po swojej babci Sylvene.",
                 "Tyreus jest osobą wściekłą i czasami drażliwą. Myśli, że jeśli zbierze wystarczającą moc, uda mu się stworzyć dla siebie miejsce w świecie, w którym będzie silny i wreszcie odnajdzie szczęście.",
-                "Kiedy Tyreus patrzy na Królestwa, widzi jedynie miejsce, które można podbić lub splądrować na złość. Morwena próbowała (bez powodzenia) przekonać go, że Królestwa mogą uczynić go potężnym - że mógłby wykroić część Wybrzeża Mieczy, aby mogły razem rządzić - i wtedy wiedziała, że ​​Tyreus nie podzieli się władzą.",
+                "Kiedy Tyreus patrzy na Królestwa, widzi jedynie miejsce, które można podbić lub splądrować na złość. Morwena próbowała (bez powodzenia) przekonać go, że Królestwa mogą uczynić go potężnym - że mógłby wykroić część Wybrzeża Mieczy, aby mogły razem rządzić - i wtedy wiedziała, że Tyreus nie podzieli się władzą.",
                 "Morwena i Tyreus kłócili się, ale gniew Tyreusa nie pozwolił mu jej zaufać. Porzucił ją w półplanie, ponieważ mu groziła - i ponieważ uważał, że może jej później potrzebować.",
                 "Morwena nie pomoże już Tyreusowi. \"On jest tu tylko dla siebie\" - mówi. \"Jest już potężnym magiem, ale nie widzi siebie ani innych na tyle dobrze, by rozpoznać, jak niebezpieczny jest. Co za strata.\""
               ]
@@ -429,14 +429,14 @@
       "name": "Co Morwena wie",
       "page": 4,
       "entries": [
-        "Morwena wie wiele o Tyreusie z czasu, jaki z nim spędziła od czasu poprzedniej przygody. Można ją przekonać, aby podzieliła się częścią lub całością tej wiedzy z poszukiwaczami przygód, jeśli uważa, że ​​jest to dla niej korzystne:",
+        "Morwena wie wiele o Tyreusie z czasu, jaki z nim spędziła od czasu poprzedniej przygody. Można ją przekonać, aby podzieliła się częścią lub całością tej wiedzy z poszukiwaczami przygód, jeśli uważa, że jest to dla niej korzystne:",
         {
           "type": "list",
           "items": [
             "Tyreus wierzy, że moc jest najwyższą cechą maga i ta moc usprawiedliwia się. Nie obchodzi go, kogo skrzywdzi, jeśli to go wzmocni.",
             "Tyreus obwinia rodziców za odmowę mu \"dziedzictwa\" w postaci magicznej mocy, którą powinien był odziedziczyć po swojej babci Sylvene.",
             "Tyreus jest osobą wściekłą i czasami drażliwą. Myśli, że jeśli zbierze wystarczającą moc, uda mu się stworzyć dla siebie miejsce w świecie, w którym będzie silny i wreszcie odnajdzie szczęście.",
-            "Kiedy Tyreus patrzy na Królestwa, widzi jedynie miejsce, które można podbić lub splądrować na złość. Morwena próbowała (bez powodzenia) przekonać go, że Królestwa mogą uczynić go potężnym - że mógłby wykroić część Wybrzeża Mieczy, aby mogły razem rządzić - i wtedy wiedziała, że ​​Tyreus nie podzieli się władzą.",
+            "Kiedy Tyreus patrzy na Królestwa, widzi jedynie miejsce, które można podbić lub splądrować na złość. Morwena próbowała (bez powodzenia) przekonać go, że Królestwa mogą uczynić go potężnym - że mógłby wykroić część Wybrzeża Mieczy, aby mogły razem rządzić - i wtedy wiedziała, że Tyreus nie podzieli się władzą.",
             "Morwena i Tyreus kłócili się, ale gniew Tyreusa nie pozwolił mu jej zaufać. Porzucił ją w półplanie, ponieważ mu groziła - i ponieważ uważał, że może jej później potrzebować.",
             "Morwena nie pomoże już Tyreusowi. \"On jest tu tylko dla siebie\" - mówi. \"Jest już potężnym magiem, ale nie widzi siebie ani innych na tyle dobrze, by rozpoznać, jak niebezpieczny jest. Co za strata.\""
           ]
@@ -450,7 +450,7 @@
       "name": "Część 1: Ukryte komnaty",
       "page": 4,
       "entries": [
-        "Przygoda zaczyna się, gdy bohaterowie odkrywają sekretne drzwi i ukryte za nimi komnaty. Dokładna lokalizacja tych sekretnych drzwi może się różnić w zależności od potrzeb Twojej kampanii. Ukryte komnaty pokazane są na mapie 1.",
+        "Przygoda zaczyna się, gdy bohaterowie odkrywają sekretne drzwi i ukryte za nimi komnaty. Dokładna lokalizacja tych sekretnych drzwi może się różnić w zależności od potrzeb twojej kampanii. Ukryte komnaty pokazane są na mapie 1.",
         "Te ukryte komnaty pełne są niebezpiecznych pułapek mających chronić księgę w obszarze 6.",
         {
           "type": "inset",
@@ -642,7 +642,7 @@
                   "name": "Sufity",
                   "page": 5,
                   "entries": [
-                    "Komory mają płaskie, 8-metrowe sufity z kamienia."
+                    "Komory mają płaskie, 8-stopowe sufity z kamienia."
                   ],
                   "id": "012"
                 },
@@ -672,8 +672,8 @@
               "name": "Sekretne drzwi",
               "page": 5,
               "entries": [
-                "Sekretne drzwi do ukrytych komnat Sylvene pozostały niewykryte i nienaruszone przez dziesięciolecia. Same drzwi to zbiór kamieni dokładnie pasujących do ściany, w której drzwi są osadzone. To wymaga sukcesu {@dc 22} Inteligencja ({@skill Investigation}) lub Mądrość ({@skill Perception}) sprawdź, aby go zlokalizować.",
-                "Drzwi można otworzyć naciskając jednocześnie dwa kamienie, jeden nad drzwiami i jeden w podłodze u ich podstawy. Można je otworzyć siłą za pomocą {@dc 20} Wytrzymałość ({@skill Athletics}) sprawdzać.",
+                "Sekretne drzwi do ukrytych komnat Sylvene pozostały niewykryte i nienaruszone przez dziesięciolecia. Same drzwi to zbiór kamieni dokładnie pasujących do ściany, w której drzwi są osadzone. To wymaga sukcesu w teście Inteligencji ({@skill Investigation}) {@dc 22} lub Mądrość ({@skill Perception}), aby go zlokalizować.",
+                "Drzwi można otworzyć naciskając jednocześnie dwa kamienie, jeden nad drzwiami i jeden w podłodze u ich podstawy. Można je otworzyć siłą za pomocą test Siły ({@skill Athletics}) {@dc 20}.",
                 "Drzwi otwierają się również, gdy strażnicy magicznego schronienia Sylvene wzywają pomocy przy filarach ich półplanu na wyspie. Dlatego poszukiwacze przygód mogą znaleźć już uchylone drzwi, co ułatwia rozpoczęcie przygody."
               ],
               "id": "015"
@@ -748,8 +748,8 @@
                   "name": "Magiczna pułapka na stelę",
                   "page": 6,
                   "entries": [
-                    "Stela może wykryć intruzów w promieniu 60 stóp przed nią, niezależnie od oświetlenia. Posiada stronę pasywną {@skill Perception} wynik 18. Aby rozbroić lub rozwiać tę pułapkę, należy odnieść sukces {@dc 18} sprawdzać. Po uruchomieniu pułapka emituje błyskawicę na całej długości obszaru 2.",
-                    "Każde stworzenie na obszarze, któremu nie powiedzie się a {@dc 15} Rzut obronny na Zręczność wymaga 22 ({@damage 4d10}) obrażenia od piorunów lub o połowę mniejsze obrażenia przy udanym rzucie obronnym.",
+                    "Stela może wykryć intruzów w promieniu 60 stóp przed nią, niezależnie od oświetlenia. Posiada stronę pasywną {@skill Perception} wynik 18. Aby rozbroić lub rozwiać tę pułapkę, należy odnieść {@dc 18} sprawdzać. Po uruchomieniu pułapka emituje błyskawicę na całej długości obszaru 2.",
+                    "Każde stworzenie na obszarze, któremu nie powiedzie się rzut obronny na Zręczność {@dc 15} wymaga 22 ({@damage 4d10}) obrażenia od pioruna lub o połowę mniejsze obrażenia przy udanym rzucie obronnym.",
                     "Piorun zapala łatwopalne przedmioty w okolicy, które nie są noszone ani noszone. Ta stela może wyemitować błyskawicę w sumie pięć razy, zanim stanie się niczym więcej niż nieruchomym kamieniem."
                   ],
                   "id": "01f"
@@ -815,7 +815,7 @@
                   "page": 6,
                   "entries": [
                     "Obszar podłogi zaznaczony na mapie w tym obszarze przypomina wahadłowiec, obracający się na zawiasie pod podłogą przed drzwiami do obszaru 6. Jeśli na którejkolwiek połowie podłogi umieści się więcej niż 120 funtów ciężaru, przechyli się ona do dołu o głębokości 20 stóp.",
-                    "Każde stworzenie na podłodze, gdy się przechyla, musi odnieść sukces {@dc 15} Rzut obronny na Zręczność lub wpadnięcie do dołu poniżej i przyjęcie 7 ({@damage 2d6}) obrażenia obuchowe spowodowane upadkiem i wystającymi kamieniami na podłogę wykopu.",
+                    "Każde stworzenie na podłodze, gdy się przechyla, musi wykonać udany rzut obronny na Zręczność {@dc 15} lub wpadnięcie do dołu poniżej i przyjęcie 7 ({@damage 2d6}) obrażenia obuchowe spowodowane upadkiem i wystającymi kamieniami na podłogę wykopu.",
                     "Dno szybu składa się z płyt dociskowych, które aktywują pułapkę w obszarze 6 po zdjęciu z nich ciężaru. Dostęp do mechanizmu pułapki z wznoszącymi się ostrzami w obszarze 6 można uzyskać z tego dołu dopiero po uruchomieniu pułapki w obszarze 6.",
                     "Podłoga z listą ma natychmiastowo wrócić do pozycji wyjściowej, zatrzymując intruzów poniżej, ale po tylu latach nie zawsze działa. Wraca na swoją poziomą pozycję po liczniku inicjatywy 20 (przegrywając remisy inicjatywy).",
                     "W przestrzeni o powierzchni 5 stóp kwadratowych tuż obok środka tego obszaru znajduje się dźwignia o długości 2 stóp, która wyłącza pułapkę w obszarze 4 i utrzymuje podłogę w obszarze 5 stabilnie, jeśli jest trzymana lub zakleszczona w miejscu."
@@ -851,9 +851,9 @@
                   "entries": [
                     "Pułapka ta aktywuje się, gdy zostanie uruchomiona którakolwiek z płyt dociskowych w tym obszarze lub w dole pod obszarem 5. Po aktywacji pułapka działa przez 3 rundy lub do momentu wyłączenia, w zależności od tego, co nastąpi wcześniej.",
                     "Po aktywacji długie włócznie pokryte mieczowymi ostrzami natychmiast przebijają się przez płytki podłogowe od dołu, wbijając się w powietrze na wysokość prawie 6 cali pod dziwnymi kątami. (Włócznie są przymocowane do metalowego stojaka pod podłogą; stojak ten wznosi się coraz wyżej z każdą rundą, aż ostrza w końcu osiągną sufit, czyli maksymalny limit pułapki.)",
-                    "Następnie podłoga jest {@quickref difficult terrain||3}. Wszelkie stworzenia na podłodze w momencie pojawienia się włóczni muszą wykonać {@dc 15} rzut obronny na Zręczność, otrzymując 22 ({@damage 4d10}) obrażeń kłutych w przypadku niepowodzenia lub połowę mniej w przypadku sukcesu.",
-                    "Następnie, przy liczbie inicjatywy wynoszącej 20 i 10 (przegrana remisu inicjatywy), ostrza wbijają się 1 stopę wyżej w kierunku sufitu. Każde stworzenie znajdujące się na obszarze w turze pułapki musi spróbować wykonać nową {@dc 15} Rzut obronny na zręczność, aby uniknąć 11 ({@damage 2d10}) obrażenia sieczne, gdy ostrza przecinają je.",
-                    "Sukces {@dc 15} Test zręczności z {@item Thieves' Tools|PHB} (lub podobny) może wyłączyć tę pułapkę, wchodząc w interakcję z mechanizmem znajdującym się wewnątrz dołu pod obszarem 5.",
+                    "Następnie podłoga jest {@quickref difficult terrain||3}. Wszelkie stworzenia na podłodze w momencie pojawienia się włóczni muszą wykonać rzut obronny na Zręczność {@dc 15}, otrzymując 22 ({@damage 4d10}) obrażenia kłute w przypadku niepowodzenia lub połowę mniej w przypadku sukcesu.",
+                    "Następnie, przy liczbie inicjatywy wynoszącej 20 i 10 (przegrana remisu inicjatywy), ostrza wbijają się 1 stopę wyżej w kierunku sufitu. Każde stworzenie znajdujące się na obszarze w turze pułapki musi spróbować wykonać nową rzut obronny na Zręczność {@dc 15}, aby uniknąć 11 ({@damage 2d10}) obrażenia sieczne, gdy ostrza przecinają je.",
+                    "Sukces test Zręczności {@dc 15} z {@item Thieves' Tools|PHB} (lub podobny) może wyłączyć tę pułapkę, wchodząc w interakcję z mechanizmem znajdującym się wewnątrz dołu pod obszarem 5.",
                     "Ścieżkę można przełamać przez obszar, atakując drzewce włóczni na dowolnym obszarze o długości 5 stóp (KP 12, 12 punktów wytrzymałości)."
                   ],
                   "id": "02b"
@@ -863,7 +863,7 @@
                   "name": "Klatka",
                   "page": 7,
                   "entries": [
-                    "Pułapka nie ma wpływu na przestrzeń pod podium. Do klatki otaczającej podium można dostać się przez zamkniętą bramę naprzeciwko wejścia. Postać może otworzyć zamek, jeśli zakończy się sukcesem {@dc 20} Zręczność ({@item Thieves' Tools|PHB}) sprawdzać."
+                    "Pułapka nie ma wpływu na przestrzeń pod podium. Do klatki otaczającej podium można dostać się przez zamkniętą bramę naprzeciwko wejścia. Postać może otworzyć zamek, jeśli zakończy się sukcesem w teście Zręczności {@dc 20} ({@item Thieves' Tools|PHB}) sprawdzać."
                   ],
                   "id": "02c"
                 }
@@ -891,7 +891,7 @@
                 {
                   "type": "list",
                   "items": [
-                    "Imię i tożsamość Sylvene jako czarodziejki \"podróżującej po płaszczyznach\".",
+                    "Imię i tożsamość Sylvene jako czarodziejki \"podróżującej po planach\".",
                     "\"Moja wyspa zostanie zbudowana z magicznego kamienia, który zdobyłem niedawno - półplanu mojego własnego projektu\".",
                     "Zaklęcia magicznego kręgu, wiernego psa Mordenkainena i kręgu teleportacji.",
                     "Przepis na gulasz ziemniaczano-porowy z szalotką i czosnkiem.",
@@ -1075,7 +1075,7 @@
               "page": 8,
               "entries": [
                 "Wiele wyzwań na półplanecie pochodzi od innych intruzów - w szczególności od sojuszników Tyreusa. To, jak długo tu przebywają, zależy od tego, kiedy (i jak często) przybywają poszukiwacze przygód. Mogą to być godziny lub dni.",
-                "Pierwszym intruzem jest {@creature Morwena Veilmist|AitFR-THP}, niegdyś Czerwony Czarnoksiężnik z Thay, a obecnie porzucony wspólnik Tyreusa. Prawdopodobnie czyta wszystko, co tylko może, w schronisku (w obszarze 2). Jej celem jest nakłonienie poszukiwaczy przygód do usunięcia klucza z piwnicy (obszar 10) i zawalenia półplanu, uwalniając ją i potencjalnie utrudniając Tyreusowi.",
+                "Pierwszym intruzem jest {@creature Morwena Veilmist|AitFR-THP}, niegdyś Czerwony Czarodziej z Thay, a obecnie porzucony wspólnik Tyreusa. Prawdopodobnie czyta wszystko, co tylko może, w schronisku (w obszarze 2). Jej celem jest nakłonienie poszukiwaczy przygód do usunięcia klucza z piwnicy (obszar 10) i zawalenia półplanu, uwalniając ją i potencjalnie utrudniając Tyreusowi.",
                 "Dodatkowo Tyreus zabrał ze sobą stronnika na półplan, na wypadek gdyby był potrzebny do walki w jego imieniu. Zostawił go tutaj, kiedy odchodził. To jest {@creature greater shadow horror|AitFR-THP} z Ravnicy. Traktuje piwnicę schronienia (obszar 10) jako swoją jaskinię i prześladuje schronienie nocą, aby chronić zwornik."
               ],
               "id": "037"
@@ -1087,7 +1087,7 @@
               "entries": [
                 "Aby opuścić ten półplan, Sylvene chciała, aby odwiedzający poprosili o błogosławieństwo jednego z nich {@creature usagt|AitFR-THP} opiekunowie. Kiedyś wymagało to po prostu rozmowy z usagtem, podczas której przybierali postać kogoś z przeszłości rozmówcy i oceniali, czy Sylvene wolałaby, aby gość odleciał, czy też intruz utknął w półplanie w celu późniejszej konfrontacji.",
                 "W obecnych, napiętych okolicznościach usagt chcą, jeśli to możliwe, zatrzymać poszukiwaczy przygód w pobliżu, aby poradzili sobie z ich sytuacją. Usagtowie nie są stworzeniami zaborczymi, zatem niekoniecznie sprzeciwiają się poszukiwaczom przygód opuszczającym teren ze skarbami. Opiekunowie ze smutkiem zdają sobie sprawę, że Sylvene nie wróci.",
-                "Gdy już zdobędzie ich przychylność, usagt rzuca {@spell banishment} na gości, a następnie utrzymuje koncentrację na zaklęciu przez 1 minutę, aby mieć pewność, że goście odejdą na dobre. (Usagt znają odmianę wygnania, która opcjonalnie przenosi cele do poprzedniej płaszczyzny, na której się znajdowali, więc postacie pozaplanarne mogą zostać zwrócone do Krain, a nie do płaszczyzny pochodzenia.)"
+                "Gdy już zdobędzie ich przychylność, usagt rzuca {@spell banishment} na gości, a następnie utrzymuje koncentrację na zaklęciu przez 1 minutę, aby mieć pewność, że goście odejdą na dobre. (Usagt znają odmianę wygnania, która opcjonalnie przenosi cele do poprzedniego planu, na którym się znajdowali, więc postacie pozaplanarne mogą zostać zwrócone do Krain, a nie do planu pochodzenia.)"
               ],
               "id": "038"
             },
@@ -1096,7 +1096,7 @@
               "name": "Zawalenie się półplanu",
               "page": 9,
               "entries": [
-                "Jeśli w półplanie nie pozostanie nikt, kto jest dostrojony do jego zwornika, półplan zapadnie się w ciągu 10 ({@dice 1d10 + 5}) minut. Morze ogarnia wyspę i stopniowo rozpływa się w nicość. Stworzenia pozostające w półplanie w ostatniej minucie zawalenia się zostają w magiczny sposób przetransportowane z powrotem do płaszczyzny, z której przybyły. Przedmioty takie jak skarby, książki i meble znajdujące się nadal w półplanie najprawdopodobniej zaginęły lub zostały zniszczone.",
+                "Jeśli w półplanie nie pozostanie nikt, kto jest dostrojony do jego zwornika, półplan zapadnie się w ciągu 10 ({@dice 1d10 + 5}) minut. Morze ogarnia wyspę i stopniowo rozpływa się w nicość. Stworzenia pozostające w półplanie w ostatniej minucie zawalenia się zostają w magiczny sposób przetransportowane z powrotem do planu, z którego przybyły. Przedmioty takie jak skarby, książki i meble znajdujące się nadal w półplanie najprawdopodobniej zaginęły lub zostały zniszczone.",
                 "Usunięcie zwornika z półplanu również powoduje jego zawalenie. Po usunięciu z półplanu moc kamienia kluczowego rozprasza się i zostaje utracona na zawsze."
               ],
               "id": "039"
@@ -1319,7 +1319,7 @@
                       "name": "Podłogi i sufity",
                       "page": 10,
                       "entries": [
-                        "Każdy pokój ma 3-metrowy sufit z odsłoniętymi drewnianymi krokwiami i wzorzystym tynkiem. Podłogi zdobią szerokie płytki łupkowe i obfite, luksusowe dywany."
+                        "Każdy pokój ma 10-stopowy sufit z odsłoniętymi drewnianymi krokwiami i wzorzystym tynkiem. Podłogi zdobią szerokie płytki łupkowe i obfite, luksusowe dywany."
                       ],
                       "id": "03d"
                     },
@@ -1396,8 +1396,8 @@
               ],
               "id": "045"
             },
-            "Wypowiedzenie właściwych słów poleceń w promieniu 30 stóp od posągu jelenia aktywuje magię posągu i natychmiast rzuca czar {@spell Mordenkainen's faithful hound} skupione wokół posągu. Wiernego psa nie można wyczarować ponownie przed upływem 8 godzin. Słowa rozkazu brzmią: \"Chodź tutaj, Kolendro\".",
-            "Morwena nie zna słów rozkazu, ale rzuciła {@spell detect magic} jako rytuał w tej okolicy, żeby wiedziała, że ​​posąg jest magiczny."
+            "Wypowiedzenie właściwych słów poleceń w promieniu 30 stóp od posągu jelenia aktywuje magię posągu i natychmiast rzuca zaklęcie {@spell Mordenkainen's faithful hound} skupione wokół posągu. Wiernego psa nie można wyczarować ponownie przed upływem 8 godzin. Słowa rozkazu brzmią: \"Chodź tutaj, Kolendro\".",
+            "Morwena nie zna słów rozkazu, ale rzuciła {@spell detect magic} jako rytuał w tej okolicy, żeby wiedziała, że posąg jest magiczny."
           ],
           "id": "043"
         },
@@ -1414,7 +1414,7 @@
               "id": "047"
             },
             "Pomieszczenie to jest w dobrym stanie i w dużej mierze nienaruszone, ponieważ nie wzbudziło większego zainteresowania niedawnych intruzów. Na kredensach znajduje się komplet sztućców o wartości 125 sz.",
-            "Obraz przedstawia szeroki, oprawiony w ramy krajobraz zwany Kurhanem Czarodziejów, autorstwa niegdyś słynnego artysty z Waterdhavii, Saraque Skyhill, którego prace Sylvene podziwiała. Jest wart 550 gp."
+            "Obraz przedstawia szeroki, oprawiony w ramy krajobraz zwany Kurhanem Czarodziejów, autorstwa niegdyś słynnego artysty z Waterdhavii, Saraque Skyhill, którego prace Sylvene podziwiała. Jest wart 550 sz."
           ],
           "id": "046"
         },
@@ -1514,7 +1514,7 @@
               "id": "053"
             },
             "Sylvene nigdy nie zajęła się ogrodnictwem tak, jak zamierzała. W tym pokoju nic już nie rośnie.",
-            "Złoty dysk wielkości talerza, przypominający stylizowane słońce, wisi na ścianie w tym pokoju. Jest wart 250 gp."
+            "Złoty dysk wielkości talerza, przypominający stylizowane słońce, wisi na ścianie w tym pokoju. Jest wart 250 sz."
           ],
           "id": "052"
         },
@@ -1533,7 +1533,7 @@
             "Piwnica jest w dużej mierze pusta, a większość tego, co pozostało, jest wysuszona lub zgniła.",
             "{@creature greater shadow horror|AitFR-THP} czai się tutaj za dnia. W nocy woli wędrować po wyspie lub schronieniu, po drodze przechodząc przez drzwi i ściany. W godzinach świtu i zmierzchu pozostaje blisko ostoi. Jego celem jest uniemożliwienie komukolwiek, łącznie z Morweną, interakcji z kluczem, na rozkaz Tyreusa. W jego mniemaniu Morwena nie stanowi zagrożenia, chyba że zapuści się do piwnicy. (Więc ona tego nie robi.) Horror cienia zadowala się trzymaniem nowych intruzów, takich jak poszukiwacze przygód, z dala od domu - i równie chętnie ich zabija.",
             "Zwornik jest umieszczony na środku sufitu. Jest to ciemny, postrzępiony kamień ze złotymi żyłkami, ozdobiony tajemnymi runami i pieczęciami, bardzo nie na miejscu. Jest wielkości bochenka chleba i waży około 10 funtów.",
-            "Trzy butelki wzmocnionego wina z Wybrzeża Mieczy, nigdy nie otwarte, wciąż stoją wśród słomy w skrzyni w południowo-wschodnim rogu piwnicy. Każda butelka jest teraz warta 70 gp.",
+            "Trzy butelki wzmocnionego wina z Wybrzeża Mieczy, nigdy nie otwarte, wciąż stoją wśród słomy w skrzyni w południowo-wschodnim rogu piwnicy. Każda butelka jest teraz warta 70 sz.",
             {
               "type": "inset",
               "name": "Zwornik ukrytej strony",
@@ -1563,7 +1563,7 @@
               "name": "Sufity",
               "page": 5,
               "entries": [
-                "Komory mają płaskie, 8-metrowe sufity z kamienia."
+                "Komory mają płaskie, 8-stopowe sufity z kamienia."
               ],
               "id": "012"
             },
@@ -1593,8 +1593,8 @@
           "name": "Sekretne drzwi",
           "page": 5,
           "entries": [
-            "Sekretne drzwi do ukrytych komnat Sylvene pozostały niewykryte i nienaruszone przez dziesięciolecia. Same drzwi to zbiór kamieni dokładnie pasujących do ściany, w której drzwi są osadzone. To wymaga sukcesu {@dc 22} Inteligencja ({@skill Investigation}) lub Mądrość ({@skill Perception}) sprawdź, aby go zlokalizować.",
-            "Drzwi można otworzyć naciskając jednocześnie dwa kamienie, jeden nad drzwiami i jeden w podłodze u ich podstawy. Można je otworzyć siłą za pomocą {@dc 20} Wytrzymałość ({@skill Athletics}) sprawdzać.",
+            "Sekretne drzwi do ukrytych komnat Sylvene pozostały niewykryte i nienaruszone przez dziesięciolecia. Same drzwi to zbiór kamieni dokładnie pasujących do ściany, w której drzwi są osadzone. To wymaga sukcesu w teście Inteligencji ({@skill Investigation}) {@dc 22} lub Mądrość ({@skill Perception}), aby go zlokalizować.",
+            "Drzwi można otworzyć naciskając jednocześnie dwa kamienie, jeden nad drzwiami i jeden w podłodze u ich podstawy. Można je otworzyć siłą za pomocą test Siły ({@skill Athletics}) {@dc 20}.",
             "Drzwi otwierają się również, gdy strażnicy magicznego schronienia Sylvene wzywają pomocy przy filarach ich półplanu na wyspie. Dlatego poszukiwacze przygód mogą znaleźć już uchylone drzwi, co ułatwia rozpoczęcie przygody."
           ],
           "id": "015"
@@ -1613,7 +1613,7 @@
           "name": "Sufity",
           "page": 5,
           "entries": [
-            "Komory mają płaskie, 8-metrowe sufity z kamienia."
+            "Komory mają płaskie, 8-stopowe sufity z kamienia."
           ],
           "id": "012"
         },
@@ -1643,7 +1643,7 @@
       "name": "Sufity",
       "page": 5,
       "entries": [
-        "Komory mają płaskie, 8-metrowe sufity z kamienia."
+        "Komory mają płaskie, 8-stopowe sufity z kamienia."
       ],
       "id": "012"
     },
@@ -1670,8 +1670,8 @@
       "name": "Sekretne drzwi",
       "page": 5,
       "entries": [
-        "Sekretne drzwi do ukrytych komnat Sylvene pozostały niewykryte i nienaruszone przez dziesięciolecia. Same drzwi to zbiór kamieni dokładnie pasujących do ściany, w której drzwi są osadzone. To wymaga sukcesu {@dc 22} Inteligencja ({@skill Investigation}) lub Mądrość ({@skill Perception}) sprawdź, aby go zlokalizować.",
-        "Drzwi można otworzyć naciskając jednocześnie dwa kamienie, jeden nad drzwiami i jeden w podłodze u ich podstawy. Można je otworzyć siłą za pomocą {@dc 20} Wytrzymałość ({@skill Athletics}) sprawdzać.",
+        "Sekretne drzwi do ukrytych komnat Sylvene pozostały niewykryte i nienaruszone przez dziesięciolecia. Same drzwi to zbiór kamieni dokładnie pasujących do ściany, w której drzwi są osadzone. To wymaga sukcesu w teście Inteligencji ({@skill Investigation}) {@dc 22} lub Mądrość ({@skill Perception}), aby go zlokalizować.",
+        "Drzwi można otworzyć naciskając jednocześnie dwa kamienie, jeden nad drzwiami i jeden w podłodze u ich podstawy. Można je otworzyć siłą za pomocą test Siły ({@skill Athletics}) {@dc 20}.",
         "Drzwi otwierają się również, gdy strażnicy magicznego schronienia Sylvene wzywają pomocy przy filarach ich półplanu na wyspie. Dlatego poszukiwacze przygód mogą znaleźć już uchylone drzwi, co ułatwia rozpoczęcie przygody."
       ],
       "id": "015"
@@ -1769,8 +1769,8 @@
               "name": "Magiczna pułapka na stelę",
               "page": 6,
               "entries": [
-                "Stela może wykryć intruzów w promieniu 60 stóp przed nią, niezależnie od oświetlenia. Posiada stronę pasywną {@skill Perception} wynik 18. Aby rozbroić lub rozwiać tę pułapkę, należy odnieść sukces {@dc 18} sprawdzać. Po uruchomieniu pułapka emituje błyskawicę na całej długości obszaru 2.",
-                "Każde stworzenie na obszarze, któremu nie powiedzie się a {@dc 15} Rzut obronny na Zręczność wymaga 22 ({@damage 4d10}) obrażenia od piorunów lub o połowę mniejsze obrażenia przy udanym rzucie obronnym.",
+                "Stela może wykryć intruzów w promieniu 60 stóp przed nią, niezależnie od oświetlenia. Posiada stronę pasywną {@skill Perception} wynik 18. Aby rozbroić lub rozwiać tę pułapkę, należy odnieść {@dc 18} sprawdzać. Po uruchomieniu pułapka emituje błyskawicę na całej długości obszaru 2.",
+                "Każde stworzenie na obszarze, któremu nie powiedzie się rzut obronny na Zręczność {@dc 15} wymaga 22 ({@damage 4d10}) obrażenia od pioruna lub o połowę mniejsze obrażenia przy udanym rzucie obronnym.",
                 "Piorun zapala łatwopalne przedmioty w okolicy, które nie są noszone ani noszone. Ta stela może wyemitować błyskawicę w sumie pięć razy, zanim stanie się niczym więcej niż nieruchomym kamieniem."
               ],
               "id": "01f"
@@ -1789,8 +1789,8 @@
           "name": "Magiczna pułapka na stelę",
           "page": 6,
           "entries": [
-            "Stela może wykryć intruzów w promieniu 60 stóp przed nią, niezależnie od oświetlenia. Posiada stronę pasywną {@skill Perception} wynik 18. Aby rozbroić lub rozwiać tę pułapkę, należy odnieść sukces {@dc 18} sprawdzać. Po uruchomieniu pułapka emituje błyskawicę na całej długości obszaru 2.",
-            "Każde stworzenie na obszarze, któremu nie powiedzie się a {@dc 15} Rzut obronny na Zręczność wymaga 22 ({@damage 4d10}) obrażenia od piorunów lub o połowę mniejsze obrażenia przy udanym rzucie obronnym.",
+            "Stela może wykryć intruzów w promieniu 60 stóp przed nią, niezależnie od oświetlenia. Posiada stronę pasywną {@skill Perception} wynik 18. Aby rozbroić lub rozwiać tę pułapkę, należy odnieść {@dc 18} sprawdzać. Po uruchomieniu pułapka emituje błyskawicę na całej długości obszaru 2.",
+            "Każde stworzenie na obszarze, któremu nie powiedzie się rzut obronny na Zręczność {@dc 15} wymaga 22 ({@damage 4d10}) obrażenia od pioruna lub o połowę mniejsze obrażenia przy udanym rzucie obronnym.",
             "Piorun zapala łatwopalne przedmioty w okolicy, które nie są noszone ani noszone. Ta stela może wyemitować błyskawicę w sumie pięć razy, zanim stanie się niczym więcej niż nieruchomym kamieniem."
           ],
           "id": "01f"
@@ -1803,8 +1803,8 @@
       "name": "Magiczna pułapka na stelę",
       "page": 6,
       "entries": [
-        "Stela może wykryć intruzów w promieniu 60 stóp przed nią, niezależnie od oświetlenia. Posiada stronę pasywną {@skill Perception} wynik 18. Aby rozbroić lub rozwiać tę pułapkę, należy odnieść sukces {@dc 18} sprawdzać. Po uruchomieniu pułapka emituje błyskawicę na całej długości obszaru 2.",
-        "Każde stworzenie na obszarze, któremu nie powiedzie się a {@dc 15} Rzut obronny na Zręczność wymaga 22 ({@damage 4d10}) obrażenia od piorunów lub o połowę mniejsze obrażenia przy udanym rzucie obronnym.",
+        "Stela może wykryć intruzów w promieniu 60 stóp przed nią, niezależnie od oświetlenia. Posiada stronę pasywną {@skill Perception} wynik 18. Aby rozbroić lub rozwiać tę pułapkę, należy odnieść {@dc 18} sprawdzać. Po uruchomieniu pułapka emituje błyskawicę na całej długości obszaru 2.",
+        "Każde stworzenie na obszarze, któremu nie powiedzie się rzut obronny na Zręczność {@dc 15} wymaga 22 ({@damage 4d10}) obrażenia od pioruna lub o połowę mniejsze obrażenia przy udanym rzucie obronnym.",
         "Piorun zapala łatwopalne przedmioty w okolicy, które nie są noszone ani noszone. Ta stela może wyemitować błyskawicę w sumie pięć razy, zanim stanie się niczym więcej niż nieruchomym kamieniem."
       ],
       "id": "01f"
@@ -1896,7 +1896,7 @@
               "page": 6,
               "entries": [
                 "Obszar podłogi zaznaczony na mapie w tym obszarze przypomina wahadłowiec, obracający się na zawiasie pod podłogą przed drzwiami do obszaru 6. Jeśli na którejkolwiek połowie podłogi umieści się więcej niż 120 funtów ciężaru, przechyli się ona do dołu o głębokości 20 stóp.",
-                "Każde stworzenie na podłodze, gdy się przechyla, musi odnieść sukces {@dc 15} Rzut obronny na Zręczność lub wpadnięcie do dołu poniżej i przyjęcie 7 ({@damage 2d6}) obrażenia obuchowe spowodowane upadkiem i wystającymi kamieniami na podłogę wykopu.",
+                "Każde stworzenie na podłodze, gdy się przechyla, musi wykonać udany rzut obronny na Zręczność {@dc 15} lub wpadnięcie do dołu poniżej i przyjęcie 7 ({@damage 2d6}) obrażenia obuchowe spowodowane upadkiem i wystającymi kamieniami na podłogę wykopu.",
                 "Dno szybu składa się z płyt dociskowych, które aktywują pułapkę w obszarze 6 po zdjęciu z nich ciężaru. Dostęp do mechanizmu pułapki z wznoszącymi się ostrzami w obszarze 6 można uzyskać z tego dołu dopiero po uruchomieniu pułapki w obszarze 6.",
                 "Podłoga z listą ma natychmiastowo wrócić do pozycji wyjściowej, zatrzymując intruzów poniżej, ale po tylu latach nie zawsze działa. Wraca na swoją poziomą pozycję po liczniku inicjatywy 20 (przegrywając remisy inicjatywy).",
                 "W przestrzeni o powierzchni 5 stóp kwadratowych tuż obok środka tego obszaru znajduje się dźwignia o długości 2 stóp, która wyłącza pułapkę w obszarze 4 i utrzymuje podłogę w obszarze 5 stabilnie, jeśli jest trzymana lub zakleszczona w miejscu."
@@ -1918,7 +1918,7 @@
           "page": 6,
           "entries": [
             "Obszar podłogi zaznaczony na mapie w tym obszarze przypomina wahadłowiec, obracający się na zawiasie pod podłogą przed drzwiami do obszaru 6. Jeśli na którejkolwiek połowie podłogi umieści się więcej niż 120 funtów ciężaru, przechyli się ona do dołu o głębokości 20 stóp.",
-            "Każde stworzenie na podłodze, gdy się przechyla, musi odnieść sukces {@dc 15} Rzut obronny na Zręczność lub wpadnięcie do dołu poniżej i przyjęcie 7 ({@damage 2d6}) obrażenia obuchowe spowodowane upadkiem i wystającymi kamieniami na podłogę wykopu.",
+            "Każde stworzenie na podłodze, gdy się przechyla, musi wykonać udany rzut obronny na Zręczność {@dc 15} lub wpadnięcie do dołu poniżej i przyjęcie 7 ({@damage 2d6}) obrażenia obuchowe spowodowane upadkiem i wystającymi kamieniami na podłogę wykopu.",
             "Dno szybu składa się z płyt dociskowych, które aktywują pułapkę w obszarze 6 po zdjęciu z nich ciężaru. Dostęp do mechanizmu pułapki z wznoszącymi się ostrzami w obszarze 6 można uzyskać z tego dołu dopiero po uruchomieniu pułapki w obszarze 6.",
             "Podłoga z listą ma natychmiastowo wrócić do pozycji wyjściowej, zatrzymując intruzów poniżej, ale po tylu latach nie zawsze działa. Wraca na swoją poziomą pozycję po liczniku inicjatywy 20 (przegrywając remisy inicjatywy).",
             "W przestrzeni o powierzchni 5 stóp kwadratowych tuż obok środka tego obszaru znajduje się dźwignia o długości 2 stóp, która wyłącza pułapkę w obszarze 4 i utrzymuje podłogę w obszarze 5 stabilnie, jeśli jest trzymana lub zakleszczona w miejscu."
@@ -1934,7 +1934,7 @@
       "page": 6,
       "entries": [
         "Obszar podłogi zaznaczony na mapie w tym obszarze przypomina wahadłowiec, obracający się na zawiasie pod podłogą przed drzwiami do obszaru 6. Jeśli na którejkolwiek połowie podłogi umieści się więcej niż 120 funtów ciężaru, przechyli się ona do dołu o głębokości 20 stóp.",
-        "Każde stworzenie na podłodze, gdy się przechyla, musi odnieść sukces {@dc 15} Rzut obronny na Zręczność lub wpadnięcie do dołu poniżej i przyjęcie 7 ({@damage 2d6}) obrażenia obuchowe spowodowane upadkiem i wystającymi kamieniami na podłogę wykopu.",
+        "Każde stworzenie na podłodze, gdy się przechyla, musi wykonać udany rzut obronny na Zręczność {@dc 15} lub wpadnięcie do dołu poniżej i przyjęcie 7 ({@damage 2d6}) obrażenia obuchowe spowodowane upadkiem i wystającymi kamieniami na podłogę wykopu.",
         "Dno szybu składa się z płyt dociskowych, które aktywują pułapkę w obszarze 6 po zdjęciu z nich ciężaru. Dostęp do mechanizmu pułapki z wznoszącymi się ostrzami w obszarze 6 można uzyskać z tego dołu dopiero po uruchomieniu pułapki w obszarze 6.",
         "Podłoga z listą ma natychmiastowo wrócić do pozycji wyjściowej, zatrzymując intruzów poniżej, ale po tylu latach nie zawsze działa. Wraca na swoją poziomą pozycję po liczniku inicjatywy 20 (przegrywając remisy inicjatywy).",
         "W przestrzeni o powierzchni 5 stóp kwadratowych tuż obok środka tego obszaru znajduje się dźwignia o długości 2 stóp, która wyłącza pułapkę w obszarze 4 i utrzymuje podłogę w obszarze 5 stabilnie, jeśli jest trzymana lub zakleszczona w miejscu."
@@ -1964,9 +1964,9 @@
               "entries": [
                 "Pułapka ta aktywuje się, gdy zostanie uruchomiona którakolwiek z płyt dociskowych w tym obszarze lub w dole pod obszarem 5. Po aktywacji pułapka działa przez 3 rundy lub do momentu wyłączenia, w zależności od tego, co nastąpi wcześniej.",
                 "Po aktywacji długie włócznie pokryte mieczowymi ostrzami natychmiast przebijają się przez płytki podłogowe od dołu, wbijając się w powietrze na wysokość prawie 6 cali pod dziwnymi kątami. (Włócznie są przymocowane do metalowego stojaka pod podłogą; stojak ten wznosi się coraz wyżej z każdą rundą, aż ostrza w końcu osiągną sufit, czyli maksymalny limit pułapki.)",
-                "Następnie podłoga jest {@quickref difficult terrain||3}. Wszelkie stworzenia na podłodze w momencie pojawienia się włóczni muszą wykonać {@dc 15} rzut obronny na Zręczność, otrzymując 22 ({@damage 4d10}) obrażeń kłutych w przypadku niepowodzenia lub połowę mniej w przypadku sukcesu.",
-                "Następnie, przy liczbie inicjatywy wynoszącej 20 i 10 (przegrana remisu inicjatywy), ostrza wbijają się 1 stopę wyżej w kierunku sufitu. Każde stworzenie znajdujące się na obszarze w turze pułapki musi spróbować wykonać nową {@dc 15} Rzut obronny na zręczność, aby uniknąć 11 ({@damage 2d10}) obrażenia sieczne, gdy ostrza przecinają je.",
-                "Sukces {@dc 15} Test zręczności z {@item Thieves' Tools|PHB} (lub podobny) może wyłączyć tę pułapkę, wchodząc w interakcję z mechanizmem znajdującym się wewnątrz dołu pod obszarem 5.",
+                "Następnie podłoga jest {@quickref difficult terrain||3}. Wszelkie stworzenia na podłodze w momencie pojawienia się włóczni muszą wykonać rzut obronny na Zręczność {@dc 15}, otrzymując 22 ({@damage 4d10}) obrażenia kłute w przypadku niepowodzenia lub połowę mniej w przypadku sukcesu.",
+                "Następnie, przy liczbie inicjatywy wynoszącej 20 i 10 (przegrana remisu inicjatywy), ostrza wbijają się 1 stopę wyżej w kierunku sufitu. Każde stworzenie znajdujące się na obszarze w turze pułapki musi spróbować wykonać nową rzut obronny na Zręczność {@dc 15}, aby uniknąć 11 ({@damage 2d10}) obrażenia sieczne, gdy ostrza przecinają je.",
+                "Sukces test Zręczności {@dc 15} z {@item Thieves' Tools|PHB} (lub podobny) może wyłączyć tę pułapkę, wchodząc w interakcję z mechanizmem znajdującym się wewnątrz dołu pod obszarem 5.",
                 "Ścieżkę można przełamać przez obszar, atakując drzewce włóczni na dowolnym obszarze o długości 5 stóp (KP 12, 12 punktów wytrzymałości)."
               ],
               "id": "02b"
@@ -1976,7 +1976,7 @@
               "name": "Klatka",
               "page": 7,
               "entries": [
-                "Pułapka nie ma wpływu na przestrzeń pod podium. Do klatki otaczającej podium można dostać się przez zamkniętą bramę naprzeciwko wejścia. Postać może otworzyć zamek, jeśli zakończy się sukcesem {@dc 20} Zręczność ({@item Thieves' Tools|PHB}) sprawdzać."
+                "Pułapka nie ma wpływu na przestrzeń pod podium. Do klatki otaczającej podium można dostać się przez zamkniętą bramę naprzeciwko wejścia. Postać może otworzyć zamek, jeśli zakończy się sukcesem w teście Zręczności {@dc 20} ({@item Thieves' Tools|PHB}) sprawdzać."
               ],
               "id": "02c"
             }
@@ -2004,7 +2004,7 @@
             {
               "type": "list",
               "items": [
-                "Imię i tożsamość Sylvene jako czarodziejki \"podróżującej po płaszczyznach\".",
+                "Imię i tożsamość Sylvene jako czarodziejki \"podróżującej po planach\".",
                 "\"Moja wyspa zostanie zbudowana z magicznego kamienia, który zdobyłem niedawno - półplanu mojego własnego projektu\".",
                 "Zaklęcia magicznego kręgu, wiernego psa Mordenkainena i kręgu teleportacji.",
                 "Przepis na gulasz ziemniaczano-porowy z szalotką i czosnkiem.",
@@ -2037,9 +2037,9 @@
           "entries": [
             "Pułapka ta aktywuje się, gdy zostanie uruchomiona którakolwiek z płyt dociskowych w tym obszarze lub w dole pod obszarem 5. Po aktywacji pułapka działa przez 3 rundy lub do momentu wyłączenia, w zależności od tego, co nastąpi wcześniej.",
             "Po aktywacji długie włócznie pokryte mieczowymi ostrzami natychmiast przebijają się przez płytki podłogowe od dołu, wbijając się w powietrze na wysokość prawie 6 cali pod dziwnymi kątami. (Włócznie są przymocowane do metalowego stojaka pod podłogą; stojak ten wznosi się coraz wyżej z każdą rundą, aż ostrza w końcu osiągną sufit, czyli maksymalny limit pułapki.)",
-            "Następnie podłoga jest {@quickref difficult terrain||3}. Wszelkie stworzenia na podłodze w momencie pojawienia się włóczni muszą wykonać {@dc 15} rzut obronny na Zręczność, otrzymując 22 ({@damage 4d10}) obrażeń kłutych w przypadku niepowodzenia lub połowę mniej w przypadku sukcesu.",
-            "Następnie, przy liczbie inicjatywy wynoszącej 20 i 10 (przegrana remisu inicjatywy), ostrza wbijają się 1 stopę wyżej w kierunku sufitu. Każde stworzenie znajdujące się na obszarze w turze pułapki musi spróbować wykonać nową {@dc 15} Rzut obronny na zręczność, aby uniknąć 11 ({@damage 2d10}) obrażenia sieczne, gdy ostrza przecinają je.",
-            "Sukces {@dc 15} Test zręczności z {@item Thieves' Tools|PHB} (lub podobny) może wyłączyć tę pułapkę, wchodząc w interakcję z mechanizmem znajdującym się wewnątrz dołu pod obszarem 5.",
+            "Następnie podłoga jest {@quickref difficult terrain||3}. Wszelkie stworzenia na podłodze w momencie pojawienia się włóczni muszą wykonać rzut obronny na Zręczność {@dc 15}, otrzymując 22 ({@damage 4d10}) obrażenia kłute w przypadku niepowodzenia lub połowę mniej w przypadku sukcesu.",
+            "Następnie, przy liczbie inicjatywy wynoszącej 20 i 10 (przegrana remisu inicjatywy), ostrza wbijają się 1 stopę wyżej w kierunku sufitu. Każde stworzenie znajdujące się na obszarze w turze pułapki musi spróbować wykonać nową rzut obronny na Zręczność {@dc 15}, aby uniknąć 11 ({@damage 2d10}) obrażenia sieczne, gdy ostrza przecinają je.",
+            "Sukces test Zręczności {@dc 15} z {@item Thieves' Tools|PHB} (lub podobny) może wyłączyć tę pułapkę, wchodząc w interakcję z mechanizmem znajdującym się wewnątrz dołu pod obszarem 5.",
             "Ścieżkę można przełamać przez obszar, atakując drzewce włóczni na dowolnym obszarze o długości 5 stóp (KP 12, 12 punktów wytrzymałości)."
           ],
           "id": "02b"
@@ -2049,7 +2049,7 @@
           "name": "Klatka",
           "page": 7,
           "entries": [
-            "Pułapka nie ma wpływu na przestrzeń pod podium. Do klatki otaczającej podium można dostać się przez zamkniętą bramę naprzeciwko wejścia. Postać może otworzyć zamek, jeśli zakończy się sukcesem {@dc 20} Zręczność ({@item Thieves' Tools|PHB}) sprawdzać."
+            "Pułapka nie ma wpływu na przestrzeń pod podium. Do klatki otaczającej podium można dostać się przez zamkniętą bramę naprzeciwko wejścia. Postać może otworzyć zamek, jeśli zakończy się sukcesem w teście Zręczności {@dc 20} ({@item Thieves' Tools|PHB}) sprawdzać."
           ],
           "id": "02c"
         }
@@ -2063,9 +2063,9 @@
       "entries": [
         "Pułapka ta aktywuje się, gdy zostanie uruchomiona którakolwiek z płyt dociskowych w tym obszarze lub w dole pod obszarem 5. Po aktywacji pułapka działa przez 3 rundy lub do momentu wyłączenia, w zależności od tego, co nastąpi wcześniej.",
         "Po aktywacji długie włócznie pokryte mieczowymi ostrzami natychmiast przebijają się przez płytki podłogowe od dołu, wbijając się w powietrze na wysokość prawie 6 cali pod dziwnymi kątami. (Włócznie są przymocowane do metalowego stojaka pod podłogą; stojak ten wznosi się coraz wyżej z każdą rundą, aż ostrza w końcu osiągną sufit, czyli maksymalny limit pułapki.)",
-        "Następnie podłoga jest {@quickref difficult terrain||3}. Wszelkie stworzenia na podłodze w momencie pojawienia się włóczni muszą wykonać {@dc 15} rzut obronny na Zręczność, otrzymując 22 ({@damage 4d10}) obrażeń kłutych w przypadku niepowodzenia lub połowę mniej w przypadku sukcesu.",
-        "Następnie, przy liczbie inicjatywy wynoszącej 20 i 10 (przegrana remisu inicjatywy), ostrza wbijają się 1 stopę wyżej w kierunku sufitu. Każde stworzenie znajdujące się na obszarze w turze pułapki musi spróbować wykonać nową {@dc 15} Rzut obronny na zręczność, aby uniknąć 11 ({@damage 2d10}) obrażenia sieczne, gdy ostrza przecinają je.",
-        "Sukces {@dc 15} Test zręczności z {@item Thieves' Tools|PHB} (lub podobny) może wyłączyć tę pułapkę, wchodząc w interakcję z mechanizmem znajdującym się wewnątrz dołu pod obszarem 5.",
+        "Następnie podłoga jest {@quickref difficult terrain||3}. Wszelkie stworzenia na podłodze w momencie pojawienia się włóczni muszą wykonać rzut obronny na Zręczność {@dc 15}, otrzymując 22 ({@damage 4d10}) obrażenia kłute w przypadku niepowodzenia lub połowę mniej w przypadku sukcesu.",
+        "Następnie, przy liczbie inicjatywy wynoszącej 20 i 10 (przegrana remisu inicjatywy), ostrza wbijają się 1 stopę wyżej w kierunku sufitu. Każde stworzenie znajdujące się na obszarze w turze pułapki musi spróbować wykonać nową rzut obronny na Zręczność {@dc 15}, aby uniknąć 11 ({@damage 2d10}) obrażenia sieczne, gdy ostrza przecinają je.",
+        "Sukces test Zręczności {@dc 15} z {@item Thieves' Tools|PHB} (lub podobny) może wyłączyć tę pułapkę, wchodząc w interakcję z mechanizmem znajdującym się wewnątrz dołu pod obszarem 5.",
         "Ścieżkę można przełamać przez obszar, atakując drzewce włóczni na dowolnym obszarze o długości 5 stóp (KP 12, 12 punktów wytrzymałości)."
       ],
       "id": "02b"
@@ -2075,7 +2075,7 @@
       "name": "Klatka",
       "page": 7,
       "entries": [
-        "Pułapka nie ma wpływu na przestrzeń pod podium. Do klatki otaczającej podium można dostać się przez zamkniętą bramę naprzeciwko wejścia. Postać może otworzyć zamek, jeśli zakończy się sukcesem {@dc 20} Zręczność ({@item Thieves' Tools|PHB}) sprawdzać."
+        "Pułapka nie ma wpływu na przestrzeń pod podium. Do klatki otaczającej podium można dostać się przez zamkniętą bramę naprzeciwko wejścia. Postać może otworzyć zamek, jeśli zakończy się sukcesem w teście Zręczności {@dc 20} ({@item Thieves' Tools|PHB}) sprawdzać."
       ],
       "id": "02c"
     },
@@ -2090,7 +2090,7 @@
         {
           "type": "list",
           "items": [
-            "Imię i tożsamość Sylvene jako czarodziejki \"podróżującej po płaszczyznach\".",
+            "Imię i tożsamość Sylvene jako czarodziejki \"podróżującej po planach\".",
             "\"Moja wyspa zostanie zbudowana z magicznego kamienia, który zdobyłem niedawno - półplanu mojego własnego projektu\".",
             "Zaklęcia magicznego kręgu, wiernego psa Mordenkainena i kręgu teleportacji.",
             "Przepis na gulasz ziemniaczano-porowy z szalotką i czosnkiem.",
@@ -2271,7 +2271,7 @@
           "page": 8,
           "entries": [
             "Wiele wyzwań na półplanecie pochodzi od innych intruzów - w szczególności od sojuszników Tyreusa. To, jak długo tu przebywają, zależy od tego, kiedy (i jak często) przybywają poszukiwacze przygód. Mogą to być godziny lub dni.",
-            "Pierwszym intruzem jest {@creature Morwena Veilmist|AitFR-THP}, niegdyś Czerwony Czarnoksiężnik z Thay, a obecnie porzucony wspólnik Tyreusa. Prawdopodobnie czyta wszystko, co tylko może, w schronisku (w obszarze 2). Jej celem jest nakłonienie poszukiwaczy przygód do usunięcia klucza z piwnicy (obszar 10) i zawalenia półplanu, uwalniając ją i potencjalnie utrudniając Tyreusowi.",
+            "Pierwszym intruzem jest {@creature Morwena Veilmist|AitFR-THP}, niegdyś Czerwony Czarodziej z Thay, a obecnie porzucony wspólnik Tyreusa. Prawdopodobnie czyta wszystko, co tylko może, w schronisku (w obszarze 2). Jej celem jest nakłonienie poszukiwaczy przygód do usunięcia klucza z piwnicy (obszar 10) i zawalenia półplanu, uwalniając ją i potencjalnie utrudniając Tyreusowi.",
             "Dodatkowo Tyreus zabrał ze sobą stronnika na półplan, na wypadek gdyby był potrzebny do walki w jego imieniu. Zostawił go tutaj, kiedy odchodził. To jest {@creature greater shadow horror|AitFR-THP} z Ravnicy. Traktuje piwnicę schronienia (obszar 10) jako swoją jaskinię i prześladuje schronienie nocą, aby chronić zwornik."
           ],
           "id": "037"
@@ -2283,7 +2283,7 @@
           "entries": [
             "Aby opuścić ten półplan, Sylvene chciała, aby odwiedzający poprosili o błogosławieństwo jednego z nich {@creature usagt|AitFR-THP} opiekunowie. Kiedyś wymagało to po prostu rozmowy z usagtem, podczas której przybierali postać kogoś z przeszłości rozmówcy i oceniali, czy Sylvene wolałaby, aby gość odleciał, czy też intruz utknął w półplanie w celu późniejszej konfrontacji.",
             "W obecnych, napiętych okolicznościach usagt chcą, jeśli to możliwe, zatrzymać poszukiwaczy przygód w pobliżu, aby poradzili sobie z ich sytuacją. Usagtowie nie są stworzeniami zaborczymi, zatem niekoniecznie sprzeciwiają się poszukiwaczom przygód opuszczającym teren ze skarbami. Opiekunowie ze smutkiem zdają sobie sprawę, że Sylvene nie wróci.",
-            "Gdy już zdobędzie ich przychylność, usagt rzuca {@spell banishment} na gości, a następnie utrzymuje koncentrację na zaklęciu przez 1 minutę, aby mieć pewność, że goście odejdą na dobre. (Usagt znają odmianę wygnania, która opcjonalnie przenosi cele do poprzedniej płaszczyzny, na której się znajdowali, więc postacie pozaplanarne mogą zostać zwrócone do Krain, a nie do płaszczyzny pochodzenia.)"
+            "Gdy już zdobędzie ich przychylność, usagt rzuca {@spell banishment} na gości, a następnie utrzymuje koncentrację na zaklęciu przez 1 minutę, aby mieć pewność, że goście odejdą na dobre. (Usagt znają odmianę wygnania, która opcjonalnie przenosi cele do poprzedniego planu, na którym się znajdowali, więc postacie pozaplanarne mogą zostać zwrócone do Krain, a nie do planu pochodzenia.)"
           ],
           "id": "038"
         },
@@ -2292,7 +2292,7 @@
           "name": "Zawalenie się półplanu",
           "page": 9,
           "entries": [
-            "Jeśli w półplanie nie pozostanie nikt, kto jest dostrojony do jego zwornika, półplan zapadnie się w ciągu 10 ({@dice 1d10 + 5}) minut. Morze ogarnia wyspę i stopniowo rozpływa się w nicość. Stworzenia pozostające w półplanie w ostatniej minucie zawalenia się zostają w magiczny sposób przetransportowane z powrotem do płaszczyzny, z której przybyły. Przedmioty takie jak skarby, książki i meble znajdujące się nadal w półplanie najprawdopodobniej zaginęły lub zostały zniszczone.",
+            "Jeśli w półplanie nie pozostanie nikt, kto jest dostrojony do jego zwornika, półplan zapadnie się w ciągu 10 ({@dice 1d10 + 5}) minut. Morze ogarnia wyspę i stopniowo rozpływa się w nicość. Stworzenia pozostające w półplanie w ostatniej minucie zawalenia się zostają w magiczny sposób przetransportowane z powrotem do planu, z którego przybyły. Przedmioty takie jak skarby, książki i meble znajdujące się nadal w półplanie najprawdopodobniej zaginęły lub zostały zniszczone.",
             "Usunięcie zwornika z półplanu również powoduje jego zawalenie. Po usunięciu z półplanu moc kamienia kluczowego rozprasza się i zostaje utracona na zawsze."
           ],
           "id": "039"
@@ -2466,7 +2466,7 @@
       "page": 8,
       "entries": [
         "Wiele wyzwań na półplanecie pochodzi od innych intruzów - w szczególności od sojuszników Tyreusa. To, jak długo tu przebywają, zależy od tego, kiedy (i jak często) przybywają poszukiwacze przygód. Mogą to być godziny lub dni.",
-        "Pierwszym intruzem jest {@creature Morwena Veilmist|AitFR-THP}, niegdyś Czerwony Czarnoksiężnik z Thay, a obecnie porzucony wspólnik Tyreusa. Prawdopodobnie czyta wszystko, co tylko może, w schronisku (w obszarze 2). Jej celem jest nakłonienie poszukiwaczy przygód do usunięcia klucza z piwnicy (obszar 10) i zawalenia półplanu, uwalniając ją i potencjalnie utrudniając Tyreusowi.",
+        "Pierwszym intruzem jest {@creature Morwena Veilmist|AitFR-THP}, niegdyś Czerwony Czarodziej z Thay, a obecnie porzucony wspólnik Tyreusa. Prawdopodobnie czyta wszystko, co tylko może, w schronisku (w obszarze 2). Jej celem jest nakłonienie poszukiwaczy przygód do usunięcia klucza z piwnicy (obszar 10) i zawalenia półplanu, uwalniając ją i potencjalnie utrudniając Tyreusowi.",
         "Dodatkowo Tyreus zabrał ze sobą stronnika na półplan, na wypadek gdyby był potrzebny do walki w jego imieniu. Zostawił go tutaj, kiedy odchodził. To jest {@creature greater shadow horror|AitFR-THP} z Ravnicy. Traktuje piwnicę schronienia (obszar 10) jako swoją jaskinię i prześladuje schronienie nocą, aby chronić zwornik."
       ],
       "id": "037"
@@ -2478,7 +2478,7 @@
       "entries": [
         "Aby opuścić ten półplan, Sylvene chciała, aby odwiedzający poprosili o błogosławieństwo jednego z nich {@creature usagt|AitFR-THP} opiekunowie. Kiedyś wymagało to po prostu rozmowy z usagtem, podczas której przybierali postać kogoś z przeszłości rozmówcy i oceniali, czy Sylvene wolałaby, aby gość odleciał, czy też intruz utknął w półplanie w celu późniejszej konfrontacji.",
         "W obecnych, napiętych okolicznościach usagt chcą, jeśli to możliwe, zatrzymać poszukiwaczy przygód w pobliżu, aby poradzili sobie z ich sytuacją. Usagtowie nie są stworzeniami zaborczymi, zatem niekoniecznie sprzeciwiają się poszukiwaczom przygód opuszczającym teren ze skarbami. Opiekunowie ze smutkiem zdają sobie sprawę, że Sylvene nie wróci.",
-        "Gdy już zdobędzie ich przychylność, usagt rzuca {@spell banishment} na gości, a następnie utrzymuje koncentrację na zaklęciu przez 1 minutę, aby mieć pewność, że goście odejdą na dobre. (Usagt znają odmianę wygnania, która opcjonalnie przenosi cele do poprzedniej płaszczyzny, na której się znajdowali, więc postacie pozaplanarne mogą zostać zwrócone do Krain, a nie do płaszczyzny pochodzenia.)"
+        "Gdy już zdobędzie ich przychylność, usagt rzuca {@spell banishment} na gości, a następnie utrzymuje koncentrację na zaklęciu przez 1 minutę, aby mieć pewność, że goście odejdą na dobre. (Usagt znają odmianę wygnania, która opcjonalnie przenosi cele do poprzedniego planu, na którym się znajdowali, więc postacie pozaplanarne mogą zostać zwrócone do Krain, a nie do planu pochodzenia.)"
       ],
       "id": "038"
     },
@@ -2487,7 +2487,7 @@
       "name": "Zawalenie się półplanu",
       "page": 9,
       "entries": [
-        "Jeśli w półplanie nie pozostanie nikt, kto jest dostrojony do jego zwornika, półplan zapadnie się w ciągu 10 ({@dice 1d10 + 5}) minut. Morze ogarnia wyspę i stopniowo rozpływa się w nicość. Stworzenia pozostające w półplanie w ostatniej minucie zawalenia się zostają w magiczny sposób przetransportowane z powrotem do płaszczyzny, z której przybyły. Przedmioty takie jak skarby, książki i meble znajdujące się nadal w półplanie najprawdopodobniej zaginęły lub zostały zniszczone.",
+        "Jeśli w półplanie nie pozostanie nikt, kto jest dostrojony do jego zwornika, półplan zapadnie się w ciągu 10 ({@dice 1d10 + 5}) minut. Morze ogarnia wyspę i stopniowo rozpływa się w nicość. Stworzenia pozostające w półplanie w ostatniej minucie zawalenia się zostają w magiczny sposób przetransportowane z powrotem do planu, z którego przybyły. Przedmioty takie jak skarby, książki i meble znajdujące się nadal w półplanie najprawdopodobniej zaginęły lub zostały zniszczone.",
         "Usunięcie zwornika z półplanu również powoduje jego zawalenie. Po usunięciu z półplanu moc kamienia kluczowego rozprasza się i zostaje utracona na zawsze."
       ],
       "id": "039"
@@ -2707,7 +2707,7 @@
                   "name": "Podłogi i sufity",
                   "page": 10,
                   "entries": [
-                    "Każdy pokój ma 3-metrowy sufit z odsłoniętymi drewnianymi krokwiami i wzorzystym tynkiem. Podłogi zdobią szerokie płytki łupkowe i obfite, luksusowe dywany."
+                    "Każdy pokój ma 10-stopowy sufit z odsłoniętymi drewnianymi krokwiami i wzorzystym tynkiem. Podłogi zdobią szerokie płytki łupkowe i obfite, luksusowe dywany."
                   ],
                   "id": "03d"
                 },
@@ -2761,7 +2761,7 @@
               "name": "Podłogi i sufity",
               "page": 10,
               "entries": [
-                "Każdy pokój ma 3-metrowy sufit z odsłoniętymi drewnianymi krokwiami i wzorzystym tynkiem. Podłogi zdobią szerokie płytki łupkowe i obfite, luksusowe dywany."
+                "Każdy pokój ma 10-stopowy sufit z odsłoniętymi drewnianymi krokwiami i wzorzystym tynkiem. Podłogi zdobią szerokie płytki łupkowe i obfite, luksusowe dywany."
               ],
               "id": "03d"
             },
@@ -2809,7 +2809,7 @@
           "name": "Podłogi i sufity",
           "page": 10,
           "entries": [
-            "Każdy pokój ma 3-metrowy sufit z odsłoniętymi drewnianymi krokwiami i wzorzystym tynkiem. Podłogi zdobią szerokie płytki łupkowe i obfite, luksusowe dywany."
+            "Każdy pokój ma 10-stopowy sufit z odsłoniętymi drewnianymi krokwiami i wzorzystym tynkiem. Podłogi zdobią szerokie płytki łupkowe i obfite, luksusowe dywany."
           ],
           "id": "03d"
         },
@@ -2848,7 +2848,7 @@
       "name": "Podłogi i sufity",
       "page": 10,
       "entries": [
-        "Każdy pokój ma 3-metrowy sufit z odsłoniętymi drewnianymi krokwiami i wzorzystym tynkiem. Podłogi zdobią szerokie płytki łupkowe i obfite, luksusowe dywany."
+        "Każdy pokój ma 10-stopowy sufit z odsłoniętymi drewnianymi krokwiami i wzorzystym tynkiem. Podłogi zdobią szerokie płytki łupkowe i obfite, luksusowe dywany."
       ],
       "id": "03d"
     },
@@ -2916,8 +2916,8 @@
           ],
           "id": "045"
         },
-        "Wypowiedzenie właściwych słów poleceń w promieniu 30 stóp od posągu jelenia aktywuje magię posągu i natychmiast rzuca czar {@spell Mordenkainen's faithful hound} skupione wokół posągu. Wiernego psa nie można wyczarować ponownie przed upływem 8 godzin. Słowa rozkazu brzmią: \"Chodź tutaj, Kolendro\".",
-        "Morwena nie zna słów rozkazu, ale rzuciła {@spell detect magic} jako rytuał w tej okolicy, żeby wiedziała, że ​​posąg jest magiczny."
+        "Wypowiedzenie właściwych słów poleceń w promieniu 30 stóp od posągu jelenia aktywuje magię posągu i natychmiast rzuca zaklęcie {@spell Mordenkainen's faithful hound} skupione wokół posągu. Wiernego psa nie można wyczarować ponownie przed upływem 8 godzin. Słowa rozkazu brzmią: \"Chodź tutaj, Kolendro\".",
+        "Morwena nie zna słów rozkazu, ale rzuciła {@spell detect magic} jako rytuał w tej okolicy, żeby wiedziała, że posąg jest magiczny."
       ],
       "id": "043"
     },
@@ -2934,7 +2934,7 @@
           "id": "047"
         },
         "Pomieszczenie to jest w dobrym stanie i w dużej mierze nienaruszone, ponieważ nie wzbudziło większego zainteresowania niedawnych intruzów. Na kredensach znajduje się komplet sztućców o wartości 125 sz.",
-        "Obraz przedstawia szeroki, oprawiony w ramy krajobraz zwany Kurhanem Czarodziejów, autorstwa niegdyś słynnego artysty z Waterdhavii, Saraque Skyhill, którego prace Sylvene podziwiała. Jest wart 550 gp."
+        "Obraz przedstawia szeroki, oprawiony w ramy krajobraz zwany Kurhanem Czarodziejów, autorstwa niegdyś słynnego artysty z Waterdhavii, Saraque Skyhill, którego prace Sylvene podziwiała. Jest wart 550 sz."
       ],
       "id": "046"
     },
@@ -3034,7 +3034,7 @@
           "id": "053"
         },
         "Sylvene nigdy nie zajęła się ogrodnictwem tak, jak zamierzała. W tym pokoju nic już nie rośnie.",
-        "Złoty dysk wielkości talerza, przypominający stylizowane słońce, wisi na ścianie w tym pokoju. Jest wart 250 gp."
+        "Złoty dysk wielkości talerza, przypominający stylizowane słońce, wisi na ścianie w tym pokoju. Jest wart 250 sz."
       ],
       "id": "052"
     },
@@ -3053,7 +3053,7 @@
         "Piwnica jest w dużej mierze pusta, a większość tego, co pozostało, jest wysuszona lub zgniła.",
         "{@creature greater shadow horror|AitFR-THP} czai się tutaj za dnia. W nocy woli wędrować po wyspie lub schronieniu, po drodze przechodząc przez drzwi i ściany. W godzinach świtu i zmierzchu pozostaje blisko ostoi. Jego celem jest uniemożliwienie komukolwiek, łącznie z Morweną, interakcji z kluczem, na rozkaz Tyreusa. W jego mniemaniu Morwena nie stanowi zagrożenia, chyba że zapuści się do piwnicy. (Więc ona tego nie robi.) Horror cienia zadowala się trzymaniem nowych intruzów, takich jak poszukiwacze przygód, z dala od domu - i równie chętnie ich zabija.",
         "Zwornik jest umieszczony na środku sufitu. Jest to ciemny, postrzępiony kamień ze złotymi żyłkami, ozdobiony tajemnymi runami i pieczęciami, bardzo nie na miejscu. Jest wielkości bochenka chleba i waży około 10 funtów.",
-        "Trzy butelki wzmocnionego wina z Wybrzeża Mieczy, nigdy nie otwarte, wciąż stoją wśród słomy w skrzyni w południowo-wschodnim rogu piwnicy. Każda butelka jest teraz warta 70 gp.",
+        "Trzy butelki wzmocnionego wina z Wybrzeża Mieczy, nigdy nie otwarte, wciąż stoją wśród słomy w skrzyni w południowo-wschodnim rogu piwnicy. Każda butelka jest teraz warta 70 sz.",
         {
           "type": "inset",
           "name": "Zwornik ukrytej strony",
@@ -3081,7 +3081,7 @@
       "name": "Dodatek: Potwory i magiczne przedmioty",
       "page": 12,
       "entries": [
-        "W tej sekcji szczegółowo opisano statystyki gry dotyczące kluczowych NPC, potworów i magicznych przedmiotów, które wchodzą w interakcję z poszukiwaczami przygód w tym scenariuszu.",
+        "W tej sekcji szczegółowo opisano statystyki gry dotyczące kluczowych BN, potworów i magicznych przedmiotów, które wchodzą w interakcję z poszukiwaczami przygód w tym scenariuszu.",
         {
           "type": "entries",
           "name": "Potwory",

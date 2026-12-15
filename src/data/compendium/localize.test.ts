@@ -103,7 +103,7 @@ describe('localizeEntry', () => {
         speed: '5 stóp',
         hp: '32 (5d8 + 10)',
         saves: 'Sił +2, Kon +4',
-        skills: 'Wnikliwość +3',
+        skills: 'Intuicja +3',
         weight: '65 funtów',
       },
     });
@@ -111,7 +111,7 @@ describe('localizeEntry', () => {
       speed: '5 stóp, lot 40 stóp (zawis)',
       hp: '45 (10d8)',
       saves: 'Sił +2, Kon +3',
-      skills: 'Wnikliwość +4',
+      skills: 'Intuicja +4',
       weight: '',
     });
   });

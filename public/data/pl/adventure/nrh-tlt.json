@@ -45,7 +45,7 @@
               "page": 2,
               "entries": [
                 "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
-                "W przypadku przedwczesnej śmierci możesz poprosić pomocnego NPC (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
+                "W przypadku przedwczesnej śmierci możesz poprosić pomocnego BN (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
               ],
               "id": "003"
             }
@@ -76,7 +76,7 @@
           "page": 3,
           "entries": [
             "Daj kartę postaci (patrz \"Purple the Wizard\" poniżej) swojemu graczowi i pozwól mu zapoznać się z Purple.",
-            "Wszystkie stworzenia lub NPC wyróżnione pogrubioną czcionką posiadają bloki statystyk, które są dołączane na koniec przygody wraz ze wszelkimi magicznymi przedmiotami, które postacie mogą zdobyć.",
+            "Wszystkie stworzenia lub BN wyróżnione pogrubioną czcionką posiadają bloki statystyk, które są dołączane na koniec przygody wraz ze wszelkimi magicznymi przedmiotami, które postacie mogą zdobyć.",
             "Kiedy oboje będziecie gotowi, możecie rozpocząć sesję."
           ],
           "id": "005"
@@ -96,23 +96,23 @@
               ],
               "id": "007"
             },
-            "Fioletowy zna ten posąg. Filomena Mądra była jednym z czarodziejów założycieli Akademii Pryzmatu. Wysoki na 2,5 metra posąg Filomeny znajduje się na cichej, zalesionej polanie na terenie kampusu, około pięciu minut spacerem od gabinetu Purple.",
+            "Fioletowy zna ten posąg. Filomena Mądra była jednym z czarodziejów założycieli Akademii Pryzmatu. Wysoki na 8 stóp posąg Filomeny znajduje się na cichej, zalesionej polanie na terenie kampusu, około pięciu minut spacerem od gabinetu Purple.",
             {
               "type": "entries",
               "name": "Spotkanie z panem Honeycuttem",
               "page": 3,
               "entries": [
-                "Elegancki pan w garniturze i okularach w rogowych oprawkach czeka na Purple przy posągu. Mężczyzna gestem wskazuje Purple, aby podeszła i usiadła na ławce. Mężczyzna jest {@creature Mr. Honeycutt|NRH-TCMC}, Magister Towarzystwa Lorekeeperów. Błaga o zrozumienie Purple i zachowanie całkowitej tajemnicy, rozwijając a {@item spell scroll} z {@spell silence} i rzuca zaklęcie. Pan Honeycutt wypił wcześniej eliksir {@spell telepathy}, a następnie wypowiada w głowie Purple następujące słowa:",
+                "Elegancki pan w garniturze i okularach w rogowych oprawkach czeka na Purple przy posągu. Mężczyzna gestem wskazuje Purple, aby podeszła i usiadła na ławce. Mężczyzna jest {@creature Mr. Honeycutt|NRH-TCMC}, Magister Towarzystwa Lorekeeperów. Błaga o zrozumienie Purple i zachowanie całkowitej tajemnicy, rozwijając {@item spell scroll} z {@spell silence} i rzuca zaklęcie. Pan Honeycutt wypił wcześniej eliksir {@spell telepathy}, a następnie wypowiada w głowie Purple następujące słowa:",
                 {
                   "type": "insetReadaloud",
                   "page": 3,
                   "entries": [
-                    "Wybaczcie środki ostrożności, ale zawsze są słuchy. Nazywam się pan Honeycutt i należę do Towarzystwa Lorekeeperów. Być może o nas nie słyszeliście, ale obserwowaliśmy Was i teraz desperacko potrzebujemy Waszej pomocy."
+                    "Wybaczcie środki ostrożności, ale zawsze są słuchy. Nazywam się pan Honeycutt i należę do Towarzystwa Lorekeeperów. Być może o nas nie słyszeliście, ale obserwowaliśmy was i teraz desperacko potrzebujemy waszej pomocy."
                   ],
                   "id": "009"
                 },
-                "Z sukcesem {@dc 12} Inteligencja ({@skill Arcana}) sprawdź, Purple słyszała legendę o tajnym stowarzyszeniu czarodziejów i likantropów, którzy przysięgli bronić magii Harmonii przed wszelkiego rodzaju wrogami. Po nieudanym teście Purple wie tylko, że stowarzyszenie jest tajnym stowarzyszeniem, którego celem jest dobro Harmonii.",
-                "Pan Honeycutt wyjaśnia, że ​​musi znaleźć Fioletowy Klejnot, magiczny kamień, który jego zdaniem może pomóc Towarzystwu Strażników Wiedzy w znalezieniu przyczyny utraty kolorów. Przybył do Purple, aby poprosić ich o pomoc w rozwikłaniu zagadki. Honeycutt sięga do swojej skórzanej torby i wyciąga kawałek wypolerowanego bursztynu z wyrytymi runami. Pan Honeycutt mówi, że ten kawałek bursztynu jest kluczem do znalezienia Fioletowego Klejnotu, ale nikt w Towarzystwie Lorekeeperów nie wie, jak go rozszyfrować. Jeśli Fioletowy pomoże rozszyfrować bursztynowy kamień i odzyskać Fioletowy Klejnot, Strażnicy Wiedzy i cała Harmonia będą na zawsze jego dłużnikami. Pan Honeycutt jest również skłonny dorzucić za kłopot sakiewkę zawierającą 25 sztuk złota.",
+                "Z sukcesem w teście Inteligencji ({@skill Arcana}) {@dc 12}, Purple słyszała legendę o tajnym stowarzyszeniu czarodziejów i likantropów, którzy przysięgli bronić magii Harmonii przed wszelkiego rodzaju wrogami. Po nieudanym teście Purple wie tylko, że stowarzyszenie jest tajnym stowarzyszeniem, którego celem jest dobro Harmonii.",
+                "Pan Honeycutt wyjaśnia, że musi znaleźć Fioletowy Klejnot, magiczny kamień, który jego zdaniem może pomóc Towarzystwu Strażników Wiedzy w znalezieniu przyczyny utraty kolorów. Przybył do Purple, aby poprosić ich o pomoc w rozwikłaniu zagadki. Honeycutt sięga do swojej skórzanej torby i wyciąga kawałek wypolerowanego bursztynu z wyrytymi runami. Pan Honeycutt mówi, że ten kawałek bursztynu jest kluczem do znalezienia Fioletowego Klejnotu, ale nikt w Towarzystwie Lorekeeperów nie wie, jak go rozszyfrować. Jeśli Fioletowy pomoże rozszyfrować bursztynowy kamień i odzyskać Fioletowy Klejnot, Strażnicy Wiedzy i cała Harmonia będą na zawsze jego dłużnikami. Pan Honeycutt jest również skłonny dorzucić za kłopot sakiewkę zawierającą 25 sztuk złota.",
                 "Pan Honeycutt prosi Fioletowego, aby zostawił dla niego notatkę w tawernie, gdy znajdą Klejnot, a on spotka się z nimi pod pomnikiem Filomeny Mądrej w ciągu godziny.",
                 {
                   "type": "entries",
@@ -131,7 +131,7 @@
               "name": "Odszyfrowanie Run",
               "page": 4,
               "entries": [
-                "Podczas studiów Purple natknął się na kilka ksiąg zawierających takie runy. Z dwoma udanymi {@dc 14} Inteligencja ({@skill Arcana}) sprawdza, Purple może znaleźć książki w bibliotece Prism Academy. Jeśli Fioletowy poprosi o pomoc bibliotekarza, przeprowadza kontrolę z korzyścią. Po dwóch niepowodzeniach Fioletowy nadal znajduje książki, ale udaje mu się narobić hałasu lub w inny sposób wywołać dezaprobujący wzrok bibliotekarza.",
+                "Podczas studiów Purple natknął się na kilka ksiąg zawierających takie runy. Z dwoma udanymi test Inteligencji ({@skill Arcana}) {@dc 14}, Purple może znaleźć książki w bibliotece Prism Academy. Jeśli Fioletowy poprosi o pomoc bibliotekarza, przeprowadza kontrolę z przewagą. Po dwóch niepowodzeniach Fioletowy nadal znajduje książki, ale udaje mu się narobić hałasu lub w inny sposób wywołać dezaprobujący wzrok bibliotekarza.",
                 "Po przetłumaczeniu runy na bursztynie mówią dwie rzeczy. Jedna to ciąg liczb: 12, 2, 6, 9, 24 i 36. Pozostałe runy to wiersz:",
                 {
                   "type": "insetReadaloud",
@@ -154,11 +154,11 @@
                 {
                   "type": "list",
                   "items": [
-                    "Przekonaj dyrektora Gustavę (zgodne z prawem dobro, człowiek, {@creature archmage}), aby umożliwić Fioletowemu otwarcie Kwiatowych Drzwi i wejście do krypty. Fioletowy musi odnieść sukces {@dc 17} Charyzma ({@skill Persuasion}) lub - stosując bardziej czarodziejski argument - ​​sukces {@dc 17} Inteligencja ({@skill Arcana}) sprawdź, czy przekonałeś dyrektora.",
+                    "Przekonaj dyrektora Gustavę (zgodne z prawem dobro, człowiek, {@creature archmage}), aby umożliwić Fioletowemu otwarcie Kwiatowych Drzwi i wejście do krypty. Fioletowy musi wykonać udany test Charyzmy ({@skill Persuasion}) {@dc 17} lub - stosując bardziej czarodziejski argument - sukces w teście Inteligencji ({@skill Arcana}) {@dc 17}, czy przekonałeś dyrektora.",
                     "Wkradnij się za pomocą {@item amber runestone|NRH-TLT}. Jeśli Fioletowy dostroi się do kamienia, może świecić światłem słonecznym na Kwiatowe Drzwi. Spowoduje to odkrycie szeregu świecących cyfr od 1 do 50, które znajdują się pośrodku każdego kwiatka na drzwiach. Naciśnięcie cyfr w sekwencji zapisanej na kamieniu (12, 2, 6, 9, 24 i 36) otwiera magiczny zamek. Nieprawidłowa sekwencja uruchamia alarm, który przywołuje dyrektora Gustavę, który pojawia się natychmiast."
                   ]
                 },
-                "Jeśli Twój gracz wymyśli inny sprytny sposób na dostanie się do krypty, skorzystaj z niego!",
+                "Jeśli twój gracz wymyśli inny sprytny sposób na dostanie się do krypty, skorzystaj z niego!",
                 "Po otwarciu drzwi Purple widzi kamienne schody prowadzące w ciemność na głębokość 30 stóp."
               ],
               "id": "00d"
@@ -431,7 +431,7 @@
               "name": "H1. Drzwi do krypty",
               "page": 4,
               "entries": [
-                "Kamienne schody prowadzą do korytarza zakończonego zamkniętymi żelaznymi drzwiami. Drzwi mają KP 15, 100 punktów wytrzymałości oraz odporność na trucizny i obrażenia psychiczne.",
+                "Kamienne schody prowadzą do korytarza zakończonego zamkniętymi żelaznymi drzwiami. Drzwi mają KP 15, 100 punktów wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne.",
                 "Na drzwiach widnieje zagadka:",
                 {
                   "type": "insetReadaloud",
@@ -442,7 +442,7 @@
                   "id": "010"
                 },
                 "Fioletowy zauważa idealny kwadrat czegoś, co wygląda jak brud na drzwiach. Nie można go czyścić ręcznie, tylko za pomocą {@spell prestidigitation} zaklęcie.",
-                "Po oczyszczeniu brudu ukazuje się mały przycisk. Ponownie, przycisku nie można nacisnąć inaczej niż przez a {@spell mage hand} zaklęcie.",
+                "Po oczyszczeniu brudu ukazuje się mały przycisk. Ponownie, przycisku nie można nacisnąć inaczej niż przez {@spell mage hand} zaklęcie.",
                 "Po naciśnięciu przycisku zamienia się w trybik, który zaczyna się obracać. Można go zatrzymać jedynie poprzez namierzenie go za pomocą {@spell ray of frost} zaklęcie.",
                 "Gdy trybik zamarznie, drzwiczki odblokowują się ze słyszalnym kliknięciem. Na drzwiach pojawiają się wyrzeźbione usta, które mówią: \"Wejdź\".",
                 "Jeśli twój gracz będzie zbyt sfrustrowany zagadką, usta mogą pojawić się wcześniej i dać Fioletowym kilka wskazówek."
@@ -454,7 +454,7 @@
               "name": "H2. Krypta Herolda",
               "page": 5,
               "entries": [
-                "To kamienne pomieszczenie jest świętym miejscem oddającym cześć dyrektorom Akademii Prism. Ściany tej 50-metrowej sali są wyłożone wnękami, z których każda mieści grób byłego dyrektora. Krypta jest dobrze utrzymana; mosiężne okucia są wypolerowane, a podłogi świeżo umyte.",
+                "To kamienne pomieszczenie jest świętym miejscem oddającym cześć dyrektorom Akademii Prism. Ściany tej 50-stopowej sali są wyłożone wnękami, z których każda mieści grób byłego dyrektora. Krypta jest dobrze utrzymana; mosiężne okucia są wypolerowane, a podłogi świeżo umyte.",
                 "Kiedy wejdzie Fioletowy, przeczytaj lub sparafrazuj następujące słowa:",
                 {
                   "type": "insetReadaloud",
@@ -470,7 +470,7 @@
                   "page": 5,
                   "entries": [
                     "Chociaż grobowce są kuszące, nie są przeznaczone dla Fioletowych do plądrowania. Purple słyszała historie opowiadane w Akademii Prism, że grobowce są chronione śmiercionośnymi zaklęciami rzucanymi przez arcymagów wysokiego szczebla. Niektórzy wykładowcy twierdzą, że cała krypta jest niebezpieczną miną-pułapką i dlatego jest surowo niedostępna.",
-                    "Pomimo tego ostrzeżenia, Twój gracz może chcieć porzucić przyzwoitość społeczną i spróbować splądrować grobowce. Jeśli tak się stanie, pozwól grobowcowi się bronić - co najprawdopodobniej zakończy się spektakularną śmiercią Purple (patrz \"TPK: Total Party Kill\" powyżej)."
+                    "Pomimo tego ostrzeżenia, twój gracz może chcieć porzucić przyzwoitość społeczną i spróbować splądrować grobowce. Jeśli tak się stanie, pozwól grobowcowi się bronić - co najprawdopodobniej zakończy się spektakularną śmiercią Purple (patrz \"TPK: Total Party Kill\" powyżej)."
                   ],
                   "id": "013"
                 },
@@ -483,8 +483,8 @@
                       "name": "Glify Strażnicze",
                       "page": 5,
                       "entries": [
-                        "Każda krypta jest zapieczętowana glifem ochronnym i tylko dyrektor Gustava zna hasła dezaktywujące glify. Aby wykryć totemy, Fioletowy musi pomyślnie przejść test {@dc 17} Inteligencji ({@skill Investigation}) lub rzucić magię wykrywania.",
-                        "Próba włamania się do grobowca aktywuje glif. Po uruchomieniu glif wybucha magiczną energią w sferze o promieniu 20 stóp, której środkiem jest glif. Kula rozprzestrzenia się po rogach. Każde stworzenie na danym obszarze musi wykonać {@dc 17} Rzut obronny na zręczność. Stworzenie otrzymuje 45 ({@damage 10d8}) obrażenia od piorunów przy nieudanym rzucie obronnym lub o połowę mniejsze przy udanym rzucie obronnym.",
+                        "Każda krypta jest zapieczętowana glifem ochronnym i tylko dyrektor Gustava zna hasła dezaktywujące glify. Aby wykryć totemy, Fioletowy musi pomyślnie przejść test Inteligencji ({@skill Investigation}) {@dc 17} lub rzucić magię wykrywania.",
+                        "Próba włamania się do grobowca aktywuje glif. Po uruchomieniu glif wybucha magiczną energią w sferze o promieniu 20 stóp, której środkiem jest glif. Kula rozprzestrzenia się po rogach. Każde stworzenie na danym obszarze musi wykonać rzut obronny na Zręczność {@dc 17}. Stworzenie otrzymuje 45 ({@damage 10d8}) obrażeń od gromu przy nieudanym rzucie obronnym lub o połowę mniejsze przy udanym rzucie obronnym.",
                         "Aktywacja glifu zaalarmuje także dyrektora Gustavę, który pojawia się rundę później poprzez zaklęcie teleportacji."
                       ],
                       "id": "015"
@@ -526,7 +526,7 @@
                       "entries": [
                         "Jeśli bursztynowy kamień runiczny zostanie użyty do oświetlenia światłem słonecznym czaszki wyrzeźbionej na grobowcu, czaszka zaświeci, stanie się trójwymiarowa i unosi się przed Fioletem.",
                         "Runy wyryte na bursztynowym kamieniu (patrz \"Rozszyfrowanie run\" powyżej) nakazują Fioletowemu uklęknąć i pochylić głowę po obróceniu czaszki na bok. Spowoduje to wystrzelenie błyskawicy nad głową Fioletowego, otwierając sekretne drzwi do obszaru H3.",
-                        "Jeśli Fioletowy klęczy i odwraca czaszkę, ale nie pochyla głowy, błyskawica leci w stronę Fioletowego linią o długości 30 metrów i szerokości 5 stóp. Każde stworzenie w linii musi wykonać a {@dc 17} Rzut obronny na zręczność, biorąc 35 ({@damage 10d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie."
+                        "Jeśli Fioletowy klęczy i odwraca czaszkę, ale nie pochyla głowy, błyskawica leci w stronę Fioletowego linią o długości 100 stóp i szerokości 5 stóp. Każde stworzenie w linii musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 35 ({@damage 10d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie."
                       ],
                       "id": "019"
                     },
@@ -548,7 +548,7 @@
                   "name": "D. Profesor Waziti",
                   "page": 6,
                   "entries": [
-                    "W grobowcu tym znajduje się płaskorzeźba czarnoksiężnika trzymającego rękę na kuli ziemskiej. Słowa: \"Otworzył drzwi do kosmosu\". są wypisane na grobie.",
+                    "W grobowcu tym znajduje się płaskorzeźba czarodzieja trzymającego rękę na kuli ziemskiej. Słowa: \"Otworzył drzwi do kosmosu\". są wypisane na grobie.",
                     "Wewnątrz grobowca znajdują się zwłoki profesora Waziti w jego szatach Akademii Prism."
                   ],
                   "id": "01b"
@@ -558,7 +558,7 @@
                   "name": "E. Profesor Aleksandra",
                   "page": 6,
                   "entries": [
-                    "W grobowcu tym znajduje się płaskorzeźba przedstawiająca pulchnego czarodzieja otoczonego zwierzętami hodowlanymi i magicznymi stworzeniami. Słowa \"Była {@skill Nature}tajemnica i magia, która stała się ciałem\" są wyryte na grobie.",
+                    "W grobowcu tym znajduje się płaskorzeźba przedstawiająca pulchnego czarodzieja otoczonego zwierzętami hodowlanymi i magicznymi stworzeniami. Słowa \"Była {@skill Nature} tajemnica i magia, która stała się ciałem\" są wyryte na grobie.",
                     "Wewnątrz grobowca znajdują się zwłoki profesor Alexandry w jej szatach Akademii Prism."
                   ],
                   "id": "01c"
@@ -568,7 +568,7 @@
                   "name": "F. Profesor Althea",
                   "page": 6,
                   "entries": [
-                    "W tym grobowcu znajduje się płaskorzeźba czarnoksiężnika o intensywnym wyrazie, otoczona wieńcem ognia. Na grobie wyryto słowa \"Ta, która rzuciła ogień\".",
+                    "W tym grobowcu znajduje się płaskorzeźba czarodzieja o intensywnym wyrazie, otoczona wieńcem ognia. Na grobie wyryto słowa \"Ta, która rzuciła ogień\".",
                     "Wewnątrz grobowca znajdują się zwłoki profesor Althei w jej szatach Akademii Prism. Jej szkielet nosi {@item necklace of fireballs}."
                   ],
                   "id": "01d"
@@ -637,7 +637,7 @@
               "entries": [
                 "Jeśli wszystko pójdzie dobrze, Fioletowy zostawia w tawernie notatkę dla pana Honeycutta, po czym wraca do posągu Filomeny Mądrej, aby spotkać się z panem Honeycuttem i dać mu Fioletowy Klejnot.",
                 "Pan Honeycutt jest wdzięczny za zwrot Fioletowego Klejnotu. Chce usłyszeć, jak Fioletowy odszyfrował runy i znalazł klejnot, cały czas robiąc notatki w swoim czarnym notatniku.",
-                "W nagrodę daje Purple a {@item bag of tricks, rust||rdzawy worek sztuczek} i pyta, czy Purple dołączy do Towarzystwa Lorekeeperów i pomoże dowiedzieć się, jak przywrócić kolor Harmonii."
+                "W nagrodę daje Purple {@item bag of tricks, rust||rdzawy worek sztuczek} i pyta, czy Purple dołączy do Towarzystwa Lorekeeperów i pomoże dowiedzieć się, jak przywrócić kolor Harmonii."
               ],
               "id": "024"
             }
@@ -707,7 +707,7 @@
           "page": 2,
           "entries": [
             "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
-            "W przypadku przedwczesnej śmierci możesz poprosić pomocnego NPC (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
+            "W przypadku przedwczesnej śmierci możesz poprosić pomocnego BN (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
           ],
           "id": "003"
         }
@@ -720,7 +720,7 @@
       "page": 2,
       "entries": [
         "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
-        "W przypadku przedwczesnej śmierci możesz poprosić pomocnego NPC (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
+        "W przypadku przedwczesnej śmierci możesz poprosić pomocnego BN (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
       ],
       "id": "003"
     },
@@ -748,7 +748,7 @@
       "page": 3,
       "entries": [
         "Daj kartę postaci (patrz \"Purple the Wizard\" poniżej) swojemu graczowi i pozwól mu zapoznać się z Purple.",
-        "Wszystkie stworzenia lub NPC wyróżnione pogrubioną czcionką posiadają bloki statystyk, które są dołączane na koniec przygody wraz ze wszelkimi magicznymi przedmiotami, które postacie mogą zdobyć.",
+        "Wszystkie stworzenia lub BN wyróżnione pogrubioną czcionką posiadają bloki statystyk, które są dołączane na koniec przygody wraz ze wszelkimi magicznymi przedmiotami, które postacie mogą zdobyć.",
         "Kiedy oboje będziecie gotowi, możecie rozpocząć sesję."
       ],
       "id": "005"
@@ -768,23 +768,23 @@
           ],
           "id": "007"
         },
-        "Fioletowy zna ten posąg. Filomena Mądra była jednym z czarodziejów założycieli Akademii Pryzmatu. Wysoki na 2,5 metra posąg Filomeny znajduje się na cichej, zalesionej polanie na terenie kampusu, około pięciu minut spacerem od gabinetu Purple.",
+        "Fioletowy zna ten posąg. Filomena Mądra była jednym z czarodziejów założycieli Akademii Pryzmatu. Wysoki na 8 stóp posąg Filomeny znajduje się na cichej, zalesionej polanie na terenie kampusu, około pięciu minut spacerem od gabinetu Purple.",
         {
           "type": "entries",
           "name": "Spotkanie z panem Honeycuttem",
           "page": 3,
           "entries": [
-            "Elegancki pan w garniturze i okularach w rogowych oprawkach czeka na Purple przy posągu. Mężczyzna gestem wskazuje Purple, aby podeszła i usiadła na ławce. Mężczyzna jest {@creature Mr. Honeycutt|NRH-TCMC}, Magister Towarzystwa Lorekeeperów. Błaga o zrozumienie Purple i zachowanie całkowitej tajemnicy, rozwijając a {@item spell scroll} z {@spell silence} i rzuca zaklęcie. Pan Honeycutt wypił wcześniej eliksir {@spell telepathy}, a następnie wypowiada w głowie Purple następujące słowa:",
+            "Elegancki pan w garniturze i okularach w rogowych oprawkach czeka na Purple przy posągu. Mężczyzna gestem wskazuje Purple, aby podeszła i usiadła na ławce. Mężczyzna jest {@creature Mr. Honeycutt|NRH-TCMC}, Magister Towarzystwa Lorekeeperów. Błaga o zrozumienie Purple i zachowanie całkowitej tajemnicy, rozwijając {@item spell scroll} z {@spell silence} i rzuca zaklęcie. Pan Honeycutt wypił wcześniej eliksir {@spell telepathy}, a następnie wypowiada w głowie Purple następujące słowa:",
             {
               "type": "insetReadaloud",
               "page": 3,
               "entries": [
-                "Wybaczcie środki ostrożności, ale zawsze są słuchy. Nazywam się pan Honeycutt i należę do Towarzystwa Lorekeeperów. Być może o nas nie słyszeliście, ale obserwowaliśmy Was i teraz desperacko potrzebujemy Waszej pomocy."
+                "Wybaczcie środki ostrożności, ale zawsze są słuchy. Nazywam się pan Honeycutt i należę do Towarzystwa Lorekeeperów. Być może o nas nie słyszeliście, ale obserwowaliśmy was i teraz desperacko potrzebujemy waszej pomocy."
               ],
               "id": "009"
             },
-            "Z sukcesem {@dc 12} Inteligencja ({@skill Arcana}) sprawdź, Purple słyszała legendę o tajnym stowarzyszeniu czarodziejów i likantropów, którzy przysięgli bronić magii Harmonii przed wszelkiego rodzaju wrogami. Po nieudanym teście Purple wie tylko, że stowarzyszenie jest tajnym stowarzyszeniem, którego celem jest dobro Harmonii.",
-            "Pan Honeycutt wyjaśnia, że ​​musi znaleźć Fioletowy Klejnot, magiczny kamień, który jego zdaniem może pomóc Towarzystwu Strażników Wiedzy w znalezieniu przyczyny utraty kolorów. Przybył do Purple, aby poprosić ich o pomoc w rozwikłaniu zagadki. Honeycutt sięga do swojej skórzanej torby i wyciąga kawałek wypolerowanego bursztynu z wyrytymi runami. Pan Honeycutt mówi, że ten kawałek bursztynu jest kluczem do znalezienia Fioletowego Klejnotu, ale nikt w Towarzystwie Lorekeeperów nie wie, jak go rozszyfrować. Jeśli Fioletowy pomoże rozszyfrować bursztynowy kamień i odzyskać Fioletowy Klejnot, Strażnicy Wiedzy i cała Harmonia będą na zawsze jego dłużnikami. Pan Honeycutt jest również skłonny dorzucić za kłopot sakiewkę zawierającą 25 sztuk złota.",
+            "Z sukcesem w teście Inteligencji ({@skill Arcana}) {@dc 12}, Purple słyszała legendę o tajnym stowarzyszeniu czarodziejów i likantropów, którzy przysięgli bronić magii Harmonii przed wszelkiego rodzaju wrogami. Po nieudanym teście Purple wie tylko, że stowarzyszenie jest tajnym stowarzyszeniem, którego celem jest dobro Harmonii.",
+            "Pan Honeycutt wyjaśnia, że musi znaleźć Fioletowy Klejnot, magiczny kamień, który jego zdaniem może pomóc Towarzystwu Strażników Wiedzy w znalezieniu przyczyny utraty kolorów. Przybył do Purple, aby poprosić ich o pomoc w rozwikłaniu zagadki. Honeycutt sięga do swojej skórzanej torby i wyciąga kawałek wypolerowanego bursztynu z wyrytymi runami. Pan Honeycutt mówi, że ten kawałek bursztynu jest kluczem do znalezienia Fioletowego Klejnotu, ale nikt w Towarzystwie Lorekeeperów nie wie, jak go rozszyfrować. Jeśli Fioletowy pomoże rozszyfrować bursztynowy kamień i odzyskać Fioletowy Klejnot, Strażnicy Wiedzy i cała Harmonia będą na zawsze jego dłużnikami. Pan Honeycutt jest również skłonny dorzucić za kłopot sakiewkę zawierającą 25 sztuk złota.",
             "Pan Honeycutt prosi Fioletowego, aby zostawił dla niego notatkę w tawernie, gdy znajdą Klejnot, a on spotka się z nimi pod pomnikiem Filomeny Mądrej w ciągu godziny.",
             {
               "type": "entries",
@@ -803,7 +803,7 @@
           "name": "Odszyfrowanie Run",
           "page": 4,
           "entries": [
-            "Podczas studiów Purple natknął się na kilka ksiąg zawierających takie runy. Z dwoma udanymi {@dc 14} Inteligencja ({@skill Arcana}) sprawdza, Purple może znaleźć książki w bibliotece Prism Academy. Jeśli Fioletowy poprosi o pomoc bibliotekarza, przeprowadza kontrolę z korzyścią. Po dwóch niepowodzeniach Fioletowy nadal znajduje książki, ale udaje mu się narobić hałasu lub w inny sposób wywołać dezaprobujący wzrok bibliotekarza.",
+            "Podczas studiów Purple natknął się na kilka ksiąg zawierających takie runy. Z dwoma udanymi test Inteligencji ({@skill Arcana}) {@dc 14}, Purple może znaleźć książki w bibliotece Prism Academy. Jeśli Fioletowy poprosi o pomoc bibliotekarza, przeprowadza kontrolę z przewagą. Po dwóch niepowodzeniach Fioletowy nadal znajduje książki, ale udaje mu się narobić hałasu lub w inny sposób wywołać dezaprobujący wzrok bibliotekarza.",
             "Po przetłumaczeniu runy na bursztynie mówią dwie rzeczy. Jedna to ciąg liczb: 12, 2, 6, 9, 24 i 36. Pozostałe runy to wiersz:",
             {
               "type": "insetReadaloud",
@@ -826,11 +826,11 @@
             {
               "type": "list",
               "items": [
-                "Przekonaj dyrektora Gustavę (zgodne z prawem dobro, człowiek, {@creature archmage}), aby umożliwić Fioletowemu otwarcie Kwiatowych Drzwi i wejście do krypty. Fioletowy musi odnieść sukces {@dc 17} Charyzma ({@skill Persuasion}) lub - stosując bardziej czarodziejski argument - ​​sukces {@dc 17} Inteligencja ({@skill Arcana}) sprawdź, czy przekonałeś dyrektora.",
+                "Przekonaj dyrektora Gustavę (zgodne z prawem dobro, człowiek, {@creature archmage}), aby umożliwić Fioletowemu otwarcie Kwiatowych Drzwi i wejście do krypty. Fioletowy musi wykonać udany test Charyzmy ({@skill Persuasion}) {@dc 17} lub - stosując bardziej czarodziejski argument - sukces w teście Inteligencji ({@skill Arcana}) {@dc 17}, czy przekonałeś dyrektora.",
                 "Wkradnij się za pomocą {@item amber runestone|NRH-TLT}. Jeśli Fioletowy dostroi się do kamienia, może świecić światłem słonecznym na Kwiatowe Drzwi. Spowoduje to odkrycie szeregu świecących cyfr od 1 do 50, które znajdują się pośrodku każdego kwiatka na drzwiach. Naciśnięcie cyfr w sekwencji zapisanej na kamieniu (12, 2, 6, 9, 24 i 36) otwiera magiczny zamek. Nieprawidłowa sekwencja uruchamia alarm, który przywołuje dyrektora Gustavę, który pojawia się natychmiast."
               ]
             },
-            "Jeśli Twój gracz wymyśli inny sprytny sposób na dostanie się do krypty, skorzystaj z niego!",
+            "Jeśli twój gracz wymyśli inny sprytny sposób na dostanie się do krypty, skorzystaj z niego!",
             "Po otwarciu drzwi Purple widzi kamienne schody prowadzące w ciemność na głębokość 30 stóp."
           ],
           "id": "00d"
@@ -843,17 +843,17 @@
       "name": "Spotkanie z panem Honeycuttem",
       "page": 3,
       "entries": [
-        "Elegancki pan w garniturze i okularach w rogowych oprawkach czeka na Purple przy posągu. Mężczyzna gestem wskazuje Purple, aby podeszła i usiadła na ławce. Mężczyzna jest {@creature Mr. Honeycutt|NRH-TCMC}, Magister Towarzystwa Lorekeeperów. Błaga o zrozumienie Purple i zachowanie całkowitej tajemnicy, rozwijając a {@item spell scroll} z {@spell silence} i rzuca zaklęcie. Pan Honeycutt wypił wcześniej eliksir {@spell telepathy}, a następnie wypowiada w głowie Purple następujące słowa:",
+        "Elegancki pan w garniturze i okularach w rogowych oprawkach czeka na Purple przy posągu. Mężczyzna gestem wskazuje Purple, aby podeszła i usiadła na ławce. Mężczyzna jest {@creature Mr. Honeycutt|NRH-TCMC}, Magister Towarzystwa Lorekeeperów. Błaga o zrozumienie Purple i zachowanie całkowitej tajemnicy, rozwijając {@item spell scroll} z {@spell silence} i rzuca zaklęcie. Pan Honeycutt wypił wcześniej eliksir {@spell telepathy}, a następnie wypowiada w głowie Purple następujące słowa:",
         {
           "type": "insetReadaloud",
           "page": 3,
           "entries": [
-            "Wybaczcie środki ostrożności, ale zawsze są słuchy. Nazywam się pan Honeycutt i należę do Towarzystwa Lorekeeperów. Być może o nas nie słyszeliście, ale obserwowaliśmy Was i teraz desperacko potrzebujemy Waszej pomocy."
+            "Wybaczcie środki ostrożności, ale zawsze są słuchy. Nazywam się pan Honeycutt i należę do Towarzystwa Lorekeeperów. Być może o nas nie słyszeliście, ale obserwowaliśmy was i teraz desperacko potrzebujemy waszej pomocy."
           ],
           "id": "009"
         },
-        "Z sukcesem {@dc 12} Inteligencja ({@skill Arcana}) sprawdź, Purple słyszała legendę o tajnym stowarzyszeniu czarodziejów i likantropów, którzy przysięgli bronić magii Harmonii przed wszelkiego rodzaju wrogami. Po nieudanym teście Purple wie tylko, że stowarzyszenie jest tajnym stowarzyszeniem, którego celem jest dobro Harmonii.",
-        "Pan Honeycutt wyjaśnia, że ​​musi znaleźć Fioletowy Klejnot, magiczny kamień, który jego zdaniem może pomóc Towarzystwu Strażników Wiedzy w znalezieniu przyczyny utraty kolorów. Przybył do Purple, aby poprosić ich o pomoc w rozwikłaniu zagadki. Honeycutt sięga do swojej skórzanej torby i wyciąga kawałek wypolerowanego bursztynu z wyrytymi runami. Pan Honeycutt mówi, że ten kawałek bursztynu jest kluczem do znalezienia Fioletowego Klejnotu, ale nikt w Towarzystwie Lorekeeperów nie wie, jak go rozszyfrować. Jeśli Fioletowy pomoże rozszyfrować bursztynowy kamień i odzyskać Fioletowy Klejnot, Strażnicy Wiedzy i cała Harmonia będą na zawsze jego dłużnikami. Pan Honeycutt jest również skłonny dorzucić za kłopot sakiewkę zawierającą 25 sztuk złota.",
+        "Z sukcesem w teście Inteligencji ({@skill Arcana}) {@dc 12}, Purple słyszała legendę o tajnym stowarzyszeniu czarodziejów i likantropów, którzy przysięgli bronić magii Harmonii przed wszelkiego rodzaju wrogami. Po nieudanym teście Purple wie tylko, że stowarzyszenie jest tajnym stowarzyszeniem, którego celem jest dobro Harmonii.",
+        "Pan Honeycutt wyjaśnia, że musi znaleźć Fioletowy Klejnot, magiczny kamień, który jego zdaniem może pomóc Towarzystwu Strażników Wiedzy w znalezieniu przyczyny utraty kolorów. Przybył do Purple, aby poprosić ich o pomoc w rozwikłaniu zagadki. Honeycutt sięga do swojej skórzanej torby i wyciąga kawałek wypolerowanego bursztynu z wyrytymi runami. Pan Honeycutt mówi, że ten kawałek bursztynu jest kluczem do znalezienia Fioletowego Klejnotu, ale nikt w Towarzystwie Lorekeeperów nie wie, jak go rozszyfrować. Jeśli Fioletowy pomoże rozszyfrować bursztynowy kamień i odzyskać Fioletowy Klejnot, Strażnicy Wiedzy i cała Harmonia będą na zawsze jego dłużnikami. Pan Honeycutt jest również skłonny dorzucić za kłopot sakiewkę zawierającą 25 sztuk złota.",
         "Pan Honeycutt prosi Fioletowego, aby zostawił dla niego notatkę w tawernie, gdy znajdą Klejnot, a on spotka się z nimi pod pomnikiem Filomeny Mądrej w ciągu godziny.",
         {
           "type": "entries",
@@ -881,7 +881,7 @@
       "name": "Odszyfrowanie Run",
       "page": 4,
       "entries": [
-        "Podczas studiów Purple natknął się na kilka ksiąg zawierających takie runy. Z dwoma udanymi {@dc 14} Inteligencja ({@skill Arcana}) sprawdza, Purple może znaleźć książki w bibliotece Prism Academy. Jeśli Fioletowy poprosi o pomoc bibliotekarza, przeprowadza kontrolę z korzyścią. Po dwóch niepowodzeniach Fioletowy nadal znajduje książki, ale udaje mu się narobić hałasu lub w inny sposób wywołać dezaprobujący wzrok bibliotekarza.",
+        "Podczas studiów Purple natknął się na kilka ksiąg zawierających takie runy. Z dwoma udanymi test Inteligencji ({@skill Arcana}) {@dc 14}, Purple może znaleźć książki w bibliotece Prism Academy. Jeśli Fioletowy poprosi o pomoc bibliotekarza, przeprowadza kontrolę z przewagą. Po dwóch niepowodzeniach Fioletowy nadal znajduje książki, ale udaje mu się narobić hałasu lub w inny sposób wywołać dezaprobujący wzrok bibliotekarza.",
         "Po przetłumaczeniu runy na bursztynie mówią dwie rzeczy. Jedna to ciąg liczb: 12, 2, 6, 9, 24 i 36. Pozostałe runy to wiersz:",
         {
           "type": "insetReadaloud",
@@ -904,11 +904,11 @@
         {
           "type": "list",
           "items": [
-            "Przekonaj dyrektora Gustavę (zgodne z prawem dobro, człowiek, {@creature archmage}), aby umożliwić Fioletowemu otwarcie Kwiatowych Drzwi i wejście do krypty. Fioletowy musi odnieść sukces {@dc 17} Charyzma ({@skill Persuasion}) lub - stosując bardziej czarodziejski argument - ​​sukces {@dc 17} Inteligencja ({@skill Arcana}) sprawdź, czy przekonałeś dyrektora.",
+            "Przekonaj dyrektora Gustavę (zgodne z prawem dobro, człowiek, {@creature archmage}), aby umożliwić Fioletowemu otwarcie Kwiatowych Drzwi i wejście do krypty. Fioletowy musi wykonać udany test Charyzmy ({@skill Persuasion}) {@dc 17} lub - stosując bardziej czarodziejski argument - sukces w teście Inteligencji ({@skill Arcana}) {@dc 17}, czy przekonałeś dyrektora.",
             "Wkradnij się za pomocą {@item amber runestone|NRH-TLT}. Jeśli Fioletowy dostroi się do kamienia, może świecić światłem słonecznym na Kwiatowe Drzwi. Spowoduje to odkrycie szeregu świecących cyfr od 1 do 50, które znajdują się pośrodku każdego kwiatka na drzwiach. Naciśnięcie cyfr w sekwencji zapisanej na kamieniu (12, 2, 6, 9, 24 i 36) otwiera magiczny zamek. Nieprawidłowa sekwencja uruchamia alarm, który przywołuje dyrektora Gustavę, który pojawia się natychmiast."
           ]
         },
-        "Jeśli Twój gracz wymyśli inny sprytny sposób na dostanie się do krypty, skorzystaj z niego!",
+        "Jeśli twój gracz wymyśli inny sprytny sposób na dostanie się do krypty, skorzystaj z niego!",
         "Po otwarciu drzwi Purple widzi kamienne schody prowadzące w ciemność na głębokość 30 stóp."
       ],
       "id": "00d"
@@ -1178,7 +1178,7 @@
           "name": "H1. Drzwi do krypty",
           "page": 4,
           "entries": [
-            "Kamienne schody prowadzą do korytarza zakończonego zamkniętymi żelaznymi drzwiami. Drzwi mają KP 15, 100 punktów wytrzymałości oraz odporność na trucizny i obrażenia psychiczne.",
+            "Kamienne schody prowadzą do korytarza zakończonego zamkniętymi żelaznymi drzwiami. Drzwi mają KP 15, 100 punktów wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne.",
             "Na drzwiach widnieje zagadka:",
             {
               "type": "insetReadaloud",
@@ -1189,7 +1189,7 @@
               "id": "010"
             },
             "Fioletowy zauważa idealny kwadrat czegoś, co wygląda jak brud na drzwiach. Nie można go czyścić ręcznie, tylko za pomocą {@spell prestidigitation} zaklęcie.",
-            "Po oczyszczeniu brudu ukazuje się mały przycisk. Ponownie, przycisku nie można nacisnąć inaczej niż przez a {@spell mage hand} zaklęcie.",
+            "Po oczyszczeniu brudu ukazuje się mały przycisk. Ponownie, przycisku nie można nacisnąć inaczej niż przez {@spell mage hand} zaklęcie.",
             "Po naciśnięciu przycisku zamienia się w trybik, który zaczyna się obracać. Można go zatrzymać jedynie poprzez namierzenie go za pomocą {@spell ray of frost} zaklęcie.",
             "Gdy trybik zamarznie, drzwiczki odblokowują się ze słyszalnym kliknięciem. Na drzwiach pojawiają się wyrzeźbione usta, które mówią: \"Wejdź\".",
             "Jeśli twój gracz będzie zbyt sfrustrowany zagadką, usta mogą pojawić się wcześniej i dać Fioletowym kilka wskazówek."
@@ -1201,7 +1201,7 @@
           "name": "H2. Krypta Herolda",
           "page": 5,
           "entries": [
-            "To kamienne pomieszczenie jest świętym miejscem oddającym cześć dyrektorom Akademii Prism. Ściany tej 50-metrowej sali są wyłożone wnękami, z których każda mieści grób byłego dyrektora. Krypta jest dobrze utrzymana; mosiężne okucia są wypolerowane, a podłogi świeżo umyte.",
+            "To kamienne pomieszczenie jest świętym miejscem oddającym cześć dyrektorom Akademii Prism. Ściany tej 50-stopowej sali są wyłożone wnękami, z których każda mieści grób byłego dyrektora. Krypta jest dobrze utrzymana; mosiężne okucia są wypolerowane, a podłogi świeżo umyte.",
             "Kiedy wejdzie Fioletowy, przeczytaj lub sparafrazuj następujące słowa:",
             {
               "type": "insetReadaloud",
@@ -1217,7 +1217,7 @@
               "page": 5,
               "entries": [
                 "Chociaż grobowce są kuszące, nie są przeznaczone dla Fioletowych do plądrowania. Purple słyszała historie opowiadane w Akademii Prism, że grobowce są chronione śmiercionośnymi zaklęciami rzucanymi przez arcymagów wysokiego szczebla. Niektórzy wykładowcy twierdzą, że cała krypta jest niebezpieczną miną-pułapką i dlatego jest surowo niedostępna.",
-                "Pomimo tego ostrzeżenia, Twój gracz może chcieć porzucić przyzwoitość społeczną i spróbować splądrować grobowce. Jeśli tak się stanie, pozwól grobowcowi się bronić - co najprawdopodobniej zakończy się spektakularną śmiercią Purple (patrz \"TPK: Total Party Kill\" powyżej)."
+                "Pomimo tego ostrzeżenia, twój gracz może chcieć porzucić przyzwoitość społeczną i spróbować splądrować grobowce. Jeśli tak się stanie, pozwól grobowcowi się bronić - co najprawdopodobniej zakończy się spektakularną śmiercią Purple (patrz \"TPK: Total Party Kill\" powyżej)."
               ],
               "id": "013"
             },
@@ -1230,8 +1230,8 @@
                   "name": "Glify Strażnicze",
                   "page": 5,
                   "entries": [
-                    "Każda krypta jest zapieczętowana glifem ochronnym i tylko dyrektor Gustava zna hasła dezaktywujące glify. Aby wykryć totemy, Fioletowy musi pomyślnie przejść test {@dc 17} Inteligencji ({@skill Investigation}) lub rzucić magię wykrywania.",
-                    "Próba włamania się do grobowca aktywuje glif. Po uruchomieniu glif wybucha magiczną energią w sferze o promieniu 20 stóp, której środkiem jest glif. Kula rozprzestrzenia się po rogach. Każde stworzenie na danym obszarze musi wykonać {@dc 17} Rzut obronny na zręczność. Stworzenie otrzymuje 45 ({@damage 10d8}) obrażenia od piorunów przy nieudanym rzucie obronnym lub o połowę mniejsze przy udanym rzucie obronnym.",
+                    "Każda krypta jest zapieczętowana glifem ochronnym i tylko dyrektor Gustava zna hasła dezaktywujące glify. Aby wykryć totemy, Fioletowy musi pomyślnie przejść test Inteligencji ({@skill Investigation}) {@dc 17} lub rzucić magię wykrywania.",
+                    "Próba włamania się do grobowca aktywuje glif. Po uruchomieniu glif wybucha magiczną energią w sferze o promieniu 20 stóp, której środkiem jest glif. Kula rozprzestrzenia się po rogach. Każde stworzenie na danym obszarze musi wykonać rzut obronny na Zręczność {@dc 17}. Stworzenie otrzymuje 45 ({@damage 10d8}) obrażeń od gromu przy nieudanym rzucie obronnym lub o połowę mniejsze przy udanym rzucie obronnym.",
                     "Aktywacja glifu zaalarmuje także dyrektora Gustavę, który pojawia się rundę później poprzez zaklęcie teleportacji."
                   ],
                   "id": "015"
@@ -1273,7 +1273,7 @@
                   "entries": [
                     "Jeśli bursztynowy kamień runiczny zostanie użyty do oświetlenia światłem słonecznym czaszki wyrzeźbionej na grobowcu, czaszka zaświeci, stanie się trójwymiarowa i unosi się przed Fioletem.",
                     "Runy wyryte na bursztynowym kamieniu (patrz \"Rozszyfrowanie run\" powyżej) nakazują Fioletowemu uklęknąć i pochylić głowę po obróceniu czaszki na bok. Spowoduje to wystrzelenie błyskawicy nad głową Fioletowego, otwierając sekretne drzwi do obszaru H3.",
-                    "Jeśli Fioletowy klęczy i odwraca czaszkę, ale nie pochyla głowy, błyskawica leci w stronę Fioletowego linią o długości 30 metrów i szerokości 5 stóp. Każde stworzenie w linii musi wykonać a {@dc 17} Rzut obronny na zręczność, biorąc 35 ({@damage 10d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie."
+                    "Jeśli Fioletowy klęczy i odwraca czaszkę, ale nie pochyla głowy, błyskawica leci w stronę Fioletowego linią o długości 100 stóp i szerokości 5 stóp. Każde stworzenie w linii musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 35 ({@damage 10d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie."
                   ],
                   "id": "019"
                 },
@@ -1295,7 +1295,7 @@
               "name": "D. Profesor Waziti",
               "page": 6,
               "entries": [
-                "W grobowcu tym znajduje się płaskorzeźba czarnoksiężnika trzymającego rękę na kuli ziemskiej. Słowa: \"Otworzył drzwi do kosmosu\". są wypisane na grobie.",
+                "W grobowcu tym znajduje się płaskorzeźba czarodzieja trzymającego rękę na kuli ziemskiej. Słowa: \"Otworzył drzwi do kosmosu\". są wypisane na grobie.",
                 "Wewnątrz grobowca znajdują się zwłoki profesora Waziti w jego szatach Akademii Prism."
               ],
               "id": "01b"
@@ -1305,7 +1305,7 @@
               "name": "E. Profesor Aleksandra",
               "page": 6,
               "entries": [
-                "W grobowcu tym znajduje się płaskorzeźba przedstawiająca pulchnego czarodzieja otoczonego zwierzętami hodowlanymi i magicznymi stworzeniami. Słowa \"Była {@skill Nature}tajemnica i magia, która stała się ciałem\" są wyryte na grobie.",
+                "W grobowcu tym znajduje się płaskorzeźba przedstawiająca pulchnego czarodzieja otoczonego zwierzętami hodowlanymi i magicznymi stworzeniami. Słowa \"Była {@skill Nature} tajemnica i magia, która stała się ciałem\" są wyryte na grobie.",
                 "Wewnątrz grobowca znajdują się zwłoki profesor Alexandry w jej szatach Akademii Prism."
               ],
               "id": "01c"
@@ -1315,7 +1315,7 @@
               "name": "F. Profesor Althea",
               "page": 6,
               "entries": [
-                "W tym grobowcu znajduje się płaskorzeźba czarnoksiężnika o intensywnym wyrazie, otoczona wieńcem ognia. Na grobie wyryto słowa \"Ta, która rzuciła ogień\".",
+                "W tym grobowcu znajduje się płaskorzeźba czarodzieja o intensywnym wyrazie, otoczona wieńcem ognia. Na grobie wyryto słowa \"Ta, która rzuciła ogień\".",
                 "Wewnątrz grobowca znajdują się zwłoki profesor Althei w jej szatach Akademii Prism. Jej szkielet nosi {@item necklace of fireballs}."
               ],
               "id": "01d"
@@ -1384,7 +1384,7 @@
           "entries": [
             "Jeśli wszystko pójdzie dobrze, Fioletowy zostawia w tawernie notatkę dla pana Honeycutta, po czym wraca do posągu Filomeny Mądrej, aby spotkać się z panem Honeycuttem i dać mu Fioletowy Klejnot.",
             "Pan Honeycutt jest wdzięczny za zwrot Fioletowego Klejnotu. Chce usłyszeć, jak Fioletowy odszyfrował runy i znalazł klejnot, cały czas robiąc notatki w swoim czarnym notatniku.",
-            "W nagrodę daje Purple a {@item bag of tricks, rust||rdzawy worek sztuczek} i pyta, czy Purple dołączy do Towarzystwa Lorekeeperów i pomoże dowiedzieć się, jak przywrócić kolor Harmonii."
+            "W nagrodę daje Purple {@item bag of tricks, rust||rdzawy worek sztuczek} i pyta, czy Purple dołączy do Towarzystwa Lorekeeperów i pomoże dowiedzieć się, jak przywrócić kolor Harmonii."
           ],
           "id": "024"
         }
@@ -1396,7 +1396,7 @@
       "name": "H1. Drzwi do krypty",
       "page": 4,
       "entries": [
-        "Kamienne schody prowadzą do korytarza zakończonego zamkniętymi żelaznymi drzwiami. Drzwi mają KP 15, 100 punktów wytrzymałości oraz odporność na trucizny i obrażenia psychiczne.",
+        "Kamienne schody prowadzą do korytarza zakończonego zamkniętymi żelaznymi drzwiami. Drzwi mają KP 15, 100 punktów wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne.",
         "Na drzwiach widnieje zagadka:",
         {
           "type": "insetReadaloud",
@@ -1407,7 +1407,7 @@
           "id": "010"
         },
         "Fioletowy zauważa idealny kwadrat czegoś, co wygląda jak brud na drzwiach. Nie można go czyścić ręcznie, tylko za pomocą {@spell prestidigitation} zaklęcie.",
-        "Po oczyszczeniu brudu ukazuje się mały przycisk. Ponownie, przycisku nie można nacisnąć inaczej niż przez a {@spell mage hand} zaklęcie.",
+        "Po oczyszczeniu brudu ukazuje się mały przycisk. Ponownie, przycisku nie można nacisnąć inaczej niż przez {@spell mage hand} zaklęcie.",
         "Po naciśnięciu przycisku zamienia się w trybik, który zaczyna się obracać. Można go zatrzymać jedynie poprzez namierzenie go za pomocą {@spell ray of frost} zaklęcie.",
         "Gdy trybik zamarznie, drzwiczki odblokowują się ze słyszalnym kliknięciem. Na drzwiach pojawiają się wyrzeźbione usta, które mówią: \"Wejdź\".",
         "Jeśli twój gracz będzie zbyt sfrustrowany zagadką, usta mogą pojawić się wcześniej i dać Fioletowym kilka wskazówek."
@@ -1419,7 +1419,7 @@
       "name": "H2. Krypta Herolda",
       "page": 5,
       "entries": [
-        "To kamienne pomieszczenie jest świętym miejscem oddającym cześć dyrektorom Akademii Prism. Ściany tej 50-metrowej sali są wyłożone wnękami, z których każda mieści grób byłego dyrektora. Krypta jest dobrze utrzymana; mosiężne okucia są wypolerowane, a podłogi świeżo umyte.",
+        "To kamienne pomieszczenie jest świętym miejscem oddającym cześć dyrektorom Akademii Prism. Ściany tej 50-stopowej sali są wyłożone wnękami, z których każda mieści grób byłego dyrektora. Krypta jest dobrze utrzymana; mosiężne okucia są wypolerowane, a podłogi świeżo umyte.",
         "Kiedy wejdzie Fioletowy, przeczytaj lub sparafrazuj następujące słowa:",
         {
           "type": "insetReadaloud",
@@ -1435,7 +1435,7 @@
           "page": 5,
           "entries": [
             "Chociaż grobowce są kuszące, nie są przeznaczone dla Fioletowych do plądrowania. Purple słyszała historie opowiadane w Akademii Prism, że grobowce są chronione śmiercionośnymi zaklęciami rzucanymi przez arcymagów wysokiego szczebla. Niektórzy wykładowcy twierdzą, że cała krypta jest niebezpieczną miną-pułapką i dlatego jest surowo niedostępna.",
-            "Pomimo tego ostrzeżenia, Twój gracz może chcieć porzucić przyzwoitość społeczną i spróbować splądrować grobowce. Jeśli tak się stanie, pozwól grobowcowi się bronić - co najprawdopodobniej zakończy się spektakularną śmiercią Purple (patrz \"TPK: Total Party Kill\" powyżej)."
+            "Pomimo tego ostrzeżenia, twój gracz może chcieć porzucić przyzwoitość społeczną i spróbować splądrować grobowce. Jeśli tak się stanie, pozwól grobowcowi się bronić - co najprawdopodobniej zakończy się spektakularną śmiercią Purple (patrz \"TPK: Total Party Kill\" powyżej)."
           ],
           "id": "013"
         },
@@ -1448,8 +1448,8 @@
               "name": "Glify Strażnicze",
               "page": 5,
               "entries": [
-                "Każda krypta jest zapieczętowana glifem ochronnym i tylko dyrektor Gustava zna hasła dezaktywujące glify. Aby wykryć totemy, Fioletowy musi pomyślnie przejść test {@dc 17} Inteligencji ({@skill Investigation}) lub rzucić magię wykrywania.",
-                "Próba włamania się do grobowca aktywuje glif. Po uruchomieniu glif wybucha magiczną energią w sferze o promieniu 20 stóp, której środkiem jest glif. Kula rozprzestrzenia się po rogach. Każde stworzenie na danym obszarze musi wykonać {@dc 17} Rzut obronny na zręczność. Stworzenie otrzymuje 45 ({@damage 10d8}) obrażenia od piorunów przy nieudanym rzucie obronnym lub o połowę mniejsze przy udanym rzucie obronnym.",
+                "Każda krypta jest zapieczętowana glifem ochronnym i tylko dyrektor Gustava zna hasła dezaktywujące glify. Aby wykryć totemy, Fioletowy musi pomyślnie przejść test Inteligencji ({@skill Investigation}) {@dc 17} lub rzucić magię wykrywania.",
+                "Próba włamania się do grobowca aktywuje glif. Po uruchomieniu glif wybucha magiczną energią w sferze o promieniu 20 stóp, której środkiem jest glif. Kula rozprzestrzenia się po rogach. Każde stworzenie na danym obszarze musi wykonać rzut obronny na Zręczność {@dc 17}. Stworzenie otrzymuje 45 ({@damage 10d8}) obrażeń od gromu przy nieudanym rzucie obronnym lub o połowę mniejsze przy udanym rzucie obronnym.",
                 "Aktywacja glifu zaalarmuje także dyrektora Gustavę, który pojawia się rundę później poprzez zaklęcie teleportacji."
               ],
               "id": "015"
@@ -1491,7 +1491,7 @@
               "entries": [
                 "Jeśli bursztynowy kamień runiczny zostanie użyty do oświetlenia światłem słonecznym czaszki wyrzeźbionej na grobowcu, czaszka zaświeci, stanie się trójwymiarowa i unosi się przed Fioletem.",
                 "Runy wyryte na bursztynowym kamieniu (patrz \"Rozszyfrowanie run\" powyżej) nakazują Fioletowemu uklęknąć i pochylić głowę po obróceniu czaszki na bok. Spowoduje to wystrzelenie błyskawicy nad głową Fioletowego, otwierając sekretne drzwi do obszaru H3.",
-                "Jeśli Fioletowy klęczy i odwraca czaszkę, ale nie pochyla głowy, błyskawica leci w stronę Fioletowego linią o długości 30 metrów i szerokości 5 stóp. Każde stworzenie w linii musi wykonać a {@dc 17} Rzut obronny na zręczność, biorąc 35 ({@damage 10d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie."
+                "Jeśli Fioletowy klęczy i odwraca czaszkę, ale nie pochyla głowy, błyskawica leci w stronę Fioletowego linią o długości 100 stóp i szerokości 5 stóp. Każde stworzenie w linii musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 35 ({@damage 10d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie."
               ],
               "id": "019"
             },
@@ -1513,7 +1513,7 @@
           "name": "D. Profesor Waziti",
           "page": 6,
           "entries": [
-            "W grobowcu tym znajduje się płaskorzeźba czarnoksiężnika trzymającego rękę na kuli ziemskiej. Słowa: \"Otworzył drzwi do kosmosu\". są wypisane na grobie.",
+            "W grobowcu tym znajduje się płaskorzeźba czarodzieja trzymającego rękę na kuli ziemskiej. Słowa: \"Otworzył drzwi do kosmosu\". są wypisane na grobie.",
             "Wewnątrz grobowca znajdują się zwłoki profesora Waziti w jego szatach Akademii Prism."
           ],
           "id": "01b"
@@ -1523,7 +1523,7 @@
           "name": "E. Profesor Aleksandra",
           "page": 6,
           "entries": [
-            "W grobowcu tym znajduje się płaskorzeźba przedstawiająca pulchnego czarodzieja otoczonego zwierzętami hodowlanymi i magicznymi stworzeniami. Słowa \"Była {@skill Nature}tajemnica i magia, która stała się ciałem\" są wyryte na grobie.",
+            "W grobowcu tym znajduje się płaskorzeźba przedstawiająca pulchnego czarodzieja otoczonego zwierzętami hodowlanymi i magicznymi stworzeniami. Słowa \"Była {@skill Nature} tajemnica i magia, która stała się ciałem\" są wyryte na grobie.",
             "Wewnątrz grobowca znajdują się zwłoki profesor Alexandry w jej szatach Akademii Prism."
           ],
           "id": "01c"
@@ -1533,7 +1533,7 @@
           "name": "F. Profesor Althea",
           "page": 6,
           "entries": [
-            "W tym grobowcu znajduje się płaskorzeźba czarnoksiężnika o intensywnym wyrazie, otoczona wieńcem ognia. Na grobie wyryto słowa \"Ta, która rzuciła ogień\".",
+            "W tym grobowcu znajduje się płaskorzeźba czarodzieja o intensywnym wyrazie, otoczona wieńcem ognia. Na grobie wyryto słowa \"Ta, która rzuciła ogień\".",
             "Wewnątrz grobowca znajdują się zwłoki profesor Althei w jej szatach Akademii Prism. Jej szkielet nosi {@item necklace of fireballs}."
           ],
           "id": "01d"
@@ -1559,8 +1559,8 @@
           "name": "Glify Strażnicze",
           "page": 5,
           "entries": [
-            "Każda krypta jest zapieczętowana glifem ochronnym i tylko dyrektor Gustava zna hasła dezaktywujące glify. Aby wykryć totemy, Fioletowy musi pomyślnie przejść test {@dc 17} Inteligencji ({@skill Investigation}) lub rzucić magię wykrywania.",
-            "Próba włamania się do grobowca aktywuje glif. Po uruchomieniu glif wybucha magiczną energią w sferze o promieniu 20 stóp, której środkiem jest glif. Kula rozprzestrzenia się po rogach. Każde stworzenie na danym obszarze musi wykonać {@dc 17} Rzut obronny na zręczność. Stworzenie otrzymuje 45 ({@damage 10d8}) obrażenia od piorunów przy nieudanym rzucie obronnym lub o połowę mniejsze przy udanym rzucie obronnym.",
+            "Każda krypta jest zapieczętowana glifem ochronnym i tylko dyrektor Gustava zna hasła dezaktywujące glify. Aby wykryć totemy, Fioletowy musi pomyślnie przejść test Inteligencji ({@skill Investigation}) {@dc 17} lub rzucić magię wykrywania.",
+            "Próba włamania się do grobowca aktywuje glif. Po uruchomieniu glif wybucha magiczną energią w sferze o promieniu 20 stóp, której środkiem jest glif. Kula rozprzestrzenia się po rogach. Każde stworzenie na danym obszarze musi wykonać rzut obronny na Zręczność {@dc 17}. Stworzenie otrzymuje 45 ({@damage 10d8}) obrażeń od gromu przy nieudanym rzucie obronnym lub o połowę mniejsze przy udanym rzucie obronnym.",
             "Aktywacja glifu zaalarmuje także dyrektora Gustavę, który pojawia się rundę później poprzez zaklęcie teleportacji."
           ],
           "id": "015"
@@ -1573,8 +1573,8 @@
       "name": "Glify Strażnicze",
       "page": 5,
       "entries": [
-        "Każda krypta jest zapieczętowana glifem ochronnym i tylko dyrektor Gustava zna hasła dezaktywujące glify. Aby wykryć totemy, Fioletowy musi pomyślnie przejść test {@dc 17} Inteligencji ({@skill Investigation}) lub rzucić magię wykrywania.",
-        "Próba włamania się do grobowca aktywuje glif. Po uruchomieniu glif wybucha magiczną energią w sferze o promieniu 20 stóp, której środkiem jest glif. Kula rozprzestrzenia się po rogach. Każde stworzenie na danym obszarze musi wykonać {@dc 17} Rzut obronny na zręczność. Stworzenie otrzymuje 45 ({@damage 10d8}) obrażenia od piorunów przy nieudanym rzucie obronnym lub o połowę mniejsze przy udanym rzucie obronnym.",
+        "Każda krypta jest zapieczętowana glifem ochronnym i tylko dyrektor Gustava zna hasła dezaktywujące glify. Aby wykryć totemy, Fioletowy musi pomyślnie przejść test Inteligencji ({@skill Investigation}) {@dc 17} lub rzucić magię wykrywania.",
+        "Próba włamania się do grobowca aktywuje glif. Po uruchomieniu glif wybucha magiczną energią w sferze o promieniu 20 stóp, której środkiem jest glif. Kula rozprzestrzenia się po rogach. Każde stworzenie na danym obszarze musi wykonać rzut obronny na Zręczność {@dc 17}. Stworzenie otrzymuje 45 ({@damage 10d8}) obrażeń od gromu przy nieudanym rzucie obronnym lub o połowę mniejsze przy udanym rzucie obronnym.",
         "Aktywacja glifu zaalarmuje także dyrektora Gustavę, który pojawia się rundę później poprzez zaklęcie teleportacji."
       ],
       "id": "015"
@@ -1613,7 +1613,7 @@
           "entries": [
             "Jeśli bursztynowy kamień runiczny zostanie użyty do oświetlenia światłem słonecznym czaszki wyrzeźbionej na grobowcu, czaszka zaświeci, stanie się trójwymiarowa i unosi się przed Fioletem.",
             "Runy wyryte na bursztynowym kamieniu (patrz \"Rozszyfrowanie run\" powyżej) nakazują Fioletowemu uklęknąć i pochylić głowę po obróceniu czaszki na bok. Spowoduje to wystrzelenie błyskawicy nad głową Fioletowego, otwierając sekretne drzwi do obszaru H3.",
-            "Jeśli Fioletowy klęczy i odwraca czaszkę, ale nie pochyla głowy, błyskawica leci w stronę Fioletowego linią o długości 30 metrów i szerokości 5 stóp. Każde stworzenie w linii musi wykonać a {@dc 17} Rzut obronny na zręczność, biorąc 35 ({@damage 10d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie."
+            "Jeśli Fioletowy klęczy i odwraca czaszkę, ale nie pochyla głowy, błyskawica leci w stronę Fioletowego linią o długości 100 stóp i szerokości 5 stóp. Każde stworzenie w linii musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 35 ({@damage 10d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie."
           ],
           "id": "019"
         },
@@ -1637,7 +1637,7 @@
       "entries": [
         "Jeśli bursztynowy kamień runiczny zostanie użyty do oświetlenia światłem słonecznym czaszki wyrzeźbionej na grobowcu, czaszka zaświeci, stanie się trójwymiarowa i unosi się przed Fioletem.",
         "Runy wyryte na bursztynowym kamieniu (patrz \"Rozszyfrowanie run\" powyżej) nakazują Fioletowemu uklęknąć i pochylić głowę po obróceniu czaszki na bok. Spowoduje to wystrzelenie błyskawicy nad głową Fioletowego, otwierając sekretne drzwi do obszaru H3.",
-        "Jeśli Fioletowy klęczy i odwraca czaszkę, ale nie pochyla głowy, błyskawica leci w stronę Fioletowego linią o długości 30 metrów i szerokości 5 stóp. Każde stworzenie w linii musi wykonać a {@dc 17} Rzut obronny na zręczność, biorąc 35 ({@damage 10d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie."
+        "Jeśli Fioletowy klęczy i odwraca czaszkę, ale nie pochyla głowy, błyskawica leci w stronę Fioletowego linią o długości 100 stóp i szerokości 5 stóp. Każde stworzenie w linii musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 35 ({@damage 10d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie."
       ],
       "id": "019"
     },
@@ -1656,7 +1656,7 @@
       "name": "D. Profesor Waziti",
       "page": 6,
       "entries": [
-        "W grobowcu tym znajduje się płaskorzeźba czarnoksiężnika trzymającego rękę na kuli ziemskiej. Słowa: \"Otworzył drzwi do kosmosu\". są wypisane na grobie.",
+        "W grobowcu tym znajduje się płaskorzeźba czarodzieja trzymającego rękę na kuli ziemskiej. Słowa: \"Otworzył drzwi do kosmosu\". są wypisane na grobie.",
         "Wewnątrz grobowca znajdują się zwłoki profesora Waziti w jego szatach Akademii Prism."
       ],
       "id": "01b"
@@ -1666,7 +1666,7 @@
       "name": "E. Profesor Aleksandra",
       "page": 6,
       "entries": [
-        "W grobowcu tym znajduje się płaskorzeźba przedstawiająca pulchnego czarodzieja otoczonego zwierzętami hodowlanymi i magicznymi stworzeniami. Słowa \"Była {@skill Nature}tajemnica i magia, która stała się ciałem\" są wyryte na grobie.",
+        "W grobowcu tym znajduje się płaskorzeźba przedstawiająca pulchnego czarodzieja otoczonego zwierzętami hodowlanymi i magicznymi stworzeniami. Słowa \"Była {@skill Nature} tajemnica i magia, która stała się ciałem\" są wyryte na grobie.",
         "Wewnątrz grobowca znajdują się zwłoki profesor Alexandry w jej szatach Akademii Prism."
       ],
       "id": "01c"
@@ -1676,7 +1676,7 @@
       "name": "F. Profesor Althea",
       "page": 6,
       "entries": [
-        "W tym grobowcu znajduje się płaskorzeźba czarnoksiężnika o intensywnym wyrazie, otoczona wieńcem ognia. Na grobie wyryto słowa \"Ta, która rzuciła ogień\".",
+        "W tym grobowcu znajduje się płaskorzeźba czarodzieja o intensywnym wyrazie, otoczona wieńcem ognia. Na grobie wyryto słowa \"Ta, która rzuciła ogień\".",
         "Wewnątrz grobowca znajdują się zwłoki profesor Althei w jej szatach Akademii Prism. Jej szkielet nosi {@item necklace of fireballs}."
       ],
       "id": "01d"
@@ -1766,7 +1766,7 @@
       "entries": [
         "Jeśli wszystko pójdzie dobrze, Fioletowy zostawia w tawernie notatkę dla pana Honeycutta, po czym wraca do posągu Filomeny Mądrej, aby spotkać się z panem Honeycuttem i dać mu Fioletowy Klejnot.",
         "Pan Honeycutt jest wdzięczny za zwrot Fioletowego Klejnotu. Chce usłyszeć, jak Fioletowy odszyfrował runy i znalazł klejnot, cały czas robiąc notatki w swoim czarnym notatniku.",
-        "W nagrodę daje Purple a {@item bag of tricks, rust||rdzawy worek sztuczek} i pyta, czy Purple dołączy do Towarzystwa Lorekeeperów i pomoże dowiedzieć się, jak przywrócić kolor Harmonii."
+        "W nagrodę daje Purple {@item bag of tricks, rust||rdzawy worek sztuczek} i pyta, czy Purple dołączy do Towarzystwa Lorekeeperów i pomoże dowiedzieć się, jak przywrócić kolor Harmonii."
       ],
       "id": "024"
     },

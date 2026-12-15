@@ -188,7 +188,7 @@ describe('Fumble homebrew catalog', () => {
       '{@dice d4||k4}',
     );
     expect(JSON.stringify(polish.find((item) => item.id === 'gathering'))).toContain(
-      'Sztuka Przetrwania',
+      'Sztuka przetrwania',
     );
     expect(JSON.stringify(polish.find((item) => item.id === 'gathering'))).toContain(
       'Leśne ogólne',
@@ -198,7 +198,7 @@ describe('Fumble homebrew catalog', () => {
     );
     expect(
       JSON.stringify(polish.find((item) => item.id === 'inspiration-types')),
-    ).toContain('tylko 1 punkt Heroicznej Inspiracji');
+    ).toContain('tylko 1 punkt Bohaterskiej inspiracji');
   });
 
   it('keeps classes and subclasses in the classes JSON category', () => {
@@ -512,7 +512,7 @@ describe('Fumble homebrew catalog', () => {
     );
 
     expect(items.find((item) => item.id === 'warlock-great-serpent')).toMatchObject({
-      name: 'Czarnoksiężnik Wielkiego Węża',
+      name: 'Czarownik Wielkiego Węża',
       subclassName: 'Wielki Wąż',
     });
     expect(items.find((item) => item.id === 'sorcerer-serpent-bloodline')).toMatchObject({
@@ -570,7 +570,7 @@ describe('Fumble homebrew catalog', () => {
     );
     expect(
       JSON.stringify(polish.find((item) => item.id === 'sorcerer-serpent-bloodline')),
-    ).toContain('komórek czaru');
+    ).toContain('miejsc zaklęć');
     expect(
       findList(findFeature(polishWarlock, 'Osobliwe Dary')!.entries)?.items,
     ).toHaveLength(3);

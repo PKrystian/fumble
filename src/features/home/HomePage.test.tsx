@@ -215,7 +215,7 @@ describe('HomePage', () => {
     ).toBeVisible();
     await waitFor(() => expect(mocks.loadBookTitle).toHaveBeenCalledWith('phb', 3, 'pl'));
     expect(await within(region).findByText('Czytaj dalej')).toBeVisible();
-    expect(screen.getByText('Szukaj czarów, potworów i narzędzi')).toBeVisible();
+    expect(screen.getByText('Szukaj zaklęć, potworów i narzędzi')).toBeVisible();
   });
 
   it('hides a reading position whose book is gone or cannot be loaded', async () => {

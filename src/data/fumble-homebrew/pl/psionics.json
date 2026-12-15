@@ -5,7 +5,7 @@
     "entries": [
       "{@b Czas manifestacji:} 1 akcja",
       "{@b Zasięg:} 15 stóp",
-      "{@b Czas trwania:} 24 ​​godziny"
+      "{@b Czas trwania:} 24 godziny"
     ],
     "data": {
       "name": "Dostosować",
@@ -16,13 +16,13 @@
       "entries": [
         "{@b Czas manifestacji:} 1 akcja",
         "{@b Zasięg:} 15 stóp",
-        "{@b Czas trwania:} 24 ​​godziny"
+        "{@b Czas trwania:} 24 godziny"
       ],
       "modes": [
         {
           "name": "2. krąg",
           "entries": [
-            "Wybierz maksymalnie cztery chętne stworzenia, które widzisz w zasięgu. Przez ten czas każdy cel może przetrwać bez jedzenia i wody i jest odporny na {@condition exhaustion} powodowany przez zwyczajne skutki środowiskowe lub pogodowe."
+            "Wybierz maksymalnie cztery chętne stworzenia, które widzisz w zasięgu. Przez ten czas każdy cel może przetrwać bez jedzenia i wody i jest niewrażliwy na {@condition exhaustion} powodowany przez zwyczajne skutki środowiskowe lub pogodowe."
           ]
         },
         {
@@ -100,7 +100,7 @@
             "unit": "min"
           },
           "entries": [
-            "Cel musi odnieść sukces w rzucie obronnym na Mądrość lub do początku swojej następnej tury doznać następujących efektów: jego prędkość zostaje zmniejszona o połowę, ma karę -2 do KP, ma wadę w rzutach obronnych na Zręczność i nie może używać reakcji. Dodatkowo, istota może wykonać akcję lub akcję dodatkową w swojej bieżącej turze, ale nie obie, i nie może wykonać więcej niż jednego ataku, niezależnie od cech lub magicznych przedmiotów."
+            "Cel musi zdać rzut obronny na Mądrość lub do początku swojej następnej tury doznać następujących efektów: jego prędkość zostaje zmniejszona o połowę, ma karę -2 do KP, ma utrudnienie w rzutach obronnych na Zręczność i nie może używać reakcji. Dodatkowo, istota może wykonać akcję lub akcję dodatkową w swojej bieżącej turze, ale nie obie, i nie może wykonać więcej niż jednego ataku, niezależnie od cech lub magicznych przedmiotów."
           ]
         }
       ]
@@ -209,7 +209,7 @@
             "unit": "min"
           },
           "entries": [
-            "Cel musi odnieść sukces w rzucie obronnym na Mądrość lub wykorzystać następną akcję do płaczu. Stworzenia, które nie mogą być {@condition charmed}, są odporne na ten efekt."
+            "Cel musi zdać rzut obronny na Mądrość lub wykorzystać następną akcję do płaczu. Stworzenia, które nie mogą być {@condition charmed}, są niewrażliwe na ten efekt."
           ]
         },
         {
@@ -219,7 +219,7 @@
             "unit": "min"
           },
           "entries": [
-            "Cel musi odnieść sukces w rzucie obronnym na Mądrość lub być {@condition frightened} przed tobą do początku twojej następnej tury."
+            "Cel musi zdać rzut obronny na Mądrość lub być {@condition frightened} przed tobą do początku twojej następnej tury."
           ]
         },
         {
@@ -256,7 +256,7 @@
             "unit": "min"
           },
           "entries": [
-            "Wysyłasz energię psioniczną na jedno stworzenie, które widzisz w zasięgu. Cel widzi cię w twojej najbardziej bohaterskiej formie. Na początku każdej swojej tury cel zyskuje tymczasowe punkty wytrzymałości równe twojemu modyfikatorowi zdolności manifestacji."
+            "Wysyłasz energię psioniczną na jedno stworzenie, które widzisz w zasięgu. Cel widzi cię w twojej najbardziej bohaterskiej formie. Na początku każdej swojej tury cel zyskuje tymczasowe punkty wytrzymałości równe twojemu modyfikatorowi cechy manifestacji."
           ]
         },
         {
@@ -266,7 +266,7 @@
             "unit": "min"
           },
           "entries": [
-            "Wysyłasz energię psioniczną na jedno stworzenie, które widzisz w zasięgu. Cel widzi cię w koszmarnej formie i musi odnieść sukces w rzucie obronnym na Mądrość, w przeciwnym razie stanie się twoim {@condition frightened} na pewien czas (końce rzutu obronnego na koniec tury). Konstrukty i Nieumarli są odporni na ten efekt."
+            "Wysyłasz energię psioniczną na jedno stworzenie, które widzisz w zasięgu. Cel widzi cię w koszmarnej formie i musi zdać rzut obronny na Mądrość, w przeciwnym razie stanie się twoim {@condition frightened} na pewien czas (końce rzutu obronnego na koniec tury). Konstrukty i Nieumarli są niewrażliwi na ten efekt."
           ]
         },
         {
@@ -599,7 +599,7 @@
             "unit": "min"
           },
           "entries": [
-            "Dysk o promieniu 3 metrów, wykonany z przezroczystej siły psionicznej, pojawia się pod twoimi stopami i utrzymuje się przez cały czas trwania. Dysk pozostaje wyśrodkowany pod tobą i zapewnia ci prędkość lotu 60 stóp.",
+            "Dysk o promieniu 10 stóp, wykonany z przezroczystej siły psionicznej, pojawia się pod twoimi stopami i utrzymuje się przez cały czas trwania. Dysk pozostaje wyśrodkowany pod tobą i zapewnia ci prędkość lotu 60 stóp.",
             "Kiedy manifestujesz tę moc, każde wybrane przez ciebie stworzenie i obiekt dotykający dysku może zostać przeniesione na platformę podczas jej ruchu. Dysk przechodzi nieszkodliwie przez inne stworzenia i przedmioty, dzięki czemu może przenieść te znajdujące się na nim przez tłum, wąskie przejście i tak dalej. Dysk może pomieścić do dziewięciu średnich stworzeń lub mniejszych lub większych stworzeń o tej samej wielkości.",
             "Jeśli dysk znajdzie się nad ziemią w momencie wygaśnięcia mocy, ty i wszystkie stworzenia lub obiekty na dysku zaczniecie spadać."
           ]
@@ -639,14 +639,14 @@
             "unit": "min"
           },
           "entries": [
-            "Próbujesz zmiażdżyć wroga w swoim telekinetycznym uścisku. Jedno wybrane przez ciebie duże lub mniejsze stworzenie, które widzisz w zasięgu, musi wykonać rzut obronny na Zręczność. W przypadku powodzenia cel otrzymuje obrażenia od mocy {@damage 1d6}. W przypadku niepowodzenia celem jest {@condition restrained} na czas trwania (obrona kończy się na końcu tury). Stworzenie {@condition restrained} w ten sposób otrzymuje obrażenia od mocy {@damage 1d6} na początku każdej swojej tury. Moc kończy się, jeśli cel kiedykolwiek znajdzie się poza zasięgiem mocy lub jeśli będzie miał od ciebie całkowitą osłonę."
+            "Próbujesz zmiażdżyć wroga w swoim telekinetycznym uścisku. Jedno wybrane przez ciebie duże lub mniejsze stworzenie, które widzisz w zasięgu, musi wykonać rzut obronny na Zręczność. W przypadku powodzenia cel otrzymuje obrażenia od mocy {@damage 1d6}. W przypadku niepowodzenia celem jest {@condition restrained} na czas trwania (obrona kończy się na końcu tury). Stworzenie {@condition restrained} w ten sposób otrzymuje obrażenia od mocy {@damage 1d6} na początku każdej swojej tury. Moc kończy się, jeśli cel kiedykolwiek znajdzie się poza zasięgiem mocy lub jeśli będzie miał od ciebie pełną osłonę."
           ]
         },
         {
           "name": "Wyższy krąg",
           "entries": [
             "Kiedy manifestujesz tę moc, możesz zwiększyć jej krąg o 1 lub więcej. Za każde zwiększenie o 1 obrażenia zwiększają się o {@damage 1d6}.",
-            "Dodatkowo możesz zwiększyć krąg mocy o 2, aby obrać za cel ogromne stworzenie."
+            "Dodatkowo możesz zwiększyć krąg mocy o 2, aby obrać za cel wielkie stworzenie."
           ]
         }
       ]
@@ -677,7 +677,7 @@
             "unit": "min"
           },
           "entries": [
-            "Dotykasz jednego stworzenia i pomagasz mu wejść w stan intensywnego skupienia. Przez pewien czas cel ma przewagę w testach zdolności i rzutach ataku."
+            "Dotykasz jednego stworzenia i pomagasz mu wejść w stan intensywnego skupienia. Przez pewien czas cel ma przewagę w testach cechy i rzutach ataku."
           ]
         }
       ]
@@ -753,7 +753,7 @@
         {
           "name": "6. krąg",
           "entries": [
-            "Wysyłasz rosnącą falę uderzeniową mocy telekinetycznej. Każde wybrane przez ciebie stworzenie w zasięgu musi wykonać rzut obronny na Siłę lub zostać rzucone na odległość do 30 metrów w pionie i do 30 stóp od ciebie. Każde stworzenie zostaje następnie uderzone w ziemię, otrzymując {@damage 1d6} obrażenia obuchowe przy upadku z wysokości 3 metrów i lądujące {@condition prone}."
+            "Wysyłasz rosnącą falę uderzeniową mocy telekinetycznej. Każde wybrane przez ciebie stworzenie w zasięgu musi wykonać rzut obronny na Siłę lub zostać rzucone na odległość do 90 stóp w pionie i do 30 stóp od ciebie. Każde stworzenie zostaje następnie uderzone w ziemię, otrzymując {@damage 1d6} obrażenia obuchowe przy upadku z wysokości 10 stóp i lądujące {@condition prone}."
           ]
         }
       ]
@@ -784,7 +784,7 @@
             "unit": "min"
           },
           "entries": [
-            "Mocą swojego umysłu podpalasz obszar o powierzchni 50 stóp kwadratowych, wysokości 3 metrów i skupiony w punkcie na ziemi, który widzisz w zasięgu. Każde stworzenie, które rozpoczyna swoją turę na tym obszarze, musi wykonać rzut obronny na Zręczność, otrzymując obrażenia od ognia {@damage 7d10} w przypadku nieudanego rzutu lub połowę mniej w przypadku udanego rzutu.",
+            "Mocą swojego umysłu podpalasz obszar o powierzchni 50 stóp kwadratowych, wysokości 10 stóp i skupiony w punkcie na ziemi, który widzisz w zasięgu. Każde stworzenie, które rozpoczyna swoją turę na tym obszarze, musi wykonać rzut obronny na Zręczność, otrzymując obrażenia od ognia {@damage 7d10} w przypadku nieudanego rzutu lub połowę mniej w przypadku udanego rzutu.",
             "Na początku każdej tury, gdy moc jest aktywna, możesz spowodować, że ogień rozprzestrzeni się na 5 stóp ze wszystkich stron (nie wymaga to żadnego działania), rozszerzając obszar na dowolną powierzchnię z wyjątkiem niepalnej cieczy.",
             "Ogień uszkadza obiekty w okolicy i zapala łatwopalne przedmioty, które nie są noszone ani noszone."
           ]
@@ -955,7 +955,7 @@
         {
           "name": "3. krąg",
           "entries": [
-            "Wysyłasz krótką wiadomość składającą się z dwudziestu pięciu słów lub mniej do istoty, którą znasz. Stworzenie słyszy wiadomość w swoim umyśle, rozpoznaje Cię jako nadawcę, jeśli Cię zna, i może natychmiast odpowiedzieć w podobny sposób. Ta moc umożliwia istotom z Inteligencją co najmniej 1 zrozumienie znaczenia twojej wiadomości. Możesz wysłać wiadomość na dowolną odległość, a nawet na inne płaszczyzny istnienia."
+            "Wysyłasz krótką wiadomość składającą się z dwudziestu pięciu słów lub mniej do istoty, którą znasz. Stworzenie słyszy wiadomość w swoim umyśle, rozpoznaje cię jako nadawcę, jeśli cię zna, i może natychmiast odpowiedzieć w podobny sposób. Ta moc umożliwia istotom z Inteligencją co najmniej 1 zrozumienie znaczenia twojej wiadomości. Możesz wysłać wiadomość na dowolną odległość, a nawet na inne plany istnienia."
           ]
         },
         {
@@ -1008,7 +1008,7 @@
     "entries": [
       "{@b Czas manifestacji:} 1 akcja",
       "{@b Zasięg:} 30 stóp",
-      "{@b Czas trwania:} 24 ​​godziny",
+      "{@b Czas trwania:} 24 godziny",
       "Wybierasz maksymalnie pięć chętnych stworzeń, które widzisz w zasięgu, a następnie psionicznie nasycasz te stworzenia mocą poruszania się pod ziemią lub wodą. Na ten czas każde stworzenie nie musi oddychać i zyskuje jedną z wybranych przez ciebie adaptacji, które należy zastosować do wszystkich celów:"
     ],
     "data": {
@@ -1020,7 +1020,7 @@
       "entries": [
         "{@b Czas manifestacji:} 1 akcja",
         "{@b Zasięg:} 30 stóp",
-        "{@b Czas trwania:} 24 ​​godziny",
+        "{@b Czas trwania:} 24 godziny",
         "Wybierasz maksymalnie pięć chętnych stworzeń, które widzisz w zasięgu, a następnie psionicznie nasycasz te stworzenia mocą poruszania się pod ziemią lub wodą. Na ten czas każde stworzenie nie musi oddychać i zyskuje jedną z wybranych przez ciebie adaptacji, które należy zastosować do wszystkich celów:"
       ],
       "modes": [
@@ -1110,7 +1110,7 @@
               "type": "list",
               "items": [
                 "Masz prędkość lotu 60 stóp.",
-                "Masz odporność na obrażenia od zimna i ognia.",
+                "Masz niewrażliwość na obrażenia od zimna i ognia.",
                 "Ilekroć stwór w promieniu 5 stóp od ciebie dotknie cię po raz pierwszy w turze lub uderzy cię atakiem wręcz, to stworzenie otrzymuje {@damage 1d6} obrażeń od ognia.",
                 "Twoje ataki mocy, ataki bronią i ataki bez broni zadają dodatkowe obrażenia od ognia {@damage 1d6}."
               ]
@@ -1178,7 +1178,7 @@
         {
           "name": "2. krąg",
           "entries": [
-            "Wystrzeliwujesz 5-metrowy stożek czystej energii psionicznej. Każda istota na obszarze musi wykonać rzut obronny na Inteligencję, zadając obrażenia psychiczne {@damage 2d6} w przypadku nieudanego rzutu lub połowę mniej w przypadku udanego rzutu."
+            "Wystrzeliwujesz 15-stopowy stożek czystej energii psionicznej. Każda istota na obszarze musi wykonać rzut obronny na Inteligencję, zadając obrażenia psychiczne {@damage 2d6} w przypadku nieudanego rzutu lub połowę mniej w przypadku udanego rzutu."
           ]
         },
         {
@@ -1267,8 +1267,8 @@
         {
           "name": "6. krąg",
           "entries": [
-            "Zaginasz przestrzeń, aby utworzyć jednokierunkową ścieżkę do wybranego miejsca docelowego, która trwa do końca Twojej następnej tury. Otwór ścieżki to okrąg o średnicy 3 metrów, który pojawia się w niezamieszkanym miejscu w zasięgu. Każde stworzenie, które przejdzie przez otwór, zostaje przetransportowane do miejsca przeznaczenia.",
-            "Miejsce docelowe, które wybierzesz, może znajdować się na dowolnej płaszczyźnie istnienia. Musi być Ci znany, choć nie musisz go odwiedzać. Zasilanie przestanie działać, jeśli wybierzesz miejsce docelowe, które nie istnieje, na przykład miejsce, o którym myślisz, że jest w rzeczywistości iluzją lub znajome miejsce, które zostało zniszczone."
+            "Zaginasz przestrzeń, aby utworzyć jednokierunkową ścieżkę do wybranego miejsca docelowego, która trwa do końca twojej następnej tury. Otwór ścieżki to okrąg o średnicy 10 stóp, który pojawia się w niezamieszkanym miejscu w zasięgu. Każde stworzenie, które przejdzie przez otwór, zostaje przetransportowane do miejsca przeznaczenia.",
+            "Miejsce docelowe, które wybierzesz, może znajdować się na dowolnym planie istnienia. Musi być ci znany, choć nie musisz go odwiedzać. Zasilanie przestanie działać, jeśli wybierzesz miejsce docelowe, które nie istnieje, na przykład miejsce, o którym myślisz, że jest w rzeczywistości iluzją lub znajome miejsce, które zostało zniszczone."
           ]
         }
       ]
@@ -1297,7 +1297,7 @@
         {
           "name": "5. krąg",
           "entries": [
-            "Tworzysz trzy kule wirującej energii o średnicy 1 stopy, które krążą wokół ciebie przez czas trwania. Każda kula zapewnia skumulowaną premię +1 do KP. Jako dodatkową akcję, gdy ta moc jest aktywna, możesz wykonać mocny atak dystansowy, aby psionicznie rzucić kulą w istotę lub obiekt w promieniu 60 stóp od ciebie, zadając przy trafieniu obrażenia mocy {@damage 4d10}. Kula znika po użyciu do wykonania ataku."
+            "Tworzysz trzy kule wirującej energii o średnicy 1 stopy, które krążą wokół ciebie przez czas trwania. Każda kula zapewnia skumulowaną premię +1 do KP. Jako dodatkową akcję, gdy ta moc jest aktywna, możesz wykonać mocny atak dystansowy, aby psionicznie rzucić kulą w istotę lub obiekt w promieniu 60 stóp od ciebie, zadając przy trafieniu obrażenia od mocy {@damage 4d10}. Kula znika po użyciu do wykonania ataku."
           ]
         },
         {
@@ -1316,7 +1316,7 @@
       "{@b Czas manifestacji:} 1 akcja",
       "{@b Zasięg:} 60 stóp",
       "{@b Czas trwania:} 1 minuta",
-      "Docierasz do umysłu istoty znajdującej się w zasięgu i sprawiasz, że zapomina ona o krytycznej wiedzy. Cel musi odnieść sukces w rzucie obronnym na Mądrość lub cierpieć przez określony czas jeden z poniższych efektów (końce rzutu obronnego na koniec tury):"
+      "Docierasz do umysłu istoty znajdującej się w zasięgu i sprawiasz, że zapomina ona o krytycznej wiedzy. Cel musi zdać rzut obronny na Mądrość lub cierpieć przez określony czas jeden z poniższych efektów (końce rzutu obronnego na koniec tury):"
     ],
     "data": {
       "name": "Zapominać",
@@ -1328,7 +1328,7 @@
         "{@b Czas manifestacji:} 1 akcja",
         "{@b Zasięg:} 60 stóp",
         "{@b Czas trwania:} 1 minuta",
-        "Docierasz do umysłu istoty znajdującej się w zasięgu i sprawiasz, że zapomina ona o krytycznej wiedzy. Cel musi odnieść sukces w rzucie obronnym na Mądrość lub cierpieć przez określony czas jeden z poniższych efektów (końce rzutu obronnego na koniec tury):"
+        "Docierasz do umysłu istoty znajdującej się w zasięgu i sprawiasz, że zapomina ona o krytycznej wiedzy. Cel musi zdać rzut obronny na Mądrość lub cierpieć przez określony czas jeden z poniższych efektów (końce rzutu obronnego na koniec tury):"
       ],
       "modes": [
         {
@@ -1340,7 +1340,7 @@
         {
           "name": "Zaklęcia",
           "entries": [
-            "Cel nie może rzucać czarów poziomu 3 lub wyższego."
+            "Cel nie może rzucać zaklęć poziomu 3 lub wyższego."
           ]
         },
         {
@@ -1362,7 +1362,7 @@
     "name": "Ufortyfikować",
     "subtitle": "2. krąg",
     "entries": [
-      "{@b Czas manifestacji:} 1 reakcja, którą podejmujesz, gdy ty lub istota, którą widzisz w promieniu 9 metrów od ciebie, otrzymuje obrażenia od kwasu, zimna, ognia, mocy, pioruna lub gromu",
+      "{@b Czas manifestacji:} 1 reakcja, którą podejmujesz, gdy ty lub istota, którą widzisz w promieniu 30 stóp od ciebie, otrzymuje obrażenia od kwasu, zimna, ognia, mocy, pioruna lub gromu",
       "{@b Zasięg:} 30 stóp",
       "{@b Czas trwania:} 1 runda"
     ],
@@ -1373,7 +1373,7 @@
       "type": "MM",
       "order": "2. krąg",
       "entries": [
-        "{@b Czas manifestacji:} 1 reakcja, którą podejmujesz, gdy ty lub istota, którą widzisz w promieniu 9 metrów od ciebie, otrzymuje obrażenia od kwasu, zimna, ognia, mocy, pioruna lub gromu",
+        "{@b Czas manifestacji:} 1 reakcja, którą podejmujesz, gdy ty lub istota, którą widzisz w promieniu 30 stóp od ciebie, otrzymuje obrażenia od kwasu, zimna, ognia, mocy, pioruna lub gromu",
         "{@b Zasięg:} 30 stóp",
         "{@b Czas trwania:} 1 runda"
       ],
@@ -1417,7 +1417,7 @@
         {
           "name": "5. krąg",
           "entries": [
-            "Uwalniasz wybuch mocy psionicznej w punkcie w zasięgu. Każde stworzenie w sferze o promieniu 20 stóp, której środkiem jest ten punkt, musi wykonać rzut obronny na Inteligencję. W przypadku nieudanego rzutu obronnego, istota otrzymuje {@damage 6d8} obrażenia psychiczne i zostaje złamana na 1 minutę (obrona kończy się na koniec tury). W przypadku powodzenia, stworzenie otrzymuje o połowę mniejsze obrażenia i nie ulega złamaniu. Po złamaniu prędkość stworzenia zmniejsza się o połowę; mają wadę w testach zdolności, rzutach ataku i rzutach obronnych; i rzuty ataku przeciwko nim mają przewagę."
+            "Uwalniasz wybuch mocy psionicznej w punkcie w zasięgu. Każde stworzenie w sferze o promieniu 20 stóp, której środkiem jest ten punkt, musi wykonać rzut obronny na Inteligencję. W przypadku nieudanego rzutu obronnego, istota otrzymuje {@damage 6d8} obrażenia psychiczne i zostaje złamana na 1 minutę (obrona kończy się na koniec tury). W przypadku powodzenia, stworzenie otrzymuje o połowę mniejsze obrażenia i nie ulega złamaniu. Po złamaniu prędkość stworzenia zmniejsza się o połowę; mają utrudnienie w testach cechy, rzutach ataku i rzutach obronnych; i rzuty ataku przeciwko nim mają przewagę."
           ]
         },
         {
@@ -1455,7 +1455,7 @@
           },
           "entries": [
             "Wykorzystując swoją wolę, możesz z łatwością kontrolować położenie stworzeń i przedmiotów. Kiedy manifestujesz tę moc i jako swoją akcję podczas dowolnej rundy, wybierz jedno Ogromne lub mniejsze stworzenie lub obiekt, które widzisz w zasięgu, na co ma to wpływ, jak opisano poniżej. Możesz oddziaływać na ten sam cel runda po rundzie, za każdym razem wybierać nowy cel lub wykonywać inne akcje pomiędzy użyciem tej mocy. Jeśli zmienisz cel, moc ta nie będzie już miała wpływu na poprzedni cel.",
-            "Jeśli obierasz za cel bezpośrednio istotę lub przedmiot niesiony lub noszony przez tę istotę, istota ta musi wykonać rzut obronny na Siłę. W przypadku niepowodzenia lub jeśli obierasz za cel przedmiot, który nie jest noszony lub noszony, przesuwasz wskazane stworzenie lub obiekt na odległość do 9 metrów w dowolnym kierunku, włączając w to górę, ale nie poza zasięg tej mocy. Do końca twojej następnej tury cel jest trzymany w twoim uścisku telekinetycznym i ma {@condition restrained}, jeśli jest to stworzenie. Podniesiony cel zostaje zawieszony w powietrzu i zaczyna spadać, gdy tylko moc przestanie na niego oddziaływać.",
+            "Jeśli obierasz za cel bezpośrednio istotę lub przedmiot niesiony lub noszony przez tę istotę, istota ta musi wykonać rzut obronny na Siłę. W przypadku niepowodzenia lub jeśli obierasz za cel przedmiot, który nie jest noszony lub noszony, przesuwasz wskazane stworzenie lub obiekt na odległość do 30 stóp w dowolnym kierunku, włączając w to górę, ale nie poza zasięg tej mocy. Do końca twojej następnej tury cel jest trzymany w twoim uścisku telekinetycznym i ma {@condition restrained}, jeśli jest to stworzenie. Podniesiony cel zostaje zawieszony w powietrzu i zaczyna spadać, gdy tylko moc przestanie na niego oddziaływać.",
             "W kolejnych rundach możesz wykorzystać swoją akcję do utrzymania telekinetycznego uścisku celu. Jeśli celem jest stworzenie, może ono powtórzyć rzut obronny, aby przełamać twój uścisk i zakończyć działanie mocy na nie.",
             "W ramach poruszania obiektu za pomocą tej mocy możesz wykonać nim potężny atak dystansowy przeciwko jednej istocie na drodze jej ruchu. Jeśli atak trafi, cel otrzymuje {@damage 5d10} obrażenia obuchowe od Ogromnego obiektu, {@damage 4d10} obrażenia obuchowe od Dużego obiektu lub {@damage 3d10} obrażenia obuchowe od Średniego lub mniejszego obiektu.",
             "Za pomocą uchwytu telekinetycznego możesz sprawować precyzyjną kontrolę nad obiektami, na przykład manipulować prostym narzędziem, otwierać drzwi lub pojemnik, chować lub wyjmować przedmiot z otwartego pojemnika lub wylewać zawartość z fiolki."
@@ -1496,7 +1496,7 @@
             "unit": "koniec"
           },
           "entries": [
-            "Wybierz jedno chętne stworzenie w zasięgu, inne niż ty. Widzisz najbliższą przyszłość tego stworzenia i przekazujesz mu słowo ostrzeżenia. Następny rzut ataku wykonany przeciwko celowi przed końcem twojej następnej tury ma wadę."
+            "Wybierz jedno chętne stworzenie w zasięgu, inne niż ty. Widzisz najbliższą przyszłość tego stworzenia i przekazujesz mu słowo ostrzeżenia. Następny rzut ataku wykonany przeciwko celowi przed końcem twojej następnej tury ma utrudnienie."
           ]
         }
       ]
@@ -1564,21 +1564,21 @@
           "entries": [
             "Projektujesz psioniczny wygląd na swoje własne ciało, przekształcając się w dowolne napotkane stworzenie o twoim rozmiarze, chociaż żadne twoje statystyki się nie zmieniają. Możesz także zmienić wygląd dowolnego sprzętu, który nosisz lub trzymasz, gdy manifestujesz tę moc",
             "Twój zmieniony wygląd nie wytrzymuje fizycznej kontroli. Na przykład, jeśli użyjesz tej mocy, aby stać się mastifem, każdy obiekt przechodzący bezpośrednio nad wizerunkiem mastifa wpadnie na ciebie, pozornie będąc w powietrzu, a każdy, kto pogłaska mastifa, poczuje twoje ciało.",
-            "Aby rozpoznać, że jesteś przebrany, istota może wykonać akcję sprawdzenia twojego wyglądu i odnieść sukces w teście Inteligencji ({@skill Investigation}) przeciwko ST obronności twojego talentu."
+            "Aby rozpoznać, że jesteś przebrany, istota może wykonać akcję sprawdzenia twojego wyglądu i zdać test Inteligencji ({@skill Investigation}) przeciwko ST obronności twojego talentu."
           ]
         },
         {
           "name": "Wyższy krąg, zwiększ",
           "entries": [
             "Kiedy manifestujesz tę moc, możesz zwiększyć jej krąg o 1 lub więcej. Za każde zwiększenie o 1 możesz przebrać się za istotę o jedną kategorię wielkości większą od ciebie. Kiedy w ten sposób manifestujesz moc, ty i wszystko, co nosisz i nosisz, zmieniasz rozmiar, ale twój fizyczny kształt pozostaje taki sam pod psionicznym wyglądem. Każdy upuszczony przez ciebie przedmiot natychmiast powraca do normalnego rozmiaru.",
-            "Z każdą większą kategorią rozmiarów, Twój rozmiar podwaja się we wszystkich wymiarach, a Twoja waga jest mnożona przez osiem. Jeśli nie ma wystarczająco dużo miejsca, aby odpowiednio rosnąć, osiągniesz maksymalny możliwy rozmiar w dostępnej przestrzeni. Masz przewagę w testach Siły i rzutach obronnych na Siłę. Każda broń, która rośnie wraz z tobą, zadaje dodatkowe obrażenia {@damage 1d4} w zależności od kategorii rozmiaru, którą rośnie."
+            "Z każdą większą kategorią rozmiarów, twój rozmiar podwaja się we wszystkich wymiarach, a twoja waga jest mnożona przez osiem. Jeśli nie ma wystarczająco dużo miejsca, aby odpowiednio rosnąć, osiągniesz maksymalny możliwy rozmiar w dostępnej przestrzeni. Masz przewagę w testach Siły i rzutach obronnych na Siłę. Każda broń, która rośnie wraz z tobą, zadaje dodatkowe obrażenia {@damage 1d4} w zależności od kategorii rozmiaru, którą rośnie."
           ]
         },
         {
           "name": "Wyższy krąg, zmniejsz",
           "entries": [
             "Kiedy manifestujesz tę moc, możesz zwiększyć jej krąg o 1 lub więcej. Za każde zwiększenie o 1 możesz przebrać się za istotę o jedną kategorię wielkości mniejszą od ciebie. Kiedy w ten sposób manifestujesz moc, ty i wszystko, co nosisz i nosisz, zmieniasz rozmiar, ale twój fizyczny kształt pozostaje taki sam pod psionicznym wyglądem. Każdy upuszczony przez ciebie przedmiot natychmiast powraca do normalnego rozmiaru.",
-            "Dla każdej kategorii rozmiaru, w której się zmniejszasz, twój rozmiar jest zmniejszany o połowę we wszystkich wymiarach, a twoja waga jest dzielona przez 8. Masz niekorzystne wyniki w testach Siły i rzutach obronnych na Siłę. Każda broń, która kurczy się wraz z tobą, zmniejsza swoje obrażenia o {@damage 1d4} na kategorię rozmiaru, którą kurczy się (do minimum 1 obrażeń)."
+            "Dla każdej kategorii rozmiaru, w której się zmniejszasz, twój rozmiar jest zmniejszany o połowę we wszystkich wymiarach, a twoja waga jest dzielona przez 8. Masz utrudnienie w testach Siły i rzutach obronnych na Siłę. Każda broń, która kurczy się wraz z tobą, zmniejsza swoje obrażenia o {@damage 1d4} na kategorię rozmiaru, którą kurczy się (do minimum 1 obrażeń)."
           ]
         }
       ]
@@ -1609,10 +1609,10 @@
             "unit": "godz"
           },
           "entries": [
-            "Psionicznie chwytasz kontrolę nad umysłem jednej humanoidalnej istoty, którego widzisz w zasięgu. Cel musi wykonać rzut obronny na Mądrość i robi to z korzyścią, jeśli ty lub twoi towarzysze z nim walczycie. Po pomyślnym zapisie możesz zadać celowi obrażenia psychiczne {@damage 3d10}. W przypadku nieudanego zapisu celem jest {@condition charmed} przez Ciebie na czas trwania.",
+            "Psionicznie chwytasz kontrolę nad umysłem jednej humanoidalnej istoty, którego widzisz w zasięgu. Cel musi wykonać rzut obronny na Mądrość i robi to z przewagą, jeśli ty lub twoi towarzysze z nim walczycie. Po pomyślnym zapisie możesz zadać celowi obrażenia psychiczne {@damage 3d10}. W przypadku nieudanego zapisu celem jest {@condition charmed} przez ciebie na czas trwania.",
             "Podczas gdy celem jest w ten sposób {@condition charmed}, masz z nim połączenie telepatyczne, o ile oboje jesteście na tym samym poziomie istnienia. Możesz użyć tego połączenia telepatycznego, aby wydawać celowi polecenia (nie wymaga to żadnego działania), których on stara się przestrzegać. Jeśli cel wykona rozkaz i nie otrzyma od ciebie dalszych wskazówek, będzie się bronił i zachowywał najlepiej, jak potrafi.",
             "Możesz użyć akcji, aby przejąć całkowitą i precyzyjną kontrolę nad celem {@condition charmed}. Do końca twojej następnej tury cel wykonuje tylko wybrane przez ciebie akcje i nie robi nic więcej. W tym czasie możesz także sprawić, że cel użyje reakcji, ale wymaga to również użycia twojej reakcji.",
-            "Za każdym razem, gdy cel otrzymuje obrażenia, wykonuje nowy rzut obronny na Mądrość. Jeśli rzut obronny się powiedzie, warunek {@condition charmed} kończy się."
+            "Za każdym razem, gdy cel otrzymuje obrażenia, wykonuje nowy rzut obronny na Mądrość. Jeśli rzut obronny się powiedzie, stan {@condition charmed} kończy się."
           ]
         },
         {
@@ -1649,8 +1649,8 @@
             "unit": "godz"
           },
           "entries": [
-            "Lśniąca kula ciepła rozciąga się od ciebie w promieniu 3 metrów i porusza się wraz z tobą, pozostając w centrum ciebie i trwając przez cały czas trwania. Kiedy manifestujesz tę moc, możesz wybrać dowolną liczbę stworzeń lub obiektów, które widzisz w promieniu 60 stóp od ciebie, aby nie miała na nią wpływu.",
-            "Ilekroć istota dotknięta tą mocą po raz pierwszy w swojej turze dotknie osłony cieplnej lub rozpocznie swoją turę wewnątrz kuli lub w promieniu 3 metrów od jej powierzchni zewnętrznej, otrzymuje obrażenia od ognia {@damage 4d8}. Powłoka uniemożliwia dotkniętemu stworzeniu poruszanie się lub sięganie do niej lub z niej, ale wszystkie istoty mogą rzucać zaklęcia, manifestować moce lub wykonywać ataki bronią dystansową lub sięgającą przez skorupę.",
+            "Lśniąca kula ciepła rozciąga się od ciebie w promieniu 10 stóp i porusza się wraz z tobą, pozostając w centrum ciebie i trwając przez cały czas trwania. Kiedy manifestujesz tę moc, możesz wybrać dowolną liczbę stworzeń lub obiektów, które widzisz w promieniu 60 stóp od ciebie, aby nie miała na nią wpływu.",
+            "Ilekroć istota dotknięta tą mocą po raz pierwszy w swojej turze dotknie osłony cieplnej lub rozpocznie swoją turę wewnątrz kuli lub w promieniu 10 stóp od jej powierzchni zewnętrznej, otrzymuje obrażenia od ognia {@damage 4d8}. Powłoka uniemożliwia dotkniętemu stworzeniu poruszanie się lub sięganie do niej lub z niej, ale wszystkie istoty mogą rzucać zaklęcia, manifestować moce lub wykonywać ataki bronią dystansową lub sięgającą przez skorupę.",
             "Osłona grzewcza zapala łatwopalne przedmioty, których dotyka, a które nie są noszone ani noszone."
           ]
         },
@@ -1786,7 +1786,7 @@
         {
           "name": "1. krąg",
           "entries": [
-            "Tworzysz skupiony stożek jasnego światła o długości 30 stóp, który ma ostre krawędzie i nie emituje przyćmionego światła. Możesz zmienić kolor światła oraz włączać i wyłączać je według własnego uznania (nie jest wymagane żadne działanie)."
+            "Tworzysz skupiony stożek jasnego światła o długości 30 stóp, który ma ostre krawędzie i nie emituje słabego światła. Możesz zmienić kolor światła oraz włączać i wyłączać je według własnego uznania (nie jest wymagane żadne działanie)."
           ]
         }
       ]
@@ -1852,25 +1852,25 @@
         {
           "name": "Poziom 1-4",
           "entries": [
-            "Sprawiasz, że kolumna płomieni wypełniająca 1,5-metrową kostkę wyskakuje z ziemi w miejscu widocznym w zasięgu. Następnie płomień płonie do końca twojej następnej tury. Każde stworzenie na obszarze kolumny w momencie manifestacji mocy lub które wejdzie na obszar kolumny po raz pierwszy w swojej turze lub zakończy tam swoją turę, musi wykonać pomyślny rzut obronny na Zręczność lub otrzymać {@damage 1d6} obrażenia od ognia. Kolumna zapala znajdujące się w jej obszarze łatwopalne przedmioty, które nie są noszone ani noszone."
+            "Sprawiasz, że kolumna płomieni wypełniająca 5-stopową kostkę wyskakuje z ziemi w miejscu widocznym w zasięgu. Następnie płomień płonie do końca twojej następnej tury. Każde stworzenie na obszarze kolumny w momencie manifestacji mocy lub które wejdzie na obszar kolumny po raz pierwszy w swojej turze lub zakończy tam swoją turę, musi wykonać pomyślny rzut obronny na Zręczność lub otrzymać {@damage 1d6} obrażenia od ognia. Kolumna zapala znajdujące się w jej obszarze łatwopalne przedmioty, które nie są noszone ani noszone."
           ]
         },
         {
           "name": "Poziom 5-10",
           "entries": [
-            "Sprawiasz, że kolumna płomieni wypełniająca 1,5-metrową kostkę wyskakuje z ziemi w miejscu widocznym w zasięgu. Następnie płomień płonie do końca twojej następnej tury. Każde stworzenie na obszarze kolumny w momencie manifestacji mocy lub które wejdzie na obszar kolumny po raz pierwszy w swojej turze lub zakończy tam swoją turę, musi wykonać pomyślny rzut obronny na Zręczność lub otrzymać {@damage 2d6} obrażenia od ognia. Kolumna zapala znajdujące się w jej obszarze łatwopalne przedmioty, które nie są noszone ani noszone."
+            "Sprawiasz, że kolumna płomieni wypełniająca 5-stopową kostkę wyskakuje z ziemi w miejscu widocznym w zasięgu. Następnie płomień płonie do końca twojej następnej tury. Każde stworzenie na obszarze kolumny w momencie manifestacji mocy lub które wejdzie na obszar kolumny po raz pierwszy w swojej turze lub zakończy tam swoją turę, musi wykonać pomyślny rzut obronny na Zręczność lub otrzymać {@damage 2d6} obrażenia od ognia. Kolumna zapala znajdujące się w jej obszarze łatwopalne przedmioty, które nie są noszone ani noszone."
           ]
         },
         {
           "name": "Poziom 11-16",
           "entries": [
-            "Sprawiasz, że kolumna płomieni wypełniająca 1,5-metrową kostkę wyskakuje z ziemi w miejscu widocznym w zasięgu. Następnie płomień płonie do końca twojej następnej tury. Każde stworzenie na obszarze kolumny w momencie manifestacji mocy lub które wejdzie na obszar kolumny po raz pierwszy w swojej turze lub zakończy tam swoją turę, musi wykonać pomyślny rzut obronny na Zręczność lub otrzymać {@damage 3d6} obrażenia od ognia. Kolumna zapala znajdujące się w jej obszarze łatwopalne przedmioty, które nie są noszone ani noszone."
+            "Sprawiasz, że kolumna płomieni wypełniająca 5-stopową kostkę wyskakuje z ziemi w miejscu widocznym w zasięgu. Następnie płomień płonie do końca twojej następnej tury. Każde stworzenie na obszarze kolumny w momencie manifestacji mocy lub które wejdzie na obszar kolumny po raz pierwszy w swojej turze lub zakończy tam swoją turę, musi wykonać pomyślny rzut obronny na Zręczność lub otrzymać {@damage 3d6} obrażenia od ognia. Kolumna zapala znajdujące się w jej obszarze łatwopalne przedmioty, które nie są noszone ani noszone."
           ]
         },
         {
           "name": "Poziom 17+",
           "entries": [
-            "Sprawiasz, że kolumna płomieni wypełniająca 1,5-metrową kostkę wyskakuje z ziemi w miejscu widocznym w zasięgu. Następnie płomień płonie do końca twojej następnej tury. Każde stworzenie na obszarze kolumny w momencie manifestacji mocy lub które wejdzie na obszar kolumny po raz pierwszy w swojej turze lub zakończy tam swoją turę, musi wykonać pomyślny rzut obronny na Zręczność lub otrzymać {@damage 4d6} obrażenia od ognia. Kolumna zapala znajdujące się w jej obszarze łatwopalne przedmioty, które nie są noszone ani noszone."
+            "Sprawiasz, że kolumna płomieni wypełniająca 5-stopową kostkę wyskakuje z ziemi w miejscu widocznym w zasięgu. Następnie płomień płonie do końca twojej następnej tury. Każde stworzenie na obszarze kolumny w momencie manifestacji mocy lub które wejdzie na obszar kolumny po raz pierwszy w swojej turze lub zakończy tam swoją turę, musi wykonać pomyślny rzut obronny na Zręczność lub otrzymać {@damage 4d6} obrażenia od ognia. Kolumna zapala znajdujące się w jej obszarze łatwopalne przedmioty, które nie są noszone ani noszone."
           ]
         }
       ]
@@ -1901,7 +1901,7 @@
           "entries": [
             "Wybierz jedną istotę w zasięgu, a następnie wykonaj test Charyzmy, aby wpłynąć na nią lub zabawić ją, korzystając z odpowiednich umiejętności, na ile pozwala MG. Dotknięcie umysłu celu zapewnia przewagę w teście, który nie niesie ze sobą żadnej dodatkowej nadprzyrodzonej mocy.",
             "Jeśli test nie powiedzie się, stworzenie zorientuje się, że próbowałeś użyć psioniki, aby wpłynąć na jego nastrój, i stanie się wobec ciebie wrogi. Stworzenie skłonne do przemocy może cię zaatakować. Inna istota może szukać zemsty w inny sposób, według uznania MG, w zależności od charakteru twojej interakcji z nią.",
-            "Stworzenia, które nie mogą być {@condition charmed}, są odporne na ten efekt."
+            "Stworzenia, które nie mogą być {@condition charmed}, są niewrażliwe na ten efekt."
           ]
         }
       ]
@@ -2018,7 +2018,7 @@
               "items": [
                 "Otrzymujesz 15 tymczasowych punktów wytrzymałości. Jeśli którykolwiek z tych tymczasowych punktów wytrzymałości pozostanie po zakończeniu mocy, przepada.",
                 "Twoje KP wzrasta o 2.",
-                "Możesz wykonać akcję Ataku, aby wykonać maksymalnie dwa ataki bez broni. Każde uderzenie jest psionicznym atakiem bronią do walki wręcz, który wykorzystuje twoją zdolność manifestacji do testów ataku zamiast Siły i Zręczności. Po trafieniu cel otrzymuje obrażenia obuchowe równe 1k10 + twój modyfikator zdolności manifestacji, zamiast normalnych obrażeń obuchowych przy ataku bez broni."
+                "Możesz wykonać akcję Ataku, aby wykonać maksymalnie dwa ataki bez broni. Każde uderzenie jest psionicznym atakiem bronią do walki wręcz, który wykorzystuje twoją zdolność manifestacji do rzutów ataku zamiast Siły i Zręczności. Po trafieniu cel otrzymuje obrażenia obuchowe równe 1k10 + twój modyfikator cechy manifestacji, zamiast normalnych obrażeń obuchowych przy ataku bez broni."
               ]
             }
           ]
@@ -2087,7 +2087,7 @@
             "unit": "min"
           },
           "entries": [
-            "Wybierasz średnie lub mniejsze stworzenie lub obiekt w zasięgu, a następnie osłabiasz psionicznie formę tego celu, aby uczynić go bardziej podatnym na ogień. Wskazana istota musi odnieść sukces w rzucie obronnym na Kondycję lub doznać odpowiedniego efektu przez określony czas (efekt ten automatycznie zostaje wskazany na obiekcie):",
+            "Wybierasz średnie lub mniejsze stworzenie lub obiekt w zasięgu, a następnie osłabiasz psionicznie formę tego celu, aby uczynić go bardziej podatnym na ogień. Wskazana istota musi zdać rzut obronny na Kondycję lub doznać odpowiedniego efektu przez określony czas (efekt ten automatycznie zostaje wskazany na obiekcie):",
             {
               "type": "list",
               "items": [
@@ -2138,7 +2138,7 @@
           "name": "Wyższy krąg",
           "entries": [
             "Kiedy manifestujesz tę moc, możesz zwiększyć jej krąg o 1 lub więcej. Za każde zwiększenie o 1 obrażenia zwiększają się o {@damage 2d8}.",
-            "Dodatkowo możesz zwiększyć rozkaz tej mocy o 1 lub więcej, aby poruszyć cel, jeśli nie powiedzie mu się rzut obronny. Za każde zwiększenie o 1 przesuwasz stworzenie o 3 metry w wybranym przez siebie kierunku, włączając w to górę, ale nie poza zasięg tej mocy. Stworzenie przesunięte w górę zaczyna spadać natychmiast po zakończeniu tego ruchu."
+            "Dodatkowo możesz zwiększyć rozkaz tej mocy o 1 lub więcej, aby poruszyć cel, jeśli nie powiedzie mu się rzut obronny. Za każde zwiększenie o 1 przesuwasz stworzenie o 10 stóp w wybranym przez siebie kierunku, włączając w to górę, ale nie poza zasięg tej mocy. Stworzenie przesunięte w górę zaczyna spadać natychmiast po zakończeniu tego ruchu."
           ]
         }
       ]
@@ -2167,7 +2167,7 @@
         {
           "name": "2. krąg",
           "entries": [
-            "Próbujesz psionicznie oczarować humanoidalną istotę, którą widzisz w zasięgu. Cel musi wykonać rzut obronny na Mądrość i robi to z korzyścią, jeśli ty lub twoi towarzysze z nim walczycie. Jeśli nie powiedzie im się rzut obronny, celem będzie dla ciebie {@condition charmed} na czas trwania lub do czasu, gdy ty lub twoi towarzysze zrobicie im coś szkodliwego. Stworzenie {@condition charmed} uważa Cię za przyjaznego znajomego, ale to nie znaczy, że zrobi wszystko, o co go poprosisz. Kiedy moc się skończy, istota będzie wiedziała, że ​​była przez ciebie {@condition charmed}."
+            "Próbujesz psionicznie oczarować humanoidalną istotę, którą widzisz w zasięgu. Cel musi wykonać rzut obronny na Mądrość i robi to z przewagą, jeśli ty lub twoi towarzysze z nim walczycie. Jeśli nie powiedzie im się rzut obronny, celem będzie dla ciebie {@condition charmed} na czas trwania lub do czasu, gdy ty lub twoi towarzysze zrobicie im coś szkodliwego. Stworzenie {@condition charmed} uważa cię za przyjaznego znajomego, ale to nie znaczy, że zrobi wszystko, o co go poprosisz. Kiedy moc się skończy, istota będzie wiedziała, że była przez ciebie {@condition charmed}."
           ]
         },
         {
@@ -2206,7 +2206,7 @@
             "unit": "min"
           },
           "entries": [
-            "Próbujesz zamknąć swoich wrogów w swoim telekinetycznym uścisku. Każde wybrane przez ciebie stworzenie, które widzisz w zasięgu, musi odnieść sukces w rzucie obronnym na Zręczność lub stać się {@condition restrained} na określony czas (obrona kończy się na koniec tury). Stworzenie {@condition restrained} w ten sposób otrzymuje obrażenia od mocy {@damage 5d8} na początku każdej swojej tury. Moc kończy się, jeśli cel kiedykolwiek znajdzie się poza zasięgiem mocy lub jeśli będzie miał od ciebie całkowitą osłonę."
+            "Próbujesz zamknąć swoich wrogów w swoim telekinetycznym uścisku. Każde wybrane przez ciebie stworzenie, które widzisz w zasięgu, musi zdać rzut obronny na Zręczność lub stać się {@condition restrained||unieruchomionym} na określony czas (obrona kończy się na koniec tury). Stworzenie {@condition restrained} w ten sposób otrzymuje obrażenia od mocy {@damage 5d8} na początku każdej swojej tury. Moc kończy się, jeśli cel kiedykolwiek znajdzie się poza zasięgiem mocy lub jeśli będzie miał od ciebie pełną osłonę."
           ]
         }
       ]
@@ -2271,7 +2271,7 @@
         {
           "name": "4. krąg",
           "entries": [
-            "Manipulując czasem, próbujesz wymazać wspomnienia innej istoty. Jedno stworzenie, które widzisz w zasięgu, musi wykonać rzut obronny na Mądrość i robi to z korzyścią, jeśli ty lub twoi towarzysze z nimi walczycie. W przypadku niepowodzenia możesz wymazać pamięć celu o zdarzeniu, którego doświadczył w ciągu ostatnich 24 godzin i które trwało nie dłużej niż 10 minut, trwale eliminując całą pamięć o zdarzeniu. Nie musisz być świadkiem wydarzenia, ale musisz w jakiś sposób być świadomy zdarzenia i jego szczegółów, nawet jako relacja z drugiej ręki. Po wymazaniu pamięci cel nie może sobie przypomnieć, co się z nim działo w tym czasie, ale nie przeszkadza mu luka w pamięci.",
+            "Manipulując czasem, próbujesz wymazać wspomnienia innej istoty. Jedno stworzenie, które widzisz w zasięgu, musi wykonać rzut obronny na Mądrość i robi to z przewagą, jeśli ty lub twoi towarzysze z nimi walczycie. W przypadku niepowodzenia możesz wymazać pamięć celu o zdarzeniu, którego doświadczył w ciągu ostatnich 24 godzin i które trwało nie dłużej niż 10 minut, trwale eliminując całą pamięć o zdarzeniu. Nie musisz być świadkiem wydarzenia, ale musisz w jakiś sposób być świadomy zdarzenia i jego szczegółów, nawet jako relacja z drugiej ręki. Po wymazaniu pamięci cel nie może sobie przypomnieć, co się z nim działo w tym czasie, ale nie przeszkadza mu luka w pamięci.",
             "Każda istota potrafiąca wyczuć psionikę, np. będąca pod wpływem mocy {@psionic sixth sense|TalPsi}, może stwierdzić, że pamięć celu została zmodyfikowana. Moc {@psionic cure ailment|TalPsi} manifestowana na celu przywraca pamięć stworzenia."
           ]
         },
@@ -2392,7 +2392,7 @@
             "unit": "min"
           },
           "entries": [
-            "Próbujesz wymazać umysł istoty, którą widzisz w zasięgu, co musi wykonać rzut obronny na Mądrość. W przypadku powodzenia cel otrzymuje {@damage 3d10} obrażenia psychiczne. W przypadku niepowodzenia premia za biegłość celu wynosi +0 (zmniejsza premię dodaną do testów umiejętności, rzutów ataku i rzutów obronnych, które wykonuje z biegłością) i nie może on rzucać zaklęć, manifestować mocy, rozumieć języka ani komunikować się w żaden zrozumiały sposób. Wszystkie te efekty utrzymują się przez cały czas trwania."
+            "Próbujesz wymazać umysł istoty, którą widzisz w zasięgu, co musi wykonać rzut obronny na Mądrość. W przypadku powodzenia cel otrzymuje {@damage 3d10} obrażenia psychiczne. W przypadku niepowodzenia premia biegłości celu wynosi +0 (zmniejsza premię dodaną do testów umiejętności, rzutów ataku i rzutów obronnych, które wykonuje z biegłością) i nie może on rzucać zaklęć, manifestować mocy, rozumieć języka ani komunikować się w żaden zrozumiały sposób. Wszystkie te efekty utrzymują się przez cały czas trwania."
           ]
         }
       ]
@@ -2421,7 +2421,7 @@
         {
           "name": "1. krąg",
           "entries": [
-            "Dotykasz chętnego stworzenia, aby zwiększyć jego prędkość o 3 metry do końca twojej następnej tury."
+            "Dotykasz chętnego stworzenia, aby zwiększyć jego prędkość o 10 stóp do końca twojej następnej tury."
           ]
         }
       ]
@@ -2451,7 +2451,7 @@
           "name": "4. krąg",
           "entries": [
             "Wybierz jedno stworzenie lub obiekt, które widzisz w zasięgu. Każde wybrane przez ciebie stworzenie w promieniu 30 stóp od celu postrzega cel jako coś, czego bardzo pragnie i musi wykonać rzut obronny na Mądrość. W przypadku nieudanego rzutu obronnego istota upuszcza wszystko, co trzyma i wykorzystuje swoją reakcję, jeśli jest dostępna, aby zwiększyć swoją prędkość w kierunku celu najbardziej bezpośrednią drogą. Jeśli stworzenie zbliży się na mniej niż 5 stóp od celu, przestanie się poruszać i upadnie {@condition prone}.",
-            "Stworzenia, które nie mogą być {@condition charmed}, są odporne na tę moc."
+            "Stworzenia, które nie mogą być {@condition charmed}, są niewrażliwe na tę moc."
           ]
         }
       ]
@@ -2661,7 +2661,7 @@
         {
           "name": "4. krąg",
           "entries": [
-            "Dotykasz chętnego stworzenia i dajesz mu odporność na jeden z wybranych przez siebie warunków na czas trwania: {@condition blinded}, {@condition charmed}, Dazed, {@condition deafened}, {@condition frightened}, {@condition paralyzed}, {@condition petrified}, {@condition poisoned} lub {@condition stunned}. Dodatkowo, jeśli cel cierpi na wybrany stan, kiedy manifestujesz tę moc, stan ten zostaje stłumiony na czas trwania."
+            "Dotykasz chętnego stworzenia i dajesz mu niewrażliwość na jeden z wybranych przez siebie warunków na czas trwania: {@condition blinded}, {@condition charmed}, Dazed, {@condition deafened}, {@condition frightened}, {@condition paralyzed}, {@condition petrified}, {@condition poisoned} lub {@condition stunned}. Dodatkowo, jeśli cel cierpi na wybrany stan, kiedy manifestujesz tę moc, stan ten zostaje stłumiony na czas trwania."
           ]
         },
         {
@@ -2696,7 +2696,7 @@
         {
           "name": "1. krąg",
           "entries": [
-            "Wybierz jedno stworzenie inne niż ty, które widzisz w zasięgu i nie jest to {@condition grappled} ani {@condition restrained}. Cel musi odnieść sukces w rzucie obronnym na Siłę lub zostać przesunięty o 5 stóp w wybranym przez ciebie kierunku. Cel może zdecydować się na niepowodzenie tego rzutu obronnego."
+            "Wybierz jedno stworzenie inne niż ty, które widzisz w zasięgu i nie jest to {@condition grappled} ani {@condition restrained}. Cel musi zdać rzut obronny na Siłę lub zostać przesunięty o 5 stóp w wybranym przez ciebie kierunku. Cel może zdecydować się na niepowodzenie tego rzutu obronnego."
           ]
         }
       ]
@@ -2727,15 +2727,15 @@
             "unit": "godz"
           },
           "entries": [
-            "Natychmiast przenosisz swoją świadomość do określonego miejsca, które znajduje się na tej samej płaszczyźnie istnienia co ty. Wybrane miejsce docelowe musi być takie, które znasz lub masz szczegółowy opis.",
-            "Materialne ciało, które pozostawiasz, to {@condition unconscious} i znajduje się w stanie zawieszonej animacji. Nie potrzebuje jedzenia ani powietrza i nie starzeje się. Twoja projekcyjna świadomość przypomina twoją śmiertelną postać, replikując statystyki gry i wyposażenie. Jednakże nie możesz fizycznie wpływać na otaczający cię świat, wchodzić w interakcję z przedmiotami ani ich trzymać, rzucać zaklęć ani manifestować mocy, a także masz odporność na wszystkie obrażenia z wyjątkiem obrażeń od mocy i psychicznych. Twoja rzutowana świadomość ma prędkość lotu równą szybkości chodzenia i może poruszać się przez inne stworzenia i obiekty tak, jakby były trudnym terenem, ale otrzymujesz obrażenia od mocy {@damage 1d10}, jeśli zakończysz swoją turę wewnątrz obiektu. Twoja świadomość jest oddzielną inkarnacją od twojego ciała. Wszelkie uszkodzenia lub inne skutki, które dotyczą twojej świadomości, nie mają wpływu na twoje ciało fizyczne ani nie utrzymują się, kiedy do niego powrócisz.",
+            "Natychmiast przenosisz swoją świadomość do określonego miejsca, które znajduje się na tym samym planie istnienia co ty. Wybrane miejsce docelowe musi być takie, które znasz lub masz szczegółowy opis.",
+            "Materialne ciało, które pozostawiasz, to {@condition unconscious} i znajduje się w stanie zawieszonej animacji. Nie potrzebuje jedzenia ani powietrza i nie starzeje się. Twoja projekcyjna świadomość przypomina twoją śmiertelną postać, replikując statystyki gry i wyposażenie. Jednakże nie możesz fizycznie wpływać na otaczający cię świat, wchodzić w interakcję z przedmiotami ani ich trzymać, rzucać zaklęć ani manifestować mocy, a także masz niewrażliwość na wszystkie obrażenia z wyjątkiem obrażeń od mocy i psychicznych. Twoja rzutowana świadomość ma prędkość lotu równą szybkości chodzenia i może poruszać się przez inne stworzenia i obiekty tak, jakby były trudnym terenem, ale otrzymujesz obrażenia od mocy {@damage 1d10}, jeśli zakończysz swoją turę wewnątrz obiektu. Twoja świadomość jest oddzielną inkarnacją od twojego ciała. Wszelkie uszkodzenia lub inne skutki, które dotyczą twojej świadomości, nie mają wpływu na twoje ciało fizyczne ani nie utrzymują się, kiedy do niego powrócisz.",
             "Kiedy ta moc się skończy, twoja świadomość powraca do ciała. Jeśli twoje ciało zostanie zniszczone, gdy ta moc się skończy, umrzesz."
           ]
         },
         {
           "name": "Wyższy krąg",
           "entries": [
-            "Kiedy manifestujesz tę moc, możesz zwiększyć jej krąg o 1, aby zadziałała na ciebie i maksymalnie osiem chętnych stworzeń w promieniu 3 metrów od ciebie. Projektowana świadomość każdej istoty podróżuje do tego samego celu."
+            "Kiedy manifestujesz tę moc, możesz zwiększyć jej krąg o 1, aby zadziałała na ciebie i maksymalnie osiem chętnych stworzeń w promieniu 10 stóp od ciebie. Projektowana świadomość każdej istoty podróżuje do tego samego celu."
           ]
         }
       ]
@@ -2813,7 +2813,7 @@
             "unit": "min"
           },
           "entries": [
-            "Wydobywają się z ciebie fale mocy, utrudniające poruszanie się pobliskim wrogom. Każde wybrane przez ciebie stworzenie traktuje obszar w promieniu 5 stóp od ciebie jako teren trudny. Ilekroć stworzenie zakończy swoją turę w promieniu 5 stóp od ciebie, możesz spróbować przewrócić to stworzenie (nie jest wymagana żadna akcja). Cel musi odnieść sukces w rzucie obronnym na Siłę lub upaść {@condition prone}."
+            "Wydobywają się z ciebie fale mocy, utrudniające poruszanie się pobliskim wrogom. Każde wybrane przez ciebie stworzenie traktuje obszar w promieniu 5 stóp od ciebie jako teren trudny. Ilekroć stworzenie zakończy swoją turę w promieniu 5 stóp od ciebie, możesz spróbować przewrócić to stworzenie (nie jest wymagana żadna akcja). Cel musi zdać rzut obronny na Siłę lub upaść {@condition prone}."
           ]
         },
         {
@@ -2965,9 +2965,9 @@
             "unit": "min"
           },
           "entries": [
-            "Wybierasz jedno stworzenie, które widzisz w zasięgu i które ma poziom wyzwania 10 lub niższy (lub ma poziom 10 lub niższy w przypadku stworzeń, które nie mają wskaźnika wyzwania), a następnie tworzysz psionicznie doskonałą kopię tego stworzenia. (Możesz skopiować siebie, jeśli masz dostęp do tej mocy na odpowiednim poziomie.)",
+            "Wybierasz jedno stworzenie, które widzisz w zasięgu i które ma skalę wyzwania 10 lub niższy (lub ma poziom 10 lub niższy w przypadku stworzeń, które nie mają wskaźnika wyzwania), a następnie tworzysz psionicznie doskonałą kopię tego stworzenia. (Możesz skopiować siebie, jeśli masz dostęp do tej mocy na odpowiednim poziomie.)",
             "Kopia pojawia się na wybranym przez ciebie niezajętym polu, które możesz zobaczyć w zasięgu, i działa zgodnie z licznikiem inicjatywy natychmiast po twojej turze. Kopia ma te same statystyki, co oryginalne stworzenie, z tą różnicą, że posiada zwykłe kopie wyposażenia stworzenia i nie posiada żadnych akcji związanych z legowiskiem, akcjami legendarnymi ani akcjami złoczyńców.",
-            "Kopia odzwierciedla aktualny stan oryginalnej istoty, zarówno pod względem fizycznym (czysty, rozczochrany, zdrowy, ranny itd.), jak i pod względem zasobów (aktualne punkty wytrzymałości, dostępne miejsca na zaklęcia, aktualne obciążenie itd.). Kopia jest wobec ciebie lojalna i rozumie polecenia, które jej dajesz poprzez mentalne połączenie, które udostępniasz, w granicach jej normalnego intelektu. Znikają, gdy ich wytrzymałość spadnie do 0."
+            "Kopia odzwierciedla aktualny stan oryginalnej istoty, zarówno pod względem fizycznym (czysty, rozczochrany, zdrowy, ranny itd.), jak i pod względem zasobów (aktualne punkty wytrzymałości, dostępne miejsca zaklęć, aktualne obciążenie itd.). Kopia jest wobec ciebie lojalna i rozumie polecenia, które jej dajesz poprzez mentalne połączenie, które udostępniasz, w granicach jej normalnego intelektu. Znikają, gdy ich wytrzymałość spadnie do 0."
           ]
         }
       ]
@@ -3010,7 +3010,7 @@
         {
           "name": "Odzyskaj zaklęcie",
           "entries": [
-            "Rolka {@dice 1d4 + 1}. Cel odzyskuje jedno wydane miejsce na zaklęcie, którego poziom jest równy wynikowi lub niższy (wybór celu)."
+            "Rzuć {@dice 1d4 + 1}. Cel odzyskuje jedno wydane miejsce zaklęcia, którego poziom jest równy wynikowi lub niższy (wybór celu)."
           ]
         }
       ]
@@ -3041,8 +3041,8 @@
             "unit": "godz"
           },
           "entries": [
-            "Dzięki tej mocy próbujesz manipulować istotą, wykorzystując jej wspomnienia i emocje. Jedna istota w zasięgu, którą widzisz, musi wykonać rzut obronny na Mądrość i robi to z korzyścią, jeśli ty lub twoi towarzysze z nimi walczycie. W przypadku nieudanego rzutu obronnego cel wierzy, że podszedł do niego przyjaciel lub ukochana osoba i pragnie odbyć przyjemną rozmowę. Cel zatrzymuje wszystko, co robi, nie podejmując żadnych działań, podczas gdy przez pewien czas angażuje się w rozmowę z wyimaginowanym znajomym.",
-            "Cel może powtórzyć rzut obronny, jeśli otrzyma obrażenia lub jeśli inna istota wykona akcję, aby wskazać, że cel nie rozmawia z prawdziwą osobą, kończąc efekt na sobie sukcesem. Istota, która nie może być {@condition charmed}, jest odporna na tę moc."
+            "Dzięki tej mocy próbujesz manipulować istotą, wykorzystując jej wspomnienia i emocje. Jedna istota w zasięgu, którą widzisz, musi wykonać rzut obronny na Mądrość i robi to z przewagą, jeśli ty lub twoi towarzysze z nimi walczycie. W przypadku nieudanego rzutu obronnego cel wierzy, że podszedł do niego przyjaciel lub ukochana osoba i pragnie odbyć przyjemną rozmowę. Cel zatrzymuje wszystko, co robi, nie podejmując żadnych działań, podczas gdy przez pewien czas angażuje się w rozmowę z wyimaginowanym znajomym.",
+            "Cel może powtórzyć rzut obronny, jeśli otrzyma obrażenia lub jeśli inna istota wykona akcję, aby wskazać, że cel nie rozmawia z prawdziwą osobą, kończąc efekt na sobie sukcesem. Istota, która nie może być {@condition charmed}, jest niewrażliwa na tę moc."
           ]
         },
         {
@@ -3120,7 +3120,7 @@
         {
           "name": "Wyższy krąg",
           "entries": [
-            "Kiedy manifestujesz tę moc, możesz zwiększyć jej krąg o 2, aby przerobić Ogromny obiekt."
+            "Kiedy manifestujesz tę moc, możesz zwiększyć jej krąg o 2, aby przerobić Wielki obiekt."
           ]
         }
       ]
@@ -3155,7 +3155,7 @@
         {
           "name": "Wyższy krąg",
           "entries": [
-            "Kiedy manifestujesz tę moc, możesz zwiększyć jej krąg o 1, aby obrać za cel ogromny obiekt."
+            "Kiedy manifestujesz tę moc, możesz zwiększyć jej krąg o 1, aby obrać za cel wielki obiekt."
           ]
         }
       ]
@@ -3184,7 +3184,7 @@
         {
           "name": "5. krąg",
           "entries": [
-            "Kiedy manifestujesz tę moc, opisujesz lub nazywasz znane ci stworzenie, które w ciągu ostatnich 24 godzin przeszło w promieniu 300 metrów od ciebie. Natychmiast znasz każde miejsce, które istota odwiedziła w ciągu ostatnich 24 godzin na płaszczyźnie istnienia, gdzie manifestowałeś tę moc. Znasz kierunek i odległość do tych lokalizacji, ale nie wiesz, jak uzyskać do nich dostęp.",
+            "Kiedy manifestujesz tę moc, opisujesz lub nazywasz znane ci stworzenie, które w ciągu ostatnich 24 godzin przeszło w promieniu 1000 stóp od ciebie. Natychmiast znasz każde miejsce, które istota odwiedziła w ciągu ostatnich 24 godzin na planie istnienia, gdzie manifestowałeś tę moc. Znasz kierunek i odległość do tych lokalizacji, ale nie wiesz, jak uzyskać do nich dostęp.",
             "Ta moc może obrać za cel konkretną, znaną ci istotę lub istotę, którą widziałeś przynajmniej raz w promieniu 30 stóp od ciebie lub której szczegółowy obraz widziałeś (np. profesjonalny portret). Jeśli opisana lub nazwana istota ma inną formę, na przykład jest pod wpływem zaklęcia {@spell polymorph}, ta moc nie lokalizuje tej istoty."
           ]
         },
@@ -3480,9 +3480,9 @@
             "unit": "min"
           },
           "entries": [
-            "Tworzysz kulę o promieniu 20 stóp z gryzącego, nieprzejrzystego dymu, której środek znajduje się w wybranym przez Ciebie punkcie w zasięgu. Dym rozprzestrzenia się po zakamarkach, a jego obszar jest mocno zasłonięty. Trwa przez cały czas lub do momentu, gdy silny wiatr go rozproszy.",
+            "Tworzysz kulę o promieniu 20 stóp z gryzącego, nieprzejrzystego dymu, której środek znajduje się w wybranym przez ciebie punkcie w zasięgu. Dym rozprzestrzenia się po zakamarkach, a jego obszar jest mocno zasłonięty. Trwa przez cały czas lub do momentu, gdy silny wiatr go rozproszy.",
             "Kiedy istota wchodzi w dym po raz pierwszy w swojej turze lub rozpoczyna tam swoją turę, musi wykonać rzut obronny na Kondycję, zadając obrażenia od ognia {@damage 3d6} w przypadku nieudanego rzutu lub połowę mniej w przypadku udanego rzutu. Stworzenie jest dotknięte nawet wtedy, gdy wstrzymuje oddech lub nie musi oddychać.",
-            "Jako akcję dodatkową możesz przesunąć dym o 3 metry w wybranym przez siebie kierunku."
+            "Jako akcję dodatkową możesz przesunąć dym o 10 stóp w wybranym przez siebie kierunku."
           ]
         },
         {
@@ -3557,7 +3557,7 @@
         {
           "name": "4. krąg",
           "entries": [
-            "Kształtujesz półprzezroczysty sześcian o długości 20 stóp, który pochodzi od ciebie, w którym kontrolujesz działanie czasu, aby uczynić obiekty odpornymi na uszkodzenia. Przez ten czas obiekty w kostce, jeśli wydają się nie noszone ani noszone przez stworzenie, nie mogą być przesuwane, uszkadzane ani niszczone. Jeśli część obiektu znajduje się wewnątrz sześcianu, a część na zewnątrz, część znajdująca się na zewnątrz może zostać uszkodzona.",
+            "Kształtujesz półprzezroczysty sześcian o długości 20 stóp, który pochodzi od ciebie, w którym kontrolujesz działanie czasu, aby uczynić obiekty niewrażliwymi na uszkodzenia. Przez ten czas obiekty w kostce, jeśli wydają się nie noszone ani noszone przez stworzenie, nie mogą być przesuwane, uszkadzane ani niszczone. Jeśli część obiektu znajduje się wewnątrz sześcianu, a część na zewnątrz, część znajdująca się na zewnątrz może zostać uszkodzona.",
             "Ty i wszystkie stworzenia w sześcianie, gdy się pojawi, możecie swobodnie się po nim poruszać, a także rzucać zaklęcia i manifestować moce przez sześcian. Wszelkie inne stworzenia, zaklęcia, moce i efekty nadprzyrodzone nie mogą przechodzić przez sześcian."
           ]
         },
@@ -3601,7 +3601,7 @@
               "items": [
                 "Masz odporność na obrażenia obuchowe, kłute i sieczne.",
                 "Każde trafienie krytyczne przeciwko tobie staje się normalnym trafieniem.",
-                "Możesz wykonać akcję Ataku, aby wykonać maksymalnie trzy ataki bez broni. Każde uderzenie jest psionicznym atakiem bronią do walki wręcz, który wykorzystuje twoją zdolność manifestacji do testów ataku zamiast Siły i Zręczności. Przy trafieniu cel otrzymuje obrażenia obuchowe równe {@damage 2d10} + twój modyfikator zdolności manifestacji, zamiast normalnych obrażeń obuchowych przy ataku bez broni.",
+                "Możesz wykonać akcję Ataku, aby wykonać maksymalnie trzy ataki bez broni. Każde uderzenie jest psionicznym atakiem bronią do walki wręcz, który wykorzystuje twoją zdolność manifestacji do rzutów ataku zamiast Siły i Zręczności. Przy trafieniu cel otrzymuje obrażenia obuchowe równe {@damage 2d10} + twój modyfikator cechy manifestacji, zamiast normalnych obrażeń obuchowych przy ataku bez broni.",
                 "Jeśli na początku swojej tury masz co najmniej 1 punkt wytrzymałości, odzyskujesz 10 punktów wytrzymałości."
               ]
             }
@@ -3634,7 +3634,7 @@
           "name": "5. krąg",
           "entries": [
             "Wybierz jedno stworzenie w zasięgu. Każde wrogie ci stworzenie w promieniu 30 stóp od celu postrzega cel jako coś, czym gardzi i musi wykonać rzut obronny na Mądrość. W przypadku nieudanego rzutu obronnego, istota wykorzystuje swoją reakcję, jeśli jest dostępna, aby przesunąć swoją prędkość w stronę celu najbardziej bezpośrednią drogą. Jeśli stworzenie znajdzie się w zasięgu celu, przestaje się poruszać i wykonuje atak wręcz na cel.",
-            "Stworzenia, które nie mogą być {@condition charmed}, są odporne na tę moc."
+            "Stworzenia, które nie mogą być {@condition charmed}, są niewrażliwe na tę moc."
           ]
         }
       ]
@@ -3663,7 +3663,7 @@
         {
           "name": "3. krąg",
           "entries": [
-            "Wywołujesz eksplozję siły mentalnej z punktu, który widzisz w zasięgu. Każde stworzenie w sferze o promieniu 20 stóp, której środkiem jest ten punkt, musi wykonać rzut obronny na Zręczność. W przypadku nieudanego rzutu obronnego cel otrzymuje obrażenia od mocy {@damage 5d6} i zostaje odepchnięty na 3 metry od środka obszaru. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie jest odpychany."
+            "Wywołujesz eksplozję siły mentalnej z punktu, który widzisz w zasięgu. Każde stworzenie w sferze o promieniu 20 stóp, której środkiem jest ten punkt, musi wykonać rzut obronny na Zręczność. W przypadku nieudanego rzutu obronnego cel otrzymuje obrażenia od mocy {@damage 5d6} i zostaje odepchnięty na 10 stóp od środka obszaru. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie jest odpychany."
           ]
         },
         {
@@ -3698,7 +3698,7 @@
         {
           "name": "5. krąg",
           "entries": [
-            "Chętne stworzenie, którego dotkniesz, zyskuje zdolność widzenia rzeczy takimi, jakie są w rzeczywistości. Na pewien czas stworzenie posiada {@sense truesight}, automatycznie zauważa sekretne drzwi ukryte za pomocą magii lub psioniki i może widzieć Plan Eteryczny na odległość 30 metrów."
+            "Chętne stworzenie, którego dotkniesz, zyskuje zdolność widzenia rzeczy takimi, jakie są w rzeczywistości. Na pewien czas stworzenie posiada {@sense truesight}, automatycznie zauważa sekretne drzwi ukryte za pomocą magii lub psioniki i może widzieć Plan Eteryczny na odległość 120 stóp."
           ]
         },
         {
@@ -3798,7 +3798,7 @@
     "entries": [
       "{@b Czas manifestacji:} 1 akcja",
       "{@b Zasięg:} 30 stóp",
-      "Wybierasz istotę w zasięgu i próbujesz zmienić jej stosunek do grawitacji. Cel musi odnieść sukces w rzucie obronnym na Kondycję lub cierpieć przez określony czas jeden z wybranych przez ciebie efektów (obrona kończy się na końcu tury):"
+      "Wybierasz istotę w zasięgu i próbujesz zmienić jej stosunek do grawitacji. Cel musi zdać rzut obronny na Kondycję lub cierpieć przez określony czas jeden z wybranych przez ciebie efektów (obrona kończy się na końcu tury):"
     ],
     "data": {
       "name": "Waga",
@@ -3809,7 +3809,7 @@
       "entries": [
         "{@b Czas manifestacji:} 1 akcja",
         "{@b Zasięg:} 30 stóp",
-        "Wybierasz istotę w zasięgu i próbujesz zmienić jej stosunek do grawitacji. Cel musi odnieść sukces w rzucie obronnym na Kondycję lub cierpieć przez określony czas jeden z wybranych przez ciebie efektów (obrona kończy się na końcu tury):"
+        "Wybierasz istotę w zasięgu i próbujesz zmienić jej stosunek do grawitacji. Cel musi zdać rzut obronny na Kondycję lub cierpieć przez określony czas jeden z wybranych przez ciebie efektów (obrona kończy się na końcu tury):"
       ],
       "modes": [
         {

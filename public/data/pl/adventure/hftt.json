@@ -19,15 +19,15 @@
         },
         {
           "type": "section",
-          "name": "Notatki dla siebie (jako Mistrz Podziemi)",
+          "name": "Notatki dla siebie (jako Mistrz Gry)",
           "page": 3,
           "id": "001",
           "entries": [
             "Powinniśmy być w stanie ukończyć tę historię w ciągu jednego wieczoru (może w długi weekend, jeśli Dustin naprawdę wciągnie się w odgrywanie ról), ale nie spiesz się. Dopóki wszyscy dobrze się bawią, niech to trwa tak długo, jak to konieczne. Chodzi o zabawę.",
-            "Opisz każdą scenę. Powiedz im na początku, co ich bohaterowie widzą, słyszą lub czują, a potem po prostu pozwól im odejść. Mówią, co robią bohaterowie, a ja im mówię, co się dzieje. Ale nie przejmuj kontroli nad ich postaciami. Kontroluję wszystko inne - potwory, postacie niezależne (NPC, takie jak Sir Tristan), nawet otoczenie (takie jak pułapki) - a kości pokazują, jak się sprawy potoczyły!",
+            "Opisz każdą scenę. Powiedz im na początku, co ich bohaterowie widzą, słyszą lub czują, a potem po prostu pozwól im odejść. Mówią, co robią bohaterowie, a ja im mówię, co się dzieje. Ale nie przejmuj kontroli nad ich postaciami. Kontroluję wszystko inne - potwory, postacie niezależne (BN, takie jak Sir Tristan), nawet otoczenie (takie jak pułapki) - a kości pokazują, jak się sprawy potoczyły!",
             "Wszystkie stworzenia zapisane podkreśleniem można znaleźć w sekcji Potwory w instrukcji.",
-            "Nie martw się zbytnio o prawidłowe przestrzeganie zasad lub bycie doskonałym DM (to skrót od Mistrz Gry). Po prostu zrelaksuj się, pozwól, aby wszystko działo się naturalnie i ciesz się grą. Jeśli sytuacja stanie się niejasna - szczególnie w walce - zrób to, co wydaje się sprawiedliwe i idź dalej.",
-            "Jak mówi instrukcja, moim zadaniem jako DM jest upewnienie się, że wszyscy dobrze się bawią, a historia toczy się gładko."
+            "Nie martw się zbytnio o prawidłowe przestrzeganie zasad lub bycie doskonałym MG (to skrót od Mistrz Gry). Po prostu zrelaksuj się, pozwól, aby wszystko działo się naturalnie i ciesz się grą. Jeśli sytuacja stanie się niejasna - szczególnie w walce - zrób to, co wydaje się sprawiedliwe i idź dalej.",
+            "Jak mówi instrukcja, moim zadaniem jako MG jest upewnienie się, że wszyscy dobrze się bawią, a historia toczy się gładko."
           ]
         },
         {
@@ -60,7 +60,7 @@
               "entries": [
                 "Sir Tristan oferuje im ogromne nagrody za udział w tej niebezpiecznej misji. Zacznij od zaoferowania po 100 sztuk złota i pozwól im negocjować, jeśli chcą więcej. Jeśli grupa stanie się zbyt zachłanna, Sir Tristan przypomina im, że są starymi przyjaciółmi.",
                 "Kiedy umowa zostanie zawarta, Sir Tristan może mieć dla grupy niespodziankę. Jeśli bohaterowie wynegocjowali uczciwy układ i szanowali swoją przyjaźń z Sir Tristanem, podaruje im on magiczny ekwipunek, który przyda się w tej przygodzie. Jeśli byli chciwi lub zachowywali się tak, jakby nie obchodziła ich przyjaźń z Sir Tristanem, nie da im nic więcej.",
-                "Zaczyna od dwóch {@item Bag of Holding||torby do przechowywania}, dzięki czemu mogą z łatwością nosić odcięte głowy tesalhydry. Następnie dla każdej postaci zapewnia {@item ring of protection} i a {@item potion of healing}. Wreszcie ma dwie bronie - a {@item wand of magic missiles} i ten wielki miecz:",
+                "Zaczyna od dwóch {@item Bag of Holding||torby do przechowywania}, dzięki czemu mogą z łatwością nosić odcięte głowy tesalhydry. Następnie dla każdej postaci zapewnia {@item ring of protection} i {@item potion of healing}. Wreszcie ma dwie bronie - a {@item wand of magic missiles} i ten wielki miecz:",
                 "{@item Winter's Dark Bite|HftT}. Ten wielki miecz jest wykonany z nieznanego czarnego metalu. W większości przypadków działa jako {@item +1 greatsword}. Ale użyty przeciwko tesalhydrze działa jak: {@item +3 greatsword}. Będąc w pozycji do góry nogami, działa jak wielki miecz +4."
               ]
             }
@@ -72,7 +72,7 @@
           "page": 7,
           "id": "005",
           "entries": [
-            "Gdy bohaterowie szukają tesalhydry, po drodze spotykają innych ludzi. Zapewnij im kilka krótkich spotkań polegających na odgrywaniu ról. Niektórzy NPC mają przydatne informacje, a inni to tylko odwrócenie uwagi. Upewnij się jednak, że sceny są zabawne, w przeciwnym razie grupa może je zignorować (zwłaszcza Lucas - będzie chciał skupić się wyłącznie na interesach).",
+            "Gdy bohaterowie szukają tesalhydry, po drodze spotykają innych ludzi. Zapewnij im kilka krótkich spotkań polegających na odgrywaniu ról. Niektórzy BN mają przydatne informacje, a inni to tylko odwrócenie uwagi. Upewnij się jednak, że sceny są zabawne, w przeciwnym razie grupa może je zignorować (zwłaszcza Lucas - będzie chciał skupić się wyłącznie na interesach).",
             {
               "type": "list",
               "items": [
@@ -91,7 +91,7 @@
           "page": 8,
           "id": "006",
           "entries": [
-            "Niech jedna postać (wybór grupy) wykona a {@dc 12} test umiejętności - Inteligencja ({@skill Nature}) jeśli szukają jaskiń troglodytów, Mądrość ({@skill Survival}), jeśli szukają śladów tesalhydry lub innej umiejętności pasującej do ich działań.",
+            "Niech jedna postać (wybór grupy) wykona {@dc 12} test umiejętności - Inteligencja ({@skill Nature}) jeśli szukają jaskiń troglodytów, Mądrość ({@skill Survival}), jeśli szukają śladów tesalhydry lub innej umiejętności pasującej do ich działań.",
             "Jeśli kontrola się powiedzie, dotarli do jaskiń troglodytów. Użyj mapy, aby opisać, co widzą bohaterowie. Pozwól im wybrać, w jakiej kolejności będą zwiedzać jaskinie. Kiedy dotrą do ponumerowanego obszaru, zobacz opis tego obszaru na mapie poniżej.",
             "Jeśli test umiejętności się nie powiedzie, nadal przybywają do jaskiń, ale niestety robią to w tym samym czasie, co powracająca grupa myśliwska złożona z 8 osób {@creature Troglodyte||troglodyci}. Muszą pokonać grupę myśliwską, zanim będą mogli wejść do jaskiń.",
             {
@@ -2012,7 +2012,7 @@
                       "page": 9,
                       "id": "009",
                       "entries": [
-                        "Sukces {@dc 15} Inteligencja ({@skill Investigation}) lub Mądrość ({@skill Survival}) kontrola wykazała, że ​​wejście do jaskini odwiedziło ostatnio około 25 troglodytów, tesalhydra i sowodźwiedź."
+                        "Sukces w teście Inteligencji ({@skill Investigation}) {@dc 15} lub Mądrość ({@skill Survival}) kontrola wykazała, że wejście do jaskini odwiedziło ostatnio około 25 troglodytów, tesalhydra i sowodźwiedź."
                       ]
                     },
                     {
@@ -2030,7 +2030,7 @@
                       "page": 9,
                       "id": "00b",
                       "entries": [
-                        "Jaskinia jest pusta, ale korytarz prowadzący do obszaru 4 jest uwięziony, co wymaga powodzenia {@dc 10} test umiejętności wykrywania, używając Inteligencji ({@skill Investigation}) lub rozbroić, używając Zręczności. Jeśli zostanie uruchomiony, dach się zawali. Każdy, kto znajdzie się na sali, musi wykonać a {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
+                        "Jaskinia jest pusta, ale korytarz prowadzący do obszaru 4 jest uwięziony, co wymaga powodzenia {@dc 10} test umiejętności wykrywania, używając Inteligencji ({@skill Investigation}) lub rozbroić, używając Zręczności. Jeśli zostanie uruchomiony, dach się zawali. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
                       ]
                     },
                     {
@@ -2066,7 +2066,7 @@
                       "page": 10,
                       "id": "00f",
                       "entries": [
-                        "Ten pokój jest jak obszar 4, ale wszystko jest zepsute i bezwartościowe. Jeden wazon jest uwięziony, co wymaga powodzenia {@dc 10} Inteligencja ({@skill Investigation}) sprawdź, czy zostało wykryte i zakończyło się sukcesem {@dc 10} Test zręczności w celu rozbrojenia. Jeśli zostanie aktywowany, korytarz prowadzący do obszaru 5 zawali się. Każdy, kto znajdzie się na sali, musi wykonać a {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
+                        "Ten pokój jest jak obszar 4, ale wszystko jest zepsute i bezwartościowe. Jeden wazon jest uwięziony, co wymaga powodzenia w teście Inteligencji ({@skill Investigation}) {@dc 10}, czy zostało wykryte i zakończyło się sukcesem test Zręczności {@dc 10} w celu rozbrojenia. Jeśli zostanie aktywowany, korytarz prowadzący do obszaru 5 zawali się. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
                       ]
                     },
                     {
@@ -2084,7 +2084,7 @@
                       "page": 10,
                       "id": "011",
                       "entries": [
-                        "Jeden {@creature owlbear} jest tutaj i śpi. Postacie mogą próbować Zręczności ({@skill Stealth}) sprawdza swoją pasywną percepcję (13). Porażka oznacza, że ​​budzi się i atakuje."
+                        "Jeden {@creature owlbear} jest tutaj i śpi. Postacie mogą próbować Zręczności ({@skill Stealth}) swoją pasywną percepcję (13). Porażka oznacza, że budzi się i atakuje."
                       ]
                     },
                     {
@@ -2093,7 +2093,7 @@
                       "page": 10,
                       "id": "012",
                       "entries": [
-                        "Naturalne źródło zasila głęboki na 3 metry basen czystej, świeżej wody. W basenie mieszka A {@creature giant frog}, który wyskakuje i atakuje pierwszą postać, która dotknie wody."
+                        "Naturalne źródło zasila głęboki na 10 stóp basen czystej, świeżej wody. W basenie mieszka A {@creature giant frog}, który wyskakuje i atakuje pierwszą postać, która dotknie wody."
                       ]
                     },
                     {
@@ -2254,7 +2254,7 @@
                       "page": 12,
                       "id": "01b",
                       "entries": [
-                        "W korytarzu na całej długości znajduje się pułapka. Postacie muszą odnieść sukces {@dc 12} Inteligencja ({@skill Investigation}) sprawdza wykrywanie pułapki i kończy się sukcesem {@dc 12} Test zręczności pozwalający bezpiecznie przejść obok niego. Ci, którym nie powiedzie się test Zręczności, wpadają i biorą {@dice 1d6} obrażenia obuchowe. Wyjście z dołu jest łatwe."
+                        "W korytarzu na całej długości znajduje się pułapka. Postacie muszą wykonać udany test Inteligencji ({@skill Investigation}) {@dc 12} wykrywanie pułapki i kończy się sukcesem test Zręczności {@dc 12} pozwalający bezpiecznie przejść obok niego. Ci, którym nie powiedzie się test Zręczności, wpadają i biorą {@dice 1d6} obrażenia obuchowe. Wyjście z dołu jest łatwe."
                       ]
                     },
                     {
@@ -2363,8 +2363,8 @@
                       "id": "026",
                       "entries": [
                         "Zwykła kobieta ubrana w fartuch i puste miejsce na drugi posąg.",
-                        "W pokoju znajduje się duży stół zastawiony wieloma małymi posągami, w tym tortem, ciastem, kołowrotkiem, koszem na bieliznę, talerzem ze stekiem, żołnierzykiem, mieczem i dwudziestoma czterema rzeźbami wron.",
-                        "Aby rozwiązać zagadkę, bohaterowie muszą umieścić właściwą statuę ze stołu w pustym miejscu na półce 3. Jeśli umieścili na półce niewłaściwą rzeźbę, wszyscy w pomieszczeniu biorą {@dice 1d4} obrażenia od pioruna. Muszą spróbować jeszcze raz. Jeśli postawią tam odpowiedni posąg, drzwi się otworzą.",
+                        "W pokoju znajduje się duży tabela zastawiony wieloma małymi posągami, w tym tortem, ciastem, kołowrotkiem, koszem na bieliznę, talerzem ze stekiem, żołnierzykiem, mieczem i dwudziestoma czterema rzeźbami wron.",
+                        "Aby rozwiązać zagadkę, bohaterowie muszą umieścić właściwą statuę z tabeli w pustym miejscu na półce 3. Jeśli umieścili na półce niewłaściwą rzeźbę, wszyscy w pomieszczeniu biorą {@dice 1d4} obrażenia od pioruna. Muszą spróbować jeszcze raz. Jeśli postawią tam odpowiedni posąg, drzwi się otworzą.",
                         "Rozwiązanie. Kosz na bieliznę. To są postacie z rymowanki \"Zaśpiewaj piosenkę o Sixpence\"."
                       ]
                     },
@@ -2387,7 +2387,7 @@
                       "id": "028",
                       "entries": [
                         "Gdy grupa rozwiązuje obie zagadki Zaginionego Rycerza, gratuluje im sprytu.",
-                        "Rycerz wyjaśnia, że ​​Przeklęty Labirynt nie znajduje się w naszym świecie. Jest zbudowany w półpłatie. Tesalhydra znalazła sposób na przedostanie się przez nią do miejsca zwanego Upside Down. Zaginiony Rycerz pokazuje bohaterom, jak to się robi, ale ostrzega, że ​​jest to przejście w jedną stronę - będą musieli znaleźć inną drogę do domu."
+                        "Rycerz wyjaśnia, że Przeklęty Labirynt nie znajduje się w naszym świecie. Jest zbudowany w półpłatie. Tesalhydra znalazła sposób na przedostanie się przez nią do miejsca zwanego Upside Down. Zaginiony Rycerz pokazuje bohaterom, jak to się robi, ale ostrzega, że jest to przejście w jedną stronę - będą musieli znaleźć inną drogę do domu."
                       ]
                     }
                   ]
@@ -2403,7 +2403,7 @@
           "id": "029",
           "entries": [
             "\"Do góry nogami\" to rodzaj alternatywnego wymiaru - echo Planu Materialnego (na którym wszyscy żyjemy). Oznacza to, że pod pewnymi względami jest on bardzo podobny do naszego świata, ale pod innymi jest zupełnie inny.",
-            "Upside Down to zimne i ciemne miejsce. Tam zawsze jest noc i powietrze jest zawsze zimne (jak tuż przed burzą śnieżną). W Upside Down nigdy nie poczujesz ciepła. Ponadto postacie nie otrzymują naturalnego leczenia podczas przebywania w pozycji do góry nogami: niezależnie od tego, jak długo odpoczywasz, nie odzyskujesz żadnych punktów wytrzymałości i nie możesz wydawać Kostek Wytrzymałości. Magiczne uzdrawianie nadal działa.",
+            "Upside Down to zimne i ciemne miejsce. Tam zawsze jest noc i powietrze jest zawsze zimne (jak tuż przed burzą śnieżną). W Upside Down nigdy nie poczujesz ciepła. Ponadto postacie nie otrzymują naturalnego leczenia podczas przebywania w pozycji do góry nogami: niezależnie od tego, jak długo odpoczywasz, nie odzyskujesz żadnych punktów wytrzymałości i nie możesz wydawać Kości wytrzymałości. Magiczne uzdrawianie nadal działa.",
             "W miejscach, gdzie nasz świat i Upside Down stykają się ze sobą, Upside Down wygląda jak nasz świat - te same budynki, drzewa i inne konstrukcje - ale zawsze są zepsute i zniszczone. To są miejsca, w których możesz przemieszczać się pomiędzy samolotami, jeśli wiesz jak.",
             "W miejscach, gdzie światy się nie stykają, Upside Down wygląda jak nawiedzony las.",
             {
@@ -2465,10 +2465,10 @@
                   "height": 1000,
                   "credit": "Stan!"
                 },
-                "Tesalhydra wykorzystuje Odwróconą Stronę, aby powrócić do swojego legowiska i nie zostać wyśledzonym. Legowisko to jaskinia, w której styka się Plan Materialny i Do góry nogami. Rośnie tam szczególna roślina - roślina, której kwiaty kwitną w obu światach. Kwiatów tych można używać do przemieszczania się pomiędzy światami, jeśli wykonasz określony rytuał. Kluczowym składnikiem tego rytuału jest krew potwora (rodzaj stworzenia). Tesalhydra jest potworem, więc może użyć własnej krwi, aby otworzyć bramę.",
+                "Tesalhydra wykorzystuje Odwróconą Stronę, aby powrócić do swojego legowiska i nie zostać wyśledzonym. Legowisko to jaskinia, w której styka się Plan Materialny i do góry nogami. Rośnie tam szczególna roślina - roślina, której kwiaty kwitną w obu światach. Kwiatów tych można używać do przemieszczania się pomiędzy światami, jeśli wykonasz określony rytuał. Kluczowym składnikiem tego rytuału jest krew potwora (rodzaj stworzenia). Tesalhydra jest potworem, więc może użyć własnej krwi, aby otworzyć bramę.",
                 "Dumna Księżniczka może wskazać im jaskinię, w której rosną kwiaty, ale jeśli postacie będą chciały otworzyć bramę, będą potrzebować także krwi potwora. Na szczęście zna jednego, który ostatnio kręci się po Upside Down: a {@creature demogorgon|HftT}!",
-                "Mówi im, że demogorgona przyciąga zapach krwi. Najprostszym sposobem na zwrócenie jego uwagi jest rozlanie krwi na ziemię. Ponieważ jednak w \"Do góry nogami\" jest tak mało stworzeń, jedynym źródłem są sami bohaterowie. Ostrożnie posługując się bronią, postać może zadać niewielkie obrażenia (przeciąć dłoń), zadając 1 PŻ obrażeń i rozlewając niewielką ilość krwi. Jeśli grupa przeleje w sumie 3 punkty życia krwi, przybędzie demogorgon {@dice 1d6} kilka minut później, wyskakując z ciemności i atakując grupę.",
-                "Jeśli bohaterowie nie chcą rozlać własnej krwi, mogą prześladować demogorgona, ale jest to bardzo trudne. Jedna postać powinna spróbować a {@dc 15} Mądrość ({@skill Survival}) sprawdź grupę. Jeśli to się powiedzie, znaleźli Demogorgona. Jeśli się nie powiedzie, grupa może spróbować ponownie (sprawdzając tę ​​samą postać lub inną). Jeśli grupie poniesie porażkę trzy razy, demogorgon odnajdzie ich i zaatakuje, ale postacie tak {@status surprised} (zobacz rozdział 2 instrukcji, jak działa niespodzianka)."
+                "Mówi im, że demogorgona przyciąga zapach krwi. Najprostszym sposobem na zwrócenie jego uwagi jest rozlanie krwi na ziemię. Ponieważ jednak w \"Do góry nogami\" jest tak mało stworzeń, jedynym źródłem są sami bohaterowie. Ostrożnie posługując się bronią, postać może zadać niewielkie obrażenia (przeciąć dłoń), zadając 1 PŻ obrażeń i rozlewając niewielką ilość krwi. Jeśli grupa przeleje w sumie 3 punkty wytrzymałości krwi, przybędzie demogorgon {@dice 1d6} kilka minut później, wyskakując z ciemności i atakując grupę.",
+                "Jeśli bohaterowie nie chcą rozlać własnej krwi, mogą prześladować demogorgona, ale jest to bardzo trudne. Jedna postać powinna spróbować test Mądrości ({@skill Survival}) {@dc 15} grupę. Jeśli to się powiedzie, znaleźli Demogorgona. Jeśli się nie powiedzie, grupa może spróbować ponownie (sprawdzając tę samą postać lub inną). Jeśli grupie poniesie porażkę trzy razy, demogorgon odnajdzie ich i zaatakuje, ale postacie tak {@status surprised} (zobacz rozdział 2 instrukcji, jak działa niespodzianka)."
               ]
             },
             {
@@ -2497,7 +2497,7 @@
               "page": 20,
               "id": "02e",
               "entries": [
-                "Gdy bohaterowie zdobędą wystarczającą ilość krwi Demogorgona, mogą zanieść ją do jaskini z kwiatami. Jeśli poleją krwią jeden z kwiatów, ten gwałtownie pęknie (każdy, kto stanie obok kwiatu, musi odnieść sukces {@dc 12} Uratuj zręczność lub zostań powalony {@condition prone}), tworząc bramę krzyżową. Przejście przez nie prowadzi do obszaru 1 legowiska tesalhydry."
+                "Gdy bohaterowie zdobędą wystarczającą ilość krwi Demogorgona, mogą zanieść ją do jaskini z kwiatami. Jeśli poleją krwią jeden z kwiatów, ten gwałtownie pęknie (każdy, kto stanie obok kwiatu, musi odnieść {@dc 12} Uratuj zręczność lub zostań powalony {@condition prone}), tworząc bramę krzyżową. Przejście przez nie prowadzi do obszaru 1 legowiska tesalhydry."
               ]
             }
           ]
@@ -3951,8 +3951,8 @@
                       "page": 22,
                       "id": "034",
                       "entries": [
-                        "Jest tam dół o szerokości 20 stóp. To wymaga sukcesu {@dc 12} Wytrzymałość ({@skill Athletics}) zaznacz, aby przeskoczyć. Nieudany skok bez przywiązanej liny zabezpieczającej oznacza, że ​​spadasz w ciemność i bierzesz {@dice 3d10} obrażenia obuchowe. Jama jest głęboka na 30 stóp.",
-                        "W pobliżu znajduje się ukryte przejście (oznaczone na mapie literą \"S\"). To wymaga sukcesu {@dc 12} Mądrość ({@skill Perception}) sprawdź, żeby to zauważyć. Po znalezieniu można go swobodnie używać."
+                        "Jest tam dół o szerokości 20 stóp. To wymaga udanego testu Siły ({@skill Athletics}) {@dc 12} zaznacz, aby przeskoczyć. Nieudany skok bez przywiązanej liny zabezpieczającej oznacza, że spadasz w ciemność i bierzesz {@dice 3d10} obrażenia obuchowe. Jama jest głęboka na 30 stóp.",
+                        "W pobliżu znajduje się ukryte przejście (oznaczone na mapie literą \"S\"). To wymaga sukcesu w teście Mądrości ({@skill Perception}) {@dc 12}, żeby to zauważyć. Po znalezieniu można go swobodnie używać."
                       ]
                     },
                     {
@@ -4020,7 +4020,7 @@
               "page": 49,
               "id": "03a",
               "entries": [
-                "Być może najlepszą nagrodą ze wszystkich jest to, że każda postać zyskuje poziom. Wykorzystaj informacje zawarte w {@book Player's Handbook|PHB} aby uczynić je czwartym poziomem. Będą wtedy gotowi na poszukiwanie dalszych przygód i nagród w przyszłych grach Dungeons & Dragons!"
+                "Być może najlepszą nagrodą ze wszystkich jest to, że każda postać zyskuje poziom. Wykorzystaj informacje zawarte w {@book Podręczniku Gracza|PHB} aby uczynić je czwartym poziomem. Będą wtedy gotowi na poszukiwanie dalszych przygód i nagród w przyszłych grach Dungeons & Dragons!"
               ]
             }
           ]
@@ -4029,15 +4029,15 @@
     },
     "0:001": {
       "type": "section",
-      "name": "Notatki dla siebie (jako Mistrz Podziemi)",
+      "name": "Notatki dla siebie (jako Mistrz Gry)",
       "page": 3,
       "id": "001",
       "entries": [
         "Powinniśmy być w stanie ukończyć tę historię w ciągu jednego wieczoru (może w długi weekend, jeśli Dustin naprawdę wciągnie się w odgrywanie ról), ale nie spiesz się. Dopóki wszyscy dobrze się bawią, niech to trwa tak długo, jak to konieczne. Chodzi o zabawę.",
-        "Opisz każdą scenę. Powiedz im na początku, co ich bohaterowie widzą, słyszą lub czują, a potem po prostu pozwól im odejść. Mówią, co robią bohaterowie, a ja im mówię, co się dzieje. Ale nie przejmuj kontroli nad ich postaciami. Kontroluję wszystko inne - potwory, postacie niezależne (NPC, takie jak Sir Tristan), nawet otoczenie (takie jak pułapki) - a kości pokazują, jak się sprawy potoczyły!",
+        "Opisz każdą scenę. Powiedz im na początku, co ich bohaterowie widzą, słyszą lub czują, a potem po prostu pozwól im odejść. Mówią, co robią bohaterowie, a ja im mówię, co się dzieje. Ale nie przejmuj kontroli nad ich postaciami. Kontroluję wszystko inne - potwory, postacie niezależne (BN, takie jak Sir Tristan), nawet otoczenie (takie jak pułapki) - a kości pokazują, jak się sprawy potoczyły!",
         "Wszystkie stworzenia zapisane podkreśleniem można znaleźć w sekcji Potwory w instrukcji.",
-        "Nie martw się zbytnio o prawidłowe przestrzeganie zasad lub bycie doskonałym DM (to skrót od Mistrz Gry). Po prostu zrelaksuj się, pozwól, aby wszystko działo się naturalnie i ciesz się grą. Jeśli sytuacja stanie się niejasna - szczególnie w walce - zrób to, co wydaje się sprawiedliwe i idź dalej.",
-        "Jak mówi instrukcja, moim zadaniem jako DM jest upewnienie się, że wszyscy dobrze się bawią, a historia toczy się gładko."
+        "Nie martw się zbytnio o prawidłowe przestrzeganie zasad lub bycie doskonałym MG (to skrót od Mistrz Gry). Po prostu zrelaksuj się, pozwól, aby wszystko działo się naturalnie i ciesz się grą. Jeśli sytuacja stanie się niejasna - szczególnie w walce - zrób to, co wydaje się sprawiedliwe i idź dalej.",
+        "Jak mówi instrukcja, moim zadaniem jako MG jest upewnienie się, że wszyscy dobrze się bawią, a historia toczy się gładko."
       ]
     },
     "0:002": {
@@ -4070,7 +4070,7 @@
           "entries": [
             "Sir Tristan oferuje im ogromne nagrody za udział w tej niebezpiecznej misji. Zacznij od zaoferowania po 100 sztuk złota i pozwól im negocjować, jeśli chcą więcej. Jeśli grupa stanie się zbyt zachłanna, Sir Tristan przypomina im, że są starymi przyjaciółmi.",
             "Kiedy umowa zostanie zawarta, Sir Tristan może mieć dla grupy niespodziankę. Jeśli bohaterowie wynegocjowali uczciwy układ i szanowali swoją przyjaźń z Sir Tristanem, podaruje im on magiczny ekwipunek, który przyda się w tej przygodzie. Jeśli byli chciwi lub zachowywali się tak, jakby nie obchodziła ich przyjaźń z Sir Tristanem, nie da im nic więcej.",
-            "Zaczyna od dwóch {@item Bag of Holding||torby do przechowywania}, dzięki czemu mogą z łatwością nosić odcięte głowy tesalhydry. Następnie dla każdej postaci zapewnia {@item ring of protection} i a {@item potion of healing}. Wreszcie ma dwie bronie - a {@item wand of magic missiles} i ten wielki miecz:",
+            "Zaczyna od dwóch {@item Bag of Holding||torby do przechowywania}, dzięki czemu mogą z łatwością nosić odcięte głowy tesalhydry. Następnie dla każdej postaci zapewnia {@item ring of protection} i {@item potion of healing}. Wreszcie ma dwie bronie - a {@item wand of magic missiles} i ten wielki miecz:",
             "{@item Winter's Dark Bite|HftT}. Ten wielki miecz jest wykonany z nieznanego czarnego metalu. W większości przypadków działa jako {@item +1 greatsword}. Ale użyty przeciwko tesalhydrze działa jak: {@item +3 greatsword}. Będąc w pozycji do góry nogami, działa jak wielki miecz +4."
           ]
         }
@@ -4084,7 +4084,7 @@
       "entries": [
         "Sir Tristan oferuje im ogromne nagrody za udział w tej niebezpiecznej misji. Zacznij od zaoferowania po 100 sztuk złota i pozwól im negocjować, jeśli chcą więcej. Jeśli grupa stanie się zbyt zachłanna, Sir Tristan przypomina im, że są starymi przyjaciółmi.",
         "Kiedy umowa zostanie zawarta, Sir Tristan może mieć dla grupy niespodziankę. Jeśli bohaterowie wynegocjowali uczciwy układ i szanowali swoją przyjaźń z Sir Tristanem, podaruje im on magiczny ekwipunek, który przyda się w tej przygodzie. Jeśli byli chciwi lub zachowywali się tak, jakby nie obchodziła ich przyjaźń z Sir Tristanem, nie da im nic więcej.",
-        "Zaczyna od dwóch {@item Bag of Holding||torby do przechowywania}, dzięki czemu mogą z łatwością nosić odcięte głowy tesalhydry. Następnie dla każdej postaci zapewnia {@item ring of protection} i a {@item potion of healing}. Wreszcie ma dwie bronie - a {@item wand of magic missiles} i ten wielki miecz:",
+        "Zaczyna od dwóch {@item Bag of Holding||torby do przechowywania}, dzięki czemu mogą z łatwością nosić odcięte głowy tesalhydry. Następnie dla każdej postaci zapewnia {@item ring of protection} i {@item potion of healing}. Wreszcie ma dwie bronie - a {@item wand of magic missiles} i ten wielki miecz:",
         "{@item Winter's Dark Bite|HftT}. Ten wielki miecz jest wykonany z nieznanego czarnego metalu. W większości przypadków działa jako {@item +1 greatsword}. Ale użyty przeciwko tesalhydrze działa jak: {@item +3 greatsword}. Będąc w pozycji do góry nogami, działa jak wielki miecz +4."
       ]
     },
@@ -4094,7 +4094,7 @@
       "page": 7,
       "id": "005",
       "entries": [
-        "Gdy bohaterowie szukają tesalhydry, po drodze spotykają innych ludzi. Zapewnij im kilka krótkich spotkań polegających na odgrywaniu ról. Niektórzy NPC mają przydatne informacje, a inni to tylko odwrócenie uwagi. Upewnij się jednak, że sceny są zabawne, w przeciwnym razie grupa może je zignorować (zwłaszcza Lucas - będzie chciał skupić się wyłącznie na interesach).",
+        "Gdy bohaterowie szukają tesalhydry, po drodze spotykają innych ludzi. Zapewnij im kilka krótkich spotkań polegających na odgrywaniu ról. Niektórzy BN mają przydatne informacje, a inni to tylko odwrócenie uwagi. Upewnij się jednak, że sceny są zabawne, w przeciwnym razie grupa może je zignorować (zwłaszcza Lucas - będzie chciał skupić się wyłącznie na interesach).",
         {
           "type": "list",
           "items": [
@@ -4113,7 +4113,7 @@
       "page": 8,
       "id": "006",
       "entries": [
-        "Niech jedna postać (wybór grupy) wykona a {@dc 12} test umiejętności - Inteligencja ({@skill Nature}) jeśli szukają jaskiń troglodytów, Mądrość ({@skill Survival}), jeśli szukają śladów tesalhydry lub innej umiejętności pasującej do ich działań.",
+        "Niech jedna postać (wybór grupy) wykona {@dc 12} test umiejętności - Inteligencja ({@skill Nature}) jeśli szukają jaskiń troglodytów, Mądrość ({@skill Survival}), jeśli szukają śladów tesalhydry lub innej umiejętności pasującej do ich działań.",
         "Jeśli kontrola się powiedzie, dotarli do jaskiń troglodytów. Użyj mapy, aby opisać, co widzą bohaterowie. Pozwól im wybrać, w jakiej kolejności będą zwiedzać jaskinie. Kiedy dotrą do ponumerowanego obszaru, zobacz opis tego obszaru na mapie poniżej.",
         "Jeśli test umiejętności się nie powiedzie, nadal przybywają do jaskiń, ale niestety robią to w tym samym czasie, co powracająca grupa myśliwska złożona z 8 osób {@creature Troglodyte||troglodyci}. Muszą pokonać grupę myśliwską, zanim będą mogli wejść do jaskiń.",
         {
@@ -6034,7 +6034,7 @@
                   "page": 9,
                   "id": "009",
                   "entries": [
-                    "Sukces {@dc 15} Inteligencja ({@skill Investigation}) lub Mądrość ({@skill Survival}) kontrola wykazała, że ​​wejście do jaskini odwiedziło ostatnio około 25 troglodytów, tesalhydra i sowodźwiedź."
+                    "Sukces w teście Inteligencji ({@skill Investigation}) {@dc 15} lub Mądrość ({@skill Survival}) kontrola wykazała, że wejście do jaskini odwiedziło ostatnio około 25 troglodytów, tesalhydra i sowodźwiedź."
                   ]
                 },
                 {
@@ -6052,7 +6052,7 @@
                   "page": 9,
                   "id": "00b",
                   "entries": [
-                    "Jaskinia jest pusta, ale korytarz prowadzący do obszaru 4 jest uwięziony, co wymaga powodzenia {@dc 10} test umiejętności wykrywania, używając Inteligencji ({@skill Investigation}) lub rozbroić, używając Zręczności. Jeśli zostanie uruchomiony, dach się zawali. Każdy, kto znajdzie się na sali, musi wykonać a {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
+                    "Jaskinia jest pusta, ale korytarz prowadzący do obszaru 4 jest uwięziony, co wymaga powodzenia {@dc 10} test umiejętności wykrywania, używając Inteligencji ({@skill Investigation}) lub rozbroić, używając Zręczności. Jeśli zostanie uruchomiony, dach się zawali. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
                   ]
                 },
                 {
@@ -6088,7 +6088,7 @@
                   "page": 10,
                   "id": "00f",
                   "entries": [
-                    "Ten pokój jest jak obszar 4, ale wszystko jest zepsute i bezwartościowe. Jeden wazon jest uwięziony, co wymaga powodzenia {@dc 10} Inteligencja ({@skill Investigation}) sprawdź, czy zostało wykryte i zakończyło się sukcesem {@dc 10} Test zręczności w celu rozbrojenia. Jeśli zostanie aktywowany, korytarz prowadzący do obszaru 5 zawali się. Każdy, kto znajdzie się na sali, musi wykonać a {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
+                    "Ten pokój jest jak obszar 4, ale wszystko jest zepsute i bezwartościowe. Jeden wazon jest uwięziony, co wymaga powodzenia w teście Inteligencji ({@skill Investigation}) {@dc 10}, czy zostało wykryte i zakończyło się sukcesem test Zręczności {@dc 10} w celu rozbrojenia. Jeśli zostanie aktywowany, korytarz prowadzący do obszaru 5 zawali się. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
                   ]
                 },
                 {
@@ -6106,7 +6106,7 @@
                   "page": 10,
                   "id": "011",
                   "entries": [
-                    "Jeden {@creature owlbear} jest tutaj i śpi. Postacie mogą próbować Zręczności ({@skill Stealth}) sprawdza swoją pasywną percepcję (13). Porażka oznacza, że ​​budzi się i atakuje."
+                    "Jeden {@creature owlbear} jest tutaj i śpi. Postacie mogą próbować Zręczności ({@skill Stealth}) swoją pasywną percepcję (13). Porażka oznacza, że budzi się i atakuje."
                   ]
                 },
                 {
@@ -6115,7 +6115,7 @@
                   "page": 10,
                   "id": "012",
                   "entries": [
-                    "Naturalne źródło zasila głęboki na 3 metry basen czystej, świeżej wody. W basenie mieszka A {@creature giant frog}, który wyskakuje i atakuje pierwszą postać, która dotknie wody."
+                    "Naturalne źródło zasila głęboki na 10 stóp basen czystej, świeżej wody. W basenie mieszka A {@creature giant frog}, który wyskakuje i atakuje pierwszą postać, która dotknie wody."
                   ]
                 },
                 {
@@ -6276,7 +6276,7 @@
                   "page": 12,
                   "id": "01b",
                   "entries": [
-                    "W korytarzu na całej długości znajduje się pułapka. Postacie muszą odnieść sukces {@dc 12} Inteligencja ({@skill Investigation}) sprawdza wykrywanie pułapki i kończy się sukcesem {@dc 12} Test zręczności pozwalający bezpiecznie przejść obok niego. Ci, którym nie powiedzie się test Zręczności, wpadają i biorą {@dice 1d6} obrażenia obuchowe. Wyjście z dołu jest łatwe."
+                    "W korytarzu na całej długości znajduje się pułapka. Postacie muszą wykonać udany test Inteligencji ({@skill Investigation}) {@dc 12} wykrywanie pułapki i kończy się sukcesem test Zręczności {@dc 12} pozwalający bezpiecznie przejść obok niego. Ci, którym nie powiedzie się test Zręczności, wpadają i biorą {@dice 1d6} obrażenia obuchowe. Wyjście z dołu jest łatwe."
                   ]
                 },
                 {
@@ -6385,8 +6385,8 @@
                   "id": "026",
                   "entries": [
                     "Zwykła kobieta ubrana w fartuch i puste miejsce na drugi posąg.",
-                    "W pokoju znajduje się duży stół zastawiony wieloma małymi posągami, w tym tortem, ciastem, kołowrotkiem, koszem na bieliznę, talerzem ze stekiem, żołnierzykiem, mieczem i dwudziestoma czterema rzeźbami wron.",
-                    "Aby rozwiązać zagadkę, bohaterowie muszą umieścić właściwą statuę ze stołu w pustym miejscu na półce 3. Jeśli umieścili na półce niewłaściwą rzeźbę, wszyscy w pomieszczeniu biorą {@dice 1d4} obrażenia od pioruna. Muszą spróbować jeszcze raz. Jeśli postawią tam odpowiedni posąg, drzwi się otworzą.",
+                    "W pokoju znajduje się duży tabela zastawiony wieloma małymi posągami, w tym tortem, ciastem, kołowrotkiem, koszem na bieliznę, talerzem ze stekiem, żołnierzykiem, mieczem i dwudziestoma czterema rzeźbami wron.",
+                    "Aby rozwiązać zagadkę, bohaterowie muszą umieścić właściwą statuę z tabeli w pustym miejscu na półce 3. Jeśli umieścili na półce niewłaściwą rzeźbę, wszyscy w pomieszczeniu biorą {@dice 1d4} obrażenia od pioruna. Muszą spróbować jeszcze raz. Jeśli postawią tam odpowiedni posąg, drzwi się otworzą.",
                     "Rozwiązanie. Kosz na bieliznę. To są postacie z rymowanki \"Zaśpiewaj piosenkę o Sixpence\"."
                   ]
                 },
@@ -6409,7 +6409,7 @@
                   "id": "028",
                   "entries": [
                     "Gdy grupa rozwiązuje obie zagadki Zaginionego Rycerza, gratuluje im sprytu.",
-                    "Rycerz wyjaśnia, że ​​Przeklęty Labirynt nie znajduje się w naszym świecie. Jest zbudowany w półpłatie. Tesalhydra znalazła sposób na przedostanie się przez nią do miejsca zwanego Upside Down. Zaginiony Rycerz pokazuje bohaterom, jak to się robi, ale ostrzega, że ​​jest to przejście w jedną stronę - będą musieli znaleźć inną drogę do domu."
+                    "Rycerz wyjaśnia, że Przeklęty Labirynt nie znajduje się w naszym świecie. Jest zbudowany w półpłatie. Tesalhydra znalazła sposób na przedostanie się przez nią do miejsca zwanego Upside Down. Zaginiony Rycerz pokazuje bohaterom, jak to się robi, ale ostrzega, że jest to przejście w jedną stronę - będą musieli znaleźć inną drogę do domu."
                   ]
                 }
               ]
@@ -6432,7 +6432,7 @@
               "page": 9,
               "id": "009",
               "entries": [
-                "Sukces {@dc 15} Inteligencja ({@skill Investigation}) lub Mądrość ({@skill Survival}) kontrola wykazała, że ​​wejście do jaskini odwiedziło ostatnio około 25 troglodytów, tesalhydra i sowodźwiedź."
+                "Sukces w teście Inteligencji ({@skill Investigation}) {@dc 15} lub Mądrość ({@skill Survival}) kontrola wykazała, że wejście do jaskini odwiedziło ostatnio około 25 troglodytów, tesalhydra i sowodźwiedź."
               ]
             },
             {
@@ -6450,7 +6450,7 @@
               "page": 9,
               "id": "00b",
               "entries": [
-                "Jaskinia jest pusta, ale korytarz prowadzący do obszaru 4 jest uwięziony, co wymaga powodzenia {@dc 10} test umiejętności wykrywania, używając Inteligencji ({@skill Investigation}) lub rozbroić, używając Zręczności. Jeśli zostanie uruchomiony, dach się zawali. Każdy, kto znajdzie się na sali, musi wykonać a {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
+                "Jaskinia jest pusta, ale korytarz prowadzący do obszaru 4 jest uwięziony, co wymaga powodzenia {@dc 10} test umiejętności wykrywania, używając Inteligencji ({@skill Investigation}) lub rozbroić, używając Zręczności. Jeśli zostanie uruchomiony, dach się zawali. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
               ]
             },
             {
@@ -6486,7 +6486,7 @@
               "page": 10,
               "id": "00f",
               "entries": [
-                "Ten pokój jest jak obszar 4, ale wszystko jest zepsute i bezwartościowe. Jeden wazon jest uwięziony, co wymaga powodzenia {@dc 10} Inteligencja ({@skill Investigation}) sprawdź, czy zostało wykryte i zakończyło się sukcesem {@dc 10} Test zręczności w celu rozbrojenia. Jeśli zostanie aktywowany, korytarz prowadzący do obszaru 5 zawali się. Każdy, kto znajdzie się na sali, musi wykonać a {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
+                "Ten pokój jest jak obszar 4, ale wszystko jest zepsute i bezwartościowe. Jeden wazon jest uwięziony, co wymaga powodzenia w teście Inteligencji ({@skill Investigation}) {@dc 10}, czy zostało wykryte i zakończyło się sukcesem test Zręczności {@dc 10} w celu rozbrojenia. Jeśli zostanie aktywowany, korytarz prowadzący do obszaru 5 zawali się. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
               ]
             },
             {
@@ -6504,7 +6504,7 @@
               "page": 10,
               "id": "011",
               "entries": [
-                "Jeden {@creature owlbear} jest tutaj i śpi. Postacie mogą próbować Zręczności ({@skill Stealth}) sprawdza swoją pasywną percepcję (13). Porażka oznacza, że ​​budzi się i atakuje."
+                "Jeden {@creature owlbear} jest tutaj i śpi. Postacie mogą próbować Zręczności ({@skill Stealth}) swoją pasywną percepcję (13). Porażka oznacza, że budzi się i atakuje."
               ]
             },
             {
@@ -6513,7 +6513,7 @@
               "page": 10,
               "id": "012",
               "entries": [
-                "Naturalne źródło zasila głęboki na 3 metry basen czystej, świeżej wody. W basenie mieszka A {@creature giant frog}, który wyskakuje i atakuje pierwszą postać, która dotknie wody."
+                "Naturalne źródło zasila głęboki na 10 stóp basen czystej, świeżej wody. W basenie mieszka A {@creature giant frog}, który wyskakuje i atakuje pierwszą postać, która dotknie wody."
               ]
             },
             {
@@ -6539,7 +6539,7 @@
           "page": 9,
           "id": "009",
           "entries": [
-            "Sukces {@dc 15} Inteligencja ({@skill Investigation}) lub Mądrość ({@skill Survival}) kontrola wykazała, że ​​wejście do jaskini odwiedziło ostatnio około 25 troglodytów, tesalhydra i sowodźwiedź."
+            "Sukces w teście Inteligencji ({@skill Investigation}) {@dc 15} lub Mądrość ({@skill Survival}) kontrola wykazała, że wejście do jaskini odwiedziło ostatnio około 25 troglodytów, tesalhydra i sowodźwiedź."
           ]
         },
         {
@@ -6557,7 +6557,7 @@
           "page": 9,
           "id": "00b",
           "entries": [
-            "Jaskinia jest pusta, ale korytarz prowadzący do obszaru 4 jest uwięziony, co wymaga powodzenia {@dc 10} test umiejętności wykrywania, używając Inteligencji ({@skill Investigation}) lub rozbroić, używając Zręczności. Jeśli zostanie uruchomiony, dach się zawali. Każdy, kto znajdzie się na sali, musi wykonać a {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
+            "Jaskinia jest pusta, ale korytarz prowadzący do obszaru 4 jest uwięziony, co wymaga powodzenia {@dc 10} test umiejętności wykrywania, używając Inteligencji ({@skill Investigation}) lub rozbroić, używając Zręczności. Jeśli zostanie uruchomiony, dach się zawali. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
           ]
         },
         {
@@ -6593,7 +6593,7 @@
           "page": 10,
           "id": "00f",
           "entries": [
-            "Ten pokój jest jak obszar 4, ale wszystko jest zepsute i bezwartościowe. Jeden wazon jest uwięziony, co wymaga powodzenia {@dc 10} Inteligencja ({@skill Investigation}) sprawdź, czy zostało wykryte i zakończyło się sukcesem {@dc 10} Test zręczności w celu rozbrojenia. Jeśli zostanie aktywowany, korytarz prowadzący do obszaru 5 zawali się. Każdy, kto znajdzie się na sali, musi wykonać a {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
+            "Ten pokój jest jak obszar 4, ale wszystko jest zepsute i bezwartościowe. Jeden wazon jest uwięziony, co wymaga powodzenia w teście Inteligencji ({@skill Investigation}) {@dc 10}, czy zostało wykryte i zakończyło się sukcesem test Zręczności {@dc 10} w celu rozbrojenia. Jeśli zostanie aktywowany, korytarz prowadzący do obszaru 5 zawali się. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
           ]
         },
         {
@@ -6611,7 +6611,7 @@
           "page": 10,
           "id": "011",
           "entries": [
-            "Jeden {@creature owlbear} jest tutaj i śpi. Postacie mogą próbować Zręczności ({@skill Stealth}) sprawdza swoją pasywną percepcję (13). Porażka oznacza, że ​​budzi się i atakuje."
+            "Jeden {@creature owlbear} jest tutaj i śpi. Postacie mogą próbować Zręczności ({@skill Stealth}) swoją pasywną percepcję (13). Porażka oznacza, że budzi się i atakuje."
           ]
         },
         {
@@ -6620,7 +6620,7 @@
           "page": 10,
           "id": "012",
           "entries": [
-            "Naturalne źródło zasila głęboki na 3 metry basen czystej, świeżej wody. W basenie mieszka A {@creature giant frog}, który wyskakuje i atakuje pierwszą postać, która dotknie wody."
+            "Naturalne źródło zasila głęboki na 10 stóp basen czystej, świeżej wody. W basenie mieszka A {@creature giant frog}, który wyskakuje i atakuje pierwszą postać, która dotknie wody."
           ]
         },
         {
@@ -6640,7 +6640,7 @@
       "page": 9,
       "id": "009",
       "entries": [
-        "Sukces {@dc 15} Inteligencja ({@skill Investigation}) lub Mądrość ({@skill Survival}) kontrola wykazała, że ​​wejście do jaskini odwiedziło ostatnio około 25 troglodytów, tesalhydra i sowodźwiedź."
+        "Sukces w teście Inteligencji ({@skill Investigation}) {@dc 15} lub Mądrość ({@skill Survival}) kontrola wykazała, że wejście do jaskini odwiedziło ostatnio około 25 troglodytów, tesalhydra i sowodźwiedź."
       ]
     },
     "0:00a": {
@@ -6658,7 +6658,7 @@
       "page": 9,
       "id": "00b",
       "entries": [
-        "Jaskinia jest pusta, ale korytarz prowadzący do obszaru 4 jest uwięziony, co wymaga powodzenia {@dc 10} test umiejętności wykrywania, używając Inteligencji ({@skill Investigation}) lub rozbroić, używając Zręczności. Jeśli zostanie uruchomiony, dach się zawali. Każdy, kto znajdzie się na sali, musi wykonać a {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
+        "Jaskinia jest pusta, ale korytarz prowadzący do obszaru 4 jest uwięziony, co wymaga powodzenia {@dc 10} test umiejętności wykrywania, używając Inteligencji ({@skill Investigation}) lub rozbroić, używając Zręczności. Jeśli zostanie uruchomiony, dach się zawali. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
       ]
     },
     "0:00c": {
@@ -6694,7 +6694,7 @@
       "page": 10,
       "id": "00f",
       "entries": [
-        "Ten pokój jest jak obszar 4, ale wszystko jest zepsute i bezwartościowe. Jeden wazon jest uwięziony, co wymaga powodzenia {@dc 10} Inteligencja ({@skill Investigation}) sprawdź, czy zostało wykryte i zakończyło się sukcesem {@dc 10} Test zręczności w celu rozbrojenia. Jeśli zostanie aktywowany, korytarz prowadzący do obszaru 5 zawali się. Każdy, kto znajdzie się na sali, musi wykonać a {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
+        "Ten pokój jest jak obszar 4, ale wszystko jest zepsute i bezwartościowe. Jeden wazon jest uwięziony, co wymaga powodzenia w teście Inteligencji ({@skill Investigation}) {@dc 10}, czy zostało wykryte i zakończyło się sukcesem test Zręczności {@dc 10} w celu rozbrojenia. Jeśli zostanie aktywowany, korytarz prowadzący do obszaru 5 zawali się. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
       ]
     },
     "0:010": {
@@ -6712,7 +6712,7 @@
       "page": 10,
       "id": "011",
       "entries": [
-        "Jeden {@creature owlbear} jest tutaj i śpi. Postacie mogą próbować Zręczności ({@skill Stealth}) sprawdza swoją pasywną percepcję (13). Porażka oznacza, że ​​budzi się i atakuje."
+        "Jeden {@creature owlbear} jest tutaj i śpi. Postacie mogą próbować Zręczności ({@skill Stealth}) swoją pasywną percepcję (13). Porażka oznacza, że budzi się i atakuje."
       ]
     },
     "0:012": {
@@ -6721,7 +6721,7 @@
       "page": 10,
       "id": "012",
       "entries": [
-        "Naturalne źródło zasila głęboki na 3 metry basen czystej, świeżej wody. W basenie mieszka A {@creature giant frog}, który wyskakuje i atakuje pierwszą postać, która dotknie wody."
+        "Naturalne źródło zasila głęboki na 10 stóp basen czystej, świeżej wody. W basenie mieszka A {@creature giant frog}, który wyskakuje i atakuje pierwszą postać, która dotknie wody."
       ]
     },
     "0:013": {
@@ -7000,7 +7000,7 @@
               "page": 12,
               "id": "01b",
               "entries": [
-                "W korytarzu na całej długości znajduje się pułapka. Postacie muszą odnieść sukces {@dc 12} Inteligencja ({@skill Investigation}) sprawdza wykrywanie pułapki i kończy się sukcesem {@dc 12} Test zręczności pozwalający bezpiecznie przejść obok niego. Ci, którym nie powiedzie się test Zręczności, wpadają i biorą {@dice 1d6} obrażenia obuchowe. Wyjście z dołu jest łatwe."
+                "W korytarzu na całej długości znajduje się pułapka. Postacie muszą wykonać udany test Inteligencji ({@skill Investigation}) {@dc 12} wykrywanie pułapki i kończy się sukcesem test Zręczności {@dc 12} pozwalający bezpiecznie przejść obok niego. Ci, którym nie powiedzie się test Zręczności, wpadają i biorą {@dice 1d6} obrażenia obuchowe. Wyjście z dołu jest łatwe."
               ]
             },
             {
@@ -7062,7 +7062,7 @@
           "page": 12,
           "id": "01b",
           "entries": [
-            "W korytarzu na całej długości znajduje się pułapka. Postacie muszą odnieść sukces {@dc 12} Inteligencja ({@skill Investigation}) sprawdza wykrywanie pułapki i kończy się sukcesem {@dc 12} Test zręczności pozwalający bezpiecznie przejść obok niego. Ci, którym nie powiedzie się test Zręczności, wpadają i biorą {@dice 1d6} obrażenia obuchowe. Wyjście z dołu jest łatwe."
+            "W korytarzu na całej długości znajduje się pułapka. Postacie muszą wykonać udany test Inteligencji ({@skill Investigation}) {@dc 12} wykrywanie pułapki i kończy się sukcesem test Zręczności {@dc 12} pozwalający bezpiecznie przejść obok niego. Ci, którym nie powiedzie się test Zręczności, wpadają i biorą {@dice 1d6} obrażenia obuchowe. Wyjście z dołu jest łatwe."
           ]
         },
         {
@@ -7118,7 +7118,7 @@
       "page": 12,
       "id": "01b",
       "entries": [
-        "W korytarzu na całej długości znajduje się pułapka. Postacie muszą odnieść sukces {@dc 12} Inteligencja ({@skill Investigation}) sprawdza wykrywanie pułapki i kończy się sukcesem {@dc 12} Test zręczności pozwalający bezpiecznie przejść obok niego. Ci, którym nie powiedzie się test Zręczności, wpadają i biorą {@dice 1d6} obrażenia obuchowe. Wyjście z dołu jest łatwe."
+        "W korytarzu na całej długości znajduje się pułapka. Postacie muszą wykonać udany test Inteligencji ({@skill Investigation}) {@dc 12} wykrywanie pułapki i kończy się sukcesem test Zręczności {@dc 12} pozwalający bezpiecznie przejść obok niego. Ci, którym nie powiedzie się test Zręczności, wpadają i biorą {@dice 1d6} obrażenia obuchowe. Wyjście z dołu jest łatwe."
       ]
     },
     "0:01c": {
@@ -7223,8 +7223,8 @@
               "id": "026",
               "entries": [
                 "Zwykła kobieta ubrana w fartuch i puste miejsce na drugi posąg.",
-                "W pokoju znajduje się duży stół zastawiony wieloma małymi posągami, w tym tortem, ciastem, kołowrotkiem, koszem na bieliznę, talerzem ze stekiem, żołnierzykiem, mieczem i dwudziestoma czterema rzeźbami wron.",
-                "Aby rozwiązać zagadkę, bohaterowie muszą umieścić właściwą statuę ze stołu w pustym miejscu na półce 3. Jeśli umieścili na półce niewłaściwą rzeźbę, wszyscy w pomieszczeniu biorą {@dice 1d4} obrażenia od pioruna. Muszą spróbować jeszcze raz. Jeśli postawią tam odpowiedni posąg, drzwi się otworzą.",
+                "W pokoju znajduje się duży tabela zastawiony wieloma małymi posągami, w tym tortem, ciastem, kołowrotkiem, koszem na bieliznę, talerzem ze stekiem, żołnierzykiem, mieczem i dwudziestoma czterema rzeźbami wron.",
+                "Aby rozwiązać zagadkę, bohaterowie muszą umieścić właściwą statuę z tabeli w pustym miejscu na półce 3. Jeśli umieścili na półce niewłaściwą rzeźbę, wszyscy w pomieszczeniu biorą {@dice 1d4} obrażenia od pioruna. Muszą spróbować jeszcze raz. Jeśli postawią tam odpowiedni posąg, drzwi się otworzą.",
                 "Rozwiązanie. Kosz na bieliznę. To są postacie z rymowanki \"Zaśpiewaj piosenkę o Sixpence\"."
               ]
             },
@@ -7247,7 +7247,7 @@
               "id": "028",
               "entries": [
                 "Gdy grupa rozwiązuje obie zagadki Zaginionego Rycerza, gratuluje im sprytu.",
-                "Rycerz wyjaśnia, że ​​Przeklęty Labirynt nie znajduje się w naszym świecie. Jest zbudowany w półpłatie. Tesalhydra znalazła sposób na przedostanie się przez nią do miejsca zwanego Upside Down. Zaginiony Rycerz pokazuje bohaterom, jak to się robi, ale ostrzega, że ​​jest to przejście w jedną stronę - będą musieli znaleźć inną drogę do domu."
+                "Rycerz wyjaśnia, że Przeklęty Labirynt nie znajduje się w naszym świecie. Jest zbudowany w półpłatie. Tesalhydra znalazła sposób na przedostanie się przez nią do miejsca zwanego Upside Down. Zaginiony Rycerz pokazuje bohaterom, jak to się robi, ale ostrzega, że jest to przejście w jedną stronę - będą musieli znaleźć inną drogę do domu."
               ]
             }
           ]
@@ -7301,8 +7301,8 @@
           "id": "026",
           "entries": [
             "Zwykła kobieta ubrana w fartuch i puste miejsce na drugi posąg.",
-            "W pokoju znajduje się duży stół zastawiony wieloma małymi posągami, w tym tortem, ciastem, kołowrotkiem, koszem na bieliznę, talerzem ze stekiem, żołnierzykiem, mieczem i dwudziestoma czterema rzeźbami wron.",
-            "Aby rozwiązać zagadkę, bohaterowie muszą umieścić właściwą statuę ze stołu w pustym miejscu na półce 3. Jeśli umieścili na półce niewłaściwą rzeźbę, wszyscy w pomieszczeniu biorą {@dice 1d4} obrażenia od pioruna. Muszą spróbować jeszcze raz. Jeśli postawią tam odpowiedni posąg, drzwi się otworzą.",
+            "W pokoju znajduje się duży tabela zastawiony wieloma małymi posągami, w tym tortem, ciastem, kołowrotkiem, koszem na bieliznę, talerzem ze stekiem, żołnierzykiem, mieczem i dwudziestoma czterema rzeźbami wron.",
+            "Aby rozwiązać zagadkę, bohaterowie muszą umieścić właściwą statuę z tabeli w pustym miejscu na półce 3. Jeśli umieścili na półce niewłaściwą rzeźbę, wszyscy w pomieszczeniu biorą {@dice 1d4} obrażenia od pioruna. Muszą spróbować jeszcze raz. Jeśli postawią tam odpowiedni posąg, drzwi się otworzą.",
             "Rozwiązanie. Kosz na bieliznę. To są postacie z rymowanki \"Zaśpiewaj piosenkę o Sixpence\"."
           ]
         },
@@ -7325,7 +7325,7 @@
           "id": "028",
           "entries": [
             "Gdy grupa rozwiązuje obie zagadki Zaginionego Rycerza, gratuluje im sprytu.",
-            "Rycerz wyjaśnia, że ​​Przeklęty Labirynt nie znajduje się w naszym świecie. Jest zbudowany w półpłatie. Tesalhydra znalazła sposób na przedostanie się przez nią do miejsca zwanego Upside Down. Zaginiony Rycerz pokazuje bohaterom, jak to się robi, ale ostrzega, że ​​jest to przejście w jedną stronę - będą musieli znaleźć inną drogę do domu."
+            "Rycerz wyjaśnia, że Przeklęty Labirynt nie znajduje się w naszym świecie. Jest zbudowany w półpłatie. Tesalhydra znalazła sposób na przedostanie się przez nią do miejsca zwanego Upside Down. Zaginiony Rycerz pokazuje bohaterom, jak to się robi, ale ostrzega, że jest to przejście w jedną stronę - będą musieli znaleźć inną drogę do domu."
           ]
         }
       ]
@@ -7373,8 +7373,8 @@
       "id": "026",
       "entries": [
         "Zwykła kobieta ubrana w fartuch i puste miejsce na drugi posąg.",
-        "W pokoju znajduje się duży stół zastawiony wieloma małymi posągami, w tym tortem, ciastem, kołowrotkiem, koszem na bieliznę, talerzem ze stekiem, żołnierzykiem, mieczem i dwudziestoma czterema rzeźbami wron.",
-        "Aby rozwiązać zagadkę, bohaterowie muszą umieścić właściwą statuę ze stołu w pustym miejscu na półce 3. Jeśli umieścili na półce niewłaściwą rzeźbę, wszyscy w pomieszczeniu biorą {@dice 1d4} obrażenia od pioruna. Muszą spróbować jeszcze raz. Jeśli postawią tam odpowiedni posąg, drzwi się otworzą.",
+        "W pokoju znajduje się duży tabela zastawiony wieloma małymi posągami, w tym tortem, ciastem, kołowrotkiem, koszem na bieliznę, talerzem ze stekiem, żołnierzykiem, mieczem i dwudziestoma czterema rzeźbami wron.",
+        "Aby rozwiązać zagadkę, bohaterowie muszą umieścić właściwą statuę z tabeli w pustym miejscu na półce 3. Jeśli umieścili na półce niewłaściwą rzeźbę, wszyscy w pomieszczeniu biorą {@dice 1d4} obrażenia od pioruna. Muszą spróbować jeszcze raz. Jeśli postawią tam odpowiedni posąg, drzwi się otworzą.",
         "Rozwiązanie. Kosz na bieliznę. To są postacie z rymowanki \"Zaśpiewaj piosenkę o Sixpence\"."
       ]
     },
@@ -7397,7 +7397,7 @@
       "id": "028",
       "entries": [
         "Gdy grupa rozwiązuje obie zagadki Zaginionego Rycerza, gratuluje im sprytu.",
-        "Rycerz wyjaśnia, że ​​Przeklęty Labirynt nie znajduje się w naszym świecie. Jest zbudowany w półpłatie. Tesalhydra znalazła sposób na przedostanie się przez nią do miejsca zwanego Upside Down. Zaginiony Rycerz pokazuje bohaterom, jak to się robi, ale ostrzega, że ​​jest to przejście w jedną stronę - będą musieli znaleźć inną drogę do domu."
+        "Rycerz wyjaśnia, że Przeklęty Labirynt nie znajduje się w naszym świecie. Jest zbudowany w półpłatie. Tesalhydra znalazła sposób na przedostanie się przez nią do miejsca zwanego Upside Down. Zaginiony Rycerz pokazuje bohaterom, jak to się robi, ale ostrzega, że jest to przejście w jedną stronę - będą musieli znaleźć inną drogę do domu."
       ]
     },
     "0:029": {
@@ -7407,7 +7407,7 @@
       "id": "029",
       "entries": [
         "\"Do góry nogami\" to rodzaj alternatywnego wymiaru - echo Planu Materialnego (na którym wszyscy żyjemy). Oznacza to, że pod pewnymi względami jest on bardzo podobny do naszego świata, ale pod innymi jest zupełnie inny.",
-        "Upside Down to zimne i ciemne miejsce. Tam zawsze jest noc i powietrze jest zawsze zimne (jak tuż przed burzą śnieżną). W Upside Down nigdy nie poczujesz ciepła. Ponadto postacie nie otrzymują naturalnego leczenia podczas przebywania w pozycji do góry nogami: niezależnie od tego, jak długo odpoczywasz, nie odzyskujesz żadnych punktów wytrzymałości i nie możesz wydawać Kostek Wytrzymałości. Magiczne uzdrawianie nadal działa.",
+        "Upside Down to zimne i ciemne miejsce. Tam zawsze jest noc i powietrze jest zawsze zimne (jak tuż przed burzą śnieżną). W Upside Down nigdy nie poczujesz ciepła. Ponadto postacie nie otrzymują naturalnego leczenia podczas przebywania w pozycji do góry nogami: niezależnie od tego, jak długo odpoczywasz, nie odzyskujesz żadnych punktów wytrzymałości i nie możesz wydawać Kości wytrzymałości. Magiczne uzdrawianie nadal działa.",
         "W miejscach, gdzie nasz świat i Upside Down stykają się ze sobą, Upside Down wygląda jak nasz świat - te same budynki, drzewa i inne konstrukcje - ale zawsze są zepsute i zniszczone. To są miejsca, w których możesz przemieszczać się pomiędzy samolotami, jeśli wiesz jak.",
         "W miejscach, gdzie światy się nie stykają, Upside Down wygląda jak nawiedzony las.",
         {
@@ -7488,10 +7488,10 @@
               "height": 1000,
               "credit": "Stan!"
             },
-            "Tesalhydra wykorzystuje Odwróconą Stronę, aby powrócić do swojego legowiska i nie zostać wyśledzonym. Legowisko to jaskinia, w której styka się Plan Materialny i Do góry nogami. Rośnie tam szczególna roślina - roślina, której kwiaty kwitną w obu światach. Kwiatów tych można używać do przemieszczania się pomiędzy światami, jeśli wykonasz określony rytuał. Kluczowym składnikiem tego rytuału jest krew potwora (rodzaj stworzenia). Tesalhydra jest potworem, więc może użyć własnej krwi, aby otworzyć bramę.",
+            "Tesalhydra wykorzystuje Odwróconą Stronę, aby powrócić do swojego legowiska i nie zostać wyśledzonym. Legowisko to jaskinia, w której styka się Plan Materialny i do góry nogami. Rośnie tam szczególna roślina - roślina, której kwiaty kwitną w obu światach. Kwiatów tych można używać do przemieszczania się pomiędzy światami, jeśli wykonasz określony rytuał. Kluczowym składnikiem tego rytuału jest krew potwora (rodzaj stworzenia). Tesalhydra jest potworem, więc może użyć własnej krwi, aby otworzyć bramę.",
             "Dumna Księżniczka może wskazać im jaskinię, w której rosną kwiaty, ale jeśli postacie będą chciały otworzyć bramę, będą potrzebować także krwi potwora. Na szczęście zna jednego, który ostatnio kręci się po Upside Down: a {@creature demogorgon|HftT}!",
-            "Mówi im, że demogorgona przyciąga zapach krwi. Najprostszym sposobem na zwrócenie jego uwagi jest rozlanie krwi na ziemię. Ponieważ jednak w \"Do góry nogami\" jest tak mało stworzeń, jedynym źródłem są sami bohaterowie. Ostrożnie posługując się bronią, postać może zadać niewielkie obrażenia (przeciąć dłoń), zadając 1 PŻ obrażeń i rozlewając niewielką ilość krwi. Jeśli grupa przeleje w sumie 3 punkty życia krwi, przybędzie demogorgon {@dice 1d6} kilka minut później, wyskakując z ciemności i atakując grupę.",
-            "Jeśli bohaterowie nie chcą rozlać własnej krwi, mogą prześladować demogorgona, ale jest to bardzo trudne. Jedna postać powinna spróbować a {@dc 15} Mądrość ({@skill Survival}) sprawdź grupę. Jeśli to się powiedzie, znaleźli Demogorgona. Jeśli się nie powiedzie, grupa może spróbować ponownie (sprawdzając tę ​​samą postać lub inną). Jeśli grupie poniesie porażkę trzy razy, demogorgon odnajdzie ich i zaatakuje, ale postacie tak {@status surprised} (zobacz rozdział 2 instrukcji, jak działa niespodzianka)."
+            "Mówi im, że demogorgona przyciąga zapach krwi. Najprostszym sposobem na zwrócenie jego uwagi jest rozlanie krwi na ziemię. Ponieważ jednak w \"Do góry nogami\" jest tak mało stworzeń, jedynym źródłem są sami bohaterowie. Ostrożnie posługując się bronią, postać może zadać niewielkie obrażenia (przeciąć dłoń), zadając 1 PŻ obrażeń i rozlewając niewielką ilość krwi. Jeśli grupa przeleje w sumie 3 punkty wytrzymałości krwi, przybędzie demogorgon {@dice 1d6} kilka minut później, wyskakując z ciemności i atakując grupę.",
+            "Jeśli bohaterowie nie chcą rozlać własnej krwi, mogą prześladować demogorgona, ale jest to bardzo trudne. Jedna postać powinna spróbować test Mądrości ({@skill Survival}) {@dc 15} grupę. Jeśli to się powiedzie, znaleźli Demogorgona. Jeśli się nie powiedzie, grupa może spróbować ponownie (sprawdzając tę samą postać lub inną). Jeśli grupie poniesie porażkę trzy razy, demogorgon odnajdzie ich i zaatakuje, ale postacie tak {@status surprised} (zobacz rozdział 2 instrukcji, jak działa niespodzianka)."
           ]
         },
         {
@@ -7520,7 +7520,7 @@
           "page": 20,
           "id": "02e",
           "entries": [
-            "Gdy bohaterowie zdobędą wystarczającą ilość krwi Demogorgona, mogą zanieść ją do jaskini z kwiatami. Jeśli poleją krwią jeden z kwiatów, ten gwałtownie pęknie (każdy, kto stanie obok kwiatu, musi odnieść sukces {@dc 12} Uratuj zręczność lub zostań powalony {@condition prone}), tworząc bramę krzyżową. Przejście przez nie prowadzi do obszaru 1 legowiska tesalhydry."
+            "Gdy bohaterowie zdobędą wystarczającą ilość krwi Demogorgona, mogą zanieść ją do jaskini z kwiatami. Jeśli poleją krwią jeden z kwiatów, ten gwałtownie pęknie (każdy, kto stanie obok kwiatu, musi odnieść {@dc 12} Uratuj zręczność lub zostań powalony {@condition prone}), tworząc bramę krzyżową. Przejście przez nie prowadzi do obszaru 1 legowiska tesalhydry."
           ]
         }
       ]
@@ -7543,10 +7543,10 @@
           "height": 1000,
           "credit": "Stan!"
         },
-        "Tesalhydra wykorzystuje Odwróconą Stronę, aby powrócić do swojego legowiska i nie zostać wyśledzonym. Legowisko to jaskinia, w której styka się Plan Materialny i Do góry nogami. Rośnie tam szczególna roślina - roślina, której kwiaty kwitną w obu światach. Kwiatów tych można używać do przemieszczania się pomiędzy światami, jeśli wykonasz określony rytuał. Kluczowym składnikiem tego rytuału jest krew potwora (rodzaj stworzenia). Tesalhydra jest potworem, więc może użyć własnej krwi, aby otworzyć bramę.",
+        "Tesalhydra wykorzystuje Odwróconą Stronę, aby powrócić do swojego legowiska i nie zostać wyśledzonym. Legowisko to jaskinia, w której styka się Plan Materialny i do góry nogami. Rośnie tam szczególna roślina - roślina, której kwiaty kwitną w obu światach. Kwiatów tych można używać do przemieszczania się pomiędzy światami, jeśli wykonasz określony rytuał. Kluczowym składnikiem tego rytuału jest krew potwora (rodzaj stworzenia). Tesalhydra jest potworem, więc może użyć własnej krwi, aby otworzyć bramę.",
         "Dumna Księżniczka może wskazać im jaskinię, w której rosną kwiaty, ale jeśli postacie będą chciały otworzyć bramę, będą potrzebować także krwi potwora. Na szczęście zna jednego, który ostatnio kręci się po Upside Down: a {@creature demogorgon|HftT}!",
-        "Mówi im, że demogorgona przyciąga zapach krwi. Najprostszym sposobem na zwrócenie jego uwagi jest rozlanie krwi na ziemię. Ponieważ jednak w \"Do góry nogami\" jest tak mało stworzeń, jedynym źródłem są sami bohaterowie. Ostrożnie posługując się bronią, postać może zadać niewielkie obrażenia (przeciąć dłoń), zadając 1 PŻ obrażeń i rozlewając niewielką ilość krwi. Jeśli grupa przeleje w sumie 3 punkty życia krwi, przybędzie demogorgon {@dice 1d6} kilka minut później, wyskakując z ciemności i atakując grupę.",
-        "Jeśli bohaterowie nie chcą rozlać własnej krwi, mogą prześladować demogorgona, ale jest to bardzo trudne. Jedna postać powinna spróbować a {@dc 15} Mądrość ({@skill Survival}) sprawdź grupę. Jeśli to się powiedzie, znaleźli Demogorgona. Jeśli się nie powiedzie, grupa może spróbować ponownie (sprawdzając tę ​​samą postać lub inną). Jeśli grupie poniesie porażkę trzy razy, demogorgon odnajdzie ich i zaatakuje, ale postacie tak {@status surprised} (zobacz rozdział 2 instrukcji, jak działa niespodzianka)."
+        "Mówi im, że demogorgona przyciąga zapach krwi. Najprostszym sposobem na zwrócenie jego uwagi jest rozlanie krwi na ziemię. Ponieważ jednak w \"Do góry nogami\" jest tak mało stworzeń, jedynym źródłem są sami bohaterowie. Ostrożnie posługując się bronią, postać może zadać niewielkie obrażenia (przeciąć dłoń), zadając 1 PŻ obrażeń i rozlewając niewielką ilość krwi. Jeśli grupa przeleje w sumie 3 punkty wytrzymałości krwi, przybędzie demogorgon {@dice 1d6} kilka minut później, wyskakując z ciemności i atakując grupę.",
+        "Jeśli bohaterowie nie chcą rozlać własnej krwi, mogą prześladować demogorgona, ale jest to bardzo trudne. Jedna postać powinna spróbować test Mądrości ({@skill Survival}) {@dc 15} grupę. Jeśli to się powiedzie, znaleźli Demogorgona. Jeśli się nie powiedzie, grupa może spróbować ponownie (sprawdzając tę samą postać lub inną). Jeśli grupie poniesie porażkę trzy razy, demogorgon odnajdzie ich i zaatakuje, ale postacie tak {@status surprised} (zobacz rozdział 2 instrukcji, jak działa niespodzianka)."
       ]
     },
     "0:02d": {
@@ -7575,7 +7575,7 @@
       "page": 20,
       "id": "02e",
       "entries": [
-        "Gdy bohaterowie zdobędą wystarczającą ilość krwi Demogorgona, mogą zanieść ją do jaskini z kwiatami. Jeśli poleją krwią jeden z kwiatów, ten gwałtownie pęknie (każdy, kto stanie obok kwiatu, musi odnieść sukces {@dc 12} Uratuj zręczność lub zostań powalony {@condition prone}), tworząc bramę krzyżową. Przejście przez nie prowadzi do obszaru 1 legowiska tesalhydry."
+        "Gdy bohaterowie zdobędą wystarczającą ilość krwi Demogorgona, mogą zanieść ją do jaskini z kwiatami. Jeśli poleją krwią jeden z kwiatów, ten gwałtownie pęknie (każdy, kto stanie obok kwiatu, musi odnieść {@dc 12} Uratuj zręczność lub zostań powalony {@condition prone}), tworząc bramę krzyżową. Przejście przez nie prowadzi do obszaru 1 legowiska tesalhydry."
       ]
     },
     "0:02f": {
@@ -9027,8 +9027,8 @@
                   "page": 22,
                   "id": "034",
                   "entries": [
-                    "Jest tam dół o szerokości 20 stóp. To wymaga sukcesu {@dc 12} Wytrzymałość ({@skill Athletics}) zaznacz, aby przeskoczyć. Nieudany skok bez przywiązanej liny zabezpieczającej oznacza, że ​​spadasz w ciemność i bierzesz {@dice 3d10} obrażenia obuchowe. Jama jest głęboka na 30 stóp.",
-                    "W pobliżu znajduje się ukryte przejście (oznaczone na mapie literą \"S\"). To wymaga sukcesu {@dc 12} Mądrość ({@skill Perception}) sprawdź, żeby to zauważyć. Po znalezieniu można go swobodnie używać."
+                    "Jest tam dół o szerokości 20 stóp. To wymaga udanego testu Siły ({@skill Athletics}) {@dc 12} zaznacz, aby przeskoczyć. Nieudany skok bez przywiązanej liny zabezpieczającej oznacza, że spadasz w ciemność i bierzesz {@dice 3d10} obrażenia obuchowe. Jama jest głęboka na 30 stóp.",
+                    "W pobliżu znajduje się ukryte przejście (oznaczone na mapie literą \"S\"). To wymaga sukcesu w teście Mądrości ({@skill Perception}) {@dc 12}, żeby to zauważyć. Po znalezieniu można go swobodnie używać."
                   ]
                 },
                 {
@@ -9115,8 +9115,8 @@
               "page": 22,
               "id": "034",
               "entries": [
-                "Jest tam dół o szerokości 20 stóp. To wymaga sukcesu {@dc 12} Wytrzymałość ({@skill Athletics}) zaznacz, aby przeskoczyć. Nieudany skok bez przywiązanej liny zabezpieczającej oznacza, że ​​spadasz w ciemność i bierzesz {@dice 3d10} obrażenia obuchowe. Jama jest głęboka na 30 stóp.",
-                "W pobliżu znajduje się ukryte przejście (oznaczone na mapie literą \"S\"). To wymaga sukcesu {@dc 12} Mądrość ({@skill Perception}) sprawdź, żeby to zauważyć. Po znalezieniu można go swobodnie używać."
+                "Jest tam dół o szerokości 20 stóp. To wymaga udanego testu Siły ({@skill Athletics}) {@dc 12} zaznacz, aby przeskoczyć. Nieudany skok bez przywiązanej liny zabezpieczającej oznacza, że spadasz w ciemność i bierzesz {@dice 3d10} obrażenia obuchowe. Jama jest głęboka na 30 stóp.",
+                "W pobliżu znajduje się ukryte przejście (oznaczone na mapie literą \"S\"). To wymaga sukcesu w teście Mądrości ({@skill Perception}) {@dc 12}, żeby to zauważyć. Po znalezieniu można go swobodnie używać."
               ]
             },
             {
@@ -9197,8 +9197,8 @@
           "page": 22,
           "id": "034",
           "entries": [
-            "Jest tam dół o szerokości 20 stóp. To wymaga sukcesu {@dc 12} Wytrzymałość ({@skill Athletics}) zaznacz, aby przeskoczyć. Nieudany skok bez przywiązanej liny zabezpieczającej oznacza, że ​​spadasz w ciemność i bierzesz {@dice 3d10} obrażenia obuchowe. Jama jest głęboka na 30 stóp.",
-            "W pobliżu znajduje się ukryte przejście (oznaczone na mapie literą \"S\"). To wymaga sukcesu {@dc 12} Mądrość ({@skill Perception}) sprawdź, żeby to zauważyć. Po znalezieniu można go swobodnie używać."
+            "Jest tam dół o szerokości 20 stóp. To wymaga udanego testu Siły ({@skill Athletics}) {@dc 12} zaznacz, aby przeskoczyć. Nieudany skok bez przywiązanej liny zabezpieczającej oznacza, że spadasz w ciemność i bierzesz {@dice 3d10} obrażenia obuchowe. Jama jest głęboka na 30 stóp.",
+            "W pobliżu znajduje się ukryte przejście (oznaczone na mapie literą \"S\"). To wymaga sukcesu w teście Mądrości ({@skill Perception}) {@dc 12}, żeby to zauważyć. Po znalezieniu można go swobodnie używać."
           ]
         },
         {
@@ -9273,8 +9273,8 @@
       "page": 22,
       "id": "034",
       "entries": [
-        "Jest tam dół o szerokości 20 stóp. To wymaga sukcesu {@dc 12} Wytrzymałość ({@skill Athletics}) zaznacz, aby przeskoczyć. Nieudany skok bez przywiązanej liny zabezpieczającej oznacza, że ​​spadasz w ciemność i bierzesz {@dice 3d10} obrażenia obuchowe. Jama jest głęboka na 30 stóp.",
-        "W pobliżu znajduje się ukryte przejście (oznaczone na mapie literą \"S\"). To wymaga sukcesu {@dc 12} Mądrość ({@skill Perception}) sprawdź, żeby to zauważyć. Po znalezieniu można go swobodnie używać."
+        "Jest tam dół o szerokości 20 stóp. To wymaga udanego testu Siły ({@skill Athletics}) {@dc 12} zaznacz, aby przeskoczyć. Nieudany skok bez przywiązanej liny zabezpieczającej oznacza, że spadasz w ciemność i bierzesz {@dice 3d10} obrażenia obuchowe. Jama jest głęboka na 30 stóp.",
+        "W pobliżu znajduje się ukryte przejście (oznaczone na mapie literą \"S\"). To wymaga sukcesu w teście Mądrości ({@skill Perception}) {@dc 12}, żeby to zauważyć. Po znalezieniu można go swobodnie używać."
       ]
     },
     "0:035": {
@@ -9336,7 +9336,7 @@
           "page": 49,
           "id": "03a",
           "entries": [
-            "Być może najlepszą nagrodą ze wszystkich jest to, że każda postać zyskuje poziom. Wykorzystaj informacje zawarte w {@book Player's Handbook|PHB} aby uczynić je czwartym poziomem. Będą wtedy gotowi na poszukiwanie dalszych przygód i nagród w przyszłych grach Dungeons & Dragons!"
+            "Być może najlepszą nagrodą ze wszystkich jest to, że każda postać zyskuje poziom. Wykorzystaj informacje zawarte w {@book Podręczniku Gracza|PHB} aby uczynić je czwartym poziomem. Będą wtedy gotowi na poszukiwanie dalszych przygód i nagród w przyszłych grach Dungeons & Dragons!"
           ]
         }
       ]
@@ -9347,7 +9347,7 @@
       "page": 49,
       "id": "03a",
       "entries": [
-        "Być może najlepszą nagrodą ze wszystkich jest to, że każda postać zyskuje poziom. Wykorzystaj informacje zawarte w {@book Player's Handbook|PHB} aby uczynić je czwartym poziomem. Będą wtedy gotowi na poszukiwanie dalszych przygód i nagród w przyszłych grach Dungeons & Dragons!"
+        "Być może najlepszą nagrodą ze wszystkich jest to, że każda postać zyskuje poziom. Wykorzystaj informacje zawarte w {@book Podręczniku Gracza|PHB} aby uczynić je czwartym poziomem. Będą wtedy gotowi na poszukiwanie dalszych przygód i nagród w przyszłych grach Dungeons & Dragons!"
       ]
     },
     "1:03d": {

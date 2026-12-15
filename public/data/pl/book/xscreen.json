@@ -2,7 +2,7 @@
   "data": {
     "0:000": {
       "type": "section",
-      "name": "Ekran DM",
+      "name": "Ekran MG",
       "entries": [
         {
           "type": "entries",
@@ -41,7 +41,7 @@
               "type": "statblock",
               "tag": "condition",
               "source": "XPHB",
-              "name": "Ogłuszony"
+              "name": "Ogłuchły"
             },
             {
               "type": "statblock",
@@ -95,13 +95,13 @@
               "type": "statblock",
               "tag": "condition",
               "source": "XPHB",
-              "name": "Skłonny"
+              "name": "Powalony"
             },
             {
               "type": "statblock",
               "tag": "condition",
               "source": "XPHB",
-              "name": "Powściągliwy"
+              "name": "Unieruchomiony"
             },
             {
               "type": "statblock",
@@ -220,19 +220,19 @@
               "rows": [
                 [
                   "{@action Attack|XPHB}",
-                  "Atak bronią lub{@variantrule Unarmed Strike|XPHB}."
+                  "Atak bronią lub {@variantrule Unarmed Strike|XPHB}."
                 ],
                 [
                   "{@action Dash|XPHB}",
-                  "Przez resztę tury zapewnij sobie dodatkowy ruch równy Twojemu{@variantrule Speed|XPHB}."
+                  "Przez resztę tury zapewnij sobie dodatkowy ruch równy twojemu {@variantrule Speed|XPHB}."
                 ],
                 [
                   "{@action Disengage|XPHB}",
-                  "Twój ruch nie prowokuje{@action Opportunity Attack|XPHB|Ataki okazjonalne}przez resztę tury."
+                  "Twój ruch nie prowokuje {@action Opportunity Attack|XPHB|Ataki okazyjne} przez resztę tury."
                 ],
                 [
                   "{@action Dodge|XPHB}",
-                  "Do początku twojej następnej tury możesz wykonać rzuty ataku przeciwko tobie{@variantrule Disadvantage|XPHB}i wykonujesz rzuty obronne na Zręczność{@variantrule Advantage|XPHB}. Tracisz tę korzyść, jeśli posiadasz{@condition Incapacitated|XPHB}stan lub jeśli twój{@variantrule Speed|XPHB}wynosi 0."
+                  "Do początku twojej następnej tury możesz wykonać rzuty ataku przeciwko tobie {@variantrule Disadvantage|XPHB} i wykonujesz rzuty obronne na Zręczność {@variantrule Advantage|XPHB}. Tracisz tę korzyść, jeśli posiadasz {@condition Incapacitated|XPHB} stan lub jeśli twój {@variantrule Speed|XPHB} wynosi 0."
                 ],
                 [
                   "{@action Help|XPHB}",
@@ -240,7 +240,7 @@
                 ],
                 [
                   "{@action Hide|XPHB}",
-                  "Zrób zręczność ({@skill Stealth|XPHB}) sprawdzać."
+                  "Zrób zręczność ({@skill Stealth|XPHB})."
                 ],
                 [
                   "{@action Influence|XPHB}",
@@ -252,15 +252,15 @@
                 ],
                 [
                   "{@action Ready|XPHB}",
-                  "Przygotuj się do podjęcia działania w odpowiedzi na zdefiniowany przez Ciebie wyzwalacz."
+                  "Przygotuj się do podjęcia działania w odpowiedzi na zdefiniowany przez ciebie wyzwalacz."
                 ],
                 [
                   "{@action Search|XPHB}",
-                  "Naucz się mądrości ({@skill Insight|XPHB}, {@skill Medicine|XPHB}, {@skill Perception|XPHB}, Lub {@skill Survival|XPHB}) sprawdzać."
+                  "Naucz się mądrości ({@skill Insight|XPHB}, {@skill Medicine|XPHB}, {@skill Perception|XPHB} lub {@skill Survival|XPHB})."
                 ],
                 [
                   "{@action Study|XPHB}",
-                  "Stwórz inteligencję ({@skill Arcana|XPHB}, {@skill History|XPHB}, {@skill Investigation|XPHB}, {@skill Nature|XPHB}, Lub {@skill Religion|XPHB}) sprawdzać."
+                  "Stwórz inteligencję ({@skill Arcana|XPHB}, {@skill History|XPHB}, {@skill Investigation|XPHB}, {@skill Nature|XPHB} lub {@skill Religion|XPHB})."
                 ],
                 [
                   "{@action Utilize|XPHB}",
@@ -387,9 +387,9 @@
             },
             {
               "type": "entries",
-              "name": "Rzuty Ratujące Śmierć",
+              "name": "rzuty przeciw śmierci",
               "entries": [
-                "Kiedy zaczynasz swoją turę z 0 HP, rzuć{@dice 1d20}i odniesiesz sukces na 10+.",
+                "Kiedy zaczynasz swoją turę z 0 PW, rzuć {@dice 1d20} i odniesiesz sukces na 10+.",
                 {
                   "type": "list",
                   "style": "list-hang",
@@ -398,7 +398,7 @@
                       "type": "item",
                       "name": "Trzeci sukces",
                       "entries": [
-                        "Stajesz się{@variantrule Stable|XPHB}."
+                        "Stajesz się {@variantrule Stable|XPHB}."
                       ]
                     },
                     {
@@ -424,7 +424,7 @@
                     }
                   ]
                 },
-                "Jeśli otrzymasz obrażenia przy 0 HP, liczy się to jako nieudane{@variantrule Death Saving Throw|XPHB|Ratunek Śmierci}lub dwie awarie, jeśli uszkodzenie wynika z a{@variantrule Critical Hit|XPHB}."
+                "Jeśli otrzymasz obrażenia przy 0 PW, liczy się to jako nieudane {@variantrule Death Saving Throw|XPHB|rzut przeciw śmierci} lub dwie awarie, jeśli uszkodzenie wynika z {@variantrule Critical Hit|XPHB}."
               ],
               "data": {
                 "variantRuleInclude": {
@@ -482,7 +482,7 @@
             },
             {
               "type": "table",
-              "caption": "Punkty życia obiektu",
+              "caption": "Punkty wytrzymałości obiektu",
               "colLabels": [
                 "Rozmiar",
                 "Kruchy",
@@ -543,7 +543,7 @@
                 ],
                 [
                   "{@item Cheese (wedge)|XPHB}",
-                  "1 SP"
+                  "1 ss"
                 ],
                 [
                   "{@i Pobyt w zajeździe dziennie}",
@@ -562,7 +562,7 @@
                   "style": "row-indent-first",
                   "row": [
                     "Słaby",
-                    "1 SP"
+                    "1 ss"
                   ]
                 },
                 {
@@ -570,7 +570,7 @@
                   "style": "row-indent-first",
                   "row": [
                     "Skromny",
-                    "5 SP"
+                    "5 ss"
                   ]
                 },
                 {
@@ -578,7 +578,7 @@
                   "style": "row-indent-first",
                   "row": [
                     "Wygodny",
-                    "8 SP"
+                    "8 ss"
                   ]
                 },
                 {
@@ -586,7 +586,7 @@
                   "style": "row-indent-first",
                   "row": [
                     "Bogaty",
-                    "2 GP"
+                    "2 sz"
                   ]
                 },
                 {
@@ -594,7 +594,7 @@
                   "style": "row-indent-first",
                   "row": [
                     "Arystokratyczny",
-                    "4 GP"
+                    "4 sz"
                   ]
                 },
                 [
@@ -622,7 +622,7 @@
                   "style": "row-indent-first",
                   "row": [
                     "Skromny",
-                    "1 SP"
+                    "1 ss"
                   ]
                 },
                 {
@@ -630,7 +630,7 @@
                   "style": "row-indent-first",
                   "row": [
                     "Wygodny",
-                    "2 SP"
+                    "2 ss"
                   ]
                 },
                 {
@@ -638,7 +638,7 @@
                   "style": "row-indent-first",
                   "row": [
                     "Bogaty",
-                    "3 SP"
+                    "3 ss"
                   ]
                 },
                 {
@@ -646,7 +646,7 @@
                   "style": "row-indent-first",
                   "row": [
                     "Arystokratyczny",
-                    "6 SP"
+                    "6 ss"
                   ]
                 },
                 [
@@ -658,7 +658,7 @@
                   "style": "row-indent-first",
                   "row": [
                     "{@item Common Wine (bottle)|XPHB|Wspólny}",
-                    "2 SP"
+                    "2 ss"
                   ]
                 },
                 {
@@ -666,7 +666,7 @@
                   "style": "row-indent-first",
                   "row": [
                     "{@item Fine Wine (bottle)|XPHB|Cienki}",
-                    "10 GP"
+                    "10 sz"
                   ]
                 }
               ],
@@ -678,7 +678,7 @@
             },
             {
               "type": "table",
-              "caption": "Typowe klasy trudności",
+              "caption": "Typowe Stopnia Trudności",
               "colLabels": [
                 "Trudność zadania",
                 "DC"
@@ -725,7 +725,7 @@
               "colLabels": [
                 "Źródło",
                 "Jasne Światło",
-                "Przyćmione światło",
+                "Słabe światło",
                 "Czas trwania"
               ],
               "colStyles": [
@@ -788,12 +788,12 @@
               "rows": [
                 [
                   "{@variantrule Lightly Obscured|XPHB}",
-                  "Stworzenia mają{@variantrule Disadvantage|XPHB}o Mądrości ({@skill Perception|XPHB}) testy polegające na wzroku",
+                  "Stworzenia mają {@variantrule Disadvantage|XPHB} o Mądrości ({@skill Perception|XPHB}) testy polegające na wzroku",
                   "{@variantrule Dim Light|XPHB}, niejednolita mgła, umiarkowane liście"
                 ],
                 [
                   "{@variantrule Heavily Obscured|XPHB}",
-                  "Stworzenia posiadają{@condition Blinded|XPHB} stan",
+                  "Stworzenia posiadają {@condition Blinded|XPHB} stan",
                   "{@variantrule Darkness|XPHB}, gęsta mgła, gęste liście"
                 ]
               ],
@@ -838,21 +838,21 @@
                   "400 stóp",
                   "4 mile",
                   "30 mil",
-                  "{@variantrule Disadvantage|XPHB}o Mądrości ({@skill Perception|XPHB} Lub {@skill Survival|XPHB}) i Zręczność ({@skill Stealth|XPHB}) sprawdza"
+                  "{@variantrule Disadvantage|XPHB} o Mądrości ({@skill Perception|XPHB} lub {@skill Survival|XPHB}) i Zręczność ({@skill Stealth|XPHB})"
                 ],
                 [
                   "Normalna",
                   "300 stóp",
                   "3 mile",
                   "24 mile",
-                  "{@variantrule Disadvantage|XPHB}na zręczność ({@skill Stealth|XPHB}) sprawdza"
+                  "{@variantrule Disadvantage|XPHB} na zręczność ({@skill Stealth|XPHB})"
                 ],
                 [
                   "Powolne",
                   "200 stóp",
                   "2 mile",
                   "18 mil",
-                  "{@variantrule Advantage|XPHB}o Mądrości ({@skill Perception|XPHB} Lub {@skill Survival|XPHB}) sprawdza"
+                  "{@variantrule Advantage|XPHB} o Mądrości ({@skill Perception|XPHB} lub {@skill Survival|XPHB})"
                 ]
               ],
               "data": {
@@ -868,7 +868,7 @@
                 "Teren",
                 "Maksymalne tempo",
                 "Odległość spotkania",
-                "Żerowanie DC",
+                "Żerowanie ST",
                 "Nawigacja DC",
                 "Szukaj DC"
               ],
@@ -1001,7 +1001,7 @@
                   "Premia +5 do rzutów obronnych na KP i Zręczność"
                 ],
                 [
-                  "Całkowita osłona",
+                  "Pełna osłona",
                   "Nie można kierować bezpośrednio"
                 ]
               ],

@@ -151,7 +151,7 @@ test('compendium exposes magic variants and imported source collections', async 
   await expect(page.getByRole('link', { name: /^Adaptive Body/ })).toBeVisible();
 
   await page.goto('/pl/compendium/items/1-armor');
-  await expect(page.getByText(/zyskujesz \+1 premię do AC/)).toBeVisible();
+  await expect(page.getByText(/zyskujesz \+1 premię do KP/)).toBeVisible();
   await expect(page.getByRole('link', { name: 'Napierśnik' })).toHaveAttribute(
     'href',
     '/pl/compendium/items/breastplate/',
@@ -216,7 +216,7 @@ test("monster features use the Dungeon Master's Guide source", async ({ page }) 
 
   await expect(page.getByRole('heading', { name: /Agresywny/ })).toBeVisible();
   await expect(
-    page.getByText('Podręcznik Mistrza Podziemi (2014)', { exact: true }),
+    page.getByText('Przewodnik Mistrza Podziemi (2014)', { exact: true }),
   ).toBeVisible();
 });
 
@@ -264,9 +264,9 @@ test('Polish summoned creature formulas are localized', async ({ page }) => {
   await page.getByRole('searchbox', { name: 'Szukaj: Bestiariusz' }).fill('Pozaświatowy');
   await page.getByRole('link', { name: /Pozaświatowy Wierzchowiec/ }).click();
 
-  await expect(page.getByText(/5 \+ 10 za każdy poziom czaru/)).toBeVisible();
-  await expect(page.getByText(/1d8 \+ poziom czaru/)).toBeVisible();
-  await expect(page.getByText(/2d8 \+ poziom czaru/)).toBeVisible();
+  await expect(page.getByText(/5 \+ 10 za każdy poziom zaklęcia/)).toBeVisible();
+  await expect(page.getByText(/1d8 \+ poziom zaklęcia/)).toBeVisible();
+  await expect(page.getByText(/2d8 \+ poziom zaklęcia/)).toBeVisible();
   await expect(page.getByText(/summonSpellLevel|per spell level/)).toHaveCount(0);
 });
 

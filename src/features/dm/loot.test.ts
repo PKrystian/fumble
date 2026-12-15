@@ -77,6 +77,12 @@ describe('isUsableBy', () => {
     ).toBe(true);
     expect(
       isUsableBy(
+        makeItem({ type: 'Broń biała', weaponCategory: 'wojskowy' }),
+        makeCharacter({ weaponProficiencies: 'proste, wojskowe' }),
+      ),
+    ).toBe(true);
+    expect(
+      isUsableBy(
         makeItem({ type: 'Broń biała', weaponCategory: 'wojenny' }),
         makeCharacter({ weaponProficiencies: 'proste, wojenne' }),
       ),

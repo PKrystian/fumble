@@ -133,10 +133,10 @@ const CLASS_FILTER_LABELS: Record<ClassId, Record<Locale, string>> = {
   monk: { en: 'Monk', pl: 'Mnich' },
   paladin: { en: 'Paladin', pl: 'Paladyn' },
   ranger: { en: 'Ranger', pl: 'Łowca' },
-  rogue: { en: 'Rogue', pl: 'Łotr' },
+  rogue: { en: 'Rogue', pl: 'Łotrzyk' },
   sorcerer: { en: 'Sorcerer', pl: 'Zaklinacz' },
   talent: { en: 'Talent', pl: 'Talent' },
-  warlock: { en: 'Warlock', pl: 'Czarnoksiężnik' },
+  warlock: { en: 'Warlock', pl: 'Czarownik' },
   wizard: { en: 'Wizard', pl: 'Czarodziej' },
   witch: { en: 'Witch', pl: 'Wiedźma' },
 };

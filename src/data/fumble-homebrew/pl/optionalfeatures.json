@@ -23,7 +23,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Po wykonaniu testu manifestacji dla {@action Manifest a Power|TalPsi|manifest a power}, który tworzy obszar efektu, możesz uzyskać obciążenie równe rozkazowi mocy, aby podwoić wszystkie wymiary obszaru efektu."
+      "Po wykonaniu testu manifestacji dla {@action Manifest a Power|TalPsi|manifestowanie mocy}, który tworzy obszar efektu, możesz uzyskać obciążenie równe rozkazowi mocy, aby podwoić wszystkie wymiary obszaru efektu."
     ]
   },
   "fascinating-power": {
@@ -32,8 +32,8 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Kiedy stworzeniu nie powiedzie się rzut obronny przeciwko mocy, którą manifestujesz, możesz aktywować tę opcję Wysiłku Psionicznego. Jeśli stwór ma poziom wyzwania równy lub niższy od twojego poziomu talentu (lub jeśli jego poziom jest równy lub niższy od twojego poziomu talentu, w przypadku stworzeń, które nie mają poziomu wyzwania), zyskujesz 2 szczepy, a celem jest dla ciebie {@condition charmed} przez 1 minutę lub do czasu, gdy ty lub twoi towarzysze zrobicie mu coś szkodliwego. Jeśli stwór ma poziom wyzwania lub poziom wyższy niż twój poziom talentu, nie zyskujesz żadnego wysiłku, a cel pozostaje nienaruszony.",
-      "Stworzenie {@condition charmed} jest w ten sposób dla Ciebie przyjazne. Kiedy stan celu zakończy się, będą wiedzieć, że został on przez Ciebie {@condition charmed}."
+      "Kiedy stworzeniu nie powiedzie się rzut obronny przeciwko mocy, którą manifestujesz, możesz aktywować tę opcję Wysiłku Psionicznego. Jeśli stwór ma skalę wyzwania równy lub niższy od twojego poziomu talentu (lub jeśli jego poziom jest równy lub niższy od twojego poziomu talentu, w przypadku stworzeń, które nie mają skali wyzwania), zyskujesz 2 szczepy, a celem jest dla ciebie {@condition charmed} przez 1 minutę lub do czasu, gdy ty lub twoi towarzysze zrobicie mu coś szkodliwego. Jeśli stwór ma skalę wyzwania lub poziom wyższy niż twój poziom talentu, nie zyskujesz żadnego wysiłku, a cel pozostaje nienaruszony.",
+      "Stworzenie {@condition charmed} jest w ten sposób dla ciebie przyjazne. Kiedy stan celu zakończy się, będą wiedzieć, że został on przez ciebie {@condition charmed}."
     ]
   },
   "halting-power": {
@@ -42,7 +42,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Kiedy średniemu lub mniejszemu stworzeniu nie powiedzie się rzut obronny na moc, którą manifestujesz, możesz zyskać 2 odkształcenia, aby cel stał się {@condition restrained} do początku twojej następnej tury. Dzięki tej opcji Wysiłku Psionicznego możesz zyskać 4 Wysiłek, aby wpłynąć na Duże stworzenie."
+      "Kiedy średniemu lub mniejszemu stworzeniu nie powiedzie się rzut obronny na moc, którą manifestujesz, możesz zyskać 2 odkształcenia, aby cel stał się {@condition restrained||unieruchomionym} do początku twojej następnej tury. Dzięki tej opcji Wysiłku Psionicznego możesz zyskać 4 Wysiłek, aby wpłynąć na Duże stworzenie."
     ]
   },
   "magnified-power": {
@@ -51,8 +51,8 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Po wykonaniu testu manifestacji dla {@action Manifest a Power|TalPsi|manifest a power}, który trwa 1 minutę lub dłużej, możesz zyskać 1 szczep, aby podwoić jego czas trwania, maksymalnie do 24 godzin.",
-      "Alternatywnie, po wykonaniu testu manifestacji na {@action Manifest a Power|TalPsi|manifest a power} o zasięgu 5 stóp lub większym, możesz zyskać 1 szczep, aby podwoić zakres mocy. Po wykonaniu testu manifestacji dla {@action Manifest a Power|TalPsi|manifest a power}, który ma zasięg dotyku, możesz zyskać 1 obciążenie, aby zasięg mocy wynosił 30 stóp."
+      "Po wykonaniu testu manifestacji dla {@action Manifest a Power|TalPsi|manifestowanie mocy}, który trwa 1 minutę lub dłużej, możesz zyskać 1 szczep, aby podwoić jego czas trwania, maksymalnie do 24 godzin.",
+      "Alternatywnie, po wykonaniu testu manifestacji na {@action Manifest a Power|TalPsi|manifestowanie mocy} o zasięgu 5 stóp lub większym, możesz zyskać 1 szczep, aby podwoić zakres mocy. Po wykonaniu testu manifestacji dla {@action Manifest a Power|TalPsi|manifestowanie mocy}, który ma zasięg dotyku, możesz zyskać 1 obciążenie, aby zasięg mocy wynosił 30 stóp."
     ]
   },
   "overwhelming-power": {
@@ -61,7 +61,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Kiedy stworzeniu powiedzie się rzut obronny przeciwko mocy, którą manifestujesz, możesz zyskać napięcie równe rozkazowi tej mocy, aby zmusić stworzenie do ponownego rzutu obronnego z karą równą twojej premii do biegłości. Stworzenie musi skorzystać z nowego rzutu."
+      "Kiedy stworzeniu powiedzie się rzut obronny przeciwko mocy, którą manifestujesz, możesz zyskać napięcie równe rozkazowi tej mocy, aby zmusić stworzenie do ponownego rzutu obronnego z karą równą twojej premii biegłości. Stworzenie musi skorzystać z nowego rzutu."
     ]
   },
   "shared-power": {
@@ -70,7 +70,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Po wykonaniu testu manifestacji na {@action Manifest a Power|TalPsi|manifest a power}, który może obrać za cel tylko jedno stworzenie i nie tworzy obszaru działania, możesz zyskać napięcie równe rozkazowi mocy, aby obrać za cel drugie stworzenie w zasięgu z tą samą mocą."
+      "Po wykonaniu testu manifestacji na {@action Manifest a Power|TalPsi|manifestowanie mocy}, który może obrać za cel tylko jedno stworzenie i nie tworzy obszaru działania, możesz zyskać napięcie równe rozkazowi mocy, aby obrać za cel drugie stworzenie w zasięgu z tą samą mocą."
     ]
   },
   "terrifying-power": {
@@ -79,7 +79,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Kiedy stworzeniu nie powiedzie się rzut obronny przeciwko mocy, którą manifestujesz, możesz aktywować tę opcję Wysiłku Psionicznego. Jeśli stwór ma poziom wyzwania równy lub niższy od twojego poziomu talentu (lub jeśli jego poziom jest równy lub niższy od twojego poziomu talentu, w przypadku stworzeń, które nie mają poziomu wyzwania), zyskujesz 3 szczepy, a celem jest dla ciebie {@condition frightened} na 1 minutę. Jeśli stwór ma poziom wyzwania lub poziom wyższy niż twój poziom talentu, nie zyskujesz żadnego wysiłku, a cel pozostaje nienaruszony.",
+      "Kiedy stworzeniu nie powiedzie się rzut obronny przeciwko mocy, którą manifestujesz, możesz aktywować tę opcję Wysiłku Psionicznego. Jeśli stwór ma skalę wyzwania równy lub niższy od twojego poziomu talentu (lub jeśli jego poziom jest równy lub niższy od twojego poziomu talentu, w przypadku stworzeń, które nie mają skali wyzwania), zyskujesz 3 szczepy, a celem jest dla ciebie {@condition frightened} na 1 minutę. Jeśli stwór ma skalę wyzwania lub poziom wyższy niż twój poziom talentu, nie zyskujesz żadnego wysiłku, a cel pozostaje nienaruszony.",
       "Ilekroć przestraszona w ten sposób istota otrzyma obrażenia, wykonuje rzut obronny na Mądrość przeciwko ST obronności twojego talentu, kończąc nałożony na nią warunek sukcesem."
     ]
   },
@@ -98,7 +98,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "Poziom 6+",
     "entries": [
-      "Istota mająca 0 punktów wytrzymałości, która odzyskuje punkty wytrzymałości po zaklęciu rzuconym przy użyciu miejsca na zaklęcie aptekarza, zyskuje odporność na wszelkie obrażenia i ma przewagę w rzutach obronnych do końca swojej następnej tury. Zyskuje przewagę po pierwszym rzucie ataku, jaki wykona w swojej następnej turze."
+      "Istota mająca 0 punktów wytrzymałości, która odzyskuje punkty wytrzymałości po zaklęciu rzuconym przy użyciu miejsca zaklęć aptekarza, zyskuje odporność na wszelkie obrażenia i ma przewagę w rzutach obronnych do końca swojej następnej tury. Zyskuje przewagę po pierwszym rzucie ataku, jaki wykona w swojej następnej turze."
     ]
   },
   "anatomical-precision": {
@@ -116,7 +116,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "Poziom 14+",
     "entries": [
-      "Możesz rzucić {@spell hold person} bez wydawania miejsca na zaklęcie i bez konieczności posiadania komponentów materialnych. Musisz zakończyć długi odpoczynek, zanim będziesz mógł ponownie użyć tej teorii na tym samym stworzeniu."
+      "Możesz rzucić {@spell hold person} bez wydawania miejsca zaklęć i bez konieczności posiadania komponentów materialnych. Musisz zakończyć długi odpoczynek, zanim będziesz mógł ponownie użyć tej teorii na tym samym stworzeniu."
     ]
   },
   "bedside-manner": {
@@ -125,7 +125,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Zyskujesz biegłość w umiejętnościach {@skill Insight} i {@skill Persuasion}. Twoja premia za biegłość jest podwajana za każdy test umiejętności, który wykonujesz, wykorzystując którąkolwiek z tych umiejętności."
+      "Zyskujesz biegłość w umiejętnościach {@skill Insight} i {@skill Persuasion}. Twoja premia biegłości jest podwajana za każdy test umiejętności, który wykonujesz, wykorzystując którąkolwiek z tych umiejętności."
     ]
   },
   "caustic-formulae": {
@@ -134,7 +134,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "Poziom 6+",
     "entries": [
-      "Raz na turę, gdy zadajesz obrażenia stworzeniu lub obiektowi zaklęciem aptekarskim, możesz wydać miejsce na zaklęcie aptekarskie, aby zadać temu celowi dodatkowe obrażenia od kwasu {@dice 2d4} plus kolejne {@dice 2d4} na poziom miejsca na zaklęcie."
+      "Raz na turę, gdy zadajesz obrażenia stworzeniu lub obiektowi zaklęciem aptekarskim, możesz wydać miejsce zaklęcia aptekarskie, aby zadać temu celowi dodatkowe obrażenia od kwasu {@dice 2d4} plus kolejne {@dice 2d4} na poziom miejsca zaklęć."
     ]
   },
   "clinical-conditioning": {
@@ -179,7 +179,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "Poziom 6+",
     "entries": [
-      "Kiedy istota wyrzuci naturalną 1 w rzucie obronnym wykonanym przeciwko jednemu z twoich {@filter zaklęć aptekarza zadających obrażenia|spells|source=|class=apothecary (scgtd)|damage type=acid;bludgeoning;cold;fire;force;lightning;necrotic;piercing;poison;psychic;radiant;slashing;thunder|saving throw=strength;dexterity;constitution;intelligence;wisdom;charisma}, rzuć dwukrotnie wszystkimi kośćmi obrażeń czaru i dodaj je do siebie. Następnie dodaj odpowiednie modyfikatory w normalny sposób, aby określić obrażenia, jakie otrzyma stworzenie od zaklęcia."
+      "Kiedy istota wyrzuci naturalną 1 w rzucie obronnym wykonanym przeciwko jednemu z twoich {@filter zaklęć aptekarza zadających obrażenia|spells|source=|class=apothecary (scgtd)|damage type=acid;bludgeoning;cold;fire;force;lightning;necrotic;piercing;poison;psychic;radiant;slashing;thunder|saving throw=strength;dexterity;constitution;intelligence;wisdom;charisma}, rzuć dwukrotnie wszystkimi kośćmi obrażeń zaklęcia i dodaj je do siebie. Następnie dodaj odpowiednie modyfikatory w normalny sposób, aby określić obrażenia, jakie otrzyma stworzenie od zaklęcia."
     ]
   },
   "diagnosis": {
@@ -206,7 +206,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "Poziom 10+",
     "entries": [
-      "Kiedy rzucisz na to stworzenie zaklęcie aptekarskie za pomocą {@filter miejsca na zaklęcie aptekarza obierającego za cel pojedyncze stworzenie i przywracającego punkty wytrzymałości|spells|source=|class=apothecary (scgtd)|components & miscellaneous=hl;!reprinted|area style=st}, możesz obrać za cel dodatkowe stworzenie w zasięgu."
+      "Kiedy rzucisz na to stworzenie zaklęcie aptekarskie za pomocą {@filter miejsca zaklęć aptekarza obierającego za cel pojedyncze stworzenie i przywracającego punkty wytrzymałości|spells|source=|class=apothecary (scgtd)|components & miscellaneous=hl;!reprinted|area style=st}, możesz obrać za cel dodatkowe stworzenie w zasięgu."
     ]
   },
   "extracurricular-research": {
@@ -260,7 +260,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Zyskujesz biegłość w umiejętnościach {@skill Medicine} i {@skill Nature}. Twoja premia za biegłość jest podwajana za każdy test umiejętności, który wykonujesz, wykorzystując którąkolwiek z tych umiejętności."
+      "Zyskujesz biegłość w umiejętnościach {@skill Medicine} i {@skill Nature}. Twoja premia biegłości jest podwajana za każdy test umiejętności, który wykonujesz, wykorzystując którąkolwiek z tych umiejętności."
     ]
   },
   "medical-lexicon": {
@@ -296,7 +296,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Kiedy rzucisz zaklęcie, korzystając z miejsca na zaklęcie aptekarza lub funkcji Większej Formuły, która przywraca stworzeniu punkty wytrzymałości, stworzenie odzyskuje dodatkowe punkty wytrzymałości równe twojemu modyfikatorowi Inteligencji."
+      "Kiedy rzucisz zaklęcie, korzystając z miejsca zaklęć aptekarza lub funkcji Większej Formuły, która przywraca stworzeniu punkty wytrzymałości, stworzenie odzyskuje dodatkowe punkty wytrzymałości równe twojemu modyfikatorowi Inteligencji."
     ]
   },
   "physiological-analysis": {
@@ -313,7 +313,7 @@
           "Klasa zbroi",
           "Aktualne punkty wytrzymałości",
           "Odporności (jeśli występują)",
-          "Immunitety (jeśli występują)",
+          "Niewrażliwości (jeśli występują)",
           "Luki w zabezpieczeniach (jeśli występują)"
         ]
       },
@@ -353,7 +353,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "Poziom 10+",
     "entries": [
-      "Możesz rzucić {@spell lesser restoration} do woli, bez wydawania miejsca na zaklęcie."
+      "Możesz rzucić {@spell lesser restoration} do woli, bez wydawania miejsca zaklęć."
     ]
   },
   "stolen-secrets": {
@@ -362,7 +362,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "Poziom 10+",
     "entries": [
-      "Uczysz się jednego zaklęcia z listy zaklęć dowolnej klasy. Musi to być poziom, dla którego masz miejsca na zaklęcia aptekarskie lub niższy. Zaklęcie to jest dla ciebie traktowane jak zaklęcie aptekarskie i nie wlicza się do liczby znanych ci zaklęć aptekarskich."
+      "Uczysz się jednego zaklęcia z listy zaklęć dowolnej klasy. Musi to być poziom, dla którego masz miejsca zaklęć aptekarskie lub niższy. Zaklęcie to jest dla ciebie traktowane jak zaklęcie aptekarskie i nie wlicza się do liczby znanych ci zaklęć aptekarskich."
     ]
   },
   "subject-preparation": {
@@ -416,7 +416,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "Poziom 6+",
     "entries": [
-      "Jeśli nie uda Ci się wykonać rzutu obronnego na Kondycję, aby utrzymać {@status concentration} na zaklęciu aptekarskim, możesz zamiast tego zdecydować się na sukces. Gdy skorzystasz z tej funkcji, nie możesz tego zrobić ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
+      "Jeśli nie uda ci się wykonać rzutu obronnego na Kondycję, aby utrzymać {@status concentration} na zaklęciu aptekarskim, możesz zamiast tego zdecydować się na sukces. Gdy skorzystasz z tej funkcji, nie możesz tego zrobić ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
     ]
   },
   "venomous-instruments": {

@@ -99,7 +99,7 @@ const POLISH_LANGUAGE_LABELS: Record<string, string> = {
   druidic: 'Druidyczny',
   dwarvish: 'Krasnoludzki',
   elvish: 'Elficki',
-  giant: 'Gigantów',
+  giant: 'Olbrzymi',
   gnomish: 'Gnomi',
   goblin: 'Gobliński',
   infernal: 'Piekielny',
@@ -138,7 +138,7 @@ const POLISH_REFERENCE_LABELS: Record<string, string> = {
   'churning hull': 'Wirujący Kadłub',
   'concussive rounds': 'Ogłuszające Pociski',
   'curse of strahd': 'Klątwa Strahda',
-  "dungeon master's guide": 'Podręcznik Mistrza Podziemi',
+  "dungeon master's guide": 'Przewodnik Mistrza Podziemi',
   'dragonlance: shadow of the dragon queen': 'Dragonlance: Cień Smoczej Królowej',
   'dragon sails': 'Smocze Żagle',
   'eldritch mind': 'Nadnaturalny Umysł',
@@ -294,7 +294,7 @@ const POLISH_REFERENCE_LABELS: Record<string, string> = {
   puzzle: 'Zagadka',
   raven: 'Kruk',
   ring: 'Pierścień',
-  rogue: 'Łotr',
+  rogue: 'Łotrzyk',
   sage: 'Mędrzec',
   seer: 'Jasnowidz',
   shepherd: 'Pasterz',
@@ -463,7 +463,7 @@ const POLISH_LORE_LABELS: Record<string, string> = {
   'ugly inside and out': 'Brzydcy Wewnątrz i na Zewnątrz',
   'undead nature': 'Natura Nieumarłych',
   'underdark cities': 'Miasta Podmroku',
-  'undead patron warlock': 'Czarnoksiężnik z Patronem Nieumarłych',
+  'undead patron warlock': 'Czarownik z Patronem Nieumarłych',
   'vaprak the destroyer': 'Vaprak Niszczyciel',
   'variant: drow magic armor and weapons': 'Wariant: Magiczna Zbroja i Broń Drowów',
   'variant: rope of entanglement': 'Wariant: Lina Uwikłania',
@@ -474,7 +474,7 @@ const POLISH_LORE_LABELS: Record<string, string> = {
   'monsters and npcs': 'Potwory i BN-y',
   'creatures of the night': 'Stworzenia Nocy',
   'blessings of knowledge': 'Błogosławieństwa Wiedzy',
-  'grave domain cleric': 'Kleryk Domeny Grobu',
+  'grave domain cleric': 'Kapłan Domeny Grobu',
   'college of spirits bard': 'Bard Kolegium Duchów',
   'circle of mortality': 'Krąg Śmiertelności',
   'running the adventure': 'Prowadzenie Przygody',
@@ -492,7 +492,7 @@ const POLISH_LORE_LABELS: Record<string, string> = {
   'barbarian starting wealth': 'Początkowe Bogactwo Barbarzyńcy',
   'bard starting wealth': 'Początkowe Bogactwo Barda',
   'captivity or coercion': 'Uwięzienie lub Przymus',
-  'cleric starting wealth': 'Początkowe Bogactwo Kleryka',
+  'cleric starting wealth': 'Początkowe Bogactwo Kapłana',
   'druid starting wealth': 'Początkowe Bogactwo Druida',
   'fighter starting wealth': 'Początkowe Bogactwo Wojownika',
   'monk starting wealth': 'Początkowe Bogactwo Mnicha',
@@ -502,10 +502,10 @@ const POLISH_LORE_LABELS: Record<string, string> = {
   'rogue starting wealth': 'Początkowe Bogactwo Łotrzyka',
   'sorcerer starting wealth': 'Początkowe Bogactwo Zaklinacza',
   'theft or property crime': 'Kradzież lub Przestępstwo Przeciw Mieniu',
-  'warlock starting wealth': 'Początkowe Bogactwo Czarnoksiężnika',
+  'warlock starting wealth': 'Początkowe Bogactwo Czarownika',
   'wizard starting wealth': 'Początkowe Bogactwo Czarodzieja',
   'piercing w kościach': 'Kolczyki w kościach',
-  '+3 wand of the war mage': '+3 Różdżka Maga Wojennego',
+  '+3 wand of the war mage': '+3 Różdżka Wojennego Maga',
   '20. huge pit filled with spikes': '20. Wielka Rozpadlina z Kolcami',
   'huge pit filled with spikes': 'Wielka Rozpadlina z Kolcami',
   'd. false door with overhead block': 'D. Fałszywe Drzwi z Blokiem nad Głową',
@@ -527,7 +527,7 @@ const POLISH_LORE_LABELS: Record<string, string> = {
   'talk with your dm': 'Porozmawiaj z MG',
   "think about your characters' actions": 'Pomyśl o Działaniach Swoich Postaci',
   'undead beast': 'Nieumarła Bestia',
-  'vision and light': 'Wizja i Światło',
+  'vision and light': 'Widzenie i Światło',
   "what they'll settle for": 'Na Czym Poprzestaną',
   "what's for dinner": 'Co na Obiad',
   'who is your rival': 'Kim Jest Twój Rywal',
@@ -568,19 +568,19 @@ const POLISH_DAMAGE_LABELS: Record<string, string> = {
 };
 
 const POLISH_CREATURE_LABELS: Record<string, string> = {
-  'chardalyn dragon': 'Smok chardalynowy',
+  'chardalyn dragon': 'Smok z chardalynu',
   demon: 'Demon Cienia',
-  'faerie dragon': 'Smok wróżkowy',
+  'faerie dragon': 'Feeryczny Smok',
   'faerie dragon (jeśli jest czerwony, pomarańczowy lub żółty)':
-    'Smok wróżkowy (jeśli jest czerwony, pomarańczowy lub żółty)',
+    'Feeryczny Smok (jeśli jest czerwony, pomarańczowy lub żółty)',
   'faerie dragon (jeśli jest zielony, niebieski, indygo lub fioletowy)':
-    'Smok wróżkowy (jeśli jest zielony, niebieski, indygo lub fioletowy)',
-  'fey dotknął': 'Dotknięty przez Fejów',
+    'Feeryczny Smok (jeśli jest zielony, niebieski, indygo lub fioletowy)',
+  'fey dotknął': 'Dotknięty przez Wróżki',
   'fey wędrowiec': 'Wróżkowy Wędrowiec',
-  'humanoid mutuje': 'Mutujący humanoid',
-  piercing: 'Przebijak',
-  piercer: 'Przebijak',
-  piercers: 'Przebijaki',
+  'humanoid mutuje': 'Humanoidalna Mutacja',
+  piercing: 'Przebijacz',
+  piercer: 'Przebijacz',
+  piercers: 'Przebijacze',
   'shadow demon': 'Demon Cienia',
   'zombie koboldy icewind': 'Zombie koboldy z Doliny Lodowego Wichru',
 };
@@ -1333,8 +1333,8 @@ function localizePolishLabel(text: string, locale: Locale): string {
     .replace(/\barmor class\b/gi, 'Klasa Pancerza')
     .replace(/\bspell slots\b/gi, 'Komórki zaklęć')
     .replace(/\bspell slot\b/gi, 'Komórka zaklęcia')
-    .replace(/\bslots\b/gi, 'komórki')
-    .replace(/\bslot\b/gi, 'komórka')
+    .replace(/\bslots\b/gi, 'miejsca')
+    .replace(/\bslot\b/gi, 'miejsce')
     .replace(/\bsorcery points?\b/gi, 'Punkty Magii')
     .replace(/\bsorcery\b/gi, 'Zaklinaczstwo')
     .replace(/\bcantrips\b/gi, 'Sztuczki')
@@ -1375,7 +1375,7 @@ function localizePolishLabel(text: string, locale: Locale): string {
     .replace(/\brules glossary\b/gi, 'słownik zasad');
   localized = localized
     .replace(/\bspellcasting focus\b/gi, 'Ognisko Magiczne')
-    .replace(/\bspellcasting\b/gi, 'Rzucanie Czarów')
+    .replace(/\bspellcasting\b/gi, 'Rzucanie Zaklęć')
     .replace(/\bmanifestation time\b/gi, 'Czas manifestacji')
     .replace(/\brange\b/gi, 'Zasięg')
     .replace(/\bduration\b/gi, 'Czas trwania')

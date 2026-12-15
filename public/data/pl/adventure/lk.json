@@ -5,8 +5,8 @@
       "name": "Twierdza Piorunów",
       "id": "000",
       "entries": [
-        "{@i Twierdza Piorunów} to piąta edycja przygody Dungeons & Dragons dla czterech do sześciu postaci na poziomie 3. Akcja rozgrywa się w wybranym przez Ciebie świecie - być może w świecie, który sam stworzyłeś. Zawiera potwory z {@filter Kompendium potworów, tom 3: Stworzenia z Minecrafta|bestiary|source=MCV3MC} i dlatego dobrze pasuje do ustawień inspirowanych {@i Minecrafta}.",
-        "Informacje przedstawione tutaj są przeznaczone wyłącznie dla oczu DM. Jeśli planujesz rozegrać tę przygodę z kimś innym jako DM, przestań czytać teraz!",
+        "{@i Twierdza Piorunów} to piąta edycja przygody Dungeons & Dragons dla czterech do sześciu postaci na poziomie 3. Akcja rozgrywa się w wybranym przez ciebie świecie - być może w świecie, który sam stworzyłeś. Zawiera potwory z {@filter Kompendium potworów, tom 3: Stworzenia z Minecrafta|bestiary|source=MCV3MC} i dlatego dobrze pasuje do ustawień inspirowanych {@i Minecrafta}.",
+        "Informacje przedstawione tutaj są przeznaczone wyłącznie dla oczu MG. Jeśli planujesz rozegrać tę przygodę z kimś innym jako MG, przestań czytać teraz!",
         {
           "type": "section",
           "name": "Prowadzenie przygody",
@@ -20,9 +20,9 @@
                 "Tekst pojawiający się w takim ramce należy przeczytać na głos lub sparafrazować dla graczy, gdy ich postacie po raz pierwszy dotrą do miejsca lub w określonych okolicznościach, zgodnie z opisem w tekście."
               ]
             },
-            "Kiedy nazwa stworzenia pojawia się w typie {@b pogrubiony}, jest to wizualna wskazówka wskazująca ci blok statystyk, w ten sposób mówiąc: \"Hej, DM, lepiej przygotuj blok statystyk tego stworzenia. Będziesz go potrzebować\". Zwykle blok statystyk można znaleźć w {@filter Kompendium potworów, tom 3: Stworzenia z Minecrafta|bestiary|source=MCV3MC}; jeśli blok statystyk znajduje się w {@book Monster Manual|MM}, tekst przygody o tym informuje.",
+            "Kiedy nazwa stworzenia pojawia się w typie {@b pogrubiony}, jest to wizualna wskazówka wskazująca ci blok statystyk, w ten sposób mówiąc: \"Hej, MG, lepiej przygotuj blok statystyk tego stworzenia. Będziesz go potrzebować\". Zwykle blok statystyk można znaleźć w {@filter Kompendium potworów, tom 3: Stworzenia z Minecrafta|bestiary|source=MCV3MC}; jeśli blok statystyk znajduje się w {@book Podręczniku Potworów|MM}, tekst przygody o tym informuje.",
             "Możesz ułatwić lub utrudnić przygodę, dostosować ją do mniejszych lub większych grup postaci gracza, dostosowując liczbę potworów lub dodając lub usuwając spotkania.",
-            "Przygoda z łatwością wpasowuje się w każdą kampanię. Wszystko czego potrzebujesz to grasujący smok i odległa lokalizacja dla Twierdzy Błyskawic. Jeśli potrzebujesz pomocy w wyborze smoka, rzuć a {@dice d6} i zapoznaj się z tabelą Sugestii Smoka. W tej przygodzie bohaterowie nie spotykają smoka; ma to być nadchodzące zagrożenie, które może ujawnić się w dalszej części kampanii.",
+            "Przygoda z łatwością wpasowuje się w każdą kampanię. Wszystko czego potrzebujesz to grasujący smok i odległa lokalizacja dla Twierdzy Błyskawic. Jeśli potrzebujesz pomocy w wyborze smoka, rzuć {@dice d6} i zapoznaj się z tabelą Sugestii Smoka. W tej przygodzie bohaterowie nie spotykają smoka; ma to być nadchodzące zagrożenie, które może ujawnić się w dalszej części kampanii.",
             {
               "type": "table",
               "caption": "Sugestie smoka",
@@ -69,7 +69,7 @@
                 ]
               ]
             },
-            "Jeśli podoba Ci się mapa Twierdzy Błyskawic, ale nie chcesz brać udziału w tej przygodzie, możesz użyć tej mapy do przedstawienia innej twierdzy w swojej kampanii."
+            "Jeśli podoba ci się mapa Twierdzy Błyskawic, ale nie chcesz brać udziału w tej przygodzie, możesz użyć tej mapy do przedstawienia innej twierdzy w swojej kampanii."
           ]
         },
         {
@@ -87,7 +87,7 @@
                 "Wieśniacy wysiedleni przez smoka proszą cię o udanie się do Twierdzy Błyskawic i pozbycie się z niej wszelkich zagrożeń. Plotka głosi, że tarcza odgromowa jest zasilana sześcioma magicznymi piorunochronami. Jeśli uda ci się znaleźć te pręty, być może uda się ponownie aktywować tarczę odgromową, dzięki czemu uciekinierzy uciekający przed smokiem będą mogli wykorzystać twierdzę jako sanktuarium."
               ]
             },
-            "Odległość, jaką bohaterowie muszą pokonać, aby dotrzeć do Twierdzy Błyskawic, zależy od Ciebie. Bohaterowie muszą się spieszyć, jeśli chcą uratować uchodźców.",
+            "Odległość, jaką bohaterowie muszą pokonać, aby dotrzeć do Twierdzy Błyskawic, zależy od ciebie. Bohaterowie muszą się spieszyć, jeśli chcą uratować uchodźców.",
             "Jeśli nie zdecydujesz inaczej, podróż do twierdzy przebiegnie spokojnie."
           ]
         },
@@ -111,10 +111,10 @@
               "name": "Głodne Wilki",
               "id": "007",
               "entries": [
-                "Na zewnątrz twierdzy, osiem {@creature Wolf of the Overworld|MCV3MC|wilki z Nadświata} podejść do bohaterów. (Alternatywnie możesz użyć {@creature wolf} blok statystyk z {@book Monster Manual|MM} aby reprezentować te stworzenia.)",
+                "Na zewnątrz twierdzy, osiem {@creature Wolf of the Overworld|MCV3MC|wilki z Nadświata} podejść do bohaterów. (Alternatywnie możesz użyć {@creature wolf} blok statystyk z {@book Podręcznika Potworów|MM} aby reprezentować te stworzenia.)",
                 "Wilki wyglądają na głodne. Jeśli postać oferuje wilkowi surowe lub ugotowane mięso, przyjmuje tę ofiarę i w swojej następnej turze ucieka, zabierając ze sobą innego wilka. Jeśli zamiast tego postać zaoferuje wilkowi kość, wilk przyjmie kość i zaprzyjaźni się z tą postacią, wykonując jej polecenia przez następne 24 godziny, a potem odchodząc. Wilki, którym nie podano pożywienia ani kości, atakują, mając nadzieję na posiłek dla drużyny.",
-                "W ramach akcji postać może spróbować przekonać wilka, aby w swojej następnej turze odszedł spokojnie, bez składania ofiary w postaci jedzenia lub kości, kończąc pomyślnie {@dc 11} Mądrość ({@skill Animal Handling}) sprawdzić lub przestraszyć wilka, aby w swojej następnej turze odszedł, co wymaga powodzenia {@dc 11} Charyzma ({@skill Intimidation}) sprawdzać.",
-                "Ranny wilk ucieka w swojej następnej turze. Jeśli cztery wilki zostaną zabite, wszystkie pozostałe wilki wycofują się w swojej następnej turze, korzystając z {@action dash||Kreska} działania mające na celu zachowanie jak największej odległości między nimi a postaciami."
+                "W ramach akcji postać może spróbować przekonać wilka, aby w swojej następnej turze odszedł spokojnie, bez składania ofiary w postaci jedzenia lub kości, kończąc pomyślnie test Mądrości ({@skill Animal Handling}) {@dc 11} sprawdzić lub przestraszyć wilka, aby w swojej następnej turze odszedł, co wymaga powodzenia w teście Charyzmy ({@skill Intimidation}) {@dc 11}.",
+                "Ranny wilk ucieka w swojej następnej turze. Jeśli cztery wilki zostaną zabite, wszystkie pozostałe wilki wycofują się w swojej następnej turze, korzystając z {@action dash||Bieg} działania mające na celu zachowanie jak największej odległości między nimi a postaciami."
               ]
             },
             {
@@ -130,17 +130,17 @@
                     {
                       "type": "item",
                       "name": "Mądre użycie magii",
-                      "entry": "Mała postać zmniejszona do rozmiaru Tiny przez {@spell enlarge/reduce} zaklęcie może prześliznąć się pomiędzy kratami brony, podczas gdy a {@spell misty step} zaklęcie lub podobna magia umożliwia bezpieczny transport z jednej strony brony na drugą."
+                      "entry": "Mała postać zmniejszona do rozmiaru Tiny przez {@spell enlarge/reduce} zaklęcie może prześliznąć się pomiędzy kratami brony, podczas gdy {@spell misty step} zaklęcie lub podobna magia umożliwia bezpieczny transport z jednej strony brony na drugą."
                     },
                     {
                       "type": "item",
                       "name": "Wspinaczka po ścianach",
-                      "entry": "Szczyt zewnętrznego muru jest 20 stóp wyższy od gruntu na zewnątrz twierdzy, a ściana jest zbyt gładka, aby się wspiąć bez odpowiedniego sprzętu lub magii (takiej jak {@spell spider climb} zaklęcie). Postać wyposażona w sprzęt wspinaczkowy może za jego pomocą spróbować wspiąć się na ścianę, co zakończy się sukcesem {@dc 10} Wytrzymałość ({@skill Athletics}) sprawdzać."
+                      "entry": "Szczyt zewnętrznego muru jest 20 stóp wyższy od gruntu na zewnątrz twierdzy, a ściana jest zbyt gładka, aby się wspiąć bez odpowiedniego sprzętu lub magii (takiej jak {@spell spider climb} zaklęcie). Postać wyposażona w sprzęt wspinaczkowy może za jego pomocą spróbować wspiąć się na ścianę, co zakończy się sukcesem test Siły ({@skill Athletics}) {@dc 10}."
                     },
                     {
                       "type": "item",
                       "name": "Podnoszenie Portcullis",
-                      "entry": "W ramach akcji postać może spróbować podnieść kratę, wykonując udany test Siły {@dc 20} ({@skill Athletics}). Postać może spowodować opadnięcie kraty poprzez jej puszczenie. Utrzymanie go wymaga ciągłego wysiłku; robiąca to postać musi wykonać rzut obronny na Siłę {@dc 15} na początku każdej swojej tury. W przypadku nieudanego rzutu obronnego siła postaci spada, a krata opada. (Bratę można również podnosić i opuszczać za pomocą wciągarki w {@area area K13|025|x}.)"
+                      "entry": "W ramach akcji postać może spróbować podnieść kratę, wykonując udany test Siły ({@skill Athletics}) {@dc 20}. Postać może spowodować opadnięcie kraty poprzez jej puszczenie. Utrzymanie go wymaga ciągłego wysiłku; robiąca to postać musi wykonać rzut obronny na Siłę {@dc 15} na początku każdej swojej tury. W przypadku nieudanego rzutu obronnego siła postaci spada, a krata opada. (Bratę można również podnosić i opuszczać za pomocą wciągarki w {@area obszarze K13|025|x}.)"
                     }
                   ]
                 }
@@ -153,7 +153,7 @@
           "name": "Eksploracja Twierdzy",
           "id": "009",
           "entries": [
-            "Po wejściu do twierdzy bohaterowie muszą odnaleźć sześć magicznych piorunochronów. Po znalezieniu prętów postacie mogą przetestować tarczę oświetleniową, wkładając pręty w sześć kamieni węgielnych blanków (patrz {@area area K21|03b|x}).",
+            "Po wejściu do twierdzy bohaterowie muszą odnaleźć sześć magicznych piorunochronów. Po znalezieniu prętów postacie mogą przetestować tarczę oświetleniową, wkładając pręty w sześć kamieni węgielnych blanków (patrz {@area obszar K21|03b|x}).",
             {
               "type": "gallery",
               "images": [
@@ -840,17 +840,17 @@
                     {
                       "type": "item",
                       "name": "Materiały budowlane",
-                      "entry": "Wszystkie trzy budynki gospodarcze - oficyna ({@area area K3|00f|x}), barak zewnętrzny ({@area area K4|011|x}) i stajnia ({@area area K5|013|x}) - są wykonane z drewna i zbudowane na kamiennych fundamentach. Wszystko inne jest z kamienia."
+                      "entry": "Wszystkie trzy budynki gospodarcze - oficyna ({@area obszar K3|00f|x}), barak zewnętrzny ({@area obszar K4|011|x}) i stajnia ({@area obszar K5|013|x}) - są wykonane z drewna i zbudowane na kamiennych fundamentach. Wszystko inne jest z kamienia."
                     },
                     {
                       "type": "item",
                       "name": "Sufity",
-                      "entry": "Sufity na parterze mają wysokość 10 metrów. Sufity na piętrze mają wysokość 15 metrów."
+                      "entry": "Sufity na parterze mają wysokość 10 stóp. Sufity na piętrze mają wysokość 15 stóp."
                     },
                     {
                       "type": "item",
                       "name": "Drzwi",
-                      "entry": "Drzwi wykonane są z solidnego drewna dębowego z żelaznymi zawiasami, uchwytami i okuciami. Niektóre drzwi są zamknięte. (Na mapie zamknięte drzwi są oznaczone małą kropką na drzwiach.) W ramach akcji postać może wyważyć otwarte drzwi, wykonując udane {@dc 20} Wytrzymałość ({@skill Athletics}) sprawdź lub użyj narzędzi złodziei, aby spróbować wyłamać zamek, czyniąc to z sukcesem {@dc 15} Kontrola zręczności."
+                      "entry": "Drzwi wykonane są z solidnego drewna dębowego z żelaznymi zawiasami, uchwytami i okuciami. Niektóre drzwi są zamknięte. (Na mapie zamknięte drzwi są oznaczone małą kropką na drzwiach.) W ramach akcji postać może wyważyć otwarte drzwi, wykonując udane test Siły ({@skill Athletics}) {@dc 20} lub użyj narzędzi złodziei, aby spróbować wyłamać zamek, czyniąc to z sukcesem test Zręczności {@dc 15}."
                     },
                     {
                       "type": "item",
@@ -860,7 +860,7 @@
                     {
                       "type": "item",
                       "name": "Okna",
-                      "entry": "Na piętrze głównej wieży znajdują się oszronione okna otwierane na żelaznych zawiasach. Każde okno zamykane jest na zatrzask od wewnątrz. W ramach akcji postać dysponująca narzędziami złodzieja może spróbować otworzyć okno od zewnątrz, czyniąc to skutecznie {@dc 15} Kontrola zręczności. Okno można również rozbić w ramach akcji."
+                      "entry": "Na piętrze głównej wieży znajdują się oszronione okna otwierane na żelaznych zawiasach. Każde okno zamykane jest na zatrzask od wewnątrz. W ramach akcji postać dysponująca narzędziami złodzieja może spróbować otworzyć okno od zewnątrz, czyniąc to skutecznie test Zręczności {@dc 15}. Okno można również rozbić w ramach akcji."
                     }
                   ]
                 }
@@ -886,16 +886,16 @@
                         {
                           "type": "item",
                           "name": "Podwójne drzwi",
-                          "entry": "Te drzwi otwierają się do środka, skrzypiąc na zardzewiałych zawiasach. Chociaż nie są one zamknięte, drewniany drążek znajdujący się wewnątrz można opuścić do wsporników, aby utrzymać drzwi zamknięte. Wyważenie zakratowanych drzwi wymaga powodzenia {@dc 25} Wytrzymałość ({@skill Athletics}) sprawdzać."
+                          "entry": "Te drzwi otwierają się do środka, skrzypiąc na zardzewiałych zawiasach. Chociaż nie są one zamknięte, drewniany drążek znajdujący się wewnątrz można opuścić do wsporników, aby utrzymać drzwi zamknięte. Wyważenie zakratowanych drzwi wymaga udanego testu Siły ({@skill Athletics}) {@dc 25}."
                         },
                         {
                           "type": "item",
                           "name": "Brona",
-                          "entry": "Pomiędzy prętami żelaznej brony znajdują się wąskie szczeliny - zbyt wąskie, aby mała lub średnia postać mogła się przez nie przecisnąć. Do podnoszenia lub opuszczania brony można wykorzystać wyciągarkę znajdującą się na górnym poziomie wieży bramnej ({@area area K13|025|x})."
+                          "entry": "Pomiędzy prętami żelaznej brony znajdują się wąskie szczeliny - zbyt wąskie, aby mała lub średnia postać mogła się przez nie przecisnąć. Do podnoszenia lub opuszczania brony można wykorzystać wyciągarkę znajdującą się na górnym poziomie wieży bramnej ({@area obszar K13|025|x})."
                         }
                       ]
                     },
-                    "Obydwa drzwi do wież bramnych są zamknięte. Szczeliny strzałkowe w ścianach wieży bramnej pomiędzy broną a drzwiami zapewniają {@quickref cover||3||three-quarters cover} każdemu, kto za nimi stoi. Wewnątrz każdej wieży znajduje się drabina prowadząca do drewnianej klapy w suficie, nad którą znajduje się obszar K13."
+                    "Obydwa drzwi do wież bramnych są zamknięte. Szczeliny strzałkowe w ścianach wieży bramnej pomiędzy broną a drzwiami zapewniają {@quickref cover||3||trzy czwarte osłony} każdemu, kto za nimi stoi. Wewnątrz każdej wieży znajduje się drabina prowadząca do drewnianej klapy w suficie, nad którą znajduje się obszar K13."
                   ]
                 },
                 {
@@ -925,7 +925,7 @@
                         "Nieszkodliwe szczury atakują ten drewniany budynek, który śmierdzi szczurzymi odchodami."
                       ]
                     },
-                    "Postać może używać a {@spell speak with animals} zaklęcie przesłuchujące szczury, a karmienie szczurów zwiększa ich skłonność do pomocy. Zapytane szczury przekazują następujące informacje:",
+                    "Postać może używać {@spell speak with animals} zaklęcie przesłuchujące szczury, a karmienie szczurów zwiększa ich skłonność do pomocy. Zapytane szczury przekazują następujące informacje:",
                     {
                       "type": "list",
                       "style": "list-hang-notitle",
@@ -943,7 +943,7 @@
                         {
                           "type": "item",
                           "name": "Srebrny klucz",
-                          "entry": "Jeden ze szczurów znalazł zmatowiały srebrny klucz i zakopał go w południowo-wschodnim narożniku dziedzińca, za wychodkiem. Postać może przekonać szczura do przyniesienia klucza, co zakończy się sukcesem {@dc 10} Charyzma ({@skill Persuasion}) sprawdzać. Głowa klucza ma kształt głowy wilka. Kluczem można otworzyć lub zamknąć dowolne drzwi w zamku."
+                          "entry": "Jeden ze szczurów znalazł zmatowiały srebrny klucz i zakopał go w południowo-wschodnim narożniku dziedzińca, za wychodkiem. Postać może przekonać szczura do przyniesienia klucza, co zakończy się sukcesem w teście Charyzmy ({@skill Persuasion}) {@dc 10}. Głowa klucza ma kształt głowy wilka. Kluczem można otworzyć lub zamknąć dowolne drzwi w zamku."
                         }
                       ]
                     }
@@ -986,7 +986,7 @@
                         "Ta zakurzona sala jest pusta, jeśli nie liczyć pajęczyn."
                       ]
                     },
-                    "Na północnym krańcu korytarza do galerii prowadzą dwie kryte klatkami schodowymi ({@area area K14|027|x})."
+                    "Na północnym krańcu korytarza do galerii prowadzą dwie kryte klatkami schodowymi ({@area obszar K14|027|x})."
                   ]
                 },
                 {
@@ -1015,13 +1015,13 @@
                         "Kamienna studnia zajmuje południowo-zachodni narożnik tej kuchni. Obok studni znajduje się drewniane wiadro przymocowane do liny o długości pięćdziesięciu stóp. Stół i szafki w kuchni są puste, a na żelaznym haku w zabrudzonym sadzą kominku wisi mały żelazny kociołek."
                       ]
                     },
-                    "Szyb studni ma 5 stóp szerokości i 30 stóp głębokości i jest wykonany z cegieł, z których niektóre wystają lekko, tworząc uchwyty i oparcia dla stóp. Postać, która oświetla studnię, widzi srebrzysty blask w wodzie. Postać może wspiąć się lub zejść szybem bez konieczności wykonywania testu zdolności.",
+                    "Szyb studni ma 5 stóp szerokości i 30 stóp głębokości i jest wykonany z cegieł, z których niektóre wystają lekko, tworząc uchwyty i oparcia dla stóp. Postać, która oświetla studnię, widzi srebrzysty blask w wodzie. Postać może wspiąć się lub zejść szybem bez konieczności wykonywania testu cechy.",
                     {
                       "type": "entries",
                       "name": "Cysterna",
                       "id": "01a",
                       "entries": [
-                        "Poniżej szybu studni znajduje się głęboka na 3 metry i szeroka na 3 metry cysterna wypełniona świeżą wodą. Cysterna jest strzeżona przez {@creature water weird} (patrz {@book Monster Manual|MM}), który atakuje każdą postać, która wejdzie do wody. Na dnie cysterny leży stalowy piorunochron o długości 3 metrów, zakończony kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+                        "Poniżej szybu studni znajduje się głęboka na 10 stóp i szeroka na 10 stóp cysterna wypełniona świeżą wodą. Cysterna jest strzeżona przez {@creature water weird} (patrz {@book Podręcznik Potworów|MM}), który atakuje każdą postać, która wejdzie do wody. Na dnie cysterny leży stalowy piorunochron o długości 10 stóp, zakończony kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
                       ]
                     }
                   ]
@@ -1053,13 +1053,13 @@
                         "We wschodniej ścianie osadzony jest poczerniały kominek. Nad kominkiem z niebieskiego marmuru wisi metalowa tarcza z insygniami: głową wilka, a nad nią trzy błyskawice."
                       ]
                     },
-                    "Postać, która sprawdza tarczę i odnosi sukces {@dc 10} Inteligencja ({@skill History}) test wie, że jego insygnia należą do rycerza-wilkołaka, który zbudował twierdzę. A {@spell detect magic} zaklęcie ujawnia aurę magii wyrzeczenia się wokół tarczy. Pierwsza istota, która dotknie metalowej tarczy, otrzymuje 13 ({@dice 3d8}) obrażenia od piorunów, po których tarcza staje się niemagiczna i można nią manipulować bez obrażeń.",
+                    "Postać, która sprawdza tarczę i zdaje test Inteligencji ({@skill History}) {@dc 10} wie, że jego insygnia należą do rycerza-wilkołaka, który zbudował twierdzę. A {@spell detect magic} zaklęcie ujawnia aurę magii wyrzeczenia się wokół tarczy. Pierwsza istota, która dotknie metalowej tarczy, otrzymuje 13 ({@dice 3d8}) obrażenia od pioruna, po których tarcza staje się niemagiczna i można nią manipulować bez obrażeń.",
                     {
                       "type": "entries",
                       "name": "Kominek z niebieskiego marmuru",
                       "id": "01f",
                       "entries": [
-                        "Postać badająca gzyms kominka zdaje sobie sprawę, że jest to sprytnie zamaskowana pokrywa skrywająca długą, płytką komorę. W tym przedziale znajdują się dwie połówki piorunochronu o długości 3 metrów. Po ułożeniu obie połówki magicznie łączą się w jeden piorunochron o długości 3 metrów z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+                        "Postać badająca gzyms kominka zdaje sobie sprawę, że jest to sprytnie zamaskowana pokrywa skrywająca długą, płytką komorę. W tym przedziale znajdują się dwie połówki piorunochronu o długości 10 stóp. Po ułożeniu obie połówki magicznie łączą się w jeden piorunochron o długości 10 stóp z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
                       ]
                     }
                   ]
@@ -1096,7 +1096,7 @@
                       "name": "Drewniana lanca",
                       "id": "024",
                       "entries": [
-                        "Dokładne badanie drewnianej lancy ujawnia, że ​​nie jest to broń, ale raczej futerał. Wewnątrz tej skrzynki znajduje się wysoki na 3 metry stalowy piorunochron z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+                        "Dokładne badanie drewnianej lancy ujawnia, że nie jest to broń, ale raczej futerał. Wewnątrz tej skrzynki znajduje się wysoki na 10 stóp stalowy piorunochron z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
                       ]
                     }
                   ]
@@ -1106,7 +1106,7 @@
                   "name": "K13: Górna Brama",
                   "id": "025",
                   "entries": [
-                    "Górna brama jest niestrzeżona. Drzwi prowadzące na blanki zewnętrznego muru są zamknięte. Drewniane klapy w podłodze otwierają się, ukazując drabiny prowadzące do dolnej wieży bramnej ({@area area K1|00c|x}). Ściany są wyłożone szczelinami w kształcie strzałek, które zapewniają {@quickref cover||3||three-quarters cover} osobom za nimi.",
+                    "Górna brama jest niestrzeżona. Drzwi prowadzące na blanki zewnętrznego muru są zamknięte. Drewniane klapy w podłodze otwierają się, ukazując drabiny prowadzące do dolnej wieży bramnej ({@area obszar K1|00c|x}). Ściany są wyłożone szczelinami w kształcie strzałek, które zapewniają {@quickref cover||3||trzy czwarte osłony} osobom za nimi.",
                     {
                       "type": "entries",
                       "name": "Wciągarka Portcullis",
@@ -1129,13 +1129,13 @@
                         "Cztery puste zbroje strzegą tego wyłożonego wykładziną korytarza, którego ściany ozdobione są oprawionymi w ramki zdjęciami rycerzy, smoków, krajobrazów i wielkich bitew. Na wschodnim krańcu sali znajduje się duży obraz przedstawiający rycerza-wilkołaka wymachującego stalową lancą."
                       ]
                     },
-                    "Obrazy nie są magiczne ani szczególnie cenne. Duży obraz na wschodniej ścianie przedstawia rycerza-wilkołaka, który zbudował Twierdzę Błyskawic. Drzwi prowadzące na blanki są zamknięte tylko od zewnątrz. Do głównego holu prowadzą bliźniacze schody ({@area area K6|014|x}).",
+                    "Obrazy nie są magiczne ani szczególnie cenne. Duży obraz na wschodniej ścianie przedstawia rycerza-wilkołaka, który zbudował Twierdzę Błyskawic. Drzwi prowadzące na blanki są zamknięte tylko od zewnątrz. Do głównego holu prowadzą bliźniacze schody ({@area obszar K6|014|x}).",
                     {
                       "type": "entries",
                       "name": "Skarb",
                       "id": "029",
                       "entries": [
-                        "Zbroje są spawane, więc nie przewracają się ani nie zapadają. Trzy z nich są niemagiczne {@item Spear|PHB|włócznie}. Czwarte sprzęgła a {@item +1 spear} które można skutecznie wyrwać z uścisku zbroi {@dc 10} Wytrzymałość ({@skill Athletics}) sprawdzać."
+                        "Zbroje są spawane, więc nie przewracają się ani nie zapadają. Trzy z nich są niemagiczne {@item Spear|PHB|włócznie}. Czwarte sprzęgła {@item +1 spear} które można skutecznie wyrwać z uścisku zbroi test Siły ({@skill Athletics}) {@dc 10}."
                       ]
                     }
                   ]
@@ -1152,15 +1152,15 @@
                         "W odległym kącie tego skromnie umeblowanego pokoju stoi wąskie łóżko. Na podłodze w nogach łóżka stoi pusta, przewrócona skrzynia i drewniany wieszak na ubrania."
                       ]
                     },
-                    "Z sypialni tej korzystał kapitan dowodzący strażą zamkową. Skrzynia została w większości opróżniona przed opuszczeniem twierdzy. Każda postać, która zbada skrzynię, znajdzie w jej pokrywie tajny schowek. W tej komorze znajduje się drewniana rurka do przewijania, wewnątrz której znajduje się skrawek papieru z następującymi słowami zapisanymi w Common:",
+                    "Z sypialni tej korzystał kapitan dowodzący strażą zamkową. Skrzynia została w większości opróżniona przed opuszczeniem twierdzy. Każda postać, która zbada skrzynię, znajdzie w jej pokrywie tajny schowek. W tej komorze znajduje się drewniana rurka na zwoje, wewnątrz której znajduje się skrawek papieru z następującymi słowami zapisanymi w Common:",
                     {
                       "type": "insetReadaloud",
                       "id": "02c",
                       "entries": [
-                        "Drewniana lanca Model tańca w świetle księżyca utrzymuje Cysternę głęboko Pod tarczą Za pomocą ukrytych łańcuchów"
+                        "Drewniana lanca Model tańca w świetle księżyca utrzymuje Cysternę głęboko Pod tarczą za pomocą ukrytych łańcuchów"
                       ]
                     },
-                    "Zwroty te dostarczają wskazówek co do lokalizacji sześciu piorunochronów (więcej szczegółów można znaleźć w {@area areas K8|018|x}, {@area K10|01d|x}, {@area K12|022|x}, {@area K17|02f|x}, {@area K18|032|x} i {@area K20|037|x})."
+                    "Zwroty te dostarczają wskazówek co do lokalizacji sześciu piorunochronów (więcej szczegółów można znaleźć w {@area obszarach K8|018|x}, {@area K10|01d|x}, {@area K12|022|x}, {@area K17|02f|x}, {@area K18|032|x} i {@area K20|037|x})."
                   ]
                 },
                 {
@@ -1197,7 +1197,7 @@
                       "name": "Model",
                       "id": "031",
                       "entries": [
-                        "Każda postać, która przyjrzy się modelowi na stoliku nocnym, zobaczy piorunochron wielkości wykałaczki zamontowany na dachu głównej wieży. Zaklęcie {@spell detect magic} ujawnia aurę magii transmutacyjnej wokół małego piorunochronu. Po oddzieleniu od modelu maleńki pręt w magiczny sposób wyrasta na stalowy piorunochron o długości 3 metrów, zakończony kulką na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+                        "Każda postać, która przyjrzy się modelowi na stoliku nocnym, zobaczy piorunochron wielkości wykałaczki zamontowany na dachu głównej wieży. Zaklęcie {@spell detect magic} ujawnia aurę magii transmutacyjnej wokół małego piorunochronu. Po oddzieleniu od modelu maleńki pręt w magiczny sposób wyrasta na stalowy piorunochron o długości 10 stóp, zakończony kulką na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
                       ]
                     }
                   ]
@@ -1220,8 +1220,8 @@
                       "name": "Szafa",
                       "id": "034",
                       "entries": [
-                        "Kiedy bohaterowie eksplorują ten pokój, szafa drży i przepycha się, jakby uwięziono w niej jedno lub więcej stworzeń. Łańcuchy wokół szafy są utrzymywane na miejscu za pomocą solidnej kłódki. Srebrny klucz znaleziony w {@area area K3|00f|x} otwiera ten zamek. W ramach akcji postać może również użyć narzędzi złodzieja, aby spróbować otworzyć zamek, wykonując udany test Zręczności {@dc 10}. Zamek można również złamać; ma KP 17, 7 punktów wytrzymałości oraz odporność na trucizny i obrażenia psychiczne.",
-                        "Zaklęcie {@spell detect magic} ujawnia aurę magii iluzji wokół szafy. Drżenie i popychanie szafy jest efektem iluzorycznym, a szafa nie zawiera niczego niebezpiecznego. Po otwarciu ukazuje się stojąca na końcu drewniana skrzynia wysoka na 6 stóp, szeroka na 1 stopę i głęboka na 1 stopę. W tym pudełku znajdują się dwie połówki piorunochronu o długości 3 metrów. Po ułożeniu obie połówki magicznie łączą się w jeden piorunochron o długości 3 metrów z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+                        "Kiedy bohaterowie eksplorują ten pokój, szafa drży i przepycha się, jakby uwięziono w niej jedno lub więcej stworzeń. Łańcuchy wokół szafy są utrzymywane na miejscu za pomocą solidnej kłódki. Srebrny klucz znaleziony w {@area obszarze K3|00f|x} otwiera ten zamek. W ramach akcji postać może również użyć narzędzi złodzieja, aby spróbować otworzyć zamek, wykonując udany test Zręczności {@dc 10}. Zamek można również złamać; ma KP 17, 7 punktów wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne.",
+                        "Zaklęcie {@spell detect magic} ujawnia aurę magii iluzji wokół szafy. Drżenie i popychanie szafy jest efektem iluzorycznym, a szafa nie zawiera niczego niebezpiecznego. Po otwarciu ukazuje się stojąca na końcu drewniana skrzynia wysoka na 6 stóp, szeroka na 1 stopę i głęboka na 1 stopę. W tym pudełku znajdują się dwie połówki piorunochronu o długości 10 stóp. Po ułożeniu obie połówki magicznie łączą się w jeden piorunochron o długości 10 stóp z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
                       ]
                     }
                   ]
@@ -1250,7 +1250,7 @@
                       "id": "038",
                       "entries": [
                         "W pokoju tym znajduje się biurko i krzesło ustawione przed oszronionym oknem. Biurko posiada dwie szuflady zamykane na zamek, jedną otwartą i drugą zamkniętą. Z otwartej szuflady wydobywa się migoczące czerwone światło.",
-                        "Zakurzone półki na książki rozciągają się na przeciwległej ścianie; pojedyncza oprawiona w skórę księga opiera się na jednym końcu najwyższej półki. Pokryta pajęczynami drabinka na kółkach sprawia, że ​​książka jest pod ręką."
+                        "Zakurzone półki na książki rozciągają się na przeciwległej ścianie; pojedyncza oprawiona w skórę księga opiera się na jednym końcu najwyższej półki. Pokryta pajęczynami drabinka na kółkach sprawia, że książka jest pod ręką."
                       ]
                     },
                     {
@@ -1259,7 +1259,7 @@
                       "id": "039",
                       "entries": [
                         "Książkę znajdującą się na wysokiej półce możesz zdobyć wspinając się po drabinie lub korzystając z {@spell mage hand} zaklęcie lub podobną magię. Na grzbiecie książki srebrnym atramentem widnieje tytuł \"Taniec w świetle księżyca\". Książka, napisana przez nieznanego autora kryminałów, jest powieścią kryminalną opartą na prawdziwej historii. W tej historii diabelski badacz imieniem Dagger Sharp próbuje rozwiązać sprawę morderstw kilku mieszkańców wioski Briar's End. Podejrzewa się, że istnieje wilkołak, ale prawdziwym winowajcą jest strach na wróble opętany przez złego ducha zabójcy, którego mieszkańcy wioski pochowali żywcem kilka miesięcy wcześniej. Sztylet pomaga mieszkańcom schwytać i rozczłonkować stracha na wróble, a następnie przekonuje wiejskiego księdza, aby poświęcił grób zabójcy, co pochowa złego ducha.",
-                        "Każda postać, która przegląda książkę, znajduje podartą materiałową zakładkę z wbitą stalową igłą. Zaklęcie {@spell detect magic} ujawnia aurę magii transmutacyjnej wokół igły. Jeśli igła zostanie użyta do pociągnięcia kropli krwi, w magiczny sposób powiększy się i stanie się stalowym piorunochronem o długości 3 metrów, zakończonym kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+                        "Każda postać, która przegląda książkę, znajduje podartą materiałową zakładkę z wbitą stalową igłą. Zaklęcie {@spell detect magic} ujawnia aurę magii transmutacyjnej wokół igły. Jeśli igła zostanie użyta do pociągnięcia kropli krwi, w magiczny sposób powiększy się i stanie się stalowym piorunochronem o długości 10 stóp, zakończonym kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
                       ]
                     },
                     {
@@ -1268,7 +1268,7 @@
                       "id": "03a",
                       "entries": [
                         "Otwarta szuflada biurka zawiera {@item Elemental Gem, Red Corundum||klejnot żywiołu (czerwony korund)} jest ciepły w dotyku i jest źródłem migoczącego czerwonego światła. Zamiast przywoływać żywiołaka ognia, przywołuje: {@creature blaze|MCV3MC}.",
-                        "Zamkniętą szufladę można otworzyć srebrnym kluczem znajdującym się w {@area area K3|00f|x}. W ramach akcji postać może zamiast tego użyć narzędzi złodziei, aby spróbować otworzyć zamek, wykonując udany test Zręczności {@dc 10}, lub może wymusić jego otwarcie, wykonując udany test Siły {@dc 13} ({@skill Athletics}). W tej szufladzie znajduje się otwarta drewniana skrzynia, której wieko nosi stalowe insygnia przedstawiające głowę wilka z trzema błyskawicami nad nią. Wewnątrz skrzyni znajduje się trzydzieści pierścieni wykonanych z niebieskiego jadeitu. Każdy niebieski pierścień z jadeitu jest wart 10 sz. Zaklęcie {@spell detect magic} ujawnia aurę magii wyrzeczenia się wokół każdego pierścienia. Pierścienie te chronią swoich użytkowników przed tarczą piorunową twierdzy (szczegóły w obszarze K21)."
+                        "Zamkniętą szufladę można otworzyć srebrnym kluczem znajdującym się w {@area obszarze K3|00f|x}. W ramach akcji postać może zamiast tego użyć narzędzi złodziei, aby spróbować otworzyć zamek, wykonując udany test Zręczności {@dc 10}, lub może wymusić jego otwarcie, wykonując udany test Siły ({@skill Athletics}) {@dc 13}. W tej szufladzie znajduje się otwarta drewniana skrzynia, której wieko nosi stalowe insygnia przedstawiające głowę wilka z trzema błyskawicami nad nią. Wewnątrz skrzyni znajduje się trzydzieści pierścieni wykonanych z niebieskiego jadeitu. Każdy niebieski pierścień z jadeitu jest wart 10 sz. Zaklęcie {@spell detect magic} ujawnia aurę magii wyrzeczenia się wokół każdego pierścienia. Pierścienie te chronią swoich użytkowników przed tarczą piorunową twierdzy (szczegóły w obszarze K21)."
                       ]
                     }
                   ]
@@ -1291,7 +1291,7 @@
                       "name": "Tarcza Błyskawicy",
                       "id": "03d",
                       "entries": [
-                        "W ramach akcji istota może włożyć piorunochron w kamień węgielny lub usunąć piorunochron z kamienia węgielnego; tylko istota nosząca niebieski jadeitowy pierścień (patrz obszar K20) może wyjąć pręt. Podczas gdy wszystkie sześć prętów jest pod napięciem, każde stworzenie nie noszące niebieskiego jadeitowego pierścienia, które znajduje się na zewnątrz - w tym na dziedzińcu, na dachach lub na szczycie zewnętrznej ściany - i rozpoczyna swoją turę w promieniu 60 stóp od twierdzy, musi wykonać {@dc 15} Rzut obronny na Kondycję, wykonanie 14 ({@dice 4d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie. Efekt ten ignoruje odporność i odporność na obrażenia od piorunów, ze względu na dziwaczną naturę elektryczności generowanej przez pręty.",
+                        "W ramach akcji istota może włożyć piorunochron w kamień węgielny lub usunąć piorunochron z kamienia węgielnego; tylko istota nosząca niebieski jadeitowy pierścień (patrz obszar K20) może wyjąć pręt. Podczas gdy wszystkie sześć prętów jest pod napięciem, każde stworzenie nie noszące niebieskiego jadeitowego pierścienia, które znajduje się na zewnątrz - w tym na dziedzińcu, na dachach lub na szczycie zewnętrznej ściany - i rozpoczyna swoją turę w promieniu 60 stóp od twierdzy, musi wykonać rzut obronny na Kondycję {@dc 15}, wykonanie 14 ({@dice 4d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie. Efekt ten ignoruje odporność i odporność na obrażenia od pioruna, ze względu na dziwaczną naturę elektryczności generowanej przez pręty.",
                         "Gdy tarcza odgromowa jest aktywowana, Bestie potrafią wyczuć dziwną energię elektryczną i zachować dystans, aby uniknąć porażenia przez nią."
                       ]
                     }
@@ -1312,7 +1312,7 @@
               "name": "Kontynuacja kampanii",
               "id": "03f",
               "entries": [
-                "Kiedy uchodźcy gromadzą się w twierdzy, grasujący smok może to zauważyć i dokładniej zbadać twierdzę. Tarcza błyskawic trzyma smoka na dystans - przynajmniej na jakiś czas. Bohaterowie mogą zostać poproszeni o konfrontację ze smokiem w późniejszym terminie, a może nawet wyśledzenie go do jego legowiska. Ostateczne starcie ze smokiem może być sednem późniejszej przygody w Twojej kampanii. Jeśli potrzebujesz pomocy w opracowaniu {@book dragon's lair|FTD|4}, pomysły znajdziesz w {@book Fizban's Treasury of Dragons|FTD}."
+                "Kiedy uchodźcy gromadzą się w twierdzy, grasujący smok może to zauważyć i dokładniej zbadać twierdzę. Tarcza błyskawic trzyma smoka na dystans - przynajmniej na jakiś czas. Bohaterowie mogą zostać poproszeni o konfrontację ze smokiem w późniejszym terminie, a może nawet wyśledzenie go do jego legowiska. Ostateczne starcie ze smokiem może być sednem późniejszej przygody w twojej kampanii. Jeśli potrzebujesz pomocy w opracowaniu {@book dragon's lair|FTD|4}, pomysły znajdziesz w {@book Skarbiec Smoków Fizbana|FTD}."
               ]
             }
           ]
@@ -1332,9 +1332,9 @@
             "Tekst pojawiający się w takim ramce należy przeczytać na głos lub sparafrazować dla graczy, gdy ich postacie po raz pierwszy dotrą do miejsca lub w określonych okolicznościach, zgodnie z opisem w tekście."
           ]
         },
-        "Kiedy nazwa stworzenia pojawia się w typie {@b pogrubiony}, jest to wizualna wskazówka wskazująca ci blok statystyk, w ten sposób mówiąc: \"Hej, DM, lepiej przygotuj blok statystyk tego stworzenia. Będziesz go potrzebować\". Zwykle blok statystyk można znaleźć w {@filter Kompendium potworów, tom 3: Stworzenia z Minecrafta|bestiary|source=MCV3MC}; jeśli blok statystyk znajduje się w {@book Monster Manual|MM}, tekst przygody o tym informuje.",
+        "Kiedy nazwa stworzenia pojawia się w typie {@b pogrubiony}, jest to wizualna wskazówka wskazująca ci blok statystyk, w ten sposób mówiąc: \"Hej, MG, lepiej przygotuj blok statystyk tego stworzenia. Będziesz go potrzebować\". Zwykle blok statystyk można znaleźć w {@filter Kompendium potworów, tom 3: Stworzenia z Minecrafta|bestiary|source=MCV3MC}; jeśli blok statystyk znajduje się w {@book Podręczniku Potworów|MM}, tekst przygody o tym informuje.",
         "Możesz ułatwić lub utrudnić przygodę, dostosować ją do mniejszych lub większych grup postaci gracza, dostosowując liczbę potworów lub dodając lub usuwając spotkania.",
-        "Przygoda z łatwością wpasowuje się w każdą kampanię. Wszystko czego potrzebujesz to grasujący smok i odległa lokalizacja dla Twierdzy Błyskawic. Jeśli potrzebujesz pomocy w wyborze smoka, rzuć a {@dice d6} i zapoznaj się z tabelą Sugestii Smoka. W tej przygodzie bohaterowie nie spotykają smoka; ma to być nadchodzące zagrożenie, które może ujawnić się w dalszej części kampanii.",
+        "Przygoda z łatwością wpasowuje się w każdą kampanię. Wszystko czego potrzebujesz to grasujący smok i odległa lokalizacja dla Twierdzy Błyskawic. Jeśli potrzebujesz pomocy w wyborze smoka, rzuć {@dice d6} i zapoznaj się z tabelą Sugestii Smoka. W tej przygodzie bohaterowie nie spotykają smoka; ma to być nadchodzące zagrożenie, które może ujawnić się w dalszej części kampanii.",
         {
           "type": "table",
           "caption": "Sugestie smoka",
@@ -1381,7 +1381,7 @@
             ]
           ]
         },
-        "Jeśli podoba Ci się mapa Twierdzy Błyskawic, ale nie chcesz brać udziału w tej przygodzie, możesz użyć tej mapy do przedstawienia innej twierdzy w swojej kampanii."
+        "Jeśli podoba ci się mapa Twierdzy Błyskawic, ale nie chcesz brać udziału w tej przygodzie, możesz użyć tej mapy do przedstawienia innej twierdzy w swojej kampanii."
       ]
     },
     "0:003": {
@@ -1399,7 +1399,7 @@
             "Wieśniacy wysiedleni przez smoka proszą cię o udanie się do Twierdzy Błyskawic i pozbycie się z niej wszelkich zagrożeń. Plotka głosi, że tarcza odgromowa jest zasilana sześcioma magicznymi piorunochronami. Jeśli uda ci się znaleźć te pręty, być może uda się ponownie aktywować tarczę odgromową, dzięki czemu uciekinierzy uciekający przed smokiem będą mogli wykorzystać twierdzę jako sanktuarium."
           ]
         },
-        "Odległość, jaką bohaterowie muszą pokonać, aby dotrzeć do Twierdzy Błyskawic, zależy od Ciebie. Bohaterowie muszą się spieszyć, jeśli chcą uratować uchodźców.",
+        "Odległość, jaką bohaterowie muszą pokonać, aby dotrzeć do Twierdzy Błyskawic, zależy od ciebie. Bohaterowie muszą się spieszyć, jeśli chcą uratować uchodźców.",
         "Jeśli nie zdecydujesz inaczej, podróż do twierdzy przebiegnie spokojnie."
       ]
     },
@@ -1423,10 +1423,10 @@
           "name": "Głodne Wilki",
           "id": "007",
           "entries": [
-            "Na zewnątrz twierdzy, osiem {@creature Wolf of the Overworld|MCV3MC|wilki z Nadświata} podejść do bohaterów. (Alternatywnie możesz użyć {@creature wolf} blok statystyk z {@book Monster Manual|MM} aby reprezentować te stworzenia.)",
+            "Na zewnątrz twierdzy, osiem {@creature Wolf of the Overworld|MCV3MC|wilki z Nadświata} podejść do bohaterów. (Alternatywnie możesz użyć {@creature wolf} blok statystyk z {@book Podręcznika Potworów|MM} aby reprezentować te stworzenia.)",
             "Wilki wyglądają na głodne. Jeśli postać oferuje wilkowi surowe lub ugotowane mięso, przyjmuje tę ofiarę i w swojej następnej turze ucieka, zabierając ze sobą innego wilka. Jeśli zamiast tego postać zaoferuje wilkowi kość, wilk przyjmie kość i zaprzyjaźni się z tą postacią, wykonując jej polecenia przez następne 24 godziny, a potem odchodząc. Wilki, którym nie podano pożywienia ani kości, atakują, mając nadzieję na posiłek dla drużyny.",
-            "W ramach akcji postać może spróbować przekonać wilka, aby w swojej następnej turze odszedł spokojnie, bez składania ofiary w postaci jedzenia lub kości, kończąc pomyślnie {@dc 11} Mądrość ({@skill Animal Handling}) sprawdzić lub przestraszyć wilka, aby w swojej następnej turze odszedł, co wymaga powodzenia {@dc 11} Charyzma ({@skill Intimidation}) sprawdzać.",
-            "Ranny wilk ucieka w swojej następnej turze. Jeśli cztery wilki zostaną zabite, wszystkie pozostałe wilki wycofują się w swojej następnej turze, korzystając z {@action dash||Kreska} działania mające na celu zachowanie jak największej odległości między nimi a postaciami."
+            "W ramach akcji postać może spróbować przekonać wilka, aby w swojej następnej turze odszedł spokojnie, bez składania ofiary w postaci jedzenia lub kości, kończąc pomyślnie test Mądrości ({@skill Animal Handling}) {@dc 11} sprawdzić lub przestraszyć wilka, aby w swojej następnej turze odszedł, co wymaga powodzenia w teście Charyzmy ({@skill Intimidation}) {@dc 11}.",
+            "Ranny wilk ucieka w swojej następnej turze. Jeśli cztery wilki zostaną zabite, wszystkie pozostałe wilki wycofują się w swojej następnej turze, korzystając z {@action dash||Bieg} działania mające na celu zachowanie jak największej odległości między nimi a postaciami."
           ]
         },
         {
@@ -1442,17 +1442,17 @@
                 {
                   "type": "item",
                   "name": "Mądre użycie magii",
-                  "entry": "Mała postać zmniejszona do rozmiaru Tiny przez {@spell enlarge/reduce} zaklęcie może prześliznąć się pomiędzy kratami brony, podczas gdy a {@spell misty step} zaklęcie lub podobna magia umożliwia bezpieczny transport z jednej strony brony na drugą."
+                  "entry": "Mała postać zmniejszona do rozmiaru Tiny przez {@spell enlarge/reduce} zaklęcie może prześliznąć się pomiędzy kratami brony, podczas gdy {@spell misty step} zaklęcie lub podobna magia umożliwia bezpieczny transport z jednej strony brony na drugą."
                 },
                 {
                   "type": "item",
                   "name": "Wspinaczka po ścianach",
-                  "entry": "Szczyt zewnętrznego muru jest 20 stóp wyższy od gruntu na zewnątrz twierdzy, a ściana jest zbyt gładka, aby się wspiąć bez odpowiedniego sprzętu lub magii (takiej jak {@spell spider climb} zaklęcie). Postać wyposażona w sprzęt wspinaczkowy może za jego pomocą spróbować wspiąć się na ścianę, co zakończy się sukcesem {@dc 10} Wytrzymałość ({@skill Athletics}) sprawdzać."
+                  "entry": "Szczyt zewnętrznego muru jest 20 stóp wyższy od gruntu na zewnątrz twierdzy, a ściana jest zbyt gładka, aby się wspiąć bez odpowiedniego sprzętu lub magii (takiej jak {@spell spider climb} zaklęcie). Postać wyposażona w sprzęt wspinaczkowy może za jego pomocą spróbować wspiąć się na ścianę, co zakończy się sukcesem test Siły ({@skill Athletics}) {@dc 10}."
                 },
                 {
                   "type": "item",
                   "name": "Podnoszenie Portcullis",
-                  "entry": "W ramach akcji postać może spróbować podnieść kratę, wykonując udany test Siły {@dc 20} ({@skill Athletics}). Postać może spowodować opadnięcie kraty poprzez jej puszczenie. Utrzymanie go wymaga ciągłego wysiłku; robiąca to postać musi wykonać rzut obronny na Siłę {@dc 15} na początku każdej swojej tury. W przypadku nieudanego rzutu obronnego siła postaci spada, a krata opada. (Bratę można również podnosić i opuszczać za pomocą wciągarki w {@area area K13|025|x}.)"
+                  "entry": "W ramach akcji postać może spróbować podnieść kratę, wykonując udany test Siły ({@skill Athletics}) {@dc 20}. Postać może spowodować opadnięcie kraty poprzez jej puszczenie. Utrzymanie go wymaga ciągłego wysiłku; robiąca to postać musi wykonać rzut obronny na Siłę {@dc 15} na początku każdej swojej tury. W przypadku nieudanego rzutu obronnego siła postaci spada, a krata opada. (Bratę można również podnosić i opuszczać za pomocą wciągarki w {@area obszarze K13|025|x}.)"
                 }
               ]
             }
@@ -1465,10 +1465,10 @@
       "name": "Głodne Wilki",
       "id": "007",
       "entries": [
-        "Na zewnątrz twierdzy, osiem {@creature Wolf of the Overworld|MCV3MC|wilki z Nadświata} podejść do bohaterów. (Alternatywnie możesz użyć {@creature wolf} blok statystyk z {@book Monster Manual|MM} aby reprezentować te stworzenia.)",
+        "Na zewnątrz twierdzy, osiem {@creature Wolf of the Overworld|MCV3MC|wilki z Nadświata} podejść do bohaterów. (Alternatywnie możesz użyć {@creature wolf} blok statystyk z {@book Podręcznika Potworów|MM} aby reprezentować te stworzenia.)",
         "Wilki wyglądają na głodne. Jeśli postać oferuje wilkowi surowe lub ugotowane mięso, przyjmuje tę ofiarę i w swojej następnej turze ucieka, zabierając ze sobą innego wilka. Jeśli zamiast tego postać zaoferuje wilkowi kość, wilk przyjmie kość i zaprzyjaźni się z tą postacią, wykonując jej polecenia przez następne 24 godziny, a potem odchodząc. Wilki, którym nie podano pożywienia ani kości, atakują, mając nadzieję na posiłek dla drużyny.",
-        "W ramach akcji postać może spróbować przekonać wilka, aby w swojej następnej turze odszedł spokojnie, bez składania ofiary w postaci jedzenia lub kości, kończąc pomyślnie {@dc 11} Mądrość ({@skill Animal Handling}) sprawdzić lub przestraszyć wilka, aby w swojej następnej turze odszedł, co wymaga powodzenia {@dc 11} Charyzma ({@skill Intimidation}) sprawdzać.",
-        "Ranny wilk ucieka w swojej następnej turze. Jeśli cztery wilki zostaną zabite, wszystkie pozostałe wilki wycofują się w swojej następnej turze, korzystając z {@action dash||Kreska} działania mające na celu zachowanie jak największej odległości między nimi a postaciami."
+        "W ramach akcji postać może spróbować przekonać wilka, aby w swojej następnej turze odszedł spokojnie, bez składania ofiary w postaci jedzenia lub kości, kończąc pomyślnie test Mądrości ({@skill Animal Handling}) {@dc 11} sprawdzić lub przestraszyć wilka, aby w swojej następnej turze odszedł, co wymaga powodzenia w teście Charyzmy ({@skill Intimidation}) {@dc 11}.",
+        "Ranny wilk ucieka w swojej następnej turze. Jeśli cztery wilki zostaną zabite, wszystkie pozostałe wilki wycofują się w swojej następnej turze, korzystając z {@action dash||Bieg} działania mające na celu zachowanie jak największej odległości między nimi a postaciami."
       ]
     },
     "0:008": {
@@ -1484,17 +1484,17 @@
             {
               "type": "item",
               "name": "Mądre użycie magii",
-              "entry": "Mała postać zmniejszona do rozmiaru Tiny przez {@spell enlarge/reduce} zaklęcie może prześliznąć się pomiędzy kratami brony, podczas gdy a {@spell misty step} zaklęcie lub podobna magia umożliwia bezpieczny transport z jednej strony brony na drugą."
+              "entry": "Mała postać zmniejszona do rozmiaru Tiny przez {@spell enlarge/reduce} zaklęcie może prześliznąć się pomiędzy kratami brony, podczas gdy {@spell misty step} zaklęcie lub podobna magia umożliwia bezpieczny transport z jednej strony brony na drugą."
             },
             {
               "type": "item",
               "name": "Wspinaczka po ścianach",
-              "entry": "Szczyt zewnętrznego muru jest 20 stóp wyższy od gruntu na zewnątrz twierdzy, a ściana jest zbyt gładka, aby się wspiąć bez odpowiedniego sprzętu lub magii (takiej jak {@spell spider climb} zaklęcie). Postać wyposażona w sprzęt wspinaczkowy może za jego pomocą spróbować wspiąć się na ścianę, co zakończy się sukcesem {@dc 10} Wytrzymałość ({@skill Athletics}) sprawdzać."
+              "entry": "Szczyt zewnętrznego muru jest 20 stóp wyższy od gruntu na zewnątrz twierdzy, a ściana jest zbyt gładka, aby się wspiąć bez odpowiedniego sprzętu lub magii (takiej jak {@spell spider climb} zaklęcie). Postać wyposażona w sprzęt wspinaczkowy może za jego pomocą spróbować wspiąć się na ścianę, co zakończy się sukcesem test Siły ({@skill Athletics}) {@dc 10}."
             },
             {
               "type": "item",
               "name": "Podnoszenie Portcullis",
-              "entry": "W ramach akcji postać może spróbować podnieść kratę, wykonując udany test Siły {@dc 20} ({@skill Athletics}). Postać może spowodować opadnięcie kraty poprzez jej puszczenie. Utrzymanie go wymaga ciągłego wysiłku; robiąca to postać musi wykonać rzut obronny na Siłę {@dc 15} na początku każdej swojej tury. W przypadku nieudanego rzutu obronnego siła postaci spada, a krata opada. (Bratę można również podnosić i opuszczać za pomocą wciągarki w {@area area K13|025|x}.)"
+              "entry": "W ramach akcji postać może spróbować podnieść kratę, wykonując udany test Siły ({@skill Athletics}) {@dc 20}. Postać może spowodować opadnięcie kraty poprzez jej puszczenie. Utrzymanie go wymaga ciągłego wysiłku; robiąca to postać musi wykonać rzut obronny na Siłę {@dc 15} na początku każdej swojej tury. W przypadku nieudanego rzutu obronnego siła postaci spada, a krata opada. (Bratę można również podnosić i opuszczać za pomocą wciągarki w {@area obszarze K13|025|x}.)"
             }
           ]
         }
@@ -1505,7 +1505,7 @@
       "name": "Eksploracja Twierdzy",
       "id": "009",
       "entries": [
-        "Po wejściu do twierdzy bohaterowie muszą odnaleźć sześć magicznych piorunochronów. Po znalezieniu prętów postacie mogą przetestować tarczę oświetleniową, wkładając pręty w sześć kamieni węgielnych blanków (patrz {@area area K21|03b|x}).",
+        "Po wejściu do twierdzy bohaterowie muszą odnaleźć sześć magicznych piorunochronów. Po znalezieniu prętów postacie mogą przetestować tarczę oświetleniową, wkładając pręty w sześć kamieni węgielnych blanków (patrz {@area obszar K21|03b|x}).",
         {
           "type": "gallery",
           "images": [
@@ -2192,17 +2192,17 @@
                 {
                   "type": "item",
                   "name": "Materiały budowlane",
-                  "entry": "Wszystkie trzy budynki gospodarcze - oficyna ({@area area K3|00f|x}), barak zewnętrzny ({@area area K4|011|x}) i stajnia ({@area area K5|013|x}) - są wykonane z drewna i zbudowane na kamiennych fundamentach. Wszystko inne jest z kamienia."
+                  "entry": "Wszystkie trzy budynki gospodarcze - oficyna ({@area obszar K3|00f|x}), barak zewnętrzny ({@area obszar K4|011|x}) i stajnia ({@area obszar K5|013|x}) - są wykonane z drewna i zbudowane na kamiennych fundamentach. Wszystko inne jest z kamienia."
                 },
                 {
                   "type": "item",
                   "name": "Sufity",
-                  "entry": "Sufity na parterze mają wysokość 10 metrów. Sufity na piętrze mają wysokość 15 metrów."
+                  "entry": "Sufity na parterze mają wysokość 10 stóp. Sufity na piętrze mają wysokość 15 stóp."
                 },
                 {
                   "type": "item",
                   "name": "Drzwi",
-                  "entry": "Drzwi wykonane są z solidnego drewna dębowego z żelaznymi zawiasami, uchwytami i okuciami. Niektóre drzwi są zamknięte. (Na mapie zamknięte drzwi są oznaczone małą kropką na drzwiach.) W ramach akcji postać może wyważyć otwarte drzwi, wykonując udane {@dc 20} Wytrzymałość ({@skill Athletics}) sprawdź lub użyj narzędzi złodziei, aby spróbować wyłamać zamek, czyniąc to z sukcesem {@dc 15} Kontrola zręczności."
+                  "entry": "Drzwi wykonane są z solidnego drewna dębowego z żelaznymi zawiasami, uchwytami i okuciami. Niektóre drzwi są zamknięte. (Na mapie zamknięte drzwi są oznaczone małą kropką na drzwiach.) W ramach akcji postać może wyważyć otwarte drzwi, wykonując udane test Siły ({@skill Athletics}) {@dc 20} lub użyj narzędzi złodziei, aby spróbować wyłamać zamek, czyniąc to z sukcesem test Zręczności {@dc 15}."
                 },
                 {
                   "type": "item",
@@ -2212,7 +2212,7 @@
                 {
                   "type": "item",
                   "name": "Okna",
-                  "entry": "Na piętrze głównej wieży znajdują się oszronione okna otwierane na żelaznych zawiasach. Każde okno zamykane jest na zatrzask od wewnątrz. W ramach akcji postać dysponująca narzędziami złodzieja może spróbować otworzyć okno od zewnątrz, czyniąc to skutecznie {@dc 15} Kontrola zręczności. Okno można również rozbić w ramach akcji."
+                  "entry": "Na piętrze głównej wieży znajdują się oszronione okna otwierane na żelaznych zawiasach. Każde okno zamykane jest na zatrzask od wewnątrz. W ramach akcji postać dysponująca narzędziami złodzieja może spróbować otworzyć okno od zewnątrz, czyniąc to skutecznie test Zręczności {@dc 15}. Okno można również rozbić w ramach akcji."
                 }
               ]
             }
@@ -2238,16 +2238,16 @@
                     {
                       "type": "item",
                       "name": "Podwójne drzwi",
-                      "entry": "Te drzwi otwierają się do środka, skrzypiąc na zardzewiałych zawiasach. Chociaż nie są one zamknięte, drewniany drążek znajdujący się wewnątrz można opuścić do wsporników, aby utrzymać drzwi zamknięte. Wyważenie zakratowanych drzwi wymaga powodzenia {@dc 25} Wytrzymałość ({@skill Athletics}) sprawdzać."
+                      "entry": "Te drzwi otwierają się do środka, skrzypiąc na zardzewiałych zawiasach. Chociaż nie są one zamknięte, drewniany drążek znajdujący się wewnątrz można opuścić do wsporników, aby utrzymać drzwi zamknięte. Wyważenie zakratowanych drzwi wymaga udanego testu Siły ({@skill Athletics}) {@dc 25}."
                     },
                     {
                       "type": "item",
                       "name": "Brona",
-                      "entry": "Pomiędzy prętami żelaznej brony znajdują się wąskie szczeliny - zbyt wąskie, aby mała lub średnia postać mogła się przez nie przecisnąć. Do podnoszenia lub opuszczania brony można wykorzystać wyciągarkę znajdującą się na górnym poziomie wieży bramnej ({@area area K13|025|x})."
+                      "entry": "Pomiędzy prętami żelaznej brony znajdują się wąskie szczeliny - zbyt wąskie, aby mała lub średnia postać mogła się przez nie przecisnąć. Do podnoszenia lub opuszczania brony można wykorzystać wyciągarkę znajdującą się na górnym poziomie wieży bramnej ({@area obszar K13|025|x})."
                     }
                   ]
                 },
-                "Obydwa drzwi do wież bramnych są zamknięte. Szczeliny strzałkowe w ścianach wieży bramnej pomiędzy broną a drzwiami zapewniają {@quickref cover||3||three-quarters cover} każdemu, kto za nimi stoi. Wewnątrz każdej wieży znajduje się drabina prowadząca do drewnianej klapy w suficie, nad którą znajduje się obszar K13."
+                "Obydwa drzwi do wież bramnych są zamknięte. Szczeliny strzałkowe w ścianach wieży bramnej pomiędzy broną a drzwiami zapewniają {@quickref cover||3||trzy czwarte osłony} każdemu, kto za nimi stoi. Wewnątrz każdej wieży znajduje się drabina prowadząca do drewnianej klapy w suficie, nad którą znajduje się obszar K13."
               ]
             },
             {
@@ -2277,7 +2277,7 @@
                     "Nieszkodliwe szczury atakują ten drewniany budynek, który śmierdzi szczurzymi odchodami."
                   ]
                 },
-                "Postać może używać a {@spell speak with animals} zaklęcie przesłuchujące szczury, a karmienie szczurów zwiększa ich skłonność do pomocy. Zapytane szczury przekazują następujące informacje:",
+                "Postać może używać {@spell speak with animals} zaklęcie przesłuchujące szczury, a karmienie szczurów zwiększa ich skłonność do pomocy. Zapytane szczury przekazują następujące informacje:",
                 {
                   "type": "list",
                   "style": "list-hang-notitle",
@@ -2295,7 +2295,7 @@
                     {
                       "type": "item",
                       "name": "Srebrny klucz",
-                      "entry": "Jeden ze szczurów znalazł zmatowiały srebrny klucz i zakopał go w południowo-wschodnim narożniku dziedzińca, za wychodkiem. Postać może przekonać szczura do przyniesienia klucza, co zakończy się sukcesem {@dc 10} Charyzma ({@skill Persuasion}) sprawdzać. Głowa klucza ma kształt głowy wilka. Kluczem można otworzyć lub zamknąć dowolne drzwi w zamku."
+                      "entry": "Jeden ze szczurów znalazł zmatowiały srebrny klucz i zakopał go w południowo-wschodnim narożniku dziedzińca, za wychodkiem. Postać może przekonać szczura do przyniesienia klucza, co zakończy się sukcesem w teście Charyzmy ({@skill Persuasion}) {@dc 10}. Głowa klucza ma kształt głowy wilka. Kluczem można otworzyć lub zamknąć dowolne drzwi w zamku."
                     }
                   ]
                 }
@@ -2338,7 +2338,7 @@
                     "Ta zakurzona sala jest pusta, jeśli nie liczyć pajęczyn."
                   ]
                 },
-                "Na północnym krańcu korytarza do galerii prowadzą dwie kryte klatkami schodowymi ({@area area K14|027|x})."
+                "Na północnym krańcu korytarza do galerii prowadzą dwie kryte klatkami schodowymi ({@area obszar K14|027|x})."
               ]
             },
             {
@@ -2367,13 +2367,13 @@
                     "Kamienna studnia zajmuje południowo-zachodni narożnik tej kuchni. Obok studni znajduje się drewniane wiadro przymocowane do liny o długości pięćdziesięciu stóp. Stół i szafki w kuchni są puste, a na żelaznym haku w zabrudzonym sadzą kominku wisi mały żelazny kociołek."
                   ]
                 },
-                "Szyb studni ma 5 stóp szerokości i 30 stóp głębokości i jest wykonany z cegieł, z których niektóre wystają lekko, tworząc uchwyty i oparcia dla stóp. Postać, która oświetla studnię, widzi srebrzysty blask w wodzie. Postać może wspiąć się lub zejść szybem bez konieczności wykonywania testu zdolności.",
+                "Szyb studni ma 5 stóp szerokości i 30 stóp głębokości i jest wykonany z cegieł, z których niektóre wystają lekko, tworząc uchwyty i oparcia dla stóp. Postać, która oświetla studnię, widzi srebrzysty blask w wodzie. Postać może wspiąć się lub zejść szybem bez konieczności wykonywania testu cechy.",
                 {
                   "type": "entries",
                   "name": "Cysterna",
                   "id": "01a",
                   "entries": [
-                    "Poniżej szybu studni znajduje się głęboka na 3 metry i szeroka na 3 metry cysterna wypełniona świeżą wodą. Cysterna jest strzeżona przez {@creature water weird} (patrz {@book Monster Manual|MM}), który atakuje każdą postać, która wejdzie do wody. Na dnie cysterny leży stalowy piorunochron o długości 3 metrów, zakończony kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+                    "Poniżej szybu studni znajduje się głęboka na 10 stóp i szeroka na 10 stóp cysterna wypełniona świeżą wodą. Cysterna jest strzeżona przez {@creature water weird} (patrz {@book Podręcznik Potworów|MM}), który atakuje każdą postać, która wejdzie do wody. Na dnie cysterny leży stalowy piorunochron o długości 10 stóp, zakończony kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
                   ]
                 }
               ]
@@ -2405,13 +2405,13 @@
                     "We wschodniej ścianie osadzony jest poczerniały kominek. Nad kominkiem z niebieskiego marmuru wisi metalowa tarcza z insygniami: głową wilka, a nad nią trzy błyskawice."
                   ]
                 },
-                "Postać, która sprawdza tarczę i odnosi sukces {@dc 10} Inteligencja ({@skill History}) test wie, że jego insygnia należą do rycerza-wilkołaka, który zbudował twierdzę. A {@spell detect magic} zaklęcie ujawnia aurę magii wyrzeczenia się wokół tarczy. Pierwsza istota, która dotknie metalowej tarczy, otrzymuje 13 ({@dice 3d8}) obrażenia od piorunów, po których tarcza staje się niemagiczna i można nią manipulować bez obrażeń.",
+                "Postać, która sprawdza tarczę i zdaje test Inteligencji ({@skill History}) {@dc 10} wie, że jego insygnia należą do rycerza-wilkołaka, który zbudował twierdzę. A {@spell detect magic} zaklęcie ujawnia aurę magii wyrzeczenia się wokół tarczy. Pierwsza istota, która dotknie metalowej tarczy, otrzymuje 13 ({@dice 3d8}) obrażenia od pioruna, po których tarcza staje się niemagiczna i można nią manipulować bez obrażeń.",
                 {
                   "type": "entries",
                   "name": "Kominek z niebieskiego marmuru",
                   "id": "01f",
                   "entries": [
-                    "Postać badająca gzyms kominka zdaje sobie sprawę, że jest to sprytnie zamaskowana pokrywa skrywająca długą, płytką komorę. W tym przedziale znajdują się dwie połówki piorunochronu o długości 3 metrów. Po ułożeniu obie połówki magicznie łączą się w jeden piorunochron o długości 3 metrów z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+                    "Postać badająca gzyms kominka zdaje sobie sprawę, że jest to sprytnie zamaskowana pokrywa skrywająca długą, płytką komorę. W tym przedziale znajdują się dwie połówki piorunochronu o długości 10 stóp. Po ułożeniu obie połówki magicznie łączą się w jeden piorunochron o długości 10 stóp z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
                   ]
                 }
               ]
@@ -2448,7 +2448,7 @@
                   "name": "Drewniana lanca",
                   "id": "024",
                   "entries": [
-                    "Dokładne badanie drewnianej lancy ujawnia, że ​​nie jest to broń, ale raczej futerał. Wewnątrz tej skrzynki znajduje się wysoki na 3 metry stalowy piorunochron z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+                    "Dokładne badanie drewnianej lancy ujawnia, że nie jest to broń, ale raczej futerał. Wewnątrz tej skrzynki znajduje się wysoki na 10 stóp stalowy piorunochron z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
                   ]
                 }
               ]
@@ -2458,7 +2458,7 @@
               "name": "K13: Górna Brama",
               "id": "025",
               "entries": [
-                "Górna brama jest niestrzeżona. Drzwi prowadzące na blanki zewnętrznego muru są zamknięte. Drewniane klapy w podłodze otwierają się, ukazując drabiny prowadzące do dolnej wieży bramnej ({@area area K1|00c|x}). Ściany są wyłożone szczelinami w kształcie strzałek, które zapewniają {@quickref cover||3||three-quarters cover} osobom za nimi.",
+                "Górna brama jest niestrzeżona. Drzwi prowadzące na blanki zewnętrznego muru są zamknięte. Drewniane klapy w podłodze otwierają się, ukazując drabiny prowadzące do dolnej wieży bramnej ({@area obszar K1|00c|x}). Ściany są wyłożone szczelinami w kształcie strzałek, które zapewniają {@quickref cover||3||trzy czwarte osłony} osobom za nimi.",
                 {
                   "type": "entries",
                   "name": "Wciągarka Portcullis",
@@ -2481,13 +2481,13 @@
                     "Cztery puste zbroje strzegą tego wyłożonego wykładziną korytarza, którego ściany ozdobione są oprawionymi w ramki zdjęciami rycerzy, smoków, krajobrazów i wielkich bitew. Na wschodnim krańcu sali znajduje się duży obraz przedstawiający rycerza-wilkołaka wymachującego stalową lancą."
                   ]
                 },
-                "Obrazy nie są magiczne ani szczególnie cenne. Duży obraz na wschodniej ścianie przedstawia rycerza-wilkołaka, który zbudował Twierdzę Błyskawic. Drzwi prowadzące na blanki są zamknięte tylko od zewnątrz. Do głównego holu prowadzą bliźniacze schody ({@area area K6|014|x}).",
+                "Obrazy nie są magiczne ani szczególnie cenne. Duży obraz na wschodniej ścianie przedstawia rycerza-wilkołaka, który zbudował Twierdzę Błyskawic. Drzwi prowadzące na blanki są zamknięte tylko od zewnątrz. Do głównego holu prowadzą bliźniacze schody ({@area obszar K6|014|x}).",
                 {
                   "type": "entries",
                   "name": "Skarb",
                   "id": "029",
                   "entries": [
-                    "Zbroje są spawane, więc nie przewracają się ani nie zapadają. Trzy z nich są niemagiczne {@item Spear|PHB|włócznie}. Czwarte sprzęgła a {@item +1 spear} które można skutecznie wyrwać z uścisku zbroi {@dc 10} Wytrzymałość ({@skill Athletics}) sprawdzać."
+                    "Zbroje są spawane, więc nie przewracają się ani nie zapadają. Trzy z nich są niemagiczne {@item Spear|PHB|włócznie}. Czwarte sprzęgła {@item +1 spear} które można skutecznie wyrwać z uścisku zbroi test Siły ({@skill Athletics}) {@dc 10}."
                   ]
                 }
               ]
@@ -2504,15 +2504,15 @@
                     "W odległym kącie tego skromnie umeblowanego pokoju stoi wąskie łóżko. Na podłodze w nogach łóżka stoi pusta, przewrócona skrzynia i drewniany wieszak na ubrania."
                   ]
                 },
-                "Z sypialni tej korzystał kapitan dowodzący strażą zamkową. Skrzynia została w większości opróżniona przed opuszczeniem twierdzy. Każda postać, która zbada skrzynię, znajdzie w jej pokrywie tajny schowek. W tej komorze znajduje się drewniana rurka do przewijania, wewnątrz której znajduje się skrawek papieru z następującymi słowami zapisanymi w Common:",
+                "Z sypialni tej korzystał kapitan dowodzący strażą zamkową. Skrzynia została w większości opróżniona przed opuszczeniem twierdzy. Każda postać, która zbada skrzynię, znajdzie w jej pokrywie tajny schowek. W tej komorze znajduje się drewniana rurka na zwoje, wewnątrz której znajduje się skrawek papieru z następującymi słowami zapisanymi w Common:",
                 {
                   "type": "insetReadaloud",
                   "id": "02c",
                   "entries": [
-                    "Drewniana lanca Model tańca w świetle księżyca utrzymuje Cysternę głęboko Pod tarczą Za pomocą ukrytych łańcuchów"
+                    "Drewniana lanca Model tańca w świetle księżyca utrzymuje Cysternę głęboko Pod tarczą za pomocą ukrytych łańcuchów"
                   ]
                 },
-                "Zwroty te dostarczają wskazówek co do lokalizacji sześciu piorunochronów (więcej szczegółów można znaleźć w {@area areas K8|018|x}, {@area K10|01d|x}, {@area K12|022|x}, {@area K17|02f|x}, {@area K18|032|x} i {@area K20|037|x})."
+                "Zwroty te dostarczają wskazówek co do lokalizacji sześciu piorunochronów (więcej szczegółów można znaleźć w {@area obszarach K8|018|x}, {@area K10|01d|x}, {@area K12|022|x}, {@area K17|02f|x}, {@area K18|032|x} i {@area K20|037|x})."
               ]
             },
             {
@@ -2549,7 +2549,7 @@
                   "name": "Model",
                   "id": "031",
                   "entries": [
-                    "Każda postać, która przyjrzy się modelowi na stoliku nocnym, zobaczy piorunochron wielkości wykałaczki zamontowany na dachu głównej wieży. Zaklęcie {@spell detect magic} ujawnia aurę magii transmutacyjnej wokół małego piorunochronu. Po oddzieleniu od modelu maleńki pręt w magiczny sposób wyrasta na stalowy piorunochron o długości 3 metrów, zakończony kulką na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+                    "Każda postać, która przyjrzy się modelowi na stoliku nocnym, zobaczy piorunochron wielkości wykałaczki zamontowany na dachu głównej wieży. Zaklęcie {@spell detect magic} ujawnia aurę magii transmutacyjnej wokół małego piorunochronu. Po oddzieleniu od modelu maleńki pręt w magiczny sposób wyrasta na stalowy piorunochron o długości 10 stóp, zakończony kulką na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
                   ]
                 }
               ]
@@ -2572,8 +2572,8 @@
                   "name": "Szafa",
                   "id": "034",
                   "entries": [
-                    "Kiedy bohaterowie eksplorują ten pokój, szafa drży i przepycha się, jakby uwięziono w niej jedno lub więcej stworzeń. Łańcuchy wokół szafy są utrzymywane na miejscu za pomocą solidnej kłódki. Srebrny klucz znaleziony w {@area area K3|00f|x} otwiera ten zamek. W ramach akcji postać może również użyć narzędzi złodzieja, aby spróbować otworzyć zamek, wykonując udany test Zręczności {@dc 10}. Zamek można również złamać; ma KP 17, 7 punktów wytrzymałości oraz odporność na trucizny i obrażenia psychiczne.",
-                    "Zaklęcie {@spell detect magic} ujawnia aurę magii iluzji wokół szafy. Drżenie i popychanie szafy jest efektem iluzorycznym, a szafa nie zawiera niczego niebezpiecznego. Po otwarciu ukazuje się stojąca na końcu drewniana skrzynia wysoka na 6 stóp, szeroka na 1 stopę i głęboka na 1 stopę. W tym pudełku znajdują się dwie połówki piorunochronu o długości 3 metrów. Po ułożeniu obie połówki magicznie łączą się w jeden piorunochron o długości 3 metrów z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+                    "Kiedy bohaterowie eksplorują ten pokój, szafa drży i przepycha się, jakby uwięziono w niej jedno lub więcej stworzeń. Łańcuchy wokół szafy są utrzymywane na miejscu za pomocą solidnej kłódki. Srebrny klucz znaleziony w {@area obszarze K3|00f|x} otwiera ten zamek. W ramach akcji postać może również użyć narzędzi złodzieja, aby spróbować otworzyć zamek, wykonując udany test Zręczności {@dc 10}. Zamek można również złamać; ma KP 17, 7 punktów wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne.",
+                    "Zaklęcie {@spell detect magic} ujawnia aurę magii iluzji wokół szafy. Drżenie i popychanie szafy jest efektem iluzorycznym, a szafa nie zawiera niczego niebezpiecznego. Po otwarciu ukazuje się stojąca na końcu drewniana skrzynia wysoka na 6 stóp, szeroka na 1 stopę i głęboka na 1 stopę. W tym pudełku znajdują się dwie połówki piorunochronu o długości 10 stóp. Po ułożeniu obie połówki magicznie łączą się w jeden piorunochron o długości 10 stóp z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
                   ]
                 }
               ]
@@ -2602,7 +2602,7 @@
                   "id": "038",
                   "entries": [
                     "W pokoju tym znajduje się biurko i krzesło ustawione przed oszronionym oknem. Biurko posiada dwie szuflady zamykane na zamek, jedną otwartą i drugą zamkniętą. Z otwartej szuflady wydobywa się migoczące czerwone światło.",
-                    "Zakurzone półki na książki rozciągają się na przeciwległej ścianie; pojedyncza oprawiona w skórę księga opiera się na jednym końcu najwyższej półki. Pokryta pajęczynami drabinka na kółkach sprawia, że ​​książka jest pod ręką."
+                    "Zakurzone półki na książki rozciągają się na przeciwległej ścianie; pojedyncza oprawiona w skórę księga opiera się na jednym końcu najwyższej półki. Pokryta pajęczynami drabinka na kółkach sprawia, że książka jest pod ręką."
                   ]
                 },
                 {
@@ -2611,7 +2611,7 @@
                   "id": "039",
                   "entries": [
                     "Książkę znajdującą się na wysokiej półce możesz zdobyć wspinając się po drabinie lub korzystając z {@spell mage hand} zaklęcie lub podobną magię. Na grzbiecie książki srebrnym atramentem widnieje tytuł \"Taniec w świetle księżyca\". Książka, napisana przez nieznanego autora kryminałów, jest powieścią kryminalną opartą na prawdziwej historii. W tej historii diabelski badacz imieniem Dagger Sharp próbuje rozwiązać sprawę morderstw kilku mieszkańców wioski Briar's End. Podejrzewa się, że istnieje wilkołak, ale prawdziwym winowajcą jest strach na wróble opętany przez złego ducha zabójcy, którego mieszkańcy wioski pochowali żywcem kilka miesięcy wcześniej. Sztylet pomaga mieszkańcom schwytać i rozczłonkować stracha na wróble, a następnie przekonuje wiejskiego księdza, aby poświęcił grób zabójcy, co pochowa złego ducha.",
-                    "Każda postać, która przegląda książkę, znajduje podartą materiałową zakładkę z wbitą stalową igłą. Zaklęcie {@spell detect magic} ujawnia aurę magii transmutacyjnej wokół igły. Jeśli igła zostanie użyta do pociągnięcia kropli krwi, w magiczny sposób powiększy się i stanie się stalowym piorunochronem o długości 3 metrów, zakończonym kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+                    "Każda postać, która przegląda książkę, znajduje podartą materiałową zakładkę z wbitą stalową igłą. Zaklęcie {@spell detect magic} ujawnia aurę magii transmutacyjnej wokół igły. Jeśli igła zostanie użyta do pociągnięcia kropli krwi, w magiczny sposób powiększy się i stanie się stalowym piorunochronem o długości 10 stóp, zakończonym kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
                   ]
                 },
                 {
@@ -2620,7 +2620,7 @@
                   "id": "03a",
                   "entries": [
                     "Otwarta szuflada biurka zawiera {@item Elemental Gem, Red Corundum||klejnot żywiołu (czerwony korund)} jest ciepły w dotyku i jest źródłem migoczącego czerwonego światła. Zamiast przywoływać żywiołaka ognia, przywołuje: {@creature blaze|MCV3MC}.",
-                    "Zamkniętą szufladę można otworzyć srebrnym kluczem znajdującym się w {@area area K3|00f|x}. W ramach akcji postać może zamiast tego użyć narzędzi złodziei, aby spróbować otworzyć zamek, wykonując udany test Zręczności {@dc 10}, lub może wymusić jego otwarcie, wykonując udany test Siły {@dc 13} ({@skill Athletics}). W tej szufladzie znajduje się otwarta drewniana skrzynia, której wieko nosi stalowe insygnia przedstawiające głowę wilka z trzema błyskawicami nad nią. Wewnątrz skrzyni znajduje się trzydzieści pierścieni wykonanych z niebieskiego jadeitu. Każdy niebieski pierścień z jadeitu jest wart 10 sz. Zaklęcie {@spell detect magic} ujawnia aurę magii wyrzeczenia się wokół każdego pierścienia. Pierścienie te chronią swoich użytkowników przed tarczą piorunową twierdzy (szczegóły w obszarze K21)."
+                    "Zamkniętą szufladę można otworzyć srebrnym kluczem znajdującym się w {@area obszarze K3|00f|x}. W ramach akcji postać może zamiast tego użyć narzędzi złodziei, aby spróbować otworzyć zamek, wykonując udany test Zręczności {@dc 10}, lub może wymusić jego otwarcie, wykonując udany test Siły ({@skill Athletics}) {@dc 13}. W tej szufladzie znajduje się otwarta drewniana skrzynia, której wieko nosi stalowe insygnia przedstawiające głowę wilka z trzema błyskawicami nad nią. Wewnątrz skrzyni znajduje się trzydzieści pierścieni wykonanych z niebieskiego jadeitu. Każdy niebieski pierścień z jadeitu jest wart 10 sz. Zaklęcie {@spell detect magic} ujawnia aurę magii wyrzeczenia się wokół każdego pierścienia. Pierścienie te chronią swoich użytkowników przed tarczą piorunową twierdzy (szczegóły w obszarze K21)."
                   ]
                 }
               ]
@@ -2643,7 +2643,7 @@
                   "name": "Tarcza Błyskawicy",
                   "id": "03d",
                   "entries": [
-                    "W ramach akcji istota może włożyć piorunochron w kamień węgielny lub usunąć piorunochron z kamienia węgielnego; tylko istota nosząca niebieski jadeitowy pierścień (patrz obszar K20) może wyjąć pręt. Podczas gdy wszystkie sześć prętów jest pod napięciem, każde stworzenie nie noszące niebieskiego jadeitowego pierścienia, które znajduje się na zewnątrz - w tym na dziedzińcu, na dachach lub na szczycie zewnętrznej ściany - i rozpoczyna swoją turę w promieniu 60 stóp od twierdzy, musi wykonać {@dc 15} Rzut obronny na Kondycję, wykonanie 14 ({@dice 4d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie. Efekt ten ignoruje odporność i odporność na obrażenia od piorunów, ze względu na dziwaczną naturę elektryczności generowanej przez pręty.",
+                    "W ramach akcji istota może włożyć piorunochron w kamień węgielny lub usunąć piorunochron z kamienia węgielnego; tylko istota nosząca niebieski jadeitowy pierścień (patrz obszar K20) może wyjąć pręt. Podczas gdy wszystkie sześć prętów jest pod napięciem, każde stworzenie nie noszące niebieskiego jadeitowego pierścienia, które znajduje się na zewnątrz - w tym na dziedzińcu, na dachach lub na szczycie zewnętrznej ściany - i rozpoczyna swoją turę w promieniu 60 stóp od twierdzy, musi wykonać rzut obronny na Kondycję {@dc 15}, wykonanie 14 ({@dice 4d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie. Efekt ten ignoruje odporność i odporność na obrażenia od pioruna, ze względu na dziwaczną naturę elektryczności generowanej przez pręty.",
                     "Gdy tarcza odgromowa jest aktywowana, Bestie potrafią wyczuć dziwną energię elektryczną i zachować dystans, aby uniknąć porażenia przez nią."
                   ]
                 }
@@ -2666,17 +2666,17 @@
             {
               "type": "item",
               "name": "Materiały budowlane",
-              "entry": "Wszystkie trzy budynki gospodarcze - oficyna ({@area area K3|00f|x}), barak zewnętrzny ({@area area K4|011|x}) i stajnia ({@area area K5|013|x}) - są wykonane z drewna i zbudowane na kamiennych fundamentach. Wszystko inne jest z kamienia."
+              "entry": "Wszystkie trzy budynki gospodarcze - oficyna ({@area obszar K3|00f|x}), barak zewnętrzny ({@area obszar K4|011|x}) i stajnia ({@area obszar K5|013|x}) - są wykonane z drewna i zbudowane na kamiennych fundamentach. Wszystko inne jest z kamienia."
             },
             {
               "type": "item",
               "name": "Sufity",
-              "entry": "Sufity na parterze mają wysokość 10 metrów. Sufity na piętrze mają wysokość 15 metrów."
+              "entry": "Sufity na parterze mają wysokość 10 stóp. Sufity na piętrze mają wysokość 15 stóp."
             },
             {
               "type": "item",
               "name": "Drzwi",
-              "entry": "Drzwi wykonane są z solidnego drewna dębowego z żelaznymi zawiasami, uchwytami i okuciami. Niektóre drzwi są zamknięte. (Na mapie zamknięte drzwi są oznaczone małą kropką na drzwiach.) W ramach akcji postać może wyważyć otwarte drzwi, wykonując udane {@dc 20} Wytrzymałość ({@skill Athletics}) sprawdź lub użyj narzędzi złodziei, aby spróbować wyłamać zamek, czyniąc to z sukcesem {@dc 15} Kontrola zręczności."
+              "entry": "Drzwi wykonane są z solidnego drewna dębowego z żelaznymi zawiasami, uchwytami i okuciami. Niektóre drzwi są zamknięte. (Na mapie zamknięte drzwi są oznaczone małą kropką na drzwiach.) W ramach akcji postać może wyważyć otwarte drzwi, wykonując udane test Siły ({@skill Athletics}) {@dc 20} lub użyj narzędzi złodziei, aby spróbować wyłamać zamek, czyniąc to z sukcesem test Zręczności {@dc 15}."
             },
             {
               "type": "item",
@@ -2686,7 +2686,7 @@
             {
               "type": "item",
               "name": "Okna",
-              "entry": "Na piętrze głównej wieży znajdują się oszronione okna otwierane na żelaznych zawiasach. Każde okno zamykane jest na zatrzask od wewnątrz. W ramach akcji postać dysponująca narzędziami złodzieja może spróbować otworzyć okno od zewnątrz, czyniąc to skutecznie {@dc 15} Kontrola zręczności. Okno można również rozbić w ramach akcji."
+              "entry": "Na piętrze głównej wieży znajdują się oszronione okna otwierane na żelaznych zawiasach. Każde okno zamykane jest na zatrzask od wewnątrz. W ramach akcji postać dysponująca narzędziami złodzieja może spróbować otworzyć okno od zewnątrz, czyniąc to skutecznie test Zręczności {@dc 15}. Okno można również rozbić w ramach akcji."
             }
           ]
         }
@@ -2712,16 +2712,16 @@
                 {
                   "type": "item",
                   "name": "Podwójne drzwi",
-                  "entry": "Te drzwi otwierają się do środka, skrzypiąc na zardzewiałych zawiasach. Chociaż nie są one zamknięte, drewniany drążek znajdujący się wewnątrz można opuścić do wsporników, aby utrzymać drzwi zamknięte. Wyważenie zakratowanych drzwi wymaga powodzenia {@dc 25} Wytrzymałość ({@skill Athletics}) sprawdzać."
+                  "entry": "Te drzwi otwierają się do środka, skrzypiąc na zardzewiałych zawiasach. Chociaż nie są one zamknięte, drewniany drążek znajdujący się wewnątrz można opuścić do wsporników, aby utrzymać drzwi zamknięte. Wyważenie zakratowanych drzwi wymaga udanego testu Siły ({@skill Athletics}) {@dc 25}."
                 },
                 {
                   "type": "item",
                   "name": "Brona",
-                  "entry": "Pomiędzy prętami żelaznej brony znajdują się wąskie szczeliny - zbyt wąskie, aby mała lub średnia postać mogła się przez nie przecisnąć. Do podnoszenia lub opuszczania brony można wykorzystać wyciągarkę znajdującą się na górnym poziomie wieży bramnej ({@area area K13|025|x})."
+                  "entry": "Pomiędzy prętami żelaznej brony znajdują się wąskie szczeliny - zbyt wąskie, aby mała lub średnia postać mogła się przez nie przecisnąć. Do podnoszenia lub opuszczania brony można wykorzystać wyciągarkę znajdującą się na górnym poziomie wieży bramnej ({@area obszar K13|025|x})."
                 }
               ]
             },
-            "Obydwa drzwi do wież bramnych są zamknięte. Szczeliny strzałkowe w ścianach wieży bramnej pomiędzy broną a drzwiami zapewniają {@quickref cover||3||three-quarters cover} każdemu, kto za nimi stoi. Wewnątrz każdej wieży znajduje się drabina prowadząca do drewnianej klapy w suficie, nad którą znajduje się obszar K13."
+            "Obydwa drzwi do wież bramnych są zamknięte. Szczeliny strzałkowe w ścianach wieży bramnej pomiędzy broną a drzwiami zapewniają {@quickref cover||3||trzy czwarte osłony} każdemu, kto za nimi stoi. Wewnątrz każdej wieży znajduje się drabina prowadząca do drewnianej klapy w suficie, nad którą znajduje się obszar K13."
           ]
         },
         {
@@ -2751,7 +2751,7 @@
                 "Nieszkodliwe szczury atakują ten drewniany budynek, który śmierdzi szczurzymi odchodami."
               ]
             },
-            "Postać może używać a {@spell speak with animals} zaklęcie przesłuchujące szczury, a karmienie szczurów zwiększa ich skłonność do pomocy. Zapytane szczury przekazują następujące informacje:",
+            "Postać może używać {@spell speak with animals} zaklęcie przesłuchujące szczury, a karmienie szczurów zwiększa ich skłonność do pomocy. Zapytane szczury przekazują następujące informacje:",
             {
               "type": "list",
               "style": "list-hang-notitle",
@@ -2769,7 +2769,7 @@
                 {
                   "type": "item",
                   "name": "Srebrny klucz",
-                  "entry": "Jeden ze szczurów znalazł zmatowiały srebrny klucz i zakopał go w południowo-wschodnim narożniku dziedzińca, za wychodkiem. Postać może przekonać szczura do przyniesienia klucza, co zakończy się sukcesem {@dc 10} Charyzma ({@skill Persuasion}) sprawdzać. Głowa klucza ma kształt głowy wilka. Kluczem można otworzyć lub zamknąć dowolne drzwi w zamku."
+                  "entry": "Jeden ze szczurów znalazł zmatowiały srebrny klucz i zakopał go w południowo-wschodnim narożniku dziedzińca, za wychodkiem. Postać może przekonać szczura do przyniesienia klucza, co zakończy się sukcesem w teście Charyzmy ({@skill Persuasion}) {@dc 10}. Głowa klucza ma kształt głowy wilka. Kluczem można otworzyć lub zamknąć dowolne drzwi w zamku."
                 }
               ]
             }
@@ -2812,7 +2812,7 @@
                 "Ta zakurzona sala jest pusta, jeśli nie liczyć pajęczyn."
               ]
             },
-            "Na północnym krańcu korytarza do galerii prowadzą dwie kryte klatkami schodowymi ({@area area K14|027|x})."
+            "Na północnym krańcu korytarza do galerii prowadzą dwie kryte klatkami schodowymi ({@area obszar K14|027|x})."
           ]
         },
         {
@@ -2841,13 +2841,13 @@
                 "Kamienna studnia zajmuje południowo-zachodni narożnik tej kuchni. Obok studni znajduje się drewniane wiadro przymocowane do liny o długości pięćdziesięciu stóp. Stół i szafki w kuchni są puste, a na żelaznym haku w zabrudzonym sadzą kominku wisi mały żelazny kociołek."
               ]
             },
-            "Szyb studni ma 5 stóp szerokości i 30 stóp głębokości i jest wykonany z cegieł, z których niektóre wystają lekko, tworząc uchwyty i oparcia dla stóp. Postać, która oświetla studnię, widzi srebrzysty blask w wodzie. Postać może wspiąć się lub zejść szybem bez konieczności wykonywania testu zdolności.",
+            "Szyb studni ma 5 stóp szerokości i 30 stóp głębokości i jest wykonany z cegieł, z których niektóre wystają lekko, tworząc uchwyty i oparcia dla stóp. Postać, która oświetla studnię, widzi srebrzysty blask w wodzie. Postać może wspiąć się lub zejść szybem bez konieczności wykonywania testu cechy.",
             {
               "type": "entries",
               "name": "Cysterna",
               "id": "01a",
               "entries": [
-                "Poniżej szybu studni znajduje się głęboka na 3 metry i szeroka na 3 metry cysterna wypełniona świeżą wodą. Cysterna jest strzeżona przez {@creature water weird} (patrz {@book Monster Manual|MM}), który atakuje każdą postać, która wejdzie do wody. Na dnie cysterny leży stalowy piorunochron o długości 3 metrów, zakończony kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+                "Poniżej szybu studni znajduje się głęboka na 10 stóp i szeroka na 10 stóp cysterna wypełniona świeżą wodą. Cysterna jest strzeżona przez {@creature water weird} (patrz {@book Podręcznik Potworów|MM}), który atakuje każdą postać, która wejdzie do wody. Na dnie cysterny leży stalowy piorunochron o długości 10 stóp, zakończony kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
               ]
             }
           ]
@@ -2879,13 +2879,13 @@
                 "We wschodniej ścianie osadzony jest poczerniały kominek. Nad kominkiem z niebieskiego marmuru wisi metalowa tarcza z insygniami: głową wilka, a nad nią trzy błyskawice."
               ]
             },
-            "Postać, która sprawdza tarczę i odnosi sukces {@dc 10} Inteligencja ({@skill History}) test wie, że jego insygnia należą do rycerza-wilkołaka, który zbudował twierdzę. A {@spell detect magic} zaklęcie ujawnia aurę magii wyrzeczenia się wokół tarczy. Pierwsza istota, która dotknie metalowej tarczy, otrzymuje 13 ({@dice 3d8}) obrażenia od piorunów, po których tarcza staje się niemagiczna i można nią manipulować bez obrażeń.",
+            "Postać, która sprawdza tarczę i zdaje test Inteligencji ({@skill History}) {@dc 10} wie, że jego insygnia należą do rycerza-wilkołaka, który zbudował twierdzę. A {@spell detect magic} zaklęcie ujawnia aurę magii wyrzeczenia się wokół tarczy. Pierwsza istota, która dotknie metalowej tarczy, otrzymuje 13 ({@dice 3d8}) obrażenia od pioruna, po których tarcza staje się niemagiczna i można nią manipulować bez obrażeń.",
             {
               "type": "entries",
               "name": "Kominek z niebieskiego marmuru",
               "id": "01f",
               "entries": [
-                "Postać badająca gzyms kominka zdaje sobie sprawę, że jest to sprytnie zamaskowana pokrywa skrywająca długą, płytką komorę. W tym przedziale znajdują się dwie połówki piorunochronu o długości 3 metrów. Po ułożeniu obie połówki magicznie łączą się w jeden piorunochron o długości 3 metrów z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+                "Postać badająca gzyms kominka zdaje sobie sprawę, że jest to sprytnie zamaskowana pokrywa skrywająca długą, płytką komorę. W tym przedziale znajdują się dwie połówki piorunochronu o długości 10 stóp. Po ułożeniu obie połówki magicznie łączą się w jeden piorunochron o długości 10 stóp z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
               ]
             }
           ]
@@ -2922,7 +2922,7 @@
               "name": "Drewniana lanca",
               "id": "024",
               "entries": [
-                "Dokładne badanie drewnianej lancy ujawnia, że ​​nie jest to broń, ale raczej futerał. Wewnątrz tej skrzynki znajduje się wysoki na 3 metry stalowy piorunochron z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+                "Dokładne badanie drewnianej lancy ujawnia, że nie jest to broń, ale raczej futerał. Wewnątrz tej skrzynki znajduje się wysoki na 10 stóp stalowy piorunochron z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
               ]
             }
           ]
@@ -2932,7 +2932,7 @@
           "name": "K13: Górna Brama",
           "id": "025",
           "entries": [
-            "Górna brama jest niestrzeżona. Drzwi prowadzące na blanki zewnętrznego muru są zamknięte. Drewniane klapy w podłodze otwierają się, ukazując drabiny prowadzące do dolnej wieży bramnej ({@area area K1|00c|x}). Ściany są wyłożone szczelinami w kształcie strzałek, które zapewniają {@quickref cover||3||three-quarters cover} osobom za nimi.",
+            "Górna brama jest niestrzeżona. Drzwi prowadzące na blanki zewnętrznego muru są zamknięte. Drewniane klapy w podłodze otwierają się, ukazując drabiny prowadzące do dolnej wieży bramnej ({@area obszar K1|00c|x}). Ściany są wyłożone szczelinami w kształcie strzałek, które zapewniają {@quickref cover||3||trzy czwarte osłony} osobom za nimi.",
             {
               "type": "entries",
               "name": "Wciągarka Portcullis",
@@ -2955,13 +2955,13 @@
                 "Cztery puste zbroje strzegą tego wyłożonego wykładziną korytarza, którego ściany ozdobione są oprawionymi w ramki zdjęciami rycerzy, smoków, krajobrazów i wielkich bitew. Na wschodnim krańcu sali znajduje się duży obraz przedstawiający rycerza-wilkołaka wymachującego stalową lancą."
               ]
             },
-            "Obrazy nie są magiczne ani szczególnie cenne. Duży obraz na wschodniej ścianie przedstawia rycerza-wilkołaka, który zbudował Twierdzę Błyskawic. Drzwi prowadzące na blanki są zamknięte tylko od zewnątrz. Do głównego holu prowadzą bliźniacze schody ({@area area K6|014|x}).",
+            "Obrazy nie są magiczne ani szczególnie cenne. Duży obraz na wschodniej ścianie przedstawia rycerza-wilkołaka, który zbudował Twierdzę Błyskawic. Drzwi prowadzące na blanki są zamknięte tylko od zewnątrz. Do głównego holu prowadzą bliźniacze schody ({@area obszar K6|014|x}).",
             {
               "type": "entries",
               "name": "Skarb",
               "id": "029",
               "entries": [
-                "Zbroje są spawane, więc nie przewracają się ani nie zapadają. Trzy z nich są niemagiczne {@item Spear|PHB|włócznie}. Czwarte sprzęgła a {@item +1 spear} które można skutecznie wyrwać z uścisku zbroi {@dc 10} Wytrzymałość ({@skill Athletics}) sprawdzać."
+                "Zbroje są spawane, więc nie przewracają się ani nie zapadają. Trzy z nich są niemagiczne {@item Spear|PHB|włócznie}. Czwarte sprzęgła {@item +1 spear} które można skutecznie wyrwać z uścisku zbroi test Siły ({@skill Athletics}) {@dc 10}."
               ]
             }
           ]
@@ -2978,15 +2978,15 @@
                 "W odległym kącie tego skromnie umeblowanego pokoju stoi wąskie łóżko. Na podłodze w nogach łóżka stoi pusta, przewrócona skrzynia i drewniany wieszak na ubrania."
               ]
             },
-            "Z sypialni tej korzystał kapitan dowodzący strażą zamkową. Skrzynia została w większości opróżniona przed opuszczeniem twierdzy. Każda postać, która zbada skrzynię, znajdzie w jej pokrywie tajny schowek. W tej komorze znajduje się drewniana rurka do przewijania, wewnątrz której znajduje się skrawek papieru z następującymi słowami zapisanymi w Common:",
+            "Z sypialni tej korzystał kapitan dowodzący strażą zamkową. Skrzynia została w większości opróżniona przed opuszczeniem twierdzy. Każda postać, która zbada skrzynię, znajdzie w jej pokrywie tajny schowek. W tej komorze znajduje się drewniana rurka na zwoje, wewnątrz której znajduje się skrawek papieru z następującymi słowami zapisanymi w Common:",
             {
               "type": "insetReadaloud",
               "id": "02c",
               "entries": [
-                "Drewniana lanca Model tańca w świetle księżyca utrzymuje Cysternę głęboko Pod tarczą Za pomocą ukrytych łańcuchów"
+                "Drewniana lanca Model tańca w świetle księżyca utrzymuje Cysternę głęboko Pod tarczą za pomocą ukrytych łańcuchów"
               ]
             },
-            "Zwroty te dostarczają wskazówek co do lokalizacji sześciu piorunochronów (więcej szczegółów można znaleźć w {@area areas K8|018|x}, {@area K10|01d|x}, {@area K12|022|x}, {@area K17|02f|x}, {@area K18|032|x} i {@area K20|037|x})."
+            "Zwroty te dostarczają wskazówek co do lokalizacji sześciu piorunochronów (więcej szczegółów można znaleźć w {@area obszarach K8|018|x}, {@area K10|01d|x}, {@area K12|022|x}, {@area K17|02f|x}, {@area K18|032|x} i {@area K20|037|x})."
           ]
         },
         {
@@ -3023,7 +3023,7 @@
               "name": "Model",
               "id": "031",
               "entries": [
-                "Każda postać, która przyjrzy się modelowi na stoliku nocnym, zobaczy piorunochron wielkości wykałaczki zamontowany na dachu głównej wieży. Zaklęcie {@spell detect magic} ujawnia aurę magii transmutacyjnej wokół małego piorunochronu. Po oddzieleniu od modelu maleńki pręt w magiczny sposób wyrasta na stalowy piorunochron o długości 3 metrów, zakończony kulką na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+                "Każda postać, która przyjrzy się modelowi na stoliku nocnym, zobaczy piorunochron wielkości wykałaczki zamontowany na dachu głównej wieży. Zaklęcie {@spell detect magic} ujawnia aurę magii transmutacyjnej wokół małego piorunochronu. Po oddzieleniu od modelu maleńki pręt w magiczny sposób wyrasta na stalowy piorunochron o długości 10 stóp, zakończony kulką na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
               ]
             }
           ]
@@ -3046,8 +3046,8 @@
               "name": "Szafa",
               "id": "034",
               "entries": [
-                "Kiedy bohaterowie eksplorują ten pokój, szafa drży i przepycha się, jakby uwięziono w niej jedno lub więcej stworzeń. Łańcuchy wokół szafy są utrzymywane na miejscu za pomocą solidnej kłódki. Srebrny klucz znaleziony w {@area area K3|00f|x} otwiera ten zamek. W ramach akcji postać może również użyć narzędzi złodzieja, aby spróbować otworzyć zamek, wykonując udany test Zręczności {@dc 10}. Zamek można również złamać; ma KP 17, 7 punktów wytrzymałości oraz odporność na trucizny i obrażenia psychiczne.",
-                "Zaklęcie {@spell detect magic} ujawnia aurę magii iluzji wokół szafy. Drżenie i popychanie szafy jest efektem iluzorycznym, a szafa nie zawiera niczego niebezpiecznego. Po otwarciu ukazuje się stojąca na końcu drewniana skrzynia wysoka na 6 stóp, szeroka na 1 stopę i głęboka na 1 stopę. W tym pudełku znajdują się dwie połówki piorunochronu o długości 3 metrów. Po ułożeniu obie połówki magicznie łączą się w jeden piorunochron o długości 3 metrów z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+                "Kiedy bohaterowie eksplorują ten pokój, szafa drży i przepycha się, jakby uwięziono w niej jedno lub więcej stworzeń. Łańcuchy wokół szafy są utrzymywane na miejscu za pomocą solidnej kłódki. Srebrny klucz znaleziony w {@area obszarze K3|00f|x} otwiera ten zamek. W ramach akcji postać może również użyć narzędzi złodzieja, aby spróbować otworzyć zamek, wykonując udany test Zręczności {@dc 10}. Zamek można również złamać; ma KP 17, 7 punktów wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne.",
+                "Zaklęcie {@spell detect magic} ujawnia aurę magii iluzji wokół szafy. Drżenie i popychanie szafy jest efektem iluzorycznym, a szafa nie zawiera niczego niebezpiecznego. Po otwarciu ukazuje się stojąca na końcu drewniana skrzynia wysoka na 6 stóp, szeroka na 1 stopę i głęboka na 1 stopę. W tym pudełku znajdują się dwie połówki piorunochronu o długości 10 stóp. Po ułożeniu obie połówki magicznie łączą się w jeden piorunochron o długości 10 stóp z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
               ]
             }
           ]
@@ -3076,7 +3076,7 @@
               "id": "038",
               "entries": [
                 "W pokoju tym znajduje się biurko i krzesło ustawione przed oszronionym oknem. Biurko posiada dwie szuflady zamykane na zamek, jedną otwartą i drugą zamkniętą. Z otwartej szuflady wydobywa się migoczące czerwone światło.",
-                "Zakurzone półki na książki rozciągają się na przeciwległej ścianie; pojedyncza oprawiona w skórę księga opiera się na jednym końcu najwyższej półki. Pokryta pajęczynami drabinka na kółkach sprawia, że ​​książka jest pod ręką."
+                "Zakurzone półki na książki rozciągają się na przeciwległej ścianie; pojedyncza oprawiona w skórę księga opiera się na jednym końcu najwyższej półki. Pokryta pajęczynami drabinka na kółkach sprawia, że książka jest pod ręką."
               ]
             },
             {
@@ -3085,7 +3085,7 @@
               "id": "039",
               "entries": [
                 "Książkę znajdującą się na wysokiej półce możesz zdobyć wspinając się po drabinie lub korzystając z {@spell mage hand} zaklęcie lub podobną magię. Na grzbiecie książki srebrnym atramentem widnieje tytuł \"Taniec w świetle księżyca\". Książka, napisana przez nieznanego autora kryminałów, jest powieścią kryminalną opartą na prawdziwej historii. W tej historii diabelski badacz imieniem Dagger Sharp próbuje rozwiązać sprawę morderstw kilku mieszkańców wioski Briar's End. Podejrzewa się, że istnieje wilkołak, ale prawdziwym winowajcą jest strach na wróble opętany przez złego ducha zabójcy, którego mieszkańcy wioski pochowali żywcem kilka miesięcy wcześniej. Sztylet pomaga mieszkańcom schwytać i rozczłonkować stracha na wróble, a następnie przekonuje wiejskiego księdza, aby poświęcił grób zabójcy, co pochowa złego ducha.",
-                "Każda postać, która przegląda książkę, znajduje podartą materiałową zakładkę z wbitą stalową igłą. Zaklęcie {@spell detect magic} ujawnia aurę magii transmutacyjnej wokół igły. Jeśli igła zostanie użyta do pociągnięcia kropli krwi, w magiczny sposób powiększy się i stanie się stalowym piorunochronem o długości 3 metrów, zakończonym kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+                "Każda postać, która przegląda książkę, znajduje podartą materiałową zakładkę z wbitą stalową igłą. Zaklęcie {@spell detect magic} ujawnia aurę magii transmutacyjnej wokół igły. Jeśli igła zostanie użyta do pociągnięcia kropli krwi, w magiczny sposób powiększy się i stanie się stalowym piorunochronem o długości 10 stóp, zakończonym kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
               ]
             },
             {
@@ -3094,7 +3094,7 @@
               "id": "03a",
               "entries": [
                 "Otwarta szuflada biurka zawiera {@item Elemental Gem, Red Corundum||klejnot żywiołu (czerwony korund)} jest ciepły w dotyku i jest źródłem migoczącego czerwonego światła. Zamiast przywoływać żywiołaka ognia, przywołuje: {@creature blaze|MCV3MC}.",
-                "Zamkniętą szufladę można otworzyć srebrnym kluczem znajdującym się w {@area area K3|00f|x}. W ramach akcji postać może zamiast tego użyć narzędzi złodziei, aby spróbować otworzyć zamek, wykonując udany test Zręczności {@dc 10}, lub może wymusić jego otwarcie, wykonując udany test Siły {@dc 13} ({@skill Athletics}). W tej szufladzie znajduje się otwarta drewniana skrzynia, której wieko nosi stalowe insygnia przedstawiające głowę wilka z trzema błyskawicami nad nią. Wewnątrz skrzyni znajduje się trzydzieści pierścieni wykonanych z niebieskiego jadeitu. Każdy niebieski pierścień z jadeitu jest wart 10 sz. Zaklęcie {@spell detect magic} ujawnia aurę magii wyrzeczenia się wokół każdego pierścienia. Pierścienie te chronią swoich użytkowników przed tarczą piorunową twierdzy (szczegóły w obszarze K21)."
+                "Zamkniętą szufladę można otworzyć srebrnym kluczem znajdującym się w {@area obszarze K3|00f|x}. W ramach akcji postać może zamiast tego użyć narzędzi złodziei, aby spróbować otworzyć zamek, wykonując udany test Zręczności {@dc 10}, lub może wymusić jego otwarcie, wykonując udany test Siły ({@skill Athletics}) {@dc 13}. W tej szufladzie znajduje się otwarta drewniana skrzynia, której wieko nosi stalowe insygnia przedstawiające głowę wilka z trzema błyskawicami nad nią. Wewnątrz skrzyni znajduje się trzydzieści pierścieni wykonanych z niebieskiego jadeitu. Każdy niebieski pierścień z jadeitu jest wart 10 sz. Zaklęcie {@spell detect magic} ujawnia aurę magii wyrzeczenia się wokół każdego pierścienia. Pierścienie te chronią swoich użytkowników przed tarczą piorunową twierdzy (szczegóły w obszarze K21)."
               ]
             }
           ]
@@ -3117,7 +3117,7 @@
               "name": "Tarcza Błyskawicy",
               "id": "03d",
               "entries": [
-                "W ramach akcji istota może włożyć piorunochron w kamień węgielny lub usunąć piorunochron z kamienia węgielnego; tylko istota nosząca niebieski jadeitowy pierścień (patrz obszar K20) może wyjąć pręt. Podczas gdy wszystkie sześć prętów jest pod napięciem, każde stworzenie nie noszące niebieskiego jadeitowego pierścienia, które znajduje się na zewnątrz - w tym na dziedzińcu, na dachach lub na szczycie zewnętrznej ściany - i rozpoczyna swoją turę w promieniu 60 stóp od twierdzy, musi wykonać {@dc 15} Rzut obronny na Kondycję, wykonanie 14 ({@dice 4d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie. Efekt ten ignoruje odporność i odporność na obrażenia od piorunów, ze względu na dziwaczną naturę elektryczności generowanej przez pręty.",
+                "W ramach akcji istota może włożyć piorunochron w kamień węgielny lub usunąć piorunochron z kamienia węgielnego; tylko istota nosząca niebieski jadeitowy pierścień (patrz obszar K20) może wyjąć pręt. Podczas gdy wszystkie sześć prętów jest pod napięciem, każde stworzenie nie noszące niebieskiego jadeitowego pierścienia, które znajduje się na zewnątrz - w tym na dziedzińcu, na dachach lub na szczycie zewnętrznej ściany - i rozpoczyna swoją turę w promieniu 60 stóp od twierdzy, musi wykonać rzut obronny na Kondycję {@dc 15}, wykonanie 14 ({@dice 4d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie. Efekt ten ignoruje odporność i odporność na obrażenia od pioruna, ze względu na dziwaczną naturę elektryczności generowanej przez pręty.",
                 "Gdy tarcza odgromowa jest aktywowana, Bestie potrafią wyczuć dziwną energię elektryczną i zachować dystans, aby uniknąć porażenia przez nią."
               ]
             }
@@ -3139,16 +3139,16 @@
             {
               "type": "item",
               "name": "Podwójne drzwi",
-              "entry": "Te drzwi otwierają się do środka, skrzypiąc na zardzewiałych zawiasach. Chociaż nie są one zamknięte, drewniany drążek znajdujący się wewnątrz można opuścić do wsporników, aby utrzymać drzwi zamknięte. Wyważenie zakratowanych drzwi wymaga powodzenia {@dc 25} Wytrzymałość ({@skill Athletics}) sprawdzać."
+              "entry": "Te drzwi otwierają się do środka, skrzypiąc na zardzewiałych zawiasach. Chociaż nie są one zamknięte, drewniany drążek znajdujący się wewnątrz można opuścić do wsporników, aby utrzymać drzwi zamknięte. Wyważenie zakratowanych drzwi wymaga udanego testu Siły ({@skill Athletics}) {@dc 25}."
             },
             {
               "type": "item",
               "name": "Brona",
-              "entry": "Pomiędzy prętami żelaznej brony znajdują się wąskie szczeliny - zbyt wąskie, aby mała lub średnia postać mogła się przez nie przecisnąć. Do podnoszenia lub opuszczania brony można wykorzystać wyciągarkę znajdującą się na górnym poziomie wieży bramnej ({@area area K13|025|x})."
+              "entry": "Pomiędzy prętami żelaznej brony znajdują się wąskie szczeliny - zbyt wąskie, aby mała lub średnia postać mogła się przez nie przecisnąć. Do podnoszenia lub opuszczania brony można wykorzystać wyciągarkę znajdującą się na górnym poziomie wieży bramnej ({@area obszar K13|025|x})."
             }
           ]
         },
-        "Obydwa drzwi do wież bramnych są zamknięte. Szczeliny strzałkowe w ścianach wieży bramnej pomiędzy broną a drzwiami zapewniają {@quickref cover||3||three-quarters cover} każdemu, kto za nimi stoi. Wewnątrz każdej wieży znajduje się drabina prowadząca do drewnianej klapy w suficie, nad którą znajduje się obszar K13."
+        "Obydwa drzwi do wież bramnych są zamknięte. Szczeliny strzałkowe w ścianach wieży bramnej pomiędzy broną a drzwiami zapewniają {@quickref cover||3||trzy czwarte osłony} każdemu, kto za nimi stoi. Wewnątrz każdej wieży znajduje się drabina prowadząca do drewnianej klapy w suficie, nad którą znajduje się obszar K13."
       ]
     },
     "0:00d": {
@@ -3178,7 +3178,7 @@
             "Nieszkodliwe szczury atakują ten drewniany budynek, który śmierdzi szczurzymi odchodami."
           ]
         },
-        "Postać może używać a {@spell speak with animals} zaklęcie przesłuchujące szczury, a karmienie szczurów zwiększa ich skłonność do pomocy. Zapytane szczury przekazują następujące informacje:",
+        "Postać może używać {@spell speak with animals} zaklęcie przesłuchujące szczury, a karmienie szczurów zwiększa ich skłonność do pomocy. Zapytane szczury przekazują następujące informacje:",
         {
           "type": "list",
           "style": "list-hang-notitle",
@@ -3196,7 +3196,7 @@
             {
               "type": "item",
               "name": "Srebrny klucz",
-              "entry": "Jeden ze szczurów znalazł zmatowiały srebrny klucz i zakopał go w południowo-wschodnim narożniku dziedzińca, za wychodkiem. Postać może przekonać szczura do przyniesienia klucza, co zakończy się sukcesem {@dc 10} Charyzma ({@skill Persuasion}) sprawdzać. Głowa klucza ma kształt głowy wilka. Kluczem można otworzyć lub zamknąć dowolne drzwi w zamku."
+              "entry": "Jeden ze szczurów znalazł zmatowiały srebrny klucz i zakopał go w południowo-wschodnim narożniku dziedzińca, za wychodkiem. Postać może przekonać szczura do przyniesienia klucza, co zakończy się sukcesem w teście Charyzmy ({@skill Persuasion}) {@dc 10}. Głowa klucza ma kształt głowy wilka. Kluczem można otworzyć lub zamknąć dowolne drzwi w zamku."
             }
           ]
         }
@@ -3239,7 +3239,7 @@
             "Ta zakurzona sala jest pusta, jeśli nie liczyć pajęczyn."
           ]
         },
-        "Na północnym krańcu korytarza do galerii prowadzą dwie kryte klatkami schodowymi ({@area area K14|027|x})."
+        "Na północnym krańcu korytarza do galerii prowadzą dwie kryte klatkami schodowymi ({@area obszar K14|027|x})."
       ]
     },
     "0:016": {
@@ -3268,13 +3268,13 @@
             "Kamienna studnia zajmuje południowo-zachodni narożnik tej kuchni. Obok studni znajduje się drewniane wiadro przymocowane do liny o długości pięćdziesięciu stóp. Stół i szafki w kuchni są puste, a na żelaznym haku w zabrudzonym sadzą kominku wisi mały żelazny kociołek."
           ]
         },
-        "Szyb studni ma 5 stóp szerokości i 30 stóp głębokości i jest wykonany z cegieł, z których niektóre wystają lekko, tworząc uchwyty i oparcia dla stóp. Postać, która oświetla studnię, widzi srebrzysty blask w wodzie. Postać może wspiąć się lub zejść szybem bez konieczności wykonywania testu zdolności.",
+        "Szyb studni ma 5 stóp szerokości i 30 stóp głębokości i jest wykonany z cegieł, z których niektóre wystają lekko, tworząc uchwyty i oparcia dla stóp. Postać, która oświetla studnię, widzi srebrzysty blask w wodzie. Postać może wspiąć się lub zejść szybem bez konieczności wykonywania testu cechy.",
         {
           "type": "entries",
           "name": "Cysterna",
           "id": "01a",
           "entries": [
-            "Poniżej szybu studni znajduje się głęboka na 3 metry i szeroka na 3 metry cysterna wypełniona świeżą wodą. Cysterna jest strzeżona przez {@creature water weird} (patrz {@book Monster Manual|MM}), który atakuje każdą postać, która wejdzie do wody. Na dnie cysterny leży stalowy piorunochron o długości 3 metrów, zakończony kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+            "Poniżej szybu studni znajduje się głęboka na 10 stóp i szeroka na 10 stóp cysterna wypełniona świeżą wodą. Cysterna jest strzeżona przez {@creature water weird} (patrz {@book Podręcznik Potworów|MM}), który atakuje każdą postać, która wejdzie do wody. Na dnie cysterny leży stalowy piorunochron o długości 10 stóp, zakończony kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
           ]
         }
       ]
@@ -3284,7 +3284,7 @@
       "name": "Cysterna",
       "id": "01a",
       "entries": [
-        "Poniżej szybu studni znajduje się głęboka na 3 metry i szeroka na 3 metry cysterna wypełniona świeżą wodą. Cysterna jest strzeżona przez {@creature water weird} (patrz {@book Monster Manual|MM}), który atakuje każdą postać, która wejdzie do wody. Na dnie cysterny leży stalowy piorunochron o długości 3 metrów, zakończony kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+        "Poniżej szybu studni znajduje się głęboka na 10 stóp i szeroka na 10 stóp cysterna wypełniona świeżą wodą. Cysterna jest strzeżona przez {@creature water weird} (patrz {@book Podręcznik Potworów|MM}), który atakuje każdą postać, która wejdzie do wody. Na dnie cysterny leży stalowy piorunochron o długości 10 stóp, zakończony kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
       ]
     },
     "0:01b": {
@@ -3314,13 +3314,13 @@
             "We wschodniej ścianie osadzony jest poczerniały kominek. Nad kominkiem z niebieskiego marmuru wisi metalowa tarcza z insygniami: głową wilka, a nad nią trzy błyskawice."
           ]
         },
-        "Postać, która sprawdza tarczę i odnosi sukces {@dc 10} Inteligencja ({@skill History}) test wie, że jego insygnia należą do rycerza-wilkołaka, który zbudował twierdzę. A {@spell detect magic} zaklęcie ujawnia aurę magii wyrzeczenia się wokół tarczy. Pierwsza istota, która dotknie metalowej tarczy, otrzymuje 13 ({@dice 3d8}) obrażenia od piorunów, po których tarcza staje się niemagiczna i można nią manipulować bez obrażeń.",
+        "Postać, która sprawdza tarczę i zdaje test Inteligencji ({@skill History}) {@dc 10} wie, że jego insygnia należą do rycerza-wilkołaka, który zbudował twierdzę. A {@spell detect magic} zaklęcie ujawnia aurę magii wyrzeczenia się wokół tarczy. Pierwsza istota, która dotknie metalowej tarczy, otrzymuje 13 ({@dice 3d8}) obrażenia od pioruna, po których tarcza staje się niemagiczna i można nią manipulować bez obrażeń.",
         {
           "type": "entries",
           "name": "Kominek z niebieskiego marmuru",
           "id": "01f",
           "entries": [
-            "Postać badająca gzyms kominka zdaje sobie sprawę, że jest to sprytnie zamaskowana pokrywa skrywająca długą, płytką komorę. W tym przedziale znajdują się dwie połówki piorunochronu o długości 3 metrów. Po ułożeniu obie połówki magicznie łączą się w jeden piorunochron o długości 3 metrów z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+            "Postać badająca gzyms kominka zdaje sobie sprawę, że jest to sprytnie zamaskowana pokrywa skrywająca długą, płytką komorę. W tym przedziale znajdują się dwie połówki piorunochronu o długości 10 stóp. Po ułożeniu obie połówki magicznie łączą się w jeden piorunochron o długości 10 stóp z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
           ]
         }
       ]
@@ -3330,7 +3330,7 @@
       "name": "Kominek z niebieskiego marmuru",
       "id": "01f",
       "entries": [
-        "Postać badająca gzyms kominka zdaje sobie sprawę, że jest to sprytnie zamaskowana pokrywa skrywająca długą, płytką komorę. W tym przedziale znajdują się dwie połówki piorunochronu o długości 3 metrów. Po ułożeniu obie połówki magicznie łączą się w jeden piorunochron o długości 3 metrów z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+        "Postać badająca gzyms kominka zdaje sobie sprawę, że jest to sprytnie zamaskowana pokrywa skrywająca długą, płytką komorę. W tym przedziale znajdują się dwie połówki piorunochronu o długości 10 stóp. Po ułożeniu obie połówki magicznie łączą się w jeden piorunochron o długości 10 stóp z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
       ]
     },
     "0:020": {
@@ -3365,7 +3365,7 @@
           "name": "Drewniana lanca",
           "id": "024",
           "entries": [
-            "Dokładne badanie drewnianej lancy ujawnia, że ​​nie jest to broń, ale raczej futerał. Wewnątrz tej skrzynki znajduje się wysoki na 3 metry stalowy piorunochron z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+            "Dokładne badanie drewnianej lancy ujawnia, że nie jest to broń, ale raczej futerał. Wewnątrz tej skrzynki znajduje się wysoki na 10 stóp stalowy piorunochron z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
           ]
         }
       ]
@@ -3375,7 +3375,7 @@
       "name": "Drewniana lanca",
       "id": "024",
       "entries": [
-        "Dokładne badanie drewnianej lancy ujawnia, że ​​nie jest to broń, ale raczej futerał. Wewnątrz tej skrzynki znajduje się wysoki na 3 metry stalowy piorunochron z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+        "Dokładne badanie drewnianej lancy ujawnia, że nie jest to broń, ale raczej futerał. Wewnątrz tej skrzynki znajduje się wysoki na 10 stóp stalowy piorunochron z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
       ]
     },
     "0:025": {
@@ -3383,7 +3383,7 @@
       "name": "K13: Górna Brama",
       "id": "025",
       "entries": [
-        "Górna brama jest niestrzeżona. Drzwi prowadzące na blanki zewnętrznego muru są zamknięte. Drewniane klapy w podłodze otwierają się, ukazując drabiny prowadzące do dolnej wieży bramnej ({@area area K1|00c|x}). Ściany są wyłożone szczelinami w kształcie strzałek, które zapewniają {@quickref cover||3||three-quarters cover} osobom za nimi.",
+        "Górna brama jest niestrzeżona. Drzwi prowadzące na blanki zewnętrznego muru są zamknięte. Drewniane klapy w podłodze otwierają się, ukazując drabiny prowadzące do dolnej wieży bramnej ({@area obszar K1|00c|x}). Ściany są wyłożone szczelinami w kształcie strzałek, które zapewniają {@quickref cover||3||trzy czwarte osłony} osobom za nimi.",
         {
           "type": "entries",
           "name": "Wciągarka Portcullis",
@@ -3414,13 +3414,13 @@
             "Cztery puste zbroje strzegą tego wyłożonego wykładziną korytarza, którego ściany ozdobione są oprawionymi w ramki zdjęciami rycerzy, smoków, krajobrazów i wielkich bitew. Na wschodnim krańcu sali znajduje się duży obraz przedstawiający rycerza-wilkołaka wymachującego stalową lancą."
           ]
         },
-        "Obrazy nie są magiczne ani szczególnie cenne. Duży obraz na wschodniej ścianie przedstawia rycerza-wilkołaka, który zbudował Twierdzę Błyskawic. Drzwi prowadzące na blanki są zamknięte tylko od zewnątrz. Do głównego holu prowadzą bliźniacze schody ({@area area K6|014|x}).",
+        "Obrazy nie są magiczne ani szczególnie cenne. Duży obraz na wschodniej ścianie przedstawia rycerza-wilkołaka, który zbudował Twierdzę Błyskawic. Drzwi prowadzące na blanki są zamknięte tylko od zewnątrz. Do głównego holu prowadzą bliźniacze schody ({@area obszar K6|014|x}).",
         {
           "type": "entries",
           "name": "Skarb",
           "id": "029",
           "entries": [
-            "Zbroje są spawane, więc nie przewracają się ani nie zapadają. Trzy z nich są niemagiczne {@item Spear|PHB|włócznie}. Czwarte sprzęgła a {@item +1 spear} które można skutecznie wyrwać z uścisku zbroi {@dc 10} Wytrzymałość ({@skill Athletics}) sprawdzać."
+            "Zbroje są spawane, więc nie przewracają się ani nie zapadają. Trzy z nich są niemagiczne {@item Spear|PHB|włócznie}. Czwarte sprzęgła {@item +1 spear} które można skutecznie wyrwać z uścisku zbroi test Siły ({@skill Athletics}) {@dc 10}."
           ]
         }
       ]
@@ -3430,7 +3430,7 @@
       "name": "Skarb",
       "id": "029",
       "entries": [
-        "Zbroje są spawane, więc nie przewracają się ani nie zapadają. Trzy z nich są niemagiczne {@item Spear|PHB|włócznie}. Czwarte sprzęgła a {@item +1 spear} które można skutecznie wyrwać z uścisku zbroi {@dc 10} Wytrzymałość ({@skill Athletics}) sprawdzać."
+        "Zbroje są spawane, więc nie przewracają się ani nie zapadają. Trzy z nich są niemagiczne {@item Spear|PHB|włócznie}. Czwarte sprzęgła {@item +1 spear} które można skutecznie wyrwać z uścisku zbroi test Siły ({@skill Athletics}) {@dc 10}."
       ]
     },
     "0:02a": {
@@ -3445,15 +3445,15 @@
             "W odległym kącie tego skromnie umeblowanego pokoju stoi wąskie łóżko. Na podłodze w nogach łóżka stoi pusta, przewrócona skrzynia i drewniany wieszak na ubrania."
           ]
         },
-        "Z sypialni tej korzystał kapitan dowodzący strażą zamkową. Skrzynia została w większości opróżniona przed opuszczeniem twierdzy. Każda postać, która zbada skrzynię, znajdzie w jej pokrywie tajny schowek. W tej komorze znajduje się drewniana rurka do przewijania, wewnątrz której znajduje się skrawek papieru z następującymi słowami zapisanymi w Common:",
+        "Z sypialni tej korzystał kapitan dowodzący strażą zamkową. Skrzynia została w większości opróżniona przed opuszczeniem twierdzy. Każda postać, która zbada skrzynię, znajdzie w jej pokrywie tajny schowek. W tej komorze znajduje się drewniana rurka na zwoje, wewnątrz której znajduje się skrawek papieru z następującymi słowami zapisanymi w Common:",
         {
           "type": "insetReadaloud",
           "id": "02c",
           "entries": [
-            "Drewniana lanca Model tańca w świetle księżyca utrzymuje Cysternę głęboko Pod tarczą Za pomocą ukrytych łańcuchów"
+            "Drewniana lanca Model tańca w świetle księżyca utrzymuje Cysternę głęboko Pod tarczą za pomocą ukrytych łańcuchów"
           ]
         },
-        "Zwroty te dostarczają wskazówek co do lokalizacji sześciu piorunochronów (więcej szczegółów można znaleźć w {@area areas K8|018|x}, {@area K10|01d|x}, {@area K12|022|x}, {@area K17|02f|x}, {@area K18|032|x} i {@area K20|037|x})."
+        "Zwroty te dostarczają wskazówek co do lokalizacji sześciu piorunochronów (więcej szczegółów można znaleźć w {@area obszarach K8|018|x}, {@area K10|01d|x}, {@area K12|022|x}, {@area K17|02f|x}, {@area K18|032|x} i {@area K20|037|x})."
       ]
     },
     "0:02d": {
@@ -3490,7 +3490,7 @@
           "name": "Model",
           "id": "031",
           "entries": [
-            "Każda postać, która przyjrzy się modelowi na stoliku nocnym, zobaczy piorunochron wielkości wykałaczki zamontowany na dachu głównej wieży. Zaklęcie {@spell detect magic} ujawnia aurę magii transmutacyjnej wokół małego piorunochronu. Po oddzieleniu od modelu maleńki pręt w magiczny sposób wyrasta na stalowy piorunochron o długości 3 metrów, zakończony kulką na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+            "Każda postać, która przyjrzy się modelowi na stoliku nocnym, zobaczy piorunochron wielkości wykałaczki zamontowany na dachu głównej wieży. Zaklęcie {@spell detect magic} ujawnia aurę magii transmutacyjnej wokół małego piorunochronu. Po oddzieleniu od modelu maleńki pręt w magiczny sposób wyrasta na stalowy piorunochron o długości 10 stóp, zakończony kulką na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
           ]
         }
       ]
@@ -3500,7 +3500,7 @@
       "name": "Model",
       "id": "031",
       "entries": [
-        "Każda postać, która przyjrzy się modelowi na stoliku nocnym, zobaczy piorunochron wielkości wykałaczki zamontowany na dachu głównej wieży. Zaklęcie {@spell detect magic} ujawnia aurę magii transmutacyjnej wokół małego piorunochronu. Po oddzieleniu od modelu maleńki pręt w magiczny sposób wyrasta na stalowy piorunochron o długości 3 metrów, zakończony kulką na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+        "Każda postać, która przyjrzy się modelowi na stoliku nocnym, zobaczy piorunochron wielkości wykałaczki zamontowany na dachu głównej wieży. Zaklęcie {@spell detect magic} ujawnia aurę magii transmutacyjnej wokół małego piorunochronu. Po oddzieleniu od modelu maleńki pręt w magiczny sposób wyrasta na stalowy piorunochron o długości 10 stóp, zakończony kulką na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
       ]
     },
     "0:032": {
@@ -3521,8 +3521,8 @@
           "name": "Szafa",
           "id": "034",
           "entries": [
-            "Kiedy bohaterowie eksplorują ten pokój, szafa drży i przepycha się, jakby uwięziono w niej jedno lub więcej stworzeń. Łańcuchy wokół szafy są utrzymywane na miejscu za pomocą solidnej kłódki. Srebrny klucz znaleziony w {@area area K3|00f|x} otwiera ten zamek. W ramach akcji postać może również użyć narzędzi złodzieja, aby spróbować otworzyć zamek, wykonując udany test Zręczności {@dc 10}. Zamek można również złamać; ma KP 17, 7 punktów wytrzymałości oraz odporność na trucizny i obrażenia psychiczne.",
-            "Zaklęcie {@spell detect magic} ujawnia aurę magii iluzji wokół szafy. Drżenie i popychanie szafy jest efektem iluzorycznym, a szafa nie zawiera niczego niebezpiecznego. Po otwarciu ukazuje się stojąca na końcu drewniana skrzynia wysoka na 6 stóp, szeroka na 1 stopę i głęboka na 1 stopę. W tym pudełku znajdują się dwie połówki piorunochronu o długości 3 metrów. Po ułożeniu obie połówki magicznie łączą się w jeden piorunochron o długości 3 metrów z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+            "Kiedy bohaterowie eksplorują ten pokój, szafa drży i przepycha się, jakby uwięziono w niej jedno lub więcej stworzeń. Łańcuchy wokół szafy są utrzymywane na miejscu za pomocą solidnej kłódki. Srebrny klucz znaleziony w {@area obszarze K3|00f|x} otwiera ten zamek. W ramach akcji postać może również użyć narzędzi złodzieja, aby spróbować otworzyć zamek, wykonując udany test Zręczności {@dc 10}. Zamek można również złamać; ma KP 17, 7 punktów wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne.",
+            "Zaklęcie {@spell detect magic} ujawnia aurę magii iluzji wokół szafy. Drżenie i popychanie szafy jest efektem iluzorycznym, a szafa nie zawiera niczego niebezpiecznego. Po otwarciu ukazuje się stojąca na końcu drewniana skrzynia wysoka na 6 stóp, szeroka na 1 stopę i głęboka na 1 stopę. W tym pudełku znajdują się dwie połówki piorunochronu o długości 10 stóp. Po ułożeniu obie połówki magicznie łączą się w jeden piorunochron o długości 10 stóp z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
           ]
         }
       ]
@@ -3532,8 +3532,8 @@
       "name": "Szafa",
       "id": "034",
       "entries": [
-        "Kiedy bohaterowie eksplorują ten pokój, szafa drży i przepycha się, jakby uwięziono w niej jedno lub więcej stworzeń. Łańcuchy wokół szafy są utrzymywane na miejscu za pomocą solidnej kłódki. Srebrny klucz znaleziony w {@area area K3|00f|x} otwiera ten zamek. W ramach akcji postać może również użyć narzędzi złodzieja, aby spróbować otworzyć zamek, wykonując udany test Zręczności {@dc 10}. Zamek można również złamać; ma KP 17, 7 punktów wytrzymałości oraz odporność na trucizny i obrażenia psychiczne.",
-        "Zaklęcie {@spell detect magic} ujawnia aurę magii iluzji wokół szafy. Drżenie i popychanie szafy jest efektem iluzorycznym, a szafa nie zawiera niczego niebezpiecznego. Po otwarciu ukazuje się stojąca na końcu drewniana skrzynia wysoka na 6 stóp, szeroka na 1 stopę i głęboka na 1 stopę. W tym pudełku znajdują się dwie połówki piorunochronu o długości 3 metrów. Po ułożeniu obie połówki magicznie łączą się w jeden piorunochron o długości 3 metrów z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+        "Kiedy bohaterowie eksplorują ten pokój, szafa drży i przepycha się, jakby uwięziono w niej jedno lub więcej stworzeń. Łańcuchy wokół szafy są utrzymywane na miejscu za pomocą solidnej kłódki. Srebrny klucz znaleziony w {@area obszarze K3|00f|x} otwiera ten zamek. W ramach akcji postać może również użyć narzędzi złodzieja, aby spróbować otworzyć zamek, wykonując udany test Zręczności {@dc 10}. Zamek można również złamać; ma KP 17, 7 punktów wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne.",
+        "Zaklęcie {@spell detect magic} ujawnia aurę magii iluzji wokół szafy. Drżenie i popychanie szafy jest efektem iluzorycznym, a szafa nie zawiera niczego niebezpiecznego. Po otwarciu ukazuje się stojąca na końcu drewniana skrzynia wysoka na 6 stóp, szeroka na 1 stopę i głęboka na 1 stopę. W tym pudełku znajdują się dwie połówki piorunochronu o długości 10 stóp. Po ułożeniu obie połówki magicznie łączą się w jeden piorunochron o długości 10 stóp z kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
       ]
     },
     "0:035": {
@@ -3560,7 +3560,7 @@
           "id": "038",
           "entries": [
             "W pokoju tym znajduje się biurko i krzesło ustawione przed oszronionym oknem. Biurko posiada dwie szuflady zamykane na zamek, jedną otwartą i drugą zamkniętą. Z otwartej szuflady wydobywa się migoczące czerwone światło.",
-            "Zakurzone półki na książki rozciągają się na przeciwległej ścianie; pojedyncza oprawiona w skórę księga opiera się na jednym końcu najwyższej półki. Pokryta pajęczynami drabinka na kółkach sprawia, że ​​książka jest pod ręką."
+            "Zakurzone półki na książki rozciągają się na przeciwległej ścianie; pojedyncza oprawiona w skórę księga opiera się na jednym końcu najwyższej półki. Pokryta pajęczynami drabinka na kółkach sprawia, że książka jest pod ręką."
           ]
         },
         {
@@ -3569,7 +3569,7 @@
           "id": "039",
           "entries": [
             "Książkę znajdującą się na wysokiej półce możesz zdobyć wspinając się po drabinie lub korzystając z {@spell mage hand} zaklęcie lub podobną magię. Na grzbiecie książki srebrnym atramentem widnieje tytuł \"Taniec w świetle księżyca\". Książka, napisana przez nieznanego autora kryminałów, jest powieścią kryminalną opartą na prawdziwej historii. W tej historii diabelski badacz imieniem Dagger Sharp próbuje rozwiązać sprawę morderstw kilku mieszkańców wioski Briar's End. Podejrzewa się, że istnieje wilkołak, ale prawdziwym winowajcą jest strach na wróble opętany przez złego ducha zabójcy, którego mieszkańcy wioski pochowali żywcem kilka miesięcy wcześniej. Sztylet pomaga mieszkańcom schwytać i rozczłonkować stracha na wróble, a następnie przekonuje wiejskiego księdza, aby poświęcił grób zabójcy, co pochowa złego ducha.",
-            "Każda postać, która przegląda książkę, znajduje podartą materiałową zakładkę z wbitą stalową igłą. Zaklęcie {@spell detect magic} ujawnia aurę magii transmutacyjnej wokół igły. Jeśli igła zostanie użyta do pociągnięcia kropli krwi, w magiczny sposób powiększy się i stanie się stalowym piorunochronem o długości 3 metrów, zakończonym kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+            "Każda postać, która przegląda książkę, znajduje podartą materiałową zakładkę z wbitą stalową igłą. Zaklęcie {@spell detect magic} ujawnia aurę magii transmutacyjnej wokół igły. Jeśli igła zostanie użyta do pociągnięcia kropli krwi, w magiczny sposób powiększy się i stanie się stalowym piorunochronem o długości 10 stóp, zakończonym kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
           ]
         },
         {
@@ -3578,7 +3578,7 @@
           "id": "03a",
           "entries": [
             "Otwarta szuflada biurka zawiera {@item Elemental Gem, Red Corundum||klejnot żywiołu (czerwony korund)} jest ciepły w dotyku i jest źródłem migoczącego czerwonego światła. Zamiast przywoływać żywiołaka ognia, przywołuje: {@creature blaze|MCV3MC}.",
-            "Zamkniętą szufladę można otworzyć srebrnym kluczem znajdującym się w {@area area K3|00f|x}. W ramach akcji postać może zamiast tego użyć narzędzi złodziei, aby spróbować otworzyć zamek, wykonując udany test Zręczności {@dc 10}, lub może wymusić jego otwarcie, wykonując udany test Siły {@dc 13} ({@skill Athletics}). W tej szufladzie znajduje się otwarta drewniana skrzynia, której wieko nosi stalowe insygnia przedstawiające głowę wilka z trzema błyskawicami nad nią. Wewnątrz skrzyni znajduje się trzydzieści pierścieni wykonanych z niebieskiego jadeitu. Każdy niebieski pierścień z jadeitu jest wart 10 sz. Zaklęcie {@spell detect magic} ujawnia aurę magii wyrzeczenia się wokół każdego pierścienia. Pierścienie te chronią swoich użytkowników przed tarczą piorunową twierdzy (szczegóły w obszarze K21)."
+            "Zamkniętą szufladę można otworzyć srebrnym kluczem znajdującym się w {@area obszarze K3|00f|x}. W ramach akcji postać może zamiast tego użyć narzędzi złodziei, aby spróbować otworzyć zamek, wykonując udany test Zręczności {@dc 10}, lub może wymusić jego otwarcie, wykonując udany test Siły ({@skill Athletics}) {@dc 13}. W tej szufladzie znajduje się otwarta drewniana skrzynia, której wieko nosi stalowe insygnia przedstawiające głowę wilka z trzema błyskawicami nad nią. Wewnątrz skrzyni znajduje się trzydzieści pierścieni wykonanych z niebieskiego jadeitu. Każdy niebieski pierścień z jadeitu jest wart 10 sz. Zaklęcie {@spell detect magic} ujawnia aurę magii wyrzeczenia się wokół każdego pierścienia. Pierścienie te chronią swoich użytkowników przed tarczą piorunową twierdzy (szczegóły w obszarze K21)."
           ]
         }
       ]
@@ -3589,7 +3589,7 @@
       "id": "039",
       "entries": [
         "Książkę znajdującą się na wysokiej półce możesz zdobyć wspinając się po drabinie lub korzystając z {@spell mage hand} zaklęcie lub podobną magię. Na grzbiecie książki srebrnym atramentem widnieje tytuł \"Taniec w świetle księżyca\". Książka, napisana przez nieznanego autora kryminałów, jest powieścią kryminalną opartą na prawdziwej historii. W tej historii diabelski badacz imieniem Dagger Sharp próbuje rozwiązać sprawę morderstw kilku mieszkańców wioski Briar's End. Podejrzewa się, że istnieje wilkołak, ale prawdziwym winowajcą jest strach na wróble opętany przez złego ducha zabójcy, którego mieszkańcy wioski pochowali żywcem kilka miesięcy wcześniej. Sztylet pomaga mieszkańcom schwytać i rozczłonkować stracha na wróble, a następnie przekonuje wiejskiego księdza, aby poświęcił grób zabójcy, co pochowa złego ducha.",
-        "Każda postać, która przegląda książkę, znajduje podartą materiałową zakładkę z wbitą stalową igłą. Zaklęcie {@spell detect magic} ujawnia aurę magii transmutacyjnej wokół igły. Jeśli igła zostanie użyta do pociągnięcia kropli krwi, w magiczny sposób powiększy się i stanie się stalowym piorunochronem o długości 3 metrów, zakończonym kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area area K21|03b|x})."
+        "Każda postać, która przegląda książkę, znajduje podartą materiałową zakładkę z wbitą stalową igłą. Zaklęcie {@spell detect magic} ujawnia aurę magii transmutacyjnej wokół igły. Jeśli igła zostanie użyta do pociągnięcia kropli krwi, w magiczny sposób powiększy się i stanie się stalowym piorunochronem o długości 10 stóp, zakończonym kulą na jednym końcu. Jest to jeden z sześciu piorunochronów potrzebnych do aktywacji tarczy odgromowej (patrz {@area obszar K21|03b|x})."
       ]
     },
     "0:03a": {
@@ -3598,7 +3598,7 @@
       "id": "03a",
       "entries": [
         "Otwarta szuflada biurka zawiera {@item Elemental Gem, Red Corundum||klejnot żywiołu (czerwony korund)} jest ciepły w dotyku i jest źródłem migoczącego czerwonego światła. Zamiast przywoływać żywiołaka ognia, przywołuje: {@creature blaze|MCV3MC}.",
-        "Zamkniętą szufladę można otworzyć srebrnym kluczem znajdującym się w {@area area K3|00f|x}. W ramach akcji postać może zamiast tego użyć narzędzi złodziei, aby spróbować otworzyć zamek, wykonując udany test Zręczności {@dc 10}, lub może wymusić jego otwarcie, wykonując udany test Siły {@dc 13} ({@skill Athletics}). W tej szufladzie znajduje się otwarta drewniana skrzynia, której wieko nosi stalowe insygnia przedstawiające głowę wilka z trzema błyskawicami nad nią. Wewnątrz skrzyni znajduje się trzydzieści pierścieni wykonanych z niebieskiego jadeitu. Każdy niebieski pierścień z jadeitu jest wart 10 sz. Zaklęcie {@spell detect magic} ujawnia aurę magii wyrzeczenia się wokół każdego pierścienia. Pierścienie te chronią swoich użytkowników przed tarczą piorunową twierdzy (szczegóły w obszarze K21)."
+        "Zamkniętą szufladę można otworzyć srebrnym kluczem znajdującym się w {@area obszarze K3|00f|x}. W ramach akcji postać może zamiast tego użyć narzędzi złodziei, aby spróbować otworzyć zamek, wykonując udany test Zręczności {@dc 10}, lub może wymusić jego otwarcie, wykonując udany test Siły ({@skill Athletics}) {@dc 13}. W tej szufladzie znajduje się otwarta drewniana skrzynia, której wieko nosi stalowe insygnia przedstawiające głowę wilka z trzema błyskawicami nad nią. Wewnątrz skrzyni znajduje się trzydzieści pierścieni wykonanych z niebieskiego jadeitu. Każdy niebieski pierścień z jadeitu jest wart 10 sz. Zaklęcie {@spell detect magic} ujawnia aurę magii wyrzeczenia się wokół każdego pierścienia. Pierścienie te chronią swoich użytkowników przed tarczą piorunową twierdzy (szczegóły w obszarze K21)."
       ]
     },
     "0:03b": {
@@ -3619,7 +3619,7 @@
           "name": "Tarcza Błyskawicy",
           "id": "03d",
           "entries": [
-            "W ramach akcji istota może włożyć piorunochron w kamień węgielny lub usunąć piorunochron z kamienia węgielnego; tylko istota nosząca niebieski jadeitowy pierścień (patrz obszar K20) może wyjąć pręt. Podczas gdy wszystkie sześć prętów jest pod napięciem, każde stworzenie nie noszące niebieskiego jadeitowego pierścienia, które znajduje się na zewnątrz - w tym na dziedzińcu, na dachach lub na szczycie zewnętrznej ściany - i rozpoczyna swoją turę w promieniu 60 stóp od twierdzy, musi wykonać {@dc 15} Rzut obronny na Kondycję, wykonanie 14 ({@dice 4d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie. Efekt ten ignoruje odporność i odporność na obrażenia od piorunów, ze względu na dziwaczną naturę elektryczności generowanej przez pręty.",
+            "W ramach akcji istota może włożyć piorunochron w kamień węgielny lub usunąć piorunochron z kamienia węgielnego; tylko istota nosząca niebieski jadeitowy pierścień (patrz obszar K20) może wyjąć pręt. Podczas gdy wszystkie sześć prętów jest pod napięciem, każde stworzenie nie noszące niebieskiego jadeitowego pierścienia, które znajduje się na zewnątrz - w tym na dziedzińcu, na dachach lub na szczycie zewnętrznej ściany - i rozpoczyna swoją turę w promieniu 60 stóp od twierdzy, musi wykonać rzut obronny na Kondycję {@dc 15}, wykonanie 14 ({@dice 4d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie. Efekt ten ignoruje odporność i odporność na obrażenia od pioruna, ze względu na dziwaczną naturę elektryczności generowanej przez pręty.",
             "Gdy tarcza odgromowa jest aktywowana, Bestie potrafią wyczuć dziwną energię elektryczną i zachować dystans, aby uniknąć porażenia przez nią."
           ]
         }
@@ -3630,7 +3630,7 @@
       "name": "Tarcza Błyskawicy",
       "id": "03d",
       "entries": [
-        "W ramach akcji istota może włożyć piorunochron w kamień węgielny lub usunąć piorunochron z kamienia węgielnego; tylko istota nosząca niebieski jadeitowy pierścień (patrz obszar K20) może wyjąć pręt. Podczas gdy wszystkie sześć prętów jest pod napięciem, każde stworzenie nie noszące niebieskiego jadeitowego pierścienia, które znajduje się na zewnątrz - w tym na dziedzińcu, na dachach lub na szczycie zewnętrznej ściany - i rozpoczyna swoją turę w promieniu 60 stóp od twierdzy, musi wykonać {@dc 15} Rzut obronny na Kondycję, wykonanie 14 ({@dice 4d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie. Efekt ten ignoruje odporność i odporność na obrażenia od piorunów, ze względu na dziwaczną naturę elektryczności generowanej przez pręty.",
+        "W ramach akcji istota może włożyć piorunochron w kamień węgielny lub usunąć piorunochron z kamienia węgielnego; tylko istota nosząca niebieski jadeitowy pierścień (patrz obszar K20) może wyjąć pręt. Podczas gdy wszystkie sześć prętów jest pod napięciem, każde stworzenie nie noszące niebieskiego jadeitowego pierścienia, które znajduje się na zewnątrz - w tym na dziedzińcu, na dachach lub na szczycie zewnętrznej ściany - i rozpoczyna swoją turę w promieniu 60 stóp od twierdzy, musi wykonać rzut obronny na Kondycję {@dc 15}, wykonanie 14 ({@dice 4d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie. Efekt ten ignoruje odporność i odporność na obrażenia od pioruna, ze względu na dziwaczną naturę elektryczności generowanej przez pręty.",
         "Gdy tarcza odgromowa jest aktywowana, Bestie potrafią wyczuć dziwną energię elektryczną i zachować dystans, aby uniknąć porażenia przez nią."
       ]
     },
@@ -3645,7 +3645,7 @@
           "name": "Kontynuacja kampanii",
           "id": "03f",
           "entries": [
-            "Kiedy uchodźcy gromadzą się w twierdzy, grasujący smok może to zauważyć i dokładniej zbadać twierdzę. Tarcza błyskawic trzyma smoka na dystans - przynajmniej na jakiś czas. Bohaterowie mogą zostać poproszeni o konfrontację ze smokiem w późniejszym terminie, a może nawet wyśledzenie go do jego legowiska. Ostateczne starcie ze smokiem może być sednem późniejszej przygody w Twojej kampanii. Jeśli potrzebujesz pomocy w opracowaniu {@book dragon's lair|FTD|4}, pomysły znajdziesz w {@book Fizban's Treasury of Dragons|FTD}."
+            "Kiedy uchodźcy gromadzą się w twierdzy, grasujący smok może to zauważyć i dokładniej zbadać twierdzę. Tarcza błyskawic trzyma smoka na dystans - przynajmniej na jakiś czas. Bohaterowie mogą zostać poproszeni o konfrontację ze smokiem w późniejszym terminie, a może nawet wyśledzenie go do jego legowiska. Ostateczne starcie ze smokiem może być sednem późniejszej przygody w twojej kampanii. Jeśli potrzebujesz pomocy w opracowaniu {@book dragon's lair|FTD|4}, pomysły znajdziesz w {@book Skarbiec Smoków Fizbana|FTD}."
           ]
         }
       ]
@@ -3655,7 +3655,7 @@
       "name": "Kontynuacja kampanii",
       "id": "03f",
       "entries": [
-        "Kiedy uchodźcy gromadzą się w twierdzy, grasujący smok może to zauważyć i dokładniej zbadać twierdzę. Tarcza błyskawic trzyma smoka na dystans - przynajmniej na jakiś czas. Bohaterowie mogą zostać poproszeni o konfrontację ze smokiem w późniejszym terminie, a może nawet wyśledzenie go do jego legowiska. Ostateczne starcie ze smokiem może być sednem późniejszej przygody w Twojej kampanii. Jeśli potrzebujesz pomocy w opracowaniu {@book dragon's lair|FTD|4}, pomysły znajdziesz w {@book Fizban's Treasury of Dragons|FTD}."
+        "Kiedy uchodźcy gromadzą się w twierdzy, grasujący smok może to zauważyć i dokładniej zbadać twierdzę. Tarcza błyskawic trzyma smoka na dystans - przynajmniej na jakiś czas. Bohaterowie mogą zostać poproszeni o konfrontację ze smokiem w późniejszym terminie, a może nawet wyśledzenie go do jego legowiska. Ostateczne starcie ze smokiem może być sednem późniejszej przygody w twojej kampanii. Jeśli potrzebujesz pomocy w opracowaniu {@book dragon's lair|FTD|4}, pomysły znajdziesz w {@book Skarbiec Smoków Fizbana|FTD}."
       ]
     },
     "1:041": {

@@ -45,7 +45,7 @@
               "page": 2,
               "entries": [
                 "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
-                "W przypadku przedwczesnej śmierci możesz poprosić pomocnego NPC (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
+                "W przypadku przedwczesnej śmierci możesz poprosić pomocnego BN (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
               ],
               "id": "003"
             }
@@ -61,7 +61,7 @@
             {
               "type": "list",
               "items": [
-                "Do Kleryka Yellow podchodzi tajemniczy Pan Honeycutt podczas medytacji w Klasztorze Inspiracji.",
+                "Do Kapłana Yellow podchodzi tajemniczy Pan Honeycutt podczas medytacji w Klasztorze Inspiracji.",
                 "Pan Honeycutt informuje Yellow, że szuka Szafranowego Klejnotu. Wierzy, że klejnot ukryty jest w pobliskiej świątyni.",
                 "Żółty udaje się do świątyni i znajduje tunel prowadzący do legowiska pająka.",
                 "Po rozprawieniu się z pająkiem Żółty otwiera skrzynię z zagadkami zawierającą Szafranowy Klejnot."
@@ -75,8 +75,8 @@
           "name": "Rozpoczęcie gry",
           "page": 3,
           "entries": [
-            "Daj kartę postaci (patrz \"Żółty Kleryk\" poniżej) swojemu graczowi i pozwól mu zapoznać się z Żółtym.",
-            "Wszystkie stworzenia lub NPC wyróżnione pogrubioną czcionką posiadają bloki statystyk, które są dołączane na koniec przygody wraz ze wszelkimi magicznymi przedmiotami, które postacie mogą zdobyć.",
+            "Daj kartę postaci (patrz \"Żółty Kapłan\" poniżej) swojemu graczowi i pozwól mu zapoznać się z Żółtym.",
+            "Wszystkie stworzenia lub BN wyróżnione pogrubioną czcionką posiadają bloki statystyk, które są dołączane na koniec przygody wraz ze wszelkimi magicznymi przedmiotami, które postacie mogą zdobyć.",
             "Kiedy oboje będziecie gotowi, możecie rozpocząć sesję."
           ],
           "id": "005"
@@ -86,12 +86,12 @@
           "name": "Przygoda 6: Niepewna sytuacja",
           "page": 3,
           "entries": [
-            "Kiedy gra się rozpoczyna, Kleryk Żółty znajduje się w ogrodach medytacyjnych w Klasztorze Inspiracji. Przeczytaj lub sparafrazuj następujący tekst:",
+            "Kiedy gra się rozpoczyna, Kapłan Żółty znajduje się w ogrodach medytacyjnych w Klasztorze Inspiracji. Przeczytaj lub sparafrazuj następujący tekst:",
             {
               "type": "insetReadaloud",
               "page": 3,
               "entries": [
-                "Duchowni w Klasztorze Inspiracji szukają odpowiedzi na problemy z kolorami, które mają miejsce w Harmonii. Wielu spędza dni na czytaniu grubych tomów wypełnionych starożytną wiedzą, podczas gdy inni współpracują ze społecznością, aby wzbudzić poczucie wspólnoty.",
+                "Kapłani w Klasztorze Inspiracji szukają odpowiedzi na problemy z kolorami, które mają miejsce w Harmonii. Wielu spędza dni na czytaniu grubych tomów wypełnionych starożytną wiedzą, podczas gdy inni współpracują ze społecznością, aby wzbudzić poczucie wspólnoty.",
                 "Dzisiaj siedzisz w pobliżu fontanny i zastanawiasz się nad tajemnicą utraty kolorów, kiedy widzisz pszczołę brodzącą w wodzie, która ma się utopić. Pamiętasz powiedzenie starszego z klasztoru, że należy oszczędzać wszystkie żyjące istoty, niezależnie od tego, jak małe są lub jeśli budzą strach, ponieważ taki jest porządek."
               ],
               "id": "007"
@@ -111,7 +111,7 @@
               "type": "insetReadaloud",
               "page": 3,
               "entries": [
-                "Należę do tajnego zakonu, który przysiągł chronić Harmonię. Te przerwy w wyświetlaniu kolorów są spowodowane przez nikczemną siłę, która jest nam wciąż nieznana, ale potrzebujemy Twojej pomocy, aby odzyskać przedmiot, który pomoże nam wykorzenić zło. Przedmiot nazywa się Szafranowym Klejnotem. Zaginął już jakiś czas temu, ale dzięki moim ostatnim badaniom jestem prawie pewien, gdzie się znajduje. Czy możesz pomóc nam go odzyskać?"
+                "Należę do tajnego zakonu, który przysiągł chronić Harmonię. Te przerwy w wyświetlaniu kolorów są spowodowane przez nikczemną siłę, która jest nam wciąż nieznana, ale potrzebujemy twojej pomocy, aby odzyskać przedmiot, który pomoże nam wykorzenić zło. Przedmiot nazywa się Szafranowym Klejnotem. Zaginął już jakiś czas temu, ale dzięki moim ostatnim badaniom jestem prawie pewien, gdzie się znajduje. Czy możesz pomóc nam go odzyskać?"
               ],
               "id": "009"
             },
@@ -125,7 +125,7 @@
                   "name": "Podróż przez las Darkwood",
                   "page": 4,
                   "entries": [
-                    "Podczas podróży przez Mroczną Puszczę Żółty ma szansę dostrzec lecznicze zioła, które zebrane i zaparzone w herbacie mogą działać jak lekarstwo. {@item potion of healing}. Aby znaleźć wystarczającą ilość ziół na pojedynczą dawkę herbaty, Żółty musi najpierw odnieść sukces {@dc 12} Inteligencja ({@skill Nature}) sprawdź, czy znajdziesz zioła, a następnie odnieś sukces {@dc 12} Inteligencja ({@skill Medicine}) sprawdź, czy zaparzyć z nich lek. Ziół wystarczy na jedną miksturę.",
+                    "Podczas podróży przez Mroczną Puszczę Żółty ma szansę dostrzec lecznicze zioła, które zebrane i zaparzone w herbacie mogą działać jak lekarstwo. {@item potion of healing}. Aby znaleźć wystarczającą ilość ziół na pojedynczą dawkę herbaty, Żółty musi najpierw wykonać udany test Inteligencji ({@skill Nature}) {@dc 12}, czy znajdziesz zioła, a następnie odnieś sukces w teście Inteligencji ({@skill Medicine}) {@dc 12}, czy zaparzyć z nich lek. Ziół wystarczy na jedną miksturę.",
                     "Gdy Żółty zbliża się do świątyni, zaczyna wyczuwać w powietrzu słodycz - niepowtarzalny zapach miodu."
                   ],
                   "id": "00b"
@@ -322,22 +322,22 @@
               "name": "Studnia",
               "page": 4,
               "entries": [
-                "Studnia ma głębokość 15 metrów i kończy się zbiornikiem wody słodzonej miodem. Jeśli Żółty wyśle ​​wiadro do studni i pobierze próbkę, stwierdzi, że woda jest chłodna, słodka i przyjemna do picia.",
-                "Z sukcesem {@dc 15} Inteligencja ({@skill Arcana}) sprawdź, Żółty może rozpoznać, że działa magia przywoływania.",
+                "Studnia ma głębokość 50 stóp i kończy się zbiornikiem wody słodzonej miodem. Jeśli Żółty wyśle wiadro do studni i pobierze próbkę, stwierdzi, że woda jest chłodna, słodka i przyjemna do picia.",
+                "Z sukcesem w teście Inteligencji ({@skill Arcana}) {@dc 15}, Żółty może rozpoznać, że działa magia przywoływania.",
                 {
                   "type": "entries",
                   "name": "Wejście do Studni",
                   "page": 4,
                   "entries": [
                     "Jeśli Żółty wejdzie do studni, spotka się z zastępem niezadowolonych pszczół (użyj {@creature swarm of insects} stat block), chyba że Żółty pomógł pszczołom w ogrodzie, w takim przypadku pszczoły pozwalają im przejść. Jeśli Żółty nie uratował pszczoły na początku przygody, rój nęka Żółtego, który musi z nim walczyć lub odwrócić jego uwagę. Pozwól tutaj na kreatywne rozwiązywanie problemów, na przykład budowanie gigantycznego kwiatu lub wędzenie pszczół do sennej uległości.",
-                    "Po uporaniu się z pszczołami Żółty może zejść do studni lub skorzystać z liny i wiadra i opaść na dół. Żółty musi odnieść sukces na a {@dc 12} Wytrzymałość ({@skill Athletics}) sprawdź lub wpadnij do wody słodzonej miodem. Jeśli Żółty zostanie pokryty wodą z miodem, pszczoły podążają za Żółtym przez resztę przygody, co pogarsza ich Zręczność ({@skill Stealth}) sprawdza.",
+                    "Po uporaniu się z pszczołami Żółty może zejść do studni lub skorzystać z liny i wiadra i opaść na dół. Żółty musi odnieść test Siły ({@skill Athletics}) {@dc 12} lub wpadnij do wody słodzonej miodem. Jeśli Żółty zostanie pokryty wodą z miodem, pszczoły podążają za Żółtym przez resztę przygody, co pogarsza ich Zręczność ({@skill Stealth}).",
                     "Tuż nad linią wody Żółty widzi otwór w ścianie studni - mały korytarz o szerokości 5 stóp (patrz obszar T1 na mapie poniżej).",
                     {
                       "type": "inset",
                       "name": "Notatka Mistrza Lochów: Kontrola bezpieczeństwa",
                       "page": 4,
                       "entries": [
-                        "Obszar T2 to gniazdo gigantycznego pająka. Zanim przejdziesz do następnej sceny, upewnij się, że Twój gracz nie cierpi na arachnofobię (głęboki strach przed pająkami). Jeśli twój gracz nie czuje się komfortowo w towarzystwie pająków, obszar T2 jest zamiast tego strzeżony przez szkielet, a obszar T1 jest wypełniony kośćmi zamiast pajęczyn."
+                        "Obszar T2 to gniazdo gigantycznego pająka. Zanim przejdziesz do następnej sceny, upewnij się, że twój gracz nie cierpi na arachnofobię (głęboki strach przed pająkami). Jeśli twój gracz nie czuje się komfortowo w towarzystwie pająków, obszar T2 jest zamiast tego strzeżony przez szkielet, a obszar T1 jest wypełniony kośćmi zamiast pajęczyn."
                       ],
                       "id": "010"
                     }
@@ -353,7 +353,7 @@
               "page": 4,
               "entries": [
                 "Jeśli Żółty wejdzie do wąskiego tunelu prowadzącego ze studni do obszaru T2, zobaczy, że tunel jest wypełniony coraz grubszą siecią pajęczyn przecinającą ten obszar. Aby dotrzeć do obszaru T2, Żółty musi ostrożnie przedzierać się przez sieci.",
-                "Na każde 3 metry przejścia Żółtego przez sieci, poproś go, aby wykonał {@dc 13} Kontrola zręczności. W przypadku awarii dotykają sieci, która wysyła wibracje i alerty {@creature Szikzith|NRH-AWoL} (patrz obszar T2). {@creature Szikzith|NRH-AWoL} albo czeka w zasadzce, albo schodzi do tunelu, aby zbadać sprawę. Po sukcesie Żółty ma niespodziankę."
+                "Na każde 10 stóp przejścia Żółtego przez sieci, poproś go, aby wykonał test Zręczności {@dc 13}. W przypadku awarii dotykają sieci, która wysyła wibracje i alerty {@creature Szikzith|NRH-AWoL} (patrz obszar T2). {@creature Szikzith|NRH-AWoL} albo czeka w zasadzce, albo schodzi do tunelu, aby zbadać sprawę. Po sukcesie Żółty ma niespodziankę."
               ],
               "id": "011"
             },
@@ -368,12 +368,12 @@
                   "page": 5,
                   "entries": [
                     "Pokój ten ma kształt gigantycznego ula i jest pokryty plastrami miodu i pajęczynami. Ściany są wyrzeźbione w sześciokątne wzory, które zakrzywiają się w górę, aż do kopułowego sufitu znajdującego się 40 stóp nad głową. Ze ścian zwisają duże kawałki ula, a z plastrów kapie miód.",
-                    "Na podłodze, pod gęstą matą pajęczyn, znajduje się skrzynia na wysokim na 4 metry kamiennym cokole."
+                    "Na podłodze, pod gęstą matą pajęczyn, znajduje się skrzynia na wysokim na 4 stopy kamiennym cokole."
                   ],
                   "id": "013"
                 },
                 "To jest legowisko {@creature Szikzith|NRH-AWoL}, przebudzony gigantyczny pająk-wilk. {@creature Szikzith|NRH-AWoL} jest chciwy i podstępny i upodobał sobie miód. Chce tyle miodu, ile może dostać, ale zjadła już tyle pysznego miodu, że nie ma go już w pomieszczeniu z ulem i stała się zbyt gruba, aby uciec przez mały tunel.",
-                "{@creature Szikzith|NRH-AWoL} strzeże jej legowiska, a jeśli dowie się, że Żółty chce czegoś - na przykład skrzyni - żąda, aby przynieśli jej miód. {@creature Szikzith|NRH-AWoL} nie jest zbyt mądra, więc można ją oszukać sukcesem {@dc 13} Inteligencja ({@skill Deception}) sprawdzać. {@creature Szikzith|NRH-AWoL} nie waha się również wycofać się z umowy i zażądać więcej miodu, jeśli czuje, że może zastraszyć Żółtą, aby dostała więcej. Nagradzaj tutaj swojego gracza za dobre odgrywanie ról.",
+                "{@creature Szikzith|NRH-AWoL} strzeże jej legowiska, a jeśli dowie się, że Żółty chce czegoś - na przykład skrzyni - żąda, aby przynieśli jej miód. {@creature Szikzith|NRH-AWoL} nie jest zbyt mądra, więc można ją oszukać sukcesem w teście Inteligencji ({@skill Deception}) {@dc 13}. {@creature Szikzith|NRH-AWoL} nie waha się również wycofać się z umowy i zażądać więcej miodu, jeśli czuje, że może zastraszyć Żółtą, aby dostała więcej. Nagradzaj tutaj swojego gracza za dobre odgrywanie ról.",
                 {
                   "type": "entries",
                   "entries": [
@@ -382,10 +382,10 @@
                       "name": "Zdobywanie miodu",
                       "page": 5,
                       "entries": [
-                        "Miód można znaleźć w pobliżu ruin świątyni, jednak jego zdobycie może być trudne. Żółty musi odnieść sukces na a {@dc 15} Inteligencja ({@skill Nature}) sprawdź, czy możesz zdobyć trochę miodu, unikając ataku pszczół (użyj {@creature swarm of insects} blok statystyk). Jeśli Twój gracz wymyśli sprytny plan zdobycia miodu, pozwól mu rzucić z przewagą lub automatycznie odniesie sukces. Dobre odgrywanie ról jest zawsze nagradzane!",
+                        "Miód można znaleźć w pobliżu ruin świątyni, jednak jego zdobycie może być trudne. Żółty musi wykonać udany test Inteligencji ({@skill Nature}) {@dc 15}, czy możesz zdobyć trochę miodu, unikając ataku pszczół (użyj {@creature swarm of insects} blok statystyk). Jeśli twój gracz wymyśli sprytny plan zdobycia miodu, pozwól mu rzucić z przewagą lub automatycznie odniesie sukces. Dobre odgrywanie ról jest zawsze nagradzane!",
                         "Zdobycie raz Klejnotu Szafranu {@creature Szikzith|NRH-AWoL} zostanie uporany, Żółty musi przeciąć sieci, aby odkryć zamkniętą skrzynię, pięknie ozdobioną motywami pszczół i kwiatów. Na wieczku skrzyni wypisana jest zagadka: \"Jestem grzebieniem, ale nie do włosów\".",
                         "Skrzynia ma pięć obracających się dysków na boku. Każdy dysk jest wyryty literami alfabetu i można go obracać niezależnie od pozostałych, tworząc różne kombinacje ułożenia liter. Aby otworzyć skrzynię, dyski muszą być ustawione tak, aby najwyższe litery tworzyły \"MIÓD\".",
-                        "Jeśli Twój gracz nie lubi rozwiązywać zagadek lub jest sfrustrowany, pozwól Żółtemu otworzyć skrzynię sukcesem {@dc 10} Kontrola inteligencji. Wewnątrz skrzyni znajdziesz Szafranowy Kamień."
+                        "Jeśli twój gracz nie lubi rozwiązywać zagadek lub jest sfrustrowany, pozwól Żółtemu otworzyć skrzynię sukcesem test Inteligencji {@dc 10}. Wewnątrz skrzyni znajdziesz Szafranowy Kamień."
                       ],
                       "id": "015"
                     }
@@ -401,7 +401,7 @@
               "page": 5,
               "entries": [
                 "Jeśli Żółty wróci do klasztoru, aby spotkać się z panem Honeycuttem i zgodnie z obietnicą dostarczy Szafranowy Klejnot, pan Honeycutt obficie podziękuje Żółtemu. Oferuje Żółtemu członkostwo w Lorekeeper Society i pyta, czy Żółty pomoże mu położyć kres tym, którzy \"odważą się stępić wibrującą duszę Harmonii\". Pan Honeycutt mówi, że jest już blisko odkrycia sprawców przerw w dostawie kolorów i czuje, że będzie potrzebował pomocy bohaterów, aby je powstrzymać.",
-                "Pan Honeycutt wręcza Yellowowi także długie drewniane pudełko, dziękując mu za \"dołożenie wszelkich starań w służbie miastu Harmonii\". Wewnątrz pudełka znajduje się a {@item mace of disruption}."
+                "Pan Honeycutt wręcza Yellowowi także długie drewniane pudełko, dziękując mu za \"dołożenie wszelkich starań w służbie miastu Harmonii\". Wewnątrz pudełka znajduje się {@item mace of disruption}."
               ],
               "id": "016"
             }
@@ -468,7 +468,7 @@
           "page": 2,
           "entries": [
             "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
-            "W przypadku przedwczesnej śmierci możesz poprosić pomocnego NPC (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
+            "W przypadku przedwczesnej śmierci możesz poprosić pomocnego BN (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
           ],
           "id": "003"
         }
@@ -481,7 +481,7 @@
       "page": 2,
       "entries": [
         "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
-        "W przypadku przedwczesnej śmierci możesz poprosić pomocnego NPC (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
+        "W przypadku przedwczesnej śmierci możesz poprosić pomocnego BN (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
       ],
       "id": "003"
     },
@@ -494,7 +494,7 @@
         {
           "type": "list",
           "items": [
-            "Do Kleryka Yellow podchodzi tajemniczy Pan Honeycutt podczas medytacji w Klasztorze Inspiracji.",
+            "Do Kapłana Yellow podchodzi tajemniczy Pan Honeycutt podczas medytacji w Klasztorze Inspiracji.",
             "Pan Honeycutt informuje Yellow, że szuka Szafranowego Klejnotu. Wierzy, że klejnot ukryty jest w pobliskiej świątyni.",
             "Żółty udaje się do świątyni i znajduje tunel prowadzący do legowiska pająka.",
             "Po rozprawieniu się z pająkiem Żółty otwiera skrzynię z zagadkami zawierającą Szafranowy Klejnot."
@@ -508,8 +508,8 @@
       "name": "Rozpoczęcie gry",
       "page": 3,
       "entries": [
-        "Daj kartę postaci (patrz \"Żółty Kleryk\" poniżej) swojemu graczowi i pozwól mu zapoznać się z Żółtym.",
-        "Wszystkie stworzenia lub NPC wyróżnione pogrubioną czcionką posiadają bloki statystyk, które są dołączane na koniec przygody wraz ze wszelkimi magicznymi przedmiotami, które postacie mogą zdobyć.",
+        "Daj kartę postaci (patrz \"Żółty Kapłan\" poniżej) swojemu graczowi i pozwól mu zapoznać się z Żółtym.",
+        "Wszystkie stworzenia lub BN wyróżnione pogrubioną czcionką posiadają bloki statystyk, które są dołączane na koniec przygody wraz ze wszelkimi magicznymi przedmiotami, które postacie mogą zdobyć.",
         "Kiedy oboje będziecie gotowi, możecie rozpocząć sesję."
       ],
       "id": "005"
@@ -519,12 +519,12 @@
       "name": "Przygoda 6: Niepewna sytuacja",
       "page": 3,
       "entries": [
-        "Kiedy gra się rozpoczyna, Kleryk Żółty znajduje się w ogrodach medytacyjnych w Klasztorze Inspiracji. Przeczytaj lub sparafrazuj następujący tekst:",
+        "Kiedy gra się rozpoczyna, Kapłan Żółty znajduje się w ogrodach medytacyjnych w Klasztorze Inspiracji. Przeczytaj lub sparafrazuj następujący tekst:",
         {
           "type": "insetReadaloud",
           "page": 3,
           "entries": [
-            "Duchowni w Klasztorze Inspiracji szukają odpowiedzi na problemy z kolorami, które mają miejsce w Harmonii. Wielu spędza dni na czytaniu grubych tomów wypełnionych starożytną wiedzą, podczas gdy inni współpracują ze społecznością, aby wzbudzić poczucie wspólnoty.",
+            "Kapłani w Klasztorze Inspiracji szukają odpowiedzi na problemy z kolorami, które mają miejsce w Harmonii. Wielu spędza dni na czytaniu grubych tomów wypełnionych starożytną wiedzą, podczas gdy inni współpracują ze społecznością, aby wzbudzić poczucie wspólnoty.",
             "Dzisiaj siedzisz w pobliżu fontanny i zastanawiasz się nad tajemnicą utraty kolorów, kiedy widzisz pszczołę brodzącą w wodzie, która ma się utopić. Pamiętasz powiedzenie starszego z klasztoru, że należy oszczędzać wszystkie żyjące istoty, niezależnie od tego, jak małe są lub jeśli budzą strach, ponieważ taki jest porządek."
           ],
           "id": "007"
@@ -544,7 +544,7 @@
           "type": "insetReadaloud",
           "page": 3,
           "entries": [
-            "Należę do tajnego zakonu, który przysiągł chronić Harmonię. Te przerwy w wyświetlaniu kolorów są spowodowane przez nikczemną siłę, która jest nam wciąż nieznana, ale potrzebujemy Twojej pomocy, aby odzyskać przedmiot, który pomoże nam wykorzenić zło. Przedmiot nazywa się Szafranowym Klejnotem. Zaginął już jakiś czas temu, ale dzięki moim ostatnim badaniom jestem prawie pewien, gdzie się znajduje. Czy możesz pomóc nam go odzyskać?"
+            "Należę do tajnego zakonu, który przysiągł chronić Harmonię. Te przerwy w wyświetlaniu kolorów są spowodowane przez nikczemną siłę, która jest nam wciąż nieznana, ale potrzebujemy twojej pomocy, aby odzyskać przedmiot, który pomoże nam wykorzenić zło. Przedmiot nazywa się Szafranowym Klejnotem. Zaginął już jakiś czas temu, ale dzięki moim ostatnim badaniom jestem prawie pewien, gdzie się znajduje. Czy możesz pomóc nam go odzyskać?"
           ],
           "id": "009"
         },
@@ -558,7 +558,7 @@
               "name": "Podróż przez las Darkwood",
               "page": 4,
               "entries": [
-                "Podczas podróży przez Mroczną Puszczę Żółty ma szansę dostrzec lecznicze zioła, które zebrane i zaparzone w herbacie mogą działać jak lekarstwo. {@item potion of healing}. Aby znaleźć wystarczającą ilość ziół na pojedynczą dawkę herbaty, Żółty musi najpierw odnieść sukces {@dc 12} Inteligencja ({@skill Nature}) sprawdź, czy znajdziesz zioła, a następnie odnieś sukces {@dc 12} Inteligencja ({@skill Medicine}) sprawdź, czy zaparzyć z nich lek. Ziół wystarczy na jedną miksturę.",
+                "Podczas podróży przez Mroczną Puszczę Żółty ma szansę dostrzec lecznicze zioła, które zebrane i zaparzone w herbacie mogą działać jak lekarstwo. {@item potion of healing}. Aby znaleźć wystarczającą ilość ziół na pojedynczą dawkę herbaty, Żółty musi najpierw wykonać udany test Inteligencji ({@skill Nature}) {@dc 12}, czy znajdziesz zioła, a następnie odnieś sukces w teście Inteligencji ({@skill Medicine}) {@dc 12}, czy zaparzyć z nich lek. Ziół wystarczy na jedną miksturę.",
                 "Gdy Żółty zbliża się do świątyni, zaczyna wyczuwać w powietrzu słodycz - niepowtarzalny zapach miodu."
               ],
               "id": "00b"
@@ -577,7 +577,7 @@
           "name": "Podróż przez las Darkwood",
           "page": 4,
           "entries": [
-            "Podczas podróży przez Mroczną Puszczę Żółty ma szansę dostrzec lecznicze zioła, które zebrane i zaparzone w herbacie mogą działać jak lekarstwo. {@item potion of healing}. Aby znaleźć wystarczającą ilość ziół na pojedynczą dawkę herbaty, Żółty musi najpierw odnieść sukces {@dc 12} Inteligencja ({@skill Nature}) sprawdź, czy znajdziesz zioła, a następnie odnieś sukces {@dc 12} Inteligencja ({@skill Medicine}) sprawdź, czy zaparzyć z nich lek. Ziół wystarczy na jedną miksturę.",
+            "Podczas podróży przez Mroczną Puszczę Żółty ma szansę dostrzec lecznicze zioła, które zebrane i zaparzone w herbacie mogą działać jak lekarstwo. {@item potion of healing}. Aby znaleźć wystarczającą ilość ziół na pojedynczą dawkę herbaty, Żółty musi najpierw wykonać udany test Inteligencji ({@skill Nature}) {@dc 12}, czy znajdziesz zioła, a następnie odnieś sukces w teście Inteligencji ({@skill Medicine}) {@dc 12}, czy zaparzyć z nich lek. Ziół wystarczy na jedną miksturę.",
             "Gdy Żółty zbliża się do świątyni, zaczyna wyczuwać w powietrzu słodycz - niepowtarzalny zapach miodu."
           ],
           "id": "00b"
@@ -590,7 +590,7 @@
       "name": "Podróż przez las Darkwood",
       "page": 4,
       "entries": [
-        "Podczas podróży przez Mroczną Puszczę Żółty ma szansę dostrzec lecznicze zioła, które zebrane i zaparzone w herbacie mogą działać jak lekarstwo. {@item potion of healing}. Aby znaleźć wystarczającą ilość ziół na pojedynczą dawkę herbaty, Żółty musi najpierw odnieść sukces {@dc 12} Inteligencja ({@skill Nature}) sprawdź, czy znajdziesz zioła, a następnie odnieś sukces {@dc 12} Inteligencja ({@skill Medicine}) sprawdź, czy zaparzyć z nich lek. Ziół wystarczy na jedną miksturę.",
+        "Podczas podróży przez Mroczną Puszczę Żółty ma szansę dostrzec lecznicze zioła, które zebrane i zaparzone w herbacie mogą działać jak lekarstwo. {@item potion of healing}. Aby znaleźć wystarczającą ilość ziół na pojedynczą dawkę herbaty, Żółty musi najpierw wykonać udany test Inteligencji ({@skill Nature}) {@dc 12}, czy znajdziesz zioła, a następnie odnieś sukces w teście Inteligencji ({@skill Medicine}) {@dc 12}, czy zaparzyć z nich lek. Ziół wystarczy na jedną miksturę.",
         "Gdy Żółty zbliża się do świątyni, zaczyna wyczuwać w powietrzu słodycz - niepowtarzalny zapach miodu."
       ],
       "id": "00b"
@@ -781,22 +781,22 @@
           "name": "Studnia",
           "page": 4,
           "entries": [
-            "Studnia ma głębokość 15 metrów i kończy się zbiornikiem wody słodzonej miodem. Jeśli Żółty wyśle ​​wiadro do studni i pobierze próbkę, stwierdzi, że woda jest chłodna, słodka i przyjemna do picia.",
-            "Z sukcesem {@dc 15} Inteligencja ({@skill Arcana}) sprawdź, Żółty może rozpoznać, że działa magia przywoływania.",
+            "Studnia ma głębokość 50 stóp i kończy się zbiornikiem wody słodzonej miodem. Jeśli Żółty wyśle wiadro do studni i pobierze próbkę, stwierdzi, że woda jest chłodna, słodka i przyjemna do picia.",
+            "Z sukcesem w teście Inteligencji ({@skill Arcana}) {@dc 15}, Żółty może rozpoznać, że działa magia przywoływania.",
             {
               "type": "entries",
               "name": "Wejście do Studni",
               "page": 4,
               "entries": [
                 "Jeśli Żółty wejdzie do studni, spotka się z zastępem niezadowolonych pszczół (użyj {@creature swarm of insects} stat block), chyba że Żółty pomógł pszczołom w ogrodzie, w takim przypadku pszczoły pozwalają im przejść. Jeśli Żółty nie uratował pszczoły na początku przygody, rój nęka Żółtego, który musi z nim walczyć lub odwrócić jego uwagę. Pozwól tutaj na kreatywne rozwiązywanie problemów, na przykład budowanie gigantycznego kwiatu lub wędzenie pszczół do sennej uległości.",
-                "Po uporaniu się z pszczołami Żółty może zejść do studni lub skorzystać z liny i wiadra i opaść na dół. Żółty musi odnieść sukces na a {@dc 12} Wytrzymałość ({@skill Athletics}) sprawdź lub wpadnij do wody słodzonej miodem. Jeśli Żółty zostanie pokryty wodą z miodem, pszczoły podążają za Żółtym przez resztę przygody, co pogarsza ich Zręczność ({@skill Stealth}) sprawdza.",
+                "Po uporaniu się z pszczołami Żółty może zejść do studni lub skorzystać z liny i wiadra i opaść na dół. Żółty musi odnieść test Siły ({@skill Athletics}) {@dc 12} lub wpadnij do wody słodzonej miodem. Jeśli Żółty zostanie pokryty wodą z miodem, pszczoły podążają za Żółtym przez resztę przygody, co pogarsza ich Zręczność ({@skill Stealth}).",
                 "Tuż nad linią wody Żółty widzi otwór w ścianie studni - mały korytarz o szerokości 5 stóp (patrz obszar T1 na mapie poniżej).",
                 {
                   "type": "inset",
                   "name": "Notatka Mistrza Lochów: Kontrola bezpieczeństwa",
                   "page": 4,
                   "entries": [
-                    "Obszar T2 to gniazdo gigantycznego pająka. Zanim przejdziesz do następnej sceny, upewnij się, że Twój gracz nie cierpi na arachnofobię (głęboki strach przed pająkami). Jeśli twój gracz nie czuje się komfortowo w towarzystwie pająków, obszar T2 jest zamiast tego strzeżony przez szkielet, a obszar T1 jest wypełniony kośćmi zamiast pajęczyn."
+                    "Obszar T2 to gniazdo gigantycznego pająka. Zanim przejdziesz do następnej sceny, upewnij się, że twój gracz nie cierpi na arachnofobię (głęboki strach przed pająkami). Jeśli twój gracz nie czuje się komfortowo w towarzystwie pająków, obszar T2 jest zamiast tego strzeżony przez szkielet, a obszar T1 jest wypełniony kośćmi zamiast pajęczyn."
                   ],
                   "id": "010"
                 }
@@ -812,7 +812,7 @@
           "page": 4,
           "entries": [
             "Jeśli Żółty wejdzie do wąskiego tunelu prowadzącego ze studni do obszaru T2, zobaczy, że tunel jest wypełniony coraz grubszą siecią pajęczyn przecinającą ten obszar. Aby dotrzeć do obszaru T2, Żółty musi ostrożnie przedzierać się przez sieci.",
-            "Na każde 3 metry przejścia Żółtego przez sieci, poproś go, aby wykonał {@dc 13} Kontrola zręczności. W przypadku awarii dotykają sieci, która wysyła wibracje i alerty {@creature Szikzith|NRH-AWoL} (patrz obszar T2). {@creature Szikzith|NRH-AWoL} albo czeka w zasadzce, albo schodzi do tunelu, aby zbadać sprawę. Po sukcesie Żółty ma niespodziankę."
+            "Na każde 10 stóp przejścia Żółtego przez sieci, poproś go, aby wykonał test Zręczności {@dc 13}. W przypadku awarii dotykają sieci, która wysyła wibracje i alerty {@creature Szikzith|NRH-AWoL} (patrz obszar T2). {@creature Szikzith|NRH-AWoL} albo czeka w zasadzce, albo schodzi do tunelu, aby zbadać sprawę. Po sukcesie Żółty ma niespodziankę."
           ],
           "id": "011"
         },
@@ -827,12 +827,12 @@
               "page": 5,
               "entries": [
                 "Pokój ten ma kształt gigantycznego ula i jest pokryty plastrami miodu i pajęczynami. Ściany są wyrzeźbione w sześciokątne wzory, które zakrzywiają się w górę, aż do kopułowego sufitu znajdującego się 40 stóp nad głową. Ze ścian zwisają duże kawałki ula, a z plastrów kapie miód.",
-                "Na podłodze, pod gęstą matą pajęczyn, znajduje się skrzynia na wysokim na 4 metry kamiennym cokole."
+                "Na podłodze, pod gęstą matą pajęczyn, znajduje się skrzynia na wysokim na 4 stopy kamiennym cokole."
               ],
               "id": "013"
             },
             "To jest legowisko {@creature Szikzith|NRH-AWoL}, przebudzony gigantyczny pająk-wilk. {@creature Szikzith|NRH-AWoL} jest chciwy i podstępny i upodobał sobie miód. Chce tyle miodu, ile może dostać, ale zjadła już tyle pysznego miodu, że nie ma go już w pomieszczeniu z ulem i stała się zbyt gruba, aby uciec przez mały tunel.",
-            "{@creature Szikzith|NRH-AWoL} strzeże jej legowiska, a jeśli dowie się, że Żółty chce czegoś - na przykład skrzyni - żąda, aby przynieśli jej miód. {@creature Szikzith|NRH-AWoL} nie jest zbyt mądra, więc można ją oszukać sukcesem {@dc 13} Inteligencja ({@skill Deception}) sprawdzać. {@creature Szikzith|NRH-AWoL} nie waha się również wycofać się z umowy i zażądać więcej miodu, jeśli czuje, że może zastraszyć Żółtą, aby dostała więcej. Nagradzaj tutaj swojego gracza za dobre odgrywanie ról.",
+            "{@creature Szikzith|NRH-AWoL} strzeże jej legowiska, a jeśli dowie się, że Żółty chce czegoś - na przykład skrzyni - żąda, aby przynieśli jej miód. {@creature Szikzith|NRH-AWoL} nie jest zbyt mądra, więc można ją oszukać sukcesem w teście Inteligencji ({@skill Deception}) {@dc 13}. {@creature Szikzith|NRH-AWoL} nie waha się również wycofać się z umowy i zażądać więcej miodu, jeśli czuje, że może zastraszyć Żółtą, aby dostała więcej. Nagradzaj tutaj swojego gracza za dobre odgrywanie ról.",
             {
               "type": "entries",
               "entries": [
@@ -841,10 +841,10 @@
                   "name": "Zdobywanie miodu",
                   "page": 5,
                   "entries": [
-                    "Miód można znaleźć w pobliżu ruin świątyni, jednak jego zdobycie może być trudne. Żółty musi odnieść sukces na a {@dc 15} Inteligencja ({@skill Nature}) sprawdź, czy możesz zdobyć trochę miodu, unikając ataku pszczół (użyj {@creature swarm of insects} blok statystyk). Jeśli Twój gracz wymyśli sprytny plan zdobycia miodu, pozwól mu rzucić z przewagą lub automatycznie odniesie sukces. Dobre odgrywanie ról jest zawsze nagradzane!",
+                    "Miód można znaleźć w pobliżu ruin świątyni, jednak jego zdobycie może być trudne. Żółty musi wykonać udany test Inteligencji ({@skill Nature}) {@dc 15}, czy możesz zdobyć trochę miodu, unikając ataku pszczół (użyj {@creature swarm of insects} blok statystyk). Jeśli twój gracz wymyśli sprytny plan zdobycia miodu, pozwól mu rzucić z przewagą lub automatycznie odniesie sukces. Dobre odgrywanie ról jest zawsze nagradzane!",
                     "Zdobycie raz Klejnotu Szafranu {@creature Szikzith|NRH-AWoL} zostanie uporany, Żółty musi przeciąć sieci, aby odkryć zamkniętą skrzynię, pięknie ozdobioną motywami pszczół i kwiatów. Na wieczku skrzyni wypisana jest zagadka: \"Jestem grzebieniem, ale nie do włosów\".",
                     "Skrzynia ma pięć obracających się dysków na boku. Każdy dysk jest wyryty literami alfabetu i można go obracać niezależnie od pozostałych, tworząc różne kombinacje ułożenia liter. Aby otworzyć skrzynię, dyski muszą być ustawione tak, aby najwyższe litery tworzyły \"MIÓD\".",
-                    "Jeśli Twój gracz nie lubi rozwiązywać zagadek lub jest sfrustrowany, pozwól Żółtemu otworzyć skrzynię sukcesem {@dc 10} Kontrola inteligencji. Wewnątrz skrzyni znajdziesz Szafranowy Kamień."
+                    "Jeśli twój gracz nie lubi rozwiązywać zagadek lub jest sfrustrowany, pozwól Żółtemu otworzyć skrzynię sukcesem test Inteligencji {@dc 10}. Wewnątrz skrzyni znajdziesz Szafranowy Kamień."
                   ],
                   "id": "015"
                 }
@@ -860,7 +860,7 @@
           "page": 5,
           "entries": [
             "Jeśli Żółty wróci do klasztoru, aby spotkać się z panem Honeycuttem i zgodnie z obietnicą dostarczy Szafranowy Klejnot, pan Honeycutt obficie podziękuje Żółtemu. Oferuje Żółtemu członkostwo w Lorekeeper Society i pyta, czy Żółty pomoże mu położyć kres tym, którzy \"odważą się stępić wibrującą duszę Harmonii\". Pan Honeycutt mówi, że jest już blisko odkrycia sprawców przerw w dostawie kolorów i czuje, że będzie potrzebował pomocy bohaterów, aby je powstrzymać.",
-            "Pan Honeycutt wręcza Yellowowi także długie drewniane pudełko, dziękując mu za \"dołożenie wszelkich starań w służbie miastu Harmonii\". Wewnątrz pudełka znajduje się a {@item mace of disruption}."
+            "Pan Honeycutt wręcza Yellowowi także długie drewniane pudełko, dziękując mu za \"dołożenie wszelkich starań w służbie miastu Harmonii\". Wewnątrz pudełka znajduje się {@item mace of disruption}."
           ],
           "id": "016"
         }
@@ -872,22 +872,22 @@
       "name": "Studnia",
       "page": 4,
       "entries": [
-        "Studnia ma głębokość 15 metrów i kończy się zbiornikiem wody słodzonej miodem. Jeśli Żółty wyśle ​​wiadro do studni i pobierze próbkę, stwierdzi, że woda jest chłodna, słodka i przyjemna do picia.",
-        "Z sukcesem {@dc 15} Inteligencja ({@skill Arcana}) sprawdź, Żółty może rozpoznać, że działa magia przywoływania.",
+        "Studnia ma głębokość 50 stóp i kończy się zbiornikiem wody słodzonej miodem. Jeśli Żółty wyśle wiadro do studni i pobierze próbkę, stwierdzi, że woda jest chłodna, słodka i przyjemna do picia.",
+        "Z sukcesem w teście Inteligencji ({@skill Arcana}) {@dc 15}, Żółty może rozpoznać, że działa magia przywoływania.",
         {
           "type": "entries",
           "name": "Wejście do Studni",
           "page": 4,
           "entries": [
             "Jeśli Żółty wejdzie do studni, spotka się z zastępem niezadowolonych pszczół (użyj {@creature swarm of insects} stat block), chyba że Żółty pomógł pszczołom w ogrodzie, w takim przypadku pszczoły pozwalają im przejść. Jeśli Żółty nie uratował pszczoły na początku przygody, rój nęka Żółtego, który musi z nim walczyć lub odwrócić jego uwagę. Pozwól tutaj na kreatywne rozwiązywanie problemów, na przykład budowanie gigantycznego kwiatu lub wędzenie pszczół do sennej uległości.",
-            "Po uporaniu się z pszczołami Żółty może zejść do studni lub skorzystać z liny i wiadra i opaść na dół. Żółty musi odnieść sukces na a {@dc 12} Wytrzymałość ({@skill Athletics}) sprawdź lub wpadnij do wody słodzonej miodem. Jeśli Żółty zostanie pokryty wodą z miodem, pszczoły podążają za Żółtym przez resztę przygody, co pogarsza ich Zręczność ({@skill Stealth}) sprawdza.",
+            "Po uporaniu się z pszczołami Żółty może zejść do studni lub skorzystać z liny i wiadra i opaść na dół. Żółty musi odnieść test Siły ({@skill Athletics}) {@dc 12} lub wpadnij do wody słodzonej miodem. Jeśli Żółty zostanie pokryty wodą z miodem, pszczoły podążają za Żółtym przez resztę przygody, co pogarsza ich Zręczność ({@skill Stealth}).",
             "Tuż nad linią wody Żółty widzi otwór w ścianie studni - mały korytarz o szerokości 5 stóp (patrz obszar T1 na mapie poniżej).",
             {
               "type": "inset",
               "name": "Notatka Mistrza Lochów: Kontrola bezpieczeństwa",
               "page": 4,
               "entries": [
-                "Obszar T2 to gniazdo gigantycznego pająka. Zanim przejdziesz do następnej sceny, upewnij się, że Twój gracz nie cierpi na arachnofobię (głęboki strach przed pająkami). Jeśli twój gracz nie czuje się komfortowo w towarzystwie pająków, obszar T2 jest zamiast tego strzeżony przez szkielet, a obszar T1 jest wypełniony kośćmi zamiast pajęczyn."
+                "Obszar T2 to gniazdo gigantycznego pająka. Zanim przejdziesz do następnej sceny, upewnij się, że twój gracz nie cierpi na arachnofobię (głęboki strach przed pająkami). Jeśli twój gracz nie czuje się komfortowo w towarzystwie pająków, obszar T2 jest zamiast tego strzeżony przez szkielet, a obszar T1 jest wypełniony kośćmi zamiast pajęczyn."
               ],
               "id": "010"
             }
@@ -903,14 +903,14 @@
       "page": 4,
       "entries": [
         "Jeśli Żółty wejdzie do studni, spotka się z zastępem niezadowolonych pszczół (użyj {@creature swarm of insects} stat block), chyba że Żółty pomógł pszczołom w ogrodzie, w takim przypadku pszczoły pozwalają im przejść. Jeśli Żółty nie uratował pszczoły na początku przygody, rój nęka Żółtego, który musi z nim walczyć lub odwrócić jego uwagę. Pozwól tutaj na kreatywne rozwiązywanie problemów, na przykład budowanie gigantycznego kwiatu lub wędzenie pszczół do sennej uległości.",
-        "Po uporaniu się z pszczołami Żółty może zejść do studni lub skorzystać z liny i wiadra i opaść na dół. Żółty musi odnieść sukces na a {@dc 12} Wytrzymałość ({@skill Athletics}) sprawdź lub wpadnij do wody słodzonej miodem. Jeśli Żółty zostanie pokryty wodą z miodem, pszczoły podążają za Żółtym przez resztę przygody, co pogarsza ich Zręczność ({@skill Stealth}) sprawdza.",
+        "Po uporaniu się z pszczołami Żółty może zejść do studni lub skorzystać z liny i wiadra i opaść na dół. Żółty musi odnieść test Siły ({@skill Athletics}) {@dc 12} lub wpadnij do wody słodzonej miodem. Jeśli Żółty zostanie pokryty wodą z miodem, pszczoły podążają za Żółtym przez resztę przygody, co pogarsza ich Zręczność ({@skill Stealth}).",
         "Tuż nad linią wody Żółty widzi otwór w ścianie studni - mały korytarz o szerokości 5 stóp (patrz obszar T1 na mapie poniżej).",
         {
           "type": "inset",
           "name": "Notatka Mistrza Lochów: Kontrola bezpieczeństwa",
           "page": 4,
           "entries": [
-            "Obszar T2 to gniazdo gigantycznego pająka. Zanim przejdziesz do następnej sceny, upewnij się, że Twój gracz nie cierpi na arachnofobię (głęboki strach przed pająkami). Jeśli twój gracz nie czuje się komfortowo w towarzystwie pająków, obszar T2 jest zamiast tego strzeżony przez szkielet, a obszar T1 jest wypełniony kośćmi zamiast pajęczyn."
+            "Obszar T2 to gniazdo gigantycznego pająka. Zanim przejdziesz do następnej sceny, upewnij się, że twój gracz nie cierpi na arachnofobię (głęboki strach przed pająkami). Jeśli twój gracz nie czuje się komfortowo w towarzystwie pająków, obszar T2 jest zamiast tego strzeżony przez szkielet, a obszar T1 jest wypełniony kośćmi zamiast pajęczyn."
           ],
           "id": "010"
         }
@@ -923,7 +923,7 @@
       "page": 4,
       "entries": [
         "Jeśli Żółty wejdzie do wąskiego tunelu prowadzącego ze studni do obszaru T2, zobaczy, że tunel jest wypełniony coraz grubszą siecią pajęczyn przecinającą ten obszar. Aby dotrzeć do obszaru T2, Żółty musi ostrożnie przedzierać się przez sieci.",
-        "Na każde 3 metry przejścia Żółtego przez sieci, poproś go, aby wykonał {@dc 13} Kontrola zręczności. W przypadku awarii dotykają sieci, która wysyła wibracje i alerty {@creature Szikzith|NRH-AWoL} (patrz obszar T2). {@creature Szikzith|NRH-AWoL} albo czeka w zasadzce, albo schodzi do tunelu, aby zbadać sprawę. Po sukcesie Żółty ma niespodziankę."
+        "Na każde 10 stóp przejścia Żółtego przez sieci, poproś go, aby wykonał test Zręczności {@dc 13}. W przypadku awarii dotykają sieci, która wysyła wibracje i alerty {@creature Szikzith|NRH-AWoL} (patrz obszar T2). {@creature Szikzith|NRH-AWoL} albo czeka w zasadzce, albo schodzi do tunelu, aby zbadać sprawę. Po sukcesie Żółty ma niespodziankę."
       ],
       "id": "011"
     },
@@ -938,12 +938,12 @@
           "page": 5,
           "entries": [
             "Pokój ten ma kształt gigantycznego ula i jest pokryty plastrami miodu i pajęczynami. Ściany są wyrzeźbione w sześciokątne wzory, które zakrzywiają się w górę, aż do kopułowego sufitu znajdującego się 40 stóp nad głową. Ze ścian zwisają duże kawałki ula, a z plastrów kapie miód.",
-            "Na podłodze, pod gęstą matą pajęczyn, znajduje się skrzynia na wysokim na 4 metry kamiennym cokole."
+            "Na podłodze, pod gęstą matą pajęczyn, znajduje się skrzynia na wysokim na 4 stopy kamiennym cokole."
           ],
           "id": "013"
         },
         "To jest legowisko {@creature Szikzith|NRH-AWoL}, przebudzony gigantyczny pająk-wilk. {@creature Szikzith|NRH-AWoL} jest chciwy i podstępny i upodobał sobie miód. Chce tyle miodu, ile może dostać, ale zjadła już tyle pysznego miodu, że nie ma go już w pomieszczeniu z ulem i stała się zbyt gruba, aby uciec przez mały tunel.",
-        "{@creature Szikzith|NRH-AWoL} strzeże jej legowiska, a jeśli dowie się, że Żółty chce czegoś - na przykład skrzyni - żąda, aby przynieśli jej miód. {@creature Szikzith|NRH-AWoL} nie jest zbyt mądra, więc można ją oszukać sukcesem {@dc 13} Inteligencja ({@skill Deception}) sprawdzać. {@creature Szikzith|NRH-AWoL} nie waha się również wycofać się z umowy i zażądać więcej miodu, jeśli czuje, że może zastraszyć Żółtą, aby dostała więcej. Nagradzaj tutaj swojego gracza za dobre odgrywanie ról.",
+        "{@creature Szikzith|NRH-AWoL} strzeże jej legowiska, a jeśli dowie się, że Żółty chce czegoś - na przykład skrzyni - żąda, aby przynieśli jej miód. {@creature Szikzith|NRH-AWoL} nie jest zbyt mądra, więc można ją oszukać sukcesem w teście Inteligencji ({@skill Deception}) {@dc 13}. {@creature Szikzith|NRH-AWoL} nie waha się również wycofać się z umowy i zażądać więcej miodu, jeśli czuje, że może zastraszyć Żółtą, aby dostała więcej. Nagradzaj tutaj swojego gracza za dobre odgrywanie ról.",
         {
           "type": "entries",
           "entries": [
@@ -952,10 +952,10 @@
               "name": "Zdobywanie miodu",
               "page": 5,
               "entries": [
-                "Miód można znaleźć w pobliżu ruin świątyni, jednak jego zdobycie może być trudne. Żółty musi odnieść sukces na a {@dc 15} Inteligencja ({@skill Nature}) sprawdź, czy możesz zdobyć trochę miodu, unikając ataku pszczół (użyj {@creature swarm of insects} blok statystyk). Jeśli Twój gracz wymyśli sprytny plan zdobycia miodu, pozwól mu rzucić z przewagą lub automatycznie odniesie sukces. Dobre odgrywanie ról jest zawsze nagradzane!",
+                "Miód można znaleźć w pobliżu ruin świątyni, jednak jego zdobycie może być trudne. Żółty musi wykonać udany test Inteligencji ({@skill Nature}) {@dc 15}, czy możesz zdobyć trochę miodu, unikając ataku pszczół (użyj {@creature swarm of insects} blok statystyk). Jeśli twój gracz wymyśli sprytny plan zdobycia miodu, pozwól mu rzucić z przewagą lub automatycznie odniesie sukces. Dobre odgrywanie ról jest zawsze nagradzane!",
                 "Zdobycie raz Klejnotu Szafranu {@creature Szikzith|NRH-AWoL} zostanie uporany, Żółty musi przeciąć sieci, aby odkryć zamkniętą skrzynię, pięknie ozdobioną motywami pszczół i kwiatów. Na wieczku skrzyni wypisana jest zagadka: \"Jestem grzebieniem, ale nie do włosów\".",
                 "Skrzynia ma pięć obracających się dysków na boku. Każdy dysk jest wyryty literami alfabetu i można go obracać niezależnie od pozostałych, tworząc różne kombinacje ułożenia liter. Aby otworzyć skrzynię, dyski muszą być ustawione tak, aby najwyższe litery tworzyły \"MIÓD\".",
-                "Jeśli Twój gracz nie lubi rozwiązywać zagadek lub jest sfrustrowany, pozwól Żółtemu otworzyć skrzynię sukcesem {@dc 10} Kontrola inteligencji. Wewnątrz skrzyni znajdziesz Szafranowy Kamień."
+                "Jeśli twój gracz nie lubi rozwiązywać zagadek lub jest sfrustrowany, pozwól Żółtemu otworzyć skrzynię sukcesem test Inteligencji {@dc 10}. Wewnątrz skrzyni znajdziesz Szafranowy Kamień."
               ],
               "id": "015"
             }
@@ -973,10 +973,10 @@
           "name": "Zdobywanie miodu",
           "page": 5,
           "entries": [
-            "Miód można znaleźć w pobliżu ruin świątyni, jednak jego zdobycie może być trudne. Żółty musi odnieść sukces na a {@dc 15} Inteligencja ({@skill Nature}) sprawdź, czy możesz zdobyć trochę miodu, unikając ataku pszczół (użyj {@creature swarm of insects} blok statystyk). Jeśli Twój gracz wymyśli sprytny plan zdobycia miodu, pozwól mu rzucić z przewagą lub automatycznie odniesie sukces. Dobre odgrywanie ról jest zawsze nagradzane!",
+            "Miód można znaleźć w pobliżu ruin świątyni, jednak jego zdobycie może być trudne. Żółty musi wykonać udany test Inteligencji ({@skill Nature}) {@dc 15}, czy możesz zdobyć trochę miodu, unikając ataku pszczół (użyj {@creature swarm of insects} blok statystyk). Jeśli twój gracz wymyśli sprytny plan zdobycia miodu, pozwól mu rzucić z przewagą lub automatycznie odniesie sukces. Dobre odgrywanie ról jest zawsze nagradzane!",
             "Zdobycie raz Klejnotu Szafranu {@creature Szikzith|NRH-AWoL} zostanie uporany, Żółty musi przeciąć sieci, aby odkryć zamkniętą skrzynię, pięknie ozdobioną motywami pszczół i kwiatów. Na wieczku skrzyni wypisana jest zagadka: \"Jestem grzebieniem, ale nie do włosów\".",
             "Skrzynia ma pięć obracających się dysków na boku. Każdy dysk jest wyryty literami alfabetu i można go obracać niezależnie od pozostałych, tworząc różne kombinacje ułożenia liter. Aby otworzyć skrzynię, dyski muszą być ustawione tak, aby najwyższe litery tworzyły \"MIÓD\".",
-            "Jeśli Twój gracz nie lubi rozwiązywać zagadek lub jest sfrustrowany, pozwól Żółtemu otworzyć skrzynię sukcesem {@dc 10} Kontrola inteligencji. Wewnątrz skrzyni znajdziesz Szafranowy Kamień."
+            "Jeśli twój gracz nie lubi rozwiązywać zagadek lub jest sfrustrowany, pozwól Żółtemu otworzyć skrzynię sukcesem test Inteligencji {@dc 10}. Wewnątrz skrzyni znajdziesz Szafranowy Kamień."
           ],
           "id": "015"
         }
@@ -988,10 +988,10 @@
       "name": "Zdobywanie miodu",
       "page": 5,
       "entries": [
-        "Miód można znaleźć w pobliżu ruin świątyni, jednak jego zdobycie może być trudne. Żółty musi odnieść sukces na a {@dc 15} Inteligencja ({@skill Nature}) sprawdź, czy możesz zdobyć trochę miodu, unikając ataku pszczół (użyj {@creature swarm of insects} blok statystyk). Jeśli Twój gracz wymyśli sprytny plan zdobycia miodu, pozwól mu rzucić z przewagą lub automatycznie odniesie sukces. Dobre odgrywanie ról jest zawsze nagradzane!",
+        "Miód można znaleźć w pobliżu ruin świątyni, jednak jego zdobycie może być trudne. Żółty musi wykonać udany test Inteligencji ({@skill Nature}) {@dc 15}, czy możesz zdobyć trochę miodu, unikając ataku pszczół (użyj {@creature swarm of insects} blok statystyk). Jeśli twój gracz wymyśli sprytny plan zdobycia miodu, pozwól mu rzucić z przewagą lub automatycznie odniesie sukces. Dobre odgrywanie ról jest zawsze nagradzane!",
         "Zdobycie raz Klejnotu Szafranu {@creature Szikzith|NRH-AWoL} zostanie uporany, Żółty musi przeciąć sieci, aby odkryć zamkniętą skrzynię, pięknie ozdobioną motywami pszczół i kwiatów. Na wieczku skrzyni wypisana jest zagadka: \"Jestem grzebieniem, ale nie do włosów\".",
         "Skrzynia ma pięć obracających się dysków na boku. Każdy dysk jest wyryty literami alfabetu i można go obracać niezależnie od pozostałych, tworząc różne kombinacje ułożenia liter. Aby otworzyć skrzynię, dyski muszą być ustawione tak, aby najwyższe litery tworzyły \"MIÓD\".",
-        "Jeśli Twój gracz nie lubi rozwiązywać zagadek lub jest sfrustrowany, pozwól Żółtemu otworzyć skrzynię sukcesem {@dc 10} Kontrola inteligencji. Wewnątrz skrzyni znajdziesz Szafranowy Kamień."
+        "Jeśli twój gracz nie lubi rozwiązywać zagadek lub jest sfrustrowany, pozwól Żółtemu otworzyć skrzynię sukcesem test Inteligencji {@dc 10}. Wewnątrz skrzyni znajdziesz Szafranowy Kamień."
       ],
       "id": "015"
     },
@@ -1001,7 +1001,7 @@
       "page": 5,
       "entries": [
         "Jeśli Żółty wróci do klasztoru, aby spotkać się z panem Honeycuttem i zgodnie z obietnicą dostarczy Szafranowy Klejnot, pan Honeycutt obficie podziękuje Żółtemu. Oferuje Żółtemu członkostwo w Lorekeeper Society i pyta, czy Żółty pomoże mu położyć kres tym, którzy \"odważą się stępić wibrującą duszę Harmonii\". Pan Honeycutt mówi, że jest już blisko odkrycia sprawców przerw w dostawie kolorów i czuje, że będzie potrzebował pomocy bohaterów, aby je powstrzymać.",
-        "Pan Honeycutt wręcza Yellowowi także długie drewniane pudełko, dziękując mu za \"dołożenie wszelkich starań w służbie miastu Harmonii\". Wewnątrz pudełka znajduje się a {@item mace of disruption}."
+        "Pan Honeycutt wręcza Yellowowi także długie drewniane pudełko, dziękując mu za \"dołożenie wszelkich starań w służbie miastu Harmonii\". Wewnątrz pudełka znajduje się {@item mace of disruption}."
       ],
       "id": "016"
     },

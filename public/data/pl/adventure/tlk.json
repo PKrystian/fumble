@@ -109,7 +109,7 @@
                     },
                     "Gregor jest górnikiem i bukmacherem. On i jego gang przyjmują zakłady od miejscowych na niemal wszystko. Obecnie przygotowuje się do dania przykładu Gnatorowi Gnimmcapowi za to, że nie spłacił swoich długów, karmiąc palcami Gnatora swojego jaszczurczego bandytę.",
                     "Gang Gregora składa się z niego samego, samca jaszczurów o imieniu Tooth i barbarzyńskiej kobiety-goliata o imieniu Cat Keeper. Ząb może odwrócić uwagę od smacznych mięs. Opiekun kotów ma słabość do kotów. W przeciwnym razie są brutalami, którzy zrobią wszystko, o co poprosi ich Gregor. Gregor marzy o byciu częścią prawdziwego gangu, takiego jak Zhentarim.",
-                    "Skorzystaj z {@creature bandit captain} I {@creature bandit} statystyki znalezione w Księdze Potworów Gregora i jego gangu."
+                    "Skorzystaj z {@creature bandit captain} i {@creature bandit} statystyki znalezione w Księdze Potworów Gregora i jego gangu."
                   ],
                   "id": "009"
                 }
@@ -204,7 +204,7 @@
                       "width": 629,
                       "height": 678
                     },
-                    "Celest nie chce rozmawiać z ojcem i większość czasu spędza w swoim pokoju płacząc. Desperacko pragnie ucieczki i będzie targować się z graczami, jeśli będzie przekonana, że ​​jej pomogą.",
+                    "Celest nie chce rozmawiać z ojcem i większość czasu spędza w swoim pokoju płacząc. Desperacko pragnie ucieczki i będzie targować się z graczami, jeśli będzie przekonana, że jej pomogą.",
                     "Celeste jest przybraną córką Czarodzieja Weirdinga. Pragnie opuścić dwór i wioskę, aby samotnie zwiedzać świat. Jej marzeniem jest odwiedzenie wspaniałego miasta Waterdeep ze swoim chłopakiem Dickym Whitem. Trzy noce temu Dicky pomógł jej uciec przez okno, ale złapał ich ojciec. Od tamtej pory nie widziała Dicky'ego i martwi się, że ojciec go wystraszył. Nie może sama uciec, bo {@creature kamadan|ToA}",
                     "włócząc się po terenie. Celest cierpi również na chroniczne bóle głowy w wyniku eksperymentów, które przeprowadza na niej jej ojciec. Celest nie jest świadoma przeprowadzonych eksperymentów, ma jedynie przeczucie {@dc 15} widać, że Celest nosi perukę. Jeśli usunie się perukę, na jej głowie widoczne będą blizny w tajemniczy wzór.",
                     "W przeciwieństwie do wielu innych eksperymentów, Czarodziej Weirding próbował zmienić mózg swojej córki, aby stać się potężnym psionikiem.",
@@ -371,7 +371,7 @@
           "type": "section",
           "name": "Dwór Dziwaków",
           "entries": [
-            "Dwór Weirding to duży, trzypiętrowy kamienny dwór położony na wzgórzu w pobliżu tylnej części wioski. Dwór otacza kamienny mur o wysokości 3 metrów. Jedynym wejściem przez ścianę jest duża żelazna brama. Strzeże go czterech humanoidalnych strażników. Kamienne ściany pokryte są winoroślą o jasnożółtych kwiatach, które świecą w ciemności.",
+            "Dwór Weirding to duży, trzypiętrowy kamienny dwór położony na wzgórzu w pobliżu tylnej części wioski. Dwór otacza kamienny mur o wysokości 10 stóp. Jedynym wejściem przez ścianę jest duża żelazna brama. Strzeże go czterech humanoidalnych strażników. Kamienne ściany pokryte są winoroślą o jasnożółtych kwiatach, które świecą w ciemności.",
             {
               "type": "entries",
               "entries": [
@@ -412,7 +412,7 @@
               "entries": [
                 "Główne wejście do dworku to duże dwuskrzydłowe drzwi wykonane z litego drewna. Wieczorem i nocą są zamykane na klucz. Drzwi można wyważyć, wykonując test Siły {@dc 18}. Zamek można otworzyć za pomocą {@skill Sleight of Hand} sprawdzić {@dc 17}. Wejście przez Drzwi wejściowe prowadzi do Foyer.",
                 "Drzwi do piwnic znajdują się na tyłach dworu i prowadzą do piwnicy znajdującej się pod dworem. Kontrola wytrzymałości {@dc 16} może je rozbić. {@skill Sleight of Hand} {@dc 13} sprawdź, wybierzesz zamek. Drzwi do piwnicy prowadzą do Piwnicy.",
-                "W rezydencji widać okna do różnych pomieszczeń. Większość z nich zabezpieczona jest żelaznymi kratami. Kraty żelazne są mocowane bezpośrednio do żelaznej ramy okna i nie można ich otworzyć ani zdjąć bez użycia siły (lub piły do ​​metalu). A {@dc 24} Aby usunąć żelazne kraty okienne, wymagana jest kontrola wytrzymałości. Żelazne kraty w jednym oknie są uchylone i prowadzą do Pokoju Celest Weirding."
+                "W rezydencji widać okna do różnych pomieszczeń. Większość z nich zabezpieczona jest żelaznymi kratami. Kraty żelazne są mocowane bezpośrednio do żelaznej ramy okna i nie można ich otworzyć ani zdjąć bez użycia siły (lub piły do metalu). A {@dc 24} aby usunąć żelazne kraty okienne, wymagana jest kontrola wytrzymałości. Żelazne kraty w jednym oknie są uchylone i prowadzą do Pokoju Celest Weirding."
               ],
               "id": "021"
             }
@@ -452,7 +452,7 @@
                   "name": "Sala Zachodnia - umywalnia",
                   "page": 7,
                   "entries": [
-                    "Mały pokój wyłożony kafelkami. Mały cokół wypełniony wodą. Lustro. Zaczarowana porcelanowa toaleta/bidet. Wszystko, co wpadnie do miski, zostaje przesunięte w inną płaszczyznę."
+                    "Mały pokój wyłożony kafelkami. Mały cokół wypełniony wodą. Lustro. Zaczarowana porcelanowa toaleta/bidet. Wszystko, co wpadnie do miski, zostaje przesunięte w inny plan."
                   ],
                   "id": "026"
                 },
@@ -531,7 +531,7 @@
                   "name": "Sala Wschodnia - umywalnia",
                   "page": 7,
                   "entries": [
-                    "Mały pokój wyłożony kafelkami. Mały cokół wypełniony wodą. Lustro. Zaczarowana miedziana wanna, która podgrzewa wodę w środku. Zaczarowana porcelanowa toaleta/bidet. Wszystko, co wpadnie do miski, zostaje przesunięte w inną płaszczyznę."
+                    "Mały pokój wyłożony kafelkami. Mały cokół wypełniony wodą. Lustro. Zaczarowana miedziana wanna, która podgrzewa wodę w środku. Zaczarowana porcelanowa toaleta/bidet. Wszystko, co wpadnie do miski, zostaje przesunięte w inny plan."
                   ],
                   "id": "02f"
                 },
@@ -575,7 +575,7 @@
                   "name": "Sala Galerii",
                   "page": 7,
                   "entries": [
-                    "Duże, przypominające życie obrazy wypełniają salę. Każdy przedstawia inne potwory. Obrazy przedstawiają: ślimaka cepowego, girallona, ​​chuula, płomiennej czaszki i minotaura.",
+                    "Duże, przypominające życie obrazy wypełniają salę. Każdy przedstawia inne potwory. Obrazy przedstawiają: ślimaka cepowego, girallona, chuula, płomiennej czaszki i minotaura.",
                     "Obrazy są magiczne i działają jako system bezpieczeństwa ostatniej szansy. Dziwny Czarodziej może wywołać, że obrazy uwolnią potwory według własnego uznania. Jeśli rama obrazu ulegnie uszkodzeniu lub rozproszeniu, jego zawartość zostanie uwolniona. Drzwi wzdłuż korytarza Galerii prowadzą do Laboratorium Studiów Czarodziejów, Pokoju Celest, Pokoju Dziwaków i Biblioteki Studiów Czarodziejów."
                   ],
                   "id": "034"
@@ -585,7 +585,7 @@
                   "name": "Laboratorium badawcze czarodziejów",
                   "page": 7,
                   "entries": [
-                    "Całkowicie kamienne pomieszczenie z odpływem pośrodku. Na ścianach walają się różne ciała. Ich skóra złuszcza się, odsłaniając warstwy mięśni, narządów i kości. Każdy skrupulatnie oznakowany. Głowa każdego ciała ma mały okrągły otwór umieszczony w górnej części czaszki. Ciała obejmują: bugbeara, goblina, mężczyznę i łupieżcę umysłów. Z mężczyzny nadal kapie krew. Półka wypełniona narządami w słoikach. Na jednej z półek znajduje się fomoriańskie oko, które przeklina każdego, kogo zobaczy, za pomocą \"Złego Oka\" (opis Złego Oka można znaleźć w {@creature fomorian} wpis w Księdze Potworów)."
+                    "Całkowicie kamienne pomieszczenie z odpływem pośrodku. Na ścianach walają się różne ciała. Ich skóra złuszcza się, odsłaniając warstwy mięśni, narządów i kości. Każdy skrupulatnie oznakowany. Głowa każdego ciała ma mały okrągły otwór umieszczony w górnej części czaszki. Ciała obejmują: straszaka, goblina, mężczyznę i łupieżcę umysłów. Z mężczyzny nadal kapie krew. Półka wypełniona narządami w słoikach. Na jednej z półek znajduje się fomoriańskie oko, które przeklina każdego, kogo zobaczy, za pomocą \"Złego Oka\" (opis Złego Oka można znaleźć w {@creature fomorian} wpis w Księdze Potworów)."
                   ],
                   "id": "035"
                 },
@@ -594,7 +594,7 @@
                   "name": "Pokój Celest",
                   "page": 7,
                   "entries": [
-                    "Celest Weirding płacze w pokoju, zdenerwowana, że ​​jej ojciec nie pozwala jej odejść i trzyma ją uwięzioną w Village Weirding. Okno pokoju Celest ma wygięte do przodu żelazne kraty po poprzedniej próbie ucieczki."
+                    "Celest Weirding płacze w pokoju, zdenerwowana, że jej ojciec nie pozwala jej odejść i trzyma ją uwięzioną w Village Weirding. Okno pokoju Celest ma wygięte do przodu żelazne kraty po poprzedniej próbie ucieczki."
                   ],
                   "id": "036"
                 },
@@ -886,7 +886,7 @@
                 },
                 "Gregor jest górnikiem i bukmacherem. On i jego gang przyjmują zakłady od miejscowych na niemal wszystko. Obecnie przygotowuje się do dania przykładu Gnatorowi Gnimmcapowi za to, że nie spłacił swoich długów, karmiąc palcami Gnatora swojego jaszczurczego bandytę.",
                 "Gang Gregora składa się z niego samego, samca jaszczurów o imieniu Tooth i barbarzyńskiej kobiety-goliata o imieniu Cat Keeper. Ząb może odwrócić uwagę od smacznych mięs. Opiekun kotów ma słabość do kotów. W przeciwnym razie są brutalami, którzy zrobią wszystko, o co poprosi ich Gregor. Gregor marzy o byciu częścią prawdziwego gangu, takiego jak Zhentarim.",
-                "Skorzystaj z {@creature bandit captain} I {@creature bandit} statystyki znalezione w Księdze Potworów Gregora i jego gangu."
+                "Skorzystaj z {@creature bandit captain} i {@creature bandit} statystyki znalezione w Księdze Potworów Gregora i jego gangu."
               ],
               "id": "009"
             }
@@ -915,7 +915,7 @@
             },
             "Gregor jest górnikiem i bukmacherem. On i jego gang przyjmują zakłady od miejscowych na niemal wszystko. Obecnie przygotowuje się do dania przykładu Gnatorowi Gnimmcapowi za to, że nie spłacił swoich długów, karmiąc palcami Gnatora swojego jaszczurczego bandytę.",
             "Gang Gregora składa się z niego samego, samca jaszczurów o imieniu Tooth i barbarzyńskiej kobiety-goliata o imieniu Cat Keeper. Ząb może odwrócić uwagę od smacznych mięs. Opiekun kotów ma słabość do kotów. W przeciwnym razie są brutalami, którzy zrobią wszystko, o co poprosi ich Gregor. Gregor marzy o byciu częścią prawdziwego gangu, takiego jak Zhentarim.",
-            "Skorzystaj z {@creature bandit captain} I {@creature bandit} statystyki znalezione w Księdze Potworów Gregora i jego gangu."
+            "Skorzystaj z {@creature bandit captain} i {@creature bandit} statystyki znalezione w Księdze Potworów Gregora i jego gangu."
           ],
           "id": "009"
         }
@@ -938,7 +938,7 @@
         },
         "Gregor jest górnikiem i bukmacherem. On i jego gang przyjmują zakłady od miejscowych na niemal wszystko. Obecnie przygotowuje się do dania przykładu Gnatorowi Gnimmcapowi za to, że nie spłacił swoich długów, karmiąc palcami Gnatora swojego jaszczurczego bandytę.",
         "Gang Gregora składa się z niego samego, samca jaszczurów o imieniu Tooth i barbarzyńskiej kobiety-goliata o imieniu Cat Keeper. Ząb może odwrócić uwagę od smacznych mięs. Opiekun kotów ma słabość do kotów. W przeciwnym razie są brutalami, którzy zrobią wszystko, o co poprosi ich Gregor. Gregor marzy o byciu częścią prawdziwego gangu, takiego jak Zhentarim.",
-        "Skorzystaj z {@creature bandit captain} I {@creature bandit} statystyki znalezione w Księdze Potworów Gregora i jego gangu."
+        "Skorzystaj z {@creature bandit captain} i {@creature bandit} statystyki znalezione w Księdze Potworów Gregora i jego gangu."
       ],
       "id": "009"
     },
@@ -1111,7 +1111,7 @@
                   "width": 629,
                   "height": 678
                 },
-                "Celest nie chce rozmawiać z ojcem i większość czasu spędza w swoim pokoju płacząc. Desperacko pragnie ucieczki i będzie targować się z graczami, jeśli będzie przekonana, że ​​jej pomogą.",
+                "Celest nie chce rozmawiać z ojcem i większość czasu spędza w swoim pokoju płacząc. Desperacko pragnie ucieczki i będzie targować się z graczami, jeśli będzie przekonana, że jej pomogą.",
                 "Celeste jest przybraną córką Czarodzieja Weirdinga. Pragnie opuścić dwór i wioskę, aby samotnie zwiedzać świat. Jej marzeniem jest odwiedzenie wspaniałego miasta Waterdeep ze swoim chłopakiem Dickym Whitem. Trzy noce temu Dicky pomógł jej uciec przez okno, ale złapał ich ojciec. Od tamtej pory nie widziała Dicky'ego i martwi się, że ojciec go wystraszył. Nie może sama uciec, bo {@creature kamadan|ToA}",
                 "włócząc się po terenie. Celest cierpi również na chroniczne bóle głowy w wyniku eksperymentów, które przeprowadza na niej jej ojciec. Celest nie jest świadoma przeprowadzonych eksperymentów, ma jedynie przeczucie {@dc 15} widać, że Celest nosi perukę. Jeśli usunie się perukę, na jej głowie widoczne będą blizny w tajemniczy wzór.",
                 "W przeciwieństwie do wielu innych eksperymentów, Czarodziej Weirding próbował zmienić mózg swojej córki, aby stać się potężnym psionikiem.",
@@ -1141,7 +1141,7 @@
               "width": 629,
               "height": 678
             },
-            "Celest nie chce rozmawiać z ojcem i większość czasu spędza w swoim pokoju płacząc. Desperacko pragnie ucieczki i będzie targować się z graczami, jeśli będzie przekonana, że ​​jej pomogą.",
+            "Celest nie chce rozmawiać z ojcem i większość czasu spędza w swoim pokoju płacząc. Desperacko pragnie ucieczki i będzie targować się z graczami, jeśli będzie przekonana, że jej pomogą.",
             "Celeste jest przybraną córką Czarodzieja Weirdinga. Pragnie opuścić dwór i wioskę, aby samotnie zwiedzać świat. Jej marzeniem jest odwiedzenie wspaniałego miasta Waterdeep ze swoim chłopakiem Dickym Whitem. Trzy noce temu Dicky pomógł jej uciec przez okno, ale złapał ich ojciec. Od tamtej pory nie widziała Dicky'ego i martwi się, że ojciec go wystraszył. Nie może sama uciec, bo {@creature kamadan|ToA}",
             "włócząc się po terenie. Celest cierpi również na chroniczne bóle głowy w wyniku eksperymentów, które przeprowadza na niej jej ojciec. Celest nie jest świadoma przeprowadzonych eksperymentów, ma jedynie przeczucie {@dc 15} widać, że Celest nosi perukę. Jeśli usunie się perukę, na jej głowie widoczne będą blizny w tajemniczy wzór.",
             "W przeciwieństwie do wielu innych eksperymentów, Czarodziej Weirding próbował zmienić mózg swojej córki, aby stać się potężnym psionikiem.",
@@ -1165,7 +1165,7 @@
           "width": 629,
           "height": 678
         },
-        "Celest nie chce rozmawiać z ojcem i większość czasu spędza w swoim pokoju płacząc. Desperacko pragnie ucieczki i będzie targować się z graczami, jeśli będzie przekonana, że ​​jej pomogą.",
+        "Celest nie chce rozmawiać z ojcem i większość czasu spędza w swoim pokoju płacząc. Desperacko pragnie ucieczki i będzie targować się z graczami, jeśli będzie przekonana, że jej pomogą.",
         "Celeste jest przybraną córką Czarodzieja Weirdinga. Pragnie opuścić dwór i wioskę, aby samotnie zwiedzać świat. Jej marzeniem jest odwiedzenie wspaniałego miasta Waterdeep ze swoim chłopakiem Dickym Whitem. Trzy noce temu Dicky pomógł jej uciec przez okno, ale złapał ich ojciec. Od tamtej pory nie widziała Dicky'ego i martwi się, że ojciec go wystraszył. Nie może sama uciec, bo {@creature kamadan|ToA}",
         "włócząc się po terenie. Celest cierpi również na chroniczne bóle głowy w wyniku eksperymentów, które przeprowadza na niej jej ojciec. Celest nie jest świadoma przeprowadzonych eksperymentów, ma jedynie przeczucie {@dc 15} widać, że Celest nosi perukę. Jeśli usunie się perukę, na jej głowie widoczne będą blizny w tajemniczy wzór.",
         "W przeciwieństwie do wielu innych eksperymentów, Czarodziej Weirding próbował zmienić mózg swojej córki, aby stać się potężnym psionikiem.",
@@ -1556,7 +1556,7 @@
       "type": "section",
       "name": "Dwór Dziwaków",
       "entries": [
-        "Dwór Weirding to duży, trzypiętrowy kamienny dwór położony na wzgórzu w pobliżu tylnej części wioski. Dwór otacza kamienny mur o wysokości 3 metrów. Jedynym wejściem przez ścianę jest duża żelazna brama. Strzeże go czterech humanoidalnych strażników. Kamienne ściany pokryte są winoroślą o jasnożółtych kwiatach, które świecą w ciemności.",
+        "Dwór Weirding to duży, trzypiętrowy kamienny dwór położony na wzgórzu w pobliżu tylnej części wioski. Dwór otacza kamienny mur o wysokości 10 stóp. Jedynym wejściem przez ścianę jest duża żelazna brama. Strzeże go czterech humanoidalnych strażników. Kamienne ściany pokryte są winoroślą o jasnożółtych kwiatach, które świecą w ciemności.",
         {
           "type": "entries",
           "entries": [
@@ -1597,7 +1597,7 @@
           "entries": [
             "Główne wejście do dworku to duże dwuskrzydłowe drzwi wykonane z litego drewna. Wieczorem i nocą są zamykane na klucz. Drzwi można wyważyć, wykonując test Siły {@dc 18}. Zamek można otworzyć za pomocą {@skill Sleight of Hand} sprawdzić {@dc 17}. Wejście przez Drzwi wejściowe prowadzi do Foyer.",
             "Drzwi do piwnic znajdują się na tyłach dworu i prowadzą do piwnicy znajdującej się pod dworem. Kontrola wytrzymałości {@dc 16} może je rozbić. {@skill Sleight of Hand} {@dc 13} sprawdź, wybierzesz zamek. Drzwi do piwnicy prowadzą do Piwnicy.",
-            "W rezydencji widać okna do różnych pomieszczeń. Większość z nich zabezpieczona jest żelaznymi kratami. Kraty żelazne są mocowane bezpośrednio do żelaznej ramy okna i nie można ich otworzyć ani zdjąć bez użycia siły (lub piły do ​​metalu). A {@dc 24} Aby usunąć żelazne kraty okienne, wymagana jest kontrola wytrzymałości. Żelazne kraty w jednym oknie są uchylone i prowadzą do Pokoju Celest Weirding."
+            "W rezydencji widać okna do różnych pomieszczeń. Większość z nich zabezpieczona jest żelaznymi kratami. Kraty żelazne są mocowane bezpośrednio do żelaznej ramy okna i nie można ich otworzyć ani zdjąć bez użycia siły (lub piły do metalu). A {@dc 24} aby usunąć żelazne kraty okienne, wymagana jest kontrola wytrzymałości. Żelazne kraty w jednym oknie są uchylone i prowadzą do Pokoju Celest Weirding."
           ],
           "id": "021"
         }
@@ -1671,7 +1671,7 @@
       "entries": [
         "Główne wejście do dworku to duże dwuskrzydłowe drzwi wykonane z litego drewna. Wieczorem i nocą są zamykane na klucz. Drzwi można wyważyć, wykonując test Siły {@dc 18}. Zamek można otworzyć za pomocą {@skill Sleight of Hand} sprawdzić {@dc 17}. Wejście przez Drzwi wejściowe prowadzi do Foyer.",
         "Drzwi do piwnic znajdują się na tyłach dworu i prowadzą do piwnicy znajdującej się pod dworem. Kontrola wytrzymałości {@dc 16} może je rozbić. {@skill Sleight of Hand} {@dc 13} sprawdź, wybierzesz zamek. Drzwi do piwnicy prowadzą do Piwnicy.",
-        "W rezydencji widać okna do różnych pomieszczeń. Większość z nich zabezpieczona jest żelaznymi kratami. Kraty żelazne są mocowane bezpośrednio do żelaznej ramy okna i nie można ich otworzyć ani zdjąć bez użycia siły (lub piły do ​​metalu). A {@dc 24} Aby usunąć żelazne kraty okienne, wymagana jest kontrola wytrzymałości. Żelazne kraty w jednym oknie są uchylone i prowadzą do Pokoju Celest Weirding."
+        "W rezydencji widać okna do różnych pomieszczeń. Większość z nich zabezpieczona jest żelaznymi kratami. Kraty żelazne są mocowane bezpośrednio do żelaznej ramy okna i nie można ich otworzyć ani zdjąć bez użycia siły (lub piły do metalu). A {@dc 24} aby usunąć żelazne kraty okienne, wymagana jest kontrola wytrzymałości. Żelazne kraty w jednym oknie są uchylone i prowadzą do Pokoju Celest Weirding."
       ],
       "id": "021"
     },
@@ -1708,7 +1708,7 @@
               "name": "Sala Zachodnia - umywalnia",
               "page": 7,
               "entries": [
-                "Mały pokój wyłożony kafelkami. Mały cokół wypełniony wodą. Lustro. Zaczarowana porcelanowa toaleta/bidet. Wszystko, co wpadnie do miski, zostaje przesunięte w inną płaszczyznę."
+                "Mały pokój wyłożony kafelkami. Mały cokół wypełniony wodą. Lustro. Zaczarowana porcelanowa toaleta/bidet. Wszystko, co wpadnie do miski, zostaje przesunięte w inny plan."
               ],
               "id": "026"
             },
@@ -1787,7 +1787,7 @@
               "name": "Sala Wschodnia - umywalnia",
               "page": 7,
               "entries": [
-                "Mały pokój wyłożony kafelkami. Mały cokół wypełniony wodą. Lustro. Zaczarowana miedziana wanna, która podgrzewa wodę w środku. Zaczarowana porcelanowa toaleta/bidet. Wszystko, co wpadnie do miski, zostaje przesunięte w inną płaszczyznę."
+                "Mały pokój wyłożony kafelkami. Mały cokół wypełniony wodą. Lustro. Zaczarowana miedziana wanna, która podgrzewa wodę w środku. Zaczarowana porcelanowa toaleta/bidet. Wszystko, co wpadnie do miski, zostaje przesunięte w inny plan."
               ],
               "id": "02f"
             },
@@ -1831,7 +1831,7 @@
               "name": "Sala Galerii",
               "page": 7,
               "entries": [
-                "Duże, przypominające życie obrazy wypełniają salę. Każdy przedstawia inne potwory. Obrazy przedstawiają: ślimaka cepowego, girallona, ​​chuula, płomiennej czaszki i minotaura.",
+                "Duże, przypominające życie obrazy wypełniają salę. Każdy przedstawia inne potwory. Obrazy przedstawiają: ślimaka cepowego, girallona, chuula, płomiennej czaszki i minotaura.",
                 "Obrazy są magiczne i działają jako system bezpieczeństwa ostatniej szansy. Dziwny Czarodziej może wywołać, że obrazy uwolnią potwory według własnego uznania. Jeśli rama obrazu ulegnie uszkodzeniu lub rozproszeniu, jego zawartość zostanie uwolniona. Drzwi wzdłuż korytarza Galerii prowadzą do Laboratorium Studiów Czarodziejów, Pokoju Celest, Pokoju Dziwaków i Biblioteki Studiów Czarodziejów."
               ],
               "id": "034"
@@ -1841,7 +1841,7 @@
               "name": "Laboratorium badawcze czarodziejów",
               "page": 7,
               "entries": [
-                "Całkowicie kamienne pomieszczenie z odpływem pośrodku. Na ścianach walają się różne ciała. Ich skóra złuszcza się, odsłaniając warstwy mięśni, narządów i kości. Każdy skrupulatnie oznakowany. Głowa każdego ciała ma mały okrągły otwór umieszczony w górnej części czaszki. Ciała obejmują: bugbeara, goblina, mężczyznę i łupieżcę umysłów. Z mężczyzny nadal kapie krew. Półka wypełniona narządami w słoikach. Na jednej z półek znajduje się fomoriańskie oko, które przeklina każdego, kogo zobaczy, za pomocą \"Złego Oka\" (opis Złego Oka można znaleźć w {@creature fomorian} wpis w Księdze Potworów)."
+                "Całkowicie kamienne pomieszczenie z odpływem pośrodku. Na ścianach walają się różne ciała. Ich skóra złuszcza się, odsłaniając warstwy mięśni, narządów i kości. Każdy skrupulatnie oznakowany. Głowa każdego ciała ma mały okrągły otwór umieszczony w górnej części czaszki. Ciała obejmują: straszaka, goblina, mężczyznę i łupieżcę umysłów. Z mężczyzny nadal kapie krew. Półka wypełniona narządami w słoikach. Na jednej z półek znajduje się fomoriańskie oko, które przeklina każdego, kogo zobaczy, za pomocą \"Złego Oka\" (opis Złego Oka można znaleźć w {@creature fomorian} wpis w Księdze Potworów)."
               ],
               "id": "035"
             },
@@ -1850,7 +1850,7 @@
               "name": "Pokój Celest",
               "page": 7,
               "entries": [
-                "Celest Weirding płacze w pokoju, zdenerwowana, że ​​jej ojciec nie pozwala jej odejść i trzyma ją uwięzioną w Village Weirding. Okno pokoju Celest ma wygięte do przodu żelazne kraty po poprzedniej próbie ucieczki."
+                "Celest Weirding płacze w pokoju, zdenerwowana, że jej ojciec nie pozwala jej odejść i trzyma ją uwięzioną w Village Weirding. Okno pokoju Celest ma wygięte do przodu żelazne kraty po poprzedniej próbie ucieczki."
               ],
               "id": "036"
             },
@@ -1974,7 +1974,7 @@
           "name": "Sala Zachodnia - umywalnia",
           "page": 7,
           "entries": [
-            "Mały pokój wyłożony kafelkami. Mały cokół wypełniony wodą. Lustro. Zaczarowana porcelanowa toaleta/bidet. Wszystko, co wpadnie do miski, zostaje przesunięte w inną płaszczyznę."
+            "Mały pokój wyłożony kafelkami. Mały cokół wypełniony wodą. Lustro. Zaczarowana porcelanowa toaleta/bidet. Wszystko, co wpadnie do miski, zostaje przesunięte w inny plan."
           ],
           "id": "026"
         },
@@ -2058,7 +2058,7 @@
       "name": "Sala Zachodnia - umywalnia",
       "page": 7,
       "entries": [
-        "Mały pokój wyłożony kafelkami. Mały cokół wypełniony wodą. Lustro. Zaczarowana porcelanowa toaleta/bidet. Wszystko, co wpadnie do miski, zostaje przesunięte w inną płaszczyznę."
+        "Mały pokój wyłożony kafelkami. Mały cokół wypełniony wodą. Lustro. Zaczarowana porcelanowa toaleta/bidet. Wszystko, co wpadnie do miski, zostaje przesunięte w inny plan."
       ],
       "id": "026"
     },
@@ -2134,7 +2134,7 @@
           "name": "Sala Wschodnia - umywalnia",
           "page": 7,
           "entries": [
-            "Mały pokój wyłożony kafelkami. Mały cokół wypełniony wodą. Lustro. Zaczarowana miedziana wanna, która podgrzewa wodę w środku. Zaczarowana porcelanowa toaleta/bidet. Wszystko, co wpadnie do miski, zostaje przesunięte w inną płaszczyznę."
+            "Mały pokój wyłożony kafelkami. Mały cokół wypełniony wodą. Lustro. Zaczarowana miedziana wanna, która podgrzewa wodę w środku. Zaczarowana porcelanowa toaleta/bidet. Wszystko, co wpadnie do miski, zostaje przesunięte w inny plan."
           ],
           "id": "02f"
         },
@@ -2182,7 +2182,7 @@
       "name": "Sala Wschodnia - umywalnia",
       "page": 7,
       "entries": [
-        "Mały pokój wyłożony kafelkami. Mały cokół wypełniony wodą. Lustro. Zaczarowana miedziana wanna, która podgrzewa wodę w środku. Zaczarowana porcelanowa toaleta/bidet. Wszystko, co wpadnie do miski, zostaje przesunięte w inną płaszczyznę."
+        "Mały pokój wyłożony kafelkami. Mały cokół wypełniony wodą. Lustro. Zaczarowana miedziana wanna, która podgrzewa wodę w środku. Zaczarowana porcelanowa toaleta/bidet. Wszystko, co wpadnie do miski, zostaje przesunięte w inny plan."
       ],
       "id": "02f"
     },
@@ -2223,7 +2223,7 @@
           "name": "Sala Galerii",
           "page": 7,
           "entries": [
-            "Duże, przypominające życie obrazy wypełniają salę. Każdy przedstawia inne potwory. Obrazy przedstawiają: ślimaka cepowego, girallona, ​​chuula, płomiennej czaszki i minotaura.",
+            "Duże, przypominające życie obrazy wypełniają salę. Każdy przedstawia inne potwory. Obrazy przedstawiają: ślimaka cepowego, girallona, chuula, płomiennej czaszki i minotaura.",
             "Obrazy są magiczne i działają jako system bezpieczeństwa ostatniej szansy. Dziwny Czarodziej może wywołać, że obrazy uwolnią potwory według własnego uznania. Jeśli rama obrazu ulegnie uszkodzeniu lub rozproszeniu, jego zawartość zostanie uwolniona. Drzwi wzdłuż korytarza Galerii prowadzą do Laboratorium Studiów Czarodziejów, Pokoju Celest, Pokoju Dziwaków i Biblioteki Studiów Czarodziejów."
           ],
           "id": "034"
@@ -2233,7 +2233,7 @@
           "name": "Laboratorium badawcze czarodziejów",
           "page": 7,
           "entries": [
-            "Całkowicie kamienne pomieszczenie z odpływem pośrodku. Na ścianach walają się różne ciała. Ich skóra złuszcza się, odsłaniając warstwy mięśni, narządów i kości. Każdy skrupulatnie oznakowany. Głowa każdego ciała ma mały okrągły otwór umieszczony w górnej części czaszki. Ciała obejmują: bugbeara, goblina, mężczyznę i łupieżcę umysłów. Z mężczyzny nadal kapie krew. Półka wypełniona narządami w słoikach. Na jednej z półek znajduje się fomoriańskie oko, które przeklina każdego, kogo zobaczy, za pomocą \"Złego Oka\" (opis Złego Oka można znaleźć w {@creature fomorian} wpis w Księdze Potworów)."
+            "Całkowicie kamienne pomieszczenie z odpływem pośrodku. Na ścianach walają się różne ciała. Ich skóra złuszcza się, odsłaniając warstwy mięśni, narządów i kości. Każdy skrupulatnie oznakowany. Głowa każdego ciała ma mały okrągły otwór umieszczony w górnej części czaszki. Ciała obejmują: straszaka, goblina, mężczyznę i łupieżcę umysłów. Z mężczyzny nadal kapie krew. Półka wypełniona narządami w słoikach. Na jednej z półek znajduje się fomoriańskie oko, które przeklina każdego, kogo zobaczy, za pomocą \"Złego Oka\" (opis Złego Oka można znaleźć w {@creature fomorian} wpis w Księdze Potworów)."
           ],
           "id": "035"
         },
@@ -2242,7 +2242,7 @@
           "name": "Pokój Celest",
           "page": 7,
           "entries": [
-            "Celest Weirding płacze w pokoju, zdenerwowana, że ​​jej ojciec nie pozwala jej odejść i trzyma ją uwięzioną w Village Weirding. Okno pokoju Celest ma wygięte do przodu żelazne kraty po poprzedniej próbie ucieczki."
+            "Celest Weirding płacze w pokoju, zdenerwowana, że jej ojciec nie pozwala jej odejść i trzyma ją uwięzioną w Village Weirding. Okno pokoju Celest ma wygięte do przodu żelazne kraty po poprzedniej próbie ucieczki."
           ],
           "id": "036"
         },
@@ -2292,7 +2292,7 @@
       "name": "Sala Galerii",
       "page": 7,
       "entries": [
-        "Duże, przypominające życie obrazy wypełniają salę. Każdy przedstawia inne potwory. Obrazy przedstawiają: ślimaka cepowego, girallona, ​​chuula, płomiennej czaszki i minotaura.",
+        "Duże, przypominające życie obrazy wypełniają salę. Każdy przedstawia inne potwory. Obrazy przedstawiają: ślimaka cepowego, girallona, chuula, płomiennej czaszki i minotaura.",
         "Obrazy są magiczne i działają jako system bezpieczeństwa ostatniej szansy. Dziwny Czarodziej może wywołać, że obrazy uwolnią potwory według własnego uznania. Jeśli rama obrazu ulegnie uszkodzeniu lub rozproszeniu, jego zawartość zostanie uwolniona. Drzwi wzdłuż korytarza Galerii prowadzą do Laboratorium Studiów Czarodziejów, Pokoju Celest, Pokoju Dziwaków i Biblioteki Studiów Czarodziejów."
       ],
       "id": "034"
@@ -2302,7 +2302,7 @@
       "name": "Laboratorium badawcze czarodziejów",
       "page": 7,
       "entries": [
-        "Całkowicie kamienne pomieszczenie z odpływem pośrodku. Na ścianach walają się różne ciała. Ich skóra złuszcza się, odsłaniając warstwy mięśni, narządów i kości. Każdy skrupulatnie oznakowany. Głowa każdego ciała ma mały okrągły otwór umieszczony w górnej części czaszki. Ciała obejmują: bugbeara, goblina, mężczyznę i łupieżcę umysłów. Z mężczyzny nadal kapie krew. Półka wypełniona narządami w słoikach. Na jednej z półek znajduje się fomoriańskie oko, które przeklina każdego, kogo zobaczy, za pomocą \"Złego Oka\" (opis Złego Oka można znaleźć w {@creature fomorian} wpis w Księdze Potworów)."
+        "Całkowicie kamienne pomieszczenie z odpływem pośrodku. Na ścianach walają się różne ciała. Ich skóra złuszcza się, odsłaniając warstwy mięśni, narządów i kości. Każdy skrupulatnie oznakowany. Głowa każdego ciała ma mały okrągły otwór umieszczony w górnej części czaszki. Ciała obejmują: straszaka, goblina, mężczyznę i łupieżcę umysłów. Z mężczyzny nadal kapie krew. Półka wypełniona narządami w słoikach. Na jednej z półek znajduje się fomoriańskie oko, które przeklina każdego, kogo zobaczy, za pomocą \"Złego Oka\" (opis Złego Oka można znaleźć w {@creature fomorian} wpis w Księdze Potworów)."
       ],
       "id": "035"
     },
@@ -2311,7 +2311,7 @@
       "name": "Pokój Celest",
       "page": 7,
       "entries": [
-        "Celest Weirding płacze w pokoju, zdenerwowana, że ​​jej ojciec nie pozwala jej odejść i trzyma ją uwięzioną w Village Weirding. Okno pokoju Celest ma wygięte do przodu żelazne kraty po poprzedniej próbie ucieczki."
+        "Celest Weirding płacze w pokoju, zdenerwowana, że jej ojciec nie pozwala jej odejść i trzyma ją uwięzioną w Village Weirding. Okno pokoju Celest ma wygięte do przodu żelazne kraty po poprzedniej próbie ucieczki."
       ],
       "id": "036"
     },

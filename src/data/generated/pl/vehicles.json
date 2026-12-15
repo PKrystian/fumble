@@ -42,8 +42,8 @@
           ],
           [
             "5",
-            "Każde wysunięte szczypce wykonują następujący atak w zwarciu: {@hit 8} trafienia, zasięg 5 stóp. {@h}7 ({@damage 2d6}) obrażeń obuchowych.",
-            "Każde wysunięte szczypce wykonują następujący atak w zwarciu: {@hit 8} trafienia, zasięg 5 stóp. {@h}Cel otrzymuje stan {@condition Grappled|XPHB} (ucieczka {@dc 15})."
+            "Każde wysunięte szczypce wykonują następujący atak w zwarciu: {@hit 8} do trafienia, zasięg 5 stóp. {@h}7 ({@damage 2d6}) obrażeń obuchowych.",
+            "Każde wysunięte szczypce wykonują następujący atak w zwarciu: {@hit 8} do trafienia, zasięg 5 stóp. {@h} Cel otrzymuje stan {@condition Grappled|XPHB} (ucieczka {@dc 15})."
           ],
           [
             "6",
@@ -75,7 +75,7 @@
     ],
     "dimensions": "",
     "pace": "",
-    "speed": "30 stóp, pływanie 30 stóp (or 0 stóp for both if the legs aren't extended)",
+    "speed": "30 stóp, pływanie 30 stóp (lub 0 stóp dla obu, jeśli nogi nie są wysunięte)",
     "cost": "",
     "ac": "20",
     "hp": "200",
@@ -136,8 +136,8 @@
           ],
           [
             "5",
-            "Każde wysunięte szczypce wykonują następujący atak w zwarciu: {@hit 8} trafienia, zasięg 5 stóp. {@h}7 ({@damage 2d6}) obrażeń obuchowych.",
-            "Każde wysunięte szczypce wykonują następujący atak w zwarciu: {@hit 8} trafienia, zasięg 5 stóp. {@h}Cel otrzymuje stan {@condition grappled} (ucieczka {@dc 15})."
+            "Każde wysunięte szczypce wykonują następujący atak w zwarciu: {@hit 8} do trafienia, zasięg 5 stóp. {@h}7 ({@damage 2d6}) obrażeń obuchowych.",
+            "Każde wysunięte szczypce wykonują następujący atak w zwarciu: {@hit 8} do trafienia, zasięg 5 stóp. {@h} Cel otrzymuje stan {@condition grappled} (ucieczka {@dc 15})."
           ],
           [
             "6",
@@ -172,7 +172,7 @@
     "capacity": "Załoga 1, pasażerowie 1",
     "ac": "20",
     "hp": "200",
-    "speed": "30 stóp, pływanie 30 stóp (or 0 stóp for both if the legs aren't extended)",
+    "speed": "30 stóp, pływanie 30 stóp (lub 0 stóp dla obu, jeśli nogi nie są wysunięte)",
     "immune": "trucizna, psychiczna",
     "size": "Duży",
     "gallery": [
@@ -188,7 +188,7 @@
       {
         "name": "Balisty (×2)",
         "entries": [
-          "{@atk rw} {@hit 6} trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
+          "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
         ]
       }
     ],
@@ -236,14 +236,14 @@
         "name": "Arbaleta Zielonego Ognia",
         "entries": [
           "KP 15, PW 75",
-          "{@atk rw} {@hit 8} trafienia, zasięg 200/800 stóp (nie może trafić celów w promieniu 60 stóp od siebie) jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych i 22 ({@damage 4d10}) obrażeń ognia. Jeśli atak chybi, MG określa, gdzie trafia bełt arbalety. Każde stworzenie w promieniu 10 stóp od tego miejsca musi wykonać rzut obronny Zręczności o {@dc 15}, by uniknąć bełtu, gdy ten się roztrzaskuje, otrzymując przy nieudanym rzucie 5 ({@damage 1d10}) obrażeń kłutych i 5 ({@damage 1d10}) obrażeń ognia."
+          "{@atk rw} {@hit 8} do trafienia, zasięg 200/800 stóp (nie może trafić celów w promieniu 60 stóp od siebie) jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych i 22 ({@damage 4d10}) obrażenia od ognia. Jeśli atak chybi, MG określa, gdzie trafia bełt arbalety. Każde stworzenie w promieniu 10 stóp od tego miejsca musi wykonać rzut obronny na Zręczność o {@dc 15}, by uniknąć bełtu, gdy ten się roztrzaskuje, otrzymując przy nieudanym rzucie 5 ({@damage 1d10}) obrażeń kłutych i 5 ({@damage 1d10}) obrażeń od ognia."
         ]
       },
       {
         "name": "Wyrzutnia Harpunów (×3)",
         "entries": [
           "KP 15, PW 50",
-          "{@atk rw} {@hit 8} do trafienia, zasięg 120/480 stóp, jeden cel.{@h} 11 ( {@damage 2d10} ) obrażenia kłute, a celem jest {@condition grappled} (ucieczka {@dc 16}).Dopóki chwytanie się nie zakończy, prędkość celu zmniejsza się o połowę i nie może on oddalić się od balonu bojowego.Każdy z dział harpunowych balonu bojowego może chwycić jeden cel.Chociaż ma jeden lub więcej celów {@condition grappled} za pomocą ataku harpunowego, prędkość balonu bojowego nie zmniejsza się o połowę."
+          "{@atk rw} {@hit 8} do trafienia, zasięg 120/480 stóp, jeden cel. {@h} 11 ( {@damage 2d10} ) obrażenia kłute, a celem jest {@condition grappled} (ucieczka {@dc 16}).Dopóki chwytanie się nie zakończy, prędkość celu zmniejsza się o połowę i nie może on oddalić się od balonu bojowego. Każdy z dział harpunowych balonu bojowego może chwycić jeden cel. Chociaż ma jeden lub więcej celów {@condition grappled} za pomocą ataku harpunowego, prędkość balonu bojowego nie zmniejsza się o połowę."
         ]
       }
     ],
@@ -267,8 +267,8 @@
           {
             "type": "entries",
             "entries": [
-              "{@i Przez zimowe chmury otaczające zamek na tym opuszczonym wzgórzu dostrzegasz wyłaniający się kształt. Coś tak gigantycznego, że nie można uwierzyć, że faktycznie potrafi latać.}",
-              "Sterowce są stosunkowo rzadkie w Acquisitions Incorporated, która, jak się uważa, posiada we flocie nie więcej niż pięć statków. Jednak niezrównana użyteczność tych statków w handlu i w walce sprawia, że ​​standardowy balon bojowy firmy jest bardzo pożądanym ulepszeniem dla każdej franczyzy.",
+              "{@i przez zimowe chmury otaczające zamek na tym opuszczonym wzgórzu dostrzegasz wyłaniający się kształt. Coś tak gigantycznego, że nie można uwierzyć, że faktycznie potrafi latać.}",
+              "Sterowce są stosunkowo rzadkie w Acquisitions Incorporated, która, jak się uważa, posiada we flocie nie więcej niż pięć statków. Jednak niezrównana użyteczność tych statków w handlu i w walce sprawia, że standardowy balon bojowy firmy jest bardzo pożądanym ulepszeniem dla każdej franczyzy.",
               {
                 "type": "entries",
                 "name": "Początki i operacje",
@@ -302,7 +302,7 @@
                 "type": "inset",
                 "name": "Zasady dotyczące pojazdów",
                 "entries": [
-                  "Balony bojowe i mechaniczne beholdery to pojazdy i jako takie wiążą się z nimi specjalne zasady. Mówiąc najprościej, pojazd ma sześć wskaźników zdolności (Siła, Zręczność, Kondycja, Inteligencja, Mądrość i Charyzma) oraz odpowiadające im modyfikatory. Wytrzymałość pojazdu wyraża jego rozmiar i wagę. Zręczność oznacza łatwość obsługi. Budowa pojazdu obejmuje jego trwałość i jakość jego konstrukcji. Pojazdy mają zazwyczaj wynik 0 w zakresie inteligencji, mądrości i charyzmy. Jeśli pojazd ma wynik 0, automatycznie nie przechodzi żadnego testu zdolności ani rzutu obronnego wykorzystującego ten wynik. To, w jaki sposób pojazd jest obsadzony załogą i jakie działania może podjąć w swojej turze, opisano w bloku statystyk pojazdu."
+                  "Balony bojowe i mechaniczne beholdery to pojazdy i jako takie wiążą się z nimi specjalne zasady. Mówiąc najprościej, pojazd ma sześć wskaźników zdolności (Siła, Zręczność, Kondycja, Inteligencja, Mądrość i Charyzma) oraz odpowiadające im modyfikatory. Wytrzymałość pojazdu wyraża jego rozmiar i wagę. Zręczność oznacza łatwość obsługi. Budowa pojazdu obejmuje jego trwałość i jakość jego konstrukcji. Pojazdy mają zazwyczaj wynik 0 w zakresie inteligencji, mądrości i charyzmy. Jeśli pojazd ma wynik 0, automatycznie nie przechodzi żadnego testu cechy ani rzutu obronnego wykorzystującego ten wynik. To, w jaki sposób pojazd jest obsadzony załogą i jakie działania może podjąć w swojej turze, opisano w bloku statystyk pojazdu."
                 ]
               },
               {
@@ -336,7 +336,7 @@
             "type": "entries",
             "name": "Bełt",
             "entries": [
-              "{@atk rw} {@hit 6} trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
+              "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
             ]
           }
         ]
@@ -350,7 +350,7 @@
             "type": "entries",
             "name": "Kula Armatnia",
             "entries": [
-              "{@atk rw} {@hit 6} trafienia, zasięg 600/2,400 stóp, jeden cel. {@h}88 ({@damage 16d10}) obrażeń obuchowych."
+              "{@atk rw} {@hit 6} do trafienia, zasięg 600/2,400 stóp, jeden cel. {@h}88 ({@damage 16d10}) obrażeń obuchowych."
             ]
           }
         ]
@@ -402,7 +402,7 @@
             "type": "entries",
             "name": "Bełt",
             "entries": [
-              "{@atk rw} {@hit 6} trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
+              "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
             ]
           }
         ]
@@ -416,7 +416,7 @@
             "type": "entries",
             "name": "Kamień Mangonelu",
             "entries": [
-              "{@atk rw} {@hit 5} trafienia, zasięg 200/800 stóp (nie może trafić celów w promieniu 60 stóp od siebie), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
+              "{@atk rw} {@hit 5} do trafienia, zasięg 200/800 stóp (nie może trafić celów w promieniu 60 stóp od siebie), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
             ]
           }
         ]
@@ -469,7 +469,7 @@
             "type": "entries",
             "name": "Bełt",
             "entries": [
-              "{@atk rw} {@hit 6} trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
+              "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
             ]
           }
         ]
@@ -483,7 +483,7 @@
             "type": "entries",
             "name": "Kamień Mangonelu",
             "entries": [
-              "{@atk rw} {@hit 5} trafienia, zasięg 200/800 stóp (nie może trafić celów w promieniu 60 stóp od siebie), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
+              "{@atk rw} {@hit 5} do trafienia, zasięg 200/800 stóp (nie może trafić celów w promieniu 60 stóp od siebie), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
             ]
           }
         ]
@@ -536,7 +536,7 @@
             "type": "entries",
             "name": "Bełt",
             "entries": [
-              "{@atk rw} {@hit 6} trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
+              "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
             ]
           }
         ]
@@ -550,7 +550,7 @@
             "type": "entries",
             "name": "Kamień Mangonelu",
             "entries": [
-              "{@atk rw} {@hit 5} trafienia, zasięg 200/800 stóp (nie może trafić celów w promieniu 60 stóp od siebie), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
+              "{@atk rw} {@hit 5} do trafienia, zasięg 200/800 stóp (nie może trafić celów w promieniu 60 stóp od siebie), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
             ]
           }
         ]
@@ -558,12 +558,12 @@
       {
         "name": "Tępy Taran",
         "entries": [
-          "Spelljammer statku może wykonać następujący atak, gdy statek wpada na inny obiekt lub na Kolosalne stworzenie (patrz \"Zderzenia\" w rozdziale 2 Astral Adventurer's Guide).",
+          "Spelljammer statku może wykonać następujący atak, gdy statek wpada na inny obiekt lub na Gigantyczne stworzenie (patrz \"Zderzenia\" w rozdziale 2 Astral Adventurer's Guide).",
           {
             "type": "entries",
             "name": "Tępy Taran",
             "entries": [
-              "{@atk mw} {@hit 8} trafienia, zasięg 0 stóp, jeden obiekt lub Kolosalne stworzenie. {@h}88 ({@damage 16d10}) obrażeń obuchowych. Statek głowomłota otrzymuje połowę tych obrażeń i zatrzymuje się w miejscu. {@m}Atak nie zadaje obrażeń, cel przesuwa się do najbliższej wolnej przestrzeni poza torem statku głowomłota, a statek może kontynuować ruch, jeśli pozostało mu jakiekolwiek przemieszczenie."
+              "{@atk mw} {@hit 8} do trafienia, zasięg 0 stóp, jeden obiekt lub Gigantyczne stworzenie. {@h}88 ({@damage 16d10}) obrażeń obuchowych. Statek głowomłota otrzymuje połowę tych obrażeń i zatrzymuje się w miejscu. {@m} Atak nie zadaje obrażeń, cel przesuwa się do najbliższej wolnej przestrzeni poza torem statku głowomłota, a statek może kontynuować ruch, jeśli pozostało mu jakiekolwiek przemieszczenie."
             ]
           }
         ]
@@ -614,7 +614,7 @@
             "type": "entries",
             "name": "Bełt",
             "entries": [
-              "{@atk rw} {@hit 6} trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
+              "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
             ]
           }
         ]
@@ -628,7 +628,7 @@
             "type": "entries",
             "name": "Szczęki Chwytające",
             "entries": [
-              "{@atk mw} {@hit 6} trafienia, zasięg 10 stóp, jeden statek lub Kolosalne stworzenie. {@h}22 ({@damage 4d10}) obrażeń kłutych, a prędkość statku minoga i celu staje się 0, dopóki chwyt nie ustanie. Jako akcję, stworzenie może użyć sterowania szczękami chwytającymi, by uwolnić cel. W przeciwnym razie efekt kończy się, gdy cel lub statek minoga spadnie do 0 punktów wytrzymałości."
+              "{@atk mw} {@hit 6} do trafienia, zasięg 10 stóp, jeden statek lub Gigantyczne stworzenie. {@h}22 ({@damage 4d10}) obrażenia kłute, a prędkość statku minoga i celu staje się 0, dopóki chwyt nie ustanie. Jako akcję, stworzenie może użyć sterowania szczękami chwytającymi, by uwolnić cel. W przeciwnym razie efekt kończy się, gdy cel lub statek minoga spadnie do 0 punktów wytrzymałości."
             ]
           }
         ]
@@ -664,7 +664,7 @@
       }
     ],
     "lore": [
-      "Statki minogów są przestarzałe i należą do najstarszych wciąż używanych statków zakłócających zaklęcia. {@creature Psurlon|BAM|Psurlony} (patrz {@book Boo's Astral Menagerie|BAM}) szczególnie je lubią.",
+      "Statki minogów są przestarzałe i należą do najstarszych wciąż używanych statków zakłócających zaklęcia. {@creature Psurlon|BAM|Psurlony} (patrz {@book Astralny Zwierzyniec Boo|BAM}) szczególnie je lubią.",
       "Używając metalowych szczęk chwytających wbudowanych w dziób, statek minogowy może przyczepić się do innego statku, co jest krytyczną cechą podczas abordażu. Inne standardowe bronie obejmują cztery balisty na głównym pokładzie.",
       "Minóg może unosić się na wodzie, choć nie może bezpiecznie wylądować na ziemi. Statki z minogami, które lądują na ziemi, mają niepokojący zwyczaj przewracania się, co ku swemu przerażeniu odkryło więcej niż kilka załóg."
     ]
@@ -681,7 +681,7 @@
             "type": "entries",
             "name": "Bełt",
             "entries": [
-              "{@atk rw} {@hit 6} trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
+              "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
             ]
           }
         ]
@@ -700,7 +700,7 @@
     "entries": [],
     "capacity": "Załoga 5, ładunek 10 ton",
     "lore": [
-      "Na pokładach żywych statków często można znaleźć druidów, tropicieli i duchownych oddanych bogom natury, podobnie jak badaczy dzikiej przestrzeni, którzy nie chcą się martwić, że powłoka powietrzna ich statku ulegnie zanieczyszczeniu podczas długiej podróży.",
+      "Na pokładach żywych statków często można znaleźć druidów, łowców i kapłanów oddanych bogom natury, podobnie jak badaczy dzikiej przestrzeni, którzy nie chcą się martwić, że powłoka powietrzna ich statku ulegnie zanieczyszczeniu podczas długiej podróży.",
       "Główną cechą wyróżniającą ten statek jest w pełni rozwinięty {@creature treant} na pokładzie rufowym. Drzewiec ma prędkość 0, ponieważ jego korzenie są wplecione w pokład; drzewiec i statek są nierozłączne. Jeśli wytrzymałość statku spadnie do 0, drzewiec umiera z powodu szoku. Statek może działać, jeśli drzewiec umrze, ale nie można go zastąpić innym.",
       "Kiedy drzewiec zakończy długi odpoczynek, naprawia kadłub statku, umożliwiając statkowi odzyskanie punktów wytrzymałości {@dice 4d12} i odświeża powłokę powietrzną statku (zamieniając śmiercionośne powietrze w cuchnące powietrze lub cuchnące powietrze w świeże powietrze).",
       "Żywy statek może unosić się na wodzie i przepłynąć po niej, ale nie może bezpiecznie wylądować na ziemi (kil spowodowałby, że przewróciłby się na bok). Jego standardową bronią jest balista montowana na rufie."
@@ -731,12 +731,12 @@
         "entries": [
           "KP 17, PW 50, Załoga 1",
           "Ta wieżyczka obraca się, by strzelać wyładowaniami piorunowymi, i może pomieścić do jednego Średniego stworzenia.",
-          "Stworzenie wewnątrz wieżyczki ma {@table Cover|XPHB|Okładka Trzy czwarte} przed atakami i innymi efektami pochodzącymi spoza niej. Będąc wewnątrz, stworzenie może wykonać akcję Wystrzał Piorunowy, by wycelować i wystrzelić z wieżyczki.",
+          "Stworzenie wewnątrz wieżyczki ma {@table Cover|XPHB|Trzy Czwarte Osłony} przed atakami i innymi efektami pochodzącymi spoza niej. Będąc wewnątrz, stworzenie może wykonać akcję Wystrzał Piorunowy, by wycelować i wystrzelić z wieżyczki.",
           {
             "type": "entries",
             "name": "Wystrzał Piorunowy (Wymaga Rdzenia Żywiołaka)",
             "entries": [
-              "{@atkr rw} {@hit 9} trafienia, zasięg 80/320 stóp. {@h}22 ({@damage 4d10}) obrażeń od pioruna."
+              "{@atkr rw} {@hit 9} do trafienia, zasięg 80/320 stóp. {@h}22 ({@damage 4d10}) obrażenia od pioruna."
             ]
           }
         ]
@@ -808,7 +808,7 @@
     ]
   },
   "mechanical-beholder": {
-    "name": "Mechaniczny Oko-Potwór",
+    "name": "Mechaniczny Obserwator",
     "weapons": [
       {
         "name": "Macki z Promieniami Oczu (×6)",
@@ -822,17 +822,17 @@
               {
                 "type": "item",
                 "name": "Promień Dezintegracji",
-                "entry": "Jeśli cel jest stworzeniem, musi wykonać udany rzut obronny Zręczności o {@dc 15} lub otrzymać 18 ({@damage 4d8}) obrażeń od mocy. Jeśli te obrażenia zredukują stworzenie do 0 punktów wytrzymałości, jego ciało zamienia się w stertę drobnego szarego pyłu. Jeśli cel jest Dużym lub mniejszym niemagicznym obiektem lub tworem magicznej siły, ulega dezintegracji bez rzutu obronnego. Jeśli cel jest Ogromnym lub większym obiektem lub tworem magicznej siły, promień ten dezintegruje 10-stopowy sześcian tego obiektu."
+                "entry": "Jeśli cel jest stworzeniem, musi wykonać udany rzut obronny na Zręczność o {@dc 15} lub otrzymać 18 ({@damage 4d8}) obrażeń od mocy. Jeśli te obrażenia zredukują stworzenie do 0 punktów wytrzymałości, jego ciało zamienia się w stertę drobnego szarego pyłu. Jeśli cel jest Dużym lub mniejszym niemagicznym obiektem lub tworem magicznej siły, ulega dezintegracji bez rzutu obronnego. Jeśli cel jest Ogromnym lub większym obiektem lub tworem magicznej siły, promień ten dezintegruje 10-stopowy sześcian tego obiektu."
               },
               {
                 "type": "item",
                 "name": "Promień Wyczerpania",
-                "entry": "Docelowe stworzenie musi wykonać rzut obronny Kondycji o {@dc 15}, otrzymując przy nieudanym rzucie 18 ({@damage 4d8}) obrażeń nekrotycznych, a przy udanym połowę tej wartości."
+                "entry": "Docelowe stworzenie musi wykonać rzut obronny na Kondycję o {@dc 15}, otrzymując przy nieudanym rzucie 18 ({@damage 4d8}) obrażeń nekrotycznych, a przy udanym połowę tej wartości."
               },
               {
                 "type": "item",
                 "name": "Promień Paraliżujący",
-                "entry": "Docelowe stworzenie musi wykonać udany rzut obronny Kondycji o {@dc 15}, w przeciwnym razie otrzymuje stan {@condition paralyzed} na 1 minutę. Cel może powtarzać rzut obronny na koniec każdej swojej tury, kończąc efekt na sobie przy sukcesie."
+                "entry": "Docelowe stworzenie musi wykonać udany rzut obronny na Kondycję o {@dc 15}, w przeciwnym razie otrzymuje stan {@condition paralyzed} na 1 minutę. Cel może powtarzać rzut obronny na koniec każdej swojej tury, kończąc efekt na sobie przy sukcesie."
               }
             ]
           }
@@ -892,7 +892,7 @@
             "type": "entries",
             "name": "Bełt",
             "entries": [
-              "{@atk rw} {@hit 6} trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
+              "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
             ]
           }
         ]
@@ -906,7 +906,7 @@
             "type": "entries",
             "name": "Kamień Mangonelu",
             "entries": [
-              "{@atk rw} {@hit 5} trafienia, zasięg 200/800 stóp (nie może trafić celów w promieniu 60 stóp od siebie), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
+              "{@atk rw} {@hit 5} do trafienia, zasięg 200/800 stóp (nie może trafić celów w promieniu 60 stóp od siebie), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
             ]
           }
         ]
@@ -919,14 +919,14 @@
             "type": "entries",
             "name": "Macki Chwytające",
             "entries": [
-              "{@atk mw} {@hit 8} trafienia, zasięg 30 stóp, jeden Ogromny lub Kolosalny cel. {@h}22 ({@damage 4d10}) obrażeń obuchowych, a prędkość nautiloida staje się 0, dopóki jego spelljammer nie użyje akcji, by uwolnić cel. Jeśli cel jest stworzeniem, otrzymuje stan {@condition grappled} (ucieczka {@dc 16}). Jeśli cel jest innym statkiem, jego prędkość staje się 0, dopóki nautiloid go nie uwolni lub dopóki cel lub nautiloid nie spadną do 0 punktów wytrzymałości."
+              "{@atk mw} {@hit 8} do trafienia, zasięg 30 stóp, jeden Ogromny lub Kolosalny cel. {@h}22 ({@damage 4d10}) obrażenia obuchowe, a prędkość nautiloida staje się 0, dopóki jego spelljammer nie użyje akcji, by uwolnić cel. Jeśli cel jest stworzeniem, otrzymuje stan {@condition grappled} (ucieczka {@dc 16}). Jeśli cel jest innym statkiem, jego prędkość staje się 0, dopóki nautiloid go nie uwolni lub dopóki cel lub nautiloid nie spadną do 0 punktów wytrzymałości."
             ]
           },
           {
             "type": "entries",
             "name": "Teleportacja",
             "entries": [
-              "{@atk ms} {@hit 8} trafienia, zasięg 30 stóp, jedno stworzenie. {@h}Cel musi wykonać udany rzut obronny Kondycji o {@dc 15} lub zostać teleportowany do wolnej przestrzeni na pokładzie nautiloida, którą widzi spelljammer nautiloida."
+              "{@atk ms} {@hit 8} do trafienia, zasięg 30 stóp, jedno stworzenie. {@h} Cel musi wykonać udany rzut obronny na Kondycję o {@dc 15} lub zostać teleportowany do wolnej przestrzeni na pokładzie nautiloida, którą widzi spelljammer nautiloida."
             ]
           }
         ]
@@ -963,7 +963,7 @@
     ],
     "lore": [
       "Zbudowane i używane przez {@creature Mind Flayer||łupieżcy umysłów}, nautiloidy są przeznaczone wyłącznie do podróży kosmicznych. Nie potrafią unosić się na wodzie ani bezpiecznie lądować na ziemi.",
-      "W ramach akcji istota dostrojona do {@item spelljamming helm|AAG} nautiloidu i będąca w fizycznym kontakcie ze statkiem, może przetransportować nautiloid wraz ze wszystkimi stworzeniami i obiektami na jego pokładzie na inną płaszczyznę istnienia, do miejsca docelowego określonego przez zakłócacz zaklęć lub w jego pobliżu (lub do losowego miejsca w samolocie, jeśli nie przewidziano żadnego celu). Ta właściwość jest cechą statku, a nie {@item spelljamming helm|AAG}. Za każdym razem, gdy używana jest ta właściwość, rzuć {@dice d6}. W przypadku 5 - 6 obiekt ładuje się po 1 minucie; w przeciwnym razie nie będzie można go ponownie użyć przez 24 godziny."
+      "W ramach akcji istota dostrojona do {@item spelljamming helm|AAG} nautiloidu i będąca w fizycznym kontakcie ze statkiem, może przetransportować nautiloid wraz ze wszystkimi stworzeniami i obiektami na jego pokładzie na inny plan istnienia, do miejsca docelowego określonego przez zakłócacz zaklęć lub w jego pobliżu (lub do losowego miejsca w samolocie, jeśli nie przewidziano żadnego celu). Ta właściwość jest cechą statku, a nie {@item spelljamming helm|AAG}. Za każdym razem, gdy używana jest ta właściwość, rzuć {@dice d6}. W przypadku 5 - 6 obiekt ładuje się po 1 minucie; w przeciwnym razie nie będzie można go ponownie użyć przez 24 godziny."
     ]
   },
   "nightspider": {
@@ -978,7 +978,7 @@
             "type": "entries",
             "name": "Bełt",
             "entries": [
-              "{@atk rw} {@hit 6} trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
+              "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
             ]
           }
         ]
@@ -992,7 +992,7 @@
             "type": "entries",
             "name": "Kamień Mangonelu",
             "entries": [
-              "{@atk rw} {@hit 5} trafienia, zasięg 200/800 stóp (nie może trafić celów w promieniu 60 stóp od siebie), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
+              "{@atk rw} {@hit 5} do trafienia, zasięg 200/800 stóp (nie może trafić celów w promieniu 60 stóp od siebie), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
             ]
           }
         ]
@@ -1039,13 +1039,13 @@
       {
         "name": "Balisty (×2)",
         "entries": [
-          "{@atk rw} {@hit 6} trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
+          "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
         ]
       },
       {
         "name": "Katapulta",
         "entries": [
-          "{@atk rw} {@hit 5} trafienia, zasięg 200/800 stóp (nie może trafić celów w promieniu 60 stóp od siebie), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
+          "{@atk rw} {@hit 5} do trafienia, zasięg 200/800 stóp (nie może trafić celów w promieniu 60 stóp od siebie), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
         ]
       }
     ],
@@ -1078,7 +1078,7 @@
             "type": "entries",
             "name": "Bełt",
             "entries": [
-              "{@atk rw} {@hit 6} trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
+              "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
             ]
           }
         ]
@@ -1092,7 +1092,7 @@
             "type": "entries",
             "name": "Szczypce",
             "entries": [
-              "{@atk mw} {@hit 3} trafienia, zasięg 20 stóp, jeden cel. {@h}11 ({@damage 2d10}) obrażeń obuchowych. Jeśli cel jest Ogromnym lub mniejszym stworzeniem, otrzymuje również stan {@condition grappled} (ucieczka {@dc 13}). Dopóki ten chwyt trwa, stworzenie otrzymuje 11 ({@damage 2d10}) obrażeń obuchowych na początku każdej swojej tury."
+              "{@atk mw} {@hit 3} do trafienia, zasięg 20 stóp, jeden cel. {@h}11 ({@damage 2d10}) obrażeń obuchowych. Jeśli cel jest Ogromnym lub mniejszym stworzeniem, otrzymuje również stan {@condition grappled} (ucieczka {@dc 13}). Dopóki ten chwyt trwa, stworzenie otrzymuje 11 ({@damage 2d10}) obrażeń obuchowych na początku każdej swojej tury."
             ]
           }
         ]
@@ -1106,7 +1106,7 @@
             "type": "entries",
             "name": "Kamień Mangonelu",
             "entries": [
-              "{@atk rw} {@hit 5} trafienia, zasięg 200/800 stóp (nie może trafić celów w promieniu 60 stóp od siebie), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
+              "{@atk rw} {@hit 5} do trafienia, zasięg 200/800 stóp (nie może trafić celów w promieniu 60 stóp od siebie), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
             ]
           }
         ]
@@ -1157,7 +1157,7 @@
             "type": "entries",
             "name": "Bełt",
             "entries": [
-              "{@atk rw} {@hit 6} trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
+              "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
             ]
           }
         ]
@@ -1165,12 +1165,12 @@
       {
         "name": "Kolczasty Taran",
         "entries": [
-          "Spelljammer statku może wykonać następujący atak, gdy statek wpada na inny obiekt lub na Kolosalne stworzenie (patrz \"{@book Crashing|AAG|2|Rozbicie}\" wcześniej w tym rozdziale).",
+          "Spelljammer statku może wykonać następujący atak, gdy statek wpada na inny obiekt lub na Gigantyczne stworzenie (patrz \"{@book Crashing|AAG|2|Rozbicie}\" wcześniej w tym rozdziale).",
           {
             "type": "entries",
             "name": "Kolczasty Taran",
             "entries": [
-              "{@atk mw} {@hit 8} trafienia, zasięg 0 stóp, jeden obiekt lub Kolosalne stworzenie. {@h}88 ({@damage 16d10}) obrażeń kłutych. Statek dzierzby otrzymuje połowę tych obrażeń i zatrzymuje się w miejscu. Chybienie: Atak nie zadaje obrażeń, cel przesuwa się do najbliższej wolnej przestrzeni poza torem statku dzierzby, a statek może kontynuować ruch, jeśli pozostało mu jakiekolwiek przemieszczenie."
+              "{@atk mw} {@hit 8} do trafienia, zasięg 0 stóp, jeden obiekt lub Gigantyczne stworzenie. {@h}88 ({@damage 16d10}) obrażeń kłutych. Statek dzierzby otrzymuje połowę tych obrażeń i zatrzymuje się w miejscu. Chybienie: Atak nie zadaje obrażeń, cel przesuwa się do najbliższej wolnej przestrzeni poza torem statku dzierzby, a statek może kontynuować ruch, jeśli pozostało mu jakiekolwiek przemieszczenie."
             ]
           }
         ]
@@ -1222,7 +1222,7 @@
             "type": "entries",
             "name": "Bełt",
             "entries": [
-              "{@atk rw} {@hit 6} trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
+              "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
             ]
           }
         ]
@@ -1236,7 +1236,7 @@
             "type": "entries",
             "name": "Kamień Mangonelu",
             "entries": [
-              "{@atk rw} {@hit 5} trafienia, zasięg 200/800 stóp (nie może trafić celów w promieniu 60 stóp od siebie), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
+              "{@atk rw} {@hit 5} do trafienia, zasięg 200/800 stóp (nie może trafić celów w promieniu 60 stóp od siebie), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
             ]
           }
         ]
@@ -1287,7 +1287,7 @@
             "type": "entries",
             "name": "Bełt",
             "entries": [
-              "{@atk rw} {@hit 6} trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
+              "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
             ]
           }
         ]
@@ -1301,7 +1301,7 @@
             "type": "entries",
             "name": "Kamień Mangonelu",
             "entries": [
-              "{@atk rw} {@hit 5} trafienia, zasięg 200/800 stóp (nie może trafić celów w promieniu 60 stóp od siebie), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
+              "{@atk rw} {@hit 5} do trafienia, zasięg 200/800 stóp (nie może trafić celów w promieniu 60 stóp od siebie), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
             ]
           }
         ]
@@ -1309,12 +1309,12 @@
       {
         "name": "Kolczasty Taran",
         "entries": [
-          "Spelljammer statku może wykonać następujący atak, gdy statek wpada na inny obiekt lub na Kolosalne stworzenie (patrz \"Zderzenia\" w rozdziale 2 Astral Adventurer's Guide).",
+          "Spelljammer statku może wykonać następujący atak, gdy statek wpada na inny obiekt lub na Gigantyczne stworzenie (patrz \"Zderzenia\" w rozdziale 2 Astral Adventurer's Guide).",
           {
             "type": "entries",
             "name": "Kolczasty Taran",
             "entries": [
-              "{@atk mw} {@hit 8} trafienia, zasięg 0 stóp, jeden obiekt lub Kolosalne stworzenie. {@h}88 ({@damage 16d10}) obrażeń kłutych. Statek kałamarnicy otrzymuje połowę tych obrażeń i zatrzymuje się w miejscu. {@m}Atak nie zadaje obrażeń, cel przesuwa się do najbliższej wolnej przestrzeni poza torem statku kałamarnicy, a statek może kontynuować ruch, jeśli pozostało mu jakiekolwiek przemieszczenie."
+              "{@atk mw} {@hit 8} do trafienia, zasięg 0 stóp, jeden obiekt lub Gigantyczne stworzenie. {@h}88 ({@damage 16d10}) obrażeń kłutych. Statek kałamarnicy otrzymuje połowę tych obrażeń i zatrzymuje się w miejscu. {@m} Atak nie zadaje obrażeń, cel przesuwa się do najbliższej wolnej przestrzeni poza torem statku kałamarnicy, a statek może kontynuować ruch, jeśli pozostało mu jakiekolwiek przemieszczenie."
             ]
           }
         ]
@@ -1355,7 +1355,7 @@
     ]
   },
   "star-moth": {
-    "name": "Gwiezdny Ćma",
+    "name": "Gwiezdna Ćma",
     "weapons": [
       {
         "name": "Balisty (×2)",
@@ -1366,7 +1366,7 @@
             "type": "entries",
             "name": "Bełt",
             "entries": [
-              "{@atk rw} {@hit 6} trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
+              "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
             ]
           }
         ]
@@ -1380,7 +1380,7 @@
             "type": "entries",
             "name": "Kamień Mangonelu",
             "entries": [
-              "{@atk rw} {@hit 5} trafienia, zasięg 200/800 stóp (nie może trafić celów w promieniu 60 stóp od siebie), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
+              "{@atk rw} {@hit 5} do trafienia, zasięg 200/800 stóp (nie może trafić celów w promieniu 60 stóp od siebie), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
             ]
           }
         ]
@@ -1479,7 +1479,7 @@
             "type": "entries",
             "name": "Bełt",
             "entries": [
-              "{@atk rw} {@hit 6} trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
+              "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
             ]
           }
         ]
@@ -1493,7 +1493,7 @@
             "type": "entries",
             "name": "Kamień Mangonelu",
             "entries": [
-              "{@atk rw} {@hit 5} trafienia, zasięg 200/800 stóp (nie może trafić celów w promieniu 60 stóp od siebie), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
+              "{@atk rw} {@hit 5} do trafienia, zasięg 200/800 stóp (nie może trafić celów w promieniu 60 stóp od siebie), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
             ]
           }
         ]
@@ -1540,12 +1540,12 @@
         "name": "Działa Oczostopowe (×3)",
         "entries": [
           "Załoga 1",
-          "Ta broń wygląda jak oko zamontowane na gałce ocznej.Obserwator stacjonujący w jednej z kapsuł medytacyjnych statku tyrana może widzieć okiem poprzez znajdujące się na niej {@status concentration||koncentrując się} (jak gdyby {@status concentration||koncentrując się} rzucił zaklęcie) i wykorzystać akcję do wykonania kolejnego ataku.",
+          "Ta broń wygląda jak oko zamontowane na gałce ocznej. Obserwator stacjonujący w jednej z kapsuł medytacyjnych statku tyrana może widzieć okiem poprzez znajdujące się na niej {@status concentration||koncentrując się} (jak gdyby {@status concentration||koncentrując się} rzucił zaklęcie) i wykorzystać akcję do wykonania kolejnego ataku.",
           {
             "type": "entries",
             "name": "Promień Niszczący",
             "entries": [
-              "{@atk rs} {@hit 8} trafienia, zasięg 120/480 stóp, jeden cel. {@h}35 ({@damage 10d6}) obrażeń od mocy."
+              "{@atk rs} {@hit 8} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}35 ({@damage 10d6}) obrażeń od mocy."
             ]
           }
         ]
@@ -1565,7 +1565,7 @@
     "token": "vehicles/tokens/AAG/Tyrant Ship.webp",
     "capacity": "Załoga 10, ładunek 20 ton",
     "lore": [
-      "{@creature Beholder||Widzowie} rzeźbi statki tyranów w kamieniu, używając ich promieni dezintegracji i używa tych statków do wędrówek po Planie Astralnym w poszukiwaniu światów do podbicia i rywalizujących ze sobą obserwatorów do zniszczenia. Nie ma dwóch identycznych statków tyranów, ale wszystkie mają jedną lub więcej cech przypominających ich twórców, takich jak bulwiasty kształt i łodygi oczu",
+      "{@creature Beholder||Obserwatorzy} rzeźbi statki tyranów w kamieniu, używając ich promieni dezintegracji i używa tych statków do wędrówek po Planie Astralnym w poszukiwaniu światów do podbicia i rywalizujących ze sobą obserwatorów do zniszczenia. Nie ma dwóch identycznych statków tyranów, ale wszystkie mają jedną lub więcej cech przypominających ich twórców, takich jak bulwiasty kształt i łodygi oczu",
       "Kulista komora na pokładzie dowodzenia statku działa jak {@item spelljamming helm|AAG}, do którego mogą się dostroić tylko obserwatorzy. Każdy obserwator przebywający w tej komnacie może się do niej dostroić. Zmniejszenie statku tyrana do 0 punktów wytrzymałości nie tylko go niszczy, ale także niszczy {@item spelljamming helm|AAG} statku i działa gałki ocznej.",
       "Statek tyranów nie może unosić się na wodzie, ale może bezpiecznie wylądować na ziemi."
     ],
@@ -1598,7 +1598,7 @@
             "type": "entries",
             "name": "Bełt",
             "entries": [
-              "{@atk rw} {@hit 6} trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
+              "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
             ]
           }
         ]
@@ -1727,21 +1727,21 @@
       {
         "name": "Balisty (×4)",
         "entries": [
-          "KP 15, PŻ 50",
-          "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażenia kłute."
+          "KP 15, PW 50",
+          "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
         ]
       },
       {
         "name": "Mangonele (×2)",
         "entries": [
-          "KP 15, PŻ 100",
-          "{@atk rw} {@hit 5} do trafienia, zasięg 200/800 stóp (nie można trafić celów w promieniu 60 stóp od niego), jeden cel. {@h}27 ({@damage 5d10}) obrażenia obuchowe."
+          "KP 15, PW 100",
+          "{@atk rw} {@hit 5} do trafienia, zasięg 200/800 stóp (nie można trafić celów w promieniu 60 stóp od niego), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
         ]
       },
       {
         "name": "Ram Marynarki Wojennej",
         "entries": [
-          "KP 20, PŻ 100",
+          "KP 20, PW 100",
           "Galera ma przewagę we wszystkich rzutach obronnych związanych z rozbiciem, gdy zderzy się ze stworzeniem lub przedmiotem. Wszelkie uszkodzenia powstałe w wyniku katastrofy są przypisywane taranowi morskiemu, a nie statkowi. Korzyści te nie mają zastosowania, jeśli inny statek zderzy się z kuchnią."
         ]
       }
@@ -1781,7 +1781,7 @@
               {
                 "type": "item",
                 "name": "Żagle i wiosła",
-                "entry": "Kuchnia ma jeden maszt o wysokości 30 metrów z żaglami do łapania wiatru i wiosła na dolnym pokładzie do wiosłowania."
+                "entry": "Kuchnia ma jeden maszt o wysokości 120 stóp z żaglami do łapania wiatru i wiosła na dolnym pokładzie do wiosłowania."
               }
             ]
           },
@@ -1794,10 +1794,10 @@
                 "type": "list",
                 "items": [
                   "Jeden kapitan ({@creature bandit captain})",
-                  "Pięciu innych oficerów: pierwszy oficer, bosman, kwatermistrz, chirurg i kucharz ({@creature scout||harcerze})",
+                  "Pięciu innych oficerów: pierwszy oficer, bosman, kwatermistrz, chirurg i kucharz ({@creature scout||zwiadowcy})",
                   "Czterdziestu dwóch marynarzy ({@creature commoner||zwykli ludzie})",
-                  "Dwunastu inżynierów oblężniczych ({@creature guard||gwardia})",
-                  "Dwadzieścia {@creature guard||gwardia}"
+                  "Dwunastu inżynierów oblężniczych ({@creature guard||strażnicy})",
+                  "Dwadzieścia {@creature guard||strażnicy}"
                 ]
               }
             ]
@@ -1829,12 +1829,12 @@
                   {
                     "type": "item",
                     "name": "Otwór",
-                    "entry": "Otwarta przestrzeń o szerokości 3 metrów i długości 80 stóp pośrodku pokładu rozciąga się od przodu do tyłu i prowadzi w dół do dolnego pokładu."
+                    "entry": "Otwarta przestrzeń o szerokości 10 stóp i długości 80 stóp pośrodku pokładu rozciąga się od przodu do tyłu i prowadzi w dół do dolnego pokładu."
                   },
                   {
                     "type": "item",
                     "name": "Balustrada",
-                    "entry": "Na obwodzie talii zbudowana jest poręcz o wysokości 3 stóp, zapewniająca {@quickref Cover||3||half cover} dla średnich stworzeń i {@quickref Cover||3||three-quarters cover} dla małych stworzeń znajdujących się za nią."
+                    "entry": "Na obwodzie talii zbudowana jest poręcz o wysokości 3 stóp, zapewniająca {@quickref Cover||3||połowiczną osłonę} dla średnich stworzeń i {@quickref Cover||3||trzy czwarte osłony} dla małych stworzeń znajdujących się za nią."
                   },
                   {
                     "type": "item",
@@ -1900,8 +1900,8 @@
       {
         "name": "Balista",
         "entries": [
-          "KP 15, PŻ 50",
-          "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażenia kłute.",
+          "KP 15, PW 50",
+          "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych.",
           "Łodzie kilowe zazwyczaj zawierają balistę tylko wtedy, gdy są wyposażone do walki."
         ]
       }
@@ -1937,7 +1937,7 @@
               {
                 "type": "item",
                 "name": "Żagle",
-                "entry": "Łódź kilowa ma jeden maszt o wysokości 3 metrów z żaglami."
+                "entry": "Łódź kilowa ma jeden maszt o wysokości 10 stóp z żaglami."
               }
             ]
           },
@@ -1970,7 +1970,7 @@
                   {
                     "type": "item",
                     "name": "Balustrada",
-                    "entry": "Pokład ma na obwodzie poręcz o wysokości 3 stóp, która zapewnia {@quickref Cover||3||half cover} dla średnich stworzeń i {@quickref Cover||3||three-quarters cover} dla małych stworzeń znajdujących się za nim."
+                    "entry": "Pokład ma na obwodzie poręcz o wysokości 3 stóp, która zapewnia {@quickref Cover||3||połowiczną osłonę} dla średnich stworzeń i {@quickref Cover||3||trzy czwarte osłony} dla małych stworzeń znajdujących się za nim."
                   }
                 ]
               }
@@ -1988,7 +1988,7 @@
                   {
                     "type": "item",
                     "name": "Szafki na nogi",
-                    "entry": "Pod każdym łóżkiem znajduje się szafka na nogi. Szafki są żelazne i mają KP 19, 18 punktów wytrzymałości oraz odporność na trucizny i obrażenia psychiczne."
+                    "entry": "Pod każdym łóżkiem znajduje się szafka na nogi. Szafki są żelazne i mają KP 19, 18 punktów wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne."
                   },
                   {
                     "type": "item",
@@ -2004,7 +2004,7 @@
     ]
   },
   "longship": {
-    "name": "Długi Okręt",
+    "name": "Drakkar",
     "token": "vehicles/tokens/GoS/Longship.webp",
     "dimensions": "70 stóp × 20 stóp",
     "speed": "-",
@@ -2085,12 +2085,12 @@
                   {
                     "type": "item",
                     "name": "Wiosła",
-                    "entry": "W pokładzie wbudowanych jest szesnaście ławek, każda z wiosłem o długości 5 metrów. Kiedy statek jest wiosłowany, członkowie załogi siedzą na tych ławkach i obsługują wiosła. Na ścianach wisi pięć zapasowych wioseł."
+                    "entry": "W pokładzie wbudowanych jest szesnaście ławek, każda z wiosłem o długości 15 stóp. Kiedy statek jest wiosłowany, członkowie załogi siedzą na tych ławkach i obsługują wiosła. Na ścianach wisi pięć zapasowych wioseł."
                   },
                   {
                     "type": "item",
                     "name": "Balustrada",
-                    "entry": "Pokład ma wysoką na 3 stopy poręcz pokrytą drewnianymi tarczami na całym obwodzie, która zapewnia {@quickref Cover||3||half cover} dla średnich stworzeń i {@quickref Cover||3||three-quarters cover} dla małych stworzeń znajdujących się za nim."
+                    "entry": "Pokład ma wysoką na 3 stopy poręcz pokrytą drewnianymi tarczami na całym obwodzie, która zapewnia {@quickref Cover||3||połowiczną osłonę} dla średnich stworzeń i {@quickref Cover||3||trzy czwarte osłony} dla małych stworzeń znajdujących się za nim."
                   }
                 ]
               }
@@ -2147,15 +2147,15 @@
       {
         "name": "Balista",
         "entries": [
-          "KP 15, PŻ 50",
-          "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażenia kłute."
+          "KP 15, PW 50",
+          "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
         ]
       },
       {
         "name": "Mangonel",
         "entries": [
-          "KP 15, PŻ 100",
-          "{@atk rw} {@hit 5} do trafienia, zasięg 200/800 stóp (nie można trafić celów w promieniu 60 stóp od niego), jeden cel. {@h}27 ({@damage 5d10}) obrażenia obuchowe."
+          "KP 15, PW 100",
+          "{@atk rw} {@hit 5} do trafienia, zasięg 200/800 stóp (nie można trafić celów w promieniu 60 stóp od niego), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
         ]
       }
     ],
@@ -2186,12 +2186,12 @@
               {
                 "type": "item",
                 "name": "Drzwi",
-                "entry": "Drzwi statku są wykonane z drewna i posiadają KP 15, 18 punktów wytrzymałości oraz odporność na trucizny i obrażenia psychiczne. Zamek można otworzyć za pomocą udanego testu Zręczności {@dc 15} wykonanego przy użyciu narzędzi złodziei, a drzwi można wyważyć za pomocą udanego testu Siły (sportu) {@dc 20}."
+                "entry": "Drzwi statku są wykonane z drewna i posiadają KP 15, 18 punktów wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne. Zamek można otworzyć za pomocą udanego testu Zręczności {@dc 15} wykonanego przy użyciu narzędzi złodziei, a drzwi można wyważyć za pomocą udanego testu Siły (sportu) {@dc 20}."
               },
               {
                 "type": "item",
                 "name": "Szafki na nogi",
-                "entry": "Szafki na statku są żelazne i mają KP 19, 18 punktów wytrzymałości oraz odporność na trucizny i obrażenia psychiczne."
+                "entry": "Szafki na statku są żelazne i mają KP 19, 18 punktów wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne."
               },
               {
                 "type": "item",
@@ -2242,17 +2242,17 @@
                   {
                     "type": "item",
                     "name": "Właz",
-                    "entry": "Zadaszony otwór o powierzchni 3 metrów kwadratowych prowadzi na dolny pokład (obszar W8)."
+                    "entry": "Zadaszony otwór o powierzchni 10 stóp kwadratowych prowadzi na dolny pokład (obszar W8)."
                   },
                   {
                     "type": "item",
                     "name": "Balustrada",
-                    "entry": "Główny pokład ma na obwodzie poręcz o wysokości 3 stóp, która zapewnia {@quickref Cover||3||half cover} dla średnich stworzeń i {@quickref Cover||3||three-quarters cover} dla małych stworzeń za nim."
+                    "entry": "Główny pokład ma na obwodzie poręcz o wysokości 3 stóp, która zapewnia {@quickref Cover||3||połowiczną osłonę} dla średnich stworzeń i {@quickref Cover||3||trzy czwarte osłony} dla małych stworzeń za nim."
                   },
                   {
                     "type": "item",
                     "name": "Łodzie wiosłowe",
-                    "entry": "Na tym pokładzie cztery {@vehicle rowboat||łodzie wiosłowe} są ułożone jeden na drugim.Liny i bloczki mogą podnosić te łodzie do wody i z niej."
+                    "entry": "Na tym pokładzie cztery {@vehicle rowboat||łodzie wiosłowe} są ułożone jeden na drugim. Liny i bloczki mogą podnosić te łodzie do wody i z niej."
                   }
                 ]
               }
@@ -2303,7 +2303,7 @@
                   {
                     "type": "item",
                     "name": "Balustrada",
-                    "entry": "Dziobek ma na obwodzie poręcz o wysokości 3 stóp, która zapewnia {@quickref Cover||3||half cover} dla średnich stworzeń i {@quickref Cover||3||three-quarters cover} dla małych stworzeń za nim."
+                    "entry": "Dziobek ma na obwodzie poręcz o wysokości 3 stóp, która zapewnia {@quickref Cover||3||połowiczną osłonę} dla średnich stworzeń i {@quickref Cover||3||trzy czwarte osłony} dla małych stworzeń za nim."
                   }
                 ]
               }
@@ -2321,7 +2321,7 @@
                   {
                     "type": "item",
                     "name": "Balustrada",
-                    "entry": "Nadbudówka ma na obwodzie poręcz o wysokości 3 stóp, która zapewnia {@quickref Cover||3||half cover} dla średnich stworzeń i {@quickref Cover||3||three-quarters cover} dla małych stworzeń znajdujących się za nią."
+                    "entry": "Nadbudówka ma na obwodzie poręcz o wysokości 3 stóp, która zapewnia {@quickref Cover||3||połowiczną osłonę} dla średnich stworzeń i {@quickref Cover||3||trzy czwarte osłony} dla małych stworzeń znajdujących się za nią."
                   },
                   {
                     "type": "item",
@@ -2520,21 +2520,21 @@
       {
         "name": "Balisty (×2)",
         "entries": [
-          "KP 15, PŻ 50",
-          "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażenia kłute."
+          "KP 15, PW 50",
+          "{@atk rw} {@hit 6} do trafienia, zasięg 120/480 stóp, jeden cel. {@h}16 ({@damage 3d10}) obrażeń kłutych."
         ]
       },
       {
         "name": "Mangonele (×2)",
         "entries": [
-          "KP 15, PŻ 100",
-          "{@atk rw} {@hit 5} do trafienia, zasięg 200/800 stóp (nie można trafić celów w promieniu 60 stóp od niego), jeden cel. {@h}27 ({@damage 5d10}) obrażenia obuchowe."
+          "KP 15, PW 100",
+          "{@atk rw} {@hit 5} do trafienia, zasięg 200/800 stóp (nie można trafić celów w promieniu 60 stóp od niego), jeden cel. {@h}27 ({@damage 5d10}) obrażeń obuchowych."
         ]
       },
       {
         "name": "Ram Marynarki Wojennej",
         "entries": [
-          "KP 20, PŻ 100",
+          "KP 20, PW 100",
           "Okręt wojenny ma przewagę we wszystkich rzutach obronnych związanych z rozbiciem się, gdy zderzy się ze stworzeniem lub przedmiotem. Wszelkie uszkodzenia powstałe w wyniku katastrofy są przypisywane taranowi morskiemu, a nie statkowi. Korzyści te nie mają zastosowania, jeśli inny statek zderzy się z okrętem wojennym."
         ]
       }
@@ -2565,12 +2565,12 @@
               {
                 "type": "item",
                 "name": "Drzwi",
-                "entry": "Drzwi statku są wykonane z drewna i posiadają KP 15, 18 punktów wytrzymałości oraz odporność na trucizny i obrażenia psychiczne. Zamek można otworzyć za pomocą udanego testu Zręczności {@dc 15} wykonanego przy użyciu narzędzi złodziei, a drzwi można wyważyć za pomocą udanego testu Siły (sportu) {@dc 20}."
+                "entry": "Drzwi statku są wykonane z drewna i posiadają KP 15, 18 punktów wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne. Zamek można otworzyć za pomocą udanego testu Zręczności {@dc 15} wykonanego przy użyciu narzędzi złodziei, a drzwi można wyważyć za pomocą udanego testu Siły (sportu) {@dc 20}."
               },
               {
                 "type": "item",
                 "name": "Szafki na nogi",
-                "entry": "Szafki na statku są żelazne i mają KP 19, 18 punktów wytrzymałości oraz odporność na trucizny i obrażenia psychiczne."
+                "entry": "Szafki na statku są żelazne i mają KP 19, 18 punktów wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne."
               },
               {
                 "type": "item",
@@ -2606,8 +2606,8 @@
               {
                 "type": "list",
                 "items": [
-                  "Czterdziestu żołnierzy ({@creature guard||gwardia})",
-                  "Ośmiu inżynierów oblężniczych ({@creature guard||gwardia})",
+                  "Czterdziestu żołnierzy ({@creature guard||strażnicy})",
+                  "Ośmiu inżynierów oblężniczych ({@creature guard||strażnicy})",
                   "Jeden {@creature priest} (chirurg okrętowy)"
                 ]
               }
@@ -2630,17 +2630,17 @@
                   {
                     "type": "item",
                     "name": "Właz",
-                    "entry": "Zadaszony otwór o powierzchni 3 metrów kwadratowych prowadzi na dolny pokład (obszar W8)."
+                    "entry": "Zadaszony otwór o powierzchni 10 stóp kwadratowych prowadzi na dolny pokład (obszar W8)."
                   },
                   {
                     "type": "item",
                     "name": "Balustrada",
-                    "entry": "Główny pokład ma na obwodzie poręcz o wysokości 3 stóp, która zapewnia {@quickref Cover||3||half cover} dla średnich stworzeń i {@quickref Cover||3||three-quarters cover} dla małych stworzeń za nim."
+                    "entry": "Główny pokład ma na obwodzie poręcz o wysokości 3 stóp, która zapewnia {@quickref Cover||3||połowiczną osłonę} dla średnich stworzeń i {@quickref Cover||3||trzy czwarte osłony} dla małych stworzeń za nim."
                   },
                   {
                     "type": "item",
                     "name": "Łodzie wiosłowe",
-                    "entry": "Na tym pokładzie cztery {@vehicle rowboat||łodzie wiosłowe} są ułożone jeden na drugim.Liny i bloczki mogą podnosić te łodzie do wody i z niej."
+                    "entry": "Na tym pokładzie cztery {@vehicle rowboat||łodzie wiosłowe} są ułożone jeden na drugim. Liny i bloczki mogą podnosić te łodzie do wody i z niej."
                   }
                 ]
               }
@@ -2696,7 +2696,7 @@
                   {
                     "type": "item",
                     "name": "Balustrada",
-                    "entry": "Dziobek ma na obwodzie poręcz o wysokości 3 stóp, która zapewnia {@quickref Cover||3||half cover} dla średnich stworzeń i {@quickref Cover||3||three-quarters cover} dla małych stworzeń za nim."
+                    "entry": "Dziobek ma na obwodzie poręcz o wysokości 3 stóp, która zapewnia {@quickref Cover||3||połowiczną osłonę} dla średnich stworzeń i {@quickref Cover||3||trzy czwarte osłony} dla małych stworzeń za nim."
                   }
                 ]
               }
@@ -2719,7 +2719,7 @@
                   {
                     "type": "item",
                     "name": "Balustrada",
-                    "entry": "Nadbudówka ma na obwodzie poręcz o wysokości 3 stóp, która zapewnia {@quickref Cover||3||half cover} dla średnich stworzeń i {@quickref Cover||3||three-quarters cover} dla małych stworzeń znajdujących się za nią."
+                    "entry": "Nadbudówka ma na obwodzie poręcz o wysokości 3 stóp, która zapewnia {@quickref Cover||3||połowiczną osłonę} dla średnich stworzeń i {@quickref Cover||3||trzy czwarte osłony} dla małych stworzeń znajdujących się za nią."
                   },
                   {
                     "type": "item",

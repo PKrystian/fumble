@@ -6,9 +6,9 @@
       "page": 4,
       "entries": [
         "Dungeons & Dragons: Red Dragon's Tale to przygoda towarzysząca zestawowi LEGO® Ideas o tej samej nazwie",
-        "Aby rozegrać tę przygodę, potrzebujesz jednej osoby, która będzie Mistrzem Podziemi i maksymalnie czterech innych osób, które będą odgrywać rolę bohaterów, zwanych dalej Postaciami Graczy. Podczas tej przygody wspólnie zbudujecie zestaw LEGO Ideas.",
-        "Jeśli jesteś Mistrzem Podziemi, przeczytaj pozostałym graczom tekst w ramce w sekcji \"O bohaterach\", a następnie przejrzyj sekcję \"Przebieg przygody\".",
-        "Jeśli nie jesteś Mistrzem Podziemi, wybierz Postać Gracza z opcji wymienionych w poniższej tabeli. Do każdej postaci gracza dołączona jest minifigurka LEGO, kilka akcesoriów do minifigurek oraz karta postaci zawierająca więcej informacji o tej postaci.",
+        "Aby rozegrać tę przygodę, potrzebujesz jednej osoby, która będzie Mistrzem Gry i maksymalnie czterech innych osób, które będą odgrywać rolę bohaterów, zwanych dalej Postaciami Graczy. Podczas tej przygody wspólnie zbudujecie zestaw LEGO Ideas.",
+        "Jeśli jesteś Mistrzem Gry, przeczytaj pozostałym graczom tekst w ramce w sekcji \"O bohaterach\", a następnie przejrzyj sekcję \"Przebieg przygody\".",
+        "Jeśli nie jesteś Mistrzem Gry, wybierz Postać Gracza z opcji wymienionych w poniższej tabeli. Do każdej postaci gracza dołączona jest minifigurka LEGO, kilka akcesoriów do minifigurek oraz karta postaci zawierająca więcej informacji o tej postaci.",
         {
           "type": "table",
           "caption": "Postacie Graczy",
@@ -24,7 +24,7 @@
           ],
           "rows": [
             [
-              "{@5etoolsImg Krasnoludzki Kleryk|pdf/LRDT/Dwarf Cleric.pdf}",
+              "{@5etoolsImg Krasnoludzki Kapłan|pdf/LRDT/Dwarf Cleric.pdf}",
               "Odważny obrońca i uzdrowiciel",
               "Zbroja, Święty Symbol, Warhammer"
             ],
@@ -39,13 +39,13 @@
               "Pancerz, Długi Miecz, Tarcza, Krótki Miecz"
             ],
             [
-              "{@5etoolsImg Ork Łotr|pdf/LRDT/Orc Rogue.pdf}",
+              "{@5etoolsImg Ork Łotrzyk|pdf/LRDT/Orc Rogue.pdf}",
               "Podstępny i przebiegły ekspert",
               "Peleryna, 2 sztylety, lekka kusza"
             ]
           ]
         },
-        "Pozostała część tej książki jest przeznaczona wyłącznie dla oczu Mistrza Podziemi. Jeśli nie jesteś Mistrzem Podziemi, przestań czytać teraz!",
+        "Pozostała część tej książki jest przeznaczona wyłącznie dla oczu Mistrza Gry. Jeśli nie jesteś Mistrzem Gry, przestań czytać teraz!",
         {
           "type": "section",
           "name": "O Bohaterach",
@@ -62,17 +62,17 @@
                       "name": "Pozdrawiam, Mistrzu Lochów",
                       "page": 4,
                       "entries": [
-                        "Przed rozpoczęciem przygody upewnij się, że pozostali gracze wybrali postać gracza (krasnoludzki duchowny, elfi czarodziej, wojownik gnomów lub orkowy łotr) i wyposażyli swoje postacie LEGO w początkowy sprzęt wskazany w tabeli postaci graczy.",
+                        "Przed rozpoczęciem przygody upewnij się, że pozostali gracze wybrali postać gracza (krasnoludzki kapłan, elfi czarodziej, wojownik gnomów lub orkowy łotrzyk) i wyposażyli swoje postacie LEGO w początkowy sprzęt wskazany w tabeli postaci graczy.",
                         "Poproś każdego gracza, aby nadał swojej postaci imię. Gdy wszystkie Postacie Graczy będą już miały imiona, przeczytaj pozostałym graczom następujący tekst w ramce:",
                         {
                           "type": "inset",
                           "page": 4,
                           "entries": [
-                            "Kiedy podczas przygody zapytam Cię, co chcesz, aby Twoja postać zrobiła, pamiętaj o następujących kwestiach:",
-                            "{@5etoolsImg Krasnoludzki Kleryk|pdf/LRDT/Dwarf Cleric.pdf} nosi dobrą zbroję, dzierży imponującą broń i przekazuje zarówno pomocną, jak i szkodliwą magię poprzez święty symbol, który ucieleśnia ich wiarę.",
+                            "Kiedy podczas przygody zapytam cię, co chcesz, aby twoja postać zrobiła, pamiętaj o następujących kwestiach:",
+                            "{@5etoolsImg Krasnoludzki Kapłan|pdf/LRDT/Dwarf Cleric.pdf} nosi dobrą zbroję, dzierży imponującą broń i przekazuje zarówno pomocną, jak i szkodliwą magię poprzez święty symbol, który ucieleśnia ich wiarę.",
                             "{@5etoolsImg Czarodziej Elfów|pdf/LRDT/Elf Wizard.pdf} zna wiele zaklęć, w tym tworzące kule ognia, zmieniające stworzenia {@condition invisible} i rozpraszające inne magiczne efekty. Czarodziej może także identyfikować magiczne przedmioty.",
                             "{@5etoolsImg Wojownik Gnomów|pdf/LRDT/Gnome Fighter.pdf} jest silny, wysportowany, dobrze opancerzony, biegły w posługiwaniu się bronią i jest w stanie wytrzymać wiele kar.",
-                            "{@5etoolsImg Ork Łotr|pdf/LRDT/Orc Rogue.pdf} może być cichy, podstępnie atakować wrogów, którzy nie patrzą, wspinać się po ścianach, otwierać zamki i rozbrajać pułapki."
+                            "{@5etoolsImg Ork Łotrzyk|pdf/LRDT/Orc Rogue.pdf} może być cichy, podstępnie atakować wrogów, którzy nie patrzą, wspinać się po ścianach, otwierać zamki i rozbrajać pułapki."
                           ],
                           "id": "005"
                         }
@@ -102,7 +102,7 @@
                   "type": "item",
                   "name": "Korzystanie z zasad D&D",
                   "entries": [
-                    "Jeśli ty i inni gracze znacie grę RPG Dungeons & Dragons, możecie rozpocząć tę przygodę, korzystając z podstawowych zasad D&D piątej edycji ({@book Player's Handbook|PHB}, {@book Dungeon Master's Guide|PHB}, I {@book Monster Manual|MM}). Oprócz zasad książki te zawierają opisy stworzeń, zaklęć i przedmiotów pojawiających się w tej przygodzie."
+                    "Jeśli ty i inni gracze znacie grę RPG Dungeons & Dragons, możecie rozpocząć tę przygodę, korzystając z podstawowych zasad D&D piątej edycji ({@book Podręcznik Gracza|PHB}, {@book Dungeon Master's Guide|PHB} i {@book Podręcznik Potworów|MM}). Oprócz zasad książki te zawierają opisy stworzeń, zaklęć i przedmiotów pojawiających się w tej przygodzie."
                   ]
                 },
                 {
@@ -123,19 +123,19 @@
           "page": 4,
           "entries": [
             "Przygoda toczy się wśród ruin kamiennej wieży położonej przy zakurzonej drodze. W tej wieży znajduje się słynna karczma o nazwie Inn Plain Sight. Podróżni zachwycają się jedzeniem w zajeździe, zwłaszcza gorącymi skrzydełkami.",
-            "W poniższej sekcji \"Schemat Czarnoksiężnika\" omówiono nikczemny wątek, który wprawia w ruch przygodę. Sekcja \"Postęp w przygodzie\" podsumowuje prawdopodobny przebieg wydarzeń, gdy Postacie Gracza zostaną w to zaangażowane. Dalsza część przygody podzielona jest na sześć scen. Każda scena wykorzystuje inne elementy zestawu LEGO Ideas, opisuje ważne funkcje w poszczególnych lokalizacjach i wyjaśnia, jak zachowują się stworzenia w każdej lokalizacji.",
+            "W poniższej sekcji \"Schemat Zaklinacza\" omówiono nikczemny wątek, który wprawia w ruch przygodę. Sekcja \"Postęp w przygodzie\" podsumowuje prawdopodobny przebieg wydarzeń, gdy Postacie Gracza zostaną w to zaangażowane. Dalsza część przygody podzielona jest na sześć scen. Każda scena wykorzystuje inne elementy zestawu LEGO Ideas, opisuje ważne funkcje w poszczególnych lokalizacjach i wyjaśnia, jak zachowują się stworzenia w każdej lokalizacji.",
             {
               "type": "entries",
               "entries": [
                 {
                   "type": "entries",
-                  "name": "Schemat Czarownika",
+                  "name": "Schemat Zaklinacza",
                   "page": 4,
                   "entries": [
-                    "{@creature Ervan Soulfallen|LRDT}, zły czarodziej o złej reputacji, chciał zdobyć jajo od czerwonego smoka. Ubrany w magiczne przebranie, Ervan udał się do Inn Plain Sight, przydrożnej gospody przymocowanej do rozpadającej się kamiennej wieży. Niedaleko zrujnowanej wieży znajduje się góra, na której mieszka czerwony smok o imieniu Cinderhowl.",
+                    "{@creature Ervan Soulfallen|LRDT}, zły zaklinacz o złej reputacji, chciał zdobyć jajo od czerwonego smoka. Ubrany w magiczne przebranie, Ervan udał się do Inn Plain Sight, przydrożnej gospody przymocowanej do rozpadającej się kamiennej wieży. Niedaleko zrujnowanej wieży znajduje się góra, na której mieszka czerwony smok o imieniu Cinderhowl.",
                     "Po uwięzieniu karczmarza w lochach wieży Ervan przejął karczmę pod przybranym nazwiskiem: Merry Rumwell. Kilka dni później do gospody przybyła grupa poszukiwaczy przygód zwana Hard Way. Ervan wynajął ich, aby ukradli jedno z jaj Cinderhowla, obiecując w zamian złoto i darmowe gorące skrzydełka. Kiedy poszukiwacze przygód zgodnie z planem dostarczyli jajo Ervanowi, ten ich zdradził. Zabił ich magią, a szczątki ukrył w podziemiach wieży.",
                     "Spodziewając się, że kradzież jaja rozwścieczy Cinderhowl, Ervan zdecydował się pozostać w gospodzie, poza zasięgiem wzroku smoka. Ukrył jajo i ma nadzieję, że wkrótce się wykluje. Po wykluciu się jaja Ervan planuje wytresować jaszczura smoka, aby wykonał jego zły rozkaz.",
-                    "Przygoda rozpoczyna się, gdy Postacie Graczy niespodziewanie przybywają do gospody, nieświadome, że przebywa tam zły czarnoksiężnik pod postacią karczmarza."
+                    "Przygoda rozpoczyna się, gdy Postacie Graczy niespodziewanie przybywają do gospody, nieświadome, że przebywa tam zły zaklinacz pod postacią karczmarza."
                   ],
                   "id": "009"
                 },
@@ -153,7 +153,7 @@
                           "type": "item",
                           "name": "Scena 1: Zajazd na widoku",
                           "entries": [
-                            "Bohaterowie Graczy spotykają Merry'ego Rumwella, rzekomego właściciela Inn Plain Sight, który oferuje im gorące skrzydełka. Przeszukanie zajazdu ujawnia, że ​​nie wszystko jest tym, czym się wydaje."
+                            "Bohaterowie Graczy spotykają Merry'ego Rumwella, rzekomego właściciela Inn Plain Sight, który oferuje im gorące skrzydełka. Przeszukanie zajazdu ujawnia, że nie wszystko jest tym, czym się wydaje."
                           ]
                         },
                         {
@@ -188,7 +188,7 @@
                           "type": "item",
                           "name": "Scena 6: Smok",
                           "entries": [
-                            "Czerwony smok Cinderhowl przybywa do wieży i oskarża Postaci Gracza o kradzież jej jaja, myląc je z inną grupą poszukiwaczy przygód. Tymczasem Ervan próbuje zneutralizować smoka za pomocą magii. Postacie graczy muszą przetrwać smoka i pokonać złego czarownika, aby zwyciężyć."
+                            "Czerwony smok Cinderhowl przybywa do wieży i oskarża Postaci Gracza o kradzież jej jaja, myląc je z inną grupą poszukiwaczy przygód. Tymczasem Ervan próbuje zneutralizować smoka za pomocą magii. Postacie graczy muszą przetrwać smoka i pokonać złego zaklinacza, aby zwyciężyć."
                           ]
                         }
                       ]
@@ -221,17 +221,17 @@
                   "name": "Pozdrawiam, Mistrzu Lochów",
                   "page": 4,
                   "entries": [
-                    "Przed rozpoczęciem przygody upewnij się, że pozostali gracze wybrali postać gracza (krasnoludzki duchowny, elfi czarodziej, wojownik gnomów lub orkowy łotr) i wyposażyli swoje postacie LEGO w początkowy sprzęt wskazany w tabeli postaci graczy.",
+                    "Przed rozpoczęciem przygody upewnij się, że pozostali gracze wybrali postać gracza (krasnoludzki kapłan, elfi czarodziej, wojownik gnomów lub orkowy łotrzyk) i wyposażyli swoje postacie LEGO w początkowy sprzęt wskazany w tabeli postaci graczy.",
                     "Poproś każdego gracza, aby nadał swojej postaci imię. Gdy wszystkie Postacie Graczy będą już miały imiona, przeczytaj pozostałym graczom następujący tekst w ramce:",
                     {
                       "type": "inset",
                       "page": 4,
                       "entries": [
-                        "Kiedy podczas przygody zapytam Cię, co chcesz, aby Twoja postać zrobiła, pamiętaj o następujących kwestiach:",
-                        "{@5etoolsImg Krasnoludzki Kleryk|pdf/LRDT/Dwarf Cleric.pdf} nosi dobrą zbroję, dzierży imponującą broń i przekazuje zarówno pomocną, jak i szkodliwą magię poprzez święty symbol, który ucieleśnia ich wiarę.",
+                        "Kiedy podczas przygody zapytam cię, co chcesz, aby twoja postać zrobiła, pamiętaj o następujących kwestiach:",
+                        "{@5etoolsImg Krasnoludzki Kapłan|pdf/LRDT/Dwarf Cleric.pdf} nosi dobrą zbroję, dzierży imponującą broń i przekazuje zarówno pomocną, jak i szkodliwą magię poprzez święty symbol, który ucieleśnia ich wiarę.",
                         "{@5etoolsImg Czarodziej Elfów|pdf/LRDT/Elf Wizard.pdf} zna wiele zaklęć, w tym tworzące kule ognia, zmieniające stworzenia {@condition invisible} i rozpraszające inne magiczne efekty. Czarodziej może także identyfikować magiczne przedmioty.",
                         "{@5etoolsImg Wojownik Gnomów|pdf/LRDT/Gnome Fighter.pdf} jest silny, wysportowany, dobrze opancerzony, biegły w posługiwaniu się bronią i jest w stanie wytrzymać wiele kar.",
-                        "{@5etoolsImg Ork Łotr|pdf/LRDT/Orc Rogue.pdf} może być cichy, podstępnie atakować wrogów, którzy nie patrzą, wspinać się po ścianach, otwierać zamki i rozbrajać pułapki."
+                        "{@5etoolsImg Ork Łotrzyk|pdf/LRDT/Orc Rogue.pdf} może być cichy, podstępnie atakować wrogów, którzy nie patrzą, wspinać się po ścianach, otwierać zamki i rozbrajać pułapki."
                       ],
                       "id": "005"
                     }
@@ -258,17 +258,17 @@
               "name": "Pozdrawiam, Mistrzu Lochów",
               "page": 4,
               "entries": [
-                "Przed rozpoczęciem przygody upewnij się, że pozostali gracze wybrali postać gracza (krasnoludzki duchowny, elfi czarodziej, wojownik gnomów lub orkowy łotr) i wyposażyli swoje postacie LEGO w początkowy sprzęt wskazany w tabeli postaci graczy.",
+                "Przed rozpoczęciem przygody upewnij się, że pozostali gracze wybrali postać gracza (krasnoludzki kapłan, elfi czarodziej, wojownik gnomów lub orkowy łotrzyk) i wyposażyli swoje postacie LEGO w początkowy sprzęt wskazany w tabeli postaci graczy.",
                 "Poproś każdego gracza, aby nadał swojej postaci imię. Gdy wszystkie Postacie Graczy będą już miały imiona, przeczytaj pozostałym graczom następujący tekst w ramce:",
                 {
                   "type": "inset",
                   "page": 4,
                   "entries": [
-                    "Kiedy podczas przygody zapytam Cię, co chcesz, aby Twoja postać zrobiła, pamiętaj o następujących kwestiach:",
-                    "{@5etoolsImg Krasnoludzki Kleryk|pdf/LRDT/Dwarf Cleric.pdf} nosi dobrą zbroję, dzierży imponującą broń i przekazuje zarówno pomocną, jak i szkodliwą magię poprzez święty symbol, który ucieleśnia ich wiarę.",
+                    "Kiedy podczas przygody zapytam cię, co chcesz, aby twoja postać zrobiła, pamiętaj o następujących kwestiach:",
+                    "{@5etoolsImg Krasnoludzki Kapłan|pdf/LRDT/Dwarf Cleric.pdf} nosi dobrą zbroję, dzierży imponującą broń i przekazuje zarówno pomocną, jak i szkodliwą magię poprzez święty symbol, który ucieleśnia ich wiarę.",
                     "{@5etoolsImg Czarodziej Elfów|pdf/LRDT/Elf Wizard.pdf} zna wiele zaklęć, w tym tworzące kule ognia, zmieniające stworzenia {@condition invisible} i rozpraszające inne magiczne efekty. Czarodziej może także identyfikować magiczne przedmioty.",
                     "{@5etoolsImg Wojownik Gnomów|pdf/LRDT/Gnome Fighter.pdf} jest silny, wysportowany, dobrze opancerzony, biegły w posługiwaniu się bronią i jest w stanie wytrzymać wiele kar.",
-                    "{@5etoolsImg Ork Łotr|pdf/LRDT/Orc Rogue.pdf} może być cichy, podstępnie atakować wrogów, którzy nie patrzą, wspinać się po ścianach, otwierać zamki i rozbrajać pułapki."
+                    "{@5etoolsImg Ork Łotrzyk|pdf/LRDT/Orc Rogue.pdf} może być cichy, podstępnie atakować wrogów, którzy nie patrzą, wspinać się po ścianach, otwierać zamki i rozbrajać pułapki."
                   ],
                   "id": "005"
                 }
@@ -289,17 +289,17 @@
           "name": "Pozdrawiam, Mistrzu Lochów",
           "page": 4,
           "entries": [
-            "Przed rozpoczęciem przygody upewnij się, że pozostali gracze wybrali postać gracza (krasnoludzki duchowny, elfi czarodziej, wojownik gnomów lub orkowy łotr) i wyposażyli swoje postacie LEGO w początkowy sprzęt wskazany w tabeli postaci graczy.",
+            "Przed rozpoczęciem przygody upewnij się, że pozostali gracze wybrali postać gracza (krasnoludzki kapłan, elfi czarodziej, wojownik gnomów lub orkowy łotrzyk) i wyposażyli swoje postacie LEGO w początkowy sprzęt wskazany w tabeli postaci graczy.",
             "Poproś każdego gracza, aby nadał swojej postaci imię. Gdy wszystkie Postacie Graczy będą już miały imiona, przeczytaj pozostałym graczom następujący tekst w ramce:",
             {
               "type": "inset",
               "page": 4,
               "entries": [
-                "Kiedy podczas przygody zapytam Cię, co chcesz, aby Twoja postać zrobiła, pamiętaj o następujących kwestiach:",
-                "{@5etoolsImg Krasnoludzki Kleryk|pdf/LRDT/Dwarf Cleric.pdf} nosi dobrą zbroję, dzierży imponującą broń i przekazuje zarówno pomocną, jak i szkodliwą magię poprzez święty symbol, który ucieleśnia ich wiarę.",
+                "Kiedy podczas przygody zapytam cię, co chcesz, aby twoja postać zrobiła, pamiętaj o następujących kwestiach:",
+                "{@5etoolsImg Krasnoludzki Kapłan|pdf/LRDT/Dwarf Cleric.pdf} nosi dobrą zbroję, dzierży imponującą broń i przekazuje zarówno pomocną, jak i szkodliwą magię poprzez święty symbol, który ucieleśnia ich wiarę.",
                 "{@5etoolsImg Czarodziej Elfów|pdf/LRDT/Elf Wizard.pdf} zna wiele zaklęć, w tym tworzące kule ognia, zmieniające stworzenia {@condition invisible} i rozpraszające inne magiczne efekty. Czarodziej może także identyfikować magiczne przedmioty.",
                 "{@5etoolsImg Wojownik Gnomów|pdf/LRDT/Gnome Fighter.pdf} jest silny, wysportowany, dobrze opancerzony, biegły w posługiwaniu się bronią i jest w stanie wytrzymać wiele kar.",
-                "{@5etoolsImg Ork Łotr|pdf/LRDT/Orc Rogue.pdf} może być cichy, podstępnie atakować wrogów, którzy nie patrzą, wspinać się po ścianach, otwierać zamki i rozbrajać pułapki."
+                "{@5etoolsImg Ork Łotrzyk|pdf/LRDT/Orc Rogue.pdf} może być cichy, podstępnie atakować wrogów, którzy nie patrzą, wspinać się po ścianach, otwierać zamki i rozbrajać pułapki."
               ],
               "id": "005"
             }
@@ -314,17 +314,17 @@
       "name": "Pozdrawiam, Mistrzu Lochów",
       "page": 4,
       "entries": [
-        "Przed rozpoczęciem przygody upewnij się, że pozostali gracze wybrali postać gracza (krasnoludzki duchowny, elfi czarodziej, wojownik gnomów lub orkowy łotr) i wyposażyli swoje postacie LEGO w początkowy sprzęt wskazany w tabeli postaci graczy.",
+        "Przed rozpoczęciem przygody upewnij się, że pozostali gracze wybrali postać gracza (krasnoludzki kapłan, elfi czarodziej, wojownik gnomów lub orkowy łotrzyk) i wyposażyli swoje postacie LEGO w początkowy sprzęt wskazany w tabeli postaci graczy.",
         "Poproś każdego gracza, aby nadał swojej postaci imię. Gdy wszystkie Postacie Graczy będą już miały imiona, przeczytaj pozostałym graczom następujący tekst w ramce:",
         {
           "type": "inset",
           "page": 4,
           "entries": [
-            "Kiedy podczas przygody zapytam Cię, co chcesz, aby Twoja postać zrobiła, pamiętaj o następujących kwestiach:",
-            "{@5etoolsImg Krasnoludzki Kleryk|pdf/LRDT/Dwarf Cleric.pdf} nosi dobrą zbroję, dzierży imponującą broń i przekazuje zarówno pomocną, jak i szkodliwą magię poprzez święty symbol, który ucieleśnia ich wiarę.",
+            "Kiedy podczas przygody zapytam cię, co chcesz, aby twoja postać zrobiła, pamiętaj o następujących kwestiach:",
+            "{@5etoolsImg Krasnoludzki Kapłan|pdf/LRDT/Dwarf Cleric.pdf} nosi dobrą zbroję, dzierży imponującą broń i przekazuje zarówno pomocną, jak i szkodliwą magię poprzez święty symbol, który ucieleśnia ich wiarę.",
             "{@5etoolsImg Czarodziej Elfów|pdf/LRDT/Elf Wizard.pdf} zna wiele zaklęć, w tym tworzące kule ognia, zmieniające stworzenia {@condition invisible} i rozpraszające inne magiczne efekty. Czarodziej może także identyfikować magiczne przedmioty.",
             "{@5etoolsImg Wojownik Gnomów|pdf/LRDT/Gnome Fighter.pdf} jest silny, wysportowany, dobrze opancerzony, biegły w posługiwaniu się bronią i jest w stanie wytrzymać wiele kar.",
-            "{@5etoolsImg Ork Łotr|pdf/LRDT/Orc Rogue.pdf} może być cichy, podstępnie atakować wrogów, którzy nie patrzą, wspinać się po ścianach, otwierać zamki i rozbrajać pułapki."
+            "{@5etoolsImg Ork Łotrzyk|pdf/LRDT/Orc Rogue.pdf} może być cichy, podstępnie atakować wrogów, którzy nie patrzą, wspinać się po ścianach, otwierać zamki i rozbrajać pułapki."
           ],
           "id": "005"
         }
@@ -345,7 +345,7 @@
               "type": "item",
               "name": "Korzystanie z zasad D&D",
               "entries": [
-                "Jeśli ty i inni gracze znacie grę RPG Dungeons & Dragons, możecie rozpocząć tę przygodę, korzystając z podstawowych zasad D&D piątej edycji ({@book Player's Handbook|PHB}, {@book Dungeon Master's Guide|PHB}, I {@book Monster Manual|MM}). Oprócz zasad książki te zawierają opisy stworzeń, zaklęć i przedmiotów pojawiających się w tej przygodzie."
+                "Jeśli ty i inni gracze znacie grę RPG Dungeons & Dragons, możecie rozpocząć tę przygodę, korzystając z podstawowych zasad D&D piątej edycji ({@book Podręcznik Gracza|PHB}, {@book Dungeon Master's Guide|PHB} i {@book Podręcznik Potworów|MM}). Oprócz zasad książki te zawierają opisy stworzeń, zaklęć i przedmiotów pojawiających się w tej przygodzie."
               ]
             },
             {
@@ -366,19 +366,19 @@
       "page": 4,
       "entries": [
         "Przygoda toczy się wśród ruin kamiennej wieży położonej przy zakurzonej drodze. W tej wieży znajduje się słynna karczma o nazwie Inn Plain Sight. Podróżni zachwycają się jedzeniem w zajeździe, zwłaszcza gorącymi skrzydełkami.",
-        "W poniższej sekcji \"Schemat Czarnoksiężnika\" omówiono nikczemny wątek, który wprawia w ruch przygodę. Sekcja \"Postęp w przygodzie\" podsumowuje prawdopodobny przebieg wydarzeń, gdy Postacie Gracza zostaną w to zaangażowane. Dalsza część przygody podzielona jest na sześć scen. Każda scena wykorzystuje inne elementy zestawu LEGO Ideas, opisuje ważne funkcje w poszczególnych lokalizacjach i wyjaśnia, jak zachowują się stworzenia w każdej lokalizacji.",
+        "W poniższej sekcji \"Schemat Zaklinacza\" omówiono nikczemny wątek, który wprawia w ruch przygodę. Sekcja \"Postęp w przygodzie\" podsumowuje prawdopodobny przebieg wydarzeń, gdy Postacie Gracza zostaną w to zaangażowane. Dalsza część przygody podzielona jest na sześć scen. Każda scena wykorzystuje inne elementy zestawu LEGO Ideas, opisuje ważne funkcje w poszczególnych lokalizacjach i wyjaśnia, jak zachowują się stworzenia w każdej lokalizacji.",
         {
           "type": "entries",
           "entries": [
             {
               "type": "entries",
-              "name": "Schemat Czarownika",
+              "name": "Schemat Zaklinacza",
               "page": 4,
               "entries": [
-                "{@creature Ervan Soulfallen|LRDT}, zły czarodziej o złej reputacji, chciał zdobyć jajo od czerwonego smoka. Ubrany w magiczne przebranie, Ervan udał się do Inn Plain Sight, przydrożnej gospody przymocowanej do rozpadającej się kamiennej wieży. Niedaleko zrujnowanej wieży znajduje się góra, na której mieszka czerwony smok o imieniu Cinderhowl.",
+                "{@creature Ervan Soulfallen|LRDT}, zły zaklinacz o złej reputacji, chciał zdobyć jajo od czerwonego smoka. Ubrany w magiczne przebranie, Ervan udał się do Inn Plain Sight, przydrożnej gospody przymocowanej do rozpadającej się kamiennej wieży. Niedaleko zrujnowanej wieży znajduje się góra, na której mieszka czerwony smok o imieniu Cinderhowl.",
                 "Po uwięzieniu karczmarza w lochach wieży Ervan przejął karczmę pod przybranym nazwiskiem: Merry Rumwell. Kilka dni później do gospody przybyła grupa poszukiwaczy przygód zwana Hard Way. Ervan wynajął ich, aby ukradli jedno z jaj Cinderhowla, obiecując w zamian złoto i darmowe gorące skrzydełka. Kiedy poszukiwacze przygód zgodnie z planem dostarczyli jajo Ervanowi, ten ich zdradził. Zabił ich magią, a szczątki ukrył w podziemiach wieży.",
                 "Spodziewając się, że kradzież jaja rozwścieczy Cinderhowl, Ervan zdecydował się pozostać w gospodzie, poza zasięgiem wzroku smoka. Ukrył jajo i ma nadzieję, że wkrótce się wykluje. Po wykluciu się jaja Ervan planuje wytresować jaszczura smoka, aby wykonał jego zły rozkaz.",
-                "Przygoda rozpoczyna się, gdy Postacie Graczy niespodziewanie przybywają do gospody, nieświadome, że przebywa tam zły czarnoksiężnik pod postacią karczmarza."
+                "Przygoda rozpoczyna się, gdy Postacie Graczy niespodziewanie przybywają do gospody, nieświadome, że przebywa tam zły zaklinacz pod postacią karczmarza."
               ],
               "id": "009"
             },
@@ -396,7 +396,7 @@
                       "type": "item",
                       "name": "Scena 1: Zajazd na widoku",
                       "entries": [
-                        "Bohaterowie Graczy spotykają Merry'ego Rumwella, rzekomego właściciela Inn Plain Sight, który oferuje im gorące skrzydełka. Przeszukanie zajazdu ujawnia, że ​​nie wszystko jest tym, czym się wydaje."
+                        "Bohaterowie Graczy spotykają Merry'ego Rumwella, rzekomego właściciela Inn Plain Sight, który oferuje im gorące skrzydełka. Przeszukanie zajazdu ujawnia, że nie wszystko jest tym, czym się wydaje."
                       ]
                     },
                     {
@@ -431,7 +431,7 @@
                       "type": "item",
                       "name": "Scena 6: Smok",
                       "entries": [
-                        "Czerwony smok Cinderhowl przybywa do wieży i oskarża Postaci Gracza o kradzież jej jaja, myląc je z inną grupą poszukiwaczy przygód. Tymczasem Ervan próbuje zneutralizować smoka za pomocą magii. Postacie graczy muszą przetrwać smoka i pokonać złego czarownika, aby zwyciężyć."
+                        "Czerwony smok Cinderhowl przybywa do wieży i oskarża Postaci Gracza o kradzież jej jaja, myląc je z inną grupą poszukiwaczy przygód. Tymczasem Ervan próbuje zneutralizować smoka za pomocą magii. Postacie graczy muszą przetrwać smoka i pokonać złego zaklinacza, aby zwyciężyć."
                       ]
                     }
                   ]
@@ -450,13 +450,13 @@
       "entries": [
         {
           "type": "entries",
-          "name": "Schemat Czarownika",
+          "name": "Schemat Zaklinacza",
           "page": 4,
           "entries": [
-            "{@creature Ervan Soulfallen|LRDT}, zły czarodziej o złej reputacji, chciał zdobyć jajo od czerwonego smoka. Ubrany w magiczne przebranie, Ervan udał się do Inn Plain Sight, przydrożnej gospody przymocowanej do rozpadającej się kamiennej wieży. Niedaleko zrujnowanej wieży znajduje się góra, na której mieszka czerwony smok o imieniu Cinderhowl.",
+            "{@creature Ervan Soulfallen|LRDT}, zły zaklinacz o złej reputacji, chciał zdobyć jajo od czerwonego smoka. Ubrany w magiczne przebranie, Ervan udał się do Inn Plain Sight, przydrożnej gospody przymocowanej do rozpadającej się kamiennej wieży. Niedaleko zrujnowanej wieży znajduje się góra, na której mieszka czerwony smok o imieniu Cinderhowl.",
             "Po uwięzieniu karczmarza w lochach wieży Ervan przejął karczmę pod przybranym nazwiskiem: Merry Rumwell. Kilka dni później do gospody przybyła grupa poszukiwaczy przygód zwana Hard Way. Ervan wynajął ich, aby ukradli jedno z jaj Cinderhowla, obiecując w zamian złoto i darmowe gorące skrzydełka. Kiedy poszukiwacze przygód zgodnie z planem dostarczyli jajo Ervanowi, ten ich zdradził. Zabił ich magią, a szczątki ukrył w podziemiach wieży.",
             "Spodziewając się, że kradzież jaja rozwścieczy Cinderhowl, Ervan zdecydował się pozostać w gospodzie, poza zasięgiem wzroku smoka. Ukrył jajo i ma nadzieję, że wkrótce się wykluje. Po wykluciu się jaja Ervan planuje wytresować jaszczura smoka, aby wykonał jego zły rozkaz.",
-            "Przygoda rozpoczyna się, gdy Postacie Graczy niespodziewanie przybywają do gospody, nieświadome, że przebywa tam zły czarnoksiężnik pod postacią karczmarza."
+            "Przygoda rozpoczyna się, gdy Postacie Graczy niespodziewanie przybywają do gospody, nieświadome, że przebywa tam zły zaklinacz pod postacią karczmarza."
           ],
           "id": "009"
         },
@@ -474,7 +474,7 @@
                   "type": "item",
                   "name": "Scena 1: Zajazd na widoku",
                   "entries": [
-                    "Bohaterowie Graczy spotykają Merry'ego Rumwella, rzekomego właściciela Inn Plain Sight, który oferuje im gorące skrzydełka. Przeszukanie zajazdu ujawnia, że ​​nie wszystko jest tym, czym się wydaje."
+                    "Bohaterowie Graczy spotykają Merry'ego Rumwella, rzekomego właściciela Inn Plain Sight, który oferuje im gorące skrzydełka. Przeszukanie zajazdu ujawnia, że nie wszystko jest tym, czym się wydaje."
                   ]
                 },
                 {
@@ -509,7 +509,7 @@
                   "type": "item",
                   "name": "Scena 6: Smok",
                   "entries": [
-                    "Czerwony smok Cinderhowl przybywa do wieży i oskarża Postaci Gracza o kradzież jej jaja, myląc je z inną grupą poszukiwaczy przygód. Tymczasem Ervan próbuje zneutralizować smoka za pomocą magii. Postacie graczy muszą przetrwać smoka i pokonać złego czarownika, aby zwyciężyć."
+                    "Czerwony smok Cinderhowl przybywa do wieży i oskarża Postaci Gracza o kradzież jej jaja, myląc je z inną grupą poszukiwaczy przygód. Tymczasem Ervan próbuje zneutralizować smoka za pomocą magii. Postacie graczy muszą przetrwać smoka i pokonać złego zaklinacza, aby zwyciężyć."
                   ]
                 }
               ]
@@ -522,13 +522,13 @@
     },
     "0:009": {
       "type": "entries",
-      "name": "Schemat Czarownika",
+      "name": "Schemat Zaklinacza",
       "page": 4,
       "entries": [
-        "{@creature Ervan Soulfallen|LRDT}, zły czarodziej o złej reputacji, chciał zdobyć jajo od czerwonego smoka. Ubrany w magiczne przebranie, Ervan udał się do Inn Plain Sight, przydrożnej gospody przymocowanej do rozpadającej się kamiennej wieży. Niedaleko zrujnowanej wieży znajduje się góra, na której mieszka czerwony smok o imieniu Cinderhowl.",
+        "{@creature Ervan Soulfallen|LRDT}, zły zaklinacz o złej reputacji, chciał zdobyć jajo od czerwonego smoka. Ubrany w magiczne przebranie, Ervan udał się do Inn Plain Sight, przydrożnej gospody przymocowanej do rozpadającej się kamiennej wieży. Niedaleko zrujnowanej wieży znajduje się góra, na której mieszka czerwony smok o imieniu Cinderhowl.",
         "Po uwięzieniu karczmarza w lochach wieży Ervan przejął karczmę pod przybranym nazwiskiem: Merry Rumwell. Kilka dni później do gospody przybyła grupa poszukiwaczy przygód zwana Hard Way. Ervan wynajął ich, aby ukradli jedno z jaj Cinderhowla, obiecując w zamian złoto i darmowe gorące skrzydełka. Kiedy poszukiwacze przygód zgodnie z planem dostarczyli jajo Ervanowi, ten ich zdradził. Zabił ich magią, a szczątki ukrył w podziemiach wieży.",
         "Spodziewając się, że kradzież jaja rozwścieczy Cinderhowl, Ervan zdecydował się pozostać w gospodzie, poza zasięgiem wzroku smoka. Ukrył jajo i ma nadzieję, że wkrótce się wykluje. Po wykluciu się jaja Ervan planuje wytresować jaszczura smoka, aby wykonał jego zły rozkaz.",
-        "Przygoda rozpoczyna się, gdy Postacie Graczy niespodziewanie przybywają do gospody, nieświadome, że przebywa tam zły czarnoksiężnik pod postacią karczmarza."
+        "Przygoda rozpoczyna się, gdy Postacie Graczy niespodziewanie przybywają do gospody, nieświadome, że przebywa tam zły zaklinacz pod postacią karczmarza."
       ],
       "id": "009"
     },
@@ -546,7 +546,7 @@
               "type": "item",
               "name": "Scena 1: Zajazd na widoku",
               "entries": [
-                "Bohaterowie Graczy spotykają Merry'ego Rumwella, rzekomego właściciela Inn Plain Sight, który oferuje im gorące skrzydełka. Przeszukanie zajazdu ujawnia, że ​​nie wszystko jest tym, czym się wydaje."
+                "Bohaterowie Graczy spotykają Merry'ego Rumwella, rzekomego właściciela Inn Plain Sight, który oferuje im gorące skrzydełka. Przeszukanie zajazdu ujawnia, że nie wszystko jest tym, czym się wydaje."
               ]
             },
             {
@@ -581,7 +581,7 @@
               "type": "item",
               "name": "Scena 6: Smok",
               "entries": [
-                "Czerwony smok Cinderhowl przybywa do wieży i oskarża Postaci Gracza o kradzież jej jaja, myląc je z inną grupą poszukiwaczy przygód. Tymczasem Ervan próbuje zneutralizować smoka za pomocą magii. Postacie graczy muszą przetrwać smoka i pokonać złego czarownika, aby zwyciężyć."
+                "Czerwony smok Cinderhowl przybywa do wieży i oskarża Postaci Gracza o kradzież jej jaja, myląc je z inną grupą poszukiwaczy przygód. Tymczasem Ervan próbuje zneutralizować smoka za pomocą magii. Postacie graczy muszą przetrwać smoka i pokonać złego zaklinacza, aby zwyciężyć."
               ]
             }
           ]
@@ -619,7 +619,7 @@
               ],
               "id": "00e"
             },
-            "Karczmarz, który przedstawia się jako Merry Rumwell, to w rzeczywistości przebrany czarodziej Ervan Soulfallen. Merry nie chce teraz żadnych gości i powie prawie wszystko, żeby pozbyć się Postaci Graczy. Mówi im, że kupił zajazd od Alaxa Jadescalesa, który niedawno przeszedł na emeryturę, i że trzeba jeszcze wiele pracy włożyć, zanim zajazd będzie nadawał się dla gości. Kłamie na temat Alaxa i remontów; przeszukanie zajazdu nie przynosi żadnych śladów prac budowlanych ani przebudowy.",
+            "Karczmarz, który przedstawia się jako Merry Rumwell, to w rzeczywistości przebrany zaklinacz Ervan Soulfallen. Merry nie chce teraz żadnych gości i powie prawie wszystko, żeby pozbyć się Postaci Graczy. Mówi im, że kupił zajazd od Alaxa Jadescalesa, który niedawno przeszedł na emeryturę, i że trzeba jeszcze wiele pracy włożyć, zanim zajazd będzie nadawał się dla gości. Kłamie na temat Alaxa i remontów; przeszukanie zajazdu nie przynosi żadnych śladów prac budowlanych ani przebudowy.",
             "Jeśli Postacie Graczy chcą się rozejrzeć, Merry nie protestuje; w rzeczywistości jest szczęśliwy, gdy pozwala potworom w sypialni się nimi zająć (patrz \"Górne piętro\" poniżej).",
             "Jeśli zostanie zaatakowany, Merry rzuca zaklęcie ({@spell Dimension Door}) i znika. Pojawia się ponownie w swoim warsztacie, który Postacie Graczy eksplorują w scenie 5."
           ],
@@ -746,7 +746,7 @@
                   "width": 1031,
                   "height": 1040
                 },
-                "Łóżko i kufer to dwa {@creature mimic||naśladuje} (patrz {@book Monster Manual|MM} dla ich bloku statystyk). Mimiki atakują natychmiast po dotknięciu jednego z nich.",
+                "Łóżko i kufer to dwa {@creature mimic||mimiki} (patrz {@book Podręcznik Potworów|MM} dla ich bloku statystyk). Mimiki atakują natychmiast po dotknięciu jednego z nich.",
                 "Naśladowcy są leniwi i głodni. Karmienie ich czyni je na tyle przyjaznymi, że przestają atakować i odpowiadają na proste pytania. Wiedzą, co następuje:",
                 {
                   "type": "list",
@@ -843,7 +843,7 @@
           ],
           "id": "00e"
         },
-        "Karczmarz, który przedstawia się jako Merry Rumwell, to w rzeczywistości przebrany czarodziej Ervan Soulfallen. Merry nie chce teraz żadnych gości i powie prawie wszystko, żeby pozbyć się Postaci Graczy. Mówi im, że kupił zajazd od Alaxa Jadescalesa, który niedawno przeszedł na emeryturę, i że trzeba jeszcze wiele pracy włożyć, zanim zajazd będzie nadawał się dla gości. Kłamie na temat Alaxa i remontów; przeszukanie zajazdu nie przynosi żadnych śladów prac budowlanych ani przebudowy.",
+        "Karczmarz, który przedstawia się jako Merry Rumwell, to w rzeczywistości przebrany zaklinacz Ervan Soulfallen. Merry nie chce teraz żadnych gości i powie prawie wszystko, żeby pozbyć się Postaci Graczy. Mówi im, że kupił zajazd od Alaxa Jadescalesa, który niedawno przeszedł na emeryturę, i że trzeba jeszcze wiele pracy włożyć, zanim zajazd będzie nadawał się dla gości. Kłamie na temat Alaxa i remontów; przeszukanie zajazdu nie przynosi żadnych śladów prac budowlanych ani przebudowy.",
         "Jeśli Postacie Graczy chcą się rozejrzeć, Merry nie protestuje; w rzeczywistości jest szczęśliwy, gdy pozwala potworom w sypialni się nimi zająć (patrz \"Górne piętro\" poniżej).",
         "Jeśli zostanie zaatakowany, Merry rzuca zaklęcie ({@spell Dimension Door}) i znika. Pojawia się ponownie w swoim warsztacie, który Postacie Graczy eksplorują w scenie 5."
       ],
@@ -1022,7 +1022,7 @@
               "width": 1031,
               "height": 1040
             },
-            "Łóżko i kufer to dwa {@creature mimic||naśladuje} (patrz {@book Monster Manual|MM} dla ich bloku statystyk). Mimiki atakują natychmiast po dotknięciu jednego z nich.",
+            "Łóżko i kufer to dwa {@creature mimic||mimiki} (patrz {@book Podręcznik Potworów|MM} dla ich bloku statystyk). Mimiki atakują natychmiast po dotknięciu jednego z nich.",
             "Naśladowcy są leniwi i głodni. Karmienie ich czyni je na tyle przyjaznymi, że przestają atakować i odpowiadają na proste pytania. Wiedzą, co następuje:",
             {
               "type": "list",
@@ -1138,7 +1138,7 @@
           "width": 1031,
           "height": 1040
         },
-        "Łóżko i kufer to dwa {@creature mimic||naśladuje} (patrz {@book Monster Manual|MM} dla ich bloku statystyk). Mimiki atakują natychmiast po dotknięciu jednego z nich.",
+        "Łóżko i kufer to dwa {@creature mimic||mimiki} (patrz {@book Podręcznik Potworów|MM} dla ich bloku statystyk). Mimiki atakują natychmiast po dotknięciu jednego z nich.",
         "Naśladowcy są leniwi i głodni. Karmienie ich czyni je na tyle przyjaznymi, że przestają atakować i odpowiadają na proste pytania. Wiedzą, co następuje:",
         {
           "type": "list",
@@ -1244,7 +1244,7 @@
               "width": 1143,
               "height": 976
             },
-            "Trzy {@creature giant spider||gigantyczne pająki} uciekają przed głodem {@creature owlbear} (patrz {@book Monster Manual|MM} dla obu bloków statystyk). Jeśli Postacie Gracza zabiją pająka, sowiodźwiedź przestaje go jeść. Po zjedzeniu wszystkich trzech pająków niedźwiedź jest pełny i zasypia. Jeśli Postacie Gracza zaatakują sowę lub pająka lub będą im grozić, stworzenie to odwzajemni ich atak lub ucieknie, jeśli odniesie jakiekolwiek obrażenia.",
+            "Trzy {@creature giant spider||olbrzymie pająki} uciekają przed głodem {@creature owlbear} (patrz {@book Podręcznik Potworów|MM} dla obu bloków statystyk). Jeśli Postacie Gracza zabiją pająka, sowiodźwiedź przestaje go jeść. Po zjedzeniu wszystkich trzech pająków niedźwiedź jest pełny i zasypia. Jeśli Postacie Gracza zaatakują sowę lub pająka lub będą im grozić, stworzenie to odwzajemni ich atak lub ucieknie, jeśli odniesie jakiekolwiek obrażenia.",
             "Kiedy już uporamy się z niedźwiedziem sowim i pająkami, Postacie Graczy mogą eksplorować drzewo, grzyby pod mostem i bluszcz rosnący na wieży.",
             "Postać przeszukująca trawę znajduje kryjówki pająków. Pająki zebrały następujące przedmioty:",
             {
@@ -1284,8 +1284,8 @@
               ],
               "id": "01c"
             },
-            "Wiele lat temu druid użył magii, aby zamienić drzewo w... {@creature awakened tree} (patrz {@book Monster Manual|MM} dla jego bloku statystyk). Przebudzone drzewo mówi powoli i w zamyśleniu, głównie o pogodzie i porach roku. Z czułością mówi o wiewiórkach i ptakach, choć mniej ciepło o dzięciołach i \"czarowniku mieszkającym w wieży\".",
-            "Jeśli Postacie Graczy poproszą przebudzone drzewo, aby podzieliło się tajemnicą lub powiedziało im, co wie, przetasowuje się na bok i przesuwa kamień, odsłaniając drzwi prowadzące do lochów pod wieżą. Klamka do drzwi ma lekki połysk. Bliższe badanie ujawnia, że ​​drzwi są zamykane przez {@spell Arcane Lock} zaklęcie. Otwiera go złoty klucz ukryty przez pająki na łące, podobnie jak a {@spell Dispel Magic} Lub {@spell Knock} zaklęcie rzucane przez elfiego czarodzieja. Drzwi również można zniszczyć, jednak zajmie to trochę czasu i spowoduje duży hałas. Jeśli Postacie Graczy wejdą do lochu, przejdź do sceny 3."
+            "Wiele lat temu druid użył magii, aby zamienić drzewo w... {@creature awakened tree} (patrz {@book Podręcznik Potworów|MM} dla jego bloku statystyk). Przebudzone drzewo mówi powoli i w zamyśleniu, głównie o pogodzie i porach roku. Z czułością mówi o wiewiórkach i ptakach, choć mniej ciepło o dzięciołach i \"zaklinaczu mieszkającym w wieży\".",
+            "Jeśli Postacie Graczy poproszą przebudzone drzewo, aby podzieliło się tajemnicą lub powiedziało im, co wie, przetasowuje się na bok i przesuwa kamień, odsłaniając drzwi prowadzące do lochów pod wieżą. Klamka do drzwi ma lekki połysk. Bliższe badanie ujawnia, że drzwi są zamykane przez {@spell Arcane Lock} zaklęcie. Otwiera go złoty klucz ukryty przez pająki na łące, podobnie jak {@spell Dispel Magic} lub {@spell Knock} zaklęcie rzucane przez elfiego czarodzieja. Drzwi również można zniszczyć, jednak zajmie to trochę czasu i spowoduje duży hałas. Jeśli Postacie Graczy wejdą do lochu, przejdź do sceny 3."
           ],
           "id": "01b"
         },
@@ -1303,7 +1303,7 @@
               "width": 1075,
               "height": 853
             },
-            "Postacie Graczy mogą odpocząć w miękkiej trawie pod mostem, co zapewnia wystarczającą ilość cienia dla dwojga {@creature myconid sprout||mykonidy} (patrz {@book Monster Manual|MM} dla ich bloku statystyk), aby móc tu wygodnie mieszkać. Mykonidy, które przypominają ogromne grzyby, walczą wyłącznie w samoobronie.",
+            "Postacie Graczy mogą odpocząć w miękkiej trawie pod mostem, co zapewnia wystarczającą ilość cienia dla dwojga {@creature myconid sprout||mykonidy} (patrz {@book Podręcznik Potworów|MM} dla ich bloku statystyk), aby móc tu wygodnie mieszkać. Mykonidy, które przypominają ogromne grzyby, walczą wyłącznie w samoobronie.",
             "Mykonidy uwalniają zarodniki, które pozwalają im komunikować się telepatycznie z innymi inteligentnymi stworzeniami w pobliżu. Postacie graczy, które przesłuchują mykonidy, zdobywają następujące informacje:",
             {
               "type": "list",
@@ -1311,9 +1311,9 @@
               "items": [
                 {
                   "type": "item",
-                  "name": "Przebrany Czarodziej",
+                  "name": "Przebrany Zaklinacz",
                   "entries": [
-                    "Merry Rumwell to zły czarodziej o imieniu Ervan Soulfallen w przebraniu."
+                    "Merry Rumwell to zły zaklinacz o imieniu Ervan Soulfallen w przebraniu."
                   ]
                 },
                 {
@@ -1361,7 +1361,7 @@
           "width": 1143,
           "height": 976
         },
-        "Trzy {@creature giant spider||gigantyczne pająki} uciekają przed głodem {@creature owlbear} (patrz {@book Monster Manual|MM} dla obu bloków statystyk). Jeśli Postacie Gracza zabiją pająka, sowiodźwiedź przestaje go jeść. Po zjedzeniu wszystkich trzech pająków niedźwiedź jest pełny i zasypia. Jeśli Postacie Gracza zaatakują sowę lub pająka lub będą im grozić, stworzenie to odwzajemni ich atak lub ucieknie, jeśli odniesie jakiekolwiek obrażenia.",
+        "Trzy {@creature giant spider||olbrzymie pająki} uciekają przed głodem {@creature owlbear} (patrz {@book Podręcznik Potworów|MM} dla obu bloków statystyk). Jeśli Postacie Gracza zabiją pająka, sowiodźwiedź przestaje go jeść. Po zjedzeniu wszystkich trzech pająków niedźwiedź jest pełny i zasypia. Jeśli Postacie Gracza zaatakują sowę lub pająka lub będą im grozić, stworzenie to odwzajemni ich atak lub ucieknie, jeśli odniesie jakiekolwiek obrażenia.",
         "Kiedy już uporamy się z niedźwiedziem sowim i pająkami, Postacie Graczy mogą eksplorować drzewo, grzyby pod mostem i bluszcz rosnący na wieży.",
         "Postać przeszukująca trawę znajduje kryjówki pająków. Pająki zebrały następujące przedmioty:",
         {
@@ -1401,8 +1401,8 @@
           ],
           "id": "01c"
         },
-        "Wiele lat temu druid użył magii, aby zamienić drzewo w... {@creature awakened tree} (patrz {@book Monster Manual|MM} dla jego bloku statystyk). Przebudzone drzewo mówi powoli i w zamyśleniu, głównie o pogodzie i porach roku. Z czułością mówi o wiewiórkach i ptakach, choć mniej ciepło o dzięciołach i \"czarowniku mieszkającym w wieży\".",
-        "Jeśli Postacie Graczy poproszą przebudzone drzewo, aby podzieliło się tajemnicą lub powiedziało im, co wie, przetasowuje się na bok i przesuwa kamień, odsłaniając drzwi prowadzące do lochów pod wieżą. Klamka do drzwi ma lekki połysk. Bliższe badanie ujawnia, że ​​drzwi są zamykane przez {@spell Arcane Lock} zaklęcie. Otwiera go złoty klucz ukryty przez pająki na łące, podobnie jak a {@spell Dispel Magic} Lub {@spell Knock} zaklęcie rzucane przez elfiego czarodzieja. Drzwi również można zniszczyć, jednak zajmie to trochę czasu i spowoduje duży hałas. Jeśli Postacie Graczy wejdą do lochu, przejdź do sceny 3."
+        "Wiele lat temu druid użył magii, aby zamienić drzewo w... {@creature awakened tree} (patrz {@book Podręcznik Potworów|MM} dla jego bloku statystyk). Przebudzone drzewo mówi powoli i w zamyśleniu, głównie o pogodzie i porach roku. Z czułością mówi o wiewiórkach i ptakach, choć mniej ciepło o dzięciołach i \"zaklinaczu mieszkającym w wieży\".",
+        "Jeśli Postacie Graczy poproszą przebudzone drzewo, aby podzieliło się tajemnicą lub powiedziało im, co wie, przetasowuje się na bok i przesuwa kamień, odsłaniając drzwi prowadzące do lochów pod wieżą. Klamka do drzwi ma lekki połysk. Bliższe badanie ujawnia, że drzwi są zamykane przez {@spell Arcane Lock} zaklęcie. Otwiera go złoty klucz ukryty przez pająki na łące, podobnie jak {@spell Dispel Magic} lub {@spell Knock} zaklęcie rzucane przez elfiego czarodzieja. Drzwi również można zniszczyć, jednak zajmie to trochę czasu i spowoduje duży hałas. Jeśli Postacie Graczy wejdą do lochu, przejdź do sceny 3."
       ],
       "id": "01b"
     },
@@ -1420,7 +1420,7 @@
           "width": 1075,
           "height": 853
         },
-        "Postacie Graczy mogą odpocząć w miękkiej trawie pod mostem, co zapewnia wystarczającą ilość cienia dla dwojga {@creature myconid sprout||mykonidy} (patrz {@book Monster Manual|MM} dla ich bloku statystyk), aby móc tu wygodnie mieszkać. Mykonidy, które przypominają ogromne grzyby, walczą wyłącznie w samoobronie.",
+        "Postacie Graczy mogą odpocząć w miękkiej trawie pod mostem, co zapewnia wystarczającą ilość cienia dla dwojga {@creature myconid sprout||mykonidy} (patrz {@book Podręcznik Potworów|MM} dla ich bloku statystyk), aby móc tu wygodnie mieszkać. Mykonidy, które przypominają ogromne grzyby, walczą wyłącznie w samoobronie.",
         "Mykonidy uwalniają zarodniki, które pozwalają im komunikować się telepatycznie z innymi inteligentnymi stworzeniami w pobliżu. Postacie graczy, które przesłuchują mykonidy, zdobywają następujące informacje:",
         {
           "type": "list",
@@ -1428,9 +1428,9 @@
           "items": [
             {
               "type": "item",
-              "name": "Przebrany Czarodziej",
+              "name": "Przebrany Zaklinacz",
               "entries": [
-                "Merry Rumwell to zły czarodziej o imieniu Ervan Soulfallen w przebraniu."
+                "Merry Rumwell to zły zaklinacz o imieniu Ervan Soulfallen w przebraniu."
               ]
             },
             {
@@ -1491,7 +1491,7 @@
               "width": 1055,
               "height": 830
             },
-            "Zanim Postacie Graczy będą mogły zbadać resztę lochów, muszą stoczyć walkę z kilkoma Szlamami (patrz {@book Monster Manual|MM} dla ich bloków statystyk):",
+            "Zanim Postacie Graczy będą mogły zbadać resztę lochów, muszą stoczyć walkę z kilkoma Szlamami (patrz {@book Podręcznik Potworów|MM} dla ich bloków statystyk):",
             {
               "type": "list",
               "style": "list-hang-notitle",
@@ -1553,21 +1553,21 @@
                   "type": "item",
                   "name": "Monety i klejnoty",
                   "entries": [
-                    "Postacie Graczy mogą znaleźć ametyst o wartości 500 sztuk złota, diament o wartości 1000 sztuk złota i stos luźnych monet o wartości 100 sztuk złota. Świecący żółty klejnot wewnątrz galaretowatej kostki dla dorosłych to topaz warty 500 sztuk złota i mający {@spell Continual Flame||Ciągłe światło} rzucone na niego zaklęcie."
+                    "Postacie Graczy mogą znaleźć ametyst o wartości 500 sztuk złota, diament o wartości 1000 sztuk złota i stos luźnych monet o wartości 100 sztuk złota. Świecący żółty klejnot wewnątrz galaretowatej kostki dla dorosłych to topaz warty 500 sztuk złota i mający {@spell Continual Flame||Nieustający płomień} rzucone na niego zaklęcie."
                   ]
                 },
                 {
                   "type": "item",
                   "name": "Książka i Tarcza",
                   "entries": [
-                    "A {@item Tome of Clear Thought} spoczywa za A {@item +1 Shield}. Wewnątrz książki znajduje się m.in {@item Spell Scroll} z {@spell Speak with Dead}."
+                    "{@item Tome of Clear Thought} spoczywa za A {@item +1 Shield}. Wewnątrz książki znajduje się m.in {@item Spell Scroll} z {@spell Speak with Dead}."
                   ]
                 },
                 {
                   "type": "item",
                   "name": "Kadzielnica wielbiciela",
                   "entries": [
-                    "Ten magiczny cejak zapewnia coś ekstra {@damage 1d8} obrażenia promieniste przy trafieniu i mogą być używane jako święty symbol. Jako akcja dodatkowa możesz sprawić, że główka cepa wypuści cienką chmurę kadzidła w promieniu 3 stóp przez 1 minutę. Na początku każdej twojej tury ty i inne stworzenia w chmurze odzyskujecie siły {@dice 1d4} punkty trafienia. Z tej właściwości nie można ponownie skorzystać aż do następnego świtu."
+                    "Ten magiczny cejak zapewnia coś ekstra {@damage 1d8} obrażenia promieniste przy trafieniu i mogą być używane jako święty symbol. Jako akcja dodatkowa możesz sprawić, że główka cepa wypuści cienką chmurę kadzidła w promieniu 3 stóp przez 1 minutę. Na początku każdej twojej tury ty i inne stworzenia w chmurze odzyskujecie siły {@dice 1d4} Punkty Wytrzymałości. Z tej właściwości nie można ponownie skorzystać aż do następnego świtu."
                   ]
                 },
                 {
@@ -1581,7 +1581,7 @@
                   "type": "item",
                   "name": "Bułat",
                   "entries": [
-                    "Bezgłowy szkielet ściska a {@item Scimitar of Speed}. Wyjęcie ostrza z ciasnego uścisku szkieletu powoduje, że szkielet zapada się w stos kości."
+                    "Bezgłowy szkielet ściska {@item Scimitar of Speed}. Wyjęcie ostrza z ciasnego uścisku szkieletu powoduje, że szkielet zapada się w stos kości."
                   ]
                 },
                 {
@@ -1602,10 +1602,10 @@
             },
             {
               "type": "entries",
-              "name": "Czaszka Kleryka",
+              "name": "Czaszka Kapłana",
               "page": 8,
               "entries": [
-                "Czaszka unosząca się w galaretowatej kostce należy do Estusa Kleryka, nieszczęsnego członka Hard Way. Postać gracza może użyć {@item Spell Scroll} funkcji Porozmawiaj ze zmarłymi, aby przesłuchać czaszkę i zadać jej maksymalnie pięć pytań. Zna następujące informacje:",
+                "Czaszka unosząca się w galaretowatej kostce należy do Estusa Kapłana, nieszczęsnego członka Hard Way. Postać gracza może użyć {@item Spell Scroll} funkcji Porozmawiaj ze zmarłymi, aby przesłuchać czaszkę i zadać jej maksymalnie pięć pytań. Zna następujące informacje:",
                 {
                   "type": "list",
                   "style": "list-hang-notitle",
@@ -1633,7 +1633,7 @@
                     },
                     {
                       "type": "item",
-                      "name": "Zdrada Czarnoksiężnika",
+                      "name": "Zdrada Zaklinacza",
                       "entries": [
                         "Po dostarczeniu jajka Hard Way zażądał zapłaty. Zamiast tego Ervan użył potężnej magii, aby zabić grupę."
                       ]
@@ -1656,13 +1656,13 @@
               "type": "list",
               "items": [
                 "Czarodziej Elfów może rzucić A {@spell Knock} zaklęcie na drzwiach, powodując ich otwarcie.",
-                "Wojownik Gnomów lub Kleryk Krasnoludów może wyważyć drzwi. (To wymaga wysiłku, ale sukces przychodzi automatycznie.)",
+                "Wojownik Gnomów lub Kapłan Krasnoludów może wyważyć drzwi. (To wymaga wysiłku, ale sukces przychodzi automatycznie.)",
                 "Ork Łotrzyk może użyć narzędzi złodziei, aby wyłamać zamek. (To zajmuje chwilę, ale sukces następuje automatycznie.)",
                 "Jeśli w scenie 5 bohaterowie znajdą duży klucz, będą mogli go użyć do odblokowania i zablokowania drzwi."
               ]
             },
             "Jest uwięziony w celi {@creature Alax Jadescales|LRDT} (zobacz sekcję \"Postacie niezależne\" na końcu przygody, aby poznać ich bloki statystyk), urodzony przez smoka właściciel Gospody Plain Sight. Zgodnie ze swoją nazwą, Alax ma jasnozielone łuski. Nienawidzą przemocy i unikają walki.",
-            "Alax dziękuje Postaciom Graczy za ich uwolnienie i mówi, że poszukiwacze przygód będą mogli zjeść tyle gorących skrzydeł, ile tylko zdołają zjeść, gdy czarnoksiężnik Ervan przestanie stanowić zagrożenie. Alax nie może się doczekać odzyskania posrebrzanej patelni i oferuje towarzyszenie Postaciom Graczy, dopóki nie odnajdą zaginionego \"kota\" Alaxa - bestii przemieszczającej się o imieniu Pouncy (patrz scena 4). Jeśli postacie odrzucą ofertę Alaxa, aby do nich dołączyć, Alax wraca do gospody i zamiast tego tam czeka. W obu przypadkach Alax radzi bohaterom, aby nie lekceważyli złego czarnoksiężnika i dzieli się następującymi pomocnymi informacjami:",
+            "Alax dziękuje Postaciom Graczy za ich uwolnienie i mówi, że poszukiwacze przygód będą mogli zjeść tyle gorących skrzydeł, ile tylko zdołają zjeść, gdy zaklinacz Ervan przestanie stanowić zagrożenie. Alax nie może się doczekać odzyskania posrebrzanej patelni i oferuje towarzyszenie Postaciom Graczy, dopóki nie odnajdą zaginionego \"kota\" Alaxa - bestii przemieszczającej się o imieniu Pouncy (patrz scena 4). Jeśli postacie odrzucą ofertę Alaxa, aby do nich dołączyć, Alax wraca do gospody i zamiast tego tam czeka. W obu przypadkach Alax radzi bohaterom, aby nie lekceważyli złego zaklinacza i dzieli się następującymi pomocnymi informacjami:",
             {
               "type": "list",
               "style": "list-hang-notitle",
@@ -1703,7 +1703,7 @@
           "width": 1055,
           "height": 830
         },
-        "Zanim Postacie Graczy będą mogły zbadać resztę lochów, muszą stoczyć walkę z kilkoma Szlamami (patrz {@book Monster Manual|MM} dla ich bloków statystyk):",
+        "Zanim Postacie Graczy będą mogły zbadać resztę lochów, muszą stoczyć walkę z kilkoma Szlamami (patrz {@book Podręcznik Potworów|MM} dla ich bloków statystyk):",
         {
           "type": "list",
           "style": "list-hang-notitle",
@@ -1765,21 +1765,21 @@
               "type": "item",
               "name": "Monety i klejnoty",
               "entries": [
-                "Postacie Graczy mogą znaleźć ametyst o wartości 500 sztuk złota, diament o wartości 1000 sztuk złota i stos luźnych monet o wartości 100 sztuk złota. Świecący żółty klejnot wewnątrz galaretowatej kostki dla dorosłych to topaz warty 500 sztuk złota i mający {@spell Continual Flame||Ciągłe światło} rzucone na niego zaklęcie."
+                "Postacie Graczy mogą znaleźć ametyst o wartości 500 sztuk złota, diament o wartości 1000 sztuk złota i stos luźnych monet o wartości 100 sztuk złota. Świecący żółty klejnot wewnątrz galaretowatej kostki dla dorosłych to topaz warty 500 sztuk złota i mający {@spell Continual Flame||Nieustający płomień} rzucone na niego zaklęcie."
               ]
             },
             {
               "type": "item",
               "name": "Książka i Tarcza",
               "entries": [
-                "A {@item Tome of Clear Thought} spoczywa za A {@item +1 Shield}. Wewnątrz książki znajduje się m.in {@item Spell Scroll} z {@spell Speak with Dead}."
+                "{@item Tome of Clear Thought} spoczywa za A {@item +1 Shield}. Wewnątrz książki znajduje się m.in {@item Spell Scroll} z {@spell Speak with Dead}."
               ]
             },
             {
               "type": "item",
               "name": "Kadzielnica wielbiciela",
               "entries": [
-                "Ten magiczny cejak zapewnia coś ekstra {@damage 1d8} obrażenia promieniste przy trafieniu i mogą być używane jako święty symbol. Jako akcja dodatkowa możesz sprawić, że główka cepa wypuści cienką chmurę kadzidła w promieniu 3 stóp przez 1 minutę. Na początku każdej twojej tury ty i inne stworzenia w chmurze odzyskujecie siły {@dice 1d4} punkty trafienia. Z tej właściwości nie można ponownie skorzystać aż do następnego świtu."
+                "Ten magiczny cejak zapewnia coś ekstra {@damage 1d8} obrażenia promieniste przy trafieniu i mogą być używane jako święty symbol. Jako akcja dodatkowa możesz sprawić, że główka cepa wypuści cienką chmurę kadzidła w promieniu 3 stóp przez 1 minutę. Na początku każdej twojej tury ty i inne stworzenia w chmurze odzyskujecie siły {@dice 1d4} Punkty Wytrzymałości. Z tej właściwości nie można ponownie skorzystać aż do następnego świtu."
               ]
             },
             {
@@ -1793,7 +1793,7 @@
               "type": "item",
               "name": "Bułat",
               "entries": [
-                "Bezgłowy szkielet ściska a {@item Scimitar of Speed}. Wyjęcie ostrza z ciasnego uścisku szkieletu powoduje, że szkielet zapada się w stos kości."
+                "Bezgłowy szkielet ściska {@item Scimitar of Speed}. Wyjęcie ostrza z ciasnego uścisku szkieletu powoduje, że szkielet zapada się w stos kości."
               ]
             },
             {
@@ -1814,10 +1814,10 @@
         },
         {
           "type": "entries",
-          "name": "Czaszka Kleryka",
+          "name": "Czaszka Kapłana",
           "page": 8,
           "entries": [
-            "Czaszka unosząca się w galaretowatej kostce należy do Estusa Kleryka, nieszczęsnego członka Hard Way. Postać gracza może użyć {@item Spell Scroll} funkcji Porozmawiaj ze zmarłymi, aby przesłuchać czaszkę i zadać jej maksymalnie pięć pytań. Zna następujące informacje:",
+            "Czaszka unosząca się w galaretowatej kostce należy do Estusa Kapłana, nieszczęsnego członka Hard Way. Postać gracza może użyć {@item Spell Scroll} funkcji Porozmawiaj ze zmarłymi, aby przesłuchać czaszkę i zadać jej maksymalnie pięć pytań. Zna następujące informacje:",
             {
               "type": "list",
               "style": "list-hang-notitle",
@@ -1845,7 +1845,7 @@
                 },
                 {
                   "type": "item",
-                  "name": "Zdrada Czarnoksiężnika",
+                  "name": "Zdrada Zaklinacza",
                   "entries": [
                     "Po dostarczeniu jajka Hard Way zażądał zapłaty. Zamiast tego Ervan użył potężnej magii, aby zabić grupę."
                   ]
@@ -1860,10 +1860,10 @@
     },
     "3:023": {
       "type": "entries",
-      "name": "Czaszka Kleryka",
+      "name": "Czaszka Kapłana",
       "page": 8,
       "entries": [
-        "Czaszka unosząca się w galaretowatej kostce należy do Estusa Kleryka, nieszczęsnego członka Hard Way. Postać gracza może użyć {@item Spell Scroll} funkcji Porozmawiaj ze zmarłymi, aby przesłuchać czaszkę i zadać jej maksymalnie pięć pytań. Zna następujące informacje:",
+        "Czaszka unosząca się w galaretowatej kostce należy do Estusa Kapłana, nieszczęsnego członka Hard Way. Postać gracza może użyć {@item Spell Scroll} funkcji Porozmawiaj ze zmarłymi, aby przesłuchać czaszkę i zadać jej maksymalnie pięć pytań. Zna następujące informacje:",
         {
           "type": "list",
           "style": "list-hang-notitle",
@@ -1891,7 +1891,7 @@
             },
             {
               "type": "item",
-              "name": "Zdrada Czarnoksiężnika",
+              "name": "Zdrada Zaklinacza",
               "entries": [
                 "Po dostarczeniu jajka Hard Way zażądał zapłaty. Zamiast tego Ervan użył potężnej magii, aby zabić grupę."
               ]
@@ -1911,13 +1911,13 @@
           "type": "list",
           "items": [
             "Czarodziej Elfów może rzucić A {@spell Knock} zaklęcie na drzwiach, powodując ich otwarcie.",
-            "Wojownik Gnomów lub Kleryk Krasnoludów może wyważyć drzwi. (To wymaga wysiłku, ale sukces przychodzi automatycznie.)",
+            "Wojownik Gnomów lub Kapłan Krasnoludów może wyważyć drzwi. (To wymaga wysiłku, ale sukces przychodzi automatycznie.)",
             "Ork Łotrzyk może użyć narzędzi złodziei, aby wyłamać zamek. (To zajmuje chwilę, ale sukces następuje automatycznie.)",
             "Jeśli w scenie 5 bohaterowie znajdą duży klucz, będą mogli go użyć do odblokowania i zablokowania drzwi."
           ]
         },
         "Jest uwięziony w celi {@creature Alax Jadescales|LRDT} (zobacz sekcję \"Postacie niezależne\" na końcu przygody, aby poznać ich bloki statystyk), urodzony przez smoka właściciel Gospody Plain Sight. Zgodnie ze swoją nazwą, Alax ma jasnozielone łuski. Nienawidzą przemocy i unikają walki.",
-        "Alax dziękuje Postaciom Graczy za ich uwolnienie i mówi, że poszukiwacze przygód będą mogli zjeść tyle gorących skrzydeł, ile tylko zdołają zjeść, gdy czarnoksiężnik Ervan przestanie stanowić zagrożenie. Alax nie może się doczekać odzyskania posrebrzanej patelni i oferuje towarzyszenie Postaciom Graczy, dopóki nie odnajdą zaginionego \"kota\" Alaxa - bestii przemieszczającej się o imieniu Pouncy (patrz scena 4). Jeśli postacie odrzucą ofertę Alaxa, aby do nich dołączyć, Alax wraca do gospody i zamiast tego tam czeka. W obu przypadkach Alax radzi bohaterom, aby nie lekceważyli złego czarnoksiężnika i dzieli się następującymi pomocnymi informacjami:",
+        "Alax dziękuje Postaciom Graczy za ich uwolnienie i mówi, że poszukiwacze przygód będą mogli zjeść tyle gorących skrzydeł, ile tylko zdołają zjeść, gdy zaklinacz Ervan przestanie stanowić zagrożenie. Alax nie może się doczekać odzyskania posrebrzanej patelni i oferuje towarzyszenie Postaciom Graczy, dopóki nie odnajdą zaginionego \"kota\" Alaxa - bestii przemieszczającej się o imieniu Pouncy (patrz scena 4). Jeśli postacie odrzucą ofertę Alaxa, aby do nich dołączyć, Alax wraca do gospody i zamiast tego tam czeka. W obu przypadkach Alax radzi bohaterom, aby nie lekceważyli złego zaklinacza i dzieli się następującymi pomocnymi informacjami:",
         {
           "type": "list",
           "style": "list-hang-notitle",
@@ -1952,7 +1952,7 @@
           "name": "Pułapka na topór",
           "page": 8,
           "entries": [
-            "Drzwi prowadzące z lochów do piwnicy wieży są uwięzione. Otwarcie go powoduje wychylenie ostrza topora od góry. Każde stworzenie stojące w drzwiach, gdy topór opada, musi odnieść sukces {@dc 15} Rzut lub przyjęcie obronne na zręczność {@damage 2d8} obrażenia sieczne. Pułapkę można zresetować ręcznie, ale nie resetuje się ona sama.",
+            "Drzwi prowadzące z lochów do piwnicy wieży są uwięzione. Otwarcie go powoduje wychylenie ostrza topora od góry. Każde stworzenie stojące w drzwiach, gdy topór opada, musi wykonać udany rzut obronny na Zręczność {@dc 15} lub otrzymać {@damage 2d8} obrażeń siecznych. Pułapkę można zresetować ręcznie, ale nie resetuje się ona sama.",
             "Ork Łotrzyk może automatycznie wyłączyć tę pułapkę, ale tylko wtedy, gdy łotrzyk znajduje się po tej stronie drzwi, po której widać pułapkę.",
             {
               "type": "gallery",
@@ -2000,9 +2000,9 @@
               "name": "Pouncy",
               "page": 9,
               "entries": [
-                "Postacie Graczy rozpoznają wielookiego potwora jako obserwatora, który ma moc emitowania {@condition invisible} stożek antymagii z centralnego oka. Jednak ten obserwator nie jest tym, czym się wydaje. To naprawdę zaginiony zwierzak Alaxa, a {@creature displacer beast} (patrz {@book Monster Manual|MM} dla jego bloku statystyk) o nazwie Pouncy. Ervan użył potężnego zwoju, aby polimorfizować Pouncy'ego w obserwatora.",
-                "Jeśli Alax jest z Postaciami Graczy, początkowe nastawienie Pouncy'ego jest przyjazne. Obserwator rzuca się w stronę Alaxa i zaczyna lizać jego twarz - wyraźny sygnał, że patrzący nie jest tym, czym się wydaje. Jeśli Alax nie jest obecny, patrzący obnaża zęby i zachowuje dystans, ale atakuje tylko w samoobronie. Oferowanie mu mleka lub nazywanie go Puncy zmienia jego nastawienie na przyjazne.",
-                "Jeśli Alax lub jedna z Postaci Gracza może odbić antymagiczny stożek widza z powrotem na nim za pomocą wypolerowanego przedmiotu, takiego jak posrebrzana patelnia, efekt polimorfii na Puncy kończy się, przywracając bestię wypieracza do jej naturalnej formy. Czarodziej Elfów może także przywrócić prawdziwą formę Pouncy'ego poprzez rzucanie zaklęć {@spell Dispel Magic} na patrzącego.",
+                "Postacie Graczy rozpoznają wielookiego potwora jako obserwatora, który ma moc emitowania {@condition invisible} stożek antymagii z centralnego oka. Jednak ten obserwator nie jest tym, czym się wydaje. To naprawdę zaginiony zwierzak Alaxa, a {@creature displacer beast} (patrz {@book Podręcznik Potworów|MM} dla jego bloku statystyk) o nazwie Pouncy. Ervan użył potężnego zwoju, aby polimorfizować Pouncy'ego w obserwatora.",
+                "Jeśli Alax jest z Postaciami Graczy, początkowe nastawienie Pouncy'ego jest przyjazne. Obserwator rzuca się w stronę Alaxa i zaczyna lizać jego twarz - wyraźny sygnał, że obserwator nie jest tym, czym się wydaje. Jeśli Alax nie jest obecny, obserwator obnaża zęby i zachowuje dystans, ale atakuje tylko w samoobronie. Oferowanie mu mleka lub nazywanie go Puncy zmienia jego nastawienie na przyjazne.",
+                "Jeśli Alax lub jedna z Postaci Gracza może odbić antymagiczny stożek widza z powrotem na nim za pomocą wypolerowanego przedmiotu, takiego jak posrebrzana patelnia, efekt przemiany na Puncy kończy się, przywracając bestię wypieracza do jej naturalnej formy. Czarodziej Elfów może także przywrócić prawdziwą formę Pouncy'ego poprzez rzucanie zaklęć {@spell Dispel Magic} na obserwatora.",
                 "Kiedy Alax ponownie spotyka się z Pouncy, oboje wracają do gospody, ufając, że Postacie Graczy poradzą sobie samodzielnie z Ervanem. Jeśli jednak Postacie Gracza wezwą pomoc, Alax i Puncy ponownie do nich dołączą."
               ],
               "id": "029"
@@ -2012,7 +2012,7 @@
               "name": "Trudna droga",
               "page": 9,
               "entries": [
-                "Trójka {@creature skeleton||szkielety} (patrz {@book Monster Manual|MM} ze względu na blok statystyk) to Nieumarli - wrogie szczątki trzech członków Hard Way (grupy poszukiwaczy przygód wynajętych przez Ervana do kradzieży smoczego jaja).",
+                "Trójka {@creature skeleton||szkielety} (patrz {@book Podręcznik Potworów|MM} ze względu na blok statystyk) to Nieumarli - wrogie szczątki trzech członków Hard Way (grupy poszukiwaczy przygód wynajętych przez Ervana do kradzieży smoczego jaja).",
                 "Te szkielety walczą aż do zniszczenia i niosą ze sobą następujący skarb:",
                 {
                   "type": "list",
@@ -2020,7 +2020,7 @@
                   "items": [
                     {
                       "type": "item",
-                      "name": "Myśliwiec",
+                      "name": "Wojownik",
                       "entries": [
                         "Ten szkielet nosi {@item +1 Breastplate} oraz niemagiczny hełm, który niesie ze sobą: {@item Sword of Sharpness}."
                       ]
@@ -2127,7 +2127,7 @@
                       "type": "item",
                       "name": "Książka",
                       "entries": [
-                        "A {@item Manual of Quickness of Action} spoczywa w pobliżu trujących roślin. Wewnątrz książki znajduje się m.in {@item Spell Scroll} z {@spell Protection from Energy}."
+                        "{@item Manual of Quickness of Action} spoczywa w pobliżu trujących roślin. Wewnątrz książki znajduje się m.in {@item Spell Scroll} z {@spell Protection from Energy}."
                       ]
                     },
                     {
@@ -2141,14 +2141,14 @@
                       "type": "item",
                       "name": "Latarnia",
                       "entries": [
-                        "A {@item Lantern of Revealing} siedzi w alkowie."
+                        "{@item Lantern of Revealing} siedzi w alkowie."
                       ]
                     },
                     {
                       "type": "item",
                       "name": "Napój",
                       "entries": [
-                        "Na wysokich półkach znajdują się m.in {@item Potion of Greater Healing||Mikstura Uzdrowienia (Większa)} i a {@item Potion of Heroism}."
+                        "Na wysokich półkach znajdują się m.in {@item Potion of Greater Healing||Mikstura Uzdrowienia (Większa)} i {@item Potion of Heroism}."
                       ]
                     }
                   ]
@@ -2167,7 +2167,7 @@
       "name": "Pułapka na topór",
       "page": 8,
       "entries": [
-        "Drzwi prowadzące z lochów do piwnicy wieży są uwięzione. Otwarcie go powoduje wychylenie ostrza topora od góry. Każde stworzenie stojące w drzwiach, gdy topór opada, musi odnieść sukces {@dc 15} Rzut lub przyjęcie obronne na zręczność {@damage 2d8} obrażenia sieczne. Pułapkę można zresetować ręcznie, ale nie resetuje się ona sama.",
+        "Drzwi prowadzące z lochów do piwnicy wieży są uwięzione. Otwarcie go powoduje wychylenie ostrza topora od góry. Każde stworzenie stojące w drzwiach, gdy topór opada, musi wykonać udany rzut obronny na Zręczność {@dc 15} lub otrzymać {@damage 2d8} obrażeń siecznych. Pułapkę można zresetować ręcznie, ale nie resetuje się ona sama.",
         "Ork Łotrzyk może automatycznie wyłączyć tę pułapkę, ale tylko wtedy, gdy łotrzyk znajduje się po tej stronie drzwi, po której widać pułapkę.",
         {
           "type": "gallery",
@@ -2215,9 +2215,9 @@
           "name": "Pouncy",
           "page": 9,
           "entries": [
-            "Postacie Graczy rozpoznają wielookiego potwora jako obserwatora, który ma moc emitowania {@condition invisible} stożek antymagii z centralnego oka. Jednak ten obserwator nie jest tym, czym się wydaje. To naprawdę zaginiony zwierzak Alaxa, a {@creature displacer beast} (patrz {@book Monster Manual|MM} dla jego bloku statystyk) o nazwie Pouncy. Ervan użył potężnego zwoju, aby polimorfizować Pouncy'ego w obserwatora.",
-            "Jeśli Alax jest z Postaciami Graczy, początkowe nastawienie Pouncy'ego jest przyjazne. Obserwator rzuca się w stronę Alaxa i zaczyna lizać jego twarz - wyraźny sygnał, że patrzący nie jest tym, czym się wydaje. Jeśli Alax nie jest obecny, patrzący obnaża zęby i zachowuje dystans, ale atakuje tylko w samoobronie. Oferowanie mu mleka lub nazywanie go Puncy zmienia jego nastawienie na przyjazne.",
-            "Jeśli Alax lub jedna z Postaci Gracza może odbić antymagiczny stożek widza z powrotem na nim za pomocą wypolerowanego przedmiotu, takiego jak posrebrzana patelnia, efekt polimorfii na Puncy kończy się, przywracając bestię wypieracza do jej naturalnej formy. Czarodziej Elfów może także przywrócić prawdziwą formę Pouncy'ego poprzez rzucanie zaklęć {@spell Dispel Magic} na patrzącego.",
+            "Postacie Graczy rozpoznają wielookiego potwora jako obserwatora, który ma moc emitowania {@condition invisible} stożek antymagii z centralnego oka. Jednak ten obserwator nie jest tym, czym się wydaje. To naprawdę zaginiony zwierzak Alaxa, a {@creature displacer beast} (patrz {@book Podręcznik Potworów|MM} dla jego bloku statystyk) o nazwie Pouncy. Ervan użył potężnego zwoju, aby polimorfizować Pouncy'ego w obserwatora.",
+            "Jeśli Alax jest z Postaciami Graczy, początkowe nastawienie Pouncy'ego jest przyjazne. Obserwator rzuca się w stronę Alaxa i zaczyna lizać jego twarz - wyraźny sygnał, że obserwator nie jest tym, czym się wydaje. Jeśli Alax nie jest obecny, obserwator obnaża zęby i zachowuje dystans, ale atakuje tylko w samoobronie. Oferowanie mu mleka lub nazywanie go Puncy zmienia jego nastawienie na przyjazne.",
+            "Jeśli Alax lub jedna z Postaci Gracza może odbić antymagiczny stożek widza z powrotem na nim za pomocą wypolerowanego przedmiotu, takiego jak posrebrzana patelnia, efekt przemiany na Puncy kończy się, przywracając bestię wypieracza do jej naturalnej formy. Czarodziej Elfów może także przywrócić prawdziwą formę Pouncy'ego poprzez rzucanie zaklęć {@spell Dispel Magic} na obserwatora.",
             "Kiedy Alax ponownie spotyka się z Pouncy, oboje wracają do gospody, ufając, że Postacie Graczy poradzą sobie samodzielnie z Ervanem. Jeśli jednak Postacie Gracza wezwą pomoc, Alax i Puncy ponownie do nich dołączą."
           ],
           "id": "029"
@@ -2227,7 +2227,7 @@
           "name": "Trudna droga",
           "page": 9,
           "entries": [
-            "Trójka {@creature skeleton||szkielety} (patrz {@book Monster Manual|MM} ze względu na blok statystyk) to Nieumarli - wrogie szczątki trzech członków Hard Way (grupy poszukiwaczy przygód wynajętych przez Ervana do kradzieży smoczego jaja).",
+            "Trójka {@creature skeleton||szkielety} (patrz {@book Podręcznik Potworów|MM} ze względu na blok statystyk) to Nieumarli - wrogie szczątki trzech członków Hard Way (grupy poszukiwaczy przygód wynajętych przez Ervana do kradzieży smoczego jaja).",
             "Te szkielety walczą aż do zniszczenia i niosą ze sobą następujący skarb:",
             {
               "type": "list",
@@ -2235,7 +2235,7 @@
               "items": [
                 {
                   "type": "item",
-                  "name": "Myśliwiec",
+                  "name": "Wojownik",
                   "entries": [
                     "Ten szkielet nosi {@item +1 Breastplate} oraz niemagiczny hełm, który niesie ze sobą: {@item Sword of Sharpness}."
                   ]
@@ -2342,7 +2342,7 @@
                   "type": "item",
                   "name": "Książka",
                   "entries": [
-                    "A {@item Manual of Quickness of Action} spoczywa w pobliżu trujących roślin. Wewnątrz książki znajduje się m.in {@item Spell Scroll} z {@spell Protection from Energy}."
+                    "{@item Manual of Quickness of Action} spoczywa w pobliżu trujących roślin. Wewnątrz książki znajduje się m.in {@item Spell Scroll} z {@spell Protection from Energy}."
                   ]
                 },
                 {
@@ -2356,14 +2356,14 @@
                   "type": "item",
                   "name": "Latarnia",
                   "entries": [
-                    "A {@item Lantern of Revealing} siedzi w alkowie."
+                    "{@item Lantern of Revealing} siedzi w alkowie."
                   ]
                 },
                 {
                   "type": "item",
                   "name": "Napój",
                   "entries": [
-                    "Na wysokich półkach znajdują się m.in {@item Potion of Greater Healing||Mikstura Uzdrowienia (Większa)} i a {@item Potion of Heroism}."
+                    "Na wysokich półkach znajdują się m.in {@item Potion of Greater Healing||Mikstura Uzdrowienia (Większa)} i {@item Potion of Heroism}."
                   ]
                 }
               ]
@@ -2379,9 +2379,9 @@
       "name": "Pouncy",
       "page": 9,
       "entries": [
-        "Postacie Graczy rozpoznają wielookiego potwora jako obserwatora, który ma moc emitowania {@condition invisible} stożek antymagii z centralnego oka. Jednak ten obserwator nie jest tym, czym się wydaje. To naprawdę zaginiony zwierzak Alaxa, a {@creature displacer beast} (patrz {@book Monster Manual|MM} dla jego bloku statystyk) o nazwie Pouncy. Ervan użył potężnego zwoju, aby polimorfizować Pouncy'ego w obserwatora.",
-        "Jeśli Alax jest z Postaciami Graczy, początkowe nastawienie Pouncy'ego jest przyjazne. Obserwator rzuca się w stronę Alaxa i zaczyna lizać jego twarz - wyraźny sygnał, że patrzący nie jest tym, czym się wydaje. Jeśli Alax nie jest obecny, patrzący obnaża zęby i zachowuje dystans, ale atakuje tylko w samoobronie. Oferowanie mu mleka lub nazywanie go Puncy zmienia jego nastawienie na przyjazne.",
-        "Jeśli Alax lub jedna z Postaci Gracza może odbić antymagiczny stożek widza z powrotem na nim za pomocą wypolerowanego przedmiotu, takiego jak posrebrzana patelnia, efekt polimorfii na Puncy kończy się, przywracając bestię wypieracza do jej naturalnej formy. Czarodziej Elfów może także przywrócić prawdziwą formę Pouncy'ego poprzez rzucanie zaklęć {@spell Dispel Magic} na patrzącego.",
+        "Postacie Graczy rozpoznają wielookiego potwora jako obserwatora, który ma moc emitowania {@condition invisible} stożek antymagii z centralnego oka. Jednak ten obserwator nie jest tym, czym się wydaje. To naprawdę zaginiony zwierzak Alaxa, a {@creature displacer beast} (patrz {@book Podręcznik Potworów|MM} dla jego bloku statystyk) o nazwie Pouncy. Ervan użył potężnego zwoju, aby polimorfizować Pouncy'ego w obserwatora.",
+        "Jeśli Alax jest z Postaciami Graczy, początkowe nastawienie Pouncy'ego jest przyjazne. Obserwator rzuca się w stronę Alaxa i zaczyna lizać jego twarz - wyraźny sygnał, że obserwator nie jest tym, czym się wydaje. Jeśli Alax nie jest obecny, obserwator obnaża zęby i zachowuje dystans, ale atakuje tylko w samoobronie. Oferowanie mu mleka lub nazywanie go Puncy zmienia jego nastawienie na przyjazne.",
+        "Jeśli Alax lub jedna z Postaci Gracza może odbić antymagiczny stożek widza z powrotem na nim za pomocą wypolerowanego przedmiotu, takiego jak posrebrzana patelnia, efekt przemiany na Puncy kończy się, przywracając bestię wypieracza do jej naturalnej formy. Czarodziej Elfów może także przywrócić prawdziwą formę Pouncy'ego poprzez rzucanie zaklęć {@spell Dispel Magic} na obserwatora.",
         "Kiedy Alax ponownie spotyka się z Pouncy, oboje wracają do gospody, ufając, że Postacie Graczy poradzą sobie samodzielnie z Ervanem. Jeśli jednak Postacie Gracza wezwą pomoc, Alax i Puncy ponownie do nich dołączą."
       ],
       "id": "029"
@@ -2391,7 +2391,7 @@
       "name": "Trudna droga",
       "page": 9,
       "entries": [
-        "Trójka {@creature skeleton||szkielety} (patrz {@book Monster Manual|MM} ze względu na blok statystyk) to Nieumarli - wrogie szczątki trzech członków Hard Way (grupy poszukiwaczy przygód wynajętych przez Ervana do kradzieży smoczego jaja).",
+        "Trójka {@creature skeleton||szkielety} (patrz {@book Podręcznik Potworów|MM} ze względu na blok statystyk) to Nieumarli - wrogie szczątki trzech członków Hard Way (grupy poszukiwaczy przygód wynajętych przez Ervana do kradzieży smoczego jaja).",
         "Te szkielety walczą aż do zniszczenia i niosą ze sobą następujący skarb:",
         {
           "type": "list",
@@ -2399,7 +2399,7 @@
           "items": [
             {
               "type": "item",
-              "name": "Myśliwiec",
+              "name": "Wojownik",
               "entries": [
                 "Ten szkielet nosi {@item +1 Breastplate} oraz niemagiczny hełm, który niesie ze sobą: {@item Sword of Sharpness}."
               ]
@@ -2465,7 +2465,7 @@
               "type": "item",
               "name": "Książka",
               "entries": [
-                "A {@item Manual of Quickness of Action} spoczywa w pobliżu trujących roślin. Wewnątrz książki znajduje się m.in {@item Spell Scroll} z {@spell Protection from Energy}."
+                "{@item Manual of Quickness of Action} spoczywa w pobliżu trujących roślin. Wewnątrz książki znajduje się m.in {@item Spell Scroll} z {@spell Protection from Energy}."
               ]
             },
             {
@@ -2479,14 +2479,14 @@
               "type": "item",
               "name": "Latarnia",
               "entries": [
-                "A {@item Lantern of Revealing} siedzi w alkowie."
+                "{@item Lantern of Revealing} siedzi w alkowie."
               ]
             },
             {
               "type": "item",
               "name": "Napój",
               "entries": [
-                "Na wysokich półkach znajdują się m.in {@item Potion of Greater Healing||Mikstura Uzdrowienia (Większa)} i a {@item Potion of Heroism}."
+                "Na wysokich półkach znajdują się m.in {@item Potion of Greater Healing||Mikstura Uzdrowienia (Większa)} i {@item Potion of Heroism}."
               ]
             }
           ]
@@ -2557,7 +2557,7 @@
               "name": "Schody na drugie piętro",
               "page": 10,
               "entries": [
-                "Te kręte schody prowadzą na drugie piętro. Pod schodami znajduje się mała wnęka mieszcząca {@item Potion of Clairvoyance} i a {@creature giant wolf spider} (patrz {@book Monster Manual|MM} dla jego bloku statystyk). Pająk atakuje każde stworzenie, które spróbuje przyjąć miksturę i broni się, jeśli zostanie zaatakowany."
+                "Te kręte schody prowadzą na drugie piętro. Pod schodami znajduje się mała wnęka mieszcząca {@item Potion of Clairvoyance} i {@creature giant wolf spider} (patrz {@book Podręcznik Potworów|MM} dla jego bloku statystyk). Pająk atakuje każde stworzenie, które spróbuje przyjąć miksturę i broni się, jeśli zostanie zaatakowany."
               ],
               "id": "034"
             }
@@ -2569,17 +2569,17 @@
           "name": "Drugie piętro: Warsztat Tajemny",
           "page": 10,
           "entries": [
-            "Na tym piętrze znajduje się warsztat Ervana. Zły czarnoksiężnik jest tutaj, gdy przybywają Postacie Gracza, ale szybko wycofuje się na szczyt wieży. Ustaw scenę, czytając na głos następujący tekst:",
+            "Na tym piętrze znajduje się warsztat Ervana. Zły zaklinacz jest tutaj, gdy przybywają Postacie Gracza, ale szybko wycofuje się na szczyt wieży. Ustaw scenę, czytając na głos następujący tekst:",
             {
               "type": "inset",
               "page": 10,
               "entries": [
                 "W tej przestrzeni znajdują się wszystkie elementy warsztatu tajemnego: czerwona świeca, kocioł, różne elementy zaklęć, zwoje i zapalony kociołek wykonany z humanoidalnej czaszki.",
-                "Merry Rumwell wita twoje przybycie z frustracją. \"To nie ty znowu! Idź niepokoić kogoś innego!\" W ten sposób postać karczmarza znika, a jej miejsce zajmuje odziany w szkarłat czarnoksiężnik, który chwyta zwój i ponownie znika."
+                "Merry Rumwell wita twoje przybycie z frustracją. \"To nie ty znowu! Idź niepokoić kogoś innego!\" W ten sposób postać karczmarza znika, a jej miejsce zajmuje odziany w szkarłat zaklinacz, który chwyta zwój i ponownie znika."
               ],
               "id": "036"
             },
-            "Ervan rzuca kolejną {@spell Dimension Door} czar i ucieka, zanim Postacie Gracza będą mogły mu cokolwiek zrobić. Zabiera ze sobą jeden ze swoich Zwojów Zaklęć (patrz \"Przeszukiwanie warsztatu\" poniżej). Postacie Graczy doganiają Ervana w scenie 6.",
+            "Ervan rzuca kolejną {@spell Dimension Door} zaklęcie i ucieka, zanim Postacie Gracza będą mogły mu cokolwiek zrobić. Zabiera ze sobą jeden ze swoich Zwojów Zaklęć (patrz \"Przeszukiwanie warsztatu\" poniżej). Postacie Graczy doganiają Ervana w scenie 6.",
             {
               "type": "entries",
               "name": "Przeszukiwanie warsztatu",
@@ -2601,7 +2601,7 @@
                       "type": "item",
                       "name": "Zwoje",
                       "entries": [
-                        "Na stołach ułożone są trzy Zwoje Zaklęć ({@spell Animate Dead}, {@spell Ice Storm}, I {@spell Phantasmal Force}). Przed zniknięciem Ervan bierze czwarty zwój: a {@item Spell Scroll} z {@spell Hold Monster}."
+                        "Na stołach ułożone są trzy Zwoje Zaklęć ({@spell Animate Dead}, {@spell Ice Storm} i {@spell Phantasmal Force}). Przed zniknięciem Ervan bierze czwarty zwój: a {@item Spell Scroll} z {@spell Hold Monster}."
                       ]
                     }
                   ]
@@ -2626,13 +2626,13 @@
               ],
               "id": "039"
             },
-            "Ervan umieścił świece wokół smoczego jaja, aby utrzymać je w cieple do czasu wyklucia. Z dala od matki wyklucie się jaszczura zajmuje znacznie więcej czasu niż zwykle - czego czarnoksiężnik nie przewidział.",
+            "Ervan umieścił świece wokół smoczego jaja, aby utrzymać je w cieple do czasu wyklucia. Z dala od matki wyklucie się jaszczura zajmuje znacznie więcej czasu niż zwykle - czego zaklinacz nie przewidział.",
             "Smocze jajo jest widoczne ze szczytu wieży, gdzie Ervan zdecydował się stanąć po raz ostatni. Jeśli bohaterowie podniosą wzrok, zobaczą, że Ervan się na nich gapi. Przeczytaj na głos następujące informacje:",
             {
               "type": "inset",
               "page": 11,
               "entries": [
-                "Drabina przyczepiona do ściany zatrzymuje się tuż przed szczytem wieży - niewiele więcej niż kamienna półka, na której stoi czarnoksiężnik ze zwojem w dłoni. Jego ubrania powiewają na wietrze, gdy na ciebie patrzy. \"To moje jajko!\" - krzyczy."
+                "Drabina przyczepiona do ściany zatrzymuje się tuż przed szczytem wieży - niewiele więcej niż kamienna półka, na której stoi zaklinacz ze zwojem w dłoni. Jego ubrania powiewają na wietrze, gdy na ciebie patrzy. \"To moje jajko!\" - krzyczy."
               ],
               "id": "03a"
             },
@@ -2701,7 +2701,7 @@
           "name": "Schody na drugie piętro",
           "page": 10,
           "entries": [
-            "Te kręte schody prowadzą na drugie piętro. Pod schodami znajduje się mała wnęka mieszcząca {@item Potion of Clairvoyance} i a {@creature giant wolf spider} (patrz {@book Monster Manual|MM} dla jego bloku statystyk). Pająk atakuje każde stworzenie, które spróbuje przyjąć miksturę i broni się, jeśli zostanie zaatakowany."
+            "Te kręte schody prowadzą na drugie piętro. Pod schodami znajduje się mała wnęka mieszcząca {@item Potion of Clairvoyance} i {@creature giant wolf spider} (patrz {@book Podręcznik Potworów|MM} dla jego bloku statystyk). Pająk atakuje każde stworzenie, które spróbuje przyjąć miksturę i broni się, jeśli zostanie zaatakowany."
           ],
           "id": "034"
         }
@@ -2751,7 +2751,7 @@
       "name": "Schody na drugie piętro",
       "page": 10,
       "entries": [
-        "Te kręte schody prowadzą na drugie piętro. Pod schodami znajduje się mała wnęka mieszcząca {@item Potion of Clairvoyance} i a {@creature giant wolf spider} (patrz {@book Monster Manual|MM} dla jego bloku statystyk). Pająk atakuje każde stworzenie, które spróbuje przyjąć miksturę i broni się, jeśli zostanie zaatakowany."
+        "Te kręte schody prowadzą na drugie piętro. Pod schodami znajduje się mała wnęka mieszcząca {@item Potion of Clairvoyance} i {@creature giant wolf spider} (patrz {@book Podręcznik Potworów|MM} dla jego bloku statystyk). Pająk atakuje każde stworzenie, które spróbuje przyjąć miksturę i broni się, jeśli zostanie zaatakowany."
       ],
       "id": "034"
     },
@@ -2760,17 +2760,17 @@
       "name": "Drugie piętro: Warsztat Tajemny",
       "page": 10,
       "entries": [
-        "Na tym piętrze znajduje się warsztat Ervana. Zły czarnoksiężnik jest tutaj, gdy przybywają Postacie Gracza, ale szybko wycofuje się na szczyt wieży. Ustaw scenę, czytając na głos następujący tekst:",
+        "Na tym piętrze znajduje się warsztat Ervana. Zły zaklinacz jest tutaj, gdy przybywają Postacie Gracza, ale szybko wycofuje się na szczyt wieży. Ustaw scenę, czytając na głos następujący tekst:",
         {
           "type": "inset",
           "page": 10,
           "entries": [
             "W tej przestrzeni znajdują się wszystkie elementy warsztatu tajemnego: czerwona świeca, kocioł, różne elementy zaklęć, zwoje i zapalony kociołek wykonany z humanoidalnej czaszki.",
-            "Merry Rumwell wita twoje przybycie z frustracją. \"To nie ty znowu! Idź niepokoić kogoś innego!\" W ten sposób postać karczmarza znika, a jej miejsce zajmuje odziany w szkarłat czarnoksiężnik, który chwyta zwój i ponownie znika."
+            "Merry Rumwell wita twoje przybycie z frustracją. \"To nie ty znowu! Idź niepokoić kogoś innego!\" W ten sposób postać karczmarza znika, a jej miejsce zajmuje odziany w szkarłat zaklinacz, który chwyta zwój i ponownie znika."
           ],
           "id": "036"
         },
-        "Ervan rzuca kolejną {@spell Dimension Door} czar i ucieka, zanim Postacie Gracza będą mogły mu cokolwiek zrobić. Zabiera ze sobą jeden ze swoich Zwojów Zaklęć (patrz \"Przeszukiwanie warsztatu\" poniżej). Postacie Graczy doganiają Ervana w scenie 6.",
+        "Ervan rzuca kolejną {@spell Dimension Door} zaklęcie i ucieka, zanim Postacie Gracza będą mogły mu cokolwiek zrobić. Zabiera ze sobą jeden ze swoich Zwojów Zaklęć (patrz \"Przeszukiwanie warsztatu\" poniżej). Postacie Graczy doganiają Ervana w scenie 6.",
         {
           "type": "entries",
           "name": "Przeszukiwanie warsztatu",
@@ -2792,7 +2792,7 @@
                   "type": "item",
                   "name": "Zwoje",
                   "entries": [
-                    "Na stołach ułożone są trzy Zwoje Zaklęć ({@spell Animate Dead}, {@spell Ice Storm}, I {@spell Phantasmal Force}). Przed zniknięciem Ervan bierze czwarty zwój: a {@item Spell Scroll} z {@spell Hold Monster}."
+                    "Na stołach ułożone są trzy Zwoje Zaklęć ({@spell Animate Dead}, {@spell Ice Storm} i {@spell Phantasmal Force}). Przed zniknięciem Ervan bierze czwarty zwój: a {@item Spell Scroll} z {@spell Hold Monster}."
                   ]
                 }
               ]
@@ -2824,7 +2824,7 @@
               "type": "item",
               "name": "Zwoje",
               "entries": [
-                "Na stołach ułożone są trzy Zwoje Zaklęć ({@spell Animate Dead}, {@spell Ice Storm}, I {@spell Phantasmal Force}). Przed zniknięciem Ervan bierze czwarty zwój: a {@item Spell Scroll} z {@spell Hold Monster}."
+                "Na stołach ułożone są trzy Zwoje Zaklęć ({@spell Animate Dead}, {@spell Ice Storm} i {@spell Phantasmal Force}). Przed zniknięciem Ervan bierze czwarty zwój: a {@item Spell Scroll} z {@spell Hold Monster}."
               ]
             }
           ]
@@ -2846,13 +2846,13 @@
           ],
           "id": "039"
         },
-        "Ervan umieścił świece wokół smoczego jaja, aby utrzymać je w cieple do czasu wyklucia. Z dala od matki wyklucie się jaszczura zajmuje znacznie więcej czasu niż zwykle - czego czarnoksiężnik nie przewidział.",
+        "Ervan umieścił świece wokół smoczego jaja, aby utrzymać je w cieple do czasu wyklucia. Z dala od matki wyklucie się jaszczura zajmuje znacznie więcej czasu niż zwykle - czego zaklinacz nie przewidział.",
         "Smocze jajo jest widoczne ze szczytu wieży, gdzie Ervan zdecydował się stanąć po raz ostatni. Jeśli bohaterowie podniosą wzrok, zobaczą, że Ervan się na nich gapi. Przeczytaj na głos następujące informacje:",
         {
           "type": "inset",
           "page": 11,
           "entries": [
-            "Drabina przyczepiona do ściany zatrzymuje się tuż przed szczytem wieży - niewiele więcej niż kamienna półka, na której stoi czarnoksiężnik ze zwojem w dłoni. Jego ubrania powiewają na wietrze, gdy na ciebie patrzy. \"To moje jajko!\" - krzyczy."
+            "Drabina przyczepiona do ściany zatrzymuje się tuż przed szczytem wieży - niewiele więcej niż kamienna półka, na której stoi zaklinacz ze zwojem w dłoni. Jego ubrania powiewają na wietrze, gdy na ciebie patrzy. \"To moje jajko!\" - krzyczy."
           ],
           "id": "03a"
         },
@@ -2880,7 +2880,7 @@
           "type": "inset",
           "page": 11,
           "entries": [
-            "Niebo wypełnia straszny ryk, gdy dorosły czerwony smok leci w stronę wieży. Zły czarnoksiężnik blednie na widok smoka i szybko rozwija swój zwój."
+            "Niebo wypełnia straszny ryk, gdy dorosły czerwony smok leci w stronę wieży. Zły zaklinacz blednie na widok smoka i szybko rozwija swój zwój."
           ],
           "id": "03c"
         },
@@ -2891,9 +2891,9 @@
           "page": 11,
           "entries": [
             "Cinderhowl jest wrogiem {@creature adult red dragon} który mówi Wspólnym (językiem zwykłych ludzi) i Smoczym (językiem smoków). Ma doskonałe zmysły i ukrycie przed nią jajka jest prawie niemożliwe. Oskarża osoby najbliższe jaju o kradzież i grozi, że upiecze ich żywcem, jeśli od razu nie odda jej jajka.",
-            "Nic, co powiedzą Postaci Graczy, nie jest w stanie ugasić wściekłości Cinderhowla. Smok jest przekonany, że Ervan wynajął ich, aby ukraść jej jajo. W ramach akcji postać może spróbować skierować wściekłość Cinderhowla na Ervana, wykonując w ten sposób udany {@dc 20} Charyzma ({@skill Deception} Lub {@skill Persuasion}) sprawdzać. Użyj dowolnej umiejętności, która wydaje się najbardziej odpowiednia.",
-            "Jeśli Cinderhowl został zwabiony do wieży przez {@item Orb of Dragonkind} (patrz scena 5), ​​smok próbuje zabić każdego, kto ma kulę, po tym jak jajo jest bezpiecznie pod jej opieką. Jeśli Postać Gracza dobrowolnie da jej kulę, Cinderhowl zatrzyma ją, nie dając nic w zamian.",
-            "Jeśli Cinderhowl odzyska jajo, ale wydaje się, że jest o krok od przegranej, zabiera jajo z powrotem do swojej górskiej kryjówki po ostrzeżeniu Postaci Gracza, że ​​będzie nawiedzać ich koszmary."
+            "Nic, co powiedzą Postaci Graczy, nie jest w stanie ugasić wściekłości Cinderhowla. Smok jest przekonany, że Ervan wynajął ich, aby ukraść jej jajo. W ramach akcji postać może spróbować skierować wściekłość Cinderhowla na Ervana, wykonując w ten sposób udany test Charyzmy ({@skill Deception} lub {@skill Persuasion}) {@dc 20}. Użyj dowolnej umiejętności, która wydaje się najbardziej odpowiednia.",
+            "Jeśli Cinderhowl został zwabiony do wieży przez {@item Orb of Dragonkind} (patrz scena 5), smok próbuje zabić każdego, kto ma kulę, po tym jak jajo jest bezpiecznie pod jej opieką. Jeśli Postać Gracza dobrowolnie da jej kulę, Cinderhowl zatrzyma ją, nie dając nic w zamian.",
+            "Jeśli Cinderhowl odzyska jajo, ale wydaje się, że jest o krok od przegranej, zabiera jajo z powrotem do swojej górskiej kryjówki po ostrzeżeniu Postaci Gracza, że będzie nawiedzać ich koszmary."
           ],
           "id": "03d"
         },
@@ -2916,9 +2916,9 @@
       "page": 11,
       "entries": [
         "Cinderhowl jest wrogiem {@creature adult red dragon} który mówi Wspólnym (językiem zwykłych ludzi) i Smoczym (językiem smoków). Ma doskonałe zmysły i ukrycie przed nią jajka jest prawie niemożliwe. Oskarża osoby najbliższe jaju o kradzież i grozi, że upiecze ich żywcem, jeśli od razu nie odda jej jajka.",
-        "Nic, co powiedzą Postaci Graczy, nie jest w stanie ugasić wściekłości Cinderhowla. Smok jest przekonany, że Ervan wynajął ich, aby ukraść jej jajo. W ramach akcji postać może spróbować skierować wściekłość Cinderhowla na Ervana, wykonując w ten sposób udany {@dc 20} Charyzma ({@skill Deception} Lub {@skill Persuasion}) sprawdzać. Użyj dowolnej umiejętności, która wydaje się najbardziej odpowiednia.",
-        "Jeśli Cinderhowl został zwabiony do wieży przez {@item Orb of Dragonkind} (patrz scena 5), ​​smok próbuje zabić każdego, kto ma kulę, po tym jak jajo jest bezpiecznie pod jej opieką. Jeśli Postać Gracza dobrowolnie da jej kulę, Cinderhowl zatrzyma ją, nie dając nic w zamian.",
-        "Jeśli Cinderhowl odzyska jajo, ale wydaje się, że jest o krok od przegranej, zabiera jajo z powrotem do swojej górskiej kryjówki po ostrzeżeniu Postaci Gracza, że ​​będzie nawiedzać ich koszmary."
+        "Nic, co powiedzą Postaci Graczy, nie jest w stanie ugasić wściekłości Cinderhowla. Smok jest przekonany, że Ervan wynajął ich, aby ukraść jej jajo. W ramach akcji postać może spróbować skierować wściekłość Cinderhowla na Ervana, wykonując w ten sposób udany test Charyzmy ({@skill Deception} lub {@skill Persuasion}) {@dc 20}. Użyj dowolnej umiejętności, która wydaje się najbardziej odpowiednia.",
+        "Jeśli Cinderhowl został zwabiony do wieży przez {@item Orb of Dragonkind} (patrz scena 5), smok próbuje zabić każdego, kto ma kulę, po tym jak jajo jest bezpiecznie pod jej opieką. Jeśli Postać Gracza dobrowolnie da jej kulę, Cinderhowl zatrzyma ją, nie dając nic w zamian.",
+        "Jeśli Cinderhowl odzyska jajo, ale wydaje się, że jest o krok od przegranej, zabiera jajo z powrotem do swojej górskiej kryjówki po ostrzeżeniu Postaci Gracza, że będzie nawiedzać ich koszmary."
       ],
       "id": "03d"
     },
@@ -2946,7 +2946,7 @@
       "name": "Postacie niezależne",
       "page": 11,
       "entries": [
-        "Ta sekcja zawiera bloki statystyk D&D dla Alaxa Jadescalesa, smoczego karczmarza, i Ervana Soulfallena, złego czarnoksiężnika. Jeśli grasz w przygodę bez zasad D&D, nie potrzebujesz tych bloków statystyk.",
+        "Ta sekcja zawiera bloki statystyk D&D dla Alaxa Jadescalesa, smoczego karczmarza, i Ervana Soulfallena, złego zaklinacza. Jeśli grasz w przygodę bez zasad D&D, nie potrzebujesz tych bloków statystyk.",
         {
           "type": "list",
           "columns": 2,
@@ -2973,11 +2973,11 @@
             {
               "type": "list",
               "items": [
-                "Ork Łotr",
+                "Ork Łotrzyk",
                 "Czarodziej Elfów",
                 "Wojownik Gnomów",
-                "Krasnoludzki Kleryk",
-                "Stworzenia kontrolowane przez Mistrza Podziemi"
+                "Krasnoludzki Kapłan",
+                "Stworzenia kontrolowane przez Mistrza Gry"
               ]
             }
           ],
@@ -3076,7 +3076,7 @@
                       "name": "Trzy upadki, odpadasz",
                       "page": 13,
                       "entries": [
-                        "Każda minifigurka, która podczas sceny zostanie powalona w wyniku obrażeń trzykrotnie, zostaje powalona (nie może wykonywać swoich tur) do czasu rozpoczęcia następnej sceny; ta sama zasada dotyczy Alax Jadescales. Jeśli wszystkie minifigurki Postaci Graczy zostaną Znokautowane na początku tury Mistrza Podziemi, przygoda kończy się porażką.",
+                        "Każda minifigurka, która podczas sceny zostanie powalona w wyniku obrażeń trzykrotnie, zostaje powalona (nie może wykonywać swoich tur) do czasu rozpoczęcia następnej sceny; ta sama zasada dotyczy Alax Jadescales. Jeśli wszystkie minifigurki Postaci Graczy zostaną Znokautowane na początku tury Mistrza Gry, przygoda kończy się porażką.",
                         "Jeśli Ervan Soulfallen zostanie Powalony trzy razy podczas sceny, poddaje się, ucieka lub ginie (twój wybór)."
                       ],
                       "id": "047"
@@ -3124,7 +3124,7 @@
           "name": "Używanie magicznych przedmiotów",
           "page": 14,
           "entries": [
-            "Magiczne przedmioty są rozsiane po całej przygodzie. Ty i inni gracze możecie wymyślać efekty dla tych przedmiotów, korzystając z poniższych sugestii, które Cię zainspirują:",
+            "Magiczne przedmioty są rozsiane po całej przygodzie. Ty i inni gracze możecie wymyślać efekty dla tych przedmiotów, korzystając z poniższych sugestii, które cię zainspirują:",
             {
               "type": "entries",
               "entries": [
@@ -3235,7 +3235,7 @@
                       "name": "Mikstura Odporności (Kwas)",
                       "page": 14,
                       "entries": [
-                        "Po wypiciu tej mikstury minifigurka jest odporna na działanie kwasu aż do zakończenia bieżącej sceny."
+                        "Po wypiciu tej mikstury minifigurka jest niewrażliwa na działanie kwasu aż do zakończenia bieżącej sceny."
                       ],
                       "id": "057"
                     },
@@ -3253,7 +3253,7 @@
                       "name": "Pierścień Niewidzialności",
                       "page": 14,
                       "entries": [
-                        "W swojej turze minifigurka może założyć ten pierścień i stać się {@condition invisible} lub zdejmij pierścień, aby znów stać się widocznym."
+                        "W swojej turze minifigurka może założyć ten pierścień i stać się {@condition invisible||niewidzialnym} lub zdejmij pierścień, aby znów stać się widocznym."
                       ],
                       "id": "059"
                     },
@@ -3262,7 +3262,7 @@
                       "name": "Szata mieniących się kolorów",
                       "page": 14,
                       "entries": [
-                        "Minifigurka może nakazać, aby ten element ubioru pozbył się {@quickref Vision and Light||2||bright light} w olśniewającej gamie kolorów, na które wrogowie nie mogą znieść widoku."
+                        "Minifigurka może nakazać, aby ten element ubioru pozbył się {@quickref Vision and Light||2||jasne światło} w olśniewającej gamie kolorów, na które wrogowie nie mogą znieść widoku."
                       ],
                       "id": "05a"
                     },
@@ -3352,7 +3352,7 @@
                       "name": "Zwój Zaklęcia Ochrony przed Energią",
                       "page": 14,
                       "entries": [
-                        "Zwój zamienia się w pył, gdy minifigurka rzuca {@spell Protection from Energy} zaklęcie na siebie lub na inną istotę, dające celowi odporność na jeden rodzaj energii (taki jak zimno lub ogień) do końca bieżącej sceny."
+                        "Zwój zamienia się w pył, gdy minifigurka rzuca {@spell Protection from Energy} zaklęcie na siebie lub na inną istotę, dające celowi niewrażliwość na jeden rodzaj energii (taki jak zimno lub ogień) do końca bieżącej sceny."
                       ],
                       "id": "064"
                     },
@@ -3436,11 +3436,11 @@
         {
           "type": "list",
           "items": [
-            "Ork Łotr",
+            "Ork Łotrzyk",
             "Czarodziej Elfów",
             "Wojownik Gnomów",
-            "Krasnoludzki Kleryk",
-            "Stworzenia kontrolowane przez Mistrza Podziemi"
+            "Krasnoludzki Kapłan",
+            "Stworzenia kontrolowane przez Mistrza Gry"
           ]
         }
       ],
@@ -3539,7 +3539,7 @@
                   "name": "Trzy upadki, odpadasz",
                   "page": 13,
                   "entries": [
-                    "Każda minifigurka, która podczas sceny zostanie powalona w wyniku obrażeń trzykrotnie, zostaje powalona (nie może wykonywać swoich tur) do czasu rozpoczęcia następnej sceny; ta sama zasada dotyczy Alax Jadescales. Jeśli wszystkie minifigurki Postaci Graczy zostaną Znokautowane na początku tury Mistrza Podziemi, przygoda kończy się porażką.",
+                    "Każda minifigurka, która podczas sceny zostanie powalona w wyniku obrażeń trzykrotnie, zostaje powalona (nie może wykonywać swoich tur) do czasu rozpoczęcia następnej sceny; ta sama zasada dotyczy Alax Jadescales. Jeśli wszystkie minifigurki Postaci Graczy zostaną Znokautowane na początku tury Mistrza Gry, przygoda kończy się porażką.",
                     "Jeśli Ervan Soulfallen zostanie Powalony trzy razy podczas sceny, poddaje się, ucieka lub ginie (twój wybór)."
                   ],
                   "id": "047"
@@ -3587,7 +3587,7 @@
               "name": "Trzy upadki, odpadasz",
               "page": 13,
               "entries": [
-                "Każda minifigurka, która podczas sceny zostanie powalona w wyniku obrażeń trzykrotnie, zostaje powalona (nie może wykonywać swoich tur) do czasu rozpoczęcia następnej sceny; ta sama zasada dotyczy Alax Jadescales. Jeśli wszystkie minifigurki Postaci Graczy zostaną Znokautowane na początku tury Mistrza Podziemi, przygoda kończy się porażką.",
+                "Każda minifigurka, która podczas sceny zostanie powalona w wyniku obrażeń trzykrotnie, zostaje powalona (nie może wykonywać swoich tur) do czasu rozpoczęcia następnej sceny; ta sama zasada dotyczy Alax Jadescales. Jeśli wszystkie minifigurki Postaci Graczy zostaną Znokautowane na początku tury Mistrza Gry, przygoda kończy się porażką.",
                 "Jeśli Ervan Soulfallen zostanie Powalony trzy razy podczas sceny, poddaje się, ucieka lub ginie (twój wybór)."
               ],
               "id": "047"
@@ -3606,7 +3606,7 @@
           "name": "Trzy upadki, odpadasz",
           "page": 13,
           "entries": [
-            "Każda minifigurka, która podczas sceny zostanie powalona w wyniku obrażeń trzykrotnie, zostaje powalona (nie może wykonywać swoich tur) do czasu rozpoczęcia następnej sceny; ta sama zasada dotyczy Alax Jadescales. Jeśli wszystkie minifigurki Postaci Graczy zostaną Znokautowane na początku tury Mistrza Podziemi, przygoda kończy się porażką.",
+            "Każda minifigurka, która podczas sceny zostanie powalona w wyniku obrażeń trzykrotnie, zostaje powalona (nie może wykonywać swoich tur) do czasu rozpoczęcia następnej sceny; ta sama zasada dotyczy Alax Jadescales. Jeśli wszystkie minifigurki Postaci Graczy zostaną Znokautowane na początku tury Mistrza Gry, przygoda kończy się porażką.",
             "Jeśli Ervan Soulfallen zostanie Powalony trzy razy podczas sceny, poddaje się, ucieka lub ginie (twój wybór)."
           ],
           "id": "047"
@@ -3619,7 +3619,7 @@
       "name": "Trzy upadki, odpadasz",
       "page": 13,
       "entries": [
-        "Każda minifigurka, która podczas sceny zostanie powalona w wyniku obrażeń trzykrotnie, zostaje powalona (nie może wykonywać swoich tur) do czasu rozpoczęcia następnej sceny; ta sama zasada dotyczy Alax Jadescales. Jeśli wszystkie minifigurki Postaci Graczy zostaną Znokautowane na początku tury Mistrza Podziemi, przygoda kończy się porażką.",
+        "Każda minifigurka, która podczas sceny zostanie powalona w wyniku obrażeń trzykrotnie, zostaje powalona (nie może wykonywać swoich tur) do czasu rozpoczęcia następnej sceny; ta sama zasada dotyczy Alax Jadescales. Jeśli wszystkie minifigurki Postaci Graczy zostaną Znokautowane na początku tury Mistrza Gry, przygoda kończy się porażką.",
         "Jeśli Ervan Soulfallen zostanie Powalony trzy razy podczas sceny, poddaje się, ucieka lub ginie (twój wybór)."
       ],
       "id": "047"
@@ -3658,7 +3658,7 @@
       "name": "Używanie magicznych przedmiotów",
       "page": 14,
       "entries": [
-        "Magiczne przedmioty są rozsiane po całej przygodzie. Ty i inni gracze możecie wymyślać efekty dla tych przedmiotów, korzystając z poniższych sugestii, które Cię zainspirują:",
+        "Magiczne przedmioty są rozsiane po całej przygodzie. Ty i inni gracze możecie wymyślać efekty dla tych przedmiotów, korzystając z poniższych sugestii, które cię zainspirują:",
         {
           "type": "entries",
           "entries": [
@@ -3769,7 +3769,7 @@
                   "name": "Mikstura Odporności (Kwas)",
                   "page": 14,
                   "entries": [
-                    "Po wypiciu tej mikstury minifigurka jest odporna na działanie kwasu aż do zakończenia bieżącej sceny."
+                    "Po wypiciu tej mikstury minifigurka jest niewrażliwa na działanie kwasu aż do zakończenia bieżącej sceny."
                   ],
                   "id": "057"
                 },
@@ -3787,7 +3787,7 @@
                   "name": "Pierścień Niewidzialności",
                   "page": 14,
                   "entries": [
-                    "W swojej turze minifigurka może założyć ten pierścień i stać się {@condition invisible} lub zdejmij pierścień, aby znów stać się widocznym."
+                    "W swojej turze minifigurka może założyć ten pierścień i stać się {@condition invisible||niewidzialnym} lub zdejmij pierścień, aby znów stać się widocznym."
                   ],
                   "id": "059"
                 },
@@ -3796,7 +3796,7 @@
                   "name": "Szata mieniących się kolorów",
                   "page": 14,
                   "entries": [
-                    "Minifigurka może nakazać, aby ten element ubioru pozbył się {@quickref Vision and Light||2||bright light} w olśniewającej gamie kolorów, na które wrogowie nie mogą znieść widoku."
+                    "Minifigurka może nakazać, aby ten element ubioru pozbył się {@quickref Vision and Light||2||jasne światło} w olśniewającej gamie kolorów, na które wrogowie nie mogą znieść widoku."
                   ],
                   "id": "05a"
                 },
@@ -3886,7 +3886,7 @@
                   "name": "Zwój Zaklęcia Ochrony przed Energią",
                   "page": 14,
                   "entries": [
-                    "Zwój zamienia się w pył, gdy minifigurka rzuca {@spell Protection from Energy} zaklęcie na siebie lub na inną istotę, dające celowi odporność na jeden rodzaj energii (taki jak zimno lub ogień) do końca bieżącej sceny."
+                    "Zwój zamienia się w pył, gdy minifigurka rzuca {@spell Protection from Energy} zaklęcie na siebie lub na inną istotę, dające celowi niewrażliwość na jeden rodzaj energii (taki jak zimno lub ogień) do końca bieżącej sceny."
                   ],
                   "id": "064"
                 },
@@ -4068,7 +4068,7 @@
               "name": "Mikstura Odporności (Kwas)",
               "page": 14,
               "entries": [
-                "Po wypiciu tej mikstury minifigurka jest odporna na działanie kwasu aż do zakończenia bieżącej sceny."
+                "Po wypiciu tej mikstury minifigurka jest niewrażliwa na działanie kwasu aż do zakończenia bieżącej sceny."
               ],
               "id": "057"
             },
@@ -4086,7 +4086,7 @@
               "name": "Pierścień Niewidzialności",
               "page": 14,
               "entries": [
-                "W swojej turze minifigurka może założyć ten pierścień i stać się {@condition invisible} lub zdejmij pierścień, aby znów stać się widocznym."
+                "W swojej turze minifigurka może założyć ten pierścień i stać się {@condition invisible||niewidzialnym} lub zdejmij pierścień, aby znów stać się widocznym."
               ],
               "id": "059"
             },
@@ -4095,7 +4095,7 @@
               "name": "Szata mieniących się kolorów",
               "page": 14,
               "entries": [
-                "Minifigurka może nakazać, aby ten element ubioru pozbył się {@quickref Vision and Light||2||bright light} w olśniewającej gamie kolorów, na które wrogowie nie mogą znieść widoku."
+                "Minifigurka może nakazać, aby ten element ubioru pozbył się {@quickref Vision and Light||2||jasne światło} w olśniewającej gamie kolorów, na które wrogowie nie mogą znieść widoku."
               ],
               "id": "05a"
             },
@@ -4185,7 +4185,7 @@
               "name": "Zwój Zaklęcia Ochrony przed Energią",
               "page": 14,
               "entries": [
-                "Zwój zamienia się w pył, gdy minifigurka rzuca {@spell Protection from Energy} zaklęcie na siebie lub na inną istotę, dające celowi odporność na jeden rodzaj energii (taki jak zimno lub ogień) do końca bieżącej sceny."
+                "Zwój zamienia się w pył, gdy minifigurka rzuca {@spell Protection from Energy} zaklęcie na siebie lub na inną istotę, dające celowi niewrażliwość na jeden rodzaj energii (taki jak zimno lub ogień) do końca bieżącej sceny."
               ],
               "id": "064"
             },
@@ -4338,7 +4338,7 @@
           "name": "Mikstura Odporności (Kwas)",
           "page": 14,
           "entries": [
-            "Po wypiciu tej mikstury minifigurka jest odporna na działanie kwasu aż do zakończenia bieżącej sceny."
+            "Po wypiciu tej mikstury minifigurka jest niewrażliwa na działanie kwasu aż do zakończenia bieżącej sceny."
           ],
           "id": "057"
         },
@@ -4356,7 +4356,7 @@
           "name": "Pierścień Niewidzialności",
           "page": 14,
           "entries": [
-            "W swojej turze minifigurka może założyć ten pierścień i stać się {@condition invisible} lub zdejmij pierścień, aby znów stać się widocznym."
+            "W swojej turze minifigurka może założyć ten pierścień i stać się {@condition invisible||niewidzialnym} lub zdejmij pierścień, aby znów stać się widocznym."
           ],
           "id": "059"
         },
@@ -4365,7 +4365,7 @@
           "name": "Szata mieniących się kolorów",
           "page": 14,
           "entries": [
-            "Minifigurka może nakazać, aby ten element ubioru pozbył się {@quickref Vision and Light||2||bright light} w olśniewającej gamie kolorów, na które wrogowie nie mogą znieść widoku."
+            "Minifigurka może nakazać, aby ten element ubioru pozbył się {@quickref Vision and Light||2||jasne światło} w olśniewającej gamie kolorów, na które wrogowie nie mogą znieść widoku."
           ],
           "id": "05a"
         },
@@ -4455,7 +4455,7 @@
           "name": "Zwój Zaklęcia Ochrony przed Energią",
           "page": 14,
           "entries": [
-            "Zwój zamienia się w pył, gdy minifigurka rzuca {@spell Protection from Energy} zaklęcie na siebie lub na inną istotę, dające celowi odporność na jeden rodzaj energii (taki jak zimno lub ogień) do końca bieżącej sceny."
+            "Zwój zamienia się w pył, gdy minifigurka rzuca {@spell Protection from Energy} zaklęcie na siebie lub na inną istotę, dające celowi niewrażliwość na jeden rodzaj energii (taki jak zimno lub ogień) do końca bieżącej sceny."
           ],
           "id": "064"
         },
@@ -4602,7 +4602,7 @@
       "name": "Mikstura Odporności (Kwas)",
       "page": 14,
       "entries": [
-        "Po wypiciu tej mikstury minifigurka jest odporna na działanie kwasu aż do zakończenia bieżącej sceny."
+        "Po wypiciu tej mikstury minifigurka jest niewrażliwa na działanie kwasu aż do zakończenia bieżącej sceny."
       ],
       "id": "057"
     },
@@ -4620,7 +4620,7 @@
       "name": "Pierścień Niewidzialności",
       "page": 14,
       "entries": [
-        "W swojej turze minifigurka może założyć ten pierścień i stać się {@condition invisible} lub zdejmij pierścień, aby znów stać się widocznym."
+        "W swojej turze minifigurka może założyć ten pierścień i stać się {@condition invisible||niewidzialnym} lub zdejmij pierścień, aby znów stać się widocznym."
       ],
       "id": "059"
     },
@@ -4629,7 +4629,7 @@
       "name": "Szata mieniących się kolorów",
       "page": 14,
       "entries": [
-        "Minifigurka może nakazać, aby ten element ubioru pozbył się {@quickref Vision and Light||2||bright light} w olśniewającej gamie kolorów, na które wrogowie nie mogą znieść widoku."
+        "Minifigurka może nakazać, aby ten element ubioru pozbył się {@quickref Vision and Light||2||jasne światło} w olśniewającej gamie kolorów, na które wrogowie nie mogą znieść widoku."
       ],
       "id": "05a"
     },
@@ -4719,7 +4719,7 @@
       "name": "Zwój Zaklęcia Ochrony przed Energią",
       "page": 14,
       "entries": [
-        "Zwój zamienia się w pył, gdy minifigurka rzuca {@spell Protection from Energy} zaklęcie na siebie lub na inną istotę, dające celowi odporność na jeden rodzaj energii (taki jak zimno lub ogień) do końca bieżącej sceny."
+        "Zwój zamienia się w pył, gdy minifigurka rzuca {@spell Protection from Energy} zaklęcie na siebie lub na inną istotę, dające celowi niewrażliwość na jeden rodzaj energii (taki jak zimno lub ogień) do końca bieżącej sceny."
       ],
       "id": "064"
     },
@@ -4775,7 +4775,7 @@
                 "type": "internal",
                 "path": "adventure/LRDT/dwarf.webp"
               },
-              "title": "{@5etoolsImg Krasnoludzki Kleryk|pdf/LRDT/Dwarf Cleric.pdf}",
+              "title": "{@5etoolsImg Krasnoludzki Kapłan|pdf/LRDT/Dwarf Cleric.pdf}",
               "width": 1075,
               "height": 919
             },
@@ -4805,7 +4805,7 @@
                 "type": "internal",
                 "path": "adventure/LRDT/rogue.webp"
               },
-              "title": "{@5etoolsImg Ork Łotr|pdf/LRDT/Orc Rogue.pdf}",
+              "title": "{@5etoolsImg Ork Łotrzyk|pdf/LRDT/Orc Rogue.pdf}",
               "width": 1005,
               "height": 944
             }
