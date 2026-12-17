@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { createJSONStorage } from 'zustand/middleware';
-import { validateBackupEntry } from '@/features/data/backupValidation';
+import { validateStoredState } from '@/features/data/schemaValidation';
 import { removeLocalStorage, writeLocalStorage } from '@/features/storage/safeStorage';
 
 export const SESSIONS_KEY = 'fumble-sessions';
@@ -35,7 +35,7 @@ function readStored(): string | null | undefined {
 
 function readable(raw: string): boolean {
   try {
-    validateBackupEntry(SESSIONS_KEY, JSON.parse(raw));
+    validateStoredState(SESSIONS_KEY, JSON.parse(raw));
     return true;
   } catch {
     return false;

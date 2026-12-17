@@ -8,9 +8,9 @@ import {
 import sourceNames from '@/data/generated/sources.json';
 import {
   FUMBLE_CAMPAIGNS,
-  fumbleHomebrewDefinitions,
   type FumbleCampaignId,
-} from '@/features/homebrew/fumbleHomebrew';
+} from '@/features/homebrew/fumbleCampaigns';
+import { fumbleExtras } from '@/features/homebrew/fumbleExtras';
 import { HOMEBREW_SOURCE, isHomebrew } from '@/features/homebrew/store';
 import type { ContentMode } from '@/features/ui/contentModeStore';
 import type { Locale } from '@/i18n/locales';
@@ -58,9 +58,7 @@ export const ALL_SOURCES = Object.keys(sourceNames).filter(
   (code) => code !== HOMEBREW_SOURCE,
 );
 
-const EXTRA_CATEGORY_IDS = new Set(
-  fumbleHomebrewDefinitions.map((item) => item.category),
-);
+const EXTRA_CATEGORY_IDS = new Set(fumbleExtras.map((item) => item.category));
 const CAMPAIGN_IDS = new Set<string>(FUMBLE_CAMPAIGNS.map((campaign) => campaign.id));
 
 export function sourceGroup(code: string): SourceGroup {
@@ -138,7 +136,7 @@ export function findProfile(
 export function extraCount(
   profile: Pick<CampaignProfile, 'extras' | 'extraCategories'>,
 ): number {
-  return fumbleHomebrewDefinitions.filter(
+  return fumbleExtras.filter(
     (item) => item.alwaysVisible !== true && extraIncluded(item, profile),
   ).length;
 }

@@ -296,7 +296,8 @@ function sourceData(item: CompendiumEntryBase): Record<string, unknown> {
 
 function hasValues(item: CompendiumEntryBase, key: string): boolean {
   const value = sourceRecord(item)[key];
-  return Array.isArray(value) && value.length > 0;
+  if (Array.isArray(value)) return value.length > 0;
+  return Boolean(item._present?.includes(key));
 }
 
 export function dataValueLabel(value: string, field: string, locale: Locale): string {

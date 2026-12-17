@@ -7,6 +7,8 @@ interface SidebarState {
   toggle: () => void;
   listCollapsed: boolean;
   toggleList: () => void;
+  openSections: string[];
+  toggleSection: (section: string) => void;
 }
 
 export const useSidebarStore = create<SidebarState>()(
@@ -16,6 +18,13 @@ export const useSidebarStore = create<SidebarState>()(
       toggle: () => set((state) => ({ collapsed: !state.collapsed })),
       listCollapsed: false,
       toggleList: () => set((state) => ({ listCollapsed: !state.listCollapsed })),
+      openSections: [],
+      toggleSection: (section) =>
+        set((state) => ({
+          openSections: state.openSections.includes(section)
+            ? state.openSections.filter((open) => open !== section)
+            : [...state.openSections, section],
+        })),
     }),
     { name: 'fumble-sidebar', version: 1, storage: fumbleStorage },
   ),

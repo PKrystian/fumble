@@ -31,8 +31,19 @@ const mocks = vi.hoisted(() => ({
   confirmDialog: vi.fn(),
   createObjectURL: vi.fn(() => 'blob:test'),
   revokeObjectURL: vi.fn(),
+  imageUsage: vi.fn(() => ({ count: 0, bytes: 0 })),
 }));
 
+vi.mock('@/features/storage/imageStore', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/features/storage/imageStore')>()),
+  imageUsage: mocks.imageUsage,
+}));
+
+vi.mock('./backupFile', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./backupFile')>()),
+  createBackup: mocks.createBackup,
+  serializeBackup: mocks.serializeBackup,
+}));
 vi.mock('./backup', async (importOriginal) => ({
   ...(await importOriginal<typeof import('./backup')>()),
   createBackup: mocks.createBackup,
@@ -193,6 +204,7 @@ describe('data management page', () => {
     const first = renderPage();
     expect(screen.getByText('data.lastBackupNever')).toBeVisible();
     expect(screen.getByText('data.usageLow')).toBeVisible();
+    expect(screen.getByText('data.imagesNone')).toBeVisible();
     expect(screen.queryByText('data.usageWarning')).not.toBeInTheDocument();
     localStorage.setItem('fumble-medium', 'x'.repeat(100_000));
     fireEvent.click(screen.getByRole('button', { name: 'data.exportAction' }));
@@ -201,8 +213,11 @@ describe('data management page', () => {
     first.unmount();
 
     localStorage.setItem('fumble-large', 'x'.repeat(4_100_000));
+    mocks.imageUsage.mockReturnValue({ count: 2, bytes: 2_000_000 });
     renderPage();
     expect(screen.getByText('data.usageWarning')).toBeVisible();
+    expect(screen.getByText('data.imagesValue')).toBeVisible();
+    mocks.imageUsage.mockReturnValue({ count: 0, bytes: 0 });
     localStorage.clear();
   });
 

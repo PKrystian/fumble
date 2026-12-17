@@ -187,7 +187,7 @@ test('encounter retries a failed Bestiary load without losing its party', async 
   );
   let unavailable = true;
   await page.route(
-    (url) => url.pathname.endsWith('/generated/bestiary.json'),
+    (url) => url.pathname.includes('/compendium-bestiary-en-index-'),
     (route) => {
       if (unavailable && route.request().resourceType() === 'fetch') {
         return route.fulfill({ status: 503, body: '' });

@@ -460,7 +460,11 @@ describe('useCategoryItems', () => {
 
   it('keeps the initial state when no category is selected', () => {
     const { result } = renderHook(() => useCategoryItems(undefined));
-    expect(result.current).toEqual({ status: 'loading', items: [] });
+    expect(result.current).toEqual({
+      status: 'loading',
+      items: [],
+      detailStatus: 'ready',
+    });
     expect(loadLocalizedItems).not.toHaveBeenCalled();
   });
 

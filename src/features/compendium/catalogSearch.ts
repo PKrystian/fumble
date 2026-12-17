@@ -12,6 +12,7 @@ const excluded = new Set([
   'images',
   'token',
   '_filterData',
+  '_present',
 ]);
 
 function text(value: unknown): string {

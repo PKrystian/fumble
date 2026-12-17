@@ -358,6 +358,18 @@ describe('backup data validation', () => {
     expect(() =>
       validateBackupEntry('fumble-sidebar', { version: 1, state: { collapsed: null } }),
     ).toThrow('backup-invalid-data');
+    expect(() =>
+      validateBackupEntry('fumble-sidebar', {
+        version: 1,
+        state: { collapsed: false, listCollapsed: true, openSections: ['nav.sectionDm'] },
+      }),
+    ).not.toThrow();
+    expect(() =>
+      validateBackupEntry('fumble-sidebar', {
+        version: 1,
+        state: { collapsed: false, openSections: 'nav.sectionDm' },
+      }),
+    ).toThrow('backup-invalid-data');
   });
 
   it('validates spellbook collections', () => {

@@ -1,3 +1,5 @@
+import { isImageRef } from '@/features/storage/imageStore';
+
 export const BATTLE_MAP_KEY = 'fumble-battle-map';
 export const BATTLE_MAP_VERSION = 1;
 export const MIN_GRID = 5;
@@ -133,7 +135,9 @@ export function isBattleMapData(value: unknown): value is BattleMapData {
     !integer(value.cellFeet, 1, MAX_CELL_FEET) ||
     typeof value.image !== 'string' ||
     value.image.length > MAX_IMAGE_LENGTH ||
-    (value.image !== '' && !value.image.startsWith('data:image/')) ||
+    (value.image !== '' &&
+      !value.image.startsWith('data:image/') &&
+      !isImageRef(value.image)) ||
     typeof value.fog !== 'boolean' ||
     !Array.isArray(value.revealed) ||
     !Array.isArray(value.tokens) ||

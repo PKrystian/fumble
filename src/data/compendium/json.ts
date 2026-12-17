@@ -12,31 +12,37 @@ function fetchJson<T>(url: string): Promise<T> {
   });
 }
 
-export function loadJson<T>(url: string, offload = false): Promise<T> {
-  if (!offload || typeof Worker === 'undefined') return fetchJson<T>(url);
-
-  let worker: Worker | undefined;
+function loadInWorker<T>(request: string | string[], label: string): Promise<T> | null {
+  let worker: Worker;
   try {
     worker = new JsonWorker();
   } catch {
-    return fetchJson<T>(url);
+    return null;
   }
   return new Promise<T>((resolve, reject) => {
-    const finish = () => {
-      worker!.terminate();
-    };
-    worker!.onmessage = (event: MessageEvent<WorkerResponse>) => {
-      finish();
+    worker.onmessage = (event: MessageEvent<WorkerResponse>) => {
+      worker.terminate();
       if (event.data.ok) {
         resolve(event.data.value as T);
         return;
       }
-      reject(new Error(`Failed to load JSON: ${url}`));
+      reject(new Error(`Failed to load JSON: ${label}`));
     };
-    worker!.onerror = () => {
-      finish();
-      reject(new Error(`Failed to load JSON: ${url}`));
+    worker.onerror = () => {
+      worker.terminate();
+      reject(new Error(`Failed to load JSON: ${label}`));
     };
-    worker!.postMessage(url);
+    worker.postMessage(request);
   });
+}
+
+export function loadJson<T>(url: string, offload = false): Promise<T> {
+  if (!offload || typeof Worker === 'undefined') return fetchJson<T>(url);
+  return loadInWorker<T>(url, url) ?? fetchJson<T>(url);
+}
+
+export function loadJsonList<T>(urls: string[], offload = false): Promise<T[]> {
+  const onMainThread = () => Promise.all(urls.map((url) => fetchJson<T>(url)));
+  if (!offload || typeof Worker === 'undefined') return onMainThread();
+  return loadInWorker<T[]>(urls, urls[0] ?? '') ?? onMainThread();
 }

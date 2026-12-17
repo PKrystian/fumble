@@ -1,11 +1,12 @@
 import { Button } from '@/features/ui/primitives';
-import { ChevronLeft, ChevronRight, Home } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Home } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import {
   allNavItems,
   compendiumNavItem,
   navAccentText,
   navSections,
+  type NavItem,
 } from '@/app/navigation';
 import { stripLocale } from '@/i18n/pathUtils';
 import { Link, NavLink } from '@/i18n/path';
@@ -22,12 +23,20 @@ interface SidebarProps {
   collapsible?: boolean;
 }
 
+function currentPath(pathname: string): string {
+  return stripLocale(pathname).rest.replace(/\/+$/, '');
+}
+
+function isCurrent(item: NavItem, rest: string): boolean {
+  return rest === item.to || rest.startsWith(`${item.to}/`);
+}
+
 function isCompendiumHub(pathname: string): boolean {
-  const rest = stripLocale(pathname).rest.replace(/\/+$/, '');
+  const rest = currentPath(pathname);
   if (rest === compendiumNavItem.to) return true;
   return (
     rest.startsWith(`${compendiumNavItem.to}/`) &&
-    !allNavItems.some((item) => rest === item.to || rest.startsWith(`${item.to}/`))
+    !allNavItems.some((item) => isCurrent(item, rest))
   );
 }
 
@@ -36,7 +45,11 @@ export function Sidebar({ onNavigate, collapsible = true }: SidebarProps) {
   const toggle = useSidebarStore((s) => s.toggle);
   const { t } = useT();
   const showLabels = !collapsed || !collapsible;
-  const compendiumActive = isCompendiumHub(useLocation().pathname);
+  const { pathname } = useLocation();
+  const compendiumActive = isCompendiumHub(pathname);
+  const rest = currentPath(pathname);
+  const openSections = useSidebarStore((s) => s.openSections);
+  const toggleSection = useSidebarStore((s) => s.toggleSection);
 
   return (
     <nav
@@ -140,59 +153,98 @@ export function Sidebar({ onNavigate, collapsible = true }: SidebarProps) {
         </span>
       </Link>
 
-      {navSections.map((section, index) => (
-        <div key={section.titleKey} className="flex w-full flex-col gap-0.5">
-          <div
-            className={[
-              'border-t border-ink-800',
-              index > 0 ? 'mb-2 mt-3' : 'mb-2 mt-2',
-              showLabels ? 'mx-4' : 'mx-2',
-            ].join(' ')}
-          />
-          {showLabels && (
-            <p
-              className={`mb-1 px-4 text-xs font-bold uppercase tracking-[0.14em] ${navAccentText[section.accent]}`}
-            >
-              {t(section.titleKey)}
-            </p>
-          )}
-          {section.items.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              onClick={onNavigate}
-              title={showLabels ? undefined : t(item.labelKey)}
-              className="group relative flex w-full items-center text-sm"
-            >
-              {({ isActive }) => (
-                <>
-                  <span
-                    className={[
-                      'flex flex-1 items-center gap-3 rounded-md py-1.5 transition-colors',
-                      showLabels ? 'mx-2 px-3' : 'mx-1 justify-center px-2',
-                      isActive
-                        ? 'bg-arcane-700 font-semibold text-white'
-                        : 'font-medium text-ink-200 group-hover:bg-ink-800/60 group-hover:text-ink-50',
-                    ].join(' ')}
-                  >
-                    <item.icon
-                      size={18}
-                      aria-hidden="true"
+      {navSections.map((section, index) => {
+        const open = openSections.includes(section.titleKey);
+        const hidden = section.items.filter((item) => !item.pinned);
+        const shown = open
+          ? section.items
+          : section.items.filter((item) => item.pinned || isCurrent(item, rest));
+        const more = section.items.length - shown.length;
+        const sectionName = t(section.titleKey);
+        return (
+          <div key={section.titleKey} className="flex w-full flex-col gap-0.5">
+            <div
+              className={[
+                'border-t border-ink-800',
+                index > 0 ? 'mb-2 mt-3' : 'mb-2 mt-2',
+                showLabels ? 'mx-4' : 'mx-2',
+              ].join(' ')}
+            />
+            {showLabels && (
+              <p
+                className={`mb-1 px-4 text-xs font-bold uppercase tracking-[0.14em] ${navAccentText[section.accent]}`}
+              >
+                {t(section.titleKey)}
+              </p>
+            )}
+            {shown.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                onClick={onNavigate}
+                title={showLabels ? undefined : t(item.labelKey)}
+                className="group relative flex w-full items-center text-sm"
+              >
+                {({ isActive }) => (
+                  <>
+                    <span
                       className={[
-                        'shrink-0',
+                        'flex flex-1 items-center gap-3 rounded-md py-1.5 transition-colors',
+                        showLabels ? 'mx-2 px-3' : 'mx-1 justify-center px-2',
                         isActive
-                          ? 'text-white'
-                          : 'text-ink-400 transition-colors group-hover:text-ink-200',
+                          ? 'bg-arcane-700 font-semibold text-white'
+                          : 'font-medium text-ink-200 group-hover:bg-ink-800/60 group-hover:text-ink-50',
                       ].join(' ')}
-                    />
-                    {showLabels && <span>{t(item.labelKey)}</span>}
-                  </span>
-                </>
-              )}
-            </NavLink>
-          ))}
-        </div>
-      ))}
+                    >
+                      <item.icon
+                        size={18}
+                        aria-hidden="true"
+                        className={[
+                          'shrink-0',
+                          isActive
+                            ? 'text-white'
+                            : 'text-ink-400 transition-colors group-hover:text-ink-200',
+                        ].join(' ')}
+                      />
+                      {showLabels && <span>{t(item.labelKey)}</span>}
+                    </span>
+                  </>
+                )}
+              </NavLink>
+            ))}
+            {hidden.length > 0 && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                iconOnly={!showLabels}
+                aria-expanded={open}
+                aria-label={
+                  open
+                    ? t('nav.lessIn', { section: sectionName })
+                    : t('nav.moreIn', { section: sectionName, count: more })
+                }
+                title={
+                  showLabels
+                    ? undefined
+                    : open
+                      ? t('nav.lessIn', { section: sectionName })
+                      : t('nav.moreIn', { section: sectionName, count: more })
+                }
+                onClick={() => toggleSection(section.titleKey)}
+                className={showLabels ? 'mx-2 self-start' : 'self-center'}
+              >
+                {open ? (
+                  <ChevronUp size={18} aria-hidden="true" />
+                ) : (
+                  <ChevronDown size={18} aria-hidden="true" />
+                )}
+                {showLabels && (open ? t('nav.less') : t('nav.more', { count: more }))}
+              </Button>
+            )}
+          </div>
+        );
+      })}
     </nav>
   );
 }

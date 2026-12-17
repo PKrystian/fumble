@@ -1,9 +1,10 @@
 import data from '../generated/sources.json';
-import booksIndex from '../generated/books.json';
+import bookSources from '../generated/book-sources.json';
 import plBooks from '../generated/pl/books.json';
 import plSources from '../generated/pl/sources.json';
 import type { Locale } from '../../i18n/locales';
 import type { BookIndexEntry } from './types';
+import type { BookSource } from '../transform/bookSources';
 
 const names = data as Record<string, string>;
 const plBookNames = plBooks as Record<string, { name?: string }>;
@@ -12,11 +13,17 @@ const plSourceNames: Record<string, string> = { ...plSources };
 
 const ranks = new Map<string, number>();
 const adventures = new Set<string>();
-for (const book of booksIndex as BookIndexEntry[]) {
+for (const book of bookSources as BookSource[]) {
   ranks.set(book.source, Date.parse(book.published!));
   if (book.type === 'adventure') adventures.add(book.source);
   const translatedName = plBookNames[book.id]?.name;
   if (translatedName) plSourceNames[book.source] = translatedName;
+}
+
+const bookIds = new Set((bookSources as BookSource[]).map((book) => book.id));
+
+export function hasBook(id: string): boolean {
+  return bookIds.has(id);
 }
 
 export function sourceName(code: string, locale?: Locale): string {

@@ -20,7 +20,7 @@ const renderSidebar = (node: React.ReactNode, path = '/') =>
   render(<MemoryRouter initialEntries={[path]}>{node}</MemoryRouter>);
 
 describe('Sidebar', () => {
-  beforeEach(() => useSidebarStore.setState({ collapsed: false }));
+  beforeEach(() => useSidebarStore.setState({ collapsed: false, openSections: [] }));
 
   it('renders expanded navigation and toggles to compact controls', () => {
     renderSidebar(<Sidebar />);
@@ -32,7 +32,9 @@ describe('Sidebar', () => {
     expect(screen.getByText('Full search')).toBeInTheDocument();
     expect(screen.getByText('Full language')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Change theme' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Campaign|Reading|Install/ })).toBeNull();
+    expect(
+      screen.queryByRole('button', { name: /^(Campaign|Reading|Install)/ }),
+    ).toBeNull();
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute(
       'aria-current',
       'page',
@@ -93,6 +95,41 @@ describe('Sidebar', () => {
     useSidebarStore.setState({ collapsed: true });
     renderSidebar(<Sidebar />, '/dice');
     expect(screen.getByTitle('Compendium')).not.toHaveAttribute('aria-current');
+  });
+
+  it('shows pinned tools and opens the rest of a section on request', () => {
+    renderSidebar(<Sidebar />);
+    expect(screen.getByRole('link', { name: 'Initiative' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Soundboard' })).toBeNull();
+    const more = screen.getByRole('button', { name: /^More \(\d+\): Dungeon Master$/ });
+    expect(more).toHaveAttribute('aria-expanded', 'false');
+    expect(more).toHaveTextContent(/^More \(\d+\)$/);
+
+    fireEvent.click(more);
+    expect(screen.getByRole('link', { name: 'Soundboard' })).toBeInTheDocument();
+    const fewer = screen.getByRole('button', { name: 'Fewer: Dungeon Master' });
+    expect(fewer).toHaveAttribute('aria-expanded', 'true');
+    expect(fewer).toHaveTextContent('Fewer');
+    expect(useSidebarStore.getState().openSections).toEqual(['nav.sectionDm']);
+
+    fireEvent.click(fewer);
+    expect(screen.queryByRole('link', { name: 'Soundboard' })).toBeNull();
+    expect(useSidebarStore.getState().openSections).toEqual([]);
+  });
+
+  it('keeps the current tool visible in a closed section', () => {
+    renderSidebar(<Sidebar />, '/dm/soundboard/');
+    expect(screen.getByRole('link', { current: 'page' })).toHaveTextContent('Soundboard');
+    expect(
+      screen.getByRole('button', { name: /^More \(\d+\): Dungeon Master$/ }),
+    ).toBeInTheDocument();
+  });
+
+  it('names the section toggles in the compact sidebar', () => {
+    useSidebarStore.setState({ collapsed: true, openSections: ['nav.sectionDm'] });
+    renderSidebar(<Sidebar />);
+    expect(screen.getByTitle('Fewer: Dungeon Master')).not.toHaveTextContent('Fewer');
+    expect(screen.getByTitle(/^More \(\d+\): Player$/)).toBeInTheDocument();
   });
 
   it('renders inactive navigation states', () => {

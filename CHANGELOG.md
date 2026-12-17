@@ -4,6 +4,39 @@ All notable user-facing changes will be recorded here.
 
 This project follows Semantic Versioning.
 
+## 1.91.2 - 2026-12-17
+
+- Every tool that saves data in your browser is now checked by tests against the full backup format, so a change to saved data can no longer silently break restoring a backup or a Google Drive copy.
+
+## 1.91.1 - 2026-12-17
+
+- Links to the Fey-Touched feat in Polish texts are named Dotknięty przez Wróżki, the same as the feat itself.
+
+## 1.91.0 - 2026-12-17
+
+- Pages load less code. The home page and most tools now download about 350 KB of compressed scripts instead of about 870 KB, and the Compendium and character pages about 15% less. Book details and Fumble's own content now load only on the pages that use them.
+- Restoring a full backup or a Google Drive copy no longer fails when the backup includes the side menu state, for example after the Compendium list was hidden or a menu section was opened.
+
+## 1.90.1 - 2026-12-17
+
+- Reloading or opening a link to a page that exists only in your browser, such as a character, a spellbook, a plan, a bastion, a custom table, a print page, a local wiki, or a Homebrew entry, now opens the page instead of the Page not found screen. This happened on a first visit or in a browser where Fumble had not been opened before.
+
+## 1.90.0 - 2026-12-17
+
+- The side menu is shorter: each section shows its most used tools, and a More button shows the rest of the section. The menu remembers which sections you opened, and the page you are on always stays visible. The home page and search still list every tool.
+
+## 1.89.0 - 2026-12-17
+
+- Portraits, character header backgrounds, battle maps, and Homebrew artwork are now saved in a separate browser database instead of the 5 MB browser storage. A few large images can no longer fill the storage and stop characters or other data from saving.
+- Images already saved are moved on the next visit. Backups and Google Drive copies still contain the images, so they open in older versions and other browsers.
+- The Data backup page shows how much space the images take.
+
+## 1.88.0 - 2026-12-17
+
+- The Compendium opens much faster in English and Polish. Monsters, items, spells, classes, species, backgrounds, feats, deities, rules, and recipes first load a short list, and the full text of an entry is downloaded only when you open it. Opening one monster no longer downloads the whole Bestiary.
+- Link previews inside Compendium texts download only the entry they show.
+- Searching inside entry texts works as before: turning it on downloads the full texts of the category.
+
 ## 1.87.1 - 2026-12-14
 
 - Polish class names are now consistent everywhere: spell class lists, spell filters, subclass labels, books, adventures, and Compendium texts use Czarownik for Warlock, Zaklinacz for Sorcerer, Kapłan for Cleric, Łowca for Ranger, Łotrzyk for Rogue, Rzemieślnik for Artificer, and Wojownik for Fighter.

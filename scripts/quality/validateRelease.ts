@@ -293,14 +293,14 @@ requireValue(
     '<link rel="modulepreload" crossorigin href="/assets/CompendiumPage-',
   ) &&
     sample.includes(
-      '<link rel="preload" as="fetch" crossorigin fetchpriority="low" href="/assets/spells-',
+      '<link rel="preload" as="fetch" crossorigin fetchpriority="low" href="/assets/compendium-spells-en-index-',
     ),
   'Compendium pages must preload their route and category data',
 );
 for (const html of [monsterSample, fumbleMonsterSample]) {
   requireValue(
     html.includes('id="fumble-monster-snapshot"') &&
-      !/as="fetch"[^>]*href="\/assets\/bestiary-/.test(html),
+      !/as="fetch"[^>]*href="\/assets\/compendium-bestiary-/.test(html),
     'Direct bestiary pages must provide one stat block and skip the full data preload',
   );
 }
@@ -341,9 +341,11 @@ requireValue(
 requireValue(
   notFound.includes('<meta name="robots" content="noindex, nofollow" />') &&
     !(notFound.match(/rel="canonical"/g) ?? []).length &&
-    !/<script\b/i.test(notFound) &&
+    (notFound.match(/<script\b/gi) ?? []).length === 1 &&
+    notFound.includes('<script src="/spa-fallback.js"></script>') &&
+    read('spa-fallback.js').includes('location.replace') &&
     notFound.includes('<main id="prerendered-content" data-prerendered="true">'),
-  '404.html must be a standalone noindex document without scripts',
+  '404.html must be a standalone noindex document whose only script sends private routes to the app',
 );
 const checkedImagePreloads = validateCompendiumImagePreloads();
 const checkedCompendiumRoutes = validateCompendiumRoutes();

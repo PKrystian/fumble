@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_LOCALE } from '../../src/i18n/locales';
 import { removeScriptElements } from '../../src/seo/removeScriptElements';
+import { spaFallbackScript } from '../../src/seo/spaFallback';
 import { translate } from '../../src/i18n/translate';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
@@ -42,4 +43,11 @@ html = html
     `${appMount}<main id="prerendered-content" data-prerendered="true"><h1>${escapeHtml(title)}</h1><p>${escapeHtml(message)}</p><a href="/">${escapeHtml(backLink)}</a></main>`,
   );
 
-writeFileSync(join(DIST, '404.html'), removeScriptElements(html));
+writeFileSync(join(DIST, 'spa-fallback.js'), spaFallbackScript());
+writeFileSync(
+  join(DIST, '404.html'),
+  removeScriptElements(html).replace(
+    '</head>',
+    '    <script src="/spa-fallback.js"></script>\n  </head>',
+  ),
+);

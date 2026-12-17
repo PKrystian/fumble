@@ -1,10 +1,16 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   ClassEntry,
   CompendiumEntryBase,
   SpellEntry,
 } from '@/data/compendium/types';
-import { loadLocalizedCategory } from '@/data/compendium/overlay';
+import { isChunked, isPartial } from '@/data/compendium/chunks';
+import {
+  completeLocalizedEntries,
+  loadLocalizedCategory,
+  loadLocalizedIndex,
+  type LocalizedCategory,
+} from '@/data/compendium/overlay';
 import type { CategoryOverlay } from '@/data/compendium/localize';
 import type {
   HomebrewImportedEntry,
@@ -61,6 +67,21 @@ interface CategoryItemsState {
   items: CompendiumEntryBase[];
   baseItems?: CompendiumEntryBase[];
   overlay?: CategoryOverlay | undefined;
+  detailStatus?: 'loading' | 'ready' | 'error';
+}
+
+export type CategoryLoadMode = 'full' | 'index';
+
+function detailIds(baseItems: CompendiumEntryBase[], selectedId: string | undefined) {
+  const item = selectedId
+    ? baseItems.find((entry) => entry.id === selectedId)
+    : undefined;
+  if (!item) return [];
+  return [item.id, ...(item.otherVersions ?? []).map((version) => version.id)];
+}
+
+function needsDetails(baseItems: CompendiumEntryBase[], ids: string[]): boolean {
+  return baseItems.some((item) => ids.includes(item.id) && isPartial(item));
 }
 
 export function useCategoryItems(
@@ -69,12 +90,19 @@ export function useCategoryItems(
   selectedId?: string,
   selectedFumbleSubclassId?: string | string[],
   retryKey = 0,
+  mode: CategoryLoadMode = 'full',
 ): CategoryItemsState {
   const locale = useLocale();
   const [state, setState] = useState<CategoryItemsState>({
     status: 'loading',
     items: [],
   });
+  const [detailError, setDetailError] = useState(false);
+  const indexMode = mode === 'index' && Boolean(category && isChunked(category.id));
+  const selectedRef = useRef(selectedId);
+  selectedRef.current = selectedId;
+  const stateRef = useRef(state);
+  stateRef.current = state;
   const homebrew = useHomebrewStore((s) => s.entries);
   const visible = useFumbleVisible();
   const selectedFumbleSubclassKey = Array.isArray(selectedFumbleSubclassId)
@@ -89,8 +117,19 @@ export function useCategoryItems(
     if (!category) return;
     let cancelled = false;
     setState({ status: 'loading', items: [] });
+    setDetailError(false);
 
-    loadLocalizedCategory(category.id, category.load, locale)
+    const request: Promise<LocalizedCategory<CompendiumEntryBase>> = indexMode
+      ? loadLocalizedIndex(category.id, locale).then((index) =>
+          completeLocalizedEntries(
+            category.id,
+            detailIds(index.baseItems, selectedRef.current),
+            index,
+            locale,
+          ),
+        )
+      : loadLocalizedCategory(category.id, category.load, locale);
+    request
       .then((data) => {
         if (!cancelled) setState({ status: 'ready', ...data });
       })
@@ -101,7 +140,41 @@ export function useCategoryItems(
     return () => {
       cancelled = true;
     };
-  }, [category, locale, retryKey]);
+  }, [category, locale, retryKey, indexMode]);
+
+  const pendingIds =
+    indexMode && state.status === 'ready' && state.baseItems
+      ? detailIds(state.baseItems, selectedId)
+      : [];
+  const detailsPending =
+    pendingIds.length > 0 && needsDetails(state.baseItems!, pendingIds);
+  const pendingKey = detailsPending ? pendingIds.join('\u0000') : '';
+
+  useEffect(() => {
+    if (!pendingKey) return;
+    let cancelled = false;
+    setDetailError(false);
+    const snapshot = stateRef.current;
+    completeLocalizedEntries(
+      category!.id,
+      pendingKey.split('\u0000'),
+      {
+        baseItems: snapshot.baseItems!,
+        overlay: snapshot.overlay,
+        items: snapshot.items,
+      },
+      locale,
+    )
+      .then((data) => {
+        if (!cancelled) setState({ status: 'ready', ...data });
+      })
+      .catch(() => {
+        if (!cancelled) setDetailError(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [category, locale, pendingKey]);
 
   const items = useMemo(() => {
     if (!category) return state.items;
@@ -245,5 +318,9 @@ export function useCategoryItems(
     visible,
   ]);
 
-  return { ...state, items };
+  return {
+    ...state,
+    items,
+    detailStatus: detailError ? 'error' : detailsPending ? 'loading' : 'ready',
+  };
 }
