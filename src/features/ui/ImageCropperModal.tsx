@@ -4,6 +4,7 @@ import DOMPurify from 'dompurify';
 import { Check, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { useT } from '@/i18n/useT';
 import { useDialogFocus } from './useDialogFocus';
+import { storeImage } from '@/features/storage/imageStore';
 
 interface ImageCropperModalProps {
   file: File | Blob;
@@ -188,7 +189,9 @@ export function ImageCropperModal({
       const sHeight = frame.height / displayScale;
 
       ctx.drawImage(img, sx, sy, sWidth, sHeight, 0, 0, outputWidth, outputHeight);
-      onSave(canvas.toDataURL('image/jpeg', 0.85));
+      const image = canvas.toDataURL('image/jpeg', 0.85);
+      await storeImage(image);
+      onSave(image);
     } catch {
       setError('save');
     } finally {

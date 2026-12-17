@@ -1,4 +1,5 @@
 import { MAX_IMAGE_LENGTH } from './model';
+import { storeImage } from '@/features/storage/imageStore';
 
 export const MAX_IMAGE_SIDE = 2000;
 
@@ -33,5 +34,6 @@ export async function loadMapImage(file: File): Promise<string> {
     image = original;
   }
   if (image.length > MAX_IMAGE_LENGTH) throw new Error('size');
+  await storeImage(image);
   return image;
 }

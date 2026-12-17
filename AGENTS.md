@@ -124,6 +124,24 @@ user-facing English in a component - `en.ts` is the only place it belongs.
 `subtitle`, `renderDetail`, optional filter `field(...)`s). Add the label under
 `compendium.categories.<id>` in both dictionaries.
 
+Large categories are split at build time by `scripts/vite/compendiumChunks.ts`: a list
+index plus detail chunks, for English and each overlay. The detail fields per category live
+in `CHUNKED_CATEGORIES` in `src/data/compendium/chunking.ts`. Never move a field used by a
+filter, sort, or subtitle into the chunks. The Compendium page loads the index and fetches
+chunks for the selected entry; `category.load()` still returns whole entries.
+
+Images (portraits, battle maps, Homebrew artwork) live in IndexedDB, not localStorage.
+`src/features/storage/imageStore.ts` swaps data URLs of 4 KB or more for `fumble-image:<id>`
+references when saving and restores them when reading, so app state always holds data URLs.
+Save through `fumbleStorage`, `writeLocalStorage`, or `saveWithImages`, read through
+`readLocalStorage` or `expandStored`, and call `storeImage` before putting a new image into state.
+Never save data that can hold images with a plain `localStorage.setItem`.
+
+Full backups reject saved state with fields they do not know. When you add or change a
+store that saves data (a zustand `persist` store or a hand-written `fumble-*` key), list it in
+`src/features/data/storedStateBackup.test.ts` and update `schemaValidation.ts` or the tool's
+backup validator in the same change.
+
 **A route/page:** component under `src/features/<name>/`, route in `src/app/router.tsx`,
 sidebar entry in `src/app/navigation.ts` (`labelKey` points at a dictionary key, not a
 literal). Locale prefixing is automatic - use `Link` from `@/i18n/path`, not react-router's.

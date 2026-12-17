@@ -24,12 +24,13 @@ import { CompendiumPage } from './CompendiumPage';
 
 const mocks = vi.hoisted(() => ({
   loadCategory: vi.fn(),
+  loadMode: vi.fn(),
   result: { status: 'ready', items: [] } as {
     status: 'loading' | 'ready' | 'error';
     items: Array<Record<string, unknown>>;
+    detailStatus?: 'loading' | 'ready' | 'error';
   },
   openLightbox: vi.fn(),
-  getBook: vi.fn(),
   category: {
     id: 'species',
     label: 'Species',
@@ -128,8 +129,9 @@ vi.mock('./categories', async () => {
 });
 
 vi.mock('./useCategoryItems', () => ({
-  useCategoryItems: (category: unknown) => {
+  useCategoryItems: (category: unknown, ...args: unknown[]) => {
     mocks.loadCategory(category);
+    mocks.loadMode(args[4]);
     return mocks.result;
   },
 }));
@@ -177,10 +179,6 @@ vi.mock('./FilterBar', () => ({
 vi.mock('@/features/ui/lightboxStore', () => ({
   useLightbox: (selector: (state: { open: typeof mocks.openLightbox }) => unknown) =>
     selector({ open: mocks.openLightbox }),
-}));
-
-vi.mock('@/features/books/data', () => ({
-  getBook: (...args: unknown[]) => mocks.getBook(...args),
 }));
 
 vi.mock('./EntryRenderer', () => ({
@@ -246,8 +244,6 @@ describe('CompendiumPage', () => {
     mocks.result = { status: 'ready', items: [official] };
     setExtras(false);
     mocks.openLightbox.mockReset();
-    mocks.getBook.mockReset();
-    mocks.getBook.mockReturnValue({ id: 'xphb' });
     vi.spyOn(Math, 'random').mockReturnValue(0);
   });
 
@@ -431,6 +427,35 @@ describe('CompendiumPage', () => {
     mocks.result = { status: 'error', items: [] };
     renderPage('/compendium/species/dragon');
     expect(screen.getByRole('alert')).toHaveTextContent('Failed to load data.');
+  });
+
+  it('waits for the details of a listed entry before rendering it', () => {
+    mocks.result = {
+      status: 'ready',
+      items: [{ ...official, _chunk: 0 }],
+      detailStatus: 'loading',
+    };
+    const loading = renderPage('/compendium/species/dragon');
+    expect(loading.container.querySelector('[aria-busy="true"]')).not.toBeNull();
+    expect(screen.queryByText('Detail Dragon')).toBeNull();
+    expect(screen.getAllByRole('link', { name: /Dragon/ }).length).toBeGreaterThan(0);
+    loading.unmount();
+
+    mocks.result = {
+      status: 'ready',
+      items: [{ ...official, _chunk: 0 }],
+      detailStatus: 'error',
+    };
+    renderPage('/compendium/species/dragon');
+    expect(screen.getByRole('alert')).toHaveTextContent('Failed to load data.');
+  });
+
+  it('loads whole category data only for content search', () => {
+    const list = renderPage('/compendium/species');
+    expect(mocks.loadMode).toHaveBeenLastCalledWith('index');
+    list.unmount();
+    renderPage('/compendium/species?q=wing&searchIn=content');
+    expect(mocks.loadMode).toHaveBeenLastCalledWith('full');
   });
 
   it.each(['loading', 'ready'] as const)(
@@ -882,7 +907,6 @@ describe('CompendiumPage', () => {
     expect(linked.container.querySelector('a[href*="/books/xphb"]')).toBeTruthy();
     linked.unmount();
 
-    mocks.getBook.mockReturnValue(undefined);
     mocks.result = {
       status: 'ready',
       items: [{ ...official, id: 'plain', source: 'HB' }],

@@ -46,6 +46,7 @@ import {
   getHexGridPath,
 } from '../../src/features/campaign-map/maps';
 import { renderWikiArticle } from '../wiki/render';
+import { generateCompendiumChunks } from '../vite/compendiumChunks';
 import {
   fumbleHomebrewItems,
   fumbleParentClassId,
@@ -74,6 +75,7 @@ const GENERATED_DIR = join(ROOT, 'src/data/generated');
 const OUT_DIR = join(ROOT, 'dist');
 const ASSETS_DIR = join(OUT_DIR, 'assets');
 const ASSET_FILES = existsSync(ASSETS_DIR) ? readdirSync(ASSETS_DIR) : [];
+const COMPENDIUM_CHUNKS = generateCompendiumChunks(ROOT);
 const GOOGLE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION;
 const BING_VERIFICATION = process.env.BING_SITE_VERIFICATION;
 
@@ -2181,18 +2183,35 @@ function findGeneratedAsset(category: string): string | undefined {
   );
 }
 
-function compendiumPreloadHints(page: PageInfo): string[] {
-  const category = /^\/compendium\/([^/]+)/.exec(page.path)?.[1];
+function categoryDataAssets(category: string, id: string | undefined, locale: Locale) {
+  const chunked = COMPENDIUM_CHUNKS.names[category];
+  if (!chunked) {
+    const asset = findGeneratedAsset(category);
+    return asset ? [asset] : [];
+  }
+  const chunk = id ? COMPENDIUM_CHUNKS.chunkOf[category]?.get(id) : undefined;
+  return [...new Set(['en', locale])].flatMap((code) => {
+    const files = chunked[code];
+    if (!files) return [];
+    const detail = chunk === undefined ? undefined : files.chunks[chunk];
+    return detail ? [files.index, detail] : [files.index];
+  });
+}
+
+function compendiumPreloadHints(page: PageInfo, locale: Locale): string[] {
+  const match = /^\/compendium\/([^/]+)(?:\/([^/]+))?/.exec(page.path);
+  const category = match?.[1];
   if (!category) return [];
   const routeAsset = findBuiltAsset('CompendiumPage', 'js');
-  const dataAsset = page.monster ? undefined : findGeneratedAsset(category);
+  const dataAssets = page.monster ? [] : categoryDataAssets(category, match?.[2], locale);
   return [
     routeAsset
       ? `<link rel="modulepreload" crossorigin href="/assets/${routeAsset}" />`
       : '',
-    dataAsset
-      ? `<link rel="preload" as="fetch" crossorigin fetchpriority="low" href="/assets/${dataAsset}" />`
-      : '',
+    ...dataAssets.map(
+      (asset) =>
+        `<link rel="preload" as="fetch" crossorigin fetchpriority="low" href="/assets/${asset}" />`,
+    ),
   ].filter(Boolean);
 }
 
@@ -2550,7 +2569,7 @@ function buildHtml(
   const headHints = [
     imagePreconnect,
     imagePreload,
-    ...(page.staticOnly ? [] : compendiumPreloadHints(page)),
+    ...(page.staticOnly ? [] : compendiumPreloadHints(page, locale)),
   ]
     .filter(Boolean)
     .join('\n    ');

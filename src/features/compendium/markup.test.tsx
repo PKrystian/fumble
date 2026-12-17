@@ -338,7 +338,7 @@ describe('parseMarkup', () => {
         '{@feat Fey-Touched|XPHB|Fey Dotknął} {@class Ranger|XPHB|Fey Wędrowiec}',
         'pl',
       ).container,
-    ).toHaveTextContent('Dotknięty przez Fejów Wróżkowy Wędrowiec');
+    ).toHaveTextContent('Dotknięty przez Wróżki Wróżkowy Wędrowiec');
   });
 
   it('localizes remaining mixed creature display labels', () => {

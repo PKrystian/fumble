@@ -61,6 +61,10 @@ const pl: Dictionary = {
     guides: 'Poradniki',
     party: 'Przegląd drużyny',
     favorites: 'Ulubione i notatki',
+    more: 'Więcej ({{count}})',
+    less: 'Mniej',
+    moreIn: 'Więcej ({{count}}): {{section}}',
+    lessIn: 'Mniej: {{section}}',
     sectionPlayer: 'Gracz',
     sectionRules: 'Zasady i źródła',
     sectionDm: 'Mistrz Gry',
@@ -357,7 +361,12 @@ const pl: Dictionary = {
     usageLow: 'poniżej 1%',
     usageHelp: 'Limit zależy od przeglądarki i zwykle wynosi około 5 MB.',
     usageWarning:
-      'Pamięć przeglądarki jest prawie pełna. Pobierz kopię, a potem usuń niepotrzebne dane, na przykład duże grafiki Zawartości własnej.',
+      'Pamięć przeglądarki jest prawie pełna. Pobierz kopię, a potem usuń niepotrzebne dane, na przykład stare dzienniki sesji lub postacie.',
+    images: 'Obrazy',
+    imagesValue: 'około {{size}} MB',
+    imagesNone: 'brak',
+    imagesHelp:
+      'Portrety, mapy bitewne i grafiki Zawartości własnej są zapisane w osobnej bazie przeglądarki, więc nie wliczają się do limitu 5 MB.',
     tools: {
       title: 'Kopie pojedynczych narzędzi',
       description:

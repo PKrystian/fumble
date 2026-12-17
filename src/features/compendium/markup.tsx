@@ -6,8 +6,8 @@ import { DEFAULT_LOCALE, type Locale } from '@/i18n/locales';
 import { translate } from '@/i18n/useT';
 import { localizeFormula } from './formula';
 import { ReferenceLink } from './ReferenceLink';
-import { getBook } from '@/features/books/data';
 import { bookAnchorHash } from '@/features/books/readerAnchor';
+import { hasBook } from '@/data/compendium/sources';
 import { Link } from '@/i18n/path';
 
 const LINKABLE: Record<string, string> = {
@@ -1265,7 +1265,7 @@ function localizePolishLabel(text: string, locale: Locale): string {
     .replace(/\bblaskiem faerie\b/gi, 'blaskiem wróżkowym')
     .replace(/\bfaerie\b/gi, 'wróżkowy');
   localized = localized
-    .replace(/^Fey Dotknął$/i, 'Dotknięty przez Fejów')
+    .replace(/^Fey Dotknął$/i, 'Dotknięty przez Wróżki')
     .replace(/^Fey Wędrowiec$/i, 'Wróżkowy Wędrowiec')
     .replace(/\bFey\b/gi, 'Fej')
     .replace(/\bTortles\b/gi, 'Żółwiołaki')
@@ -1585,15 +1585,15 @@ function bookReference(
 ): ReactNode {
   const source = parts[1]?.trim();
   const display = localizePolishLabel(parts[3]?.trim() || first, locale);
-  const book = source ? getBook(source.toLowerCase()) : undefined;
-  if (!book) return <Fragment key={key}>{display}</Fragment>;
+  const bookId = source?.toLowerCase();
+  if (!bookId || !hasBook(bookId)) return <Fragment key={key}>{display}</Fragment>;
   const chapter = Number(parts[2]);
   const chapterPath = Number.isInteger(chapter) ? `/${chapter}` : '';
   return (
     <Link
       key={key}
       to={{
-        pathname: `/books/${book.id}${chapterPath}`,
+        pathname: `/books/${bookId}${chapterPath}`,
         ...(parts[3] ? { hash: bookAnchorHash(undefined, parts[3]) } : {}),
       }}
       className="text-arcane-300 underline decoration-arcane-500/50 underline-offset-2 hover:text-arcane-200"

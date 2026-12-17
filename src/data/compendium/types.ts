@@ -52,6 +52,8 @@ export interface CompendiumEntryBase {
 
   otherVersions?: Array<{ id: string; source: string }>;
   _filterData?: Record<string, unknown>;
+  _chunk?: number;
+  _present?: string[];
 }
 
 export interface SpellEntry extends CompendiumEntryBase {

@@ -1,6 +1,12 @@
 import type { CompendiumEntryBase } from '@/data/compendium/types';
 import { referencePreview } from '@/data/compendium/referencePreview';
-import { loadLocalizedItems } from '@/data/compendium/overlay';
+import { isChunked, isPartial } from '@/data/compendium/chunks';
+import {
+  completeLocalizedEntries,
+  loadLocalizedIndex,
+  loadLocalizedItems,
+  type LocalizedCategory,
+} from '@/data/compendium/overlay';
 import { translate } from '@/i18n/useT';
 import type { Locale } from '@/i18n/locales';
 import { fumbleHomebrewItems } from '@/features/homebrew/fumbleHomebrew';
@@ -24,6 +30,40 @@ export interface ResolvedReference {
 }
 
 const cache = new Map<string, Promise<CompendiumEntryBase[]>>();
+const indexCache = new Map<string, Promise<LocalizedCategory<CompendiumEntryBase>>>();
+
+function loadIndex(
+  categoryId: string,
+  locale: string,
+): Promise<LocalizedCategory<CompendiumEntryBase>> {
+  const cacheKey = `${locale}/${categoryId}`;
+  const existing = indexCache.get(cacheKey);
+  if (existing) return existing;
+  const promise = loadLocalizedIndex(categoryId, locale);
+  indexCache.set(cacheKey, promise);
+  void promise.catch(() => indexCache.delete(cacheKey));
+  return promise;
+}
+
+async function completeItem(
+  categoryId: string,
+  item: CompendiumEntryBase,
+  locale: string,
+): Promise<CompendiumEntryBase> {
+  if (!isPartial(item)) return item;
+  try {
+    const index = await loadIndex(categoryId, locale);
+    const completed = await completeLocalizedEntries(
+      categoryId,
+      [item.id],
+      index,
+      locale,
+    );
+    return completed.items.find((entry) => entry.id === item.id) ?? item;
+  } catch {
+    return item;
+  }
+}
 
 function loadItems(categoryId: string, locale: string): Promise<CompendiumEntryBase[]> {
   const cacheKey = `${locale}/${categoryId}`;
@@ -38,9 +78,11 @@ function loadItems(categoryId: string, locale: string): Promise<CompendiumEntryB
             return (await response.json()) as CompendiumEntryBase[];
           },
         )
-      : category
-        ? loadLocalizedItems(categoryId, category.load, locale)
-        : Promise.resolve([]);
+      : category && isChunked(categoryId)
+        ? loadIndex(categoryId, locale).then((index) => index.items)
+        : category
+          ? loadLocalizedItems(categoryId, category.load, locale)
+          : Promise.resolve([]);
   cache.set(cacheKey, promise);
   void promise.catch(() => {
     if (cache.get(cacheKey) === promise) cache.delete(cacheKey);
@@ -152,7 +194,7 @@ export async function loadReferenceHint(
     source,
   );
   if (!resolved) return null;
-  const { item } = resolved;
+  const item = await completeItem(categoryId, resolved.item, locale);
 
   const category = getCategory(categoryId);
   const itemSubtitle = (item as CompendiumEntryBase & { subtitle?: unknown }).subtitle;

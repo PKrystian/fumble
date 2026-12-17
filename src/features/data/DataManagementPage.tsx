@@ -34,6 +34,7 @@ import { ToolBackups } from './ToolBackups';
 import { OfflinePanel } from '@/features/offline/OfflinePanel';
 import { useSessionSaveStatus } from '@/features/session-log/persistence';
 import { DrivePanel } from '@/features/drive/DrivePanel';
+import { imageUsage, storeImagesIn } from '@/features/storage/imageStore';
 
 type Status =
   | 'idle'
@@ -61,6 +62,7 @@ function readCurrent() {
       summary: summarizeBackup(backup),
       keys: Object.keys(backup.data).length,
       usage: storageUsage(localStorage),
+      images: imageUsage().bytes,
       lastBackupAt: readBackupReminder().lastBackupAt,
     };
   } catch {
@@ -209,6 +211,7 @@ export function DataManagementPage() {
         setBusy(false);
         return;
       }
+      await storeImagesIn(Object.values(selected.backup.data).join('\n'));
       await withHomebrewWrite(() => {
         if (localStorage.getItem(HOMEBREW_KEY) !== homebrewBefore)
           throw new Error('homebrew-conflict');
@@ -291,6 +294,19 @@ export function DataManagementPage() {
                       })}
                 </dd>
                 <dd className="text-ink-400">{t('data.usageHelp')}</dd>
+              </div>
+              <div className="min-w-0">
+                <dt className="text-ink-400">{t('data.images')}</dt>
+                <dd className="font-semibold text-ink-50 tabular-nums">
+                  {current.images === 0
+                    ? t('data.imagesNone')
+                    : t('data.imagesValue', {
+                        size: new Intl.NumberFormat(locale, {
+                          maximumFractionDigits: 1,
+                        }).format(Math.max(0.1, current.images / 1_048_576)),
+                      })}
+                </dd>
+                <dd className="text-ink-400">{t('data.imagesHelp')}</dd>
               </div>
             </dl>
             {current.usage >= 0.8 && (
