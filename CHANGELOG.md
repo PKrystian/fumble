@@ -5,6 +5,7 @@ All notable user-facing changes will be recorded here.
 This project follows Semantic Versioning.
 
 ## 1.87.1 - 2026-12-14
+
 - Polish class names are now consistent everywhere: spell class lists, spell filters, subclass labels, books, adventures, and Compendium texts use Czarownik for Warlock, Zaklinacz for Sorcerer, Kapłan for Cleric, Łowca for Ranger, Łotrzyk for Rogue, Rzemieślnik for Artificer, and Wojownik for Fighter.
 - Polish spells no longer list Sorcerer spells under Czarownik, so the class filter shows the right spells for both classes, and Druid is capitalized in spell class lists.
 - Polish names of spells, items, and monsters are now the same in the 2014 and 2024 versions, and different entries no longer share one name (for example Raise Dead, Resurrection, and Revivify, or Bane and Hex). Rods are now Berło, Summon spells are Przyzwij, and dragon wyrmlings are Pisklę.

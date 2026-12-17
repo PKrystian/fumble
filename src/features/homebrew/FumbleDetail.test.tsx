@@ -73,7 +73,7 @@ describe('FumbleDetail', () => {
 
     expect(
       screen
-        .getAllByRole('link', { name: 'skupienia rzucającego zaklęcia' })
+        .getAllByRole('link', { name: 'ogniska magicznego rzucającego zaklęcia' })
         .every(
           (link) => link.getAttribute('href') === '/compendium/rules/spellcasting-focus/',
         ),

@@ -151,7 +151,7 @@ test('compendium exposes magic variants and imported source collections', async 
   await expect(page.getByRole('link', { name: /^Adaptive Body/ })).toBeVisible();
 
   await page.goto('/pl/compendium/items/1-armor');
-  await expect(page.getByText(/zyskujesz \+1 premię do AC/)).toBeVisible();
+  await expect(page.getByText(/zyskujesz \+1 premię do KP/)).toBeVisible();
   await expect(page.getByRole('link', { name: 'Napierśnik' })).toHaveAttribute(
     'href',
     '/pl/compendium/items/breastplate/',

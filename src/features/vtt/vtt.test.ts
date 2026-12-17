@@ -164,7 +164,7 @@ describe('vtt helpers', () => {
       ranges: { darkvision: 18, blindsight: null, tremorsense: null, truesight: null },
       special: 'tremorsense, odd',
     });
-    expect(skillIds().get('spostrzegawczość')).toBe('perception');
+    expect(skillIds().get('percepcja')).toBe('perception');
     expect(fileSlug('Żółć Łuk!', 'x')).toBe('zolc-luk');
     expect(fileSlug('***', 'fallback')).toBe('fallback');
   });

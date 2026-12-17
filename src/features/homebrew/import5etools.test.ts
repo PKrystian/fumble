@@ -121,7 +121,7 @@ describe('5etools homebrew import', () => {
     );
 
     expect(result.entries).toMatchObject([
-      { data: { type: 'Ciężki pancerz', rarity: 'Rzadki' } },
+      { data: { type: 'Ciężki pancerz', rarity: 'Rzadka' } },
       {
         data: {
           alignment: 'Chaotyczny Zły',

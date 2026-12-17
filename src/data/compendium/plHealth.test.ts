@@ -264,8 +264,8 @@ const MECHANICAL_FIELDS = [
 ] as const;
 
 function numericSignature(value: string): string {
-  return [...value.matchAll(/\d[\d.,]*/gu)]
-    .map(([token]) => token.replace(/[.,]/gu, ''))
+  return [...value.matchAll(/\d(?:[\d.,]|[\s\u00a0\u202f](?=\d{3}(?!\d)))*/gu)]
+    .map(([token]) => token.replace(/[.,\s\u00a0\u202f]/gu, ''))
     .join('|');
 }
 

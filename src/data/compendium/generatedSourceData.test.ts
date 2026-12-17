@@ -84,7 +84,7 @@ describe('generated 5etools source collections', () => {
       name: 'Azaka Burzowy Kieł',
       speed: '30 stóp (40 stóp w formie tygrysa)',
     });
-    expect(localized.traits?.[0]?.name).toBe('Zmieniacz kształtu');
+    expect(localized.traits?.[0]?.name).toBe('Zmiennokształtność');
   });
 
   it('keeps Polish habitat filters canonical and compact', () => {
