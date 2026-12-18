@@ -35,7 +35,7 @@ import {
 } from '@/features/soundboard/persistence';
 import { SESSIONS_KEY, getSessionSaveStatus } from '@/features/session-log/persistence';
 import { serializeSessions } from '@/features/session-log/store';
-import { createBackup, type FumbleBackup } from './backup';
+import { createBackup, type FumbleBackup } from './backupFile';
 
 export function currentBackup(): FumbleBackup {
   const stored = createBackup(localStorage);

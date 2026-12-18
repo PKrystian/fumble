@@ -72,6 +72,12 @@ describe('hex grids', () => {
     const legacy: Record<string, unknown> = { ...map, tokens: [] };
     delete legacy.grid;
     expect(isBattleMapData(legacy)).toBe(true);
+    expect(isBattleMapData({ ...legacy, image: `fumble-image:${'a'.repeat(24)}` })).toBe(
+      true,
+    );
+    expect(isBattleMapData({ ...legacy, image: 'https://maps.example/map.png' })).toBe(
+      false,
+    );
   });
 
   it('draws and hits hexes and squares', () => {

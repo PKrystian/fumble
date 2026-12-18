@@ -209,7 +209,7 @@ test('loot safely handles incomplete homebrew and recovers a failed catalog load
     );
   });
   let fail = true;
-  await page.route('**/generated/items.json', (route) =>
+  await page.route('**/compendium-items-en-index-*.json', (route) =>
     fail ? route.abort() : route.continue(),
   );
   await page.goto('/dm/loot/');

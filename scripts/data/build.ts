@@ -1,3 +1,4 @@
+import { toBookSources } from '../../src/data/transform/bookSources';
 import { readdirSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Entry } from '../../src/data/compendium/entry';
@@ -1628,6 +1629,10 @@ function buildBooks(inputDir: string): void {
   index.sort((a, b) => a.name.localeCompare(b.name));
   mkdirSync(OUTPUT_DIR, { recursive: true });
   writeFileSync(join(OUTPUT_DIR, 'books.json'), JSON.stringify(index));
+  writeFileSync(
+    join(OUTPUT_DIR, 'book-sources.json'),
+    JSON.stringify(toBookSources(index)),
+  );
   console.log(
     `  books: ${index.filter((i) => i.type === 'book').length}, ` +
       `adventures: ${index.filter((i) => i.type === 'adventure').length}`,

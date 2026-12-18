@@ -7,6 +7,7 @@ import type {
   CompendiumEntryBase,
 } from '@/data/compendium/types';
 import type { Locale } from '@/i18n/locales';
+import { expandStored, saveWithImages } from '@/features/storage/imageStore';
 import { isUaSource } from '@/data/compendium/sources';
 import { classIdForName } from '@/features/compendium/classNames';
 import {
@@ -489,7 +490,9 @@ function readStorage() {
     return {
       ok: true,
       raw:
-        typeof window === 'undefined' ? null : window.localStorage.getItem(HOMEBREW_KEY),
+        typeof window === 'undefined'
+          ? null
+          : expandStored(window.localStorage.getItem(HOMEBREW_KEY)),
     };
   } catch {
     return { ok: false, raw: null };
@@ -612,7 +615,7 @@ export function createHomebrewStore() {
     const write = (entries: HomebrewEntry[]) => {
       const serialized = serializeHomebrew(entries);
       try {
-        window.localStorage.setItem(HOMEBREW_KEY, serialized);
+        saveWithImages(window.localStorage, HOMEBREW_KEY, serialized);
       } catch {
         return false;
       }

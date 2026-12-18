@@ -1,4 +1,5 @@
 import { createJSONStorage, type StateStorage } from 'zustand/middleware';
+import { expandStored, saveWithImages } from './imageStore';
 
 export const STORAGE_ERROR_EVENT = 'fumble-storage-error';
 
@@ -18,7 +19,7 @@ function getStorage(): Storage | null {
 const safeStorage: StateStorage = {
   getItem: (name) => {
     try {
-      return getStorage()?.getItem(name) ?? null;
+      return expandStored(getStorage()?.getItem(name) ?? null);
     } catch {
       notifyStorageError(name);
       return null;
@@ -26,7 +27,8 @@ const safeStorage: StateStorage = {
   },
   setItem: (name, value) => {
     try {
-      getStorage()?.setItem(name, value);
+      const storage = getStorage();
+      if (storage) saveWithImages(storage, name, value);
     } catch {
       notifyStorageError(name);
     }
@@ -44,7 +46,7 @@ export const fumbleStorage = createJSONStorage(() => safeStorage);
 
 export function readLocalStorage(key: string): string | null {
   try {
-    return getStorage()?.getItem(key) ?? null;
+    return expandStored(getStorage()?.getItem(key) ?? null);
   } catch {
     notifyStorageError(key);
     return null;
@@ -55,7 +57,7 @@ export function writeLocalStorage(key: string, value: string): boolean {
   try {
     const storage = getStorage();
     if (!storage) return false;
-    storage.setItem(key, value);
+    saveWithImages(storage, key, value);
     return true;
   } catch {
     notifyStorageError(key);

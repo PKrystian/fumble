@@ -57,6 +57,10 @@ const en = {
     guides: 'Guides',
     party: 'Party overview',
     favorites: 'Favorites and notes',
+    more: 'More ({{count}})',
+    less: 'Fewer',
+    moreIn: 'More ({{count}}): {{section}}',
+    lessIn: 'Fewer: {{section}}',
     sectionPlayer: 'Player',
     sectionRules: 'Rules and references',
     sectionDm: 'Dungeon Master',
@@ -350,7 +354,12 @@ const en = {
     usageLow: 'less than 1%',
     usageHelp: 'The limit depends on the browser and is usually about 5 MB.',
     usageWarning:
-      'Browser storage is almost full. Download a backup, then remove data you no longer need, such as large Homebrew artwork.',
+      'Browser storage is almost full. Download a backup, then remove data you no longer need, such as old session logs or characters.',
+    images: 'Images',
+    imagesValue: 'about {{size}} MB',
+    imagesNone: 'none',
+    imagesHelp:
+      'Portraits, battle maps, and Homebrew artwork are kept in a separate browser database, so they do not count toward the 5 MB limit.',
     tools: {
       title: 'Backups of single tools',
       description:

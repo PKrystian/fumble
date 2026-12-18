@@ -25,6 +25,7 @@ import {
   getCategory,
 } from './categories';
 import { useCategoryItems } from './useCategoryItems';
+import { isPartial } from '@/data/compendium/chunks';
 import { applyContentMode } from './contentFilter';
 import { EntryRenderer } from './EntryRenderer';
 import { DetailContents } from './DetailContents';
@@ -41,7 +42,7 @@ import {
   PRIMARY_IMAGE_HEIGHT,
   PRIMARY_IMAGE_WIDTH,
 } from '@/data/compendium/images';
-import { isUaSource, sourceName } from '@/data/compendium/sources';
+import { hasBook, isUaSource, sourceName } from '@/data/compendium/sources';
 import {
   homebrewSubclassesFor,
   isHomebrew,
@@ -60,7 +61,6 @@ import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
 import { useContentFilter } from '@/features/campaign/store';
 import { CampaignBlockButton } from '@/features/campaign/CampaignBlockButton';
 import { ContentStatus } from '@/features/settings/ContentStatus';
-import { getBook } from '@/features/books/data';
 import { bookAnchorHash } from '@/features/books/readerAnchor';
 import { NotFoundPage } from '@/features/NotFoundPage';
 import { useLightbox } from '@/features/ui/lightboxStore';
@@ -323,12 +323,14 @@ function CompendiumBrowser({
     [pathname],
   );
   const [browseBestiary, setBrowseBestiary] = useState(false);
+  const searchContent = params.get('searchIn') === 'content';
   const result = useCategoryItems(
     snapshot && !browseBestiary ? undefined : category,
     true,
     selectedId,
     requestedSubclassIds,
     retryKey,
+    searchContent ? 'full' : 'index',
   );
   const entrySnapshot =
     !browseBestiary || result.status !== 'ready' ? snapshot : undefined;
@@ -416,7 +418,6 @@ function CompendiumBrowser({
     [visibleItems],
   );
 
-  const searchContent = params.get('searchIn') === 'content';
   const queryItems = useMemo(() => {
     const term = normalizeSearchText(query.trim());
     return visibleItems.filter((item) => {
@@ -974,7 +975,7 @@ function CompendiumBrowser({
             </div>
           )}
 
-          {selected ? (
+          {selected && !isPartial(selected) ? (
             <PrivateArtwork.Provider value={Boolean(privateEntry)}>
               <DetailPresentation
                 value={{
@@ -1258,7 +1259,7 @@ function CompendiumBrowser({
                 <div className="mt-6 border-t border-ink-800 pt-3 text-sm">
                   <p className="text-ink-400">
                     {t('compendium.source')}{' '}
-                    {getBook(selected.source.toLowerCase()) ? (
+                    {hasBook(selected.source.toLowerCase()) ? (
                       <Link
                         to={{
                           pathname: `/books/${selected.source.toLowerCase()}`,
@@ -1310,14 +1311,15 @@ function CompendiumBrowser({
                 </div>
               </DetailPresentation>
             </PrivateArtwork.Provider>
-          ) : selectedId && status === 'loading' ? (
+          ) : selectedId &&
+            (status === 'loading' || (selected && result.detailStatus !== 'error')) ? (
             <div
               className="min-h-80 animate-pulse rounded-lg border border-ink-800 bg-ink-900/50 p-5"
               aria-busy="true"
             >
               <p className="text-ink-400">{t('common.loading')}</p>
             </div>
-          ) : selectedId && status === 'error' ? (
+          ) : selectedId && (status === 'error' || selected) ? (
             <div className="flex flex-wrap items-center gap-3 text-red-400" role="alert">
               <span>{t('compendium.failedToLoad')}</span>
               <Button

@@ -12,8 +12,8 @@ const h = vi.hoisted(() => ({
   empty: {},
 }));
 
-vi.mock('./backup', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('./backup')>()),
+vi.mock('./backupFile', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./backupFile')>()),
   createBackup: () => ({
     app: 'fumble',
     version: 1,

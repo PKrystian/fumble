@@ -39,6 +39,7 @@ import { agreeSize } from './creatureMeta';
 import type { Locale } from '@/i18n/locales';
 import { XP_BY_CR } from '@/features/dm/xp';
 import { loadJson } from '@/data/compendium/json';
+import { isChunked, loadFullCategory } from '@/data/compendium/chunks';
 import { canonicalClassFilterValue, classFilterLabel } from './classNames';
 import {
   canonicalItemProperty,
@@ -198,8 +199,15 @@ const categoryDataUrls = import.meta.glob<string>('../../data/generated/*.json',
   import: 'default',
 });
 
-function loader<T>(categoryId: string, offload = false): () => Promise<T[]> {
+function loader<T extends object>(
+  categoryId: string,
+  offload = false,
+): () => Promise<T[]> {
   return async () => {
+    if (isChunked(categoryId))
+      return loadFullCategory<T>(categoryId, offload).catch(() => {
+        throw new Error(`Failed to load compendium data: ${categoryId}`);
+      });
     const suffix = `/generated/${categoryId}.json`;
     const url = Object.entries(categoryDataUrls).find(([path]) =>
       path.endsWith(suffix),

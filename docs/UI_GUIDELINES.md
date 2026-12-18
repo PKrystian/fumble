@@ -1450,6 +1450,12 @@ with equal thickness on every side.
 - Navigation section accents (arcane, cyan, violet, ember, and neutral ink) color only
   section headings and card or menu icons, through `navAccentText`. They never carry
   state. The selected menu row uses the arcane surface, weight, and `aria-current`.
+- The sidebar menu shows only pinned tools (`pinned: true` in `src/app/navigation.ts`),
+  three or four per section and about fifteen in total. Each section ends with a ghost
+  `More (N)` button (`aria-expanded`, name `More (N): <section>`) that shows the rest
+  of the section in place; its state is kept per section in `fumble-sidebar`. The
+  current tool always shows, even in a closed section. The home page, the site map,
+  and search still list every tool. Pin a new tool only when it replaces another one.
 - The search palette lists tools and pages first, matched by localized name, English
   name, and description with Polish normalization. It is a combobox: focus stays in the
   field, arrow keys move the highlighted option, Enter opens it, and a polite status

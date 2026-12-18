@@ -8,6 +8,7 @@ import {
   type CharacterCollection,
 } from './characterData';
 import { type Character, createCharacter } from './model';
+import { expandStored, saveWithImages } from '@/features/storage/imageStore';
 
 export type CharacterSaveStatus = 'saved' | 'unsaved' | 'unreadable' | 'conflict';
 export type CharacterImportMode = 'copy' | 'replace' | 'replaceAll';
@@ -42,7 +43,10 @@ interface CharacterState extends CharacterCollection {
 
 function readRaw() {
   try {
-    return { raw: window.localStorage.getItem(CHARACTERS_KEY), readable: true };
+    return {
+      raw: expandStored(window.localStorage.getItem(CHARACTERS_KEY)),
+      readable: true,
+    };
   } catch {
     return { raw: null, readable: false };
   }
@@ -89,7 +93,7 @@ export function createCharacterStore() {
     const write = () => {
       const serialized = serializeCharacters(snapshot());
       try {
-        window.localStorage.setItem(CHARACTERS_KEY, serialized);
+        saveWithImages(window.localStorage, CHARACTERS_KEY, serialized);
       } catch {
         set({ status: 'unsaved', dirty: true });
         return false;

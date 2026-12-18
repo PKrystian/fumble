@@ -1,5 +1,5 @@
 import { downloadTextFile } from '@/features/storage/downloadFile';
-import { backupFilename, createBackup, serializeBackup } from './backup';
+import { backupFilename, createBackup, serializeBackup } from './backupFile';
 
 export function downloadStoredBackup(): boolean {
   try {

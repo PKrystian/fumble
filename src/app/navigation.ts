@@ -62,6 +62,7 @@ export interface NavItem {
   descriptionKey: string;
   to: string;
   icon: LucideIcon;
+  pinned?: boolean;
 }
 
 export interface NavSection {
@@ -79,12 +80,14 @@ export const navSections: NavSection[] = [
         labelKey: 'nav.characterSheet',
         descriptionKey: 'home.cards.character',
         to: '/character',
+        pinned: true,
         icon: ScrollText,
       },
       {
         labelKey: 'nav.premades',
         descriptionKey: 'home.cards.premades',
         to: '/premade-characters',
+        pinned: true,
         icon: UserRoundCheck,
       },
       {
@@ -97,6 +100,7 @@ export const navSections: NavSection[] = [
         labelKey: 'nav.spellbooks',
         descriptionKey: 'home.cards.spellbooks',
         to: '/spellbooks',
+        pinned: true,
         icon: BookOpen,
       },
       {
@@ -169,6 +173,7 @@ export const navSections: NavSection[] = [
         labelKey: 'nav.spells',
         descriptionKey: 'home.cards.spells',
         to: '/compendium/spells',
+        pinned: true,
         icon: WandSparkles,
       },
       {
@@ -187,18 +192,21 @@ export const navSections: NavSection[] = [
         labelKey: 'nav.books',
         descriptionKey: 'home.cards.books',
         to: '/books',
+        pinned: true,
         icon: BookMarked,
       },
       {
         labelKey: 'nav.rules',
         descriptionKey: 'home.cards.rules',
         to: '/compendium/rules',
+        pinned: true,
         icon: ListTree,
       },
       {
         labelKey: 'nav.conditions',
         descriptionKey: 'home.cards.conditions',
         to: '/compendium/conditions',
+        pinned: true,
         icon: CircleAlert,
       },
       {
@@ -229,6 +237,7 @@ export const navSections: NavSection[] = [
         labelKey: 'nav.dmScreen',
         descriptionKey: 'home.cards.dmScreen',
         to: '/dm/screen',
+        pinned: true,
         icon: LayoutDashboard,
       },
       {
@@ -241,12 +250,14 @@ export const navSections: NavSection[] = [
         labelKey: 'nav.bestiary',
         descriptionKey: 'home.cards.bestiary',
         to: '/compendium/bestiary',
+        pinned: true,
         icon: PawPrint,
       },
       {
         labelKey: 'nav.initiative',
         descriptionKey: 'home.cards.initiative',
         to: '/dm/initiative',
+        pinned: true,
         icon: Swords,
       },
       {
@@ -259,6 +270,7 @@ export const navSections: NavSection[] = [
         labelKey: 'nav.encounterCr',
         descriptionKey: 'home.cards.encounter',
         to: '/dm/encounter',
+        pinned: true,
         icon: Calculator,
       },
       {
@@ -331,6 +343,7 @@ export const navSections: NavSection[] = [
         labelKey: 'nav.sessionLog',
         descriptionKey: 'home.cards.sessionLog',
         to: '/session-log',
+        pinned: true,
         icon: Mic,
       },
       {
@@ -373,6 +386,7 @@ export const navSections: NavSection[] = [
         labelKey: 'nav.campaigns',
         descriptionKey: 'home.cards.campaigns',
         to: '/campaigns',
+        pinned: true,
         icon: MapIcon,
       },
     ],
@@ -385,6 +399,7 @@ export const navSections: NavSection[] = [
         labelKey: 'nav.diceRoller',
         descriptionKey: 'home.cards.dice',
         to: '/dice',
+        pinned: true,
         icon: Dices,
       },
       {
@@ -397,6 +412,7 @@ export const navSections: NavSection[] = [
         labelKey: 'nav.data',
         descriptionKey: 'home.cards.data',
         to: '/data',
+        pinned: true,
         icon: HardDriveDownload,
       },
       {

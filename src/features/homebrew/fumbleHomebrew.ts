@@ -27,32 +27,12 @@ import speciesPolish from '../../data/fumble-homebrew/pl/species.json';
 import spellsPolish from '../../data/fumble-homebrew/pl/spells.json';
 import psionicsPolish from '../../data/fumble-homebrew/pl/psionics.json';
 
-export const FUMBLE_SOURCE = 'Fumble';
-
-export const FUMBLE_CAMPAIGNS = [
-  {
-    id: 'grobowiec-zaglady',
-    labelKey: 'homebrew.fumbleCampaigns.tombOfAnnihilation',
-  },
-  {
-    id: 'krysztalowa-sfera',
-    labelKey: 'homebrew.fumbleCampaigns.crystalSphere',
-  },
-  {
-    id: 'glod-smoka',
-    labelKey: 'homebrew.fumbleCampaigns.dragonHunger',
-  },
-  {
-    id: 'siedmiu-zbiegow',
-    labelKey: 'homebrew.fumbleCampaigns.sevenFugitives',
-  },
-  {
-    id: 'wedrowcy-granic',
-    labelKey: 'homebrew.fumbleCampaigns.borderWanderers',
-  },
-] as const;
-
-export type FumbleCampaignId = (typeof FUMBLE_CAMPAIGNS)[number]['id'];
+export {
+  FUMBLE_CAMPAIGNS,
+  FUMBLE_SOURCE,
+  type FumbleCampaignId,
+} from './fumbleCampaigns';
+import type { FumbleCampaignId } from './fumbleCampaigns';
 
 export type FumbleHomebrewItem = CompendiumEntryBase & {
   _fumble?: true;

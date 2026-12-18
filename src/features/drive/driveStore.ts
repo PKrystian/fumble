@@ -1,12 +1,8 @@
 import { create } from 'zustand';
 import { currentBackup } from '@/features/data/currentBackup';
 import { recordFullBackup } from '@/features/data/backupReminder';
-import {
-  parseBackup,
-  serializeBackup,
-  summarizeBackup,
-  type FumbleBackup,
-} from '@/features/data/backup';
+import { serializeBackup, type FumbleBackup } from '@/features/data/backupFile';
+import { summarizeBackup } from '@/features/data/backupSummary';
 import { driveClientId } from './config';
 import {
   deleteRemote,
@@ -199,6 +195,7 @@ export async function downloadFromDrive(): Promise<DriveDownload | null> {
   if (!token || !remote) return null;
   set({ activity: 'downloading', message: null });
   try {
+    const { parseBackup } = await import('@/features/data/backup');
     const backup = parseBackup(await readRemote(token, remote.id));
     summarizeBackup(backup);
     set({ activity: 'idle' });
