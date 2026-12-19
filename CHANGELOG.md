@@ -4,6 +4,10 @@ All notable user-facing changes will be recorded here.
 
 This project follows Semantic Versioning.
 
+## 1.91.4 - 2026-12-19
+
+- Updated the dependency security check to audit-ci 8.
+
 ## 1.91.3 - 2026-12-19
 
 - Updated libraries and development tools, including fixes for reported security issues in semver, glob, and minimatch.
