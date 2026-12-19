@@ -213,11 +213,8 @@ export function Sidebar({ onNavigate, collapsible = true }: SidebarProps) {
               </NavLink>
             ))}
             {hidden.length > 0 && (
-              <Button
+              <button
                 type="button"
-                variant="ghost"
-                size="sm"
-                iconOnly={!showLabels}
                 aria-expanded={open}
                 aria-label={
                   open
@@ -232,15 +229,32 @@ export function Sidebar({ onNavigate, collapsible = true }: SidebarProps) {
                       : t('nav.moreIn', { section: sectionName, count: more })
                 }
                 onClick={() => toggleSection(section.titleKey)}
-                className={showLabels ? 'mx-2 self-start' : 'self-center'}
+                className="group relative flex w-full cursor-pointer items-center text-sm focus-visible:outline-none"
               >
-                {open ? (
-                  <ChevronUp size={18} aria-hidden="true" />
-                ) : (
-                  <ChevronDown size={18} aria-hidden="true" />
-                )}
-                {showLabels && (open ? t('nav.less') : t('nav.more', { count: more }))}
-              </Button>
+                <span
+                  className={[
+                    'flex flex-1 items-center gap-3 rounded-md py-1.5 font-medium text-ink-300 transition-colors group-hover:bg-ink-800/60 group-hover:text-ink-50 group-focus-visible:outline-2 group-focus-visible:outline-arcane-400',
+                    showLabels ? 'mx-2 px-3' : 'mx-1 justify-center px-2',
+                  ].join(' ')}
+                >
+                  {open ? (
+                    <ChevronUp
+                      size={18}
+                      aria-hidden="true"
+                      className="shrink-0 text-ink-400 transition-colors group-hover:text-ink-200"
+                    />
+                  ) : (
+                    <ChevronDown
+                      size={18}
+                      aria-hidden="true"
+                      className="shrink-0 text-ink-400 transition-colors group-hover:text-ink-200"
+                    />
+                  )}
+                  {showLabels && (
+                    <span>{open ? t('nav.less') : t('nav.more', { count: more })}</span>
+                  )}
+                </span>
+              </button>
             )}
           </div>
         );

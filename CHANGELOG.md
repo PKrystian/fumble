@@ -4,6 +4,10 @@ All notable user-facing changes will be recorded here.
 
 This project follows Semantic Versioning.
 
+## 1.91.5 - 2026-12-19
+
+- Sidebar improvements: the content edition and language lists open beside their button instead of being cut off, and the list of Compendium entries can be hidden on tablets and computers to give more space to the entry details. The choice is remembered and the list comes back with Show list.
+
 ## 1.91.4 - 2026-12-19
 
 - Updated the dependency security check to audit-ci 8.
