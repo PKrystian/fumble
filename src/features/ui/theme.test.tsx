@@ -21,6 +21,7 @@ describe('theme', () => {
     const meta = document.createElement('meta');
     meta.name = 'theme-color';
     document.head.append(meta);
+    media(false);
     expect(resolveTheme('light')).toBe('light');
     expect(resolveTheme('system')).toBe('dark');
     media(true);

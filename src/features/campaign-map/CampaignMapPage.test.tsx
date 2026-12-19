@@ -122,6 +122,8 @@ describe('CampaignMapPage', () => {
     const canvas = container.querySelector<HTMLElement>('.wiki-chult-map__canvas');
     expect(viewport).not.toBeNull();
     expect(canvas).not.toBeNull();
+    viewport!.setPointerCapture = vi.fn();
+    viewport!.releasePointerCapture = vi.fn();
 
     fireEvent.pointerDown(viewport!, { pointerId: 1, clientX: 10, clientY: 10 });
     expect(viewport).not.toHaveClass('wiki-chult-map__viewport--dragging');
