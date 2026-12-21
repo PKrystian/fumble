@@ -34,6 +34,8 @@ import {
   proficiencyBonus,
   savingThrowBonus,
   skillBonus,
+  skillGrantBonus,
+  grantedCantrips,
   spellSaveDc,
   setSpellSlot,
   type Character,
@@ -80,6 +82,34 @@ describe('character math', () => {
     const expert = make({ level: 5, abilities, skillExpertise: [stealth.id] });
     expect(skillBonus(proficient, stealth)).toBe(3 + 3);
     expect(skillBonus(expert, stealth)).toBe(3 + 6);
+  });
+
+  it('adds order bonuses to the named skills only', () => {
+    const arcana = SKILLS.find((s) => s.id === 'arcana')!;
+    const grant = (ability: 'wis', skills: string[]) => ({
+      id: 'o',
+      name: 'Order',
+      source: 'Druid',
+      notes: '',
+      grants: { skillAbility: { ability, skills } },
+    });
+    const druid = make({
+      abilities: { ...createCharacter().abilities, int: 10, wis: 16 },
+      features: [grant('wis', ['arcana', 'nature'])],
+    });
+    expect(skillBonus(druid, arcana)).toBe(3);
+    expect(skillBonus(druid, stealth)).toBe(0);
+    expect(skillGrantBonus(druid, 'nature')).toBe(3);
+    const low = { ...druid, abilities: { ...druid.abilities, wis: 8 } };
+    expect(skillGrantBonus(low, 'arcana')).toBe(1);
+    expect(grantedCantrips([])).toBe(0);
+    expect(
+      grantedCantrips([
+        { ...grant('wis', []), grants: { cantrips: 4 } },
+        { ...grant('wis', []), grants: { cantrips: 3 } },
+        grant('wis', []),
+      ]),
+    ).toBe(5);
   });
 
   it('derives passive scores from 10 + skill bonus', () => {

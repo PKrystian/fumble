@@ -201,6 +201,88 @@ describe('spellbook link helpers', () => {
     });
   });
 
+  it('keeps spells from species and feats outside the class limits', () => {
+    act(() => store().replaceData({ books: [book()], activeId: null }));
+    const order = {
+      id: 'o',
+      name: 'Primal Order: Magician',
+      source: 'Druid',
+      notes: '',
+      grants: { cantrips: 1 },
+    };
+    const character = wizard({
+      features: [order],
+      spells: [
+        {
+          id: 'a',
+          name: 'Thaumaturgy',
+          level: 0,
+          prepared: true,
+          spellId: 'thaumaturgy',
+          source: 'Tiefling',
+          extra: true,
+        },
+        {
+          id: 'b',
+          name: 'Light',
+          level: 0,
+          prepared: true,
+          spellId: 'light',
+          source: 'Wizard',
+        },
+        {
+          id: 'c',
+          name: 'Bless',
+          level: 1,
+          prepared: true,
+          spellId: 'bless',
+          extra: true,
+        },
+      ],
+    });
+    linkSpellbook(character, 'book');
+    const linked = store().data.books[0]!;
+    expect(linked.bonusCantrips).toBe(1);
+    expect(linked.spells).toEqual([
+      {
+        id: 'thaumaturgy',
+        name: 'Thaumaturgy',
+        level: 0,
+        prepared: true,
+        classId: '',
+        source: 'Tiefling',
+      },
+      { id: 'light', name: 'Light', level: 0, prepared: true, classId: 'wizard' },
+      { id: 'bless', name: 'Bless', level: 1, prepared: true, classId: '' },
+    ]);
+    expect(
+      linkedSpellRows([], linked, lookup).map((spell) => [
+        spell.spellId,
+        spell.extra,
+        spell.source,
+      ]),
+    ).toEqual([
+      ['thaumaturgy', true, 'Tiefling'],
+      ['light', undefined, undefined],
+      ['bless', true, undefined],
+    ]);
+    act(() =>
+      store().replaceData({ books: [book({ bonusCantrips: 2 })], activeId: null }),
+    );
+    linkSpellbook(wizard({ features: [order] }), 'book');
+    expect(store().data.books[0]!.bonusCantrips).toBe(2);
+    expect(
+      spellbookSettings(
+        wizard({ features: [order, { ...order, id: 'p' }] }),
+        {
+          id: 'wizard',
+          source: 'XPHB',
+        },
+        [],
+      ),
+    ).toMatchObject({ bonusCantrips: 2 });
+  });
+
   it('builds spellbook settings from a character', () => {
     const character = wizard({
       name: '',

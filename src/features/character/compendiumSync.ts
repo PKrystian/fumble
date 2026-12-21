@@ -296,7 +296,7 @@ export function findSubclass(
   );
 }
 
-function slugifySpell(name: string): string {
+export function slugifySpell(name: string): string {
   return name
     .trim()
     .toLowerCase()
@@ -428,6 +428,7 @@ export interface SyncedClass {
 export type ProficiencyLabel =
   | 'light'
   | 'medium'
+  | 'heavy'
   | 'shields'
   | 'simple'
   | 'martial'
@@ -470,6 +471,13 @@ export function multiclassGains(cls: ClassEntry | undefined): Gains {
   if (!cls) return {};
   const name = cls.englishName ?? cls.name;
   return (sourceEdition(cls.source) === '2014' ? GAINS_2014 : GAINS_2024)[name] ?? {};
+}
+
+function withNames(base: string, names: readonly string[]): string {
+  const parts = base ? [base] : [];
+  for (const name of names)
+    if (!parts.join(', ').toLowerCase().includes(name.toLowerCase())) parts.push(name);
+  return parts.join(', ');
 }
 
 function withGains(
@@ -573,20 +581,36 @@ export function syncClassFeatures(
     if (saves.length > 0) patch.savingThrowProficiencies = saves;
 
     const gains = extras.map((extra) => multiclassGains(extra.english ?? extra.cls));
+    const granted = manualFeatures.flatMap((feature) =>
+      feature.grants ? [feature.grants] : [],
+    );
     patch.armorProficiencies = withGains(
       cls.armorProficiencies,
-      gains.flatMap((gain) => gain.armor ?? []),
+      [
+        ...gains.flatMap((gain) => gain.armor ?? []),
+        ...granted.flatMap((grant) => grant.armor ?? []),
+      ],
       mechanics.proficiencyLabels,
     );
-    patch.weaponProficiencies = withGains(
-      cls.weaponProficiencies,
-      gains.flatMap((gain) => gain.weapons ?? []),
-      mechanics.proficiencyLabels,
+    patch.weaponProficiencies = withNames(
+      withGains(
+        cls.weaponProficiencies,
+        [
+          ...gains.flatMap((gain) => gain.weapons ?? []),
+          ...granted.flatMap((grant) => grant.weapons ?? []),
+        ],
+        mechanics.proficiencyLabels,
+      ),
+      granted.flatMap((grant) => grant.weaponNames ?? []),
     );
   }
 
+  const grantedTools = manualFeatures.flatMap((feature) => feature.grants?.tools ?? []);
   const toolProficiencies = withGains(
-    [cls?.toolProficiencies, background?.tools].filter(Boolean).join(', '),
+    withNames(
+      [cls?.toolProficiencies, background?.tools].filter(Boolean).join(', '),
+      grantedTools,
+    ),
     cls
       ? extras.flatMap((extra) => multiclassGains(extra.english ?? extra.cls).tools ?? [])
       : [],

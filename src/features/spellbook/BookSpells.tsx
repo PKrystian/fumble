@@ -18,6 +18,7 @@ export interface BookRow {
   granted: string | undefined;
   offList: boolean;
   extra: boolean;
+  extraSource?: string | undefined;
   preparing: boolean;
   classLabel: string | undefined;
 }
@@ -187,7 +188,11 @@ export function BookSpells({
                         )}
                         {row.extra && (
                           <span className="badge border-arcane-500/50 text-arcane-300">
-                            {t('spellbook.spells.extra')}
+                            {row.extraSource
+                              ? t('spellbook.spells.extraFrom', {
+                                  source: row.extraSource,
+                                })
+                              : t('spellbook.spells.extra')}
                           </span>
                         )}
                         {row.offList && !row.granted && (

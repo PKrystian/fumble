@@ -8,6 +8,8 @@ export const MODIFIER_RANGE = { min: -5, max: 10 } as const;
 export const LEVEL_RANGE = { min: 1, max: 20 } as const;
 export const SLOT_BONUS_RANGE = { min: -9, max: 9 } as const;
 export const MULTICLASS_LIMIT = LEVEL_RANGE.max - 1;
+export const BONUS_CANTRIPS_MAX = 5;
+export const SPELL_SOURCE_LIMIT = 200;
 
 export type SpellbookEdition = '2024' | '2014';
 
@@ -17,6 +19,7 @@ export interface SpellbookSpell {
   level: number;
   prepared: boolean;
   classId: string;
+  source?: string;
 }
 
 export interface SpellbookClass {
@@ -24,6 +27,7 @@ export interface SpellbookClass {
   subclass: string;
   level: number;
   modifier: number;
+  bonusCantrips?: number;
 }
 
 export interface SpellbookSettings extends SpellbookClass {
@@ -64,6 +68,7 @@ export function bookClasses(book: SpellbookSettings): SpellbookClass[] {
       subclass: book.subclass,
       level: book.level,
       modifier: book.modifier,
+      ...(book.bonusCantrips ? { bonusCantrips: book.bonusCantrips } : {}),
     },
     ...book.multiclass,
   ];
@@ -129,7 +134,8 @@ function isSpell(value: unknown, version: number): value is SpellbookSpell {
     text(value.name, 200) &&
     wholeIn(value.level, 0, SPELL_LEVELS) &&
     typeof value.prepared === 'boolean' &&
-    (version < 2 || text(value.classId, 200))
+    (version < 2 || text(value.classId, 200)) &&
+    (value.source === undefined || text(value.source, SPELL_SOURCE_LIMIT))
   );
 }
 
@@ -140,8 +146,13 @@ function isClassEntry(value: unknown): value is SpellbookClass {
     value.classId !== '' &&
     text(value.subclass, 200) &&
     wholeIn(value.level, LEVEL_RANGE.min, LEVEL_RANGE.max) &&
-    wholeIn(value.modifier, MODIFIER_RANGE.min, MODIFIER_RANGE.max)
+    wholeIn(value.modifier, MODIFIER_RANGE.min, MODIFIER_RANGE.max) &&
+    validBonus(value.bonusCantrips)
   );
+}
+
+function validBonus(value: unknown): boolean {
+  return value === undefined || wholeIn(value, 0, BONUS_CANTRIPS_MAX);
 }
 
 function slotList(value: unknown, min: number, max: number): value is number[] {
@@ -165,6 +176,7 @@ function validBook(value: unknown, version: number): value is Spellbook {
     text(value.subclass, 200) &&
     wholeIn(value.level, LEVEL_RANGE.min, LEVEL_RANGE.max) &&
     wholeIn(value.modifier, MODIFIER_RANGE.min, MODIFIER_RANGE.max) &&
+    validBonus(value.bonusCantrips) &&
     Array.isArray(spells) &&
     spells.length <= SPELLBOOK_SPELL_LIMIT &&
     spells.every((spell) => isSpell(spell, version)) &&
