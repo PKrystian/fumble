@@ -7,6 +7,7 @@ import type {
   FeatEntry,
   ItemEntry,
   LanguageEntry,
+  OptionalFeatureEntry,
   SpeciesEntry,
   SpellEntry,
 } from '@/data/compendium/types';
@@ -48,6 +49,8 @@ export interface CreatorData {
   backgrounds: Pair<BackgroundEntry>[];
   species: Pair<SpeciesEntry>[];
   originFeats: Pair<FeatEntry>[];
+  feats: Map<string, Pair<FeatEntry>>;
+  options: Pair<OptionalFeatureEntry>[];
   items: Map<string, ItemEntry>;
   spells: SpellEntry[];
   languages: Map<string, string>;
@@ -76,7 +79,7 @@ function pairs<T extends CompendiumEntryBase>(
 }
 
 export const loadCreatorData = cachedLoader(async (locale): Promise<CreatorData> => {
-  const [builder, catalog, backgrounds, species, feats, items, languages] =
+  const [builder, catalog, backgrounds, species, feats, items, languages, options] =
     await Promise.all([
       import('@/data/generated/builder.json').then(
         (module) => module.default as unknown as BuilderData,
@@ -87,6 +90,7 @@ export const loadCreatorData = cachedLoader(async (locale): Promise<CreatorData>
       category<FeatEntry>('feats', locale),
       category<ItemEntry>('items', locale),
       category<LanguageEntry>('languages', locale),
+      category<OptionalFeatureEntry>('optionalfeatures', locale),
     ]);
   const collator = new Intl.Collator(locale);
   return {
@@ -108,6 +112,23 @@ export const loadCreatorData = cachedLoader(async (locale): Promise<CreatorData>
       feats.en,
       feats.local,
       (entry) => entry.category === 'Origin' && sourceEdition(entry.source) === '2024',
+      collator,
+    ),
+    feats: (() => {
+      const local = new Map(feats.local.map((entry) => [entry.id, entry]));
+      return new Map(
+        feats.en.map((entry) => [
+          entry.id,
+          { id: entry.id, en: entry, local: local.get(entry.id)! },
+        ]),
+      );
+    })(),
+    options: pairs(
+      options.en,
+      options.local,
+      (entry) =>
+        sourceEdition(entry.source) === '2024' &&
+        ['Eldritch Invocation', 'Metamagic'].includes(entry.featureType),
       collator,
     ),
     items: new Map(items.local.map((entry) => [entry.id, entry])),
@@ -287,6 +308,10 @@ export function withHomebrewCreatorData(
     },
     classes: sorted([...data.classes, ...classes.map(strip)]),
     originFeats: sorted([...data.originFeats, ...feats.map(strip)]),
+    feats: new Map([
+      ...data.feats,
+      ...feats.map((pair) => [pair.id, strip(pair)] as const),
+    ]),
     species: sorted([...data.species, ...species.map(strip)]),
     backgrounds: sorted([...data.backgrounds, ...backgrounds.map(strip)]),
     spells: [...data.spells, ...spells],

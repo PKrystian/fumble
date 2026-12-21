@@ -254,6 +254,7 @@ function SpellbookView({ book }: { book: Spellbook }) {
             Boolean(caster) &&
             (!entry || !listsSpell(caster!, entry)),
           extra: spell.classId === '',
+          extraSource: spell.classId === '' ? spell.source : undefined,
           preparing: caster?.profile!.kind === 'prepared',
           classLabel: multiclass ? caster?.label : undefined,
         };

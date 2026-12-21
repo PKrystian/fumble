@@ -300,7 +300,13 @@ export interface BookContext {
 
 type BookShape = Pick<
   Spellbook,
-  'classId' | 'subclass' | 'level' | 'modifier' | 'edition' | 'multiclass'
+  | 'classId'
+  | 'subclass'
+  | 'level'
+  | 'modifier'
+  | 'bonusCantrips'
+  | 'edition'
+  | 'multiclass'
 >;
 
 function classContext(
@@ -327,9 +333,21 @@ function classContext(
         : undefined,
     label: localizedClass?.name ?? cls?.name ?? entry.classId,
     profile: cls
-      ? castingProfile(cls, subclass, entry.level, entry.modifier, edition, total)
+      ? withBonusCantrips(
+          castingProfile(cls, subclass, entry.level, entry.modifier, edition, total),
+          entry.bonusCantrips ?? 0,
+        )
       : null,
   };
+}
+
+function withBonusCantrips(
+  profile: CastingProfile | null,
+  bonus: number,
+): CastingProfile | null {
+  return profile && bonus > 0
+    ? { ...profile, cantrips: profile.cantrips + bonus }
+    : profile;
 }
 
 export function bookContext(
@@ -384,11 +402,19 @@ export function useBookContext(
   catalog: SpellbookCatalog | null,
   book: BookShape,
 ): BookContext {
-  const { classId, subclass, level, modifier, edition, multiclass } = book;
+  const { classId, subclass, level, modifier, bonusCantrips, edition, multiclass } = book;
   return useMemo(
     () =>
-      bookContext(catalog, { classId, subclass, level, modifier, edition, multiclass }),
-    [catalog, classId, subclass, level, modifier, edition, multiclass],
+      bookContext(catalog, {
+        classId,
+        subclass,
+        level,
+        modifier,
+        ...(bonusCantrips ? { bonusCantrips } : {}),
+        edition,
+        multiclass,
+      }),
+    [catalog, classId, subclass, level, modifier, bonusCantrips, edition, multiclass],
   );
 }
 

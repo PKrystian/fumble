@@ -18,7 +18,7 @@ import {
   CUSTOM_GOLD,
   CUSTOM_LIMITS,
   CUSTOM_SKILL_COUNT,
-  LINEAGE_KEYS,
+  lineageLabel,
   emptyCustom,
   isToolItem,
   sizeOptions,
@@ -26,6 +26,8 @@ import {
   type Size,
 } from './model';
 import { CheckGroup, ChoiceList, EntryDetail, StepSection } from './parts';
+import { classOrders, orderCantrips, orderTitle } from './grants';
+import { BackgroundExtras, SpeciesExtras } from './ChoiceSteps';
 import type { Resolved } from './resolve';
 import { useCreatorStore } from './store';
 
@@ -77,6 +79,43 @@ function MoreToggle({
 function useAbilityName() {
   const { t } = useT();
   return (key: AbilityKey) => t(`character.sheet.abilities.${key}`);
+}
+
+function OrderChoice({ draft, resolved }: Omit<StepProps, 'data'>) {
+  const { t } = useT();
+  const name = useId();
+  const orders = classOrders(resolved.cls);
+  if (!orders.length) return null;
+  const base = resolved.profile!.cantrips;
+  return (
+    <fieldset className="flex flex-col gap-1">
+      <legend className="mb-1 text-sm font-semibold text-ink-100">
+        {t(`creator.orders.${orderTitle(orders)}`)}
+      </legend>
+      <div className="flex flex-col gap-2 text-sm text-ink-100">
+        {orders.map((order) => (
+          <label key={order} className="flex min-h-10 items-start gap-2">
+            <input
+              type="radio"
+              name={name}
+              className="mt-1 accent-arcane-500"
+              checked={draft.order === order}
+              onChange={() =>
+                store().edit({
+                  order,
+                  cantrips: draft.cantrips.slice(0, base + orderCantrips(order)),
+                })
+              }
+            />
+            <span className="flex flex-col">
+              <span className="font-semibold">{t(`creator.orders.${order}`)}</span>
+              <span className="text-ink-300">{t(`creator.orders.${order}Text`)}</span>
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
 }
 
 export function ClassStep({ data, draft, resolved }: StepProps) {
@@ -143,6 +182,7 @@ export function ClassStep({ data, draft, resolved }: StepProps) {
           </SelectField>
         </div>
       )}
+      <OrderChoice draft={draft} resolved={resolved} />
       <EntryDetail category="classes" entry={clsPair?.local} />
     </StepSection>
   );
@@ -370,6 +410,7 @@ export function BackgroundStep({ data, draft, resolved }: StepProps) {
       {resolved.backgroundPair && resolved.bonusAbilities.length > 0 && (
         <BonusChoice draft={draft} resolved={resolved} />
       )}
+      <BackgroundExtras data={data} draft={draft} resolved={resolved} />
       {resolved.backgroundPair && !custom && (
         <EntryDetail category="backgrounds" entry={resolved.backgroundPair.local} />
       )}
@@ -439,11 +480,11 @@ export function SpeciesStep({ data, draft, resolved }: StepProps) {
                   name={lineageName}
                   className="accent-arcane-500"
                   checked={draft.lineage === lineage.name}
-                  onChange={() => store().edit({ lineage: lineage.name })}
+                  onChange={() => store().setLineage(lineage.name)}
                 />
-                {LINEAGE_KEYS[lineage.name]
-                  ? t(`creator.lineages.${LINEAGE_KEYS[lineage.name]!}`)
-                  : lineage.name}
+                {lineageLabel(lineage.name, (key) =>
+                  t(`creator.lineages.${key}` as never),
+                )}
               </label>
             ))}
           </div>
@@ -468,7 +509,7 @@ export function SpeciesStep({ data, draft, resolved }: StepProps) {
           <SelectField
             label={t('creator.species.originFeat')}
             value={draft.originFeat}
-            onChange={(originFeat) => store().edit({ originFeat })}
+            onChange={(originFeat) => store().setOriginFeat(originFeat)}
           >
             <option value="">{t('creator.choose')}</option>
             {data.originFeats.map(({ id, local }) => (
@@ -479,6 +520,7 @@ export function SpeciesStep({ data, draft, resolved }: StepProps) {
           </SelectField>
         </div>
       )}
+      <SpeciesExtras data={data} draft={draft} resolved={resolved} />
       <EntryDetail category="species" entry={speciesPair?.local} />
       {resolved.featPair && (
         <EntryDetail category="feats" entry={resolved.featPair.local} />

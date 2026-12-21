@@ -631,6 +631,7 @@ describe('multiclass synchronization', () => {
   const labels = {
     light: 'Light',
     medium: 'Medium',
+    heavy: 'Heavy',
     shields: 'Shield',
     simple: 'Simple',
     martial: 'Martial',
@@ -763,6 +764,56 @@ describe('multiclass synchronization', () => {
     );
     expect(noClass.toolProficiencies).toBe('Lute');
     expect(noClass.hitDice).toBeUndefined();
+  });
+
+  it('adds armor and weapon training from order choices', () => {
+    const druid = makeClass({
+      id: 'druid',
+      name: 'Druid',
+      hitDie: 'd8',
+      armorProficiencies: 'Light, Shield',
+      weaponProficiencies: 'Simple',
+    });
+    const warden = makeCharacter({
+      level: 1,
+      features: [
+        {
+          id: 'o',
+          name: 'Primal Order: Warden',
+          source: 'Druid',
+          notes: '',
+          grants: { armor: ['medium', 'heavy'], weapons: ['martial'] },
+        },
+        { id: 'p', name: 'Plain', source: 'Druid', notes: '' },
+      ],
+    });
+    const patch = syncClassFeatures(warden, druid, undefined, undefined, undefined, {
+      proficiencyLabels: labels,
+    });
+    expect(patch.armorProficiencies).toBe('Light, Shield, Medium, Heavy');
+    expect(patch.weaponProficiencies).toBe('Simple, Martial');
+    const elf = makeCharacter({
+      features: [
+        {
+          id: 'e',
+          name: 'Proficiencies',
+          source: 'Elf',
+          notes: '',
+          grants: {
+            weaponNames: ['Longsword', 'simple'],
+            tools: ['Dice Set', 'Dice Set'],
+          },
+        },
+      ],
+    });
+    const named = syncClassFeatures(elf, druid, undefined, undefined, undefined, {
+      proficiencyLabels: labels,
+    });
+    expect(named.weaponProficiencies).toBe('Simple, Longsword');
+    expect(named.toolProficiencies).toBe('Dice Set');
+    expect(patch.features?.map((feature) => feature.name)).toContain(
+      'Primal Order: Warden',
+    );
   });
 
   it('knows what each class grants by edition', () => {

@@ -3,7 +3,7 @@
     "category": "builder",
     "sourceRepo": "https://github.com/5etools-mirror-3/5etools-src",
     "sourceCommit": "ebd1827660ee61d1a59227d5979a137494dce1c8",
-    "generatedAt": "2026-12-04T11:03:44.654Z"
+    "generatedAt": "2026-12-21T18:15:14.701Z"
   },
   "classes": {
     "artificer": {
@@ -212,6 +212,12 @@
               "quantity": 2
             },
             {
+              "id": null,
+              "name": "instrumentMusical",
+              "quantity": 1,
+              "choice": "instrumentMusical"
+            },
+            {
               "id": "entertainer-s-pack",
               "name": "Entertainer's Pack",
               "quantity": 1
@@ -304,7 +310,8 @@
             {
               "id": null,
               "name": "Holy Symbol",
-              "quantity": 1
+              "quantity": 1,
+              "choice": "focusSpellcastingHoly"
             },
             {
               "id": "priest-s-pack",
@@ -402,7 +409,8 @@
             {
               "id": null,
               "name": "Druidic Focus",
-              "quantity": 1
+              "quantity": 1,
+              "choice": "focusSpellcastingDruidic"
             },
             {
               "id": "explorer-s-pack",
@@ -629,7 +637,8 @@
             {
               "id": null,
               "name": "Holy Symbol",
-              "quantity": 1
+              "quantity": 1,
+              "choice": "focusSpellcastingHoly"
             },
             {
               "id": "priest-s-pack",
@@ -1110,7 +1119,39 @@
         "history",
         "intimidation"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "quantity": 1
+            },
+            {
+              "id": "disguise-kit",
+              "name": "Disguise Kit",
+              "quantity": 1
+            },
+            {
+              "id": "costume",
+              "name": "Costume",
+              "quantity": 1
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            }
+          ],
+          "gp": 16
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
     },
     "acolyte": {
       "abilities": [
@@ -1141,7 +1182,8 @@
             {
               "id": null,
               "name": "Holy Symbol",
-              "quantity": 1
+              "quantity": 1,
+              "choice": "focusSpellcastingHoly"
             },
             {
               "id": "parchment",
@@ -1175,7 +1217,54 @@
         "history",
         "survival"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "cartographer-s-tools",
+              "name": "Cartographer's Tools",
+              "quantity": 1
+            },
+            {
+              "id": "bullseye-lantern",
+              "name": "Bullseye Lantern",
+              "quantity": 1
+            },
+            {
+              "id": "map",
+              "name": "Map",
+              "quantity": 1
+            },
+            {
+              "id": "map-or-scroll-case",
+              "name": "Map or Scroll Case",
+              "quantity": 1
+            },
+            {
+              "id": "shovel",
+              "name": "Shovel",
+              "quantity": 1
+            },
+            {
+              "id": "tent",
+              "name": "Tent",
+              "quantity": 1
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            }
+          ],
+          "gp": 17
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
     },
     "artisan": {
       "abilities": [
@@ -1194,6 +1283,12 @@
           "key": "A",
           "items": [
             {
+              "id": null,
+              "name": "toolArtisan",
+              "quantity": 1,
+              "choice": "toolArtisan"
+            },
+            {
               "id": "pouch",
               "name": "Pouch",
               "quantity": 2
@@ -1211,7 +1306,8 @@
           "items": [],
           "gp": 50
         }
-      ]
+      ],
+      "tool": "toolArtisan"
     },
     "carouser": {
       "abilities": [
@@ -1225,7 +1321,59 @@
         "deception",
         "persuasion"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "quantity": 1
+            },
+            {
+              "id": null,
+              "name": "Gaming Set (same as chosen proficiency)",
+              "quantity": 1
+            },
+            {
+              "id": "fine-clothes",
+              "name": "Fine Clothes",
+              "quantity": 1
+            },
+            {
+              "id": "glass-bottle",
+              "name": "Glass Bottle",
+              "quantity": 1
+            },
+            {
+              "id": "mirror",
+              "name": "Mirror",
+              "quantity": 1
+            },
+            {
+              "id": "perfume",
+              "name": "Perfume",
+              "quantity": 1
+            },
+            {
+              "id": "pouch",
+              "name": "Pouch",
+              "quantity": 1
+            },
+            {
+              "id": "tinderbox",
+              "name": "Tinderbox",
+              "quantity": 1
+            }
+          ],
+          "gp": 19
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
     },
     "charlatan": {
       "abilities": [
@@ -1285,9 +1433,59 @@
           "key": "A",
           "items": [
             {
+              "id": "dagger",
+              "name": "Dagger",
+              "quantity": 1
+            },
+            {
+              "id": "weaver-s-tools",
+              "name": "Weaver's Tools",
+              "quantity": 1
+            },
+            {
+              "id": "backpack",
+              "name": "Backpack",
+              "quantity": 1
+            },
+            {
+              "id": "ball-bearings",
+              "name": "Ball Bearings",
+              "quantity": 1
+            },
+            {
+              "id": "basket",
+              "name": "Basket",
+              "quantity": 1
+            },
+            {
+              "id": "bedroll",
+              "name": "Bedroll",
+              "quantity": 1
+            },
+            {
+              "id": "bucket",
+              "name": "Bucket",
+              "quantity": 1
+            },
+            {
               "id": "rations",
               "name": "Rations (3 days' worth)",
               "quantity": 3
+            },
+            {
+              "id": "rope",
+              "name": "Rope",
+              "quantity": 1
+            },
+            {
+              "id": "signal-whistle",
+              "name": "Signal Whistle",
+              "quantity": 1
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
             }
           ],
           "gp": 38
@@ -1367,14 +1565,64 @@
           "key": "A",
           "items": [
             {
+              "id": "greatclub",
+              "name": "Greatclub",
+              "quantity": 1
+            },
+            {
+              "id": "leatherworker-s-tools",
+              "name": "Leatherworker's Tools",
+              "quantity": 1
+            },
+            {
+              "id": "bedroll",
+              "name": "Bedroll",
+              "quantity": 1
+            },
+            {
+              "id": "blanket",
+              "name": "Blanket",
+              "quantity": 1
+            },
+            {
+              "id": "healer-s-kit",
+              "name": "Healer's Kit",
+              "quantity": 1
+            },
+            {
+              "id": "pole",
+              "name": "Pole",
+              "quantity": 1
+            },
+            {
               "id": "rations",
               "name": "Rations (3 days' worth)",
               "quantity": 3
             },
             {
+              "id": "tent",
+              "name": "Tent",
+              "quantity": 1
+            },
+            {
+              "id": "tinderbox",
+              "name": "Tinderbox",
+              "quantity": 1
+            },
+            {
               "id": "torch",
               "name": "Torches",
               "quantity": 5
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            },
+            {
+              "id": "waterskin",
+              "name": "Waterskin",
+              "quantity": 1
             }
           ],
           "gp": 32
@@ -1403,6 +1651,31 @@
           "key": "A",
           "items": [
             {
+              "id": "calligrapher-s-supplies",
+              "name": "Calligrapher's Supplies",
+              "quantity": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "quantity": 1
+            },
+            {
+              "id": "glass-bottle",
+              "name": "Glass Bottle",
+              "quantity": 1
+            },
+            {
+              "id": "lamp",
+              "name": "Lamp",
+              "quantity": 1
+            },
+            {
+              "id": "manacles",
+              "name": "Manacles",
+              "quantity": 1
+            },
+            {
               "id": "oil",
               "name": "Oil (5 flasks)",
               "quantity": 1
@@ -1411,6 +1684,16 @@
               "id": "pouch",
               "name": "Pouches",
               "quantity": 2
+            },
+            {
+              "id": "robe",
+              "name": "Robe",
+              "quantity": 1
+            },
+            {
+              "id": "rope",
+              "name": "Rope",
+              "quantity": 1
             }
           ],
           "gp": 30
@@ -1437,7 +1720,48 @@
       "equipment": [
         {
           "key": "A",
-          "items": [],
+          "items": [
+            {
+              "id": "shortbow",
+              "name": "Shortbow",
+              "quantity": 1
+            },
+            {
+              "id": "arrows-20",
+              "name": "Arrows (20)",
+              "quantity": 1
+            },
+            {
+              "id": "herbalism-kit",
+              "name": "Herbalism Kit",
+              "quantity": 1
+            },
+            {
+              "id": "bedroll",
+              "name": "Bedroll",
+              "quantity": 1
+            },
+            {
+              "id": "blanket",
+              "name": "Blanket",
+              "quantity": 1
+            },
+            {
+              "id": "pouch",
+              "name": "Pouch",
+              "quantity": 1
+            },
+            {
+              "id": "tent",
+              "name": "Tent",
+              "quantity": 1
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            }
+          ],
           "gp": 13
         },
         {
@@ -1463,6 +1787,12 @@
         {
           "key": "A",
           "items": [
+            {
+              "id": null,
+              "name": "instrumentMusical",
+              "quantity": 1,
+              "choice": "instrumentMusical"
+            },
             {
               "id": "costume",
               "name": "Costume",
@@ -1491,7 +1821,8 @@
           "items": [],
           "gp": 50
         }
-      ]
+      ],
+      "tool": "instrumentMusical"
     },
     "farmer": {
       "abilities": [
@@ -1564,7 +1895,33 @@
       "equipment": [
         {
           "key": "A",
-          "items": [],
+          "items": [
+            {
+              "id": "mace",
+              "name": "Mace",
+              "quantity": 1
+            },
+            {
+              "id": "smith-s-tools",
+              "name": "Smith's Tools",
+              "quantity": 1
+            },
+            {
+              "id": "fine-clothes",
+              "name": "Fine Clothes",
+              "quantity": 1
+            },
+            {
+              "id": "manacles",
+              "name": "Manacles",
+              "quantity": 1
+            },
+            {
+              "id": "portable-ram",
+              "name": "Portable Ram",
+              "quantity": 1
+            }
+          ],
           "gp": 4
         },
         {
@@ -1580,8 +1937,8 @@
         "wis",
         "cha"
       ],
-      "feat": null,
-      "featLabel": "",
+      "feat": "magic-initiate",
+      "featLabel": "Magic Initiate (Wizard)",
       "skills": [
         "perception",
         "persuasion"
@@ -1591,8 +1948,33 @@
           "key": "A",
           "items": [
             {
+              "id": "light-hammer",
+              "name": "Light Hammer",
+              "quantity": 1
+            },
+            {
+              "id": "glassblower-s-tools",
+              "name": "Glassblower's Tools",
+              "quantity": 1
+            },
+            {
+              "id": "fine-clothes",
+              "name": "Fine Clothes",
+              "quantity": 1
+            },
+            {
+              "id": "lamp",
+              "name": "Lamp",
+              "quantity": 1
+            },
+            {
               "id": "oil",
               "name": "Oil (3 flasks)",
+              "quantity": 1
+            },
+            {
+              "id": "waterskin",
+              "name": "Waterskin",
               "quantity": 1
             }
           ],
@@ -1637,6 +2019,12 @@
               "quantity": 1
             },
             {
+              "id": null,
+              "name": "setGaming",
+              "quantity": 1,
+              "choice": "setGaming"
+            },
+            {
               "id": "hooded-lantern",
               "name": "Hooded Lantern",
               "quantity": 1
@@ -1664,7 +2052,8 @@
           "items": [],
           "gp": 50
         }
-      ]
+      ],
+      "tool": "setGaming"
     },
     "guide": {
       "abilities": [
@@ -1742,7 +2131,38 @@
       "equipment": [
         {
           "key": "A",
-          "items": [],
+          "items": [
+            {
+              "id": "disguise-kit",
+              "name": "Disguise Kit",
+              "quantity": 1
+            },
+            {
+              "id": "bedroll",
+              "name": "Bedroll",
+              "quantity": 1
+            },
+            {
+              "id": "costume",
+              "name": "Costume",
+              "quantity": 1
+            },
+            {
+              "id": "grappling-hook",
+              "name": "Grappling Hook",
+              "quantity": 1
+            },
+            {
+              "id": "rope",
+              "name": "Rope",
+              "quantity": 1
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            }
+          ],
           "gp": 14
         },
         {
@@ -1764,7 +2184,74 @@
         "arcana",
         "survival"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": null,
+              "name": "Gaming Set (same as above)",
+              "quantity": 1,
+              "choice": "setGaming"
+            },
+            {
+              "id": "crowbar",
+              "name": "Crowbar",
+              "quantity": 1
+            },
+            {
+              "id": "holy-water",
+              "name": "Holy Water (1 flask)",
+              "quantity": 1
+            },
+            {
+              "id": "mirror",
+              "name": "Mirror",
+              "quantity": 1
+            },
+            {
+              "id": "oil",
+              "name": "Oil (2 flasks)",
+              "quantity": 1
+            },
+            {
+              "id": "signal-whistle",
+              "name": "Signal Whistle",
+              "quantity": 1
+            },
+            {
+              "id": "tinderbox",
+              "name": "Tinderbox",
+              "quantity": 1
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            },
+            {
+              "id": "torch",
+              "name": "Torches",
+              "quantity": 5
+            },
+            {
+              "id": "waterskin",
+              "name": "Waterskin",
+              "quantity": 1
+            }
+          ],
+          "gp": 14
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ],
+      "tool": "setGaming",
+      "featCategories": [
+        "DG"
+      ]
     },
     "hermit": {
       "abilities": [
@@ -1839,7 +2326,31 @@
         "investigation",
         "persuasion"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": null,
+              "name": "toolArtisan",
+              "quantity": 1,
+              "choice": "toolArtisan"
+            },
+            {
+              "id": "fine-clothes",
+              "name": "Fine Clothes",
+              "quantity": 1
+            }
+          ],
+          "gp": 20
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ],
+      "tool": "toolArtisan"
     },
     "house-cannith-heir": {
       "abilities": [
@@ -1853,7 +2364,41 @@
         "investigation",
         "sleight-of-hand"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": null,
+              "name": "toolArtisan",
+              "quantity": 1,
+              "choice": "toolArtisan"
+            },
+            {
+              "id": "crowbar",
+              "name": "Crowbar",
+              "quantity": 1
+            },
+            {
+              "id": "fine-clothes",
+              "name": "Fine Clothes",
+              "quantity": 1
+            },
+            {
+              "id": "pouch",
+              "name": "Pouches",
+              "quantity": 2
+            }
+          ],
+          "gp": 17
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ],
+      "tool": "toolArtisan"
     },
     "house-deneith-heir": {
       "abilities": [
@@ -1867,7 +2412,55 @@
         "insight",
         "perception"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "spear",
+              "name": "Spear",
+              "quantity": 1
+            },
+            {
+              "id": "shortbow",
+              "name": "Shortbow",
+              "quantity": 1
+            },
+            {
+              "id": "arrows-20",
+              "name": "Arrows (20)",
+              "quantity": 1
+            },
+            {
+              "id": null,
+              "name": "Gaming Set",
+              "quantity": 1
+            },
+            {
+              "id": "fine-clothes",
+              "name": "Fine Clothes",
+              "quantity": 1
+            },
+            {
+              "id": "healer-s-kit",
+              "name": "Healer's Kit",
+              "quantity": 1
+            },
+            {
+              "id": "quiver",
+              "name": "Quiver",
+              "quantity": 1
+            }
+          ],
+          "gp": 1
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ],
+      "tool": "setGaming"
     },
     "house-ghallanda-heir": {
       "abilities": [
@@ -1881,7 +2474,49 @@
         "insight",
         "persuasion"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "cook-s-utensils",
+              "name": "Cook's Utensils",
+              "quantity": 1
+            },
+            {
+              "id": "fine-clothes",
+              "name": "Fine Clothes",
+              "quantity": 1
+            },
+            {
+              "id": "iron-pot",
+              "name": "Iron Pot",
+              "quantity": 1
+            },
+            {
+              "id": "lamp",
+              "name": "Lamp",
+              "quantity": 1
+            },
+            {
+              "id": "oil",
+              "name": "Oil",
+              "quantity": 5
+            },
+            {
+              "id": "perfume",
+              "name": "Perfume",
+              "quantity": 1
+            }
+          ],
+          "gp": 26
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
     },
     "house-jorasco-heir": {
       "abilities": [
@@ -1895,7 +2530,34 @@
         "medicine",
         "stealth"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "herbalism-kit",
+              "name": "Herbalism Kit",
+              "quantity": 1
+            },
+            {
+              "id": "fine-clothes",
+              "name": "Fine Clothes",
+              "quantity": 1
+            },
+            {
+              "id": "healer-s-kit",
+              "name": "Healer's Kit",
+              "quantity": 1
+            }
+          ],
+          "gp": 25
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
     },
     "house-kundarak-heir": {
       "abilities": [
@@ -1909,7 +2571,29 @@
         "arcana",
         "investigation"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "thieves-tools",
+              "name": "Thieves' Tools",
+              "quantity": 1
+            },
+            {
+              "id": "fine-clothes",
+              "name": "Fine Clothes",
+              "quantity": 1
+            }
+          ],
+          "gp": 10
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
     },
     "house-lyrandar-heir": {
       "abilities": [
@@ -1923,7 +2607,29 @@
         "acrobatics",
         "nature"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "navigator-s-tools",
+              "name": "Navigator's Tools",
+              "quantity": 1
+            },
+            {
+              "id": "fine-clothes",
+              "name": "Fine Clothes",
+              "quantity": 1
+            }
+          ],
+          "gp": 10
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
     },
     "house-medani-heir": {
       "abilities": [
@@ -1937,7 +2643,29 @@
         "insight",
         "investigation"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "disguise-kit",
+              "name": "Disguise Kit",
+              "quantity": 1
+            },
+            {
+              "id": "fine-clothes",
+              "name": "Fine Clothes",
+              "quantity": 1
+            }
+          ],
+          "gp": 10
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
     },
     "house-orien-heir": {
       "abilities": [
@@ -1951,7 +2679,39 @@
         "acrobatics",
         "athletics"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "cartographer-s-tools",
+              "name": "Cartographer's Tools",
+              "quantity": 1
+            },
+            {
+              "id": "fine-clothes",
+              "name": "Fine Clothes",
+              "quantity": 1
+            },
+            {
+              "id": "map",
+              "name": "Map",
+              "quantity": 1
+            },
+            {
+              "id": "map-or-scroll-case",
+              "name": "Map or Scroll Case",
+              "quantity": 1
+            }
+          ],
+          "gp": 18
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
     },
     "house-phiarlan-heir": {
       "abilities": [
@@ -1965,7 +2725,29 @@
         "deception",
         "stealth"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "disguise-kit",
+              "name": "Disguise Kit",
+              "quantity": 1
+            },
+            {
+              "id": "fine-clothes",
+              "name": "Fine Clothes",
+              "quantity": 1
+            }
+          ],
+          "gp": 10
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
     },
     "house-sivis-heir": {
       "abilities": [
@@ -1979,7 +2761,49 @@
         "history",
         "perception"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "calligrapher-s-supplies",
+              "name": "Calligrapher's Supplies",
+              "quantity": 1
+            },
+            {
+              "id": "fine-clothes",
+              "name": "Fine Clothes",
+              "quantity": 1
+            },
+            {
+              "id": "ink",
+              "name": "Ink",
+              "quantity": 1
+            },
+            {
+              "id": "ink-pen",
+              "name": "Ink Pen",
+              "quantity": 5
+            },
+            {
+              "id": "paper",
+              "name": "Paper",
+              "quantity": 30
+            },
+            {
+              "id": "parchment",
+              "name": "Parchment",
+              "quantity": 9
+            }
+          ],
+          "gp": 8
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
     },
     "house-tharashk-heir": {
       "abilities": [
@@ -1993,7 +2817,45 @@
         "perception",
         "survival"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": null,
+              "name": "Gaming Set",
+              "quantity": 1
+            },
+            {
+              "id": "climber-s-kit",
+              "name": "Climber's Kit",
+              "quantity": 1
+            },
+            {
+              "id": "fine-clothes",
+              "name": "Fine Clothes",
+              "quantity": 1
+            },
+            {
+              "id": "hunting-trap",
+              "name": "Hunting Trap",
+              "quantity": 1
+            },
+            {
+              "id": "manacles",
+              "name": "Manacles",
+              "quantity": 1
+            }
+          ],
+          "gp": 2
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ],
+      "tool": "setGaming"
     },
     "house-thuranni-heir": {
       "abilities": [
@@ -2007,7 +2869,35 @@
         "performance",
         "stealth"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": null,
+              "name": "Musical Instrument",
+              "quantity": 1
+            },
+            {
+              "id": "costume",
+              "name": "Costume",
+              "quantity": 1
+            },
+            {
+              "id": "fine-clothes",
+              "name": "Fine Clothes",
+              "quantity": 1
+            }
+          ],
+          "gp": 13
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ],
+      "tool": "instrumentMusical"
     },
     "house-vadalis-heir": {
       "abilities": [
@@ -2021,7 +2911,34 @@
         "animal-handling",
         "nature"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "herbalism-kit",
+              "name": "Herbalism Kit",
+              "quantity": 1
+            },
+            {
+              "id": "fine-clothes",
+              "name": "Fine Clothes",
+              "quantity": 1
+            },
+            {
+              "id": "net",
+              "name": "Net",
+              "quantity": 1
+            }
+          ],
+          "gp": 29
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
     },
     "ice-fisher": {
       "abilities": [
@@ -2040,9 +2957,49 @@
           "key": "A",
           "items": [
             {
+              "id": "woodcarver-s-tools",
+              "name": "Woodcarver's Tools",
+              "quantity": 1
+            },
+            {
+              "id": "basket",
+              "name": "Basket",
+              "quantity": 1
+            },
+            {
+              "id": "block-and-tackle",
+              "name": "Block and Tackle",
+              "quantity": 1
+            },
+            {
+              "id": "chain",
+              "name": "Chain",
+              "quantity": 1
+            },
+            {
+              "id": "hunting-trap",
+              "name": "Hunting Trap",
+              "quantity": 1
+            },
+            {
+              "id": "net",
+              "name": "Net",
+              "quantity": 1
+            },
+            {
+              "id": "pole",
+              "name": "Pole",
+              "quantity": 1
+            },
+            {
               "id": "rations",
               "name": "Rations (3 days' worth)",
               "quantity": 3
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
             }
           ],
           "gp": 32
@@ -2066,7 +3023,44 @@
         "insight",
         "investigation"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "thieves-tools",
+              "name": "Thieves' Tools",
+              "quantity": 1
+            },
+            {
+              "id": "bullseye-lantern",
+              "name": "Bullseye Lantern",
+              "quantity": 1
+            },
+            {
+              "id": "crowbar",
+              "name": "Crowbar",
+              "quantity": 1
+            },
+            {
+              "id": "oil",
+              "name": "Oil",
+              "quantity": 10
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            }
+          ],
+          "gp": 10
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
     },
     "investigator": {
       "abilities": [
@@ -2080,7 +3074,47 @@
         "insight",
         "investigation"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "disguise-kit",
+              "name": "Disguise Kit",
+              "quantity": 1
+            },
+            {
+              "id": "manacles",
+              "name": "Manacles",
+              "quantity": 1
+            },
+            {
+              "id": "shovel",
+              "name": "Shovel",
+              "quantity": 1
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            },
+            {
+              "id": "vial",
+              "name": "Vials",
+              "quantity": 3
+            }
+          ],
+          "gp": 16
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ],
+      "featCategories": [
+        "DG"
+      ]
     },
     "knight-of-the-gauntlet": {
       "abilities": [
@@ -2099,8 +3133,44 @@
           "key": "A",
           "items": [
             {
+              "id": "spear",
+              "name": "Spear",
+              "quantity": 1
+            },
+            {
+              "id": "smith-s-tools",
+              "name": "Smith's Tools",
+              "quantity": 1
+            },
+            {
+              "id": "bullseye-lantern",
+              "name": "Bullseye Lantern",
+              "quantity": 1
+            },
+            {
+              "id": null,
+              "name": "Holy Symbol",
+              "quantity": 1,
+              "choice": "focusSpellcastingHoly"
+            },
+            {
+              "id": "manacles",
+              "name": "Manacles",
+              "quantity": 1
+            },
+            {
               "id": "oil",
               "name": "Oil (5 flasks)",
+              "quantity": 1
+            },
+            {
+              "id": "tinderbox",
+              "name": "Tinderbox",
+              "quantity": 1
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
               "quantity": 1
             }
           ],
@@ -2135,6 +3205,21 @@
               "quantity": 2
             },
             {
+              "id": "calligrapher-s-supplies",
+              "name": "Calligrapher's Supplies",
+              "quantity": 1
+            },
+            {
+              "id": "fine-clothes",
+              "name": "Fine Clothes",
+              "quantity": 1
+            },
+            {
+              "id": "ink",
+              "name": "Ink",
+              "quantity": 1
+            },
+            {
               "id": "ink-pen",
               "name": "Ink Pen",
               "quantity": 5
@@ -2166,7 +3251,54 @@
         "athletics",
         "nature"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "quarterstaff",
+              "name": "Quarterstaff",
+              "quantity": 1
+            },
+            {
+              "id": "cartographer-s-tools",
+              "name": "Cartographer's Tools",
+              "quantity": 1
+            },
+            {
+              "id": "backpack",
+              "name": "Backpack",
+              "quantity": 1
+            },
+            {
+              "id": "basket",
+              "name": "Basket",
+              "quantity": 1
+            },
+            {
+              "id": "parchment",
+              "name": "Parchment (4 sheets)",
+              "quantity": 4
+            },
+            {
+              "id": "rope",
+              "name": "Rope",
+              "quantity": 1
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            }
+          ],
+          "gp": 29
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
     },
     "merchant": {
       "abilities": [
@@ -2221,7 +3353,59 @@
         "survival",
         "stealth"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": null,
+              "name": "Artisan's Tools (same as above)",
+              "quantity": 1,
+              "choice": "toolArtisan"
+            },
+            {
+              "id": "lamp",
+              "name": "Lamp",
+              "quantity": 1
+            },
+            {
+              "id": "oil",
+              "name": "Oil (5 flasks)",
+              "quantity": 1
+            },
+            {
+              "id": "pouch",
+              "name": "Pouch",
+              "quantity": 1
+            },
+            {
+              "id": "rope",
+              "name": "Rope",
+              "quantity": 1
+            },
+            {
+              "id": "tinderbox",
+              "name": "Tinderbox",
+              "quantity": 1
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            }
+          ],
+          "gp": 30
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ],
+      "tool": "toolArtisan",
+      "featCategories": [
+        "DG"
+      ]
     },
     "moonwell-pilgrim": {
       "abilities": [
@@ -2238,7 +3422,53 @@
       "equipment": [
         {
           "key": "A",
-          "items": [],
+          "items": [
+            {
+              "id": "quarterstaff",
+              "name": "Quarterstaff",
+              "quantity": 1
+            },
+            {
+              "id": "painter-s-supplies",
+              "name": "Painter's Supplies",
+              "quantity": 1
+            },
+            {
+              "id": "bedroll",
+              "name": "Bedroll",
+              "quantity": 1
+            },
+            {
+              "id": "bell",
+              "name": "Bell",
+              "quantity": 1
+            },
+            {
+              "id": "pouch",
+              "name": "Pouch",
+              "quantity": 1
+            },
+            {
+              "id": "robe",
+              "name": "Robe",
+              "quantity": 1
+            },
+            {
+              "id": "string",
+              "name": "String",
+              "quantity": 1
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            },
+            {
+              "id": "waterskin",
+              "name": "Waterskin",
+              "quantity": 1
+            }
+          ],
           "gp": 38
         },
         {
@@ -2265,14 +3495,74 @@
           "key": "A",
           "items": [
             {
+              "id": "dagger",
+              "name": "Dagger",
+              "quantity": 1
+            },
+            {
+              "id": "light-hammer",
+              "name": "Light Hammer",
+              "quantity": 1
+            },
+            {
+              "id": "mason-s-tools",
+              "name": "Mason's Tools",
+              "quantity": 1
+            },
+            {
+              "id": "backpack",
+              "name": "Backpack",
+              "quantity": 1
+            },
+            {
+              "id": "bedroll",
+              "name": "Bedroll",
+              "quantity": 1
+            },
+            {
+              "id": "crowbar",
+              "name": "Crowbar",
+              "quantity": 1
+            },
+            {
+              "id": "ladder",
+              "name": "Ladder",
+              "quantity": 1
+            },
+            {
+              "id": "pole",
+              "name": "Pole",
+              "quantity": 1
+            },
+            {
               "id": "pouch",
               "name": "Pouches",
               "quantity": 2
             },
             {
+              "id": "rope",
+              "name": "Rope",
+              "quantity": 1
+            },
+            {
+              "id": "string",
+              "name": "String",
+              "quantity": 1
+            },
+            {
+              "id": "tinderbox",
+              "name": "Tinderbox",
+              "quantity": 1
+            },
+            {
               "id": "torch",
               "name": "Torches",
               "quantity": 5
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
             },
             {
               "id": "waterskin",
@@ -2304,7 +3594,48 @@
       "equipment": [
         {
           "key": "A",
-          "items": [],
+          "items": [
+            {
+              "id": "quarterstaff",
+              "name": "Quarterstaff",
+              "quantity": 1
+            },
+            {
+              "id": "jeweler-s-tools",
+              "name": "Jeweler's Tools",
+              "quantity": 1
+            },
+            {
+              "id": "perfume",
+              "name": "Perfume",
+              "quantity": 1
+            },
+            {
+              "id": "pouch",
+              "name": "Pouch",
+              "quantity": 1
+            },
+            {
+              "id": "robe",
+              "name": "Robe",
+              "quantity": 1
+            },
+            {
+              "id": "shovel",
+              "name": "Shovel",
+              "quantity": 1
+            },
+            {
+              "id": "string",
+              "name": "String",
+              "quantity": 1
+            },
+            {
+              "id": "waterskin",
+              "name": "Waterskin",
+              "quantity": 1
+            }
+          ],
           "gp": 16
         },
         {
@@ -2331,6 +3662,12 @@
           "key": "A",
           "items": [
             {
+              "id": null,
+              "name": "setGaming",
+              "quantity": 1,
+              "choice": "setGaming"
+            },
+            {
               "id": "fine-clothes",
               "name": "Fine Clothes",
               "quantity": 1
@@ -2348,7 +3685,8 @@
           "items": [],
           "gp": 50
         }
-      ]
+      ],
+      "tool": "setGaming"
     },
     "purple-dragon-squire": {
       "abilities": [
@@ -2365,7 +3703,23 @@
       "equipment": [
         {
           "key": "A",
-          "items": [],
+          "items": [
+            {
+              "id": "spear",
+              "name": "Spear",
+              "quantity": 1
+            },
+            {
+              "id": "navigator-s-tools",
+              "name": "Navigator's Tools",
+              "quantity": 1
+            },
+            {
+              "id": "fine-clothes",
+              "name": "Fine Clothes",
+              "quantity": 1
+            }
+          ],
           "gp": 9
         },
         {
@@ -2392,8 +3746,48 @@
           "key": "A",
           "items": [
             {
+              "id": "cartographer-s-tools",
+              "name": "Cartographer's Tools",
+              "quantity": 1
+            },
+            {
+              "id": "backpack",
+              "name": "Backpack",
+              "quantity": 1
+            },
+            {
+              "id": "bedroll",
+              "name": "Bedroll",
+              "quantity": 1
+            },
+            {
+              "id": "hooded-lantern",
+              "name": "Hooded Lantern",
+              "quantity": 1
+            },
+            {
               "id": "oil",
               "name": "Oil (3 flasks)",
+              "quantity": 1
+            },
+            {
+              "id": "rope",
+              "name": "Rope",
+              "quantity": 1
+            },
+            {
+              "id": "tinderbox",
+              "name": "Tinderbox",
+              "quantity": 1
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            },
+            {
+              "id": "waterskin",
+              "name": "Waterskin",
               "quantity": 1
             }
           ],
@@ -2576,9 +3970,49 @@
               "quantity": 2
             },
             {
+              "id": "thieves-tools",
+              "name": "Thieves' Tools",
+              "quantity": 1
+            },
+            {
+              "id": "caltrops",
+              "name": "Caltrops",
+              "quantity": 1
+            },
+            {
+              "id": "costume",
+              "name": "Costume",
+              "quantity": 1
+            },
+            {
+              "id": "grappling-hook",
+              "name": "Grappling Hook",
+              "quantity": 1
+            },
+            {
+              "id": "iron-spikes",
+              "name": "Iron Spikes",
+              "quantity": 1
+            },
+            {
+              "id": "mirror",
+              "name": "Mirror",
+              "quantity": 1
+            },
+            {
               "id": "pouch",
               "name": "Pouches",
               "quantity": 2
+            },
+            {
+              "id": "rope",
+              "name": "Rope",
+              "quantity": 1
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
             }
           ],
           "gp": 3
@@ -2602,7 +4036,59 @@
         "acrobatics",
         "deception"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "quantity": 1
+            },
+            {
+              "id": "glassblower-s-tools",
+              "name": "Glassblower's Tools",
+              "quantity": 1
+            },
+            {
+              "id": "backpack",
+              "name": "Backpack",
+              "quantity": 1
+            },
+            {
+              "id": "hunting-trap",
+              "name": "Hunting Trap",
+              "quantity": 1
+            },
+            {
+              "id": "lamp",
+              "name": "Lamp",
+              "quantity": 1
+            },
+            {
+              "id": "oil",
+              "name": "Oil (3 flasks)",
+              "quantity": 3
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            },
+            {
+              "id": "waterskin",
+              "name": "Waterskin",
+              "quantity": 1
+            }
+          ],
+          "gp": 8
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
     },
     "soldier": {
       "abilities": [
@@ -2636,6 +4122,12 @@
               "quantity": 1
             },
             {
+              "id": null,
+              "name": "setGaming",
+              "quantity": 1,
+              "choice": "setGaming"
+            },
+            {
               "id": "healer-s-kit",
               "name": "Healer's Kit",
               "quantity": 1
@@ -2658,7 +4150,8 @@
           "items": [],
           "gp": 50
         }
-      ]
+      ],
+      "tool": "setGaming"
     },
     "spellfire-initiate": {
       "abilities": [
@@ -2684,12 +4177,18 @@
             {
               "id": null,
               "name": "Arcane Focus (Crystal or Wand)",
-              "quantity": 1
+              "quantity": 1,
+              "choice": "focusSpellcastingArcane"
             },
             {
               "id": "pouch",
               "name": "Pouches",
               "quantity": 2
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
             }
           ],
           "gp": 36
@@ -2699,7 +4198,8 @@
           "items": [],
           "gp": 50
         }
-      ]
+      ],
+      "tool": "setGaming"
     },
     "spirit-medium": {
       "abilities": [
@@ -2713,7 +4213,74 @@
         "insight",
         "religion"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "quantity": 1
+            },
+            {
+              "id": null,
+              "name": "Gaming Set (same as above)",
+              "quantity": 1,
+              "choice": "setGaming"
+            },
+            {
+              "id": "basket",
+              "name": "Basket",
+              "quantity": 1
+            },
+            {
+              "id": "bell",
+              "name": "Bell",
+              "quantity": 1
+            },
+            {
+              "id": "candle",
+              "name": "Candles",
+              "quantity": 8
+            },
+            {
+              "id": "ink",
+              "name": "Ink",
+              "quantity": 1
+            },
+            {
+              "id": "ink-pen",
+              "name": "Ink Pen",
+              "quantity": 1
+            },
+            {
+              "id": "paper",
+              "name": "Paper (5 sheets)",
+              "quantity": 1
+            },
+            {
+              "id": "tinderbox",
+              "name": "Tinderbox",
+              "quantity": 1
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            }
+          ],
+          "gp": 32
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ],
+      "tool": "setGaming",
+      "featCategories": [
+        "DG"
+      ]
     },
     "vampire-devotee": {
       "abilities": [
@@ -2727,7 +4294,59 @@
         "persuasion",
         "stealth"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "cook-s-utensils",
+              "name": "Cook's Utensils",
+              "quantity": 1
+            },
+            {
+              "id": "fine-clothes",
+              "name": "Fine Clothes",
+              "quantity": 1
+            },
+            {
+              "id": "glass-bottle",
+              "name": "Glass Bottles",
+              "quantity": 2
+            },
+            {
+              "id": "healer-s-kit",
+              "name": "Healer's Kit",
+              "quantity": 1
+            },
+            {
+              "id": "perfume",
+              "name": "Perfume",
+              "quantity": 1
+            },
+            {
+              "id": "lamp",
+              "name": "Lamp",
+              "quantity": 1
+            },
+            {
+              "id": "oil",
+              "name": "Oil (3 flasks)",
+              "quantity": 1
+            },
+            {
+              "id": "waterskin",
+              "name": "Waterskin",
+              "quantity": 1
+            }
+          ],
+          "gp": 19
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
     },
     "vampire-survivor": {
       "abilities": [
@@ -2741,7 +4360,70 @@
         "insight",
         "religion"
       ],
-      "equipment": []
+      "equipment": [
+        {
+          "key": "A",
+          "items": [
+            {
+              "id": "woodcarver-s-tools",
+              "name": "Woodcarver's Tools",
+              "quantity": 1
+            },
+            {
+              "id": "crowbar",
+              "name": "Crowbar",
+              "quantity": 1
+            },
+            {
+              "id": "hooded-lantern",
+              "name": "Hooded Lantern",
+              "quantity": 1
+            },
+            {
+              "id": null,
+              "name": "Holy Symbol (reliquary)",
+              "quantity": 1,
+              "choice": "focusSpellcastingHoly"
+            },
+            {
+              "id": "holy-water",
+              "name": "Holy Water",
+              "quantity": 1
+            },
+            {
+              "id": "mirror",
+              "name": "Mirror",
+              "quantity": 1
+            },
+            {
+              "id": "oil",
+              "name": "Oil (3 flasks)",
+              "quantity": 1
+            },
+            {
+              "id": "tinderbox",
+              "name": "Tinderbox",
+              "quantity": 1
+            },
+            {
+              "id": "traveler-s-clothes",
+              "name": "Traveler's Clothes",
+              "quantity": 1
+            },
+            {
+              "id": "waterskin",
+              "name": "Waterskin",
+              "quantity": 1
+            }
+          ],
+          "gp": 4
+        },
+        {
+          "key": "B",
+          "items": [],
+          "gp": 50
+        }
+      ]
     },
     "wayfarer": {
       "abilities": [
@@ -2768,6 +4450,12 @@
               "id": "thieves-tools",
               "name": "Thieves' Tools",
               "quantity": 1
+            },
+            {
+              "id": null,
+              "name": "setGaming",
+              "quantity": 1,
+              "choice": "setGaming"
             },
             {
               "id": "bedroll",
@@ -2811,6 +4499,31 @@
           "key": "A",
           "items": [
             {
+              "id": "club",
+              "name": "Club",
+              "quantity": 1
+            },
+            {
+              "id": "dagger",
+              "name": "Dagger",
+              "quantity": 1
+            },
+            {
+              "id": "forgery-kit",
+              "name": "Forgery Kit",
+              "quantity": 1
+            },
+            {
+              "id": "fine-clothes",
+              "name": "Fine Clothes",
+              "quantity": 1
+            },
+            {
+              "id": "hooded-lantern",
+              "name": "Hooded Lantern",
+              "quantity": 1
+            },
+            {
               "id": "oil",
               "name": "Oil (3 flasks)",
               "quantity": 1
@@ -2819,6 +4532,16 @@
               "id": "pouch",
               "name": "Pouches",
               "quantity": 2
+            },
+            {
+              "id": "string",
+              "name": "String",
+              "quantity": 1
+            },
+            {
+              "id": "tinderbox",
+              "name": "Tinderbox",
+              "quantity": 1
             }
           ],
           "gp": 11
@@ -2832,21 +4555,80 @@
     }
   },
   "species": {
+    "aarakocra-dmg": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "auran"
+      ]
+    },
+    "aarakocra-eepc": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "auran"
+      ]
+    },
+    "aarakocra": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "levelSpells": {
+        "3": [
+          "gust-of-wind"
+        ]
+      },
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
     "aasimar-dmg": {
       "skills": null,
       "originFeat": false,
       "lineages": [],
       "spells": [
         "light"
+      ],
+      "levelSpells": {
+        "3": [
+          "lesser-restoration"
+        ],
+        "5": [
+          "daylight"
+        ]
+      },
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "celestial"
       ]
     },
     "aasimar-mpmm": {
       "skills": null,
       "originFeat": false,
-      "lineages": [],
-      "spells": [
-        "light"
-      ]
+      "lineages": [
+        {
+          "name": "Necrotic Shroud",
+          "spells": []
+        },
+        {
+          "name": "Radiant Consumption",
+          "spells": []
+        },
+        {
+          "name": "Radiant Soul",
+          "spells": []
+        }
+      ],
+      "spells": []
     },
     "aasimar-vgm": {
       "skills": null,
@@ -2854,6 +4636,12 @@
       "lineages": [],
       "spells": [
         "light"
+      ],
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "celestial"
       ]
     },
     "aasimar": {
@@ -2862,7 +4650,25 @@
       "lineages": [],
       "spells": [
         "light"
+      ],
+      "ability": [
+        "cha"
       ]
+    },
+    "aetherborn": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [
+        {
+          "name": "Aetherborn",
+          "spells": []
+        },
+        {
+          "name": "Gifted Aetherborn",
+          "spells": []
+        }
+      ],
+      "spells": []
     },
     "astral-elf": {
       "skills": null,
@@ -2870,6 +4676,29 @@
       "lineages": [],
       "spells": [
         "dancing-lights"
+      ],
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "bugbear-erlw": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "goblin"
+      ]
+    },
+    "bugbear-vgm": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "goblin"
       ]
     },
     "centaur-ggr": {
@@ -2884,7 +4713,10 @@
       },
       "originFeat": false,
       "lineages": [],
-      "spells": []
+      "spells": [],
+      "languages": [
+        "sylvan"
+      ]
     },
     "centaur": {
       "skills": {
@@ -2949,8 +4781,217 @@
         "from": null
       },
       "originFeat": false,
-      "lineages": [],
+      "lineages": [
+        {
+          "name": "Darkvision",
+          "spells": []
+        },
+        {
+          "name": "Skill Proficiency",
+          "spells": []
+        }
+      ],
       "spells": []
+    },
+    "deep-gnome": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "levelSpells": {
+        "3": [
+          "disguise-self"
+        ],
+        "5": [
+          "nondetection"
+        ]
+      },
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "dragonborn-phb": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "draconic"
+      ]
+    },
+    "dragonborn": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [
+        {
+          "name": "Black / Acid",
+          "spells": []
+        },
+        {
+          "name": "Blue / Lightning",
+          "spells": []
+        },
+        {
+          "name": "Brass / Fire",
+          "spells": []
+        },
+        {
+          "name": "Bronze / Lightning",
+          "spells": []
+        },
+        {
+          "name": "Copper / Acid",
+          "spells": []
+        },
+        {
+          "name": "Gold / Fire",
+          "spells": []
+        },
+        {
+          "name": "Green / Poison",
+          "spells": []
+        },
+        {
+          "name": "Red / Fire",
+          "spells": []
+        },
+        {
+          "name": "Silver / Cold",
+          "spells": []
+        },
+        {
+          "name": "White / Cold",
+          "spells": []
+        }
+      ],
+      "spells": []
+    },
+    "dragonborn-chromatic": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [
+        {
+          "name": "Black / acid",
+          "spells": []
+        },
+        {
+          "name": "Blue / lightning",
+          "spells": []
+        },
+        {
+          "name": "Green / poison",
+          "spells": []
+        },
+        {
+          "name": "Red / fire",
+          "spells": []
+        },
+        {
+          "name": "White / cold",
+          "spells": []
+        }
+      ],
+      "spells": []
+    },
+    "dragonborn-gem": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [
+        {
+          "name": "Amethyst / force",
+          "spells": []
+        },
+        {
+          "name": "Crystal / radiant",
+          "spells": []
+        },
+        {
+          "name": "Emerald / psychic",
+          "spells": []
+        },
+        {
+          "name": "Sapphire / thunder",
+          "spells": []
+        },
+        {
+          "name": "Topaz / necrotic",
+          "spells": []
+        }
+      ],
+      "spells": []
+    },
+    "dragonborn-metallic": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [
+        {
+          "name": "Brass / fire",
+          "spells": []
+        },
+        {
+          "name": "Bronze / lightning",
+          "spells": []
+        },
+        {
+          "name": "Copper / acid",
+          "spells": []
+        },
+        {
+          "name": "Gold / fire",
+          "spells": []
+        },
+        {
+          "name": "Silver / cold",
+          "spells": []
+        }
+      ],
+      "spells": []
+    },
+    "duergar": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "levelSpells": {
+        "3": [
+          "enlarge-reduce"
+        ],
+        "5": [
+          "invisibility"
+        ]
+      },
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "dwarf-phb": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "dwarvish"
+      ],
+      "weapons": [
+        "Battleaxe",
+        "Handaxe",
+        "Light Hammer",
+        "Warhammer"
+      ]
+    },
+    "dwarf-kaladesh": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "dwarvish"
+      ],
+      "tool": "toolArtisan"
     },
     "elf": {
       "skills": null,
@@ -2958,16 +4999,57 @@
       "lineages": [
         {
           "name": "Lorwyn",
-          "spells": []
+          "spells": [],
+          "spellChoice": {
+            "lists": [
+              "Druid"
+            ],
+            "count": 1
+          },
+          "levelSpells": {
+            "3": [
+              "command"
+            ],
+            "5": [
+              "silence"
+            ]
+          },
+          "ability": [
+            "int",
+            "wis",
+            "cha"
+          ]
         },
         {
           "name": "Shadowmoor",
           "spells": [
             "starry-wisp"
+          ],
+          "levelSpells": {
+            "3": [
+              "heroism"
+            ],
+            "5": [
+              "gentle-repose"
+            ]
+          },
+          "ability": [
+            "int",
+            "wis",
+            "cha"
           ]
         }
       ],
       "spells": []
+    },
+    "elf-phb": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "elvish"
+      ]
     },
     "elf-xphb": {
       "skills": {
@@ -2984,17 +5066,97 @@
           "name": "Drow",
           "spells": [
             "dancing-lights"
+          ],
+          "levelSpells": {
+            "3": [
+              "faerie-fire"
+            ],
+            "5": [
+              "darkness"
+            ]
+          },
+          "ability": [
+            "int",
+            "wis",
+            "cha"
           ]
         },
         {
           "name": "High Elf",
-          "spells": []
+          "spells": [
+            "prestidigitation"
+          ],
+          "levelSpells": {
+            "3": [
+              "detect-magic"
+            ],
+            "5": [
+              "misty-step"
+            ]
+          },
+          "ability": [
+            "int",
+            "wis",
+            "cha"
+          ]
         },
         {
           "name": "Wood Elf",
           "spells": [
             "druidcraft"
+          ],
+          "levelSpells": {
+            "3": [
+              "longstrider"
+            ],
+            "5": [
+              "pass-without-trace"
+            ]
+          },
+          "ability": [
+            "int",
+            "wis",
+            "cha"
           ]
+        }
+      ],
+      "spells": []
+    },
+    "elf-kaladesh": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "elvish"
+      ],
+      "weapons": [
+        "Longsword",
+        "Shortsword",
+        "Shortbow",
+        "Longbow"
+      ]
+    },
+    "elf-zendikar": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "elvish"
+      ]
+    },
+    "faerie": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [
+        {
+          "name": "Lorwyn",
+          "spells": []
+        },
+        {
+          "name": "Shadowmoor",
+          "spells": []
         }
       ],
       "spells": []
@@ -3005,6 +5167,19 @@
       "lineages": [],
       "spells": [
         "druidcraft"
+      ],
+      "levelSpells": {
+        "3": [
+          "faerie-fire"
+        ],
+        "5": [
+          "enlarge-reduce"
+        ]
+      },
+      "ability": [
+        "int",
+        "wis",
+        "cha"
       ]
     },
     "fairy-wbtw": {
@@ -3013,6 +5188,49 @@
       "lineages": [],
       "spells": [
         "druidcraft"
+      ],
+      "levelSpells": {
+        "3": [
+          "faerie-fire"
+        ],
+        "5": [
+          "enlarge-reduce"
+        ]
+      },
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "firbolg": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "detect-magic",
+        "disguise-self"
+      ],
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "firbolg-vgm": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "detect-magic",
+        "disguise-self"
+      ],
+      "ability": [
+        "wis"
+      ],
+      "languages": [
+        "elvish",
+        "giant"
       ]
     },
     "flamekin": {
@@ -3021,6 +5239,37 @@
       "lineages": [],
       "spells": [
         "produce-flame"
+      ],
+      "levelSpells": {
+        "3": [
+          "burning-hands"
+        ],
+        "5": [
+          "flame-blade"
+        ]
+      },
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "genasi-eepc": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "primordial"
+      ]
+    },
+    "giff": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "weapons": [
+        "Firearms"
       ]
     },
     "githyanki": {
@@ -3032,6 +5281,19 @@
       "lineages": [],
       "spells": [
         "mage-hand"
+      ],
+      "levelSpells": {
+        "3": [
+          "jump"
+        ],
+        "5": [
+          "misty-step"
+        ]
+      },
+      "ability": [
+        "int",
+        "wis",
+        "cha"
       ]
     },
     "githzerai": {
@@ -3040,7 +5302,64 @@
       "lineages": [],
       "spells": [
         "mage-hand"
+      ],
+      "levelSpells": {
+        "3": [
+          "shield"
+        ],
+        "5": [
+          "detect-thoughts"
+        ]
+      },
+      "ability": [
+        "int",
+        "wis",
+        "cha"
       ]
+    },
+    "gnome-phb": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "gnomish"
+      ]
+    },
+    "gnome": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [
+        {
+          "name": "Forest Gnome",
+          "spells": [
+            "minor-illusion"
+          ],
+          "levelSpells": {
+            "3": [
+              "speak-with-animals"
+            ]
+          },
+          "ability": [
+            "int",
+            "wis",
+            "cha"
+          ]
+        },
+        {
+          "name": "Rock Gnome",
+          "spells": [
+            "mending",
+            "prestidigitation"
+          ],
+          "ability": [
+            "int",
+            "wis",
+            "cha"
+          ]
+        }
+      ],
+      "spells": []
     },
     "gnome-deep-dmg": {
       "skills": null,
@@ -3051,6 +5370,90 @@
         "blindness-deafness",
         "blur",
         "disguise-self"
+      ],
+      "ability": [
+        "int"
+      ],
+      "languages": [
+        "gnomish",
+        "terran",
+        "undercommon"
+      ]
+    },
+    "goblin-dmg": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "goblin"
+      ]
+    },
+    "goblin-psz": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "goblin"
+      ]
+    },
+    "goblin-vgm": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "goblin"
+      ]
+    },
+    "goliath-vgm": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "giant"
+      ]
+    },
+    "goliath": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [
+        {
+          "name": "Cloud Giant",
+          "spells": []
+        },
+        {
+          "name": "Fire Giant",
+          "spells": []
+        },
+        {
+          "name": "Frost Giant",
+          "spells": []
+        },
+        {
+          "name": "Hill Giant",
+          "spells": []
+        },
+        {
+          "name": "Stone Giant",
+          "spells": []
+        },
+        {
+          "name": "Storm Giant",
+          "spells": []
+        }
+      ],
+      "spells": []
+    },
+    "grimlock": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "undercommon"
       ]
     },
     "half-elf": {
@@ -3060,7 +5463,42 @@
       },
       "originFeat": false,
       "lineages": [],
-      "spells": []
+      "spells": [],
+      "languages": [
+        "elvish"
+      ]
+    },
+    "half-orc": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "orc"
+      ]
+    },
+    "halfling-phb": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "halfling"
+      ]
+    },
+    "hexblood": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "disguise-self",
+        "hex"
+      ],
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ]
     },
     "hexblood-vrgr": {
       "skills": {
@@ -3072,6 +5510,29 @@
       "spells": [
         "disguise-self",
         "hex"
+      ],
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "hobgoblin-dmg": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "goblin"
+      ]
+    },
+    "hobgoblin-vgm": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "goblin"
       ]
     },
     "human": {
@@ -3098,6 +5559,15 @@
       "lineages": [],
       "spells": []
     },
+    "kenku-dmg": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "auran"
+      ]
+    },
     "kenku": {
       "skills": {
         "count": 2,
@@ -3119,7 +5589,64 @@
       },
       "originFeat": false,
       "lineages": [],
+      "spells": [],
+      "languages": [
+        "auran"
+      ]
+    },
+    "khenra": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "weapons": [
+        "Longsword",
+        "Spear",
+        "Javelin"
+      ]
+    },
+    "khoravar": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "spellChoice": {
+        "lists": [
+          "Cleric",
+          "Druid",
+          "Wizard"
+        ],
+        "count": 1
+      },
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "kithkin": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [
+        {
+          "name": "Lorwyn",
+          "spells": []
+        },
+        {
+          "name": "Shadowmoor",
+          "spells": []
+        }
+      ],
       "spells": []
+    },
+    "kobold-dmg": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "draconic"
+      ]
     },
     "kobold": {
       "skills": {
@@ -3133,8 +5660,50 @@
         ]
       },
       "originFeat": false,
-      "lineages": [],
+      "lineages": [
+        {
+          "name": "Craftiness",
+          "spells": []
+        },
+        {
+          "name": "Defiance",
+          "spells": []
+        },
+        {
+          "name": "Draconic Sorcery",
+          "spells": [],
+          "spellChoice": {
+            "lists": [
+              "Sorcerer"
+            ],
+            "count": 1
+          },
+          "ability": [
+            "int",
+            "wis",
+            "cha"
+          ]
+        }
+      ],
       "spells": []
+    },
+    "kobold-vgm": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "draconic"
+      ]
+    },
+    "kuo-toa": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "undercommon"
+      ]
     },
     "leonin": {
       "skills": {
@@ -3149,6 +5718,15 @@
       "originFeat": false,
       "lineages": [],
       "spells": []
+    },
+    "lizardfolk-dmg": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "draconic"
+      ]
     },
     "lizardfolk": {
       "skills": {
@@ -3179,7 +5757,19 @@
       },
       "originFeat": false,
       "lineages": [],
-      "spells": []
+      "spells": [],
+      "languages": [
+        "draconic"
+      ]
+    },
+    "locathah": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "aquan"
+      ]
     },
     "lorwyn-changeling": {
       "skills": {
@@ -3206,6 +5796,15 @@
       "lineages": [],
       "spells": []
     },
+    "merfolk-dmg": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "aquan"
+      ]
+    },
     "minotaur-ggr": {
       "skills": {
         "count": 1,
@@ -3217,6 +5816,24 @@
       "originFeat": false,
       "lineages": [],
       "spells": []
+    },
+    "naga": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "tools": [
+        "Poisoner's Kit"
+      ]
+    },
+    "orc-dmg": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "orc"
+      ]
     },
     "orc-egw": {
       "skills": {
@@ -3249,7 +5866,10 @@
       },
       "originFeat": false,
       "lineages": [],
-      "spells": []
+      "spells": [],
+      "languages": [
+        "orc"
+      ]
     },
     "orc-vgm": {
       "skills": {
@@ -3266,7 +5886,19 @@
       },
       "originFeat": false,
       "lineages": [],
-      "spells": []
+      "spells": [],
+      "languages": [
+        "orc"
+      ]
+    },
+    "orc-ixalan": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "orc"
+      ]
     },
     "reborn": {
       "skills": {
@@ -3283,7 +5915,37 @@
       "lineages": [],
       "spells": [
         "ray-of-frost"
+      ],
+      "levelSpells": {
+        "3": [
+          "ice-knife"
+        ],
+        "5": [
+          "flame-blade"
+        ]
+      },
+      "ability": [
+        "int",
+        "wis",
+        "cha"
       ]
+    },
+    "satyr-mot": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "sylvan"
+      ],
+      "tool": "instrumentMusical"
+    },
+    "satyr": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "tool": "instrumentMusical"
     },
     "shifter": {
       "skills": {
@@ -3296,7 +5958,24 @@
         ]
       },
       "originFeat": false,
-      "lineages": [],
+      "lineages": [
+        {
+          "name": "Beasthide",
+          "spells": []
+        },
+        {
+          "name": "Longtooth",
+          "spells": []
+        },
+        {
+          "name": "Swiftstride",
+          "spells": []
+        },
+        {
+          "name": "Wildhunt",
+          "spells": []
+        }
+      ],
       "spells": []
     },
     "shifter-mpmm": {
@@ -3310,7 +5989,24 @@
         ]
       },
       "originFeat": false,
-      "lineages": [],
+      "lineages": [
+        {
+          "name": "Beasthide",
+          "spells": []
+        },
+        {
+          "name": "Longtooth",
+          "spells": []
+        },
+        {
+          "name": "Swiftstride",
+          "spells": []
+        },
+        {
+          "name": "Wildhunt",
+          "spells": []
+        }
+      ],
       "spells": []
     },
     "siren": {
@@ -3327,6 +6023,20 @@
       "lineages": [],
       "spells": [
         "thaumaturgy"
+      ],
+      "levelSpells": {
+        "3": [
+          "hellish-rebuke"
+        ],
+        "5": [
+          "darkness"
+        ]
+      },
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "infernal"
       ]
     },
     "tiefling": {
@@ -3338,6 +6048,19 @@
           "spells": [
             "thaumaturgy",
             "poison-spray"
+          ],
+          "levelSpells": {
+            "3": [
+              "ray-of-sickness"
+            ],
+            "5": [
+              "hold-person"
+            ]
+          },
+          "ability": [
+            "int",
+            "wis",
+            "cha"
           ]
         },
         {
@@ -3345,6 +6068,19 @@
           "spells": [
             "thaumaturgy",
             "chill-touch"
+          ],
+          "levelSpells": {
+            "3": [
+              "false-life"
+            ],
+            "5": [
+              "ray-of-enfeeblement"
+            ]
+          },
+          "ability": [
+            "int",
+            "wis",
+            "cha"
           ]
         },
         {
@@ -3352,6 +6088,19 @@
           "spells": [
             "thaumaturgy",
             "fire-bolt"
+          ],
+          "levelSpells": {
+            "3": [
+              "hellish-rebuke"
+            ],
+            "5": [
+              "darkness"
+            ]
+          },
+          "ability": [
+            "int",
+            "wis",
+            "cha"
           ]
         }
       ],
@@ -3373,6 +6122,58 @@
       "lineages": [],
       "spells": []
     },
+    "tortle-ttp": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "aquan"
+      ]
+    },
+    "triton": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "fog-cloud"
+      ],
+      "levelSpells": {
+        "3": [
+          "gust-of-wind"
+        ],
+        "5": [
+          "water-walk"
+        ]
+      },
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "triton-vgm": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "fog-cloud"
+      ],
+      "levelSpells": {
+        "3": [
+          "gust-of-wind"
+        ],
+        "5": [
+          "wall-of-water"
+        ]
+      },
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "primordial"
+      ]
+    },
     "vedalken": {
       "skills": {
         "count": 1,
@@ -3388,6 +6189,19 @@
       "originFeat": false,
       "lineages": [],
       "spells": []
+    },
+    "verdan": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "goblin"
+      ],
+      "sizes": [
+        "S",
+        "M"
+      ]
     },
     "warforged": {
       "skills": {
@@ -3412,7 +6226,18 @@
       "originFeat": false,
       "lineages": [],
       "spells": [
-        "poison-spray"
+        "poison-spray",
+        "animal-friendship"
+      ],
+      "levelSpells": {
+        "3": [
+          "suggestion"
+        ]
+      },
+      "ability": [
+        "int",
+        "wis",
+        "cha"
       ]
     },
     "yuan-ti-pureblood": {
@@ -3420,8 +6245,3317 @@
       "originFeat": false,
       "lineages": [],
       "spells": [
-        "poison-spray"
+        "poison-spray",
+        "animal-friendship"
+      ],
+      "levelSpells": {
+        "3": [
+          "suggestion"
+        ]
+      },
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "abyssal",
+        "draconic"
       ]
+    },
+    "aasimar-fallen": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "light"
+      ],
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "celestial"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "aasimar-protector": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "light"
+      ],
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "celestial"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "aasimar-scourge": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "light"
+      ],
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "celestial"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "aven-hawk-headed": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "sizes": [
+        "M"
+      ]
+    },
+    "aven-ibis-headed": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "sizes": [
+        "M"
+      ]
+    },
+    "dragonborn-draconblood": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "draconic"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "dragonborn-ravenite": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "draconic"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "dwarf-duergar": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "levelSpells": {
+        "3": [
+          "enlarge-reduce"
+        ],
+        "5": [
+          "invisibility"
+        ]
+      },
+      "ability": [
+        "int"
+      ],
+      "languages": [
+        "dwarvish",
+        "undercommon"
+      ],
+      "weapons": [
+        "Battleaxe",
+        "Handaxe",
+        "Light Hammer",
+        "Warhammer"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "dwarf-hill": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "dwarvish"
+      ],
+      "weapons": [
+        "Battleaxe",
+        "Handaxe",
+        "Light Hammer",
+        "Warhammer"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "dwarf-mark-of-warding": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "alarm",
+        "mage-armor"
+      ],
+      "ability": [
+        "int"
+      ],
+      "languages": [
+        "dwarvish"
+      ],
+      "weapons": [
+        "Battleaxe",
+        "Handaxe",
+        "Light Hammer",
+        "Warhammer"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "dwarf-mountain": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "dwarvish"
+      ],
+      "weapons": [
+        "Battleaxe",
+        "Handaxe",
+        "Light Hammer",
+        "Warhammer"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "elf-drow": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "dancing-lights"
+      ],
+      "levelSpells": {
+        "3": [
+          "faerie-fire"
+        ],
+        "5": [
+          "darkness"
+        ]
+      },
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "elvish"
+      ],
+      "weapons": [
+        "Rapier",
+        "Shortsword",
+        "Hand Crossbow"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "elf-eladrin-dmg": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "misty-step"
+      ],
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "elvish"
+      ],
+      "weapons": [
+        "Longsword",
+        "Shortsword",
+        "Shortbow",
+        "Longbow"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "elf-eladrin": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "elvish"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "elf-high": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "spellChoice": {
+        "lists": [
+          "Wizard"
+        ],
+        "count": 1
+      },
+      "ability": [
+        "int"
+      ],
+      "languages": [
+        "elvish"
+      ],
+      "weapons": [
+        "Longsword",
+        "Shortsword",
+        "Shortbow",
+        "Longbow"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "elf-mark-of-shadow": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "minor-illusion"
+      ],
+      "levelSpells": {
+        "3": [
+          "invisibility"
+        ]
+      },
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "elvish"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "elf-pallid": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "light"
+      ],
+      "levelSpells": {
+        "3": [
+          "sleep"
+        ],
+        "5": [
+          "invisibility"
+        ]
+      },
+      "ability": [
+        "wis"
+      ],
+      "languages": [
+        "elvish"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "elf-sea": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "elvish",
+        "aquan"
+      ],
+      "weapons": [
+        "Spear",
+        "Trident",
+        "Light Crossbow",
+        "Net"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "elf-shadar-kai": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "elvish"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "elf-wood": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "elvish"
+      ],
+      "weapons": [
+        "Longsword",
+        "Shortsword",
+        "Shortbow",
+        "Longbow"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "elf-kaladesh-bishatar-and-tirahar": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "elvish"
+      ],
+      "weapons": [
+        "Longsword",
+        "Shortsword",
+        "Shortbow",
+        "Longbow"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "elf-kaladesh-vahadar": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "spellChoice": {
+        "lists": [
+          "Druid"
+        ],
+        "count": 1
+      },
+      "ability": [
+        "wis"
+      ],
+      "languages": [
+        "elvish"
+      ],
+      "weapons": [
+        "Longsword",
+        "Shortsword",
+        "Shortbow",
+        "Longbow"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "elf-zendikar-joraga-nation": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "elvish"
+      ],
+      "weapons": [
+        "Longsword",
+        "Shortsword",
+        "Shortbow",
+        "Longbow"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "elf-zendikar-mul-daya-nation": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "chill-touch"
+      ],
+      "levelSpells": {
+        "3": [
+          "hex"
+        ],
+        "5": [
+          "darkness"
+        ]
+      },
+      "ability": [
+        "wis"
+      ],
+      "languages": [
+        "elvish"
+      ],
+      "weapons": [
+        "Longsword",
+        "Shortsword",
+        "Shortbow",
+        "Longbow"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "elf-zendikar-tajuru-nation": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "elvish"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "genasi-air-eepc": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "levitate"
+      ],
+      "ability": [
+        "con"
+      ],
+      "languages": [
+        "primordial"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "genasi-earth-eepc": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "pass-without-trace"
+      ],
+      "ability": [
+        "con"
+      ],
+      "languages": [
+        "primordial"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "genasi-fire-eepc": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "produce-flame"
+      ],
+      "levelSpells": {
+        "3": [
+          "burning-hands"
+        ]
+      },
+      "ability": [
+        "con"
+      ],
+      "languages": [
+        "primordial"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "genasi-water-eepc": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "shape-water"
+      ],
+      "levelSpells": {
+        "3": [
+          "create-or-destroy-water"
+        ]
+      },
+      "ability": [
+        "con"
+      ],
+      "languages": [
+        "primordial"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "genasi-air": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "shocking-grasp"
+      ],
+      "levelSpells": {
+        "3": [
+          "feather-fall"
+        ],
+        "5": [
+          "levitate"
+        ]
+      },
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "sizes": [
+        "S",
+        "M"
+      ]
+    },
+    "genasi-earth": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "blade-ward"
+      ],
+      "levelSpells": {
+        "5": [
+          "pass-without-trace"
+        ]
+      },
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "sizes": [
+        "S",
+        "M"
+      ]
+    },
+    "genasi-fire": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "produce-flame"
+      ],
+      "levelSpells": {
+        "3": [
+          "burning-hands"
+        ],
+        "5": [
+          "flame-blade"
+        ]
+      },
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "sizes": [
+        "S",
+        "M"
+      ]
+    },
+    "genasi-water": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "acid-splash"
+      ],
+      "levelSpells": {
+        "3": [
+          "create-or-destroy-water"
+        ],
+        "5": [
+          "water-walk"
+        ]
+      },
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "sizes": [
+        "S",
+        "M"
+      ]
+    },
+    "gith-githyanki": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "mage-hand"
+      ],
+      "levelSpells": {
+        "3": [
+          "jump"
+        ],
+        "5": [
+          "misty-step"
+        ]
+      },
+      "ability": [
+        "int"
+      ],
+      "weapons": [
+        "Shortsword",
+        "Longsword",
+        "Greatsword"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "gith-githzerai": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "mage-hand"
+      ],
+      "levelSpells": {
+        "3": [
+          "shield"
+        ],
+        "5": [
+          "detect-thoughts"
+        ]
+      },
+      "ability": [
+        "wis"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "gnome-deep": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "gnomish",
+        "undercommon"
+      ],
+      "sizes": [
+        "S"
+      ]
+    },
+    "gnome-deep-svirfneblin": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "gnomish",
+        "undercommon"
+      ],
+      "sizes": [
+        "S"
+      ]
+    },
+    "gnome-forest": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "minor-illusion"
+      ],
+      "ability": [
+        "int"
+      ],
+      "languages": [
+        "gnomish"
+      ],
+      "sizes": [
+        "S"
+      ]
+    },
+    "gnome-mark-of-scribing": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "message",
+        "comprehend-languages"
+      ],
+      "levelSpells": {
+        "3": [
+          "magic-mouth"
+        ]
+      },
+      "ability": [
+        "int"
+      ],
+      "languages": [
+        "gnomish"
+      ],
+      "sizes": [
+        "S"
+      ]
+    },
+    "gnome-rock": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "gnomish"
+      ],
+      "tools": [
+        "Tinker's Tools"
+      ],
+      "sizes": [
+        "S"
+      ]
+    },
+    "goblin-ixalan": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "goblin"
+      ],
+      "sizes": [
+        "S"
+      ]
+    },
+    "goblin-zendikar-grotag-tribe": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "goblin"
+      ],
+      "sizes": [
+        "S"
+      ]
+    },
+    "goblin-zendikar-lavastep-tribe": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "goblin"
+      ],
+      "sizes": [
+        "S"
+      ]
+    },
+    "goblin-zendikar-tuktuk-tribe": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "goblin"
+      ],
+      "tools": [
+        "Thieves' Tools"
+      ],
+      "sizes": [
+        "S"
+      ]
+    },
+    "half-elf-variant-aquatic-elf-descent": {
+      "skills": {
+        "count": 2,
+        "from": null
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "elvish"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "half-elf-variant-drow-descent": {
+      "skills": {
+        "count": 2,
+        "from": null
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "dancing-lights"
+      ],
+      "levelSpells": {
+        "3": [
+          "faerie-fire"
+        ],
+        "5": [
+          "darkness"
+        ]
+      },
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "elvish"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "half-elf-variant-mark-of-detection": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "detect-magic",
+        "detect-poison-and-disease"
+      ],
+      "levelSpells": {
+        "3": [
+          "see-invisibility"
+        ]
+      },
+      "ability": [
+        "int"
+      ],
+      "languages": [
+        "elvish"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "half-elf-variant-mark-of-storm": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "gust"
+      ],
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "elvish"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "half-elf-variant-moon-elf-or-sun-elf-descent": {
+      "skills": {
+        "count": 2,
+        "from": null
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "spellChoice": {
+        "lists": [
+          "Wizard"
+        ],
+        "count": 1
+      },
+      "ability": [
+        "int"
+      ],
+      "languages": [
+        "elvish"
+      ],
+      "weapons": [
+        "Longsword",
+        "Shortsword",
+        "Shortbow",
+        "Longbow"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "half-elf-variant-wood-elf-descent": {
+      "skills": {
+        "count": 2,
+        "from": null
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "elvish"
+      ],
+      "weapons": [
+        "Longsword",
+        "Shortsword",
+        "Shortbow",
+        "Longbow"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "half-orc-variant-mark-of-finding": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "hunter-s-mark"
+      ],
+      "levelSpells": {
+        "3": [
+          "locate-object"
+        ]
+      },
+      "ability": [
+        "wis"
+      ],
+      "languages": [
+        "goblin"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "halfling-ghostwise": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "halfling"
+      ],
+      "sizes": [
+        "S"
+      ]
+    },
+    "halfling-lightfoot": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "halfling"
+      ],
+      "sizes": [
+        "S"
+      ]
+    },
+    "halfling-lotusden": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "druidcraft"
+      ],
+      "levelSpells": {
+        "3": [
+          "entangle"
+        ],
+        "5": [
+          "spike-growth"
+        ]
+      },
+      "ability": [
+        "wis"
+      ],
+      "languages": [
+        "halfling"
+      ],
+      "sizes": [
+        "S"
+      ]
+    },
+    "halfling-mark-of-healing": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "cure-wounds"
+      ],
+      "levelSpells": {
+        "3": [
+          "lesser-restoration"
+        ]
+      },
+      "ability": [
+        "wis"
+      ],
+      "languages": [
+        "halfling"
+      ],
+      "sizes": [
+        "S"
+      ]
+    },
+    "halfling-mark-of-hospitality": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "prestidigitation",
+        "purify-food-and-drink",
+        "unseen-servant"
+      ],
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "halfling"
+      ],
+      "sizes": [
+        "S"
+      ]
+    },
+    "halfling-stout": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "halfling"
+      ],
+      "sizes": [
+        "S"
+      ]
+    },
+    "human-keldon": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "sizes": [
+        "M"
+      ]
+    },
+    "human-mark-of-handling": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "animal-friendship",
+        "speak-with-animals"
+      ],
+      "ability": [
+        "wis"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "human-mark-of-making": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "mending",
+        "magic-weapon"
+      ],
+      "ability": [
+        "int"
+      ],
+      "tool": "toolArtisan",
+      "sizes": [
+        "M"
+      ]
+    },
+    "human-mark-of-passage": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "misty-step"
+      ],
+      "ability": [
+        "dex"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "human-mark-of-sentinel": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "shield"
+      ],
+      "ability": [
+        "wis"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "human-variant": {
+      "skills": {
+        "count": 1,
+        "from": null
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "sizes": [
+        "M"
+      ]
+    },
+    "human-variant-mark-of-finding": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "hunter-s-mark"
+      ],
+      "levelSpells": {
+        "3": [
+          "locate-object"
+        ]
+      },
+      "ability": [
+        "wis"
+      ],
+      "languages": [
+        "goblin"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "human-innistrad-kessig": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "sizes": [
+        "M"
+      ]
+    },
+    "human-innistrad-nephalia": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "sizes": [
+        "M"
+      ]
+    },
+    "human-innistrad-stensia": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "sizes": [
+        "M"
+      ]
+    },
+    "merfolk-ixalan-blue": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "spellChoice": {
+        "lists": [
+          "Wizard"
+        ],
+        "count": 1
+      },
+      "ability": [
+        "wis"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "merfolk-ixalan-green": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "spellChoice": {
+        "lists": [
+          "Druid"
+        ],
+        "count": 1
+      },
+      "ability": [
+        "wis"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "merfolk-zendikar-cosi-creed": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "spellChoice": {
+        "lists": [
+          "Bard"
+        ],
+        "count": 1
+      },
+      "ability": [
+        "cha"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "merfolk-zendikar-emeria-creed": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "spellChoice": {
+        "lists": [
+          "Druid"
+        ],
+        "count": 1
+      },
+      "ability": [
+        "wis"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "merfolk-zendikar-ula-creed": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "spellChoice": {
+        "lists": [
+          "Wizard"
+        ],
+        "count": 1
+      },
+      "ability": [
+        "int"
+      ],
+      "tools": [
+        "Navigator's Tools"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "shifter-beasthide": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "sizes": [
+        "M"
+      ]
+    },
+    "shifter-longtooth": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "sizes": [
+        "M"
+      ]
+    },
+    "shifter-swiftstride": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "sizes": [
+        "M"
+      ]
+    },
+    "shifter-wildhunt": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "sizes": [
+        "M"
+      ]
+    },
+    "tiefling-baalzebul": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "thaumaturgy"
+      ],
+      "levelSpells": {
+        "3": [
+          "ray-of-sickness"
+        ],
+        "5": [
+          "crown-of-madness"
+        ]
+      },
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "infernal"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "tiefling-dispater": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "thaumaturgy"
+      ],
+      "levelSpells": {
+        "3": [
+          "disguise-self"
+        ],
+        "5": [
+          "detect-thoughts"
+        ]
+      },
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "infernal"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "tiefling-fierna": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "friends"
+      ],
+      "levelSpells": {
+        "3": [
+          "charm-person"
+        ],
+        "5": [
+          "suggestion"
+        ]
+      },
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "infernal"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "tiefling-glasya": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "minor-illusion"
+      ],
+      "levelSpells": {
+        "3": [
+          "disguise-self"
+        ],
+        "5": [
+          "invisibility"
+        ]
+      },
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "infernal"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "tiefling-levistus": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "ray-of-frost"
+      ],
+      "levelSpells": {
+        "3": [
+          "armor-of-agathys"
+        ],
+        "5": [
+          "darkness"
+        ]
+      },
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "infernal"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "tiefling-mammon": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "mage-hand"
+      ],
+      "levelSpells": {
+        "3": [
+          "tenser-s-floating-disk"
+        ],
+        "5": [
+          "arcane-lock"
+        ]
+      },
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "infernal"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "tiefling-mephistopheles": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "mage-hand"
+      ],
+      "levelSpells": {
+        "3": [
+          "burning-hands"
+        ],
+        "5": [
+          "flame-blade"
+        ]
+      },
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "infernal"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "tiefling-variant-devil-s-tongue": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "vicious-mockery"
+      ],
+      "levelSpells": {
+        "3": [
+          "charm-person"
+        ],
+        "5": [
+          "enthrall"
+        ]
+      },
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "infernal"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "tiefling-variant-hellfire": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "thaumaturgy"
+      ],
+      "levelSpells": {
+        "3": [
+          "burning-hands"
+        ],
+        "5": [
+          "darkness"
+        ]
+      },
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "infernal"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "tiefling-variant-infernal-legacy": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "thaumaturgy"
+      ],
+      "levelSpells": {
+        "3": [
+          "hellish-rebuke"
+        ],
+        "5": [
+          "darkness"
+        ]
+      },
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "infernal"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "tiefling-variant-winged": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "infernal"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "tiefling-zariel": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "thaumaturgy"
+      ],
+      "levelSpells": {
+        "3": [
+          "searing-smite"
+        ]
+      },
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "infernal"
+      ],
+      "sizes": [
+        "M"
+      ]
+    },
+    "vampire-ixalan": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "sizes": [
+        "M"
+      ]
+    },
+    "vampire-zendikar": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "sizes": [
+        "M"
+      ]
+    }
+  },
+  "feats": {
+    "aberrant-dragonmark-erlw": {
+      "ability": [
+        "con"
+      ],
+      "max": 20
+    },
+    "actor-phb": {
+      "ability": [
+        "cha"
+      ],
+      "max": 20
+    },
+    "actor": {
+      "ability": [
+        "cha"
+      ],
+      "max": 20
+    },
+    "agent-of-order": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "athlete-phb": {
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "max": 20
+    },
+    "athlete": {
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "max": 20
+    },
+    "baleful-scion": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "bloodlust": {
+      "ability": [
+        "str",
+        "dex",
+        "con"
+      ],
+      "max": 20
+    },
+    "bomber": {
+      "ability": [
+        "dex"
+      ],
+      "max": 20
+    },
+    "boon-of-blazing-dawn": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-bloodshed": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-bountiful-health": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-combat-prowess": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-communication": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-desperate-resilience": {
+      "ability": [
+        "str",
+        "con"
+      ],
+      "max": 30
+    },
+    "boon-of-dimensional-travel": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-energy-resistance": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-exquisite-radiance": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-fate": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-fluid-forms": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-fortitude": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-fortune-s-favor": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-irresistible-offense": {
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "max": 30
+    },
+    "boon-of-looming-shadows": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-misty-escape": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-poison-mastery": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-recovery": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-revelry": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-siberys": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-skill": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-speed": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-spell-recall": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-terror": {
+      "ability": [
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-the-bright-sun": {
+      "ability": [
+        "con",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-the-furious-storm": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-the-night-spirit": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-the-soul-drinker": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "boon-of-truesight": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 30
+    },
+    "charger": {
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "max": 20
+    },
+    "chef-tce": {
+      "ability": [
+        "con",
+        "wis"
+      ],
+      "max": 20
+    },
+    "chef": {
+      "ability": [
+        "con",
+        "wis"
+      ],
+      "max": 20
+    },
+    "cloying-mists": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "cohort-of-chaos": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "cold-caster": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "crossbow-expert": {
+      "ability": [
+        "dex"
+      ],
+      "max": 20
+    },
+    "crusher-tce": {
+      "ability": [
+        "str",
+        "con"
+      ],
+      "max": 20
+    },
+    "crusher": {
+      "ability": [
+        "str",
+        "con"
+      ],
+      "max": 20
+    },
+    "defensive-duelist": {
+      "ability": [
+        "dex"
+      ],
+      "max": 20
+    },
+    "delicious-pain": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "dragon-fear": {
+      "ability": [
+        "str",
+        "con",
+        "cha"
+      ],
+      "max": 20
+    },
+    "dragon-hide": {
+      "ability": [
+        "str",
+        "con",
+        "cha"
+      ],
+      "max": 20
+    },
+    "dragonscarred": {
+      "ability": [
+        "con",
+        "cha"
+      ],
+      "max": 20
+    },
+    "dual-wielder": {
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "max": 20
+    },
+    "durable-phb": {
+      "ability": [
+        "con"
+      ],
+      "max": 20
+    },
+    "durable": {
+      "ability": [
+        "con"
+      ],
+      "max": 20
+    },
+    "dwarven-fortitude": {
+      "ability": [
+        "con"
+      ],
+      "max": 20
+    },
+    "elemental-adept": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "elven-accuracy": {
+      "ability": [
+        "dex",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "ember-of-the-fire-giant": {
+      "ability": [
+        "str",
+        "con",
+        "wis"
+      ],
+      "max": 20
+    },
+    "enclave-magic": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "fade-away": {
+      "ability": [
+        "dex",
+        "int"
+      ],
+      "max": 20
+    },
+    "fairy-trickster": {
+      "ability": [
+        "dex",
+        "cha"
+      ],
+      "max": 20
+    },
+    "fey-teleportation": {
+      "ability": [
+        "int",
+        "cha"
+      ],
+      "max": 20
+    },
+    "fey-touched": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "fey-touched-xphb": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "flames-of-phlegethos": {
+      "ability": [
+        "int",
+        "cha"
+      ],
+      "max": 20
+    },
+    "fury-of-the-frost-giant": {
+      "ability": [
+        "str",
+        "con",
+        "wis"
+      ],
+      "max": 20
+    },
+    "genie-magic": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "gift-of-the-gem-dragon": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "grappler": {
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "max": 20
+    },
+    "great-weapon-master": {
+      "ability": [
+        "str"
+      ],
+      "max": 20
+    },
+    "greater-aberrant-mark": {
+      "ability": [
+        "con"
+      ],
+      "max": 20
+    },
+    "greater-mark-of-detection": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "greater-mark-of-finding": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "greater-mark-of-handling": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "greater-mark-of-healing": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "greater-mark-of-hospitality": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "greater-mark-of-making": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "greater-mark-of-passage": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "greater-mark-of-scribing": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "greater-mark-of-sentinel": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "greater-mark-of-shadow": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "greater-mark-of-storm": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "greater-mark-of-warding": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "guile-of-the-cloud-giant": {
+      "ability": [
+        "str",
+        "con",
+        "cha"
+      ],
+      "max": 20
+    },
+    "gunner": {
+      "ability": [
+        "dex"
+      ],
+      "max": 20
+    },
+    "harper-teamwork": {
+      "ability": [
+        "dex",
+        "cha"
+      ],
+      "max": 20
+    },
+    "heavily-armored-phb": {
+      "ability": [
+        "str"
+      ],
+      "max": 20
+    },
+    "heavily-armored": {
+      "ability": [
+        "con",
+        "str"
+      ],
+      "max": 20
+    },
+    "heavy-armor-master-phb": {
+      "ability": [
+        "str"
+      ],
+      "max": 20
+    },
+    "heavy-armor-master": {
+      "ability": [
+        "con",
+        "str"
+      ],
+      "max": 20
+    },
+    "infernal-constitution": {
+      "ability": [
+        "con"
+      ],
+      "max": 20
+    },
+    "inspiring-leader": {
+      "ability": [
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "keen-mind-phb": {
+      "ability": [
+        "int"
+      ],
+      "max": 20
+    },
+    "keen-mind": {
+      "ability": [
+        "int"
+      ],
+      "max": 20
+    },
+    "keenness-of-the-stone-giant": {
+      "ability": [
+        "str",
+        "con",
+        "wis"
+      ],
+      "max": 20
+    },
+    "knight-of-the-crown": {
+      "ability": [
+        "str",
+        "dex",
+        "con"
+      ],
+      "max": 20
+    },
+    "knight-of-the-rose": {
+      "ability": [
+        "con",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "knight-of-the-sword": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "light-bringer": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "lightly-armored-phb": {
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "max": 20
+    },
+    "lightly-armored": {
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "max": 20
+    },
+    "linguist": {
+      "ability": [
+        "int"
+      ],
+      "max": 20
+    },
+    "lordly-resolve": {
+      "ability": [
+        "str",
+        "cha"
+      ],
+      "max": 20
+    },
+    "love-bites": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "mage-slayer": {
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "max": 20
+    },
+    "martial-weapon-training": {
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "max": 20
+    },
+    "medium-armor-master": {
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "max": 20
+    },
+    "moderately-armored-phb": {
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "max": 20
+    },
+    "moderately-armored": {
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "max": 20
+    },
+    "mounted-combatant": {
+      "ability": [
+        "str",
+        "dex",
+        "wis"
+      ],
+      "max": 20
+    },
+    "mythal-touched": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "observant-phb": {
+      "ability": [
+        "int",
+        "wis"
+      ],
+      "max": 20
+    },
+    "observant": {
+      "ability": [
+        "int",
+        "wis"
+      ],
+      "max": 20
+    },
+    "orcish-fury": {
+      "ability": [
+        "str",
+        "con"
+      ],
+      "max": 20
+    },
+    "order-s-resilience": {
+      "ability": [
+        "str",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "outlands-envoy": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "piercer-tce": {
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "max": 20
+    },
+    "piercer": {
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "max": 20
+    },
+    "poisoner": {
+      "ability": [
+        "dex",
+        "int"
+      ],
+      "max": 20
+    },
+    "polearm-master": {
+      "ability": [
+        "dex",
+        "str"
+      ],
+      "max": 20
+    },
+    "potent-dragonmark": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "purple-dragon-commandant": {
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "max": 20
+    },
+    "putrefy": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "rebuke": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "resilient-phb": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "resilient": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "revenant-blade": {
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "max": 20
+    },
+    "righteous-heritor": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "ritual-caster": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "second-chance": {
+      "ability": [
+        "dex",
+        "con",
+        "cha"
+      ],
+      "max": 20
+    },
+    "sentinel": {
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "max": 20
+    },
+    "shadow-touched": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "shadow-touched-xphb": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "sharpshooter": {
+      "ability": [
+        "dex"
+      ],
+      "max": 20
+    },
+    "shield-master": {
+      "ability": [
+        "str"
+      ],
+      "max": 20
+    },
+    "skill-expert-tce": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "skill-expert": {
+      "ability": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "skulker": {
+      "ability": [
+        "dex"
+      ],
+      "max": 20
+    },
+    "slasher-tce": {
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "max": 20
+    },
+    "slasher": {
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "max": 20
+    },
+    "soul-of-the-storm-giant": {
+      "ability": [
+        "str",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "speedy": {
+      "ability": [
+        "dex",
+        "con"
+      ],
+      "max": 20
+    },
+    "spell-sniper": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "spellfire-adept": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "squat-nimbleness": {
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "max": 20
+    },
+    "street-justice": {
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "max": 20
+    },
+    "tavern-brawler-phb": {
+      "ability": [
+        "str",
+        "con"
+      ],
+      "max": 20
+    },
+    "telekinetic-tce": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "telekinetic": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "telepathic-tce": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "telepathic": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "treacherous-allure": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "vampire-touched": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "vigor-of-the-hill-giant": {
+      "ability": [
+        "str",
+        "con",
+        "wis"
+      ],
+      "max": 20
+    },
+    "war-caster": {
+      "ability": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "max": 20
+    },
+    "weapon-master-phb": {
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "max": 20
+    },
+    "weapon-master": {
+      "ability": [
+        "str",
+        "dex"
+      ],
+      "max": 20
+    },
+    "zhentarim-tactics": {
+      "ability": [
+        "dex",
+        "cha"
+      ],
+      "max": 20
+    }
+  },
+  "options": {
+    "agonizing-blast-phb": {
+      "level": 1
+    },
+    "agonizing-blast": {
+      "level": 2
+    },
+    "armor-of-shadows-phb": {
+      "level": 1
+    },
+    "armor-of-shadows": {
+      "level": 1
+    },
+    "ascendant-step-phb": {
+      "level": 9
+    },
+    "ascendant-step": {
+      "level": 5
+    },
+    "aspect-of-the-moon": {
+      "level": 1
+    },
+    "beast-speech": {
+      "level": 1
+    },
+    "beguiling-influence": {
+      "level": 1
+    },
+    "bewitching-whispers": {
+      "level": 7
+    },
+    "bond-of-the-talisman": {
+      "level": 12
+    },
+    "book-of-ancient-secrets": {
+      "level": 1
+    },
+    "careful-spell-phb": {
+      "level": 1
+    },
+    "careful-spell": {
+      "level": 1
+    },
+    "chains-of-carceri": {
+      "level": 15
+    },
+    "cloak-of-flies": {
+      "level": 5
+    },
+    "devil-s-sight-phb": {
+      "level": 1
+    },
+    "devil-s-sight": {
+      "level": 2
+    },
+    "devouring-blade": {
+      "level": 12,
+      "requires": [
+        "thirsting-blade"
+      ]
+    },
+    "distant-spell-phb": {
+      "level": 1
+    },
+    "distant-spell": {
+      "level": 1
+    },
+    "dreadful-word": {
+      "level": 7
+    },
+    "eldritch-mind-tce": {
+      "level": 1
+    },
+    "eldritch-mind": {
+      "level": 1
+    },
+    "eldritch-sight": {
+      "level": 1
+    },
+    "eldritch-smite-xge": {
+      "level": 5
+    },
+    "eldritch-smite": {
+      "level": 5,
+      "requires": [
+        "pact-of-the-blade"
+      ]
+    },
+    "eldritch-spear-phb": {
+      "level": 1
+    },
+    "eldritch-spear": {
+      "level": 2
+    },
+    "empowered-spell-phb": {
+      "level": 1
+    },
+    "empowered-spell": {
+      "level": 1
+    },
+    "extended-spell-phb": {
+      "level": 1
+    },
+    "extended-spell": {
+      "level": 1
+    },
+    "eyes-of-the-rune-keeper": {
+      "level": 1
+    },
+    "far-scribe": {
+      "level": 5
+    },
+    "fiendish-vigor-phb": {
+      "level": 1
+    },
+    "fiendish-vigor": {
+      "level": 2
+    },
+    "gaze-of-two-minds-phb": {
+      "level": 1
+    },
+    "gaze-of-two-minds": {
+      "level": 5
+    },
+    "ghostly-gaze": {
+      "level": 7
+    },
+    "gift-of-the-depths-xge": {
+      "level": 5
+    },
+    "gift-of-the-depths": {
+      "level": 5
+    },
+    "gift-of-the-ever-living-ones": {
+      "level": 1
+    },
+    "gift-of-the-protectors-tce": {
+      "level": 9
+    },
+    "gift-of-the-protectors": {
+      "level": 9,
+      "requires": [
+        "pact-of-the-tome"
+      ]
+    },
+    "grasp-of-hadar": {
+      "level": 1
+    },
+    "heightened-spell-phb": {
+      "level": 1
+    },
+    "heightened-spell": {
+      "level": 1
+    },
+    "improved-pact-weapon": {
+      "level": 1
+    },
+    "investment-of-the-chain-master-tce": {
+      "level": 1
+    },
+    "investment-of-the-chain-master": {
+      "level": 5,
+      "requires": [
+        "pact-of-the-chain"
+      ]
+    },
+    "lance-of-lethargy": {
+      "level": 1
+    },
+    "lessons-of-the-first-ones": {
+      "level": 2
+    },
+    "lifedrinker-phb": {
+      "level": 12
+    },
+    "lifedrinker": {
+      "level": 9,
+      "requires": [
+        "pact-of-the-blade"
+      ]
+    },
+    "maddening-hex": {
+      "level": 5
+    },
+    "mask-of-many-faces-phb": {
+      "level": 1
+    },
+    "mask-of-many-faces": {
+      "level": 2
+    },
+    "master-of-myriad-forms-phb": {
+      "level": 15
+    },
+    "master-of-myriad-forms": {
+      "level": 5
+    },
+    "minions-of-chaos": {
+      "level": 9
+    },
+    "mire-the-mind": {
+      "level": 5
+    },
+    "misty-visions-phb": {
+      "level": 1
+    },
+    "misty-visions": {
+      "level": 2
+    },
+    "one-with-shadows-phb": {
+      "level": 5
+    },
+    "one-with-shadows": {
+      "level": 5
+    },
+    "otherworldly-leap-phb": {
+      "level": 9
+    },
+    "otherworldly-leap": {
+      "level": 2
+    },
+    "pact-of-the-blade": {
+      "level": 1
+    },
+    "pact-of-the-chain": {
+      "level": 1
+    },
+    "pact-of-the-tome": {
+      "level": 1
+    },
+    "protection-of-the-talisman": {
+      "level": 7
+    },
+    "quickened-spell-phb": {
+      "level": 1
+    },
+    "quickened-spell": {
+      "level": 1
+    },
+    "rebuke-of-the-talisman": {
+      "level": 1
+    },
+    "relentless-hex": {
+      "level": 7
+    },
+    "repelling-blast-phb": {
+      "level": 1
+    },
+    "repelling-blast": {
+      "level": 2
+    },
+    "sculptor-of-flesh": {
+      "level": 7
+    },
+    "seeking-spell-tce": {
+      "level": 1
+    },
+    "seeking-spell": {
+      "level": 1
+    },
+    "shroud-of-shadow": {
+      "level": 15
+    },
+    "sign-of-ill-omen": {
+      "level": 5
+    },
+    "subtle-spell-phb": {
+      "level": 1
+    },
+    "subtle-spell": {
+      "level": 1
+    },
+    "thief-of-five-fates": {
+      "level": 1
+    },
+    "thirsting-blade-phb": {
+      "level": 5
+    },
+    "thirsting-blade": {
+      "level": 5,
+      "requires": [
+        "pact-of-the-blade"
+      ]
+    },
+    "tomb-of-levistus": {
+      "level": 5
+    },
+    "transmuted-spell-tce": {
+      "level": 1
+    },
+    "transmuted-spell": {
+      "level": 1
+    },
+    "trickster-s-escape": {
+      "level": 7
+    },
+    "twinned-spell-phb": {
+      "level": 1
+    },
+    "twinned-spell": {
+      "level": 1
+    },
+    "undying-servitude": {
+      "level": 5
+    },
+    "visions-of-distant-realms-phb": {
+      "level": 15
+    },
+    "visions-of-distant-realms": {
+      "level": 9
+    },
+    "voice-of-the-chain-master": {
+      "level": 1
+    },
+    "whispers-of-the-grave-phb": {
+      "level": 9
+    },
+    "whispers-of-the-grave": {
+      "level": 7
+    },
+    "witch-sight-phb": {
+      "level": 15
+    },
+    "witch-sight": {
+      "level": 15
     }
   }
 }

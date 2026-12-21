@@ -8,12 +8,15 @@ import type { CastingProfile } from '@/features/spellbook/casting';
 import { subclassKey } from '@/features/character/compendiumSync';
 import type { AbilityKey } from '@/features/character/model';
 import type { CreatorData, Pair } from './data';
+import { FEAT_SLOTS, fixedFeatSpellSlugs, type FeatSlot } from './grants';
+import { grantSpells, speciesGrant } from './choices';
 import {
   CUSTOM_BACKGROUND,
   casting,
   customBuilder,
   customEntry,
   emptyCustom,
+  featIds,
   finalScores,
   issues,
   warnings,
@@ -29,6 +32,9 @@ export interface Resolved extends CreatorEntries {
   speciesPair: Pair<SpeciesEntry> | undefined;
   featPair: Pair<FeatEntry> | undefined;
   backgroundFeatPair: Pair<FeatEntry> | undefined;
+  featPairs: Partial<Record<FeatSlot, Pair<FeatEntry>>>;
+  feats: Partial<Record<FeatSlot, { name: string; fixed: string[] }>>;
+  speciesSpells: string[];
   bonusAbilities: AbilityKey[];
   scores: Record<AbilityKey, number | null>;
   profile: CastingProfile | null;
@@ -69,17 +75,54 @@ export function resolve(data: CreatorData, draft: CreatorDraft): Resolved {
       ? customBuilder(customData, data.items)
       : backgroundPair && data.builder.backgrounds[backgroundPair.id],
     builderSpecies: speciesPair && builderSpecies,
+    builderData: data.builder,
   };
   const bonusAbilities = (entries.builderBackground?.abilities ?? []) as AbilityKey[];
   const scores = finalScores(draft, bonusAbilities);
   const profile = casting(entries, draft.level, scores);
+  const featPair = data.originFeats.find((pair) => pair.id === draft.originFeat);
+  const backgroundFeatId = entries.builderBackground?.feat;
+  const featPairs: Partial<Record<FeatSlot, Pair<FeatEntry>>> = {};
+  const backgroundFeat = custom
+    ? customFeat
+    : backgroundFeatId
+      ? data.feats.get(backgroundFeatId)
+      : undefined;
+  if (backgroundFeat) featPairs.background = backgroundFeat;
+  if (featPair) featPairs.origin = featPair;
+  const ids = featIds(draft, entries);
+  for (const slot of ['extra', 'style'] as const) {
+    const pair = ids[slot] ? data.feats.get(ids[slot]!) : undefined;
+    if (pair) featPairs[slot] = pair;
+  }
+  entries.featEntries = Object.fromEntries(
+    Object.entries(featPairs).map(([slot, pair]) => [slot, pair.en]),
+  );
+  const known = new Set(data.spells.map((spell) => spell.id));
+  const feats: Resolved['feats'] = {};
+  for (const slot of FEAT_SLOTS) {
+    const pair = featPairs[slot];
+    if (pair)
+      feats[slot] = {
+        name: pair.local.name,
+        fixed: fixedFeatSpellSlugs(pair.en, draft.level).filter((id) => known.has(id)),
+      };
+  }
+  if (ids.tome) {
+    const option = data.options.find((pair) => pair.id === ids.tome);
+    feats.tome = { name: option?.local.name ?? ids.tome, fixed: [] };
+  }
+  const grant = speciesGrant(entries.builderSpecies, draft.lineage);
   return {
     ...entries,
     clsPair,
     backgroundPair,
     speciesPair,
-    featPair: data.originFeats.find((pair) => pair.id === draft.originFeat),
+    featPair,
     backgroundFeatPair: custom ? customFeat : undefined,
+    featPairs,
+    feats,
+    speciesSpells: [...grantSpells(grant, draft.level), ...(draft.speciesSpells ?? [])],
     bonusAbilities,
     scores,
     profile,

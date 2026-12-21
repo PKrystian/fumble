@@ -54,6 +54,56 @@ describe('random characters', () => {
     }
   });
 
+  it('fills every class feature choice up to level 20', () => {
+    for (let seed = 1; seed <= 40; seed++) {
+      const level = [4, 8, 12, 16, 19, 20][seed % 6]!;
+      const draft = randomDraft(data, { rng: seeded(seed), level, visible: () => true });
+      expect(resolve(data, { ...draft, name: 'Ash' }).issues, `seed ${seed}`).toEqual([]);
+      expect(draft.improvements!.length, `seed ${seed}`).toBeGreaterThan(0);
+    }
+  });
+
+  it('leaves item, feat and option choices empty without data', () => {
+    const empty = {
+      ...data,
+      items: new Map(),
+      feats: new Map(),
+      options: [],
+      classes: data.classes.filter((pair) => pair.id === 'cleric'),
+      backgrounds: data.backgrounds.filter((pair) => pair.id === 'haunted-one'),
+      species: data.species.filter((pair) => pair.id === 'human-mark-of-making'),
+    };
+    const draft = randomDraft(empty, { rng: seeded(7), level: 1, visible: () => true });
+    expect(draft).toMatchObject({
+      extraFeat: '',
+      masteries: [],
+      toolPicks: { species: '', background: '' },
+    });
+    const picks = Array.from({ length: 8 }, (_, seed) =>
+      randomDraft(empty, { rng: seeded(seed + 1), level: 1, visible: () => true }),
+    ).flatMap((each) => Object.values(each.equipmentPicks!));
+    expect(picks).toContain('');
+    const warlock = randomDraft(
+      { ...empty, classes: data.classes.filter((pair) => pair.id === 'warlock') },
+      { rng: seeded(7), level: 5, visible: () => true },
+    );
+    expect(warlock).toMatchObject({ invocations: [], metamagic: [] });
+    const fighter = randomDraft(
+      { ...empty, classes: data.classes.filter((pair) => pair.id === 'fighter') },
+      { rng: seeded(7), level: 1, visible: () => true },
+    );
+    expect(fighter.fightingStyle).toBe('');
+  });
+
+  it('names Pact of the Tome without its option data', () => {
+    expect(
+      resolve(
+        { ...data, options: [] },
+        { ...emptyDraft(), invocations: ['pact-of-the-tome'] },
+      ).feats.tome,
+    ).toEqual({ name: 'pact-of-the-tome', fixed: [] });
+  });
+
   it('respects hidden spells and empty data', () => {
     const wizard = data.classes.find((pair) => pair.id === 'wizard')!;
     const only = { ...data, classes: [wizard] };

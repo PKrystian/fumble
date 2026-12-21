@@ -462,9 +462,31 @@ function BookSpellRow({
         {t('character.sheet.spellsTab.prep')}
       </label>
       <ConcentrationChip spell={spell} character={character} update={update} />
+      <SpellOrigin spell={spell} />
       <SpellLink spell={spell} />
       <RemoveButton onClick={onRemove} name={spell.name} />
     </div>
+  );
+}
+
+function SpellOrigin({ spell }: { spell: KnownSpell }) {
+  const { t } = useT();
+  if (!spell.extra && !spell.ability) return null;
+  return (
+    <>
+      {spell.extra && spell.source && (
+        <span className="badge">
+          {t('character.sheet.spellsTab.grantedBy', { source: spell.source })}
+        </span>
+      )}
+      {spell.ability && (
+        <span className="badge">
+          {t('character.sheet.spellsTab.castsWith', {
+            ability: t(`character.sheet.abilities.${spell.ability}`),
+          })}
+        </span>
+      )}
+    </>
   );
 }
 
@@ -514,6 +536,7 @@ function ManualSpellRow({
           {t('character.sheet.spellsTab.prep')}
         </label>
         <ConcentrationChip spell={spell} character={character} update={update} />
+        <SpellOrigin spell={spell} />
         <SpellLink spell={spell} />
         <RemoveButton onClick={onRemove} name={spell.name} />
       </div>
