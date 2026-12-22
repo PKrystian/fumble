@@ -4,6 +4,15 @@ All notable user-facing changes will be recorded here.
 
 This project follows Semantic Versioning.
 
+## 1.92.0 - 2026-12-21
+
+- The character creator now asks for every choice a 2024 character makes at the chosen level. A new Class features step covers feats or Ability Score Improvements at levels 4, 8, 12, 16, and 19 (with feat prerequisites and the ability increase of the feat), Weapon Mastery, Fighting Style, Expertise, Eldritch Invocations, and Metamagic. Clerics and Druids choose their Divine or Primal Order, and Thaumaturge and Magician add their extra cantrip.
+- Dragonborn choose their draconic ancestry, Goliaths their giant ancestry, and Shifters, Kobolds, Aasimar, Aetherborn, Faeries, Kithkin, and Custom Lineage their variant. Species from older books, such as the Player's Handbook High Elf, Drow, or Rock Gnome, now have their size, spells, cantrip choice, languages, tools, and weapons. Lineage spells from levels 3 and 5 are added at those levels.
+- Feats that grant spells or proficiencies ask for them: Magic Initiate and Aberrant Dragonmark ask for their spells, Skilled, Crafter, Musician, Harper Agent, and Purple Dragon Rook for their skills, tools, or instruments, and Dragonmarks and other feats add the spells they always grant. Spells from species and feats ask for their spellcasting ability, and the sheet shows where each one comes from.
+- Backgrounds ask for their tool, gaming set, or instrument, Dark Gift backgrounds ask for the second feat, and Genie Touched gets Magic Initiate. Equipment asks which holy symbol, focus, instrument, or weapon to take, and 51 backgrounds that lost some or all of their starting equipment now get every item and coin.
+- Rogues get one extra language and Rangers two more from level 2. Wizards fill their whole spellbook, not only their prepared spells.
+- Spells from species and feats are extra spells in a linked spellbook and no longer count toward the class limits. Spellbooks have an Extra cantrips field for class features, filled in from the character.
+
 ## 1.91.5 - 2026-12-19
 
 - Sidebar improvements: the content edition and language lists open beside their button instead of being cut off, and the list of Compendium entries can be hidden on tablets and computers to give more space to the entry details. The choice is remembered and the list comes back with Show list.

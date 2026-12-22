@@ -58,6 +58,45 @@ describe('character data', () => {
     };
     expect(readCharacter(linked)).toEqual(linked);
     expect(readCharacter({ ...current, spellbookId: 3 })).toBeNull();
+    const granted = {
+      ...current,
+      spells: [
+        { id: 'a', name: 'Light', level: 0, prepared: true, extra: true, ability: 'wis' },
+      ],
+      features: [
+        {
+          id: 'f',
+          name: 'Primal Order: Warden',
+          source: 'Druid',
+          notes: '',
+          grants: {
+            cantrips: 1,
+            skillAbility: { ability: 'wis', skills: ['nature'] },
+            armor: ['medium'],
+            weapons: ['martial'],
+            weaponNames: ['Longsword'],
+            tools: ['Dice Set'],
+          },
+        },
+      ],
+    };
+    expect(readCharacter(granted)).toEqual(granted);
+    const feature = granted.features[0]!;
+    for (const grants of [
+      { cantrips: 9 },
+      { cantrips: 1.5 },
+      { armor: ['robes'] },
+      { weapons: ['exotic'] },
+      { skillAbility: { ability: 'luck', skills: [] } },
+      { tools: [3] },
+      { weaponNames: 'Longsword' },
+    ])
+      expect(
+        readCharacter({ ...granted, features: [{ ...feature, grants }] }),
+      ).toBeNull();
+    expect(
+      readCharacter({ ...granted, spells: [{ ...granted.spells[0], extra: 'yes' }] }),
+    ).toBeNull();
     expect(readCharacter({ id: ' ' })).toBeNull();
     expect(readCharacter(null)).toBeNull();
     expect(readCharacter([])).toBeNull();

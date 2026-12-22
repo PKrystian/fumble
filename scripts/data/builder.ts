@@ -28,6 +28,16 @@ export function writeBuilder(inputDir: string, sourceCommit: string): void {
       'backgrounds.json',
     ).background,
     races: readDataFile<{ race: Record<string, unknown>[] }>(inputDir, 'races.json').race,
+    subraces:
+      readDataFile<{ subrace?: Record<string, unknown>[] }>(inputDir, 'races.json')
+        .subrace ?? [],
+    featData: readDataFile<{ feat: Record<string, unknown>[] }>(inputDir, 'feats.json')
+      .feat,
+    optionData: readDataFile<{ optionalfeature: Record<string, unknown>[] }>(
+      inputDir,
+      'optionalfeatures.json',
+    ).optionalfeature,
+    options: generated('optionalfeatures'),
     items: generated('items'),
     feats: generated('feats'),
     spells: generated('spells'),

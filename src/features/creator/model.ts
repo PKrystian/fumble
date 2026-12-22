@@ -18,6 +18,7 @@ import {
   abilityModifier,
   createCharacter,
   parseArmorType,
+  SKILLS,
   type AbilityKey,
   type Character,
   type FeatureItem,
@@ -27,6 +28,39 @@ import {
 } from '@/features/character/model';
 import { dieSize, hitPointGain } from '@/features/planner/model';
 import { castingProfile, type CastingProfile } from '@/features/spellbook/casting';
+import type { FeatEntry } from '@/data/compendium/types';
+import type { BuilderData, EquipmentChoice, ToolChoice } from '@/data/transform/builder';
+import {
+  ASI_FEAT,
+  classChoices,
+  equipmentKey,
+  FEAT_LANGUAGES,
+  FEAT_PROFICIENCIES,
+  featAbilities,
+  featCastingChoice,
+  grantAbilities,
+  grantSpells,
+  improvementCount,
+  SPELL_ABILITIES,
+  SPELL_SOURCES,
+  speciesGrant,
+  type Improvement,
+  type SpellSource,
+} from './choices';
+import {
+  classOrders,
+  emptyPick,
+  FEAT_SLOTS,
+  featChoice,
+  fixedList,
+  ORDER_GRANTS,
+  orderCantrips,
+  pickComplete,
+  type FeatSlot,
+  type FeatSpellChoice,
+  type FeatSpellPick,
+  type OrderId,
+} from './grants';
 import {
   assignValue,
   canRaise,
@@ -50,6 +84,7 @@ export const STEPS = [
   'species',
   'abilities',
   'equipment',
+  'features',
   'spells',
   'details',
 ] as const;
@@ -93,7 +128,65 @@ export const LINEAGE_KEYS: Readonly<Record<string, string>> = {
   Abyssal: 'abyssal',
   Chthonic: 'chthonic',
   Infernal: 'infernal',
+  'Forest Gnome': 'forestGnome',
+  'Rock Gnome': 'rockGnome',
+  Black: 'black',
+  Blue: 'blue',
+  Brass: 'brass',
+  Bronze: 'bronze',
+  Copper: 'copper',
+  Gold: 'gold',
+  Green: 'green',
+  Red: 'red',
+  Silver: 'silver',
+  White: 'white',
+  Amethyst: 'amethyst',
+  Crystal: 'crystal',
+  Emerald: 'emerald',
+  Sapphire: 'sapphire',
+  Topaz: 'topaz',
+  Acid: 'acid',
+  Lightning: 'lightning',
+  Fire: 'fire',
+  Poison: 'poison',
+  Cold: 'cold',
+  Force: 'force',
+  Radiant: 'radiant',
+  Psychic: 'psychic',
+  Thunder: 'thunder',
+  Necrotic: 'necrotic',
+  'Cloud Giant': 'cloudGiant',
+  'Fire Giant': 'fireGiant',
+  'Frost Giant': 'frostGiant',
+  'Hill Giant': 'hillGiant',
+  'Stone Giant': 'stoneGiant',
+  'Storm Giant': 'stormGiant',
+  Beasthide: 'beasthide',
+  Longtooth: 'longtooth',
+  Swiftstride: 'swiftstride',
+  Wildhunt: 'wildhunt',
+  Craftiness: 'craftiness',
+  Defiance: 'defiance',
+  'Draconic Sorcery': 'draconicSorcery',
+  'Necrotic Shroud': 'necroticShroud',
+  'Radiant Consumption': 'radiantConsumption',
+  'Radiant Soul': 'radiantSoul',
+  Aetherborn: 'aetherborn',
+  'Gifted Aetherborn': 'giftedAetherborn',
+  Lorwyn: 'lorwyn',
+  Shadowmoor: 'shadowmoor',
+  Darkvision: 'darkvision',
+  'Skill Proficiency': 'skillProficiency',
 };
+
+export function lineageLabel(name: string, label: (key: string) => string): string {
+  if (LINEAGE_KEYS[name]) return label(LINEAGE_KEYS[name]!);
+  return name
+    .split(' / ')
+    .map((part) => (LINEAGE_KEYS[part] ? label(LINEAGE_KEYS[part]!) : part))
+    .join(' / ');
+}
+export const CLASS_EXTRA_LANGUAGES: Readonly<Record<string, number>> = { Rogue: 1 };
 export const CLASS_LANGUAGES: Readonly<Record<string, string>> = {
   Druid: 'druidic',
   Rogue: 'thieves-cant',
@@ -143,7 +236,25 @@ export interface CreatorDraft {
   spells: string[];
   name: string;
   custom?: CustomBackground;
+  order?: string;
+  featSpells?: Partial<Record<FeatSlot, FeatSpellPick>>;
+  speciesSpells?: string[];
+  spellAbilities?: Partial<Record<SpellSource, AbilityKey>>;
+  toolPicks?: Partial<Record<ToolSlot, string>>;
+  equipmentPicks?: Record<string, string>;
+  featPicks?: Partial<Record<FeatSlot, string[]>>;
+  extraFeat?: string;
+  bookSpells?: string[];
+  improvements?: Improvement[];
+  masteries?: string[];
+  fightingStyle?: string;
+  expertise?: string[];
+  invocations?: string[];
+  metamagic?: string[];
 }
+
+export type ToolSlot = 'background' | 'species';
+export const TOOL_SLOTS: readonly ToolSlot[] = ['background', 'species'];
 
 export interface CreatorEntries {
   cls?: ClassEntry | undefined;
@@ -153,6 +264,8 @@ export interface CreatorEntries {
   builderClass?: BuilderClass | undefined;
   builderBackground?: BuilderBackground | undefined;
   builderSpecies?: BuilderSpecies | undefined;
+  builderData?: Pick<BuilderData, 'feats' | 'options'> | undefined;
+  featEntries?: Partial<Record<FeatSlot, FeatEntry>> | undefined;
 }
 
 export type Issue =
@@ -173,6 +286,13 @@ export type Issue =
   | 'languages'
   | 'cantrips'
   | 'spells'
+  | 'order'
+  | 'featSpells'
+  | 'speciesChoices'
+  | 'backgroundChoices'
+  | 'equipmentChoices'
+  | 'features'
+  | 'bookSpells'
   | 'name';
 
 export const ISSUE_STEP: Readonly<Record<Issue, Step>> = {
@@ -193,6 +313,13 @@ export const ISSUE_STEP: Readonly<Record<Issue, Step>> = {
   languages: 'equipment',
   cantrips: 'spells',
   spells: 'spells',
+  order: 'class',
+  featSpells: 'spells',
+  speciesChoices: 'species',
+  backgroundChoices: 'background',
+  equipmentChoices: 'equipment',
+  features: 'features',
+  bookSpells: 'spells',
   name: 'details',
 };
 
@@ -355,12 +482,22 @@ export function finalScores(
 ): Record<AbilityKey, number | null> {
   const base = baseScores(draft);
   const bonus = bonusScores(draft, abilities);
-  return Object.fromEntries(
+  const scores = Object.fromEntries(
     ABILITY_KEYS.map((key) => {
       const value = base[key];
       return [key, value === null ? null : Math.min(ABILITY_CAP, value + bonus[key])];
     }),
   ) as Record<AbilityKey, number | null>;
+  for (const improvement of draft.improvements ?? [])
+    for (const key of improvement.abilities) {
+      const value = scores[key];
+      if (value !== null)
+        scores[key] = Math.max(
+          value,
+          Math.min(improvement.max ?? ABILITY_CAP, value + 1),
+        );
+    }
+  return scores;
 }
 
 export function bonusComplete(draft: CreatorDraft, abilities: AbilityKey[]): boolean {
@@ -436,6 +573,196 @@ export function casting(
   return castingProfile(entries.cls, entries.subclass, level, modifier, '2024');
 }
 
+export function classCantrips(
+  profile: CastingProfile | null,
+  draft: Pick<CreatorDraft, 'order'>,
+): number {
+  return profile ? profile.cantrips + orderCantrips(draft.order) : 0;
+}
+
+export function featIds(
+  draft: Partial<
+    Pick<CreatorDraft, 'originFeat' | 'extraFeat' | 'fightingStyle' | 'invocations'>
+  >,
+  entries: Pick<CreatorEntries, 'builderBackground'>,
+): Partial<Record<FeatSlot, string>> {
+  const ids: Partial<Record<FeatSlot, string>> = {};
+  if (entries.builderBackground?.feat) ids.background = entries.builderBackground.feat;
+  if (draft.originFeat) ids.origin = draft.originFeat;
+  if (draft.extraFeat && entries.builderBackground?.featCategories?.length)
+    ids.extra = draft.extraFeat;
+  if (draft.fightingStyle) ids.style = draft.fightingStyle;
+  if (draft.invocations?.includes('pact-of-the-tome')) ids.tome = 'pact-of-the-tome';
+  return ids;
+}
+
+export function languageRules(
+  draft: Pick<CreatorDraft, 'level'> &
+    Partial<
+      Pick<CreatorDraft, 'originFeat' | 'extraFeat' | 'fightingStyle' | 'invocations'>
+    >,
+  entries: CreatorEntries,
+): { granted: string[]; picks: number } {
+  const classLanguage = entries.cls
+    ? CLASS_LANGUAGES[englishName(entries.cls)]
+    : undefined;
+  const species = (entries.builderSpecies?.languages ?? []).filter(
+    (id) => id !== 'common',
+  );
+  const featLanguages = Object.values(featIds(draft, entries)).flatMap(
+    (id) => FEAT_LANGUAGES[id] ?? [],
+  );
+  const before = ['common', ...(classLanguage ? [classLanguage] : []), ...species];
+  const duplicate = featLanguages.filter((id) => before.includes(id)).length;
+  const granted = [...new Set([...before, ...featLanguages])];
+  const extra =
+    (entries.cls ? (CLASS_EXTRA_LANGUAGES[englishName(entries.cls)] ?? 0) : 0) +
+    classChoices(entries.cls, draft.level).languages;
+  return {
+    granted,
+    picks: Math.max(0, LANGUAGE_COUNT - species.length) + extra + duplicate,
+  };
+}
+
+export function speciesTools(entries: CreatorEntries): ToolChoice | undefined {
+  return entries.builderSpecies?.tool;
+}
+
+export function bookSpellCount(profile: CastingProfile | null): number {
+  return profile?.spellbookSize
+    ? Math.max(0, profile.spellbookSize - preparedLimit(profile))
+    : 0;
+}
+
+function featChoicesComplete(
+  draft: CreatorDraft,
+  entries: CreatorEntries,
+  slots: readonly FeatSlot[],
+): boolean {
+  const ids = featIds(draft, entries);
+  return slots.every((slot) => {
+    const id = ids[slot];
+    if (!id) return true;
+    const rule = FEAT_PROFICIENCIES[id];
+    if (rule && (draft.featPicks?.[slot]?.length ?? 0) !== rule.count) return false;
+    const source = slot as SpellSource;
+    if (
+      (SPELL_SOURCES as readonly string[]).includes(slot) &&
+      featCastingChoice(entries.featEntries?.[slot]) &&
+      !SPELL_ABILITIES.includes(draft.spellAbilities?.[source] as AbilityKey)
+    )
+      return false;
+    return true;
+  });
+}
+
+function improvementsComplete(draft: CreatorDraft, entries: CreatorEntries): boolean {
+  const levels = classChoices(entries.cls, draft.level).improvements;
+  const list = draft.improvements ?? [];
+  const data = entries.builderData ?? {};
+  if (list.length !== levels.length) return false;
+  return list.every(
+    (item, index) =>
+      item.level === levels[index] &&
+      Boolean(item.feat) &&
+      item.abilities.length === improvementCount(item.feat, data) &&
+      item.abilities.every((key) =>
+        featAbilities(data, item.feat)?.ability.includes(key),
+      ),
+  );
+}
+
+function featuresComplete(draft: CreatorDraft, entries: CreatorEntries): boolean {
+  const rules = classChoices(entries.cls, draft.level);
+  const proficient = new Set([
+    ...(entries.builderBackground?.skills ?? []),
+    ...draft.classSkills,
+    ...draft.speciesSkills,
+    ...Object.values(draft.featPicks ?? {}).flat(),
+  ]);
+  const expertise = draft.expertise ?? [];
+  return (
+    improvementsComplete(draft, entries) &&
+    (draft.masteries?.length ?? 0) === rules.masteries &&
+    (rules.styles.length ? Boolean(draft.fightingStyle) : !draft.fightingStyle) &&
+    expertise.length === rules.expertise &&
+    expertise.every(
+      (id) =>
+        proficient.has(id) && (!rules.expertiseFrom || rules.expertiseFrom.includes(id)),
+    ) &&
+    (draft.invocations?.length ?? 0) === rules.invocations &&
+    (draft.metamagic?.length ?? 0) === rules.metamagic
+  );
+}
+
+export function featPick(
+  draft: Pick<CreatorDraft, 'featSpells'>,
+  slot: FeatSlot,
+  choice: FeatSpellChoice,
+  label = '',
+): FeatSpellPick {
+  return draft.featSpells?.[slot] ?? emptyPick(fixedList(choice, label) ?? '');
+}
+
+function featSpellsComplete(
+  draft: CreatorDraft,
+  entries: Pick<CreatorEntries, 'builderBackground'>,
+): boolean {
+  const feats = featIds(draft, entries);
+  const label = entries.builderBackground?.featLabel;
+  const lists: Partial<Record<FeatSlot, string>> = {};
+  for (const slot of FEAT_SLOTS) {
+    const choice = featChoice(feats[slot]);
+    if (!choice) continue;
+    const pick = draft.featSpells?.[slot];
+    const fixed = slot === 'background' ? fixedList(choice, label) : null;
+    if (!pickComplete(choice, pick) || (fixed && pick!.list !== fixed)) return false;
+    lists[slot] = pick!.list;
+  }
+  return !(
+    feats.background === feats.origin &&
+    lists.background &&
+    lists.background === lists.origin
+  );
+}
+
+export function equipmentChoiceSlots(
+  draft: CreatorDraft,
+  entries: CreatorEntries,
+): Array<{ key: string; choice: EquipmentChoice; quantity: number; name: string }> {
+  const slots: Array<{
+    key: string;
+    choice: EquipmentChoice;
+    quantity: number;
+    name: string;
+  }> = [];
+  const sources = [
+    ['class', entries.builderClass, draft.classEquipment],
+    ['background', entries.builderBackground, draft.backgroundEquipment],
+  ] as const;
+  for (const [source, builder, key] of sources) {
+    const option = builder?.equipment.find((item) => item.key === key);
+    option?.items.forEach((item, index) => {
+      if (!item.choice) return;
+      if (source === 'background' && item.choice === entries.builderBackground?.tool)
+        return;
+      slots.push({
+        key: equipmentKey(source, index),
+        choice: item.choice,
+        quantity: item.quantity,
+        name: item.name,
+      });
+    });
+  }
+  return slots;
+}
+
+function equipmentComplete(draft: CreatorDraft, entries: CreatorEntries): boolean {
+  return equipmentChoiceSlots(draft, entries).every((slot) =>
+    Boolean(draft.equipmentPicks?.[slot.key]),
+  );
+}
+
 export function preparedLimit(profile: CastingProfile | null): number {
   return profile && profile.maxSpellLevel > 0 ? profile.limit : 0;
 }
@@ -449,7 +776,9 @@ export function maxHitPoints(hitDie: string, con: number, level: number): number
 }
 
 export function sizeOptions(entries: CreatorEntries): Size[] {
-  return speciesSizes(entries.species?.size ?? '');
+  const own = speciesSizes(entries.species?.size ?? '');
+  if (own.length) return own;
+  return SIZES.filter((size) => entries.builderSpecies?.sizes?.includes(size));
 }
 
 export const PRIMARY_MINIMUM = 13;
@@ -534,7 +863,25 @@ export function issues(draft: CreatorDraft, entries: CreatorEntries): Issue[] {
     if (entries.builderSpecies?.originFeat && !draft.originFeat) list.push('originFeat');
     const skills = entries.builderSpecies?.skills;
     if (skills && draft.speciesSkills.length !== skills.count) list.push('speciesSkills');
+    const grant = speciesGrant(entries.builderSpecies, draft.lineage);
+    const abilities = grantAbilities(grant);
+    if (
+      (grant?.spellChoice &&
+        (draft.speciesSpells?.length ?? 0) !== grant.spellChoice.count) ||
+      (abilities.length > 1 &&
+        !abilities.includes(draft.spellAbilities?.species as AbilityKey)) ||
+      (speciesTools(entries) && !draft.toolPicks?.species) ||
+      !featChoicesComplete(draft, entries, ['origin'])
+    )
+      list.push('speciesChoices');
   }
+  if (
+    entries.background &&
+    ((entries.builderBackground?.tool && !draft.toolPicks?.background) ||
+      (entries.builderBackground?.featCategories?.length && !draft.extraFeat) ||
+      !featChoicesComplete(draft, entries, ['background', 'extra']))
+  )
+    list.push('backgroundChoices');
   if (ABILITY_KEYS.some((key) => scores[key] === null)) list.push('abilities');
   const classSkills = entries.builderClass?.skills;
   if (classSkills && draft.classSkills.length !== classSkills.count)
@@ -551,9 +898,21 @@ export function issues(draft: CreatorDraft, entries: CreatorEntries): Issue[] {
     )
   )
     list.push('backgroundEquipment');
-  if (draft.languages.length !== LANGUAGE_COUNT) list.push('languages');
-  if (profile && draft.cantrips.length !== profile.cantrips) list.push('cantrips');
+  if (draft.languages.length !== languageRules(draft, entries).picks)
+    list.push('languages');
+  if (!equipmentComplete(draft, entries)) list.push('equipmentChoices');
+  if (entries.cls && !featuresComplete(draft, entries)) list.push('features');
+  const orders = classOrders(entries.cls);
+  if (orders.length && !orders.includes(draft.order as OrderId)) list.push('order');
+  if (profile && draft.cantrips.length !== classCantrips(profile, draft))
+    list.push('cantrips');
+  if (!featSpellsComplete(draft, entries)) list.push('featSpells');
   if (draft.spells.length !== preparedLimit(profile)) list.push('spells');
+  if (
+    (draft.bookSpells ?? []).filter((id) => !draft.spells.includes(id)).length !==
+    bookSpellCount(profile)
+  )
+    list.push('bookSpells');
   if (!draft.name.trim()) list.push('name');
   return list;
 }
@@ -570,7 +929,15 @@ export interface BuildContext extends CreatorEntries {
   backgroundFeatName?: string;
   backgroundFeatNotes?: string;
   names: { cls: string; species: string };
+  feats?: Partial<Record<FeatSlot, { name: string; fixed: string[] }>>;
+  featInfo?: ReadonlyMap<string, { name: string; notes: string }>;
+  optionInfo?: ReadonlyMap<string, { name: string; notes: string }>;
   labels: {
+    mastery?: string;
+    improvement?: string;
+    proficiencies?: string;
+    order?: string;
+    orderNames?: Readonly<Record<OrderId, string>>;
     lineage: string;
     lineageNames: Readonly<Record<string, string>>;
     size: string;
@@ -583,9 +950,11 @@ export function inventoryFor(
   option: BuilderEquipment | undefined,
   items: ReadonlyMap<string, ItemEntry>,
   makeId: () => string,
+  pick: (index: number) => string | undefined = () => undefined,
 ): InventoryItem[] {
-  return (option?.items ?? []).map((part) => {
-    const entry = part.id ? items.get(part.id) : undefined;
+  return (option?.items ?? []).map((part, index) => {
+    const id = part.choice ? pick(index) : part.id;
+    const entry = id ? items.get(id) : undefined;
     const armorType = entry ? parseArmorType(entry.type) : undefined;
     const baseAc = entry ? Number.parseInt(entry.ac, 10) : NaN;
     return {
@@ -693,39 +1062,162 @@ export function buildCharacter(
       notes: context.originFeatNotes,
       featId: draft.originFeat,
     });
-  const known = (ids: string[], source: string): KnownSpell[] =>
+  const order = classOrders(context.cls).find((id) => id === draft.order);
+  if (order)
+    features.push({
+      id: makeId(),
+      name: `${context.labels.order ?? ''}: ${context.labels.orderNames?.[order] ?? order}`,
+      source: context.names.cls,
+      notes: '',
+      grants: structuredClone(ORDER_GRANTS[order]),
+    });
+  const seen = new Set<string>();
+  const known = (
+    ids: string[],
+    source: string,
+    extra = false,
+    ability?: AbilityKey,
+    prepared = true,
+  ): KnownSpell[] =>
     ids.flatMap((id) => {
       const spell = context.spellNames.get(id);
-      return spell
-        ? [
-            {
-              id: makeId(),
-              name: spell.name,
-              level: spell.level,
-              prepared: true,
-              source,
-              spellId: id,
-              ...(spell.concentration ? { concentration: true } : {}),
-            },
-          ]
-        : [];
+      if (!spell || seen.has(id)) return [];
+      seen.add(id);
+      return [
+        {
+          id: makeId(),
+          name: spell.name,
+          level: spell.level,
+          prepared,
+          source,
+          spellId: id,
+          ...(spell.concentration ? { concentration: true } : {}),
+          ...(extra ? { extra: true } : {}),
+          ...(ability ? { ability } : {}),
+        },
+      ];
+    });
+  const feats = featIds(draft, context);
+  const featSpells = () =>
+    FEAT_SLOTS.flatMap((slot) => {
+      const feat = context.feats?.[slot];
+      if (!feats[slot] || !feat) return [];
+      const choice = featChoice(feats[slot]);
+      const pick = draft.featSpells?.[slot];
+      const picked = choice && pick ? [...pick.cantrips, ...pick.spells] : [];
+      const ability = (SPELL_SOURCES as readonly string[]).includes(slot)
+        ? draft.spellAbilities?.[slot as SpellSource]
+        : undefined;
+      return known([...picked, ...feat.fixed], feat.name, true, ability);
     });
   const className = context.names.cls;
-  const speciesSpells = lineage ? lineage.spells : (context.builderSpecies?.spells ?? []);
-  const classLanguage = context.cls
-    ? CLASS_LANGUAGES[englishName(context.cls)]
-    : undefined;
-  const languages = [
-    'common',
-    ...draft.languages,
-    ...(classLanguage ? [classLanguage] : []),
-  ].map((id) => context.languageNames.get(id) ?? id);
+  const grant = speciesGrant(context.builderSpecies, draft.lineage);
+  const grantAbility = grantAbilities(grant);
+  const speciesAbility =
+    grantAbility.length === 1 ? grantAbility[0] : draft.spellAbilities?.species;
+  const speciesSpells = [
+    ...grantSpells(grant, draft.level),
+    ...(draft.speciesSpells ?? []),
+  ];
+  const languageRule = languageRules(draft, context);
+  const languages = [...languageRule.granted, ...draft.languages].map(
+    (id) => context.languageNames.get(id) ?? titleWords(id),
+  );
+  const featPicks = Object.values(draft.featPicks ?? {}).flat();
+  const skillIds = new Set<string>(SKILLS.map((skill) => skill.id));
   const skills = [
     ...new Set([
       ...(context.builderBackground?.skills ?? []),
       ...draft.classSkills,
       ...draft.speciesSkills,
+      ...featPicks.filter((id) => skillIds.has(id)),
     ]),
+  ];
+  const itemName = (id: string) => context.items.get(id)?.name ?? titleWords(id);
+  const toolNames = [
+    ...TOOL_SLOTS.flatMap((slot) => draft.toolPicks?.[slot] ?? []),
+    ...featPicks.filter((id) => !skillIds.has(id)),
+  ].map(itemName);
+  const speciesProficiencies = [...(context.builderSpecies?.tools ?? [])];
+  const weaponNames = context.builderSpecies?.weapons ?? [];
+  if (toolNames.length || speciesProficiencies.length || weaponNames.length)
+    features.push({
+      id: makeId(),
+      name: context.labels.proficiencies ?? speciesName,
+      source: speciesName,
+      notes: [...toolNames, ...speciesProficiencies, ...weaponNames].join(', '),
+      grants: {
+        ...(toolNames.length || speciesProficiencies.length
+          ? { tools: [...speciesProficiencies, ...toolNames] }
+          : {}),
+        ...(weaponNames.length ? { weaponNames: [...weaponNames] } : {}),
+      },
+    });
+  const info = (map: BuildContext['featInfo'], id: string) =>
+    map?.get(id) ?? { name: titleWords(id), notes: '' };
+  if (draft.extraFeat && context.builderBackground?.featCategories?.length) {
+    const feat = info(context.featInfo, draft.extraFeat);
+    features.push({
+      id: makeId(),
+      name: feat.name,
+      source: context.background?.name ?? '',
+      notes: feat.notes,
+      featId: draft.extraFeat,
+    });
+  }
+  if (draft.fightingStyle) {
+    const feat = info(context.featInfo, draft.fightingStyle);
+    features.push({
+      id: makeId(),
+      name: feat.name,
+      source: context.names.cls,
+      notes: feat.notes,
+      featId: draft.fightingStyle,
+    });
+  }
+  if (draft.masteries?.length)
+    features.push({
+      id: makeId(),
+      name: `${context.labels.mastery ?? 'Weapon Mastery'}: ${draft.masteries.map(itemName).join(', ')}`,
+      source: context.names.cls,
+      notes: '',
+    });
+  for (const id of [...(draft.invocations ?? []), ...(draft.metamagic ?? [])]) {
+    const option = info(context.optionInfo, id);
+    features.push({
+      id: makeId(),
+      name: option.name,
+      source: context.names.cls,
+      notes: option.notes,
+    });
+  }
+  for (const improvement of draft.improvements ?? []) {
+    if (!improvement.feat) continue;
+    const feat =
+      improvement.feat === ASI_FEAT
+        ? {
+            name: context.labels.improvement ?? 'Ability Score Improvement',
+            notes: '',
+          }
+        : info(context.featInfo, improvement.feat);
+    features.push({
+      id: makeId(),
+      name: feat.name,
+      source: `${context.names.cls} ${improvement.level}`,
+      notes: [
+        feat.notes,
+        improvement.abilities.map((key) => `+1 ${key.toUpperCase()}`).join(', '),
+      ]
+        .filter(Boolean)
+        .join('\n'),
+      ...(improvement.feat === ASI_FEAT ? {} : { featId: improvement.feat }),
+    });
+  }
+  const spells = [
+    ...known(speciesSpells, speciesName, true, speciesAbility),
+    ...known([...draft.cantrips, ...draft.spells], className),
+    ...known(draft.bookSpells ?? [], className, false, undefined, false),
+    ...featSpells(),
   ];
   const base = createCharacter(draft.name.trim());
   return {
@@ -739,23 +1231,31 @@ export function buildCharacter(
     ...(custom ? { toolProficiencies: custom.tool.trim() } : {}),
     abilities: scores,
     skillProficiencies: skills,
+    skillExpertise: (draft.expertise ?? []).filter((id) => skills.includes(id)),
+    languages: [...new Set(languages)].join(', '),
     hp: { current: hp, max: hp, temp: 0 },
-    spellcastingAbility: profile?.ability ?? null,
+    spellcastingAbility:
+      profile?.ability ?? spells.find((spell) => spell.ability)?.ability ?? null,
     spellSlots: slotsFor(profile),
-    spells: [
-      ...known(speciesSpells, speciesName),
-      ...known([...draft.cantrips, ...draft.spells], className),
-    ],
+    spells,
     currency: {
       ...base.currency,
       gp: (classOption?.gp ?? 0) + (backgroundOption?.gp ?? 0),
     },
     inventory: [
-      ...inventoryFor(classOption, context.items, makeId),
-      ...inventoryFor(backgroundOption, context.items, makeId),
+      ...inventoryFor(
+        classOption,
+        context.items,
+        makeId,
+        (index) => draft.equipmentPicks?.[equipmentKey('class', index)],
+      ),
+      ...inventoryFor(backgroundOption, context.items, makeId, (index) =>
+        backgroundOption?.items[index]?.choice === context.builderBackground?.tool
+          ? draft.toolPicks?.background
+          : draft.equipmentPicks?.[equipmentKey('background', index)],
+      ),
     ],
     features,
-    languages: [...new Set(languages)].join(', '),
     createdAt: now,
     updatedAt: now,
   };
@@ -821,7 +1321,74 @@ export function isCreatorDraft(value: unknown): value is CreatorDraft {
     strings(value.cantrips) &&
     strings(value.spells, 60) &&
     text(value.name, NAME_LIMIT) &&
-    (value.custom === undefined || isCustomBackground(value.custom))
+    (value.custom === undefined || isCustomBackground(value.custom)) &&
+    (value.order === undefined || text(value.order)) &&
+    (value.featSpells === undefined || featSpellsValid(value.featSpells)) &&
+    optionalStrings(value.speciesSpells, 4) &&
+    keyed(value.spellAbilities, SPELL_SOURCES, (item) =>
+      ABILITY_KEYS.includes(item as AbilityKey),
+    ) &&
+    keyed(value.toolPicks, TOOL_SLOTS, (item) => text(item)) &&
+    (value.equipmentPicks === undefined ||
+      (record(value.equipmentPicks) &&
+        Object.keys(value.equipmentPicks).length <= 40 &&
+        Object.entries(value.equipmentPicks).every(
+          ([key, item]) => text(key) && text(item),
+        ))) &&
+    keyed(value.featPicks, FEAT_SLOTS, (item) => strings(item, 6)) &&
+    (value.extraFeat === undefined || text(value.extraFeat)) &&
+    optionalStrings(value.bookSpells, 60) &&
+    (value.improvements === undefined ||
+      (Array.isArray(value.improvements) &&
+        value.improvements.length <= 10 &&
+        value.improvements.every(
+          (item) =>
+            record(item) &&
+            whole(item.level, 1, 20) &&
+            text(item.feat) &&
+            Array.isArray(item.abilities) &&
+            item.abilities.length <= 2 &&
+            item.abilities.every((key) => ABILITY_KEYS.includes(key as AbilityKey)) &&
+            (item.max === undefined || whole(item.max, 1, 30)),
+        ))) &&
+    optionalStrings(value.masteries, 10) &&
+    (value.fightingStyle === undefined || text(value.fightingStyle)) &&
+    optionalStrings(value.expertise, 10) &&
+    optionalStrings(value.invocations, 12) &&
+    optionalStrings(value.metamagic, 10)
+  );
+}
+
+function optionalStrings(value: unknown, limit: number): boolean {
+  return value === undefined || strings(value, limit);
+}
+
+function keyed(
+  value: unknown,
+  keys: readonly string[],
+  valid: (item: unknown) => boolean,
+): boolean {
+  return (
+    value === undefined ||
+    (record(value) &&
+      Object.entries(value).every(
+        ([key, item]) => keys.includes(key) && (item === undefined || valid(item)),
+      ))
+  );
+}
+
+function featSpellsValid(value: unknown): boolean {
+  return (
+    record(value) &&
+    Object.entries(value).every(
+      ([slot, pick]) =>
+        (FEAT_SLOTS as readonly string[]).includes(slot) &&
+        (pick === undefined ||
+          (record(pick) &&
+            text(pick.list) &&
+            strings(pick.cantrips, 4) &&
+            strings(pick.spells, 4))),
+    )
   );
 }
 
@@ -850,4 +1417,8 @@ export function isCreatorBackup(
     record(value.state) &&
     isCreatorDraft(value.state.draft)
   );
+}
+
+function titleWords(id: string): string {
+  return id.replace(/-/g, ' ').replace(/(^|\s)\w/g, (letter) => letter.toUpperCase());
 }

@@ -366,6 +366,26 @@ describe('SheetTabs', () => {
     expect(screen.getByText(/These entries update/)).toBeInTheDocument();
   });
 
+  it('shows where species and feat spells come from', () => {
+    const character = createCharacter('Hero');
+    character.spells = [
+      {
+        id: 'species-light',
+        name: 'Dancing Lights',
+        level: 0,
+        prepared: true,
+        source: 'Elf',
+        extra: true,
+        ability: 'cha',
+      },
+      { id: 'plain', name: 'Plain', level: 1, prepared: false },
+    ];
+    mount(character, '/character/x?tab=spells');
+    expect(screen.getByText('Granted by Elf')).toBeInTheDocument();
+    expect(screen.getByText('Cast with Charisma')).toBeInTheDocument();
+    expect(screen.getAllByText(/Cast with/)).toHaveLength(1);
+  });
+
   it('manages spellcasting, slots, concentration and spells', async () => {
     const character = createCharacter('Hero');
     character.spells = [

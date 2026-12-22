@@ -4,17 +4,49 @@ import { onSpellList } from '@/features/spellbook/casting';
 import { rollNames, type NameSet } from '@/features/generators/names';
 import type { CreatorData } from './data';
 import {
+  classOrders,
+  FEAT_SLOTS,
+  featChoice,
+  featSpellOptions,
+  fixedList,
+} from './grants';
+import {
   abilitiesIn,
+  bookSpellCount,
+  classCantrips,
+  equipmentChoiceSlots,
+  featIds,
+  finalScores,
+  languageRules,
+  speciesTools,
   emptyDraft,
   englishName,
-  LANGUAGE_COUNT,
   preparedLimit,
+  SIZES,
   speciesSizes,
   STANDARD_LANGUAGES,
   suggestedArray,
   type CreatorDraft,
 } from './model';
 import { repeatableFeat, resolve } from './resolve';
+import type { ClassEntry } from '@/data/compendium/types';
+import type { EquipmentChoice } from '@/data/transform/builder';
+import {
+  ASI_FEAT,
+  choiceItems,
+  classChoices,
+  FEAT_PROFICIENCIES,
+  featCastingChoice,
+  featProficiencyOptions,
+  grantAbilities,
+  masteryWeapons,
+  optionList,
+  SPELL_ABILITIES,
+  SPELL_SOURCES,
+  speciesGrant,
+  speciesSpellOptions,
+  type SpellSource,
+} from './choices';
 
 export type Rng = () => number;
 
@@ -77,7 +109,10 @@ export function randomDraft(data: CreatorData, options: RandomOptions): CreatorD
   draft.backgroundEquipment = pick(builderBackground.equipment, rng)?.key ?? '';
 
   draft.speciesId = species.id;
-  const sizes = speciesSizes(species.en.size);
+  const own = speciesSizes(species.en.size);
+  const sizes = own.length
+    ? own
+    : SIZES.filter((size) => builderSpecies?.sizes?.includes(size));
   draft.size = sizes.length > 1 ? pick(sizes, rng)! : null;
   draft.lineage = pick(builderSpecies?.lineages ?? [], rng)?.name ?? '';
   const fromBackground = builderBackground.skills;
@@ -104,13 +139,52 @@ export function randomDraft(data: CreatorData, options: RandomOptions): CreatorD
       rng,
     );
   draft.classEquipment = pick(builderClass.equipment, rng)?.key ?? '';
-  draft.languages = sample(STANDARD_LANGUAGES, LANGUAGE_COUNT, rng);
 
-  const { profile, subclass: chosen } = resolve(data, draft);
+  const orders = classOrders(cls.en);
+  if (orders.length) draft.order = pick(orders, rng)!;
+
+  fillChoices(data, draft, options, priorities, cls.en);
+
+  const { profile, subclass: chosen, ...resolved } = resolve(data, draft);
+  const taken = new Set([
+    ...resolved.speciesSpells,
+    ...FEAT_SLOTS.flatMap((slot) => resolved.feats[slot]?.fixed ?? []),
+  ]);
+  const feats = featIds(draft, resolved);
+  for (const slot of FEAT_SLOTS) {
+    const choice = featChoice(feats[slot]);
+    if (!choice) continue;
+    const fixed =
+      slot === 'background'
+        ? fixedList(choice, resolved.builderBackground?.featLabel)
+        : null;
+    const used = draft.featSpells?.background?.list;
+    const list =
+      fixed ??
+      pick(
+        choice.lists.filter(
+          (name) => !(feats.background === feats.origin && name === used),
+        ),
+        rng,
+      )!;
+    const spellIds = (level: 0 | 1) =>
+      featSpellOptions(data.spells, list, level)
+        .filter((spell) => options.visible(spell.id) && !taken.has(spell.id))
+        .map((spell) => spell.id);
+    const chosenPick = {
+      list,
+      cantrips: sample(spellIds(0), choice.cantrips, rng),
+      spells: sample(spellIds(1), choice.spells, rng),
+    };
+    for (const id of [...chosenPick.cantrips, ...chosenPick.spells]) taken.add(id);
+    draft.featSpells = { ...draft.featSpells, [slot]: chosenPick };
+  }
+
   if (profile) {
     const list = data.spells.filter(
       (spell) =>
         options.visible(spell.id) &&
+        !taken.has(spell.id) &&
         spell.level <= profile.maxSpellLevel &&
         onSpellList(
           spell,
@@ -122,7 +196,7 @@ export function randomDraft(data: CreatorData, options: RandomOptions): CreatorD
     );
     draft.cantrips = sample(
       list.filter((spell) => spell.level === 0).map((spell) => spell.id),
-      profile.cantrips,
+      classCantrips(profile, draft),
       rng,
     );
     draft.spells = sample(
@@ -130,8 +204,161 @@ export function randomDraft(data: CreatorData, options: RandomOptions): CreatorD
       preparedLimit(profile),
       rng,
     );
+    draft.bookSpells = sample(
+      list
+        .filter((spell) => spell.level > 0 && !draft.spells.includes(spell.id))
+        .map((spell) => spell.id),
+      bookSpellCount(profile),
+      rng,
+    );
   }
   return draft;
+}
+
+function fillChoices(
+  data: CreatorData,
+  draft: CreatorDraft,
+  options: RandomOptions,
+  priorities: AbilityKey[],
+  cls: ClassEntry,
+): void {
+  const { rng } = options;
+  const items = [...data.items.values()];
+  const itemPick = (choice: EquipmentChoice) => pick(choiceItems(choice, items), rng)?.id;
+  let state = resolve(data, draft);
+  const grant = speciesGrant(state.builderSpecies, draft.lineage);
+  if (grant?.spellChoice)
+    draft.speciesSpells = sample(
+      speciesSpellOptions(data.spells, grant)
+        .filter((spell) => options.visible(spell.id))
+        .map((spell) => spell.id),
+      grant.spellChoice.count,
+      rng,
+    );
+  const abilities = grantAbilities(grant);
+  const spellAbilities: CreatorDraft['spellAbilities'] = {};
+  if (abilities.length > 1) spellAbilities.species = pick(abilities, rng)!;
+  const toolPicks: CreatorDraft['toolPicks'] = {};
+  const speciesTool = speciesTools(state);
+  if (speciesTool) toolPicks.species = itemPick(speciesTool) ?? '';
+  const backgroundTool = state.builderBackground?.tool;
+  if (backgroundTool) toolPicks.background = itemPick(backgroundTool) ?? '';
+  draft.toolPicks = toolPicks;
+  const categories = state.builderBackground?.featCategories ?? [];
+  if (categories.length)
+    draft.extraFeat =
+      pick(
+        [...data.feats.values()].filter((pair) =>
+          categories.some((category) => category === pair.en.category),
+        ),
+        rng,
+      )?.id ?? '';
+
+  const rules = classChoices(state.cls, draft.level);
+  draft.masteries = sample(
+    masteryWeapons(cls, items).map((item) => item.id),
+    rules.masteries,
+    rng,
+  );
+  if (rules.styles.length)
+    draft.fightingStyle =
+      pick(
+        [...data.feats.values()].filter((pair) =>
+          rules.styles.some((style) => style === pair.en.category),
+        ),
+        rng,
+      )?.id ?? '';
+  draft.improvements = [];
+  for (const level of rules.improvements) {
+    const scores = finalScores(draft, state.bonusAbilities);
+    const full = (key: AbilityKey) => Number(Number(scores[key]) > 18);
+    const first = [...priorities].sort((a, b) => full(a) - full(b))[0]!;
+    draft.improvements.push({
+      level,
+      feat: ASI_FEAT,
+      abilities: [first, first],
+      max: 20,
+    });
+  }
+  const invocations: string[] = [];
+  const optionEntries = data.options.map((pair) => pair.en);
+  while (invocations.length < rules.invocations) {
+    const next = pick(
+      optionList(
+        optionEntries,
+        'Eldritch Invocation',
+        draft.level,
+        data.builder,
+        invocations,
+      )
+        .map((entry) => entry.id)
+        .filter((id) => !invocations.includes(id) && options.visible(id)),
+      rng,
+    );
+    if (!next) break;
+    invocations.push(next);
+  }
+  draft.invocations = invocations;
+  draft.metamagic = sample(
+    optionList(optionEntries, 'Metamagic', draft.level, data.builder, []).map(
+      (entry) => entry.id,
+    ),
+    rules.metamagic,
+    rng,
+  );
+
+  state = resolve(data, draft);
+  const ids = featIds(draft, state);
+  const known = new Set([
+    ...state.builderBackground!.skills,
+    ...draft.classSkills,
+    ...draft.speciesSkills,
+  ]);
+  const featPicks: CreatorDraft['featPicks'] = {};
+  for (const slot of FEAT_SLOTS) {
+    const id = ids[slot];
+    if (!id) continue;
+    const rule = FEAT_PROFICIENCIES[id];
+    if (rule) {
+      const picked = sample(
+        featProficiencyOptions(rule, items)
+          .map((option) => option.id)
+          .filter((option) => !known.has(option)),
+        rule.count,
+        rng,
+      );
+      for (const option of picked) known.add(option);
+      featPicks[slot] = picked;
+    }
+    if (
+      (SPELL_SOURCES as readonly string[]).includes(slot) &&
+      featCastingChoice(state.featPairs[slot]?.en)
+    )
+      spellAbilities[slot as SpellSource] = pick(SPELL_ABILITIES, rng)!;
+  }
+  draft.featPicks = featPicks;
+  draft.spellAbilities = spellAbilities;
+  const skillIds = new Set(SKILLS.map((skill) => skill.id));
+  draft.expertise = sample(
+    [...known].filter(
+      (id) =>
+        skillIds.has(id) && (!rules.expertiseFrom || rules.expertiseFrom.includes(id)),
+    ),
+    rules.expertise,
+    rng,
+  );
+  draft.equipmentPicks = Object.fromEntries(
+    equipmentChoiceSlots(draft, state).map((slot) => [
+      slot.key,
+      itemPick(slot.choice) ?? '',
+    ]),
+  );
+  const languages = languageRules(draft, state);
+  draft.languages = sample(
+    STANDARD_LANGUAGES.filter((id) => !languages.granted.includes(id)),
+    languages.picks,
+    rng,
+  );
 }
 
 export function randomName(sets: NameSet[], species: string, rng: Rng): string {

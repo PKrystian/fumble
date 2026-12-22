@@ -42,6 +42,9 @@ export const PREMADES: Premade[] = [
     'explore',
     { str: 15, dex: 13, con: 14, int: 8, wis: 12, cha: 10 },
     {
+      lineage: 'Stone Giant',
+      toolPicks: { background: 'dice-set' },
+      masteries: ['greataxe', 'handaxe'],
       classId: 'barbarian',
       backgroundId: 'soldier',
       speciesId: 'goliath',
@@ -60,6 +63,8 @@ export const PREMADES: Premade[] = [
     'talk',
     { str: 8, dex: 14, con: 13, int: 10, wis: 12, cha: 15 },
     {
+      spellAbilities: { background: 'cha', species: 'cha' },
+      equipmentPicks: { 'class:2': 'lute', 'background:2': 'amulet' },
       classId: 'bard',
       backgroundId: 'acolyte',
       speciesId: 'tiefling',
@@ -73,6 +78,13 @@ export const PREMADES: Premade[] = [
       languages: ['elvish', 'halfling'],
       cantrips: ['vicious-mockery', 'minor-illusion'],
       spells: ['healing-word', 'dissonant-whispers', 'charm-person', 'faerie-fire'],
+      featSpells: {
+        background: {
+          list: 'Cleric',
+          cantrips: ['guidance', 'spare-the-dying'],
+          spells: ['sanctuary'],
+        },
+      },
     },
   ),
   premade(
@@ -82,6 +94,8 @@ export const PREMADES: Premade[] = [
     'lore',
     { str: 13, dex: 10, con: 14, int: 8, wis: 15, cha: 12 },
     {
+      spellAbilities: { background: 'wis' },
+      equipmentPicks: { 'class:3': 'emblem', 'background:2': 'amulet' },
       classId: 'cleric',
       backgroundId: 'acolyte',
       speciesId: 'dwarf',
@@ -93,6 +107,14 @@ export const PREMADES: Premade[] = [
       languages: ['dwarvish', 'giant'],
       cantrips: ['sacred-flame', 'guidance', 'light'],
       spells: ['bless', 'cure-wounds', 'guiding-bolt', 'healing-word'],
+      order: 'protector',
+      featSpells: {
+        background: {
+          list: 'Cleric',
+          cantrips: ['thaumaturgy', 'spare-the-dying'],
+          spells: ['sanctuary'],
+        },
+      },
     },
   ),
   premade(
@@ -102,6 +124,8 @@ export const PREMADES: Premade[] = [
     'explore',
     { str: 8, dex: 13, con: 14, int: 12, wis: 15, cha: 10 },
     {
+      spellAbilities: { background: 'wis', species: 'wis' },
+      equipmentPicks: { 'class:3': 'sprig-of-mistletoe' },
       classId: 'druid',
       backgroundId: 'sage',
       speciesId: 'elf-xphb',
@@ -115,6 +139,14 @@ export const PREMADES: Premade[] = [
       languages: ['elvish', 'gnomish'],
       cantrips: ['produce-flame', 'guidance'],
       spells: ['entangle', 'healing-word', 'goodberry', 'thunderwave'],
+      order: 'warden',
+      featSpells: {
+        background: {
+          list: 'Wizard',
+          cantrips: ['mage-hand', 'prestidigitation'],
+          spells: ['find-familiar'],
+        },
+      },
     },
   ),
   premade(
@@ -124,6 +156,9 @@ export const PREMADES: Premade[] = [
     'explore',
     { str: 15, dex: 13, con: 14, int: 8, wis: 12, cha: 10 },
     {
+      toolPicks: { background: 'dice-set' },
+      fightingStyle: 'great-weapon-fighting',
+      masteries: ['greatsword', 'handaxe', 'longbow'],
       classId: 'fighter',
       backgroundId: 'soldier',
       speciesId: 'orc',
@@ -142,6 +177,7 @@ export const PREMADES: Premade[] = [
     'explore',
     { str: 10, dex: 15, con: 13, int: 8, wis: 14, cha: 12 },
     {
+      featPicks: { origin: ['athletics', 'history', 'religion'] },
       classId: 'monk',
       backgroundId: 'criminal',
       speciesId: 'human',
@@ -163,6 +199,10 @@ export const PREMADES: Premade[] = [
     'talk',
     { str: 15, dex: 10, con: 13, int: 8, wis: 12, cha: 14 },
     {
+      lineage: 'Gold / Fire',
+      toolPicks: { background: 'dice-set' },
+      equipmentPicks: { 'class:4': 'emblem' },
+      masteries: ['longsword', 'javelin'],
       classId: 'paladin',
       backgroundId: 'soldier',
       speciesId: 'dragonborn',
@@ -182,6 +222,8 @@ export const PREMADES: Premade[] = [
     'explore',
     { str: 10, dex: 15, con: 13, int: 8, wis: 14, cha: 12 },
     {
+      spellAbilities: { species: 'wis' },
+      masteries: ['longbow', 'shortsword'],
       classId: 'ranger',
       backgroundId: 'criminal',
       speciesId: 'elf-xphb',
@@ -203,6 +245,8 @@ export const PREMADES: Premade[] = [
     'talk',
     { str: 8, dex: 15, con: 13, int: 14, wis: 10, cha: 12 },
     {
+      masteries: ['dagger', 'shortbow'],
+      expertise: ['stealth', 'perception'],
       classId: 'rogue',
       backgroundId: 'criminal',
       speciesId: 'halfling',
@@ -211,7 +255,7 @@ export const PREMADES: Premade[] = [
       classSkills: ['acrobatics', 'perception', 'deception', 'investigation'],
       classEquipment: 'A',
       backgroundEquipment: 'A',
-      languages: ['halfling', 'goblin'],
+      languages: ['halfling', 'goblin', 'elvish'],
     },
   ),
   premade(
@@ -221,6 +265,9 @@ export const PREMADES: Premade[] = [
     'talk',
     { str: 8, dex: 13, con: 14, int: 10, wis: 12, cha: 15 },
     {
+      lineage: 'Red / Fire',
+      spellAbilities: { background: 'cha' },
+      equipmentPicks: { 'background:2': 'amulet' },
       classId: 'sorcerer',
       backgroundId: 'acolyte',
       speciesId: 'dragonborn',
@@ -232,6 +279,13 @@ export const PREMADES: Premade[] = [
       languages: ['draconic', 'elvish'],
       cantrips: ['fire-bolt', 'light', 'mage-hand', 'prestidigitation'],
       spells: ['magic-missile', 'shield'],
+      featSpells: {
+        background: {
+          list: 'Cleric',
+          cantrips: ['guidance', 'sacred-flame'],
+          spells: ['bless'],
+        },
+      },
     },
   ),
   premade(
@@ -241,6 +295,9 @@ export const PREMADES: Premade[] = [
     'talk',
     { str: 8, dex: 14, con: 13, int: 12, wis: 10, cha: 15 },
     {
+      spellAbilities: { background: 'cha', species: 'cha' },
+      equipmentPicks: { 'background:2': 'amulet' },
+      invocations: ['eldritch-mind'],
       classId: 'warlock',
       backgroundId: 'acolyte',
       speciesId: 'elf-xphb',
@@ -254,6 +311,13 @@ export const PREMADES: Premade[] = [
       languages: ['elvish', 'goblin'],
       cantrips: ['eldritch-blast', 'minor-illusion'],
       spells: ['hex', 'hellish-rebuke'],
+      featSpells: {
+        background: {
+          list: 'Cleric',
+          cantrips: ['guidance', 'spare-the-dying'],
+          spells: ['healing-word'],
+        },
+      },
     },
   ),
   premade(
@@ -263,6 +327,8 @@ export const PREMADES: Premade[] = [
     'lore',
     { str: 8, dex: 14, con: 13, int: 15, wis: 12, cha: 10 },
     {
+      spellAbilities: { background: 'int' },
+      bookSpells: ['mage-armor', 'feather-fall'],
       classId: 'wizard',
       backgroundId: 'sage',
       speciesId: 'human',
@@ -277,6 +343,13 @@ export const PREMADES: Premade[] = [
       languages: ['elvish', 'draconic'],
       cantrips: ['fire-bolt', 'mage-hand', 'light'],
       spells: ['magic-missile', 'shield', 'sleep', 'detect-magic'],
+      featSpells: {
+        background: {
+          list: 'Wizard',
+          cantrips: ['minor-illusion', 'ray-of-frost'],
+          spells: ['find-familiar'],
+        },
+      },
     },
   ),
 ];

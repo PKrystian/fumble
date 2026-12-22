@@ -7,7 +7,13 @@ import type {
   SpellbookSettings,
 } from '@/features/spellbook/model';
 import { useSpellbookStore } from '@/features/spellbook/store';
-import { abilityModifier, classLevel, type Character, type KnownSpell } from './model';
+import {
+  abilityModifier,
+  classLevel,
+  grantedCantrips,
+  type Character,
+  type KnownSpell,
+} from './model';
 
 export type SpellLookup = ReadonlyMap<string, SpellEntry>;
 
@@ -38,6 +44,8 @@ export function linkedSpellRows(
         prepared: spell.prepared,
         spellId: spell.id,
         bookSpell: true,
+        ...(spell.classId === '' ? { extra: true } : {}),
+        ...(spell.source ? { source: spell.source } : {}),
         ...(concentration === undefined ? {} : { concentration }),
       };
     });
@@ -68,6 +76,9 @@ export function linkSpellbook(character: Character, bookId: string): Partial<Cha
   const store = useSpellbookStore.getState();
   const book = store.data.books.find((item) => item.id === bookId);
   if (!book) return {};
+  const bonusCantrips = grantedCantrips(character.features);
+  if (bonusCantrips && !book.bonusCantrips)
+    store.updateSettings(bookId, { ...book, bonusCantrips });
   for (const spell of character.spells) {
     if (spell.auto || spell.bookSpell || !spell.spellId) continue;
     store.addSpell(bookId, {
@@ -75,7 +86,8 @@ export function linkSpellbook(character: Character, bookId: string): Partial<Cha
       name: spell.name,
       level: spell.level,
       prepared: spell.prepared,
-      classId: book.classId,
+      classId: spell.extra ? '' : book.classId,
+      ...(spell.extra && spell.source ? { source: spell.source.slice(0, 200) } : {}),
     });
   }
   return {
@@ -121,6 +133,7 @@ export function spellbookSettings(
     level: extra.level,
     modifier,
   }));
+  const bonusCantrips = grantedCantrips(character.features);
   return {
     name: character.name.trim().slice(0, 80) || character.className,
     edition: sourceEdition(main.source) === '2014' ? '2014' : '2024',
@@ -128,6 +141,7 @@ export function spellbookSettings(
     subclass: character.subclass,
     level: classLevel(character),
     modifier,
+    ...(bonusCantrips ? { bonusCantrips } : {}),
     multiclass,
   };
 }

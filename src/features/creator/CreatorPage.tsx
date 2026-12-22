@@ -15,6 +15,7 @@ import {
   formatModifier,
 } from '@/features/character/model';
 import { useCharacterStore } from '@/features/character/store';
+import { classOrders, FEAT_SLOTS, ORDER_IDS, orderTitle, type OrderId } from './grants';
 import { DataStatusNotice } from '@/features/generators/DataStatus';
 import { useLocalizedData } from '@/features/generators/useLocalizedData';
 import { confirmDialog } from '@/features/ui/confirmStore';
@@ -25,6 +26,7 @@ import { useNavigate } from '@/i18n/pathUtils';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
 import { AbilitiesStep, EquipmentStep, NameField, SpellsStep } from './BuildSteps';
+import { FeaturesStep } from './ChoiceSteps';
 import { useActiveProfile } from '@/features/campaign/store';
 import {
   campaignCreatorData,
@@ -36,7 +38,8 @@ import { useHomebrewStore } from '@/features/homebrew/store';
 import {
   buildCharacter,
   ISSUE_STEP,
-  LINEAGE_KEYS,
+  languageRules,
+  lineageLabel,
   maxHitPoints,
   STEPS,
   type CreatorDraft,
@@ -88,6 +91,8 @@ function Review({
               level: draft.level,
             }),
             resolved.subclass?.name,
+            classOrders(resolved.cls).includes(draft.order as OrderId) &&
+              t(`creator.orders.${draft.order as OrderId}`),
           ]
             .filter(Boolean)
             .join(', ')
@@ -100,9 +105,7 @@ function Review({
         speciesPair?.local.name ?? '-',
         draft.size && t(`creator.sizes.${draft.size}`),
         draft.lineage &&
-          (LINEAGE_KEYS[draft.lineage]
-            ? t(`creator.lineages.${LINEAGE_KEYS[draft.lineage]!}`)
-            : draft.lineage),
+          lineageLabel(draft.lineage, (key) => t(`creator.lineages.${key}` as never)),
         resolved.featPair?.local.name,
       ]
         .filter(Boolean)
@@ -115,7 +118,9 @@ function Review({
     ],
     [
       t('creator.equipment.languages'),
-      ['common', ...draft.languages].map((id) => data.languages.get(id)!).join(', '),
+      [...languageRules(draft, resolved).granted, ...draft.languages]
+        .map((id) => data.languages.get(id)!)
+        .join(', '),
     ],
   ];
   if (profile)
@@ -127,11 +132,24 @@ function Review({
         attack: formatModifier(profile.attackBonus),
       }),
     ]);
-  if (draft.cantrips.length || draft.spells.length)
-    rows.push([
-      t('creator.steps.spells'),
-      [...draft.cantrips, ...draft.spells].map(spellName).join(', '),
-    ]);
+  const featSpells = FEAT_SLOTS.flatMap((slot) => {
+    const pick = draft.featSpells?.[slot];
+    return [
+      ...(pick && resolved.feats[slot] ? [...pick.cantrips, ...pick.spells] : []),
+      ...(resolved.feats[slot]?.fixed ?? []),
+    ];
+  });
+  const allSpells = [
+    ...new Set([
+      ...draft.cantrips,
+      ...draft.spells,
+      ...(draft.bookSpells ?? []),
+      ...featSpells,
+      ...resolved.speciesSpells,
+    ]),
+  ].filter((id) => data.spells.some((spell) => spell.id === id));
+  if (allSpells.length)
+    rows.push([t('creator.steps.spells'), allSpells.map(spellName).join(', ')]);
   return (
     <StepSection
       title={t('creator.steps.details')}
@@ -306,12 +324,31 @@ export function CreatorPage() {
         cls: resolved!.clsPair!.local.name,
         species: resolved!.speciesPair!.local.name,
       },
+      featInfo: new Map(
+        [...data!.feats.values()].map(({ id, local }) => [
+          id,
+          { name: local.name, notes: entriesToPlainText(local.entries) },
+        ]),
+      ),
+      optionInfo: new Map(
+        data!.options.map(({ id, local }) => [
+          id,
+          { name: local.name, notes: entriesToPlainText(local.entries) },
+        ]),
+      ),
       labels: {
+        mastery: t('creator.features.masteryFeature'),
+        improvement: t('creator.features.asi'),
+        proficiencies: t('creator.choices.proficiencies'),
+        order: t(`creator.orders.${orderTitle(classOrders(resolved!.cls))}`),
+        orderNames: Object.fromEntries(
+          ORDER_IDS.map((id) => [id, t(`creator.orders.${id}`)]),
+        ) as Record<OrderId, string>,
         lineage: t('creator.species.lineage'),
         lineageNames: Object.fromEntries(
-          Object.entries(LINEAGE_KEYS).map(([name, key]) => [
+          (resolved!.builderSpecies?.lineages ?? []).map(({ name }) => [
             name,
-            t(`creator.lineages.${key}`),
+            lineageLabel(name, (key) => t(`creator.lineages.${key}` as never)),
           ]),
         ),
         size: t('creator.species.size'),
@@ -450,6 +487,8 @@ function StepBody({
       return <AbilitiesStep draft={draft} resolved={resolved} />;
     case 'equipment':
       return <EquipmentStep data={data} draft={draft} resolved={resolved} />;
+    case 'features':
+      return <FeaturesStep data={data} draft={draft} resolved={resolved} />;
     case 'spells':
       return <SpellsStep data={data} draft={draft} resolved={resolved} />;
     case 'details':

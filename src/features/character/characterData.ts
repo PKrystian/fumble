@@ -13,6 +13,9 @@ import {
   EFFECT_NAME_MAX,
   EFFECT_ROLLS,
   EFFECT_TARGETS,
+  GRANT_ARMOR,
+  GRANT_WEAPONS,
+  MAX_GRANTED_CANTRIPS,
   WEAPON_ABILITIES,
   LEGACY_SYNC,
   RESOURCE_RESETS,
@@ -64,6 +67,19 @@ const shape =
 
 const ability = oneOf(...ABILITY_KEYS);
 const named = { id: text, name: text, notes: text };
+const featureGrants: Check = shape({
+  cantrips: optional(
+    (value) =>
+      Number.isInteger(value) &&
+      (value as number) >= 0 &&
+      (value as number) <= MAX_GRANTED_CANTRIPS,
+  ),
+  skillAbility: optional(shape({ ability, skills: list(text) })),
+  armor: optional(list(oneOf(...GRANT_ARMOR))),
+  weapons: optional(list(oneOf(...GRANT_WEAPONS))),
+  weaponNames: optional(list(text)),
+  tools: optional(list(text)),
+});
 
 const inventoryItem: Check = shape({
   ...named,
@@ -190,6 +206,8 @@ const characterFields: Record<string, Check> = {
       spellId: optional(text),
       concentration: optional(boolean),
       bookSpell: optional(boolean),
+      extra: optional(boolean),
+      ability: optional(ability),
     }),
   ),
   spellbookId: optional(text),
@@ -207,6 +225,7 @@ const characterFields: Record<string, Check> = {
       featId: optional(text),
       boonId: optional(text),
       optionId: optional(text),
+      grants: optional(featureGrants),
     }),
   ),
   weaponProficiencies: text,

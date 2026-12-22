@@ -615,6 +615,123 @@ describe('multiclass dialog', () => {
       }),
     );
   });
+
+  it('sets extra cantrips from class features for each class', () => {
+    const submit = mountDialog(settings(entry('druid', 1), [entry('cleric', 1)]));
+    const row = screen.getByRole('group', { name: 'Class 2' });
+    const fields = screen.getAllByLabelText('Extra cantrips');
+    expect(fields).toHaveLength(2);
+    fireEvent.change(fields[0]!, { target: { value: '1' } });
+    fireEvent.change(within(row).getByLabelText('Extra cantrips'), {
+      target: { value: '2' },
+    });
+    expect(
+      screen.getAllByText('From class features, such as Magician or Thaumaturge.'),
+    ).toHaveLength(2);
+    fireEvent.click(screen.getByRole('button', { name: 'Go' }));
+    expect(submit).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        bonusCantrips: 1,
+        multiclass: [{ ...entry('cleric', 1), bonusCantrips: 2 }],
+      }),
+    );
+    fireEvent.change(screen.getAllByLabelText('Extra cantrips')[0]!, {
+      target: { value: '0' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Go' }));
+    expect(submit.mock.lastCall![0]).not.toHaveProperty('bonusCantrips');
+  });
+});
+
+describe('extra cantrips and extra spells', () => {
+  it('validates extra cantrips and spell sources', () => {
+    const book = createSpellbook(settings(entry('druid', 1)));
+    expect(isSpellbook({ ...book, bonusCantrips: 2 })).toBe(true);
+    expect(
+      isSpellbook({
+        ...book,
+        spells: [
+          {
+            id: 'light',
+            name: 'Light',
+            level: 0,
+            prepared: true,
+            classId: '',
+            source: 'Aasimar',
+          },
+        ],
+      }),
+    ).toBe(true);
+    for (const broken of [
+      { ...book, bonusCantrips: 6 },
+      { ...book, bonusCantrips: -1 },
+      { ...book, multiclass: [{ ...entry('cleric', 1), bonusCantrips: 1.5 }] },
+      {
+        ...book,
+        spells: [
+          {
+            id: 'light',
+            name: 'Light',
+            level: 0,
+            prepared: true,
+            classId: '',
+            source: 3,
+          },
+        ],
+      },
+    ])
+      expect(isSpellbook(broken)).toBe(false);
+  });
+
+  it('raises the cantrip limit of the class that has the bonus', () => {
+    const context = bookContext(catalog, {
+      ...settings({ ...entry('druid', 1), bonusCantrips: 1 }, [entry('cleric', 1)]),
+    });
+    expect(context.classes.map((item) => item.profile?.cantrips)).toEqual([3, 3]);
+    expect(bookContext(catalog, settings(entry('druid', 1))).profile?.cantrips).toBe(2);
+    expect(
+      bookContext(catalog, settings({ ...entry('missing', 1), bonusCantrips: 1 }))
+        .profile,
+    ).toBeNull();
+  });
+
+  it('counts extra spells apart from the class and names their source', async () => {
+    const book = seed(
+      createSpellbook(settings({ ...entry('druid', 1), bonusCantrips: 1 }), [
+        {
+          id: 'druidcraft',
+          name: 'Druidcraft',
+          level: 0,
+          prepared: true,
+          classId: 'druid',
+        },
+        { id: 'guidance', name: 'Guidance', level: 0, prepared: true, classId: 'druid' },
+        {
+          id: 'shillelagh',
+          name: 'Shillelagh',
+          level: 0,
+          prepared: true,
+          classId: 'druid',
+        },
+        {
+          id: 'thaumaturgy',
+          name: 'Thaumaturgy',
+          level: 0,
+          prepared: true,
+          classId: '',
+          source: 'Tiefling',
+        },
+      ]),
+    );
+    mountPage(book.id);
+    const cantrips = (
+      await screen.findByText('Cantrips', { selector: '.stat-tile-label' })
+    ).parentElement!;
+    expect(cantrips).toHaveTextContent('3 / 3');
+    expect(cantrips).not.toHaveTextContent(/over/i);
+    const row = screen.getByRole('link', { name: 'Thaumaturgy' }).closest('li')!;
+    expect(within(row).getByText('Extra spell: Tiefling')).toBeInTheDocument();
+  });
 });
 
 describe('add to spellbook from the Compendium', () => {

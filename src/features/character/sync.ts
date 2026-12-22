@@ -137,6 +137,7 @@ export function useSheetSync(
           [
             'light',
             'medium',
+            'heavy',
             'shields',
             'simple',
             'martial',

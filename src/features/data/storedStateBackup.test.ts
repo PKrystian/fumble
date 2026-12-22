@@ -190,6 +190,100 @@ describe('stored tool data and full backups', () => {
     expect(() => validateBackupEntry(key, JSON.parse(serialize()))).not.toThrow();
   });
 
+  it('accepts the creator choices, extra cantrips and granted features in backups', () => {
+    const hero = createCharacter('Mira');
+    hero.features = [
+      {
+        id: 'f',
+        name: 'Primal Order: Magician',
+        source: 'Druid',
+        notes: '',
+        grants: {
+          cantrips: 1,
+          skillAbility: { ability: 'wis', skills: ['arcana', 'nature'] },
+          armor: ['medium'],
+          weapons: ['martial'],
+          weaponNames: ['Longsword'],
+          tools: ['Dice Set'],
+        },
+      },
+    ];
+    hero.spells = [
+      {
+        id: 's',
+        name: 'Light',
+        level: 0,
+        prepared: true,
+        source: 'Aasimar',
+        extra: true,
+        ability: 'cha',
+      },
+    ];
+    expect(() =>
+      validateBackupEntry(
+        CHARACTERS_KEY,
+        JSON.parse(
+          serializeCharacters({ characters: { [hero.id]: hero }, order: [hero.id] }),
+        ),
+      ),
+    ).not.toThrow();
+    const data = useSpellbookStore.getState().data;
+    const book = {
+      id: 'book',
+      name: 'Book',
+      edition: '2024' as const,
+      classId: 'druid',
+      subclass: '',
+      level: 1,
+      modifier: 3,
+      bonusCantrips: 1,
+      multiclass: [],
+      spells: [
+        {
+          id: 'light',
+          name: 'Light',
+          level: 0,
+          prepared: true,
+          classId: '',
+          source: 'Aasimar',
+        },
+      ],
+      hiddenGranted: [],
+      slotsUsed: Array(9).fill(0),
+      pactUsed: 0,
+      slotBonus: Array(9).fill(0),
+      pactBonus: 0,
+      createdAt: 1,
+      updatedAt: 1,
+    };
+    expect(() =>
+      validateBackupEntry(
+        SPELLBOOKS_KEY,
+        JSON.parse(serializeSpellbooks({ ...data, books: [book] })),
+      ),
+    ).not.toThrow();
+    useCreatorStore.getState().edit({
+      order: 'magician',
+      speciesSpells: ['light'],
+      spellAbilities: { species: 'wis' },
+      toolPicks: { background: 'dice-set' },
+      equipmentPicks: { 'class:3': 'sprig-of-mistletoe' },
+      featPicks: { origin: ['history'] },
+      extraFeat: 'gift',
+      bookSpells: [],
+      improvements: [{ level: 4, feat: 'sentinel', abilities: ['str'], max: 20 }],
+      masteries: ['dagger'],
+      fightingStyle: 'defense',
+      expertise: ['history'],
+      invocations: ['eldritch-mind'],
+      metamagic: ['quickened-spell'],
+      featSpells: { origin: { list: 'Druid', cantrips: ['guidance'], spells: [] } },
+    });
+    const { key, value } = savedValue(stores.useCreatorStore!);
+    expect(() => validateBackupEntry(key, value)).not.toThrow();
+    useCreatorStore.getState().reset();
+  });
+
   it('keeps the Discord webhook out of full backups', () => {
     localStorage.setItem(DISCORD_KEY, JSON.stringify({ state: { url: 'secret' } }));
     expect(createBackup(localStorage).data).not.toHaveProperty(DISCORD_KEY);

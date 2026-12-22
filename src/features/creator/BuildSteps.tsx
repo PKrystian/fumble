@@ -30,9 +30,12 @@ import {
   assign,
   bonusScores,
   canRaise,
-  CLASS_LANGUAGES,
+  bookSpellCount,
+  classCantrips,
+  featIds,
+  featPick,
+  languageRules,
   englishName,
-  LANGUAGE_COUNT,
   MANUAL_RANGE,
   METHODS,
   NAME_LIMIT,
@@ -48,6 +51,18 @@ import {
 } from './model';
 import { CheckGroup, StepSection } from './parts';
 import type { Resolved } from './resolve';
+import {
+  ANY_LIST,
+  emptyPick,
+  FEAT_SLOTS,
+  featChoice,
+  featSpellOptions,
+  fixedList,
+  type FeatSlot,
+  type FeatSpellPick,
+} from './grants';
+import { SelectField } from '@/features/dpr/Fields';
+import { EquipmentPicks } from './ChoiceSteps';
 import { useCreatorStore } from './store';
 import { FitTable } from '@/features/ui/FitTable';
 
@@ -341,9 +356,7 @@ export function EquipmentStep({ data, draft, resolved }: StepProps) {
   const { t } = useT();
   const classSkills = resolved.builderClass?.skills;
   const fromBackground = resolved.builderBackground?.skills ?? [];
-  const classLanguage = resolved.cls
-    ? CLASS_LANGUAGES[englishName(resolved.cls)]
-    : undefined;
+  const languages = languageRules(draft, resolved);
   const skillName = (id: string) => t(`character.sheet.skillNames.${id}`);
   return (
     <StepSection
@@ -383,7 +396,7 @@ export function EquipmentStep({ data, draft, resolved }: StepProps) {
           options={resolved.builderClass.equipment}
           value={draft.classEquipment}
           data={data}
-          onChange={(classEquipment) => store().edit({ classEquipment })}
+          onChange={(key) => store().setEquipment('class', key)}
         />
       )}
       {resolved.builderBackground && resolved.builderBackground.equipment.length > 0 && (
@@ -394,33 +407,32 @@ export function EquipmentStep({ data, draft, resolved }: StepProps) {
           options={resolved.builderBackground.equipment}
           value={draft.backgroundEquipment}
           data={data}
-          onChange={(backgroundEquipment) => store().edit({ backgroundEquipment })}
+          onChange={(key) => store().setEquipment('background', key)}
         />
       )}
+      <EquipmentPicks data={data} draft={draft} resolved={resolved} />
       <CheckGroup
         legend={t('creator.equipment.languages')}
-        options={STANDARD_LANGUAGES.map((id) => ({
+        options={STANDARD_LANGUAGES.filter(
+          (id) => !languages.granted.includes(id) || draft.languages.includes(id),
+        ).map((id) => ({
           id,
           name: data.languages.get(id)!,
         }))}
         value={draft.languages}
-        max={LANGUAGE_COUNT}
-        onChange={(languages) => store().edit({ languages })}
+        max={languages.picks}
+        onChange={(value) => store().edit({ languages: value })}
       />
       <p className="text-sm text-ink-300">
-        {t('creator.equipment.common', {
-          name: data.languages.get('common')!,
+        {t('creator.equipment.granted', {
+          names: languages.granted.map((id) => data.languages.get(id)!).join(', '),
         })}
-        {classLanguage &&
-          ` ${t('creator.equipment.classLanguage', {
-            name: data.languages.get(classLanguage)!,
-          })}`}
       </p>
     </StepSection>
   );
 }
 
-function SpellGroup({
+export function SpellGroup({
   legend,
   spells,
   value,
@@ -478,23 +490,121 @@ function SpellGroup({
   );
 }
 
-export function SpellsStep({ data, draft, resolved }: StepProps) {
+function FeatSpells({
+  data,
+  draft,
+  resolved,
+  slot,
+  taken,
+}: StepProps & {
+  slot: FeatSlot;
+  taken: ReadonlySet<string>;
+}) {
+  const { t, locale } = useT();
+  const visible = useFumbleVisible();
+  const name = resolved.feats[slot]?.name;
+  const featId = featIds(draft, resolved)[slot];
+  const choice = featChoice(featId);
+  if (!choice || !name) return null;
+  const label = slot === 'background' ? resolved.builderBackground?.featLabel : undefined;
+  const fixed = fixedList(choice, label);
+  const pick = featPick(draft, slot, choice, label);
+  const list = fixed ?? pick.list;
+  const other = slot === 'origin' ? draft.featSpells?.background : undefined;
+  const blockedList =
+    slot === 'origin' && featIds(draft, resolved).background === featId
+      ? (fixedList(choice, resolved.builderBackground?.featLabel) ?? other?.list)
+      : undefined;
+  const collator = new Intl.Collator(locale);
+  const listName = (list: string) =>
+    list === ANY_LIST
+      ? t('creator.spells.anyList')
+      : (data.classes.find((item) => englishName(item.en) === list)?.local.name ?? list);
+  const options = (level: 0 | 1) =>
+    featSpellOptions(data.spells, list, level, choice.ritual)
+      .filter(
+        (spell) =>
+          [...pick.cantrips, ...pick.spells].includes(spell.id) ||
+          (visible(spell.id) && !taken.has(spell.id)),
+      )
+      .sort((a, b) => collator.compare(a.name, b.name));
+  const set = (patch: Partial<FeatSpellPick>) =>
+    store().setFeatSpells(slot, { ...pick, list, ...patch });
+  return (
+    <section className="flex flex-col gap-3 border-t border-ink-700 pt-4">
+      <h3 className="panel-title">{t('creator.spells.featTitle', { name })}</h3>
+      <p className="text-xs text-ink-400">{t('creator.spells.featHint')}</p>
+      {!fixed && (
+        <div className="max-w-sm">
+          <SelectField
+            label={t('creator.spells.featList')}
+            value={pick.list}
+            onChange={(value) => store().setFeatSpells(slot, emptyPick(value))}
+          >
+            <option value="">{t('creator.choose')}</option>
+            {choice.lists
+              .filter((name) => name !== blockedList)
+              .map((name) => (
+                <option key={name} value={name}>
+                  {listName(name)}
+                </option>
+              ))}
+          </SelectField>
+        </div>
+      )}
+      {list && (
+        <>
+          <SpellGroup
+            legend={t('creator.spells.featCantrips', { name: listName(list) })}
+            spells={options(0)}
+            value={pick.cantrips}
+            max={choice.cantrips}
+            onChange={(cantrips) => set({ cantrips })}
+          />
+          {choice.spells > 0 && (
+            <SpellGroup
+              legend={t('creator.spells.featSpell', { name: listName(list) })}
+              spells={options(1)}
+              value={pick.spells}
+              max={choice.spells}
+              onChange={(spells) => set({ spells })}
+            />
+          )}
+        </>
+      )}
+    </section>
+  );
+}
+
+function grantedSpellIds(resolved: Resolved): string[] {
+  return [
+    ...resolved.speciesSpells,
+    ...FEAT_SLOTS.flatMap((slot) => resolved.feats[slot]?.fixed ?? []),
+  ];
+}
+
+function pickedFeatSpells(draft: CreatorDraft, except?: FeatSlot): string[] {
+  return FEAT_SLOTS.filter((slot) => slot !== except).flatMap((slot) => {
+    const pick = draft.featSpells?.[slot];
+    return pick ? [...pick.cantrips, ...pick.spells] : [];
+  });
+}
+
+function ClassSpells({ data, draft, resolved }: StepProps) {
   const { t, locale } = useT();
   const { profile, cls, subclass } = resolved;
   const visible = useFumbleVisible();
   if (!profile || !cls)
-    return (
-      <StepSection title={t('creator.steps.spells')}>
-        <p className="text-sm text-ink-300">{t('creator.spells.none')}</p>
-      </StepSection>
-    );
+    return <p className="text-sm text-ink-300">{t('creator.spells.none')}</p>;
   const collator = new Intl.Collator(locale);
+  const taken = new Set([...grantedSpellIds(resolved), ...pickedFeatSpells(draft)]);
   const list = data.spells
     .filter(
       (spell) =>
-        (visible(spell.id) ||
-          draft.spells.includes(spell.id) ||
-          draft.cantrips.includes(spell.id)) &&
+        (draft.spells.includes(spell.id) ||
+          draft.cantrips.includes(spell.id) ||
+          (draft.bookSpells ?? []).includes(spell.id) ||
+          (visible(spell.id) && !taken.has(spell.id))) &&
         spell.level <= profile.maxSpellLevel &&
         onSpellList(
           spell,
@@ -506,22 +616,24 @@ export function SpellsStep({ data, draft, resolved }: StepProps) {
     )
     .sort((a, b) => a.level - b.level || collator.compare(a.name, b.name));
   const limit = preparedLimit(profile);
+  const cantrips = classCantrips(profile, draft);
+  const book = bookSpellCount(profile);
   return (
-    <StepSection
-      title={t('creator.steps.spells')}
-      description={t('creator.spells.description', {
-        ability: t(`character.sheet.abilities.${profile.ability}`),
-        dc: profile.saveDc,
-        attack: formatModifier(profile.attackBonus),
-      })}
-    >
-      {profile.cantrips > 0 && (
+    <>
+      <p className="text-sm text-ink-300">
+        {t('creator.spells.description', {
+          ability: t(`character.sheet.abilities.${profile.ability}`),
+          dc: profile.saveDc,
+          attack: formatModifier(profile.attackBonus),
+        })}
+      </p>
+      {cantrips > 0 && (
         <SpellGroup
           legend={t('creator.spells.cantrips')}
           spells={list.filter((spell) => spell.level === 0)}
           value={draft.cantrips}
-          max={profile.cantrips}
-          onChange={(cantrips) => store().edit({ cantrips })}
+          max={cantrips}
+          onChange={(value) => store().edit({ cantrips: value })}
         />
       )}
       {limit > 0 && (
@@ -533,7 +645,47 @@ export function SpellsStep({ data, draft, resolved }: StepProps) {
           onChange={(spells) => store().edit({ spells })}
         />
       )}
+      {book > 0 && (
+        <SpellGroup
+          legend={t('creator.spells.bookSpells')}
+          spells={list.filter(
+            (spell) => spell.level > 0 && !draft.spells.includes(spell.id),
+          )}
+          value={(draft.bookSpells ?? []).filter((id) => !draft.spells.includes(id))}
+          max={book}
+          onChange={(bookSpells) => store().edit({ bookSpells })}
+        />
+      )}
       <p className="text-xs text-ink-400">{t('creator.spells.granted')}</p>
+    </>
+  );
+}
+
+export function SpellsStep({ data, draft, resolved }: StepProps) {
+  const { t } = useT();
+  const granted = grantedSpellIds(resolved);
+  const names = [...new Set(granted)].flatMap(
+    (id) => data.spells.find((spell) => spell.id === id)?.name ?? [],
+  );
+  const classPicks = [...draft.cantrips, ...draft.spells];
+  return (
+    <StepSection title={t('creator.steps.spells')}>
+      <ClassSpells data={data} draft={draft} resolved={resolved} />
+      {FEAT_SLOTS.map((slot) => (
+        <FeatSpells
+          key={slot}
+          data={data}
+          draft={draft}
+          resolved={resolved}
+          slot={slot}
+          taken={new Set([...granted, ...classPicks, ...pickedFeatSpells(draft, slot)])}
+        />
+      ))}
+      {names.length > 0 && (
+        <p className="text-sm text-ink-300">
+          {t('creator.spells.alsoKnown', { spells: names.join(', ') })}
+        </p>
+      )}
     </StepSection>
   );
 }

@@ -233,10 +233,31 @@ export interface UnarmoredDefense {
   source: string;
 }
 
+export const GRANT_ARMOR = ['light', 'medium', 'heavy', 'shields'] as const;
+export const GRANT_WEAPONS = ['simple', 'martial'] as const;
+export const MAX_GRANTED_CANTRIPS = 5;
+export type GrantArmor = (typeof GRANT_ARMOR)[number];
+export type GrantWeapon = (typeof GRANT_WEAPONS)[number];
+
+export interface SkillAbilityGrant {
+  ability: AbilityKey;
+  skills: string[];
+}
+
+export interface FeatureGrants {
+  cantrips?: number;
+  skillAbility?: SkillAbilityGrant;
+  armor?: GrantArmor[];
+  weapons?: GrantWeapon[];
+  weaponNames?: string[];
+  tools?: string[];
+}
+
 export interface FeatureItem extends NamedItem {
   source: string;
 
   auto?: boolean;
+  grants?: FeatureGrants;
   featId?: string;
   boonId?: string;
   optionId?: string;
@@ -298,6 +319,8 @@ export interface KnownSpell {
   spellId?: string;
   concentration?: boolean;
   bookSpell?: boolean;
+  extra?: boolean;
+  ability?: AbilityKey;
 }
 
 export interface Speeds {
@@ -621,8 +644,24 @@ export function savingThrowBonus(character: Character, ability: AbilityKey): num
   );
 }
 
+export function grantedCantrips(features: readonly FeatureItem[]): number {
+  return Math.min(
+    MAX_GRANTED_CANTRIPS,
+    features.reduce((sum, feature) => sum + (feature.grants?.cantrips ?? 0), 0),
+  );
+}
+
+export function skillGrantBonus(character: Character, skillId: string): number {
+  return character.features.reduce((sum, feature) => {
+    const grant = feature.grants?.skillAbility;
+    if (!grant?.skills.includes(skillId)) return sum;
+    return sum + Math.max(1, abilityModifier(character.abilities[grant.ability]));
+  }, 0);
+}
+
 export function skillBonus(character: Character, skill: Skill): number {
-  const base = abilityCheckBonus(character, skill.ability);
+  const base =
+    abilityCheckBonus(character, skill.ability) + skillGrantBonus(character, skill.id);
   const pb = proficiencyBonus(character);
   if (character.skillExpertise.includes(skill.id)) return base + pb * 2;
   if (character.skillProficiencies.includes(skill.id)) return base + pb;

@@ -83,6 +83,13 @@ const step = (name: string) =>
       },
     ),
   );
+const checkIn = (group: RegExp, ...names: string[]) => {
+  const scope = within(screen.getByRole('group', { name: group }));
+  for (const name of names)
+    fireEvent.click(
+      scope.getByRole('checkbox', { name: new RegExp(`^${name}($|[^a-z])`) }),
+    );
+};
 const check = (...names: string[]) => {
   for (const name of names)
     fireEvent.click(
@@ -172,9 +179,16 @@ describe('character creator', () => {
     fireEvent.change(screen.getByLabelText('Increase by 1'), {
       target: { value: 'con' },
     });
+    fireEvent.change(screen.getByLabelText('Spellcasting ability for these spells'), {
+      target: { value: 'int' },
+    });
+    expect(store().draft.spellAbilities).toEqual({ background: 'int' });
     next();
     fireEvent.click(radio(/^Elf/));
     fireEvent.click(screen.getByLabelText('High Elf'));
+    fireEvent.change(screen.getByLabelText('Spellcasting ability for these spells'), {
+      target: { value: 'int' },
+    });
     check('Perception');
     expect(screen.getByRole('checkbox', { name: /^Insight/ })).toBeDisabled();
     next();
@@ -232,7 +246,11 @@ describe('character creator', () => {
     fireEvent.click(screen.getAllByRole('radio', { name: /^Option B/ })[1]!);
     expect(screen.getByText(/2 x Dagger/)).toBeInTheDocument();
     check('Elvish', 'Draconic');
-    expect(screen.getByText('You know Common.')).toBeInTheDocument();
+    expect(screen.getByText('You also know: Common.')).toBeInTheDocument();
+    next();
+    expect(
+      screen.getByText('Your class has nothing to choose here at this level.'),
+    ).toBeInTheDocument();
     next();
     expect(
       screen.getByText(/You cast spells with Intelligence: save DC 13/),
@@ -240,11 +258,29 @@ describe('character creator', () => {
     fireEvent.change(screen.getByLabelText('Search Cantrips'), {
       target: { value: 'fire' },
     });
-    check('Fire Bolt');
+    checkIn(/^Cantrips/, 'Fire Bolt');
     fireEvent.click(screen.getAllByRole('button', { name: 'Clear search' })[0]!);
-    check('Light', 'Mage Hand', 'Shield', 'Magic Missile', 'Sleep', 'Detect Magic');
+    checkIn(/^Cantrips/, 'Light', 'Mage Hand');
+    checkIn(/^Prepared spells/, 'Shield', 'Magic Missile', 'Sleep', 'Detect Magic');
     expect(screen.getAllByText(/Concentration/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Ritual/).length).toBeGreaterThan(0);
+    expect(
+      screen.getByRole('heading', { name: 'Spells from Magic Initiate' }),
+    ).toBeInTheDocument();
+    expect(
+      within(screen.getByRole('group', { name: /^Wizard cantrips/ })).queryByRole(
+        'checkbox',
+        { name: /^Fire Bolt/ },
+      ),
+    ).toBeNull();
+    expect(
+      screen.getByText(
+        'You also know these spells from your species and feats: Prestidigitation.',
+      ),
+    ).toBeInTheDocument();
+    checkIn(/^Wizard cantrips/, 'Minor Illusion', 'Ray of Frost');
+    checkIn(/^Wizard level 1 spell/, 'Find Familiar');
+    checkIn(/^Other spells in your spellbook/, 'Mage Armor', 'Feather Fall');
     next();
     expect(screen.getByText('A name')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Create character' })).toBeDisabled();
@@ -268,6 +304,23 @@ describe('character creator', () => {
     });
     expect(useCharacterStore.getState().characters[id!]!.features[0]!.name).toBe(
       'Lineage: High Elf',
+    );
+    const spells = useCharacterStore.getState().characters[id!]!.spells;
+    expect(
+      spells.filter((spell) => spell.extra).map((spell) => [spell.name, spell.source]),
+    ).toEqual([
+      ['Prestidigitation', 'Elf'],
+      ['Minor Illusion', 'Magic Initiate'],
+      ['Ray of Frost', 'Magic Initiate'],
+      ['Find Familiar', 'Magic Initiate'],
+    ]);
+    expect(spells.filter((spell) => !spell.extra && spell.level === 0)).toHaveLength(3);
+    expect(spells.filter((spell) => !spell.prepared).map((spell) => spell.name)).toEqual([
+      'Mage Armor',
+      'Feather Fall',
+    ]);
+    expect(spells.find((spell) => spell.name === 'Prestidigitation')!.ability).toBe(
+      'int',
     );
     expect(store().draft).toEqual(emptyDraft());
   });
@@ -345,6 +398,10 @@ describe('character creator', () => {
         plus1: 'con',
         speciesId: 'elf',
         lineage: 'Lorwyn',
+        order: 'warden',
+        spellAbilities: { background: 'wis', species: 'wis' },
+        speciesSpells: ['druidcraft'],
+        equipmentPicks: { 'class:3': 'sprig-of-mistletoe' },
         arrayAssign: { str: 5, dex: 2, con: 1, int: 3, wis: 0, cha: 4 },
         classSkills: ['animal-handling', 'nature'],
         classEquipment: 'A',
@@ -362,10 +419,10 @@ describe('character creator', () => {
         .forEach((box) => fireEvent.click(box));
     }
     step('Skills');
-    expect(screen.getByText(/Druidic Focus/)).toBeInTheDocument();
-    expect(
-      screen.getByText('You know Common. Your class also teaches you Druidic.'),
-    ).toBeInTheDocument();
+    expect(screen.getByLabelText('Druidic Focus from your equipment')).toHaveValue(
+      'sprig-of-mistletoe',
+    );
+    expect(screen.getByText('You also know: Common, Druidic.')).toBeInTheDocument();
     step('Species');
     expect(screen.getByLabelText('Lorwyn')).toBeChecked();
     step('Name');
@@ -374,8 +431,14 @@ describe('character creator', () => {
     const [druid] = useCharacterStore.getState().order;
     expect(useCharacterStore.getState().characters[druid!]).toMatchObject({
       subclass: 'Circle of the Land|XPHB',
-      languages: 'Common, Elvish, Giant, Druidic',
-      features: [expect.objectContaining({ name: 'Lineage: Lorwyn' })],
+      languages: 'Common, Druidic, Elvish, Giant',
+      features: [
+        expect.objectContaining({ name: 'Lineage: Lorwyn' }),
+        expect.objectContaining({
+          name: 'Primal Order: Warden',
+          grants: { armor: ['medium'], weapons: ['martial'] },
+        }),
+      ],
     });
     cleanup();
     act(() =>
@@ -395,6 +458,9 @@ describe('character creator', () => {
         backgroundEquipment: 'B',
         languages: ['orc', 'giant'],
         name: 'Bryn',
+        toolPicks: { background: 'dice-set' },
+        fightingStyle: 'defense',
+        masteries: ['longsword', 'shortbow', 'dagger'],
       }),
     );
     mount();
@@ -403,9 +469,88 @@ describe('character creator', () => {
     expect(useCharacterStore.getState().characters[fighter]!.features).toEqual([
       expect.objectContaining({ name: 'Size: Medium' }),
       expect.objectContaining({ name: 'Alert', featId: 'alert' }),
+      expect.objectContaining({
+        name: 'Proficiencies',
+        notes: 'Dice Set',
+        grants: { tools: ['Dice Set'] },
+      }),
+      expect.objectContaining({ name: 'Defense', featId: 'defense' }),
+      expect.objectContaining({ name: 'Weapon Mastery: Longsword, Shortbow, Dagger' }),
     ]);
     expect(useCharacterStore.getState().characters[fighter]!.features[1]!.notes).not.toBe(
       '',
+    );
+  });
+
+  it('asks for a Divine Order and Magic Initiate spells from two lists', async () => {
+    act(() =>
+      store().edit({
+        step: 'class',
+        classId: 'cleric',
+        backgroundId: 'acolyte',
+        plus2: 'wis',
+        plus1: 'int',
+        speciesId: 'human',
+        size: 'M',
+        speciesSkills: ['stealth'],
+        originFeat: 'magic-initiate',
+        spellAbilities: { background: 'wis', origin: 'wis' },
+        equipmentPicks: { 'class:3': 'emblem' },
+        arrayAssign: { str: 4, dex: 2, con: 1, int: 3, wis: 0, cha: 5 },
+        classSkills: ['history', 'medicine'],
+        classEquipment: 'A',
+        backgroundEquipment: 'B',
+        languages: ['elvish', 'giant'],
+        name: 'Vale',
+      }),
+    );
+    mount();
+    expect(
+      await screen.findByRole('group', { name: 'Divine Order' }),
+    ).toBeInTheDocument();
+    fireEvent.click(radio(/^Thaumaturge/));
+    expect(store().draft.order).toBe('thaumaturge');
+    step('Spells');
+    expect(screen.getByRole('group', { name: /^Cantrips/ })).toHaveTextContent(
+      /of 4 chosen/,
+    );
+    expect(
+      screen.getAllByRole('heading', { name: 'Spells from Magic Initiate' }),
+    ).toHaveLength(2);
+    const lists = screen.getByLabelText('Spell list');
+    expect(within(lists).queryByRole('option', { name: 'Cleric' })).toBeNull();
+    fireEvent.change(lists, { target: { value: 'Druid' } });
+    expect(screen.getByRole('group', { name: /^Druid cantrips/ })).toBeInTheDocument();
+    checkIn(/^Cantrips/, 'Guidance', 'Light', 'Mending', 'Thaumaturgy');
+    checkIn(/^Prepared spells/, 'Bless', 'Command', 'Cure Wounds', 'Healing Word');
+    checkIn(/^Cleric cantrips/, 'Sacred Flame', 'Spare the Dying');
+    checkIn(/^Cleric level 1 spell/, 'Sanctuary');
+    expect(
+      within(screen.getByRole('group', { name: /^Druid cantrips/ })).queryByRole(
+        'checkbox',
+        { name: /^Guidance/ },
+      ),
+    ).toBeNull();
+    checkIn(/^Druid cantrips/, 'Druidcraft', 'Produce Flame');
+    checkIn(/^Druid level 1 spell/, 'Goodberry');
+    step('Name');
+    expect(screen.getByText(/Cleric 1, Thaumaturge/)).toBeInTheDocument();
+    expect(screen.getByText(/Sanctuary/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Create character' }));
+    const [id] = useCharacterStore.getState().order;
+    const vale = useCharacterStore.getState().characters[id!]!;
+    expect(vale.features.map((feature) => feature.name)).toContain(
+      'Divine Order: Thaumaturge',
+    );
+    expect(vale.spells.filter((spell) => spell.extra).map((spell) => spell.name)).toEqual(
+      [
+        'Sacred Flame',
+        'Spare the Dying',
+        'Sanctuary',
+        'Druidcraft',
+        'Produce Flame',
+        'Goodberry',
+      ],
     );
   });
 
@@ -532,6 +677,8 @@ describe('custom background', () => {
         classEquipment: 'C',
         languages: ['orc', 'giant'],
         name: 'Gorm',
+        fightingStyle: 'defense',
+        masteries: ['longsword', 'shortbow', 'dagger'],
       }),
     );
     mount();
@@ -650,6 +797,8 @@ describe('custom background', () => {
         classEquipment: 'C',
         languages: ['orc', 'giant'],
         name: 'Ash',
+        fightingStyle: 'defense',
+        masteries: ['longsword', 'shortbow', 'dagger'],
       }),
     );
     mount();
@@ -718,6 +867,14 @@ describe('custom background', () => {
         backgroundEquipment: 'A',
         languages: ['elvish', 'giant'],
         name: 'Brann',
+        spellAbilities: { background: 'int' },
+        featSpells: {
+          background: {
+            list: 'Wizard',
+            cantrips: ['minor-illusion', 'ray-of-frost'],
+            spells: ['find-familiar'],
+          },
+        },
       }),
     );
     mount();

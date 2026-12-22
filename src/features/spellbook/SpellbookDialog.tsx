@@ -19,6 +19,7 @@ import {
 } from './casting';
 import { bookContext, type CatalogStatus, type SpellbookCatalog } from './catalog';
 import {
+  BONUS_CANTRIPS_MAX,
   characterLevel,
   LEVEL_RANGE,
   MODIFIER_RANGE,
@@ -28,6 +29,13 @@ import {
   type SpellbookEdition,
   type SpellbookSettings,
 } from './model';
+
+function withBonus<T extends { bonusCantrips?: number }>(entry: T, bonus: number): T {
+  const next = { ...entry };
+  if (bonus > 0) next.bonusCantrips = bonus;
+  else delete next.bonusCantrips;
+  return next;
+}
 
 function MulticlassRow({
   index,
@@ -140,6 +148,16 @@ function MulticlassRow({
           />
         ) : (
           <span />
+        )}
+        {ability && (
+          <NumberField
+            label={t('spellbook.form.bonusCantrips')}
+            value={entry.bonusCantrips ?? 0}
+            min={0}
+            max={BONUS_CANTRIPS_MAX}
+            hint={t('spellbook.form.bonusCantripsHint')}
+            onChange={(bonus) => onChange(withBonus(entry, bonus))}
+          />
         )}
       </div>
       <div className="flex justify-end">
@@ -426,6 +444,14 @@ export function SpellbookDialog({
                     : undefined
                 }
                 onChange={(modifier) => setForm({ ...form, modifier })}
+              />
+              <NumberField
+                label={t('spellbook.form.bonusCantrips')}
+                value={form.bonusCantrips ?? 0}
+                min={0}
+                max={BONUS_CANTRIPS_MAX}
+                hint={t('spellbook.form.bonusCantripsHint')}
+                onChange={(bonus) => setForm(withBonus(form, bonus))}
               />
             </div>
             <section

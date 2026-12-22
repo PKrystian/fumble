@@ -25,6 +25,8 @@ const data = {
   },
   classes: [],
   originFeats: [official],
+  feats: new Map([['alert', official]]),
+  options: [],
   species: [],
   backgrounds: [],
   items: new Map([['torch', torch]]),
