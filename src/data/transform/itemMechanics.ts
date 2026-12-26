@@ -184,7 +184,7 @@ export function itemMechanics(raw: RawValue): ItemMechanics {
     : undefined;
   const classes =
     bonuses?.spellAttack || bonuses?.spellDc
-      ? /(?:DCs? of|for) your ((?:\w+(?:,? and |, )?)+) spells/i.exec(text)?.[1]
+      ? /(?:DCs? of|for) your (\w+(?:(?:,? and |, )\w+)*) spells/i.exec(text)?.[1]
       : undefined;
   const abilityBonuses = rawAbilities(raw, name);
   const strength = signed(raw.strength);

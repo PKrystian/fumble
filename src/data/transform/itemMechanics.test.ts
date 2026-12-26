@@ -74,6 +74,19 @@ describe('itemMechanics', () => {
       bonuses: { spellAttack: 1, spellDc: 1 },
       spellClasses: ['druid', 'ranger'],
     });
+    const { spellClasses } = itemMechanics({
+      name: 'Staff',
+      bonusSpellAttack: '+1',
+      entries: ['A +1 bonus for your sorcerer, warlock, and wizard spells.'],
+    });
+    expect(spellClasses).toEqual(['sorcerer', 'warlock', 'wizard']);
+    const started = performance.now();
+    itemMechanics({
+      name: 'Long',
+      bonusSpellAttack: '+1',
+      entries: [`A bonus for your ${'a'.repeat(5000)}, but not for any`],
+    });
+    expect(performance.now() - started).toBeLessThan(500);
     expect(
       itemMechanics({
         name: 'Gem',

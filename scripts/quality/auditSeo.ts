@@ -42,6 +42,14 @@ function attribute(tag: string, name: string): string {
   return endIndex < 0 ? '' : tag.slice(valueStart, endIndex);
 }
 
+function withoutElements(source: string, tag: string): string {
+  const [before, ...rest] = source.split(`<${tag}`);
+  return rest.reduce((text, part) => {
+    const end = part.indexOf(`</${tag}>`);
+    return text + (end < 0 ? `<${tag}${part}` : part.slice(end + tag.length + 3));
+  }, before!);
+}
+
 function decodeHtml(value: string): string {
   const entities: Record<string, string> = {
     '&amp;': '&',
@@ -115,7 +123,7 @@ for (const file of files) {
   if (indexable && /<p>\s*(Nothing here|Brak treści)\s*<\/p>/i.test(source)) {
     addIssue(issues, 'empty wiki page is indexable', relativeFile);
   }
-  const visible = source.replace(/<(script|code)\b[\s\S]*?<\/\1>/g, '');
+  const visible = withoutElements(withoutElements(source, 'script'), 'code');
   if (/\{@\w|\{\{\w|\[object /.test(visible)) {
     addIssue(issues, 'raw markup in the page text', relativeFile);
   }

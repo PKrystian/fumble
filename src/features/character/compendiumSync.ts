@@ -413,7 +413,7 @@ function isSpellTable(node: EntryNode): boolean {
 }
 
 const PREPARED_SPELLS =
-  /\bhave (?:the )?((?:\{@spell [^}]+\}(?:, and |,? and |, )?)+) ?(?:spells? |cantrips? )?(?:always )?prepared/gi;
+  /\bhave (?:the )?((?:\{@spell [^}]+\}(?:,? and |, )?)+) ?(?:spells? |cantrips? )?(?:always )?prepared/gi;
 
 function spellTables(entry: Entry): EntryNode[] {
   if (typeof entry === 'string') return [];
