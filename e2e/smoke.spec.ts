@@ -186,7 +186,7 @@ test('weapon details include mastery and property rules in Polish', async ({ pag
 
   const article = page.locator('article');
   await expect(
-    article.getByRole('heading', { name: 'Mistrzostwo broni: Musnięcie', exact: true }),
+    article.getByRole('heading', { name: 'Mistrzostwo broni: Muśnięcie', exact: true }),
   ).toBeVisible();
   await expect(article.getByText('Ciężka', { exact: true })).toBeVisible();
   await expect(article.getByText('Dwuręczna', { exact: true })).toBeVisible();
@@ -202,13 +202,13 @@ test('weapon details include mastery and property rules in Polish', async ({ pag
 test('names render as readable rollable tables', async ({ page }) => {
   await page.goto('/pl/compendium/names/name-dragonborn-xge');
 
-  await expect(page.getByRole('heading', { name: /Smokoludź/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Smokorodzony/ })).toBeVisible();
   await expect(page.getByRole('table')).toHaveCount(3);
   await expect(
     page.getByRole('columnheader', { name: 'Wynik', exact: true }),
   ).toHaveCount(3);
-  await expect(page.getByText('Kobieta', { exact: true })).toBeVisible();
-  await expect(page.getByText('Mężczyzna', { exact: true })).toBeVisible();
+  await expect(page.getByText('Żeńskie', { exact: true })).toBeVisible();
+  await expect(page.getByText('Męskie', { exact: true })).toBeVisible();
 });
 
 test("monster features use the Dungeon Master's Guide source", async ({ page }) => {
@@ -265,8 +265,8 @@ test('Polish summoned creature formulas are localized', async ({ page }) => {
   await page.getByRole('link', { name: /Pozaświatowy Wierzchowiec/ }).click();
 
   await expect(page.getByText(/5 \+ 10 za każdy poziom zaklęcia/)).toBeVisible();
-  await expect(page.getByText(/1d8 \+ poziom zaklęcia/)).toBeVisible();
-  await expect(page.getByText(/2d8 \+ poziom zaklęcia/)).toBeVisible();
+  await expect(page.getByText(/1k8 \+ poziom zaklęcia/)).toBeVisible();
+  await expect(page.getByText(/2k8 \+ poziom zaklęcia/)).toBeVisible();
   await expect(page.getByText(/summonSpellLevel|per spell level/)).toHaveCount(0);
 });
 
@@ -476,7 +476,7 @@ test('can create a character and edit core stats', async ({ page }) => {
 
   await page.getByRole('textbox', { name: 'Name', exact: true }).fill('Thorin');
   await page.getByRole('main').getByRole('link', { name: 'Characters' }).first().click();
-  await expect(page.getByRole('heading', { name: 'Thorin', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Thorin Level 1/ })).toBeVisible();
 });
 
 test('character list imports, validates and deletes character files', async ({
@@ -484,7 +484,7 @@ test('character list imports, validates and deletes character files', async ({
 }) => {
   await page.goto('/data');
   const fileInput = page
-    .getByLabel('Characters: import from a file', { exact: true })
+    .getByLabel('Import from file: Characters', { exact: true })
     .last();
   await fileInput.setInputFiles({
     name: 'invalid.json',
@@ -519,7 +519,7 @@ test('character list imports, validates and deletes character files', async ({
   const preview = page.getByRole('dialog', { name: 'Import characters' });
   await expect(preview.getByText('Imported Hero')).toBeVisible();
   await preview.getByRole('button', { name: 'Import 1' }).click();
-  await expect(page.getByText('Imported 1 characters.')).toBeVisible();
+  await expect(page.getByText('Imported 1 character.')).toBeVisible();
   await page.goto('/character');
   const deleteButton = page.getByRole('button', { name: 'Delete Imported Hero' });
   await expect(deleteButton).toBeVisible();
@@ -545,6 +545,7 @@ test('character sheet adds a spell from the compendium', async ({ page }) => {
     .click();
 
   await expect(page.getByText(/^Fireball added\./)).toBeVisible();
+  await page.getByRole('button', { name: 'Details: Fireball' }).click();
   await expect(page.getByRole('textbox', { name: 'Spell name' })).toHaveValue('Fireball');
 });
 
@@ -720,9 +721,7 @@ test('loot generator covers party rewards, rerolls and wildcard mode', async ({
   await createBlankCharacter(page);
   await page.getByRole('textbox', { name: 'Name', exact: true }).fill('Loot Tester');
   await page.getByRole('main').getByRole('link', { name: 'Characters' }).first().click();
-  await expect(
-    page.getByRole('heading', { name: 'Loot Tester', exact: true }),
-  ).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Loot Tester/ })).toBeVisible();
   await page.goto('/dm/loot');
 
   await page.getByRole('button', { name: 'Saved characters' }).click();
@@ -800,7 +799,7 @@ test('session log displays a transcript and saves notes', async ({ page, context
 
 test('soundboard adds a track and plays one', async ({ page }) => {
   await page.goto('/dm/soundboard');
-  await expect(page.getByText('Floating Peace | D&D/TTRPG Music | 1 Hour')).toBeVisible();
+  await expect(page.getByText('Floating Peace', { exact: true })).toBeVisible();
 
   await page
     .getByRole('button', { name: 'Add a track or playlist', exact: true })
@@ -821,7 +820,7 @@ test('soundboard adds a track and plays one', async ({ page }) => {
 
   await page
     .getByRole('button', {
-      name: 'Floating Peace | D&D/TTRPG Music | 1 Hour',
+      name: 'Floating Peace',
       exact: true,
     })
     .click();
@@ -878,7 +877,7 @@ test('wiki chooses campaigns and configures the local Chult map editor', async (
 }) => {
   await page.goto('/wiki');
   await expect(
-    page.getByRole('heading', { name: 'Choose a campaign', level: 1 }),
+    page.getByRole('heading', { name: 'Campaign wiki', level: 1 }),
   ).toBeVisible();
   await expect(
     page.getByText('Choose a campaign to browse its player-facing wiki and map.'),

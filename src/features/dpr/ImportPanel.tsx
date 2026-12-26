@@ -156,7 +156,7 @@ function WeaponImport({ notify }: { notify: Notify }) {
               </option>
             ))}
           </SelectField>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid gap-3 grid-cols-1 sm:grid-cols-3">
             <NumberField
               label={t('dpr.import.ability')}
               value={ability}
@@ -193,7 +193,7 @@ export function ImportPanel({ notify }: { notify: Notify }) {
   const [open, setOpen] = useState<'monster' | 'weapon' | null>(null);
   return (
     <section className={panelClass('flex flex-col gap-3 p-4')}>
-      <h2 className="text-lg font-semibold text-ink-50">{t('dpr.import.title')}</h2>
+      <h2 className="panel-title">{t('dpr.import.title')}</h2>
       <p className="text-sm text-ink-300">{t('dpr.import.description')}</p>
       <div className="flex flex-wrap gap-2">
         {(['monster', 'weapon'] as const).map((key) => (

@@ -14,7 +14,7 @@ describe('LegalFooter', () => {
 
     expect(
       screen.getByRole('link', {
-        name: `Version ${packageInfo.version} changelog`,
+        name: `Version ${packageInfo.version}, changelog`,
       }),
     ).toHaveAttribute(
       'href',
@@ -39,7 +39,7 @@ describe('LegalFooter', () => {
     );
 
     expect(
-      screen.getByRole('link', { name: `Lista zmian wersji ${packageInfo.version}` }),
+      screen.getByRole('link', { name: `Wersja ${packageInfo.version}, lista zmian` }),
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Zgłoś problem' })).toBeInTheDocument();
   });

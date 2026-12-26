@@ -53,6 +53,35 @@ describe('compendium SEO helpers', () => {
     });
   });
 
+  it('counts cards in the right form and drops markup from descriptions', () => {
+    const describeEntry = (
+      categoryId: string,
+      fields: Record<string, unknown>,
+      locale: 'en' | 'pl',
+    ) =>
+      getCompendiumEntrySeo({
+        categoryId,
+        categoryLabel: 'Test',
+        item: { ...entry, ...fields },
+        locale,
+        sourceLabel: 'Test',
+      }).description;
+    expect(describeEntry('decks', { cardCount: 1 }, 'en')).toContain('1 card');
+    expect(describeEntry('decks', { cardCount: 22 }, 'en')).toContain('22 cards');
+    expect(describeEntry('decks', { cardCount: 22 }, 'pl')).toContain('22 karty');
+    expect(describeEntry('decks', { cardCount: 5 }, 'pl')).toContain('5 kart');
+    expect(
+      describeEntry(
+        'languages',
+        { typicalSpeakers: ['{@creature ettin|XMM|Ettins}'] },
+        'en',
+      ),
+    ).toMatch(/Ettins(?!})/);
+    expect(
+      describeEntry('languages', { typicalSpeakers: ['{@creature ettin}'] }, 'en'),
+    ).not.toContain('{@');
+  });
+
   it('uses a localized fallback for an unknown category', () => {
     expect(getCompendiumCategorySeo('custom', 'Custom Entries', 'en')).toEqual({
       title: 'Custom Entries - D&D 2024 Compendium',
@@ -81,8 +110,11 @@ describe('compendium SEO helpers', () => {
       displayName: 'Artificer (Artificer)',
     });
     expect(polish.title).toBe('Artificer (Artificer) - klasa D&D 2024 (EFA)');
-    expect(polish.description).toContain('kość wytrzymałości d8');
+    expect(polish.description).toContain('Kość wytrzymałości k8');
     expect(polish.description).toContain('Źródło: Eberron:');
+    expect(polish.description).toMatch(/^Klasa D&D 2024/);
+    expect(polish.summary.length).toBeGreaterThan(160);
+    expect(polish.summary).not.toContain('...');
   });
 
   it('keeps the selected subclass in the detail title and description', () => {
@@ -155,7 +187,7 @@ describe('compendium SEO helpers', () => {
       locale: 'pl',
       sourceLabel: 'Przewodnik',
     });
-    expect(seo.description).toContain('rozmiar Malutki lub Mały');
+    expect(seo.description).toContain('Rozmiar Malutki lub Mały');
     expect(seo.description).toContain('typ pojazdu Spelljammer');
     expect(seo.description).not.toContain('Zaklęcie zaklęć');
   });

@@ -1,7 +1,7 @@
 import type { CompendiumEntryBase } from '@/data/compendium/types';
 import { sourceEdition, sourceRank } from '@/data/compendium/sources';
 import { HOMEBREW_SOURCE } from '@/features/homebrew/store';
-import { isFumbleHomebrew } from '@/features/homebrew/fumbleHomebrew';
+import { isFumbleHomebrew } from '@/features/homebrew/fumbleIndex';
 import { allowsEntry, type CampaignProfile } from '@/features/campaign/model';
 import type { ContentMode } from '@/features/ui/contentModeStore';
 

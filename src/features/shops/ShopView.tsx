@@ -1,8 +1,8 @@
-import { Minus, Plus, SquareStack } from 'lucide-react';
+import { Minus, Plus, ShoppingBag, SquareStack } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { localizeCompendiumValue } from '@/data/compendium/localizeValue';
 import { spellSchoolLabel } from '@/features/compendium/filterValues';
-import { IconButton, SearchField, Select } from '@/features/ui/primitives';
+import { Button, IconButton, SearchField, Select } from '@/features/ui/primitives';
 import { buttonClass, panelClass } from '@/features/ui/styles';
 import { Link } from '@/i18n/path';
 import { useT } from '@/i18n/useT';
@@ -33,10 +33,12 @@ export function ShopView({
   shop,
   catalog,
   onQuantity,
+  onBuy,
 }: {
   shop: Shop;
   catalog: ShopCatalog | null;
   onQuantity: (line: number, quantity: number) => void;
+  onBuy: (line: number, name: string) => void;
 }) {
   const { t, locale } = useT();
   const [classFilter, setClassFilter] = useState('');
@@ -126,7 +128,7 @@ export function ShopView({
       {scrolls && (
         <div className="flex flex-col gap-3">
           <p className="text-sm text-ink-300">{t('shops.scrolls.note')}</p>
-          <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_12rem_10rem]">
+          <div className="grid gap-3 grid-cols-1 sm:grid-cols-[minmax(0,1fr)_12rem_10rem]">
             <SearchField
               label={t('shops.scrolls.search')}
               placeholder={t('shops.scrolls.search')}
@@ -197,6 +199,9 @@ export function ShopView({
                 <th scope="col">{t('shops.view.price')}</th>
                 {scrolls && <th scope="col">{t('shops.scrolls.copy')}</th>}
                 {!services && <th scope="col">{t('shops.view.stock')}</th>}
+                <th scope="col">
+                  <span className="sr-only">{t('shops.view.buy')}</span>
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -240,7 +245,7 @@ export function ShopView({
                             disabled={line.quantity === 0}
                             onClick={() => onQuantity(index, line.quantity - 1)}
                           >
-                            <Minus size={14} aria-hidden="true" />
+                            <Minus size={16} aria-hidden="true" />
                           </IconButton>
                           <span className="min-w-8 text-center tabular-nums">
                             {line.quantity || t('shops.view.soldOut')}
@@ -251,11 +256,22 @@ export function ShopView({
                             size="sm"
                             onClick={() => onQuantity(index, line.quantity + 1)}
                           >
-                            <Plus size={14} aria-hidden="true" />
+                            <Plus size={16} aria-hidden="true" />
                           </IconButton>
                         </div>
                       </td>
                     )}
+                    <td>
+                      <Button
+                        size="sm"
+                        aria-label={t('shops.view.buyNamed', { name })}
+                        disabled={!services && line.quantity === 0}
+                        onClick={() => onBuy(index, name)}
+                      >
+                        <ShoppingBag size={16} aria-hidden="true" />
+                        {t('shops.view.buy')}
+                      </Button>
+                    </td>
                   </tr>
                 );
               })}
@@ -265,7 +281,7 @@ export function ShopView({
       ))}
 
       {shop.tavern && (
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 grid-cols-1 md:grid-cols-3">
           <section className="flex flex-col gap-2">
             <h3 className="section-title">{t('shops.tavern.entertainment')}</h3>
             <p className="text-sm text-ink-200">{shop.tavern.entertainment}</p>

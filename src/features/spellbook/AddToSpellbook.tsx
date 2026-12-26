@@ -4,6 +4,7 @@ import type { SpellEntry } from '@/data/compendium/types';
 import { FormDialog } from '@/features/ui/FormDialog';
 import { Button, Select } from '@/features/ui/primitives';
 import { Link } from '@/i18n/path';
+import { LoadErrorNotice } from '@/features/generators/DataStatus';
 import { useT } from '@/i18n/useT';
 import {
   bookContext,
@@ -99,15 +100,7 @@ function AddDialog({
           </p>
         )}
         {status === 'error' && (
-          <div
-            role="alert"
-            className="notice notice-error flex flex-wrap items-center gap-2"
-          >
-            <span>{t('spellbook.form.loadError')}</span>
-            <Button size="sm" onClick={retry}>
-              {t('common.retry')}
-            </Button>
-          </div>
+          <LoadErrorNotice text={t('spellbook.form.loadError')} retry={retry} />
         )}
         {status === 'ready' && (
           <>
@@ -161,14 +154,12 @@ export function AddToSpellbook({ spell }: { spell: SpellEntry }) {
 
   if (blocked || books.length === 0) return null;
   return (
-    <div className="flex flex-col gap-2">
-      <div>
-        <Button onClick={() => setOpen(true)}>
-          <BookPlus size={16} aria-hidden="true" />
-          {t('spellbook.add.open')}
-        </Button>
-      </div>
-      <div role="status" className="min-h-0 text-sm">
+    <>
+      <Button size="sm" onClick={() => setOpen(true)}>
+        <BookPlus size={16} aria-hidden="true" />
+        {t('spellbook.add.open')}
+      </Button>
+      <div role="status" className="order-last basis-full text-sm empty:hidden">
         {added && (
           <span className="text-ink-300">
             {added.text}{' '}
@@ -198,6 +189,6 @@ export function AddToSpellbook({ spell }: { spell: SpellEntry }) {
           onClose={() => setOpen(false)}
         />
       )}
-    </div>
+    </>
   );
 }

@@ -20,7 +20,7 @@
         "type": "entries",
         "name": "Jąkanie",
         "entries": [
-          "Zmniejsz Charyzmę o 1. Masz {@variantrule Disadvantage|XPHB} w testach Charyzmy wymagających mówienia. Gdy rzucasz zaklęcie z komponentem werbalnym, rzuć {@dice d6}. Przy wyniku 1 lub 2 zaklęcie nie działa, a Akcja przepada, ale nie zużywasz miejsca zaklęć."
+          "Zmniejsz Charyzmę o 1. Masz {@variantrule Disadvantage|XPHB|utrudnienie} w testach Charyzmy wymagających mówienia. Gdy rzucasz zaklęcie z komponentem werbalnym, rzuć {@dice d6}. Przy wyniku 1 lub 2 zaklęcie nie działa, a Akcja przepada, ale nie zużywasz miejsca zaklęć."
         ]
       }
     ]
@@ -33,7 +33,7 @@
         "type": "entries",
         "name": "Kruchy",
         "entries": [
-          "Naturalne 19 lub 20 jest przeciwko tobie trafieniem krytycznym. Gdy stworzenie zada ci {@variantrule Critical Hit|XPHB} albo wyrzucisz naturalne 1 na rzucie obronnym przeciwko zaklęciu zadającemu obrażenia, wszyscy wrogowie mają {@variantrule Advantage|XPHB} w atakach przeciwko tobie do końca walki, do chwili, gdy użyjesz Akcji, aby zakończyć ten efekt, albo gdy zostaniesz {@condition Incapacitated|XPHB}."
+          "Naturalne 19 lub 20 jest przeciwko tobie trafieniem krytycznym. Gdy stworzenie zada ci {@variantrule Critical Hit|XPHB} albo wyrzucisz naturalne 1 na rzucie obronnym przeciwko zaklęciu zadającemu obrażenia, wszyscy wrogowie mają {@variantrule Advantage|XPHB|przewagę} w atakach przeciwko tobie do końca walki, do chwili, gdy użyjesz Akcji, aby zakończyć ten efekt, albo gdy zostaniesz {@condition Incapacitated|XPHB}."
         ]
       }
     ]
@@ -59,7 +59,7 @@
         "type": "entries",
         "name": "Pechowiec",
         "entries": [
-          "Nie możesz korzystać z {@variantrule Advantage|XPHB}, chyba że służy ona anulowaniu {@variantrule Disadvantage|XPHB}. Mistrz Gry może uchylić ten efekt w konkretnej sytuacji."
+          "Nie możesz korzystać z {@variantrule Advantage|XPHB|przewagi}, chyba że służy ona anulowaniu {@variantrule Disadvantage|XPHB|utrudnienia}. Mistrz Gry może uchylić ten efekt w konkretnej sytuacji."
         ]
       }
     ]
@@ -85,7 +85,7 @@
         "type": "entries",
         "name": "Słaby",
         "entries": [
-          "Trwale tracisz 3 {@variantrule Hit Points|XPHB} za każdy poziom."
+          "Trwale tracisz 3 {@variantrule Hit Points|XPHB|punkty wytrzymałości} za każdy poziom."
         ]
       }
     ]
@@ -98,7 +98,7 @@
         "type": "entries",
         "name": "Słabeusz",
         "entries": [
-          "Gdy twoje {@variantrule Hit Points|XPHB} spadną do 0, zyskujesz 2 poziomy Wyczerpania."
+          "Gdy twoje {@variantrule Hit Points|XPHB|punkty wytrzymałości} spadną do 0, zyskujesz 2 poziomy Wyczerpania."
         ]
       }
     ]
@@ -124,7 +124,7 @@
         "type": "entries",
         "name": "Roztargniony",
         "entries": [
-          "Zmniejsz Kondycję o 1. Masz {@variantrule Disadvantage|XPHB} w testach Kondycji służących utrzymaniu {@condition Concentration|XPHB}. Nie możesz wybrać atutu {@feat War Caster|XPHB} ani inwokacji {@optfeature Eldritch Mind|XPHB}. Możesz używać {@item Mind Sharpener|EFA}, ale każde użycie zadaje obrażenia równe dwukrotności poziomu utrzymywanego zaklęcia i wymusza kolejny test Koncentracji."
+          "Zmniejsz Kondycję o 1. Masz {@variantrule Disadvantage|XPHB|utrudnienie} w testach Kondycji służących utrzymaniu {@condition Concentration|XPHB|koncentracji}. Nie możesz wybrać atutu {@feat War Caster|XPHB|Wojenny Rzucający} ani inwokacji {@optfeature Eldritch Mind|XPHB}. Możesz używać {@item Mind Sharpener|EFA|Wyostrzacz Umysłu}, ale każde użycie zadaje obrażenia równe dwukrotności poziomu utrzymywanego zaklęcia i wymusza kolejny test Koncentracji."
         ]
       }
     ],
@@ -138,7 +138,7 @@
         "type": "entries",
         "name": "Słaby wzrok",
         "entries": [
-          "Zmniejsz Mądrość o 1. Nie możesz korzystać z widzenia w ciemności wynikającego z linii rodowej albo możesz zamiast tego zyskać Wrażliwość na światło słoneczne. W świetle słonecznym masz {@variantrule Disadvantage|XPHB} w rzutach ataku. Po 10 stopach traktujesz słabe światło jak ciemność, a testy Mądrości (Percepcja) i Inteligencji (Śledztwo) wykonujesz z Utrudnieniem."
+          "Zmniejsz Mądrość o 1. Nie możesz korzystać z widzenia w ciemności wynikającego z linii rodowej albo możesz zamiast tego zyskać Wrażliwość na światło słoneczne. W świetle słonecznym masz {@variantrule Disadvantage|XPHB|utrudnienie} w rzutach ataku. Po 10 stopach traktujesz słabe światło jak ciemność, a testy Mądrości (Percepcja) i Inteligencji (Śledztwo) wykonujesz z Utrudnieniem."
         ]
       }
     ]
@@ -177,7 +177,7 @@
         "type": "entries",
         "name": "Klątwa Feja",
         "entries": [
-          "Możesz wybrać atut {@feat Fey Touched|TCE} lub {@feat Shadow Touched|TCE}. Wybierz z Mistrzem Gry tabu, czyli rzecz, której twoja postać nie może zrobić, bez względu na to, jak bardzo chce. Przykłady to Tabu przejścia, które uniemożliwia korzystanie z teleportacji i dróg oraz wejście do miejsca wpływu bez zaproszenia jego opiekuna, a także Tabu słońca, które uniemożliwia odzyskiwanie Punktów Wytrzymałości w bezpośrednim świetle słońca i sprawia, że pojawiasz się w swojej prawdziwej formie."
+          "Możesz wybrać atut {@feat Fey Touched|TCE|Dotknięty przez Wróżki} lub {@feat Shadow Touched|TCE|Dotknięty przez Cień}. Wybierz z Mistrzem Gry tabu, czyli rzecz, której twoja postać nie może zrobić, bez względu na to, jak bardzo chce. Przykłady to Tabu przejścia, które uniemożliwia korzystanie z teleportacji i dróg oraz wejście do miejsca wpływu bez zaproszenia jego opiekuna, a także Tabu słońca, które uniemożliwia odzyskiwanie Punktów Wytrzymałości w bezpośrednim świetle słońca i sprawia, że pojawiasz się w swojej prawdziwej formie."
         ]
       }
     ]
@@ -190,7 +190,7 @@
         "type": "entries",
         "name": "Blizna dostrojenia",
         "entries": [
-          "Trwale tracisz jedną komórkę dostrojenia. Ta wada nie jest przeznaczona do sesji jednostrzałowych."
+          "Trwale tracisz jedną miejsce dostrojenia. Ta wada nie jest przeznaczona do sesji jednostrzałowych."
         ]
       }
     ]
@@ -217,8 +217,8 @@
         "name": "Kielich",
         "entries": [
           "Atut Pochodzenia. Nie możesz być Spirytem. Z pomocą Mistrza Gry wybierz spiryta, który może przejąć twoje ciało, na przykład Piekielnego ogara, Dybbuka, Quasita, Driadę, Meenlocka, Najadę, Pegaza, Couatla, Żywy Znak, dorosłego smoka wróżkowego albo młodego smoka. Współdzielicie ciało, a spiryt może się z tobą komunikować, ale nie widzi i nie słyszy niczego poza tym, co dociera do twoich zmysłów.",
-          "Jako darmową akcję, raz na rundę, możesz spróbować przywołać formę spiryta. Wykonaj {@variantrule Save|XPHB} na Kondycję o ST 10 + dwukrotność SW spiryta. Przy sukcesie wykonaj {@variantrule Save|XPHB} na Mądrość o ST 5 + SW spiryta. Przy porażce spiryt kontroluje ciało przez 1k4 godzin. Przy sukcesie zachowujesz kontrolę i możesz zakończyć przemianę jako akcję.",
-          "Po powrocie do swojej formy wykonaj {@variantrule Save|XPHB} na Charyzmę o ST 10 + SW spiryta. Przy porażce trwale zmniejszasz maksymalne PW o 1. Jeśli spiryt spadnie do 0 PW, wraca do krainy spiry­tów, a ty zyskujesz Ogłuszenie do końca swojej następnej tury. nie możesz przemienić się ponownie do następnego Długiego Odpoczynku.",
+          "Jako darmową akcję, raz na rundę, możesz spróbować przywołać formę spiryta. Wykonaj {@variantrule Save|XPHB|rzut obronny} na Kondycję o ST 10 + dwukrotność SW spiryta. Przy sukcesie wykonaj {@variantrule Save|XPHB|rzut obronny} na Mądrość o ST 5 + SW spiryta. Przy porażce spiryt kontroluje ciało przez 1k4 godzin. Przy sukcesie zachowujesz kontrolę i możesz zakończyć przemianę jako akcję.",
+          "Po powrocie do swojej formy wykonaj {@variantrule Save|XPHB|rzut obronny} na Charyzmę o ST 10 + SW spiryta. Przy porażce trwale zmniejszasz maksymalne PW o 1. Jeśli spiryt spadnie do 0 PW, wraca do krainy spiry­tów, a ty zyskujesz Ogłuszenie do końca swojej następnej tury. nie możesz przemienić się ponownie do następnego Długiego Odpoczynku.",
           "Spiryt używa twojej premii biegłości, chyba że jego premia jest wyższa. na 5, 9, 13 i 17 poziomie ustal z Mistrzem Gry zwiększenie jego ST i premii."
         ]
       }
@@ -234,7 +234,7 @@
         "entries": [
           "Wymaganie: Kielich. Zwiększ jedną cechę o 1. Po udanym rzucie obronnym na Mądrość podczas przemiany w spiryta możesz wzmocnić formę. Jeśli nie zdałeś tego rzutu, decyzję podejmuje spiryt.",
           "Jednocześnie z przemianą wzmocniona forma rzuca na siebie {@spell Haste|XPHB|Pośpiech} bez zużywania miejsca zaklęć i utrzymuje na sobie Koncentrację na tym zaklęciu. Zyskuje także tymczasowe PW równe dwukrotności twojego poziomu. Możesz użyć tej cechy tyle razy, ile wynosi twoja premia biegłości na {@variantrule Long Rest|XPHB|Długi Odpoczynek}.",
-          "Po powrocie do swojej formy wykonaj {@variantrule Save|XPHB} na Kondycję o ST 10 + SW spiryta. Przy porażce zyskujesz 1 poziom Wyczerpania."
+          "Po powrocie do swojej formy wykonaj {@variantrule Save|XPHB|rzut obronny} na Kondycję o ST 10 + SW spiryta. Przy porażce zyskujesz 1 poziom Wyczerpania."
         ]
       }
     ]
@@ -312,7 +312,7 @@
       {
         "type": "list",
         "items": [
-          "Masz przewagę w rzutach obronnych na Kondycję wykonywanych w celu utrzymania {@status concentration} na twoich aktywnych mocach, gdy otrzymujesz obrażenia.",
+          "Masz przewagę w rzutach obronnych na Kondycję wykonywanych w celu utrzymania {@status concentration||koncentracji} na twoich aktywnych mocach, gdy otrzymujesz obrażenia.",
           "Kiedy ruch wrogiej istoty prowokuje twój atak okazyjny, możesz wykorzystać swoją reakcję na {@action Manifest a Power|TalPsi|manifestowanie mocy}, który celuje w to stworzenie, zamiast wykonywać atak okazyjny. Moc musi mieć czas manifestacji równy 1 akcji i musi obierać za cel tylko to stworzenie.",
           "Za każdym razem, gdy wzrasta napięcie, stres uruchamia bufor ochronny, który zapewnia tymczasowe punkty wytrzymałości {@dice 1d4}."
         ]

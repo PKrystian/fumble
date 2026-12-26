@@ -30,7 +30,7 @@ describe('localizeEntry', () => {
       source: 'XPHB',
       collection: 'lifeClass',
       size: 'Średni',
-      creatureType: 'Humanoidalny',
+      creatureType: 'Humanoid',
       _filterData: { name: 'Fighter', size: 'Medium', data: { type: 'D', level: 'I' } },
     });
     expect(result._filterData?.data).not.toHaveProperty('entries');
@@ -321,5 +321,22 @@ describe('localizeItems', () => {
     const result = localizeItems(items, { blinded: { name: 'Oślepiony' } });
     expect(result[0]!.name).toBe('Oślepiony');
     expect(result[1]!.name).toBe('Deafened');
+  });
+});
+
+describe('localized magic item variants', () => {
+  it('fills the bonus of the variant in translated text', () => {
+    const item = {
+      id: 'plus-one',
+      name: '+1 Weapon',
+      source: 'XDMG',
+      srd: true,
+      entries: ['You have a +1 bonus.'],
+      variant: { inherits: { bonusWeapon: '+1' } },
+    };
+    const [localized] = localizeItems([item], {
+      'plus-one': { entries: ['Masz premi\u0119 {=bonusWeapon}.'] },
+    });
+    expect(localized!.entries).toEqual(['Masz premi\u0119 +1.']);
   });
 });

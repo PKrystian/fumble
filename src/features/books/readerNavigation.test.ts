@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import type { Entry } from '@/data/compendium/entry';
-import { chapterForAnchor, resolveReaderTarget } from './readerNavigation';
+import {
+  chapterForAnchor,
+  requestedReaderChapter,
+  resolveReaderTarget,
+} from './readerNavigation';
 
 const chapters: Entry[] = [
   'Preface',
@@ -77,5 +81,78 @@ describe('reader navigation', () => {
         section: 'abc',
       }),
     ).toEqual({ target: noHeading, notice: 'chapter' });
+  });
+
+  it('opens the chapter that really holds the linked heading, table, or creature', () => {
+    const book: Entry[] = [
+      { type: 'section', name: 'Intro', entries: ['See {@creature Hill Giant|MM}.'] },
+      {
+        type: 'section',
+        name: 'Places',
+        entries: [
+          { type: 'entries', name: "D5. Speaker's Hut", entries: [] },
+          { type: 'table', caption: 'Random Rumors', rows: [] },
+          {
+            type: 'gallery',
+            images: [{ type: 'image', title: 'Map 1.1: The Swamp' }],
+          },
+          { type: 'item', name: 'Riddle', entry: { type: 'entries', name: 'Answer' } },
+        ],
+      },
+      'Loose text',
+    ];
+    const find = (
+      name: string | null,
+      requested = 0,
+      translated: (index: number) => Entry | undefined = () => undefined,
+    ) => requestedReaderChapter(book, requested, { name, page: null }, translated);
+    expect(find('D5. Speaker\u2019s Hut')).toBe(1);
+    expect(find('Random Rumors')).toBe(1);
+    expect(find('Map 1.1: The Swamp')).toBe(1);
+    expect(find('Answer')).toBe(1);
+    expect(find('Hill Giant', 1)).toBe(0);
+    expect(find('Intro')).toBe(0);
+    expect(find('Nowhere')).toBe(0);
+    expect(find(null)).toBe(0);
+    expect(find('Answer', 9)).toBe(9);
+    expect(
+      requestedReaderChapter(
+        book,
+        0,
+        { name: 'Answer', page: null, section: 'x' },
+        () => undefined,
+      ),
+    ).toBe(0);
+    expect(
+      find('Miejsca', 0, (index) =>
+        index === 1 ? { type: 'section', name: 'Miejsca', entries: [] } : undefined,
+      ),
+    ).toBe(1);
+  });
+
+  it('jumps to tables, maps, insets, and mentions in both languages', () => {
+    const chapter: Entry = {
+      type: 'section',
+      name: 'Places',
+      entries: [
+        { type: 'table', caption: 'Rumors', rows: [] },
+        { type: 'table', caption: 'Treasure', rows: [] },
+        { type: 'image', title: 'Map 1: Swamp' },
+      ],
+    };
+    const root = content(
+      '<p data-table-caption>Plotki</p><p data-table-caption>Skarby</p><figure><figcaption>Mapa 1: Bagno</figcaption></figure><p data-inset-title>Rada</p><a>Hill Giant</a>',
+    );
+    const jump = (name: string) =>
+      resolveReaderTarget(root, chapter, { name, page: null }).target?.textContent;
+    expect(jump('Treasure')).toBe('Skarby');
+    expect(jump('Plotki')).toBe('Plotki');
+    expect(jump('Map 1: Swamp')).toBe('Mapa 1: Bagno');
+    expect(jump('Rada')).toBe('Rada');
+    expect(jump('Hill Giant')).toBe('Hill Giant');
+    root.querySelector('[data-table-caption]')!.remove();
+    expect(
+      resolveReaderTarget(root, chapter, { name: 'Treasure', page: null }).notice,
+    ).toBe('chapter');
   });
 });

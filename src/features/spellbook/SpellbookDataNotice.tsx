@@ -1,3 +1,4 @@
+import { Download } from 'lucide-react';
 import { useState } from 'react';
 import { downloadTextFile } from '@/features/storage/downloadFile';
 import { confirmDialog } from '@/features/ui/confirmStore';
@@ -37,6 +38,7 @@ export function SpellbookDataNotice() {
         {blocked ? (
           <>
             <Button disabled={raw === null} onClick={() => download(true)}>
+              <Download size={16} aria-hidden="true" />{' '}
               {t('spellbook.storage.downloadOriginal')}
             </Button>
             <Button
@@ -55,7 +57,9 @@ export function SpellbookDataNotice() {
             </Button>
           </>
         ) : (
-          <Button onClick={() => download(false)}>{t('spellbook.storage.export')}</Button>
+          <Button onClick={() => download(false)}>
+            <Download size={16} aria-hidden="true" /> {t('spellbook.storage.export')}
+          </Button>
         )}
         <Link to="/data" className="document-link">
           {t('nav.data')}

@@ -268,7 +268,7 @@ test('loot keeps unsaved history exportable and restores scoped backups without 
   expect((await storedLoot(page)).history).toHaveLength(2);
   const data = { ...emptyLootData(), history: [first], selectedId: first.id };
   await page.goto('/data/');
-  await chooseToolBackup(page, 'Loot Generator: restore from a file', {
+  await chooseToolBackup(page, 'Restore from file: Loot Generator', {
     name: 'restore.json',
     mimeType: 'application/json',
     buffer: Buffer.from(

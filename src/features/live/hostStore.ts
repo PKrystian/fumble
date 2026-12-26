@@ -15,6 +15,7 @@ import {
   PROTOCOL_VERSION,
   RESUME_ATTEMPTS,
   RESUME_DELAY_MS,
+  RETRY_DELAYS_MS,
   roomPeerId,
 } from './config';
 import { createPeer, type LiveConnection, type LivePeer } from './peer';
@@ -41,6 +42,7 @@ interface HostState {
   status: HostStatus;
   code: string | null;
   error: HostError | null;
+  offline: boolean;
   players: Record<string, LivePlayer>;
   rolls: LiveRoll[];
 }
@@ -49,6 +51,7 @@ export const useLiveHost = create<HostState>(() => ({
   status: 'idle',
   code: null,
   error: null,
+  offline: false,
   players: {},
   rolls: [],
 }));
@@ -59,6 +62,7 @@ const connections = new Map<string, LiveConnection>();
 let session = 0;
 let unwatch: (() => void) | null = null;
 let retry: ReturnType<typeof setTimeout> | undefined;
+let reconnects = 0;
 
 let unwatchCampaign: (() => void) | null = null;
 
@@ -190,6 +194,10 @@ function hostError(type: string | undefined): HostError {
     : 'server';
 }
 
+function isOpen(): boolean {
+  return useLiveHost.getState().status === 'open';
+}
+
 function start(code: string, attempt: number, current: number, keep: boolean): void {
   createPeer(roomPeerId(code)).then(
     (candidate) => {
@@ -203,16 +211,23 @@ function start(code: string, attempt: number, current: number, keep: boolean): v
         saveHostSession(code);
         watchInitiative();
         watchCampaign();
-        set({ status: 'open', code });
+        reconnects = 0;
+        clearTimeout(retry);
+        set({ status: 'open', code, offline: false });
       });
       candidate.on('connection', (connection) => {
         if (peer === candidate) accept(connection);
       });
       candidate.on('disconnected', () => {
-        if (peer === candidate && !candidate.destroyed) candidate.reconnect();
+        if (peer !== candidate || candidate.destroyed || !isOpen()) return;
+        const delay = RETRY_DELAYS_MS[Math.min(reconnects, RETRY_DELAYS_MS.length - 1)];
+        reconnects += 1;
+        set({ offline: true });
+        clearTimeout(retry);
+        retry = setTimeout(() => candidate.reconnect(), delay);
       });
       candidate.on('error', (error) => {
-        if (peer !== candidate) return;
+        if (peer !== candidate || isOpen()) return;
         if (error.type === 'unavailable-id') {
           peer = null;
           candidate.destroy();
@@ -229,8 +244,9 @@ function start(code: string, attempt: number, current: number, keep: boolean): v
           }
         }
         shutdown();
-        saveHostSession(null);
-        set({ status: 'error', error: hostError(error.type), code: null, players: {} });
+        const reason = hostError(error.type);
+        if (!keep || reason !== 'network') saveHostSession(null);
+        set({ status: 'error', error: reason, code: null, players: {} });
       });
     },
     () => {
@@ -243,7 +259,15 @@ function open(code: string | null): void {
   const { status } = useLiveHost.getState();
   if (status === 'opening' || status === 'open') return;
   const current = ++session;
-  set({ status: 'opening', error: null, code: null, players: {}, rolls: [] });
+  reconnects = 0;
+  set({
+    status: 'opening',
+    error: null,
+    offline: false,
+    code: null,
+    players: {},
+    rolls: [],
+  });
   start(code ?? generateCode(), 0, current, code !== null);
 }
 
@@ -260,7 +284,14 @@ export function closeRoom(): void {
   session += 1;
   shutdown();
   saveHostSession(null);
-  set({ status: 'idle', error: null, code: null, players: {}, rolls: [] });
+  set({
+    status: 'idle',
+    error: null,
+    offline: false,
+    code: null,
+    players: {},
+    rolls: [],
+  });
 }
 
 export function removeLivePlayer(id: string): void {

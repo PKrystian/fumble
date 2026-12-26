@@ -7,6 +7,7 @@ import type {
   SpellEntry,
 } from '@/data/compendium/types';
 import builderJson from '@/data/generated/builder.json';
+import overlay from '@/data/generated/pl/items.json';
 import type { BuilderData, BuilderSpecies } from '@/data/transform/builder';
 import { generatedItems } from '@/features/spellbook/testCatalog';
 import {
@@ -24,7 +25,10 @@ import {
   improvementCap,
   improvementCount,
   masteryWeapons,
-  meetsPrerequisite,
+  meetsPrerequisites,
+  strikeOptions,
+  armorTraining,
+  type PrerequisiteContext,
   optionList,
   speciesGrant,
   speciesSpellOptions,
@@ -95,6 +99,41 @@ describe('class feature choices', () => {
     expect(fighter).not.toContain('dagger-phb');
   });
 
+  it('keeps weapons working with translated item data', () => {
+    const polish = items.map((item) => ({
+      ...item,
+      ...((overlay as Record<string, Partial<ItemEntry>>)[item.id] ?? {}),
+    }));
+    for (const id of ['fighter', 'rogue', 'barbarian', 'paladin', 'ranger'])
+      expect(ids(masteryWeapons(cls(id), polish))).toEqual(
+        ids(masteryWeapons(cls(id), items)),
+      );
+    expect(ids(choiceItems('weaponMartialMelee', polish))).toEqual(
+      ids(choiceItems('weaponMartialMelee', items)),
+    );
+    const fighter = ids(masteryWeapons(cls('fighter'), items));
+    expect(fighter).toContain('greatsword');
+    expect(fighter).not.toContain('laser-rifle');
+    expect(ids(masteryWeapons(cls('barbarian'), items))).not.toContain('longbow');
+  });
+
+  it('adds later class choices: skills, strikes and Mystic Arcanum', () => {
+    expect(classChoices(cls('barbarian'), 2).skills).toBe(0);
+    expect(classChoices(cls('barbarian'), 3).skills).toBe(1);
+    expect(classChoices(cls('warlock'), 10).arcana).toEqual([]);
+    expect(classChoices(cls('warlock'), 20).arcana).toEqual([6, 7, 8, 9]);
+    const names = (id: string) =>
+      strikeOptions(cls(id), undefined, classChoices(cls(id), 7).strike).map(
+        (option) => option.id,
+      );
+    expect(names('cleric')).toEqual(['divine-strike', 'potent-spellcasting']);
+    expect(names('druid')).toEqual(['potent-spellcasting', 'primal-strike']);
+    expect(names('fighter')).toEqual([]);
+    const local = strikeOptions(cls('cleric'), cls('cleric'), 'Blessed Strikes');
+    expect(local[0]!.name).toBe('Divine Strike');
+    expect(strikeOptions(undefined, undefined, 'Blessed Strikes')).toEqual([]);
+  });
+
   it('filters invocations by level and required pact', () => {
     const list = (level: number, chosen: string[]) =>
       ids(optionList(options, 'Eldritch Invocation', level, builder, chosen));
@@ -139,16 +178,45 @@ describe('ability score improvements and feats', () => {
   });
 
   it('checks feat prerequisites', () => {
-    expect(meetsPrerequisite('', 1, {})).toBe(true);
-    expect(meetsPrerequisite(undefined, 1, {})).toBe(true);
-    expect(meetsPrerequisite('Level 4+', 3, {})).toBe(false);
-    expect(meetsPrerequisite('Level 4+', 4, {})).toBe(true);
-    const either = 'Level 4+, Strength 13+ or Level 4+, Dexterity 13+';
-    expect(meetsPrerequisite(either, 4, { str: 10, dex: 14 })).toBe(true);
-    expect(meetsPrerequisite(either, 4, { str: 10, dex: 12 })).toBe(false);
-    expect(meetsPrerequisite('Level 4+, Spellcasting feature', 4, {})).toBe(true);
-    expect(meetsPrerequisite('Strength 13+', 1, { str: 13 })).toBe(true);
-    expect(meetsPrerequisite('Strength 13+', 1, { str: null })).toBe(false);
+    const known: PrerequisiteContext = {
+      level: 4,
+      scores: { str: 10, dex: 14 },
+      className: 'Fighter',
+      armor: new Set(['light']),
+      martialWeapons: false,
+      feats: new Set<string>(),
+      featCategories: new Set<string>(),
+      spellcasting: false,
+    };
+    const meets = (id: string, patch: Partial<PrerequisiteContext> = {}) =>
+      meetsPrerequisites(builder.prerequisites![id], { ...known, ...patch });
+    expect(meetsPrerequisites(undefined, known)).toBe(true);
+    expect(meetsPrerequisites([], known)).toBe(true);
+    expect(meets('athlete')).toBe(true);
+    expect(meets('athlete', { level: 3 })).toBe(false);
+    expect(meets('athlete', { scores: { str: null, dex: 12 } })).toBe(false);
+    expect(meets('heavily-armored')).toBe(false);
+    expect(meets('heavily-armored', { armor: new Set(['medium']) })).toBe(true);
+    expect(meets('war-caster')).toBe(false);
+    expect(meets('war-caster', { spellcasting: true })).toBe(true);
+    expect(meets('greater-mark-of-storm')).toBe(false);
+    expect(meets('greater-mark-of-storm', { feats: new Set(['mark-of-storm']) })).toBe(
+      true,
+    );
+    expect(meets('potent-dragonmark')).toBe(false);
+    expect(meets('potent-dragonmark', { featCategories: new Set(['D']) })).toBe(true);
+    expect(meets('fighting-initiate')).toBe(false);
+    expect(meets('fighting-initiate', { martialWeapons: true })).toBe(true);
+    expect(meets('elven-accuracy')).toBe(false);
+    expect(meets('squire-of-solamnia')).toBe(true);
+    expect(meets('squire-of-solamnia', { className: 'Wizard' })).toBe(false);
+  });
+
+  it('collects armor training from the class, orders and feats', () => {
+    expect([...armorTraining('Light, Shield', [], [])]).toEqual(['light', 'shield']);
+    expect(
+      armorTraining('', ['heavy', 'shields'], ['moderately-armored', 'alert']),
+    ).toEqual(new Set(['medium', 'heavy', 'shield']));
   });
 });
 

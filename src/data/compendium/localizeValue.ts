@@ -28,6 +28,11 @@ const POLISH_VALUES: Record<string, Record<string, string>> = {
     Unaligned: 'Bez charakteru',
     "as the eidolon's alignment": 'Zgodnie z charakterem eidolona',
     "host's alignment": 'Charakter gospodarza',
+    'Any Chaotic Alignment': 'Dowolny chaotyczny charakter',
+    'Any Evil Alignment': 'Dowolny zły charakter',
+    'Any Neutral Alignment': 'Dowolny neutralny charakter',
+    'Any Non-Good Alignment': 'Dowolny charakter poza dobrym',
+    'Any Non-Lawful Alignment': 'Dowolny charakter poza praworządnym',
     'chaotic silly': 'Chaotyczne figlarne',
     'chaotic sticky': 'Chaotyczne lepkie',
     'lawful grumpy': 'Praworządne marudne',
@@ -94,7 +99,7 @@ const POLISH_VALUES: Record<string, Record<string, string>> = {
     Recipe: 'Przepis',
     'Uncommon Cuisine': 'Niezwykła kuchnia',
     'The Fejwild': 'Kraina Feerii',
-    'The Yawning Portal': 'Ziewający Portal',
+    'The Yawning Portal': 'Yawning Portal',
     'The Driftwood Tavern': 'Karczma Dryfującego Konara',
     'The Moonstone Mask': 'Maska z Kamienia Księżycowego',
     'The Hissing Stones': 'Syczące Kamienie',
@@ -153,7 +158,7 @@ const POLISH_VALUES: Record<string, Record<string, string>> = {
     Fey: 'Fej',
     Fiend: 'Czart',
     Giant: 'Olbrzym',
-    Humanoid: 'Humanoidalny',
+    Humanoid: 'Humanoid',
     Monstrosity: 'Monstrum',
     Ooze: 'Maź',
     Plant: 'Roślina',
@@ -163,7 +168,7 @@ const POLISH_VALUES: Record<string, Record<string, string>> = {
     Keeper: 'Opiekun',
     'Totem Elemental': 'Żywiołak totemu',
     construct: 'Konstrukt',
-    Humanoidalny: 'Humanoidalny',
+    Humanoidalny: 'Humanoid',
     Aberracja: 'Aberracja',
     Bestia: 'Bestia',
     Czart: 'Czart',
@@ -307,7 +312,7 @@ const POLISH_VALUES: Record<string, Record<string, string>> = {
     Zmienna: 'Zmienna',
   },
   weaponCategory: {
-    martial: 'wojowa',
+    martial: 'wojskowa',
     simple: 'prosta',
   },
   featureType: {
@@ -479,7 +484,6 @@ const POLISH_LANGUAGE_NAMES: Record<string, string> = {
   Aqua: 'Akwan',
   Aquana: 'Akwan',
   Aquanie: 'Akwan',
-  Deep: 'Głębia',
   Draconic: 'Smoczy',
   Dwarvish: 'Krasnoludzki',
   Elvish: 'Elficki',
@@ -521,7 +525,6 @@ const POLISH_LANGUAGE_NAMES: Record<string, string> = {
   Piekielna: 'Piekielny',
   Piekielny: 'Piekielny',
   Podwspólny: 'Wspólny Podmroku',
-  Podmroku: 'Wspólny Podmroku',
   Gobliński: 'Gobliński',
   Goblinski: 'Gobliński',
   Goblinowy: 'Gobliński',
@@ -535,6 +538,95 @@ const POLISH_LANGUAGE_NAMES: Record<string, string> = {
   Druidzki: 'Druidyczny',
   Druidyzm: 'Druidyczny',
   telepathy: 'telepatia',
+};
+
+export const POLISH_LANGUAGE_LABELS: Record<string, string> = {
+  Aarakocra: 'Aarakocki',
+  Abanasinian: 'Abanasiński',
+  Aglarondan: 'Aglarondański',
+  Alzhedo: 'Alzhedański',
+  Aven: 'Aveński',
+  'Blink Dog': 'Mrugającego Psa',
+  Bullywug: 'Bullywugi',
+  Chessentan: 'Chessentański',
+  Chondathan: 'Chondatański',
+  'Coalition Pidgin': 'Pidgin Koalicji',
+  'Common Sign Language': 'Wspólny Język Migowy',
+  'Common Trade Pidgin': 'Wspólny Pidgin Handlowy',
+  Daelkyr: 'Daelkyrski',
+  Damaran: 'Damarański',
+  Dambrathan: 'Dambratański',
+  'Deep Crow': 'Głębinowej Wrony',
+  'Deep Speech': 'Głęboka Mowa',
+  Demonic: 'Demoniczny',
+  Ergot: 'Ergocki',
+  'Giant Eagle': 'Olbrzymiego Orła',
+  'Giant Elk': 'Olbrzymiego Łosia',
+  'Giant Owl': 'Olbrzymiej Sowy',
+  Gnoll: 'Gnollski',
+  Grell: 'Grellski',
+  Grung: 'Grungski',
+  Guran: 'Gurański',
+  Halruaan: 'Halruański',
+  Homarid: 'Homarydzki',
+  'Hook Horror': 'Hakowego Horroru',
+  'Ice Toad': 'Lodowej Ropuchy',
+  Illuskan: 'Illuskański',
+  Istarian: 'Istarski',
+  Itzocan: 'Itzokański',
+  Keldon: 'Keldoński',
+  Kenderspeak: 'Kenderski',
+  Kharolian: 'Kharoliański',
+  Khenra: 'Khenrański',
+  Kothian: 'Kothiański',
+  Kraul: 'Kraulski',
+  Kruthik: 'Krutycki',
+  Lantanese: 'Lantański',
+  Leonin: 'Leoniński',
+  Loxodon: 'Loksodoński',
+  Marquesian: 'Markwezjański',
+  Merfolk: 'Mermeni',
+  Midani: 'Midański',
+  Minotaur: 'Minotauryjski',
+  Modron: 'Modroński',
+  Mulhorandi: 'Mulhorandyjski',
+  Naga: 'Nagijski',
+  Naush: 'Naushański',
+  Nerakese: 'Nerakański',
+  Netherese: 'Netherański',
+  Nordmaarian: 'Nordmaarski',
+  Ogre: 'Ogrów',
+  Olman: 'Olmański',
+  Otyugh: 'Otyugi',
+  Quori: 'Quorijski',
+  Rashemi: 'Raszemi',
+  Reghedjic: 'Reghedżycki',
+  Riedran: 'Riedrański',
+  Roushoum: 'Rousoumski',
+  Sahuagin: 'Sahuaginów',
+  Sespech: 'Sespechański',
+  Shaaran: 'Szaarański',
+  Siren: 'Syreni',
+  Slaad: 'Slaadzki',
+  Solamnic: 'Solamnicki',
+  Sphinx: 'Sfinksów',
+  Thayan: 'Thayański',
+  "Thieves' Cant": 'Złodziejski Żargon',
+  'Thri-kreen': 'Thri-kreeński',
+  Tlincalli: 'Tlincallski',
+  Troglodyte: 'Troglodycki',
+  Tuigan: 'Tuigański',
+  Turmic: 'Turmicki',
+  Uluik: 'Uluicki',
+  'Umber Hulk': 'Umbrowego Kolosa',
+  Untheric: 'Unterycki',
+  Vampire: 'Wampirów',
+  Vedalken: 'Vedalkeński',
+  Vegepygmy: 'Wegepigmejów',
+  Waelan: 'Waelański',
+  'Winter Wolf': 'Zimowego Wilka',
+  Worg: 'Worgów',
+  Zemnian: 'Zemniański',
 };
 
 const POLISH_ABILITY_ABBREVIATIONS: Record<string, string> = {
@@ -570,6 +662,7 @@ export const POLISH_SKILL_NAMES: Record<string, string> = {
 const POLISH_HABITATS: Record<string, string> = {
   Acheron: 'Acheron',
   Any: 'Dowolne',
+  Planar: 'Planarne',
   Arctic: 'Arktyka',
   Astral: 'Plan Astralny',
   Beastlands: 'Kraina Bestii',
@@ -636,7 +729,6 @@ const POLISH_HABITATS: Record<string, string> = {
   Planarne: 'Planarne',
   Płaszczyznowy: 'Planarne',
   Planarny: 'Planarne',
-  Planar: 'Planarne',
   Płaska: 'Planarne',
   Górne: 'Wyższe Plany',
   Górny: 'Wyższe Plany',
@@ -896,7 +988,7 @@ const CREATURE_DESCRIPTOR_VALUES: Record<string, string> = {
   Mage: 'Mag',
   Medusa: 'Meduza',
   Mind: 'Umysł',
-  'Mind Flayer': 'Łupieżca umysłów',
+  'Mind Flayer': 'Pożeracz umysłów',
   Monk: 'Mnich',
   Mongrelfolk: 'Kundle',
   Ogre: 'Ogr',
@@ -908,16 +1000,16 @@ const CREATURE_DESCRIPTOR_VALUES: Record<string, string> = {
   'Shadar-kai': 'Shadar-kai',
   Shapeshifter: 'Zmiennokształtny',
   Shapechanger: 'Zmiennokształtny',
-  Shifter: 'Zmiennokształtny',
+  Shifter: 'Zmieniacz',
   Sorcerer: 'Zaklinacz',
   'Lava Child': 'Dziecko lawy',
   Tabaxi: 'Tabaxi',
   Tiefling: 'Diabelstwo',
   Titan: 'Tytan',
-  'Thri-kreen': 'Tri-kriny',
+  'Thri-kreen': 'Thri-kreen',
   Triton: 'Tryton',
   'Simic Hybrid': 'Hybryda Simic',
-  Tortle: 'Żółw',
+  Tortle: 'Żółwiołak',
   Troglodyte: 'Troglodyta',
   Vampire: 'Wampir',
   Warforged: 'Warforged',
@@ -931,7 +1023,7 @@ const CREATURE_DESCRIPTOR_VALUES: Record<string, string> = {
   'Zmieniacz Kształtu': 'Zmiennokształtny',
   'Dowolna Rasa': 'Dowolna rasa',
   'dowolna rasa': 'Dowolna rasa',
-  'Łupieżca Umysłów': 'Łupieżca umysłów',
+  'Łupieżca Umysłów': 'Pożeracz umysłów',
   'Wielki Mistrz': 'Wielki mistrz',
   'Dorosły Chromatyczny': 'Dorosły chromatyczny',
   'Młody Klejnotowy': 'Młody klejnotowy',
@@ -1025,6 +1117,13 @@ function localizedMeasurementKind(value: string): MeasurementKind {
   return /^(?:mili|mil|mila|milami|milach)$/iu.test(value) ? 'miles' : 'feet';
 }
 
+function polishMeasurementNumber(source: string, localized: string): string {
+  const digits = (value: string) => value.replace(/(?<=\d)[\s,.](?=\d{3})/g, '');
+  const amount = digits(source);
+  if (digits(localized).trim() === amount) return localized.trim().replace(/,/g, '');
+  return amount.replace(/\d{5,}/g, (value) => value.replace(/\B(?=(\d{3})+$)/g, ' '));
+}
+
 export function repairLocalizedMeasurements(source: string, localized: string): string {
   const sourceMatches = [
     ...source.matchAll(
@@ -1051,7 +1150,8 @@ export function repairLocalizedMeasurements(source: string, localized: string): 
           ? 'mil'
           : 'stóp';
     const start = localizedMatch.index!;
-    const replacement = sourceMatch[1] + ' ' + unit;
+    const replacement =
+      polishMeasurementNumber(sourceMatch[1]!, localizedMatch[1]!) + ' ' + unit;
     result =
       result.slice(0, start) +
       replacement +
@@ -1069,14 +1169,21 @@ function normalizedValue(value: string): string {
     .replace(/ł/g, 'l');
 }
 
+const normalizedValues = new WeakMap<Record<string, string>, Map<string, string>>();
+
 function lookupValue(values: Record<string, string>, value: string): string | undefined {
   const exact = values[value];
   if (exact) return exact;
-  const normalized = normalizedValue(value);
-  const key = Object.keys(values).find(
-    (candidate) => normalizedValue(candidate) === normalized,
-  );
-  return key ? values[key] : undefined;
+  let known = normalizedValues.get(values);
+  if (!known) {
+    known = new Map(
+      Object.entries(values)
+        .reverse()
+        .map(([key, localized]) => [normalizedValue(key), localized]),
+    );
+    normalizedValues.set(values, known);
+  }
+  return known.get(normalizedValue(value));
 }
 
 function preserveTokenCase(source: string, localized: string): string {
@@ -1124,6 +1231,12 @@ function localizeKnownWords(value: string, values: Record<string, string>): stri
   });
 }
 
+export function polishNumbers(value: string): string {
+  return value.replace(/\b\d{1,3}(?:,\d{3})+\b/g, (number) =>
+    Number(number.replaceAll(',', '')).toLocaleString('pl-PL'),
+  );
+}
+
 function localizeSenses(value: string): string {
   return localizeMeasure(
     localizeSpeed(
@@ -1144,6 +1257,8 @@ function localizeSenses(value: string): string {
 }
 
 function localizeLanguages(value: string): string {
+  const exact = POLISH_LANGUAGE_LABELS[value.trim()];
+  if (exact) return exact;
   const withLabels = localizeFilterLabels(value, POLISH_LANGUAGE_NAMES);
   return localizeOutsideMarkup(withLabels, (part) =>
     localizeSpeed(localizeKnownWords(part, POLISH_LANGUAGE_NAMES)),
@@ -1213,7 +1328,15 @@ function localizeFieldValue(value: string, field: string): string {
       ? 'Bez akcji'
       : value === 'Varies'
         ? 'Zmienny'
-        : localizeFieldValue(value, 'castingTime');
+        : value
+            .split(' or ')
+            .map((part) => localizeFieldValue(part, 'castingTime'))
+            .join(' lub ');
+  if (field === 'alignment')
+    return value
+      .split(' or ')
+      .map((part) => lookupValue(POLISH_VALUES.alignment!, part) ?? part)
+      .join(' lub ');
   if (field === 'creatureType') return localizeCreatureType(value);
   if (DAMAGE_FIELDS.has(field)) return localizeDamageValue(value);
   if (field === 'languages') return localizeLanguages(value);
@@ -1240,10 +1363,10 @@ function localizeFieldValue(value: string, field: string): string {
   if (field === 'saves') return localizeBonusList(value, POLISH_ABILITY_ABBREVIATIONS);
   if (field === 'skills') return localizeBonusList(value, POLISH_SKILL_NAMES);
   if (field === 'crDisplay') {
-    return value
+    return polishNumbers(value)
       .replace(/\bXP\b/g, 'PD')
       .replace(/\bPB\b/g, 'Premia biegłości')
-      .replace(/, or ([\d,]+) in lair\b/g, ', lub $1 w legowisku');
+      .replace(/, or ([\d\s]+) in lair\b/gu, ' lub $1 w legowisku');
   }
   if (field === 'size') field = 'objectSize';
   if (field === 'castingTime') {
@@ -1252,7 +1375,8 @@ function localizeFieldValue(value: string, field: string): string {
     if (value === 'Bonus Action') return 'Akcja dodatkowa';
     if (value === 'Reaction') return 'Reakcja';
     if (/^\d+\s+action\b/i.test(value)) return value.replace(/action/gi, 'akcja');
-    if (/^\d+\s+bonus\b/i.test(value)) return value.replace(/bonus/gi, 'akcja dodatkowa');
+    if (/^\d+\s+bonus\b/i.test(value))
+      return value.replace(/bonus(?: action)?/gi, 'akcja dodatkowa');
     if (/^\d+\s+reaction\b/i.test(value)) return value.replace(/reaction/gi, 'reakcja');
     if (/^reaction\b/i.test(value)) {
       return value

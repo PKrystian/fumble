@@ -50,7 +50,7 @@ for (const locale of ['', '/pl'] as const) {
     await expect(main.getByRole('heading', { name: text.start })).toBeVisible();
     await expect(main.getByRole('link', { name: text.create })).toHaveAttribute(
       'href',
-      `${locale}/character/`,
+      `${locale}/character/new/`,
     );
     for (const section of text.sections)
       await expect(main.getByRole('region', { name: section })).toBeVisible();
@@ -64,7 +64,7 @@ for (const locale of ['', '/pl'] as const) {
       await page.evaluate(() => localStorage.getItem('fumble-characters')),
     ).toBeNull();
 
-    const opener = main.getByRole('button', { name: text.search, exact: true });
+    const opener = main.getByRole('button', { name: new RegExp(`^${text.search}`) });
     await opener.click();
     const dialog = page.getByRole('dialog', { name: text.search });
     await dialog.getByRole('combobox').fill(text.tool);
@@ -123,7 +123,7 @@ for (const locale of ['', '/pl'] as const) {
     );
     await page
       .getByRole('main')
-      .getByRole('button', { name: text.search, exact: true })
+      .getByRole('button', { name: new RegExp(`^${text.search}`) })
       .focus();
     await reminder.getByRole('button', { name: text.later }).click();
     await expect(reminder).toHaveCount(0);
@@ -170,5 +170,5 @@ test('the skip link stays out of the layout and leads to the home content', asyn
   await page.keyboard.press('Enter');
   await expect(main).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(main.getByRole('button', { name: 'Search', exact: true })).toBeFocused();
+  await expect(main.getByRole('button', { name: /^Search/ })).toBeFocused();
 });

@@ -28,6 +28,8 @@ import {
 } from '@/features/homebrew/store';
 import { editionSpells } from '@/features/spellbook/casting';
 import { allowsEntry, type CampaignProfile } from '@/features/campaign/model';
+import { isFumbleHomebrew } from '@/features/homebrew/fumbleIndex';
+import { SKILLS } from '@/features/character/model';
 import type { Locale } from '@/i18n/locales';
 import { parseCustomItems, type CreatorDraft } from './model';
 import {
@@ -65,6 +67,34 @@ async function category<T extends CompendiumEntryBase>(id: string, locale: Local
   return { en, local };
 }
 
+const CLASS_OPTIONS = ['Eldritch Invocation', 'Metamagic'];
+const SUBCLASS_OPTIONS = ['Maneuver', 'Rune', 'AS', 'ED'];
+const SKILL_CHOICE = /Skills: choose (\d+) from ([^-]+)/i;
+
+export function campaignClassBuilder(cls: ClassEntry): BuilderClass {
+  const match = SKILL_CHOICE.exec(cls.proficiencies);
+  return {
+    skills: match
+      ? {
+          count: Number(match[1]),
+          from: match[2]!
+            .split(',')
+            .map((name) => name.trim().toLowerCase())
+            .flatMap(
+              (name) =>
+                SKILLS.find((skill) => skill.name.toLowerCase() === name)?.id ?? [],
+            ),
+        }
+      : null,
+    spellcastingAbility: null,
+    cantrips: null,
+    prepared: null,
+    equipment: [],
+  };
+}
+
+const OWN_VERSIONS = new Set(['XPHB', 'LFL']);
+
 function pairs<T extends CompendiumEntryBase>(
   en: T[],
   local: T[],
@@ -73,7 +103,7 @@ function pairs<T extends CompendiumEntryBase>(
 ): Pair<T>[] {
   const byId = new Map(local.map((entry) => [entry.id, entry]));
   return en
-    .filter((entry) => (!entry.hidden || entry.source === 'XPHB') && keep(entry))
+    .filter((entry) => (!entry.hidden || OWN_VERSIONS.has(entry.source)) && keep(entry))
     .map((entry) => ({ id: entry.id, en: entry, local: byId.get(entry.id)! }))
     .sort((a, b) => collator.compare(a.local.name, b.local.name));
 }
@@ -93,12 +123,18 @@ export const loadCreatorData = cachedLoader(async (locale): Promise<CreatorData>
       category<OptionalFeatureEntry>('optionalfeatures', locale),
     ]);
   const collator = new Intl.Collator(locale);
+  const campaign = Object.fromEntries(
+    catalog.classes
+      .filter(isFumbleHomebrew)
+      .map((entry) => [entry.id, campaignClassBuilder(entry as unknown as ClassEntry)]),
+  );
+  const classes = { ...builder.classes, ...campaign };
   return {
-    builder,
+    builder: { ...builder, classes },
     classes: pairs(
       catalog.classes,
       catalog.localizedClasses,
-      (entry) => Boolean(builder.classes[entry.id]),
+      (entry) => Boolean(classes[entry.id]),
       collator,
     ),
     backgrounds: pairs(
@@ -127,8 +163,9 @@ export const loadCreatorData = cachedLoader(async (locale): Promise<CreatorData>
       options.en,
       options.local,
       (entry) =>
-        sourceEdition(entry.source) === '2024' &&
-        ['Eldritch Invocation', 'Metamagic'].includes(entry.featureType),
+        CLASS_OPTIONS.includes(entry.featureType)
+          ? sourceEdition(entry.source) === '2024'
+          : SUBCLASS_OPTIONS.includes(entry.featureType),
       collator,
     ),
     items: new Map(items.local.map((entry) => [entry.id, entry])),

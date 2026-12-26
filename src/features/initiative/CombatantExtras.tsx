@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import { Plus, RotateCcw, X } from 'lucide-react';
 import { CONDITION_IDS } from '@/features/character/model';
 import { Button, IconButton, Select, TextInput } from '@/features/ui/primitives';
+import { sortedByLabel } from '@/i18n/sortedByLabel';
 import { useT } from '@/i18n/useT';
 import { effectText } from './effectText';
 import { InitiativeDialog } from './InitiativeDialog';
@@ -21,7 +22,7 @@ interface ExtrasProps {
 }
 
 export function ConditionControls({ row, name, blocked }: ExtrasProps) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const updateCombatant = useInitiativeStore((state) => state.updateCombatant);
   const active = row.conditionIds ?? [];
   const label = (id: string) => t(`character.sheet.conditionNames.${id}`);
@@ -34,7 +35,7 @@ export function ConditionControls({ row, name, blocked }: ExtrasProps) {
             {label(id)}
             <IconButton
               size="sm"
-              variant="ghost"
+              variant="remove"
               label={t('initiative.removeCondition', { condition: label(id), name })}
               disabled={blocked}
               onClick={() =>
@@ -43,7 +44,7 @@ export function ConditionControls({ row, name, blocked }: ExtrasProps) {
                 })
               }
             >
-              <X size={14} aria-hidden="true" />
+              <X size={16} aria-hidden="true" />
             </IconButton>
           </span>
         ))}
@@ -59,7 +60,11 @@ export function ConditionControls({ row, name, blocked }: ExtrasProps) {
           }}
         >
           <option value="">{t('initiative.addCondition')}</option>
-          {CONDITION_IDS.filter((id) => !active.includes(id)).map((id) => (
+          {sortedByLabel(
+            CONDITION_IDS.filter((id) => !active.includes(id)),
+            label,
+            locale,
+          ).map((id) => (
             <option key={id} value={id}>
               {label(id)}
             </option>
@@ -87,19 +92,19 @@ export function EffectControls({ row, name, blocked }: ExtrasProps) {
               </span>
               <IconButton
                 size="sm"
-                variant="ghost"
+                variant="remove"
                 label={t('initiative.removeEffect', { effect: effect.name, name })}
                 disabled={blocked}
                 onClick={() => removeEffect(row.id, effect.id)}
               >
-                <X size={14} aria-hidden="true" />
+                <X size={16} aria-hidden="true" />
               </IconButton>
             </li>
           ))}
         </ul>
       )}
       <Button size="sm" disabled={blocked} onClick={() => setOpen(true)}>
-        <Plus size={14} aria-hidden="true" />
+        <Plus size={16} aria-hidden="true" />
         {t('initiative.addEffect')}
       </Button>
       {open && <EffectDialog row={row} name={name} onClose={() => setOpen(false)} />}
@@ -130,7 +135,11 @@ function EffectDialog({
   const nameInvalid = !effect.trim();
 
   return (
-    <InitiativeDialog title={t('initiative.addEffectFor', { name })} onClose={onClose}>
+    <InitiativeDialog
+      title={t('initiative.addEffectFor', { name })}
+      onClose={onClose}
+      draft={[effect, rounds, save]}
+    >
       <form
         className="space-y-4"
         noValidate
@@ -204,11 +213,11 @@ function EffectDialog({
             onChange={(event) => setSave(event.target.value)}
           />
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap justify-end gap-2">
+          <Button onClick={onClose}>{t('common.cancel')}</Button>
           <Button type="submit" variant="primary">
             {t('initiative.addEffect')}
           </Button>
-          <Button onClick={onClose}>{t('common.cancel')}</Button>
         </div>
       </form>
     </InitiativeDialog>
@@ -255,7 +264,7 @@ export function CounterControls({ row, name, blocked }: ExtrasProps) {
               disabled={blocked || counter.used === 0}
               onClick={() => updateCombatant(row.id, { [key]: { ...counter, used: 0 } })}
             >
-              <RotateCcw size={14} aria-hidden="true" />
+              <RotateCcw size={16} aria-hidden="true" />
             </IconButton>
           </div>
         </div>

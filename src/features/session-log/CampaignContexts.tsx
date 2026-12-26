@@ -1,7 +1,8 @@
 import { useId, useState } from 'react';
-import { Plus, Trash2, X } from 'lucide-react';
+import { Plus, Trash2, X, Undo2 } from 'lucide-react';
 import { Button, IconButton, Select, TextInput } from '@/features/ui/primitives';
 import { inputClass } from '@/features/ui/styles';
+import { useDiscardGuard } from '@/features/ui/discardGuard';
 import { useDialogFocus } from '@/features/ui/useDialogFocus';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { useT } from '@/i18n/useT';
@@ -16,7 +17,6 @@ export function CampaignContextsDialog({
 }) {
   const { t } = useT();
   const titleId = useId();
-  const ref = useDialogFocus(open, onClose);
   const contexts = useSessionStore((state) => state.contexts);
   const [selectedId, setSelectedId] = useState('');
   const [newName, setNewName] = useState('');
@@ -27,9 +27,11 @@ export function CampaignContextsDialog({
     sessions: string[];
   } | null>(null);
   const context = contexts.find((item) => item.id === selectedId) ?? contexts[0];
+  const { close } = useDiscardGuard(onClose, open && Boolean(newName.trim()));
+  const ref = useDialogFocus(open, close);
   if (!open) return null;
   return (
-    <div className="dialog-overlay z-50" onClick={onClose}>
+    <div className="dialog-overlay z-50" onClick={close}>
       <section
         ref={ref}
         tabIndex={-1}
@@ -46,13 +48,8 @@ export function CampaignContextsDialog({
             </h2>
             <p className="mt-2 text-sm text-ink-400">{t('sessionLog.contextHelp')}</p>
           </div>
-          <IconButton
-            label={t('common.close')}
-            variant="ghost"
-            size="sm"
-            onClick={onClose}
-          >
-            <X size={18} aria-hidden="true" />
+          <IconButton label={t('common.close')} variant="ghost" size="sm" onClick={close}>
+            <X size={16} aria-hidden="true" />
           </IconButton>
         </header>
         <div className="space-y-6 overflow-y-auto p-4">
@@ -226,7 +223,7 @@ export function CampaignContextsDialog({
                   setRemoved(null);
                 }}
               >
-                {t('sessionLog.undo')}
+                <Undo2 size={16} aria-hidden="true" /> {t('sessionLog.undo')}
               </Button>
             </div>
           )}
@@ -366,7 +363,7 @@ export function SessionContextPanel({
                 setAdded(null);
               }}
             >
-              {t('sessionLog.undo')}
+              <Undo2 size={16} aria-hidden="true" /> {t('sessionLog.undo')}
             </Button>
           )}
         </div>

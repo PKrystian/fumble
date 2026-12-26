@@ -13,6 +13,10 @@ interface ExtendableEvent {
   waitUntil: (promise: Promise<unknown>) => void;
 }
 
+interface MessageEvent extends ExtendableEvent {
+  data?: { type?: string; urls?: string[] };
+}
+
 interface FetchEvent extends ExtendableEvent {
   request: Request;
   respondWith: (response: Promise<Response>) => void;
@@ -30,8 +34,10 @@ export function startServiceWorker(scope: WorkerScope) {
   scope.addEventListener('activate', (event: ExtendableEvent) =>
     event.waitUntil(worker.activate().then(() => scope.clients.claim())),
   );
-  scope.addEventListener('message', (event: { data?: { type?: string } }) => {
+  scope.addEventListener('message', (event: MessageEvent) => {
     if (event.data?.type === 'SKIP_WAITING') void scope.skipWaiting();
+    if (event.data?.type === 'REMEMBER' && Array.isArray(event.data.urls))
+      event.waitUntil(worker.remembered(event.data.urls));
   });
   scope.addEventListener('fetch', (event: FetchEvent) => {
     if (worker.handles(event.request)) event.respondWith(worker.handle(event.request));

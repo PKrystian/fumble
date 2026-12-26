@@ -30,12 +30,12 @@ import {
   skillBonus,
   spellAttackBonus,
   unarmedStrike,
-  walkingSpeed,
   weaponAttack,
   type ActiveEffect,
   type Character,
 } from './model';
 import { useSheetRoll } from './rolls';
+import { walkingSpeed } from './situations';
 
 const t = (key: string) => key;
 
@@ -67,6 +67,15 @@ const weapon = {
 };
 
 describe('character effects', () => {
+  it('works out Mage Armor from the armor class without armor', () => {
+    const bare = {
+      ...createCharacter('Mira'),
+      abilities: { str: 10, dex: 16, con: 10, int: 16, wis: 10, cha: 10 },
+    };
+    const preset = EFFECT_PRESETS.find((entry) => entry.id === 'mageArmor')!;
+    expect(preset.modifiers(bare)).toEqual([modifier('ac', { bonus: 3 })]);
+  });
+
   it('works only while active and, for concentration, while concentrating', () => {
     const on = effect({ id: 'a', modifiers: [modifier('ac', { bonus: 1 })] });
     const off = effect({ id: 'b', active: false });

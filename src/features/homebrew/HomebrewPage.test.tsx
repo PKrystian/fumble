@@ -140,7 +140,7 @@ describe('personal Homebrew', () => {
     type(/^Description/, 'Base text');
     click('Polski');
     type('Name', 'Dar Magii');
-    click('Base');
+    click('All languages');
     const input = container.querySelector('input[accept="image/*"]')!;
     fireEvent.change(input, { target: { files: [new File(['x'], 'crop.png')] } });
     click('Cancel crop');
@@ -580,6 +580,11 @@ describe('personal Homebrew', () => {
       'entry could not be saved',
     );
     fireEvent.keyDown(window, { key: 'Escape' });
+    fireEvent.click(
+      within(await screen.findByRole('alertdialog')).getByRole('button', {
+        name: 'Discard changes',
+      }),
+    );
     await waitClosed();
     expect(screen.getByText(/changed in another tab/)).toBeVisible();
     click('Load stored version');

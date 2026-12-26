@@ -242,6 +242,26 @@ describe('image storage', () => {
     expect(backend.remove).toHaveBeenCalledOnce();
   });
 
+  it('keeps images of kept unreadable originals', async () => {
+    const old = Date.now() - UNUSED_IMAGE_AGE - 1;
+    const kept = 'b'.repeat(24);
+    const storage = new MemoryStorage();
+    storage.setItem(
+      'fumble.unreadable.fumble-battle-map',
+      `{"map":${JSON.stringify(ref(kept))},`,
+    );
+    storage.setItem('other', JSON.stringify([ref('d'.repeat(24))]));
+    const { backend } = await prepared(
+      [
+        { id: kept, data: big('h'), savedAt: old },
+        { id: 'd'.repeat(24), data: big('j'), savedAt: old },
+      ],
+      storage,
+    );
+    expect(backend.remove).toHaveBeenCalledWith(['d'.repeat(24)]);
+    expect(imageUsage().count).toBe(1);
+  });
+
   it('keeps images when they cannot be removed', async () => {
     const old = Date.now() - UNUSED_IMAGE_AGE - 1;
     const backend = memoryBackend([{ id: ID, data: big('p'), savedAt: old }]);

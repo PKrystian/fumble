@@ -42,6 +42,12 @@ describe('localizeCompendiumValue', () => {
         'Zasięg 3 stóp lub 1 mila.',
       ),
     ).toBe('Zasięg 10 stóp lub 1 mila.');
+    expect(
+      repairLocalizedMeasurements('Within 1,000 feet.', 'W promieniu 1000 stóp.'),
+    ).toBe('W promieniu 1000 stóp.');
+    expect(
+      repairLocalizedMeasurements('Above 20,000 feet.', 'Powyżej 6000 metrów.'),
+    ).toBe('Powyżej 20 000 stóp.');
     expect(repairLocalizedMeasurements('No distance.', 'Brak odległości.')).toBe(
       'Brak odległości.',
     );
@@ -54,9 +60,7 @@ describe('localizeCompendiumValue', () => {
     expect(localizeCompendiumValue('Construct (Talent)', 'pl', 'creatureType')).toBe(
       'Konstrukt (Talent)',
     );
-    expect(localizeCompendiumValue('Humanoid', 'pl', 'creatureType')).toBe(
-      'Humanoidalny',
-    );
+    expect(localizeCompendiumValue('Humanoid', 'pl', 'creatureType')).toBe('Humanoid');
     expect(
       localizeCompendiumValue(
         '30 ft.; Climb 30 ft. (Land only); Fly 40 ft. (Air only); Swim 30 ft. (Water only); Burrow 20 ft.',
@@ -222,7 +226,7 @@ describe('localizeCompendiumValue', () => {
       ),
     ).toBe('Intuicja +14, Percepcja +22, Perswazja +18');
     expect(localizeCompendiumValue('4 (XP 1,100; PB +2)', 'pl', 'crDisplay')).toBe(
-      '4 (PD 1,100; Premia biegłości +2)',
+      '4 (PD 1100; Premia biegłości +2)',
     );
     expect(
       localizeCompendiumValue(
@@ -230,7 +234,7 @@ describe('localizeCompendiumValue', () => {
         'pl',
         'crDisplay',
       ),
-    ).toBe('21 (PD 33,000, lub 41,000 w legowisku; Premia biegłości +7)');
+    ).toBe('21 (PD 33\u00a0000 lub 41\u00a0000 w legowisku; Premia biegłości +7)');
   });
 
   it('covers sparse metadata fields and localization fallbacks', () => {

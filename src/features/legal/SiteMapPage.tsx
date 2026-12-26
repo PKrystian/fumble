@@ -36,7 +36,7 @@ export function SiteMapPage() {
           {t('nav.compendium')}
         </h2>
         <p className="mt-2 text-sm text-ink-400">{t('siteMap.catalogHint')}</p>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-4 grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((category) => (
             <li key={category.id}>
               <Link
@@ -59,7 +59,7 @@ export function SiteMapPage() {
           ))}
         </ul>
       </section>
-      <div className="mt-8 grid gap-8 sm:grid-cols-2">
+      <div className="mt-8 grid gap-8 grid-cols-1 sm:grid-cols-2">
         <section>
           <h2 className="section-title">{t('siteMap.tools')}</h2>
           <ul className="mt-3">

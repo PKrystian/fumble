@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { Pencil, Plus, SlidersHorizontal, Trash2 } from 'lucide-react';
+import { Pencil, Plus, SlidersHorizontal, Trash2, RotateCcw, Undo2 } from 'lucide-react';
 import { normalizeSearchText } from '@/data/compendium/searchText';
 import { sourceName } from '@/data/compendium/sources';
 import { categories } from '@/features/compendium/categories';
@@ -11,6 +11,7 @@ import { panelClass } from '@/features/ui/styles';
 import { useUrlSearchState } from '@/features/ui/useUrlSearchState';
 import { Link } from '@/i18n/path';
 import type { Locale } from '@/i18n/locales';
+import { hasFormTexts } from './forms';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
 import { FUMBLE_LIBRARY_PAGE_SIZE, libraryPage } from './fumbleLibraryView';
@@ -43,7 +44,8 @@ function matchingTranslations(entry: HomebrewEntry) {
             (typeof translation.subtitle === 'string' && translation.subtitle.trim()) ||
             (typeof translation.body === 'string' && translation.body.trim()),
           )
-        : locale !== entry.baseLocale,
+        : locale !== entry.baseLocale &&
+          (!entry.form || hasFormTexts(entry.form, locale as Locale)),
     )
     .map(([locale]) => locale.toUpperCase());
 }
@@ -243,21 +245,25 @@ export function HomebrewPage() {
   return (
     <div className="page-shell page-shell-wide space-y-6">
       <header className="space-y-3">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h1 className="page-title">{t('nav.homebrew')}</h1>
-            <p className="page-description">{t('homebrew.personalDescription')}</p>
-          </div>
-          <Button
-            ref={newButton}
-            variant="primary"
-            disabled={blocked}
-            onClick={() => setEditor({ kind: 'new' })}
-          >
-            <Plus size={16} aria-hidden="true" /> {t('homebrew.newEntry')}
-          </Button>
-        </div>
-        <HomebrewData notify={notify} />
+        <HomebrewData
+          notify={notify}
+          heading={
+            <>
+              <h1 className="page-title">{t('nav.homebrew')}</h1>
+              <p className="page-description">{t('homebrew.personalDescription')}</p>
+            </>
+          }
+          action={
+            <Button
+              ref={newButton}
+              variant="primary"
+              disabled={blocked}
+              onClick={() => setEditor({ kind: 'new' })}
+            >
+              <Plus size={16} aria-hidden="true" /> {t('homebrew.newEntry')}
+            </Button>
+          }
+        />
       </header>
 
       {(notice || deleted) && (
@@ -275,7 +281,7 @@ export function HomebrewPage() {
           )}
           {deleted && (
             <Button size="sm" disabled={blocked} onClick={() => void undo()}>
-              {t('homebrew.undoDelete')}
+              <Undo2 size={16} aria-hidden="true" /> {t('homebrew.undoDelete')}
             </Button>
           )}
         </div>
@@ -356,6 +362,7 @@ export function HomebrewPage() {
                   update({ category: null, translation: null, page: null }, true)
                 }
               >
+                <RotateCcw size={16} aria-hidden="true" />{' '}
                 {t('compendium.filters.resetFilters')}
               </Button>
             )}
@@ -447,7 +454,7 @@ export function HomebrewPage() {
                         }}
                       />
                     )}
-                  <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+                  <div className="min-w-0 flex-[1_1_12rem] [overflow-wrap:anywhere]">
                     <div className="flex flex-wrap items-baseline gap-x-2">
                       {target ? (
                         <Link
@@ -481,7 +488,9 @@ export function HomebrewPage() {
                       <div className="mt-1 flex flex-wrap gap-1">
                         {entry.kind === 'imported' && (
                           <span className="badge">
-                            {t('homebrew.fromEtoolsBadge')},{' '}
+                            {entry.form || String(entry.data.id).startsWith('monster-')
+                              ? ''
+                              : `${t('homebrew.fromEtoolsBadge')}, `}
                             {entry.baseLocale.toUpperCase()}
                           </span>
                         )}
@@ -507,8 +516,8 @@ export function HomebrewPage() {
                       <Pencil size={16} aria-hidden="true" />
                     </IconButton>
                     <IconButton
+                      variant="remove"
                       label={t('character.list.deleteLabel', { name })}
-                      variant="danger"
                       size="sm"
                       disabled={blocked}
                       onClick={() => void remove(entry, index)}

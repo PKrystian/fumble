@@ -26,11 +26,13 @@ function NameGenerator({ sets }: { sets: NameSet[] }) {
   const surnameId = useId();
   const countId = useId();
   const [chosen, setChosen] = useState('');
+  const [species, setSpecies] = useState('');
   const [tableIndex, setTableIndex] = useState(0);
   const [surnameIndex, setSurnameIndex] = useState<number | null>(null);
   const [count, setCount] = useState<number>(10);
   const [names, setNames] = useState<string[]>([]);
   const [copied, setCopied] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
   const [saved, setSaved] = useState<{ id: string; name: string } | null>(null);
   const set = sets.find((item) => item.id === chosen) ?? sets[0]!;
   const table = set.tables[tableIndex]!;
@@ -44,7 +46,9 @@ function NameGenerator({ sets }: { sets: NameSet[] }) {
         : set.tables[surnameIndex]!;
 
   const copy = async (text: string, key: string) => {
-    if (await copyText(text)) setCopied(key);
+    const done = await copyText(text);
+    setFailed(!done);
+    if (done) setCopied(key);
   };
 
   return (
@@ -97,9 +101,9 @@ function NameGenerator({ sets }: { sets: NameSet[] }) {
               onChange={(event) => setSurnameIndex(Number(event.target.value))}
             >
               <option value="-1">{t('names.noSurname')}</option>
-              {set.tables.map((item, index) => (
-                <option key={item.option} value={String(index)}>
-                  {item.option}
+              {set.surnames.map((index) => (
+                <option key={index} value={String(index)}>
+                  {set.tables[index]!.option}
                 </option>
               ))}
             </Select>
@@ -126,6 +130,7 @@ function NameGenerator({ sets }: { sets: NameSet[] }) {
             variant="primary"
             onClick={() => {
               setNames(rollNames(table, surname, count));
+              setSpecies(set.name);
               setCopied(null);
             }}
           >
@@ -142,11 +147,11 @@ function NameGenerator({ sets }: { sets: NameSet[] }) {
         title={t('names.results')}
         action={
           names.length > 1 ? (
-            <Button size="sm" variant="ghost" onClick={() => copy(names.join('\n'), '*')}>
+            <Button size="sm" onClick={() => copy(names.join('\n'), '*')}>
               {copied === '*' ? (
-                <Check size={14} aria-hidden="true" />
+                <Check size={16} aria-hidden="true" />
               ) : (
-                <Copy size={14} aria-hidden="true" />
+                <Copy size={16} aria-hidden="true" />
               )}
               {t(copied === '*' ? 'generators.copied' : 'names.copyAll')}
             </Button>
@@ -170,11 +175,11 @@ function NameGenerator({ sets }: { sets: NameSet[] }) {
                     variant="ghost"
                     size="sm"
                     onClick={() => {
-                      const id = useNpcsStore.getState().add({ name, species: set.name });
+                      const id = useNpcsStore.getState().add({ name, species });
                       setSaved(id ? { id, name } : null);
                     }}
                   >
-                    <UserPlus size={14} aria-hidden="true" />
+                    <UserPlus size={16} aria-hidden="true" />
                   </IconButton>
                   <IconButton
                     label={t(copied === key ? 'generators.copied' : 'names.copy', {
@@ -185,15 +190,20 @@ function NameGenerator({ sets }: { sets: NameSet[] }) {
                     onClick={() => copy(name, key)}
                   >
                     {copied === key ? (
-                      <Check size={14} aria-hidden="true" />
+                      <Check size={16} aria-hidden="true" />
                     ) : (
-                      <Copy size={14} aria-hidden="true" />
+                      <Copy size={16} aria-hidden="true" />
                     )}
                   </IconButton>
                 </li>
               );
             })}
           </ul>
+        )}
+        {failed && (
+          <p role="alert" className="notice notice-error mt-3">
+            {t('common.clipboardError')}
+          </p>
         )}
         <p className="sr-only" role="status">
           {copied ? t('generators.copied') : ''}

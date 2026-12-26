@@ -326,7 +326,7 @@ describe('adding from the Compendium', () => {
     expect(await screen.findByRole('status')).toHaveTextContent(
       'Added attacks of Adult Red Dragon: 2.',
     );
-    expect(active().attacks.slice(1)).toMatchObject([
+    expect(active().attacks).toMatchObject([
       { name: 'Rend', count: 3, bonus: 14 },
       { name: 'Fire Breath', kind: 'save', dc: 21 },
     ]);
@@ -345,7 +345,7 @@ describe('adding from the Compendium', () => {
       'Seahorse has no attacks or saving throw damage to add.',
     );
 
-    useDprStore.getState().addAttacks(Array.from({ length: 9 }, () => attackDefaults()));
+    useDprStore.getState().addAttacks(Array.from({ length: 10 }, () => attackDefaults()));
     change(within(importPanel()).getByLabelText('Search monsters'), 'adult red dragon');
     mocks.fail = true;
     fireEvent.click(
@@ -398,9 +398,9 @@ describe('adding from the Compendium', () => {
       within(importPanel()).getByRole('button', { name: 'Add weapon attack' }),
     );
     expect(screen.getByRole('status')).toHaveTextContent('Added +1 Dagger.');
-    expect(active().attacks[1]).toMatchObject({ bonus: 8, damage: '1d4 + 5' });
+    expect(active().attacks).toMatchObject([{ bonus: 8, damage: '1d4 + 5' }]);
 
-    useDprStore.getState().addAttacks(Array.from({ length: 10 }, () => attackDefaults()));
+    useDprStore.getState().addAttacks(Array.from({ length: 11 }, () => attackDefaults()));
     fireEvent.click(
       within(importPanel()).getByRole('button', { name: 'Add weapon attack' }),
     );

@@ -17,6 +17,7 @@ import {
   SessionLogQuickPanel,
   SkillsPanel,
   SpellcastingPanel,
+  type SectionProps,
 } from './sections';
 import { TrackingPanel } from './TrackingPanel';
 import { useSheetRollMode } from './rolls';
@@ -61,12 +62,17 @@ vi.mock('./compendiumSync', async (importOriginal) => {
     ...actual,
     useClassEntry: (id: string) => (id === 'wizard' ? cls : undefined),
     useClassEntryPair: (id: string) => ({
-      localized: english[id],
-      english: english[id],
+      localized: id === 'wizard' ? { ...cls, ...english[id] } : english[id],
+      english: id === 'wizard' ? { ...cls, ...english[id] } : english[id],
       ready: true,
     }),
   };
 });
+
+const onAddClass = vi.fn();
+const Identity = (props: SectionProps) => (
+  <IdentityHeader {...props} onAddClass={onAddClass} />
+);
 
 vi.mock('./CompendiumPicker', () => ({
   CompendiumSelectField: ({
@@ -128,6 +134,7 @@ function setWide(wide: boolean) {
 
 describe('character sheet sections', () => {
   beforeEach(() => {
+    setWide(true);
     useRollStore.setState({ log: [], dockOpen: false, error: null });
     useSheetRollMode.setState({ mode: 'normal' });
   });
@@ -136,7 +143,7 @@ describe('character sheet sections', () => {
   });
 
   it('keeps a hidden campaign subclass that the character already uses', () => {
-    mount(IdentityHeader, {
+    mount(Identity, {
       ...createCharacter('Hero'),
       className: 'wizard',
       subclass: 'warlock-great-serpent',
@@ -150,7 +157,7 @@ describe('character sheet sections', () => {
   });
 
   it('edits identity, class, subclass, level and portrait', () => {
-    mount(IdentityHeader);
+    mount(Identity);
     fireEvent.change(screen.getByRole('textbox', { name: 'Name' }), {
       target: { value: 'Mira' },
     });
@@ -204,7 +211,7 @@ describe('character sheet sections', () => {
   });
 
   it('shows the header background behind the identity fields', () => {
-    mount(IdentityHeader, {
+    mount(Identity, {
       ...createCharacter('Hero'),
       className: 'wizard',
       backdrop: 'data:image/jpeg;base64,b',
@@ -217,17 +224,21 @@ describe('character sheet sections', () => {
   });
 
   it('adds, edits and removes extra classes for multiclassing', () => {
-    mount(IdentityHeader, {
+    const hero: Character = {
       ...createCharacter('Hero'),
       className: 'wizard',
       level: 3,
       abilities: { str: 8, dex: 10, con: 8, int: 10, wis: 10, cha: 10 },
-    });
+    };
+    const first = mount(Identity, hero);
     expect(screen.getByText(/Add another class to take levels in it/)).toBeVisible();
     fireEvent.click(screen.getByRole('button', { name: 'Add a class' }));
-    expect(currentCharacter()).toMatchObject({
+    expect(onAddClass).toHaveBeenCalledOnce();
+    first.unmount();
+    mount(Identity, {
+      ...hero,
       level: 4,
-      multiclass: [{ className: '', subclass: '', level: 1 }],
+      multiclass: [{ id: 'second', className: '', subclass: '', level: 1 }],
     });
     expect(screen.getByText('Character level: 4')).toBeVisible();
     expect(screen.getByRole('textbox', { name: 'Class level' })).toHaveValue('3');
@@ -268,10 +279,10 @@ describe('character sheet sections', () => {
   });
 
   it('keeps multiclassing closed without a class or at level 20', () => {
-    const { unmount } = mount(IdentityHeader);
+    const { unmount } = mount(Identity);
     expect(screen.getByRole('button', { name: 'Add a class' })).toBeDisabled();
     unmount();
-    mount(IdentityHeader, {
+    mount(Identity, {
       ...createCharacter('Hero'),
       className: 'wizard',
       level: 20,
@@ -295,7 +306,7 @@ describe('character sheet sections', () => {
   it('collapses identity details on narrow screens once a class is set', () => {
     setWide(false);
     const character = { ...createCharacter('Hero'), className: 'wizard' };
-    mount(IdentityHeader, character);
+    mount(Identity, character);
     const open = screen.getByRole('button', {
       name: 'Name, class, species, and background',
     });

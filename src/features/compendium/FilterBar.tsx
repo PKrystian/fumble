@@ -118,7 +118,7 @@ function FacetSection({
             onClick={() => setCollapsed(!collapsed)}
           >
             <ChevronDown
-              size={14}
+              size={16}
               aria-hidden="true"
               className={collapsed ? 'shrink-0 -rotate-90' : 'shrink-0'}
             />
@@ -238,6 +238,8 @@ function FacetSection({
   );
 }
 
+const CHIP_LIMIT = 6;
+
 export function FilterBar({
   filters,
   items,
@@ -258,7 +260,7 @@ export function FilterBar({
   const { t, locale } = useT();
   const id = useId();
   const [modalOpen, setModalOpen] = useState(false),
-    [summaryOpen, setSummaryOpen] = useState(true),
+    [allChips, setAllChips] = useState(false),
     [search, setSearch] = useState('');
   const dialogRef = useDialogFocus(modalOpen, () => setModalOpen(false));
   const counts = useMemo(
@@ -353,15 +355,14 @@ export function FilterBar({
   );
   return (
     <div className="border-b border-ink-700">
-      <div className="flex items-center gap-1 px-3 py-2">
+      <div className="flex items-center gap-1.5 px-3 py-2">
         {groups.length > 0 && (
-          <Button
-            variant="ghost"
-            size="sm"
-            className="mr-1 shrink-0"
-            onClick={() => setModalOpen(true)}
-          >
-            <SlidersHorizontal size={15} aria-hidden="true" />
+          <Button size="sm" className="shrink-0" onClick={() => setModalOpen(true)}>
+            <SlidersHorizontal
+              size={16}
+              aria-hidden="true"
+              className="lg:hidden xl:block"
+            />
             {t('compendium.filters.button')}
             {activeCount > 0 && <span className="badge tabular-nums">{activeCount}</span>}
           </Button>
@@ -371,7 +372,7 @@ export function FilterBar({
           value={sortField}
           onChange={(event) => onSortField(event.target.value)}
           aria-label={t('compendium.sort.label')}
-          className="min-w-0 flex-1 truncate sm:ml-auto sm:max-w-40 sm:flex-none"
+          className="min-w-0 flex-1 truncate"
         >
           <option value="name">{t('compendium.sort.byName')}</option>
           {sortOptions.map((filter) => (
@@ -381,7 +382,6 @@ export function FilterBar({
           ))}
         </Select>
         <IconButton
-          variant="ghost"
           size="sm"
           label={t(
             sortDir === 'asc'
@@ -392,46 +392,24 @@ export function FilterBar({
           onClick={onToggleSortDir}
         >
           {sortDir === 'asc' ? (
-            <ArrowUpNarrowWide size={14} />
+            <ArrowUpNarrowWide size={16} />
           ) : (
-            <ArrowDownWideNarrow size={14} />
+            <ArrowDownWideNarrow size={16} />
           )}
         </IconButton>
-        {activeCount > 0 && (
-          <>
-            <IconButton
-              variant="ghost"
-              size="sm"
-              label={t('compendium.filters.toggleSummary')}
-              aria-pressed={summaryOpen}
-              onClick={() => setSummaryOpen(!summaryOpen)}
-            >
-              <SlidersHorizontal size={14} />
-            </IconButton>
-            <IconButton
-              variant="ghost"
-              size="sm"
-              label={t('compendium.filters.resetFilters')}
-              onClick={onClear}
-            >
-              <RotateCcw size={14} />
-            </IconButton>
-          </>
-        )}
         <IconButton
-          variant="ghost"
           size="sm"
           label={t('compendium.filters.jumpRandom')}
           title={t('compendium.filters.randomEntry')}
           onClick={onRandom}
           disabled={resultCount === 0}
         >
-          <Shuffle size={14} />
+          <Shuffle size={16} />
         </IconButton>
       </div>
-      {summaryOpen && activeCount > 0 && (
+      {activeCount > 0 && (
         <div className="flex flex-wrap gap-1 border-t border-ink-800 px-3 py-2">
-          {activeChips.map((chip) => (
+          {(allChips ? activeChips : activeChips.slice(0, CHIP_LIMIT)).map((chip) => (
             <ToggleChip
               key={`${chip.filterId}:${chip.value}`}
               active
@@ -453,6 +431,22 @@ export function FilterBar({
               <X size={12} />
             </ToggleChip>
           ))}
+          {activeChips.length > CHIP_LIMIT && (
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-expanded={allChips}
+              onClick={() => setAllChips(!allChips)}
+            >
+              {allChips
+                ? t('compendium.filters.showLess')
+                : t('compendium.filters.showAllCount', { count: activeChips.length })}
+            </Button>
+          )}
+          <Button variant="ghost" size="sm" onClick={onClear}>
+            <RotateCcw size={16} aria-hidden="true" />{' '}
+            {t('compendium.filters.resetFilters')}
+          </Button>
         </div>
       )}
       {modalOpen && (

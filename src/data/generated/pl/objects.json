@@ -29,7 +29,7 @@
       {
         "name": "Kula armatnia (wymaga załadowania i wycelowania)",
         "entries": [
-          "{@atkr r} {@hit 6}, zasięg 600/2,400 stóp. {@h}44 ({@damage 8d10}) obrażenia obuchowe."
+          "{@atkr r} {@hit 6}, zasięg 600/2400 stóp. {@h}44 ({@damage 8d10}) obrażenia obuchowe."
         ]
       }
     ],
@@ -49,12 +49,12 @@
   },
   "eldritch-cannon": {
     "name": "Upiorna Armata",
-    "hp": "5 × poziom twojego rzemieślnika (rzucenie {@spell Mending|XPHB} na armatę przywraca jej {@dice 2d6} punktów wytrzymałości)",
+    "hp": "5 × poziom twojego rzemieślnika (rzucenie {@spell Mending|XPHB|Naprawa} na armatę przywraca jej {@dice 2d6} punktów wytrzymałości)",
     "actions": [
       {
         "name": "Aktywacja armaty (wymaga przebywania w promieniu 60 stóp od armaty)",
         "entries": [
-          "Jako {@variantrule Bonus Action|XPHB} rozkazujesz armacie użyć poniższej opcji: Miotacz Ognia, Balista Siłowa lub Obrońca; możesz nakazać armacie przemieścić się o maksymalnie 15 stóp przed lub po tej opcji:",
+          "Jako {@variantrule Bonus Action|XPHB|akcję dodatkową} rozkazujesz armacie użyć poniższej opcji: Miotacz Ognia, Balista Siłowa lub Obrońca; możesz nakazać armacie przemieścić się o maksymalnie 15 stóp przed lub po tej opcji:",
           {
             "type": "list",
             "style": "list-hang-notitle",
@@ -64,21 +64,21 @@
                 "type": "item",
                 "name": "Miotacz Ognia",
                 "entries": [
-                  "Armata wystrzeliwuje ogień w 15-stopowym {@variantrule Cone [Area of Effect]|XPHB|Stożku}. Każdy stwór w tym obszarze wykonuje rzut obronny na Zręczność przeciwko {@dcYourSpellSave}, otrzymując {@damage 2d8} obrażeń od ognia przy nieudanym rzucie lub połowę tych obrażeń przy udanym. Łatwopalne przedmioty w {@variantrule Cone [Area of Effect]|XPHB|Stożku}, które nie są noszone ani trzymane, zaczynają płonąć."
+                  "Armata wystrzeliwuje ogień w 15-stopowym {@variantrule Cone [Area of Effect]|XPHB|Stożku}. Każde stworzenie w tym obszarze wykonuje rzut obronny na Zręczność przeciwko {@dcYourSpellSave}, otrzymując {@damage 2d8} obrażeń od ognia przy nieudanym rzucie lub połowę tych obrażeń przy udanym. Łatwopalne przedmioty w {@variantrule Cone [Area of Effect]|XPHB|Stożku}, które nie są noszone ani trzymane, zaczynają płonąć."
                 ]
               },
               {
                 "type": "item",
                 "name": "Balista Siłowa",
                 "entries": [
-                  "Wykonaj zasięgowy atak zaklęciem wychodzący z armaty przeciwko jednemu stworowi lub przedmiotowi w promieniu 120 stóp od niej. W przypadku trafienia cel otrzymuje {@damage 2d8} obrażeń od mocy, a jeśli celem jest stwór, zostaje odepchnięty o maksymalnie 5 stóp od armaty."
+                  "Wykonaj zasięgowy atak zaklęciem wychodzący z armaty przeciwko jednemu stworzeniu lub przedmiotowi w promieniu 120 stóp od niej. W przypadku trafienia cel otrzymuje {@damage 2d8} obrażeń od mocy, a jeśli celem jest stworzenie, zostaje odepchnięte o maksymalnie 5 stóp od armaty."
                 ]
               },
               {
                 "type": "item",
                 "name": "Obrońca",
                 "entries": [
-                  "Armata emituje wybuch pozytywnej energii, który przyznaje jej samej oraz każdemu wybranemu przez ciebie stworowi w promieniu 10 stóp od armaty liczbę {@variantrule Temporary Hit Points|XPHB} równą {@dice 1d8} plus twój modyfikator Inteligencji (minimum +1)."
+                  "Armata emituje wybuch pozytywnej energii, który przyznaje jej samej oraz każdemu wybranemu przez ciebie stworzeniu w promieniu 10 stóp od armaty liczbę {@variantrule Temporary Hit Points|XPHB|tymczasowych punktów wytrzymałości} równą {@dice 1d8} plus twój modyfikator Inteligencji (minimum +1)."
                 ]
               }
             ]
@@ -106,7 +106,7 @@
       {
         "name": "Miotacz Ognia",
         "entries": [
-          "Armata wydycha ogień w sąsiadującym 15-stopowym stożku, który wskazujesz. Każdy stwór w tym obszarze musi wykonać rzut obronny na Zręczność przeciwko twojej Stopniu Trudności rzutu obronnego zaklęcia, otrzymując {@damage 2d8} obrażeń od ognia przy nieudanym rzucie lub połowę tych obrażeń przy udanym. Ogień podpala wszelkie łatwopalne przedmioty w tym obszarze, które nie są noszone ani trzymane."
+          "Armata wydycha ogień w sąsiadującym 15-stopowym stożku, który wskazujesz. Każde stworzenie w tym obszarze musi wykonać rzut obronny na Zręczność przeciwko twojej Stopniu Trudności rzutu obronnego zaklęcia, otrzymując {@damage 2d8} obrażeń od ognia przy nieudanym rzucie lub połowę tych obrażeń przy udanym. Ogień podpala wszelkie łatwopalne przedmioty w tym obszarze, które nie są noszone ani trzymane."
         ]
       }
     ],
@@ -139,7 +139,7 @@
       {
         "name": "Balista Siłowa",
         "entries": [
-          "Wykonaj zasięgowy atak zaklęciem, wychodzący z armaty, przeciwko jednemu stworowi lub przedmiotowi w promieniu 120 stóp od niej. W przypadku trafienia cel otrzymuje {@damage 2d8} obrażeń od mocy, a jeśli celem jest stwór, zostaje odepchnięty o maksymalnie 5 stóp od armaty."
+          "Wykonaj zasięgowy atak zaklęciem, wychodzący z armaty, przeciwko jednemu stworzeniu lub przedmiotowi w promieniu 120 stóp od niej. W przypadku trafienia cel otrzymuje {@damage 2d8} obrażeń od mocy, a jeśli celem jest stworzenie, zostaje odepchnięte o maksymalnie 5 stóp od armaty."
         ]
       }
     ],
@@ -172,7 +172,7 @@
       {
         "name": "Obrońca",
         "entries": [
-          "Armata emituje wybuch pozytywnej energii, który przyznaje jej samej oraz każdemu wybranemu przez ciebie stworowi w promieniu 10 stóp od niej liczbę tymczasowych punktów wytrzymałości równą {@damage 1d8} + twój modyfikator Inteligencji (minimum +1)."
+          "Armata emituje wybuch pozytywnej energii, który przyznaje jej samej oraz każdemu wybranemu przez ciebie stworzeniu w promieniu 10 stóp od niej liczbę tymczasowych punktów wytrzymałości równą {@damage 1d8} + twój modyfikator Inteligencji (minimum +1)."
         ]
       }
     ],
@@ -204,7 +204,7 @@
       {
         "name": "Miotacz Ognia",
         "entries": [
-          "{@actSave dex} {@dc 15}, każdy stwór w {@variantrule Line [Area of Effect]|XPHB|Linii} o długości 60 stóp i szerokości 5 stóp. {@actSaveFail} 14 ({@damage 4d6}) obrażeń od ognia, a stwór zaczyna płonąć. {@actSaveSuccess} Tylko połowa obrażeń"
+          "{@actSave dex} {@dc 15}, każde stworzenie w {@variantrule Line [Area of Effect]|XPHB|Linii} o długości 60 stóp i szerokości 5 stóp. {@actSaveFail} 14 ({@damage 4d6}) obrażeń od ognia, a stworzenie zaczyna płonąć. {@actSaveSuccess} Tylko połowa obrażeń"
         ]
       }
     ],
@@ -245,7 +245,7 @@
       {
         "name": "Toksyczna Beczka (wymaga załadowania i wycelowania)",
         "entries": [
-          "{@actSave con} {@dc 15}, każdy stwór w {@variantrule Sphere [Area of Effect]|XPHB|Kuli} o promieniu 20 stóp, wyśrodkowanej w punkcie od 30 do 300 stóp od wyrzutni. {@actSaveFail} 14 ({@damage 4d6}) obrażeń od trucizny. {@actSaveSuccess} Połowa obrażeń"
+          "{@actSave con} {@dc 15}, każde stworzenie w {@variantrule Sphere [Area of Effect]|XPHB|Kuli} o promieniu 20 stóp, wyśrodkowanej w punkcie od 30 do 300 stóp od wyrzutni. {@actSaveFail} 14 ({@damage 4d6}) obrażeń od trucizny. {@actSaveSuccess} Połowa obrażeń"
         ]
       }
     ],
@@ -264,7 +264,7 @@
     "gallery": [
       {
         "path": "objects/XDMG/Keg Launcher.webp",
-        "credit": "Kenta Davisa"
+        "credit": "Kent Davis"
       }
     ],
     "token": "objects/tokens/XDMG/Keg Launcher.webp"
@@ -275,7 +275,7 @@
       {
         "name": "Kula Błyskawic (wymaga wycelowania)",
         "entries": [
-          "{@atkr r} {@hit 6}, zasięg 300/1,200 stóp. {@h}22 ({@damage 4d10}) obrażenia od pioruna."
+          "{@atkr r} {@hit 6}, zasięg 300/1200 stóp. {@h}22 ({@damage 4d10}) obrażenia od pioruna."
         ]
       }
     ],
@@ -319,7 +319,7 @@
     "gallery": [
       {
         "path": "objects/XDMG/Mangonel.webp",
-        "credit": "Tomek Babey"
+        "credit": "Tom Babbey"
       }
     ]
   },
@@ -370,7 +370,7 @@
       {
         "name": "Wylanie (wymaga pełnego kotła)",
         "entries": [
-          "{@actSave dex} {@dc 15}, każdy stwór w 10-stopowym kwadracie bezpośrednio pod kotłem. {@actSaveFail} 10 ({@damage 3d6}) obrażeń od ognia. {@actSaveSuccess} Połowa obrażeń."
+          "{@actSave dex} {@dc 15}, każde stworzenie w 10-stopowym kwadracie bezpośrednio pod kotłem. {@actSaveFail} 10 ({@damage 3d6}) obrażeń od ognia. {@actSaveSuccess} Połowa obrażeń."
         ]
       }
     ],
@@ -394,7 +394,7 @@
       {
         "name": "Kamień z trebusza (wymaga załadowania i wycelowania)",
         "entries": [
-          "{@atkr r} {@hit 5}, zasięg 300/1,200 stóp (nie może trafić celów w promieniu 60 stóp od siebie). {@h}44 ({@damage 8d10}) obrażenia obuchowe."
+          "{@atkr r} {@hit 5}, zasięg 300/1200 stóp (nie może trafić celów w promieniu 60 stóp od siebie). {@h}44 ({@damage 8d10}) obrażenia obuchowe."
         ]
       }
     ],
@@ -431,7 +431,7 @@
     "gallery": [
       {
         "path": "objects/BMT/Unborn Palanquin.webp",
-        "credit": "Katarzyna Ladon"
+        "credit": "Katerina Ladon"
       }
     ]
   },
@@ -468,7 +468,7 @@
             "type": "attack",
             "attackType": "RW",
             "attackEntries": [
-              "{@hit +6} do trafienia, zasięg 600/2,400 stóp, jeden cel."
+              "{@hit +6} do trafienia, zasięg 600/2400 stóp, jeden cel."
             ],
             "hitEntries": [
               "44 ({@damage 8d10}) obrażeń obuchowych."
@@ -539,7 +539,7 @@
       {
         "name": "Wrzący Olej",
         "entries": [
-          "Kocioł wylewa wrzący olej na 10-stopowy kwadratowy obszar bezpośrednio pod nim. Każdy stwór w tym obszarze musi wykonać rzut obronny na Zręczność przeciwko {@dc 15}, otrzymując 10 ({@damage 3d6}) obrażeń od ognia przy nieudanym rzucie lub połowę tych obrażeń przy udanym."
+          "Kocioł wylewa wrzący olej na 10-stopowy kwadratowy obszar bezpośrednio pod nim. Każde stworzenie w tym obszarze musi wykonać rzut obronny na Zręczność przeciwko {@dc 15}, otrzymując 10 ({@damage 3d6}) obrażeń od ognia przy nieudanym rzucie lub połowę tych obrażeń przy udanym."
         ]
       }
     ],
@@ -557,7 +557,7 @@
             "type": "attack",
             "attackType": "RW",
             "attackEntries": [
-              "{@hit +5} do trafienia, zasięg 300/1,200 stóp (nie może trafić celów w promieniu 60 stóp od siebie), jeden cel."
+              "{@hit +5} do trafienia, zasięg 300/1200 stóp (nie może trafić celów w promieniu 60 stóp od siebie), jeden cel."
             ],
             "hitEntries": [
               "44 ({@damage 8d10}) obrażeń obuchowych."
@@ -584,7 +584,7 @@
     "size": "Duży",
     "immune": "kwas, trucizna, psychiczne",
     "token": "objects/tokens/WDMM/Animated Ghaunadaur Statue.webp",
-    "senses": "ślepota 10 stóp (ślepota poza tym promieniem)",
+    "senses": "ślepowidzenie 10 stóp (ślepy poza tym promieniem)",
     "actions": [
       {
         "name": "Pazur",
@@ -645,7 +645,7 @@
     "gallery": [
       {
         "path": "objects/DSotDQ/Boilerdrak.webp",
-        "credit": "Kenta Davisa"
+        "credit": "Kent Davis"
       }
     ],
     "actions": [
@@ -677,7 +677,7 @@
     "objectType": "Obiekt",
     "immune": "trucizna, psychiczna",
     "token": "objects/tokens/RMBRE/Captain A-Hole.webp",
-    "senses": "ślepota 30 stóp (ślepota poza tym promieniem)",
+    "senses": "ślepowidzenie 30 stóp (ślepy poza tym promieniem)",
     "actions": [
       {
         "name": "Armata",
@@ -698,7 +698,7 @@
     "gallery": [
       {
         "path": "objects/RMBRE/Captain A-Hole.webp",
-        "credit": "Troy Mały"
+        "credit": "Troy Little"
       }
     ]
   },
@@ -745,7 +745,7 @@
       {
         "name": "Worek rąk (wymaga obciążenia i celowania)",
         "entries": [
-          "Wystrzelony worek wijących się rąk ląduje w odległości od 30 do 100 stóp od mangonelu. W miejscu wylądowania worka pojawia się {@creature Swarm of Crawling Claws|XMM}."
+          "Wystrzelony worek wijących się rąk ląduje w odległości od 30 do 100 stóp od mangonelu. W miejscu wylądowania worka pojawia się {@creature Swarm of Crawling Claws|XMM|Rój Pełzających Dłoni}."
         ]
       }
     ]
@@ -766,7 +766,7 @@
     "objectType": "Broń oblężnicza",
     "actions": [
       {
-        "name": "Śruba balisty (wymaga obciążenia)",
+        "name": "Bełt Balisty (wymaga naładowania)",
         "entries": [
           "{@atkr r} {@hit 6}, zasięg 120/480 stóp. {@h}22 ({@damage 4d10}) obrażenia kłute."
         ]
@@ -816,12 +816,12 @@
     "gallery": [
       {
         "path": "objects/DSotDQ/Gnomeflinger.webp",
-        "credit": "Bruce'a Brenneise'a"
+        "credit": "Bruce Brenneise"
       }
     ],
     "actions": [
       {
-        "name": "Rzut personelu",
+        "name": "Wystrzelenie Załoganta",
         "entries": [
           "Gnomeflinger katapultuje średnie lub mniejsze stworzenie w odległości poziomej wynoszącej co najmniej 60 stóp, przy maksymalnej odległości poziomej wynoszącej 60 stóp, 150 stóp lub 300 stóp, w zależności od opcji wybranej podczas celowania katapulty. Podczas tej trajektorii stworzenie zawsze osiąga wysokość 60 stóp w pionie.",
           "Stworzenie, które na tej trajektorii zderza się z innym stworzeniem lub obiektem, otrzymuje 3 ({@damage 1d6}) obrażenia obuchowe za każde 10 stóp od gnomeflingera, którym się znajduje."

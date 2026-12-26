@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fumbleHomebrewItems } from '@/features/homebrew/fumbleHomebrew';
+import { fumbleHomebrewItems } from '@/features/homebrew/fumbleContent';
 import {
   buildPool,
   buildToolResults,
@@ -41,6 +41,7 @@ describe('search index scoring', () => {
     });
     expect(searchResults(english, 'dice roller')[0]?.to).toBe('/dice');
     expect(searchResults(english, 'treasure').map((item) => item.to)).toEqual([
+      '/dm/treasury',
       '/dm/loot',
     ]);
     expect(searchResults(english, 'zzz')).toEqual([]);
@@ -62,7 +63,7 @@ describe('search index scoring', () => {
         [result('Kości Roc'), result('Kościana Naga'), ...polish],
         'kosci',
       ).map((item) => item.name),
-    ).toEqual(['Ekran MG', 'Rzuty kośćmi', 'Kości Roc', 'Kościana Naga']);
+    ).toEqual(['Rzuty kośćmi', 'Ekran MG', 'Kości Roc', 'Kościana Naga']);
   });
 
   it('matches localized entries by their English names and respects the limit', () => {
@@ -78,6 +79,23 @@ describe('search index scoring', () => {
       'Kula Ognia',
     ]);
     expect(searchResults(pool, '   ')).toEqual([]);
+  });
+
+  it('finds words in any order and offers partial matches only as a last resort', () => {
+    const pool = ['Usu\u0144 Kl\u0105tw\u0119', 'Czerwony Smok', 'Smok'].map((name) => ({
+      kind: 'compendium' as const,
+      id: name,
+      name,
+      subtitle: '',
+      categoryLabel: '',
+      to: '/',
+    }));
+    const names = (query: string) =>
+      searchResults(pool, query).map((result) => result.name);
+    expect(names('smok czerwony')).toEqual(['Czerwony Smok']);
+    expect(names('zdj\u0119cie kl\u0105twy')).toEqual(['Usu\u0144 Kl\u0105tw\u0119']);
+    expect(names('smok niebieski')).toEqual(['Smok', 'Czerwony Smok']);
+    expect(names('czarny kot i pies')).toEqual([]);
   });
 
   it('matches Polish names without diacritics', () => {
@@ -197,5 +215,53 @@ describe('search index scoring', () => {
       }),
       expect.objectContaining({ name: 'Custom', to: '/homebrew' }),
     ]);
+  });
+
+  it('finds tools and rules by common names and abbreviations', () => {
+    const pool = (locale: 'en' | 'pl') => [
+      ...buildToolResults(locale),
+      ...[
+        ['classes/warlock', 'Czarownik', 'Warlock'],
+        ['classes/ranger', 'Łowca', 'Ranger'],
+        ['bestiary/scout', 'Tropiciel', 'Scout'],
+        ['rules/armor-class', 'Klasa Pancerza', 'Armor Class'],
+        ['rules/ability-score-and-modifier', 'Wartość cechy', 'Ability Score'],
+        ['species', 'Gatunki', 'Species'],
+        ['bestiary/usamigaras', 'Mag Usamigarasa', 'Mage of Usamigaras'],
+        ['spells/thaumaturgy', 'Motyw', 'Motif'],
+        ['recipes/feywild-eggs', 'Jajka', 'Feywild Eggs'],
+        ['items/feywild-shard', 'Odłamek Krainy', 'Feywild Shard'],
+        ['actions/hide', 'Ukrycie się', 'Hide'],
+      ].map(([to, name, englishName]) => ({
+        ...result(name!, englishName),
+        id: to!,
+        to: `/compendium/${to}`,
+      })),
+    ];
+    const first = (term: string, locale: 'en' | 'pl' = 'pl') =>
+      searchResults(pool(locale), term, 10)[0]?.to;
+    expect(first('zręczność')).toBe('/compendium/rules/ability-score-and-modifier');
+    expect(first('dexterity', 'en')).toBe('/compendium/rules/ability-score-and-modifier');
+    expect(first('czarnoksiężnik')).toBe('/compendium/classes/warlock');
+    expect(first('kp')).toBe('/compendium/rules/armor-class');
+    expect(first('AC', 'en')).toBe('/compendium/rules/armor-class');
+    expect(first('rasa')).toBe('/compendium/species');
+    expect(first('pdf')).toBe('/character');
+    expect(first('5e')).toBe('/compare');
+    expect(first('tekst')).toBe('/settings');
+    expect(first('feywild')).toBe('/compendium/items/feywild-shard');
+    expect(first('ukrywanie')).toBe('/compendium/actions/hide');
+    expect(first('hiding', 'en')).toBe('/compendium/actions/hide');
+    expect(first('czarnoksię')).toBe('/compendium/classes/warlock');
+    expect(
+      searchResults(pool('pl'), 'tropiciel', 2)
+        .map(({ to }) => to)
+        .sort(),
+    ).toEqual(['/compendium/bestiary/scout', '/compendium/classes/ranger']);
+    expect(
+      searchResults(pool('pl'), 'motyw', 2)
+        .map(({ to }) => to)
+        .sort(),
+    ).toEqual(['/compendium/spells/thaumaturgy', '/settings']);
   });
 });

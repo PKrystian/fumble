@@ -1,6 +1,7 @@
+import { dateText } from '@/features/schedule/format';
 import { useId } from 'react';
 import { Button, IconButton, SearchField, Select } from '@/features/ui/primitives';
-import { ArrowDownWideNarrow, ArrowUpWideNarrow } from 'lucide-react';
+import { ArrowDownWideNarrow, ArrowUpWideNarrow, RotateCcw } from 'lucide-react';
 import { useT } from '@/i18n/useT';
 import { formatDuration, sessionDateValue, type Session } from './store';
 import { filterSessions, type JournalSort } from './journal';
@@ -102,9 +103,9 @@ export function SessionList({
           }
         >
           {view.direction === 'asc' ? (
-            <ArrowUpWideNarrow size={18} aria-hidden="true" />
+            <ArrowUpWideNarrow size={16} aria-hidden="true" />
           ) : (
-            <ArrowDownWideNarrow size={18} aria-hidden="true" />
+            <ArrowDownWideNarrow size={16} aria-hidden="true" />
           )}
         </IconButton>
       </div>
@@ -116,7 +117,7 @@ export function SessionList({
           variant="ghost"
           onClick={() => onView({ query: '', campaign: '', page: 1 })}
         >
-          {t('sessionLog.clearFilters')}
+          <RotateCcw size={16} aria-hidden="true" /> {t('sessionLog.clearFilters')}
         </Button>
       )}
       <ul className="space-y-2">
@@ -134,8 +135,14 @@ export function SessionList({
                   {session.title.trim() || t('sessionLog.untitled')}
                 </span>
                 <span className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-ink-400">
-                  {date && <time dateTime={date}>{date}</time>}
-                  <span>{formatDuration(session.durationMs)}</span>
+                  {date && <time dateTime={date}>{dateText(date, locale)}</time>}
+                  {session.durationMs > 0 && (
+                    <span>
+                      {t('sessionLog.recorded', {
+                        time: formatDuration(session.durationMs),
+                      })}
+                    </span>
+                  )}
                   {session.campaign?.trim() && <span>{session.campaign}</span>}
                 </span>
                 <span className="mt-2 flex flex-wrap gap-2 text-xs text-ink-300">

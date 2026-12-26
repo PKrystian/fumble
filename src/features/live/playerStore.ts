@@ -157,6 +157,7 @@ function connect(code: string, characterId: string): void {
       peer = candidate;
       candidate.on('error', (error) => {
         if (current !== session) return;
+        if (connection?.open && useLivePlayer.getState().status === 'connected') return;
         fail(
           error.type === 'peer-unavailable'
             ? 'notFound'

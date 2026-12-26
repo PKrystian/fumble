@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { followStoredChanges, fumbleStorage } from '@/features/storage/safeStorage';
+import { mergeStored, protectedStorage } from '@/features/storage/keptData';
+import { followStoredChanges } from '@/features/storage/safeStorage';
 import { uid, type Currency, type InventoryItem } from '@/features/character/model';
 import {
   TREASURY_ITEM_LIMIT,
@@ -65,10 +66,9 @@ export const useTreasuryStore = create<TreasuryState>()(
     {
       name: TREASURY_KEY,
       version: TREASURY_VERSION,
-      storage: fumbleStorage,
+      storage: protectedStorage(TREASURY_VERSION),
       partialize: ({ coins, items, packages }) => ({ coins, items, packages }),
-      merge: (persisted, current) =>
-        isTreasuryData(persisted) ? { ...current, ...persisted } : current,
+      merge: mergeStored(TREASURY_KEY, isTreasuryData),
     },
   ),
 );

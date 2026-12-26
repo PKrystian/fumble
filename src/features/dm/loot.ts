@@ -1,6 +1,7 @@
 import type { Character } from '@/features/character/model';
 import type { ItemEntry } from '@/data/compendium/types';
-import { classIdForName } from '@/features/compendium/classNames';
+import { isProficient } from '@/features/character/compendiumRows';
+import { classIdForName, type ClassId } from '@/features/compendium/classNames';
 
 export type LootCharacter = Pick<
   Character,
@@ -190,10 +191,36 @@ const ARMOR_KEYWORDS: Record<string, string[]> = {
   Shield: ['shield', 'tarc', 'all armor', 'wszystk'],
 };
 
-const WEAPON_KEYWORDS: Record<'simple' | 'martial', string[]> = {
-  simple: ['simple', 'prosty', 'prostą', 'proste', 'all weapons', 'wszystk'],
-  martial: ['martial', 'wojsk', 'wojen', 'bojow', 'all weapons', 'wszystk'],
-};
+const ALL_WEAPONS = /all weapons|wszystk/i;
+const NAMED_WEAPONS: ReadonlyArray<readonly [item: RegExp, listed: RegExp]> = [
+  [/\bclub\b/i, /\bclubs?\b|maczug/i],
+  [/\bdagger\b/i, /\bdaggers?\b|sztylet/i],
+  [/\bdart\b/i, /\bdarts?\b|rzutk/i],
+  [/\bjavelin\b/i, /\bjavelins?\b|oszczep/i],
+  [/\bmace\b/i, /\bmaces?\b|buzdygan/i],
+  [/staff\b/i, /quarterstaf|kostur/i],
+  [/\bscimitar\b/i, /\bscimitars?\b|sejmitar/i],
+  [/\bsickle\b/i, /\bsickles?\b|sierp/i],
+  [/\bsling\b/i, /\bslings?\b|\bproc[aęy]/i],
+  [/\bspear\b/i, /\bspears?\b|w\u0142\u00f3czni/i],
+  [/hand crossbow/i, /hand crossbow|r\u0119czna kusza/i],
+  [/light crossbow/i, /light crossbow|lekka kusza/i],
+  [/long ?sword/i, /longsword|d\u0142ugi miecz/i],
+  [/short ?sword/i, /shortsword|kr\u00f3tki miecz/i],
+  [/\brapier\b/i, /rapier/i],
+];
+
+const WITHOUT_ARMOR: ReadonlySet<ClassId | undefined> = new Set<ClassId>([
+  'monk',
+  'sorcerer',
+  'wizard',
+]);
+
+const characterClassId = (className: string) =>
+  classIdForName(className.replace(/-(?:phb|tce)$/, ''));
+
+type UsableItem = Pick<ItemEntry, 'type' | 'attunement'> &
+  Partial<Pick<ItemEntry, 'name' | 'weaponCategory' | 'propertyRefs'>>;
 
 function matchesKeyword(proficiencyText: string, keywords: string[]): boolean {
   const text = proficiencyText.trim().toLowerCase();
@@ -201,52 +228,49 @@ function matchesKeyword(proficiencyText: string, keywords: string[]): boolean {
   return keywords.some((k) => text.includes(k));
 }
 
-export function isUsableBy(
-  item: Pick<ItemEntry, 'type' | 'attunement' | 'weaponCategory'>,
-  character: LootCharacter,
-): boolean {
+export function isUsableBy(item: UsableItem, character: LootCharacter): boolean {
   const requirement = item.attunement?.match(/^Requires attunement by (.+)$/i)?.[1];
   if (requirement) {
     const classes = requirement
       .split(/,\s*(?:or\s+)?|\s+or\s+/)
       .map((value) => classIdForName(value.replace(/^(?:a|an)\s+/i, '')));
-    const characterClass = classIdForName(character.className);
+    const characterClass = characterClassId(character.className);
     if (characterClass && classes.every(Boolean) && !classes.includes(characterClass))
       return false;
   }
   const armorKeywords = ARMOR_KEYWORDS[canonicalItemType(item.type)];
-  if (armorKeywords) return matchesKeyword(character.armorProficiencies, armorKeywords);
+  if (armorKeywords) {
+    const { armorProficiencies: known, className } = character;
+    if (!known.trim()) return !WITHOUT_ARMOR.has(characterClassId(className));
+    return matchesKeyword(known, armorKeywords);
+  }
 
   const itemType = canonicalItemType(item.type);
   if (
     (itemType === 'Melee Weapon' || itemType === 'Ranged Weapon') &&
     item.weaponCategory
   ) {
-    const category =
-      item.weaponCategory.toLowerCase().includes('simple') ||
-      item.weaponCategory.toLowerCase().includes('prosty')
-        ? 'simple'
-        : item.weaponCategory.toLowerCase().includes('martial') ||
-            /wojsk|wojen/.test(item.weaponCategory.toLowerCase())
-          ? 'martial'
-          : undefined;
-    if (!category) return true;
-    return matchesKeyword(character.weaponProficiencies, WEAPON_KEYWORDS[category]);
+    const { name = '', weaponCategory } = item;
+    const known = character.weaponProficiencies;
+    if (!/simple|prost|martial|wojsk|wojen/i.test(weaponCategory)) return true;
+    return (
+      !known.trim() ||
+      ALL_WEAPONS.test(known) ||
+      isProficient({ ...item, name, weaponCategory } as ItemEntry, known) ||
+      NAMED_WEAPONS.some(([own, listed]) => own.test(name) && listed.test(known))
+    );
   }
 
   return true;
 }
 
-export function isUsableByParty(
-  item: Pick<ItemEntry, 'type' | 'attunement' | 'weaponCategory'>,
-  characters: LootCharacter[],
-): boolean {
+export function isUsableByParty(item: UsableItem, characters: LootCharacter[]): boolean {
   if (characters.length === 0) return true;
   return characters.some((c) => isUsableBy(item, c));
 }
 
 export function usableByNames(
-  item: Pick<ItemEntry, 'type' | 'attunement' | 'weaponCategory'>,
+  item: UsableItem,
   characters: LootCharacter[],
   unnamed = 'Unnamed',
 ): string[] {

@@ -97,22 +97,22 @@
                   "items": [
                     {
                       "type": "item",
-                      "name": "Azoriusz",
+                      "name": "Azorius",
                       "entry": "Nienagannie ubrany męski mag prawa."
                     },
                     {
                       "type": "item",
                       "name": "Dimir",
-                      "entry": "humanoidalna istota mniej więcej wielkości człowieka, elfa lub vedalkena."
+                      "entry": "Humanoidalna istota mniej więcej wielkości człowieka, elfa lub vedalkena."
                     },
                     {
                       "type": "item",
-                      "name": "Izzeta",
+                      "name": "Izzet",
                       "entry": "Chętna i podekscytowana samica goblina."
                     },
                     {
                       "type": "item",
-                      "name": "Orżow",
+                      "name": "Orzhov",
                       "entry": "Skrzydlaty Thrull dostarczył płatność i wiadomość od klienta."
                     },
                     {
@@ -154,7 +154,7 @@
               "entries": [
                 "Czekasz w przyćmionym blasku cuchnącej komory kanalizacyjnej pod ulicami Dziesiątej Dzielnicy. Rytmiczne kapanie jest czasami przerywane przez chlupotanie lub chrobotanie dochodzące skądś w pobliżu, gdy czekasz, aż pojawi się twój pracodawca, specjalista od odnajdywania zapomnianych i wyrzuconych przedmiotów.",
                 "Po kilku minutach oczekiwania z jednego z przejść tunelu pojawia się wytatuowany elf ubrany w miękką skórzaną zbroję i grzybiczy szal. Podchodzi do twojej grupy.",
-                "\"Przepraszam, że jestem trochę z tyłu. Przejdźmy do rzeczy\"."
+                "\"Przepraszam za małe spóźnienie. Przejdźmy do interesów.\""
               ],
               "id": "007"
             },
@@ -195,7 +195,7 @@
                     {
                       "type": "item",
                       "name": "Skarb",
-                      "entry": "Jeśli postać ma Vezską jako kontakt lub jeśli w grupie jest członek Golgari, Vezska daje tej postaci pokryty rdzą wisiorek z symbolem Golgari, {@reward Golgari charm|GGR}. Po aktywacji urok może rzucić jednokrotnie {@spell dispel magic}, {@spell false life} (wersja 3. poziomu) lub {@spell stinking cloud}, zanim zniknie. Więcej informacji na temat uroków gildii znajdziesz w {@book Guildmaster's Guide to Ravnica|ggr|5|uroki gildii}. Ma tylko jeden urok do zaoferowania i faworyzuje członka Golgari ponad wszystkimi innymi."
+                      "entry": "Jeśli postać ma Vezską jako kontakt lub jeśli w grupie jest członek Golgari, Vezska daje tej postaci pokryty rdzą wisiorek z symbolem Golgari, {@reward Golgari charm|GGR}. Po aktywacji urok może rzucić jednokrotnie {@spell dispel magic}, {@spell false life} (wersja 3. poziomu) lub {@spell stinking cloud}, zanim zniknie. Więcej informacji na temat uroków gildii znajdziesz w {@book Guildmaster's Guide to Ravnica|ggr|5|Uroki Gildii}. Ma tylko jeden urok do zaoferowania i faworyzuje członka Golgari ponad wszystkimi innymi."
                     }
                   ]
                 },
@@ -330,13 +330,13 @@
               "entries": [
                 "Do spotkania z Domem Dimir powinno dojść po drugim użyciu fiolki. Idealnie byłoby, gdyby to spotkanie miało miejsce na ruchliwej ulicy, stacji tranzytowej lub w innym miejscu z dobrymi kryjówkami i drogami ucieczki.",
                 "Zespół odzyskujący otrzymuje rozkaz podjęcia próby kradzieży bez otwartego konfliktu, jeśli to możliwe. Zespół dwuosobowy {@creature spy||szpiegowie} i jeden {@creature thought spy|ggr} ubrani w ubrania przyziemnych podróżników, z ukrytą bronią, tropią drużynę. Spędzają trochę czasu obserwując swoje ruchy z cienia. Postacie z pasywem {@skill Perception} wyniki wynoszące 14 lub więcej mogą mieć poczucie, że są obserwowani lub śledzeni.",
-                "Szpiedzy wiedzą, która postać aktualnie posiada fiolkę. Obserwując imprezę, mogą zastosować jeden z poniższych sposobów, aby ją zdobyć lub skorzystać z własnego.",
+                "Szpiedzy wiedzą, która postać aktualnie posiada fiolkę. Obserwując drużynę, mogą zastosować jeden z poniższych sposobów, aby ją zdobyć lub skorzystać z własnego.",
                 {
                   "type": "list",
                   "items": [
                     "Dwóch szpiegów odwraca uwagę w pobliżu (np. przewracając wózek, rozpoczynając kłótnię itp.), podczas gdy szpieg myślący porusza się za pomocą {@skill Stealth} i {@skill Sleight of Hand} ukraść to. Jeśli drużyna jest odpowiednio rozproszona, przeciwstawne rzuty postaci w celu wykrycia kradzieży są niekorzystne.",
                     "Szpieg myśli rzuca {@spell disguise self} przybiera postać niewinnej osoby (sklepikarz, bibliotekarz itp.) i podchodzi do postaci z fiolką i prosi o towarzyszenie przebranemu szpiegowi w powrocie do jego miejsca zamieszkania po pomoc. Szpieg myślowy zabiera ich do pobliskiej kryjówki Domu Dimir (gdzie czekają inni szpiedzy) i próbuje zdobyć przedmiot za pomocą Zręczności ({@skill Sleight of Hand}), {@spell charm person} zaklęciem lub siłą. Jeśli zespół aportujący ucieknie się do użycia siły, a {@creature flying horror|ggr} przybywa jako wsparcie po jednej rundzie walki.",
-                    "Jeśli liczba szpiegów przewyższa grupę posiadającą fiolkę (np. jeśli partia zdecyduje się rozdzielić), mogą spróbować zaatakować ich w alejce ukrytej przed widokiem publicznym. Szpiedzy nie atakują, aby zabić, mają rozkazy jedynie zdobycia przedmiotu. Każda postać, której punkty wytrzymałości zostaną zredukowane do 0 w wyniku swoich ataków, zostaje powalona {@condition unconscious} zamiast umierać.",
+                    "Jeśli liczba szpiegów przewyższa grupę posiadającą fiolkę (np. jeśli drużyna zdecyduje się rozdzielić), mogą spróbować zaatakować ich w alejce ukrytej przed widokiem publicznym. Szpiedzy nie atakują, aby zabić, mają rozkazy jedynie zdobycia przedmiotu. Każda postać, której punkty wytrzymałości zostaną zredukowane do 0 w wyniku swoich ataków, zostaje powalona {@condition unconscious} zamiast umierać.",
                     "Schwytani szpiedzy wiedzą tylko, że zostali sprowadzeni, aby odzyskać fiolkę i podrzucić ją w bezpiecznym miejscu w podziemnym mieście. Tajne komórki Dimira dbają o to, aby żadne niepotrzebne informacje nie zostały przekazane agentom w terenie."
                   ]
                 },
@@ -346,7 +346,7 @@
                   "page": 6,
                   "entries": [
                     "Jeśli postać w drużynie jest członkiem Domu Dimir, jest świadoma tego, czym są nici myślowe i jak cenny towar reprezentują dla gildii tajemnic. Postać może współczuć agentowi, który zgubił fiolkę i spróbować stanąć po jego stronie, aby zyskać przychylność swojej gildii.",
-                    "Nie ma nic złego w tym, że ta postać ma tego rodzaju konflikty i być może własne plany, o ile nie powoduje to zbyt dużego napięcia wśród reszty drużyny. Przypomnij graczowi, że w Dimirze jest wiele komórek, które działają w stosunkowo niezależny sposób. Niektóre komórki mogą być w konflikcie z innymi, więc nie jest nierozsądnym powstrzymywanie pracownika przed odzyskaniem utraconej fiolki.",
+                    "Nie ma nic złego w tym, że ta postać ma tego rodzaju konflikty i być może własne plany, o ile nie powoduje to zbyt dużego napięcia wśród reszty drużyny. Przypomnij graczowi, że w Dimirze jest wiele cel, które działają w stosunkowo niezależny sposób. Niektóre cele mogą być w konflikcie z innymi, więc nie jest nierozsądnym powstrzymywanie pracownika przed odzyskaniem utraconej fiolki.",
                     "Ostatecznie pozbycie się fiolki po tym, jak Vezska przekaże ją swojemu klientowi, może posłużyć jako płodne ziarno dla kolejnej przygody dla tej postaci, wśród wielu innych sekretów, które skrywa ta przygoda"
                   ],
                   "id": "012"
@@ -414,7 +414,7 @@
                   "page": 7,
                   "entries": [
                     "Jeśli bohaterowie zbliżają się do Argony, wita ich i próbuje bagatelizować swoją frustrację teraz, gdy inni ją zauważyli. Wyjaśnia, co robi i mówi bohaterom, że topiary oddalają się, gdy się zbliża. Musi dzisiaj przyciąć cztery z nich - dwa wyglądające jak gąsienice (stworzenie podobne do łosia) i dwa wyglądające jak ceratoki (stworzenie podobne do nosorożca). Przycięcie każdego z nich powinno zająć tylko kilka minut, ale przyznaje, że chociaż uczy się ogrodnictwa, nie przepada za roślinami i są płochliwe.",
-                    "Jeśli bohaterowie wyjaśnią, dlaczego tu są i czego od niej chcą, Argona poprosi ich o przysługę w zamian za informacje, których szukają - pomoc w przycięciu topiary. Postacie mogą zaakceptować jej umowę lub zamiast tego mogą zawrzeć test Charyzmy ({@skill Persuasion}) {@dc 15}. Jeśli im się to uda, przekazują jej informacje i zostawiają ją samą. Jeśli bohaterowie wspomnią, że zamierzają uchwycić jej myśl w fiolce i zrezygnują z pomocy, rachunek zostaje wystawiony z utrudnieniem.",
+                    "Jeśli bohaterowie wyjaśnią, dlaczego tu są i czego od niej chcą, Argona poprosi ich o przysługę w zamian za informacje, których szukają - pomoc w przycięciu topiary. Postacie mogą zaakceptować jej umowę lub zamiast tego mogą zawrzeć test Charyzmy ({@skill Persuasion}) {@dc 15}. Jeśli im się to uda, przekazują jej informacje i zostawiają ją samą. Jeśli bohaterowie wspomną, że zamierzają uchwycić jej myśl w fiolce i zrezygnują z pomocy, rachunek zostaje wystawiony z utrudnieniem.",
                     "Istnieją cztery topiary - dwa to łyżwiarze ({@creature awakened shrub||animowane krzewy}) i dwa to ceratoki ({@creature awakened tree||animowane drzewa}). Aby skutecznie zbliżyć się do ich przycięcia, postać może zastosować jedną z następujących metod:",
                     {
                       "type": "list",
@@ -499,7 +499,7 @@
                   ],
                   "id": "01f"
                 },
-                "Aby ktokolwiek mógł cokolwiek usłyszeć w laboratorium, postacie muszą krzyczeć lub znaleźć inny sposób komunikacji (np {@spell message} kantrip). Delrim nie czeka długo, aż bohaterowie zainicjują rozmowę, po czym krzyknie \"CZY JESTEŚ GOTOWY? ZACZYNAMY!\" Następnie rzuca przełącznik w pobliżu aparatu, a cewki przewodzące trzaskają od prądu.",
+                "Aby ktokolwiek mógł cokolwiek usłyszeć w laboratorium, postacie muszą krzyczeć lub znaleźć inny sposób komunikacji (np. sztuczkę {@spell message}). Delrim nie czeka długo, aż bohaterowie zainicjują rozmowę, po czym krzyknie \"CZY JESTEŚ GOTOWY? ZACZYNAMY!\" Następnie rzuca przełącznik w pobliżu aparatu, a cewki przewodzące trzaskają od prądu.",
                 {
                   "type": "image",
                   "href": {
@@ -587,7 +587,7 @@
                   },
                   "width": 2513,
                   "height": 3338,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 146,
@@ -607,8 +607,8 @@
                   ],
                   "id": "027"
                 },
-                "{@creature rubblebelt stalker|GGR} pełni wartę w wieży i gwiżdże do reszty swojej drużyny, gdy zauważa zbliżającą się grupę. Dwa {@creature anarch|GGR|anarchiści} są w pobliżu ogniska i udają się do zagród dla zwierząt, aby zabrać swoje dwa {@creature boar|mm|dziki} przed wyruszeniem na spotkanie z imprezą. Zarówno prześladowcę z pasa gruzów, jak i anarchistów znajdziesz w dodatku.",
-                "Jodełka ({@creature noble} z KP 12) schodzi ze swojego pokoju w wieży, aby dołączyć do dwóch anarchistów witających imprezę. Zebrana grupa spotyka się na północ od ogniska.",
+                "{@creature rubblebelt stalker|GGR} pełni wartę w wieży i gwiżdże do reszty swojej drużyny, gdy zauważa zbliżającą się grupę. Dwa {@creature anarch|GGR|anarchiści} są w pobliżu ogniska i udają się do zagród dla zwierząt, aby zabrać swoje dwa {@creature boar|mm|dziki} przed wyruszeniem na spotkanie z drużyną. Zarówno prześladowcę z pasa gruzów, jak i anarchistów znajdziesz w dodatku.",
+                "Jodełka ({@creature noble} z KP 12) schodzi ze swojego pokoju w wieży, aby dołączyć do dwóch anarchistów witających drużynę. Zebrana grupa spotyka się na północ od ogniska.",
                 {
                   "type": "insetReadaloud",
                   "entries": [
@@ -616,14 +616,14 @@
                   ],
                   "id": "028"
                 },
-                "Jeśli bohaterowie wyjaśnią, po co tu przybyli, Herringbone uważnie wysłuchuje ich próśb, a następnie kategorycznie odmawia udzielenia im informacji, których szukają. Jeśli wspomnią o przechwyceniu informacji w wątku myślowym, Herringbone stanowczo udziela reprymendy i prosi drużynę o opuszczenie drużyny, zanim Gruul sprawi im zły dzień.",
+                "Jeśli bohaterowie wyjaśnią, po co tu przybyli, Herringbone uważnie wysłuchuje ich próśb, a następnie kategorycznie odmawia udzielenia im informacji, których szukają. Jeśli wspomną o przechwyceniu informacji w wątku myślowym, Herringbone stanowczo udziela reprymendy i prosi drużynę o opuszczenie drużyny, zanim Gruul sprawi im zły dzień.",
                 "Gruulowie gotują się do walki i są gotowi do ataku, gdy Herringbone powie, że skończył rozmawiać z drużyną. Prześladowca z pasa gruzów podczas rozmowy zaczyna schodzić ze swojego stanowiska w wieży i próbuje ukryć się wśród drzew na północ od miejsca spotkania.",
                 {
                   "type": "entries",
                   "name": "Czas na herbatę dobiegł końca",
                   "page": 13,
                   "entries": [
-                    "Partia ma niewiele czasu, aby uporać się z Herringbone. Jeśli spędzają zbyt dużo czasu na rozmowie, Herringbone natychmiast je odrzuca. Jeśli odmówią opuszczenia lub spróbują opóźnić, on i Gruul zaatakują. Oto kilka podejść, jakie może przyjąć partia:",
+                    "Drużyna ma niewiele czasu, aby uporać się z Herringbone. Jeśli spędzają zbyt dużo czasu na rozmowie, Herringbone natychmiast je odrzuca. Jeśli odmówią opuszczenia lub spróbują opóźnić, on i Gruul zaatakują. Oto kilka podejść, jakie może przyjąć drużyna:",
                     {
                       "type": "list",
                       "items": [
@@ -644,13 +644,13 @@
                         },
                         {
                           "type": "item",
-                          "name": "Czar",
+                          "name": "Urok",
                           "entry": "Postać może używać magii, takiej jak {@spell charm person} uzyskać odpowiedź od Herringbone, chociaż Gruul może zaatakować drużynę, jeśli jeden z anarchistów będzie w stanie stwierdzić, czy Herringbone został {@condition charmed}, wymagając od anarchy odniesienia sukcesu na test Mądrości ({@skill Insight}) {@dc 10}."
                         },
                         {
                           "type": "item",
                           "name": "Walka",
-                          "entry": "Partia mogła zdecydować się po prostu ujarzmić ich w walce. Kiedy wszyscy Gruulowie zostaną pokonani, Herringbone można łatwo zmusić do podania odpowiednich informacji."
+                          "entry": "Drużyna mogła zdecydować się po prostu ujarzmić ich w walce. Kiedy wszyscy Gruulowie zostaną pokonani, Herringbone można łatwo zmusić do podania odpowiednich informacji."
                         }
                       ]
                     }
@@ -662,7 +662,7 @@
                   "name": "Informacje o jodełce",
                   "page": 13,
                   "entries": [
-                    "Kiedy partii udało się nakłonić Herringbone do przekazania informacji, mówi krótko.",
+                    "Kiedy drużyny udało się nakłonić Herringbone do przekazania informacji, mówi krótko.",
                     {
                       "type": "insetReadaloud",
                       "entries": [
@@ -674,7 +674,7 @@
                     {
                       "type": "insetReadaloud",
                       "entries": [
-                        "Aha, jeszcze jedna rzecz, na którą warto zwrócić uwagę. Ten niosący opary jest wyjątkowy. Jest nasycony mizzem i może przebić się przez prawie wszystko. To właśnie mnie zainteresowało."
+                        "Aha, jeszcze jedna rzecz godna uwagi. Ten miotacz żaru jest wyjątkowy. Jest nasycony mizzium i przetnie praktycznie wszystko. To właśnie wzbudziło moje zainteresowanie."
                       ],
                       "id": "02c"
                     },
@@ -698,11 +698,11 @@
               "type": "insetReadaloud",
               "entries": [
                 "O wyznaczonej godzinie Vezska pojawia się z tego samego przejścia co poprzednio, lecz zabrała ze sobą cztery kraule najeżone bronią. Vezska uśmiecha się, zbliżając się ze swoją eskortą.",
-                "\"Nie przejmuj się nimi. To tylko ubezpieczenie. Nie są konieczne, prawda?\""
+                "\"Nie zwracaj na nich uwagi. To tylko zabezpieczenie. Nie są potrzebni, prawda?\""
               ],
               "id": "02e"
             },
-            "Vezska przyniosła cztery {@creature kraul warrior|GGR|kraulowi wojownicy} tutaj na wypadek, gdyby impreza myślała o ucieczce z fiolką. Jeśli przekażą fiolkę (ze wszystkimi pasmami myślowymi lub bez), ona nie inicjuje walki.",
+            "Vezska przyniosła cztery {@creature kraul warrior|GGR|kraulowi wojownicy} tutaj na wypadek, gdyby drużyna myślała o ucieczce z fiolką. Jeśli przekażą fiolkę (ze wszystkimi pasmami myślowymi lub bez), ona nie inicjuje walki.",
             "Jeśli grupie uda się zdobyć wszystkie wątki myślowe i przekaże fiolkę Vezskiej, otrzyma obiecaną zapłatę. Ponadto wszyscy członkowie drużyny zyskują jedną reputację w swoich gildiach, ponieważ Vezska rozpowszechnia informacje o ich niezawodności.",
             "Jeśli grupie nie uda się zdobyć wszystkich wątków, ale przekaże fiolkę, Vezska jest zawiedziona, ale oferuje drużynie 100 zino za ich wysiłki. Nie otrzymują nagrody za sławę.",
             "Oczywiście, jeśli grupa zatrzyma fiolkę i pokona Vezską, narobi sobie potencjalnych wrogów z niektórymi Golgari. Jeśli fiolka zostanie zwrócona do Domu Dimir, wszystkie postacie inne niż Golgari zyskają jedną sławę, a postacie Dimira zyskają dwie sławy."
@@ -823,22 +823,22 @@
               "items": [
                 {
                   "type": "item",
-                  "name": "Azoriusz",
+                  "name": "Azorius",
                   "entry": "Nienagannie ubrany męski mag prawa."
                 },
                 {
                   "type": "item",
                   "name": "Dimir",
-                  "entry": "humanoidalna istota mniej więcej wielkości człowieka, elfa lub vedalkena."
+                  "entry": "Humanoidalna istota mniej więcej wielkości człowieka, elfa lub vedalkena."
                 },
                 {
                   "type": "item",
-                  "name": "Izzeta",
+                  "name": "Izzet",
                   "entry": "Chętna i podekscytowana samica goblina."
                 },
                 {
                   "type": "item",
-                  "name": "Orżow",
+                  "name": "Orzhov",
                   "entry": "Skrzydlaty Thrull dostarczył płatność i wiadomość od klienta."
                 },
                 {
@@ -922,22 +922,22 @@
           "items": [
             {
               "type": "item",
-              "name": "Azoriusz",
+              "name": "Azorius",
               "entry": "Nienagannie ubrany męski mag prawa."
             },
             {
               "type": "item",
               "name": "Dimir",
-              "entry": "humanoidalna istota mniej więcej wielkości człowieka, elfa lub vedalkena."
+              "entry": "Humanoidalna istota mniej więcej wielkości człowieka, elfa lub vedalkena."
             },
             {
               "type": "item",
-              "name": "Izzeta",
+              "name": "Izzet",
               "entry": "Chętna i podekscytowana samica goblina."
             },
             {
               "type": "item",
-              "name": "Orżow",
+              "name": "Orzhov",
               "entry": "Skrzydlaty Thrull dostarczył płatność i wiadomość od klienta."
             },
             {
@@ -966,7 +966,7 @@
           "entries": [
             "Czekasz w przyćmionym blasku cuchnącej komory kanalizacyjnej pod ulicami Dziesiątej Dzielnicy. Rytmiczne kapanie jest czasami przerywane przez chlupotanie lub chrobotanie dochodzące skądś w pobliżu, gdy czekasz, aż pojawi się twój pracodawca, specjalista od odnajdywania zapomnianych i wyrzuconych przedmiotów.",
             "Po kilku minutach oczekiwania z jednego z przejść tunelu pojawia się wytatuowany elf ubrany w miękką skórzaną zbroję i grzybiczy szal. Podchodzi do twojej grupy.",
-            "\"Przepraszam, że jestem trochę z tyłu. Przejdźmy do rzeczy\"."
+            "\"Przepraszam za małe spóźnienie. Przejdźmy do interesów.\""
           ],
           "id": "007"
         },
@@ -1007,7 +1007,7 @@
                 {
                   "type": "item",
                   "name": "Skarb",
-                  "entry": "Jeśli postać ma Vezską jako kontakt lub jeśli w grupie jest członek Golgari, Vezska daje tej postaci pokryty rdzą wisiorek z symbolem Golgari, {@reward Golgari charm|GGR}. Po aktywacji urok może rzucić jednokrotnie {@spell dispel magic}, {@spell false life} (wersja 3. poziomu) lub {@spell stinking cloud}, zanim zniknie. Więcej informacji na temat uroków gildii znajdziesz w {@book Guildmaster's Guide to Ravnica|ggr|5|uroki gildii}. Ma tylko jeden urok do zaoferowania i faworyzuje członka Golgari ponad wszystkimi innymi."
+                  "entry": "Jeśli postać ma Vezską jako kontakt lub jeśli w grupie jest członek Golgari, Vezska daje tej postaci pokryty rdzą wisiorek z symbolem Golgari, {@reward Golgari charm|GGR}. Po aktywacji urok może rzucić jednokrotnie {@spell dispel magic}, {@spell false life} (wersja 3. poziomu) lub {@spell stinking cloud}, zanim zniknie. Więcej informacji na temat uroków gildii znajdziesz w {@book Guildmaster's Guide to Ravnica|ggr|5|Uroki Gildii}. Ma tylko jeden urok do zaoferowania i faworyzuje członka Golgari ponad wszystkimi innymi."
                 }
               ]
             },
@@ -1090,7 +1090,7 @@
             {
               "type": "item",
               "name": "Skarb",
-              "entry": "Jeśli postać ma Vezską jako kontakt lub jeśli w grupie jest członek Golgari, Vezska daje tej postaci pokryty rdzą wisiorek z symbolem Golgari, {@reward Golgari charm|GGR}. Po aktywacji urok może rzucić jednokrotnie {@spell dispel magic}, {@spell false life} (wersja 3. poziomu) lub {@spell stinking cloud}, zanim zniknie. Więcej informacji na temat uroków gildii znajdziesz w {@book Guildmaster's Guide to Ravnica|ggr|5|uroki gildii}. Ma tylko jeden urok do zaoferowania i faworyzuje członka Golgari ponad wszystkimi innymi."
+              "entry": "Jeśli postać ma Vezską jako kontakt lub jeśli w grupie jest członek Golgari, Vezska daje tej postaci pokryty rdzą wisiorek z symbolem Golgari, {@reward Golgari charm|GGR}. Po aktywacji urok może rzucić jednokrotnie {@spell dispel magic}, {@spell false life} (wersja 3. poziomu) lub {@spell stinking cloud}, zanim zniknie. Więcej informacji na temat uroków gildii znajdziesz w {@book Guildmaster's Guide to Ravnica|ggr|5|Uroki Gildii}. Ma tylko jeden urok do zaoferowania i faworyzuje członka Golgari ponad wszystkimi innymi."
             }
           ]
         },
@@ -1325,13 +1325,13 @@
           "entries": [
             "Do spotkania z Domem Dimir powinno dojść po drugim użyciu fiolki. Idealnie byłoby, gdyby to spotkanie miało miejsce na ruchliwej ulicy, stacji tranzytowej lub w innym miejscu z dobrymi kryjówkami i drogami ucieczki.",
             "Zespół odzyskujący otrzymuje rozkaz podjęcia próby kradzieży bez otwartego konfliktu, jeśli to możliwe. Zespół dwuosobowy {@creature spy||szpiegowie} i jeden {@creature thought spy|ggr} ubrani w ubrania przyziemnych podróżników, z ukrytą bronią, tropią drużynę. Spędzają trochę czasu obserwując swoje ruchy z cienia. Postacie z pasywem {@skill Perception} wyniki wynoszące 14 lub więcej mogą mieć poczucie, że są obserwowani lub śledzeni.",
-            "Szpiedzy wiedzą, która postać aktualnie posiada fiolkę. Obserwując imprezę, mogą zastosować jeden z poniższych sposobów, aby ją zdobyć lub skorzystać z własnego.",
+            "Szpiedzy wiedzą, która postać aktualnie posiada fiolkę. Obserwując drużynę, mogą zastosować jeden z poniższych sposobów, aby ją zdobyć lub skorzystać z własnego.",
             {
               "type": "list",
               "items": [
                 "Dwóch szpiegów odwraca uwagę w pobliżu (np. przewracając wózek, rozpoczynając kłótnię itp.), podczas gdy szpieg myślący porusza się za pomocą {@skill Stealth} i {@skill Sleight of Hand} ukraść to. Jeśli drużyna jest odpowiednio rozproszona, przeciwstawne rzuty postaci w celu wykrycia kradzieży są niekorzystne.",
                 "Szpieg myśli rzuca {@spell disguise self} przybiera postać niewinnej osoby (sklepikarz, bibliotekarz itp.) i podchodzi do postaci z fiolką i prosi o towarzyszenie przebranemu szpiegowi w powrocie do jego miejsca zamieszkania po pomoc. Szpieg myślowy zabiera ich do pobliskiej kryjówki Domu Dimir (gdzie czekają inni szpiedzy) i próbuje zdobyć przedmiot za pomocą Zręczności ({@skill Sleight of Hand}), {@spell charm person} zaklęciem lub siłą. Jeśli zespół aportujący ucieknie się do użycia siły, a {@creature flying horror|ggr} przybywa jako wsparcie po jednej rundzie walki.",
-                "Jeśli liczba szpiegów przewyższa grupę posiadającą fiolkę (np. jeśli partia zdecyduje się rozdzielić), mogą spróbować zaatakować ich w alejce ukrytej przed widokiem publicznym. Szpiedzy nie atakują, aby zabić, mają rozkazy jedynie zdobycia przedmiotu. Każda postać, której punkty wytrzymałości zostaną zredukowane do 0 w wyniku swoich ataków, zostaje powalona {@condition unconscious} zamiast umierać.",
+                "Jeśli liczba szpiegów przewyższa grupę posiadającą fiolkę (np. jeśli drużyna zdecyduje się rozdzielić), mogą spróbować zaatakować ich w alejce ukrytej przed widokiem publicznym. Szpiedzy nie atakują, aby zabić, mają rozkazy jedynie zdobycia przedmiotu. Każda postać, której punkty wytrzymałości zostaną zredukowane do 0 w wyniku swoich ataków, zostaje powalona {@condition unconscious} zamiast umierać.",
                 "Schwytani szpiedzy wiedzą tylko, że zostali sprowadzeni, aby odzyskać fiolkę i podrzucić ją w bezpiecznym miejscu w podziemnym mieście. Tajne komórki Dimira dbają o to, aby żadne niepotrzebne informacje nie zostały przekazane agentom w terenie."
               ]
             },
@@ -1341,7 +1341,7 @@
               "page": 6,
               "entries": [
                 "Jeśli postać w drużynie jest członkiem Domu Dimir, jest świadoma tego, czym są nici myślowe i jak cenny towar reprezentują dla gildii tajemnic. Postać może współczuć agentowi, który zgubił fiolkę i spróbować stanąć po jego stronie, aby zyskać przychylność swojej gildii.",
-                "Nie ma nic złego w tym, że ta postać ma tego rodzaju konflikty i być może własne plany, o ile nie powoduje to zbyt dużego napięcia wśród reszty drużyny. Przypomnij graczowi, że w Dimirze jest wiele komórek, które działają w stosunkowo niezależny sposób. Niektóre komórki mogą być w konflikcie z innymi, więc nie jest nierozsądnym powstrzymywanie pracownika przed odzyskaniem utraconej fiolki.",
+                "Nie ma nic złego w tym, że ta postać ma tego rodzaju konflikty i być może własne plany, o ile nie powoduje to zbyt dużego napięcia wśród reszty drużyny. Przypomnij graczowi, że w Dimirze jest wiele cel, które działają w stosunkowo niezależny sposób. Niektóre cele mogą być w konflikcie z innymi, więc nie jest nierozsądnym powstrzymywanie pracownika przed odzyskaniem utraconej fiolki.",
                 "Ostatecznie pozbycie się fiolki po tym, jak Vezska przekaże ją swojemu klientowi, może posłużyć jako płodne ziarno dla kolejnej przygody dla tej postaci, wśród wielu innych sekretów, które skrywa ta przygoda"
               ],
               "id": "012"
@@ -1371,13 +1371,13 @@
       "entries": [
         "Do spotkania z Domem Dimir powinno dojść po drugim użyciu fiolki. Idealnie byłoby, gdyby to spotkanie miało miejsce na ruchliwej ulicy, stacji tranzytowej lub w innym miejscu z dobrymi kryjówkami i drogami ucieczki.",
         "Zespół odzyskujący otrzymuje rozkaz podjęcia próby kradzieży bez otwartego konfliktu, jeśli to możliwe. Zespół dwuosobowy {@creature spy||szpiegowie} i jeden {@creature thought spy|ggr} ubrani w ubrania przyziemnych podróżników, z ukrytą bronią, tropią drużynę. Spędzają trochę czasu obserwując swoje ruchy z cienia. Postacie z pasywem {@skill Perception} wyniki wynoszące 14 lub więcej mogą mieć poczucie, że są obserwowani lub śledzeni.",
-        "Szpiedzy wiedzą, która postać aktualnie posiada fiolkę. Obserwując imprezę, mogą zastosować jeden z poniższych sposobów, aby ją zdobyć lub skorzystać z własnego.",
+        "Szpiedzy wiedzą, która postać aktualnie posiada fiolkę. Obserwując drużynę, mogą zastosować jeden z poniższych sposobów, aby ją zdobyć lub skorzystać z własnego.",
         {
           "type": "list",
           "items": [
             "Dwóch szpiegów odwraca uwagę w pobliżu (np. przewracając wózek, rozpoczynając kłótnię itp.), podczas gdy szpieg myślący porusza się za pomocą {@skill Stealth} i {@skill Sleight of Hand} ukraść to. Jeśli drużyna jest odpowiednio rozproszona, przeciwstawne rzuty postaci w celu wykrycia kradzieży są niekorzystne.",
             "Szpieg myśli rzuca {@spell disguise self} przybiera postać niewinnej osoby (sklepikarz, bibliotekarz itp.) i podchodzi do postaci z fiolką i prosi o towarzyszenie przebranemu szpiegowi w powrocie do jego miejsca zamieszkania po pomoc. Szpieg myślowy zabiera ich do pobliskiej kryjówki Domu Dimir (gdzie czekają inni szpiedzy) i próbuje zdobyć przedmiot za pomocą Zręczności ({@skill Sleight of Hand}), {@spell charm person} zaklęciem lub siłą. Jeśli zespół aportujący ucieknie się do użycia siły, a {@creature flying horror|ggr} przybywa jako wsparcie po jednej rundzie walki.",
-            "Jeśli liczba szpiegów przewyższa grupę posiadającą fiolkę (np. jeśli partia zdecyduje się rozdzielić), mogą spróbować zaatakować ich w alejce ukrytej przed widokiem publicznym. Szpiedzy nie atakują, aby zabić, mają rozkazy jedynie zdobycia przedmiotu. Każda postać, której punkty wytrzymałości zostaną zredukowane do 0 w wyniku swoich ataków, zostaje powalona {@condition unconscious} zamiast umierać.",
+            "Jeśli liczba szpiegów przewyższa grupę posiadającą fiolkę (np. jeśli drużyna zdecyduje się rozdzielić), mogą spróbować zaatakować ich w alejce ukrytej przed widokiem publicznym. Szpiedzy nie atakują, aby zabić, mają rozkazy jedynie zdobycia przedmiotu. Każda postać, której punkty wytrzymałości zostaną zredukowane do 0 w wyniku swoich ataków, zostaje powalona {@condition unconscious} zamiast umierać.",
             "Schwytani szpiedzy wiedzą tylko, że zostali sprowadzeni, aby odzyskać fiolkę i podrzucić ją w bezpiecznym miejscu w podziemnym mieście. Tajne komórki Dimira dbają o to, aby żadne niepotrzebne informacje nie zostały przekazane agentom w terenie."
           ]
         },
@@ -1387,7 +1387,7 @@
           "page": 6,
           "entries": [
             "Jeśli postać w drużynie jest członkiem Domu Dimir, jest świadoma tego, czym są nici myślowe i jak cenny towar reprezentują dla gildii tajemnic. Postać może współczuć agentowi, który zgubił fiolkę i spróbować stanąć po jego stronie, aby zyskać przychylność swojej gildii.",
-            "Nie ma nic złego w tym, że ta postać ma tego rodzaju konflikty i być może własne plany, o ile nie powoduje to zbyt dużego napięcia wśród reszty drużyny. Przypomnij graczowi, że w Dimirze jest wiele komórek, które działają w stosunkowo niezależny sposób. Niektóre komórki mogą być w konflikcie z innymi, więc nie jest nierozsądnym powstrzymywanie pracownika przed odzyskaniem utraconej fiolki.",
+            "Nie ma nic złego w tym, że ta postać ma tego rodzaju konflikty i być może własne plany, o ile nie powoduje to zbyt dużego napięcia wśród reszty drużyny. Przypomnij graczowi, że w Dimirze jest wiele cel, które działają w stosunkowo niezależny sposób. Niektóre cele mogą być w konflikcie z innymi, więc nie jest nierozsądnym powstrzymywanie pracownika przed odzyskaniem utraconej fiolki.",
             "Ostatecznie pozbycie się fiolki po tym, jak Vezska przekaże ją swojemu klientowi, może posłużyć jako płodne ziarno dla kolejnej przygody dla tej postaci, wśród wielu innych sekretów, które skrywa ta przygoda"
           ],
           "id": "012"
@@ -1442,7 +1442,7 @@
               "page": 7,
               "entries": [
                 "Jeśli bohaterowie zbliżają się do Argony, wita ich i próbuje bagatelizować swoją frustrację teraz, gdy inni ją zauważyli. Wyjaśnia, co robi i mówi bohaterom, że topiary oddalają się, gdy się zbliża. Musi dzisiaj przyciąć cztery z nich - dwa wyglądające jak gąsienice (stworzenie podobne do łosia) i dwa wyglądające jak ceratoki (stworzenie podobne do nosorożca). Przycięcie każdego z nich powinno zająć tylko kilka minut, ale przyznaje, że chociaż uczy się ogrodnictwa, nie przepada za roślinami i są płochliwe.",
-                "Jeśli bohaterowie wyjaśnią, dlaczego tu są i czego od niej chcą, Argona poprosi ich o przysługę w zamian za informacje, których szukają - pomoc w przycięciu topiary. Postacie mogą zaakceptować jej umowę lub zamiast tego mogą zawrzeć test Charyzmy ({@skill Persuasion}) {@dc 15}. Jeśli im się to uda, przekazują jej informacje i zostawiają ją samą. Jeśli bohaterowie wspomnią, że zamierzają uchwycić jej myśl w fiolce i zrezygnują z pomocy, rachunek zostaje wystawiony z utrudnieniem.",
+                "Jeśli bohaterowie wyjaśnią, dlaczego tu są i czego od niej chcą, Argona poprosi ich o przysługę w zamian za informacje, których szukają - pomoc w przycięciu topiary. Postacie mogą zaakceptować jej umowę lub zamiast tego mogą zawrzeć test Charyzmy ({@skill Persuasion}) {@dc 15}. Jeśli im się to uda, przekazują jej informacje i zostawiają ją samą. Jeśli bohaterowie wspomną, że zamierzają uchwycić jej myśl w fiolce i zrezygnują z pomocy, rachunek zostaje wystawiony z utrudnieniem.",
                 "Istnieją cztery topiary - dwa to łyżwiarze ({@creature awakened shrub||animowane krzewy}) i dwa to ceratoki ({@creature awakened tree||animowane drzewa}). Aby skutecznie zbliżyć się do ich przycięcia, postać może zastosować jedną z następujących metod:",
                 {
                   "type": "list",
@@ -1525,7 +1525,7 @@
           "page": 7,
           "entries": [
             "Jeśli bohaterowie zbliżają się do Argony, wita ich i próbuje bagatelizować swoją frustrację teraz, gdy inni ją zauważyli. Wyjaśnia, co robi i mówi bohaterom, że topiary oddalają się, gdy się zbliża. Musi dzisiaj przyciąć cztery z nich - dwa wyglądające jak gąsienice (stworzenie podobne do łosia) i dwa wyglądające jak ceratoki (stworzenie podobne do nosorożca). Przycięcie każdego z nich powinno zająć tylko kilka minut, ale przyznaje, że chociaż uczy się ogrodnictwa, nie przepada za roślinami i są płochliwe.",
-            "Jeśli bohaterowie wyjaśnią, dlaczego tu są i czego od niej chcą, Argona poprosi ich o przysługę w zamian za informacje, których szukają - pomoc w przycięciu topiary. Postacie mogą zaakceptować jej umowę lub zamiast tego mogą zawrzeć test Charyzmy ({@skill Persuasion}) {@dc 15}. Jeśli im się to uda, przekazują jej informacje i zostawiają ją samą. Jeśli bohaterowie wspomnią, że zamierzają uchwycić jej myśl w fiolce i zrezygnują z pomocy, rachunek zostaje wystawiony z utrudnieniem.",
+            "Jeśli bohaterowie wyjaśnią, dlaczego tu są i czego od niej chcą, Argona poprosi ich o przysługę w zamian za informacje, których szukają - pomoc w przycięciu topiary. Postacie mogą zaakceptować jej umowę lub zamiast tego mogą zawrzeć test Charyzmy ({@skill Persuasion}) {@dc 15}. Jeśli im się to uda, przekazują jej informacje i zostawiają ją samą. Jeśli bohaterowie wspomną, że zamierzają uchwycić jej myśl w fiolce i zrezygnują z pomocy, rachunek zostaje wystawiony z utrudnieniem.",
             "Istnieją cztery topiary - dwa to łyżwiarze ({@creature awakened shrub||animowane krzewy}) i dwa to ceratoki ({@creature awakened tree||animowane drzewa}). Aby skutecznie zbliżyć się do ich przycięcia, postać może zastosować jedną z następujących metod:",
             {
               "type": "list",
@@ -1619,7 +1619,7 @@
       "page": 7,
       "entries": [
         "Jeśli bohaterowie zbliżają się do Argony, wita ich i próbuje bagatelizować swoją frustrację teraz, gdy inni ją zauważyli. Wyjaśnia, co robi i mówi bohaterom, że topiary oddalają się, gdy się zbliża. Musi dzisiaj przyciąć cztery z nich - dwa wyglądające jak gąsienice (stworzenie podobne do łosia) i dwa wyglądające jak ceratoki (stworzenie podobne do nosorożca). Przycięcie każdego z nich powinno zająć tylko kilka minut, ale przyznaje, że chociaż uczy się ogrodnictwa, nie przepada za roślinami i są płochliwe.",
-        "Jeśli bohaterowie wyjaśnią, dlaczego tu są i czego od niej chcą, Argona poprosi ich o przysługę w zamian za informacje, których szukają - pomoc w przycięciu topiary. Postacie mogą zaakceptować jej umowę lub zamiast tego mogą zawrzeć test Charyzmy ({@skill Persuasion}) {@dc 15}. Jeśli im się to uda, przekazują jej informacje i zostawiają ją samą. Jeśli bohaterowie wspomnią, że zamierzają uchwycić jej myśl w fiolce i zrezygnują z pomocy, rachunek zostaje wystawiony z utrudnieniem.",
+        "Jeśli bohaterowie wyjaśnią, dlaczego tu są i czego od niej chcą, Argona poprosi ich o przysługę w zamian za informacje, których szukają - pomoc w przycięciu topiary. Postacie mogą zaakceptować jej umowę lub zamiast tego mogą zawrzeć test Charyzmy ({@skill Persuasion}) {@dc 15}. Jeśli im się to uda, przekazują jej informacje i zostawiają ją samą. Jeśli bohaterowie wspomną, że zamierzają uchwycić jej myśl w fiolce i zrezygnują z pomocy, rachunek zostaje wystawiony z utrudnieniem.",
         "Istnieją cztery topiary - dwa to łyżwiarze ({@creature awakened shrub||animowane krzewy}) i dwa to ceratoki ({@creature awakened tree||animowane drzewa}). Aby skutecznie zbliżyć się do ich przycięcia, postać może zastosować jedną z następujących metod:",
         {
           "type": "list",
@@ -1688,7 +1688,7 @@
               ],
               "id": "01f"
             },
-            "Aby ktokolwiek mógł cokolwiek usłyszeć w laboratorium, postacie muszą krzyczeć lub znaleźć inny sposób komunikacji (np {@spell message} kantrip). Delrim nie czeka długo, aż bohaterowie zainicjują rozmowę, po czym krzyknie \"CZY JESTEŚ GOTOWY? ZACZYNAMY!\" Następnie rzuca przełącznik w pobliżu aparatu, a cewki przewodzące trzaskają od prądu.",
+            "Aby ktokolwiek mógł cokolwiek usłyszeć w laboratorium, postacie muszą krzyczeć lub znaleźć inny sposób komunikacji (np. sztuczkę {@spell message}). Delrim nie czeka długo, aż bohaterowie zainicjują rozmowę, po czym krzyknie \"CZY JESTEŚ GOTOWY? ZACZYNAMY!\" Następnie rzuca przełącznik w pobliżu aparatu, a cewki przewodzące trzaskają od prądu.",
             {
               "type": "image",
               "href": {
@@ -1771,7 +1771,7 @@
           ],
           "id": "01f"
         },
-        "Aby ktokolwiek mógł cokolwiek usłyszeć w laboratorium, postacie muszą krzyczeć lub znaleźć inny sposób komunikacji (np {@spell message} kantrip). Delrim nie czeka długo, aż bohaterowie zainicjują rozmowę, po czym krzyknie \"CZY JESTEŚ GOTOWY? ZACZYNAMY!\" Następnie rzuca przełącznik w pobliżu aparatu, a cewki przewodzące trzaskają od prądu.",
+        "Aby ktokolwiek mógł cokolwiek usłyszeć w laboratorium, postacie muszą krzyczeć lub znaleźć inny sposób komunikacji (np. sztuczkę {@spell message}). Delrim nie czeka długo, aż bohaterowie zainicjują rozmowę, po czym krzyknie \"CZY JESTEŚ GOTOWY? ZACZYNAMY!\" Następnie rzuca przełącznik w pobliżu aparatu, a cewki przewodzące trzaskają od prądu.",
         {
           "type": "image",
           "href": {
@@ -1888,7 +1888,7 @@
               },
               "width": 2513,
               "height": 3338,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 146,
@@ -1908,8 +1908,8 @@
               ],
               "id": "027"
             },
-            "{@creature rubblebelt stalker|GGR} pełni wartę w wieży i gwiżdże do reszty swojej drużyny, gdy zauważa zbliżającą się grupę. Dwa {@creature anarch|GGR|anarchiści} są w pobliżu ogniska i udają się do zagród dla zwierząt, aby zabrać swoje dwa {@creature boar|mm|dziki} przed wyruszeniem na spotkanie z imprezą. Zarówno prześladowcę z pasa gruzów, jak i anarchistów znajdziesz w dodatku.",
-            "Jodełka ({@creature noble} z KP 12) schodzi ze swojego pokoju w wieży, aby dołączyć do dwóch anarchistów witających imprezę. Zebrana grupa spotyka się na północ od ogniska.",
+            "{@creature rubblebelt stalker|GGR} pełni wartę w wieży i gwiżdże do reszty swojej drużyny, gdy zauważa zbliżającą się grupę. Dwa {@creature anarch|GGR|anarchiści} są w pobliżu ogniska i udają się do zagród dla zwierząt, aby zabrać swoje dwa {@creature boar|mm|dziki} przed wyruszeniem na spotkanie z drużyną. Zarówno prześladowcę z pasa gruzów, jak i anarchistów znajdziesz w dodatku.",
+            "Jodełka ({@creature noble} z KP 12) schodzi ze swojego pokoju w wieży, aby dołączyć do dwóch anarchistów witających drużynę. Zebrana grupa spotyka się na północ od ogniska.",
             {
               "type": "insetReadaloud",
               "entries": [
@@ -1917,14 +1917,14 @@
               ],
               "id": "028"
             },
-            "Jeśli bohaterowie wyjaśnią, po co tu przybyli, Herringbone uważnie wysłuchuje ich próśb, a następnie kategorycznie odmawia udzielenia im informacji, których szukają. Jeśli wspomnią o przechwyceniu informacji w wątku myślowym, Herringbone stanowczo udziela reprymendy i prosi drużynę o opuszczenie drużyny, zanim Gruul sprawi im zły dzień.",
+            "Jeśli bohaterowie wyjaśnią, po co tu przybyli, Herringbone uważnie wysłuchuje ich próśb, a następnie kategorycznie odmawia udzielenia im informacji, których szukają. Jeśli wspomną o przechwyceniu informacji w wątku myślowym, Herringbone stanowczo udziela reprymendy i prosi drużynę o opuszczenie drużyny, zanim Gruul sprawi im zły dzień.",
             "Gruulowie gotują się do walki i są gotowi do ataku, gdy Herringbone powie, że skończył rozmawiać z drużyną. Prześladowca z pasa gruzów podczas rozmowy zaczyna schodzić ze swojego stanowiska w wieży i próbuje ukryć się wśród drzew na północ od miejsca spotkania.",
             {
               "type": "entries",
               "name": "Czas na herbatę dobiegł końca",
               "page": 13,
               "entries": [
-                "Partia ma niewiele czasu, aby uporać się z Herringbone. Jeśli spędzają zbyt dużo czasu na rozmowie, Herringbone natychmiast je odrzuca. Jeśli odmówią opuszczenia lub spróbują opóźnić, on i Gruul zaatakują. Oto kilka podejść, jakie może przyjąć partia:",
+                "Drużyna ma niewiele czasu, aby uporać się z Herringbone. Jeśli spędzają zbyt dużo czasu na rozmowie, Herringbone natychmiast je odrzuca. Jeśli odmówią opuszczenia lub spróbują opóźnić, on i Gruul zaatakują. Oto kilka podejść, jakie może przyjąć drużyna:",
                 {
                   "type": "list",
                   "items": [
@@ -1945,13 +1945,13 @@
                     },
                     {
                       "type": "item",
-                      "name": "Czar",
+                      "name": "Urok",
                       "entry": "Postać może używać magii, takiej jak {@spell charm person} uzyskać odpowiedź od Herringbone, chociaż Gruul może zaatakować drużynę, jeśli jeden z anarchistów będzie w stanie stwierdzić, czy Herringbone został {@condition charmed}, wymagając od anarchy odniesienia sukcesu na test Mądrości ({@skill Insight}) {@dc 10}."
                     },
                     {
                       "type": "item",
                       "name": "Walka",
-                      "entry": "Partia mogła zdecydować się po prostu ujarzmić ich w walce. Kiedy wszyscy Gruulowie zostaną pokonani, Herringbone można łatwo zmusić do podania odpowiednich informacji."
+                      "entry": "Drużyna mogła zdecydować się po prostu ujarzmić ich w walce. Kiedy wszyscy Gruulowie zostaną pokonani, Herringbone można łatwo zmusić do podania odpowiednich informacji."
                     }
                   ]
                 }
@@ -1963,7 +1963,7 @@
               "name": "Informacje o jodełce",
               "page": 13,
               "entries": [
-                "Kiedy partii udało się nakłonić Herringbone do przekazania informacji, mówi krótko.",
+                "Kiedy drużyny udało się nakłonić Herringbone do przekazania informacji, mówi krótko.",
                 {
                   "type": "insetReadaloud",
                   "entries": [
@@ -1975,7 +1975,7 @@
                 {
                   "type": "insetReadaloud",
                   "entries": [
-                    "Aha, jeszcze jedna rzecz, na którą warto zwrócić uwagę. Ten niosący opary jest wyjątkowy. Jest nasycony mizzem i może przebić się przez prawie wszystko. To właśnie mnie zainteresowało."
+                    "Aha, jeszcze jedna rzecz godna uwagi. Ten miotacz żaru jest wyjątkowy. Jest nasycony mizzium i przetnie praktycznie wszystko. To właśnie wzbudziło moje zainteresowanie."
                   ],
                   "id": "02c"
                 },
@@ -2002,7 +2002,7 @@
           },
           "width": 2513,
           "height": 3338,
-          "imageType": "mapa",
+          "imageType": "map",
           "grid": {
             "type": "square",
             "size": 146,
@@ -2022,8 +2022,8 @@
           ],
           "id": "027"
         },
-        "{@creature rubblebelt stalker|GGR} pełni wartę w wieży i gwiżdże do reszty swojej drużyny, gdy zauważa zbliżającą się grupę. Dwa {@creature anarch|GGR|anarchiści} są w pobliżu ogniska i udają się do zagród dla zwierząt, aby zabrać swoje dwa {@creature boar|mm|dziki} przed wyruszeniem na spotkanie z imprezą. Zarówno prześladowcę z pasa gruzów, jak i anarchistów znajdziesz w dodatku.",
-        "Jodełka ({@creature noble} z KP 12) schodzi ze swojego pokoju w wieży, aby dołączyć do dwóch anarchistów witających imprezę. Zebrana grupa spotyka się na północ od ogniska.",
+        "{@creature rubblebelt stalker|GGR} pełni wartę w wieży i gwiżdże do reszty swojej drużyny, gdy zauważa zbliżającą się grupę. Dwa {@creature anarch|GGR|anarchiści} są w pobliżu ogniska i udają się do zagród dla zwierząt, aby zabrać swoje dwa {@creature boar|mm|dziki} przed wyruszeniem na spotkanie z drużyną. Zarówno prześladowcę z pasa gruzów, jak i anarchistów znajdziesz w dodatku.",
+        "Jodełka ({@creature noble} z KP 12) schodzi ze swojego pokoju w wieży, aby dołączyć do dwóch anarchistów witających drużynę. Zebrana grupa spotyka się na północ od ogniska.",
         {
           "type": "insetReadaloud",
           "entries": [
@@ -2031,14 +2031,14 @@
           ],
           "id": "028"
         },
-        "Jeśli bohaterowie wyjaśnią, po co tu przybyli, Herringbone uważnie wysłuchuje ich próśb, a następnie kategorycznie odmawia udzielenia im informacji, których szukają. Jeśli wspomnią o przechwyceniu informacji w wątku myślowym, Herringbone stanowczo udziela reprymendy i prosi drużynę o opuszczenie drużyny, zanim Gruul sprawi im zły dzień.",
+        "Jeśli bohaterowie wyjaśnią, po co tu przybyli, Herringbone uważnie wysłuchuje ich próśb, a następnie kategorycznie odmawia udzielenia im informacji, których szukają. Jeśli wspomną o przechwyceniu informacji w wątku myślowym, Herringbone stanowczo udziela reprymendy i prosi drużynę o opuszczenie drużyny, zanim Gruul sprawi im zły dzień.",
         "Gruulowie gotują się do walki i są gotowi do ataku, gdy Herringbone powie, że skończył rozmawiać z drużyną. Prześladowca z pasa gruzów podczas rozmowy zaczyna schodzić ze swojego stanowiska w wieży i próbuje ukryć się wśród drzew na północ od miejsca spotkania.",
         {
           "type": "entries",
           "name": "Czas na herbatę dobiegł końca",
           "page": 13,
           "entries": [
-            "Partia ma niewiele czasu, aby uporać się z Herringbone. Jeśli spędzają zbyt dużo czasu na rozmowie, Herringbone natychmiast je odrzuca. Jeśli odmówią opuszczenia lub spróbują opóźnić, on i Gruul zaatakują. Oto kilka podejść, jakie może przyjąć partia:",
+            "Drużyna ma niewiele czasu, aby uporać się z Herringbone. Jeśli spędzają zbyt dużo czasu na rozmowie, Herringbone natychmiast je odrzuca. Jeśli odmówią opuszczenia lub spróbują opóźnić, on i Gruul zaatakują. Oto kilka podejść, jakie może przyjąć drużyna:",
             {
               "type": "list",
               "items": [
@@ -2059,13 +2059,13 @@
                 },
                 {
                   "type": "item",
-                  "name": "Czar",
+                  "name": "Urok",
                   "entry": "Postać może używać magii, takiej jak {@spell charm person} uzyskać odpowiedź od Herringbone, chociaż Gruul może zaatakować drużynę, jeśli jeden z anarchistów będzie w stanie stwierdzić, czy Herringbone został {@condition charmed}, wymagając od anarchy odniesienia sukcesu na test Mądrości ({@skill Insight}) {@dc 10}."
                 },
                 {
                   "type": "item",
                   "name": "Walka",
-                  "entry": "Partia mogła zdecydować się po prostu ujarzmić ich w walce. Kiedy wszyscy Gruulowie zostaną pokonani, Herringbone można łatwo zmusić do podania odpowiednich informacji."
+                  "entry": "Drużyna mogła zdecydować się po prostu ujarzmić ich w walce. Kiedy wszyscy Gruulowie zostaną pokonani, Herringbone można łatwo zmusić do podania odpowiednich informacji."
                 }
               ]
             }
@@ -2077,7 +2077,7 @@
           "name": "Informacje o jodełce",
           "page": 13,
           "entries": [
-            "Kiedy partii udało się nakłonić Herringbone do przekazania informacji, mówi krótko.",
+            "Kiedy drużyny udało się nakłonić Herringbone do przekazania informacji, mówi krótko.",
             {
               "type": "insetReadaloud",
               "entries": [
@@ -2089,7 +2089,7 @@
             {
               "type": "insetReadaloud",
               "entries": [
-                "Aha, jeszcze jedna rzecz, na którą warto zwrócić uwagę. Ten niosący opary jest wyjątkowy. Jest nasycony mizzem i może przebić się przez prawie wszystko. To właśnie mnie zainteresowało."
+                "Aha, jeszcze jedna rzecz godna uwagi. Ten miotacz żaru jest wyjątkowy. Jest nasycony mizzium i przetnie praktycznie wszystko. To właśnie wzbudziło moje zainteresowanie."
               ],
               "id": "02c"
             },
@@ -2105,7 +2105,7 @@
       "name": "Czas na herbatę dobiegł końca",
       "page": 13,
       "entries": [
-        "Partia ma niewiele czasu, aby uporać się z Herringbone. Jeśli spędzają zbyt dużo czasu na rozmowie, Herringbone natychmiast je odrzuca. Jeśli odmówią opuszczenia lub spróbują opóźnić, on i Gruul zaatakują. Oto kilka podejść, jakie może przyjąć partia:",
+        "Drużyna ma niewiele czasu, aby uporać się z Herringbone. Jeśli spędzają zbyt dużo czasu na rozmowie, Herringbone natychmiast je odrzuca. Jeśli odmówią opuszczenia lub spróbują opóźnić, on i Gruul zaatakują. Oto kilka podejść, jakie może przyjąć drużyna:",
         {
           "type": "list",
           "items": [
@@ -2126,13 +2126,13 @@
             },
             {
               "type": "item",
-              "name": "Czar",
+              "name": "Urok",
               "entry": "Postać może używać magii, takiej jak {@spell charm person} uzyskać odpowiedź od Herringbone, chociaż Gruul może zaatakować drużynę, jeśli jeden z anarchistów będzie w stanie stwierdzić, czy Herringbone został {@condition charmed}, wymagając od anarchy odniesienia sukcesu na test Mądrości ({@skill Insight}) {@dc 10}."
             },
             {
               "type": "item",
               "name": "Walka",
-              "entry": "Partia mogła zdecydować się po prostu ujarzmić ich w walce. Kiedy wszyscy Gruulowie zostaną pokonani, Herringbone można łatwo zmusić do podania odpowiednich informacji."
+              "entry": "Drużyna mogła zdecydować się po prostu ujarzmić ich w walce. Kiedy wszyscy Gruulowie zostaną pokonani, Herringbone można łatwo zmusić do podania odpowiednich informacji."
             }
           ]
         }
@@ -2144,7 +2144,7 @@
       "name": "Informacje o jodełce",
       "page": 13,
       "entries": [
-        "Kiedy partii udało się nakłonić Herringbone do przekazania informacji, mówi krótko.",
+        "Kiedy drużyny udało się nakłonić Herringbone do przekazania informacji, mówi krótko.",
         {
           "type": "insetReadaloud",
           "entries": [
@@ -2156,7 +2156,7 @@
         {
           "type": "insetReadaloud",
           "entries": [
-            "Aha, jeszcze jedna rzecz, na którą warto zwrócić uwagę. Ten niosący opary jest wyjątkowy. Jest nasycony mizzem i może przebić się przez prawie wszystko. To właśnie mnie zainteresowało."
+            "Aha, jeszcze jedna rzecz godna uwagi. Ten miotacz żaru jest wyjątkowy. Jest nasycony mizzium i przetnie praktycznie wszystko. To właśnie wzbudziło moje zainteresowanie."
           ],
           "id": "02c"
         },
@@ -2174,11 +2174,11 @@
           "type": "insetReadaloud",
           "entries": [
             "O wyznaczonej godzinie Vezska pojawia się z tego samego przejścia co poprzednio, lecz zabrała ze sobą cztery kraule najeżone bronią. Vezska uśmiecha się, zbliżając się ze swoją eskortą.",
-            "\"Nie przejmuj się nimi. To tylko ubezpieczenie. Nie są konieczne, prawda?\""
+            "\"Nie zwracaj na nich uwagi. To tylko zabezpieczenie. Nie są potrzebni, prawda?\""
           ],
           "id": "02e"
         },
-        "Vezska przyniosła cztery {@creature kraul warrior|GGR|kraulowi wojownicy} tutaj na wypadek, gdyby impreza myślała o ucieczce z fiolką. Jeśli przekażą fiolkę (ze wszystkimi pasmami myślowymi lub bez), ona nie inicjuje walki.",
+        "Vezska przyniosła cztery {@creature kraul warrior|GGR|kraulowi wojownicy} tutaj na wypadek, gdyby drużyna myślała o ucieczce z fiolką. Jeśli przekażą fiolkę (ze wszystkimi pasmami myślowymi lub bez), ona nie inicjuje walki.",
         "Jeśli grupie uda się zdobyć wszystkie wątki myślowe i przekaże fiolkę Vezskiej, otrzyma obiecaną zapłatę. Ponadto wszyscy członkowie drużyny zyskują jedną reputację w swoich gildiach, ponieważ Vezska rozpowszechnia informacje o ich niezawodności.",
         "Jeśli grupie nie uda się zdobyć wszystkich wątków, ale przekaże fiolkę, Vezska jest zawiedziona, ale oferuje drużynie 100 zino za ich wysiłki. Nie otrzymują nagrody za sławę.",
         "Oczywiście, jeśli grupa zatrzyma fiolkę i pokona Vezską, narobi sobie potencjalnych wrogów z niektórymi Golgari. Jeśli fiolka zostanie zwrócona do Domu Dimir, wszystkie postacie inne niż Golgari zyskają jedną sławę, a postacie Dimira zyskają dwie sławy."
@@ -2266,7 +2266,7 @@
             },
             {
               "type": "item",
-              "name": "Dodatkowy kierunek artystyczny",
+              "name": "Dodatkowe Kierownictwo Artystyczne",
               "entries": [
                 "Jeremy Jarvis, Dawn Murin, Shauna Narciso i Cynthia Sheppard"
               ]

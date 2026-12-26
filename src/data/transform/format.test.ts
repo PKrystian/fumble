@@ -25,7 +25,7 @@ describe('data formatters', () => {
     expect(format.formatWeaponDamage('1d8', 'S', 'pl')).toBe('1d8 sieczne');
     expect(format.formatWeaponDamage('1d8', 'O', 'pl')).toBe('1d8 moc');
     expect(format.formatMonsterType('dragon', 'pl')).toBe('Smok');
-    expect(format.formatMonsterType('humanoid', 'pl')).toBe('Humanoidalny');
+    expect(format.formatMonsterType('humanoid', 'pl')).toBe('Humanoid');
     expect(format.formatAlignment(['C', 'E'], 'pl')).toBe('Chaotyczny Zły');
     expect(format.formatMonsterCrDisplay({ cr: '5', xp: 1800 }, 'pl')).toBe(
       '5 (PD 1800; Premia biegłości +3)',
@@ -318,6 +318,13 @@ describe('data formatters', () => {
     expect(format.formatAbilityChoices([{ choose: {} }])).toBe('');
     expect(format.formatFeatRefs([{ 'custom|HB': true }])).toBe('Custom');
     expect(
+      format.formatFeatRefs([
+        { 'sharp eye|rhw': true },
+        { anyFromCategory: { category: ['DG'], count: 1 } },
+        { anyFromCategory: {} },
+      ]),
+    ).toBe('Sharp Eye, any Dark Gift, any feat');
+    expect(
       format.formatPrerequisite([
         {
           level: [{ level: 2 }],
@@ -571,5 +578,59 @@ describe('data formatters', () => {
       'box',
     );
     expect(format.formatCostGp(1234, 'pl')).toContain('sz');
+  });
+
+  it('names any skills and full skill lists as free choices', () => {
+    const all = Array.from({ length: 18 }, (_, index) => `skill ${index}`);
+    expect(format.formatProficiencies([{ any: 3 }])).toBe('choose any 3');
+    expect(format.formatProficiencies([{ any: 3 }], 'pl')).toBe('wybierz dowolne 3');
+    expect(format.formatProficiencies([{ choose: { from: all, count: 3 } }])).toBe(
+      'choose any 3',
+    );
+    expect(format.formatProficiencies([{ choose: { from: all, count: 3 } }], 'pl')).toBe(
+      'wybierz dowolne 3',
+    );
+  });
+
+  it('writes every kind of prerequisite', () => {
+    const rule = [
+      {
+        level: { level: 4, class: { name: 'Fighter' } },
+        ability: [{ str: 13, con: 13 }, { dex: 13 }],
+        proficiency: [{ armor: 'medium' }, { weaponGroup: 'martial' }, { armor: 'odd' }],
+        feat: ['strike of the giants|bgg|Strike of the Giants (fire)'],
+        race: [
+          { name: 'elf', subrace: 'high' },
+          { name: 'x', displayEntry: 'a {@race dwarf}' },
+        ],
+        background: [{ name: 'rune-carver' }],
+        feature: ['Fighting Style', 'Odd Feature'],
+        featCategory: ['D'],
+        spellcastingFeature: true,
+      },
+    ];
+    const english = format.formatPrerequisite(rule);
+    for (const part of [
+      'Strength 13+, Constitution 13+ or Dexterity 13+',
+      'Medium Armor training',
+      'Martial weapon proficiency',
+      'Strike of the Giants (Fire) feat',
+      'Elf (High) or a dwarf',
+      'Rune-Carver background',
+      'Fighting Style feature or Odd Feature feature',
+      'Any Dragonmark feat',
+    ])
+      expect(english).toContain(part);
+    const polish = format.formatPrerequisite(rule, 'pl', (kind) => `PL ${kind}`);
+    for (const part of [
+      'Wyszkolenie w \u015brednich pancerzach',
+      'atut PL feat',
+      'PL race (High) lub a dwarf',
+      'pochodzenie PL background',
+      'Cecha Styl Walki lub Odd Feature',
+      'Dowolny atut smoczego znamienia',
+    ])
+      expect(polish).toContain(part);
+    expect(format.formatPrerequisite([{ race: 'elf', level: 4 }])).toContain('4');
   });
 });

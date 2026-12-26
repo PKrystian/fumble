@@ -1,3 +1,4 @@
+import { Plus, RotateCcw, Trash2, Undo2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import {
   DndContext,
@@ -206,7 +207,7 @@ export function SoundboardPage() {
           setFeedback(t('soundboard.undone'));
         }}
       >
-        {t('soundboard.undo')}
+        <Undo2 size={16} aria-hidden="true" /> {t('soundboard.undo')}
       </Button>
     </div>
   );
@@ -215,13 +216,13 @@ export function SoundboardPage() {
     <div className="page-shell">
       <h1 className="page-title">{t('soundboard.title')}</h1>
       <p className="page-description">{t('soundboard.description')}</p>
-      <div className="my-6 flex flex-wrap gap-2">
+      <div className="header-actions my-6 sm:w-full">
         <Button
           variant="primary"
           disabled={saved.blocked}
           onClick={() => setAdding(true)}
         >
-          {t('soundboard.addTrack')}
+          <Plus size={16} aria-hidden="true" /> {t('soundboard.addTrack')}
         </Button>
         <Button onClick={() => setManaging(true)} disabled={saved.blocked}>
           {t('soundboard.manageCategories')}
@@ -230,10 +231,10 @@ export function SoundboardPage() {
           <summary className="back-link cursor-pointer">{t('soundboard.tools')}</summary>
           <div className="mt-3 flex flex-wrap gap-2">
             <Button onClick={() => void reset(false)} variant="danger">
-              {t('soundboard.clear')}
+              <Trash2 size={16} aria-hidden="true" /> {t('soundboard.clear')}
             </Button>
             <Button onClick={() => void reset(true)} variant="danger">
-              {t('soundboard.restoreExamples')}
+              <RotateCcw size={16} aria-hidden="true" /> {t('soundboard.restoreExamples')}
             </Button>
           </div>
           <p className="mt-3 text-sm text-ink-400">
@@ -285,7 +286,7 @@ export function SoundboardPage() {
           </div>
         )}
       </div>
-      <div aria-live="polite" aria-atomic="true" className="mb-4 min-h-6">
+      <div aria-live="polite" aria-atomic="true" className="mb-4 empty:hidden">
         <p className="text-sm text-ink-300">{feedback}</p>
       </div>
       {downloadError && (
@@ -350,7 +351,7 @@ export function SoundboardPage() {
             >
               {t('soundboard.library')}
             </h2>
-            <div className="mt-3 grid items-end gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(160px,220px)]">
+            <div className="mt-3 grid items-end gap-3 grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(160px,220px)]">
               <div className="min-w-0">
                 <SearchField
                   label={t('soundboard.search')}
@@ -430,6 +431,7 @@ export function SoundboardPage() {
                     setPage(1);
                   }}
                 >
+                  <RotateCcw size={16} aria-hidden="true" />{' '}
                   {t('soundboard.resetFilters')}
                 </Button>
               )}
@@ -487,7 +489,7 @@ export function SoundboardPage() {
               items={visible.map((track) => track.id)}
               strategy={rectSortingStrategy}
             >
-              <ul className="grid grid-cols-1 gap-4 min-[400px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              <ul className="grid grid-cols-1 gap-4 xs:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {visible.map((track) => {
                   const index = filtered.findIndex((item) => item.id === track.id);
                   return (

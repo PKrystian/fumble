@@ -42,7 +42,7 @@
             },
             {
               "type": "entries",
-              "name": "Haczyki na przygody",
+              "name": "Zaczepki Przygód",
               "id": "004",
               "entries": [
                 "Wszystkie postacie z jakiegoś powodu zgłosiły się na ochotnika do przyłączenia się do Akademii Spelljammer: mrocznej enklawy czarowników i mieczy do wynajęcia, położonej na odległej i tajemniczej wyspie Nimbral. Chociaż postacie są nadal zachęcane do tworzenia historii, powinny szukać przygód z kilkoma długoterminowymi więziami, które związałyby ich z ich ojczyznami. Kampania zabiera bohaterów do gwiazd i jeszcze dalej, a potem może nie być już powrotu!",
@@ -101,7 +101,7 @@
                   "title": "Mapa prognozy",
                   "width": 1700,
                   "height": 1370,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 76,
@@ -150,7 +150,7 @@
                     ],
                     [
                       "16",
-                      "Luźny olinowanie wije się po pokładzie. Wybierz postać. Ta postać musi wykonać udany test Zręczności ({@skill Acrobatics}) {@dc 10}, czy chwycić olinowanie i bezpiecznie wyrzucić go w niezajęte miejsce w odległości 40 stóp od ich aktualnej pozycji. W przypadku niepowodzenia pozostają tam, gdzie są i upadają {@condition prone}."
+                      "Luźny olinowanie wije się po pokładzie. Wybierz postać. Ta postać musi wykonać udany test Zręczności ({@skill Acrobatics}) {@dc 10}, czy chwycić olinowanie i bezpiecznie wyrzucić go w niezajęte miejsce w odległości 40 stóp od ich aktualnej pozycji. W przypadku niepowodzenia pozostają tam, gdzie są i zyskują stan {@condition prone}."
                     ],
                     [
                       "17",
@@ -456,7 +456,7 @@
                         ],
                         [
                           "5",
-                          "Skuty {@creature mind flayer} przechodzi obok na wózku pchanym przez oficerów floty. Łupieżca umysłów nosi żelazną maskę z opaskami ograniczającymi macki twarzy."
+                          "Skuty {@creature mind flayer} przechodzi obok na wózku pchanym przez oficerów floty. Pożeracz umysłów nosi żelazną maskę z opaskami ograniczającymi macki twarzy."
                         ],
                         [
                           "6",
@@ -494,7 +494,7 @@
                       "name": "Zadanie orientacyjne: Pakiet powitalny",
                       "id": "01a",
                       "entries": [
-                        "Postacie mogą udać się do recepcji, aby odebrać pakiety powitalne wydane przez kadetów od tri-kreena o imieniu Sor'kur. Każdy pakiet zawiera następujący sprzęt:",
+                        "Postacie mogą udać się do recepcji, aby odebrać pakiety powitalne wydane przez kadetów od thri-kreena o imieniu Sor'kur. Każdy pakiet zawiera następujący sprzęt:",
                         {
                           "type": "list",
                           "items": [
@@ -509,8 +509,8 @@
                           "id": "01b",
                           "entries": [
                             "Sor'kur",
-                            "{@i Recepcjonistka Tri-krinów}",
-                            "Recepcjonista tri-krin, Sor'kur (wymawiane SOAR-ker), jest zawsze zajęty i nie ma nikogo lepszego do tego zadania. Niezależnie od tego, czy sortuje pocztę, przekazuje wiadomości, czy prosi o pomoc za pośrednictwem kilku {@item sending stones} lub rozdawanie pakietów powitalnych nowym rekrutom, jej liczne ramiona sprawiają, że wszystko wygląda na łatwe. Sor'kur ma białą chitynę nakrapianą plamami jaskrawoniebieskiego koloru i dopasowane niebieskie oczy.",
+                            "{@i Recepcjonistka Thri-kreenów}",
+                            "Recepcjonista thri-kreen, Sor'kur (wymawiane SOAR-ker), jest zawsze zajęty i nie ma nikogo lepszego do tego zadania. Niezależnie od tego, czy sortuje pocztę, przekazuje wiadomości, czy prosi o pomoc za pośrednictwem kilku {@item sending stones} lub rozdawanie pakietów powitalnych nowym rekrutom, jej liczne ramiona sprawiają, że wszystko wygląda na łatwe. Sor'kur ma białą chitynę nakrapianą plamami jaskrawoniebieskiego koloru i dopasowane niebieskie oczy.",
                             "{@b Cytat}: \"Zadłużenie Akademii, mówi Sor'kur, proszę poczekać.\""
                           ]
                         }
@@ -548,7 +548,7 @@
                             "Elf wskazuje na zaniedbaną pryczę w najgłośniejszej części dormitorium, tuż obok toalet."
                           ]
                         },
-                        "Veena testuje nowych kadetów. Postać, której uda się wykonać test Charyzmy ({@skill Intimidation}) {@dc 15}, może przestraszyć ją i jej przyjaciół. W przeciwnym razie aroganccy kadeci są więcej niż chętni do użycia siły, aby nauczyć nowicjuszy, kto tu rządzi. Podaruj {@book inspiration|PHB|4|inspiracja} dowolnej postaci, która poradzi sobie z sytuacją bez uciekania się do przemocy.",
+                        "Veena testuje nowych kadetów. Postać, której uda się wykonać test Charyzmy ({@skill Intimidation}) {@dc 15}, może przestraszyć ją i jej przyjaciół. W przeciwnym razie aroganccy kadeci są więcej niż chętni do użycia siły, aby nauczyć nowicjuszy, kto tu rządzi. Podaruj {@book inspiration|PHB|4|Inspiracja} dowolnej postaci, która poradzi sobie z sytuacją bez uciekania się do przemocy.",
                         "Veena i pozostali kadeci używają {@creature bandit} blok statystyk, ale nie noś broni. Zamiast tego dokonują ataków bez broni ({@hit 3} do trafienia, 2 obrażenia obuchowe przy trafieniu). Każdy, kto w wyniku takich ataków straci punkty wytrzymałości do 0, zostaje powalony {@condition unconscious} przez 5 minut, ale nie wykonuje rzutów obronnych na śmierć. Veena i jej przyjaciele uciekają, jeśli łącznie otrzymają 2 lub więcej obrażeń."
                       ]
                     }
@@ -566,7 +566,7 @@
                       "name": "Zadanie orientacyjne: Tor przeszkód",
                       "id": "021",
                       "entries": [
-                        "Każdy kadet musi ukończyć tor przeszkód, wykonując testy umiejętności lub rzuty obronne, aby pokonać następujące przeszkody w następującej kolejności:",
+                        "Każdy kadet musi ukończyć tor przeszkód, wykonując testy cech lub rzuty obronne, aby pokonać następujące przeszkody w następującej kolejności:",
                         {
                           "type": "list",
                           "items": [
@@ -576,8 +576,8 @@
                             "Wspinaj się po śliskim słupie i uderzaj w gong na szczycie, co wymaga udanego testu Siły ({@skill Athletics}) {@dc 12}."
                           ]
                         },
-                        "Rzuć inicjatywę, aby ustalić kolejność gry. Na każdym etapie postaci postać musi pomyślnie wykonać wskazany test umiejętności lub rzut obronny, aby pokonać przeszkodę i przejść dalej. Postać, której się nie powiedzie, pozostaje na swoim miejscu i może spróbować ponownie w następnej turze. Jeśli nie powiedzie się o 5 lub więcej, otrzymują także 2 obrażenia wybranego przez ciebie rodzaju, zgodnie z testem - obrażenia od pioruna w przypadku basenów z wodą, obrażenia od gromu w przypadku eksplozji i tak dalej.",
-                        "Każda postać, której punkty wytrzymałości zostaną zredukowane do 0 podczas pokonywania toru przeszkód, upada {@condition unconscious} i musi przesiedzieć resztę wydarzenia. Daj inspirację każdej postaci, która pomyślnie ukończy kurs."
+                        "Rzuć inicjatywę, aby ustalić kolejność gry. Na każdym etapie postaci postać musi pomyślnie wykonać wskazany test cechy lub rzut obronny, aby pokonać przeszkodę i przejść dalej. Postać, której się nie powiedzie, pozostaje na swoim miejscu i może spróbować ponownie w następnej turze. Jeśli nie powiedzie się o 5 lub więcej, otrzymują także 2 obrażenia wybranego przez ciebie rodzaju, zgodnie z testem - obrażenia od pioruna w przypadku basenów z wodą, obrażenia od gromu w przypadku eksplozji i tak dalej.",
+                        "Każda postać, której punkty wytrzymałości zostaną zredukowane do 0 podczas pokonywania toru przeszkód, zyskuje stan {@condition unconscious} i musi przesiedzieć resztę wydarzenia. Daj inspirację każdej postaci, która pomyślnie ukończy kurs."
                       ]
                     }
                   ]
@@ -692,7 +692,7 @@
                       "id": "02a",
                       "entries": [
                         "Saerthe uczy kadetów Spelljammera, jak obsługiwać hełmy szkoleniowe i kierować ruchem miniaturowych statków testowych, które mechanicznie poruszają się po wirującym pomieszczeniu. Aby ukończyć szkolenie, każdy kadet Spelljammera musi użyć swojego hełmu i odbyć podróż w Przestrzeń Krainy na swoim statku testowym.",
-                        "Wydawanie poleceń za pomocą {@i hełm zakłócający zaklęcia} jest dziwnym uczuciem: bardziej przypomina myślenie o poruszeniu kończyną niż obsługę elementów sterujących. Nie są tu wymagane żadne testy umiejętności, ale Saerthe zadaje każdej postaci biorącej udział w sesji treningowej jedno z następujących pytań:",
+                        "Wydawanie poleceń za pomocą {@i hełm zakłócający zaklęcia} jest dziwnym uczuciem: bardziej przypomina myślenie o poruszeniu kończyną niż obsługę elementów sterujących. Nie są tu wymagane żadne testy cech, ale Saerthe zadaje każdej postaci biorącej udział w sesji treningowej jedno z następujących pytań:",
                         {
                           "type": "list",
                           "items": [
@@ -704,7 +704,7 @@
                             "\"Opowiedz mi historię o swojej przeszłości. Co powinienem o tobie wiedzieć?\""
                           ]
                         },
-                        "Nagradzaj każdą postać {@book inspiration|PHB|4|inspiracja}, gdy wszyscy odpowiedzą na pytania."
+                        "Nagradzaj każdą postać {@book inspiration|PHB|4|Inspiracja}, gdy wszyscy odpowiedzą na pytania."
                       ]
                     }
                   ]
@@ -725,8 +725,8 @@
                         {
                           "type": "list",
                           "items": [
-                            "Tabele {@book Armor|phb|5|Pancerze i Tarcze}, {@book Weapons|PHB|5|Broń}, {@book Adventuring Gear|PHB|5|Sprzęt poszukiwawczy} lub {@book Tools|PHB|5|Narzędzia} w rozdziale 5 {@book Podręcznika Gracza|PHB}",
-                            "{@book Equipment Packs sidebar|PHB|5|Pakiety wyposażenia} w rozdziale 5 {@book Podręcznika Gracza|PHB}"
+                            "Tabele {@book Armor|phb|5|Pancerze i Tarcze}, {@book Weapons|PHB|5|Broń}, {@book Adventuring Gear|PHB|5|Ekwipunek Poszukiwacza Przygód} lub {@book Tools|PHB|5|Narzędzia} w rozdziale 5 {@book Podręcznika Gracza|PHB}",
+                            "{@book Equipment Packs sidebar|PHB|5|Pakiety ekwipunku} w rozdziale 5 {@book Podręcznika Gracza|PHB}"
                           ]
                         },
                         "Za zakupy nie są wydawane żadne reszty, więc jeśli postać nie wyda pełnych 50 sz, całe złoto pozostałe na jej kuponie przepada.",
@@ -829,7 +829,7 @@
                   "name": "Akwarium",
                   "id": "034",
                   "entries": [
-                    "Akwarium zawiera wiele małych, nieszkodliwych ośmiornic. Jeśli miska zostanie rozbita (ma KP 5, 2 punkty wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne), każde stworzenie w promieniu 5 stóp od zbiornika zostaje powalone {@condition prone} i przesiąknięty nagłym wypływem wody."
+                    "Akwarium zawiera wiele małych, nieszkodliwych ośmiornic. Jeśli miska zostanie rozbita (ma KP 5, 2 punkty wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne), każde stworzenie w promieniu 5 stóp od zbiornika zostaje {@condition prone||powalone} i przesiąknięty nagłym wypływem wody."
                   ]
                 },
                 {
@@ -837,7 +837,7 @@
                   "name": "Mapa topograficzna",
                   "id": "035",
                   "entries": [
-                    "Dokładne przyjrzenie się mapie leżącej na stole ujawnia, że są na niej umieszczone maleńkie figurki przedstawiające żołnierzy. Figurki ożywiają się magicznie, gdy stworzenie poruszy się w promieniu 5 stóp od stołu, rozgrywając pozorowaną bitwę pomiędzy gigantami i smokami. Jednak zakłócanie bitwy jest niebezpieczne. Każdy, kto dotknie stołu lub figurki, staje się celem małych katapult ({@hit 4} do trafienia; 3 obrażenia obuchowe przy trafieniu). Po wykonaniu trzech takich ataków w katapultach kończy się amunicja."
+                    "Dokładne przyjrzenie się mapie leżącej na stole ujawnia, że są na niej umieszczone maleńkie figurki przedstawiające żołnierzy. Figurki ożywiają się magicznie, gdy stworzenie poruszy się w promieniu 5 stóp od stołu, rozgrywając pozorowaną bitwę pomiędzy olbrzymami i smokami. Jednak zakłócanie bitwy jest niebezpieczne. Każdy, kto dotknie stołu lub figurki, staje się celem małych katapult ({@hit 4} do trafienia; 3 obrażenia obuchowe przy trafieniu). Po wykonaniu trzech takich ataków w katapultach kończy się amunicja."
                   ]
                 },
                 {
@@ -853,7 +853,7 @@
                   "name": "Łóżko wodne",
                   "id": "037",
                   "entries": [
-                    "Skórzane łóżko Mirta przesuwa się i kołysze, a dokładna inspekcja ujawnia, że jest wypełniona wodą. Jeśli łóżko wodne zostanie uszkodzone (ma KP 5, 3 punkty wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne), każde stworzenie w promieniu 5 stóp od niego zostaje powalone {@condition prone} i przesiąknięty nagłym wypływem wody."
+                    "Skórzane łóżko Mirta przesuwa się i kołysze, a dokładna inspekcja ujawnia, że jest wypełniona wodą. Jeśli łóżko wodne zostanie uszkodzone (ma KP 5, 3 punkty wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne), każde stworzenie w promieniu 5 stóp od niego zostaje {@condition prone||powalone} i przesiąknięty nagłym wypływem wody."
                   ]
                 }
               ]
@@ -886,7 +886,7 @@
                   "name": "Radzenie sobie z pisklętami",
                   "id": "03b",
                   "entries": [
-                    "Osiem {@creature Neogi Hatchling|MPMM|pisklęta Neogi} wychodzą z ukrycia w skrzyni i ustawiają się wokół niej przed rozpoczęciem walki. W każdej rundzie pisklęta atakują dowolne postacie, do których mogą dotrzeć. Jako małe stworzenia, dwa pisklęta mogą w razie potrzeby zajmować jedno miejsce o długości 5 stóp.",
+                    "Osiem {@creature Neogi Hatchling|MPMM|pisklęta Neogi} wychodzą z ukrycia w skrzyni i ustawiają się wokół niej przed rozpoczęciem walki. W każdej rundzie pisklęta atakują dowolne postacie, do których mogą dotrzeć. Jako malutkie stworzenia, dwa pisklęta mogą w razie potrzeby zajmować jedno miejsce o długości 5 stóp.",
                     "Ze względu na stan kaca Mirt raczej nie weźmie udziału w tej walce (patrz \"Niegrzeczne przebudzenie Mirta\" poniżej). Jest postacią na wysokim poziomie i nie będzie tu narażony na ryzyko, więc nie są wymagane żadne statystyki.",
                     {
                       "type": "image",
@@ -1035,7 +1035,7 @@
                         "type": "internal",
                         "path": "adventure/SjA/010-map-1.01-spelljammer-academy.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "grid": {
                         "type": "none",
                         "distance": 100
@@ -1099,7 +1099,7 @@
         },
         {
           "type": "entries",
-          "name": "Haczyki na przygody",
+          "name": "Zaczepki Przygód",
           "id": "004",
           "entries": [
             "Wszystkie postacie z jakiegoś powodu zgłosiły się na ochotnika do przyłączenia się do Akademii Spelljammer: mrocznej enklawy czarowników i mieczy do wynajęcia, położonej na odległej i tajemniczej wyspie Nimbral. Chociaż postacie są nadal zachęcane do tworzenia historii, powinny szukać przygód z kilkoma długoterminowymi więziami, które związałyby ich z ich ojczyznami. Kampania zabiera bohaterów do gwiazd i jeszcze dalej, a potem może nie być już powrotu!",
@@ -1139,7 +1139,7 @@
     },
     "0:004": {
       "type": "entries",
-      "name": "Haczyki na przygody",
+      "name": "Zaczepki Przygód",
       "id": "004",
       "entries": [
         "Wszystkie postacie z jakiegoś powodu zgłosiły się na ochotnika do przyłączenia się do Akademii Spelljammer: mrocznej enklawy czarowników i mieczy do wynajęcia, położonej na odległej i tajemniczej wyspie Nimbral. Chociaż postacie są nadal zachęcane do tworzenia historii, powinny szukać przygód z kilkoma długoterminowymi więziami, które związałyby ich z ich ojczyznami. Kampania zabiera bohaterów do gwiazd i jeszcze dalej, a potem może nie być już powrotu!",
@@ -1196,7 +1196,7 @@
               "title": "Mapa prognozy",
               "width": 1700,
               "height": 1370,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 76,
@@ -1245,7 +1245,7 @@
                 ],
                 [
                   "16",
-                  "Luźny olinowanie wije się po pokładzie. Wybierz postać. Ta postać musi wykonać udany test Zręczności ({@skill Acrobatics}) {@dc 10}, czy chwycić olinowanie i bezpiecznie wyrzucić go w niezajęte miejsce w odległości 40 stóp od ich aktualnej pozycji. W przypadku niepowodzenia pozostają tam, gdzie są i upadają {@condition prone}."
+                  "Luźny olinowanie wije się po pokładzie. Wybierz postać. Ta postać musi wykonać udany test Zręczności ({@skill Acrobatics}) {@dc 10}, czy chwycić olinowanie i bezpiecznie wyrzucić go w niezajęte miejsce w odległości 40 stóp od ich aktualnej pozycji. W przypadku niepowodzenia pozostają tam, gdzie są i zyskują stan {@condition prone}."
                 ],
                 [
                   "17",
@@ -1404,7 +1404,7 @@
           "title": "Mapa prognozy",
           "width": 1700,
           "height": 1370,
-          "imageType": "mapa",
+          "imageType": "map",
           "grid": {
             "type": "square",
             "size": 76,
@@ -1453,7 +1453,7 @@
             ],
             [
               "16",
-              "Luźny olinowanie wije się po pokładzie. Wybierz postać. Ta postać musi wykonać udany test Zręczności ({@skill Acrobatics}) {@dc 10}, czy chwycić olinowanie i bezpiecznie wyrzucić go w niezajęte miejsce w odległości 40 stóp od ich aktualnej pozycji. W przypadku niepowodzenia pozostają tam, gdzie są i upadają {@condition prone}."
+              "Luźny olinowanie wije się po pokładzie. Wybierz postać. Ta postać musi wykonać udany test Zręczności ({@skill Acrobatics}) {@dc 10}, czy chwycić olinowanie i bezpiecznie wyrzucić go w niezajęte miejsce w odległości 40 stóp od ich aktualnej pozycji. W przypadku niepowodzenia pozostają tam, gdzie są i zyskują stan {@condition prone}."
             ],
             [
               "17",
@@ -1827,7 +1827,7 @@
                     ],
                     [
                       "5",
-                      "Skuty {@creature mind flayer} przechodzi obok na wózku pchanym przez oficerów floty. Łupieżca umysłów nosi żelazną maskę z opaskami ograniczającymi macki twarzy."
+                      "Skuty {@creature mind flayer} przechodzi obok na wózku pchanym przez oficerów floty. Pożeracz umysłów nosi żelazną maskę z opaskami ograniczającymi macki twarzy."
                     ],
                     [
                       "6",
@@ -1865,7 +1865,7 @@
                   "name": "Zadanie orientacyjne: Pakiet powitalny",
                   "id": "01a",
                   "entries": [
-                    "Postacie mogą udać się do recepcji, aby odebrać pakiety powitalne wydane przez kadetów od tri-kreena o imieniu Sor'kur. Każdy pakiet zawiera następujący sprzęt:",
+                    "Postacie mogą udać się do recepcji, aby odebrać pakiety powitalne wydane przez kadetów od thri-kreena o imieniu Sor'kur. Każdy pakiet zawiera następujący sprzęt:",
                     {
                       "type": "list",
                       "items": [
@@ -1880,8 +1880,8 @@
                       "id": "01b",
                       "entries": [
                         "Sor'kur",
-                        "{@i Recepcjonistka Tri-krinów}",
-                        "Recepcjonista tri-krin, Sor'kur (wymawiane SOAR-ker), jest zawsze zajęty i nie ma nikogo lepszego do tego zadania. Niezależnie od tego, czy sortuje pocztę, przekazuje wiadomości, czy prosi o pomoc za pośrednictwem kilku {@item sending stones} lub rozdawanie pakietów powitalnych nowym rekrutom, jej liczne ramiona sprawiają, że wszystko wygląda na łatwe. Sor'kur ma białą chitynę nakrapianą plamami jaskrawoniebieskiego koloru i dopasowane niebieskie oczy.",
+                        "{@i Recepcjonistka Thri-kreenów}",
+                        "Recepcjonista thri-kreen, Sor'kur (wymawiane SOAR-ker), jest zawsze zajęty i nie ma nikogo lepszego do tego zadania. Niezależnie od tego, czy sortuje pocztę, przekazuje wiadomości, czy prosi o pomoc za pośrednictwem kilku {@item sending stones} lub rozdawanie pakietów powitalnych nowym rekrutom, jej liczne ramiona sprawiają, że wszystko wygląda na łatwe. Sor'kur ma białą chitynę nakrapianą plamami jaskrawoniebieskiego koloru i dopasowane niebieskie oczy.",
                         "{@b Cytat}: \"Zadłużenie Akademii, mówi Sor'kur, proszę poczekać.\""
                       ]
                     }
@@ -1919,7 +1919,7 @@
                         "Elf wskazuje na zaniedbaną pryczę w najgłośniejszej części dormitorium, tuż obok toalet."
                       ]
                     },
-                    "Veena testuje nowych kadetów. Postać, której uda się wykonać test Charyzmy ({@skill Intimidation}) {@dc 15}, może przestraszyć ją i jej przyjaciół. W przeciwnym razie aroganccy kadeci są więcej niż chętni do użycia siły, aby nauczyć nowicjuszy, kto tu rządzi. Podaruj {@book inspiration|PHB|4|inspiracja} dowolnej postaci, która poradzi sobie z sytuacją bez uciekania się do przemocy.",
+                    "Veena testuje nowych kadetów. Postać, której uda się wykonać test Charyzmy ({@skill Intimidation}) {@dc 15}, może przestraszyć ją i jej przyjaciół. W przeciwnym razie aroganccy kadeci są więcej niż chętni do użycia siły, aby nauczyć nowicjuszy, kto tu rządzi. Podaruj {@book inspiration|PHB|4|Inspiracja} dowolnej postaci, która poradzi sobie z sytuacją bez uciekania się do przemocy.",
                     "Veena i pozostali kadeci używają {@creature bandit} blok statystyk, ale nie noś broni. Zamiast tego dokonują ataków bez broni ({@hit 3} do trafienia, 2 obrażenia obuchowe przy trafieniu). Każdy, kto w wyniku takich ataków straci punkty wytrzymałości do 0, zostaje powalony {@condition unconscious} przez 5 minut, ale nie wykonuje rzutów obronnych na śmierć. Veena i jej przyjaciele uciekają, jeśli łącznie otrzymają 2 lub więcej obrażeń."
                   ]
                 }
@@ -1937,7 +1937,7 @@
                   "name": "Zadanie orientacyjne: Tor przeszkód",
                   "id": "021",
                   "entries": [
-                    "Każdy kadet musi ukończyć tor przeszkód, wykonując testy umiejętności lub rzuty obronne, aby pokonać następujące przeszkody w następującej kolejności:",
+                    "Każdy kadet musi ukończyć tor przeszkód, wykonując testy cech lub rzuty obronne, aby pokonać następujące przeszkody w następującej kolejności:",
                     {
                       "type": "list",
                       "items": [
@@ -1947,8 +1947,8 @@
                         "Wspinaj się po śliskim słupie i uderzaj w gong na szczycie, co wymaga udanego testu Siły ({@skill Athletics}) {@dc 12}."
                       ]
                     },
-                    "Rzuć inicjatywę, aby ustalić kolejność gry. Na każdym etapie postaci postać musi pomyślnie wykonać wskazany test umiejętności lub rzut obronny, aby pokonać przeszkodę i przejść dalej. Postać, której się nie powiedzie, pozostaje na swoim miejscu i może spróbować ponownie w następnej turze. Jeśli nie powiedzie się o 5 lub więcej, otrzymują także 2 obrażenia wybranego przez ciebie rodzaju, zgodnie z testem - obrażenia od pioruna w przypadku basenów z wodą, obrażenia od gromu w przypadku eksplozji i tak dalej.",
-                    "Każda postać, której punkty wytrzymałości zostaną zredukowane do 0 podczas pokonywania toru przeszkód, upada {@condition unconscious} i musi przesiedzieć resztę wydarzenia. Daj inspirację każdej postaci, która pomyślnie ukończy kurs."
+                    "Rzuć inicjatywę, aby ustalić kolejność gry. Na każdym etapie postaci postać musi pomyślnie wykonać wskazany test cechy lub rzut obronny, aby pokonać przeszkodę i przejść dalej. Postać, której się nie powiedzie, pozostaje na swoim miejscu i może spróbować ponownie w następnej turze. Jeśli nie powiedzie się o 5 lub więcej, otrzymują także 2 obrażenia wybranego przez ciebie rodzaju, zgodnie z testem - obrażenia od pioruna w przypadku basenów z wodą, obrażenia od gromu w przypadku eksplozji i tak dalej.",
+                    "Każda postać, której punkty wytrzymałości zostaną zredukowane do 0 podczas pokonywania toru przeszkód, zyskuje stan {@condition unconscious} i musi przesiedzieć resztę wydarzenia. Daj inspirację każdej postaci, która pomyślnie ukończy kurs."
                   ]
                 }
               ]
@@ -2063,7 +2063,7 @@
                   "id": "02a",
                   "entries": [
                     "Saerthe uczy kadetów Spelljammera, jak obsługiwać hełmy szkoleniowe i kierować ruchem miniaturowych statków testowych, które mechanicznie poruszają się po wirującym pomieszczeniu. Aby ukończyć szkolenie, każdy kadet Spelljammera musi użyć swojego hełmu i odbyć podróż w Przestrzeń Krainy na swoim statku testowym.",
-                    "Wydawanie poleceń za pomocą {@i hełm zakłócający zaklęcia} jest dziwnym uczuciem: bardziej przypomina myślenie o poruszeniu kończyną niż obsługę elementów sterujących. Nie są tu wymagane żadne testy umiejętności, ale Saerthe zadaje każdej postaci biorącej udział w sesji treningowej jedno z następujących pytań:",
+                    "Wydawanie poleceń za pomocą {@i hełm zakłócający zaklęcia} jest dziwnym uczuciem: bardziej przypomina myślenie o poruszeniu kończyną niż obsługę elementów sterujących. Nie są tu wymagane żadne testy cech, ale Saerthe zadaje każdej postaci biorącej udział w sesji treningowej jedno z następujących pytań:",
                     {
                       "type": "list",
                       "items": [
@@ -2075,7 +2075,7 @@
                         "\"Opowiedz mi historię o swojej przeszłości. Co powinienem o tobie wiedzieć?\""
                       ]
                     },
-                    "Nagradzaj każdą postać {@book inspiration|PHB|4|inspiracja}, gdy wszyscy odpowiedzą na pytania."
+                    "Nagradzaj każdą postać {@book inspiration|PHB|4|Inspiracja}, gdy wszyscy odpowiedzą na pytania."
                   ]
                 }
               ]
@@ -2096,8 +2096,8 @@
                     {
                       "type": "list",
                       "items": [
-                        "Tabele {@book Armor|phb|5|Pancerze i Tarcze}, {@book Weapons|PHB|5|Broń}, {@book Adventuring Gear|PHB|5|Sprzęt poszukiwawczy} lub {@book Tools|PHB|5|Narzędzia} w rozdziale 5 {@book Podręcznika Gracza|PHB}",
-                        "{@book Equipment Packs sidebar|PHB|5|Pakiety wyposażenia} w rozdziale 5 {@book Podręcznika Gracza|PHB}"
+                        "Tabele {@book Armor|phb|5|Pancerze i Tarcze}, {@book Weapons|PHB|5|Broń}, {@book Adventuring Gear|PHB|5|Ekwipunek Poszukiwacza Przygód} lub {@book Tools|PHB|5|Narzędzia} w rozdziale 5 {@book Podręcznika Gracza|PHB}",
+                        "{@book Equipment Packs sidebar|PHB|5|Pakiety ekwipunku} w rozdziale 5 {@book Podręcznika Gracza|PHB}"
                       ]
                     },
                     "Za zakupy nie są wydawane żadne reszty, więc jeśli postać nie wyda pełnych 50 sz, całe złoto pozostałe na jej kuponie przepada.",
@@ -2393,7 +2393,7 @@
                 ],
                 [
                   "5",
-                  "Skuty {@creature mind flayer} przechodzi obok na wózku pchanym przez oficerów floty. Łupieżca umysłów nosi żelazną maskę z opaskami ograniczającymi macki twarzy."
+                  "Skuty {@creature mind flayer} przechodzi obok na wózku pchanym przez oficerów floty. Pożeracz umysłów nosi żelazną maskę z opaskami ograniczającymi macki twarzy."
                 ],
                 [
                   "6",
@@ -2501,7 +2501,7 @@
             ],
             [
               "5",
-              "Skuty {@creature mind flayer} przechodzi obok na wózku pchanym przez oficerów floty. Łupieżca umysłów nosi żelazną maskę z opaskami ograniczającymi macki twarzy."
+              "Skuty {@creature mind flayer} przechodzi obok na wózku pchanym przez oficerów floty. Pożeracz umysłów nosi żelazną maskę z opaskami ograniczającymi macki twarzy."
             ],
             [
               "6",
@@ -2537,7 +2537,7 @@
               "name": "Zadanie orientacyjne: Pakiet powitalny",
               "id": "01a",
               "entries": [
-                "Postacie mogą udać się do recepcji, aby odebrać pakiety powitalne wydane przez kadetów od tri-kreena o imieniu Sor'kur. Każdy pakiet zawiera następujący sprzęt:",
+                "Postacie mogą udać się do recepcji, aby odebrać pakiety powitalne wydane przez kadetów od thri-kreena o imieniu Sor'kur. Każdy pakiet zawiera następujący sprzęt:",
                 {
                   "type": "list",
                   "items": [
@@ -2552,8 +2552,8 @@
                   "id": "01b",
                   "entries": [
                     "Sor'kur",
-                    "{@i Recepcjonistka Tri-krinów}",
-                    "Recepcjonista tri-krin, Sor'kur (wymawiane SOAR-ker), jest zawsze zajęty i nie ma nikogo lepszego do tego zadania. Niezależnie od tego, czy sortuje pocztę, przekazuje wiadomości, czy prosi o pomoc za pośrednictwem kilku {@item sending stones} lub rozdawanie pakietów powitalnych nowym rekrutom, jej liczne ramiona sprawiają, że wszystko wygląda na łatwe. Sor'kur ma białą chitynę nakrapianą plamami jaskrawoniebieskiego koloru i dopasowane niebieskie oczy.",
+                    "{@i Recepcjonistka Thri-kreenów}",
+                    "Recepcjonista thri-kreen, Sor'kur (wymawiane SOAR-ker), jest zawsze zajęty i nie ma nikogo lepszego do tego zadania. Niezależnie od tego, czy sortuje pocztę, przekazuje wiadomości, czy prosi o pomoc za pośrednictwem kilku {@item sending stones} lub rozdawanie pakietów powitalnych nowym rekrutom, jej liczne ramiona sprawiają, że wszystko wygląda na łatwe. Sor'kur ma białą chitynę nakrapianą plamami jaskrawoniebieskiego koloru i dopasowane niebieskie oczy.",
                     "{@b Cytat}: \"Zadłużenie Akademii, mówi Sor'kur, proszę poczekać.\""
                   ]
                 }
@@ -2591,7 +2591,7 @@
                     "Elf wskazuje na zaniedbaną pryczę w najgłośniejszej części dormitorium, tuż obok toalet."
                   ]
                 },
-                "Veena testuje nowych kadetów. Postać, której uda się wykonać test Charyzmy ({@skill Intimidation}) {@dc 15}, może przestraszyć ją i jej przyjaciół. W przeciwnym razie aroganccy kadeci są więcej niż chętni do użycia siły, aby nauczyć nowicjuszy, kto tu rządzi. Podaruj {@book inspiration|PHB|4|inspiracja} dowolnej postaci, która poradzi sobie z sytuacją bez uciekania się do przemocy.",
+                "Veena testuje nowych kadetów. Postać, której uda się wykonać test Charyzmy ({@skill Intimidation}) {@dc 15}, może przestraszyć ją i jej przyjaciół. W przeciwnym razie aroganccy kadeci są więcej niż chętni do użycia siły, aby nauczyć nowicjuszy, kto tu rządzi. Podaruj {@book inspiration|PHB|4|Inspiracja} dowolnej postaci, która poradzi sobie z sytuacją bez uciekania się do przemocy.",
                 "Veena i pozostali kadeci używają {@creature bandit} blok statystyk, ale nie noś broni. Zamiast tego dokonują ataków bez broni ({@hit 3} do trafienia, 2 obrażenia obuchowe przy trafieniu). Każdy, kto w wyniku takich ataków straci punkty wytrzymałości do 0, zostaje powalony {@condition unconscious} przez 5 minut, ale nie wykonuje rzutów obronnych na śmierć. Veena i jej przyjaciele uciekają, jeśli łącznie otrzymają 2 lub więcej obrażeń."
               ]
             }
@@ -2609,7 +2609,7 @@
               "name": "Zadanie orientacyjne: Tor przeszkód",
               "id": "021",
               "entries": [
-                "Każdy kadet musi ukończyć tor przeszkód, wykonując testy umiejętności lub rzuty obronne, aby pokonać następujące przeszkody w następującej kolejności:",
+                "Każdy kadet musi ukończyć tor przeszkód, wykonując testy cech lub rzuty obronne, aby pokonać następujące przeszkody w następującej kolejności:",
                 {
                   "type": "list",
                   "items": [
@@ -2619,8 +2619,8 @@
                     "Wspinaj się po śliskim słupie i uderzaj w gong na szczycie, co wymaga udanego testu Siły ({@skill Athletics}) {@dc 12}."
                   ]
                 },
-                "Rzuć inicjatywę, aby ustalić kolejność gry. Na każdym etapie postaci postać musi pomyślnie wykonać wskazany test umiejętności lub rzut obronny, aby pokonać przeszkodę i przejść dalej. Postać, której się nie powiedzie, pozostaje na swoim miejscu i może spróbować ponownie w następnej turze. Jeśli nie powiedzie się o 5 lub więcej, otrzymują także 2 obrażenia wybranego przez ciebie rodzaju, zgodnie z testem - obrażenia od pioruna w przypadku basenów z wodą, obrażenia od gromu w przypadku eksplozji i tak dalej.",
-                "Każda postać, której punkty wytrzymałości zostaną zredukowane do 0 podczas pokonywania toru przeszkód, upada {@condition unconscious} i musi przesiedzieć resztę wydarzenia. Daj inspirację każdej postaci, która pomyślnie ukończy kurs."
+                "Rzuć inicjatywę, aby ustalić kolejność gry. Na każdym etapie postaci postać musi pomyślnie wykonać wskazany test cechy lub rzut obronny, aby pokonać przeszkodę i przejść dalej. Postać, której się nie powiedzie, pozostaje na swoim miejscu i może spróbować ponownie w następnej turze. Jeśli nie powiedzie się o 5 lub więcej, otrzymują także 2 obrażenia wybranego przez ciebie rodzaju, zgodnie z testem - obrażenia od pioruna w przypadku basenów z wodą, obrażenia od gromu w przypadku eksplozji i tak dalej.",
+                "Każda postać, której punkty wytrzymałości zostaną zredukowane do 0 podczas pokonywania toru przeszkód, zyskuje stan {@condition unconscious} i musi przesiedzieć resztę wydarzenia. Daj inspirację każdej postaci, która pomyślnie ukończy kurs."
               ]
             }
           ]
@@ -2735,7 +2735,7 @@
               "id": "02a",
               "entries": [
                 "Saerthe uczy kadetów Spelljammera, jak obsługiwać hełmy szkoleniowe i kierować ruchem miniaturowych statków testowych, które mechanicznie poruszają się po wirującym pomieszczeniu. Aby ukończyć szkolenie, każdy kadet Spelljammera musi użyć swojego hełmu i odbyć podróż w Przestrzeń Krainy na swoim statku testowym.",
-                "Wydawanie poleceń za pomocą {@i hełm zakłócający zaklęcia} jest dziwnym uczuciem: bardziej przypomina myślenie o poruszeniu kończyną niż obsługę elementów sterujących. Nie są tu wymagane żadne testy umiejętności, ale Saerthe zadaje każdej postaci biorącej udział w sesji treningowej jedno z następujących pytań:",
+                "Wydawanie poleceń za pomocą {@i hełm zakłócający zaklęcia} jest dziwnym uczuciem: bardziej przypomina myślenie o poruszeniu kończyną niż obsługę elementów sterujących. Nie są tu wymagane żadne testy cech, ale Saerthe zadaje każdej postaci biorącej udział w sesji treningowej jedno z następujących pytań:",
                 {
                   "type": "list",
                   "items": [
@@ -2747,7 +2747,7 @@
                     "\"Opowiedz mi historię o swojej przeszłości. Co powinienem o tobie wiedzieć?\""
                   ]
                 },
-                "Nagradzaj każdą postać {@book inspiration|PHB|4|inspiracja}, gdy wszyscy odpowiedzą na pytania."
+                "Nagradzaj każdą postać {@book inspiration|PHB|4|Inspiracja}, gdy wszyscy odpowiedzą na pytania."
               ]
             }
           ]
@@ -2768,8 +2768,8 @@
                 {
                   "type": "list",
                   "items": [
-                    "Tabele {@book Armor|phb|5|Pancerze i Tarcze}, {@book Weapons|PHB|5|Broń}, {@book Adventuring Gear|PHB|5|Sprzęt poszukiwawczy} lub {@book Tools|PHB|5|Narzędzia} w rozdziale 5 {@book Podręcznika Gracza|PHB}",
-                    "{@book Equipment Packs sidebar|PHB|5|Pakiety wyposażenia} w rozdziale 5 {@book Podręcznika Gracza|PHB}"
+                    "Tabele {@book Armor|phb|5|Pancerze i Tarcze}, {@book Weapons|PHB|5|Broń}, {@book Adventuring Gear|PHB|5|Ekwipunek Poszukiwacza Przygód} lub {@book Tools|PHB|5|Narzędzia} w rozdziale 5 {@book Podręcznika Gracza|PHB}",
+                    "{@book Equipment Packs sidebar|PHB|5|Pakiety ekwipunku} w rozdziale 5 {@book Podręcznika Gracza|PHB}"
                   ]
                 },
                 "Za zakupy nie są wydawane żadne reszty, więc jeśli postać nie wyda pełnych 50 sz, całe złoto pozostałe na jej kuponie przepada.",
@@ -2812,7 +2812,7 @@
           "name": "Zadanie orientacyjne: Pakiet powitalny",
           "id": "01a",
           "entries": [
-            "Postacie mogą udać się do recepcji, aby odebrać pakiety powitalne wydane przez kadetów od tri-kreena o imieniu Sor'kur. Każdy pakiet zawiera następujący sprzęt:",
+            "Postacie mogą udać się do recepcji, aby odebrać pakiety powitalne wydane przez kadetów od thri-kreena o imieniu Sor'kur. Każdy pakiet zawiera następujący sprzęt:",
             {
               "type": "list",
               "items": [
@@ -2827,8 +2827,8 @@
               "id": "01b",
               "entries": [
                 "Sor'kur",
-                "{@i Recepcjonistka Tri-krinów}",
-                "Recepcjonista tri-krin, Sor'kur (wymawiane SOAR-ker), jest zawsze zajęty i nie ma nikogo lepszego do tego zadania. Niezależnie od tego, czy sortuje pocztę, przekazuje wiadomości, czy prosi o pomoc za pośrednictwem kilku {@item sending stones} lub rozdawanie pakietów powitalnych nowym rekrutom, jej liczne ramiona sprawiają, że wszystko wygląda na łatwe. Sor'kur ma białą chitynę nakrapianą plamami jaskrawoniebieskiego koloru i dopasowane niebieskie oczy.",
+                "{@i Recepcjonistka Thri-kreenów}",
+                "Recepcjonista thri-kreen, Sor'kur (wymawiane SOAR-ker), jest zawsze zajęty i nie ma nikogo lepszego do tego zadania. Niezależnie od tego, czy sortuje pocztę, przekazuje wiadomości, czy prosi o pomoc za pośrednictwem kilku {@item sending stones} lub rozdawanie pakietów powitalnych nowym rekrutom, jej liczne ramiona sprawiają, że wszystko wygląda na łatwe. Sor'kur ma białą chitynę nakrapianą plamami jaskrawoniebieskiego koloru i dopasowane niebieskie oczy.",
                 "{@b Cytat}: \"Zadłużenie Akademii, mówi Sor'kur, proszę poczekać.\""
               ]
             }
@@ -2841,7 +2841,7 @@
       "name": "Zadanie orientacyjne: Pakiet powitalny",
       "id": "01a",
       "entries": [
-        "Postacie mogą udać się do recepcji, aby odebrać pakiety powitalne wydane przez kadetów od tri-kreena o imieniu Sor'kur. Każdy pakiet zawiera następujący sprzęt:",
+        "Postacie mogą udać się do recepcji, aby odebrać pakiety powitalne wydane przez kadetów od thri-kreena o imieniu Sor'kur. Każdy pakiet zawiera następujący sprzęt:",
         {
           "type": "list",
           "items": [
@@ -2856,8 +2856,8 @@
           "id": "01b",
           "entries": [
             "Sor'kur",
-            "{@i Recepcjonistka Tri-krinów}",
-            "Recepcjonista tri-krin, Sor'kur (wymawiane SOAR-ker), jest zawsze zajęty i nie ma nikogo lepszego do tego zadania. Niezależnie od tego, czy sortuje pocztę, przekazuje wiadomości, czy prosi o pomoc za pośrednictwem kilku {@item sending stones} lub rozdawanie pakietów powitalnych nowym rekrutom, jej liczne ramiona sprawiają, że wszystko wygląda na łatwe. Sor'kur ma białą chitynę nakrapianą plamami jaskrawoniebieskiego koloru i dopasowane niebieskie oczy.",
+            "{@i Recepcjonistka Thri-kreenów}",
+            "Recepcjonista thri-kreen, Sor'kur (wymawiane SOAR-ker), jest zawsze zajęty i nie ma nikogo lepszego do tego zadania. Niezależnie od tego, czy sortuje pocztę, przekazuje wiadomości, czy prosi o pomoc za pośrednictwem kilku {@item sending stones} lub rozdawanie pakietów powitalnych nowym rekrutom, jej liczne ramiona sprawiają, że wszystko wygląda na łatwe. Sor'kur ma białą chitynę nakrapianą plamami jaskrawoniebieskiego koloru i dopasowane niebieskie oczy.",
             "{@b Cytat}: \"Zadłużenie Akademii, mówi Sor'kur, proszę poczekać.\""
           ]
         }
@@ -2893,7 +2893,7 @@
                 "Elf wskazuje na zaniedbaną pryczę w najgłośniejszej części dormitorium, tuż obok toalet."
               ]
             },
-            "Veena testuje nowych kadetów. Postać, której uda się wykonać test Charyzmy ({@skill Intimidation}) {@dc 15}, może przestraszyć ją i jej przyjaciół. W przeciwnym razie aroganccy kadeci są więcej niż chętni do użycia siły, aby nauczyć nowicjuszy, kto tu rządzi. Podaruj {@book inspiration|PHB|4|inspiracja} dowolnej postaci, która poradzi sobie z sytuacją bez uciekania się do przemocy.",
+            "Veena testuje nowych kadetów. Postać, której uda się wykonać test Charyzmy ({@skill Intimidation}) {@dc 15}, może przestraszyć ją i jej przyjaciół. W przeciwnym razie aroganccy kadeci są więcej niż chętni do użycia siły, aby nauczyć nowicjuszy, kto tu rządzi. Podaruj {@book inspiration|PHB|4|Inspiracja} dowolnej postaci, która poradzi sobie z sytuacją bez uciekania się do przemocy.",
             "Veena i pozostali kadeci używają {@creature bandit} blok statystyk, ale nie noś broni. Zamiast tego dokonują ataków bez broni ({@hit 3} do trafienia, 2 obrażenia obuchowe przy trafieniu). Każdy, kto w wyniku takich ataków straci punkty wytrzymałości do 0, zostaje powalony {@condition unconscious} przez 5 minut, ale nie wykonuje rzutów obronnych na śmierć. Veena i jej przyjaciele uciekają, jeśli łącznie otrzymają 2 lub więcej obrażeń."
           ]
         }
@@ -2913,7 +2913,7 @@
             "Elf wskazuje na zaniedbaną pryczę w najgłośniejszej części dormitorium, tuż obok toalet."
           ]
         },
-        "Veena testuje nowych kadetów. Postać, której uda się wykonać test Charyzmy ({@skill Intimidation}) {@dc 15}, może przestraszyć ją i jej przyjaciół. W przeciwnym razie aroganccy kadeci są więcej niż chętni do użycia siły, aby nauczyć nowicjuszy, kto tu rządzi. Podaruj {@book inspiration|PHB|4|inspiracja} dowolnej postaci, która poradzi sobie z sytuacją bez uciekania się do przemocy.",
+        "Veena testuje nowych kadetów. Postać, której uda się wykonać test Charyzmy ({@skill Intimidation}) {@dc 15}, może przestraszyć ją i jej przyjaciół. W przeciwnym razie aroganccy kadeci są więcej niż chętni do użycia siły, aby nauczyć nowicjuszy, kto tu rządzi. Podaruj {@book inspiration|PHB|4|Inspiracja} dowolnej postaci, która poradzi sobie z sytuacją bez uciekania się do przemocy.",
         "Veena i pozostali kadeci używają {@creature bandit} blok statystyk, ale nie noś broni. Zamiast tego dokonują ataków bez broni ({@hit 3} do trafienia, 2 obrażenia obuchowe przy trafieniu). Każdy, kto w wyniku takich ataków straci punkty wytrzymałości do 0, zostaje powalony {@condition unconscious} przez 5 minut, ale nie wykonuje rzutów obronnych na śmierć. Veena i jej przyjaciele uciekają, jeśli łącznie otrzymają 2 lub więcej obrażeń."
       ]
     },
@@ -2929,7 +2929,7 @@
           "name": "Zadanie orientacyjne: Tor przeszkód",
           "id": "021",
           "entries": [
-            "Każdy kadet musi ukończyć tor przeszkód, wykonując testy umiejętności lub rzuty obronne, aby pokonać następujące przeszkody w następującej kolejności:",
+            "Każdy kadet musi ukończyć tor przeszkód, wykonując testy cech lub rzuty obronne, aby pokonać następujące przeszkody w następującej kolejności:",
             {
               "type": "list",
               "items": [
@@ -2939,8 +2939,8 @@
                 "Wspinaj się po śliskim słupie i uderzaj w gong na szczycie, co wymaga udanego testu Siły ({@skill Athletics}) {@dc 12}."
               ]
             },
-            "Rzuć inicjatywę, aby ustalić kolejność gry. Na każdym etapie postaci postać musi pomyślnie wykonać wskazany test umiejętności lub rzut obronny, aby pokonać przeszkodę i przejść dalej. Postać, której się nie powiedzie, pozostaje na swoim miejscu i może spróbować ponownie w następnej turze. Jeśli nie powiedzie się o 5 lub więcej, otrzymują także 2 obrażenia wybranego przez ciebie rodzaju, zgodnie z testem - obrażenia od pioruna w przypadku basenów z wodą, obrażenia od gromu w przypadku eksplozji i tak dalej.",
-            "Każda postać, której punkty wytrzymałości zostaną zredukowane do 0 podczas pokonywania toru przeszkód, upada {@condition unconscious} i musi przesiedzieć resztę wydarzenia. Daj inspirację każdej postaci, która pomyślnie ukończy kurs."
+            "Rzuć inicjatywę, aby ustalić kolejność gry. Na każdym etapie postaci postać musi pomyślnie wykonać wskazany test cechy lub rzut obronny, aby pokonać przeszkodę i przejść dalej. Postać, której się nie powiedzie, pozostaje na swoim miejscu i może spróbować ponownie w następnej turze. Jeśli nie powiedzie się o 5 lub więcej, otrzymują także 2 obrażenia wybranego przez ciebie rodzaju, zgodnie z testem - obrażenia od pioruna w przypadku basenów z wodą, obrażenia od gromu w przypadku eksplozji i tak dalej.",
+            "Każda postać, której punkty wytrzymałości zostaną zredukowane do 0 podczas pokonywania toru przeszkód, zyskuje stan {@condition unconscious} i musi przesiedzieć resztę wydarzenia. Daj inspirację każdej postaci, która pomyślnie ukończy kurs."
           ]
         }
       ]
@@ -2950,7 +2950,7 @@
       "name": "Zadanie orientacyjne: Tor przeszkód",
       "id": "021",
       "entries": [
-        "Każdy kadet musi ukończyć tor przeszkód, wykonując testy umiejętności lub rzuty obronne, aby pokonać następujące przeszkody w następującej kolejności:",
+        "Każdy kadet musi ukończyć tor przeszkód, wykonując testy cech lub rzuty obronne, aby pokonać następujące przeszkody w następującej kolejności:",
         {
           "type": "list",
           "items": [
@@ -2960,8 +2960,8 @@
             "Wspinaj się po śliskim słupie i uderzaj w gong na szczycie, co wymaga udanego testu Siły ({@skill Athletics}) {@dc 12}."
           ]
         },
-        "Rzuć inicjatywę, aby ustalić kolejność gry. Na każdym etapie postaci postać musi pomyślnie wykonać wskazany test umiejętności lub rzut obronny, aby pokonać przeszkodę i przejść dalej. Postać, której się nie powiedzie, pozostaje na swoim miejscu i może spróbować ponownie w następnej turze. Jeśli nie powiedzie się o 5 lub więcej, otrzymują także 2 obrażenia wybranego przez ciebie rodzaju, zgodnie z testem - obrażenia od pioruna w przypadku basenów z wodą, obrażenia od gromu w przypadku eksplozji i tak dalej.",
-        "Każda postać, której punkty wytrzymałości zostaną zredukowane do 0 podczas pokonywania toru przeszkód, upada {@condition unconscious} i musi przesiedzieć resztę wydarzenia. Daj inspirację każdej postaci, która pomyślnie ukończy kurs."
+        "Rzuć inicjatywę, aby ustalić kolejność gry. Na każdym etapie postaci postać musi pomyślnie wykonać wskazany test cechy lub rzut obronny, aby pokonać przeszkodę i przejść dalej. Postać, której się nie powiedzie, pozostaje na swoim miejscu i może spróbować ponownie w następnej turze. Jeśli nie powiedzie się o 5 lub więcej, otrzymują także 2 obrażenia wybranego przez ciebie rodzaju, zgodnie z testem - obrażenia od pioruna w przypadku basenów z wodą, obrażenia od gromu w przypadku eksplozji i tak dalej.",
+        "Każda postać, której punkty wytrzymałości zostaną zredukowane do 0 podczas pokonywania toru przeszkód, zyskuje stan {@condition unconscious} i musi przesiedzieć resztę wydarzenia. Daj inspirację każdej postaci, która pomyślnie ukończy kurs."
       ]
     },
     "0:022": {
@@ -3111,7 +3111,7 @@
           "id": "02a",
           "entries": [
             "Saerthe uczy kadetów Spelljammera, jak obsługiwać hełmy szkoleniowe i kierować ruchem miniaturowych statków testowych, które mechanicznie poruszają się po wirującym pomieszczeniu. Aby ukończyć szkolenie, każdy kadet Spelljammera musi użyć swojego hełmu i odbyć podróż w Przestrzeń Krainy na swoim statku testowym.",
-            "Wydawanie poleceń za pomocą {@i hełm zakłócający zaklęcia} jest dziwnym uczuciem: bardziej przypomina myślenie o poruszeniu kończyną niż obsługę elementów sterujących. Nie są tu wymagane żadne testy umiejętności, ale Saerthe zadaje każdej postaci biorącej udział w sesji treningowej jedno z następujących pytań:",
+            "Wydawanie poleceń za pomocą {@i hełm zakłócający zaklęcia} jest dziwnym uczuciem: bardziej przypomina myślenie o poruszeniu kończyną niż obsługę elementów sterujących. Nie są tu wymagane żadne testy cech, ale Saerthe zadaje każdej postaci biorącej udział w sesji treningowej jedno z następujących pytań:",
             {
               "type": "list",
               "items": [
@@ -3123,7 +3123,7 @@
                 "\"Opowiedz mi historię o swojej przeszłości. Co powinienem o tobie wiedzieć?\""
               ]
             },
-            "Nagradzaj każdą postać {@book inspiration|PHB|4|inspiracja}, gdy wszyscy odpowiedzą na pytania."
+            "Nagradzaj każdą postać {@book inspiration|PHB|4|Inspiracja}, gdy wszyscy odpowiedzą na pytania."
           ]
         }
       ]
@@ -3134,7 +3134,7 @@
       "id": "02a",
       "entries": [
         "Saerthe uczy kadetów Spelljammera, jak obsługiwać hełmy szkoleniowe i kierować ruchem miniaturowych statków testowych, które mechanicznie poruszają się po wirującym pomieszczeniu. Aby ukończyć szkolenie, każdy kadet Spelljammera musi użyć swojego hełmu i odbyć podróż w Przestrzeń Krainy na swoim statku testowym.",
-        "Wydawanie poleceń za pomocą {@i hełm zakłócający zaklęcia} jest dziwnym uczuciem: bardziej przypomina myślenie o poruszeniu kończyną niż obsługę elementów sterujących. Nie są tu wymagane żadne testy umiejętności, ale Saerthe zadaje każdej postaci biorącej udział w sesji treningowej jedno z następujących pytań:",
+        "Wydawanie poleceń za pomocą {@i hełm zakłócający zaklęcia} jest dziwnym uczuciem: bardziej przypomina myślenie o poruszeniu kończyną niż obsługę elementów sterujących. Nie są tu wymagane żadne testy cech, ale Saerthe zadaje każdej postaci biorącej udział w sesji treningowej jedno z następujących pytań:",
         {
           "type": "list",
           "items": [
@@ -3146,7 +3146,7 @@
             "\"Opowiedz mi historię o swojej przeszłości. Co powinienem o tobie wiedzieć?\""
           ]
         },
-        "Nagradzaj każdą postać {@book inspiration|PHB|4|inspiracja}, gdy wszyscy odpowiedzą na pytania."
+        "Nagradzaj każdą postać {@book inspiration|PHB|4|Inspiracja}, gdy wszyscy odpowiedzą na pytania."
       ]
     },
     "0:02b": {
@@ -3165,8 +3165,8 @@
             {
               "type": "list",
               "items": [
-                "Tabele {@book Armor|phb|5|Pancerze i Tarcze}, {@book Weapons|PHB|5|Broń}, {@book Adventuring Gear|PHB|5|Sprzęt poszukiwawczy} lub {@book Tools|PHB|5|Narzędzia} w rozdziale 5 {@book Podręcznika Gracza|PHB}",
-                "{@book Equipment Packs sidebar|PHB|5|Pakiety wyposażenia} w rozdziale 5 {@book Podręcznika Gracza|PHB}"
+                "Tabele {@book Armor|phb|5|Pancerze i Tarcze}, {@book Weapons|PHB|5|Broń}, {@book Adventuring Gear|PHB|5|Ekwipunek Poszukiwacza Przygód} lub {@book Tools|PHB|5|Narzędzia} w rozdziale 5 {@book Podręcznika Gracza|PHB}",
+                "{@book Equipment Packs sidebar|PHB|5|Pakiety ekwipunku} w rozdziale 5 {@book Podręcznika Gracza|PHB}"
               ]
             },
             "Za zakupy nie są wydawane żadne reszty, więc jeśli postać nie wyda pełnych 50 sz, całe złoto pozostałe na jej kuponie przepada.",
@@ -3204,8 +3204,8 @@
         {
           "type": "list",
           "items": [
-            "Tabele {@book Armor|phb|5|Pancerze i Tarcze}, {@book Weapons|PHB|5|Broń}, {@book Adventuring Gear|PHB|5|Sprzęt poszukiwawczy} lub {@book Tools|PHB|5|Narzędzia} w rozdziale 5 {@book Podręcznika Gracza|PHB}",
-            "{@book Equipment Packs sidebar|PHB|5|Pakiety wyposażenia} w rozdziale 5 {@book Podręcznika Gracza|PHB}"
+            "Tabele {@book Armor|phb|5|Pancerze i Tarcze}, {@book Weapons|PHB|5|Broń}, {@book Adventuring Gear|PHB|5|Ekwipunek Poszukiwacza Przygód} lub {@book Tools|PHB|5|Narzędzia} w rozdziale 5 {@book Podręcznika Gracza|PHB}",
+            "{@book Equipment Packs sidebar|PHB|5|Pakiety ekwipunku} w rozdziale 5 {@book Podręcznika Gracza|PHB}"
           ]
         },
         "Za zakupy nie są wydawane żadne reszty, więc jeśli postać nie wyda pełnych 50 sz, całe złoto pozostałe na jej kuponie przepada.",
@@ -3338,7 +3338,7 @@
               "name": "Akwarium",
               "id": "034",
               "entries": [
-                "Akwarium zawiera wiele małych, nieszkodliwych ośmiornic. Jeśli miska zostanie rozbita (ma KP 5, 2 punkty wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne), każde stworzenie w promieniu 5 stóp od zbiornika zostaje powalone {@condition prone} i przesiąknięty nagłym wypływem wody."
+                "Akwarium zawiera wiele małych, nieszkodliwych ośmiornic. Jeśli miska zostanie rozbita (ma KP 5, 2 punkty wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne), każde stworzenie w promieniu 5 stóp od zbiornika zostaje {@condition prone||powalone} i przesiąknięty nagłym wypływem wody."
               ]
             },
             {
@@ -3346,7 +3346,7 @@
               "name": "Mapa topograficzna",
               "id": "035",
               "entries": [
-                "Dokładne przyjrzenie się mapie leżącej na stole ujawnia, że są na niej umieszczone maleńkie figurki przedstawiające żołnierzy. Figurki ożywiają się magicznie, gdy stworzenie poruszy się w promieniu 5 stóp od stołu, rozgrywając pozorowaną bitwę pomiędzy gigantami i smokami. Jednak zakłócanie bitwy jest niebezpieczne. Każdy, kto dotknie stołu lub figurki, staje się celem małych katapult ({@hit 4} do trafienia; 3 obrażenia obuchowe przy trafieniu). Po wykonaniu trzech takich ataków w katapultach kończy się amunicja."
+                "Dokładne przyjrzenie się mapie leżącej na stole ujawnia, że są na niej umieszczone maleńkie figurki przedstawiające żołnierzy. Figurki ożywiają się magicznie, gdy stworzenie poruszy się w promieniu 5 stóp od stołu, rozgrywając pozorowaną bitwę pomiędzy olbrzymami i smokami. Jednak zakłócanie bitwy jest niebezpieczne. Każdy, kto dotknie stołu lub figurki, staje się celem małych katapult ({@hit 4} do trafienia; 3 obrażenia obuchowe przy trafieniu). Po wykonaniu trzech takich ataków w katapultach kończy się amunicja."
               ]
             },
             {
@@ -3362,7 +3362,7 @@
               "name": "Łóżko wodne",
               "id": "037",
               "entries": [
-                "Skórzane łóżko Mirta przesuwa się i kołysze, a dokładna inspekcja ujawnia, że jest wypełniona wodą. Jeśli łóżko wodne zostanie uszkodzone (ma KP 5, 3 punkty wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne), każde stworzenie w promieniu 5 stóp od niego zostaje powalone {@condition prone} i przesiąknięty nagłym wypływem wody."
+                "Skórzane łóżko Mirta przesuwa się i kołysze, a dokładna inspekcja ujawnia, że jest wypełniona wodą. Jeśli łóżko wodne zostanie uszkodzone (ma KP 5, 3 punkty wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne), każde stworzenie w promieniu 5 stóp od niego zostaje {@condition prone||powalone} i przesiąknięty nagłym wypływem wody."
               ]
             }
           ]
@@ -3395,7 +3395,7 @@
               "name": "Radzenie sobie z pisklętami",
               "id": "03b",
               "entries": [
-                "Osiem {@creature Neogi Hatchling|MPMM|pisklęta Neogi} wychodzą z ukrycia w skrzyni i ustawiają się wokół niej przed rozpoczęciem walki. W każdej rundzie pisklęta atakują dowolne postacie, do których mogą dotrzeć. Jako małe stworzenia, dwa pisklęta mogą w razie potrzeby zajmować jedno miejsce o długości 5 stóp.",
+                "Osiem {@creature Neogi Hatchling|MPMM|pisklęta Neogi} wychodzą z ukrycia w skrzyni i ustawiają się wokół niej przed rozpoczęciem walki. W każdej rundzie pisklęta atakują dowolne postacie, do których mogą dotrzeć. Jako malutkie stworzenia, dwa pisklęta mogą w razie potrzeby zajmować jedno miejsce o długości 5 stóp.",
                 "Ze względu na stan kaca Mirt raczej nie weźmie udziału w tej walce (patrz \"Niegrzeczne przebudzenie Mirta\" poniżej). Jest postacią na wysokim poziomie i nie będzie tu narażony na ryzyko, więc nie są wymagane żadne statystyki.",
                 {
                   "type": "image",
@@ -3538,7 +3538,7 @@
           "name": "Akwarium",
           "id": "034",
           "entries": [
-            "Akwarium zawiera wiele małych, nieszkodliwych ośmiornic. Jeśli miska zostanie rozbita (ma KP 5, 2 punkty wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne), każde stworzenie w promieniu 5 stóp od zbiornika zostaje powalone {@condition prone} i przesiąknięty nagłym wypływem wody."
+            "Akwarium zawiera wiele małych, nieszkodliwych ośmiornic. Jeśli miska zostanie rozbita (ma KP 5, 2 punkty wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne), każde stworzenie w promieniu 5 stóp od zbiornika zostaje {@condition prone||powalone} i przesiąknięty nagłym wypływem wody."
           ]
         },
         {
@@ -3546,7 +3546,7 @@
           "name": "Mapa topograficzna",
           "id": "035",
           "entries": [
-            "Dokładne przyjrzenie się mapie leżącej na stole ujawnia, że są na niej umieszczone maleńkie figurki przedstawiające żołnierzy. Figurki ożywiają się magicznie, gdy stworzenie poruszy się w promieniu 5 stóp od stołu, rozgrywając pozorowaną bitwę pomiędzy gigantami i smokami. Jednak zakłócanie bitwy jest niebezpieczne. Każdy, kto dotknie stołu lub figurki, staje się celem małych katapult ({@hit 4} do trafienia; 3 obrażenia obuchowe przy trafieniu). Po wykonaniu trzech takich ataków w katapultach kończy się amunicja."
+            "Dokładne przyjrzenie się mapie leżącej na stole ujawnia, że są na niej umieszczone maleńkie figurki przedstawiające żołnierzy. Figurki ożywiają się magicznie, gdy stworzenie poruszy się w promieniu 5 stóp od stołu, rozgrywając pozorowaną bitwę pomiędzy olbrzymami i smokami. Jednak zakłócanie bitwy jest niebezpieczne. Każdy, kto dotknie stołu lub figurki, staje się celem małych katapult ({@hit 4} do trafienia; 3 obrażenia obuchowe przy trafieniu). Po wykonaniu trzech takich ataków w katapultach kończy się amunicja."
           ]
         },
         {
@@ -3562,7 +3562,7 @@
           "name": "Łóżko wodne",
           "id": "037",
           "entries": [
-            "Skórzane łóżko Mirta przesuwa się i kołysze, a dokładna inspekcja ujawnia, że jest wypełniona wodą. Jeśli łóżko wodne zostanie uszkodzone (ma KP 5, 3 punkty wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne), każde stworzenie w promieniu 5 stóp od niego zostaje powalone {@condition prone} i przesiąknięty nagłym wypływem wody."
+            "Skórzane łóżko Mirta przesuwa się i kołysze, a dokładna inspekcja ujawnia, że jest wypełniona wodą. Jeśli łóżko wodne zostanie uszkodzone (ma KP 5, 3 punkty wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne), każde stworzenie w promieniu 5 stóp od niego zostaje {@condition prone||powalone} i przesiąknięty nagłym wypływem wody."
           ]
         }
       ]
@@ -3572,7 +3572,7 @@
       "name": "Akwarium",
       "id": "034",
       "entries": [
-        "Akwarium zawiera wiele małych, nieszkodliwych ośmiornic. Jeśli miska zostanie rozbita (ma KP 5, 2 punkty wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne), każde stworzenie w promieniu 5 stóp od zbiornika zostaje powalone {@condition prone} i przesiąknięty nagłym wypływem wody."
+        "Akwarium zawiera wiele małych, nieszkodliwych ośmiornic. Jeśli miska zostanie rozbita (ma KP 5, 2 punkty wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne), każde stworzenie w promieniu 5 stóp od zbiornika zostaje {@condition prone||powalone} i przesiąknięty nagłym wypływem wody."
       ]
     },
     "0:035": {
@@ -3580,7 +3580,7 @@
       "name": "Mapa topograficzna",
       "id": "035",
       "entries": [
-        "Dokładne przyjrzenie się mapie leżącej na stole ujawnia, że są na niej umieszczone maleńkie figurki przedstawiające żołnierzy. Figurki ożywiają się magicznie, gdy stworzenie poruszy się w promieniu 5 stóp od stołu, rozgrywając pozorowaną bitwę pomiędzy gigantami i smokami. Jednak zakłócanie bitwy jest niebezpieczne. Każdy, kto dotknie stołu lub figurki, staje się celem małych katapult ({@hit 4} do trafienia; 3 obrażenia obuchowe przy trafieniu). Po wykonaniu trzech takich ataków w katapultach kończy się amunicja."
+        "Dokładne przyjrzenie się mapie leżącej na stole ujawnia, że są na niej umieszczone maleńkie figurki przedstawiające żołnierzy. Figurki ożywiają się magicznie, gdy stworzenie poruszy się w promieniu 5 stóp od stołu, rozgrywając pozorowaną bitwę pomiędzy olbrzymami i smokami. Jednak zakłócanie bitwy jest niebezpieczne. Każdy, kto dotknie stołu lub figurki, staje się celem małych katapult ({@hit 4} do trafienia; 3 obrażenia obuchowe przy trafieniu). Po wykonaniu trzech takich ataków w katapultach kończy się amunicja."
       ]
     },
     "0:036": {
@@ -3596,7 +3596,7 @@
       "name": "Łóżko wodne",
       "id": "037",
       "entries": [
-        "Skórzane łóżko Mirta przesuwa się i kołysze, a dokładna inspekcja ujawnia, że jest wypełniona wodą. Jeśli łóżko wodne zostanie uszkodzone (ma KP 5, 3 punkty wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne), każde stworzenie w promieniu 5 stóp od niego zostaje powalone {@condition prone} i przesiąknięty nagłym wypływem wody."
+        "Skórzane łóżko Mirta przesuwa się i kołysze, a dokładna inspekcja ujawnia, że jest wypełniona wodą. Jeśli łóżko wodne zostanie uszkodzone (ma KP 5, 3 punkty wytrzymałości oraz niewrażliwość na trucizny i obrażenia psychiczne), każde stworzenie w promieniu 5 stóp od niego zostaje {@condition prone||powalone} i przesiąknięty nagłym wypływem wody."
       ]
     },
     "0:038": {
@@ -3627,7 +3627,7 @@
           "name": "Radzenie sobie z pisklętami",
           "id": "03b",
           "entries": [
-            "Osiem {@creature Neogi Hatchling|MPMM|pisklęta Neogi} wychodzą z ukrycia w skrzyni i ustawiają się wokół niej przed rozpoczęciem walki. W każdej rundzie pisklęta atakują dowolne postacie, do których mogą dotrzeć. Jako małe stworzenia, dwa pisklęta mogą w razie potrzeby zajmować jedno miejsce o długości 5 stóp.",
+            "Osiem {@creature Neogi Hatchling|MPMM|pisklęta Neogi} wychodzą z ukrycia w skrzyni i ustawiają się wokół niej przed rozpoczęciem walki. W każdej rundzie pisklęta atakują dowolne postacie, do których mogą dotrzeć. Jako malutkie stworzenia, dwa pisklęta mogą w razie potrzeby zajmować jedno miejsce o długości 5 stóp.",
             "Ze względu na stan kaca Mirt raczej nie weźmie udziału w tej walce (patrz \"Niegrzeczne przebudzenie Mirta\" poniżej). Jest postacią na wysokim poziomie i nie będzie tu narażony na ryzyko, więc nie są wymagane żadne statystyki.",
             {
               "type": "image",
@@ -3727,7 +3727,7 @@
       "name": "Radzenie sobie z pisklętami",
       "id": "03b",
       "entries": [
-        "Osiem {@creature Neogi Hatchling|MPMM|pisklęta Neogi} wychodzą z ukrycia w skrzyni i ustawiają się wokół niej przed rozpoczęciem walki. W każdej rundzie pisklęta atakują dowolne postacie, do których mogą dotrzeć. Jako małe stworzenia, dwa pisklęta mogą w razie potrzeby zajmować jedno miejsce o długości 5 stóp.",
+        "Osiem {@creature Neogi Hatchling|MPMM|pisklęta Neogi} wychodzą z ukrycia w skrzyni i ustawiają się wokół niej przed rozpoczęciem walki. W każdej rundzie pisklęta atakują dowolne postacie, do których mogą dotrzeć. Jako malutkie stworzenia, dwa pisklęta mogą w razie potrzeby zajmować jedno miejsce o długości 5 stóp.",
         "Ze względu na stan kaca Mirt raczej nie weźmie udziału w tej walce (patrz \"Niegrzeczne przebudzenie Mirta\" poniżej). Jest postacią na wysokim poziomie i nie będzie tu narażony na ryzyko, więc nie są wymagane żadne statystyki.",
         {
           "type": "image",
@@ -3880,7 +3880,7 @@
                     "type": "internal",
                     "path": "adventure/SjA/010-map-1.01-spelljammer-academy.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "none",
                     "distance": 100
@@ -3928,7 +3928,7 @@
                 "type": "internal",
                 "path": "adventure/SjA/010-map-1.01-spelljammer-academy.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "none",
                 "distance": 100
@@ -4002,7 +4002,7 @@
             },
             {
               "type": "entries",
-              "name": "Haczyki na przygody",
+              "name": "Zaczepki Przygód",
               "id": "04d",
               "entries": [
                 "{@i Próba ognia} przedstawia wydarzenia z {@adventure Orientation|SjA|0}, pierwszej przygody z serii. Zakłada się, że postacie, które nie brały udziału w pierwszej przygodzie, ukończyły orientację i zostają przydzielone do drużyny szkoleniowej innych postaci.",
@@ -4207,7 +4207,7 @@
                         {
                           "type": "item",
                           "name": "Spelljammer (obowiązkowe)",
-                          "entry": "Członek zespołu pełniący tę rolę pilotuje statek szkoleniowy, korzystając z jego steru zakłócającego zaklęcia. Aby pełnić tę rolę, trzeba być czarodziejem."
+                          "entry": "Członek zespołu pełniący tę rolę pilotuje statek szkoleniowy, korzystając z jego steru zakłócającego zaklęcia. Aby pełnić tę rolę, trzeba być rzucającym zaklęcia."
                         }
                       ]
                     },
@@ -4239,7 +4239,7 @@
                       "id": "05e",
                       "entries": [
                         "Po długim zaciągnięciu cygara Bosman Tarto przygląda się zgromadzonej załodze.",
-                        "\"Każda załoga ma przeprawić się swoim statkiem przez pole gruzu na obrzeżach Coliara, wielkiego gazowego giganta. Tam musisz odzyskać dziennik pokładowy kapitana z wraku opuszczonego statku, a następnie wrócić do punktu początkowego z nienaruszonym statkiem\".",
+                        "\"Każda załoga ma przeprawić się swoim statkiem przez pole gruzu na obrzeżach Coliara, wielkiego gazowego olbrzyma. Tam musisz odzyskać dziennik pokładowy kapitana z wraku opuszczonego statku, a następnie wrócić do punktu początkowego z nienaruszonym statkiem\".",
                         "Tarto mierzy stalowym wzrokiem i mówi piorunującym wzrokiem: \"W nienaruszonym stanie, nie pierwszy. Wykonaj misję dobrze, nie szybko\"."
                       ]
                     },
@@ -4315,8 +4315,8 @@
                         },
                         {
                           "type": "item",
-                          "name": "Szkoda",
-                          "entry": "Każda postać, której punkty wytrzymałości zostaną zredukowane do 0 w wyniku symulacji, upada {@condition unconscious} ale nie umiera. Charakter pozostaje {@condition unconscious} aż do zakończenia symulacji, kiedy to postać budzi się i zyskuje 1 poziom {@condition exhaustion} od utrzymującego się szoku psychicznego."
+                          "name": "Obrażenia",
+                          "entry": "Każda postać, której punkty wytrzymałości zostaną zredukowane do 0 w wyniku symulacji, zyskuje stan {@condition unconscious} ale nie umiera. Charakter pozostaje {@condition unconscious} aż do zakończenia symulacji, kiedy to postać budzi się i zyskuje 1 poziom {@condition exhaustion} od utrzymującego się szoku psychicznego."
                         },
                         {
                           "type": "item",
@@ -4332,7 +4332,7 @@
                   "name": "Start",
                   "id": "064",
                   "entries": [
-                    "Kiedy iluzja się zacznie, załoga musi wystartować i wznieść się do Dzikiej Przestrzeni. Wymaga to, aby postać pełniąca rolę Spelljammera pomyślnie przeszła test umiejętności {@dc 13}, korzystając ze swojej cechy rzucania zaklęć. Jeśli test się powiedzie, postać użyje {@i hełm zakłócający zaklęcia}, aby wypchnąć statek w górę. Jeśli postać pomyślnie przejdzie test za pierwszym razem, liczy się to do wyniku grupy w ćwiczeniu szkoleniowym (patrz {@area dodatek A|08c|x}). Druga próba sprawdzenia kończy się automatycznie sukcesem.",
+                    "Kiedy iluzja się zacznie, załoga musi wystartować i wznieść się do Dzikiej Przestrzeni. Wymaga to, aby postać pełniąca rolę Spelljammera pomyślnie przeszła test cechy {@dc 13}, korzystając ze swojej cechy rzucania zaklęć. Jeśli test się powiedzie, postać użyje {@i hełm zakłócający zaklęcia}, aby wypchnąć statek w górę. Jeśli postać pomyślnie przejdzie test za pierwszym razem, liczy się to do wyniku grupy w ćwiczeniu szkoleniowym (patrz {@area dodatek A|08c|x}). Druga próba sprawdzenia kończy się automatycznie sukcesem.",
                     {
                       "type": "insetReadaloud",
                       "id": "065",
@@ -4414,7 +4414,7 @@
               "name": "Operacja ratownicza",
               "id": "06b",
               "entries": [
-                "Gdy ich statek przelatuje przez gromadę asteroid, bohaterowie docierają do wraku latającego statku rybnego, rozerwanego przez niebiańskie szczątki. Im dłużej bohaterom zajmie odnalezienie i przejęcie dziennika pokładowego kapitana, tym trudniejsze staje się to zadanie. Rzuty na inicjatywę nie są konieczne, ale pozwalają sprawdzić, ile rund testów umiejętności potrzeba, aby postacie dostrzegły dziennik pokładowy opuszczonego statku.",
+                "Gdy ich statek przelatuje przez gromadę asteroid, bohaterowie docierają do wraku latającego statku rybnego, rozerwanego przez niebiańskie szczątki. Im dłużej bohaterom zajmie odnalezienie i przejęcie dziennika pokładowego kapitana, tym trudniejsze staje się to zadanie. Rzuty na inicjatywę nie są konieczne, ale pozwalają sprawdzić, ile rund testów cech potrzeba, aby postacie dostrzegły dziennik pokładowy opuszczonego statku.",
                 {
                   "type": "entries",
                   "name": "Spotykanie dziennika pokładowego",
@@ -4563,7 +4563,7 @@
                   "name": "Rozpoczyna się bitwa",
                   "id": "075",
                   "entries": [
-                    "Korzystając z zasad wariantu inicjatywy pobocznej z {@book chapter 9|DMG|9|Inicjatywa poboczna} z {@book Przewodnika Mistrza Podziemi|DMG}, gracze rzucają {@dice d20} za swoją inicjatywę jako grupa, a ty rzucasz {@dice d20} za githyanki na pokładzie wrogiego statku. Żaden rzut nie wymaga żadnych modyfikatorów.",
+                    "Korzystając z zasad wariantu inicjatywy pobocznej z {@book chapter 9|DMG|9|Inicjatywa stron} z {@book Przewodnika Mistrza Podziemi|DMG}, gracze rzucają {@dice d20} za swoją inicjatywę jako grupa, a ty rzucasz {@dice d20} za githyanki na pokładzie wrogiego statku. Żaden rzut nie wymaga żadnych modyfikatorów.",
                     "Statek githyanki znajduje się 50 stóp od statku z Młotem i utrzymuje dystans przez cały czas tego spotkania, próbując unieruchomić statek postaci, zanim githyanki spróbują wejść na niego. Chociaż statek z młotem jest szybszy niż statek githyanki, postacie nadal będą w zasięgu jego broni, jeśli zdecydują się uciec."
                   ]
                 },
@@ -4659,7 +4659,7 @@
                     "Iluzja wokół ciebie kończy się falą srebrzysto-niebieskiego światła, a ty stoisz w komorze symulacyjnej, w której rozpoczął się twój trening. Magiczna energia faluje wokół ciebie jak burzliwa chmura, sięgając, by dotknąć pokrytych runami ścian, a następnie eksploduje na zewnątrz w postaci błyskawic, posyłając Saerthe, Tarto i innych na ziemię."
                   ]
                 },
-                "Każda postać musi wykonać rzut obronny na Zręczność {@dc 13}, biorąc 13 ({@dice 3d8}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie.",
+                "Każda postać musi wykonać rzut obronny na Zręczność {@dc 13}, biorąc 13 ({@dice 3d8}) obrażenia od pioruna przy nieudanym rzucie obronnym lub o połowę mniejsze przy udanym rzucie obronnym.",
                 {
                   "type": "entries",
                   "name": "Zbieranie kawałków",
@@ -4832,7 +4832,7 @@
                         "type": "internal",
                         "path": "adventure/SjA/022-map-2.01-squid.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "grid": {
                         "type": "square",
                         "size": 161,
@@ -4900,7 +4900,7 @@
         },
         {
           "type": "entries",
-          "name": "Haczyki na przygody",
+          "name": "Zaczepki Przygód",
           "id": "04d",
           "entries": [
             "{@i Próba ognia} przedstawia wydarzenia z {@adventure Orientation|SjA|0}, pierwszej przygody z serii. Zakłada się, że postacie, które nie brały udziału w pierwszej przygodzie, ukończyły orientację i zostają przydzielone do drużyny szkoleniowej innych postaci.",
@@ -4939,7 +4939,7 @@
     },
     "1:04d": {
       "type": "entries",
-      "name": "Haczyki na przygody",
+      "name": "Zaczepki Przygód",
       "id": "04d",
       "entries": [
         "{@i Próba ognia} przedstawia wydarzenia z {@adventure Orientation|SjA|0}, pierwszej przygody z serii. Zakłada się, że postacie, które nie brały udziału w pierwszej przygodzie, ukończyły orientację i zostają przydzielone do drużyny szkoleniowej innych postaci.",
@@ -5334,7 +5334,7 @@
                     {
                       "type": "item",
                       "name": "Spelljammer (obowiązkowe)",
-                      "entry": "Członek zespołu pełniący tę rolę pilotuje statek szkoleniowy, korzystając z jego steru zakłócającego zaklęcia. Aby pełnić tę rolę, trzeba być czarodziejem."
+                      "entry": "Członek zespołu pełniący tę rolę pilotuje statek szkoleniowy, korzystając z jego steru zakłócającego zaklęcia. Aby pełnić tę rolę, trzeba być rzucającym zaklęcia."
                     }
                   ]
                 },
@@ -5366,7 +5366,7 @@
                   "id": "05e",
                   "entries": [
                     "Po długim zaciągnięciu cygara Bosman Tarto przygląda się zgromadzonej załodze.",
-                    "\"Każda załoga ma przeprawić się swoim statkiem przez pole gruzu na obrzeżach Coliara, wielkiego gazowego giganta. Tam musisz odzyskać dziennik pokładowy kapitana z wraku opuszczonego statku, a następnie wrócić do punktu początkowego z nienaruszonym statkiem\".",
+                    "\"Każda załoga ma przeprawić się swoim statkiem przez pole gruzu na obrzeżach Coliara, wielkiego gazowego olbrzyma. Tam musisz odzyskać dziennik pokładowy kapitana z wraku opuszczonego statku, a następnie wrócić do punktu początkowego z nienaruszonym statkiem\".",
                     "Tarto mierzy stalowym wzrokiem i mówi piorunującym wzrokiem: \"W nienaruszonym stanie, nie pierwszy. Wykonaj misję dobrze, nie szybko\"."
                   ]
                 },
@@ -5442,8 +5442,8 @@
                     },
                     {
                       "type": "item",
-                      "name": "Szkoda",
-                      "entry": "Każda postać, której punkty wytrzymałości zostaną zredukowane do 0 w wyniku symulacji, upada {@condition unconscious} ale nie umiera. Charakter pozostaje {@condition unconscious} aż do zakończenia symulacji, kiedy to postać budzi się i zyskuje 1 poziom {@condition exhaustion} od utrzymującego się szoku psychicznego."
+                      "name": "Obrażenia",
+                      "entry": "Każda postać, której punkty wytrzymałości zostaną zredukowane do 0 w wyniku symulacji, zyskuje stan {@condition unconscious} ale nie umiera. Charakter pozostaje {@condition unconscious} aż do zakończenia symulacji, kiedy to postać budzi się i zyskuje 1 poziom {@condition exhaustion} od utrzymującego się szoku psychicznego."
                     },
                     {
                       "type": "item",
@@ -5459,7 +5459,7 @@
               "name": "Start",
               "id": "064",
               "entries": [
-                "Kiedy iluzja się zacznie, załoga musi wystartować i wznieść się do Dzikiej Przestrzeni. Wymaga to, aby postać pełniąca rolę Spelljammera pomyślnie przeszła test umiejętności {@dc 13}, korzystając ze swojej cechy rzucania zaklęć. Jeśli test się powiedzie, postać użyje {@i hełm zakłócający zaklęcia}, aby wypchnąć statek w górę. Jeśli postać pomyślnie przejdzie test za pierwszym razem, liczy się to do wyniku grupy w ćwiczeniu szkoleniowym (patrz {@area dodatek A|08c|x}). Druga próba sprawdzenia kończy się automatycznie sukcesem.",
+                "Kiedy iluzja się zacznie, załoga musi wystartować i wznieść się do Dzikiej Przestrzeni. Wymaga to, aby postać pełniąca rolę Spelljammera pomyślnie przeszła test cechy {@dc 13}, korzystając ze swojej cechy rzucania zaklęć. Jeśli test się powiedzie, postać użyje {@i hełm zakłócający zaklęcia}, aby wypchnąć statek w górę. Jeśli postać pomyślnie przejdzie test za pierwszym razem, liczy się to do wyniku grupy w ćwiczeniu szkoleniowym (patrz {@area dodatek A|08c|x}). Druga próba sprawdzenia kończy się automatycznie sukcesem.",
                 {
                   "type": "insetReadaloud",
                   "id": "065",
@@ -5541,7 +5541,7 @@
           "name": "Operacja ratownicza",
           "id": "06b",
           "entries": [
-            "Gdy ich statek przelatuje przez gromadę asteroid, bohaterowie docierają do wraku latającego statku rybnego, rozerwanego przez niebiańskie szczątki. Im dłużej bohaterom zajmie odnalezienie i przejęcie dziennika pokładowego kapitana, tym trudniejsze staje się to zadanie. Rzuty na inicjatywę nie są konieczne, ale pozwalają sprawdzić, ile rund testów umiejętności potrzeba, aby postacie dostrzegły dziennik pokładowy opuszczonego statku.",
+            "Gdy ich statek przelatuje przez gromadę asteroid, bohaterowie docierają do wraku latającego statku rybnego, rozerwanego przez niebiańskie szczątki. Im dłużej bohaterom zajmie odnalezienie i przejęcie dziennika pokładowego kapitana, tym trudniejsze staje się to zadanie. Rzuty na inicjatywę nie są konieczne, ale pozwalają sprawdzić, ile rund testów cech potrzeba, aby postacie dostrzegły dziennik pokładowy opuszczonego statku.",
             {
               "type": "entries",
               "name": "Spotykanie dziennika pokładowego",
@@ -5690,7 +5690,7 @@
               "name": "Rozpoczyna się bitwa",
               "id": "075",
               "entries": [
-                "Korzystając z zasad wariantu inicjatywy pobocznej z {@book chapter 9|DMG|9|Inicjatywa poboczna} z {@book Przewodnika Mistrza Podziemi|DMG}, gracze rzucają {@dice d20} za swoją inicjatywę jako grupa, a ty rzucasz {@dice d20} za githyanki na pokładzie wrogiego statku. Żaden rzut nie wymaga żadnych modyfikatorów.",
+                "Korzystając z zasad wariantu inicjatywy pobocznej z {@book chapter 9|DMG|9|Inicjatywa stron} z {@book Przewodnika Mistrza Podziemi|DMG}, gracze rzucają {@dice d20} za swoją inicjatywę jako grupa, a ty rzucasz {@dice d20} za githyanki na pokładzie wrogiego statku. Żaden rzut nie wymaga żadnych modyfikatorów.",
                 "Statek githyanki znajduje się 50 stóp od statku z Młotem i utrzymuje dystans przez cały czas tego spotkania, próbując unieruchomić statek postaci, zanim githyanki spróbują wejść na niego. Chociaż statek z młotem jest szybszy niż statek githyanki, postacie nadal będą w zasięgu jego broni, jeśli zdecydują się uciec."
               ]
             },
@@ -5825,7 +5825,7 @@
                 {
                   "type": "item",
                   "name": "Spelljammer (obowiązkowe)",
-                  "entry": "Członek zespołu pełniący tę rolę pilotuje statek szkoleniowy, korzystając z jego steru zakłócającego zaklęcia. Aby pełnić tę rolę, trzeba być czarodziejem."
+                  "entry": "Członek zespołu pełniący tę rolę pilotuje statek szkoleniowy, korzystając z jego steru zakłócającego zaklęcia. Aby pełnić tę rolę, trzeba być rzucającym zaklęcia."
                 }
               ]
             },
@@ -5857,7 +5857,7 @@
               "id": "05e",
               "entries": [
                 "Po długim zaciągnięciu cygara Bosman Tarto przygląda się zgromadzonej załodze.",
-                "\"Każda załoga ma przeprawić się swoim statkiem przez pole gruzu na obrzeżach Coliara, wielkiego gazowego giganta. Tam musisz odzyskać dziennik pokładowy kapitana z wraku opuszczonego statku, a następnie wrócić do punktu początkowego z nienaruszonym statkiem\".",
+                "\"Każda załoga ma przeprawić się swoim statkiem przez pole gruzu na obrzeżach Coliara, wielkiego gazowego olbrzyma. Tam musisz odzyskać dziennik pokładowy kapitana z wraku opuszczonego statku, a następnie wrócić do punktu początkowego z nienaruszonym statkiem\".",
                 "Tarto mierzy stalowym wzrokiem i mówi piorunującym wzrokiem: \"W nienaruszonym stanie, nie pierwszy. Wykonaj misję dobrze, nie szybko\"."
               ]
             },
@@ -5912,7 +5912,7 @@
             {
               "type": "item",
               "name": "Spelljammer (obowiązkowe)",
-              "entry": "Członek zespołu pełniący tę rolę pilotuje statek szkoleniowy, korzystając z jego steru zakłócającego zaklęcia. Aby pełnić tę rolę, trzeba być czarodziejem."
+              "entry": "Członek zespołu pełniący tę rolę pilotuje statek szkoleniowy, korzystając z jego steru zakłócającego zaklęcia. Aby pełnić tę rolę, trzeba być rzucającym zaklęcia."
             }
           ]
         },
@@ -5944,7 +5944,7 @@
           "id": "05e",
           "entries": [
             "Po długim zaciągnięciu cygara Bosman Tarto przygląda się zgromadzonej załodze.",
-            "\"Każda załoga ma przeprawić się swoim statkiem przez pole gruzu na obrzeżach Coliara, wielkiego gazowego giganta. Tam musisz odzyskać dziennik pokładowy kapitana z wraku opuszczonego statku, a następnie wrócić do punktu początkowego z nienaruszonym statkiem\".",
+            "\"Każda załoga ma przeprawić się swoim statkiem przez pole gruzu na obrzeżach Coliara, wielkiego gazowego olbrzyma. Tam musisz odzyskać dziennik pokładowy kapitana z wraku opuszczonego statku, a następnie wrócić do punktu początkowego z nienaruszonym statkiem\".",
             "Tarto mierzy stalowym wzrokiem i mówi piorunującym wzrokiem: \"W nienaruszonym stanie, nie pierwszy. Wykonaj misję dobrze, nie szybko\"."
           ]
         },
@@ -6018,8 +6018,8 @@
                 },
                 {
                   "type": "item",
-                  "name": "Szkoda",
-                  "entry": "Każda postać, której punkty wytrzymałości zostaną zredukowane do 0 w wyniku symulacji, upada {@condition unconscious} ale nie umiera. Charakter pozostaje {@condition unconscious} aż do zakończenia symulacji, kiedy to postać budzi się i zyskuje 1 poziom {@condition exhaustion} od utrzymującego się szoku psychicznego."
+                  "name": "Obrażenia",
+                  "entry": "Każda postać, której punkty wytrzymałości zostaną zredukowane do 0 w wyniku symulacji, zyskuje stan {@condition unconscious} ale nie umiera. Charakter pozostaje {@condition unconscious} aż do zakończenia symulacji, kiedy to postać budzi się i zyskuje 1 poziom {@condition exhaustion} od utrzymującego się szoku psychicznego."
                 },
                 {
                   "type": "item",
@@ -6035,7 +6035,7 @@
           "name": "Start",
           "id": "064",
           "entries": [
-            "Kiedy iluzja się zacznie, załoga musi wystartować i wznieść się do Dzikiej Przestrzeni. Wymaga to, aby postać pełniąca rolę Spelljammera pomyślnie przeszła test umiejętności {@dc 13}, korzystając ze swojej cechy rzucania zaklęć. Jeśli test się powiedzie, postać użyje {@i hełm zakłócający zaklęcia}, aby wypchnąć statek w górę. Jeśli postać pomyślnie przejdzie test za pierwszym razem, liczy się to do wyniku grupy w ćwiczeniu szkoleniowym (patrz {@area dodatek A|08c|x}). Druga próba sprawdzenia kończy się automatycznie sukcesem.",
+            "Kiedy iluzja się zacznie, załoga musi wystartować i wznieść się do Dzikiej Przestrzeni. Wymaga to, aby postać pełniąca rolę Spelljammera pomyślnie przeszła test cechy {@dc 13}, korzystając ze swojej cechy rzucania zaklęć. Jeśli test się powiedzie, postać użyje {@i hełm zakłócający zaklęcia}, aby wypchnąć statek w górę. Jeśli postać pomyślnie przejdzie test za pierwszym razem, liczy się to do wyniku grupy w ćwiczeniu szkoleniowym (patrz {@area dodatek A|08c|x}). Druga próba sprawdzenia kończy się automatycznie sukcesem.",
             {
               "type": "insetReadaloud",
               "id": "065",
@@ -6107,8 +6107,8 @@
             },
             {
               "type": "item",
-              "name": "Szkoda",
-              "entry": "Każda postać, której punkty wytrzymałości zostaną zredukowane do 0 w wyniku symulacji, upada {@condition unconscious} ale nie umiera. Charakter pozostaje {@condition unconscious} aż do zakończenia symulacji, kiedy to postać budzi się i zyskuje 1 poziom {@condition exhaustion} od utrzymującego się szoku psychicznego."
+              "name": "Obrażenia",
+              "entry": "Każda postać, której punkty wytrzymałości zostaną zredukowane do 0 w wyniku symulacji, zyskuje stan {@condition unconscious} ale nie umiera. Charakter pozostaje {@condition unconscious} aż do zakończenia symulacji, kiedy to postać budzi się i zyskuje 1 poziom {@condition exhaustion} od utrzymującego się szoku psychicznego."
             },
             {
               "type": "item",
@@ -6124,7 +6124,7 @@
       "name": "Start",
       "id": "064",
       "entries": [
-        "Kiedy iluzja się zacznie, załoga musi wystartować i wznieść się do Dzikiej Przestrzeni. Wymaga to, aby postać pełniąca rolę Spelljammera pomyślnie przeszła test umiejętności {@dc 13}, korzystając ze swojej cechy rzucania zaklęć. Jeśli test się powiedzie, postać użyje {@i hełm zakłócający zaklęcia}, aby wypchnąć statek w górę. Jeśli postać pomyślnie przejdzie test za pierwszym razem, liczy się to do wyniku grupy w ćwiczeniu szkoleniowym (patrz {@area dodatek A|08c|x}). Druga próba sprawdzenia kończy się automatycznie sukcesem.",
+        "Kiedy iluzja się zacznie, załoga musi wystartować i wznieść się do Dzikiej Przestrzeni. Wymaga to, aby postać pełniąca rolę Spelljammera pomyślnie przeszła test cechy {@dc 13}, korzystając ze swojej cechy rzucania zaklęć. Jeśli test się powiedzie, postać użyje {@i hełm zakłócający zaklęcia}, aby wypchnąć statek w górę. Jeśli postać pomyślnie przejdzie test za pierwszym razem, liczy się to do wyniku grupy w ćwiczeniu szkoleniowym (patrz {@area dodatek A|08c|x}). Druga próba sprawdzenia kończy się automatycznie sukcesem.",
         {
           "type": "insetReadaloud",
           "id": "065",
@@ -6204,7 +6204,7 @@
       "name": "Operacja ratownicza",
       "id": "06b",
       "entries": [
-        "Gdy ich statek przelatuje przez gromadę asteroid, bohaterowie docierają do wraku latającego statku rybnego, rozerwanego przez niebiańskie szczątki. Im dłużej bohaterom zajmie odnalezienie i przejęcie dziennika pokładowego kapitana, tym trudniejsze staje się to zadanie. Rzuty na inicjatywę nie są konieczne, ale pozwalają sprawdzić, ile rund testów umiejętności potrzeba, aby postacie dostrzegły dziennik pokładowy opuszczonego statku.",
+        "Gdy ich statek przelatuje przez gromadę asteroid, bohaterowie docierają do wraku latającego statku rybnego, rozerwanego przez niebiańskie szczątki. Im dłużej bohaterom zajmie odnalezienie i przejęcie dziennika pokładowego kapitana, tym trudniejsze staje się to zadanie. Rzuty na inicjatywę nie są konieczne, ale pozwalają sprawdzić, ile rund testów cech potrzeba, aby postacie dostrzegły dziennik pokładowy opuszczonego statku.",
         {
           "type": "entries",
           "name": "Spotykanie dziennika pokładowego",
@@ -6464,7 +6464,7 @@
           "name": "Rozpoczyna się bitwa",
           "id": "075",
           "entries": [
-            "Korzystając z zasad wariantu inicjatywy pobocznej z {@book chapter 9|DMG|9|Inicjatywa poboczna} z {@book Przewodnika Mistrza Podziemi|DMG}, gracze rzucają {@dice d20} za swoją inicjatywę jako grupa, a ty rzucasz {@dice d20} za githyanki na pokładzie wrogiego statku. Żaden rzut nie wymaga żadnych modyfikatorów.",
+            "Korzystając z zasad wariantu inicjatywy pobocznej z {@book chapter 9|DMG|9|Inicjatywa stron} z {@book Przewodnika Mistrza Podziemi|DMG}, gracze rzucają {@dice d20} za swoją inicjatywę jako grupa, a ty rzucasz {@dice d20} za githyanki na pokładzie wrogiego statku. Żaden rzut nie wymaga żadnych modyfikatorów.",
             "Statek githyanki znajduje się 50 stóp od statku z Młotem i utrzymuje dystans przez cały czas tego spotkania, próbując unieruchomić statek postaci, zanim githyanki spróbują wejść na niego. Chociaż statek z młotem jest szybszy niż statek githyanki, postacie nadal będą w zasięgu jego broni, jeśli zdecydują się uciec."
           ]
         },
@@ -6508,7 +6508,7 @@
       "name": "Rozpoczyna się bitwa",
       "id": "075",
       "entries": [
-        "Korzystając z zasad wariantu inicjatywy pobocznej z {@book chapter 9|DMG|9|Inicjatywa poboczna} z {@book Przewodnika Mistrza Podziemi|DMG}, gracze rzucają {@dice d20} za swoją inicjatywę jako grupa, a ty rzucasz {@dice d20} za githyanki na pokładzie wrogiego statku. Żaden rzut nie wymaga żadnych modyfikatorów.",
+        "Korzystając z zasad wariantu inicjatywy pobocznej z {@book chapter 9|DMG|9|Inicjatywa stron} z {@book Przewodnika Mistrza Podziemi|DMG}, gracze rzucają {@dice d20} za swoją inicjatywę jako grupa, a ty rzucasz {@dice d20} za githyanki na pokładzie wrogiego statku. Żaden rzut nie wymaga żadnych modyfikatorów.",
         "Statek githyanki znajduje się 50 stóp od statku z Młotem i utrzymuje dystans przez cały czas tego spotkania, próbując unieruchomić statek postaci, zanim githyanki spróbują wejść na niego. Chociaż statek z młotem jest szybszy niż statek githyanki, postacie nadal będą w zasięgu jego broni, jeśli zdecydują się uciec."
       ]
     },
@@ -6617,7 +6617,7 @@
                 "Iluzja wokół ciebie kończy się falą srebrzysto-niebieskiego światła, a ty stoisz w komorze symulacyjnej, w której rozpoczął się twój trening. Magiczna energia faluje wokół ciebie jak burzliwa chmura, sięgając, by dotknąć pokrytych runami ścian, a następnie eksploduje na zewnątrz w postaci błyskawic, posyłając Saerthe, Tarto i innych na ziemię."
               ]
             },
-            "Każda postać musi wykonać rzut obronny na Zręczność {@dc 13}, biorąc 13 ({@dice 3d8}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie.",
+            "Każda postać musi wykonać rzut obronny na Zręczność {@dc 13}, biorąc 13 ({@dice 3d8}) obrażenia od pioruna przy nieudanym rzucie obronnym lub o połowę mniejsze przy udanym rzucie obronnym.",
             {
               "type": "entries",
               "name": "Zbieranie kawałków",
@@ -6681,7 +6681,7 @@
             "Iluzja wokół ciebie kończy się falą srebrzysto-niebieskiego światła, a ty stoisz w komorze symulacyjnej, w której rozpoczął się twój trening. Magiczna energia faluje wokół ciebie jak burzliwa chmura, sięgając, by dotknąć pokrytych runami ścian, a następnie eksploduje na zewnątrz w postaci błyskawic, posyłając Saerthe, Tarto i innych na ziemię."
           ]
         },
-        "Każda postać musi wykonać rzut obronny na Zręczność {@dc 13}, biorąc 13 ({@dice 3d8}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie.",
+        "Każda postać musi wykonać rzut obronny na Zręczność {@dc 13}, biorąc 13 ({@dice 3d8}) obrażenia od pioruna przy nieudanym rzucie obronnym lub o połowę mniejsze przy udanym rzucie obronnym.",
         {
           "type": "entries",
           "name": "Zbieranie kawałków",
@@ -6888,7 +6888,7 @@
                     "type": "internal",
                     "path": "adventure/SjA/022-map-2.01-squid.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 161,
@@ -6999,7 +6999,7 @@
                 "type": "internal",
                 "path": "adventure/SjA/022-map-2.01-squid.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 161,
@@ -7085,7 +7085,7 @@
             },
             {
               "type": "entries",
-              "name": "Haczyki na przygody",
+              "name": "Zaczepki Przygód",
               "id": "095",
               "entries": [
                 "{@i Akademia Spelljammer: Wyprawa w przestrzeni realnej}! następuje bezpośrednio po wydarzeniach z {@adventure Spelljammer Academy: Trial by Fire|SjA|1}. W tej przygodzie bohaterowie otrzymują pierwsze zadanie: odzyskanie meteorytu z cennego adamantytu z H'Catha, odległego świata w kształcie dysku. Bohaterowie, po odbyciu ćwiczeń szkoleniowych, zostali oskarżeni o przejęcie pustego statku tyrana w ramach swojej pierwszej prawdziwej misji. Inni to albo nowi rekruci, albo freelancerzy zatrudnieni przez wydział.",
@@ -7249,7 +7249,7 @@
               "id": "09f",
               "entries": [
                 "Podoficer Winston Ryeback instruuje bohaterów, aby umieścili {@i hełm zakłócający zaklęcia} na pokładzie dowodzenia statku tyrana (mimo że ster może działać w dowolnym miejscu statku). Przeniesienie steru na pokład dowodzenia będzie wymagało trochę pracy, biorąc pod uwagę, że szyby dostępowe statku tyrana są zaprojektowane tak, aby umożliwić obserwatorom unoszenie się w powietrzu.",
-                "Postacie mogą używać zestawów wspinaczkowych, haków i lin do stworzenia zakotwiczonej drabiny linowej, która pozwala im łatwo przejść przez szyb dostępowy. Zakładając, że postąpią w ten sposób, aby wspiąć się na szyb, nie są wymagane żadne testy umiejętności. To po prostu wymaga czasu i wysiłku. Rzuć {@dice 2d4 + 2} aby określić, ile godzin to zajmie. Skróć czas o połowę, jeśli bohaterowie wymyślą sprytny sposób na szybsze wykonanie pracy.",
+                "Postacie mogą używać zestawów wspinaczkowych, haków i lin do stworzenia zakotwiczonej drabiny linowej, która pozwala im łatwo przejść przez szyb dostępowy. Zakładając, że postąpią w ten sposób, aby wspiąć się na szyb, nie są wymagane żadne testy cech. To po prostu wymaga czasu i wysiłku. Rzuć {@dice 2d4 + 2} aby określić, ile godzin to zajmie. Skróć czas o połowę, jeśli bohaterowie wymyślą sprytny sposób na szybsze wykonanie pracy.",
                 "Niezależnie od tego, w jaki sposób postacie przeniosą {@i hełm zakłócający zaklęcia} na pokład dowodzenia, po przybyciu na miejsce czeka na nich nikczemna pułapka. Ta pułapka (opisana poniżej) została pozostawiona przez załogę statku tyrana, zanim opuściła statek.",
                 {
                   "type": "image",
@@ -7287,7 +7287,7 @@
                       "name": "Efekt",
                       "id": "0a3",
                       "entries": [
-                        "Przy liczbie inicjatywy 20 każda postać na pokładzie wirującego statku musi wykonać rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego postać otrzymuje 7 ({@dice 2d6}) obrażenia obuchowe i zostaje powalony {@condition prone}. Po udanym rzucie obronnym postać otrzymuje o połowę mniejsze obrażenia i nie zostaje powalona {@condition prone}."
+                        "Przy liczbie inicjatywy 20 każda postać na pokładzie wirującego statku musi wykonać rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego postać otrzymuje 7 ({@dice 2d6}) obrażenia obuchowe i zostaje {@condition prone||powalony}. Po udanym rzucie obronnym postać otrzymuje o połowę mniejsze obrażenia i nie zostaje {@condition prone||powalona}."
                       ]
                     },
                     {
@@ -7313,7 +7313,7 @@
                             {
                               "type": "item",
                               "name": "Magia",
-                              "entry": "Pułapka nie wpływa na postać, która może się unosić, o ile w jej przestrzeni nie ma twardych powierzchni. Postać znajdująca się pod wpływem {@spell feather fall} zaklęcie można powalić {@condition prone} przez pułapkę, ale nie odnosi od niej żadnych obrażeń."
+                              "entry": "Pułapka nie wpływa na postać, która może się unosić, o ile w jej przestrzeni nie ma twardych powierzchni. Postać znajdująca się pod wpływem {@spell feather fall} zaklęcie można {@condition prone||powalić} przez pułapkę, ale nie odnosi od niej żadnych obrażeń."
                             },
                             {
                               "type": "item",
@@ -7341,8 +7341,8 @@
                           "id": "0a5",
                           "entries": [
                             "Krik'Lit",
-                            "{@i Uczeń cieśli Tri-krin}",
-                            "Jako tri-krin Krik'Lit jest cicha i ponura - często woli samotność od towarzystwa swoich towarzyszy. Jej błyszcząca czarna chityna jest nakrapiana białymi plamami, a jej oczy są jasne, żywej zieleni.",
+                            "{@i Uczeń cieśli Thri-kreen}",
+                            "Jako thri-kreen Krik'Lit jest cicha i ponura - często woli samotność od towarzystwa swoich towarzyszy. Jej błyszcząca czarna chityna jest nakrapiana białymi plamami, a jej oczy są jasne, żywej zieleni.",
                             "{@b Cytat}: \"Jestem tu, aby wykonywać swoją pracę, a nie zawierać przyjaźnie\"."
                           ]
                         },
@@ -7410,7 +7410,7 @@
                     "Owadzie automaty grożą ci obracającymi się piłami wystającymi z ich przednich kończyn. Wygląda na to, że rozmawiają ze sobą za pomocą dźwięków klikania, które wydają się dziwnie znajome."
                   ]
                 },
-                "Mechaniczne koszmary rozmawiają między sobą w języku Thri-krin, więc postacie tri-krin rozumieją, co mówią, gdy atakują. Stwory kpiąco chwalą postacie za przyniesienie {@i hełm czarodzieja} na statek tyrana, aby koszmary mogły przejąć dowodzenie nad statkiem, gdy wszystkie postacie zginą."
+                "Mechaniczne koszmary rozmawiają między sobą w języku Thri-krin, więc postacie thri-kreen rozumieją, co mówią, gdy atakują. Stwory kpiąco chwalą postacie za przyniesienie {@i hełm czarodzieja} na statek tyrana, aby koszmary mogły przejąć dowodzenie nad statkiem, gdy wszystkie postacie zginą."
               ]
             },
             {
@@ -7534,7 +7534,7 @@
                     {
                       "type": "item",
                       "name": "Widoczność",
-                      "entry": "Widoczność na pokładzie ładunkowym jest ograniczona do 3 stóp. Stworzenia i obiekty poza tym zasięgiem jest {@quickref Vision and Light|PHB|2||silnie przesłonięty}."
+                      "entry": "Widoczność na pokładzie ładunkowym jest ograniczona do 10 stóp. Stworzenia i obiekty poza tym zasięgiem jest {@quickref Vision and Light|PHB|2||silnie przesłonięty}."
                     }
                   ]
                 },
@@ -7543,7 +7543,7 @@
                   "name": "Elementarne wtrącanie się",
                   "id": "0b5",
                   "entries": [
-                    "Komora zawierająca kuchnię jest źródłem ognia, który Miken podłożył za pomocą dwóch {@item Spell Scroll||zwoje zaklęć} ({@spell glyph of warding} odlanych na 4 poziomie i {@spell conjure minor elementals}). {@spell glyph of warding} został uruchomiony, gdy bosman Ryeback aktywował swoją przenośną powierzchnię do gotowania. Ogień rozprzestrzenił się za pomocą czterech mefitów magmowych. Bosmanowi giffowi udało się zabić jednego z mefitów, zanim uległ obrażeniam od ognia i wdychaniu dymu.",
+                    "Komora zawierająca kuchnię jest źródłem ognia, który Miken podłożył za pomocą dwóch {@item Spell Scroll||zwoje zaklęć} ({@spell glyph of warding} odlanych na 4 poziomie i {@spell conjure minor elementals}). {@spell glyph of warding} został uruchomiony, gdy bosman Ryeback aktywował swoją przenośną powierzchnię do gotowania. Ogień rozprzestrzenił się za pomocą czterech mefitów magmowych. Bosmanowi giffowi udało się zabić jednego z mefitów, zanim uległ obrażeniom od ognia i wdychaniu dymu.",
                     "Kiedy postacie docierają do martwego ciała bosmana Ryebacka, atakują je trzy {@creature Magma Mephit||mefity magmowe}. Ze względu na swoją żywiołową naturę, dym nie przeszkadza tak bardzo mefitom. Widzą wyraźnie na odległość do 20 stóp, a stworzenia i obiekty poza tym zasięgiem to tylko {@quickref Vision and Light|PHB|2||lekko przesłonięty}."
                   ]
                 },
@@ -7734,13 +7734,13 @@
                   "title": "Mapa przestrzeni realnej",
                   "width": 1700,
                   "height": 1100,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "none",
                     "size": 154,
                     "offsetX": -15,
                     "distance": 200000000,
-                    "units": "mile"
+                    "units": "miles"
                   },
                   "id": "113"
                 },
@@ -7790,7 +7790,7 @@
                   "name": "Glyth",
                   "id": "0c8",
                   "entries": [
-                    "Statki zakłócające zaklęcia, znane jako łodziki (opisane w {@i Przewodnik astralnego poszukiwacza przygód}), patrolują przestrzeń w promieniu 160 milionów mil od Glyth i chowają się za trzema księżycami planety. Nie jest to zaskakujące, ponieważ {@creature Mind Flayer||łupieżcy umysłów} to niekwestionowani mistrzowie Glyth. Powietrze na planecie pachnie jakby pochodziło z kostnicy, ale nie jest trujące. Powierzchnia planety to odludne pustkowie, ale pod skorupą znajduje się labirynt podziemnych jaskiń zamieszkałych przez kolonie łupieżców umysłów."
+                    "Statki zakłócające zaklęcia, znane jako łodziki (opisane w {@i Przewodnik astralnego poszukiwacza przygód}), patrolują przestrzeń w promieniu 100 milionów mil od Glyth i chowają się za trzema księżycami planety. Nie jest to zaskakujące, ponieważ {@creature Mind Flayer||pożeracze umysłów} to niekwestionowani mistrzowie Glyth. Powietrze na planecie pachnie jakby pochodziło z kostnicy, ale nie jest trujące. Powierzchnia planety to odludne pustkowie, ale pod skorupą znajduje się labirynt podziemnych jaskiń zamieszkałych przez kolonie pożeraczy umysłów."
                   ]
                 },
                 {
@@ -7807,7 +7807,7 @@
                   "name": "H'catha",
                   "id": "0ca",
                   "entries": [
-                    "H'catha to dysk wody unoszący się w przestrzeni, z pojedynczą dużą górą zwaną Wrzecionem wystającą z jego środka. Dysk wodny zwęża się na krawędzi, tworząc obręcz. Wrzeciono ma średnicę 200 mil u podstawy i zwęża się do szczytu 1500 mil nad powierzchnią wody. Jaskinie wewnątrz Wrzeciona są domem dla pięciu walczących ze sobą podgatunków obserwatorów."
+                    "H'catha to dysk wody unoszący się w przestrzeni, z pojedynczą dużą górą zwaną Wrzecionem wystającą z jego środka. Dysk wodny zwęża się na krawędzi, tworząc obręcz. Wrzeciono ma średnicę 200 mil u podstawy i zwęża się do szczytu 1000 mil nad powierzchnią wody. Jaskinie wewnątrz Wrzeciona są domem dla pięciu walczących ze sobą podgatunków obserwatorów."
                   ]
                 }
               ]
@@ -7843,7 +7843,7 @@
                 {
                   "type": "list",
                   "items": [
-                    "Nie jesteśmy pewni, do czego służą... odpoczywaniu? Z beholderami, kto wie?"
+                    "Nie jesteśmy pewni, do czego służą... odpoczywaniu? Z obserwatorami, kto wie?"
                   ]
                 }
               ]
@@ -7888,7 +7888,7 @@
         },
         {
           "type": "entries",
-          "name": "Haczyki na przygody",
+          "name": "Zaczepki Przygód",
           "id": "095",
           "entries": [
             "{@i Akademia Spelljammer: Wyprawa w przestrzeni realnej}! następuje bezpośrednio po wydarzeniach z {@adventure Spelljammer Academy: Trial by Fire|SjA|1}. W tej przygodzie bohaterowie otrzymują pierwsze zadanie: odzyskanie meteorytu z cennego adamantytu z H'Catha, odległego świata w kształcie dysku. Bohaterowie, po odbyciu ćwiczeń szkoleniowych, zostali oskarżeni o przejęcie pustego statku tyrana w ramach swojej pierwszej prawdziwej misji. Inni to albo nowi rekruci, albo freelancerzy zatrudnieni przez wydział.",
@@ -7926,7 +7926,7 @@
     },
     "2:095": {
       "type": "entries",
-      "name": "Haczyki na przygody",
+      "name": "Zaczepki Przygód",
       "id": "095",
       "entries": [
         "{@i Akademia Spelljammer: Wyprawa w przestrzeni realnej}! następuje bezpośrednio po wydarzeniach z {@adventure Spelljammer Academy: Trial by Fire|SjA|1}. W tej przygodzie bohaterowie otrzymują pierwsze zadanie: odzyskanie meteorytu z cennego adamantytu z H'Catha, odległego świata w kształcie dysku. Bohaterowie, po odbyciu ćwiczeń szkoleniowych, zostali oskarżeni o przejęcie pustego statku tyrana w ramach swojej pierwszej prawdziwej misji. Inni to albo nowi rekruci, albo freelancerzy zatrudnieni przez wydział.",
@@ -8088,7 +8088,7 @@
           "id": "09f",
           "entries": [
             "Podoficer Winston Ryeback instruuje bohaterów, aby umieścili {@i hełm zakłócający zaklęcia} na pokładzie dowodzenia statku tyrana (mimo że ster może działać w dowolnym miejscu statku). Przeniesienie steru na pokład dowodzenia będzie wymagało trochę pracy, biorąc pod uwagę, że szyby dostępowe statku tyrana są zaprojektowane tak, aby umożliwić obserwatorom unoszenie się w powietrzu.",
-            "Postacie mogą używać zestawów wspinaczkowych, haków i lin do stworzenia zakotwiczonej drabiny linowej, która pozwala im łatwo przejść przez szyb dostępowy. Zakładając, że postąpią w ten sposób, aby wspiąć się na szyb, nie są wymagane żadne testy umiejętności. To po prostu wymaga czasu i wysiłku. Rzuć {@dice 2d4 + 2} aby określić, ile godzin to zajmie. Skróć czas o połowę, jeśli bohaterowie wymyślą sprytny sposób na szybsze wykonanie pracy.",
+            "Postacie mogą używać zestawów wspinaczkowych, haków i lin do stworzenia zakotwiczonej drabiny linowej, która pozwala im łatwo przejść przez szyb dostępowy. Zakładając, że postąpią w ten sposób, aby wspiąć się na szyb, nie są wymagane żadne testy cech. To po prostu wymaga czasu i wysiłku. Rzuć {@dice 2d4 + 2} aby określić, ile godzin to zajmie. Skróć czas o połowę, jeśli bohaterowie wymyślą sprytny sposób na szybsze wykonanie pracy.",
             "Niezależnie od tego, w jaki sposób postacie przeniosą {@i hełm zakłócający zaklęcia} na pokład dowodzenia, po przybyciu na miejsce czeka na nich nikczemna pułapka. Ta pułapka (opisana poniżej) została pozostawiona przez załogę statku tyrana, zanim opuściła statek.",
             {
               "type": "image",
@@ -8126,7 +8126,7 @@
                   "name": "Efekt",
                   "id": "0a3",
                   "entries": [
-                    "Przy liczbie inicjatywy 20 każda postać na pokładzie wirującego statku musi wykonać rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego postać otrzymuje 7 ({@dice 2d6}) obrażenia obuchowe i zostaje powalony {@condition prone}. Po udanym rzucie obronnym postać otrzymuje o połowę mniejsze obrażenia i nie zostaje powalona {@condition prone}."
+                    "Przy liczbie inicjatywy 20 każda postać na pokładzie wirującego statku musi wykonać rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego postać otrzymuje 7 ({@dice 2d6}) obrażenia obuchowe i zostaje {@condition prone||powalony}. Po udanym rzucie obronnym postać otrzymuje o połowę mniejsze obrażenia i nie zostaje {@condition prone||powalona}."
                   ]
                 },
                 {
@@ -8152,7 +8152,7 @@
                         {
                           "type": "item",
                           "name": "Magia",
-                          "entry": "Pułapka nie wpływa na postać, która może się unosić, o ile w jej przestrzeni nie ma twardych powierzchni. Postać znajdująca się pod wpływem {@spell feather fall} zaklęcie można powalić {@condition prone} przez pułapkę, ale nie odnosi od niej żadnych obrażeń."
+                          "entry": "Pułapka nie wpływa na postać, która może się unosić, o ile w jej przestrzeni nie ma twardych powierzchni. Postać znajdująca się pod wpływem {@spell feather fall} zaklęcie można {@condition prone||powalić} przez pułapkę, ale nie odnosi od niej żadnych obrażeń."
                         },
                         {
                           "type": "item",
@@ -8180,8 +8180,8 @@
                       "id": "0a5",
                       "entries": [
                         "Krik'Lit",
-                        "{@i Uczeń cieśli Tri-krin}",
-                        "Jako tri-krin Krik'Lit jest cicha i ponura - często woli samotność od towarzystwa swoich towarzyszy. Jej błyszcząca czarna chityna jest nakrapiana białymi plamami, a jej oczy są jasne, żywej zieleni.",
+                        "{@i Uczeń cieśli Thri-kreen}",
+                        "Jako thri-kreen Krik'Lit jest cicha i ponura - często woli samotność od towarzystwa swoich towarzyszy. Jej błyszcząca czarna chityna jest nakrapiana białymi plamami, a jej oczy są jasne, żywej zieleni.",
                         "{@b Cytat}: \"Jestem tu, aby wykonywać swoją pracę, a nie zawierać przyjaźnie\"."
                       ]
                     },
@@ -8351,7 +8351,7 @@
       "id": "09f",
       "entries": [
         "Podoficer Winston Ryeback instruuje bohaterów, aby umieścili {@i hełm zakłócający zaklęcia} na pokładzie dowodzenia statku tyrana (mimo że ster może działać w dowolnym miejscu statku). Przeniesienie steru na pokład dowodzenia będzie wymagało trochę pracy, biorąc pod uwagę, że szyby dostępowe statku tyrana są zaprojektowane tak, aby umożliwić obserwatorom unoszenie się w powietrzu.",
-        "Postacie mogą używać zestawów wspinaczkowych, haków i lin do stworzenia zakotwiczonej drabiny linowej, która pozwala im łatwo przejść przez szyb dostępowy. Zakładając, że postąpią w ten sposób, aby wspiąć się na szyb, nie są wymagane żadne testy umiejętności. To po prostu wymaga czasu i wysiłku. Rzuć {@dice 2d4 + 2} aby określić, ile godzin to zajmie. Skróć czas o połowę, jeśli bohaterowie wymyślą sprytny sposób na szybsze wykonanie pracy.",
+        "Postacie mogą używać zestawów wspinaczkowych, haków i lin do stworzenia zakotwiczonej drabiny linowej, która pozwala im łatwo przejść przez szyb dostępowy. Zakładając, że postąpią w ten sposób, aby wspiąć się na szyb, nie są wymagane żadne testy cech. To po prostu wymaga czasu i wysiłku. Rzuć {@dice 2d4 + 2} aby określić, ile godzin to zajmie. Skróć czas o połowę, jeśli bohaterowie wymyślą sprytny sposób na szybsze wykonanie pracy.",
         "Niezależnie od tego, w jaki sposób postacie przeniosą {@i hełm zakłócający zaklęcia} na pokład dowodzenia, po przybyciu na miejsce czeka na nich nikczemna pułapka. Ta pułapka (opisana poniżej) została pozostawiona przez załogę statku tyrana, zanim opuściła statek.",
         {
           "type": "image",
@@ -8389,7 +8389,7 @@
               "name": "Efekt",
               "id": "0a3",
               "entries": [
-                "Przy liczbie inicjatywy 20 każda postać na pokładzie wirującego statku musi wykonać rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego postać otrzymuje 7 ({@dice 2d6}) obrażenia obuchowe i zostaje powalony {@condition prone}. Po udanym rzucie obronnym postać otrzymuje o połowę mniejsze obrażenia i nie zostaje powalona {@condition prone}."
+                "Przy liczbie inicjatywy 20 każda postać na pokładzie wirującego statku musi wykonać rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego postać otrzymuje 7 ({@dice 2d6}) obrażenia obuchowe i zostaje {@condition prone||powalony}. Po udanym rzucie obronnym postać otrzymuje o połowę mniejsze obrażenia i nie zostaje {@condition prone||powalona}."
               ]
             },
             {
@@ -8415,7 +8415,7 @@
                     {
                       "type": "item",
                       "name": "Magia",
-                      "entry": "Pułapka nie wpływa na postać, która może się unosić, o ile w jej przestrzeni nie ma twardych powierzchni. Postać znajdująca się pod wpływem {@spell feather fall} zaklęcie można powalić {@condition prone} przez pułapkę, ale nie odnosi od niej żadnych obrażeń."
+                      "entry": "Pułapka nie wpływa na postać, która może się unosić, o ile w jej przestrzeni nie ma twardych powierzchni. Postać znajdująca się pod wpływem {@spell feather fall} zaklęcie można {@condition prone||powalić} przez pułapkę, ale nie odnosi od niej żadnych obrażeń."
                     },
                     {
                       "type": "item",
@@ -8443,8 +8443,8 @@
                   "id": "0a5",
                   "entries": [
                     "Krik'Lit",
-                    "{@i Uczeń cieśli Tri-krin}",
-                    "Jako tri-krin Krik'Lit jest cicha i ponura - często woli samotność od towarzystwa swoich towarzyszy. Jej błyszcząca czarna chityna jest nakrapiana białymi plamami, a jej oczy są jasne, żywej zieleni.",
+                    "{@i Uczeń cieśli Thri-kreen}",
+                    "Jako thri-kreen Krik'Lit jest cicha i ponura - często woli samotność od towarzystwa swoich towarzyszy. Jej błyszcząca czarna chityna jest nakrapiana białymi plamami, a jej oczy są jasne, żywej zieleni.",
                     "{@b Cytat}: \"Jestem tu, aby wykonywać swoją pracę, a nie zawierać przyjaźnie\"."
                   ]
                 },
@@ -8482,7 +8482,7 @@
           "name": "Efekt",
           "id": "0a3",
           "entries": [
-            "Przy liczbie inicjatywy 20 każda postać na pokładzie wirującego statku musi wykonać rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego postać otrzymuje 7 ({@dice 2d6}) obrażenia obuchowe i zostaje powalony {@condition prone}. Po udanym rzucie obronnym postać otrzymuje o połowę mniejsze obrażenia i nie zostaje powalona {@condition prone}."
+            "Przy liczbie inicjatywy 20 każda postać na pokładzie wirującego statku musi wykonać rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego postać otrzymuje 7 ({@dice 2d6}) obrażenia obuchowe i zostaje {@condition prone||powalony}. Po udanym rzucie obronnym postać otrzymuje o połowę mniejsze obrażenia i nie zostaje {@condition prone||powalona}."
           ]
         },
         {
@@ -8508,7 +8508,7 @@
                 {
                   "type": "item",
                   "name": "Magia",
-                  "entry": "Pułapka nie wpływa na postać, która może się unosić, o ile w jej przestrzeni nie ma twardych powierzchni. Postać znajdująca się pod wpływem {@spell feather fall} zaklęcie można powalić {@condition prone} przez pułapkę, ale nie odnosi od niej żadnych obrażeń."
+                  "entry": "Pułapka nie wpływa na postać, która może się unosić, o ile w jej przestrzeni nie ma twardych powierzchni. Postać znajdująca się pod wpływem {@spell feather fall} zaklęcie można {@condition prone||powalić} przez pułapkę, ale nie odnosi od niej żadnych obrażeń."
                 },
                 {
                   "type": "item",
@@ -8536,8 +8536,8 @@
               "id": "0a5",
               "entries": [
                 "Krik'Lit",
-                "{@i Uczeń cieśli Tri-krin}",
-                "Jako tri-krin Krik'Lit jest cicha i ponura - często woli samotność od towarzystwa swoich towarzyszy. Jej błyszcząca czarna chityna jest nakrapiana białymi plamami, a jej oczy są jasne, żywej zieleni.",
+                "{@i Uczeń cieśli Thri-kreen}",
+                "Jako thri-kreen Krik'Lit jest cicha i ponura - często woli samotność od towarzystwa swoich towarzyszy. Jej błyszcząca czarna chityna jest nakrapiana białymi plamami, a jej oczy są jasne, żywej zieleni.",
                 "{@b Cytat}: \"Jestem tu, aby wykonywać swoją pracę, a nie zawierać przyjaźnie\"."
               ]
             },
@@ -8569,7 +8569,7 @@
       "name": "Efekt",
       "id": "0a3",
       "entries": [
-        "Przy liczbie inicjatywy 20 każda postać na pokładzie wirującego statku musi wykonać rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego postać otrzymuje 7 ({@dice 2d6}) obrażenia obuchowe i zostaje powalony {@condition prone}. Po udanym rzucie obronnym postać otrzymuje o połowę mniejsze obrażenia i nie zostaje powalona {@condition prone}."
+        "Przy liczbie inicjatywy 20 każda postać na pokładzie wirującego statku musi wykonać rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego postać otrzymuje 7 ({@dice 2d6}) obrażenia obuchowe i zostaje {@condition prone||powalony}. Po udanym rzucie obronnym postać otrzymuje o połowę mniejsze obrażenia i nie zostaje {@condition prone||powalona}."
       ]
     },
     "2:0a4": {
@@ -8595,7 +8595,7 @@
             {
               "type": "item",
               "name": "Magia",
-              "entry": "Pułapka nie wpływa na postać, która może się unosić, o ile w jej przestrzeni nie ma twardych powierzchni. Postać znajdująca się pod wpływem {@spell feather fall} zaklęcie można powalić {@condition prone} przez pułapkę, ale nie odnosi od niej żadnych obrażeń."
+              "entry": "Pułapka nie wpływa na postać, która może się unosić, o ile w jej przestrzeni nie ma twardych powierzchni. Postać znajdująca się pod wpływem {@spell feather fall} zaklęcie można {@condition prone||powalić} przez pułapkę, ale nie odnosi od niej żadnych obrażeń."
             },
             {
               "type": "item",
@@ -8623,8 +8623,8 @@
           "id": "0a5",
           "entries": [
             "Krik'Lit",
-            "{@i Uczeń cieśli Tri-krin}",
-            "Jako tri-krin Krik'Lit jest cicha i ponura - często woli samotność od towarzystwa swoich towarzyszy. Jej błyszcząca czarna chityna jest nakrapiana białymi plamami, a jej oczy są jasne, żywej zieleni.",
+            "{@i Uczeń cieśli Thri-kreen}",
+            "Jako thri-kreen Krik'Lit jest cicha i ponura - często woli samotność od towarzystwa swoich towarzyszy. Jej błyszcząca czarna chityna jest nakrapiana białymi plamami, a jej oczy są jasne, żywej zieleni.",
             "{@b Cytat}: \"Jestem tu, aby wykonywać swoją pracę, a nie zawierać przyjaźnie\"."
           ]
         },
@@ -8686,7 +8686,7 @@
                 "Owadzie automaty grożą ci obracającymi się piłami wystającymi z ich przednich kończyn. Wygląda na to, że rozmawiają ze sobą za pomocą dźwięków klikania, które wydają się dziwnie znajome."
               ]
             },
-            "Mechaniczne koszmary rozmawiają między sobą w języku Thri-krin, więc postacie tri-krin rozumieją, co mówią, gdy atakują. Stwory kpiąco chwalą postacie za przyniesienie {@i hełm czarodzieja} na statek tyrana, aby koszmary mogły przejąć dowodzenie nad statkiem, gdy wszystkie postacie zginą."
+            "Mechaniczne koszmary rozmawiają między sobą w języku Thri-krin, więc postacie thri-kreen rozumieją, co mówią, gdy atakują. Stwory kpiąco chwalą postacie za przyniesienie {@i hełm czarodzieja} na statek tyrana, aby koszmary mogły przejąć dowodzenie nad statkiem, gdy wszystkie postacie zginą."
           ]
         },
         {
@@ -8782,7 +8782,7 @@
             "Owadzie automaty grożą ci obracającymi się piłami wystającymi z ich przednich kończyn. Wygląda na to, że rozmawiają ze sobą za pomocą dźwięków klikania, które wydają się dziwnie znajome."
           ]
         },
-        "Mechaniczne koszmary rozmawiają między sobą w języku Thri-krin, więc postacie tri-krin rozumieją, co mówią, gdy atakują. Stwory kpiąco chwalą postacie za przyniesienie {@i hełm czarodzieja} na statek tyrana, aby koszmary mogły przejąć dowodzenie nad statkiem, gdy wszystkie postacie zginą."
+        "Mechaniczne koszmary rozmawiają między sobą w języku Thri-krin, więc postacie thri-kreen rozumieją, co mówią, gdy atakują. Stwory kpiąco chwalą postacie za przyniesienie {@i hełm czarodzieja} na statek tyrana, aby koszmary mogły przejąć dowodzenie nad statkiem, gdy wszystkie postacie zginą."
       ]
     },
     "2:0ac": {
@@ -8912,7 +8912,7 @@
                 {
                   "type": "item",
                   "name": "Widoczność",
-                  "entry": "Widoczność na pokładzie ładunkowym jest ograniczona do 3 stóp. Stworzenia i obiekty poza tym zasięgiem jest {@quickref Vision and Light|PHB|2||silnie przesłonięty}."
+                  "entry": "Widoczność na pokładzie ładunkowym jest ograniczona do 10 stóp. Stworzenia i obiekty poza tym zasięgiem jest {@quickref Vision and Light|PHB|2||silnie przesłonięty}."
                 }
               ]
             },
@@ -8921,7 +8921,7 @@
               "name": "Elementarne wtrącanie się",
               "id": "0b5",
               "entries": [
-                "Komora zawierająca kuchnię jest źródłem ognia, który Miken podłożył za pomocą dwóch {@item Spell Scroll||zwoje zaklęć} ({@spell glyph of warding} odlanych na 4 poziomie i {@spell conjure minor elementals}). {@spell glyph of warding} został uruchomiony, gdy bosman Ryeback aktywował swoją przenośną powierzchnię do gotowania. Ogień rozprzestrzenił się za pomocą czterech mefitów magmowych. Bosmanowi giffowi udało się zabić jednego z mefitów, zanim uległ obrażeniam od ognia i wdychaniu dymu.",
+                "Komora zawierająca kuchnię jest źródłem ognia, który Miken podłożył za pomocą dwóch {@item Spell Scroll||zwoje zaklęć} ({@spell glyph of warding} odlanych na 4 poziomie i {@spell conjure minor elementals}). {@spell glyph of warding} został uruchomiony, gdy bosman Ryeback aktywował swoją przenośną powierzchnię do gotowania. Ogień rozprzestrzenił się za pomocą czterech mefitów magmowych. Bosmanowi giffowi udało się zabić jednego z mefitów, zanim uległ obrażeniom od ognia i wdychaniu dymu.",
                 "Kiedy postacie docierają do martwego ciała bosmana Ryebacka, atakują je trzy {@creature Magma Mephit||mefity magmowe}. Ze względu na swoją żywiołową naturę, dym nie przeszkadza tak bardzo mefitom. Widzą wyraźnie na odległość do 20 stóp, a stworzenia i obiekty poza tym zasięgiem to tylko {@quickref Vision and Light|PHB|2||lekko przesłonięty}."
               ]
             },
@@ -9060,7 +9060,7 @@
             {
               "type": "item",
               "name": "Widoczność",
-              "entry": "Widoczność na pokładzie ładunkowym jest ograniczona do 3 stóp. Stworzenia i obiekty poza tym zasięgiem jest {@quickref Vision and Light|PHB|2||silnie przesłonięty}."
+              "entry": "Widoczność na pokładzie ładunkowym jest ograniczona do 10 stóp. Stworzenia i obiekty poza tym zasięgiem jest {@quickref Vision and Light|PHB|2||silnie przesłonięty}."
             }
           ]
         },
@@ -9069,7 +9069,7 @@
           "name": "Elementarne wtrącanie się",
           "id": "0b5",
           "entries": [
-            "Komora zawierająca kuchnię jest źródłem ognia, który Miken podłożył za pomocą dwóch {@item Spell Scroll||zwoje zaklęć} ({@spell glyph of warding} odlanych na 4 poziomie i {@spell conjure minor elementals}). {@spell glyph of warding} został uruchomiony, gdy bosman Ryeback aktywował swoją przenośną powierzchnię do gotowania. Ogień rozprzestrzenił się za pomocą czterech mefitów magmowych. Bosmanowi giffowi udało się zabić jednego z mefitów, zanim uległ obrażeniam od ognia i wdychaniu dymu.",
+            "Komora zawierająca kuchnię jest źródłem ognia, który Miken podłożył za pomocą dwóch {@item Spell Scroll||zwoje zaklęć} ({@spell glyph of warding} odlanych na 4 poziomie i {@spell conjure minor elementals}). {@spell glyph of warding} został uruchomiony, gdy bosman Ryeback aktywował swoją przenośną powierzchnię do gotowania. Ogień rozprzestrzenił się za pomocą czterech mefitów magmowych. Bosmanowi giffowi udało się zabić jednego z mefitów, zanim uległ obrażeniom od ognia i wdychaniu dymu.",
             "Kiedy postacie docierają do martwego ciała bosmana Ryebacka, atakują je trzy {@creature Magma Mephit||mefity magmowe}. Ze względu na swoją żywiołową naturę, dym nie przeszkadza tak bardzo mefitom. Widzą wyraźnie na odległość do 20 stóp, a stworzenia i obiekty poza tym zasięgiem to tylko {@quickref Vision and Light|PHB|2||lekko przesłonięty}."
           ]
         },
@@ -9090,7 +9090,7 @@
       "name": "Elementarne wtrącanie się",
       "id": "0b5",
       "entries": [
-        "Komora zawierająca kuchnię jest źródłem ognia, który Miken podłożył za pomocą dwóch {@item Spell Scroll||zwoje zaklęć} ({@spell glyph of warding} odlanych na 4 poziomie i {@spell conjure minor elementals}). {@spell glyph of warding} został uruchomiony, gdy bosman Ryeback aktywował swoją przenośną powierzchnię do gotowania. Ogień rozprzestrzenił się za pomocą czterech mefitów magmowych. Bosmanowi giffowi udało się zabić jednego z mefitów, zanim uległ obrażeniam od ognia i wdychaniu dymu.",
+        "Komora zawierająca kuchnię jest źródłem ognia, który Miken podłożył za pomocą dwóch {@item Spell Scroll||zwoje zaklęć} ({@spell glyph of warding} odlanych na 4 poziomie i {@spell conjure minor elementals}). {@spell glyph of warding} został uruchomiony, gdy bosman Ryeback aktywował swoją przenośną powierzchnię do gotowania. Ogień rozprzestrzenił się za pomocą czterech mefitów magmowych. Bosmanowi giffowi udało się zabić jednego z mefitów, zanim uległ obrażeniom od ognia i wdychaniu dymu.",
         "Kiedy postacie docierają do martwego ciała bosmana Ryebacka, atakują je trzy {@creature Magma Mephit||mefity magmowe}. Ze względu na swoją żywiołową naturę, dym nie przeszkadza tak bardzo mefitom. Widzą wyraźnie na odległość do 20 stóp, a stworzenia i obiekty poza tym zasięgiem to tylko {@quickref Vision and Light|PHB|2||lekko przesłonięty}."
       ]
     },
@@ -9328,13 +9328,13 @@
               "title": "Mapa przestrzeni realnej",
               "width": 1700,
               "height": 1100,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "none",
                 "size": 154,
                 "offsetX": -15,
                 "distance": 200000000,
-                "units": "mile"
+                "units": "miles"
               },
               "id": "113"
             },
@@ -9384,7 +9384,7 @@
               "name": "Glyth",
               "id": "0c8",
               "entries": [
-                "Statki zakłócające zaklęcia, znane jako łodziki (opisane w {@i Przewodnik astralnego poszukiwacza przygód}), patrolują przestrzeń w promieniu 160 milionów mil od Glyth i chowają się za trzema księżycami planety. Nie jest to zaskakujące, ponieważ {@creature Mind Flayer||łupieżcy umysłów} to niekwestionowani mistrzowie Glyth. Powietrze na planecie pachnie jakby pochodziło z kostnicy, ale nie jest trujące. Powierzchnia planety to odludne pustkowie, ale pod skorupą znajduje się labirynt podziemnych jaskiń zamieszkałych przez kolonie łupieżców umysłów."
+                "Statki zakłócające zaklęcia, znane jako łodziki (opisane w {@i Przewodnik astralnego poszukiwacza przygód}), patrolują przestrzeń w promieniu 100 milionów mil od Glyth i chowają się za trzema księżycami planety. Nie jest to zaskakujące, ponieważ {@creature Mind Flayer||pożeracze umysłów} to niekwestionowani mistrzowie Glyth. Powietrze na planecie pachnie jakby pochodziło z kostnicy, ale nie jest trujące. Powierzchnia planety to odludne pustkowie, ale pod skorupą znajduje się labirynt podziemnych jaskiń zamieszkałych przez kolonie pożeraczy umysłów."
               ]
             },
             {
@@ -9401,7 +9401,7 @@
               "name": "H'catha",
               "id": "0ca",
               "entries": [
-                "H'catha to dysk wody unoszący się w przestrzeni, z pojedynczą dużą górą zwaną Wrzecionem wystającą z jego środka. Dysk wodny zwęża się na krawędzi, tworząc obręcz. Wrzeciono ma średnicę 200 mil u podstawy i zwęża się do szczytu 1500 mil nad powierzchnią wody. Jaskinie wewnątrz Wrzeciona są domem dla pięciu walczących ze sobą podgatunków obserwatorów."
+                "H'catha to dysk wody unoszący się w przestrzeni, z pojedynczą dużą górą zwaną Wrzecionem wystającą z jego środka. Dysk wodny zwęża się na krawędzi, tworząc obręcz. Wrzeciono ma średnicę 200 mil u podstawy i zwęża się do szczytu 1000 mil nad powierzchnią wody. Jaskinie wewnątrz Wrzeciona są domem dla pięciu walczących ze sobą podgatunków obserwatorów."
               ]
             }
           ]
@@ -9423,13 +9423,13 @@
           "title": "Mapa przestrzeni realnej",
           "width": 1700,
           "height": 1100,
-          "imageType": "mapa",
+          "imageType": "map",
           "grid": {
             "type": "none",
             "size": 154,
             "offsetX": -15,
             "distance": 200000000,
-            "units": "mile"
+            "units": "miles"
           },
           "id": "113"
         },
@@ -9479,7 +9479,7 @@
           "name": "Glyth",
           "id": "0c8",
           "entries": [
-            "Statki zakłócające zaklęcia, znane jako łodziki (opisane w {@i Przewodnik astralnego poszukiwacza przygód}), patrolują przestrzeń w promieniu 160 milionów mil od Glyth i chowają się za trzema księżycami planety. Nie jest to zaskakujące, ponieważ {@creature Mind Flayer||łupieżcy umysłów} to niekwestionowani mistrzowie Glyth. Powietrze na planecie pachnie jakby pochodziło z kostnicy, ale nie jest trujące. Powierzchnia planety to odludne pustkowie, ale pod skorupą znajduje się labirynt podziemnych jaskiń zamieszkałych przez kolonie łupieżców umysłów."
+            "Statki zakłócające zaklęcia, znane jako łodziki (opisane w {@i Przewodnik astralnego poszukiwacza przygód}), patrolują przestrzeń w promieniu 100 milionów mil od Glyth i chowają się za trzema księżycami planety. Nie jest to zaskakujące, ponieważ {@creature Mind Flayer||pożeracze umysłów} to niekwestionowani mistrzowie Glyth. Powietrze na planecie pachnie jakby pochodziło z kostnicy, ale nie jest trujące. Powierzchnia planety to odludne pustkowie, ale pod skorupą znajduje się labirynt podziemnych jaskiń zamieszkałych przez kolonie pożeraczy umysłów."
           ]
         },
         {
@@ -9496,7 +9496,7 @@
           "name": "H'catha",
           "id": "0ca",
           "entries": [
-            "H'catha to dysk wody unoszący się w przestrzeni, z pojedynczą dużą górą zwaną Wrzecionem wystającą z jego środka. Dysk wodny zwęża się na krawędzi, tworząc obręcz. Wrzeciono ma średnicę 200 mil u podstawy i zwęża się do szczytu 1500 mil nad powierzchnią wody. Jaskinie wewnątrz Wrzeciona są domem dla pięciu walczących ze sobą podgatunków obserwatorów."
+            "H'catha to dysk wody unoszący się w przestrzeni, z pojedynczą dużą górą zwaną Wrzecionem wystającą z jego środka. Dysk wodny zwęża się na krawędzi, tworząc obręcz. Wrzeciono ma średnicę 200 mil u podstawy i zwęża się do szczytu 1000 mil nad powierzchnią wody. Jaskinie wewnątrz Wrzeciona są domem dla pięciu walczących ze sobą podgatunków obserwatorów."
           ]
         }
       ]
@@ -9547,7 +9547,7 @@
       "name": "Glyth",
       "id": "0c8",
       "entries": [
-        "Statki zakłócające zaklęcia, znane jako łodziki (opisane w {@i Przewodnik astralnego poszukiwacza przygód}), patrolują przestrzeń w promieniu 160 milionów mil od Glyth i chowają się za trzema księżycami planety. Nie jest to zaskakujące, ponieważ {@creature Mind Flayer||łupieżcy umysłów} to niekwestionowani mistrzowie Glyth. Powietrze na planecie pachnie jakby pochodziło z kostnicy, ale nie jest trujące. Powierzchnia planety to odludne pustkowie, ale pod skorupą znajduje się labirynt podziemnych jaskiń zamieszkałych przez kolonie łupieżców umysłów."
+        "Statki zakłócające zaklęcia, znane jako łodziki (opisane w {@i Przewodnik astralnego poszukiwacza przygód}), patrolują przestrzeń w promieniu 100 milionów mil od Glyth i chowają się za trzema księżycami planety. Nie jest to zaskakujące, ponieważ {@creature Mind Flayer||pożeracze umysłów} to niekwestionowani mistrzowie Glyth. Powietrze na planecie pachnie jakby pochodziło z kostnicy, ale nie jest trujące. Powierzchnia planety to odludne pustkowie, ale pod skorupą znajduje się labirynt podziemnych jaskiń zamieszkałych przez kolonie pożeraczy umysłów."
       ]
     },
     "2:0c9": {
@@ -9564,7 +9564,7 @@
       "name": "H'catha",
       "id": "0ca",
       "entries": [
-        "H'catha to dysk wody unoszący się w przestrzeni, z pojedynczą dużą górą zwaną Wrzecionem wystającą z jego środka. Dysk wodny zwęża się na krawędzi, tworząc obręcz. Wrzeciono ma średnicę 200 mil u podstawy i zwęża się do szczytu 1500 mil nad powierzchnią wody. Jaskinie wewnątrz Wrzeciona są domem dla pięciu walczących ze sobą podgatunków obserwatorów."
+        "H'catha to dysk wody unoszący się w przestrzeni, z pojedynczą dużą górą zwaną Wrzecionem wystającą z jego środka. Dysk wodny zwęża się na krawędzi, tworząc obręcz. Wrzeciono ma średnicę 200 mil u podstawy i zwęża się do szczytu 1000 mil nad powierzchnią wody. Jaskinie wewnątrz Wrzeciona są domem dla pięciu walczących ze sobą podgatunków obserwatorów."
       ]
     },
     "2:0cb": {
@@ -9596,7 +9596,7 @@
             {
               "type": "list",
               "items": [
-                "Nie jesteśmy pewni, do czego służą... odpoczywaniu? Z beholderami, kto wie?"
+                "Nie jesteśmy pewni, do czego służą... odpoczywaniu? Z obserwatorami, kto wie?"
               ]
             }
           ]
@@ -9638,7 +9638,7 @@
               "id": "0d0",
               "entries": [
                 "Bohaterowie i inni kadeci Akademii Spelljammer, którym powierzono zadanie odzyskania meteorytu z planety H'Catha, weszli na pokład opuszczonego statku tyranów (kamiennego statku zbudowanego przez obserwatorów). Po zainstalowaniu na statku {@i hełm zakłócający zaklęcia} bohaterowie napotkali pewne kłopoty.",
-                "W pożarze na pokładzie statku tyranów zginął przełożony bohaterów, bosman Ryeback. Dochodzenie wykazało, że sabotażystą był kadet Miken Haverstance. Po schwytaniu i przesłuchaniu Miken powiedział bohaterom, że został wynajęty przez najemnika (niebieskoskórego giganta), który żywi urazę do jednego z założycieli Akademii Spelljammer, Mirta Bezlitosnego. Najemnik ma na imię Vocath, chociaż ani Miken, ani bohaterowie nie są tego świadomi."
+                "W pożarze na pokładzie statku tyranów zginął przełożony bohaterów, bosman Ryeback. Dochodzenie wykazało, że sabotażystą był kadet Miken Haverstance. Po schwytaniu i przesłuchaniu Miken powiedział bohaterom, że został wynajęty przez najemnika (niebieskoskórego olbrzyma), który żywi urazę do jednego z założycieli Akademii Spelljammer, Mirta Bezlitosnego. Najemnik ma na imię Vocath, chociaż ani Miken, ani bohaterowie nie są tego świadomi."
               ]
             },
             {
@@ -9655,7 +9655,7 @@
             },
             {
               "type": "entries",
-              "name": "Haczyki na przygody",
+              "name": "Zaczepki Przygód",
               "id": "0d2",
               "entries": [
                 "Ta przygoda rozpoczyna się tam, gdzie kończy się {@adventure Spelljammer Academy: Realmspace Sortie!|SjA|2}. Jeśli w tej przygodzie zginęła jedna lub więcej postaci, załóż, że ich następcami są świeżo upieczeni kadeci ze statku Młota {@i Lotny Podrzutek}. Bohaterowie spotykają się z {@i Lotny Podrzutek} przed wznowieniem podróży do H'Catha, jak opisano w części 1."
@@ -9712,7 +9712,7 @@
             },
             {
               "type": "entries",
-              "name": "Funkcje H'Catha",
+              "name": "Cechy H'Catha",
               "id": "0d7",
               "entries": [
                 "H'Catha ma następujące cechy:",
@@ -9723,7 +9723,7 @@
                     {
                       "type": "item",
                       "name": "Wymiary i teren",
-                      "entry": "H'Catha to wodny świat w kształcie dysku, z pojedynczą dużą górą zwaną Wrzecionem wystającą z jej środka. Dysk zwęża się na krawędzi, tworząc obręcz. Wrzeciono ma średnicę 200 mil u podstawy i zwęża się do szczytu na wysokości 1500 mil nad poziomem morza."
+                      "entry": "H'Catha to wodny świat w kształcie dysku, z pojedynczą dużą górą zwaną Wrzecionem wystającą z jej środka. Dysk zwęża się na krawędzi, tworząc obręcz. Wrzeciono ma średnicę 200 mil u podstawy i zwęża się do szczytu na wysokości 1000 mil nad poziomem morza."
                     },
                     {
                       "type": "item",
@@ -9737,7 +9737,7 @@
                     },
                     {
                       "type": "item",
-                      "name": "Brzmi",
+                      "name": "Dźwięki",
                       "entry": "W płytkiej wodzie nic się nie porusza. W oddali ptaki morskie nawołują się, nurkując i nurkując w głębszych wodach w poszukiwaniu pożywienia."
                     }
                   ]
@@ -9796,7 +9796,7 @@
                     "W {@quickref Vision and Light||2||słabym świetle} odległego słońca widać skazę na powierzchni Wrzeciona, w miejscu, gdzie coś musiało w nie uderzyć z dużą prędkością, rozbijając skałę i pozostawiając ogromne wgłębienie. Cokolwiek uderzyło w zbocze góry, spadło w stronę brzegu, pozostawiając bruzdę stopionej skały."
                   ]
                 },
-                "Postacie mogą łatwo ustalić, gdzie meteoryt zatrzymał się po upadku ze zbocza góry. Jednak meteorytu nigdzie nie widać. Postacie przeszukujące okolicę znajdują pojedynczy zestaw śladów wiodących z miejsca, w którym meteoryt spoczął, do szerokiego na 5 stóp i wysokiego na 20 stóp otworu jaskini u podstawy Wrzeciona, oddalonego o około 250 stóp. Każda postać, która sprawdzi tory i wykona udany test Mądrości ({@skill Survival}) {@dc 10} oznacza, że należą one do pewnego rodzaju Wielkiego Olbrzyma, być może {@creature ogre}."
+                "Postacie mogą łatwo ustalić, gdzie meteoryt zatrzymał się po upadku ze zbocza góry. Jednak meteorytu nigdzie nie widać. Postacie przeszukujące okolicę znajdują pojedynczy zestaw śladów wiodących z miejsca, w którym meteoryt spoczął, do szerokiego na 15 stóp i wysokiego na 20 stóp otworu jaskini u podstawy Wrzeciona, oddalonego o około 250 stóp. Każda postać, która sprawdzi tory i wykona udany test Mądrości ({@skill Survival}) {@dc 10} oznacza, że należą one do pewnego rodzaju Dużego Olbrzyma, być może {@creature ogre}."
               ]
             },
             {
@@ -9809,7 +9809,7 @@
                   "type": "insetReadaloud",
                   "id": "0dd",
                   "entries": [
-                    "Szerokie na piętnaście stóp przejście prowadzi do dużej, szorstkiej komnaty z obniżoną podłogą. Zniekształcona, niewyraźnie podłużna bryła metalu znajduje się pośrodku komory. Smuga światła spływająca na nią z dziury w suficie jaskini nadaje jej ciemnoniebieski połysk. W pobliżu meteorytu unoszą się dwa identyczne stworzenia, każde z nich to śluzowata zielona kula z dużym centralnym okiem i czterema wijącymi się łodygami. Wokół nich zgromadziło się pół tuzina mniejszych stworzeń o podobnym kształcie, każde nie większe od grejpfruta. Na wysokiej na półtora metra półce z widokiem na komnatę siedzi masywny ogr o żółtej skórze i jednym cyklopowym oku. Ogr ziewa i mruga powoli, wyglądając na dość zmęczonego."
+                    "Szerokie na piętnaście stóp przejście prowadzi do dużej, szorstkiej komnaty z obniżoną podłogą. Zniekształcona, niewyraźnie podłużna bryła metalu znajduje się pośrodku komory. Smuga światła spływająca na nią z dziury w suficie jaskini nadaje jej ciemnoniebieski połysk. W pobliżu meteorytu unoszą się dwa identyczne stworzenia, każde z nich to śluzowata zielona kula z dużym centralnym okiem i czterema wijącymi się łodygami. Wokół nich zgromadziło się pół tuzina mniejszych stworzeń o podobnym kształcie, każde nie większe od grejpfruta. Na wysokiej na pięć stóp półce z widokiem na komnatę siedzi masywny ogr o żółtej skórze i jednym cyklopowym oku. Ogr ziewa i mruga powoli, wyglądając na dość zmęczonego."
                   ]
                 },
                 "Jaskinia jest przedstawiona na mapie Jaskini Wrzeciona (patrz poniżej). Postacie docierają przez północno-zachodni tunel, który kończy się na wysokiej na 5 stóp półce z widokiem na jaskinię.",
@@ -9822,7 +9822,7 @@
                   "title": "Mapa Jaskini Wrzecionowej",
                   "width": 1702,
                   "height": 1878,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 60,
@@ -10030,7 +10030,7 @@
                   "id": "0ee",
                   "entries": [
                     "Damselfly statek ma czteroosobową załogę {@creature giff shipmate|BAM|giffowie marynarze} i cztery {@creature Githyanki Warrior||wojownicy githyanki} (nie licząc Qitru). Gdy statek tyranów oddala się od asteroidy, sprytny kapitan statku tyranów, Mustaf Shultz, instruuje zakłócacza zaklęć statku, githyanki o imieniu Nalvoor, aby podążał za statkiem tyranów do Toril, zachowując bezpieczną odległość.",
-                    "W dalszej części przygody bohaterowie ponownie spotykają statek damkowy."
+                    "Postacie ponownie spotykają statek ważkę w następnej części przygody."
                   ]
                 }
               ]
@@ -10100,7 +10100,7 @@
                             "type": "internal",
                             "path": "adventure/SjA/043-map-3.02-hammerhead.webp"
                           },
-                          "imageType": "mapa",
+                          "imageType": "map",
                           "grid": {
                             "type": "square",
                             "size": 120,
@@ -10139,7 +10139,7 @@
                       "name": "Broń pokładowa",
                       "id": "0f6",
                       "entries": [
-                        "Balista na dziobie wykonuje 1 akcję na załadowanie, 1 akcję na wycelowanie i 1 akcję na oddanie strzału. Śruba balisty ({@hit 6} do trafienia) zadaje 16 ({@dice 3d10}) obrażenia kłute przy trafieniu. Mangonele statku Hammerhead przechodzą konserwację i nie ma w nich amunicji."
+                        "Balista na dziobie wykonuje 1 akcję na załadowanie, 1 akcję na wycelowanie i 1 akcję na oddanie strzału. Bełt balisty ({@hit 6} do trafienia) zadaje 16 ({@dice 3d10}) obrażenia kłute przy trafieniu. Mangonele statku Hammerhead przechodzą konserwację i nie ma w nich amunicji."
                       ]
                     },
                     {
@@ -10177,7 +10177,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Funkcje przedpokoju",
+                  "name": "Cechy przedpokoju",
                   "id": "0fb",
                   "entries": [
                     "Korytarz w kwaterze kadetów ma 10 stóp szerokości i 60 stóp do południowego zakrętu. Ciała na podłodze należą do dwóch martwych marynarzy, dwóch martwych strażników i dwóch martwych członków sił ewakuacyjnych - jednego giffa i jednego githyanki. Dwa pokoje znajdują się na wschód od bohaterów: pralnia około 20 stóp od schodów i kolejny dormitorium 20 stóp dalej.",
@@ -10187,7 +10187,7 @@
                       "name": "Błędny granat",
                       "id": "0fc",
                       "entries": [
-                        "Jeden z granatów martwego giffa został zastrzelony, ale nie został wypuszczony, gdy giff zdechł na zakręcie korytarza. Na koniec każdej tury walki rzuć {@dice d6}. Na 6 granat wypada z ręki giffa i wybucha. Każde stworzenie w promieniu 20 stóp od zakrętu na południowym krańcu korytarza musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 17 ({@dice 5d6}) wymusza obrażenia w przypadku nieudanego rzutu obronnego lub połowę mniej w przypadku udanego rzutu."
+                        "Jeden z granatów martwego giffa został zastrzelony, ale nie został wypuszczony, gdy giff zdechł na zakręcie korytarza. Na koniec każdej tury walki rzuć {@dice d6}. Na 6 granat wypada z ręki giffa i wybucha. Każde stworzenie w promieniu 20 stóp od zakrętu na południowym krańcu korytarza musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 17 ({@dice 5d6}) obrażeń od mocy w przypadku nieudanego rzutu obronnego lub połowę mniej w przypadku udanego rzutu."
                       ]
                     },
                     {
@@ -10407,7 +10407,7 @@
                     "type": "internal",
                     "path": "adventure/SjA/047-map-1.01-spelljammer-academy.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "none",
                     "distance": 100
@@ -10444,7 +10444,7 @@
           "id": "0d0",
           "entries": [
             "Bohaterowie i inni kadeci Akademii Spelljammer, którym powierzono zadanie odzyskania meteorytu z planety H'Catha, weszli na pokład opuszczonego statku tyranów (kamiennego statku zbudowanego przez obserwatorów). Po zainstalowaniu na statku {@i hełm zakłócający zaklęcia} bohaterowie napotkali pewne kłopoty.",
-            "W pożarze na pokładzie statku tyranów zginął przełożony bohaterów, bosman Ryeback. Dochodzenie wykazało, że sabotażystą był kadet Miken Haverstance. Po schwytaniu i przesłuchaniu Miken powiedział bohaterom, że został wynajęty przez najemnika (niebieskoskórego giganta), który żywi urazę do jednego z założycieli Akademii Spelljammer, Mirta Bezlitosnego. Najemnik ma na imię Vocath, chociaż ani Miken, ani bohaterowie nie są tego świadomi."
+            "W pożarze na pokładzie statku tyranów zginął przełożony bohaterów, bosman Ryeback. Dochodzenie wykazało, że sabotażystą był kadet Miken Haverstance. Po schwytaniu i przesłuchaniu Miken powiedział bohaterom, że został wynajęty przez najemnika (niebieskoskórego olbrzyma), który żywi urazę do jednego z założycieli Akademii Spelljammer, Mirta Bezlitosnego. Najemnik ma na imię Vocath, chociaż ani Miken, ani bohaterowie nie są tego świadomi."
           ]
         },
         {
@@ -10461,7 +10461,7 @@
         },
         {
           "type": "entries",
-          "name": "Haczyki na przygody",
+          "name": "Zaczepki Przygód",
           "id": "0d2",
           "entries": [
             "Ta przygoda rozpoczyna się tam, gdzie kończy się {@adventure Spelljammer Academy: Realmspace Sortie!|SjA|2}. Jeśli w tej przygodzie zginęła jedna lub więcej postaci, załóż, że ich następcami są świeżo upieczeni kadeci ze statku Młota {@i Lotny Podrzutek}. Bohaterowie spotykają się z {@i Lotny Podrzutek} przed wznowieniem podróży do H'Catha, jak opisano w części 1."
@@ -10475,7 +10475,7 @@
       "id": "0d0",
       "entries": [
         "Bohaterowie i inni kadeci Akademii Spelljammer, którym powierzono zadanie odzyskania meteorytu z planety H'Catha, weszli na pokład opuszczonego statku tyranów (kamiennego statku zbudowanego przez obserwatorów). Po zainstalowaniu na statku {@i hełm zakłócający zaklęcia} bohaterowie napotkali pewne kłopoty.",
-        "W pożarze na pokładzie statku tyranów zginął przełożony bohaterów, bosman Ryeback. Dochodzenie wykazało, że sabotażystą był kadet Miken Haverstance. Po schwytaniu i przesłuchaniu Miken powiedział bohaterom, że został wynajęty przez najemnika (niebieskoskórego giganta), który żywi urazę do jednego z założycieli Akademii Spelljammer, Mirta Bezlitosnego. Najemnik ma na imię Vocath, chociaż ani Miken, ani bohaterowie nie są tego świadomi."
+        "W pożarze na pokładzie statku tyranów zginął przełożony bohaterów, bosman Ryeback. Dochodzenie wykazało, że sabotażystą był kadet Miken Haverstance. Po schwytaniu i przesłuchaniu Miken powiedział bohaterom, że został wynajęty przez najemnika (niebieskoskórego olbrzyma), który żywi urazę do jednego z założycieli Akademii Spelljammer, Mirta Bezlitosnego. Najemnik ma na imię Vocath, chociaż ani Miken, ani bohaterowie nie są tego świadomi."
       ]
     },
     "3:0d1": {
@@ -10492,7 +10492,7 @@
     },
     "3:0d2": {
       "type": "entries",
-      "name": "Haczyki na przygody",
+      "name": "Zaczepki Przygód",
       "id": "0d2",
       "entries": [
         "Ta przygoda rozpoczyna się tam, gdzie kończy się {@adventure Spelljammer Academy: Realmspace Sortie!|SjA|2}. Jeśli w tej przygodzie zginęła jedna lub więcej postaci, załóż, że ich następcami są świeżo upieczeni kadeci ze statku Młota {@i Lotny Podrzutek}. Bohaterowie spotykają się z {@i Lotny Podrzutek} przed wznowieniem podróży do H'Catha, jak opisano w części 1."
@@ -10547,7 +10547,7 @@
         },
         {
           "type": "entries",
-          "name": "Funkcje H'Catha",
+          "name": "Cechy H'Catha",
           "id": "0d7",
           "entries": [
             "H'Catha ma następujące cechy:",
@@ -10558,7 +10558,7 @@
                 {
                   "type": "item",
                   "name": "Wymiary i teren",
-                  "entry": "H'Catha to wodny świat w kształcie dysku, z pojedynczą dużą górą zwaną Wrzecionem wystającą z jej środka. Dysk zwęża się na krawędzi, tworząc obręcz. Wrzeciono ma średnicę 200 mil u podstawy i zwęża się do szczytu na wysokości 1500 mil nad poziomem morza."
+                  "entry": "H'Catha to wodny świat w kształcie dysku, z pojedynczą dużą górą zwaną Wrzecionem wystającą z jej środka. Dysk zwęża się na krawędzi, tworząc obręcz. Wrzeciono ma średnicę 200 mil u podstawy i zwęża się do szczytu na wysokości 1000 mil nad poziomem morza."
                 },
                 {
                   "type": "item",
@@ -10572,7 +10572,7 @@
                 },
                 {
                   "type": "item",
-                  "name": "Brzmi",
+                  "name": "Dźwięki",
                   "entry": "W płytkiej wodzie nic się nie porusza. W oddali ptaki morskie nawołują się, nurkując i nurkując w głębszych wodach w poszukiwaniu pożywienia."
                 }
               ]
@@ -10631,7 +10631,7 @@
                 "W {@quickref Vision and Light||2||słabym świetle} odległego słońca widać skazę na powierzchni Wrzeciona, w miejscu, gdzie coś musiało w nie uderzyć z dużą prędkością, rozbijając skałę i pozostawiając ogromne wgłębienie. Cokolwiek uderzyło w zbocze góry, spadło w stronę brzegu, pozostawiając bruzdę stopionej skały."
               ]
             },
-            "Postacie mogą łatwo ustalić, gdzie meteoryt zatrzymał się po upadku ze zbocza góry. Jednak meteorytu nigdzie nie widać. Postacie przeszukujące okolicę znajdują pojedynczy zestaw śladów wiodących z miejsca, w którym meteoryt spoczął, do szerokiego na 5 stóp i wysokiego na 20 stóp otworu jaskini u podstawy Wrzeciona, oddalonego o około 250 stóp. Każda postać, która sprawdzi tory i wykona udany test Mądrości ({@skill Survival}) {@dc 10} oznacza, że należą one do pewnego rodzaju Wielkiego Olbrzyma, być może {@creature ogre}."
+            "Postacie mogą łatwo ustalić, gdzie meteoryt zatrzymał się po upadku ze zbocza góry. Jednak meteorytu nigdzie nie widać. Postacie przeszukujące okolicę znajdują pojedynczy zestaw śladów wiodących z miejsca, w którym meteoryt spoczął, do szerokiego na 15 stóp i wysokiego na 20 stóp otworu jaskini u podstawy Wrzeciona, oddalonego o około 250 stóp. Każda postać, która sprawdzi tory i wykona udany test Mądrości ({@skill Survival}) {@dc 10} oznacza, że należą one do pewnego rodzaju Dużego Olbrzyma, być może {@creature ogre}."
           ]
         },
         {
@@ -10644,7 +10644,7 @@
               "type": "insetReadaloud",
               "id": "0dd",
               "entries": [
-                "Szerokie na piętnaście stóp przejście prowadzi do dużej, szorstkiej komnaty z obniżoną podłogą. Zniekształcona, niewyraźnie podłużna bryła metalu znajduje się pośrodku komory. Smuga światła spływająca na nią z dziury w suficie jaskini nadaje jej ciemnoniebieski połysk. W pobliżu meteorytu unoszą się dwa identyczne stworzenia, każde z nich to śluzowata zielona kula z dużym centralnym okiem i czterema wijącymi się łodygami. Wokół nich zgromadziło się pół tuzina mniejszych stworzeń o podobnym kształcie, każde nie większe od grejpfruta. Na wysokiej na półtora metra półce z widokiem na komnatę siedzi masywny ogr o żółtej skórze i jednym cyklopowym oku. Ogr ziewa i mruga powoli, wyglądając na dość zmęczonego."
+                "Szerokie na piętnaście stóp przejście prowadzi do dużej, szorstkiej komnaty z obniżoną podłogą. Zniekształcona, niewyraźnie podłużna bryła metalu znajduje się pośrodku komory. Smuga światła spływająca na nią z dziury w suficie jaskini nadaje jej ciemnoniebieski połysk. W pobliżu meteorytu unoszą się dwa identyczne stworzenia, każde z nich to śluzowata zielona kula z dużym centralnym okiem i czterema wijącymi się łodygami. Wokół nich zgromadziło się pół tuzina mniejszych stworzeń o podobnym kształcie, każde nie większe od grejpfruta. Na wysokiej na pięć stóp półce z widokiem na komnatę siedzi masywny ogr o żółtej skórze i jednym cyklopowym oku. Ogr ziewa i mruga powoli, wyglądając na dość zmęczonego."
               ]
             },
             "Jaskinia jest przedstawiona na mapie Jaskini Wrzeciona (patrz poniżej). Postacie docierają przez północno-zachodni tunel, który kończy się na wysokiej na 5 stóp półce z widokiem na jaskinię.",
@@ -10657,7 +10657,7 @@
               "title": "Mapa Jaskini Wrzecionowej",
               "width": 1702,
               "height": 1878,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 60,
@@ -10804,7 +10804,7 @@
     },
     "3:0d7": {
       "type": "entries",
-      "name": "Funkcje H'Catha",
+      "name": "Cechy H'Catha",
       "id": "0d7",
       "entries": [
         "H'Catha ma następujące cechy:",
@@ -10815,7 +10815,7 @@
             {
               "type": "item",
               "name": "Wymiary i teren",
-              "entry": "H'Catha to wodny świat w kształcie dysku, z pojedynczą dużą górą zwaną Wrzecionem wystającą z jej środka. Dysk zwęża się na krawędzi, tworząc obręcz. Wrzeciono ma średnicę 200 mil u podstawy i zwęża się do szczytu na wysokości 1500 mil nad poziomem morza."
+              "entry": "H'Catha to wodny świat w kształcie dysku, z pojedynczą dużą górą zwaną Wrzecionem wystającą z jej środka. Dysk zwęża się na krawędzi, tworząc obręcz. Wrzeciono ma średnicę 200 mil u podstawy i zwęża się do szczytu na wysokości 1000 mil nad poziomem morza."
             },
             {
               "type": "item",
@@ -10829,7 +10829,7 @@
             },
             {
               "type": "item",
-              "name": "Brzmi",
+              "name": "Dźwięki",
               "entry": "W płytkiej wodzie nic się nie porusza. W oddali ptaki morskie nawołują się, nurkując i nurkując w głębszych wodach w poszukiwaniu pożywienia."
             }
           ]
@@ -10888,7 +10888,7 @@
             "W {@quickref Vision and Light||2||słabym świetle} odległego słońca widać skazę na powierzchni Wrzeciona, w miejscu, gdzie coś musiało w nie uderzyć z dużą prędkością, rozbijając skałę i pozostawiając ogromne wgłębienie. Cokolwiek uderzyło w zbocze góry, spadło w stronę brzegu, pozostawiając bruzdę stopionej skały."
           ]
         },
-        "Postacie mogą łatwo ustalić, gdzie meteoryt zatrzymał się po upadku ze zbocza góry. Jednak meteorytu nigdzie nie widać. Postacie przeszukujące okolicę znajdują pojedynczy zestaw śladów wiodących z miejsca, w którym meteoryt spoczął, do szerokiego na 5 stóp i wysokiego na 20 stóp otworu jaskini u podstawy Wrzeciona, oddalonego o około 250 stóp. Każda postać, która sprawdzi tory i wykona udany test Mądrości ({@skill Survival}) {@dc 10} oznacza, że należą one do pewnego rodzaju Wielkiego Olbrzyma, być może {@creature ogre}."
+        "Postacie mogą łatwo ustalić, gdzie meteoryt zatrzymał się po upadku ze zbocza góry. Jednak meteorytu nigdzie nie widać. Postacie przeszukujące okolicę znajdują pojedynczy zestaw śladów wiodących z miejsca, w którym meteoryt spoczął, do szerokiego na 15 stóp i wysokiego na 20 stóp otworu jaskini u podstawy Wrzeciona, oddalonego o około 250 stóp. Każda postać, która sprawdzi tory i wykona udany test Mądrości ({@skill Survival}) {@dc 10} oznacza, że należą one do pewnego rodzaju Dużego Olbrzyma, być może {@creature ogre}."
       ]
     },
     "3:0dc": {
@@ -10901,7 +10901,7 @@
           "type": "insetReadaloud",
           "id": "0dd",
           "entries": [
-            "Szerokie na piętnaście stóp przejście prowadzi do dużej, szorstkiej komnaty z obniżoną podłogą. Zniekształcona, niewyraźnie podłużna bryła metalu znajduje się pośrodku komory. Smuga światła spływająca na nią z dziury w suficie jaskini nadaje jej ciemnoniebieski połysk. W pobliżu meteorytu unoszą się dwa identyczne stworzenia, każde z nich to śluzowata zielona kula z dużym centralnym okiem i czterema wijącymi się łodygami. Wokół nich zgromadziło się pół tuzina mniejszych stworzeń o podobnym kształcie, każde nie większe od grejpfruta. Na wysokiej na półtora metra półce z widokiem na komnatę siedzi masywny ogr o żółtej skórze i jednym cyklopowym oku. Ogr ziewa i mruga powoli, wyglądając na dość zmęczonego."
+            "Szerokie na piętnaście stóp przejście prowadzi do dużej, szorstkiej komnaty z obniżoną podłogą. Zniekształcona, niewyraźnie podłużna bryła metalu znajduje się pośrodku komory. Smuga światła spływająca na nią z dziury w suficie jaskini nadaje jej ciemnoniebieski połysk. W pobliżu meteorytu unoszą się dwa identyczne stworzenia, każde z nich to śluzowata zielona kula z dużym centralnym okiem i czterema wijącymi się łodygami. Wokół nich zgromadziło się pół tuzina mniejszych stworzeń o podobnym kształcie, każde nie większe od grejpfruta. Na wysokiej na pięć stóp półce z widokiem na komnatę siedzi masywny ogr o żółtej skórze i jednym cyklopowym oku. Ogr ziewa i mruga powoli, wyglądając na dość zmęczonego."
           ]
         },
         "Jaskinia jest przedstawiona na mapie Jaskini Wrzeciona (patrz poniżej). Postacie docierają przez północno-zachodni tunel, który kończy się na wysokiej na 5 stóp półce z widokiem na jaskinię.",
@@ -10914,7 +10914,7 @@
           "title": "Mapa Jaskini Wrzecionowej",
           "width": 1702,
           "height": 1878,
-          "imageType": "mapa",
+          "imageType": "map",
           "grid": {
             "type": "square",
             "size": 60,
@@ -11194,7 +11194,7 @@
               "id": "0ee",
               "entries": [
                 "Damselfly statek ma czteroosobową załogę {@creature giff shipmate|BAM|giffowie marynarze} i cztery {@creature Githyanki Warrior||wojownicy githyanki} (nie licząc Qitru). Gdy statek tyranów oddala się od asteroidy, sprytny kapitan statku tyranów, Mustaf Shultz, instruuje zakłócacza zaklęć statku, githyanki o imieniu Nalvoor, aby podążał za statkiem tyranów do Toril, zachowując bezpieczną odległość.",
-                "W dalszej części przygody bohaterowie ponownie spotykają statek damkowy."
+                "Postacie ponownie spotykają statek ważkę w następnej części przygody."
               ]
             }
           ]
@@ -11340,7 +11340,7 @@
           "id": "0ee",
           "entries": [
             "Damselfly statek ma czteroosobową załogę {@creature giff shipmate|BAM|giffowie marynarze} i cztery {@creature Githyanki Warrior||wojownicy githyanki} (nie licząc Qitru). Gdy statek tyranów oddala się od asteroidy, sprytny kapitan statku tyranów, Mustaf Shultz, instruuje zakłócacza zaklęć statku, githyanki o imieniu Nalvoor, aby podążał za statkiem tyranów do Toril, zachowując bezpieczną odległość.",
-            "W dalszej części przygody bohaterowie ponownie spotykają statek damkowy."
+            "Postacie ponownie spotykają statek ważkę w następnej części przygody."
           ]
         }
       ]
@@ -11351,7 +11351,7 @@
       "id": "0ee",
       "entries": [
         "Damselfly statek ma czteroosobową załogę {@creature giff shipmate|BAM|giffowie marynarze} i cztery {@creature Githyanki Warrior||wojownicy githyanki} (nie licząc Qitru). Gdy statek tyranów oddala się od asteroidy, sprytny kapitan statku tyranów, Mustaf Shultz, instruuje zakłócacza zaklęć statku, githyanki o imieniu Nalvoor, aby podążał za statkiem tyranów do Toril, zachowując bezpieczną odległość.",
-        "W dalszej części przygody bohaterowie ponownie spotykają statek damkowy."
+        "Postacie ponownie spotykają statek ważkę w następnej części przygody."
       ]
     },
     "3:0ef": {
@@ -11417,7 +11417,7 @@
                         "type": "internal",
                         "path": "adventure/SjA/043-map-3.02-hammerhead.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "grid": {
                         "type": "square",
                         "size": 120,
@@ -11456,7 +11456,7 @@
                   "name": "Broń pokładowa",
                   "id": "0f6",
                   "entries": [
-                    "Balista na dziobie wykonuje 1 akcję na załadowanie, 1 akcję na wycelowanie i 1 akcję na oddanie strzału. Śruba balisty ({@hit 6} do trafienia) zadaje 16 ({@dice 3d10}) obrażenia kłute przy trafieniu. Mangonele statku Hammerhead przechodzą konserwację i nie ma w nich amunicji."
+                    "Balista na dziobie wykonuje 1 akcję na załadowanie, 1 akcję na wycelowanie i 1 akcję na oddanie strzału. Bełt balisty ({@hit 6} do trafienia) zadaje 16 ({@dice 3d10}) obrażenia kłute przy trafieniu. Mangonele statku Hammerhead przechodzą konserwację i nie ma w nich amunicji."
                   ]
                 },
                 {
@@ -11494,7 +11494,7 @@
             },
             {
               "type": "entries",
-              "name": "Funkcje przedpokoju",
+              "name": "Cechy przedpokoju",
               "id": "0fb",
               "entries": [
                 "Korytarz w kwaterze kadetów ma 10 stóp szerokości i 60 stóp do południowego zakrętu. Ciała na podłodze należą do dwóch martwych marynarzy, dwóch martwych strażników i dwóch martwych członków sił ewakuacyjnych - jednego giffa i jednego githyanki. Dwa pokoje znajdują się na wschód od bohaterów: pralnia około 20 stóp od schodów i kolejny dormitorium 20 stóp dalej.",
@@ -11504,7 +11504,7 @@
                   "name": "Błędny granat",
                   "id": "0fc",
                   "entries": [
-                    "Jeden z granatów martwego giffa został zastrzelony, ale nie został wypuszczony, gdy giff zdechł na zakręcie korytarza. Na koniec każdej tury walki rzuć {@dice d6}. Na 6 granat wypada z ręki giffa i wybucha. Każde stworzenie w promieniu 20 stóp od zakrętu na południowym krańcu korytarza musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 17 ({@dice 5d6}) wymusza obrażenia w przypadku nieudanego rzutu obronnego lub połowę mniej w przypadku udanego rzutu."
+                    "Jeden z granatów martwego giffa został zastrzelony, ale nie został wypuszczony, gdy giff zdechł na zakręcie korytarza. Na koniec każdej tury walki rzuć {@dice d6}. Na 6 granat wypada z ręki giffa i wybucha. Każde stworzenie w promieniu 20 stóp od zakrętu na południowym krańcu korytarza musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 17 ({@dice 5d6}) obrażeń od mocy w przypadku nieudanego rzutu obronnego lub połowę mniej w przypadku udanego rzutu."
                   ]
                 },
                 {
@@ -11737,7 +11737,7 @@
                     "type": "internal",
                     "path": "adventure/SjA/043-map-3.02-hammerhead.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 120,
@@ -11776,7 +11776,7 @@
               "name": "Broń pokładowa",
               "id": "0f6",
               "entries": [
-                "Balista na dziobie wykonuje 1 akcję na załadowanie, 1 akcję na wycelowanie i 1 akcję na oddanie strzału. Śruba balisty ({@hit 6} do trafienia) zadaje 16 ({@dice 3d10}) obrażenia kłute przy trafieniu. Mangonele statku Hammerhead przechodzą konserwację i nie ma w nich amunicji."
+                "Balista na dziobie wykonuje 1 akcję na załadowanie, 1 akcję na wycelowanie i 1 akcję na oddanie strzału. Bełt balisty ({@hit 6} do trafienia) zadaje 16 ({@dice 3d10}) obrażenia kłute przy trafieniu. Mangonele statku Hammerhead przechodzą konserwację i nie ma w nich amunicji."
               ]
             },
             {
@@ -11823,7 +11823,7 @@
                 "type": "internal",
                 "path": "adventure/SjA/043-map-3.02-hammerhead.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 120,
@@ -11862,7 +11862,7 @@
           "name": "Broń pokładowa",
           "id": "0f6",
           "entries": [
-            "Balista na dziobie wykonuje 1 akcję na załadowanie, 1 akcję na wycelowanie i 1 akcję na oddanie strzału. Śruba balisty ({@hit 6} do trafienia) zadaje 16 ({@dice 3d10}) obrażenia kłute przy trafieniu. Mangonele statku Hammerhead przechodzą konserwację i nie ma w nich amunicji."
+            "Balista na dziobie wykonuje 1 akcję na załadowanie, 1 akcję na wycelowanie i 1 akcję na oddanie strzału. Bełt balisty ({@hit 6} do trafienia) zadaje 16 ({@dice 3d10}) obrażenia kłute przy trafieniu. Mangonele statku Hammerhead przechodzą konserwację i nie ma w nich amunicji."
           ]
         },
         {
@@ -11880,7 +11880,7 @@
       "name": "Broń pokładowa",
       "id": "0f6",
       "entries": [
-        "Balista na dziobie wykonuje 1 akcję na załadowanie, 1 akcję na wycelowanie i 1 akcję na oddanie strzału. Śruba balisty ({@hit 6} do trafienia) zadaje 16 ({@dice 3d10}) obrażenia kłute przy trafieniu. Mangonele statku Hammerhead przechodzą konserwację i nie ma w nich amunicji."
+        "Balista na dziobie wykonuje 1 akcję na załadowanie, 1 akcję na wycelowanie i 1 akcję na oddanie strzału. Bełt balisty ({@hit 6} do trafienia) zadaje 16 ({@dice 3d10}) obrażenia kłute przy trafieniu. Mangonele statku Hammerhead przechodzą konserwację i nie ma w nich amunicji."
       ]
     },
     "3:0f7": {
@@ -11914,7 +11914,7 @@
         },
         {
           "type": "entries",
-          "name": "Funkcje przedpokoju",
+          "name": "Cechy przedpokoju",
           "id": "0fb",
           "entries": [
             "Korytarz w kwaterze kadetów ma 10 stóp szerokości i 60 stóp do południowego zakrętu. Ciała na podłodze należą do dwóch martwych marynarzy, dwóch martwych strażników i dwóch martwych członków sił ewakuacyjnych - jednego giffa i jednego githyanki. Dwa pokoje znajdują się na wschód od bohaterów: pralnia około 20 stóp od schodów i kolejny dormitorium 20 stóp dalej.",
@@ -11924,7 +11924,7 @@
               "name": "Błędny granat",
               "id": "0fc",
               "entries": [
-                "Jeden z granatów martwego giffa został zastrzelony, ale nie został wypuszczony, gdy giff zdechł na zakręcie korytarza. Na koniec każdej tury walki rzuć {@dice d6}. Na 6 granat wypada z ręki giffa i wybucha. Każde stworzenie w promieniu 20 stóp od zakrętu na południowym krańcu korytarza musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 17 ({@dice 5d6}) wymusza obrażenia w przypadku nieudanego rzutu obronnego lub połowę mniej w przypadku udanego rzutu."
+                "Jeden z granatów martwego giffa został zastrzelony, ale nie został wypuszczony, gdy giff zdechł na zakręcie korytarza. Na koniec każdej tury walki rzuć {@dice d6}. Na 6 granat wypada z ręki giffa i wybucha. Każde stworzenie w promieniu 20 stóp od zakrętu na południowym krańcu korytarza musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 17 ({@dice 5d6}) obrażeń od mocy w przypadku nieudanego rzutu obronnego lub połowę mniej w przypadku udanego rzutu."
               ]
             },
             {
@@ -11984,7 +11984,7 @@
     },
     "3:0fb": {
       "type": "entries",
-      "name": "Funkcje przedpokoju",
+      "name": "Cechy przedpokoju",
       "id": "0fb",
       "entries": [
         "Korytarz w kwaterze kadetów ma 10 stóp szerokości i 60 stóp do południowego zakrętu. Ciała na podłodze należą do dwóch martwych marynarzy, dwóch martwych strażników i dwóch martwych członków sił ewakuacyjnych - jednego giffa i jednego githyanki. Dwa pokoje znajdują się na wschód od bohaterów: pralnia około 20 stóp od schodów i kolejny dormitorium 20 stóp dalej.",
@@ -11994,7 +11994,7 @@
           "name": "Błędny granat",
           "id": "0fc",
           "entries": [
-            "Jeden z granatów martwego giffa został zastrzelony, ale nie został wypuszczony, gdy giff zdechł na zakręcie korytarza. Na koniec każdej tury walki rzuć {@dice d6}. Na 6 granat wypada z ręki giffa i wybucha. Każde stworzenie w promieniu 20 stóp od zakrętu na południowym krańcu korytarza musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 17 ({@dice 5d6}) wymusza obrażenia w przypadku nieudanego rzutu obronnego lub połowę mniej w przypadku udanego rzutu."
+            "Jeden z granatów martwego giffa został zastrzelony, ale nie został wypuszczony, gdy giff zdechł na zakręcie korytarza. Na koniec każdej tury walki rzuć {@dice d6}. Na 6 granat wypada z ręki giffa i wybucha. Każde stworzenie w promieniu 20 stóp od zakrętu na południowym krańcu korytarza musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 17 ({@dice 5d6}) obrażeń od mocy w przypadku nieudanego rzutu obronnego lub połowę mniej w przypadku udanego rzutu."
           ]
         },
         {
@@ -12029,7 +12029,7 @@
       "name": "Błędny granat",
       "id": "0fc",
       "entries": [
-        "Jeden z granatów martwego giffa został zastrzelony, ale nie został wypuszczony, gdy giff zdechł na zakręcie korytarza. Na koniec każdej tury walki rzuć {@dice d6}. Na 6 granat wypada z ręki giffa i wybucha. Każde stworzenie w promieniu 20 stóp od zakrętu na południowym krańcu korytarza musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 17 ({@dice 5d6}) wymusza obrażenia w przypadku nieudanego rzutu obronnego lub połowę mniej w przypadku udanego rzutu."
+        "Jeden z granatów martwego giffa został zastrzelony, ale nie został wypuszczony, gdy giff zdechł na zakręcie korytarza. Na koniec każdej tury walki rzuć {@dice d6}. Na 6 granat wypada z ręki giffa i wybucha. Każde stworzenie w promieniu 20 stóp od zakrętu na południowym krańcu korytarza musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 17 ({@dice 5d6}) obrażeń od mocy w przypadku nieudanego rzutu obronnego lub połowę mniej w przypadku udanego rzutu."
       ]
     },
     "3:0fd": {
@@ -12321,7 +12321,7 @@
                 "type": "internal",
                 "path": "adventure/SjA/047-map-1.01-spelljammer-academy.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "none",
                 "distance": 100
@@ -12398,7 +12398,7 @@
                 },
                 {
                   "type": "item",
-                  "name": "Przewód czułości",
+                  "name": "Kierownik ds. Wrażliwości Kulturowej",
                   "entries": [
                     "Pani Crook"
                   ]
@@ -12467,7 +12467,7 @@
                 },
                 {
                   "type": "item",
-                  "name": "Przewód czułości",
+                  "name": "Kierownik ds. Wrażliwości Kulturowej",
                   "entries": [
                     "Pani Crook"
                   ]
@@ -12536,7 +12536,7 @@
                 },
                 {
                   "type": "item",
-                  "name": "Przewód czułości",
+                  "name": "Kierownik ds. Wrażliwości Kulturowej",
                   "entries": [
                     "Pani Crook"
                   ]
@@ -12605,7 +12605,7 @@
                 },
                 {
                   "type": "item",
-                  "name": "Przewód czułości",
+                  "name": "Kierownik ds. Wrażliwości Kulturowej",
                   "entries": [
                     "Pani Crook"
                   ]
@@ -12854,7 +12854,7 @@
             },
             {
               "type": "item",
-              "name": "Przewód czułości",
+              "name": "Kierownik ds. Wrażliwości Kulturowej",
               "entries": [
                 "Pani Crook"
               ]
@@ -12923,7 +12923,7 @@
             },
             {
               "type": "item",
-              "name": "Przewód czułości",
+              "name": "Kierownik ds. Wrażliwości Kulturowej",
               "entries": [
                 "Pani Crook"
               ]
@@ -12992,7 +12992,7 @@
             },
             {
               "type": "item",
-              "name": "Przewód czułości",
+              "name": "Kierownik ds. Wrażliwości Kulturowej",
               "entries": [
                 "Pani Crook"
               ]
@@ -13061,7 +13061,7 @@
             },
             {
               "type": "item",
-              "name": "Przewód czułości",
+              "name": "Kierownik ds. Wrażliwości Kulturowej",
               "entries": [
                 "Pani Crook"
               ]

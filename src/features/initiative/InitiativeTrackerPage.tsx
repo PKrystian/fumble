@@ -6,8 +6,10 @@ import {
   Dices,
   Flame,
   Search,
+  Skull,
   Trash2,
   UserPlus,
+  Undo2,
 } from 'lucide-react';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { Button, IconButton } from '@/features/ui/primitives';
@@ -23,7 +25,10 @@ import { InitiativeDialog } from './InitiativeDialog';
 import { InitiativeRollDialog } from './InitiativeRollDialog';
 import { PlayerScreenControls } from './PlayerScreenControls';
 import { CharacterPicker, CombatantPicker } from './InitiativePickers';
-import { INITIATIVE_KEY, sortCombatants, tied } from './model';
+import { CompendiumPicker } from '@/features/character/CompendiumPicker';
+import type { MonsterEntry } from '@/data/compendium/types';
+import { BestiaryInitiativeDialog } from './BestiaryInitiativeDialog';
+import { copies, INITIATIVE_KEY, sortCombatants, tied } from './model';
 import { lairCombatant } from './monsterCombatant';
 import { useInitiativeStore } from './store';
 
@@ -37,6 +42,7 @@ export function InitiativeTrackerPage() {
     turnId,
     status,
     addCombatant,
+    addCombatants,
     updateCombatant,
     removeCombatant,
     clear,
@@ -47,8 +53,9 @@ export function InitiativeTrackerPage() {
     moveTie,
   } = state;
   const [dialog, setDialog] = useState<
-    'roster' | 'find' | 'roll' | 'area' | { edit: string } | null
+    'roster' | 'bestiary' | 'find' | 'roll' | 'area' | { edit: string } | null
   >(null);
+  const [monster, setMonster] = useState<MonsterEntry | null>(null);
   const [applied, setApplied] = useState<number | null>(null);
   const [manualOpen, setManualOpen] = useState(combatants.length === 0);
   const manualSummary = useRef<HTMLElement>(null);
@@ -99,12 +106,141 @@ export function InitiativeTrackerPage() {
       },
     );
     if (!accepted) return;
+    setApplied(null);
     if (row) {
       if (removeCombatant(row.id)) focusRow((sorted[index + 1] ?? sorted[index - 1])?.id);
     } else if (clear()) focusRow();
   };
 
   const close = () => setDialog(null);
+
+  const addition = (
+    <section key="add" className="space-y-3" aria-labelledby="initiative-add-title">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="panel-title" id="initiative-add-title">
+          {t('initiative.addTitle')}
+        </h2>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            onClick={() => addCombatant(lairCombatant(t('initiative.lairManualName')))}
+            disabled={blocked}
+          >
+            <Castle size={16} aria-hidden="true" />
+            {t('initiative.addLair')}
+          </Button>
+          <Button onClick={() => setDialog('bestiary')} disabled={blocked}>
+            <Skull size={16} aria-hidden="true" />
+            {t('initiative.addFromBestiary')}
+          </Button>
+          <Button onClick={() => setDialog('roster')} disabled={blocked}>
+            <UserPlus size={16} aria-hidden="true" />
+            {t('initiative.addFromRoster')}
+          </Button>
+        </div>
+      </div>
+      <details
+        className={panelClass('space-y-4 p-4')}
+        open={manualOpen}
+        onToggle={(event) => setManualOpen(event.currentTarget.open)}
+      >
+        <summary ref={manualSummary} className="cursor-pointer font-semibold text-ink-50">
+          {t('initiative.addManual')}
+        </summary>
+        <CombatantForm
+          disabled={blocked}
+          onSubmit={(row, count) => addCombatants(copies(row, count))}
+        />
+      </details>
+    </section>
+  );
+
+  const queue = (
+    <section key="queue" className="space-y-3" aria-labelledby="initiative-queue-title">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="panel-title" id="initiative-queue-title">
+          {t('initiative.queue')}
+        </h2>
+        {sorted.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2">
+            <Button size="sm" onClick={() => setDialog('roll')}>
+              <Dices size={16} aria-hidden="true" />
+              {t('initiative.rollTitle')}
+            </Button>
+            <Button
+              size="sm"
+              onClick={() => {
+                setApplied(null);
+                setDialog('area');
+              }}
+            >
+              <Flame size={16} aria-hidden="true" />
+              {t('initiative.area.title')}
+            </Button>
+            <Button size="sm" onClick={() => setDialog('find')}>
+              <Search size={16} aria-hidden="true" />
+              {t('initiative.findCombatant')}
+            </Button>
+            <IconButton
+              variant="danger"
+              size="sm"
+              label={t('initiative.clearAll')}
+              disabled={blocked}
+              onClick={() => void remove()}
+            >
+              <Trash2 size={16} aria-hidden="true" />
+            </IconButton>
+          </div>
+        )}
+      </div>
+      {applied !== null && (
+        <p className="notice" role="status">
+          {t('initiative.area.applied', { count: applied })}
+        </p>
+      )}
+      {undoData && (
+        <div className="notice flex flex-wrap items-center gap-2">
+          <span role="status">{t('initiative.removed')}</span>
+          <Button
+            size="sm"
+            disabled={blocked}
+            onClick={() => {
+              if (undo())
+                focusRow(undoData.turnId ?? sortCombatants(undoData.combatants)[0]?.id);
+            }}
+          >
+            <Undo2 size={16} aria-hidden="true" /> {t('initiative.undo')}
+          </Button>
+        </div>
+      )}
+      {sorted.length === 0 ? (
+        <p className="empty-state">{t('initiative.emptyState')}</p>
+      ) : (
+        <ol className="space-y-2">
+          {sorted.map((row, index) => (
+            <CombatantRow
+              key={row.id}
+              row={row}
+              active={row.id === turnId}
+              compact={sorted.length > 3}
+              blocked={blocked}
+              moveUp={tied(row, sorted[index - 1])}
+              moveDown={tied(row, sorted[index + 1])}
+              rowRef={(element) => {
+                if (element) rowHeadings.current.set(row.id, element);
+                else rowHeadings.current.delete(row.id);
+              }}
+              onMove={(direction) => {
+                moveTie(row.id, direction);
+                focusRow(row.id);
+              }}
+              onEdit={() => setDialog({ edit: row.id })}
+              onRemove={() => void remove(row.id)}
+            />
+          ))}
+        </ol>
+      )}
+    </section>
+  );
 
   return (
     <div className="page-shell space-y-6">
@@ -131,14 +267,20 @@ export function InitiativeTrackerPage() {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <IconButton
-            onClick={previous}
+            onClick={() => {
+              setApplied(null);
+              previous();
+            }}
             label={t('initiative.previousTurn')}
             disabled={blocked || !active || (round <= 1 && active.id === sorted[0]?.id)}
           >
-            <ChevronLeft size={18} aria-hidden="true" />
+            <ChevronLeft size={16} aria-hidden="true" />
           </IconButton>
           <Button
-            onClick={next}
+            onClick={() => {
+              setApplied(null);
+              next();
+            }}
             disabled={blocked || sorted.length === 0}
             variant="primary"
           >
@@ -150,7 +292,7 @@ export function InitiativeTrackerPage() {
               label={t('initiative.jumpActive')}
               onClick={() => focusRow(active.id)}
             >
-              <Search size={18} aria-hidden="true" />
+              <Search size={16} aria-hidden="true" />
             </IconButton>
           )}
         </div>
@@ -182,124 +324,7 @@ export function InitiativeTrackerPage() {
 
       <InitiativeDataControls disclosure={recovery} />
 
-      <section className="space-y-3" aria-labelledby="initiative-add-title">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="section-title" id="initiative-add-title">
-            {t('initiative.addTitle')}
-          </h2>
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              onClick={() => addCombatant(lairCombatant(t('initiative.lairManualName')))}
-              disabled={blocked}
-            >
-              <Castle size={16} aria-hidden="true" />
-              {t('initiative.addLair')}
-            </Button>
-            <Button onClick={() => setDialog('roster')} disabled={blocked}>
-              <UserPlus size={16} aria-hidden="true" />
-              {t('initiative.addFromRoster')}
-            </Button>
-          </div>
-        </div>
-        <details
-          className={panelClass('space-y-4 p-4')}
-          open={manualOpen}
-          onToggle={(event) => setManualOpen(event.currentTarget.open)}
-        >
-          <summary
-            ref={manualSummary}
-            className="cursor-pointer font-semibold text-ink-50"
-          >
-            {t('initiative.addManual')}
-          </summary>
-          <CombatantForm disabled={blocked} onSubmit={addCombatant} />
-        </details>
-      </section>
-
-      <section className="space-y-3" aria-labelledby="initiative-queue-title">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="section-title" id="initiative-queue-title">
-            {t('initiative.queue')}
-          </h2>
-          {sorted.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2">
-              <Button size="sm" onClick={() => setDialog('roll')}>
-                <Dices size={16} aria-hidden="true" />
-                {t('initiative.rollTitle')}
-              </Button>
-              <Button
-                size="sm"
-                onClick={() => {
-                  setApplied(null);
-                  setDialog('area');
-                }}
-              >
-                <Flame size={16} aria-hidden="true" />
-                {t('initiative.area.title')}
-              </Button>
-              <Button size="sm" onClick={() => setDialog('find')}>
-                <Search size={16} aria-hidden="true" />
-                {t('initiative.findCombatant')}
-              </Button>
-              <IconButton
-                size="sm"
-                variant="danger"
-                label={t('initiative.clearAll')}
-                disabled={blocked}
-                onClick={() => void remove()}
-              >
-                <Trash2 size={16} aria-hidden="true" />
-              </IconButton>
-            </div>
-          )}
-        </div>
-        {applied !== null && (
-          <p className="notice" role="status">
-            {t('initiative.area.applied', { count: applied })}
-          </p>
-        )}
-        {undoData && (
-          <div className="notice flex flex-wrap items-center gap-2">
-            <span role="status">{t('initiative.removed')}</span>
-            <Button
-              size="sm"
-              disabled={blocked}
-              onClick={() => {
-                if (undo())
-                  focusRow(undoData.turnId ?? sortCombatants(undoData.combatants)[0]?.id);
-              }}
-            >
-              {t('initiative.undo')}
-            </Button>
-          </div>
-        )}
-        {sorted.length === 0 ? (
-          <p className="empty-state">{t('initiative.emptyState')}</p>
-        ) : (
-          <ol className="space-y-2">
-            {sorted.map((row, index) => (
-              <CombatantRow
-                key={row.id}
-                row={row}
-                active={row.id === turnId}
-                blocked={blocked}
-                moveUp={tied(row, sorted[index - 1])}
-                moveDown={tied(row, sorted[index + 1])}
-                rowRef={(element) => {
-                  if (element) rowHeadings.current.set(row.id, element);
-                  else rowHeadings.current.delete(row.id);
-                }}
-                onMove={(direction) => {
-                  moveTie(row.id, direction);
-                  focusRow(row.id);
-                }}
-                onEdit={() => setDialog({ edit: row.id })}
-                onRemove={() => void remove(row.id)}
-              />
-            ))}
-          </ol>
-        )}
-      </section>
+      {active ? [queue, addition] : [addition, queue]}
 
       <PlayerScreenControls />
 
@@ -329,6 +354,12 @@ export function InitiativeTrackerPage() {
       )}
       {dialog === 'roster' && (
         <CharacterPicker
+          tracked={new Set(combatants.flatMap((row) => row.characterId ?? []))}
+          onAddParty={(rows) => {
+            if (!addCombatants(rows)) return false;
+            close();
+            return true;
+          }}
           onClose={close}
           blocked={blocked}
           onAdd={(row) => {
@@ -336,6 +367,27 @@ export function InitiativeTrackerPage() {
             close();
             return true;
           }}
+        />
+      )}
+      {dialog === 'bestiary' && !monster && (
+        <InitiativeDialog title={t('initiative.addFromBestiary')} onClose={close}>
+          <CompendiumPicker
+            categoryId="bestiary"
+            label={t('initiative.searchBestiary')}
+            placeholder={t('initiative.searchBestiary')}
+            describe={(item) => {
+              const { cr } = item as MonsterEntry;
+              return cr ? t('initiative.challenge', { cr }) : '';
+            }}
+            onPick={(item) => setMonster(item as MonsterEntry)}
+          />
+        </InitiativeDialog>
+      )}
+      {monster && (
+        <BestiaryInitiativeDialog
+          monster={monster}
+          onClose={() => setMonster(null)}
+          onAdded={close}
         />
       )}
       {editing && (

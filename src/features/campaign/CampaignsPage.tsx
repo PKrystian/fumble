@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Check, Copy, Library, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Check, Copy, Library, Pencil, Plus, Trash2, Undo2 } from 'lucide-react';
 import { ShareButton } from '@/features/share/ShareButton';
+import { copyName } from '@/features/ui/copyName';
 import { Button } from '@/features/ui/primitives';
 import { buttonClass, panelClass } from '@/features/ui/styles';
 import { Link } from '@/i18n/path';
@@ -68,6 +69,11 @@ export function CampaignsPage() {
     setDialog(null);
   };
 
+  const activate = (id: string | null) => {
+    store().activate(id);
+    setMessage(null);
+  };
+
   const remove = (profile: CampaignProfile) => {
     const result = store().remove(profile.id);
     setMessage(null);
@@ -97,15 +103,11 @@ export function CampaignsPage() {
         )}
         <div className="mt-auto flex flex-wrap gap-2">
           {using ? (
-            <Button size="sm" onClick={() => store().activate(null)}>
+            <Button size="sm" onClick={() => activate(null)}>
               {t('campaigns.stop')}
             </Button>
           ) : (
-            <Button
-              size="sm"
-              variant="primary"
-              onClick={() => store().activate(profile.id)}
-            >
+            <Button size="sm" variant="primary" onClick={() => activate(profile.id)}>
               <Check size={16} aria-hidden="true" />
               {t('campaigns.use')}
             </Button>
@@ -128,7 +130,11 @@ export function CampaignsPage() {
                 onClick={() =>
                   startNew({
                     ...fieldsOf(profile),
-                    name: t('campaigns.copyName', { name }),
+                    name: copyName(
+                      name,
+                      profiles.map((item) => item.name),
+                      t,
+                    ),
                   })
                 }
               >
@@ -144,8 +150,8 @@ export function CampaignsPage() {
               </Button>
               <ShareButton size="sm" entry={{ kind: 'campaign', data: profile }} />
               <Button
+                variant="danger"
                 size="sm"
-                variant="ghost"
                 aria-label={t('campaigns.removeNamed', { name })}
                 onClick={() => remove(profile)}
               >
@@ -207,7 +213,7 @@ export function CampaignsPage() {
               setRemoved(null);
             }}
           >
-            {t('campaigns.undo')}
+            <Undo2 size={16} aria-hidden="true" /> {t('campaigns.undo')}
           </Button>
         </div>
       )}
@@ -219,7 +225,7 @@ export function CampaignsPage() {
         {profiles.length === 0 ? (
           <p className="empty-state">{t('campaigns.empty')}</p>
         ) : (
-          <ul className="grid gap-3 md:grid-cols-2">{profiles.map(card)}</ul>
+          <ul className="grid gap-3 grid-cols-1 md:grid-cols-2">{profiles.map(card)}</ul>
         )}
       </section>
 
@@ -230,7 +236,9 @@ export function CampaignsPage() {
           </h2>
           <p className="mt-1 text-sm text-ink-300">{t('campaigns.examplesHint')}</p>
         </div>
-        <ul className="grid gap-3 md:grid-cols-2">{EXAMPLE_PROFILES.map(card)}</ul>
+        <ul className="grid gap-3 grid-cols-1 md:grid-cols-2">
+          {EXAMPLE_PROFILES.map(card)}
+        </ul>
       </section>
 
       {dialog && (

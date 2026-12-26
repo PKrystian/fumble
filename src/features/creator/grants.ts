@@ -7,6 +7,13 @@ import type { FeatureGrants } from '@/features/character/model';
 export const ORDER_IDS = ['protector', 'thaumaturge', 'magician', 'warden'] as const;
 export type OrderId = (typeof ORDER_IDS)[number];
 
+export const ORDER_NAMES: Readonly<Record<OrderId, string>> = {
+  protector: 'Protector',
+  thaumaturge: 'Thaumaturge',
+  magician: 'Magician',
+  warden: 'Warden',
+};
+
 const CLASS_ORDERS: Readonly<Record<string, readonly OrderId[]>> = {
   Cleric: ['protector', 'thaumaturge'],
   Druid: ['magician', 'warden'],

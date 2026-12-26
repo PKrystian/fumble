@@ -19,13 +19,17 @@ export interface NameSet {
   name: string;
   tables: NameTable[];
   surname: number;
+  surnames: number[];
 }
 
 export type Rng = () => number;
 
+const NAME_RETRIES = 40;
+
 export const NAME_COUNTS = [1, 5, 10, 20] as const;
 
 const SURNAME = /clan|family|klan|rod/i;
+const GIVEN = /\b(male|female|child|virtue|general)\b/i;
 
 function nameTables(entry: SourceDataEntry): NameTable[] {
   const tables = (entry.data as { tables?: unknown }).tables;
@@ -49,7 +53,12 @@ export function nameSets(
     const tables = nameTables(entry);
     const englishTables = options.get(entry.id) ?? tables;
     const surname = englishTables.findIndex((table) => SURNAME.test(table.option));
-    return tables.length ? [{ id: entry.id, name: entry.name, tables, surname }] : [];
+    const surnames = tables.flatMap((_, index) =>
+      GIVEN.test(englishTables[index]?.option ?? '') ? [] : [index],
+    );
+    return tables.length
+      ? [{ id: entry.id, name: entry.name, tables, surname, surnames }]
+      : [];
   });
 }
 
@@ -59,7 +68,9 @@ export const loadNameSets = cachedLoader(async (locale) => {
     load(),
     loadLocalizedItems('names', load, locale),
   ]);
-  return nameSets(localized, english);
+  return nameSets(localized, english).sort((a, b) =>
+    a.name.localeCompare(b.name, locale),
+  );
 });
 
 export function pickRow(rows: NameRow[], rng: Rng = Math.random): NameRow {
@@ -69,14 +80,26 @@ export function pickRow(rows: NameRow[], rng: Rng = Math.random): NameRow {
   return rows.find((row) => roll >= row.min && roll <= row.max) ?? rows[0]!;
 }
 
+function bareName(name: string): string {
+  return name.replace(/ \([^)]*\)$/, '');
+}
+
 export function rollNames(
   table: NameTable,
   surname: NameTable | null,
   count: number,
   rng: Rng = Math.random,
 ): string[] {
-  return Array.from({ length: count }, () => {
-    const first = pickRow(table.rows, rng).result;
-    return surname ? `${first} ${pickRow(surname.rows, rng).result}` : first;
-  });
+  const roll = () => {
+    const first = bareName(pickRow(table.rows, rng).result);
+    return surname ? `${first} ${bareName(pickRow(surname.rows, rng).result)}` : first;
+  };
+  const names: string[] = [];
+  for (let index = 0; index < count; index += 1) {
+    let name = roll();
+    for (let retry = 0; retry < NAME_RETRIES && names.includes(name); retry += 1)
+      name = roll();
+    names.push(name);
+  }
+  return names;
 }

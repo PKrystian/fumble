@@ -341,11 +341,12 @@ requireValue(
 requireValue(
   notFound.includes('<meta name="robots" content="noindex, nofollow" />') &&
     !(notFound.match(/rel="canonical"/g) ?? []).length &&
-    (notFound.match(/<script\b/gi) ?? []).length === 1 &&
+    (notFound.match(/<script\b/gi) ?? []).length === 2 &&
+    notFound.includes('<script src="/theme.js"></script>') &&
     notFound.includes('<script src="/spa-fallback.js"></script>') &&
     read('spa-fallback.js').includes('location.replace') &&
     notFound.includes('<main id="prerendered-content" data-prerendered="true">'),
-  '404.html must be a standalone noindex document whose only script sends private routes to the app',
+  '404.html must be a standalone noindex document whose only scripts set the theme and send private routes to the app',
 );
 const checkedImagePreloads = validateCompendiumImagePreloads();
 const checkedCompendiumRoutes = validateCompendiumRoutes();
@@ -452,6 +453,14 @@ for (const { code } of SUPPORTED_LOCALES) {
     );
   }
 }
+
+for (const file of readdirSync(join(DIST, 'assets')).filter((name) =>
+  name.endsWith('.js'),
+))
+  requireValue(
+    !read(`assets/${file}`).includes('data:application/json'),
+    `JSON data must stay a separate file because of the CSP: ${file}`,
+  );
 
 process.stdout.write(
   `Validated ${urls.length} release URLs, ${checkedCompendiumRoutes} compendium routes, ${checkedBookRoutes} book routes, ${checkedImagePreloads} image preloads, and discovery files.\n`,

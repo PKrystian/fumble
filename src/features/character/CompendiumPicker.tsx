@@ -1,8 +1,8 @@
 import { useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { ChevronDown, SlidersHorizontal, X } from 'lucide-react';
+import { ChevronDown, SlidersHorizontal, X, RotateCcw } from 'lucide-react';
 import type { CompendiumCategoryId, CompendiumEntryBase } from '@/data/compendium/types';
 import { sourceName } from '@/data/compendium/sources';
-import { normalizeSearchText } from '@/data/compendium/searchText';
+import { includesTerm, normalizeSearchText } from '@/data/compendium/searchText';
 import { getCategory } from '@/features/compendium/categories';
 import { applyContentMode } from '@/features/compendium/contentFilter';
 import { useCategoryItems } from '@/features/compendium/useCategoryItems';
@@ -16,8 +16,8 @@ export const PICKER_LIMIT = 20;
 
 function matches(item: CompendiumEntryBase, term: string): boolean {
   return (
-    normalizeSearchText(item.name).includes(term) ||
-    normalizeSearchText(item.englishName ?? '').includes(term)
+    includesTerm(normalizeSearchText(item.name), term) ||
+    includesTerm(normalizeSearchText(item.englishName ?? ''), term)
   );
 }
 
@@ -185,6 +185,7 @@ export function CompendiumPicker({
           ))}
           {selectedSources.length > 0 && (
             <Button size="sm" variant="ghost" onClick={() => setSelectedSources([])}>
+              <RotateCcw size={16} aria-hidden="true" />{' '}
               {t('character.sheet.picker.clearSources')}
             </Button>
           )}
@@ -284,7 +285,8 @@ export function CompendiumSelectField({
             item.englishName?.toLowerCase() === lower,
         )
       : undefined);
-  const displayName = selected?.name ?? value;
+  const displayName =
+    selected?.name ?? (value && status === 'loading' ? t('common.loading') : value);
 
   const results = useMemo(() => {
     const term = normalizeSearchText(query.trim());

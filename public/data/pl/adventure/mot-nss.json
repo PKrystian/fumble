@@ -7,7 +7,7 @@
       "id": "316",
       "entries": [
         "\"No Silent Secret\" to krótka przygoda dla grupy składającej się z czterech do sześciu postaci pierwszego poziomu, które po zakończeniu przygody awansują na co najmniej drugi poziom.",
-        "Na początek wybierz, od którego z trzech głównych poleis Therosa - Akros, Meletis lub Setessa - chcesz zacząć. Alternatywnie możesz pozwolić graczom wybrać polis na podstawie ich przeszłości postaci. Chociaż wybór polis pozwala grupie rzucić okiem na potencjalne \"miasto rodzinne\", to miejsce to służy tylko przez krótki czas jako tło, ponieważ większość przygód rozgrywa się z dala od bezpieczeństwa cywilizacji.",
+        "Na początek wybierz, od którego z trzech głównych poleis Therosa - Akros, Meletis lub Setessa - chcesz zacząć. Alternatywnie możesz pozwolić graczom wybrać polis na podstawie ich przeszłości postaci. Chociaż wybór polis pozwala grupie rzucić okiem na potencjalne \"miasto rodzinne\", to miejsce to służy tylko przez krótki czas jako pochodzenie, ponieważ większość przygód rozgrywa się z dala od bezpieczeństwa cywilizacji.",
         {
           "type": "section",
           "name": "Przegląd historii",
@@ -215,7 +215,7 @@
                 ],
                 [
                   "3",
-                  "Minotaur nazywający siebie królem Antygonosem wędruje po pustyni w poszukiwaniu odpowiedniego następcy. Każdy, kto pomyślnie przejdzie jego test, zostanie jego następcą. (PRAWDA)"
+                  "Minotaur nazywający siebie królem Antygonosem wędruje po dziczy w poszukiwaniu odpowiedniego następcy. Każdy, kto pomyślnie przejdzie jego test, zostanie jego następcą. (PRAWDA)"
                 ],
                 [
                   "4",
@@ -264,7 +264,7 @@
                   "page": 187,
                   "id": "32b",
                   "entries": [
-                    "Trzy naturalne jaskinie otwierają się w pobliżu szczytu wysokiej na 30 stóp formacji skalnej na drugim końcu basenu. Te szczeliny mogą zostać zauważone przez każdego, kto wykona udany test Mądrości ({@skill Perception}) {@dc 12} i można do niego dotrzeć, wspinając się z sukcesem test Siły ({@skill Athletics}) {@dc 12}. Jaskinie te służą jako legowiska harpii, które wykorzystują sadzawkę jako miejsce zabijania.",
+                    "Trzy naturalne jaskinie otwierają się w pobliżu szczytu wysokiej na 30 stóp formacji skalnej na drugim końcu basenu. Te szczeliny mogą zostać zauważone przez każdego, kto wykona udany test Mądrości ({@skill Perception}) {@dc 12} i można do niego dotrzeć, wspinając się udanym testem Siły ({@skill Athletics}) {@dc 12}. Jaskinie te służą jako legowiska harpii, które wykorzystują sadzawkę jako miejsce zabijania.",
                     {
                       "type": "image",
                       "href": {
@@ -300,7 +300,7 @@
                       "type": "list",
                       "items": [
                         "W sumie 39 ss",
-                        "Siedem turkusowych kamieni z wyrzeźbionymi symbolami przypadkowych bóstw (po 25 sztuk za sztukę)",
+                        "Siedem turkusowych kamieni z wyrzeźbionymi symbolami przypadkowych bóstw (po 25 sztuk złota za sztukę)",
                         "{@item potion of climbing}",
                         "{@item spell scroll} z {@spell sleep}"
                       ]
@@ -311,19 +311,19 @@
             },
             {
               "type": "entries",
-              "name": "Złamany król Antygonos",
+              "name": "Złamany Król Antigonos",
               "page": 188,
               "id": "32e",
               "entries": [
-                "Podczas gdy bohaterowie przemierzają pustynię u podnóża Katachthon, ma miejsce następujące spotkanie. Przeczytaj lub sparafrazuj ten opis:",
+                "Podczas gdy bohaterowie przemierzają dzicz u podnóża Katachthon, ma miejsce następujące spotkanie. Przeczytaj lub sparafrazuj ten opis:",
                 {
                   "type": "insetReadaloud",
                   "id": "32f",
                   "entries": [
-                    "Pomiędzy nierównymi wzgórzami biegnie przesiąknięty piarami wąwóz, a suche koryto strumienia prowadzi przez wznoszące się skały. Zakręt stromych urwisk kryje w sobie to, co nas czeka, ale zza rogu dobiegają odgłosy kaszlu."
+                    "Między stromymi wzgórzami biegnie zasypany piargiem wąwóz, suche koryto strumienia, które stanowi drogę przez wznoszące się skały. Zakręt stromych urwisk kryje w sobie to, co nas czeka, ale zza rogu dobiegają odgłosy kaszlu."
                   ]
                 },
-                "Tuż za rogiem, jakieś 30 stóp od głównego członka partii, znajduje się {@creature Broken King Antigonos|MOT|Minotaur} znany jako Złamany Król Antygonos. Jest stary i zniedołężniały, ubrany w starożytny, zniszczony strój. Na czole ma wgniecioną koronę, a jeden z rogów kończy się postrzępionym kikutem. Ciągnie po ziemi zardzewiały topór, a do jego pleców przywiązana jest 30-funtowa gliniana amfora pomalowana wizerunkami walczących hoplitów - z których każdy ma prymitywnie namalowane rogi, aby wyglądały jak minotaury. Amfora z szerokimi ustami jest wystarczająco duża, aby pomieścić około 55 galonów wina.",
+                "Tuż za rogiem, jakieś 30 stóp od głównego członka drużyny, znajduje się {@creature Broken King Antigonos|MOT|Minotaur} znany jako Złamany Król Antygonos. Jest stary i zniedołężniały, ubrany w starożytny, zniszczony strój. Na czole ma wgniecioną koronę, a jeden z rogów kończy się postrzępionym kikutem. Ciągnie po ziemi zardzewiały topór, a do jego pleców przywiązana jest 30-funtowa gliniana amfora pomalowana wizerunkami walczących hoplitów - z których każdy ma prymitywnie namalowane rogi, aby wyglądały jak minotaury. Amfora z szerokimi ustami jest wystarczająco duża, aby pomieścić około 55 galonów wina.",
                 "Kiedy Antigonos szpieguje bohaterów, pozdrawia ich, przedstawia się i wyjaśnia swoje poszukiwania spadkobiercy swojego królestwa - krainy, która według niego jest oddalona o tydzień podróży na wschód od Gór Oraniad. Twierdzi, że był wielkim królem, który został przeklęty przez Mogisa po tym, jak przeciwstawił się swoim doradcom wojennym i uczynił swoim spadkobiercą swoje chorowite, ale ukochane dziecko. Został wyrzucony i od tego czasu popadł w tragiczną obsesję na punkcie znalezienia godnego następcy.",
                 "Nie jest jasne, czy opowieść Antygonosa jest prawdziwa, czy też jest po prostu ofiarą własnych fantazji. Jednak zagrożenie, jakie stwarza wędrowiec, z pewnością takie nie jest. Po opowiedzeniu swojej historii prosi najsilniejszą postać Medium, aby poddała się jego testowi, wierząc, że bogowie postawili tę grupę na jego drodze nie bez powodu.",
                 {
@@ -348,7 +348,7 @@
                       "rows": [
                         [
                           "1-9",
-                          "Postać jest za mała. Antigonos próbuje rozwiązać ten problem, wsypując do amfory kilka funtów ziemi, co wymaga od stworzenia wykonania rzutu obronnego na Kondycję {@dc 15}. W przypadku nieudanego zapisu stworzenie zmienia się w {@condition blinded}, {@condition restrained} i zaczyna się dusić (patrz {@book chapter 8|PHB|8|Duszące} w {@book Podręczniku Gracza|PHB}). W przypadku powodzenia działa się tak, jakby został trafiony atakiem Amfory Antigonosa."
+                          "Postać jest za mała. Antigonos próbuje rozwiązać ten problem, wsypując do amfory kilka funtów ziemi, co wymaga od stworzenia wykonania rzutu obronnego na Kondycję {@dc 15}. W przypadku nieudanego rzutu obronnego stworzenie zmienia się w {@condition blinded}, {@condition restrained} i zaczyna się dusić (patrz {@book chapter 8|PHB|8|Duszenie się} w {@book Podręczniku Gracza|PHB}). W przypadku powodzenia działa się tak, jakby został trafiony atakiem Amfory Antigonosa."
                         ],
                         [
                           "10-19",
@@ -369,7 +369,7 @@
                   "page": 189,
                   "id": "331",
                   "entries": [
-                    "Złamany Król Antygonos jest {@creature Broken King Antigonos|MOT|Minotaur} z 38 pozostałymi punktami wytrzymałości i który ma gorszą pozycję w rzutach ataku ze względu na swój zgrzybiały stan. Ma następującą dodatkową akcję:",
+                    "Złamany Król Antygonos jest {@creature Broken King Antigonos|MOT|Minotaur} z 38 pozostałymi punktami wytrzymałości i który ma utrudnienie w rzutach ataku ze względu na swój zgrzybiały stan. Ma następującą dodatkową akcję:",
                     {
                       "type": "entries",
                       "name": "Amfora",
@@ -406,7 +406,7 @@
             "Trzeciego dnia, podążając za wskazówkami Khei, grupa dociera do Chystonos. Jej koryto jest prawie suche, a rzeka zredukowana do błotnistej strużki. Podążając przez większą część dnia leniwym strumieniem, poszukiwacze przygód docierają do zakrętu, gdzie z błota wystaje kilka wydatnych skał. Kamienie te wyznaczają wejście na Dwór Orestesa.",
             {
               "type": "entries",
-              "name": "Funkcje Dworu Orestesa",
+              "name": "Cechy Dworu Orestesa",
               "page": 189,
               "id": "335",
               "entries": [
@@ -433,7 +433,7 @@
                       "title": "Mapa 4.16: Dziedziniec Orestesa",
                       "width": 3825,
                       "height": 2250,
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "grid": {
                         "type": "square",
                         "size": 112,
@@ -2230,7 +2230,7 @@
                     },
                     "Większość pochowanych tu ciał zgniła, jedynie drewniane i lniane opatrunki zachowały swój kształt. Jeśli postacie poruszają się po wodzie, ich wysiłek powoduje, że kilka unoszących się w wodzie ciał dryfuje po błocie, wpadając na ściany i przechodniów. Są nieszkodliwe, ale mimo to niepokojące.",
                     "Oprócz ciał czają się tu trzy {@creature Returned Sentry|MOT|Powrócili wartownicy} (patrz {@book chapter 6|MOT|6|Wrócił Wartownik}). Ci Powróceni to trytony i oprócz statystyk normalnego Powróconego wartownika, każdy z nich może oddychać wodą i ma prędkość pływania wynoszącą 30 stóp. Dziesiątki lat temu, spodziewając się misji Varyasa, Phenax wysłał Powracającym wizję, w której polecił im zlokalizować grobowiec i go strzec. Strażnicy przeniknęli do krypty, gdy była ona zanurzona, i czekali tutaj, dryfując w odrętwieniu. Spodziewając się Varyasa, wartownicy próbują zaatakować każdego, kto nie powrócił do katakumb. Ci Powróceni są fanatykami i walczą na śmierć i życie.",
-                    "Kamienną płytę na wschodniej ścianie można odsunąć na bok, aby umożliwić dostęp do obszaru 5, ale jakakolwiek kontrola tego wykonania jest niekorzystna ze względu na stojącą wodę w pomieszczeniu.",
+                    "Kamienną płytę na wschodniej ścianie można odsunąć na bok, aby umożliwić dostęp do obszaru 5, ale jakikolwiek test tego wykonania jest niekorzystna ze względu na stojącą wodę w pomieszczeniu.",
                     "Wiek i woda uszkodziły płyty drzwiowe prowadzące do obszaru 6, które obecnie stoją krzywo.",
                     {
                       "type": "entries",
@@ -2259,7 +2259,7 @@
                     "W tych kryptach znajdują się ciała wyznawców Phenaxa, którzy mieli powrócić z zaświatów. Żaden tego nie zrobił.",
                     {
                       "type": "entries",
-                      "name": "Kotlarz",
+                      "name": "Kosz z Żarem",
                       "page": 191,
                       "id": "342",
                       "entries": [
@@ -2273,7 +2273,7 @@
                       "id": "343",
                       "entries": [
                         "Znajduje się tu pięć w większości nienaruszonych krypt, z których cztery są zamknięte zardzewiałymi metalowymi kratami. Kratę każdej krypty można wyrwać lub w inny sposób ominąć, co zakończy się powodzeniem test Siły ({@skill Athletics}) {@dc 14}. Dalej w każdej krypcie znajduje się kamienny sarkofag z wygrawerowanym imieniem i wizerunkami najbardziej haniebnych atutów okupanta. Pokrywę sarkofagu można otworzyć pomyślnie test Siły ({@skill Athletics}) {@dc 12} - chociaż częściowo zakopane sarkofagi w kryptach C i E muszą zostać odkopane, zanim będzie można je otworzyć, co zajmuje 10 minut na każde z nich.",
-                        "W kryptach znajdują się pozostałości następujących studni ne'er-do-well:",
+                        "W kryptach znajdują się pozostałości następujących nicponi:",
                         "{@b Krypta A} przechowuje Yerdę Ever-Coin, która spłaciła swoje długi skradzionymi gwiazdami.",
                         "{@b Krypta B} zawiera \"Cyklopa\" Phelnidusa, uwielbianego przez cyfry i przyjaciela kości.",
                         "{@b Krypta C} trzyma Solta, który urodził się jako Powrócony.",
@@ -2283,7 +2283,7 @@
                     },
                     {
                       "type": "entries",
-                      "name": "Sekretne drzwi",
+                      "name": "Tajne Drzwi",
                       "page": 191,
                       "id": "344",
                       "entries": [
@@ -2318,7 +2318,7 @@
                     "Zasłonięta wodą i gruzem mozaika pokrywa podłogę między posągami. Tylko wielki wysiłek pozwoliłby odkryć starożytne dzieła sztuki. Jednakże każdy wyznawca Phenaxa, który wejdzie do pokoju, widzi wyraźnie mozaikę, na której kafelki przedstawiają monety wypadające z rozpadającej się czaszki.",
                     {
                       "type": "entries",
-                      "name": "Sekretne drzwi",
+                      "name": "Tajne Drzwi",
                       "page": 192,
                       "id": "348",
                       "entries": [
@@ -2487,7 +2487,7 @@
               "items": [
                 "Jeśli Phenax zwerbował Varyasa do odkrycia jego sekretów, co jeszcze bóg mógłby powiedzieć mędrcowi?",
                 "Jakie jeszcze sekrety może znać eidolon Varyasa? Być może wyrocznia, taka jak Khea, mogłaby wydobyć więcej?",
-                "Ktoś w zmowie z Powracającymi kazał zabić Varyasa. Kto to mógł być - agenci Odunosa, zwolennicy Erebosa, a może sam Tymaret, Król Morderstw? A jakie mogą być ich zamiary wobec partii?"
+                "Ktoś w zmowie z Powracającymi kazał zabić Varyasa. Kto to mógł być - agenci Odunosa, zwolennicy Erebosa, a może sam Tymaret, Król Morderstw? A jakie mogą być ich zamiary wobec drużyny?"
               ]
             }
           ]
@@ -2846,7 +2846,7 @@
             ],
             [
               "3",
-              "Minotaur nazywający siebie królem Antygonosem wędruje po pustyni w poszukiwaniu odpowiedniego następcy. Każdy, kto pomyślnie przejdzie jego test, zostanie jego następcą. (PRAWDA)"
+              "Minotaur nazywający siebie królem Antygonosem wędruje po dziczy w poszukiwaniu odpowiedniego następcy. Każdy, kto pomyślnie przejdzie jego test, zostanie jego następcą. (PRAWDA)"
             ],
             [
               "4",
@@ -2895,7 +2895,7 @@
               "page": 187,
               "id": "32b",
               "entries": [
-                "Trzy naturalne jaskinie otwierają się w pobliżu szczytu wysokiej na 30 stóp formacji skalnej na drugim końcu basenu. Te szczeliny mogą zostać zauważone przez każdego, kto wykona udany test Mądrości ({@skill Perception}) {@dc 12} i można do niego dotrzeć, wspinając się z sukcesem test Siły ({@skill Athletics}) {@dc 12}. Jaskinie te służą jako legowiska harpii, które wykorzystują sadzawkę jako miejsce zabijania.",
+                "Trzy naturalne jaskinie otwierają się w pobliżu szczytu wysokiej na 30 stóp formacji skalnej na drugim końcu basenu. Te szczeliny mogą zostać zauważone przez każdego, kto wykona udany test Mądrości ({@skill Perception}) {@dc 12} i można do niego dotrzeć, wspinając się udanym testem Siły ({@skill Athletics}) {@dc 12}. Jaskinie te służą jako legowiska harpii, które wykorzystują sadzawkę jako miejsce zabijania.",
                 {
                   "type": "image",
                   "href": {
@@ -2931,7 +2931,7 @@
                   "type": "list",
                   "items": [
                     "W sumie 39 ss",
-                    "Siedem turkusowych kamieni z wyrzeźbionymi symbolami przypadkowych bóstw (po 25 sztuk za sztukę)",
+                    "Siedem turkusowych kamieni z wyrzeźbionymi symbolami przypadkowych bóstw (po 25 sztuk złota za sztukę)",
                     "{@item potion of climbing}",
                     "{@item spell scroll} z {@spell sleep}"
                   ]
@@ -2942,19 +2942,19 @@
         },
         {
           "type": "entries",
-          "name": "Złamany król Antygonos",
+          "name": "Złamany Król Antigonos",
           "page": 188,
           "id": "32e",
           "entries": [
-            "Podczas gdy bohaterowie przemierzają pustynię u podnóża Katachthon, ma miejsce następujące spotkanie. Przeczytaj lub sparafrazuj ten opis:",
+            "Podczas gdy bohaterowie przemierzają dzicz u podnóża Katachthon, ma miejsce następujące spotkanie. Przeczytaj lub sparafrazuj ten opis:",
             {
               "type": "insetReadaloud",
               "id": "32f",
               "entries": [
-                "Pomiędzy nierównymi wzgórzami biegnie przesiąknięty piarami wąwóz, a suche koryto strumienia prowadzi przez wznoszące się skały. Zakręt stromych urwisk kryje w sobie to, co nas czeka, ale zza rogu dobiegają odgłosy kaszlu."
+                "Między stromymi wzgórzami biegnie zasypany piargiem wąwóz, suche koryto strumienia, które stanowi drogę przez wznoszące się skały. Zakręt stromych urwisk kryje w sobie to, co nas czeka, ale zza rogu dobiegają odgłosy kaszlu."
               ]
             },
-            "Tuż za rogiem, jakieś 30 stóp od głównego członka partii, znajduje się {@creature Broken King Antigonos|MOT|Minotaur} znany jako Złamany Król Antygonos. Jest stary i zniedołężniały, ubrany w starożytny, zniszczony strój. Na czole ma wgniecioną koronę, a jeden z rogów kończy się postrzępionym kikutem. Ciągnie po ziemi zardzewiały topór, a do jego pleców przywiązana jest 30-funtowa gliniana amfora pomalowana wizerunkami walczących hoplitów - z których każdy ma prymitywnie namalowane rogi, aby wyglądały jak minotaury. Amfora z szerokimi ustami jest wystarczająco duża, aby pomieścić około 55 galonów wina.",
+            "Tuż za rogiem, jakieś 30 stóp od głównego członka drużyny, znajduje się {@creature Broken King Antigonos|MOT|Minotaur} znany jako Złamany Król Antygonos. Jest stary i zniedołężniały, ubrany w starożytny, zniszczony strój. Na czole ma wgniecioną koronę, a jeden z rogów kończy się postrzępionym kikutem. Ciągnie po ziemi zardzewiały topór, a do jego pleców przywiązana jest 30-funtowa gliniana amfora pomalowana wizerunkami walczących hoplitów - z których każdy ma prymitywnie namalowane rogi, aby wyglądały jak minotaury. Amfora z szerokimi ustami jest wystarczająco duża, aby pomieścić około 55 galonów wina.",
             "Kiedy Antigonos szpieguje bohaterów, pozdrawia ich, przedstawia się i wyjaśnia swoje poszukiwania spadkobiercy swojego królestwa - krainy, która według niego jest oddalona o tydzień podróży na wschód od Gór Oraniad. Twierdzi, że był wielkim królem, który został przeklęty przez Mogisa po tym, jak przeciwstawił się swoim doradcom wojennym i uczynił swoim spadkobiercą swoje chorowite, ale ukochane dziecko. Został wyrzucony i od tego czasu popadł w tragiczną obsesję na punkcie znalezienia godnego następcy.",
             "Nie jest jasne, czy opowieść Antygonosa jest prawdziwa, czy też jest po prostu ofiarą własnych fantazji. Jednak zagrożenie, jakie stwarza wędrowiec, z pewnością takie nie jest. Po opowiedzeniu swojej historii prosi najsilniejszą postać Medium, aby poddała się jego testowi, wierząc, że bogowie postawili tę grupę na jego drodze nie bez powodu.",
             {
@@ -2979,7 +2979,7 @@
                   "rows": [
                     [
                       "1-9",
-                      "Postać jest za mała. Antigonos próbuje rozwiązać ten problem, wsypując do amfory kilka funtów ziemi, co wymaga od stworzenia wykonania rzutu obronnego na Kondycję {@dc 15}. W przypadku nieudanego zapisu stworzenie zmienia się w {@condition blinded}, {@condition restrained} i zaczyna się dusić (patrz {@book chapter 8|PHB|8|Duszące} w {@book Podręczniku Gracza|PHB}). W przypadku powodzenia działa się tak, jakby został trafiony atakiem Amfory Antigonosa."
+                      "Postać jest za mała. Antigonos próbuje rozwiązać ten problem, wsypując do amfory kilka funtów ziemi, co wymaga od stworzenia wykonania rzutu obronnego na Kondycję {@dc 15}. W przypadku nieudanego rzutu obronnego stworzenie zmienia się w {@condition blinded}, {@condition restrained} i zaczyna się dusić (patrz {@book chapter 8|PHB|8|Duszenie się} w {@book Podręczniku Gracza|PHB}). W przypadku powodzenia działa się tak, jakby został trafiony atakiem Amfory Antigonosa."
                     ],
                     [
                       "10-19",
@@ -3000,7 +3000,7 @@
               "page": 189,
               "id": "331",
               "entries": [
-                "Złamany Król Antygonos jest {@creature Broken King Antigonos|MOT|Minotaur} z 38 pozostałymi punktami wytrzymałości i który ma gorszą pozycję w rzutach ataku ze względu na swój zgrzybiały stan. Ma następującą dodatkową akcję:",
+                "Złamany Król Antygonos jest {@creature Broken King Antigonos|MOT|Minotaur} z 38 pozostałymi punktami wytrzymałości i który ma utrudnienie w rzutach ataku ze względu na swój zgrzybiały stan. Ma następującą dodatkową akcję:",
                 {
                   "type": "entries",
                   "name": "Amfora",
@@ -3059,7 +3059,7 @@
           "page": 187,
           "id": "32b",
           "entries": [
-            "Trzy naturalne jaskinie otwierają się w pobliżu szczytu wysokiej na 30 stóp formacji skalnej na drugim końcu basenu. Te szczeliny mogą zostać zauważone przez każdego, kto wykona udany test Mądrości ({@skill Perception}) {@dc 12} i można do niego dotrzeć, wspinając się z sukcesem test Siły ({@skill Athletics}) {@dc 12}. Jaskinie te służą jako legowiska harpii, które wykorzystują sadzawkę jako miejsce zabijania.",
+            "Trzy naturalne jaskinie otwierają się w pobliżu szczytu wysokiej na 30 stóp formacji skalnej na drugim końcu basenu. Te szczeliny mogą zostać zauważone przez każdego, kto wykona udany test Mądrości ({@skill Perception}) {@dc 12} i można do niego dotrzeć, wspinając się udanym testem Siły ({@skill Athletics}) {@dc 12}. Jaskinie te służą jako legowiska harpii, które wykorzystują sadzawkę jako miejsce zabijania.",
             {
               "type": "image",
               "href": {
@@ -3095,7 +3095,7 @@
               "type": "list",
               "items": [
                 "W sumie 39 ss",
-                "Siedem turkusowych kamieni z wyrzeźbionymi symbolami przypadkowych bóstw (po 25 sztuk za sztukę)",
+                "Siedem turkusowych kamieni z wyrzeźbionymi symbolami przypadkowych bóstw (po 25 sztuk złota za sztukę)",
                 "{@item potion of climbing}",
                 "{@item spell scroll} z {@spell sleep}"
               ]
@@ -3120,7 +3120,7 @@
       "page": 187,
       "id": "32b",
       "entries": [
-        "Trzy naturalne jaskinie otwierają się w pobliżu szczytu wysokiej na 30 stóp formacji skalnej na drugim końcu basenu. Te szczeliny mogą zostać zauważone przez każdego, kto wykona udany test Mądrości ({@skill Perception}) {@dc 12} i można do niego dotrzeć, wspinając się z sukcesem test Siły ({@skill Athletics}) {@dc 12}. Jaskinie te służą jako legowiska harpii, które wykorzystują sadzawkę jako miejsce zabijania.",
+        "Trzy naturalne jaskinie otwierają się w pobliżu szczytu wysokiej na 30 stóp formacji skalnej na drugim końcu basenu. Te szczeliny mogą zostać zauważone przez każdego, kto wykona udany test Mądrości ({@skill Perception}) {@dc 12} i można do niego dotrzeć, wspinając się udanym testem Siły ({@skill Athletics}) {@dc 12}. Jaskinie te służą jako legowiska harpii, które wykorzystują sadzawkę jako miejsce zabijania.",
         {
           "type": "image",
           "href": {
@@ -3156,7 +3156,7 @@
           "type": "list",
           "items": [
             "W sumie 39 ss",
-            "Siedem turkusowych kamieni z wyrzeźbionymi symbolami przypadkowych bóstw (po 25 sztuk za sztukę)",
+            "Siedem turkusowych kamieni z wyrzeźbionymi symbolami przypadkowych bóstw (po 25 sztuk złota za sztukę)",
             "{@item potion of climbing}",
             "{@item spell scroll} z {@spell sleep}"
           ]
@@ -3165,19 +3165,19 @@
     },
     "0:32e": {
       "type": "entries",
-      "name": "Złamany król Antygonos",
+      "name": "Złamany Król Antigonos",
       "page": 188,
       "id": "32e",
       "entries": [
-        "Podczas gdy bohaterowie przemierzają pustynię u podnóża Katachthon, ma miejsce następujące spotkanie. Przeczytaj lub sparafrazuj ten opis:",
+        "Podczas gdy bohaterowie przemierzają dzicz u podnóża Katachthon, ma miejsce następujące spotkanie. Przeczytaj lub sparafrazuj ten opis:",
         {
           "type": "insetReadaloud",
           "id": "32f",
           "entries": [
-            "Pomiędzy nierównymi wzgórzami biegnie przesiąknięty piarami wąwóz, a suche koryto strumienia prowadzi przez wznoszące się skały. Zakręt stromych urwisk kryje w sobie to, co nas czeka, ale zza rogu dobiegają odgłosy kaszlu."
+            "Między stromymi wzgórzami biegnie zasypany piargiem wąwóz, suche koryto strumienia, które stanowi drogę przez wznoszące się skały. Zakręt stromych urwisk kryje w sobie to, co nas czeka, ale zza rogu dobiegają odgłosy kaszlu."
           ]
         },
-        "Tuż za rogiem, jakieś 30 stóp od głównego członka partii, znajduje się {@creature Broken King Antigonos|MOT|Minotaur} znany jako Złamany Król Antygonos. Jest stary i zniedołężniały, ubrany w starożytny, zniszczony strój. Na czole ma wgniecioną koronę, a jeden z rogów kończy się postrzępionym kikutem. Ciągnie po ziemi zardzewiały topór, a do jego pleców przywiązana jest 30-funtowa gliniana amfora pomalowana wizerunkami walczących hoplitów - z których każdy ma prymitywnie namalowane rogi, aby wyglądały jak minotaury. Amfora z szerokimi ustami jest wystarczająco duża, aby pomieścić około 55 galonów wina.",
+        "Tuż za rogiem, jakieś 30 stóp od głównego członka drużyny, znajduje się {@creature Broken King Antigonos|MOT|Minotaur} znany jako Złamany Król Antygonos. Jest stary i zniedołężniały, ubrany w starożytny, zniszczony strój. Na czole ma wgniecioną koronę, a jeden z rogów kończy się postrzępionym kikutem. Ciągnie po ziemi zardzewiały topór, a do jego pleców przywiązana jest 30-funtowa gliniana amfora pomalowana wizerunkami walczących hoplitów - z których każdy ma prymitywnie namalowane rogi, aby wyglądały jak minotaury. Amfora z szerokimi ustami jest wystarczająco duża, aby pomieścić około 55 galonów wina.",
         "Kiedy Antigonos szpieguje bohaterów, pozdrawia ich, przedstawia się i wyjaśnia swoje poszukiwania spadkobiercy swojego królestwa - krainy, która według niego jest oddalona o tydzień podróży na wschód od Gór Oraniad. Twierdzi, że był wielkim królem, który został przeklęty przez Mogisa po tym, jak przeciwstawił się swoim doradcom wojennym i uczynił swoim spadkobiercą swoje chorowite, ale ukochane dziecko. Został wyrzucony i od tego czasu popadł w tragiczną obsesję na punkcie znalezienia godnego następcy.",
         "Nie jest jasne, czy opowieść Antygonosa jest prawdziwa, czy też jest po prostu ofiarą własnych fantazji. Jednak zagrożenie, jakie stwarza wędrowiec, z pewnością takie nie jest. Po opowiedzeniu swojej historii prosi najsilniejszą postać Medium, aby poddała się jego testowi, wierząc, że bogowie postawili tę grupę na jego drodze nie bez powodu.",
         {
@@ -3202,7 +3202,7 @@
               "rows": [
                 [
                   "1-9",
-                  "Postać jest za mała. Antigonos próbuje rozwiązać ten problem, wsypując do amfory kilka funtów ziemi, co wymaga od stworzenia wykonania rzutu obronnego na Kondycję {@dc 15}. W przypadku nieudanego zapisu stworzenie zmienia się w {@condition blinded}, {@condition restrained} i zaczyna się dusić (patrz {@book chapter 8|PHB|8|Duszące} w {@book Podręczniku Gracza|PHB}). W przypadku powodzenia działa się tak, jakby został trafiony atakiem Amfory Antigonosa."
+                  "Postać jest za mała. Antigonos próbuje rozwiązać ten problem, wsypując do amfory kilka funtów ziemi, co wymaga od stworzenia wykonania rzutu obronnego na Kondycję {@dc 15}. W przypadku nieudanego rzutu obronnego stworzenie zmienia się w {@condition blinded}, {@condition restrained} i zaczyna się dusić (patrz {@book chapter 8|PHB|8|Duszenie się} w {@book Podręczniku Gracza|PHB}). W przypadku powodzenia działa się tak, jakby został trafiony atakiem Amfory Antigonosa."
                 ],
                 [
                   "10-19",
@@ -3223,7 +3223,7 @@
           "page": 189,
           "id": "331",
           "entries": [
-            "Złamany Król Antygonos jest {@creature Broken King Antigonos|MOT|Minotaur} z 38 pozostałymi punktami wytrzymałości i który ma gorszą pozycję w rzutach ataku ze względu na swój zgrzybiały stan. Ma następującą dodatkową akcję:",
+            "Złamany Król Antygonos jest {@creature Broken King Antigonos|MOT|Minotaur} z 38 pozostałymi punktami wytrzymałości i który ma utrudnienie w rzutach ataku ze względu na swój zgrzybiały stan. Ma następującą dodatkową akcję:",
             {
               "type": "entries",
               "name": "Amfora",
@@ -3271,7 +3271,7 @@
           "rows": [
             [
               "1-9",
-              "Postać jest za mała. Antigonos próbuje rozwiązać ten problem, wsypując do amfory kilka funtów ziemi, co wymaga od stworzenia wykonania rzutu obronnego na Kondycję {@dc 15}. W przypadku nieudanego zapisu stworzenie zmienia się w {@condition blinded}, {@condition restrained} i zaczyna się dusić (patrz {@book chapter 8|PHB|8|Duszące} w {@book Podręczniku Gracza|PHB}). W przypadku powodzenia działa się tak, jakby został trafiony atakiem Amfory Antigonosa."
+              "Postać jest za mała. Antigonos próbuje rozwiązać ten problem, wsypując do amfory kilka funtów ziemi, co wymaga od stworzenia wykonania rzutu obronnego na Kondycję {@dc 15}. W przypadku nieudanego rzutu obronnego stworzenie zmienia się w {@condition blinded}, {@condition restrained} i zaczyna się dusić (patrz {@book chapter 8|PHB|8|Duszenie się} w {@book Podręczniku Gracza|PHB}). W przypadku powodzenia działa się tak, jakby został trafiony atakiem Amfory Antigonosa."
             ],
             [
               "10-19",
@@ -3292,7 +3292,7 @@
       "page": 189,
       "id": "331",
       "entries": [
-        "Złamany Król Antygonos jest {@creature Broken King Antigonos|MOT|Minotaur} z 38 pozostałymi punktami wytrzymałości i który ma gorszą pozycję w rzutach ataku ze względu na swój zgrzybiały stan. Ma następującą dodatkową akcję:",
+        "Złamany Król Antygonos jest {@creature Broken King Antigonos|MOT|Minotaur} z 38 pozostałymi punktami wytrzymałości i który ma utrudnienie w rzutach ataku ze względu na swój zgrzybiały stan. Ma następującą dodatkową akcję:",
         {
           "type": "entries",
           "name": "Amfora",
@@ -3337,7 +3337,7 @@
         "Trzeciego dnia, podążając za wskazówkami Khei, grupa dociera do Chystonos. Jej koryto jest prawie suche, a rzeka zredukowana do błotnistej strużki. Podążając przez większą część dnia leniwym strumieniem, poszukiwacze przygód docierają do zakrętu, gdzie z błota wystaje kilka wydatnych skał. Kamienie te wyznaczają wejście na Dwór Orestesa.",
         {
           "type": "entries",
-          "name": "Funkcje Dworu Orestesa",
+          "name": "Cechy Dworu Orestesa",
           "page": 189,
           "id": "335",
           "entries": [
@@ -3364,7 +3364,7 @@
                   "title": "Mapa 4.16: Dziedziniec Orestesa",
                   "width": 3825,
                   "height": 2250,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 112,
@@ -5161,7 +5161,7 @@
                 },
                 "Większość pochowanych tu ciał zgniła, jedynie drewniane i lniane opatrunki zachowały swój kształt. Jeśli postacie poruszają się po wodzie, ich wysiłek powoduje, że kilka unoszących się w wodzie ciał dryfuje po błocie, wpadając na ściany i przechodniów. Są nieszkodliwe, ale mimo to niepokojące.",
                 "Oprócz ciał czają się tu trzy {@creature Returned Sentry|MOT|Powrócili wartownicy} (patrz {@book chapter 6|MOT|6|Wrócił Wartownik}). Ci Powróceni to trytony i oprócz statystyk normalnego Powróconego wartownika, każdy z nich może oddychać wodą i ma prędkość pływania wynoszącą 30 stóp. Dziesiątki lat temu, spodziewając się misji Varyasa, Phenax wysłał Powracającym wizję, w której polecił im zlokalizować grobowiec i go strzec. Strażnicy przeniknęli do krypty, gdy była ona zanurzona, i czekali tutaj, dryfując w odrętwieniu. Spodziewając się Varyasa, wartownicy próbują zaatakować każdego, kto nie powrócił do katakumb. Ci Powróceni są fanatykami i walczą na śmierć i życie.",
-                "Kamienną płytę na wschodniej ścianie można odsunąć na bok, aby umożliwić dostęp do obszaru 5, ale jakakolwiek kontrola tego wykonania jest niekorzystna ze względu na stojącą wodę w pomieszczeniu.",
+                "Kamienną płytę na wschodniej ścianie można odsunąć na bok, aby umożliwić dostęp do obszaru 5, ale jakikolwiek test tego wykonania jest niekorzystna ze względu na stojącą wodę w pomieszczeniu.",
                 "Wiek i woda uszkodziły płyty drzwiowe prowadzące do obszaru 6, które obecnie stoją krzywo.",
                 {
                   "type": "entries",
@@ -5190,7 +5190,7 @@
                 "W tych kryptach znajdują się ciała wyznawców Phenaxa, którzy mieli powrócić z zaświatów. Żaden tego nie zrobił.",
                 {
                   "type": "entries",
-                  "name": "Kotlarz",
+                  "name": "Kosz z Żarem",
                   "page": 191,
                   "id": "342",
                   "entries": [
@@ -5204,7 +5204,7 @@
                   "id": "343",
                   "entries": [
                     "Znajduje się tu pięć w większości nienaruszonych krypt, z których cztery są zamknięte zardzewiałymi metalowymi kratami. Kratę każdej krypty można wyrwać lub w inny sposób ominąć, co zakończy się powodzeniem test Siły ({@skill Athletics}) {@dc 14}. Dalej w każdej krypcie znajduje się kamienny sarkofag z wygrawerowanym imieniem i wizerunkami najbardziej haniebnych atutów okupanta. Pokrywę sarkofagu można otworzyć pomyślnie test Siły ({@skill Athletics}) {@dc 12} - chociaż częściowo zakopane sarkofagi w kryptach C i E muszą zostać odkopane, zanim będzie można je otworzyć, co zajmuje 10 minut na każde z nich.",
-                    "W kryptach znajdują się pozostałości następujących studni ne'er-do-well:",
+                    "W kryptach znajdują się pozostałości następujących nicponi:",
                     "{@b Krypta A} przechowuje Yerdę Ever-Coin, która spłaciła swoje długi skradzionymi gwiazdami.",
                     "{@b Krypta B} zawiera \"Cyklopa\" Phelnidusa, uwielbianego przez cyfry i przyjaciela kości.",
                     "{@b Krypta C} trzyma Solta, który urodził się jako Powrócony.",
@@ -5214,7 +5214,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Sekretne drzwi",
+                  "name": "Tajne Drzwi",
                   "page": 191,
                   "id": "344",
                   "entries": [
@@ -5249,7 +5249,7 @@
                 "Zasłonięta wodą i gruzem mozaika pokrywa podłogę między posągami. Tylko wielki wysiłek pozwoliłby odkryć starożytne dzieła sztuki. Jednakże każdy wyznawca Phenaxa, który wejdzie do pokoju, widzi wyraźnie mozaikę, na której kafelki przedstawiają monety wypadające z rozpadającej się czaszki.",
                 {
                   "type": "entries",
-                  "name": "Sekretne drzwi",
+                  "name": "Tajne Drzwi",
                   "page": 192,
                   "id": "348",
                   "entries": [
@@ -5358,7 +5358,7 @@
     },
     "0:335": {
       "type": "entries",
-      "name": "Funkcje Dworu Orestesa",
+      "name": "Cechy Dworu Orestesa",
       "page": 189,
       "id": "335",
       "entries": [
@@ -5385,7 +5385,7 @@
               "title": "Mapa 4.16: Dziedziniec Orestesa",
               "width": 3825,
               "height": 2250,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 112,
@@ -7182,7 +7182,7 @@
             },
             "Większość pochowanych tu ciał zgniła, jedynie drewniane i lniane opatrunki zachowały swój kształt. Jeśli postacie poruszają się po wodzie, ich wysiłek powoduje, że kilka unoszących się w wodzie ciał dryfuje po błocie, wpadając na ściany i przechodniów. Są nieszkodliwe, ale mimo to niepokojące.",
             "Oprócz ciał czają się tu trzy {@creature Returned Sentry|MOT|Powrócili wartownicy} (patrz {@book chapter 6|MOT|6|Wrócił Wartownik}). Ci Powróceni to trytony i oprócz statystyk normalnego Powróconego wartownika, każdy z nich może oddychać wodą i ma prędkość pływania wynoszącą 30 stóp. Dziesiątki lat temu, spodziewając się misji Varyasa, Phenax wysłał Powracającym wizję, w której polecił im zlokalizować grobowiec i go strzec. Strażnicy przeniknęli do krypty, gdy była ona zanurzona, i czekali tutaj, dryfując w odrętwieniu. Spodziewając się Varyasa, wartownicy próbują zaatakować każdego, kto nie powrócił do katakumb. Ci Powróceni są fanatykami i walczą na śmierć i życie.",
-            "Kamienną płytę na wschodniej ścianie można odsunąć na bok, aby umożliwić dostęp do obszaru 5, ale jakakolwiek kontrola tego wykonania jest niekorzystna ze względu na stojącą wodę w pomieszczeniu.",
+            "Kamienną płytę na wschodniej ścianie można odsunąć na bok, aby umożliwić dostęp do obszaru 5, ale jakikolwiek test tego wykonania jest niekorzystna ze względu na stojącą wodę w pomieszczeniu.",
             "Wiek i woda uszkodziły płyty drzwiowe prowadzące do obszaru 6, które obecnie stoją krzywo.",
             {
               "type": "entries",
@@ -7211,7 +7211,7 @@
             "W tych kryptach znajdują się ciała wyznawców Phenaxa, którzy mieli powrócić z zaświatów. Żaden tego nie zrobił.",
             {
               "type": "entries",
-              "name": "Kotlarz",
+              "name": "Kosz z Żarem",
               "page": 191,
               "id": "342",
               "entries": [
@@ -7225,7 +7225,7 @@
               "id": "343",
               "entries": [
                 "Znajduje się tu pięć w większości nienaruszonych krypt, z których cztery są zamknięte zardzewiałymi metalowymi kratami. Kratę każdej krypty można wyrwać lub w inny sposób ominąć, co zakończy się powodzeniem test Siły ({@skill Athletics}) {@dc 14}. Dalej w każdej krypcie znajduje się kamienny sarkofag z wygrawerowanym imieniem i wizerunkami najbardziej haniebnych atutów okupanta. Pokrywę sarkofagu można otworzyć pomyślnie test Siły ({@skill Athletics}) {@dc 12} - chociaż częściowo zakopane sarkofagi w kryptach C i E muszą zostać odkopane, zanim będzie można je otworzyć, co zajmuje 10 minut na każde z nich.",
-                "W kryptach znajdują się pozostałości następujących studni ne'er-do-well:",
+                "W kryptach znajdują się pozostałości następujących nicponi:",
                 "{@b Krypta A} przechowuje Yerdę Ever-Coin, która spłaciła swoje długi skradzionymi gwiazdami.",
                 "{@b Krypta B} zawiera \"Cyklopa\" Phelnidusa, uwielbianego przez cyfry i przyjaciela kości.",
                 "{@b Krypta C} trzyma Solta, który urodził się jako Powrócony.",
@@ -7235,7 +7235,7 @@
             },
             {
               "type": "entries",
-              "name": "Sekretne drzwi",
+              "name": "Tajne Drzwi",
               "page": 191,
               "id": "344",
               "entries": [
@@ -7270,7 +7270,7 @@
             "Zasłonięta wodą i gruzem mozaika pokrywa podłogę między posągami. Tylko wielki wysiłek pozwoliłby odkryć starożytne dzieła sztuki. Jednakże każdy wyznawca Phenaxa, który wejdzie do pokoju, widzi wyraźnie mozaikę, na której kafelki przedstawiają monety wypadające z rozpadającej się czaszki.",
             {
               "type": "entries",
-              "name": "Sekretne drzwi",
+              "name": "Tajne Drzwi",
               "page": 192,
               "id": "348",
               "entries": [
@@ -7469,7 +7469,7 @@
         },
         "Większość pochowanych tu ciał zgniła, jedynie drewniane i lniane opatrunki zachowały swój kształt. Jeśli postacie poruszają się po wodzie, ich wysiłek powoduje, że kilka unoszących się w wodzie ciał dryfuje po błocie, wpadając na ściany i przechodniów. Są nieszkodliwe, ale mimo to niepokojące.",
         "Oprócz ciał czają się tu trzy {@creature Returned Sentry|MOT|Powrócili wartownicy} (patrz {@book chapter 6|MOT|6|Wrócił Wartownik}). Ci Powróceni to trytony i oprócz statystyk normalnego Powróconego wartownika, każdy z nich może oddychać wodą i ma prędkość pływania wynoszącą 30 stóp. Dziesiątki lat temu, spodziewając się misji Varyasa, Phenax wysłał Powracającym wizję, w której polecił im zlokalizować grobowiec i go strzec. Strażnicy przeniknęli do krypty, gdy była ona zanurzona, i czekali tutaj, dryfując w odrętwieniu. Spodziewając się Varyasa, wartownicy próbują zaatakować każdego, kto nie powrócił do katakumb. Ci Powróceni są fanatykami i walczą na śmierć i życie.",
-        "Kamienną płytę na wschodniej ścianie można odsunąć na bok, aby umożliwić dostęp do obszaru 5, ale jakakolwiek kontrola tego wykonania jest niekorzystna ze względu na stojącą wodę w pomieszczeniu.",
+        "Kamienną płytę na wschodniej ścianie można odsunąć na bok, aby umożliwić dostęp do obszaru 5, ale jakikolwiek test tego wykonania jest niekorzystna ze względu na stojącą wodę w pomieszczeniu.",
         "Wiek i woda uszkodziły płyty drzwiowe prowadzące do obszaru 6, które obecnie stoją krzywo.",
         {
           "type": "entries",
@@ -7507,7 +7507,7 @@
         "W tych kryptach znajdują się ciała wyznawców Phenaxa, którzy mieli powrócić z zaświatów. Żaden tego nie zrobił.",
         {
           "type": "entries",
-          "name": "Kotlarz",
+          "name": "Kosz z Żarem",
           "page": 191,
           "id": "342",
           "entries": [
@@ -7521,7 +7521,7 @@
           "id": "343",
           "entries": [
             "Znajduje się tu pięć w większości nienaruszonych krypt, z których cztery są zamknięte zardzewiałymi metalowymi kratami. Kratę każdej krypty można wyrwać lub w inny sposób ominąć, co zakończy się powodzeniem test Siły ({@skill Athletics}) {@dc 14}. Dalej w każdej krypcie znajduje się kamienny sarkofag z wygrawerowanym imieniem i wizerunkami najbardziej haniebnych atutów okupanta. Pokrywę sarkofagu można otworzyć pomyślnie test Siły ({@skill Athletics}) {@dc 12} - chociaż częściowo zakopane sarkofagi w kryptach C i E muszą zostać odkopane, zanim będzie można je otworzyć, co zajmuje 10 minut na każde z nich.",
-            "W kryptach znajdują się pozostałości następujących studni ne'er-do-well:",
+            "W kryptach znajdują się pozostałości następujących nicponi:",
             "{@b Krypta A} przechowuje Yerdę Ever-Coin, która spłaciła swoje długi skradzionymi gwiazdami.",
             "{@b Krypta B} zawiera \"Cyklopa\" Phelnidusa, uwielbianego przez cyfry i przyjaciela kości.",
             "{@b Krypta C} trzyma Solta, który urodził się jako Powrócony.",
@@ -7531,7 +7531,7 @@
         },
         {
           "type": "entries",
-          "name": "Sekretne drzwi",
+          "name": "Tajne Drzwi",
           "page": 191,
           "id": "344",
           "entries": [
@@ -7551,7 +7551,7 @@
     },
     "0:342": {
       "type": "entries",
-      "name": "Kotlarz",
+      "name": "Kosz z Żarem",
       "page": 191,
       "id": "342",
       "entries": [
@@ -7565,7 +7565,7 @@
       "id": "343",
       "entries": [
         "Znajduje się tu pięć w większości nienaruszonych krypt, z których cztery są zamknięte zardzewiałymi metalowymi kratami. Kratę każdej krypty można wyrwać lub w inny sposób ominąć, co zakończy się powodzeniem test Siły ({@skill Athletics}) {@dc 14}. Dalej w każdej krypcie znajduje się kamienny sarkofag z wygrawerowanym imieniem i wizerunkami najbardziej haniebnych atutów okupanta. Pokrywę sarkofagu można otworzyć pomyślnie test Siły ({@skill Athletics}) {@dc 12} - chociaż częściowo zakopane sarkofagi w kryptach C i E muszą zostać odkopane, zanim będzie można je otworzyć, co zajmuje 10 minut na każde z nich.",
-        "W kryptach znajdują się pozostałości następujących studni ne'er-do-well:",
+        "W kryptach znajdują się pozostałości następujących nicponi:",
         "{@b Krypta A} przechowuje Yerdę Ever-Coin, która spłaciła swoje długi skradzionymi gwiazdami.",
         "{@b Krypta B} zawiera \"Cyklopa\" Phelnidusa, uwielbianego przez cyfry i przyjaciela kości.",
         "{@b Krypta C} trzyma Solta, który urodził się jako Powrócony.",
@@ -7575,7 +7575,7 @@
     },
     "0:344": {
       "type": "entries",
-      "name": "Sekretne drzwi",
+      "name": "Tajne Drzwi",
       "page": 191,
       "id": "344",
       "entries": [
@@ -7608,7 +7608,7 @@
         "Zasłonięta wodą i gruzem mozaika pokrywa podłogę między posągami. Tylko wielki wysiłek pozwoliłby odkryć starożytne dzieła sztuki. Jednakże każdy wyznawca Phenaxa, który wejdzie do pokoju, widzi wyraźnie mozaikę, na której kafelki przedstawiają monety wypadające z rozpadającej się czaszki.",
         {
           "type": "entries",
-          "name": "Sekretne drzwi",
+          "name": "Tajne Drzwi",
           "page": 192,
           "id": "348",
           "entries": [
@@ -7619,7 +7619,7 @@
     },
     "0:348": {
       "type": "entries",
-      "name": "Sekretne drzwi",
+      "name": "Tajne Drzwi",
       "page": 192,
       "id": "348",
       "entries": [
@@ -7840,7 +7840,7 @@
           "items": [
             "Jeśli Phenax zwerbował Varyasa do odkrycia jego sekretów, co jeszcze bóg mógłby powiedzieć mędrcowi?",
             "Jakie jeszcze sekrety może znać eidolon Varyasa? Być może wyrocznia, taka jak Khea, mogłaby wydobyć więcej?",
-            "Ktoś w zmowie z Powracającymi kazał zabić Varyasa. Kto to mógł być - agenci Odunosa, zwolennicy Erebosa, a może sam Tymaret, Król Morderstw? A jakie mogą być ich zamiary wobec partii?"
+            "Ktoś w zmowie z Powracającymi kazał zabić Varyasa. Kto to mógł być - agenci Odunosa, zwolennicy Erebosa, a może sam Tymaret, Król Morderstw? A jakie mogą być ich zamiary wobec drużyny?"
           ]
         }
       ]

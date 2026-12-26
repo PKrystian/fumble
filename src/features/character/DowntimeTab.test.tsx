@@ -104,7 +104,7 @@ describe('downtime projects', () => {
     mount([project()]);
     expect(screen.getByText('Days spent: 0 of 3')).toBeVisible();
     await user.click(screen.getByRole('button', { name: 'Spend days' }));
-    expect(screen.getByText('Plate Armor: 1 days spent.')).toBeVisible();
+    expect(screen.getByText('Plate Armor: 1 day spent.')).toBeVisible();
     expect(useCalendarStore.getState().day).toBe(defaultCalendar().day);
     await user.click(
       screen.getByRole('checkbox', {
@@ -183,6 +183,6 @@ describe('downtime projects', () => {
     await act(async () => {
       await user.click(screen.getByRole('button', { name: 'Spend days' }));
     });
-    expect(screen.getByText('Unnamed entry: 1 days spent.')).toBeVisible();
+    expect(screen.getByText('Unnamed entry: 1 day spent.')).toBeVisible();
   });
 });

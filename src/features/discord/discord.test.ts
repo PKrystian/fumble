@@ -234,7 +234,7 @@ describe('discord messages', () => {
         total: 15,
       },
     };
-    expect(rollMessage(entry, t, 'Ayla').embeds[0]).toEqual({
+    expect(rollMessage(entry, t, 'en', 'Ayla').embeds[0]).toEqual({
       title: 'discord.messages.roll Ayla: Stealth 15',
       description: '1d20+3\nmod +3 = 15\ndiscord.messages.mode.advantage',
       color: COLORS.roll,
@@ -243,10 +243,11 @@ describe('discord messages', () => {
       rollMessage(
         { id: 'r', outcome: { ...entry.outcome, mode: 'normal', calculation: '12 + 3' } },
         t,
+        'pl',
       ).embeds[0],
     ).toMatchObject({
-      title: 'discord.messages.roll 1d20+3 15',
-      description: '1d20+3\n12 + 3 = 15',
+      title: 'discord.messages.roll 1k20+3 15',
+      description: '1k20+3\n12 + 3 = 15',
     });
   });
 

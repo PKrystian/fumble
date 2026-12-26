@@ -5,12 +5,21 @@ import type {
   SpeciesEntry,
 } from '@/data/compendium/types';
 import type { CastingProfile } from '@/features/spellbook/casting';
-import { subclassKey } from '@/features/character/compendiumSync';
+import { classSpellSlugs, subclassKey } from '@/features/character/compendiumSync';
 import type { AbilityKey } from '@/features/character/model';
+import {
+  featSource,
+  resolveGains,
+  type GainContext,
+  type GainResult,
+  type GainSource,
+} from '@/features/character/gains';
+import { subclassGains } from '@/features/character/trainingRules';
 import type { CreatorData, Pair } from './data';
 import { FEAT_SLOTS, fixedFeatSpellSlugs, type FeatSlot } from './grants';
-import { grantSpells, speciesGrant } from './choices';
+import { ASI_FEAT, grantSpells, speciesGrant } from './choices';
 import {
+  abilitiesIn,
   CUSTOM_BACKGROUND,
   casting,
   customBuilder,
@@ -19,6 +28,8 @@ import {
   featIds,
   finalScores,
   issues,
+  languageRules,
+  proficientSkills,
   warnings,
   type CreatorDraft,
   type CreatorEntries,
@@ -35,9 +46,11 @@ export interface Resolved extends CreatorEntries {
   featPairs: Partial<Record<FeatSlot, Pair<FeatEntry>>>;
   feats: Partial<Record<FeatSlot, { name: string; fixed: string[] }>>;
   speciesSpells: string[];
+  classSpells: string[];
   bonusAbilities: AbilityKey[];
   scores: Record<AbilityKey, number | null>;
   profile: CastingProfile | null;
+  gains: GainResult;
   issues: Issue[];
   warnings: Warning[];
 }
@@ -48,7 +61,111 @@ export function repeatableFeat(pair: Pair<FeatEntry> | undefined): boolean {
   return Boolean(pair && REPEATABLE.test(JSON.stringify(pair.en.entries ?? [])));
 }
 
-export function resolve(data: CreatorData, draft: CreatorDraft): Resolved {
+export type GainNames = Pick<
+  GainContext,
+  'skillName' | 'abilityName' | 'variantName' | 'proficiencies' | 'locale' | 'visible'
+>;
+
+const PLAIN_NAMES: GainNames = {
+  skillName: (id) => id,
+  abilityName: (key) => key,
+  variantName: (name) => name,
+  proficiencies: '',
+  locale: 'en',
+  visible: () => true,
+};
+
+function draftGains(
+  data: CreatorData,
+  draft: CreatorDraft,
+  entries: CreatorEntries,
+  names: GainNames,
+  maxSpellLevel: number,
+  feats: Resolved['feats'],
+  speciesSpells: readonly string[],
+): GainResult {
+  const { cls, subclass } = entries;
+  const steps = subclassGains(subclass).filter((step) => (step.at ?? 1) <= draft.level);
+  const localSubclass =
+    subclass &&
+    data.classes.find((pair) => pair.id === draft.classId)?.local.subclasses[
+      cls!.subclasses.indexOf(subclass)
+    ];
+  const improvements = draft.improvements ?? [];
+  const sources: GainSource[] = [
+    ...(subclass && steps.length
+      ? [
+          {
+            id: 'subclass',
+            title: localSubclass?.name ?? subclass.name,
+            steps,
+            level: draft.level,
+            synced: true,
+          },
+        ]
+      : []),
+    ...improvements.flatMap((item, index) => {
+      if (!item.feat || item.feat === ASI_FEAT) return [];
+      return (
+        featSource(
+          data.builder.gains?.[item.feat],
+          `improvement-${index}`,
+          data.feats.get(item.feat)?.local.name ?? item.feat,
+          draft.level,
+          item.abilities[0],
+        ) ?? []
+      );
+    }),
+  ];
+  const itemName = (id: string) => data.items.get(id)?.name ?? '';
+  return resolveGains(sources, draft.gainPicks ?? {}, {
+    ...names,
+    data,
+    skills: proficientSkills(draft, entries),
+    expertise: draft.expertise ?? [],
+    classSkills: entries.builderClass?.skills?.from ?? null,
+    saves: abilitiesIn(cls?.savingThrows ?? ''),
+    languages: [...languageRules(draft, entries).granted, ...draft.languages]
+      .map((id) => data.languages.get(id) ?? id)
+      .join(', '),
+    tools: [
+      ...(draft.classTools ?? []),
+      ...Object.values(draft.toolPicks ?? {}),
+      ...Object.values(draft.featPicks ?? {}).flat(),
+    ]
+      .map(itemName)
+      .concat(
+        data.classes.find((pair) => pair.id === draft.classId)?.local.toolProficiencies ??
+          '',
+      )
+      .join(', '),
+    options: [...(draft.invocations ?? []), ...(draft.metamagic ?? [])],
+    feats: [
+      ...Object.values(featIds(draft, entries)),
+      ...improvements.map((item) => item.feat),
+    ],
+    spells: [
+      ...draft.cantrips,
+      ...draft.spells,
+      ...(draft.bookSpells ?? []),
+      ...(draft.schoolSpells ?? []),
+      ...(draft.arcana ?? []),
+      ...speciesSpells,
+      ...Object.values(feats).flatMap((feat) => feat.fixed),
+      ...Object.values(draft.featSpells ?? {}).flatMap((pick) => [
+        ...pick.cantrips,
+        ...pick.spells,
+      ]),
+    ],
+    maxSpellLevel,
+  });
+}
+
+export function resolve(
+  data: CreatorData,
+  draft: CreatorDraft,
+  names: GainNames = PLAIN_NAMES,
+): Resolved {
   const clsPair = data.classes.find((pair) => pair.id === draft.classId);
   const custom = draft.backgroundId === CUSTOM_BACKGROUND;
   const customData = draft.custom ?? emptyCustom();
@@ -78,7 +195,7 @@ export function resolve(data: CreatorData, draft: CreatorDraft): Resolved {
     builderData: data.builder,
   };
   const bonusAbilities = (entries.builderBackground?.abilities ?? []) as AbilityKey[];
-  const scores = finalScores(draft, bonusAbilities);
+  const scores = finalScores(draft, bonusAbilities, entries.cls);
   const profile = casting(entries, draft.level, scores);
   const featPair = data.originFeats.find((pair) => pair.id === draft.originFeat);
   const backgroundFeatId = entries.builderBackground?.feat;
@@ -113,6 +230,22 @@ export function resolve(data: CreatorData, draft: CreatorDraft): Resolved {
     feats.tome = { name: option?.local.name ?? ids.tome, fixed: [] };
   }
   const grant = speciesGrant(entries.builderSpecies, draft.lineage);
+  const speciesSpells = [
+    ...grantSpells(grant, draft.level),
+    ...(draft.speciesSpells ?? []),
+  ];
+  const gains = draftGains(
+    data,
+    draft,
+    entries,
+    names,
+    profile?.maxSpellLevel ?? 0,
+    feats,
+    speciesSpells,
+  );
+  entries.gainSkills = gains.skills;
+  const found = issues(draft, entries);
+  if (!gains.complete && !found.includes('features')) found.push('features');
   return {
     ...entries,
     clsPair,
@@ -122,11 +255,13 @@ export function resolve(data: CreatorData, draft: CreatorDraft): Resolved {
     backgroundFeatPair: custom ? customFeat : undefined,
     featPairs,
     feats,
-    speciesSpells: [...grantSpells(grant, draft.level), ...(draft.speciesSpells ?? [])],
+    speciesSpells,
+    classSpells: classSpellSlugs(entries.cls, entries.subclass, draft.level),
     bonusAbilities,
     scores,
     profile,
-    issues: issues(draft, entries),
+    gains,
+    issues: found,
     warnings: warnings(draft, entries, scores, profile, (id) =>
       repeatableFeat(data.originFeats.find((pair) => pair.id === id)),
     ),

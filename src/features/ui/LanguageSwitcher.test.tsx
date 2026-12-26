@@ -26,7 +26,7 @@ describe('LanguageSwitcher', () => {
 
   it('opens, keeps the current locale and navigates to another locale', async () => {
     renderSwitcher();
-    const trigger = screen.getByRole('button', { name: 'Change language' });
+    const trigger = screen.getByRole('button', { name: /^Change language/ });
     fireEvent.click(trigger);
     expect(screen.getByRole('listbox')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('option', { name: 'English' }));
@@ -40,7 +40,7 @@ describe('LanguageSwitcher', () => {
 
   it('closes from Escape and an outside click but not an inside click', () => {
     renderSwitcher(true);
-    const trigger = screen.getByRole('button', { name: 'Change language' });
+    const trigger = screen.getByRole('button', { name: /^Change language/ });
     expect(screen.queryByText('English')).not.toBeInTheDocument();
     fireEvent.click(trigger);
     fireEvent.click(screen.getByRole('listbox'));
@@ -57,7 +57,7 @@ describe('LanguageSwitcher', () => {
 
   it('supports keyboard navigation and selecting the other locale', async () => {
     renderSwitcher();
-    const trigger = screen.getByRole('button', { name: 'Change language' });
+    const trigger = screen.getByRole('button', { name: /^Change language/ });
 
     fireEvent.keyDown(trigger, { key: 'ArrowDown' });
     const english = screen.getByRole('option', { name: 'English' });

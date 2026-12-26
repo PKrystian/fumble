@@ -142,6 +142,7 @@ const STYLE_PLANS: Readonly<Record<EncounterStyle, Slot[]>> = {
 
 export interface EncounterCandidate<T> extends RandomMonsterCandidate<T> {
   kind?: string;
+  habitats?: readonly string[];
 }
 
 function baseKind(kind: string): string {
@@ -167,6 +168,7 @@ export function generateEncounter<T>(
   }
   const picks: GeneratedGroup<T>[] = [];
   let anchor = '';
+  let home: readonly string[] = [];
   let spent = 0;
   let carry = 0;
   for (const slot of STYLE_PLANS[style]) {
@@ -180,7 +182,10 @@ export function generateEncounter<T>(
       open.filter((candidate) => anchor && test(candidate.kind ?? ''));
     const exact = same((kind) => kind === anchor);
     const related = same((kind) => baseKind(kind) === baseKind(anchor));
-    const fits = exact.length ? exact : related.length ? related : open;
+    const neighbors = open.filter((candidate) =>
+      candidate.habitats?.some((habitat) => home.includes(habitat)),
+    );
+    const fits = [exact, related, neighbors].find((group) => group.length) ?? open;
     if (!fits.length) {
       carry = allowance;
       continue;
@@ -193,6 +198,7 @@ export function generateEncounter<T>(
     const count = Math.min(slot.max, Math.floor(allowance / choice.xp));
     picks.push({ item: choice.item, count, xp: choice.xp });
     if (!anchor) anchor = choice.kind ?? '';
+    if (!home.length) home = choice.habitats ?? [];
     spent += count * choice.xp;
     carry = allowance - count * choice.xp;
   }

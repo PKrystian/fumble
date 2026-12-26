@@ -117,7 +117,7 @@ export function ActionMenu({
         {children ?? (
           <>
             {label}
-            <ChevronDown size={14} aria-hidden="true" />
+            <ChevronDown size={16} aria-hidden="true" />
           </>
         )}
       </Button>

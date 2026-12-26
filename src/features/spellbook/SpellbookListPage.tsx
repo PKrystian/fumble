@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
-import { BookOpen, Copy, Plus, Trash2, Upload } from 'lucide-react';
+import { BookOpen, Copy, Plus, Trash2, Upload, RotateCcw, Undo2 } from 'lucide-react';
 import { normalizeSearchText } from '@/data/compendium/searchText';
+import { copyName } from '@/features/ui/copyName';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { Button, IconButton, SearchField } from '@/features/ui/primitives';
 import { buttonClass, panelClass } from '@/features/ui/styles';
@@ -69,7 +70,7 @@ export function SpellbookListPage() {
   const duplicate = (book: Spellbook) => {
     const id = useSpellbookStore
       .getState()
-      .duplicate(book.id, t('spellbook.list.copyName', { name: displayName(book) }));
+      .duplicate(book.id, copyName(displayName(book), books.map(displayName), t));
     if (!id) return;
     setMessage({
       text: t('spellbook.list.duplicated', { name: displayName(book) }),
@@ -82,23 +83,18 @@ export function SpellbookListPage() {
 
   return (
     <div className="page-shell">
-      <header className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-start sm:justify-between">
+      <header className="mb-6 flex flex-col gap-4 sm:mb-8 xl:flex-row xl:items-start xl:justify-between">
         <div className="min-w-0">
           <h1 className="page-title">{t('spellbook.title')}</h1>
           <p className="page-description">{t('spellbook.description')}</p>
         </div>
-        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-end">
-          <Link to="/data" className={buttonClass({ className: 'w-full sm:w-auto' })}>
-            <Upload size={16} aria-hidden="true" /> {t('spellbook.list.transfer')}
-          </Link>
-          <Button
-            className="order-first w-full sm:order-none sm:w-auto"
-            variant="primary"
-            disabled={blocked}
-            onClick={() => setCreating(true)}
-          >
+        <div className="header-actions xl:shrink-0 xl:justify-end">
+          <Button variant="primary" disabled={blocked} onClick={() => setCreating(true)}>
             <Plus size={16} aria-hidden="true" /> {t('spellbook.newBook')}
           </Button>
+          <Link to="/data" className={buttonClass()}>
+            <Upload size={16} aria-hidden="true" /> {t('spellbook.list.transfer')}
+          </Link>
         </div>
       </header>
 
@@ -112,7 +108,7 @@ export function SpellbookListPage() {
           <span>{message.text}</span>
           {message.undo && deleted && (
             <Button size="sm" onClick={undo}>
-              {t('spellbook.undo')}
+              <Undo2 size={16} aria-hidden="true" /> {t('spellbook.undo')}
             </Button>
           )}
         </div>
@@ -142,7 +138,7 @@ export function SpellbookListPage() {
             <div className="empty-state flex flex-col items-center gap-3">
               <p>{t('spellbook.list.noMatches')}</p>
               <Button size="sm" onClick={() => setQuery('')}>
-                {t('common.clearSearch')}
+                <RotateCcw size={16} aria-hidden="true" /> {t('common.clearSearch')}
               </Button>
             </div>
           ) : (
@@ -153,14 +149,13 @@ export function SpellbookListPage() {
                   <li key={book.id} className="min-w-0">
                     <article
                       className={panelClass(
-                        'flex h-full min-w-0 flex-col gap-3 p-4 transition-colors duration-150 hover:border-arcane-500 hover:bg-ink-800',
+                        'relative flex h-full min-w-0 flex-col gap-3 p-4 transition-colors duration-150 hover:border-arcane-500 hover:bg-ink-800',
                       )}
                     >
-                      <button
-                        type="button"
+                      <Link
+                        to={`/spellbooks/${book.id}`}
                         data-spellbook-open={book.id}
-                        onClick={() => navigate(`/spellbooks/${book.id}`)}
-                        className="flex min-w-0 items-start gap-3 rounded-lg text-left"
+                        className="flex min-w-0 items-start gap-3 rounded-lg text-left after:absolute after:inset-0 after:rounded-xl"
                       >
                         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-ink-700 bg-ink-950">
                           <BookOpen
@@ -186,8 +181,8 @@ export function SpellbookListPage() {
                             })}
                           </span>
                         </span>
-                      </button>
-                      <div className="mt-auto flex flex-wrap justify-end gap-1">
+                      </Link>
+                      <div className="relative z-10 mt-auto flex flex-wrap justify-end gap-1">
                         <IconButton
                           label={t('spellbook.list.duplicateLabel', { name })}
                           variant="ghost"
@@ -198,10 +193,9 @@ export function SpellbookListPage() {
                           <Copy size={16} aria-hidden="true" />
                         </IconButton>
                         <IconButton
+                          variant="remove"
                           label={t('spellbook.list.deleteLabel', { name })}
-                          variant="ghost"
                           size="sm"
-                          className="hover:text-red-300"
                           disabled={blocked}
                           onClick={() => void remove(book)}
                         >

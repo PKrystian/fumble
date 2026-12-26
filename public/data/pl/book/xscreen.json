@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "entries",
-          "name": "Okładka",
+          "name": "Osłona",
           "entries": [
             {
               "type": "image",
@@ -23,7 +23,7 @@
         },
         {
           "type": "entries",
-          "name": "Warunki",
+          "name": "Stany",
           "entries": [
             {
               "type": "statblock",
@@ -65,7 +65,7 @@
               "type": "statblock",
               "tag": "condition",
               "source": "XPHB",
-              "name": "Niezdolny"
+              "name": "Bezradny"
             },
             {
               "type": "statblock",
@@ -113,7 +113,7 @@
               "type": "statblock",
               "tag": "condition",
               "source": "XPHB",
-              "name": "Nieświadomy"
+              "name": "Nieprzytomny"
             }
           ],
           "id": "002"
@@ -220,11 +220,11 @@
               "rows": [
                 [
                   "{@action Attack|XPHB}",
-                  "Atak bronią lub {@variantrule Unarmed Strike|XPHB}."
+                  "Atak bronią lub {@variantrule Unarmed Strike|XPHB|atakiem bez broni}."
                 ],
                 [
                   "{@action Dash|XPHB}",
-                  "Przez resztę tury zapewnij sobie dodatkowy ruch równy twojemu {@variantrule Speed|XPHB}."
+                  "Przez resztę tury zapewnij sobie dodatkowy ruch równy twojej {@variantrule Speed|XPHB|szybkości}."
                 ],
                 [
                   "{@action Disengage|XPHB}",
@@ -232,7 +232,7 @@
                 ],
                 [
                   "{@action Dodge|XPHB}",
-                  "Do początku twojej następnej tury możesz wykonać rzuty ataku przeciwko tobie {@variantrule Disadvantage|XPHB} i wykonujesz rzuty obronne na Zręczność {@variantrule Advantage|XPHB}. Tracisz tę korzyść, jeśli posiadasz {@condition Incapacitated|XPHB} stan lub jeśli twój {@variantrule Speed|XPHB} wynosi 0."
+                  "Do początku twojej następnej tury możesz wykonać rzuty ataku przeciwko tobie {@variantrule Disadvantage|XPHB} i wykonujesz rzuty obronne na Zręczność {@variantrule Advantage|XPHB}. Tracisz tę korzyść, jeśli posiadasz {@condition Incapacitated|XPHB} stan lub jeśli twoja {@variantrule Speed|XPHB|szybkość} wynosi 0."
                 ],
                 [
                   "{@action Help|XPHB}",
@@ -292,7 +292,7 @@
               "type": "statblock",
               "tag": "status",
               "source": "XPHB",
-              "name": "Stężenie"
+              "name": "Koncentracja"
             },
             {
               "type": "table",
@@ -387,7 +387,7 @@
             },
             {
               "type": "entries",
-              "name": "rzuty przeciw śmierci",
+              "name": "Rzuty przeciw śmierci",
               "entries": [
                 "Kiedy zaczynasz swoją turę z 0 PW, rzuć {@dice 1d20} i odniesiesz sukces na 10+.",
                 {
@@ -424,7 +424,7 @@
                     }
                   ]
                 },
-                "Jeśli otrzymasz obrażenia przy 0 PW, liczy się to jako nieudane {@variantrule Death Saving Throw|XPHB|rzut przeciw śmierci} lub dwie awarie, jeśli uszkodzenie wynika z {@variantrule Critical Hit|XPHB}."
+                "Jeśli otrzymasz obrażenia przy 0 PW, liczy się to jako nieudane {@variantrule Death Saving Throw|XPHB|rzut przeciw śmierci} lub dwie awarie, jeśli uszkodzenie wynika z {@variantrule Critical Hit|XPHB|trafienia krytycznego}."
               ],
               "data": {
                 "variantRuleInclude": {
@@ -495,7 +495,7 @@
               ],
               "rows": [
                 [
-                  "Mały (butelka, zamek)",
+                  "Malutki (butelka, zamek)",
                   "2 ({@dice 1d4})",
                   "5 ({@dice 2d4})"
                 ],
@@ -788,7 +788,7 @@
               "rows": [
                 [
                   "{@variantrule Lightly Obscured|XPHB}",
-                  "Stworzenia mają {@variantrule Disadvantage|XPHB} o Mądrości ({@skill Perception|XPHB}) testy polegające na wzroku",
+                  "Stworzenia mają {@variantrule Disadvantage|XPHB|utrudnienie} o Mądrości ({@skill Perception|XPHB}) testy polegające na wzroku",
                   "{@variantrule Dim Light|XPHB}, niejednolita mgła, umiarkowane liście"
                 ],
                 [
@@ -972,7 +972,7 @@
               ],
               "footnotes": [
                 "*Do utrzymania szybkiego tempa w terenie arktycznym niezbędny jest odpowiedni sprzęt (np. narty).",
-                "† Szybkość przemieszczania się postaci na wodzie zależy od pojazdu, który je przewoży."
+                "† Szybkość przemieszczania się postaci na wodzie zależy od pojazdu, który je przewozi."
               ],
               "data": {
                 "genTables": {
@@ -982,7 +982,7 @@
             },
             {
               "type": "table",
-              "caption": "Okładka",
+              "caption": "Osłona",
               "colLabels": [
                 "Stopień okładki",
                 "Korzyści dla celu"

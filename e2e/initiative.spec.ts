@@ -174,7 +174,7 @@ test('initiative backups recover from a quota failure, conflict, and an unreadab
   await expect(hp).toBeEnabled();
 
   await page.goto('/data/');
-  const restoreTool = 'Initiative: restore from a file';
+  const restoreTool = 'Restore from file: Initiative';
   await chooseToolBackup(page, restoreTool, {
     name: 'invalid.json',
     mimeType: 'application/json',
@@ -230,3 +230,38 @@ test('Bestiary previews missing stats and protects an unreadable initiative', as
   ).toBeVisible();
   await expect(page.getByRole('button', { name: 'Start combat' })).toBeDisabled();
 });
+
+for (const width of [360, 390]) {
+  test('names in the queue stay in one line at ' + width + 'px', async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.addInitScript(
+      ({ key, combatants }) =>
+        localStorage.setItem(
+          key,
+          JSON.stringify({ version: 2, state: { combatants, round: 1, turnId: 'owl' } }),
+        ),
+      {
+        key,
+        combatants: [
+          combatant('owl', 'Sowoniedźwiedź', 18),
+          combatant('guard', 'Strażnik miejski 3', 12),
+        ],
+      },
+    );
+    await page.goto('/pl/dm/initiative/');
+    const main = page.getByRole('main');
+    for (const name of ['Sowoniedźwiedź', 'Strażnik miejski 3']) {
+      const heading = main.getByRole('heading', { name, exact: true });
+      await expect(heading).toBeVisible();
+      expect(
+        await heading.evaluate((element) => {
+          const line = parseFloat(getComputedStyle(element).lineHeight);
+          return element.getBoundingClientRect().height < line * 1.6;
+        }),
+      ).toBe(true);
+    }
+    expect(
+      await main.evaluate((element) => element.scrollWidth <= element.clientWidth + 1),
+    ).toBe(true);
+  });
+}

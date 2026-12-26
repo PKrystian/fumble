@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
@@ -8,8 +8,10 @@ import { BattleMapPage } from './BattleMapPage';
 import { BattleMapPlayerScreen } from './BattleMapPlayerScreen';
 import { useBattleMapStore } from './store';
 
-const image = vi.hoisted(() => ({ error: '' }));
+const image = vi.hoisted(() => ({ error: '', aspect: 2 }));
 vi.mock('./image', () => ({
+  imageAspect: () =>
+    image.aspect ? Promise.resolve(image.aspect) : Promise.reject(new Error('read')),
   loadMapImage: () =>
     image.error
       ? Promise.reject(new Error(image.error))
@@ -102,7 +104,7 @@ describe('battle map', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Added Barrel.');
     expect(name).toHaveValue('');
 
-    const mira = within(map()).getByRole('button', { name: 'Mira, column 1, row 1' });
+    const mira = within(map()).getByRole('button', { name: 'Mira, column 1, row 1, M' });
     expect(within(map()).getByRole('button', { name: /^Ogre/ })).toHaveAttribute(
       'opacity',
       '0.45',
@@ -119,7 +121,7 @@ describe('battle map', () => {
     });
     expect(state().tokens[0]).toMatchObject({ x: 1, y: 1 });
     expect(screen.getByRole('button', { name: 'Mira', pressed: true })).toBeVisible();
-    expect(screen.getByText('90 ft')).toBeVisible();
+    expect(screen.getByText('60 ft')).toBeVisible();
 
     fireEvent.change(screen.getByRole('combobox', { name: 'Size of Mira' }), {
       target: { value: '2' },
@@ -337,7 +339,7 @@ describe('battle map', () => {
     expect(screen.getByRole('heading', { name: 'Battle Map for players' })).toBeVisible();
     expect(screen.getByText('Round 2, turn: Mira')).toBeVisible();
     expect(
-      within(map()).getByRole('img', { name: 'Mira, column 1, row 1' }),
+      within(map()).getByRole('img', { name: 'Mira, column 1, row 1, M' }),
     ).toBeInTheDocument();
     expect(within(map()).queryByRole('img', { name: /Ogre/ })).toBeNull();
     expect(screen.getByRole('link', { name: 'Back to the Battle Map' })).toBeVisible();
@@ -350,7 +352,7 @@ describe('battle map', () => {
       window.dispatchEvent(new StorageEvent('storage', { key: INITIATIVE_KEY }));
     });
     expect(
-      within(map()).getByRole('img', { name: 'Mira, column 1, row 1' }),
+      within(map()).getByRole('img', { name: 'Mira, column 1, row 1, M' }),
     ).toBeInTheDocument();
   });
 
@@ -458,6 +460,142 @@ describe('battle map', () => {
     });
     expect(screen.getByRole('status')).toHaveTextContent('The map uses squares.');
     expect(state().tokens[0]).toMatchObject({ x: 3, y: 1 });
+  });
+
+  it('works without a grid', async () => {
+    const user = userEvent.setup();
+    mount();
+    state().addToken({
+      name: 'Wolf',
+      size: 1,
+      color: 'gray',
+      combatantId: null,
+      hidden: false,
+      x: 2,
+      y: 2,
+    });
+    await act(async () => undefined);
+    const point = (x: number, y: number) => ({
+      clientX: x * 40,
+      clientY: y * 40,
+      pointerId: 1,
+    });
+    const grid = screen.getByRole('combobox', { name: 'Grid' });
+    fireEvent.change(grid, { target: { value: 'none' } });
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'The map has no grid. Tokens can stand anywhere.',
+    );
+    expect(screen.queryByRole('button', { name: 'Set scale' })).toBeNull();
+    const board = map();
+    expect(board.querySelectorAll('rect[fill^="url"]')).toHaveLength(0);
+    fireEvent.pointerDown(board, point(9, 9));
+    fireEvent.pointerUp(board);
+    fireEvent.pointerDown(board, point(2.5, 2.5));
+    fireEvent.pointerMove(board, point(4.25, 5));
+    fireEvent.pointerUp(board);
+    expect(state().tokens[0]).toMatchObject({ x: 3.75, y: 4.5 });
+    const wolf = within(board).getByRole('button', { name: 'Wolf, column 5, row 6, W' });
+    fireEvent.keyDown(wolf, { key: 'ArrowRight' });
+    fireEvent.keyDown(wolf, { key: 'ArrowUp', shiftKey: true });
+    expect(state().tokens[0]).toMatchObject({ x: 4, y: 3.5 });
+
+    await user.click(screen.getByRole('button', { name: 'Measure' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Drag between two points');
+    fireEvent.pointerDown(board, point(0, 0));
+    fireEvent.pointerMove(board, point(3, 4));
+    fireEvent.pointerUp(board);
+    expect(screen.getByRole('status')).toHaveTextContent(/^Distance: 25 ft$/);
+
+    await user.click(screen.getByRole('checkbox', { name: 'Fog of war for players' }));
+    await user.click(screen.getByRole('button', { name: 'Reveal' }));
+    fireEvent.pointerDown(board, point(0.5, 0.5));
+    fireEvent.pointerMove(board, point(1.5, 0.5));
+    fireEvent.pointerUp(board);
+    expect(state().revealed).toEqual(['0-1']);
+
+    await user.click(screen.getByText('Map settings'));
+    expect(screen.getByText(/More columns make the tokens smaller/)).toBeVisible();
+    await user.click(screen.getByRole('button', { name: 'Apply size' }));
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'The map is 20 spaces wide and 15 high.',
+    );
+    fireEvent.change(grid, { target: { value: 'square' } });
+    expect(state().tokens[0]).toMatchObject({ x: 4, y: 4 });
+  });
+
+  it('matches the scale to the spaces drawn on the map', async () => {
+    const user = userEvent.setup();
+    mount();
+    await user.click(screen.getByText('Map settings'));
+    const upload = () =>
+      user.upload(
+        screen.getByLabelText('Background image'),
+        new File(['x'], 'map.png', { type: 'image/png' }),
+      );
+    await upload();
+    expect(state()).toMatchObject({ columns: 20, rows: 15 });
+    fireEvent.change(screen.getByRole('combobox', { name: 'Grid' }), {
+      target: { value: 'none' },
+    });
+    await waitFor(() => expect(state()).toMatchObject({ columns: 20, rows: 10 }));
+    expect(screen.getByRole('textbox', { name: 'Rows' })).toHaveValue('10');
+    expect(screen.getByText(/The image keeps its proportions/)).toBeVisible();
+    const board = map();
+    expect(board.querySelector('image')).toHaveAttribute(
+      'preserveAspectRatio',
+      'xMinYMin meet',
+    );
+    vi.spyOn(SVGSVGElement.prototype, 'getBoundingClientRect').mockReturnValue({
+      left: 0,
+      top: 0,
+      width: 800,
+      height: 400,
+    } as DOMRect);
+    const draw = async (length: number) => {
+      await user.click(screen.getByRole('button', { name: 'Set scale' }));
+      fireEvent.pointerDown(board, { clientX: 0, clientY: 0, pointerId: 1 });
+      fireEvent.pointerMove(board, { clientX: length, clientY: 0, pointerId: 1 });
+    };
+    await draw(4);
+    expect(within(board).getByText('1 space')).toBeInTheDocument();
+    fireEvent.pointerUp(board);
+    expect(screen.getByRole('status')).toHaveTextContent('The line is too short.');
+    fireEvent.change(screen.getByRole('combobox', { name: 'Line length' }), {
+      target: { value: '5' },
+    });
+    await draw(100);
+    fireEvent.pointerUp(board);
+    await waitFor(() => expect(state()).toMatchObject({ columns: 40, rows: 20 }));
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'The map is 40 spaces wide and 20 high.',
+    );
+    expect(screen.getByRole('button', { name: 'Move', pressed: true })).toBeVisible();
+    await draw(40);
+    fireEvent.pointerUp(board);
+    await waitFor(() => expect(state()).toMatchObject({ columns: 60, rows: 30 }));
+    expect(screen.getByRole('status')).toHaveTextContent(/outside the limits/);
+    image.aspect = 0;
+    await draw(400);
+    fireEvent.pointerUp(board);
+    await waitFor(() =>
+      expect(screen.getByRole('status')).toHaveTextContent('could not be read'),
+    );
+    await upload();
+    fireEvent.change(screen.getByRole('combobox', { name: 'Grid' }), {
+      target: { value: 'square' },
+    });
+    fireEvent.change(screen.getByRole('combobox', { name: 'Grid' }), {
+      target: { value: 'none' },
+    });
+    await act(async () => undefined);
+    expect(state()).toMatchObject({ columns: 60, rows: 30 });
+    image.aspect = 1;
+    await upload();
+    await waitFor(() => expect(state()).toMatchObject({ columns: 60, rows: 60 }));
+    image.aspect = 2;
+    await user.click(screen.getByRole('button', { name: 'Set scale' }));
+    await user.click(screen.getByRole('button', { name: 'Remove background' }));
+    expect(screen.getByRole('button', { name: 'Move', pressed: true })).toBeVisible();
   });
 
   it('draws hex fog for the players', () => {

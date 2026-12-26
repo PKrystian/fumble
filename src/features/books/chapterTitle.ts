@@ -1,3 +1,4 @@
+import { stripMarkup } from '../../data/transform/util';
 import type { Locale } from '@/i18n/locales';
 
 interface ChapterTitleOverride {
@@ -35,7 +36,7 @@ export function bookChapterTitle(
     !Array.isArray(chapter) &&
     typeof (chapter as { name?: unknown }).name === 'string'
   ) {
-    return (chapter as { name: string }).name;
+    return stripMarkup((chapter as { name: string }).name);
   }
   return fallback;
 }

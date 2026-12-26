@@ -61,7 +61,7 @@ export function priceInGp(value: string | undefined): number | null {
 }
 
 export function nonmagicalPlan(price: number): CraftPlan {
-  return { days: Math.max(1, Math.ceil(price / 10)), cost: Math.floor(price / 2) };
+  return { days: Math.max(1, Math.ceil(price / 10)), cost: Math.round(price * 50) / 100 };
 }
 
 export function magicItemPlan(rarity: Rarity, consumable: boolean): CraftPlan {
@@ -99,7 +99,7 @@ export function rarityOf(text: string | undefined): Rarity | null {
 const CATEGORY_PATTERNS: [RegExp, MagicCategory][] = [
   [/armor|shield|zbroja|tarcza/i, 'armor'],
   [/potion|mikstura|eliksir/i, 'potion'],
-  [/ring|pierścień/i, 'ring'],
+  [/\bring\b|pierścień/i, 'ring'],
   [/\brod\b|berło|pręt/i, 'rod'],
   [/scroll|zwój/i, 'scroll'],
   [/staff|kostur/i, 'staff'],
@@ -107,12 +107,50 @@ const CATEGORY_PATTERNS: [RegExp, MagicCategory][] = [
   [/weapon|ammunition|broń|amunicja/i, 'weapon'],
 ];
 
-export function categoryOf(type: string | undefined): MagicCategory {
+interface ItemVariant {
+  requires?: unknown;
+}
+
+function variantBase(
+  variant: ItemVariant | undefined,
+): 'armor' | 'ammunition' | 'weapon' | null {
+  const requires = Array.isArray(variant?.requires)
+    ? (variant.requires as Record<string, unknown>[])
+    : [];
+  const every = (test: (rule: Record<string, unknown>) => boolean) =>
+    requires.length > 0 && requires.every(test);
+  const type = (rule: Record<string, unknown>) => String(rule.type ?? '').split('|')[0]!;
+  if (every((rule) => type(rule) === 'SCF')) return null;
+  if (
+    every(
+      (rule) =>
+        rule.armor === true ||
+        ['LA', 'MA', 'HA', 'S'].includes(type(rule)) ||
+        /armor|plate|chain|mail|shield/i.test(String(rule.name ?? '')),
+    )
+  )
+    return 'armor';
+  if (
+    every((rule) => ['A', 'AF'].includes(type(rule)) || Boolean(rule.arrow ?? rule.bolt))
+  )
+    return 'ammunition';
+  return requires.length ? 'weapon' : null;
+}
+
+export function categoryOf(
+  type: string | undefined,
+  variant?: ItemVariant,
+): MagicCategory {
+  const base = variantBase(variant);
+  if (base) return base === 'armor' ? 'armor' : 'weapon';
   return (
     CATEGORY_PATTERNS.find(([pattern]) => pattern.test(type ?? ''))?.[1] ?? 'wondrous'
   );
 }
 
-export function isConsumable(type: string | undefined): boolean {
-  return /potion|scroll|ammunition|mikstura|eliksir|zwój|amunicja/i.test(type ?? '');
+export function isConsumable(type: string | undefined, variant?: ItemVariant): boolean {
+  return (
+    variantBase(variant) === 'ammunition' ||
+    /potion|scroll|ammunition|mikstura|eliksir|zwój|amunicja/i.test(type ?? '')
+  );
 }

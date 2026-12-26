@@ -455,6 +455,19 @@ describe('dm screen page', () => {
     expect(useInitiativeStore.getState().turnId).toBe('a');
     fireEvent.click(screen.getByRole('button', { name: /Previous/ }));
     expect(useInitiativeStore.getState().turnId).toBe('b');
+    act(() =>
+      useInitiativeStore.setState((state) => ({
+        round: 0,
+        turnId: null,
+        combatants: state.combatants.map((row) =>
+          row.id === 'a' ? { ...row, hpCurrent: 0, hidden: true } : row,
+        ),
+      })),
+    );
+    expect(screen.queryByText('Round 1')).toBeNull();
+    expect(screen.getByRole('button', { name: /Previous/ })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /Start/ })).toBeEnabled();
+    expect(screen.getByText('Goblin')).toHaveClass('line-through');
     act(() => useInitiativeStore.setState({ status: 'unreadable' }));
     expect(screen.getByText(/needs attention/)).toBeInTheDocument();
   });
@@ -480,18 +493,18 @@ describe('dm screen page', () => {
         order: [mira.id, 'missing', tor.id, npc.id],
       }),
     );
-    const rows = screen.getAllByRole('row');
-    expect(rows).toHaveLength(3);
-    expect(within(rows[1]!).getByRole('link', { name: 'Mira' })).toHaveAttribute(
+    const rows = screen.getAllByRole('listitem');
+    expect(rows).toHaveLength(2);
+    expect(within(rows[0]!).getByRole('link', { name: 'Mira' })).toHaveAttribute(
       'href',
       `/character/${mira.id}/`,
     );
-    expect(rows[1]).toHaveTextContent('20/30 +5');
-    expect(rows[1]).toHaveTextContent('Prone, Exhaustion 1, Bane');
-    expect(rows[1]).toHaveTextContent('Concentrating: Bless');
-    expect(rows[2]).not.toHaveTextContent('Concentrating');
-    expect(rows[2]).toHaveTextContent('Unnamed');
-    expect(rows[2]).toHaveTextContent('9/12');
+    expect(rows[0]).toHaveTextContent('20/30 +5');
+    expect(rows[0]).toHaveTextContent('Prone, Exhaustion 1, Bane');
+    expect(rows[0]).toHaveTextContent('Concentrating: Bless');
+    expect(rows[1]).not.toHaveTextContent('Concentrating');
+    expect(rows[1]).toHaveTextContent('Unnamed');
+    expect(rows[1]).toHaveTextContent('9/12');
     expect(screen.queryByText('Villain')).toBeNull();
   });
 
@@ -572,6 +585,12 @@ describe('dm screen page', () => {
     );
     fireEvent.click(screen.getByRole('button', { name: 'Blinded' }));
     expect(screen.queryByRole('link', { name: 'Open in the compendium' })).toBeNull();
+  });
+
+  it('leaves diseases out of the Polish condition list', async () => {
+    const names = (await loadConditions('pl')).map((item) => item.name);
+    expect(names).toContain('Oślepiony');
+    expect(names).not.toContain('Chichocząca Gorączka');
   });
 
   it('pins and unpins compendium entries', async () => {

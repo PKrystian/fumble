@@ -57,7 +57,7 @@ export function ChangelogPage({ source = markdown }: { source?: string }) {
                   timeZone: 'UTC',
                 }).format(new Date(release.date))}
               </time>
-              <ul>
+              <ul className="ml-5 list-disc space-y-2">
                 {release.notes.map((note, index) => (
                   <li key={index}>
                     {note.split(/(`[^`]+`)/g).map((part, index) => (

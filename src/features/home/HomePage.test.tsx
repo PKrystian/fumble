@@ -101,7 +101,7 @@ describe('HomePage', () => {
       ),
     );
     expect(description()).toBe(
-      'Darmowe narzędzia D&D 2024 bez logowania: karta i kreator postaci, kompendium zaklęć i potworów, kości, inicjatywa, kreator spotkań i mapa bitwy.',
+      'Darmowe narzędzia D&D 2024 bez logowania: karta i kreator postaci, kompendium zaklęć i potworów, kości, inicjatywa, kreator starć i mapa bitwy.',
     );
     expect(screen.getByRole('heading', { level: 1, name: 'Fumble' })).toBeVisible();
   });
@@ -113,7 +113,7 @@ describe('HomePage', () => {
     const start = screen.getByRole('region', { name: 'Start here' });
     expect(
       within(start).getByRole('link', { name: 'Create a character' }),
-    ).toHaveAttribute('href', '/character/');
+    ).toHaveAttribute('href', '/character/new/');
     expect(
       within(start).getByRole('link', { name: 'Browse the compendium' }),
     ).toHaveAttribute('href', '/compendium/');
@@ -139,7 +139,7 @@ describe('HomePage', () => {
     expect(mocks.loadBookTitle).not.toHaveBeenCalled();
     expect(screen.queryByRole('complementary')).toBeNull();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Search' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Search/ }));
     expect(screen.getByText('Search spells, monsters, and tools')).toBeVisible();
     expect(useSearchStore.getState().open).toBe(true);
   });

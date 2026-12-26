@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { Button, Select, TextInput } from '@/features/ui/primitives';
+import { useDialogDraft } from '@/features/ui/discardGuard';
 import { useT } from '@/i18n/useT';
 import { categoryName } from './catalog';
 import { parseYouTubeSource, sourceUrl, type YouTubeSource } from './youtube';
@@ -26,6 +27,7 @@ export function TrackForm({
   const [url, setUrl] = useState(track ? sourceUrl(track) : '');
   const [selected, setSelected] = useState<string | null>(null);
   const [invalid, setInvalid] = useState(false);
+  useDialogDraft([name, url, selected]);
   const source = parseYouTubeSource(url);
   return (
     <form
@@ -51,7 +53,7 @@ export function TrackForm({
         setInvalid(false);
       }}
     >
-      <div className="grid min-w-0 gap-3 md:grid-cols-2">
+      <div className="grid min-w-0 gap-3 grid-cols-1 md:grid-cols-2">
         <label className="min-w-0">
           <span className="field-label">{t('soundboard.name')}</span>
           <TextInput
@@ -105,11 +107,11 @@ export function TrackForm({
           {t('soundboard.invalidLink')}
         </p>
       )}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap justify-end gap-2">
+        {onCancel && <Button onClick={onCancel}>{t('common.cancel')}</Button>}
         <Button type="submit" variant="primary">
           {t(track ? 'common.save' : 'soundboard.add')}
         </Button>
-        {onCancel && <Button onClick={onCancel}>{t('common.cancel')}</Button>}
       </div>
     </form>
   );

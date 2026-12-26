@@ -1,4 +1,6 @@
-import { UserRoundPlus } from 'lucide-react';
+import { ArrowLeft, UserRoundPlus } from 'lucide-react';
+import { useMemo } from 'react';
+import { premadeSheet } from './premadeSheet';
 import { useParams } from 'react-router-dom';
 import {
   ABILITY_KEYS,
@@ -49,6 +51,7 @@ function PremadeDetail({ item }: { item: Premade }) {
   });
   useSeo(`${heading} - D&D 2024`, t(`guides.premades.items.${item.id}.seoDescription`));
   const scores = premadeScores(item);
+  const sheet = useMemo(() => (data ? premadeSheet(data, item) : null), [data, item]);
   const spellName = (id: string) =>
     data?.spells.find((spell) => spell.id === id)?.name ?? spellLabel(id);
   const spellGroups = [
@@ -65,14 +68,14 @@ function PremadeDetail({ item }: { item: Premade }) {
       }))
     )
       return;
-    useCreatorStore.getState().edit(premadeDraft(item, item.name));
+    useCreatorStore.getState().replace(premadeDraft(item, item.name));
     navigate('/character/new');
   };
 
   return (
     <article className="page-shell page-shell-reading">
       <Link to="/premade-characters" className="back-link">
-        {t('guides.premades.back')}
+        <ArrowLeft size={16} aria-hidden="true" /> {t('guides.premades.back')}
       </Link>
       <header>
         <h1 className="page-title">{heading}</h1>
@@ -121,6 +124,33 @@ function PremadeDetail({ item }: { item: Premade }) {
           </dl>
         </section>
 
+        {sheet && (
+          <section aria-labelledby="premade-combat">
+            <h2 id="premade-combat" className="section-title text-ink-100">
+              {t('guides.premades.combat')}
+            </h2>
+            <dl className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {[
+                ['character.sheet.statusAc', sheet.armorClass],
+                ['guides.premades.hitPoints', sheet.hitPoints],
+              ].map(([label, value]) => (
+                <div key={label} className={panelClass('p-2 text-center')}>
+                  <dt className="text-xs text-ink-400">{t(String(label))}</dt>
+                  <dd className="text-lg font-semibold text-ink-50">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            {sheet.feat && (
+              <p className="mt-3 leading-7 text-ink-300">
+                {t('guides.premades.feat')}{' '}
+                <Link to={`/compendium/feats/${sheet.feat.id}`} className="document-link">
+                  {sheet.feat.name}
+                </Link>
+              </p>
+            )}
+          </section>
+        )}
+
         <section aria-labelledby="premade-skills">
           <h2 id="premade-skills" className="section-title text-ink-100">
             {t('guides.premades.skills')}
@@ -131,6 +161,22 @@ function PremadeDetail({ item }: { item: Premade }) {
               .join(', ')}
           </p>
         </section>
+
+        {sheet && (
+          <section aria-labelledby="premade-equipment">
+            <h2 id="premade-equipment" className="section-title text-ink-100">
+              {t('guides.premades.equipment')}
+            </h2>
+            <p className="mt-3 leading-7 text-ink-300">
+              {[
+                ...sheet.items.map(({ name, quantity }) =>
+                  quantity > 1 ? `${name} (${quantity})` : name,
+                ),
+                ...(sheet.gold ? [t('guides.premades.gold', { gold: sheet.gold })] : []),
+              ].join(', ')}
+            </p>
+          </section>
+        )}
 
         {spellGroups.map((group) => (
           <section key={group.key} aria-labelledby={`premade-${group.key}`}>

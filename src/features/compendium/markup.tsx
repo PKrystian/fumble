@@ -1,9 +1,12 @@
+import { proseDice } from '@/features/dice/diceText';
 import { Fragment, type ReactNode } from 'react';
 import { parseExpression } from '@/features/dice/engine';
 import { RollableDice } from '@/features/dice/RollableDice';
 import { RechargeRoll } from '@/features/dice/RechargeRoll';
 import { DEFAULT_LOCALE, type Locale } from '@/i18n/locales';
 import { translate } from '@/i18n/useT';
+import { stripMarkup } from '@/data/transform/util';
+import { polishNumbers } from '@/data/compendium/localizeValue';
 import { localizeFormula } from './formula';
 import { ReferenceLink } from './ReferenceLink';
 import { bookAnchorHash } from '@/features/books/readerAnchor';
@@ -80,12 +83,12 @@ const ATTACK_TYPES: Record<Locale, Record<string, string>> = {
     mw: 'Atak Bronią do Walki Wręcz:',
     rw: 'Atak Bronią Dystansową:',
     'mw,rw': 'Atak Bronią do Walki Wręcz lub Dystansową:',
-    ms: 'Atak Zaklęciem w Zwarciu:',
+    ms: 'Atak Zaklęciem Wręcz:',
     rs: 'Atak Zaklęciem na Dystans:',
-    'ms,rs': 'Atak Zaklęciem w Zwarciu lub na Dystans:',
-    m: 'Rzut na Atak w Zwarciu:',
+    'ms,rs': 'Atak Zaklęciem Wręcz lub na Dystans:',
+    m: 'Rzut na Atak Wręcz:',
     r: 'Rzut na Atak Dystansowy:',
-    'm,r': 'Rzut na Atak w Zwarciu lub Dystansowy:',
+    'm,r': 'Rzut na Atak Wręcz lub Dystansowy:',
   },
 };
 
@@ -324,6 +327,7 @@ const POLISH_REFERENCE_LABELS: Record<string, string> = {
 };
 
 const POLISH_LORE_LABELS: Record<string, string> = {
+  'the village of barovia': 'Wioska Barovia',
   'adventure and sidekick ideas!': 'Pomysły na Przygody i Pomocników!',
   'aid from phandalin': 'Pomoc z Phandalin',
   'an elf from lorwyn': 'Elf z Lorwyn',
@@ -586,7 +590,6 @@ const POLISH_CREATURE_LABELS: Record<string, string> = {
 };
 
 const POLISH_TITLE_WORDS: Record<string, string> = {
-  a: '',
   academy: 'Akademia',
   acid: 'Kwasowy',
   adult: 'Dorosły',
@@ -596,7 +599,6 @@ const POLISH_TITLE_WORDS: Record<string, string> = {
   abyssal: 'Otchłani',
   additional: 'Dodatkowe',
   ammunition: 'Amunicja',
-  and: 'i',
   ancient: 'Starożytny',
   armor: 'Zbroja',
   amethyst: 'Ametystowy',
@@ -638,11 +640,9 @@ const POLISH_TITLE_WORDS: Record<string, string> = {
   darkening: 'Mrocznienie',
   dark: 'Ciemny',
   darkness: 'Ciemność',
-  dalelands: 'Krainy Dolin',
   dangerous: 'Niebezpieczne',
   deep: 'Głębinowy',
   desert: 'Pustynia',
-  drow: 'Drowów',
   dungeon: 'Loch',
   drowned: 'Zatopione',
   dwarf: 'Krasnolud',
@@ -701,7 +701,6 @@ const POLISH_TITLE_WORDS: Record<string, string> = {
   inner: 'Wewnętrzne',
   identifiers: 'Identyfikatory',
   ideals: 'Ideały',
-  in: 'w',
   infinite: 'Nieskończone',
   island: 'Wyspa',
   islands: 'Wyspy',
@@ -730,9 +729,6 @@ const POLISH_TITLE_WORDS: Record<string, string> = {
   npc: 'BN',
   npcs: 'BN-y',
   north: 'Północ',
-  of: '',
-  on: 'na',
-  orrery: 'Planetarium',
   outer: 'Zewnętrzne',
   part: 'Część',
   path: 'Ścieżka',
@@ -794,7 +790,6 @@ const POLISH_TITLE_WORDS: Record<string, string> = {
   tavern: 'Karczma',
   temple: 'Świątynia',
   theros: 'Theros',
-  the: '',
   thunder: 'Grom',
   time: 'Czas',
   tomb: 'Grobowiec',
@@ -806,7 +801,6 @@ const POLISH_TITLE_WORDS: Record<string, string> = {
   trouble: 'Kłopoty',
   trickster: 'Oszust',
   through: 'Przez',
-  to: 'do',
   traffickers: 'Handlarze',
   transformation: 'Przemiana',
   village: 'Wioska',
@@ -836,7 +830,6 @@ const POLISH_TITLE_WORDS: Record<string, string> = {
   upper: 'Górny',
   war: 'Wojna',
   warhosts: 'Hufce Wojenne',
-  waterdeep: 'Wrota Wody',
   wayward: 'Zabłąkane',
   when: 'Gdy',
   weapon: 'Broń',
@@ -922,8 +915,40 @@ function preserveLabelWhitespace(text: string, label: string): string {
   return `${text.slice(0, leadingLength)}${label}${text.slice(text.length - trailingLength)}`;
 }
 
+const DRAGON_AGES: Readonly<Record<string, string>> = {
+  young: 'Młody',
+  adult: 'Dorosły',
+  ancient: 'Starożytny',
+};
+const DRAGON_COLORS: Readonly<Record<string, string>> = {
+  black: 'Czarny',
+  blue: 'Niebieski',
+  green: 'Zielony',
+  red: 'Czerwony',
+  white: 'Biały',
+  brass: 'Mosiężny',
+  bronze: 'Brązowy',
+  copper: 'Miedziany',
+  gold: 'Złoty',
+  silver: 'Srebrny',
+  amethyst: 'Ametystowy',
+  crystal: 'Kryształowy',
+  emerald: 'Szmaragdowy',
+  sapphire: 'Szafirowy',
+  topaz: 'Topazowy',
+};
+
+function dragonLabel(text: string): string | undefined {
+  const [, age = '', color = ''] = /^(\w+) (\w+) dragon$/i.exec(text.trim()) ?? [];
+  const first = DRAGON_AGES[age.toLowerCase()];
+  const second = DRAGON_COLORS[color.toLowerCase()];
+  return first && second ? `${first} ${second} Smok` : undefined;
+}
+
 function localizePolishLabel(text: string, locale: Locale): string {
   if (locale !== 'pl') return text;
+  const dragon = dragonLabel(text);
+  if (dragon) return preserveLabelWhitespace(text, dragon);
   const referenceLabel = POLISH_REFERENCE_LABELS[text.trim().toLowerCase()];
   if (referenceLabel) return preserveLabelWhitespace(text, referenceLabel);
   const loreLabel = POLISH_LORE_LABELS[text.trim().toLowerCase()];
@@ -964,7 +989,7 @@ function localizePolishLabel(text: string, locale: Locale): string {
     .replace(/^Elementals?$/i, 'Żywiołak')
     .replace(/^Fey$/i, 'Fej')
     .replace(/^Giants?$/i, 'Olbrzym')
-    .replace(/^Humanoids?$/i, 'Humanoidalny')
+    .replace(/^Humanoids?$/i, 'Humanoid')
     .replace(/^Monstrosities?$/i, 'Monstrum')
     .replace(/^Oozes?$/i, 'Maź')
     .replace(/^Plants?$/i, 'Roślina')
@@ -1065,14 +1090,8 @@ function localizePolishLabel(text: string, locale: Locale): string {
     .replace(/\bwater weirds\b/g, 'wodne dziwa')
     .replace(/\bWater Weird\b/g, 'Wodne dziwo')
     .replace(/\bwater weird\b/g, 'wodne dziwo')
-    .replace(/\bGhosts\b/g, 'Duchy')
     .replace(/\bghosts\b/g, 'duchy')
-    .replace(/\bGhost\b/g, 'Duch')
-    .replace(/\bghost\b/g, 'duch')
-    .replace(/\bShadows\b/g, 'Cienie')
     .replace(/\bshadows\b/g, 'cienie')
-    .replace(/\bShadow\b/g, 'Cień')
-    .replace(/\bshadow\b/g, 'cień')
     .replace(/\bImpy\b/g, 'Diabliki')
     .replace(/\bimpy\b/g, 'diabliki')
     .replace(/\bImpów\b/g, 'Diablików')
@@ -1323,7 +1342,32 @@ function localizePolishLabel(text: string, locale: Locale): string {
     .replace(/\bAkcja Bonusowa\b/gi, 'Akcja dodatkowa')
     .replace(/\bBonus Biegłości\b/gi, 'Premia Biegłości')
     .replace(/\bGP\b/g, 'SZ')
-    .replace(/\bgp\b/g, 'sz')
+    .replace(/[\d,]+ gp\b/g, polishNumbers)
+    .replace(/\bgp\b/g, 'sz');
+  return fullyTranslated(localized, localizeEnglishTerms(localized));
+}
+
+const SHARED_TOKEN =
+  /^(?:\d.*|[IVXLCDM]+|[A-Z]|[A-Z]\d+[A-Za-z]?|d\d+|DC|ST|PW|BN|MG|bonus)$/u;
+
+function fullyTranslated(text: string, candidate: string): string {
+  if (candidate === text) return text;
+  const words = (value: string) =>
+    value.match(/[\p{L}\p{N}][\p{L}\p{N}'\u2019]*/gu) ?? [];
+  const before = new Set(words(text));
+  return words(candidate).some((word) => before.has(word) && !SHARED_TOKEN.test(word))
+    ? text
+    : candidate;
+}
+
+function localizeEnglishTerms(text: string): string {
+  let localized = text
+    .replace(/\bGhosts\b/g, 'Duchy')
+    .replace(/\bGhost\b/g, 'Duch')
+    .replace(/\bghost\b/g, 'duch')
+    .replace(/\bShadows\b/g, 'Cienie')
+    .replace(/\bShadow\b/g, 'Cień')
+    .replace(/\bshadow\b/g, 'cień')
     .replace(/\bbonus action\b/gi, 'Akcja dodatkowa')
     .replace(/\baction\b/gi, 'Akcja')
     .replace(/\breaction\b/gi, 'Reakcja')
@@ -1331,8 +1375,8 @@ function localizePolishLabel(text: string, locale: Locale): string {
     .replace(/\bability check\b/gi, 'Test cechy')
     .replace(/\bhit points\b/gi, 'Punkty Wytrzymałości')
     .replace(/\barmor class\b/gi, 'Klasa Pancerza')
-    .replace(/\bspell slots\b/gi, 'Komórki zaklęć')
-    .replace(/\bspell slot\b/gi, 'Komórka zaklęcia')
+    .replace(/\bspell slots\b/gi, 'Miejsca zaklęć')
+    .replace(/\bspell slot\b/gi, 'Miejsce zaklęcia')
     .replace(/\bslots\b/gi, 'miejsca')
     .replace(/\bslot\b/gi, 'miejsce')
     .replace(/\bsorcery points?\b/gi, 'Punkty Magii')
@@ -1497,22 +1541,15 @@ function localizePolishTitle(text: string): string | undefined {
   ) {
     return undefined;
   }
-  let changes = 0;
-  const localized = trimmed.replace(/[\p{L}][\p{L}''-]*/gu, (word) => {
-    const value = POLISH_TITLE_WORDS[word.toLowerCase()];
-    if (value === undefined) return word;
-    changes += 1;
-    return value;
-  });
-  if (changes === 0) return undefined;
-  return localized
-    .replace(/\s{2,}/gu, ' ')
-    .replace(/\s+([,:;])/gu, '$1')
-    .trim();
+  const words = trimmed.match(/(?<![\p{L}\p{N}'\u2019])\p{L}[\p{L}'\u2019-]*/gu) ?? [];
+  const value = POLISH_TITLE_WORDS[words[0]?.toLowerCase() ?? ''];
+  return words.length === 1 && value ? trimmed.replace(words[0]!, value) : undefined;
 }
 
 export function localizePlainText(text: string, locale: Locale): string {
-  return localizePolishLabel(text, locale);
+  return text.includes('{@')
+    ? localizePolishGenericLabels(text, locale)
+    : localizePolishLabel(text, locale);
 }
 
 const QUICKREF_LABELS: Record<Locale, Record<string, string>> = {
@@ -1541,8 +1578,55 @@ const QUICKREF_LABELS: Record<Locale, Record<string, string>> = {
   },
 };
 
+export function nameEnd(name: string): string {
+  return /[:.!?]["')}\s]*$/.test(name) ? '' : '.';
+}
+
 export function markupLabel(locale: Locale, key: keyof LabelSet): string {
   return LABELS[locale][key];
+}
+
+export function statblockLabel(
+  tag: string,
+  first: string,
+  locale: Locale,
+): string | undefined {
+  const labels = LABELS[locale];
+  switch (tag) {
+    case 'hit':
+      return first.startsWith('-') ? first : `+${first}`;
+    case 'atk':
+    case 'atkr':
+      return ATTACK_TYPES[locale][first] ?? first;
+    case 'h':
+      return `${labels.hit} `;
+    case 'm':
+      return `${labels.miss} `;
+    case 'dcYourSpellSave':
+      return labels.dcYourSpellSave;
+    case 'chance':
+      return `${first}%`;
+    case 'recharge':
+      return translate(locale, 'dice.rechargeParen', {
+        range: first && first !== '6' ? `${first}-6` : '6',
+      });
+    case 'actSave':
+      return saveLabel(locale, first);
+    case 'actSaveFail':
+      return labels.failure;
+    case 'actSaveSuccess':
+      return labels.success;
+    case 'actSaveSuccessOrFail':
+      return labels.failureOrSuccess;
+    case 'actSaveFailBy':
+      return failureBy(locale, first);
+    case 'actTrigger':
+      return labels.trigger;
+    case 'actResponse':
+      return labels.response;
+    default:
+      return undefined;
+  }
 }
 
 function saveLabel(locale: Locale, ability: string): string {
@@ -1651,6 +1735,17 @@ function unitLabel(parts: string[], locale: Locale): string {
   return `${amount} ${unit}`.trim();
 }
 
+function diceLabel(
+  expression: string,
+  label: string | undefined,
+  locale: Locale,
+): string {
+  if (label && !expression.includes('summonSpellLevel')) return label;
+  return expression
+    .split(';')[0]!
+    .replace(/#\$prompt_number.*?\$#/g, translate(locale, 'compendium.detail.modifier'));
+}
+
 function skillCheckLabel(first: string, parts: string[]): string {
   const match = /^\S+\s+(.+)$/.exec(first.trim());
   return match?.[1] ?? parts[2]?.trim() ?? parts[1]?.trim() ?? first;
@@ -1663,11 +1758,24 @@ function slugify(value: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
+function splitParts(text: string): string[] {
+  const parts = [''];
+  let depth = 0;
+  for (const char of text) {
+    if (char === '{') depth += 1;
+    else if (char === '}') depth -= 1;
+    if (char === '|' && depth === 0) parts.push('');
+    else parts[parts.length - 1] += char;
+  }
+  return parts;
+}
+
 function renderTag(content: string, key: number, locale: Locale): ReactNode {
   const spaceIndex = content.indexOf(' ');
   const tag = spaceIndex === -1 ? content : content.slice(0, spaceIndex);
   const rest = spaceIndex === -1 ? '' : content.slice(spaceIndex + 1);
-  const parts = rest.split('|');
+  const nested = splitParts(rest);
+  const parts = nested.map((part) => stripMarkup(part));
   const first = parts[0]!;
   const source = parts[1] || undefined;
   const display = parts[2] || first;
@@ -1721,7 +1829,11 @@ function renderTag(content: string, key: number, locale: Locale): ReactNode {
     case 'dcYourSpellSave':
       return <Fragment key={key}>{LABELS[locale].dcYourSpellSave}</Fragment>;
     case 'chance':
-      return <Fragment key={key}>{first}%</Fragment>;
+      return (
+        <Fragment key={key}>
+          {/^\d+(?:-\d+)?$/.test(parts[1] ?? '') ? parts[1] : `${first}%`}
+        </Fragment>
+      );
     case 'recharge': {
       const min = first ? Number(first) : 6;
       return <RechargeRoll key={key} min={min} />;
@@ -1838,8 +1950,10 @@ function renderTag(content: string, key: number, locale: Locale): ReactNode {
     case 'dice':
     case 'scaledamage':
     case 'scaledice': {
-      const rollExpr = parseExpression(display) ? display : first;
-      const localizedDisplay = localizeFormula(display, locale);
+      const named = tag === 'dice' || tag === 'damage';
+      const shown = named ? diceLabel(first, parts[1], locale) : display;
+      const rollExpr = !named && parseExpression(shown) ? shown : first;
+      const localizedDisplay = localizeFormula(shown, locale);
       if (parseExpression(rollExpr)) {
         return (
           <RollableDice
@@ -1866,7 +1980,11 @@ function renderTag(content: string, key: number, locale: Locale): ReactNode {
             key={key}
             category={category}
             slug={slugify(first)}
-            label={localizePolishReferenceLabel(tag, display, locale)}
+            label={
+              parts[2]
+                ? localizePolishReferenceLabel(tag, display, locale)
+                : fullyTranslated(first, localizePolishReferenceLabel(tag, first, locale))
+            }
             {...(source ? { source } : {})}
           />
         );
@@ -1874,7 +1992,9 @@ function renderTag(content: string, key: number, locale: Locale): ReactNode {
 
       return (
         <Fragment key={key}>
-          {localizePolishReferenceLabel(tag, display, locale)}
+          {rest.includes('{@')
+            ? parseMarkup(nested[2] || nested[0]!, locale)
+            : localizePolishReferenceLabel(tag, display, locale)}
         </Fragment>
       );
     }
@@ -1906,10 +2026,10 @@ export function parseMarkup(text: string, locale: Locale = DEFAULT_LOCALE): Reac
           ? atStart
           : Math.min(atStart, hashStart);
     if (start === -1) {
-      nodes.push(text.slice(cursor));
+      nodes.push(proseDice(text.slice(cursor), locale));
       break;
     }
-    if (start > cursor) nodes.push(text.slice(cursor, start));
+    if (start > cursor) nodes.push(proseDice(text.slice(cursor, start), locale));
 
     let depth = 0;
     let end = start;

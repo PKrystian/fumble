@@ -30,7 +30,7 @@ import { OriginalName } from '@/features/ui/OriginalName';
 import type { Entry } from '@/data/compendium/entry';
 import { useContext, type ReactNode } from 'react';
 import { useT } from '@/i18n/useT';
-import type { FumbleHomebrewItem } from './fumbleHomebrew';
+import { type FumbleHomebrewItem } from './fumbleIndex';
 import { FumbleBadge } from './FumbleBadge';
 
 function GenericFumbleDetail({ item }: { item: FumbleHomebrewItem }) {

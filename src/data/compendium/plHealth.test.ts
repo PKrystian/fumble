@@ -298,7 +298,171 @@ function collectMeasurementRepairs(
       collectMeasurementRepairs(value, localizedRecord[key], path + '.' + key, errors);
 }
 
+const LORE_FIELDS = new Set(['lore', 'gallery']);
+const ROLL_TAG =
+  /\{@(damage|dice|dc|hit|scaledamage|scaledice|recharge|chance|d20)\s+([^}|]*)/g;
+const FEET_EN = /(\d[\d,]*)(?:\s*|-)(?:feet|foot|ft\.?)(?![a-z])/g;
+const FEET_PL = /(\d+)(?:\s*|-)(?:stóp|stopy|stopę|stopow\p{L}*|st\.|ft\.?)(?!\p{L})/gu;
+const METRES_FOR_FEET = new Map([
+  [10, 3],
+  [15, 5],
+  [90, 30],
+  [100, 30],
+  [150, 50],
+]);
+
+function rollTags(value: unknown): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const [, tag, roll] of JSON.stringify(value ?? null).matchAll(ROLL_TAG)) {
+    const key = `${tag} ${roll!.replace(/\s/g, '')}`;
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  return counts;
+}
+
+function numbers(text: string, pattern: RegExp): number[] {
+  return [...text.matchAll(pattern)].map((match) => Number(match[1]!.replace(/,/g, '')));
+}
+
+function metresInsteadOfFeet(source: string, localized: string): boolean {
+  const feet = numbers(source, FEET_EN);
+  const shown = numbers(localized, FEET_PL);
+  const count = (list: number[], value: number) =>
+    list.filter((item) => item === value).length;
+  return [...METRES_FOR_FEET].some(
+    ([value, metres]) =>
+      count(feet, value) > count(shown, value) &&
+      count(shown, metres) > count(feet, metres),
+  );
+}
+
+function comparePairs(
+  source: unknown,
+  localized: unknown,
+  path: string,
+  visit: (source: unknown, localized: unknown, path: string) => void,
+): void {
+  visit(source, localized, path);
+  if (Array.isArray(source) && Array.isArray(localized)) {
+    if (source.length !== localized.length) return;
+    source.forEach((value, index) =>
+      comparePairs(value, localized[index], `${path}[${index}]`, visit),
+    );
+    return;
+  }
+  const sourceRecord = asRecord(source);
+  const localizedRecord = asRecord(localized);
+  if (!sourceRecord || !localizedRecord) return;
+  for (const [key, value] of Object.entries(sourceRecord))
+    if (!LORE_FIELDS.has(key) && Object.hasOwn(localizedRecord, key))
+      comparePairs(value, localizedRecord[key], `${path}.${key}`, visit);
+}
+
+function overlayPairs(): Array<[string, unknown, unknown]> {
+  return readdirSync(GEN)
+    .filter((name) => name.endsWith('.json'))
+    .flatMap((file) => {
+      const source = JSON.parse(readFileSync(join(GEN, file), 'utf8')) as {
+        items?: Array<{ id: string }>;
+      };
+      if (!source.items) return [];
+      const overlay = JSON.parse(readFileSync(join(GEN, 'pl', file), 'utf8')) as Record<
+        string,
+        unknown
+      >;
+      return source.items.map((item): [string, unknown, unknown] => [
+        `${file}:${item.id}`,
+        item,
+        overlay[item.id],
+      ]);
+    });
+}
+
 describe('pl translation health', () => {
+  it('has no gaps, lost rolls, or metres written as feet', () => {
+    const gaps: string[] = [];
+    const rolls: string[] = [];
+    const distances: string[] = [];
+    for (const [id, source, localized] of overlayPairs()) {
+      comparePairs(source, localized, id, (original, translated, path) => {
+        if (original !== null && translated === null) gaps.push(path);
+        if (Array.isArray(original) && original.length && Array.isArray(translated)) {
+          if (!translated.length) gaps.push(path);
+        }
+        if (
+          typeof original === 'string' &&
+          typeof translated === 'string' &&
+          metresInsteadOfFeet(original, translated)
+        )
+          distances.push(path);
+      });
+      const sourceRecord = asRecord(source)!;
+      const localizedRecord = asRecord(localized) ?? {};
+      for (const [field, value] of Object.entries(sourceRecord)) {
+        if (LORE_FIELDS.has(field) || !Object.hasOwn(localizedRecord, field)) continue;
+        const shown = rollTags(localizedRecord[field]);
+        for (const [roll, count] of rollTags(value))
+          if ((shown.get(roll) ?? 0) < count) rolls.push(`${id}.${field}: ${roll}`);
+      }
+    }
+    expect({ gaps, rolls, distances }).toEqual({ gaps: [], rolls: [], distances: [] });
+  });
+
+  it('keeps distances in feet in books and adventures', () => {
+    const data = join(process.cwd(), 'public/data');
+    const wrong: string[] = [];
+    const nodes = (value: unknown, found: Map<string, unknown>) => {
+      if (Array.isArray(value)) value.forEach((item) => nodes(item, found));
+      const record = asRecord(value);
+      if (!record) return;
+      if (typeof record.id === 'string') found.set(record.id, record);
+      Object.values(record).forEach((item) => nodes(item, found));
+    };
+    for (const file of ['book/rhw.json', 'adventure/skt.json', 'adventure/lmop.json']) {
+      const source = JSON.parse(readFileSync(join(data, file), 'utf8')) as {
+        data: unknown[];
+      };
+      const overlay = JSON.parse(readFileSync(join(data, 'pl', file), 'utf8')) as {
+        data: Record<string, unknown>;
+      };
+      const chapters = source.data.map((chapter) => {
+        const found = new Map<string, unknown>();
+        nodes(chapter, found);
+        return found;
+      });
+      for (const [key, localized] of Object.entries(overlay.data)) {
+        const [chapter, id] = key.split(':') as [string, string];
+        comparePairs(
+          chapters[Number(chapter)]!.get(id),
+          localized,
+          `${file} ${key}`,
+          (original, translated, path) => {
+            if (
+              typeof original === 'string' &&
+              typeof translated === 'string' &&
+              metresInsteadOfFeet(original, translated)
+            )
+              wrong.push(path);
+          },
+        );
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  it('leaves character names as they are in the source', () => {
+    const rows = (value: unknown) =>
+      (
+        value as { data: { tables: Array<{ table: Array<{ result: string }> }> } }
+      ).data.tables.flatMap((table) =>
+        table.table.map((row) => row.result.replace(/ \([^)]*\)$/, '')),
+      );
+    for (const [id, source, localized] of overlayPairs().filter(([path]) =>
+      path.startsWith('names.json:'),
+    ))
+      expect(rows(localized), id).toEqual(rows(source));
+  });
+
   it('en and pl dictionaries have identical keys', () => {
     const enKeys = new Set(flatten(en));
     const plKeys = new Set(flatten(pl));
@@ -352,7 +516,7 @@ describe('pl translation health', () => {
       name.endsWith('.json'),
     ))
       expect(readFileSync(join(GEN, 'pl', file), 'utf8'), file).not.toMatch(
-        /FUMBTAG\d*TOKEN/,
+        /FUMB(?:LE)?TAG\d/,
       );
   });
 
@@ -374,7 +538,7 @@ describe('pl translation health', () => {
       'Bestia',
       'Czart',
       'Fej',
-      'Humanoidalny',
+      'Humanoid',
       'Hurda',
       'Konstrukt',
       'Maź',

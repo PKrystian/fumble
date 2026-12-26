@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { followStoredChanges, fumbleStorage } from '@/features/storage/safeStorage';
+import { mergeStored, protectedStorage } from '@/features/storage/keptData';
+import { followStoredChanges } from '@/features/storage/safeStorage';
 import {
   ATTACK_LIMIT,
   type AttackDraft,
@@ -14,6 +15,7 @@ import {
   type DprSetup,
   type DprTarget,
   isDprData,
+  isSample,
   newAttack,
   newSetup,
   RIDER_LIMIT,
@@ -81,9 +83,12 @@ export const useDprStore = create<DprState>()(
           });
         },
         addAttacks: (drafts) => {
-          const room = Math.max(0, ATTACK_LIMIT - active().attacks.length);
+          const sample = drafts.some((draft) => draft.name) && isSample(active());
+          const room = sample
+            ? ATTACK_LIMIT
+            : Math.max(0, ATTACK_LIMIT - active().attacks.length);
           const added = drafts.slice(0, room).map((draft) => newAttack(draft));
-          if (added.length) attacks((list) => [...list, ...added]);
+          if (added.length) attacks((list) => [...(sample ? [] : list), ...added]);
           return added.length;
         },
         updateAttack: (id, patch) =>
@@ -120,10 +125,9 @@ export const useDprStore = create<DprState>()(
     {
       name: DPR_KEY,
       version: DPR_VERSION,
-      storage: fumbleStorage,
+      storage: protectedStorage(DPR_VERSION),
       partialize: ({ setups, active, target }) => ({ setups, active, target }),
-      merge: (persisted, current) =>
-        isDprData(persisted) ? { ...current, ...persisted } : current,
+      merge: mergeStored(DPR_KEY, isDprData),
     },
   ),
 );

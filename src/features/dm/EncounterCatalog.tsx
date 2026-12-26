@@ -1,11 +1,19 @@
 import { useMemo, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Plus, Shuffle, Sparkles } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Plus,
+  Shuffle,
+  Sparkles,
+  RotateCcw,
+} from 'lucide-react';
 import {
   canonicalHabitat,
   localizeCompendiumValue,
 } from '@/data/compendium/localizeValue';
-import { normalizeSearchText } from '@/data/compendium/searchText';
-import { isAdventureSource, sourceName } from '@/data/compendium/sources';
+import { includesTerm, normalizeSearchText } from '@/data/compendium/searchText';
+import { sourceName } from '@/data/compendium/sources';
+import { HOMEBREW_SOURCE } from '@/features/homebrew/store';
 import { OriginalName } from '@/features/ui/OriginalName';
 import { Button, SearchField, Select } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
@@ -76,7 +84,7 @@ function CreatureResult({
         aria-label={t('encounter.addCreatureNamed', { name: item.name })}
         onClick={() => add(item)}
       >
-        <Plus size={14} aria-hidden="true" /> {t('encounter.addCreature')}
+        <Plus size={16} aria-hidden="true" /> {t('encounter.addCreature')}
       </Button>
     </li>
   );
@@ -99,7 +107,7 @@ export function EncounterCatalog({
   const [randomFailed, setRandomFailed] = useState<string | null>(null);
   const [style, setStyle] = useState<EncounterStyle>('mixed');
   const [generateFailed, setGenerateFailed] = useState(false);
-  const [adventures, setAdventures] = useState(false);
+  const [allBooks, setAllBooks] = useState(false);
   const query = params.get('q') ?? '';
   const term = normalizeSearchText(query.trim());
   const monsterId = params.get('monster');
@@ -131,7 +139,7 @@ export function EncounterCatalog({
       rows
         .filter(
           ({ names, habitats }) =>
-            (!term || names.includes(term)) &&
+            (!term || includesTerm(names, term)) &&
             matchesCreatureHabitat(
               habitats,
               selectedHabitat,
@@ -186,6 +194,11 @@ export function EncounterCatalog({
     else setRandomFailed(randomKey);
   };
 
+  const coreSources = new Set([
+    rows.some(({ creature }) => creature.source === 'XMM') ? 'XMM' : 'MM',
+    HOMEBREW_SOURCE,
+  ]);
+
   const build = async () => {
     if (
       hasMonsters &&
@@ -196,9 +209,9 @@ export function EncounterCatalog({
     )
       return;
     const picks = generateEncounter(
-      filtered.flatMap(({ creature, kind }) =>
-        creature.xp && (adventures || !isAdventureSource(creature.source))
-          ? [{ item: creature, xp: creature.xp, kind }]
+      filtered.flatMap(({ creature, kind, habitats }) =>
+        creature.xp && (allBooks || coreSources.has(creature.source))
+          ? [{ item: creature, xp: creature.xp, kind, habitats }]
           : [],
       ),
       budget!,
@@ -231,7 +244,7 @@ export function EncounterCatalog({
             searchRef.current?.focus();
           }}
         />
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 grid-cols-1 sm:grid-cols-2">
           <label className="min-w-0">
             <span className="field-label">{t('encounter.habitat')}</span>
             <Select
@@ -299,7 +312,7 @@ export function EncounterCatalog({
                 update({ habitat: null, includeAny: null, page: null }, true)
               }
             >
-              {t('encounter.clearHabitat')}
+              <RotateCcw size={16} aria-hidden="true" /> {t('encounter.clearHabitat')}
             </Button>
           )}
         </div>
@@ -350,13 +363,13 @@ export function EncounterCatalog({
             <input
               type="checkbox"
               className="accent-arcane-500"
-              checked={adventures}
+              checked={allBooks}
               onChange={(event) => {
-                setAdventures(event.target.checked);
+                setAllBooks(event.target.checked);
                 setGenerateFailed(false);
               }}
             />
-            {t('encounter.generateAdventures')}
+            {t('encounter.generateAllBooks')}
           </label>
           <p className="text-xs text-ink-300">
             {t(
@@ -437,7 +450,7 @@ export function EncounterCatalog({
                       disabled={page === 1}
                       onClick={() => update({ page: String(page - 1) }, true)}
                     >
-                      <ChevronLeft size={14} aria-hidden="true" />{' '}
+                      <ChevronLeft size={16} aria-hidden="true" />{' '}
                       {t('encounter.previousPage')}
                     </Button>
                     <span role="status" className="text-sm text-ink-300">
@@ -449,7 +462,7 @@ export function EncounterCatalog({
                       onClick={() => update({ page: String(page + 1) }, true)}
                     >
                       {t('encounter.nextPage')}{' '}
-                      <ChevronRight size={14} aria-hidden="true" />
+                      <ChevronRight size={16} aria-hidden="true" />
                     </Button>
                   </nav>
                 )}

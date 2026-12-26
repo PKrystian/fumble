@@ -296,7 +296,7 @@ describe('FumbleLibrary', { timeout: 30_000 }, () => {
     fireEvent.change(screen.getByRole('searchbox'), {
       target: { value: 'Wojownik Zerth' },
     });
-    expect(screen.getByText('Podklasa: Mnich - Tradycja Mnicha')).toBeInTheDocument();
+    expect(screen.getByText('Podklasa: Mnich')).toBeInTheDocument();
     expect(
       screen.getByRole('link', { name: /^Mnich: Wojownik Zerth/ }),
     ).not.toHaveTextContent('{@');

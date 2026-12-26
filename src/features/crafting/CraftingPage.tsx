@@ -1,3 +1,4 @@
+import { Plus } from 'lucide-react';
 import { useId, useState } from 'react';
 import type { ItemEntry } from '@/data/compendium/types';
 import { CompendiumSelectField } from '@/features/character/CompendiumPicker';
@@ -8,6 +9,7 @@ import { useCategoryItems } from '@/features/compendium/useCategoryItems';
 import { Button, Select, TextInput } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
 import { Link } from '@/i18n/path';
+import { formatPrice } from '@/features/shops/model';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
 import {
@@ -61,6 +63,11 @@ export function CraftingPage() {
   const [added, setAdded] = useState<{ id: string; name: string } | null>(null);
   const item = itemId ? items.find((entry) => entry.id === itemId) : undefined;
   const price = parsePrice(priceText);
+  const coinLabels = {
+    gp: t('crafting.coins.gp'),
+    sp: t('crafting.coins.sp'),
+    cp: t('crafting.coins.cp'),
+  };
   const fmt = (value: number) => value.toLocaleString(locale);
 
   const plan: CraftPlan | null =
@@ -96,8 +103,8 @@ export function CraftingPage() {
     if (itemRarity) {
       setKind('magic');
       setRarity(itemRarity);
-      setCategory(categoryOf(entry.type));
-      setConsumable(isConsumable(entry.type));
+      setCategory(categoryOf(entry.type, entry.variant));
+      setConsumable(isConsumable(entry.type, entry.variant));
     } else setKind('item');
   };
 
@@ -123,9 +130,9 @@ export function CraftingPage() {
         <p className="page-description">{t('crafting.description')}</p>
       </header>
 
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
+      <div className="grid items-start gap-4 grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
         <section className={panelClass('space-y-4 p-4')} aria-labelledby={id + '-plan'}>
-          <h2 id={id + '-plan'} className="section-title">
+          <h2 id={id + '-plan'} className="panel-title">
             {t('crafting.planTitle')}
           </h2>
           <div className="block space-y-1">
@@ -180,7 +187,7 @@ export function CraftingPage() {
           )}
           {kind === 'magic' && (
             <>
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-3 grid-cols-1 sm:grid-cols-2">
                 <div className="block min-w-0 space-y-1">
                   <label className="field-label block" htmlFor={id + '-rarity'}>
                     {t('crafting.rarity')}
@@ -274,7 +281,7 @@ export function CraftingPage() {
         </section>
 
         <section className={panelClass('space-y-4 p-4')} aria-labelledby={id + '-result'}>
-          <h2 id={id + '-result'} className="section-title">
+          <h2 id={id + '-result'} className="panel-title">
             {t('crafting.resultTitle')}
           </h2>
           {plan && days !== null ? (
@@ -290,7 +297,7 @@ export function CraftingPage() {
               </dd>
               <dt className="text-ink-300">{t('crafting.cost')}</dt>
               <dd className="font-semibold text-ink-50 tabular-nums">
-                {t('crafting.gp', { value: fmt(plan.cost) })}
+                {formatPrice(Math.round(plan.cost * 100), coinLabels, locale)}
               </dd>
             </dl>
           ) : (
@@ -379,7 +386,7 @@ export function CraftingPage() {
                     });
                   }}
                 >
-                  {t('crafting.addProject')}
+                  <Plus size={16} aria-hidden="true" /> {t('crafting.addProject')}
                 </Button>
               </>
             )}
@@ -398,10 +405,10 @@ export function CraftingPage() {
       </div>
 
       <section className="space-y-3" aria-labelledby={id + '-tables'}>
-        <h2 id={id + '-tables'} className="section-title">
+        <h2 id={id + '-tables'} className="panel-title">
           {t('crafting.tablesTitle')}
         </h2>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 grid-cols-1 md:grid-cols-2">
           <div className="min-w-0 space-y-2">
             <h3 className="text-sm font-semibold text-ink-100">
               {t('crafting.magicTable')}
@@ -422,12 +429,12 @@ export function CraftingPage() {
                 {RARITIES.map((value) => (
                   <tr key={value}>
                     <th scope="row">{t('crafting.rarities.' + value)}</th>
-                    <td className="tabular-nums">
+                    <td className="tabular-nums whitespace-nowrap">
                       {t('crafting.daysShort', {
                         count: fmt(MAGIC_ITEM_PLANS[value].days),
                       })}
                     </td>
-                    <td className="tabular-nums">
+                    <td className="tabular-nums whitespace-nowrap">
                       {t('crafting.gp', { value: fmt(MAGIC_ITEM_PLANS[value].cost) })}
                     </td>
                   </tr>
@@ -456,10 +463,10 @@ export function CraftingPage() {
                 {SPELL_SCROLL_PLANS.map((value, index) => (
                   <tr key={index}>
                     <th scope="row">{t('crafting.levels.' + index)}</th>
-                    <td className="tabular-nums">
+                    <td className="tabular-nums whitespace-nowrap">
                       {t('crafting.daysShort', { count: fmt(value.days) })}
                     </td>
-                    <td className="tabular-nums">
+                    <td className="tabular-nums whitespace-nowrap">
                       {t('crafting.gp', { value: fmt(value.cost) })}
                     </td>
                   </tr>

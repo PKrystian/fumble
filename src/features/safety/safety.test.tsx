@@ -29,9 +29,12 @@ const panel = (name: string) =>
   screen.getByRole('heading', { level: 2, name }).closest('section')!;
 const rate = (topic: string, value: string) =>
   fireEvent.click(
-    within(screen.getByRole('radiogroup', { name: topic })).getByRole('radio', {
-      name: value,
-    }),
+    within(screen.getByRole('radiogroup', { name: new RegExp(`^${topic}`) })).getByRole(
+      'radio',
+      {
+        name: value,
+      },
+    ),
   );
 const change = (element: HTMLElement, value: string) =>
   fireEvent.change(element, { target: { value } });
@@ -60,7 +63,7 @@ describe('session zero', () => {
     rate('Romance between characters', 'Fine');
     expect(state().sheet).toMatchObject({
       name: 'Ana',
-      ratings: { torture: 'line', insects: 'veil' },
+      ratings: { torture: 'line', insects: 'veil', romance: 'ok' },
     });
     const group = panel('Group answers');
     expect(within(group).getByText('Lines (1)')).toBeVisible();
@@ -149,9 +152,7 @@ describe('session zero', () => {
     state().setRating('torture', 'line');
     mount();
     fireEvent.click(screen.getByRole('button', { name: 'Copy summary' }));
-    expect(await screen.findByRole('status')).toHaveTextContent(
-      'The summary was copied.',
-    );
+    expect(await screen.findByText(/The summary was copied\./)).toBeVisible();
     expect(writeText.mock.calls[0]![0]).toContain('Line: Torture');
     fireEvent.click(screen.getByRole('button', { name: 'Copy summary' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('could not be copied');
@@ -192,7 +193,7 @@ describe('session zero', () => {
   it('shows Polish labels', () => {
     mount('/pl/session-zero');
     expect(screen.getByRole('heading', { level: 1, name: 'Sesja zero' })).toBeVisible();
-    expect(screen.getByRole('radiogroup', { name: 'Tortury' })).toBeVisible();
+    expect(screen.getByRole('radiogroup', { name: /^Tortury/ })).toBeVisible();
     expect(
       screen.getAllByRole('option', { name: '3, w równowadze', selected: true }),
     ).toHaveLength(3);

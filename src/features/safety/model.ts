@@ -99,15 +99,22 @@ export function defaultSafety(): SafetyData {
   return { sheet: emptySheet(), responses: [], expectations: defaultExpectations() };
 }
 
-export function rating(sheet: SafetySheet, topic: string): Rating {
-  return sheet.ratings[topic] ?? 'ok';
+export function rating(sheet: SafetySheet, topic: string): Rating | null {
+  return sheet.ratings[topic] ?? null;
+}
+
+export function unanswered(sheet: SafetySheet): number {
+  return [...TOPICS, ...sheet.custom.map((topic) => topic.id)].filter(
+    (topic) => rating(sheet, topic) === null,
+  ).length;
 }
 
 export interface CombinedTopic {
   topic: string;
   label: string | null;
-  rating: Rating;
+  rating: Rating | null;
   counts: Record<Rating, number>;
+  missing: number;
 }
 
 export function combine(sheets: SafetySheet[]): CombinedTopic[] {
@@ -117,10 +124,14 @@ export function combine(sheets: SafetySheet[]): CombinedTopic[] {
       const key = topic.label.trim().toLowerCase();
       if (key && !custom.has(key)) custom.set(key, topic.label.trim());
     }
-  const valueOf = (sheet: SafetySheet, topic: string, label: string | null): Rating => {
+  const valueOf = (
+    sheet: SafetySheet,
+    topic: string,
+    label: string | null,
+  ): Rating | null => {
     if (label === null) return rating(sheet, topic);
     const match = sheet.custom.find((item) => item.label.trim().toLowerCase() === topic);
-    return match ? rating(sheet, match.id) : 'ok';
+    return match ? rating(sheet, match.id) : null;
   };
   const rows: { topic: string; label: string | null }[] = [
     ...TOPICS.map((topic) => ({ topic, label: null })),
@@ -128,9 +139,22 @@ export function combine(sheets: SafetySheet[]): CombinedTopic[] {
   ];
   return rows.map(({ topic, label }) => {
     const counts: Record<Rating, number> = { ok: 0, discuss: 0, veil: 0, line: 0 };
-    for (const sheet of sheets) counts[valueOf(sheet, topic, label)] += 1;
-    const strictest = [...RATINGS].reverse().find((value) => counts[value] > 0) ?? 'ok';
-    return { topic, label, rating: strictest, counts };
+    let missing = 0;
+    for (const sheet of sheets) {
+      const value = valueOf(sheet, topic, label);
+      if (value) counts[value] += 1;
+      else missing += 1;
+    }
+    const strictest = (['line', 'veil', 'discuss'] as const).find(
+      (value) => counts[value] > 0,
+    );
+    return {
+      topic,
+      label,
+      rating: strictest ?? (missing > 0 ? null : 'ok'),
+      counts,
+      missing,
+    };
   });
 }
 

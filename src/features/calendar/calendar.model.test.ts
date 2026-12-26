@@ -14,6 +14,7 @@ import {
   isCalendarBackup,
   isCalendarData,
   MAX_YEAR,
+  migrateCalendar,
   monthLength,
   moonPhase,
   remap,
@@ -51,6 +52,9 @@ describe('calendar math', () => {
     expect(yearLength(galifar, 998)).toBe(336);
     expect(yearLength(gregorian, 2024)).toBe(366);
     expect(yearLength(gregorian, 2023)).toBe(365);
+    expect(yearLength(gregorian, 1900)).toBe(365);
+    expect(yearLength(gregorian, 2000)).toBe(366);
+    expect(yearLength(harptos, 1500)).toBe(366);
     expect(monthLength(harptos, 1491, 10)).toBe(0);
     expect(monthLength(harptos, 1492, 10)).toBe(1);
     expect(daysBeforeYear(harptos, 1)).toBe(0);
@@ -110,6 +114,55 @@ describe('calendar math', () => {
     });
   });
 
+  it('gives real weekdays in the Gregorian calendar', () => {
+    for (const [year, month, day] of [
+      [1900, 1, 28],
+      [1900, 2, 1],
+      [2000, 1, 29],
+      [2024, 1, 29],
+      [2026, 11, 24],
+    ] as const) {
+      const absolute = toAbsolute(gregorian, year, month, day);
+      const real = new Date(Date.UTC(year, month, day)).getUTCDay();
+      expect(weekday(gregorian, absolute)).toBe((real + 6) % 7);
+      expect(fromAbsolute(gregorian, absolute)).toMatchObject({ year, month, day });
+    }
+  });
+
+  it('keeps the dates of calendars saved before the century rule', () => {
+    const oldDay = (year: number, dayOfYear: number) =>
+      365 * (year - 1) + Math.floor((year - 1) / 4) + dayOfYear;
+    const data: CalendarData = {
+      ...defaultCalendar(),
+      preset: 'gregorian',
+      day: oldDay(2026, 357),
+      events: [
+        { id: 'a', day: oldDay(1900, 59), title: 'x', note: '', kind: 'event' },
+        { id: 'b', day: oldDay(1900, 365), title: 'y', note: '', kind: 'event' },
+      ],
+    };
+    const moved = migrateCalendar(data, 1) as CalendarData;
+    expect(fromAbsolute(gregorian, moved.day)).toMatchObject({
+      year: 2026,
+      month: 11,
+      day: 24,
+    });
+    expect(fromAbsolute(gregorian, moved.events[0]!.day)).toMatchObject({
+      year: 1900,
+      month: 1,
+      day: 28,
+    });
+    expect(fromAbsolute(gregorian, moved.events[1]!.day)).toMatchObject({
+      year: 1900,
+      month: 11,
+      day: 31,
+    });
+    expect(migrateCalendar(data, CALENDAR_VERSION)).toBe(data);
+    const harptosData = defaultCalendar();
+    expect(migrateCalendar(harptosData, 1)).toBe(harptosData);
+    expect(isCalendarBackup({ version: 1, state: data })).toBe(true);
+  });
+
   it('finds weekdays, seasons, and moon phases', () => {
     expect(weekday(harptos, toAbsolute(harptos, 1492, 0, 11))).toBe(0);
     expect(weekday(harptos, toAbsolute(harptos, 1492, 1, 1))).toBeNull();
@@ -132,9 +185,10 @@ describe('calendar math', () => {
       season(harptos, fromAbsolute(harptos, toAbsolute(harptos, 1492, 17, 30))),
     ).toBe('winter');
     expect(moonPhase(galifar, 10)).toBeNull();
-    expect(moonPhase(gregorian, 0)).toBe('new');
-    expect(moonPhase(gregorian, 15)).toBe('full');
-    expect(moonPhase(gregorian, 29)).toBe('new');
+    expect(moonPhase(gregorian, 10)).toBe('new');
+    expect(moonPhase(gregorian, 25)).toBe('full');
+    expect(moonPhase(gregorian, 0)).toBe('waningGibbous');
+    expect(moonPhase(gregorian, toAbsolute(gregorian, 2026, 11, 24))).toBe('full');
   });
 
   it('moves the month view and skips missing leap days', () => {
@@ -479,5 +533,17 @@ describe('store', () => {
     const rehydrate = vi.spyOn(useCalendarStore.persist, 'rehydrate');
     window.dispatchEvent(new StorageEvent('storage', { key: CALENDAR_KEY }));
     expect(rehydrate).toHaveBeenCalled();
+  });
+});
+
+describe('Polish calendar names', () => {
+  it('translates the festivals of Harptos and keeps the lengths', () => {
+    const en = calendarDef('harptos', defaultCustom(), 'en');
+    const pl = calendarDef('harptos', defaultCustom(), 'pl');
+    expect(pl.months.map((entry) => entry.days)).toEqual(
+      en.months.map((entry) => entry.days),
+    );
+    expect(pl.months.map((entry) => entry.name)).toContain('Spotkanie Tarcz');
+    expect(pl.months.map((entry) => entry.name)).not.toContain('Shieldmeet');
   });
 });

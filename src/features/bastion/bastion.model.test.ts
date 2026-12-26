@@ -755,6 +755,12 @@ describe('bastion store', () => {
     expect(keep.draft.maintain).toBe(true);
     store.getState().endTurn('b1');
     expect(store.getState().data.bastions[0]!.turns).toHaveLength(3);
+    expect(store.getState().endedTurn?.number).toBe(3);
+    store.getState().undoTurn();
+    expect(store.getState().data.bastions[0]!.turns).toHaveLength(2);
+    expect(store.getState().endedTurn).toBeNull();
+    store.getState().undoTurn();
+    expect(store.getState().data.bastions[0]!.turns).toHaveLength(2);
     store.getState().replaceData({
       bastions: [
         bastion({

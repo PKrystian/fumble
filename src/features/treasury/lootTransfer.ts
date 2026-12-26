@@ -1,5 +1,5 @@
 import type { CompendiumEntryBase, ItemEntry } from '@/data/compendium/types';
-import { itemRow } from '@/features/character/compendiumRows';
+import { itemRow, variantRow } from '@/features/character/compendiumRows';
 import { uid, type InventoryItem } from '@/features/character/model';
 import type { LootItem, LootResult } from '@/features/dm/lootData';
 import { noCoins, type LootBundle } from './model';
@@ -29,18 +29,7 @@ export function lootBundle(
   const coins = { ...noCoins(), gp: Math.round(result.gold) };
   const items: InventoryItem[] = result.items.map(({ item, base }) => {
     const row = rowFor(item, catalog);
-    if (!base) return row;
-    const baseRow = rowFor(base, catalog);
-    return {
-      ...baseRow,
-      ...(row.bonuses ? { bonuses: row.bonuses } : {}),
-      ...(row.charges ? { charges: row.charges } : {}),
-      ...(row.attunement ? { attunement: true } : {}),
-      id: row.id,
-      name: `${row.name} (${baseRow.name})`,
-      notes: row.notes,
-      itemId: row.itemId!,
-    };
+    return base ? variantRow(row, rowFor(base, catalog)) : row;
   });
   if (result.gemCount > 0)
     items.unshift({

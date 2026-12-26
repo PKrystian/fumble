@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { SpellEntry } from '@/data/compendium/types';
 import { collectSubclassSpells, fumbleSubclassSpells } from './fumbleSubclassSpells';
-import type { FumbleHomebrewItem } from '@/features/homebrew/fumbleHomebrew';
+import { type FumbleHomebrewItem } from '@/features/homebrew/fumbleIndex';
 import { rememberSpellSubclassLabels, subclassFilterLabel } from './subclassLabels';
 
 describe('subclass filter labels', () => {

@@ -1,5 +1,7 @@
 import type { FeatEntry, ItemEntry, SpellEntry } from '@/data/compendium/types';
 import {
+  ABILITY_KEYS,
+  BONUS_CONDITIONS,
   BONUS_KEYS,
   CHARGE_RESETS,
   parseArmorType,
@@ -45,15 +47,20 @@ function itemCharges(body: string): ItemCharges | undefined {
   };
 }
 
-function itemBonuses(body: string): ItemBonuses | undefined {
+const ARMOR_BONUS =
+  /\+(\d+) (?:bonus to|do) (?:\{@variantrule )?(?:Armor Class|Klas|AC\b|KP\b)/i;
+const SAVE_BONUS =
+  /\+(\d+) (?:bonus to|do) (?:(?!advantage|przewag)[^.])*?(?:saving throws|rzutów obronnych)/i;
+const OLD_ARMOR_BONUS =
+  /\+(\d+) (?:bonus to|do) (?:\{@variantrule )?(?:Armor Class|Klas)/i;
+const OLD_SAVE_BONUS =
+  /\+(\d+) (?:bonus to|do) [^.]*?(?:saving throws|rzutów obronnych)/i;
+
+function itemBonuses(body: string, old: boolean): ItemBonuses | undefined {
   const bonuses: ItemBonuses = {};
-  const ac = /\+(\d+) (?:bonus to|do) (?:\{@variantrule )?(?:Armor Class|Klas)/i.exec(
-    body,
-  );
+  const ac = (old ? OLD_ARMOR_BONUS : ARMOR_BONUS).exec(body);
   if (ac) bonuses.ac = Number(ac[1]);
-  const save = /\+(\d+) (?:bonus to|do) [^.]*?(?:saving throws|rzutów obronnych)/i.exec(
-    body,
-  );
+  const save = (old ? OLD_SAVE_BONUS : SAVE_BONUS).exec(body);
   if (save) bonuses.save = Number(save[1]);
   const weapon =
     /\+(\d+) (?:bonus to|do) (?:attack (?:rolls )?and damage rolls|rzutów (?:na )?ataku? i obrażeń|rzutów na atak i obrażenia)/i.exec(
@@ -63,11 +70,14 @@ function itemBonuses(body: string): ItemBonuses | undefined {
   return Object.keys(bonuses).length ? bonuses : undefined;
 }
 
+const BONUS_LIMIT = 10;
+
 function explicitBonuses(entry: ItemEntry): ItemBonuses | undefined {
   const bonuses: ItemBonuses = {};
   for (const key of BONUS_KEYS) {
     const value = entry.bonuses?.[key];
-    if (Number.isInteger(value) && value! > 0 && value! <= 10) bonuses[key] = value!;
+    if (Number.isInteger(value) && value !== 0 && Math.abs(value!) <= BONUS_LIMIT)
+      bonuses[key] = value!;
   }
   return Object.keys(bonuses).length ? bonuses : undefined;
 }
@@ -92,14 +102,130 @@ function explicitCharges(entry: ItemEntry): ItemCharges | undefined {
   };
 }
 
-export function isProficient(entry: ItemEntry, proficiencies: string): boolean {
+export const ITEM_RULES = 1;
+
+function isPersonal(entry: ItemEntry): boolean {
+  return (entry as { _homebrew?: unknown })._homebrew === true;
+}
+
+const WEIGHTLESS =
+  /regardless of its contents|niezale\u017cnie od (?:jej |jego |swojej )?zawarto\u015bci/i;
+const HOLDS = /holds up to|can hold|mie\u015bci/i;
+
+type DescribedRules = Pick<
+  InventoryItem,
+  'bonuses' | 'charges' | 'container' | 'weightless'
+>;
+
+function describedRules(entry: ItemEntry, old = false): DescribedRules {
+  const body = text(entry);
+  const bonuses = itemBonuses(body, old);
+  const charges = itemCharges(body);
+  const weightless = WEIGHTLESS.test(body);
+  return {
+    ...(bonuses ? { bonuses } : {}),
+    ...(charges ? { charges } : {}),
+    ...(weightless || HOLDS.test(body) ? { container: true } : {}),
+    ...(weightless ? { weightless } : {}),
+  };
+}
+
+function entryRules(
+  entry: ItemEntry,
+): DescribedRules &
+  Pick<
+    InventoryItem,
+    | 'bonusWhen'
+    | 'saveAbility'
+    | 'spellClasses'
+    | 'abilityBonuses'
+    | 'strength'
+    | 'stealth'
+  > {
+  const described = isPersonal(entry) ? describedRules(entry) : {};
+  const bonuses = explicitBonuses(entry) ?? described.bonuses;
+  const charges = explicitCharges(entry) ?? described.charges;
+  const container = entry.container ?? described.container;
+  const weightless = entry.weightless ?? described.weightless;
+  const abilityBonuses = (entry.abilityBonuses ?? []).filter(
+    (bonus) =>
+      ABILITY_KEYS.includes(bonus.ability) && bonus.value > 0 && bonus.value <= 30,
+  );
+  return {
+    ...(container ? { container } : {}),
+    ...(weightless ? { weightless } : {}),
+    ...(charges ? { charges } : {}),
+    ...(bonuses ? { bonuses } : {}),
+    ...(entry.bonusWhen && BONUS_CONDITIONS.includes(entry.bonusWhen)
+      ? { bonusWhen: entry.bonusWhen }
+      : {}),
+    ...(entry.saveAbility && ABILITY_KEYS.includes(entry.saveAbility)
+      ? { saveAbility: entry.saveAbility }
+      : {}),
+    ...(entry.spellClasses?.length ? { spellClasses: entry.spellClasses } : {}),
+    ...(abilityBonuses.length ? { abilityBonuses } : {}),
+    ...(entry.strength ? { strength: entry.strength } : {}),
+    ...(entry.stealth ? { stealth: true } : {}),
+  };
+}
+
+const LIMITED_MARTIAL =
+  /martial weapons that have the ([^-]*?) propert|bro\u0144 wojskowa o w\u0142a\u015bciwo\u015bci ([^-,]*)/i;
+
+function limitedMartial(entry: ItemEntry, limit: string): boolean {
+  const codes = [
+    ...(/finesse|finezyj/i.test(limit) ? ['F'] : []),
+    ...(/light|lekka/i.test(limit) ? ['L'] : []),
+  ];
+  return (entry.propertyRefs ?? []).some((ref) => codes.includes(ref.split('|')[0]!));
+}
+
+const NIMBLE_MARTIAL =
+  /melee martial weapons without[^,]*|bro\u0144 wojskowa do walki wr\u0119cz bez[^,]*/gi;
+const RANGED_MARTIAL = /ranged martial weapons?|dystansowa bro\u0144 wojskowa/gi;
+
+function partlyMartial(entry: ItemEntry, proficiencies: string): boolean {
+  if (!/martial|wojen|wojsk/i.test(entry.weaponCategory ?? '')) return false;
+  const ranged = /ranged|dystans/i.test(entry.type);
+  const heavy = (entry.propertyRefs ?? []).some((ref) =>
+    ['H', '2H'].includes(ref.split('|')[0]!),
+  );
+  return (
+    (ranged && proficiencies.search(RANGED_MARTIAL) >= 0) ||
+    (!ranged && !heavy && proficiencies.search(NIMBLE_MARTIAL) >= 0)
+  );
+}
+
+export function isProficient(entry: ItemEntry, listed: string): boolean {
+  if (partlyMartial(entry, listed)) return true;
+  const proficiencies = listed.replace(NIMBLE_MARTIAL, '').replace(RANGED_MARTIAL, '');
   const known = proficiencies.toLowerCase();
   const category = entry.weaponCategory ?? '';
+  const limit = LIMITED_MARTIAL.exec(proficiencies);
+  const martial =
+    limit === null
+      ? /martial|wojen|wojsk/.test(known)
+      : limitedMartial(entry, limit[1] ?? limit[2]!) ||
+        /martial|wojen|wojsk/.test(known.replace(limit[0].toLowerCase(), ''));
   return (
-    (/martial|wojen|wojsk/i.test(category) && /martial|wojen|wojsk/.test(known)) ||
+    (/martial|wojen|wojsk/i.test(category) && martial) ||
     (/simple|prost/i.test(category) && /simple|prost/.test(known)) ||
     (entry.name.trim() !== '' && known.includes(entry.name.trim().toLowerCase()))
   );
+}
+
+export function trainedItem(item: InventoryItem, proficiencies: string): InventoryItem {
+  const { weapon } = item;
+  if (!weapon || weapon.proficient || !weapon.category) return item;
+  const entry = {
+    name: item.name,
+    type: weapon.ranged ? 'Ranged Weapon' : 'Melee Weapon',
+    weaponCategory: weapon.category,
+    propertyRefs: weapon.codes ?? [],
+  } as unknown as ItemEntry;
+  return isProficient(entry, proficiencies)
+    ? { ...item, weapon: { ...weapon, proficient: true } }
+    : item;
 }
 
 const CONSUMABLE_TYPES = new Set([
@@ -132,6 +258,11 @@ function weaponStats(entry: ItemEntry, proficiencies: string): WeaponStats | und
     (entry.damage ?? '').trim(),
   );
   if (!damage) return undefined;
+  const category = /simple|prost/i.test(entry.weaponCategory ?? '')
+    ? ('simple' as const)
+    : /martial|wojen|wojsk/i.test(entry.weaponCategory ?? '')
+      ? ('martial' as const)
+      : undefined;
   return {
     damage: damage[1]!.replace(/\s+/g, ''),
     damageType: damage[2]!.trim(),
@@ -142,6 +273,11 @@ function weaponStats(entry: ItemEntry, proficiencies: string): WeaponStats | und
     range: entry.range ?? '',
     properties: entry.properties ?? '',
     mastery: entry.mastery ?? '',
+    ...(entry.versatile ? { versatile: entry.versatile } : {}),
+    ...(entry.propertyRefs?.length
+      ? { codes: entry.propertyRefs.map((ref) => ref.split('|')[0]!) }
+      : {}),
+    ...(category ? { category } : {}),
   };
 }
 
@@ -152,34 +288,102 @@ export function itemRow(
 ): InventoryItem {
   const armorType = parseArmorType(entry.type);
   const baseAc = Number.parseInt(entry.ac, 10);
-  const body = text(entry);
   const weight = firstNumber(entry.weight ?? '');
-  const charges = explicitCharges(entry) ?? itemCharges(body);
-  const bonuses = explicitBonuses(entry) ?? itemBonuses(body);
+  const rules = entryRules(entry);
   const weapon = weaponStats(entry, proficiencies);
-  const weightless =
-    /regardless of its contents|niezależnie od (?:jej |jego |swojej )?zawartości/i.test(
-      body,
-    );
-  const container = weightless || /holds up to|can hold|mieści/i.test(body);
-  const consumable = !charges && consumableEntry(entry);
+  const consumable = !rules.charges && consumableEntry(entry);
   return {
     id: uid(),
     name: entry.name,
     quantity,
     notes: [entry.type, entry.rarity].filter(Boolean).join(' - '),
     itemId: entry.id,
-    ...(armorType || weapon || bonuses ? { equipped: true } : {}),
+    ...(armorType || weapon || rules.bonuses || rules.abilityBonuses
+      ? { equipped: true }
+      : {}),
     ...(armorType ? { armorType } : {}),
     ...(Number.isFinite(baseAc) ? { baseAc } : {}),
     ...(entry.attunement ? { attunement: true } : {}),
     ...(weight ? { weight } : {}),
-    ...(container ? { container } : {}),
-    ...(weightless ? { weightless } : {}),
+    ...rules,
     ...(consumable ? { consumable } : {}),
-    ...(charges ? { charges } : {}),
-    ...(bonuses ? { bonuses } : {}),
     ...(weapon ? { weapon } : {}),
+    rules: ITEM_RULES,
+  };
+}
+
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+export function refreshedItem(
+  item: InventoryItem,
+  entries: readonly ItemEntry[],
+  occupied = false,
+): InventoryItem {
+  const [entry] = entries;
+  if (!entry || item.rules === ITEM_RULES || isPersonal(entry)) return item;
+  const fresh = itemRow(entry, item.quantity);
+  const described = entries.map((version) => describedRules(version, true));
+  const next: InventoryItem = { ...item, rules: ITEM_RULES };
+  const known = (key: 'bonuses' | 'container' | 'weightless') =>
+    item[key] === undefined || described.some((rules) => same(rules[key], item[key]));
+  const set = <K extends keyof InventoryItem>(key: K, value: InventoryItem[K]) => {
+    if (value === undefined) delete next[key];
+    else next[key] = value;
+  };
+  if (known('bonuses')) set('bonuses', fresh.bonuses);
+  if (known('weightless')) set('weightless', fresh.weightless);
+  if (known('container') && (fresh.container || !occupied))
+    set('container', fresh.container);
+  const { charges } = item;
+  if (!charges || described.some((rules) => rules.charges?.max === charges.max))
+    set(
+      'charges',
+      fresh.charges && {
+        ...fresh.charges,
+        used: Math.min(charges?.used ?? 0, fresh.charges.max),
+      },
+    );
+  for (const key of [
+    'bonusWhen',
+    'saveAbility',
+    'spellClasses',
+    'abilityBonuses',
+    'strength',
+    'stealth',
+  ] as const)
+    if (item[key] === undefined) set(key, fresh[key]);
+  if (item.weapon && fresh.weapon) {
+    const { versatile, codes, category } = fresh.weapon;
+    next.weapon = {
+      ...item.weapon,
+      ...(versatile ? { versatile } : {}),
+      ...(codes ? { codes } : {}),
+      ...(category ? { category } : {}),
+    };
+  }
+  return next;
+}
+
+export function isVariantRow(item: InventoryItem, entry: ItemEntry): boolean {
+  return (
+    item.baseItemId !== undefined ||
+    (Boolean(item.weapon ?? item.armorType) && !entry.damage && !entry.ac)
+  );
+}
+
+export function variantRow(row: InventoryItem, base: InventoryItem): InventoryItem {
+  return {
+    ...base,
+    ...(row.bonuses ? { bonuses: row.bonuses } : {}),
+    ...(row.spellClasses ? { spellClasses: row.spellClasses } : {}),
+    ...(row.abilityBonuses ? { abilityBonuses: row.abilityBonuses } : {}),
+    ...(row.charges ? { charges: row.charges } : {}),
+    ...(row.attunement ? { attunement: true } : {}),
+    id: row.id,
+    name: `${row.name} (${base.name})`,
+    notes: row.notes,
+    itemId: row.itemId!,
+    baseItemId: base.itemId!,
   };
 }
 

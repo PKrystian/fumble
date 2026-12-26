@@ -1,3 +1,4 @@
+import { Download, Upload } from 'lucide-react';
 import { useRef, useState } from 'react';
 import {
   CharacterImportDialog,
@@ -5,6 +6,7 @@ import {
 } from '@/features/character/CharacterImportDialog';
 import {
   characterFileText,
+  MAX_CHARACTER_FILE_BYTES,
   parseCharacterFile,
 } from '@/features/character/characterData';
 import { layoutSnapshot, useLayoutStore } from '@/features/character/layoutStore';
@@ -14,6 +16,7 @@ import {
   useCharacterStore,
 } from '@/features/character/store';
 import { downloadTextFile } from '@/features/storage/downloadFile';
+import { copyName } from '@/features/ui/copyName';
 import { Button } from '@/features/ui/primitives';
 import { Link } from '@/i18n/path';
 import { useT } from '@/i18n/useT';
@@ -55,6 +58,8 @@ export function CharacterBackupRow({ busy, notify, onChange }: CharacterBackupRo
 
   const selectFile = async (file: File) => {
     try {
+      if (file.size > MAX_CHARACTER_FILE_BYTES)
+        throw new Error('character-file-too-large');
       const parsed = parseCharacterFile(await file.text());
       setPreview({ ...parsed, filename: file.name });
     } catch (error) {
@@ -70,9 +75,11 @@ export function CharacterBackupRow({ busy, notify, onChange }: CharacterBackupRo
     const ids = useCharacterStore
       .getState()
       .importCharacters(selected.characters, mode, (character) =>
-        t('character.list.copyName', {
-          name: character.name.trim() || t('character.unnamed'),
-        }),
+        copyName(
+          character.name.trim() || t('character.unnamed'),
+          Object.values(useCharacterStore.getState().characters).map(({ name }) => name),
+          t,
+        ),
       );
     if (applyLayout) useLayoutStore.getState().applyLayout(selected.layout);
     setPreview(null);
@@ -100,7 +107,7 @@ export function CharacterBackupRow({ busy, notify, onChange }: CharacterBackupRo
           aria-label={t('data.tools.downloadNamed', { tool })}
           onClick={exportAll}
         >
-          {t('data.tools.download')}
+          <Download size={16} aria-hidden="true" /> {t('data.tools.download')}
         </Button>
         <Button
           ref={importButton}
@@ -109,7 +116,7 @@ export function CharacterBackupRow({ busy, notify, onChange }: CharacterBackupRo
           aria-label={t('data.tools.importNamed', { tool })}
           onClick={() => fileInput.current?.click()}
         >
-          {t('data.tools.importFile')}
+          <Upload size={16} aria-hidden="true" /> {t('data.tools.importFile')}
         </Button>
         <input
           ref={fileInput}

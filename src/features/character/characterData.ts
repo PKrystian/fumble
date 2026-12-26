@@ -1,10 +1,13 @@
 import {
   ABILITY_KEYS,
   ACCENTS,
+  BONUS_CONDITIONS,
   BONUS_KEYS,
   COMPANION_KINDS,
   CHARGE_RESETS,
+  DAMAGE_TYPES,
   DOWNTIME_KINDS,
+  EDITIONS,
   CONDITION_IDS,
   EFFECT_BONUS_MAX,
   EFFECT_DICE_PATTERN,
@@ -15,11 +18,14 @@ import {
   EFFECT_TARGETS,
   GRANT_ARMOR,
   GRANT_WEAPONS,
+  HALF_PROFICIENCY,
   MAX_GRANTED_CANTRIPS,
   WEAPON_ABILITIES,
   LEGACY_SYNC,
   RESOURCE_RESETS,
+  SPEED_CONDITIONS,
   SYNCED_FIELDS,
+  TOOL_CHOICE_SOURCES,
   createCharacter,
   xpForLevel,
   uid,
@@ -30,7 +36,7 @@ import { isFolder, isTagList } from './organize';
 export const CHARACTERS_KEY = 'fumble-characters';
 export const CHARACTER_VERSION = 3;
 export const CHARACTER_FILE_APP = 'fumble-characters';
-export const MAX_CHARACTER_FILE_BYTES = 10 * 1024 * 1024;
+export const MAX_CHARACTER_FILE_BYTES = 200 * 1024 * 1024;
 
 export interface CharacterCollection {
   characters: Record<string, Character>;
@@ -67,7 +73,34 @@ const shape =
 
 const ability = oneOf(...ABILITY_KEYS);
 const named = { id: text, name: text, notes: text };
+const damageType = oneOf(...DAMAGE_TYPES);
+const edition = oneOf(...EDITIONS);
 const featureGrants: Check = shape({
+  unarmed: optional(
+    shape({
+      die: number,
+      dex: optional(boolean),
+      monk: optional(edition),
+      damageType: optional(damageType),
+    }),
+  ),
+  resist: optional(list(damageType)),
+  sturdy: optional(boolean),
+  powerful: optional(boolean),
+  initiative: optional(
+    shape({ ability: optional(ability), proficiency: optional(boolean) }),
+  ),
+  saves: optional(list(ability)),
+  saveAbility: optional(ability),
+  speed: optional(
+    shape({
+      bonus: optional(number),
+      climb: optional(boolean),
+      swim: optional(boolean),
+      when: optional(oneOf(...SPEED_CONDITIONS)),
+    }),
+  ),
+  acBonus: optional(number),
   cantrips: optional(
     (value) =>
       Number.isInteger(value) &&
@@ -79,12 +112,17 @@ const featureGrants: Check = shape({
   weapons: optional(list(oneOf(...GRANT_WEAPONS))),
   weaponNames: optional(list(text)),
   tools: optional(list(text)),
+  toolChoice: optional(oneOf(...TOOL_CHOICE_SOURCES)),
+  masteries: optional(list(text)),
+  walkSpeed: optional(number),
+  halfProficiency: optional(oneOf(...HALF_PROFICIENCY)),
 });
 
 const inventoryItem: Check = shape({
   ...named,
   quantity: number,
   itemId: optional(text),
+  baseItemId: optional(text),
   armorType: optional(oneOf('light', 'medium', 'heavy', 'shield')),
   baseAc: optional(number),
   equipped: optional(boolean),
@@ -106,6 +144,15 @@ const inventoryItem: Check = shape({
   bonuses: optional(
     shape(Object.fromEntries(BONUS_KEYS.map((key) => [key, optional(number)]))),
   ),
+  bonusWhen: optional(oneOf(...BONUS_CONDITIONS)),
+  saveAbility: optional(ability),
+  spellClasses: optional(list(text)),
+  abilityBonuses: optional(
+    list(shape({ ability, value: number, set: optional(boolean) })),
+  ),
+  strength: optional(number),
+  stealth: optional(boolean),
+  rules: optional(number),
   weapon: optional(
     shape({
       damage: text,
@@ -117,6 +164,9 @@ const inventoryItem: Check = shape({
       range: text,
       properties: text,
       mastery: text,
+      versatile: optional(text),
+      codes: optional(list(text)),
+      category: optional(oneOf('simple', 'martial')),
     }),
   ),
 });
@@ -168,7 +218,13 @@ const characterFields: Record<string, Check> = {
   ac: number,
   acOverride: nullable(number),
   unarmoredDefense: nullable(
-    shape({ base: number, abilities: list(ability), allowShield: boolean, source: text }),
+    shape({
+      base: number,
+      abilities: list(ability),
+      allowShield: boolean,
+      source: text,
+      overArmor: optional(boolean),
+    }),
   ),
   initiativeOverride: nullable(number),
   speed: shape({ walk: number, swim: number, climb: number, fly: number }),
@@ -186,6 +242,8 @@ const characterFields: Record<string, Check> = {
   inspiration: boolean,
   xp: (value) => Number.isSafeInteger(value) && (value as number) >= 0,
   spellcastingAbility: nullable(ability),
+  casting: optional(list(shape({ name: text, ability, classId: text }))),
+  edition: optional(edition),
   spellSlots: list(
     shape({
       level: number,
@@ -225,6 +283,7 @@ const characterFields: Record<string, Check> = {
       featId: optional(text),
       boonId: optional(text),
       optionId: optional(text),
+      optionalFeatureId: optional(text),
       grants: optional(featureGrants),
     }),
   ),
@@ -245,6 +304,7 @@ const characterFields: Record<string, Check> = {
       max: number,
       used: number,
       reset: oneOf(...RESOURCE_RESETS),
+      key: optional(text),
     }),
   ),
   companions: list(
@@ -272,6 +332,8 @@ const characterFields: Record<string, Check> = {
     }),
   ),
   notes: text,
+  contentLocale: optional(text),
+  circleLand: optional(text),
   createdAt: number,
   updatedAt: number,
 };

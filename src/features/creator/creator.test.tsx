@@ -1,3 +1,4 @@
+import { useContentModeStore } from '@/features/ui/contentModeStore';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
@@ -126,10 +127,12 @@ describe('character creator', () => {
       'step',
     );
     fireEvent.change(screen.getByLabelText('Starting level'), { target: { value: '3' } });
-    fireEvent.change(screen.getByLabelText('Wizard Subclass'), {
-      target: { value: 'Evoker|XPHB' },
-    });
+    expect(screen.queryByRole('radio', { name: /^Bladesinger/ })).toBeNull();
+    fireEvent.click(screen.getByRole('radio', { name: /^Evoker/ }));
     expect(store().draft.subclass).toBe('Evoker|XPHB');
+    expect(screen.getByText('About Evoker')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('checkbox', { name: /^Show options from books/ }));
+    expect(screen.getByRole('radio', { name: /^Bladesinger/ })).toBeInTheDocument();
     expect(screen.getByText('About Wizard')).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Starting level'), { target: { value: '1' } });
     expect(store().draft.subclass).toBe('');
@@ -179,14 +182,17 @@ describe('character creator', () => {
     fireEvent.change(screen.getByLabelText('Increase by 1'), {
       target: { value: 'con' },
     });
-    fireEvent.change(screen.getByLabelText('Spellcasting ability for these spells'), {
+    fireEvent.change(screen.getByLabelText(/^Spellcasting ability/), {
       target: { value: 'int' },
     });
     expect(store().draft.spellAbilities).toEqual({ background: 'int' });
     next();
     fireEvent.click(radio(/^Elf/));
+    expect(screen.getByLabelText('High Elf')).toHaveAccessibleDescription(
+      /Prestidigitation/,
+    );
     fireEvent.click(screen.getByLabelText('High Elf'));
-    fireEvent.change(screen.getByLabelText('Spellcasting ability for these spells'), {
+    fireEvent.change(screen.getByLabelText(/^Spellcasting ability/), {
       target: { value: 'int' },
     });
     check('Perception');
@@ -329,9 +335,7 @@ describe('character creator', () => {
     mount();
     fireEvent.click(await screen.findByRole('radio', { name: /^Fighter/ }));
     fireEvent.change(screen.getByLabelText('Starting level'), { target: { value: '3' } });
-    fireEvent.change(screen.getByLabelText('Fighter Subclass'), {
-      target: { value: 'Champion|XPHB' },
-    });
+    fireEvent.click(screen.getByRole('radio', { name: /^Champion/ }));
     step('Species');
     fireEvent.click(radio(/^Human/));
     fireEvent.click(screen.getByLabelText('Small'));
@@ -398,6 +402,7 @@ describe('character creator', () => {
         plus1: 'con',
         speciesId: 'elf',
         lineage: 'Lorwyn',
+        speciesSkills: ['insight'],
         order: 'warden',
         spellAbilities: { background: 'wis', species: 'wis' },
         speciesSpells: ['druidcraft'],
@@ -472,7 +477,8 @@ describe('character creator', () => {
       expect.objectContaining({
         name: 'Proficiencies',
         notes: 'Dice Set',
-        grants: { tools: ['Dice Set'] },
+        source: 'Soldier',
+        grants: { tools: ['Dice Set'], toolChoice: 'background' },
       }),
       expect.objectContaining({ name: 'Defense', featId: 'defense' }),
       expect.objectContaining({ name: 'Weapon Mastery: Longsword, Shortbow, Dagger' }),
@@ -554,6 +560,16 @@ describe('character creator', () => {
     );
   });
 
+  it('says that only 2024 rules are available when the content is set to 2014', () => {
+    useContentModeStore.setState({ mode: '2014' });
+    mount();
+    expect(screen.getByText(/builds characters with the 2024 rules only/)).toBeVisible();
+    cleanup();
+    useContentModeStore.setState({ mode: '2024' });
+    mount();
+    expect(screen.queryByText(/builds characters with the 2024 rules only/)).toBeNull();
+  });
+
   it('offers Fumble subclasses and spells only when enabled or already chosen', async () => {
     act(() =>
       store().edit({
@@ -564,12 +580,9 @@ describe('character creator', () => {
       }),
     );
     mount();
-    const select = await screen.findByLabelText('Warlock Subclass');
-    expect(
-      within(select).getByRole('option', { name: 'Great Serpent' }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('radio', { name: /^Great Serpent/ })).toBeChecked();
     act(() => store().edit({ subclass: '' }));
-    expect(within(select).queryByRole('option', { name: 'Great Serpent' })).toBeNull();
+    expect(screen.queryByRole('radio', { name: /^Great Serpent/ })).toBeNull();
     act(() => store().edit({ step: 'spells' }));
     expect(await screen.findByRole('heading', { name: 'Spells' })).toBeInTheDocument();
     expect(screen.queryByText('Breath of Belladonna')).toBeNull();
@@ -610,13 +623,23 @@ describe('random characters and warnings', () => {
     ).toBeInTheDocument();
     const first = store().draft;
     act(() => store().edit({ name: 'Mine' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Random character' }));
+    const again = (item: RegExp) => {
+      fireEvent.click(screen.getByRole('button', { name: 'Random character' }));
+      fireEvent.click(screen.getByRole('menuitem', { name: item }));
+    };
+    again(/^Any class/);
     await act(async () => useDialogStore.getState().respond(false));
     expect(store().draft.name).toBe('Mine');
-    fireEvent.click(screen.getByRole('button', { name: 'Random character' }));
+    again(/^Any class/);
     await act(async () => useDialogStore.getState().respond(true));
     await waitFor(() => expect(store().draft.name).toBe(first.name));
     expect(store().draft.classId).toBe(first.classId);
+    act(() => store().edit({ step: 'class' }));
+    fireEvent.click(screen.getByRole('radio', { name: /^Wizard/ }));
+    again(/^Keep the class: Wizard/);
+    await act(async () => useDialogStore.getState().respond(true));
+    await waitFor(() => expect(store().draft.step).toBe('details'));
+    expect(store().draft.classId).toBe('wizard');
   });
 
   it('leaves the name empty when no names can be loaded', async () => {
@@ -879,11 +902,7 @@ describe('custom background', () => {
     );
     mount();
     expect(await screen.findByRole('radio', { name: /^Emberwright/ })).toBeChecked();
-    const subclass = screen.getByLabelText('Emberwright Subclass');
-    const forge = within(subclass).getByRole('option', {
-      name: 'Forge',
-    }) as HTMLOptionElement;
-    fireEvent.change(subclass, { target: { value: forge.value } });
+    fireEvent.click(screen.getByRole('radio', { name: /^Forge/ }));
     step('Skills');
     expect(screen.getByText(/Dagger, 2 GP/)).toBeInTheDocument();
     step('Name');
@@ -892,7 +911,7 @@ describe('custom background', () => {
     const id = useCharacterStore.getState().order[0]!;
     expect(useCharacterStore.getState().characters[id]).toMatchObject({
       className: classId,
-      subclass: forge.value,
+      subclass: 'Forge|HB',
       level: 3,
     });
     useHomebrewStore.setState({ entries: [] });

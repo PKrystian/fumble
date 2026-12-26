@@ -1,3 +1,4 @@
+import { RotateCcw } from 'lucide-react';
 import { Button, SearchField, Select } from '@/features/ui/primitives';
 import { Link } from '@/i18n/path';
 import { useT } from '@/i18n/useT';
@@ -76,7 +77,7 @@ export function WikiCatalog({
           variant="ghost"
           onClick={() => update({ category: null, uncategorized: null, page: null })}
         >
-          {t('wiki.resetCategory')}
+          <RotateCcw size={16} aria-hidden="true" /> {t('wiki.resetCategory')}
         </Button>
       )}
       <p role="status" className="text-sm text-ink-400">

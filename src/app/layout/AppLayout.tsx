@@ -1,5 +1,5 @@
 import { Button, IconButton } from '@/features/ui/primitives';
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Menu, Search, X } from 'lucide-react';
 import { DiceAnimation } from '@/features/dice/DiceAnimation';
@@ -9,6 +9,7 @@ import { Lightbox } from '@/features/ui/Lightbox';
 import '@/features/ui/readingStore';
 import '@/features/ui/themeStore';
 import { useSidebarStore } from '@/features/ui/sidebarStore';
+import { useCoarsePointer, useMinWidth } from '@/features/ui/viewport';
 import { Logo } from '@/features/ui/Logo';
 import { useSearchStore } from '@/features/search/searchStore';
 import { Link } from '@/i18n/path';
@@ -16,14 +17,17 @@ import { stripLocale } from '@/i18n/pathUtils';
 import { useT } from '@/i18n/useT';
 import { LegalFooter } from '@/features/legal/LegalFooter';
 import { revealApp } from '@/seo/prerendered';
+import { KeptDataNotice } from '@/features/storage/KeptDataNotice';
 import { STORAGE_ERROR_EVENT } from '@/features/storage/safeStorage';
 import { useDialogFocus } from '@/features/ui/useDialogFocus';
+import { DialogBackGuard } from '@/features/ui/DialogBackGuard';
 import { OfflineNotices } from '@/features/offline/OfflineNotices';
 import { DriveAutoSync } from '@/features/drive/DriveAutoSync';
 import { LiveNotices } from '@/features/live/LiveWidgets';
 import { DiscordWatchers } from '@/features/discord/DiscordWatchers';
 import { ToolGuide } from '@/features/toolGuides/ToolGuide';
 import { Sidebar } from './Sidebar';
+import { useScrollMemory } from './useScrollMemory';
 
 const SearchPalette = lazy(() =>
   import('@/features/search/SearchPalette').then((module) => ({
@@ -46,7 +50,7 @@ function StorageNotice() {
   return (
     <div
       role="alert"
-      className="fixed bottom-4 left-4 right-4 z-[90] flex items-center justify-between gap-3 rounded-lg border border-red-400/50 bg-ink-900 p-3 text-sm text-red-200 shadow-xl md:left-auto md:max-w-md"
+      className="flex items-center justify-between gap-3 rounded-lg border border-red-400/50 bg-ink-900 p-3 text-sm text-red-200 shadow-xl"
     >
       <span>
         {t('common.storageError')}{' '}
@@ -78,6 +82,11 @@ function classRouteKey(pathname: string): string | undefined {
   return segments[compendiumIndex + 2];
 }
 
+function staysOnClass(from: string, to: string): boolean {
+  const key = classRouteKey(to);
+  return key !== undefined && key === classRouteKey(from);
+}
+
 function sectionOf(pathname: string): string {
   return stripLocale(pathname).rest.split('/')[1] ?? '';
 }
@@ -85,11 +94,12 @@ function sectionOf(pathname: string): string {
 export function AppLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const mobileDialogRef = useDialogFocus(mobileOpen, () => setMobileOpen(false));
-  const collapsed = useSidebarStore((s) => s.collapsed);
+  const roomy = useMinWidth(1024);
+  const coarse = useCoarsePointer();
+  const collapsed = useSidebarStore((s) => s.collapsed) || !roomy;
   const searchOpen = useSearchStore((s) => s.open);
   const setSearchOpen = useSearchStore((s) => s.setOpen);
   const location = useLocation();
-  const previousPathname = useRef(location.pathname);
   const announcedPathname = useRef(location.pathname);
   const initialPathname = useRef(location.pathname);
   const [announcement, setAnnouncement] = useState('');
@@ -108,21 +118,7 @@ export function AppLayout() {
     }
   }, [location.pathname]);
 
-  useLayoutEffect(() => {
-    const previous = previousPathname.current;
-    previousPathname.current = location.pathname;
-    if (
-      previous !== location.pathname &&
-      classRouteKey(previous) === classRouteKey(location.pathname) &&
-      classRouteKey(location.pathname) !== undefined
-    )
-      return;
-
-    const main = document.getElementById('app-scroll');
-    if (!main) return;
-    main.scrollTop = 0;
-    main.scrollLeft = 0;
-  }, [location.pathname]);
+  useScrollMemory('app-scroll', staysOnClass);
 
   useEffect(() => {
     const previous = announcedPathname.current;
@@ -152,22 +148,27 @@ export function AppLayout() {
     return () => observer.disconnect();
   }, []);
 
+  const playerScreen = /\/dm\/(?:initiative|battle-map)\/players\/?$/.test(
+    location.pathname,
+  );
+
   return (
     <div className="flex h-full print:block print:h-auto">
       <a href="#main-content" className="skip-link">
         {t('common.skipToContent')}
       </a>
-      <aside
+      <div
         className={[
-          'hidden shrink-0 border-r border-ink-700 bg-ink-900 transition-[width] md:block print:hidden',
-          collapsed ? 'w-16' : 'w-64',
+          'hidden shrink-0 border-r border-ink-700 bg-ink-900 transition-[width] print:hidden',
+          playerScreen ? '' : 'md:block',
+          collapsed ? (coarse ? 'w-22' : 'w-16') : 'w-64',
         ].join(' ')}
       >
-        <Sidebar />
-      </aside>
+        <Sidebar {...(roomy ? {} : { onExpand: () => setMobileOpen(true) })} />
+      </div>
 
       {mobileOpen && (
-        <div className="fixed inset-0 z-40 md:hidden">
+        <div className="fixed inset-0 z-40 lg:hidden">
           <button
             type="button"
             aria-label={t('common.closeMenu')}
@@ -212,7 +213,7 @@ export function AppLayout() {
           </Button>
           <Link
             to="/"
-            aria-label={t('common.returnHome')}
+            aria-label={`Fumble, ${t('common.returnHome')}`}
             className="flex items-center gap-1.5 rounded-md font-display text-xl font-black tracking-tight text-ink-50"
           >
             <Logo className="h-7 w-7 text-ink-50" />
@@ -256,10 +257,14 @@ export function AppLayout() {
       <DiceAnimation />
       <Lightbox />
       <ConfirmDialog />
-      <StorageNotice />
-      <OfflineNotices />
+      <DialogBackGuard />
+      <div className="notice-stack">
+        <LiveNotices />
+        <OfflineNotices />
+        <KeptDataNotice />
+        <StorageNotice />
+      </div>
       <DriveAutoSync />
-      <LiveNotices />
       <DiscordWatchers />
     </div>
   );

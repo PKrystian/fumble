@@ -47,8 +47,8 @@ describe('loot reward history', () => {
       </MemoryRouter>,
     );
     const settings = structuredClone(store.data.settings);
-    fireEvent.click(screen.getByRole('button', { name: 'Open reward: Dragon' }));
-    expect(screen.getByRole('button', { name: 'Open reward: Dragon' })).toHaveAttribute(
+    fireEvent.click(screen.getByRole('button', { name: /^Open reward: Dragon / }));
+    expect(screen.getByRole('button', { name: /^Open reward: Dragon / })).toHaveAttribute(
       'aria-pressed',
       'true',
     );

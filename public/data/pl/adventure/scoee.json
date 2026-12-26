@@ -22,7 +22,7 @@
               ]
             },
             "W załączeniu znajdują się następujące załączniki:",
-            "{@adventure Dodatek A|SCoEE|1} przedstawia trzy magiczne przedmioty z 2024 {@i Przewodnik Mistrza Lochów}, które pojawiają się w tej przygodzie. Postacie mogą zdobywać te przedmioty podczas gry. Według twojego uznania postacie mogą zdobyć jeden lub więcej z tych skarbów w nagrodę za ukończenie tej przygody."
+            "{@adventure Dodatek A|SCoEE|1} przedstawia trzy magiczne przedmioty z 2024 {@i Przewodnik Mistrza Podziemi}, które pojawiają się w tej przygodzie. Postacie mogą zdobywać te przedmioty podczas gry. Według twojego uznania postacie mogą zdobyć jeden lub więcej z tych skarbów w nagrodę za ukończenie tej przygody."
           ]
         },
         {
@@ -43,7 +43,7 @@
             },
             {
               "type": "entries",
-              "name": "Haczyki na przygody",
+              "name": "Zaczepki Przygód",
               "id": "005",
               "entries": [
                 "Na początku przygody bohaterowie zostają wezwani przed królową Yolande, władczynię narodu Celene. Jeśli odpowiedź na wezwanie królowej nie jest wystarczającą motywacją, możesz dodatkowo przekonać drużynę jednym z poniższych haków przygodowych:",
@@ -77,13 +77,13 @@
                   "items": [
                     {
                       "type": "item",
-                      "name": "Smocza Lanca",
+                      "name": "Dragonlance",
                       "entry": "Zrujnowana świątynia leży w górach pomiędzy Solace i Haven. Pierwotny Nexus to pozostałość po bogu Chaosu, który został uwięziony przez Reorxa na długo przed rozpoczęciem pisanej historii. Królową Yolande zastępuje Władca Lasu, mądry jednorożec żyjący w Ciemnym Lesie."
                     },
                     {
                       "type": "item",
                       "name": "Eberron",
-                      "entry": "W Aundair świątynia leży na pustyni wokół miasta Wyr. Zamiast Królowej Yolande, orkowy Strażnik Bramy imieniem Rhasshaven szuka pomocy bohaterów. Śniąca Ciemność zastępuje Starsze Oko Żywiołu."
+                      "entry": "W Aundair świątynia leży w dziczy wokół miasta Wyr. Zamiast Królowej Yolande, orkowy Strażnik Bramy imieniem Rhasshaven szuka pomocy bohaterów. Śniąca Ciemność zastępuje Starsze Oko Żywiołu."
                     },
                     {
                       "type": "item",
@@ -366,7 +366,7 @@
             },
             {
               "type": "entries",
-              "name": "Cechy świątyni",
+              "name": "Cechy Świątyni",
               "id": "01b",
               "entries": [
                 "Świątynia ma następujące cechy:",
@@ -397,7 +397,7 @@
                     {
                       "type": "item",
                       "name": "Gruz",
-                      "entry": "Jak pokazano na mapie, obszary gruzów są {@variantrule Difficult Terrain|XPHB} i może zapewnić osłonę."
+                      "entry": "Jak pokazano na mapie, obszary gruzów są {@variantrule Difficult Terrain|XPHB|trudnym terenem} i może zapewnić osłonę."
                     },
                     {
                       "type": "item",
@@ -407,7 +407,7 @@
                     {
                       "type": "item",
                       "name": "Okna",
-                      "entry": "Okna świątyni mają kształt szczelin strzałowych i są osłonięte żelaznymi kratami. Tylko małe stworzenia mogą się przez nie przecisnąć. Każdy parapet znajduje się na zewnątrz na wysokości 15 stóp nad ziemią."
+                      "entry": "Okna świątyni mają kształt szczelin strzałowych i są osłonięte żelaznymi kratami. Tylko malutkie stworzenia mogą się przez nie przecisnąć. Każdy parapet znajduje się na zewnątrz na wysokości 15 stóp nad ziemią."
                     }
                   ]
                 }
@@ -428,7 +428,7 @@
                         "type": "internal",
                         "path": "adventure/ScoEE/002-map-0.01-temple-of-elemental-evil.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "title": "Mapa 1.1: Świątynia Żywiołu Zła",
                       "credit": "Stacey Allan & Will Doyle",
                       "width": 3018,
@@ -855,7 +855,7 @@
                         "Teren świątyni zarastają ciernie i chwasty. Od zachodu odgłosy szurania i złowieszczy chichot zwiastują nadejście kultystów."
                       ]
                     },
-                    "Obszar ten jest porośnięty liśćmi i jest {@variantrule Difficult Terrain|XPHB}.",
+                    "Obszar ten jest porośnięty liśćmi i jest {@variantrule Difficult Terrain|XPHB|trudnym terenem}.",
                     "Zbliżająca się grupa składa się z czterech ludzi {@creature Cultist Fanatic|XMM|Fanatycy kultystów} patrolujący teren świątyni. Kultyści pokonują trasę wokół świątyni co 20 minut. Dotrą do wejścia do przedsionka (obszar T2) za 3 minuty i znikną z pola widzenia po 5 minutach. Postacie mogą wśliznąć się do świątyni bez alarmowania kultystów, wbiegając do przedsionka lub czekając, aż kultyści znikną.",
                     "Alternatywnie, postacie mogą wykorzystać gęste zarośla do zaatakowania kultystów, co spowoduje, że kultyści będą mieli Utrudnienie w swoich testach Inicjatywy.",
                     {
@@ -944,7 +944,7 @@
                             },
                             {
                               "type": "item",
-                              "name": "Muł",
+                              "name": "Śluz",
                               "entry": "\"Skręć w lewo, w zachodnie skrzydło. Czekają tam na ciebie Dzieci Duszącego Szlamu\". Peluze wskazuje na {@area obszar T5|02b|x}."
                             },
                             {
@@ -1005,7 +1005,7 @@
                     },
                     {
                       "type": "entries",
-                      "name": "Totalizator piłkarski",
+                      "name": "Sadzawki",
                       "id": "02e",
                       "entries": [
                         "W tych obszarach podłoga świątyni zawaliła się, tworząc głębokie na 10 stóp doły wypełnione mętną wodą deszczową."
@@ -1086,7 +1086,7 @@
                     },
                     {
                       "type": "entries",
-                      "name": "Kociołki",
+                      "name": "Kosze z Żarem",
                       "id": "038",
                       "entries": [
                         "W ramach akcji stworzenie może kopnąć kocioł, powodując eksplozję palącego popiołu na zewnątrz. Każde stworzenie w odległości 15 stóp {@variantrule Cone [Area of Effect]|XPHB|Stożek} pochodzące z pieca muszą wytworzyć rzut obronny na Zręczność {@dc 12}, biorąc 7 ({@dice 2d6}) Obrażenia od ognia w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu."
@@ -1255,7 +1255,7 @@
                     "type": "internal",
                     "path": "adventure/ScoEE/004-map-0.02-primordial-nexus.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "title": "Mapa 1.2: Pierwotny Nexus",
                   "credit": "Stacey Allan & Will Doyle",
                   "width": 4096,
@@ -1270,7 +1270,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Funkcje pierwotnego Nexusa",
+                  "name": "Cechy pierwotnego Nexusa",
                   "id": "04c",
                   "entries": [
                     "Nexus ma następujące funkcje:",
@@ -1328,7 +1328,7 @@
                           "colLabels": [
                             "Basen",
                             "Żywioł",
-                            "Szkoda"
+                            "Obrażenia"
                           ],
                           "colStyles": [
                             "col-4",
@@ -1384,7 +1384,7 @@
         },
         {
           "type": "section",
-          "name": "Wnioski",
+          "name": "Zakończenie",
           "id": "052",
           "entries": [
             "Gdy postacie pokonają Ulsedrę Vox, wszyscy kultyści pozostający w świątyni uciekają, gdy powiedziano im, że ich przywódca zniknął. Bohaterowie mogą bez problemu opuścić budynek.",
@@ -1417,7 +1417,7 @@
           ]
         },
         "W załączeniu znajdują się następujące załączniki:",
-        "{@adventure Dodatek A|SCoEE|1} przedstawia trzy magiczne przedmioty z 2024 {@i Przewodnik Mistrza Lochów}, które pojawiają się w tej przygodzie. Postacie mogą zdobywać te przedmioty podczas gry. Według twojego uznania postacie mogą zdobyć jeden lub więcej z tych skarbów w nagrodę za ukończenie tej przygody."
+        "{@adventure Dodatek A|SCoEE|1} przedstawia trzy magiczne przedmioty z 2024 {@i Przewodnik Mistrza Podziemi}, które pojawiają się w tej przygodzie. Postacie mogą zdobywać te przedmioty podczas gry. Według twojego uznania postacie mogą zdobyć jeden lub więcej z tych skarbów w nagrodę za ukończenie tej przygody."
       ]
     },
     "0:003": {
@@ -1438,7 +1438,7 @@
         },
         {
           "type": "entries",
-          "name": "Haczyki na przygody",
+          "name": "Zaczepki Przygód",
           "id": "005",
           "entries": [
             "Na początku przygody bohaterowie zostają wezwani przed królową Yolande, władczynię narodu Celene. Jeśli odpowiedź na wezwanie królowej nie jest wystarczającą motywacją, możesz dodatkowo przekonać drużynę jednym z poniższych haków przygodowych:",
@@ -1472,13 +1472,13 @@
               "items": [
                 {
                   "type": "item",
-                  "name": "Smocza Lanca",
+                  "name": "Dragonlance",
                   "entry": "Zrujnowana świątynia leży w górach pomiędzy Solace i Haven. Pierwotny Nexus to pozostałość po bogu Chaosu, który został uwięziony przez Reorxa na długo przed rozpoczęciem pisanej historii. Królową Yolande zastępuje Władca Lasu, mądry jednorożec żyjący w Ciemnym Lesie."
                 },
                 {
                   "type": "item",
                   "name": "Eberron",
-                  "entry": "W Aundair świątynia leży na pustyni wokół miasta Wyr. Zamiast Królowej Yolande, orkowy Strażnik Bramy imieniem Rhasshaven szuka pomocy bohaterów. Śniąca Ciemność zastępuje Starsze Oko Żywiołu."
+                  "entry": "W Aundair świątynia leży w dziczy wokół miasta Wyr. Zamiast Królowej Yolande, orkowy Strażnik Bramy imieniem Rhasshaven szuka pomocy bohaterów. Śniąca Ciemność zastępuje Starsze Oko Żywiołu."
                 },
                 {
                   "type": "item",
@@ -1513,7 +1513,7 @@
     },
     "0:005": {
       "type": "entries",
-      "name": "Haczyki na przygody",
+      "name": "Zaczepki Przygód",
       "id": "005",
       "entries": [
         "Na początku przygody bohaterowie zostają wezwani przed królową Yolande, władczynię narodu Celene. Jeśli odpowiedź na wezwanie królowej nie jest wystarczającą motywacją, możesz dodatkowo przekonać drużynę jednym z poniższych haków przygodowych:",
@@ -1547,13 +1547,13 @@
           "items": [
             {
               "type": "item",
-              "name": "Smocza Lanca",
+              "name": "Dragonlance",
               "entry": "Zrujnowana świątynia leży w górach pomiędzy Solace i Haven. Pierwotny Nexus to pozostałość po bogu Chaosu, który został uwięziony przez Reorxa na długo przed rozpoczęciem pisanej historii. Królową Yolande zastępuje Władca Lasu, mądry jednorożec żyjący w Ciemnym Lesie."
             },
             {
               "type": "item",
               "name": "Eberron",
-              "entry": "W Aundair świątynia leży na pustyni wokół miasta Wyr. Zamiast Królowej Yolande, orkowy Strażnik Bramy imieniem Rhasshaven szuka pomocy bohaterów. Śniąca Ciemność zastępuje Starsze Oko Żywiołu."
+              "entry": "W Aundair świątynia leży w dziczy wokół miasta Wyr. Zamiast Królowej Yolande, orkowy Strażnik Bramy imieniem Rhasshaven szuka pomocy bohaterów. Śniąca Ciemność zastępuje Starsze Oko Żywiołu."
             },
             {
               "type": "item",
@@ -2146,7 +2146,7 @@
         },
         {
           "type": "entries",
-          "name": "Cechy świątyni",
+          "name": "Cechy Świątyni",
           "id": "01b",
           "entries": [
             "Świątynia ma następujące cechy:",
@@ -2177,7 +2177,7 @@
                 {
                   "type": "item",
                   "name": "Gruz",
-                  "entry": "Jak pokazano na mapie, obszary gruzów są {@variantrule Difficult Terrain|XPHB} i może zapewnić osłonę."
+                  "entry": "Jak pokazano na mapie, obszary gruzów są {@variantrule Difficult Terrain|XPHB|trudnym terenem} i może zapewnić osłonę."
                 },
                 {
                   "type": "item",
@@ -2187,7 +2187,7 @@
                 {
                   "type": "item",
                   "name": "Okna",
-                  "entry": "Okna świątyni mają kształt szczelin strzałowych i są osłonięte żelaznymi kratami. Tylko małe stworzenia mogą się przez nie przecisnąć. Każdy parapet znajduje się na zewnątrz na wysokości 15 stóp nad ziemią."
+                  "entry": "Okna świątyni mają kształt szczelin strzałowych i są osłonięte żelaznymi kratami. Tylko malutkie stworzenia mogą się przez nie przecisnąć. Każdy parapet znajduje się na zewnątrz na wysokości 15 stóp nad ziemią."
                 }
               ]
             }
@@ -2208,7 +2208,7 @@
                     "type": "internal",
                     "path": "adventure/ScoEE/002-map-0.01-temple-of-elemental-evil.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "title": "Mapa 1.1: Świątynia Żywiołu Zła",
                   "credit": "Stacey Allan & Will Doyle",
                   "width": 3018,
@@ -2635,7 +2635,7 @@
                     "Teren świątyni zarastają ciernie i chwasty. Od zachodu odgłosy szurania i złowieszczy chichot zwiastują nadejście kultystów."
                   ]
                 },
-                "Obszar ten jest porośnięty liśćmi i jest {@variantrule Difficult Terrain|XPHB}.",
+                "Obszar ten jest porośnięty liśćmi i jest {@variantrule Difficult Terrain|XPHB|trudnym terenem}.",
                 "Zbliżająca się grupa składa się z czterech ludzi {@creature Cultist Fanatic|XMM|Fanatycy kultystów} patrolujący teren świątyni. Kultyści pokonują trasę wokół świątyni co 20 minut. Dotrą do wejścia do przedsionka (obszar T2) za 3 minuty i znikną z pola widzenia po 5 minutach. Postacie mogą wśliznąć się do świątyni bez alarmowania kultystów, wbiegając do przedsionka lub czekając, aż kultyści znikną.",
                 "Alternatywnie, postacie mogą wykorzystać gęste zarośla do zaatakowania kultystów, co spowoduje, że kultyści będą mieli Utrudnienie w swoich testach Inicjatywy.",
                 {
@@ -2724,7 +2724,7 @@
                         },
                         {
                           "type": "item",
-                          "name": "Muł",
+                          "name": "Śluz",
                           "entry": "\"Skręć w lewo, w zachodnie skrzydło. Czekają tam na ciebie Dzieci Duszącego Szlamu\". Peluze wskazuje na {@area obszar T5|02b|x}."
                         },
                         {
@@ -2785,7 +2785,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Totalizator piłkarski",
+                  "name": "Sadzawki",
                   "id": "02e",
                   "entries": [
                     "W tych obszarach podłoga świątyni zawaliła się, tworząc głębokie na 10 stóp doły wypełnione mętną wodą deszczową."
@@ -2866,7 +2866,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Kociołki",
+                  "name": "Kosze z Żarem",
                   "id": "038",
                   "entries": [
                     "W ramach akcji stworzenie może kopnąć kocioł, powodując eksplozję palącego popiołu na zewnątrz. Każde stworzenie w odległości 15 stóp {@variantrule Cone [Area of Effect]|XPHB|Stożek} pochodzące z pieca muszą wytworzyć rzut obronny na Zręczność {@dc 12}, biorąc 7 ({@dice 2d6}) Obrażenia od ognia w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu."
@@ -3047,7 +3047,7 @@
     },
     "0:01b": {
       "type": "entries",
-      "name": "Cechy świątyni",
+      "name": "Cechy Świątyni",
       "id": "01b",
       "entries": [
         "Świątynia ma następujące cechy:",
@@ -3078,7 +3078,7 @@
             {
               "type": "item",
               "name": "Gruz",
-              "entry": "Jak pokazano na mapie, obszary gruzów są {@variantrule Difficult Terrain|XPHB} i może zapewnić osłonę."
+              "entry": "Jak pokazano na mapie, obszary gruzów są {@variantrule Difficult Terrain|XPHB|trudnym terenem} i może zapewnić osłonę."
             },
             {
               "type": "item",
@@ -3088,7 +3088,7 @@
             {
               "type": "item",
               "name": "Okna",
-              "entry": "Okna świątyni mają kształt szczelin strzałowych i są osłonięte żelaznymi kratami. Tylko małe stworzenia mogą się przez nie przecisnąć. Każdy parapet znajduje się na zewnątrz na wysokości 15 stóp nad ziemią."
+              "entry": "Okna świątyni mają kształt szczelin strzałowych i są osłonięte żelaznymi kratami. Tylko malutkie stworzenia mogą się przez nie przecisnąć. Każdy parapet znajduje się na zewnątrz na wysokości 15 stóp nad ziemią."
             }
           ]
         }
@@ -3109,7 +3109,7 @@
                 "type": "internal",
                 "path": "adventure/ScoEE/002-map-0.01-temple-of-elemental-evil.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "title": "Mapa 1.1: Świątynia Żywiołu Zła",
               "credit": "Stacey Allan & Will Doyle",
               "width": 3018,
@@ -3536,7 +3536,7 @@
                 "Teren świątyni zarastają ciernie i chwasty. Od zachodu odgłosy szurania i złowieszczy chichot zwiastują nadejście kultystów."
               ]
             },
-            "Obszar ten jest porośnięty liśćmi i jest {@variantrule Difficult Terrain|XPHB}.",
+            "Obszar ten jest porośnięty liśćmi i jest {@variantrule Difficult Terrain|XPHB|trudnym terenem}.",
             "Zbliżająca się grupa składa się z czterech ludzi {@creature Cultist Fanatic|XMM|Fanatycy kultystów} patrolujący teren świątyni. Kultyści pokonują trasę wokół świątyni co 20 minut. Dotrą do wejścia do przedsionka (obszar T2) za 3 minuty i znikną z pola widzenia po 5 minutach. Postacie mogą wśliznąć się do świątyni bez alarmowania kultystów, wbiegając do przedsionka lub czekając, aż kultyści znikną.",
             "Alternatywnie, postacie mogą wykorzystać gęste zarośla do zaatakowania kultystów, co spowoduje, że kultyści będą mieli Utrudnienie w swoich testach Inicjatywy.",
             {
@@ -3625,7 +3625,7 @@
                     },
                     {
                       "type": "item",
-                      "name": "Muł",
+                      "name": "Śluz",
                       "entry": "\"Skręć w lewo, w zachodnie skrzydło. Czekają tam na ciebie Dzieci Duszącego Szlamu\". Peluze wskazuje na {@area obszar T5|02b|x}."
                     },
                     {
@@ -3686,7 +3686,7 @@
             },
             {
               "type": "entries",
-              "name": "Totalizator piłkarski",
+              "name": "Sadzawki",
               "id": "02e",
               "entries": [
                 "W tych obszarach podłoga świątyni zawaliła się, tworząc głębokie na 10 stóp doły wypełnione mętną wodą deszczową."
@@ -3767,7 +3767,7 @@
             },
             {
               "type": "entries",
-              "name": "Kociołki",
+              "name": "Kosze z Żarem",
               "id": "038",
               "entries": [
                 "W ramach akcji stworzenie może kopnąć kocioł, powodując eksplozję palącego popiołu na zewnątrz. Każde stworzenie w odległości 15 stóp {@variantrule Cone [Area of Effect]|XPHB|Stożek} pochodzące z pieca muszą wytworzyć rzut obronny na Zręczność {@dc 12}, biorąc 7 ({@dice 2d6}) Obrażenia od ognia w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu."
@@ -3918,7 +3918,7 @@
             "Teren świątyni zarastają ciernie i chwasty. Od zachodu odgłosy szurania i złowieszczy chichot zwiastują nadejście kultystów."
           ]
         },
-        "Obszar ten jest porośnięty liśćmi i jest {@variantrule Difficult Terrain|XPHB}.",
+        "Obszar ten jest porośnięty liśćmi i jest {@variantrule Difficult Terrain|XPHB|trudnym terenem}.",
         "Zbliżająca się grupa składa się z czterech ludzi {@creature Cultist Fanatic|XMM|Fanatycy kultystów} patrolujący teren świątyni. Kultyści pokonują trasę wokół świątyni co 20 minut. Dotrą do wejścia do przedsionka (obszar T2) za 3 minuty i znikną z pola widzenia po 5 minutach. Postacie mogą wśliznąć się do świątyni bez alarmowania kultystów, wbiegając do przedsionka lub czekając, aż kultyści znikną.",
         "Alternatywnie, postacie mogą wykorzystać gęste zarośla do zaatakowania kultystów, co spowoduje, że kultyści będą mieli Utrudnienie w swoich testach Inicjatywy.",
         {
@@ -4035,7 +4035,7 @@
                 },
                 {
                   "type": "item",
-                  "name": "Muł",
+                  "name": "Śluz",
                   "entry": "\"Skręć w lewo, w zachodnie skrzydło. Czekają tam na ciebie Dzieci Duszącego Szlamu\". Peluze wskazuje na {@area obszar T5|02b|x}."
                 },
                 {
@@ -4084,7 +4084,7 @@
             },
             {
               "type": "item",
-              "name": "Muł",
+              "name": "Śluz",
               "entry": "\"Skręć w lewo, w zachodnie skrzydło. Czekają tam na ciebie Dzieci Duszącego Szlamu\". Peluze wskazuje na {@area obszar T5|02b|x}."
             },
             {
@@ -4143,7 +4143,7 @@
         },
         {
           "type": "entries",
-          "name": "Totalizator piłkarski",
+          "name": "Sadzawki",
           "id": "02e",
           "entries": [
             "W tych obszarach podłoga świątyni zawaliła się, tworząc głębokie na 10 stóp doły wypełnione mętną wodą deszczową."
@@ -4161,7 +4161,7 @@
     },
     "0:02e": {
       "type": "entries",
-      "name": "Totalizator piłkarski",
+      "name": "Sadzawki",
       "id": "02e",
       "entries": [
         "W tych obszarach podłoga świątyni zawaliła się, tworząc głębokie na 10 stóp doły wypełnione mętną wodą deszczową."
@@ -4273,7 +4273,7 @@
         },
         {
           "type": "entries",
-          "name": "Kociołki",
+          "name": "Kosze z Żarem",
           "id": "038",
           "entries": [
             "W ramach akcji stworzenie może kopnąć kocioł, powodując eksplozję palącego popiołu na zewnątrz. Każde stworzenie w odległości 15 stóp {@variantrule Cone [Area of Effect]|XPHB|Stożek} pochodzące z pieca muszą wytworzyć rzut obronny na Zręczność {@dc 12}, biorąc 7 ({@dice 2d6}) Obrażenia od ognia w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu."
@@ -4283,7 +4283,7 @@
     },
     "0:038": {
       "type": "entries",
-      "name": "Kociołki",
+      "name": "Kosze z Żarem",
       "id": "038",
       "entries": [
         "W ramach akcji stworzenie może kopnąć kocioł, powodując eksplozję palącego popiołu na zewnątrz. Każde stworzenie w odległości 15 stóp {@variantrule Cone [Area of Effect]|XPHB|Stożek} pochodzące z pieca muszą wytworzyć rzut obronny na Zręczność {@dc 12}, biorąc 7 ({@dice 2d6}) Obrażenia od ognia w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu."
@@ -4518,7 +4518,7 @@
                 "type": "internal",
                 "path": "adventure/ScoEE/004-map-0.02-primordial-nexus.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "title": "Mapa 1.2: Pierwotny Nexus",
               "credit": "Stacey Allan & Will Doyle",
               "width": 4096,
@@ -4533,7 +4533,7 @@
             },
             {
               "type": "entries",
-              "name": "Funkcje pierwotnego Nexusa",
+              "name": "Cechy pierwotnego Nexusa",
               "id": "04c",
               "entries": [
                 "Nexus ma następujące funkcje:",
@@ -4591,7 +4591,7 @@
                       "colLabels": [
                         "Basen",
                         "Żywioł",
-                        "Szkoda"
+                        "Obrażenia"
                       ],
                       "colStyles": [
                         "col-4",
@@ -4658,7 +4658,7 @@
             "type": "internal",
             "path": "adventure/ScoEE/004-map-0.02-primordial-nexus.webp"
           },
-          "imageType": "mapa",
+          "imageType": "map",
           "title": "Mapa 1.2: Pierwotny Nexus",
           "credit": "Stacey Allan & Will Doyle",
           "width": 4096,
@@ -4673,7 +4673,7 @@
         },
         {
           "type": "entries",
-          "name": "Funkcje pierwotnego Nexusa",
+          "name": "Cechy pierwotnego Nexusa",
           "id": "04c",
           "entries": [
             "Nexus ma następujące funkcje:",
@@ -4731,7 +4731,7 @@
                   "colLabels": [
                     "Basen",
                     "Żywioł",
-                    "Szkoda"
+                    "Obrażenia"
                   ],
                   "colStyles": [
                     "col-4",
@@ -4785,7 +4785,7 @@
     },
     "0:04c": {
       "type": "entries",
-      "name": "Funkcje pierwotnego Nexusa",
+      "name": "Cechy pierwotnego Nexusa",
       "id": "04c",
       "entries": [
         "Nexus ma następujące funkcje:",
@@ -4843,7 +4843,7 @@
               "colLabels": [
                 "Basen",
                 "Żywioł",
-                "Szkoda"
+                "Obrażenia"
               ],
               "colStyles": [
                 "col-4",
@@ -4905,7 +4905,7 @@
           "colLabels": [
             "Basen",
             "Żywioł",
-            "Szkoda"
+            "Obrażenia"
           ],
           "colStyles": [
             "col-4",
@@ -4955,7 +4955,7 @@
     },
     "0:052": {
       "type": "section",
-      "name": "Wnioski",
+      "name": "Zakończenie",
       "id": "052",
       "entries": [
         "Gdy postacie pokonają Ulsedrę Vox, wszyscy kultyści pozostający w świątyni uciekają, gdy powiedziano im, że ich przywódca zniknął. Bohaterowie mogą bez problemu opuścić budynek.",
@@ -4986,7 +4986,7 @@
       "type": "section",
       "name": "Dodatek A: Magiczne przedmioty",
       "entries": [
-        "W tym produkcie zastosowano magiczne przedmioty z 2024 {@i Przewodnik Mistrza Lochów}, które przedstawiono poniżej. Podczas tej przygody bohaterowie mogą znaleźć te magiczne przedmioty.",
+        "W tym produkcie zastosowano magiczne przedmioty z 2024 {@i Przewodnik Mistrza Podziemi}, które przedstawiono poniżej. Podczas tej przygody bohaterowie mogą znaleźć te magiczne przedmioty.",
         {
           "type": "list",
           "columns": 3,
@@ -5070,7 +5070,7 @@
             ],
             [
               "{@5etoolsImg Sheila|pdf/ScoEE/sheila-character-sheet.pdf}",
-              "Łobuz"
+              "Łotrzyk"
             ]
           ]
         },
@@ -5160,7 +5160,7 @@
     },
     "4:05a": {
       "type": "section",
-      "name": "Kredyty przygodowe",
+      "name": "Autorzy Przygody",
       "entries": [
         {
           "type": "list",

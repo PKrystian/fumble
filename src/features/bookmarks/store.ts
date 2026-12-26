@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { followStoredChanges, fumbleStorage } from '@/features/storage/safeStorage';
+import { protectedStorage, readable } from '@/features/storage/keptData';
+import { followStoredChanges } from '@/features/storage/safeStorage';
 import {
   BOOKMARKS_KEY,
   BOOKMARKS_VERSION,
@@ -77,12 +78,14 @@ export const useBookmarkStore = create<BookmarkState>()(
     {
       name: BOOKMARKS_KEY,
       version: BOOKMARKS_VERSION,
-      storage: fumbleStorage,
+      storage: protectedStorage(BOOKMARKS_VERSION),
       partialize: ({ bookmarks }) => ({ bookmarks }),
       merge: (persisted, current) => ({
         ...current,
         bookmarks:
-          readBookmarks((persisted as { bookmarks?: unknown } | null)?.bookmarks) ?? {},
+          readable(BOOKMARKS_KEY, persisted, (value) =>
+            readBookmarks((value as { bookmarks?: unknown } | null)?.bookmarks),
+          ) ?? {},
       }),
     },
   ),

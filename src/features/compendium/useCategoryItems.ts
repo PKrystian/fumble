@@ -19,9 +19,9 @@ import type {
 import { homebrewToItem, useHomebrewStore } from '@/features/homebrew/store';
 import {
   fumbleHomebrewItems,
-  fumbleParentClassId,
-  fumbleSubclass,
-} from '@/features/homebrew/fumbleHomebrew';
+  loadFumbleContent,
+} from '@/features/homebrew/fumbleContent';
+import { fumbleParentClassId, fumbleSubclass } from '@/features/homebrew/fumbleIndex';
 import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
 import { useLocale } from '@/i18n/pathUtils';
 import type { CompendiumCategory } from './categories';
@@ -129,8 +129,8 @@ export function useCategoryItems(
           ),
         )
       : loadLocalizedCategory(category.id, category.load, locale);
-    request
-      .then((data) => {
+    Promise.all([request, loadFumbleContent()])
+      .then(([data]) => {
         if (!cancelled) setState({ status: 'ready', ...data });
       })
       .catch(() => {

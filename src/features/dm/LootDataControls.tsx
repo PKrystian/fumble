@@ -1,3 +1,4 @@
+import { Download } from 'lucide-react';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { Button } from '@/features/ui/primitives';
 import { Link } from '@/i18n/path';
@@ -39,12 +40,14 @@ export function LootDataControls({ feedback }: Props) {
           {t(blocked ? 'dm.loot.retryRead' : 'dm.loot.retrySave')}
         </Button>
         {!blocked && (
-          <Button onClick={() => download()}>{t('dm.loot.emergencyExport')}</Button>
+          <Button onClick={() => download()}>
+            <Download size={16} aria-hidden="true" /> {t('dm.loot.emergencyExport')}
+          </Button>
         )}
         {blocked && (
           <>
             <Button disabled={raw === null} onClick={() => download(true)}>
-              {t('dm.loot.downloadOriginal')}
+              <Download size={16} aria-hidden="true" /> {t('dm.loot.downloadOriginal')}
             </Button>
             <Button
               variant="danger"

@@ -116,7 +116,9 @@ describe('compendium print page', () => {
   it('prints a spell in block style with paper and column options', async () => {
     const print = vi.spyOn(window, 'print').mockImplementation(() => undefined);
     mount('/print/spells/fireball');
-    expect(await screen.findByRole('heading', { name: /Fireball/ })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /Fireball/ }),
+    ).toBeInTheDocument();
     expect(sheet().dataset.mode).toBe('block');
     await waitFor(() => expect(document.title).toContain('Fireball'));
     expect(screen.getByRole('link', { name: 'Back' })).toHaveAttribute(
@@ -242,7 +244,9 @@ describe('compendium print page', () => {
     const alert = await screen.findByRole('alert');
     mocks.fail = false;
     fireEvent.click(within(alert).getByRole('button', { name: 'Try again' }));
-    expect(await screen.findByRole('heading', { name: /Fireball/ })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /Fireball/ }),
+    ).toBeInTheDocument();
   });
 });
 
@@ -296,6 +300,14 @@ describe('print stat block', () => {
     expect(screen.getByText(/Legendary Resistance/)).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Lair Actions' })).toBeNull();
     expect(screen.getByText('24 (XP 62,000; PB +7)')).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(1);
+    cleanup();
+    render(
+      <MemoryRouter>
+        <PrintStatblock monster={{ ...monster, name: '' }} />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByRole('heading', { level: 2 })).toBeNull();
   });
 });
 
@@ -356,9 +368,10 @@ describe('spell cards', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('article', { name: 'Fireball' })).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Spellbook'), { target: { value: 'b2' } });
-    fireEvent.click(
+    expect(
       screen.getByRole('button', { name: 'Add spells from the spellbook' }),
-    );
+    ).toBeDisabled();
+    expect(screen.getByText('This spellbook has no spells yet.')).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Spellbook'), { target: { value: 'b1' } });
     fireEvent.click(
       screen.getByRole('button', { name: 'Add spells from the spellbook' }),

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CalendarPlus, Download } from 'lucide-react';
+import { CalendarPlus, Download, Undo2 } from 'lucide-react';
 import { downloadJournalFile } from '@/features/session-log/journal';
 import { useSessionStore } from '@/features/session-log/store';
 import { ShareButton } from '@/features/share/ShareButton';
@@ -117,7 +117,7 @@ export function SchedulePage() {
       </header>
 
       <section className={panelClass('space-y-2 p-4')} aria-labelledby="schedule-next">
-        <h2 id="schedule-next" className="section-title">
+        <h2 id="schedule-next" className="panel-title">
           {t('schedule.next')}
         </h2>
         {next ? (
@@ -204,7 +204,9 @@ export function SchedulePage() {
           {t('schedule.ics')}
         </Button>
       </div>
-      <p className="text-sm text-ink-300">{t('schedule.shareHint')}</p>
+      {upcoming.length > 0 && (
+        <p className="text-sm text-ink-300">{t('schedule.shareHint')}</p>
+      )}
       {message && (
         <p className="notice" role="status">
           {message}
@@ -222,7 +224,7 @@ export function SchedulePage() {
               setRemoved(null);
             }}
           >
-            {t('schedule.undo')}
+            <Undo2 size={16} aria-hidden="true" /> {t('schedule.undo')}
           </Button>
         </div>
       )}
@@ -239,7 +241,7 @@ export function SchedulePage() {
 
       {selected && (
         <section className="space-y-3" aria-labelledby="schedule-day">
-          <h2 id="schedule-day" className="section-title">
+          <h2 id="schedule-day" className="panel-title">
             {dateText(selected, locale, true)}
           </h2>
           {dayMeetings.length === 0 && daySessions.length === 0 && (
@@ -276,7 +278,7 @@ export function SchedulePage() {
       )}
 
       <section className="space-y-3" aria-labelledby="schedule-upcoming">
-        <h2 id="schedule-upcoming" className="section-title">
+        <h2 id="schedule-upcoming" className="panel-title">
           {t('schedule.upcoming', { count: upcoming.length })}
         </h2>
         {upcoming.length === 0 ? (
@@ -287,7 +289,7 @@ export function SchedulePage() {
       </section>
 
       <section className="space-y-3" aria-labelledby="schedule-past">
-        <h2 id="schedule-past" className="section-title">
+        <h2 id="schedule-past" className="panel-title">
           {t('schedule.past', { count: past.length })}
         </h2>
         {past.length === 0 ? (

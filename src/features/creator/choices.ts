@@ -8,6 +8,7 @@ import type {
 } from '@/data/compendium/types';
 import type {
   BuilderData,
+  BuilderPrerequisite,
   BuilderSpecies,
   BuilderSpellGrant,
   EquipmentChoice,
@@ -15,6 +16,8 @@ import type {
 } from '@/data/transform/builder';
 import { ABILITY_KEYS, SKILLS, type AbilityKey } from '@/features/character/model';
 import { onClassList } from './grants';
+import type { Entry, EntryNode } from '@/data/compendium/entry';
+import { slugify } from '@/data/transform/util';
 
 export const SPELL_ABILITIES: readonly AbilityKey[] = ['int', 'wis', 'cha'];
 export const SPELL_SOURCES = ['species', 'background', 'origin', 'extra'] as const;
@@ -128,8 +131,24 @@ const TOOL_TYPES: Readonly<Partial<Record<EquipmentChoice, readonly string[]>>> 
   setGaming: ['Gaming Set', 'Zestaw do gier'],
 };
 
-function mundane(item: ItemEntry): boolean {
+export const WEAPON_SOURCE = 'XPHB';
+
+export function mundane(item: ItemEntry): boolean {
   return !item.rarity || item.rarity === 'none';
+}
+
+export function weaponCategory(item: ItemEntry): 'simple' | 'martial' | null {
+  const category = item.weaponCategory ?? '';
+  if (/simple|prost/i.test(category)) return 'simple';
+  return /martial|woj/i.test(category) ? 'martial' : null;
+}
+
+export function isMelee(item: ItemEntry): boolean {
+  return /melee|wr\u0119cz/i.test(item.type);
+}
+
+export function hasProperty(item: ItemEntry, ...codes: string[]): boolean {
+  return (item.propertyRefs ?? []).some((ref) => codes.includes(ref.split('|')[0]!));
 }
 
 export function choiceItems(
@@ -147,8 +166,9 @@ export function choiceItems(
   const category = choice.startsWith('weaponSimple') ? 'simple' : 'martial';
   return current.filter(
     (item) =>
-      item.weaponCategory === category &&
-      (!melee || item.type === 'Melee Weapon' || item.type === 'Broń do walki wręcz'),
+      item.source === WEAPON_SOURCE &&
+      weaponCategory(item) === category &&
+      (!melee || isMelee(item)),
   );
 }
 
@@ -165,7 +185,15 @@ export interface ClassChoices {
   invocations: number;
   metamagic: number;
   languages: number;
+  skills: number;
+  strike: StrikeFeature | null;
+  arcana: number[];
 }
+
+export const STRIKE_FEATURES = ['Blessed Strikes', 'Elemental Fury'] as const;
+export type StrikeFeature = (typeof STRIKE_FEATURES)[number];
+
+const ARCANUM_LEVELS: Readonly<Record<number, number>> = { 11: 6, 13: 7, 15: 8, 17: 9 };
 
 const SCHOLAR_SKILLS = [
   'arcana',
@@ -197,8 +225,12 @@ export function classChoices(cls: ClassEntry | undefined, level: number): ClassC
     invocations: 0,
     metamagic: 0,
     languages: 0,
+    skills: 0,
+    strike: null,
+    arcana: [],
   };
-  if (!cls || sourceEdition(cls.source) !== '2024') return none;
+  if (!cls || (sourceEdition(cls.source) !== '2024' && !isCampaignClass(cls)))
+    return none;
   const features = cls.features.filter((feature) => feature.level <= level);
   const has = (name: string) => features.some((feature) => feature.name === name);
   const count = (name: string) =>
@@ -224,7 +256,48 @@ export function classChoices(cls: ClassEntry | undefined, level: number): ClassC
     invocations: tableValue(cls, 'Invocations', level) ?? 0,
     metamagic: count('Metamagic') * 2,
     languages: has('Deft Explorer') ? 2 : 0,
+    skills: has('Primal Knowledge') ? 1 : 0,
+    strike: STRIKE_FEATURES.find((name) => has(name)) ?? null,
+    arcana: features
+      .filter((feature) => feature.name === 'Mystic Arcanum')
+      .flatMap((feature) => ARCANUM_LEVELS[feature.level] ?? []),
   };
+}
+
+function isCampaignClass(cls: ClassEntry): boolean {
+  return (cls as ClassEntry & { _fumble?: boolean })._fumble === true;
+}
+
+export interface FeatureOption {
+  id: string;
+  name: string;
+  entries: Entry[];
+}
+
+function namedOptions(entries: Entry[]): Array<{ name: string; entries: Entry[] }> {
+  return entries.flatMap((entry) => {
+    if (typeof entry === 'string') return [];
+    const node = entry as EntryNode;
+    const nested = Array.isArray(node.entries) ? (node.entries as Entry[]) : [];
+    return typeof node.name === 'string'
+      ? [{ name: node.name, entries: nested }]
+      : namedOptions(nested);
+  });
+}
+
+export function strikeOptions(
+  cls: ClassEntry | undefined,
+  local: ClassEntry | undefined,
+  feature: StrikeFeature | null,
+): FeatureOption[] {
+  const at = cls?.features.findIndex((item) => item.name === feature) ?? -1;
+  if (at < 0) return [];
+  const translated = namedOptions(local?.features[at]?.entries ?? []);
+  return namedOptions(cls!.features[at]!.entries).map((option, index) => ({
+    id: slugify(option.name),
+    name: translated[index]?.name ?? option.name,
+    entries: translated[index]?.entries ?? option.entries,
+  }));
 }
 
 export function masteryWeapons(
@@ -234,12 +307,13 @@ export function masteryWeapons(
   const className = englishName(cls);
   return items.filter(
     (item): item is ItemEntry & { mastery: string } =>
-      sourceEdition(item.source) === '2024' &&
+      item.source === WEAPON_SOURCE &&
       mundane(item) &&
       Boolean(item.mastery) &&
-      (item.weaponCategory === 'simple' ||
-        (item.weaponCategory === 'martial' &&
-          (className !== 'Rogue' || /finesse|light/i.test(item.properties)))),
+      (className !== 'Barbarian' || isMelee(item)) &&
+      (weaponCategory(item) === 'simple' ||
+        (weaponCategory(item) === 'martial' &&
+          (className !== 'Rogue' || hasProperty(item, 'F', 'L')))),
   );
 }
 
@@ -291,31 +365,63 @@ export function improvementCount(
   return featAbilities(data, featId) ? 1 : 0;
 }
 
-const LEVEL_PREREQ = /Level (\d+)\+/;
-const ABILITY_PREREQ =
-  /(Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma) (\d+)\+/g;
-const ABILITY_NAMES: Readonly<Record<string, AbilityKey>> = {
-  Strength: 'str',
-  Dexterity: 'dex',
-  Constitution: 'con',
-  Intelligence: 'int',
-  Wisdom: 'wis',
-  Charisma: 'cha',
+export type ArmorTraining = 'light' | 'medium' | 'heavy' | 'shield';
+
+export interface PrerequisiteContext {
+  level: number;
+  scores: Partial<Record<AbilityKey, number | null>>;
+  className: string;
+  armor: ReadonlySet<string>;
+  martialWeapons: boolean;
+  feats: ReadonlySet<string>;
+  featCategories: ReadonlySet<string>;
+  spellcasting: boolean;
+}
+
+function meetsRule(rule: BuilderPrerequisite, context: PrerequisiteContext): boolean {
+  const { scores } = context;
+  return (
+    !rule.other &&
+    (rule.level ?? 0) <= context.level &&
+    (!rule.className || rule.className === context.className) &&
+    (!rule.ability ||
+      rule.ability.some((option) =>
+        Object.entries(option).every(
+          ([key, minimum]) => (scores[key as AbilityKey] ?? 0) >= minimum,
+        ),
+      )) &&
+    (rule.armor ?? []).every((kind) => context.armor.has(kind)) &&
+    (!rule.weapons?.includes('martial') || context.martialWeapons) &&
+    (!rule.feats || rule.feats.some((id) => context.feats.has(id))) &&
+    (!rule.featCategories ||
+      rule.featCategories.some((category) => context.featCategories.has(category))) &&
+    (!rule.spellcasting || context.spellcasting)
+  );
+}
+
+export function meetsPrerequisites(
+  rules: readonly BuilderPrerequisite[] | undefined,
+  context: PrerequisiteContext,
+): boolean {
+  return !rules?.length || rules.some((rule) => meetsRule(rule, context));
+}
+
+const FEAT_ARMOR: Readonly<Record<string, readonly ArmorTraining[]>> = {
+  'lightly-armored': ['light', 'shield'],
+  'moderately-armored': ['medium'],
+  'heavily-armored': ['heavy'],
 };
 
-export function meetsPrerequisite(
-  prerequisite: string | undefined,
-  level: number,
-  scores: Partial<Record<AbilityKey, number | null>>,
-): boolean {
-  if (!prerequisite) return true;
-  return prerequisite.split(/\s+or\s+/i).some((part) => {
-    const needed = Number(LEVEL_PREREQ.exec(part)?.[1] ?? 0);
-    if (needed > level) return false;
-    for (const match of part.matchAll(ABILITY_PREREQ))
-      if ((scores[ABILITY_NAMES[match[1]!]!] ?? 0) < Number(match[2])) return false;
-    return true;
-  });
+export function armorTraining(
+  proficiencies: string,
+  granted: readonly string[],
+  feats: readonly string[],
+): Set<string> {
+  const known = new Set<string>(feats.flatMap((id) => FEAT_ARMOR[id] ?? []));
+  for (const kind of ['light', 'medium', 'heavy', 'shield'])
+    if (proficiencies.toLowerCase().includes(kind)) known.add(kind);
+  for (const kind of granted) known.add(kind.replace(/s$/, ''));
+  return known;
 }
 
 export function featCategory(level: number): 'General' | 'Epic Boon' {

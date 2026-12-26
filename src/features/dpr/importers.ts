@@ -7,7 +7,8 @@ import type {
 } from '@/data/compendium/types';
 import { getCategory } from '@/features/compendium/categories';
 import { cachedLoader } from '@/features/generators/useLocalizedData';
-import { type AttackDraft, attackDefaults } from './model';
+import { damageAverage } from './math';
+import { type AttackDraft, attackDefaults, parseDamage } from './model';
 
 const NUMBERS: Record<string, number> = {
   one: 1,
@@ -27,6 +28,14 @@ function sectionText(section: StatBlockSection): string {
   return section.entries.filter((entry) => typeof entry === 'string').join(' ');
 }
 
+function nestedText(entry: unknown): string {
+  if (typeof entry === 'string') return entry;
+  if (Array.isArray(entry)) return entry.map(nestedText).join(' ');
+  if (typeof entry !== 'object' || entry === null) return '';
+  const { entries, entry: single, items } = entry as Record<string, unknown>;
+  return [entries, single, items].map(nestedText).join(' ').trim();
+}
+
 export function plainName(name: string): string {
   return name
     .replace(/\{@recharge[^}]*\}/g, '')
@@ -35,8 +44,10 @@ export function plainName(name: string): string {
     .trim();
 }
 
+const CONDITIONAL_DAMAGE = /,? (?:plus|and) [^,]*\bif\b.*/i;
+
 function damageTags(segment: string): string {
-  return [...segment.matchAll(/\{@damage ([^}]+)\}/g)]
+  return [...segment.replace(CONDITIONAL_DAMAGE, '').matchAll(/\{@damage ([^}]+)\}/g)]
     .map((match) => match[1]!.replace(/\s*([+-])\s*/g, ' $1 ').trim())
     .join(' + ');
 }
@@ -45,8 +56,34 @@ function firstSentence(text: string): string {
   return text.split(/\.(?:\s|$)/)[0]!;
 }
 
+const SAVE_START = /\{@dc (\d+)\}[^.]*saving throw/i;
+const SAVE_REACH = 4;
+
+function olderSave(text: string): Partial<AttackDraft> | null {
+  const save = SAVE_START.exec(text);
+  if (!save) return null;
+  const sentences = text
+    .slice(save.index)
+    .split(/\.(?:\s|$)/)
+    .slice(0, SAVE_REACH);
+  const index = sentences.findIndex(
+    (sentence, position) =>
+      damageTags(sentence) &&
+      (position === 0 || /\b(?:fail\w*|takes?|taking|deals?)\b/i.test(sentence)),
+  );
+  if (index < 0) return null;
+  return {
+    kind: 'save',
+    dc: Number(save[1]),
+    damage: damageTags(sentences[index]!),
+    half: /half as much|half (?:the )?damage|połow/i.test(
+      sentences.slice(index).join('. '),
+    ),
+  };
+}
+
 export function parseAction(text: string): Partial<AttackDraft> | null {
-  const hit = /\{@hit (-?\d+)\}/.exec(text);
+  const hit = /\{@hit ([+-]?\d+)\}/.exec(text);
   const onHit = text.indexOf('{@h}');
   if (hit && onHit >= 0) {
     const damage = damageTags(firstSentence(text.slice(onHit + 4)).split(/,? or /)[0]!);
@@ -61,31 +98,169 @@ export function parseAction(text: string): Partial<AttackDraft> | null {
       ? { kind: 'save', dc: Number(save[1]), damage, half: /half|połow/i.test(success) }
       : null;
   }
-  const legacy = /\{@dc (\d+)\}[^.]*saving throw[^.]*/i.exec(text);
-  if (legacy) {
-    const damage = damageTags(legacy[0]);
-    return damage
-      ? {
-          kind: 'save',
-          dc: Number(legacy[1]),
-          damage,
-          half: /half|połow/i.test(legacy[0]),
-        }
-      : null;
-  }
-  return null;
+  return olderSave(text);
 }
 
 function escape(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+const OWNER = '(?:its|his|her|their|the) ';
+const REPEATS: Record<string, number> = { once: 1, twice: 2, thrice: 3 };
+const REPEAT_WORDS = `once|twice|thrice|(?:${NUMBER_WORDS}) times`;
+
+function repeatCount(word: string): number {
+  return REPEATS[word] ?? NUMBERS[word.split(' ')[0]!]!;
+}
+
+interface Mention {
+  start: number;
+  end: number;
+  count: number | null;
+}
+
+function mentionOf(text: string, name: string): Mention | null {
+  const base = escape(
+    name
+      .toLowerCase()
+      .replace(/\s*\([^)]*\)/g, '')
+      .replace(/s$/, ''),
+  );
+  if (!base) return null;
+  const words = `${base}(?:e?s)?\\b`;
+  const patterns: [RegExp, (word: string) => number | null][] = [
+    [
+      new RegExp(
+        `\\b(${NUMBER_WORDS}) (?:attacks? with (?:${OWNER})?|with (?:${OWNER})?)?${words}`,
+      ),
+      (word) => NUMBERS[word]!,
+    ],
+    [new RegExp(`\\b(${REPEAT_WORDS}) with (?:${OWNER})?${words}`), repeatCount],
+    [new RegExp(`\\b${words} (${REPEAT_WORDS})\\b`), repeatCount],
+    [new RegExp(`\\b${words}`), () => null],
+  ];
+  for (const [pattern, count] of patterns) {
+    const match = pattern.exec(text);
+    if (match)
+      return {
+        start: match.index,
+        end: match.index + match[0].length,
+        count: count(match[1] ?? ''),
+      };
+  }
+  return null;
+}
+
+function findMention(text: string, name: string): Mention | null {
+  return (
+    mentionOf(text, name) ??
+    mentionOf(text, / of /.test(name) ? name.split(' of ')[0]! : '')
+  );
+}
+
 export function multiattackCount(text: string, name: string): number {
-  const base = escape(name.toLowerCase().replace(/s$/, ''));
+  return findMention(text, name)?.count ?? 1;
+}
+
+function attackValue({ damage, count }: AttackDraft): number {
+  const parsed = parseDamage(damage);
+  return parsed ? damageAverage(parsed, 'none').total * count : 0;
+}
+
+function strongest(attacks: AttackDraft[]): AttackDraft[] {
+  return attacks.length
+    ? [attacks.reduce((top, item) => (attackValue(item) > attackValue(top) ? item : top))]
+    : [];
+}
+
+const total = (attacks: AttackDraft[]) =>
+  attacks.reduce((sum, attack) => sum + attackValue(attack), 0);
+
+const bestRoutine = (routines: AttackDraft[][]) =>
+  routines.reduce((top, routine) => (total(routine) > total(top) ? routine : top));
+
+const MIXED = /\b(?:(?:any|a) combination|one of each)\b/;
+
+const ALTERNATIVE =
+  /^\s*(?:or\b|alternatively|(?:in|while in|as) [^,]*(?:form|shape|guise)\b)/;
+
+function sentenceRoutine(sentence: string, attacks: AttackDraft[], names: string[]) {
+  const mentions = attacks
+    .flatMap((attack, index) => {
+      const mention = findMention(sentence, names[index]!);
+      return mention ? [{ ...mention, attack }] : [];
+    })
+    .sort((a, b) => a.start - b.start);
+  if (mentions.length > 1 && MIXED.test(sentence)) {
+    const from = Math.max(0, sentence.search(/\battacks?,? using\b/));
+    const fixed = mentions.filter(({ start }) => start < from);
+    const choice = mentions.filter(({ start }) => start >= from);
+    const shared = attackTotal(sentence);
+    return [
+      ...fixed.map(({ attack, count }) => ({ ...attack, count: count ?? 1 })),
+      ...strongest(
+        choice.map(({ attack, count }) => ({ ...attack, count: count ?? shared })),
+      ),
+    ];
+  }
+  if (mentions.length && /only one of which/.test(sentence)) {
+    const single = mentions[0]!.attack;
+    const others = attacks
+      .filter((attack) => attack.name !== single.name)
+      .map((attack) => ({ ...attack, count: attackTotal(sentence) - 1 }));
+    return [{ ...single, count: 1 }, ...strongest(others.filter(({ count }) => count))];
+  }
+  const routines: AttackDraft[][] = [[]];
+  mentions.forEach((mention, index) => {
+    const before = mentions[index - 1];
+    const link = before ? sentence.slice(before.end, mention.start) : '';
+    const either = /\bor\b/.test(
+      sentence.slice(before?.end ?? mention.start, mention.end),
+    );
+    const routine = routines.at(-1)!;
+    if (either && mention.count === null) {
+      const rival = routine.pop()!;
+      routine.push(...strongest([rival, { ...mention.attack, count: rival.count }]));
+    } else if (either && !/,/.test(link.replace(/,? or\b.*/, ''))) {
+      routines.push([{ ...mention.attack, count: mention.count! }]);
+    } else {
+      const shared = !before && /\bor\b/.test(sentence.slice(0, mention.start));
+      const count = mention.count ?? (shared ? attackTotal(sentence) : 1);
+      routine.push({ ...mention.attack, count });
+    }
+  });
+  return bestRoutine(routines);
+}
+
+function attackTotal(text: string): number {
   const match = new RegExp(
-    `\\b(${NUMBER_WORDS}) (?:attacks? with its |with its )?${base}s?\\b`,
+    `\\b(?:makes|attacks) (${NUMBER_WORDS}|twice|thrice)\\b(?: (?:[\\w'-]+ ){0,3}attacks\\b| times\\b)?`,
   ).exec(text);
-  return match ? NUMBERS[match[1]!]! : 1;
+  return match ? (REPEATS[match[1]!] ?? NUMBERS[match[1]!]!) : 1;
+}
+
+function turnAttacks(multiText: string, attacks: AttackDraft[], names: string[]) {
+  if (!multiText) return strongest(attacks);
+  const routines: AttackDraft[][] = [[]];
+  for (const sentence of multiText.split(/\.(?:\s|$)/)) {
+    if (/\b(?:replac|substitut|instead|if )/.test(sentence)) continue;
+    const routine = sentenceRoutine(sentence, attacks, names);
+    if (ALTERNATIVE.test(sentence)) routines.push(routine);
+    else
+      for (const attack of routine)
+        if (!routines[0]!.some((item) => item.name === attack.name))
+          routines[0]!.push(attack);
+  }
+  const used = bestRoutine(routines);
+  return used.length
+    ? used
+    : strongest(attacks).map((attack) => ({ ...attack, count: attackTotal(multiText) }));
+}
+
+interface ParsedSection {
+  draft: AttackDraft;
+  name: string;
+  limited: boolean;
 }
 
 export function monsterAttacks(
@@ -93,32 +268,40 @@ export function monsterAttacks(
   english?: MonsterEntry,
 ): AttackDraft[] {
   const source = english ?? local;
-  const sections = [...source.actions, ...source.bonusActions];
-  const names = [...local.actions, ...local.bonusActions].map((section) =>
-    plainName(section.name),
-  );
+  const read = (sections: StatBlockSection[], shown: StatBlockSection[]) =>
+    sections.flatMap((section, index): ParsedSection[] => {
+      const parsed =
+        parseAction(sectionText(section)) ?? parseAction(nestedText(section.entries));
+      if (!parsed?.damage || !parseDamage(parsed.damage)) return [];
+      const name = plainName(section.name);
+      return [
+        {
+          draft: {
+            ...attackDefaults(parsed.kind),
+            ...parsed,
+            name: shown[index] ? plainName(shown[index].name) : name,
+          },
+          name,
+          limited: /\{@recharge|\/ ?(?:day|rest|turn)/i.test(section.name),
+        },
+      ];
+    });
+  const actions = read(source.actions, local.actions);
   const multi = source.actions.find((section) => /multiattack/i.test(section.name));
-  const multiText = multi ? sectionText(multi).toLowerCase() : '';
-  const attacks = sections.flatMap((section, index) => {
-    const parsed = parseAction(sectionText(section));
-    if (!parsed) return [];
-    const name = plainName(section.name);
-    return [
-      {
-        ...attackDefaults(parsed.kind),
-        ...parsed,
-        name: names[index] ?? name,
-        count: multiattackCount(multiText, name),
-      },
-    ];
-  });
-  const generic = new RegExp(
-    `makes (${NUMBER_WORDS}) (?:melee |ranged |weapon )?attacks\\b`,
-  ).exec(multiText);
-  const first = attacks.find((attack) => attack.kind === 'attack');
-  if (generic && first && attacks.every((attack) => attack.count === 1))
-    first.count = NUMBERS[generic[1]!]!;
-  return attacks;
+  const multiText = multi ? plainName(sectionText(multi)).toLowerCase() : '';
+  const regular = actions.filter(
+    ({ limited, name }) => !limited || findMention(multiText, name),
+  );
+  const turn = turnAttacks(
+    multiText,
+    regular.map(({ draft }) => draft),
+    regular.map(({ name }) => name),
+  );
+  return [
+    ...turn,
+    ...actions.filter((item) => !regular.includes(item)).map(({ draft }) => draft),
+    ...strongest(read(source.bonusActions, local.bonusActions).map(({ draft }) => draft)),
+  ];
 }
 
 export interface Weapon extends CompendiumEntryBase {

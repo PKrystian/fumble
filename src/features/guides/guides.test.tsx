@@ -17,6 +17,19 @@ vi.mock('@/features/creator/data', () => ({
   ),
 }));
 
+vi.mock('./premadeSheet', () => ({
+  premadeSheet: () => ({
+    armorClass: 12,
+    hitPoints: 9,
+    gold: 15,
+    items: [
+      { name: 'Dagger', quantity: 2 },
+      { name: 'Leather Armor', quantity: 1 },
+    ],
+    feat: { id: 'crafter', name: 'Crafter' },
+  }),
+}));
+
 function Where() {
   const location = useLocation();
   return <output data-testid="where">{location.pathname}</output>;
@@ -99,6 +112,11 @@ describe('guides', () => {
       '/compendium/spells/eldritch-blast/',
     );
     expect(screen.getByRole('link', { name: 'Hellish Rebuke' })).toBeInTheDocument();
+    expect(screen.getByText('Dagger (2), Leather Armor, 15 GP')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Crafter' })).toHaveAttribute(
+      'href',
+      '/compendium/feats/crafter/',
+    );
     fireEvent.click(screen.getByRole('button', { name: 'Use this character' }));
     await waitFor(() =>
       expect(screen.getByTestId('where')).toHaveTextContent('/character/new/'),

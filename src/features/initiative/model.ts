@@ -55,6 +55,32 @@ export interface Combatant {
   lairOf?: string | undefined;
   saves?: SaveBonuses | undefined;
   characterId?: string | undefined;
+  monsterId?: string | undefined;
+}
+
+export const MAX_COPIES = 20;
+
+export function copies<T extends NewCombatant>(row: T, count: number): T[] {
+  if (count <= 1) return [row];
+  return Array.from({ length: Math.min(MAX_COPIES, count) }, (_, index) => ({
+    ...row,
+    name: `${row.name} ${index + 1}`,
+  }));
+}
+
+export function isDefeated(row: Pick<Combatant, 'hpCurrent' | 'isPlayer' | 'lair'>) {
+  return !row.isPlayer && !row.lair && row.hpCurrent === 0;
+}
+
+export function nextUp(
+  ordered: readonly Combatant[],
+  turnId: string | null,
+): Combatant | undefined {
+  const index = ordered.findIndex((row) => row.id === turnId);
+  if (index < 0) return undefined;
+  return [...ordered.slice(index + 1), ...ordered.slice(0, index)].find(
+    (row) => !row.hidden && !isDefeated(row),
+  );
 }
 
 export type NewCombatant = Omit<Combatant, 'id'>;
@@ -160,6 +186,7 @@ export function compactCombatant<T extends NewCombatant>(row: T): T {
     lairOf,
     saves,
     characterId,
+    monsterId,
     ...rest
   } = row;
   return {
@@ -175,6 +202,7 @@ export function compactCombatant<T extends NewCombatant>(row: T): T {
     ...(lair && lairOf ? { lairOf } : {}),
     ...(saves && Object.keys(saves).length ? { saves } : {}),
     ...(characterId ? { characterId } : {}),
+    ...(monsterId ? { monsterId } : {}),
   } as T;
 }
 
@@ -201,6 +229,7 @@ function readCombatant(value: unknown, legacy: boolean): Combatant | null {
     lairOf,
     saves,
     characterId,
+    monsterId,
   } = value;
   if (
     typeof id !== 'string' ||
@@ -236,7 +265,9 @@ function readCombatant(value: unknown, legacy: boolean): Combatant | null {
       (typeof lairOf !== 'string' || lairOf.length > CHARACTER_ID_LIMIT)) ||
     (saves !== undefined && !isSaves(saves)) ||
     (characterId !== undefined &&
-      (typeof characterId !== 'string' || characterId.length > CHARACTER_ID_LIMIT))
+      (typeof characterId !== 'string' || characterId.length > CHARACTER_ID_LIMIT)) ||
+    (monsterId !== undefined &&
+      (typeof monsterId !== 'string' || monsterId.length > CHARACTER_ID_LIMIT))
   )
     return null;
   return compactCombatant<Combatant>({
@@ -260,6 +291,7 @@ function readCombatant(value: unknown, legacy: boolean): Combatant | null {
     lairOf: lairOf as string | undefined,
     saves: saves as SaveBonuses | undefined,
     characterId: characterId as string | undefined,
+    monsterId: monsterId as string | undefined,
   });
 }
 

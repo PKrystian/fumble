@@ -16,7 +16,7 @@ import { localizeItems } from '@/data/compendium/localize';
 import type { CompendiumEntryBase } from '@/data/compendium/types';
 import type { CategoryOverlay } from '@/data/compendium/localize';
 import { translate } from '@/i18n/translate';
-import { fumbleHomebrewItems } from '@/features/homebrew/fumbleHomebrew';
+import { fumbleHomebrewItems } from '@/features/homebrew/fumbleContent';
 
 describe('catalog facets', () => {
   it('keeps built-in Fumble filters stable and reads array metadata', () => {

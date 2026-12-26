@@ -78,6 +78,7 @@ export function MeetingDialog({
 
   return (
     <FormDialog
+      draft={[fields, hours, step, count]}
       title={t(editing ? 'schedule.editTitle' : 'schedule.addTitle')}
       onClose={onClose}
       actions={
@@ -89,7 +90,7 @@ export function MeetingDialog({
         </>
       }
     >
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 grid-cols-1 sm:grid-cols-3">
         <div className="min-w-0 space-y-1">
           <label className="field-label block" htmlFor={id + '-date'}>
             {t('schedule.date')}

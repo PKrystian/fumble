@@ -210,4 +210,34 @@ describe('rollExpression', () => {
     ).toContain('mod +1');
     expect(formatExpression(parseExpression('1 + 1')!)).toBe('1 + 1');
   });
+
+  it('keeps or drops the highest and lowest dice', () => {
+    const rng = () => seqRng([0.1, 0.9, 0.5, 0.3]);
+    expect(rollExpression('4d6kh3', 'normal', rng())).toMatchObject({
+      groups: [{ rolls: [1, 6, 4, 2], kept: [6, 4, 2], keptIndices: [1, 2, 3] }],
+      total: 12,
+    });
+    expect(rollExpression('4d6dl1', 'normal', rng())?.total).toBe(12);
+    expect(rollExpression('4d6kl', 'normal', rng())?.total).toBe(1);
+    expect(rollExpression('4d6dh3', 'normal', rng())?.total).toBe(1);
+    expect(rollExpression('20 - 2d6kh1', 'normal', seqRng([0.1, 0.9]))?.total).toBe(14);
+    expect(rollExpression('2 * 2d6kh1', 'normal', seqRng([0.1, 0.9]))?.total).toBe(12);
+    expect(formatExpression(parseExpression('4k6kh3 + 1')!)).toBe('4d6kh3 + 1');
+    expect(rollExpression('2d20kh1', 'disadvantage', seqRng([0.9, 0.1]))).toMatchObject({
+      mode: 'normal',
+      total: 19,
+    });
+    for (const wrong of ['4d6kh0', '4d6kh5', '4d6dl4'])
+      expect(parseExpression(wrong)).toBeNull();
+  });
+
+  it('reads d% and k% as a hundred-sided die', () => {
+    for (const text of ['d%', 'k%', '1k100'])
+      expect(parseExpression(text)?.terms).toEqual([{ count: 1, sides: 100 }]);
+    expect(parseExpression('2K% + 5')).toMatchObject({
+      terms: [{ count: 2, sides: 100 }],
+      modifier: 5,
+    });
+    expect(parseExpression('5%')).toBeNull();
+  });
 });

@@ -15,7 +15,7 @@
       {
         "name": "Sprytny Sprzymierzeniec",
         "entries": [
-          "Łowca ma {@variantrule Advantage|XPHB} w rzutach ataku przeciwko istocie, która ma stan {@condition Frightened|XPHB}, {@condition Grappled|XPHB} albo {@condition Incapacitated|XPHB}, albo jest pod wpływem nałożonej przez ciebie klątwy lub zaklęcia klątwy rzuconego przez ciebie."
+          "Łowca ma {@variantrule Advantage|XPHB|przewagę} w rzutach ataku przeciwko istocie, która ma stan {@condition Frightened|XPHB}, {@condition Grappled|XPHB} albo {@condition Incapacitated|XPHB}, albo jest pod wpływem nałożonej przez ciebie klątwy lub zaklęcia klątwy rzuconego przez ciebie."
         ]
       },
       {
@@ -27,7 +27,7 @@
       {
         "name": "Wodna Adaptacja (tylko Woda)",
         "entries": [
-          "Łowca może oddychać wyłącznie pod wodą. Ma {@variantrule Advantage|XPHB} w testach cech i rzutach obronnych opartych na Zręczności, wykonywanych w środowisku wodnym."
+          "Łowca może oddychać wyłącznie pod wodą. Ma {@variantrule Advantage|XPHB|przewagę} w testach cech i rzutach obronnych opartych na Zręczności, wykonywanych w środowisku wodnym."
         ]
       },
       {
@@ -39,7 +39,7 @@
       {
         "name": "Wytrwały (tylko Ląd)",
         "entries": [
-          "Łowca ma {@variantrule Advantage|XPHB} w testach cech i rzutach obronnych wykonywanych, aby uniknąć albo zakończyć stan {@condition Grappled|XPHB}."
+          "Łowca ma {@variantrule Advantage|XPHB|przewagę} w testach cech i rzutach obronnych wykonywanych, aby uniknąć albo zakończyć stan {@condition Grappled|XPHB}."
         ]
       }
     ],
@@ -68,9 +68,9 @@
   },
   "chronopath-expert": {
     "name": "Ekspert Chronopata",
-    "subtitle": "Humanoidalny (Talent), skala wyzwania 8",
+    "subtitle": "Humanoid (Talent), skala wyzwania 8",
     "size": "Średni",
-    "creatureType": "Humanoidalny (Talent)",
+    "creatureType": "Humanoid (Talent)",
     "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +7, Mądrość +4",
@@ -88,7 +88,7 @@
       {
         "name": "Zmienna gotowość",
         "entries": [
-          "Kiedy chronopata rzuca na inicjatywę, może zamienić liczbę inicjatyw dwóch stworzeń, które widzi w promieniu 30 stóp od nich, które wyrzuciły inicjatywę w tym samym czasie co chronopata."
+          "Kiedy chronopata rzuca na inicjatywę, może zamienić liczbę inicjatyw dwóch stworzeń, które widzi w promieniu 90 stóp od nich, które wyrzuciły inicjatywę w tym samym czasie co chronopata."
         ]
       }
     ],
@@ -147,9 +147,9 @@
   },
   "chronopath-master": {
     "name": "Mistrz Chronopata",
-    "subtitle": "Humanoidalny (Talent), skala wyzwania 12",
+    "subtitle": "Humanoid (Talent), skala wyzwania 12",
     "size": "Średni",
-    "creatureType": "Humanoidalny (Talent)",
+    "creatureType": "Humanoid (Talent)",
     "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +9, Mądrość +5",
@@ -167,7 +167,7 @@
       {
         "name": "Zmienna gotowość",
         "entries": [
-          "Kiedy chronopata rzuca na inicjatywę, może zamienić liczbę inicjatyw dwóch stworzeń, które widzi w promieniu 30 stóp od nich, które wyrzuciły inicjatywę w tym samym czasie co chronopata."
+          "Kiedy chronopata rzuca na inicjatywę, może zamienić liczbę inicjatyw dwóch stworzeń, które widzi w promieniu 90 stóp od nich, które wyrzuciły inicjatywę w tym samym czasie co chronopata."
         ]
       }
     ],
@@ -221,7 +221,7 @@
                 "type": "item",
                 "name": "Zmniejszać prędkość",
                 "entries": [
-                  "Cel musi zdać rzut obronny na Mądrość {@dc 17}, w przeciwnym razie do początku swojej następnej tury otrzyma następujące efekty: jego prędkość spada o połowę, ma karę -2 do KP, ma gorszą sytuację w rzutach obronnych na Zręczność i nie może używać reakcji. Dodatkowo, istota może wykonać akcję lub akcję dodatkową w swojej bieżącej turze, ale nie obie, i nie może wykonać więcej niż jednego ataku, niezależnie od cech lub magicznych przedmiotów."
+                  "Cel musi zdać rzut obronny na Mądrość {@dc 17}, w przeciwnym razie do początku swojej następnej tury otrzyma następujące efekty: jego prędkość spada o połowę, ma karę -2 do KP, ma utrudnienie w rzutach obronnych na Zręczność i nie może używać reakcji. Dodatkowo, istota może wykonać akcję lub akcję dodatkową w swojej bieżącej turze, ale nie obie, i nie może wykonać więcej niż jednego ataku, niezależnie od cech lub magicznych przedmiotów."
                 ]
               }
             ]
@@ -252,9 +252,9 @@
   },
   "chronopath-talent": {
     "name": "Talent Chronopaty",
-    "subtitle": "Humanoidalny (Talent), skala wyzwania 4",
+    "subtitle": "Humanoid (Talent), skala wyzwania 4",
     "size": "Średni",
-    "creatureType": "Humanoidalny (Talent)",
+    "creatureType": "Humanoid (Talent)",
     "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +5, Mądrość +3",
@@ -317,9 +317,9 @@
   },
   "maverick-expert": {
     "name": "Ekspert Mavericka",
-    "subtitle": "Humanoidalny (Talent), skala wyzwania 8",
+    "subtitle": "Humanoid (Talent), skala wyzwania 8",
     "size": "Średni",
-    "creatureType": "Humanoidalny (Talent)",
+    "creatureType": "Humanoid (Talent)",
     "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +7, Mądrość +4",
@@ -394,9 +394,9 @@
   },
   "maverick-master": {
     "name": "Mistrz Mavericka",
-    "subtitle": "Humanoidalny (Talent), skala wyzwania 12",
+    "subtitle": "Humanoid (Talent), skala wyzwania 12",
     "size": "Średni",
-    "creatureType": "Humanoidalny (Talent)",
+    "creatureType": "Humanoid (Talent)",
     "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +9, Mądrość +5",
@@ -477,9 +477,9 @@
   },
   "maverick-talent": {
     "name": "Talent Mavericka",
-    "subtitle": "Humanoidalny (Talent), skala wyzwania 4",
+    "subtitle": "Humanoid (Talent), skala wyzwania 4",
     "size": "Średni",
-    "creatureType": "Humanoidalny (Talent)",
+    "creatureType": "Humanoid (Talent)",
     "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +5, Mądrość +3",
@@ -541,9 +541,9 @@
   },
   "metamorph-expert": {
     "name": "Ekspert Metamorfozy",
-    "subtitle": "Humanoidalny (Talent), skala wyzwania 8",
+    "subtitle": "Humanoid (Talent), skala wyzwania 8",
     "size": "Średni",
-    "creatureType": "Humanoidalny (Talent)",
+    "creatureType": "Humanoid (Talent)",
     "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +7, Mądrość +3",
@@ -631,9 +631,9 @@
   },
   "metamorph-master": {
     "name": "Mistrz Metamorfów",
-    "subtitle": "Humanoidalny (Talent), skala wyzwania 12",
+    "subtitle": "Humanoid (Talent), skala wyzwania 12",
     "size": "Średni",
-    "creatureType": "Humanoidalny (Talent)",
+    "creatureType": "Humanoid (Talent)",
     "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +9, Mądrość +4",
@@ -736,9 +736,9 @@
   },
   "metamorph-talent": {
     "name": "Talent Metamorfozy",
-    "subtitle": "Humanoidalny (Talent), skala wyzwania 4",
+    "subtitle": "Humanoid (Talent), skala wyzwania 4",
     "size": "Średni",
-    "creatureType": "Humanoidalny (Talent)",
+    "creatureType": "Humanoid (Talent)",
     "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +5, Mądrość +2",
@@ -820,9 +820,9 @@
   },
   "pyrokinetic-expert": {
     "name": "Ekspert pirokinetyczny",
-    "subtitle": "Humanoidalny (Talent), skala wyzwania 8",
+    "subtitle": "Humanoid (Talent), skala wyzwania 8",
     "size": "Średni",
-    "creatureType": "Humanoidalny (Talent)",
+    "creatureType": "Humanoid (Talent)",
     "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +7, Mądrość +3",
@@ -874,9 +874,9 @@
           {
             "type": "list",
             "items": [
-              "Jeśli cel ma odporność na obrażenia od ognia, zamiast tego ma odporność na obrażenia od ognia.",
+              "Jeśli cel ma niewrażliwość na obrażenia od ognia, zamiast tego ma odporność na obrażenia od ognia.",
               "Jeśli cel ma odporność na obrażenia od ognia, traci tę odporność.",
-              "Jeśli cel nie ma odporności ani odporności na obrażenia od ognia, jest podatny na obrażenia od ognia."
+              "Jeśli cel nie ma niewrażliwości ani odporności na obrażenia od ognia, jest podatny na obrażenia od ognia."
             ]
           }
         ]
@@ -912,9 +912,9 @@
   },
   "pyrokinetic-master": {
     "name": "Mistrz pirokinetyczny",
-    "subtitle": "Humanoidalny (Talent), skala wyzwania 12",
+    "subtitle": "Humanoid (Talent), skala wyzwania 12",
     "size": "Średni",
-    "creatureType": "Humanoidalny (Talent)",
+    "creatureType": "Humanoid (Talent)",
     "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +9, Mądrość +4",
@@ -966,9 +966,9 @@
           {
             "type": "list",
             "items": [
-              "Jeśli cel ma odporność na obrażenia od ognia, zamiast tego ma odporność na obrażenia od ognia.",
+              "Jeśli cel ma niewrażliwość na obrażenia od ognia, zamiast tego ma odporność na obrażenia od ognia.",
               "Jeśli cel ma odporność na obrażenia od ognia, traci tę odporność.",
-              "Jeśli cel nie ma odporności ani odporności na obrażenia od ognia, jest podatny na obrażenia od ognia."
+              "Jeśli cel nie ma niewrażliwości ani odporności na obrażenia od ognia, jest podatny na obrażenia od ognia."
             ]
           }
         ]
@@ -1011,9 +1011,9 @@
   },
   "pyrokinetic-talent": {
     "name": "Talent pirokinetyczny",
-    "subtitle": "Humanoidalny (Talent), skala wyzwania 4",
+    "subtitle": "Humanoid (Talent), skala wyzwania 4",
     "size": "Średni",
-    "creatureType": "Humanoidalny (Talent)",
+    "creatureType": "Humanoid (Talent)",
     "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +5, Mądrość +2",
@@ -1067,7 +1067,7 @@
             "type": "list",
             "items": [
               "Jeśli cel ma odporność na obrażenia od ognia, traci tę odporność.",
-              "Jeśli cel nie ma odporności ani odporności na obrażenia od ognia, jest podatny na obrażenia od ognia."
+              "Jeśli cel nie ma niewrażliwości ani odporności na obrażenia od ognia, jest podatny na obrażenia od ognia."
             ]
           }
         ]
@@ -1088,9 +1088,9 @@
   },
   "resopath-expert": {
     "name": "Ekspert Resopatii",
-    "subtitle": "Humanoidalny (Talent), skala wyzwania 8",
+    "subtitle": "Humanoid (Talent), skala wyzwania 8",
     "size": "Średni",
-    "creatureType": "Humanoidalny (Talent)",
+    "creatureType": "Humanoid (Talent)",
     "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +7, Mądrość +3",
@@ -1171,9 +1171,9 @@
   },
   "resopath-master": {
     "name": "Mistrz Rezopaty",
-    "subtitle": "Humanoidalny (Talent), skala wyzwania 12",
+    "subtitle": "Humanoid (Talent), skala wyzwania 12",
     "size": "Średni",
-    "creatureType": "Humanoidalny (Talent)",
+    "creatureType": "Humanoid (Talent)",
     "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +9, Mądrość +4",
@@ -1240,7 +1240,7 @@
       {
         "name": "Odbicie (1/dzień; moc 6. kręgu; koncentracja)",
         "entries": [
-          "Rezopata wybiera jedno stworzenie, które widzi w promieniu 60 stóp od siebie, które ma współczynnik wyzwania 10 lub niższy (lub 10 poziom lub niższy w przypadku stworzeń, które nie mają wskaźnika wyzwania), a następnie psionicznie tworzy doskonałą kopię tego stworzenia. Kopia pojawia się w niezamieszkanej przestrzeni wybranej przez rezopatę, którą może zobaczyć w promieniu 60 stóp od siebie i działa natychmiast po rezopacie. Kopia ma te same statystyki, co oryginalne stworzenie, z tą różnicą, że posiada zwykłe kopie wyposażenia stworzenia i nie posiada żadnych akcji związanych z legowiskiem, akcjami legendarnymi ani akcjami złoczyńców. Kopia odzwierciedla aktualny stan pierwotnego stworzenia, w tym aktualne punkty wytrzymałości i dostępne akcje. Kopia jest lojalna wobec rezopaty i rozumie polecenia, które rezopata daje jej poprzez wspólne połączenie mentalne. Znikają, gdy ich wytrzymałość spadnie do 0."
+          "Rezopata wybiera jedno stworzenie, które widzi w promieniu 60 stóp od siebie, które ma skalę wyzwania 10 lub niższą (lub 10 poziom lub niższy w przypadku stworzeń, które nie mają skali wyzwania), a następnie psionicznie tworzy doskonałą kopię tego stworzenia. Kopia pojawia się w niezamieszkanej przestrzeni wybranej przez rezopatę, którą może zobaczyć w promieniu 60 stóp od siebie i działa natychmiast po rezopacie. Kopia ma te same statystyki, co oryginalne stworzenie, z tą różnicą, że posiada zwykłe kopie wyposażenia stworzenia i nie posiada żadnych akcji związanych z legowiskiem, akcjami legendarnymi ani akcjami złoczyńców. Kopia odzwierciedla aktualny stan pierwotnego stworzenia, w tym aktualne punkty wytrzymałości i dostępne akcje. Kopia jest lojalna wobec rezopaty i rozumie polecenia, które rezopata daje jej poprzez wspólne połączenie mentalne. Znikają, gdy ich wytrzymałość spadnie do 0."
         ]
       }
     ],
@@ -1260,9 +1260,9 @@
   },
   "resopath-talent": {
     "name": "Talent Resopaty",
-    "subtitle": "Humanoidalny (Talent), skala wyzwania 4",
+    "subtitle": "Humanoid (Talent), skala wyzwania 4",
     "size": "Średni",
-    "creatureType": "Humanoidalny (Talent)",
+    "creatureType": "Humanoid (Talent)",
     "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +5, Mądrość +2",
@@ -1336,9 +1336,9 @@
   },
   "telekinetic-expert": {
     "name": "Ekspert telekinetyczny",
-    "subtitle": "Humanoidalny (Talent), skala wyzwania 8",
+    "subtitle": "Humanoid (Talent), skala wyzwania 8",
     "size": "Średni",
-    "creatureType": "Humanoidalny (Talent)",
+    "creatureType": "Humanoid (Talent)",
     "alignment": "Dowolny charakter",
     "speed": "30 stóp, lataj 60 stóp.",
     "saves": "Inteligencja +7, Mądrość +4",
@@ -1386,7 +1386,7 @@
       {
         "name": "Wybuch telekinetyczny (3/dzień; moc 4. kręgu)",
         "entries": [
-          "Telekinetyk uwalnia kulę mocy o promieniu 20 stóp, skupioną w punkcie widocznym w promieniu 30 stóp od nich. Każde stworzenie na obszarze musi wykonać rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego cel otrzymuje 24 ({@damage 7d6}) obrażenia od mocy i zostaje odepchnięty na 10 stóp od środka obszaru. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie jest odpychany."
+          "Telekinetyk uwalnia kulę mocy o promieniu 20 stóp, skupioną w punkcie widocznym w promieniu 90 stóp od nich. Każde stworzenie na obszarze musi wykonać rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego cel otrzymuje 24 ({@damage 7d6}) obrażenia od mocy i zostaje odepchnięty na 10 stóp od środka obszaru. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie jest odpychany."
         ]
       },
       {
@@ -1412,9 +1412,9 @@
   },
   "telekinetic-master": {
     "name": "Mistrz telekinetyczny",
-    "subtitle": "Humanoidalny (Talent), skala wyzwania 12",
+    "subtitle": "Humanoid (Talent), skala wyzwania 12",
     "size": "Średni",
-    "creatureType": "Humanoidalny (Talent)",
+    "creatureType": "Humanoid (Talent)",
     "alignment": "Dowolny charakter",
     "speed": "30 stóp, lataj 60 stóp.",
     "saves": "Inteligencja +9, Mądrość +5",
@@ -1462,7 +1462,7 @@
       {
         "name": "Wybuch telekinetyczny (3/dzień; moc 5. kręgu)",
         "entries": [
-          "Telekinetyk uwalnia kulę mocy o promieniu 20 stóp, skupioną w punkcie widocznym w promieniu 30 stóp od nich. Każde stworzenie na obszarze musi wykonać rzut obronny na Zręczność {@dc 17}. W przypadku nieudanego rzutu obronnego cel otrzymuje 31 ({@damage 9d6}) obrażeń od mocy i zostaje odepchnięty na 10 stóp od środka obszaru. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie jest odpychany."
+          "Telekinetyk uwalnia kulę mocy o promieniu 20 stóp, skupioną w punkcie widocznym w promieniu 90 stóp od nich. Każde stworzenie na obszarze musi wykonać rzut obronny na Zręczność {@dc 17}. W przypadku nieudanego rzutu obronnego cel otrzymuje 31 ({@damage 9d6}) obrażeń od mocy i zostaje odepchnięty na 10 stóp od środka obszaru. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie jest odpychany."
         ]
       },
       {
@@ -1494,9 +1494,9 @@
   },
   "telekinetic-talent": {
     "name": "Talent telekinetyczny",
-    "subtitle": "Humanoidalny (Talent), skala wyzwania 4",
+    "subtitle": "Humanoid (Talent), skala wyzwania 4",
     "size": "Średni",
-    "creatureType": "Humanoidalny (Talent)",
+    "creatureType": "Humanoid (Talent)",
     "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +5, Mądrość +3",
@@ -1544,7 +1544,7 @@
       {
         "name": "Wybuch telekinetyczny (3/dzień; moc 3. kręgu)",
         "entries": [
-          "Telekinetyk uwalnia kulę mocy o promieniu 20 stóp, skupioną w punkcie widocznym w promieniu 30 stóp od nich. Każde stworzenie na obszarze musi wykonać rzut obronny na Zręczność {@dc 13}. W przypadku nieudanego rzutu obronnego cel otrzymuje 17 ({@damage 5d6}) obrażeń od mocy i zostaje odepchnięty na 10 stóp od środka obszaru. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie jest odpychany."
+          "Telekinetyk uwalnia kulę mocy o promieniu 20 stóp, skupioną w punkcie widocznym w promieniu 90 stóp od nich. Każde stworzenie na obszarze musi wykonać rzut obronny na Zręczność {@dc 13}. W przypadku nieudanego rzutu obronnego cel otrzymuje 17 ({@damage 5d6}) obrażeń od mocy i zostaje odepchnięty na 10 stóp od środka obszaru. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie jest odpychany."
         ]
       }
     ],
@@ -1564,9 +1564,9 @@
   },
   "telepath-expert": {
     "name": "Ekspert telepaty",
-    "subtitle": "Humanoidalny (Talent), skala wyzwania 8",
+    "subtitle": "Humanoid (Talent), skala wyzwania 8",
     "size": "Średni",
-    "creatureType": "Humanoidalny (Talent)",
+    "creatureType": "Humanoid (Talent)",
     "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +7, Mądrość +3",
@@ -1639,9 +1639,9 @@
   },
   "telepath-master": {
     "name": "Mistrz Telepaty",
-    "subtitle": "Humanoidalny (Talent), skala wyzwania 12",
+    "subtitle": "Humanoid (Talent), skala wyzwania 12",
     "size": "Średni",
-    "creatureType": "Humanoidalny (Talent)",
+    "creatureType": "Humanoid (Talent)",
     "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +9, Mądrość +4",
@@ -1719,9 +1719,9 @@
   },
   "telepath-talent": {
     "name": "Talent telepaty",
-    "subtitle": "Humanoidalny (Talent), skala wyzwania 4",
+    "subtitle": "Humanoid (Talent), skala wyzwania 4",
     "size": "Średni",
-    "creatureType": "Humanoidalny (Talent)",
+    "creatureType": "Humanoid (Talent)",
     "alignment": "Dowolny charakter",
     "speed": "30 stóp",
     "saves": "Inteligencja +5, Mądrość +2",
@@ -1808,7 +1808,7 @@
       {
         "name": "Absorpcja błyskawicy",
         "entries": [
-          "Ilekroć trupi stwór zostanie poddany obrażeniom od pioruna, nie otrzymuje żadnych obrażeń i odzyskuje liczbę punktów wytrzymałości równą zadanym obrażeniom od pioruna."
+          "Ilekroć trupie stworzenie zostanie poddane obrażeniom od pioruna, nie otrzymuje żadnych obrażeń i odzyskuje liczbę punktów wytrzymałości równą zadanym obrażeniom od pioruna."
         ]
       }
     ],

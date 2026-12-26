@@ -3,7 +3,7 @@ import { FormDialog } from '@/features/ui/FormDialog';
 import { Button, TextInput } from '@/features/ui/primitives';
 import { inputClass } from '@/features/ui/styles';
 import { useT } from '@/i18n/useT';
-import { DESCRIPTION_LIMIT, isDice, NAME_LIMIT } from './model';
+import { DESCRIPTION_LIMIT, isDice, NAME_LIMIT, rangesShifted } from './model';
 
 export interface TableSettings {
   name: string;
@@ -45,6 +45,7 @@ export function TableDialog({
 
   return (
     <FormDialog
+      draft={settings}
       title={title}
       onClose={onClose}
       actions={
@@ -120,6 +121,11 @@ export function TableDialog({
               onChange={(event) => setSettings({ ...settings, rows: event.target.value })}
             />
             <span className="text-xs text-ink-400">{t('tables.form.rowsHint')}</span>
+            {rangesShifted(settings.rows, settings.dice) && (
+              <p role="status" className="notice text-xs">
+                {t('tables.form.rowsShifted')}
+              </p>
+            )}
           </div>
         )}
       </form>

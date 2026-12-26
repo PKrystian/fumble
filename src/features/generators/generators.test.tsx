@@ -205,6 +205,7 @@ describe('name generator', () => {
     fireEvent.click(within(names[1]!).getByRole('button', { name: /^Copy / }));
     await waitFor(() => expect(clipboard.writeText).toHaveBeenCalledTimes(3));
     expect(screen.getAllByRole('button', { name: 'Copied' })).toHaveLength(1);
+    expect(await screen.findByRole('alert')).toHaveTextContent('could not copy');
 
     fireEvent.change(screen.getByLabelText('Table'), { target: { value: '2' } });
     expect(screen.getByLabelText('Surname')).toHaveDisplayValue('No surname');
@@ -270,12 +271,12 @@ describe('card decks', () => {
     mount(<DeckDrawPage />, '/dm/decks');
     const select = await screen.findByLabelText('Choose a deck');
     expect(select).toHaveDisplayValue("Deck of Many Things (DMG'24)");
-    expect(screen.getByText('20 of 20 cards in the deck')).toBeInTheDocument();
+    expect(screen.getByText('22 of 22 cards in the deck')).toBeInTheDocument();
     expect(screen.getByText('No card drawn yet.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Shuffle all cards back' })).toBeDisabled();
 
     fireEvent.click(screen.getByRole('button', { name: 'Draw a card' }));
-    expect(screen.getByText('20 of 20 cards in the deck')).toBeInTheDocument();
+    expect(screen.getByText('22 of 22 cards in the deck')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Balance' })).toBeInTheDocument();
     expect(screen.getByText('Returns to the deck')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('link', { name: 'Balance' }));
@@ -286,7 +287,7 @@ describe('card decks', () => {
 
     vi.mocked(Math.random).mockReturnValue(6 / 20 + 0.01);
     fireEvent.click(screen.getByRole('button', { name: 'Draw a card' }));
-    expect(screen.getByText('19 of 20 cards in the deck')).toBeInTheDocument();
+    expect(screen.getByText('21 of 22 cards in the deck')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Fool' })).toBeInTheDocument();
     expect(screen.queryByText('Returns to the deck')).toBeNull();
     expect(
@@ -297,7 +298,7 @@ describe('card decks', () => {
     expect(screen.queryByRole('heading', { name: 'Fool' })).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: 'Shuffle all cards back' }));
-    expect(screen.getByText('20 of 20 cards in the deck')).toBeInTheDocument();
+    expect(screen.getByText('22 of 22 cards in the deck')).toBeInTheDocument();
     expect(screen.queryByText('History')).toBeNull();
 
     fireEvent.change(select, { target: { value: 'condition-cards' } });
@@ -450,6 +451,7 @@ describe('backstory generator', () => {
     await waitFor(() =>
       expect(screen.getByRole('button', { name: 'Copy as text' })).toBeInTheDocument(),
     );
+    expect(screen.getByRole('alert')).toHaveTextContent('could not copy');
 
     fireEvent.click(screen.getByRole('button', { name: 'Add to character notes' }));
     const dialog = screen.getByRole('dialog');
@@ -478,7 +480,9 @@ describe('backstory generator', () => {
   it('keeps the dialog safe without characters and shows Polish text', async () => {
     mount(<BackstoryPage />, '/pl/backstory');
     fireEvent.click(await screen.findByRole('button', { name: 'Generuj historię' }));
-    expect(screen.getByRole('heading', { name: 'Pochodzenie' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Rodzina i dzieciństwo' }),
+    ).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Dodaj do notatek postaci' }));
     const dialog = screen.getByRole('dialog');
     expect(within(dialog).getByRole('button', { name: 'Dodaj' })).toBeDisabled();

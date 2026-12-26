@@ -145,6 +145,7 @@ function spellRows(
 
 function inventoryRow(
   items: ItemEntry[],
+  proficiencies: string,
   entry: {
     name: string;
     quantity: number;
@@ -163,7 +164,7 @@ function inventoryRow(
       notes: entry.notes,
       ...(entry.consumable ? { consumable: true } : {}),
     };
-  const row = itemRow(match, quantity);
+  const row = itemRow(match, quantity, proficiencies);
   return 'equipped' in row ? { ...row, equipped: entry.equipped } : row;
 }
 
@@ -335,7 +336,7 @@ function foundrySheet(data: Raw): Sheet {
       .map((item) => ({
         name: str(item.name).trim(),
         quantity: count(sys(item).quantity) ?? 1,
-        equipped: sys(item).equipped === true,
+        equipped: sys(item).equipped !== false,
         notes: description(item),
         consumable: item.type === 'consumable',
       })),
@@ -534,7 +535,9 @@ export function fromVtt(input: VttData, catalog: DdbCatalog, feat: string): DdbR
       gp: bounded(sheet.currency.gp ?? null, LIMITS.currency.min, LIMITS.currency.max, 0),
       pp: bounded(sheet.currency.pp ?? null, LIMITS.currency.min, LIMITS.currency.max, 0),
     },
-    inventory: sheet.inventory.map((entry) => inventoryRow(catalog.items, entry)),
+    inventory: sheet.inventory.map((entry) =>
+      inventoryRow(catalog.items, `${sheet.weapons}, ${setup.weapons}`, entry),
+    ),
     features: featureRows(sheet.features, catalog, feat, source),
     armorProficiencies: sheet.armor,
     weaponProficiencies: sheet.weapons,

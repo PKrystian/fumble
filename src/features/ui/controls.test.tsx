@@ -41,7 +41,7 @@ describe('UI controls', () => {
 
   it('switches locale while preserving the route', async () => {
     renderAt(<LanguageSwitcher />, '/compendium/spells?level=1');
-    fireEvent.click(screen.getByRole('button', { name: 'Change language' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Change language/ }));
     fireEvent.click(screen.getByRole('option', { name: 'Polski' }));
     await waitFor(() =>
       expect(screen.getByTestId('location')).toHaveTextContent('/pl/compendium/spells/'),
@@ -50,14 +50,14 @@ describe('UI controls', () => {
 
   it('closes the language menu with Escape', () => {
     renderAt(<LanguageSwitcher compact />);
-    fireEvent.click(screen.getByRole('button', { name: 'Change language' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Change language/ }));
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByRole('listbox', { name: 'Language' })).toBeNull();
   });
 
   it('keeps menus open for inside clicks and unrelated keys', () => {
     renderAt(<LanguageSwitcher />);
-    fireEvent.click(screen.getByRole('button', { name: 'Change language' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Change language/ }));
     const languageMenu = screen.getByRole('listbox', { name: 'Language' });
     fireEvent.click(languageMenu);
     fireEvent.keyDown(window, { key: 'Enter' });

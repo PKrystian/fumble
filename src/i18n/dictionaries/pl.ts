@@ -2,6 +2,8 @@ import type { Dictionary } from './en';
 
 const pl: Dictionary = {
   common: {
+    copyName: '{{name}} (kopia)',
+    copyNameNumber: '{{name}} (kopia {{count}})',
     cropperLoadError: 'Nie udało się otworzyć grafiki.',
     cropperSaveError:
       'Nie udało się zapisać kadru. Spróbuj ponownie lub wybierz inny plik.',
@@ -17,6 +19,8 @@ const pl: Dictionary = {
     notice: 'Uwaga',
     ok: 'OK',
     delete: 'Usuń',
+    discardChanges: 'Odrzucić zmiany w tym oknie?',
+    discard: 'Odrzuć zmiany',
     save: 'Zapisz',
     retry: 'Spróbuj ponownie',
     storageError:
@@ -34,7 +38,7 @@ const pl: Dictionary = {
     cropperHint:
       'Przeciągnij, aby zmienić położenie, zbliż palce lub użyj suwaka, aby powiększyć.',
     primaryNav: 'Główna',
-    returnHome: 'Wróć na stronę główną',
+    returnHome: 'strona główna',
     collapseSidebar: 'Zwiń pasek boczny',
     expandSidebar: 'Rozwiń pasek boczny',
     dragToReorder: 'Przeciągnij, aby zmienić kolejność',
@@ -52,6 +56,8 @@ const pl: Dictionary = {
       'Twoje lokalne dane nadal są w tej przeglądarce. Odśwież Fumble albo wróć na stronę główną.',
     routeOutdated:
       'Fumble prawdopodobnie został zaktualizowany albo połączenie zostało przerwane. Odśwież, aby wczytać bieżącą wersję. Twoje lokalne dane nadal są w tej przeglądarce.',
+    routeOffline:
+      'Nie masz połączenia z internetem, a ta strona nie została jeszcze pobrana. Odśwież, gdy wróci połączenie, albo wcześniej pobierz potrzebne części w Trybie offline. Twoje lokalne dane są bezpieczne w tej przeglądarce.',
     downloadBackup: 'Pobierz kopię danych',
     backupDownloaded: 'Kopia zawiera dane zapisane w tej przeglądarce.',
     backupFailed: 'Nie udało się utworzyć kopii.',
@@ -96,7 +102,7 @@ const pl: Dictionary = {
     live: 'Sesja na żywo',
     schedule: 'Harmonogram sesji',
     calendar: 'Kalendarz kampanii',
-    factions: 'Tracker frakcji',
+    factions: 'Frakcje',
     sessionZero: 'Sesja zero',
     npcs: 'Bohaterowie niezależni',
     premades: 'Gotowe postacie',
@@ -124,7 +130,7 @@ const pl: Dictionary = {
     data: 'Kopia danych',
   },
   content: {
-    aria: 'Edycja zawartości',
+    aria: 'Edycja treści',
     all: 'Cała zawartość',
     e2024: 'D&D 2024 i nowsze',
     e2014: 'Tylko D&D 2014',
@@ -161,11 +167,12 @@ const pl: Dictionary = {
       backstory: 'Wylosuj pochodzenie, rodzinę i wydarzenia z życia postaci.',
       character: 'Twórz, importuj, eksportuj i przechowuj lokalne karty postaci.',
       species: 'Porównuj gatunki grywalne, cechy, ruch i zmysły.',
-      classes: 'Przeglądaj klasy, podklasy, zdolności i rozwój poziomów.',
+      classes: 'Przeglądaj klasy, podklasy, cechy i rozwój poziomów.',
       backgrounds: 'Znajduj pochodzenia, cechy, biegłości i wyposażenie początkowe.',
       feats: 'Przeszukuj atuty pochodzenia, ogólne, style walki i epickie dary.',
       items: 'Przeglądaj ekwipunek, magiczne przedmioty, broń, pancerze i narzędzia.',
-      spells: 'Filtruj zaklęcia według klasy, kręgu, szkoły, źródła i sposobu rzucania.',
+      spells:
+        'Filtruj zaklęcia według klasy, poziomu, szkoły, źródła i sposobu rzucania.',
       homebrew: 'Twórz, importuj, tłumacz i zarządzaj własną zawartością.',
       compendium: 'Otwieraj wszystkie kategorie z jednego przeszukiwalnego indeksu.',
       books: 'Czytaj zindeksowane podręczniki i przygody rozdział po rozdziale.',
@@ -181,13 +188,13 @@ const pl: Dictionary = {
       loot: 'Generuj skarby, nagrody, łupy i magiczne przedmioty.',
       treasury: 'Zbieraj łupy drużyny, dziel monety i wysyłaj graczom ich części.',
       shops: 'Generuj sklepy z magią, skryptoria ze zwojami, kuźnie i karczmy z cenami.',
-      names: 'Generuj imiona postaci i BN-ów z tabel ras i kultur.',
+      names: 'Generuj imiona postaci i BN z tabel gatunków i kultur.',
       decks: 'Dobieraj karty z Talii Wielu Rzeczy, Tarokki i innych talii.',
       tables: 'Twórz własne tabele losowe i rzucaj na nie jednym kliknięciem.',
       dmScreen:
         'Inicjatywa, drużyna, kości, stany, przypięte zasady i notatki na jednej stronie.',
       soundboard: 'Organizuj muzykę kampanii i walki pochodzącą z YouTube.',
-      wiki: 'Przeglądaj bezpieczną dla graczy wiki wygenerowaną z Obsidiana.',
+      wiki: 'Czytaj wiki naszych kampanii: miejsca, postacie i mapy, które gracze już poznali.',
       sessionLog: 'Przechowuj lokalne transkrypcje, notatki i podsumowania sesji.',
       live: 'Połącz graczy z MG: punkty wytrzymałości, stany i rzuty na żywo.',
       schedule: 'Planuj prawdziwe terminy sesji, podsumowania i kalendarz graczy.',
@@ -227,7 +234,8 @@ const pl: Dictionary = {
       title: 'Kopia danych',
       never:
         'W tej przeglądarce są Twoje dane Fumble, ale nie pobrano tu jeszcze pełnej kopii.',
-      stale: 'Ostatnia pełna kopia z tej przeglądarki jest sprzed {{days}} dni.',
+      stale:
+        'Ostatnia pełna kopia z tej przeglądarki jest sprzed {{days}} {{days:dnia|dni|dni}}.',
       open: 'Otwórz Kopię danych',
       later: 'Przypomnij za 30 dni',
     },
@@ -313,7 +321,7 @@ const pl: Dictionary = {
     importBody:
       'Wybierz kopię Fumble, aby sprawdzić jej datę i zawartość. Sam wybór pliku nie zmienia danych.',
     fileHelp:
-      'Kopia Fumble w formacie JSON, do 10 MB. Dane zostaną przywrócone tylko w tym profilu przeglądarki.',
+      'Kopia Fumble w formacie JSON, do 200 MB. Dane zostaną przywrócone tylko w tym profilu przeglądarki.',
     chooseFile: 'Wybierz plik kopii',
     previewTitle: 'Sprawdź kopię',
     filename: 'Plik',
@@ -343,7 +351,7 @@ const pl: Dictionary = {
     unsupportedVersion:
       'Ta kopia używa nieobsługiwanej wersji. Otwórz najnowszą wersję Fumble i spróbuj ponownie.',
     tooLarge:
-      'Kopia przekracza limit 10 MB. Wybierz mniejszą kopię. Duże zbiory lokalne możesz eksportować osobno w narzędziach postaci lub własnej zawartości.',
+      'Kopia przekracza limit 200 MB. Usuń część obrazów albo eksportuj osobno postacie i własną zawartość.',
     tooManyKeys:
       'Kopia zawiera ponad 100 wpisów pamięci i nie można jej przywrócić. Wybierz inną kopię.',
     readError:
@@ -368,6 +376,9 @@ const pl: Dictionary = {
     imagesHelp:
       'Portrety, mapy bitewne i grafiki Zawartości własnej są zapisane w osobnej bazie przeglądarki, więc nie wliczają się do limitu 5 MB.',
     tools: {
+      emptyAccept: 'Chcę przywrócić kopię bez wpisów.',
+      scope:
+        'Przywrócenie zastąpi tylko obecne dane tego narzędzia. Pozostałe dane Fumble nie zmienią się.',
       title: 'Kopie pojedynczych narzędzi',
       description:
         'Pobierz albo przywróć dane jednego narzędzia bez zmieniania reszty Fumble. Sam wybór pliku otwiera tylko podgląd. Import postaci może je dodać albo zastąpić.',
@@ -390,9 +401,32 @@ const pl: Dictionary = {
       restoreFailed:
         'Nie udało się przywrócić danych: {{tool}}. Mogły zmienić się w innej karcie albo brakuje miejsca. Nic innego nie zostało zmienione.',
     },
+    kept: {
+      unreadable:
+        'Nie udało się odczytać zapisanych danych: {{tool}}. Fumble zachował oryginał, możesz go pobrać na stronie Kopia danych.',
+      newer:
+        'Dane zapisała nowsza wersja Fumble: {{tool}}. Ta karta ich nie nadpisze i nie zapisze tu zmian. Odśwież stronę.',
+      blocked:
+        'Nie udało się odczytać zapisanych danych: {{tool}}. Brakuje miejsca na kopię, więc Fumble nie zapisze tu zmian, żeby nie skasować oryginału. Zwolnij miejsce i odśwież stronę.',
+      reload: 'Odśwież',
+      title: 'Zachowane oryginały',
+      description:
+        'Fumble nie umiał odczytać tych danych, więc zachował je bez zmian. Pobierz plik, a potem usuń kopię, żeby zwolnić miejsce.',
+      download: 'Pobierz oryginał',
+      downloadNamed: 'Pobierz oryginał: {{tool}}',
+      removeNamed: 'Usuń: {{tool}}',
+      confirmRemove: 'Usunąć zachowany oryginał: {{tool}}? Tego nie można cofnąć.',
+    },
     encounterRecovery:
       'Zapis starć wymaga sprawdzenia. Kopia pomija nieczytelne dane. Otwórz Kreator starć i przed przywróceniem pobierz oryginał lub szkic z pamięci.',
     counts: {
+      campaigns: 'Kampanie',
+      schedule: 'Zaplanowane sesje',
+      calendar: 'Wydarzenia w kalendarzu',
+      shops: 'Sklepy i karczmy',
+      treasury: 'Przedmioty w skarbnicy',
+      factions: 'Frakcje',
+      npcs: 'Bohaterowie niezależni',
       spellbooks: 'Księgi zaklęć',
       bastions: 'Bastiony',
       tables: 'Tabele losowe',
@@ -405,7 +439,7 @@ const pl: Dictionary = {
       customRolls: 'Zapisane rzuty',
       maps: 'Lokalne mapy',
       settings: 'Grupy ustawień',
-      other: 'Pozostałe grupy danych',
+      other: 'Inne narzędzia (szkice, Ekran MG, mapy, zakładki)',
       rolls: 'Wyniki w historii rzutów',
       loot: 'Nagrody łupów',
       encounters: 'Zapisane starcia',
@@ -424,7 +458,7 @@ const pl: Dictionary = {
       aboutBody:
         'Darmowe, otwarte oprogramowanie gotowe do samodzielnego hostowania. Nie wymaga konta, a dane pozostają w przeglądarce. Fumble jest nieoficjalnym projektem fanowskim.',
       version: 'Wersja',
-      versionLink: 'Lista zmian wersji {{version}}',
+      versionLink: 'Wersja {{version}}, lista zmian',
       reportIssue: 'Zgłoś problem',
       copyright: '© {{year}} Fumble',
       summary:
@@ -448,7 +482,7 @@ const pl: Dictionary = {
         'Publiczną instancję utrzymuje Krystian Pińczak, dostępny przez profil GitHub @pkrystian i repozytorium Fumble. GitHub obsługuje infrastrukturę hostingową. Operator oddzielnej instancji działającej na własnym hostingu odpowiada za swoje wdrożenie, logi, konfigurację i dodatkowe usługi.',
       localHeading: 'Dane zapisane w przeglądarce',
       localBody:
-        'Postacie, obrazy postaci, układy, stan inicjatywy, transkrypcje, notatki i podsumowania sesji, zestawy stałych informacji o kampaniach, własna zawartość, zapisane rzuty i ich historia, lokalne mapy oraz ustawienia aplikacji są zapisywane w localStorage tej strony. Importowane pliki są przetwarzane w przeglądarce. Fumble nie otrzymuje ich kopii.\n\nDane pozostają w profilu przeglądarki i w obrębie domeny, w której je utworzono. Inni użytkownicy tego samego profilu mogą mieć do nich dostęp. Nie zapisuj sekretów na współdzielonym urządzeniu.\n\nWłasne strony i pliki danych Fumble, które otwierasz albo pobierasz do pracy offline, są przechowywane w pamięci podręcznej przeglądarki. Nie zawierają danych osobowych i można je usunąć w Kopii danych albo czyszcząc dane witryny.',
+        'Postacie, układy, stan inicjatywy, transkrypcje, notatki i podsumowania sesji, zestawy stałych informacji o kampaniach, własna zawartość, zapisane rzuty i ich historia oraz ustawienia aplikacji są zapisywane w localStorage tej strony. Obrazy, czyli portrety postaci, mapy bitwy i grafiki własnej zawartości, są zapisywane w bazie IndexedDB tej strony. Importowane pliki są przetwarzane w przeglądarce. Fumble nie otrzymuje ich kopii.\n\nDane pozostają w profilu przeglądarki i w obrębie domeny, w której je utworzono. Inni użytkownicy tego samego profilu mogą mieć do nich dostęp. Nie zapisuj sekretów na współdzielonym urządzeniu.\n\nWłasne strony i pliki danych Fumble, które otwierasz albo pobierasz do pracy offline, są przechowywane w pamięci podręcznej przeglądarki. Nie zawierają danych osobowych i można je usunąć w Kopii danych albo czyszcząc dane witryny.',
       permissionsHeading: 'Mikrofon i schowek',
       permissionsBody:
         'Dostęp do mikrofonu jest wymagany dopiero po uruchomieniu transkrypcji. Możesz wybrać usługę przeglądarki lub model lokalny. Usługa przeglądarki może przekazywać dźwięk swojemu dostawcy. Tryb automatyczny preferuje tę usługę i może przełączyć się na Whisper. Tryb lokalny pobiera model Whisper z Hugging Face i przetwarza dźwięk na urządzeniu. Fumble nie zapisuje plików audio ani nie wysyła ich do swojego serwera. Oczekujące fragmenty dźwięku pozostają wyłącznie w pamięci otwartej strony. W Sesji na żywo karta postaci z portretem, ale bez notatek, oraz Twoje rzuty trafiają bezpośrednio do przeglądarek w pokoju i nie są przechowywane przez Fumble. Jeśli zapiszesz webhook Discorda, wybrane zdarzenia trafiają na ten kanał Discorda; adres webhooka zostaje w tej przeglądarce i nie trafia do kopii danych. Schowek jest używany po wybraniu funkcji kopiowania; skopiowane materiały i kontekst kampanii przekazujesz wybranemu AI samodzielnie.',
@@ -640,7 +674,7 @@ const pl: Dictionary = {
         'Fumble dąży do zgodności z WCAG 2.2 na poziomie AA tam, gdzie jest to możliwe. Interfejs zawiera semantyczne obszary, odnośnik pomijający nawigację, widoczny fokus klawiatury, dostępne nazwy, responsywne układy i alternatywy dla obsługi wyłącznie wskaźnikiem.',
       readingHeading: 'Ustawienia czytelności',
       readingBody:
-        'Przycisk Czytelność w menu bocznym zmienia czcionkę na wszystkich stronach na Atkinson Hyperlegible lub OpenDyslexic, powiększa tekst do 150% i poszerza odstępy między literami i wierszami. Ustawienia zostają w tej przeglądarce.',
+        'Sekcja Ustawienia czytelności na stronie Ustawienia zmienia czcionkę na wszystkich stronach na Atkinson Hyperlegible lub OpenDyslexic, powiększa tekst do 150% i poszerza odstępy między literami i wierszami. Ustawienia zostają w tej przeglądarce.',
       limitsHeading: 'Znane ograniczenia',
       limitsBody:
         'Złożone karty postaci, treści książek stron trzecich, mapy, importowane obrazy, pliki PDF, media YouTube i treść wiki użytkownika mogą nie zawsze mieć pełne opisy tekstowe lub idealną kolejność odczytu. Prace nad dostępnością trwają i mogą pojawiać się regresje.',
@@ -677,17 +711,27 @@ const pl: Dictionary = {
       cc: 'Creative Commons Attribution 4.0 International',
     },
   },
+  startFailure: {
+    online: 'Nie udało się uruchomić Fumble. Odśwież stronę, by spróbować ponownie.',
+    offline:
+      'Brak internetu, a ta część Fumble nie została jeszcze pobrana. Odśwież stronę, gdy wróci połączenie.',
+  },
   notFound: {
     title: 'Naturalna 1.',
     message: 'Ta strona stoczyła się ze stołu i zniknęła.',
     backLink: 'Wróć do bezpiecznego miejsca',
   },
   compendium: {
+    clearSearchAndFilters: 'Wyczyść wyszukiwanie i filtry',
+    didYouMean: 'Może chodziło o:',
+    fewerCategories: 'Mniej kategorii',
+    moreCategories: 'Więcej kategorii',
     showList: 'Pokaż listę',
     hideList: 'Ukryj listę',
     catalog: {
+      rule: 'Zasada',
       compactView: 'Widok kompaktowy',
-      resultCount: '{{count}} wpisów',
+      resultCount: '{{count}} {{count:wpis|wpisy|wpisów}}',
       page: 'Strona {{page}} z {{total}}',
       pagination: 'Strony katalogu',
       unavailable: '(niedostępne)',
@@ -696,6 +740,9 @@ const pl: Dictionary = {
       conditionalDamage:
         'Obejmuje też odporności warunkowe. Przed ich zastosowaniem sprawdź pełny opis.',
       anyLanguage: 'Dowolny język',
+      otherType: 'Inny typ',
+      noCr: 'Bez SW',
+      components: { V: 'Werbalny (W)', S: 'Somatyczny (S)', M: 'Materialny (M)' },
       homebrewDisabled:
         'Broń palna pochodzi z przykładowych kampanii. Użyj jednej z nich albo dodaj dodatki Fumble do własnej kampanii.',
       contents: 'Na tej stronie',
@@ -752,6 +799,12 @@ const pl: Dictionary = {
         'household item': 'Przedmiot domowy',
         D: 'Dyscyplina',
         T: 'Talent',
+        CP: 'Chronopatia',
+        MM: 'Metamorfoza',
+        PK: 'Pirokineza',
+        RP: 'Rezopatia',
+        TK: 'Telekineza',
+        TP: 'Telepatia',
         I: 'Średniozaawansowany',
         A: 'Zaawansowany',
         B: 'Początkujący',
@@ -780,7 +833,6 @@ const pl: Dictionary = {
     source: 'Źródło:',
     otherPrintings: 'Inne wydania:',
     selectPrompt: 'Wybierz wpis z listy, aby zobaczyć szczegóły.',
-    revision: 'Wersja referencyjna {{version}}',
     seo: {
       categoryTitle: '{{category}} - Kompendium D&D 2024',
       categoryDescriptionFallback:
@@ -826,7 +878,7 @@ const pl: Dictionary = {
         psionics: 'Przeglądaj opcje psioniczne i dane źródłowe dla kampanii D&D.',
         encounters: 'Przeglądaj tabele spotkań i uporządkowane dane spotkań D&D.',
         loot: 'Przeglądaj tabele łupów i wyniki skarbów dla przygód D&D.',
-        life: 'Przeglądaj tabele życia postaci, BN-ów i generatorów kampanii D&D.',
+        life: 'Przeglądaj tabele życia postaci, BN i generatorów kampanii D&D.',
         names: 'Przeglądaj tabele imion D&D dla postaci, miejsc i budowy świata.',
         monsterfeatures: 'Przeglądaj cechy potworów i specjalne zdolności stworzeń D&D.',
         homecrafts: 'Przeglądaj tabele rzemiosła i receptury do kampanii D&D.',
@@ -917,7 +969,7 @@ const pl: Dictionary = {
         vehicleType: 'typ pojazdu {{value}}',
         capacity: 'ładowność {{value}}',
         time: 'czas {{value}}',
-        cardCount: '{{value}} kart',
+        cardCount: '{{value}} {{value:karta|karty|kart}}',
         collection: 'kolekcja {{value}}',
         caption: 'tabela {{value}}',
         concentration: 'koncentracja',
@@ -947,7 +999,6 @@ const pl: Dictionary = {
       clearAll: 'Wyczyść wszystko',
       showLess: 'Pokaż mniej',
       showAllCount: 'Pokaż wszystkie ({{count}})',
-      toggleSummary: 'Przełącz podsumowanie filtrów',
       randomEntry: 'Losowy wpis',
       jumpRandom: 'Przejdź do losowego wpisu',
       resetFilters: 'Zresetuj filtry',
@@ -1004,7 +1055,7 @@ const pl: Dictionary = {
         cardCount: 'Liczba kart',
         collection: 'Zbiór',
         psionicType: 'Typ psioniki',
-        order: 'Porządek psioniczny',
+        order: 'Krąg psioniki',
         difficulty: 'Trudność',
         patternType: 'Rodzaj wzoru',
         size: 'Rozmiar',
@@ -1070,10 +1121,10 @@ const pl: Dictionary = {
       homecrafts: 'Rzemiosło',
     },
     detail: {
-      castingTime: 'Czas Rzucania',
+      castingTime: 'Czas rzucania',
       range: 'Zasięg',
       components: 'Komponenty',
-      duration: 'Czas Trwania',
+      duration: 'Czas trwania',
       cantrip: 'Sztuczka - {{school}}',
       levelSchool: 'Poziom {{level}} - {{school}}',
       cantripShort: 'Sztuczka',
@@ -1099,6 +1150,7 @@ const pl: Dictionary = {
       tableRoll: 'Rzut na tabeli',
       damage: 'Obrażenia',
       attackRoll: 'Rzut na atak',
+      modifier: 'modyfikator',
       armorClass: 'Klasa Pancerza',
       properties: 'Właściwości',
       mastery: 'Mistrzostwo broni',
@@ -1107,11 +1159,25 @@ const pl: Dictionary = {
       value: 'Wartość',
       bonuses: 'Premie',
       bonusValues: {
-        ac: '+{{value}} do KP',
-        attack: '+{{value}} do rzutów na atak',
-        damage: '+{{value}} do rzutów obrażeń',
-        save: '+{{value}} do rzutów obronnych',
+        ac: '{{value}} do Klasy Pancerza',
+        attack: '{{value}} do rzutów na atak',
+        damage: '{{value}} do obrażeń',
+        save: '{{value}} do rzutów obronnych',
+        abilitySave: '{{value}} do rzutów obronnych ({{ability}})',
+        check: '{{value}} do testów cech',
+        proficiency: '{{value}} do premii biegłości',
+        spellAttack: '{{value}} do ataku zaklęciem',
+        spellDc: '{{value}} do ST zaklęć',
+        unarmed: '{{value}} do ataków bez broni',
+        abilityAdd: '{{ability}} {{value}}',
+        abilitySet: '{{ability}} {{value}}',
       },
+      armorValues: {
+        light: '{{value}} + modyfikator Zręczności',
+        medium: '{{value}} + modyfikator Zręczności (maks. 2)',
+      },
+      requiredStrength: 'Wymagana Siła',
+      twoHandedDamage: 'oburącz {{damage}}',
       charges: 'Ładunki',
       chargesReturn: '{{count}}, wszystkie wracają {{reset}}',
       chargesRegain: '{{count}}, odzyskuje {{regain}} {{reset}}',
@@ -1150,15 +1216,15 @@ const pl: Dictionary = {
       languageTypeLanguage: 'Język ({{type}})',
       script: 'Pismo',
       typicalSpeakers: 'Typowi użytkownicy',
-      bastionFacility: 'Udogodnienie warowni ({{type}})',
+      bastionFacility: 'Pomieszczenie bastionu ({{type}})',
       level: 'Poziom',
-      space: 'Miejsce',
+      space: 'Przestrzeń',
       orders: 'Rozkazy',
       serves: 'Porcje',
       diet: 'Dieta',
       weaponMastery: 'Mistrzostwo broni',
       table: 'Tabela',
-      deckCards: 'Talia - {{count}} kart',
+      deckCards: 'Talia - {{count}} {{count:karta|karty|kart}}',
       dimensions: 'Wymiary',
       terrain: 'Teren',
       capacity: 'Pojemność',
@@ -1175,7 +1241,7 @@ const pl: Dictionary = {
       hitDieValue: 'Kość wytrzymałości {{die}}',
       crValue: 'SW {{cr}}',
       levelValue: 'Poziom {{level}}',
-      deckCardsShort: '{{count}} kart',
+      deckCardsShort: '{{count}} {{count:karta|karty|kart}}',
       deckCardList: 'Karty',
       drawCards: 'Dobieraj karty',
       deity: 'Bóstwo',
@@ -1214,6 +1280,14 @@ const pl: Dictionary = {
         male: 'Męskie',
       },
       fields: {
+        typeTable: 'Rodzaj tabeli',
+        spellLevel: 'Poziom zaklęcia',
+        fromMatching: 'Pasujące przedmioty',
+        fromItems: 'Jeden z',
+        fromGroup: 'Jeden z grupy',
+        fromGeneric: 'Dowolny rodzaj',
+        ep: 'Elektrowe',
+        choose: 'Wybór',
         abbreviations: 'Skróty',
         ac: 'Modyfikator KP',
         artObjects: 'Dzieła sztuki',
@@ -1248,7 +1322,7 @@ const pl: Dictionary = {
         notes: 'Uwagi',
         notions: 'Akcesoria',
         option: 'Opcja',
-        order: 'Porządek',
+        order: 'Krąg lub zakon',
         other: 'Inne tabele',
         patternType: 'Typ wzoru',
         reasons: 'Powody',
@@ -1279,10 +1353,15 @@ const pl: Dictionary = {
     },
     classDetail: {
       subtitle: 'Klasa',
-      hitDie: 'Kość Wytrzymałości',
+      hitDie: 'Kość wytrzymałości',
       primaryAbility: 'Główna cecha',
-      savingThrows: 'Rzuty Obronne',
+      savingThrows: 'Rzuty obronne',
       proficiencies: 'Biegłości',
+      startingEquipment: 'Wyposażenie początkowe',
+      multiclassing: 'Wieloklasowość',
+      multiclassRequirement: 'Minimalne wartości',
+      multiclassProficiencies: 'Zyskiwane biegłości',
+      multiclassNoProficiencies: 'Brak',
       subclassPrompt: '{{title}} - wybierz, aby zobaczyć ich cechy w rozwoju postaci:',
       viewDefault: 'Domyślne',
       viewRecent: 'Najnowsze',
@@ -1387,13 +1466,13 @@ const pl: Dictionary = {
       },
       days: 'Potrzebne dni',
       cost: 'Koszt w sz',
-      progress: 'Wydane dni: {{done}} z {{days}}',
-      finished: 'Ukończono: {{done}} z {{days}} dni',
+      progress: 'Wydano {{done}} z {{days}} dni',
+      finished: 'Ukończono: {{done}} z {{days}} {{days:dnia|dni|dni}}',
       progressLabel: 'Postęp: {{name}}',
       spendDays: 'Dni do wydania',
       spend: 'Wydaj dni',
       spendWithCalendar: 'Wydaj dni i przesuń kalendarz',
-      spent: '{{name}}: wydano dni: {{days}}.',
+      spent: '{{name}}: wydano {{days}} {{days:dzień|dni|dni}}.',
       doneStatus: '{{name}}: ukończono.',
       calendarEvent: 'Ukończono: {{name}}',
       addToInventory: 'Dodaj do ekwipunku',
@@ -1419,9 +1498,23 @@ const pl: Dictionary = {
         shields: 'Tarcza',
         simple: 'Prosta',
         martial: 'Wojskowa',
-        shortswords: 'Krótki miecz',
-        thievesTools: 'Złodziejskie narzędzia',
-        tinkersTools: 'Narzędzia majsterkowicza',
+        shortswords: 'Krótki Miecz',
+        thievesTools: 'Złodziejskie Narzędzia',
+        tinkersTools: 'Narzędzia Majsterkowicza',
+        scimitar: 'Sejmitar',
+        rangedMartial: 'Dystansowa broń wojskowa',
+        bladesinger: 'Broń wojskowa do walki wręcz bez właściwości Dwuręczna i Ciężka',
+        alchemistsSupplies: 'Przybory Alchemika',
+        brewersSupplies: 'Przybory Piwowarskie',
+        calligraphersSupplies: 'Przybory Kaligraficzne',
+        cartographersTools: 'Narzędzia Kartografa',
+        cooksUtensils: 'Przybory Kuchenne',
+        disguiseKit: 'Zestaw do Charakteryzacji',
+        forgeryKit: 'Zestaw Fałszerza',
+        herbalismKit: 'Zestaw Zielarski',
+        poisonersKit: 'Zestaw Truciciela',
+        smithsTools: 'Narzędzia Kowala',
+        woodcarversTools: 'Narzędzia Snycerza',
       },
     },
     companions: {
@@ -1460,6 +1553,27 @@ const pl: Dictionary = {
       loading: 'Wczytywanie bloku statystyk...',
       missing: 'Tego stworzenia nie ma już w bestiariuszu.',
     },
+    gains: {
+      title: 'Wybory z podklasy i atutów',
+      legend: '{{name}}: {{kind}}',
+      alignments: { good: 'Dobro', neutral: 'Neutralność', evil: 'Zło' },
+      kinds: {
+        variant: 'wersja',
+        casting: 'cecha rzucania zaklęć',
+        training: 'biegłości',
+        expertise: 'Ekspertyza',
+        maneuver: 'manewry',
+        rune: 'runy',
+        shot: 'opcje Strzału Arkanistycznego',
+        discipline: 'dyscypliny żywiołów',
+        metamagic: 'Metamagia',
+        invocation: 'Mistyczna Inwokacja',
+        style: 'Styl walki',
+        cantrip: 'sztuczki',
+        spell: 'zaklęcia',
+        save: 'biegłość w rzucie obronnym',
+      },
+    },
     levelUp: {
       open: 'Awansuj',
       title: '{{name}}: poziom {{from}} na {{to}}',
@@ -1483,7 +1597,7 @@ const pl: Dictionary = {
       noClass: 'Wybierz klasę na karcie, żeby użyć jej kości wytrzymałości.',
       choose: 'Wybierz',
       later: 'Wybiorę później',
-      asi: 'Zwiększenie wartości cech',
+      asi: 'Zwiększenie Wartości Cech',
       asiModes: {
         two: '+2 do jednej cechy',
         split: '+1 do dwóch cech',
@@ -1493,6 +1607,7 @@ const pl: Dictionary = {
       plusTwo: 'Zwiększ o 2',
       plusOne: 'Zwiększ o 1',
       plusOneMore: 'Zwiększ także o 1',
+      featRaise: 'Ten atut podnosi też {{name}} o 1.',
       asiMissing: 'Wybierz cechy do zwiększenia albo inną opcję.',
       feat: {
         asi: 'Atut',
@@ -1502,14 +1617,35 @@ const pl: Dictionary = {
       featSource: '{{name}} {{level}}',
       prerequisite: 'Wymaganie: {{text}}',
       features: 'Nowe cechy na tym poziomie',
+      loadError: 'Nie udało się wczytać danych klas, więc na razie nie można awansować.',
       noFeatures: 'Na tym poziomie nie ma nowych cech klasy.',
       syncNote: 'Karta doda je sama po awansie.',
       manualNote:
         'Ta postać ma wyłączoną synchronizację z kompendium, więc dodaj cechy samodzielnie w zakładce Cechy.',
+      choices: 'Wybory na tym poziomie',
+      coreSubclasses: 'Podręcznik Gracza 2024',
+      otherSubclasses: 'Inne książki',
+      choicesHint:
+        'Możesz wybrać teraz albo dodać później na karcie. Nic tutaj nie blokuje awansu.',
+      kinds: {
+        order: 'Porządek',
+        skill: 'Nowa biegłość w umiejętności',
+        tool: 'Nowa biegłość w narzędziu',
+        strike: 'Opcja klasy',
+        mastery: 'Mistrzostwo broni',
+        expertise: 'Ekspertyza',
+        invocation: 'Mroczne Inwokacje',
+        metamagic: 'Metamagia',
+        cantrip: 'Nowe sztuczki',
+        spell: 'Nowe zaklęcia',
+        school: 'Darmowe zaklęcia Twojej szkoły',
+        arcanum: 'Mistyczne Arkanum: zaklęcie poziomu {{level}}',
+      },
       spells: 'Rzucanie zaklęć',
       spellCounts:
         'Sztuczki: {{cantripsBefore}} na {{cantrips}}. Przygotowane lub znane zaklęcia: {{limitBefore}} na {{limit}}.',
-      slots: 'Miejsca zaklęć według poziomu: teraz {{before}}, po awansie {{after}}.',
+      slotChange: 'Miejsca poziomu {{level}}: {{after}} (teraz {{before}})',
+      slotsUnchanged: 'Miejsca zaklęć bez zmian.',
       updateSlots: 'Zaktualizuj miejsca zaklęć na karcie',
     },
     unnamed: 'Bez imienia',
@@ -1562,7 +1698,7 @@ const pl: Dictionary = {
       modeHelp: {
         copy: 'Istniejące postacie pozostaną bez zmian. Postacie już zapisane zostaną dodane jako kopie.',
         replace:
-          'Nadpisz {{count}} zapisanych postaci wersjami z pliku i dodaj pozostałe.',
+          'Nadpisz {{count}} {{count:zapisaną postać|zapisane postacie|zapisanych postaci}} wersjami z pliku i dodaj pozostałe.',
         replaceAll:
           'Usuń wszystkie zapisane postacie ({{count}}) i zostaw tylko te z pliku. Pozostałe dane Fumble nie zmienią się.',
       },
@@ -1577,7 +1713,7 @@ const pl: Dictionary = {
         'Usunąć wszystkie zapisane postacie ({{count}}) i zaimportować ten plik?',
       done: 'Zaimportowano postacie: {{count}}.',
       invalid: '{{filename}} nie jest prawidłowym plikiem postaci ani kopią Fumble.',
-      tooLarge: '{{filename}} ma ponad 10 MB.',
+      tooLarge: '{{filename}} ma ponad 200 MB.',
       noCharacters: '{{filename}} nie zawiera postaci.',
     },
     list: {
@@ -1621,13 +1757,12 @@ const pl: Dictionary = {
       restored: 'Przywrócono postać.',
       duplicateLabel: 'Duplikuj {{name}}',
       duplicated: 'Utworzono kopię: {{name}}.',
-      copyName: '{{name}} (kopia)',
       exportLabel: 'Eksportuj {{name}}',
     },
     effects: {
       open: 'Efekty',
       title: 'Aktywne efekty',
-      body: 'Efekty zmieniają liczby na karcie, dopóki są włączone: KP, rzuty ataku i obrażeń, rzuty obronne, testy atrybutów i umiejętności, inicjatywę oraz szybkość. Kości i przewaga są dodawane, gdy rzucasz z karty.',
+      body: 'Efekty zmieniają liczby na karcie, dopóki są włączone: KP, rzuty ataku i obrażeń, rzuty obronne, testy cech i umiejętności, inicjatywę oraz szybkość. Kości i przewaga są dodawane, gdy rzucasz z karty.',
       preset: 'Gotowy efekt',
       addPreset: 'Dodaj i włącz',
       newEffect: 'Nowy efekt',
@@ -1639,16 +1774,16 @@ const pl: Dictionary = {
       modifiers: 'Co zmienia',
       modifierNumber: 'Zmiana {{number}}',
       target: 'Dotyczy',
-      scope: 'Atrybut',
+      scope: 'Cecha',
       scopeAll: 'Wszystkie',
       bonus: 'Premia',
       dice: 'Kości',
       roll: 'Rzut',
       addModifier: 'Dodaj zmianę',
       removeModifier: 'Usuń zmianę {{number}}',
-      help: 'Premia od -{{max}} do {{max}}. Kości w formie 1d4 albo -1d4, aby odjąć.',
+      help: 'Premia od -{{max}} do {{max}}. Kości w formie 1k4 albo -1k4, aby odjąć.',
       invalid:
-        'Nadaj efektowi nazwę i dodaj co najmniej jedną zmianę. Premie muszą być liczbami całkowitymi, a kości mieć postać 1d4.',
+        'Nadaj efektowi nazwę i dodaj co najmniej jedną zmianę. Premie muszą być liczbami całkowitymi, a kości mieć postać 1k4.',
       empty: 'Nie ma jeszcze efektów. Dodaj gotowy albo utwórz własny.',
       limit: 'Postać może mieć najwyżej {{max}} efektów.',
       suppressed: 'Teraz nie działa: postać się na nim nie koncentruje.',
@@ -1660,7 +1795,7 @@ const pl: Dictionary = {
         attack: 'Rzuty ataku',
         damage: 'Obrażenia',
         save: 'Rzuty obronne',
-        check: 'Testy atrybutów',
+        check: 'Testy cech',
         initiative: 'Inicjatywa',
         speed: 'Szybkość',
       },
@@ -1676,6 +1811,7 @@ const pl: Dictionary = {
         bane: 'Zmora',
         guidance: 'Wskazówka',
         shieldOfFaith: 'Tarcza Wiary',
+        mageArmor: 'Zbroja Maga',
         shield: 'Tarcza',
         haste: 'Przyspieszenie',
         huntersMark: 'Znak Łowcy',
@@ -1686,7 +1822,7 @@ const pl: Dictionary = {
     },
     add: {
       open: 'Dodaj do postaci',
-      title: 'Dodaj {{name}} do postaci',
+      title: 'Dodaj do postaci: {{name}}',
       character: 'Postać',
       quantity: 'Liczba',
       submit: 'Dodaj',
@@ -1701,6 +1837,35 @@ const pl: Dictionary = {
         'Postać {{character}} nie jest już połączona, więc nie wysłano: {{name}}.',
     },
     sheet: {
+      raisedScore: '{{score}} dzięki: {{sources}}',
+      damageTypes: {
+        acid: 'kwas',
+        bludgeoning: 'obuchowe',
+        cold: 'zimno',
+        fire: 'ogień',
+        force: 'moc',
+        lightning: 'piorun',
+        necrotic: 'nekrotyczne',
+        piercing: 'kłute',
+        poison: 'trucizna',
+        psychic: 'psychiczne',
+        radiant: 'promieniste',
+        slashing: 'sieczne',
+        thunder: 'grom',
+      },
+      situations: {
+        speed: 'Obecna szybkość: {{speed}} st.',
+        untrained:
+          'Brak biegłości ({{name}}): utrudnienie w rzutach na Siłę i Zręczność i brak możliwości rzucania zaklęć.',
+        noisy: '{{name}}: utrudnienie w testach Skradania się.',
+        tooHeavy: '{{name}} wymaga Siły {{count}}: szybkość jest mniejsza o {{feet}} st.',
+        penalty: 'Wyczerpanie: -{{count}} do każdego rzutu k20.',
+        badAttacks: 'Utrudnienie w rzutach na atak.',
+        badChecks: 'Utrudnienie w testach cech.',
+        badDexSaves: 'Utrudnienie w rzutach obronnych na Zręczność.',
+        failedSaves: 'Rzuty obronne na Siłę i Zręczność są automatycznie nieudane.',
+        noSpeed: 'Postać nie może się poruszać.',
+      },
       itemDetails: {
         carrying: 'Noszenie',
         weight: 'Waga sztuki (funty)',
@@ -1713,7 +1878,7 @@ const pl: Dictionary = {
         maxCharges: 'Maksymalne ładunki',
         recharge: 'Odnawia się',
         regain: 'Ładunki odzyskiwane o świcie',
-        regainPlaceholder: 'Wszystkie albo kości, np. 1d6+1',
+        regainPlaceholder: 'Wszystkie albo kości, np. 1k6+1',
         resets: {
           dawn: 'O świcie',
           long: 'Po długim odpoczynku',
@@ -1726,19 +1891,39 @@ const pl: Dictionary = {
           attack: 'Atak',
           damage: 'Obrażenia',
           save: 'Rzuty obronne',
+          check: 'Testy cech',
+          proficiency: 'Premia biegłości',
+          spellAttack: 'Atak zaklęciem',
+          spellDc: 'ST zaklęć',
+          unarmed: 'Ataki bez broni',
         },
+        bonusWhen: 'Premia do Klasy Pancerza działa',
+        conditions: {
+          always: 'Zawsze',
+          unarmored: 'Bez pancerza i tarczy',
+          noShield: 'Bez tarczy',
+        },
+        abilityScore: 'Wartość cechy',
+        abilityChanged: 'Zmieniana cecha',
+        abilityNone: 'Brak',
+        abilityMode: 'Sposób zmiany',
+        abilityModes: {
+          add: 'Dodaje, do 20',
+          set: 'Ustawia, jeśli jest niższa',
+        },
+        abilityValue: 'Wartość',
+        armor: 'Pancerz',
+        strength: 'Wymagana Siła',
+        stealth: 'Utrudnienie do Skradania się',
+        versatile: 'Kości obrażeń oburącz',
         bonusHint:
-          'Premie działają, gdy przedmiot jest założony, a jeśli wymaga dostrojenia, także dostrojony. Atak i obrażenia dotyczą tylko tej broni.',
+          'Premie działają, gdy przedmiot jest założony, a jeśli wymaga dostrojenia, także dostrojony. Atak i obrażenia dotyczą tylko tej broni, a ataki bez broni to premia do obu rzutów.',
         weapon: 'Broń',
         isWeapon: 'Atakuj tym przedmiotem',
         damage: 'Kości obrażeń',
         damageType: 'Rodzaj obrażeń',
         ability: 'Cecha ataku',
-        abilities: {
-          auto: 'Automatycznie',
-          str: 'Siła',
-          dex: 'Zręczność',
-        },
+        abilityAuto: 'Automatycznie',
         range: 'Zasięg',
         properties: 'Właściwości',
         mastery: 'Mistrzostwo',
@@ -1747,14 +1932,18 @@ const pl: Dictionary = {
         finesse: 'Finezja',
       },
       attacks: {
+        feet: 'stóp',
         title: 'Ataki',
         otherActions: 'Pozostałe akcje',
         unarmed: 'Atak bez broni',
-        bludgeoning: 'obuchowe',
         mastery: 'Mistrzostwo: {{mastery}}',
         notProficient: 'Bez biegłości',
         attackWith: 'Atak: {{name}}',
         damageFor: '{{name}}, obrażenia: {{damage}}',
+        twoHanded: 'Oburącz: {{damage}}',
+        twoHandedFor: '{{name}}, oburącz: {{damage}}',
+        thrown: 'Rzut: {{damage}}',
+        thrownFor: '{{name}}, rzut: {{damage}}',
         criticalFor: '{{name}}, obrażenia krytyczne',
         hint: 'Tu pojawiają się założone bronie z zakładki Ekwipunek, z atakiem i obrażeniami.',
       },
@@ -1794,12 +1983,13 @@ const pl: Dictionary = {
         lost: 'Rzut na Kondycję {{total}} przeciw ST {{dc}}: koncentracja się kończy ({{name}}).',
         ended: 'Koncentracja zakończona ({{name}}).',
         droppedToZero:
-          'Otrzymano {{amount}} obrażeń. Przy 0 PW koncentracja się kończy ({{name}}).',
+          'Otrzymano {{amount}} {{amount:obrażenie|obrażenia|obrażeń}}. Przy 0 PW koncentracja się kończy ({{name}}).',
       },
       resources: {
         empty:
           'Śledź zdolności o ograniczonej liczbie użyć, np. Szał, Boski Kanał albo Bardowską Inspirację.',
         add: 'Dodaj zdolność',
+        fromClass: 'Uzupełnij z cech klasy',
         edit: 'Edytuj',
         done: 'Gotowe',
         nameLabel: 'Nazwa',
@@ -1808,11 +1998,13 @@ const pl: Dictionary = {
         reset: 'Odnawia się po',
         resets: {
           short: 'Krótkim lub długim odpoczynku',
+          oneShort: 'Krótkim odpoczynku (jedno użycie), długim (wszystkie)',
           long: 'Długim odpoczynku',
           none: 'Ręcznie',
         },
         resetsShort: {
           short: 'Krótki odpoczynek',
+          oneShort: 'Krótki odpoczynek: 1',
           long: 'Długi odpoczynek',
           none: 'Ręcznie',
         },
@@ -1878,6 +2070,7 @@ const pl: Dictionary = {
         movedColumn: 'Panel {{panel}} jest teraz na pozycji {{position}}: {{column}}.',
       },
       fields: {
+        extraClasses: 'Klasy pomocników i testowe',
         equipped: 'Założone',
         armorClass: 'Klasa Pancerza',
         acManualHint: 'Ustawiono ręcznie',
@@ -1900,7 +2093,7 @@ const pl: Dictionary = {
         combat: 'Walka',
         hitPoints: 'Punkty wytrzymałości',
         resources: 'Ograniczone użycia',
-        passiveSenses: 'Bierne zmysły',
+        passiveSenses: 'Pasywne zmysły',
         proficienciesLanguages: 'Biegłości i języki',
         defensesTracking: 'Obrona i śledzenie',
         spellcasting: 'Rzucanie zaklęć',
@@ -1908,7 +2101,7 @@ const pl: Dictionary = {
         details: 'Szczegóły',
       },
       combat: {
-        profBonus: 'Premia Biegłości',
+        profBonus: 'Premia biegłości',
         initiative: 'Inicjatywa',
         walk: 'Chód',
         swim: 'Pływanie',
@@ -1932,9 +2125,11 @@ const pl: Dictionary = {
         amountHelp:
           'Wpisz dodatnią liczbę całkowitą, a potem wybierz obrażenia, leczenie lub tymczasowe PW.',
         applied: {
-          damage: 'Otrzymano {{amount}} obrażeń.',
+          damage: 'Otrzymano {{amount}} {{amount:obrażenie|obrażenia|obrażeń}}.',
           heal: 'Uleczono {{amount}} PW.',
           temp: 'Tymczasowe PW wynoszą co najmniej {{amount}}.',
+          dying: 'Obrażenia przy 0 PW: dodano jedną porażkę w rzutach przeciw śmierci.',
+          dead: 'Tyle obrażeń oznacza natychmiastową śmierć.',
         },
       },
       hpFields: {
@@ -1948,6 +2143,8 @@ const pl: Dictionary = {
         addTemp: 'Tymczasowe',
       },
       deathSaves: {
+        reviveConfirm: 'Postać nie żyje. Przywrócić ją do życia?',
+        revive: 'Przywróć',
         title: 'Rzuty przeciw śmierci',
         successes: 'Sukcesy',
         failures: 'Porażki',
@@ -2013,6 +2210,14 @@ const pl: Dictionary = {
         exhaustionUp: 'Zwiększ wyczerpanie',
         exhaustionEffect:
           'Testy k20 mają karę -{{penalty}}, a szybkość spada o {{speed}} st. (zasady 2024). Długi odpoczynek usuwa jeden poziom.',
+        grantedResistances: 'Odporności z gatunku: {{list}}',
+        exhaustionOld: {
+          1: 'Utrudnienie w testach cech (zasady 2014). Długi odpoczynek usuwa jeden poziom.',
+          2: 'Utrudnienie w testach cech, szybkość o połowę mniejsza (zasady 2014). Długi odpoczynek usuwa jeden poziom.',
+          3: 'Utrudnienie we wszystkich rzutach k20, szybkość o połowę mniejsza (zasady 2014). Długi odpoczynek usuwa jeden poziom.',
+          4: 'Utrudnienie we wszystkich rzutach k20, szybkość i maksimum punktów wytrzymałości o połowę mniejsze (zasady 2014). Długi odpoczynek usuwa jeden poziom.',
+          5: 'Utrudnienie we wszystkich rzutach k20, szybkość 0, maksimum punktów wytrzymałości o połowę mniejsze (zasady 2014). Długi odpoczynek usuwa jeden poziom.',
+        },
         exhaustionDeath: 'Na poziomie 6 postać umiera.',
         endedIncapacitated:
           'Koncentracja zakończona ({{name}}), bo postać jest bezradna.',
@@ -2022,7 +2227,7 @@ const pl: Dictionary = {
         notSpellcaster:
           'Nie rzuca zaklęć. Wybierz cechę rzucania zaklęć w zakładce Zaklęcia.',
         ability: 'Cecha',
-        saveDc: 'ST Rzutu',
+        saveDc: 'ST rzutu',
         attack: 'Atak',
         noSlots: 'Nie skonfigurowano miejsc zaklęć.',
         remaining: '{{remaining}} z {{max}}',
@@ -2111,6 +2316,7 @@ const pl: Dictionary = {
         detailsPlaceholder: 'Szczegóły, trafienie, obrażenia...',
         add: 'Dodaj akcję',
       },
+      tabShortcuts: 'Skróty do zakładek karty',
       inventoryTab: {
         currency: 'Monety',
         coins: {
@@ -2128,15 +2334,15 @@ const pl: Dictionary = {
         quantityOf: 'Liczba: {{name}}',
         use: 'Użyj',
         useOne: 'Użyj jednej sztuki: {{name}}',
-        openItem: 'Otwórz {{name}} w kompendium',
+        openItem: 'Otwórz w kompendium: {{name}}',
         namePlaceholder: 'Nazwa przedmiotu',
         descPlaceholder: 'Krótki opis',
         add: 'Dodaj przedmiot',
         attuned: 'Dostrojony',
-        details: 'Szczegóły: {{name}}',
-        itemWeight: '{{weight}} funta za sztukę',
+        details: 'Opis i szczegóły',
+        itemWeight: '{{weight}} {{count:funt|funty|funtów|funta}} za sztukę',
         carrying: 'Niesiesz {{weight}} z {{capacity}} funtów.',
-        coinWeight: 'Monety ważą {{weight}} funta.',
+        coinWeight: 'Monety ważą {{weight}} {{count:funt|funty|funtów|funta}}.',
         overCapacity:
           'Przekroczony udźwig. Nadal możesz pchać, ciągnąć lub podnosić do {{drag}} funtów z szybkością 5 stóp.',
         dawn: 'Świt',
@@ -2146,7 +2352,7 @@ const pl: Dictionary = {
         attunedTo: 'Dostrojony z {{name}}',
         attunement: 'Dostrojenie z {{count}} z {{max}} magicznych przedmiotów.',
         attunementOver:
-          'Dostrojenie z {{count}} przedmiotami. Postać może być dostrojona najwyżej z {{max}} magicznymi przedmiotami naraz.',
+          'Dostrojenie z {{count}} {{count:przedmiotem|przedmiotami|przedmiotami}}. Postać może być dostrojona najwyżej z {{max}} magicznymi przedmiotami naraz.',
       },
       featuresTab: {
         search: 'Szukaj cech',
@@ -2162,7 +2368,7 @@ const pl: Dictionary = {
         copy: 'Skopiuj do moich cech',
         copied: 'Skopiowano do Twoich cech: {{name}}.',
         featSource: 'Atut',
-        openFeat: 'Otwórz {{name}} w kompendium',
+        openFeat: 'Otwórz w kompendium: {{name}}',
         addFromCompendium: 'Dodaj atut z kompendium...',
         addBoon: 'Dodaj dar lub błogosławieństwo z kompendium...',
         nameLabel: 'Nazwa cechy',
@@ -2174,6 +2380,24 @@ const pl: Dictionary = {
         add: 'Dodaj cechę',
       },
       spellsTab: {
+        land: 'Kraina Kręgu',
+        landNone: 'Wybierz krainę',
+        landHint:
+          'Na listę trafiają tylko zaklęcia wybranej krainy. W zasadach 2024 możesz ją zmienić po Długim Odpoczynku.',
+        lands: {
+          arid: 'Pustynna',
+          polar: 'Polarna',
+          temperate: 'Umiarkowana',
+          tropical: 'Tropikalna',
+          arctic: 'Arktyka',
+          coast: 'Wybrzeże',
+          desert: 'Pustynia',
+          forest: 'Las',
+          grassland: 'Równina',
+          mountain: 'Góry',
+          swamp: 'Bagno',
+          underdark: 'Podmrok',
+        },
         spellcastingAbility: 'Cecha rzucania zaklęć',
         none: 'Brak',
         saveDc: 'ST rzutu obronnego',
@@ -2188,6 +2412,9 @@ const pl: Dictionary = {
         restHint: 'Krótki i długi odpoczynek w panelu PW odnawiają miejsca zaklęć.',
         level: 'Poziom {{level}}',
         cantrips: 'Sztuczki',
+        pactLevel: 'Magia Paktu, poziom {{level}}',
+        spendPactSlot: 'Zużyj miejsce Magii Paktu poziomu {{level}}',
+        recoverPactSlot: 'Odzyskaj miejsce Magii Paktu poziomu {{level}}',
         spendSlot: 'Zużyj miejsce poziomu {{level}}',
         recoverSlot: 'Odzyskaj miejsce poziomu {{level}}',
         spells: 'Zaklęcia',
@@ -2202,11 +2429,27 @@ const pl: Dictionary = {
         spellLevelLabel: 'Poziom zaklęcia {{name}}',
         namePlaceholder: 'Nazwa zaklęcia',
         grantedBy: 'Daje: {{source}}',
-        castsWith: 'Rzucane z cechą: {{ability}}',
+        castsWith: 'Rzucane z cechą: {{ability}} (ST {{dc}}, atak {{attack}})',
         alwaysPrepared: 'Zawsze przygotowane',
         concentrating: 'Koncentracja',
         concentrateOn: 'Koncentracja na zaklęciu {{name}}',
-        openSpell: 'Otwórz {{name}} w kompendium',
+        openSpell: 'Otwórz w kompendium: {{name}}',
+        cast: 'Rzuć',
+        preparedNamed: 'Przygotowane: {{name}}',
+        details: 'Szczegóły: {{name}}',
+        castHow: 'Rzuć {{name}}: wybierz, co zużyć',
+        castFree: 'Darmowe użycie (zostało {{left}} z {{max}})',
+        castOption: 'Miejsce poziomu {{level}} (zostało {{left}} z {{max}})',
+        castPactOption:
+          'Magia Paktu, miejsce poziomu {{level}} (zostało {{left}} z {{max}})',
+        castRitual: 'Jako rytuał (10 minut dłużej, bez miejsca)',
+        castRitualDone: 'Rzucono zaklęcie {{name}} jako rytuał, bez zużycia miejsca.',
+        castUnprepared: 'To zaklęcie nie jest oznaczone jako przygotowane.',
+        castFreeDone: 'Rzucono zaklęcie {{name}} w ramach darmowego użycia.',
+        castEnded: 'Koniec koncentracji: {{name}}.',
+        castNone: 'Brak wolnych miejsc zaklęć: {{name}}',
+        castDone: 'Rzucono zaklęcie {{name}}, zużyto miejsce poziomu {{level}}.',
+        noDescription: 'Brak opisu tego zaklęcia w Kompendium.',
         add: 'Dodaj zaklęcie',
         book: {
           title: 'Księga zaklęć',
@@ -2215,7 +2458,7 @@ const pl: Dictionary = {
           none: 'Wybierz księgę',
           create: 'Utwórz księgę z tej postaci',
           linked:
-            'Zaklęcia są wspólne z księgą {{name}}. Zmiany wprowadzone tutaj lub w księdze widać w obu miejscach.',
+            'Zaklęcia i zużyte miejsca zaklęć są wspólne z księgą {{name}}. Zmiany wprowadzone tutaj lub w księdze widać w obu miejscach.',
           missing:
             'Połączona księga zaklęć już nie istnieje. Jej zaklęcia zostają na postaci.',
           open: 'Otwórz księgę',
@@ -2299,7 +2542,7 @@ const pl: Dictionary = {
     types: {
       core: 'Podręczniki podstawowe',
       supplement: 'Dodatki',
-      'supplement-alt': 'Dodatkowe suplementy',
+      'supplement-alt': 'Mniejsze dodatki',
       setting: 'Światy kampanii',
       'setting-alt': 'Dodatkowe światy',
       screen: 'Zasłony MP',
@@ -2428,7 +2671,7 @@ const pl: Dictionary = {
       skippedHelp:
         'Te wpisy potrzebują typu i rzadkości przedmiotu przed losowaniem. Ich zapisane treści nie zostały zmienione.',
       configuration: 'Ustawienia nagrody',
-      edition: 'Edycja zawartości: {{edition}}',
+      edition: 'Edycja treści: {{edition}}',
       editions: {
         all: 'Cała zawartość',
         '2014': 'D&D 2014',
@@ -2542,7 +2785,7 @@ const pl: Dictionary = {
     savedRolls: 'Zapisane rzuty',
     savedRollsHelp: 'Zapisz nazwane wyrażenia dla broni, zaklęć i częstych rzutów.',
     savedRollName: 'Nazwa',
-    savedRollNamePlaceholder: 'Miecz długi',
+    savedRollNamePlaceholder: 'Długi Miecz',
     savedRollExpression: 'Wyrażenie',
     savedRollExpressionPlaceholder: 'np. 2k6 + 4',
     saveRoll: 'Zapisz',
@@ -2551,7 +2794,7 @@ const pl: Dictionary = {
     clear: 'Wyczyść',
     emptyState:
       'Przygotuj rzut w formularzu. Tutaj pojawi się wynik i wartości poszczególnych kości.',
-    diceResult: 'Wynik Rzutu',
+    diceResult: 'Wynik rzutu',
     closeDiceResult: 'Zamknij wynik rzutu',
     reroll: 'Przerzuć',
     rollWithAdvantage: 'Rzuć z Przewagą',
@@ -2591,6 +2834,8 @@ const pl: Dictionary = {
     copyFailed: 'Nie udało się skopiować. Zaznacz i skopiuj tekst wyniku ręcznie.',
     keptDie: '{{value}}, zachowana',
     discardedDie: '{{value}}, odrzucona',
+    droppedDice: 'Odrzucone: {{values}}',
+    afterDefenses: '{{type}} po odpornościach: {{total}}',
     announcedResult: '{{expression}}. Suma: {{total}}.',
     historyHelp:
       'Ostatnie 50 rzutów jest zapisane w tej przeglądarce. Rozwiń wpis, aby zobaczyć kości, skopiować wynik lub powtórzyć rzut z tymi samymi ustawieniami.',
@@ -2608,16 +2853,16 @@ const pl: Dictionary = {
       'Osiągnięto limit 100 zapisanych rzutów. Usuń jeden, aby zapisać kolejny.',
     saved: 'Rzut zapisany.',
     expressionHelp:
-      'Używaj d lub k do kości, znaków +, -, *, / oraz nawiasów. Dzielenie zaokrągla w dół. Przykład: 2k6 + 3.',
+      'Używaj d lub k do kości, znaków +, -, *, / oraz nawiasów. Dopisz kh lub kl, aby zostawić najwyższe lub najniższe kości, albo dh lub dl, aby je odrzucić. Dzielenie zaokrągla w dół. Przykłady: 2k6 + 3, 4k6kh3.',
     examples: 'Pomoc i przykłady',
     limitsHelp:
-      'Do 1000 kości w jednym rzucie, 1000000 ścian na kość, 500 znaków w wyrażeniu i 12 składników obrażeń. Suma obrażeń nie może być ujemna.',
+      'Do 1000 kości w jednym rzucie, 1 000 000 ścian na kość, 500 znaków w wyrażeniu i 12 składników obrażeń. Suma obrażeń nie może być ujemna.',
     damageHelp:
       'Dodaj osobny składnik dla każdego źródła obrażeń. Podaj wyrażenie i typ obrażeń. Premię dopisz do wyrażenia tego składnika, który modyfikuje.',
     componentNumber: 'Składnik {{number}}',
     removeComponent: 'Usuń składnik {{number}}',
     componentName: 'Nazwa źródła (opcjonalnie)',
-    componentNamePlaceholder: 'Miecz długi, Boskie Uderzenie...',
+    componentNamePlaceholder: 'Długi Miecz, Boskie Uderzenie...',
     damageType: 'Typ obrażeń',
     componentExpression: 'Wyrażenie obrażeń',
     addComponent: 'Dodaj składnik obrażeń',
@@ -2633,9 +2878,9 @@ const pl: Dictionary = {
     defenseOrder:
       'Najpierw sumowane są obrażenia tego samego typu. Odporność dzieli je na pół z zaokrągleniem w dół, a podatność następnie podwaja. Niewrażliwość zeruje obrażenia, także przy zaznaczonych pozostałych polach.',
     rollDamage: 'Rzuć obrażenia',
-    swordExample: 'Miecz długi',
+    swordExample: 'Długi Miecz',
     smiteExample: 'Boskie Uderzenie',
-    smitePreset: 'Miecz długi + Boskie Uderzenie',
+    smitePreset: 'Długi Miecz + Boskie Uderzenie',
     expandResult: 'Rozwiń wynik rzutu',
     collapseResult: 'Zwiń wynik rzutu',
     damageTypes: {
@@ -2654,9 +2899,14 @@ const pl: Dictionary = {
       thunder: 'Gromu',
     },
     errors: {
+      zero: 'Rzut wymaga co najmniej jednej kości z co najmniej jedną ścianą.',
+      character:
+        'Znak "{{character}}" nie pasuje do wyrażenia. Użyj liczb, k, kh, kl, + - * / i nawiasów.',
+      unsupported:
+        'Przerzuty (r) i eksplodujące kości (!) nie są obsługiwane. Rzuć jeszcze raz osobno.',
       invalid: 'Wpisz pełne wyrażenie, np. 1k20 + 5.',
       limit:
-        'Rzut przekracza limity: do 1000 kości, 1000000 ścian na kość, 500 znaków w wyrażeniu i 12 składników obrażeń.',
+        'Rzut przekracza limity: do 1000 kości, 1 000 000 ścian na kość, 500 znaków w wyrażeniu i 12 składników obrażeń.',
       division: 'Nie można dzielić przez zero. Zmień dzielnik i spróbuj ponownie.',
       overflow: 'Wynik jest zbyt duży do dokładnego obliczenia. Użyj mniejszych liczb.',
     },
@@ -2721,7 +2971,7 @@ const pl: Dictionary = {
         'Nie udało się wczytać logowania Google. Sprawdź połączenie lub blokery treści i spróbuj ponownie.',
       network:
         'Nie udało się połączyć z Dyskiem Google. Sprawdź połączenie i spróbuj ponownie.',
-      tooLarge: 'Dane przekraczają limit kopii 10 MB i nie można ich wysłać.',
+      tooLarge: 'Dane przekraczają limit kopii 200 MB i nie można ich wysłać.',
       invalid:
         'Kopia na Dysku nie jest prawidłową kopią Fumble. Możesz zastąpić ją danymi z tej przeglądarki.',
       error: 'Dysk Google zwrócił błąd. Spróbuj ponownie za chwilę.',
@@ -2739,7 +2989,8 @@ const pl: Dictionary = {
       connected: 'Na żywo w pokoju {{code}}',
     },
     hp: {
-      damage: 'MG zadał postaci {{name}} {{amount}} obrażeń.',
+      damage:
+        'MG zadał postaci {{name}} {{amount}} {{amount:obrażenie|obrażenia|obrażeń}}.',
       healing: 'MG przywrócił postaci {{name}} {{amount}} PW.',
     },
     loot: {
@@ -2780,9 +3031,9 @@ const pl: Dictionary = {
         'Pasywna Percepcja {{perception}}, Intuicja {{insight}}, Śledztwo {{investigation}}',
       spells: 'Zaklęcia',
       spellStats: 'ST {{dc}}, atak zaklęciem {{attack}}',
-      slot: 'krąg {{level}}: {{left}} z {{max}}',
+      slot: 'poziom {{level}}: {{left}} z {{max}}',
       cantrip: 'sztuczka',
-      level: 'krąg {{level}}',
+      level: 'poziom {{level}}',
       prepared: 'przygotowane',
       inventory: 'Ekwipunek',
       equipped: 'założone',
@@ -2821,6 +3072,8 @@ const pl: Dictionary = {
         'Połączone postacie widać też w panelu Drużyna na ekranie MG oraz w opcji Dodaj z listy postaci w Inicjatywie.',
       rolls: 'Rzuty graczy',
       noRolls: 'Tutaj pojawią się rzuty połączonych graczy.',
+      offline:
+        'Brak połączenia z serwerem parowania. Gracze, którzy już dołączyli, nadal są połączeni, a nowi dołączą po jego powrocie. Ponawiam próbę...',
       clearRolls: 'Wyczyść rzuty',
       errors: {
         network:
@@ -2931,7 +3184,7 @@ const pl: Dictionary = {
       },
       loot: {
         title: 'Rozdane łupy',
-        body: 'Kto co dostał, gdy rozdajesz łup ze Skarbca drużyny.',
+        body: 'Kto co dostał, gdy rozdajesz łup ze Skarbnicy drużyny.',
       },
       live: {
         title: 'Pokój sesji na żywo',
@@ -2959,9 +3212,9 @@ const pl: Dictionary = {
   },
   offline: {
     title: 'Tryb offline',
-    body: 'Fumble zapamiętuje otwierane części, więc działają też bez internetu. Tutaj pobierzesz wszystko przed sesją bez zasięgu, na przykład w piwnicy albo w podróży. Postacie i notatki zawsze są zapisane w tej przeglądarce.',
+    body: 'Narzędzia razem z klasami, zaklęciami i przedmiotami pobierają się same po pierwszej wizycie, więc działają też bez internetu. Tutaj pobierzesz potwory, resztę Kompendium i księgi przed sesją bez zasięgu, na przykład w piwnicy albo w podróży. Postacie i notatki zawsze są zapisane w tej przeglądarce.',
     limits:
-      'Transkrypcja głosu, utwory z YouTube w Soundboardzie i obrazy z innych stron nadal wymagają połączenia.',
+      'Transkrypcja głosu, utwory z YouTube w Panelu dźwięków i obrazy z innych stron nadal wymagają połączenia.',
     unsupported:
       'Ta przeglądarka nie może zachować Fumble do pracy offline. Otwarte strony działają do ich zamknięcia.',
     manifestError:
@@ -2969,11 +3222,11 @@ const pl: Dictionary = {
     groups: {
       app: {
         title: 'Narzędzia i interfejs',
-        body: 'Wszystkie strony i narzędzia, czcionki oraz szablony PDF kart postaci.',
+        body: 'Wszystkie strony i narzędzia z ich danymi, na przykład klasami, zaklęciami i przedmiotami, czcionki oraz szablony PDF kart postaci.',
       },
       compendium: {
         title: 'Kompendium',
-        body: 'Zaklęcia, potwory, przedmioty i pozostałe kategorie po angielsku i po polsku.',
+        body: 'Potwory i pozostałe kategorie Kompendium po angielsku i po polsku.',
       },
       books: {
         title: 'Księgi i przygody',
@@ -2997,12 +3250,14 @@ const pl: Dictionary = {
     progress: 'Pobieranie {{done}} z {{total}} plików',
     downloaded: 'Pobieranie zakończone. Fumble działa offline w tej przeglądarce.',
     failed:
-      'Nie udało się pobrać {{count}} plików. Sprawdź połączenie i pobierz ponownie, aby dokończyć.',
+      'Nie udało się pobrać {{count}} {{count:pliku|plików|plików}}. Sprawdź połączenie i pobierz ponownie, aby dokończyć.',
     cancelled: 'Pobieranie przerwane. Pobrane już pliki zostają dostępne.',
     removed: 'Usunięto z pamięci offline: {{group}}.',
     storage: 'Ta strona używa {{used}} MB z około {{quota}} MB dla niej dostępnych.',
     persisted: 'Przeglądarka zachowa te dane, gdy zabraknie miejsca.',
     notPersisted: 'Przeglądarka może usunąć te dane, gdy zabraknie miejsca.',
+    missingData: 'Nie masz połączenia, a te dane nie są jeszcze pobrane.',
+    openDownloads: 'Pobierz je, gdy wrócisz do sieci',
     offlineNotice:
       'Jesteś offline. Pobrane i ostatnio otwierane części Fumble nadal działają.',
     updateReady: 'Nowa wersja Fumble jest gotowa.',
@@ -3024,7 +3279,7 @@ const pl: Dictionary = {
       monsterHealth: 'Stan potworów i BN',
       healthModes: {
         numbers: 'Dokładne liczby',
-        status: 'Bez ran, ranny, krwawiący, pokonany',
+        status: 'Opis: ranny, skrwawiony...',
         hidden: 'Ukryte',
       },
       effect: '{{name}} (rundy: {{count}})',
@@ -3053,6 +3308,18 @@ const pl: Dictionary = {
     nextTurn: 'Następna tura',
     clearAll: 'Usuń wszystkich',
     addFromRoster: 'Dodaj z listy postaci',
+    addParty: 'Dodaj całą drużynę ({{count}})',
+    addFromBestiary: 'Dodaj z Bestiariusza',
+    searchBestiary: 'Szukaj potwora...',
+    challenge: 'SW {{cr}}',
+    quantity: 'Liczba sztuk',
+    rowDetails: 'Szczegóły: {{name}}',
+    defeated: 'Pokonany',
+    openStatblock: 'Otwórz blok statystyk: {{name}}',
+    concentratingOn: 'Koncentracja: {{name}}',
+    hpHint: 'Wpisz wartość albo zmianę, np. -7 (obrażenia) lub +5 (leczenie).',
+    invalidHp:
+      'Wpisz liczbę od zera wzwyż albo zmianę, np. -7 lub +5. Zmiana wymaga znanych PW.',
     unnamed: 'Bez imienia',
     init: 'Inic.',
     add: 'Dodaj',
@@ -3216,13 +3483,14 @@ const pl: Dictionary = {
     inLairActions:
       'Używa liczników dla stworzenia w legowisku i dodaje wpis akcji legowiska na inicjatywie 20.',
     reminders: 'Przypomnienia',
+    alertDropped: '{{name}} ma 0 PW, więc koncentracja na {{spell}} się skończyła.',
     alertExpired: 'Efekt {{effect}} u uczestnika {{name}} się skończył.',
     alertSave:
       'Koniec tury: {{name}} wykonuje rzut obronny przeciw efektowi {{effect}} ({{save}}).',
     alertSaveSuccess: 'Udany, zakończ efekt {{effect}}',
     alertSaveFail: 'Nieudany, zostaw',
     alertConcentration:
-      '{{name}} otrzymuje {{damage}} obrażeń, utrzymując koncentrację na {{spell}}: rzut obronny na Kondycję ST {{dc}}.',
+      '{{name}} otrzymuje {{damage}} {{damage:obrażenie|obrażenia|obrażeń}}, utrzymując koncentrację ({{spell}}): rzut obronny na Kondycję ST {{dc}}.',
     keptConcentration: 'Utrzymał koncentrację',
     lostConcentration: 'Stracił koncentrację',
     dismiss: 'Zamknij przypomnienie',
@@ -3247,6 +3515,7 @@ const pl: Dictionary = {
       bonus: 'Premia do rzutu',
       bonusFor: 'Premia do rzutu uczestnika {{name}}',
       result: 'Wynik',
+      rolled: 'Rzut: {{total}}.',
       resultFor: 'Wynik rzutu obronnego uczestnika {{name}}',
       success: 'Udany',
       failure: 'Nieudany',
@@ -3276,28 +3545,53 @@ const pl: Dictionary = {
     initiative: 'Inicjatywa',
     toolbar: 'Narzędzia mapy',
     tool: 'Narzędzie',
-    tools: { move: 'Przesuń', measure: 'Zmierz', reveal: 'Odkryj', cover: 'Zakryj' },
+    tools: {
+      move: 'Przesuń',
+      measure: 'Zmierz',
+      reveal: 'Odkryj',
+      cover: 'Zakryj',
+      scale: 'Ustaw skalę',
+    },
     hints: {
       move: 'Przeciągnij żeton albo zaznacz go i użyj strzałek.',
       measure: 'Przeciągnij z jednego pola na drugie, aby zmierzyć odległość.',
       reveal: 'Przeciągnij po polach, aby odkryć je graczom.',
       cover: 'Przeciągnij po polach, aby znów ukryć je we mgle.',
     },
+    freeHints: {
+      move: 'Przeciągnij żeton w dowolne miejsce albo zaznacz go i użyj strzałek. Z klawiszem Shift przesuwa się o całe pole.',
+      measure: 'Przeciągnij między dwoma punktami, aby zmierzyć odległość.',
+      reveal: 'Przeciągnij po obszarze, aby odkryć go graczom.',
+      cover: 'Przeciągnij po obszarze, aby znów ukryć go we mgle.',
+      scale:
+        'Przeciągnij linię wzdłuż pól narysowanych na mapie. Im dłuższa linia, tym dokładniej.',
+    },
     fog: 'Mgła wojny dla graczy',
     revealAll: 'Odkryj wszystko',
     coverAll: 'Zakryj wszystko',
     zoom: 'Rozmiar pola',
     gridKind: 'Siatka',
-    gridKinds: { square: 'Kwadraty', hex: 'Heksy' },
+    gridKinds: { square: 'Kwadraty', hex: 'Heksy', none: 'Brak' },
     gridKindSet: {
       square: 'Mapa używa kwadratów.',
       hex: 'Mapa używa heksów.',
+      none: 'Mapa nie ma siatki. Żetony mogą stać w dowolnym miejscu.',
     },
+    spaces: '{{count}} {{count:pole|pola|pól}}',
+    scaleSpan: 'Długość linii',
+    scaleShort:
+      'Linia jest za krótka. Przeciągnij wzdłuż co najmniej jednego całego pola.',
+    scaleSet: 'Szerokość mapy w polach: {{columns}}, wysokość: {{rows}}.',
+    scaleLimit:
+      'Ta skala wykracza poza limity mapy, więc jej szerokość w polach to teraz {{columns}}, a wysokość {{rows}}.',
+    scaleHint:
+      'Kolumny to liczba pól na szerokość mapy. Im więcej kolumn, tym mniejsze żetony.',
     zoomValue: '{{size}} px',
     map: 'Mapa bitwy',
     scrollArea: 'Przewijana mapa bitwy',
     distance: 'Odległość: {{feet}} st. (pola: {{squares}})',
-    tokenLabel: '{{name}}, kolumna {{x}}, wiersz {{y}}',
+    distanceFree: 'Odległość: {{feet}} st.',
+    tokenLabel: '{{name}}, kolumna {{x}}, wiersz {{y}}, {{initials}}',
     tokens: 'Żetony',
     fromInitiative: 'Dodaj żetony z Inicjatywy',
     addedFromInitiative: 'Dodano żetony z Inicjatywy: {{count}}.',
@@ -3342,6 +3636,8 @@ const pl: Dictionary = {
     image: 'Obraz tła',
     imageHint:
       'Obraz jest rozciągany na siatkę i zapisywany w tej przeglądarce. Duże obrazy są zmniejszane.',
+    imageHintFree:
+      'Obraz zachowuje proporcje i jest zapisywany w tej przeglądarce. Duże obrazy są zmniejszane.',
     imageAdded: 'Dodano obraz tła.',
     imageErrors: {
       type: 'Wybierz plik obrazu.',
@@ -3399,18 +3695,18 @@ const pl: Dictionary = {
       wondrous: 'Cudowny przedmiot',
     },
     consumable: 'Przedmiot jednorazowy (połowa czasu i kosztu)',
-    spellLevel: 'Krąg zaklęcia',
+    spellLevel: 'Poziom zaklęcia',
     levels: {
       '0': 'Sztuczka',
-      '1': 'Krąg 1',
-      '2': 'Krąg 2',
-      '3': 'Krąg 3',
-      '4': 'Krąg 4',
-      '5': 'Krąg 5',
-      '6': 'Krąg 6',
-      '7': 'Krąg 7',
-      '8': 'Krąg 8',
-      '9': 'Krąg 9',
+      '1': 'Poziom 1',
+      '2': 'Poziom 2',
+      '3': 'Poziom 3',
+      '4': 'Poziom 4',
+      '5': 'Poziom 5',
+      '6': 'Poziom 6',
+      '7': 'Poziom 7',
+      '8': 'Poziom 8',
+      '9': 'Poziom 9',
     },
     scrollName: 'Zwój zaklęcia ({{level}})',
     potionName: 'Mikstura leczenia',
@@ -3420,10 +3716,11 @@ const pl: Dictionary = {
     resultTitle: 'Czas i koszt',
     time: 'Czas',
     cost: 'Koszt',
-    days: 'Dni po 8 godzin: {{count}}',
-    daysShort: 'dni: {{count}}',
+    days: '{{count}} {{count:dzień|dni|dni}} po 8 godzin',
+    daysShort: '{{count}} {{count:dzień|dni|dni}}',
     soloDays: 'Dni dla jednej postaci: {{count}}',
     gp: '{{value}} sz',
+    coins: { gp: 'sz', sp: 'ss', cp: 'sm' },
     needPrice: 'Wpisz cenę zakupu, aby zobaczyć czas i koszt.',
     requirements: 'Wymagania',
     require: {
@@ -3548,6 +3845,7 @@ const pl: Dictionary = {
     useRecap: 'Użyj jako podsumowania dla graczy',
   },
   sessionLog: {
+    recorded: 'Nagranie: {{time}}',
     sessionTitle: 'Tytuł sesji',
     sessions: 'Sesje',
     newSession: 'Nowa sesja',
@@ -3697,7 +3995,7 @@ const pl: Dictionary = {
     emergencyError:
       'Nie udało się utworzyć kopii. Skopiuj lub wyeksportuj tekst sesji poniżej.',
     deleteNamedSession:
-      'Usunąć sesję "{{name}}" z notatkami, podsumowaniem i {{count}} fragmentami transkrypcji?',
+      'Usunąć sesję "{{name}}" z notatkami, podsumowaniem i {{count}} {{count:fragmentem|fragmentami|fragmentami}} transkrypcji?',
     sessionDeleted: 'Usunięto sesję.',
     cannotDeleteRecording:
       'Zatrzymaj transkrypcję i przetwórz lub odrzuć oczekujący dźwięk przed usunięciem jej sesji.',
@@ -3747,6 +4045,7 @@ const pl: Dictionary = {
     noSessions: 'Brak zapisanych sesji.',
   },
   encounter: {
+    useOwnParty: 'Użyj moich postaci',
     award: {
       open: 'Przyznaj PD postaciom',
       title: 'Przyznaj punkty doświadczenia',
@@ -3755,7 +4054,7 @@ const pl: Dictionary = {
       current: 'teraz {{xp}} PD',
       submit: 'Przyznaj PD',
       noCharacters: 'Nie ma jeszcze postaci graczy. Najpierw utwórz postać w Postaciach.',
-      done: 'Przyznano po {{xp}} PD {{count}} postaciom.',
+      done: 'Przyznano po {{xp}} PD, liczba postaci: {{count}}.',
     },
     loot: {
       title: 'Łup za to starcie',
@@ -3833,7 +4132,6 @@ const pl: Dictionary = {
     openNamed: 'Otwórz: {{name}}',
     duplicate: 'Powiel',
     duplicateNamed: 'Powiel: {{name}}',
-    copySuffix: ' (kopia)',
     duplicated: 'Dodano kopię do biblioteki.',
     deleteNamed: 'Usuń zapisane starcie {{name}}',
     confirmDeleteNamed: 'Usunąć zapisane starcie "{{name}}"?',
@@ -3865,7 +4163,7 @@ const pl: Dictionary = {
       horde: 'Horda',
     },
     generate: 'Wygeneruj starcie',
-    generateAdventures: 'Uwzględnij postacie z przygód',
+    generateAllBooks: 'Losuj też spoza Podręcznika Potworów',
     generateHint:
       'Składa całe starcie na docelową trudność z potworów pasujących do wyszukiwania i siedliska. Wygeneruj ponownie, żeby dostać inną wersję.',
     generateReplace: 'Zastąpić obecne potwory wygenerowanym starciem?',
@@ -3889,13 +4187,13 @@ const pl: Dictionary = {
     transferUnsaved:
       'Dodano uczestników w pamięci: {{count}}. Przeglądarka nie mogła ich zapisać.',
     openInitiative: 'Otwórz Inicjatywę',
-    openForMonster: 'Znajdź tę istotę w kreatorze spotkań',
+    openForMonster: 'Znajdź tę istotę w Kreatorze starć',
     title: 'Kreator starć',
     party: 'Drużyna',
     count: 'Liczba',
     level: 'Poziom',
     removePartyGroup: 'Usuń grupę drużyny {{n}}',
-    addLevelGroup: 'Dodaj grupę poziomu',
+    addLevelGroup: 'Dodaj grupę poziomów',
     low: 'Niskie',
     moderate: 'Umiarkowane',
     high: 'Wysokie',
@@ -3977,7 +4275,7 @@ const pl: Dictionary = {
     moveLater: 'Przesuń później: {{name}}',
     dragTrack: 'Zmień kolejność: {{name}}',
     downloaded: 'Rozpoczęto pobieranie kopii. Zachowaj plik w bezpiecznym miejscu.',
-    confirmTitle: 'Zmienić panel dźwięków?',
+    confirmTitle: 'Czy na pewno?',
     removeTrackConfirm: 'Usunąć "{{name}}" z panelu dźwięków?',
     removeCategoryConfirm:
       'Usunąć kategorię "{{name}}"? Jej utwory ({{count}}) zostaną przeniesione do Moich utworów.',
@@ -4133,7 +4431,7 @@ const pl: Dictionary = {
     },
     list: {
       empty: 'Nie masz jeszcze bastionów. Postać zdobywa bastion na 5. poziomie.',
-      transfer: 'Kopia i przenoszenie',
+      transfer: 'Import i eksport',
       owner: '{{name}}, poziom {{level}}',
       level: 'Poziom {{level}}',
       summary: 'Pomieszczenia specjalne: {{special}} z {{slots}}, tura {{turn}}',
@@ -4162,9 +4460,10 @@ const pl: Dictionary = {
       addBasicTitle: 'Dodaj pomieszczenie podstawowe',
       add: 'Dodaj',
       slotsHelp:
-        'Na poziomie {{level}} bastion ma {{count}} pomieszczenia specjalne. Postać zdobywa kolejne na poziomach 9, 13 i 17.',
+        'Na poziomie {{level}} bastion ma {{count}} {{count:pomieszczenie specjalne|pomieszczenia specjalne|pomieszczeń specjalnych}}.',
+      slotsNext: 'Kolejne na poziomach: {{levels}}.',
       overLimit:
-        'Bastion ma o {{count}} pomieszczenia specjalne więcej, niż pozwala poziom. Usuń jedno lub podnieś poziom.',
+        'Bastion ma o {{count}} {{count:pomieszczenie specjalne|pomieszczenia specjalne|pomieszczeń specjalnych}} więcej, niż pozwala poziom. Usuń jedno lub podnieś poziom.',
       basicHelp:
         'Pomieszczenia podstawowe nie mają efektów w grze. Pierwsze dwa są darmowe, a dodanie lub powiększenie kolejnych kosztuje pieniądze i czas.',
       search: 'Szukaj pomieszczeń',
@@ -4180,16 +4479,18 @@ const pl: Dictionary = {
       kind: 'Pomieszczenie',
       notes: 'Notatki',
       notesPlaceholder: 'Najemnicy, rozpoczęte prace',
-      buildCost: 'Budowa kosztuje {{gold}} sz i trwa {{days}} dni.',
+      buildCost: 'Budowa kosztuje {{gold}} sz i trwa {{days}} {{days:dzień|dni|dni}}.',
       enlarge: 'Powiększ',
       enlargeConfirm:
-        'Powiększyć {{name}} do przestrzeni {{space}}? Kosztuje to {{gold}} sz i trwa {{days}} dni.',
+        'Powiększyć pomieszczenie {{name}}? Nowa przestrzeń: {{space}}. Kosztuje to {{gold}} sz i trwa {{days}} {{days:dzień|dni|dni}}.',
       removeLabel: 'Usuń {{name}}',
       removeConfirm: 'Usunąć {{name}} z bastionu?',
       removed: 'Usunięte pomieszczenie',
       unknown: 'Nieznane pomieszczenie',
     },
     turn: {
+      undo: 'Cofnij turę',
+      ended: 'Zakończono turę {{turn}}.',
       title: 'Tura bastionu {{turn}}',
       help: 'Tura bastionu zwykle trwa 7 dni. Wydaj rozkazy pomieszczeniom specjalnym albo wydaj całemu bastionowi rozkaz Utrzymania, po którym losuje się wydarzenie bastionu.',
       maintain: 'Rozkaz Utrzymania dla całego bastionu',
@@ -4272,6 +4573,8 @@ const pl: Dictionary = {
       'Przywrócenie zastępuje wszystkie tabele losowe w tej przeglądarce. Pozostałe dane Fumble zostają.',
     emptyImport: 'Chcę przywrócić kopię bez tabel losowych.',
     form: {
+      rowsShifted:
+        'Wpisane zakresy nachodzą na siebie albo mają luki. Fumble układa wiersze jeden po drugim, więc część wyników się przesunie.',
       createTitle: 'Nowa tabela losowa',
       editTitle: 'Edytuj tabelę losową',
       create: 'Utwórz tabelę',
@@ -4284,14 +4587,14 @@ const pl: Dictionary = {
       description: 'Opis',
       rows: 'Wiersze',
       rowsPlaceholder:
-        '1-3 | Wędrowny kupiec\n4 | [[1d4]] goblinów\n5-6 | Nic się nie dzieje',
+        '1-3 | Wędrowny kupiec\n4 | [[1k4]] goblinów\n5-6 | Nic się nie dzieje',
       rowsHint:
         'Jeden wiersz w linii. Opcjonalny zakres na początku, np. 1-3, ustala, ile liczb obejmuje wiersz.',
     },
     list: {
       empty: 'Nie masz jeszcze tabel losowych.',
       examples: 'Dodaj przykładowe tabele',
-      transfer: 'Kopia i przenoszenie',
+      transfer: 'Import i eksport',
       summary: 'Wiersze: {{count}}, {{dice}}',
       updated: 'zmieniono {{date}}',
       rollLabel: 'Rzuć na {{name}}',
@@ -4300,17 +4603,18 @@ const pl: Dictionary = {
       deleteConfirm: 'Usunąć tabelę {{name}}?',
       deleted: 'Usunięto {{name}}.',
       restored: 'Przywrócono tabelę.',
-      copyName: '{{name}} (kopia)',
       duplicated: 'Zduplikowano {{name}}.',
     },
     roll: {
+      broken:
+        'Te fragmenty nie zadziałają i zostaną bez zmian: {{list}}. Sprawdź kości albo nazwę tabeli.',
       title: 'Rzut',
       count: 'Liczba rzutów',
       button: 'Rzuć {{dice}}',
       copy: 'Kopiuj wyniki',
       empty: 'Dodaj wiersze, aby rzucać na tę tabelę.',
       syntax:
-        'W wierszu [[2d6]] rzuca kośćmi, a [[@Nazwa tabeli]] rzuca na inną z Twoich tabel.',
+        'W wierszu [[2k6]] rzuca kośćmi, a [[@Nazwa tabeli]] rzuca na inną z Twoich tabel.',
     },
     rows: {
       title: 'Wiersze ({{count}})',
@@ -4319,6 +4623,7 @@ const pl: Dictionary = {
         'Wiersze obejmują {{from}}-{{to}}, a {{dice}} daje {{min}}-{{max}}. Rzuty poza wierszami nie dają wyniku.',
       text: 'Wiersz {{range}}',
       weight: 'Waga wiersza {{range}}',
+      weightShort: 'Waga',
       up: 'Przesuń wiersz {{range}} w górę',
       down: 'Przesuń wiersz {{range}} w dół',
       remove: 'Usuń wiersz {{range}}',
@@ -4343,7 +4648,7 @@ const pl: Dictionary = {
       nouns: 'Smokiem|Pucharem|Gryfem|Kuflem|Kowadłem|Dzikiem',
       tavernName: 'Nazwy karczm',
       taverns:
-        'Pod [[@Karczmy: przymiotniki]] [[@Karczmy: rzeczowniki]]|Karczma pod [[@Karczmy: rzeczowniki]]|Gospoda pod [[@Karczmy: przymiotniki]] [[@Karczmy: rzeczowniki]]|Zajazd pod [[@Karczmy: rzeczowniki]]|Pod [[1d12]] Kuflami|Ostatnia gospoda pod [[@Karczmy: rzeczowniki]]',
+        'Pod [[@Karczmy: przymiotniki]] [[@Karczmy: rzeczowniki]]|Karczma pod [[@Karczmy: rzeczowniki]]|Gospoda pod [[@Karczmy: przymiotniki]] [[@Karczmy: rzeczowniki]]|Zajazd pod [[@Karczmy: rzeczowniki]]|Pod [[1k12]] Kuflami|Ostatnia gospoda pod [[@Karczmy: rzeczowniki]]',
     },
     storage: {
       unsaved:
@@ -4399,12 +4704,11 @@ const pl: Dictionary = {
       dawnDone: 'Odnowiono ładunki przedmiotów: {{list}}.',
       dawnNothing: 'Brak ładunków przedmiotów do odnowienia.',
       open: 'Otwórz postacie',
-      name: 'Postać',
       ac: 'KP',
       hp: 'PW',
-      perception: 'Pasywna Percepcja',
-      insight: 'Pasywna Intuicja',
-      investigation: 'Pasywne Śledztwo',
+      perception: 'pasywna Percepcja',
+      insight: 'Intuicja',
+      investigation: 'Śledztwo',
       dc: 'ST zaklęć',
     },
     dice: {
@@ -4429,6 +4733,8 @@ const pl: Dictionary = {
       removeConfirm: 'Usunąć zakładkę {{name}} razem ze wszystkimi panelami?',
     },
     rules: {
+      collapseAll: 'Zwiń wszystko',
+      expandAll: 'Rozwiń wszystko',
       empty: 'Nie ma jeszcze ściąg. Dodaj gotowe skróty zasad albo własne poniżej.',
       customize: 'Dodaj i zmień nazwę',
       panelTitle: 'Tytuł panelu',
@@ -4514,7 +4820,7 @@ const pl: Dictionary = {
     coins: { gp: 'sz', sp: 'ss', cp: 'sm' },
     view: {
       start:
-        'Wybierz rodzaj sklepu, osadę i poziom drużyny, a potem kliknij Generuj. Większe osady i wyższe poziomy odblokowują rzadsze przedmioty i wyższe kręgi zwojów.',
+        'Wybierz rodzaj sklepu, osadę i poziom drużyny, a potem kliknij Generuj. Większe osady i wyższe poziomy odblokowują rzadsze przedmioty i wyższe poziomy zwojów.',
       meta: '{{kind}} - {{settlement}} - poziom drużyny {{level}}',
       keeper: 'Właściciel: {{name}}, {{trait}}.',
       magicNote:
@@ -4523,11 +4829,28 @@ const pl: Dictionary = {
       offer: 'Pozycja',
       details: 'Szczegóły',
       price: 'Cena',
+      buy: 'Kup',
+      buyNamed: 'Kup: {{name}}',
       stock: 'Na stanie',
       soldOut: 'Wyprzedane',
       fewer: 'O jeden mniej: {{name}}',
       more: 'O jeden więcej: {{name}}',
       empty: 'Żaden towar nie pasuje.',
+    },
+    buy: {
+      title: 'Kup: {{name}}',
+      buyer: 'Kupujący',
+      treasury: 'Skarbnica drużyny',
+      quantity: 'Liczba sztuk',
+      total: 'Razem',
+      purse: 'Monety',
+      empty: 'brak',
+      pay: 'Pobierz monety od kupującego',
+      short: 'Kupujący ma za mało monet.',
+      confirm: 'Kup',
+      scroll: 'Zwój Zaklęcia ({{name}})',
+      done: 'Kupiono {{quantity}} x {{name}} za {{price}}: {{buyer}}.',
+      full: 'Skarbnica jest pełna. Najpierw coś z niej usuń.',
     },
     groups: {
       magic: 'Magiczne przedmioty',
@@ -4545,19 +4868,27 @@ const pl: Dictionary = {
       scrolls: 'Zwoje zaklęć',
     },
     scrolls: {
-      note: 'Ceny zwojów według zasad 2024: dwukrotność kosztu spisania zwoju. Czarodziej może przepisać zaklęcie co najmniej 1. kręgu ze zwoju do księgi zaklęć w 2 godziny i za 50 sz za każdy krąg zaklęcia.',
+      note: 'Ceny zwojów według zasad 2024: dwukrotność kosztu spisania zwoju. Czarodziej może przepisać zaklęcie co najmniej 1. poziomu ze zwoju do księgi zaklęć w 2 godziny i za 50 sz za każdy poziom zaklęcia.',
       search: 'Szukaj zwojów',
       class: 'Klasa',
       anyClass: 'Wszystkie klasy',
-      level: 'Krąg zaklęcia',
-      anyLevel: 'Wszystkie kręgi',
+      level: 'Poziom zaklęcia',
+      anyLevel: 'Wszystkie poziomy',
       cantrip: 'Sztuczki',
-      levelOption: 'Krąg {{level}}',
+      levelOption: 'Poziom {{level}}',
       copy: 'Przepisanie do księgi',
       copyCost: '{{hours}} godz., {{price}}',
       cards: 'Karty zaklęć dla tych zwojów',
     },
     tavern: {
+      mealTiers: {
+        squalid: 'nędzne',
+        poor: 'ubogie',
+        modest: 'skromne',
+        comfortable: 'wygodne',
+        wealthy: 'zamożne',
+        aristocratic: 'arystokratyczne',
+      },
       lodging: 'Pokój: {{tier}}',
       meal: 'Posiłki: {{tier}}',
       tiers: {
@@ -4581,7 +4912,6 @@ const pl: Dictionary = {
     list: {
       title: 'Zapisane sklepy',
       empty: 'Nie ma jeszcze zapisanych sklepów.',
-      open: 'Otwórz: {{name}}',
       delete: 'Usuń: {{name}}',
       deleteConfirm: 'Usunąć {{name}}?',
       deleted: 'Usunięto: {{name}}.',
@@ -4677,6 +5007,7 @@ const pl: Dictionary = {
   },
   sessionZero: {
     title: 'Sesja zero',
+    unanswered: 'brak odpowiedzi',
     description:
       'Ustalcie, o czym jest kampania i czego w niej nie będzie. Zaznacz swoje granice, zbierz odpowiedzi graczy i miej karty bezpieczeństwa pod ręką.',
     seoDescription:
@@ -4736,6 +5067,7 @@ const pl: Dictionary = {
     answers: {
       title: 'Twoje odpowiedzi',
       help: 'Oceń każdy temat. Gracze wypełniają to na swoich urządzeniach i wysyłają MG linkiem, a MG sumuje odpowiedzi poniżej.',
+      left: 'Tematy bez odpowiedzi: {{count}}',
       name: 'Twoje imię',
       custom: 'Inny temat',
       add: 'Dodaj temat',
@@ -4744,6 +5076,7 @@ const pl: Dictionary = {
       shareHelp: 'Wyślij odpowiedzi MG. Link zawiera tylko ten formularz.',
     },
     group: {
+      unanswered: 'Ktoś nie odpowiedział ({{count}})',
       title: 'Odpowiedzi grupy',
       help: 'Twoje odpowiedzi połączone ze wszystkimi odebranymi linkiem. Dla każdego tematu liczy się najbardziej restrykcyjna odpowiedź.',
       none: 'Brak odpowiedzi graczy. Poproś graczy, aby otworzyli tę stronę, wypełnili odpowiedzi i udostępnili je Tobie.',
@@ -4859,7 +5192,7 @@ const pl: Dictionary = {
     },
   },
   factions: {
-    title: 'Tracker frakcji',
+    title: 'Frakcje',
     description:
       'Śledź reputację i renomę drużyny w każdej frakcji, postęp celów frakcji, ważnych członków i relacje między frakcjami.',
     seoDescription:
@@ -4987,15 +5320,16 @@ const pl: Dictionary = {
     },
   },
   treasury: {
+    quantity: 'Liczba',
     title: 'Skarbnica drużyny',
     description:
       'Zbieraj łupy drużyny, dziel monety po równo, rozdawaj przedmioty i wysyłaj każdemu graczowi link z jego częścią.',
     coins: 'Monety',
     items: 'Przedmioty ({{count}})',
     addFromCompendium: 'Dodaj przedmiot z kompendium...',
-    add: 'Dodaj przedmiot',
+    add: 'Dodaj przedmiot ręcznie',
     empty:
-      'Skarbnica jest pusta. Wyślij tu łupy z Generatora łupów albo Kalkulatora starć lub dodaj przedmioty ręcznie.',
+      'Skarbnica jest pusta. Wyślij tu łupy z Generatora łupów albo Kreatora starć lub dodaj przedmioty ręcznie.',
     removed: 'Usunięto ze skarbnicy: {{name}}.',
     assignee: 'Dla kogo',
     assigneeFor: '{{name}}: dla kogo',
@@ -5033,13 +5367,15 @@ const pl: Dictionary = {
     open: 'Otwórz skarbnicę',
   },
   share: {
+    editMonster: 'Otwórz w kreatorze potworów',
     title: 'Udostępnione dla Ciebie',
     description: 'Ktoś wysłał Ci coś z Fumble. Dodaj to do narzędzi w tej przeglądarce.',
     button: 'Udostępnij',
-    buttonNamed: 'Udostępnij {{name}}',
+    buttonNamed: 'Udostępnij: {{name}}',
     untitled: 'Bez nazwy',
     loading: 'Odczytywanie linku...',
     invalid: 'Ten link jest uszkodzony albo pochodzi z nowszej wersji Fumble.',
+    loadError: 'Nie udało się wczytać danych Kompendium potrzebnych do tego linku.',
     home: 'Przejdź na stronę główną',
     add: 'Dodaj do mojego Fumble',
     addLoot: 'Dodaj do postaci',
@@ -5071,11 +5407,13 @@ const pl: Dictionary = {
       campaign: 'Kampania',
     },
     summary: {
-      character: 'Poziom {{level}} {{details}}',
+      character: 'Poziom {{level}}, {{details}}',
       spellbook: 'Zaklęcia: {{count}}',
       plan: 'Zaplanowane poziomy: {{count}}',
       encounter: 'Stworzenia: {{count}}',
       table: 'Wiersze: {{count}}, rzut {{dice}}',
+      tableLinked:
+        'z {{count}} {{count:powiązaną tabelą|powiązanymi tabelami|powiązanymi tabelami}}',
       shop: 'Oferty: {{count}}',
       dpr: 'Ataki: {{count}}',
       monster: 'Skala wyzwania {{cr}}',
@@ -5091,10 +5429,11 @@ const pl: Dictionary = {
         'Ta przeglądarka nie mogła tego zapisać. Sprawdź Kopię danych i spróbuj ponownie.',
     },
     dialog: {
-      title: 'Udostępnij {{name}}',
+      title: 'Udostępnij: {{name}}',
       description:
         'Każdy, kto ma ten link, może otworzyć go w Fumble i dodać kopię do swojej przeglądarki. Dane są zapisane w linku i nigdzie nie są wysyłane.',
       link: 'Link',
+      withNotes: 'Dołącz notatki i czas wolny',
       preparing: 'Przygotowywanie linku...',
       copy: 'Kopiuj link',
       copied: 'Link skopiowano.',
@@ -5250,9 +5589,10 @@ const pl: Dictionary = {
       difficult: 'Trudny teren (połowa prędkości)',
       hot: 'Upał (podwójna ilość wody)',
       speed: 'Prędkość',
-      speedValue: '{{hourly}} mili na godzinę, {{daily}} mili dziennie',
+      speedValue:
+        '{{hourly}} {{hours:mila|mile|mil|mili}} na godzinę, {{daily}} {{days:mila|mile|mil|mili}} dziennie',
       duration: 'Czas podróży',
-      durationValue: '{{hours}} godz. w ciągu {{days}} dni',
+      durationValue: '{{hours}} godz. w ciągu {{days}} {{days:dnia|dni|dni}}',
       arrival: 'Przesunięcie kalendarza',
       arrivalValue: '{{days}} d {{hours}} godz. {{minutes}} min',
       supplies: 'Zapasy',
@@ -5336,7 +5676,6 @@ const pl: Dictionary = {
     setups: {
       title: 'Zestawy',
       default: 'Zestaw {{n}}',
-      copyName: '{{name}} (kopia)',
       name: 'Nazwa zestawu',
       lucky: 'Przerzucaj naturalne 1 w rzutach na atak (niziołcze Szczęście)',
       add: 'Nowy zestaw',
@@ -5370,7 +5709,7 @@ const pl: Dictionary = {
       critExtraHint:
         'Kości dodawane tylko przy trafieniu krytycznym, na przykład Brutalny Krytyczny.',
       miss: 'Obrażenia przy chybieniu',
-      missHint: 'Na przykład mistrzostwo Musnięcie.',
+      missHint: 'Na przykład mistrzostwo Muśnięcie.',
       targets: 'Cele',
       half: 'Połowa obrażeń przy udanym rzucie obronnym',
       moveUp: 'Przesuń {{name}} w górę',
@@ -5390,7 +5729,7 @@ const pl: Dictionary = {
     import: {
       title: 'Dodaj z Kompendium',
       description:
-        'Dodaj ataki potwora z bestiariusza albo atak bronią na podstawie modyfikatora cechy i premii biegłości. Zdolności z ładowaniem liczą się tak, jakby były używane co rundę, więc usuń je, by zobaczyć stałe obrażenia.',
+        'Dodaj ataki potwora z bestiariusza albo atak bronią na podstawie modyfikatora cechy i premii biegłości. Potwór dostaje swój wieloatak albo najsilniejszy atak. Zdolności z ładowaniem są dodawane obok, ale potwór używa ich zamiast innych ataków, więc porównaj je, usuwając jedno albo drugie.',
       monsterTab: 'Ataki potwora',
       weaponTab: 'Broń',
       monsterSearch: 'Szukaj potworów',
@@ -5524,20 +5863,20 @@ const pl: Dictionary = {
     averageLevel: 'Średni poziom',
     bestPerception: 'Najlepsza pasywna Percepcja',
     toInitiative: 'Dodaj drużynę do inicjatywy',
-    toEncounter: 'Użyj w kalkulatorze spotkań',
+    toEncounter: 'Użyj w Kreatorze starć',
     openInitiative: 'Otwórz inicjatywę',
     added: 'Dodano do inicjatywy postaci: {{count}}. Już tam były: {{skipped}}.',
     allTracked: 'Wszystkie widoczne postacie są już w inicjatywie.',
     addFailed:
-      'Nie udało się zapisać inicjatywy. Otwórz tracker, żeby zobaczyć dlaczego.',
+      'Nie udało się zapisać inicjatywy. Otwórz inicjatywę, żeby zobaczyć dlaczego.',
     hpOf: 'Punkty wytrzymałości: {{name}}',
     statusOf: 'Stan: {{name}}',
     down: 'Nieprzytomna: sukcesy {{successes}}, porażki {{failures}}',
     speed: 'Szybkość',
     spellDc: 'ST zaklęć',
-    perception: 'Percepcja',
-    insight: 'Intuicja',
-    investigation: 'Śledztwo',
+    perception: 'Pasywna Percepcja',
+    insight: 'Pasywna Intuicja',
+    investigation: 'Pasywne Śledztwo',
     languages: 'Języki: {{languages}}',
   },
   compare: {
@@ -5583,10 +5922,10 @@ const pl: Dictionary = {
     no: 'Nie',
     none: 'Brak',
     cantrip: 'Sztuczka',
-    spellLevel: 'Krąg {{level}}',
+    spellLevel: 'Poziom {{level}}',
     level: 'Cechy na poziomie {{level}}',
     fields: {
-      level: 'Krąg zaklęcia',
+      level: 'Poziom zaklęcia',
       school: 'Szkoła',
       castingTime: 'Czas rzucania',
       range: 'Zasięg',
@@ -5623,6 +5962,7 @@ const pl: Dictionary = {
     },
   },
   npcStatblock: {
+    thrown: '{{reach}} stóp lub zasięg {{range}}',
     action: 'Utwórz blok statystyk BN',
     confirm:
       'Kreator potworów zawiera już: {{current}}. Zastąpić go blokiem statystyk utworzonym z postaci {{name}}?',
@@ -5644,8 +5984,8 @@ const pl: Dictionary = {
       fly: 'latanie {{value}} stóp',
     },
     passive: 'Pasywna Percepcja {{value}}',
-    humanoid: 'Humanoidalny',
-    humanoidOf: 'Humanoidalny ({{species}})',
+    humanoid: 'Humanoid',
+    humanoidOf: 'Humanoid ({{species}})',
   },
   monsterBuilder: {
     title: 'Kreator potworów',
@@ -5669,7 +6009,7 @@ const pl: Dictionary = {
     preview: 'Podgląd bloku statystyk',
     crDisplay: '{{cr}} (PD {{xp}}; Premia biegłości {{pb}})',
     legendaryIntro:
-      'Użycia akcji legendarnych: {{uses}}. Zaraz po turze innego stworzenia ten stwór może wydać jedno użycie, aby wykonać jedną z poniższych akcji; odzyskuje wszystkie wydane użycia na początku każdej swojej tury.',
+      'Użycia akcji legendarnych: {{uses}}. Zaraz po turze innego stworzenia ten potwór może wydać jedno użycie, aby wykonać jedną z poniższych akcji; odzyskuje wszystkie wydane użycia na początku każdej swojej tury.',
     start: {
       title: 'Zacznij od stworzenia',
       description:
@@ -5688,7 +6028,7 @@ const pl: Dictionary = {
       name: 'Nazwa',
       size: 'Rozmiar',
       type: 'Typ stworzenia',
-      typePlaceholder: 'Potworność',
+      typePlaceholder: 'Monstrum',
       alignment: 'Charakter',
       alignmentPlaceholder: 'Neutralny Zły',
       ac: 'Klasa Pancerza',
@@ -5729,15 +6069,17 @@ const pl: Dictionary = {
         resistances: 'Zimno; Trucizna',
         immunities: 'Nekrotyczne',
         conditionImmunities: 'Oczarowany, Przestraszony',
-        senses: 'Widzenie w ciemności 60 stóp; Pasywna Percepcja 14',
+        senses: 'Widzenie w ciemności 60 stóp',
         languages: 'Wspólny, Smoczy',
       },
     },
     sections: {
+      markup:
+        'Tekst w klamrach, np. {@hit 7}, to znacznik. W bloku statystyk wygląda tak:',
       traits: 'Cechy',
       name: 'Nazwa',
       text: 'Tekst',
-      hint: 'Akapity oddziel pustą linią. Kości takie jak 2d6 + 3 da się rzucić.',
+      hint: 'W sekcjach poniżej oddziel akapity pustą linią. Kości takie jak 2k6 + 3 da się rzucić.',
       add: 'Dodaj',
       empty: 'Na razie nic tu nie ma.',
       untitled: 'Bez nazwy',
@@ -5785,7 +6127,7 @@ const pl: Dictionary = {
     cr: {
       title: 'Kalkulator skali wyzwania',
       method:
-        'Metoda z Przewodnika Mistrza Podziemi (2014): skala obronna z punktów wytrzymałości i KP, skala ofensywna z obrażeń i premii do ataku albo ST rzutu obronnego, a potem ich średnia. Punkty wytrzymałości i KP pochodzą ze bloku statystyk.',
+        'Metoda z Przewodnika Mistrza Podziemi (2014): skala obronna z punktów wytrzymałości i KP, skala ofensywna z obrażeń i premii do ataku albo ST rzutu obronnego, a potem ich średnia. Punkty wytrzymałości i KP pochodzą z bloku statystyk.',
       dpr: 'Obrażenia na rundę',
       dprHint: 'Średnie obrażenia z pierwszych trzech rund.',
       offense: 'Ofensywa używa',
@@ -5829,6 +6171,7 @@ const pl: Dictionary = {
     add: 'Dodaj zaklęcia',
     fromBook: 'Księga zaklęć',
     addBook: 'Dodaj zaklęcia z księgi',
+    emptyBook: 'Ta księga nie ma jeszcze zaklęć.',
     search: 'Szukaj zaklęć',
     noResults: 'Żadne zaklęcie nie pasuje do wyszukiwania.',
     addSpell: 'Dodaj: {{name}} ({{source}})',
@@ -5856,21 +6199,25 @@ const pl: Dictionary = {
     },
     reset: 'Przywróć domyślne',
     preview:
-      'Czarodziej rzuca Kulę ognia: każdy stwór w kuli o promieniu 20 stóp wykonuje rzut obronny na Zręczność.',
+      'Czarodziej rzuca Kulę ognia: każde stworzenie w kuli o promieniu 20 stóp wykonuje rzut obronny na Zręczność.',
   },
   creator: {
     title: 'Kreator postaci',
     description:
       'Stwórz postać D&D 2024 krok po kroku: klasa, pochodzenie, gatunek, wartości cech, umiejętności, wyposażenie i zaklęcia. Wszystko liczy się samo i zostaje w tej przeglądarce.',
+    only2014:
+      'Kreator tworzy postacie tylko według zasad z 2024 roku, także gdy w ustawieniach masz tylko D&D 2014. Postać z 2014 roku zacznij od pustej karty i wybierz na niej klasę.',
     back: 'Postacie',
     restart: 'Zacznij od nowa',
     restartConfirm: 'Zacząć od nowa? Wszystkie wybory w kreatorze zostaną wyczyszczone.',
     random: 'Losowa postać',
-    randomConfirm:
-      'Zastąpić wybory losową postacią? Wszystkie wybory w kreatorze zostaną zastąpione.',
+    randomAny: 'Dowolna klasa',
+    randomClass: 'Zachowaj klasę: {{name}}',
+    randomConfirm: 'Zastąpić Twoje wybory w kreatorze losową postacią?',
     blank: 'Pusta karta',
     stepsLabel: 'Kroki kreatora',
     stepOpen: 'zostało wyborów: {{count}}',
+    stepWaiting: 'najpierw wybierz klasę',
     stepDone: 'gotowe',
     previous: 'Wstecz',
     next: 'Dalej',
@@ -5878,8 +6225,11 @@ const pl: Dictionary = {
     choose: 'Wybierz',
     chosen: 'wybrano {{count}} z {{max}}',
     noMatches: 'Nic nie pasuje do wyszukiwania.',
-    more: 'Pokaż opcje spoza Podręcznika gracza',
-    about: 'O: {{name}}',
+    more: 'Pokaż opcje spoza Podręcznika Gracza',
+    group: '{{name}} ({{count}})',
+    groupChosen: 'wybrano: {{count}}',
+    optionDetail: 'Opis',
+    about: 'Opis: {{name}}',
     steps: {
       class: 'Klasa',
       background: 'Pochodzenie',
@@ -5892,7 +6242,7 @@ const pl: Dictionary = {
     },
     class: {
       description:
-        'Klasa to to, w czym Twoja postać jest najlepsza. Wybierz poziom początkowy; od 3. poziomu wybierasz też podklasę.',
+        'Klasa określa, w czym Twoja postać jest najlepsza. Wybierz poziom początkowy; od 3. poziomu wybierasz też podklasę.',
       level: 'Poziom początkowy',
       meta: 'Kość wytrzymałości {{die}}, {{ability}}',
     },
@@ -5969,7 +6319,7 @@ const pl: Dictionary = {
       force: 'moc',
       radiant: 'promieniowanie',
       psychic: 'psychiczne',
-      thunder: 'grzmot',
+      thunder: 'grom',
       necrotic: 'nekrotyczne',
       cloudGiant: 'Olbrzym chmurny',
       fireGiant: 'Olbrzym ognisty',
@@ -6000,17 +6350,19 @@ const pl: Dictionary = {
       none: 'Na tym poziomie klasa nie daje tu nic do wyboru.',
       improvement: 'Poziom {{level}}: atut',
       feat: 'Atut',
-      asi: 'Zwiększenie wartości cechy',
+      asi: 'Zwiększenie Wartości Cech',
       ability: 'Cecha {{number}}',
       style: 'Styl Walki',
       masteries: 'Mistrzostwo broni',
       masteryFeature: 'Mistrzostwo broni',
+      skill: 'Dodatkowa umiejętność klasowa',
       expertise: 'Ekspertyza',
       invocations: 'Mroczne Inwokacje',
       metamagic: 'Metamagia',
     },
     choices: {
       spellAbility: 'Cecha do rzucania tych zaklęć',
+      spellAbilityFor: 'Cecha do rzucania zaklęć: {{name}}',
       speciesCantrip: 'Sztuczka z gatunku',
       tool: 'Biegłość w narzędziu: {{kind}}',
       extraFeat: 'Drugi atut',
@@ -6075,6 +6427,9 @@ const pl: Dictionary = {
         'Wybierz umiejętności klasy, wyposażenie startowe z klasy i pochodzenia oraz języki.',
       noClass: 'Wybierz klasę, żeby zobaczyć jej umiejętności i wyposażenie.',
       classSkills: 'Umiejętności klasy {{name}}',
+      classTools: '{{name}}: biegłości w narzędziach',
+      classTool: 'Narzędzie wybrane dla klasy',
+      anyKind: '{{kind}} do wyboru',
       alreadyProficient: 'Biegłość już masz',
       backgroundSkills: 'Z pochodzenia: {{skills}}.',
       classEquipment: 'Wyposażenie startowe: {{name}}',
@@ -6104,7 +6459,10 @@ const pl: Dictionary = {
       featSpell: '{{name}}: zaklęcie 1. poziomu',
       alsoKnown: 'Znasz też te zaklęcia z gatunku i atutów: {{spells}}.',
       anyList: 'Dowolna klasa',
+      arcanum: 'Mistyczne Arkanum: zaklęcie poziomu {{level}}',
+      arcanumSource: 'Mistyczne Arkanum',
       bookSpells: 'Pozostałe zaklęcia w księdze',
+      schoolSpells: 'Darmowe zaklęcia Twojej szkoły ({{school}})',
     },
     details: {
       description: 'Nazwij postać i sprawdź podsumowanie.',
@@ -6157,7 +6515,10 @@ const pl: Dictionary = {
       backgroundChoices: 'Wybory z pochodzenia',
       equipmentChoices: 'Wybory w wyposażeniu',
       features: 'Wybory zdolności klasy',
+      classTools: 'Biegłości klasy w narzędziach',
+      arcana: 'Zaklęcia Mistycznego Arkanum',
       bookSpells: 'Zaklęcia w księdze',
+      schoolSpells: 'Darmowe zaklęcia Twojej szkoły',
       name: 'Imię',
     },
   },
@@ -6193,6 +6554,7 @@ const pl: Dictionary = {
     noLevels: 'Brak poziomów.',
     nextClass: 'Klasa na kolejny poziom',
     addLevel: 'Dodaj poziom {{level}}',
+    fillLevels: 'Uzupełnij do poziomu {{level}}',
     removeLevel: 'Usuń ostatni poziom',
     importScope:
       'Przywrócenie zastępuje wszystkie plany rozwoju w tej przeglądarce. Pozostałe dane Fumble zostają.',
@@ -6210,14 +6572,13 @@ const pl: Dictionary = {
     },
     list: {
       empty: 'Nie masz jeszcze planów rozwoju. Utwórz plan, aby rozpisać postać.',
-      transfer: 'Kopia i przenoszenie',
+      transfer: 'Import i eksport',
       updated: 'zmieniono {{date}}',
       duplicateLabel: 'Duplikuj {{name}}',
       deleteLabel: 'Usuń {{name}}',
       deleteConfirm: 'Usunąć plan {{name}}?',
       deleted: 'Usunięto {{name}}.',
       restored: 'Przywrócono plan.',
-      copyName: '{{name}} (kopia)',
       duplicated: 'Zduplikowano {{name}}.',
     },
     summary: {
@@ -6260,7 +6621,7 @@ const pl: Dictionary = {
   statgen: {
     title: 'Generator wartości cech',
     description:
-      'Wygeneruj sześć wartości cech postaci rzutem kośćmi, standardowym zestawem, kupowaniem punktów albo ręcznie, dodaj premie tła i przenieś je na kartę postaci.',
+      'Wygeneruj sześć wartości cech postaci rzutem kośćmi, standardowym zestawem, kupowaniem punktów albo ręcznie, dodaj premie pochodzenia i przenieś je na kartę postaci.',
     reset: 'Resetuj metodę',
     resetConfirm: 'Zresetować wartości tej metody?',
     methods: {
@@ -6307,7 +6668,7 @@ const pl: Dictionary = {
       title: 'Wartości cech',
       ability: 'Cecha',
       base: 'Bazowa',
-      background: 'Tło',
+      background: 'Pochodzenie',
       other: 'Inne',
       total: 'Razem',
       modifier: 'Modyfikator',
@@ -6320,16 +6681,16 @@ const pl: Dictionary = {
       incomplete: 'Cechy bez wartości: {{count}}.',
     },
     background: {
-      title: 'Premie tła',
-      hint: 'W D&D 2024 tło podnosi jedną z trzech swoich cech o 2, a inną o 1, albo wszystkie trzy o 1. Kolumna Inne służy do premii gatunku z 2014, atutów lub nagród.',
-      label: 'Tło',
-      none: 'Bez tła',
+      title: 'Premie pochodzenia',
+      hint: 'W D&D 2024 pochodzenie podnosi jedną z trzech swoich cech o 2, a inną o 1, albo wszystkie trzy o 1. Kolumna Inne służy do premii gatunku z 2014, atutów lub nagród.',
+      label: 'Pochodzenie',
+      none: 'Bez pochodzenia',
       mode: 'Rozkład premii',
       split: '+2 i +1',
       spread: '+1 do wszystkich trzech',
       plus2: 'Cecha z +2',
       plus1: 'Cecha z +1',
-      loadError: 'Nie udało się wczytać teł.',
+      loadError: 'Nie udało się wczytać pochodzeń.',
     },
     apply: {
       open: 'Użyj w postaci',
@@ -6358,7 +6719,8 @@ const pl: Dictionary = {
   },
   names: {
     title: 'Generator imion',
-    description: 'Generuj imiona postaci i BN-ów z oficjalnych tabel imion ras i kultur.',
+    description:
+      'Generuj imiona postaci i BN z oficjalnych tabel imion gatunków i kultur.',
     options: 'Opcje',
     set: 'Lista imion',
     table: 'Tabela',
@@ -6395,7 +6757,7 @@ const pl: Dictionary = {
   backstory: {
     title: 'Generator historii postaci',
     description:
-      'Wylosuj pochodzenie postaci, powody wyboru tła i klasy oraz wydarzenia z jej życia z tabel Oto Twoje życie.',
+      'Wylosuj rodzinę i dzieciństwo postaci, powody wyboru pochodzenia i klasy oraz wydarzenia z jej życia z tabel Oto Twoje życie.',
     options: 'Opcje',
     random: 'Losowo',
     charisma: 'Modyfikator Charyzmy',
@@ -6414,11 +6776,11 @@ const pl: Dictionary = {
       done: 'Dodano historię do notatek postaci {{name}}.',
     },
     labels: {
-      race: 'Rasa',
-      background: 'Tło',
+      race: 'Gatunek',
+      background: 'Pochodzenie',
       class: 'Klasa',
       age: 'Wiek',
-      origins: 'Pochodzenie',
+      origins: 'Rodzina i dzieciństwo',
       decisions: 'Osobiste decyzje',
       events: 'Wydarzenia z życia',
       parents: 'Rodzice',
@@ -6438,7 +6800,7 @@ const pl: Dictionary = {
       lifestyle: 'Styl życia rodziny',
       home: 'Dom z dzieciństwa',
       memories: 'Wspomnienia z dzieciństwa',
-      backgroundReason: 'Dlaczego to tło',
+      backgroundReason: 'Dlaczego to pochodzenie',
       classReason: 'Dlaczego ta klasa',
       event: 'Wydarzenie',
       detail: 'Szczegóły',
@@ -6487,12 +6849,11 @@ const pl: Dictionary = {
       updated: 'Zmieniono {{date}}',
       duplicateLabel: 'Duplikuj {{name}}',
       deleteLabel: 'Usuń {{name}}',
-      copyName: '{{name}} (kopia)',
       deleteConfirm: 'Usunąć księgę zaklęć {{name}}?',
       deleted: 'Usunięto księgę zaklęć {{name}}.',
       restored: 'Przywrócono księgę zaklęć.',
       duplicated: 'Zduplikowano księgę zaklęć {{name}}.',
-      addLabel: 'Dodaj {{name}} do księgi',
+      addLabel: 'Dodaj do księgi: {{name}}',
       removeLabel: 'Usuń {{name}} z księgi',
       addedSpell: 'Dodano {{name}} do księgi.',
       removedSpell: 'Usunięto {{name}} z księgi.',
@@ -6530,12 +6891,12 @@ const pl: Dictionary = {
       characterLevel: 'Poziom postaci',
     },
     multiclass: {
-      title: 'Multiklasowość',
+      title: 'Wieloklasowość',
       add: 'Dodaj klasę',
       remove: 'Usuń klasę {{number}}',
       classNumber: 'Klasa {{number}}',
       hint: 'Poziom postaci to suma poziomów wszystkich klas. Nowa klasa wymaga wartości co najmniej 13 w jej głównej cesze i w głównych cechach pozostałych klas.',
-      rules: 'Zasady multiklasowości',
+      rules: 'Zasady wieloklasowości',
       classRequired: 'Wybierz klasę albo usuń ten wiersz.',
       total: 'Poziom postaci: {{level}} z {{max}}.',
       tooHigh: 'Poziom postaci {{level}} przekracza {{max}}. Obniż poziomy klas.',
@@ -6544,7 +6905,7 @@ const pl: Dictionary = {
     },
     add: {
       open: 'Dodaj do księgi zaklęć',
-      title: 'Dodaj {{name}} do księgi zaklęć',
+      title: 'Dodaj do księgi zaklęć: {{name}}',
       book: 'Księga zaklęć',
       class: 'Zaklęcie klasy',
       extra: 'Dodatkowe zaklęcie, zawsze przygotowane',
@@ -6580,7 +6941,8 @@ const pl: Dictionary = {
       adjusted: '{{label}} ({{bonus}})',
       reset: 'Wyzeruj zmiany',
       shared:
-        'Miejsca wszystkich klas rzucających zaklęcia pochodzą z tabeli multiklasowego rzucającego zaklęcia.',
+        'Miejsca wszystkich klas rzucających zaklęcia pochodzą z tabeli wieloklasowego rzucającego zaklęcia.',
+      linked: 'Zużyte miejsca są wspólne z kartą postaci: {{name}}.',
     },
     tabs: {
       label: 'Sekcje księgi zaklęć',
@@ -6590,7 +6952,7 @@ const pl: Dictionary = {
     spells: {
       concentration: 'Koncentracja',
       ritual: 'Rytuał',
-      open: 'Otwórz {{name}} w kompendium',
+      open: 'Otwórz w kompendium: {{name}}',
       filter: 'Pokaż zaklęcia',
       all: 'Wszystkie ({{count}})',
       preparedOnly: 'Gotowe do rzucenia ({{count}})',
@@ -6610,6 +6972,7 @@ const pl: Dictionary = {
       hide: 'Ukryj {{name}}',
       prepare: 'Przygotowane: {{name}}',
       prepared: 'Przygotowane',
+      prepareAction: 'Przygotuj',
       remove: 'Usuń {{name}}',
     },
     classList: {
@@ -6642,7 +7005,7 @@ const pl: Dictionary = {
     defaultDescription:
       'Darmowy, niewymagający logowania zestaw narzędzi Dungeons & Dragons 2024 z kartami postaci, kompendium, rzutami kośćmi, narzędziami MG, księgami i wiki kampanii.',
     homeDescription:
-      'Darmowe narzędzia D&D 2024 bez logowania: karta i kreator postaci, kompendium zaklęć i potworów, kości, inicjatywa, kreator spotkań i mapa bitwy.',
+      'Darmowe narzędzia D&D 2024 bez logowania: karta i kreator postaci, kompendium zaklęć i potworów, kości, inicjatywa, kreator starć i mapa bitwy.',
     pageTitles: {
       spellbooks: 'Księgi zaklęć D&D',
       planner: 'Planer rozwoju postaci D&D',
@@ -6665,7 +7028,7 @@ const pl: Dictionary = {
       live: 'Sesja D&D na żywo dla graczy i MG',
       schedule: 'Harmonogram sesji D&D z podsumowaniami',
       calendar: 'Kalendarz kampanii D&D',
-      factions: 'Tracker frakcji D&D',
+      factions: 'Frakcje kampanii D&D',
       sessionZero: 'Narzędzia na sesję zero D&D',
       npcs: 'Bohaterowie niezależni D&D',
       initiative: 'Śledzenie inicjatywy D&D',
@@ -6698,9 +7061,9 @@ const pl: Dictionary = {
       bastions:
         'Prowadź bastiony D&D 2024: pomieszczenia specjalne i podstawowe, rozkazy w każdej turze bastionu, obrońców i wydarzenia z automatycznymi rzutami.',
       statgen:
-        'Generuj wartości cech postaci D&D rzutem 4k6 z odrzuceniem najniższej kości, standardowym zestawem, kupowaniem punktów lub ręcznie, dodaj premie tła i użyj ich w postaci.',
+        'Generuj wartości cech postaci D&D rzutem 4k6 z odrzuceniem najniższej kości, standardowym zestawem, kupowaniem punktów lub ręcznie, dodaj premie pochodzenia i użyj ich w postaci.',
       backstory:
-        'Wygeneruj historię postaci D&D z tabel Oto Twoje życie: rodzice, rodzeństwo, dzieciństwo, powody wyboru tła i klasy oraz wydarzenia z życia.',
+        'Wygeneruj historię postaci D&D z tabel Oto Twoje życie: rodzice, rodzeństwo, dzieciństwo, powody wyboru pochodzenia i klasy oraz wydarzenia z życia.',
       character:
         'Twórz, importuj, eksportuj i przechowuj prywatne karty postaci D&D 2024 w przeglądarce.',
       compendium:
@@ -6740,7 +7103,7 @@ const pl: Dictionary = {
       shops:
         'Generuj sklepy z magicznymi przedmiotami D&D, skryptoria ze zwojami zaklęć, alchemików, kowali, sklepy ogólne i karczmy z cenami, towarem, właścicielami, menu i plotkami dopasowanymi do osady i poziomu drużyny.',
       names:
-        'Generuj imiona postaci i BN-ów D&D z oficjalnych tabel imion, z opcjonalnymi nazwiskami.',
+        'Generuj imiona postaci i BN D&D z oficjalnych tabel imion, z opcjonalnymi nazwiskami.',
       decks:
         'Dobieraj karty z Talii Wielu Rzeczy, Tarokki i innych talii D&D, z historią dobranych kart i tasowaniem.',
       tables:
@@ -6767,9 +7130,10 @@ const pl: Dictionary = {
     breadcrumb: 'Ścieżka nawigacji',
     sourcePage: 's. {{page}}',
     traits: 'Cechy',
-    higherLevels: 'Na wyższych poziomach',
   },
   wiki: {
+    includesMap: 'Zawiera mapę heksową Chultu',
+    intro: 'Miejsca, postacie i wydarzenia, które gracze już poznali. Wybierz kampanię.',
     mapDraftPublished: 'Wyświetlana jest opublikowana mapa. Brak lokalnych zmian.',
     mapDraftLeaveTitle: 'Opuścić niezapisany szkic mapy?',
     mapDraftStay: 'Zostań na tej stronie',
@@ -6804,7 +7168,9 @@ const pl: Dictionary = {
     mapHexNumber: 'Numer heksu',
     mapGoToHex: 'Przejdź do heksu',
     mapKeyboardHint:
-      'Powiększaj przyciskami lub kółkiem myszy. Przy podstawowym powiększeniu przesuń palcem, aby przewinąć stronę. Po powiększeniu przeciągaj mapę albo ustaw na niej fokus i użyj strzałek. W edytorze strzałki zmieniają heks, a Enter lub Spacja przełączają jego stan.',
+      'Powiększaj przyciskami lub kółkiem myszy. Przy podstawowym powiększeniu przesuń palcem, aby przewinąć stronę. Po powiększeniu przeciągaj mapę albo ustaw na niej fokus i użyj strzałek.',
+    mapEditorKeyboardHint:
+      'W edytorze strzałki zmieniają heks, a Enter lub Spacja przełączają jego stan.',
     mapImageError: 'Nie udało się wczytać obrazu mapy. Spróbuj ponownie.',
     loading: 'Wczytywanie wiki...',
     emptyPage: 'Brak treści',
@@ -6815,7 +7181,6 @@ const pl: Dictionary = {
     allPages: 'Wszystkie strony',
     backToCampaigns: 'Wszystkie kampanie',
     backToCampaign: 'Wróć do kampanii',
-    chooseCampaign: 'Wybierz kampanię',
     breadcrumbs: 'Okruszki nawigacyjne wiki',
     campaignNoPages: 'Ta kampania nie ma jeszcze opublikowanych stron wiki.',
     noCampaigns: 'Nie ma jeszcze dostępnych kampanii.',
@@ -6857,6 +7222,7 @@ const pl: Dictionary = {
     },
   },
   homebrew: {
+    allLanguages: 'Wszystkie języki',
     personalDescription:
       'Twórz, tłumacz i zarządzaj wpisami zapisanymi w tej przeglądarce. W Kompendium mają oznaczenie HB.',
     restoreScope:
@@ -6872,17 +7238,17 @@ const pl: Dictionary = {
     storageUnreadable:
       'Nie udało się odczytać zapisanej Zawartości własnej. Jeśli oryginał jest dostępny, pobierz go przed zastąpieniem.',
     backupRecovery:
-      'Zapis Zawartości własnej wymaga uwagi. Otwórz Zawartość własną, aby pobrać oryginał lub rozwiązać konflikt.',
+      'Zapis zawartości własnej wymaga uwagi. Otwórz stronę Zawartość własna, aby pobrać oryginał lub rozwiązać konflikt.',
     retrySave: 'Ponów zapis',
-    downloadCurrent: 'Pobierz bieżącą Zawartość własną',
+    downloadCurrent: 'Pobierz bieżącą zawartość własną',
     downloadOriginal: 'Pobierz oryginalny zapis',
     reloadStored: 'Wczytaj zapisaną wersję',
-    replaceStored: 'Zastąp zapisaną Zawartość własną',
+    replaceStored: 'Zastąp zapisaną zawartość własną',
     confirmReload: 'Wczytać zapisaną bibliotekę i odrzucić zmiany w pamięci tej karty?',
     confirmReplace: 'Zastąpić zapisaną bibliotekę wpisami widocznymi w tej karcie?',
-    reloaded: 'Wczytano zapisaną Zawartość własną.',
-    saved: 'Zapisano Zawartość własną w tej przeglądarce.',
-    importTitle: 'Importuj Zawartość własną',
+    reloaded: 'Wczytano zapisaną zawartość własną.',
+    saved: 'Zapisano zawartość własną w tej przeglądarce.',
+    importTitle: 'Importuj zawartość własną',
     previewTitle: 'Sprawdź zawartość',
     previewPaste: 'Sprawdź wklejony JSON',
     pastedSource: 'Wklejony JSON',
@@ -6928,12 +7294,12 @@ const pl: Dictionary = {
       tooLarge: 'Wybierz plik JSON o rozmiarze do 10 MB.',
       invalidJson: 'Treść nie jest prawidłowym JSON-em.',
       invalidFormat:
-        'Wybierz plik własnej zawartości 5etools lub eksport Zawartości własnej Fumble.',
+        'Wybierz plik własnej zawartości 5etools lub eksport zawartości własnej z Fumble.',
       invalidBackup: 'Kopia zawiera nieprawidłowe wpisy lub powtórzone identyfikatory.',
-      unsupportedVersion: 'Kopia Zawartości własnej ma nieobsługiwaną wersję.',
+      unsupportedVersion: 'Kopia zawartości własnej ma nieobsługiwaną wersję.',
     },
     description: 'Twórz własne wpisy lub zaimportuj plik',
-    fiveToolsHomebrew: 'własnej zawartości z 5etools',
+    fiveToolsHomebrew: 'Zawartość własna z 5etools',
     descriptionSuffix:
       'do aplikacji. Wszystko jest przechowywane tylko w tej przeglądarce i ' +
       'pojawia się w Kompendium oznaczone jako',
@@ -6968,9 +7334,9 @@ const pl: Dictionary = {
       rulesHint:
         'Pola zasad działają na kartach postaci w każdym języku. Przełącz język, aby przetłumaczyć nazwę i teksty.',
       translationHint: 'Przetłumacz nazwę i teksty. Puste pola używają języka bazowego.',
-      level: 'Krąg zaklęcia',
+      level: 'Poziom zaklęcia',
       cantrip: 'Sztuczka',
-      levelOption: 'Krąg {{level}}',
+      levelOption: 'Poziom {{level}}',
       school: 'Szkoła',
       castingTime: 'Czas rzucania',
       castingNote: 'Warunek czasu rzucania, opcjonalnie',
@@ -6987,7 +7353,7 @@ const pl: Dictionary = {
       ritual: 'Rytuał',
       classes: 'Klasy, które mogą go poznać',
       description: 'Opis',
-      higherLevels: 'Wyższy krąg lub ulepszenie sztuczki, opcjonalnie',
+      higherLevels: 'Wyższy poziom lub ulepszenie sztuczki, opcjonalnie',
       descriptionHint:
         'Oddziel akapity pustą linią. Działają znaczniki 5etools, na przykład {@dice 2d6}.',
       type: 'Rodzaj',
@@ -7012,7 +7378,7 @@ const pl: Dictionary = {
       noMastery: 'Brak',
       masteries: {
         Cleave: 'Rozłupanie',
-        Graze: 'Musnięcie',
+        Graze: 'Muśnięcie',
         Nick: 'Zadraśnięcie',
         Push: 'Odepchnięcie',
         Sap: 'Osłabienie',
@@ -7035,7 +7401,7 @@ const pl: Dictionary = {
         none: 'Nigdy',
       },
       chargeRegain: 'Odzyskiwane ładunki, opcjonalnie',
-      chargeRegainPlaceholder: '1d6+1',
+      chargeRegainPlaceholder: '1k6+1',
       featCategory: 'Kategoria atutu',
       featCategories: {
         Origin: 'Pochodzenia',
@@ -7045,9 +7411,9 @@ const pl: Dictionary = {
       },
       prerequisite: 'Wymagania, opcjonalnie',
       prerequisitePlaceholder: 'Poziom 4+, Siła 13+',
-      damageInvalid: 'Wpisz kości obrażeń, na przykład 1d8, albo zostaw pole puste.',
+      damageInvalid: 'Wpisz kości obrażeń, na przykład 1k8, albo zostaw pole puste.',
       regainInvalid:
-        'Wpisz odzyskiwane ładunki jako kości, na przykład 1d6+1, liczbę albo nic.',
+        'Wpisz odzyskiwane ładunki jako kości, na przykład 1k6+1, liczbę albo nic.',
       numberInvalid: '{{field}}: wpisz liczbę całkowitą od {{min}} do {{max}}.',
       size: 'Rozmiar',
       creatureType: 'Typ stworzenia',
@@ -7081,7 +7447,7 @@ const pl: Dictionary = {
       abilitiesInvalid: 'Wybierz dokładnie 3 wartości cech.',
       skillsInvalid: 'Wybierz dokładnie 2 umiejętności.',
       featRequired: 'Wybierz atut pochodzenia.',
-      hitDie: 'Kość Wytrzymałości',
+      hitDie: 'Kość wytrzymałości',
       subclassLevel: 'Podklasa na poziomie',
       primaryAbilities: 'Główna cecha, wybierz 1 lub 2',
       savingThrows: 'Biegłości w rzutach obronnych, wybierz 2',
@@ -7101,8 +7467,8 @@ const pl: Dictionary = {
       castingKind: 'Postęp rzucania zaklęć',
       castingKinds: {
         none: 'Brak',
-        full: 'Pełny, jak Kapłan (zaklęcia do 9. kręgu)',
-        half: 'Połowiczny, jak Paladyn (zaklęcia do 5. kręgu)',
+        full: 'Pełny, jak Kapłan (zaklęcia do 9. poziomu)',
+        half: 'Połowiczny, jak Paladyn (zaklęcia do 5. poziomu)',
         pact: 'Magia Paktu, jak Czarownik',
       },
       castingAbility: 'Cecha do rzucania zaklęć',
@@ -7136,12 +7502,12 @@ const pl: Dictionary = {
         equipmentLabel: 'Ekwipunek:',
         table: {
           level: 'Poziom',
-          proficiency: 'Premia Biegłości',
+          proficiency: 'Premia biegłości',
           features: 'Cechy',
-          cantrips: 'Zaklęcia Podstawowe',
-          prepared: 'Przygotowane Zaklęcia',
-          slots: 'Miejsca Zaklęć',
-          slotLevel: 'Poziom Miejsca',
+          cantrips: 'Sztuczki',
+          prepared: 'Przygotowane zaklęcia',
+          slots: 'Miejsca zaklęć',
+          slotLevel: 'Poziom miejsca',
           slot1: '1.',
           slot2: '2.',
           slot3: '3.',
@@ -7180,7 +7546,7 @@ const pl: Dictionary = {
         feet: '{{count}} stóp',
         ranges: {
           feet: 'Stopy',
-          self: 'Ja',
+          self: 'Własny',
           touch: 'Dotyk',
           sight: 'Zasięg wzroku',
           unlimited: 'Nieograniczony',
@@ -7216,8 +7582,8 @@ const pl: Dictionary = {
           eightHours: 'Koncentracja, do 8 godzin',
           day: 'Koncentracja, do 24 godzin',
         },
-        higherLevel: 'Użycie Miejsca Zaklęcia Wyższego Poziomu',
-        cantripUpgrade: 'Ulepszenie Sztuczki',
+        higherLevel: 'Użycie miejsca zaklęcia wyższego poziomu',
+        cantripUpgrade: 'Ulepszenie sztuczki',
         attunement: 'Wymaga dostrojenia',
         attunementBy: 'Wymaga dostrojenia przez {{who}}',
         weightOne: '{{count}} funt',
@@ -7242,7 +7608,7 @@ const pl: Dictionary = {
       'Cechy (pusta linia rozpoczyna nowy akapit; obsługuje znaczniki {@tag})',
     createSubclass: 'Stwórz podklasę',
     yourEntries: 'Twoje wpisy',
-    showingEntries: '{{visible}} z {{total}}',
+    showingEntries: 'Wpisy: {{visible}} z {{total}}',
     searchEntries: 'Szukaj wpisów...',
     filterCategory: 'Filtruj według kategorii',
     filterTranslation: 'Filtruj według stanu tłumaczenia',
@@ -7263,9 +7629,9 @@ const pl: Dictionary = {
     subclassCreated: 'Podklasa utworzona.',
     importedFromEtoolsOne: 'Zaimportowano {{count}} wpis z własnej zawartości 5etools.',
     importedFromEtoolsOther:
-      'Zaimportowano {{count}} wpisów z własnej zawartości 5etools.',
+      'Zaimportowano {{count}} {{count:wpis|wpisy|wpisów}} z własnej zawartości 5etools.',
     importedOwnOne: 'Zaimportowano {{count}} wpis.',
-    importedOwnOther: 'Zaimportowano {{count}} wpisów.',
+    importedOwnOther: 'Zaimportowano {{count}} {{count:wpis|wpisy|wpisów}}.',
     skipped: ' Pominięto nieobsługiwane: {{list}}.',
     noImportable: 'Brak wpisów gotowych do dodania.',
     unrecognizedData:
@@ -7281,7 +7647,7 @@ const pl: Dictionary = {
     subtitlePlaceholder: 'np. Rzadka broń (wymaga dostrojenia)',
     descriptionPlaceholder:
       'Zadajesz dodatkowe {@damage 1d6} obrażeń promienistych przy trafieniu.\n\n' +
-      'Podczas dostrojenia masz stan {@condition Blessed}.',
+      'Podczas dostrojenia masz w słabym świetle stan {@condition Invisible}.',
     adjustArtwork: 'Dostosuj grafikę',
     subclassNamePlaceholder: 'np. Przysięga Rozłamu',
     sourcePlaceholder: 'np. Własna zawartość',
@@ -7323,7 +7689,7 @@ const pl: Dictionary = {
     fumbleVisibilityCategories: 'Typy zawartości',
     searchFumble: 'Szukaj',
     allFumbleCategories: 'Cała zawartość Fumble',
-    fumbleShowing: '{{count}} z {{total}}',
+    fumbleShowing: 'Wpisy: {{count}} z {{total}}',
     noFumbleMatches: 'Żaden wpis Fumble nie pasuje do wyszukiwania.',
     fumbleCampaignFilter: 'Kampania',
     allFumbleCampaigns: 'Wszystkie kampanie',
@@ -7362,7 +7728,7 @@ const pl: Dictionary = {
   install: {
     title: 'Zainstaluj Fumble',
     description:
-      'Zainstaluj Fumble jako aplikację na telefonie, tablecie albo komputerze. Otwiera się we własnym oknie z własną ikoną, uruchamia się szybciej i działa bez internetu, gdy pobierzesz dane na stronie Kopia danych. Twoje dane zostają te same, w tej przeglądarce.',
+      'Zainstaluj Fumble jako aplikację na telefonie, tablecie albo komputerze. Otwiera się we własnym oknie z własną ikoną, uruchamia się szybciej, a jego narzędzia działają bez internetu. Potwory i księgi pobierzesz na stronie Kopia danych. Twoje dane zostają te same, w tej przeglądarce.',
     button: 'Zainstaluj aplikację',
     installed: 'Fumble jest zainstalowany na tym urządzeniu.',
     manual:
@@ -7409,7 +7775,7 @@ const pl: Dictionary = {
           },
           combat: {
             title: '4. Prowadź walkę bez stresu',
-            body: 'Gdy zaczyna się walka, wszyscy rzucają na inicjatywę, czyli test Zręczności, i działają od najwyższego wyniku do najniższego. W swojej turze istota może się przemieścić i wykonać jedną akcję, na przykład atak albo rzucenie zaklęcia, a do tego może mieć akcję dodatkową i reakcję.\n\nNajtrudniejsze w walce dla nowego MG jest liczenie: czyja jest tura, ile punktów wytrzymałości ma każdy potwór i jakie stany są aktywne. Zostaw to narzędziu. Tracker inicjatywy pilnuje kolejności, rund, punktów wytrzymałości i stanów, a kalkulator spotkań jeszcze przed grą powie Ci, czy walka będzie łatwa, czy śmiertelna dla Twojej drużyny.\n\nOpisuj trafienia i pudła jednym krótkim zdaniem, a nie samymi liczbami. "Goblin uchyla się pod Twoim ostrzem" trzyma wszystkich w opowieści.',
+            body: 'Gdy zaczyna się walka, wszyscy rzucają na inicjatywę, czyli test Zręczności, i działają od najwyższego wyniku do najniższego. W swojej turze istota może się przemieścić i wykonać jedną akcję, na przykład atak albo rzucenie zaklęcia, a do tego może mieć akcję dodatkową i reakcję.\n\nNajtrudniejsze w walce dla nowego MG jest liczenie: czyja jest tura, ile punktów wytrzymałości ma każdy potwór i jakie stany są aktywne. Zostaw to narzędziu. Inicjatywa pilnuje kolejności, rund, punktów wytrzymałości i stanów, a Kreator starć jeszcze przed grą powie Ci, czy walka będzie łatwa, czy śmiertelna dla Twojej drużyny.\n\nOpisuj trafienia i pudła jednym krótkim zdaniem, a nie samymi liczbami. "Goblin uchyla się pod Twoim ostrzem" trzyma wszystkich w opowieści.',
           },
           improvise: {
             title: '5. Improwizuj według zasady "tak, i"',
@@ -7424,13 +7790,13 @@ const pl: Dictionary = {
           prepare: 'Czytaj darmowe podręczniki w Fumble',
           sessionZero: 'Zaplanuj sesję zero',
           rolls: 'Stopień Trudności w zasadach',
-          combat: 'Otwórz tracker inicjatywy',
+          combat: 'Otwórz inicjatywę',
           improvise: 'Generuj imiona na bieżąco',
           ending: 'Prowadź notatki z sesji',
         },
         cta: {
           title: 'Twoje narzędzia MG',
-          body: 'Fumble trzyma notatki, potwory, inicjatywę i zasady w jednym miejscu, w Twojej przeglądarce, bez zakładania konta. W trakcie gry otwórz ekran MG, a podczas przygotowań kalkulator spotkań.',
+          body: 'Fumble trzyma notatki, potwory, inicjatywę i zasady w jednym miejscu, w Twojej przeglądarce, bez zakładania konta. W trakcie gry otwórz ekran MG, a podczas przygotowań Kreator starć.',
           screen: 'Otwórz ekran MG',
           encounter: 'Zaplanuj spotkanie',
         },
@@ -7515,7 +7881,7 @@ const pl: Dictionary = {
           },
           attacks: {
             title: 'Rzuty ataku i Trafienia Krytyczne',
-            body: 'Rzut ataku trafia, jeśli wynik jest równy Klasie Pancerza celu albo wyższy. Ataki bronią w zwarciu i dystansowe zwykle dodają Siłę lub Zręczność, a ataki zaklęciami dodają cechę rzucania zaklęć.\n\nJeśli na k20 wypadnie 20 w rzucie ataku, to Trafienie Krytyczne: atak trafia niezależnie od modyfikatorów i Klasy Pancerza, a kości obrażeń ataku rzucasz dwukrotnie. W zasadach 2024 wynik 20 w teście cechy albo rzucie obronnym nie ma specjalnego efektu; dodajesz modyfikatory jak zwykle.',
+            body: 'Rzut ataku trafia, jeśli wynik jest równy Klasie Pancerza celu albo wyższy. Ataki bronią do walki wręcz i dystansowe zwykle dodają Siłę lub Zręczność, a ataki zaklęciami dodają cechę rzucania zaklęć.\n\nJeśli na k20 wypadnie 20 w rzucie ataku, to Trafienie Krytyczne: atak trafia niezależnie od modyfikatorów i Klasy Pancerza, a kości obrażeń ataku rzucasz dwukrotnie. W zasadach 2024 wynik 20 w teście cechy albo rzucie obronnym nie ma specjalnego efektu; dodajesz modyfikatory jak zwykle.',
           },
           passive: {
             title: 'Pasywna Percepcja i testy pasywne',
@@ -7554,11 +7920,11 @@ const pl: Dictionary = {
       sections: {
         class: {
           title: '1. Wybierz klasę',
-          body: 'Klasa to to, co postać robi najlepiej, w walce i poza nią. Decyduje o punktach wytrzymałości, pancerzach i broni, których możesz używać, oraz o tym, czy rzucasz zaklęcia.\n\nJeśli nie wiesz, wybierz rolę, którą chcesz pełnić. Wojownik albo Barbarzyńca stoi z przodu i mocno bije. Łotrzyk albo Łowca atakuje z dystansu i znajduje pułapki. Kapłan albo Bard utrzymuje drużynę przy życiu. Czarodziej, Zaklinacz albo Czarownik rozwiązuje problemy magią. Wojownik i Barbarzyńca są najprostsi, bo mają niewiele zasobów do pilnowania.',
+          body: 'Klasa określa, co postać robi najlepiej, w walce i poza nią. Decyduje o punktach wytrzymałości, pancerzach i broni, których możesz używać, oraz o tym, czy rzucasz zaklęcia.\n\nJeśli nie wiesz, wybierz rolę, którą chcesz pełnić. Wojownik albo Barbarzyńca stoi z przodu i mocno bije. Łotrzyk albo Łowca atakuje z dystansu i znajduje pułapki. Kapłan albo Bard utrzymuje drużynę przy życiu. Czarodziej, Zaklinacz albo Czarownik rozwiązuje problemy magią. Wojownik i Barbarzyńca są najprostsi, bo mają niewiele zasobów do pilnowania.',
         },
         background: {
           title: '2. Wybierz pochodzenie',
-          body: 'Pochodzenie to to, czym postać zajmowała się przed przygodą. W zasadach 2024 daje trzy rzeczy: +2 i +1 do dwóch z trzech jego cech (albo +1 do wszystkich trzech), atut pochodzenia oraz dwie umiejętności z narzędziem i trochę ekwipunku na start.\n\nWybierz takie, którego cechy pasują do klasy. Żołnierz pasuje do wojowników i barbarzyńców, Przestępca do łotrzyków i mnichów, Mędrzec do czarodziejów i druidów, a Akolita do kapłanów i każdego, kto korzysta z Charyzmy. Jeśli pochodzenie daje atut Adept Magii, po utworzeniu postaci wybierz na karcie jego dwie sztuczki i jedno zaklęcie 1. kręgu.',
+          body: 'Pochodzenie mówi, czym postać zajmowała się przed przygodą. W zasadach 2024 daje trzy rzeczy: +2 i +1 do dwóch z trzech jego cech (albo +1 do wszystkich trzech), atut pochodzenia oraz dwie umiejętności z narzędziem i trochę ekwipunku na start.\n\nWybierz takie, którego cechy pasują do klasy. Żołnierz pasuje do wojowników i barbarzyńców, Przestępca do łotrzyków i mnichów, Mędrzec do czarodziejów i druidów, a Akolita do kapłanów i każdego, kto korzysta z Charyzmy. Jeśli pochodzenie daje atut Adept Magii, po utworzeniu postaci wybierz na karcie jego dwie sztuczki i jedno zaklęcie 1. kręgu.',
         },
         species: {
           title: '3. Wybierz gatunek',
@@ -7574,7 +7940,7 @@ const pl: Dictionary = {
         },
         spells: {
           title: '6. Przygotuj zaklęcia',
-          body: 'Jeśli klasa rzuca zaklęcia, wybierz jej sztuczki (zaklęcia rzucane bez ograniczeń) i przygotowane zaklęcia 1. kręgu. Weź jedno zaklęcie zadające obrażenia, jedno chroniące albo leczące i jedno, które rozwiązuje problem poza walką, na przykład Wykryj Magię albo Oczarowanie Osoby.\n\nPaladyni i Łowcy zaczynają z przygotowanymi zaklęciami, ale bez sztuczek. Czarodzieje zapisują zaklęcia w księdze i co dzień przygotowują część z nich.',
+          body: 'Jeśli klasa rzuca zaklęcia, wybierz jej sztuczki (zaklęcia rzucane bez ograniczeń) i przygotowane zaklęcia 1. poziomu. Weź jedno zaklęcie zadające obrażenia, jedno chroniące albo leczące i jedno, które rozwiązuje problem poza walką, na przykład Wykryj Magię albo Oczarowanie Osoby.\n\nPaladyni i Łowcy zaczynają z przygotowanymi zaklęciami, ale bez sztuczek. Czarodzieje zapisują zaklęcia w księdze i co dzień przygotowują część z nich.',
         },
         details: {
           title: '7. Imię i charakter',
@@ -7594,12 +7960,17 @@ const pl: Dictionary = {
       },
       cta: {
         title: 'Gotowy, żeby zacząć?',
-        body: 'Kreator postaci prowadzi przez tych samych siedem kroków i sam wypełnia kartę.',
+        body: 'Kreator postaci prowadzi przez te same decyzje, dodaje krok z wyborami zdolności klasy i sam wypełnia kartę.',
         creator: 'Otwórz kreator postaci',
         premades: 'Zacznij od gotowej postaci',
       },
     },
     premades: {
+      gold: '{{gold}} sz',
+      equipment: 'Ekwipunek',
+      feat: 'Atut z pochodzenia:',
+      hitPoints: 'Punkty wytrzymałości',
+      combat: 'W walce',
       title: 'Gotowe postacie D&D 2024 na 1. poziom',
       description:
         'Dwanaście gotowych postaci na 1. poziom według zasad D&D 2024, po jednej na każdą klasę, zbudowanych z darmowego SRD 5.2. Otwórz jedną w kreatorze postaci i graj od razu.',
@@ -7701,7 +8072,7 @@ const pl: Dictionary = {
           concept:
             'Orczy weteran, który widział wiele bitew i z każdej wrócił. Ruk jest twardy, niezawodny i dobrze radzi sobie z każdą bronią.',
           forWho: 'zaczynasz grać i chcesz silnej, prostej postaci.',
-          tips: 'Twój Styl Walki to Walka Wielką Bronią: przerzucasz 1 i 2 na obrażeniach wielkiego miecza.\nGdy masz mało punktów wytrzymałości, użyj Drugiego Oddechu akcją dodatkową.\nKażda broń, której mistrzostwo znasz, ma swój efekt: korzystaj z niego przy każdym trafieniu.\nPrzypływ Adrenaliny pozwala biec akcją dodatkową i daje tymczasowe punkty wytrzymałości.',
+          tips: 'Twój Styl Walki to Walka Wielką Bronią: każde 1 i 2 na kości obrażeń wielkiego miecza liczy się jak 3.\nGdy masz mało punktów wytrzymałości, użyj Drugiego Oddechu akcją dodatkową.\nKażda broń, której mistrzostwo znasz, ma swój efekt: korzystaj z niego przy każdym trafieniu.\nPrzypływ Adrenaliny pozwala biec akcją dodatkową i daje tymczasowe punkty wytrzymałości.',
           seoDescription:
             'Gotowy ork wojownik na 1. poziom do D&D 2024 z wartościami cech, umiejętnościami, ekwipunkiem i wskazówkami. Otwórz go w kreatorze postaci i graj.',
         },
@@ -7747,7 +8118,7 @@ const pl: Dictionary = {
           concept:
             'Smokorodzony wychowany przez kapłanów, w którym smocza krew obudziła się jako surowa magia. Vyrex zna mniej zaklęć niż czarodziej, ale rzuca je z większą mocą.',
           forWho: 'chcesz potężnej magii bez księgi pełnej wyborów.',
-          tips: 'Wrodzone Zaklinaczstwo na minutę wzmacnia Twoje zaklęcia: użyj jej w trudnej walce.\nPłomienny Pocisk to Twój główny atak w każdej turze.\nTarcza dodaje 5 do Klasy Pancerza reakcją, gdy ktoś Cię trafi.\nMagiczny Pocisk nigdy nie chybia.',
+          tips: 'Wrodzone Zaklinaczstwo na minutę wzmacnia Twoje zaklęcia: użyj go w trudnej walce.\nPłomienny Pocisk to Twój główny atak w każdej turze.\nTarcza dodaje 5 do Klasy Pancerza reakcją, gdy ktoś Cię trafi.\nMagiczny Pocisk nigdy nie chybia.',
           seoDescription:
             'Gotowy smokorodzony zaklinacz na 1. poziom do D&D 2024 z zaklęciami, umiejętnościami i wskazówkami. Otwórz go w kreatorze postaci i graj.',
         },
@@ -7793,7 +8164,6 @@ const pl: Dictionary = {
     stop: 'Przestań używać',
     edit: 'Edytuj',
     copy: 'Skopiuj jako własną',
-    copyName: '{{name}} (kopia)',
     browse: 'Przeglądaj zawartość',
     remove: 'Usuń',
     removeNamed: 'Usuń {{name}}',
@@ -7803,6 +8173,8 @@ const pl: Dictionary = {
     created: 'Utworzono kampanię i jest używana.',
     limit: 'Możesz mieć najwyżej {{count}} kampanii. Usuń jedną, żeby dodać kolejną.',
     untitled: 'Kampania bez nazwy',
+    blockShort: 'Zablokuj',
+    unblockShort: 'Odblokuj',
     block: 'Zablokuj w kampanii {{name}}',
     unblock: 'Odblokuj w kampanii {{name}}',
     noMulticlass: 'Wieloklasowość jest wyłączona w kampanii {{name}}.',
@@ -7872,13 +8244,13 @@ const pl: Dictionary = {
     empty: 'Brak wpisów historii zmian. Dziennik jest dostępny w repozytorium.',
   },
   toolGuides: {
-    title: 'Jak korzystać z {{tool}}',
+    title: 'Jak używać {{tool}}',
     faqTitle: 'Pytania i odpowiedzi',
     items: {
       creator: {
         name: 'kreatora postaci',
         intro:
-          'Kreator postaci prowadzi przez tworzenie postaci D&D 2024 w siedmiu krokach i zamienia wynik w gotową kartę postaci. Działa w przeglądarce, nie wymaga konta i zapamiętuje szkic, dopóki nie utworzysz postaci.',
+          'Kreator postaci prowadzi przez tworzenie postaci D&D 2024 w ośmiu krokach i zamienia wynik w gotową kartę postaci. Działa w przeglądarce, nie wymaga konta i zapamiętuje szkic, dopóki nie utworzysz postaci.',
         step1:
           'Wybierz klasę, potem pochodzenie i gatunek. Długie listy mają wyszukiwarkę, a każda karta pokazuje najważniejsze fakty w jednej linii.',
         step2:
@@ -7911,7 +8283,7 @@ const pl: Dictionary = {
         q2: 'Czy mogę dodać zaklęcie spoza listy mojej klasy?',
         a2: 'Tak. Dodaj je jako dodatkowe zaklęcie z Kompendium przyciskiem Dodaj do księgi zaklęć. Dodatkowe zaklęcia są zawsze przygotowane i nie liczą się do limitów.',
         q3: 'Czy MG może dać mi dodatkowe miejsca?',
-        a3: 'Tak. Okno Dostosuj miejsca pozwala dodać lub odjąć miejsca na każdym kręgu ponad wartości z tabeli klasy, a zmiana jest widoczna przy każdym wierszu.',
+        a3: 'Tak. Okno Dostosuj miejsca pozwala dodać lub odjąć miejsca na każdym poziomie ponad wartości z tabeli klasy, a zmiana jest widoczna przy każdym wierszu.',
       },
       planner: {
         name: 'planera rozwoju postaci',
@@ -7956,24 +8328,24 @@ const pl: Dictionary = {
         step1:
           'Wybierz, co tworzysz: zwykły przedmiot, magiczny przedmiot, zwój zaklęcia albo miksturę leczenia.',
         step2:
-          'Wybierz przedmiot z Kompendium albo wpisz jego cenę, rzadkość lub krąg zaklęcia. Fumble uzupełni to, co odczyta z przedmiotu.',
+          'Wybierz przedmiot z Kompendium albo wpisz jego cenę, rzadkość lub poziom zaklęcia. Fumble uzupełni to, co odczyta z przedmiotu.',
         step3:
           'Ustaw liczbę pracujących postaci. Pomocnicy dzielą czas, a czas dla jednej postaci pozostaje widoczny.',
         step4:
           'Odczytaj czas, koszt i potrzebne narzędzie, a potem dodaj pracę jako projekt czasu wolnego na karcie postaci.',
         q1: 'Jak liczony jest czas wytwarzania?',
-        a1: 'Zwykły przedmiot zajmuje jeden dzień na każde 10 sz ceny, w zaokrągleniu w górę, i wymaga materiałów za połowę ceny. Magiczne przedmioty korzystają z tabeli rzadkości, a materiały eksploatacyjne inne niż zwoje mają czas o połowę krótszy.',
+        a1: 'Zwykły przedmiot zajmuje jeden dzień na każde 10 sz ceny, w zaokrągleniu w górę, i wymaga materiałów za połowę ceny. Magiczne przedmioty korzystają z tabeli rzadkości, a przedmioty jednorazowe inne niż zwoje mają czas o połowę krótszy.',
         q2: 'Czy kalkulator obsługuje zwoje zaklęć?',
-        a2: 'Tak. Zwoje korzystają z tabeli kosztów zwojów z zasad 2024, według kręgu zaklęcia.',
+        a2: 'Tak. Zwoje korzystają z tabeli kosztów zwojów z zasad 2024, według poziomu zaklęcia.',
         q3: 'Czy mogę śledzić dni pracy?',
         a3: 'Tak. Przycisk Dodaj jako projekt umieszcza pracę w zakładce Czas wolny na karcie postaci, gdzie zaznaczasz wykorzystane dni.',
       },
       bastions: {
-        name: 'trackera bastionów',
+        name: 'strony bastionów',
         intro:
-          'Tracker bastionów prowadzi bastiony z D&D 2024: specjalne i podstawowe pomieszczenia, rozkazy na każdą turę bastionu, obrońców i wydarzenia z automatycznymi rzutami.',
+          'Strona bastionów prowadzi bastiony z D&D 2024: specjalne i podstawowe pomieszczenia, rozkazy na każdą turę bastionu, obrońców i wydarzenia z automatycznymi rzutami.',
         step1:
-          'Utwórz bastion i ustaw jego poziom, żeby tracker znał limit specjalnych pomieszczeń.',
+          'Utwórz bastion i ustaw jego poziom, żeby Fumble znało limit specjalnych pomieszczeń.',
         step2:
           'Dodaj specjalne pomieszczenia z listy z wyszukiwarką oraz podstawowe pomieszczenia z kosztem i czasem budowy.',
         step3:
@@ -7981,9 +8353,9 @@ const pl: Dictionary = {
         step4:
           'Kliknij Zakończ turę bastionu. Rozkaz Utrzymania losuje wydarzenie i stosuje jego skutki, na przykład utratę lub zysk obrońców, a wszystko trafia do historii.',
         q1: 'Czy wydarzenia bastionu są losowane automatycznie?',
-        a1: 'Tak. Przy utrzymaniu tracker rzuca k100, pokazuje szczegóły wydarzenia i pyta o decyzję tam, gdzie wydarzenie jej wymaga.',
+        a1: 'Tak. Przy utrzymaniu Fumble rzuca k100, pokazuje szczegóły wydarzenia i pyta o decyzję tam, gdzie wydarzenie jej wymaga.',
         q2: 'Ile specjalnych pomieszczeń mogę mieć?',
-        a2: 'Tracker liczy je względem limitu dla Twojego poziomu i blokuje pomieszczenia, które już masz.',
+        a2: 'Fumble liczy je względem limitu dla Twojego poziomu i blokuje pomieszczenia, które już masz.',
         q3: 'Czy mogę prowadzić kilka bastionów?',
         a3: 'Tak. Każdy bastion ma własną kartę na liście, własną historię i notatki.',
       },
@@ -8009,8 +8381,9 @@ const pl: Dictionary = {
       backstory: {
         name: 'generatora historii postaci',
         intro:
-          'Generator historii losuje przeszłość postaci D&D z tabel Oto Twoje życie: rodziców, rodzeństwo, dzieciństwo, powody wyboru tła i klasy oraz ważne wydarzenia.',
-        step1: 'Wybierz gatunek, tło, klasę i wiek albo zostaw dowolne z nich na Losowo.',
+          'Generator historii losuje przeszłość postaci D&D z tabel Oto Twoje życie: rodziców, rodzeństwo, dzieciństwo, powody wyboru pochodzenia i klasy oraz ważne wydarzenia.',
+        step1:
+          'Wybierz gatunek, pochodzenie, klasę i wiek albo zostaw dowolne z nich na Losowo.',
         step2: 'Wpisz modyfikator Charyzmy, z którego korzystają niektóre tabele.',
         step3:
           'Wylosuj historię. Każda jej część pojawia się w osobnym panelu, a dodatkowe rzuty są wcięte pod nią.',
@@ -8059,7 +8432,7 @@ const pl: Dictionary = {
       dpr: {
         name: 'kalkulatora obrażeń',
         intro:
-          'Kalkulator obrażeń liczy średnie obrażenia na rundę dla buildów D&D. Uwzględnia szansę trafienia, trafienia krytyczne, przewagę, zaklęcia z rzutem obronnym, Atak z zaskoczenia i odporności, a do czterech zestawów porównuje dla dowolnej KP.',
+          'Kalkulator obrażeń liczy średnie obrażenia na rundę dla buildów D&D. Uwzględnia szansę trafienia, trafienia krytyczne, przewagę, zaklęcia z rzutem obronnym, Skrytobójczy Atak i odporności, a do czterech zestawów porównuje dla dowolnej KP.',
         step1:
           'Utwórz zestaw i dodaj jego ataki: rzuty ataku, rzuty obronne albo automatyczne trafienia.',
         step2:
@@ -8126,10 +8499,112 @@ const pl: Dictionary = {
         q3: 'Czy mogę połączyć termin z wpisem w dzienniku sesji?',
         a3: 'Tak. Przy minionych terminach możesz wybrać lub utworzyć wpis w dzienniku i użyć go jako podsumowania dla graczy.',
       },
-      npcs: {
-        name: 'trackera BN',
+      sessionLog: {
+        name: 'dziennika sesji',
         intro:
-          'Tracker bohaterów niezależnych przechowuje wszystkich BN kampanii: wygląd, głos, osobowość, motywację i sekrety, z losowymi pomysłami, frakcjami, statystykami, relacjami i spotkaniami.',
+          'Dziennik sesji trzyma notatki, transkrypcję i podsumowanie każdej sesji w jednym wpisie, połączonym z kampanią i datą.',
+        step1: 'Utwórz sesję i podaj jej tytuł, datę oraz kampanię.',
+        step2:
+          'Notuj podczas gry albo uruchom transkrypcję, a Fumble zapisze, co zostało powiedziane.',
+        step3:
+          'Po grze dodaj podsumowanie albo skopiuj gotowe polecenie z transkrypcją do wybranego AI.',
+        step4:
+          'Wyeksportuj sesję jako tekst lub Markdown albo użyj jej jako podsumowania w Harmonogramie sesji.',
+        q1: 'Czy nagranie dźwięku jest zapisywane?',
+        a1: 'Nie. Fumble przechowuje tylko tekst. Pliki dźwiękowe nie są zapisywane ani wysyłane na serwer Fumble.',
+        q2: 'Czy znajdę coś ze starszej sesji?',
+        a2: 'Tak. Wyszukiwanie obejmuje tytuły, notatki, transkrypcje i podsumowania, a listę możesz zawęzić do jednej kampanii.',
+        q3: 'Czy muszę używać transkrypcji?',
+        a3: 'Nie. Notatki i podsumowania działają bez mikrofonu.',
+      },
+      party: {
+        name: 'przeglądu drużyny',
+        intro:
+          'Przegląd drużyny pokazuje naraz KP, punkty wytrzymałości, wartości pasywne, ST zaklęć, języki i stany wszystkich postaci graczy.',
+        step1: 'Utwórz lub zaimportuj postacie graczy w Postaciach.',
+        step2:
+          'Otwórz Przegląd drużyny przed grą albo w jej trakcie, żeby porównać całą drużynę.',
+        step3:
+          'Uruchom Sesję na żywo, aby widzieć aktualne karty graczy, którzy grają na swoich urządzeniach.',
+        step4:
+          'Wyślij drużynę do Inicjatywy albo użyj jej liczebności i poziomu w Kreatorze starć.',
+        q1: 'Dlaczego brakuje jednej postaci?',
+        a1: 'Postacie oznaczone jako należące do MG są pomijane. Zmienisz to na karcie postaci.',
+        q2: 'Czy wartości są aktualne?',
+        a2: 'Tak. Pochodzą z kart postaci w tej przeglądarce i z kart graczy połączonych z Twoją Sesją na żywo.',
+        q3: 'Które wartości pasywne widać?',
+        a3: 'Pasywną Percepcję, Intuicję i Śledztwo, razem z biegłością i premiami z karty.',
+      },
+      soundboard: {
+        name: 'panelu dźwięków',
+        intro:
+          'Panel dźwięków odtwarza muzykę i efekty z YouTube podczas gry, podzielone na kategorie, takie jak walka, karczmy i podróż.',
+        step1: 'Wybierz kategorię albo wyszukaj utwór i uruchom go.',
+        step2: 'Najczęściej używane utwory oznacz jako ulubione.',
+        step3: 'Dodaj własne linki z YouTube i ułóż je we własnych kategoriach.',
+        step4: 'Dodaj krótkie efekty dźwiękowe i odtwarzaj je na tle muzyki.',
+        q1: 'Czy działa offline?',
+        a1: 'Nie. Utwory są odtwarzane z YouTube, więc potrzebują połączenia z internetem.',
+        q2: 'Czy mogę zmienić gotową listę?',
+        a2: 'Tak. Możesz zmieniać nazwy, przenosić i usuwać utwory, a w każdej chwili przywrócić listę domyślną.',
+        q3: 'Czy moje utwory są w kopii danych?',
+        a3: 'Tak. Lista, kategorie, ulubione i efekty są częścią pełnej kopii danych.',
+      },
+      homebrew: {
+        name: 'własnej zawartości',
+        intro:
+          'Zawartość własna przechowuje Twoje zaklęcia, przedmioty, potwory, gatunki, atuty, pochodzenia, klasy i podklasy i dodaje je do Kompendium.',
+        step1: 'Wybierz, co chcesz dodać, i wypełnij formularz.',
+        step2: 'Dodaj tłumaczenie angielskie lub polskie, jeśli grasz w obu językach.',
+        step3:
+          'Znajdź wpis w Kompendium z oznaczeniem HB i używaj go na kartach postaci oraz w innych narzędziach.',
+        step4:
+          'Wyeksportuj bibliotekę do pliku, aby mieć kopię albo przekazać ją komuś innemu.',
+        q1: 'Czy mogę importować zawartość z innych stron?',
+        a1: 'Tak. Wklej lub wybierz plik JSON z własną zawartością w formacie 5etools albo plik wyeksportowany z Fumble.',
+        q2: 'Kto widzi moje wpisy?',
+        a2: 'Tylko Ty. Zostają w tej przeglądarce, dopóki ich nie wyeksportujesz lub nie udostępnisz.',
+        q3: 'Jak zrobić potwora?',
+        a3: 'Użyj Kreatora potworów. Gotowy blok statystyk zapisze się tutaj.',
+      },
+      data: {
+        name: 'kopii danych',
+        intro:
+          'Ta strona eksportuje, przywraca i przenosi wszystko, co trzymasz w Fumble: postacie, kampanie, notatki, obrazy i ustawienia.',
+        step1: 'Pobierz pełną kopię i trzymaj plik poza tą przeglądarką.',
+        step2:
+          'Na innym urządzeniu wybierz ten plik, sprawdź jego zawartość i przywróć dane.',
+        step3: 'Połącz Dysk Google, jeśli chcesz trzymać kopię na własnym koncie.',
+        step4: 'Na liście narzędzi zapiszesz lub przywrócisz tylko jedno z nich.',
+        q1: 'Gdzie są moje dane?',
+        a1: 'W tej przeglądarce na tym urządzeniu. Wyczyszczenie danych witryny je usuwa, dlatego trzymaj kopię.',
+        q2: 'Co robi przywrócenie?',
+        a2: 'Pełna kopia zastępuje bieżące dane każdego narzędzia, które zawiera. Fumble pokazuje podsumowanie i pyta, zanim cokolwiek zmieni.',
+        q3: 'Czy obrazy są w kopii?',
+        a3: 'Tak. Portrety, mapy bitewne i grafiki własnej zawartości są częścią pełnej kopii.',
+      },
+      characters: {
+        name: 'postaci',
+        intro:
+          'Postacie to Twoje karty postaci do D&D 2024 i 2014, z punktami wytrzymałości, atakami, zaklęciami, ekwipunkiem i rzutami gotowymi do gry.',
+        step1: 'Utwórz postać krok po kroku, zacznij od gotowej albo otwórz pustą kartę.',
+        step2:
+          'Używaj karty podczas gry: dotknij umiejętności, rzutu obronnego lub ataku, aby rzucić.',
+        step3:
+          'Zapisuj obrażenia, odpoczynki, miejsca zaklęć i stany, a po sesji awansuj postać.',
+        step4:
+          'Wydrukuj kartę jako PDF, udostępnij ją linkiem albo wyeksportuj do pliku.',
+        q1: 'Czy mogę przenieść postać z D&D Beyond?',
+        a1: 'Tak. Otwórz Kopię danych i wykonaj kroki importu z D&D Beyond.',
+        q2: 'Czy karta działa na telefonie?',
+        a2: 'Tak. Karta działa na telefonach, a skróty na górze prowadzą do walki, zaklęć i ekwipunku.',
+        q3: 'Jak utrzymać porządek przy wielu postaciach?',
+        a3: 'Użyj wyszukiwania, folderów i tagów na liście.',
+      },
+      npcs: {
+        name: 'strony BN',
+        intro:
+          'Strona bohaterów niezależnych przechowuje wszystkich BN kampanii: wygląd, głos, osobowość, motywację i sekrety, z losowymi pomysłami, frakcjami, statystykami, relacjami i spotkaniami.',
         step1: 'Dodaj BN i nadaj mu imię.',
         step2:
           'Wypełnij pola opisu samodzielnie albo wylosuj pomysły do dowolnego pola. Wypełnij puste pola losuje tylko pola, które zostały puste.',
@@ -8146,7 +8621,7 @@ const pl: Dictionary = {
       sessionZero: {
         name: 'narzędzi na sesję zero',
         intro:
-          'Narzędzia na sesję zero pomagają stołowi D&D uzgodnić treści przed grą: lista linii i zasłon, oczekiwania wobec kampanii, narzędzia bezpieczeństwa, wspólne odpowiedzi oraz karty X-Card i Script Change.',
+          'Narzędzia na sesję zero pomagają stołowi D&D uzgodnić treści przed grą: lista linii i zasłon, oczekiwania wobec kampanii, narzędzia bezpieczeństwa, wspólne odpowiedzi oraz Karta X i Zmiana scenariusza.',
         step1:
           'Oceń każdy temat jako W porządku, Najpierw zapytaj, Zasłona albo Linia i dodaj własne tematy.',
         step2: 'Zapisz oczekiwania wobec kampanii dla całej grupy.',
@@ -8156,14 +8631,14 @@ const pl: Dictionary = {
         q1: 'Czy gracze widzą odpowiedzi innych?',
         a1: 'Widok grupy pokazuje najostrzejszą ocenę i liczbę osób, które ją wybrały, ale nie ich imiona.',
         q2: 'Czym są karty stołu?',
-        a2: 'To karty X-Card, Cofnij, Pauza i Przewiń na pełnym ekranie, dzięki którym każdy może zatrzymać lub zmienić scenę bez tłumaczenia się.',
+        a2: 'To Karta X, Cofnij, Pauza i Przewiń na pełnym ekranie, dzięki którym każdy może zatrzymać lub zmienić scenę bez tłumaczenia się.',
         q3: 'Ile odpowiedzi graczy mogę zebrać?',
         a3: 'Do 12 arkuszy graczy oraz Twój własny.',
       },
       factions: {
-        name: 'trackera frakcji',
+        name: 'strony frakcji',
         intro:
-          'Tracker frakcji śledzi stosunek i renomę drużyny w każdej frakcji, cele frakcji jako zegary postępu, tury frakcji, członków, relacje i historię.',
+          'Strona frakcji śledzi stosunek i renomę drużyny w każdej frakcji, cele frakcji jako zegary postępu, tury frakcji, członków, relacje i historię.',
         step1: 'Dodaj frakcję z jej celami i nastawieniem.',
         step2:
           'Zmieniaj stosunek drużyny od -10 do +10 i jej renomę w miarę rozwoju fabuły, z powodem każdej zmiany.',
@@ -8173,14 +8648,14 @@ const pl: Dictionary = {
         q1: 'Jak działa tura frakcji?',
         a1: 'Każdy niedokończony zegar rzuca k6: od 1 do 3 brak postępu, 4 lub 5 to jeden segment, a 6 to dwa. Wyniki trafiają do historii każdej frakcji.',
         q2: 'Co oznaczają wartości stosunku?',
-        a2: 'Od -10 do +10 odpowiadają nastawieniom Wrogie, Nieprzyjazne, Neutralne, Przyjazne i Sojusznicze.',
+        a2: 'Od -10 do +10 odpowiadają nastawieniom Wroga, Nieprzychylna, Neutralna, Przyjazna i Sojusznicza.',
         q3: 'Czy mogę przypisać BN do frakcji?',
         a3: 'Tak. Frakcja pokazuje swoich BN i pozwala dodać nowego.',
       },
       calendar: {
         name: 'kalendarza kampanii',
         intro:
-          'Kalendarz kampanii śledzi datę w świecie gry według Kalendarza Harptos, kalendarza Galifar albo własnego kalendarza. Pozwala też planować wydarzenia, losować pogodę i liczyć czas podróży.',
+          'Kalendarz kampanii śledzi datę w świecie gry według Kalendarza Harptosa, kalendarza Galifaru albo własnego kalendarza. Pozwala też planować wydarzenia, losować pogodę i liczyć czas podróży.',
         step1:
           'Wybierz gotowy kalendarz albo zbuduj własny z nazwami i długościami miesięcy.',
         step2: 'Ustaw bieżącą datę w świecie gry i przesuwaj ją, gdy mijają dni.',
@@ -8206,8 +8681,8 @@ const pl: Dictionary = {
           'Przesuwaj żetony myszą lub strzałkami i mierz odległości narzędziem Zmierz.',
         step4:
           'Włącz mgłę wojny, odsłaniaj obszary w miarę eksploracji i otwórz widok graczy na drugim ekranie.',
-        q1: 'Czy mapa obsługuje heksy?',
-        a1: 'Tak. Wybierz Heksy w polu Siatka. Odległości są wtedy liczone w heksach zamiast pól.',
+        q1: 'Czy mogę użyć heksów albo mapy, która ma już siatkę?',
+        a1: 'Tak. W polu Siatka wybierz Heksy albo Brak, jeśli mapa ma własną siatkę. Bez siatki żetony stoją w dowolnym miejscu, a Ustaw skalę dopasowuje ich rozmiar i odległości do pól narysowanych na mapie.',
         q2: 'Co widzą gracze?',
         a2: 'Widok graczy pokazuje odsłonięte obszary, widoczne żetony, rundę i to, czyja jest tura. Ukryte żetony i mgła pozostają ukryte.',
         q3: 'Czy mapa jest połączona z inicjatywą?',
@@ -8225,8 +8700,8 @@ const pl: Dictionary = {
           'Rozpocznij walkę i przechodź między turami. Śledź PW, stany i efekty, które same odliczają rundy.',
         step4:
           'Otwórz ekran graczy, aby pokazać kolejność i stan zdrowia bez zdradzania dokładnych PW potworów.',
-        q1: 'Czy tracker przypomina o testach koncentracji?',
-        a1: 'Tak. Gdy koncentrujące się stworzenie otrzyma obrażenia, tracker pokazuje ST rzutu na Kondycję i pyta, czy koncentracja została utrzymana.',
+        q1: 'Czy inicjatywa przypomina o testach koncentracji?',
+        a1: 'Tak. Gdy koncentrujące się stworzenie otrzyma obrażenia, Fumble pokazuje ST rzutu na Kondycję i pyta, czy koncentracja została utrzymana.',
         q2: 'Czy mogę ukryć potwora przed graczami?',
         a2: 'Tak. Ukryte wiersze nie pojawiają się na ekranie graczy i są dla Ciebie oznaczone.',
         q3: 'Czy mogę zadać obrażenia obszarowe wielu stworzeniom?',
@@ -8273,9 +8748,9 @@ const pl: Dictionary = {
         step2: 'Ustaw poziom drużyny, otoczenie i poziom cen.',
         step3: 'Wygeneruj sklep. Nazwy przedmiotów i zwojów prowadzą do Kompendium.',
         step4:
-          'Zmieniaj ilość towaru, gdy drużyna kupuje, i zapisz sklep, aby wrócić do niego później.',
+          'Kliknij Kup przy towarze, aby pobrać monety od postaci lub ze skarbnicy i dodać przedmiot. Zapisz sklep, aby wrócić do niego później.',
         q1: 'Jak ustalane są ceny magicznych przedmiotów?',
-        a1: 'Według rzadkości, na podstawie wartości z D&D 2024, a materiały eksploatacyjne kosztują połowę.',
+        a1: 'Według rzadkości, na podstawie wartości z D&D 2024, a przedmioty jednorazowe kosztują połowę.',
         q2: 'Czy mogę zachować sklep między sesjami?',
         a2: 'Tak. Zapiszesz do 50 sklepów, a każdy możesz udostępnić jako link.',
         q3: 'Co zawiera karczma?',
@@ -8294,7 +8769,7 @@ const pl: Dictionary = {
         q2: 'Czy mogę wygenerować wiele imion naraz?',
         a2: 'Tak. Ustaw liczbę, a potem skopiuj wszystkie imiona jednym przyciskiem.',
         q3: 'Czy mogę zachować imię, które mi się podoba?',
-        a3: 'Tak. Zapisz je jako BN i uzupełnij resztę w trackerze BN.',
+        a3: 'Tak. Zapisz je jako BN i uzupełnij resztę na stronie BN.',
       },
       decks: {
         name: 'talii kart',

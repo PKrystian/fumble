@@ -29,7 +29,7 @@ describe('GlobalSearch', () => {
     const view = render(<GlobalSearch />);
     expect(screen.getByText('search.placeholder')).toBeInTheDocument();
     expect(screen.getByText('search.shortcut')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'search.title' }));
+    fireEvent.click(screen.getByRole('button', { name: 'search.placeholder' }));
 
     view.rerender(<GlobalSearch compact />);
     expect(screen.queryByText('search.placeholder')).not.toBeInTheDocument();
@@ -45,9 +45,9 @@ describe('GlobalSearch', () => {
     mocks.paletteLoads.mockImplementationOnce(() => {
       throw new Error('offline');
     });
-    fireEvent.pointerEnter(screen.getByRole('button', { name: 'search.title' }));
+    fireEvent.pointerEnter(screen.getByRole('button', { name: 'Find tools' }));
     await vi.waitFor(() => expect(mocks.paletteLoads).toHaveBeenCalledOnce());
-    fireEvent.focus(screen.getByRole('button', { name: 'search.title' }));
+    fireEvent.focus(screen.getByRole('button', { name: 'Find tools' }));
     await vi.waitFor(() => expect(mocks.paletteLoads).toHaveBeenCalledTimes(2));
 
     view.rerender(<GlobalSearch compact />);

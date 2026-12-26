@@ -116,6 +116,20 @@ describe('encounter generator', () => {
     ).toBe(2);
   });
 
+  it('keeps monsters of different kinds in one habitat', () => {
+    const picks = generateEncounter(
+      [
+        { item: 'yeti', xp: 450, kind: 'Monstrosity', habitats: ['Arctic'] },
+        { item: 'camel', xp: 100, kind: 'Beast', habitats: ['Desert'] },
+        { item: 'cultist', xp: 100, kind: 'Humanoid', habitats: ['Urban', 'Arctic'] },
+      ],
+      900,
+      'mixed',
+      first,
+    );
+    expect(picks.map((group) => group.item)).toEqual(['yeti', 'cultist', 'camel']);
+  });
+
   it('skips slots nothing fits and returns nothing for an empty pool', () => {
     expect(generateEncounter(pool, 5, 'mixed')).toEqual([]);
     expect(generateEncounter([{ item: 'giant', xp: 700 }], 1000, 'mixed', first)).toEqual(

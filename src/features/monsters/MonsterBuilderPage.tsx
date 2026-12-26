@@ -51,6 +51,7 @@ export function MonsterBuilderPage() {
       entry.id === draft.homebrewId && entry.kind === 'imported',
   );
   const [starting, setStarting] = useState(params.has('from'));
+  const [opened, setOpened] = useState(false);
   const [message, setMessage] = useState<Message | null>(null);
   const [vttOpen, setVttOpen] = useState(false);
 
@@ -108,36 +109,31 @@ export function MonsterBuilderPage() {
 
   return (
     <div className="page-shell">
-      <header className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-start sm:justify-between">
+      <header className="mb-6 flex flex-col gap-4 sm:mb-8">
         <div className="min-w-0">
           <h1 className="page-title">{t('monsterBuilder.title')}</h1>
           <p className="page-description">{t('monsterBuilder.description')}</p>
         </div>
-        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-end">
-          <Button
-            className="w-full sm:w-auto"
-            onClick={() => setStarting((value) => !value)}
-          >
-            <Wand2 size={16} aria-hidden="true" /> {t('monsterBuilder.start.title')}
-          </Button>
-          <Button className="w-full sm:w-auto" onClick={() => void startNew()}>
-            <FilePlus2 size={16} aria-hidden="true" /> {t('monsterBuilder.newMonster')}
-          </Button>
-          <Button
-            className="order-first w-full sm:order-none sm:w-auto"
-            variant="primary"
-            onClick={save}
-          >
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+          <Button variant="primary" className="col-span-2" onClick={save}>
             <Save size={16} aria-hidden="true" />
             {saved ? t('monsterBuilder.saveChanges') : t('monsterBuilder.save')}
           </Button>
-          <Button className="w-full sm:w-auto" onClick={() => setVttOpen(true)}>
+          <Button
+            onClick={() => {
+              setOpened(true);
+              setStarting((value) => !value);
+            }}
+          >
+            <Wand2 size={16} aria-hidden="true" /> {t('monsterBuilder.start.title')}
+          </Button>
+          <Button onClick={() => void startNew()}>
+            <FilePlus2 size={16} aria-hidden="true" /> {t('monsterBuilder.newMonster')}
+          </Button>
+          <Button onClick={() => setVttOpen(true)}>
             <MonitorUp size={16} aria-hidden="true" /> {t('vtt.action')}
           </Button>
-          <ShareButton
-            className="w-full sm:w-auto"
-            entry={{ kind: 'monster', data: draft }}
-          />
+          <ShareButton entry={{ kind: 'monster', data: draft }} />
         </div>
       </header>
       {vttOpen && <MonsterVttDialog draft={draft} onClose={() => setVttOpen(false)} />}
@@ -177,6 +173,7 @@ export function MonsterBuilderPage() {
       {starting && (
         <div className="mb-6">
           <StartFromPanel
+            focusSearch={opened}
             onLoaded={(name) => {
               setMessage({
                 text: t('monsterBuilder.start.loaded', { name }),
@@ -188,17 +185,17 @@ export function MonsterBuilderPage() {
         </div>
       )}
 
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
+      <div className="grid items-start gap-6 grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
         <div className="flex min-w-0 flex-col gap-6">
           <BasicsPanel draft={draft} />
           <AbilitiesPanel draft={draft} />
           <DetailsPanel draft={draft} />
+          <p className="text-sm text-ink-300">{t('monsterBuilder.sections.hint')}</p>
           {SECTION_KINDS.map((kind) => (
             <SectionsPanel key={kind} draft={draft} kind={kind} />
           ))}
         </div>
-        <div className="flex min-w-0 flex-col gap-6 xl:sticky xl:top-4">
-          <CrPanel draft={draft} />
+        <div className="flex min-w-0 flex-col gap-6 xl:sticky xl:top-4 xl:max-h-[calc(100dvh-2rem)] xl:overflow-y-auto">
           <section aria-label={t('monsterBuilder.preview')} className="hb">
             <StaticReading.Provider value>
               <div className="hb-sheet hb-preview" data-columns="1">
@@ -206,6 +203,7 @@ export function MonsterBuilderPage() {
               </div>
             </StaticReading.Provider>
           </section>
+          <CrPanel draft={draft} />
         </div>
       </div>
     </div>

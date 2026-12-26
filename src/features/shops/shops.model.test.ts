@@ -12,7 +12,14 @@ import {
   shopItems,
   shopSpells,
 } from './catalog';
-import { generateShop, magicPrice, pick, type Rng, weightedSample } from './generate';
+import {
+  generateShop,
+  magicPrice,
+  pick,
+  uniquePrintings,
+  type Rng,
+  weightedSample,
+} from './generate';
 import {
   emptyShops,
   formatPrice,
@@ -53,6 +60,7 @@ const spells = generatedItems('spells') as SpellEntry[];
 const catalog: ShopCatalog = {
   items: shopItems(items, items).filter((item) => !item.hidden),
   spells: shopSpells(spells, spells).filter((spell) => !spell.hidden),
+  entries: new Map(items.map((item) => [item.id, item])),
 };
 const flavor = english as unknown as Flavor;
 const labels = {
@@ -331,5 +339,16 @@ describe('shops store', () => {
     );
     window.dispatchEvent(new StorageEvent('storage', { key: SHOPS_KEY }));
     await vi.waitFor(() => expect(store.getState().shops).toHaveLength(1));
+  });
+
+  it('offers one printing of each mundane item', () => {
+    const plain = catalog.items.filter((item) => !item.rarity);
+    const names = (list: typeof plain) => list.map((item) => item.englishName);
+    const unique = uniquePrintings(plain);
+    expect(names(plain)).toEqual(expect.arrayContaining(['Acid', 'Acid (vial)']));
+    expect(names(unique)).toContain('Acid');
+    expect(names(unique)).not.toContain('Acid (vial)');
+    const magic = catalog.items.filter((item) => item.rarity);
+    expect(uniquePrintings(magic)).toEqual(magic);
   });
 });

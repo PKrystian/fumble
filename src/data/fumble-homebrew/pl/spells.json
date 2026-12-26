@@ -9,7 +9,7 @@
       "Jeśli stracisz koncentrację na zaklęciu, budynek pozostaje ożywiony i do końca czasu trwania zaklęcia nadal wykonuje twoje polecenia, ale nie może już podejmować akcji.",
       {
         "type": "entries",
-        "name": "Rzucanie z użyciem komórki wyższego poziomu",
+        "name": "Rzucanie z użyciem miejsca zaklęć wyższego poziomu",
         "entries": [
           "Jeśli rzucisz to zaklęcie, używając miejsca 8. poziomu lub wyższej, możesz dać budynkowi skrzydła oprócz nóg. Zyskuje on wtedy Szybkość Latania równą swojej Szybkości."
         ]
@@ -23,7 +23,7 @@
       "Zjadasz jagody belladonny użyte jako komponent materialny i otrzymujesz {@damage 3} obrażenia od trucizny, po czym wydmuchujesz chmurę trucizny. Każda istota w sześcianie o boku 15 stóp, którego źródłem jesteś ty, musi wykonać rzut obronny na Kondycję. Przy nieudanym rzucie otrzymuje {@damage 3d10} obrażeń od trucizny i do początku twojej następnej tury zyskuje stan {@condition Poisoned|XPHB}. Przy udanym rzucie otrzymuje tylko połowę tych obrażeń. Istota, która nie musi oddychać, automatycznie zdaje rzut obronny.",
       {
         "type": "entries",
-        "name": "Rzucanie z użyciem komórki wyższego poziomu",
+        "name": "Rzucanie z użyciem miejsca zaklęć wyższego poziomu",
         "entries": [
           "Jeśli rzucisz to zaklęcie, używając miejsca 3. poziomu lub wyższej, obrażenia zadawane przez zaklęcie zwiększają się o {@damage 1d10} za każdy poziom komórki powyżej 2. Otrzymywane przez ciebie obrażenia nie zwiększają się."
         ]
@@ -34,7 +34,7 @@
     "name": "Chichot",
     "subtitle": "Sztuczka, uroki",
     "entries": [
-      "Wydajesz szalony chichot pod adresem jednej istoty w zasięgu, która może cię słyszeć, uwalniając moc swojej pogardy i wrogości. Cel musi wykonać rzut obronny na Mądrość. Przy nieudanym rzucie otrzymuje {@damage 1d8} obrażeń psychicznych i ma {@variantrule Disadvantage|XPHB} w następnym teście cechy albo rzucie obronnym opartym na Sile lub Zręczności, który wykona przed początkiem twojej następnej tury."
+      "Wydajesz szalony chichot pod adresem jednej istoty w zasięgu, która może cię słyszeć, uwalniając moc swojej pogardy i wrogości. Cel musi wykonać rzut obronny na Mądrość. Przy nieudanym rzucie otrzymuje {@damage 1d8} obrażeń psychicznych i ma {@variantrule Disadvantage|XPHB|utrudnienie} w następnym teście cechy albo rzucie obronnym opartym na Sile lub Zręczności, który wykona przed początkiem twojej następnej tury."
     ],
     "entriesHigherLevel": [
       {
@@ -54,7 +54,7 @@
       "W walce łowca dzieli z tobą wynik Inicjatywy, ale wykonuje swoją turę natychmiast po twojej. Wykonuje twoje werbalne polecenia, które nie wymagają od ciebie akcji. Jeśli nie wydasz żadnego, broni się przed wrogimi stworzeniami albo wykonuje akcję Unik, wykorzystując swój ruch, by uniknąć niebezpieczeństwa.",
       {
         "type": "entries",
-        "name": "Rzucanie z użyciem komórki wyższego poziomu",
+        "name": "Rzucanie z użyciem miejsca zaklęć wyższego poziomu",
         "entries": [
           "Rzucając to zaklęcie z użyciem miejsca 3. poziomu lub wyższej, użyj wyższego poziomu wszędzie tam, gdzie poziom zaklęcia występuje w bloku statystyk."
         ]
@@ -66,11 +66,11 @@
     "subtitle": "Zaklęcie 2. poziomu, abjuracja",
     "entries": [
       "Nasycasz kryształ magią, aby pochłaniał szkodliwe wpływy. Gdy istota niosąca kryształ miałaby otrzymać obrażenia w wyniku zaklęcia albo magicznego efektu na obszarze, na którym znajduje się na początku swojej tury, kryształ zmniejsza otrzymywane obrażenia o {@damage 2d6}.",
-      "Gdy istota miałaby wykonać rzut obronny, aby uniknąć efektu zależnego od obszaru, na którym znajduje się na początku swojej tury, ma {@variantrule Advantage|XPHB} w tym rzucie.",
+      "Gdy istota miałaby wykonać rzut obronny, aby uniknąć efektu zależnego od obszaru, na którym znajduje się na początku swojej tury, ma {@variantrule Advantage|XPHB|przewagę} w tym rzucie.",
       "Dopóki trwa zaklęcie, gdy istota niosąca kryształ miałaby otrzymać obrażenia nekrotyczne, od trucizny albo psychiczne, możesz zakończyć zaklęcie w ramach reakcji, aby dać jej odporność na rodzaj obrażeń, które wywołały tę reakcję, do końca jej następnej tury.",
       {
         "type": "entries",
-        "name": "Rzucanie z użyciem komórki wyższego poziomu",
+        "name": "Rzucanie z użyciem miejsca zaklęć wyższego poziomu",
         "entries": [
           "Rzucając to zaklęcie z użyciem miejsca 4. poziomu lub wyższej, dajesz jego korzyści również stworzeniom w promieniu 10 stóp od kryształu."
         ]
@@ -102,7 +102,7 @@
           }
         ]
       },
-      "Gdy użyjesz lalki po raz trzeci, zostaje zniszczona, a jej serce pozostaje w postaci nasiona. Do zakończenia zaklęcia każda istota może zjeść nasiono jako akcję dodatkową. Istota, która to zrobi, zyskuje {@variantrule Temporary Hit Points|XPHB} równe {@damage 2d8}."
+      "Gdy użyjesz lalki po raz trzeci, zostaje zniszczona, a jej serce pozostaje w postaci nasiona. Do zakończenia zaklęcia każda istota może zjeść nasiono jako akcję dodatkową. Istota, która to zrobi, zyskuje {@variantrule Temporary Hit Points|XPHB|tymczasowe punkty wytrzymałości} równe {@damage 2d8}."
     ]
   },
   "miser-s-menace": {
@@ -121,9 +121,9 @@
       "Nakładasz klątwę na stworzenie w zasięgu. Cel musi wykonać rzut obronny na Mądrość. Przy nieudanym rzucie zostaje przeklęty na czas trwania zaklęcia. Przeklęte stworzenie otrzymuje {@damage 1d8} + twój modyfikator cechy do rzucania zaklęć, minimum 1, obrażeń psychicznych za każdym razem, gdy rzuca zaklęcie albo używa magicznej cechy, która zadaje obrażenia lub zmusza stworzenie do wykonania rzutu obronnego. Rzucone przez cel na siebie zaklęcie {@spell Remove Curse|XPHB|Zdjęcie klątwy} nie może zdjąć tej klątwy.",
       {
         "type": "entries",
-        "name": "Rzucanie z użyciem komórki wyższego poziomu",
+        "name": "Rzucanie z użyciem miejsca zaklęć wyższego poziomu",
         "entries": [
-          "Rzucając to zaklęcie z użyciem miejsca 6. poziomu lub wyższej, jeśli cel kiedykolwiek obrał cię za cel szkodliwego zaklęcia albo magicznego efektu wbrew twojej woli, ma {@variantrule Disadvantage|XPHB} w rzucie obronnym, a efekt staje się trwały, chyba że zostanie usunięty przez zaklęcie {@spell Remove Curse|XPHB|Zdjęcie klątwy}, {@spell Greater Restoration|XPHB|Większe odtworzenie} albo podobną magię."
+          "Rzucając to zaklęcie z użyciem miejsca 6. poziomu lub wyższej, jeśli cel kiedykolwiek obrał cię za cel szkodliwego zaklęcia albo magicznego efektu wbrew twojej woli, ma {@variantrule Disadvantage|XPHB|utrudnienie} w rzucie obronnym, a efekt staje się trwały, chyba że zostanie usunięty przez zaklęcie {@spell Remove Curse|XPHB|Zdjęcie klątwy}, {@spell Greater Restoration|XPHB|Większe odtworzenie} albo podobną magię."
         ]
       },
       "Możesz również zakończyć zaklęcie, używając akcji, aby je odrzucić."
@@ -133,17 +133,17 @@
     "name": "Świńska Skóra",
     "subtitle": "Zaklęcie 3. poziomu, przemiany",
     "entries": [
-      "Wybierz widzianego albo słyszanego przez siebie humanoidalną istotę w zasięgu. Cel musi wykonać rzut obronny na Mądrość. Przy nieudanym rzucie zostaje przeklęty. Przeklęty cel przyjmuje postać Bestii na czas trwania zaklęcia. Może to być dowolna wybrana przez ciebie Bestia o Stopniu Wyzwania nie większym niż 1.",
+      "Wybierz widzianego albo słyszanego przez siebie humanoidalną istotę w zasięgu. Cel musi wykonać rzut obronny na Mądrość. Przy nieudanym rzucie zostaje przeklęty. Przeklęty cel przyjmuje postać Bestii na czas trwania zaklęcia. Może to być dowolna wybrana przez ciebie Bestia o skali wyzwania nie większej niż 1.",
       "Statystyki gry celu zostają zastąpione blokiem statystyk wybranej Bestii, ale cel zachowuje swoje nastawienie, osobowość, PW i Kości Wytrzymałości. Anatomia nowej postaci ogranicza akcje, które może wykonywać, a cel nie może mówić ani rzucać zaklęć.",
       "Wyposażenie celu wtapia się w nową postać. Stworzenie nie może go używać ani czerpać z niego korzyści. Zaklęcie kończy się, gdy PW celu spadną do 0.",
       {
         "type": "entries",
-        "name": "Rzucanie z użyciem komórki wyższego poziomu",
+        "name": "Rzucanie z użyciem miejsca zaklęć wyższego poziomu",
         "entries": [
-          "Rzucając to zaklęcie z użyciem miejsca 6. poziomu lub wyższej, jeśli cel jadł twoje jedzenie albo spał w twoim domu w ciągu ostatnich 24 godzin lub jeśli w ciągu ostatnich 24 godzin okazał nieżyczliwość innej istocie w wybranej postaci, ma {@variantrule Disadvantage|XPHB} w rzucie obronnym, a efekt staje się trwały, chyba że zostanie usunięty przez zaklęcie {@spell Remove Curse|XPHB|Zdjęcie klątwy}, {@spell Greater Restoration|XPHB|Większe odtworzenie} albo podobną magię."
+          "Rzucając to zaklęcie z użyciem miejsca 6. poziomu lub wyższej, jeśli cel jadł twoje jedzenie albo spał w twoim domu w ciągu ostatnich 24 godzin lub jeśli w ciągu ostatnich 24 godzin okazał nieżyczliwość innej istocie w wybranej postaci, ma {@variantrule Disadvantage|XPHB|utrudnienie} w rzucie obronnym, a efekt staje się trwały, chyba że zostanie usunięty przez zaklęcie {@spell Remove Curse|XPHB|Zdjęcie klątwy}, {@spell Greater Restoration|XPHB|Większe odtworzenie} albo podobną magię."
         ]
       },
-      "Możesz również zakończyć zaklęcie, używając akcji, aby je odrzucić. Istota trwale przeklęta tym zaklęciem odzyskuje zdolność mowy po zakończeniu {@variantrule Long Rest|XPHB}."
+      "Możesz również zakończyć zaklęcie, używając akcji, aby je odrzucić. Istota trwale przeklęta tym zaklęciem odzyskuje zdolność mowy po zakończeniu {@variantrule Long Rest|XPHB|długiego odpoczynku}."
     ]
   },
   "tongue-tie": {
@@ -162,10 +162,10 @@
         ]
       },
       "Próby obejścia klątwy przez pisanie o temacie skutkują prymitywnymi rysunkami wybranego zjawiska. Jeśli cel potrafi porozumiewać się telepatycznie albo inna istota czyta jego myśli, może w ten sposób przekazywać informacje o klątwie.",
-      "Jeśli przyłapałeś cel na kłamstwie albo był nieuprzejmy lub niewdzięczny po tym, jak spełniłeś jego prośbę, ma {@variantrule Disadvantage|XPHB} w rzucie obronnym, zaklęcie nie wymaga koncentracji, a efekt staje się trwały, chyba że zostanie usunięty przez zaklęcie {@spell Remove Curse|XPHB|Zdjęcie klątwy}, {@spell Greater Restoration|XPHB|Większe odtworzenie} albo podobną magię. Możesz również zakończyć zaklęcie, używając akcji, aby je odrzucić.",
+      "Jeśli przyłapałeś cel na kłamstwie albo był nieuprzejmy lub niewdzięczny po tym, jak spełniłeś jego prośbę, ma {@variantrule Disadvantage|XPHB|utrudnienie} w rzucie obronnym, zaklęcie nie wymaga koncentracji, a efekt staje się trwały, chyba że zostanie usunięty przez zaklęcie {@spell Remove Curse|XPHB|Zdjęcie klątwy}, {@spell Greater Restoration|XPHB|Większe odtworzenie} albo podobną magię. Możesz również zakończyć zaklęcie, używając akcji, aby je odrzucić.",
       {
         "type": "entries",
-        "name": "Rzucanie z użyciem komórki wyższego poziomu",
+        "name": "Rzucanie z użyciem miejsca zaklęć wyższego poziomu",
         "entries": [
           "Rzucając to zaklęcie z użyciem miejsca 3. poziomu lub wyższej, możesz obrać za cel jedną dodatkową istotę za każdy poziom komórki powyżej 2."
         ]
@@ -176,9 +176,9 @@
     "name": "Zielony Sen",
     "subtitle": "Zaklęcie 7. poziomu, abjuracja",
     "entries": [
-      "Przypływem mocy zachowujesz istotę w śmiertelnym niebezpieczeństwie w magicznym śnie. Istota natychmiast zasypia i zyskuje niewrażliwość na wszystkie obrażenia na czas trwania zaklęcia. Zyskuje stan {@condition Unconscious|XPHB} na 24 godziny, po czym budzi się tak, jakby zakończyła {@variantrule Long Rest|XPHB}. Możesz również zakończyć zaklęcie przed czasem jako akcję, budząc istotę z 1 PW.",
-      "Jeśli przeniesiesz istotę w obszar żyznej ziemi i naturalnego wzrostu, czas trwania jej snu wydłuża się do roku i dnia, gdy pokrywają ją mech i pnącza. Kiedy śpisz w promieniu 60 stóp od istoty, możesz porozumiewać się z nią w snach. Wiele zachowanych w ten sposób istot chętnie dzieli się wiedzą w zamian za późniejsze uwolnienie, a ty masz {@variantrule Advantage|XPHB} w testach Charyzmy wykonywanych podczas rozmowy z nią.",
-      "Możesz wydłużyć sen istoty o kolejny rok i dzień, ponownie rzucając to zaklęcie w dniu, w którym zakończyłby się jego czas trwania. W przeciwnym razie istota budzi się tak, jakby zakończyła {@variantrule Long Rest|XPHB}."
+      "Przypływem mocy zachowujesz istotę w śmiertelnym niebezpieczeństwie w magicznym śnie. Istota natychmiast zasypia i zyskuje niewrażliwość na wszystkie obrażenia na czas trwania zaklęcia. Zyskuje stan {@condition Unconscious|XPHB} na 24 godziny, po czym budzi się tak, jakby zakończyła {@variantrule Long Rest|XPHB|długi odpoczynek}. Możesz również zakończyć zaklęcie przed czasem jako akcję, budząc istotę z 1 PW.",
+      "Jeśli przeniesiesz istotę w obszar żyznej ziemi i naturalnego wzrostu, czas trwania jej snu wydłuża się do roku i dnia, gdy pokrywają ją mech i pnącza. Kiedy śpisz w promieniu 60 stóp od istoty, możesz porozumiewać się z nią w snach. Wiele zachowanych w ten sposób istot chętnie dzieli się wiedzą w zamian za późniejsze uwolnienie, a ty masz {@variantrule Advantage|XPHB|przewagę} w testach Charyzmy wykonywanych podczas rozmowy z nią.",
+      "Możesz wydłużyć sen istoty o kolejny rok i dzień, ponownie rzucając to zaklęcie w dniu, w którym zakończyłby się jego czas trwania. W przeciwnym razie istota budzi się tak, jakby zakończyła {@variantrule Long Rest|XPHB|długi odpoczynek}."
     ]
   },
   "witch-s-grasp": {
@@ -186,11 +186,11 @@
     "subtitle": "Zaklęcie 1. poziomu, wywoływanie",
     "entries": [
       "Zaciskasz dłoń w geście chwytania w stronę istoty w zasięgu, oplatając cel wijącymi się wstęgami cienia. Cel musi wykonać rzut obronny na Siłę. Przy nieudanym rzucie zyskuje stan {@condition Grappled|XPHB} i zostaje unieruchomiony na czas trwania zaklęcia. Istota chwycona przez to zaklęcie może użyć akcji, aby wykonać wybrany przez siebie test Siły albo Zręczności przeciwko ST rzutu obronnego twoich zaklęć. Przy powodzeniu przestaje być chwycona.",
-      "Jeśli cel zaatakował cię albo zmusił cię do wykonania rzutu obronnego w ciągu ostatniej minuty i nigdy nie otrzymał od ciebie obrażeń, ma {@variantrule Disadvantage|XPHB} w rzucie obronnym. Przy nieudanym rzucie możesz sprawić, że cel otrzyma w ramach rzucania zaklęcia {@damage 1d8} obrażeń nekrotycznych, a następnie dodatkowe {@damage 1d8} obrażeń nekrotycznych na początku każdej swojej tury, dopóki pozostaje chwycony przez to zaklęcie.",
+      "Jeśli cel zaatakował cię albo zmusił cię do wykonania rzutu obronnego w ciągu ostatniej minuty i nigdy nie otrzymał od ciebie obrażeń, ma {@variantrule Disadvantage|XPHB|utrudnienie} w rzucie obronnym. Przy nieudanym rzucie możesz sprawić, że cel otrzyma w ramach rzucania zaklęcia {@damage 1d8} obrażeń nekrotycznych, a następnie dodatkowe {@damage 1d8} obrażeń nekrotycznych na początku każdej swojej tury, dopóki pozostaje chwycony przez to zaklęcie.",
       "Zaklęcie kończy się, gdy cel znajdzie się poza jego zasięgiem.",
       {
         "type": "entries",
-        "name": "Rzucanie z użyciem komórki wyższego poziomu",
+        "name": "Rzucanie z użyciem miejsca zaklęć wyższego poziomu",
         "entries": [
           "Rzucając to zaklęcie z użyciem miejsca 2. poziomu lub wyższej, zwiększasz początkowe obrażenia o {@damage 1d8} za każdy poziom komórki powyżej 1."
         ]
@@ -201,7 +201,7 @@
     "name": "Przemiana",
     "subtitle": "Zaklęcie 4. poziomu, przemiany",
     "entries": [
-      "W napadzie drgawek i skurczów przyjmujesz wyjątkową dla ciebie i twojej magii potworną, półhumanoidalną postać. Rzucając to zaklęcie, zyskujesz 20 {@variantrule Temporary Hit Points|XPHB}. Opisz nową postać i wybierz jedną z poniższych korzyści:",
+      "W napadzie drgawek i skurczów przyjmujesz wyjątkową dla ciebie i twojej magii potworną, półhumanoidalną postać. Rzucając to zaklęcie, zyskujesz 20 {@variantrule Temporary Hit Points|XPHB|tymczasowych punktów wytrzymałości}. Opisz nową postać i wybierz jedną z poniższych korzyści:",
       {
         "type": "list",
         "items": [
@@ -214,7 +214,7 @@
       "Możesz zakończyć Przemianę wcześniej jako akcję. Jeśli zaklęcie nie zakończy się wcześniej, zostajesz przeklęty do chwili zdjęcia klątwy przez zaklęcie {@spell Remove Curse|XPHB|Zdjęcie klątwy}, {@spell Greater Restoration|XPHB|Większe odtworzenie} albo podobną magię. Dopóki jesteś tak przeklęty, pozostajesz uwięziony w postaci Przemiany i tracisz zdolność mówienia, czytania, pisania, rozumienia języków oraz rzucania zaklęć z komponentem werbalnym.",
       {
         "type": "entries",
-        "name": "Rzucanie z użyciem komórki wyższego poziomu",
+        "name": "Rzucanie z użyciem miejsca zaklęć wyższego poziomu",
         "entries": [
           "Rzucając to zaklęcie z użyciem miejsca 5. poziomu lub wyższej, zwiększasz liczbę tymczasowych PW o 5, a obrażenia zadawane wręcz atakiem zaklęciem zwiększają się o {@damage 1d10} za każdy poziom komórki powyżej 4."
         ]
@@ -228,7 +228,7 @@
       "Aptekarz"
     ],
     "entries": [
-      "W magiczny sposób wytwarzasz spray kwaśnej formuły w stożku o długości 5 stóp przed tobą. Wszystkie stworzenia w stożku muszą wykonać pomyślny rzut obronny na Zręczność, w przeciwnym razie otrzymają obrażenia od kwasu {@damage 1d6}.",
+      "W magiczny sposób wytwarzasz spray kwaśnej formuły w stożku o długości 15 stóp przed tobą. Wszystkie stworzenia w stożku muszą wykonać pomyślny rzut obronny na Zręczność, w przeciwnym razie otrzymają obrażenia od kwasu {@damage 1d6}.",
       "Obrażenia tego zaklęcia zwiększają się o {@dice 1d6}, gdy osiągniesz 5 poziom ({@dice 2d6}), 11 poziom ({@dice 3d6}) i 17 poziom ({@dice 4d6})."
     ]
   },
@@ -269,7 +269,7 @@
         "type": "entries",
         "name": "Na wyższych poziomach",
         "entries": [
-          "Kiedy rzucisz to zaklęcie, używając miejsca zaklęć poziomu 2 lub wyższego, obrażenia eksplodującego kwasu zwiększają się o {@dice 1d6} za każdy poziom gniazda powyżej 1."
+          "Kiedy rzucisz to zaklęcie, używając miejsca zaklęć poziomu 2 lub wyższego, obrażenia eksplodującego kwasu zwiększają się o {@dice 1d6} za każdy poziom miejsca zaklęć powyżej 1."
         ]
       }
     ]
@@ -283,7 +283,7 @@
     "entries": [
       "Wybierz stworzenie, które widzisz w zasięgu, aby zadać magiczną truciznę. Cel otrzymuje {@damage 2d4} obrażenia od trucizny i musi wykonać rzut obronny na Kondycję. W przypadku nieudanego rzutu obronnego zmienia się na {@condition poisoned} na czas trwania zaklęcia.",
       "Podczas {@condition poisoned} w ten sposób cel musi wykonać rzut obronny na Kondycję na koniec każdej swojej tury. Przy nieudanym rzucie obronnym otrzymuje obrażenia od trucizny {@damage 2d4}. W przypadku powodzenia, zaklęcie kończy się na tym celu.",
-      "Zaklęcie {@spell lesser restoration} rzucone na cel kończy to zaklęcie wcześniej."
+      "Zaklęcie {@spell lesser restoration||Mniejsze Przywrócenie} rzucone na cel kończy to zaklęcie wcześniej."
     ],
     "entriesHigherLevel": [
       {
@@ -306,7 +306,7 @@
     ],
     "entries": [
       "Zadajesz stworzeniu, które widzisz w zasięgu, magiczną chorobę. Na początku każdej tury celu musi on wykonać rzut obronny na Kondycję. Stworzenie otrzymuje {@damage 1d12} obrażenia nekrotyczne w przypadku nieudanego rzutu obronnego lub połowę w przypadku udanego. Jeśli celowi uda się wykonać trzy z tych rzutów obronnych, zaklęcie dobiega końca.",
-      "Zaklęcie {@spell lesser restoration} rzucone na cel kończy to zaklęcie wcześniej."
+      "Zaklęcie {@spell lesser restoration||Mniejsze Przywrócenie} rzucone na cel kończy to zaklęcie wcześniej."
     ],
     "entriesHigherLevel": [
       {
@@ -339,7 +339,7 @@
       "Aptekarz: Mutagenista"
     ],
     "entries": [
-      "Zyskujesz odporność na obrażenia od trucizny i przewagę podczas rzutów obronnych przeciwko byciu {@condition poisoned} na czas trwania. Dodatkowo, gdy stwór w promieniu 5 stóp od ciebie uderzy cię atakiem wręcz, tarcza spryskuje je trucizną, zadając atakującemu obrażenia od trucizny {@damage 1d8}."
+      "Zyskujesz odporność na obrażenia od trucizny i przewagę podczas rzutów obronnych przeciwko stanowi {@condition poisoned} na czas trwania. Dodatkowo, gdy stworzenie w promieniu 5 stóp od ciebie uderzy cię atakiem wręcz, tarcza spryskuje je trucizną, zadając atakującemu obrażenia od trucizny {@damage 1d8}."
     ],
     "entriesHigherLevel": [
       {
@@ -368,7 +368,7 @@
         "type": "entries",
         "name": "Na wyższych poziomach",
         "entries": [
-          "Jeśli rzucisz to zaklęcie, używając miejsca zaklęć poziomu 3 lub wyższego, obrażenia wzrosną o {@dice 1d8} za każdy poziom gniazda powyżej 2."
+          "Jeśli rzucisz to zaklęcie, używając miejsca zaklęć poziomu 3 lub wyższego, obrażenia wzrosną o {@dice 1d8} za każdy poziom miejsca zaklęć powyżej 2."
         ]
       }
     ]
@@ -380,15 +380,15 @@
       "Aptekarz"
     ],
     "entries": [
-      "Przez czas trwania zaklęcia twoja dłoń wydziela lepki, płonący kwas, którego możesz użyć do trzymania stworzenia w bolesnym uścisku. Kiedy rzucasz to zaklęcie i jako akcję w swojej turze, aż do zakończenia zaklęcia, możesz wykonać atak zaklęciem wręcz przeciwko jednej istocie znajdującej się w promieniu 5 stóp od ciebie. Przy trafieniu zadajesz celowi obrażenia od kwasu {@damage 4d4}, a stwór znajduje się w twoim kwasowym uścisku do końca twojej następnej tury. Możesz atakować ten sam cel runda po rundzie lub w dowolnym momencie wybrać nowy. Jeśli zmienisz cel, zaklęcie nie będzie już miało wpływu na poprzedni cel.",
-      "Istota {@condition restrained} znajdująca się w twoim uścisku może wykorzystać swoją akcję do wykonania testu Siły przeciwko twojemu ST rzutu obronnego na zaklęcia. Jeśli się powiedzie, nie będzie to już {@condition restrained}. Za każdym razem, gdy stworzenie kończy swoją turę {@condition restrained} tym zaklęciem, otrzymuje dodatkowe obrażenia od kwasu {@damage 4d4}."
+      "Przez czas trwania zaklęcia twoja dłoń wydziela lepki, płonący kwas, którego możesz użyć do trzymania stworzenia w bolesnym uścisku. Kiedy rzucasz to zaklęcie i jako akcję w swojej turze, aż do zakończenia zaklęcia, możesz wykonać atak zaklęciem wręcz przeciwko jednej istocie znajdującej się w promieniu 5 stóp od ciebie. Przy trafieniu zadajesz celowi obrażenia od kwasu {@damage 4d4}, a stworzenie znajduje się w twoim kwasowym uścisku do końca twojej następnej tury. Możesz atakować ten sam cel runda po rundzie lub w dowolnym momencie wybrać nowy. Jeśli zmienisz cel, zaklęcie nie będzie już miało wpływu na poprzedni cel.",
+      "Istota {@condition restrained} znajdująca się w twoim uścisku może wykorzystać swoją akcję do wykonania testu Siły przeciw ST twoich zaklęć. Jeśli się powiedzie, nie będzie to już {@condition restrained}. Za każdym razem, gdy stworzenie kończy swoją turę {@condition restrained} tym zaklęciem, otrzymuje dodatkowe obrażenia od kwasu {@damage 4d4}."
     ],
     "entriesHigherLevel": [
       {
         "type": "entries",
         "name": "Na wyższych poziomach",
         "entries": [
-          "Jeśli rzucisz to zaklęcie, używając miejsca zaklęć poziomu 3 lub wyższego, obrażenia wzrosną o {@dice 2d4} za każdy poziom gniazda powyżej 2."
+          "Jeśli rzucisz to zaklęcie, używając miejsca zaklęć poziomu 3 lub wyższego, obrażenia wzrosną o {@dice 2d4} za każdy poziom miejsca zaklęć powyżej 2."
         ]
       }
     ]
@@ -401,7 +401,7 @@
     ],
     "entries": [
       "Pojawia się stado unoszących się widmowych rąk, które chwytają cel widoczny w zasięgu. Cel musi zdać rzut obronny na Siłę. Cel otrzymuje {@damage 3d8} obrażenia nekrotyczne w przypadku nieudanego rzutu obronnego lub połowę mniej w przypadku udanego rzutu.",
-      "Dodatkowo, w przypadku nieudanego rzutu obronnego, widmowe ręce chwytają cel do końca twojej następnej tury i natychmiast przesuwają cel na odległość maksymalnie 30 stóp w wybranym przez ciebie kierunku (ale nie w górę). W swojej turze stworzenie może wykonać akcję, aby spróbować uciec z uścisku, wykonując test Siły lub Zręczności (według własnego wyboru) przeciwko twojemu ST obronności na zaklęcia. Jeśli się uda, chwytak się zakończy."
+      "Dodatkowo, w przypadku nieudanego rzutu obronnego, widmowe ręce chwytają cel do końca twojej następnej tury i natychmiast przesuwają cel na odległość maksymalnie 30 stóp w wybranym przez ciebie kierunku (ale nie w górę). W swojej turze stworzenie może wykonać akcję, aby spróbować uciec z uścisku, wykonując test Siły lub Zręczności (według własnego wyboru) przeciw ST twoich zaklęć. Jeśli się uda, chwytak się zakończy."
     ],
     "entriesHigherLevel": [
       {
@@ -430,7 +430,7 @@
         "type": "entries",
         "name": "Na wyższych poziomach",
         "entries": [
-          "Kiedy rzucasz to zaklęcie, używając miejsca zaklęć poziomu 2 lub wyższego, tymczasowe punkty wytrzymałości zwiększają się o 5 za każdy poziom gniazda powyżej 2. poziomu."
+          "Kiedy rzucasz to zaklęcie, używając miejsca zaklęć poziomu 2 lub wyższego, tymczasowe punkty wytrzymałości zwiększają się o 5 za każdy poziom miejsca zaklęć powyżej 2. poziomu."
         ]
       }
     ]
@@ -469,7 +469,7 @@
         "type": "entries",
         "name": "Na wyższych poziomach",
         "entries": [
-          "Kiedy rzucasz to zaklęcie, używając miejsca zaklęć poziomu 4 lub wyższego, obrażenia od kwasu zwiększają się o {@dice 2d4} za każdy poziom gniazda powyżej 3."
+          "Kiedy rzucasz to zaklęcie, używając miejsca zaklęć poziomu 4 lub wyższego, obrażenia od kwasu zwiększają się o {@dice 2d4} za każdy poziom miejsca zaklęć powyżej 3."
         ]
       }
     ]
@@ -489,7 +489,7 @@
         "type": "entries",
         "name": "Na wyższych poziomach",
         "entries": [
-          "Kiedy rzucasz to zaklęcie, używając miejsca zaklęć poziomu 4 lub wyższego, obrażenia od kwasu zwiększają się o {@dice 1d4} za każdy poziom gniazda powyżej 3."
+          "Kiedy rzucasz to zaklęcie, używając miejsca zaklęć poziomu 4 lub wyższego, obrażenia od kwasu zwiększają się o {@dice 1d4} za każdy poziom miejsca zaklęć powyżej 3."
         ]
       }
     ]
@@ -505,7 +505,7 @@
     ],
     "entries": [
       "Zarażasz magiczną chorobą maksymalnie trzy stworzenia, które widzisz w zasięgu. Na początku każdej tury celu musi on wykonać rzut obronny na Kondycję. W przypadku nieudanego rzutu obronnego, istota otrzymuje {@damage 3d6} obrażenia nekrotyczne i zyskuje 1 poziom {@condition exhaustion}. Jeśli celowi uda się wykonać trzy z tych rzutów obronnych, zaklęcie kończy się dla tego stworzenia.",
-      "Zaklęcie {@spell lesser restoration} rzucone na cel kończy to zaklęcie wcześniej dla tego stworzenia."
+      "Zaklęcie {@spell lesser restoration||Mniejsze Przywrócenie} rzucone na cel kończy to zaklęcie wcześniej dla tego stworzenia."
     ]
   },
   "purge-contamination": {
@@ -532,7 +532,7 @@
         "type": "entries",
         "name": "Na wyższych poziomach",
         "entries": [
-          "Kiedy rzucasz to zaklęcie, używając miejsca zaklęć poziomu 4 lub wyższego, obrażenia od trucizny zwiększają się o {@dice 1d6} za każdy poziom gniazda powyżej 3."
+          "Kiedy rzucasz to zaklęcie, używając miejsca zaklęć poziomu 4 lub wyższego, obrażenia od trucizny zwiększają się o {@dice 1d6} za każdy poziom miejsca zaklęć powyżej 3."
         ]
       }
     ]
@@ -547,7 +547,7 @@
       "Aptekarz: Patogenista"
     ],
     "entries": [
-      "Emitujesz złowrogą aurę, która dezorientuje istoty, które się do ciebie zbliżają. Wszelkie stworzenia, które rozpoczynają swoją turę w promieniu 3 stóp od ciebie, mają {@condition poisoned} aż do początku swojej następnej tury."
+      "Emitujesz złowrogą aurę, która dezorientuje istoty, które się do ciebie zbliżają. Wszelkie stworzenia, które rozpoczynają swoją turę w promieniu 10 stóp od ciebie, mają stan {@condition poisoned} aż do początku swojej następnej tury."
     ]
   },
   "blood-worm": {
@@ -567,7 +567,7 @@
         "type": "entries",
         "name": "Na wyższych poziomach",
         "entries": [
-          "Kiedy rzucasz to zaklęcie, używając miejsca zaklęć poziomu 5 lub wyższego, obrażenia nekrotyczne zwiększają się o {@dice 1d6} za każdy poziom gniazda powyżej 4."
+          "Kiedy rzucasz to zaklęcie, używając miejsca zaklęć poziomu 5 lub wyższego, obrażenia nekrotyczne zwiększają się o {@dice 1d6} za każdy poziom miejsca zaklęć powyżej 4."
         ]
       }
     ]
@@ -582,14 +582,14 @@
       "Aptekarz: Reanimator"
     ],
     "entries": [
-      "Powodujesz, że ciało wyzwalającej istoty eksploduje gwałtownym deszczem krwi i zainfekowanego ciała. Istoty znajdujące się w promieniu 3 stóp od punktu znajdującego się na środku ciała aktywującej istoty otrzymują {@damage 4d8} obrażenia nekrotyczne i {@damage 4d8} obrażenia od kwasu lub połowę mniej obrażeń po udanym rzucie obronnym na Zręczność."
+      "Powodujesz, że ciało wyzwalającej istoty eksploduje gwałtownym deszczem krwi i zainfekowanego ciała. Istoty znajdujące się w promieniu 10 stóp od punktu znajdującego się na środku ciała aktywującej istoty otrzymują {@damage 4d8} obrażenia nekrotyczne i {@damage 4d8} obrażenia od kwasu lub połowę mniej obrażeń po udanym rzucie obronnym na Zręczność."
     ],
     "entriesHigherLevel": [
       {
         "type": "entries",
         "name": "Na wyższych poziomach",
         "entries": [
-          "Jeśli rzucisz to zaklęcie, używając miejsca zaklęć poziomu 5 lub wyższego, obrażenia wzrosną o {@damage 1d8} obrażenia od kwasu za każdy poziom gniazda powyżej 4."
+          "Jeśli rzucisz to zaklęcie, używając miejsca zaklęć poziomu 5 lub wyższego, obrażenia wzrosną o {@damage 1d8} obrażenia od kwasu za każdy poziom miejsca zaklęć powyżej 4."
         ]
       }
     ]
@@ -625,7 +625,7 @@
     ],
     "entries": [
       "Celujesz w istotę, którą widzisz w zasięgu, za pomocą wiązki świętego światła, która świeci na nią. Cel musi wykonać rzut obronny na Mądrość. Cel otrzymuje obrażenia promieniste {@damage 8d8} w przypadku nieudanego rzutu obronnego lub połowę mniej w przypadku udanego rzutu. Zaklęcie to nie działa na istoty niebieskie i konstrukty.",
-      "Jeśli obierasz za cel nieumarłego lub diabła, rzut obronny jest niekorzystny, a zaklęcie zadaje mu maksymalne obrażenia.",
+      "Jeśli obierasz za cel nieumarłego lub diabła, wykonuje rzut obronny z utrudnieniem, a zaklęcie zadaje mu maksymalne obrażenia.",
       "Jeśli nieumarły lub diabeł zostanie zredukowany do 0 punktów wytrzymałości przez to zaklęcie, umiera, a jego ciało zostaje zamienione w popiół."
     ],
     "entriesHigherLevel": [
@@ -653,7 +653,7 @@
         "type": "entries",
         "name": "Na wyższych poziomach",
         "entries": [
-          "Jeśli rzucisz to zaklęcie, używając miejsca zaklęć poziomu 5 lub wyższego, obrażenia wzrosną o {@dice 1d12} za każdy poziom gniazda powyżej 4."
+          "Jeśli rzucisz to zaklęcie, używając miejsca zaklęć poziomu 5 lub wyższego, obrażenia wzrosną o {@dice 1d12} za każdy poziom miejsca zaklęć powyżej 4."
         ]
       }
     ]
@@ -685,14 +685,14 @@
     ],
     "entries": [
       "Dopóki zaklęcie się nie skończy, kwaśny deszcz spada w wysokim na 40 stóp cylindrze o promieniu 40 stóp, którego środek znajduje się w wybranym przez ciebie punkcie w zasięgu. Obszar jest lekko zasłonięty, a odsłonięte płomienie w tym obszarze zgaszone.",
-      "Na ziemi w okolicy gromadzą się baseny chemiczne, co utrudnia teren. Kiedy stwór wejdzie na obszar działania zaklęcia po raz pierwszy w swojej turze lub rozpocznie tam swoją turę, otrzymuje obrażenia od kwasu {@damage 3d6} i musi wykonać rzut obronny na Zręczność. W przypadku nieudanego zapisu, {@condition prone} wpada do basenów, zadając dodatkowe obrażenia od kwasu {@damage 3d6}."
+      "Na ziemi w okolicy gromadzą się baseny chemiczne, co utrudnia teren. Kiedy stworzenie wejdzie na obszar działania zaklęcia po raz pierwszy w swojej turze lub rozpocznie tam swoją turę, otrzymuje obrażenia od kwasu {@damage 3d6} i musi wykonać rzut obronny na Zręczność. W przypadku nieudanego zapisu, {@condition prone} wpada do basenów, zadając dodatkowe obrażenia od kwasu {@damage 3d6}."
     ],
     "entriesHigherLevel": [
       {
         "type": "entries",
         "name": "Na wyższych poziomach",
         "entries": [
-          "Kiedy rzucasz to zaklęcie, używając miejsca zaklęć poziomu 6 lub wyższego, obrażenia od kwasu zwiększają się o {@dice 1d6} za każdy poziom gniazda powyżej 5."
+          "Kiedy rzucasz to zaklęcie, używając miejsca zaklęć poziomu 6 lub wyższego, obrażenia od kwasu zwiększają się o {@dice 1d6} za każdy poziom miejsca zaklęć powyżej 5."
         ]
       }
     ]
@@ -707,9 +707,9 @@
       "Aptekarz: Reanimator"
     ],
     "entries": [
-      "Tworzysz kulę toksycznej mgły o promieniu 3 stóp, skupioną w wybranym przez ciebie punkcie w zasięgu. Mgła rozprzestrzenia się po zakrętach.",
+      "Tworzysz kulę toksycznej mgły o promieniu 10 stóp, skupioną w wybranym przez ciebie punkcie w zasięgu. Mgła rozprzestrzenia się po zakrętach.",
       "Trwa przez cały czas trwania zaklęcia lub do chwili, gdy silny wiatr rozproszy mgłę, kończąc zaklęcie. Obszar mgły jest mocno zasłonięty.",
-      "Kiedy stwór wejdzie na obszar zaklęcia po raz pierwszy w swojej turze lub rozpocznie tam swoją turę, musi wykonać rzut obronny na Inteligencję. W przypadku nieudanego rzutu obronnego, istota otrzymuje obrażenia psychiczne {@damage 3d6} i do początku swojej następnej tury zmienia się w {@condition stunned}. Po udanym rzucie obronnym stworzenie otrzymuje o połowę mniejsze obrażenia i nie jest {@condition stunned}. Stworzenia są dotknięte nawet wtedy, gdy wstrzymują oddech lub nie muszą oddychać."
+      "Kiedy stworzenie wejdzie na obszar zaklęcia po raz pierwszy w swojej turze lub rozpocznie tam swoją turę, musi wykonać rzut obronny na Inteligencję. W przypadku nieudanego rzutu obronnego, istota otrzymuje obrażenia psychiczne {@damage 3d6} i do początku swojej następnej tury zmienia się w {@condition stunned}. Po udanym rzucie obronnym stworzenie otrzymuje o połowę mniejsze obrażenia i nie jest {@condition stunned}. Stworzenia są dotknięte nawet wtedy, gdy wstrzymują oddech lub nie muszą oddychać."
     ],
     "entriesHigherLevel": [
       {
@@ -732,7 +732,7 @@
     ],
     "entries": [
       "Wybierz istotę, którą widzisz w zasięgu, a która nie ma jeszcze wszystkich punktów wytrzymałości. Zarażasz rany celu gnijącymi bakteriami. Cel musi wykonać rzut obronny na Kondycję.",
-      "Jeśli pozostało mu mniej niż połowa maksymalnych punktów wytrzymałości, rzut obronny jest niekorzystny. W przypadku nieudanego rzutu obronnego cel otrzymuje obrażenia nekrotyczne {@damage 10d8} i zyskuje 1 poziom {@condition exhaustion}. Przy udanym rzucie zadaje o połowę mniejsze obrażenia i nie zyskuje żadnych poziomów {@condition exhaustion}."
+      "Jeśli pozostało mu mniej niż połowa maksymalnych punktów wytrzymałości, wykonuje rzut obronny z utrudnieniem. W przypadku nieudanego rzutu obronnego cel otrzymuje obrażenia nekrotyczne {@damage 10d8} i zyskuje 1 poziom {@condition exhaustion}. Przy udanym rzucie zadaje o połowę mniejsze obrażenia i nie zyskuje żadnych poziomów {@condition exhaustion}."
     ]
   },
   "toxic-barrage": {
@@ -750,7 +750,7 @@
         "type": "entries",
         "name": "Na wyższych poziomach",
         "entries": [
-          "Kiedy rzucasz to zaklęcie, korzystając ze komórki na zaklęcie poziomu 6 lub wyższego, tworzysz jeden dodatkowy promień na każdy komórka na poziomie powyżej 5"
+          "Kiedy rzucasz to zaklęcie, korzystając z miejsca zaklęć poziomu 6 lub wyższego, tworzysz jeden dodatkowy promień na każdy poziom miejsca na poziomie powyżej 5"
         ]
       }
     ]
@@ -815,7 +815,7 @@
         "type": "entries",
         "name": "Na wyższych poziomach",
         "entries": [
-          "Kiedy rzucasz to zaklęcie, używając miejsca zaklęć poziomu 8 lub wyższego, obrażenia zwiększają się o {@dice 2d8} za każdy poziom gniazda powyżej 7."
+          "Kiedy rzucasz to zaklęcie, używając miejsca zaklęć poziomu 8 lub wyższego, obrażenia zwiększają się o {@dice 2d8} za każdy poziom miejsca zaklęć powyżej 7."
         ]
       }
     ]
@@ -842,7 +842,7 @@
     ],
     "entries": [
       "Wykonaj atak zaklęciem wręcz przeciwko celowi znajdującemu się w promieniu 5 stóp od ciebie.",
-      "Po trafieniu cel otrzymuje 200 obrażeń od trucizny. Obrażenia te ignorują wszelki opór lub odporność, jakie stworzenie posiada na obrażenia od trucizny i nie można ich w żaden sposób zmniejszyć ani im zapobiec.",
+      "Po trafieniu cel otrzymuje 200 obrażeń od trucizny. Obrażenia te ignorują wszelką odporność lub niewrażliwość, jaką stworzenie posiada na obrażenia od trucizny i nie można ich w żaden sposób zmniejszyć ani im zapobiec.",
       "Silna trucizna utrzymuje się w ciele celu i przyciąga go ku śmierci. Celowi zredukowanemu do zera punkty wytrzymałości w wyniku obrażeń od trucizny automatycznie nie wykonuje rzutów obronnych na śmierć, dopóki nie zakończy długiego odpoczynku. Zaklęcie leczące lub większe przywracające rzucone na cel również kończy ten efekt."
     ]
   },

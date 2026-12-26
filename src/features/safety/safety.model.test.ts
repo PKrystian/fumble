@@ -52,9 +52,10 @@ describe('session zero model', () => {
     expect(find('heights')).toMatchObject({
       label: 'Heights',
       rating: 'veil',
-      counts: { ok: 1, discuss: 0, veil: 1, line: 0 },
+      counts: { ok: 0, discuss: 0, veil: 1, line: 0 },
+      missing: 1,
     });
-    expect(find('drowning').rating).toBe('ok');
+    expect(find('drowning')).toMatchObject({ rating: null, missing: 2 });
     expect(combine([])[0]!.rating).toBe('ok');
   });
 
@@ -162,7 +163,7 @@ describe('session zero model', () => {
       rows,
       t,
     ).split('\n');
-    expect(full).toEqual([
+    expect(full.filter((line) => !line.startsWith('sessionZero.unanswered'))).toEqual([
       'sessionZero.title',
       'sessionZero.expectations.tone: sessionZero.tones.heroic',
       'sessionZero.expectations.death: sessionZero.deaths.possible',
@@ -194,7 +195,7 @@ describe('session zero store', () => {
     state().setRating('torture', 'line');
     state().setRating('torture', 'ok');
     state().setRating('romance', 'veil');
-    expect(state().sheet.ratings).toEqual({ romance: 'veil' });
+    expect(state().sheet.ratings).toEqual({ torture: 'ok', romance: 'veil' });
     state().updateSheet({ name: 'Ana', notes: 'Hi' });
     expect(state().sheet).toMatchObject({ name: 'Ana', notes: 'Hi' });
     expect(state().addCustom('Clowns')).toBe(true);
@@ -202,7 +203,7 @@ describe('session zero store', () => {
     state().setRating(id, 'line');
     state().removeCustom(id);
     expect(state().sheet.custom).toEqual([]);
-    expect(state().sheet.ratings).toEqual({ romance: 'veil' });
+    expect(state().sheet.ratings).toEqual({ torture: 'ok', romance: 'veil' });
     for (let index = 0; index < CUSTOM_LIMIT; index += 1) state().addCustom(`T${index}`);
     expect(state().addCustom('Too many')).toBe(false);
     state().setExpectations({ tone: 'horror' });

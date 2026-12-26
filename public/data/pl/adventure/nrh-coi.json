@@ -42,7 +42,7 @@
             "Możesz także dostosować historię tak, aby miała bardziej życzliwy charakter, pozwalając na automatyczne sukcesy w rzutach, pozwalając potworom natychmiastowo stać się przyjaciółmi lub dając graczowi przewagę we wszystkich rzutach.",
             {
               "type": "entries",
-              "name": "TPK: Całkowite zniszczenie drużyny",
+              "name": "TPK: Śmierć Całej Drużyny",
               "page": 3,
               "entries": [
                 "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
@@ -145,7 +145,7 @@
                           "type": "list",
                           "items": [
                             "Lokalizacja Szmaragdowego Klejnotu.",
-                            "Przedmioty sztuki, monety lub klejnoty o wartości do 500 sztuk.",
+                            "Przedmioty sztuki, monety lub klejnoty o wartości do 500 sztuk złota.",
                             "Niezwykły magiczny przedmiot.",
                             "Lojalna służba Finstera przez okres nieprzekraczający dziewięciu lat."
                           ]
@@ -158,12 +158,12 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Wspaniałe",
+                  "name": "Magnifico",
                   "page": 4,
                   "entries": [
                     "{@creature Magnifico|NRH-CoI} jest magiem o pewnych umiejętnościach, ale zamiast dalej doskonalić swoje rzemiosło, pragnął ucieczki od łatwych pieniędzy i wpadł w diaboliczne szpony Finstera, oportunistycznego chochlika. Finster odpowiedział {@creature Magnifico|NRH-CoI} błagania o złoto i sławę i zaoferował mu umowę: dwuletnią służbę w poszukiwaniu Szmaragdowego Klejnotu.",
                     "{@creature Magnifico|NRH-CoI} słyszał o Szmaragdowym Klejnocie od podejrzanych postaci, które zna. Powiedzieli mu, że pan Greystone jest skłonny sowicie za to zapłacić i {@creature Magnifico|NRH-CoI} uznał to za swoją przepustkę do wyjścia z cyrkowego życia za drobne. Z pomocą Finstera, {@creature Magnifico|NRH-CoI} Znalazłem klejnot i teraz targuje się z panem Greystonem o cenę, która ma wynagrodzić jego dwuletnią piekielną służbę.",
-                    "{@creature Magnifico|NRH-CoI} nie jest czarodziejem, jego magiczne sztuczki to iluzje ręczne. W przypadku ataku kuli się i błaga o życie."
+                    "{@creature Magnifico|NRH-CoI} nie jest rzucającym zaklęcia, jego magiczne sztuczki to iluzje ręczne. W przypadku ataku kuli się i błaga o życie."
                   ],
                   "id": "00d"
                 },
@@ -617,7 +617,7 @@
                       ]
                     }
                   ],
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 70,
@@ -655,7 +655,7 @@
                   "name": "C3. Namiot Magnifico",
                   "page": 6,
                   "entries": [
-                    "Na zewnątrz tego namiotu drewniana tablica głosi: \"{@creature Magnifico|NRH-CoI} Wielki\" kwiecistymi, malowanymi literami. Dwaj nieogoleni {@creature clown|NRH-CoI|klauni} stoją po obu stronach wejścia, jeden dłubi w zębach złamaną kością kurczaka. Klauni powstrzymują każdego, kto próbuje wejść do namiotu i nie wahają się przed eskalacją do ciosów.",
+                    "Na zewnątrz tego namiotu drewniana tablica głosi: \"{@creature Magnifico|NRH-CoI} Wielki\" kwiecistymi, malowanymi literami. Dwaj nieogoleni {@creature clown|NRH-CoI|klauni} stoją po obu stronach wejścia, jeden dłubie w zębach złamaną kością kurczaka. Klauni powstrzymują każdego, kto próbuje wejść do namiotu i nie wahają się przed eskalacją do ciosów.",
                     {
                       "type": "entries",
                       "name": "Wkradanie się",
@@ -765,7 +765,7 @@
               "entries": [
                 "Jeśli wszystko pójdzie dobrze, Green spotyka się z panem Honeycuttem i zwraca mu Szmaragdowy Klejnot. Możesz spotkać pana Honeycutta z Greenem w tej samej tawernie, co na początku przygody, lub w bibliotece w Harmony.",
                 "Pan Honeycutt jest uszczęśliwiony powrotem Szmaragdowego Klejnotu i chce wiedzieć wszystko o tej przygodzie, słuchając i robiąc obszerne notatki w swoim czarnym notatniku.",
-                "Za ich odwagę i poświęcenie dla dobra Harmonii daje Greenowi sakiewkę zawierającą 20 sztuk i zaprasza ich do przyłączenia się do Towarzystwa Lorekeeper."
+                "Za ich odwagę i poświęcenie dla dobra Harmonii daje Greenowi sakiewkę zawierającą 20 sztuk złota i zaprasza ich do przyłączenia się do Towarzystwa Lorekeeper."
               ],
               "id": "021"
             }
@@ -829,7 +829,7 @@
         "Możesz także dostosować historię tak, aby miała bardziej życzliwy charakter, pozwalając na automatyczne sukcesy w rzutach, pozwalając potworom natychmiastowo stać się przyjaciółmi lub dając graczowi przewagę we wszystkich rzutach.",
         {
           "type": "entries",
-          "name": "TPK: Całkowite zniszczenie drużyny",
+          "name": "TPK: Śmierć Całej Drużyny",
           "page": 3,
           "entries": [
             "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
@@ -842,7 +842,7 @@
     },
     "0:003": {
       "type": "entries",
-      "name": "TPK: Całkowite zniszczenie drużyny",
+      "name": "TPK: Śmierć Całej Drużyny",
       "page": 3,
       "entries": [
         "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
@@ -942,7 +942,7 @@
                       "type": "list",
                       "items": [
                         "Lokalizacja Szmaragdowego Klejnotu.",
-                        "Przedmioty sztuki, monety lub klejnoty o wartości do 500 sztuk.",
+                        "Przedmioty sztuki, monety lub klejnoty o wartości do 500 sztuk złota.",
                         "Niezwykły magiczny przedmiot.",
                         "Lojalna służba Finstera przez okres nieprzekraczający dziewięciu lat."
                       ]
@@ -955,12 +955,12 @@
             },
             {
               "type": "entries",
-              "name": "Wspaniałe",
+              "name": "Magnifico",
               "page": 4,
               "entries": [
                 "{@creature Magnifico|NRH-CoI} jest magiem o pewnych umiejętnościach, ale zamiast dalej doskonalić swoje rzemiosło, pragnął ucieczki od łatwych pieniędzy i wpadł w diaboliczne szpony Finstera, oportunistycznego chochlika. Finster odpowiedział {@creature Magnifico|NRH-CoI} błagania o złoto i sławę i zaoferował mu umowę: dwuletnią służbę w poszukiwaniu Szmaragdowego Klejnotu.",
                 "{@creature Magnifico|NRH-CoI} słyszał o Szmaragdowym Klejnocie od podejrzanych postaci, które zna. Powiedzieli mu, że pan Greystone jest skłonny sowicie za to zapłacić i {@creature Magnifico|NRH-CoI} uznał to za swoją przepustkę do wyjścia z cyrkowego życia za drobne. Z pomocą Finstera, {@creature Magnifico|NRH-CoI} Znalazłem klejnot i teraz targuje się z panem Greystonem o cenę, która ma wynagrodzić jego dwuletnią piekielną służbę.",
-                "{@creature Magnifico|NRH-CoI} nie jest czarodziejem, jego magiczne sztuczki to iluzje ręczne. W przypadku ataku kuli się i błaga o życie."
+                "{@creature Magnifico|NRH-CoI} nie jest rzucającym zaklęcia, jego magiczne sztuczki to iluzje ręczne. W przypadku ataku kuli się i błaga o życie."
               ],
               "id": "00d"
             },
@@ -1414,7 +1414,7 @@
                   ]
                 }
               ],
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 70,
@@ -1452,7 +1452,7 @@
               "name": "C3. Namiot Magnifico",
               "page": 6,
               "entries": [
-                "Na zewnątrz tego namiotu drewniana tablica głosi: \"{@creature Magnifico|NRH-CoI} Wielki\" kwiecistymi, malowanymi literami. Dwaj nieogoleni {@creature clown|NRH-CoI|klauni} stoją po obu stronach wejścia, jeden dłubi w zębach złamaną kością kurczaka. Klauni powstrzymują każdego, kto próbuje wejść do namiotu i nie wahają się przed eskalacją do ciosów.",
+                "Na zewnątrz tego namiotu drewniana tablica głosi: \"{@creature Magnifico|NRH-CoI} Wielki\" kwiecistymi, malowanymi literami. Dwaj nieogoleni {@creature clown|NRH-CoI|klauni} stoją po obu stronach wejścia, jeden dłubie w zębach złamaną kością kurczaka. Klauni powstrzymują każdego, kto próbuje wejść do namiotu i nie wahają się przed eskalacją do ciosów.",
                 {
                   "type": "entries",
                   "name": "Wkradanie się",
@@ -1562,7 +1562,7 @@
           "entries": [
             "Jeśli wszystko pójdzie dobrze, Green spotyka się z panem Honeycuttem i zwraca mu Szmaragdowy Klejnot. Możesz spotkać pana Honeycutta z Greenem w tej samej tawernie, co na początku przygody, lub w bibliotece w Harmony.",
             "Pan Honeycutt jest uszczęśliwiony powrotem Szmaragdowego Klejnotu i chce wiedzieć wszystko o tej przygodzie, słuchając i robiąc obszerne notatki w swoim czarnym notatniku.",
-            "Za ich odwagę i poświęcenie dla dobra Harmonii daje Greenowi sakiewkę zawierającą 20 sztuk i zaprasza ich do przyłączenia się do Towarzystwa Lorekeeper."
+            "Za ich odwagę i poświęcenie dla dobra Harmonii daje Greenowi sakiewkę zawierającą 20 sztuk złota i zaprasza ich do przyłączenia się do Towarzystwa Lorekeeper."
           ],
           "id": "021"
         }
@@ -1605,7 +1605,7 @@
                   "type": "list",
                   "items": [
                     "Lokalizacja Szmaragdowego Klejnotu.",
-                    "Przedmioty sztuki, monety lub klejnoty o wartości do 500 sztuk.",
+                    "Przedmioty sztuki, monety lub klejnoty o wartości do 500 sztuk złota.",
                     "Niezwykły magiczny przedmiot.",
                     "Lojalna służba Finstera przez okres nieprzekraczający dziewięciu lat."
                   ]
@@ -1618,12 +1618,12 @@
         },
         {
           "type": "entries",
-          "name": "Wspaniałe",
+          "name": "Magnifico",
           "page": 4,
           "entries": [
             "{@creature Magnifico|NRH-CoI} jest magiem o pewnych umiejętnościach, ale zamiast dalej doskonalić swoje rzemiosło, pragnął ucieczki od łatwych pieniędzy i wpadł w diaboliczne szpony Finstera, oportunistycznego chochlika. Finster odpowiedział {@creature Magnifico|NRH-CoI} błagania o złoto i sławę i zaoferował mu umowę: dwuletnią służbę w poszukiwaniu Szmaragdowego Klejnotu.",
             "{@creature Magnifico|NRH-CoI} słyszał o Szmaragdowym Klejnocie od podejrzanych postaci, które zna. Powiedzieli mu, że pan Greystone jest skłonny sowicie za to zapłacić i {@creature Magnifico|NRH-CoI} uznał to za swoją przepustkę do wyjścia z cyrkowego życia za drobne. Z pomocą Finstera, {@creature Magnifico|NRH-CoI} Znalazłem klejnot i teraz targuje się z panem Greystonem o cenę, która ma wynagrodzić jego dwuletnią piekielną służbę.",
-            "{@creature Magnifico|NRH-CoI} nie jest czarodziejem, jego magiczne sztuczki to iluzje ręczne. W przypadku ataku kuli się i błaga o życie."
+            "{@creature Magnifico|NRH-CoI} nie jest rzucającym zaklęcia, jego magiczne sztuczki to iluzje ręczne. W przypadku ataku kuli się i błaga o życie."
           ],
           "id": "00d"
         },
@@ -1742,7 +1742,7 @@
               "type": "list",
               "items": [
                 "Lokalizacja Szmaragdowego Klejnotu.",
-                "Przedmioty sztuki, monety lub klejnoty o wartości do 500 sztuk.",
+                "Przedmioty sztuki, monety lub klejnoty o wartości do 500 sztuk złota.",
                 "Niezwykły magiczny przedmiot.",
                 "Lojalna służba Finstera przez okres nieprzekraczający dziewięciu lat."
               ]
@@ -1764,7 +1764,7 @@
           "type": "list",
           "items": [
             "Lokalizacja Szmaragdowego Klejnotu.",
-            "Przedmioty sztuki, monety lub klejnoty o wartości do 500 sztuk.",
+            "Przedmioty sztuki, monety lub klejnoty o wartości do 500 sztuk złota.",
             "Niezwykły magiczny przedmiot.",
             "Lojalna służba Finstera przez okres nieprzekraczający dziewięciu lat."
           ]
@@ -1774,12 +1774,12 @@
     },
     "0:00d": {
       "type": "entries",
-      "name": "Wspaniałe",
+      "name": "Magnifico",
       "page": 4,
       "entries": [
         "{@creature Magnifico|NRH-CoI} jest magiem o pewnych umiejętnościach, ale zamiast dalej doskonalić swoje rzemiosło, pragnął ucieczki od łatwych pieniędzy i wpadł w diaboliczne szpony Finstera, oportunistycznego chochlika. Finster odpowiedział {@creature Magnifico|NRH-CoI} błagania o złoto i sławę i zaoferował mu umowę: dwuletnią służbę w poszukiwaniu Szmaragdowego Klejnotu.",
         "{@creature Magnifico|NRH-CoI} słyszał o Szmaragdowym Klejnocie od podejrzanych postaci, które zna. Powiedzieli mu, że pan Greystone jest skłonny sowicie za to zapłacić i {@creature Magnifico|NRH-CoI} uznał to za swoją przepustkę do wyjścia z cyrkowego życia za drobne. Z pomocą Finstera, {@creature Magnifico|NRH-CoI} Znalazłem klejnot i teraz targuje się z panem Greystonem o cenę, która ma wynagrodzić jego dwuletnią piekielną służbę.",
-        "{@creature Magnifico|NRH-CoI} nie jest czarodziejem, jego magiczne sztuczki to iluzje ręczne. W przypadku ataku kuli się i błaga o życie."
+        "{@creature Magnifico|NRH-CoI} nie jest rzucającym zaklęcia, jego magiczne sztuczki to iluzje ręczne. W przypadku ataku kuli się i błaga o życie."
       ],
       "id": "00d"
     },
@@ -2292,7 +2292,7 @@
               ]
             }
           ],
-          "imageType": "mapa",
+          "imageType": "map",
           "grid": {
             "type": "square",
             "size": 70,
@@ -2330,7 +2330,7 @@
           "name": "C3. Namiot Magnifico",
           "page": 6,
           "entries": [
-            "Na zewnątrz tego namiotu drewniana tablica głosi: \"{@creature Magnifico|NRH-CoI} Wielki\" kwiecistymi, malowanymi literami. Dwaj nieogoleni {@creature clown|NRH-CoI|klauni} stoją po obu stronach wejścia, jeden dłubi w zębach złamaną kością kurczaka. Klauni powstrzymują każdego, kto próbuje wejść do namiotu i nie wahają się przed eskalacją do ciosów.",
+            "Na zewnątrz tego namiotu drewniana tablica głosi: \"{@creature Magnifico|NRH-CoI} Wielki\" kwiecistymi, malowanymi literami. Dwaj nieogoleni {@creature clown|NRH-CoI|klauni} stoją po obu stronach wejścia, jeden dłubie w zębach złamaną kością kurczaka. Klauni powstrzymują każdego, kto próbuje wejść do namiotu i nie wahają się przed eskalacją do ciosów.",
             {
               "type": "entries",
               "name": "Wkradanie się",
@@ -2439,7 +2439,7 @@
       "name": "C3. Namiot Magnifico",
       "page": 6,
       "entries": [
-        "Na zewnątrz tego namiotu drewniana tablica głosi: \"{@creature Magnifico|NRH-CoI} Wielki\" kwiecistymi, malowanymi literami. Dwaj nieogoleni {@creature clown|NRH-CoI|klauni} stoją po obu stronach wejścia, jeden dłubi w zębach złamaną kością kurczaka. Klauni powstrzymują każdego, kto próbuje wejść do namiotu i nie wahają się przed eskalacją do ciosów.",
+        "Na zewnątrz tego namiotu drewniana tablica głosi: \"{@creature Magnifico|NRH-CoI} Wielki\" kwiecistymi, malowanymi literami. Dwaj nieogoleni {@creature clown|NRH-CoI|klauni} stoją po obu stronach wejścia, jeden dłubie w zębach złamaną kością kurczaka. Klauni powstrzymują każdego, kto próbuje wejść do namiotu i nie wahają się przed eskalacją do ciosów.",
         {
           "type": "entries",
           "name": "Wkradanie się",
@@ -2585,7 +2585,7 @@
       "entries": [
         "Jeśli wszystko pójdzie dobrze, Green spotyka się z panem Honeycuttem i zwraca mu Szmaragdowy Klejnot. Możesz spotkać pana Honeycutta z Greenem w tej samej tawernie, co na początku przygody, lub w bibliotece w Harmony.",
         "Pan Honeycutt jest uszczęśliwiony powrotem Szmaragdowego Klejnotu i chce wiedzieć wszystko o tej przygodzie, słuchając i robiąc obszerne notatki w swoim czarnym notatniku.",
-        "Za ich odwagę i poświęcenie dla dobra Harmonii daje Greenowi sakiewkę zawierającą 20 sztuk i zaprasza ich do przyłączenia się do Towarzystwa Lorekeeper."
+        "Za ich odwagę i poświęcenie dla dobra Harmonii daje Greenowi sakiewkę zawierającą 20 sztuk złota i zaprasza ich do przyłączenia się do Towarzystwa Lorekeeper."
       ],
       "id": "021"
     },
@@ -2633,7 +2633,7 @@
                         },
                         {
                           "type": "item",
-                          "name": "Dodatkowy rozwój",
+                          "name": "Dodatkowe Opracowanie",
                           "entries": [
                             "Billa Benhama"
                           ]
@@ -2814,7 +2814,7 @@
                     },
                     {
                       "type": "item",
-                      "name": "Dodatkowy rozwój",
+                      "name": "Dodatkowe Opracowanie",
                       "entries": [
                         "Billa Benhama"
                       ]

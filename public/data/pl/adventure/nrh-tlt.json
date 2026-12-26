@@ -41,7 +41,7 @@
             "Możesz także dostosować historię tak, aby miała bardziej życzliwy charakter, pozwalając na automatyczne sukcesy w rzutach, pozwalając potworom natychmiastowo stać się przyjaciółmi lub dając graczowi przewagę we wszystkich rzutach.",
             {
               "type": "entries",
-              "name": "TPK: Całkowite zniszczenie drużyny",
+              "name": "TPK: Śmierć Całej Drużyny",
               "page": 2,
               "entries": [
                 "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
@@ -86,7 +86,7 @@
           "name": "Przygoda 5: Zaginiony grobowiec",
           "page": 3,
           "entries": [
-            "Przygoda zaczyna się od zamyślenia Purple w Szkole Ewokacji w Akademii Prism. Ostatnio badacze z akademii ciężko pracowali, próbując odkryć, co może stać za przerwami w wyświetlaniu kolorów nękającymi Harmony, a mentor Purple każe im pracować po godzinach, aby znaleźć jakąkolwiek wskazówkę dotyczącą przyczyny tajemniczego przyciemnienia Harmony. Istnieje wiele teorii, a każda szkoła magii twierdzi, że ma działające hipotezy, ale nikt nie ma nic konkretnego.",
+            "Przygoda zaczyna się od zamyślenia Purple w Szkole Wywoływania w Akademii Prism. Ostatnio badacze z akademii ciężko pracowali, próbując odkryć, co może stać za przerwami w wyświetlaniu kolorów nękającymi Harmony, a mentor Purple każe im pracować po godzinach, aby znaleźć jakąkolwiek wskazówkę dotyczącą przyczyny tajemniczego przyciemnienia Harmony. Istnieje wiele teorii, a każda szkoła magii twierdzi, że ma działające hipotezy, ale nikt nie ma nic konkretnego.",
             "Kiedy będziesz gotowy do rozpoczęcia gry, przeczytaj lub sparafrazuj następujący fragment:",
             {
               "type": "insetReadaloud",
@@ -111,7 +111,7 @@
                   ],
                   "id": "009"
                 },
-                "Z sukcesem w teście Inteligencji ({@skill Arcana}) {@dc 12}, Purple słyszała legendę o tajnym stowarzyszeniu czarodziejów i likantropów, którzy przysięgli bronić magii Harmonii przed wszelkiego rodzaju wrogami. Po nieudanym teście Purple wie tylko, że stowarzyszenie jest tajnym stowarzyszeniem, którego celem jest dobro Harmonii.",
+                "Przy udanym teście Inteligencji ({@skill Arcana}) {@dc 12}, Purple słyszała legendę o tajnym stowarzyszeniu czarodziejów i likantropów, którzy przysięgli bronić magii Harmonii przed wszelkiego rodzaju wrogami. Po nieudanym teście Purple wie tylko, że stowarzyszenie jest tajnym stowarzyszeniem, którego celem jest dobro Harmonii.",
                 "Pan Honeycutt wyjaśnia, że musi znaleźć Fioletowy Klejnot, magiczny kamień, który jego zdaniem może pomóc Towarzystwu Strażników Wiedzy w znalezieniu przyczyny utraty kolorów. Przybył do Purple, aby poprosić ich o pomoc w rozwikłaniu zagadki. Honeycutt sięga do swojej skórzanej torby i wyciąga kawałek wypolerowanego bursztynu z wyrytymi runami. Pan Honeycutt mówi, że ten kawałek bursztynu jest kluczem do znalezienia Fioletowego Klejnotu, ale nikt w Towarzystwie Lorekeeperów nie wie, jak go rozszyfrować. Jeśli Fioletowy pomoże rozszyfrować bursztynowy kamień i odzyskać Fioletowy Klejnot, Strażnicy Wiedzy i cała Harmonia będą na zawsze jego dłużnikami. Pan Honeycutt jest również skłonny dorzucić za kłopot sakiewkę zawierającą 25 sztuk złota.",
                 "Pan Honeycutt prosi Fioletowego, aby zostawił dla niego notatkę w tawernie, gdy znajdą Klejnot, a on spotka się z nimi pod pomnikiem Filomeny Mądrej w ciągu godziny.",
                 {
@@ -131,7 +131,7 @@
               "name": "Odszyfrowanie Run",
               "page": 4,
               "entries": [
-                "Podczas studiów Purple natknął się na kilka ksiąg zawierających takie runy. Z dwoma udanymi test Inteligencji ({@skill Arcana}) {@dc 14}, Purple może znaleźć książki w bibliotece Prism Academy. Jeśli Fioletowy poprosi o pomoc bibliotekarza, przeprowadza kontrolę z przewagą. Po dwóch niepowodzeniach Fioletowy nadal znajduje książki, ale udaje mu się narobić hałasu lub w inny sposób wywołać dezaprobujący wzrok bibliotekarza.",
+                "Podczas studiów Purple natknął się na kilka ksiąg zawierających takie runy. Z dwoma udanymi test Inteligencji ({@skill Arcana}) {@dc 14}, Purple może znaleźć książki w bibliotece Prism Academy. Jeśli Fioletowy poprosi o pomoc bibliotekarza, przeprowadza test z przewagą. Po dwóch niepowodzeniach Fioletowy nadal znajduje książki, ale udaje mu się narobić hałasu lub w inny sposób wywołać dezaprobujący wzrok bibliotekarza.",
                 "Po przetłumaczeniu runy na bursztynie mówią dwie rzeczy. Jedna to ciąg liczb: 12, 2, 6, 9, 24 i 36. Pozostałe runy to wiersz:",
                 {
                   "type": "insetReadaloud",
@@ -413,7 +413,7 @@
                   ]
                 }
               ],
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 70,
@@ -526,7 +526,7 @@
                       "entries": [
                         "Jeśli bursztynowy kamień runiczny zostanie użyty do oświetlenia światłem słonecznym czaszki wyrzeźbionej na grobowcu, czaszka zaświeci, stanie się trójwymiarowa i unosi się przed Fioletem.",
                         "Runy wyryte na bursztynowym kamieniu (patrz \"Rozszyfrowanie run\" powyżej) nakazują Fioletowemu uklęknąć i pochylić głowę po obróceniu czaszki na bok. Spowoduje to wystrzelenie błyskawicy nad głową Fioletowego, otwierając sekretne drzwi do obszaru H3.",
-                        "Jeśli Fioletowy klęczy i odwraca czaszkę, ale nie pochyla głowy, błyskawica leci w stronę Fioletowego linią o długości 100 stóp i szerokości 5 stóp. Każde stworzenie w linii musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 35 ({@damage 10d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie."
+                        "Jeśli Fioletowy klęczy i odwraca czaszkę, ale nie pochyla głowy, błyskawica leci w stronę Fioletowego linią o długości 100 stóp i szerokości 5 stóp. Każde stworzenie w linii musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 35 ({@damage 10d6}) obrażenia od pioruna przy nieudanym rzucie obronnym lub o połowę mniejsze przy udanym rzucie obronnym."
                       ],
                       "id": "019"
                     },
@@ -703,7 +703,7 @@
         "Możesz także dostosować historię tak, aby miała bardziej życzliwy charakter, pozwalając na automatyczne sukcesy w rzutach, pozwalając potworom natychmiastowo stać się przyjaciółmi lub dając graczowi przewagę we wszystkich rzutach.",
         {
           "type": "entries",
-          "name": "TPK: Całkowite zniszczenie drużyny",
+          "name": "TPK: Śmierć Całej Drużyny",
           "page": 2,
           "entries": [
             "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
@@ -716,7 +716,7 @@
     },
     "0:003": {
       "type": "entries",
-      "name": "TPK: Całkowite zniszczenie drużyny",
+      "name": "TPK: Śmierć Całej Drużyny",
       "page": 2,
       "entries": [
         "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
@@ -758,7 +758,7 @@
       "name": "Przygoda 5: Zaginiony grobowiec",
       "page": 3,
       "entries": [
-        "Przygoda zaczyna się od zamyślenia Purple w Szkole Ewokacji w Akademii Prism. Ostatnio badacze z akademii ciężko pracowali, próbując odkryć, co może stać za przerwami w wyświetlaniu kolorów nękającymi Harmony, a mentor Purple każe im pracować po godzinach, aby znaleźć jakąkolwiek wskazówkę dotyczącą przyczyny tajemniczego przyciemnienia Harmony. Istnieje wiele teorii, a każda szkoła magii twierdzi, że ma działające hipotezy, ale nikt nie ma nic konkretnego.",
+        "Przygoda zaczyna się od zamyślenia Purple w Szkole Wywoływania w Akademii Prism. Ostatnio badacze z akademii ciężko pracowali, próbując odkryć, co może stać za przerwami w wyświetlaniu kolorów nękającymi Harmony, a mentor Purple każe im pracować po godzinach, aby znaleźć jakąkolwiek wskazówkę dotyczącą przyczyny tajemniczego przyciemnienia Harmony. Istnieje wiele teorii, a każda szkoła magii twierdzi, że ma działające hipotezy, ale nikt nie ma nic konkretnego.",
         "Kiedy będziesz gotowy do rozpoczęcia gry, przeczytaj lub sparafrazuj następujący fragment:",
         {
           "type": "insetReadaloud",
@@ -783,7 +783,7 @@
               ],
               "id": "009"
             },
-            "Z sukcesem w teście Inteligencji ({@skill Arcana}) {@dc 12}, Purple słyszała legendę o tajnym stowarzyszeniu czarodziejów i likantropów, którzy przysięgli bronić magii Harmonii przed wszelkiego rodzaju wrogami. Po nieudanym teście Purple wie tylko, że stowarzyszenie jest tajnym stowarzyszeniem, którego celem jest dobro Harmonii.",
+            "Przy udanym teście Inteligencji ({@skill Arcana}) {@dc 12}, Purple słyszała legendę o tajnym stowarzyszeniu czarodziejów i likantropów, którzy przysięgli bronić magii Harmonii przed wszelkiego rodzaju wrogami. Po nieudanym teście Purple wie tylko, że stowarzyszenie jest tajnym stowarzyszeniem, którego celem jest dobro Harmonii.",
             "Pan Honeycutt wyjaśnia, że musi znaleźć Fioletowy Klejnot, magiczny kamień, który jego zdaniem może pomóc Towarzystwu Strażników Wiedzy w znalezieniu przyczyny utraty kolorów. Przybył do Purple, aby poprosić ich o pomoc w rozwikłaniu zagadki. Honeycutt sięga do swojej skórzanej torby i wyciąga kawałek wypolerowanego bursztynu z wyrytymi runami. Pan Honeycutt mówi, że ten kawałek bursztynu jest kluczem do znalezienia Fioletowego Klejnotu, ale nikt w Towarzystwie Lorekeeperów nie wie, jak go rozszyfrować. Jeśli Fioletowy pomoże rozszyfrować bursztynowy kamień i odzyskać Fioletowy Klejnot, Strażnicy Wiedzy i cała Harmonia będą na zawsze jego dłużnikami. Pan Honeycutt jest również skłonny dorzucić za kłopot sakiewkę zawierającą 25 sztuk złota.",
             "Pan Honeycutt prosi Fioletowego, aby zostawił dla niego notatkę w tawernie, gdy znajdą Klejnot, a on spotka się z nimi pod pomnikiem Filomeny Mądrej w ciągu godziny.",
             {
@@ -803,7 +803,7 @@
           "name": "Odszyfrowanie Run",
           "page": 4,
           "entries": [
-            "Podczas studiów Purple natknął się na kilka ksiąg zawierających takie runy. Z dwoma udanymi test Inteligencji ({@skill Arcana}) {@dc 14}, Purple może znaleźć książki w bibliotece Prism Academy. Jeśli Fioletowy poprosi o pomoc bibliotekarza, przeprowadza kontrolę z przewagą. Po dwóch niepowodzeniach Fioletowy nadal znajduje książki, ale udaje mu się narobić hałasu lub w inny sposób wywołać dezaprobujący wzrok bibliotekarza.",
+            "Podczas studiów Purple natknął się na kilka ksiąg zawierających takie runy. Z dwoma udanymi test Inteligencji ({@skill Arcana}) {@dc 14}, Purple może znaleźć książki w bibliotece Prism Academy. Jeśli Fioletowy poprosi o pomoc bibliotekarza, przeprowadza test z przewagą. Po dwóch niepowodzeniach Fioletowy nadal znajduje książki, ale udaje mu się narobić hałasu lub w inny sposób wywołać dezaprobujący wzrok bibliotekarza.",
             "Po przetłumaczeniu runy na bursztynie mówią dwie rzeczy. Jedna to ciąg liczb: 12, 2, 6, 9, 24 i 36. Pozostałe runy to wiersz:",
             {
               "type": "insetReadaloud",
@@ -852,7 +852,7 @@
           ],
           "id": "009"
         },
-        "Z sukcesem w teście Inteligencji ({@skill Arcana}) {@dc 12}, Purple słyszała legendę o tajnym stowarzyszeniu czarodziejów i likantropów, którzy przysięgli bronić magii Harmonii przed wszelkiego rodzaju wrogami. Po nieudanym teście Purple wie tylko, że stowarzyszenie jest tajnym stowarzyszeniem, którego celem jest dobro Harmonii.",
+        "Przy udanym teście Inteligencji ({@skill Arcana}) {@dc 12}, Purple słyszała legendę o tajnym stowarzyszeniu czarodziejów i likantropów, którzy przysięgli bronić magii Harmonii przed wszelkiego rodzaju wrogami. Po nieudanym teście Purple wie tylko, że stowarzyszenie jest tajnym stowarzyszeniem, którego celem jest dobro Harmonii.",
         "Pan Honeycutt wyjaśnia, że musi znaleźć Fioletowy Klejnot, magiczny kamień, który jego zdaniem może pomóc Towarzystwu Strażników Wiedzy w znalezieniu przyczyny utraty kolorów. Przybył do Purple, aby poprosić ich o pomoc w rozwikłaniu zagadki. Honeycutt sięga do swojej skórzanej torby i wyciąga kawałek wypolerowanego bursztynu z wyrytymi runami. Pan Honeycutt mówi, że ten kawałek bursztynu jest kluczem do znalezienia Fioletowego Klejnotu, ale nikt w Towarzystwie Lorekeeperów nie wie, jak go rozszyfrować. Jeśli Fioletowy pomoże rozszyfrować bursztynowy kamień i odzyskać Fioletowy Klejnot, Strażnicy Wiedzy i cała Harmonia będą na zawsze jego dłużnikami. Pan Honeycutt jest również skłonny dorzucić za kłopot sakiewkę zawierającą 25 sztuk złota.",
         "Pan Honeycutt prosi Fioletowego, aby zostawił dla niego notatkę w tawernie, gdy znajdą Klejnot, a on spotka się z nimi pod pomnikiem Filomeny Mądrej w ciągu godziny.",
         {
@@ -881,7 +881,7 @@
       "name": "Odszyfrowanie Run",
       "page": 4,
       "entries": [
-        "Podczas studiów Purple natknął się na kilka ksiąg zawierających takie runy. Z dwoma udanymi test Inteligencji ({@skill Arcana}) {@dc 14}, Purple może znaleźć książki w bibliotece Prism Academy. Jeśli Fioletowy poprosi o pomoc bibliotekarza, przeprowadza kontrolę z przewagą. Po dwóch niepowodzeniach Fioletowy nadal znajduje książki, ale udaje mu się narobić hałasu lub w inny sposób wywołać dezaprobujący wzrok bibliotekarza.",
+        "Podczas studiów Purple natknął się na kilka ksiąg zawierających takie runy. Z dwoma udanymi test Inteligencji ({@skill Arcana}) {@dc 14}, Purple może znaleźć książki w bibliotece Prism Academy. Jeśli Fioletowy poprosi o pomoc bibliotekarza, przeprowadza test z przewagą. Po dwóch niepowodzeniach Fioletowy nadal znajduje książki, ale udaje mu się narobić hałasu lub w inny sposób wywołać dezaprobujący wzrok bibliotekarza.",
         "Po przetłumaczeniu runy na bursztynie mówią dwie rzeczy. Jedna to ciąg liczb: 12, 2, 6, 9, 24 i 36. Pozostałe runy to wiersz:",
         {
           "type": "insetReadaloud",
@@ -1160,7 +1160,7 @@
               ]
             }
           ],
-          "imageType": "mapa",
+          "imageType": "map",
           "grid": {
             "type": "square",
             "size": 70,
@@ -1273,7 +1273,7 @@
                   "entries": [
                     "Jeśli bursztynowy kamień runiczny zostanie użyty do oświetlenia światłem słonecznym czaszki wyrzeźbionej na grobowcu, czaszka zaświeci, stanie się trójwymiarowa i unosi się przed Fioletem.",
                     "Runy wyryte na bursztynowym kamieniu (patrz \"Rozszyfrowanie run\" powyżej) nakazują Fioletowemu uklęknąć i pochylić głowę po obróceniu czaszki na bok. Spowoduje to wystrzelenie błyskawicy nad głową Fioletowego, otwierając sekretne drzwi do obszaru H3.",
-                    "Jeśli Fioletowy klęczy i odwraca czaszkę, ale nie pochyla głowy, błyskawica leci w stronę Fioletowego linią o długości 100 stóp i szerokości 5 stóp. Każde stworzenie w linii musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 35 ({@damage 10d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie."
+                    "Jeśli Fioletowy klęczy i odwraca czaszkę, ale nie pochyla głowy, błyskawica leci w stronę Fioletowego linią o długości 100 stóp i szerokości 5 stóp. Każde stworzenie w linii musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 35 ({@damage 10d6}) obrażenia od pioruna przy nieudanym rzucie obronnym lub o połowę mniejsze przy udanym rzucie obronnym."
                   ],
                   "id": "019"
                 },
@@ -1491,7 +1491,7 @@
               "entries": [
                 "Jeśli bursztynowy kamień runiczny zostanie użyty do oświetlenia światłem słonecznym czaszki wyrzeźbionej na grobowcu, czaszka zaświeci, stanie się trójwymiarowa i unosi się przed Fioletem.",
                 "Runy wyryte na bursztynowym kamieniu (patrz \"Rozszyfrowanie run\" powyżej) nakazują Fioletowemu uklęknąć i pochylić głowę po obróceniu czaszki na bok. Spowoduje to wystrzelenie błyskawicy nad głową Fioletowego, otwierając sekretne drzwi do obszaru H3.",
-                "Jeśli Fioletowy klęczy i odwraca czaszkę, ale nie pochyla głowy, błyskawica leci w stronę Fioletowego linią o długości 100 stóp i szerokości 5 stóp. Każde stworzenie w linii musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 35 ({@damage 10d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie."
+                "Jeśli Fioletowy klęczy i odwraca czaszkę, ale nie pochyla głowy, błyskawica leci w stronę Fioletowego linią o długości 100 stóp i szerokości 5 stóp. Każde stworzenie w linii musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 35 ({@damage 10d6}) obrażenia od pioruna przy nieudanym rzucie obronnym lub o połowę mniejsze przy udanym rzucie obronnym."
               ],
               "id": "019"
             },
@@ -1613,7 +1613,7 @@
           "entries": [
             "Jeśli bursztynowy kamień runiczny zostanie użyty do oświetlenia światłem słonecznym czaszki wyrzeźbionej na grobowcu, czaszka zaświeci, stanie się trójwymiarowa i unosi się przed Fioletem.",
             "Runy wyryte na bursztynowym kamieniu (patrz \"Rozszyfrowanie run\" powyżej) nakazują Fioletowemu uklęknąć i pochylić głowę po obróceniu czaszki na bok. Spowoduje to wystrzelenie błyskawicy nad głową Fioletowego, otwierając sekretne drzwi do obszaru H3.",
-            "Jeśli Fioletowy klęczy i odwraca czaszkę, ale nie pochyla głowy, błyskawica leci w stronę Fioletowego linią o długości 100 stóp i szerokości 5 stóp. Każde stworzenie w linii musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 35 ({@damage 10d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie."
+            "Jeśli Fioletowy klęczy i odwraca czaszkę, ale nie pochyla głowy, błyskawica leci w stronę Fioletowego linią o długości 100 stóp i szerokości 5 stóp. Każde stworzenie w linii musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 35 ({@damage 10d6}) obrażenia od pioruna przy nieudanym rzucie obronnym lub o połowę mniejsze przy udanym rzucie obronnym."
           ],
           "id": "019"
         },
@@ -1637,7 +1637,7 @@
       "entries": [
         "Jeśli bursztynowy kamień runiczny zostanie użyty do oświetlenia światłem słonecznym czaszki wyrzeźbionej na grobowcu, czaszka zaświeci, stanie się trójwymiarowa i unosi się przed Fioletem.",
         "Runy wyryte na bursztynowym kamieniu (patrz \"Rozszyfrowanie run\" powyżej) nakazują Fioletowemu uklęknąć i pochylić głowę po obróceniu czaszki na bok. Spowoduje to wystrzelenie błyskawicy nad głową Fioletowego, otwierając sekretne drzwi do obszaru H3.",
-        "Jeśli Fioletowy klęczy i odwraca czaszkę, ale nie pochyla głowy, błyskawica leci w stronę Fioletowego linią o długości 100 stóp i szerokości 5 stóp. Każde stworzenie w linii musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 35 ({@damage 10d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie."
+        "Jeśli Fioletowy klęczy i odwraca czaszkę, ale nie pochyla głowy, błyskawica leci w stronę Fioletowego linią o długości 100 stóp i szerokości 5 stóp. Każde stworzenie w linii musi wykonać rzut obronny na Zręczność {@dc 17}, biorąc 35 ({@damage 10d6}) obrażenia od pioruna przy nieudanym rzucie obronnym lub o połowę mniejsze przy udanym rzucie obronnym."
       ],
       "id": "019"
     },
@@ -1817,7 +1817,7 @@
                         },
                         {
                           "type": "item",
-                          "name": "Dodatkowy rozwój",
+                          "name": "Dodatkowe Opracowanie",
                           "entries": [
                             "Billa Benhama"
                           ]
@@ -1998,7 +1998,7 @@
                     },
                     {
                       "type": "item",
-                      "name": "Dodatkowy rozwój",
+                      "name": "Dodatkowe Opracowanie",
                       "entries": [
                         "Billa Benhama"
                       ]

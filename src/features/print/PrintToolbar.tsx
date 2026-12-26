@@ -25,8 +25,8 @@ export function PrintToolbar({
     <div className="flex flex-col gap-3 print:hidden">
       <div className="flex flex-wrap items-end gap-3">
         {backTo && (
-          <Link to={backTo} className={buttonClass({ size: 'sm' })}>
-            <ArrowLeft aria-hidden className="h-4 w-4" />
+          <Link to={backTo} className={buttonClass()}>
+            <ArrowLeft size={16} aria-hidden="true" />
             {t('print.back')}
           </Link>
         )}
@@ -59,7 +59,7 @@ export function PrintToolbar({
           disabled={!canPrint}
           onClick={() => void printWhenReady()}
         >
-          <Printer aria-hidden className="h-4 w-4" />
+          <Printer size={16} aria-hidden="true" />
           {t('print.print')}
         </Button>
       </div>

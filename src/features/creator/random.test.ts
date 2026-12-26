@@ -4,7 +4,8 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { generatedItems } from '@/features/spellbook/testCatalog';
 import type { NameSet } from '@/features/generators/names';
 import { loadCreatorData, type CreatorData } from './data';
-import { emptyDraft, warnings, type CreatorDraft } from './model';
+import { isCoreSource } from './coreOptions';
+import { emptyDraft, finalScores, warnings, type CreatorDraft } from './model';
 import { randomDraft, randomName } from './random';
 import { resolve } from './resolve';
 
@@ -39,6 +40,22 @@ beforeAll(async () => {
 });
 
 describe('random characters', () => {
+  it('gives an Eldritch Knight a good casting ability', () => {
+    let checked = 0;
+    for (let seed = 1; seed <= 80; seed++) {
+      const draft = randomDraft(data, {
+        rng: seeded(seed),
+        level: 5,
+        visible: () => true,
+        classId: 'fighter',
+      });
+      if (!draft.subclass.startsWith('Eldritch Knight')) continue;
+      checked++;
+      expect(finalScores(draft, []).int, `seed ${seed}`).toBeGreaterThanOrEqual(12);
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+
   it('builds complete drafts without duplicate choices at any level', () => {
     for (let seed = 1; seed <= 60; seed++) {
       const level = seed % 3 === 0 ? 5 : 1;
@@ -50,7 +67,14 @@ describe('random characters', () => {
         `seed ${seed}`,
       ).toEqual([]);
       expect(draft).toMatchObject({ level, step: 'details', method: 'array' });
-      if (level >= 3) expect(draft.subclass, `seed ${seed}`).not.toBe('');
+      const cls = data.classes.find((pair) => pair.id === draft.classId)!;
+      if (level >= 3)
+        expect(['XPHB', cls.en.source], `seed ${seed}`).toContain(
+          draft.subclass.split('|')[1],
+        );
+      const kits = data.builder.classes[draft.classId]!.equipment;
+      const kit = kits.find((option) => option.key === draft.classEquipment);
+      if (kits.length) expect(kit!.items.length, `seed ${seed}`).toBeGreaterThan(0);
     }
   });
 
@@ -60,6 +84,57 @@ describe('random characters', () => {
       const draft = randomDraft(data, { rng: seeded(seed), level, visible: () => true });
       expect(resolve(data, { ...draft, name: 'Ash' }).issues, `seed ${seed}`).toEqual([]);
       expect(draft.improvements!.length, `seed ${seed}`).toBeGreaterThan(0);
+    }
+  });
+
+  it('picks class tools, a later skill, a strike, and arcana', () => {
+    const one = (id: string, level: number) => {
+      const only = { ...data, classes: data.classes.filter((pair) => pair.id === id) };
+      const draft = randomDraft(only, { rng: seeded(5), level, visible: () => true });
+      expect(resolve(only, { ...draft, name: 'Ash' }).issues).toEqual([]);
+      return draft;
+    };
+    expect(one('bard', 1).classTools).toHaveLength(3);
+    expect(one('barbarian', 3).bonusSkills).toHaveLength(1);
+    expect(one('druid', 7).strike).not.toBe('');
+    expect(one('warlock', 17).arcana!.filter(Boolean)).toHaveLength(4);
+  });
+
+  it('takes spells and options only from the core books and the class book', () => {
+    const allowed = (source: string, own: string) =>
+      isCoreSource(source) || source === own;
+    for (let seed = 1; seed <= 30; seed++) {
+      const draft = randomDraft(data, {
+        rng: seeded(seed),
+        level: 5,
+        visible: () => true,
+      });
+      const own = data.classes.find((pair) => pair.id === draft.classId)!.en.source;
+      const spells = new Map(data.spells.map((entry) => [entry.id, entry.source]));
+      for (const id of [...draft.cantrips, ...draft.spells])
+        expect(allowed(spells.get(id)!, own), `seed ${seed}: ${id}`).toBe(true);
+      for (const id of draft.invocations ?? []) {
+        const option = data.options.find((pair) => pair.id === id)!;
+        expect(allowed(option.en.source, own), `seed ${seed}: ${id}`).toBe(true);
+      }
+    }
+  });
+
+  it('casts species and feat spells with the best of the allowed abilities', () => {
+    const elf = { ...data, species: data.species.filter((pair) => pair.id === 'elf') };
+    for (let seed = 1; seed <= 12; seed++) {
+      const draft = randomDraft(elf, {
+        rng: seeded(seed),
+        level: 1,
+        visible: () => true,
+      });
+      const scores = finalScores(draft, resolve(elf, draft).bonusAbilities);
+      const best = Math.max(
+        ...(['int', 'wis', 'cha'] as const).map((key) => scores[key]!),
+      );
+      for (const ability of Object.values(draft.spellAbilities!))
+        expect(scores[ability], `seed ${seed}`).toBe(best);
+      expect(draft.spellAbilities!.species, `seed ${seed}`).toBeTruthy();
     }
   });
 
@@ -188,6 +263,7 @@ describe('random characters', () => {
         id: 'name-elf-xge',
         name: 'Elf',
         surname: 1,
+        surnames: [1],
         tables: [
           { option: 'Adult', rows: [{ min: 1, max: 1, result: 'Ara' }] },
           { option: 'Family', rows: [{ min: 1, max: 1, result: 'Galanodel' }] },
@@ -197,9 +273,10 @@ describe('random characters', () => {
         id: 'name-orc-x',
         name: 'Orc',
         surname: -1,
+        surnames: [],
         tables: [{ option: 'Any', rows: [{ min: 1, max: 1, result: 'Grom' }] }],
       },
-      { id: 'name-only-family', name: 'Odd', surname: 0, tables: [] },
+      { id: 'name-only-family', name: 'Odd', surname: 0, surnames: [], tables: [] },
     ];
     expect(randomName(sets, 'Elf', () => 0)).toBe('Ara Galanodel');
     expect(randomName(sets, 'Goliath', () => 0.5)).toBe('Grom');
@@ -272,5 +349,48 @@ describe('creator warnings', () => {
         () => false,
       ),
     ).toEqual([]);
+  });
+
+  it('does not spend picks on spells that the class or subclass grants', () => {
+    for (const id of ['paladin', 'druid', 'cleric', 'wizard']) {
+      const only = { ...data, classes: data.classes.filter((pair) => pair.id === id) };
+      for (let seed = 1; seed <= 12; seed++) {
+        const draft = randomDraft(only, {
+          rng: seeded(seed),
+          level: 5,
+          visible: () => true,
+        });
+        const { classSpells, issues } = resolve(only, { ...draft, name: 'Ash' });
+        expect(issues, `${id} ${seed}`).toEqual([]);
+        expect(
+          [...draft.cantrips, ...draft.spells].filter((spell) =>
+            classSpells.includes(spell),
+          ),
+          `${id} ${seed}`,
+        ).toEqual([]);
+      }
+    }
+  });
+
+  it('gives specialist Wizards spells of their school', () => {
+    const only = {
+      ...data,
+      classes: data.classes.filter((pair) => pair.id === 'wizard'),
+    };
+    const schools = new Map(data.spells.map((spell) => [spell.id, spell.school]));
+    const counts = new Set<number>();
+    for (let seed = 1; seed <= 25; seed++) {
+      const draft = randomDraft(only, {
+        rng: seeded(seed),
+        level: 5,
+        visible: () => true,
+      });
+      const picks = draft.schoolSpells!;
+      counts.add(picks.length);
+      expect(new Set(picks.map((id) => schools.get(id))).size).toBeLessThan(2);
+      const own = [...draft.spells, ...(draft.bookSpells ?? [])];
+      expect(picks.filter((id) => own.includes(id))).toEqual([]);
+    }
+    expect([...counts]).toEqual([3]);
   });
 });

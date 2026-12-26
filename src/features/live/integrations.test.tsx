@@ -42,9 +42,7 @@ describe('live characters in DM tools', () => {
         <PartyWidget />
       </MemoryRouter>,
     );
-    expect(screen.getByRole('rowheader')).toHaveTextContent(
-      'character.unnamedlive.badge',
-    );
+    expect(screen.getByRole('listitem')).toHaveTextContent('character.unnamedlive.badge');
     unmount();
 
     useCharacterStore.setState({ characters: { local }, order: ['local'] });
@@ -54,7 +52,7 @@ describe('live characters in DM tools', () => {
         <PartyWidget />
       </MemoryRouter>,
     );
-    const rows = screen.getAllByRole('rowheader');
+    const rows = screen.getAllByRole('listitem');
     expect(rows).toHaveLength(2);
     expect(screen.getByRole('link', { name: 'Local' })).toBeVisible();
     expect(rows[1]).toHaveTextContent('Remotelive.badge');
@@ -65,7 +63,13 @@ describe('live characters in DM tools', () => {
     live(remote, local);
     render(
       <MemoryRouter>
-        <CharacterPicker onAdd={() => true} onClose={() => undefined} blocked={false} />
+        <CharacterPicker
+          onAddParty={() => true}
+          tracked={new Set()}
+          onAdd={() => true}
+          onClose={() => undefined}
+          blocked={false}
+        />
       </MemoryRouter>,
     );
     expect(screen.getAllByRole('listitem')).toHaveLength(2);

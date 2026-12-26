@@ -135,6 +135,17 @@ export function daysBetween(from: string, to: string): number {
   );
 }
 
+export function repeatedFields(fields: MeetingFields, index: number): MeetingFields {
+  if (index === 0) return fields;
+  const numbered = /^(\D*)(\d+)/.exec(fields.title);
+  return {
+    ...fields,
+    title: numbered ? `${numbered[1]}${Number(numbered[2]) + index}` : fields.title,
+    plan: '',
+    recap: '',
+  };
+}
+
 export function repeatDates(date: string, step: number, count: number): string[] {
   const total = step > 0 ? Math.min(Math.max(1, count), REPEAT_LIMIT) : 1;
   return Array.from({ length: total }, (_, index) => addDays(date, index * step));

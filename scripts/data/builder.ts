@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildBuilderData, type Lookup } from '../../src/data/transform/builder';
+import { resolveCopies } from './copy';
 import { readDataFile, readSourceCommit, resolveInputDir, SOURCE_REPO } from './shared';
 
 const GENERATED = 'src/data/generated';
@@ -27,7 +28,9 @@ export function writeBuilder(inputDir: string, sourceCommit: string): void {
       inputDir,
       'backgrounds.json',
     ).background,
-    races: readDataFile<{ race: Record<string, unknown>[] }>(inputDir, 'races.json').race,
+    races: resolveCopies(
+      readDataFile<{ race: Record<string, unknown>[] }>(inputDir, 'races.json').race,
+    ),
     subraces:
       readDataFile<{ subrace?: Record<string, unknown>[] }>(inputDir, 'races.json')
         .subrace ?? [],

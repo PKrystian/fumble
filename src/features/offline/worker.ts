@@ -154,5 +154,20 @@ export function createOfflineWorker({ caches, fetch, scope }: WorkerEnvironment)
     return file ? listed(request, file) : other(request);
   };
 
-  return { install, activate, handles, handle };
+  const remembered = async (urls: readonly string[]) => {
+    const state = await current();
+    if (!state) return;
+    const root = new URL(scope).pathname.length;
+    await Promise.allSettled(
+      urls
+        .filter((url) => url.startsWith(scope))
+        .map(async (url) => {
+          const { pathname, search } = new URL(url);
+          const file = search ? undefined : state.files.get(pathname.slice(root));
+          if (file) await listed(new Request(url), file);
+        }),
+    );
+  };
+
+  return { install, activate, handles, handle, remembered };
 }

@@ -1,8 +1,10 @@
 import { subclassKey } from '@/features/character/compendiumSync';
+import { canonicalSpellSchool } from '@/features/compendium/filterValues';
 import { ABILITY_KEYS, SKILLS, type AbilityKey } from '@/features/character/model';
-import { onSpellList } from '@/features/spellbook/casting';
+import { castingProfile, onSpellList, savantSchool } from '@/features/spellbook/casting';
 import { rollNames, type NameSet } from '@/features/generators/names';
-import type { CreatorData } from './data';
+import { CORE_SOURCE, coreSubclasses, isCoreSource } from './coreOptions';
+import type { CreatorData, Pair } from './data';
 import {
   classOrders,
   FEAT_SLOTS,
@@ -18,6 +20,8 @@ import {
   featIds,
   finalScores,
   languageRules,
+  normalSpellLevel,
+  proficientSkills,
   speciesTools,
   emptyDraft,
   englishName,
@@ -30,7 +34,7 @@ import {
 } from './model';
 import { repeatableFeat, resolve } from './resolve';
 import type { ClassEntry } from '@/data/compendium/types';
-import type { EquipmentChoice } from '@/data/transform/builder';
+import type { BuilderEquipment, EquipmentChoice } from '@/data/transform/builder';
 import {
   ASI_FEAT,
   choiceItems,
@@ -45,6 +49,7 @@ import {
   SPELL_SOURCES,
   speciesGrant,
   speciesSpellOptions,
+  strikeOptions,
   type SpellSource,
 } from './choices';
 
@@ -54,6 +59,7 @@ export interface RandomOptions {
   rng: Rng;
   level: number;
   visible: (id: string) => boolean;
+  classId?: string;
 }
 
 function pick<T>(list: readonly T[], rng: Rng): T | undefined {
@@ -74,30 +80,70 @@ function skillsFrom(from: string[] | null, taken: readonly string[]): string[] {
   );
 }
 
-export function randomDraft(data: CreatorData, options: RandomOptions): CreatorDraft {
-  const { rng, level } = options;
+function kits(options: readonly BuilderEquipment[]): readonly BuilderEquipment[] {
+  const packed = options.filter((option) => option.items.length > 0);
+  return packed.length ? packed : options;
+}
+
+function coreOnly(
+  data: CreatorData,
+  classSource: string,
+  visible: RandomOptions['visible'],
+): RandomOptions['visible'] {
+  const hidden = new Set(
+    [...data.spells, ...data.options.map((pair) => pair.en)]
+      .filter(({ source }) => !isCoreSource(source) && source !== classSource)
+      .map((entry) => entry.id),
+  );
+  return (id) => visible(id) && !hidden.has(id);
+}
+
+function bestAbility(
+  abilities: readonly AbilityKey[],
+  scores: Record<AbilityKey, number | null>,
+): AbilityKey {
+  return [...abilities].sort((a, b) => Number(scores[b]) - Number(scores[a]))[0]!;
+}
+
+export function randomDraft(data: CreatorData, request: RandomOptions): CreatorDraft {
+  const { rng, level } = request;
   const draft: CreatorDraft = { ...emptyDraft(), level, step: 'details' };
-  const cls = pick(
-    data.classes.filter((pair) => data.builder.classes[pair.id]),
-    rng,
-  );
+  const cls =
+    data.classes.find((pair) => pair.id === request.classId) ??
+    pick(
+      data.classes.filter(
+        (pair) => data.builder.classes[pair.id] && request.visible(pair.id),
+      ),
+      rng,
+    );
+  const core = <T extends { source: string }>(pairs: Pair<T>[]) => {
+    const own = pairs.filter((pair) => pair.en.source === CORE_SOURCE);
+    return own.length ? own : pairs;
+  };
   const background = pick(
-    data.backgrounds.filter((pair) => data.builder.backgrounds[pair.id]),
+    core(data.backgrounds.filter((pair) => data.builder.backgrounds[pair.id])),
     rng,
   );
-  const species = pick(data.species, rng);
+  const species = pick(core(data.species), rng);
   if (!cls || !background || !species) return draft;
+  const options = {
+    ...request,
+    visible: coreOnly(data, cls.en.source, request.visible),
+  };
   const builderClass = data.builder.classes[cls.id]!;
   const builderBackground = data.builder.backgrounds[background.id]!;
   const builderSpecies = data.builder.species[species.id];
 
   draft.classId = cls.id;
-  const subclass = level >= 3 ? pick(cls.en.subclasses, rng) : undefined;
+  const subclass =
+    level >= 3 ? pick(coreSubclasses(cls.en.subclasses, cls.en.source), rng) : undefined;
   if (subclass) draft.subclass = subclassKey(subclass);
 
   draft.backgroundId = background.id;
+  const castingAbility = castingProfile(cls.en, subclass, level, 0, '2024')?.ability;
   const priorities: AbilityKey[] = [
     ...abilitiesIn(cls.en.primaryAbility),
+    ...(castingAbility ? [castingAbility] : []),
     'con',
     ...ABILITY_KEYS,
   ];
@@ -106,7 +152,7 @@ export function randomDraft(data: CreatorData, options: RandomOptions): CreatorD
   );
   draft.plus2 = plus2!;
   draft.plus1 = plus1!;
-  draft.backgroundEquipment = pick(builderBackground.equipment, rng)?.key ?? '';
+  draft.backgroundEquipment = pick(kits(builderBackground.equipment), rng)?.key ?? '';
 
   draft.speciesId = species.id;
   const own = speciesSizes(species.en.size);
@@ -131,14 +177,21 @@ export function randomDraft(data: CreatorData, options: RandomOptions): CreatorD
         rng,
       )?.id ?? '';
 
-  draft.arrayAssign = suggestedArray(cls.en);
+  draft.arrayAssign = suggestedArray(cls.en, castingAbility);
   if (builderClass.skills)
     draft.classSkills = sample(
       skillsFrom(builderClass.skills.from, [...fromBackground, ...draft.speciesSkills]),
       builderClass.skills.count,
       rng,
     );
-  draft.classEquipment = pick(builderClass.equipment, rng)?.key ?? '';
+  draft.classEquipment = pick(kits(builderClass.equipment), rng)?.key ?? '';
+  const tools = builderClass.tools;
+  if (tools)
+    draft.classTools = sample(
+      tools.kinds.flatMap((kind) => choiceItems(kind, [...data.items.values()])),
+      tools.count,
+      rng,
+    ).map((item) => item.id);
 
   const orders = classOrders(cls.en);
   if (orders.length) draft.order = pick(orders, rng)!;
@@ -148,6 +201,7 @@ export function randomDraft(data: CreatorData, options: RandomOptions): CreatorD
   const { profile, subclass: chosen, ...resolved } = resolve(data, draft);
   const taken = new Set([
     ...resolved.speciesSpells,
+    ...resolved.classSpells,
     ...FEAT_SLOTS.flatMap((slot) => resolved.feats[slot]?.fixed ?? []),
   ]);
   const feats = featIds(draft, resolved);
@@ -200,9 +254,18 @@ export function randomDraft(data: CreatorData, options: RandomOptions): CreatorD
       rng,
     );
     draft.spells = sample(
-      list.filter((spell) => spell.level > 0).map((spell) => spell.id),
+      list
+        .filter((spell) => spell.level > 0 && spell.level <= normalSpellLevel(profile))
+        .map((spell) => spell.id),
       preparedLimit(profile),
       rng,
+    );
+    draft.arcana = classChoices(cls.en, level).arcana.map(
+      (arcanum) =>
+        pick(
+          list.filter((spell) => spell.level === arcanum),
+          rng,
+        )?.id ?? '',
     );
     draft.bookSpells = sample(
       list
@@ -211,8 +274,48 @@ export function randomDraft(data: CreatorData, options: RandomOptions): CreatorD
       bookSpellCount(profile),
       rng,
     );
+    const school = savantSchool(chosen);
+    const owned = new Set([...draft.spells, ...draft.bookSpells]);
+    draft.schoolSpells = sample(
+      list
+        .filter(
+          (spell) =>
+            spell.level > 0 &&
+            canonicalSpellSchool(spell.school) === school &&
+            !owned.has(spell.id),
+        )
+        .map((spell) => spell.id),
+      profile.schoolSpells,
+      rng,
+    );
   }
+  fillGains(data, draft, options);
   return draft;
+}
+
+const MAX_GAIN_ROUNDS = 60;
+
+function fillGains(data: CreatorData, draft: CreatorDraft, options: RandomOptions): void {
+  for (let round = 0; round < MAX_GAIN_ROUNDS; round += 1) {
+    const { gains } = resolve(data, draft, {
+      skillName: (id) => id,
+      abilityName: (key) => key,
+      variantName: (name) => name,
+      proficiencies: '',
+      locale: 'en',
+      visible: options.visible,
+    });
+    const open = gains.groups.find((group) => !draft.gainPicks?.[group.key]);
+    if (!open) return;
+    draft.gainPicks = {
+      ...draft.gainPicks,
+      [open.key]: sample(
+        (open.spells ?? open.options).map((entry) => entry.id),
+        open.max,
+        options.rng,
+      ),
+    };
+  }
 }
 
 function fillChoices(
@@ -236,8 +339,8 @@ function fillChoices(
       rng,
     );
   const abilities = grantAbilities(grant);
+  const speciesAbilities = abilities.length > 1 ? abilities : [];
   const spellAbilities: CreatorDraft['spellAbilities'] = {};
-  if (abilities.length > 1) spellAbilities.species = pick(abilities, rng)!;
   const toolPicks: CreatorDraft['toolPicks'] = {};
   const speciesTool = speciesTools(state);
   if (speciesTool) toolPicks.species = itemPick(speciesTool) ?? '';
@@ -299,6 +402,17 @@ function fillChoices(
     invocations.push(next);
   }
   draft.invocations = invocations;
+  if (rules.skills)
+    draft.bonusSkills = sample(
+      skillsFrom(
+        state.builderClass?.skills?.from ?? null,
+        proficientSkills(draft, state),
+      ),
+      rules.skills,
+      rng,
+    );
+  if (rules.strike)
+    draft.strike = pick(strikeOptions(cls, undefined, rules.strike), rng)?.id ?? '';
   draft.metamagic = sample(
     optionList(optionEntries, 'Metamagic', draft.level, data.builder, []).map(
       (entry) => entry.id,
@@ -308,12 +422,11 @@ function fillChoices(
   );
 
   state = resolve(data, draft);
+  const scores = finalScores(draft, state.bonusAbilities);
+  if (speciesAbilities.length)
+    spellAbilities.species = bestAbility(speciesAbilities, scores);
   const ids = featIds(draft, state);
-  const known = new Set([
-    ...state.builderBackground!.skills,
-    ...draft.classSkills,
-    ...draft.speciesSkills,
-  ]);
+  const known = new Set(proficientSkills(draft, state));
   const featPicks: CreatorDraft['featPicks'] = {};
   for (const slot of FEAT_SLOTS) {
     const id = ids[slot];
@@ -334,7 +447,7 @@ function fillChoices(
       (SPELL_SOURCES as readonly string[]).includes(slot) &&
       featCastingChoice(state.featPairs[slot]?.en)
     )
-      spellAbilities[slot as SpellSource] = pick(SPELL_ABILITIES, rng)!;
+      spellAbilities[slot as SpellSource] = bestAbility(SPELL_ABILITIES, scores);
   }
   draft.featPicks = featPicks;
   draft.spellAbilities = spellAbilities;

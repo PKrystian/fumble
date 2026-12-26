@@ -7,13 +7,13 @@ import {
   Send,
   UserRound,
   X,
+  Plus,
 } from 'lucide-react';
 import { useSessionStore } from '@/features/session-log/store';
 import { getCategory } from '@/features/compendium/categories';
 import { useCategoryItems } from '@/features/compendium/useCategoryItems';
 import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
-import { sourceRank } from '@/data/compendium/sources';
-import type { ClassSubclass } from '@/data/compendium/types';
+import { useContentFilter } from '@/features/campaign/store';
 import { ImageCropperModal } from '@/features/ui/ImageCropperModal';
 import { useLightbox } from '@/features/ui/lightboxStore';
 import { Button, IconButton, Select } from '@/features/ui/primitives';
@@ -23,26 +23,26 @@ import { useT } from '@/i18n/useT';
 import {
   ABILITY_KEYS,
   LIMITS,
-  MAX_SPELL_LEVEL,
   SKILLS,
   classLevel,
   multiclassLevels,
-  uid,
   type Character,
   type ClassLevel,
   type SyncedField,
   abilityCheckBonus,
   armorClassBreakdown,
   formatModifier,
-  getSpellSlot,
   initiativeBonus,
   passiveScore,
   proficiencyBonus,
   savingThrowBonus,
   skillBonus,
-  spellAttackBonus,
-  spellSaveDc,
+  slotPools,
+  abilityBonusItems,
+  abilityScore,
+  castingSources,
 } from './model';
+import { situationNotes, walkingSpeed } from './situations';
 import { NumberField, Panel, TextField } from './fields';
 import { CompendiumSelectField } from './CompendiumPicker';
 import {
@@ -51,6 +51,7 @@ import {
   useClassEntry,
   useClassEntryPair,
 } from './compendiumSync';
+import { subclassChoices } from './subclassChoices';
 import { meetsRequirement, multiclassRequirement } from './multiclass';
 import { markManual, restoreSyncedField, useSyncedComputed } from './sync';
 import { useSheetRoll } from './rolls';
@@ -62,6 +63,12 @@ export type UpdateCharacter = (patch: Partial<Character>) => void;
 export interface SectionProps {
   character: Character;
   update: UpdateCharacter;
+}
+
+function isExtraClass(item: { id?: string; source?: string }): boolean {
+  return (
+    Boolean(item.id?.endsWith('-sidekick')) || Boolean(item.source?.startsWith('UA'))
+  );
 }
 
 function ClassSelect({
@@ -84,6 +91,8 @@ function ClassSelect({
       .filter((item) => !item.hidden)
       .sort((a, b) => collator.compare(a.name, b.name));
   }, [items, locale]);
+  const regular = options.filter((item) => !isExtraClass(item));
+  const extra = options.filter(isExtraClass);
 
   return (
     <div className="flex min-w-0 flex-col gap-1 text-sm">
@@ -96,11 +105,20 @@ function ClassSelect({
         onChange={(event) => onChange(event.target.value)}
       >
         <option value="">{t('character.sheet.fields.noneSelected')}</option>
-        {options.map((item) => (
+        {regular.map((item) => (
           <option key={item.id} value={item.id}>
             {item.name}
           </option>
         ))}
+        {extra.length > 0 && (
+          <optgroup label={t('character.sheet.fields.extraClasses')}>
+            {extra.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.name}
+              </option>
+            ))}
+          </optgroup>
+        )}
       </Select>
     </div>
   );
@@ -118,19 +136,17 @@ function SubclassSelect({
   onChange: (value: string) => void;
 }) {
   const { t, locale } = useT();
-  const cls = useClassEntry(className);
+  const pair = useClassEntryPair(className);
+  const cls = pair.localized;
   const visible = useFumbleVisible();
-  const selected = findSubclass(cls, value);
-  const byName = new Map<string, ClassSubclass>();
-  for (const sub of cls?.subclasses ?? []) {
-    if (sub !== selected && !visible(sub.id)) continue;
-    const current = byName.get(sub.name);
-    if (!current || sourceRank(sub.source) > sourceRank(current.source)) {
-      byName.set(sub.name, sub);
-    }
-  }
+  const { mode } = useContentFilter();
   const collator = new Intl.Collator(locale);
-  const options = [...byName.values()].sort((a, b) => collator.compare(a.name, b.name));
+  const selected = findSubclass(cls, value);
+  const options = subclassChoices(cls, pair.english, {
+    mode,
+    selected,
+    allowed: (subclass) => visible(subclass.id),
+  }).sort((a, b) => collator.compare(a.label, b.label));
 
   return (
     <div className="flex min-w-0 flex-col gap-1 text-sm">
@@ -145,8 +161,8 @@ function SubclassSelect({
       >
         <option value="">{t('character.sheet.fields.noneSelected')}</option>
         {options.map((item) => (
-          <option key={subclassKey(item)} value={subclassKey(item)}>
-            {item.name}
+          <option key={item.key} value={item.key}>
+            {item.label}
           </option>
         ))}
       </Select>
@@ -154,7 +170,11 @@ function SubclassSelect({
   );
 }
 
-function MulticlassFields({ character, update }: SectionProps) {
+function MulticlassFields({
+  character,
+  update,
+  onAddClass,
+}: SectionProps & { onAddClass: () => void }) {
   const { t } = useT();
   const primary = classLevel(character);
   const total = character.level;
@@ -171,9 +191,9 @@ function MulticlassFields({ character, update }: SectionProps) {
   return (
     <div className="flex flex-col gap-3 border-t border-ink-800 pt-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="text-sm font-semibold text-ink-100">
+        <h2 className="text-sm font-semibold text-ink-100">
           {t('character.multiclass.title')}
-        </h3>
+        </h2>
         {character.multiclass.length > 0 && (
           <p className="text-sm text-ink-300">
             {t('character.multiclass.total', { level: total })}
@@ -186,7 +206,7 @@ function MulticlassFields({ character, update }: SectionProps) {
       {character.multiclass.map((entry, index) => (
         <div
           key={entry.id}
-          className="grid grid-cols-1 items-end gap-3 min-[380px]:grid-cols-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_7rem_auto]"
+          className="grid grid-cols-1 items-end gap-3 xs:grid-cols-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_7rem_auto]"
         >
           <ClassSelect
             id={`multiclass-${entry.id}`}
@@ -223,14 +243,9 @@ function MulticlassFields({ character, update }: SectionProps) {
         size="sm"
         className="self-start"
         disabled={!character.className || room < 1}
-        onClick={() =>
-          setRows([
-            ...character.multiclass,
-            { id: uid(), className: '', subclass: '', level: 1 },
-          ])
-        }
+        onClick={onAddClass}
       >
-        {t('character.multiclass.add')}
+        <Plus size={16} aria-hidden="true" /> {t('character.multiclass.add')}
       </Button>
     </div>
   );
@@ -261,7 +276,7 @@ function MulticlassRequirement({
   });
   if (!missing.length) return null;
   return (
-    <p className="text-xs text-amber-200 min-[380px]:col-span-2 sm:col-span-4">
+    <p className="text-xs text-amber-200 xs:col-span-2 sm:col-span-4">
       {missing.map((item) => t('character.multiclass.requirement', item)).join(' ')}
     </p>
   );
@@ -326,7 +341,7 @@ function PortraitField({ character, update }: SectionProps) {
             size="sm"
             className="absolute -right-3 -top-3"
           >
-            <X size={14} aria-hidden="true" />
+            <X size={16} aria-hidden="true" />
           </IconButton>
           <IconButton
             label={t('character.sheet.changePortrait')}
@@ -335,7 +350,7 @@ function PortraitField({ character, update }: SectionProps) {
             size="sm"
             className="absolute -bottom-3 -right-3"
           >
-            <ImageUp size={14} aria-hidden="true" />
+            <ImageUp size={16} aria-hidden="true" />
           </IconButton>
         </>
       )}
@@ -356,7 +371,11 @@ function PortraitField({ character, update }: SectionProps) {
   );
 }
 
-export function IdentityHeader({ character, update }: SectionProps) {
+export function IdentityHeader({
+  character,
+  update,
+  onAddClass,
+}: SectionProps & { onAddClass: () => void }) {
   const { t } = useT();
   const wide = useWideLayout();
   const [open, setOpen] = useState(!character.className);
@@ -398,8 +417,8 @@ export function IdentityHeader({ character, update }: SectionProps) {
       )}
       <PortraitField character={character} update={update} />
       <div className="flex min-w-0 flex-1 flex-col gap-3">
-        <div className="grid min-w-0 grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:grid-cols-3 xl:grid-cols-6">
-          <div className="min-[380px]:col-span-2 sm:col-span-3 xl:col-span-2">
+        <div className="grid min-w-0 grid-cols-[repeat(auto-fit,minmax(min(100%,11.5rem),1fr))] gap-3">
+          <div className="col-span-full lg:col-span-2">
             <TextField
               label={t('character.sheet.fields.name')}
               value={character.name}
@@ -444,7 +463,7 @@ export function IdentityHeader({ character, update }: SectionProps) {
             placeholder={t('character.sheet.fields.searchBackgrounds')}
           />
         </div>
-        <MulticlassFields character={character} update={update} />
+        <MulticlassFields character={character} update={update} onAddClass={onAddClass} />
       </div>
     </section>
   );
@@ -461,11 +480,10 @@ export function RestoreSyncButton({
   return (
     <Button
       size="sm"
-      variant="ghost"
       className="self-start"
       onClick={() => update(restoreSyncedField(character, computed, field))}
     >
-      <RotateCcw size={14} aria-hidden="true" />
+      <RotateCcw size={16} aria-hidden="true" />
       {t(`character.sheet.sync.restore.${field}`)}
     </Button>
   );
@@ -530,11 +548,10 @@ function ArmorClassField({ character, update }: SectionProps) {
       {breakdown.manual && (
         <Button
           size="sm"
-          variant="ghost"
           className="self-start"
           onClick={() => update({ acOverride: null })}
         >
-          <RotateCcw size={14} aria-hidden="true" />
+          <RotateCcw size={16} aria-hidden="true" />
           {t('character.sheet.fields.acAuto')}
         </Button>
       )}
@@ -547,10 +564,11 @@ export function AbilityScoresPanel({ character, update }: SectionProps) {
   const { rollCheck } = useSheetRoll(character, t('character.unnamed'));
   return (
     <Panel title={t('character.sheet.panels.abilityScores')}>
-      <div className="grid grid-cols-2 gap-2 min-[380px]:grid-cols-3 sm:grid-cols-6 lg:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,6rem),1fr))] gap-2">
         {ABILITY_KEYS.map((key) => {
           const mod = abilityCheckBonus(character, key);
           const name = t(`character.sheet.abilities.${key}`);
+          const score = abilityScore(character, key);
           return (
             <div key={key} className="stat-tile gap-1">
               <span className="stat-tile-label" aria-hidden="true">
@@ -579,6 +597,16 @@ export function AbilityScoresPanel({ character, update }: SectionProps) {
                   update({ abilities: { ...character.abilities, [key]: value } })
                 }
               />
+              {score !== character.abilities[key] && (
+                <span className="text-xs text-ink-300 [overflow-wrap:anywhere]">
+                  {t('character.sheet.raisedScore', {
+                    score,
+                    sources: abilityBonusItems(character, key)
+                      .map((item) => item.name)
+                      .join(', '),
+                  })}
+                </span>
+              )}
             </div>
           );
         })}
@@ -714,6 +742,7 @@ export function SkillsPanel({ character, update }: SectionProps) {
                         rollCheck(skillName, bonus, {
                           target: 'check',
                           ability: skill.ability,
+                          skill: skill.id,
                         })
                       }
                     />
@@ -739,6 +768,25 @@ function StatBox({ label, value }: { label: string; value: string }) {
   );
 }
 
+function SituationNotes({ character }: { character: Character }) {
+  const { t } = useT();
+  const notes = situationNotes(character);
+  const speed = walkingSpeed(character);
+  if (!notes.length && speed === character.speed.walk) return null;
+  return (
+    <ul className="flex flex-col gap-1 text-xs text-ink-300">
+      {speed !== character.speed.walk && (
+        <li>{t('character.sheet.situations.speed', { speed })}</li>
+      )}
+      {notes.map((note) => (
+        <li key={`${note.key}-${'name' in note ? note.name : ''}`}>
+          {t(`character.sheet.situations.${note.key}`, { ...note })}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function CombatPanel({ character, update }: SectionProps) {
   const { t } = useT();
   const { rollCheck } = useSheetRoll(character, t('character.unnamed'));
@@ -747,7 +795,7 @@ export function CombatPanel({ character, update }: SectionProps) {
   const speeds = ['walk', 'swim', 'climb', 'fly'] as const;
   return (
     <Panel title={t('character.sheet.panels.combat')}>
-      <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-3">
+      <div className="grid grid-cols-1 gap-2 xs:grid-cols-3">
         <StatBox
           label={t('character.sheet.combat.profBonus')}
           value={formatModifier(proficiencyBonus(character))}
@@ -785,6 +833,7 @@ export function CombatPanel({ character, update }: SectionProps) {
         ))}
       </div>
       <RestoreSyncButton character={character} update={update} field="speed" />
+      <SituationNotes character={character} />
 
       <label className="flex items-center gap-2 text-sm text-ink-200">
         <input
@@ -830,6 +879,7 @@ export function ProficienciesPanel({ character, update }: SectionProps) {
       {fields.map(([field, label]) => (
         <div key={field} className="flex flex-col gap-1">
           <TextField
+            wrap
             label={t(`character.sheet.proficiencies.${label}`)}
             value={character[field]}
             onChange={(value) => updateManual(field, { [field]: value })}
@@ -838,6 +888,7 @@ export function ProficienciesPanel({ character, update }: SectionProps) {
         </div>
       ))}
       <TextField
+        wrap
         label={t('character.sheet.proficiencies.languages')}
         value={character.languages}
         onChange={(languages) => update({ languages })}
@@ -858,13 +909,8 @@ export function SpellcastingPanel({ character }: { character: Character }) {
     );
   }
 
-  const configuredLevels = Array.from(
-    { length: MAX_SPELL_LEVEL },
-    (_, i) => i + 1,
-  ).filter((level) => {
-    const slot = getSpellSlot(character, level);
-    return slot.longRestMax > 0 || slot.shortRestMax > 0;
-  });
+  const pools = slotPools(character);
+  const sources = castingSources(character);
 
   return (
     <Panel title={t('character.sheet.panels.spellcasting')}>
@@ -874,11 +920,16 @@ export function SpellcastingPanel({ character }: { character: Character }) {
             t('character.sheet.spellcasting.ability'),
             t(`character.sheet.abilities.${character.spellcastingAbility}`),
           ],
-          [t('character.sheet.spellcasting.saveDc'), `${spellSaveDc(character)!}`],
-          [
-            t('character.sheet.spellcasting.attack'),
-            formatModifier(spellAttackBonus(character)!),
-          ],
+          ...sources.flatMap(({ name, dc, attack }) => {
+            const suffix = sources.length > 1 ? ` (${name})` : '';
+            return [
+              [`${t('character.sheet.spellcasting.saveDc')}${suffix}`, `${dc}`],
+              [
+                `${t('character.sheet.spellcasting.attack')}${suffix}`,
+                formatModifier(attack),
+              ],
+            ];
+          }),
         ].map(([label, value]) => (
           <div key={label} className="stat-row">
             <dt className="min-w-0 [overflow-wrap:anywhere]">{label}</dt>
@@ -886,27 +937,33 @@ export function SpellcastingPanel({ character }: { character: Character }) {
           </div>
         ))}
       </dl>
-      {configuredLevels.length === 0 ? (
+      {pools.length === 0 ? (
         <p className="text-sm text-ink-400">
           {t('character.sheet.spellcasting.noSlots')}
         </p>
       ) : (
         <ul className="flex flex-col gap-1.5">
-          {configuredLevels.map((level) => {
-            const slot = getSpellSlot(character, level);
-            const max = slot.longRestMax + slot.shortRestMax;
-            const remaining = Math.max(0, max - slot.usedLongRest - slot.usedShortRest);
-            return (
-              <li key={level} className="flex items-center justify-between gap-2 text-sm">
-                <span className="text-ink-300">
-                  {t('character.sheet.spellsTab.level', { level })}
-                </span>
-                <span className="tabular-nums text-ink-50">
-                  {t('character.sheet.spellcasting.remaining', { remaining, max })}
-                </span>
-              </li>
-            );
-          })}
+          {pools.map(({ level, kind, max, used, pact }) => (
+            <li
+              key={`${kind}-${level}`}
+              className="flex items-center justify-between gap-2 text-sm"
+            >
+              <span className="text-ink-300">
+                {t(
+                  pact
+                    ? 'character.sheet.spellsTab.pactLevel'
+                    : 'character.sheet.spellsTab.level',
+                  { level },
+                )}
+              </span>
+              <span className="tabular-nums text-ink-50">
+                {t('character.sheet.spellcasting.remaining', {
+                  remaining: Math.max(0, max - used),
+                  max,
+                })}
+              </span>
+            </li>
+          ))}
         </ul>
       )}
     </Panel>

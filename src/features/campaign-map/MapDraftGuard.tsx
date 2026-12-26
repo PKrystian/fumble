@@ -1,7 +1,8 @@
+import { Download } from 'lucide-react';
 import { useEffect } from 'react';
-import { useBlocker } from 'react-router-dom';
 import { Button } from '@/features/ui/primitives';
 import { useDialogFocus } from '@/features/ui/useDialogFocus';
+import { usePageLeaveBlocker } from '@/features/ui/useLeaveBlocker';
 import { useT } from '@/i18n/useT';
 
 export function MapDraftGuard({
@@ -14,7 +15,7 @@ export function MapDraftGuard({
   download: () => void;
 }) {
   const { t } = useT();
-  const blocker = useBlocker(dirty);
+  const blocker = usePageLeaveBlocker(dirty);
   const ref = useDialogFocus(blocker.state === 'blocked', blocker.reset);
   useEffect(() => {
     if (!dirty && blocker.state === 'blocked') blocker.proceed();
@@ -43,10 +44,12 @@ export function MapDraftGuard({
           {t('wiki.mapDraftLeaveTitle')}
         </h2>
         <p className="mt-3 text-sm leading-6 text-ink-300">{t('wiki.mapDraftUnsaved')}</p>
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="mt-5 flex flex-wrap justify-end gap-2">
           <Button onClick={blocker.reset}>{t('wiki.mapDraftStay')}</Button>
           <Button onClick={retry}>{t('wiki.mapDraftSave')}</Button>
-          <Button onClick={download}>{t('wiki.mapDraftDownload')}</Button>
+          <Button onClick={download}>
+            <Download size={16} aria-hidden="true" /> {t('wiki.mapDraftDownload')}
+          </Button>
           <Button variant="danger" onClick={blocker.proceed}>
             {t('wiki.mapDraftLeave')}
           </Button>

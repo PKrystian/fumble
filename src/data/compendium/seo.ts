@@ -1,5 +1,7 @@
 import { translate } from '../../i18n/translate';
+import { stripMarkup } from '../transform/util';
 import type { Locale } from '../../i18n/locales';
+import { proseDice } from '../../features/dice/diceText';
 import { localizeCompendiumValue } from './localizeValue';
 import { sourceEdition, sourceRank } from './sources';
 import type { CompendiumEntryBase } from './types';
@@ -7,6 +9,10 @@ import type { CompendiumEntryBase } from './types';
 export interface CompendiumSeo {
   title: string;
   description: string;
+}
+
+export interface CompendiumEntrySeo extends CompendiumSeo {
+  summary: string;
 }
 
 interface CompendiumEntrySeoInput {
@@ -154,6 +160,12 @@ function valueText(value: unknown): string {
   return '';
 }
 
+function startCase(value: string, locale: Locale): string {
+  return locale === 'pl'
+    ? value.charAt(0).toLocaleUpperCase(locale) + value.slice(1)
+    : value;
+}
+
 function entryDetails(
   categoryId: string,
   item: CompendiumEntryBase,
@@ -165,7 +177,11 @@ function entryDetails(
       const value = record[field.key];
       if (value === true) return translated(locale, field.labelKey);
       const text = localizeCompendiumValue(valueText(value), locale, field.key);
-      return text ? translated(locale, field.labelKey).replace('{{value}}', text) : '';
+      return text
+        ? translate(locale, field.labelKey, {
+            value: proseDice(stripMarkup(text), locale),
+          })
+        : '';
     })
     .filter(Boolean)
     .join(', ');
@@ -195,7 +211,7 @@ export function getCompendiumEntrySeo({
   locale,
   sourceLabel,
   displayName,
-}: CompendiumEntrySeoInput): CompendiumSeo {
+}: CompendiumEntrySeoInput): CompendiumEntrySeo {
   const name = displayName ?? item.name;
   const type =
     translated(locale, `compendium.seo.categoryTypes.${categoryId}`) ||
@@ -205,6 +221,13 @@ export function getCompendiumEntrySeo({
   const details =
     entryDetails(categoryId, item, locale) ||
     translate(locale, 'compendium.seo.entryDetailsFallback');
+  const summary = translate(locale, 'compendium.seo.entryDescription', {
+    name,
+    type: startCase(type, locale),
+    edition,
+    details: startCase(details, locale),
+    source,
+  });
   return {
     title: translate(locale, 'compendium.seo.entryTitle', {
       name,
@@ -212,14 +235,7 @@ export function getCompendiumEntrySeo({
       edition,
       source: item.source,
     }),
-    description: clipDescription(
-      translate(locale, 'compendium.seo.entryDescription', {
-        name,
-        type,
-        edition,
-        details,
-        source,
-      }),
-    ),
+    description: clipDescription(summary),
+    summary,
   };
 }

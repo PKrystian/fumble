@@ -13,8 +13,14 @@ const defaultNames = new Set([
   'tavern',
   'combat',
 ]);
+const PLAYLIST_SUFFIX = / \| [^|]*D&D\/TTRPG[^|]*(?: \| (?:1 Hour|1 godzina))?$/;
+
 export function trackName(track: Track, locale: Locale, t: (key: string) => string) {
   if (track.customName) return track.name;
+  return defaultTrackName(track, locale, t).replace(PLAYLIST_SUFFIX, '');
+}
+
+function defaultTrackName(track: Track, locale: Locale, t: (key: string) => string) {
   const key = track.id.replace('bardify-playlist-', '');
   if (track.id.startsWith('bardify-playlist-') && defaultNames.has(key))
     return t(`soundboard.defaultTrack.${key}`);

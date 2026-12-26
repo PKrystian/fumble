@@ -4,10 +4,13 @@ import { loadLocalizedItems } from '@/data/compendium/overlay';
 import { getCategory } from '@/features/compendium/categories';
 import {
   fumbleHomebrewItems,
+  loadFumbleContent,
+} from '@/features/homebrew/fumbleContent';
+import {
   fumbleParentClassId,
   fumbleSubclass,
   type FumbleHomebrewItem,
-} from '@/features/homebrew/fumbleHomebrew';
+} from '@/features/homebrew/fumbleIndex';
 import { allowsEntry, type CampaignProfile } from '@/features/campaign/model';
 import { useActiveProfile } from '@/features/campaign/store';
 import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
@@ -94,6 +97,7 @@ export function loadSpellbookCatalog(locale: Locale): Promise<SpellbookCatalog> 
     classes(),
     loadLocalizedItems('classes', classes, locale),
     loadLocalizedItems('spells', spells, locale),
+    loadFumbleContent(),
   ]).then(([english, localized, spellItems]) => ({
     classes: withFumbleClasses(english, 'en'),
     localizedClasses: withFumbleClasses(localized, locale),

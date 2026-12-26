@@ -1,4 +1,5 @@
 import { useId, useState, type ReactNode } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { normalizeSearchText } from '@/data/compendium/searchText';
 import type { CompendiumEntryBase } from '@/data/compendium/types';
 import { getCategory } from '@/features/compendium/categories';
@@ -10,7 +11,11 @@ export interface Option {
   id: string;
   name: string;
   meta?: string;
+  group?: string;
+  detail?: () => ReactNode;
 }
+
+const COLLAPSE_FROM = 40;
 
 export function StepSection({
   title,
@@ -77,7 +82,7 @@ export function ChoiceList({
       {shown.length === 0 && (
         <p className="text-sm text-ink-400">{t('creator.noMatches')}</p>
       )}
-      <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-2 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
         {shown.map((option) => {
           const checked = option.id === value;
           return (
@@ -118,6 +123,7 @@ export function CheckGroup({
   onChange,
   locked = [],
   lockedNote,
+  expanded = false,
 }: {
   legend: string;
   options: Option[];
@@ -126,9 +132,17 @@ export function CheckGroup({
   onChange: (value: string[]) => void;
   locked?: string[];
   lockedNote?: string;
+  expanded?: boolean;
 }) {
   const { t } = useT();
+  const id = useId();
+  const [toggled, setToggled] = useState<Record<string, boolean>>({});
   const full = value.length >= max;
+  const groups = [...new Set(options.map((option) => option.group ?? ''))];
+  const isOpen = (group: string, index: number) =>
+    groups.length < 2 ||
+    expanded ||
+    (toggled[group] ?? (index === 0 || options.length <= COLLAPSE_FROM));
   return (
     <fieldset className="flex min-w-0 flex-col gap-2">
       <legend className="mb-1 text-sm font-semibold text-ink-100">
@@ -137,46 +151,107 @@ export function CheckGroup({
           {t('creator.chosen', { count: value.length, max })}
         </span>
       </legend>
-      <div className="grid gap-1 sm:grid-cols-2 xl:grid-cols-3">
-        {options.map((option) => {
-          const fixed = locked.includes(option.id);
-          const checked = fixed || value.includes(option.id);
-          return (
-            <label
-              key={option.id}
-              className={`flex min-h-10 items-start gap-2 rounded-lg px-2 py-1.5 text-sm ${
-                fixed || (!checked && full)
-                  ? 'cursor-not-allowed text-ink-400'
-                  : 'cursor-pointer text-ink-100 hover:bg-ink-800'
-              }`}
-            >
-              <input
-                type="checkbox"
-                className="mt-0.5 accent-arcane-500"
-                checked={checked}
-                disabled={fixed || (!checked && full)}
-                onChange={() =>
-                  onChange(
-                    checked
-                      ? value.filter((id) => id !== option.id)
-                      : [...value, option.id],
-                  )
-                }
-              />
-              <span className="min-w-0 [overflow-wrap:anywhere]">
-                {option.name}
-                {fixed && lockedNote && (
-                  <span className="block text-xs text-ink-400">{lockedNote}</span>
+      {groups.map((group, index) => {
+        const members = options.filter((option) => (option.group ?? '') === group);
+        const open = isOpen(group, index);
+        const picked = members.filter((option) => value.includes(option.id)).length;
+        return (
+          <div key={group} className="flex flex-col gap-1">
+            {groups.length > 1 && (
+              <button
+                type="button"
+                aria-expanded={open}
+                aria-controls={`${id}-${index}`}
+                className="selection-row flex items-center gap-2 font-semibold"
+                onClick={() => setToggled({ ...toggled, [group]: !open })}
+              >
+                <ChevronDown
+                  size={16}
+                  aria-hidden="true"
+                  className={open ? '' : '-rotate-90'}
+                />
+                {t('creator.group', { name: group, count: members.length })}
+                {picked > 0 && (
+                  <span className="badge">
+                    {t('creator.groupChosen', { count: picked })}
+                  </span>
                 )}
-                {option.meta && !fixed && (
-                  <span className="block text-xs text-ink-400">{option.meta}</span>
-                )}
-              </span>
-            </label>
-          );
-        })}
-      </div>
+              </button>
+            )}
+            {open && (
+              <div
+                id={`${id}-${index}`}
+                className="grid gap-1 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3"
+              >
+                {members.map((option) => {
+                  const fixed = locked.includes(option.id);
+                  const checked = fixed || value.includes(option.id);
+                  return (
+                    <div key={option.id} className="min-w-0">
+                      <label
+                        className={`flex min-h-10 items-start gap-2 rounded-lg px-2 py-1.5 text-sm ${
+                          fixed || (!checked && full)
+                            ? 'cursor-not-allowed text-ink-400'
+                            : 'cursor-pointer text-ink-100 hover:bg-ink-800'
+                        }`}
+                      >
+                        <input
+                          type="checkbox"
+                          className="mt-0.5 accent-arcane-500"
+                          checked={checked}
+                          disabled={fixed || (!checked && full)}
+                          onChange={() =>
+                            onChange(
+                              checked
+                                ? value.filter((id) => id !== option.id)
+                                : [...value, option.id],
+                            )
+                          }
+                        />
+                        <span className="min-w-0 [overflow-wrap:anywhere]">
+                          {option.name}
+                          {fixed && lockedNote && (
+                            <span className="block text-xs text-ink-400">
+                              {lockedNote}
+                            </span>
+                          )}
+                          {option.meta && !fixed && (
+                            <span className="block text-xs text-ink-400">
+                              {option.meta}
+                            </span>
+                          )}
+                        </span>
+                      </label>
+                      {option.detail && (
+                        <OptionDetail name={option.name} render={option.detail} />
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        );
+      })}
     </fieldset>
+  );
+}
+
+function OptionDetail({ name, render }: { name: string; render: () => ReactNode }) {
+  const { t } = useT();
+  const [open, setOpen] = useState(false);
+  return (
+    <details
+      className="ml-8 text-sm"
+      open={open}
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+    >
+      <summary className="w-fit cursor-pointer text-xs text-arcane-300">
+        {t('creator.optionDetail')}
+        <span className="sr-only">: {name}</span>
+      </summary>
+      {open && <div className="py-2">{render()}</div>}
+    </details>
   );
 }
 
@@ -198,5 +273,26 @@ export function EntryDetail({
         {getCategory(category)!.renderDetail(entry)}
       </div>
     </details>
+  );
+}
+
+export function MoreToggle({
+  checked,
+  onChange,
+}: {
+  checked: boolean;
+  onChange: (value: boolean) => void;
+}) {
+  const { t } = useT();
+  return (
+    <label className="flex min-h-10 items-center gap-2 text-sm text-ink-100">
+      <input
+        type="checkbox"
+        className="accent-arcane-500"
+        checked={checked}
+        onChange={(event) => onChange(event.target.checked)}
+      />
+      {t('creator.more')}
+    </label>
   );
 }

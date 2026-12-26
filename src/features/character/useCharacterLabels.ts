@@ -1,24 +1,40 @@
 import { useCallback } from 'react';
-import type { CompendiumEntryBase } from '@/data/compendium/types';
+import type {
+  ClassEntry,
+  CompendiumEntryBase,
+  SpeciesEntry,
+} from '@/data/compendium/types';
 import { getCategory } from '@/features/compendium/categories';
 import { useCategoryItems } from '@/features/compendium/useCategoryItems';
+import { findSubclass } from './compendiumSync';
 import { classLevel, type Character } from './model';
 
-function resolveName(items: CompendiumEntryBase[], value: string): string {
+function findEntry(
+  items: CompendiumEntryBase[],
+  value: string,
+): CompendiumEntryBase | undefined {
   const term = value.trim();
-  if (!term) return '';
+  if (!term) return undefined;
   const lower = term.toLowerCase();
-  const match =
+  return (
     items.find((item) => item.id === term) ??
     items.find(
       (item) =>
         item.name.toLowerCase() === lower || item.englishName?.toLowerCase() === lower,
-    );
-  return match?.name ?? term;
+    )
+  );
+}
+
+function resolveName(items: CompendiumEntryBase[], value: string): string {
+  const name = value.trim();
+  if (!items.length && /^[a-z0-9-]+$/.test(name)) return '';
+  return findEntry(items, value)?.name ?? name;
 }
 
 export interface CharacterLabels {
   className: string;
+  subclass: string;
+  size: string;
   species: string;
   background: string;
   englishClass: string;
@@ -50,6 +66,20 @@ export function useCharacterLabels() {
           : resolve(character.className);
       return {
         className: classLabel((value) => resolveName(classes, value)),
+        subclass: [
+          { className: character.className, subclass: character.subclass },
+          ...character.multiclass,
+        ]
+          .map(({ className, subclass }) => {
+            const found = findEntry(classes, className);
+            const entry =
+              found && 'subclasses' in found ? (found as ClassEntry) : undefined;
+            return findSubclass(entry, subclass)?.name ?? subclass.replace(/\|.*$/, '');
+          })
+          .filter(Boolean)
+          .join(' / '),
+        size:
+          (findEntry(species, character.species) as SpeciesEntry | undefined)?.size ?? '',
         species: resolveName(species, character.species),
         background: resolveName(backgrounds, character.background),
         englishClass: classLabel((value) => englishOf(classes, value)),

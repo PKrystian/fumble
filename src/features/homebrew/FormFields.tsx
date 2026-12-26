@@ -1,4 +1,11 @@
-import { useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { diceText, plainDice } from '@/features/dice/diceText';
+import {
+  createContext,
+  useContext,
+  useState,
+  type FormEvent,
+  type ReactNode,
+} from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import { Button, IconButton, Select, TextInput } from '@/features/ui/primitives';
 import { localizeCompendiumValue } from '@/data/compendium/localizeValue';
@@ -12,6 +19,7 @@ import {
 } from '@/features/compendium/filterValues';
 import { classFilterLabel } from '@/features/compendium/classNames';
 import { SUPPORTED_LOCALES, type Locale } from '@/i18n/locales';
+import { sortedByLabel } from '@/i18n/sortedByLabel';
 import { useT } from '@/i18n/useT';
 import {
   ABILITIES,
@@ -192,6 +200,7 @@ export function FormFields({
   kind,
   entry,
   id,
+  fieldPrefix,
   errorId,
   onChange,
   onInvalid,
@@ -200,9 +209,10 @@ export function FormFields({
   kind: HomebrewFormKind;
   entry?: HomebrewImportedEntry | undefined;
   id: string;
+  fieldPrefix: string;
   errorId: string | undefined;
   onChange: () => void;
-  onInvalid: (message: string) => void;
+  onInvalid: (problems: { message: string; field: string }[]) => void;
   save: Save;
 }) {
   const { t, locale } = useT();
@@ -210,8 +220,6 @@ export function FormFields({
   const [form, setForm] = useState<HomebrewForm>(() => entry?.form ?? blankForm(kind));
   const [numbers, setNumbers] = useState(() => numberFields(form));
   const [lang, setLang] = useState<Locale>(base);
-  const nameInput = useRef<HTMLInputElement>(null);
-
   const patch = (
     next:
       | Partial<SpellForm>
@@ -229,8 +237,9 @@ export function FormFields({
     onChange();
   };
 
-  const parseNumbers = (): Partial<Record<NumberField, number | null>> | null => {
+  const parseNumbers = () => {
     const parsed: Partial<Record<NumberField, number | null>> = {};
+    const problems: { message: string; field: string }[] = [];
     for (const [field, raw] of Object.entries(numbers) as [NumberField, string][]) {
       const limits = NUMBER_LIMITS[field];
       const trimmed = raw.trim().replace(',', '.');
@@ -249,82 +258,65 @@ export function FormFields({
         value > limits.max ||
         (limits.integer && !Number.isInteger(value))
       ) {
-        onInvalid(
-          t('homebrew.form.numberInvalid', {
+        problems.push({
+          field,
+          message: t('homebrew.form.numberInvalid', {
             field: t(`homebrew.form.${limits.label}`),
             min: limits.min,
             max: limits.max,
           }),
-        );
-        return null;
+        });
+        continue;
       }
       parsed[field] = value;
     }
-    return parsed;
+    return { parsed, problems };
+  };
+
+  const formProblems = () => {
+    const problems: { message: string; field: string }[] = [];
+    const add = (field: string, key: string) => problems.push({ field, message: t(key) });
+    if (!form.name[base]?.trim()) add('name', 'homebrew.nameRequired');
+    if (form.kind === 'item') {
+      if (form.damageDice && !DAMAGE_DICE.test(plainDice(form.damageDice)))
+        add('damageDice', 'homebrew.form.damageInvalid');
+      if (form.chargeRegain && !CHARGE_REGAIN.test(plainDice(form.chargeRegain)))
+        add('chargeRegain', 'homebrew.form.regainInvalid');
+    }
+    if (form.kind === 'background') {
+      if (form.abilities.length !== BACKGROUND_ABILITY_COUNT)
+        add('abilities', 'homebrew.form.abilitiesInvalid');
+      if (form.skills.length !== BACKGROUND_SKILL_COUNT)
+        add('skills', 'homebrew.form.skillsInvalid');
+      if (!form.feat) add('feat', 'homebrew.form.featRequired');
+    }
+    if (form.kind === 'class') {
+      if (form.primaryAbilities.length < 1 || form.primaryAbilities.length > 2)
+        add('primaryAbilities', 'homebrew.form.primaryInvalid');
+      if (form.savingThrows.length !== 2)
+        add('savingThrows', 'homebrew.form.savesInvalid');
+      if (form.skillOptions.length > 0 && form.skillOptions.length < form.skillCount)
+        add('skillOptions', 'homebrew.form.skillOptionsInvalid');
+    }
+    return problems;
   };
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    const name = form.name[base]?.trim() ?? '';
-    if (!name) {
+    const { parsed, problems: numberProblems } = parseNumbers();
+    const problems = [...formProblems(), ...numberProblems];
+    if (problems.length) {
       setLang(base);
-      nameInput.current?.focus();
-      onInvalid(t('homebrew.nameRequired'));
+      onInvalid(problems);
       return;
     }
-    if (form.kind === 'item') {
-      if (form.damageDice && !DAMAGE_DICE.test(form.damageDice.trim())) {
-        setLang(base);
-        onInvalid(t('homebrew.form.damageInvalid'));
-        return;
-      }
-      if (form.chargeRegain && !CHARGE_REGAIN.test(form.chargeRegain.trim())) {
-        setLang(base);
-        onInvalid(t('homebrew.form.regainInvalid'));
-        return;
-      }
-    }
-    if (form.kind === 'background') {
-      const problem =
-        form.abilities.length !== BACKGROUND_ABILITY_COUNT
-          ? 'abilitiesInvalid'
-          : form.skills.length !== BACKGROUND_SKILL_COUNT
-            ? 'skillsInvalid'
-            : !form.feat
-              ? 'featRequired'
-              : '';
-      if (problem) {
-        setLang(base);
-        onInvalid(t(`homebrew.form.${problem}`));
-        return;
-      }
-    }
-    if (form.kind === 'class') {
-      const problem =
-        form.primaryAbilities.length < 1 || form.primaryAbilities.length > 2
-          ? 'primaryInvalid'
-          : form.savingThrows.length !== 2
-            ? 'savesInvalid'
-            : form.skillOptions.length > 0 && form.skillOptions.length < form.skillCount
-              ? 'skillOptionsInvalid'
-              : '';
-      if (problem) {
-        setLang(base);
-        onInvalid(t(`homebrew.form.${problem}`));
-        return;
-      }
-    }
-    const parsed = parseNumbers();
-    if (!parsed) {
-      setLang(base);
-      return;
-    }
+    const name = form.name[base]!.trim();
     const candidate =
       form.kind === 'item'
         ? {
             ...form,
-            damageDice: form.damageDice.trim(),
-            chargeRegain: form.chargeRegain.trim(),
+            damageDice: plainDice(form.damageDice),
+            chargeRegain: plainDice(form.chargeRegain),
             ...parsed,
           }
         : { ...form, ...parsed };
@@ -360,7 +352,11 @@ export function FormFields({
         {label}
         <TextInput
           {...(field === 'name'
-            ? { ref: nameInput, 'data-dialog-focus': true, 'aria-describedby': errorId }
+            ? {
+                'data-field': `${fieldPrefix}-name`,
+                'data-dialog-focus': true,
+                'aria-describedby': errorId,
+              }
             : {})}
           value={value}
           maxLength={MAX_FORM_NAME}
@@ -374,7 +370,7 @@ export function FormFields({
   const number = (field: NumberField, label: string, hint?: string) => {
     const hintId = `${id}-${field}-hint`;
     return (
-      <div className="space-y-1">
+      <div className="space-y-1" data-field={`${fieldPrefix}-${field}`}>
         <label className="field-label">
           {label}
           <TextInput
@@ -400,102 +396,116 @@ export function FormFields({
   const rules = lang === base;
 
   return (
-    <form
-      id={id}
-      aria-describedby={errorId}
-      noValidate
-      onSubmit={submit}
-      className="space-y-4"
-    >
-      <div
-        role="group"
-        aria-label={t('homebrew.contentLanguage')}
-        className="flex flex-wrap gap-2"
+    <FieldPrefix.Provider value={fieldPrefix}>
+      <form
+        id={id}
+        aria-describedby={errorId}
+        noValidate
+        onSubmit={submit}
+        className="space-y-4"
       >
-        {SUPPORTED_LOCALES.map(({ code, nativeLabel }) => (
-          <Button
-            key={code}
-            size="sm"
-            variant={lang === code ? 'primary' : 'secondary'}
-            aria-pressed={lang === code}
-            onClick={() => setLang(code)}
-          >
-            {code === base
-              ? `${t('homebrew.baseLanguage')} (${code.toUpperCase()})`
-              : nativeLabel}
-          </Button>
-        ))}
-      </div>
-      <p className="text-sm text-ink-300">
-        {t(rules ? 'homebrew.form.rulesHint' : 'homebrew.form.translationHint')}
-      </p>
-      {text('name', t('homebrew.nameLabel'), {
-        placeholder: t('homebrew.namePlaceholder'),
-      })}
-      {form.kind === 'spell' && (
-        <SpellRules form={form} rules={rules} patch={patch} text={text} number={number} />
-      )}
-      {form.kind === 'item' && (
-        <ItemRules form={form} rules={rules} patch={patch} text={text} number={number} />
-      )}
-      {form.kind === 'species' && (
-        <SpeciesRules
-          form={form}
-          rules={rules}
-          lang={lang}
-          base={base}
-          patch={patch}
-          text={text}
-          number={number}
-        />
-      )}
-      {form.kind === 'background' && (
-        <BackgroundRules
-          form={form}
-          rules={rules}
-          patch={patch}
-          text={text}
-          number={number}
-        />
-      )}
-      {form.kind === 'class' && (
-        <ClassRules
-          form={form}
-          rules={rules}
-          lang={lang}
-          base={base}
-          patch={patch}
-          text={text}
-          number={number}
-        />
-      )}
-      {form.kind === 'feat' && (
-        <>
-          {rules && (
-            <label className="field-label">
-              {t('homebrew.form.featCategory')}
-              <Select
-                value={form.category}
-                onChange={(event) =>
-                  patch({ category: event.target.value as FeatForm['category'] })
-                }
-              >
-                {FEAT_CATEGORIES.map((category) => (
-                  <option key={category} value={category}>
-                    {t(`homebrew.form.featCategories.${category}`)}
-                  </option>
-                ))}
-              </Select>
-            </label>
-          )}
-          {text('prerequisite', t('homebrew.form.prerequisite'), {
-            placeholder: t('homebrew.form.prerequisitePlaceholder'),
-          })}
-          {text('description', t('homebrew.form.description'), { multiline: true })}
-          <p className="text-xs text-ink-400">{t('homebrew.form.descriptionHint')}</p>
-        </>
-      )}
-    </form>
+        <div
+          role="group"
+          aria-label={t('homebrew.contentLanguage')}
+          className="flex flex-wrap gap-2"
+        >
+          {SUPPORTED_LOCALES.map(({ code, nativeLabel }) => (
+            <Button
+              key={code}
+              size="sm"
+              variant={lang === code ? 'primary' : 'secondary'}
+              aria-pressed={lang === code}
+              onClick={() => setLang(code)}
+            >
+              {code === base
+                ? `${t('homebrew.baseLanguage')} (${code.toUpperCase()})`
+                : nativeLabel}
+            </Button>
+          ))}
+        </div>
+        <p className="text-sm text-ink-300">
+          {t(rules ? 'homebrew.form.rulesHint' : 'homebrew.form.translationHint')}
+        </p>
+        {text('name', t('homebrew.nameLabel'), {
+          placeholder: t('homebrew.namePlaceholder'),
+        })}
+        {form.kind === 'spell' && (
+          <SpellRules
+            form={form}
+            rules={rules}
+            patch={patch}
+            text={text}
+            number={number}
+          />
+        )}
+        {form.kind === 'item' && (
+          <ItemRules
+            form={form}
+            rules={rules}
+            patch={patch}
+            text={text}
+            number={number}
+          />
+        )}
+        {form.kind === 'species' && (
+          <SpeciesRules
+            form={form}
+            rules={rules}
+            lang={lang}
+            base={base}
+            patch={patch}
+            text={text}
+            number={number}
+          />
+        )}
+        {form.kind === 'background' && (
+          <BackgroundRules
+            form={form}
+            rules={rules}
+            patch={patch}
+            text={text}
+            number={number}
+          />
+        )}
+        {form.kind === 'class' && (
+          <ClassRules
+            form={form}
+            rules={rules}
+            lang={lang}
+            base={base}
+            patch={patch}
+            text={text}
+            number={number}
+          />
+        )}
+        {form.kind === 'feat' && (
+          <>
+            {rules && (
+              <label className="field-label">
+                {t('homebrew.form.featCategory')}
+                <Select
+                  value={form.category}
+                  onChange={(event) =>
+                    patch({ category: event.target.value as FeatForm['category'] })
+                  }
+                >
+                  {FEAT_CATEGORIES.map((category) => (
+                    <option key={category} value={category}>
+                      {t(`homebrew.form.featCategories.${category}`)}
+                    </option>
+                  ))}
+                </Select>
+              </label>
+            )}
+            {text('prerequisite', t('homebrew.form.prerequisite'), {
+              placeholder: t('homebrew.form.prerequisitePlaceholder'),
+            })}
+            {text('description', t('homebrew.form.description'), { multiline: true })}
+            <p className="text-xs text-ink-400">{t('homebrew.form.descriptionHint')}</p>
+          </>
+        )}
+      </form>
+    </FieldPrefix.Provider>
   );
 }
 
@@ -530,9 +540,23 @@ function Check({
   );
 }
 
-function Group({ legend, children }: { legend: string; children: ReactNode }) {
+const FieldPrefix = createContext('');
+
+function Group({
+  legend,
+  field,
+  children,
+}: {
+  legend: string;
+  field?: string;
+  children: ReactNode;
+}) {
+  const prefix = useContext(FieldPrefix);
   return (
-    <fieldset className={panelClass('min-w-0 space-y-3 p-3')}>
+    <fieldset
+      className={panelClass('min-w-0 space-y-3 p-3')}
+      {...(field ? { 'data-field': `${prefix}-${field}` } : {})}
+    >
       <legend className="px-1 text-sm text-ink-200">{legend}</legend>
       {children}
     </fieldset>
@@ -558,7 +582,7 @@ function SpellRules({
     <>
       {rules && (
         <>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 grid-cols-1 sm:grid-cols-2">
             <label className="field-label">
               {t('homebrew.form.level')}
               <Select
@@ -582,7 +606,11 @@ function SpellRules({
                   patch({ school: event.target.value as SpellForm['school'] })
                 }
               >
-                {SPELL_SCHOOLS.map((school) => (
+                {sortedByLabel(
+                  SPELL_SCHOOLS,
+                  (school) => spellSchoolLabel(school, locale),
+                  locale,
+                ).map((school) => (
                   <option key={school} value={school}>
                     {spellSchoolLabel(school, locale)}
                   </option>
@@ -682,8 +710,12 @@ function SpellRules({
             </div>
           </Group>
           <Group legend={t('homebrew.form.classes')}>
-            <div className="grid gap-x-4 sm:grid-cols-3">
-              {SPELL_CLASSES.map((cls) => (
+            <div className="grid gap-x-4 grid-cols-1 sm:grid-cols-3">
+              {sortedByLabel(
+                SPELL_CLASSES,
+                (cls) => classFilterLabel(cls, locale),
+                locale,
+              ).map((cls) => (
                 <Check
                   key={cls}
                   label={classFilterLabel(cls, locale)}
@@ -729,11 +761,12 @@ function ItemRules({
   number: NumberInput;
 }) {
   const { t, locale } = useT();
+  const prefix = useContext(FieldPrefix);
   return (
     <>
       {rules && (
         <>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 grid-cols-1 sm:grid-cols-2">
             <label className="field-label">
               {t('homebrew.form.type')}
               <Select
@@ -793,10 +826,11 @@ function ItemRules({
           />
           {isWeapon(form.type) && (
             <Group legend={t('homebrew.form.weapon')}>
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-3 grid-cols-1 sm:grid-cols-2">
                 <label className="field-label">
                   {t('homebrew.form.damageDice')}
                   <TextInput
+                    data-field={`${prefix}-damageDice`}
                     value={form.damageDice}
                     maxLength={8}
                     placeholder="1d8"
@@ -859,7 +893,7 @@ function ItemRules({
                 <legend className="field-label mb-1">
                   {t('homebrew.form.properties')}
                 </legend>
-                <div className="grid gap-x-4 sm:grid-cols-3">
+                <div className="grid gap-x-4 grid-cols-1 sm:grid-cols-3">
                   {WEAPON_PROPERTIES.map(([property]) => (
                     <Check
                       key={property}
@@ -885,12 +919,12 @@ function ItemRules({
               t('homebrew.form.armorClassHint'),
             )}
           <Group legend={t('homebrew.form.sheet')}>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid gap-3 grid-cols-1 sm:grid-cols-3">
               {number('bonusAc', t('homebrew.form.bonusAc'))}
               {number('bonusWeapon', t('homebrew.form.bonusWeapon'))}
               {number('bonusSave', t('homebrew.form.bonusSave'))}
             </div>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid gap-3 grid-cols-1 sm:grid-cols-3">
               {number('charges', t('homebrew.form.charges'))}
               <label className="field-label">
                 {t('homebrew.form.chargeReset')}
@@ -910,6 +944,7 @@ function ItemRules({
               <label className="field-label">
                 {t('homebrew.form.chargeRegain')}
                 <TextInput
+                  data-field={`${prefix}-chargeRegain`}
                   value={form.chargeRegain}
                   maxLength={12}
                   placeholder={t('homebrew.form.chargeRegainPlaceholder')}
@@ -962,7 +997,7 @@ function SpeciesRules({
     <>
       {rules && (
         <>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 grid-cols-1 sm:grid-cols-2">
             <label className="field-label">
               {t('homebrew.form.size')}
               <Select
@@ -1024,7 +1059,7 @@ function SpeciesRules({
       {text('description', t('homebrew.form.description'), { multiline: true, rows: 3 })}
       {form.traits.map((trait, index) => (
         <Group key={index} legend={t('homebrew.form.traitNumber', { number: index + 1 })}>
-          <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
+          <div className="grid gap-3 grid-cols-1 sm:grid-cols-[1fr_auto] sm:items-end">
             <label className="field-label">
               {t('homebrew.form.traitName')}
               <TextInput
@@ -1036,8 +1071,8 @@ function SpeciesRules({
             </label>
             {rules && (
               <IconButton
+                variant="remove"
                 label={t('homebrew.form.removeTrait', { number: index + 1 })}
-                variant="danger"
                 onClick={() =>
                   patch({
                     traits: form.traits.filter((_, position) => position !== index),
@@ -1092,6 +1127,7 @@ function BackgroundRules({
   number: NumberInput;
 }) {
   const { t, locale } = useT();
+  const prefix = useContext(FieldPrefix);
   const { status, data, retry } = useLocalizedData(loadOriginFeats);
   const homebrew = useHomebrewStore((state) => state.entries);
   const feats = [...(data ?? []), ...homebrewOriginFeats(homebrew)].sort((a, b) =>
@@ -1103,8 +1139,8 @@ function BackgroundRules({
     <>
       {rules && (
         <>
-          <Group legend={t('homebrew.form.abilities')}>
-            <div className="grid gap-x-4 sm:grid-cols-3">
+          <Group legend={t('homebrew.form.abilities')} field="abilities">
+            <div className="grid gap-x-4 grid-cols-1 sm:grid-cols-3">
               {ABILITIES.map((ability) => (
                 <Check
                   key={ability}
@@ -1117,8 +1153,8 @@ function BackgroundRules({
               ))}
             </div>
           </Group>
-          <Group legend={t('homebrew.form.skills')}>
-            <div className="grid gap-x-4 sm:grid-cols-3">
+          <Group legend={t('homebrew.form.skills')} field="skills">
+            <div className="grid gap-x-4 grid-cols-1 sm:grid-cols-3">
               {SKILL_IDS.map((skill) => (
                 <Check
                   key={skill}
@@ -1144,6 +1180,7 @@ function BackgroundRules({
             <label className="field-label">
               {t('homebrew.form.feat')}
               <Select
+                data-field={`${prefix}-feat`}
                 value={form.feat}
                 disabled={status === 'loading'}
                 onChange={(event) => {
@@ -1250,24 +1287,24 @@ function ClassRules({
     <>
       {rules && (
         <>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 grid-cols-1 sm:grid-cols-2">
             {select(
               t('homebrew.form.hitDie'),
               form.hitDie,
               HIT_DICE,
-              (die) => die,
+              (die) => diceText(die, locale),
               (hitDie) => patch({ hitDie: hitDie as ClassForm['hitDie'] }),
             )}
             {select(
               t('homebrew.form.subclassLevel'),
               form.subclassLevel,
               range(1, 3),
-              String,
+              (die) => diceText(String(die), locale),
               (level) => patch({ subclassLevel: Number(level) }),
             )}
           </div>
-          <Group legend={t('homebrew.form.primaryAbilities')}>
-            <div className="grid gap-x-4 sm:grid-cols-3">
+          <Group legend={t('homebrew.form.primaryAbilities')} field="primaryAbilities">
+            <div className="grid gap-x-4 grid-cols-1 sm:grid-cols-3">
               {ABILITIES.map((ability) => (
                 <Check
                   key={ability}
@@ -1282,8 +1319,8 @@ function ClassRules({
               ))}
             </div>
           </Group>
-          <Group legend={t('homebrew.form.savingThrows')}>
-            <div className="grid gap-x-4 sm:grid-cols-3">
+          <Group legend={t('homebrew.form.savingThrows')} field="savingThrows">
+            <div className="grid gap-x-4 grid-cols-1 sm:grid-cols-3">
               {ABILITIES.map((ability) => (
                 <Check
                   key={ability}
@@ -1297,7 +1334,7 @@ function ClassRules({
             </div>
           </Group>
           <Group legend={t('homebrew.form.training')}>
-            <div className="grid gap-x-4 sm:grid-cols-3">
+            <div className="grid gap-x-4 grid-cols-1 sm:grid-cols-3">
               {ARMOR_TRAINING.map((armor) => (
                 <Check
                   key={armor}
@@ -1320,7 +1357,7 @@ function ClassRules({
               ))}
             </div>
           </Group>
-          <Group legend={t('homebrew.form.skillsGroup')}>
+          <Group legend={t('homebrew.form.skillsGroup')} field="skillOptions">
             {select(
               t('homebrew.form.skillCount'),
               form.skillCount,
@@ -1329,7 +1366,7 @@ function ClassRules({
               (count) => patch({ skillCount: Number(count) }),
             )}
             <p className="text-xs text-ink-400">{t('homebrew.form.skillOptionsHint')}</p>
-            <div className="grid gap-x-4 sm:grid-cols-3">
+            <div className="grid gap-x-4 grid-cols-1 sm:grid-cols-3">
               {SKILL_IDS.map((skill) => (
                 <Check
                   key={skill}
@@ -1343,7 +1380,7 @@ function ClassRules({
             </div>
           </Group>
           <Group legend={t('homebrew.form.casting')}>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-3 grid-cols-1 sm:grid-cols-2">
               {select(
                 t('homebrew.form.castingKind'),
                 form.casting,
@@ -1407,7 +1444,7 @@ function ClassRules({
           key={index}
           legend={t('homebrew.form.featureNumber', { number: index + 1 })}
         >
-          <div className="grid gap-3 sm:grid-cols-[6rem_1fr_auto] sm:items-end">
+          <div className="grid gap-3 grid-cols-1 sm:grid-cols-[6rem_1fr_auto] sm:items-end">
             {rules ? (
               select(
                 t('homebrew.form.featureLevel'),
@@ -1438,8 +1475,8 @@ function ClassRules({
             </label>
             {rules && (
               <IconButton
+                variant="remove"
                 label={t('homebrew.form.removeFeature', { number: index + 1 })}
-                variant="danger"
                 onClick={() =>
                   patch({
                     features: form.features.filter((_, position) => position !== index),
@@ -1501,7 +1538,7 @@ function ClassRules({
               onChange={(event) => patch({ equipment: event.target.value })}
             />
           </label>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 grid-cols-1 sm:grid-cols-2">
             {number('gold', t('homebrew.form.gold'))}
             {number('goldB', t('homebrew.form.goldB'))}
           </div>

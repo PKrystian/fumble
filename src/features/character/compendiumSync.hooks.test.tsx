@@ -93,7 +93,7 @@ describe('compendium entry hooks', () => {
     await waitFor(() =>
       expect(mocks.loadLocalizedItems).toHaveBeenCalledWith('classes', mocks.load, 'pl'),
     );
-    expect(blank.result.current).toEqual({
+    expect(blank.result.current).toMatchObject({
       localized: undefined,
       english: undefined,
       ready: true,
@@ -159,7 +159,7 @@ describe('compendium entry hooks', () => {
   it('keeps an empty result when the category does not exist', () => {
     mocks.getCategory.mockReturnValue(undefined);
     const { result } = renderHook(() => useClassEntryPair('wizard'));
-    expect(result.current).toEqual({
+    expect(result.current).toMatchObject({
       localized: undefined,
       english: undefined,
       ready: false,

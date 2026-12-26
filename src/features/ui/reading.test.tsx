@@ -41,6 +41,9 @@ describe('reading settings', () => {
     expect(root.dataset.font).toBe('dyslexic');
     expect(root.dataset.spacing).toBe('wide');
     expect(root.style.fontSize).toBe('125%');
+    expect(root.dataset.size).toBe('125');
+    applyReading({ font: 'default', size: 112, spacing: 'normal' });
+    expect(root.dataset.size).toBeUndefined();
     applyReading(defaultReading());
     expect(root.dataset.font).toBeUndefined();
     expect(root.dataset.spacing).toBeUndefined();

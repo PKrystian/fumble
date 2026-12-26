@@ -7,9 +7,12 @@ import {
   Trash2,
   Upload,
   UserRound,
+  RotateCcw,
+  Undo2,
 } from 'lucide-react';
 import { normalizeSearchText } from '@/data/compendium/searchText';
 import { downloadTextFile } from '@/features/storage/downloadFile';
+import { copyName } from '@/features/ui/copyName';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { Button, IconButton, SearchField, ToggleChip } from '@/features/ui/primitives';
 import { buttonClass, inputClass, panelClass } from '@/features/ui/styles';
@@ -45,7 +48,11 @@ export function CharacterListPage() {
   const { params, update } = useUrlSearchState();
   const resultsRef = useRef<HTMLParagraphElement>(null);
   const [query, setQuery] = useState('');
-  const [message, setMessage] = useState<{ text: string; error: boolean } | null>(null);
+  const [message, setMessage] = useState<{
+    text: string;
+    error: boolean;
+    undo?: boolean;
+  } | null>(null);
   const [organizing, setOrganizing] = useState<Character | null>(null);
 
   const sort = (SORTS as readonly string[]).includes(params.get('sort') ?? '')
@@ -85,7 +92,7 @@ export function CharacterListPage() {
       if (tag !== null && !hasTag(character.tags, tag)) return false;
       if (!term) return true;
       const label = labels(character);
-      return [
+      const text = [
         character.name,
         label.className,
         label.species,
@@ -94,7 +101,10 @@ export function CharacterListPage() {
         label.englishSpecies,
         character.folder,
         ...character.tags,
-      ].some((value) => normalizeSearchText(value).includes(term));
+      ]
+        .map(normalizeSearchText)
+        .join(' ');
+      return term.split(/\s+/).every((word) => text.includes(word));
     });
     const collator = new Intl.Collator(locale, { sensitivity: 'base', numeric: true });
     const ordered =
@@ -133,8 +143,8 @@ export function CharacterListPage() {
     page * CHARACTER_PAGE_SIZE,
   );
 
-  const copyName = (character: Character) =>
-    t('character.list.copyName', { name: displayName(character) });
+  const copyLabel = (character: Character) =>
+    copyName(displayName(character), characters.map(displayName), t);
 
   const handleCreate = () => navigate('/character/new');
 
@@ -159,6 +169,7 @@ export function CharacterListPage() {
     setMessage({
       text: t('character.list.deleted', { name: displayName(character) }),
       error: false,
+      undo: true,
     });
   };
 
@@ -174,7 +185,7 @@ export function CharacterListPage() {
   const duplicate = (character: Character) => {
     const id = useCharacterStore
       .getState()
-      .duplicateCharacter(character.id, copyName(character));
+      .duplicateCharacter(character.id, copyLabel(character));
     setMessage({
       text: t('character.list.duplicated', { name: displayName(character) }),
       error: false,
@@ -217,22 +228,18 @@ export function CharacterListPage() {
 
   return (
     <div className="page-shell">
-      <header className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-start sm:justify-between">
+      <header className="mb-6 flex flex-col gap-4 sm:mb-8 md:flex-row md:items-start md:justify-between">
         <div className="min-w-0">
           <h1 className="page-title">{t('character.list.title')}</h1>
           <p className="page-description">{t('character.list.description')}</p>
         </div>
-        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-end">
-          <Link to="/data" className={buttonClass({ className: 'w-full sm:w-auto' })}>
-            <Upload size={16} aria-hidden="true" /> {t('character.list.transfer')}
-          </Link>
-          <Button
-            className="order-first w-full sm:order-none sm:w-auto"
-            onClick={handleCreate}
-            variant="primary"
-          >
+        <div className="header-actions md:shrink-0 md:justify-end">
+          <Button onClick={handleCreate} variant="primary">
             <Plus size={16} aria-hidden="true" /> {t('character.list.newCharacter')}
           </Button>
+          <Link to="/data" className={buttonClass()}>
+            <Upload size={16} aria-hidden="true" /> {t('character.list.transfer')}
+          </Link>
         </div>
       </header>
 
@@ -244,9 +251,9 @@ export function CharacterListPage() {
           className={`mb-6 flex flex-wrap items-center justify-between gap-2 ${message.error ? 'notice notice-error' : 'notice notice-success'}`}
         >
           <span>{message.text}</span>
-          {!message.error && deleted && (
+          {message.undo && deleted && (
             <Button size="sm" disabled={status === 'unreadable'} onClick={undo}>
-              {t('character.list.undoDelete')}
+              <Undo2 size={16} aria-hidden="true" /> {t('character.list.undoDelete')}
             </Button>
           )}
         </div>
@@ -305,6 +312,7 @@ export function CharacterListPage() {
               ))}
               {filtersActive && (
                 <Button size="sm" variant="ghost" onClick={resetFilters}>
+                  <RotateCcw size={16} aria-hidden="true" />{' '}
                   {t('character.list.resetFilters')}
                 </Button>
               )}
@@ -387,11 +395,12 @@ export function CharacterListPage() {
               <div className="flex flex-wrap justify-center gap-2">
                 {query && (
                   <Button size="sm" onClick={() => setQuery('')}>
-                    {t('common.clearSearch')}
+                    <RotateCcw size={16} aria-hidden="true" /> {t('common.clearSearch')}
                   </Button>
                 )}
                 {filtersActive && (
                   <Button size="sm" onClick={resetFilters}>
+                    <RotateCcw size={16} aria-hidden="true" />{' '}
                     {t('character.list.resetFilters')}
                   </Button>
                 )}
@@ -421,14 +430,13 @@ export function CharacterListPage() {
                         <li key={character.id} className="min-w-0">
                           <article
                             className={panelClass(
-                              'flex h-full min-w-0 flex-col gap-3 p-4 transition-colors duration-150 hover:border-arcane-500 hover:bg-ink-800',
+                              'relative flex h-full min-w-0 flex-col gap-3 p-4 transition-colors duration-150 hover:border-arcane-500 hover:bg-ink-800',
                             )}
                           >
-                            <button
-                              type="button"
+                            <Link
+                              to={`/character/${character.id}`}
                               data-character-open={character.id}
-                              onClick={() => navigate(`/character/${character.id}`)}
-                              className="flex min-w-0 items-start gap-3 rounded-lg text-left"
+                              className="flex min-w-0 items-start gap-3 rounded-lg text-left after:absolute after:inset-0 after:rounded-xl"
                             >
                               <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-ink-700 bg-ink-950">
                                 {character.portrait ? (
@@ -469,10 +477,10 @@ export function CharacterListPage() {
                                   })}
                                 </span>
                               </span>
-                            </button>
+                            </Link>
                             {character.tags.length > 0 && (
                               <ul
-                                className="flex flex-wrap gap-1.5"
+                                className="relative z-10 flex flex-wrap gap-1.5"
                                 aria-label={t('character.organize.tagsOf', { name })}
                               >
                                 {character.tags.map((item) => (
@@ -491,7 +499,7 @@ export function CharacterListPage() {
                                 ))}
                               </ul>
                             )}
-                            <div className="mt-auto flex flex-wrap justify-end gap-1">
+                            <div className="relative z-10 mt-auto flex flex-wrap justify-end gap-1">
                               <IconButton
                                 label={t('character.organize.open', { name })}
                                 variant="ghost"
@@ -517,10 +525,9 @@ export function CharacterListPage() {
                                 <Download size={16} aria-hidden="true" />
                               </IconButton>
                               <IconButton
+                                variant="remove"
                                 label={t('character.list.deleteLabel', { name })}
-                                variant="ghost"
                                 size="sm"
-                                className="hover:text-red-300"
                                 onClick={() => void remove(character)}
                               >
                                 <Trash2 size={16} aria-hidden="true" />

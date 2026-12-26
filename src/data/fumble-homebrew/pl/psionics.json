@@ -608,7 +608,7 @@
           "name": "Wyższy krąg",
           "entries": [
             "Kiedy manifestujesz tę moc, możesz zwiększyć jej krąg o 1, aby zwiększyć promień dysku o 5 stóp.",
-            "Dodatkowo możesz zwiększyć krąg mocy o 1, aby zwiększyć prędkość lotu o 5 stóp."
+            "Dodatkowo możesz zwiększyć krąg mocy o 1, aby zwiększyć prędkość lotu o 15 stóp."
           ]
         }
       ]
@@ -1149,7 +1149,7 @@
         {
           "name": "1. krąg",
           "entries": [
-            "Emitujesz wybuch energii psionicznej, który oddziałuje na każde średnie lub mniejsze ogniste źródło światła w zasięgu, umożliwiając podpalenie docelowego źródła światła lub zgaszenie go, wybierając indywidualnie dla każdego źródła. Takie źródła światła obejmują ogniska, świece, kominki, latarnie, lampy oliwne, pochodnie i tym podobne, ale nie obejmują źródeł nadprzyrodzonych, takich jak {@item sun blade} lub obiektów dotkniętych zaklęciem {@spell light}."
+            "Emitujesz wybuch energii psionicznej, który oddziałuje na każde średnie lub mniejsze ogniste źródło światła w zasięgu, umożliwiając podpalenie docelowego źródła światła lub zgaszenie go, wybierając indywidualnie dla każdego źródła. Takie źródła światła obejmują ogniska, świece, kominki, latarnie, lampy oliwne, pochodnie i tym podobne, ale nie obejmują źródeł nadprzyrodzonych, takich jak {@item sun blade||Słoneczne Ostrze} lub obiektów dotkniętych zaklęciem {@spell light||Światło}."
           ]
         }
       ]
@@ -1238,7 +1238,7 @@
             "unit": "min"
           },
           "entries": [
-            "Masz przewagę w testach Siły ({@skill Athletics}) i Zręczności ({@skill Acrobatics}) wykonywanych w celu ucieczki przed chwytakiem oraz w rzutach obronnych przeciwko byciu {@condition grappled} lub {@condition restrained}."
+            "Masz przewagę w testach Siły ({@skill Athletics}) i Zręczności ({@skill Acrobatics}) wykonywanych w celu ucieczki przed chwytakiem oraz w rzutach obronnych przeciwko stanowi {@condition grappled} lub {@condition restrained}."
           ]
         }
       ]
@@ -1388,7 +1388,7 @@
           "name": "Wyższy krąg",
           "entries": [
             "Kiedy manifestujesz tę moc, możesz zwiększyć jej krąg o 1, aby wydłużyć jej czas trwania do 1 minuty.",
-            "Dodatkowo możesz zwiększyć krąg mocy o 2, aby zamienić odporność na obrażenia, którą zyskuje cel, na odporność na obrażenia."
+            "Dodatkowo możesz zwiększyć krąg mocy o 2, aby zamienić odporność na obrażenia, którą zyskuje cel, na niewrażliwość na obrażenia."
           ]
         }
       ]
@@ -1454,10 +1454,10 @@
             "unit": "min"
           },
           "entries": [
-            "Wykorzystując swoją wolę, możesz z łatwością kontrolować położenie stworzeń i przedmiotów. Kiedy manifestujesz tę moc i jako swoją akcję podczas dowolnej rundy, wybierz jedno Ogromne lub mniejsze stworzenie lub obiekt, które widzisz w zasięgu, na co ma to wpływ, jak opisano poniżej. Możesz oddziaływać na ten sam cel runda po rundzie, za każdym razem wybierać nowy cel lub wykonywać inne akcje pomiędzy użyciem tej mocy. Jeśli zmienisz cel, moc ta nie będzie już miała wpływu na poprzedni cel.",
-            "Jeśli obierasz za cel bezpośrednio istotę lub przedmiot niesiony lub noszony przez tę istotę, istota ta musi wykonać rzut obronny na Siłę. W przypadku niepowodzenia lub jeśli obierasz za cel przedmiot, który nie jest noszony lub noszony, przesuwasz wskazane stworzenie lub obiekt na odległość do 30 stóp w dowolnym kierunku, włączając w to górę, ale nie poza zasięg tej mocy. Do końca twojej następnej tury cel jest trzymany w twoim uścisku telekinetycznym i ma {@condition restrained}, jeśli jest to stworzenie. Podniesiony cel zostaje zawieszony w powietrzu i zaczyna spadać, gdy tylko moc przestanie na niego oddziaływać.",
+            "Wykorzystując swoją wolę, możesz z łatwością kontrolować położenie stworzeń i przedmiotów. Kiedy manifestujesz tę moc i jako swoją akcję podczas dowolnej rundy, wybierz jedno Wielkie lub mniejsze stworzenie lub obiekt, które widzisz w zasięgu, na co ma to wpływ, jak opisano poniżej. Możesz oddziaływać na ten sam cel runda po rundzie, za każdym razem wybierać nowy cel lub wykonywać inne akcje pomiędzy użyciem tej mocy. Jeśli zmienisz cel, moc ta nie będzie już miała wpływu na poprzedni cel.",
+            "Jeśli obierasz za cel bezpośrednio istotę lub przedmiot niesiony lub noszony przez tę istotę, istota ta musi wykonać rzut obronny na Siłę. W przypadku niepowodzenia lub jeśli obierasz za cel przedmiot, który nie jest noszony lub noszony, przesuwasz wskazane stworzenie lub obiekt na odległość do 30 stóp w dowolnym kierunku, włączając w to górę, ale nie poza zasięg tej mocy. Do końca twojej następnej tury cel jest trzymany w twoim uścisku telekinetycznym i ma stan {@condition restrained}, jeśli jest to stworzenie. Podniesiony cel zostaje zawieszony w powietrzu i zaczyna spadać, gdy tylko moc przestanie na niego oddziaływać.",
             "W kolejnych rundach możesz wykorzystać swoją akcję do utrzymania telekinetycznego uścisku celu. Jeśli celem jest stworzenie, może ono powtórzyć rzut obronny, aby przełamać twój uścisk i zakończyć działanie mocy na nie.",
-            "W ramach poruszania obiektu za pomocą tej mocy możesz wykonać nim potężny atak dystansowy przeciwko jednej istocie na drodze jej ruchu. Jeśli atak trafi, cel otrzymuje {@damage 5d10} obrażenia obuchowe od Ogromnego obiektu, {@damage 4d10} obrażenia obuchowe od Dużego obiektu lub {@damage 3d10} obrażenia obuchowe od Średniego lub mniejszego obiektu.",
+            "W ramach poruszania obiektu za pomocą tej mocy możesz wykonać nim potężny atak dystansowy przeciwko jednej istocie na drodze jej ruchu. Jeśli atak trafi, cel otrzymuje {@damage 5d10} obrażenia obuchowe od Wielkiego obiektu, {@damage 4d10} obrażenia obuchowe od Dużego obiektu lub {@damage 3d10} obrażenia obuchowe od Średniego lub mniejszego obiektu.",
             "Za pomocą uchwytu telekinetycznego możesz sprawować precyzyjną kontrolę nad obiektami, na przykład manipulować prostym narzędziem, otwierać drzwi lub pojemnik, chować lub wyjmować przedmiot z otwartego pojemnika lub wylewać zawartość z fiolki."
           ]
         },
@@ -2091,9 +2091,9 @@
             {
               "type": "list",
               "items": [
-                "Jeśli cel ma odporność na obrażenia od ognia, zamiast tego ma odporność na obrażenia od ognia.",
+                "Jeśli cel ma niewrażliwość na obrażenia od ognia, zamiast tego ma odporność na obrażenia od ognia.",
                 "Jeśli cel ma odporność na obrażenia od ognia, traci tę odporność.",
-                "Jeśli cel nie ma odporności ani odporności na obrażenia od ognia, jest podatny na obrażenia od ognia."
+                "Jeśli cel nie ma niewrażliwości ani odporności na obrażenia od ognia, jest podatny na obrażenia od ognia."
               ]
             }
           ]
@@ -2102,7 +2102,7 @@
           "name": "Wyższy krąg",
           "entries": [
             "Kiedy manifestujesz tę moc, możesz zwiększyć jej krąg o 1 lub więcej. Za każde zwiększenie o 1 obierasz za cel jedno dodatkowe stworzenie. Kiedy wybierasz na cel, wiele stworzeń musi znajdować się w promieniu 30 stóp od siebie.",
-            "Dodatkowo możesz zwiększyć krąg tej mocy o 1, aby obrać za cel duże stworzenia lub obiekty, lub o 2, aby obrać za cel ogromne stworzenia lub obiekty."
+            "Dodatkowo możesz zwiększyć krąg tej mocy o 1, aby obrać za cel duże stworzenia lub obiekty, lub o 2, aby obrać za cel wielkie stworzenia lub obiekty."
           ]
         }
       ]
@@ -2813,7 +2813,7 @@
             "unit": "min"
           },
           "entries": [
-            "Wydobywają się z ciebie fale mocy, utrudniające poruszanie się pobliskim wrogom. Każde wybrane przez ciebie stworzenie traktuje obszar w promieniu 5 stóp od ciebie jako teren trudny. Ilekroć stworzenie zakończy swoją turę w promieniu 5 stóp od ciebie, możesz spróbować przewrócić to stworzenie (nie jest wymagana żadna akcja). Cel musi zdać rzut obronny na Siłę lub upaść {@condition prone}."
+            "Wydobywają się z ciebie fale mocy, utrudniające poruszanie się pobliskim wrogom. Każde wybrane przez ciebie stworzenie traktuje obszar w promieniu 15 stóp od ciebie jako teren trudny. Ilekroć stworzenie zakończy swoją turę w promieniu 15 stóp od ciebie, możesz spróbować przewrócić to stworzenie (nie jest wymagana żadna akcja). Cel musi zdać rzut obronny na Siłę lub upaść {@condition prone}."
           ]
         },
         {
@@ -3113,7 +3113,7 @@
         {
           "name": "3. krąg",
           "entries": [
-            "Dotykasz kawałka dużego lub mniejszego, przyziemnego przedmiotu, który został zniszczony, a następnie przerabiasz ten przedmiot swoim umysłem. Możesz przerobić obiekt, nawet jeśli brakuje niektórych jego połamanych elementów lub jeśli został obrócony w pył zaklęciem {@spell disintegrate}.",
+            "Dotykasz kawałka dużego lub mniejszego, przyziemnego przedmiotu, który został zniszczony, a następnie przerabiasz ten przedmiot swoim umysłem. Możesz przerobić obiekt, nawet jeśli brakuje niektórych jego połamanych elementów lub jeśli został obrócony w pył zaklęciem {@spell disintegrate||Rozpad}.",
             "Przedmiot może mieć wartość nie większą niż 1000 sz. Gdy obiekt zostanie przerobiony, tej mocy nie można użyć do przerobienia innej wersji obiektu, nawet jeśli pozostały jeszcze inne części oryginału."
           ]
         },
@@ -3185,7 +3185,7 @@
           "name": "5. krąg",
           "entries": [
             "Kiedy manifestujesz tę moc, opisujesz lub nazywasz znane ci stworzenie, które w ciągu ostatnich 24 godzin przeszło w promieniu 1000 stóp od ciebie. Natychmiast znasz każde miejsce, które istota odwiedziła w ciągu ostatnich 24 godzin na planie istnienia, gdzie manifestowałeś tę moc. Znasz kierunek i odległość do tych lokalizacji, ale nie wiesz, jak uzyskać do nich dostęp.",
-            "Ta moc może obrać za cel konkretną, znaną ci istotę lub istotę, którą widziałeś przynajmniej raz w promieniu 30 stóp od ciebie lub której szczegółowy obraz widziałeś (np. profesjonalny portret). Jeśli opisana lub nazwana istota ma inną formę, na przykład jest pod wpływem zaklęcia {@spell polymorph}, ta moc nie lokalizuje tej istoty."
+            "Ta moc może obrać za cel konkretną, znaną ci istotę lub istotę, którą widziałeś przynajmniej raz w promieniu 30 stóp od ciebie lub której szczegółowy obraz widziałeś (np. profesjonalny portret). Jeśli opisana lub nazwana istota ma inną formę, na przykład jest pod wpływem zaklęcia {@spell polymorph||Przemiana}, ta moc nie lokalizuje tej istoty."
           ]
         },
         {
@@ -3430,13 +3430,13 @@
         {
           "name": "Widzenie w ciemności",
           "entries": [
-            "Cel zyskuje {@sense darkvision} na odległość 60 stóp."
+            "Cel zyskuje {@sense darkvision||widzenie w ciemności} na odległość 60 stóp."
           ]
         },
         {
           "name": "Drżenie",
           "entries": [
-            "Cel zyskuje {@sense tremorsense} w zasięgu 3 stóp."
+            "Cel zyskuje {@sense tremorsense||wyczuwanie drgań} w zasięgu 10 stóp."
           ]
         },
         {
@@ -3525,7 +3525,7 @@
             {
               "type": "list",
               "items": [
-                "Dusza może przenieść się do zaświatów, pozostawiając umysł innej istoty będącej celem tej mocy na stałe w nowym ciele. Tylko zaklęcie {@spell wish} lub podobna magia może pozwolić stworzeniu na stałe zapieczętowanemu w ciele innego człowieka na powrót do swojej pierwotnej formy.",
+                "Dusza może przenieść się do zaświatów, pozostawiając umysł innej istoty będącej celem tej mocy na stałe w nowym ciele. Tylko zaklęcie {@spell wish||Życzenie} lub podobna magia może pozwolić stworzeniu na stałe zapieczętowanemu w ciele innego człowieka na powrót do swojej pierwotnej formy.",
                 "Dusza może próbować przedostać się z powrotem do pierwotnego ciała. Obie istoty wykonują kwestionowany test Charyzmy, przerzucając remisy. Jeśli umierająca dusza wygra konkurs, odzyskuje swoje stare ciało i zmusza duszę innego stworzenia do zaświatów."
               ]
             }
@@ -3698,7 +3698,7 @@
         {
           "name": "5. krąg",
           "entries": [
-            "Chętne stworzenie, którego dotkniesz, zyskuje zdolność widzenia rzeczy takimi, jakie są w rzeczywistości. Na pewien czas stworzenie posiada {@sense truesight}, automatycznie zauważa sekretne drzwi ukryte za pomocą magii lub psioniki i może widzieć Plan Eteryczny na odległość 120 stóp."
+            "Chętne stworzenie, którego dotkniesz, zyskuje zdolność widzenia rzeczy takimi, jakie są w rzeczywistości. Na pewien czas stworzenie posiada {@sense truesight||prawdziwe widzenie}, automatycznie zauważa sekretne drzwi ukryte za pomocą magii lub psioniki i może widzieć Plan Eteryczny na odległość 120 stóp."
           ]
         },
         {

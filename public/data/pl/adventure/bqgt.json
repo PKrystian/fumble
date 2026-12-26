@@ -2,7 +2,7 @@
   "data": {
     "0:000": {
       "type": "section",
-      "name": "Zadanie Borderlands: Kłopoty z Goblinami",
+      "name": "Zadanie na Pograniczu: Kłopoty z Goblinami",
       "id": "000",
       "entries": [
         "{@i Krótka przygoda dla czterech do sześciu postaci pierwszego poziomu}",
@@ -138,7 +138,7 @@
                   "name": "Działania postaci",
                   "id": "00a",
                   "entries": [
-                    "Działania postaci niosą ze sobą potencjał sukcesu lub porażki. Czy potrafisz trafić potwora swoją bronią? Czy potrafisz utrzymać równowagę na wąskiej półce podczas wspinaczki na górę? Czy uda ci się przekonać smoka, żeby cię nie zjadł? Odpowiedź na te pytania znajdziesz podczas gry, tworząc {@variantrule D20 Test|XPHB}!"
+                    "Działania postaci niosą ze sobą potencjał sukcesu lub porażki. Czy potrafisz trafić potwora swoją bronią? Czy potrafisz utrzymać równowagę na wąskiej półce podczas wspinaczki na górę? Czy uda ci się przekonać smoka, żeby cię nie zjadł? Odpowiedź na te pytania znajdziesz podczas gry, tworząc {@variantrule D20 Test|XPHB|test k20}!"
                   ]
                 }
               ]
@@ -159,14 +159,14 @@
                     },
                     {
                       "type": "item",
-                      "name": "Gatunek, tło i klasa",
-                      "entry": "Każda postać w D&D ma swój gatunek, {@book background|XPHB|4|Opisy Podłoży} i {@book class|XPHB|3}, które pomagają określić, kim jest dana postać i co robi najlepiej. Inne informacje na karcie postaci opierają się na tych trzech elementach."
+                      "name": "Gatunek, Pochodzenie i Klasa",
+                      "entry": "Każda postać w D&D ma swój gatunek, {@book background|XPHB|4|Opisy Pochodzeń} i {@book class|XPHB|3}, które pomagają określić, kim jest dana postać i co robi najlepiej. Inne informacje na karcie postaci opierają się na tych trzech elementach."
                     },
                     {
                       "type": "item",
                       "name": "Możliwości i {@book Ability Scores|XPHB|2|Ustal Modyfikatory Cech}",
                       "entries": [
-                        "Wszystkie stworzenia (w tym twoje postacie) mają sześć zdolności - Siłę, Zręczność, Kondycję, Inteligencję, Mądrość i Charyzmę. Każdy wynik zdolności reguluje określoną cechę. Siła to siła fizyczna; Zręczność to zwinność, refleks i równowaga; Kondycja to zdrowie i wytrzymałość; Inteligencja to rozumowanie i pamięć; Mądrość to spostrzegawczość i hart ducha, a Charyzma to pewność siebie, opanowanie i urok.",
+                        "Wszystkie stworzenia (w tym twoje postacie) mają sześć zdolności - Siłę, Zręczność, Kondycję, Inteligencję, Mądrość i Charyzmę. Każda wartość cechy określa daną cechę. Siła to siła fizyczna; Zręczność to zwinność, refleks i równowaga; Kondycja to zdrowie i wytrzymałość; Inteligencja to rozumowanie i pamięć; Mądrość to spostrzegawczość i hart ducha, a Charyzma to pewność siebie, opanowanie i urok.",
                         "Każda umiejętność ma wynik od 1 do 20, chociaż twoje postacie będą miały wyniki od 8 (słabsze niż średnia ludzka) do 16 lub więcej (silne zdolności). Obok każdego z tych wyników znajduje się modyfikator cechy. Za każdym razem, gdy robisz {@variantrule D20 Test|XPHB} (a {@dice d20} rzut, aby określić sukces lub porażkę) z określoną zdolnością, zmodyfikujesz rzut o liczbę tam występującą."
                       ]
                     },
@@ -174,7 +174,7 @@
                       "type": "item",
                       "name": "Inicjatywa",
                       "entries": [
-                        "Każda postać ma {@variantrule Initiative|XPHB} modyfikator. Kiedy dotrzemy do punktu przygody, w którym będziemy musieli na zmianę - szczególnie podczas walki - powiem ci, żebyś \"rzucił Inicjatywę\". Kiedy to się stanie, rzuć {@dice d20} i dodaj modyfikator Inicjatywy swojej postaci.",
+                        "Każda postać ma {@variantrule Initiative|XPHB|inicjatywę} modyfikator. Kiedy dotrzemy do punktu przygody, w którym będziemy musieli na zmianę - szczególnie podczas walki - powiem ci, żebyś \"rzucił Inicjatywę\". Kiedy to się stanie, rzuć {@dice d20} i dodaj modyfikator Inicjatywy swojej postaci.",
                         "Gdy już zdobędziemy Inicjatywę wszystkich, uporządkuję je w odpowiedniej kolejności, zaczynając od postaci z najwyższym wynikiem na Inicjatywę. Od tego momentu będziesz działać w kolejności malejącej. Gdy wszyscy wykonają swoje czynności, runda się kończy. Kolejność Inicjatywy pozostaje taka sama z rundy na rundę przez całą walkę. Jeśli będzie remis, zadecyduję, która postać lub stworzenie zajmie pierwsze miejsce."
                       ]
                     },
@@ -189,12 +189,12 @@
                     {
                       "type": "item",
                       "name": "Klasa pancerza i punkty wytrzymałości",
-                      "entry": "Każda postać ma {@variantrule Armor Class|XPHB} (zwany także KP) i {@variantrule Hit Points|XPHB} (zwany także PW). Klasa Pancerza postaci opiera się na jej szybkości, pancerzu i innych czynnikach i opisuje, jak trudno jest trafić ją rzutem ataku. Im wyższe KP, tym trudniej je trafić. Punkty Wytrzymałości określają, ile obrażeń może przyjąć postać. Kiedy twoja postać otrzymuje obrażenia, odejmujesz je od jej punktów wytrzymałości. Jeśli Punkty Wytrzymałości postaci osiągną 0, tak jest {@condition unconscious|XPHB}. W dalszej części gry dowiesz się, jak odzyskać punkty wytrzymałości."
+                      "entry": "Każda postać ma {@variantrule Armor Class|XPHB|Klasę Pancerza} (zwany także KP) i {@variantrule Hit Points|XPHB} (zwany także PW). Klasa Pancerza postaci opiera się na jej szybkości, pancerzu i innych czynnikach i opisuje, jak trudno jest trafić ją rzutem ataku. Im wyższe KP, tym trudniej je trafić. Punkty Wytrzymałości określają, ile obrażeń może przyjąć postać. Kiedy twoja postać otrzymuje obrażenia, odejmujesz je od jej punktów wytrzymałości. Jeśli Punkty Wytrzymałości postaci osiągną 0, tak jest {@condition unconscious|XPHB}. W dalszej części gry dowiesz się, jak odzyskać punkty wytrzymałości."
                     },
                     {
                       "type": "item",
                       "name": "Umiejętności",
-                      "entry": "Każda postać może korzystać z umiejętności wymienionych na jej karcie postaci. Liczba znajdująca się po umiejętności pokazuje, co gracz dodaje do umiejętności {@dice d20} rzut. Im wyższa liczba, tym lepsza postać w danej umiejętności. Jeśli postać chce użyć umiejętności, której nie ma na jej karcie postaci, gracz rzuca 20-ścienną kością, dodając modyfikator wyniku zdolności, jeśli MG powie jej, że zdolność ma zastosowanie."
+                      "entry": "Każda postać może korzystać z umiejętności wymienionych na jej karcie postaci. Liczba znajdująca się po umiejętności pokazuje, co gracz dodaje do umiejętności {@dice d20} rzut. Im wyższa liczba, tym lepsza postać w danej umiejętności. Jeśli postać chce użyć umiejętności, której nie ma na jej karcie postaci, gracz rzuca 20-ścienną kością, dodając modyfikator cechy, jeśli MG powie jej, że zdolność ma zastosowanie."
                     },
                     {
                       "type": "item",
@@ -264,7 +264,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Szkoda",
+                  "name": "Obrażenia",
                   "id": "010",
                   "entries": [
                     "Kiedy rzut ataku trafi, zadaje obrażenia. Rzut na obrażenia pojawia się po ataku na karcie postaci. Jeśli Wielki Topór to zrobi \"{@dice 1d12 + 3} Cięcie\", gracz rzuca jedną 12-ścienną kością ({@dice d12}) i dodaj 3 do rzutu kostką. MG odejmuje sumę od Punktów Wytrzymałości stworzenia."
@@ -313,7 +313,7 @@
         },
         {
           "type": "section",
-          "name": "Wskazówki dla Mistrzów Lochów",
+          "name": "Wskazówki dla Mistrzów Gry",
           "id": "015",
           "entries": [
             {
@@ -454,7 +454,7 @@
           "name": "Mapa jaskini",
           "id": "01e",
           "entries": [
-            "Mapa używana w jaskini nazywa się \"Podmroczna Warren\" i można ją również znaleźć w {@i Przewodnik Mistrza Lochów} 2024. Każda sekcja poniżej opisuje, gdzie na mapie znajdują się różne spotkania. Dodatkowe obszary na mapie, do których nie ma odniesienia, nie są wykorzystywane w tej przygodzie.",
+            "Mapa używana w jaskini nazywa się \"Podmroczna Warren\" i można ją również znaleźć w {@i Przewodnik Mistrza Podziemi} 2024. Każda sekcja poniżej opisuje, gdzie na mapie znajdują się różne spotkania. Dodatkowe obszary na mapie, do których nie ma odniesienia, nie są wykorzystywane w tej przygodzie.",
             {
               "type": "gallery",
               "images": [
@@ -464,7 +464,7 @@
                     "type": "internal",
                     "path": "adventure/BQGT/002-map-00.01-warrens.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "title": "Mapa 00.01: Nory",
                   "credit": "Dyson Logos",
                   "width": 3202,
@@ -518,7 +518,7 @@
               "type": "list",
               "items": [
                 "{@b Zajrzyj do jaskini.} Świecąc światłem lub zaglądając do wejścia do jaskini, postacie widzą tunel prowadzący głębiej w zbocze wzgórza i zakręcający w dół, poza zasięgiem wzroku. Zaraz przy wejściu nie ma nikogo.",
-                "{@b Studiowanie okolicy}. Nie jest potrzebny {@variantrule D20 Test|XPHB}, aby dowiedzieć się, że jest to często uczęszczane wejście, do którego prowadzą bardzo niedawne ślady goblinów. Jeśli postać pomyślnie przejdzie test Mądrości ({@skill Perception|XPHB} lub {@skill Survival|XPHB}) {@dc 15}, zauważy również parę śladów butów wielkości człowieka prowadzących do jaskini. Ślady wskazują, że w ciągu ostatniej godziny do jaskini na palcach weszły dwie osoby."
+                "{@b Studiowanie okolicy}. Nie jest potrzebny {@variantrule D20 Test|XPHB|testu k20}, aby dowiedzieć się, że jest to często uczęszczane wejście, do którego prowadzą bardzo niedawne ślady goblinów. Jeśli postać pomyślnie przejdzie test Mądrości ({@skill Perception|XPHB} lub {@skill Survival|XPHB}) {@dc 15}, zauważy również parę śladów butów wielkości człowieka prowadzących do jaskini. Ślady wskazują, że w ciągu ostatniej godziny do jaskini na palcach weszły dwie osoby."
               ],
               "style": "list-hang-notitle"
             },
@@ -580,11 +580,11 @@
                         "Mikstura Uzdrawiania to mała fiolka zawierająca w środku połyskujący czerwony magiczny płyn. Jeśli postać wypije płyn, następuje jego regeneracja {@dice 2d4 + 2} Punkty Wytrzymałości dla postaci. Te Punkty Wytrzymałości są dodawane do aktualnych Punktów Wytrzymałości postaci. Wartość Punktu Wytrzymałości postaci nie może być wyższa niż jej Maksymalny Punkt Wytrzymałości.",
                         {
                           "type": "inset",
-                          "name": "Zaleta i wada",
+                          "name": "Przewaga i Utrudnienie",
                           "id": "029",
                           "entries": [
                             "Niektóre okoliczności ułatwiają lub utrudniają osiągnięcie sukcesu {@variantrule D20 Test|XPHB|Testy k20}. Może to znaleźć odzwierciedlenie w zaletach lub wadach.",
-                            "Zaleta oznacza, że zamiast toczyć {@dice d20} raz na {@variantrule D20 Test|XPHB}, gracz lub MG rzuca {@dice d20} dwa razy i używa wyższego rzutu. Utrudnieniem jest to, że zamiast toczyć {@dice d20} raz na {@variantrule D20 Test|XPHB}, gracz lub MG rzuca {@dice d20} dwukrotnie i używa niższego wyniku.",
+                            "Zaleta oznacza, że zamiast toczyć {@dice d20} raz na {@variantrule D20 Test|XPHB|test k20}, gracz lub MG rzuca {@dice d20} dwa razy i używa wyższego rzutu. Utrudnieniem jest to, że zamiast toczyć {@dice d20} raz na {@variantrule D20 Test|XPHB|test k20}, gracz lub MG rzuca {@dice d20} dwukrotnie i używa niższego wyniku.",
                             "Jako MG decydujesz, kiedy istota znajdzie się w sytuacji wymagającej Przewagi lub Utrudnienia. W niektórych miejscach w tekście lub na kartach postaci można również wskazać, kiedy ma zastosowanie zaleta lub wada."
                           ]
                         }
@@ -627,12 +627,12 @@
                         {
                           "type": "item",
                           "name": "Rzut inicjatywy",
-                          "entry": "Każdy z graczy rzuca {@dice d20} i dodaj ich {@variantrule Initiative|XPHB} modyfikator. Postać z najwyższym wynikiem idzie pierwsza, a postacie działają w kolejności malejącej. Bandyci działają zgodnie z Inicjatywą 11."
+                          "entry": "Każdy z graczy rzuca {@dice d20} i dodaj ich {@variantrule Initiative|XPHB|inicjatywę} modyfikator. Postać z najwyższym wynikiem idzie pierwsza, a postacie działają w kolejności malejącej. Bandyci działają zgodnie z Inicjatywą 11."
                         },
                         {
                           "type": "item",
                           "name": "Zmieniać się",
-                          "entry": "W każdej swojej turze postacie i bandyci mogą poruszyć się na odległość równą ich Szybkości. Przed, po lub w trakcie dowolnego ruchu postacie lub bandyci mogą wykorzystać swoją akcję, aby wykonać {@action Attack|XPHB} akcję, wykonaj inną akcję lub przejdź do ich {@variantrule Speed|XPHB} Ponownie."
+                          "entry": "W każdej swojej turze postacie i bandyci mogą poruszyć się na odległość równą ich Szybkości. Przed, po lub w trakcie dowolnego ruchu postacie lub bandyci mogą wykorzystać swoją akcję, aby wykonać {@action Attack|XPHB} akcję, wykonaj inną akcję lub przejdź do ich {@variantrule Speed|XPHB|szybkości} Ponownie."
                         }
                       ]
                     }
@@ -691,10 +691,10 @@
                 },
                 {
                   "type": "inset",
-                  "name": "Niespodzianka",
+                  "name": "Zaskoczenie",
                   "id": "031",
                   "entries": [
-                    "Jeśli bandyci zostaną zaskoczeni na początku walki, tak właśnie się stanie {@status Surprised|XPHB}. Oznacza to, że mają one utrudnienie rzut na {@variantrule Initiative|XPHB}: rzucają {@dice d20} dwukrotnie i należy użyć niższego wyniku."
+                    "Jeśli bandyci zostaną zaskoczeni na początku walki, tak właśnie się stanie {@status Surprised|XPHB}. Oznacza to, że mają one utrudnienie rzut na {@variantrule Initiative|XPHB|inicjatywę}: rzucają {@dice d20} dwukrotnie i należy użyć niższego wyniku."
                   ]
                 }
               ]
@@ -704,7 +704,7 @@
               "name": "Plany bandytów",
               "id": "032",
               "entries": [
-                "Jeśli bohaterowie usłyszą szeptaną rozmowę bandytów, mogą poznać pierwszy punktor poniżej. Reszty mogą się też dowiedzieć rozmawiając z bandytami.",
+                "Jeśli bohaterowie usłyszą szeptaną rozmowę bandytów, mogą poznać pierwszy punkt poniżej. Reszty mogą się też dowiedzieć rozmawiając z bandytami.",
                 {
                   "type": "list",
                   "items": [
@@ -753,7 +753,7 @@
                       "name": "Przedstawiamy pułapkę",
                       "id": "037",
                       "entries": [
-                        "Musisz podjąć decyzję, w jaki sposób przedstawić informacje lub pozwolić na kontrole w celu znalezienia pułapki. Czy powinieneś dać bohaterom wskazówkę, że tam jest tripwire? Czy należy pozwolić im sprawdzić, zanim uruchomią pułapkę za pomocą linki?",
+                        "Musisz podjąć decyzję, w jaki sposób przedstawić informacje lub pozwolić na testy w celu znalezienia pułapki. Czy powinieneś dać bohaterom wskazówkę, że tam jest tripwire? Czy należy pozwolić im sprawdzić, zanim uruchomią pułapkę za pomocą linki?",
                         "To bardziej sztuka niż nauka. Jeśli gracz powie, że jego postać porusza się szybko po danym obszarze, lub jeśli zrobi to podczas walki, będąc rozproszonym, możesz po prostu uruchomić pułapkę, ponieważ postać się nie wahała. Jeśli gracz powie, że dokładnie bada drzwi pod kątem dziwnych rzeczy, możesz pozwolić mu na wykonanie odpowiedniego testu w celu znalezienia wskazówek dotyczących pułapki."
                       ]
                     },
@@ -806,11 +806,11 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Sekretne drzwi",
+                  "name": "Tajne Drzwi",
                   "id": "03b",
                   "entries": [
-                    "Sekretne drzwi do ostatniego obszaru legowiska goblinów na wschodniej ścianie jaskini, prowadzące do pomieszczenia, zostały zaprojektowane tak, aby komponowały się ze ścianą. Jeśli postać podejmie akcję badania, aby zbadać ściany, odnajdzie sekretne drzwi z sukcesem w teście Inteligencji ({@skill Investigation|XPHB}) {@dc 10}.",
-                    "Jeśli pułapka została uruchomiona, drżenie komnaty powoduje, że sekretne drzwi lekko się otwierają, dzięki czemu postacie mogą to zauważyć bez konieczności dokonywania jakichkolwiek kontroli.",
+                    "Sekretne drzwi do ostatniego obszaru legowiska goblinów na wschodniej ścianie jaskini, prowadzące do pomieszczenia, zostały zaprojektowane tak, aby komponowały się ze ścianą. Jeśli postać podejmie akcję badania, aby zbadać ściany, odnajdzie sekretne drzwi udanym testem Inteligencji ({@skill Investigation|XPHB}) {@dc 10}.",
+                    "Jeśli pułapka została uruchomiona, drżenie komnaty powoduje, że sekretne drzwi lekko się otwierają, dzięki czemu postacie mogą to zauważyć bez konieczności dokonywania jakichkolwiek testów.",
                     "Sekretne drzwi nie są uwięzione ani zamknięte i można je łatwo otworzyć. Po drugiej stronie drzwi znajduje się legowisko goblinów, gdzie wygrzewają się w chwale swojej nowo zakupionej nagrody: Miski Obfitości."
                   ]
                 }
@@ -840,7 +840,7 @@
                     "Jeden z goblinów nosi biżuterię z topazem i trzyma smycz. Smycz prowadzi do gigantycznej stonogi. Gdy wejdziesz, udekorowany goblin krzyczy: \"Zabij intruzów!\" i puszczamy smycz."
                   ]
                 },
-                "Piątka {@creature Goblin Warrior|XMM|Goblińscy Wojownicy} wśród nich jest jeden szczególnie twardy i przebiegły goblin o imieniu Sprika. Oswoiła i wyszkoliła {@creature Giant Centipede|XMM} pełnić rolę ochroniarzy. Nosi sękatą laskę świecącą chorobliwie zielonym światłem, którą nazywa swoim \"magicznym kijem\". Oszukała innych, aby uwierzyli, że jest czarodziejką, ale świecąca laska ma po prostu magiczny blask i działa tak, jakby miała zaklęcie {@spell Continual Flame|XPHB} rzucić na to. Podczas walki Sprika nadal krzyczy. Instruuje inne gobliny, aby trzymały postacie z dala od miski, ponieważ jest to prezent dla potężnego \"mistrza\" z Jaskiń Chaosu.",
+                "Piątka {@creature Goblin Warrior|XMM|Goblińscy Wojownicy} wśród nich jest jeden szczególnie twardy i przebiegły goblin o imieniu Sprika. Oswoiła i wyszkoliła {@creature Giant Centipede|XMM} pełnić rolę ochroniarzy. Nosi sękatą laskę świecącą chorobliwie zielonym światłem, którą nazywa swoim \"magicznym kijem\". Oszukała innych, aby uwierzyli, że jest rzucającą zaklęcia, ale świecąca laska ma po prostu magiczny blask i działa tak, jakby miała zaklęcie {@spell Continual Flame|XPHB} rzucić na to. Podczas walki Sprika nadal krzyczy. Instruuje inne gobliny, aby trzymały postacie z dala od miski, ponieważ jest to prezent dla potężnego \"mistrza\" z Jaskiń Chaosu.",
                 {
                   "type": "entries",
                   "id": "03e",
@@ -892,7 +892,7 @@
             },
             {
               "type": "entries",
-              "name": "Wnioski",
+              "name": "Zakończenie",
               "id": "043",
               "entries": [
                 "Bohaterowie mogą przejąć Misę Obfitości po pokonaniu goblinów i ich zwierzaka. Ale najpierw muszą wyciągnąć miskę z ognia i pozwolić jej ostygnąć przez kilka minut.",
@@ -951,8 +951,8 @@
                   "name": "Naprawianie miski",
                   "entries": [
                     "Miska może zostać naprawiona przez postać, która w swojej turze wykorzystuje swoją akcję, aby ją w jakiś sposób naprawić. Niektóre postacie mogą mieć specjalne narzędzia. Postać próbująca go naprawić musi odnieść {@dc 10} sprawdzać. Siła, Zręczność lub Inteligencja to dobre umiejętności, których warto używać. Postacie biegle posługujące się Narzędziami Stolarskimi, Narzędziami Smitha lub Narzędziami Majsterkowicza będą mogły efektywnie z nich korzystać.",
-                    "Aby prawidłowo naprawić misę, postacie muszą pomyślnie przejść trzy testy umiejętności. Jeśli postać ma {@spell Mending|XPHB} zaklęcie, mogą je rzucić tylko raz; {@spell Mending|XPHB} naprawia tylko niemagiczne obiekty, a miska odzyskuje magię, jeśli zostanie użyte na niej zaklęcie. Jeśli postać rzuca {@spell Mending|XPHB}, postaciom wystarczy pomyślne wykonanie dwóch testów cechy, aby naprawić misę.",
-                    "Jeśli postacie nie powiedzie się w pięciu testach umiejętności, zanim zaliczą trzy z nich, przypadkowo rozbiją miskę. Nadal mogą zwrócić go do twierdzy, ale Srebrny Duch Misy rozpływa się w nicość."
+                    "Aby prawidłowo naprawić misę, postacie muszą pomyślnie przejść trzy testy cech. Jeśli postać ma {@spell Mending|XPHB} zaklęcie, mogą je rzucić tylko raz; {@spell Mending|XPHB} naprawia tylko niemagiczne obiekty, a miska odzyskuje magię, jeśli zostanie użyte na niej zaklęcie. Jeśli postać rzuca {@spell Mending|XPHB}, postaciom wystarczy pomyślne wykonanie dwóch testów cechy, aby naprawić misę.",
+                    "Jeśli postacie nie powiedzie się w pięciu testach cech, zanim zaliczą trzy z nich, przypadkowo rozbiją miskę. Nadal mogą zwrócić go do twierdzy, ale Srebrny Duch Misy rozpływa się w nicość."
                   ],
                   "id": "04f"
                 },
@@ -984,7 +984,7 @@
                       "type": "entries",
                       "name": "Korzystanie z akcji Pomoc",
                       "entries": [
-                        "Postacie, które nie wykonują aktywnie testu umiejętności naprawienia miski, mogą skorzystać z {@action Help|XPHB} akcję w swojej turze, aby pomóc tym, którzy aktywnie naprawiają misę. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Postać ta ma przewagę w teście naprawy miski."
+                        "Postacie, które nie wykonują aktywnie testu cechy naprawienia miski, mogą skorzystać z {@action Help|XPHB} akcję w swojej turze, aby pomóc tym, którzy aktywnie naprawiają misę. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Postać ta ma przewagę w teście naprawy miski."
                       ],
                       "id": "052"
                     }
@@ -994,7 +994,7 @@
             },
             {
               "type": "entries",
-              "name": "Wnioski",
+              "name": "Zakończenie",
               "id": "049",
               "entries": [
                 "Po pokonaniu wrogów bohaterowie mogą zabrać Misę Obfitości z powrotem do Twierdzy na Kresach. Zwracają go na powitanie bohatera i obiecaną nagrodę w wysokości 20 sz każdy. Jeśli Srebrny Duch Miski bezpiecznie znajdzie się w naprawionej misce, każda postać otrzyma dodatkowe 20 sz."
@@ -1124,7 +1124,7 @@
               "name": "Działania postaci",
               "id": "00a",
               "entries": [
-                "Działania postaci niosą ze sobą potencjał sukcesu lub porażki. Czy potrafisz trafić potwora swoją bronią? Czy potrafisz utrzymać równowagę na wąskiej półce podczas wspinaczki na górę? Czy uda ci się przekonać smoka, żeby cię nie zjadł? Odpowiedź na te pytania znajdziesz podczas gry, tworząc {@variantrule D20 Test|XPHB}!"
+                "Działania postaci niosą ze sobą potencjał sukcesu lub porażki. Czy potrafisz trafić potwora swoją bronią? Czy potrafisz utrzymać równowagę na wąskiej półce podczas wspinaczki na górę? Czy uda ci się przekonać smoka, żeby cię nie zjadł? Odpowiedź na te pytania znajdziesz podczas gry, tworząc {@variantrule D20 Test|XPHB|test k20}!"
               ]
             }
           ]
@@ -1145,14 +1145,14 @@
                 },
                 {
                   "type": "item",
-                  "name": "Gatunek, tło i klasa",
-                  "entry": "Każda postać w D&D ma swój gatunek, {@book background|XPHB|4|Opisy Podłoży} i {@book class|XPHB|3}, które pomagają określić, kim jest dana postać i co robi najlepiej. Inne informacje na karcie postaci opierają się na tych trzech elementach."
+                  "name": "Gatunek, Pochodzenie i Klasa",
+                  "entry": "Każda postać w D&D ma swój gatunek, {@book background|XPHB|4|Opisy Pochodzeń} i {@book class|XPHB|3}, które pomagają określić, kim jest dana postać i co robi najlepiej. Inne informacje na karcie postaci opierają się na tych trzech elementach."
                 },
                 {
                   "type": "item",
                   "name": "Możliwości i {@book Ability Scores|XPHB|2|Ustal Modyfikatory Cech}",
                   "entries": [
-                    "Wszystkie stworzenia (w tym twoje postacie) mają sześć zdolności - Siłę, Zręczność, Kondycję, Inteligencję, Mądrość i Charyzmę. Każdy wynik zdolności reguluje określoną cechę. Siła to siła fizyczna; Zręczność to zwinność, refleks i równowaga; Kondycja to zdrowie i wytrzymałość; Inteligencja to rozumowanie i pamięć; Mądrość to spostrzegawczość i hart ducha, a Charyzma to pewność siebie, opanowanie i urok.",
+                    "Wszystkie stworzenia (w tym twoje postacie) mają sześć zdolności - Siłę, Zręczność, Kondycję, Inteligencję, Mądrość i Charyzmę. Każda wartość cechy określa daną cechę. Siła to siła fizyczna; Zręczność to zwinność, refleks i równowaga; Kondycja to zdrowie i wytrzymałość; Inteligencja to rozumowanie i pamięć; Mądrość to spostrzegawczość i hart ducha, a Charyzma to pewność siebie, opanowanie i urok.",
                     "Każda umiejętność ma wynik od 1 do 20, chociaż twoje postacie będą miały wyniki od 8 (słabsze niż średnia ludzka) do 16 lub więcej (silne zdolności). Obok każdego z tych wyników znajduje się modyfikator cechy. Za każdym razem, gdy robisz {@variantrule D20 Test|XPHB} (a {@dice d20} rzut, aby określić sukces lub porażkę) z określoną zdolnością, zmodyfikujesz rzut o liczbę tam występującą."
                   ]
                 },
@@ -1160,7 +1160,7 @@
                   "type": "item",
                   "name": "Inicjatywa",
                   "entries": [
-                    "Każda postać ma {@variantrule Initiative|XPHB} modyfikator. Kiedy dotrzemy do punktu przygody, w którym będziemy musieli na zmianę - szczególnie podczas walki - powiem ci, żebyś \"rzucił Inicjatywę\". Kiedy to się stanie, rzuć {@dice d20} i dodaj modyfikator Inicjatywy swojej postaci.",
+                    "Każda postać ma {@variantrule Initiative|XPHB|inicjatywę} modyfikator. Kiedy dotrzemy do punktu przygody, w którym będziemy musieli na zmianę - szczególnie podczas walki - powiem ci, żebyś \"rzucił Inicjatywę\". Kiedy to się stanie, rzuć {@dice d20} i dodaj modyfikator Inicjatywy swojej postaci.",
                     "Gdy już zdobędziemy Inicjatywę wszystkich, uporządkuję je w odpowiedniej kolejności, zaczynając od postaci z najwyższym wynikiem na Inicjatywę. Od tego momentu będziesz działać w kolejności malejącej. Gdy wszyscy wykonają swoje czynności, runda się kończy. Kolejność Inicjatywy pozostaje taka sama z rundy na rundę przez całą walkę. Jeśli będzie remis, zadecyduję, która postać lub stworzenie zajmie pierwsze miejsce."
                   ]
                 },
@@ -1175,12 +1175,12 @@
                 {
                   "type": "item",
                   "name": "Klasa pancerza i punkty wytrzymałości",
-                  "entry": "Każda postać ma {@variantrule Armor Class|XPHB} (zwany także KP) i {@variantrule Hit Points|XPHB} (zwany także PW). Klasa Pancerza postaci opiera się na jej szybkości, pancerzu i innych czynnikach i opisuje, jak trudno jest trafić ją rzutem ataku. Im wyższe KP, tym trudniej je trafić. Punkty Wytrzymałości określają, ile obrażeń może przyjąć postać. Kiedy twoja postać otrzymuje obrażenia, odejmujesz je od jej punktów wytrzymałości. Jeśli Punkty Wytrzymałości postaci osiągną 0, tak jest {@condition unconscious|XPHB}. W dalszej części gry dowiesz się, jak odzyskać punkty wytrzymałości."
+                  "entry": "Każda postać ma {@variantrule Armor Class|XPHB|Klasę Pancerza} (zwany także KP) i {@variantrule Hit Points|XPHB} (zwany także PW). Klasa Pancerza postaci opiera się na jej szybkości, pancerzu i innych czynnikach i opisuje, jak trudno jest trafić ją rzutem ataku. Im wyższe KP, tym trudniej je trafić. Punkty Wytrzymałości określają, ile obrażeń może przyjąć postać. Kiedy twoja postać otrzymuje obrażenia, odejmujesz je od jej punktów wytrzymałości. Jeśli Punkty Wytrzymałości postaci osiągną 0, tak jest {@condition unconscious|XPHB}. W dalszej części gry dowiesz się, jak odzyskać punkty wytrzymałości."
                 },
                 {
                   "type": "item",
                   "name": "Umiejętności",
-                  "entry": "Każda postać może korzystać z umiejętności wymienionych na jej karcie postaci. Liczba znajdująca się po umiejętności pokazuje, co gracz dodaje do umiejętności {@dice d20} rzut. Im wyższa liczba, tym lepsza postać w danej umiejętności. Jeśli postać chce użyć umiejętności, której nie ma na jej karcie postaci, gracz rzuca 20-ścienną kością, dodając modyfikator wyniku zdolności, jeśli MG powie jej, że zdolność ma zastosowanie."
+                  "entry": "Każda postać może korzystać z umiejętności wymienionych na jej karcie postaci. Liczba znajdująca się po umiejętności pokazuje, co gracz dodaje do umiejętności {@dice d20} rzut. Im wyższa liczba, tym lepsza postać w danej umiejętności. Jeśli postać chce użyć umiejętności, której nie ma na jej karcie postaci, gracz rzuca 20-ścienną kością, dodając modyfikator cechy, jeśli MG powie jej, że zdolność ma zastosowanie."
                 },
                 {
                   "type": "item",
@@ -1250,7 +1250,7 @@
             },
             {
               "type": "entries",
-              "name": "Szkoda",
+              "name": "Obrażenia",
               "id": "010",
               "entries": [
                 "Kiedy rzut ataku trafi, zadaje obrażenia. Rzut na obrażenia pojawia się po ataku na karcie postaci. Jeśli Wielki Topór to zrobi \"{@dice 1d12 + 3} Cięcie\", gracz rzuca jedną 12-ścienną kością ({@dice d12}) i dodaj 3 do rzutu kostką. MG odejmuje sumę od Punktów Wytrzymałości stworzenia."
@@ -1285,7 +1285,7 @@
       "name": "Działania postaci",
       "id": "00a",
       "entries": [
-        "Działania postaci niosą ze sobą potencjał sukcesu lub porażki. Czy potrafisz trafić potwora swoją bronią? Czy potrafisz utrzymać równowagę na wąskiej półce podczas wspinaczki na górę? Czy uda ci się przekonać smoka, żeby cię nie zjadł? Odpowiedź na te pytania znajdziesz podczas gry, tworząc {@variantrule D20 Test|XPHB}!"
+        "Działania postaci niosą ze sobą potencjał sukcesu lub porażki. Czy potrafisz trafić potwora swoją bronią? Czy potrafisz utrzymać równowagę na wąskiej półce podczas wspinaczki na górę? Czy uda ci się przekonać smoka, żeby cię nie zjadł? Odpowiedź na te pytania znajdziesz podczas gry, tworząc {@variantrule D20 Test|XPHB|test k20}!"
       ]
     },
     "0:00e": {
@@ -1308,7 +1308,7 @@
     },
     "0:010": {
       "type": "entries",
-      "name": "Szkoda",
+      "name": "Obrażenia",
       "id": "010",
       "entries": [
         "Kiedy rzut ataku trafi, zadaje obrażenia. Rzut na obrażenia pojawia się po ataku na karcie postaci. Jeśli Wielki Topór to zrobi \"{@dice 1d12 + 3} Cięcie\", gracz rzuca jedną 12-ścienną kością ({@dice d12}) i dodaj 3 do rzutu kostką. MG odejmuje sumę od Punktów Wytrzymałości stworzenia."
@@ -1353,7 +1353,7 @@
     },
     "0:015": {
       "type": "section",
-      "name": "Wskazówki dla Mistrzów Lochów",
+      "name": "Wskazówki dla Mistrzów Gry",
       "id": "015",
       "entries": [
         {
@@ -1538,7 +1538,7 @@
       "name": "Mapa jaskini",
       "id": "01e",
       "entries": [
-        "Mapa używana w jaskini nazywa się \"Podmroczna Warren\" i można ją również znaleźć w {@i Przewodnik Mistrza Lochów} 2024. Każda sekcja poniżej opisuje, gdzie na mapie znajdują się różne spotkania. Dodatkowe obszary na mapie, do których nie ma odniesienia, nie są wykorzystywane w tej przygodzie.",
+        "Mapa używana w jaskini nazywa się \"Podmroczna Warren\" i można ją również znaleźć w {@i Przewodnik Mistrza Podziemi} 2024. Każda sekcja poniżej opisuje, gdzie na mapie znajdują się różne spotkania. Dodatkowe obszary na mapie, do których nie ma odniesienia, nie są wykorzystywane w tej przygodzie.",
         {
           "type": "gallery",
           "images": [
@@ -1548,7 +1548,7 @@
                 "type": "internal",
                 "path": "adventure/BQGT/002-map-00.01-warrens.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "title": "Mapa 00.01: Nory",
               "credit": "Dyson Logos",
               "width": 3202,
@@ -1602,7 +1602,7 @@
           "type": "list",
           "items": [
             "{@b Zajrzyj do jaskini.} Świecąc światłem lub zaglądając do wejścia do jaskini, postacie widzą tunel prowadzący głębiej w zbocze wzgórza i zakręcający w dół, poza zasięgiem wzroku. Zaraz przy wejściu nie ma nikogo.",
-            "{@b Studiowanie okolicy}. Nie jest potrzebny {@variantrule D20 Test|XPHB}, aby dowiedzieć się, że jest to często uczęszczane wejście, do którego prowadzą bardzo niedawne ślady goblinów. Jeśli postać pomyślnie przejdzie test Mądrości ({@skill Perception|XPHB} lub {@skill Survival|XPHB}) {@dc 15}, zauważy również parę śladów butów wielkości człowieka prowadzących do jaskini. Ślady wskazują, że w ciągu ostatniej godziny do jaskini na palcach weszły dwie osoby."
+            "{@b Studiowanie okolicy}. Nie jest potrzebny {@variantrule D20 Test|XPHB|testu k20}, aby dowiedzieć się, że jest to często uczęszczane wejście, do którego prowadzą bardzo niedawne ślady goblinów. Jeśli postać pomyślnie przejdzie test Mądrości ({@skill Perception|XPHB} lub {@skill Survival|XPHB}) {@dc 15}, zauważy również parę śladów butów wielkości człowieka prowadzących do jaskini. Ślady wskazują, że w ciągu ostatniej godziny do jaskini na palcach weszły dwie osoby."
           ],
           "style": "list-hang-notitle"
         },
@@ -1664,11 +1664,11 @@
                     "Mikstura Uzdrawiania to mała fiolka zawierająca w środku połyskujący czerwony magiczny płyn. Jeśli postać wypije płyn, następuje jego regeneracja {@dice 2d4 + 2} Punkty Wytrzymałości dla postaci. Te Punkty Wytrzymałości są dodawane do aktualnych Punktów Wytrzymałości postaci. Wartość Punktu Wytrzymałości postaci nie może być wyższa niż jej Maksymalny Punkt Wytrzymałości.",
                     {
                       "type": "inset",
-                      "name": "Zaleta i wada",
+                      "name": "Przewaga i Utrudnienie",
                       "id": "029",
                       "entries": [
                         "Niektóre okoliczności ułatwiają lub utrudniają osiągnięcie sukcesu {@variantrule D20 Test|XPHB|Testy k20}. Może to znaleźć odzwierciedlenie w zaletach lub wadach.",
-                        "Zaleta oznacza, że zamiast toczyć {@dice d20} raz na {@variantrule D20 Test|XPHB}, gracz lub MG rzuca {@dice d20} dwa razy i używa wyższego rzutu. Utrudnieniem jest to, że zamiast toczyć {@dice d20} raz na {@variantrule D20 Test|XPHB}, gracz lub MG rzuca {@dice d20} dwukrotnie i używa niższego wyniku.",
+                        "Zaleta oznacza, że zamiast toczyć {@dice d20} raz na {@variantrule D20 Test|XPHB|test k20}, gracz lub MG rzuca {@dice d20} dwa razy i używa wyższego rzutu. Utrudnieniem jest to, że zamiast toczyć {@dice d20} raz na {@variantrule D20 Test|XPHB|test k20}, gracz lub MG rzuca {@dice d20} dwukrotnie i używa niższego wyniku.",
                         "Jako MG decydujesz, kiedy istota znajdzie się w sytuacji wymagającej Przewagi lub Utrudnienia. W niektórych miejscach w tekście lub na kartach postaci można również wskazać, kiedy ma zastosowanie zaleta lub wada."
                       ]
                     }
@@ -1712,11 +1712,11 @@
                 "Mikstura Uzdrawiania to mała fiolka zawierająca w środku połyskujący czerwony magiczny płyn. Jeśli postać wypije płyn, następuje jego regeneracja {@dice 2d4 + 2} Punkty Wytrzymałości dla postaci. Te Punkty Wytrzymałości są dodawane do aktualnych Punktów Wytrzymałości postaci. Wartość Punktu Wytrzymałości postaci nie może być wyższa niż jej Maksymalny Punkt Wytrzymałości.",
                 {
                   "type": "inset",
-                  "name": "Zaleta i wada",
+                  "name": "Przewaga i Utrudnienie",
                   "id": "029",
                   "entries": [
                     "Niektóre okoliczności ułatwiają lub utrudniają osiągnięcie sukcesu {@variantrule D20 Test|XPHB|Testy k20}. Może to znaleźć odzwierciedlenie w zaletach lub wadach.",
-                    "Zaleta oznacza, że zamiast toczyć {@dice d20} raz na {@variantrule D20 Test|XPHB}, gracz lub MG rzuca {@dice d20} dwa razy i używa wyższego rzutu. Utrudnieniem jest to, że zamiast toczyć {@dice d20} raz na {@variantrule D20 Test|XPHB}, gracz lub MG rzuca {@dice d20} dwukrotnie i używa niższego wyniku.",
+                    "Zaleta oznacza, że zamiast toczyć {@dice d20} raz na {@variantrule D20 Test|XPHB|test k20}, gracz lub MG rzuca {@dice d20} dwa razy i używa wyższego rzutu. Utrudnieniem jest to, że zamiast toczyć {@dice d20} raz na {@variantrule D20 Test|XPHB|test k20}, gracz lub MG rzuca {@dice d20} dwukrotnie i używa niższego wyniku.",
                     "Jako MG decydujesz, kiedy istota znajdzie się w sytuacji wymagającej Przewagi lub Utrudnienia. W niektórych miejscach w tekście lub na kartach postaci można również wskazać, kiedy ma zastosowanie zaleta lub wada."
                   ]
                 }
@@ -1754,11 +1754,11 @@
             "Mikstura Uzdrawiania to mała fiolka zawierająca w środku połyskujący czerwony magiczny płyn. Jeśli postać wypije płyn, następuje jego regeneracja {@dice 2d4 + 2} Punkty Wytrzymałości dla postaci. Te Punkty Wytrzymałości są dodawane do aktualnych Punktów Wytrzymałości postaci. Wartość Punktu Wytrzymałości postaci nie może być wyższa niż jej Maksymalny Punkt Wytrzymałości.",
             {
               "type": "inset",
-              "name": "Zaleta i wada",
+              "name": "Przewaga i Utrudnienie",
               "id": "029",
               "entries": [
                 "Niektóre okoliczności ułatwiają lub utrudniają osiągnięcie sukcesu {@variantrule D20 Test|XPHB|Testy k20}. Może to znaleźć odzwierciedlenie w zaletach lub wadach.",
-                "Zaleta oznacza, że zamiast toczyć {@dice d20} raz na {@variantrule D20 Test|XPHB}, gracz lub MG rzuca {@dice d20} dwa razy i używa wyższego rzutu. Utrudnieniem jest to, że zamiast toczyć {@dice d20} raz na {@variantrule D20 Test|XPHB}, gracz lub MG rzuca {@dice d20} dwukrotnie i używa niższego wyniku.",
+                "Zaleta oznacza, że zamiast toczyć {@dice d20} raz na {@variantrule D20 Test|XPHB|test k20}, gracz lub MG rzuca {@dice d20} dwa razy i używa wyższego rzutu. Utrudnieniem jest to, że zamiast toczyć {@dice d20} raz na {@variantrule D20 Test|XPHB|test k20}, gracz lub MG rzuca {@dice d20} dwukrotnie i używa niższego wyniku.",
                 "Jako MG decydujesz, kiedy istota znajdzie się w sytuacji wymagającej Przewagi lub Utrudnienia. W niektórych miejscach w tekście lub na kartach postaci można również wskazać, kiedy ma zastosowanie zaleta lub wada."
               ]
             }
@@ -1790,11 +1790,11 @@
         "Mikstura Uzdrawiania to mała fiolka zawierająca w środku połyskujący czerwony magiczny płyn. Jeśli postać wypije płyn, następuje jego regeneracja {@dice 2d4 + 2} Punkty Wytrzymałości dla postaci. Te Punkty Wytrzymałości są dodawane do aktualnych Punktów Wytrzymałości postaci. Wartość Punktu Wytrzymałości postaci nie może być wyższa niż jej Maksymalny Punkt Wytrzymałości.",
         {
           "type": "inset",
-          "name": "Zaleta i wada",
+          "name": "Przewaga i Utrudnienie",
           "id": "029",
           "entries": [
             "Niektóre okoliczności ułatwiają lub utrudniają osiągnięcie sukcesu {@variantrule D20 Test|XPHB|Testy k20}. Może to znaleźć odzwierciedlenie w zaletach lub wadach.",
-            "Zaleta oznacza, że zamiast toczyć {@dice d20} raz na {@variantrule D20 Test|XPHB}, gracz lub MG rzuca {@dice d20} dwa razy i używa wyższego rzutu. Utrudnieniem jest to, że zamiast toczyć {@dice d20} raz na {@variantrule D20 Test|XPHB}, gracz lub MG rzuca {@dice d20} dwukrotnie i używa niższego wyniku.",
+            "Zaleta oznacza, że zamiast toczyć {@dice d20} raz na {@variantrule D20 Test|XPHB|test k20}, gracz lub MG rzuca {@dice d20} dwa razy i używa wyższego rzutu. Utrudnieniem jest to, że zamiast toczyć {@dice d20} raz na {@variantrule D20 Test|XPHB|test k20}, gracz lub MG rzuca {@dice d20} dwukrotnie i używa niższego wyniku.",
             "Jako MG decydujesz, kiedy istota znajdzie się w sytuacji wymagającej Przewagi lub Utrudnienia. W niektórych miejscach w tekście lub na kartach postaci można również wskazać, kiedy ma zastosowanie zaleta lub wada."
           ]
         }
@@ -1831,12 +1831,12 @@
                     {
                       "type": "item",
                       "name": "Rzut inicjatywy",
-                      "entry": "Każdy z graczy rzuca {@dice d20} i dodaj ich {@variantrule Initiative|XPHB} modyfikator. Postać z najwyższym wynikiem idzie pierwsza, a postacie działają w kolejności malejącej. Bandyci działają zgodnie z Inicjatywą 11."
+                      "entry": "Każdy z graczy rzuca {@dice d20} i dodaj ich {@variantrule Initiative|XPHB|inicjatywę} modyfikator. Postać z najwyższym wynikiem idzie pierwsza, a postacie działają w kolejności malejącej. Bandyci działają zgodnie z Inicjatywą 11."
                     },
                     {
                       "type": "item",
                       "name": "Zmieniać się",
-                      "entry": "W każdej swojej turze postacie i bandyci mogą poruszyć się na odległość równą ich Szybkości. Przed, po lub w trakcie dowolnego ruchu postacie lub bandyci mogą wykorzystać swoją akcję, aby wykonać {@action Attack|XPHB} akcję, wykonaj inną akcję lub przejdź do ich {@variantrule Speed|XPHB} Ponownie."
+                      "entry": "W każdej swojej turze postacie i bandyci mogą poruszyć się na odległość równą ich Szybkości. Przed, po lub w trakcie dowolnego ruchu postacie lub bandyci mogą wykorzystać swoją akcję, aby wykonać {@action Attack|XPHB} akcję, wykonaj inną akcję lub przejdź do ich {@variantrule Speed|XPHB|szybkości} Ponownie."
                     }
                   ]
                 }
@@ -1895,10 +1895,10 @@
             },
             {
               "type": "inset",
-              "name": "Niespodzianka",
+              "name": "Zaskoczenie",
               "id": "031",
               "entries": [
-                "Jeśli bandyci zostaną zaskoczeni na początku walki, tak właśnie się stanie {@status Surprised|XPHB}. Oznacza to, że mają one utrudnienie rzut na {@variantrule Initiative|XPHB}: rzucają {@dice d20} dwukrotnie i należy użyć niższego wyniku."
+                "Jeśli bandyci zostaną zaskoczeni na początku walki, tak właśnie się stanie {@status Surprised|XPHB}. Oznacza to, że mają one utrudnienie rzut na {@variantrule Initiative|XPHB|inicjatywę}: rzucają {@dice d20} dwukrotnie i należy użyć niższego wyniku."
               ]
             }
           ]
@@ -1908,7 +1908,7 @@
           "name": "Plany bandytów",
           "id": "032",
           "entries": [
-            "Jeśli bohaterowie usłyszą szeptaną rozmowę bandytów, mogą poznać pierwszy punktor poniżej. Reszty mogą się też dowiedzieć rozmawiając z bandytami.",
+            "Jeśli bohaterowie usłyszą szeptaną rozmowę bandytów, mogą poznać pierwszy punkt poniżej. Reszty mogą się też dowiedzieć rozmawiając z bandytami.",
             {
               "type": "list",
               "items": [
@@ -1957,7 +1957,7 @@
                   "name": "Przedstawiamy pułapkę",
                   "id": "037",
                   "entries": [
-                    "Musisz podjąć decyzję, w jaki sposób przedstawić informacje lub pozwolić na kontrole w celu znalezienia pułapki. Czy powinieneś dać bohaterom wskazówkę, że tam jest tripwire? Czy należy pozwolić im sprawdzić, zanim uruchomią pułapkę za pomocą linki?",
+                    "Musisz podjąć decyzję, w jaki sposób przedstawić informacje lub pozwolić na testy w celu znalezienia pułapki. Czy powinieneś dać bohaterom wskazówkę, że tam jest tripwire? Czy należy pozwolić im sprawdzić, zanim uruchomią pułapkę za pomocą linki?",
                     "To bardziej sztuka niż nauka. Jeśli gracz powie, że jego postać porusza się szybko po danym obszarze, lub jeśli zrobi to podczas walki, będąc rozproszonym, możesz po prostu uruchomić pułapkę, ponieważ postać się nie wahała. Jeśli gracz powie, że dokładnie bada drzwi pod kątem dziwnych rzeczy, możesz pozwolić mu na wykonanie odpowiedniego testu w celu znalezienia wskazówek dotyczących pułapki."
                   ]
                 },
@@ -2010,11 +2010,11 @@
             },
             {
               "type": "entries",
-              "name": "Sekretne drzwi",
+              "name": "Tajne Drzwi",
               "id": "03b",
               "entries": [
-                "Sekretne drzwi do ostatniego obszaru legowiska goblinów na wschodniej ścianie jaskini, prowadzące do pomieszczenia, zostały zaprojektowane tak, aby komponowały się ze ścianą. Jeśli postać podejmie akcję badania, aby zbadać ściany, odnajdzie sekretne drzwi z sukcesem w teście Inteligencji ({@skill Investigation|XPHB}) {@dc 10}.",
-                "Jeśli pułapka została uruchomiona, drżenie komnaty powoduje, że sekretne drzwi lekko się otwierają, dzięki czemu postacie mogą to zauważyć bez konieczności dokonywania jakichkolwiek kontroli.",
+                "Sekretne drzwi do ostatniego obszaru legowiska goblinów na wschodniej ścianie jaskini, prowadzące do pomieszczenia, zostały zaprojektowane tak, aby komponowały się ze ścianą. Jeśli postać podejmie akcję badania, aby zbadać ściany, odnajdzie sekretne drzwi udanym testem Inteligencji ({@skill Investigation|XPHB}) {@dc 10}.",
+                "Jeśli pułapka została uruchomiona, drżenie komnaty powoduje, że sekretne drzwi lekko się otwierają, dzięki czemu postacie mogą to zauważyć bez konieczności dokonywania jakichkolwiek testów.",
                 "Sekretne drzwi nie są uwięzione ani zamknięte i można je łatwo otworzyć. Po drugiej stronie drzwi znajduje się legowisko goblinów, gdzie wygrzewają się w chwale swojej nowo zakupionej nagrody: Miski Obfitości."
               ]
             }
@@ -2044,7 +2044,7 @@
                 "Jeden z goblinów nosi biżuterię z topazem i trzyma smycz. Smycz prowadzi do gigantycznej stonogi. Gdy wejdziesz, udekorowany goblin krzyczy: \"Zabij intruzów!\" i puszczamy smycz."
               ]
             },
-            "Piątka {@creature Goblin Warrior|XMM|Goblińscy Wojownicy} wśród nich jest jeden szczególnie twardy i przebiegły goblin o imieniu Sprika. Oswoiła i wyszkoliła {@creature Giant Centipede|XMM} pełnić rolę ochroniarzy. Nosi sękatą laskę świecącą chorobliwie zielonym światłem, którą nazywa swoim \"magicznym kijem\". Oszukała innych, aby uwierzyli, że jest czarodziejką, ale świecąca laska ma po prostu magiczny blask i działa tak, jakby miała zaklęcie {@spell Continual Flame|XPHB} rzucić na to. Podczas walki Sprika nadal krzyczy. Instruuje inne gobliny, aby trzymały postacie z dala od miski, ponieważ jest to prezent dla potężnego \"mistrza\" z Jaskiń Chaosu.",
+            "Piątka {@creature Goblin Warrior|XMM|Goblińscy Wojownicy} wśród nich jest jeden szczególnie twardy i przebiegły goblin o imieniu Sprika. Oswoiła i wyszkoliła {@creature Giant Centipede|XMM} pełnić rolę ochroniarzy. Nosi sękatą laskę świecącą chorobliwie zielonym światłem, którą nazywa swoim \"magicznym kijem\". Oszukała innych, aby uwierzyli, że jest rzucającą zaklęcia, ale świecąca laska ma po prostu magiczny blask i działa tak, jakby miała zaklęcie {@spell Continual Flame|XPHB} rzucić na to. Podczas walki Sprika nadal krzyczy. Instruuje inne gobliny, aby trzymały postacie z dala od miski, ponieważ jest to prezent dla potężnego \"mistrza\" z Jaskiń Chaosu.",
             {
               "type": "entries",
               "id": "03e",
@@ -2096,7 +2096,7 @@
         },
         {
           "type": "entries",
-          "name": "Wnioski",
+          "name": "Zakończenie",
           "id": "043",
           "entries": [
             "Bohaterowie mogą przejąć Misę Obfitości po pokonaniu goblinów i ich zwierzaka. Ale najpierw muszą wyciągnąć miskę z ognia i pozwolić jej ostygnąć przez kilka minut.",
@@ -2131,12 +2131,12 @@
             {
               "type": "item",
               "name": "Rzut inicjatywy",
-              "entry": "Każdy z graczy rzuca {@dice d20} i dodaj ich {@variantrule Initiative|XPHB} modyfikator. Postać z najwyższym wynikiem idzie pierwsza, a postacie działają w kolejności malejącej. Bandyci działają zgodnie z Inicjatywą 11."
+              "entry": "Każdy z graczy rzuca {@dice d20} i dodaj ich {@variantrule Initiative|XPHB|inicjatywę} modyfikator. Postać z najwyższym wynikiem idzie pierwsza, a postacie działają w kolejności malejącej. Bandyci działają zgodnie z Inicjatywą 11."
             },
             {
               "type": "item",
               "name": "Zmieniać się",
-              "entry": "W każdej swojej turze postacie i bandyci mogą poruszyć się na odległość równą ich Szybkości. Przed, po lub w trakcie dowolnego ruchu postacie lub bandyci mogą wykorzystać swoją akcję, aby wykonać {@action Attack|XPHB} akcję, wykonaj inną akcję lub przejdź do ich {@variantrule Speed|XPHB} Ponownie."
+              "entry": "W każdej swojej turze postacie i bandyci mogą poruszyć się na odległość równą ich Szybkości. Przed, po lub w trakcie dowolnego ruchu postacie lub bandyci mogą wykorzystać swoją akcję, aby wykonać {@action Attack|XPHB} akcję, wykonaj inną akcję lub przejdź do ich {@variantrule Speed|XPHB|szybkości} Ponownie."
             }
           ]
         }
@@ -2157,10 +2157,10 @@
         },
         {
           "type": "inset",
-          "name": "Niespodzianka",
+          "name": "Zaskoczenie",
           "id": "031",
           "entries": [
-            "Jeśli bandyci zostaną zaskoczeni na początku walki, tak właśnie się stanie {@status Surprised|XPHB}. Oznacza to, że mają one utrudnienie rzut na {@variantrule Initiative|XPHB}: rzucają {@dice d20} dwukrotnie i należy użyć niższego wyniku."
+            "Jeśli bandyci zostaną zaskoczeni na początku walki, tak właśnie się stanie {@status Surprised|XPHB}. Oznacza to, że mają one utrudnienie rzut na {@variantrule Initiative|XPHB|inicjatywę}: rzucają {@dice d20} dwukrotnie i należy użyć niższego wyniku."
           ]
         }
       ]
@@ -2170,7 +2170,7 @@
       "name": "Plany bandytów",
       "id": "032",
       "entries": [
-        "Jeśli bohaterowie usłyszą szeptaną rozmowę bandytów, mogą poznać pierwszy punktor poniżej. Reszty mogą się też dowiedzieć rozmawiając z bandytami.",
+        "Jeśli bohaterowie usłyszą szeptaną rozmowę bandytów, mogą poznać pierwszy punkt poniżej. Reszty mogą się też dowiedzieć rozmawiając z bandytami.",
         {
           "type": "list",
           "items": [
@@ -2219,7 +2219,7 @@
               "name": "Przedstawiamy pułapkę",
               "id": "037",
               "entries": [
-                "Musisz podjąć decyzję, w jaki sposób przedstawić informacje lub pozwolić na kontrole w celu znalezienia pułapki. Czy powinieneś dać bohaterom wskazówkę, że tam jest tripwire? Czy należy pozwolić im sprawdzić, zanim uruchomią pułapkę za pomocą linki?",
+                "Musisz podjąć decyzję, w jaki sposób przedstawić informacje lub pozwolić na testy w celu znalezienia pułapki. Czy powinieneś dać bohaterom wskazówkę, że tam jest tripwire? Czy należy pozwolić im sprawdzić, zanim uruchomią pułapkę za pomocą linki?",
                 "To bardziej sztuka niż nauka. Jeśli gracz powie, że jego postać porusza się szybko po danym obszarze, lub jeśli zrobi to podczas walki, będąc rozproszonym, możesz po prostu uruchomić pułapkę, ponieważ postać się nie wahała. Jeśli gracz powie, że dokładnie bada drzwi pod kątem dziwnych rzeczy, możesz pozwolić mu na wykonanie odpowiedniego testu w celu znalezienia wskazówek dotyczących pułapki."
               ]
             },
@@ -2272,11 +2272,11 @@
         },
         {
           "type": "entries",
-          "name": "Sekretne drzwi",
+          "name": "Tajne Drzwi",
           "id": "03b",
           "entries": [
-            "Sekretne drzwi do ostatniego obszaru legowiska goblinów na wschodniej ścianie jaskini, prowadzące do pomieszczenia, zostały zaprojektowane tak, aby komponowały się ze ścianą. Jeśli postać podejmie akcję badania, aby zbadać ściany, odnajdzie sekretne drzwi z sukcesem w teście Inteligencji ({@skill Investigation|XPHB}) {@dc 10}.",
-            "Jeśli pułapka została uruchomiona, drżenie komnaty powoduje, że sekretne drzwi lekko się otwierają, dzięki czemu postacie mogą to zauważyć bez konieczności dokonywania jakichkolwiek kontroli.",
+            "Sekretne drzwi do ostatniego obszaru legowiska goblinów na wschodniej ścianie jaskini, prowadzące do pomieszczenia, zostały zaprojektowane tak, aby komponowały się ze ścianą. Jeśli postać podejmie akcję badania, aby zbadać ściany, odnajdzie sekretne drzwi udanym testem Inteligencji ({@skill Investigation|XPHB}) {@dc 10}.",
+            "Jeśli pułapka została uruchomiona, drżenie komnaty powoduje, że sekretne drzwi lekko się otwierają, dzięki czemu postacie mogą to zauważyć bez konieczności dokonywania jakichkolwiek testów.",
             "Sekretne drzwi nie są uwięzione ani zamknięte i można je łatwo otworzyć. Po drugiej stronie drzwi znajduje się legowisko goblinów, gdzie wygrzewają się w chwale swojej nowo zakupionej nagrody: Miski Obfitości."
           ]
         }
@@ -2314,7 +2314,7 @@
           "name": "Przedstawiamy pułapkę",
           "id": "037",
           "entries": [
-            "Musisz podjąć decyzję, w jaki sposób przedstawić informacje lub pozwolić na kontrole w celu znalezienia pułapki. Czy powinieneś dać bohaterom wskazówkę, że tam jest tripwire? Czy należy pozwolić im sprawdzić, zanim uruchomią pułapkę za pomocą linki?",
+            "Musisz podjąć decyzję, w jaki sposób przedstawić informacje lub pozwolić na testy w celu znalezienia pułapki. Czy powinieneś dać bohaterom wskazówkę, że tam jest tripwire? Czy należy pozwolić im sprawdzić, zanim uruchomią pułapkę za pomocą linki?",
             "To bardziej sztuka niż nauka. Jeśli gracz powie, że jego postać porusza się szybko po danym obszarze, lub jeśli zrobi to podczas walki, będąc rozproszonym, możesz po prostu uruchomić pułapkę, ponieważ postać się nie wahała. Jeśli gracz powie, że dokładnie bada drzwi pod kątem dziwnych rzeczy, możesz pozwolić mu na wykonanie odpowiedniego testu w celu znalezienia wskazówek dotyczących pułapki."
           ]
         },
@@ -2412,11 +2412,11 @@
     },
     "0:03b": {
       "type": "entries",
-      "name": "Sekretne drzwi",
+      "name": "Tajne Drzwi",
       "id": "03b",
       "entries": [
-        "Sekretne drzwi do ostatniego obszaru legowiska goblinów na wschodniej ścianie jaskini, prowadzące do pomieszczenia, zostały zaprojektowane tak, aby komponowały się ze ścianą. Jeśli postać podejmie akcję badania, aby zbadać ściany, odnajdzie sekretne drzwi z sukcesem w teście Inteligencji ({@skill Investigation|XPHB}) {@dc 10}.",
-        "Jeśli pułapka została uruchomiona, drżenie komnaty powoduje, że sekretne drzwi lekko się otwierają, dzięki czemu postacie mogą to zauważyć bez konieczności dokonywania jakichkolwiek kontroli.",
+        "Sekretne drzwi do ostatniego obszaru legowiska goblinów na wschodniej ścianie jaskini, prowadzące do pomieszczenia, zostały zaprojektowane tak, aby komponowały się ze ścianą. Jeśli postać podejmie akcję badania, aby zbadać ściany, odnajdzie sekretne drzwi udanym testem Inteligencji ({@skill Investigation|XPHB}) {@dc 10}.",
+        "Jeśli pułapka została uruchomiona, drżenie komnaty powoduje, że sekretne drzwi lekko się otwierają, dzięki czemu postacie mogą to zauważyć bez konieczności dokonywania jakichkolwiek testów.",
         "Sekretne drzwi nie są uwięzione ani zamknięte i można je łatwo otworzyć. Po drugiej stronie drzwi znajduje się legowisko goblinów, gdzie wygrzewają się w chwale swojej nowo zakupionej nagrody: Miski Obfitości."
       ]
     },
@@ -2444,7 +2444,7 @@
             "Jeden z goblinów nosi biżuterię z topazem i trzyma smycz. Smycz prowadzi do gigantycznej stonogi. Gdy wejdziesz, udekorowany goblin krzyczy: \"Zabij intruzów!\" i puszczamy smycz."
           ]
         },
-        "Piątka {@creature Goblin Warrior|XMM|Goblińscy Wojownicy} wśród nich jest jeden szczególnie twardy i przebiegły goblin o imieniu Sprika. Oswoiła i wyszkoliła {@creature Giant Centipede|XMM} pełnić rolę ochroniarzy. Nosi sękatą laskę świecącą chorobliwie zielonym światłem, którą nazywa swoim \"magicznym kijem\". Oszukała innych, aby uwierzyli, że jest czarodziejką, ale świecąca laska ma po prostu magiczny blask i działa tak, jakby miała zaklęcie {@spell Continual Flame|XPHB} rzucić na to. Podczas walki Sprika nadal krzyczy. Instruuje inne gobliny, aby trzymały postacie z dala od miski, ponieważ jest to prezent dla potężnego \"mistrza\" z Jaskiń Chaosu.",
+        "Piątka {@creature Goblin Warrior|XMM|Goblińscy Wojownicy} wśród nich jest jeden szczególnie twardy i przebiegły goblin o imieniu Sprika. Oswoiła i wyszkoliła {@creature Giant Centipede|XMM} pełnić rolę ochroniarzy. Nosi sękatą laskę świecącą chorobliwie zielonym światłem, którą nazywa swoim \"magicznym kijem\". Oszukała innych, aby uwierzyli, że jest rzucającą zaklęcia, ale świecąca laska ma po prostu magiczny blask i działa tak, jakby miała zaklęcie {@spell Continual Flame|XPHB} rzucić na to. Podczas walki Sprika nadal krzyczy. Instruuje inne gobliny, aby trzymały postacie z dala od miski, ponieważ jest to prezent dla potężnego \"mistrza\" z Jaskiń Chaosu.",
         {
           "type": "entries",
           "id": "03e",
@@ -2584,7 +2584,7 @@
     },
     "0:043": {
       "type": "entries",
-      "name": "Wnioski",
+      "name": "Zakończenie",
       "id": "043",
       "entries": [
         "Bohaterowie mogą przejąć Misę Obfitości po pokonaniu goblinów i ich zwierzaka. Ale najpierw muszą wyciągnąć miskę z ognia i pozwolić jej ostygnąć przez kilka minut.",
@@ -2641,8 +2641,8 @@
               "name": "Naprawianie miski",
               "entries": [
                 "Miska może zostać naprawiona przez postać, która w swojej turze wykorzystuje swoją akcję, aby ją w jakiś sposób naprawić. Niektóre postacie mogą mieć specjalne narzędzia. Postać próbująca go naprawić musi odnieść {@dc 10} sprawdzać. Siła, Zręczność lub Inteligencja to dobre umiejętności, których warto używać. Postacie biegle posługujące się Narzędziami Stolarskimi, Narzędziami Smitha lub Narzędziami Majsterkowicza będą mogły efektywnie z nich korzystać.",
-                "Aby prawidłowo naprawić misę, postacie muszą pomyślnie przejść trzy testy umiejętności. Jeśli postać ma {@spell Mending|XPHB} zaklęcie, mogą je rzucić tylko raz; {@spell Mending|XPHB} naprawia tylko niemagiczne obiekty, a miska odzyskuje magię, jeśli zostanie użyte na niej zaklęcie. Jeśli postać rzuca {@spell Mending|XPHB}, postaciom wystarczy pomyślne wykonanie dwóch testów cechy, aby naprawić misę.",
-                "Jeśli postacie nie powiedzie się w pięciu testach umiejętności, zanim zaliczą trzy z nich, przypadkowo rozbiją miskę. Nadal mogą zwrócić go do twierdzy, ale Srebrny Duch Misy rozpływa się w nicość."
+                "Aby prawidłowo naprawić misę, postacie muszą pomyślnie przejść trzy testy cech. Jeśli postać ma {@spell Mending|XPHB} zaklęcie, mogą je rzucić tylko raz; {@spell Mending|XPHB} naprawia tylko niemagiczne obiekty, a miska odzyskuje magię, jeśli zostanie użyte na niej zaklęcie. Jeśli postać rzuca {@spell Mending|XPHB}, postaciom wystarczy pomyślne wykonanie dwóch testów cechy, aby naprawić misę.",
+                "Jeśli postacie nie powiedzie się w pięciu testach cech, zanim zaliczą trzy z nich, przypadkowo rozbiją miskę. Nadal mogą zwrócić go do twierdzy, ale Srebrny Duch Misy rozpływa się w nicość."
               ],
               "id": "04f"
             },
@@ -2674,7 +2674,7 @@
                   "type": "entries",
                   "name": "Korzystanie z akcji Pomoc",
                   "entries": [
-                    "Postacie, które nie wykonują aktywnie testu umiejętności naprawienia miski, mogą skorzystać z {@action Help|XPHB} akcję w swojej turze, aby pomóc tym, którzy aktywnie naprawiają misę. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Postać ta ma przewagę w teście naprawy miski."
+                    "Postacie, które nie wykonują aktywnie testu cechy naprawienia miski, mogą skorzystać z {@action Help|XPHB} akcję w swojej turze, aby pomóc tym, którzy aktywnie naprawiają misę. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Postać ta ma przewagę w teście naprawy miski."
                   ],
                   "id": "052"
                 }
@@ -2684,7 +2684,7 @@
         },
         {
           "type": "entries",
-          "name": "Wnioski",
+          "name": "Zakończenie",
           "id": "049",
           "entries": [
             "Po pokonaniu wrogów bohaterowie mogą zabrać Misę Obfitości z powrotem do Twierdzy na Kresach. Zwracają go na powitanie bohatera i obiecaną nagrodę w wysokości 20 sz każdy. Jeśli Srebrny Duch Miski bezpiecznie znajdzie się w naprawionej misce, każda postać otrzyma dodatkowe 20 sz."
@@ -2728,8 +2728,8 @@
           "name": "Naprawianie miski",
           "entries": [
             "Miska może zostać naprawiona przez postać, która w swojej turze wykorzystuje swoją akcję, aby ją w jakiś sposób naprawić. Niektóre postacie mogą mieć specjalne narzędzia. Postać próbująca go naprawić musi odnieść {@dc 10} sprawdzać. Siła, Zręczność lub Inteligencja to dobre umiejętności, których warto używać. Postacie biegle posługujące się Narzędziami Stolarskimi, Narzędziami Smitha lub Narzędziami Majsterkowicza będą mogły efektywnie z nich korzystać.",
-            "Aby prawidłowo naprawić misę, postacie muszą pomyślnie przejść trzy testy umiejętności. Jeśli postać ma {@spell Mending|XPHB} zaklęcie, mogą je rzucić tylko raz; {@spell Mending|XPHB} naprawia tylko niemagiczne obiekty, a miska odzyskuje magię, jeśli zostanie użyte na niej zaklęcie. Jeśli postać rzuca {@spell Mending|XPHB}, postaciom wystarczy pomyślne wykonanie dwóch testów cechy, aby naprawić misę.",
-            "Jeśli postacie nie powiedzie się w pięciu testach umiejętności, zanim zaliczą trzy z nich, przypadkowo rozbiją miskę. Nadal mogą zwrócić go do twierdzy, ale Srebrny Duch Misy rozpływa się w nicość."
+            "Aby prawidłowo naprawić misę, postacie muszą pomyślnie przejść trzy testy cech. Jeśli postać ma {@spell Mending|XPHB} zaklęcie, mogą je rzucić tylko raz; {@spell Mending|XPHB} naprawia tylko niemagiczne obiekty, a miska odzyskuje magię, jeśli zostanie użyte na niej zaklęcie. Jeśli postać rzuca {@spell Mending|XPHB}, postaciom wystarczy pomyślne wykonanie dwóch testów cechy, aby naprawić misę.",
+            "Jeśli postacie nie powiedzie się w pięciu testach cech, zanim zaliczą trzy z nich, przypadkowo rozbiją miskę. Nadal mogą zwrócić go do twierdzy, ale Srebrny Duch Misy rozpływa się w nicość."
           ],
           "id": "04f"
         },
@@ -2761,7 +2761,7 @@
               "type": "entries",
               "name": "Korzystanie z akcji Pomoc",
               "entries": [
-                "Postacie, które nie wykonują aktywnie testu umiejętności naprawienia miski, mogą skorzystać z {@action Help|XPHB} akcję w swojej turze, aby pomóc tym, którzy aktywnie naprawiają misę. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Postać ta ma przewagę w teście naprawy miski."
+                "Postacie, które nie wykonują aktywnie testu cechy naprawienia miski, mogą skorzystać z {@action Help|XPHB} akcję w swojej turze, aby pomóc tym, którzy aktywnie naprawiają misę. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Postać ta ma przewagę w teście naprawy miski."
               ],
               "id": "052"
             }
@@ -2790,8 +2790,8 @@
       "name": "Naprawianie miski",
       "entries": [
         "Miska może zostać naprawiona przez postać, która w swojej turze wykorzystuje swoją akcję, aby ją w jakiś sposób naprawić. Niektóre postacie mogą mieć specjalne narzędzia. Postać próbująca go naprawić musi odnieść {@dc 10} sprawdzać. Siła, Zręczność lub Inteligencja to dobre umiejętności, których warto używać. Postacie biegle posługujące się Narzędziami Stolarskimi, Narzędziami Smitha lub Narzędziami Majsterkowicza będą mogły efektywnie z nich korzystać.",
-        "Aby prawidłowo naprawić misę, postacie muszą pomyślnie przejść trzy testy umiejętności. Jeśli postać ma {@spell Mending|XPHB} zaklęcie, mogą je rzucić tylko raz; {@spell Mending|XPHB} naprawia tylko niemagiczne obiekty, a miska odzyskuje magię, jeśli zostanie użyte na niej zaklęcie. Jeśli postać rzuca {@spell Mending|XPHB}, postaciom wystarczy pomyślne wykonanie dwóch testów cechy, aby naprawić misę.",
-        "Jeśli postacie nie powiedzie się w pięciu testach umiejętności, zanim zaliczą trzy z nich, przypadkowo rozbiją miskę. Nadal mogą zwrócić go do twierdzy, ale Srebrny Duch Misy rozpływa się w nicość."
+        "Aby prawidłowo naprawić misę, postacie muszą pomyślnie przejść trzy testy cech. Jeśli postać ma {@spell Mending|XPHB} zaklęcie, mogą je rzucić tylko raz; {@spell Mending|XPHB} naprawia tylko niemagiczne obiekty, a miska odzyskuje magię, jeśli zostanie użyte na niej zaklęcie. Jeśli postać rzuca {@spell Mending|XPHB}, postaciom wystarczy pomyślne wykonanie dwóch testów cechy, aby naprawić misę.",
+        "Jeśli postacie nie powiedzie się w pięciu testach cech, zanim zaliczą trzy z nich, przypadkowo rozbiją miskę. Nadal mogą zwrócić go do twierdzy, ale Srebrny Duch Misy rozpływa się w nicość."
       ],
       "id": "04f"
     },
@@ -2816,13 +2816,13 @@
       "type": "entries",
       "name": "Korzystanie z akcji Pomoc",
       "entries": [
-        "Postacie, które nie wykonują aktywnie testu umiejętności naprawienia miski, mogą skorzystać z {@action Help|XPHB} akcję w swojej turze, aby pomóc tym, którzy aktywnie naprawiają misę. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Postać ta ma przewagę w teście naprawy miski."
+        "Postacie, które nie wykonują aktywnie testu cechy naprawienia miski, mogą skorzystać z {@action Help|XPHB} akcję w swojej turze, aby pomóc tym, którzy aktywnie naprawiają misę. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Postać ta ma przewagę w teście naprawy miski."
       ],
       "id": "052"
     },
     "0:049": {
       "type": "entries",
-      "name": "Wnioski",
+      "name": "Zakończenie",
       "id": "049",
       "entries": [
         "Po pokonaniu wrogów bohaterowie mogą zabrać Misę Obfitości z powrotem do Twierdzy na Kresach. Zwracają go na powitanie bohatera i obiecaną nagrodę w wysokości 20 sz każdy. Jeśli Srebrny Duch Miski bezpiecznie znajdzie się w naprawionej misce, każda postać otrzyma dodatkowe 20 sz."

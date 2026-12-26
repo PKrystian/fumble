@@ -26,12 +26,12 @@ const PL_ABILITIES: Record<string, string> = {
 
 const PL_SIZES: Record<string, string> = {
   V: 'Zmienny',
-  T: 'Maleńki',
+  T: 'Malutki',
   S: 'Mały',
   M: 'Średni',
   L: 'Duży',
   H: 'Wielki',
-  G: 'Ogromny',
+  G: 'Gigantyczny',
 };
 
 const PL_FEAT_CATEGORIES: Record<string, string> = {
@@ -84,7 +84,7 @@ const PL_MONSTER_TYPES: Record<string, string> = {
   fey: 'fej',
   fiend: 'czart',
   giant: 'olbrzym',
-  humanoid: 'humanoidalny',
+  humanoid: 'humanoid',
   monstrosity: 'monstrum',
   ooze: 'maź',
   plant: 'roślina',
@@ -134,7 +134,8 @@ export function formatCastingTime(
         const base = `${t.number} ${unit}`;
         return t.condition ? `${base}, ${t.condition}` : base;
       }
-      const unit = t.number === 1 ? t.unit : `${t.unit}s`;
+      const name = t.unit === 'bonus' ? 'bonus action' : t.unit;
+      const unit = t.number === 1 ? name : `${name}s`;
       const base = `${t.number} ${unit}`;
       return t.condition ? `${base}, ${t.condition}` : base;
     })
@@ -387,6 +388,8 @@ export function formatSpeed(speed: Speed, locale: Locale = 'en'): string {
   return parts.join(', ') || '-';
 }
 
+const ALL_SKILLS = 18;
+
 export function formatProficiencies(
   list: Array<Record<string, unknown>> | undefined,
   locale: Locale = 'en',
@@ -396,9 +399,15 @@ export function formatProficiencies(
   for (const group of list) {
     const fixed: string[] = [];
     for (const [key, value] of Object.entries(group)) {
-      if (key === 'choose' && value && typeof value === 'object') {
+      if (key === 'any' && typeof value === 'number')
+        out.push(locale === 'pl' ? `wybierz dowolne ${value}` : `choose any ${value}`);
+      else if (key === 'choose' && value && typeof value === 'object') {
         const choose = value as { from?: string[]; count?: number };
         const count = choose.count ?? 1;
+        if (choose.from?.length === ALL_SKILLS) {
+          out.push(locale === 'pl' ? `wybierz dowolne ${count}` : `choose any ${count}`);
+          continue;
+        }
         const from = (choose.from ?? [])
           .map((value) => titleizeProf(value, locale))
           .join(', ');
@@ -452,13 +461,23 @@ export function formatRuleType(type: string | undefined, locale: Locale = 'en'):
     : (RULE_TYPES[type] ?? type);
 }
 
+const ANY_FEAT: Readonly<Record<string, string>> = {
+  DG: 'any Dark Gift',
+  O: 'any Origin feat',
+};
+
 export function formatFeatRefs(
   feats: Array<Record<string, unknown>> | undefined,
 ): string {
   if (!feats?.length) return '';
   const names: string[] = [];
   for (const group of feats) {
-    for (const key of Object.keys(group)) {
+    for (const [key, value] of Object.entries(group)) {
+      if (key === 'anyFromCategory') {
+        const [category] = (value as { category?: string[] }).category ?? [];
+        names.push(ANY_FEAT[category ?? ''] ?? 'any feat');
+        continue;
+      }
       const base = key.split('|')[0]!;
       const [name, sub] = base.split(';').map((part) => part.trim());
       const titled = titleCase(name!);
@@ -468,9 +487,103 @@ export function formatFeatRefs(
   return names.join(', ');
 }
 
+const PREREQUISITE_PROFICIENCIES: Record<string, { en: string; pl: string }> = {
+  'armor|light': { en: 'Light Armor training', pl: 'Wyszkolenie w lekkich pancerzach' },
+  'armor|medium': {
+    en: 'Medium Armor training',
+    pl: 'Wyszkolenie w średnich pancerzach',
+  },
+  'armor|heavy': { en: 'Heavy Armor training', pl: 'Wyszkolenie w ciężkich pancerzach' },
+  'armor|shield': { en: 'Shield training', pl: 'Wyszkolenie w tarczach' },
+  'weapon|martial': {
+    en: 'Martial weapon proficiency',
+    pl: 'Biegłość w broni wojskowej',
+  },
+};
+
+const PREREQUISITE_FEATURES: Record<string, string> = {
+  'Fighting Style': 'Cecha Styl Walki',
+  Spellcasting: 'Cecha Rzucanie Zaklęć',
+  'Pact Magic': 'Cecha Magia Paktu',
+};
+
+export type PrerequisiteName = (
+  kind: 'feat' | 'race' | 'background',
+  ref: string,
+) => string;
+
+function referenceName(_kind: string, ref: string): string {
+  const [name = '', , display] = ref.split('|');
+  return titleCase(display ?? name)
+    .replace(/\(([a-z])/g, (_, letter: string) => `(${letter.toUpperCase()}`)
+    .replace(/\b(Of|The)\b/g, (word) => word.toLowerCase())
+    .replace(/-[a-z]/g, (part) => part.toUpperCase());
+}
+
+function raceName(race: Record<string, unknown>, name: PrerequisiteName): string {
+  if (typeof race.displayEntry === 'string') return stripMarkup(race.displayEntry);
+  const base = name('race', String(race.name));
+  return race.subrace ? `${base} (${titleCase(String(race.subrace))})` : base;
+}
+
+function prerequisiteExtras(
+  req: Record<string, unknown>,
+  locale: Locale,
+  name: PrerequisiteName,
+): string[] {
+  const parts: string[] = [];
+  const or = locale === 'pl' ? ' lub ' : ' or ';
+  const records = (value: unknown) =>
+    Array.isArray(value) ? (value as Array<Record<string, unknown>>) : [];
+  for (const entry of records(req.proficiency))
+    for (const [kind, value] of Object.entries(entry)) {
+      const label =
+        PREREQUISITE_PROFICIENCIES[`${kind.replace('Group', '')}|${String(value)}`];
+      if (label) parts.push(label[locale]);
+    }
+  const feats = Array.isArray(req.feat) ? (req.feat as string[]) : [];
+  if (feats.length)
+    parts.push(
+      feats
+        .map((ref) =>
+          locale === 'pl' ? `atut ${name('feat', ref)}` : `${name('feat', ref)} feat`,
+        )
+        .join(or),
+    );
+  const races = records(req.race);
+  if (races.length) parts.push(races.map((race) => raceName(race, name)).join(or));
+  const backgrounds = records(req.background);
+  if (backgrounds.length)
+    parts.push(
+      backgrounds
+        .map((entry) => name('background', String(entry.name)))
+        .map((label) =>
+          locale === 'pl' ? `pochodzenie ${label}` : `${label} background`,
+        )
+        .join(or),
+    );
+  const features = Array.isArray(req.feature) ? (req.feature as string[]) : [];
+  if (features.length)
+    parts.push(
+      features
+        .map((feature) =>
+          locale === 'pl'
+            ? (PREREQUISITE_FEATURES[feature] ?? feature)
+            : `${feature} feature`,
+        )
+        .join(or),
+    );
+  if (Array.isArray(req.featCategory) && req.featCategory.includes('D'))
+    parts.push(
+      locale === 'pl' ? 'Dowolny atut smoczego znamienia' : 'Any Dragonmark feat',
+    );
+  return parts;
+}
+
 export function formatPrerequisite(
   prereq: Array<Record<string, unknown>> | undefined,
   locale: Locale = 'en',
+  name: PrerequisiteName = referenceName,
 ): string {
   if (!prereq?.length) return '';
 
@@ -479,19 +592,27 @@ export function formatPrerequisite(
     if (typeof req.level === 'number')
       parts.push(`${locale === 'pl' ? 'Poziom' : 'Level'} ${req.level}+`);
     if (Array.isArray(req.ability)) {
-      for (const ab of req.ability as Array<Record<string, number>>) {
-        for (const [key, value] of Object.entries(ab)) {
-          const ability =
-            locale === 'pl'
-              ? (PL_ABILITIES[key] ?? ABILITIES[key] ?? key)
-              : (ABILITIES[key] ?? key);
-          parts.push(`${ability} ${value}+`);
-        }
-      }
+      const options = (req.ability as Array<Record<string, number>>).map((ab) =>
+        Object.entries(ab)
+          .map(([key, value]) => {
+            const ability =
+              locale === 'pl'
+                ? (PL_ABILITIES[key] ?? ABILITIES[key] ?? key)
+                : (ABILITIES[key] ?? key);
+            return `${ability} ${value}+`;
+          })
+          .join(', '),
+      );
+      parts.push(options.join(locale === 'pl' ? ' lub ' : ' or '));
     }
 
-    if (Array.isArray(req.level)) {
-      for (const lvl of req.level as Array<{
+    const leveled = Array.isArray(req.level)
+      ? req.level
+      : req.level && typeof req.level === 'object'
+        ? [req.level]
+        : [];
+    if (leveled.length) {
+      for (const lvl of leveled as Array<{
         level?: number;
         class?: { name?: string };
       }>) {
@@ -511,7 +632,12 @@ export function formatPrerequisite(
         .filter(Boolean);
       if (summaries.length) parts.push(summaries.join(', '));
     }
-    if (req.spellcasting === true || req.spellcasting2020 === true) {
+    parts.push(...prerequisiteExtras(req, locale, name));
+    if (
+      req.spellcasting === true ||
+      req.spellcasting2020 === true ||
+      req.spellcastingFeature === true
+    ) {
       parts.push(locale === 'pl' ? 'Cecha rzucania zaklęć' : 'Spellcasting feature');
     }
     if (typeof req.other === 'string') parts.push(req.other);
@@ -794,7 +920,7 @@ const PL_ITEM_PROPERTIES: Record<string, string> = {
   RLD: 'Przeładowanie',
   S: 'Specjalna',
   T: 'Rzucana',
-  V: 'Uniwersalna',
+  V: 'Wszechstronna',
   Vst: 'Uniwersalna',
 };
 
@@ -986,6 +1112,15 @@ const PL_ALIGNMENTS: Record<string, string> = {
   A: 'Dowolny charakter',
 };
 
+const ALIGNMENT_GROUPS: Record<string, [english: string, polish: string]> = {
+  'L NX C E': ['Any Evil Alignment', 'Dowolny zły charakter'],
+  'L NX C NY E': ['Any Non-Good Alignment', 'Dowolny charakter poza dobrym'],
+  'NX C G NY E': ['Any Non-Lawful Alignment', 'Dowolny charakter poza praworządnym'],
+  'C G NY E': ['Any Chaotic Alignment', 'Dowolny chaotyczny charakter'],
+  'N NX NY N': ['Any Neutral Alignment', 'Dowolny neutralny charakter'],
+  'NX NY N': ['Any Neutral Alignment', 'Dowolny neutralny charakter'],
+};
+
 export function formatMonsterType(
   type:
     | string
@@ -1019,24 +1154,22 @@ export function formatAlignment(
   locale: Locale = 'en',
 ): string {
   if (!alignment?.length) return '';
-  const tokens: string[] = [];
+  const names = locale === 'pl' ? PL_ALIGNMENTS : ALIGNMENTS;
+  const group = ALIGNMENT_GROUPS[alignment.join(' ')];
+  if (group) return group[locale === 'pl' ? 1 : 0];
+  const words: string[] = [];
+  const options: string[] = [];
   for (const part of alignment) {
-    if (typeof part === 'string')
-      tokens.push(
-        locale === 'pl' ? (PL_ALIGNMENTS[part] ?? part) : (ALIGNMENTS[part] ?? part),
-      );
+    if (typeof part === 'string') words.push(names[part] ?? part);
     else if (part && typeof part === 'object') {
       const obj = part as { special?: string; alignment?: string[] };
-      if (obj.special) tokens.push(obj.special);
-      else if (obj.alignment)
-        tokens.push(
-          ...obj.alignment.map((a) =>
-            locale === 'pl' ? (PL_ALIGNMENTS[a] ?? a) : (ALIGNMENTS[a] ?? a),
-          ),
-        );
+      if (obj.special) words.push(obj.special);
+      else if (obj.alignment) options.push(formatAlignment(obj.alignment, locale));
     }
   }
-  return tokens.join(' ');
+  return [...words, options.join(locale === 'pl' ? ' lub ' : ' or ')]
+    .filter(Boolean)
+    .join(' ');
 }
 
 export function formatMonsterAc(ac: Array<number | { ac?: number }> | undefined): string {
@@ -1594,6 +1727,8 @@ export function formatCostGp(cost: number | undefined, locale: Locale = 'en'): s
 }
 
 function titleizeProf(value: string, locale: Locale = 'en'): string {
+  if (value === 'anyArtisansTool')
+    return locale === 'pl' ? 'dowolne narzędzia rzemieślnicze' : "any Artisan's Tools";
   return locale === 'pl'
     ? (PL_ABILITIES[value] ?? titleCase(value))
     : (ABILITIES[value] ?? titleCase(value));
@@ -1609,7 +1744,7 @@ function titleCase(value: string): string {
   value = String(value);
 
   return value.replace(
-    /(^|\s)([a-z])/g,
+    /(^|\s)(?!(?<=\s)(?:of|the)\s)([a-z])/g,
     (_, pre: string, ch: string) => pre + ch.toUpperCase(),
   );
 }

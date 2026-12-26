@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { Copy, List, Mic, Plus, Square, Trash2, X } from 'lucide-react';
+import { Copy, List, Mic, Plus, Square, Trash2, X, Download, Undo2 } from 'lucide-react';
 import {
   Button,
   IconButton,
@@ -146,16 +146,16 @@ export function SessionLogPage() {
           <h1 className="page-title">{t('nav.sessionLog')}</h1>
           <p className="page-description">{t('sessionLog.description')}</p>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Button onClick={() => setContextsOpen(true)}>
-            {t('sessionLog.contextManage')}
-          </Button>
+        <div className="header-actions">
           {session && (
-            <Button onClick={createSession}>
+            <Button variant="primary" onClick={createSession}>
               <Plus size={16} aria-hidden="true" />
               {t('sessionLog.newSession')}
             </Button>
           )}
+          <Button onClick={() => setContextsOpen(true)}>
+            {t('sessionLog.contextManage')}
+          </Button>
         </div>
       </header>
       <p role="status" className="mb-4 text-xs text-ink-400">
@@ -189,9 +189,12 @@ export function SessionLogPage() {
                 {t('sessionLog.reloadStored')}
               </Button>
             )}
-            <Button onClick={emergencyBackup}>{t('sessionLog.emergencyBackup')}</Button>
+            <Button onClick={emergencyBackup}>
+              <Download size={16} aria-hidden="true" /> {t('sessionLog.emergencyBackup')}
+            </Button>
             {saveStatus.raw !== null && (
               <Button onClick={downloadOriginal}>
+                <Download size={16} aria-hidden="true" />{' '}
                 {t('sessionLog.downloadOriginal')}
               </Button>
             )}
@@ -233,13 +236,13 @@ export function SessionLogPage() {
               setDeleted(null);
             }}
           >
-            {t('sessionLog.undo')}
+            <Undo2 size={16} aria-hidden="true" /> {t('sessionLog.undo')}
           </Button>
         </div>
       )}
-      <div className="grid min-w-0 gap-6 md:grid-cols-[16rem_minmax(0,1fr)]">
+      <div className="grid min-w-0 gap-6 grid-cols-1 md:grid-cols-[16rem_minmax(0,1fr)]">
         <aside className="hidden self-start md:sticky md:top-4 md:block">
-          <h2 className="section-title mb-4">{t('sessionLog.sessions')}</h2>
+          <h2 className="panel-title mb-4">{t('sessionLog.sessions')}</h2>
           <div className="max-h-[calc(100dvh-10rem)] overflow-y-auto pr-1">
             <SessionList {...listProps} />
           </div>
@@ -250,10 +253,8 @@ export function SessionLogPage() {
             {t('sessionLog.sessionsCount', { count: sessions.length })}
           </Button>
           {!session ? (
-            <div
-              className={panelClass('flex flex-col items-center gap-4 p-6 text-center')}
-            >
-              <p className="empty-state">{t('sessionLog.noSessionSelected')}</p>
+            <div className="empty-state flex flex-col items-center gap-3">
+              <p>{t('sessionLog.noSessionSelected')}</p>
               <Button onClick={createSession} variant="primary">
                 <Plus size={16} aria-hidden="true" />
                 {t('sessionLog.startNewSession')}
@@ -288,11 +289,11 @@ export function SessionLogPage() {
                       label={t('sessionLog.exportHeading')}
                       onClick={() => setExportOpen(true)}
                     >
-                      <Copy size={18} aria-hidden="true" />
+                      <Copy size={16} aria-hidden="true" />
                     </IconButton>
                     <IconButton
-                      label={t('sessionLog.deleteSession')}
                       variant="danger"
+                      label={t('sessionLog.deleteSession')}
                       disabled={Boolean(selectedOwnsCapture)}
                       aria-describedby={
                         selectedOwnsCapture ? 'recording-delete-help' : undefined
@@ -319,7 +320,7 @@ export function SessionLogPage() {
                         useSessionStore.getState().deleteSession(session.id);
                       }}
                     >
-                      <Trash2 size={18} aria-hidden="true" />
+                      <Trash2 size={16} aria-hidden="true" />
                     </IconButton>
                   </div>
                   {selectedOwnsCapture && (
@@ -333,7 +334,7 @@ export function SessionLogPage() {
                     {t('sessionLog.metadata')}
                   </summary>
                   <div className="mt-4">
-                    <div className="grid gap-4 lg:grid-cols-3">
+                    <div className="grid gap-4 grid-cols-1 lg:grid-cols-3">
                       <div>
                         <label className="field-label" htmlFor="session-campaign">
                           {t('sessionLog.campaign')}
@@ -485,7 +486,7 @@ export function SessionLogPage() {
                     className={panelClass('space-y-4 p-4')}
                     aria-labelledby="transcription-heading"
                   >
-                    <h2 id="transcription-heading" className="section-title">
+                    <h2 id="transcription-heading" className="panel-title">
                       {t('sessionLog.captureHeading')}
                     </h2>
                     <div className="flex flex-wrap items-center gap-3">
@@ -528,7 +529,7 @@ export function SessionLogPage() {
                     {!speech.supported && (
                       <p className="notice">{t('sessionLog.voiceNotSupported')}</p>
                     )}
-                    <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid gap-4 grid-cols-1 sm:grid-cols-2">
                       <div>
                         <label className="field-label" htmlFor="transcription-language">
                           {t('sessionLog.transcriptionLanguage')}
@@ -671,7 +672,7 @@ export function SessionLogPage() {
             onClick={(event) => event.stopPropagation()}
           >
             <header className="flex shrink-0 items-center justify-between gap-2 border-b border-ink-700 p-4">
-              <h2 id={mobileTitleId} className="section-title">
+              <h2 id={mobileTitleId} className="panel-title">
                 {t('sessionLog.sessions')}
               </h2>
               <IconButton
@@ -680,7 +681,7 @@ export function SessionLogPage() {
                 size="sm"
                 onClick={() => setMobileOpen(false)}
               >
-                <X size={18} aria-hidden="true" />
+                <X size={16} aria-hidden="true" />
               </IconButton>
             </header>
             <div className="space-y-4 overflow-y-auto p-4">

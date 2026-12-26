@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Check, Pencil } from 'lucide-react';
+import { Check, ListPlus, Pencil } from 'lucide-react';
 import { Button, Select } from '@/features/ui/primitives';
 import { useT } from '@/i18n/useT';
 import { LIMITS, RESOURCE_RESETS, uid, type Resource, type ResourceReset } from './model';
+import { mergeResources, resourcesOutdated, type ClassResource } from './classResources';
 import { NumberField, Panel, TextField } from './fields';
 import type { SectionProps } from './sections';
 import { AddButton, RemoveButton, RemovedNotice } from './rows';
@@ -33,7 +34,11 @@ function ResourceTracker({
   );
 }
 
-export function ResourcesPanel({ character, update }: SectionProps) {
+export function ResourcesPanel({
+  character,
+  update,
+  computed = [],
+}: SectionProps & { computed?: readonly ClassResource[] }) {
   const { t } = useT();
   const [editing, setEditing] = useState(false);
   const removal = useRowRemoval(character, 'resources', update);
@@ -59,11 +64,11 @@ export function ResourcesPanel({ character, update }: SectionProps) {
       title={t('character.sheet.panels.resources')}
       action={
         resources.length > 0 && (
-          <Button size="sm" variant="ghost" onClick={() => setEditing(!editing)}>
+          <Button size="sm" onClick={() => setEditing(!editing)}>
             {editing ? (
-              <Check size={14} aria-hidden="true" />
+              <Check size={16} aria-hidden="true" />
             ) : (
-              <Pencil size={14} aria-hidden="true" />
+              <Pencil size={16} aria-hidden="true" />
             )}
             {t(
               editing
@@ -138,6 +143,16 @@ export function ResourcesPanel({ character, update }: SectionProps) {
             />
           ))}
       <AddButton label={t('character.sheet.resources.add')} onClick={add} />
+      {resourcesOutdated(resources, computed) && (
+        <Button
+          size="sm"
+          className="self-start"
+          onClick={() => update({ resources: mergeResources(resources, computed) })}
+        >
+          <ListPlus size={16} aria-hidden="true" />
+          {t('character.sheet.resources.fromClass')}
+        </Button>
+      )}
     </Panel>
   );
 }

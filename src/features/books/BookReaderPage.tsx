@@ -17,7 +17,11 @@ import { BooksDialog } from './BooksDialog';
 import { getBook, loadBookData, readBookChapter, type BookData } from './data';
 import { bookChapterTitle } from './chapterTitle';
 import { bookAnchorHash, readBookAnchor } from './readerAnchor';
-import { chapterForAnchor, resolveReaderTarget } from './readerNavigation';
+import {
+  chapterForAnchor,
+  requestedReaderChapter,
+  resolveReaderTarget,
+} from './readerNavigation';
 import { ReadingStatus } from './ReadingStatus';
 import { useBookReading } from './readingStore';
 
@@ -95,8 +99,15 @@ export function BookReaderPage() {
 
   const total = data?.chapters.length ?? 0;
   const chapterIndex = useMemo(
-    () => requestedChapter ?? (data ? chapterForAnchor(data.chapters, anchor) : 0),
-    [requestedChapter, data, anchor],
+    () =>
+      !data
+        ? (requestedChapter ?? 0)
+        : requestedChapter === null
+          ? chapterForAnchor(data.chapters, anchor)
+          : requestedReaderChapter(data.chapters, requestedChapter, anchor, (index) =>
+              data.overlay ? readBookChapter(data, id!, index) : undefined,
+            ),
+    [requestedChapter, data, anchor, id],
   );
   const originalChapter = data?.chapters[chapterIndex];
   const language = data?.language ?? locale;
@@ -300,7 +311,7 @@ export function BookReaderPage() {
 
   return (
     <div className="flex min-w-0">
-      <aside className="sticky top-0 hidden max-h-dvh w-64 shrink-0 self-start border-r border-ink-700 md:flex md:flex-col xl:w-72">
+      <aside className="sticky top-0 hidden max-h-dvh w-64 shrink-0 self-start border-r border-ink-700 print:hidden md:flex md:flex-col xl:w-72">
         <div className="border-b border-ink-700 p-3">
           <Link to={catalogPath} className="back-link">
             <ArrowLeft size={16} aria-hidden="true" /> {t('common.allBooks')}
@@ -314,7 +325,7 @@ export function BookReaderPage() {
         {total > 0 && (
           <div
             ref={toolbar}
-            className="sticky top-0 z-10 border-b border-ink-800 bg-ink-950 px-4 py-2"
+            className="sticky top-0 z-10 border-b border-ink-800 bg-ink-950 px-4 py-2 print:hidden"
           >
             <div className="flex flex-wrap items-center gap-2">
               <Button

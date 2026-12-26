@@ -1,7 +1,9 @@
 import {
+  abilityScore,
   ABILITY_KEYS,
   SKILLS,
   armorClass,
+  effectiveMaxHp,
   classLevel,
   initiativeBonus,
   passiveScore,
@@ -123,7 +125,7 @@ export function characterToRoll20(character: Character, context: CharacterContex
   attributes.set('pb', pb);
   for (const key of ABILITY_KEYS) {
     const ability = ABILITY_NAMES[key];
-    const score = character.abilities[key];
+    const score = abilityScore(character, key);
     attributes.set(`${ability}_base`, score);
     attributes.set(ability, score);
     attributes.set(`${ability}_mod`, modifier(score));
@@ -142,7 +144,7 @@ export function characterToRoll20(character: Character, context: CharacterContex
   attributes.set('passive_wisdom', passiveScore(character, 'perception'));
   attributes.set('initiative_bonus', initiativeBonus(character));
   attributes.set('ac', armorClass(character));
-  attributes.set('hp', character.hp.current, character.hp.max);
+  attributes.set('hp', character.hp.current, effectiveMaxHp(character.hp));
   attributes.set('hp_temp', character.hp.temp || '');
   attributes.set('speed', character.speed.walk);
   attributes.set('inspiration', character.inspiration ? 'on' : 0);

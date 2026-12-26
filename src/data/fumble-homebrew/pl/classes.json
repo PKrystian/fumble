@@ -78,7 +78,7 @@
         [
           "4",
           "+2",
-          "Poprawa Wartości Cechy",
+          "Zwiększenie Wartości Cech",
           "4",
           "7",
           "4",
@@ -142,7 +142,7 @@
         [
           "8",
           "+3",
-          "Poprawa Wartości Cechy",
+          "Zwiększenie Wartości Cech",
           "4",
           "12",
           "4",
@@ -206,7 +206,7 @@
         [
           "12",
           "+4",
-          "Poprawa Wartości Cechy",
+          "Zwiększenie Wartości Cech",
           "5",
           "16",
           "4",
@@ -270,7 +270,7 @@
         [
           "16",
           "+5",
-          "Poprawa Wartości Cechy",
+          "Zwiększenie Wartości Cech",
           "5",
           "18",
           "4",
@@ -359,42 +359,42 @@
             "type": "entries",
             "name": "Sztuczki",
             "entries": [
-              "Znasz trzy wybrane przez siebie sztuczki z listy zaklęć Wiedźmy. Zalecane są {@spell Cackle|Fumble|Chichot}, {@spell Guidance|XPHB} i {@spell Mending|XPHB} (sztuczka {@spell Cackle|Fumble|Chichot} znajduje się w sekcji \"Nowe zaklęcia\" na końcu opisu tej klasy). Za każdym razem, gdy zdobywasz poziom Wiedźmy, możesz zastąpić jedną znaną sztuczkę inną wybraną sztuczką z listy zaklęć Wiedźmy. Gdy osiągniesz 4. i 10. poziom Wiedźmy, poznajesz kolejną wybraną sztuczkę Wiedźmy, zgodnie z kolumną Znane sztuczki w tabeli Wiedźmy."
+              "Znasz trzy wybrane przez siebie sztuczki z listy zaklęć Wiedźmy. Zalecane są {@spell Cackle|Fumble|Chichot}, {@spell Guidance|XPHB|Wskazówka} i {@spell Mending|XPHB|Naprawa} (sztuczka {@spell Cackle|Fumble|Chichot} znajduje się w sekcji \"Nowe zaklęcia\" na końcu opisu tej klasy). Za każdym razem, gdy zdobywasz poziom Wiedźmy, możesz zastąpić jedną znaną sztuczkę inną wybraną sztuczką z listy zaklęć Wiedźmy. Gdy osiągniesz 4. i 10. poziom Wiedźmy, poznajesz kolejną wybraną sztuczkę Wiedźmy, zgodnie z kolumną Znane sztuczki w tabeli Wiedźmy."
             ]
           },
           {
             "type": "entries",
             "name": "Miejsca zaklęć",
             "entries": [
-              "Tabela Cech Wiedźmy pokazuje, ile masz miejsc na rzucanie zaklęć 1. poziomu i wyższych. Odzyskujesz wszystkie zużyte miejsca po zakończeniu {@variantrule Long Rest|XPHB}."
+              "Tabela Cech Wiedźmy pokazuje, ile masz miejsc na rzucanie zaklęć 1. poziomu i wyższych. Odzyskujesz wszystkie zużyte miejsca po zakończeniu {@variantrule Long Rest|XPHB|długiego odpoczynku}."
             ]
           },
           {
             "type": "entries",
             "name": "Przygotowane zaklęcia poziomu 1+",
             "entries": [
-              "Przygotowujesz listę zaklęć 1. poziomu i wyższych, które możesz rzucać dzięki tej cesze. Na początek wybierz cztery zaklęcia z listy zaklęć Wiedźmy. Zalecane są {@spell Bane|XPHB}, {@spell Cure Wounds|XPHB}, {@spell Detect Magic|XPHB} i {@spell Witch's Grasp|Fumble|Uścisk Wiedźmy}. Liczba zaklęć na twojej liście zwiększa się wraz ze zdobywaniem poziomów Wiedźmy, zgodnie z kolumną Przygotowane zaklęcia w tabeli Cechy Wiedźmy. Za każdym razem, gdy liczba ta wzrasta, wybierz dodatkowe zaklęcia z listy zaklęć Wiedźmy, aż liczba zaklęć na liście zrówna się z wartością w tabeli. Wybrane zaklęcia muszą być poziomu, na który masz miejsca zaklęć. Przykładowo, jeśli jesteś Wiedźmą 3. poziomu, twoja lista może zawierać sześć zaklęć 1. lub 2. poziomu w dowolnej kombinacji. Jeśli inna cecha Wiedźmy zapewnia ci zaklęcia, które zawsze masz przygotowane, nie wliczają się one do liczby zaklęć przygotowywanych dzięki tej cesze, ale nadal są dla ciebie zaklęciami Wiedźmy."
+              "Przygotowujesz listę zaklęć 1. poziomu i wyższych, które możesz rzucać dzięki tej cesze. Na początek wybierz cztery zaklęcia z listy zaklęć Wiedźmy. Zalecane są {@spell Bane|XPHB|Zmora}, {@spell Cure Wounds|XPHB|Leczenie Ran}, {@spell Detect Magic|XPHB|Wykryj Magię} i {@spell Witch's Grasp|Fumble|Uścisk Wiedźmy}. Liczba zaklęć na twojej liście zwiększa się wraz ze zdobywaniem poziomów Wiedźmy, zgodnie z kolumną Przygotowane zaklęcia w tabeli Cechy Wiedźmy. Za każdym razem, gdy liczba ta wzrasta, wybierz dodatkowe zaklęcia z listy zaklęć Wiedźmy, aż liczba zaklęć na liście zrówna się z wartością w tabeli. Wybrane zaklęcia muszą być poziomu, na który masz miejsca zaklęć. Przykładowo, jeśli jesteś Wiedźmą 3. poziomu, twoja lista może zawierać sześć zaklęć 1. lub 2. poziomu w dowolnej kombinacji. Jeśli inna cecha Wiedźmy zapewnia ci zaklęcia, które zawsze masz przygotowane, nie wliczają się one do liczby zaklęć przygotowywanych dzięki tej cesze, ale nadal są dla ciebie zaklęciami Wiedźmy."
             ]
           },
           {
             "type": "entries",
             "name": "Zmiana przygotowanych zaklęć",
             "entries": [
-              "Za każdym razem, gdy kończysz {@variantrule Long Rest|XPHB}, możesz zmienić listę przygotowanych zaklęć, zastępując dowolne z nich innymi zaklęciami Wiedźmy, na które masz miejsca."
+              "Za każdym razem, gdy kończysz {@variantrule Long Rest|XPHB|długi odpoczynek}, możesz zmienić listę przygotowanych zaklęć, zastępując dowolne z nich innymi zaklęciami Wiedźmy, na które masz miejsca."
             ]
           },
           {
             "type": "entries",
             "name": "Cecha do rzucania zaklęć",
             "entries": [
-              "Mądrość jest twoją cechą do {@variantrule Spellcasting|XGE} zaklęć Wiedźmy."
+              "Mądrość jest twoją cechą do {@variantrule Spellcasting|XGE|rzucania zaklęć} Wiedźmy."
             ]
           },
           {
             "type": "entries",
             "name": "Ognisko magiczne na czarowaniu",
             "entries": [
-              "Możesz używać ogniska magicznego tajemnego jako {@variantrule Spellcasting Focus|XPHB} swoich zaklęć Wiedźmy. Wiedźmy mogą również używać jako ogniska magicznego tajemnego nietypowych, własnoręcznie wykonanych lub przerobionych przedmiotów, takich jak miotły, noże kuchenne, czajniki, lalki lub podobne domowe przedmioty. Aby użyć takiego przedmiotu jako ogniska magicznego tajemnego, musisz poświęcić 1 godzinę na medytację i przeznaczyć go do tego celu."
+              "Możesz używać ogniska magicznego tajemnego jako {@variantrule Spellcasting Focus|XPHB|ognisko magiczne} swoich zaklęć Wiedźmy. Wiedźmy mogą również używać jako ogniska magicznego tajemnego nietypowych, własnoręcznie wykonanych lub przerobionych przedmiotów, takich jak miotły, noże kuchenne, czajniki, lalki lub podobne domowe przedmioty. Aby użyć takiego przedmiotu jako ogniska magicznego tajemnego, musisz poświęcić 1 godzinę na medytację i przeznaczyć go do tego celu."
             ]
           },
           {
@@ -412,23 +412,23 @@
                 "rows": [
                   [
                     "1",
-                    "{@spell Bane|XPHB}, {@spell Tasha's Hideous Laughter|XPHB|Upiorny Śmiech}, {@spell Witch's Grasp|Fumble|Uścisk Wiedźmy}*"
+                    "{@spell Bane|XPHB|Zmora}, {@spell Tasha's Hideous Laughter|XPHB|Upiorny Śmiech}, {@spell Witch's Grasp|Fumble|Uścisk Wiedźmy}*"
                   ],
                   [
                     "2",
-                    "{@spell Blindness/Deafness|XPHB}, {@spell Ray of Enfeeblement|XPHB}, {@spell Tongue-Tie|Fumble|Więzy Języka}*"
+                    "{@spell Blindness/Deafness|XPHB|Ślepota/Głuchota}, {@spell Ray of Enfeeblement|XPHB|Promień Osłabienia}, {@spell Tongue-Tie|Fumble|Więzy Języka}*"
                   ],
                   [
                     "3",
-                    "{@spell Bestow Curse|XPHB}, {@spell Swineskin|Fumble|Skóra Świni}*"
+                    "{@spell Bestow Curse|XPHB|Rzuć Klątwę}, {@spell Swineskin|Fumble|Skóra Świni}*"
                   ],
                   [
                     "4",
-                    "{@spell Phantasmal Killer|XPHB}, {@spell Polymorph|XPHB}, {@spell Spellwarping Curse|Fumble|Klątwa Zniekształcenia Zaklęcia}*"
+                    "{@spell Phantasmal Killer|XPHB|Widmowy Zabójca}, {@spell Polymorph|XPHB|Przemiana}, {@spell Spellwarping Curse|Fumble|Klątwa Zniekształcenia Zaklęcia}*"
                   ],
                   [
                     "6",
-                    "{@spell Otto's Irresistible Dance|XPHB|Nieodparty Taniec}, {@spell Flesh to Stone|XPHB}"
+                    "{@spell Otto's Irresistible Dance|XPHB|Nieodparty Taniec}, {@spell Flesh to Stone|XPHB|Ciało w Kamień}"
                   ],
                   [
                     "8",
@@ -436,7 +436,7 @@
                   ],
                   [
                     "9",
-                    "{@spell Imprisonment|XPHB}"
+                    "{@spell Imprisonment|XPHB|Uwięzienie}"
                   ]
                 ]
               }
@@ -448,40 +448,40 @@
         "level": 1,
         "name": "Znaki Wiedźmy",
         "entries": [
-          "Nadajesz codziennym materiałom i czynnościom odrobinę magii, dzięki czemu owoce twojej pracy zyskują subtelną, lecz potężną moc. Roztropne wiedźmy szybko odkrywają, że zwykłe obowiązki mogą być równie użyteczne jak efektowne formy {@variantrule Spellcasting|XGE}. Równie łatwo kierują magią, gotując lecznicze posiłki, uprawiając dziwne lekarstwa w ogrodach, wyplatając bransoletki uroku i wszywając ochronę w szwy ubrań. Wzmacniają też swoich chowańców, by pomagali im w {@variantrule Spellcasting|XGE}. Drobne owoce wiedźmiego rzemiosła - mikstury, maści, jednorazowe uroki i przysługi - nazywa się zazwyczaj znakami, a każda wiedźma może w ciągu życia stworzyć ich niezliczoną liczbę. Wiele wiedźm zarabia na życie, wymieniając znaki z potrzebującymi, choć niewiele z nich się w ten sposób bogaci. Każde zaklęcie Wiedźmy 1. poziomu, którego celem jest co najmniej jedna istota, można zamienić w znak, poświęcając 1 godzinę pracy i używając narzędzi rzemieślniczych albo {@item Herbalism Kit|XPHB}. Aby go stworzyć, musisz mieć niezużyte miejsce zaklęcia wystarczająco wysokiego poziomu, by rzucić zaklęcie, choć nie musisz mieć go przygotowanego, oraz zdać test Mądrości przy użyciu narzędzi o ST 10 + poziom zaklęcia. Przy porażce przedmiot nie powstaje, chyba że wydasz miejsce zaklęcia tego zaklęcia. Możesz spróbować stworzyć jeden znak podczas krótkiego albo {@variantrule Long Rest|XPHB}. Znaki przyjmują formę odpowiednią do użytych narzędzi. {@item Herbalism Kit|XPHB} może wytworzyć miksturę albo maść, a narzędzia kucharza babeczkę. Po stworzeniu znak pozwala trzymającej go istocie rzucić zaklęcie, używając ST twoich zaklęć, premii do ataków zaklęciami i cechy {@variantrule Spellcasting|XGE}. Jeśli zaklęcie wymaga {@condition Concentration|XPHB}, istota musi się koncentrować. Znak traci wtedy magiczne właściwości i staje się zwykłym przedmiotem swojego rodzaju. Możesz utrzymywać liczbę aktywnych znaków równą swojej premii biegłości. Jeśli stworzysz kolejny znak po osiągnięciu limitu, magia najstarszego znaku zanika."
+          "Nadajesz codziennym materiałom i czynnościom odrobinę magii, dzięki czemu owoce twojej pracy zyskują subtelną, lecz potężną moc. Roztropne wiedźmy szybko odkrywają, że zwykłe obowiązki mogą być równie użyteczne jak efektowne formy {@variantrule Spellcasting|XGE}. Równie łatwo kierują magią, gotując lecznicze posiłki, uprawiając dziwne lekarstwa w ogrodach, wyplatając bransoletki uroku i wszywając ochronę w szwy ubrań. Wzmacniają też swoich chowańców, by pomagali im w {@variantrule Spellcasting|XGE|rzucaniu zaklęć}. Drobne owoce wiedźmiego rzemiosła - mikstury, maści, jednorazowe uroki i przysługi - nazywa się zazwyczaj znakami, a każda wiedźma może w ciągu życia stworzyć ich niezliczoną liczbę. Wiele wiedźm zarabia na życie, wymieniając znaki z potrzebującymi, choć niewiele z nich się w ten sposób bogaci. Każde zaklęcie Wiedźmy 1. poziomu, którego celem jest co najmniej jedna istota, można zamienić w znak, poświęcając 1 godzinę pracy i używając narzędzi rzemieślniczych albo {@item Herbalism Kit|XPHB|Zestaw Zielarski}. Aby go stworzyć, musisz mieć niezużyte miejsce zaklęcia wystarczająco wysokiego poziomu, by rzucić zaklęcie, choć nie musisz mieć go przygotowanego, oraz zdać test Mądrości przy użyciu narzędzi o ST 10 + poziom zaklęcia. Przy porażce przedmiot nie powstaje, chyba że wydasz miejsce zaklęcia tego zaklęcia. Możesz spróbować stworzyć jeden znak podczas krótkiego albo {@variantrule Long Rest|XPHB}. Znaki przyjmują formę odpowiednią do użytych narzędzi. {@item Herbalism Kit|XPHB|Zestaw Zielarski} może wytworzyć miksturę albo maść, a narzędzia kucharza babeczkę. Po stworzeniu znak pozwala trzymającej go istocie rzucić zaklęcie, używając ST twoich zaklęć, premii do ataków zaklęciami i cechy {@variantrule Spellcasting|XGE}. Jeśli zaklęcie wymaga {@condition Concentration|XPHB|koncentracji}, istota musi się koncentrować. Znak traci wtedy magiczne właściwości i staje się zwykłym przedmiotem swojego rodzaju. Możesz utrzymywać liczbę aktywnych znaków równą swojej premii biegłości. Jeśli stworzysz kolejny znak po osiągnięciu limitu, magia najstarszego znaku zanika."
         ]
       },
       {
         "level": 1,
         "name": "Chowaniec Wiedźmy",
         "entries": [
-          "Chowaniec wiedźmy jest jej dożywotnim towarzyszem i przyjacielem. Możesz nawiązać magiczną więź z chętnym {@creature Badger|XMM}, nietoperzem, kotem, {@creature Crab|XMM}, {@creature Frog|XMM} (ropuchem), kozą, {@creature Hawk|XMM}, {@creature Lizard|XMM}, {@creature Octopus|XMM}, sową, {@creature Quipper|MM} (rybą), szczurem, {@creature Raven|XMM}, {@creature Sea Horse|MM}, {@creature Scorpion|XMM}, {@creature Spider|XMM}, {@creature Venomous Snake|XMM} albo {@creature Weasel|XMM} (lisem), a także dowolną istotą o ST 0 zaakceptowaną przez GM.",
+          "Chowaniec wiedźmy jest jej dożywotnim towarzyszem i przyjacielem. Możesz nawiązać magiczną więź z chętnym {@creature Badger|XMM|borsukiem}, nietoperzem, kotem, {@creature Crab|XMM|krabem}, {@creature Frog|XMM|żabą} (ropuchą), kozą, {@creature Hawk|XMM|jastrzębiem}, {@creature Lizard|XMM|jaszczurką}, {@creature Octopus|XMM|ośmiornicą}, sową, {@creature Quipper|MM|kąsaczem} (rybą), szczurem, {@creature Raven|XMM|krukiem}, {@creature Sea Horse|MM|konikiem morskim}, {@creature Scorpion|XMM|skorpionem}, {@creature Spider|XMM|pająkiem}, {@creature Venomous Snake|XMM|jadowitym wężem} lub {@creature Weasel|XMM|łasicą} (lisem) albo z dowolnym stworzeniem o SW 0 zatwierdzonym przez MG.",
           {
             "type": "entries",
             "name": "Więź Wiedźmy",
             "entries": [
-              "Twój chowaniec ma liczbę {@variantrule Hit Points|XPHB} równą twojemu poziomowi Wiedźmy albo wartości w jego {@variantrule Stat Block|XPHB}, zależnie od tego, która jest wyższa. Potrafi mówić, ale nie czytać ani pisać, w jednym znanym ci języku. Chowaniec działa niezależnie od ciebie, ale zazwyczaj wykonuje twoje polecenia."
+              "Twój chowaniec ma liczbę {@variantrule Hit Points|XPHB|punktów wytrzymałości} równą twojemu poziomowi Wiedźmy albo wartości w jego {@variantrule Stat Block|XPHB|bloku statystyk}, zależnie od tego, która jest wyższa. Potrafi mówić, ale nie czytać ani pisać, w jednym znanym ci języku. Chowaniec działa niezależnie od ciebie, ale zazwyczaj wykonuje twoje polecenia."
             ]
           },
           {
             "type": "entries",
             "name": "Połączenie Telepatyczne",
             "entries": [
-              "Możesz porozumiewać się telepatycznie z chowańcem niezależnie od odległości. Ponadto w ramach {@variantrule Bonus Action|XPHB} możesz widzieć oczami chowańca i słyszeć to, co on słyszy, do początku swojej następnej tury, korzystając ze wszystkich jego specjalnych zmysłów."
+              "Możesz porozumiewać się telepatycznie z chowańcem niezależnie od odległości. Ponadto w ramach {@variantrule Bonus Action|XPHB|akcji dodatkowej} możesz widzieć oczami chowańca i słyszeć to, co on słyszy, do początku swojej następnej tury, korzystając ze wszystkich jego specjalnych zmysłów."
             ]
           },
           {
             "type": "entries",
             "name": "Magiczny Asystent",
             "entries": [
-              "Gdy rzucasz zaklęcie o zasięgu Dotyk, twój chowaniec może dostarczyć jego efekt tak, jakby sam je rzucił. Musi znajdować się w promieniu 100 stóp od ciebie i użyć Reakcji, by dostarczyć zaklęcie w chwili jego rzucania. Jeśli zaklęcie wymaga {@variantrule Attack Roll|XPHB}, chowaniec używa twojego modyfikatora ataku. Jeśli w wyniku otrzymania obrażeń albo uzyskania stanu {@condition Incapacitated|XPHB} tracisz {@condition Concentration|XPHB} na zaklęciu, chowaniec może tymczasowo koncentrować się na nim za ciebie. Jeśli w chwili utraty {@condition Concentration|XPHB} znajduje się w promieniu 100 stóp, może przejąć koncentrację w ramach Reakcji. Na początku swojej następnej tury możesz w ramach {@variantrule Bonus Action|XPHB} przenieść {@condition Concentration|XPHB} na zaklęciu z powrotem na siebie. W przeciwnym razie zaklęcie się kończy. Jeśli chowaniec musi wykonać {@variantrule Saving Throw|XPHB}, by utrzymać {@condition Concentration|XPHB}, może użyć twojej premii do rzutu obronnego na Kondycję zamiast własnej. Zaklęcie kończy się, gdy chowaniec straci {@condition Concentration|XPHB}. Gdy chowaniec przejmie koncentrację w ten sposób, nie może zrobić tego ponownie, dopóki nie zakończysz krótkiego albo {@variantrule Long Rest|XPHB}."
+              "Gdy rzucasz zaklęcie o zasięgu Dotyk, twój chowaniec może dostarczyć jego efekt tak, jakby sam je rzucił. Musi znajdować się w promieniu 100 stóp od ciebie i użyć Reakcji, by dostarczyć zaklęcie w chwili jego rzucania. Jeśli zaklęcie wymaga {@variantrule Attack Roll|XPHB|rzutu ataku}, chowaniec używa twojego modyfikatora ataku. Jeśli w wyniku otrzymania obrażeń albo uzyskania stanu {@condition Incapacitated|XPHB} tracisz {@condition Concentration|XPHB|koncentrację} na zaklęciu, chowaniec może tymczasowo koncentrować się na nim za ciebie. Jeśli w chwili utraty {@condition Concentration|XPHB|koncentracji} znajduje się w promieniu 100 stóp, może przejąć koncentrację w ramach Reakcji. Na początku swojej następnej tury możesz w ramach {@variantrule Bonus Action|XPHB|akcji dodatkowej} przenieść {@condition Concentration|XPHB} na zaklęciu z powrotem na siebie. W przeciwnym razie zaklęcie się kończy. Jeśli chowaniec musi wykonać {@variantrule Saving Throw|XPHB|rzut obronny}, by utrzymać {@condition Concentration|XPHB|koncentrację}, może użyć twojej premii do rzutu obronnego na Kondycję zamiast własnej. Zaklęcie kończy się, gdy chowaniec straci {@condition Concentration|XPHB|koncentrację}. Gdy chowaniec przejmie koncentrację w ten sposób, nie może zrobić tego ponownie, dopóki nie zakończysz krótkiego albo {@variantrule Long Rest|XPHB}."
             ]
           },
           {
             "type": "entries",
             "name": "Walka i Wskrzeszanie",
             "entries": [
-              "W walce chowaniec wykonuje własny rzut na {@variantrule Initiative|XPHB} i działa w swojej turze. Gdy twój chowaniec miałby zostać zredukowany do 0 {@variantrule Hit Points|XPHB}, możesz wydać miejsce zaklęcia 1. poziomu lub wyższego, by zamiast tego zredukować go do 1 Punktu Wytrzymałości (bez użycia akcji), o ile nie masz stanu {@condition Incapacitated|XPHB}. Jeśli chowaniec umrze, jego ciało znika, a ty możesz odprawić {@variantrule Ritual|XPHB}, by ożywić go podczas krótkiego albo {@variantrule Long Rest|XPHB}. Rytuał wymaga ziół lub kadzidła o wartości 10 sztuk złota, a chowaniec wraca do życia ze wszystkimi {@variantrule Hit Points|XPHB} w {@variantrule Unoccupied Space|XPHB} w promieniu 5 stóp od ciebie."
+              "W walce chowaniec wykonuje własny rzut na {@variantrule Initiative|XPHB|inicjatywę} i działa w swojej turze. Gdy twój chowaniec miałby zostać zredukowany do 0 {@variantrule Hit Points|XPHB|punktów wytrzymałości}, możesz wydać miejsce zaklęcia 1. poziomu lub wyższego, by zamiast tego zredukować go do 1 Punktu Wytrzymałości (bez użycia akcji), o ile nie masz stanu {@condition Incapacitated|XPHB}. Jeśli chowaniec umrze, jego ciało znika, a ty możesz odprawić {@variantrule Ritual|XPHB}, by ożywić go podczas krótkiego albo {@variantrule Long Rest|XPHB}. Rytuał wymaga ziół lub kadzidła o wartości 10 sztuk złota, a chowaniec wraca do życia ze wszystkimi {@variantrule Hit Points|XPHB|punktami wytrzymałości} w {@variantrule Unoccupied Space|XPHB|niezajętej przestrzeni} w promieniu 5 stóp od ciebie."
             ]
           },
           {
@@ -509,7 +509,7 @@
             "type": "entries",
             "name": "Zagrożenie",
             "entries": [
-              "Istota zmusza cię do wykonania {@variantrule Saving Throw|XPHB}."
+              "Istota zmusza cię do wykonania {@variantrule Saving Throw|XPHB|rzutu obronnego}."
             ]
           },
           {
@@ -530,7 +530,7 @@
             "type": "entries",
             "name": "Ołowiane Buty",
             "entries": [
-              "Ruch {@variantrule Target|XPHB} zmniejsza się do 5 stóp, a ono nie może wykonywać ataków okazyjnych."
+              "Ruch {@variantrule Target|XPHB|celu} zmniejsza się do 5 stóp, a ono nie może wykonywać ataków okazyjnych."
             ]
           },
           {
@@ -544,12 +544,12 @@
             "type": "entries",
             "name": "Mściwy Blask",
             "entries": [
-              "{@variantrule Target|XPHB} zaczyna świecić zielonym wiedźmim światłem, które zapewnia {@variantrule Dim Light|XPHB} w promieniu 5 stóp. Nie może korzystać ze stanu {@condition Invisible|XPHB}, a ataki przeciwko niemu mają {@variantrule Advantage|XPHB}, jeśli atakujący je widzi. Klątwa trwa 1 minutę. Kończy się wcześniej, gdy przeklęta istota umrze, nałożysz na nią inną Klątwę Odwetową albo zakończysz klątwę w ramach akcji. Możesz użyć tej cechy dwa razy, a zużyte użycia odzyskujesz po zakończeniu krótkiego lub {@variantrule Long Rest|XPHB}. Jeśli ty lub twoi sojusznicy rozpoczęliście walkę z istotą, może ona wykonać rzut obronny na Charyzmę przeciwko ST twoich zaklęć. Przy udanym {@variantrule Saving Throw|XPHB} klątwa nie działa, a ty nie zużywasz użycia tej cechy.",
+              "{@variantrule Target|XPHB} zaczyna świecić zielonym wiedźmim światłem, które zapewnia {@variantrule Dim Light|XPHB|półmrok} w promieniu 5 stóp. Nie może korzystać ze stanu {@condition Invisible|XPHB}, a ataki przeciwko niemu mają {@variantrule Advantage|XPHB|przewagę}, jeśli atakujący je widzi. Klątwa trwa 1 minutę. Kończy się wcześniej, gdy przeklęta istota umrze, nałożysz na nią inną Klątwę Odwetową albo zakończysz klątwę w ramach akcji. Możesz użyć tej cechy dwa razy, a zużyte użycia odzyskujesz po zakończeniu krótkiego lub {@variantrule Long Rest|XPHB}. Jeśli ty lub twoi sojusznicy rozpoczęliście walkę z istotą, może ona wykonać rzut obronny na Charyzmę przeciwko ST twoich zaklęć. Przy udanym {@variantrule Saving Throw|XPHB|rzucie obronnym} klątwa nie działa, a ty nie zużywasz użycia tej cechy.",
               {
                 "type": "inset",
-                "name": "Wskazówka dla GM: Uraza wiedźmy",
+                "name": "Wskazówka dla MG: Uraza wiedźmy",
                 "entries": [
-                  "Czasami istota wykroczy przeciwko wiedźmie, której nie ma na miejscu albo która nie może od razu dokonać odwetu, na przykład łamiąc obietnicę pod jej nieobecność albo uderzając ją i pozbawiając stanu {@condition Unconscious|XPHB}. W takich sytuacjach GM może uznać, że wiedźma może użyć Klątwy Odwetowej przeciwko tej istocie przy następnym wejściu do walki. Niektóre czyny są tak rażące wobec kosmicznej równowagi, że zasługują na trwalszą karę. Zdrada zaufanego {@variantrule Ally|XPHB}, kradzież szczególnie znaczącego artefaktu albo przemoc w miejscu wiecznego pokoju mogą zasłużyć na trwałą klątwę. GM może uznać, że skutki Klątwy Odwetowej trwają dłużej niż 1 minutę: cykl księżyca, rok i dzień albo nawet bezterminowo. W takich przypadkach naprawienie krzywdy zwykle kończy klątwę, podobnie jak inne sposoby łamania klątw."
+                  "Czasami istota wykroczy przeciwko wiedźmie, której nie ma na miejscu albo która nie może od razu dokonać odwetu, na przykład łamiąc obietnicę pod jej nieobecność albo uderzając ją i pozbawiając stanu {@condition Unconscious|XPHB}. W takich sytuacjach MG może uznać, że wiedźma może użyć Klątwy Odwetowej przeciwko tej istocie przy następnym wejściu do walki. Niektóre czyny są tak rażące wobec kosmicznej równowagi, że zasługują na trwalszą karę. Zdrada zaufanego {@variantrule Ally|XPHB}, kradzież szczególnie znaczącego artefaktu albo przemoc w miejscu wiecznego pokoju mogą zasłużyć na trwałą klątwę. MG może uznać, że skutki Klątwy Odwetowej trwają dłużej niż 1 minutę: cykl księżyca, rok i dzień albo nawet bezterminowo. W takich przypadkach naprawienie krzywdy zwykle kończy klątwę, podobnie jak inne sposoby łamania klątw."
                 ]
               }
             ]
@@ -565,16 +565,16 @@
       },
       {
         "level": 4,
-        "name": "Poprawa Wartości Cechy",
+        "name": "Zwiększenie Wartości Cech",
         "entries": [
-          "Zyskujesz atut {@feat Ability Score Improvement|XPHB} albo inny wybrany atut, do którego spełniasz wymagania. Zyskujesz tę cechę ponownie na 8., 12. i 16. poziomie Wiedźmy."
+          "Zyskujesz atut {@feat Ability Score Improvement|XPHB|Zwiększenie Wartości Cech} albo inny wybrany atut, do którego spełniasz wymagania. Zyskujesz tę cechę ponownie na 8., 12. i 16. poziomie Wiedźmy."
         ]
       },
       {
         "level": 5,
         "name": "Talizmany Wiedźmy",
         "entries": [
-          "Gdy wkładasz całe serce w swoje rzemiosło i poświęcasz cząstkę siebie tworzonym przedmiotom, możesz spleść swoją magię w talizman, który przetrwa wiecznie. Wiele wiedźm tworzy talizmany z ubrań, ale popularne są też miotły, athame, klucze i narzędzia - szczególnie miotły, które służą wiedźmie za fantastyczny środek transportu. Większość wiedźm tworzy talizmany dla towarzyszy, bohaterów, ukochanych albo młodszych wiedźm pod swoją opieką, lecz niektóre strzegą ich zazdrośnie. W ramach akcji, gdy widzisz talizman, możesz odzyskać poświęcone miejsce zaklęcia. Talizman przestaje być magicznym przedmiotem, a ty odzyskujesz to miejsce przy następnym zakończeniu {@variantrule Long Rest|XPHB}. Podobnie, jeśli talizman zostanie zniszczony, odzyskujesz miejsce po zakończeniu kolejnego {@variantrule Long Rest|XPHB}. Zawsze znasz odległość i kierunek do stworzonego przez siebie talizmanu, jeśli znajdujesz się na tej samej sferze egzystencji. Możesz tworzyć następujące rodzaje talizmanów.",
+          "Gdy wkładasz całe serce w swoje rzemiosło i poświęcasz cząstkę siebie tworzonym przedmiotom, możesz spleść swoją magię w talizman, który przetrwa wiecznie. Wiele wiedźm tworzy talizmany z ubrań, ale popularne są też miotły, athame, klucze i narzędzia - szczególnie miotły, które służą wiedźmie za fantastyczny środek transportu. Większość wiedźm tworzy talizmany dla towarzyszy, bohaterów, ukochanych albo młodszych wiedźm pod swoją opieką, lecz niektóre strzegą ich zazdrośnie. W ramach akcji, gdy widzisz talizman, możesz odzyskać poświęcone miejsce zaklęcia. Talizman przestaje być magicznym przedmiotem, a ty odzyskujesz to miejsce przy następnym zakończeniu {@variantrule Long Rest|XPHB|długiego odpoczynku}. Podobnie, jeśli talizman zostanie zniszczony, odzyskujesz miejsce po zakończeniu kolejnego {@variantrule Long Rest|XPHB|długiego odpoczynku}. Zawsze znasz odległość i kierunek do stworzonego przez siebie talizmanu, jeśli znajdujesz się na tej samej sferze egzystencji. Możesz tworzyć następujące rodzaje talizmanów.",
           {
             "type": "entries",
             "name": "Zaklęcie Nasycone Magią",
@@ -596,7 +596,7 @@
                 ],
                 "rows": [
                   [
-                    "{@item Amulet of Proof against Detection and Location|XDMG}",
+                    "{@item Amulet of Proof against Detection and Location|XDMG|Amulet Ochrony przed Wykryciem i Zlokalizowaniem}",
                     "Tak"
                   ],
                   [
@@ -608,55 +608,55 @@
                     "Tak"
                   ],
                   [
-                    "{@item Boots of the Winterlands|XDMG}",
+                    "{@item Boots of the Winterlands|XDMG|Buty Zimowych Krain}",
                     "Tak"
                   ],
                   [
-                    "{@item Brooch of Shielding|XDMG}",
+                    "{@item Brooch of Shielding|XDMG|Broszka Osłony}",
                     "Tak"
                   ],
                   [
-                    "{@item Broom of Flying|XDMG}",
+                    "{@item Broom of Flying|XDMG|Miotła Latania}",
                     "Nie"
                   ],
                   [
-                    "{@item Cloak of the Manta Ray|XDMG}",
+                    "{@item Cloak of the Manta Ray|XDMG|Płaszcz Manty}",
                     "Nie"
                   ],
                   [
-                    "{@item Eversmoking Bottle|XDMG}",
+                    "{@item Eversmoking Bottle|XDMG|Wiecznodymiąca Butelka}",
                     "Nie"
                   ],
                   [
-                    "{@item Gem of Brightness|XDMG}",
+                    "{@item Gem of Brightness|XDMG|Klejnot Blasku}",
                     "Nie"
                   ],
                   [
-                    "{@item Lantern of Revealing|XDMG}",
+                    "{@item Lantern of Revealing|XDMG|Latarnia Ujawniania}",
                     "Nie"
                   ],
                   [
-                    "{@item Necklace of Adaptation|XDMG}",
+                    "{@item Necklace of Adaptation|XDMG|Naszyjnik Adaptacji}",
                     "Tak"
                   ],
                   [
-                    "{@item Periapt of Health|XDMG}",
+                    "{@item Periapt of Health|XDMG|Perypta Zdrowia}",
                     "Nie"
                   ],
                   [
-                    "{@item Periapt of Wound Closure|XDMG}",
+                    "{@item Periapt of Wound Closure|XDMG|Perypta Zamykania Ran}",
                     "Tak"
                   ],
                   [
-                    "{@item Ring of Mind Shielding|XDMG}",
+                    "{@item Ring of Mind Shielding|XDMG|Pierścień Osłony Umysłu}",
                     "Tak"
                   ],
                   [
-                    "{@item Slippers of Spider Climbing|XDMG}",
+                    "{@item Slippers of Spider Climbing|XDMG|Kapcie Pajęczej Wspinaczki}",
                     "Tak"
                   ],
                   [
-                    "{@item Stone of Good Luck|XDMG}",
+                    "{@item Stone of Good Luck|XDMG|Kamień Szczęścia}",
                     "Tak"
                   ],
                   [
@@ -674,23 +674,23 @@
                 ],
                 "rows": [
                   [
-                    "{@item Cape of the Mountebank|XDMG}",
+                    "{@item Cape of the Mountebank|XDMG|Peleryna Szarlatana}",
                     "Nie"
                   ],
                   [
-                    "{@item Cloak of the Bat|XDMG}",
+                    "{@item Cloak of the Bat|XDMG|Płaszcz Nietoperza}",
                     "Tak"
                   ],
                   [
-                    "{@item Dagger of Venom|XDMG}",
+                    "{@item Dagger of Venom|XDMG|Sztylet Jadu}",
                     "Nie"
                   ],
                   [
-                    "{@item Folding Boat|XDMG}",
+                    "{@item Folding Boat|XDMG|Składana Łódź}",
                     "Nie"
                   ],
                   [
-                    "{@item Gem of Seeing|XDMG}",
+                    "{@item Gem of Seeing|XDMG|Klejnot Widzenia}",
                     "Tak"
                   ],
                   [
@@ -698,27 +698,27 @@
                     "Nie"
                   ],
                   [
-                    "{@item Horseshoes of Speed|XDMG}",
+                    "{@item Horseshoes of Speed|XDMG|Podkowy Prędkości}",
                     "Nie"
                   ],
                   [
-                    "{@item Mantle of Spell Resistance|XDMG}",
+                    "{@item Mantle of Spell Resistance|XDMG|Płaszcz Odporności na Zaklęcia}",
                     "Tak"
                   ],
                   [
-                    "{@item Periapt of Proof against Poison|XDMG}",
+                    "{@item Periapt of Proof against Poison|XDMG|Perypta Odporności na Truciznę}",
                     "Nie"
                   ],
                   [
-                    "{@item Ring of Feather Falling|XDMG}",
+                    "{@item Ring of Feather Falling|XDMG|Pierścień Opadania Piórka}",
                     "Tak"
                   ],
                   [
-                    "{@item Rope of Entanglement|XDMG}",
+                    "{@item Rope of Entanglement|XDMG|Lina Oplątania}",
                     "Nie"
                   ],
                   [
-                    "{@item Staff of Withering|XDMG}",
+                    "{@item Staff of Withering|XDMG|Laska Więdnięcia}",
                     "Tak"
                   ],
                   [
@@ -736,7 +736,7 @@
         "level": 7,
         "name": "Sanktuarium Silnej Woli",
         "entries": [
-          "Praca wiedźmy niesie tak silną więź z magią, że odpowiadają na nią nawet kije, kamienie, ściany i palenisko jej domu. Możesz poświęcić 8 godzin na przekształcenie miejsca, w którym odbyłeś {@variantrule Long Rest|XPHB}, w sanktuarium. Jeśli miejsce ma właściciela albo jest zamieszkane, musisz uzyskać zgodę właściciela na zamieszkanie. Sam wyznaczasz granice sanktuarium, ale musisz być w stanie obejść je w ciągu godziny lub mniej (alternatywnie musi mieścić się w obszarze o promieniu 2000 stóp). Jeśli sanktuarium ma co najmniej 7 dni, twoja obecność pomaga chronić je przed magicznym i duchowym szpiegowaniem; możesz rzucać Private Sanctum w swoim sanktuarium bez komponentów materialnych. Zawsze masz przygotowane Private Sanctum. Możesz mieć tylko jedno sanktuarium naraz. Za każdym razem, gdy tworzysz nowe sanktuarium, stare zasypia. Jeśli postanowisz je odnowić, potrzeba kolejnych 8 godzin pracy i kolejnych 7 dni, by odzyskało pełną moc. Gdy wyznaczysz nowe sanktuarium, każde Private Sanctum rzucone na poprzednie sanktuarium dzięki tej cesze natychmiast się kończy."
+          "Praca wiedźmy niesie tak silną więź z magią, że odpowiadają na nią nawet kije, kamienie, ściany i palenisko jej domu. Możesz poświęcić 8 godzin na przekształcenie miejsca, w którym odbyłeś {@variantrule Long Rest|XPHB|długi odpoczynek}, w sanktuarium. Jeśli miejsce ma właściciela albo jest zamieszkane, musisz uzyskać zgodę właściciela na zamieszkanie. Sam wyznaczasz granice sanktuarium, ale musisz być w stanie obejść je w ciągu godziny lub mniej (alternatywnie musi mieścić się w obszarze o promieniu 2000 stóp). Jeśli sanktuarium ma co najmniej 7 dni, twoja obecność pomaga chronić je przed magicznym i duchowym szpiegowaniem; możesz rzucać Private Sanctum w swoim sanktuarium bez komponentów materialnych. Zawsze masz przygotowane Private Sanctum. Możesz mieć tylko jedno sanktuarium naraz. Za każdym razem, gdy tworzysz nowe sanktuarium, stare zasypia. Jeśli postanowisz je odnowić, potrzeba kolejnych 8 godzin pracy i kolejnych 7 dni, by odzyskało pełną moc. Gdy wyznaczysz nowe sanktuarium, każde Private Sanctum rzucone na poprzednie sanktuarium dzięki tej cesze natychmiast się kończy."
         ]
       },
       {
@@ -750,14 +750,14 @@
         "level": 9,
         "name": "Ulepszony Odwet",
         "entries": [
-          "Gdy przeklinasz {@variantrule Target|XPHB} dzięki tej cesze, klątwa trwa teraz maksymalnie 10 minut. Ponadto zyskujesz następujące dodatkowe opcje klątw. Wspólne Cierpienie. {@variantrule Target|XPHB} ma stan {@condition Poisoned|XPHB} przez 1 minutę. Za każdym razem, gdy rzuca zaklęcie albo zmusza inną istotę do wykonania {@variantrule Saving Throw|XPHB}, otrzymuje {@dice 1d8} + twoja premia biegłości obrażeń od trucizny. Osłabienie. {@variantrule Target|XPHB} odejmuje {@dice 1d8} od wszystkich swoich rzutów obrażeń. Kaganiec. {@variantrule Target|XPHB} nie może używać ataków ugryzieniem ani broni oddechowej i nie może rzucać zaklęć wymagających komponentu werbalnego. Bolesne Odbicie. Następnym razem, gdy {@variantrule Target|XPHB} zada istocie obrażenia, zyskuje podatność na jeden wybrany przez ciebie typ zadanych obrażeń do końca klątwy."
+          "Gdy przeklinasz {@variantrule Target|XPHB} dzięki tej cesze, klątwa trwa teraz maksymalnie 10 minut. Ponadto zyskujesz następujące dodatkowe opcje klątw. Wspólne Cierpienie. {@variantrule Target|XPHB} ma stan {@condition Poisoned|XPHB} przez 1 minutę. Za każdym razem, gdy rzuca zaklęcie albo zmusza inną istotę do wykonania {@variantrule Saving Throw|XPHB|rzutu obronnego}, otrzymuje {@dice 1d8} + twoja premia biegłości obrażeń od trucizny. Osłabienie. {@variantrule Target|XPHB} odejmuje {@dice 1d8} od wszystkich swoich rzutów obrażeń. Kaganiec. {@variantrule Target|XPHB} nie może używać ataków ugryzieniem ani broni oddechowej i nie może rzucać zaklęć wymagających komponentu werbalnego. Bolesne Odbicie. Następnym razem, gdy {@variantrule Target|XPHB} zada istocie obrażenia, zyskuje podatność na jeden wybrany przez ciebie typ zadanych obrażeń do końca klątwy."
         ]
       },
       {
         "level": 11,
         "name": "Uświęcone Sanktuarium",
         "entries": [
-          "Zawsze masz przygotowane {@spell Hallow|XPHB}. Możesz rzucić je bez komponentów materialnych na jeden obszar w swoim sanktuarium. Ponadto istota próbująca wedrzeć się do tego obszaru ma {@variantrule Disadvantage|XPHB} w rzucie obronnym na Charyzmę wykonywanym, by zignorować skutki zaklęcia. Gdy wyznaczysz nowe sanktuarium, każde {@spell Hallow|XPHB} rzucone dzięki tej cesze na poprzednie sanktuarium natychmiast się kończy. Zawsze możesz też mieć przygotowane {@spell Word of Recall|XPHB} i rzucić je, używając swojego sanktuarium jako wskazanego przez zaklęcie {@spell Sanctuary|XPHB}."
+          "Zawsze masz przygotowane {@spell Hallow|XPHB|Uświęcenie}. Możesz rzucić je bez komponentów materialnych na jeden obszar w swoim sanktuarium. Ponadto istota próbująca wedrzeć się do tego obszaru ma {@variantrule Disadvantage|XPHB|utrudnienie} w rzucie obronnym na Charyzmę wykonywanym, by zignorować skutki zaklęcia. Gdy wyznaczysz nowe sanktuarium, każde {@spell Hallow|XPHB|Uświęcenie} rzucone dzięki tej cesze na poprzednie sanktuarium natychmiast się kończy. Zawsze możesz też mieć przygotowane {@spell Word of Recall|XPHB|Słowo Przywołania} i rzucić je, używając swojego sanktuarium jako wskazanego przez zaklęcie {@spell Sanctuary|XPHB|Sanktuarium}."
         ]
       },
       {
@@ -771,21 +771,21 @@
         "level": 15,
         "name": "Większy Odwet",
         "entries": [
-          "Gdy przeklinasz {@variantrule Target|XPHB} dzięki tej cesze, klątwa trwa teraz maksymalnie 1 godzinę. Ponadto zyskujesz następującą dodatkową opcję klątwy. Upokarzające Przekleństwo. Rzucasz {@spell Polymorph|XPHB} na {@variantrule Target|XPHB} bez zużywania miejsca zaklęć. Przy nieudanym {@variantrule Save|XPHB} przemieniasz cel w bestię o {@variantrule Challenge Rating|XPHB} 0, która może przetrwać w obecnym środowisku. {@spell Polymorph|XPHB} rzucone w ten sposób nie wymaga {@condition Concentration|XPHB}."
+          "Gdy przeklinasz {@variantrule Target|XPHB} dzięki tej cesze, klątwa trwa teraz maksymalnie 1 godzinę. Ponadto zyskujesz następującą dodatkową opcję klątwy. Upokarzające Przekleństwo. Rzucasz {@spell Polymorph|XPHB|Przemiana} na {@variantrule Target|XPHB|cel} bez zużywania miejsca zaklęć. Przy nieudanym {@variantrule Save|XPHB} przemieniasz cel w bestię o {@variantrule Challenge Rating|XPHB|skali wyzwania} 0, która może przetrwać w obecnym środowisku. {@spell Polymorph|XPHB|Przemiana} rzucone w ten sposób nie wymaga {@condition Concentration|XPHB|koncentracji}."
         ]
       },
       {
         "level": 18,
         "name": "Zmiennokształtne Sanktuarium",
         "entries": [
-          "Zawsze masz przygotowane {@spell Imprisonment|XPHB} i możesz rzucać je bez komponentów materialnych, gdy znajdujesz się w swoim sanktuarium. Zawsze masz też przygotowane {@spell Demiplane|XPHB} i możesz raz rzucić je w swoim sanktuarium, nadając mu czas trwania Stały."
+          "Zawsze masz przygotowane {@spell Imprisonment|XPHB|Uwięzienie} i możesz rzucać je bez komponentów materialnych, gdy znajdujesz się w swoim sanktuarium. Zawsze masz też przygotowane {@spell Demiplane|XPHB|Półplan} i możesz raz rzucić je w swoim sanktuarium, nadając mu czas trwania Stały."
         ]
       },
       {
         "level": 19,
         "name": "Epickie Dobrodziejstwo",
         "entries": [
-          "Zyskujesz atut Epickie Dobrodziejstwo albo inny wybrany atut, do którego spełniasz wymagania. Zalecane jest {@feat Boon of Truesight|XPHB}."
+          "Zyskujesz atut Epickie Dobrodziejstwo albo inny wybrany atut, do którego spełniasz wymagania. Zalecane jest {@feat Boon of Truesight|XPHB|Dar Prawdziwego Widzenia}."
         ]
       },
       {
@@ -816,19 +816,19 @@
                 "rows": [
                   [
                     "3",
-                    "{@spell Animal Friendship|XPHB}, {@spell Animal Messenger|XPHB}, {@spell Poison Spray|XPHB}, {@spell Speak with Animals|XPHB}, {@spell Spider Climb|XPHB}"
+                    "{@spell Animal Friendship|XPHB|Przyjaźń ze Zwierzętami}, {@spell Animal Messenger|XPHB|Zwierzęcy Posłaniec}, {@spell Poison Spray|XPHB|Trujący Rozprysk}, {@spell Speak with Animals|XPHB|Rozmowa ze Zwierzętami}, {@spell Spider Climb|XPHB|Pajęcza Wspinaczka}"
                   ],
                   [
                     "5",
-                    "{@spell Haste|XPHB}, {@spell Water Breathing|XPHB}"
+                    "{@spell Haste|XPHB|Przyspieszenie}, {@spell Water Breathing|XPHB|Oddychanie pod Wodą}"
                   ],
                   [
                     "7",
-                    "{@spell Dominate Beast|XPHB}, {@spell Wyrding|Fumble|Przemiana}*"
+                    "{@spell Dominate Beast|XPHB|Zniewolenie Bestii}, {@spell Wyrding|Fumble|Przemiana}*"
                   ],
                   [
                     "9",
-                    "{@spell Insect Plague|XPHB}, {@spell Hold Monster|XPHB}"
+                    "{@spell Insect Plague|XPHB|Plaga Owadów}, {@spell Hold Monster|XPHB|Unieruchom Potwora}"
                   ]
                 ]
               },
@@ -839,13 +839,13 @@
             "level": 3,
             "name": "Klątwa Szponu",
             "entries": [
-              "W ramach {@variantrule Bonus Action|XPHB} możesz przekląć istotę w promieniu 60 stóp od siebie i oznaczyć ją jako swoją zwierzynę na 1 godzinę. Dopóki istota jest w ten sposób przeklęta:",
+              "W ramach {@variantrule Bonus Action|XPHB|akcji dodatkowej} możesz przekląć istotę w promieniu 60 stóp od siebie i oznaczyć ją jako swoją zwierzynę na 1 godzinę. Dopóki istota jest w ten sposób przeklęta:",
               {
                 "type": "list",
                 "items": [
-                  "Masz {@variantrule Advantage|XPHB} przy pierwszym wykonywanym w turze {@variantrule Attack Roll|XPHB} przeciwko niej.",
+                  "Masz {@variantrule Advantage|XPHB|przewagę} przy pierwszym wykonywanym w turze {@variantrule Attack Roll|XPHB} przeciwko niej.",
                   "Nie wywołujesz przeciwko niej ataków okazyjnych.",
-                  "Masz {@variantrule Advantage|XPHB} w testach Mądrości ({@skill Perception|XPHB} lub {@skill Survival|XPHB}) wykonywanych, by ją odnaleźć. Możesz użyć tej cechy dwa razy. Odzyskujesz jedno zużyte użycie po zakończeniu {@variantrule Short Rest|XPHB}, a wszystkie zużyte użycia po zakończeniu {@variantrule Long Rest|XPHB}."
+                  "Masz {@variantrule Advantage|XPHB|przewagę} w testach Mądrości ({@skill Perception|XPHB} lub {@skill Survival|XPHB}) wykonywanych, by ją odnaleźć. Możesz użyć tej cechy dwa razy. Odzyskujesz jedno zużyte użycie po zakończeniu {@variantrule Short Rest|XPHB|krótkiego odpoczynku}, a wszystkie zużyte użycia po zakończeniu {@variantrule Long Rest|XPHB|długiego odpoczynku}."
                 ]
               }
             ]
@@ -858,8 +858,8 @@
               {
                 "type": "list",
                 "items": [
-                  "Jeśli nie nosisz średniego ani ciężkiego pancerza i nie dzierżysz {@item Shield|XPHB}, twoja bazowa {@variantrule Armor Class|XPHB} wynosi 10 + twoje modyfikatory Zręczności i Mądrości.",
-                  "Maksymalna liczba twoich Punktów Wytrzymałości zwiększa się o 2, a za każdym razem, gdy zdobywasz poziom w klasie wiedźmy, zwiększa się dodatkowo o 1. Twoja fizyczna forma skrywa teraz {@skill Nature|XPHB}, która nie należy już do świata cywilizacji. Możesz wyhodować budzące grozę szpony, kły, kolce, rogi lub inne wybrane przez siebie naturalne bronie. Gdy wykonujesz atak wręcz naturalną bronią, możesz zamiast tego wykonać wręcz {@variantrule Spell Attack|XPHB}, który zadaje odpowiednio do wybranej naturalnej broni {@dice 1d6} obrażeń obuchowych, kłutych albo ciętych, a do obrażeń dodajesz modyfikator Mądrości. Możesz zmieniać te przystosowania swojej formy w ramach {@variantrule Bonus Action|XPHB}."
+                  "Jeśli nie nosisz średniego ani ciężkiego pancerza i nie dzierżysz {@item Shield|XPHB|Tarcza}, twoja bazowa {@variantrule Armor Class|XPHB|Klasa Pancerza} wynosi 10 + twoje modyfikatory Zręczności i Mądrości.",
+                  "Maksymalna liczba twoich Punktów Wytrzymałości zwiększa się o 2, a za każdym razem, gdy zdobywasz poziom w klasie wiedźmy, zwiększa się dodatkowo o 1. Twoja fizyczna forma skrywa teraz {@skill Nature|XPHB}, która nie należy już do świata cywilizacji. Możesz wyhodować budzące grozę szpony, kły, kolce, rogi lub inne wybrane przez siebie naturalne bronie. Gdy wykonujesz atak wręcz naturalną bronią, możesz zamiast tego wykonać {@variantrule Spell Attack|XPHB|atak zaklęciem} wręcz, który zadaje odpowiednio do wybranej naturalnej broni {@dice 1d6} obrażeń obuchowych, kłutych albo ciętych, a do obrażeń dodajesz modyfikator Mądrości. Możesz zmieniać te przystosowania swojej formy w ramach {@variantrule Bonus Action|XPHB|akcji dodatkowej}."
                 ]
               }
             ]
@@ -868,14 +868,14 @@
             "level": 6,
             "name": "Zaciekły Chowaniec",
             "entries": [
-              "Zawsze masz przygotowane {@spell Call to the Hunter|Fumble|Zew Łowcy} i możesz rzucić je jako Przemianę na swojego chowańca, zmieniając jego statystyki w bloku statystyk {@creature Allied Hunter|Fumble|Sprzymierzony Łowca}. Jeśli to zrobisz, czas trwania zaklęcia wynosi 1 minutę, nie wymaga ono {@condition Concentration|XPHB}, a maksymalna liczba Punktów Wytrzymałości chowańca zwiększa się o 10. Możesz raz rzucić {@spell Call to the Hunter|Fumble|Zew Łowcy} bez zużywania miejsca zaklęć. Po użyciu tej możliwości nie możesz użyć jej ponownie, dopóki nie zakończysz {@variantrule Long Rest|XPHB}."
+              "Zawsze masz przygotowane {@spell Call to the Hunter|Fumble|Zew Łowcy} i możesz rzucić je jako Przemianę na swojego chowańca, zmieniając jego statystyki w bloku statystyk {@creature Allied Hunter|Fumble|Sprzymierzony Łowca}. Jeśli to zrobisz, czas trwania zaklęcia wynosi 1 minutę, nie wymaga ono {@condition Concentration|XPHB|koncentracji}, a maksymalna liczba Punktów Wytrzymałości chowańca zwiększa się o 10. Możesz raz rzucić {@spell Call to the Hunter|Fumble|Zew Łowcy} bez zużywania miejsca zaklęć. Po użyciu tej możliwości nie możesz użyć jej ponownie, dopóki nie zakończysz {@variantrule Long Rest|XPHB|długiego odpoczynku}."
             ]
           },
           {
             "level": 6,
             "name": "Ulepszony Karmazynowy Dar",
             "entries": [
-              "Gdy trafisz wręcz za pomocą {@variantrule Spell Attack|XPHB} dzięki cesze Karmazynowy Dar, zadajesz dodatkowe {@dice 1d6} obrażeń."
+              "Gdy trafisz {@variantrule Spell Attack|XPHB|atakiem zaklęciem} wręcz dzięki cesze Karmazynowy Dar, zadajesz dodatkowe {@dice 1d6} obrażeń."
             ]
           },
           {
@@ -889,7 +889,7 @@
             "level": 14,
             "name": "Na Łowach",
             "entries": [
-              "Taktyka łowcy. Instynkt drapieżnika. Dreszcz pościgu. Tropienie zwierzyny przychodzi ci naturalnie, bo sam jesteś istotą dziczy. Wybierz jedną z poniższych opcji cechy. W ramach Reakcji, gdy otrzymasz obrażenia od istoty w promieniu 30 stóp od siebie, możesz przemieścić się na odległość do swojej {@variantrule Speed|XPHB} i wykonać przeciwko niej wręcz {@variantrule Spell Attack|XPHB} dzięki cesze Karmazynowy Dar. Zamiast tego twój {@creature Allied Hunter|Fumble|Sprzymierzony Łowca} (albo chowaniec przemieniony dzięki cesze Zaciekły Chowaniec) może wykonać przeciwko niej atak Cios Łowcy. W ramach {@variantrule Bonus Action|XPHB} zyskujesz stan {@condition Invisible|XPHB} do końca swojej następnej tury, do chwili zadania dowolnych obrażeń albo zmuszenia istoty do wykonania {@variantrule Saving Throw|XPHB}. Jeśli trafisz atakiem, będąc {@condition Invisible|XPHB}, zadajesz dodatkowe {@dice 4d6} obrażeń. Możesz użyć tej cechy raz, a możliwość użycia odzyskujesz po zakończeniu krótkiego lub {@variantrule Long Rest|XPHB}, albo wydając miejsce zaklęcia 2. poziomu lub wyższego w ramach {@variantrule Bonus Action|XPHB}. Gdy zadasz obrażenia {@variantrule Target|XPHB} Klątwy Szponu, które nie jest nieumarłym ani konstruktem, za pomocą wręcz {@variantrule Spell Attack|XPHB}, zadajesz ranę powodującą utratę 5 {@variantrule Hit Points|XPHB} na początku każdej jego tury. Za pierwszym razem w kolejnych turach, gdy trafisz {@variantrule Target|XPHB} zraniony tą cechą, liczba traci­nych na początku tury Punktów Wytrzymałości zwiększa się o 5. Obrażenia ustają, gdy istota przestaje podlegać Klątwie Szponu, ale możesz też zakończyć efekt w dowolnej chwili. Istota może wykonać akcję, by zatamować ranę, zdając test Mądrości ({@skill Medicine|XPHB}) o ST równym ST twoich zaklęć. Nie możesz stracić {@condition Concentration|XPHB} wskutek otrzymania obrażeń. Ponadto masz {@variantrule Advantage|XPHB} w rzutach obronnych mających zapobiec stanom {@condition Charmed|XPHB}, {@condition Frightened|XPHB} i {@condition Stunned|XPHB} albo je zakończyć. Za każdym razem, gdy zdobywasz poziom Wiedźmy, możesz zastąpić wybraną opcję inną opcją."
+              "Taktyka łowcy. Instynkt drapieżnika. Dreszcz pościgu. Tropienie zwierzyny przychodzi ci naturalnie, bo sam jesteś istotą dziczy. Wybierz jedną z poniższych opcji cechy. W ramach Reakcji, gdy otrzymasz obrażenia od istoty w promieniu 30 stóp od siebie, możesz przemieścić się na odległość do swojej {@variantrule Speed|XPHB|szybkości} i wykonać przeciwko niej {@variantrule Spell Attack|XPHB|atak zaklęciem} wręcz dzięki cesze Karmazynowy Dar. Zamiast tego twój {@creature Allied Hunter|Fumble|Sprzymierzony Łowca} (albo chowaniec przemieniony dzięki cesze Zaciekły Chowaniec) może wykonać przeciwko niej atak Cios Łowcy. W ramach {@variantrule Bonus Action|XPHB|akcji dodatkowej} zyskujesz stan {@condition Invisible|XPHB} do końca swojej następnej tury, do chwili zadania dowolnych obrażeń albo zmuszenia istoty do wykonania {@variantrule Saving Throw|XPHB|rzutu obronnego}. Jeśli trafisz atakiem, będąc {@condition Invisible|XPHB}, zadajesz dodatkowe {@dice 4d6} obrażeń. Możesz użyć tej cechy raz, a możliwość użycia odzyskujesz po zakończeniu krótkiego lub {@variantrule Long Rest|XPHB}, albo wydając miejsce zaklęcia 2. poziomu lub wyższego w ramach {@variantrule Bonus Action|XPHB|akcji dodatkowej}. Gdy zadasz obrażenia {@variantrule Target|XPHB} Klątwy Szponu, które nie jest nieumarłym ani konstruktem, {@variantrule Spell Attack|XPHB|atakiem zaklęciem} wręcz, zadajesz ranę powodującą utratę 5 {@variantrule Hit Points|XPHB|punktów wytrzymałości} na początku każdej jego tury. Za pierwszym razem w kolejnych turach, gdy trafisz {@variantrule Target|XPHB|cel} zraniony tą cechą, liczba traci­nych na początku tury Punktów Wytrzymałości zwiększa się o 5. Obrażenia ustają, gdy istota przestaje podlegać Klątwie Szponu, ale możesz też zakończyć efekt w dowolnej chwili. Istota może wykonać akcję, by zatamować ranę, zdając test Mądrości ({@skill Medicine|XPHB}) o ST równym ST twoich zaklęć. Nie możesz stracić {@condition Concentration|XPHB|koncentracji} wskutek otrzymania obrażeń. Ponadto masz {@variantrule Advantage|XPHB|przewagę} w rzutach obronnych mających zapobiec stanom {@condition Charmed|XPHB}, {@condition Frightened|XPHB} i {@condition Stunned|XPHB} albo je zakończyć. Za każdym razem, gdy zdobywasz poziom Wiedźmy, możesz zastąpić wybraną opcję inną opcją."
             ]
           }
         ],
@@ -914,19 +914,19 @@
                 "rows": [
                   [
                     "3",
-                    "{@spell Barkskin|XPHB}, {@spell Druidcraft|XPHB}, {@spell Entangle|XPHB}, {@spell Goodberry|XPHB}, {@spell Poison Spray|XPHB}, {@spell Spike Growth|XPHB}"
+                    "{@spell Barkskin|XPHB|Kora}, {@spell Druidcraft|XPHB|Rękodzieło Druida}, {@spell Entangle|XPHB|Oplątanie}, {@spell Goodberry|XPHB|Dobra Jagoda}, {@spell Poison Spray|XPHB|Trujący Rozprysk}, {@spell Spike Growth|XPHB|Cierniowy Wzrost}"
                   ],
                   [
                     "5",
-                    "{@spell Plant Growth|XPHB}, {@spell Speak with Plants|XPHB}"
+                    "{@spell Plant Growth|XPHB|Wzrost Roślin}, {@spell Speak with Plants|XPHB|Rozmowa z Roślinami}"
                   ],
                   [
                     "7",
-                    "{@spell Grasping Vine|XPHB}, {@spell Hallucinatory Terrain|XPHB}"
+                    "{@spell Grasping Vine|XPHB|Chwytające Pnącze}, {@spell Hallucinatory Terrain|XPHB|Halucynacyjny Teren}"
                   ],
                   [
                     "9",
-                    "{@spell Commune with Nature|XPHB}, {@spell Tree Stride|XPHB}"
+                    "{@spell Commune with Nature|XPHB|Komunia z Naturą}, {@spell Tree Stride|XPHB|Krok Drzewa}"
                   ]
                 ]
               }
@@ -936,14 +936,14 @@
             "level": 3,
             "name": "Klątwa Chwytającej Zieleni",
             "entries": [
-              "W ramach {@variantrule Bonus Action|XPHB} możesz przekląć istotę w promieniu 60 stóp od siebie na 1 godzinę. Na czas trwania efektu wokół {@variantrule Target|XPHB} wyrasta wysysająca pnącza. Gdy istota otrzyma obrażenia, możesz w ramach Reakcji wybrać inną istotę w promieniu 60 stóp, która odzyska liczbę {@variantrule Hit Points|XPHB} równą połowie obrażeń zadanych przeklętemu {@variantrule Target|XPHB}. Jeśli {@variantrule Target|XPHB} znajduje się w twoim Welonie Zieleni, zamiast jednej istoty odzyskują obrażenia dwie wybrane przez ciebie istoty. W ramach akcji przeklęta istota może wykonać rzut obronny na Siłę przeciwko ST twoich zaklęć, by oderwać pnącze od ciała. Przy sukcesie otrzymuje obrażenia od trucizny równe twojemu poziomowi Wiedźmy, a wybrana przez ciebie istota w promieniu 60 stóp odzyskuje liczbę {@variantrule Hit Points|XPHB} równą połowie twojego poziomu Wiedźmy. Możesz użyć tej cechy dwa razy. Odzyskujesz jedno zużyte użycie po zakończeniu {@variantrule Short Rest|XPHB}, a wszystkie zużyte użycia po zakończeniu {@variantrule Long Rest|XPHB}."
+              "W ramach {@variantrule Bonus Action|XPHB|akcji dodatkowej} możesz przekląć istotę w promieniu 60 stóp od siebie na 1 godzinę. Na czas trwania efektu wokół {@variantrule Target|XPHB|celu} wyrasta wysysająca pnącza. Gdy istota otrzyma obrażenia, możesz w ramach Reakcji wybrać inną istotę w promieniu 60 stóp, która odzyska liczbę {@variantrule Hit Points|XPHB|punktów wytrzymałości} równą połowie obrażeń zadanych przeklętemu {@variantrule Target|XPHB}. Jeśli {@variantrule Target|XPHB} znajduje się w twoim Welonie Zieleni, zamiast jednej istoty odzyskują obrażenia dwie wybrane przez ciebie istoty. W ramach akcji przeklęta istota może wykonać rzut obronny na Siłę przeciwko ST twoich zaklęć, by oderwać pnącze od ciała. Przy sukcesie otrzymuje obrażenia od trucizny równe twojemu poziomowi Wiedźmy, a wybrana przez ciebie istota w promieniu 60 stóp odzyskuje liczbę {@variantrule Hit Points|XPHB|punktów wytrzymałości} równą połowie twojego poziomu Wiedźmy. Możesz użyć tej cechy dwa razy. Odzyskujesz jedno zużyte użycie po zakończeniu {@variantrule Short Rest|XPHB|krótkiego odpoczynku}, a wszystkie zużyte użycia po zakończeniu {@variantrule Long Rest|XPHB|długiego odpoczynku}."
             ]
           },
           {
             "level": 3,
             "name": "Welon Zieleni",
             "entries": [
-              "W ramach {@variantrule Bonus Action|XPHB} możesz wydzielić pyłek lub zarodniki w 15-stopowej emanacji, która chroni sojuszników albo utrudnia działania wrogów. Wybierz jeden z poniższych welonów. Głębokie Korzenie. Za każdym razem, gdy wybrane przez ciebie istoty w emanacji wykonują rzut obronny na Siłę lub Kondycję, dodają {@dice 1d4} do {@variantrule Save|XPHB}. Zielone Sny. Na końcu swojej tury możesz zmusić jedną istotę w emanacji do zdania rzutu obronnego na Kondycję przeciwko ST twoich zaklęć albo otrzyma ona 1 poziom {@condition Exhaustion|XPHB}, maksymalnie 1 poziom. Limit zwiększa się, gdy osiągniesz 5. poziom Wiedźmy (2 poziomy), 9. poziom (3 poziomy), 13. poziom (4 poziomy) i 17. poziom (5 poziomów). Splątany Krok. Podłoże w emanacji jest dla wrogów {@variantrule Difficult Terrain|XPHB}. Gdy się przemieszczasz albo efekt się kończy, objęty nim obszar pokrywa się mchem. Emanacja trwa, dopóki nie zakończysz welonu (nie wymaga akcji), nie uzyskasz stanu {@condition Incapacitated|XPHB} albo nie użyjesz tej cechy ponownie, wybierając inny welon."
+              "W ramach {@variantrule Bonus Action|XPHB|akcji dodatkowej} możesz wydzielić pyłek lub zarodniki w 15-stopowej emanacji, która chroni sojuszników albo utrudnia działania wrogów. Wybierz jeden z poniższych welonów. Głębokie Korzenie. Za każdym razem, gdy wybrane przez ciebie istoty w emanacji wykonują rzut obronny na Siłę lub Kondycję, dodają {@dice 1d4} do {@variantrule Save|XPHB|rzutu obronnego}. Zielone Sny. Na końcu swojej tury możesz zmusić jedną istotę w emanacji do zdania rzutu obronnego na Kondycję przeciwko ST twoich zaklęć albo otrzyma ona 1 poziom {@condition Exhaustion|XPHB}, maksymalnie 1 poziom. Limit zwiększa się, gdy osiągniesz 5. poziom Wiedźmy (2 poziomy), 9. poziom (3 poziomy), 13. poziom (4 poziomy) i 17. poziom (5 poziomów). Splątany Krok. Podłoże w emanacji jest dla wrogów {@variantrule Difficult Terrain|XPHB}. Gdy się przemieszczasz albo efekt się kończy, objęty nim obszar pokrywa się mchem. Emanacja trwa, dopóki nie zakończysz welonu (nie wymaga akcji), nie uzyskasz stanu {@condition Incapacitated|XPHB} albo nie użyjesz tej cechy ponownie, wybierając inny welon."
             ]
           },
           {
@@ -957,18 +957,18 @@
             "level": 6,
             "name": "Dary Natury",
             "entries": [
-              "Rośliny wokół ciebie rosną szybciej, gdy twój śniący umysł nad nimi pracuje. Gdy na początku {@variantrule Long Rest|XPHB} zasadzisz nasiona lub sadzonki w żyznej glebie, po zakończeniu tego {@variantrule Long Rest|XPHB} rosną tak, jakby minęło 30 dni. Muszą być wystawione na światło słoneczne lub księżycowe i przez cały odpoczynek znajdować się w promieniu 30 stóp od ciebie. Jeśli wyhodujesz zioła dzięki tej cesze, przy następnym przygotowywaniu zaklęć możesz stworzyć z nich liczbę mikstur równą twojej premii biegłości, wybierając spośród poniższych opcji:",
+              "Rośliny wokół ciebie rosną szybciej, gdy twój śniący umysł nad nimi pracuje. Gdy na początku {@variantrule Long Rest|XPHB|długiego odpoczynku} zasadzisz nasiona lub sadzonki w żyznej glebie, po zakończeniu tego {@variantrule Long Rest|XPHB|długiego odpoczynku} rosną tak, jakby minęło 30 dni. Muszą być wystawione na światło słoneczne lub księżycowe i przez cały odpoczynek znajdować się w promieniu 30 stóp od ciebie. Jeśli wyhodujesz zioła dzięki tej cesze, przy następnym przygotowywaniu zaklęć możesz stworzyć z nich liczbę mikstur równą twojej premii biegłości, wybierając spośród poniższych opcji:",
               {
                 "type": "list",
                 "items": [
-                  "{@item Elixir of Health|XDMG}",
-                  "{@item Potion of Animal Friendship|XDMG}",
-                  "{@item Potion of Fire Breath|XDMG}",
-                  "{@item Potion of Growth|XDMG}",
-                  "{@item Potion of Healing|XDMG}",
-                  "{@item Potion of Mind Reading|XDMG}",
+                  "{@item Elixir of Health|XDMG|Eliksir Zdrowia}",
+                  "{@item Potion of Animal Friendship|XDMG|Mikstura Przyjaźni ze Zwierzętami}",
+                  "{@item Potion of Fire Breath|XDMG|Mikstura Ognistego Oddechu}",
+                  "{@item Potion of Growth|XDMG|Mikstura Wzrostu}",
+                  "{@item Potion of Healing|XDMG|Mikstura Leczenia}",
+                  "{@item Potion of Mind Reading|XDMG|Mikstura Czytania Myśli}",
                   "Mikstura Odporności (wybierasz typ obrażeń mikstury podczas jej tworzenia)",
-                  "{@item Potion of Water Breathing|XDMG}. Mikstury stworzone dzięki tej cesze tracą moc po 24 godzinach, jeśli nie zostaną użyte."
+                  "{@item Potion of Water Breathing|XDMG|Mikstura Oddychania pod Wodą}. Mikstury stworzone dzięki tej cesze tracą moc po 24 godzinach, jeśli nie zostaną użyte."
                 ]
               }
             ]
@@ -977,14 +977,14 @@
             "level": 10,
             "name": "Krwawy Cierń",
             "entries": [
-              "Z twoich magicznych więzów wyrastają szkodliwe ciernie. W ramach {@variantrule Bonus Action|XPHB} możesz zadać {@dice 2d6} + modyfikator Mądrości obrażeń kłutych istocie, która ma stan {@condition Grappled|XPHB}, {@condition Restrained|XPHB} albo {@condition Paralyzed|XPHB} wskutek rzuconego przez ciebie zaklęcia Wiedźmy, jest przeklęta dzięki cesze Klątwa Chwytającej Zieleni albo znajduje się w utworzonym przez ciebie {@variantrule Difficult Terrain|XPHB}."
+              "Z twoich magicznych więzów wyrastają szkodliwe ciernie. W ramach {@variantrule Bonus Action|XPHB|akcji dodatkowej} możesz zadać {@dice 2d6} + modyfikator Mądrości obrażeń kłutych istocie, która ma stan {@condition Grappled|XPHB}, {@condition Restrained|XPHB} albo {@condition Paralyzed|XPHB} wskutek rzuconego przez ciebie zaklęcia Wiedźmy, jest przeklęta dzięki cesze Klątwa Chwytającej Zieleni albo znajduje się w utworzonym przez ciebie {@variantrule Difficult Terrain|XPHB}."
             ]
           },
           {
             "level": 14,
             "name": "Smaragdowy Welon",
             "entries": [
-              "Twój Welon Zieleni staje się emanacją o promieniu 30 stóp, a każdy welon zyskuje dodatkowy efekt. Głębokie Korzenie. Na końcu swojej tury możesz wybrać jedną istotę w emanacji, która zyska połowę {@variantrule Cover|XPHB} do początku twojej następnej tury albo do chwili opuszczenia emanacji. Zielone Sny. Gdy istota nie zda rzutu obronnego na Kondycję związnego z tym efektem, otrzymuje 2 poziomy {@condition Exhaustion|XPHB} zamiast 1. Jeśli nie zda rzutu obronnego o 5 lub więcej, uzyskuje stan {@condition Incapacitated|XPHB} do końca swojej następnej tury. Splątany Krok. Gdy {@variantrule Enemy|XPHB} próbuje opuścić emanację, musi zdać rzut obronny na Siłę przeciwko ST twoich zaklęć albo nie może wyjść poza ten obszar w tej turze."
+              "Twój Welon Zieleni staje się emanacją o promieniu 30 stóp, a każdy welon zyskuje dodatkowy efekt. Głębokie Korzenie. Na końcu swojej tury możesz wybrać jedną istotę w emanacji, która zyska połowiczną {@variantrule Cover|XPHB|osłonę} do początku twojej następnej tury albo do chwili opuszczenia emanacji. Zielone Sny. Gdy istota nie zda rzutu obronnego na Kondycję związanego z tym efektem, otrzymuje 2 poziomy {@condition Exhaustion|XPHB} zamiast 1. Jeśli nie zda rzutu obronnego o 5 lub więcej, uzyskuje stan {@condition Incapacitated|XPHB} do końca swojej następnej tury. Splątany Krok. Gdy {@variantrule Enemy|XPHB} próbuje opuścić emanację, musi zdać rzut obronny na Siłę przeciwko ST twoich zaklęć albo nie może wyjść poza ten obszar w tej turze."
             ]
           }
         ],
@@ -1009,19 +1009,19 @@
                 "rows": [
                   [
                     "3",
-                    "{@spell Calm Emotions|XPHB}, {@spell Healing Word|XPHB}, {@spell Prestidigitation|XPHB}, {@spell Sanctuary|XPHB}, {@spell Spare the Dying|XPHB}, {@spell Warding Bond|XPHB}"
+                    "{@spell Calm Emotions|XPHB|Uspokojenie Emocji}, {@spell Healing Word|XPHB|Słowo Leczenia}, {@spell Prestidigitation|XPHB|Prestidigitacja}, {@spell Sanctuary|XPHB|Sanktuarium}, {@spell Spare the Dying|XPHB|Oszczędź Umierającego}, {@spell Warding Bond|XPHB|Więź Ochronna}"
                   ],
                   [
                     "5",
-                    "{@spell Mass Healing Word|XPHB}, {@spell Revivify|XPHB}"
+                    "{@spell Mass Healing Word|XPHB|Masowe Słowo Leczenia}, {@spell Revivify|XPHB|Ożywienie}"
                   ],
                   [
                     "7",
-                    "{@spell Death Ward|XPHB}, {@spell Otiluke's Resilient Sphere|XPHB}"
+                    "{@spell Death Ward|XPHB|Straż przed Śmiercią}, {@spell Otiluke's Resilient Sphere|XPHB|Odporna Kula Otiluke'a}"
                   ],
                   [
                     "9",
-                    "{@spell Rary's Telepathic Bond|XPHB}, {@spell Raise Dead|XPHB}"
+                    "{@spell Rary's Telepathic Bond|XPHB|Telepatyczna Więź Rary'ego}, {@spell Raise Dead|XPHB|Wskrzeszenie}"
                   ]
                 ]
               }
@@ -1031,28 +1031,28 @@
             "level": 3,
             "name": "Klątwa Bezserca",
             "entries": [
-              "W ramach {@variantrule Bonus Action|XPHB} możesz przekląć istotę w promieniu 60 stóp od siebie na 1 godzinę. W czasie trwania klątwy, za każdym razem, gdy istota zadaje obrażenia, możesz rzucić {@dice d6} i zmniejszyć o wynik obrażenia zadane jednemu {@variantrule Target|XPHB}. Zmniejszasz obrażenia o {@dice 2d6}, jeśli {@variantrule Target|XPHB} jest nieumarłym albo diabelstwem. Po zmniejszeniu obrażeń w ten sposób nie możesz zrobić tego ponownie do początku swojej następnej tury. Od 10. poziomu zmniejszasz obrażenia o {@dice 2d6}, albo o {@dice 3d6}, jeśli {@variantrule Target|XPHB} jest nieumarłym albo diabelstwem. Możesz użyć tej cechy dwa razy. Odzyskujesz jedno zużyte użycie po zakończeniu {@variantrule Short Rest|XPHB}, a wszystkie po zakończeniu {@variantrule Long Rest|XPHB}."
+              "W ramach {@variantrule Bonus Action|XPHB|akcji dodatkowej} możesz przekląć istotę w promieniu 60 stóp od siebie na 1 godzinę. W czasie trwania klątwy, za każdym razem, gdy istota zadaje obrażenia, możesz rzucić {@dice d6} i zmniejszyć o wynik obrażenia zadane jednemu {@variantrule Target|XPHB|celowi}. Zmniejszasz obrażenia o {@dice 2d6}, jeśli {@variantrule Target|XPHB} jest nieumarłym albo diabelstwem. Po zmniejszeniu obrażeń w ten sposób nie możesz zrobić tego ponownie do początku swojej następnej tury. Od 10. poziomu zmniejszasz obrażenia o {@dice 2d6}, albo o {@dice 3d6}, jeśli {@variantrule Target|XPHB} jest nieumarłym albo diabelstwem. Możesz użyć tej cechy dwa razy. Odzyskujesz jedno zużyte użycie po zakończeniu {@variantrule Short Rest|XPHB|krótkiego odpoczynku}, a wszystkie po zakończeniu {@variantrule Long Rest|XPHB|długiego odpoczynku}."
             ]
           },
           {
             "level": 3,
             "name": "Dar Serca",
             "entries": [
-              "Gdy rzucasz {@spell Spare the Dying|XPHB} albo zaklęcie przywracające istocie {@variantrule Hit Points|XPHB}, możesz wydać liczbę {@variantrule Hit Point Dice|XPHB} nie większą niż twoja premia biegłości, rzucić taką samą liczbę kości d6 i dodać sumę do liczby {@variantrule Hit Points|XPHB} odzyskiwanych przez jeden {@variantrule Target|XPHB} zaklęcia."
+              "Gdy rzucasz {@spell Spare the Dying|XPHB|Oszczędź Umierającego} albo zaklęcie przywracające istocie {@variantrule Hit Points|XPHB|punkty wytrzymałości}, możesz wydać liczbę {@variantrule Hit Point Dice|XPHB|kości wytrzymałości} nie większą niż twoja premia biegłości, rzucić taką samą liczbę kości d6 i dodać sumę do liczby {@variantrule Hit Points|XPHB|punktów wytrzymałości} odzyskiwanych przez jeden {@variantrule Target|XPHB|cel} zaklęcia."
             ]
           },
           {
             "level": 6,
             "name": "Przepełnione Serce",
             "entries": [
-              "Przekazujesz swoje prawdziwe uczucia do magii. Po zakończeniu {@variantrule Long Rest|XPHB} możesz wybrać liczbę chętnych istot równą maksymalnie twojemu modyfikatorowi Mądrości. Gdy rzucasz zaklęcie, którego celem jest jedna lub więcej z tych istot, możesz zastąpić jeden komponent werbalny lub somatyczny albo komponent materialny o wartości do 500 sztuk złota. Zastępujesz go śmiechem lub łzami {@variantrule Target|XPHB}, albo wspólnym pocałunkiem lub uściskiem."
+              "Przekazujesz swoje prawdziwe uczucia do magii. Po zakończeniu {@variantrule Long Rest|XPHB|długiego odpoczynku} możesz wybrać liczbę chętnych istot równą maksymalnie twojemu modyfikatorowi Mądrości. Gdy rzucasz zaklęcie, którego celem jest jedna lub więcej z tych istot, możesz zastąpić jeden komponent werbalny lub somatyczny albo komponent materialny o wartości do 500 sztuk złota. Zastępujesz go śmiechem lub łzami {@variantrule Target|XPHB|celu}, albo wspólnym pocałunkiem lub uściskiem."
             ]
           },
           {
             "level": 10,
             "name": "Więź Współczucia",
             "entries": [
-              "Więzi serca nie znają odległości. Gdy istota daje ci {@variantrule Object|XPHB} symbolizujący jej przyjaźń lub miłość, taki jak {@item Lock|XPHB} włosów albo kwitnąca róża, możesz wybierać ją jako {@variantrule Target|XPHB} rzucanych przez siebie zaklęć tak, jakbyś ją widział i mógł dotknąć, gdy trzymasz ten {@variantrule Object|XPHB}, niezależnie od normalnego zasięgu zaklęcia. Jeśli przyjaźń lub miłość istoty do ciebie się skończy, {@variantrule Object|XPHB} traci tę cechę, o czym się dowiadujesz."
+              "Więzi serca nie znają odległości. Gdy istota daje ci {@variantrule Object|XPHB|obiekt} symbolizujący jej przyjaźń lub miłość, taki jak {@item Lock|XPHB|Zamek} włosów albo kwitnąca róża, możesz wybierać ją jako {@variantrule Target|XPHB|cel} rzucanych przez siebie zaklęć tak, jakbyś ją widział i mógł dotknąć, gdy trzymasz ten {@variantrule Object|XPHB|obiekt}, niezależnie od normalnego zasięgu zaklęcia. Jeśli przyjaźń lub miłość istoty do ciebie się skończy, {@variantrule Object|XPHB} traci tę cechę, o czym się dowiadujesz."
             ]
           },
           {
@@ -1064,28 +1064,28 @@
                 "type": "entries",
                 "name": "Wyzwalacz",
                 "entries": [
-                  "Gdy istota, której ty ani twoi sojusznicy nie skrzywdziliście ani nie obraziliście, zada obrażenia tobie lub widzianemu albo słyszanemu przez ciebie {@variantrule Ally|XPHB}, albo zmusi ciebie lub takiego sojusznika do wykonania {@variantrule Saving Throw|XPHB}, możesz w swojej turze użyć akcji, by poprosić ją o zaprzestanie wrogości. Na początku swojej następnej tury, jeśli od użycia tej cechy istota nie została zaatakowana, zraniona ani słownie zagrożona przez ciebie lub twoich sojuszników, wyczuwa obecność klątwy gotowej ukarać ją za skrzywdzenie ciebie lub twoich sojuszników."
+                  "Gdy istota, której ty ani twoi sojusznicy nie skrzywdziliście ani nie obraziliście, zada obrażenia tobie lub widzianemu albo słyszanemu przez ciebie {@variantrule Ally|XPHB}, albo zmusi ciebie lub takiego sojusznika do wykonania {@variantrule Saving Throw|XPHB|rzutu obronnego}, możesz w swojej turze użyć akcji, by poprosić ją o zaprzestanie wrogości. Na początku swojej następnej tury, jeśli od użycia tej cechy istota nie została zaatakowana, zraniona ani słownie zagrożona przez ciebie lub twoich sojuszników, wyczuwa obecność klątwy gotowej ukarać ją za skrzywdzenie ciebie lub twoich sojuszników."
                 ]
               },
               {
                 "type": "entries",
                 "name": "Klątwa",
                 "entries": [
-                  "Przez następne 24 godziny albo do chwili, gdy ty lub twoi sojusznicy zaatakujecie istotę, zagrozicie jej lub zmusicie ją do wykonania {@variantrule Saving Throw|XPHB}, skrzywdzenie ciebie lub twoich sojuszników natychmiast uruchamia klątwę. W tym czasie istota ma {@variantrule Disadvantage|XPHB} w testach {@dice D20} przez 24 godziny, w tym w akcji, która uruchomiła klątwę."
+                  "Przez następne 24 godziny albo do chwili, gdy ty lub twoi sojusznicy zaatakujecie istotę, zagrozicie jej lub zmusicie ją do wykonania {@variantrule Saving Throw|XPHB|rzutu obronnego}, skrzywdzenie ciebie lub twoich sojuszników natychmiast uruchamia klątwę. W tym czasie istota ma {@variantrule Disadvantage|XPHB|utrudnienie} w testach {@dice D20} przez 24 godziny, w tym w akcji, która uruchomiła klątwę."
                 ]
               },
               {
                 "type": "entries",
                 "name": "Ograniczenia",
                 "entries": [
-                  "Istoty, które nie rozumieją żadnego języka, nie mogą zostać objęte tą cechą. Jeśli ty lub twoi sojusznicy skrzywdziliście albo obraziliście istotę, ale wystarczająco naprawiliście wyrządzoną krzywdę, zgodnie z decyzją GM możesz użyć tej cechy tak, jakbyście jej nie skrzywdzili ani nie obrazili."
+                  "Istoty, które nie rozumieją żadnego języka, nie mogą zostać objęte tą cechą. Jeśli ty lub twoi sojusznicy skrzywdziliście albo obraziliście istotę, ale wystarczająco naprawiliście wyrządzoną krzywdę, zgodnie z decyzją MG możesz użyć tej cechy tak, jakbyście jej nie skrzywdzili ani nie obrazili."
                 ]
               },
               {
                 "type": "entries",
                 "name": "Odzyskiwanie",
                 "entries": [
-                  "Po użyciu tej cechy nie możesz użyć jej ponownie, dopóki nie zakończysz {@variantrule Long Rest|XPHB}. Możesz też odzyskać możliwość użycia, wydając miejsce zaklęcia 7. poziomu lub wyższego (bez używania akcji)."
+                  "Po użyciu tej cechy nie możesz użyć jej ponownie, dopóki nie zakończysz {@variantrule Long Rest|XPHB|długiego odpoczynku}. Możesz też odzyskać możliwość użycia, wydając miejsce zaklęcia 7. poziomu lub wyższego (bez używania akcji)."
                 ]
               }
             ]
@@ -1100,7 +1100,7 @@
             "level": 3,
             "name": "Klątwa Zawziętości",
             "entries": [
-              "W ramach {@variantrule Bonus Action|XPHB} możesz przekląć istotę w promieniu 60 stóp od siebie na 1 godzinę. W czasie trwania klątwy, gdy istota nie zda testu {@dice D20}, otrzymuje obrażenia psychiczne albo nekrotyczne, wybrane przez ciebie, równe różnicy między wynikiem jej rzutu {@variantrule Armor Class|XPHB} {@variantrule Target|XPHB} albo ST testu. Od 10. poziomu moc twojej {@item Malice|XDMG} aktywnie sabotuje tych, którzy zasłużyli na twój gniew. Za każdym razem, gdy {@variantrule Target|XPHB} miałby zdać test {@dice D20}, możesz użyć Reakcji, by odjąć swoją premię biegłości od wyniku. Możesz użyć tej cechy dwa razy. Odzyskujesz jedno zużyte użycie po zakończeniu {@variantrule Short Rest|XPHB}, a wszystkie po zakończeniu {@variantrule Long Rest|XPHB}."
+              "W ramach {@variantrule Bonus Action|XPHB|akcji dodatkowej} możesz przekląć istotę w promieniu 60 stóp od siebie na 1 godzinę. W czasie trwania klątwy, gdy istota nie zda testu {@dice D20}, otrzymuje obrażenia psychiczne albo nekrotyczne, wybrane przez ciebie, równe różnicy między wynikiem jej rzutu a {@variantrule Armor Class|XPHB|Klasą Pancerza} {@variantrule Target|XPHB|celu} albo ST testu. Od 10. poziomu moc twojej {@item Malice|XDMG|Złośliwość} aktywnie sabotuje tych, którzy zasłużyli na twój gniew. Za każdym razem, gdy {@variantrule Target|XPHB} miałby zdać test {@dice D20}, możesz użyć Reakcji, by odjąć swoją premię biegłości od wyniku. Możesz użyć tej cechy dwa razy. Odzyskujesz jedno zużyte użycie po zakończeniu {@variantrule Short Rest|XPHB|krótkiego odpoczynku}, a wszystkie po zakończeniu {@variantrule Long Rest|XPHB|długiego odpoczynku}."
             ]
           },
           {
@@ -1119,7 +1119,7 @@
                 "type": "entries",
                 "name": "Użycia",
                 "entries": [
-                  "Po użyciu tej cechy nie możesz użyć jej ponownie, dopóki nie zakończysz {@variantrule Long Rest|XPHB}."
+                  "Po użyciu tej cechy nie możesz użyć jej ponownie, dopóki nie zakończysz {@variantrule Long Rest|XPHB|długiego odpoczynku}."
                 ]
               }
             ]
@@ -1128,21 +1128,21 @@
             "level": 6,
             "name": "Wyczucie Miłosierdzia",
             "entries": [
-              "Jeśli rzucona przez ciebie klątwa zostanie zdjęta przez {@spell Remove Curse|XPHB}, {@spell Greater Restoration|XPHB} albo podobną magię, natychmiast dowiadujesz się, że została zdjęta."
+              "Jeśli rzucona przez ciebie klątwa zostanie zdjęta przez {@spell Remove Curse|XPHB|Usuń Klątwę}, {@spell Greater Restoration|XPHB|Większe Przywrócenie} albo podobną magię, natychmiast dowiadujesz się, że została zdjęta."
             ]
           },
           {
             "level": 6,
             "name": "Talizman Klątwy",
             "entries": [
-              "Ponadto twoje klątwy zachowują swoją moc. Gdy rzucasz zaklęcie klątwy nie wyższego poziomu niż twoja premia biegłości, wymagające {@condition Concentration|XPHB} i mające za cel jedną lub więcej istot, możesz zakotwiczyć klątwę w niemagicznym Małym albo maleńkim {@variantrule Object|XPHB}, którego inna istota nie nosi ani nie trzyma. Przez czas trwania zaklęcia nie możesz stracić {@condition Concentration|XPHB}, chyba że {@variantrule Object|XPHB} zostanie zniszczony albo zakotwiczysz inną klątwę w tym samym {@variantrule Object|XPHB}. {@variantrule Object|XPHB} ma KP 12, 35 PW, próg obrażeń 20 oraz {@variantrule Immunity|XPHB} na obrażenia nekrotyczne, od trucizny i psychiczne. Po użyciu tej cechy nie możesz użyć jej ponownie, dopóki nie zakończysz krótkiego lub {@variantrule Long Rest|XPHB}."
+              "Ponadto twoje klątwy zachowują swoją moc. Gdy rzucasz zaklęcie klątwy nie wyższego poziomu niż twoja premia biegłości, wymagające {@condition Concentration|XPHB|koncentracji} i mające za cel jedną lub więcej istot, możesz zakotwiczyć klątwę w niemagicznym Małym albo Malutkim {@variantrule Object|XPHB}, którego inna istota nie nosi ani nie trzyma. Przez czas trwania zaklęcia nie możesz stracić {@condition Concentration|XPHB|koncentracji}, chyba że {@variantrule Object|XPHB} zostanie zniszczony albo zakotwiczysz inną klątwę w tym samym {@variantrule Object|XPHB|obiekcie}. {@variantrule Object|XPHB} ma KP 12, 35 PW, próg obrażeń 20 oraz {@variantrule Immunity|XPHB} na obrażenia nekrotyczne, od trucizny i psychiczne. Po użyciu tej cechy nie możesz użyć jej ponownie, dopóki nie zakończysz krótkiego lub {@variantrule Long Rest|XPHB}."
             ]
           },
           {
             "level": 10,
             "name": "Złośliwa Więź",
             "entries": [
-              "Twoja nieposkromiona {@item Malice|XDMG} nie zważa na odległość. Używając {@item Lock|XPHB} włosów, obciętych paznokci albo innej części ciała istoty, możesz wybrać ją jako {@variantrule Target|XPHB} zaklęcia tak, jakbyś ją widział i mógł dotknąć, pod warunkiem że znajduje się na tej samej sferze egzystencji co ty. Przedmiot z aktywnym zaklęciem z cechy Talizman Klątwy również spełnia ten warunek dla istoty objętej tym zaklęciem. Gdy używasz części ciała istoty, by wybrać ją jako {@variantrule Target|XPHB} zaklęcia, zaklęcie ją zużywa."
+              "Twoja nieposkromiona {@item Malice|XDMG|Złośliwość} nie zważa na odległość. Używając {@item Lock|XPHB|Zamek} włosów, obciętych paznokci albo innej części ciała istoty, możesz wybrać ją jako {@variantrule Target|XPHB|cel} zaklęcia tak, jakbyś ją widział i mógł dotknąć, pod warunkiem że znajduje się na tej samej sferze egzystencji co ty. Przedmiot z aktywnym zaklęciem z cechy Talizman Klątwy również spełnia ten warunek dla istoty objętej tym zaklęciem. Gdy używasz części ciała istoty, by wybrać ją jako {@variantrule Target|XPHB|cel} zaklęcia, zaklęcie ją zużywa."
             ]
           },
           {
@@ -1153,9 +1153,9 @@
               {
                 "type": "list",
                 "items": [
-                  "Każde {@variantrule Critical Hit|XPHB} przeciwko tobie, które nie zadaje obrażeń promienistych, staje się zwykłym trafieniem.",
-                  "Masz {@variantrule Advantage|XPHB} w rzutach obronnych mających zapobiec stanom {@condition Poisoned|XPHB} i {@condition Stunned|XPHB} albo je zakończyć.",
-                  "Widzisz normalnie w {@spell Darkness|XPHB}, zarówno magicznej, jak i niemagicznej, na odległość 60 stóp.",
+                  "Każde {@variantrule Critical Hit|XPHB|trafienie krytyczne} przeciwko tobie, które nie zadaje obrażeń promienistych, staje się zwykłym trafieniem.",
+                  "Masz {@variantrule Advantage|XPHB|przewagę} w rzutach obronnych mających zapobiec stanom {@condition Poisoned|XPHB} i {@condition Stunned|XPHB} albo je zakończyć.",
+                  "Widzisz normalnie w {@spell Darkness|XPHB|Ciemność}, zarówno magicznej, jak i niemagicznej, na odległość 60 stóp.",
                   "Niemagiczne rośliny w promieniu 30 stóp od ciebie więdną po 1 godzinie twojej obecności. Jeśli mieszkasz w jednym miejscu przez co najmniej rok, niemagiczne rośliny w promieniu 5 mil od tego miejsca więdną, a gleba staje się jałowa."
                 ]
               }
@@ -1176,7 +1176,7 @@
         "type": "entries",
         "name": "Więź i Wspólnota",
         "entries": [
-          "Dom - zarówno miejsce, jak i ludzie, którzy w nim żyją - jest fundamentem wiedźmiarstwa. Wiedźma często służy jako opiekunka, doradczyni i {@feat Healer|XPHB} ludziom, zwierzętom, roślinom oraz duchom żyjącym w pobliżu, niezależnie od tego, czy lokalne władze uznają jej rolę. Często taka magia zostaje płynnie wpleciona w proste przedmioty domowe i rękodzieło, znajome podarki, które pocieszają obdarowanych i pozostają uśpione do chwili, gdy okażą się potrzebne. Wiedźma nie musi pozostawać w jednym miejscu, ale rozumie znaczenie wspólnoty i wszędzie, dokąd się udaje, stara się zachować równowagę między ludźmi, światem natury a siłami nadprzyrodzonymi."
+          "Dom - zarówno miejsce, jak i ludzie, którzy w nim żyją - jest fundamentem wiedźmiarstwa. Wiedźma często służy jako opiekunka, doradczyni i {@feat Healer|XPHB|Uzdrowiciel} ludziom, zwierzętom, roślinom oraz duchom żyjącym w pobliżu, niezależnie od tego, czy lokalne władze uznają jej rolę. Często taka magia zostaje płynnie wpleciona w proste przedmioty domowe i rękodzieło, znajome podarki, które pocieszają obdarowanych i pozostają uśpione do chwili, gdy okażą się potrzebne. Wiedźma nie musi pozostawać w jednym miejscu, ale rozumie znaczenie wspólnoty i wszędzie, dokąd się udaje, stara się zachować równowagę między ludźmi, światem natury a siłami nadprzyrodzonymi."
         ]
       },
       {
@@ -1205,7 +1205,7 @@
         "type": "entries",
         "name": "Wiedźma",
         "entries": [
-          "Na omschzonych schodach, na drodze nacierającego {@creature Ogre|XMM}, młoda kapłanka ostrożnie nalewa gorącą herbatę. Szepcze słowa podziękowania do unoszącej się pary, a gdy podnosi napój, {@creature Ogre|XMM} z zachwytem wypuszcza z dłoni {@item Greatclub|XPHB} i wpatruje się w dar. Nad bulgoczącym kotłem matka obserwuje, jak jej dziecko ciężko oddycha pod patchworkową kołdrą. Na jej ramieniu siada kruk z ziołami o białych kwiatach w dziobie, a kobieta wzdycha z ulgą i dodaje je do magicznego wywaru. Przemierzając wielką halę biesiadną, pomarszczona starucha wzbudza lęk w sercach niegdyś odważnych wojowników. Wskazuje kościstym palcem starego króla, a gdy {@creature Shadow|XMM} i ogień wybuchają pod wpływem jej rozkazującego {@spell Command|XPHB}, król umiera ze świadomością, że zasłużył na taki los. Wiedźmy są potężnymi magami i oddanymi opiekunami, łączącymi cierpliwość, {@skill Insight|XPHB} i subtelność z niezwykłą stanowczością. Podczas gdy inni czarujący mogą używać magii w wielkich gestach naginających świat do ich kaprysów, moc wiedźmy działa w harmonii z ludźmi, roślinami, zwierzętami i siłami magicznymi wokół niej. Wiedźmie rzemiosło często wyrasta z codziennych rytuałów i obowiązków, podkreślając wartość staranności i rozwagi zamiast chodzenia na skróty."
+          "Na omschzonych schodach, na drodze nacierającego {@creature Ogre|XMM|Ogr}, młoda kapłanka ostrożnie nalewa gorącą herbatę. Szepcze słowa podziękowania do unoszącej się pary, a gdy podnosi napój, {@creature Ogre|XMM|Ogr} z zachwytem wypuszcza z dłoni {@item Greatclub|XPHB|Wielka Maczuga} i wpatruje się w dar. Nad bulgoczącym kotłem matka obserwuje, jak jej dziecko ciężko oddycha pod patchworkową kołdrą. Na jej ramieniu siada kruk z ziołami o białych kwiatach w dziobie, a kobieta wzdycha z ulgą i dodaje je do magicznego wywaru. Przemierzając wielką halę biesiadną, pomarszczona starucha wzbudza lęk w sercach niegdyś odważnych wojowników. Wskazuje kościstym palcem starego króla, a gdy {@creature Shadow|XMM|Cień} i ogień wybuchają pod wpływem jej rozkazującego {@spell Command|XPHB|Rozkaz}, król umiera ze świadomością, że zasłużył na taki los. Wiedźmy są potężnymi magami i oddanymi opiekunami, łączącymi cierpliwość, {@skill Insight|XPHB} i subtelność z niezwykłą stanowczością. Podczas gdy inni czarujący mogą używać magii w wielkich gestach naginających świat do ich kaprysów, moc wiedźmy działa w harmonii z ludźmi, roślinami, zwierzętami i siłami magicznymi wokół niej. Wiedźmie rzemiosło często wyrasta z codziennych rytuałów i obowiązków, podkreślając wartość staranności i rozwagi zamiast chodzenia na skróty."
         ]
       }
     ]
@@ -1323,7 +1323,7 @@
         "level": 14,
         "name": "Wężowa Przemiana",
         "entries": [
-          "Możesz raz po ukończeniu {@variantrule Long Rest|XPHB|długiego odpoczynku} rzucić {@spell Shapechange|XPHB|Przemianę kształtu} bez komponentu materialnego, ale jedynymi formami, jakie możesz przyjąć, są {@creature Yuan-ti Abomination|XMM|odrażający yuan-ti} albo dowolny wąż. GM może pozwolić ci przemienić się w inne istoty typu yuan-ti. Jeśli zużyjesz wszystkie swoje miejsca zaklęć Czarownika (3 lub 4) i wykorzystasz Magiczna przebiegłość podczas 10-minutowego rytuału, możesz rzucić {@spell Shapechange|XPHB|Przemianę kształtu} ponownie. Zużyte w ten sposób miejsca zaklęć odzyskujesz wyłącznie po ukończeniu długiego odpoczynku. Różdżka Strażnika Paktu nadal działa."
+          "Możesz raz po ukończeniu {@variantrule Long Rest|XPHB|długiego odpoczynku} rzucić {@spell Shapechange|XPHB|Przemianę kształtu} bez komponentu materialnego, ale jedynymi formami, jakie możesz przyjąć, są {@creature Yuan-ti Abomination|XMM|odrażający yuan-ti} albo dowolny wąż. MG może pozwolić ci przemienić się w inne istoty typu yuan-ti. Jeśli zużyjesz wszystkie swoje miejsca zaklęć Czarownika (3 lub 4) i wykorzystasz Magiczna przebiegłość podczas 10-minutowego rytuału, możesz rzucić {@spell Shapechange|XPHB|Przemianę kształtu} ponownie. Zużyte w ten sposób miejsca zaklęć odzyskujesz wyłącznie po ukończeniu długiego odpoczynku. Różdżka Strażnika Paktu nadal działa."
         ]
       }
     ]
@@ -1407,7 +1407,7 @@
         "level": 18,
         "name": "Wężowa Abominacja",
         "entries": [
-          "Uczysz się zaklęcia {@spell Tenser's Transformation|XGE|Przemiana Tensera} i możesz rzucić je bez zużywania miejsca zaklęć. Gdy rzucasz je w ten sposób, zyskujesz atak ugryzieniem traktowany jako broń prosta, o następujących właściwościach: {@damage 1d6} obrażeń kłutych plus {@damage 1d12} obrażeń od trucizny, Reach i {@itemMastery Sap|XPHB|Osłabienie}. Zyskujesz mistrzostwo broni w tym ugryzieniu. Po użyciu tej zdolności nie możesz użyć jej ponownie do ukończenia {@variantrule Long Rest|XPHB|długiego odpoczynku}, chyba że wydasz 5 punktów zaklęć bez wykonywania akcji, aby ją odzyskać."
+          "Uczysz się zaklęcia {@spell Tenser's Transformation|XGE|Przemiana Tensera} i możesz rzucić je bez zużywania miejsca zaklęć. Gdy rzucasz je w ten sposób, zyskujesz atak ugryzieniem traktowany jako broń prosta, o następujących właściwościach: {@damage 1d6} obrażeń kłutych plus {@damage 1d12} obrażeń od trucizny, Reach i {@itemMastery Sap|XPHB|Osłabienie}. Zyskujesz mistrzostwo broni w tym ugryzieniu. Po użyciu tej zdolności nie możesz użyć jej ponownie do ukończenia {@variantrule Long Rest|XPHB|długiego odpoczynku}, chyba że wydasz 5 Punktów Zaklinaczstwa bez wykonywania akcji, aby ją odzyskać."
         ]
       }
     ]
@@ -1528,7 +1528,7 @@
         "level": 6,
         "name": "Synaptyczne Uderzenie",
         "entries": [
-          "Raz na turę, gdy trafisz stwora atakiem wykonanym dzięki Sztukom Walki, możesz bez wykonywania akcji wydać do liczby Kości Energii Psionicznej równej twojej premii biegłości. Rzuć tymi kośćmi i dodaj ich sumę jako obrażenia psychiczne do obrażeń celu. Ponadto cel musi odjąć jeden rzut twojej Kości Energii Psionicznej od następnego rzutu obronnego, który wykona przed końcem twojej następnej tury."
+          "Raz na turę, gdy trafisz stworzenie atakiem wykonanym dzięki Sztukom Walki, możesz bez wykonywania akcji wydać do liczby Kości Energii Psionicznej równej twojej premii biegłości. Rzuć tymi kośćmi i dodaj ich sumę jako obrażenia psychiczne do obrażeń celu. Ponadto cel musi odjąć jeden rzut twojej Kości Energii Psionicznej od następnego rzutu obronnego, który wykona przed końcem twojej następnej tury."
         ]
       },
       {
@@ -1604,7 +1604,7 @@
         "level": 3,
         "name": "Przywołanie Nieumarłych",
         "entries": [
-          "Jako {@variantrule Bonus Action|XPHB|akcję dodatkową} możesz wydać jedno użycie swojego {@classFeature Channel Divinity|Paladin|Boskiego Kanału|3|XPHB}, aby przywołać liczbę nieumarłych równą połowie swojego modyfikatora Charyzmy (zaokrąglając w górę; minimum jeden przywołany nieumarły).",
+          "Jako {@variantrule Bonus Action|XPHB|akcję dodatkową} możesz wydać jedno użycie swojego {@classFeature Channel Divinity|Paladin|XPHB|3|XPHB|Boskiego Kanału}, aby przywołać liczbę nieumarłych równą połowie swojego modyfikatora Charyzmy (zaokrąglając w górę; minimum jeden przywołany nieumarły).",
           "Każdy nieumarły pojawia się w wolnym miejscu, które widzisz, w odległości do 30 stóp od ciebie, i jest wybranego przez ciebie typu: {@creature Skeleton|XMM|Szkielet} albo {@creature Zombie|XMM|Zombie} (zobacz dodatek B w {@book Podręczniku Gracza|XPHB}).",
           "Nieumarli pozostają pod twoją kontrolą przez 1 minutę, po czym rozpływają się w popiół.",
           "Każdy nieumarły jest sojusznikiem twoim i twoich sojuszników.",
@@ -1615,7 +1615,7 @@
         "level": 3,
         "name": "Przerażające Oblicze",
         "entries": [
-          "Bezpośrednio po rzuceniu {@spell Divine Smite|XPHB|Boskie Uderzenie} możesz wydać jedno użycie swojego {@classFeature Channel Divinity|Paladin|Boskiego Kanału|3|XPHB}, aby skupić w sobie wybuch magicznego zagrożenia. Każda wybrana przez ciebie istota w 30-stopowej {@variantrule Emanation [Area of Effect]|XPHB|emanacji} wychodzącej od ciebie musi zdać rzut obronny na Mądrość, w przeciwnym razie otrzymuje stan {@condition Frightened|XPHB|Przestraszony} na 1 minutę. Istota mająca stan {@condition Frightened|XPHB|Przestraszony} powtarza rzut obronny na końcu każdej swojej tury, kończąc ten efekt na sobie przy udanym rzucie."
+          "Bezpośrednio po rzuceniu {@spell Divine Smite|XPHB|Boskie Uderzenie} możesz wydać jedno użycie swojego {@classFeature Channel Divinity|Paladin|XPHB|3|XPHB|Boskiego Kanału}, aby skupić w sobie wybuch magicznego zagrożenia. Każda wybrana przez ciebie istota w 30-stopowej {@variantrule Emanation [Area of Effect]|XPHB|emanacji} wychodzącej od ciebie musi zdać rzut obronny na Mądrość, w przeciwnym razie otrzymuje stan {@condition Frightened|XPHB|Przestraszony} na 1 minutę. Istota mająca stan {@condition Frightened|XPHB|Przestraszony} powtarza rzut obronny na końcu każdej swojej tury, kończąc ten efekt na sobie przy udanym rzucie."
         ]
       },
       {
@@ -1659,7 +1659,7 @@
         "level": 7,
         "name": "Aura Nienawiści",
         "entries": [
-          "Gdy ty, a także każdy przyjazny Diabeł lub Nieumarły znajdujący się w twojej {@classFeature Aura of Protection|Paladin|Aurze Ochrony|6|XPHB}, traficie istotę atakiem wręcz, ten atak zadaje dodatkowe obrażenia nekrotyczne równe twojemu modyfikatorowi Charyzmy."
+          "Gdy ty, a także każdy przyjazny Diabeł lub Nieumarły znajdujący się w twojej {@classFeature Aura of Protection|Paladin|XPHB|6|XPHB|Aurze Ochrony}, traficie istotę atakiem wręcz, ten atak zadaje dodatkowe obrażenia nekrotyczne równe twojemu modyfikatorowi Charyzmy."
         ]
       },
       {
@@ -1673,7 +1673,7 @@
         "level": 20,
         "name": "Władca Grozy",
         "entries": [
-          "Jako {@variantrule Bonus Action|XPHB|akcję dodatkową} możesz nasycić swoją {@classFeature Aura of Protection|Paladin|Aurę Ochrony|6|XPHB} nieświętym mrokiem, zyskując poniższe korzyści przez 10 minut albo do chwili, gdy zakończysz ten efekt (nie wymaga to akcji). Po użyciu tej cechy nie możesz użyć jej ponownie, dopóki nie zakończysz {@variantrule Long Rest|XPHB|długiego odpoczynku}. Możesz też odnowić możliwość jej użycia, wydając miejsce zaklęcia 5. poziomu (bez wykonywania akcji).",
+          "Jako {@variantrule Bonus Action|XPHB|akcję dodatkową} możesz nasycić swoją {@classFeature Aura of Protection|Paladin|XPHB|6|XPHB|Aurę Ochrony} nieświętym mrokiem, zyskując poniższe korzyści przez 10 minut albo do chwili, gdy zakończysz ten efekt (nie wymaga to akcji). Po użyciu tej cechy nie możesz użyć jej ponownie, dopóki nie zakończysz {@variantrule Long Rest|XPHB|długiego odpoczynku}. Możesz też odnowić możliwość jej użycia, wydając miejsce zaklęcia 5. poziomu (bez wykonywania akcji).",
           {
             "type": "entries",
             "name": "Ciemność",
@@ -1716,7 +1716,7 @@
         "entries": [
           "Człowiek w skórzanej zbroi unosi ręce w górę, jakby dyrygował orkiestrą. Kiedy naczynie krwionośne pęka w ich oczach, a nos zaczyna krwawić, człowiek ignoruje ból i powoduje, że na orbicie wokół niego pojawiają się trzy kule wirującej energii. Kiedy kule tworzą barierę ochronną, człowiek rusza w stronę szarżującego stada gnolli, a jego szczęki są zaciśnięte z ponurą determinacją.",
           "Dwóch monarchów siedzi przy tabeli i negocjuje traktat, podczas gdy elf w szatach czuwa nad przebiegiem obrad. Elf przykłada palec do ich skroni, uspokajając ich umysł i po kolei czytając w myślach przywódców, aby wyeliminować wszelkie kłamstwa przed podpisaniem monarchów.",
-          "Rycząc ze złości, Rubinowe Smocze Dziecię podnosi pięść w rękawiczce w kierunku nadchodzącej sowiodźwiedzia. Z nagłym przypływem ciepła, kolumna płomieni wystrzeliwuje z ziemi i zwęgla mięso, pióra i futro, powodując ucieczkę sowiodźwiedzia. Następnie Smocze Dziecię upada na ziemię, walcząc o oddychanie, pomimo wysiłku wywołanego mocą, która uratowała im życie.",
+          "Rycząc ze złości, Rubinowe Smocze Dziecię podnosi pięść w rękawiczce w kierunku nadchodzącej sowoniedźwiedzia. Z nagłym przypływem ciepła, kolumna płomieni wystrzeliwuje z ziemi i zwęgla mięso, pióra i futro, powodując ucieczkę sowoniedźwiedzia. Następnie Smocze Dziecię upada na ziemię, walcząc o oddychanie, pomimo wysiłku wywołanego mocą, która uratowała im życie.",
           "Talent jest mistrzem psioniki - źródłem niesamowitej mocy powstałej dzięki samej sile woli. Talent może poruszać i zmieniać materię, czas, grawitację, prawa fizyki lub umysł innej istoty. W rzadkich przypadkach rodzi się istota z potencjałem wykorzystania mocy psionicznej. Ale tylko ci, którzy doświadczą przebudzenia, wydarzenia aktywującego zdolności talentu, mogą wykorzystać pełną siłę umysłu.",
           {
             "type": "section",
@@ -1782,7 +1782,7 @@
                 "type": "entries",
                 "name": "Szybka kompilacja",
                 "entries": [
-                  "Postępując zgodnie z tymi sugestiami, możesz szybko zdobyć talent. Po pierwsze, inteligencja powinna być najwyższym wynikiem umiejętności, następnie Kondycja, a następnie Zręczność. Po drugie, wybierz tło {@background sage}."
+                  "Postępując zgodnie z tymi sugestiami, możesz szybko zdobyć talent. Po pierwsze, inteligencja powinna być najwyższym wynikiem umiejętności, następnie Kondycja, a następnie Zręczność. Po drugie, wybierz pochodzenie {@background sage}."
                 ]
               }
             ]
@@ -1907,7 +1907,7 @@
                         "1",
                         "Utrudnienia w testach Siły i Zręczności",
                         "Nie można wykonać działań {@action Dash}, {@action Disengage} lub {@action Dodge}",
-                        "Wada w testach Mądrości i Charyzmy"
+                        "Utrudnienie w testach Mądrości i Charyzmy"
                       ],
                       [
                         "2",
@@ -1929,9 +1929,9 @@
                       ],
                       [
                         "5",
-                        "Wada rzutów obronnych na Siłę i Zręczność",
+                        "Utrudnienie w rzutach obronnych na Siłę i Zręczność",
                         "-5 kary dla KP",
-                        "Wada rzutów obronnych na Mądrość i Charyzmę"
+                        "Utrudnienie w rzutach obronnych na Mądrość i Charyzmę"
                       ],
                       [
                         "6",
@@ -2027,7 +2027,7 @@
                         "name": "Pomoc Talentowi",
                         "entries": [
                           "Podczas testów inni gracze często chcieli znaleźć sposoby, aby pomóc talentowi obciążonemu stresem i jego szkodliwymi skutkami. Na szczęście można to osiągnąć na kilka sposobów.",
-                          "Używanie magii lub innych zasobów do przywracania punktów wytrzymałości jest wielką pomocą dla talentu cierpiącego na zmęczenie, ponieważ oznacza, że podczas krótkiego odpoczynku talent nie musi się martwić o wydanie Kości wytrzymałości, aby odzyskać punkty wytrzymałości i zamiast tego może zmniejszyć swoje zmęczenie. Podobnie zaklęcia takie jak {@spell enhance ability} lub {@spell expeditious retreat} mogą minimalizować lub kompensować szkodliwe skutki napięcia. Nasze testy wykazały, że chociaż większość talentów rzadko potrzebuje takiej pomocy, jest ona jednak zwykle doceniana."
+                          "Używanie magii lub innych zasobów do przywracania punktów wytrzymałości jest wielką pomocą dla talentu cierpiącego na zmęczenie, ponieważ oznacza, że podczas krótkiego odpoczynku talent nie musi się martwić o wydanie Kości wytrzymałości, aby odzyskać punkty wytrzymałości i zamiast tego może zmniejszyć swoje zmęczenie. Podobnie zaklęcia takie jak {@spell enhance ability||Wzmocnienie Cechy} lub {@spell expeditious retreat||Szybki Odwrót} mogą minimalizować lub kompensować szkodliwe skutki napięcia. Nasze testy wykazały, że chociaż większość talentów rzadko potrzebuje takiej pomocy, jest ona jednak zwykle doceniana."
                         ]
                       }
                     ]
@@ -2178,7 +2178,7 @@
       },
       {
         "level": 4,
-        "name": "Poprawa Wyniku Umiejętności",
+        "name": "Zwiększenie Wartości Cech",
         "entries": [
           "Kiedy osiągniesz 4. poziom, możesz zwiększyć jedną wybraną zdolność o 2 lub dwie wybrane zdolności o 1. Jak zwykle, nie możesz zwiększyć zdolności powyżej 20 za pomocą tej funkcji.",
           "Korzystając z opcjonalnej reguły {@variantrule feats|PHB}, możesz zrezygnować z tej funkcji i zamiast tego wybrać wybrany {@filter feat|feats|source=}."
@@ -2215,7 +2215,7 @@
       },
       {
         "level": 8,
-        "name": "Poprawa Wyniku Umiejętności",
+        "name": "Zwiększenie Wartości Cech",
         "entries": [
           "Kiedy osiągniesz 8. poziom, możesz zwiększyć jeden wybrany wynik umiejętności o 2 lub możesz zwiększyć dwa wybrane przez siebie wyniki zdolności o 1. Jak zwykle, nie możesz zwiększyć wyniku zdolności powyżej 20 za pomocą tej funkcji.",
           "Korzystając z zasady opcjonalnych atutów {@variantrule feats|PHB}, możesz zrezygnować z tej funkcji i zamiast tego wybrać wybrany przez siebie {@filter feat|feats|source=}."
@@ -2251,7 +2251,7 @@
       },
       {
         "level": 12,
-        "name": "Poprawa Wyniku Umiejętności",
+        "name": "Zwiększenie Wartości Cech",
         "entries": [
           "Kiedy osiągniesz 12. poziom, możesz zwiększyć jedną wybraną zdolność o 2 lub dwie wybrane zdolności o 1. Jak zwykle, nie możesz zwiększyć zdolności powyżej 20 za pomocą tej funkcji.",
           "Korzystając z zasady opcjonalnych atutów {@variantrule feats|PHB}, możesz zrezygnować z tej funkcji i zamiast tego wybrać wybrany przez siebie {@filter feat|feats|source=}."
@@ -2287,7 +2287,7 @@
       },
       {
         "level": 16,
-        "name": "Poprawa Wyniku Umiejętności",
+        "name": "Zwiększenie Wartości Cech",
         "entries": [
           "Kiedy osiągniesz 16. poziom, możesz zwiększyć jedną wybraną umiejętność o 2 lub dwie wybrane przez siebie wartości cech o 1. Jak zwykle, nie możesz zwiększyć zdolności powyżej 20 za pomocą tej funkcji.",
           "Korzystając z opcjonalnej reguły {@variantrule feats|PHB}, możesz zrezygnować z tej funkcji i zamiast tego wybrać wybrany {@filter feat|feats|source=}."
@@ -2316,7 +2316,7 @@
       },
       {
         "level": 19,
-        "name": "Poprawa Wyniku Umiejętności",
+        "name": "Zwiększenie Wartości Cech",
         "entries": [
           "Kiedy osiągniesz 19. poziom, możesz zwiększyć jeden wybrany wynik umiejętności o 2 lub możesz zwiększyć dwa wybrane przez siebie wyniki zdolności o 1. Jak zwykle, nie możesz zwiększyć wyniku zdolności powyżej 20 za pomocą tej funkcji.",
           "Korzystając z opcjonalnej reguły {@variantrule feats|PHB}, możesz zrezygnować z tej funkcji i zamiast tego wybrać wybrany {@filter feat|feats|source=}."
@@ -2356,7 +2356,7 @@
                   {
                     "type": "list",
                     "items": [
-                      "Ty {@action Manifest a Power|TalPsi|manifestowanie mocy}, który normalnie wymaga dodatkowej akcji lub reakcji (nie jest wymagana żadna akcja). Nie możesz rzucić zaklęcia ani zamanifestować innej mocy w tej samej turze, z wyjątkiem sztuczki z czasem rzucania 1 akcji lub mocy 1. kręgu z czasem manifestacji 1 akcji.",
+                      "Ty {@action Manifest a Power|TalPsi|manifestowanie mocy}, który normalnie wymaga akcji dodatkowej lub reakcji (nie jest wymagana żadna akcja). Nie możesz rzucić zaklęcia ani zamanifestować innej mocy w tej samej turze, z wyjątkiem sztuczki z czasem rzucania 1 akcji lub mocy 1. kręgu z czasem manifestacji 1 akcji.",
                       "Używasz akcji dodatkowej do {@action Manifest a Power|TalPsi|manifestowanie mocy}, która normalnie wymaga akcji.",
                       "Używasz akcji do {@action Manifest a Power|TalPsi|manifestowanie mocy}, która zwykle zajmuje 1 minutę.",
                       "Jeśli moc ma czas manifestacji dłuższy niż 1 minuta, możesz ją manifestować w połowie normalnego czasu."
@@ -2379,8 +2379,8 @@
             "level": 10,
             "name": "Zmienna gotowość",
             "entries": [
-              "Na początku walki naginasz czas na swoją korzyść. Jeśli jesteś zaskoczony na początku walki i nie jesteś {@condition incapacitated}, możesz działać normalnie w swojej pierwszej turze. Możesz także zyskać 1 odkształcenie, aby pozwolić zaskoczonej istocie znajdującej się w promieniu 30 stóp od ciebie, która, jak widzisz, zachowuje się normalnie w swojej pierwszej turze.",
-              "Dodatkowo, za każdym razem, gdy rzucasz inicjatywą, możesz zmienić liczbę inicjatyw dwóch stworzeń, które widzisz w promieniu 30 stóp od ciebie, które wyrzuciły inicjatywę w tym samym czasie co ty."
+              "Na początku walki naginasz czas na swoją korzyść. Jeśli jesteś zaskoczony na początku walki i nie jesteś {@condition incapacitated}, możesz działać normalnie w swojej pierwszej turze. Możesz także zyskać 1 odkształcenie, aby pozwolić zaskoczonej istocie znajdującej się w promieniu 90 stóp od ciebie, która, jak widzisz, zachowuje się normalnie w swojej pierwszej turze.",
+              "Dodatkowo, za każdym razem, gdy rzucasz inicjatywą, możesz zmienić liczbę inicjatyw dwóch stworzeń, które widzisz w promieniu 90 stóp od ciebie, które wyrzuciły inicjatywę w tym samym czasie co ty."
             ]
           },
           {
@@ -2558,7 +2558,7 @@
               {
                 "type": "list",
                 "items": [
-                  "Możesz zmienić obrażenia od ognia zadawane przez moc na obrażenia wymuszone.",
+                  "Możesz zmienić obrażenia od ognia zadawane przez moc na obrażenia od mocy.",
                   "Wybierz liczbę stworzeń objętych mocą równą kręgowi tej mocy. Wybrane istoty automatycznie odnoszą sukces w rzutach obronnych przeciwko mocy i nie odnoszą żadnych obrażeń, jeśli normalnie przy udanym rzucie otrzymałyby połowę obrażeń."
                 ]
               }
@@ -2613,8 +2613,8 @@
             "level": 6,
             "name": "Manifestowany sojusznik",
             "entries": [
-              "Siła twojego umysłu tworzy jedną lub więcej żywych stworzeń, które przychodzą ci z pomocą. Jako akcję dodatkową zyskujesz wysiłek, aby stworzyć bezduszną istotę o statystykach wybranego przez ciebie {@filter Beast|bestiary|source=|Challenge Rating=[&0;&6]|type=beast}, której ocena wyzwania nie jest wyższa niż poziom talentu podzielony przez 3 (zaokrąglony w dół). Wysiłek, który zyskujesz, jest równy współczynnikowi wyzwania stworzenia (minimum 1).",
-              "Stwór pojawia się na wybranym przez ciebie niezajętym obszarze w promieniu 30 stóp od ciebie, które możesz zobaczyć, i działa za tobą zgodnie z twoją inicjatywą. Stworzenie rozumie każdy język, którym mówisz i wykonuje twoje polecenia najlepiej jak potrafi. Jeśli nie wydasz temu stworzeniu żadnych poleceń, ono broni się przed wrogimi stworzeniami, ale poza tym nie podejmuje żadnych działań. Twój zamanifestowany sojusznik znika, jeśli jego punkty wytrzymałości zostaną zredukowane do 0, jeśli umrzesz, jeśli ponownie użyjesz tej funkcji, aby stworzyć kolejnego sojusznika, lub po 10 minutach."
+              "Siła twojego umysłu tworzy jedną lub więcej żywych stworzeń, które przychodzą ci z pomocą. Jako akcję dodatkową zyskujesz wysiłek, aby stworzyć bezduszną istotę o statystykach wybranego przez ciebie {@filter Beast|bestiary|source=|Challenge Rating=[&0;&6]|type=beast}, której skala wyzwania nie jest wyższa niż poziom talentu podzielony przez 3 (zaokrąglony w dół). Wysiłek, który zyskujesz, jest równy skali wyzwania stworzenia (minimum 1).",
+              "Stworzenie pojawia się na wybranym przez ciebie niezajętym obszarze w promieniu 30 stóp od ciebie, które możesz zobaczyć, i działa za tobą zgodnie z twoją inicjatywą. Stworzenie rozumie każdy język, którym mówisz i wykonuje twoje polecenia najlepiej jak potrafi. Jeśli nie wydasz temu stworzeniu żadnych poleceń, ono broni się przed wrogimi stworzeniami, ale poza tym nie podejmuje żadnych działań. Twój zamanifestowany sojusznik znika, jeśli jego punkty wytrzymałości zostaną zredukowane do 0, jeśli umrzesz, jeśli ponownie użyjesz tej funkcji, aby stworzyć kolejnego sojusznika, lub po 10 minutach."
             ]
           },
           {
@@ -2680,7 +2680,7 @@
             "name": "Skrzydła Umysłu",
             "entries": [
               "Siła twojego umysłu pozwala ci z łatwością poruszać siebie i swoich sojuszników. Zyskujesz prędkość lotu wynoszącą 60 stóp.",
-              "Dodatkowo, w ramach akcji dodatkowej, możesz przesunąć chętną istotę, którą widzisz w promieniu 60 stóp od ciebie, na odległość do 5 stóp w dowolnym kierunku, włączając w to górę. Stworzenie przesunięte w górę zaczyna spadać natychmiast po zakończeniu tego ruchu."
+              "Dodatkowo, w ramach akcji dodatkowej, możesz przesunąć chętną istotę, którą widzisz w promieniu 60 stóp od ciebie, na odległość do 15 stóp w dowolnym kierunku, włączając w to górę. Stworzenie przesunięte w górę zaczyna spadać natychmiast po zakończeniu tego ruchu."
             ]
           }
         ]
@@ -2750,7 +2750,7 @@
               {
                 "type": "list",
                 "items": [
-                  "Otrzymujesz dowolną ilość napięcia, a następnie zadajesz stworowi obrażenia psychiczne równe {@damage 2d8} za każde napięcie, które zyskasz w ten sposób.",
+                  "Otrzymujesz dowolną ilość napięcia, a następnie zadajesz stworzeniu obrażenia psychiczne równe {@damage 2d8} za każde napięcie, które zyskasz w ten sposób.",
                   "Otrzymujesz 2 siły, aby telepatycznie zadać stworzeniu jedno pytanie, na które odpowiada telepatycznie, szczerze i w pełni, najlepiej jak potrafi. Stworzenie, które nie może być {@condition charmed}, jest niewrażliwe na ten efekt."
                 ]
               }
@@ -2787,7 +2787,7 @@
               {
                 "type": "list",
                 "items": [
-                  "Ty {@action Manifest a Power|TalPsi|manifestowanie mocy}, który normalnie wymaga dodatkowej akcji lub reakcji (nie jest wymagana żadna akcja). Nie możesz rzucić zaklęcia ani zamanifestować innej mocy w tej samej turze, z wyjątkiem sztuczki z czasem rzucania 1 akcji lub mocy 1. kręgu z czasem manifestacji 1 akcji.",
+                  "Ty {@action Manifest a Power|TalPsi|manifestowanie mocy}, który normalnie wymaga akcji dodatkowej lub reakcji (nie jest wymagana żadna akcja). Nie możesz rzucić zaklęcia ani zamanifestować innej mocy w tej samej turze, z wyjątkiem sztuczki z czasem rzucania 1 akcji lub mocy 1. kręgu z czasem manifestacji 1 akcji.",
                   "Używasz akcji dodatkowej do {@action Manifest a Power|TalPsi|manifestowanie mocy}, która normalnie wymaga akcji.",
                   "Używasz akcji do {@action Manifest a Power|TalPsi|manifestowanie mocy}, która zwykle zajmuje 1 minutę.",
                   "Jeśli moc ma czas manifestacji dłuższy niż 1 minuta, możesz ją manifestować w połowie normalnego czasu."
@@ -2810,8 +2810,8 @@
         "level": 10,
         "name": "Zmienna gotowość",
         "entries": [
-          "Na początku walki naginasz czas na swoją korzyść. Jeśli jesteś zaskoczony na początku walki i nie jesteś {@condition incapacitated}, możesz działać normalnie w swojej pierwszej turze. Możesz także zyskać 1 odkształcenie, aby pozwolić zaskoczonej istocie znajdującej się w promieniu 30 stóp od ciebie, która, jak widzisz, zachowuje się normalnie w swojej pierwszej turze.",
-          "Dodatkowo, za każdym razem, gdy rzucasz inicjatywą, możesz zmienić liczbę inicjatyw dwóch stworzeń, które widzisz w promieniu 30 stóp od ciebie, które wyrzuciły inicjatywę w tym samym czasie co ty."
+          "Na początku walki naginasz czas na swoją korzyść. Jeśli jesteś zaskoczony na początku walki i nie jesteś {@condition incapacitated}, możesz działać normalnie w swojej pierwszej turze. Możesz także zyskać 1 odkształcenie, aby pozwolić zaskoczonej istocie znajdującej się w promieniu 90 stóp od ciebie, która, jak widzisz, zachowuje się normalnie w swojej pierwszej turze.",
+          "Dodatkowo, za każdym razem, gdy rzucasz inicjatywą, możesz zmienić liczbę inicjatyw dwóch stworzeń, które widzisz w promieniu 90 stóp od ciebie, które wyrzuciły inicjatywę w tym samym czasie co ty."
         ]
       },
       {
@@ -2995,7 +2995,7 @@
           {
             "type": "list",
             "items": [
-              "Możesz zmienić obrażenia od ognia zadawane przez moc na obrażenia wymuszone.",
+              "Możesz zmienić obrażenia od ognia zadawane przez moc na obrażenia od mocy.",
               "Wybierz liczbę stworzeń objętych mocą równą kręgowi tej mocy. Wybrane istoty automatycznie odnoszą sukces w rzutach obronnych przeciwko mocy i nie odnoszą żadnych obrażeń, jeśli normalnie przy udanym rzucie otrzymałyby połowę obrażeń."
             ]
           }
@@ -3052,8 +3052,8 @@
         "level": 6,
         "name": "Manifestowany sojusznik",
         "entries": [
-          "Siła twojego umysłu tworzy jedną lub więcej żywych stworzeń, które przychodzą ci z pomocą. Jako akcję dodatkową zyskujesz wysiłek, aby stworzyć bezduszną istotę o statystykach wybranego przez ciebie {@filter Beast|bestiary|source=|Challenge Rating=[&0;&6]|type=beast}, której ocena wyzwania nie jest wyższa niż poziom talentu podzielony przez 3 (zaokrąglony w dół). Wysiłek, który zyskujesz, jest równy współczynnikowi wyzwania stworzenia (minimum 1).",
-          "Stwór pojawia się na wybranym przez ciebie niezajętym obszarze w promieniu 30 stóp od ciebie, które możesz zobaczyć, i działa za tobą zgodnie z twoją inicjatywą. Stworzenie rozumie każdy język, którym mówisz i wykonuje twoje polecenia najlepiej jak potrafi. Jeśli nie wydasz temu stworzeniu żadnych poleceń, ono broni się przed wrogimi stworzeniami, ale poza tym nie podejmuje żadnych działań. Twój zamanifestowany sojusznik znika, jeśli jego punkty wytrzymałości zostaną zredukowane do 0, jeśli umrzesz, jeśli ponownie użyjesz tej funkcji, aby stworzyć kolejnego sojusznika, lub po 10 minutach."
+          "Siła twojego umysłu tworzy jedną lub więcej żywych stworzeń, które przychodzą ci z pomocą. Jako akcję dodatkową zyskujesz wysiłek, aby stworzyć bezduszną istotę o statystykach wybranego przez ciebie {@filter Beast|bestiary|source=|Challenge Rating=[&0;&6]|type=beast}, której skala wyzwania nie jest wyższa niż poziom talentu podzielony przez 3 (zaokrąglony w dół). Wysiłek, który zyskujesz, jest równy skali wyzwania stworzenia (minimum 1).",
+          "Stworzenie pojawia się na wybranym przez ciebie niezajętym obszarze w promieniu 30 stóp od ciebie, które możesz zobaczyć, i działa za tobą zgodnie z twoją inicjatywą. Stworzenie rozumie każdy język, którym mówisz i wykonuje twoje polecenia najlepiej jak potrafi. Jeśli nie wydasz temu stworzeniu żadnych poleceń, ono broni się przed wrogimi stworzeniami, ale poza tym nie podejmuje żadnych działań. Twój zamanifestowany sojusznik znika, jeśli jego punkty wytrzymałości zostaną zredukowane do 0, jeśli umrzesz, jeśli ponownie użyjesz tej funkcji, aby stworzyć kolejnego sojusznika, lub po 10 minutach."
         ]
       },
       {
@@ -3121,7 +3121,7 @@
         "name": "Skrzydła Umysłu",
         "entries": [
           "Siła twojego umysłu pozwala ci z łatwością poruszać siebie i swoich sojuszników. Zyskujesz prędkość lotu wynoszącą 60 stóp.",
-          "Dodatkowo, w ramach akcji dodatkowej, możesz przesunąć chętną istotę, którą widzisz w promieniu 60 stóp od ciebie, na odległość do 5 stóp w dowolnym kierunku, włączając w to górę. Stworzenie przesunięte w górę zaczyna spadać natychmiast po zakończeniu tego ruchu."
+          "Dodatkowo, w ramach akcji dodatkowej, możesz przesunąć chętną istotę, którą widzisz w promieniu 60 stóp od ciebie, na odległość do 15 stóp w dowolnym kierunku, włączając w to górę. Stworzenie przesunięte w górę zaczyna spadać natychmiast po zakończeniu tego ruchu."
         ]
       }
     ]
@@ -3193,7 +3193,7 @@
           {
             "type": "list",
             "items": [
-              "Otrzymujesz dowolną ilość napięcia, a następnie zadajesz stworowi obrażenia psychiczne równe {@damage 2d8} za każde napięcie, które zyskasz w ten sposób.",
+              "Otrzymujesz dowolną ilość napięcia, a następnie zadajesz stworzeniu obrażenia psychiczne równe {@damage 2d8} za każde napięcie, które zyskasz w ten sposób.",
               "Otrzymujesz 2 siły, aby telepatycznie zadać stworzeniu jedno pytanie, na które odpowiada telepatycznie, szczerze i w pełni, najlepiej jak potrafi. Stworzenie, które nie może być {@condition charmed}, jest niewrażliwe na ten efekt."
             ]
           }
@@ -3260,7 +3260,7 @@
                     "items": [
                       "Po pierwsze, inteligencja powinna być najwyższym wynikiem umiejętności, a następnie Kondycja.",
                       "Po drugie, wybierz pochodzenie i pochodzenie swojej postaci.",
-                      "Po trzecie, wybierz sztuczki {@spell poison needle|GuideDrakkenheim} i {@spell spare the dying} wraz z zaklęciami pierwszego poziomu {@spell envenom|GuideDrakkenheim} i {@spell healing word}."
+                      "Po trzecie, wybierz sztuczki {@spell poison needle|GuideDrakkenheim} i {@spell spare the dying||Oszczędź Umierającego} wraz z zaklęciami pierwszego poziomu {@spell envenom|GuideDrakkenheim} i {@spell healing word||Słowo Leczenia}."
                     ]
                   }
                 ]
@@ -3274,7 +3274,7 @@
               "Aptekarzy można spotkać na całym kontynencie pod wieloma postaciami. Termin ten jest szeroko stosowany do opisania wielu zawodów związanych z magią, występujących na kontynencie, a szeroka gama możliwych kierunków studiów stale się poszerza.",
               "W Akademii Ametystowej znajdują się wydziały aptekarskie zarządzające laboratoriami i ośrodkami badawczymi. W swoich licznych szkołach i twierdzach uczą zaawansowanych nauk ścisłych i używania magii, aby lepiej zrozumieć ciało i umysł, a także różnych nowoczesnych praktyk medycznych, które można połączyć z magią, aby ocalić życie lub je zakończyć.",
               "Nie wszyscy aptekarze są urodzeni jako magowie. Szeroki termin został użyty do opisania kilku praktyk, które łączą składniki ziołowe, chemikalia i trucizny z badaniami biologicznymi, aby wywołać efekty podobne do efektów ewokacji lub magii nekromantycznej. Patogeniści pracujący w odległych laboratoriach prowadzą badania nad stworzeniem nowych, potężnych szczepów chorób i trucizn. Chemicy znajdują sposoby na przekroczenie mocy rzucania zaklęć przez magów za pomocą odpowiedniej dawki chemikaliów, aby uzyskać wybuchowe i niszczycielskie skutki. Inny",
-              "Mutageniści pracujący nad mutującymi skutkami delerium starają się kontrolować i izolować elementy mutacji oraz stosować je w bardziej kontrolowany sposób. Istnieją nawet doniesienia o aptekarzach studiujących techniki uwalniania potencjału umysłu.",
+              "Mutageniści pracujący z mutującymi skutkami delerium starają się kontrolować i izolować elementy mutacji, by stosować je w bardziej kontrolowany sposób. Istnieją nawet doniesienia o aptekarzach studiujących techniki uwalniania potencjału umysłu.",
               "Ci kosmici wywołali poruszenie wśród szlachty, magów i duchowieństwa ze względu na ich zdolność wykorzystywania zdolności umysłowych odzwierciedlających magię, bez konieczności posiadania rodu magów.",
               "Skryci reanimatorzy prowadzą makabryczne badania nad krainami śmierci i nieumarłych, naśladując magię nekromantyczną, wykorzystując niewiele więcej niż nową naukę i wynalazki. Istnieją aptekarze pracujący pod Świętym Płomieniem jako egzorcyści, kierujący swoją okultystyczną wiedzą i badaniami, aby pomóc oczyścić święte miejsca z nieumarłych, wygnać niechciane duchy i usunąć straszliwe klątwy.",
               "Aptekarzy można znaleźć na każdym kontynencie; Niezależnie od tego, czy urodzili się jako magowie, czy nie, wielu z nich to wykwalifikowani naukowcy, których pasją jest przesuwanie granic nauki. Badacze ci znaleźli się na ścieżce aptekarza, udzielając pomocy miastom i miasteczkom na całym kontynencie, a czasami wprowadzając wyjątkową broń chemiczną na pole bitwy wielkich wojen."
@@ -3334,7 +3334,7 @@
           },
           {
             "type": "entries",
-            "name": "Umiejętność rzucania zaklęć",
+            "name": "Cecha rzucania zaklęć",
             "entries": [
               "Inteligencja to cecha rzucania zaklęć aptekarskich, ponieważ uczysz się ich poprzez wyspecjalizowane studia i wiedzę okultyzmu. Używasz swojej Inteligencji zawsze, gdy zaklęcie odnosi się do twojej cechy rzucania zaklęć. Ponadto używasz modyfikatora Inteligencji podczas ustalania ST rzutu obronnego dla rzuconego zaklęcia aptekarskiego i podczas wykonywania rzutu ataku za jego pomocą.",
               {
@@ -3394,7 +3394,7 @@
       },
       {
         "level": 4,
-        "name": "Poprawa Wyniku Umiejętności",
+        "name": "Zwiększenie Wartości Cech",
         "entries": [
           "Kiedy osiągniesz 4. poziom, możesz zwiększyć jedną wybraną zdolność o 2 lub dwie wybrane zdolności o 1. Jak zwykle, nie możesz zwiększyć zdolności powyżej 20 za pomocą tej funkcji.",
           "Jeśli twój MG pozwala na użycie atutów, możesz zamiast tego wziąć {@5etools feat|feats.html}."
@@ -3409,7 +3409,7 @@
       },
       {
         "level": 8,
-        "name": "Poprawa Wyniku Umiejętności",
+        "name": "Zwiększenie Wartości Cech",
         "entries": [
           "Kiedy osiągniesz 8. poziom, możesz zwiększyć jeden wybrany wynik umiejętności o 2 lub możesz zwiększyć dwa wybrane przez siebie wyniki zdolności o 1. Jak zwykle, nie możesz zwiększyć wyniku zdolności powyżej 20 za pomocą tej funkcji.",
           "Jeśli twój MG pozwala na użycie atutów, możesz zamiast tego wziąć {@5etools feat|feats.html}."
@@ -3445,7 +3445,7 @@
       },
       {
         "level": 12,
-        "name": "Poprawa Wyniku Umiejętności",
+        "name": "Zwiększenie Wartości Cech",
         "entries": [
           "Kiedy osiągniesz 12. poziom, możesz zwiększyć jedną wybraną zdolność o 2 lub dwie wybrane zdolności o 1. Jak zwykle, nie możesz zwiększyć zdolności powyżej 20 za pomocą tej funkcji.",
           "Jeśli twój MG pozwala na użycie atutów, możesz zamiast tego wziąć {@5etools feat|feats.html}."
@@ -3476,7 +3476,7 @@
       },
       {
         "level": 16,
-        "name": "Poprawa Wyniku Umiejętności",
+        "name": "Zwiększenie Wartości Cech",
         "entries": [
           "Kiedy osiągniesz 16. poziom, możesz zwiększyć jedną wybraną umiejętność o 2 lub dwie wybrane przez siebie wartości cech o 1. Jak zwykle, nie możesz zwiększyć zdolności powyżej 20 za pomocą tej funkcji.",
           "Jeśli twój MG pozwala na użycie atutów, możesz zamiast tego wziąć {@5etools feat|feats.html}."
@@ -3506,7 +3506,7 @@
       },
       {
         "level": 19,
-        "name": "Poprawa Wyniku Umiejętności",
+        "name": "Zwiększenie Wartości Cech",
         "entries": [
           "Kiedy osiągniesz 19. poziom, możesz zwiększyć jeden wybrany wynik umiejętności o 2 lub możesz zwiększyć dwa wybrane przez siebie wyniki zdolności o 1. Jak zwykle, nie możesz zwiększyć wyniku zdolności powyżej 20 za pomocą tej funkcji.",
           "Jeśli twój MG pozwala na użycie atutów, możesz zamiast tego wziąć {@5etools feat|feats.html}."
@@ -3523,7 +3523,7 @@
         "level": 20,
         "name": "Cudowne uzdrowienie",
         "entries": [
-          "Na 20. poziomie możesz spędzić 5 minut na przekazywaniu mocy liczbie stworzeń (w tym tobie) równej twojemu modyfikatorowi Inteligencji, aby ułatwić wyjątkowo szybką regenerację. W tym okresie musisz opiekować się stworzeniami, używając {@item healer's kit|phb}, gdy pozostało przynajmniej jedno użycie. Cele odzyskują punkty wytrzymałości, miejsca zaklęć, kości wytrzymałości i inne zdolności, tak jakby zakończyły długi odpoczynek. Stworzenie może skorzystać tylko z jednego Cudownego Ozdrowienia w ciągu 24 godzin. Gdy skorzystasz z tej funkcji, nie możesz tego zrobić ponownie, dopóki nie zakończysz długiego odpoczynku."
+          "Na 20. poziomie możesz spędzić 5 minut na przekazywaniu mocy liczbie stworzeń (w tym tobie) równej twojemu modyfikatorowi Inteligencji, aby ułatwić wyjątkowo szybką regenerację. W tym okresie musisz opiekować się stworzeniami, używając {@item healer's kit|phb|Zestaw Medyczny}, gdy pozostało przynajmniej jedno użycie. Cele odzyskują punkty wytrzymałości, miejsca zaklęć, kości wytrzymałości i inne zdolności, tak jakby zakończyły długi odpoczynek. Stworzenie może skorzystać tylko z jednego Cudownego Ozdrowienia w ciągu 24 godzin. Gdy skorzystasz z tej funkcji, nie możesz tego zrobić ponownie, dopóki nie zakończysz długiego odpoczynku."
         ]
       }
     ],
@@ -3541,7 +3541,7 @@
                 "type": "entries",
                 "name": "Zaawansowana psychologia",
                 "entries": [
-                  "Nauczysz się sztuczki {@spell eldritch blast}. Zyskujesz biegłość w umiejętności {@skill Arcana}. Jeśli posiadasz już tę biegłość, zyskujesz biegłość w innej, wybranej umiejętności."
+                  "Nauczysz się sztuczki {@spell eldritch blast||Upiorny Wybuch}. Zyskujesz biegłość w umiejętności {@skill Arcana}. Jeśli posiadasz już tę biegłość, zyskujesz biegłość w innej, wybranej umiejętności."
                 ]
               },
               {
@@ -3563,23 +3563,23 @@
                     "rows": [
                       [
                         "1",
-                        "{@spell charm person}, {@spell tasha's hideous laughter||hideous laughter}"
+                        "{@spell charm person||Oczarowanie Osoby}, {@spell tasha's hideous laughter||hideous laughter}"
                       ],
                       [
                         "3",
-                        "{@spell detect thoughts}, {@spell suggestion}"
+                        "{@spell detect thoughts||Wykryj Myśli}, {@spell suggestion||Sugestia}"
                       ],
                       [
                         "5",
-                        "{@spell hypnotic pattern}, {@spell major image}"
+                        "{@spell hypnotic pattern||Hipnotyczny Wzór}, {@spell major image||Wielka Iluzja}"
                       ],
                       [
                         "7",
-                        "{@spell arcane eye}, {@spell dimension door}"
+                        "{@spell arcane eye||Arkaniczne Oko}, {@spell dimension door||Drzwi Wymiarowe}"
                       ],
                       [
                         "9",
-                        "{@spell animate objects}, {@spell modify memory}"
+                        "{@spell animate objects||Ożyw Przedmioty}, {@spell modify memory||Zmień Wspomnienie}"
                       ]
                     ]
                   }
@@ -3595,9 +3595,9 @@
               {
                 "type": "list",
                 "items": [
-                  "{@i}{@b Cerebral Breakthrough.}} Kiedy rzucasz zaklęcie aptekarskie, które zadaje obrażenia, możesz wydać Punkt Psychiczny, aby przerzucić dowolną liczbę kości. Musisz użyć nowych rolek.",
-                  "{@i}{@b Mind Over Matter.}} za każdym razem, gdy otrzymasz obrażenia, możesz użyć swojej reakcji i wydać Punkt Psychiczny, zmniejszając otrzymywane obrażenia o kwotę równą twojemu poziomowi aptekarza.",
-                  "{@i}{@b Mind Whisperer.}} Kiedy rzucasz zaklęcie aptekarskie, które nie zadaje obrażeń, możesz wydać punkt psychiczny, aby rzucić je bez żadnych elementów somatycznych lub werbalnych."
+                  "{@i {@b Cerebral Breakthrough.}} Kiedy rzucasz zaklęcie aptekarskie, które zadaje obrażenia, możesz wydać Punkt Psychiczny, aby przerzucić dowolną liczbę kości. Musisz użyć nowych rolek.",
+                  "{@i {@b Mind Over Matter.}} za każdym razem, gdy otrzymasz obrażenia, możesz użyć swojej reakcji i wydać Punkt Psychiczny, zmniejszając otrzymywane obrażenia o kwotę równą twojemu poziomowi aptekarza.",
+                  "{@i {@b Mind Whisperer.}} Kiedy rzucasz zaklęcie aptekarskie, które nie zadaje obrażeń, możesz wydać punkt psychiczny, aby rzucić je bez żadnych elementów somatycznych lub werbalnych."
                 ]
               }
             ]
@@ -3624,9 +3624,9 @@
               {
                 "type": "list",
                 "items": [
-                  "{@i}{@b Prescribed Effects.}} Raz na turę, gdy cel, który widzisz w promieniu 30 stóp od ciebie, wykona rzut obronny na Inteligencję, Mądrość lub Charyzmę przeciwko rzuconemu przez ciebie zaklęciu, możesz wydać Punkt Psychiczny, aby wypełnić jego umysł pomieszaną energią psioniczną, zmuszając go do ponownego rzutu {@dice d20} i użycia niższego rzutu do rzutu obronnego, co może zmienić sukces w porażkę.",
-                  "{@i}{@b Mentally Prepared.}} Raz na turę, gdy cel, który widzisz w promieniu 30 stóp od ciebie, włączając ciebie, nie powiedzie się rzut obronny na Inteligencję, Mądrość lub Charyzmę, możesz użyć Punktu Psychicznego i dodać swój modyfikator Inteligencji do rzutu obronnego stworzenia, potencjalnie zamieniając porażkę w sukces.",
-                  "{@i}{@b Fight or Flight Response.}} Jako akcja dodatkowa możesz wydać punkt psychiczny i teleportować się na odległość do 30 stóp do niezajętego miejsca, które widzisz. Natychmiast zyskujesz tymczasowe punkty wytrzymałości równe dwukrotności twojego modyfikatora inteligencji."
+                  "{@i {@b Prescribed Effects.}} Raz na turę, gdy cel, który widzisz w promieniu 30 stóp od ciebie, wykona rzut obronny na Inteligencję, Mądrość lub Charyzmę przeciwko rzuconemu przez ciebie zaklęciu, możesz wydać Punkt Psychiczny, aby wypełnić jego umysł pomieszaną energią psioniczną, zmuszając go do ponownego rzutu {@dice d20} i użycia niższego rzutu do rzutu obronnego, co może zmienić sukces w porażkę.",
+                  "{@i {@b Mentally Prepared.}} Raz na turę, gdy cel, który widzisz w promieniu 30 stóp od ciebie, włączając ciebie, nie powiedzie się rzut obronny na Inteligencję, Mądrość lub Charyzmę, możesz użyć Punktu Psychicznego i dodać swój modyfikator Inteligencji do rzutu obronnego stworzenia, potencjalnie zamieniając porażkę w sukces.",
+                  "{@i {@b Fight or Flight Response.}} Jako akcja dodatkowa możesz wydać punkt psychiczny i teleportować się na odległość do 30 stóp do niezajętego miejsca, które widzisz. Natychmiast zyskujesz tymczasowe punkty wytrzymałości równe dwukrotności twojego modyfikatora inteligencji."
                 ]
               }
             ]
@@ -3662,7 +3662,7 @@
             "level": 18,
             "name": "Nieprzenikniony Umysł",
             "entries": [
-              "Jesteś odporny na obrażenia psychiczne i odporny na bycie {@condition charmed} lub {@condition frightened}. Magia nie może cię uśpić i masz przewagę w rzutach obronnych przeciwko zaklęciom, które próbują czytać twoje myśli lub kontrolować twój umysł lub działania, takie jak {@spell dominate person}. Dodatkowo, gdy używasz funkcji Samodiagnozy, aby odzyskać punkty psychiczne za pomocą gniazda na zaklęcie, odzyskujesz teraz punkty psychiczne równe poziomowi zaklęcia."
+              "Jesteś odporny na obrażenia psychiczne i niewrażliwy na stan {@condition charmed} lub {@condition frightened}. Magia nie może cię uśpić i masz przewagę w rzutach obronnych przeciwko zaklęciom, które próbują czytać twoje myśli lub kontrolować twój umysł lub działania, takie jak {@spell dominate person||Zniewolenie Osoby}. Dodatkowo, gdy używasz funkcji Samodiagnozy, aby odzyskać punkty psychiczne za pomocą miejsca zaklęć, odzyskujesz teraz punkty psychiczne równe poziomowi zaklęcia."
             ]
           }
         ]
@@ -3680,7 +3680,7 @@
                 "type": "entries",
                 "name": "Związek Chemiczny",
                 "entries": [
-                  "Zyskujesz biegłość w {@item alchemist's supplies|PHB}, jeśli jeszcze jej nie posiadasz. Nauczysz się także sztuczki {@spell fire bolt} i jednej dodatkowej sztuczki ewokacyjnej, wybranej przez ciebie z listy zaklęć czarodzieja. Te sztuczki liczą się dla ciebie jako sztuczki aptekarskie, ale nie wliczają się do znanych sztuczek."
+                  "Zyskujesz biegłość w {@item alchemist's supplies|PHB|Przybory Alchemika}, jeśli jeszcze jej nie posiadasz. Nauczysz się także sztuczki {@spell fire bolt||Płomienny Pocisk} i jednej dodatkowej sztuczki ewokacyjnej, wybranej przez ciebie z listy zaklęć czarodzieja. Te sztuczki liczą się dla ciebie jako sztuczki aptekarskie, ale nie wliczają się do znanych sztuczek."
                 ]
               },
               {
@@ -3702,23 +3702,23 @@
                     "rows": [
                       [
                         "1",
-                        "{@spell burning hands}, {@spell grease}"
+                        "{@spell burning hands||Płonące Dłonie}, {@spell grease||Smar}"
                       ],
                       [
                         "3",
-                        "{@spell melf's acid arrow||Kwaśna Strzała}, {@spell flaming sphere}"
+                        "{@spell melf's acid arrow||Kwaśna Strzała}, {@spell flaming sphere||Ognista Kula}"
                       ],
                       [
                         "5",
-                        "{@spell fireball}, {@spell stinking cloud}"
+                        "{@spell fireball||Kula Ognia}, {@spell stinking cloud||Cuchnąca Chmura}"
                       ],
                       [
                         "7",
-                        "{@spell ice storm}, {@spell wall of fire}"
+                        "{@spell ice storm||Lodowa Burza}, {@spell wall of fire||Ściana Ognia}"
                       ],
                       [
                         "9",
-                        "{@spell cloudkill}, {@spell cone of cold}"
+                        "{@spell cloudkill||Chmura Śmierci}, {@spell cone of cold||Stożek Zimna}"
                       ]
                     ]
                   }
@@ -3805,23 +3805,23 @@
                     "rows": [
                       [
                         "1",
-                        "{@spell bless}, {@spell protection from evil and good}"
+                        "{@spell bless||Błogosławieństwo}, {@spell protection from evil and good||Ochrona przed Złem i Dobrem}"
                       ],
                       [
                         "3",
-                        "{@spell spiritual weapon}, {@spell zone of truth}"
+                        "{@spell spiritual weapon||Duchowa Broń}, {@spell zone of truth||Strefa Prawdy}"
                       ],
                       [
                         "5",
-                        "{@spell counterspell}, {@spell spirit guardians}"
+                        "{@spell counterspell||Kontrzaklęcie}, {@spell spirit guardians||Duchowi Strażnicy}"
                       ],
                       [
                         "7",
-                        "{@spell banishment}, {@spell last rites|GuideDrakkenheim}"
+                        "{@spell banishment||Wygnanie}, {@spell last rites|GuideDrakkenheim}"
                       ],
                       [
                         "9",
-                        "{@spell dispel evil and good}, {@spell flame strike}"
+                        "{@spell dispel evil and good||Rozprosz Zło i Dobro}, {@spell flame strike||Uderzenie Ognia}"
                       ]
                     ]
                   }
@@ -3841,7 +3841,7 @@
                 "type": "entries",
                 "name": "Wypędź zło",
                 "entries": [
-                  "W ramach akcji przedstawiasz swój święty symbol i odmawiasz modlitwę potępiającą stworzenia, które chcą cię skrzywdzić. Każdy nieumarły, niebiański, wróżkowy lub diabeł, który może cię zobaczyć lub usłyszeć w promieniu 30 stóp od ciebie, musi wykonać rzut obronny na Mądrość. Jeżeli stworowi nie powiedzie się rzut obronny, zostaje on obrócony na 1 minutę lub do momentu, gdy otrzyma jakiekolwiek obrażenia.",
+                  "W ramach akcji przedstawiasz swój święty symbol i odmawiasz modlitwę potępiającą stworzenia, które chcą cię skrzywdzić. Każdy nieumarły, niebiański, wróżkowy lub diabeł, który może cię zobaczyć lub usłyszeć w promieniu 30 stóp od ciebie, musi wykonać rzut obronny na Mądrość. Jeżeli stworzeniu nie powiedzie się rzut obronny, zostaje ono obrócone na 1 minutę lub do momentu, gdy otrzyma jakiekolwiek obrażenia.",
                   "Odwrócone stworzenie musi spędzać swoje tury, próbując odsunąć się jak najdalej od ciebie i nie może dobrowolnie poruszyć się na obszar w promieniu 30 stóp od ciebie. Nie może także przyjmować reakcji. Do swojej akcji może użyć wyłącznie akcji {@action Dash} lub spróbować uciec przed efektem uniemożliwiającym mu poruszanie się. Jeśli nie ma gdzie się ruszyć, istota może skorzystać z akcji {@action Dodge}."
                 ]
               },
@@ -3859,14 +3859,14 @@
             "level": 6,
             "name": "Święte naczynie",
             "entries": [
-              "Jesteś niewrażliwy na stan {@condition frightened} i nie możesz zostać opętany ani przeklęty. Masz także przewagę w rzutach obronnych przeciwko byciu {@condition charmed}."
+              "Jesteś niewrażliwy na stan {@condition frightened} i nie możesz zostać opętany ani przeklęty. Masz także przewagę w rzutach obronnych przeciwko stanowi {@condition charmed}."
             ]
           },
           {
             "level": 10,
             "name": "Negacja",
             "entries": [
-              "W reakcji, gdy wrogie stworzenie, które widzisz, obiera za cel sojusznika atakiem, zaklęciem lub innym efektem, możesz wydać miejsce zaklęcia Aptekarza, aby zmusić je do wykonania rzutu obronnego na Charyzmę przeciwko twojemu ST rzutu obronnego na zaklęcia. W przypadku niepowodzenia akcja, którą podejmowali, zakończy się niepowodzeniem, a użyte zasoby zostaną zmarnowane."
+              "W reakcji, gdy wrogie stworzenie, które widzisz, obiera za cel sojusznika atakiem, zaklęciem lub innym efektem, możesz wydać miejsce zaklęcia Aptekarza, aby zmusić je do wykonania rzutu obronnego na Charyzmę przeciw ST twoich zaklęć. W przypadku niepowodzenia akcja, którą podejmowali, zakończy się niepowodzeniem, a użyte zasoby zostaną zmarnowane."
             ]
           },
           {
@@ -3905,7 +3905,7 @@
                 "type": "entries",
                 "name": "Fizyka",
                 "entries": [
-                  "Zyskasz biegłość w obsłudze {@item alchemist's supplies|PHB} i {@item herbalism kit|phb} lub {@item poisoner's kit|phb}. Zyskujesz także biegłość w dwóch dodatkowych językach i umiejętność {@skill Nature}. Jeśli posiadasz już tę biegłość, zyskujesz biegłość w innej, wybranej umiejętności."
+                  "Zyskasz biegłość w obsłudze {@item alchemist's supplies|PHB|Przybory Alchemika} i {@item herbalism kit|phb|Zestaw Zielarski} lub {@item poisoner's kit|phb|Zestaw Truciciela}. Zyskujesz także biegłość w dwóch dodatkowych językach i umiejętność {@skill Nature}. Jeśli posiadasz już tę biegłość, zyskujesz biegłość w innej, wybranej umiejętności."
                 ]
               },
               {
@@ -3927,23 +3927,23 @@
                     "rows": [
                       [
                         "1",
-                        "{@spell jump}, {@spell toxic shield|GuideDrakkenheim}"
+                        "{@spell jump||Skok}, {@spell toxic shield|GuideDrakkenheim}"
                       ],
                       [
                         "3",
-                        "{@spell alter self}, {@spell enhance ability}"
+                        "{@spell alter self||Zmiana Postaci}, {@spell enhance ability||Wzmocnienie Cechy}"
                       ],
                       [
                         "5",
-                        "{@spell haste}, {@spell water breathing}"
+                        "{@spell haste||Przyspieszenie}, {@spell water breathing||Oddychanie pod Wodą}"
                       ],
                       [
                         "7",
-                        "{@spell polymorph}, {@spell stoneskin}"
+                        "{@spell polymorph||Przemiana}, {@spell stoneskin||Kamienna Skóra}"
                       ],
                       [
                         "9",
-                        "{@spell reincarnate}, {@spell septic shock|GuideDrakkenheim}"
+                        "{@spell reincarnate||Reinkarnacja}, {@spell septic shock|GuideDrakkenheim}"
                       ]
                     ]
                   }
@@ -3963,7 +3963,7 @@
                   "Twój rozmiar stanie się Duży, twoja odległość skoku zostanie podwojona, a przy określaniu udźwigu i ciężaru, który możesz pchać, przeciągać lub podnosić, liczysz się jako jeden rozmiar większy.",
                   "Każda z twoich dłoni zmienia się w wielką, mięsistą pięść, której możesz używać do wykonywania ataków bronią białą. Dla ciebie liczy się jako prosta broń. Twoje wielkie, mięsiste pięści zadają przy trafieniu {@damage 1d10} + twój modyfikator Siły + obrażenia obuchowe na poziomie Aptekarza.",
                   "Nie możesz rzucać zaklęć ani koncentrować się na nich.",
-                  "Masz {@sense darkvision} o zasięgu 120 stóp.",
+                  "Masz {@sense darkvision||widzenie w ciemności} o zasięgu 120 stóp.",
                   "Otrzymujesz tymczasowe punkty wytrzymałości równe pięciokrotnemu poziomowi aptekarza."
                 ]
               },
@@ -4015,9 +4015,9 @@
               {
                 "type": "list",
                 "items": [
-                  "{@i}{@b Draconic Genome.}} Z pleców wyrastają ci mięsiste skrzydła, a twoja skóra nabiera łuszczącego się wyglądu. Zyskujesz prędkość lotu równą szybkości chodzenia, a podczas akcji możesz wypluć żółć w kształcie stożka o długości 30 stóp. Wszystkie stworzenia na obszarze muszą wykonać pomyślny rzut obronny na Kondycję przeciwko twojemu ST obronności na zaklęcie lub otrzymać 8k6 obrażeń od kwasu lub o połowę mniej w przypadku udanego rzutu obronnego. Gdy skorzystasz z tej funkcji, nie możesz tego zrobić ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku.",
-                  "{@i}{@b Giant Genome.}} Stajesz się potężną masą ciała i mięśni, zamieniając się w żywą broń oblężniczą. Twój rozmiar staje się ogromny, a wszystkie obrażenia zadawane obiektom i budowlom są teraz podwojone. W ramach akcji możesz w swojej turze wydać miejsce zaklęcia, aby walnąć pięściami w ziemię, wywołując wokół ciebie fale uderzeniowe i gruz. Wszystkie stworzenia w promieniu 30 stóp od ciebie muszą zakończyć się sukcesem w rzucie obronnym na Zręczność przeciwko twojemu ST rzutu obronnego na zaklęcia, w przeciwnym razie otrzymają {@damage 8d6} obrażenia obuchowe i zostaną powalone. Jeśli uda im się wykonać rzut obronny, otrzymują połowę obrażeń i nie są przewracani.",
-                  "{@i}{@b Cerebellum Genome.}} Podczas transformacji zachowujesz część swojego umysłu, pozwalając pozostałościom swoich badań pozostać w twoim potwornym mózgu. Masz teraz możliwość utrzymania koncentracji na zaklęciach, będąc w transmogryfikowanej formie. Podczas transmogryfikacji twoja koncentracja nie może zostać przerwana w wyniku otrzymania obrażeń."
+                  "{@i {@b Smoczy genom.}} Z pleców wyrastają ci mięsiste skrzydła, a twoja skóra nabiera łuszczącego się wyglądu. Zyskujesz prędkość lotu równą szybkości chodzenia, a podczas akcji możesz wypluć żółć w kształcie stożka o długości 30 stóp. Wszystkie stworzenia na obszarze muszą wykonać pomyślny rzut obronny na Kondycję przeciw ST twoich zaklęć lub otrzymać 8k6 obrażeń od kwasu lub o połowę mniej w przypadku udanego rzutu obronnego. Gdy skorzystasz z tej funkcji, nie możesz tego zrobić ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku.",
+                  "{@i {@b Genom olbrzyma.}} Stajesz się potężną masą ciała i mięśni, zamieniając się w żywą broń oblężniczą. Twój rozmiar staje się Wielki, a wszystkie obrażenia zadawane obiektom i budowlom są teraz podwojone. W ramach akcji możesz w swojej turze wydać miejsce zaklęcia, aby walnąć pięściami w ziemię, wywołując wokół ciebie fale uderzeniowe i gruz. Wszystkie stworzenia w promieniu 30 stóp od ciebie muszą zakończyć się sukcesem w rzucie obronnym na Zręczność przeciw ST twoich zaklęć, w przeciwnym razie otrzymają {@damage 8d6} obrażenia obuchowe i zostaną powalone. Jeśli uda im się wykonać rzut obronny, otrzymują połowę obrażeń i nie są przewracani.",
+                  "{@i {@b Genom móżdżku.}} Podczas transformacji zachowujesz część swojego umysłu, pozwalając pozostałościom swoich badań pozostać w twoim potwornym mózgu. Masz teraz możliwość utrzymania koncentracji na zaklęciach, będąc w transmogryfikowanej formie. Podczas transmogryfikacji twoja koncentracja nie może zostać przerwana w wyniku otrzymania obrażeń."
                 ]
               }
             ]
@@ -4052,7 +4052,7 @@
                 "type": "entries",
                 "name": "Biegłość w pladze",
                 "entries": [
-                  "Nauczysz się sztuczki {@spell chill touch}. Zyskasz biegłość w posługiwaniu się {@item herbalism kit|phb}. Jeśli posiadasz już tę biegłość, zyskujesz biegłość w posługiwaniu się innym rodzajem narzędzi rzemieślniczych, według własnego wyboru."
+                  "Nauczysz się sztuczki {@spell chill touch||Lodowaty Dotyk}. Zyskasz biegłość w posługiwaniu się {@item herbalism kit|phb|Zestaw Zielarski}. Jeśli posiadasz już tę biegłość, zyskujesz biegłość w posługiwaniu się innym rodzajem narzędzi rzemieślniczych, według własnego wyboru."
                 ]
               },
               {
@@ -4074,11 +4074,11 @@
                     "rows": [
                       [
                         "1",
-                        "{@spell infect|GuideDrakkenheim}, {@spell inflict wounds}"
+                        "{@spell infect|GuideDrakkenheim}, {@spell inflict wounds||Zadaj Rany}"
                       ],
                       [
                         "3",
-                        "{@spell blindness/deafness}, {@spell biohazard|GuideDrakkenheim}"
+                        "{@spell blindness/deafness||Ślepota/Głuchota}, {@spell biohazard|GuideDrakkenheim}"
                       ],
                       [
                         "5",
@@ -4086,11 +4086,11 @@
                       ],
                       [
                         "7",
-                        "{@spell blight}, {@spell blood worm|GuideDrakkenheim}"
+                        "{@spell blight||Uwiąd}, {@spell blood worm|GuideDrakkenheim}"
                       ],
                       [
                         "9",
-                        "{@spell contagion}, {@spell insect plague}"
+                        "{@spell contagion||Zaraza}, {@spell insect plague||Plaga Owadów}"
                       ]
                     ]
                   }
@@ -4102,7 +4102,7 @@
             "level": 3,
             "name": "Szkodliwe patogeny",
             "entries": [
-              "Ilekroć stworzenie rzuca zaklęcie lub używa cechy lub cechy, która wyleczyłaby lub usunęła jedną z twoich chorób (np. rzucenie {@spell lesser restoration} w celu usunięcia twojego zaklęcia {@spell infect|GuideDrakkenheim}), stworzenie to musi najpierw wykonać test cechy, korzystając ze swojej cechy rzucania zaklęć (lub modyfikatora Charyzmy, jeśli zaklęcie lub zdolność specjalna nie określa wyniku cechy rzucania zaklęć). ST równy jest twojemu ST rzutu obronnego na zaklęcia.",
+              "Ilekroć stworzenie rzuca zaklęcie lub używa cechy lub cechy, która wyleczyłaby lub usunęła jedną z twoich chorób (np. rzucenie {@spell lesser restoration||Mniejsze Przywrócenie} w celu usunięcia twojego zaklęcia {@spell infect|GuideDrakkenheim}), stworzenie to musi najpierw wykonać test cechy, korzystając ze swojej cechy rzucania zaklęć (lub modyfikatora Charyzmy, jeśli zaklęcie lub zdolność specjalna nie określa wyniku cechy rzucania zaklęć). ST równy jest twojemu ST rzutu obronnego na zaklęcia.",
               "W przypadku nieudanego testu zaklęcie, cecha lub cecha stworzenia kończy się niepowodzeniem i nie ma żadnego efektu. Wszelkie użyte komponenty materialne zostają wydane, a każde wydane miejsce zaklęcia zostaje zmarnowane."
             ]
           },
@@ -4137,7 +4137,7 @@
                   ]
                 ]
               },
-              "Ilekroć rzucisz zaklęcie wywołujące chorobę (takie jak {@spell infect|GuideDrakkenheim} lub {@spell contagion}), możesz zastosować dodatkowy efekt ze swojego zmutowanego szczepu na jeden z celów zaklęcia, który trwa przez czas trwania tego zaklęcia.",
+              "Ilekroć rzucisz zaklęcie wywołujące chorobę (takie jak {@spell infect|GuideDrakkenheim} lub {@spell contagion||Zaraza}), możesz zastosować dodatkowy efekt ze swojego zmutowanego szczepu na jeden z celów zaklęcia, który trwa przez czas trwania tego zaklęcia.",
               "Gdy nauczysz się zmutowanego szczepu, będziesz mieć do dyspozycji następujące zmutowane szczepy. Jeśli szczep ma wymagania dotyczące poziomu, musisz mieć co najmniej ten poziom w tej klasie, aby nauczyć się danej odmiany.",
               {
                 "type": "list",
@@ -4160,7 +4160,7 @@
                     "type": "entries",
                     "name": "Kaszel pasuje",
                     "entries": [
-                      "Na początku każdej tury celu musi on wykonać rzut obronny na Kondycję przeciwko twojemu ST obronnemu na zaklęcia. W przypadku nieudanego rzutu obronnego nie może mówić aż do początku swojej następnej tury."
+                      "Na początku każdej tury celu musi on wykonać rzut obronny na Kondycję przeciw ST twoich zaklęć. W przypadku nieudanego rzutu obronnego nie może mówić aż do początku swojej następnej tury."
                     ]
                   },
                   {
@@ -4241,7 +4241,7 @@
             "level": 14,
             "name": "Obniżona niewrażliwość",
             "entries": [
-              "Istota zarażona jedną z twoich chorób (taką jak {@spell infect|GuideDrakkenheim} lub {@spell contagion}) ma utrudnienie w zakresie rzutów obronnych przeciwko twoim zaklęciom aptekarskim."
+              "Istota zarażona jedną z twoich chorób (taką jak {@spell infect|GuideDrakkenheim} lub {@spell contagion||Zaraza}) ma utrudnienie w zakresie rzutów obronnych przeciwko twoim zaklęciom aptekarskim."
             ]
           },
           {
@@ -4266,7 +4266,7 @@
                 "type": "entries",
                 "name": "Iskra Życia",
                 "entries": [
-                  "Poznasz sztuczki {@spell shocking grasp} i {@spell spare the dying}. Liczą się one dla ciebie jako zaklęcia aptekarskie i nie wliczają się do liczby znanych ci sztuczek aptekarskich."
+                  "Poznasz sztuczki {@spell shocking grasp||Porażający Chwyt} i {@spell spare the dying||Oszczędź Umierającego}. Liczą się one dla ciebie jako zaklęcia aptekarskie i nie wliczają się do liczby znanych ci sztuczek aptekarskich."
                 ]
               },
               {
@@ -4288,23 +4288,23 @@
                     "rows": [
                       [
                         "1",
-                        "{@spell false life}, {@spell inflict wounds}"
+                        "{@spell false life||Fałszywe Życie}, {@spell inflict wounds||Zadaj Rany}"
                       ],
                       [
                         "3",
-                        "{@spell gentle repose}, {@spell invigorate|GuideDrakkenheim}"
+                        "{@spell gentle repose||Łagodny Spoczynek}, {@spell invigorate|GuideDrakkenheim}"
                       ],
                       [
                         "5",
-                        "{@spell lightning bolt}, {@spell revivify}"
+                        "{@spell lightning bolt||Piorun}, {@spell revivify||Ożywienie}"
                       ],
                       [
                         "7",
-                        "{@spell death ward}, {@spell corpse explosion|GuideDrakkenheim}"
+                        "{@spell death ward||Straż przed Śmiercią}, {@spell corpse explosion|GuideDrakkenheim}"
                       ],
                       [
                         "9",
-                        "{@spell raise dead}, {@spell nerve gas|GuideDrakkenheim}"
+                        "{@spell raise dead||Wskrzeszenie}, {@spell nerve gas|GuideDrakkenheim}"
                       ]
                     ]
                   }
@@ -4317,17 +4317,17 @@
             "name": "Zgniłe stworzenie",
             "entries": [
               "Skonstruowałeś towarzysza z wyłuskanych części ciała i ożywiłeś go swoją okultystyczną magią: {@creature corpsewrought creature|GuideDrakkenheim}. Stworzenie jest przyjazne tobie i twoim towarzyszom i słucha twoich poleceń. Zobacz statystyki gry w załączonym bloku statystyk {@creature Corpsewrought Creature|GuideDrakkenheim}, który wykorzystuje twoją premię biegłości (PB) w kilku miejscach. Możesz określić kosmetyczne cechy stworzenia; twój wybór nie ma wpływu na statystyki gry.",
-              "Podczas walki stworzenie dzieli z tobą liczbę inicjatywy, ale wykonuje swoją turę bezpośrednio po twojej. Może się poruszać i samodzielnie wykorzystywać swoją reakcję, ale jedyną akcją, jaką wykonuje w swojej turze, jest akcja {@action Dodge}, chyba że wykonasz w swojej turze dodatkową akcję, aby nakazać mu wykonanie kolejnej akcji. Może to być akcja w bloku statystyk lub inna akcja. Jeśli jesteś {@condition incapacitated}, stworzenie może wykonać dowolną wybraną przez siebie akcję, a nie tylko {@action Dodge}.",
-              "Jeśli twoje trupie stworzenie zmarło w ciągu ostatniej godziny, możesz użyć {@item healer's kit|phb} jako akcji, aby je ożywić, pod warunkiem, że znajdziesz się w promieniu 5 stóp od niego i wydasz miejsce zaklęcia aptekarskie. Zgniły towarzysz powraca do życia po 1 minucie z przywróconymi wszystkimi punktami wytrzymałości.",
-              "Pod koniec długiego odpoczynku możesz stworzyć nowego trupa, jeśli masz przy sobie {@item healer's kit|phb} i dostęp do odpowiednich \"materiałów\". Jeżeli posiadasz już truposz z tej funkcji, pierwszy z nich natychmiast ginie. Stworzenie ginie również, jeśli umrzesz."
+              "Podczas walki stworzenie dzieli z tobą liczbę inicjatywy, ale wykonuje swoją turę bezpośrednio po twojej. Może się poruszać i samodzielnie wykorzystywać swoją reakcję, ale jedyną akcją, jaką wykonuje w swojej turze, jest akcja {@action Dodge}, chyba że wykonasz w swojej turze akcję dodatkową, aby nakazać mu wykonanie kolejnej akcji. Może to być akcja w bloku statystyk lub inna akcja. Jeśli jesteś {@condition incapacitated}, stworzenie może wykonać dowolną wybraną przez siebie akcję, a nie tylko {@action Dodge}.",
+              "Jeśli twoje trupie stworzenie zmarło w ciągu ostatniej godziny, możesz użyć {@item healer's kit|phb|Zestaw Medyczny} jako akcji, aby je ożywić, pod warunkiem, że znajdziesz się w promieniu 5 stóp od niego i wydasz miejsce zaklęcia aptekarskie. Zgniły towarzysz powraca do życia po 1 minucie z przywróconymi wszystkimi punktami wytrzymałości.",
+              "Pod koniec długiego odpoczynku możesz stworzyć nowego trupa, jeśli masz przy sobie {@item healer's kit|phb|Zestaw Medyczny} i dostęp do odpowiednich \"materiałów\". Jeżeli posiadasz już truposz z tej funkcji, pierwszy z nich natychmiast ginie. Stworzenie ginie również, jeśli umrzesz."
             ]
           },
           {
             "level": 6,
             "name": "Goryl",
             "entries": [
-              "Kiedy stwór w promieniu 5 stóp od twojego trupiego stworzenia zaatakuje cię, może wykorzystać swoją reakcję, aby wykonać atak bronią białą przeciwko atakującemu stworzeniu. Dodatkowo, atak twojego trupiego stworzenia liczy się jako magiczny na potrzeby pokonania oporu i odporności na niemagiczne ataki i obrażenia.",
-              "Ponadto możesz rzucić {@spell animate dead} jednokrotnie, korzystając z miejsca zaklęć Aptekarza. Gdy to zrobisz, nie możesz rzucić zaklęcia ponownie, dopóki nie zakończysz długiego odpoczynku."
+              "Kiedy stworzenie w promieniu 5 stóp od twojego trupiego stworzenia zaatakuje cię, może wykorzystać swoją reakcję, aby wykonać atak bronią białą przeciwko atakującemu stworzeniu. Dodatkowo, atak twojego trupiego stworzenia liczy się jako magiczny na potrzeby pokonania oporu i odporności na niemagiczne ataki i obrażenia.",
+              "Ponadto możesz rzucić {@spell animate dead||Ożyw Zmarłego} jednokrotnie, korzystając z miejsca zaklęć Aptekarza. Gdy to zrobisz, nie możesz rzucić zaklęcia ponownie, dopóki nie zakończysz długiego odpoczynku."
             ]
           },
           {
@@ -4336,7 +4336,7 @@
             "entries": [
               "Ożywiłeś głowę martwego humanoidalnego stworzenia, które teraz służy ci w nauce. Możesz użyć głowy jako ogniska magicznego. Głowa mówi wspólnym i jednym innym, wybranym przez ciebie językiem.",
               "Za każdym razem, gdy wykonujesz test cechy Inteligencji, który pozwala ci dodać premię biegłości, wynik {@dice d20} wynoszący 9 lub mniej możesz potraktować jako 10. Dodatkowo zyskujesz biegłość w umiejętnościach {@skill Arcana} i {@skill Investigation}.",
-              "Możesz użyć głowy, aby rzucić {@spell speak with dead} bez wydawania miejsca zaklęć. Gdy skorzystasz z tej funkcji, nie możesz tego zrobić ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
+              "Możesz użyć głowy, aby rzucić {@spell speak with dead||Rozmowa ze Zmarłymi} bez wydawania miejsca zaklęć. Gdy skorzystasz z tej funkcji, nie możesz tego zrobić ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
             ]
           },
           {
@@ -4358,7 +4358,7 @@
             "level": 18,
             "name": "Nie mogę powstrzymać potwora, którego stworzyłem",
             "entries": [
-              "Twoje trupie stworzenie zwiększa swój rozmiar do Ogromnego, zyskuje zasięg 10 stóp, a jego prędkość wzrasta do 50 stóp. Jego atak uderzający zadaje dodatkowe obrażenia obuchowe {@damage 1d8}.",
+              "Twoje trupie stworzenie zwiększa swój rozmiar do Wielkiego, zyskuje zasięg 10 stóp, a jego prędkość wzrasta do 50 stóp. Jego atak uderzający zadaje dodatkowe obrażenia obuchowe {@damage 1d8}.",
               "Dodatkowo ciężar, który twoje trupie stworzenie może pchać lub podnosić, jest podwojony."
             ]
           }
@@ -4381,7 +4381,7 @@
             "type": "entries",
             "name": "Zaawansowana psychologia",
             "entries": [
-              "Nauczysz się sztuczki {@spell eldritch blast}. Zyskujesz biegłość w umiejętności {@skill Arcana}. Jeśli posiadasz już tę biegłość, zyskujesz biegłość w innej, wybranej umiejętności."
+              "Nauczysz się sztuczki {@spell eldritch blast||Upiorny Wybuch}. Zyskujesz biegłość w umiejętności {@skill Arcana}. Jeśli posiadasz już tę biegłość, zyskujesz biegłość w innej, wybranej umiejętności."
             ]
           },
           {
@@ -4403,23 +4403,23 @@
                 "rows": [
                   [
                     "1",
-                    "{@spell charm person}, {@spell tasha's hideous laughter||hideous laughter}"
+                    "{@spell charm person||Oczarowanie Osoby}, {@spell tasha's hideous laughter||hideous laughter}"
                   ],
                   [
                     "3",
-                    "{@spell detect thoughts}, {@spell suggestion}"
+                    "{@spell detect thoughts||Wykryj Myśli}, {@spell suggestion||Sugestia}"
                   ],
                   [
                     "5",
-                    "{@spell hypnotic pattern}, {@spell major image}"
+                    "{@spell hypnotic pattern||Hipnotyczny Wzór}, {@spell major image||Wielka Iluzja}"
                   ],
                   [
                     "7",
-                    "{@spell arcane eye}, {@spell dimension door}"
+                    "{@spell arcane eye||Arkaniczne Oko}, {@spell dimension door||Drzwi Wymiarowe}"
                   ],
                   [
                     "9",
-                    "{@spell animate objects}, {@spell modify memory}"
+                    "{@spell animate objects||Ożyw Przedmioty}, {@spell modify memory||Zmień Wspomnienie}"
                   ]
                 ]
               }
@@ -4435,9 +4435,9 @@
           {
             "type": "list",
             "items": [
-              "{@i}{@b Cerebral Breakthrough.}} Kiedy rzucasz zaklęcie aptekarskie, które zadaje obrażenia, możesz wydać Punkt Psychiczny, aby przerzucić dowolną liczbę kości. Musisz użyć nowych rolek.",
-              "{@i}{@b Mind Over Matter.}} za każdym razem, gdy otrzymasz obrażenia, możesz użyć swojej reakcji i wydać Punkt Psychiczny, zmniejszając otrzymywane obrażenia o kwotę równą twojemu poziomowi aptekarza.",
-              "{@i}{@b Mind Whisperer.}} Kiedy rzucasz zaklęcie aptekarskie, które nie zadaje obrażeń, możesz wydać punkt psychiczny, aby rzucić je bez żadnych elementów somatycznych lub werbalnych."
+              "{@i {@b Cerebral Breakthrough.}} Kiedy rzucasz zaklęcie aptekarskie, które zadaje obrażenia, możesz wydać Punkt Psychiczny, aby przerzucić dowolną liczbę kości. Musisz użyć nowych rolek.",
+              "{@i {@b Mind Over Matter.}} za każdym razem, gdy otrzymasz obrażenia, możesz użyć swojej reakcji i wydać Punkt Psychiczny, zmniejszając otrzymywane obrażenia o kwotę równą twojemu poziomowi aptekarza.",
+              "{@i {@b Mind Whisperer.}} Kiedy rzucasz zaklęcie aptekarskie, które nie zadaje obrażeń, możesz wydać punkt psychiczny, aby rzucić je bez żadnych elementów somatycznych lub werbalnych."
             ]
           }
         ]
@@ -4464,9 +4464,9 @@
           {
             "type": "list",
             "items": [
-              "{@i}{@b Prescribed Effects.}} Raz na turę, gdy cel, który widzisz w promieniu 30 stóp od ciebie, wykona rzut obronny na Inteligencję, Mądrość lub Charyzmę przeciwko rzuconemu przez ciebie zaklęciu, możesz wydać Punkt Psychiczny, aby wypełnić jego umysł pomieszaną energią psioniczną, zmuszając go do ponownego rzutu {@dice d20} i użycia niższego rzutu do rzutu obronnego, co może zmienić sukces w porażkę.",
-              "{@i}{@b Mentally Prepared.}} Raz na turę, gdy cel, który widzisz w promieniu 30 stóp od ciebie, włączając ciebie, nie powiedzie się rzut obronny na Inteligencję, Mądrość lub Charyzmę, możesz użyć Punktu Psychicznego i dodać swój modyfikator Inteligencji do rzutu obronnego stworzenia, potencjalnie zamieniając porażkę w sukces.",
-              "{@i}{@b Fight or Flight Response.}} Jako akcja dodatkowa możesz wydać punkt psychiczny i teleportować się na odległość do 30 stóp do niezajętego miejsca, które widzisz. Natychmiast zyskujesz tymczasowe punkty wytrzymałości równe dwukrotności twojego modyfikatora inteligencji."
+              "{@i {@b Prescribed Effects.}} Raz na turę, gdy cel, który widzisz w promieniu 30 stóp od ciebie, wykona rzut obronny na Inteligencję, Mądrość lub Charyzmę przeciwko rzuconemu przez ciebie zaklęciu, możesz wydać Punkt Psychiczny, aby wypełnić jego umysł pomieszaną energią psioniczną, zmuszając go do ponownego rzutu {@dice d20} i użycia niższego rzutu do rzutu obronnego, co może zmienić sukces w porażkę.",
+              "{@i {@b Mentally Prepared.}} Raz na turę, gdy cel, który widzisz w promieniu 30 stóp od ciebie, włączając ciebie, nie powiedzie się rzut obronny na Inteligencję, Mądrość lub Charyzmę, możesz użyć Punktu Psychicznego i dodać swój modyfikator Inteligencji do rzutu obronnego stworzenia, potencjalnie zamieniając porażkę w sukces.",
+              "{@i {@b Fight or Flight Response.}} Jako akcja dodatkowa możesz wydać punkt psychiczny i teleportować się na odległość do 30 stóp do niezajętego miejsca, które widzisz. Natychmiast zyskujesz tymczasowe punkty wytrzymałości równe dwukrotności twojego modyfikatora inteligencji."
             ]
           }
         ]
@@ -4502,7 +4502,7 @@
         "level": 18,
         "name": "Nieprzenikniony Umysł",
         "entries": [
-          "Jesteś odporny na obrażenia psychiczne i odporny na bycie {@condition charmed} lub {@condition frightened}. Magia nie może cię uśpić i masz przewagę w rzutach obronnych przeciwko zaklęciom, które próbują czytać twoje myśli lub kontrolować twój umysł lub działania, takie jak {@spell dominate person}. Dodatkowo, gdy używasz funkcji Samodiagnozy, aby odzyskać punkty psychiczne za pomocą gniazda na zaklęcie, odzyskujesz teraz punkty psychiczne równe poziomowi zaklęcia."
+          "Jesteś odporny na obrażenia psychiczne i niewrażliwy na stan {@condition charmed} lub {@condition frightened}. Magia nie może cię uśpić i masz przewagę w rzutach obronnych przeciwko zaklęciom, które próbują czytać twoje myśli lub kontrolować twój umysł lub działania, takie jak {@spell dominate person||Zniewolenie Osoby}. Dodatkowo, gdy używasz funkcji Samodiagnozy, aby odzyskać punkty psychiczne za pomocą miejsca zaklęć, odzyskujesz teraz punkty psychiczne równe poziomowi zaklęcia."
         ]
       }
     ]
@@ -4522,7 +4522,7 @@
             "type": "entries",
             "name": "Związek Chemiczny",
             "entries": [
-              "Zyskujesz biegłość w {@item alchemist's supplies|PHB}, jeśli jeszcze jej nie posiadasz. Nauczysz się także sztuczki {@spell fire bolt} i jednej dodatkowej sztuczki ewokacyjnej, wybranej przez ciebie z listy zaklęć czarodzieja. Te sztuczki liczą się dla ciebie jako sztuczki aptekarskie, ale nie wliczają się do znanych sztuczek."
+              "Zyskujesz biegłość w {@item alchemist's supplies|PHB|Przybory Alchemika}, jeśli jeszcze jej nie posiadasz. Nauczysz się także sztuczki {@spell fire bolt||Płomienny Pocisk} i jednej dodatkowej sztuczki ewokacyjnej, wybranej przez ciebie z listy zaklęć czarodzieja. Te sztuczki liczą się dla ciebie jako sztuczki aptekarskie, ale nie wliczają się do znanych sztuczek."
             ]
           },
           {
@@ -4544,23 +4544,23 @@
                 "rows": [
                   [
                     "1",
-                    "{@spell burning hands}, {@spell grease}"
+                    "{@spell burning hands||Płonące Dłonie}, {@spell grease||Smar}"
                   ],
                   [
                     "3",
-                    "{@spell melf's acid arrow||Kwaśna Strzała}, {@spell flaming sphere}"
+                    "{@spell melf's acid arrow||Kwaśna Strzała}, {@spell flaming sphere||Ognista Kula}"
                   ],
                   [
                     "5",
-                    "{@spell fireball}, {@spell stinking cloud}"
+                    "{@spell fireball||Kula Ognia}, {@spell stinking cloud||Cuchnąca Chmura}"
                   ],
                   [
                     "7",
-                    "{@spell ice storm}, {@spell wall of fire}"
+                    "{@spell ice storm||Lodowa Burza}, {@spell wall of fire||Ściana Ognia}"
                   ],
                   [
                     "9",
-                    "{@spell cloudkill}, {@spell cone of cold}"
+                    "{@spell cloudkill||Chmura Śmierci}, {@spell cone of cold||Stożek Zimna}"
                   ]
                 ]
               }
@@ -4649,23 +4649,23 @@
                 "rows": [
                   [
                     "1",
-                    "{@spell bless}, {@spell protection from evil and good}"
+                    "{@spell bless||Błogosławieństwo}, {@spell protection from evil and good||Ochrona przed Złem i Dobrem}"
                   ],
                   [
                     "3",
-                    "{@spell spiritual weapon}, {@spell zone of truth}"
+                    "{@spell spiritual weapon||Duchowa Broń}, {@spell zone of truth||Strefa Prawdy}"
                   ],
                   [
                     "5",
-                    "{@spell counterspell}, {@spell spirit guardians}"
+                    "{@spell counterspell||Kontrzaklęcie}, {@spell spirit guardians||Duchowi Strażnicy}"
                   ],
                   [
                     "7",
-                    "{@spell banishment}, {@spell last rites|GuideDrakkenheim}"
+                    "{@spell banishment||Wygnanie}, {@spell last rites|GuideDrakkenheim}"
                   ],
                   [
                     "9",
-                    "{@spell dispel evil and good}, {@spell flame strike}"
+                    "{@spell dispel evil and good||Rozprosz Zło i Dobro}, {@spell flame strike||Uderzenie Ognia}"
                   ]
                 ]
               }
@@ -4685,7 +4685,7 @@
             "type": "entries",
             "name": "Wypędź zło",
             "entries": [
-              "W ramach akcji przedstawiasz swój święty symbol i odmawiasz modlitwę potępiającą stworzenia, które chcą cię skrzywdzić. Każdy nieumarły, niebiański, wróżkowy lub diabeł, który może cię zobaczyć lub usłyszeć w promieniu 30 stóp od ciebie, musi wykonać rzut obronny na Mądrość. Jeżeli stworowi nie powiedzie się rzut obronny, zostaje on obrócony na 1 minutę lub do momentu, gdy otrzyma jakiekolwiek obrażenia.",
+              "W ramach akcji przedstawiasz swój święty symbol i odmawiasz modlitwę potępiającą stworzenia, które chcą cię skrzywdzić. Każdy nieumarły, niebiański, wróżkowy lub diabeł, który może cię zobaczyć lub usłyszeć w promieniu 30 stóp od ciebie, musi wykonać rzut obronny na Mądrość. Jeżeli stworzeniu nie powiedzie się rzut obronny, zostaje ono obrócone na 1 minutę lub do momentu, gdy otrzyma jakiekolwiek obrażenia.",
               "Odwrócone stworzenie musi spędzać swoje tury, próbując odsunąć się jak najdalej od ciebie i nie może dobrowolnie poruszyć się na obszar w promieniu 30 stóp od ciebie. Nie może także przyjmować reakcji. Do swojej akcji może użyć wyłącznie akcji {@action Dash} lub spróbować uciec przed efektem uniemożliwiającym mu poruszanie się. Jeśli nie ma gdzie się ruszyć, istota może skorzystać z akcji {@action Dodge}."
             ]
           },
@@ -4703,14 +4703,14 @@
         "level": 6,
         "name": "Święte naczynie",
         "entries": [
-          "Jesteś niewrażliwy na stan {@condition frightened} i nie możesz zostać opętany ani przeklęty. Masz także przewagę w rzutach obronnych przeciwko byciu {@condition charmed}."
+          "Jesteś niewrażliwy na stan {@condition frightened} i nie możesz zostać opętany ani przeklęty. Masz także przewagę w rzutach obronnych przeciwko stanowi {@condition charmed}."
         ]
       },
       {
         "level": 10,
         "name": "Negacja",
         "entries": [
-          "W reakcji, gdy wrogie stworzenie, które widzisz, obiera za cel sojusznika atakiem, zaklęciem lub innym efektem, możesz wydać miejsce zaklęcia Aptekarza, aby zmusić je do wykonania rzutu obronnego na Charyzmę przeciwko twojemu ST rzutu obronnego na zaklęcia. W przypadku niepowodzenia akcja, którą podejmowali, zakończy się niepowodzeniem, a użyte zasoby zostaną zmarnowane."
+          "W reakcji, gdy wrogie stworzenie, które widzisz, obiera za cel sojusznika atakiem, zaklęciem lub innym efektem, możesz wydać miejsce zaklęcia Aptekarza, aby zmusić je do wykonania rzutu obronnego na Charyzmę przeciw ST twoich zaklęć. W przypadku niepowodzenia akcja, którą podejmowali, zakończy się niepowodzeniem, a użyte zasoby zostaną zmarnowane."
         ]
       },
       {
@@ -4751,7 +4751,7 @@
             "type": "entries",
             "name": "Fizyka",
             "entries": [
-              "Zyskasz biegłość w obsłudze {@item alchemist's supplies|PHB} i {@item herbalism kit|phb} lub {@item poisoner's kit|phb}. Zyskujesz także biegłość w dwóch dodatkowych językach i umiejętność {@skill Nature}. Jeśli posiadasz już tę biegłość, zyskujesz biegłość w innej, wybranej umiejętności."
+              "Zyskasz biegłość w obsłudze {@item alchemist's supplies|PHB|Przybory Alchemika} i {@item herbalism kit|phb|Zestaw Zielarski} lub {@item poisoner's kit|phb|Zestaw Truciciela}. Zyskujesz także biegłość w dwóch dodatkowych językach i umiejętność {@skill Nature}. Jeśli posiadasz już tę biegłość, zyskujesz biegłość w innej, wybranej umiejętności."
             ]
           },
           {
@@ -4773,23 +4773,23 @@
                 "rows": [
                   [
                     "1",
-                    "{@spell jump}, {@spell toxic shield|GuideDrakkenheim}"
+                    "{@spell jump||Skok}, {@spell toxic shield|GuideDrakkenheim}"
                   ],
                   [
                     "3",
-                    "{@spell alter self}, {@spell enhance ability}"
+                    "{@spell alter self||Zmiana Postaci}, {@spell enhance ability||Wzmocnienie Cechy}"
                   ],
                   [
                     "5",
-                    "{@spell haste}, {@spell water breathing}"
+                    "{@spell haste||Przyspieszenie}, {@spell water breathing||Oddychanie pod Wodą}"
                   ],
                   [
                     "7",
-                    "{@spell polymorph}, {@spell stoneskin}"
+                    "{@spell polymorph||Przemiana}, {@spell stoneskin||Kamienna Skóra}"
                   ],
                   [
                     "9",
-                    "{@spell reincarnate}, {@spell septic shock|GuideDrakkenheim}"
+                    "{@spell reincarnate||Reinkarnacja}, {@spell septic shock|GuideDrakkenheim}"
                   ]
                 ]
               }
@@ -4809,7 +4809,7 @@
               "Twój rozmiar stanie się Duży, twoja odległość skoku zostanie podwojona, a przy określaniu udźwigu i ciężaru, który możesz pchać, przeciągać lub podnosić, liczysz się jako jeden rozmiar większy.",
               "Każda z twoich dłoni zmienia się w wielką, mięsistą pięść, której możesz używać do wykonywania ataków bronią białą. Dla ciebie liczy się jako prosta broń. Twoje wielkie, mięsiste pięści zadają przy trafieniu {@damage 1d10} + twój modyfikator Siły + obrażenia obuchowe na poziomie Aptekarza.",
               "Nie możesz rzucać zaklęć ani koncentrować się na nich.",
-              "Masz {@sense darkvision} o zasięgu 120 stóp.",
+              "Masz {@sense darkvision||widzenie w ciemności} o zasięgu 120 stóp.",
               "Otrzymujesz tymczasowe punkty wytrzymałości równe pięciokrotnemu poziomowi aptekarza."
             ]
           },
@@ -4861,9 +4861,9 @@
           {
             "type": "list",
             "items": [
-              "{@i}{@b Draconic Genome.}} Z pleców wyrastają ci mięsiste skrzydła, a twoja skóra nabiera łuszczącego się wyglądu. Zyskujesz prędkość lotu równą szybkości chodzenia, a podczas akcji możesz wypluć żółć w kształcie stożka o długości 30 stóp. Wszystkie stworzenia na obszarze muszą wykonać pomyślny rzut obronny na Kondycję przeciwko twojemu ST obronności na zaklęcie lub otrzymać 8k6 obrażeń od kwasu lub o połowę mniej w przypadku udanego rzutu obronnego. Gdy skorzystasz z tej funkcji, nie możesz tego zrobić ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku.",
-              "{@i}{@b Giant Genome.}} Stajesz się potężną masą ciała i mięśni, zamieniając się w żywą broń oblężniczą. Twój rozmiar staje się ogromny, a wszystkie obrażenia zadawane obiektom i budowlom są teraz podwojone. W ramach akcji możesz w swojej turze wydać miejsce zaklęcia, aby walnąć pięściami w ziemię, wywołując wokół ciebie fale uderzeniowe i gruz. Wszystkie stworzenia w promieniu 30 stóp od ciebie muszą zakończyć się sukcesem w rzucie obronnym na Zręczność przeciwko twojemu ST rzutu obronnego na zaklęcia, w przeciwnym razie otrzymają {@damage 8d6} obrażenia obuchowe i zostaną powalone. Jeśli uda im się wykonać rzut obronny, otrzymują połowę obrażeń i nie są przewracani.",
-              "{@i}{@b Cerebellum Genome.}} Podczas transformacji zachowujesz część swojego umysłu, pozwalając pozostałościom swoich badań pozostać w twoim potwornym mózgu. Masz teraz możliwość utrzymania koncentracji na zaklęciach, będąc w transmogryfikowanej formie. Podczas transmogryfikacji twoja koncentracja nie może zostać przerwana w wyniku otrzymania obrażeń."
+              "{@i {@b Smoczy genom.}} Z pleców wyrastają ci mięsiste skrzydła, a twoja skóra nabiera łuszczącego się wyglądu. Zyskujesz prędkość lotu równą szybkości chodzenia, a podczas akcji możesz wypluć żółć w kształcie stożka o długości 30 stóp. Wszystkie stworzenia na obszarze muszą wykonać pomyślny rzut obronny na Kondycję przeciw ST twoich zaklęć lub otrzymać 8k6 obrażeń od kwasu lub o połowę mniej w przypadku udanego rzutu obronnego. Gdy skorzystasz z tej funkcji, nie możesz tego zrobić ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku.",
+              "{@i {@b Genom olbrzyma.}} Stajesz się potężną masą ciała i mięśni, zamieniając się w żywą broń oblężniczą. Twój rozmiar staje się Wielki, a wszystkie obrażenia zadawane obiektom i budowlom są teraz podwojone. W ramach akcji możesz w swojej turze wydać miejsce zaklęcia, aby walnąć pięściami w ziemię, wywołując wokół ciebie fale uderzeniowe i gruz. Wszystkie stworzenia w promieniu 30 stóp od ciebie muszą zakończyć się sukcesem w rzucie obronnym na Zręczność przeciw ST twoich zaklęć, w przeciwnym razie otrzymają {@damage 8d6} obrażenia obuchowe i zostaną powalone. Jeśli uda im się wykonać rzut obronny, otrzymują połowę obrażeń i nie są przewracani.",
+              "{@i {@b Genom móżdżku.}} Podczas transformacji zachowujesz część swojego umysłu, pozwalając pozostałościom swoich badań pozostać w twoim potwornym mózgu. Masz teraz możliwość utrzymania koncentracji na zaklęciach, będąc w transmogryfikowanej formie. Podczas transmogryfikacji twoja koncentracja nie może zostać przerwana w wyniku otrzymania obrażeń."
             ]
           }
         ]
@@ -4900,7 +4900,7 @@
             "type": "entries",
             "name": "Biegłość w pladze",
             "entries": [
-              "Nauczysz się sztuczki {@spell chill touch}. Zyskasz biegłość w posługiwaniu się {@item herbalism kit|phb}. Jeśli posiadasz już tę biegłość, zyskujesz biegłość w posługiwaniu się innym rodzajem narzędzi rzemieślniczych, według własnego wyboru."
+              "Nauczysz się sztuczki {@spell chill touch||Lodowaty Dotyk}. Zyskasz biegłość w posługiwaniu się {@item herbalism kit|phb|Zestaw Zielarski}. Jeśli posiadasz już tę biegłość, zyskujesz biegłość w posługiwaniu się innym rodzajem narzędzi rzemieślniczych, według własnego wyboru."
             ]
           },
           {
@@ -4922,11 +4922,11 @@
                 "rows": [
                   [
                     "1",
-                    "{@spell infect|GuideDrakkenheim}, {@spell inflict wounds}"
+                    "{@spell infect|GuideDrakkenheim}, {@spell inflict wounds||Zadaj Rany}"
                   ],
                   [
                     "3",
-                    "{@spell blindness/deafness}, {@spell biohazard|GuideDrakkenheim}"
+                    "{@spell blindness/deafness||Ślepota/Głuchota}, {@spell biohazard|GuideDrakkenheim}"
                   ],
                   [
                     "5",
@@ -4934,11 +4934,11 @@
                   ],
                   [
                     "7",
-                    "{@spell blight}, {@spell blood worm|GuideDrakkenheim}"
+                    "{@spell blight||Uwiąd}, {@spell blood worm|GuideDrakkenheim}"
                   ],
                   [
                     "9",
-                    "{@spell contagion}, {@spell insect plague}"
+                    "{@spell contagion||Zaraza}, {@spell insect plague||Plaga Owadów}"
                   ]
                 ]
               }
@@ -4950,7 +4950,7 @@
         "level": 3,
         "name": "Szkodliwe patogeny",
         "entries": [
-          "Ilekroć stworzenie rzuca zaklęcie lub używa cechy lub cechy, która wyleczyłaby lub usunęła jedną z twoich chorób (np. rzucenie {@spell lesser restoration} w celu usunięcia twojego zaklęcia {@spell infect|GuideDrakkenheim}), stworzenie to musi najpierw wykonać test cechy, korzystając ze swojej cechy rzucania zaklęć (lub modyfikatora Charyzmy, jeśli zaklęcie lub zdolność specjalna nie określa wyniku cechy rzucania zaklęć). ST równy jest twojemu ST rzutu obronnego na zaklęcia.",
+          "Ilekroć stworzenie rzuca zaklęcie lub używa cechy lub cechy, która wyleczyłaby lub usunęła jedną z twoich chorób (np. rzucenie {@spell lesser restoration||Mniejsze Przywrócenie} w celu usunięcia twojego zaklęcia {@spell infect|GuideDrakkenheim}), stworzenie to musi najpierw wykonać test cechy, korzystając ze swojej cechy rzucania zaklęć (lub modyfikatora Charyzmy, jeśli zaklęcie lub zdolność specjalna nie określa wyniku cechy rzucania zaklęć). ST równy jest twojemu ST rzutu obronnego na zaklęcia.",
           "W przypadku nieudanego testu zaklęcie, cecha lub cecha stworzenia kończy się niepowodzeniem i nie ma żadnego efektu. Wszelkie użyte komponenty materialne zostają wydane, a każde wydane miejsce zaklęcia zostaje zmarnowane."
         ]
       },
@@ -4985,7 +4985,7 @@
               ]
             ]
           },
-          "Ilekroć rzucisz zaklęcie wywołujące chorobę (takie jak {@spell infect|GuideDrakkenheim} lub {@spell contagion}), możesz zastosować dodatkowy efekt ze swojego zmutowanego szczepu na jeden z celów zaklęcia, który trwa przez czas trwania tego zaklęcia.",
+          "Ilekroć rzucisz zaklęcie wywołujące chorobę (takie jak {@spell infect|GuideDrakkenheim} lub {@spell contagion||Zaraza}), możesz zastosować dodatkowy efekt ze swojego zmutowanego szczepu na jeden z celów zaklęcia, który trwa przez czas trwania tego zaklęcia.",
           "Gdy nauczysz się zmutowanego szczepu, będziesz mieć do dyspozycji następujące zmutowane szczepy. Jeśli szczep ma wymagania dotyczące poziomu, musisz mieć co najmniej ten poziom w tej klasie, aby nauczyć się danej odmiany.",
           {
             "type": "list",
@@ -5008,7 +5008,7 @@
                 "type": "entries",
                 "name": "Kaszel pasuje",
                 "entries": [
-                  "Na początku każdej tury celu musi on wykonać rzut obronny na Kondycję przeciwko twojemu ST obronnemu na zaklęcia. W przypadku nieudanego rzutu obronnego nie może mówić aż do początku swojej następnej tury."
+                  "Na początku każdej tury celu musi on wykonać rzut obronny na Kondycję przeciw ST twoich zaklęć. W przypadku nieudanego rzutu obronnego nie może mówić aż do początku swojej następnej tury."
                 ]
               },
               {
@@ -5089,7 +5089,7 @@
         "level": 14,
         "name": "Obniżona niewrażliwość",
         "entries": [
-          "Istota zarażona jedną z twoich chorób (taką jak {@spell infect|GuideDrakkenheim} lub {@spell contagion}) ma utrudnienie w zakresie rzutów obronnych przeciwko twoim zaklęciom aptekarskim."
+          "Istota zarażona jedną z twoich chorób (taką jak {@spell infect|GuideDrakkenheim} lub {@spell contagion||Zaraza}) ma utrudnienie w zakresie rzutów obronnych przeciwko twoim zaklęciom aptekarskim."
         ]
       },
       {
@@ -5116,7 +5116,7 @@
             "type": "entries",
             "name": "Iskra Życia",
             "entries": [
-              "Poznasz sztuczki {@spell shocking grasp} i {@spell spare the dying}. Liczą się one dla ciebie jako zaklęcia aptekarskie i nie wliczają się do liczby znanych ci sztuczek aptekarskich."
+              "Poznasz sztuczki {@spell shocking grasp||Porażający Chwyt} i {@spell spare the dying||Oszczędź Umierającego}. Liczą się one dla ciebie jako zaklęcia aptekarskie i nie wliczają się do liczby znanych ci sztuczek aptekarskich."
             ]
           },
           {
@@ -5138,23 +5138,23 @@
                 "rows": [
                   [
                     "1",
-                    "{@spell false life}, {@spell inflict wounds}"
+                    "{@spell false life||Fałszywe Życie}, {@spell inflict wounds||Zadaj Rany}"
                   ],
                   [
                     "3",
-                    "{@spell gentle repose}, {@spell invigorate|GuideDrakkenheim}"
+                    "{@spell gentle repose||Łagodny Spoczynek}, {@spell invigorate|GuideDrakkenheim}"
                   ],
                   [
                     "5",
-                    "{@spell lightning bolt}, {@spell revivify}"
+                    "{@spell lightning bolt||Piorun}, {@spell revivify||Ożywienie}"
                   ],
                   [
                     "7",
-                    "{@spell death ward}, {@spell corpse explosion|GuideDrakkenheim}"
+                    "{@spell death ward||Straż przed Śmiercią}, {@spell corpse explosion|GuideDrakkenheim}"
                   ],
                   [
                     "9",
-                    "{@spell raise dead}, {@spell nerve gas|GuideDrakkenheim}"
+                    "{@spell raise dead||Wskrzeszenie}, {@spell nerve gas|GuideDrakkenheim}"
                   ]
                 ]
               }
@@ -5167,17 +5167,17 @@
         "name": "Zgniłe stworzenie",
         "entries": [
           "Skonstruowałeś towarzysza z wyłuskanych części ciała i ożywiłeś go swoją okultystyczną magią: {@creature corpsewrought creature|GuideDrakkenheim}. Stworzenie jest przyjazne tobie i twoim towarzyszom i słucha twoich poleceń. Zobacz statystyki gry w załączonym bloku statystyk {@creature Corpsewrought Creature|GuideDrakkenheim}, który wykorzystuje twoją premię biegłości (PB) w kilku miejscach. Możesz określić kosmetyczne cechy stworzenia; twój wybór nie ma wpływu na statystyki gry.",
-          "Podczas walki stworzenie dzieli z tobą liczbę inicjatywy, ale wykonuje swoją turę bezpośrednio po twojej. Może się poruszać i samodzielnie wykorzystywać swoją reakcję, ale jedyną akcją, jaką wykonuje w swojej turze, jest akcja {@action Dodge}, chyba że wykonasz w swojej turze dodatkową akcję, aby nakazać mu wykonanie kolejnej akcji. Może to być akcja w bloku statystyk lub inna akcja. Jeśli jesteś {@condition incapacitated}, stworzenie może wykonać dowolną wybraną przez siebie akcję, a nie tylko {@action Dodge}.",
-          "Jeśli twoje trupie stworzenie zmarło w ciągu ostatniej godziny, możesz użyć {@item healer's kit|phb} jako akcji, aby je ożywić, pod warunkiem, że znajdziesz się w promieniu 5 stóp od niego i wydasz miejsce zaklęcia aptekarskie. Zgniły towarzysz powraca do życia po 1 minucie z przywróconymi wszystkimi punktami wytrzymałości.",
-          "Pod koniec długiego odpoczynku możesz stworzyć nowego trupa, jeśli masz przy sobie {@item healer's kit|phb} i dostęp do odpowiednich \"materiałów\". Jeżeli posiadasz już truposz z tej funkcji, pierwszy z nich natychmiast ginie. Stworzenie ginie również, jeśli umrzesz."
+          "Podczas walki stworzenie dzieli z tobą liczbę inicjatywy, ale wykonuje swoją turę bezpośrednio po twojej. Może się poruszać i samodzielnie wykorzystywać swoją reakcję, ale jedyną akcją, jaką wykonuje w swojej turze, jest akcja {@action Dodge}, chyba że wykonasz w swojej turze akcję dodatkową, aby nakazać mu wykonanie kolejnej akcji. Może to być akcja w bloku statystyk lub inna akcja. Jeśli jesteś {@condition incapacitated}, stworzenie może wykonać dowolną wybraną przez siebie akcję, a nie tylko {@action Dodge}.",
+          "Jeśli twoje trupie stworzenie zmarło w ciągu ostatniej godziny, możesz użyć {@item healer's kit|phb|Zestaw Medyczny} jako akcji, aby je ożywić, pod warunkiem, że znajdziesz się w promieniu 5 stóp od niego i wydasz miejsce zaklęcia aptekarskie. Zgniły towarzysz powraca do życia po 1 minucie z przywróconymi wszystkimi punktami wytrzymałości.",
+          "Pod koniec długiego odpoczynku możesz stworzyć nowego trupa, jeśli masz przy sobie {@item healer's kit|phb|Zestaw Medyczny} i dostęp do odpowiednich \"materiałów\". Jeżeli posiadasz już truposz z tej funkcji, pierwszy z nich natychmiast ginie. Stworzenie ginie również, jeśli umrzesz."
         ]
       },
       {
         "level": 6,
         "name": "Goryl",
         "entries": [
-          "Kiedy stwór w promieniu 5 stóp od twojego trupiego stworzenia zaatakuje cię, może wykorzystać swoją reakcję, aby wykonać atak bronią białą przeciwko atakującemu stworzeniu. Dodatkowo, atak twojego trupiego stworzenia liczy się jako magiczny na potrzeby pokonania oporu i odporności na niemagiczne ataki i obrażenia.",
-          "Ponadto możesz rzucić {@spell animate dead} jednokrotnie, korzystając z miejsca zaklęć Aptekarza. Gdy to zrobisz, nie możesz rzucić zaklęcia ponownie, dopóki nie zakończysz długiego odpoczynku."
+          "Kiedy stworzenie w promieniu 5 stóp od twojego trupiego stworzenia zaatakuje cię, może wykorzystać swoją reakcję, aby wykonać atak bronią białą przeciwko atakującemu stworzeniu. Dodatkowo, atak twojego trupiego stworzenia liczy się jako magiczny na potrzeby pokonania oporu i odporności na niemagiczne ataki i obrażenia.",
+          "Ponadto możesz rzucić {@spell animate dead||Ożyw Zmarłego} jednokrotnie, korzystając z miejsca zaklęć Aptekarza. Gdy to zrobisz, nie możesz rzucić zaklęcia ponownie, dopóki nie zakończysz długiego odpoczynku."
         ]
       },
       {
@@ -5186,7 +5186,7 @@
         "entries": [
           "Ożywiłeś głowę martwego humanoidalnego stworzenia, które teraz służy ci w nauce. Możesz użyć głowy jako ogniska magicznego. Głowa mówi wspólnym i jednym innym, wybranym przez ciebie językiem.",
           "Za każdym razem, gdy wykonujesz test cechy Inteligencji, który pozwala ci dodać premię biegłości, wynik {@dice d20} wynoszący 9 lub mniej możesz potraktować jako 10. Dodatkowo zyskujesz biegłość w umiejętnościach {@skill Arcana} i {@skill Investigation}.",
-          "Możesz użyć głowy, aby rzucić {@spell speak with dead} bez wydawania miejsca zaklęć. Gdy skorzystasz z tej funkcji, nie możesz tego zrobić ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
+          "Możesz użyć głowy, aby rzucić {@spell speak with dead||Rozmowa ze Zmarłymi} bez wydawania miejsca zaklęć. Gdy skorzystasz z tej funkcji, nie możesz tego zrobić ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
         ]
       },
       {
@@ -5208,7 +5208,7 @@
         "level": 18,
         "name": "Nie mogę powstrzymać potwora, którego stworzyłem",
         "entries": [
-          "Twoje trupie stworzenie zwiększa swój rozmiar do Ogromnego, zyskuje zasięg 10 stóp, a jego prędkość wzrasta do 50 stóp. Jego atak uderzający zadaje dodatkowe obrażenia obuchowe {@damage 1d8}.",
+          "Twoje trupie stworzenie zwiększa swój rozmiar do Wielkiego, zyskuje zasięg 10 stóp, a jego prędkość wzrasta do 50 stóp. Jego atak uderzający zadaje dodatkowe obrażenia obuchowe {@damage 1d8}.",
           "Dodatkowo ciężar, który twoje trupie stworzenie może pchać lub podnosić, jest podwojony."
         ]
       }

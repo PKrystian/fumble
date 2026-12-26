@@ -1,3 +1,5 @@
+import { ruleSubtitle } from './ruleSubtitle';
+import { diceText } from '@/features/dice/diceText';
 import { subclassFilterLabel } from './subclassLabels';
 import type { ReactNode } from 'react';
 import { configureCatalog, codeLabel } from './catalogFacets';
@@ -35,7 +37,7 @@ import type {
 } from '@/data/compendium/types';
 import { localizeCompendiumValue } from '@/data/compendium/localizeValue';
 import { sourceName } from '@/data/compendium/sources';
-import { agreeSize } from './creatureMeta';
+import { agreeRarity, agreeSize, sizedType } from './creatureMeta';
 import type { Locale } from '@/i18n/locales';
 import { XP_BY_CR } from '@/features/dm/xp';
 import { loadJson } from '@/data/compendium/json';
@@ -234,8 +236,10 @@ export const categories: CompendiumCategory[] = [
     id: 'classes',
     label: 'Classes',
     load: loader<ClassEntry>('classes'),
-    subtitle: (item, t) =>
-      t('compendium.detail.hitDieValue', { die: (item as ClassEntry).hitDie }),
+    subtitle: (item, t, locale = 'en') =>
+      t('compendium.detail.hitDieValue', {
+        die: diceText((item as ClassEntry).hitDie, locale),
+      }),
     renderDetail: (item) => {
       const cls = item as ClassEntry & { _fumbleSelectedSubclassId?: string };
       return (
@@ -294,7 +298,8 @@ export const categories: CompendiumCategory[] = [
     load: loader<ItemEntry>('items'),
     subtitle: (item, _, locale = 'en') => {
       const it = item as ItemEntry;
-      return [itemTypeLabel(it.type, locale), itemRarityLabel(it.rarity, locale)]
+      const type = itemTypeLabel(it.type, locale);
+      return [type, agreeRarity(itemRarityLabel(it.rarity, locale), type)]
         .filter(Boolean)
         .join(' - ');
     },
@@ -306,7 +311,8 @@ export const categories: CompendiumCategory[] = [
     load: async () => [],
     subtitle: (item, _, locale = 'en') => {
       const it = item as ItemEntry;
-      return [itemTypeLabel(it.type, locale), itemRarityLabel(it.rarity, locale)]
+      const type = itemTypeLabel(it.type, locale);
+      return [type, agreeRarity(itemRarityLabel(it.rarity, locale), type)]
         .filter(Boolean)
         .join(' - ');
     },
@@ -351,11 +357,7 @@ export const categories: CompendiumCategory[] = [
     label: 'Rules',
     load: loader<RuleEntry>('rules'),
     subtitle: (item, t, locale = 'en') =>
-      t('compendium.detail.ruleType', {
-        type:
-          localizeCompendiumValue((item as RuleEntry).ruleType, locale, 'ruleType') ??
-          (item as RuleEntry).ruleType,
-      }),
+      ruleSubtitle((item as RuleEntry).ruleType, t, locale),
     renderDetail: (item) => <RuleDetail rule={item as RuleEntry} />,
   },
   {
@@ -457,12 +459,10 @@ export const categories: CompendiumCategory[] = [
     load: loader<ObjectEntry>('objects'),
     subtitle: (item, _, locale = 'en') => {
       const o = item as ObjectEntry;
-      return [
+      return sizedType(
         localizeCompendiumValue(o.size, locale, 'objectSize'),
         localizeCompendiumValue(o.objectType, locale, 'objectType'),
-      ]
-        .filter(Boolean)
-        .join(' ');
+      );
     },
     renderDetail: (item) => <ObjectDetail object={item as ObjectEntry} />,
   },
@@ -472,12 +472,10 @@ export const categories: CompendiumCategory[] = [
     load: loader<VehicleEntry>('vehicles'),
     subtitle: (item, _, locale = 'en') => {
       const v = item as VehicleEntry;
-      return [
+      return sizedType(
         localizeCompendiumValue(v.size, locale, 'objectSize'),
         localizeCompendiumValue(v.vehicleType, locale, 'vehicleType'),
-      ]
-        .filter(Boolean)
-        .join(' ');
+      );
     },
     renderDetail: (item) => <VehicleDetail vehicle={item as VehicleEntry} />,
   },

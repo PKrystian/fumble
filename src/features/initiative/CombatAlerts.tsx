@@ -26,12 +26,14 @@ export function CombatAlerts({
       ? t('initiative.alertExpired', { effect: alert.effect, name })
       : alert.kind === 'save'
         ? t('initiative.alertSave', { effect: alert.effect, name, save: alert.save })
-        : t('initiative.alertConcentration', {
-            name,
-            damage: alert.damage,
-            spell: alert.spell,
-            dc: concentrationDc(alert.damage),
-          });
+        : alert.kind === 'dropped'
+          ? t('initiative.alertDropped', { name, spell: alert.spell })
+          : t('initiative.alertConcentration', {
+              name,
+              damage: alert.damage,
+              spell: alert.spell,
+              dc: concentrationDc(alert.damage),
+            });
 
   return (
     <section
@@ -84,14 +86,14 @@ export function CombatAlerts({
                     </Button>
                   </>
                 )}
-                {alert.kind === 'expired' && (
+                {(alert.kind === 'expired' || alert.kind === 'dropped') && (
                   <IconButton
                     size="sm"
                     variant="ghost"
                     label={t('initiative.dismiss')}
                     onClick={() => dismissAlert(alert.id)}
                   >
-                    <X size={14} aria-hidden="true" />
+                    <X size={16} aria-hidden="true" />
                   </IconButton>
                 )}
               </li>

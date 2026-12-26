@@ -4,6 +4,230 @@ All notable user-facing changes will be recorded here.
 
 This project follows Semantic Versioning.
 
+## 1.107.0 - 2026-12-26
+
+- Links to a shared character are several times shorter, so most of them fit in one Discord message. They carry only what the player chose, and Fumble adds the texts of class features, spells, items, and feats from the Compendium when the link is opened.
+- Every other shared link is shorter too: spellbooks, level plans, encounters, random tables, shops, damage calculator setups, monsters, factions, NPCs, session zero answers, loot, schedules, and campaigns. Links made earlier still work.
+- A shared character no longer carries its background picture inside the link and no longer points to a spellbook the receiver does not have.
+- The Battle Map can have no grid, for maps that already have one drawn on them. Tokens stand anywhere, the image keeps its proportions, and the ruler measures straight lines.
+- Set scale on a map without a grid: drag a line along 1, 5, or 10 spaces of the map, and the tokens and distances match it.
+- The dice result in the corner shows every die, such as 4 + 3 + 4 + 2 = 13, the discarded dice of advantage and keep rolls, and each damage type, without opening the details.
+- The measuring line on the Battle Map has a dark edge, so it is visible on light maps.
+
+## 1.106.1 - 2026-12-26
+
+- Cancel always stands before Save, Add, or Restore, and dialogs keep these buttons on the right.
+- The ring around an active field no longer covers its label.
+- The print button has one icon instead of two, close icons have the same size everywhere, and removing an item from a list looks the same in every tool.
+
+## 1.106.0 - 2026-12-26
+
+- The home page shows three columns of cards on wide screens again. The same mistake also kept lists of books, ability scores, and class fields too narrow.
+- In the Compendium the buttons above the list no longer slide over the entry when a filter is on. Active filters and Reset filters stand in their own row.
+- Buttons look the same everywhere: the main action comes first, buttons in one row have the same height and border, delete is always marked the same way, and adding, deleting, copying, downloading, and undoing always have the same icon.
+- The actions of a Compendium entry fit in one row, and adding it to a spellbook, a character, Initiative, or a builder is one row of buttons.
+
+## 1.105.0 - 2026-12-26
+
+- Level up waits until class data has loaded. On a slow or broken connection it could raise the level without hit points and spell slots.
+- Original files kept after a storage error no longer lose their images.
+- 121 magic items that showed only the name of a template have full descriptions, among them Scrolls of Protection, Absorbing Tattoos, Potions of Resistance, and Dragon Scale Mail. The Deck of Many Things from the 2024 book has all 22 cards.
+- Compendium filters use the same names as the entries, in both languages, and put dice, levels, and Challenge Ratings in order. A background with a choice of skills shows up under each of them.
+- Loot tables link their items and write coins and dice properly instead of raw codes.
+- Back returns to the place you left in the Bestiary, books, and every other page.
+- The first visit now also downloads the data the tools need, so the character creator, spellbooks, loot, shops, and the rest work offline. When data is missing, the message says why and links to the download.
+- Tables in books no longer break words on phones, comparisons of 2014 and 2024 fit the screen, and messages at the bottom stand one above another.
+- Changing the language also translates limited features of species and subclasses.
+- A shared random table brings the tables it refers to, and the table page points out parts that cannot be rolled.
+- Initiative adds the whole party at once. The Encounter Builder and the Loot Generator start with your saved party.
+- Level up shows spells from the core books first, with a switch for other books. The character creator says that it uses the 2024 rules when your content is set to 2014, and a random Eldritch Knight gets a good Intelligence.
+- On phones the buttons in page headers have equal width, a Compendium entry has one row of buttons, and quantities and weights have labels.
+- Tools open faster, because Fumble's own extras load only when they are needed.
+- Search finds rules by more common words, such as hiding, multiclassing, and magic items.
+- Polish pages prepared for search engines read like the application. Polish lists are sorted in Polish, about 400 items and monsters have better names, encounter tables, name tables, and Exhaustion are declined, and names of artists are no longer translated.
+
+## 1.104.0 - 2026-12-26
+
+- NPCs, factions, the treasury, the calendar, shops, campaigns, the schedule, the DM Screen, the Battle Map, Session Zero, decks, favorites, and the other tools never overwrite data they cannot read. Fumble keeps the original, says so, and lets you download it on the Data Backup page. A tab with an older version does not overwrite data from a newer one.
+- The Bestiary, spells, and items open much faster, most of all on phones.
+- Tools and the character sheet work offline after the first visit, without a manual download.
+- The character creator, random characters, and Level up no longer offer spells that the class or subclass gives anyway. Wizards of the 2024 schools pick their free school spells.
+- Search knows common names and abbreviations, such as AC, dexterity, race, theme, PDF, and 5e.
+- On tablets the narrow menu has a few large buttons with names, and rows of the full menu are larger on every touch screen.
+- Level up lists subclasses from the Player's Handbook 2024 first and the rest under Other books.
+- The dice roller reads d% as d100 and says that rerolls and exploding dice are not supported.
+- The exported PDF sheet no longer has black squares over empty diamonds, and the Polish one writes dice with k.
+- Names without spaces no longer widen the treasury and the character sheet, printing a book leaves out the table of contents, and copying a life story or a name says when the browser refuses.
+- Polish texts use one term for a creature, a bonus action, an ability score, a spell slot, Sorcery Points, Challenge Rating, and the Common language in about 4,000 places, and one name for things such as the Axe Beak, the Oathbreaker, and the Apparatus of Kwalish.
+
+## 1.103.0 - 2026-12-26
+
+- Tablets and small windows have a narrow menu, one column in the Compendium, and roomier panels in the Calendar, Session Zero, Crafting, Factions, and calculators, so words no longer break in the middle. Text at 125% and 150% moves the page to a simpler layout.
+- A ritual on the character sheet can be cast without a slot, and casting a spell that is not prepared says so.
+- Every dialog with fields asks before it loses a change, also in Initiative, the Soundboard, and Campaigns. Back closes a dialog also on a page opened from a link.
+- During a fight the initiative order stands above the form for adding combatants.
+- Random characters take spells only from the core books and the book of their class, and cast species and feat spells with their best ability. The character creator describes every lineage.
+- The life story generator chooses one of two outcomes and leaves out notes for the person who rolls.
+- Rolls in books and the Bestiary show their labels and ranges, such as 01-25 and Card, and Polish pages write numbers and dice in class tables the Polish way.
+- Shops remember the last buyer, spell cards say when a spellbook is empty, and the 404 page follows the chosen theme.
+- Rewrote about 540 Polish passages that made no sense, gave festivals of the calendar and magic items better Polish names, and unified the Dungeon Master's Guide and capital letters in short descriptions.
+
+## 1.102.0 - 2026-12-25
+
+- In Initiative on a phone the name of a combatant takes its own line and no longer breaks in the middle of a word. Defeated and hidden combatants are skipped in the up next text, monsters from the Encounter Builder link to their stat blocks, and lair actions no longer ask for hit points and Armor Class.
+- The Back button closes the open dialog instead of leaving the page, and dialogs notice every change, also those made with buttons and pickers, before they ask about closing.
+- A live session keeps its players when the pairing server is out of reach, says so, and reconnects by itself.
+- The Spells tab of the sheet has shorter rows with the description, damage, and saving throw inside. Cast offers slots and free uses, says what it spent, and can be undone.
+- Healing a character after three failed death saves asks first.
+- The character creator describes subclasses, lineages, orders, and weapon masteries, and a random character can keep the chosen class.
+- Generate encounter takes monsters of one habitat from the Monster Manual, and other books only on request.
+- Shops have a Buy button that takes the coins from a character or the treasury and adds the item.
+- Shared characters show a summary, and private notes are shared only when you choose so.
+- Panels of the DM Screen leave no gaps, the footer fits tablets, and tables, selects, and fields are easier to read on phones and tablets. Copies of entries are numbered.
+- Polish texts write dice with k also in descriptions, class tables, Discord messages, and the Damage Calculator, and the calendar has Polish names of festivals and short names of days.
+- Rewrote about 1,450 Polish passages in books, adventures, and descriptions that made no sense, corrected about 1,200 misspelled words, and unified names such as Dungeon Master, Owlbear, Challenge Rating, and Mind Flayer. About 3,000 headings in books have better Polish names, and links to them work.
+
+## 1.101.0 - 2026-12-25
+
+- The character sheet shows the description of a spell in place and has a Cast button that spends a slot and starts concentration. A linked spellbook and the sheet share used spell slots.
+- The sheet describes the feat gained from a background instead of the background, does not show weapon mastery to classes without it, adds free castings from Magic Initiate, Fey Touched, and species, gives Advantage on concentration to War Caster, and has Mage Armor among the ready effects. Equipment rows are shorter, and phones have shortcuts to combat, spells, and equipment.
+- In Initiative you can add monsters from the Bestiary, type -7 or +5 in the hit points field, and see defeated enemies, which no longer get a turn. Rows are shorter, names link to stat blocks, lair actions start hidden from players, and the player screen has no menu.
+- The character creator groups spells by level, shows descriptions of spells and feats, names the source of every spellcasting ability, and offers feats and spells from other books only on request. Random characters keep to the Player's Handbook unless you ask for more.
+- Search finds books, adventures, guides, ready characters, and your subclasses. The Compendium suggests names after a typo, clears search and filters with one button, and shows fewer category buttons at once.
+- Session Zero no longer counts a topic without an answer as Fine.
+- Full backups with many images up to 200 MB can be saved, restored, and sent to Google Drive. NPCs, factions, the treasury, shops, the calendar, the schedule, and campaigns have their own backups.
+- Dialogs with fields ask before closing when you changed something. A bastion turn can be undone. Homebrew forms list what is missing next to the button.
+- The Party panel of the DM Screen is a short list, tokens of enemies start in view on the Battle Map, and the board follows the light theme.
+- A shared monster shows its stat block and is saved to My Homebrew. Repeated sessions continue the number in the title. Ready characters show Armor Class, hit points, and equipment.
+- Exports to Foundry VTT and Roll20 have plain text in descriptions and the right creature type from Polish pages. The Monster Builder reads Multiattack and flying from Polish creatures.
+- Success messages are readable in the light theme, spell names no longer disappear on wide sheets, and pages with 150% text fit phones and desktops. Panel titles, tabs, field labels, and dialogs look the same everywhere.
+- Offline, a page that was not downloaded says so. Fumble opens in Polish on the first visit from a Polish browser.
+- Polish texts write dice with k, use the word level for spells, decline numbers, rarities, and sizes, sort lists by Polish names, and use one name for factions, Owlbear, goblins, melee attacks, and the Monster Manual. Names of spells and conditions in Fumble homebrew are in Polish.
+- The privacy policy says where images are kept. The changelog shows a list again, and printing a page from the browser prints all of it.
+
+## 1.100.0 - 2026-12-25
+
+- Taking two magic items of one kind from the treasury, such as a longsword +1 and a shortsword +1, keeps both. They used to become one item.
+- Armor added from loot, shops, crafting, or the compendium is worn only when the character has the training for it and wears no other armor.
+- Previous turn in initiative gives back the rounds of effects and the legendary actions of that turn.
+- A creature that drops to 0 hit points loses concentration without a saving throw, and the alert says so.
+- The Damage Calculator reads the saving throws of older monsters, replaces the sample attack on import, and leaves out damage that depends on a condition.
+- Limited uses include more features of subclasses from newer books. On an existing sheet, use Update from class features. Lay on Hands of a high level character fits the counter.
+- Magic weapons and armor on the sheet keep their type when you change the language.
+- Crafting shows costs to the copper piece instead of rounding them down.
+- The DM Screen has the full rules for hiding and for a fast travel pace.
+- Polish descriptions of about 380 monsters and species have all the paragraphs, and sorcerer subclasses and class tables use the same names as the features.
+- Polish texts show the right coins and distances, a spellcaster is no longer called a wizard, and an ability check is called the same everywhere.
+- Characters in Polish adventures keep their original names. Monsters such as blights, devils, dracoliches, guard drakes, and greatwyrms have one Polish name in the compendium and in books.
+- Rewrote about 1,800 Polish passages that made no sense, corrected about 3,500 misspelled words, and finished sentences that were cut off.
+- The Polish 2024 Dungeon Master's Guide has the right headings in the Treasure chapter and descriptions of gemstones.
+- Links in Polish books open the right heading in about 270 more places.
+- Large distances in Polish use the Polish number format, for example 1000 feet instead of 1,000.
+
+## 1.99.0 - 2026-12-24
+
+- Polish monsters and items ask for a saving throw where the original does. Dragon breath and about 270 other entries used to say ability check.
+- Polish texts decline the names of rules, conditions, and senses inside sentences in the compendium, books, and Fumble homebrew, in about 5,000 places.
+- Fumble homebrew in Polish has the right distances in 20 places that showed a third of them, Disadvantage in place of Advantage in Subject Preparation, Immunity in place of Resistance, and no stray brackets.
+- The Loot Generator knows weapon and armor training of Polish sheets, weapons listed by name for 2014 classes, and classes without armor training.
+- Limited uses include about 100 features of older subclasses, such as Natural Recovery, Bladesong, and Hurl Through Hell, Mystic Arcanum of the 2014 Warlock, and Breath Weapon of 2014 dragonborn. On an existing sheet, use Update from class features.
+- Characters added to initiative keep the penalties of conditions, exhaustion, and armor without training, the same as rolls from the sheet.
+- The Gregorian calendar shows real weekdays and moon phases. Saved calendars keep their dates.
+- Corrected swapped skills in 21 Polish entries, blindsight translated as another sense, spell save DCs of about 500 monsters, and English leftovers in senses and speeds.
+- Polish texts use one name for dragonborn, mind flayers, beholders, scimitars, morningstars, spellcasting ability, attack rolls, and legendary action uses. Fixed about 60 misspelled words.
+- Descriptions of 64 Polish magic item pages show the bonus instead of a template code.
+
+## 1.98.0 - 2026-12-24
+
+- Heavy armor no longer lowers Armor Class for characters with Dexterity below 10.
+- Rage uses the Barbarian level of a multiclass character. Dueling no longer counts with a melee weapon in each hand, Great Weapon Master from 2024 adds its damage to Heavy weapons, and Thrown Weapon Fighting adds a button for thrown damage. A Dart uses Strength when it is higher.
+- Limited uses include more features: Tireless, Nature's Veil, Uncanny Metabolism, Divine Intervention, Channel Divinity and Divine Sense of a 2014 Paladin, about 40 features of 2024 subclasses, species traits such as Breath Weapon, and feats such as Lucky. On an existing sheet, use Update from class features, which also removes uses that the character no longer has.
+- Damage at 0 hit points adds a death save failure, and damage equal to the hit point maximum means death. Death saves count exhaustion, effects such as Bless, and items that raise saving throws.
+- Initiative from the sheet has Advantage from features such as Feral Instinct.
+- Weapons from the treasury, loot, downtime projects, and imported Foundry VTT or Roll20 characters are marked as proficient when the class knows them.
+- Changing the class of a character removes the limited uses, spell slots, and spellcasting ability of the old class.
+- Foundry VTT and Roll20 files and NPC stat blocks have the full hit point maximum. NPC stat blocks also have the size of the species and the correct range of thrown weapons.
+- Observant from 2014 adds 5 to passive Perception and Investigation, Powerful Build doubles carrying capacity, and the 2014 concentration DC has no upper limit.
+- Bonus action spells and actions say bonus action, and actions without a fixed cost no longer show broken text in Polish.
+- Corrected Polish rules that said the opposite of the original or changed it: Advantage in place of Disadvantage (Oathbow, Acheron Blade), Resistance in place of Immunity (about 400 places), force and thunder damage, and creature sizes, which now have the same names everywhere.
+- The Polish 2014 Cleric table lists 2014 features, and Find Familiar from 2014 has all its rules.
+- Polish texts use one word for Wisdom, spell slots, feats, and class features. Fixed words damaged by earlier corrections, about 700 repeated words next to the Prone condition, and names that differed between editions.
+
+## 1.97.0 - 2026-12-24
+
+- Unarmed Strikes use the Martial Arts die and Dexterity of a monk, the Tavern Brawler feat, the Unarmed Fighting style, natural weapons of species such as tabaxi and minotaur, and Wraps of Unarmed Power. Monks also use Dexterity and their die with monk weapons.
+- Archery, Dueling, Defense, Medium Armor Master, and the 2014 Dual Wielder feat change attacks, damage, and Armor Class on the sheet.
+- Bonuses, charges, and containers of all 2,872 items come from the item data, so they are the same in English and Polish. Items already on a sheet are corrected when you open it, unless you changed the numbers yourself.
+- Items that raise ability scores, such as Belts of Giant Strength and the Headband of Intellect, change checks, saving throws, attacks, and hit points while they are equipped and attuned. Tick Equipped on items that were already on the sheet, and lower a score that you raised by hand.
+- Spell attack and save DC count items such as the Rod of the Pact Keeper. A multiclass character sees a separate save DC and attack for every spellcasting class.
+- A weapon can attack with any ability, for example Charisma for a Hexblade, and versatile weapons have a button for two-handed damage.
+- Exhaustion and conditions such as Poisoned, Prone, and Restrained change rolls from the sheet and the current speed, with 2014 or 2024 rules depending on the class. The Combat panel lists what applies.
+- The sheet warns about armor without training, armor that is too heavy, and Disadvantage on Stealth, and it counts them in rolls and speed.
+- A long rest returns half of the Hit Dice to characters with a 2014 class. Resistances from the species appear next to your own notes.
+- The Compendium shows the 2024 core books first for elf, 17 monsters, and three items that used to open on a version from another book. The Polish elf page has its own text again.
+- Ten species, such as the Lorwyn elf and Theros minotaur, ask for the skills and spells of the species they are based on.
+- Links in books and adventures open the right chapter and jump to tables, maps, and creatures, not only to headings.
+- Polish books use the same names of classes, skills, and schools of magic as the rest of the site, and giants have one Polish name. Fixed the Polish names of 20 species, The Hexblade, and Great Old One Patron, names shown half in English, and wrong average damage of five monsters.
+
+## 1.96.0 - 2026-12-24
+
+- The sheet and Prepare spells add the spells of 33 more subclasses, with the level at which each one is gained.
+- Lineages of older species, such as wood elf, drow, and hill dwarf, have their own speed and size and list the traits of their parent species. Older sheets are updated only where you did not change the value yourself.
+- Initiative includes Swashbuckler, Gloom Stalker, War Magic, Chronurgy Magic, harengon, and similar bonuses.
+- Reaching level 20 as a Barbarian or Monk raises the scores from Primal Champion or Body and Mind. Raise them by hand on a character that is already level 20.
+- Rage, Channel Divinity, Wild Shape, and Second Wind from the 2024 rules regain one use on a Short Rest and all uses on a Long Rest.
+- Limited uses of about 35 subclasses and Mystic Arcanum are added by the creator and by Level up. On an existing sheet, use Update from class features.
+- Zariel tieflings and aasimar from Monsters of the Multiverse get all their species spells.
+- Fixed about 350 headings in Polish books and adventures that showed the name of a damage type, and headings in the 2024 Player's Handbook equipment chapter that named the wrong section.
+- Polish books and adventures no longer translate party, plane, bond, dwarf, lawful, chest, cell, and similar words with the wrong meaning. About 2,000 headings read correctly, about 40 cut off or misplaced paragraphs have their full text, and links to renamed sections still work.
+- Sidekicks show complete hit dice, and two links in Strixhaven lead to the right place.
+- Page headings on the character sheet and in the monster builder follow the correct order for screen readers.
+
+## 1.95.0 - 2026-12-23
+
+- Level up can give a feat instead of raising scores, and it asks for everything the feat needs: the +1 ability, spells, skills, saving throws, languages, maneuvers, and so on. The character creator asks for the same choices.
+- Subclasses ask for their choices too, such as Battle Master maneuvers, runes, extra skills, languages, and tools, both in Level up and in the creator.
+- The sheet adds what a subclass, feat, or species trait changes: armor and weapon training, saving throw proficiencies, speed, and Armor Class, including natural armor and Aura of Protection. Older sheets are updated only where you did not change the value yourself. If you added these numbers by hand, remove your own correction.
+- Level up raises experience points to the start of the new level when the character had fewer.
+- Nine decks that had English card text in Polish now have Polish text: Deck of Many More Things, its Features, Locations, and Story Decks, Tarot, Roleplaying Cards, Secrets, Sidekicks, and the Trickster Gods of Omu.
+- Search in the Compendium, pickers, and the encounter list finds words in any order and in other Polish forms, without unrelated results.
+- Fixed headings and labels in Polish that were translated only in part, about 1,500 broken links in Polish books and adventures, and more than 1,600 doubled words.
+- Languages of all monsters in Polish are translated again from the English text. Seven monsters show their full spell lists.
+- Page descriptions of the wiki use correct plural forms and no longer show raw markup.
+- Dark Gifts and other feats in backgrounds have a readable name, and the Planar habitat has its own filter.
+- Corrected the remaining metric distances and several prices and names in Polish.
+
+## 1.94.0 - 2026-12-22
+
+- The PDF character sheets are filled in completely: Armor Class from your armor, scores and modifiers in the right boxes, weapon attacks, spells with their casting time and range, spell slots, coins, languages, size, armor training, class features, species traits, feats, and attuned items. Long text is made smaller to fit, and Polish sheets use Polish names and units.
+- Circle of the Land druids choose their land in the Spells tab and get only the spells of that land. Circle of Stars druids always have Guidance and Guiding Bolt prepared.
+- Level up and Add a class ask for the extra cantrip of a Thaumaturge or Magician. Characters created at a higher level start with the experience points of that level.
+- Proficiencies change with the page language, a Lute is no longer lost next to a Flute, and tools and species weapons have one name everywhere. Backgrounds that repeat your chosen tool give you that tool.
+- The sheet no longer lists placeholder features, such as Subclass Feature or an Ability Score Improvement you already used.
+- Fixed a Polish sorcerer subclass that broke the sheet, and filled in Polish texts that were missing or mixed up: lair actions of archdevils and hags, two Cleric domains, two Druid circles, Wild Magic, Perfected Armor, orc deities, and more.
+- Distances in Polish texts were often metres with the word feet after them. About 1,700 passages in the Compendium, books, and adventures now show the right number of feet.
+- The name generator shows original names in Polish and drops the notes in brackets. Difficulty Class numbers in copied descriptions are labelled.
+- Fumble starts offline after a single visit, and says so when a part you open has not been downloaded. The error page has a proper layout and a Polish version.
+- The DM screen no longer mixes diseases into the Polish list of conditions, and fields in the initiative form line up.
+
+## 1.93.0 - 2026-12-22
+
+- Fixed blank Compendium sections: small data lists such as Weapon Mastery now load with a strict content security policy.
+- Multiclassing works like a level up. Add a class opens the Level up dialog, and a new class asks for the skill, instrument, order, Weapon Mastery, Expertise, cantrips, and spells it gives, so a Bard gets its skill and instrument. It also sets the spellcasting ability when the character had none.
+- Level up asks for the choices of the gained level: Weapon Mastery, Expertise, Blessed Strikes, Elemental Fury, Eldritch Invocations, Metamagic, new spells, Mystic Arcanum, and the extra Barbarian skill.
+- The character creator asks for Bard instruments, the Monk tool, Mystic Arcanum spells, the Barbarian level 3 skill, and the Cleric and Druid level 7 option. It works the same in Polish, including Weapon Mastery, equipment choices, and proficiency with chosen weapons.
+- Characters start with limited uses for their class features, such as Rage, Bardic Inspiration, and Focus Points. Older sheets get an Update from class features button.
+- Tough and Boon of Fortitude raise the hit point maximum by themselves, Alert and Jack of All Trades count in initiative and checks, and Wood Elf speed is applied. If you added these numbers by hand, remove your own correction.
+- Pact Magic slots are separate from regular slots of the same level. Attacks show a weapon mastery only for weapons you chose.
+- Feat prerequisites are complete and checked in the creator, class tables show their dice, and class pages list starting equipment and multiclassing rules.
+- A character created in one language shows its items, spells, and feats in the other language after you switch.
+- Subclass lists no longer repeat the same subclass from two books, and the creator hides origin feats from other books until you ask for them.
+- The dice roller understands keep and drop, such as 4d6kh3 and 4d6dl1.
+- Decks in Polish have Polish card names, and most of them have Polish card text.
+- Shops no longer sell the same item twice under two names, generated name lists do not repeat, and the Back button closes a confirmation instead of leaving it on screen.
+- Polish uses correct plural forms, and many Polish weapon, armor, and tool names are now the same everywhere.
+- On tablets and small laptops the character sheet uses one column, so words are no longer broken.
+
 ## 1.92.0 - 2026-12-21
 
 - The character creator now asks for every choice a 2024 character makes at the chosen level. A new Class features step covers feats or Ability Score Improvements at levels 4, 8, 12, 16, and 19 (with feat prerequisites and the ability increase of the feat), Weapon Mastery, Fighting Style, Expertise, Eldritch Invocations, and Metamagic. Clerics and Druids choose their Divine or Primal Order, and Thaumaturge and Magician add their extra cantrip.

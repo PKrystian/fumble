@@ -38,6 +38,7 @@ const input = (patch: Partial<CrInput> = {}): CrInput => ({
 const labels = {
   abilities: { str: 'Str', dex: 'Dex', con: 'Con', int: 'Int', wis: 'Wis', cha: 'Cha' },
   crDisplay: (cr: string, xp: string, pb: string) => `${cr} (XP ${xp}; PB ${pb})`,
+  speed: (value: string) => value,
   legendaryIntro: (uses: number) => `Uses ${uses}.`,
   locale: 'en',
 };

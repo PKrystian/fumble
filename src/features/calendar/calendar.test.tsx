@@ -383,7 +383,7 @@ describe('campaign calendar', () => {
     expect(panel('Dzisiaj').querySelector('[aria-live]')!.textContent).toBe(
       '1 stycznia 1492',
     );
-    expect(panel('Dzisiaj')).toHaveTextContent('8:00, wtorek');
+    expect(panel('Dzisiaj')).toHaveTextContent('8:00, piątek');
     change(within(panel('Pogoda')).getByLabelText('Klimat'), 'tropical');
     click('Wylosuj dzisiejszą pogodę', panel('Pogoda'));
     expect(within(panel('Pogoda')).getByText(/°C/)).toBeVisible();

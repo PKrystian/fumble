@@ -31,10 +31,14 @@ const EXCLUDED = [
   /^sw\.js$/,
 ];
 
+const TOOL_DATA =
+  /^assets\/(?:compendium-(?:backgrounds|classes|feats|items|rules|species|spells)-|(?:actions|bastion|builder|conditions|decks|facilities|item-properties|languages|life|lifegen|loot|masteries|names|optionalfeatures|senses|skills|sources)-).+\.json$/;
+
 export function classifyFile(path: string): OfflineGroup | null {
   if (EXCLUDED.some((pattern) => pattern.test(path))) return null;
   if (path.startsWith('data/')) return 'books';
   if (path.startsWith('wiki-assets/') || path.startsWith('campaign-maps/')) return 'wiki';
+  if (TOOL_DATA.test(path)) return 'app';
   if (/^assets\/.+\.json$/.test(path) || /^bestiary-references-[a-z]+\.json$/.test(path))
     return 'compendium';
   return 'app';

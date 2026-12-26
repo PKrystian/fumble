@@ -2,7 +2,7 @@
   "data": {
     "0:000": {
       "type": "section",
-      "name": "Powstrzymaj zmarłych",
+      "name": "Powstrzymajcie umarłych",
       "page": 1,
       "id": "000",
       "entries": [
@@ -49,7 +49,7 @@
             "Kiedy bohaterowie przybywają na rutynowe oddelegowanie strażników, dowiadują się o zbliżającej się hordzie i muszą sprzymierzyć się z jednym z pięciu miast. Od nich zależy obrona Twierdzy Żelaznego Grzbietu.",
             {
               "type": "entries",
-              "name": "Haczyki na przygody",
+              "name": "Zaczepki Przygód",
               "page": 1,
               "id": "004",
               "entries": [
@@ -86,7 +86,7 @@
                   "items": [
                     {
                       "type": "item",
-                      "name": "Smocza Lanca",
+                      "name": "Dragonlance",
                       "entry": "Stara twierdza wznosi się w regionie Hinterlund w Solamni. Został zbudowany przed Kataklizmem i do niedawna był niezamieszkany. Corlie Halvachar jest kawalerem koronnym. Siły Lorda Sotha maszerują z Twierdzy Dargaard."
                     },
                     {
@@ -322,7 +322,7 @@
                     "type": "internal",
                     "path": "adventure/HBTD/001-map-0.01-Ironspine-Keep.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "title": "Mapa 1.1: Twierdza Żelaznego Grzbietu",
                   "credit": "Damien Mammoliti",
                   "width": 4096,
@@ -473,7 +473,7 @@
             },
             {
               "type": "entries",
-              "name": "Funkcje twierdzy",
+              "name": "Cechy twierdzy",
               "page": 3,
               "id": "00d",
               "entries": [
@@ -563,7 +563,7 @@
               "page": 4,
               "id": "013",
               "entries": [
-                "Broń oblężnicza w strefie obrony Mithrilowej Hali (patrz {@adventure Map 1.3|HBTD|0|Mapa 1.3: Strefa obrony Mithrilowej Hali}) to zmodyfikowana katapulta, która wystrzeliwuje żelazne kanistry z przegrzanego metalu, które eksplodują przy uderzeniu. Przebiegłe, zmechanizowane urządzenie za pomocą odrzutu umieszcza nowy pojemnik na miejscu, ładując wyrzutnię natychmiast i automatycznie po wystrzale.",
+                "Broń oblężnicza w strefie obrony Mithrilowej Hali (patrz {@adventure Map 1.3|HBTD|0|Mapa 1.3: Strefa obronna Mithrilowej Hali}) to zmodyfikowana katapulta, która wystrzeliwuje żelazne kanistry z przegrzanego metalu, które eksplodują przy uderzeniu. Przebiegłe, zmechanizowane urządzenie za pomocą odrzutu umieszcza nowy pojemnik na miejscu, ładując wyrzutnię natychmiast i automatycznie po wystrzale.",
                 {
                   "type": "statblock",
                   "name": "Wyrzutnia kuźni",
@@ -639,11 +639,11 @@
               "page": 5,
               "id": "020",
               "entries": [
-                "Zwiadowcy krzyczą zza murów, że horda się zbliża. Odległe kształty szkieletowych żołnierzy i walących się ciał pojawiają się wokół pobliskich wzgórz w kilku kierunkach. Właśnie wtedy z ziemi wydobywa się chorobliwa czarna mgła, tworząc pierścień wokół fortecy, przesłaniając wszystko w promieniu kilkudziesięciu metrów od murów.",
+                "Zwiadowcy krzyczą zza murów, że horda się zbliża. Odległe kształty szkieletowych żołnierzy i walących się ciał pojawiają się wokół pobliskich wzgórz w kilku kierunkach. Właśnie wtedy z ziemi wydobywa się chorobliwa czarna mgła, tworząc pierścień wokół fortecy, przesłaniając wszystko w promieniu kilkudziesięciu jardów od murów.",
                 "Krzyki zamieszania rozbrzmiewają echem po fortecy, ponieważ nikt nie może zobaczyć ruchów hordy. Wkrótce zamiary hordy stają się jasne. Nieumarli wyłaniają się z mgły w stronę fortecy."
               ]
             },
-            "Osiem {@creature Skeleton|XMM|Szkielety} i dwa {@creature Ogre Zombie|XMM|Ogry zombie} wyłaniają się z ciemnej mgły. Każdy zombie ma wysoką na 20 stóp metalową drabinę przymocowaną do pleców za pomocą haków wbitych w gnijące ciało. Zombie zmierzają bezpośrednio w stronę ściany i tam pozostają. Żołnierze-szkielety posuwają się naprzód i wykonują ataki dystansowe, dopóki nie będą mogli wspiąć się po drabinie i walczyć w zwarciu. Zombie wspinają się po ścianach, gdy wszyscy żołnierze-szkielety znajdą się na szczycie ściany lub zostaną pokonani. Wszyscy ci wrogowie walczą, dopóki nie zostaną zniszczeni.",
+            "Osiem {@creature Skeleton|XMM|Szkielety} i dwa {@creature Ogre Zombie|XMM|Ogry zombie} wyłaniają się z ciemnej mgły. Każdy zombie ma wysoką na 20 stóp metalową drabinę przymocowaną do pleców za pomocą haków wbitych w gnijące ciało. Zombie zmierzają bezpośrednio w stronę ściany i tam pozostają. Żołnierze-szkielety posuwają się naprzód i wykonują ataki dystansowe, dopóki nie będą mogli wspiąć się po drabinie i walczyć wręcz. Zombie wspinają się po ścianach, gdy wszyscy żołnierze-szkielety znajdą się na szczycie ściany lub zostaną pokonani. Wszyscy ci wrogowie walczą, dopóki nie zostaną zniszczeni.",
             {
               "type": "entries",
               "name": "Następstwa",
@@ -723,7 +723,7 @@
             "\"Corlie\" to właściwie A {@creature Doppelganger|XMM} i trzech ludzkich giermków (Średni, Neutralny Zły {@creature Scout|XMM|Zwiadowcy}) są lojalni wobec Czerwonych Czarodziejów.",
             "Postacie podejrzane o tę nieoczekiwaną zmianę mogą przyjąć: {@action Search|XPHB} działanie mające na celu wykonanie test Mądrości ({@skill Insight|XPHB}) {@dc 19}. Postać, która pamięta, jak Corlie mówiła jej, że nie ma żadnych giermków, wykonuje ten test z Przewagą. Po sukcesie postać zdaje sobie sprawę, że ta Corlie jest oszustem; jest trochę za wysoka i ma trochę za niski głos.",
             "Jeśli postacie na to pozwalają, fałszywa Corlie i giermkowie podchodzą do machiny oblężniczej i zaczynają ją atakować. Od razu staje się jasne, że niszczą machinę oblężniczą, a nie ją rozkładają, co powinno zaalarmować bohaterów, że coś jest nie tak.",
-            "Gdy machina oblężnicza zostanie zniszczona lub jeśli postacie przerwają próbę sabotażu, fałszywi Corlie i giermkowie atakują postacie, walcząc na śmierć i życie.",
+            "Gdy machina oblężnicza zostanie zniszczona lub jeśli postacie przerwą próbę sabotażu, fałszywi Corlie i giermkowie atakują postacie, walcząc na śmierć i życie.",
             {
               "type": "entries",
               "name": "Następstwa",
@@ -758,7 +758,7 @@
         },
         {
           "type": "section",
-          "name": "Wnioski",
+          "name": "Zakończenie",
           "page": 6,
           "id": "02e",
           "entries": [
@@ -808,7 +808,7 @@
         "Kiedy bohaterowie przybywają na rutynowe oddelegowanie strażników, dowiadują się o zbliżającej się hordzie i muszą sprzymierzyć się z jednym z pięciu miast. Od nich zależy obrona Twierdzy Żelaznego Grzbietu.",
         {
           "type": "entries",
-          "name": "Haczyki na przygody",
+          "name": "Zaczepki Przygód",
           "page": 1,
           "id": "004",
           "entries": [
@@ -845,7 +845,7 @@
               "items": [
                 {
                   "type": "item",
-                  "name": "Smocza Lanca",
+                  "name": "Dragonlance",
                   "entry": "Stara twierdza wznosi się w regionie Hinterlund w Solamni. Został zbudowany przed Kataklizmem i do niedawna był niezamieszkany. Corlie Halvachar jest kawalerem koronnym. Siły Lorda Sotha maszerują z Twierdzy Dargaard."
                 },
                 {
@@ -901,7 +901,7 @@
     },
     "0:004": {
       "type": "entries",
-      "name": "Haczyki na przygody",
+      "name": "Zaczepki Przygód",
       "page": 1,
       "id": "004",
       "entries": [
@@ -938,7 +938,7 @@
           "items": [
             {
               "type": "item",
-              "name": "Smocza Lanca",
+              "name": "Dragonlance",
               "entry": "Stara twierdza wznosi się w regionie Hinterlund w Solamni. Został zbudowany przed Kataklizmem i do niedawna był niezamieszkany. Corlie Halvachar jest kawalerem koronnym. Siły Lorda Sotha maszerują z Twierdzy Dargaard."
             },
             {
@@ -1317,7 +1317,7 @@
                 "type": "internal",
                 "path": "adventure/HBTD/001-map-0.01-Ironspine-Keep.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "title": "Mapa 1.1: Twierdza Żelaznego Grzbietu",
               "credit": "Damien Mammoliti",
               "width": 4096,
@@ -1468,7 +1468,7 @@
         },
         {
           "type": "entries",
-          "name": "Funkcje twierdzy",
+          "name": "Cechy twierdzy",
           "page": 3,
           "id": "00d",
           "entries": [
@@ -1529,7 +1529,7 @@
     },
     "0:00d": {
       "type": "entries",
-      "name": "Funkcje twierdzy",
+      "name": "Cechy twierdzy",
       "page": 3,
       "id": "00d",
       "entries": [
@@ -1617,7 +1617,7 @@
           "page": 4,
           "id": "013",
           "entries": [
-            "Broń oblężnicza w strefie obrony Mithrilowej Hali (patrz {@adventure Map 1.3|HBTD|0|Mapa 1.3: Strefa obrony Mithrilowej Hali}) to zmodyfikowana katapulta, która wystrzeliwuje żelazne kanistry z przegrzanego metalu, które eksplodują przy uderzeniu. Przebiegłe, zmechanizowane urządzenie za pomocą odrzutu umieszcza nowy pojemnik na miejscu, ładując wyrzutnię natychmiast i automatycznie po wystrzale.",
+            "Broń oblężnicza w strefie obrony Mithrilowej Hali (patrz {@adventure Map 1.3|HBTD|0|Mapa 1.3: Strefa obronna Mithrilowej Hali}) to zmodyfikowana katapulta, która wystrzeliwuje żelazne kanistry z przegrzanego metalu, które eksplodują przy uderzeniu. Przebiegłe, zmechanizowane urządzenie za pomocą odrzutu umieszcza nowy pojemnik na miejscu, ładując wyrzutnię natychmiast i automatycznie po wystrzale.",
             {
               "type": "statblock",
               "name": "Wyrzutnia kuźni",
@@ -1704,7 +1704,7 @@
       "page": 4,
       "id": "013",
       "entries": [
-        "Broń oblężnicza w strefie obrony Mithrilowej Hali (patrz {@adventure Map 1.3|HBTD|0|Mapa 1.3: Strefa obrony Mithrilowej Hali}) to zmodyfikowana katapulta, która wystrzeliwuje żelazne kanistry z przegrzanego metalu, które eksplodują przy uderzeniu. Przebiegłe, zmechanizowane urządzenie za pomocą odrzutu umieszcza nowy pojemnik na miejscu, ładując wyrzutnię natychmiast i automatycznie po wystrzale.",
+        "Broń oblężnicza w strefie obrony Mithrilowej Hali (patrz {@adventure Map 1.3|HBTD|0|Mapa 1.3: Strefa obronna Mithrilowej Hali}) to zmodyfikowana katapulta, która wystrzeliwuje żelazne kanistry z przegrzanego metalu, które eksplodują przy uderzeniu. Przebiegłe, zmechanizowane urządzenie za pomocą odrzutu umieszcza nowy pojemnik na miejscu, ładując wyrzutnię natychmiast i automatycznie po wystrzale.",
         {
           "type": "statblock",
           "name": "Wyrzutnia kuźni",
@@ -1778,11 +1778,11 @@
           "page": 5,
           "id": "020",
           "entries": [
-            "Zwiadowcy krzyczą zza murów, że horda się zbliża. Odległe kształty szkieletowych żołnierzy i walących się ciał pojawiają się wokół pobliskich wzgórz w kilku kierunkach. Właśnie wtedy z ziemi wydobywa się chorobliwa czarna mgła, tworząc pierścień wokół fortecy, przesłaniając wszystko w promieniu kilkudziesięciu metrów od murów.",
+            "Zwiadowcy krzyczą zza murów, że horda się zbliża. Odległe kształty szkieletowych żołnierzy i walących się ciał pojawiają się wokół pobliskich wzgórz w kilku kierunkach. Właśnie wtedy z ziemi wydobywa się chorobliwa czarna mgła, tworząc pierścień wokół fortecy, przesłaniając wszystko w promieniu kilkudziesięciu jardów od murów.",
             "Krzyki zamieszania rozbrzmiewają echem po fortecy, ponieważ nikt nie może zobaczyć ruchów hordy. Wkrótce zamiary hordy stają się jasne. Nieumarli wyłaniają się z mgły w stronę fortecy."
           ]
         },
-        "Osiem {@creature Skeleton|XMM|Szkielety} i dwa {@creature Ogre Zombie|XMM|Ogry zombie} wyłaniają się z ciemnej mgły. Każdy zombie ma wysoką na 20 stóp metalową drabinę przymocowaną do pleców za pomocą haków wbitych w gnijące ciało. Zombie zmierzają bezpośrednio w stronę ściany i tam pozostają. Żołnierze-szkielety posuwają się naprzód i wykonują ataki dystansowe, dopóki nie będą mogli wspiąć się po drabinie i walczyć w zwarciu. Zombie wspinają się po ścianach, gdy wszyscy żołnierze-szkielety znajdą się na szczycie ściany lub zostaną pokonani. Wszyscy ci wrogowie walczą, dopóki nie zostaną zniszczeni.",
+        "Osiem {@creature Skeleton|XMM|Szkielety} i dwa {@creature Ogre Zombie|XMM|Ogry zombie} wyłaniają się z ciemnej mgły. Każdy zombie ma wysoką na 20 stóp metalową drabinę przymocowaną do pleców za pomocą haków wbitych w gnijące ciało. Zombie zmierzają bezpośrednio w stronę ściany i tam pozostają. Żołnierze-szkielety posuwają się naprzód i wykonują ataki dystansowe, dopóki nie będą mogli wspiąć się po drabinie i walczyć wręcz. Zombie wspinają się po ścianach, gdy wszyscy żołnierze-szkielety znajdą się na szczycie ściany lub zostaną pokonani. Wszyscy ci wrogowie walczą, dopóki nie zostaną zniszczeni.",
         {
           "type": "entries",
           "name": "Następstwa",
@@ -1889,7 +1889,7 @@
         "\"Corlie\" to właściwie A {@creature Doppelganger|XMM} i trzech ludzkich giermków (Średni, Neutralny Zły {@creature Scout|XMM|Zwiadowcy}) są lojalni wobec Czerwonych Czarodziejów.",
         "Postacie podejrzane o tę nieoczekiwaną zmianę mogą przyjąć: {@action Search|XPHB} działanie mające na celu wykonanie test Mądrości ({@skill Insight|XPHB}) {@dc 19}. Postać, która pamięta, jak Corlie mówiła jej, że nie ma żadnych giermków, wykonuje ten test z Przewagą. Po sukcesie postać zdaje sobie sprawę, że ta Corlie jest oszustem; jest trochę za wysoka i ma trochę za niski głos.",
         "Jeśli postacie na to pozwalają, fałszywa Corlie i giermkowie podchodzą do machiny oblężniczej i zaczynają ją atakować. Od razu staje się jasne, że niszczą machinę oblężniczą, a nie ją rozkładają, co powinno zaalarmować bohaterów, że coś jest nie tak.",
-        "Gdy machina oblężnicza zostanie zniszczona lub jeśli postacie przerwają próbę sabotażu, fałszywi Corlie i giermkowie atakują postacie, walcząc na śmierć i życie.",
+        "Gdy machina oblężnicza zostanie zniszczona lub jeśli postacie przerwą próbę sabotażu, fałszywi Corlie i giermkowie atakują postacie, walcząc na śmierć i życie.",
         {
           "type": "entries",
           "name": "Następstwa",
@@ -1933,7 +1933,7 @@
     },
     "0:02e": {
       "type": "section",
-      "name": "Wnioski",
+      "name": "Zakończenie",
       "page": 6,
       "id": "02e",
       "entries": [
@@ -1985,7 +1985,7 @@
         },
         {
           "type": "statblock",
-          "name": "Ogrzy Zombie",
+          "name": "Ogr Zombie",
           "page": 7,
           "tag": "creature",
           "source": "XMM",
@@ -2025,7 +2025,7 @@
         },
         {
           "type": "statblock",
-          "name": "Wraith",
+          "name": "Upiór",
           "page": 7,
           "tag": "creature",
           "source": "XMM",
@@ -2055,7 +2055,7 @@
                 "type": "internal",
                 "path": "adventure/HBTD/002-map-0.02-baldurs-gate-defense-zone.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "title": "Mapa 1.2: Strefa Obrony Baldur's Gate",
               "credit": "Damien Mammoliti",
               "width": 4096,
@@ -2073,7 +2073,7 @@
                 "type": "internal",
                 "path": "adventure/HBTD/003-map-0.03-mithral-hall-defense-zone.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "title": "Mapa 1.3: Strefa obronna Mithrilowej Hali",
               "credit": "Damien Mammoliti",
               "width": 4096,
@@ -2093,7 +2093,7 @@
                 "type": "internal",
                 "path": "adventure/HBTD/004-map-0.04-neverwinter-defense-zone.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "title": "Mapa 1.4: Strefa Obrony Neverwinter",
               "credit": "Damien Mammoliti",
               "width": 4096,
@@ -2113,7 +2113,7 @@
                 "type": "internal",
                 "path": "adventure/HBTD/005-map-0.05-silverymoon-defense-zone.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "title": "Mapa 1.5: Strefa Obrony Silverymoon",
               "credit": "Damien Mammoliti",
               "width": 4096,
@@ -2133,7 +2133,7 @@
                 "type": "internal",
                 "path": "adventure/HBTD/006-map-0.06-waterdeep-defense-zone.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "title": "Mapa 1.6: Strefa Obrony Waterdeep",
               "credit": "Damien Mammoliti",
               "width": 4096,
@@ -2197,7 +2197,7 @@
             ],
             [
               "{@5etoolsImg Sheila|pdf/HBTD/sheila-character-sheet.pdf}",
-              "Łobuz"
+              "Łotrzyk"
             ]
           ]
         },
@@ -2280,7 +2280,7 @@
     },
     "4:057": {
       "type": "section",
-      "name": "Kredyty przygodowe",
+      "name": "Autorzy Przygody",
       "page": 9,
       "id": "057",
       "entries": [

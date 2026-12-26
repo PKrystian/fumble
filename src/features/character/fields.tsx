@@ -14,6 +14,7 @@ interface TextFieldProps {
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
+  wrap?: boolean;
 }
 
 export function TextField({
@@ -22,17 +23,28 @@ export function TextField({
   value,
   onChange,
   placeholder,
+  wrap,
 }: TextFieldProps) {
   return (
     <label className="flex min-w-0 flex-col gap-1 text-sm">
       <FieldLabel text={label} hidden={hideLabel} />
-      <input
-        type="text"
-        className={inputClass()}
-        value={value}
-        placeholder={placeholder}
-        onChange={(event) => onChange(event.target.value)}
-      />
+      {wrap ? (
+        <textarea
+          rows={1}
+          className={inputClass('block field-sizing-content max-h-60 resize-y')}
+          value={value}
+          placeholder={placeholder}
+          onChange={(event) => onChange(event.target.value.replace(/\s*\n\s*/g, ' '))}
+        />
+      ) : (
+        <input
+          type="text"
+          className={inputClass()}
+          value={value}
+          placeholder={placeholder}
+          onChange={(event) => onChange(event.target.value)}
+        />
+      )}
     </label>
   );
 }
@@ -40,6 +52,7 @@ export function TextField({
 interface NumberFieldProps {
   label: string;
   hideLabel?: boolean;
+  phoneLabel?: string;
   value: number;
   onChange: (value: number) => void;
   min: number;
@@ -53,6 +66,7 @@ interface NumberFieldProps {
 export function NumberField({
   label,
   hideLabel,
+  phoneLabel,
   value,
   onChange,
   min,
@@ -79,6 +93,11 @@ export function NumberField({
       <label htmlFor={id} className={hideLabel ? 'sr-only' : 'field-label'}>
         {label}
       </label>
+      {phoneLabel && (
+        <span aria-hidden="true" className="field-label sm:hidden">
+          {phoneLabel}
+        </span>
+      )}
       <input
         id={id}
         type="text"
@@ -163,8 +182,8 @@ export function Panel({ title, children, action }: PanelProps) {
       aria-labelledby={headingId}
       className={panelClass('flex min-w-0 flex-col gap-3 p-4')}
     >
-      <header className="flex min-h-8 items-center justify-between gap-2">
-        <h2 id={headingId} className="panel-title min-w-0 [overflow-wrap:anywhere]">
+      <header className="flex min-h-8 flex-wrap items-center justify-between gap-2">
+        <h2 id={headingId} className="panel-title min-w-0 break-words">
           {frame?.collapsible ? (
             <button
               type="button"
@@ -185,7 +204,7 @@ export function Panel({ title, children, action }: PanelProps) {
           )}
         </h2>
         {(action || frame?.layoutMenu) && (
-          <div className="flex shrink-0 items-center gap-1">
+          <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-1">
             {action}
             {frame?.layoutMenu}
           </div>

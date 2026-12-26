@@ -85,10 +85,7 @@ function SpecialFacility({
         <div className="flex min-w-0 flex-col gap-1">
           <h3 className="font-display text-lg font-semibold text-ink-50 [overflow-wrap:anywhere]">
             {entry ? (
-              <Link
-                to={`/compendium/facilities/${entry.id}`}
-                className="hover:text-arcane-200"
-              >
+              <Link to={`/compendium/facilities/${entry.id}`} className="document-link">
                 {name}
               </Link>
             ) : (
@@ -121,10 +118,9 @@ function SpecialFacility({
           )}
         </div>
         <IconButton
+          variant="danger"
           label={t('bastion.facility.removeLabel', { name })}
-          variant="ghost"
           size="sm"
-          className="hover:text-red-300"
           onClick={() => void remove()}
         >
           <Trash2 size={16} aria-hidden="true" />
@@ -191,19 +187,21 @@ function BasicFacility({
     <li className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-ink-700 bg-ink-900 px-3 py-2">
       <span className="min-w-0 text-sm text-ink-50 [overflow-wrap:anywhere]">
         <span className="font-semibold">{name}</span>{' '}
-        <span className="text-ink-400">{t(`bastion.spaces.${facility.space}`)}</span>
+        <span className="text-ink-400">
+          {t('bastion.facility.space')}:{' '}
+          {t(`bastion.spaces.${facility.space}`).toLocaleLowerCase()}
+        </span>
       </span>
       <span className="flex gap-1">
         {larger && (
-          <Button size="sm" variant="ghost" onClick={() => void enlarge()}>
+          <Button size="sm" onClick={() => void enlarge()}>
             {t('bastion.facility.enlarge')}
           </Button>
         )}
         <IconButton
+          variant="danger"
           label={t('bastion.facility.removeLabel', { name })}
-          variant="ghost"
           size="sm"
-          className="hover:text-red-300"
           onClick={() => store.removeFacility(bastion.id, facility.id)}
         >
           <Trash2 size={16} aria-hidden="true" />
@@ -266,6 +264,7 @@ function BastionView({ bastion }: { bastion: Bastion }) {
   const special = bastion.facilities.filter((facility) => facility.kind === 'special');
   const basic = bastion.facilities.filter((facility) => facility.kind === 'basic');
   const slots = specialSlots(bastion.level);
+  const nextLevels = [9, 13, 17].filter((level) => level > bastion.level).join(', ');
 
   return (
     <div className="page-shell">
@@ -281,8 +280,8 @@ function BastionView({ bastion }: { bastion: Bastion }) {
                   name: characterLabel(owner, t),
                   level: bastion.level,
                 })
-              : t('bastion.list.level', { level: bastion.level })}{' '}
-            <Link to="/books/xdmg/7" className="document-link">
+              : t('bastion.list.level', { level: bastion.level })}
+            <Link to="/books/xdmg/7" className="document-link ml-3 inline-block">
               {t('bastion.rulesLink')}
             </Link>
           </p>
@@ -312,7 +311,7 @@ function BastionView({ bastion }: { bastion: Bastion }) {
                   store.update(bastion.id, { defenders: bastion.defenders - 1 })
                 }
               >
-                <Minus size={14} aria-hidden="true" />
+                <Minus size={16} aria-hidden="true" />
               </IconButton>
               <IconButton
                 label={t('bastion.stats.addDefender')}
@@ -322,7 +321,7 @@ function BastionView({ bastion }: { bastion: Bastion }) {
                   store.update(bastion.id, { defenders: bastion.defenders + 1 })
                 }
               >
-                <Plus size={14} aria-hidden="true" />
+                <Plus size={16} aria-hidden="true" />
               </IconButton>
             </span>
           </Stat>
@@ -353,17 +352,24 @@ function BastionView({ bastion }: { bastion: Bastion }) {
                   disabled={special.length >= slots}
                   onClick={() => setAdding('special')}
                 >
-                  <Plus size={14} aria-hidden="true" /> {t('bastion.facility.addSpecial')}
+                  <Plus size={16} aria-hidden="true" /> {t('bastion.facility.addSpecial')}
                 </Button>
               }
             >
               <p className="text-sm text-ink-300">
                 {special.length > slots
                   ? t('bastion.facility.overLimit', { count: special.length - slots })
-                  : t('bastion.facility.slotsHelp', {
-                      count: slots,
-                      level: bastion.level,
-                    })}
+                  : [
+                      t('bastion.facility.slotsHelp', {
+                        count: slots,
+                        level: bastion.level,
+                      }),
+                      nextLevels.length
+                        ? t('bastion.facility.slotsNext', { levels: nextLevels })
+                        : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' ')}
               </p>
               {special.length > 0 && (
                 <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
@@ -383,7 +389,7 @@ function BastionView({ bastion }: { bastion: Bastion }) {
               title={t('bastion.facility.basic')}
               action={
                 <Button size="sm" onClick={() => setAdding('basic')}>
-                  <Plus size={14} aria-hidden="true" /> {t('bastion.facility.addBasic')}
+                  <Plus size={16} aria-hidden="true" /> {t('bastion.facility.addBasic')}
                 </Button>
               }
             >

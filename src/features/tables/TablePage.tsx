@@ -24,6 +24,7 @@ import {
   diceCoverage,
   diceLabel,
   parseRows,
+  rangesShifted,
   rangeLabel,
   ROLL_COUNTS,
   rowsText,
@@ -37,6 +38,7 @@ import {
 import { useTablesStore } from './store';
 import { TableDialog } from './TableDialog';
 import { TablesDataNotice } from './TablesDataNotice';
+import { brokenReferences, linkedTables } from './roll';
 import { ShareButton } from '@/features/share/ShareButton';
 
 async function copyText(text: string): Promise<boolean> {
@@ -64,6 +66,7 @@ function PasteDialog({ table, onClose }: { table: RandomTable; onClose: () => vo
 
   return (
     <FormDialog
+      draft={text}
       title={t('tables.paste.title')}
       onClose={onClose}
       actions={
@@ -90,6 +93,11 @@ function PasteDialog({ table, onClose }: { table: RandomTable; onClose: () => vo
             onChange={(event) => setText(event.target.value)}
           />
           <span className="text-xs text-ink-400">{t('tables.form.rowsHint')}</span>
+          {rangesShifted(text, append ? '' : table.dice) && (
+            <p role="status" className="notice text-xs">
+              {t('tables.form.rowsShifted')}
+            </p>
+          )}
         </div>
         <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm">
           <input
@@ -147,19 +155,18 @@ function RowsEditor({
       title={t('tables.rows.title', { count: table.rows.length })}
       action={
         <div className="flex flex-wrap gap-1">
-          <Button size="sm" variant="ghost" onClick={() => setPasting(true)}>
-            <ClipboardPaste size={14} aria-hidden="true" /> {t('tables.rows.paste')}
+          <Button size="sm" onClick={() => setPasting(true)}>
+            <ClipboardPaste size={16} aria-hidden="true" /> {t('tables.rows.paste')}
           </Button>
           <Button
             size="sm"
-            variant="ghost"
             disabled={!table.rows.length}
             onClick={async () => setCopied(await copyText(rowsText(table)))}
           >
             {copied ? (
-              <Check size={14} aria-hidden="true" />
+              <Check size={16} aria-hidden="true" />
             ) : (
-              <Copy size={14} aria-hidden="true" />
+              <Copy size={16} aria-hidden="true" />
             )}
             {t(copied ? 'tables.copied' : 'tables.rows.copy')}
           </Button>
@@ -203,44 +210,46 @@ function RowsEditor({
                     store.updateRow(table.id, row.id, { text: event.target.value })
                   }
                 />
-                <NumberField
-                  label={t('tables.rows.weight', { range: label })}
-                  hideLabel
-                  value={row.weight}
-                  min={WEIGHT_RANGE.min}
-                  max={WEIGHT_RANGE.max}
-                  className="col-start-2 sm:col-start-auto"
-                  onChange={(weight) => store.updateRow(table.id, row.id, { weight })}
-                />
-                <span className="col-start-2 flex gap-1 sm:col-start-auto">
-                  <IconButton
-                    label={t('tables.rows.up', { range: label })}
-                    variant="ghost"
-                    size="sm"
-                    disabled={index === 0}
-                    onClick={() => store.moveRow(table.id, row.id, -1)}
-                  >
-                    <ArrowUp size={14} aria-hidden="true" />
-                  </IconButton>
-                  <IconButton
-                    label={t('tables.rows.down', { range: label })}
-                    variant="ghost"
-                    size="sm"
-                    disabled={index === table.rows.length - 1}
-                    onClick={() => store.moveRow(table.id, row.id, 1)}
-                  >
-                    <ArrowDown size={14} aria-hidden="true" />
-                  </IconButton>
-                  <IconButton
-                    label={t('tables.rows.remove', { range: label })}
-                    variant="ghost"
-                    size="sm"
-                    className="hover:text-red-300"
-                    onClick={() => store.removeRow(table.id, row.id)}
-                  >
-                    <Trash2 size={14} aria-hidden="true" />
-                  </IconButton>
-                </span>
+                <div className="col-start-2 flex items-end gap-2 sm:contents">
+                  <NumberField
+                    label={t('tables.rows.weight', { range: label })}
+                    hideLabel
+                    value={row.weight}
+                    min={WEIGHT_RANGE.min}
+                    max={WEIGHT_RANGE.max}
+                    phoneLabel={t('tables.rows.weightShort')}
+                    className="flex-1 sm:flex-none"
+                    onChange={(weight) => store.updateRow(table.id, row.id, { weight })}
+                  />
+                  <span className="flex gap-1">
+                    <IconButton
+                      label={t('tables.rows.up', { range: label })}
+                      variant="ghost"
+                      size="sm"
+                      disabled={index === 0}
+                      onClick={() => store.moveRow(table.id, row.id, -1)}
+                    >
+                      <ArrowUp size={16} aria-hidden="true" />
+                    </IconButton>
+                    <IconButton
+                      label={t('tables.rows.down', { range: label })}
+                      variant="ghost"
+                      size="sm"
+                      disabled={index === table.rows.length - 1}
+                      onClick={() => store.moveRow(table.id, row.id, 1)}
+                    >
+                      <ArrowDown size={16} aria-hidden="true" />
+                    </IconButton>
+                    <IconButton
+                      variant="remove"
+                      label={t('tables.rows.remove', { range: label })}
+                      size="sm"
+                      onClick={() => store.removeRow(table.id, row.id)}
+                    >
+                      <Trash2 size={16} aria-hidden="true" />
+                    </IconButton>
+                  </span>
+                </div>
               </li>
             );
           })}
@@ -257,7 +266,7 @@ function RowsEditor({
               );
           }}
         >
-          <Plus size={14} aria-hidden="true" /> {t('tables.rows.add')}
+          <Plus size={16} aria-hidden="true" /> {t('tables.rows.add')}
         </Button>
       </div>
       {pasting && <PasteDialog table={table} onClose={() => setPasting(false)} />}
@@ -273,6 +282,8 @@ function TableView({ table }: { table: RandomTable }) {
   const [editing, setEditing] = useState(false);
   const [copied, setCopied] = useState(false);
   const store = useTablesStore.getState();
+  const tables = useTablesStore((state) => state.data.tables);
+  const broken = brokenReferences(table, tables);
   const name = table.name.trim() || t('tables.untitled');
 
   return (
@@ -295,7 +306,12 @@ function TableView({ table }: { table: RandomTable }) {
           <Button onClick={() => setEditing(true)}>
             <Pencil size={16} aria-hidden="true" /> {t('tables.edit')}
           </Button>
-          <ShareButton entry={{ kind: 'table', data: table }} />
+          <ShareButton
+            entry={{
+              kind: 'table',
+              data: { ...table, linked: linkedTables(table, tables) },
+            }}
+          />
         </div>
       </header>
 
@@ -303,6 +319,13 @@ function TableView({ table }: { table: RandomTable }) {
 
       <div className="flex flex-col gap-6">
         <Panel title={t('tables.roll.title')}>
+          {broken.length > 0 && (
+            <p role="status" className="notice notice-warning mb-3 text-sm">
+              {t('tables.roll.broken', {
+                list: broken.map((reference) => `[[${reference}]]`).join(', '),
+              })}
+            </p>
+          )}
           <div className="flex flex-wrap items-end gap-2">
             <div className="flex min-w-0 flex-col gap-1 text-sm">
               <label htmlFor={countId} className="field-label">
@@ -333,7 +356,6 @@ function TableView({ table }: { table: RandomTable }) {
             </Button>
             {results.length > 0 && (
               <Button
-                variant="ghost"
                 onClick={async () =>
                   setCopied(
                     await copyText(
@@ -372,11 +394,11 @@ function TableView({ table }: { table: RandomTable }) {
           action={
             table.history.length > 0 ? (
               <Button
+                variant="danger"
                 size="sm"
-                variant="ghost"
                 onClick={() => store.clearHistory(table.id)}
               >
-                {t('tables.history.clear')}
+                <Trash2 size={16} aria-hidden="true" /> {t('tables.history.clear')}
               </Button>
             ) : undefined
           }

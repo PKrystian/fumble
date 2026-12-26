@@ -149,6 +149,12 @@ export function newSetup(): DprSetup {
   };
 }
 
+export function isSample({ attacks }: Pick<DprSetup, 'attacks'>): boolean {
+  if (attacks.length !== 1) return false;
+  const sample = Object.entries(attackDefaults());
+  return sample.every(([key, value]) => attacks[0]![key as keyof AttackDraft] === value);
+}
+
 export function copySetup(setup: DprSetup, name: string): DprSetup {
   return {
     ...setup,

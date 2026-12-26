@@ -178,7 +178,7 @@ export function ConnectionsPage() {
       description={t('legal.connections.description')}
       page="connections"
     >
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 grid-cols-1 sm:grid-cols-2">
         {services.map((service) => (
           <section
             key={service}

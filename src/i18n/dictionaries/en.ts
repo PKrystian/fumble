@@ -1,5 +1,7 @@
 const en = {
   common: {
+    copyName: '{{name}} (copy)',
+    copyNameNumber: '{{name}} (copy {{count}})',
     cropperLoadError: 'This image could not be opened.',
     cropperSaveError: 'The crop could not be saved. Try again or choose another file.',
     cropperChooseAnother: 'Choose another image',
@@ -14,6 +16,8 @@ const en = {
     notice: 'Notice',
     ok: 'OK',
     delete: 'Delete',
+    discardChanges: 'Discard the changes in this window?',
+    discard: 'Discard changes',
     save: 'Save',
     retry: 'Try again',
     storageError:
@@ -30,7 +34,7 @@ const en = {
     adjustImage: 'Adjust image',
     cropperHint: 'Drag to reposition, pinch or use the slider to zoom.',
     primaryNav: 'Primary',
-    returnHome: 'Return to home page',
+    returnHome: 'home page',
     collapseSidebar: 'Collapse sidebar',
     expandSidebar: 'Expand sidebar',
     dragToReorder: 'Drag to reorder',
@@ -48,6 +52,8 @@ const en = {
       'Your local data is still in this browser. Reload Fumble or return to the home page.',
     routeOutdated:
       'Fumble was probably updated or the connection dropped. Reload to load the current version. Your local data is still in this browser.',
+    routeOffline:
+      'You are offline and this page has not been downloaded yet. Refresh when the connection returns, or download the parts you need in Offline use beforehand. Your local data is safe in this browser.',
     downloadBackup: 'Download data backup',
     backupDownloaded: 'The backup contains the data saved in this browser.',
     backupFailed: 'The backup could not be created.',
@@ -182,7 +188,7 @@ const en = {
       dmScreen:
         'Initiative, party, dice, conditions, pinned rules, and notes on one page.',
       soundboard: 'Organize campaign ambience and combat tracks from YouTube.',
-      wiki: 'Browse the player-safe campaign wiki generated from Obsidian.',
+      wiki: 'Read the wiki of our campaigns: places, characters, and maps the players already know.',
       sessionLog: 'Keep local transcripts, session notes, and summaries.',
       live: 'Connect players to the DM for live hit points, conditions, and rolls.',
       schedule: 'Plan real session dates, recaps, and player calendars.',
@@ -222,7 +228,7 @@ const en = {
       title: 'Data backup',
       never:
         'This browser holds your Fumble data, but no full backup has been downloaded here yet.',
-      stale: 'Your last full backup from this browser is {{days}} days old.',
+      stale: 'Your last full backup from this browser is {{days}} {{days:day|days}} old.',
       open: 'Open Data backup',
       later: 'Remind me in 30 days',
     },
@@ -306,7 +312,7 @@ const en = {
     importBody:
       'Choose a Fumble backup to check its date and contents. Choosing a file does not change your data.',
     fileHelp:
-      'Fumble JSON backup, up to 10 MB. Data is restored only in this browser profile.',
+      'Fumble JSON backup, up to 200 MB. Data is restored only in this browser profile.',
     chooseFile: 'Choose backup file',
     previewTitle: 'Check the backup',
     filename: 'File',
@@ -336,7 +342,7 @@ const en = {
     unsupportedVersion:
       'This backup uses an unsupported version. Open the latest Fumble version and try again.',
     tooLarge:
-      'The backup exceeds the 10 MB limit. Choose a smaller backup. For large local collections, use the export tools for characters or homebrew.',
+      'The backup exceeds the 200 MB limit. Remove some images, or export characters and homebrew separately.',
     tooManyKeys:
       'The backup contains more than 100 storage entries and cannot be restored. Choose another copy.',
     readError:
@@ -361,16 +367,19 @@ const en = {
     imagesHelp:
       'Portraits, battle maps, and Homebrew artwork are kept in a separate browser database, so they do not count toward the 5 MB limit.',
     tools: {
+      emptyAccept: 'I want to restore a copy with no entries.',
+      scope:
+        'Restoring replaces the current data of this tool only. Other Fumble data stays unchanged.',
       title: 'Backups of single tools',
       description:
         'Download or restore the data of one tool without touching the rest of Fumble. Choosing a file only opens a preview. A character import can add characters or replace them.',
       download: 'Download',
       restore: 'Restore from file',
-      downloadNamed: '{{tool}}: download a backup',
-      restoreNamed: '{{tool}}: restore from a file',
+      downloadNamed: 'Download backup: {{tool}}',
+      restoreNamed: 'Restore from file: {{tool}}',
       unavailable: 'Saved data needs attention. Open the tool to repair it first.',
       importFile: 'Import from file',
-      importNamed: '{{tool}}: import from a file',
+      importNamed: 'Import from file: {{tool}}',
       downloaded: 'Backup download started: {{tool}}.',
       downloadError: 'The backup could not be downloaded: {{tool}}.',
       invalid: 'This file is not a valid backup of: {{tool}}. Nothing was changed.',
@@ -383,9 +392,32 @@ const en = {
       restoreFailed:
         'The data could not be restored: {{tool}}. It may have changed in another tab or storage may be full. Nothing else was changed.',
     },
+    kept: {
+      unreadable:
+        'The saved data could not be read: {{tool}}. Fumble kept the original, and you can download it on the Data Backup page.',
+      newer:
+        'A newer version of Fumble saved this data: {{tool}}. This tab will not overwrite it and will not save changes here. Reload the page.',
+      blocked:
+        'The saved data could not be read: {{tool}}. There is no room for a copy, so Fumble will not save changes here to protect the original. Free some space and reload the page.',
+      reload: 'Reload',
+      title: 'Kept originals',
+      description:
+        'Fumble could not read this data, so it kept it unchanged. Download the file, then delete the copy to free the space.',
+      download: 'Download original',
+      downloadNamed: 'Download original: {{tool}}',
+      removeNamed: 'Delete: {{tool}}',
+      confirmRemove: 'Delete the kept original: {{tool}}? This cannot be undone.',
+    },
     encounterRecovery:
       'Encounter storage needs attention. This backup skips unreadable data. Open Encounter Builder to download the original or the draft in memory before restoring.',
     counts: {
+      campaigns: 'Campaigns',
+      schedule: 'Scheduled sessions',
+      calendar: 'Calendar events',
+      shops: 'Shops and taverns',
+      treasury: 'Treasury items',
+      factions: 'Factions',
+      npcs: 'NPCs',
       spellbooks: 'Spellbooks',
       bastions: 'Bastions',
       tables: 'Random tables',
@@ -398,7 +430,7 @@ const en = {
       customRolls: 'Saved dice rolls',
       maps: 'Local maps',
       settings: 'Settings groups',
-      other: 'Other data groups',
+      other: 'Other tools (drafts, DM Screen, maps, bookmarks)',
       rolls: 'Roll history results',
       loot: 'Loot rewards',
       encounters: 'Saved encounters',
@@ -417,7 +449,7 @@ const en = {
       aboutBody:
         'Free, open-source, and self-hostable. No account is required, and your data stays in your browser. Fumble is an unofficial fan project.',
       version: 'Version',
-      versionLink: 'Version {{version}} changelog',
+      versionLink: 'Version {{version}}, changelog',
       reportIssue: 'Report issue',
       copyright: '© {{year}} Fumble',
       summary:
@@ -442,7 +474,7 @@ const en = {
         'The public instance is maintained by Krystian Pińczak, reachable through the GitHub profile @pkrystian and the Fumble repository. GitHub operates its hosting infrastructure. An operator of a separate self-hosted copy is responsible for that deployment, its logs, configuration, and added services.',
       localHeading: 'Data stored in your browser',
       localBody:
-        "Characters, character images, layouts, initiative state, session transcripts, notes and summaries, campaign context collections, homebrew, saved rolls and roll history, local maps, and application settings are stored in this site's localStorage. Imported files are processed in the browser. Fumble does not receive a copy.\n\nData stays within the browser profile and the domain where it was created. Other people using that profile may have access. Avoid storing secrets on shared devices.\n\nFumble's own pages and data files that you open or download for offline use are kept in the browser's cache storage. They hold no personal data and can be removed in Data backup or by clearing site data.",
+        "Characters, layouts, initiative state, session transcripts, notes and summaries, campaign context collections, homebrew, saved rolls and roll history, and application settings are stored in this site's localStorage. Images, which are character portraits, battle maps, and homebrew artwork, are stored in this site's IndexedDB database. Imported files are processed in the browser. Fumble does not receive a copy.\n\nData stays within the browser profile and the domain where it was created. Other people using that profile may have access. Avoid storing secrets on shared devices.\n\nFumble's own pages and data files that you open or download for offline use are kept in the browser's cache storage. They hold no personal data and can be removed in Data backup or by clearing site data.",
       permissionsHeading: 'Microphone and clipboard',
       permissionsBody:
         'Microphone access is requested only after you start transcription. You can choose the browser service or a local model. Browser recognition may send audio to its provider. Automatic mode prefers that service and may fall back to Whisper. Local mode downloads Whisper from Hugging Face and processes audio on the device. Fumble does not archive audio files or upload them to its own server. Pending audio fragments exist only in the open page memory. In Live session, the character sheet with the portrait but without notes, and the rolls you make, are sent directly to the browsers in the room and are not stored by Fumble. If you save a Discord webhook, the events you choose are posted to that Discord channel; the webhook URL stays in this browser and is left out of backups. Clipboard access is used when you choose a copy action; you transfer copied material and campaign context to your chosen AI yourself.',
@@ -634,7 +666,7 @@ const en = {
         'Fumble aims to follow WCAG 2.2 Level AA where practical. The interface includes semantic landmarks, a skip link, visible keyboard focus, accessible names, responsive layouts, and alternatives to pointer-only interaction.',
       readingHeading: 'Reading settings',
       readingBody:
-        'The Reading button in the sidebar changes the font on every page to Atkinson Hyperlegible or OpenDyslexic, enlarges text up to 150%, and widens letter and line spacing. The settings stay in this browser.',
+        'The Reading settings section on the Settings page changes the font on every page to Atkinson Hyperlegible or OpenDyslexic, enlarges text up to 150%, and widens letter and line spacing. The settings stay in this browser.',
       limitsHeading: 'Known limitations',
       limitsBody:
         'Complex character sheets, third-party book content, maps, imported images, PDFs, YouTube media, and user-provided wiki content may not always have complete text alternatives or ideal reading order. Accessibility work is ongoing and regressions may occur.',
@@ -671,17 +703,27 @@ const en = {
       cc: 'Creative Commons Attribution 4.0 International',
     },
   },
+  startFailure: {
+    online: 'Fumble could not start. Reload the page to try again.',
+    offline:
+      'No internet connection, and this part of Fumble has not been downloaded yet. Reload the page once you are back online.',
+  },
   notFound: {
     title: 'Natural 1.',
     message: 'That page rolled off the table and disappeared.',
     backLink: 'Back to safety',
   },
   compendium: {
+    clearSearchAndFilters: 'Clear search and filters',
+    didYouMean: 'Did you mean:',
+    fewerCategories: 'Fewer categories',
+    moreCategories: 'More categories',
     showList: 'Show list',
     hideList: 'Hide list',
     catalog: {
+      rule: 'Rule',
       compactView: 'Compact view',
-      resultCount: '{{count}} entries',
+      resultCount: '{{count}} {{count:entry|entries}}',
       page: 'Page {{page}} of {{total}}',
       pagination: 'Catalog pages',
       unavailable: '(unavailable)',
@@ -690,6 +732,9 @@ const en = {
       conditionalDamage:
         'Includes conditional resistances and immunities. Check the full description before applying them.',
       anyLanguage: 'Any language',
+      otherType: 'Other type',
+      noCr: 'No Challenge Rating',
+      components: { V: 'Verbal (V)', S: 'Somatic (S)', M: 'Material (M)' },
       homebrewDisabled:
         'Firearms come from the example campaigns. Use one of them, or add Fumble extras to your own campaign.',
       contents: 'On this page',
@@ -741,6 +786,12 @@ const en = {
         'household item': 'Household item',
         D: 'Discipline',
         T: 'Talent',
+        CP: 'Chronopathy',
+        MM: 'Metamorphosis',
+        PK: 'Pyrokinesis',
+        RP: 'Resopathy',
+        TK: 'Telekinesis',
+        TP: 'Telepathy',
         I: 'Intermediate',
         A: 'Advanced',
         B: 'Beginner',
@@ -769,7 +820,6 @@ const en = {
     source: 'Source:',
     otherPrintings: 'Other printings:',
     selectPrompt: 'Select an entry from the list to see its details.',
-    revision: 'Reference revision {{version}}',
     seo: {
       categoryTitle: '{{category}} - D&D 2024 Compendium',
       categoryDescriptionFallback: "Browse {{category}} in Fumble's D&D 2024 compendium.",
@@ -905,7 +955,7 @@ const en = {
         vehicleType: 'vehicle type {{value}}',
         capacity: 'capacity {{value}}',
         time: 'time {{value}}',
-        cardCount: '{{value}} cards',
+        cardCount: '{{value}} {{value:card|cards}}',
         collection: 'collection {{value}}',
         caption: 'table {{value}}',
         concentration: 'concentration',
@@ -935,7 +985,6 @@ const en = {
       clearAll: 'Clear all',
       showLess: 'Show less',
       showAllCount: 'Show all ({{count}})',
-      toggleSummary: 'Toggle filter summary',
       randomEntry: 'Random entry',
       jumpRandom: 'Jump to a random entry',
       resetFilters: 'Reset filters',
@@ -1087,6 +1136,7 @@ const en = {
       tableRoll: 'Table roll',
       damage: 'Damage',
       attackRoll: 'Attack roll',
+      modifier: 'modifier',
       armorClass: 'Armor Class',
       properties: 'Properties',
       mastery: 'Weapon Mastery',
@@ -1095,11 +1145,25 @@ const en = {
       value: 'Value',
       bonuses: 'Bonuses',
       bonusValues: {
-        ac: '+{{value}} Armor Class',
-        attack: '+{{value}} attack rolls',
-        damage: '+{{value}} damage rolls',
-        save: '+{{value}} saving throws',
+        ac: '{{value}} Armor Class',
+        attack: '{{value}} attack rolls',
+        damage: '{{value}} damage rolls',
+        save: '{{value}} saving throws',
+        abilitySave: '{{value}} {{ability}} saving throws',
+        check: '{{value}} ability checks',
+        proficiency: '{{value}} Proficiency Bonus',
+        spellAttack: '{{value}} spell attack rolls',
+        spellDc: '{{value}} spell save DC',
+        unarmed: '{{value}} Unarmed Strikes',
+        abilityAdd: '{{value}} {{ability}}',
+        abilitySet: '{{ability}} {{value}}',
       },
+      armorValues: {
+        light: '{{value}} + Dexterity modifier',
+        medium: '{{value}} + Dexterity modifier (up to 2)',
+      },
+      requiredStrength: 'Required Strength',
+      twoHandedDamage: 'with two hands {{damage}}',
       charges: 'Charges',
       chargesReturn: '{{count}}, all return {{reset}}',
       chargesRegain: '{{count}}, regains {{regain}} {{reset}}',
@@ -1146,7 +1210,7 @@ const en = {
       diet: 'Diet',
       weaponMastery: 'Weapon Mastery',
       table: 'Table',
-      deckCards: 'Deck - {{count}} cards',
+      deckCards: 'Deck - {{count}} {{count:card|cards}}',
       dimensions: 'Dimensions',
       terrain: 'Terrain',
       capacity: 'Capacity',
@@ -1163,7 +1227,7 @@ const en = {
       hitDieValue: 'Hit Die {{die}}',
       crValue: 'CR {{cr}}',
       levelValue: 'Level {{level}}',
-      deckCardsShort: '{{count}} cards',
+      deckCardsShort: '{{count}} {{count:card|cards}}',
       deckCardList: 'Cards',
       drawCards: 'Draw cards',
       deity: 'Deity',
@@ -1202,6 +1266,14 @@ const en = {
         male: 'Male',
       },
       fields: {
+        typeTable: 'Table type',
+        spellLevel: 'Spell level',
+        fromMatching: 'Matching items',
+        fromItems: 'One of',
+        fromGroup: 'One from the group',
+        fromGeneric: 'Any kind of',
+        ep: 'Electrum pieces',
+        choose: 'Choose',
         abbreviations: 'Abbreviations',
         ac: 'AC modifier',
         artObjects: 'Art objects',
@@ -1271,6 +1343,11 @@ const en = {
       primaryAbility: 'Primary Ability',
       savingThrows: 'Saving Throws',
       proficiencies: 'Proficiencies',
+      startingEquipment: 'Starting equipment',
+      multiclassing: 'Multiclassing',
+      multiclassRequirement: 'Minimum scores',
+      multiclassProficiencies: 'Proficiencies gained',
+      multiclassNoProficiencies: 'None',
       subclassPrompt:
         '{{title}} options - select to show their features in the progression:',
       viewDefault: 'Default',
@@ -1379,12 +1456,12 @@ const en = {
       days: 'Days needed',
       cost: 'Cost in GP',
       progress: 'Days spent: {{done}} of {{days}}',
-      finished: 'Finished: {{done}} of {{days}} days',
+      finished: 'Finished: {{done}} of {{days}} {{days:day|days}}',
       progressLabel: 'Progress of {{name}}',
       spendDays: 'Days to spend',
       spend: 'Spend days',
       spendWithCalendar: 'Spend days and advance the calendar',
-      spent: '{{name}}: {{days}} days spent.',
+      spent: '{{name}}: {{days}} {{days:day|days}} spent.',
       doneStatus: '{{name}} is finished.',
       calendarEvent: 'Finished: {{name}}',
       addToInventory: 'Add to inventory',
@@ -1413,6 +1490,20 @@ const en = {
         shortswords: 'Shortsword',
         thievesTools: "Thieves' Tools",
         tinkersTools: "Tinker's Tools",
+        scimitar: 'Scimitar',
+        rangedMartial: 'Ranged martial weapons',
+        bladesinger: 'Melee martial weapons without the Two-Handed or Heavy property',
+        alchemistsSupplies: "Alchemist's Supplies",
+        brewersSupplies: "Brewer's Supplies",
+        calligraphersSupplies: "Calligrapher's Supplies",
+        cartographersTools: "Cartographer's Tools",
+        cooksUtensils: "Cook's Utensils",
+        disguiseKit: 'Disguise Kit',
+        forgeryKit: 'Forgery Kit',
+        herbalismKit: 'Herbalism Kit',
+        poisonersKit: "Poisoner's Kit",
+        smithsTools: "Smith's Tools",
+        woodcarversTools: "Woodcarver's Tools",
       },
     },
     companions: {
@@ -1451,6 +1542,27 @@ const en = {
       loading: 'Loading the stat block...',
       missing: 'This creature is no longer in the bestiary.',
     },
+    gains: {
+      title: 'Subclass and feat choices',
+      legend: '{{name}}: {{kind}}',
+      alignments: { good: 'Good', neutral: 'Neutral', evil: 'Evil' },
+      kinds: {
+        variant: 'version',
+        casting: 'spellcasting ability',
+        training: 'proficiencies',
+        expertise: 'Expertise',
+        maneuver: 'maneuvers',
+        rune: 'runes',
+        shot: 'Arcane Shot options',
+        discipline: 'elemental disciplines',
+        metamagic: 'Metamagic',
+        invocation: 'Eldritch Invocation',
+        style: 'Fighting Style',
+        cantrip: 'cantrips',
+        spell: 'spells',
+        save: 'saving throw proficiency',
+      },
+    },
     levelUp: {
       open: 'Level up',
       title: '{{name}}: level {{from}} to {{to}}',
@@ -1484,6 +1596,7 @@ const en = {
       plusTwo: 'Increase by 2',
       plusOne: 'Increase by 1',
       plusOneMore: 'Also increase by 1',
+      featRaise: 'This feat also raises {{name}} by 1.',
       asiMissing: 'Choose the abilities to increase, or pick another option.',
       feat: {
         asi: 'Feat',
@@ -1493,14 +1606,35 @@ const en = {
       featSource: '{{name}} {{level}}',
       prerequisite: 'Prerequisite: {{text}}',
       features: 'New features at this level',
+      loadError: 'Class data could not be loaded, so leveling up is not possible yet.',
       noFeatures: 'No new class features at this level.',
       syncNote: 'The sheet adds them on its own after the level up.',
       manualNote:
         'Compendium sync is off for this character, so add the features yourself on the Features tab.',
+      choices: 'Choices at this level',
+      coreSubclasses: "Player's Handbook 2024",
+      otherSubclasses: 'Other books',
+      choicesHint:
+        'You can pick these now or add them later on the sheet. Nothing here blocks the level up.',
+      kinds: {
+        order: 'Order',
+        skill: 'New skill proficiency',
+        tool: 'New tool proficiency',
+        strike: 'Class option',
+        mastery: 'Weapon Mastery',
+        expertise: 'Expertise',
+        invocation: 'Eldritch Invocations',
+        metamagic: 'Metamagic',
+        cantrip: 'New cantrips',
+        spell: 'New spells',
+        school: 'Free spells of your school',
+        arcanum: 'Mystic Arcanum: level {{level}} spell',
+      },
       spells: 'Spellcasting',
       spellCounts:
         'Cantrips: {{cantripsBefore}} to {{cantrips}}. Prepared or known spells: {{limitBefore}} to {{limit}}.',
-      slots: 'Spell slots by level: {{before}} now, {{after}} after the level up.',
+      slotChange: 'Level {{level}} slots: {{after}} (now {{before}})',
+      slotsUnchanged: 'Spell slots stay the same.',
       updateSlots: 'Update spell slots on the sheet',
     },
     unnamed: 'Unnamed',
@@ -1553,7 +1687,7 @@ const en = {
       modeHelp: {
         copy: 'Existing characters stay unchanged. Characters that are already saved are added as copies.',
         replace:
-          'Overwrite {{count}} saved characters with the versions from this file and add the rest.',
+          'Overwrite {{count}} saved {{count:character|characters}} with the versions from this file and add the rest.',
         replaceAll:
           'Remove all {{count}} saved characters and keep only the characters from this file. Other Fumble data stays unchanged.',
       },
@@ -1564,11 +1698,12 @@ const en = {
       add: 'Import {{count}}',
       replaceAction: 'Replace and import',
       confirmReplace:
-        'Replace {{count}} saved characters with the versions from this file?',
-      confirmReplaceAll: 'Remove all {{count}} saved characters and import this file?',
-      done: 'Imported {{count}} characters.',
+        'Replace {{count}} saved {{count:character|characters}} with the versions from this file?',
+      confirmReplaceAll:
+        'Remove {{count}} saved {{count:character|characters}} and import this file?',
+      done: 'Imported {{count}} {{count:character|characters}}.',
       invalid: '{{filename}} is not a valid Fumble character or backup file.',
-      tooLarge: '{{filename}} is larger than 10 MB.',
+      tooLarge: '{{filename}} is larger than 200 MB.',
       noCharacters: '{{filename}} does not contain characters.',
     },
     list: {
@@ -1612,7 +1747,6 @@ const en = {
       restored: 'Character restored.',
       duplicateLabel: 'Duplicate {{name}}',
       duplicated: 'Created a copy of {{name}}.',
-      copyName: '{{name}} (copy)',
       exportLabel: 'Export {{name}}',
     },
     effects: {
@@ -1667,6 +1801,7 @@ const en = {
         bane: 'Bane',
         guidance: 'Guidance',
         shieldOfFaith: 'Shield of Faith',
+        mageArmor: 'Mage Armor',
         shield: 'Shield',
         haste: 'Haste',
         huntersMark: "Hunter's Mark",
@@ -1691,6 +1826,35 @@ const en = {
       liveFailed: '{{character}} is no longer connected, so {{name}} was not sent.',
     },
     sheet: {
+      raisedScore: '{{score}} with {{sources}}',
+      damageTypes: {
+        acid: 'acid',
+        bludgeoning: 'bludgeoning',
+        cold: 'cold',
+        fire: 'fire',
+        force: 'force',
+        lightning: 'lightning',
+        necrotic: 'necrotic',
+        piercing: 'piercing',
+        poison: 'poison',
+        psychic: 'psychic',
+        radiant: 'radiant',
+        slashing: 'slashing',
+        thunder: 'thunder',
+      },
+      situations: {
+        speed: 'Current speed: {{speed}} ft',
+        untrained:
+          'No training with {{name}}: Disadvantage on Strength and Dexterity rolls, and no spellcasting.',
+        noisy: '{{name}}: Disadvantage on Stealth checks.',
+        tooHeavy: '{{name}} needs Strength {{count}}: speed is {{feet}} ft lower.',
+        penalty: 'Exhaustion: -{{count}} on every d20 roll.',
+        badAttacks: 'Disadvantage on attack rolls.',
+        badChecks: 'Disadvantage on ability checks.',
+        badDexSaves: 'Disadvantage on Dexterity saving throws.',
+        failedSaves: 'Strength and Dexterity saving throws fail automatically.',
+        noSpeed: 'The character cannot move.',
+      },
       itemDetails: {
         carrying: 'Carrying',
         weight: 'Weight per item (lb)',
@@ -1716,19 +1880,39 @@ const en = {
           attack: 'Attack',
           damage: 'Damage',
           save: 'Saving throws',
+          check: 'Ability checks',
+          proficiency: 'Proficiency Bonus',
+          spellAttack: 'Spell attack',
+          spellDc: 'Spell save DC',
+          unarmed: 'Unarmed Strikes',
         },
+        bonusWhen: 'Armor Class bonus works',
+        conditions: {
+          always: 'Always',
+          unarmored: 'Without armor or a shield',
+          noShield: 'Without a shield',
+        },
+        abilityScore: 'Ability score',
+        abilityChanged: 'Changed ability',
+        abilityNone: 'None',
+        abilityMode: 'How it changes',
+        abilityModes: {
+          add: 'Adds, up to 20',
+          set: 'Sets, if lower',
+        },
+        abilityValue: 'Value',
+        armor: 'Armor',
+        strength: 'Required Strength',
+        stealth: 'Disadvantage on Stealth',
+        versatile: 'Damage dice with two hands',
         bonusHint:
-          'Bonuses apply while the item is equipped and, when it requires attunement, attuned. Attack and damage apply to this weapon only.',
+          'Bonuses apply while the item is equipped and, when it requires attunement, attuned. Attack and damage apply to this weapon only, and Unarmed Strikes covers both rolls.',
         weapon: 'Weapon',
         isWeapon: 'Attack with this item',
         damage: 'Damage dice',
         damageType: 'Damage type',
         ability: 'Attack ability',
-        abilities: {
-          auto: 'Automatic',
-          str: 'Strength',
-          dex: 'Dexterity',
-        },
+        abilityAuto: 'Automatic',
         range: 'Range',
         properties: 'Properties',
         mastery: 'Mastery',
@@ -1737,14 +1921,18 @@ const en = {
         finesse: 'Finesse',
       },
       attacks: {
+        feet: 'ft.',
         title: 'Attacks',
         otherActions: 'Other actions',
         unarmed: 'Unarmed Strike',
-        bludgeoning: 'bludgeoning',
         mastery: 'Mastery: {{mastery}}',
         notProficient: 'Not proficient',
         attackWith: 'Attack with {{name}}',
         damageFor: '{{name}} damage: {{damage}}',
+        twoHanded: 'Two hands: {{damage}}',
+        twoHandedFor: '{{name}}, two hands: {{damage}}',
+        thrown: 'Thrown: {{damage}}',
+        thrownFor: '{{name}}, thrown: {{damage}}',
         criticalFor: '{{name}} critical damage',
         hint: 'Equipped weapons from the Inventory tab appear here with their attack and damage.',
       },
@@ -1790,14 +1978,25 @@ const en = {
         empty:
           'Track features with limited uses, such as Rage, Channel Divinity, or Bardic Inspiration.',
         add: 'Add limited use',
+        fromClass: 'Update from class features',
         edit: 'Edit',
         done: 'Done',
         nameLabel: 'Name',
         namePlaceholder: 'e.g. Rage',
         max: 'Uses',
         reset: 'Recharges on',
-        resets: { short: 'Short or long rest', long: 'Long rest', none: 'Manually' },
-        resetsShort: { short: 'Short rest', long: 'Long rest', none: 'Manual' },
+        resets: {
+          short: 'Short or long rest',
+          oneShort: 'One use on a short rest, all on a long rest',
+          long: 'Long rest',
+          none: 'Manually',
+        },
+        resetsShort: {
+          short: 'Short rest',
+          oneShort: 'Short rest: 1',
+          long: 'Long rest',
+          none: 'Manual',
+        },
         pip: '{{name}}: use {{index}} of {{max}}',
         spend: 'Spend one use of {{name}}',
         regain: 'Regain one use of {{name}}',
@@ -1859,6 +2058,7 @@ const en = {
         movedColumn: '{{panel}} moved to position {{position}} in the {{column}}.',
       },
       fields: {
+        extraClasses: 'Sidekick and playtest classes',
         equipped: 'Equipped',
         armorClass: 'Armor Class',
         acManualHint: 'Set manually',
@@ -1916,6 +2116,8 @@ const en = {
           damage: 'Took {{amount}} damage.',
           heal: 'Healed {{amount}} hit points.',
           temp: 'Temporary hit points set to at least {{amount}}.',
+          dying: 'Damage at 0 hit points: one death save failure added.',
+          dead: 'That is enough damage to die outright.',
         },
       },
       hpFields: {
@@ -1929,6 +2131,8 @@ const en = {
         addTemp: 'Temporary',
       },
       deathSaves: {
+        reviveConfirm: 'The character has died. Bring them back to life?',
+        revive: 'Bring back',
         title: 'Death saves',
         successes: 'Successes',
         failures: 'Failures',
@@ -1994,6 +2198,14 @@ const en = {
         exhaustionUp: 'Raise exhaustion',
         exhaustionEffect:
           'D20 Tests take a -{{penalty}} penalty and speed drops by {{speed}} ft (2024 rules). A long rest removes one level.',
+        grantedResistances: 'Resistances from your species: {{list}}',
+        exhaustionOld: {
+          1: 'Disadvantage on ability checks (2014 rules). A long rest removes one level.',
+          2: 'Disadvantage on ability checks, speed halved (2014 rules). A long rest removes one level.',
+          3: 'Disadvantage on all d20 rolls, speed halved (2014 rules). A long rest removes one level.',
+          4: 'Disadvantage on all d20 rolls, speed and hit point maximum halved (2014 rules). A long rest removes one level.',
+          5: 'Disadvantage on all d20 rolls, speed 0, hit point maximum halved (2014 rules). A long rest removes one level.',
+        },
         exhaustionDeath: 'At level 6 the character dies.',
         endedIncapacitated:
           'Concentration on {{name}} ended because the character is incapacitated.',
@@ -2092,6 +2304,7 @@ const en = {
         detailsPlaceholder: 'Details, to-hit, damage...',
         add: 'Add action',
       },
+      tabShortcuts: 'Sheet tab shortcuts',
       inventoryTab: {
         currency: 'Coins',
         coins: {
@@ -2114,7 +2327,7 @@ const en = {
         descPlaceholder: 'Short description',
         add: 'Add item',
         attuned: 'Attuned',
-        details: 'Details of {{name}}',
+        details: 'Description and details',
         itemWeight: '{{weight}} lb each',
         carrying: 'Carrying {{weight}} of {{capacity}} lb.',
         coinWeight: 'Coins weigh {{weight}} lb.',
@@ -2131,7 +2344,7 @@ const en = {
       },
       featuresTab: {
         search: 'Search features',
-        matches: '{{count}} matching features.',
+        matches: '{{count}} matching {{count:feature|features}}.',
         yours: 'Your features ({{count}})',
         synced: 'From class, species, and background ({{count}})',
         syncedHelp:
@@ -2155,6 +2368,24 @@ const en = {
         add: 'Add feature',
       },
       spellsTab: {
+        land: 'Circle land',
+        landNone: 'Choose a land',
+        landHint:
+          'Only the spells of the chosen land are added to the list. In the 2024 rules you can change it after a Long Rest.',
+        lands: {
+          arid: 'Arid',
+          polar: 'Polar',
+          temperate: 'Temperate',
+          tropical: 'Tropical',
+          arctic: 'Arctic',
+          coast: 'Coast',
+          desert: 'Desert',
+          forest: 'Forest',
+          grassland: 'Grassland',
+          mountain: 'Mountain',
+          swamp: 'Swamp',
+          underdark: 'Underdark',
+        },
         spellcastingAbility: 'Spellcasting Ability',
         none: 'None',
         saveDc: 'Spell Save DC',
@@ -2169,6 +2400,9 @@ const en = {
         restHint: 'Short and long rests in the Hit Points panel restore spell slots.',
         level: 'Level {{level}}',
         cantrips: 'Cantrips',
+        pactLevel: 'Pact Magic, level {{level}}',
+        spendPactSlot: 'Spend a level {{level}} Pact Magic slot',
+        recoverPactSlot: 'Recover a level {{level}} Pact Magic slot',
         spendSlot: 'Spend a level {{level}} slot',
         recoverSlot: 'Recover a level {{level}} slot',
         spells: 'Spells',
@@ -2183,11 +2417,26 @@ const en = {
         spellLevelLabel: 'Level of {{name}}',
         namePlaceholder: 'Spell name',
         grantedBy: 'Granted by {{source}}',
-        castsWith: 'Cast with {{ability}}',
+        castsWith: 'Cast with {{ability}} (DC {{dc}}, attack {{attack}})',
         alwaysPrepared: 'Always prepared',
         concentrating: 'Concentrating',
         concentrateOn: 'Concentrating on {{name}}',
         openSpell: 'Open {{name}} in the compendium',
+        cast: 'Cast',
+        preparedNamed: 'Prepared: {{name}}',
+        details: 'Details: {{name}}',
+        castHow: 'Cast {{name}}: choose what to spend',
+        castFree: 'Free use ({{left}} of {{max}} left)',
+        castOption: 'Level {{level}} slot ({{left}} of {{max}} left)',
+        castPactOption: 'Pact Magic, level {{level}} slot ({{left}} of {{max}} left)',
+        castRitual: 'As a ritual (10 minutes longer, no slot)',
+        castRitualDone: 'Cast {{name}} as a ritual, no slot spent.',
+        castUnprepared: 'This spell is not marked as prepared.',
+        castFreeDone: 'Cast {{name}} with a free use.',
+        castEnded: 'Concentration on {{name}} ended.',
+        castNone: 'No spell slots left: {{name}}',
+        castDone: 'Cast {{name}} with a level {{level}} slot.',
+        noDescription: 'The Compendium has no description of this spell.',
         add: 'Add spell',
         book: {
           title: 'Spellbook',
@@ -2196,7 +2445,7 @@ const en = {
           none: 'Choose a spellbook',
           create: 'Create a spellbook from this character',
           linked:
-            'Spells are shared with the spellbook {{name}}. Changes made here or in the spellbook show up in both places.',
+            'Spells and used spell slots are shared with the spellbook {{name}}. Changes made here or in the spellbook show up in both places.',
           missing:
             'The linked spellbook no longer exists. Its spells stay on this character.',
           open: 'Open spellbook',
@@ -2412,7 +2661,7 @@ const en = {
       unknownHelp:
         'These items have no verified rarity ceiling. Review them before awarding them.',
       parameters: '{{reward}} - {{tier}} - {{edition}}',
-      resultParty: '{{count}} characters, average level {{level}}',
+      resultParty: '{{count}} {{count:character|characters}}, average level {{level}}',
       pendingChanges:
         "The form has changed. Generate a new reward to use these settings. Item rerolls keep this result's original parameters.",
       initialResult: 'Generate a reward to see coins, valuables, and items here.',
@@ -2455,7 +2704,8 @@ const en = {
       downloaded: 'Reward download started.',
       exportError: 'The download failed. Your reward is still here. Try again.',
       copyError: 'The reward could not be copied. Download it as a text file instead.',
-      resultGenerated: 'Reward generated: {{gold}} {{unit}}, {{count}} items.',
+      resultGenerated:
+        'Reward generated: {{gold}} {{unit}}, {{count}} {{count:item|items}}.',
       itemsRerolled: 'Items rerolled using the original reward parameters.',
       rollError:
         'The reward could not be generated. The previous result is preserved. Try again.',
@@ -2562,6 +2812,8 @@ const en = {
     copyFailed: 'Could not copy. Select and copy the result text manually.',
     keptDie: '{{value}}, kept',
     discardedDie: '{{value}}, discarded',
+    droppedDice: 'Discarded: {{values}}',
+    afterDefenses: '{{type}} after defenses: {{total}}',
     announcedResult: '{{expression}}. Total: {{total}}.',
     historyHelp:
       'The last 50 rolls are saved in this browser. Expand a row to see its dice, copy it or roll again with the same settings.',
@@ -2578,7 +2830,7 @@ const en = {
       'You have reached the limit of 100 saved rolls. Remove a roll to save another.',
     saved: 'Roll saved.',
     expressionHelp:
-      'Use d or k for dice, +, -, *, / and parentheses. Division rounds down. Example: 2d6 + 3.',
+      'Use d or k for dice, +, -, *, / and parentheses. Add kh or kl to keep the highest or lowest dice, dh or dl to drop them. Division rounds down. Examples: 2d6 + 3, 4d6kh3.',
     examples: 'Help and examples',
     limitsHelp:
       'Up to 1,000 dice per roll, 1,000,000 sides per die, 500 characters per expression and 12 damage components. A damage total cannot be below zero.',
@@ -2624,6 +2876,11 @@ const en = {
       thunder: 'Thunder',
     },
     errors: {
+      zero: 'A roll needs at least one die with at least one side.',
+      character:
+        'The character "{{character}}" does not belong in an expression. Use numbers, d, kh, kl, + - * / and brackets.',
+      unsupported:
+        'Rerolls (r) and exploding dice (!) are not supported. Roll again separately.',
       invalid: 'Enter a complete expression, for example 1d20 + 5.',
       limit:
         'This roll exceeds the limits. Use up to 1,000 dice, 1,000,000 sides per die, 500 characters per expression and 12 damage components.',
@@ -2690,7 +2947,7 @@ const en = {
       authLoad:
         'Google sign-in could not be loaded. Check the connection or content blockers and try again.',
       network: 'Google Drive could not be reached. Check the connection and try again.',
-      tooLarge: 'Your data exceeds the 10 MB backup limit and cannot be sent.',
+      tooLarge: 'Your data exceeds the 200 MB backup limit and cannot be sent.',
       invalid:
         'The copy on Drive is not a valid Fumble backup. You can replace it with the data from this browser.',
       error: 'Google Drive returned an error. Try again in a moment.',
@@ -2790,6 +3047,8 @@ const en = {
         'Connected characters also appear in the Party panel of the DM Screen and in Add from roster in Initiative.',
       rolls: 'Player rolls',
       noRolls: 'Rolls made by connected players appear here.',
+      offline:
+        'Connection to the pairing server lost. Players who already joined stay connected, new ones can join when it returns. Trying again...',
       clearRolls: 'Clear rolls',
       errors: {
         network:
@@ -2929,7 +3188,7 @@ const en = {
   },
   offline: {
     title: 'Offline use',
-    body: 'Fumble keeps the parts you open so they also work without internet. Download them all here before a session without a connection, for example in a basement or on a trip. Your characters and notes are always stored in this browser.',
+    body: 'The tools, with classes, spells, and items, download by themselves after the first visit, so they also work without internet. Download monsters, the rest of the Compendium, and books here before a session without a connection, for example in a basement or on a trip. Your characters and notes are always stored in this browser.',
     limits:
       'Voice transcription, YouTube tracks on the Soundboard, and pictures hosted on other sites still need a connection.',
     unsupported:
@@ -2939,11 +3198,11 @@ const en = {
     groups: {
       app: {
         title: 'Tools and interface',
-        body: 'Every page and tool, fonts, and character sheet PDF templates.',
+        body: 'Every page and tool with its data, such as classes, spells, and items, fonts, and character sheet PDF templates.',
       },
       compendium: {
         title: 'Compendium',
-        body: 'Spells, monsters, items, and every other category in English and Polish.',
+        body: 'Monsters and the other Compendium categories in English and Polish.',
       },
       books: {
         title: 'Books and adventures',
@@ -2967,12 +3226,14 @@ const en = {
     progress: 'Downloading {{done}} of {{total}} files',
     downloaded: 'Download complete. Fumble works offline in this browser.',
     failed:
-      '{{count}} files could not be downloaded. Check the connection and download again to finish.',
+      '{{count}} {{count:file|files}} could not be downloaded. Check the connection and download again to finish.',
     cancelled: 'Download stopped. Files already downloaded stay available.',
     removed: '{{group}} removed from offline storage.',
     storage: 'This site uses {{used}} MB of about {{quota}} MB available to it.',
     persisted: 'The browser keeps this data when space runs low.',
     notPersisted: 'The browser may clear this data when space runs low.',
+    missingData: 'You are offline and this data has not been downloaded.',
+    openDownloads: 'Download it when you are back online',
     offlineNotice:
       'You are offline. Downloaded and recently opened parts of Fumble keep working.',
     updateReady: 'A new version of Fumble is ready.',
@@ -2998,7 +3259,7 @@ const en = {
         status: 'Unhurt, wounded, bloodied, down',
         hidden: 'Hidden',
       },
-      effect: '{{name}} ({{count}} rounds)',
+      effect: '{{name}} ({{count}} {{count:round|rounds}})',
       showConditions: 'Show conditions and effects',
       fullscreen: 'Full screen',
       exitFullscreen: 'Exit full screen',
@@ -3024,6 +3285,18 @@ const en = {
     nextTurn: 'Next turn',
     clearAll: 'Clear all',
     addFromRoster: 'Add from roster',
+    addParty: 'Add the whole party ({{count}})',
+    addFromBestiary: 'Add from the Bestiary',
+    searchBestiary: 'Search monsters...',
+    challenge: 'CR {{cr}}',
+    quantity: 'Quantity',
+    rowDetails: 'Details: {{name}}',
+    defeated: 'Defeated',
+    openStatblock: 'Open the stat block: {{name}}',
+    concentratingOn: 'Concentration: {{name}}',
+    hpHint: 'Enter a value or a change, such as -7 (damage) or +5 (healing).',
+    invalidHp:
+      'Enter a number of zero or more, or a change such as -7 or +5. A change needs known HP.',
     unnamed: 'Unnamed',
     init: 'Init',
     add: 'Add',
@@ -3090,7 +3363,7 @@ const en = {
       'Set modifiers and advantage, then roll. Advantage keeps the higher d20 and disadvantage the lower one. A roll replaces the current initiative.',
     rollOthers: 'Roll for NPCs and monsters ({{count}})',
     rollEveryone: 'Roll for everyone ({{count}})',
-    rolledCount: 'Rolled initiative for {{count}} participants.',
+    rolledCount: 'Rolled initiative for {{count}} {{count:participant|participants}}.',
     bonusFor: 'Initiative modifier for {{name}}',
     rollModeFor: 'Initiative roll for {{name}}',
     rollFor: 'Roll initiative for {{name}}',
@@ -3188,6 +3461,7 @@ const en = {
     inLairActions:
       'Uses the counts for a creature in its lair and adds a lair actions entry at initiative 20.',
     reminders: 'Reminders',
+    alertDropped: '{{name}} has 0 hit points, so concentration on {{spell}} has ended.',
     alertExpired: '{{effect}} on {{name}} has ended.',
     alertSave:
       'End of turn: {{name}} makes a saving throw against {{effect}} ({{save}}).',
@@ -3219,6 +3493,7 @@ const en = {
       bonus: 'Save bonus',
       bonusFor: 'Save bonus of {{name}}',
       result: 'Result',
+      rolled: 'Roll: {{total}}.',
       resultFor: 'Saving throw result of {{name}}',
       success: 'Success',
       failure: 'Failure',
@@ -3248,28 +3523,52 @@ const en = {
     initiative: 'Initiative',
     toolbar: 'Map tools',
     tool: 'Tool',
-    tools: { move: 'Move', measure: 'Measure', reveal: 'Reveal', cover: 'Cover' },
+    tools: {
+      move: 'Move',
+      measure: 'Measure',
+      reveal: 'Reveal',
+      cover: 'Cover',
+      scale: 'Set scale',
+    },
     hints: {
       move: 'Drag a token, or focus it and use the arrow keys.',
       measure: 'Drag from one space to another to measure the distance.',
       reveal: 'Drag over spaces to reveal them to the players.',
       cover: 'Drag over spaces to hide them under the fog again.',
     },
+    freeHints: {
+      move: 'Drag a token anywhere, or focus it and use the arrow keys. Hold Shift to move it a whole space.',
+      measure: 'Drag between two points to measure the distance.',
+      reveal: 'Drag over an area to reveal it to the players.',
+      cover: 'Drag over an area to hide it under the fog again.',
+      scale:
+        'Drag a line along the spaces drawn on the map. A longer line is more exact.',
+    },
     fog: 'Fog of war for players',
     revealAll: 'Reveal all',
     coverAll: 'Cover all',
     zoom: 'Space size',
     gridKind: 'Grid',
-    gridKinds: { square: 'Squares', hex: 'Hexes' },
+    gridKinds: { square: 'Squares', hex: 'Hexes', none: 'None' },
     gridKindSet: {
       square: 'The map uses squares.',
       hex: 'The map uses hexes.',
+      none: 'The map has no grid. Tokens can stand anywhere.',
     },
+    spaces: '{{count}} {{count:space|spaces}}',
+    scaleSpan: 'Line length',
+    scaleShort: 'The line is too short. Drag along at least one whole space.',
+    scaleSet: 'The map is {{columns}} spaces wide and {{rows}} high.',
+    scaleLimit:
+      'This scale is outside the limits of the map, so it is now {{columns}} spaces wide and {{rows}} high.',
+    scaleHint:
+      'Columns are the spaces across the map. More columns make the tokens smaller.',
     zoomValue: '{{size}} px',
     map: 'Battle map',
     scrollArea: 'Scrollable battle map',
     distance: 'Distance: {{feet}} ft ({{squares}} spaces)',
-    tokenLabel: '{{name}}, column {{x}}, row {{y}}',
+    distanceFree: 'Distance: {{feet}} ft',
+    tokenLabel: '{{name}}, column {{x}}, row {{y}}, {{initials}}',
     tokens: 'Tokens',
     fromInitiative: 'Add tokens from Initiative',
     addedFromInitiative: 'Tokens added from Initiative: {{count}}.',
@@ -3313,6 +3612,8 @@ const en = {
     image: 'Background image',
     imageHint:
       'The image is stretched over the grid and kept in this browser. Large images are scaled down.',
+    imageHintFree:
+      'The image keeps its proportions and stays in this browser. Large images are scaled down.',
     imageAdded: 'Background image added.',
     imageErrors: {
       type: 'Choose an image file.',
@@ -3392,10 +3693,11 @@ const en = {
     resultTitle: 'Time and cost',
     time: 'Time',
     cost: 'Cost',
-    days: '{{count}} days of 8 hours',
-    daysShort: '{{count}} days',
-    soloDays: '{{count}} days for one character',
+    days: '{{count}} {{count:day|days}} of 8 hours',
+    daysShort: '{{count}} {{count:day|days}}',
+    soloDays: '{{count}} {{count:day|days}} for one character',
     gp: '{{value}} GP',
+    coins: { gp: 'GP', sp: 'SP', cp: 'CP' },
     needPrice: 'Enter the purchase price to see the time and cost.',
     requirements: 'Requirements',
     require: {
@@ -3516,6 +3818,7 @@ const en = {
     useRecap: 'Use as player recap',
   },
   sessionLog: {
+    recorded: 'Recorded: {{time}}',
     sessionTitle: 'Session title',
     sessions: 'Sessions',
     newSession: 'New session',
@@ -3664,7 +3967,7 @@ const en = {
     emergencyError:
       'The backup could not be created. Copy or export the session text below.',
     deleteNamedSession:
-      'Delete session "{{name}}" with its notes, summary and {{count}} transcript fragments?',
+      'Delete session "{{name}}" with its notes, summary and {{count}} transcript {{count:fragment|fragments}}?',
     sessionDeleted: 'Session deleted.',
     cannotDeleteRecording:
       'Stop transcription and finish or discard pending audio before deleting its session.',
@@ -3688,7 +3991,7 @@ const en = {
     contextUntitled: 'Untitled collection',
     contextDelete: 'Delete collection',
     contextDeleteConfirm:
-      'Delete "{{name}}"? It will be removed from {{count}} linked sessions. Session notes and transcripts will remain.',
+      'Delete "{{name}}"? It will be removed from {{count}} linked {{count:session|sessions}}. Session notes and transcripts will remain.',
     contextDeleted: 'Context collection deleted.',
     contextAppend: 'Add a fact from this session',
     contextTarget: 'Collection to update',
@@ -3713,6 +4016,7 @@ const en = {
     noSessions: 'No saved sessions yet.',
   },
   encounter: {
+    useOwnParty: 'Use my characters',
     award: {
       open: 'Award XP to characters',
       title: 'Award experience points',
@@ -3721,7 +4025,7 @@ const en = {
       current: '{{xp}} XP now',
       submit: 'Award XP',
       noCharacters: 'There are no player characters yet. Create one in Characters first.',
-      done: 'Awarded {{xp}} XP to each of {{count}} characters.',
+      done: 'Awarded {{xp}} XP each to {{count}} {{count:character|characters}}.',
     },
     loot: {
       title: 'Loot for this encounter',
@@ -3775,7 +4079,7 @@ const en = {
     pageOf: 'Page {{page}} of {{pages}}',
     addCreature: 'Add',
     addCreatureNamed: '{{name}} - add to encounter',
-    removeCreature: 'Remove {{name}}',
+    removeCreature: 'Delete {{name}}',
     creatureAdded: 'Added {{name}} to the draft.',
     creatureRemoved: 'Removed {{name}} from the draft.',
     countLimit: 'This group already contains {{limit}} creatures.',
@@ -3799,7 +4103,6 @@ const en = {
     openNamed: 'Open {{name}}',
     duplicate: 'Duplicate',
     duplicateNamed: 'Duplicate {{name}}',
-    copySuffix: ' (copy)',
     duplicated: 'Created a copy in the library.',
     deleteNamed: 'Delete saved encounter {{name}}',
     confirmDeleteNamed: 'Delete the saved encounter "{{name}}"?',
@@ -3832,7 +4135,7 @@ const en = {
       horde: 'Horde',
     },
     generate: 'Generate encounter',
-    generateAdventures: 'Include named characters from adventures',
+    generateAllBooks: 'Include monsters from books other than the Monster Manual',
     generateHint:
       'Builds a whole encounter for the target difficulty from the monsters that match the search and habitat. Generate again for another version.',
     generateReplace: 'Replace the current monsters with a generated encounter?',
@@ -3852,9 +4155,9 @@ const en = {
       'Initiative data could not be loaded. Check that page before adding combatants.',
     transferConfirm: 'Add combatants ({{count}})',
     numberedCreature: '{{name}} {{n}}',
-    transferred: 'Added {{count}} combatants to Initiative.',
+    transferred: 'Added {{count}} {{count:combatant|combatants}} to Initiative.',
     transferUnsaved:
-      'Added {{count}} combatants in memory. The browser could not save them.',
+      'Added {{count}} {{count:combatant|combatants}} in memory. The browser could not save them.',
     openInitiative: 'Open Initiative',
     openForMonster: 'Find this creature in the encounter builder',
     title: 'Encounter Builder',
@@ -3943,7 +4246,7 @@ const en = {
     moveLater: 'Move later: {{name}}',
     dragTrack: 'Reorder: {{name}}',
     downloaded: 'Backup download started. Keep the file in a safe place.',
-    confirmTitle: 'Change the soundboard?',
+    confirmTitle: 'Are you sure?',
     removeTrackConfirm: 'Delete "{{name}}" from the soundboard?',
     removeCategoryConfirm:
       'Delete category "{{name}}"? Its tracks ({{count}}) will move to My tracks.',
@@ -4098,7 +4401,7 @@ const en = {
     },
     list: {
       empty: 'No bastions yet. A character gains a bastion at level 5.',
-      transfer: 'Backup and transfer',
+      transfer: 'Import and export',
       owner: '{{name}}, level {{level}}',
       level: 'Level {{level}}',
       summary: 'Special facilities: {{special}} of {{slots}}, turn {{turn}}',
@@ -4126,10 +4429,10 @@ const en = {
       addSpecialTitle: 'Add a special facility',
       addBasicTitle: 'Add a basic facility',
       add: 'Add',
-      slotsHelp:
-        'At level {{level}} the bastion has {{count}} special facilities. A character gains more at levels 9, 13, and 17.',
+      slotsHelp: 'At level {{level}} the bastion has {{count}} special facilities.',
+      slotsNext: 'More at levels: {{levels}}.',
       overLimit:
-        'The bastion has {{count}} special facilities more than its level allows. Remove one or raise the level.',
+        'The bastion has {{count}} special {{count:facility|facilities}} more than its level allows. Remove one or raise the level.',
       basicHelp:
         'Basic facilities have no game effects. The first two are free; adding or enlarging more costs money and time.',
       search: 'Search facilities',
@@ -4145,16 +4448,18 @@ const en = {
       kind: 'Facility',
       notes: 'Notes',
       notesPlaceholder: 'Hirelings, items in progress',
-      buildCost: 'Building it costs {{gold}} GP and takes {{days}} days.',
+      buildCost: 'Building it costs {{gold}} GP and takes {{days}} {{days:day|days}}.',
       enlarge: 'Enlarge',
       enlargeConfirm:
-        'Enlarge {{name}} to {{space}}? It costs {{gold}} GP and takes {{days}} days.',
+        'Enlarge {{name}} to {{space}}? It costs {{gold}} GP and takes {{days}} {{days:day|days}}.',
       removeLabel: 'Remove {{name}}',
       removeConfirm: 'Remove {{name}} from the bastion?',
       removed: 'Removed facility',
       unknown: 'Unknown facility',
     },
     turn: {
+      undo: 'Undo turn',
+      ended: 'Turn {{turn}} ended.',
       title: 'Bastion turn {{turn}}',
       help: 'A bastion turn usually happens every 7 days. Issue orders to special facilities, or give the whole bastion the Maintain order, which also rolls a bastion event.',
       maintain: 'Maintain order for the whole bastion',
@@ -4236,6 +4541,8 @@ const en = {
       'Restoring replaces every random table in this browser. Other Fumble data is kept.',
     emptyImport: 'I want to restore a backup with no random tables.',
     form: {
+      rowsShifted:
+        'The typed ranges overlap or leave gaps. Fumble puts the rows one after another, so some results will move.',
       createTitle: 'New random table',
       editTitle: 'Edit random table',
       create: 'Create table',
@@ -4255,7 +4562,7 @@ const en = {
     list: {
       empty: 'No random tables yet.',
       examples: 'Add example tables',
-      transfer: 'Backup and transfer',
+      transfer: 'Import and export',
       summary: 'Rows: {{count}}, {{dice}}',
       updated: 'updated {{date}}',
       rollLabel: 'Roll on {{name}}',
@@ -4264,10 +4571,11 @@ const en = {
       deleteConfirm: 'Delete the table {{name}}?',
       deleted: 'Deleted {{name}}.',
       restored: 'Table restored.',
-      copyName: '{{name}} (copy)',
       duplicated: 'Duplicated {{name}}.',
     },
     roll: {
+      broken:
+        'These parts do not work and stay as written: {{list}}. Check the dice or the table name.',
       title: 'Roll',
       count: 'Rolls',
       button: 'Roll {{dice}}',
@@ -4283,6 +4591,7 @@ const en = {
         'The rows cover {{from}}-{{to}}, but {{dice}} rolls {{min}}-{{max}}. Rolls outside the rows give no result.',
       text: 'Row {{range}}',
       weight: 'Weight of row {{range}}',
+      weightShort: 'Weight',
       up: 'Move row {{range}} up',
       down: 'Move row {{range}} down',
       remove: 'Remove row {{range}}',
@@ -4363,12 +4672,11 @@ const en = {
       dawnDone: 'Item charges restored for {{list}}.',
       dawnNothing: 'No item charges to restore.',
       open: 'Open characters',
-      name: 'Character',
       ac: 'AC',
       hp: 'HP',
-      perception: 'Passive Perception',
-      insight: 'Passive Insight',
-      investigation: 'Passive Investigation',
+      perception: 'passive Perception',
+      insight: 'Insight',
+      investigation: 'Investigation',
       dc: 'Spell DC',
     },
     dice: {
@@ -4393,6 +4701,8 @@ const en = {
       removeConfirm: 'Remove the tab {{name}} with all its panels?',
     },
     rules: {
+      collapseAll: 'Collapse all',
+      expandAll: 'Expand all',
       empty: 'No cheat sheets yet. Add ready rule summaries or your own below.',
       customize: 'Add and rename',
       panelTitle: 'Panel title',
@@ -4487,11 +4797,28 @@ const en = {
       offer: 'Offer',
       details: 'Details',
       price: 'Price',
+      buy: 'Buy',
+      buyNamed: 'Buy: {{name}}',
       stock: 'In stock',
       soldOut: 'Sold out',
       fewer: 'One fewer: {{name}}',
       more: 'One more: {{name}}',
       empty: 'Nothing in stock matches.',
+    },
+    buy: {
+      title: 'Buy: {{name}}',
+      buyer: 'Buyer',
+      treasury: 'Party treasury',
+      quantity: 'Quantity',
+      total: 'Total',
+      purse: 'Coins',
+      empty: 'none',
+      pay: 'Take the coins from the buyer',
+      short: 'The buyer does not have enough coins.',
+      confirm: 'Buy',
+      scroll: 'Spell Scroll ({{name}})',
+      done: 'Bought {{quantity}} x {{name}} for {{price}}: {{buyer}}.',
+      full: 'The treasury is full. Remove something first.',
     },
     groups: {
       magic: 'Magic items',
@@ -4522,6 +4849,14 @@ const en = {
       cards: 'Spell cards for these scrolls',
     },
     tavern: {
+      mealTiers: {
+        squalid: 'Squalid',
+        poor: 'Poor',
+        modest: 'Modest',
+        comfortable: 'Comfortable',
+        wealthy: 'Wealthy',
+        aristocratic: 'Aristocratic',
+      },
       lodging: '{{tier}} room',
       meal: '{{tier}} meals',
       tiers: {
@@ -4545,7 +4880,6 @@ const en = {
     list: {
       title: 'Saved shops',
       empty: 'No saved shops yet.',
-      open: 'Open {{name}}',
       delete: 'Delete {{name}}',
       deleteConfirm: 'Delete {{name}}?',
       deleted: 'Deleted {{name}}.',
@@ -4639,6 +4973,7 @@ const en = {
     },
   },
   sessionZero: {
+    unanswered: 'no answer',
     title: 'Session Zero',
     description:
       'Agree on what the campaign is about and what stays out of it. Mark your limits, collect answers from players, and keep table safety cards at hand.',
@@ -4697,6 +5032,7 @@ const en = {
       playerConflict: 'Conflict between player characters',
     },
     answers: {
+      left: 'Topics without an answer: {{count}}',
       title: 'Your answers',
       help: 'Rate each topic. Players fill this in on their own device and send it to the DM with a link; the DM adds them up below.',
       name: 'Your name',
@@ -4707,6 +5043,7 @@ const en = {
       shareHelp: 'Send your answers to the DM. The link carries only this form.',
     },
     group: {
+      unanswered: 'No answer from someone ({{count}})',
       title: 'Group answers',
       help: 'Your answers combined with every answer received by link. The strictest answer for each topic wins.',
       none: 'No player answers yet. Ask players to open this page, fill in their answers, and share them with you.',
@@ -4950,13 +5287,14 @@ const en = {
     },
   },
   treasury: {
+    quantity: 'Qty',
     title: 'Party Treasury',
     description:
       'Collect the party loot, split coins evenly, hand out items, and send each player a link with their share.',
     coins: 'Coins',
     items: 'Items ({{count}})',
     addFromCompendium: 'Add an item from the compendium...',
-    add: 'Add item',
+    add: 'Add an item by hand',
     empty:
       'No items in the treasury. Send loot here from the Loot Generator or the Encounter Builder, or add items yourself.',
     removed: '{{name}} removed from the treasury.',
@@ -4976,10 +5314,11 @@ const en = {
     confirm:
       'These shares are added to the characters in this browser and removed from the treasury:\n{{summary}}',
     distributed:
-      'Loot handed out to {{count}} characters. Send the links below to players who keep their own sheets.',
-    sentLive: 'Loot for {{count}} connected players was sent through the live session.',
+      'Loot handed out to {{count}} {{count:character|characters}}. Send the links below to players who keep their own sheets.',
+    sentLive:
+      'Loot for {{count}} connected {{count:player|players}} was sent through the live session.',
     liveFailed:
-      '{{count}} connected players could not be reached. Send them the loot link below.',
+      '{{count}} connected {{count:player|players}} could not be reached. Send them the loot link below.',
     packages: 'Loot links',
     packagesHint:
       'A player opens the link, picks their character, and the coins and items are added to their sheet. The data travels inside the link.',
@@ -4994,6 +5333,7 @@ const en = {
     open: 'Open the treasury',
   },
   share: {
+    editMonster: 'Open in the Monster Builder',
     title: 'Shared with you',
     description:
       'Someone sent you something from Fumble. Add it to the tools in this browser.',
@@ -5002,6 +5342,7 @@ const en = {
     untitled: 'Untitled',
     loading: 'Reading the link...',
     invalid: 'This link is broken or comes from a newer version of Fumble.',
+    loadError: 'The Compendium data this link needs could not be loaded.',
     home: 'Go to the home page',
     add: 'Add to my Fumble',
     addLoot: 'Add to the character',
@@ -5033,11 +5374,12 @@ const en = {
       campaign: 'Campaign',
     },
     summary: {
-      character: 'Level {{level}} {{details}}',
+      character: 'Level {{level}}, {{details}}',
       spellbook: 'Spells: {{count}}',
       plan: 'Planned levels: {{count}}',
       encounter: 'Creatures: {{count}}',
       table: 'Rows: {{count}}, rolled with {{dice}}',
+      tableLinked: 'with {{count}} linked {{count:table|tables}}',
       shop: 'Offers: {{count}}',
       dpr: 'Attacks: {{count}}',
       monster: 'Challenge Rating {{cr}}',
@@ -5056,6 +5398,7 @@ const en = {
       description:
         'Anyone with this link can open it in Fumble and add a copy to their own browser. The data travels inside the link and is not uploaded anywhere.',
       link: 'Link',
+      withNotes: 'Include notes and downtime',
       preparing: 'Preparing the link...',
       copy: 'Copy link',
       copied: 'The link was copied.',
@@ -5213,7 +5556,7 @@ const en = {
       speed: 'Speed',
       speedValue: '{{hourly}} miles per hour, {{daily}} miles per day',
       duration: 'Travel time',
-      durationValue: '{{hours}} hours over {{days}} days',
+      durationValue: '{{hours}} {{hours:hour|hours}} over {{days}} {{days:day|days}}',
       arrival: 'Calendar moves by',
       arrivalValue: '{{days}} d {{hours}} h {{minutes}} min',
       supplies: 'Supplies',
@@ -5297,7 +5640,6 @@ const en = {
     setups: {
       title: 'Setups',
       default: 'Setup {{n}}',
-      copyName: '{{name}} (copy)',
       name: 'Setup name',
       lucky: 'Reroll natural 1s on attack rolls (Halfling Luck)',
       add: 'New setup',
@@ -5350,7 +5692,7 @@ const en = {
     import: {
       title: 'Add from the Compendium',
       description:
-        'Add the attacks of a monster from the bestiary, or a weapon attack from your ability modifier and proficiency bonus. Recharge abilities count as used every round, so remove them to see the steady damage.',
+        'Add the attacks of a monster from the bestiary, or a weapon attack from your ability modifier and proficiency bonus. A monster gets its Multiattack or its strongest attack. Recharge abilities are added next to it, but a monster uses them instead of other attacks, so compare them by removing one or the other.',
       monsterTab: 'Monster attacks',
       weaponTab: 'Weapon',
       monsterSearch: 'Search monsters',
@@ -5486,7 +5828,8 @@ const en = {
     toInitiative: 'Add party to initiative',
     toEncounter: 'Use in encounter calculator',
     openInitiative: 'Open initiative',
-    added: 'Added {{count}} characters to initiative. Already there: {{skipped}}.',
+    added:
+      'Added {{count}} {{count:character|characters}} to initiative. Already there: {{skipped}}.',
     allTracked: 'Every character shown is already in initiative.',
     addFailed: 'Initiative could not be saved. Open the tracker to see why.',
     hpOf: 'Hit points of {{name}}',
@@ -5494,9 +5837,9 @@ const en = {
     down: 'Down: {{successes}} successes, {{failures}} failures',
     speed: 'Speed',
     spellDc: 'Spell DC',
-    perception: 'Perception',
-    insight: 'Insight',
-    investigation: 'Investigation',
+    perception: 'Passive Perception',
+    insight: 'Passive Insight',
+    investigation: 'Passive Investigation',
     languages: 'Languages: {{languages}}',
   },
   compare: {
@@ -5582,6 +5925,7 @@ const en = {
     },
   },
   npcStatblock: {
+    thrown: '{{reach}} ft. or range {{range}}',
     action: 'Make an NPC stat block',
     confirm:
       'The Monster Builder already holds {{current}}. Replace it with a stat block made from {{name}}?',
@@ -5681,15 +6025,17 @@ const en = {
         resistances: 'Cold; Poison',
         immunities: 'Necrotic',
         conditionImmunities: 'Charmed, Frightened',
-        senses: 'Darkvision 60 ft.; Passive Perception 14',
+        senses: 'Darkvision 60 ft.',
         languages: 'Common, Draconic',
       },
     },
     sections: {
+      markup:
+        'Text in braces, such as {@hit 7}, is a marker. In the stat block it reads:',
       traits: 'Traits',
       name: 'Name',
       text: 'Text',
-      hint: 'Separate paragraphs with an empty line. Dice such as 2d6 + 3 become rollable.',
+      hint: 'In the sections below, separate paragraphs with an empty line. Dice such as 2d6 + 3 can be rolled.',
       add: 'Add',
       empty: 'Nothing here yet.',
       untitled: 'Untitled',
@@ -5781,6 +6127,7 @@ const en = {
     add: 'Add spells',
     fromBook: 'Spellbook',
     addBook: 'Add spells from the spellbook',
+    emptyBook: 'This spellbook has no spells yet.',
     search: 'Search spells',
     noResults: 'No spells match this search.',
     addSpell: 'Add {{name}} ({{source}})',
@@ -5814,15 +6161,19 @@ const en = {
     title: 'Character Creator',
     description:
       'Build a D&D 2024 character step by step: class, background, species, ability scores, skills, equipment, and spells. Everything is calculated for you and saved in this browser.',
+    only2014:
+      'The creator builds characters with the 2024 rules only, also when your content is set to D&D 2014. For a 2014 character start with an empty sheet and pick the class there.',
     back: 'Characters',
     restart: 'Start over',
     restartConfirm: 'Start over? Every choice in this creator is cleared.',
     random: 'Random character',
-    randomConfirm:
-      'Replace your choices with a random character? Every choice in this creator is replaced.',
+    randomAny: 'Any class',
+    randomClass: 'Keep the class: {{name}}',
+    randomConfirm: 'Replace your choices in this creator with a random character?',
     blank: 'Blank sheet instead',
     stepsLabel: 'Creator steps',
     stepOpen: 'choices left: {{count}}',
+    stepWaiting: 'choose a class first',
     stepDone: 'complete',
     previous: 'Back',
     next: 'Next',
@@ -5831,6 +6182,9 @@ const en = {
     chosen: '{{count}} of {{max}} chosen',
     noMatches: 'Nothing matches this search.',
     more: "Show options from books other than the Player's Handbook",
+    group: '{{name}} ({{count}})',
+    groupChosen: 'chosen: {{count}}',
+    optionDetail: 'Description',
     about: 'About {{name}}',
     steps: {
       class: 'Class',
@@ -5957,12 +6311,14 @@ const en = {
       style: 'Fighting Style',
       masteries: 'Weapon Mastery',
       masteryFeature: 'Weapon Mastery',
+      skill: 'Extra class skill',
       expertise: 'Expertise',
       invocations: 'Eldritch Invocations',
       metamagic: 'Metamagic',
     },
     choices: {
       spellAbility: 'Spellcasting ability for these spells',
+      spellAbilityFor: 'Spellcasting ability: {{name}}',
       speciesCantrip: 'Cantrip from your species',
       tool: 'Tool proficiency: {{kind}}',
       extraFeat: 'Second feat',
@@ -6027,6 +6383,9 @@ const en = {
         'Pick your class skills, starting equipment from your class and background, and languages.',
       noClass: 'Choose a class to see its skills and equipment.',
       classSkills: '{{name}} skills',
+      classTools: '{{name}} tool proficiencies',
+      classTool: 'The tool you chose for your class',
+      anyKind: '{{kind}} of your choice',
       alreadyProficient: 'Already proficient',
       backgroundSkills: 'From your background: {{skills}}.',
       classEquipment: '{{name}} starting equipment',
@@ -6056,7 +6415,10 @@ const en = {
       featSpell: '{{name}} level 1 spell',
       alsoKnown: 'You also know these spells from your species and feats: {{spells}}.',
       anyList: 'Any class',
+      arcanum: 'Mystic Arcanum: level {{level}} spell',
+      arcanumSource: 'Mystic Arcanum',
       bookSpells: 'Other spells in your spellbook',
+      schoolSpells: 'Free spells of your school ({{school}})',
     },
     details: {
       description: 'Name your character and check the summary.',
@@ -6109,7 +6471,10 @@ const en = {
       backgroundChoices: 'Choices from your background',
       equipmentChoices: 'Equipment choices',
       features: 'Class feature choices',
+      classTools: 'Class tool proficiencies',
+      arcana: 'Mystic Arcanum spells',
       bookSpells: 'Spells in your spellbook',
+      schoolSpells: 'Free spells of your school',
       name: 'A name',
     },
   },
@@ -6145,6 +6510,7 @@ const en = {
     noLevels: 'No levels yet.',
     nextClass: 'Class for the next level',
     addLevel: 'Add level {{level}}',
+    fillLevels: 'Fill up to level {{level}}',
     removeLevel: 'Remove the last level',
     importScope:
       'Restoring replaces every level plan in this browser. Other Fumble data is kept.',
@@ -6162,14 +6528,13 @@ const en = {
     },
     list: {
       empty: 'No level plans yet. Create one to map out a character.',
-      transfer: 'Backup and transfer',
+      transfer: 'Import and export',
       updated: 'updated {{date}}',
       duplicateLabel: 'Duplicate {{name}}',
       deleteLabel: 'Delete {{name}}',
       deleteConfirm: 'Delete the plan {{name}}?',
       deleted: 'Deleted {{name}}.',
       restored: 'Plan restored.',
-      copyName: '{{name}} (copy)',
       duplicated: 'Duplicated {{name}}.',
     },
     summary: {
@@ -6441,7 +6806,6 @@ const en = {
       updated: 'Updated {{date}}',
       duplicateLabel: 'Duplicate {{name}}',
       deleteLabel: 'Delete {{name}}',
-      copyName: '{{name}} (copy)',
       deleteConfirm: 'Delete the spellbook {{name}}?',
       deleted: 'Spellbook {{name}} deleted.',
       restored: 'Spellbook restored.',
@@ -6534,6 +6898,7 @@ const en = {
       adjustTotal: 'From the table {{base}}, total {{total}}',
       adjusted: '{{label}} ({{bonus}})',
       reset: 'Reset changes',
+      linked: 'Used slots are shared with the character sheet: {{name}}.',
       shared:
         'Slots of all spellcasting classes come from the Multiclass Spellcaster table.',
     },
@@ -6565,6 +6930,7 @@ const en = {
       hide: 'Hide {{name}}',
       prepare: 'Prepared: {{name}}',
       prepared: 'Prepared',
+      prepareAction: 'Prepare',
       remove: 'Remove {{name}}',
     },
     classList: {
@@ -6722,9 +7088,10 @@ const en = {
     breadcrumb: 'Breadcrumb',
     sourcePage: 'p. {{page}}',
     traits: 'Traits',
-    higherLevels: 'At Higher Levels',
   },
   wiki: {
+    includesMap: 'Includes a hex map of Chult',
+    intro: 'Places, people, and events the players already know. Pick a campaign.',
     mapDraftPublished: 'Showing the published map. There are no local changes.',
     mapDraftLeaveTitle: 'Leave an unsaved map draft?',
     mapDraftStay: 'Stay on this page',
@@ -6735,7 +7102,7 @@ const en = {
     allCategories: 'All categories',
     general: 'General',
     resetCategory: 'Reset category',
-    resultCount: '{{count}} results, showing {{from}}-{{to}}',
+    resultCount: '{{count}} {{count:result|results}}, showing {{from}}-{{to}}',
     noResults: 'No pages match. Change the search or category.',
     pagination: 'Campaign page catalog pagination',
     previous: 'Previous',
@@ -6759,7 +7126,9 @@ const en = {
     mapHexNumber: 'Hex number',
     mapGoToHex: 'Focus hex',
     mapKeyboardHint:
-      'Use the zoom buttons or mouse wheel to zoom. At base zoom, swipe to scroll the page. When zoomed, drag the map or focus it and use the arrow keys. In the editor, arrows move between hexes; Enter or Space toggles the focused hex.',
+      'Use the zoom buttons or mouse wheel to zoom. At base zoom, swipe to scroll the page. When zoomed, drag the map or focus it and use the arrow keys.',
+    mapEditorKeyboardHint:
+      'In the editor, arrows move between hexes; Enter or Space toggles the focused hex.',
     mapImageError: 'The map image could not be loaded. Try again.',
     loading: 'Loading wiki...',
     emptyPage: 'Nothing here',
@@ -6769,7 +7138,6 @@ const en = {
     allPages: 'All pages',
     backToCampaigns: 'All campaigns',
     backToCampaign: 'Back to campaign',
-    chooseCampaign: 'Choose a campaign',
     breadcrumbs: 'Wiki breadcrumbs',
     campaignNoPages: 'This campaign does not have any published wiki pages yet.',
     noCampaigns: 'No campaigns are available yet.',
@@ -6811,6 +7179,7 @@ const en = {
     },
   },
   homebrew: {
+    allLanguages: 'All languages',
     personalDescription:
       'Create, translate, and manage entries stored in this browser. They appear in the Compendium with the HB label.',
     restoreScope:
@@ -7192,7 +7561,7 @@ const en = {
     featuresLabel: 'Features (blank line starts a new paragraph; supports {@tag} markup)',
     createSubclass: 'Create subclass',
     yourEntries: 'Your entries',
-    showingEntries: '{{visible}} of {{total}}',
+    showingEntries: 'Entries: {{visible}} of {{total}}',
     searchEntries: 'Search entries...',
     filterCategory: 'Filter by category',
     filterTranslation: 'Filter by translation status',
@@ -7228,7 +7597,7 @@ const en = {
     subtitlePlaceholder: 'e.g. Rare weapon (requires attunement)',
     descriptionPlaceholder:
       'You deal an extra {@damage 1d6} radiant damage on a hit.\n\n' +
-      'While attuned, you have the {@condition Blessed} condition.',
+      'While attuned, you have the {@condition Invisible} condition in dim light.',
     adjustArtwork: 'Adjust artwork',
     subclassNamePlaceholder: 'e.g. Oath of the Rift',
     sourcePlaceholder: 'e.g. Homebrew',
@@ -7270,7 +7639,7 @@ const en = {
     fumbleVisibilityCategories: 'Content types',
     searchFumble: 'Search',
     allFumbleCategories: 'All Fumble content',
-    fumbleShowing: '{{count}} of {{total}}',
+    fumbleShowing: 'Entries: {{count}} of {{total}}',
     noFumbleMatches: 'No Fumble entries match this search.',
     fumbleCampaignFilter: 'Campaign',
     allFumbleCampaigns: 'All campaigns',
@@ -7309,7 +7678,7 @@ const en = {
   install: {
     title: 'Install Fumble',
     description:
-      'Install Fumble as an app on your phone, tablet, or computer. It opens in its own window with its own icon, starts faster, and works offline once you download the data on Data backup. Your data stays the same, in this browser.',
+      'Install Fumble as an app on your phone, tablet, or computer. It opens in its own window with its own icon, starts faster, and its tools work offline. Download monsters and books on Data backup. Your data stays the same, in this browser.',
     button: 'Install app',
     installed: 'Fumble is installed on this device.',
     manual:
@@ -7541,12 +7910,17 @@ const en = {
       },
       cta: {
         title: 'Ready to build?',
-        body: 'The character creator walks through the same seven steps and fills in the sheet for you.',
+        body: 'The character creator walks through the same decisions, adds a step for class feature choices, and fills in the sheet for you.',
         creator: 'Open the character creator',
         premades: 'Start from a premade character',
       },
     },
     premades: {
+      gold: '{{gold}} GP',
+      equipment: 'Equipment',
+      feat: 'Origin feat:',
+      hitPoints: 'Hit points',
+      combat: 'In combat',
       title: 'Premade D&D 2024 characters for level 1',
       description:
         'Twelve ready level 1 characters for the D&D 2024 rules, one for every class, built from the free SRD 5.2. Open one in the character creator and play right away.',
@@ -7649,7 +8023,7 @@ const en = {
           concept:
             'An orc veteran who has seen many battles and walked away from all of them. Ruk is tough, reliable, and good with every weapon.',
           forWho: 'you are new to the game and want a strong, simple character.',
-          tips: 'Great Weapon Fighting is your Fighting Style: reroll 1s and 2s on greatsword damage.\nUse Second Wind as a bonus action to heal when you get low.\nEvery weapon you master has a mastery effect: use it on every hit.\nAdrenaline Rush lets you Dash as a bonus action and gives temporary hit points.',
+          tips: 'Great Weapon Fighting is your Fighting Style: every 1 or 2 on a greatsword damage die counts as a 3.\nUse Second Wind as a bonus action to heal when you get low.\nEvery weapon you master has a mastery effect: use it on every hit.\nAdrenaline Rush lets you Dash as a bonus action and gives temporary hit points.',
           seoDescription:
             'A ready level 1 orc fighter for D&D 2024 with ability scores, skills, equipment, and tips. Open it in the character creator and play.',
         },
@@ -7740,7 +8114,6 @@ const en = {
     stop: 'Stop using',
     edit: 'Edit',
     copy: 'Copy as my own',
-    copyName: '{{name}} (copy)',
     browse: 'Browse its content',
     remove: 'Delete',
     removeNamed: 'Delete {{name}}',
@@ -7750,6 +8123,8 @@ const en = {
     created: 'Campaign created and in use.',
     limit: 'You can keep up to {{count}} campaigns. Delete one to add another.',
     untitled: 'Untitled campaign',
+    blockShort: 'Block',
+    unblockShort: 'Unblock',
     block: 'Block in {{name}}',
     unblock: 'Unblock in {{name}}',
     noMulticlass: 'Multiclassing is off in {{name}}.',
@@ -7826,7 +8201,7 @@ const en = {
       creator: {
         name: 'the character creator',
         intro:
-          'The character creator walks you through a D&D 2024 character in seven steps and turns the result into a ready character sheet. It runs in your browser, needs no account, and keeps your draft until you create the character.',
+          'The character creator walks you through a D&D 2024 character in eight steps and turns the result into a ready character sheet. It runs in your browser, needs no account, and keeps your draft until you create the character.',
         step1:
           'Pick a class, then a background and a species. Long lists have a search field, and each card shows one line of facts so you can compare options quickly.',
         step2:
@@ -8074,6 +8449,106 @@ const en = {
         q3: 'Can I link a session log entry?',
         a3: 'Yes. Past dates can link or create a session log entry and use it as the player recap.',
       },
+      sessionLog: {
+        name: 'Session Log',
+        intro:
+          'The Session Log keeps the notes, transcript, and summary of every session in one entry, linked to a campaign and a date.',
+        step1: 'Create a session and give it a title, a date, and a campaign.',
+        step2:
+          'Write notes during the game, or start transcription and let Fumble write down what is said.',
+        step3:
+          'Add a summary after the game, or copy a ready prompt with the transcript to the AI of your choice.',
+        step4:
+          'Export the session as text or Markdown, or use it as the recap in the Session Schedule.',
+        q1: 'Is the audio saved?',
+        a1: 'No. Fumble keeps only the text. Audio files are not stored or sent to a Fumble server.',
+        q2: 'Can I find something from an older session?',
+        a2: 'Yes. Search looks through titles, notes, transcripts, and summaries, and you can limit the list to one campaign.',
+        q3: 'Do I have to use transcription?',
+        a3: 'No. Notes and summaries work without a microphone.',
+      },
+      party: {
+        name: 'Party Overview',
+        intro:
+          'The Party Overview shows Armor Class, hit points, passive scores, spell save DC, languages, and conditions of all player characters at once.',
+        step1: 'Create or import the player characters in Characters.',
+        step2:
+          'Open the Party Overview before or during the game to compare the whole party.',
+        step3:
+          'Start a Live Session to see the current sheets of players who play on their own devices.',
+        step4:
+          'Send the party to Initiative, or use its size and level in the Encounter Builder.',
+        q1: 'Why is a character missing?',
+        a1: 'Characters marked as belonging to the DM are left out. Change this on the character sheet.',
+        q2: 'Are the values live?',
+        a2: 'Yes. They follow the character sheets in this browser and the sheets of players connected to your Live Session.',
+        q3: 'Which passive scores are shown?',
+        a3: 'Passive Perception, Insight, and Investigation, with proficiency and bonuses from the sheet.',
+      },
+      soundboard: {
+        name: 'Soundboard',
+        intro:
+          'The Soundboard plays music and sound effects from YouTube during the game, sorted into categories such as combat, taverns, and travel.',
+        step1: 'Pick a category or search for a track, then start it.',
+        step2: 'Mark the tracks you use most as favorites.',
+        step3: 'Add your own YouTube links and put them in your own categories.',
+        step4: 'Add short sound effects and play them over the music.',
+        q1: 'Does it work offline?',
+        a1: 'No. Tracks play from YouTube, so they need an internet connection.',
+        q2: 'Can I change the ready list?',
+        a2: 'Yes. You can rename, move, and remove tracks, and restore the default list at any time.',
+        q3: 'Are my tracks in the backup?',
+        a3: 'Yes. The list, categories, favorites, and effects are part of the full data backup.',
+      },
+      homebrew: {
+        name: 'My Homebrew',
+        intro:
+          'My Homebrew stores your own spells, items, monsters, species, feats, backgrounds, classes, and subclasses, and adds them to the Compendium.',
+        step1: 'Choose what you want to add and fill in the form.',
+        step2: 'Add an English or Polish translation if you play in both languages.',
+        step3:
+          'Find the entry in the Compendium, marked HB, and use it on character sheets and in other tools.',
+        step4: 'Export the library as a file to keep a copy or give it to someone else.',
+        q1: 'Can I import homebrew from other sites?',
+        a1: 'Yes. Paste or choose a homebrew JSON file made for 5etools, or a file exported from Fumble.',
+        q2: 'Who can see my entries?',
+        a2: 'Only you. They stay in this browser until you export or share them.',
+        q3: 'How do I make a monster?',
+        a3: 'Use the Monster Builder. It saves the finished stat block here.',
+      },
+      data: {
+        name: 'Data and Backup',
+        intro:
+          'This page exports, restores, and moves everything you keep in Fumble: characters, campaigns, notes, images, and settings.',
+        step1: 'Download a full backup and keep the file outside this browser.',
+        step2:
+          'On another device, choose that file, check what it contains, and restore it.',
+        step3: 'Connect Google Drive if you want the copy kept in your own account.',
+        step4: 'Use the list of tools to save or restore only one of them.',
+        q1: 'Where is my data?',
+        a1: 'In this browser on this device. Clearing site data removes it, so keep a backup.',
+        q2: 'What does restoring do?',
+        a2: 'A full backup replaces the current data of every tool it contains. Fumble shows a summary and asks before it changes anything.',
+        q3: 'Are images included?',
+        a3: 'Yes. Portraits, battle maps, and homebrew artwork are part of the full backup.',
+      },
+      characters: {
+        name: 'Characters',
+        intro:
+          'Characters holds your D&D 2024 and 2014 character sheets, with hit points, attacks, spells, equipment, and rolls ready for play.',
+        step1:
+          'Create a character step by step, start from a ready one, or open an empty sheet.',
+        step2: 'Use the sheet during the game: tap a skill, save, or attack to roll it.',
+        step3:
+          'Record damage, rests, spell slots, and conditions, and level up when the party advances.',
+        step4: 'Print the sheet as a PDF, share it as a link, or export it as a file.',
+        q1: 'Can I move a character from D&D Beyond?',
+        a1: 'Yes. Open Data and Backup and follow the D&D Beyond import steps.',
+        q2: 'Can I use the sheet on a phone?',
+        a2: 'Yes. The sheet works on phones, and shortcuts at the top lead to combat, spells, and equipment.',
+        q3: 'How do I keep several characters in order?',
+        a3: 'Use search, folders, and tags in the list.',
+      },
       npcs: {
         name: 'the NPC tracker',
         intro:
@@ -8155,8 +8630,8 @@ const en = {
           'Move tokens by dragging or with the arrow keys, and measure distances with the Measure tool.',
         step4:
           'Turn on fog of war, reveal areas as the party explores, and open the player view on a second screen.',
-        q1: 'Does it support hexes?',
-        a1: 'Yes. Choose Hexes in the Grid select. Distances then count hexes instead of squares.',
+        q1: 'Can I use hexes, or a map that already has a grid?',
+        a1: 'Yes. Choose Hexes in the Grid select, or None for a map with its own grid. Without a grid tokens stand anywhere, and Set scale matches their size and the distances to the spaces drawn on the map.',
         q2: 'What do players see?',
         a2: 'The player view shows revealed areas, visible tokens, the round, and whose turn it is. Hidden tokens and fog stay hidden.',
         q3: 'Is the map linked to initiative?',
@@ -8222,7 +8697,7 @@ const en = {
         step2: 'Set the party level, the surroundings, and the price level.',
         step3: 'Generate the shop. Item and scroll names link to the Compendium.',
         step4:
-          'Adjust stock counts as the party buys, and save the shop to use it again.',
+          'Press Buy next to an item to take the coins from a character or the treasury and add the item. Save the shop to use it again.',
         q1: 'How are magic item prices set?',
         a1: 'By rarity, using the D&D 2024 values, halved for consumables.',
         q2: 'Can I keep a shop between sessions?',

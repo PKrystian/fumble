@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { followStoredChanges, fumbleStorage } from '@/features/storage/safeStorage';
+import { mergeStored, protectedStorage } from '@/features/storage/keptData';
+import { followStoredChanges } from '@/features/storage/safeStorage';
 import {
   DEFAULT_LIFE_OPTIONS,
   isLifeOptions,
@@ -49,10 +50,9 @@ export const useBackstoryStore = create<BackstoryState>()(
     {
       name: BACKSTORY_KEY,
       version: BACKSTORY_VERSION,
-      storage: fumbleStorage,
+      storage: protectedStorage(BACKSTORY_VERSION),
       partialize: ({ options, result }) => ({ options, result }),
-      merge: (persisted, current) =>
-        isBackstoryData(persisted) ? { ...current, ...persisted } : current,
+      merge: mergeStored(BACKSTORY_KEY, isBackstoryData),
     },
   ),
 );

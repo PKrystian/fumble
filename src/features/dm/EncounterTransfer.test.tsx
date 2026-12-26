@@ -47,6 +47,7 @@ it('transfers only selected groups and identifies fallback stats', () => {
   expect(onTransfer).toHaveBeenCalledWith(2, true);
   expect(useInitiativeStore.getState().combatants).toMatchObject([
     {
+      monsterId: 'manual',
       name: 'Manual creature 1',
       initiative: null,
       ac: null,

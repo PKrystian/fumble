@@ -14,8 +14,8 @@ vi.mock('@/features/compendium/ReferenceLink', () => ({
   }) => <a href={`/compendium/${category}/${slug}/`}>{label}</a>,
 }));
 
-import { fumbleHomebrewItems } from './fumbleHomebrew';
-import type { FumbleHomebrewItem } from './fumbleHomebrew';
+import { fumbleHomebrewItems } from './fumbleContent';
+import type { FumbleHomebrewItem } from './fumbleIndex';
 import { FumbleDetail } from './FumbleDetail';
 
 describe('FumbleDetail', () => {
@@ -56,7 +56,7 @@ describe('FumbleDetail', () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText('Wskazówka dla GM: Uraza wiedźmy')).toBeInTheDocument();
+    expect(screen.getByText('Wskazówka dla MG: Uraza wiedźmy')).toBeInTheDocument();
     expect(view.container.querySelector('aside')).toHaveTextContent(
       'Czasami istota wykroczy przeciwko wiedźmie',
     );
@@ -121,7 +121,7 @@ describe('FumbleDetail', () => {
     const item = fumbleHomebrewItems('pl').find((entry) => entry.id === 'crafting')!;
 
     render(
-      <MemoryRouter>
+      <MemoryRouter initialEntries={['/pl/homebrew/']}>
         <FumbleDetail item={item} />
       </MemoryRouter>,
     );

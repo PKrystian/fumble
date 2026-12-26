@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 import { Layers, RotateCcw } from 'lucide-react';
 import { imageUrl } from '@/data/compendium/images';
-import { sourceAbbrev } from '@/data/compendium/sources';
+import { sourceAbbrev, sourceName } from '@/data/compendium/sources';
 import { applyContentMode } from '@/features/compendium/contentFilter';
 import { EntryRenderer } from '@/features/compendium/EntryRenderer';
 import { Panel } from '@/features/character/fields';
@@ -10,6 +10,7 @@ import { useLightbox } from '@/features/ui/lightboxStore';
 import { Button, Select } from '@/features/ui/primitives';
 import { useUrlSearchState } from '@/features/ui/useUrlSearchState';
 import { Link } from '@/i18n/path';
+import type { Locale } from '@/i18n/locales';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
 import { DataStatusNotice } from './DataStatus';
@@ -80,7 +81,7 @@ function DeckTool({
   decks: PlayableDeck[];
   onChoose: (id: string) => void;
 }) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const selectId = useId();
   const state = useDeckStore((store) => deckState(store, deck.id));
   const draw = useDeckStore((store) => store.draw);
@@ -105,7 +106,7 @@ function DeckTool({
           >
             {decks.map((item) => (
               <option key={item.id} value={item.id}>
-                {item.name} ({sourceAbbrev(item.source)})
+                {item.name} ({deckSource(item.source, locale)})
               </option>
             ))}
           </Select>
@@ -170,6 +171,11 @@ function DeckTool({
       )}
     </div>
   );
+}
+
+function deckSource(source: string, locale: Locale): string {
+  const short = sourceAbbrev(source);
+  return short.length > 8 ? sourceName(source, locale) : short;
 }
 
 export function DeckDrawPage() {

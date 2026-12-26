@@ -12,7 +12,7 @@ import {
 describe('book data localization', () => {
   it('localizes indexed storylines on the Polish route', () => {
     expect(localizedBookStoryline('Tales from the Yawning Portal', 'pl')).toBe(
-      'Opowieści z Ziewającego Portalu',
+      'Opowieści z Yawning Portal',
     );
     expect(localizedBookStoryline('Tales from the Yawning Portal', 'en')).toBe(
       'Tales from the Yawning Portal',

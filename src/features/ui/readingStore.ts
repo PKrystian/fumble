@@ -54,6 +54,8 @@ export function applyReading({ font, size, spacing }: ReadingSettings): void {
   else root.dataset.font = font;
   if (spacing === 'normal') delete root.dataset.spacing;
   else root.dataset.spacing = spacing;
+  if (size < 125) delete root.dataset.size;
+  else root.dataset.size = String(size);
   root.style.fontSize = size === 100 ? '' : `${size}%`;
 }
 

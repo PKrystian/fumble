@@ -388,6 +388,43 @@ describe('compendium detail renderers', () => {
     view.unmount();
   });
 
+  it('links loot items, translates coins, and hides raw codes', () => {
+    const table = (row: Record<string, unknown>) => ({
+      option: 'Hoard',
+      diceExpression: 'd100',
+      table: [{ min: 1, max: 100, ...row }],
+    });
+    const view = show(
+      <SourceDataDetail
+        entry={
+          {
+            id: 'loot',
+            name: 'Loot',
+            source: 'XDMG',
+            srd: false,
+            collection: 'loot',
+            data: {
+              name: 'Loot',
+              source: 'XDMG',
+              seeAlsoCreature: ['beholder|xmm'],
+              tableValue: table({
+                coins: { cp: '4d6*100', pp: '1d6*10' },
+                choose: { fromItems: ['Manual of Clay Golems|XDMG'] },
+              }),
+            },
+            entries: [],
+          } as unknown as Parameters<typeof SourceDataDetail>[0]['entry']
+        }
+      />,
+    );
+    expect(view.container).not.toHaveTextContent('|XDMG');
+    expect(view.container).not.toHaveTextContent('|xmm');
+    expect(view.container).toHaveTextContent('4d6 x 100 cp, 1d6 x 10 pp');
+    expect(view.getByText('Manual of Clay Golems')).toBeVisible();
+    expect(view.getByText('beholder')).toBeVisible();
+    view.unmount();
+  });
+
   it('renders the supported source data value shapes', () => {
     const view = show(
       <SourceDataDetail
@@ -510,6 +547,63 @@ describe('compendium detail renderers', () => {
       />,
     );
     expect(typeTableView.getByText('I')).toBeVisible();
+  });
+
+  it('shows armor limits, two-handed damage, and what a magic item changes', () => {
+    const base = {
+      id: 'x',
+      name: 'Thing',
+      source: 'XPHB',
+      srd: false,
+      type: 'Medium Armor',
+      rarity: '',
+      attunement: '',
+      weight: '',
+      value: '',
+      damage: '',
+      ac: '15',
+      properties: '',
+      range: '',
+      entries: [],
+    };
+    const armor = show(
+      <ItemDetail
+        item={{
+          ...base,
+          strength: 13,
+          stealth: true,
+          bonuses: { ac: 1, save: 2, spellDc: -1 },
+          saveAbility: 'wis',
+          abilityBonuses: [
+            { ability: 'str', value: 21, set: true },
+            { ability: 'con', value: 2 },
+          ],
+        }}
+      />,
+    );
+    for (const text of [
+      '15 + Dexterity modifier (up to 2)',
+      '13',
+      'Disadvantage',
+      '+1 Armor Class, +2 Wisdom saving throws, -1 spell save DC, Strength 21, +2 Constitution',
+    ])
+      expect(screen.getByText(text)).toBeInTheDocument();
+    armor.unmount();
+    show(
+      <ItemDetail
+        item={{
+          ...base,
+          type: 'Light Armor',
+          ac: '11',
+          damage: '1d8 slashing',
+          versatile: '1d10',
+          charges: { max: 5, reset: 'dawn', regain: '2' },
+        }}
+      />,
+    );
+    expect(screen.getByText('11 + Dexterity modifier')).toBeInTheDocument();
+    expect(screen.getByText(/with two hands 1d10/)).toBeInTheDocument();
+    expect(screen.getByText(/5, regains 2 /)).toBeInTheDocument();
   });
 
   it('shows homebrew item bonuses and charges', () => {
@@ -970,7 +1064,7 @@ describe('compendium detail renderers', () => {
         }}
       />,
     );
-    expect(screen.getAllByText('-')).toHaveLength(2);
+    expect(screen.getAllByText('-')).toHaveLength(1);
   });
 
   it('adds subclass table columns and stacks the progression when it does not fit', () => {
@@ -1265,5 +1359,39 @@ describe('compendium detail renderers', () => {
     expect(polishComparison).toHaveTextContent('Alchemik');
     expect(polishComparison).toHaveTextContent('Wsparcie i użyteczność');
     polishView.unmount();
+  });
+
+  it('shows starting equipment and multiclassing of a class', () => {
+    const cls = {
+      ...base,
+      hitDie: 'd8',
+      primaryAbility: 'Charisma',
+      savingThrows: 'Charisma',
+      features: [],
+      subclasses: [],
+      table: { headers: [], rows: [] },
+      multiclassRequirement: 'Charisma 13',
+    };
+    const view = show(
+      <ClassDetail
+        cls={
+          {
+            ...cls,
+            startingEquipment: ['Choose A or B.'],
+            multiclassProficiencies: 'Light armor',
+          } as never
+        }
+      />,
+    );
+    expect(screen.getByRole('region', { name: 'Starting equipment' })).toHaveTextContent(
+      'Choose A or B.',
+    );
+    expect(screen.getByRole('region', { name: 'Multiclassing' })).toHaveTextContent(
+      /Charisma 13.*Light armor/,
+    );
+    view.unmount();
+    show(<ClassDetail cls={cls as never} />);
+    expect(screen.queryByRole('region', { name: 'Starting equipment' })).toBeNull();
+    expect(screen.getByRole('region', { name: 'Multiclassing' })).toBeVisible();
   });
 });

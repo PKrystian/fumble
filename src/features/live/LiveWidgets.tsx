@@ -24,8 +24,6 @@ import {
   useLivePlayer,
 } from './playerStore';
 
-const STACK =
-  'fixed bottom-4 left-4 right-4 z-[80] flex flex-col gap-2 md:left-auto md:w-full md:max-w-md print:hidden';
 const TOAST =
   'flex flex-wrap items-center justify-between gap-3 rounded-lg border border-arcane-500/60 bg-ink-900 p-3 text-sm text-ink-100 shadow-xl';
 
@@ -63,7 +61,7 @@ export function LiveNotices() {
   }, []);
   if (!loot && !unread && !change && !campaign) return null;
   return (
-    <div className={STACK}>
+    <>
       {campaign && (
         <div role="status" className={TOAST}>
           <span className="flex min-w-0 flex-1 items-start gap-2">
@@ -155,6 +153,6 @@ export function LiveNotices() {
           </Button>
         </div>
       )}
-    </div>
+    </>
   );
 }

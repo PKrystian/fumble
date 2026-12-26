@@ -1,3 +1,6 @@
+import { ruleSubtitle } from './ruleSubtitle';
+import { diceText, proseDice } from '@/features/dice/diceText';
+import { BONUS_KEYS, formatModifier, parseArmorType } from '@/features/character/model';
 import { DetailPresentation } from '@/features/ui/detailPresentationContext';
 import { DetailArtwork, DetailBadges } from '@/features/ui/detailPresentation';
 import { MetadataList } from '@/features/ui/MetadataList';
@@ -53,6 +56,7 @@ import {
   useEffect,
   useMemo,
   useState,
+  useId,
 } from 'react';
 import { useParams } from 'react-router-dom';
 import { CheckSquare, RotateCcw, Shuffle, Tag } from 'lucide-react';
@@ -77,10 +81,10 @@ import { useLocale, useNavigate } from '@/i18n/pathUtils';
 import { useT } from '@/i18n/useT';
 import { useUrlSearchState } from '@/features/ui/useUrlSearchState';
 import { OriginalName } from '@/features/ui/OriginalName';
-import { agreeSize } from './creatureMeta';
+import { agreeRarity, agreeSize, sizedType } from './creatureMeta';
 import { EntryRenderer } from './EntryRenderer';
 import { localizeFormula } from './formula';
-import { parseMarkup } from './markup';
+import { nameEnd, parseMarkup } from './markup';
 import { ReferenceLink } from './ReferenceLink';
 import { findSubclassByRouteKey, subclassRouteKey } from './subclassRoute';
 import { itemRarityLabel, itemTypeLabel, spellSchoolLabel } from './filterValues';
@@ -213,7 +217,7 @@ function LanguageLinks({ text }: { text: string }) {
   const [langsPart, ...rest] = localizedText.split(';');
   const special = rest.join(';').trim();
   const langs = langsPart!
-    .split(',')
+    .split(/,(?!\d)/)
     .map((s) => s.trim())
     .filter(Boolean);
   return (
@@ -373,6 +377,14 @@ const SOURCE_FIELD_KEYS: Record<string, string> = {
   sp: 'compendium.sourceData.fields.sp',
   tier: 'compendium.sourceData.fields.tier',
   typeAltChoose: 'compendium.sourceData.fields.typeAltChoose',
+  choose: 'compendium.sourceData.fields.choose',
+  ep: 'compendium.sourceData.fields.ep',
+  fromGeneric: 'compendium.sourceData.fields.fromGeneric',
+  fromGroup: 'compendium.sourceData.fields.fromGroup',
+  fromItems: 'compendium.sourceData.fields.fromItems',
+  fromMatching: 'compendium.sourceData.fields.fromMatching',
+  spellLevel: 'compendium.sourceData.fields.spellLevel',
+  typeTable: 'compendium.sourceData.fields.typeTable',
   unit: 'compendium.sourceData.fields.unit',
   width: 'compendium.sourceData.fields.width',
 };
@@ -427,7 +439,8 @@ function sourceTableCaption(value: JsonObject, t: SourceTranslator): string | un
 }
 
 function formatSourceCell(value: JsonValue, key: string, t: SourceTranslator): string {
-  if (typeof value === 'string') return value;
+  if (typeof value === 'string')
+    return key === 'amount' ? value.replaceAll('*', ' x ') : value;
   if (typeof value === 'number' || typeof value === 'boolean') return String(value);
   if (value === null) return '-';
   if (key === 'cost' && isJsonObject(value)) {
@@ -435,12 +448,24 @@ function formatSourceCell(value: JsonValue, key: string, t: SourceTranslator): s
     const max = typeof value.max === 'number' ? value.max : null;
     if (min != null && max != null) return min === max ? String(min) : `${min}-${max}`;
   }
+  if (key === 'fromItems' || key === 'fromGeneric')
+    return (value as string[]).map((item) => `{@item ${item}}`).join(', ');
+  if (key === 'choose' && isJsonObject(value))
+    return Object.entries(value)
+      .map(
+        ([field, child]) =>
+          `${sourceFieldLabel(field, t)}: ${formatSourceCell(child, field, t)}`,
+      )
+      .join(', ');
   if (Array.isArray(value)) {
     return value.map((item) => formatSourceCell(item, key, t)).join(', ');
   }
   if (key === 'coins') {
     return Object.entries(value)
-      .map(([currency, amount]) => `${formatSourceCell(amount, currency, t)} ${currency}`)
+      .map(
+        ([currency, amount]) =>
+          `${formatSourceCell(amount, 'amount', t)} ${t(`treasury.short.${currency}`)}`,
+      )
       .join(', ');
   }
   if (key === 'gems' || key === 'artObjects') {
@@ -450,7 +475,9 @@ function formatSourceCell(value: JsonValue, key: string, t: SourceTranslator): s
       key === 'gems'
         ? t('compendium.sourceData.gemstones')
         : t('compendium.sourceData.artObjects');
-    return [amount, unit, type ? `(${type} gp)` : ''].filter(Boolean).join(' ');
+    return [amount, unit, type ? `(${type} ${t('treasury.short.gp')})` : '']
+      .filter(Boolean)
+      .join(' ');
   }
   if (key === 'magicItems') {
     return Object.entries(value)
@@ -482,6 +509,11 @@ function sourceTableNode(
       if (key !== 'min' && key !== 'max') fieldNames.add(key);
     }
   }
+  const mergesChoice = fieldNames.has('item') && fieldNames.delete('choose');
+  const cell = (row: JsonObject, field: string) =>
+    field === 'item' && mergesChoice && row.item === undefined
+      ? formatSourceCell(row.choose ?? null, 'choose', t)
+      : formatSourceCell(row[field] ?? null, field, t);
   const fields = [...fieldNames].sort((a, b) => {
     const order = ['result', 'item', 'coins', 'gems', 'artObjects', 'magicItems'];
     return (
@@ -500,7 +532,7 @@ function sourceTableNode(
     ],
     rows: records.map((row) => [
       sourceRange(row),
-      ...fields.map((field) => formatSourceCell(row[field] ?? null, field, t)),
+      ...fields.map((field) => cell(row, field)),
     ]),
   };
 }
@@ -599,12 +631,20 @@ function SourceTables({ tables }: { tables: (JsonObject & { table: JsonValue[] }
   );
 }
 
+const REFERENCE_FIELDS: Record<string, string> = {
+  seeAlsoCreature: 'creature',
+  seeAlsoItem: 'item',
+};
+
 function SourceDataValue({ value, fieldKey }: { value: JsonValue; fieldKey?: string }) {
   const { locale, t } = useT();
   if (typeof value === 'string') {
-    const label = ['type', 'level', 'order', 'patternType'].includes(fieldKey ?? '')
-      ? dataValueLabel(value, fieldKey!, locale)
-      : value;
+    const tag = REFERENCE_FIELDS[fieldKey ?? ''];
+    const label = tag
+      ? `{@${tag} ${value}}`
+      : ['type', 'level', 'order', 'patternType'].includes(fieldKey ?? '')
+        ? dataValueLabel(value, fieldKey!, locale)
+        : value.replace(/(?<=\d)\*(?=\d)/g, ' x ');
     return <p className="leading-relaxed text-ink-200">{parseMarkup(label, locale)}</p>;
   }
   if (typeof value === 'number' || typeof value === 'boolean') {
@@ -677,13 +717,16 @@ function SourceDataValue({ value, fieldKey }: { value: JsonValue; fieldKey?: str
     const cost = value.cost ? formatSourceCell(value.cost, 'cost', t) : '';
     return (
       <section className="flex flex-col gap-2 rounded-lg border border-ink-800 bg-ink-950/40 p-3">
-        <h4 className="font-display text-lg font-semibold text-ink-50">
+        <h2 className="font-display text-lg font-semibold text-ink-50">
           {parseMarkup(value.name, locale)}
           {cost && (
             <span className="ml-2 text-sm font-normal text-ember-400">({cost})</span>
           )}
-        </h4>
-        <EntryRenderer entries={value.entries as unknown as EntryNode[]} />
+        </h2>
+        <EntryRenderer
+          entries={value.entries as unknown as EntryNode[]}
+          headingLevel={3}
+        />
       </section>
     );
   }
@@ -712,10 +755,12 @@ function referenceParts(value: string): { name: string; source?: string } {
 }
 
 function ItemVariantData({ variant }: { variant: JsonObject }) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const baseItems = variantBaseItems(variant);
-  const namePrefix = variantInheritedString(variant, 'namePrefix') ?? '';
-  const nameSuffix = variantInheritedString(variant, 'nameSuffix') ?? '';
+  const affix = (field: 'namePrefix' | 'nameSuffix') =>
+    locale === 'en' ? (variantInheritedString(variant, field) ?? '') : '';
+  const namePrefix = affix('namePrefix');
+  const nameSuffix = affix('nameSuffix');
   const lootTables = variantInheritedStrings(variant, 'lootTables');
   const classFeatures = variantInheritedStrings(variant, 'classFeatures');
 
@@ -851,7 +896,7 @@ export function SpellDetail({ spell }: { spell: SpellEntry }) {
       </header>
       <DetailArtwork />
 
-      <dl className="grid grid-cols-2 gap-3 rounded-lg border border-ink-700 bg-ink-900 p-4 sm:grid-cols-4">
+      <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(8rem,100%),1fr))] gap-3 rounded-lg border border-ink-700 bg-ink-900 p-4">
         <MetaCell
           label={t('compendium.detail.castingTime')}
           value={
@@ -877,9 +922,9 @@ export function SpellDetail({ spell }: { spell: SpellEntry }) {
         {spell.entriesHigherLevel && <EntryRenderer entries={spell.entriesHigherLevel} />}
       </div>
 
-      {(spell.classes?.length || spell.subclasses?.length) && (
+      {Boolean(spell.classes?.length || spell.subclasses?.length) && (
         <div className="flex flex-col gap-2 border-t border-ink-700 pt-4 text-sm">
-          {spell.classes?.length && (
+          {spell.classes && spell.classes.length > 0 && (
             <MetaRow
               label={t('compendium.filters.labels.class')}
               value={
@@ -892,7 +937,7 @@ export function SpellDetail({ spell }: { spell: SpellEntry }) {
               }
             />
           )}
-          {spell.subclasses?.length && (
+          {spell.subclasses && spell.subclasses.length > 0 && (
             <MetaRow
               label={t('compendium.filters.labels.subclass')}
               value={
@@ -1019,13 +1064,7 @@ export function RuleDetail({ rule, subtitle }: { rule: RuleEntry; subtitle?: str
       <DetailHeader
         title={rule.name}
         original={rule.englishName}
-        subtitle={
-          subtitle ??
-          t('compendium.detail.ruleType', {
-            type:
-              localizeCompendiumValue(rule.ruleType, locale, 'ruleType') ?? rule.ruleType,
-          })
-        }
+        subtitle={subtitle ?? ruleSubtitle(rule.ruleType, t, locale)}
       />
       <div className="flex flex-col gap-3">
         <EntryRenderer entries={rule.entries} />
@@ -1154,12 +1193,33 @@ export function BoonDetail({ boon }: { boon: BoonEntry }) {
 type Translate = (key: string, vars?: Record<string, string | number>) => string;
 
 function itemBonusText(item: ItemEntry, t: Translate): string {
-  return (['ac', 'attack', 'damage', 'save'] as const)
-    .filter((key) => item.bonuses?.[key])
-    .map((key) =>
-      t(`compendium.detail.bonusValues.${key}`, { value: item.bonuses![key]! }),
-    )
-    .join(', ');
+  return [
+    ...BONUS_KEYS.filter((key) => item.bonuses?.[key]).map((key) => {
+      const value = formatModifier(item.bonuses![key]!);
+      return key === 'save' && item.saveAbility
+        ? t('compendium.detail.bonusValues.abilitySave', {
+            value,
+            ability: t(`character.sheet.abilities.${item.saveAbility}`),
+          })
+        : t(`compendium.detail.bonusValues.${key}`, { value });
+    }),
+    ...(item.abilityBonuses ?? []).map(({ ability, value, set }) =>
+      t(`compendium.detail.bonusValues.${set ? 'abilitySet' : 'abilityAdd'}`, {
+        value: set ? value : formatModifier(value),
+        ability: t(`character.sheet.abilities.${ability}`),
+      }),
+    ),
+  ].join(', ');
+}
+
+function itemArmorText(item: ItemEntry, t: Translate): string {
+  if (!item.ac) return '';
+  const type = parseArmorType(item.type);
+  if (type === 'light')
+    return t('compendium.detail.armorValues.light', { value: item.ac });
+  if (type === 'medium')
+    return t('compendium.detail.armorValues.medium', { value: item.ac });
+  return item.ac;
 }
 
 function itemChargesText(item: ItemEntry, t: Translate): string {
@@ -1170,7 +1230,9 @@ function itemChargesText(item: ItemEntry, t: Translate): string {
   return charges.regain
     ? t('compendium.detail.chargesRegain', {
         count: charges.max,
-        regain: `{@dice ${charges.regain}}`,
+        regain: charges.regain.includes('d')
+          ? `{@dice ${charges.regain}}`
+          : charges.regain,
         reset,
       })
     : t('compendium.detail.chargesReturn', { count: charges.max, reset });
@@ -1185,9 +1247,10 @@ export function ItemDetail({
 }) {
   const { t } = useT();
   const locale = useLocale();
+  const typeLabel = itemTypeLabel(item.type, locale);
   const itemSubtitle = [
-    itemTypeLabel(item.type, locale),
-    itemRarityLabel(item.rarity, locale),
+    typeLabel,
+    agreeRarity(itemRarityLabel(item.rarity, locale), typeLabel),
   ]
     .filter(Boolean)
     .join(', ');
@@ -1207,9 +1270,32 @@ export function ItemDetail({
       <MetadataList>
         <MetaRow
           label={t('compendium.detail.damage')}
-          value={localizeCompendiumValue(item.damage, locale, 'damage') ?? item.damage}
+          value={[
+            diceText(
+              localizeCompendiumValue(item.damage, locale, 'damage') ?? item.damage,
+              locale,
+            ),
+            item.versatile
+              ? t('compendium.detail.twoHandedDamage', {
+                  damage: diceText(item.versatile, locale),
+                })
+              : '',
+          ]
+            .filter(Boolean)
+            .join(', ')}
         />
-        <MetaRow label={t('compendium.detail.armorClass')} value={item.ac} />
+        <MetaRow
+          label={t('compendium.detail.armorClass')}
+          value={itemArmorText(item, t)}
+        />
+        <MetaRow
+          label={t('compendium.detail.requiredStrength')}
+          value={item.strength ? String(item.strength) : ''}
+        />
+        <MetaRow
+          label={t('character.sheet.skillNames.stealth')}
+          value={item.stealth ? t('dice.modeDisadvantage') : ''}
+        />
         <MetaRow
           label={t('compendium.detail.properties')}
           value={
@@ -1357,7 +1443,9 @@ function ProgressionTable({
                           <dt className="text-ink-400">
                             {parseMarkup(item.header, locale)}:
                           </dt>
-                          <dd className="tabular-nums text-ink-100">{item.value}</dd>
+                          <dd className="tabular-nums text-ink-100">
+                            {diceText(item.value, locale)}
+                          </dd>
                         </div>
                       ))}
                       {slots.length > 0 && (
@@ -1438,7 +1526,7 @@ function ProgressionTable({
                         key={`${sub.key}-${header}`}
                         className={index === 0 ? 'border-l border-ink-700' : ''}
                       >
-                        {sub.table.rows[rowIndex]![index]}
+                        {diceText(sub.table.rows[rowIndex]![index], locale)}
                       </td>
                     )),
                   )}
@@ -1572,6 +1660,42 @@ function SubclassImage({ subclass }: { subclass: ClassSubclass }) {
     <HomebrewArtwork src={subclass.image}>{render}</HomebrewArtwork>
   ) : (
     render(imageUrl(subclass.image))
+  );
+}
+
+function ClassStart({ cls }: { cls: ClassEntry }) {
+  const { t } = useT();
+  const equipmentId = useId();
+  const multiclassId = useId();
+  return (
+    <>
+      {cls.startingEquipment && (
+        <section className="flex flex-col gap-2" aria-labelledby={equipmentId}>
+          <h2 id={equipmentId} className="text-ember-400 section-title">
+            {t('compendium.classDetail.startingEquipment')}
+          </h2>
+          <EntryRenderer entries={cls.startingEquipment} />
+        </section>
+      )}
+      {cls.multiclassRequirement && (
+        <section className="flex flex-col gap-2" aria-labelledby={multiclassId}>
+          <h2 id={multiclassId} className="text-ember-400 section-title">
+            {t('compendium.classDetail.multiclassing')}
+          </h2>
+          <MetaRow
+            label={t('compendium.classDetail.multiclassRequirement')}
+            value={cls.multiclassRequirement}
+          />
+          <MetaRow
+            label={t('compendium.classDetail.multiclassProficiencies')}
+            value={
+              cls.multiclassProficiencies ??
+              t('compendium.classDetail.multiclassNoProficiencies')
+            }
+          />
+        </section>
+      )}
+    </>
   );
 }
 
@@ -1807,11 +1931,14 @@ export function ClassDetail({
           </p>
         </section>
       )}
-      <dl className="grid grid-cols-2 gap-3 rounded-lg border border-ink-700 bg-ink-900 p-4 sm:grid-cols-3">
-        <MetaCell label={t('compendium.classDetail.hitDie')} value={cls.hitDie} />
+      <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(8rem,100%),1fr))] gap-3 rounded-lg border border-ink-700 bg-ink-900 p-4">
+        <MetaCell
+          label={t('compendium.classDetail.hitDie')}
+          value={diceText(cls.hitDie, locale)}
+        />
         <MetaCell
           label={t('compendium.classDetail.primaryAbility')}
-          value={cls.primaryAbility || '-'}
+          value={cls.primaryAbility}
         />
         <MetaCell
           label={t('compendium.classDetail.savingThrows')}
@@ -1824,6 +1951,7 @@ export function ClassDetail({
           value={cls.proficiencies}
         />
       )}
+      <ClassStart cls={cls} />
 
       <ProgressionTable
         table={cls.table}
@@ -1885,28 +2013,26 @@ export function ClassDetail({
                 iconOnly
                 variant={allSelected ? 'primary' : 'secondary'}
               >
-                <CheckSquare size={15} />
+                <CheckSquare size={16} />
               </Button>
               <Button
                 type="button"
                 onClick={pickRandom}
                 disabled={searchedSubclasses.length === 0}
                 aria-label={t('compendium.classDetail.pickRandomLabel')}
-                variant="ghost"
                 size="sm"
                 iconOnly
               >
-                <Shuffle size={15} />
+                <Shuffle size={16} />
               </Button>
               <Button
                 type="button"
                 onClick={() => syncSelection([])}
                 aria-label={t('compendium.classDetail.resetSelectionLabel')}
-                variant="ghost"
                 size="sm"
                 iconOnly
               >
-                <RotateCcw size={15} />
+                <RotateCcw size={16} />
               </Button>
               <Button
                 type="button"
@@ -1917,7 +2043,7 @@ export function ClassDetail({
                 iconOnly
                 variant={showSourceLabels ? 'primary' : 'secondary'}
               >
-                <Tag size={15} />
+                <Tag size={16} />
               </Button>
             </div>
           </div>
@@ -1977,7 +2103,7 @@ export function ClassDetail({
                   {feature.sub}
                 </span>
               )}
-              {feature.name}
+              {proseDice(feature.name, locale)}
             </h3>
             <PrivateArtwork.Provider value={privateArt || Boolean(feature.privateArt)}>
               {feature.subclass && (
@@ -2022,7 +2148,8 @@ function SectionGroup({
         <div key={`${section.name}-${index}`} className="text-ink-200">
           {section.name && (
             <span className="font-semibold text-ink-50">
-              {parseMarkup(section.name, locale)}.{' '}
+              {parseMarkup(section.name, locale)}
+              {nameEnd(section.name)}{' '}
             </span>
           )}
           <EntryRenderer entries={section.entries} />
@@ -2242,7 +2369,8 @@ export function MonsterDetail({ monster }: { monster: MonsterEntry }) {
             <div key={`${section.name}-${index}`} className="text-ink-200">
               {section.name && (
                 <span className="font-semibold text-ink-50">
-                  {parseMarkup(section.name, locale)}.{' '}
+                  {parseMarkup(section.name, locale)}
+                  {nameEnd(section.name)}{' '}
                 </span>
               )}
               <EntryRenderer entries={section.entries} />
@@ -2485,12 +2613,10 @@ export function ObjectDetail({ object }: { object: ObjectEntry }) {
       <DetailHeader
         title={object.name}
         original={object.englishName}
-        subtitle={[
+        subtitle={sizedType(
           localizeCompendiumValue(object.size, locale, 'objectSize'),
           localizeCompendiumValue(object.objectType, locale, 'objectType'),
-        ]
-          .filter(Boolean)
-          .join(' ')}
+        )}
       />
       <div className="statblock flex flex-col gap-3 rounded-lg border border-ink-700 bg-ink-900 p-4">
         <MetadataList>
@@ -2529,12 +2655,10 @@ export function VehicleDetail({ vehicle }: { vehicle: VehicleEntry }) {
       <DetailHeader
         title={vehicle.name}
         original={vehicle.englishName}
-        subtitle={[
+        subtitle={sizedType(
           localizeCompendiumValue(vehicle.size, locale, 'objectSize'),
           localizeCompendiumValue(vehicle.vehicleType, locale, 'vehicleType'),
-        ]
-          .filter(Boolean)
-          .join(' ')}
+        )}
       />
       <div className="flex flex-col gap-1 rounded-lg border border-ink-700 bg-ink-900 p-4">
         <MetaRow label={t('compendium.detail.dimensions')} value={vehicle.dimensions} />

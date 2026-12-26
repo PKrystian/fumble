@@ -28,8 +28,8 @@
         ["Przedmiot", "Jedna darmowa interakcja, np. otwarcie drzwi lub dobycie broni."],
         ["Reakcja", "Jedna na rundę, odzyskiwana na początku twojej tury."],
         [
-          "Komórki zaklęć",
-          "W jednej turze możesz zużyć tylko jedną komórkę zaklęcia na rzucenie zaklęcia."
+          "Miejsca zaklęć",
+          "W jednej turze możesz zużyć tylko jedno miejsce zaklęcia na rzucenie zaklęcia."
         ]
       ]
     },
@@ -54,7 +54,7 @@
         ],
         [
           "Ukrycie",
-          "Test Zręczności (Skradanie się) ST 15, gdy jesteś silnie zasłonięty lub za osłoną i poza polem widzenia; ukryty jesteś niewidzialny."
+          "Test Zręczności (Skradanie się) ST 15, gdy jesteś silnie zasłonięty albo za osłoną trzy czwarte lub całkowitą i poza polem widzenia wrogów; ukryty jesteś niewidzialny."
         ],
         ["Wpływ", "Test Charyzmy lub Mądrości, by nakłonić niezdecydowanego stwora."],
         [
@@ -64,11 +64,11 @@
         ["Gotowość", "Wybierz wyzwalacz oraz akcję lub ruch; wykonasz je jako reakcję."],
         [
           "Przeszukanie",
-          "Test Mądrości: Wnikliwość, Medycyna, Percepcja lub Przetrwanie."
+          "Test Mądrości: Intuicja, Medycyna, Percepcja lub Sztuka przetrwania."
         ],
         [
           "Nauka",
-          "Test Inteligencji: Wiedza tajemna, Historia, Dochodzenie, Natura lub Religia."
+          "Test Inteligencji: Wiedza tajemna, Historia, Śledztwo, Przyroda lub Religia."
         ],
         ["Wykorzystanie", "Użycie przedmiotu, który wymaga akcji."]
       ]
@@ -97,11 +97,11 @@
       "rows": [
         [
           "Atak bez broni",
-          "Atak z modyfikatorem Siły i premią z biegłości; 1 + modyfikator Siły obrażeń obuchowych."
+          "Atak z modyfikatorem Siły i premią biegłości; 1 + modyfikator Siły obrażeń obuchowych."
         ],
         [
           "Chwyt",
-          "Cel wykonuje rzut obronny na Siłę lub Zręczność (sam wybiera) ST 8 + modyfikator Siły + premia z biegłości albo jest chwycony. Wymaga wolnej ręki; cel najwyżej o jeden rozmiar większy."
+          "Cel wykonuje rzut obronny na Siłę lub Zręczność (sam wybiera) ST 8 + modyfikator Siły + premia biegłości albo jest chwycony. Wymaga wolnej ręki; cel najwyżej o jeden rozmiar większy."
         ],
         [
           "Pchnięcie",
@@ -160,7 +160,7 @@
         ],
         ["Stabilizacja", "Akcja: test Mądrości (Medycyna) ST 10 albo dowolne leczenie."],
         [
-          "Ogłuszenie",
+          "Pozbawienie przytomności",
           "Atak wręcz, który zbiłby stwora do 0, może zostawić go z 1 PW i nieprzytomnego."
         ]
       ]
@@ -189,7 +189,7 @@
       "rows": [
         [
           "Szybkie",
-          "4 mile na godzinę, 30 mil dziennie. Utrudnienie do testów Mądrości (Percepcja lub Przetrwanie)."
+          "4 mile na godzinę, 30 mil dziennie. Utrudnienie do testów Mądrości (Percepcja lub Sztuka przetrwania) i Zręczności (Skradanie się)."
         ],
         [
           "Normalne",
@@ -197,7 +197,7 @@
         ],
         [
           "Wolne",
-          "2 mile na godzinę, 18 mil dziennie. Przewaga do testów Mądrości (Percepcja lub Przetrwanie)."
+          "2 mile na godzinę, 18 mil dziennie. Przewaga do testów Mądrości (Percepcja lub Sztuka przetrwania)."
         ]
       ]
     },
@@ -273,7 +273,7 @@
           "Kruchy lub wytrzymały: malutki 2 lub 5, mały 3 lub 10, średni 4 lub 18, duży 5 lub 27."
         ]
       ],
-      "text": ["Przedmioty są odporne na obrażenia od trucizny i psychiczne."]
+      "text": ["Przedmioty są niewrażliwe na obrażenia od trucizny i psychiczne."]
     },
     {
       "id": "influence",
@@ -288,7 +288,7 @@
         ],
         [
           "Testy",
-          "Oszustwo, Zastraszanie, Występy lub Perswazja; Obchodzenie się ze zwierzętami dla bestii."
+          "Oszustwo, Zastraszanie, Występy lub Perswazja; Opieka nad zwierzętami dla bestii."
         ],
         [
           "Nastawienie",

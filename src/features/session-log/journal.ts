@@ -82,15 +82,17 @@ export function formatSessionExport(
     includeContext: boolean;
     markdown: boolean;
     labels: ExportLabels;
+    formatDate?: (date: string) => string;
   },
 ): string {
   const { scope, includeContext, markdown, labels } = options;
   const heading = (title: string, level: number) =>
     markdown ? `${'#'.repeat(level)} ${title}` : title;
+  const date = session.sessionDate ?? sessionDateValue(session.createdAt);
   const lines = [heading(session.title.trim() || labels.untitled, 1)];
   for (const [label, value] of [
     [labels.campaign, session.campaign],
-    [labels.date, session.sessionDate ?? sessionDateValue(session.createdAt)],
+    [labels.date, date && (options.formatDate?.(date) ?? date)],
     [labels.number, session.number],
   ])
     if (value?.trim()) lines.push(`${label}: ${value.trim()}`);

@@ -1,3 +1,4 @@
+import { sourceRank } from '@/data/compendium/sources';
 import type { Flavor, ShopCatalog, ShopItem, ShopSpell } from './catalog';
 import {
   LINE_LIMIT,
@@ -207,7 +208,7 @@ function variance(rng: Rng): number {
   return 0.9 + rng() * 0.2;
 }
 
-function rarityRank(rarity: string): number {
+export function rarityRank(rarity: string): number {
   return RARITIES.indexOf(rarity as Rarity);
 }
 
@@ -218,6 +219,33 @@ export function magicPrice(item: ShopItem): number {
 
 function themed(text: string, theme: Theme): boolean {
   return THEME_WORDS[theme].some((word) => text.includes(word));
+}
+
+export function isPoison(item: Pick<ShopItem, 'id' | 'englishName' | 'text'>): boolean {
+  return (
+    /poison/i.test(item.englishName) ||
+    (/subjected to/i.test(item.text) && /poison/i.test(item.text))
+  );
+}
+
+function printingKey(item: ShopItem): string {
+  return item.englishName
+    .replace(/\s*\(.*\)$/, '')
+    .toLowerCase()
+    .replace(/^(?:crossbow bolt|blowgun needle)(?=s?$)/, (name) => name.split(' ')[1]!)
+    .replace(/s$/, '');
+}
+
+export function uniquePrintings(items: ShopItem[]): ShopItem[] {
+  const newest = new Map<string, number>();
+  const mundane = (item: ShopItem) => !item.rarity;
+  for (const item of items.filter(mundane)) {
+    const key = printingKey(item);
+    newest.set(key, Math.max(newest.get(key) ?? 0, sourceRank(item.source)));
+  }
+  return items.filter(
+    (item) => !mundane(item) || sourceRank(item.source) === newest.get(printingKey(item)),
+  );
 }
 
 function itemLine(
@@ -411,7 +439,9 @@ export function generateShop(
   const rng = options.rng ?? Math.random;
   const size = SETTLEMENTS.indexOf(settings.settlement);
   const kind = flavor.kinds[settings.kind];
-  const keeper = `${pick(flavor.keepers.first, rng)} ${pick(flavor.keepers.last, rng)}`;
+  const gender = rng() < 0.5 ? 'm' : 'f';
+  const keeper = `${pick(flavor.keepers.first[gender], rng)} ${pick(flavor.keepers.last, rng)}`;
+  const trait = pick(flavor.traits, rng);
   const name = pick(kind.patterns, rng)
     .replace('{sign}', pick(flavor.signs, rng))
     .replace('{word}', kind.word)
@@ -419,7 +449,7 @@ export function generateShop(
   const description = [pick(kind.descriptions, rng), flavor.themes[settings.theme]]
     .filter(Boolean)
     .join(' ');
-  const items = catalog.items;
+  const items = uniquePrintings(catalog.items);
   const byId = new Map(items.map((item) => [item.id, item]));
   let lines: StockLine[];
   if (settings.kind === 'magic') {
@@ -434,13 +464,7 @@ export function generateShop(
   } else if (settings.kind === 'scrolls') {
     lines = scrollLines(catalog.spells, settings, rng);
   } else if (settings.kind === 'alchemist') {
-    const seen = new Set<string>();
-    const basics = ALCHEMY.flatMap((id) => byId.get(id) ?? []).filter((item) => {
-      const key = item.englishName.replace(/\s*\(.*\)$/, '').toLowerCase();
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
+    const basics = ALCHEMY.flatMap((id) => byId.get(id) ?? []);
     lines = [
       ...basics.map((item) =>
         itemLine(
@@ -484,7 +508,13 @@ export function generateShop(
       );
   } else if (settings.kind === 'general') {
     lines = mundaneLines(
-      items.filter((item) => GENERAL.has(item.type) && !item.rarity && item.value > 0),
+      items.filter(
+        (item) =>
+          GENERAL.has(item.type) &&
+          !item.rarity &&
+          item.value > 0 &&
+          !(isPoison(item) && settings.theme !== 'shady'),
+      ),
       settings,
       COUNTS.share[size]!,
       COUNTS.general[size]!,
@@ -509,7 +539,7 @@ export function generateShop(
     id: options.id,
     name,
     keeper,
-    trait: pick(flavor.traits, rng),
+    trait: typeof trait === 'string' ? trait : trait[gender],
     description,
     settings,
     lines: lines.slice(0, LINE_LIMIT),

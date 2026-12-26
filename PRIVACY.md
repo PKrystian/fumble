@@ -11,7 +11,8 @@ hosting infrastructure.
 
 Characters, layouts, initiative state, session notes, homebrew entries, soundboard
 configuration, display preferences, and language preferences are stored in browser
-localStorage. Character images and imported content may also be stored as encoded data.
+localStorage. Images, such as character portraits, battle maps, and homebrew artwork, are
+stored in the browser's IndexedDB.
 
 This data is tied to the browser profile and site origin. Clearing site data, using private
 browsing, changing origin, or reinstalling the browser can remove it. Fumble cannot recover

@@ -1,6 +1,9 @@
 import { SKILLS } from '@/features/character/model';
 import { POLISH_SKILL_NAMES } from '@/data/compendium/localizeValue';
 import { canonicalSpellSchool } from '@/features/compendium/filterValues';
+import { markupToPlainText } from '@/features/compendium/plainText';
+import { SECTION_KINDS, type MonsterDraft } from '@/features/monsters/model';
+import type { Locale } from '@/i18n/locales';
 
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
 
@@ -32,6 +35,34 @@ export function paragraphs(text: string): string {
     .filter(Boolean)
     .map((part) => `<p>${escapeHtml(part).replaceAll('\n', '<br />')}</p>`)
     .join('');
+}
+
+export function plainDraft(draft: MonsterDraft, locale: Locale): MonsterDraft {
+  const text = (value: string) =>
+    markupToPlainText(value, locale)
+      .replace(/[^\S\n]{2,}/g, ' ')
+      .trim();
+  return {
+    ...draft,
+    acNote: text(draft.acNote),
+    skills: text(draft.skills),
+    senses: text(draft.senses),
+    languages: text(draft.languages),
+    resistances: text(draft.resistances),
+    immunities: text(draft.immunities),
+    vulnerabilities: text(draft.vulnerabilities),
+    conditionImmunities: text(draft.conditionImmunities),
+    sections: Object.fromEntries(
+      SECTION_KINDS.map((kind) => [
+        kind,
+        draft.sections[kind].map((section) => ({
+          ...section,
+          name: text(section.name),
+          text: text(section.text),
+        })),
+      ]),
+    ) as MonsterDraft['sections'],
+  };
 }
 
 export function modifier(score: number): number {

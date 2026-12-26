@@ -5,7 +5,7 @@ import { useFullscreen } from '@/features/ui/useFullscreen';
 import { Link } from '@/i18n/path';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
-import { sortCombatants, type Combatant } from './model';
+import { nextUp, sortCombatants, type Combatant } from './model';
 import {
   healthStatus,
   usePlayerScreenOptions,
@@ -74,12 +74,7 @@ export function InitiativePlayerScreen() {
   const activeIndex = sorted.findIndex((row) => row.id === turnId);
   const current =
     activeIndex >= 0 && !sorted[activeIndex]!.hidden ? sorted[activeIndex] : null;
-  const upNext =
-    activeIndex >= 0
-      ? [...sorted.slice(activeIndex + 1), ...sorted.slice(0, activeIndex)].find(
-          (row) => !row.hidden,
-        )
-      : undefined;
+  const upNext = nextUp(sorted, turnId);
   const name = (row: Combatant) => row.name.trim() || t('initiative.unnamed');
 
   return (
@@ -135,12 +130,12 @@ export function InitiativePlayerScreen() {
             </p>
             {current && (
               <p
-                className={`font-display font-bold text-arcane-200 [overflow-wrap:anywhere] ${big ? 'text-7xl' : 'text-4xl sm:text-5xl'}`}
+                className={`font-display font-bold text-arcane-200 [overflow-wrap:anywhere] ${big ? 'text-7xl' : 'text-[length:min(2.25rem,9vw)] sm:text-5xl'}`}
               >
                 {t('initiative.screen.now', { name: name(current) })}
               </p>
             )}
-            {upNext && upNext !== current && (
+            {upNext && (
               <p
                 className={`text-ink-300 [overflow-wrap:anywhere] ${big ? 'text-3xl' : 'text-xl'}`}
               >
@@ -174,14 +169,14 @@ export function InitiativePlayerScreen() {
                   key={row.id}
                   ref={isCurrent ? activeRow : undefined}
                   aria-current={isCurrent ? 'step' : undefined}
-                  className={`flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-ink-700 bg-ink-900 px-4 py-3 aria-[current=step]:border-arcane-400 aria-[current=step]:bg-arcane-950 ${big ? 'text-4xl' : 'text-xl'}`}
+                  className={`flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-ink-700 bg-ink-900 px-4 py-3 aria-[current=step]:border-arcane-400 aria-[current=step]:bg-arcane-950 ${big ? 'text-4xl' : 'text-[length:min(1.25rem,6vw)]'}`}
                 >
                   <span
                     className={`shrink-0 text-center font-display font-bold tabular-nums text-ink-300 ${big ? 'w-20' : 'w-12 text-2xl'}`}
                   >
                     {row.initiative ?? '-'}
                   </span>
-                  <span className="min-w-0 flex-1 font-semibold text-ink-50 [overflow-wrap:anywhere]">
+                  <span className="min-w-0 flex-[1_1_8rem] font-semibold text-ink-50 [overflow-wrap:anywhere]">
                     {name(row)}
                   </span>
                   <Health row={row} options={options} big={big} />

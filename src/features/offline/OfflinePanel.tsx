@@ -204,21 +204,21 @@ export function OfflinePanel() {
                         })}
                         onClick={() => void download([group])}
                       >
-                        <CloudDownload size={14} aria-hidden="true" />
+                        <CloudDownload size={16} aria-hidden="true" />
                         {t('offline.download')}
                       </Button>
                     )}
                     {group !== 'app' && state !== 'none' && (
                       <Button
+                        variant="danger"
                         size="sm"
-                        variant="ghost"
                         disabled={busy}
                         aria-label={t('offline.removeGroup', {
                           group: t(`offline.groups.${group}.title`),
                         })}
                         onClick={() => void remove(group)}
                       >
-                        <Trash2 size={14} aria-hidden="true" />
+                        <Trash2 size={16} aria-hidden="true" />
                         {t('offline.remove')}
                       </Button>
                     )}
@@ -252,7 +252,7 @@ export function OfflinePanel() {
               </label>
               <progress
                 id="offline-progress"
-                className="w-full accent-arcane-500"
+                className="progress-bar"
                 max={Math.max(progress.total, 1)}
                 value={progress.done}
               />

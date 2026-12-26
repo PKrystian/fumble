@@ -1,7 +1,7 @@
 import { useEffect, useId } from 'react';
-import { useBlocker } from 'react-router-dom';
 import { Button } from '@/features/ui/primitives';
 import { useDialogFocus } from '@/features/ui/useDialogFocus';
+import { usePageLeaveBlocker } from '@/features/ui/useLeaveBlocker';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { useT } from '@/i18n/useT';
 import type { SpeechHook } from './speech';
@@ -9,7 +9,7 @@ import type { SpeechHook } from './speech';
 export function RecordingNavigationGuard({ speech }: { speech: SpeechHook }) {
   const { t } = useT();
   const { busy, stop } = speech;
-  const blocker = useBlocker(busy);
+  const blocker = usePageLeaveBlocker(busy);
   const id = useId();
   const ref = useDialogFocus(blocker.state === 'blocked', blocker.reset);
   useEffect(() => {
@@ -40,7 +40,7 @@ export function RecordingNavigationGuard({ speech }: { speech: SpeechHook }) {
             {speech.speechError}
           </p>
         )}
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="mt-5 flex flex-wrap justify-end gap-2">
           <Button onClick={() => blocker.reset()}>{t('sessionLog.stay')}</Button>
           {speech.canRetry && (
             <>

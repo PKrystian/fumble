@@ -74,7 +74,7 @@ export function SoundEffectsPanel({
           </Button>
         </div>
       </div>
-      <div aria-live="polite" aria-atomic="true" className="min-h-6">
+      <div aria-live="polite" aria-atomic="true" className="empty:hidden">
         <p className="mt-2 text-sm text-ink-300">{status}</p>
       </div>
       {activeClips.length > 0 && (
@@ -132,8 +132,8 @@ export function SoundEffectsPanel({
                 <Pencil size={16} aria-hidden="true" />
               </IconButton>
               <IconButton
+                variant="remove"
                 label={t('soundboard.effects.remove', { name: effect.name })}
-                variant="ghost"
                 size="sm"
                 onClick={() => onRemove(effect)}
               >

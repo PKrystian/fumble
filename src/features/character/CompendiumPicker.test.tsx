@@ -228,6 +228,16 @@ describe('CompendiumSelectField', () => {
     ).toBeInTheDocument();
   });
 
+  it('does not show a raw identifier while loading', () => {
+    mocks.status = 'loading';
+    mocks.items = [];
+    renderField('goliath');
+    expect(
+      screen.getByRole('button', { name: 'Species: Loading...' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText('goliath')).toBeNull();
+  });
+
   it('shows an empty selection while loading', () => {
     mocks.status = 'loading';
     mocks.items = [];

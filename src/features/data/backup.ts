@@ -12,6 +12,7 @@ export { SUMMARY_GROUPS, summarizeBackup, type BackupSummary } from './backupSum
 export {
   BACKUP_VERSION,
   MAX_BACKUP_BYTES,
+  MAX_FULL_BACKUP_BYTES,
   MAX_BACKUP_KEYS,
   backupFilename,
   createBackup,
@@ -19,8 +20,8 @@ export {
   type FumbleBackup,
 } from './backupFile';
 
-export function parseBackup(text: string): FumbleBackup {
-  if (new Blob([text]).size > MAX_BACKUP_BYTES) throw new Error('backup-too-large');
+export function parseBackup(text: string, limit = MAX_BACKUP_BYTES): FumbleBackup {
+  if (new Blob([text]).size > limit) throw new Error('backup-too-large');
 
   const value = JSON.parse(text) as unknown;
   if (!isRecord(value)) throw new Error('backup-invalid');

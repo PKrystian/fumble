@@ -8,9 +8,9 @@ import { releaseAnchor } from './changelog';
 export function LegalFooter() {
   const { t } = useT();
   return (
-    <footer className="border-t border-ink-700 px-4 py-6 text-sm text-ink-300 sm:px-6 print:hidden">
-      <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-3">
-        <section>
+    <footer className="border-t border-ink-700 py-6 text-sm text-ink-300 print:hidden">
+      <div className="footer-shell grid gap-6 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
+        <section className="md:col-span-2 xl:col-span-1">
           <h2 className="section-title text-ink-50">Fumble</h2>
           <p className="mt-2 max-w-sm leading-6">{t('legal.footer.summary')}</p>
           <div className="mt-2 flex flex-wrap gap-x-4">
@@ -63,15 +63,17 @@ export function LegalFooter() {
           </ul>
         </nav>
       </div>
-      <div className="mx-auto mt-5 flex max-w-6xl flex-wrap items-center justify-between gap-x-4 border-t border-ink-700 pt-3">
-        <span>{t('legal.footer.copyright', { year: new Date().getFullYear() })}</span>
-        <Link
-          className="footer-link"
-          to={'/changelog#' + releaseAnchor(packageInfo.version)}
-          aria-label={t('legal.footer.versionLink', { version: packageInfo.version })}
-        >
-          {t('legal.footer.version')} {packageInfo.version}
-        </Link>
+      <div className="footer-shell mt-5">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 border-t border-ink-700 pt-3">
+          <span>{t('legal.footer.copyright', { year: new Date().getFullYear() })}</span>
+          <Link
+            className="footer-link"
+            to={'/changelog#' + releaseAnchor(packageInfo.version)}
+            aria-label={t('legal.footer.versionLink', { version: packageInfo.version })}
+          >
+            {t('legal.footer.version')} {packageInfo.version}
+          </Link>
+        </div>
       </div>
     </footer>
   );

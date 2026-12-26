@@ -1,7 +1,8 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { AbilityKey } from '@/features/character/model';
-import { followStoredChanges, fumbleStorage } from '@/features/storage/safeStorage';
+import { protectedStorage, readable } from '@/features/storage/keptData';
+import { followStoredChanges } from '@/features/storage/safeStorage';
 import {
   assignValue,
   BONUS_RANGE,
@@ -127,12 +128,14 @@ export const useStatgenStore = create<StatgenState>()(
     {
       name: STATGEN_KEY,
       version: STATGEN_VERSION,
-      storage: fumbleStorage,
+      storage: protectedStorage(STATGEN_VERSION),
       partialize: dataOf,
-      merge: (persisted, current) =>
-        isStatgenData(persisted)
-          ? { ...current, ...persisted }
-          : { ...current, ...defaultStatgen() },
+      merge: (persisted, current) => ({
+        ...current,
+        ...(readable(STATGEN_KEY, persisted, (value) =>
+          isStatgenData(value) ? value : null,
+        ) ?? defaultStatgen()),
+      }),
     },
   ),
 );

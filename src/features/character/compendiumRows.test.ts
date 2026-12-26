@@ -18,6 +18,7 @@ const item = (changes: Partial<ItemEntry>) =>
     rarity: 'rare',
     attunement: 'requires attunement',
     ac: '',
+    _homebrew: true,
     ...changes,
   }) as ItemEntry;
 
@@ -150,5 +151,28 @@ describe('compendium rows', () => {
     expect(conditionSummary(character, t)).toBe(
       'character.sheet.conditionNames.prone, character.sheet.effects.exhaustion:2, Bane',
     );
+  });
+
+  it('reads limited martial proficiency by weapon property', () => {
+    const weapon = (id: string, ...propertyRefs: string[]) =>
+      item({
+        id,
+        type: 'Melee Weapon',
+        weaponCategory: 'martial',
+        damage: '1d8 slashing',
+        propertyRefs,
+      });
+    const proficient = (entry: ItemEntry, text: string) =>
+      itemRow(entry, 1, text).weapon!.proficient;
+    const rogue =
+      'Simple weapons, Martial weapons that have the Finesse or Light property';
+    expect(proficient(weapon('rapier', 'F|XPHB'), rogue)).toBe(true);
+    expect(proficient(weapon('greatsword', 'H|XPHB'), rogue)).toBe(false);
+    expect(proficient(weapon('greatsword'), `${rogue}, Martial weapons`)).toBe(true);
+    const monk =
+      'Bro\u0144 prosta, Bro\u0144 wojskowa o w\u0142a\u015bciwo\u015bci Lekka';
+    expect(proficient(weapon('shortsword', 'L|XPHB'), monk)).toBe(true);
+    expect(proficient(weapon('rapier', 'F|XPHB'), monk)).toBe(false);
+    expect(proficient(weapon('greatsword'), 'Martial weapons')).toBe(true);
   });
 });

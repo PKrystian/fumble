@@ -205,8 +205,65 @@ describe('stored tool data and full backups', () => {
           weapons: ['martial'],
           weaponNames: ['Longsword'],
           tools: ['Dice Set'],
+          toolChoice: 'class',
+          masteries: ['longsword'],
+          walkSpeed: 35,
+          halfProficiency: 'skills',
+          initiative: { ability: 'wis', proficiency: true },
+          saves: ['dex'],
+          saveAbility: 'cha',
+          speed: { bonus: 10, climb: true, swim: true, when: 'noHeavy' },
+          acBonus: 1,
+          unarmed: { die: 8, dex: true, monk: '2024', damageType: 'slashing' },
+          resist: ['poison'],
+          sturdy: true,
+          powerful: true,
+        },
+        optionalFeatureId: 'eldritch-mind',
+      },
+    ];
+    hero.unarmoredDefense = {
+      base: 13,
+      abilities: ['dex'],
+      allowShield: true,
+      source: 'Lizardfolk',
+      overArmor: true,
+    };
+    hero.contentLocale = 'pl';
+    hero.edition = '2014';
+    hero.casting = [{ name: 'Druid', ability: 'wis', classId: 'druid' }];
+    hero.inventory = [
+      {
+        id: 'i',
+        name: 'Staff',
+        quantity: 1,
+        notes: '',
+        bonuses: { spellAttack: 1, spellDc: 1, check: 1, proficiency: 1, unarmed: 1 },
+        bonusWhen: 'unarmored',
+        saveAbility: 'wis',
+        spellClasses: ['druid'],
+        abilityBonuses: [{ ability: 'str', value: 21, set: true }],
+        strength: 13,
+        stealth: true,
+        rules: 1,
+        weapon: {
+          damage: '1d6',
+          damageType: 'bludgeoning',
+          ability: 'wis',
+          ranged: false,
+          finesse: false,
+          proficient: true,
+          range: '',
+          properties: '',
+          mastery: '',
+          versatile: '1d8',
+          codes: ['V'],
+          category: 'simple',
         },
       },
+    ];
+    hero.resources = [
+      { id: 'r', key: 'rage', name: 'Rage', max: 2, used: 1, reset: 'long' },
     ];
     hero.spells = [
       {

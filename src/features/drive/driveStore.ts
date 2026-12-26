@@ -1,7 +1,11 @@
 import { create } from 'zustand';
 import { currentBackup } from '@/features/data/currentBackup';
 import { recordFullBackup } from '@/features/data/backupReminder';
-import { serializeBackup, type FumbleBackup } from '@/features/data/backupFile';
+import {
+  MAX_FULL_BACKUP_BYTES,
+  serializeBackup,
+  type FumbleBackup,
+} from '@/features/data/backupFile';
 import { summarizeBackup } from '@/features/data/backupSummary';
 import { driveClientId } from './config';
 import {
@@ -196,7 +200,7 @@ export async function downloadFromDrive(): Promise<DriveDownload | null> {
   set({ activity: 'downloading', message: null });
   try {
     const { parseBackup } = await import('@/features/data/backup');
-    const backup = parseBackup(await readRemote(token, remote.id));
+    const backup = parseBackup(await readRemote(token, remote.id), MAX_FULL_BACKUP_BYTES);
     summarizeBackup(backup);
     set({ activity: 'idle' });
     return {

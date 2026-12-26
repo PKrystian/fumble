@@ -1,3 +1,4 @@
+import { agreeRarity } from '@/features/compendium/creatureMeta';
 import { useState } from 'react';
 import { ExternalLink, Sunrise } from 'lucide-react';
 import { rollExpression } from '@/features/dice/engine';
@@ -23,6 +24,7 @@ import {
 import { ItemDetails } from './ItemDetails';
 import { UsesTracker } from './UsesTracker';
 import { itemRow } from './compendiumRows';
+import { addedItem } from './situations';
 import { NumberField, TextField } from './fields';
 import { CompendiumPicker } from './CompendiumPicker';
 import type { SectionProps } from './sections';
@@ -47,15 +49,19 @@ function ItemRow({
   onRemove: () => void;
 }) {
   const { t } = useT();
+  const [open, setOpen] = useState(false);
   const name = item.name.trim() || t('character.sheet.rows.unnamed');
   const equippable = Boolean(
-    item.armorType || item.weapon || Object.keys(item.bonuses ?? {}).length,
+    item.armorType ||
+    item.weapon ||
+    item.abilityBonuses?.length ||
+    Object.keys(item.bonuses ?? {}).length,
   );
   return (
     <div
       data-row={item.id}
       style={{ marginLeft: `${Math.min(depth, 3) * 1.5}rem` }}
-      className="flex items-start gap-2 rounded-lg border border-ink-700 p-3"
+      className="flex flex-wrap items-start gap-2 rounded-lg border border-ink-700 p-3"
     >
       <NumberField
         label={t('character.sheet.inventoryTab.quantityOf', { name })}
@@ -67,31 +73,17 @@ function ItemRow({
         inputClassName="text-center"
         onChange={(quantity) => onPatch({ quantity })}
       />
-      <div className="flex min-w-0 flex-1 flex-col gap-2">
-        <TextField
-          label={t('character.sheet.inventoryTab.nameLabel')}
-          hideLabel
-          value={item.name}
-          onChange={(value) => onPatch({ name: value })}
-          placeholder={t('character.sheet.inventoryTab.namePlaceholder')}
-        />
-        <TextField
-          label={t('character.sheet.inventoryTab.descLabel')}
-          hideLabel
-          value={item.notes}
-          onChange={(notes) => onPatch({ notes })}
-          placeholder={t('character.sheet.inventoryTab.descPlaceholder')}
-        />
-        {item.charges && (
-          <UsesTracker
-            name={name}
-            max={item.charges.max}
-            used={item.charges.used}
-            caption={t(`character.sheet.itemDetails.resets.${item.charges.reset}`)}
-            onUsed={(used) => onPatch({ charges: { ...item.charges!, used } })}
-          />
-        )}
-        <div className="flex flex-wrap items-center gap-3">
+      <div className="flex min-w-0 flex-[1_1_11rem] flex-col gap-2">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <div className="min-w-0 flex-[1_1_12rem]">
+            <TextField
+              label={t('character.sheet.inventoryTab.nameLabel')}
+              hideLabel
+              value={item.name}
+              onChange={(value) => onPatch({ name: value })}
+              placeholder={t('character.sheet.inventoryTab.namePlaceholder')}
+            />
+          </div>
           {item.consumable && (
             <Button
               size="sm"
@@ -127,20 +119,52 @@ function ItemRow({
           )}
           {item.weight !== undefined && (
             <span className="text-xs tabular-nums text-ink-400">
-              {t('character.sheet.inventoryTab.itemWeight', { weight: item.weight })}
+              {t('character.sheet.inventoryTab.itemWeight', {
+                weight: item.weight,
+                count: item.weight,
+              })}
             </span>
           )}
           {item.itemId && (
-            <Link to={`/compendium/items/${item.itemId}`} className="back-link mb-0">
+            <Link
+              to={`/compendium/items/${item.itemId}`}
+              className="back-link mb-0"
+              aria-label={t('character.sheet.inventoryTab.openItem', { name })}
+              title={t('character.sheet.inventoryTab.openItem', { name })}
+            >
               <ExternalLink size={14} aria-hidden="true" />
-              {t('character.sheet.inventoryTab.openItem', { name })}
             </Link>
           )}
         </div>
-        <details className="text-sm">
-          <summary className="cursor-pointer text-arcane-300">
-            {t('character.sheet.inventoryTab.details', { name })}
+        {item.charges && (
+          <UsesTracker
+            name={name}
+            max={item.charges.max}
+            used={item.charges.used}
+            caption={t(`character.sheet.itemDetails.resets.${item.charges.reset}`)}
+            onUsed={(used) => onPatch({ charges: { ...item.charges!, used } })}
+          />
+        )}
+        {!open && item.notes.trim() && (
+          <p className="truncate text-xs text-ink-400">{item.notes}</p>
+        )}
+        <details
+          className="text-sm"
+          open={open}
+          onToggle={(event) => setOpen(event.currentTarget.open)}
+        >
+          <summary className="w-fit cursor-pointer text-arcane-300">
+            {t('character.sheet.inventoryTab.details')}
+            <span className="sr-only">: {name}</span>
           </summary>
+          <div className="mt-2">
+            <TextField
+              label={t('character.sheet.inventoryTab.descLabel')}
+              value={item.notes}
+              onChange={(notes) => onPatch({ notes })}
+              placeholder={t('character.sheet.inventoryTab.descPlaceholder')}
+            />
+          </div>
           <ItemDetails item={item} containers={containers} onPatch={onPatch} />
         </details>
       </div>
@@ -170,7 +194,7 @@ export function InventoryTab({ character, update }: SectionProps) {
     update({
       inventory: [
         ...character.inventory,
-        itemRow(entry, 1, character.weaponProficiencies),
+        addedItem(character, itemRow(entry, 1, character.weaponProficiencies)),
       ],
     });
 
@@ -227,7 +251,7 @@ export function InventoryTab({ character, update }: SectionProps) {
         <legend className="mb-2 text-sm font-semibold text-ink-200">
           {t('character.sheet.inventoryTab.currency')}
         </legend>
-        <div className="grid grid-cols-2 gap-2 min-[420px]:grid-cols-3 sm:grid-cols-5">
+        <div className="grid grid-cols-2 gap-2 xs:grid-cols-3 sm:grid-cols-5">
           {CURRENCY_KEYS.map((key) => (
             <NumberField
               key={key}
@@ -253,7 +277,9 @@ export function InventoryTab({ character, update }: SectionProps) {
           placeholder={t('character.sheet.inventoryTab.addFromCompendium')}
           describe={(item) => {
             const entry = item as ItemEntry;
-            return [entry.type, entry.rarity].filter(Boolean).join(', ');
+            return [entry.type, agreeRarity(entry.rarity, entry.type)]
+              .filter(Boolean)
+              .join(', ');
           }}
           onPick={(item) => addFromCompendium(item as ItemEntry)}
         />
@@ -267,11 +293,12 @@ export function InventoryTab({ character, update }: SectionProps) {
             {coins > 0 &&
               t('character.sheet.inventoryTab.coinWeight', {
                 weight: formatWeight(coins, locale),
+                count: coins,
               })}
           </p>
           {hasDawn && (
             <Button size="sm" onClick={dawn}>
-              <Sunrise size={14} aria-hidden="true" />
+              <Sunrise size={16} aria-hidden="true" />
               {t('character.sheet.inventoryTab.dawn')}
             </Button>
           )}

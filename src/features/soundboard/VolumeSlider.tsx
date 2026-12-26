@@ -12,7 +12,7 @@ export function VolumeSlider({
   const { t } = useT();
   const percent = Math.round(value * 100);
   return (
-    <label className="flex items-center gap-2 text-sm text-ink-300">
+    <label className="flex max-w-full flex-wrap items-center gap-2 text-sm text-ink-300">
       <span>{label}</span>
       <input
         type="range"

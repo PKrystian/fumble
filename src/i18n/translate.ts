@@ -36,10 +36,30 @@ function lookup(dict: unknown, path: string[]): unknown {
   }, dict);
 }
 
-function interpolate(value: string, vars?: Record<string, string | number>): string {
+const PLURAL_FORMS: Record<Locale, readonly Intl.LDMLPluralRule[]> = {
+  en: ['one', 'other'],
+  pl: ['one', 'few', 'many', 'other'],
+};
+
+function pluralForm(locale: Locale, count: number, forms: string[]): string {
+  const rule = new Intl.PluralRules(locale).select(count);
+  return forms[PLURAL_FORMS[locale].indexOf(rule)] ?? forms.at(-1)!;
+}
+
+function interpolate(
+  locale: Locale,
+  value: string,
+  vars?: Record<string, string | number>,
+): string {
   if (!vars) return value;
-  return value.replace(/\{\{(\w+)\}\}/g, (match, name: string) =>
-    name in vars ? String(vars[name]) : match,
+  return value.replace(
+    /\{\{(\w+)(?::([^{}]+))?\}\}/g,
+    (match, name: string, forms: string | undefined) => {
+      if (!(name in vars)) return match;
+      return forms === undefined
+        ? String(vars[name])
+        : pluralForm(locale, Number(vars[name]), forms.split('|'));
+    },
   );
 }
 
@@ -51,5 +71,5 @@ export function translate(
   const path = key.split('.');
   const value =
     lookup(dictionaries[locale], path) ?? lookup(dictionaries[DEFAULT_LOCALE], path);
-  return typeof value === 'string' ? interpolate(value, vars) : key;
+  return typeof value === 'string' ? interpolate(locale, value, vars) : key;
 }

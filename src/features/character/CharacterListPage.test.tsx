@@ -261,7 +261,7 @@ describe('CharacterListPage', () => {
     seed([mira]);
     mount();
     expect(document.querySelector('article img')).toHaveAttribute('src', mira.portrait);
-    fireEvent.click(screen.getByRole('button', { name: /^Mira/ }));
+    fireEvent.click(screen.getByRole('link', { name: /^Mira/ }));
     expect(screen.getByTestId('location')).toHaveTextContent(`/character/${mira.id}`);
   });
 

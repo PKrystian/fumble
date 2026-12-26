@@ -97,6 +97,7 @@ const unpaired: ComparableItem[] = [
 ];
 
 const format: CompareFormat = {
+  dice: (text) => text,
   yes: 'Yes',
   no: 'No',
   none: 'None',
@@ -228,7 +229,20 @@ describe('comparison data', () => {
     ]);
     expect(
       compareRows('classes', { modern: shield, legacy: shieldOld }, format),
-    ).toHaveLength(7);
+    ).toHaveLength(6);
+    expect(
+      compareRows(
+        'classes',
+        {
+          modern: { ...shield, hitDie: 'd8', primaryAbility: 'Wisdom' },
+          legacy: { ...shieldOld, hitDie: 'd8', primaryAbility: 'Wisdom' },
+        },
+        { ...format, dice: (value) => value.replace('d', 'k') },
+      ).slice(0, 2),
+    ).toMatchObject([
+      { field: 'hitDie', modern: 'k8', changed: false },
+      { field: 'primaryAbility', modern: 'Wisdom' },
+    ]);
   });
 });
 

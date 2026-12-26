@@ -1,3 +1,4 @@
+import { Download, Upload } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { Button } from '@/features/ui/primitives';
@@ -149,11 +150,13 @@ export function ToolBackups({ onChange }: { onChange: () => void }) {
               <div className="flex flex-wrap gap-2">
                 <Button
                   size="sm"
-                  disabled={busy || !available}
+                  disabled={
+                    busy || !available || (tool.nothingToSave?.() ?? tool.count() === 0)
+                  }
                   aria-label={t('data.tools.downloadNamed', { tool: name(tool) })}
                   onClick={() => download(tool)}
                 >
-                  {t('data.tools.download')}
+                  <Download size={16} aria-hidden="true" /> {t('data.tools.download')}
                 </Button>
                 <Button
                   size="sm"
@@ -164,7 +167,7 @@ export function ToolBackups({ onChange }: { onChange: () => void }) {
                     inputRef.current?.click();
                   }}
                 >
-                  {t('data.tools.restore')}
+                  <Upload size={16} aria-hidden="true" /> {t('data.tools.restore')}
                 </Button>
               </div>
             </li>
@@ -186,7 +189,7 @@ export function ToolBackups({ onChange }: { onChange: () => void }) {
           >
             {t('data.tools.previewTitle', { tool: name(preview.tool) })}
           </h3>
-          <dl className="grid gap-3 text-sm [overflow-wrap:anywhere] sm:grid-cols-2">
+          <dl className="grid gap-3 text-sm [overflow-wrap:anywhere] grid-cols-1 sm:grid-cols-2">
             <div>
               <dt className="field-label">{t('data.filename')}</dt>
               <dd>{preview.filename}</dd>
@@ -233,13 +236,6 @@ export function ToolBackups({ onChange }: { onChange: () => void }) {
           )}
           <div className="flex flex-wrap gap-2">
             <Button
-              variant="danger"
-              disabled={busy || (preview.restore.empty && !emptyAccepted)}
-              onClick={() => void restore(preview)}
-            >
-              {t('data.tools.restoreAction')}
-            </Button>
-            <Button
               disabled={busy}
               onClick={() => {
                 setPreview(null);
@@ -248,10 +244,17 @@ export function ToolBackups({ onChange }: { onChange: () => void }) {
             >
               {t('common.cancel')}
             </Button>
+            <Button
+              variant="danger"
+              disabled={busy || (preview.restore.empty && !emptyAccepted)}
+              onClick={() => void restore(preview)}
+            >
+              {t('data.tools.restoreAction')}
+            </Button>
           </div>
         </div>
       )}
-      <div className="mt-4 min-h-6" aria-live="polite" aria-atomic="true">
+      <div className="mt-4 empty:hidden" aria-live="polite" aria-atomic="true">
         {busy && <p className="notice">{t('data.processing')}</p>}
         {feedback && (
           <p

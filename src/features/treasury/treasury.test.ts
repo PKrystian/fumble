@@ -6,6 +6,8 @@ import type { LootResult } from '@/features/dm/lootData';
 import { bundleText, coinText } from './format';
 import { lootBundle } from './lootTransfer';
 import {
+  coinValue,
+  payCoins,
   PACKAGE_LIMIT,
   TREASURY_ITEM_LIMIT,
   TREASURY_KEY,
@@ -35,6 +37,17 @@ const item = (id: string, changes: Partial<InventoryItem> = {}): InventoryItem =
 const t = (key: string) => key.split('.').at(-1)!;
 
 describe('treasury model', () => {
+  it('pays a price and gives change', () => {
+    const purse = { pp: 1, gp: 3, ep: 0, sp: 2, cp: 4 };
+    expect(coinValue(purse)).toBe(1324);
+    expect(payCoins(purse, 320)).toEqual({ pp: 1, gp: 0, ep: 0, sp: 0, cp: 4 });
+    expect(payCoins(purse, 455)).toEqual({ pp: 0, gp: 8, ep: 0, sp: 6, cp: 9 });
+    expect(payCoins(purse, 1324)).toEqual({ pp: 0, gp: 0, ep: 0, sp: 0, cp: 0 });
+    expect(payCoins(purse, 1325)).toBeNull();
+    for (let price = 0; price <= 1324; price += 7)
+      expect(coinValue(payCoins(purse, price)!)).toBe(1324 - price);
+  });
+
   it('validates stored data and bundles', () => {
     const data = emptyTreasury();
     expect(isTreasuryData(data)).toBe(true);
@@ -139,6 +152,98 @@ describe('treasury model', () => {
         items: [item('gem')],
       }),
     ).toMatchObject({ currency: { gp: 5 }, inventory: [{ name: 'gem' }] });
+    const sword = item('Longsword', {
+      weapon: {
+        damage: '1d8',
+        damageType: 'slashing',
+        ability: 'auto',
+        ranged: false,
+        finesse: false,
+        proficient: false,
+        range: '',
+        properties: 'Versatile',
+        mastery: 'Sap',
+        category: 'martial',
+      },
+    });
+    const received = (weaponProficiencies: string) =>
+      receiveBundle(
+        { ...character, weaponProficiencies },
+        { name: 'Mira', coins: noCoins(), items: [sword] },
+      ).inventory!.at(-1)!.weapon!.proficient;
+    expect(received('Simple, Martial')).toBe(true);
+    expect(received('Broń prosta, broń wojskowa')).toBe(true);
+    expect(received('Simple')).toBe(false);
+  });
+
+  it('keeps magic items with different base items apart', () => {
+    const magic = (id: string, base: string, damage: string) =>
+      item(id, {
+        name: `+1 Weapon (${base})`,
+        itemId: '1-weapon',
+        baseItemId: base,
+        weapon: {
+          damage,
+          damageType: '',
+          ability: 'auto',
+          ranged: false,
+          finesse: false,
+          proficient: false,
+          range: '',
+          properties: '',
+          mastery: '',
+        },
+      });
+    const sword = magic('a', 'longsword', '1d8');
+    const next = giveItems(
+      [sword],
+      [magic('b', 'dagger', '1d4'), magic('c', 'longsword', '1d8')],
+    );
+    expect(next.map((entry) => [entry.name, entry.quantity])).toEqual([
+      ['+1 Weapon (longsword)', 2],
+      ['+1 Weapon (dagger)', 1],
+    ]);
+    const older = ({ baseItemId: _base, ...rest }: InventoryItem): InventoryItem => rest;
+    expect(
+      giveItems(
+        [older(magic('a', 'scimitar', '1d6'))],
+        [older(magic('b', 'shortsword', '1d6'))],
+      ),
+    ).toHaveLength(2);
+    const rope = item('r', { itemId: 'rope', name: 'Rope' });
+    expect(giveItems([rope], [{ ...rope, name: 'Lina' }])).toHaveLength(1);
+  });
+
+  it('does not put on received armor over worn armor', () => {
+    const armor = (id: string, armorType: 'medium' | 'heavy' | 'shield') =>
+      item(id, { itemId: id, armorType, baseAc: 14, equipped: true });
+    const receive = (
+      character: ReturnType<typeof createCharacter>,
+      ids: InventoryItem[],
+    ) =>
+      receiveBundle(character, { name: '', coins: noCoins(), items: ids }).inventory!.map(
+        ({ id: _id, name, equipped }) => [name, equipped],
+      );
+    expect(
+      receive(createCharacter('Mira'), [
+        armor('plate', 'heavy'),
+        armor('scale', 'medium'),
+        armor('shield', 'shield'),
+      ]),
+    ).toEqual([
+      ['plate', true],
+      ['scale', false],
+      ['shield', true],
+    ]);
+    expect(
+      receive({ ...createCharacter('Mira'), armorProficiencies: 'Medium armor' }, [
+        armor('plate', 'heavy'),
+        armor('scale', 'medium'),
+      ]),
+    ).toEqual([
+      ['plate', false],
+      ['scale', true],
+    ]);
   });
 
   it('distributes coins and assigned items', () => {
@@ -213,6 +318,7 @@ describe('treasury model', () => {
           ac: '',
           damage: '',
           weight: '1 lb.',
+          charges: { max: 7, reset: 'dawn', regain: '1d6+1' },
           entries: [
             'This wand has 7 charges. It regains {@dice 1d6 + 1} charges at dawn.',
           ],
@@ -228,6 +334,8 @@ describe('treasury model', () => {
           attunement: 'requires attunement',
           ac: '',
           damage: '',
+          bonuses: { attack: 1, damage: 1 },
+          charges: { max: 3, reset: 'none' },
           entries: ['You have a +1 bonus to attack and damage rolls. It has 3 charges.'],
         } as unknown as CompendiumEntryBase,
       ],

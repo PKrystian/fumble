@@ -14,6 +14,7 @@ import { Panel } from '@/features/character/fields';
 import { TextField } from '@/features/dpr/Fields';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { Button, IconButton, Select } from '@/features/ui/primitives';
+import { LoadErrorNotice } from '@/features/generators/DataStatus';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
 import { loadScreenRules } from './data';
@@ -28,6 +29,7 @@ import {
   type ScreenWidget,
   type WidgetType,
 } from './model';
+import { MASONRY_ROW, MasonryItem } from './MasonryItem';
 import { RulesWidget } from './RulesWidget';
 import { activeTab, useScreenStore } from './store';
 import {
@@ -43,7 +45,7 @@ import {
 const GRID: Record<Columns, string> = {
   1: 'grid-cols-1',
   2: 'grid-cols-1 lg:grid-cols-2',
-  3: 'grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3',
+  3: 'grid-cols-1 lg:grid-cols-2 xl:grid-cols-3',
 };
 
 function WidgetBody({ widget }: { widget: ScreenWidget }): ReactNode {
@@ -104,9 +106,20 @@ export function DmScreenPage() {
   };
 
   const addRulesTab = async () => {
+    const rulesName = t('dmScreen.tabs.rulesName');
+    const existing = tabs.find(
+      (item) =>
+        item.name === rulesName &&
+        item.widgets.length > 0 &&
+        item.widgets.every((widget) => widget.type === 'rules'),
+    );
+    if (existing) {
+      select(existing.id, true);
+      return;
+    }
     try {
       const rules = await loadScreenRules(locale);
-      store.addTab(rulesTab(t('dmScreen.tabs.rulesName'), rules));
+      store.addTab(rulesTab(rulesName, rules));
       setFailed(false);
     } catch {
       setFailed(true);
@@ -146,7 +159,7 @@ export function DmScreenPage() {
           <div
             role="tablist"
             aria-label={t('dmScreen.tabs.label')}
-            className="ui-tabs min-w-0 flex-1 border-b-0 pb-0"
+            className="ui-tabs min-w-0 flex-[1_1_18rem] border-b-0 pb-0"
           >
             {tabs.map((item, position) => (
               <button
@@ -163,32 +176,30 @@ export function DmScreenPage() {
                 tabIndex={item.id === tab.id ? 0 : -1}
                 onClick={() => select(item.id)}
                 onKeyDown={(event) => onKeyDown(event, position)}
-                className="ui-tab [overflow-wrap:anywhere]"
+                className="ui-tab max-w-full break-words"
               >
                 {tabName(item, position + 1)}
               </button>
             ))}
           </div>
-          <Button
-            size="sm"
-            disabled={tabs.length >= TAB_LIMIT}
-            onClick={() => store.addTab()}
-          >
-            <Plus size={14} aria-hidden="true" /> {t('dmScreen.tabs.add')}
-          </Button>
-          <Button
-            size="sm"
-            disabled={tabs.length >= TAB_LIMIT}
-            onClick={() => void addRulesTab()}
-          >
-            <BookOpenCheck size={14} aria-hidden="true" /> {t('dmScreen.tabs.addRules')}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              size="sm"
+              disabled={tabs.length >= TAB_LIMIT}
+              onClick={() => store.addTab()}
+            >
+              <Plus size={16} aria-hidden="true" /> {t('dmScreen.tabs.add')}
+            </Button>
+            <Button
+              size="sm"
+              disabled={tabs.length >= TAB_LIMIT}
+              onClick={() => void addRulesTab()}
+            >
+              <BookOpenCheck size={16} aria-hidden="true" /> {t('dmScreen.tabs.addRules')}
+            </Button>
+          </div>
         </div>
-        {failed && (
-          <p role="alert" className="notice notice-error">
-            {t('generators.loadError')}
-          </p>
-        )}
+        {failed && <LoadErrorNotice text={t('generators.loadError')} />}
         <div className="flex flex-wrap items-end gap-2 border-b border-ink-700 pb-3">
           <div className="w-full max-w-xs">
             <TextField
@@ -214,14 +225,14 @@ export function DmScreenPage() {
             <ArrowRight size={16} aria-hidden="true" />
           </IconButton>
           <IconButton
+            variant="danger"
             label={t('dmScreen.tabs.removeNamed', { name })}
-            className="hover:text-red-300"
             disabled={tabs.length === 1}
             onClick={() => void removeTab()}
           >
             <Trash2 size={16} aria-hidden="true" />
           </IconButton>
-          <div className="ml-auto flex flex-wrap items-end gap-2">
+          <div className="flex flex-wrap items-end gap-2 xl:ml-auto">
             <div className="flex min-w-0 flex-col gap-1 text-sm">
               <label htmlFor={addId} className="field-label">
                 {t('dmScreen.addLabel')}
@@ -245,7 +256,7 @@ export function DmScreenPage() {
             >
               <Plus size={16} aria-hidden="true" /> {t('dmScreen.add')}
             </Button>
-            <div className="flex min-w-0 flex-col gap-1 text-sm">
+            <div className="hidden min-w-0 flex-col gap-1 text-sm lg:flex">
               <label htmlFor={columnsId} className="field-label">
                 {t('dmScreen.columns')}
               </label>
@@ -276,47 +287,50 @@ export function DmScreenPage() {
         {widgets.length === 0 ? (
           <div className="empty-state">{t('dmScreen.empty')}</div>
         ) : (
-          <div className={`grid items-start gap-4 ${GRID[columns]}`}>
+          <div
+            className={`grid items-start gap-x-4 ${GRID[columns]}`}
+            style={{ gridAutoRows: MASONRY_ROW }}
+          >
             {widgets.map((widget, position) => {
               const title = widget.title?.trim() || t(`dmScreen.widgets.${widget.type}`);
               return (
-                <Panel
-                  key={widget.id}
-                  title={title}
-                  action={
-                    <span className="flex gap-1">
-                      <IconButton
-                        label={t('dmScreen.moveUp', { name: title })}
-                        variant="ghost"
-                        size="sm"
-                        disabled={position === 0}
-                        onClick={() => store.move(widget.id, -1)}
-                      >
-                        <ArrowUp size={14} aria-hidden="true" />
-                      </IconButton>
-                      <IconButton
-                        label={t('dmScreen.moveDown', { name: title })}
-                        variant="ghost"
-                        size="sm"
-                        disabled={position === widgets.length - 1}
-                        onClick={() => store.move(widget.id, 1)}
-                      >
-                        <ArrowDown size={14} aria-hidden="true" />
-                      </IconButton>
-                      <IconButton
-                        label={t('dmScreen.remove', { name: title })}
-                        variant="ghost"
-                        size="sm"
-                        className="hover:text-red-300"
-                        onClick={() => store.remove(widget.id)}
-                      >
-                        <X size={14} aria-hidden="true" />
-                      </IconButton>
-                    </span>
-                  }
-                >
-                  <WidgetBody widget={widget} />
-                </Panel>
+                <MasonryItem key={widget.id}>
+                  <Panel
+                    title={title}
+                    action={
+                      <span className="flex gap-1">
+                        <IconButton
+                          label={t('dmScreen.moveUp', { name: title })}
+                          variant="ghost"
+                          size="sm"
+                          disabled={position === 0}
+                          onClick={() => store.move(widget.id, -1)}
+                        >
+                          <ArrowUp size={16} aria-hidden="true" />
+                        </IconButton>
+                        <IconButton
+                          label={t('dmScreen.moveDown', { name: title })}
+                          variant="ghost"
+                          size="sm"
+                          disabled={position === widgets.length - 1}
+                          onClick={() => store.move(widget.id, 1)}
+                        >
+                          <ArrowDown size={16} aria-hidden="true" />
+                        </IconButton>
+                        <IconButton
+                          label={t('dmScreen.remove', { name: title })}
+                          variant="remove"
+                          size="sm"
+                          onClick={() => store.remove(widget.id)}
+                        >
+                          <X size={16} aria-hidden="true" />
+                        </IconButton>
+                      </span>
+                    }
+                  >
+                    <WidgetBody widget={widget} />
+                  </Panel>
+                </MasonryItem>
               );
             })}
           </div>

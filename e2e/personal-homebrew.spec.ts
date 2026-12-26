@@ -189,7 +189,7 @@ test('Homebrew crops local art, restores the exported entry and defers a remote 
     0,
   );
   await page.goto('/data/');
-  await chooseToolBackup(page, 'Homebrew: restore from a file', {
+  await chooseToolBackup(page, 'Restore from file: Homebrew', {
     name: 'backup.json',
     mimeType: 'application/json',
     buffer: backup,

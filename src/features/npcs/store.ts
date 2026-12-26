@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { followStoredChanges, fumbleStorage } from '@/features/storage/safeStorage';
+import { mergeStored, protectedStorage } from '@/features/storage/keptData';
+import { followStoredChanges } from '@/features/storage/safeStorage';
 import { cachedLoader } from '@/features/generators/useLocalizedData';
 import {
   createNpc,
@@ -93,10 +94,9 @@ export const useNpcsStore = create<NpcsState>()(
     {
       name: NPCS_KEY,
       version: NPCS_VERSION,
-      storage: fumbleStorage,
+      storage: protectedStorage(NPCS_VERSION),
       partialize: ({ npcs, activeId }) => ({ npcs, activeId }),
-      merge: (persisted, current) =>
-        isNpcsData(persisted) ? { ...current, ...persisted } : current,
+      merge: mergeStored(NPCS_KEY, isNpcsData),
     },
   ),
 );

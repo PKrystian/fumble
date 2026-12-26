@@ -100,46 +100,51 @@ export function MapBoard({
           <path
             d={`M ${CELL} 0 L 0 0 0 ${CELL}`}
             fill="none"
-            stroke="rgba(255,255,255,0.22)"
+            stroke={data.image ? 'rgba(255,255,255,0.22)' : 'var(--map-grid)'}
             strokeWidth={1}
           />
         </pattern>
       </defs>
-      <rect width={mapWidth} height={mapHeight} fill="#161616" />
+      <rect width={mapWidth} height={mapHeight} fill="var(--map-board)" />
       {data.image && (
         <image
           href={data.image}
           width={mapWidth}
           height={mapHeight}
-          preserveAspectRatio="none"
+          preserveAspectRatio={data.grid === 'none' ? 'xMinYMin meet' : 'none'}
         />
       )}
-      {hex ? (
+      {hex && (
         <g aria-hidden="true">
           {hexCells.map((index) => (
             <polygon
               key={index}
               points={hexPoints(cellOf(index))}
               fill="none"
-              stroke="rgba(255,255,255,0.22)"
+              stroke={data.image ? 'rgba(255,255,255,0.22)' : 'var(--map-grid)'}
               strokeWidth={1}
             />
           ))}
         </g>
-      ) : (
+      )}
+      {data.grid === 'square' && (
         <rect width={mapWidth} height={mapHeight} fill={`url(#${id}-grid)`} />
       )}
       {measure && (
         <g aria-hidden="true">
-          <line
-            x1={center(measure.from).x}
-            y1={center(measure.from).y}
-            x2={center(measure.to).x}
-            y2={center(measure.to).y}
-            stroke="#f0cb72"
-            strokeWidth={3}
-            strokeDasharray="8 6"
-          />
+          {[
+            { stroke: '#0a0a0a', strokeWidth: 6 },
+            { stroke: 'var(--map-measure)', strokeWidth: 3, strokeDasharray: '8 6' },
+          ].map((style) => (
+            <line
+              key={style.stroke}
+              x1={center(measure.from).x}
+              y1={center(measure.from).y}
+              x2={center(measure.to).x}
+              y2={center(measure.to).y}
+              {...style}
+            />
+          ))}
           <text
             x={center(measure.to).x}
             y={center(measure.to).y - CELL / 2 - 4}
@@ -166,8 +171,9 @@ export function MapBoard({
             tabIndex={players ? undefined : 0}
             aria-label={t('battleMap.tokenLabel', {
               name: token.label,
-              x: token.x + 1,
-              y: token.y + 1,
+              initials: initials(token.label),
+              x: Math.round(token.x) + 1,
+              y: Math.round(token.y) + 1,
             })}
             aria-pressed={players ? undefined : selected}
             opacity={token.down ? 0.45 : 1}

@@ -10,7 +10,7 @@ import {
   searchResults,
   type SearchIndex,
 } from '@/features/search/searchIndex';
-import type { Locale } from '@/i18n/locales';
+import { DEFAULT_LOCALE, type Locale } from '@/i18n/locales';
 import type { ScreenRules } from './model';
 
 export interface ReferenceResult {
@@ -36,9 +36,17 @@ export function categoryLoader(category: string) {
   return loader;
 }
 
-export const loadConditions = cachedLoader(
-  async (locale) => (await categoryLoader('conditions')(locale)) as ConditionEntry[],
-);
+export const loadConditions = cachedLoader(async (locale) => {
+  const load = categoryLoader('conditions');
+  const [english, localized] = (await Promise.all([
+    load(DEFAULT_LOCALE),
+    load(locale),
+  ])) as [ConditionEntry[], ConditionEntry[]];
+  const diseases = new Set(
+    english.filter((item) => item.kind === 'disease').map((item) => item.id),
+  );
+  return localized.filter((item) => !diseases.has(item.id));
+});
 
 export const loadReferenceIndex = cachedLoader((locale) => loadSearchIndex(locale));
 

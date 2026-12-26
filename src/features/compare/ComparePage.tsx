@@ -6,6 +6,8 @@ import { EntryRenderer } from '@/features/compendium/EntryRenderer';
 import { NotFoundPage } from '@/features/NotFoundPage';
 import { buttonClass, panelClass } from '@/features/ui/styles';
 import { Link } from '@/i18n/path';
+import { LoadErrorNotice } from '@/features/generators/DataStatus';
+import { FitTable } from '@/features/ui/FitTable';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
 import {
@@ -41,7 +43,9 @@ function Comparison({ category, id }: { category: CompareCategory; id: string })
     return <p className="page-shell empty-state">{t('common.loading')}</p>;
   if (status === 'error')
     return (
-      <p className="page-shell notice notice-error">{t('compendium.failedToLoad')}</p>
+      <div className="page-shell">
+        <LoadErrorNotice text={t('compendium.failedToLoad')} />
+      </div>
     );
   if (!pair) return <NotFoundPage />;
 
@@ -127,47 +131,39 @@ function Comparison({ category, id }: { category: CompareCategory; id: string })
         <h2 id="compare-table" className="section-title text-ink-100">
           {t('compare.details')}
         </h2>
-        <div className="overflow-x-auto rounded-xl border border-ink-700">
-          <table className="w-full min-w-[36rem] text-left text-sm">
-            <thead className="bg-ink-900 text-ink-200">
-              <tr>
-                <th scope="col" className="p-3">
-                  {t('compare.field')}
+        <FitTable className="rounded-xl border border-ink-700" labelledBy="compare-table">
+          <thead>
+            <tr>
+              <th scope="col">{t('compare.field')}</th>
+              <th scope="col">{t('compare.legacyShort')}</th>
+              <th scope="col">{t('compare.modernShort')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.field} className="align-top">
+                <th scope="row" className="font-medium text-ink-100">
+                  {label(row.field, row.label)}
+                  {row.changed && (
+                    <span className="badge ml-2 border-ember-500 text-ember-200">
+                      {t('compare.changed')}
+                    </span>
+                  )}
                 </th>
-                <th scope="col" className="p-3">
-                  {t('compare.legacyShort')}
-                </th>
-                <th scope="col" className="p-3">
-                  {t('compare.modernShort')}
-                </th>
+                <td className="text-ink-300">{row.legacy}</td>
+                <td
+                  className={row.changed ? 'font-semibold text-ink-50' : 'text-ink-300'}
+                >
+                  {row.modern}
+                </td>
               </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.field} className="border-t border-ink-800 align-top">
-                  <th scope="row" className="p-3 font-medium text-ink-100">
-                    {label(row.field, row.label)}
-                    {row.changed && (
-                      <span className="badge ml-2 border-ember-500 text-ember-200">
-                        {t('compare.changed')}
-                      </span>
-                    )}
-                  </th>
-                  <td className="p-3 text-ink-300">{row.legacy}</td>
-                  <td
-                    className={`p-3 ${row.changed ? 'font-semibold text-ink-50' : 'text-ink-300'}`}
-                  >
-                    {row.modern}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+            ))}
+          </tbody>
+        </FitTable>
       </section>
 
       {category !== 'classes' && (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid gap-4 grid-cols-1 lg:grid-cols-2">
           {versions.map(({ key, item, title }) => (
             <section
               key={key}

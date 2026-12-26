@@ -4,7 +4,7 @@ export type Rng = () => number;
 
 export const NESTING_LIMIT = 5;
 const INLINE = /\[\[([^\]]{1,120})\]\]/g;
-const INLINE_DICE = /^(\d*)[dk](\d+)\s*(?:([+-])\s*(\d+))?$/i;
+const INLINE_DICE = /^(\d*)[dk](\d+|%)\s*(?:([+-])\s*(\d+))?$/i;
 
 function die(sides: number, rng: Rng): number {
   return Math.floor(rng() * sides) + 1;
@@ -20,7 +20,7 @@ function inlineDice(expression: string, rng: Rng): number | null {
   const match = INLINE_DICE.exec(expression.trim());
   if (!match) return null;
   const count = Number(match[1] || 1);
-  const sides = Number(match[2]);
+  const sides = match[2] === '%' ? 100 : Number(match[2]);
   if (count < 1 || count > 100 || sides < 2 || sides > 1000) return null;
   const modifier = Number(match[4] ?? 0) * (match[3] === '-' ? -1 : 1);
   return rollDice(count, sides, rng) + modifier;
@@ -29,6 +29,40 @@ function inlineDice(expression: string, rng: Rng): number | null {
 export function findTable(tables: RandomTable[], name: string): RandomTable | undefined {
   const key = name.trim().toLocaleLowerCase();
   return tables.find((table) => table.name.trim().toLocaleLowerCase() === key);
+}
+
+function references(table: RandomTable): string[] {
+  return table.rows.flatMap((row) =>
+    [...row.text.matchAll(INLINE)].map((match) => match[1]!.trim()),
+  );
+}
+
+export function brokenReferences(table: RandomTable, tables: RandomTable[]): string[] {
+  return [
+    ...new Set(
+      references(table).filter((reference) =>
+        reference.startsWith('@')
+          ? !findTable(tables, reference.slice(1))
+          : inlineDice(reference, Math.random) === null,
+      ),
+    ),
+  ];
+}
+
+export function linkedTables(table: RandomTable, tables: RandomTable[]): RandomTable[] {
+  const found: RandomTable[] = [];
+  const queue = [table];
+  while (queue.length) {
+    for (const reference of references(queue.shift()!)) {
+      const next = reference.startsWith('@')
+        ? findTable(tables, reference.slice(1))
+        : undefined;
+      if (!next || next.id === table.id || found.includes(next)) continue;
+      found.push(next);
+      queue.push(next);
+    }
+  }
+  return found;
 }
 
 export function resolveText(

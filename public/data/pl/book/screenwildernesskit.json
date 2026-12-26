@@ -9,7 +9,7 @@
           "type": "entries",
           "name": "Cykle podróży",
           "entries": [
-            "Podróż odbywa się w cyklach, z których każdy reprezentuje dni spędzone wędrówce po pustyni. MG najpierw decyduje, czy podróż będzie krótka, czy długa, w zależności od tego, ile czasu zajmie postaciom dotarcie do celu. Długość podróży określa, ile dni reprezentuje cykl; każdy cykl to jeden dzień w przypadku krótkiej podróży lub 7 dni w przypadku długiej.",
+            "Podróż odbywa się w cyklach, z których każdy reprezentuje dni spędzone wędrówce po dziczy. MG najpierw decyduje, czy podróż będzie krótka, czy długa, w zależności od tego, ile czasu zajmie postaciom dotarcie do celu. Długość podróży określa, ile dni reprezentuje cykl; każdy cykl to jeden dzień w przypadku krótkiej podróży lub 7 dni w przypadku długiej.",
             "Dla każdego cyklu wykonaj następujące kroki w kolejności:",
             {
               "type": "list",
@@ -43,7 +43,7 @@
                 {
                   "type": "item",
                   "name": "6. Postęp",
-                  "entry": "Śledź postęp imprezy w milach w cyklu. Możesz użyć mapy szesnastkowej zawartej w tym zestawie, aby śledzić aktualną lokalizację drużyny."
+                  "entry": "Śledź postęp drużyny w milach w cyklu. Możesz użyć mapy szesnastkowej zawartej w tym zestawie, aby śledzić aktualną lokalizację drużyny."
                 }
               ]
             }
@@ -52,7 +52,7 @@
         },
         {
           "type": "entries",
-          "name": "Stawanie się zagubionym",
+          "name": "Zgubienie drogi",
           "entries": [
             "Podróżni raczej się nie zgubią, podążając ustaloną ścieżką lub drogą lub mając w zasięgu wzroku punkt orientacyjny. W takich okolicznościach załóżmy, że grupa poszukiwaczy przygód nie zgubi się.",
             "Oto okoliczności, które mogą spowodować, że grupa zbłądzi:",
@@ -66,7 +66,7 @@
                 "Podróżowanie po morzu, gdy nie można zobaczyć nieba ani żadnego znanego lądu."
               ]
             },
-            "MG informuje grupę, kiedy znajduje się w jednej lub kilku z tych sytuacji, a następnie postacie wybierają spośród siebie jednego, który musi wyrobić Mądrość ({@skill Survival}) w ST odpowiednim dla terenu (patrz \"Nawigacja w dziczy\" na ekranie MG). Pozostali członkowie grupy mogą wziąć udział w {@action Help} normalne działanie w ramach tego testu, a podróżowanie z dużą szybkością powoduje niekorzystne skutki testu.",
+            "MG informuje grupę, kiedy znajduje się w jednej lub kilku z tych sytuacji, a następnie postacie wybierają spośród siebie jednego, który musi wyrobić Mądrość ({@skill Survival}) w ST odpowiednim dla terenu (patrz \"Nawigacja w dziczy\" na ekranie MG). Pozostali członkowie grupy mogą wziąć udział w {@action Help} normalne działanie w ramach tego testu, a podróżowanie w szybkim tempie nakłada utrudnienie na ten test.",
             "Jeśli test się nie powiedzie, grupa wydaje {@dice 1d6} godziny (krótki cykl) lub {@dice 1d6} dni (długi cykl) podróżowania w losowym kierunku. MG może rzucić kostką, aby określić, na którym heksie na mapie znajdzie się grupa, np. w tym zestawie."
           ],
           "id": "002"
@@ -289,7 +289,7 @@
                     }
                   ]
                 },
-                "Zapotrzebowanie istoty na wodę wzrasta dwukrotnie, jeśli jest gorąco, chyba że ma ona odporność lub odporność na obrażenia od ognia.",
+                "Zapotrzebowanie istoty na wodę wzrasta dwukrotnie, jeśli jest gorąco, chyba że ma ona odporność lub niewrażliwość na obrażenia od ognia.",
                 {
                   "type": "table",
                   "caption": "Zapotrzebowanie na żywność i wodę",
@@ -309,8 +309,8 @@
                     [
                       "Malutki",
                       "1/4 jednostki",
-                      "1 ss., 2 sp",
-                      "7 ss., 5 kp"
+                      "1 ss., 2 sm",
+                      "7 ss., 5 sm"
                     ],
                     [
                       "Mały",
@@ -331,13 +331,13 @@
                       "14 sz"
                     ],
                     [
-                      "Ogromny",
+                      "Wielki",
                       "16 jednostek",
                       "8 sz",
                       "56 sz"
                     ],
                     [
-                      "Olbrzymi",
+                      "Gigantyczny",
                       "64 jednostki",
                       "32 sz",
                       "224 sz"
@@ -358,7 +358,7 @@
             },
             {
               "type": "entries",
-              "name": "Żerowanie",
+              "name": "Zbieractwo",
               "entries": [
                 "Postacie mogą polować lub zbierać żywność i wodę, podczas gdy drużyna podróżuje w normalnym lub wolnym tempie. Postać żerująca tworzy Mądrość ({@skill Survival}) przeciwko ST określonemu przez teren (patrz tabela Żerowania na ekranie MG). Po udanym teście postać gromadzi równe jednostki żywności {@dice 1d6} + ich modyfikator Mądrości. Powtórz rzut dla wody pitnej."
               ],
@@ -374,7 +374,7 @@
       "type": "entries",
       "name": "Cykle podróży",
       "entries": [
-        "Podróż odbywa się w cyklach, z których każdy reprezentuje dni spędzone wędrówce po pustyni. MG najpierw decyduje, czy podróż będzie krótka, czy długa, w zależności od tego, ile czasu zajmie postaciom dotarcie do celu. Długość podróży określa, ile dni reprezentuje cykl; każdy cykl to jeden dzień w przypadku krótkiej podróży lub 7 dni w przypadku długiej.",
+        "Podróż odbywa się w cyklach, z których każdy reprezentuje dni spędzone wędrówce po dziczy. MG najpierw decyduje, czy podróż będzie krótka, czy długa, w zależności od tego, ile czasu zajmie postaciom dotarcie do celu. Długość podróży określa, ile dni reprezentuje cykl; każdy cykl to jeden dzień w przypadku krótkiej podróży lub 7 dni w przypadku długiej.",
         "Dla każdego cyklu wykonaj następujące kroki w kolejności:",
         {
           "type": "list",
@@ -408,7 +408,7 @@
             {
               "type": "item",
               "name": "6. Postęp",
-              "entry": "Śledź postęp imprezy w milach w cyklu. Możesz użyć mapy szesnastkowej zawartej w tym zestawie, aby śledzić aktualną lokalizację drużyny."
+              "entry": "Śledź postęp drużyny w milach w cyklu. Możesz użyć mapy szesnastkowej zawartej w tym zestawie, aby śledzić aktualną lokalizację drużyny."
             }
           ]
         }
@@ -417,7 +417,7 @@
     },
     "0:002": {
       "type": "entries",
-      "name": "Stawanie się zagubionym",
+      "name": "Zgubienie drogi",
       "entries": [
         "Podróżni raczej się nie zgubią, podążając ustaloną ścieżką lub drogą lub mając w zasięgu wzroku punkt orientacyjny. W takich okolicznościach załóżmy, że grupa poszukiwaczy przygód nie zgubi się.",
         "Oto okoliczności, które mogą spowodować, że grupa zbłądzi:",
@@ -431,7 +431,7 @@
             "Podróżowanie po morzu, gdy nie można zobaczyć nieba ani żadnego znanego lądu."
           ]
         },
-        "MG informuje grupę, kiedy znajduje się w jednej lub kilku z tych sytuacji, a następnie postacie wybierają spośród siebie jednego, który musi wyrobić Mądrość ({@skill Survival}) w ST odpowiednim dla terenu (patrz \"Nawigacja w dziczy\" na ekranie MG). Pozostali członkowie grupy mogą wziąć udział w {@action Help} normalne działanie w ramach tego testu, a podróżowanie z dużą szybkością powoduje niekorzystne skutki testu.",
+        "MG informuje grupę, kiedy znajduje się w jednej lub kilku z tych sytuacji, a następnie postacie wybierają spośród siebie jednego, który musi wyrobić Mądrość ({@skill Survival}) w ST odpowiednim dla terenu (patrz \"Nawigacja w dziczy\" na ekranie MG). Pozostali członkowie grupy mogą wziąć udział w {@action Help} normalne działanie w ramach tego testu, a podróżowanie w szybkim tempie nakłada utrudnienie na ten test.",
         "Jeśli test się nie powiedzie, grupa wydaje {@dice 1d6} godziny (krótki cykl) lub {@dice 1d6} dni (długi cykl) podróżowania w losowym kierunku. MG może rzucić kostką, aby określić, na którym heksie na mapie znajdzie się grupa, np. w tym zestawie."
       ],
       "id": "002"
@@ -502,7 +502,7 @@
                 }
               ]
             },
-            "Zapotrzebowanie istoty na wodę wzrasta dwukrotnie, jeśli jest gorąco, chyba że ma ona odporność lub odporność na obrażenia od ognia.",
+            "Zapotrzebowanie istoty na wodę wzrasta dwukrotnie, jeśli jest gorąco, chyba że ma ona odporność lub niewrażliwość na obrażenia od ognia.",
             {
               "type": "table",
               "caption": "Zapotrzebowanie na żywność i wodę",
@@ -522,8 +522,8 @@
                 [
                   "Malutki",
                   "1/4 jednostki",
-                  "1 ss., 2 sp",
-                  "7 ss., 5 kp"
+                  "1 ss., 2 sm",
+                  "7 ss., 5 sm"
                 ],
                 [
                   "Mały",
@@ -544,13 +544,13 @@
                   "14 sz"
                 ],
                 [
-                  "Ogromny",
+                  "Wielki",
                   "16 jednostek",
                   "8 sz",
                   "56 sz"
                 ],
                 [
-                  "Olbrzymi",
+                  "Gigantyczny",
                   "64 jednostki",
                   "32 sz",
                   "224 sz"
@@ -571,7 +571,7 @@
         },
         {
           "type": "entries",
-          "name": "Żerowanie",
+          "name": "Zbieractwo",
           "entries": [
             "Postacie mogą polować lub zbierać żywność i wodę, podczas gdy drużyna podróżuje w normalnym lub wolnym tempie. Postać żerująca tworzy Mądrość ({@skill Survival}) przeciwko ST określonemu przez teren (patrz tabela Żerowania na ekranie MG). Po udanym teście postać gromadzi równe jednostki żywności {@dice 1d6} + ich modyfikator Mądrości. Powtórz rzut dla wody pitnej."
           ],
@@ -601,7 +601,7 @@
             }
           ]
         },
-        "Zapotrzebowanie istoty na wodę wzrasta dwukrotnie, jeśli jest gorąco, chyba że ma ona odporność lub odporność na obrażenia od ognia.",
+        "Zapotrzebowanie istoty na wodę wzrasta dwukrotnie, jeśli jest gorąco, chyba że ma ona odporność lub niewrażliwość na obrażenia od ognia.",
         {
           "type": "table",
           "caption": "Zapotrzebowanie na żywność i wodę",
@@ -621,8 +621,8 @@
             [
               "Malutki",
               "1/4 jednostki",
-              "1 ss., 2 sp",
-              "7 ss., 5 kp"
+              "1 ss., 2 sm",
+              "7 ss., 5 sm"
             ],
             [
               "Mały",
@@ -643,13 +643,13 @@
               "14 sz"
             ],
             [
-              "Ogromny",
+              "Wielki",
               "16 jednostek",
               "8 sz",
               "56 sz"
             ],
             [
-              "Olbrzymi",
+              "Gigantyczny",
               "64 jednostki",
               "32 sz",
               "224 sz"
@@ -670,7 +670,7 @@
     },
     "0:007": {
       "type": "entries",
-      "name": "Żerowanie",
+      "name": "Zbieractwo",
       "entries": [
         "Postacie mogą polować lub zbierać żywność i wodę, podczas gdy drużyna podróżuje w normalnym lub wolnym tempie. Postać żerująca tworzy Mądrość ({@skill Survival}) przeciwko ST określonemu przez teren (patrz tabela Żerowania na ekranie MG). Po udanym teście postać gromadzi równe jednostki żywności {@dice 1d6} + ich modyfikator Mądrości. Powtórz rzut dla wody pitnej."
       ],
@@ -680,7 +680,7 @@
       "type": "section",
       "name": "Pościgi w dziczy",
       "entries": [
-        "Kiedy pościg rozpoczyna się na pustyni, MG może skorzystać z tych zasad, aby określić, czy ścigający dogoni swoją zdobycz.",
+        "Kiedy pościg rozpoczyna się w dziczy, MG może skorzystać z tych zasad, aby określić, czy ścigający dogoni swoją zdobycz.",
         {
           "type": "entries",
           "name": "Gra w pościg",
@@ -713,7 +713,7 @@
                 },
                 {
                   "type": "item",
-                  "name": "5. Rozpocznij następną rundę",
+                  "name": "5. Rozpocznijcie następną rundę",
                   "entry": "Kiedy wszyscy biorący udział w pościgu wykonają swoją turę, runda się kończy, a MG ustala, czy pościg się zakończy, jak opisano w sekcji \"Zakończenie pościgu\" na drugiej stronie tego arkusza. Jeśli pościg się nie zakończy, powtarzaj kroki 3-5, aż dobiegnie końca."
                 }
               ]
@@ -732,11 +732,11 @@
               "rows": [
                 [
                   1,
-                  "Twoja ścieżka prowadzi przez nierówny kawałek zarośli. Wykonaj test Siły ({@skill Athletics}) {@dc 10} lub Zręczności ({@skill Acrobatics}) (twój wybór), aby ominąć zarośla. W przypadku niepowodzenia kontroli szczotka liczy się jako 5 stóp {@quickref difficult terrain||3}."
+                  "Twoja ścieżka prowadzi przez nierówny kawałek zarośli. Wykonaj test Siły ({@skill Athletics}) {@dc 10} lub Zręczności ({@skill Acrobatics}) (twój wybór), aby ominąć zarośla. W przypadku niepowodzenia testu szczotka liczy się jako 5 stóp {@quickref difficult terrain||3}."
                 ],
                 [
                   2,
-                  "Nierówny teren może spowolnić twoje postępy. Wykonaj test Zręczności ({@skill Acrobatics}) {@dc 10}, aby poruszać się po obszarze. W przypadku niepowodzenia kontroli grunt liczy się jako 10 stóp {@quickref difficult terrain||3}."
+                  "Nierówny teren może spowolnić twoje postępy. Wykonaj test Zręczności ({@skill Acrobatics}) {@dc 10}, aby poruszać się po obszarze. W przypadku niepowodzenia testu grunt liczy się jako 10 stóp {@quickref difficult terrain||3}."
                 ],
                 [
                   3,
@@ -752,11 +752,11 @@
                 ],
                 [
                   6,
-                  "Nagły spadek zaskakuje cię. Zrób rzut obronny na Zręczność {@dc 10} pozwalający ominąć przeszkodę. W przypadku nieudanego zapisu spadasz {@dice 1d4 x 5} stopy, biorąc {@damage 1d6} obrażenia obuchowe na każde 10 stóp upadku w normalny sposób i ląduje {@condition prone}."
+                  "Nagły spadek zaskakuje cię. Zrób rzut obronny na Zręczność {@dc 10} pozwalający ominąć przeszkodę. W przypadku nieudanego rzutu obronnego spadasz {@dice 1d4 x 5} stopy, biorąc {@damage 1d6} obrażenia obuchowe na każde 10 stóp upadku w normalny sposób i ląduje {@condition prone}."
                 ],
                 [
                   7,
-                  "Wpadasz w pułapkę. Zrób rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego zapisu zostajesz złapany w sidła i {@condition restrained}. W ramach akcji ty lub osoba znajdująca się w promieniu 5 stóp od ciebie możesz wykonać: test Siły {@dc 10}, uwalniający cię od sukcesu. Sidła można również zniszczyć; ma KP 10 i 5 punktów wytrzymałości i jest niewrażliwy na trucizny i obrażenia psychiczne. Powikłanie"
+                  "Wpadasz w pułapkę. Zrób rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego zostajesz złapany w sidła i {@condition restrained}. W ramach akcji ty lub osoba znajdująca się w promieniu 5 stóp od ciebie możesz wykonać: test Siły {@dc 10}, uwalniający cię od sukcesu. Sidła można również zniszczyć; ma KP 10 i 5 punktów wytrzymałości i jest niewrażliwy na trucizny i obrażenia psychiczne. Powikłanie"
                 ],
                 [
                   8,
@@ -764,7 +764,7 @@
                 ],
                 [
                   9,
-                  "Twoja ścieżka prowadzi w pobliżu kępy brzytwy. Zrób rzut obronny na Zręczność {@dc 15} lub wykonaj 10 stóp ruchu (twój wybór), aby uniknąć brzytwy. W przypadku nieudanego zapisu bierzesz {@damage 1d10} obrażenia sieczne."
+                  "Twoja ścieżka prowadzi w pobliżu kępy brzytwy. Zrób rzut obronny na Zręczność {@dc 15} lub wykonaj 10 stóp ruchu (twój wybór), aby uniknąć brzytwy. W przypadku nieudanego rzutu obronnego bierzesz {@damage 1d10} obrażenia sieczne."
                 ],
                 [
                   10,
@@ -778,9 +778,9 @@
             },
             {
               "type": "entries",
-              "name": "Ozdobny",
+              "name": "Bieg",
               "entries": [
-                "W trakcie pościgu możesz zabrać {@action Dash} wykonaj ograniczoną liczbę razy, zanim podejmiesz ryzyko {@condition exhaustion}. Liczba ta równa się 3 + twój modyfikator Kondycji. Każde dodatkowe {@action Dash} akcja, którą podejmiesz po tej liczbie podczas pościgu, wymaga powodzenia na {@dc 10} Sprawdź Kondycję na koniec swojej tury lub zyskaj 1 poziom {@condition exhaustion}.",
+                "W trakcie pościgu możesz zabrać {@action Dash} wykonaj ograniczoną liczbę razy, zanim podejmiesz ryzyko {@condition exhaustion}. Liczba ta równa się 3 + twój modyfikator Kondycji. Każde dodatkowe {@action Dash} akcja, którą podejmiesz po tej liczbie podczas pościgu, wymaga powodzenia na test Kondycji {@dc 10} na koniec swojej tury lub zyskaj 1 poziom {@condition exhaustion}.",
                 "Wycofujesz się z pościgu, jeśli {@condition exhaustion} osiągnie poziom 5, ponieważ twoja prędkość wynosi 0. Kończąc krótki lub długi odpoczynek, możesz usunąć wszystkie poziomy {@condition exhaustion} zyskałeś, biorąc {@action Dash} akcję dodatkowe razy podczas pościgu."
               ],
               "id": "00a"
@@ -824,7 +824,7 @@
                   "Korzyść"
                 ],
                 [
-                  "Quarry nie ma za czym się ukryć",
+                  "Ścigany nie ma za czym się ukryć",
                   "Utrudnienie"
                 ],
                 [
@@ -892,7 +892,7 @@
             },
             {
               "type": "item",
-              "name": "5. Rozpocznij następną rundę",
+              "name": "5. Rozpocznijcie następną rundę",
               "entry": "Kiedy wszyscy biorący udział w pościgu wykonają swoją turę, runda się kończy, a MG ustala, czy pościg się zakończy, jak opisano w sekcji \"Zakończenie pościgu\" na drugiej stronie tego arkusza. Jeśli pościg się nie zakończy, powtarzaj kroki 3-5, aż dobiegnie końca."
             }
           ]
@@ -911,11 +911,11 @@
           "rows": [
             [
               1,
-              "Twoja ścieżka prowadzi przez nierówny kawałek zarośli. Wykonaj test Siły ({@skill Athletics}) {@dc 10} lub Zręczności ({@skill Acrobatics}) (twój wybór), aby ominąć zarośla. W przypadku niepowodzenia kontroli szczotka liczy się jako 5 stóp {@quickref difficult terrain||3}."
+              "Twoja ścieżka prowadzi przez nierówny kawałek zarośli. Wykonaj test Siły ({@skill Athletics}) {@dc 10} lub Zręczności ({@skill Acrobatics}) (twój wybór), aby ominąć zarośla. W przypadku niepowodzenia testu szczotka liczy się jako 5 stóp {@quickref difficult terrain||3}."
             ],
             [
               2,
-              "Nierówny teren może spowolnić twoje postępy. Wykonaj test Zręczności ({@skill Acrobatics}) {@dc 10}, aby poruszać się po obszarze. W przypadku niepowodzenia kontroli grunt liczy się jako 10 stóp {@quickref difficult terrain||3}."
+              "Nierówny teren może spowolnić twoje postępy. Wykonaj test Zręczności ({@skill Acrobatics}) {@dc 10}, aby poruszać się po obszarze. W przypadku niepowodzenia testu grunt liczy się jako 10 stóp {@quickref difficult terrain||3}."
             ],
             [
               3,
@@ -931,11 +931,11 @@
             ],
             [
               6,
-              "Nagły spadek zaskakuje cię. Zrób rzut obronny na Zręczność {@dc 10} pozwalający ominąć przeszkodę. W przypadku nieudanego zapisu spadasz {@dice 1d4 x 5} stopy, biorąc {@damage 1d6} obrażenia obuchowe na każde 10 stóp upadku w normalny sposób i ląduje {@condition prone}."
+              "Nagły spadek zaskakuje cię. Zrób rzut obronny na Zręczność {@dc 10} pozwalający ominąć przeszkodę. W przypadku nieudanego rzutu obronnego spadasz {@dice 1d4 x 5} stopy, biorąc {@damage 1d6} obrażenia obuchowe na każde 10 stóp upadku w normalny sposób i ląduje {@condition prone}."
             ],
             [
               7,
-              "Wpadasz w pułapkę. Zrób rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego zapisu zostajesz złapany w sidła i {@condition restrained}. W ramach akcji ty lub osoba znajdująca się w promieniu 5 stóp od ciebie możesz wykonać: test Siły {@dc 10}, uwalniający cię od sukcesu. Sidła można również zniszczyć; ma KP 10 i 5 punktów wytrzymałości i jest niewrażliwy na trucizny i obrażenia psychiczne. Powikłanie"
+              "Wpadasz w pułapkę. Zrób rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego zostajesz złapany w sidła i {@condition restrained}. W ramach akcji ty lub osoba znajdująca się w promieniu 5 stóp od ciebie możesz wykonać: test Siły {@dc 10}, uwalniający cię od sukcesu. Sidła można również zniszczyć; ma KP 10 i 5 punktów wytrzymałości i jest niewrażliwy na trucizny i obrażenia psychiczne. Powikłanie"
             ],
             [
               8,
@@ -943,7 +943,7 @@
             ],
             [
               9,
-              "Twoja ścieżka prowadzi w pobliżu kępy brzytwy. Zrób rzut obronny na Zręczność {@dc 15} lub wykonaj 10 stóp ruchu (twój wybór), aby uniknąć brzytwy. W przypadku nieudanego zapisu bierzesz {@damage 1d10} obrażenia sieczne."
+              "Twoja ścieżka prowadzi w pobliżu kępy brzytwy. Zrób rzut obronny na Zręczność {@dc 15} lub wykonaj 10 stóp ruchu (twój wybór), aby uniknąć brzytwy. W przypadku nieudanego rzutu obronnego bierzesz {@damage 1d10} obrażenia sieczne."
             ],
             [
               10,
@@ -957,9 +957,9 @@
         },
         {
           "type": "entries",
-          "name": "Ozdobny",
+          "name": "Bieg",
           "entries": [
-            "W trakcie pościgu możesz zabrać {@action Dash} wykonaj ograniczoną liczbę razy, zanim podejmiesz ryzyko {@condition exhaustion}. Liczba ta równa się 3 + twój modyfikator Kondycji. Każde dodatkowe {@action Dash} akcja, którą podejmiesz po tej liczbie podczas pościgu, wymaga powodzenia na {@dc 10} Sprawdź Kondycję na koniec swojej tury lub zyskaj 1 poziom {@condition exhaustion}.",
+            "W trakcie pościgu możesz zabrać {@action Dash} wykonaj ograniczoną liczbę razy, zanim podejmiesz ryzyko {@condition exhaustion}. Liczba ta równa się 3 + twój modyfikator Kondycji. Każde dodatkowe {@action Dash} akcja, którą podejmiesz po tej liczbie podczas pościgu, wymaga powodzenia na test Kondycji {@dc 10} na koniec swojej tury lub zyskaj 1 poziom {@condition exhaustion}.",
             "Wycofujesz się z pościgu, jeśli {@condition exhaustion} osiągnie poziom 5, ponieważ twoja prędkość wynosi 0. Kończąc krótki lub długi odpoczynek, możesz usunąć wszystkie poziomy {@condition exhaustion} zyskałeś, biorąc {@action Dash} akcję dodatkowe razy podczas pościgu."
           ],
           "id": "00a"
@@ -977,9 +977,9 @@
     },
     "1:00a": {
       "type": "entries",
-      "name": "Ozdobny",
+      "name": "Bieg",
       "entries": [
-        "W trakcie pościgu możesz zabrać {@action Dash} wykonaj ograniczoną liczbę razy, zanim podejmiesz ryzyko {@condition exhaustion}. Liczba ta równa się 3 + twój modyfikator Kondycji. Każde dodatkowe {@action Dash} akcja, którą podejmiesz po tej liczbie podczas pościgu, wymaga powodzenia na {@dc 10} Sprawdź Kondycję na koniec swojej tury lub zyskaj 1 poziom {@condition exhaustion}.",
+        "W trakcie pościgu możesz zabrać {@action Dash} wykonaj ograniczoną liczbę razy, zanim podejmiesz ryzyko {@condition exhaustion}. Liczba ta równa się 3 + twój modyfikator Kondycji. Każde dodatkowe {@action Dash} akcja, którą podejmiesz po tej liczbie podczas pościgu, wymaga powodzenia na test Kondycji {@dc 10} na koniec swojej tury lub zyskaj 1 poziom {@condition exhaustion}.",
         "Wycofujesz się z pościgu, jeśli {@condition exhaustion} osiągnie poziom 5, ponieważ twoja prędkość wynosi 0. Kończąc krótki lub długi odpoczynek, możesz usunąć wszystkie poziomy {@condition exhaustion} zyskałeś, biorąc {@action Dash} akcję dodatkowe razy podczas pościgu."
       ],
       "id": "00a"
@@ -1020,7 +1020,7 @@
               "Korzyść"
             ],
             [
-              "Quarry nie ma za czym się ukryć",
+              "Ścigany nie ma za czym się ukryć",
               "Utrudnienie"
             ],
             [

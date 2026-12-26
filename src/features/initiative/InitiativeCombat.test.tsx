@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
@@ -155,10 +155,29 @@ describe('conditions, effects and concentration', () => {
       screen.getByRole('dialog', { name: 'Add an effect to Unnamed' }),
     ).toBeVisible();
     await user.click(within(dialog).getByRole('button', { name: 'Close' }));
+    await user.click(screen.getAllByRole('button', { name: 'Cancel' }).at(-1)!);
+    expect(within(dialog).getByLabelText('Effect')).toHaveValue('One more');
+    await user.click(within(dialog).getByRole('button', { name: 'Close' }));
+    await user.click(screen.getByRole('button', { name: 'Discard changes' }));
+    expect(screen.queryByRole('dialog', { name: 'Add an effect to Unnamed' })).toBeNull();
     state().updateCombatant(state().combatants[0]!.id, { hpCurrent: 15 });
     expect(await screen.findByText(/^Unnamed took 5 damage/)).toBeVisible();
     await user.type(screen.getByRole('textbox', { name: 'Notes for Unnamed' }), 'X');
     expect(state().combatants[0]!.conditions).toBe('X');
+  });
+
+  it('puts the order above the add section only during a fight', () => {
+    const headings = () =>
+      screen
+        .getAllByRole('heading', { level: 2 })
+        .map((heading) => heading.id)
+        .filter((id) => /^initiative-(?:add|queue)-title$/.test(id));
+    openPage([row('Mage', 20)]);
+    expect(headings()).toEqual(['initiative-add-title', 'initiative-queue-title']);
+    act(() =>
+      state().restore({ combatants: [row('Mage', 20)], round: 1, turnId: 'Mage' }),
+    );
+    expect(headings()).toEqual(['initiative-queue-title', 'initiative-add-title']);
   });
 
   it('hides reminders for removed participants', async () => {
@@ -201,6 +220,20 @@ describe('legendary creatures', () => {
     await user.click(button('Start combat'));
     await user.click(button('Next turn'));
     expect(state().combatants[0]!.legendary).toEqual({ max: 2, used: 0 });
+  });
+
+  it('edits lair actions without hit points, armor class and legendary counts', async () => {
+    const user = userEvent.setup();
+    openPage([row('Lair', 20, { lair: true, hpCurrent: null, hpMax: null })]);
+    await user.click(button('Edit Lair'));
+    const dialog = screen.getByRole('dialog', { name: 'Edit Lair' });
+    for (const name of ['Current HP', 'AC', 'Legendary actions', 'Legendary Resistance'])
+      expect(within(dialog).queryByLabelText(name)).toBeNull();
+    const input = within(dialog).getByRole('textbox', { name: 'Name' });
+    await user.clear(input);
+    await user.type(input, 'Volcano');
+    await user.click(within(dialog).getByRole('button', { name: 'Save' }));
+    expect(state().combatants[0]).toMatchObject({ name: 'Volcano', lair: true });
   });
 
   it('edits legendary counts in the form and validates them', async () => {

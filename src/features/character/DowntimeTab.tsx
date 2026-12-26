@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Hammer } from 'lucide-react';
+import { Hammer, Plus } from 'lucide-react';
 import type { ItemEntry } from '@/data/compendium/types';
 import { loadLocalizedItems } from '@/data/compendium/overlay';
 import { DAY_MINUTES, TITLE_LIMIT } from '@/features/calendar/model';
@@ -10,6 +10,7 @@ import { Link } from '@/i18n/path';
 import { useLocale } from '@/i18n/pathUtils';
 import { useT } from '@/i18n/useT';
 import { itemRow } from './compendiumRows';
+import { addedItem } from './situations';
 import { NumberField, TextArea, TextField } from './fields';
 import {
   DOWNTIME_KINDS,
@@ -48,7 +49,7 @@ function ProjectCard({
       className="flex gap-2 rounded-lg border border-ink-700 p-3"
     >
       <div className="flex min-w-0 flex-1 flex-col gap-3">
-        <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_12rem]">
+        <div className="grid gap-3 grid-cols-1 sm:grid-cols-[minmax(0,1fr)_12rem]">
           <TextField
             label={t('character.downtime.name')}
             value={project.name}
@@ -87,6 +88,7 @@ function ProjectCard({
             value={project.cost}
             min={0}
             max={MAX_DOWNTIME_COST}
+            decimal
             onChange={(cost) => onPatch({ cost })}
           />
         </div>
@@ -98,7 +100,7 @@ function ProjectCard({
             })}
           </p>
           <progress
-            className="h-2 w-full accent-arcane-500"
+            className="progress-bar"
             value={Math.min(project.done, project.days)}
             max={project.days}
             aria-label={t('character.downtime.progressLabel', { name })}
@@ -107,6 +109,7 @@ function ProjectCard({
         {finished ? (
           !project.added && (
             <Button size="sm" className="self-start" onClick={onDeliver}>
+              <Plus size={16} aria-hidden="true" />{' '}
               {t('character.downtime.addToInventory')}
             </Button>
           )
@@ -208,7 +211,8 @@ export function DowntimeTab({ character, update }: SectionProps) {
         locale,
       ).catch(() => []);
       const entry = items.find((entry) => entry.id === project.itemId);
-      if (entry) item = itemRow(entry);
+      if (entry)
+        item = addedItem(character, itemRow(entry, 1, character.weaponProficiencies));
     }
     update({
       inventory: [...character.inventory, item],

@@ -1,21 +1,21 @@
 {
   "blindsight": {
-    "name": "Ślepowzrok",
+    "name": "Ślepowidzenie",
     "entries": [
-      "Jeśli posiadasz Ślepowzrok, widzisz w określonym zasięgu bez polegania na fizycznym wzroku. W tym zasięgu widzisz wszystko, co nie znajduje się za {@variantrule Cover|XPHB|Pełną Osłoną}, nawet jeśli masz stan {@condition Blinded|XPHB} lub przebywasz w {@variantrule Darkness|XPHB}. Ponadto w tym zasięgu widzisz coś, co ma stan {@condition Invisible|XPHB}."
+      "Jeśli posiadasz Ślepowidzenie, widzisz w określonym zasięgu bez polegania na fizycznym wzroku. W tym zasięgu widzisz wszystko, co nie znajduje się za {@variantrule Cover|XPHB|Pełną Osłoną}, nawet jeśli masz stan {@condition Blinded|XPHB|Oślepiony} lub przebywasz w {@variantrule Darkness|XPHB|ciemności}. Ponadto w tym zasięgu widzisz coś, co ma stan {@condition Invisible|XPHB|Niewidzialny}."
     ]
   },
   "darkvision": {
     "name": "Widzenie w Ciemności",
     "entries": [
-      "Jeśli posiadasz Widzenie w Ciemności, widzisz w {@variantrule Dim Light|XPHB} w określonym zasięgu tak, jakby to było {@variantrule Bright Light|XPHB}, a w {@variantrule Darkness|XPHB} w tym zasięgu tak, jakby to było {@variantrule Dim Light|XPHB}. W tej {@variantrule Darkness|XPHB} rozróżniasz kolory jedynie jako odcienie szarości."
+      "Jeśli posiadasz Widzenie w Ciemności, widzisz w {@variantrule Dim Light|XPHB|półmroku} w określonym zasięgu tak, jakby to było {@variantrule Bright Light|XPHB|jasnym światłem}, a w {@variantrule Darkness|XPHB|ciemności} w tym zasięgu tak, jakby to było {@variantrule Dim Light|XPHB|półmrokiem}. W tej {@variantrule Darkness|XPHB|ciemności} rozróżniasz kolory jedynie jako odcienie szarości."
     ]
   },
   "tremorsense": {
     "name": "Wyczuwanie drgań",
     "entries": [
-      "Stwór posiadający Wyczuwanie drgań może określić lokalizację stworów i poruszających się obiektów w określonym zasięgu, pod warunkiem że stwór posiadający Wyczuwanie drgań oraz wszystko, co wykrywa, mają kontakt z tą samą powierzchnią (na przykład ziemią, ścianą lub sufitem) lub tą samą cieczą.",
-      "Wyczuwanie drgań nie wykrywa stworów ani obiektów w powietrzu i nie liczy się jako forma wzroku."
+      "Stworzenie posiadające Wyczuwanie drgań może określić lokalizację stworzeń i poruszających się obiektów w określonym zasięgu, pod warunkiem że stworzenie posiadające Wyczuwanie drgań oraz wszystko, co wykrywa, mają kontakt z tą samą powierzchnią (na przykład ziemią, ścianą lub sufitem) lub tą samą cieczą.",
+      "Wyczuwanie drgań nie wykrywa stworzeń ani obiektów w powietrzu i nie liczy się jako forma wzroku."
     ]
   },
   "truesight": {
@@ -30,14 +30,14 @@
             "type": "item",
             "name": "Ciemność",
             "entries": [
-              "Widzisz w normalnej i magicznej {@variantrule Darkness|XPHB}."
+              "Widzisz w normalnej i magicznej {@variantrule Darkness|XPHB|ciemności}."
             ]
           },
           {
             "type": "item",
             "name": "Niewidzialność",
             "entries": [
-              "Widzisz stwory i obiekty mające stan {@condition Invisible|XPHB}."
+              "Widzisz stworzenia i obiekty mające stan {@condition Invisible|XPHB|Niewidzialny}."
             ]
           },
           {
@@ -51,7 +51,7 @@
             "type": "item",
             "name": "Przemiany",
             "entries": [
-              "Dostrzegasz prawdziwą postać każdego widzianego przez siebie stwora lub obiektu, który został przemieniony magią."
+              "Dostrzegasz prawdziwą postać każdego widzianego przez siebie stworzenia lub obiektu przemienionego magią."
             ]
           },
           {
@@ -66,27 +66,27 @@
     ]
   },
   "blindsight-phb": {
-    "name": "Ślepowzrok",
+    "name": "Ślepowidzenie",
     "entries": [
-      "Stwór posiadający ślepowzrok potrafi postrzegać otoczenie bez polegania na wzroku, w określonym promieniu. Zmysł ten posiadają stwory bez oczu, takie jak maziska, oraz stwory z echolokacją lub wyostrzonymi zmysłami, takie jak nietoperze i prawdziwe smoki."
+      "Stworzenie posiadające ślepowidzenie potrafi postrzegać otoczenie bez polegania na wzroku, w określonym promieniu. Zmysł ten posiadają stworzenia bez oczu, takie jak maziska, oraz stworzenia z echolokacją lub wyostrzonymi zmysłami, takie jak nietoperze i prawdziwe smoki."
     ]
   },
   "darkvision-phb": {
     "name": "Widzenie w Ciemności",
     "entries": [
-      "Wiele stworów w światach fantasy, zwłaszcza tych zamieszkujących podziemia, posiada widzenie w ciemności. W określonym zasięgu stwór posiadający widzenie w ciemności widzi w słabym świetle tak, jakby to było jasne światło, a w ciemności tak, jakby to było słabe światło, więc obszary ciemności są dla niego jedynie słabo zasłonięte. Jednak stwór taki nie rozróżnia w tej ciemności kolorów, a jedynie odcienie szarości."
+      "Wiele stworzeń w światach fantasy, zwłaszcza tych zamieszkujących podziemia, posiada widzenie w ciemności. W określonym zasięgu stworzenie posiadające widzenie w ciemności widzi w słabym świetle tak, jakby to było jasne światło, a w ciemności tak, jakby to było słabe światło, więc obszary ciemności są dla niego jedynie słabo zasłonięte. Jednak stworzenie takie nie rozróżnia w tej ciemności kolorów, a jedynie odcienie szarości."
     ]
   },
   "tremorsense-mm": {
     "name": "Wyczuwanie drgań",
     "entries": [
-      "Stwór posiadający wyczuwanie drgań może wykrywać i określać źródło wibracji w określonym promieniu, pod warunkiem że stwór ten oraz źródło wibracji mają kontakt z tym samym podłożem lub substancją. Wyczuwania drgań nie można użyć do wykrywania stworów latających lub bezcielesnych. Zmysł ten posiada wiele stworów kopiących, takich jak ankhegi i mroczniki."
+      "Stworzenie posiadające wyczuwanie drgań może wykrywać i określać źródło wibracji w określonym promieniu, pod warunkiem że stworzenie to oraz źródło wibracji mają kontakt z tym samym podłożem lub substancją. Wyczuwania drgań nie można użyć do wykrywania stworzeń latających lub bezcielesnych. Zmysł ten posiada wiele stworzeń kopiących, takich jak ankhegi i mroczniki."
     ]
   },
   "truesight-phb": {
     "name": "Prawdziwe Widzenie",
     "entries": [
-      "Stwór posiadający prawdziwe widzenie potrafi, w określonym zasięgu, widzieć w normalnej i magicznej ciemności, widzieć niewidzialne stwory i obiekty, automatycznie wykrywać iluzje wzrokowe i zdawać przeciwko nim rzuty obronne, a także dostrzegać oryginalną postać zmiennokształtnego lub stwora przemienionego magią. Ponadto stwór taki widzi Plan Eteru."
+      "Stworzenie posiadające prawdziwe widzenie potrafi, w określonym zasięgu, widzieć w normalnej i magicznej ciemności, widzieć niewidzialne stworzenia i obiekty, automatycznie wykrywać iluzje wzrokowe i zdawać przeciwko nim rzuty obronne, a także dostrzegać oryginalną postać zmiennokształtnego lub stworzenie przemienione magią. Ponadto stworzenie takie widzi Plan Eteru."
     ]
   }
 }

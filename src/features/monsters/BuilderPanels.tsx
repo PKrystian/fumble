@@ -1,3 +1,6 @@
+import { diceText } from '@/features/dice/diceText';
+import { parseMarkup } from '@/features/compendium/markup';
+import { StaticReading } from '@/features/ui/staticReading';
 import { ArrowDown, ArrowUp, Plus, Swords, Trash2 } from 'lucide-react';
 import { type ReactNode, useId, useState } from 'react';
 import { NumberField, TextArea, TextField } from '@/features/character/fields';
@@ -5,6 +8,7 @@ import { Button, IconButton, Select, ToggleChip } from '@/features/ui/primitives
 import { panelClass } from '@/features/ui/styles';
 import { useT } from '@/i18n/useT';
 import { AttackDialog } from './AttackDialog';
+import { localSpeed } from './labels';
 import { calculateCr, CR_ROWS, crRow, type Defense } from './cr';
 import {
   ABILITIES,
@@ -22,7 +26,7 @@ import { useMonsterBuilderStore } from './store';
 function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className={panelClass('flex flex-col gap-4 p-4')}>
-      <h2 className="text-lg font-semibold text-ink-50">{title}</h2>
+      <h2 className="panel-title">{title}</h2>
       {children}
     </section>
   );
@@ -53,11 +57,11 @@ function SelectField({
 }
 
 export function BasicsPanel({ draft }: { draft: MonsterDraft }) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const update = useMonsterBuilderStore((state) => state.update);
   return (
     <Panel title={t('monsterBuilder.basics.title')}>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 grid-cols-1 sm:grid-cols-2">
         <TextField
           label={t('monsterBuilder.basics.name')}
           value={draft.name}
@@ -106,7 +110,9 @@ export function BasicsPanel({ draft }: { draft: MonsterDraft }) {
           value={draft.hitDice}
           min={1}
           max={100}
-          hint={t('monsterBuilder.basics.hp', { hp: hitPoints(draft).formula })}
+          hint={t('monsterBuilder.basics.hp', {
+            hp: diceText(hitPoints(draft).formula, locale),
+          })}
           onChange={(hitDice) => update({ hitDice })}
         />
         <NumberField
@@ -118,7 +124,7 @@ export function BasicsPanel({ draft }: { draft: MonsterDraft }) {
         />
         <TextField
           label={t('monsterBuilder.basics.speed')}
-          value={draft.speed}
+          value={localSpeed(draft.speed, t)}
           onChange={(speed) => update({ speed: speed.slice(0, 300) })}
         />
         <SelectField
@@ -130,7 +136,7 @@ export function BasicsPanel({ draft }: { draft: MonsterDraft }) {
             <option key={row.cr} value={row.cr}>
               {t('monsterBuilder.basics.crOption', {
                 cr: row.cr,
-                xp: row.xp,
+                xp: row.xp.toLocaleString(locale),
                 pb: row.pb,
               })}
             </option>
@@ -202,7 +208,7 @@ export function DetailsPanel({ draft }: { draft: MonsterDraft }) {
   const update = useMonsterBuilderStore((state) => state.update);
   return (
     <Panel title={t('monsterBuilder.details.title')}>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 grid-cols-1 sm:grid-cols-2">
         {DETAIL_FIELDS.map((field) => (
           <TextField
             key={field}
@@ -232,7 +238,7 @@ export function SectionsPanel({
   draft: MonsterDraft;
   kind: SectionKind;
 }) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const store = useMonsterBuilderStore();
   const [attacking, setAttacking] = useState(false);
   const list = draft.sections[kind];
@@ -286,8 +292,8 @@ export function SectionsPanel({
                 <ArrowDown size={16} aria-hidden="true" />
               </IconButton>
               <IconButton
+                variant="remove"
                 label={t('monsterBuilder.sections.remove', { name: label(section.name) })}
-                variant="ghost"
                 size="sm"
                 onClick={() => store.removeSection(kind, section.id)}
               >
@@ -302,10 +308,21 @@ export function SectionsPanel({
                 store.updateSection(kind, section.id, { text: text.slice(0, 4000) })
               }
             />
+            {section.text.includes('{@') && (
+              <div className="rounded-lg border border-ink-700 p-3 text-sm text-ink-200">
+                <p className="mb-1 text-xs text-ink-400">
+                  {t('monsterBuilder.sections.markup')}
+                </p>
+                <StaticReading.Provider value>
+                  {section.text.split(/\n{2,}/).map((paragraph, index) => (
+                    <p key={index}>{parseMarkup(paragraph, locale)}</p>
+                  ))}
+                </StaticReading.Provider>
+              </div>
+            )}
           </li>
         ))}
       </ol>
-      <p className="text-xs text-ink-400">{t('monsterBuilder.sections.hint')}</p>
       <div className="flex flex-wrap gap-2">
         <Button
           size="sm"
@@ -356,7 +373,7 @@ export function CrPanel({ draft }: { draft: MonsterDraft }) {
   return (
     <Panel title={t('monsterBuilder.cr.title')}>
       <p className="text-sm text-ink-300">{t('monsterBuilder.cr.method')}</p>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 grid-cols-1 sm:grid-cols-2">
         <NumberField
           label={t('monsterBuilder.cr.dpr')}
           value={calc.dpr}
@@ -423,7 +440,7 @@ export function CrPanel({ draft }: { draft: MonsterDraft }) {
           {t('monsterBuilder.cr.magicResistance')}
         </ToggleChip>
       </div>
-      <dl className="grid gap-3 sm:grid-cols-3">
+      <dl className="grid gap-3 grid-cols-1 sm:grid-cols-3">
         <div className="rounded-lg border border-ink-700 bg-ink-950 p-3">
           <dt className="text-xs uppercase tracking-wide text-ink-400">
             {t('monsterBuilder.cr.defensive')}

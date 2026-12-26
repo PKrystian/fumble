@@ -78,4 +78,21 @@ describe('ResourcesPanel', () => {
       screen.getByRole('button', { name: 'Spend one use of Lay on Hands' }),
     ).toBeDisabled();
   });
+
+  it('fills uses from class features on request', () => {
+    const rage = { key: 'rage', name: 'Rage', max: 3, reset: 'long' } as const;
+    render(
+      <SheetHarness
+        initial={createCharacter('Mira')}
+        component={(props) => <ResourcesPanel {...props} computed={[rage]} />}
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Update from class features' }));
+    expect(currentCharacter().resources).toEqual([
+      expect.objectContaining({ ...rage, used: 0 }),
+    ]);
+    expect(
+      screen.queryByRole('button', { name: 'Update from class features' }),
+    ).toBeNull();
+  });
 });

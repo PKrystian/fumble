@@ -10,14 +10,14 @@
             "type": "entries",
             "name": "Nie widzisz",
             "entries": [
-              "Nie widzisz i automatycznie nie zdajesz każdego testu umiejętności wymagającego wzroku."
+              "Nie widzisz i automatycznie nie zdajesz każdego testu cechy wymagającego wzroku."
             ]
           },
           {
             "type": "entries",
             "name": "Ataki pod wpływem",
             "entries": [
-              "Rzuty na {@action Attack|XPHB} przeciwko tobie mają {@variantrule Advantage|XPHB}, a twoje rzuty ataku mają {@variantrule Disadvantage|XPHB}."
+              "Rzuty ataku przeciwko tobie mają {@variantrule Advantage|XPHB|przewagę}, a twoje rzuty ataku mają {@variantrule Disadvantage|XPHB|utrudnienie}."
             ]
           }
         ]
@@ -28,7 +28,7 @@
   "bloodied": {
     "name": "Skrwawiony",
     "entries": [
-      "Stwór jest Skrwawiony, gdy pozostało mu połowa lub mniej jego {@variantrule Hit Points|XPHB}."
+      "Stworzenie jest Skrwawione, gdy pozostało mu połowa lub mniej jego {@variantrule Hit Points|XPHB|punktów wytrzymałości}."
     ],
     "kind": "status"
   },
@@ -50,7 +50,7 @@
             "type": "entries",
             "name": "Przewaga społeczna",
             "entries": [
-              "Czarujący ma {@variantrule Advantage|XPHB} przy każdym teście umiejętności mającym na celu interakcję z tobą w sferze towarzyskiej."
+              "Czarujący ma {@variantrule Advantage|XPHB|przewagę} przy każdym teście cechy mającym na celu interakcję z tobą w sferze towarzyskiej."
             ]
           }
         ]
@@ -83,7 +83,7 @@
             "type": "entries",
             "name": "Nieprzytomność lub śmierć",
             "entries": [
-              "Twoja Koncentracja kończy się, jeśli masz stan {@condition Incapacitated|XPHB} lub umierasz."
+              "Twoja Koncentracja kończy się, jeśli masz stan {@condition Incapacitated|XPHB|Bezradny} lub umierasz."
             ]
           }
         ]
@@ -102,7 +102,7 @@
             "type": "entries",
             "name": "Nie słyszysz",
             "entries": [
-              "Nie słyszysz i automatycznie nie zdajesz każdego testu umiejętności wymagającego słuchu."
+              "Nie słyszysz i automatycznie nie zdajesz każdego testu cechy wymagającego słuchu."
             ]
           }
         ]
@@ -135,14 +135,14 @@
             "type": "entries",
             "name": "Zmniejszona prędkość",
             "entries": [
-              "Twoja {@variantrule Speed|XPHB} jest zmniejszona o liczbę stóp równą 5 razy twój poziom Wyczerpania."
+              "Twoja {@variantrule Speed|XPHB|szybkość} jest zmniejszona o liczbę stóp równą 5 razy twój poziom Wyczerpania."
             ]
           },
           {
             "type": "entries",
             "name": "Usuwanie poziomów wyczerpania",
             "entries": [
-              "Zakończenie {@variantrule Long Rest|XPHB} usuwa 1 poziom Wyczerpania. Gdy twój poziom Wyczerpania osiągnie 0, stan się kończy."
+              "Zakończenie {@variantrule Long Rest|XPHB|długiego odpoczynku} usuwa 1 poziom Wyczerpania. Gdy twój poziom Wyczerpania osiągnie 0, stan się kończy."
             ]
           }
         ]
@@ -159,9 +159,9 @@
         "entries": [
           {
             "type": "entries",
-            "name": "Wpływ na testy umiejętności i ataki",
+            "name": "Wpływ na testy cech i ataki",
             "entries": [
-              "Masz {@variantrule Disadvantage|XPHB} przy testach umiejętności i rzutach ataku, dopóki źródło strachu znajduje się w polu widzenia."
+              "Masz {@variantrule Disadvantage|XPHB|utrudnienie} przy testach cech i rzutach ataku, dopóki źródło strachu znajduje się w polu widzenia."
             ]
           },
           {
@@ -187,21 +187,21 @@
             "type": "entries",
             "name": "Prędkość 0",
             "entries": [
-              "Twoja {@variantrule Speed|XPHB} wynosi 0 i nie może wzrosnąć."
+              "Twoja {@variantrule Speed|XPHB|szybkość} wynosi 0 i nie może wzrosnąć."
             ]
           },
           {
             "type": "entries",
             "name": "Wpływ na ataki",
             "entries": [
-              "Masz {@variantrule Disadvantage|XPHB} przy rzutach ataku przeciwko każdemu celowi innemu niż chwytający."
+              "Masz {@variantrule Disadvantage|XPHB|utrudnienie} przy rzutach ataku przeciwko każdemu celowi innemu niż chwytający."
             ]
           },
           {
             "type": "entries",
             "name": "Możliwość przemieszczenia",
             "entries": [
-              "Chwytający może cię ciągnąć lub nieść podczas ruchu, ale każda stopa ruchu kosztuje go 1 dodatkową stopę, chyba że jesteś Filigranowy lub o dwa lub więcej rozmiarów mniejszy od niego."
+              "Chwytający może cię ciągnąć lub nieść podczas ruchu, ale każda stopa ruchu kosztuje go 1 dodatkową stopę, chyba że jesteś Malutki lub o dwa lub więcej rozmiarów mniejszy od niego."
             ]
           }
         ]
@@ -220,14 +220,14 @@
             "type": "entries",
             "name": "Bezczynność",
             "entries": [
-              "Nie możesz wykonać żadnej {@variantrule Action|XPHB|Akcji}, {@variantrule Bonus Action|XPHB} ani {@variantrule Reaction|XPHB}."
+              "Nie możesz wykonać żadnej {@variantrule Action|XPHB|Akcji}, {@variantrule Bonus Action|XPHB|Akcja Dodatkowa} ani {@variantrule Reaction|XPHB|Reakcja}."
             ]
           },
           {
             "type": "entries",
             "name": "Brak koncentracji",
             "entries": [
-              "Twoja {@status Concentration|XPHB} zostaje przerwana."
+              "Twoja {@status Concentration|XPHB|koncentracja} zostaje przerwana."
             ]
           },
           {
@@ -241,7 +241,7 @@
             "type": "entries",
             "name": "Zaskoczenie",
             "entries": [
-              "Jeśli jesteś Bezradny w momencie rzutu na {@variantrule Initiative|XPHB}, masz {@variantrule Disadvantage|XPHB} przy tym rzucie."
+              "Jeśli jesteś Bezradny w momencie rzutu na {@variantrule Initiative|XPHB|inicjatywę}, masz {@variantrule Disadvantage|XPHB|utrudnienie} przy tym rzucie."
             ]
           }
         ]
@@ -260,7 +260,7 @@
             "type": "entries",
             "name": "Zaskoczenie",
             "entries": [
-              "Jeśli jesteś Niewidzialny w momencie rzutu na {@variantrule Initiative|XPHB}, masz {@variantrule Advantage|XPHB} przy tym rzucie."
+              "Jeśli jesteś Niewidzialny w momencie rzutu na {@variantrule Initiative|XPHB|inicjatywę}, masz {@variantrule Advantage|XPHB|przewagę} przy tym rzucie."
             ]
           },
           {
@@ -274,7 +274,7 @@
             "type": "entries",
             "name": "Wpływ na ataki",
             "entries": [
-              "Rzuty na {@action Attack|XPHB} przeciwko tobie mają {@variantrule Disadvantage|XPHB}, a twoje rzuty ataku mają {@variantrule Advantage|XPHB}. Jeśli jakiś stwór w jakiś sposób może cię zobaczyć, nie zyskujesz tej korzyści przeciwko niemu."
+              "Rzuty ataku przeciwko tobie mają {@variantrule Disadvantage|XPHB|utrudnienie}, a twoje rzuty ataku mają {@variantrule Advantage|XPHB|przewagę}. Jeśli jakieś stworzenie w jakiś sposób może cię zobaczyć, nie zyskujesz tej korzyści przeciwko niemu."
             ]
           }
         ]
@@ -293,14 +293,14 @@
             "type": "entries",
             "name": "Bezradność",
             "entries": [
-              "Masz stan {@condition Incapacitated|XPHB}."
+              "Masz stan {@condition Incapacitated|XPHB|Bezradny}."
             ]
           },
           {
             "type": "entries",
             "name": "Prędkość 0",
             "entries": [
-              "Twoja {@variantrule Speed|XPHB} wynosi 0 i nie może wzrosnąć."
+              "Twoja {@variantrule Speed|XPHB|szybkość} wynosi 0 i nie może wzrosnąć."
             ]
           },
           {
@@ -314,14 +314,14 @@
             "type": "entries",
             "name": "Wpływ na ataki",
             "entries": [
-              "Rzuty na {@action Attack|XPHB} przeciwko tobie mają {@variantrule Advantage|XPHB}."
+              "Rzuty ataku przeciwko tobie mają {@variantrule Advantage|XPHB|przewagę}."
             ]
           },
           {
             "type": "entries",
             "name": "Automatyczne trafienia krytyczne",
             "entries": [
-              "Każdy rzut ataku, który cię trafia, jest {@variantrule Critical Hit|XPHB}, jeśli atakujący znajduje się w promieniu 5 stóp od ciebie."
+              "Każdy rzut ataku, który cię trafia, jest {@variantrule Critical Hit|XPHB|trafieniem krytycznym}, jeśli atakujący znajduje się w promieniu 5 stóp od ciebie."
             ]
           }
         ]
@@ -347,21 +347,21 @@
             "type": "entries",
             "name": "Bezradność",
             "entries": [
-              "Masz stan {@condition Incapacitated|XPHB}."
+              "Masz stan {@condition Incapacitated|XPHB|Bezradny}."
             ]
           },
           {
             "type": "entries",
             "name": "Prędkość 0",
             "entries": [
-              "Twoja {@variantrule Speed|XPHB} wynosi 0 i nie może wzrosnąć."
+              "Twoja {@variantrule Speed|XPHB|szybkość} wynosi 0 i nie może wzrosnąć."
             ]
           },
           {
             "type": "entries",
             "name": "Wpływ na ataki",
             "entries": [
-              "Rzuty na {@action Attack|XPHB} przeciwko tobie mają {@variantrule Advantage|XPHB}."
+              "Rzuty ataku przeciwko tobie mają {@variantrule Advantage|XPHB|przewagę}."
             ]
           },
           {
@@ -375,14 +375,14 @@
             "type": "entries",
             "name": "Odporność na obrażenia",
             "entries": [
-              "Masz {@variantrule Resistance|XPHB} na wszystkie obrażenia."
+              "Masz {@variantrule Resistance|XPHB|odporność} na wszystkie obrażenia."
             ]
           },
           {
             "type": "entries",
             "name": "Niewrażliwość na truciznę",
             "entries": [
-              "Masz {@variantrule Immunity|XPHB} na stan {@condition Poisoned|XPHB}."
+              "Masz {@variantrule Immunity|XPHB|niewrażliwość} na stan {@condition Poisoned|XPHB|Zatruty}."
             ]
           }
         ]
@@ -399,9 +399,9 @@
         "entries": [
           {
             "type": "entries",
-            "name": "Wpływ na testy umiejętności i ataki",
+            "name": "Wpływ na testy cech i ataki",
             "entries": [
-              "Masz {@variantrule Disadvantage|XPHB} przy rzutach ataku i testach umiejętności."
+              "Masz {@variantrule Disadvantage|XPHB|utrudnienie} przy rzutach ataku i testach cech."
             ]
           }
         ]
@@ -420,14 +420,14 @@
             "type": "entries",
             "name": "Ograniczony ruch",
             "entries": [
-              "Twoimi jedynymi opcjami ruchu są {@variantrule Crawling|XPHB|czołganie się} lub wydanie ruchu równego połowie twojej {@variantrule Speed|XPHB} (zaokrąglając w dół), aby się podnieść i tym samym zakończyć ten stan. Jeśli twoja {@variantrule Speed|XPHB} wynosi 0, nie możesz się podnieść."
+              "Twoimi jedynymi opcjami ruchu są {@variantrule Crawling|XPHB|czołganie się} lub wydanie ruchu równego połowie twojej {@variantrule Speed|XPHB|szybkości} (zaokrąglając w dół), aby się podnieść i tym samym zakończyć ten stan. Jeśli twoja {@variantrule Speed|XPHB|szybkość} wynosi 0, nie możesz się podnieść."
             ]
           },
           {
             "type": "entries",
             "name": "Wpływ na ataki",
             "entries": [
-              "Masz {@variantrule Disadvantage|XPHB} przy rzutach ataku. Rzut ataku przeciwko tobie ma {@variantrule Advantage|XPHB}, jeśli atakujący znajduje się w promieniu 5 stóp od ciebie. W przeciwnym razie ten rzut ataku ma {@variantrule Disadvantage|XPHB}."
+              "Masz {@variantrule Disadvantage|XPHB|utrudnienie} przy rzutach ataku. Rzut ataku przeciwko tobie ma {@variantrule Advantage|XPHB|przewagę}, jeśli atakujący znajduje się w promieniu 5 stóp od ciebie. W przeciwnym razie ten rzut ataku ma {@variantrule Disadvantage|XPHB|utrudnienie}."
             ]
           }
         ]
@@ -446,21 +446,21 @@
             "type": "entries",
             "name": "Prędkość 0",
             "entries": [
-              "Twoja {@variantrule Speed|XPHB} wynosi 0 i nie może wzrosnąć."
+              "Twoja {@variantrule Speed|XPHB|szybkość} wynosi 0 i nie może wzrosnąć."
             ]
           },
           {
             "type": "entries",
             "name": "Wpływ na ataki",
             "entries": [
-              "Rzuty na {@action Attack|XPHB} przeciwko tobie mają {@variantrule Advantage|XPHB}, a twoje rzuty ataku mają {@variantrule Disadvantage|XPHB}."
+              "Rzuty ataku przeciwko tobie mają {@variantrule Advantage|XPHB|przewagę}, a twoje rzuty ataku mają {@variantrule Disadvantage|XPHB|utrudnienie}."
             ]
           },
           {
             "type": "entries",
             "name": "Wpływ na rzuty obronne",
             "entries": [
-              "Masz {@variantrule Disadvantage|XPHB} przy {@variantrule Saving Throw|XPHB|rzutach obronnych} Zręczności."
+              "Masz {@variantrule Disadvantage|XPHB|utrudnienie} przy {@variantrule Saving Throw|XPHB|rzutach obronnych} Zręczności."
             ]
           }
         ]
@@ -479,7 +479,7 @@
             "type": "entries",
             "name": "Bezradność",
             "entries": [
-              "Masz stan {@condition Incapacitated|XPHB}."
+              "Masz stan {@condition Incapacitated|XPHB|Bezradny}."
             ]
           },
           {
@@ -493,7 +493,7 @@
             "type": "entries",
             "name": "Wpływ na ataki",
             "entries": [
-              "Rzuty na {@action Attack|XPHB} przeciwko tobie mają {@variantrule Advantage|XPHB}."
+              "Rzuty ataku przeciwko tobie mają {@variantrule Advantage|XPHB|przewagę}."
             ]
           }
         ]
@@ -504,7 +504,7 @@
   "surprised": {
     "name": "Zaskoczony",
     "entries": [
-      "Jeśli stwór zostaje zaskoczony na początku starcia, jest Zaskoczony, co powoduje, że ma {@variantrule Disadvantage|XPHB} przy rzucie na {@variantrule Initiative|XPHB}."
+      "Jeśli stworzenie zostaje zaskoczone na początku starcia, jest Zaskoczone, co powoduje, że ma {@variantrule Disadvantage|XPHB|utrudnienie} przy rzucie na {@variantrule Initiative|XPHB|inicjatywę}."
     ],
     "kind": "status"
   },
@@ -519,21 +519,21 @@
             "type": "entries",
             "name": "Bezruch",
             "entries": [
-              "Masz stany {@condition Incapacitated|XPHB} i {@condition Prone|XPHB}, i upuszczasz to, co trzymasz. Gdy ten stan się kończy, pozostajesz {@condition Prone|XPHB}."
+              "Masz stany {@condition Incapacitated|XPHB|Bezradny} i {@condition Prone|XPHB|Powalony}, i upuszczasz to, co trzymasz. Gdy ten stan się kończy, pozostajesz {@condition Prone|XPHB|Powalony}."
             ]
           },
           {
             "type": "entries",
             "name": "Prędkość 0",
             "entries": [
-              "Twoja {@variantrule Speed|XPHB} wynosi 0 i nie może wzrosnąć."
+              "Twoja {@variantrule Speed|XPHB|szybkość} wynosi 0 i nie może wzrosnąć."
             ]
           },
           {
             "type": "entries",
             "name": "Wpływ na ataki",
             "entries": [
-              "Rzuty na {@action Attack|XPHB} przeciwko tobie mają {@variantrule Advantage|XPHB}."
+              "Rzuty ataku przeciwko tobie mają {@variantrule Advantage|XPHB|przewagę}."
             ]
           },
           {
@@ -547,7 +547,7 @@
             "type": "entries",
             "name": "Automatyczne trafienia krytyczne",
             "entries": [
-              "Każdy rzut ataku, który cię trafia, jest {@variantrule Critical Hit|XPHB}, jeśli atakujący znajduje się w promieniu 5 stóp od ciebie."
+              "Każdy rzut ataku, który cię trafia, jest {@variantrule Critical Hit|XPHB|trafieniem krytycznym}, jeśli atakujący znajduje się w promieniu 5 stóp od ciebie."
             ]
           },
           {
@@ -568,8 +568,8 @@
       {
         "type": "list",
         "items": [
-          "Oślepiony stwór nie widzi i automatycznie nie zdaje żadnego testu cechy wymagającego wzroku.",
-          "Rzuty ataku przeciwko takiemu stworowi mają przewagę, a jego rzuty ataku mają utrudnienie."
+          "Oślepione stworzenie nie widzi i automatycznie nie zdaje żadnego testu cechy wymagającego wzroku.",
+          "Rzuty ataku przeciwko takiemu stworzeniu mają przewagę, a jego rzuty ataku mają utrudnienie."
         ]
       }
     ],
@@ -578,15 +578,15 @@
   "blinding-sickness": {
     "name": "Ślepnąca Choroba",
     "entries": [
-      "Ból ściska umysł stwora, a jego oczy stają się mleczno białe. Stwór ma utrudnienie przy testach Mądrości i rzutach obronnych na Mądrość oraz ma stan {@condition blinded}.",
-      "{@note Ta choroba może zostać wywołana zaklęciem}{@spell contagion|PHB}.}"
+      "Ból ściska umysł stworzenia, a jego oczy stają się mleczno białe. Stworzenie ma utrudnienie przy testach Mądrości i rzutach obronnych na Mądrość oraz ma stan {@condition blinded||Oślepiony}.",
+      "{@note Ta choroba może zostać wywołana zaklęciem {@spell contagion|PHB|Zaraza}.}"
     ],
     "kind": "choroba"
   },
   "cackle-fever": {
     "name": "Chichocząca Gorączka",
     "entries": [
-      "Tanio wykonane eliksiry i mikstury bywają zanieczyszczone Chichoczącą Gorączką, która atakuje wyłącznie humanoidalnych istot (gnomy są dziwnym trafem niewrażliwe). Stwór doświadcza następujących efektów {@dice 1d4} dni po zarażeniu:",
+      "Tanio wykonane eliksiry i mikstury bywają zanieczyszczone Chichoczącą Gorączką, która atakuje wyłącznie humanoidalnych istot (gnomy są dziwnym trafem niewrażliwe). Stworzenie doświadcza następujących efektów {@dice 1d4} dni po zarażeniu:",
       {
         "type": "list",
         "style": "list-hang-notitle",
@@ -594,12 +594,12 @@
           {
             "type": "item",
             "name": "Gorączka",
-            "entry": "Stwór zyskuje 1 poziom {@condition Exhaustion|XPHB}, który utrzymuje się, dopóki zaraza się na nim nie zakończy."
+            "entry": "Stworzenie zyskuje 1 poziom {@condition Exhaustion|XPHB|Wyczerpania}, który utrzymuje się, dopóki zaraza się na nim nie zakończy."
           },
           {
             "type": "item",
             "name": "Niekontrolowany Śmiech",
-            "entry": "Chociaż stworzenie ma stan {@condition Exhaustion|XPHB}, wykonuje rzut obronny na Kondycję {@dc 13} za każdym razem, gdy otrzyma obrażenia inne niż obrażenia psychiczne. W przypadku nieudanego rzutu obronnego, istota otrzymuje 5 ({@damage 1d10}) obrażeń psychicznych i ma stan {@condition Incapacitated|XPHB}, ponieważ śmieje się w niekontrolowany sposób. Na koniec każdej swojej tury istota powtarza rzut obronny, kończąc efekt na sobie. Po 1 minucie uda się to automatycznie."
+            "entry": "Chociaż stworzenie ma stan {@condition Exhaustion|XPHB|Wyczerpanie}, wykonuje rzut obronny na Kondycję {@dc 13} za każdym razem, gdy otrzyma obrażenia inne niż obrażenia psychiczne. W przypadku nieudanego rzutu obronnego, istota otrzymuje 5 ({@damage 1d10}) obrażeń psychicznych i ma stan {@condition Incapacitated|XPHB|Bezradny}, ponieważ śmieje się w niekontrolowany sposób. Na koniec każdej swojej tury istota powtarza rzut obronny, kończąc efekt na sobie. Po 1 minucie uda się to automatycznie."
           }
         ]
       },
@@ -610,14 +610,14 @@
             "type": "entries",
             "name": "Zwalczanie Zarazy",
             "entries": [
-              "Na koniec każdego Długiego Odpoczynku zarażony stwór wykonuje rzut obronny na Kondycję o ST {@dc 13}. Gdy stwór zda trzy z tych rzutów obronnych, zaraza kończy się na nim, a stwór jest niewrażliwy na Chichoczącą Gorączkę przez 1 rok."
+              "Na koniec każdego Długiego Odpoczynku zarażone stworzenie wykonuje rzut obronny na Kondycję o {@dc 13}. Gdy stworzenie zda trzy z tych rzutów obronnych, zaraza kończy się na nim, a stworzenie jest niewrażliwe na Chichoczącą Gorączkę przez 1 rok."
             ]
           },
           {
             "type": "entries",
             "name": "Rozprzestrzenianie Zarazy",
             "entries": [
-              "Każda humanoidalna istota (inny niż gnom), który zaczyna swoją turę w promieniu 10 stóp {@variantrule Emanation [Area of Effect]|XPHB|Emanacji} pochodzącej od stwora zarażonego Chichoczącą Gorączką, musi zdać rzut obronny na Kondycję o ST {@dc 10} lub również zostaje zarażony zarazą. Przy udanym rzucie obronnym humanoidalna istota nie może zarazić się od tego konkretnego zarażonego stwora przez kolejne 24 godziny."
+              "Każda humanoidalna istota (inny niż gnom), który zaczyna swoją turę w promieniu 10 stóp {@variantrule Emanation [Area of Effect]|XPHB|Emanacji} pochodzącej od stworzenia zarażonego Chichoczącą Gorączką, musi zdać rzut obronny na Kondycję o {@dc 10} lub również zostaje zarażony zarazą. Przy udanym rzucie obronnym humanoidalna istota nie może zarazić się od tego konkretnego zarażonego stworzenia przez kolejne 24 godziny."
             ]
           }
         ]
@@ -629,10 +629,10 @@
     "name": "Chichocząca Gorączka",
     "entries": [
       "Ta choroba atakuje humanoidalnych istot, choć gnomy są dziwnym trafem niewrażliwe. W szponach tej choroby ofiary często ulegają napadom szalonego śmiechu, co dało chorobie jej potoczną nazwę oraz makabryczny przydomek: \"wrzaski\".",
-      "Objawy pojawiają się {@dice 1d4} godziny po zarażeniu i obejmują gorączkę oraz dezorientację. Zarażony stwór zyskuje jeden poziom {@condition exhaustion}, którego nie można usunąć, dopóki choroba nie zostanie wyleczona.",
-      "Każde wydarzenie powodujące u zarażonego stwora duży stres - w tym wejście do walki, otrzymanie obrażeń, doświadczenie strachu lub koszmar senny - zmusza stwora do wykonania rzutu obronnego na Kondycję o ST {@dc 13}.",
-      "Przy nieudanym rzucie stwór otrzymuje 5 ({@dice 1d10}) obrażeń psychicznych i staje się {@condition incapacitated||bezradnym} z powodu szalonego śmiechu na 1 minutę. Stwór może powtórzyć rzut obronny na koniec każdej swojej tury, kończąc szalony śmiech i stan {@condition incapacitated} w przypadku sukcesu. Każdy humanoidalny stwór, który zaczyna swoją turę w promieniu 10 stóp od zarażonego stwora ogarniętego szalonym śmiechem, musi zdać rzut obronny na Kondycję o ST {@dc 10} lub również zostać zarażony chorobą. Gdy stwór zda ten rzut obronny, jest niewrażliwy na szalony śmiech tego konkretnego zarażonego stwora przez 24 godziny.",
-      "Na koniec każdego długiego odpoczynku zarażony stwór może wykonać rzut obronny na Kondycję o ST {@dc 13}. Przy udanym rzucie ST tego rzutu obronnego oraz rzutu obronnego chroniącego przed atakiem szalonego śmiechu spada o {@dice 1d6}. Gdy ST rzutu obronnego spadnie do 0, stwór wyzdrowieje z choroby. Stwór, który nie zda trzech takich rzutów obronnych, zyskuje losowo określoną formę {@variantrule Madness|DMG|nieokreślonego szaleństwa}."
+      "Objawy pojawiają się {@dice 1d4} godziny po zarażeniu i obejmują gorączkę oraz dezorientację. Zarażone stworzenie zyskuje jeden poziom {@condition exhaustion||Wyczerpania}, którego nie można usunąć, dopóki choroba nie zostanie wyleczona.",
+      "Każde wydarzenie powodujące u zarażonego stworzenia duży stres - w tym wejście do walki, otrzymanie obrażeń, doświadczenie strachu lub koszmar senny - zmusza stworzenie do wykonania rzutu obronnego na Kondycję o {@dc 13}.",
+      "Przy nieudanym rzucie stworzenie otrzymuje 5 ({@dice 1d10}) obrażeń psychicznych i staje się {@condition incapacitated||bezradnym} z powodu szalonego śmiechu na 1 minutę. Stworzenie może powtórzyć rzut obronny na koniec każdej swojej tury, kończąc szalony śmiech i stan {@condition incapacitated||Bezradny} w przypadku sukcesu. Każde humanoidalne stworzenie, które zaczyna swoją turę w promieniu 10 stóp od zarażonego stworzenia ogarniętego szalonym śmiechem, musi zdać rzut obronny na Kondycję o {@dc 10} lub również zostać zarażone chorobą. Gdy stworzenie zda ten rzut obronny, jest niewrażliwe na szalony śmiech tego konkretnego zarażonego stworzenia przez 24 godziny.",
+      "Na koniec każdego długiego odpoczynku zarażone stworzenie może wykonać rzut obronny na Kondycję o {@dc 13}. Przy udanym rzucie ST tego rzutu obronnego oraz rzutu obronnego chroniącego przed atakiem szalonego śmiechu spada o {@dice 1d6}. Gdy ST rzutu obronnego spadnie do 0, stworzenie wyzdrowieje z choroby. Stworzenie, które nie zda trzech takich rzutów obronnych, zyskuje losowo określoną formę {@variantrule Madness|DMG|nieokreślonego szaleństwa}."
     ],
     "kind": "choroba"
   },
@@ -642,8 +642,8 @@
       {
         "type": "list",
         "items": [
-          "Oczarowany stwór nie może zaatakować czarującego ani obrać go za cel szkodliwymi zdolnościami lub efektami magicznymi.",
-          "Czarujący ma przewagę przy każdym teście cechy mającym na celu towarzyską interakcję z tym stworem."
+          "Oczarowane stworzenie nie może zaatakować czarującego ani obrać go za cel szkodliwymi zdolnościami lub efektami magicznymi.",
+          "Czarujący ma przewagę przy każdym teście cechy mającym na celu towarzyską interakcję z tym stworzeniem."
         ]
       }
     ],
@@ -652,9 +652,9 @@
   "concentration-phb": {
     "name": "Koncentracja",
     "entries": [
-      "Niektóre zaklęcia wymagają, byś utrzymywał {@status concentration}, aby ich magia pozostała aktywna. Jeśli utracisz {@status concentration}, takie zaklęcie się kończy.",
-      "Jeśli zaklęcie musi być utrzymywane {@status concentration}, fakt ten pojawia się w polu Czas trwania, a zaklęcie określa, jak długo możesz się na nim koncentrować. Możesz zakończyć {@status concentration} w dowolnym momencie (bez potrzeby akcji).",
-      "Normalna aktywność, taka jak poruszanie się i atakowanie, nie zakłóca {@status concentration}. Następujące czynniki mogą przerwać {@status concentration}:",
+      "Niektóre zaklęcia wymagają, byś utrzymywał {@status concentration||koncentrację}, aby ich magia pozostała aktywna. Jeśli utracisz {@status concentration||koncentrację}, takie zaklęcie się kończy.",
+      "Jeśli zaklęcie musi być utrzymywane {@status concentration||Koncentracja}, fakt ten pojawia się w polu Czas trwania, a zaklęcie określa, jak długo możesz się na nim koncentrować. Możesz zakończyć {@status concentration||koncentrację} w dowolnym momencie (bez potrzeby akcji).",
+      "Normalna aktywność, taka jak poruszanie się i atakowanie, nie zakłóca {@status concentration||koncentracji}. Następujące czynniki mogą przerwać {@status concentration||koncentrację}:",
       {
         "type": "list",
         "items": [
@@ -662,26 +662,26 @@
             "type": "entries",
             "name": "Rzucanie innego zaklęcia wymagającego koncentracji",
             "entries": [
-              "Tracisz {@status concentration} na zaklęciu, jeśli rzucisz inne zaklęcie wymagające {@status concentration}. Nie możesz koncentrować się na dwóch zaklęciach jednocześnie."
+              "Tracisz {@status concentration||koncentrację} na zaklęciu, jeśli rzucisz inne zaklęcie wymagające {@status concentration||koncentracji}. Nie możesz koncentrować się na dwóch zaklęciach jednocześnie."
             ]
           },
           {
             "type": "entries",
             "name": "Otrzymanie obrażeń",
             "entries": [
-              "Ilekroć otrzymujesz obrażenia, będąc {@status concentration||skoncentrowanym} na zaklęciu, musisz wykonać rzut obronny na Kondycję, by utrzymać {@status concentration}. ST wynosi 10 lub połowę otrzymanych obrażeń, zależnie od tego, która wartość jest wyższa. Jeśli otrzymujesz obrażenia z wielu źródeł, na przykład strzały i oddechu smoka, wykonujesz osobny rzut obronny dla każdego źródła obrażeń."
+              "Ilekroć otrzymujesz obrażenia, będąc {@status concentration||skoncentrowanym} na zaklęciu, musisz wykonać rzut obronny na Kondycję, by utrzymać {@status concentration||koncentrację}. ST wynosi 10 lub połowę otrzymanych obrażeń, zależnie od tego, która wartość jest wyższa. Jeśli otrzymujesz obrażenia z wielu źródeł, na przykład strzały i oddechu smoka, wykonujesz osobny rzut obronny dla każdego źródła obrażeń."
             ]
           },
           {
             "type": "entries",
             "name": "Bezradność lub śmierć",
             "entries": [
-              "Tracisz {@status concentration} na zaklęciu, jeśli jesteś {@condition incapacitated} lub jeśli umierasz."
+              "Tracisz {@status concentration||koncentrację} na zaklęciu, jeśli jesteś {@condition incapacitated||Bezradny} lub jeśli umierasz."
             ]
           }
         ]
       },
-      "MG może również zdecydować, że pewne zjawiska środowiskowe, na przykład fala uderzająca w ciebie, gdy jesteś na miotanym przez sztorm statku, wymagają zdania rzutu obronnego na Kondycję o ST {@dc 10}, by utrzymać {@status concentration} na zaklęciu."
+      "MG może również zdecydować, że pewne zjawiska środowiskowe, na przykład fala uderzająca w ciebie, gdy jesteś na miotanym przez sztorm statku, wymagają zdania rzutu obronnego na Kondycję o {@dc 10}, by utrzymać {@status concentration||koncentrację} na zaklęciu."
     ],
     "kind": "status"
   },
@@ -691,7 +691,7 @@
       {
         "type": "list",
         "items": [
-          "Ogłuchły stwór nie słyszy i automatycznie nie zdaje żadnego testu cechy wymagającego słuchu."
+          "Ogłuchłe stworzenie nie słyszy i automatycznie nie zdaje żadnego testu cechy wymagającego słuchu."
         ]
       }
     ],
@@ -700,7 +700,7 @@
   "exhaustion-phb": {
     "name": "Wyczerpanie",
     "entries": [
-      "Niektóre specjalne zdolności i zagrożenia środowiskowe, takie jak głód czy długotrwałe skutki mrozu lub upału, mogą prowadzić do specjalnego stanu zwanego wyczerpaniem. Wyczerpanie mierzone jest w sześciu poziomach. Efekt może nadać stworowi jeden lub więcej poziomów wyczerpania, zgodnie z opisem efektu.",
+      "Niektóre specjalne zdolności i zagrożenia środowiskowe, takie jak głód czy długotrwałe skutki mrozu lub upału, mogą prowadzić do specjalnego stanu zwanego wyczerpaniem. Wyczerpanie mierzone jest w sześciu poziomach. Efekt może nadać stworzeniu jeden lub więcej poziomów wyczerpania, zgodnie z opisem efektu.",
       {
         "type": "table",
         "colLabels": [
@@ -738,26 +738,26 @@
           ]
         ]
       },
-      "Jeśli stwór, który jest już wyczerpany, doświadcza kolejnego efektu powodującego wyczerpanie, jego aktualny poziom wyczerpania wzrasta o wartość określoną w opisie efektu.",
-      "Stwór doświadcza efektu swojego aktualnego poziomu wyczerpania, a także wszystkich niższych poziomów. Na przykład stwór doświadczający wyczerpania na poziomie 2 ma zmniejszoną o połowę prędkość i utrudnienie przy testach cech.",
-      "Efekt usuwający wyczerpanie zmniejsza jego poziom zgodnie z opisem tego efektu, przy czym wszystkie efekty wyczerpania kończą się, jeśli poziom wyczerpania stwora spadnie poniżej 1.",
-      "Zakończenie długiego odpoczynku zmniejsza poziom wyczerpania stwora o 1, pod warunkiem że stwór spożył również jakieś jedzenie i napój. Ponadto wskrzeszenie z martwych zmniejsza poziom wyczerpania stwora o 1."
+      "Jeśli stworzenie, które jest już wyczerpane, doświadcza kolejnego efektu powodującego wyczerpanie, jego aktualny poziom wyczerpania wzrasta o wartość określoną w opisie efektu.",
+      "Stworzenie doświadcza efektu swojego aktualnego poziomu wyczerpania, a także wszystkich niższych poziomów. Na przykład stworzenie doświadczające wyczerpania na poziomie 2 ma zmniejszoną o połowę prędkość i utrudnienie przy testach cech.",
+      "Efekt usuwający wyczerpanie zmniejsza jego poziom zgodnie z opisem tego efektu, przy czym wszystkie efekty wyczerpania kończą się, jeśli poziom wyczerpania stworzenia spadnie poniżej 1.",
+      "Zakończenie długiego odpoczynku zmniejsza poziom wyczerpania stworzenia o 1, pod warunkiem że stworzenie spożyło również jakieś jedzenie i napój. Ponadto wskrzeszenie z martwych zmniejsza poziom wyczerpania stworzenia o 1."
     ],
     "kind": "stan"
   },
   "filth-fever": {
     "name": "Gorączka Brudu",
     "entries": [
-      "Szalejąca gorączka przenika ciało stwora. Stwór ma utrudnienie przy testach Siły, rzutach obronnych na Siłę oraz rzutach ataku korzystających z Siły.",
-      "{@note Ta choroba może zostać wywołana zaklęciem}{@spell contagion|PHB}.}"
+      "Szalejąca gorączka przenika ciało stworzenia. Stworzenie ma utrudnienie przy testach Siły, rzutach obronnych na Siłę oraz rzutach ataku korzystających z Siły.",
+      "{@note Ta choroba może zostać wywołana zaklęciem {@spell contagion|PHB|Zaraza}.}"
     ],
     "kind": "choroba"
   },
   "flesh-rot": {
     "name": "Gnicie Ciała",
     "entries": [
-      "Ciało stwora się rozkłada. Stwór ma utrudnienie przy testach Charyzmy oraz podatność na wszystkie obrażenia.",
-      "{@note Ta choroba może zostać wywołana zaklęciem}{@spell contagion|PHB}.}"
+      "Ciało stworzenia się rozkłada. Stworzenie ma utrudnienie przy testach Charyzmy oraz podatność na wszystkie obrażenia.",
+      "{@note Ta choroba może zostać wywołana zaklęciem {@spell contagion|PHB|Zaraza}.}"
     ],
     "kind": "choroba"
   },
@@ -767,8 +767,8 @@
       {
         "type": "list",
         "items": [
-          "Przestraszony stwór ma utrudnienie przy testach cech i rzutach ataku, dopóki źródło jego strachu znajduje się w polu widzenia.",
-          "Stwór nie może dobrowolnie zbliżyć się do źródła swojego strachu."
+          "Przestraszone stworzenie ma utrudnienie przy testach cech i rzutach ataku, dopóki źródło jego strachu znajduje się w polu widzenia.",
+          "Stworzenie nie może dobrowolnie zbliżyć się do źródła swojego strachu."
         ]
       }
     ],
@@ -777,9 +777,9 @@
   "frigid-woe": {
     "name": "Mroźny Żal",
     "entries": [
-      "Mroźny żal to specjalna choroba opracowana przez magów Aeoru, której nie da się wyleczyć konwencjonalnym leczeniem ani magią. Jedynym sposobem na wyleczenie zarażonego nią stwora jest odnalezienie i wypicie wytworzonego antidotum, mlecznego płynu przechowywanego w złotych fiolkach znajdowanych w ruinach Eiselcross. Choroba ta została stworzona, by spowolnić siły bogów i obejść uzdrawiającą moc ich kapłanów i aniołów.",
-      "Choroba przenoszona jest poprzez wdychanie niebieskich zarodników stworzonych dawno temu przez magów Aeoru. Gdy stwór zetknie się z tymi zarodnikami, musi zdać rzut obronny na Kondycję o ST {@dc 11} lub zostaje zarażony mroźnym żalem. Objawy u zarażonego stwora pojawiają się po {@dice 1d4} dniach. Obejmują one zmęczenie, dreszcze i widoczne niebieskie żyły pojawiające się na ciele stwora. Prędkość zarażonego stwora zostaje zmniejszona o 5 stóp, dopóki pozostaje zarażony. Co 10 dni po pojawieniu się objawów zarażony stwór musi zdać rzut obronny na Kondycję o ST {@dc 11}, albo jego prędkość zostaje zmniejszona o kolejne 5 stóp. Jeśli prędkość stwora zostanie zmniejszona do 0 w wyniku tej choroby, stwór umiera, a jego ciało zamienia się w lodowy posąg.",
-      "Stwór może wypić antidotum jako akcję, natychmiast kończąc wszystkie objawy i efekty choroby."
+      "Mroźny żal to specjalna choroba opracowana przez magów Aeoru, której nie da się wyleczyć konwencjonalnym leczeniem ani magią. Jedynym sposobem na wyleczenie zarażonego nią stworzenia jest odnalezienie i wypicie wytworzonego antidotum, mlecznego płynu przechowywanego w złotych fiolkach znajdowanych w ruinach Eiselcross. Choroba ta została stworzona, by spowolnić siły bogów i obejść uzdrawiającą moc ich kapłanów i aniołów.",
+      "Choroba przenoszona jest poprzez wdychanie niebieskich zarodników stworzonych dawno temu przez magów Aeoru. Gdy stworzenie zetknie się z tymi zarodnikami, musi zdać rzut obronny na Kondycję o {@dc 11} lub zostaje zarażone mroźnym żalem. Objawy u zarażonego stworzenia pojawiają się po {@dice 1d4} dniach. Obejmują one zmęczenie, dreszcze i widoczne niebieskie żyły pojawiające się na ciele stworzenia. Prędkość zarażonego stworzenia zostaje zmniejszona o 5 stóp, dopóki pozostaje zarażony. Co 10 dni po pojawieniu się objawów zarażone stworzenie musi zdać rzut obronny na Kondycję o {@dc 11}, albo jego prędkość zostaje zmniejszona o kolejne 5 stóp. Jeśli prędkość stworzenia zostanie zmniejszona do 0 w wyniku tej choroby, stworzenie umiera, a jego ciało zamienia się w lodowy posąg.",
+      "Stworzenie może wypić antidotum jako akcję, natychmiast kończąc wszystkie objawy i efekty choroby."
     ],
     "kind": "choroba"
   },
@@ -789,9 +789,9 @@
       {
         "type": "list",
         "items": [
-          "Prędkość chwyconego stwora zostaje zmniejszona do 0 i stwór nie może skorzystać z żadnego premiau do swojej prędkości.",
-          "Stan kończy się, jeśli chwytający ma stan {@condition incapacitated}.",
-          "Warunek kończy się również, jeśli jakiś efekt usunie chwytaną istotę z zasięgu chwytaka lub efektu chwytania, na przykład gdy istota zostanie odrzucona przez zaklęcie {@spell thunderwave}."
+          "Prędkość chwyconego stworzenia zostaje zmniejszona do 0 i stworzenie nie może skorzystać z żadnej premii do swojej prędkości.",
+          "Stan kończy się, jeśli chwytający ma stan {@condition incapacitated||Bezradny}.",
+          "Warunek kończy się również, jeśli jakiś efekt usunie chwytaną istotę z zasięgu chwytaka lub efektu chwytania, na przykład gdy istota zostanie odrzucona przez zaklęcie {@spell thunderwave||Fala Grzmotu}."
         ]
       }
     ],
@@ -803,7 +803,7 @@
       {
         "type": "list",
         "items": [
-          "Bezradny stwór nie może wykonywać akcji ani reakcji."
+          "Bezradne stworzenie nie może wykonywać akcji ani reakcji."
         ]
       }
     ],
@@ -815,8 +815,8 @@
       {
         "type": "list",
         "items": [
-          "Niewidzialnego stwora nie da się dostrzec bez pomocy magii lub specjalnego zmysłu. Na potrzeby ukrywania się stwór ten jest mocno zasłonięty. Lokalizację stwora można wykryć po hałasie, jaki wydaje, lub śladach, jakie pozostawia.",
-          "Rzuty ataku przeciwko takiemu stworowi mają utrudnienie, a jego rzuty ataku mają przewagę."
+          "Niewidzialnego stworzenia nie da się dostrzec bez pomocy magii lub specjalnego zmysłu. Na potrzeby ukrywania się stworzenie to jest mocno zasłonięte. Lokalizację stworzenia można wykryć po hałasie, jaki wydaje, lub śladach, jakie pozostawia.",
+          "Rzuty ataku przeciwko takiemu stworzeniu mają utrudnienie, a jego rzuty ataku mają przewagę."
         ]
       }
     ],
@@ -825,7 +825,7 @@
   "lichen-plague": {
     "name": "Zaraza Porostów",
     "entries": [
-      "Bestia, Olbrzym, humanoidalny lub Monstrum, która wejdzie w kontakt z zarodnikami żółciowego porostu, jest narażona na zarażenie się okropną chorobą, gdy porost zapuszcza korzenie w jej ciele i wrasta w jej mózg. Stwór doświadcza następujących efektów {@dice 1d4} dni po zarażeniu:",
+      "Bestia, Olbrzym, humanoidalny lub Monstrum, która wejdzie w kontakt z zarodnikami żółciowego porostu, jest narażona na zarażenie się okropną chorobą, gdy porost zapuszcza korzenie w jej ciele i wrasta w jej mózg. Stworzenie doświadcza następujących efektów {@dice 1d4} dni po zarażeniu:",
       {
         "type": "list",
         "style": "list-hang-notitle",
@@ -833,12 +833,12 @@
           {
             "type": "item",
             "name": "Korzeń Skóry",
-            "entry": "Zaraza pojawia się najpierw jako plamka zielono-żółtego porostu nie większa niż 1 cal kwadratowy, w losowym miejscu na ciele. Gdy kończy Długi Odpoczynek, zarażony stwór musi zdać rzut obronny na Kondycję o ST {@dc 14} lub zyskuje 1 poziom Wyczerpania, gdy porost rozprzestrzenia się w kierunku głowy stwora. Ten poziom Wyczerpania utrzymuje się, dopóki zaraza się na nim nie zakończy."
+            "entry": "Zaraza pojawia się najpierw jako plamka zielono-żółtego porostu nie większa niż 1 cal kwadratowy, w losowym miejscu na ciele. Gdy kończy Długi Odpoczynek, zarażone stworzenie musi zdać rzut obronny na Kondycję o {@dc 14} lub zyskuje 1 poziom Wyczerpania, gdy porost rozprzestrzenia się w kierunku głowy stworzenia. Ten poziom Wyczerpania utrzymuje się, dopóki zaraza się na nim nie zakończy."
           },
           {
             "type": "item",
             "name": "Korzeń Umysłu",
-            "entry": "humanoidalna istota, która umiera będąc zarażony Zarazą Porostów, natychmiast powstaje jako {@creature Zombie|XMM} pod kontrolą MG."
+            "entry": "Humanoidalna istota, która umiera będąc zarażony Zarazą Porostów, natychmiast powstaje jako {@creature Zombie|XMM} pod kontrolą MG."
           }
         ]
       },
@@ -849,14 +849,14 @@
             "type": "entries",
             "name": "Zwalczanie Zarazy",
             "entries": [
-              "Gdy kończy Długi Odpoczynek, zarażony stwór wykonuje rzut obronny na Kondycję o ST {@dc 14}. Jeśli stwór zda trzy z tych rzutów obronnych, zaraza kończy się na nim, a stwór jest niewrażliwy na Zarazę Porostów na zawsze. Udane rzuty obronne nie muszą następować po sobie."
+              "Gdy kończy Długi Odpoczynek, zarażone stworzenie wykonuje rzut obronny na Kondycję o {@dc 14}. Jeśli stworzenie zda trzy z tych rzutów obronnych, zaraza kończy się na nim, a stworzenie jest niewrażliwe na Zarazę Porostów na zawsze. Udane rzuty obronne nie muszą następować po sobie."
             ]
           },
           {
             "type": "entries",
             "name": "Rozprzestrzenianie Zarazy",
             "entries": [
-              "Każda Bestia, Olbrzym, humanoidalny lub Monstrum, która dotknie skórą porostu na zarażonym stworze, musi zdać rzut obronny na Kondycję o ST {@dc 14} lub zostaje zarażona Zarazą Porostów. Przy udanym rzucie obronnym stwór nie może zarazić się Zarazą Porostów przez kolejne 24 godziny."
+              "Każda Bestia, Olbrzym, humanoidalny lub Monstrum, która dotknie skórą porostu na zarażonym stworzeniu, musi zdać rzut obronny na Kondycję o {@dc 14} lub zostaje zarażona Zarazą Porostów. Przy udanym rzucie obronnym stworzenie nie może zarazić się Zarazą Porostów przez kolejne 24 godziny."
             ]
           }
         ]
@@ -867,15 +867,15 @@
   "mindfire": {
     "name": "Ogień Umysłu",
     "entries": [
-      "Umysł stworzenia staje się gorączkowy. Stworzenie ma utrudnienie w testach Inteligencji i rzutach obronnych na Inteligencję, a podczas walki zachowuje się tak, jakby znajdowało się pod wpływem zaklęcia {@spell confusion}.",
-      "{@note Ta choroba może zostać wywołana zaklęciem}{@spell contagion|PHB}.}"
+      "Umysł stworzenia staje się gorączkowy. Stworzenie ma utrudnienie w testach Inteligencji i rzutach obronnych na Inteligencję, a podczas walki zachowuje się tak, jakby znajdowało się pod wpływem zaklęcia {@spell confusion||Dezorientacja}.",
+      "{@note Ta choroba może zostać wywołana zaklęciem {@spell contagion|PHB|Zaraza}.}"
     ],
     "kind": "choroba"
   },
   "mudpox": {
     "name": "Błotna Ospa",
     "entries": [
-      "Kontakt z martwymi maziskami z Podmroku, zmieszanymi z topniejącym śniegiem i błotem, powoduje u ludzi choroby. Każda Bestia lub humanoidalna istota, która dotknie błota zanieczyszczonego Błotną Ospą, musi zdać rzut obronny na Kondycję o ST {@dc 12} lub zostaje zarażony, doświadczając następującego efektu:",
+      "Kontakt z martwymi maziskami z Podmroku, zmieszanymi z topniejącym śniegiem i błotem, powoduje u ludzi choroby. Każda Bestia lub humanoidalna istota, która dotknie błota zanieczyszczonego Błotną Ospą, musi zdać rzut obronny na Kondycję o {@dc 12} lub zostaje zarażony, doświadczając następującego efektu:",
       {
         "type": "list",
         "style": "list-hang-notitle",
@@ -883,7 +883,7 @@
           {
             "type": "item",
             "name": "Zaburzone Trawienie",
-            "entry": "Codziennie o świcie stwór musi zdać rzut obronny na Kondycję o ST {@dc 12} lub zwymiotować jedzenie zjedzone poprzedniego dnia, zyskując 1 poziom Wyczerpania. Jeśli stwór zda ten rzut obronny trzy razy z rzędu, zaraza się kończy."
+            "entry": "Codziennie o świcie stworzenie musi zdać rzut obronny na Kondycję o {@dc 12} lub zwymiotować jedzenie zjedzone poprzedniego dnia, zyskując 1 poziom Wyczerpania. Jeśli stworzenie zda ten rzut obronny trzy razy z rzędu, zaraza się kończy."
           }
         ]
       },
@@ -894,14 +894,14 @@
             "type": "entries",
             "name": "Zwalczanie Zarazy",
             "entries": [
-              "Zaklęcie {@spell Heal|XPHB} lub {@spell Lesser Restoration|XPHB} natychmiast kończy zarazę."
+              "Zaklęcie {@spell Heal|XPHB|Uzdrowienie} lub {@spell Lesser Restoration|XPHB|Mniejsze Przywrócenie} natychmiast kończy zarazę."
             ]
           },
           {
             "type": "entries",
             "name": "Rozprzestrzenianie Zarazy",
             "entries": [
-              "Każda humanoidalna istota, który dotknie skórą stwora zarażonego Błotną Ospą, musi zdać rzut obronny na Kondycję o ST {@dc 12} lub również zostaje zarażony zarazą. Jeśli stwór zda ten rzut obronny, nie może zarazić się od tego konkretnego zarażonego stwora przez kolejne 24 godziny."
+              "Każdy humanoid, który dotknie skórą stworzenia zarażonego Błotną Ospą, musi zdać rzut obronny na Kondycję o {@dc 12} lub również zostaje zarażony zarazą. Jeśli stworzenie zda ten rzut obronny, nie może zarazić się od tego konkretnego zarażonego stworzenia przez kolejne 24 godziny."
             ]
           }
         ]
@@ -915,10 +915,10 @@
       {
         "type": "list",
         "items": [
-          "Sparaliżowany stwór jest {@condition incapacitated} i nie może się poruszać ani mówić.",
-          "Stwór automatycznie nie zdaje rzutów obronnych na Siłę i Zręczności.",
-          "Rzuty ataku przeciwko takiemu stworowi mają przewagę.",
-          "Każdy atak, który trafia stwora, jest trafieniem krytycznym, jeśli atakujący znajduje się w promieniu 5 stóp od stwora."
+          "Sparaliżowane stworzenie jest {@condition incapacitated||Bezradny} i nie może się poruszać ani mówić.",
+          "Stworzenie automatycznie nie zdaje rzutów obronnych na Siłę i Zręczności.",
+          "Rzuty ataku przeciwko takiemu stworzeniu mają przewagę.",
+          "Każdy atak, który trafia stworzenie, jest trafieniem krytycznym, jeśli atakujący znajduje się w promieniu 5 stóp od stworzenia."
         ]
       }
     ],
@@ -930,12 +930,12 @@
       {
         "type": "list",
         "items": [
-          "Skamieniały stwór zostaje przemieniony, wraz z wszelkimi niemagicznymi przedmiotami, które nosi lub niesie, w litą nieożywioną substancję (zwykle kamień). Jego waga wzrasta dziesięciokrotnie, a on przestaje się starzeć.",
-          "Stwór jest {@condition incapacitated}, nie może się poruszać ani mówić i jest nieświadomy swojego otoczenia.",
-          "Rzuty ataku przeciwko takiemu stworowi mają przewagę.",
-          "Stwór automatycznie nie zdaje rzutów obronnych na Siłę i Zręczności.",
-          "Stwór ma odporność na wszystkie obrażenia.",
-          "Stwór jest niewrażliwy na truciznę i choroby, chociaż trucizna lub choroba już obecna w jego organizmie zostaje zawieszona, a nie zneutralizowana."
+          "Skamieniałe stworzenie zostaje przemienione, wraz z wszelkimi niemagicznymi przedmiotami, które nosi lub niesie, w litą nieożywioną substancję (zwykle kamień). Jego waga wzrasta dziesięciokrotnie, a ono przestaje się starzeć.",
+          "Stworzenie jest {@condition incapacitated||Bezradny}, nie może się poruszać ani mówić i jest nieświadome swoje otoczenia.",
+          "Rzuty ataku przeciwko takiemu stworzeniu mają przewagę.",
+          "Stworzenie automatycznie nie zdaje rzutów obronnych na Siłę i Zręczności.",
+          "Stworzenie ma odporność na wszystkie obrażenia.",
+          "Stworzenie jest niewrażliwe na truciznę i choroby, chociaż trucizna lub choroba już obecna w jego organizmie zostaje zawieszona, a nie zneutralizowana."
         ]
       }
     ],
@@ -947,7 +947,7 @@
       {
         "type": "list",
         "items": [
-          "Zatruty stwór ma utrudnienie przy rzutach ataku i testach cech."
+          "Zatrute stworzenie ma utrudnienie przy rzutach ataku i testach cech."
         ]
       }
     ],
@@ -959,9 +959,9 @@
       {
         "type": "list",
         "items": [
-          "Jedyną opcją ruchu powalonego stwora jest czołganie się, chyba że wstanie i tym samym zakończy ten stan.",
-          "Stwór ma utrudnienie przy rzutach ataku.",
-          "Rzut ataku przeciwko takiemu stworowi ma przewagę, jeśli atakujący znajduje się w promieniu 5 stóp od stwora. W przeciwnym razie ten rzut ataku ma utrudnienie."
+          "Jedyną opcją ruchu powalonego stworzenia jest czołganie się, chyba że wstanie i tym samym zakończy ten stan.",
+          "Stworzenie ma utrudnienie przy rzutach ataku.",
+          "Rzut ataku przeciwko takiemu stworzeniu ma przewagę, jeśli atakujący znajduje się w promieniu 5 stóp od stworzenia. W przeciwnym razie ten rzut ataku ma utrudnienie."
         ]
       }
     ],
@@ -973,9 +973,9 @@
       {
         "type": "list",
         "items": [
-          "Prędkość unieruchomionego stwora zostaje zmniejszona do 0 i stwór nie może skorzystać z żadnego premiau do swojej prędkości.",
-          "Rzuty ataku przeciwko takiemu stworowi mają przewagę, a jego rzuty ataku mają utrudnienie.",
-          "Stwór ma utrudnienie przy rzutach obronnych na Zręczność."
+          "Prędkość unieruchomionego stworzenia zostaje zmniejszona do 0 i stworzenie nie może skorzystać z żadnej premii do swojej prędkości.",
+          "Rzuty ataku przeciwko takiemu stworzeniu mają przewagę, a jego rzuty ataku mają utrudnienie.",
+          "Stworzenie ma utrudnienie przy rzutach obronnych na Zręczność."
         ]
       }
     ],
@@ -984,15 +984,15 @@
   "seizure": {
     "name": "Drgawki",
     "entries": [
-      "Stwór ogarnięty jest drżeniem. Stwór ma utrudnienie przy testach Zręczności, rzutach obronnych na Zręczność oraz rzutach ataku korzystających ze Zręczności.",
-      "{@note Ta choroba może zostać wywołana zaklęciem}{@spell contagion|PHB}.}"
+      "Stworzenie ogarnięte jest drżeniem. Stworzenie ma utrudnienie przy testach Zręczności, rzutach obronnych na Zręczność oraz rzutach ataku korzystających ze Zręczności.",
+      "{@note Ta choroba może zostać wywołana zaklęciem {@spell contagion|PHB|Zaraza}.}"
     ],
     "kind": "choroba"
   },
   "sewer-plague": {
     "name": "Kanałowa Zaraza",
     "entries": [
-      "Zepsute eliksiry i alchemiczne odpady mogą prowadzić do powstania Kanałowej Zarazy, która wylęga się w kanałach ściekowych i stertach śmieci, a czasem przenoszona jest przez stwory zamieszkujące takie miejsca, w tym otyugi i szczury. Każda humanoidalna istota, który zostanie zraniony przez stwora będącego nosicielem zarazy lub który wejdzie w kontakt ze skażonym brudem lub padliną, musi zdać rzut obronny na Kondycję o ST {@dc 11} lub zostaje zarażony Kanałową Zarazą. Stwór doświadcza następujących efektów {@dice 1d4} dni po zarażeniu:",
+      "Zepsute eliksiry i alchemiczne odpady mogą prowadzić do powstania Kanałowej Zarazy, która wylęga się w kanałach ściekowych i stertach śmieci, a czasem przenoszona jest przez stworzenia zamieszkujące takie miejsca, w tym otyugi i szczury. Każdy humanoid, który zostanie zraniony przez stworzenie będące nosicielem zarazy lub który wejdzie w kontakt ze skażonym brudem lub padliną, musi zdać rzut obronny na Kondycję o {@dc 11} lub zostaje zarażony Kanałową Zarazą. Stworzenie doświadcza następujących efektów {@dice 1d4} dni po zarażeniu:",
       {
         "type": "list",
         "style": "list-hang-notitle",
@@ -1000,17 +1000,17 @@
           {
             "type": "item",
             "name": "Zmęczenie",
-            "entry": "Stwór zyskuje 1 poziom {@condition Exhaustion|XPHB}."
+            "entry": "Stworzenie zyskuje 1 poziom {@condition Exhaustion|XPHB|Wyczerpania}."
           },
           {
             "type": "item",
             "name": "Osłabienie",
-            "entry": "Dopóki stwór ma jakikolwiek poziom Wyczerpania, odzyskuje jedynie połowę normalnej liczby punktów wytrzymałości przy wydawaniu Kości Wytrzymałości."
+            "entry": "Dopóki stworzenie ma jakikolwiek poziom Wyczerpania, odzyskuje jedynie połowę normalnej liczby punktów wytrzymałości przy wydawaniu Kości Wytrzymałości."
           },
           {
             "type": "item",
             "name": "Niepokój",
-            "entry": "Dopóki stwór ma jakikolwiek poziom Wyczerpania, zakończenie Długiego Odpoczynku ani nie przywraca utraconych punktów wytrzymałości, ani nie zmniejsza poziomu Wyczerpania stwora."
+            "entry": "Dopóki stworzenie ma jakikolwiek poziom Wyczerpania, zakończenie Długiego Odpoczynku ani nie przywraca utraconych punktów wytrzymałości, ani nie zmniejsza poziomu Wyczerpania stworzenia."
           }
         ]
       },
@@ -1021,7 +1021,7 @@
             "type": "entries",
             "name": "Zwalczanie Zarazy",
             "entries": [
-              "Codziennie o świcie zarażony stwór wykonuje rzut obronny na Kondycję o ST {@dc 11}. Przy nieudanym rzucie stwór zyskuje 1 poziom {@condition Exhaustion|XPHB}, gdy jego wyczerpanie się nasila. Przy udanym rzucie poziom Wyczerpania stwora zmniejsza się o 1. Jeśli poziom Wyczerpania stwora zostanie zmniejszony do 0, zaraza kończy się na nim."
+              "Codziennie o świcie zarażone stworzenie wykonuje rzut obronny na Kondycję o {@dc 11}. Przy nieudanym rzucie stworzenie zyskuje 1 poziom {@condition Exhaustion|XPHB|Wyczerpania}, gdy jego wyczerpanie się nasila. Przy udanym rzucie poziom Wyczerpania stworzenia zmniejsza się o 1. Jeśli poziom Wyczerpania stworzenia zostanie zmniejszony do 0, zaraza kończy się na nim."
             ]
           }
         ]
@@ -1032,18 +1032,18 @@
   "sewer-plague-dmg": {
     "name": "Kanałowa Zaraza",
     "entries": [
-      "Kanałowa zaraza to ogólne określenie szerokiej kategorii chorób, które wylęgają się w kanałach ściekowych, stertach śmieci i stojących bagnach, a czasem przenoszone są przez stwory zamieszkujące te obszary, takie jak szczury i otyugi.",
-      "Gdy humanoidalny stwór zostaje ugryziony przez stwora będącego nosicielem tej choroby, lub gdy wejdzie w kontakt z brudem lub padliną skażoną chorobą, musi zdać rzut obronny na Kondycję o ST {@dc 11} lub zostaje zarażony.",
-      "Objawy kanałowej zarazy pojawiają się u zarażonego stwora po {@dice 1d4} dniach. Objawy obejmują wyczerpanie i skurcze. Zarażony stwór doświadcza jednego poziomu {@condition exhaustion} i odzyskuje jedynie połowę normalnej liczby punktów wytrzymałości przy wydawaniu Kości Wytrzymałości, a żadnych punktów wytrzymałości po zakończeniu długiego odpoczynku.",
-      "Na koniec każdego długiego odpoczynku zarażony stwór musi wykonać rzut obronny na Kondycję o ST {@dc 11}. Przy nieudanym rzucie postać zyskuje jeden poziom {@condition exhaustion}.",
-      "Po udanym zapisie poziom {@condition exhaustion} postaci zmniejsza się o jeden poziom. Jeśli udany rzut obronny obniży poziom {@condition exhaustion} zarażonej istoty poniżej 1, istota wyzdrowieje z choroby."
+      "Kanałowa zaraza to ogólne określenie szerokiej kategorii chorób, które wylęgają się w kanałach ściekowych, stertach śmieci i stojących bagnach, a czasem przenoszone są przez stworzenia zamieszkujące te obszary, takie jak szczury i otyugi.",
+      "Gdy humanoidalne stworzenie zostaje ugryzione przez stworzenie będące nosicielem tej choroby, lub gdy wejdzie w kontakt z brudem lub padliną skażoną chorobą, musi zdać rzut obronny na Kondycję o {@dc 11} lub zostaje zarażone.",
+      "Objawy kanałowej zarazy pojawiają się u zarażonego stworzenia po {@dice 1d4} dniach. Objawy obejmują wyczerpanie i skurcze. Zarażone stworzenie doświadcza jednego poziomu {@condition exhaustion||Wyczerpania} i odzyskuje jedynie połowę normalnej liczby punktów wytrzymałości przy wydawaniu Kości Wytrzymałości, a żadnych punktów wytrzymałości po zakończeniu długiego odpoczynku.",
+      "Na koniec każdego długiego odpoczynku zarażone stworzenie musi wykonać rzut obronny na Kondycję o {@dc 11}. Przy nieudanym rzucie postać zyskuje jeden poziom {@condition exhaustion||Wyczerpania}.",
+      "Po udanym rzucie obronnym poziom {@condition exhaustion||Wyczerpania} postaci zmniejsza się o jeden poziom. Jeśli udany rzut obronny obniży poziom {@condition exhaustion||Wyczerpania} zarażonej istoty poniżej 1, istota wyzdrowieje z choroby."
     ],
     "kind": "choroba"
   },
   "shaking-plague": {
     "name": "Trzęsąca Zaraza",
     "entries": [
-      "Nieudane eksperymenty magiczne dały początek Trzęsącej Zarazie, która atakuje humanoidalnych istot. Stwór doświadcza następujących efektów {@dice 1d4} dni po zarażeniu:",
+      "Nieudane eksperymenty magiczne dały początek Trzęsącej Zarazie, która atakuje humanoidalnych istot. Stworzenie doświadcza następujących efektów {@dice 1d4} dni po zarażeniu:",
       {
         "type": "list",
         "style": "list-hang-notitle",
@@ -1051,17 +1051,17 @@
           {
             "type": "item",
             "name": "Zmęczenie",
-            "entry": "Stworzenie zyskuje 1 poziom {@condition Exhaustion|XPHB}.Chociaż istota ma jakikolwiek poziom {@condition Exhaustion|XPHB}, ukończenie {@variantrule Long Rest|XPHB} nie zmniejsza poziomu {@condition Exhaustion|XPHB} istoty."
+            "entry": "Stworzenie zyskuje 1 poziom {@condition Exhaustion|XPHB|Wyczerpania}.Chociaż istota ma jakikolwiek poziom {@condition Exhaustion|XPHB|Wyczerpania}, ukończenie {@variantrule Long Rest|XPHB|długiego odpoczynku} nie zmniejsza poziomu {@condition Exhaustion|XPHB|Wyczerpania} istoty."
           },
           {
             "type": "item",
             "name": "Ropne Wrzody",
-            "entry": "Dopóki stwór ma jakikolwiek poziom {@condition Exhaustion|XPHB}, jego skóra pokryta jest wypełnionymi ropą wrzodami."
+            "entry": "Dopóki stworzenie ma jakikolwiek poziom {@condition Exhaustion|XPHB|Wyczerpania}, jego skóra pokryta jest wypełnionymi ropą wrzodami."
           },
           {
             "type": "item",
             "name": "Drżenie",
-            "entry": "Chociaż stworzenie ma jakikolwiek poziom {@condition Exhaustion|XPHB}, dotykają go tłumiące magię dreszcze. Istota ma {@variantrule Disadvantage|XPHB} w testach Zręczności i rzutach obronnych, a ilekroć istota rzuca zaklęcie z komponentem Somatycznym, musi zdać rzut obronny na Kondycję {@dc 11}, w przeciwnym razie zaklęcie rozproszy się bez efektu, a akcja {@variantrule Bonus Action|XPHB} lub {@variantrule Reaction|XPHB} użyta do jego rzucenia zostanie zmarnowana. Jeśli to zaklęcie zostało rzucone w miejscu zaklęcia, miejsce to nie zostaje wykorzystane."
+            "entry": "Chociaż stworzenie ma jakikolwiek poziom {@condition Exhaustion|XPHB|Wyczerpania}, dotykają go tłumiące magię dreszcze. Istota ma {@variantrule Disadvantage|XPHB|utrudnienie} w testach Zręczności i rzutach obronnych, a ilekroć istota rzuca zaklęcie z komponentem Somatycznym, musi zdać rzut obronny na Kondycję {@dc 11}, w przeciwnym razie zaklęcie rozproszy się bez efektu, a akcja {@variantrule Bonus Action|XPHB|Akcja Dodatkowa} lub {@variantrule Reaction|XPHB|Reakcja} użyta do jego rzucenia zostanie zmarnowana. Jeśli to zaklęcie zostało rzucone w miejscu zaklęcia, miejsce to nie zostaje wykorzystane."
           }
         ]
       },
@@ -1072,14 +1072,14 @@
             "type": "entries",
             "name": "Zwalczanie Zarazy",
             "entries": [
-              "Codziennie o świcie zarażony stwór wykonuje rzut obronny na Kondycję o ST {@dc 11}. Przy nieudanym rzucie stwór zyskuje 1 poziom {@condition Exhaustion|XPHB}, gdy jego wyczerpanie się nasila. Przy udanym rzucie poziom {@condition Exhaustion|XPHB} stwora zmniejsza się o 1. Jeśli poziom {@condition Exhaustion|XPHB} stwora zostanie zmniejszony do 0, zaraza kończy się na nim."
+              "Codziennie o świcie zarażone stworzenie wykonuje rzut obronny na Kondycję o {@dc 11}. Przy nieudanym rzucie stworzenie zyskuje 1 poziom {@condition Exhaustion|XPHB|Wyczerpania}, gdy jego wyczerpanie się nasila. Przy udanym rzucie poziom {@condition Exhaustion|XPHB|Wyczerpania} stworzenia zmniejsza się o 1. Jeśli poziom {@condition Exhaustion|XPHB|Wyczerpania} stworzenia zostanie zmniejszony do 0, zaraza kończy się na nim."
             ]
           },
           {
             "type": "entries",
             "name": "Rozprzestrzenianie Zarazy",
             "entries": [
-              "Każda humanoidalna istota, który dotknie skórą stwora zarażonego Trzęsącą Zarazą, musi zdać rzut obronny na Kondycję o ST {@dc 11} lub również zostaje zarażony zarazą. Przy udanym rzucie humanoidalna istota nie może zarazić się od tego konkretnego zarażonego stwora przez kolejne 24 godziny."
+              "Każdy humanoid, który dotknie skórą stworzenia zarażonego Trzęsącą Zarazą, musi zdać rzut obronny na Kondycję o {@dc 11} lub również zostaje zarażony zarazą. Przy udanym rzucie humanoidalna istota nie może zarazić się od tego konkretnego zarażonego stworzenia przez kolejne 24 godziny."
             ]
           }
         ]
@@ -1090,7 +1090,7 @@
   "sight-rot": {
     "name": "Gnicie Wzroku",
     "entries": [
-      "Każda Bestia lub humanoidalna istota, która wypije wodę skażoną Gniciem Wzroku, musi zdać rzut obronny na Kondycję o ST {@dc 15} lub zyskuje stan {@condition Blinded|XPHB}, dopóki zaraza się nie zakończy.",
+      "Każda Bestia lub humanoidalna istota, która wypije wodę skażoną Gniciem Wzroku, musi zdać rzut obronny na Kondycję o {@dc 15} lub zyskuje stan {@condition Blinded|XPHB|Oślepiony}, dopóki zaraza się nie zakończy.",
       {
         "type": "entries",
         "entries": [
@@ -1098,14 +1098,14 @@
             "type": "entries",
             "name": "Zwalczanie Zarazy",
             "entries": [
-              "Magia taka jak zaklęcie {@spell Heal|XPHB} lub {@spell Lesser Restoration|XPHB} natychmiast kończy zarazę. Postać biegła w użyciu {@item Herbalism Kit|XPHB} może użyć go, by stworzyć jedną dawkę niemagicznej maści, co zajmuje 1 godzinę. Nałożona na oczy stwora cierpiącego na Gnicie Wzroku, maść tłumi zarazę na tym stworze na 24 godziny. Jeśli zaraza zostanie w ten sposób stłumiona łącznie na 72 godziny (wymagając trzech dawek i aplikacji maści), zaraza kończy się na stworze."
+              "Magia taka jak zaklęcie {@spell Heal|XPHB|Uzdrowienie} lub {@spell Lesser Restoration|XPHB|Mniejsze Przywrócenie} natychmiast kończy zarazę. Postać biegła w użyciu {@item Herbalism Kit|XPHB|Zestaw Zielarski} może użyć go, by stworzyć jedną dawkę niemagicznej maści, co zajmuje 1 godzinę. Nałożona na oczy stworzenia cierpiącego na Gnicie Wzroku, maść tłumi zarazę na tym stworzeniu na 24 godziny. Jeśli zaraza zostanie w ten sposób stłumiona łącznie na 72 godziny (wymagając trzech dawek i aplikacji maści), zaraza kończy się na stworzeniu."
             ]
           },
           {
             "type": "entries",
             "name": "Rozprzestrzenianie Zarazy",
             "entries": [
-              "Każda humanoidalna istota, który dotknie skórą stwora zarażonego Gniciem Wzroku, musi zdać rzut obronny na Kondycję o ST {@dc 15} lub również zostaje zarażony zarazą. Przy udanym rzucie humanoidalna istota nie może zarazić się od tego konkretnego zarażonego stwora przez kolejne 24 godziny."
+              "Każdy humanoid, który dotknie skórą stworzenia zarażonego Gniciem Wzroku, musi zdać rzut obronny na Kondycję o {@dc 15} lub również zostaje zarażony zarazą. Przy udanym rzucie humanoidalna istota nie może zarazić się od tego konkretnego zarażonego stworzenia przez kolejne 24 godziny."
             ]
           }
         ]
@@ -1117,16 +1117,16 @@
     "name": "Gnicie Wzroku",
     "entries": [
       "Ta bolesna infekcja powoduje krwawienie z oczu i ostatecznie oślepia ofiarę.",
-      "Bestia lub humanoidalna istota, który wypije wodę skażoną gniciem wzroku, musi zdać rzut obronny na Kondycję o ST {@dc 15} lub zostaje zarażony. Dzień po zarażeniu wzrok stwora zaczyna się rozmazywać. Stwór otrzymuje karę -1 do rzutów ataku i testów cech opierających się na wzroku. Na koniec każdego długiego odpoczynku po pojawieniu się objawów kara pogarsza się o 1. Gdy osiągnie -5, ofiara zostaje {@condition blinded}, dopóki jej wzrok nie zostanie przywrócony magią, taką jak {@spell lesser restoration} lub {@spell heal}.",
-      "Gnicie wzroku można wyleczyć za pomocą rzadkiego kwiatu zwanego jasnookiem, który rośnie na niektórych bagnach. W ciągu godziny postać biegła w użyciu {@item herbalism kit|phb} może przemienić kwiat w jedną dawkę maści. Nałożona na oczy przed długim odpoczynkiem, jedna dawka zapobiega pogorszeniu się choroby po tym odpoczynku. Po trzech dawkach maść całkowicie leczy chorobę."
+      "Bestia lub humanoid, który wypije wodę skażoną gniciem wzroku, musi zdać rzut obronny na Kondycję o {@dc 15} lub zostaje zarażony. Dzień po zarażeniu wzrok stworzenia zaczyna się rozmazywać. Stworzenie otrzymuje karę -1 do rzutów ataku i testów cech opierających się na wzroku. Na koniec każdego długiego odpoczynku po pojawieniu się objawów kara pogarsza się o 1. Gdy osiągnie -5, ofiara zostaje {@condition blinded||Oślepiony}, dopóki jej wzrok nie zostanie przywrócony magią, taką jak {@spell lesser restoration||Mniejsze Przywrócenie} lub {@spell heal||Uzdrowienie}.",
+      "Gnicie wzroku można wyleczyć za pomocą rzadkiego kwiatu zwanego jasnookiem, który rośnie na niektórych bagnach. W ciągu godziny postać biegła w użyciu {@item herbalism kit|phb|Zestaw Zielarski} może przemienić kwiat w jedną dawkę maści. Nałożona na oczy przed długim odpoczynkiem, jedna dawka zapobiega pogorszeniu się choroby po tym odpoczynku. Po trzech dawkach maść całkowicie leczy chorobę."
     ],
     "kind": "choroba"
   },
   "slimy-doom": {
     "name": "Śluzowata Zagłada",
     "entries": [
-      "Stwór zaczyna niekontrolowanie krwawić. Stwór ma utrudnienie przy testach Kondycji i rzutach obronnych na Kondycję. Dodatkowo, ilekroć stwór otrzymuje obrażenia, zostaje {@condition stunned} do końca swojej następnej tury.",
-      "{@note Ta choroba może zostać wywołana zaklęciem}{@spell contagion|PHB}.}"
+      "Stworzenie zaczyna niekontrolowanie krwawić. Stworzenie ma utrudnienie przy testach Kondycji i rzutach obronnych na Kondycję. Dodatkowo, ilekroć stworzenie otrzymuje obrażenia, zostaje {@condition stunned||Oszołomiony} do końca swojej następnej tury.",
+      "{@note Ta choroba może zostać wywołana zaklęciem {@spell contagion|PHB|Zaraza}.}"
     ],
     "kind": "choroba"
   },
@@ -1136,9 +1136,9 @@
       {
         "type": "list",
         "items": [
-          "Oszołomiony stwór jest {@condition incapacitated}, nie może się poruszać i może mówić tylko z trudem.",
-          "Stwór automatycznie nie zdaje rzutów obronnych na Siłę i Zręczności.",
-          "Rzuty ataku przeciwko takiemu stworowi mają przewagę."
+          "Oszołomione stworzenie jest {@condition incapacitated||Bezradny}, nie może się poruszać i może mówić tylko z trudem.",
+          "Stworzenie automatycznie nie zdaje rzutów obronnych na Siłę i Zręczności.",
+          "Rzuty ataku przeciwko takiemu stworzeniu mają przewagę."
         ]
       }
     ],
@@ -1147,9 +1147,9 @@
   "surprised-phb": {
     "name": "Zaskoczony",
     "entries": [
-      "Drużyna poszukiwaczy przygód podkrada się do obozu bandytów, wyskakując zza drzew, by ich zaatakować. {@creature gelatinous cube} sunie korytarzem lochu, niezauważony przez poszukiwaczy przygód, dopóki sześcian nie pochłonie jednego z nich. W takich sytuacjach jedna strona bitwy zyskuje zaskoczenie nad drugą.",
-      "MG określa, kto może zostać zaskoczony. Jeśli żadna ze stron nie stara się zachować skrycie, obie strony automatycznie się zauważają. W przeciwnym razie MG porównuje testy Zręczności ({@skill Stealth}) każdego ukrywającego się z pasywną wartością Mądrości ({@skill Perception}) każdego stwora po przeciwnej stronie. Każda postać lub potwór, który nie zauważy zagrożenia, jest {@status surprised} na początku starcia.",
-      "Jeśli jesteś zaskoczony, nie możesz się poruszyć ani wykonać akcji w swojej pierwszej turze walki i nie możesz wykonać reakcji, dopóki ta tura się nie skończy. Członek grupy może być {@status surprised}, nawet jeśli pozostali członkowie nie są."
+      "Drużyna poszukiwaczy przygód podkrada się do obozu bandytów, wyskakując zza drzew, by ich zaatakować. {@creature gelatinous cube||Galaretowaty Sześcian} sunie korytarzem lochu, niezauważony przez poszukiwaczy przygód, dopóki sześcian nie pochłonie jednego z nich. W takich sytuacjach jedna strona bitwy zyskuje zaskoczenie nad drugą.",
+      "MG określa, kto może zostać zaskoczony. Jeśli żadna ze stron nie stara się zachować skrycie, obie strony automatycznie się zauważają. W przeciwnym razie MG porównuje testy Zręczności ({@skill Stealth}) każdego ukrywającego się z pasywną wartością Mądrości ({@skill Perception}) każdego stworzenia po przeciwnej stronie. Każda postać lub potwór, który nie zauważy zagrożenia, jest {@status surprised||Zaskoczony} na początku starcia.",
+      "Jeśli jesteś zaskoczony, nie możesz się poruszyć ani wykonać akcji w swojej pierwszej turze walki i nie możesz wykonać reakcji, dopóki ta tura się nie skończy. Członek grupy może być {@status surprised||Zaskoczony}, nawet jeśli pozostali członkowie nie są."
     ],
     "kind": "status"
   },
@@ -1162,7 +1162,7 @@
         "name": "Przenoszenie",
         "page": 153,
         "entries": [
-          "Gryzy rozprzestrzeniają się, gdy stwór zostaje ugryziony przez {@creature rat}, {@creature giant rat}, {@creature swarm of rats} lub {@creature wererat}, który jest nosicielem choroby, lub poprzez fizyczny kontakt z zarażonym stworem."
+          "Gryzy rozprzestrzeniają się, gdy stworzenie zostaje ugryzione przez {@creature rat||Szczur}, {@creature giant rat||Olbrzymi Szczur}, {@creature swarm of rats||Rój Szczurów} lub {@creature wererat||Szczurołak}, który jest nosicielem choroby, lub poprzez fizyczny kontakt z zarażonym stworzeniem."
         ]
       },
       {
@@ -1178,7 +1178,7 @@
         "name": "Objawy",
         "page": 153,
         "entries": [
-          "Objawy Gryzącej Zarazy pojawiają się u zarażonego stwora po {@dice 1d2} dniach. Zarażony stwór zyskuje wtedy 1 poziom {@condition exhaustion}, odzyskuje jedynie połowę normalnej liczby punktów wytrzymałości przy wydawaniu Kości Wytrzymałości i nie odzyskuje punktów wytrzymałości po zakończeniu długiego odpoczynku.",
+          "Objawy Gryzącej Zarazy pojawiają się u zarażonego stworzenia po {@dice 1d2} dniach. Zarażone stworzenie zyskuje wtedy 1 poziom {@condition exhaustion||Wyczerpania}, odzyskuje jedynie połowę normalnej liczby punktów wytrzymałości przy wydawaniu Kości Wytrzymałości i nie odzyskuje punktów wytrzymałości po zakończeniu długiego odpoczynku.",
           "Objawy zarazy obejmują dymienice, zmęczenie, plamiste wysypki, poty i drżenie, zwłaszcza drżenie twarzy. Miejscowi porównują te drgawki do węszenia szczurów. Chorym często wkłada się do ust skrawki skóry, by zapobiec szczękaniu zębami, choć nieuchronnie przegryzają te skrawki na wylot."
         ]
       },
@@ -1187,7 +1187,7 @@
         "name": "Powrót do Zdrowia",
         "page": 154,
         "entries": [
-          "Na koniec każdego długiego odpoczynku zarażona istota musi wykonać rzut obronny na Kondycję {@dc 10}.W przypadku nieudanego rzutu obronnego stworzenie zyskuje 1 poziom {@condition exhaustion} .Po udanym rzucie obronnym poziom {@condition exhaustion} istoty zmniejsza się o 1. Jeśli udany rzut obronny obniży poziom {@condition exhaustion} zakażonej istoty poniżej 1, istota wyzdrowieje z choroby."
+          "Na koniec każdego długiego odpoczynku zarażona istota musi wykonać rzut obronny na Kondycję {@dc 10}.W przypadku nieudanego rzutu obronnego stworzenie zyskuje 1 poziom {@condition exhaustion||Wyczerpania} .Po udanym rzucie obronnym poziom {@condition exhaustion||Wyczerpania} istoty zmniejsza się o 1. Jeśli udany rzut obronny obniży poziom {@condition exhaustion||Wyczerpania} zakażonej istoty poniżej 1, istota wyzdrowieje z choroby."
         ]
       },
       {
@@ -1205,7 +1205,7 @@
     "name": "Rdzewienie",
     "entries": [
       "Rdza objawia się cienką, żelazną powłoką rosnącą na ciele ofiary. Pod wpływem wilgoci ta żelazna powłoka koroduje, tworząc rdzawy nalot. Gdy Rdza zakrywa ofiarę, ofiara ostatecznie przekształca się w istotę znaną jako Zardzewiały (patrz {@book rozdział 9|FRAiF|9}).",
-      "Każdy stwór, który zostanie zraniony przez Zardzewiałego lub spędzi 1 godzinę w obszarze, w którym pojawiło się Rdzewienie, wykonuje rzut obronny na Kondycję o ST {@dc 10}. Konstrukty i Nieumarli automatycznie zdają ten rzut obronny. Przy nieudanym rzucie stwór zostaje dotknięty Rdzewieniem i doświadcza następujących efektów:",
+      "Każde stworzenie, które zostanie zranione przez Zardzewiałego lub spędzi 1 godzinę w obszarze, w którym pojawiło się Rdzewienie, wykonuje rzut obronny na Kondycję o {@dc 10}. Konstrukty i Nieumarli automatycznie zdają ten rzut obronny. Przy nieudanym rzucie stworzenie zostaje dotknięte Rdzewieniem i doświadcza następujących efektów:",
       {
         "type": "list",
         "style": "list-hang-notitle",
@@ -1213,17 +1213,17 @@
           {
             "type": "item",
             "name": "Klątwa",
-            "entry": "Stworzenie zyskuje 1 poziom {@condition Exhaustion|XPHB} i zostaje przeklęte. Kiedy stworzenie jest przeklęte, ukończenie {@variantrule Long Rest|XPHB} nie zmniejsza poziomu {@condition Exhaustion|XPHB} stworzenia."
+            "entry": "Stworzenie zyskuje 1 poziom {@condition Exhaustion|XPHB|Wyczerpania} i zostaje przeklęte. Kiedy stworzenie jest przeklęte, ukończenie {@variantrule Long Rest|XPHB|długiego odpoczynku} nie zmniejsza poziomu {@condition Exhaustion|XPHB|Wyczerpania} stworzenia."
           },
           {
             "type": "item",
             "name": "Opancerzone Stawy",
-            "entry": "{@variantrule Speed|XPHB} stwora zostaje zmniejszona o 5 stóp."
+            "entry": "{@variantrule Speed|XPHB|Szybkość} stworzenia zostaje zmniejszona o 5 stóp."
           },
           {
             "type": "item",
             "name": "Zardzewiały Los",
-            "entry": "Gdy poziom {@condition Exhaustion|XPHB} przeklętego stwora osiągnie 6, stwór nie umiera. Zamiast tego przemienia się w Zardzewiałą wersję samego siebie; jego typ stwora zmienia się na Konstrukt, a on zyskuje {@variantrule Immunity|XPHB} na obrażenia od trucizny oraz stany {@condition Exhaustion|XPHB}, {@condition Petrified|XPHB} i {@condition Poisoned|XPHB}. Klątwa wtedy kończy się dla tego stwora."
+            "entry": "Gdy poziom {@condition Exhaustion|XPHB|Wyczerpania} przeklętego stworzenia osiągnie 6, stworzenie nie umiera. Zamiast tego przemienia się w Zardzewiałą wersję samego siebie; jego typ stworzenia zmienia się na Konstrukt, a on zyskuje {@variantrule Immunity|XPHB|niewrażliwość} na obrażenia od trucizny oraz stany {@condition Exhaustion|XPHB|Wyczerpanie}, {@condition Petrified|XPHB|Skamieniały} i {@condition Poisoned|XPHB|Zatruty}. Klątwa wtedy kończy się dla tego stworzenia."
           }
         ]
       },
@@ -1234,8 +1234,8 @@
             "type": "entries",
             "name": "Zwalczanie Zarazy",
             "entries": [
-              "Codziennie o świcie dotknięty stwór wykonuje rzut obronny na Kondycję o ST {@dc 10}. Przy nieudanym rzucie stwór zyskuje 1 poziom {@condition Exhaustion|XPHB}, gdy więcej żelaza pokrywa jego skórę. Przy udanym rzucie poziom {@condition Exhaustion|XPHB} stwora zmniejsza się o 1. Jeśli poziom {@condition Exhaustion|XPHB} stwora zostanie zmniejszony do 0, zaraza kończy się na nim.",
-              "Usunięcie klątwy natychmiast kończy zarazę u stwora."
+              "Codziennie o świcie dotknięte stworzenie wykonuje rzut obronny na Kondycję o {@dc 10}. Przy nieudanym rzucie stworzenie zyskuje 1 poziom {@condition Exhaustion|XPHB|Wyczerpania}, gdy więcej żelaza pokrywa jego skórę. Przy udanym rzucie poziom {@condition Exhaustion|XPHB|Wyczerpania} stworzenia zmniejsza się o 1. Jeśli poziom {@condition Exhaustion|XPHB|Wyczerpania} stworzenia zostanie zmniejszony do 0, zaraza kończy się na nim.",
+              "Usunięcie klątwy natychmiast kończy zarazę u stworzenia."
             ]
           }
         ]
@@ -1249,11 +1249,11 @@
       {
         "type": "list",
         "items": [
-          "Nieprzytomny stwór jest {@condition incapacitated}, nie może się poruszać ani mówić i jest nieświadomy swojego otoczenia.",
-          "Stwór upuszcza to, co trzyma, i pada {@condition prone}.",
-          "Stwór automatycznie nie zdaje rzutów obronnych na Siłę i Zręczności.",
-          "Rzuty ataku przeciwko takiemu stworowi mają przewagę.",
-          "Każdy atak, który trafia stwora, jest trafieniem krytycznym, jeśli atakujący znajduje się w promieniu 5 stóp od stwora."
+          "Nieprzytomne stworzenie jest {@condition incapacitated||Bezradny}, nie może się poruszać ani mówić i jest nieświadome swoje otoczenia.",
+          "Stworzenie upuszcza to, co trzyma, i pada {@condition prone||Powalony}.",
+          "Stworzenie automatycznie nie zdaje rzutów obronnych na Siłę i Zręczności.",
+          "Rzuty ataku przeciwko takiemu stworzeniu mają przewagę.",
+          "Każdy atak, który trafia stworzenie, jest trafieniem krytycznym, jeśli atakujący znajduje się w promieniu 5 stóp od stworzenia."
         ]
       }
     ],
@@ -1262,18 +1262,18 @@
   "arcane-blight": {
     "name": "Arkaniczna Zaraza",
     "entries": [
-      "Każda humanoidalna istota, który spędzi 12 godzin w nekropolii, musi wykonać udany rzut obronny na Kondycję o {@dc 15} albo zarazi się arkaniczną zarazą. Ta magiczna choroba przemienia humanoidalną istotę w {@creature nothic}, ale dopiero po tym, jak ofiara doświadczy halucynacji oraz uczucia izolacji i paranoi. Inne objawy to lepka skóra, wypadanie włosów i krótkowzroczność.",
+      "Każdy humanoid, który spędzi 12 godzin w nekropolii, musi wykonać udany rzut obronny na Kondycję o {@dc 15} albo zarazi się arkaniczną zarazą. Ta magiczna choroba przemienia humanoida w {@creature nothic}, ale dopiero po tym, jak ofiara doświadczy halucynacji oraz uczucia izolacji i paranoi. Inne objawy to lepka skóra, wypadanie włosów i krótkowzroczność.",
       "Postać gracza zarażona arkaniczną zarazą zyskuje następującą skazę: \"Nikomu nie ufam\". Ta skaza, która zastępuje każdą sprzeczną z nią skazę, jest podsycana urojeniami, które postaci trudno odróżnić od rzeczywistości. Częste urojenia to przekonanie, że sojusznicy spiskują, by ukraść bogactwa ofiary lub w inny sposób zwrócić się przeciwko niej.",
-      "Ilekroć zarażony humanoidalna istota kończy długi odpoczynek, musi powtórzyć rzut obronny. Przy udanym rzucie ST przyszłych rzutów przeciwko arkanicznej zarazie spada o {@dice 1d6}. Jeśli ST rzutu obronnego spadnie do 0, stworzenie pokonuje arkaniczną zarazę i staje się niewrażliwe na skutki dalszej ekspozycji. Stworzenie, które obleje trzy takie rzuty obronne, przemienia się w {@creature nothic} pod kontrolą MG. Tylko zaklęcie {@spell wish} lub boska interwencja może cofnąć tę przemianę.",
-      "Zaklęcie {@spell greater restoration} lub podobna magia kończy zarażenie celu, usuwając skazę i wszystkie inne objawy, lecz magia ta nie chroni celu przed dalszą ekspozycją."
+      "Ilekroć zarażony humanoid kończy długi odpoczynek, musi powtórzyć rzut obronny. Przy udanym rzucie ST przyszłych rzutów przeciwko arkanicznej zarazie spada o {@dice 1d6}. Jeśli ST rzutu obronnego spadnie do 0, stworzenie pokonuje arkaniczną zarazę i staje się niewrażliwe na skutki dalszej ekspozycji. Stworzenie, które obleje trzy takie rzuty obronne, przemienia się w {@creature nothic} pod kontrolą MG. Tylko zaklęcie {@spell wish||Życzenie} lub boska interwencja może cofnąć tę przemianę.",
+      "Zaklęcie {@spell greater restoration||Większe Przywrócenie} lub podobna magia kończy zarażenie celu, usuwając skazę i wszystkie inne objawy, lecz magia ta nie chroni celu przed dalszą ekspozycją."
     ],
     "kind": "choroba"
   },
   "blue-mist-fever": {
     "name": "Gorączka Błękitnej Mgły",
     "entries": [
-      "Magiczna mgła sączy się przez dżungle Chult. Kontakt z tą rzadką, błękitną, bezwonną mgłą może zarazić olbrzymy i humanoidalne istoty gorączką błękitnej mgły. Zaklęcie {@spell dispel magic} niszczy mgłę na obszarze kwadratu 20 stóp, zaczynając od punktu wybranego przez rzucającego w zasięgu zaklęcia. Napotkanie tej mgły zwykle obejmuje {@dice 1d6} takich obszarów (400-2400 stóp kwadratowych).",
-      "Olbrzym lub humanoidalna istota, który zetknie się z mgłą, musi wykonać udany rzut obronny na Kondycję o {@dc 13} albo zarazi się gorączką błękitnej mgły. Zarażone stworzenie zaczyna widzieć wyraziste halucynacje błękitnych małp {@dice 1d6} godzin po niepowodzeniu rzutu, a halucynacje trwają, dopóki choroba nie ustąpi. Stworzenie może powtarzać rzut obronny co 24 godziny, kończąc efekt na sobie przy powodzeniu."
+      "Magiczna mgła sączy się przez dżungle Chult. Kontakt z tą rzadką, błękitną, bezwonną mgłą może zarazić olbrzymy i humanoidalne istoty gorączką błękitnej mgły. Zaklęcie {@spell dispel magic||Rozproszenie Magii} niszczy mgłę na obszarze kwadratu 20 stóp, zaczynając od punktu wybranego przez rzucającego w zasięgu zaklęcia. Napotkanie tej mgły zwykle obejmuje {@dice 1d6} takich obszarów (400-2400 stóp kwadratowych).",
+      "Olbrzym lub humanoid, który zetknie się z mgłą, musi wykonać udany rzut obronny na Kondycję o {@dc 13} albo zarazi się gorączką błękitnej mgły. Zarażone stworzenie zaczyna widzieć wyraziste halucynacje błękitnych małp {@dice 1d6} godzin po niepowodzeniu rzutu, a halucynacje trwają, dopóki choroba nie ustąpi. Stworzenie może powtarzać rzut obronny co 24 godziny, kończąc efekt na sobie przy powodzeniu."
     ],
     "kind": "choroba"
   },
@@ -1281,42 +1281,42 @@
     "name": "Błękitna Zgnilizna",
     "entries": [
       "Choroba ta atakuje humanoidalne istoty. Podczas cierpienia na błękitną zgniliznę na twarzy i plecach ofiary wyrastają groteskowe błękitne wrzody. Choroba przenoszona jest przez nieumarłych (w tym utopionych w Losie Tammerauta), a ofiary najczęściej nabywają ją poprzez rany zadane przez zarażone stworzenia. Wrzody choroby pojawiają się w ciągu {@dice 1d4} godzin, powodując spadek Kondycji i Charyzmy ofiary o {@dice 1d4} każda, do minimum 3. Szybko po tym następuje gorączka i mrowienie w kończynach. Zarażone stworzenie jest podatne na obrażenia promieniste i zyskuje zdolność oddychania pod wodą.",
-      "Na koniec każdego długiego odpoczynku zarażone stworzenie wykonuje rzut obronny na Kondycję o {@dc 12}. Przy powodzeniu ofiara odzyskuje 1 punkt Kondycji i 1 punkt Charyzmy utracone wskutek choroby. Jeśli zarażone stworzenie odzyska wszystkie punkty utracone wskutek choroby, zostaje wyleczone. Inne efekty podnoszące współczynniki ofiary nie leczą choroby. Przy niepowodzeniu rzutu obronnego ofiara otrzymuje 18 ({@damage 4d8}) obrażeń nekrotycznych, gdy wrzody pękają i się rozprzestrzeniają. Stworzenie sprowadzone do 0 punktów wytrzymałości tymi obrażeniami nie może odzyskiwać punktów wytrzymałości, dopóki choroba nie zostanie wyleczona, choć można je ustabilizować w normalny sposób."
+      "Na koniec każdego długiego odpoczynku zarażone stworzenie wykonuje rzut obronny na Kondycję o {@dc 12}. Przy powodzeniu ofiara odzyskuje 1 punkt Kondycji i 1 punkt Charyzmy utracone wskutek choroby. Jeśli zarażone stworzenie odzyska wszystkie punkty utracone wskutek choroby, zostaje wyleczone. Inne efekty podnoszące wartości cech ofiary nie leczą choroby. Przy niepowodzeniu rzutu obronnego ofiara otrzymuje 18 ({@damage 4d8}) obrażeń nekrotycznych, gdy wrzody pękają i się rozprzestrzeniają. Stworzenie sprowadzone do 0 punktów wytrzymałości tymi obrażeniami nie może odzyskiwać punktów wytrzymałości, dopóki choroba nie zostanie wyleczona, choć można je ustabilizować w normalny sposób."
     ],
     "kind": "choroba"
   },
   "ghoul-gut": {
     "name": "Ghulie Trzewia",
     "entries": [
-      "Woda zanieczyszczona częściami ghula przenosi ghulie trzewia. Stworzenie pijące tę skażoną wodę musi wykonać udany rzut obronny na Kondycję o {@dc 12} albo zarazi się chorobą. Objawy uderzają, gdy ofiara rozpoczyna długi odpoczynek lub najbliższy raz się ekscytuje, na przykład podczas walki. Ofiara cierpi na dotkliwe skurcze, a jej trzewia wydają dźwięki jak dwa walczące ghule. Gdy objawy uderzają po raz pierwszy, ofiara otrzymuje 5 ({@damage 2d4}) obrażeń nekrotycznych. Ponadto chora ofiara nie odzyskuje żadnych punktów wytrzymałości ani Kości Wytrzymałości ze źródeł niemagicznych, w tym z odpoczynku czy wydawania Kości Wytrzymałości. Ofiara, która kończy długi odpoczynek, może spróbować wykonać rzut obronny na Kondycję o {@dc 12}. Przy udanym rzucie ofiara strząsa z siebie chorobę. Niepowodzenie zadaje postaci kolejne 5 ({@damage 2d4}) obrażeń nekrotycznych.",
-      "Postać, która wykona udany test Roztropności ({@skill Medicine}) o {@dc 15}, może również usunąć chorobę z innego stworzenia. Wymaga to, by wykonująca test postać opiekowała się chorym podczas długiego odpoczynku. Opiekun nie czerpie żadnej korzyści z tego odpoczynku."
+      "Woda zanieczyszczona częściami ghula przenosi ghula trzewia. Stworzenie pijące tę skażoną wodę musi wykonać udany rzut obronny na Kondycję o {@dc 12} albo zarazi się chorobą. Objawy uderzają, gdy ofiara rozpoczyna długi odpoczynek lub najbliższy raz się ekscytuje, na przykład podczas walki. Ofiara cierpi na dotkliwe skurcze, a jej trzewia wydają dźwięki jak dwa walczące ghule. Gdy objawy uderzają po raz pierwszy, ofiara otrzymuje 5 ({@damage 2d4}) obrażeń nekrotycznych. Ponadto chora ofiara nie odzyskuje żadnych punktów wytrzymałości ani Kości Wytrzymałości ze źródeł niemagicznych, w tym z odpoczynku czy wydawania Kości Wytrzymałości. Ofiara, która kończy długi odpoczynek, może spróbować wykonać rzut obronny na Kondycję o {@dc 12}. Przy udanym rzucie ofiara strząsa z siebie chorobę. Niepowodzenie zadaje postaci kolejne 5 ({@damage 2d4}) obrażeń nekrotycznych.",
+      "Postać, która wykona udany test Mądrości ({@skill Medicine}) o {@dc 15}, może również usunąć chorobę z innego stworzenia. Wymaga to, by wykonująca test postać opiekowała się chorym podczas długiego odpoczynku. Opiekun nie czerpie żadnej korzyści z tego odpoczynku."
     ],
     "kind": "choroba"
   },
   "grackle-lung": {
     "name": "Grackle-Płuco",
     "entries": [
-      "Nieustanny smog w Gracklstugh wywołuje grackle-płuco u żywych, oddychających stworzeń, powodując uporczywy, dławiący kaszel i wykrztuszanie gęstej, czarnej flegmy. Ilekroć żywe, oddychające stworzenie kończy długi odpoczynek w Gracklstugh, musi wykonać rzut obronny na Kondycję o {@dc 11}. Przy każdym niepowodzeniu stworzenie zyskuje jeden poziom {@condition exhaustion}, gdy jego drogi oddechowe coraz bardziej się zatykają. Stworzenie, które osiągnie 6. poziom {@condition exhaustion}, umiera, jak zwykle.",
-      "Stworzenie z jednym lub więcej poziomami {@condition exhaustion} wywołanego grackle-płucem musi wykonać udany test Kondycji, aby wykonać akcję {@action Dash}. Jeśli test się nie powiedzie, akcji nie można podjąć. Jeśli stworzenie próbuje rzucić zaklęcie z komponentem werbalnym, musi wykonać udany test Kondycji albo nie będzie w stanie dokończyć zaklęcia, przez co zaklęcie zawodzi bez efektu. ST każdego testu wynosi 10 + bieżący poziom {@condition exhaustion} stworzenia.",
-      "Jeśli poziom {@condition exhaustion} stworzenia spadnie poniżej 1, nie cierpi ono już na skutki grackle-płuca i staje się na nie niewrażliwe przez następny tydzień. Duergar i derro są uodpornieni na grackle-płuco, wykonując testy Kondycji przeciwko niemu z przewagą. Każde zaklęcie lub efekt leczący choroby leczy również grackle-płuco, skutecznie usuwając wszystkie poziomy {@condition exhaustion} wywołane tą przypadłością."
+      "Nieustanny smog w Gracklstugh wywołuje grackle-płuco u żywych, oddychających stworzeń, powodując uporczywy, dławiący kaszel i wykrztuszanie gęstej, czarnej flegmy. Ilekroć żywe, oddychające stworzenie kończy długi odpoczynek w Gracklstugh, musi wykonać rzut obronny na Kondycję o {@dc 11}. Przy każdym niepowodzeniu stworzenie zyskuje jeden poziom {@condition exhaustion||Wyczerpania}, gdy jego drogi oddechowe coraz bardziej się zatykają. Stworzenie, które osiągnie 6. poziom {@condition exhaustion||Wyczerpania}, umiera, jak zwykle.",
+      "Stworzenie z jednym lub więcej poziomami {@condition exhaustion||Wyczerpania} wywołanego grackle-płucem musi wykonać udany test Kondycji, aby wykonać akcję {@action Dash}. Jeśli test się nie powiedzie, akcji nie można podjąć. Jeśli stworzenie próbuje rzucić zaklęcie z komponentem werbalnym, musi wykonać udany test Kondycji albo nie będzie w stanie dokończyć zaklęcia, przez co zaklęcie zawodzi bez efektu. ST każdego testu wynosi 10 + bieżący poziom {@condition exhaustion||Wyczerpania} stworzenia.",
+      "Jeśli poziom {@condition exhaustion||Wyczerpania} stworzenia spadnie poniżej 1, nie cierpi ono już na skutki grackle-płuca i staje się na nie niewrażliwe przez następny tydzień. Duergar i derro są uodpornieni na grackle-płuco, wykonując testy Kondycji przeciwko niemu z przewagą. Każde zaklęcie lub efekt leczący choroby leczy również grackle-płuco, skutecznie usuwając wszystkie poziomy {@condition exhaustion||Wyczerpania} wywołane tą przypadłością."
     ],
     "kind": "choroba"
   },
   "redface": {
     "name": "Czerwona Twarz",
     "entries": [
-      "Skutki czerwonej twarzy są identyczne jak w przypadku {@disease sight rot} (zobacz \"{@book Diseases|DMG|8|Choroby}\" w rozdziale 8 {@book Przewodnika Mistrza Podziemi|DMG}), ale jest ona wywoływana przez zanieczyszczenia w powietrzu, a nie skażoną wodę pitną, co czyni ją trudną do uniknięcia."
+      "Skutki czerwonej twarzy są identyczne jak w przypadku {@disease sight rot||Gnicie Wzroku} (zobacz \"{@book Diseases|DMG|8|Choroby}\" w rozdziale 8 {@book Przewodnika Mistrza Podziemi|DMG}), ale jest ona wywoływana przez zanieczyszczenia w powietrzu, a nie skażoną wodę pitną, co czyni ją trudną do uniknięcia."
     ],
     "kind": "choroba"
   },
   "saprophytic-plague": {
     "name": "Zaraza Saprofityczna",
     "entries": [
-      "Badania Xanthorii nad liczostwem i stworzenie przez nią żywego filakterium doprowadziły do wybuchu zarazy rozprzestrzeniającej się po Wybrzeżu Mieczy. Każda bestia lub humanoidalna istota, który znajdzie się w promieniu 10 stóp od stworzenia zarażonego zarazą saprofityczną, musi wykonać udany rzut obronny na Kondycję o {@dc 20} albo również się zarazi. Przy udanym rzucie stworzenie jest niewrażliwe na zarazę przez 24 godziny, a każde stworzenie niewrażliwe na choroby automatycznie zdaje rzut.",
-      "Po niepowodzeniu rzutu stworzenie doświadcza pierwszych objawów - bólów ciała, nudności, bełkotliwej mowy i niekontrolowanego ślinienia - {@dice 1d4} godzin później i zyskuje 1 poziom {@condition exhaustion}. Co 24 godziny później stworzenie automatycznie zyskuje kolejny poziom {@condition exhaustion}. Każde stworzenie zabite przez zarazę saprofityczną przemienia się w bezżyciową purpurową maź.",
+      "Badania Xanthorii nad liczostwem i stworzenie przez nią żywego filakterium doprowadziły do wybuchu zarazy rozprzestrzeniającej się po Wybrzeżu Mieczy. Każda bestia lub humanoid, który znajdzie się w promieniu 10 stóp od stworzenia zarażonego zarazą saprofityczną, musi wykonać udany rzut obronny na Kondycję o {@dc 20} albo również się zarazi. Przy udanym rzucie stworzenie jest niewrażliwe na zarazę przez 24 godziny, a każde stworzenie niewrażliwe na choroby automatycznie zdaje rzut.",
+      "Po niepowodzeniu rzutu stworzenie doświadcza pierwszych objawów - bólów ciała, nudności, bełkotliwej mowy i niekontrolowanego ślinienia - {@dice 1d4} godzin później i zyskuje 1 poziom {@condition exhaustion||Wyczerpania}. Co 24 godziny później stworzenie automatycznie zyskuje kolejny poziom {@condition exhaustion||Wyczerpania}. Każde stworzenie zabite przez zarazę saprofityczną przemienia się w bezżyciową purpurową maź.",
       "Stworzenie zarażone zarazą saprofityczną od co najmniej 24 godzin zachowuje się jak zombie i wydaje się ledwie świadome swojego otoczenia, gdy z jego głowy, ciała i kończyn wyrastają grzybnie narośla. Odczuwa przemożny przymus przebywania wśród grup niezarażonych stworzeń, aby móc rozprzestrzeniać zarazę. To wtedy zarażone humanoidalne istoty zaczynają powtarzać w kółko słowo \"Xanthoria\", nie rozumiejąc, co ono oznacza. Zachowanie to jest skutkiem grzybniowej sieci zarodników, tworzącej nikłą więź między Xanthorią a humanoidalnymi istotami, które zarażają się zarazą.",
       "Żywność wystawiona na zarodniki zarazy gnije lub kwaśnieje w ciągu {@dice 2d12} godzin, pozostawiając po sobie jaskrawą purpurową masę sączących się grzybów. Zjedzenie zarażonej żywności wymaga rzutu obronnego jak powyżej.",
-      "Każda magia lecząca chorobę może uwolnić stworzenie od zarazy saprofitycznej. Rzucenie {@spell purify food and drink} niszczy zarażenie w żywności."
+      "Każda magia lecząca chorobę może uwolnić stworzenie od zarazy saprofitycznej. Rzucenie {@spell purify food and drink||Oczyść Jedzenie i Picie} niszczy zarażenie w żywności."
     ],
     "kind": "choroba"
   },
@@ -1324,17 +1324,17 @@
     "name": "Choroba Dreszczy",
     "entries": [
       "Owady rodzime dla dżungli i mokradeł Chult przenoszą tę chorobę, chorobę dreszczy. Najłatwiejszą ochroną przed nią jest posmarowanie całej odsłoniętej skóry maścią odstraszającą owady (koszt środka odstraszającego owady zob. {@adventure \"Buying a Special Item\"|ToA|1|Kupno przedmiotu specjalnego}).",
-      "Olbrzym lub humanoidalna istota, który otrzyma obrażenia od {@creature Swarm of Insects||roju owadów} lub od {@creature giant centipede||olbrzymich stonóg}, {@creature giant scorpion||olbrzymich skorpionów} czy {@creature giant wasp||olbrzymich os}, zostaje wystawiony na chorobę na koniec spotkania. Ci, którzy nie nałożyli środka odstraszającego owady od czasu poprzedniego długiego odpoczynku, zostają wystawieni na chorobę, gdy kończą długi odpoczynek.",
-      "Olbrzym lub humanoidalna istota wystawiony na chorobę musi wykonać udany rzut obronny na Kondycję o {@dc 11} albo się zarazi. Stworzenie z naturalnym pancerzem ma przewagę do rzutu obronnego. Zajmuje {@dice 2d6} godzin, aby objawy pojawiły się u zarażonego stworzenia. Objawy to zamazane widzenie, dezorientacja i nagły spadek temperatury ciała powodujący niekontrolowane dreszcze i szczękanie zębami.",
-      "Gdy objawy się zaczną, zarażone stworzenie odzyskuje tylko połowę normalnej liczby punktów wytrzymałości z wydawania Kości Wytrzymałości i żadnych punktów wytrzymałości z długiego odpoczynku. Zarażone stworzenie ma również utrudnienie do testów współczynników i rzutów ataku. Na koniec długiego odpoczynku zarażone stworzenie powtarza rzut obronny, strząsając z siebie chorobę przy powodzeniu."
+      "Olbrzym lub humanoid, który otrzyma obrażenia od {@creature Swarm of Insects||roju owadów} lub od {@creature giant centipede||olbrzymich stonóg}, {@creature giant scorpion||olbrzymich skorpionów} czy {@creature giant wasp||olbrzymich os}, zostaje wystawiony na chorobę na koniec spotkania. Ci, którzy nie nałożyli środka odstraszającego owady od czasu poprzedniego długiego odpoczynku, zostają wystawieni na chorobę, gdy kończą długi odpoczynek.",
+      "Olbrzym lub humanoid wystawiony na chorobę musi wykonać udany rzut obronny na Kondycję o {@dc 11} albo się zarazi. Stworzenie z naturalnym pancerzem ma przewagę do rzutu obronnego. Zajmuje {@dice 2d6} godzin, aby objawy pojawiły się u zarażonego stworzenia. Objawy to zamazane widzenie, dezorientacja i nagły spadek temperatury ciała powodujący niekontrolowane dreszcze i szczękanie zębami.",
+      "Gdy objawy się zaczną, zarażone stworzenie odzyskuje tylko połowę normalnej liczby punktów wytrzymałości z wydawania Kości Wytrzymałości i żadnych punktów wytrzymałości z długiego odpoczynku. Zarażone stworzenie ma również utrudnienie do testów cech i rzutów ataku. Na koniec długiego odpoczynku zarażone stworzenie powtarza rzut obronny, strząsając z siebie chorobę przy powodzeniu."
     ],
     "kind": "choroba"
   },
   "spider-eggs": {
     "name": "Pajęcze Jaja",
     "entries": [
-      "Jeśli drużyna zostanie pokonana, ustabilizowane postacie budzą się po {@dice 1d4} godzinach, odkrywając, że są oplecione w lepkie sieci i zawieszone 10 stóp nad podłogą, z pajęczymi jajami wszczepionymi w ich ciała. Opleciona postać jest {@condition restrained} i może użyć swojej akcji, by spróbować się uwolnić, wykonując udany test Siły o {@dc 15}.",
-      "Pajęcze jaja wszczepione w żywiciela wykluwają się w ciągu {@dice 2d12} godzin, zabijając żywiciela, gdy młode pająki wygryzają sobie drogę na zewnątrz. Ta inwazja działa jak choroba. Zaklęcie {@spell lesser restoration} lub podobna magia rzucona na żywiciela zabija pajęcze jaja, kończąc zagrożenie."
+      "Jeśli drużyna zostanie pokonana, ustabilizowane postacie budzą się po {@dice 1d4} godzinach, odkrywając, że są oplecione w lepkie sieci i zawieszone 10 stóp nad podłogą, z pajęczymi jajami wszczepionymi w ich ciała. Opleciona postać jest {@condition restrained||Unieruchomiony} i może użyć swojej akcji, by spróbować się uwolnić, wykonując udany test Siły o {@dc 15}.",
+      "Pajęcze jaja wszczepione w żywiciela wykluwają się w ciągu {@dice 2d12} godzin, zabijając żywiciela, gdy młode pająki wygryzają sobie drogę na zewnątrz. Ta inwazja działa jak choroba. Zaklęcie {@spell lesser restoration||Mniejsze Przywrócenie} lub podobna magia rzucona na żywiciela zabija pajęcze jaja, kończąc zagrożenie."
     ],
     "kind": "choroba"
   },
@@ -1348,7 +1348,7 @@
   "throat-leeches": {
     "name": "Gardłowe Pijawki",
     "entries": [
-      "Maleńkie pasożyty znane jako gardłowe pijawki zarażają wodę w lasach, bagnach i rzekach Chult. Każdy olbrzym lub humanoidalna istota, który połknie skażoną wodę, musi wykonać udany rzut obronny na Kondycję o {@dc 12} albo zostanie zarażony gardłowymi pijawkami. Natychmiastowe objawy to zapalenie gardła i duszność. Po {@dice 1d6} godzinach zarażona postać zyskuje 1 poziom {@condition exhaustion}, którego nie można usunąć (poza sposobem opisanym poniżej), dopóki choroba nie zostanie wyleczona. Na koniec każdego długiego odpoczynku zarażone stworzenie musi powtórzyć rzut obronny. Przy niepowodzeniu poziom {@condition exhaustion} stworzenia wzrasta o 1; przy powodzeniu poziom {@condition exhaustion} stworzenia spada o 1. Jeśli udany rzut obronny obniży poziom {@condition exhaustion} zarażonego stworzenia poniżej 1, stworzenie wraca do zdrowia.",
+      "Maleńkie pasożyty znane jako gardłowe pijawki zarażają wodę w lasach, bagnach i rzekach Chult. Każdy olbrzym lub humanoid, który połknie skażoną wodę, musi wykonać udany rzut obronny na Kondycję o {@dc 12} albo zostanie zarażony gardłowymi pijawkami. Natychmiastowe objawy to zapalenie gardła i duszność. Po {@dice 1d6} godzinach zarażona postać zyskuje 1 poziom {@condition exhaustion||Wyczerpania}, którego nie można usunąć (poza sposobem opisanym poniżej), dopóki choroba nie zostanie wyleczona. Na koniec każdego długiego odpoczynku zarażone stworzenie musi powtórzyć rzut obronny. Przy niepowodzeniu poziom {@condition exhaustion||Wyczerpania} stworzenia wzrasta o 1; przy powodzeniu poziom {@condition exhaustion||Wyczerpania} stworzenia spada o 1. Jeśli udany rzut obronny obniży poziom {@condition exhaustion||Wyczerpania} zarażonego stworzenia poniżej 1, stworzenie wraca do zdrowia.",
       "Odkrywcy mogą uniknąć zarażenia gardłowymi pijawkami, pijąc jedynie deszczówkę lub wodę, która została przegotowana lub magicznie oczyszczona."
     ],
     "kind": "choroba"

@@ -1,12 +1,20 @@
 import { useId, useState, type FormEvent } from 'react';
 import type { ClassEntry } from '@/data/compendium/types';
 import { NumberField } from '@/features/character/fields';
+import { abilityModifier, abilityScore, clamp } from '@/features/character/model';
 import { useCharacterStore } from '@/features/character/store';
 import { characterLabel } from '@/features/statgen/model';
 import { FormDialog } from '@/features/ui/FormDialog';
 import { Button, Select, TextInput } from '@/features/ui/primitives';
 import { useT } from '@/i18n/useT';
-import { CON_RANGE, NAME_LIMIT, type PlanSettings } from './model';
+import {
+  CON_RANGE,
+  matchingClass,
+  NAME_LIMIT,
+  planStart,
+  type PlanSettings,
+  type PlanStart,
+} from './model';
 
 export function PlanDialog({
   title,
@@ -20,7 +28,7 @@ export function PlanDialog({
   submitLabel: string;
   initial: PlanSettings;
   classOptions?: (edition: PlanSettings['edition']) => ClassEntry[];
-  onSubmit: (settings: PlanSettings, classId: string) => void;
+  onSubmit: (settings: PlanSettings, classId: string, start?: PlanStart) => void;
   onClose: () => void;
 }) {
   const { t } = useT();
@@ -40,11 +48,40 @@ export function PlanDialog({
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    onSubmit({ ...settings, name: settings.name.trim() }, firstClass);
+    const character = characters[settings.characterId];
+    const start = classOptions && character && planStart(character, options, firstClass);
+    onSubmit(
+      { ...settings, name: settings.name.trim() },
+      firstClass,
+      ...(start ? [start] : []),
+    );
+  };
+
+  const pickCharacter = (id: string) => {
+    const character = characters[id];
+    if (!character || !classOptions) {
+      setSettings({ ...settings, characterId: id });
+      return;
+    }
+    const edition = character.edition ?? settings.edition;
+    setSettings({
+      ...settings,
+      characterId: id,
+      name: settings.name.trim() ? settings.name : character.name.slice(0, NAME_LIMIT),
+      edition,
+      con: clamp(
+        abilityModifier(abilityScore(character, 'con')),
+        CON_RANGE.min,
+        CON_RANGE.max,
+      ),
+    });
+    const own = matchingClass(classOptions(edition), character.className);
+    if (own) setChosen(own.id);
   };
 
   return (
     <FormDialog
+      draft={[settings, chosen]}
       title={title}
       onClose={onClose}
       actions={
@@ -114,9 +151,7 @@ export function PlanDialog({
             <Select
               id={characterId}
               value={characters[settings.characterId] ? settings.characterId : ''}
-              onChange={(event) =>
-                setSettings({ ...settings, characterId: event.target.value })
-              }
+              onChange={(event) => pickCharacter(event.target.value)}
             >
               <option value="">{t('planner.form.noCharacter')}</option>
               {list.map((item) => (

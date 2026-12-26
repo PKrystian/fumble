@@ -290,8 +290,11 @@ describe('data normalizers', () => {
           {
             name: 'Innate Spellcasting',
             headerEntries: ['Header.'],
-            will: ['detect magic'],
-            daily: { '1': ['fireball'] },
+            will: ['detect magic', { entry: 'hidden bolt', hidden: true }],
+            daily: {
+              '1': ['fireball', { entry: 'wish' }],
+              '2': [{ entry: 'hidden slow', hidden: true }],
+            },
             spells: {
               '0': { spells: ['light'] },
               '3': { slots: 2, spells: ['fly'] },
@@ -314,6 +317,9 @@ describe('data normalizers', () => {
     });
     expect(monster.legendaryIntro).toContain('4 (5 in Lair)');
     expect(monster.spellcasting[0]!.entries).toContain('Level 3 (2 slots): fly');
+    expect(monster.spellcasting[0]!.entries).toContain('At will: detect magic');
+    expect(monster.spellcasting[0]!.entries).toContain('1/day: fireball, wish');
+    expect(JSON.stringify(monster.spellcasting)).not.toMatch(/hidden|object Object/);
   });
 
   it('normalizes recipes, objects and vehicle weapons', () => {
@@ -923,5 +929,142 @@ describe('data normalizers', () => {
     ).toMatchObject({
       optionType: 'Cecha rasy, UNKNOWN',
     });
+  });
+
+  it('keeps dice columns, starting equipment, and multiclass rules', () => {
+    const build = (patch: Record<string, unknown>, locale: 'en' | 'pl' = 'en') =>
+      normalize.normalizeClasses(
+        {
+          class: [
+            {
+              ...base,
+              hd: { faces: 8 },
+              primaryAbility: [{ int: true }],
+              proficiency: [],
+              classFeatures: [],
+              ...patch,
+            },
+          ],
+        } as never,
+        new Map(),
+        undefined,
+        locale,
+      )[0]!;
+    const cls = build({
+      startingEquipment: { default: ['a rope'], goldAlternative: '5d4' },
+      multiclassing: {
+        requirements: { str: 13, cha: 13 },
+        proficienciesGained: { armor: ['light'] },
+      },
+      classTableGroups: [
+        {
+          colLabels: ['Die', 'None', 'Bonus', 'Speed', 'Still'],
+          rows: [
+            [
+              { type: 'dice', toRoll: [{ number: 1, faces: 6 }] },
+              { type: 'dice', toRoll: [] },
+              { type: 'bonus', value: 2 },
+              { type: 'bonusSpeed', value: 10 },
+              { type: 'bonusSpeed', value: 0 },
+            ],
+          ],
+        },
+      ],
+    });
+    expect(cls.table.rows[0]).toEqual(
+      expect.arrayContaining(['1d6', '-', '+2', '+10 ft.']),
+    );
+    expect(cls.startingEquipment).toEqual([
+      { type: 'list', items: ['a rope'] },
+      '5d4 GP',
+    ]);
+    expect(cls.multiclassRequirement).toBe('Strength 13 and Charisma 13');
+    expect(cls.multiclassProficiencies).toMatch(/light/i);
+    expect(
+      build({ startingEquipment: { entries: ['Choose A or B'] } }).startingEquipment,
+    ).toEqual(['Choose A or B']);
+    expect(
+      build({ startingEquipment: { default: ['a rope'] } }).startingEquipment,
+    ).toEqual([{ type: 'list', items: ['a rope'] }]);
+    const plain = build({});
+    expect(plain).not.toHaveProperty('startingEquipment');
+    expect(plain).not.toHaveProperty('multiclassRequirement');
+    const either = build(
+      { multiclassing: { requirements: { or: [{ str: 13, dex: 13 }] } } },
+      'pl',
+    );
+    expect(either.multiclassRequirement).toContain(' lub ');
+    expect(either).not.toHaveProperty('multiclassProficiencies');
+    expect(build({ multiclassing: {} }).multiclassRequirement).toBe('Intelligence 13');
+    expect(normalize.multiclassRequirementText({ multiclassing: {} })).toBe('');
+  });
+});
+
+describe('lineages', () => {
+  const trait = (name: string, overwrite?: string) => ({
+    type: 'entries',
+    name,
+    entries: [name],
+    ...(overwrite ? { data: { overwrite } } : {}),
+  });
+  const elf = {
+    name: 'Elf',
+    source: 'PHB',
+    size: ['M'],
+    speed: 30,
+    entries: [trait('Darkvision'), trait('Trance'), trait('Languages')],
+  };
+
+  it('inherits size, speed, and traits from the parent species', () => {
+    const sub = {
+      name: 'Wood',
+      source: 'MTF',
+      raceName: 'Elf',
+      raceSource: 'PHB',
+      speed: 35,
+      entries: [
+        trait('Superior Darkvision', 'Darkvision'),
+        trait('Languages'),
+        trait('Mask'),
+      ],
+    };
+    expect(normalize.findParentRace([elf], sub)).toBe(elf);
+    expect(normalize.findParentRace([elf], { raceName: 'Elf', source: 'MTF' })).toBe(
+      undefined,
+    );
+    const result = normalize.normalizeSubrace(sub, undefined, 'en', elf);
+    expect(result).toMatchObject({
+      size: 'Medium',
+      speed: '35 ft.',
+      walkSpeed: 35,
+      creatureType: 'Humanoid',
+      parentRace: 'Elf',
+    });
+    expect(result.entries.map((entry) => (entry as { name: string }).name)).toEqual([
+      'Superior Darkvision',
+      'Trance',
+      'Languages',
+      'Mask',
+    ]);
+  });
+
+  it('collects the spells a subclass grants by level', () => {
+    expect(
+      normalize.grantedSpells([
+        {
+          known: {
+            '3': ['mage hand#c', { choose: 'level=0|class=Wizard' }],
+            _: ['light'],
+          },
+          innate: { '3': { ritual: ['speak with animals|phb'] }, s2: ['aid'] },
+          expanded: { '3': ['shield'] },
+        },
+      ]),
+    ).toEqual([
+      { level: 1, spells: ['light'] },
+      { level: 3, spells: ['mage-hand', 'speak-with-animals'] },
+    ]);
+    expect(normalize.grantedSpells([{}, {}])).toEqual([]);
+    expect(normalize.grantedSpells(undefined)).toEqual([]);
   });
 });

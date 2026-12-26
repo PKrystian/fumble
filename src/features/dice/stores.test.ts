@@ -51,6 +51,15 @@ describe('dice stores', () => {
     expect(useCustomRollStore.getState().customRolls).toEqual([]);
   });
 
+  it('keeps the original of a list it cannot read', async () => {
+    localStorage.clear();
+    const raw = JSON.stringify({ state: { customRolls: 'broken' }, version: 1 });
+    localStorage.setItem('fumble-custom-rolls', raw);
+    await useCustomRollStore.persist.rehydrate();
+    expect(useCustomRollStore.getState().customRolls).toEqual([]);
+    expect(localStorage.getItem('fumble.unreadable.fumble-custom-rolls')).toBe(raw);
+  });
+
   it('rolls expressions and controls the result dock', () => {
     expect(useRollStore.getState().roll('invalid expression')).toBeNull();
     const outcome = useRollStore.getState().roll('1d1 + 2', 'normal', 'Attack');

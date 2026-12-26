@@ -1,5 +1,5 @@
 import { Dices, Plus, Trash2 } from 'lucide-react';
-import { type ReactNode, useId, useMemo, useState } from 'react';
+import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { MonsterEntry } from '@/data/compendium/types';
 import { getCategory } from '@/features/compendium/categories';
 import { useCategoryItems } from '@/features/compendium/useCategoryItems';
@@ -44,7 +44,7 @@ function Panel({
   return (
     <section className={panelClass('flex flex-col gap-3 p-4')}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold text-ink-50">{title}</h2>
+        <h2 className="panel-title">{title}</h2>
         {action}
       </div>
       {children}
@@ -90,7 +90,7 @@ export function DetailsPanel({ npc }: { npc: Npc }) {
   const set = (patch: Partial<Npc>) => store().update(npc.id, patch);
   return (
     <Panel title={t('npcs.details.title')}>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 grid-cols-1 sm:grid-cols-2">
         <TextField
           label={t('npcs.details.name')}
           value={npc.name}
@@ -229,6 +229,10 @@ function StatblockSearch({ npc, onDone }: { npc: Npc; onDone: () => void }) {
   const [retry, setRetry] = useState(0);
   const { status, items } = useCategoryItems(bestiary, true, undefined, undefined, retry);
   const [query, setQuery] = useState('');
+  const search = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (status === 'ready') search.current?.focus();
+  }, [status]);
   const monsters = useMemo(
     () => (items as MonsterEntry[]).filter((item) => !item.hidden),
     [items],
@@ -251,6 +255,7 @@ function StatblockSearch({ npc, onDone }: { npc: Npc; onDone: () => void }) {
       {status === 'ready' && (
         <>
           <SearchField
+            ref={search}
             label={t('npcs.statblock.search')}
             placeholder={t('npcs.statblock.search')}
             value={query}
@@ -316,11 +321,11 @@ export function StatblockPanel({ npc }: { npc: Npc }) {
             {npc.statblockName}
           </Link>
           <Button
+            variant="danger"
             size="sm"
-            variant="ghost"
             onClick={() => store().update(npc.id, { statblock: '', statblockName: '' })}
           >
-            {t('npcs.statblock.clear')}
+            <Trash2 size={16} aria-hidden="true" /> {t('npcs.statblock.clear')}
           </Button>
         </div>
       ) : (
@@ -363,7 +368,7 @@ export function LinksPanel({ npc, names }: { npc: Npc; names: Map<string, string
           key={link.id}
           role="group"
           aria-label={t('npcs.links.item', { n: index + 1 })}
-          className="grid items-end gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_auto]"
+          className="grid items-end gap-2 grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_auto]"
         >
           <SelectField
             label={t('npcs.links.npc')}
@@ -391,19 +396,21 @@ export function LinksPanel({ npc, names }: { npc: Npc; names: Map<string, string
               )
             }
           />
-          <Link
-            to={`/npcs?npc=${link.npcId}`}
-            className="document-link self-center text-sm"
-          >
-            {t('npcs.links.open')}
-          </Link>
-          <IconButton
-            label={t('npcs.links.remove', { n: index + 1 })}
-            variant="ghost"
-            onClick={() => setLinks(npc.links.filter((row) => row.id !== link.id))}
-          >
-            <Trash2 size={16} aria-hidden="true" />
-          </IconButton>
+          <div className="flex items-center justify-between gap-2 sm:contents">
+            <Link
+              to={`/npcs?npc=${link.npcId}`}
+              className="document-link inline-flex min-h-10 items-center text-sm"
+            >
+              {t('npcs.links.open')}
+            </Link>
+            <IconButton
+              variant="remove"
+              label={t('npcs.links.remove', { n: index + 1 })}
+              onClick={() => setLinks(npc.links.filter((row) => row.id !== link.id))}
+            >
+              <Trash2 size={16} aria-hidden="true" />
+            </IconButton>
+          </div>
         </div>
       ))}
     </Panel>
@@ -417,7 +424,7 @@ export function MeetingsPanel({ npc }: { npc: Npc }) {
   return (
     <Panel title={t('npcs.meetings.title')}>
       <form
-        className="grid items-end gap-2 sm:grid-cols-[10rem_minmax(0,1fr)_auto]"
+        className="grid items-end gap-2 grid-cols-1 sm:grid-cols-[10rem_minmax(0,1fr)_auto]"
         onSubmit={(event) => {
           event.preventDefault();
           store().addMeeting(npc.id, { date: date.trim(), text: text.trim() });
@@ -454,8 +461,8 @@ export function MeetingsPanel({ npc }: { npc: Npc }) {
                 <p className="whitespace-pre-wrap text-ink-100">{meeting.text}</p>
               </div>
               <IconButton
+                variant="remove"
                 label={t('npcs.meetings.remove')}
-                variant="ghost"
                 size="sm"
                 onClick={() => store().removeMeeting(npc.id, meeting.id)}
               >

@@ -53,6 +53,11 @@ import {
   Star,
   HeartPulse,
   GitCompare,
+  CircleUserRound,
+  Scale,
+  Crown,
+  Compass,
+  Wrench,
 } from 'lucide-react';
 
 export type NavAccent = 'arcane' | 'teal' | 'ember' | 'violet' | 'slate';
@@ -68,6 +73,7 @@ export interface NavItem {
 export interface NavSection {
   titleKey: string;
   accent: NavAccent;
+  icon: LucideIcon;
   items: NavItem[];
 }
 
@@ -75,6 +81,7 @@ export const navSections: NavSection[] = [
   {
     titleKey: 'nav.sectionPlayer',
     accent: 'arcane',
+    icon: CircleUserRound,
     items: [
       {
         labelKey: 'nav.characterSheet',
@@ -187,6 +194,7 @@ export const navSections: NavSection[] = [
   {
     titleKey: 'nav.sectionRules',
     accent: 'teal',
+    icon: Scale,
     items: [
       {
         labelKey: 'nav.books',
@@ -232,6 +240,7 @@ export const navSections: NavSection[] = [
   {
     titleKey: 'nav.sectionDm',
     accent: 'violet',
+    icon: Crown,
     items: [
       {
         labelKey: 'nav.dmScreen',
@@ -332,6 +341,7 @@ export const navSections: NavSection[] = [
   {
     titleKey: 'nav.sectionCampaign',
     accent: 'ember',
+    icon: Compass,
     items: [
       {
         labelKey: 'nav.wiki',
@@ -394,6 +404,7 @@ export const navSections: NavSection[] = [
   {
     titleKey: 'nav.sectionUtilities',
     accent: 'slate',
+    icon: Wrench,
     items: [
       {
         labelKey: 'nav.diceRoller',
@@ -447,3 +458,7 @@ export const compendiumNavItem: NavItem = {
 };
 
 export const allNavItems: NavItem[] = navSections.flatMap((section) => section.items);
+
+export function isCurrent(item: NavItem, rest: string): boolean {
+  return rest === item.to || rest.startsWith(`${item.to}/`);
+}

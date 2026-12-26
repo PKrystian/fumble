@@ -2,7 +2,7 @@ import type { CompendiumCategoryId } from '@/data/compendium/types';
 import {
   FUMBLE_CAMPAIGNS,
   type FumbleCampaignId,
-} from '@/features/homebrew/fumbleHomebrew';
+} from '@/features/homebrew/fumbleCampaigns';
 import { blankProfile, type CampaignProfile } from './model';
 import { useCampaignStore } from './store';
 

@@ -57,10 +57,10 @@
           "page": 3,
           "entries": [
             "Po spotkaniu z panem Honeycuttem wszyscy poszukiwacze przygód zdają sobie sprawę, jaka jest stawka - Harmonia i wszystkie jej kolory są w ich rękach! Pan Honeycutt daje im Amulet Harmonii, aby pomóc im znaleźć lokalizację {@item Prismatic Well|NRH-AT}. Amulet prowadzi ich do krętych korytarzy w Tajemniczej Górze. W końcu mają do czynienia z brutalem {@creature Mr. Greystone|NRH-AT} i jego melancholijny partner, {@creature Emo|NRH-AT}.",
-            "Partia musi zwyciężyć {@creature Mr. Greystone|NRH-AT} i pomóc {@creature Emo|NRH-AT} znaleźć dom i przyjaciół. Następnie mogą użyć amuletu, aby przywrócić {@item Prismatic Well|NRH-AT} do pełni mocy i wróć do Harmonii jako bohaterowie tej krainy!",
+            "Drużyna musi zwyciężyć {@creature Mr. Greystone|NRH-AT} i pomóc {@creature Emo|NRH-AT} znaleźć dom i przyjaciół. Następnie mogą użyć amuletu, aby przywrócić {@item Prismatic Well|NRH-AT} do pełni mocy i wróć do Harmonii jako bohaterowie tej krainy!",
             {
               "type": "inset",
-              "name": "Uwaga dla Mistrza Lochów",
+              "name": "Uwaga dla Mistrza Gry",
               "page": 3,
               "entries": [
                 "Celem ostatniej przygody jest przedstawienie wszystkich sześciu NERDÓW i umożliwienie im doświadczenia mocy współpracy. Jeśli przy stole jest mniej graczy niż postaci NERDS, brakującymi postaciami mogą być BN prowadzone przez ciebie lub niektórych graczy."
@@ -139,8 +139,8 @@
                   "name": "Ratowanie Cublets",
                   "page": 4,
                   "entries": [
-                    "Drużyna słyszy dziwny dźwięk, który Czerwony Strażnik identyfikuje jako pohukiwanie sowiodźwiedzia. Jeśli zbadają sprawę, partia uzna, że to matka {@creature owlbear} woła swoje dwie córeczki, które wpadły do szczeliny. Sowomiś nie jest zainteresowany atakowaniem drużyny, a jedynie ratowaniem swoich młodych.",
-                    "Jeśli jednak postacie spróbują pomóc, opiekuńcza-sowa-niedźwiedzica zaatakuje drużynę, chyba że którejś z postaci się to uda. test Mądrości ({@skill Animal Handling}) {@dc 15}. W przypadku niepowodzenia nikt nie może zbliżyć się do kociaków sowiodźwiedzi bez ataku ze strony matki. Każda postać może podjąć próbę tylko raz.",
+                    "Drużyna słyszy dziwny dźwięk, który Czerwony Strażnik identyfikuje jako pohukiwanie sowoniedźwiedzia. Jeśli zbadają sprawę, drużyna uzna, że to matka {@creature owlbear} woła swoje dwie córeczki, które wpadły do szczeliny. Sowomiś nie jest zainteresowany atakowaniem drużyny, a jedynie ratowaniem swoich młodych.",
+                    "Jeśli jednak postacie spróbują pomóc, opiekuńcza-sowa-niedźwiedzica zaatakuje drużynę, chyba że którejś z postaci się to uda. test Mądrości ({@skill Animal Handling}) {@dc 15}. W przypadku niepowodzenia nikt nie może zbliżyć się do kociaków sowoniedźwiedzi bez ataku ze strony matki. Każda postać może podjąć próbę tylko raz.",
                     {
                       "type": "entries",
                       "name": "Ratowanie Cublets",
@@ -769,7 +769,7 @@
                   ]
                 }
               ],
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 70,
@@ -845,7 +845,7 @@
               "page": 5,
               "entries": [
                 "W tym pokoju jest dziesięć {@creature skeleton||szkielety} wszyscy w pasujących kombinezonach z logo z tyłu: \"{@creature Mr. Greystone|NRH-AT} Garden Care.\" Szkielety stoją wokół sprzętu ogrodniczego - dwóch taczek, kosy, grabi, motyk, kilofa i kilku sekatorów.",
-                "Szkielety są uśpione, dopóki nie zostaną zaatakowane lub dopóki coś nie wyda dźwięku, który je zaalarmuje. Drużyna może przekraść się obok lub podkraść się do szkieletów, jeśli zakończy się sukcesem {@dc 13} grupa Zręczności ({@skill Stealth}).",
+                "Szkielety są uśpione, dopóki nie zostaną zaatakowane lub dopóki coś nie wyda dźwięku, który je zaalarmuje. Drużyna może przekraść się obok lub podkraść się do szkieletów, jeśli zakończy się sukcesem grupowy test Zręczności ({@skill Stealth}) {@dc 13}.",
                 "Jeśli drużyna zaatakuje uśpione szkielety, szkielety są {@status surprised} (patrz zasady Niespodzianki w Zasadach Podstawowych D&D), a drużyna ma przewagę w swoich atakach podczas pierwszej rundy walki.",
                 "Poza sprzętem ogrodniczym w pokoju nie ma nic wartościowego."
               ],
@@ -866,7 +866,7 @@
                       "page": 5,
                       "entries": [
                         "Istnieje wiele sposobów na przekroczenie przepaści - na przykład za pomocą zaklęć lub haków - ale niezależnie od tego, jak się przedostaną, postacie muszą zachować szczególną ciszę. Postacie z pasywną Mądrością ({@skill Perception}) wynik 12 lub więcej zauważa ślady pazurów na bokach ścian przepaści.",
-                        "Jeśli postacie hałasują podczas przekraczania przepaści, muszą odnieść {@dc 10} grupa Zręczności ({@skill Stealth}), albo zaalarmują pięć {@creature ghoul||ghule} którego pazury słychać drapiące ściany przepaści. Ghule przybywają w ciągu trzech tur.",
+                        "Jeśli postacie hałasują podczas przekraczania przepaści, muszą zdać grupowy test Zręczności ({@skill Stealth}) {@dc 10}, albo zaalarmują pięć {@creature ghoul||ghule} którego pazury słychać drapiące ściany przepaści. Ghule przybywają w ciągu trzech tur.",
                         "Jeśli ghule podążają za postaciami po przekroczeniu przepaści, mogą uciec przez drzwi i zaryglować je za sobą."
                       ],
                       "id": "01e"
@@ -910,7 +910,7 @@
                       "name": "Radzenie sobie z problemami",
                       "page": 6,
                       "entries": [
-                        "{@creature Maude|NRH-AT}, szef straszaka, ma za zadanie chronić tajne drzwi do {@item Prismatic Well|NRH-AT} w obszarze M6. Jeśli postacie zbliżają się do drzwi, rozkazuje swoim zbirom zaatakować. {@creature Maude|NRH-AT} jest arogancka, ale nie jest manekinem i próbuje zepsuć imprezę, okłamując ich kłamstwami w stylu:",
+                        "{@creature Maude|NRH-AT}, szef straszaka, ma za zadanie chronić tajne drzwi do {@item Prismatic Well|NRH-AT} w obszarze M6. Jeśli postacie zbliżają się do drzwi, rozkazuje swoim zbirom zaatakować. {@creature Maude|NRH-AT} jest arogancka, ale nie jest manekinem i próbuje zepsuć drużynę, okłamując ich kłamstwami w stylu:",
                         {
                           "type": "list",
                           "items": [
@@ -943,7 +943,7 @@
                     },
                     {
                       "type": "entries",
-                      "name": "Sekretne drzwi",
+                      "name": "Tajne Drzwi",
                       "page": 6,
                       "entries": [
                         "Sekretne drzwi do obszaru M6 są dobrze ukryte za skrzynią. Jeśli postać podsłuchuje przy drzwiach i uda mu się test Mądrości ({@skill Perception}) {@dc 14}, słyszą płacz i kłótnię, a także słabe buczenie. Sekretne drzwi nie są zamknięte i otwierają się płynnie po naciśnięciu."
@@ -989,7 +989,7 @@
                   "page": 7,
                   "entries": [
                     "{@creature Emo|NRH-AT} jest obserwatorem, który badał wywołujące radość skutki {@item Prismatic Well|NRH-AT} i przybył na plan Harmonii, aby wyleczyć jej melancholię. {@creature Emo|NRH-AT} wierzy, że jeśli uda im się wchłonąć wszystkie magiczne kolory, to w jakiś sposób ich smutek zostanie wyleczony i będą mogli żyć długo i szczęśliwie. Nie przejmują się Harmonią i jej obywatelami, ponieważ są bardzo zajęci sobą.",
-                    "Choć są niezwykle potężni, {@creature Emo|NRH-AT} nie jest wojownikiem i atakuje jedynie w samoobronie. Jeśli jednak impreza będzie miła {@creature Emo|NRH-AT} i ma problemy z walką {@creature Mr. Greystone|NRH-AT}, Następnie {@creature Emo|NRH-AT} prawdopodobnie pomoże drużynie, ponieważ Greystone chciał to zrobić {@creature Emo|NRH-AT}.",
+                    "Choć są niezwykle potężni, {@creature Emo|NRH-AT} nie jest wojownikiem i atakuje jedynie w samoobronie. Jeśli jednak drużyna będzie miła {@creature Emo|NRH-AT} i ma problemy z walką {@creature Mr. Greystone|NRH-AT}, Następnie {@creature Emo|NRH-AT} prawdopodobnie pomoże drużynie, ponieważ Greystone chciał to zrobić {@creature Emo|NRH-AT}.",
                     "Jeśli {@creature Emo|NRH-AT} zaoferowano im życzliwość i przyjaźń - na przykład dom w klasztorze Flumph - są gotowi zmienić swój plan. Przekonywający {@creature Emo|NRH-AT} porzucenie swojego aparatu i wypróbowanie innego sposobu na znalezienie szczęścia wymaga sukcesu w teście Charyzmy ({@skill Persuasion}) {@dc 14}. Jeśli GuBu jest obecny lub oferują postacie {@creature Emo|NRH-AT} dom w klasztorze Flumph, test jest korzystny."
                   ],
                   "id": "029"
@@ -1241,10 +1241,10 @@
       "page": 3,
       "entries": [
         "Po spotkaniu z panem Honeycuttem wszyscy poszukiwacze przygód zdają sobie sprawę, jaka jest stawka - Harmonia i wszystkie jej kolory są w ich rękach! Pan Honeycutt daje im Amulet Harmonii, aby pomóc im znaleźć lokalizację {@item Prismatic Well|NRH-AT}. Amulet prowadzi ich do krętych korytarzy w Tajemniczej Górze. W końcu mają do czynienia z brutalem {@creature Mr. Greystone|NRH-AT} i jego melancholijny partner, {@creature Emo|NRH-AT}.",
-        "Partia musi zwyciężyć {@creature Mr. Greystone|NRH-AT} i pomóc {@creature Emo|NRH-AT} znaleźć dom i przyjaciół. Następnie mogą użyć amuletu, aby przywrócić {@item Prismatic Well|NRH-AT} do pełni mocy i wróć do Harmonii jako bohaterowie tej krainy!",
+        "Drużyna musi zwyciężyć {@creature Mr. Greystone|NRH-AT} i pomóc {@creature Emo|NRH-AT} znaleźć dom i przyjaciół. Następnie mogą użyć amuletu, aby przywrócić {@item Prismatic Well|NRH-AT} do pełni mocy i wróć do Harmonii jako bohaterowie tej krainy!",
         {
           "type": "inset",
-          "name": "Uwaga dla Mistrza Lochów",
+          "name": "Uwaga dla Mistrza Gry",
           "page": 3,
           "entries": [
             "Celem ostatniej przygody jest przedstawienie wszystkich sześciu NERDÓW i umożliwienie im doświadczenia mocy współpracy. Jeśli przy stole jest mniej graczy niż postaci NERDS, brakującymi postaciami mogą być BN prowadzone przez ciebie lub niektórych graczy."
@@ -1323,8 +1323,8 @@
               "name": "Ratowanie Cublets",
               "page": 4,
               "entries": [
-                "Drużyna słyszy dziwny dźwięk, który Czerwony Strażnik identyfikuje jako pohukiwanie sowiodźwiedzia. Jeśli zbadają sprawę, partia uzna, że to matka {@creature owlbear} woła swoje dwie córeczki, które wpadły do szczeliny. Sowomiś nie jest zainteresowany atakowaniem drużyny, a jedynie ratowaniem swoich młodych.",
-                "Jeśli jednak postacie spróbują pomóc, opiekuńcza-sowa-niedźwiedzica zaatakuje drużynę, chyba że którejś z postaci się to uda. test Mądrości ({@skill Animal Handling}) {@dc 15}. W przypadku niepowodzenia nikt nie może zbliżyć się do kociaków sowiodźwiedzi bez ataku ze strony matki. Każda postać może podjąć próbę tylko raz.",
+                "Drużyna słyszy dziwny dźwięk, który Czerwony Strażnik identyfikuje jako pohukiwanie sowoniedźwiedzia. Jeśli zbadają sprawę, drużyna uzna, że to matka {@creature owlbear} woła swoje dwie córeczki, które wpadły do szczeliny. Sowomiś nie jest zainteresowany atakowaniem drużyny, a jedynie ratowaniem swoich młodych.",
+                "Jeśli jednak postacie spróbują pomóc, opiekuńcza-sowa-niedźwiedzica zaatakuje drużynę, chyba że którejś z postaci się to uda. test Mądrości ({@skill Animal Handling}) {@dc 15}. W przypadku niepowodzenia nikt nie może zbliżyć się do kociaków sowoniedźwiedzi bez ataku ze strony matki. Każda postać może podjąć próbę tylko raz.",
                 {
                   "type": "entries",
                   "name": "Ratowanie Cublets",
@@ -1423,8 +1423,8 @@
           "name": "Ratowanie Cublets",
           "page": 4,
           "entries": [
-            "Drużyna słyszy dziwny dźwięk, który Czerwony Strażnik identyfikuje jako pohukiwanie sowiodźwiedzia. Jeśli zbadają sprawę, partia uzna, że to matka {@creature owlbear} woła swoje dwie córeczki, które wpadły do szczeliny. Sowomiś nie jest zainteresowany atakowaniem drużyny, a jedynie ratowaniem swoich młodych.",
-            "Jeśli jednak postacie spróbują pomóc, opiekuńcza-sowa-niedźwiedzica zaatakuje drużynę, chyba że którejś z postaci się to uda. test Mądrości ({@skill Animal Handling}) {@dc 15}. W przypadku niepowodzenia nikt nie może zbliżyć się do kociaków sowiodźwiedzi bez ataku ze strony matki. Każda postać może podjąć próbę tylko raz.",
+            "Drużyna słyszy dziwny dźwięk, który Czerwony Strażnik identyfikuje jako pohukiwanie sowoniedźwiedzia. Jeśli zbadają sprawę, drużyna uzna, że to matka {@creature owlbear} woła swoje dwie córeczki, które wpadły do szczeliny. Sowomiś nie jest zainteresowany atakowaniem drużyny, a jedynie ratowaniem swoich młodych.",
+            "Jeśli jednak postacie spróbują pomóc, opiekuńcza-sowa-niedźwiedzica zaatakuje drużynę, chyba że którejś z postaci się to uda. test Mądrości ({@skill Animal Handling}) {@dc 15}. W przypadku niepowodzenia nikt nie może zbliżyć się do kociaków sowoniedźwiedzi bez ataku ze strony matki. Każda postać może podjąć próbę tylko raz.",
             {
               "type": "entries",
               "name": "Ratowanie Cublets",
@@ -1454,8 +1454,8 @@
       "name": "Ratowanie Cublets",
       "page": 4,
       "entries": [
-        "Drużyna słyszy dziwny dźwięk, który Czerwony Strażnik identyfikuje jako pohukiwanie sowiodźwiedzia. Jeśli zbadają sprawę, partia uzna, że to matka {@creature owlbear} woła swoje dwie córeczki, które wpadły do szczeliny. Sowomiś nie jest zainteresowany atakowaniem drużyny, a jedynie ratowaniem swoich młodych.",
-        "Jeśli jednak postacie spróbują pomóc, opiekuńcza-sowa-niedźwiedzica zaatakuje drużynę, chyba że którejś z postaci się to uda. test Mądrości ({@skill Animal Handling}) {@dc 15}. W przypadku niepowodzenia nikt nie może zbliżyć się do kociaków sowiodźwiedzi bez ataku ze strony matki. Każda postać może podjąć próbę tylko raz.",
+        "Drużyna słyszy dziwny dźwięk, który Czerwony Strażnik identyfikuje jako pohukiwanie sowoniedźwiedzia. Jeśli zbadają sprawę, drużyna uzna, że to matka {@creature owlbear} woła swoje dwie córeczki, które wpadły do szczeliny. Sowomiś nie jest zainteresowany atakowaniem drużyny, a jedynie ratowaniem swoich młodych.",
+        "Jeśli jednak postacie spróbują pomóc, opiekuńcza-sowa-niedźwiedzica zaatakuje drużynę, chyba że którejś z postaci się to uda. test Mądrości ({@skill Animal Handling}) {@dc 15}. W przypadku niepowodzenia nikt nie może zbliżyć się do kociaków sowoniedźwiedzi bez ataku ze strony matki. Każda postać może podjąć próbę tylko raz.",
         {
           "type": "entries",
           "name": "Ratowanie Cublets",
@@ -2087,7 +2087,7 @@
               ]
             }
           ],
-          "imageType": "mapa",
+          "imageType": "map",
           "grid": {
             "type": "square",
             "size": 70,
@@ -2163,7 +2163,7 @@
           "page": 5,
           "entries": [
             "W tym pokoju jest dziesięć {@creature skeleton||szkielety} wszyscy w pasujących kombinezonach z logo z tyłu: \"{@creature Mr. Greystone|NRH-AT} Garden Care.\" Szkielety stoją wokół sprzętu ogrodniczego - dwóch taczek, kosy, grabi, motyk, kilofa i kilku sekatorów.",
-            "Szkielety są uśpione, dopóki nie zostaną zaatakowane lub dopóki coś nie wyda dźwięku, który je zaalarmuje. Drużyna może przekraść się obok lub podkraść się do szkieletów, jeśli zakończy się sukcesem {@dc 13} grupa Zręczności ({@skill Stealth}).",
+            "Szkielety są uśpione, dopóki nie zostaną zaatakowane lub dopóki coś nie wyda dźwięku, który je zaalarmuje. Drużyna może przekraść się obok lub podkraść się do szkieletów, jeśli zakończy się sukcesem grupowy test Zręczności ({@skill Stealth}) {@dc 13}.",
             "Jeśli drużyna zaatakuje uśpione szkielety, szkielety są {@status surprised} (patrz zasady Niespodzianki w Zasadach Podstawowych D&D), a drużyna ma przewagę w swoich atakach podczas pierwszej rundy walki.",
             "Poza sprzętem ogrodniczym w pokoju nie ma nic wartościowego."
           ],
@@ -2184,7 +2184,7 @@
                   "page": 5,
                   "entries": [
                     "Istnieje wiele sposobów na przekroczenie przepaści - na przykład za pomocą zaklęć lub haków - ale niezależnie od tego, jak się przedostaną, postacie muszą zachować szczególną ciszę. Postacie z pasywną Mądrością ({@skill Perception}) wynik 12 lub więcej zauważa ślady pazurów na bokach ścian przepaści.",
-                    "Jeśli postacie hałasują podczas przekraczania przepaści, muszą odnieść {@dc 10} grupa Zręczności ({@skill Stealth}), albo zaalarmują pięć {@creature ghoul||ghule} którego pazury słychać drapiące ściany przepaści. Ghule przybywają w ciągu trzech tur.",
+                    "Jeśli postacie hałasują podczas przekraczania przepaści, muszą zdać grupowy test Zręczności ({@skill Stealth}) {@dc 10}, albo zaalarmują pięć {@creature ghoul||ghule} którego pazury słychać drapiące ściany przepaści. Ghule przybywają w ciągu trzech tur.",
                     "Jeśli ghule podążają za postaciami po przekroczeniu przepaści, mogą uciec przez drzwi i zaryglować je za sobą."
                   ],
                   "id": "01e"
@@ -2228,7 +2228,7 @@
                   "name": "Radzenie sobie z problemami",
                   "page": 6,
                   "entries": [
-                    "{@creature Maude|NRH-AT}, szef straszaka, ma za zadanie chronić tajne drzwi do {@item Prismatic Well|NRH-AT} w obszarze M6. Jeśli postacie zbliżają się do drzwi, rozkazuje swoim zbirom zaatakować. {@creature Maude|NRH-AT} jest arogancka, ale nie jest manekinem i próbuje zepsuć imprezę, okłamując ich kłamstwami w stylu:",
+                    "{@creature Maude|NRH-AT}, szef straszaka, ma za zadanie chronić tajne drzwi do {@item Prismatic Well|NRH-AT} w obszarze M6. Jeśli postacie zbliżają się do drzwi, rozkazuje swoim zbirom zaatakować. {@creature Maude|NRH-AT} jest arogancka, ale nie jest manekinem i próbuje zepsuć drużynę, okłamując ich kłamstwami w stylu:",
                     {
                       "type": "list",
                       "items": [
@@ -2261,7 +2261,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Sekretne drzwi",
+                  "name": "Tajne Drzwi",
                   "page": 6,
                   "entries": [
                     "Sekretne drzwi do obszaru M6 są dobrze ukryte za skrzynią. Jeśli postać podsłuchuje przy drzwiach i uda mu się test Mądrości ({@skill Perception}) {@dc 14}, słyszą płacz i kłótnię, a także słabe buczenie. Sekretne drzwi nie są zamknięte i otwierają się płynnie po naciśnięciu."
@@ -2307,7 +2307,7 @@
               "page": 7,
               "entries": [
                 "{@creature Emo|NRH-AT} jest obserwatorem, który badał wywołujące radość skutki {@item Prismatic Well|NRH-AT} i przybył na plan Harmonii, aby wyleczyć jej melancholię. {@creature Emo|NRH-AT} wierzy, że jeśli uda im się wchłonąć wszystkie magiczne kolory, to w jakiś sposób ich smutek zostanie wyleczony i będą mogli żyć długo i szczęśliwie. Nie przejmują się Harmonią i jej obywatelami, ponieważ są bardzo zajęci sobą.",
-                "Choć są niezwykle potężni, {@creature Emo|NRH-AT} nie jest wojownikiem i atakuje jedynie w samoobronie. Jeśli jednak impreza będzie miła {@creature Emo|NRH-AT} i ma problemy z walką {@creature Mr. Greystone|NRH-AT}, Następnie {@creature Emo|NRH-AT} prawdopodobnie pomoże drużynie, ponieważ Greystone chciał to zrobić {@creature Emo|NRH-AT}.",
+                "Choć są niezwykle potężni, {@creature Emo|NRH-AT} nie jest wojownikiem i atakuje jedynie w samoobronie. Jeśli jednak drużyna będzie miła {@creature Emo|NRH-AT} i ma problemy z walką {@creature Mr. Greystone|NRH-AT}, Następnie {@creature Emo|NRH-AT} prawdopodobnie pomoże drużynie, ponieważ Greystone chciał to zrobić {@creature Emo|NRH-AT}.",
                 "Jeśli {@creature Emo|NRH-AT} zaoferowano im życzliwość i przyjaźń - na przykład dom w klasztorze Flumph - są gotowi zmienić swój plan. Przekonywający {@creature Emo|NRH-AT} porzucenie swojego aparatu i wypróbowanie innego sposobu na znalezienie szczęścia wymaga sukcesu w teście Charyzmy ({@skill Persuasion}) {@dc 14}. Jeśli GuBu jest obecny lub oferują postacie {@creature Emo|NRH-AT} dom w klasztorze Flumph, test jest korzystny."
               ],
               "id": "029"
@@ -2687,7 +2687,7 @@
       "page": 5,
       "entries": [
         "W tym pokoju jest dziesięć {@creature skeleton||szkielety} wszyscy w pasujących kombinezonach z logo z tyłu: \"{@creature Mr. Greystone|NRH-AT} Garden Care.\" Szkielety stoją wokół sprzętu ogrodniczego - dwóch taczek, kosy, grabi, motyk, kilofa i kilku sekatorów.",
-        "Szkielety są uśpione, dopóki nie zostaną zaatakowane lub dopóki coś nie wyda dźwięku, który je zaalarmuje. Drużyna może przekraść się obok lub podkraść się do szkieletów, jeśli zakończy się sukcesem {@dc 13} grupa Zręczności ({@skill Stealth}).",
+        "Szkielety są uśpione, dopóki nie zostaną zaatakowane lub dopóki coś nie wyda dźwięku, który je zaalarmuje. Drużyna może przekraść się obok lub podkraść się do szkieletów, jeśli zakończy się sukcesem grupowy test Zręczności ({@skill Stealth}) {@dc 13}.",
         "Jeśli drużyna zaatakuje uśpione szkielety, szkielety są {@status surprised} (patrz zasady Niespodzianki w Zasadach Podstawowych D&D), a drużyna ma przewagę w swoich atakach podczas pierwszej rundy walki.",
         "Poza sprzętem ogrodniczym w pokoju nie ma nic wartościowego."
       ],
@@ -2708,7 +2708,7 @@
               "page": 5,
               "entries": [
                 "Istnieje wiele sposobów na przekroczenie przepaści - na przykład za pomocą zaklęć lub haków - ale niezależnie od tego, jak się przedostaną, postacie muszą zachować szczególną ciszę. Postacie z pasywną Mądrością ({@skill Perception}) wynik 12 lub więcej zauważa ślady pazurów na bokach ścian przepaści.",
-                "Jeśli postacie hałasują podczas przekraczania przepaści, muszą odnieść {@dc 10} grupa Zręczności ({@skill Stealth}), albo zaalarmują pięć {@creature ghoul||ghule} którego pazury słychać drapiące ściany przepaści. Ghule przybywają w ciągu trzech tur.",
+                "Jeśli postacie hałasują podczas przekraczania przepaści, muszą zdać grupowy test Zręczności ({@skill Stealth}) {@dc 10}, albo zaalarmują pięć {@creature ghoul||ghule} którego pazury słychać drapiące ściany przepaści. Ghule przybywają w ciągu trzech tur.",
                 "Jeśli ghule podążają za postaciami po przekroczeniu przepaści, mogą uciec przez drzwi i zaryglować je za sobą."
               ],
               "id": "01e"
@@ -2746,7 +2746,7 @@
           "page": 5,
           "entries": [
             "Istnieje wiele sposobów na przekroczenie przepaści - na przykład za pomocą zaklęć lub haków - ale niezależnie od tego, jak się przedostaną, postacie muszą zachować szczególną ciszę. Postacie z pasywną Mądrością ({@skill Perception}) wynik 12 lub więcej zauważa ślady pazurów na bokach ścian przepaści.",
-            "Jeśli postacie hałasują podczas przekraczania przepaści, muszą odnieść {@dc 10} grupa Zręczności ({@skill Stealth}), albo zaalarmują pięć {@creature ghoul||ghule} którego pazury słychać drapiące ściany przepaści. Ghule przybywają w ciągu trzech tur.",
+            "Jeśli postacie hałasują podczas przekraczania przepaści, muszą zdać grupowy test Zręczności ({@skill Stealth}) {@dc 10}, albo zaalarmują pięć {@creature ghoul||ghule} którego pazury słychać drapiące ściany przepaści. Ghule przybywają w ciągu trzech tur.",
             "Jeśli ghule podążają za postaciami po przekroczeniu przepaści, mogą uciec przez drzwi i zaryglować je za sobą."
           ],
           "id": "01e"
@@ -2778,7 +2778,7 @@
       "page": 5,
       "entries": [
         "Istnieje wiele sposobów na przekroczenie przepaści - na przykład za pomocą zaklęć lub haków - ale niezależnie od tego, jak się przedostaną, postacie muszą zachować szczególną ciszę. Postacie z pasywną Mądrością ({@skill Perception}) wynik 12 lub więcej zauważa ślady pazurów na bokach ścian przepaści.",
-        "Jeśli postacie hałasują podczas przekraczania przepaści, muszą odnieść {@dc 10} grupa Zręczności ({@skill Stealth}), albo zaalarmują pięć {@creature ghoul||ghule} którego pazury słychać drapiące ściany przepaści. Ghule przybywają w ciągu trzech tur.",
+        "Jeśli postacie hałasują podczas przekraczania przepaści, muszą zdać grupowy test Zręczności ({@skill Stealth}) {@dc 10}, albo zaalarmują pięć {@creature ghoul||ghule} którego pazury słychać drapiące ściany przepaści. Ghule przybywają w ciągu trzech tur.",
         "Jeśli ghule podążają za postaciami po przekroczeniu przepaści, mogą uciec przez drzwi i zaryglować je za sobą."
       ],
       "id": "01e"
@@ -2816,7 +2816,7 @@
               "name": "Radzenie sobie z problemami",
               "page": 6,
               "entries": [
-                "{@creature Maude|NRH-AT}, szef straszaka, ma za zadanie chronić tajne drzwi do {@item Prismatic Well|NRH-AT} w obszarze M6. Jeśli postacie zbliżają się do drzwi, rozkazuje swoim zbirom zaatakować. {@creature Maude|NRH-AT} jest arogancka, ale nie jest manekinem i próbuje zepsuć imprezę, okłamując ich kłamstwami w stylu:",
+                "{@creature Maude|NRH-AT}, szef straszaka, ma za zadanie chronić tajne drzwi do {@item Prismatic Well|NRH-AT} w obszarze M6. Jeśli postacie zbliżają się do drzwi, rozkazuje swoim zbirom zaatakować. {@creature Maude|NRH-AT} jest arogancka, ale nie jest manekinem i próbuje zepsuć drużynę, okłamując ich kłamstwami w stylu:",
                 {
                   "type": "list",
                   "items": [
@@ -2849,7 +2849,7 @@
             },
             {
               "type": "entries",
-              "name": "Sekretne drzwi",
+              "name": "Tajne Drzwi",
               "page": 6,
               "entries": [
                 "Sekretne drzwi do obszaru M6 są dobrze ukryte za skrzynią. Jeśli postać podsłuchuje przy drzwiach i uda mu się test Mądrości ({@skill Perception}) {@dc 14}, słyszą płacz i kłótnię, a także słabe buczenie. Sekretne drzwi nie są zamknięte i otwierają się płynnie po naciśnięciu."
@@ -2870,7 +2870,7 @@
           "name": "Radzenie sobie z problemami",
           "page": 6,
           "entries": [
-            "{@creature Maude|NRH-AT}, szef straszaka, ma za zadanie chronić tajne drzwi do {@item Prismatic Well|NRH-AT} w obszarze M6. Jeśli postacie zbliżają się do drzwi, rozkazuje swoim zbirom zaatakować. {@creature Maude|NRH-AT} jest arogancka, ale nie jest manekinem i próbuje zepsuć imprezę, okłamując ich kłamstwami w stylu:",
+            "{@creature Maude|NRH-AT}, szef straszaka, ma za zadanie chronić tajne drzwi do {@item Prismatic Well|NRH-AT} w obszarze M6. Jeśli postacie zbliżają się do drzwi, rozkazuje swoim zbirom zaatakować. {@creature Maude|NRH-AT} jest arogancka, ale nie jest manekinem i próbuje zepsuć drużynę, okłamując ich kłamstwami w stylu:",
             {
               "type": "list",
               "items": [
@@ -2903,7 +2903,7 @@
         },
         {
           "type": "entries",
-          "name": "Sekretne drzwi",
+          "name": "Tajne Drzwi",
           "page": 6,
           "entries": [
             "Sekretne drzwi do obszaru M6 są dobrze ukryte za skrzynią. Jeśli postać podsłuchuje przy drzwiach i uda mu się test Mądrości ({@skill Perception}) {@dc 14}, słyszą płacz i kłótnię, a także słabe buczenie. Sekretne drzwi nie są zamknięte i otwierają się płynnie po naciśnięciu."
@@ -2918,7 +2918,7 @@
       "name": "Radzenie sobie z problemami",
       "page": 6,
       "entries": [
-        "{@creature Maude|NRH-AT}, szef straszaka, ma za zadanie chronić tajne drzwi do {@item Prismatic Well|NRH-AT} w obszarze M6. Jeśli postacie zbliżają się do drzwi, rozkazuje swoim zbirom zaatakować. {@creature Maude|NRH-AT} jest arogancka, ale nie jest manekinem i próbuje zepsuć imprezę, okłamując ich kłamstwami w stylu:",
+        "{@creature Maude|NRH-AT}, szef straszaka, ma za zadanie chronić tajne drzwi do {@item Prismatic Well|NRH-AT} w obszarze M6. Jeśli postacie zbliżają się do drzwi, rozkazuje swoim zbirom zaatakować. {@creature Maude|NRH-AT} jest arogancka, ale nie jest manekinem i próbuje zepsuć drużynę, okłamując ich kłamstwami w stylu:",
         {
           "type": "list",
           "items": [
@@ -2951,7 +2951,7 @@
     },
     "0:025": {
       "type": "entries",
-      "name": "Sekretne drzwi",
+      "name": "Tajne Drzwi",
       "page": 6,
       "entries": [
         "Sekretne drzwi do obszaru M6 są dobrze ukryte za skrzynią. Jeśli postać podsłuchuje przy drzwiach i uda mu się test Mądrości ({@skill Perception}) {@dc 14}, słyszą płacz i kłótnię, a także słabe buczenie. Sekretne drzwi nie są zamknięte i otwierają się płynnie po naciśnięciu."
@@ -2991,7 +2991,7 @@
           "page": 7,
           "entries": [
             "{@creature Emo|NRH-AT} jest obserwatorem, który badał wywołujące radość skutki {@item Prismatic Well|NRH-AT} i przybył na plan Harmonii, aby wyleczyć jej melancholię. {@creature Emo|NRH-AT} wierzy, że jeśli uda im się wchłonąć wszystkie magiczne kolory, to w jakiś sposób ich smutek zostanie wyleczony i będą mogli żyć długo i szczęśliwie. Nie przejmują się Harmonią i jej obywatelami, ponieważ są bardzo zajęci sobą.",
-            "Choć są niezwykle potężni, {@creature Emo|NRH-AT} nie jest wojownikiem i atakuje jedynie w samoobronie. Jeśli jednak impreza będzie miła {@creature Emo|NRH-AT} i ma problemy z walką {@creature Mr. Greystone|NRH-AT}, Następnie {@creature Emo|NRH-AT} prawdopodobnie pomoże drużynie, ponieważ Greystone chciał to zrobić {@creature Emo|NRH-AT}.",
+            "Choć są niezwykle potężni, {@creature Emo|NRH-AT} nie jest wojownikiem i atakuje jedynie w samoobronie. Jeśli jednak drużyna będzie miła {@creature Emo|NRH-AT} i ma problemy z walką {@creature Mr. Greystone|NRH-AT}, Następnie {@creature Emo|NRH-AT} prawdopodobnie pomoże drużynie, ponieważ Greystone chciał to zrobić {@creature Emo|NRH-AT}.",
             "Jeśli {@creature Emo|NRH-AT} zaoferowano im życzliwość i przyjaźń - na przykład dom w klasztorze Flumph - są gotowi zmienić swój plan. Przekonywający {@creature Emo|NRH-AT} porzucenie swojego aparatu i wypróbowanie innego sposobu na znalezienie szczęścia wymaga sukcesu w teście Charyzmy ({@skill Persuasion}) {@dc 14}. Jeśli GuBu jest obecny lub oferują postacie {@creature Emo|NRH-AT} dom w klasztorze Flumph, test jest korzystny."
           ],
           "id": "029"
@@ -3024,7 +3024,7 @@
       "page": 7,
       "entries": [
         "{@creature Emo|NRH-AT} jest obserwatorem, który badał wywołujące radość skutki {@item Prismatic Well|NRH-AT} i przybył na plan Harmonii, aby wyleczyć jej melancholię. {@creature Emo|NRH-AT} wierzy, że jeśli uda im się wchłonąć wszystkie magiczne kolory, to w jakiś sposób ich smutek zostanie wyleczony i będą mogli żyć długo i szczęśliwie. Nie przejmują się Harmonią i jej obywatelami, ponieważ są bardzo zajęci sobą.",
-        "Choć są niezwykle potężni, {@creature Emo|NRH-AT} nie jest wojownikiem i atakuje jedynie w samoobronie. Jeśli jednak impreza będzie miła {@creature Emo|NRH-AT} i ma problemy z walką {@creature Mr. Greystone|NRH-AT}, Następnie {@creature Emo|NRH-AT} prawdopodobnie pomoże drużynie, ponieważ Greystone chciał to zrobić {@creature Emo|NRH-AT}.",
+        "Choć są niezwykle potężni, {@creature Emo|NRH-AT} nie jest wojownikiem i atakuje jedynie w samoobronie. Jeśli jednak drużyna będzie miła {@creature Emo|NRH-AT} i ma problemy z walką {@creature Mr. Greystone|NRH-AT}, Następnie {@creature Emo|NRH-AT} prawdopodobnie pomoże drużynie, ponieważ Greystone chciał to zrobić {@creature Emo|NRH-AT}.",
         "Jeśli {@creature Emo|NRH-AT} zaoferowano im życzliwość i przyjaźń - na przykład dom w klasztorze Flumph - są gotowi zmienić swój plan. Przekonywający {@creature Emo|NRH-AT} porzucenie swojego aparatu i wypróbowanie innego sposobu na znalezienie szczęścia wymaga sukcesu w teście Charyzmy ({@skill Persuasion}) {@dc 14}. Jeśli GuBu jest obecny lub oferują postacie {@creature Emo|NRH-AT} dom w klasztorze Flumph, test jest korzystny."
       ],
       "id": "029"
@@ -3196,7 +3196,7 @@
                         },
                         {
                           "type": "item",
-                          "name": "Dodatkowy rozwój",
+                          "name": "Dodatkowe Opracowanie",
                           "entries": [
                             "Billa Benhama"
                           ]
@@ -3377,7 +3377,7 @@
                     },
                     {
                       "type": "item",
-                      "name": "Dodatkowy rozwój",
+                      "name": "Dodatkowe Opracowanie",
                       "entries": [
                         "Billa Benhama"
                       ]

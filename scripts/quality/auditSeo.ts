@@ -115,6 +115,10 @@ for (const file of files) {
   if (indexable && /<p>\s*(Nothing here|Brak treści)\s*<\/p>/i.test(source)) {
     addIssue(issues, 'empty wiki page is indexable', relativeFile);
   }
+  const visible = source.replace(/<(script|code)\b[\s\S]*?<\/\1>/g, '');
+  if (/\{@\w|\{\{\w|\[object /.test(visible)) {
+    addIssue(issues, 'raw markup in the page text', relativeFile);
+  }
 }
 
 const byKind = Object.fromEntries(

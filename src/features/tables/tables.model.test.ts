@@ -12,6 +12,7 @@ import {
   parseDice,
   parseRows,
   rangeLabel,
+  rangesShifted,
   readTablesBackup,
   ROW_LIMIT,
   rowsFromRanges,
@@ -24,7 +25,15 @@ import {
   totalWeight,
   type RandomTable,
 } from './model';
-import { findTable, NESTING_LIMIT, resolveText, rollDice, rollTable } from './roll';
+import {
+  brokenReferences,
+  findTable,
+  linkedTables,
+  NESTING_LIMIT,
+  resolveText,
+  rollDice,
+  rollTable,
+} from './roll';
 
 function sequence(values: number[]) {
   let index = 0;
@@ -87,6 +96,11 @@ describe('table model', () => {
     expect(tableRanges({ ...weather, dice: '2d6' })[0]).toEqual({ min: 2, max: 4 });
     expect(rangeLabel({ min: 2, max: 2 })).toBe('2');
     expect(rangeLabel({ min: 2, max: 4 })).toBe('2-4');
+    expect(rangesShifted('1-3 | a\n4-6 | b\nplain\n8 | c', '')).toBe(false);
+    expect(rangesShifted('1-4 | a\n4-6 | b', '')).toBe(true);
+    expect(rangesShifted('1 | a\n5 | b', 'd6')).toBe(true);
+    expect(rangesShifted('6-2 | a', '')).toBe(true);
+    expect(rangesShifted('91-99 | a\n00 | b', '2d6')).toBe(false);
     expect(diceCoverage(weather)).toBeNull();
     expect(diceCoverage({ ...weather, dice: '2d6' })).toEqual({ min: 2, max: 12 });
     expect(rowsText(weather)).toBe('1-3 | Sun\n4 | Rain');
@@ -250,6 +264,24 @@ describe('table rolls', () => {
 });
 
 describe('table files', () => {
+  it('finds linked tables and parts that cannot be rolled', () => {
+    const rows = (...texts: string[]) =>
+      texts.map((text, index) => ({ id: `r${index}`, text, weight: 1 }));
+    const nouns = table({ id: 'n', name: 'Nouns', rows: rows('Bear') });
+    const adjectives = table({ id: 'a', name: 'Adjectives', rows: rows('[[@Nouns]]') });
+    const names = table({
+      id: 'x',
+      name: 'Names',
+      rows: rows('[[@Adjectives]] [[1k12]]', '[[@Names]] [[k%]]', '[[@Missing]] [[3k]]'),
+    });
+    const tables = [nouns, adjectives, names];
+    expect(linkedTables(names, tables)).toEqual([adjectives, nouns]);
+    expect(linkedTables(nouns, tables)).toEqual([]);
+    expect(brokenReferences(names, tables)).toEqual(['@Missing', '3k']);
+    expect(brokenReferences(nouns, tables)).toEqual([]);
+    expect(resolveText('[[k%]]', tables, () => face(37, 100))).toBe('37');
+  });
+
   it('exports and reads backups', () => {
     const data = { tables: [table()] };
     expect(parseTableFile(tableBackupText(data)).data).toEqual(data);

@@ -58,7 +58,7 @@
         "type": "entries",
         "name": "Ogień seriami",
         "entries": [
-          "W ramach akcji możesz wydać 10 sztuk amunicji do broni z cechą Ogień seryjny, aby spryskać strzałami 10-stopowy {@variantrule Cube [Area of Effect]|XPHB|Sześcian} w normalnym zasięgu tej broni. Każde stworzenie na tym obszarze musi wykonać pomyślny rzut obronny na Zręczność {@dc 15}, w przeciwnym razie otrzyma obrażenia. Rzuć raz obrażeniami broni i zastosuj je do każdego stworzenia, któremu nie udało się wykonać rzutu obronnego."
+          "W ramach akcji możesz wydać 10 sztuk amunicji do broni z cechą Ogień seryjny, aby spryskać strzałami 10-stopowy {@variantrule Cube [Area of Effect]|XPHB|Sześcian} w normalnym zasięgu tej broni. Każde stworzenie na tym obszarze musi zdać rzut obronny na Zręczność {@dc 15}, w przeciwnym razie otrzyma obrażenia. Rzuć raz obrażeniami broni i zastosuj je do każdego stworzenia, któremu nie udało się wykonać rzutu obronnego."
         ]
       }
     ],
@@ -71,7 +71,7 @@
         "type": "entries",
         "name": "Ogień seriami",
         "entries": [
-          "Broń posiadająca zdolność strzelania seriami może atakować pojedynczy cel lub może ostrzeliwać obszar o powierzchni 3 stóp w normalnym zasięgu. Każde stworzenie na obszarze musi wykonać pomyślny rzut obronny na Zręczność {@dc 15}, w przeciwnym razie otrzyma normalne obrażenia broni. Akcja ta zużywa dziesięć sztuk amunicji."
+          "Broń posiadająca zdolność strzelania seriami może atakować pojedynczy cel lub może ostrzeliwać obszar o powierzchni 10 stóp w normalnym zasięgu. Każde stworzenie na obszarze musi zdać rzut obronny na Zręczność {@dc 15}, w przeciwnym razie otrzyma normalne obrażenia broni. Akcja ta zużywa dziesięć sztuk amunicji."
         ]
       }
     ],
@@ -132,7 +132,7 @@
         "type": "entries",
         "name": "Lekka",
         "entries": [
-          "Kiedy w swojej turze wykonasz akcję {@action Attack|XPHB} i zaatakujesz Lekką bronią, możesz wykonać jeden dodatkowy atak jako {@variantrule Bonus Action|XPHB} później w tej samej turze. Ten dodatkowy atak musi zostać wykonany inną bronią lekką i nie dodajesz swojego modyfikatora umiejętności do obrażeń dodatkowego ataku, chyba że ten modyfikator jest ujemny. Na przykład, możesz atakować {@item Shortsword|XPHB} w jednej ręce i {@item Dagger|XPHB} w drugiej, używając akcji {@action Attack|XPHB} i {@variantrule Bonus Action|XPHB}, ale nie dodajesz modyfikatora Siły ani Zręczności do rzutu obrażeń {@variantrule Bonus Action|XPHB}, chyba że ten modyfikator jest ujemny."
+          "Kiedy w swojej turze wykonasz akcję {@action Attack|XPHB} i zaatakujesz Lekką bronią, możesz wykonać jeden dodatkowy atak jako {@variantrule Bonus Action|XPHB|akcję dodatkową} później w tej samej turze. Ten dodatkowy atak musi zostać wykonany inną bronią lekką i nie dodajesz swojego modyfikatora cechy do obrażeń dodatkowego ataku, chyba że ten modyfikator jest ujemny. Na przykład, możesz atakować {@item Shortsword|XPHB|Krótki Miecz} w jednej ręce i {@item Dagger|XPHB|Sztylet} w drugiej, używając akcji {@action Attack|XPHB} i {@variantrule Bonus Action|XPHB|Akcja Dodatkowa}, ale nie dodajesz modyfikatora Siły ani Zręczności do rzutu obrażeń {@variantrule Bonus Action|XPHB|Akcja Dodatkowa}, chyba że ten modyfikator jest ujemny."
         ]
       }
     ]
@@ -156,7 +156,7 @@
         "type": "entries",
         "name": "Ładowanie",
         "entries": [
-          "Możesz wystrzelić tylko jedną sztukę amunicji z broni ładującej, gdy używasz akcji, {@variantrule Bonus Action|XPHB} lub {@variantrule Reaction|XPHB}, aby ją wystrzelić, niezależnie od liczby ataków, które normalnie możesz wykonać."
+          "Możesz wystrzelić tylko jedną sztukę amunicji z broni ładującej, gdy używasz akcji, {@variantrule Bonus Action|XPHB|Akcja Dodatkowa} lub {@variantrule Reaction|XPHB|Reakcja}, aby ją wystrzelić, niezależnie od liczby ataków, które normalnie możesz wykonać."
         ]
       }
     ],
@@ -206,7 +206,7 @@
         "type": "entries",
         "name": "Przeładowanie",
         "entries": [
-          "Możesz oddać ograniczoną liczbę strzałów z broni z właściwością Przeładowanie. Następnie musisz przeładować broń jako akcję albo {@variantrule Bonus Action|XPHB}."
+          "Możesz oddać ograniczoną liczbę strzałów z broni z właściwością Przeładowanie. Następnie musisz przeładować broń jako akcję albo {@variantrule Bonus Action|XPHB|akcję dodatkową}."
         ]
       }
     ],
@@ -278,23 +278,23 @@
     ]
   },
   "versatile-v-xphb": {
-    "name": "Uniwersalna",
+    "name": "Wszechstronna",
     "entries": [
       {
         "type": "entries",
-        "name": "Uniwersalna",
+        "name": "Wszechstronna",
         "entries": [
-          "Broni Uniwersalnej można używać jedną albo obiema rękami. Przy tej właściwości w nawiasie podano wartość obrażeń. Broń zadaje te obrażenia, gdy używasz jej obiema rękami do wykonania ataku wręcz."
+          "Broni Wszechstronnej można używać jedną albo obiema rękami. Przy tej właściwości w nawiasie podano wartość obrażeń. Broń zadaje te obrażenia, gdy używasz jej obiema rękami do wykonania ataku wręcz."
         ]
       }
     ]
   },
   "versatile-v-phb": {
-    "name": "Uniwersalna",
+    "name": "Wszechstronna",
     "entries": [
       {
         "type": "entries",
-        "name": "Uniwersalna",
+        "name": "Wszechstronna",
         "entries": [
           "Tej broni można używać jedną albo obiema rękami. Przy tej właściwości w nawiasie podano wartość obrażeń, które broń zadaje, gdy używasz jej obiema rękami do wykonania ataku wręcz."
         ]
@@ -309,7 +309,7 @@
         "name": "Świadectwo Rozbieżności",
         "page": 200,
         "entries": [
-          "{@note Ten przedmiot jest Świadectwem Rozbieżności. Więcej informacji znajdziesz w sekcji}{@book Vestiges of Divergence|EGW|7|Ślady rozbieżności}.}"
+          "{@note Ten przedmiot jest Świadectwem Rozbieżności. Więcej informacji znajdziesz w sekcji {@book Vestiges of Divergence|EGW|7|Ślady rozbieżności}.}"
         ]
       }
     ],

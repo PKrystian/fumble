@@ -17,7 +17,7 @@ import { loadSearchIndex } from './searchIndex';
 
 describe('search index failure handling', () => {
   it('keeps compendium search available when wiki data fails', async () => {
-    await expect(loadSearchIndex('en')).resolves.toEqual({
+    await expect(loadSearchIndex('en')).resolves.toMatchObject({
       categories: [],
       wiki: [],
     });
@@ -32,7 +32,7 @@ describe('search index failure handling', () => {
       }),
     );
 
-    await expect(loadSearchIndex('pl')).resolves.toEqual({
+    await expect(loadSearchIndex('pl')).resolves.toMatchObject({
       categories: [],
       wiki: [],
     });

@@ -152,7 +152,7 @@ test('sheet panels can be arranged and collapsed without a pointer', async ({ pa
     { key, hero },
   );
   await page.goto(`/character/${hero.id}`);
-  const wide = (page.viewportSize()?.width ?? 0) >= 1024;
+  const wide = (page.viewportSize()?.width ?? 0) >= 1280;
   const menu = page.getByRole('button', { name: 'Arrange Hit Points' });
   await menu.focus();
   await page.keyboard.press('Enter');

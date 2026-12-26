@@ -8,6 +8,8 @@ import {
   RotateCcw,
   ZoomIn,
   ZoomOut,
+  Download,
+  Trash2,
 } from 'lucide-react';
 import {
   useCallback,
@@ -403,7 +405,7 @@ export function CampaignMapPage() {
               size="sm"
               iconOnly
             >
-              <ZoomOut size={17} aria-hidden="true" />
+              <ZoomOut size={16} aria-hidden="true" />
             </Button>
             <span
               aria-live="polite"
@@ -432,7 +434,7 @@ export function CampaignMapPage() {
               size="sm"
               iconOnly
             >
-              <ZoomIn size={17} aria-hidden="true" />
+              <ZoomIn size={16} aria-hidden="true" />
             </Button>
           </div>
         </div>
@@ -478,7 +480,7 @@ export function CampaignMapPage() {
                 disabled={localRevealed === null}
                 variant="danger"
               >
-                {t('wiki.mapEditorReset')}
+                <Trash2 size={16} aria-hidden="true" /> {t('wiki.mapEditorReset')}
               </Button>
             </div>
           </div>
@@ -512,7 +514,9 @@ export function CampaignMapPage() {
             >
               {t('wiki.mapGoToHex')}
             </Button>
-            <Button onClick={downloadDraft}>{t('wiki.mapDraftDownload')}</Button>
+            <Button onClick={downloadDraft}>
+              <Download size={16} aria-hidden="true" /> {t('wiki.mapDraftDownload')}
+            </Button>
             {saveError && <Button onClick={retrySave}>{t('wiki.mapDraftSave')}</Button>}
           </div>
           <p
@@ -551,6 +555,7 @@ export function CampaignMapPage() {
 
       <p id="chult-map-help" className="mb-4 text-sm leading-6 text-ink-400">
         {t('wiki.mapKeyboardHint')}
+        {editorActive && ` ${t('wiki.mapEditorKeyboardHint')}`}
       </p>
       {imageError && (
         <div role="alert" className="notice notice-error mb-4">

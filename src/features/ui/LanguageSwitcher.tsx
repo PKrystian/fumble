@@ -100,7 +100,7 @@ export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
         }}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={t('common.changeLanguage')}
+        aria-label={`${t('common.changeLanguage')}: ${current.nativeLabel}`}
         iconOnly={compact}
         className={compact ? '' : 'w-full justify-start'}
       >
@@ -108,7 +108,7 @@ export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
           <Globe size={16} aria-hidden="true" />
           {!compact && <span>{current.nativeLabel}</span>}
         </span>
-        {!compact && <ChevronDown size={14} className="ml-auto" aria-hidden="true" />}
+        {!compact && <ChevronDown size={16} className="ml-auto" aria-hidden="true" />}
       </Button>
       {open && (
         <ul

@@ -73,7 +73,12 @@ export function SheetTabs({ character, update }: SectionProps) {
 
   return (
     <Panel title={t('character.sheet.panels.details')}>
-      <div role="tablist" aria-label={t('character.sheet.tabsLabel')} className="ui-tabs">
+      <div
+        id="sheet-tabs"
+        role="tablist"
+        aria-label={t('character.sheet.tabsLabel')}
+        className="ui-tabs scroll-mt-40"
+      >
         {SHEET_TABS.map((tab, index) => (
           <button
             key={tab}
@@ -189,8 +194,12 @@ export function RollModeChips() {
 }
 
 function RollsTab({ character }: { character: Character }) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const { rollCheck } = useSheetRoll(character, t('character.unnamed'));
+  const skills = SKILLS.map((skill) => ({
+    skill,
+    label: t(`character.sheet.skillNames.${skill.id}`),
+  })).sort((a, b) => a.label.localeCompare(b.label, locale));
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
@@ -237,10 +246,10 @@ function RollsTab({ character }: { character: Character }) {
       </RollGroup>
 
       <RollGroup title={t('character.sheet.rollsTab.skills')}>
-        {SKILLS.map((skill) => (
+        {skills.map(({ skill, label }) => (
           <RollButton
             key={skill.id}
-            label={t(`character.sheet.skillNames.${skill.id}`)}
+            label={label}
             bonus={skillBonus(character, skill)}
             kind={{ target: 'check', ability: skill.ability }}
             onRoll={rollCheck}

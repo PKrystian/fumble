@@ -13,6 +13,7 @@ import { useShopsStore } from '@/features/shops/store';
 import { SPELLBOOK_LIMIT } from '@/features/spellbook/model';
 import { useSpellbookStore } from '@/features/spellbook/store';
 import { TABLE_LIMIT } from '@/features/tables/model';
+import { findTable } from '@/features/tables/roll';
 import { useTablesStore } from '@/features/tables/store';
 import { receiveBundle } from '@/features/treasury/model';
 import { useScheduleStore } from '@/features/schedule/store';
@@ -71,11 +72,15 @@ export function importShared(entry: ShareEntry, characterId?: string): ImportRes
     }
     case 'table': {
       const { data, replaceData } = useTablesStore.getState();
-      if (data.tables.length >= TABLE_LIMIT) return limit;
+      const { linked = [], ...table } = entry.data;
+      const missing = linked.filter((item) => !findTable(data.tables, item.name));
+      if (data.tables.length + missing.length >= TABLE_LIMIT) return limit;
+      const fresh = { history: [], createdAt: now, updatedAt: now };
       replaceData({
         tables: [
           ...data.tables,
-          { ...entry.data, id, history: [], createdAt: now, updatedAt: now },
+          { ...table, ...fresh, id },
+          ...missing.map((item) => ({ ...item, ...fresh, id: crypto.randomUUID() })),
         ],
       });
       return useTablesStore.getState().data.tables.some((table) => table.id === id)

@@ -1,10 +1,12 @@
 import { useId, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { RadioTower, UsersRound } from 'lucide-react';
+import { RadioTower, UsersRound, Copy, Trash2 } from 'lucide-react';
 import { conditionSummary } from '@/features/character/conditionSummary';
 import { armorClass, effectiveMaxHp, isDmCharacter } from '@/features/character/model';
 import { useCharacterList } from '@/features/character/store';
 import { describeRolls } from '@/features/dice/engine';
+import { diceText } from '@/features/dice/diceText';
+import { rollTitle } from '@/features/dice/rollTitle';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { FitTable } from '@/features/ui/FitTable';
 import { FormDialog } from '@/features/ui/FormDialog';
@@ -53,6 +55,7 @@ function NoteDialog({
   };
   return (
     <FormDialog
+      draft={text}
       title={playerId ? t('live.note.title', { name }) : t('live.note.titleAll')}
       onClose={onClose}
       actions={
@@ -98,7 +101,7 @@ function NoteDialog({
 
 function HostPanel() {
   const { t, locale } = useT();
-  const { status, code, error, players, rolls } = useLiveHost();
+  const { status, code, error, offline, players, rolls } = useLiveHost();
   const [copied, setCopied] = useState<CopyState>(null);
   const [detailsId, setDetailsId] = useState<string | null>(null);
   const [noteFor, setNoteFor] = useState<{ id: string | null; name: string } | null>(
@@ -169,13 +172,20 @@ function HostPanel() {
               {code}
             </dd>
           </dl>
+          {offline && (
+            <p role="status" className="notice notice-warning mt-4">
+              {t('live.host.offline')}
+            </p>
+          )}
           <div className="mt-4 flex flex-wrap gap-3">
-            <Button onClick={copy}>{t('live.host.copyLink')}</Button>
+            <Button onClick={copy}>
+              <Copy size={16} aria-hidden="true" /> {t('live.host.copyLink')}
+            </Button>
             <Button variant="danger" onClick={() => void close()}>
               {t('live.host.close')}
             </Button>
           </div>
-          <div className="mt-2 min-h-6" aria-live="polite">
+          <div className="mt-2 empty:hidden" aria-live="polite">
             {copied && (
               <p
                 className={
@@ -239,7 +249,6 @@ function HostPanel() {
                             <>
                               <Button
                                 size="sm"
-                                variant="ghost"
                                 aria-label={t('live.host.details', { name })}
                                 onClick={() => setDetailsId(id)}
                               >
@@ -247,7 +256,6 @@ function HostPanel() {
                               </Button>
                               <Button
                                 size="sm"
-                                variant="ghost"
                                 aria-label={t('live.host.note', { name })}
                                 onClick={() => {
                                   setSentTo(null);
@@ -259,8 +267,8 @@ function HostPanel() {
                             </>
                           )}
                           <Button
+                            variant="danger"
                             size="sm"
-                            variant="ghost"
                             aria-label={t('live.host.remove', { name })}
                             onClick={() => removeLivePlayer(id)}
                           >
@@ -290,8 +298,8 @@ function HostPanel() {
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
             <h3 className="font-semibold text-ink-100">{t('live.host.rolls')}</h3>
             {rolls.length > 0 && (
-              <Button size="sm" variant="ghost" onClick={clearLiveRolls}>
-                {t('live.host.clearRolls')}
+              <Button variant="danger" size="sm" onClick={clearLiveRolls}>
+                <Trash2 size={16} aria-hidden="true" /> {t('live.host.clearRolls')}
               </Button>
             )}
           </div>
@@ -302,10 +310,13 @@ function HostPanel() {
               {rolls.map(({ id, name, entry, receivedAt }) => (
                 <li key={id} className={panelClass('min-w-0 p-3 text-sm')}>
                   <p className="font-semibold text-ink-50 [overflow-wrap:anywhere]">
-                    {[name || unnamed, entry.label].filter(Boolean).join(': ')}
+                    {rollTitle(name || unnamed, entry.label)}
                   </p>
                   <p className="mt-1 text-ink-300 tabular-nums [overflow-wrap:anywhere]">
-                    {`${entry.outcome.calculation ?? describeRolls(entry.outcome)} = ${entry.outcome.total}`}
+                    {diceText(
+                      `${entry.outcome.calculation ?? describeRolls(entry.outcome)} = ${entry.outcome.total}`,
+                      locale,
+                    )}
                   </p>
                   <p className="mt-1 text-xs text-ink-400">
                     {time.format(new Date(receivedAt))}
@@ -419,7 +430,7 @@ function PlayerPanel({
             </Link>
           </p>
         ) : (
-          <form className="mt-4 grid gap-3 sm:grid-cols-2" onSubmit={submit}>
+          <form className="mt-4 grid gap-3 grid-cols-1 sm:grid-cols-2" onSubmit={submit}>
             <label className="block min-w-0 space-y-1">
               <span className="field-label">{t('live.player.character')}</span>
               <Select

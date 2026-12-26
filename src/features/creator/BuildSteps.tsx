@@ -1,8 +1,8 @@
 import { Dices, Minus, Plus, Sparkles, Wand2 } from 'lucide-react';
 import { useState } from 'react';
-import { normalizeSearchText } from '@/data/compendium/searchText';
+import { includesTerm, normalizeSearchText } from '@/data/compendium/searchText';
 import type { SpellEntry } from '@/data/compendium/types';
-import type { BuilderEquipment } from '@/data/transform/builder';
+import type { BuilderEquipment, BuilderItem } from '@/data/transform/builder';
 import { NumberField } from '@/features/character/fields';
 import {
   ABILITY_KEYS,
@@ -11,10 +11,17 @@ import {
   SKILLS,
   type AbilityKey,
 } from '@/features/character/model';
-import { spellSchoolLabel } from '@/features/compendium/filterValues';
+import { SpellDetails } from '@/features/character/SpellCast';
+import { sourceName } from '@/data/compendium/sources';
+import {
+  canonicalSpellSchool,
+  spellSchoolLabel,
+} from '@/features/compendium/filterValues';
+import { isCoreSource } from './coreOptions';
 import { TextField } from '@/features/dpr/Fields';
+import { isFumbleHomebrew } from '@/features/homebrew/fumbleIndex';
 import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
-import { onSpellList } from '@/features/spellbook/casting';
+import { onSpellList, savantSchool } from '@/features/spellbook/casting';
 import { STANDARD_ARRAY, baseScores as statgenBase } from '@/features/statgen/model';
 import { useStatgenStore } from '@/features/statgen/store';
 import {
@@ -32,6 +39,7 @@ import {
   canRaise,
   bookSpellCount,
   classCantrips,
+  normalSpellLevel,
   featIds,
   featPick,
   languageRules,
@@ -49,7 +57,7 @@ import {
   suggestedArray,
   type CreatorDraft,
 } from './model';
-import { CheckGroup, StepSection } from './parts';
+import { CheckGroup, MoreToggle, StepSection } from './parts';
 import type { Resolved } from './resolve';
 import {
   ANY_LIST,
@@ -62,7 +70,8 @@ import {
   type FeatSpellPick,
 } from './grants';
 import { SelectField } from '@/features/dpr/Fields';
-import { EquipmentPicks } from './ChoiceSteps';
+import { ClassTools, EquipmentPicks } from './ChoiceSteps';
+import { classChoices } from './choices';
 import { useCreatorStore } from './store';
 import { FitTable } from '@/features/ui/FitTable';
 
@@ -89,7 +98,7 @@ function ScoreControl({ draft, ability }: { draft: CreatorDraft; ability: Abilit
           disabled={score <= POINT_BUY_RANGE.min}
           onClick={() => set(score - 1)}
         >
-          <Minus size={14} aria-hidden="true" />
+          <Minus size={16} aria-hidden="true" />
         </IconButton>
         <span className="w-6 text-center tabular-nums">{score}</span>
         <IconButton
@@ -98,7 +107,7 @@ function ScoreControl({ draft, ability }: { draft: CreatorDraft; ability: Abilit
           disabled={!canRaise(draft.pointBuy, ability, POINT_BUY_BUDGET)}
           onClick={() => set(score + 1)}
         >
-          <Plus size={14} aria-hidden="true" />
+          <Plus size={16} aria-hidden="true" />
         </IconButton>
       </span>
     );
@@ -175,7 +184,7 @@ export function AbilitiesStep({ draft, resolved }: Omit<StepProps, 'data'>) {
             size="sm"
             onClick={() => store().edit({ arrayAssign: suggestedArray(resolved.cls!) })}
           >
-            <Sparkles size={14} aria-hidden="true" />
+            <Sparkles size={16} aria-hidden="true" />
             {t('creator.abilities.suggest', { name: resolved.clsPair!.local.name })}
           </Button>
         )}
@@ -197,7 +206,7 @@ export function AbilitiesStep({ draft, resolved }: Omit<StepProps, 'data'>) {
               })
             }
           >
-            <Dices size={14} aria-hidden="true" />
+            <Dices size={16} aria-hidden="true" />
             {t(
               draft.rolled.length ? 'creator.abilities.reroll' : 'creator.abilities.roll',
             )}
@@ -214,7 +223,6 @@ export function AbilitiesStep({ draft, resolved }: Omit<StepProps, 'data'>) {
         {canImport && (
           <Button
             size="sm"
-            variant="ghost"
             onClick={() =>
               store().edit({
                 method: 'manual',
@@ -230,7 +238,7 @@ export function AbilitiesStep({ draft, resolved }: Omit<StepProps, 'data'>) {
               })
             }
           >
-            <Wand2 size={14} aria-hidden="true" />
+            <Wand2 size={16} aria-hidden="true" />
             {t('creator.abilities.import')}
           </Button>
         )}
@@ -274,17 +282,19 @@ export function AbilitiesStep({ draft, resolved }: Omit<StepProps, 'data'>) {
             const total = resolved.scores[key];
             return (
               <tr key={key}>
-                <th scope="row" className="font-semibold text-ink-50">
+                <th scope="row" className="!align-middle font-semibold text-ink-50">
                   {t(`character.sheet.abilities.${key}`)}
                 </th>
-                <td>
+                <td className="!align-middle">
                   <ScoreControl draft={draft} ability={key} />
                 </td>
-                <td className="tabular-nums text-ink-200">
+                <td className="!align-middle tabular-nums text-ink-200">
                   {bonus[key] ? `+${bonus[key]}` : '-'}
                 </td>
-                <td className="font-semibold tabular-nums text-ink-50">{total ?? '-'}</td>
-                <td className="tabular-nums text-ink-200">
+                <td className="!align-middle font-semibold tabular-nums text-ink-50">
+                  {total ?? '-'}
+                </td>
+                <td className="!align-middle tabular-nums text-ink-200">
                   {total === null ? '-' : formatModifier(abilityModifier(total))}
                 </td>
               </tr>
@@ -314,12 +324,22 @@ function EquipmentChoice({
 }) {
   const { t } = useT();
   const name = `${legend}-equipment`;
+  const itemName = (item: BuilderItem) => {
+    const known = item.id && data.items.get(item.id)?.name;
+    if (known) return known;
+    if (item.classTool) return t('creator.equipment.classTool');
+    return item.choice
+      ? t('creator.equipment.anyKind', {
+          kind: t(`creator.choices.kinds.${item.choice}`),
+        })
+      : item.name;
+  };
   return (
     <fieldset className="flex flex-col gap-2">
       <legend className="mb-1 text-sm font-semibold text-ink-100">{legend}</legend>
       {options.map((option) => {
         const items = option.items.map((item) => {
-          const label = (item.id && data.items.get(item.id)?.name) || item.name;
+          const label = itemName(item);
           return item.quantity > 1 ? `${item.quantity} x ${label}` : label;
         });
         items.push(t('creator.equipment.gp', { gp: option.gp }));
@@ -353,7 +373,7 @@ function EquipmentChoice({
 }
 
 export function EquipmentStep({ data, draft, resolved }: StepProps) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const classSkills = resolved.builderClass?.skills;
   const fromBackground = resolved.builderBackground?.skills ?? [];
   const languages = languageRules(draft, resolved);
@@ -381,6 +401,7 @@ export function EquipmentStep({ data, draft, resolved }: StepProps) {
           onChange={(value) => store().edit({ classSkills: value })}
         />
       )}
+      <ClassTools data={data} draft={draft} resolved={resolved} />
       {fromBackground.length > 0 && (
         <p className="text-sm text-ink-300">
           {t('creator.equipment.backgroundSkills', {
@@ -415,10 +436,9 @@ export function EquipmentStep({ data, draft, resolved }: StepProps) {
         legend={t('creator.equipment.languages')}
         options={STANDARD_LANGUAGES.filter(
           (id) => !languages.granted.includes(id) || draft.languages.includes(id),
-        ).map((id) => ({
-          id,
-          name: data.languages.get(id)!,
-        }))}
+        )
+          .map((id) => ({ id, name: data.languages.get(id)! }))
+          .sort((a, b) => a.name.localeCompare(b.name, locale))}
         value={draft.languages}
         max={languages.picks}
         onChange={(value) => store().edit({ languages: value })}
@@ -438,21 +458,28 @@ export function SpellGroup({
   value,
   max,
   onChange,
+  everyBook = false,
 }: {
   legend: string;
   spells: SpellEntry[];
   value: string[];
   max: number;
   onChange: (value: string[]) => void;
+  everyBook?: boolean;
 }) {
   const { t, locale } = useT();
   const [query, setQuery] = useState('');
   const needle = normalizeSearchText(query.trim());
+  const [more, setMore] = useState(everyBook);
+  const primary = (spell: SpellEntry) =>
+    isCoreSource(spell.source) || isFumbleHomebrew(spell);
+  const core = spells.filter(primary).length;
+  const mixed = core > 0 && core < spells.length;
   const shown = spells.filter(
     (spell) =>
       value.includes(spell.id) ||
-      !needle ||
-      normalizeSearchText(spell.name).includes(needle),
+      ((!mixed || more || primary(spell)) &&
+        (!needle || includesTerm(normalizeSearchText(spell.name), needle))),
   );
   return (
     <div className="flex flex-col gap-2">
@@ -466,6 +493,7 @@ export function SpellGroup({
       />
       <CheckGroup
         legend={legend}
+        expanded={Boolean(needle)}
         options={shown.map((spell) => {
           const school = spellSchoolLabel(spell.school, locale);
           return {
@@ -477,15 +505,22 @@ export function SpellGroup({
                 : t('compendium.detail.levelSchool', { level: spell.level, school }),
               spell.concentration && t('creator.spells.concentration'),
               spell.ritual && t('creator.spells.ritual'),
+              !isCoreSource(spell.source) && sourceName(spell.source, locale),
             ]
               .filter(Boolean)
               .join(', '),
+            group:
+              spell.level === 0
+                ? t('character.sheet.spellsTab.cantrips')
+                : t('character.sheet.spellsTab.level', { level: spell.level }),
+            detail: () => <SpellDetails spell={spell} />,
           };
         })}
         value={value}
         max={max}
         onChange={onChange}
       />
+      {mixed && <MoreToggle checked={more} onChange={setMore} />}
     </div>
   );
 }
@@ -579,6 +614,7 @@ function FeatSpells({
 function grantedSpellIds(resolved: Resolved): string[] {
   return [
     ...resolved.speciesSpells,
+    ...resolved.classSpells,
     ...FEAT_SLOTS.flatMap((slot) => resolved.feats[slot]?.fixed ?? []),
   ];
 }
@@ -593,17 +629,22 @@ function pickedFeatSpells(draft: CreatorDraft, except?: FeatSlot): string[] {
 function ClassSpells({ data, draft, resolved }: StepProps) {
   const { t, locale } = useT();
   const { profile, cls, subclass } = resolved;
+  const arcana = classChoices(cls, draft.level).arcana;
   const visible = useFumbleVisible();
   if (!profile || !cls)
     return <p className="text-sm text-ink-300">{t('creator.spells.none')}</p>;
   const collator = new Intl.Collator(locale);
   const taken = new Set([...grantedSpellIds(resolved), ...pickedFeatSpells(draft)]);
+  const schoolSpells = draft.schoolSpells ?? [];
+  const school = savantSchool(subclass);
   const list = data.spells
     .filter(
       (spell) =>
         (draft.spells.includes(spell.id) ||
           draft.cantrips.includes(spell.id) ||
           (draft.bookSpells ?? []).includes(spell.id) ||
+          schoolSpells.includes(spell.id) ||
+          (draft.arcana ?? []).includes(spell.id) ||
           (visible(spell.id) && !taken.has(spell.id))) &&
         spell.level <= profile.maxSpellLevel &&
         onSpellList(
@@ -639,21 +680,62 @@ function ClassSpells({ data, draft, resolved }: StepProps) {
       {limit > 0 && (
         <SpellGroup
           legend={t('creator.spells.prepared')}
-          spells={list.filter((spell) => spell.level > 0)}
+          spells={list.filter(
+            (spell) =>
+              spell.level > 0 &&
+              spell.level <= normalSpellLevel(profile) &&
+              !schoolSpells.includes(spell.id),
+          )}
           value={draft.spells}
           max={limit}
           onChange={(spells) => store().edit({ spells })}
         />
       )}
+      {arcana.map((level, index) => (
+        <SpellGroup
+          key={level}
+          legend={t('creator.spells.arcanum', { level })}
+          spells={list.filter((spell) => spell.level === level)}
+          value={[draft.arcana?.[index] ?? ''].filter(Boolean)}
+          max={1}
+          onChange={(value) =>
+            store().edit({
+              arcana: arcana.map((_, at) =>
+                at === index ? (value[0] ?? '') : (draft.arcana?.[at] ?? ''),
+              ),
+            })
+          }
+        />
+      ))}
       {book > 0 && (
         <SpellGroup
           legend={t('creator.spells.bookSpells')}
           spells={list.filter(
-            (spell) => spell.level > 0 && !draft.spells.includes(spell.id),
+            (spell) =>
+              spell.level > 0 &&
+              !draft.spells.includes(spell.id) &&
+              !schoolSpells.includes(spell.id),
           )}
           value={(draft.bookSpells ?? []).filter((id) => !draft.spells.includes(id))}
           max={book}
           onChange={(bookSpells) => store().edit({ bookSpells })}
+        />
+      )}
+      {profile.schoolSpells > 0 && (
+        <SpellGroup
+          legend={t('creator.spells.schoolSpells', {
+            school: spellSchoolLabel(school!, locale),
+          })}
+          spells={list.filter(
+            (spell) =>
+              spell.level > 0 &&
+              canonicalSpellSchool(spell.school) === school &&
+              !draft.spells.includes(spell.id) &&
+              !(draft.bookSpells ?? []).includes(spell.id),
+          )}
+          value={schoolSpells}
+          max={profile.schoolSpells}
+          onChange={(value) => store().edit({ schoolSpells: value })}
         />
       )}
       <p className="text-xs text-ink-400">{t('creator.spells.granted')}</p>

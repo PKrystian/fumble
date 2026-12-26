@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { followStoredChanges, fumbleStorage } from '@/features/storage/safeStorage';
+import { mergeStored, protectedStorage } from '@/features/storage/keptData';
+import { followStoredChanges } from '@/features/storage/safeStorage';
 import {
   CREATOR_KEY,
   CREATOR_VERSION,
@@ -16,12 +17,16 @@ import { SPELL_SOURCES, type SpellSource } from './choices';
 interface CreatorState {
   draft: CreatorDraft;
   edit: (patch: Partial<CreatorDraft>) => void;
+  replace: (draft: CreatorDraft) => void;
   setClass: (classId: string) => void;
   setBackground: (backgroundId: string) => void;
   setCustom: (patch: Partial<CustomBackground>) => void;
   setSpecies: (speciesId: string) => void;
   setOriginFeat: (originFeat: string) => void;
   setFeatSpells: (slot: FeatSlot, pick: FeatSpellPick) => void;
+  setSubclass: (subclass: string) => void;
+  setGainPick: (key: string, value: string[]) => void;
+  clearGains: (source: string) => void;
   setLevel: (level: number) => void;
   setLineage: (lineage: string) => void;
   setEquipment: (source: 'class' | 'background', key: string) => void;
@@ -68,15 +73,22 @@ export const useCreatorStore = create<CreatorState>()(
         invocations: [],
         metamagic: [],
         bookSpells: [],
+        schoolSpells: [],
+        bonusSkills: [],
+        strike: '',
+        arcana: [],
+        gainPicks: {},
       };
       return {
         draft: emptyDraft(),
         edit,
+        replace: (draft) => set({ draft }),
         setClass: (classId) =>
           edit({
             classId,
             subclass: '',
             classSkills: [],
+            classTools: [],
             classEquipment: '',
             cantrips: [],
             spells: [],
@@ -128,6 +140,20 @@ export const useCreatorStore = create<CreatorState>()(
         setOriginFeat: (originFeat) => edit({ originFeat, ...withoutPick('origin') }),
         setFeatSpells: (slot, pick) =>
           edit({ featSpells: { ...get().draft.featSpells, [slot]: pick } }),
+        setSubclass: (subclass) => {
+          get().clearGains('subclass');
+          edit({ subclass, schoolSpells: [] });
+        },
+        setGainPick: (key, value) =>
+          edit({ gainPicks: { ...get().draft.gainPicks, [key]: value } }),
+        clearGains: (source) =>
+          edit({
+            gainPicks: Object.fromEntries(
+              Object.entries(get().draft.gainPicks ?? {}).filter(
+                ([key]) => !key.startsWith(`${source}:`),
+              ),
+            ),
+          }),
         setLevel: (level) =>
           edit({
             level,
@@ -143,14 +169,11 @@ export const useCreatorStore = create<CreatorState>()(
     {
       name: CREATOR_KEY,
       version: CREATOR_VERSION,
-      storage: fumbleStorage,
+      storage: protectedStorage(CREATOR_VERSION),
       partialize: ({ draft }) => ({ draft }),
-      merge: (persisted, current) =>
-        typeof persisted === 'object' &&
-        persisted !== null &&
-        isCreatorDraft((persisted as { draft?: unknown }).draft)
-          ? { ...current, draft: (persisted as { draft: CreatorDraft }).draft }
-          : current,
+      merge: mergeStored(CREATOR_KEY, (value): value is { draft: CreatorDraft } =>
+        isCreatorDraft((value as { draft?: unknown } | null)?.draft),
+      ),
     },
   ),
 );

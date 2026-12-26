@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { X } from 'lucide-react';
+import { X, Plus } from 'lucide-react';
 import { lairCombatant, withMonsterCombat } from '@/features/initiative/monsterCombatant';
 import { useInitiativeStore } from '@/features/initiative/store';
 import { Button, IconButton } from '@/features/ui/primitives';
@@ -43,6 +43,7 @@ export function EncounterTransfer({ monsters, onClose, onTransfer }: Props) {
               hpMax: monster.hp,
               conditions: '',
               isPlayer: false,
+              monsterId: monster.id,
             },
             monster.combat,
             monster.inLair,
@@ -68,15 +69,20 @@ export function EncounterTransfer({ monsters, onClose, onTransfer }: Props) {
         className="dialog-panel flex max-w-lg flex-col overflow-hidden"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-2 p-4">
+        <div className="flex items-start justify-between gap-2 border-b border-ink-700 p-4">
           <h2 className="section-title" id="encounter-transfer-title">
             {t('encounter.transferTitle')}
           </h2>
-          <IconButton size="sm" label={t('common.close')} onClick={onClose}>
+          <IconButton
+            variant="ghost"
+            size="sm"
+            label={t('common.close')}
+            onClick={onClose}
+          >
             <X size={16} aria-hidden="true" />
           </IconButton>
         </div>
-        <div className="min-h-0 space-y-3 overflow-y-auto px-4 pb-4">
+        <div className="min-h-0 space-y-3 overflow-y-auto p-4">
           <p className="text-sm text-ink-300">{t('encounter.transferHelp')}</p>
           <ul className="space-y-2">
             {monsters.map((monster) => {
@@ -144,13 +150,14 @@ export function EncounterTransfer({ monsters, onClose, onTransfer }: Props) {
             </p>
           )}
         </div>
-        <div className="flex flex-wrap gap-2 border-t border-ink-700 p-4">
+        <div className="flex flex-wrap justify-end gap-2 border-t border-ink-700 p-4">
           <Button onClick={onClose}>{t('common.cancel')}</Button>
           <Button
             variant="primary"
             disabled={count === 0 || count > TRANSFER_LIMIT}
             onClick={submit}
           >
+            <Plus size={16} aria-hidden="true" />{' '}
             {t('encounter.transferConfirm', { count })}
           </Button>
         </div>

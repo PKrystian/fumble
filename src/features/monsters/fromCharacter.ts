@@ -1,5 +1,9 @@
 import {
+  grantedResistances,
+  abilityScore,
   ABILITY_KEYS,
+  DAMAGE_TYPES,
+  effectiveMaxHp,
   SKILLS,
   armorClass,
   formatModifier,
@@ -10,6 +14,8 @@ import {
   unarmedStrike,
   weaponAttack,
   type Character,
+  type DamageType,
+  type WeaponStats,
 } from '@/features/character/model';
 import { calculateCr } from './cr';
 import {
@@ -18,6 +24,7 @@ import {
   TEXT_LIMIT,
   defaultDraft,
   hitPoints,
+  sizeOf,
   type MonsterDraft,
   type SectionDraft,
 } from './model';
@@ -65,6 +72,34 @@ function section(name: string, text: string): SectionDraft {
 
 export interface StatblockLabels {
   species: string;
+  size?: string;
+}
+
+const DAMAGE_WORDS: Readonly<Record<DamageType, RegExp>> = {
+  acid: /acid|kwas/i,
+  bludgeoning: /bludg|obuch/i,
+  cold: /cold|zimn/i,
+  fire: /fire|ogi|ogni/i,
+  force: /force|moc/i,
+  lightning: /lightn|pioru/i,
+  necrotic: /necro|nekro/i,
+  piercing: /pierc|k\u0142ut/i,
+  poison: /poison|truc/i,
+  psychic: /psych/i,
+  radiant: /radian|promien/i,
+  slashing: /slash|siecz/i,
+  thunder: /thunder|grom/i,
+};
+
+function damageText(text: string, t: Translate): string {
+  const type = DAMAGE_TYPES.find((entry) => DAMAGE_WORDS[entry].test(text));
+  return type ? t(`monsterBuilder.damageTypes.${type}`) : text.trim();
+}
+
+function weaponDistance(weapon: WeaponStats, reach: number, t: Translate): string {
+  const range = /\d+(?:\s*\/\s*\d+)?/.exec(weapon.range)?.[0];
+  if (weapon.ranged) return range ?? '30';
+  return range ? t('npcStatblock.thrown', { reach, range }) : String(reach);
 }
 
 export function characterStatblock(
@@ -75,10 +110,17 @@ export function characterStatblock(
   const base = defaultDraft();
   const name = character.name.trim() || t('character.unnamed');
   const abilities = Object.fromEntries(
-    ABILITY_KEYS.map((key) => [key, Math.min(30, Math.max(1, character.abilities[key]))]),
+    ABILITY_KEYS.map((key) => [
+      key,
+      Math.min(30, Math.max(1, abilityScore(character, key))),
+    ]),
   ) as MonsterDraft['abilities'];
   const level = Math.min(100, Math.max(1, character.level));
-  const plain = hitPoints({ ...base, size: 'Medium', hitDice: level, abilities }).average;
+  const size = /medium|\u015bredni/i.test(labels.size ?? '')
+    ? 'Medium'
+    : sizeOf(labels.size);
+  const maxHp = effectiveMaxHp(character.hp);
+  const plain = hitPoints({ ...base, size, hitDice: level, abilities }).average;
   const ac = Math.min(40, Math.max(0, armorClass(character)));
   const weapons = character.inventory.filter((item) => item.weapon);
   const attacks = weapons.map((item) => {
@@ -96,10 +138,10 @@ export function characterStatblock(
             : 'monsterBuilder.attack.meleeText',
           {
             bonus: numbers.toHit,
-            distance: weapon.range.trim() || (weapon.ranged ? '30' : String(reach)),
+            distance: weaponDistance(weapon, reach, t),
             average: averageDamage(numbers.damage),
             dice: spacedDice(numbers.damage),
-            type: weapon.damageType.trim(),
+            type: damageText(weapon.damageType, t),
           },
         ),
       ),
@@ -202,7 +244,7 @@ export function characterStatblock(
   const estimate = (expected: string) =>
     calculateCr({
       expected,
-      hp: character.hp.max,
+      hp: maxHp,
       ac,
       dpr: best.average * count,
       attack: best.toHit,
@@ -219,7 +261,7 @@ export function characterStatblock(
   return {
     ...base,
     name: short(name),
-    size: 'Medium',
+    size,
     creatureType: short(
       labels.species
         ? t('npcStatblock.humanoidOf', { species: labels.species })
@@ -228,12 +270,21 @@ export function characterStatblock(
     acNote: short(armor),
     speed: short(speed),
     skills: short(skills),
-    resistances: short(character.defenses),
+    resistances: short(
+      [
+        ...grantedResistances(character).map(({ type }) =>
+          t(`character.sheet.damageTypes.${type}`),
+        ),
+        character.defenses.trim(),
+      ]
+        .filter(Boolean)
+        .join(', '),
+    ),
     senses: short(t('npcStatblock.passive', { value: passive })),
     languages: short(character.languages),
     ac,
     hitDice: level,
-    hpExtra: Math.min(1000, Math.max(-1000, character.hp.max - plain)),
+    hpExtra: Math.min(1000, Math.max(-1000, maxHp - plain)),
     abilities,
     saves: [...new Set(saves)],
     cr,

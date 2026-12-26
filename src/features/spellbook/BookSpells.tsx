@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { EyeOff, Trash2 } from 'lucide-react';
+import { EyeOff, Trash2, Undo2 } from 'lucide-react';
 import type { SpellEntry } from '@/data/compendium/types';
 import { getCategory } from '@/features/compendium/categories';
 import { Button, IconButton, ToggleChip } from '@/features/ui/primitives';
@@ -133,7 +133,7 @@ export function BookSpells({
                   setNotice(t('spellbook.spells.restored', { name: removed.name }));
                 }}
               >
-                {t('spellbook.undo')}
+                <Undo2 size={16} aria-hidden="true" /> {t('spellbook.undo')}
               </Button>
             )}
           </div>
@@ -228,14 +228,17 @@ export function BookSpells({
                                 store().setPrepared(book.id, row.id, !row.own!.prepared)
                               }
                             >
-                              {t('spellbook.spells.prepared')}
+                              {t(
+                                row.own?.prepared
+                                  ? 'spellbook.spells.prepared'
+                                  : 'spellbook.spells.prepareAction',
+                              )}
                             </ToggleChip>
                           )}
                           <IconButton
+                            variant="remove"
                             label={t('spellbook.spells.remove', { name: row.name })}
-                            variant="ghost"
                             size="sm"
-                            className="hover:text-red-300"
                             onClick={() => remove(row.own!, row.name)}
                           >
                             <Trash2 size={16} aria-hidden="true" />

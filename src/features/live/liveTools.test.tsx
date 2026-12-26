@@ -138,11 +138,22 @@ describe('live session tools', () => {
 
   it('links initiative rows to the added character', () => {
     const onAdd = vi.fn(() => true);
-    renderIn(<CharacterPicker onAdd={onAdd} onClose={() => undefined} blocked={false} />);
+    renderIn(
+      <CharacterPicker
+        onAddParty={() => true}
+        tracked={new Set()}
+        onAdd={onAdd}
+        onClose={() => undefined}
+        blocked={false}
+      />,
+    );
     fireEvent.click(screen.getByRole('button', { name: /Local/ }));
     fireEvent.click(screen.getByRole('button', { name: 'initiative.rollInitiative' }));
     fireEvent.click(screen.getByRole('button', { name: 'initiative.add' }));
-    expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ characterId: 'local' }));
+    expect(onAdd).toHaveBeenCalledWith(
+      expect.objectContaining({ characterId: 'local' }),
+      1,
+    );
   });
 
   it('hands out loot to connected players through the session', async () => {

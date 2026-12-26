@@ -135,7 +135,7 @@
                     {
                       "type": "item",
                       "name": "Wspinaczka po ścianach",
-                      "entry": "Szczyt zewnętrznego muru jest 20 stóp wyższy od gruntu na zewnątrz twierdzy, a ściana jest zbyt gładka, aby się wspiąć bez odpowiedniego sprzętu lub magii (takiej jak {@spell spider climb} zaklęcie). Postać wyposażona w sprzęt wspinaczkowy może za jego pomocą spróbować wspiąć się na ścianę, co zakończy się sukcesem test Siły ({@skill Athletics}) {@dc 10}."
+                      "entry": "Szczyt zewnętrznego muru jest 20 stóp wyższy od gruntu na zewnątrz twierdzy, a ściana jest zbyt gładka, aby się wspiąć bez odpowiedniego sprzętu lub magii (takiej jak {@spell spider climb} zaklęcie). Postać wyposażona w sprzęt wspinaczkowy może za jego pomocą spróbować wspiąć się na ścianę, zdając test Siły ({@skill Athletics}) {@dc 10}."
                     },
                     {
                       "type": "item",
@@ -163,7 +163,7 @@
                     "type": "internal",
                     "path": "adventure/LK/000-map-0.01-lightning-keep.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "title": "Mapa: Twierdza Błyskawic",
                   "credit": "Sean Macdonald",
                   "width": 3840,
@@ -829,7 +829,7 @@
             },
             {
               "type": "entries",
-              "name": "Zachowaj funkcje",
+              "name": "Cechy Twierdzy",
               "id": "00a",
               "entries": [
                 "Poniżej podsumowano dominujące cechy twierdzy:",
@@ -850,7 +850,7 @@
                     {
                       "type": "item",
                       "name": "Drzwi",
-                      "entry": "Drzwi wykonane są z solidnego drewna dębowego z żelaznymi zawiasami, uchwytami i okuciami. Niektóre drzwi są zamknięte. (Na mapie zamknięte drzwi są oznaczone małą kropką na drzwiach.) W ramach akcji postać może wyważyć otwarte drzwi, wykonując udane test Siły ({@skill Athletics}) {@dc 20} lub użyj narzędzi złodziei, aby spróbować wyłamać zamek, czyniąc to z sukcesem test Zręczności {@dc 15}."
+                      "entry": "Drzwi wykonane są z solidnego drewna dębowego z żelaznymi zawiasami, uchwytami i okuciami. Niektóre drzwi są zamknięte. (Na mapie zamknięte drzwi są oznaczone małą kropką na drzwiach.) W ramach akcji postać może wyważyć otwarte drzwi, wykonując udane test Siły ({@skill Athletics}) {@dc 20} lub użyj narzędzi złodziei, aby spróbować wyłamać zamek, czyniąc to udanym testem Zręczności {@dc 15}."
                     },
                     {
                       "type": "item",
@@ -943,7 +943,7 @@
                         {
                           "type": "item",
                           "name": "Srebrny klucz",
-                          "entry": "Jeden ze szczurów znalazł zmatowiały srebrny klucz i zakopał go w południowo-wschodnim narożniku dziedzińca, za wychodkiem. Postać może przekonać szczura do przyniesienia klucza, co zakończy się sukcesem w teście Charyzmy ({@skill Persuasion}) {@dc 10}. Głowa klucza ma kształt głowy wilka. Kluczem można otworzyć lub zamknąć dowolne drzwi w zamku."
+                          "entry": "Jeden ze szczurów znalazł zmatowiały srebrny klucz i zakopał go w południowo-wschodnim narożniku dziedzińca, za wychodkiem. Postać może przekonać szczura do przyniesienia klucza, zdając test Charyzmy ({@skill Persuasion}) {@dc 10}. Głowa klucza ma kształt głowy wilka. Kluczem można otworzyć lub zamknąć dowolne drzwi w zamku."
                         }
                       ]
                     }
@@ -1291,7 +1291,7 @@
                       "name": "Tarcza Błyskawicy",
                       "id": "03d",
                       "entries": [
-                        "W ramach akcji istota może włożyć piorunochron w kamień węgielny lub usunąć piorunochron z kamienia węgielnego; tylko istota nosząca niebieski jadeitowy pierścień (patrz obszar K20) może wyjąć pręt. Podczas gdy wszystkie sześć prętów jest pod napięciem, każde stworzenie nie noszące niebieskiego jadeitowego pierścienia, które znajduje się na zewnątrz - w tym na dziedzińcu, na dachach lub na szczycie zewnętrznej ściany - i rozpoczyna swoją turę w promieniu 60 stóp od twierdzy, musi wykonać rzut obronny na Kondycję {@dc 15}, wykonanie 14 ({@dice 4d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie. Efekt ten ignoruje odporność i odporność na obrażenia od pioruna, ze względu na dziwaczną naturę elektryczności generowanej przez pręty.",
+                        "W ramach akcji istota może włożyć piorunochron w kamień węgielny lub usunąć piorunochron z kamienia węgielnego; tylko istota nosząca niebieski jadeitowy pierścień (patrz obszar K20) może wyjąć pręt. Podczas gdy wszystkie sześć prętów jest pod napięciem, każde stworzenie nie noszące niebieskiego jadeitowego pierścienia, które znajduje się na zewnątrz - w tym na dziedzińcu, na dachach lub na szczycie zewnętrznej ściany - i rozpoczyna swoją turę w promieniu 60 stóp od twierdzy, musi wykonać rzut obronny na Kondycję {@dc 15}, wykonanie 14 ({@dice 4d6}) obrażenia od pioruna przy nieudanym rzucie obronnym lub o połowę mniejsze przy udanym rzucie obronnym. Efekt ten ignoruje odporność i niewrażliwość na obrażenia od pioruna, ze względu na dziwaczną naturę elektryczności generowanej przez pręty.",
                         "Gdy tarcza odgromowa jest aktywowana, Bestie potrafią wyczuć dziwną energię elektryczną i zachować dystans, aby uniknąć porażenia przez nią."
                       ]
                     }
@@ -1447,7 +1447,7 @@
                 {
                   "type": "item",
                   "name": "Wspinaczka po ścianach",
-                  "entry": "Szczyt zewnętrznego muru jest 20 stóp wyższy od gruntu na zewnątrz twierdzy, a ściana jest zbyt gładka, aby się wspiąć bez odpowiedniego sprzętu lub magii (takiej jak {@spell spider climb} zaklęcie). Postać wyposażona w sprzęt wspinaczkowy może za jego pomocą spróbować wspiąć się na ścianę, co zakończy się sukcesem test Siły ({@skill Athletics}) {@dc 10}."
+                  "entry": "Szczyt zewnętrznego muru jest 20 stóp wyższy od gruntu na zewnątrz twierdzy, a ściana jest zbyt gładka, aby się wspiąć bez odpowiedniego sprzętu lub magii (takiej jak {@spell spider climb} zaklęcie). Postać wyposażona w sprzęt wspinaczkowy może za jego pomocą spróbować wspiąć się na ścianę, zdając test Siły ({@skill Athletics}) {@dc 10}."
                 },
                 {
                   "type": "item",
@@ -1489,7 +1489,7 @@
             {
               "type": "item",
               "name": "Wspinaczka po ścianach",
-              "entry": "Szczyt zewnętrznego muru jest 20 stóp wyższy od gruntu na zewnątrz twierdzy, a ściana jest zbyt gładka, aby się wspiąć bez odpowiedniego sprzętu lub magii (takiej jak {@spell spider climb} zaklęcie). Postać wyposażona w sprzęt wspinaczkowy może za jego pomocą spróbować wspiąć się na ścianę, co zakończy się sukcesem test Siły ({@skill Athletics}) {@dc 10}."
+              "entry": "Szczyt zewnętrznego muru jest 20 stóp wyższy od gruntu na zewnątrz twierdzy, a ściana jest zbyt gładka, aby się wspiąć bez odpowiedniego sprzętu lub magii (takiej jak {@spell spider climb} zaklęcie). Postać wyposażona w sprzęt wspinaczkowy może za jego pomocą spróbować wspiąć się na ścianę, zdając test Siły ({@skill Athletics}) {@dc 10}."
             },
             {
               "type": "item",
@@ -1515,7 +1515,7 @@
                 "type": "internal",
                 "path": "adventure/LK/000-map-0.01-lightning-keep.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "title": "Mapa: Twierdza Błyskawic",
               "credit": "Sean Macdonald",
               "width": 3840,
@@ -2181,7 +2181,7 @@
         },
         {
           "type": "entries",
-          "name": "Zachowaj funkcje",
+          "name": "Cechy Twierdzy",
           "id": "00a",
           "entries": [
             "Poniżej podsumowano dominujące cechy twierdzy:",
@@ -2202,7 +2202,7 @@
                 {
                   "type": "item",
                   "name": "Drzwi",
-                  "entry": "Drzwi wykonane są z solidnego drewna dębowego z żelaznymi zawiasami, uchwytami i okuciami. Niektóre drzwi są zamknięte. (Na mapie zamknięte drzwi są oznaczone małą kropką na drzwiach.) W ramach akcji postać może wyważyć otwarte drzwi, wykonując udane test Siły ({@skill Athletics}) {@dc 20} lub użyj narzędzi złodziei, aby spróbować wyłamać zamek, czyniąc to z sukcesem test Zręczności {@dc 15}."
+                  "entry": "Drzwi wykonane są z solidnego drewna dębowego z żelaznymi zawiasami, uchwytami i okuciami. Niektóre drzwi są zamknięte. (Na mapie zamknięte drzwi są oznaczone małą kropką na drzwiach.) W ramach akcji postać może wyważyć otwarte drzwi, wykonując udane test Siły ({@skill Athletics}) {@dc 20} lub użyj narzędzi złodziei, aby spróbować wyłamać zamek, czyniąc to udanym testem Zręczności {@dc 15}."
                 },
                 {
                   "type": "item",
@@ -2295,7 +2295,7 @@
                     {
                       "type": "item",
                       "name": "Srebrny klucz",
-                      "entry": "Jeden ze szczurów znalazł zmatowiały srebrny klucz i zakopał go w południowo-wschodnim narożniku dziedzińca, za wychodkiem. Postać może przekonać szczura do przyniesienia klucza, co zakończy się sukcesem w teście Charyzmy ({@skill Persuasion}) {@dc 10}. Głowa klucza ma kształt głowy wilka. Kluczem można otworzyć lub zamknąć dowolne drzwi w zamku."
+                      "entry": "Jeden ze szczurów znalazł zmatowiały srebrny klucz i zakopał go w południowo-wschodnim narożniku dziedzińca, za wychodkiem. Postać może przekonać szczura do przyniesienia klucza, zdając test Charyzmy ({@skill Persuasion}) {@dc 10}. Głowa klucza ma kształt głowy wilka. Kluczem można otworzyć lub zamknąć dowolne drzwi w zamku."
                     }
                   ]
                 }
@@ -2643,7 +2643,7 @@
                   "name": "Tarcza Błyskawicy",
                   "id": "03d",
                   "entries": [
-                    "W ramach akcji istota może włożyć piorunochron w kamień węgielny lub usunąć piorunochron z kamienia węgielnego; tylko istota nosząca niebieski jadeitowy pierścień (patrz obszar K20) może wyjąć pręt. Podczas gdy wszystkie sześć prętów jest pod napięciem, każde stworzenie nie noszące niebieskiego jadeitowego pierścienia, które znajduje się na zewnątrz - w tym na dziedzińcu, na dachach lub na szczycie zewnętrznej ściany - i rozpoczyna swoją turę w promieniu 60 stóp od twierdzy, musi wykonać rzut obronny na Kondycję {@dc 15}, wykonanie 14 ({@dice 4d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie. Efekt ten ignoruje odporność i odporność na obrażenia od pioruna, ze względu na dziwaczną naturę elektryczności generowanej przez pręty.",
+                    "W ramach akcji istota może włożyć piorunochron w kamień węgielny lub usunąć piorunochron z kamienia węgielnego; tylko istota nosząca niebieski jadeitowy pierścień (patrz obszar K20) może wyjąć pręt. Podczas gdy wszystkie sześć prętów jest pod napięciem, każde stworzenie nie noszące niebieskiego jadeitowego pierścienia, które znajduje się na zewnątrz - w tym na dziedzińcu, na dachach lub na szczycie zewnętrznej ściany - i rozpoczyna swoją turę w promieniu 60 stóp od twierdzy, musi wykonać rzut obronny na Kondycję {@dc 15}, wykonanie 14 ({@dice 4d6}) obrażenia od pioruna przy nieudanym rzucie obronnym lub o połowę mniejsze przy udanym rzucie obronnym. Efekt ten ignoruje odporność i niewrażliwość na obrażenia od pioruna, ze względu na dziwaczną naturę elektryczności generowanej przez pręty.",
                     "Gdy tarcza odgromowa jest aktywowana, Bestie potrafią wyczuć dziwną energię elektryczną i zachować dystans, aby uniknąć porażenia przez nią."
                   ]
                 }
@@ -2655,7 +2655,7 @@
     },
     "0:00a": {
       "type": "entries",
-      "name": "Zachowaj funkcje",
+      "name": "Cechy Twierdzy",
       "id": "00a",
       "entries": [
         "Poniżej podsumowano dominujące cechy twierdzy:",
@@ -2676,7 +2676,7 @@
             {
               "type": "item",
               "name": "Drzwi",
-              "entry": "Drzwi wykonane są z solidnego drewna dębowego z żelaznymi zawiasami, uchwytami i okuciami. Niektóre drzwi są zamknięte. (Na mapie zamknięte drzwi są oznaczone małą kropką na drzwiach.) W ramach akcji postać może wyważyć otwarte drzwi, wykonując udane test Siły ({@skill Athletics}) {@dc 20} lub użyj narzędzi złodziei, aby spróbować wyłamać zamek, czyniąc to z sukcesem test Zręczności {@dc 15}."
+              "entry": "Drzwi wykonane są z solidnego drewna dębowego z żelaznymi zawiasami, uchwytami i okuciami. Niektóre drzwi są zamknięte. (Na mapie zamknięte drzwi są oznaczone małą kropką na drzwiach.) W ramach akcji postać może wyważyć otwarte drzwi, wykonując udane test Siły ({@skill Athletics}) {@dc 20} lub użyj narzędzi złodziei, aby spróbować wyłamać zamek, czyniąc to udanym testem Zręczności {@dc 15}."
             },
             {
               "type": "item",
@@ -2769,7 +2769,7 @@
                 {
                   "type": "item",
                   "name": "Srebrny klucz",
-                  "entry": "Jeden ze szczurów znalazł zmatowiały srebrny klucz i zakopał go w południowo-wschodnim narożniku dziedzińca, za wychodkiem. Postać może przekonać szczura do przyniesienia klucza, co zakończy się sukcesem w teście Charyzmy ({@skill Persuasion}) {@dc 10}. Głowa klucza ma kształt głowy wilka. Kluczem można otworzyć lub zamknąć dowolne drzwi w zamku."
+                  "entry": "Jeden ze szczurów znalazł zmatowiały srebrny klucz i zakopał go w południowo-wschodnim narożniku dziedzińca, za wychodkiem. Postać może przekonać szczura do przyniesienia klucza, zdając test Charyzmy ({@skill Persuasion}) {@dc 10}. Głowa klucza ma kształt głowy wilka. Kluczem można otworzyć lub zamknąć dowolne drzwi w zamku."
                 }
               ]
             }
@@ -3117,7 +3117,7 @@
               "name": "Tarcza Błyskawicy",
               "id": "03d",
               "entries": [
-                "W ramach akcji istota może włożyć piorunochron w kamień węgielny lub usunąć piorunochron z kamienia węgielnego; tylko istota nosząca niebieski jadeitowy pierścień (patrz obszar K20) może wyjąć pręt. Podczas gdy wszystkie sześć prętów jest pod napięciem, każde stworzenie nie noszące niebieskiego jadeitowego pierścienia, które znajduje się na zewnątrz - w tym na dziedzińcu, na dachach lub na szczycie zewnętrznej ściany - i rozpoczyna swoją turę w promieniu 60 stóp od twierdzy, musi wykonać rzut obronny na Kondycję {@dc 15}, wykonanie 14 ({@dice 4d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie. Efekt ten ignoruje odporność i odporność na obrażenia od pioruna, ze względu na dziwaczną naturę elektryczności generowanej przez pręty.",
+                "W ramach akcji istota może włożyć piorunochron w kamień węgielny lub usunąć piorunochron z kamienia węgielnego; tylko istota nosząca niebieski jadeitowy pierścień (patrz obszar K20) może wyjąć pręt. Podczas gdy wszystkie sześć prętów jest pod napięciem, każde stworzenie nie noszące niebieskiego jadeitowego pierścienia, które znajduje się na zewnątrz - w tym na dziedzińcu, na dachach lub na szczycie zewnętrznej ściany - i rozpoczyna swoją turę w promieniu 60 stóp od twierdzy, musi wykonać rzut obronny na Kondycję {@dc 15}, wykonanie 14 ({@dice 4d6}) obrażenia od pioruna przy nieudanym rzucie obronnym lub o połowę mniejsze przy udanym rzucie obronnym. Efekt ten ignoruje odporność i niewrażliwość na obrażenia od pioruna, ze względu na dziwaczną naturę elektryczności generowanej przez pręty.",
                 "Gdy tarcza odgromowa jest aktywowana, Bestie potrafią wyczuć dziwną energię elektryczną i zachować dystans, aby uniknąć porażenia przez nią."
               ]
             }
@@ -3196,7 +3196,7 @@
             {
               "type": "item",
               "name": "Srebrny klucz",
-              "entry": "Jeden ze szczurów znalazł zmatowiały srebrny klucz i zakopał go w południowo-wschodnim narożniku dziedzińca, za wychodkiem. Postać może przekonać szczura do przyniesienia klucza, co zakończy się sukcesem w teście Charyzmy ({@skill Persuasion}) {@dc 10}. Głowa klucza ma kształt głowy wilka. Kluczem można otworzyć lub zamknąć dowolne drzwi w zamku."
+              "entry": "Jeden ze szczurów znalazł zmatowiały srebrny klucz i zakopał go w południowo-wschodnim narożniku dziedzińca, za wychodkiem. Postać może przekonać szczura do przyniesienia klucza, zdając test Charyzmy ({@skill Persuasion}) {@dc 10}. Głowa klucza ma kształt głowy wilka. Kluczem można otworzyć lub zamknąć dowolne drzwi w zamku."
             }
           ]
         }
@@ -3619,7 +3619,7 @@
           "name": "Tarcza Błyskawicy",
           "id": "03d",
           "entries": [
-            "W ramach akcji istota może włożyć piorunochron w kamień węgielny lub usunąć piorunochron z kamienia węgielnego; tylko istota nosząca niebieski jadeitowy pierścień (patrz obszar K20) może wyjąć pręt. Podczas gdy wszystkie sześć prętów jest pod napięciem, każde stworzenie nie noszące niebieskiego jadeitowego pierścienia, które znajduje się na zewnątrz - w tym na dziedzińcu, na dachach lub na szczycie zewnętrznej ściany - i rozpoczyna swoją turę w promieniu 60 stóp od twierdzy, musi wykonać rzut obronny na Kondycję {@dc 15}, wykonanie 14 ({@dice 4d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie. Efekt ten ignoruje odporność i odporność na obrażenia od pioruna, ze względu na dziwaczną naturę elektryczności generowanej przez pręty.",
+            "W ramach akcji istota może włożyć piorunochron w kamień węgielny lub usunąć piorunochron z kamienia węgielnego; tylko istota nosząca niebieski jadeitowy pierścień (patrz obszar K20) może wyjąć pręt. Podczas gdy wszystkie sześć prętów jest pod napięciem, każde stworzenie nie noszące niebieskiego jadeitowego pierścienia, które znajduje się na zewnątrz - w tym na dziedzińcu, na dachach lub na szczycie zewnętrznej ściany - i rozpoczyna swoją turę w promieniu 60 stóp od twierdzy, musi wykonać rzut obronny na Kondycję {@dc 15}, wykonanie 14 ({@dice 4d6}) obrażenia od pioruna przy nieudanym rzucie obronnym lub o połowę mniejsze przy udanym rzucie obronnym. Efekt ten ignoruje odporność i niewrażliwość na obrażenia od pioruna, ze względu na dziwaczną naturę elektryczności generowanej przez pręty.",
             "Gdy tarcza odgromowa jest aktywowana, Bestie potrafią wyczuć dziwną energię elektryczną i zachować dystans, aby uniknąć porażenia przez nią."
           ]
         }
@@ -3630,7 +3630,7 @@
       "name": "Tarcza Błyskawicy",
       "id": "03d",
       "entries": [
-        "W ramach akcji istota może włożyć piorunochron w kamień węgielny lub usunąć piorunochron z kamienia węgielnego; tylko istota nosząca niebieski jadeitowy pierścień (patrz obszar K20) może wyjąć pręt. Podczas gdy wszystkie sześć prętów jest pod napięciem, każde stworzenie nie noszące niebieskiego jadeitowego pierścienia, które znajduje się na zewnątrz - w tym na dziedzińcu, na dachach lub na szczycie zewnętrznej ściany - i rozpoczyna swoją turę w promieniu 60 stóp od twierdzy, musi wykonać rzut obronny na Kondycję {@dc 15}, wykonanie 14 ({@dice 4d6}) obrażenia od pioruna przy nieudanym zapisie lub o połowę mniejsze przy udanym zapisie. Efekt ten ignoruje odporność i odporność na obrażenia od pioruna, ze względu na dziwaczną naturę elektryczności generowanej przez pręty.",
+        "W ramach akcji istota może włożyć piorunochron w kamień węgielny lub usunąć piorunochron z kamienia węgielnego; tylko istota nosząca niebieski jadeitowy pierścień (patrz obszar K20) może wyjąć pręt. Podczas gdy wszystkie sześć prętów jest pod napięciem, każde stworzenie nie noszące niebieskiego jadeitowego pierścienia, które znajduje się na zewnątrz - w tym na dziedzińcu, na dachach lub na szczycie zewnętrznej ściany - i rozpoczyna swoją turę w promieniu 60 stóp od twierdzy, musi wykonać rzut obronny na Kondycję {@dc 15}, wykonanie 14 ({@dice 4d6}) obrażenia od pioruna przy nieudanym rzucie obronnym lub o połowę mniejsze przy udanym rzucie obronnym. Efekt ten ignoruje odporność i niewrażliwość na obrażenia od pioruna, ze względu na dziwaczną naturę elektryczności generowanej przez pręty.",
         "Gdy tarcza odgromowa jest aktywowana, Bestie potrafią wyczuć dziwną energię elektryczną i zachować dystans, aby uniknąć porażenia przez nią."
       ]
     },

@@ -399,7 +399,7 @@ describe('linked spells on the sheet', () => {
     expect(screen.getByText('Linked with Grimoire.')).toBeInTheDocument();
     expect(
       screen.getByText(
-        'Spells are shared with the spellbook Grimoire. Changes made here or in the spellbook show up in both places.',
+        'Spells and used spell slots are shared with the spellbook Grimoire. Changes made here or in the spellbook show up in both places.',
       ),
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Open spellbook' })).toHaveAttribute(
@@ -408,7 +408,7 @@ describe('linked spells on the sheet', () => {
     );
     expect(screen.getByText('Błogosławieństwo')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Prepared' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Prepared: Błogosławieństwo' }));
     expect(store().data.books[0]!.spells[0]!.prepared).toBe(true);
     expect(currentCharacter().spells[0]!.prepared).toBe(true);
 
@@ -421,6 +421,7 @@ describe('linked spells on the sheet', () => {
     ]);
     expect(screen.getByText('Tarcza')).toBeInTheDocument();
 
+    fireEvent.click(screen.getByRole('button', { name: 'Details: Tarcza' }));
     fireEvent.click(screen.getByRole('button', { name: 'Remove Tarcza' }));
     expect(store().data.books[0]!.spells.map((spell) => spell.id)).toEqual(['bless']);
     fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
@@ -500,6 +501,7 @@ describe('linked spells on the sheet', () => {
       ),
     ).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Open spellbook' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Details: Bless' }));
     expect(screen.getByRole('textbox', { name: 'Spell name' })).toHaveValue('Bless');
   });
 });

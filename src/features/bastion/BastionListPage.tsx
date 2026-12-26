@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Castle, Plus, Trash2, Upload } from 'lucide-react';
+import { Castle, Plus, Trash2, Upload, Undo2 } from 'lucide-react';
 import { useCharacterStore } from '@/features/character/store';
 import { characterLabel } from '@/features/statgen/model';
 import { confirmDialog } from '@/features/ui/confirmStore';
@@ -66,23 +66,18 @@ export function BastionListPage() {
 
   return (
     <div className="page-shell">
-      <header className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-start sm:justify-between">
+      <header className="mb-6 flex flex-col gap-4 sm:mb-8 md:flex-row md:items-start md:justify-between">
         <div className="min-w-0">
           <h1 className="page-title">{t('bastion.title')}</h1>
           <p className="page-description">{t('bastion.description')}</p>
         </div>
-        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-end">
-          <Link to="/data" className={buttonClass({ className: 'w-full sm:w-auto' })}>
-            <Upload size={16} aria-hidden="true" /> {t('bastion.list.transfer')}
-          </Link>
-          <Button
-            className="order-first w-full sm:order-none sm:w-auto"
-            variant="primary"
-            disabled={blocked}
-            onClick={() => setCreating(true)}
-          >
+        <div className="header-actions md:shrink-0 md:justify-end">
+          <Button variant="primary" disabled={blocked} onClick={() => setCreating(true)}>
             <Plus size={16} aria-hidden="true" /> {t('bastion.newBastion')}
           </Button>
+          <Link to="/data" className={buttonClass()}>
+            <Upload size={16} aria-hidden="true" /> {t('bastion.list.transfer')}
+          </Link>
         </div>
       </header>
 
@@ -96,7 +91,7 @@ export function BastionListPage() {
           <span>{message.text}</span>
           {message.undo && deleted && (
             <Button size="sm" onClick={undo}>
-              {t('bastion.undo')}
+              <Undo2 size={16} aria-hidden="true" /> {t('bastion.undo')}
             </Button>
           )}
         </div>
@@ -119,14 +114,13 @@ export function BastionListPage() {
               <li key={bastion.id} className="min-w-0">
                 <article
                   className={panelClass(
-                    'flex h-full min-w-0 flex-col gap-3 p-4 transition-colors duration-150 hover:border-arcane-500 hover:bg-ink-800',
+                    'relative flex h-full min-w-0 flex-col gap-3 p-4 transition-colors duration-150 hover:border-arcane-500 hover:bg-ink-800',
                   )}
                 >
-                  <button
-                    type="button"
+                  <Link
+                    to={`/bastions/${bastion.id}`}
                     data-bastion-open={bastion.id}
-                    onClick={() => navigate(`/bastions/${bastion.id}`)}
-                    className="flex min-w-0 items-start gap-3 rounded-lg text-left"
+                    className="flex min-w-0 items-start gap-3 rounded-lg text-left after:absolute after:inset-0 after:rounded-xl"
                   >
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-ink-700 bg-ink-950">
                       <Castle className="text-arcane-300" size={22} aria-hidden="true" />
@@ -155,13 +149,12 @@ export function BastionListPage() {
                         })}
                       </span>
                     </span>
-                  </button>
-                  <div className="mt-auto flex flex-wrap justify-end gap-1">
+                  </Link>
+                  <div className="relative z-10 mt-auto flex flex-wrap justify-end gap-1">
                     <IconButton
+                      variant="remove"
                       label={t('bastion.list.deleteLabel', { name })}
-                      variant="ghost"
                       size="sm"
-                      className="hover:text-red-300"
                       disabled={blocked}
                       onClick={() => void remove(bastion)}
                     >

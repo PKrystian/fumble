@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { ClipboardPaste, Download, Upload } from 'lucide-react';
 import { Button, Select } from '@/features/ui/primitives';
 import { FormDialog } from '@/features/ui/FormDialog';
@@ -31,7 +31,15 @@ function downloadCurrent() {
   );
 }
 
-export function HomebrewData({ notify }: { notify: Notice }) {
+export function HomebrewData({
+  notify,
+  heading,
+  action,
+}: {
+  notify: Notice;
+  heading: ReactNode;
+  action: ReactNode;
+}) {
   const { t } = useT();
   const { status, raw, dirty } = useHomebrewStore();
   const [importing, setImporting] = useState(false);
@@ -90,6 +98,18 @@ export function HomebrewData({ notify }: { notify: Notice }) {
 
   return (
     <>
+      <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+        <div className="min-w-0">{heading}</div>
+        <div className="header-actions md:shrink-0 md:justify-end">
+          {action}
+          <Button onClick={() => setImporting(true)} disabled={blocked}>
+            <Upload size={16} aria-hidden="true" /> {t('homebrew.import')}
+          </Button>
+          <Button onClick={() => download()} disabled={blocked}>
+            <Download size={16} aria-hidden="true" /> {t('homebrew.export')}
+          </Button>
+        </div>
+      </div>
       {status !== 'saved' && (
         <section className="notice space-y-3" data-tone="error">
           <p role="alert">
@@ -105,10 +125,12 @@ export function HomebrewData({ notify }: { notify: Notice }) {
             {status === 'unsaved' && (
               <Button onClick={() => void retry()}>{t('homebrew.retrySave')}</Button>
             )}
-            <Button onClick={() => download()}>{t('homebrew.downloadCurrent')}</Button>
+            <Button onClick={() => download()}>
+              <Download size={16} aria-hidden="true" /> {t('homebrew.downloadCurrent')}
+            </Button>
             {raw !== null && (
               <Button onClick={() => download(true)}>
-                {t('homebrew.downloadOriginal')}
+                <Download size={16} aria-hidden="true" /> {t('homebrew.downloadOriginal')}
               </Button>
             )}
             {status === 'conflict' && (
@@ -122,14 +144,6 @@ export function HomebrewData({ notify }: { notify: Notice }) {
           </div>
         </section>
       )}
-      <div className="flex flex-wrap items-center gap-2">
-        <Button onClick={() => setImporting(true)} disabled={blocked}>
-          <Upload size={16} aria-hidden="true" /> {t('homebrew.import')}
-        </Button>
-        <Button onClick={() => download()} disabled={blocked}>
-          <Download size={16} aria-hidden="true" /> {t('homebrew.export')}
-        </Button>
-      </div>
       {importing && (
         <HomebrewFileDialog onClose={() => setImporting(false)} notify={notify} />
       )}
@@ -244,6 +258,7 @@ function HomebrewFileDialog({
 
   return (
     <FormDialog
+      draft={[text, Boolean(selected)]}
       title={t('homebrew.importTitle')}
       onClose={() => {
         if (!busy) onClose();
@@ -348,7 +363,7 @@ function HomebrewFileDialog({
             <h3 ref={previewRef} tabIndex={-1} className="section-title">
               {t('homebrew.previewTitle')}
             </h3>
-            <dl className="grid gap-3 text-sm sm:grid-cols-2">
+            <dl className="grid gap-3 text-sm grid-cols-1 sm:grid-cols-2">
               <div className="min-w-0">
                 <dt className="text-ink-400">{t('data.filename')}</dt>
                 <dd className="[overflow-wrap:anywhere]">{selected.file}</dd>

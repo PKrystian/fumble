@@ -1,4 +1,5 @@
-export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'success' | 'ghost';
+export type ButtonVariant =
+  'primary' | 'secondary' | 'danger' | 'success' | 'ghost' | 'remove';
 export type ControlSize = 'sm' | 'md' | 'lg';
 
 const buttonVariants: Record<ButtonVariant, string> = {
@@ -11,6 +12,8 @@ const buttonVariants: Record<ButtonVariant, string> = {
   success: 'border-green-700 bg-green-700 text-white hover:bg-green-800',
   ghost:
     'border-transparent bg-transparent text-ink-300 hover:bg-ink-800 hover:text-ink-50',
+  remove:
+    'border-transparent bg-transparent text-ink-300 hover:bg-red-950/70 hover:text-red-300',
 };
 
 const controlSizes: Record<ControlSize, string> = {

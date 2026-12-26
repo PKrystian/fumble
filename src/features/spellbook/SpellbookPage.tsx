@@ -8,7 +8,8 @@ import { Button } from '@/features/ui/primitives';
 import { buttonClass } from '@/features/ui/styles';
 import { useUrlSearchState } from '@/features/ui/useUrlSearchState';
 import { Link } from '@/i18n/path';
-import { isFumbleHomebrew } from '@/features/homebrew/fumbleHomebrew';
+import { isFumbleHomebrew } from '@/features/homebrew/fumbleIndex';
+import { LoadErrorNotice } from '@/features/generators/DataStatus';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
 import { BookSpells, type BookRow } from './BookSpells';
@@ -128,7 +129,7 @@ function CasterStats({
         <Counter
           label={t('spellbook.stats.inBook')}
           count={counts.leveled}
-          max={profile.spellbookSize}
+          max={profile.spellbookSize + profile.schoolSpells}
         />
       )}
       <Counter
@@ -337,15 +338,7 @@ function SpellbookView({ book }: { book: Spellbook }) {
         </p>
       )}
       {status === 'error' && (
-        <div
-          role="alert"
-          className="notice notice-error flex flex-wrap items-center gap-2"
-        >
-          <span>{t('spellbook.form.loadError')}</span>
-          <Button size="sm" onClick={retry}>
-            {t('common.retry')}
-          </Button>
-        </div>
+        <LoadErrorNotice text={t('spellbook.form.loadError')} retry={retry} />
       )}
       {status === 'ready' && (
         <div className="flex flex-col gap-6">
@@ -415,7 +408,7 @@ function SpellbookView({ book }: { book: Spellbook }) {
             <div
               role="tablist"
               aria-label={t('spellbook.tabs.label')}
-              className="mb-4 flex flex-wrap gap-1 border-b border-ink-700"
+              className="mb-4 ui-tabs"
             >
               {TABS.map((value, index) => (
                 <button
@@ -431,7 +424,7 @@ function SpellbookView({ book }: { book: Spellbook }) {
                   tabIndex={tab === value ? 0 : -1}
                   onClick={() => selectTab(value)}
                   onKeyDown={onTabKey}
-                  className={`-mb-px min-h-10 border-b-2 px-3 text-sm font-semibold transition-colors ${tab === value ? 'border-arcane-400 text-ink-50' : 'border-transparent text-ink-400 hover:text-ink-200'}`}
+                  className="ui-tab"
                 >
                   {t(`spellbook.tabs.${value}`)}
                 </button>

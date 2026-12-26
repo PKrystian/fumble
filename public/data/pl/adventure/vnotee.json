@@ -133,7 +133,7 @@
             "Deski blokujące wejście do katakumb można łatwo przesunąć, odsłaniając pochyły tunel ({@area obszar N1|011|x}).",
             {
               "type": "entries",
-              "name": "Funkcje obszaru",
+              "name": "Cechy obszaru",
               "id": "00f",
               "entries": [
                 "Ta przygoda eksploruje tylko niewielką część rozległych katakumb Neverwinter. O ile nie zaznaczono inaczej, obszary katakumb pokazane w tej przygodzie mają następujące cechy:",
@@ -180,7 +180,7 @@
                         "type": "internal",
                         "path": "adventure/VNotEE/001-map-0.01-catacombs.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "title": "Mapa: Gniazdo Niesamowitego Oka",
                       "credit": "Marco Bernardini",
                       "width": 4096,
@@ -2110,7 +2110,7 @@
                         "type": "internal",
                         "path": "adventure/VNotEE/002-map-0.01-catacombs-player.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "title": "Wersja odtwarzacza",
                       "width": 4096,
                       "height": 5301,
@@ -2169,7 +2169,7 @@
                     "Woda wypełniająca ten tunel ma głębokość 3 stóp; bez użycia łodzi lub innego pojazdu wodnego, woda liczy się jako {@book difficult terrain|PHB|8|Trudny teren} dla średnich i większych stworzeń, którym brakuje prędkości pływania, podczas gdy małe i mniejsze stworzenia muszą pływać, aby przepłynąć tunel.",
                     {
                       "type": "entries",
-                      "name": "Dziwak Wody",
+                      "name": "Wodne Dziwo",
                       "id": "016",
                       "entries": [
                         "Neutralne zło {@creature water weird} czai się tutaj. Próbuje zaatakować i zabić każde stworzenie, które wejdzie do tunelu.",
@@ -2257,7 +2257,7 @@
                             {
                               "type": "item",
                               "name": "Złoty medalion",
-                              "entry": "Na jednej z półek z książkami stoi złoty medalion w kształcie serca. Medalion jest zamknięty, ale można go pomyślnie otworzyć test Siły ({@skill Athletics}) {@dc 11} lub otwórz z sukcesem w teście Zręczności ({@skill Sleight of Hand}) {@dc 10} za pomocą narzędzi złodziei. Wewnątrz znajduje się niewielki portret ludzkiej kobiety, obok którego widnieje napis: \"Moja najdroższa Chanelle\"."
+                              "entry": "Na jednej z półek z książkami stoi złoty medalion w kształcie serca. Medalion jest zamknięty, ale można go pomyślnie otworzyć test Siły ({@skill Athletics}) {@dc 11} lub otwórz udanym testem Zręczności ({@skill Sleight of Hand}) {@dc 10} za pomocą narzędzi złodziei. Wewnątrz znajduje się niewielki portret ludzkiej kobiety, obok którego widnieje napis: \"Moja najdroższa Chanelle\"."
                             },
                             {
                               "type": "item",
@@ -2273,7 +2273,7 @@
                       "name": "Skarb",
                       "id": "01e",
                       "entries": [
-                        "Pomiędzy półkami na książki leży pięć kadzidełek (o wartości 10 sztuk każdy) i {@item component pouch|PHB}. Postać, która sprawdza obszar i zdaje test Inteligencji ({@skill Investigation}) {@dc 15} również znajduje ukrytą przegródkę w jednej z książek na półce. Wewnątrz znajduje się A {@item Spell Scroll} z {@spell Protection from Evil and Good}."
+                        "Pomiędzy półkami na książki leży pięć kadzidełek (o wartości 10 sztuk złota każdy) i {@item component pouch|PHB}. Postać, która sprawdza obszar i zdaje test Inteligencji ({@skill Investigation}) {@dc 15} również znajduje ukrytą przegródkę w jednej z książek na półce. Wewnątrz znajduje się A {@item Spell Scroll} z {@spell Protection from Evil and Good}."
                       ]
                     }
                   ]
@@ -2398,7 +2398,7 @@
                       "name": "Świątynia Oghmy",
                       "id": "02c",
                       "entries": [
-                        "Postać, która zbada kapliczkę i wykona udany test Inteligencji ({@skill Religion}) {@dc 10} rozpoznaje wizerunek w świątyni jako święty symbol Oghmy, boga wiedzy i patrona bardów i czarodziejów. Jeśli test zakończy się sukcesem na poziomie 3 lub więcej, postać przeczuwa, że ponowne poświęcenie świątyni Oghmie może pomóc w walce z zombie w okolicy.",
+                        "Postać, która zbada kapliczkę i wykona udany test Inteligencji ({@skill Religion}) {@dc 10} rozpoznaje wizerunek w świątyni jako święty symbol Oghmy, boga wiedzy i patrona bardów i czarodziejów. Jeśli test zakończy się sukcesem o 3 lub więcej, postać przeczuwa, że ponowne poświęcenie świątyni Oghmie może pomóc w walce z zombie w okolicy.",
                         "Aby ponownie poświęcić świątynię, istota musi najpierw wykonać akcję oczyszczenia jej. Po oczyszczeniu brudu istota może wykonać jedną z poniższych akcji:",
                         {
                           "type": "list",
@@ -2463,7 +2463,7 @@
                       "name": "Bycie podstępnym",
                       "id": "033",
                       "entries": [
-                        "Aby przejść przez te pomieszczenia bez budzenia kultystów, istota musi wykonać udany test Zręczności ({@skill Stealth}) {@dc 14}. W przypadku nieudanej kontroli {@dice 1d4} kultystów się obudziło.",
+                        "Aby przejść przez te pomieszczenia bez budzenia kultystów, istota musi wykonać udany test Zręczności ({@skill Stealth}) {@dc 14}. W przypadku nieudanego testu {@dice 1d4} kultystów się obudziło.",
                         "Kultyści Przebudzenia są wrogo nastawieni, ale łatwo ich zastraszyć. Postać może wykorzystać akcję, aby wykonać: test Charyzmy ({@skill Intimidation}) {@dc 12}. Po pomyślnym teście wszyscy przebudzeni kultyści, którzy widzą lub słyszą postać, poddają się."
                       ]
                     },
@@ -2501,7 +2501,7 @@
                       "name": "Skarb",
                       "id": "035",
                       "entries": [
-                        "Postać, która przeszukuje te pokoje i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 12} podczas sprawdzania znajdują się dwie szare szaty kultystów i trzy jaskrawe pierścienie wysadzane klejnotami, warte 10 sz każdy. Jeśli test zakończy się sukcesem i wyniesie 3 lub więcej, postać również znajdzie {@item Hat of Disguise} schowany pod jednym z nieużywanych łóżeczek."
+                        "Postać, która przeszukuje te pokoje i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 12} podczas sprawdzania znajdują się dwie szare szaty kultystów i trzy jaskrawe pierścienie wysadzane klejnotami, warte 10 sz każdy. Jeśli test zakończy się sukcesem o 3 lub więcej, postać również znajdzie {@item Hat of Disguise} schowany pod jednym z nieużywanych łóżeczek."
                       ]
                     }
                   ]
@@ -2541,7 +2541,7 @@
                       "id": "038",
                       "entries": [
                         "Postać, która sprawdza półki i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 10} znajduje małe hebanowe pudełko. Pudełko jest zamknięte; Klucz ma Zalryr w obszarze N15. Skrzynia może zostać otwarta przez istotę, która wykona udany test Zręczności ({@skill Sleight of Hand}) {@dc 13} za pomocą narzędzi złodziei, w przeciwnym razie uda ci się je wyważyć test Siły ({@skill Athletics}) {@dc 15}.",
-                        "Pudełko jest uwięzione. Istota, która otwiera pudełko w inny sposób niż za pomocą odpowiedniego klucza, musi wykonać rzut obronny na Kondycję {@dc 13}, wykonanie 7 ({@dice 2d6}) obrażenia nekrotyczne przy nieudanym zapisie lub o połowę mniejsze obrażenia przy udanym. Pułapki tej nie można wykryć ani rozbroić.",
+                        "Pudełko jest uwięzione. Istota, która otwiera pudełko w inny sposób niż za pomocą odpowiedniego klucza, musi wykonać rzut obronny na Kondycję {@dc 13}, wykonanie 7 ({@dice 2d6}) obrażenia nekrotyczne przy nieudanym rzucie obronnym lub o połowę mniejsze obrażenia przy udanym. Pułapki tej nie można wykryć ani rozbroić.",
                         "W pudełku są dwa {@item Potion of Greater Healing||Mikstury Większego Leczenia}."
                       ]
                     }
@@ -2966,7 +2966,7 @@
         "Deski blokujące wejście do katakumb można łatwo przesunąć, odsłaniając pochyły tunel ({@area obszar N1|011|x}).",
         {
           "type": "entries",
-          "name": "Funkcje obszaru",
+          "name": "Cechy obszaru",
           "id": "00f",
           "entries": [
             "Ta przygoda eksploruje tylko niewielką część rozległych katakumb Neverwinter. O ile nie zaznaczono inaczej, obszary katakumb pokazane w tej przygodzie mają następujące cechy:",
@@ -3013,7 +3013,7 @@
                     "type": "internal",
                     "path": "adventure/VNotEE/001-map-0.01-catacombs.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "title": "Mapa: Gniazdo Niesamowitego Oka",
                   "credit": "Marco Bernardini",
                   "width": 4096,
@@ -4943,7 +4943,7 @@
                     "type": "internal",
                     "path": "adventure/VNotEE/002-map-0.01-catacombs-player.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "title": "Wersja odtwarzacza",
                   "width": 4096,
                   "height": 5301,
@@ -5002,7 +5002,7 @@
                 "Woda wypełniająca ten tunel ma głębokość 3 stóp; bez użycia łodzi lub innego pojazdu wodnego, woda liczy się jako {@book difficult terrain|PHB|8|Trudny teren} dla średnich i większych stworzeń, którym brakuje prędkości pływania, podczas gdy małe i mniejsze stworzenia muszą pływać, aby przepłynąć tunel.",
                 {
                   "type": "entries",
-                  "name": "Dziwak Wody",
+                  "name": "Wodne Dziwo",
                   "id": "016",
                   "entries": [
                     "Neutralne zło {@creature water weird} czai się tutaj. Próbuje zaatakować i zabić każde stworzenie, które wejdzie do tunelu.",
@@ -5090,7 +5090,7 @@
                         {
                           "type": "item",
                           "name": "Złoty medalion",
-                          "entry": "Na jednej z półek z książkami stoi złoty medalion w kształcie serca. Medalion jest zamknięty, ale można go pomyślnie otworzyć test Siły ({@skill Athletics}) {@dc 11} lub otwórz z sukcesem w teście Zręczności ({@skill Sleight of Hand}) {@dc 10} za pomocą narzędzi złodziei. Wewnątrz znajduje się niewielki portret ludzkiej kobiety, obok którego widnieje napis: \"Moja najdroższa Chanelle\"."
+                          "entry": "Na jednej z półek z książkami stoi złoty medalion w kształcie serca. Medalion jest zamknięty, ale można go pomyślnie otworzyć test Siły ({@skill Athletics}) {@dc 11} lub otwórz udanym testem Zręczności ({@skill Sleight of Hand}) {@dc 10} za pomocą narzędzi złodziei. Wewnątrz znajduje się niewielki portret ludzkiej kobiety, obok którego widnieje napis: \"Moja najdroższa Chanelle\"."
                         },
                         {
                           "type": "item",
@@ -5106,7 +5106,7 @@
                   "name": "Skarb",
                   "id": "01e",
                   "entries": [
-                    "Pomiędzy półkami na książki leży pięć kadzidełek (o wartości 10 sztuk każdy) i {@item component pouch|PHB}. Postać, która sprawdza obszar i zdaje test Inteligencji ({@skill Investigation}) {@dc 15} również znajduje ukrytą przegródkę w jednej z książek na półce. Wewnątrz znajduje się A {@item Spell Scroll} z {@spell Protection from Evil and Good}."
+                    "Pomiędzy półkami na książki leży pięć kadzidełek (o wartości 10 sztuk złota każdy) i {@item component pouch|PHB}. Postać, która sprawdza obszar i zdaje test Inteligencji ({@skill Investigation}) {@dc 15} również znajduje ukrytą przegródkę w jednej z książek na półce. Wewnątrz znajduje się A {@item Spell Scroll} z {@spell Protection from Evil and Good}."
                   ]
                 }
               ]
@@ -5231,7 +5231,7 @@
                   "name": "Świątynia Oghmy",
                   "id": "02c",
                   "entries": [
-                    "Postać, która zbada kapliczkę i wykona udany test Inteligencji ({@skill Religion}) {@dc 10} rozpoznaje wizerunek w świątyni jako święty symbol Oghmy, boga wiedzy i patrona bardów i czarodziejów. Jeśli test zakończy się sukcesem na poziomie 3 lub więcej, postać przeczuwa, że ponowne poświęcenie świątyni Oghmie może pomóc w walce z zombie w okolicy.",
+                    "Postać, która zbada kapliczkę i wykona udany test Inteligencji ({@skill Religion}) {@dc 10} rozpoznaje wizerunek w świątyni jako święty symbol Oghmy, boga wiedzy i patrona bardów i czarodziejów. Jeśli test zakończy się sukcesem o 3 lub więcej, postać przeczuwa, że ponowne poświęcenie świątyni Oghmie może pomóc w walce z zombie w okolicy.",
                     "Aby ponownie poświęcić świątynię, istota musi najpierw wykonać akcję oczyszczenia jej. Po oczyszczeniu brudu istota może wykonać jedną z poniższych akcji:",
                     {
                       "type": "list",
@@ -5296,7 +5296,7 @@
                   "name": "Bycie podstępnym",
                   "id": "033",
                   "entries": [
-                    "Aby przejść przez te pomieszczenia bez budzenia kultystów, istota musi wykonać udany test Zręczności ({@skill Stealth}) {@dc 14}. W przypadku nieudanej kontroli {@dice 1d4} kultystów się obudziło.",
+                    "Aby przejść przez te pomieszczenia bez budzenia kultystów, istota musi wykonać udany test Zręczności ({@skill Stealth}) {@dc 14}. W przypadku nieudanego testu {@dice 1d4} kultystów się obudziło.",
                     "Kultyści Przebudzenia są wrogo nastawieni, ale łatwo ich zastraszyć. Postać może wykorzystać akcję, aby wykonać: test Charyzmy ({@skill Intimidation}) {@dc 12}. Po pomyślnym teście wszyscy przebudzeni kultyści, którzy widzą lub słyszą postać, poddają się."
                   ]
                 },
@@ -5334,7 +5334,7 @@
                   "name": "Skarb",
                   "id": "035",
                   "entries": [
-                    "Postać, która przeszukuje te pokoje i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 12} podczas sprawdzania znajdują się dwie szare szaty kultystów i trzy jaskrawe pierścienie wysadzane klejnotami, warte 10 sz każdy. Jeśli test zakończy się sukcesem i wyniesie 3 lub więcej, postać również znajdzie {@item Hat of Disguise} schowany pod jednym z nieużywanych łóżeczek."
+                    "Postać, która przeszukuje te pokoje i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 12} podczas sprawdzania znajdują się dwie szare szaty kultystów i trzy jaskrawe pierścienie wysadzane klejnotami, warte 10 sz każdy. Jeśli test zakończy się sukcesem o 3 lub więcej, postać również znajdzie {@item Hat of Disguise} schowany pod jednym z nieużywanych łóżeczek."
                   ]
                 }
               ]
@@ -5374,7 +5374,7 @@
                   "id": "038",
                   "entries": [
                     "Postać, która sprawdza półki i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 10} znajduje małe hebanowe pudełko. Pudełko jest zamknięte; Klucz ma Zalryr w obszarze N15. Skrzynia może zostać otwarta przez istotę, która wykona udany test Zręczności ({@skill Sleight of Hand}) {@dc 13} za pomocą narzędzi złodziei, w przeciwnym razie uda ci się je wyważyć test Siły ({@skill Athletics}) {@dc 15}.",
-                    "Pudełko jest uwięzione. Istota, która otwiera pudełko w inny sposób niż za pomocą odpowiedniego klucza, musi wykonać rzut obronny na Kondycję {@dc 13}, wykonanie 7 ({@dice 2d6}) obrażenia nekrotyczne przy nieudanym zapisie lub o połowę mniejsze obrażenia przy udanym. Pułapki tej nie można wykryć ani rozbroić.",
+                    "Pudełko jest uwięzione. Istota, która otwiera pudełko w inny sposób niż za pomocą odpowiedniego klucza, musi wykonać rzut obronny na Kondycję {@dc 13}, wykonanie 7 ({@dice 2d6}) obrażenia nekrotyczne przy nieudanym rzucie obronnym lub o połowę mniejsze obrażenia przy udanym. Pułapki tej nie można wykryć ani rozbroić.",
                     "W pudełku są dwa {@item Potion of Greater Healing||Mikstury Większego Leczenia}."
                   ]
                 }
@@ -5436,7 +5436,7 @@
     },
     "0:00f": {
       "type": "entries",
-      "name": "Funkcje obszaru",
+      "name": "Cechy obszaru",
       "id": "00f",
       "entries": [
         "Ta przygoda eksploruje tylko niewielką część rozległych katakumb Neverwinter. O ile nie zaznaczono inaczej, obszary katakumb pokazane w tej przygodzie mają następujące cechy:",
@@ -5483,7 +5483,7 @@
                 "type": "internal",
                 "path": "adventure/VNotEE/001-map-0.01-catacombs.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "title": "Mapa: Gniazdo Niesamowitego Oka",
               "credit": "Marco Bernardini",
               "width": 4096,
@@ -7413,7 +7413,7 @@
                 "type": "internal",
                 "path": "adventure/VNotEE/002-map-0.01-catacombs-player.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "title": "Wersja odtwarzacza",
               "width": 4096,
               "height": 5301,
@@ -7472,7 +7472,7 @@
             "Woda wypełniająca ten tunel ma głębokość 3 stóp; bez użycia łodzi lub innego pojazdu wodnego, woda liczy się jako {@book difficult terrain|PHB|8|Trudny teren} dla średnich i większych stworzeń, którym brakuje prędkości pływania, podczas gdy małe i mniejsze stworzenia muszą pływać, aby przepłynąć tunel.",
             {
               "type": "entries",
-              "name": "Dziwak Wody",
+              "name": "Wodne Dziwo",
               "id": "016",
               "entries": [
                 "Neutralne zło {@creature water weird} czai się tutaj. Próbuje zaatakować i zabić każde stworzenie, które wejdzie do tunelu.",
@@ -7560,7 +7560,7 @@
                     {
                       "type": "item",
                       "name": "Złoty medalion",
-                      "entry": "Na jednej z półek z książkami stoi złoty medalion w kształcie serca. Medalion jest zamknięty, ale można go pomyślnie otworzyć test Siły ({@skill Athletics}) {@dc 11} lub otwórz z sukcesem w teście Zręczności ({@skill Sleight of Hand}) {@dc 10} za pomocą narzędzi złodziei. Wewnątrz znajduje się niewielki portret ludzkiej kobiety, obok którego widnieje napis: \"Moja najdroższa Chanelle\"."
+                      "entry": "Na jednej z półek z książkami stoi złoty medalion w kształcie serca. Medalion jest zamknięty, ale można go pomyślnie otworzyć test Siły ({@skill Athletics}) {@dc 11} lub otwórz udanym testem Zręczności ({@skill Sleight of Hand}) {@dc 10} za pomocą narzędzi złodziei. Wewnątrz znajduje się niewielki portret ludzkiej kobiety, obok którego widnieje napis: \"Moja najdroższa Chanelle\"."
                     },
                     {
                       "type": "item",
@@ -7576,7 +7576,7 @@
               "name": "Skarb",
               "id": "01e",
               "entries": [
-                "Pomiędzy półkami na książki leży pięć kadzidełek (o wartości 10 sztuk każdy) i {@item component pouch|PHB}. Postać, która sprawdza obszar i zdaje test Inteligencji ({@skill Investigation}) {@dc 15} również znajduje ukrytą przegródkę w jednej z książek na półce. Wewnątrz znajduje się A {@item Spell Scroll} z {@spell Protection from Evil and Good}."
+                "Pomiędzy półkami na książki leży pięć kadzidełek (o wartości 10 sztuk złota każdy) i {@item component pouch|PHB}. Postać, która sprawdza obszar i zdaje test Inteligencji ({@skill Investigation}) {@dc 15} również znajduje ukrytą przegródkę w jednej z książek na półce. Wewnątrz znajduje się A {@item Spell Scroll} z {@spell Protection from Evil and Good}."
               ]
             }
           ]
@@ -7701,7 +7701,7 @@
               "name": "Świątynia Oghmy",
               "id": "02c",
               "entries": [
-                "Postać, która zbada kapliczkę i wykona udany test Inteligencji ({@skill Religion}) {@dc 10} rozpoznaje wizerunek w świątyni jako święty symbol Oghmy, boga wiedzy i patrona bardów i czarodziejów. Jeśli test zakończy się sukcesem na poziomie 3 lub więcej, postać przeczuwa, że ponowne poświęcenie świątyni Oghmie może pomóc w walce z zombie w okolicy.",
+                "Postać, która zbada kapliczkę i wykona udany test Inteligencji ({@skill Religion}) {@dc 10} rozpoznaje wizerunek w świątyni jako święty symbol Oghmy, boga wiedzy i patrona bardów i czarodziejów. Jeśli test zakończy się sukcesem o 3 lub więcej, postać przeczuwa, że ponowne poświęcenie świątyni Oghmie może pomóc w walce z zombie w okolicy.",
                 "Aby ponownie poświęcić świątynię, istota musi najpierw wykonać akcję oczyszczenia jej. Po oczyszczeniu brudu istota może wykonać jedną z poniższych akcji:",
                 {
                   "type": "list",
@@ -7766,7 +7766,7 @@
               "name": "Bycie podstępnym",
               "id": "033",
               "entries": [
-                "Aby przejść przez te pomieszczenia bez budzenia kultystów, istota musi wykonać udany test Zręczności ({@skill Stealth}) {@dc 14}. W przypadku nieudanej kontroli {@dice 1d4} kultystów się obudziło.",
+                "Aby przejść przez te pomieszczenia bez budzenia kultystów, istota musi wykonać udany test Zręczności ({@skill Stealth}) {@dc 14}. W przypadku nieudanego testu {@dice 1d4} kultystów się obudziło.",
                 "Kultyści Przebudzenia są wrogo nastawieni, ale łatwo ich zastraszyć. Postać może wykorzystać akcję, aby wykonać: test Charyzmy ({@skill Intimidation}) {@dc 12}. Po pomyślnym teście wszyscy przebudzeni kultyści, którzy widzą lub słyszą postać, poddają się."
               ]
             },
@@ -7804,7 +7804,7 @@
               "name": "Skarb",
               "id": "035",
               "entries": [
-                "Postać, która przeszukuje te pokoje i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 12} podczas sprawdzania znajdują się dwie szare szaty kultystów i trzy jaskrawe pierścienie wysadzane klejnotami, warte 10 sz każdy. Jeśli test zakończy się sukcesem i wyniesie 3 lub więcej, postać również znajdzie {@item Hat of Disguise} schowany pod jednym z nieużywanych łóżeczek."
+                "Postać, która przeszukuje te pokoje i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 12} podczas sprawdzania znajdują się dwie szare szaty kultystów i trzy jaskrawe pierścienie wysadzane klejnotami, warte 10 sz każdy. Jeśli test zakończy się sukcesem o 3 lub więcej, postać również znajdzie {@item Hat of Disguise} schowany pod jednym z nieużywanych łóżeczek."
               ]
             }
           ]
@@ -7844,7 +7844,7 @@
               "id": "038",
               "entries": [
                 "Postać, która sprawdza półki i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 10} znajduje małe hebanowe pudełko. Pudełko jest zamknięte; Klucz ma Zalryr w obszarze N15. Skrzynia może zostać otwarta przez istotę, która wykona udany test Zręczności ({@skill Sleight of Hand}) {@dc 13} za pomocą narzędzi złodziei, w przeciwnym razie uda ci się je wyważyć test Siły ({@skill Athletics}) {@dc 15}.",
-                "Pudełko jest uwięzione. Istota, która otwiera pudełko w inny sposób niż za pomocą odpowiedniego klucza, musi wykonać rzut obronny na Kondycję {@dc 13}, wykonanie 7 ({@dice 2d6}) obrażenia nekrotyczne przy nieudanym zapisie lub o połowę mniejsze obrażenia przy udanym. Pułapki tej nie można wykryć ani rozbroić.",
+                "Pudełko jest uwięzione. Istota, która otwiera pudełko w inny sposób niż za pomocą odpowiedniego klucza, musi wykonać rzut obronny na Kondycję {@dc 13}, wykonanie 7 ({@dice 2d6}) obrażenia nekrotyczne przy nieudanym rzucie obronnym lub o połowę mniejsze obrażenia przy udanym. Pułapki tej nie można wykryć ani rozbroić.",
                 "W pudełku są dwa {@item Potion of Greater Healing||Mikstury Większego Leczenia}."
               ]
             }
@@ -7936,7 +7936,7 @@
         "Woda wypełniająca ten tunel ma głębokość 3 stóp; bez użycia łodzi lub innego pojazdu wodnego, woda liczy się jako {@book difficult terrain|PHB|8|Trudny teren} dla średnich i większych stworzeń, którym brakuje prędkości pływania, podczas gdy małe i mniejsze stworzenia muszą pływać, aby przepłynąć tunel.",
         {
           "type": "entries",
-          "name": "Dziwak Wody",
+          "name": "Wodne Dziwo",
           "id": "016",
           "entries": [
             "Neutralne zło {@creature water weird} czai się tutaj. Próbuje zaatakować i zabić każde stworzenie, które wejdzie do tunelu.",
@@ -7947,7 +7947,7 @@
     },
     "0:016": {
       "type": "entries",
-      "name": "Dziwak Wody",
+      "name": "Wodne Dziwo",
       "id": "016",
       "entries": [
         "Neutralne zło {@creature water weird} czai się tutaj. Próbuje zaatakować i zabić każde stworzenie, które wejdzie do tunelu.",
@@ -8071,7 +8071,7 @@
                 {
                   "type": "item",
                   "name": "Złoty medalion",
-                  "entry": "Na jednej z półek z książkami stoi złoty medalion w kształcie serca. Medalion jest zamknięty, ale można go pomyślnie otworzyć test Siły ({@skill Athletics}) {@dc 11} lub otwórz z sukcesem w teście Zręczności ({@skill Sleight of Hand}) {@dc 10} za pomocą narzędzi złodziei. Wewnątrz znajduje się niewielki portret ludzkiej kobiety, obok którego widnieje napis: \"Moja najdroższa Chanelle\"."
+                  "entry": "Na jednej z półek z książkami stoi złoty medalion w kształcie serca. Medalion jest zamknięty, ale można go pomyślnie otworzyć test Siły ({@skill Athletics}) {@dc 11} lub otwórz udanym testem Zręczności ({@skill Sleight of Hand}) {@dc 10} za pomocą narzędzi złodziei. Wewnątrz znajduje się niewielki portret ludzkiej kobiety, obok którego widnieje napis: \"Moja najdroższa Chanelle\"."
                 },
                 {
                   "type": "item",
@@ -8087,7 +8087,7 @@
           "name": "Skarb",
           "id": "01e",
           "entries": [
-            "Pomiędzy półkami na książki leży pięć kadzidełek (o wartości 10 sztuk każdy) i {@item component pouch|PHB}. Postać, która sprawdza obszar i zdaje test Inteligencji ({@skill Investigation}) {@dc 15} również znajduje ukrytą przegródkę w jednej z książek na półce. Wewnątrz znajduje się A {@item Spell Scroll} z {@spell Protection from Evil and Good}."
+            "Pomiędzy półkami na książki leży pięć kadzidełek (o wartości 10 sztuk złota każdy) i {@item component pouch|PHB}. Postać, która sprawdza obszar i zdaje test Inteligencji ({@skill Investigation}) {@dc 15} również znajduje ukrytą przegródkę w jednej z książek na półce. Wewnątrz znajduje się A {@item Spell Scroll} z {@spell Protection from Evil and Good}."
           ]
         }
       ]
@@ -8105,7 +8105,7 @@
             {
               "type": "item",
               "name": "Złoty medalion",
-              "entry": "Na jednej z półek z książkami stoi złoty medalion w kształcie serca. Medalion jest zamknięty, ale można go pomyślnie otworzyć test Siły ({@skill Athletics}) {@dc 11} lub otwórz z sukcesem w teście Zręczności ({@skill Sleight of Hand}) {@dc 10} za pomocą narzędzi złodziei. Wewnątrz znajduje się niewielki portret ludzkiej kobiety, obok którego widnieje napis: \"Moja najdroższa Chanelle\"."
+              "entry": "Na jednej z półek z książkami stoi złoty medalion w kształcie serca. Medalion jest zamknięty, ale można go pomyślnie otworzyć test Siły ({@skill Athletics}) {@dc 11} lub otwórz udanym testem Zręczności ({@skill Sleight of Hand}) {@dc 10} za pomocą narzędzi złodziei. Wewnątrz znajduje się niewielki portret ludzkiej kobiety, obok którego widnieje napis: \"Moja najdroższa Chanelle\"."
             },
             {
               "type": "item",
@@ -8121,7 +8121,7 @@
       "name": "Skarb",
       "id": "01e",
       "entries": [
-        "Pomiędzy półkami na książki leży pięć kadzidełek (o wartości 10 sztuk każdy) i {@item component pouch|PHB}. Postać, która sprawdza obszar i zdaje test Inteligencji ({@skill Investigation}) {@dc 15} również znajduje ukrytą przegródkę w jednej z książek na półce. Wewnątrz znajduje się A {@item Spell Scroll} z {@spell Protection from Evil and Good}."
+        "Pomiędzy półkami na książki leży pięć kadzidełek (o wartości 10 sztuk złota każdy) i {@item component pouch|PHB}. Postać, która sprawdza obszar i zdaje test Inteligencji ({@skill Investigation}) {@dc 15} również znajduje ukrytą przegródkę w jednej z książek na półce. Wewnątrz znajduje się A {@item Spell Scroll} z {@spell Protection from Evil and Good}."
       ]
     },
     "0:01f": {
@@ -8292,7 +8292,7 @@
           "name": "Świątynia Oghmy",
           "id": "02c",
           "entries": [
-            "Postać, która zbada kapliczkę i wykona udany test Inteligencji ({@skill Religion}) {@dc 10} rozpoznaje wizerunek w świątyni jako święty symbol Oghmy, boga wiedzy i patrona bardów i czarodziejów. Jeśli test zakończy się sukcesem na poziomie 3 lub więcej, postać przeczuwa, że ponowne poświęcenie świątyni Oghmie może pomóc w walce z zombie w okolicy.",
+            "Postać, która zbada kapliczkę i wykona udany test Inteligencji ({@skill Religion}) {@dc 10} rozpoznaje wizerunek w świątyni jako święty symbol Oghmy, boga wiedzy i patrona bardów i czarodziejów. Jeśli test zakończy się sukcesem o 3 lub więcej, postać przeczuwa, że ponowne poświęcenie świątyni Oghmie może pomóc w walce z zombie w okolicy.",
             "Aby ponownie poświęcić świątynię, istota musi najpierw wykonać akcję oczyszczenia jej. Po oczyszczeniu brudu istota może wykonać jedną z poniższych akcji:",
             {
               "type": "list",
@@ -8311,7 +8311,7 @@
       "name": "Świątynia Oghmy",
       "id": "02c",
       "entries": [
-        "Postać, która zbada kapliczkę i wykona udany test Inteligencji ({@skill Religion}) {@dc 10} rozpoznaje wizerunek w świątyni jako święty symbol Oghmy, boga wiedzy i patrona bardów i czarodziejów. Jeśli test zakończy się sukcesem na poziomie 3 lub więcej, postać przeczuwa, że ponowne poświęcenie świątyni Oghmie może pomóc w walce z zombie w okolicy.",
+        "Postać, która zbada kapliczkę i wykona udany test Inteligencji ({@skill Religion}) {@dc 10} rozpoznaje wizerunek w świątyni jako święty symbol Oghmy, boga wiedzy i patrona bardów i czarodziejów. Jeśli test zakończy się sukcesem o 3 lub więcej, postać przeczuwa, że ponowne poświęcenie świątyni Oghmie może pomóc w walce z zombie w okolicy.",
         "Aby ponownie poświęcić świątynię, istota musi najpierw wykonać akcję oczyszczenia jej. Po oczyszczeniu brudu istota może wykonać jedną z poniższych akcji:",
         {
           "type": "list",
@@ -8374,7 +8374,7 @@
           "name": "Bycie podstępnym",
           "id": "033",
           "entries": [
-            "Aby przejść przez te pomieszczenia bez budzenia kultystów, istota musi wykonać udany test Zręczności ({@skill Stealth}) {@dc 14}. W przypadku nieudanej kontroli {@dice 1d4} kultystów się obudziło.",
+            "Aby przejść przez te pomieszczenia bez budzenia kultystów, istota musi wykonać udany test Zręczności ({@skill Stealth}) {@dc 14}. W przypadku nieudanego testu {@dice 1d4} kultystów się obudziło.",
             "Kultyści Przebudzenia są wrogo nastawieni, ale łatwo ich zastraszyć. Postać może wykorzystać akcję, aby wykonać: test Charyzmy ({@skill Intimidation}) {@dc 12}. Po pomyślnym teście wszyscy przebudzeni kultyści, którzy widzą lub słyszą postać, poddają się."
           ]
         },
@@ -8412,7 +8412,7 @@
           "name": "Skarb",
           "id": "035",
           "entries": [
-            "Postać, która przeszukuje te pokoje i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 12} podczas sprawdzania znajdują się dwie szare szaty kultystów i trzy jaskrawe pierścienie wysadzane klejnotami, warte 10 sz każdy. Jeśli test zakończy się sukcesem i wyniesie 3 lub więcej, postać również znajdzie {@item Hat of Disguise} schowany pod jednym z nieużywanych łóżeczek."
+            "Postać, która przeszukuje te pokoje i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 12} podczas sprawdzania znajdują się dwie szare szaty kultystów i trzy jaskrawe pierścienie wysadzane klejnotami, warte 10 sz każdy. Jeśli test zakończy się sukcesem o 3 lub więcej, postać również znajdzie {@item Hat of Disguise} schowany pod jednym z nieużywanych łóżeczek."
           ]
         }
       ]
@@ -8422,7 +8422,7 @@
       "name": "Bycie podstępnym",
       "id": "033",
       "entries": [
-        "Aby przejść przez te pomieszczenia bez budzenia kultystów, istota musi wykonać udany test Zręczności ({@skill Stealth}) {@dc 14}. W przypadku nieudanej kontroli {@dice 1d4} kultystów się obudziło.",
+        "Aby przejść przez te pomieszczenia bez budzenia kultystów, istota musi wykonać udany test Zręczności ({@skill Stealth}) {@dc 14}. W przypadku nieudanego testu {@dice 1d4} kultystów się obudziło.",
         "Kultyści Przebudzenia są wrogo nastawieni, ale łatwo ich zastraszyć. Postać może wykorzystać akcję, aby wykonać: test Charyzmy ({@skill Intimidation}) {@dc 12}. Po pomyślnym teście wszyscy przebudzeni kultyści, którzy widzą lub słyszą postać, poddają się."
       ]
     },
@@ -8460,7 +8460,7 @@
       "name": "Skarb",
       "id": "035",
       "entries": [
-        "Postać, która przeszukuje te pokoje i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 12} podczas sprawdzania znajdują się dwie szare szaty kultystów i trzy jaskrawe pierścienie wysadzane klejnotami, warte 10 sz każdy. Jeśli test zakończy się sukcesem i wyniesie 3 lub więcej, postać również znajdzie {@item Hat of Disguise} schowany pod jednym z nieużywanych łóżeczek."
+        "Postać, która przeszukuje te pokoje i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 12} podczas sprawdzania znajdują się dwie szare szaty kultystów i trzy jaskrawe pierścienie wysadzane klejnotami, warte 10 sz każdy. Jeśli test zakończy się sukcesem o 3 lub więcej, postać również znajdzie {@item Hat of Disguise} schowany pod jednym z nieużywanych łóżeczek."
       ]
     },
     "0:036": {
@@ -8498,7 +8498,7 @@
           "id": "038",
           "entries": [
             "Postać, która sprawdza półki i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 10} znajduje małe hebanowe pudełko. Pudełko jest zamknięte; Klucz ma Zalryr w obszarze N15. Skrzynia może zostać otwarta przez istotę, która wykona udany test Zręczności ({@skill Sleight of Hand}) {@dc 13} za pomocą narzędzi złodziei, w przeciwnym razie uda ci się je wyważyć test Siły ({@skill Athletics}) {@dc 15}.",
-            "Pudełko jest uwięzione. Istota, która otwiera pudełko w inny sposób niż za pomocą odpowiedniego klucza, musi wykonać rzut obronny na Kondycję {@dc 13}, wykonanie 7 ({@dice 2d6}) obrażenia nekrotyczne przy nieudanym zapisie lub o połowę mniejsze obrażenia przy udanym. Pułapki tej nie można wykryć ani rozbroić.",
+            "Pudełko jest uwięzione. Istota, która otwiera pudełko w inny sposób niż za pomocą odpowiedniego klucza, musi wykonać rzut obronny na Kondycję {@dc 13}, wykonanie 7 ({@dice 2d6}) obrażenia nekrotyczne przy nieudanym rzucie obronnym lub o połowę mniejsze obrażenia przy udanym. Pułapki tej nie można wykryć ani rozbroić.",
             "W pudełku są dwa {@item Potion of Greater Healing||Mikstury Większego Leczenia}."
           ]
         }
@@ -8510,7 +8510,7 @@
       "id": "038",
       "entries": [
         "Postać, która sprawdza półki i odnosi sukcesy w teście Inteligencji ({@skill Investigation}) {@dc 10} znajduje małe hebanowe pudełko. Pudełko jest zamknięte; Klucz ma Zalryr w obszarze N15. Skrzynia może zostać otwarta przez istotę, która wykona udany test Zręczności ({@skill Sleight of Hand}) {@dc 13} za pomocą narzędzi złodziei, w przeciwnym razie uda ci się je wyważyć test Siły ({@skill Athletics}) {@dc 15}.",
-        "Pudełko jest uwięzione. Istota, która otwiera pudełko w inny sposób niż za pomocą odpowiedniego klucza, musi wykonać rzut obronny na Kondycję {@dc 13}, wykonanie 7 ({@dice 2d6}) obrażenia nekrotyczne przy nieudanym zapisie lub o połowę mniejsze obrażenia przy udanym. Pułapki tej nie można wykryć ani rozbroić.",
+        "Pudełko jest uwięzione. Istota, która otwiera pudełko w inny sposób niż za pomocą odpowiedniego klucza, musi wykonać rzut obronny na Kondycję {@dc 13}, wykonanie 7 ({@dice 2d6}) obrażenia nekrotyczne przy nieudanym rzucie obronnym lub o połowę mniejsze obrażenia przy udanym. Pułapki tej nie można wykryć ani rozbroić.",
         "W pudełku są dwa {@item Potion of Greater Healing||Mikstury Większego Leczenia}."
       ]
     },

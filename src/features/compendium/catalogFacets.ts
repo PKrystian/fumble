@@ -5,7 +5,20 @@ import type { CompendiumEntryBase } from '@/data/compendium/types';
 import type { Locale } from '@/i18n/locales';
 import { translate } from '@/i18n/translate';
 import { DAMAGE_TYPES } from '@/features/dice/damage';
+import { diceText } from '@/features/dice/diceText';
 import type { CategoryFilter, CompendiumCategory } from './categories';
+import {
+  actionTimeRank,
+  actionTimeValues,
+  ALIGNMENT_VALUES,
+  alignmentValues,
+  capitalizedLabel,
+  featFacet,
+  masteryFacet,
+  skillFacet,
+  toolFacet,
+  type NamedFacet,
+} from './facetValues';
 import { canonicalItemRarity } from './filterValues';
 
 const SIZES = ['Tiny', 'Small', 'Medium', 'Large', 'Huge', 'Gargantuan', 'Varies'];
@@ -42,6 +55,8 @@ const CONDITIONS = [
   'stunned',
   'unconscious',
 ];
+const COMPONENTS = ['V', 'S', 'M'];
+const SPACES = ['Cramped', 'Roomy', 'Vast'];
 const RARITIES = [
   'Common',
   'Uncommon',
@@ -116,16 +131,23 @@ function rarityValues(value: string): string[] {
   return found.length ? found : [value];
 }
 
+const canonicalNames = new Map<string, Map<string, string>>();
+
 function canonical(value: string, values: readonly string[], field: string): string {
-  const key = normalizeSearchText(value);
-  return (
-    values.find(
-      (option) =>
-        normalizeSearchText(option) === key ||
-        normalizeSearchText(localizeCompendiumValue(option, 'pl', field) ?? option) ===
-          key,
-    ) ?? value.trim()
-  );
+  let known = canonicalNames.get(field);
+  if (!known) {
+    known = new Map(
+      [...values]
+        .reverse()
+        .flatMap((option) =>
+          [localizeCompendiumValue(option, 'pl', field) ?? option, option].map(
+            (name) => [normalizeSearchText(name), option] as const,
+          ),
+        ),
+    );
+    canonicalNames.set(field, known);
+  }
+  return known.get(normalizeSearchText(value)) ?? value.trim();
 }
 
 export function canonicalSize(value: string): string {
@@ -133,6 +155,11 @@ export function canonicalSize(value: string): string {
 }
 export function canonicalCreatureType(value: string): string {
   return canonical(value, CREATURE_TYPES, 'creatureType');
+}
+
+function knownCreatureType(value: string): string {
+  const type = canonicalCreatureType(value);
+  return !type || CREATURE_TYPES.includes(type) ? type : 'Other';
 }
 
 export function sizeValues(value: string): string[] {
@@ -146,39 +173,72 @@ export function sizeValues(value: string): string[] {
   ];
 }
 
-export function damageValues(value: string): string[] {
-  const text = normalizeSearchText(value);
-  return DAMAGE_TYPES.filter((type) =>
-    [type, translate('pl', `dice.damageTypes.${type}`)].some((alias) =>
-      new RegExp(`\\b${normalizeSearchText(alias)}\\b`, 'i').test(text),
-    ),
-  );
+function remembered(read: (value: string) => string[]): (value: string) => string[] {
+  const known = new Map<string, string[]>();
+  return (value) => {
+    const values = known.get(value) ?? read(value);
+    known.set(value, values);
+    return values;
+  };
 }
 
-export function conditionValues(value: string): string[] {
-  const text = normalizeSearchText(value);
-  return CONDITIONS.filter((condition) =>
-    [
-      condition,
-      localizeCompendiumValue(condition, 'pl', 'conditionImmunities') ?? condition,
-    ].some((alias) => new RegExp(`\\b${normalizeSearchText(alias)}\\b`, 'i').test(text)),
+function wordPattern(names: readonly string[], flags = ''): RegExp {
+  const aliases = names.map((name) =>
+    normalizeSearchText(name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
   );
+  return new RegExp(`\\b(?:${aliases.join('|')})\\b`, flags);
 }
 
-export function languageValues(value: string): string[] {
+function namedValues<T extends string>(
+  values: readonly T[],
+  polish: (value: T) => string,
+): (value: string) => string[] {
+  let dictionary = '';
+  let find: (value: string) => string[];
+  return (value) => {
+    const current = polish(values[0]!);
+    if (dictionary !== current) {
+      dictionary = current;
+      const patterns = values.map(
+        (name) => [name, wordPattern([name, polish(name)])] as const,
+      );
+      find = remembered((text) => {
+        const plain = normalizeSearchText(text);
+        return patterns
+          .filter(([, pattern]) => pattern.test(plain))
+          .map(([name]) => name);
+      });
+    }
+    return find(value);
+  };
+}
+
+export const damageValues = namedValues(DAMAGE_TYPES, (type) =>
+  translate('pl', `dice.damageTypes.${type}`),
+);
+
+export const conditionValues = namedValues(
+  CONDITIONS,
+  (condition) =>
+    localizeCompendiumValue(condition, 'pl', 'conditionImmunities') ?? condition,
+);
+
+const languagePatterns = languageNames.map(
+  (name) => [name, wordPattern([name], 'g')] as const,
+);
+
+export const languageValues = remembered((value) => {
   let text = normalizeSearchText(value);
   const found: string[] = [];
   if (/\b(?:all|any)\b.*\blanguages?\b/.test(text)) found.push('Any');
-  for (const name of languageNames) {
-    const alias = normalizeSearchText(name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const pattern = new RegExp(`\\b${alias}\\b`, 'g');
-    if (pattern.test(text)) {
-      found.push(name);
-      text = text.replace(pattern, ' ');
-    }
+  for (const [name, pattern] of languagePatterns) {
+    const rest = text.replace(pattern, ' ');
+    if (rest === text) continue;
+    found.push(name);
+    text = rest;
   }
   return found;
-}
+});
 
 export function numericValue(
   value: string,
@@ -250,6 +310,25 @@ function simpleFilter(id: string, key = id, split = false, field = key): Categor
     },
     labelFor: (value, locale = 'en') =>
       localizeCompendiumValue(value, locale, field) ?? value,
+  };
+}
+
+function namedFilter(id: string, facet: NamedFacet): CategoryFilter {
+  return {
+    id,
+    label: `compendium.filters.labels.${id}`,
+    valuesFor: (item) => {
+      const value = sourceRecord(item)[id];
+      const parts = Array.isArray(value) ? value : [value];
+      return [
+        ...new Set(
+          parts.flatMap((part) =>
+            typeof part === 'string' ? facet.valuesFor(part) : [],
+          ),
+        ),
+      ];
+    },
+    labelFor: (value, locale = 'en') => facet.labelFor(value, locale),
   };
 }
 
@@ -334,7 +413,28 @@ export function configureCatalog(category: CompendiumCategory): void {
       filter.id === 'creatureType' ||
       (category.id === 'bestiary' && filter.id === 'type')
     )
-      return { ...filter, normalizeValue: canonicalCreatureType };
+      return {
+        ...filter,
+        normalizeValue: knownCreatureType,
+        labelFor: (value: string, locale: Locale = 'en') =>
+          value === 'Other'
+            ? translate(locale, 'compendium.catalog.otherType')
+            : (localizeCompendiumValue(value, locale, 'creatureType') ?? value),
+      };
+    if (category.id === 'bestiary' && filter.id === 'cr')
+      return {
+        ...filter,
+        normalizeValue: (value: string) => (value === 'Unknown' ? '-' : value),
+        labelFor: (value: string, locale: Locale = 'en') =>
+          value === '-' ? translate(locale, 'compendium.catalog.noCr') : value,
+      };
+    if (category.id === 'bestiary' && filter.id === 'alignment')
+      return {
+        ...filter,
+        valuesFor: (item: CompendiumEntryBase) =>
+          alignmentValues(stringValue(item, 'alignment')),
+        sortKey: (value: string) => ALIGNMENT_VALUES.indexOf(value),
+      };
     if (filter.id === 'rarity')
       return {
         ...filter,
@@ -359,7 +459,7 @@ export function configureCatalog(category: CompendiumCategory): void {
         valuesFor: (item: CompendiumEntryBase) =>
           conditionValues(stringValue(item, filter.id)),
         labelFor: (value: string, locale: Locale = 'en') =>
-          localizeCompendiumValue(value, locale, 'conditionImmunities') ?? value,
+          capitalizedLabel(value, locale, 'conditionImmunities'),
       };
     if (category.id === 'bestiary' && filter.id === 'languages')
       return {
@@ -399,12 +499,23 @@ export function configureCatalog(category: CompendiumCategory): void {
     });
   if (category.id === 'species') extraSorts.push(numberSort('speed', 'walkSpeed'));
   if (category.id === 'classes')
-    extras.push(simpleFilter('hitDie'), abilityFilter('primaryAbility'));
+    extras.push(
+      {
+        ...simpleFilter('hitDie'),
+        valuesFor: (item) => {
+          const die = stringValue(item, 'hitDie');
+          return /^d\d+$/.test(die) ? [die] : [];
+        },
+        labelFor: (value, locale = 'en') => diceText(value, locale),
+        sortKey: (value) => Number(value.slice(1)),
+      },
+      abilityFilter('primaryAbility'),
+    );
   if (category.id === 'backgrounds')
     extras.push(
-      simpleFilter('skills', 'skills', true),
-      simpleFilter('tools', 'tools', true),
-      simpleFilter('feat'),
+      namedFilter('skills', skillFacet),
+      namedFilter('tools', toolFacet),
+      namedFilter('feat', featFacet),
       abilityFilter('abilityScores'),
     );
   if (['feats', 'optionalfeatures', 'facilities'].includes(category.id))
@@ -458,7 +569,10 @@ export function configureCatalog(category: CompendiumCategory): void {
           stringValue(item, 'components')
             .split(/,\s*/)
             .map((value) => value[0]!)
-            .filter((value) => ['V', 'S', 'M'].includes(value)),
+            .filter((value) => COMPONENTS.includes(value)),
+        labelFor: (value, locale = 'en') =>
+          translatedLabel(locale, 'compendium.catalog.components', value),
+        sortKey: (value) => COMPONENTS.indexOf(value),
       },
     );
     extraSorts.push(
@@ -468,7 +582,11 @@ export function configureCatalog(category: CompendiumCategory): void {
     );
   }
   if (['items', 'firearms'].includes(category.id)) {
-    extras.push(simpleFilter('mastery'), simpleFilter('weaponCategory'));
+    extras.push(namedFilter('mastery', masteryFacet), {
+      ...simpleFilter('weaponCategory'),
+      labelFor: (value, locale = 'en') =>
+        capitalizedLabel(value, locale, 'weaponCategory'),
+    });
     extraSorts.push(
       numberSort('value', 'value', 'money'),
       numberSort('weight', 'weight', 'weight'),
@@ -490,15 +608,22 @@ export function configureCatalog(category: CompendiumCategory): void {
     extraSorts.push(numberSort('hp', 'hp'), numberSort('ac', 'ac'));
   }
   if (category.id === 'actions')
-    extras.push(simpleFilter('time', 'time', false, 'actionTime'));
+    extras.push({
+      ...simpleFilter('time', 'time', false, 'actionTime'),
+      valuesFor: (item) => actionTimeValues(stringValue(item, 'time')),
+      sortKey: actionTimeRank,
+    });
   if (category.id === 'deities')
     extras.push(simpleFilter('domains', 'domains', true), simpleFilter('alignment'));
   if (category.id === 'languages')
     extras.push(simpleFilter('script', 'script', false, 'languageScript'));
   if (category.id === 'facilities') {
     extras.push(
-      simpleFilter('level'),
-      simpleFilter('space'),
+      { ...simpleFilter('level'), sortKey: Number },
+      {
+        ...simpleFilter('space', 'space', true),
+        sortKey: (value) => SPACES.indexOf(value),
+      },
       simpleFilter('orders', 'orders', true),
     );
     extraSorts.push(numberSort('level', 'level'));
@@ -519,7 +644,7 @@ export function configureCatalog(category: CompendiumCategory): void {
     extraSorts.push(numberSort('ac', 'ac'), numberSort('hp', 'hp'));
   }
   if (category.id === 'vehicles') {
-    extras.push(simpleFilter('terrain'));
+    extras.push(simpleFilter('terrain', 'terrain', true));
     extraSorts.push(numberSort('cost', 'cost', 'money'), numberSort('pace', 'pace'));
   }
   if (category.id === 'decks') extraSorts.push(numberSort('cardCount', 'cardCount'));

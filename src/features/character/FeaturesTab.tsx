@@ -188,7 +188,7 @@ export function FeaturesTab({ character, update }: SectionProps) {
               className="group rounded-lg border border-ink-700 bg-ink-950/40"
             >
               <summary className="flex min-h-10 cursor-pointer flex-wrap items-center gap-2 px-3 py-2 text-sm">
-                <span className="min-w-0 flex-1 font-semibold text-ink-50 [overflow-wrap:anywhere]">
+                <span className="min-w-0 flex-[1_1_9rem] font-semibold text-ink-50 [overflow-wrap:anywhere]">
                   {feature.name}
                 </span>
                 <span className="badge">{feature.source}</span>
@@ -198,7 +198,7 @@ export function FeaturesTab({ character, update }: SectionProps) {
                   {feature.notes || t('character.sheet.featuresTab.noDescription')}
                 </p>
                 <Button size="sm" className="self-start" onClick={() => copy(feature)}>
-                  <Copy size={14} aria-hidden="true" />
+                  <Copy size={16} aria-hidden="true" />
                   {t('character.sheet.featuresTab.copy')}
                 </Button>
               </div>

@@ -203,7 +203,7 @@ describe('plans list', () => {
     fireEvent.click(screen.getByRole('button', { name: 'New plan' }));
     fireEvent.click(screen.getByRole('button', { name: 'Create plan' }));
     expect(screen.getByTestId('location')).toHaveTextContent(/^\/plans$/);
-    fireEvent.click(screen.getByRole('button', { name: /^Blade/ }));
+    fireEvent.click(screen.getByRole('link', { name: /^Blade/ }));
     expect(screen.getByTestId('location')).toHaveTextContent('/plans/x0');
   });
 
@@ -333,7 +333,7 @@ describe('plan page', () => {
       usePlansStore.getState().replaceData({
         plans: [
           plan({
-            levels: Array.from({ length: 20 }, () => ({ classId: 'fighter', notes: '' })),
+            levels: Array.from({ length: 20 }, () => ({ classId: 'wizard', notes: '' })),
           }),
         ],
       }),

@@ -81,6 +81,8 @@ export type MonsterDraft = Record<TextField, string> & {
   homebrewId: string;
 };
 
+export const DEFAULT_SPEED = '30 ft.';
+
 export function defaultDraft(): MonsterDraft {
   return {
     name: '',
@@ -88,7 +90,7 @@ export function defaultDraft(): MonsterDraft {
     creatureType: '',
     alignment: '',
     acNote: '',
-    speed: '30 ft.',
+    speed: DEFAULT_SPEED,
     skills: '',
     vulnerabilities: '',
     resistances: '',
@@ -232,6 +234,7 @@ export interface EntryLabels {
   abilities: Record<Ability, string>;
   crDisplay: (cr: string, xp: string, pb: string) => string;
   legendaryIntro: (uses: number) => string;
+  speed: (value: string) => string;
   locale: string;
 }
 
@@ -270,7 +273,7 @@ export function toMonsterEntry(
     ac: draft.acNote.trim() ? `${draft.ac} (${draft.acNote.trim()})` : `${draft.ac}`,
     initiative: `${signed(dex)} (${10 + dex})`,
     hp: hitPoints(draft).formula,
-    speed: draft.speed.trim(),
+    speed: labels.speed(draft.speed.trim()),
     ...draft.abilities,
     saves,
     skills: draft.skills.trim(),
@@ -340,7 +343,7 @@ const POLISH_SIZES: Record<string, Size> = {
   Gigantyczny: 'Gargantuan',
 };
 
-function sizeOf(value: string | undefined): Size {
+export function sizeOf(value: string | undefined): Size {
   const first = (value ?? '').split(' ')[0]!;
   return SIZES.find((item) => item === first) ?? POLISH_SIZES[first] ?? 'Medium';
 }
@@ -384,7 +387,7 @@ export function estimateCalc(monster: MonsterEntry, base: CrSettings): CrSetting
   const hit = Math.max(0, ...numbers(text, /\{@h\}(\d+)/g));
   const damage = Math.max(0, ...numbers(text, /(\d+) \(\{@damage/g));
   const multi = actions
-    .filter((action) => /multiattack|wielokrotny atak/.test(action.name))
+    .filter((action) => /multiattack|wieloatak|wielokrotny atak/.test(action.name))
     .flatMap((action) => action.text.toLowerCase().split(/[^\p{L}]+/u))
     .map((word) => MULTIPLIERS[word] ?? 0);
   const legendary = all.find(
@@ -404,7 +407,8 @@ export function estimateCalc(monster: MonsterEntry, base: CrSettings): CrSetting
         : count(monster.resistances ?? '') >= 3
           ? 'resistant'
           : 'none',
-    flying: /fly|lat/i.test(monster.speed ?? '') && /\{@atkr? r/.test(text),
+    flying:
+      /\b(?:fly|lot|latanie)\b/i.test(monster.speed ?? '') && /\{@atkr? r/.test(text),
     magicResistance: all.some((section) =>
       /magic resistance|odporność na magię/i.test(section.name),
     ),

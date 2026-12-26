@@ -34,7 +34,7 @@
           "page": 2,
           "entries": [
             "Postacie w Dungeons & Dragons przez całe życie podejmują się zadań, heroicznych podróży i odważnych aktów odwagi, które stają się opowieściami legendarnymi - lub opowieściami o zagładzie!",
-            "Peril in Pinebrook zawiera pomocne wskazówki, sugestie i objaśnienia zasad, które pomagają nowym Mistrzom Lochów w prowadzeniu przygody. Jeśli jesteś MG, możesz poprowadzić tę przygodę tak, jak została napisana, lub możesz dodać własne fragmenty historii. Twoja wyobraźnia i wyobraźnia innych graczy sprawiają, że każda gra D&D jest wyjątkowa.",
+            "Peril in Pinebrook zawiera pomocne wskazówki, sugestie i objaśnienia zasad, które pomagają nowym Mistrzom Gry w prowadzeniu przygody. Jeśli jesteś MG, możesz poprowadzić tę przygodę tak, jak została napisana, lub możesz dodać własne fragmenty historii. Twoja wyobraźnia i wyobraźnia innych graczy sprawiają, że każda gra D&D jest wyjątkowa.",
             "Sekcja \"Przeprowadzanie przygody\" zawiera informacje, które mogą pomóc ci zdecydować, czy chcesz zostać MG. Jeśli zamiast tego wolisz grać jakąś postacią, nie czytaj \"Wprowadzenia do przygód\" ani żadnej dalszej części przygody. Jeśli to zrobisz, część przyjemności z gry może zostać ci zepsuta."
           ],
           "id": "002"
@@ -139,7 +139,7 @@
             },
             {
               "type": "entries",
-              "name": "Szkoda",
+              "name": "Obrażenia",
               "page": 3,
               "entries": [
                 "Kiedy rzut ataku trafi, zadaje obrażenia. Rzut na obrażenia pojawia się po ataku na karcie postaci. Topór Shalefire'a robi \"{@damage 1d6 + 4} obrażenia\", więc gracz rzucił jedną 6-ścienną kością ({@dice d6}) i dodaj 4 do rzutu kostką."
@@ -159,7 +159,7 @@
             },
             {
               "type": "entries",
-              "name": "Zaleta i wada",
+              "name": "Przewaga i Utrudnienie",
               "page": 3,
               "entries": [
                 "Czasami to, co dzieje się w przygodzie, ułatwia bohaterowi życie. Innym razem szanse są przeciwne bohaterom. Okoliczności te można odzwierciedlić w D&D jako \"zaletę\" lub \"utrudnienie\".",
@@ -174,7 +174,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Korzyść",
+                  "name": "Przewaga",
                   "page": 3,
                   "entries": [
                     "Jeśli Shalefire zaatakuje potwora toporem ręcznym, podczas gdy potwór jest rozproszony przez inną postać, potwór nie widzi nadchodzącego ataku. MG może zdecydować, że potwora łatwiej trafić, gdy jest rozproszony, więc Shalefire wykona rzut ataku z przewagą.",
@@ -200,7 +200,7 @@
               "name": "Punkty wytrzymałości",
               "page": 3,
               "entries": [
-                "Każde stworzenie w D&D ma określoną liczbę \"punktów wytrzymałości\". Liczba ta odzwierciedla obrażenia, jakie może przyjąć istota, zanim upadnie {@condition unconscious} lub zostaje pokonany. Kiedy postać lub stworzenie zostaje zranione w wyniku rzutu ataku lub zagrożenia w grze, ilość zadanych obrażeń jest odejmowana od punktów wytrzymałości tej postaci lub stworzenia.",
+                "Każde stworzenie w D&D ma określoną liczbę \"punktów wytrzymałości\". Liczba ta odzwierciedla obrażenia, jakie może przyjąć istota, zanim zyska stan {@condition unconscious} lub zostaje pokonany. Kiedy postać lub stworzenie zostaje zranione w wyniku rzutu ataku lub zagrożenia w grze, ilość zadanych obrażeń jest odejmowana od punktów wytrzymałości tej postaci lub stworzenia.",
                 "Jeśli stworzenie osiągnie 0 punktów wytrzymałości, zostaje pokonane. Gracze mogą zdecydować, czy oznacza to, że stworzenie jest martwe, czy też {@condition unconscious} lub jeśli uciekną.",
                 "Kiedy postać osiągnie 0 punktów wytrzymałości, tak jest {@condition unconscious}. W tej przygodzie pozostaje postać posiadająca 0 punktów wytrzymałości {@condition unconscious} dopóki nie odzyskają punktów wytrzymałości poprzez leczenie lub do końca spotkania, kiedy automatycznie odzyskają 1 punkt wytrzymałości. Przygoda szczegółowo opisuje sposoby odzyskiwania punktów wytrzymałości."
               ],
@@ -251,7 +251,7 @@
             },
             {
               "type": "entries",
-              "name": "Wskazówki dla Mistrzów Lochów",
+              "name": "Wskazówki dla Mistrzów Gry",
               "page": 4,
               "entries": [
                 "Oto kilka wskazówek dla MG, które mogą pomóc im w prowadzeniu świetnych gier:",
@@ -326,7 +326,7 @@
           "name": "Wprowadzenie do przygody",
           "page": 5,
           "entries": [
-            "{@b jeśli jesteś graczem, przestań czytać tutaj! Pozostała część tego dokumentu przeznaczona jest wyłącznie dla Mistrza Lochów.}",
+            "{@b jeśli jesteś graczem, przestań czytać tutaj! Pozostała część tego dokumentu przeznaczona jest wyłącznie dla Mistrza Gry.}",
             "W Peril in Pinebrook bohaterowie znajdują nowonarodzonego smoka i muszą zwrócić niemowlę do legowiska matki. Legowisko zostaje jednak zaatakowane przez wrogie siły. Jako MG będziesz przedstawiać wyzwania, przed którymi stają postacie, gdy zabierają małego smoka do domu.",
             {
               "type": "insetReadaloud",
@@ -567,7 +567,7 @@
                     }
                   ]
                 },
-                "Jeśli bohaterowie nie przejdą kontroli lub nie zadają właściwych pytań, możesz poprosić Kapitana Kole'a o dostarczenie informacji. Może potwierdzić, że jest to mały srebrny smok i nie pozwala, aby postacie zrobiły mu jakąkolwiek krzywdę.",
+                "Jeśli bohaterowie nie zdadzą testu lub nie zadają właściwych pytań, możesz poprosić Kapitana Kole'a o dostarczenie informacji. Może potwierdzić, że jest to mały srebrny smok i nie pozwala, aby postacie zrobiły mu jakąkolwiek krzywdę.",
                 "Gdy gracze zadają wszystkie pytania i odegrają swoje reakcje na smoka, przeczytaj co następuje:",
                 {
                   "type": "insetReadaloud",
@@ -701,7 +701,7 @@
                   "entries": [
                     "Prowadzenie ekscytującej walki w D&D przypomina ekscytującą przejażdżkę w wesołym miasteczku: gracze często chcą się bać i być podekscytowani, ale nie chcą, aby emocje te doprowadziły do pewnej śmierci postaci. Tutaj możesz uprawiać opowiadanie historii i magię matematyczną.",
                     "Możesz interweniować, jeśli wydaje się, że postacie przegrywają bitwę. Na przykład możesz dać postaciom przewagę w rzutach ataku lub dać potworom utrudnienie w rzutach ataku. Aby uzyskać szczegółowe informacje na temat zalet i wad, zobacz sekcję \"Korzystanie z reguł\" wcześniej w tym dokumencie. Taka zmiana prawdopodobieństwa może zwiększyć szanse postaci na pokonanie potworów.",
-                    "Zamiast atakować potwora jedną postać, dopóki ta nie upadnie {@condition unconscious}, niech potwór atakuje inną postać w każdej turze. Dzięki tej taktyce więcej postaci pozostaje w walce dłużej.",
+                    "Zamiast atakować potwora jedną postać, dopóki ta nie zyska stan {@condition unconscious}, niech potwór atakuje inną postać w każdej turze. Dzięki tej taktyce więcej postaci pozostaje w walce dłużej.",
                     "Można nawet powiedzieć, że mały smok wpadł i zabił potwora, ale staraj się nie korzystać zbyt często z pomocy z zewnątrz."
                   ],
                   "id": "031"
@@ -1015,7 +1015,7 @@
                   "entries": [
                     {
                       "type": "entries",
-                      "name": "Ugryźć",
+                      "name": "Ugryzienie",
                       "entries": [
                         "{@atk mw} {@hit 4} uderzyć. {@h}{@damage 1d6 + 2} obrażenia kłute."
                       ],
@@ -1043,7 +1043,7 @@
                   "name": "Wskazówka MG",
                   "page": 12,
                   "entries": [
-                    "Postać, która osiągnie 0 punktów wytrzymałości, upada {@condition unconscious} i pozostaje {@condition unconscious} dopóki nie odzyskają punktów wytrzymałości poprzez leczenie. Na koniec spotkania dowolne {@condition unconscious} Postacie graczy automatycznie odzyskują 1 punkt wytrzymałości."
+                    "Postać, która osiągnie 0 punktów wytrzymałości, zyskuje stan {@condition unconscious} i pozostaje {@condition unconscious} dopóki nie odzyskają punktów wytrzymałości poprzez leczenie. Na koniec spotkania dowolne {@condition unconscious} Postacie graczy automatycznie odzyskują 1 punkt wytrzymałości."
                   ],
                   "id": "051"
                 }
@@ -1092,7 +1092,7 @@
         },
         {
           "type": "section",
-          "name": "Wnioski",
+          "name": "Zakończenie",
           "page": 13,
           "entries": [
             "{@b Szacowany czas rozegrania tego spotkania: 10 minut}",
@@ -1370,7 +1370,7 @@
                   "darastrix"
                 ],
                 [
-                  "karzeł",
+                  "krasnolud",
                   "tundar"
                 ],
                 [
@@ -1734,7 +1734,7 @@
       "page": 2,
       "entries": [
         "Postacie w Dungeons & Dragons przez całe życie podejmują się zadań, heroicznych podróży i odważnych aktów odwagi, które stają się opowieściami legendarnymi - lub opowieściami o zagładzie!",
-        "Peril in Pinebrook zawiera pomocne wskazówki, sugestie i objaśnienia zasad, które pomagają nowym Mistrzom Lochów w prowadzeniu przygody. Jeśli jesteś MG, możesz poprowadzić tę przygodę tak, jak została napisana, lub możesz dodać własne fragmenty historii. Twoja wyobraźnia i wyobraźnia innych graczy sprawiają, że każda gra D&D jest wyjątkowa.",
+        "Peril in Pinebrook zawiera pomocne wskazówki, sugestie i objaśnienia zasad, które pomagają nowym Mistrzom Gry w prowadzeniu przygody. Jeśli jesteś MG, możesz poprowadzić tę przygodę tak, jak została napisana, lub możesz dodać własne fragmenty historii. Twoja wyobraźnia i wyobraźnia innych graczy sprawiają, że każda gra D&D jest wyjątkowa.",
         "Sekcja \"Przeprowadzanie przygody\" zawiera informacje, które mogą pomóc ci zdecydować, czy chcesz zostać MG. Jeśli zamiast tego wolisz grać jakąś postacią, nie czytaj \"Wprowadzenia do przygód\" ani żadnej dalszej części przygody. Jeśli to zrobisz, część przyjemności z gry może zostać ci zepsuta."
       ],
       "id": "002"
@@ -1858,7 +1858,7 @@
         },
         {
           "type": "entries",
-          "name": "Szkoda",
+          "name": "Obrażenia",
           "page": 3,
           "entries": [
             "Kiedy rzut ataku trafi, zadaje obrażenia. Rzut na obrażenia pojawia się po ataku na karcie postaci. Topór Shalefire'a robi \"{@damage 1d6 + 4} obrażenia\", więc gracz rzucił jedną 6-ścienną kością ({@dice d6}) i dodaj 4 do rzutu kostką."
@@ -1878,7 +1878,7 @@
         },
         {
           "type": "entries",
-          "name": "Zaleta i wada",
+          "name": "Przewaga i Utrudnienie",
           "page": 3,
           "entries": [
             "Czasami to, co dzieje się w przygodzie, ułatwia bohaterowi życie. Innym razem szanse są przeciwne bohaterom. Okoliczności te można odzwierciedlić w D&D jako \"zaletę\" lub \"utrudnienie\".",
@@ -1893,7 +1893,7 @@
             },
             {
               "type": "entries",
-              "name": "Korzyść",
+              "name": "Przewaga",
               "page": 3,
               "entries": [
                 "Jeśli Shalefire zaatakuje potwora toporem ręcznym, podczas gdy potwór jest rozproszony przez inną postać, potwór nie widzi nadchodzącego ataku. MG może zdecydować, że potwora łatwiej trafić, gdy jest rozproszony, więc Shalefire wykona rzut ataku z przewagą.",
@@ -1919,7 +1919,7 @@
           "name": "Punkty wytrzymałości",
           "page": 3,
           "entries": [
-            "Każde stworzenie w D&D ma określoną liczbę \"punktów wytrzymałości\". Liczba ta odzwierciedla obrażenia, jakie może przyjąć istota, zanim upadnie {@condition unconscious} lub zostaje pokonany. Kiedy postać lub stworzenie zostaje zranione w wyniku rzutu ataku lub zagrożenia w grze, ilość zadanych obrażeń jest odejmowana od punktów wytrzymałości tej postaci lub stworzenia.",
+            "Każde stworzenie w D&D ma określoną liczbę \"punktów wytrzymałości\". Liczba ta odzwierciedla obrażenia, jakie może przyjąć istota, zanim zyska stan {@condition unconscious} lub zostaje pokonany. Kiedy postać lub stworzenie zostaje zranione w wyniku rzutu ataku lub zagrożenia w grze, ilość zadanych obrażeń jest odejmowana od punktów wytrzymałości tej postaci lub stworzenia.",
             "Jeśli stworzenie osiągnie 0 punktów wytrzymałości, zostaje pokonane. Gracze mogą zdecydować, czy oznacza to, że stworzenie jest martwe, czy też {@condition unconscious} lub jeśli uciekną.",
             "Kiedy postać osiągnie 0 punktów wytrzymałości, tak jest {@condition unconscious}. W tej przygodzie pozostaje postać posiadająca 0 punktów wytrzymałości {@condition unconscious} dopóki nie odzyskają punktów wytrzymałości poprzez leczenie lub do końca spotkania, kiedy automatycznie odzyskają 1 punkt wytrzymałości. Przygoda szczegółowo opisuje sposoby odzyskiwania punktów wytrzymałości."
           ],
@@ -1961,7 +1961,7 @@
     },
     "0:00b": {
       "type": "entries",
-      "name": "Szkoda",
+      "name": "Obrażenia",
       "page": 3,
       "entries": [
         "Kiedy rzut ataku trafi, zadaje obrażenia. Rzut na obrażenia pojawia się po ataku na karcie postaci. Topór Shalefire'a robi \"{@damage 1d6 + 4} obrażenia\", więc gracz rzucił jedną 6-ścienną kością ({@dice d6}) i dodaj 4 do rzutu kostką."
@@ -1981,7 +1981,7 @@
     },
     "0:00d": {
       "type": "entries",
-      "name": "Zaleta i wada",
+      "name": "Przewaga i Utrudnienie",
       "page": 3,
       "entries": [
         "Czasami to, co dzieje się w przygodzie, ułatwia bohaterowi życie. Innym razem szanse są przeciwne bohaterom. Okoliczności te można odzwierciedlić w D&D jako \"zaletę\" lub \"utrudnienie\".",
@@ -1996,7 +1996,7 @@
         },
         {
           "type": "entries",
-          "name": "Korzyść",
+          "name": "Przewaga",
           "page": 3,
           "entries": [
             "Jeśli Shalefire zaatakuje potwora toporem ręcznym, podczas gdy potwór jest rozproszony przez inną postać, potwór nie widzi nadchodzącego ataku. MG może zdecydować, że potwora łatwiej trafić, gdy jest rozproszony, więc Shalefire wykona rzut ataku z przewagą.",
@@ -2019,7 +2019,7 @@
     },
     "0:00f": {
       "type": "entries",
-      "name": "Korzyść",
+      "name": "Przewaga",
       "page": 3,
       "entries": [
         "Jeśli Shalefire zaatakuje potwora toporem ręcznym, podczas gdy potwór jest rozproszony przez inną postać, potwór nie widzi nadchodzącego ataku. MG może zdecydować, że potwora łatwiej trafić, gdy jest rozproszony, więc Shalefire wykona rzut ataku z przewagą.",
@@ -2042,7 +2042,7 @@
       "name": "Punkty wytrzymałości",
       "page": 3,
       "entries": [
-        "Każde stworzenie w D&D ma określoną liczbę \"punktów wytrzymałości\". Liczba ta odzwierciedla obrażenia, jakie może przyjąć istota, zanim upadnie {@condition unconscious} lub zostaje pokonany. Kiedy postać lub stworzenie zostaje zranione w wyniku rzutu ataku lub zagrożenia w grze, ilość zadanych obrażeń jest odejmowana od punktów wytrzymałości tej postaci lub stworzenia.",
+        "Każde stworzenie w D&D ma określoną liczbę \"punktów wytrzymałości\". Liczba ta odzwierciedla obrażenia, jakie może przyjąć istota, zanim zyska stan {@condition unconscious} lub zostaje pokonany. Kiedy postać lub stworzenie zostaje zranione w wyniku rzutu ataku lub zagrożenia w grze, ilość zadanych obrażeń jest odejmowana od punktów wytrzymałości tej postaci lub stworzenia.",
         "Jeśli stworzenie osiągnie 0 punktów wytrzymałości, zostaje pokonane. Gracze mogą zdecydować, czy oznacza to, że stworzenie jest martwe, czy też {@condition unconscious} lub jeśli uciekną.",
         "Kiedy postać osiągnie 0 punktów wytrzymałości, tak jest {@condition unconscious}. W tej przygodzie pozostaje postać posiadająca 0 punktów wytrzymałości {@condition unconscious} dopóki nie odzyskają punktów wytrzymałości poprzez leczenie lub do końca spotkania, kiedy automatycznie odzyskają 1 punkt wytrzymałości. Przygoda szczegółowo opisuje sposoby odzyskiwania punktów wytrzymałości."
       ],
@@ -2090,7 +2090,7 @@
         },
         {
           "type": "entries",
-          "name": "Wskazówki dla Mistrzów Lochów",
+          "name": "Wskazówki dla Mistrzów Gry",
           "page": 4,
           "entries": [
             "Oto kilka wskazówek dla MG, które mogą pomóc im w prowadzeniu świetnych gier:",
@@ -2196,7 +2196,7 @@
     },
     "0:016": {
       "type": "entries",
-      "name": "Wskazówki dla Mistrzów Lochów",
+      "name": "Wskazówki dla Mistrzów Gry",
       "page": 4,
       "entries": [
         "Oto kilka wskazówek dla MG, które mogą pomóc im w prowadzeniu świetnych gier:",
@@ -2268,7 +2268,7 @@
       "name": "Wprowadzenie do przygody",
       "page": 5,
       "entries": [
-        "{@b jeśli jesteś graczem, przestań czytać tutaj! Pozostała część tego dokumentu przeznaczona jest wyłącznie dla Mistrza Lochów.}",
+        "{@b jeśli jesteś graczem, przestań czytać tutaj! Pozostała część tego dokumentu przeznaczona jest wyłącznie dla Mistrza Gry.}",
         "W Peril in Pinebrook bohaterowie znajdują nowonarodzonego smoka i muszą zwrócić niemowlę do legowiska matki. Legowisko zostaje jednak zaatakowane przez wrogie siły. Jako MG będziesz przedstawiać wyzwania, przed którymi stają postacie, gdy zabierają małego smoka do domu.",
         {
           "type": "insetReadaloud",
@@ -2541,7 +2541,7 @@
                 }
               ]
             },
-            "Jeśli bohaterowie nie przejdą kontroli lub nie zadają właściwych pytań, możesz poprosić Kapitana Kole'a o dostarczenie informacji. Może potwierdzić, że jest to mały srebrny smok i nie pozwala, aby postacie zrobiły mu jakąkolwiek krzywdę.",
+            "Jeśli bohaterowie nie zdadzą testu lub nie zadają właściwych pytań, możesz poprosić Kapitana Kole'a o dostarczenie informacji. Może potwierdzić, że jest to mały srebrny smok i nie pozwala, aby postacie zrobiły mu jakąkolwiek krzywdę.",
             "Gdy gracze zadają wszystkie pytania i odegrają swoje reakcje na smoka, przeczytaj co następuje:",
             {
               "type": "insetReadaloud",
@@ -2614,7 +2614,7 @@
             }
           ]
         },
-        "Jeśli bohaterowie nie przejdą kontroli lub nie zadają właściwych pytań, możesz poprosić Kapitana Kole'a o dostarczenie informacji. Może potwierdzić, że jest to mały srebrny smok i nie pozwala, aby postacie zrobiły mu jakąkolwiek krzywdę.",
+        "Jeśli bohaterowie nie zdadzą testu lub nie zadają właściwych pytań, możesz poprosić Kapitana Kole'a o dostarczenie informacji. Może potwierdzić, że jest to mały srebrny smok i nie pozwala, aby postacie zrobiły mu jakąkolwiek krzywdę.",
         "Gdy gracze zadają wszystkie pytania i odegrają swoje reakcje na smoka, przeczytaj co następuje:",
         {
           "type": "insetReadaloud",
@@ -2745,7 +2745,7 @@
               "entries": [
                 "Prowadzenie ekscytującej walki w D&D przypomina ekscytującą przejażdżkę w wesołym miasteczku: gracze często chcą się bać i być podekscytowani, ale nie chcą, aby emocje te doprowadziły do pewnej śmierci postaci. Tutaj możesz uprawiać opowiadanie historii i magię matematyczną.",
                 "Możesz interweniować, jeśli wydaje się, że postacie przegrywają bitwę. Na przykład możesz dać postaciom przewagę w rzutach ataku lub dać potworom utrudnienie w rzutach ataku. Aby uzyskać szczegółowe informacje na temat zalet i wad, zobacz sekcję \"Korzystanie z reguł\" wcześniej w tym dokumencie. Taka zmiana prawdopodobieństwa może zwiększyć szanse postaci na pokonanie potworów.",
-                "Zamiast atakować potwora jedną postać, dopóki ta nie upadnie {@condition unconscious}, niech potwór atakuje inną postać w każdej turze. Dzięki tej taktyce więcej postaci pozostaje w walce dłużej.",
+                "Zamiast atakować potwora jedną postać, dopóki ta nie zyska stan {@condition unconscious}, niech potwór atakuje inną postać w każdej turze. Dzięki tej taktyce więcej postaci pozostaje w walce dłużej.",
                 "Można nawet powiedzieć, że mały smok wpadł i zabił potwora, ale staraj się nie korzystać zbyt często z pomocy z zewnątrz."
               ],
               "id": "031"
@@ -2843,7 +2843,7 @@
           "entries": [
             "Prowadzenie ekscytującej walki w D&D przypomina ekscytującą przejażdżkę w wesołym miasteczku: gracze często chcą się bać i być podekscytowani, ale nie chcą, aby emocje te doprowadziły do pewnej śmierci postaci. Tutaj możesz uprawiać opowiadanie historii i magię matematyczną.",
             "Możesz interweniować, jeśli wydaje się, że postacie przegrywają bitwę. Na przykład możesz dać postaciom przewagę w rzutach ataku lub dać potworom utrudnienie w rzutach ataku. Aby uzyskać szczegółowe informacje na temat zalet i wad, zobacz sekcję \"Korzystanie z reguł\" wcześniej w tym dokumencie. Taka zmiana prawdopodobieństwa może zwiększyć szanse postaci na pokonanie potworów.",
-            "Zamiast atakować potwora jedną postać, dopóki ta nie upadnie {@condition unconscious}, niech potwór atakuje inną postać w każdej turze. Dzięki tej taktyce więcej postaci pozostaje w walce dłużej.",
+            "Zamiast atakować potwora jedną postać, dopóki ta nie zyska stan {@condition unconscious}, niech potwór atakuje inną postać w każdej turze. Dzięki tej taktyce więcej postaci pozostaje w walce dłużej.",
             "Można nawet powiedzieć, że mały smok wpadł i zabił potwora, ale staraj się nie korzystać zbyt często z pomocy z zewnątrz."
           ],
           "id": "031"
@@ -3537,7 +3537,7 @@
               "entries": [
                 {
                   "type": "entries",
-                  "name": "Ugryźć",
+                  "name": "Ugryzienie",
                   "entries": [
                     "{@atk mw} {@hit 4} uderzyć. {@h}{@damage 1d6 + 2} obrażenia kłute."
                   ],
@@ -3565,7 +3565,7 @@
               "name": "Wskazówka MG",
               "page": 12,
               "entries": [
-                "Postać, która osiągnie 0 punktów wytrzymałości, upada {@condition unconscious} i pozostaje {@condition unconscious} dopóki nie odzyskają punktów wytrzymałości poprzez leczenie. Na koniec spotkania dowolne {@condition unconscious} Postacie graczy automatycznie odzyskują 1 punkt wytrzymałości."
+                "Postać, która osiągnie 0 punktów wytrzymałości, zyskuje stan {@condition unconscious} i pozostaje {@condition unconscious} dopóki nie odzyskają punktów wytrzymałości poprzez leczenie. Na koniec spotkania dowolne {@condition unconscious} Postacie graczy automatycznie odzyskują 1 punkt wytrzymałości."
               ],
               "id": "051"
             }
@@ -3614,7 +3614,7 @@
     },
     "0:04f": {
       "type": "entries",
-      "name": "Ugryźć",
+      "name": "Ugryzienie",
       "entries": [
         "{@atk mw} {@hit 4} uderzyć. {@h}{@damage 1d6 + 2} obrażenia kłute."
       ],
@@ -3634,7 +3634,7 @@
           "name": "Wskazówka MG",
           "page": 12,
           "entries": [
-            "Postać, która osiągnie 0 punktów wytrzymałości, upada {@condition unconscious} i pozostaje {@condition unconscious} dopóki nie odzyskają punktów wytrzymałości poprzez leczenie. Na koniec spotkania dowolne {@condition unconscious} Postacie graczy automatycznie odzyskują 1 punkt wytrzymałości."
+            "Postać, która osiągnie 0 punktów wytrzymałości, zyskuje stan {@condition unconscious} i pozostaje {@condition unconscious} dopóki nie odzyskają punktów wytrzymałości poprzez leczenie. Na koniec spotkania dowolne {@condition unconscious} Postacie graczy automatycznie odzyskują 1 punkt wytrzymałości."
           ],
           "id": "051"
         }
@@ -3680,7 +3680,7 @@
     },
     "0:055": {
       "type": "section",
-      "name": "Wnioski",
+      "name": "Zakończenie",
       "page": 13,
       "entries": [
         "{@b Szacowany czas rozegrania tego spotkania: 10 minut}",
@@ -4060,7 +4060,7 @@
               "darastrix"
             ],
             [
-              "karzeł",
+              "krasnolud",
               "tundar"
             ],
             [

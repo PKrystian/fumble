@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { protectedStorage, readable } from '@/features/storage/keptData';
 import {
   followStoredChanges,
-  fumbleStorage,
   readLocalStorage,
   removeLocalStorage,
 } from '@/features/storage/safeStorage';
@@ -117,11 +117,11 @@ export const useCampaignStore = create<CampaignState>()(
     {
       name: CAMPAIGNS_KEY,
       version: CAMPAIGNS_VERSION,
-      storage: fumbleStorage,
+      storage: protectedStorage(CAMPAIGNS_VERSION),
       partialize: ({ profiles, activeId }) => ({ profiles, activeId }),
       merge: (persisted, current) => ({
         ...current,
-        ...(readCampaigns(persisted) ?? emptyCampaigns()),
+        ...(readable(CAMPAIGNS_KEY, persisted, readCampaigns) ?? emptyCampaigns()),
       }),
       onRehydrateStorage: () => () => queueMicrotask(migrateLegacy),
     },

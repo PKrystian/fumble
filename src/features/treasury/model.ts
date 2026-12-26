@@ -1,4 +1,6 @@
+import { trainedItem } from '@/features/character/compendiumRows';
 import { isInventoryItem } from '@/features/character/characterData';
+import { addedItem } from '@/features/character/situations';
 import {
   CURRENCY_KEYS,
   LIMITS,
@@ -118,6 +120,38 @@ export function addCoins(a: Currency, b: Currency): Currency {
   ) as unknown as Currency;
 }
 
+const COIN_VALUE: Readonly<Record<keyof Currency, number>> = {
+  pp: 1000,
+  gp: 100,
+  ep: 50,
+  sp: 10,
+  cp: 1,
+};
+
+export function coinValue(coins: Currency): number {
+  return CURRENCY_KEYS.reduce((sum, key) => sum + coins[key] * COIN_VALUE[key], 0);
+}
+
+export function payCoins(coins: Currency, price: number): Currency | null {
+  if (coinValue(coins) < price) return null;
+  const left = { ...coins };
+  let due = price;
+  for (const key of CURRENCY_KEYS) {
+    const count = Math.min(left[key], Math.floor(due / COIN_VALUE[key]));
+    left[key] -= count;
+    due -= count * COIN_VALUE[key];
+  }
+  const broken = due > 0 && CURRENCY_KEYS.findLast((key) => left[key] > 0);
+  if (!broken) return left;
+  left[broken] -= 1;
+  let change = COIN_VALUE[broken] - due;
+  for (const key of ['gp', 'sp', 'cp'] as const) {
+    left[key] += Math.floor(change / COIN_VALUE[key]);
+    change %= COIN_VALUE[key];
+  }
+  return left;
+}
+
 export function hasCoins(coins: Currency): boolean {
   return CURRENCY_KEYS.some((key) => coins[key] > 0);
 }
@@ -142,14 +176,26 @@ export function splitCoins(
   return { shares, remaining };
 }
 
+function sameItem(a: InventoryItem, b: InventoryItem): boolean {
+  return (
+    a.itemId === b.itemId &&
+    a.baseItemId === b.baseItemId &&
+    a.weapon?.damage === b.weapon?.damage &&
+    a.armorType === b.armorType &&
+    a.baseAc === b.baseAc &&
+    (a.name === b.name || !(a.name.endsWith(')') && b.name.endsWith(')')))
+  );
+}
+
 export function giveItems(
   inventory: InventoryItem[],
   items: InventoryItem[],
+  character?: Character,
 ): InventoryItem[] {
   const next = [...inventory];
   for (const item of items) {
     const index = item.itemId
-      ? next.findIndex((entry) => entry.itemId === item.itemId && !entry.containerId)
+      ? next.findIndex((entry) => sameItem(entry, item) && !entry.containerId)
       : -1;
     if (index >= 0) {
       const existing = next[index]!;
@@ -158,7 +204,11 @@ export function giveItems(
         quantity: Math.min(LIMITS.quantity.max, existing.quantity + item.quantity),
       };
     } else {
-      const copy: InventoryItem = { ...item, id: uid() };
+      const owner = character && { ...character, inventory: next };
+      const copy: InventoryItem = {
+        ...(owner ? addedItem(owner, item) : item),
+        id: uid(),
+      };
       delete copy.containerId;
       next.push(copy);
     }
@@ -172,7 +222,11 @@ export function receiveBundle(
 ): Partial<Character> {
   return {
     currency: addCoins(character.currency, bundle.coins),
-    inventory: giveItems(character.inventory, bundle.items),
+    inventory: giveItems(
+      character.inventory,
+      bundle.items.map((item) => trainedItem(item, character.weaponProficiencies)),
+      character,
+    ),
   };
 }
 

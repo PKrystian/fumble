@@ -13,6 +13,10 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { generatedItems } from '@/features/spellbook/testCatalog';
 import { useDialogStore } from '@/features/ui/confirmStore';
+import { createCharacter } from '@/features/character/model';
+import { useCharacterStore } from '@/features/character/store';
+import { emptyTreasury, TREASURY_ITEM_LIMIT } from '@/features/treasury/model';
+import { useTreasuryStore } from '@/features/treasury/store';
 import { loadFlavor, loadShopCatalog } from './catalog';
 import { ShopsPage } from './ShopsPage';
 import { useShopsStore } from './store';
@@ -146,7 +150,7 @@ describe('shops page', () => {
 
     await generate('general');
     expect(within(shop()).getByText(/General store/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: `Open ${name}` }));
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${name}`) }));
     expect(within(shop()).getByRole('heading', { level: 2 })).toHaveTextContent(name);
     fireEvent.click(screen.getByRole('button', { name: `Delete ${name}` }));
     await confirm(false);
@@ -156,6 +160,101 @@ describe('shops page', () => {
     expect(useShopsStore.getState().shops).toHaveLength(0);
     expect(screen.getByRole('status')).toHaveTextContent(`Deleted ${name}.`);
     expect(within(shop()).getByText(/General store/)).toBeInTheDocument();
+  });
+
+  it('sells goods to a character or the treasury', async () => {
+    const hero = {
+      ...createCharacter('Mira'),
+      currency: { cp: 0, sp: 0, ep: 0, gp: 60, pp: 0 },
+    };
+    useCharacterStore.setState({ characters: { [hero.id]: hero }, order: [hero.id] });
+    useTreasuryStore.getState().replace(emptyTreasury());
+    const line = (kind: 'item' | 'spell', id: string, name: string, more = {}) => ({
+      kind,
+      id,
+      name,
+      price: 2500,
+      quantity: 2,
+      ...more,
+    });
+    useShopsStore.getState().save({
+      id: 'linked',
+      name: 'Linked Curios',
+      keeper: 'Ada',
+      trait: 'kind',
+      description: '',
+      settings: {
+        kind: 'magic',
+        settlement: 'town',
+        level: 5,
+        theme: 'none',
+        prices: 'fair',
+      },
+      lines: [
+        line('item', 'longsword', 'Longsword', { group: 'magic' }),
+        line('spell', 'bless', 'Bless', {
+          group: 'magic',
+          level: 1,
+          school: 'Enchantment',
+        }),
+      ],
+      createdAt: 1,
+    });
+    mount('/dm/shops?shop=linked');
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Generate' })).toBeEnabled(),
+    );
+    const buy = (name: string) =>
+      fireEvent.click(screen.getByRole('button', { name: `Buy: ${name}` }));
+    const dialog = () => screen.getByRole('dialog');
+    const confirmButton = () => within(dialog()).getByRole('button', { name: 'Buy' });
+
+    buy('Longsword');
+    expect(within(dialog()).getByText('25 gp')).toBeInTheDocument();
+    expect(within(dialog()).getByRole('status')).toHaveTextContent('enough coins');
+    expect(confirmButton()).toBeDisabled();
+    fireEvent.change(within(dialog()).getByLabelText('Buyer'), {
+      target: { value: hero.id },
+    });
+    fireEvent.change(within(dialog()).getByLabelText('Quantity'), {
+      target: { value: '2' },
+    });
+    fireEvent.click(confirmButton());
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Bought 2 x Longsword for 50 gp: Mira.',
+    );
+    const bought = useCharacterStore.getState().characters[hero.id]!;
+    expect(bought.currency.gp).toBe(10);
+    expect(bought.inventory[0]).toMatchObject({ itemId: 'longsword', quantity: 2 });
+    expect(screen.getByRole('button', { name: 'Buy: Longsword' })).toBeDisabled();
+
+    buy('Bless');
+    expect(within(dialog()).getByLabelText('Buyer')).toHaveValue(hero.id);
+    fireEvent.change(within(dialog()).getByLabelText('Buyer'), {
+      target: { value: '' },
+    });
+    fireEvent.click(within(dialog()).getByLabelText('Take the coins from the buyer'));
+    fireEvent.click(confirmButton());
+    expect(useTreasuryStore.getState().items[0]!.item).toMatchObject({
+      name: 'Spell Scroll (Bless)',
+      itemId: 'spell-scroll-level-1',
+    });
+    expect(useShopsStore.getState().shops[0]!.lines[1]!.quantity).toBe(1);
+
+    act(() =>
+      useTreasuryStore.setState({
+        items: Array.from({ length: TREASURY_ITEM_LIMIT }, (_, index) => ({
+          ...useTreasuryStore.getState().items[0]!,
+          id: `i${index}`,
+        })),
+      }),
+    );
+    buy('Bless');
+    fireEvent.click(within(dialog()).getByLabelText('Take the coins from the buyer'));
+    fireEvent.click(confirmButton());
+    expect(within(dialog()).getByRole('alert')).toHaveTextContent('treasury is full');
+    fireEvent.click(within(dialog()).getByRole('button', { name: 'Cancel' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
   it('keeps an open shop when another is deleted and enforces the limit', async () => {
@@ -244,7 +343,7 @@ describe('shops page', () => {
     fireEvent.click(button);
     const cantrips = within(shop()).queryAllByText(/^Sztuczka/);
     expect(cantrips.length).toBeGreaterThan(0);
-    fireEvent.change(within(shop()).getByLabelText('Krąg zaklęcia'), {
+    fireEvent.change(within(shop()).getByLabelText('Poziom zaklęcia'), {
       target: { value: '0' },
     });
     expect(within(shop()).queryAllByText('-')).toHaveLength(cantrips.length);
@@ -283,7 +382,7 @@ describe('shops page', () => {
     loadShopCatalog.clear();
     mount();
     await screen.findByRole('alert');
-    fireEvent.click(screen.getByRole('button', { name: `Open ${saved.name}` }));
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${saved.name}`) }));
     expect(within(shop()).getByText(saved.lines[0]!.name)).toBeInTheDocument();
     expect(within(shop()).getByRole('option', { name: 'Wizard' })).toBeInTheDocument();
   });

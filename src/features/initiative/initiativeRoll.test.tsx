@@ -1,3 +1,4 @@
+import { characterCombatant, characterInitiativeMode } from './characterCombatant';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -11,12 +12,7 @@ import { BestiaryInitiativeAction } from './BestiaryInitiativeDialog';
 import { CombatantForm } from './CombatantForm';
 import { InitiativeRollDialog } from './InitiativeRollDialog';
 import { InitiativeTrackerPage } from './InitiativeTrackerPage';
-import {
-  characterInitiativeMode,
-  grantsInitiativeAdvantage,
-  rollInitiative,
-  signed,
-} from './initiativeRoll';
+import { grantsInitiativeAdvantage, rollInitiative, signed } from './initiativeRoll';
 import {
   INITIATIVE_KEY,
   compactCombatant,
@@ -97,12 +93,27 @@ describe('initiative rolls', () => {
         ...hero,
         features: [
           {
+            id: 'feral',
             name: 'Feral Instinct',
+            source: '',
             notes: 'You have advantage on initiative rolls.',
           },
         ],
       }),
     ).toBe('advantage');
+    const t = (key: string) => key;
+    const poisoned = characterCombatant(
+      { ...hero, conditionIds: ['poisoned'], exhaustion: 2 },
+      t,
+    );
+    expect(poisoned).toMatchObject({
+      initiativeMode: 'disadvantage',
+      initiativeBonus: -4,
+      saves: { str: -4 },
+    });
+    expect(
+      characterInitiativeMode({ ...hero, edition: '2014', conditionIds: ['invisible'] }),
+    ).toBe('normal');
   });
 
   it('stores only a real modifier and a non-normal roll mode', () => {
@@ -190,6 +201,7 @@ describe('initiative form', () => {
         initiativeBonus: 2,
         initiativeMode: 'advantage',
       }),
+      1,
     );
   });
 
@@ -232,6 +244,7 @@ describe('initiative form', () => {
     await user.click(screen.getByRole('button', { name: 'Add' }));
     expect(onSubmit).toHaveBeenCalledWith(
       expect.objectContaining({ initiativeBonus: -1, initiativeMode: 'normal' }),
+      1,
     );
     expect(screen.getByLabelText('Initiative modifier')).toHaveValue('');
     expect(screen.getByLabelText('Initiative roll')).toHaveValue('normal');
@@ -257,12 +270,12 @@ describe('initiative form', () => {
     await user.click(screen.getByRole('button', { name: /Shade/ }));
     const dialog = screen.getByRole('dialog');
     expect(within(dialog).getByLabelText('Initiative roll')).toHaveValue('advantage');
-    expect(within(dialog).getByLabelText('Initiative modifier')).toHaveValue('2');
+    expect(within(dialog).getByLabelText('Initiative modifier')).toHaveValue('-2');
     expect(within(dialog).getByLabelText('Notes')).toHaveValue('Exhaustion 2, Cursed');
     await user.click(within(dialog).getByRole('button', { name: 'Add' }));
     expect(useInitiativeStore.getState().combatants[0]).toMatchObject({
       conditionIds: ['invisible'],
-      saves: { str: 0, dex: 4, con: 1, int: 0, wis: -1, cha: 0 },
+      saves: { str: -4, dex: 0, con: -3, int: -4, wis: -5, cha: -4 },
     });
   });
 

@@ -36,6 +36,7 @@ export function AddToNotesDialog({
 
   return (
     <FormDialog
+      draft={chosen}
       title={t('backstory.notes.title')}
       onClose={onClose}
       actions={

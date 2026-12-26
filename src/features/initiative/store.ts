@@ -4,6 +4,7 @@ import {
   EFFECT_LIMIT,
   emptyInitiative,
   INITIATIVE_KEY,
+  isDefeated,
   parseStoredInitiative,
   serializeInitiative,
   sortCombatants,
@@ -32,7 +33,13 @@ export type CombatAlert =
       combatantId: string;
       damage: number;
       spell: string;
-    };
+    }
+  | { id: string; kind: 'dropped'; combatantId: string; spell: string };
+
+interface TurnStart {
+  round: number;
+  row: Combatant;
+}
 
 type AlertDraft = CombatAlert extends infer A
   ? A extends CombatAlert
@@ -84,6 +91,31 @@ function snapshot({ combatants, round, turnId }: InitiativeData): InitiativeData
   return { combatants, round, turnId };
 }
 
+const TURN_MEMORY = 200;
+
+function beforeTurn(row: Combatant, start: Combatant): Combatant {
+  const current = new Map((row.effects ?? []).map((effect) => [effect.id, effect]));
+  const known = new Set(start.effects?.map((effect) => effect.id));
+  const effects = (start.effects ?? []).flatMap((effect) => {
+    const now = current.get(effect.id);
+    if (now)
+      return effect.rounds === null || now.rounds === null
+        ? [now]
+        : [{ ...now, rounds: now.rounds + 1 }];
+    return effect.rounds === 1 ? [effect] : [];
+  });
+  return compactCombatant({
+    ...row,
+    effects: [
+      ...effects,
+      ...(row.effects ?? []).filter((effect) => !known.has(effect.id)),
+    ].slice(0, EFFECT_LIMIT),
+    ...(row.legendary && start.legendary
+      ? { legendary: { ...row.legendary, used: start.legendary.used } }
+      : {}),
+  });
+}
+
 export function createInitiativeStore() {
   return create<InitiativeState>((set, get) => {
     const initial = readRaw();
@@ -91,6 +123,7 @@ export function createInitiativeStore() {
     let lastStored = initial.raw;
     let hasBaseline = Boolean(initialData);
     let confirmedUnreadable = false;
+    let turnStarts: TurnStart[] = [];
 
     const checkStorage = () => {
       const { raw, readable } = readRaw();
@@ -157,12 +190,14 @@ export function createInitiativeStore() {
           row.hpCurrent !== null &&
           row.hpCurrent < old.hpCurrent
           ? [
-              {
-                kind: 'concentration' as const,
-                combatantId: row.id,
-                damage: old.hpCurrent - row.hpCurrent,
-                spell,
-              },
+              row.hpCurrent <= 0
+                ? { kind: 'dropped' as const, combatantId: row.id, spell }
+                : {
+                    kind: 'concentration' as const,
+                    combatantId: row.id,
+                    damage: old.hpCurrent - row.hpCurrent,
+                    spell,
+                  },
             ]
           : [];
       });
@@ -225,11 +260,32 @@ export function createInitiativeStore() {
             ? compactCombatant({ ...row, ...patches[row.id] })
             : row,
         );
-        return commit(
-          { ...data, combatants },
-          null,
-          damageAlerts(data.combatants, combatants),
+        const alerts = damageAlerts(data.combatants, combatants);
+        const dropped = new Set(
+          alerts.flatMap((alert) => (alert.kind === 'dropped' ? alert.combatantId : [])),
         );
+        const saved = commit(
+          {
+            ...data,
+            combatants: dropped.size
+              ? combatants.map((row) =>
+                  dropped.has(row.id)
+                    ? compactCombatant({ ...row, concentration: undefined })
+                    : row,
+                )
+              : combatants,
+          },
+          null,
+          alerts,
+        );
+        if (saved && dropped.size)
+          set({
+            alerts: get().alerts.filter(
+              (alert) =>
+                alert.kind !== 'concentration' || !dropped.has(alert.combatantId),
+            ),
+          });
+        return saved;
       },
       removeCombatant: (id) => {
         const data = snapshot(get());
@@ -279,7 +335,11 @@ export function createInitiativeStore() {
         if (ordered.length === 0) return;
         const index = ordered.findIndex((row) => row.id === data.turnId);
         const outgoing = ordered[index];
-        const incoming = ordered[index + 1] ?? ordered[0]!;
+        const later = ordered.slice(index + 1);
+        const standing = later.find((row) => !isDefeated(row));
+        const incoming =
+          standing ?? ordered.find((row) => !isDefeated(row)) ?? later[0] ?? ordered[0]!;
+        const sameRound = later.includes(incoming);
         const alerts: AlertDraft[] = (outgoing?.effects ?? [])
           .filter((effect) => effect.save.trim())
           .map((effect) => ({
@@ -304,20 +364,14 @@ export function createInitiativeStore() {
               })
             : row,
         );
-        commit(
-          {
-            combatants,
-            round:
-              index === -1
-                ? Math.max(1, data.round)
-                : ordered[index + 1]
-                  ? data.round
-                  : Math.min(data.round + 1, Number.MAX_SAFE_INTEGER),
-            turnId: incoming.id,
-          },
-          null,
-          alerts,
-        );
+        const round =
+          index === -1
+            ? Math.max(1, data.round)
+            : sameRound
+              ? data.round
+              : Math.min(data.round + 1, Number.MAX_SAFE_INTEGER);
+        if (commit({ combatants, round, turnId: incoming.id }, null, alerts))
+          turnStarts = [...turnStarts, { round, row: incoming }].slice(-TURN_MEMORY);
       },
       previous: () => {
         const data = snapshot(get());
@@ -325,14 +379,34 @@ export function createInitiativeStore() {
         const ordered = sortCombatants(data.combatants);
         const index = ordered.findIndex((row) => row.id === data.turnId);
         if (index < 0 || (index === 0 && data.round <= 1)) return;
-        const previous = ordered[index - 1];
-        const row = previous ?? ordered.at(-1);
-        if (row)
-          commit({
-            ...data,
-            turnId: row.id,
-            round: previous ? data.round : data.round - 1,
-          });
+        const earlier = ordered.slice(0, index);
+        const previous = earlier.findLast((item) => !isDefeated(item));
+        if (!previous && data.round <= 1) return;
+        const row =
+          previous ??
+          ordered.findLast((item) => !isDefeated(item)) ??
+          ordered[index - 1] ??
+          ordered.at(-1);
+        if (!row) return;
+        const start = turnStarts.findLast(
+          (entry) => entry.row.id === data.turnId && entry.round === data.round,
+        );
+        const saved = commit({
+          combatants: start
+            ? data.combatants.map((item) =>
+                item.id === start.row.id ? beforeTurn(item, start.row) : item,
+              )
+            : data.combatants,
+          turnId: row.id,
+          round: previous ? data.round : data.round - 1,
+        });
+        if (!saved || !start) return;
+        turnStarts = turnStarts.filter((entry) => entry !== start);
+        set({
+          alerts: get().alerts.filter(
+            (alert) => alert.kind !== 'expired' || alert.combatantId !== start.row.id,
+          ),
+        });
       },
       checkStorage,
       retrySave: () => {

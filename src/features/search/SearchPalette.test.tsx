@@ -145,7 +145,9 @@ describe('SearchPalette', () => {
     fireEvent.keyDown(window, { key: 'ArrowDown' });
     fireEvent.keyDown(window, { key: 'ArrowDown' });
     fireEvent.keyDown(window, { key: 'ArrowDown' });
-    fireEvent.keyDown(window, { key: 'Enter' });
+    fireEvent.keyDown(screen.getByRole('combobox', { name: 'search.title' }), {
+      key: 'Enter',
+    });
     expect(mocks.navigate).toHaveBeenCalledWith('/compendium/spells/core');
     fireEvent.keyDown(window, { key: 'ArrowUp' });
 

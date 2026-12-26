@@ -403,6 +403,7 @@ export function importClasses(classes: ClassEntry[], list: ImportedClass[]) {
     })),
     spellcastingAbility: profile?.ability ?? null,
     spellSlots: slots ? slotsFromProfile(slots, []) : [],
+    weapons: matched.flatMap((item) => item.cls?.weaponProficiencies || []).join(', '),
   };
 }
 

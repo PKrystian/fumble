@@ -49,15 +49,9 @@ export type ArmorType = 'light' | 'medium' | 'heavy' | 'shield';
 export function parseArmorType(type: string): ArmorType | undefined {
   const value = type.toLowerCase();
   if (value.includes('shield') || value.includes('tarcza')) return 'shield';
-  if (value.includes('light armor') || value.includes('lekka zbroja')) return 'light';
-  if (
-    value.includes('medium armor') ||
-    value.includes('średnia zbroja') ||
-    value.includes('średni pancerz')
-  ) {
-    return 'medium';
-  }
-  if (value.includes('heavy armor') || value.includes('ciężka zbroja')) return 'heavy';
+  if (/light armor|lekka zbroja|lekki pancerz/.test(value)) return 'light';
+  if (/medium armor|średnia zbroja|średni pancerz/.test(value)) return 'medium';
+  if (/heavy armor|ciężka zbroja|ciężki pancerz/.test(value)) return 'heavy';
   return undefined;
 }
 
@@ -99,13 +93,41 @@ export interface ItemCharges {
   regain?: string;
 }
 
-export const BONUS_KEYS = ['ac', 'attack', 'damage', 'save'] as const;
+export const BONUS_KEYS = [
+  'ac',
+  'attack',
+  'damage',
+  'save',
+  'check',
+  'proficiency',
+  'spellAttack',
+  'spellDc',
+  'unarmed',
+] as const;
 
 export type BonusKey = (typeof BONUS_KEYS)[number];
 
 export type ItemBonuses = Partial<Record<BonusKey, number>>;
 
-export const WEAPON_ABILITIES = ['auto', 'str', 'dex'] as const;
+export const BONUS_CONDITIONS = ['unarmored', 'noShield'] as const;
+
+export type BonusCondition = (typeof BONUS_CONDITIONS)[number];
+
+export interface AbilityBonus {
+  ability: AbilityKey;
+  value: number;
+  set?: boolean;
+}
+
+export const WEAPON_ABILITIES = [
+  'auto',
+  'str',
+  'dex',
+  'con',
+  'int',
+  'wis',
+  'cha',
+] as const;
 
 export type WeaponAbility = (typeof WEAPON_ABILITIES)[number];
 
@@ -119,12 +141,16 @@ export interface WeaponStats {
   range: string;
   properties: string;
   mastery: string;
+  versatile?: string;
+  codes?: string[];
+  category?: 'simple' | 'martial';
 }
 
 export interface InventoryItem extends NamedItem {
   quantity: number;
 
   itemId?: string;
+  baseItemId?: string;
   armorType?: ArmorType;
   baseAc?: number;
   equipped?: boolean;
@@ -137,6 +163,13 @@ export interface InventoryItem extends NamedItem {
   consumable?: boolean;
   charges?: ItemCharges;
   bonuses?: ItemBonuses;
+  bonusWhen?: BonusCondition;
+  saveAbility?: AbilityKey;
+  spellClasses?: string[];
+  abilityBonuses?: AbilityBonus[];
+  strength?: number;
+  stealth?: boolean;
+  rules?: number;
   weapon?: WeaponStats;
 }
 
@@ -214,7 +247,7 @@ export interface ActiveEffect {
   modifiers: EffectModifier[];
 }
 
-export const RESOURCE_RESETS = ['short', 'long', 'none'] as const;
+export const RESOURCE_RESETS = ['short', 'oneShort', 'long', 'none'] as const;
 
 export type ResourceReset = (typeof RESOURCE_RESETS)[number];
 
@@ -224,6 +257,7 @@ export interface Resource {
   max: number;
   used: number;
   reset: ResourceReset;
+  key?: string;
 }
 
 export interface UnarmoredDefense {
@@ -231,6 +265,7 @@ export interface UnarmoredDefense {
   abilities: AbilityKey[];
   allowShield: boolean;
   source: string;
+  overArmor?: boolean;
 }
 
 export const GRANT_ARMOR = ['light', 'medium', 'heavy', 'shields'] as const;
@@ -244,13 +279,80 @@ export interface SkillAbilityGrant {
   skills: string[];
 }
 
+export const HALF_PROFICIENCY = ['skills', 'checks'] as const;
+export type HalfProficiency = (typeof HALF_PROFICIENCY)[number];
+
+export const TOOL_CHOICE_SOURCES = ['class', 'background'] as const;
+export type ToolChoiceSource = (typeof TOOL_CHOICE_SOURCES)[number];
+
+export const SPEED_CONDITIONS = ['noHeavy', 'unarmored'] as const;
+export type SpeedCondition = (typeof SPEED_CONDITIONS)[number];
+
+export interface SpeedGrant {
+  bonus?: number;
+  climb?: boolean;
+  swim?: boolean;
+  when?: SpeedCondition;
+}
+
+export interface InitiativeGrant {
+  ability?: AbilityKey;
+  proficiency?: boolean;
+}
+
+export const DAMAGE_TYPES = [
+  'acid',
+  'bludgeoning',
+  'cold',
+  'fire',
+  'force',
+  'lightning',
+  'necrotic',
+  'piercing',
+  'poison',
+  'psychic',
+  'radiant',
+  'slashing',
+  'thunder',
+] as const;
+export type DamageType = (typeof DAMAGE_TYPES)[number];
+
+export interface UnarmedGrant {
+  die: number;
+  dex?: boolean;
+  monk?: Edition;
+  damageType?: DamageType;
+}
+
+export const EDITIONS = ['2014', '2024'] as const;
+export type Edition = (typeof EDITIONS)[number];
+
+export interface CastingSource {
+  name: string;
+  ability: AbilityKey;
+  classId: string;
+}
+
 export interface FeatureGrants {
+  unarmed?: UnarmedGrant;
+  resist?: DamageType[];
+  sturdy?: boolean;
+  powerful?: boolean;
+  initiative?: InitiativeGrant;
+  saves?: AbilityKey[];
+  saveAbility?: AbilityKey;
+  speed?: SpeedGrant;
+  acBonus?: number;
   cantrips?: number;
   skillAbility?: SkillAbilityGrant;
   armor?: GrantArmor[];
   weapons?: GrantWeapon[];
   weaponNames?: string[];
   tools?: string[];
+  toolChoice?: ToolChoiceSource;
+  masteries?: string[];
+  walkSpeed?: number;
+  halfProficiency?: HalfProficiency;
 }
 
 export interface FeatureItem extends NamedItem {
@@ -261,6 +363,7 @@ export interface FeatureItem extends NamedItem {
   featId?: string;
   boonId?: string;
   optionId?: string;
+  optionalFeatureId?: string;
 }
 
 export const DOWNTIME_KINDS = ['item', 'magic', 'scroll', 'potion', 'other'] as const;
@@ -395,6 +498,8 @@ export interface Character {
   xp: number;
 
   spellcastingAbility: AbilityKey | null;
+  casting?: CastingSource[];
+  edition?: Edition;
   spellSlots: SpellSlotLevel[];
   spells: KnownSpell[];
   spellbookId?: string | undefined;
@@ -423,6 +528,8 @@ export interface Character {
   activeForm: string | null;
   downtime: DowntimeProject[];
   notes: string;
+  contentLocale?: string;
+  circleLand?: string;
 
   createdAt: number;
   updatedAt: number;
@@ -551,20 +658,44 @@ export function effectRoll(
   return advantage ? 'advantage' : 'disadvantage';
 }
 
+export function mergeRolls(...rolls: EffectRoll[]): EffectRoll {
+  const good = rolls.includes('advantage');
+  return good === rolls.includes('disadvantage')
+    ? 'normal'
+    : good
+      ? 'advantage'
+      : 'disadvantage';
+}
+
 export function combineRolls(a: EffectRoll, b: EffectRoll): EffectRoll {
   if (a === 'normal') return b;
   if (b === 'normal' || a === b) return a;
   return 'normal';
 }
 
-export function walkingSpeed(character: Character): number {
-  return Math.max(0, character.speed.walk + effectBonus(character, 'speed'));
+function plainCheckBonus(character: Character, ability: AbilityKey): number {
+  return (
+    characterModifier(character, ability) +
+    itemBonus(character, 'check') +
+    effectBonus(character, 'check', ability)
+  );
+}
+
+function halfProficiencyBonus(
+  character: Character,
+  kinds: readonly HalfProficiency[],
+): number {
+  return character.features.some((feature) => {
+    const kind = feature.grants?.halfProficiency;
+    return kind !== undefined && kinds.includes(kind);
+  })
+    ? Math.floor(proficiencyBonus(character) / 2)
+    : 0;
 }
 
 export function abilityCheckBonus(character: Character, ability: AbilityKey): number {
   return (
-    abilityModifier(character.abilities[ability]) +
-    effectBonus(character, 'check', ability)
+    plainCheckBonus(character, ability) + halfProficiencyBonus(character, ['checks'])
   );
 }
 
@@ -611,6 +742,34 @@ export function isDmCharacter(character: Character): boolean {
   return character.role === 'dm';
 }
 
+export const ITEM_ABILITY_MAX = 20;
+
+export function abilityBonusItems(character: Character, ability: AbilityKey) {
+  return character.inventory.flatMap((item) =>
+    isActiveItem(item)
+      ? (item.abilityBonuses ?? [])
+          .filter((bonus) => bonus.ability === ability)
+          .map((bonus) => ({ name: item.name, ...bonus }))
+      : [],
+  );
+}
+
+export function abilityScore(character: Character, ability: AbilityKey): number {
+  const base = character.abilities[ability];
+  const bonuses = abilityBonusItems(character, ability);
+  if (!bonuses.length) return base;
+  const added = bonuses.reduce((sum, item) => sum + (item.set ? 0 : item.value), 0);
+  return Math.max(
+    base,
+    Math.min(Math.max(base, ITEM_ABILITY_MAX), base + added),
+    ...bonuses.map((item) => (item.set ? item.value : 0)),
+  );
+}
+
+export function characterModifier(character: Character, ability: AbilityKey): number {
+  return abilityModifier(abilityScore(character, ability));
+}
+
 export function abilityModifier(score: number): number {
   return Math.floor((score - 10) / 2);
 }
@@ -620,28 +779,49 @@ export function formatModifier(mod: number): string {
 }
 
 export function proficiencyBonus(character: Character): number {
-  return character.proficiencyBonusOverride ?? Math.ceil(character.level / 4) + 1;
+  return (
+    character.proficiencyBonusOverride ??
+    Math.ceil(character.level / 4) + 1 + itemBonus(character, 'proficiency')
+  );
 }
 
 export function isActiveItem(item: InventoryItem): boolean {
   return Boolean(item.equipped) && (!item.attunement || Boolean(item.attuned));
 }
 
-export function itemBonus(character: Character, key: BonusKey): number {
-  return character.inventory
-    .filter(isActiveItem)
-    .reduce((sum, item) => sum + (item.bonuses?.[key] ?? 0), 0);
+export function itemBonus(
+  character: Character,
+  key: BonusKey,
+  allowed: (item: InventoryItem) => boolean = () => true,
+): number {
+  return character.inventory.reduce(
+    (sum, item) =>
+      isActiveItem(item) && allowed(item) ? sum + (item.bonuses?.[key] ?? 0) : sum,
+    0,
+  );
 }
 
 export function savingThrowBonus(character: Character, ability: AbilityKey): number {
-  const base = abilityModifier(character.abilities[ability]);
+  const base = characterModifier(character, ability);
   const proficient = character.savingThrowProficiencies.includes(ability);
   return (
     base +
     (proficient ? proficiencyBonus(character) : 0) +
-    itemBonus(character, 'save') +
+    itemBonus(
+      character,
+      'save',
+      (item) => !item.saveAbility || item.saveAbility === ability,
+    ) +
+    saveAuraBonus(character) +
     effectBonus(character, 'save', ability)
   );
+}
+
+function saveAuraBonus(character: Character): number {
+  return character.features.reduce((best, feature) => {
+    const key = feature.grants?.saveAbility;
+    return key ? Math.max(best, 1, characterModifier(character, key)) : best;
+  }, 0);
 }
 
 export function grantedCantrips(features: readonly FeatureItem[]): number {
@@ -655,23 +835,91 @@ export function skillGrantBonus(character: Character, skillId: string): number {
   return character.features.reduce((sum, feature) => {
     const grant = feature.grants?.skillAbility;
     if (!grant?.skills.includes(skillId)) return sum;
-    return sum + Math.max(1, abilityModifier(character.abilities[grant.ability]));
+    return sum + Math.max(1, characterModifier(character, grant.ability));
   }, 0);
 }
 
 export function skillBonus(character: Character, skill: Skill): number {
   const base =
-    abilityCheckBonus(character, skill.ability) + skillGrantBonus(character, skill.id);
+    plainCheckBonus(character, skill.ability) + skillGrantBonus(character, skill.id);
   const pb = proficiencyBonus(character);
   if (character.skillExpertise.includes(skill.id)) return base + pb * 2;
   if (character.skillProficiencies.includes(skill.id)) return base + pb;
-  return base;
+  return base + halfProficiencyBonus(character, HALF_PROFICIENCY);
 }
+
+const OBSERVANT_SKILLS: readonly string[] = ['perception', 'investigation'];
 
 export function passiveScore(character: Character, skillId: string): number {
   const skill = SKILLS.find((s) => s.id === skillId);
   if (!skill) return 10;
-  return 10 + skillBonus(character, skill);
+  const observant =
+    OBSERVANT_SKILLS.includes(skillId) && ownedFeature(character, 'observant') ? 5 : 0;
+  return 10 + skillBonus(character, skill) + observant;
+}
+
+export function defenseTotal(character: Character, defense: UnarmoredDefense): number {
+  return defense.abilities.reduce(
+    (sum, key) => sum + characterModifier(character, key),
+    defense.base,
+  );
+}
+
+const FEATURE_IDS = {
+  archery: ['archery'],
+  dueling: ['dueling'],
+  greatWeaponMaster: ['great-weapon-master'],
+  observant: ['observant-phb'],
+  thrownWeapons: ['thrown-weapon-fighting'],
+  defense: ['defense'],
+  mediumMaster: ['medium-armor-master', 'medium-armor-master-phb'],
+  dualWielder: ['dual-wielder-phb'],
+  tavernBrawler: ['tavern-brawler', 'tavern-brawler-phb'],
+  unarmedFighting: ['unarmed-fighting'],
+} as const;
+
+function ownedFeature(
+  character: Character,
+  key: keyof typeof FEATURE_IDS,
+): FeatureItem | undefined {
+  const ids: readonly string[] = FEATURE_IDS[key];
+  return character.features.find(
+    (feature) =>
+      ids.includes(feature.featId ?? '') || ids.includes(feature.optionalFeatureId ?? ''),
+  );
+}
+
+export function hasMediumStealth(character: Character): boolean {
+  return character.features.some(
+    (feature) => feature.featId === 'medium-armor-master-phb',
+  );
+}
+
+export function wornArmor(character: Character): InventoryItem | undefined {
+  return character.inventory.find(
+    (item) => item.equipped && item.armorType && item.armorType !== 'shield',
+  );
+}
+
+function heldShield(character: Character): InventoryItem | undefined {
+  return character.inventory.find((item) => item.equipped && item.armorType === 'shield');
+}
+
+const weaponCode = (weapon: WeaponStats, code: string) =>
+  weapon.codes?.includes(code) ?? false;
+
+function pairedWeapons(character: Character): boolean {
+  const held = character.inventory.reduce(
+    (sum, item) =>
+      item.equipped &&
+      item.weapon &&
+      !item.weapon.ranged &&
+      !weaponCode(item.weapon, '2H')
+        ? sum + item.quantity
+        : sum,
+    0,
+  );
+  return held >= 2 && !heldShield(character);
 }
 
 const DEX_CAP: Record<ArmorType, number | null> = {
@@ -719,28 +967,38 @@ export function armorClassBreakdown(
     };
   }
 
-  const dex = abilityModifier(character.abilities.dex);
-  const equipped = character.inventory.filter((i) => i.equipped && i.armorType);
-  const armor = equipped.find((i) => i.armorType && i.armorType !== 'shield');
-  const shield = equipped.find((i) => i.armorType === 'shield');
+  const dex = characterModifier(character, 'dex');
+  const armor = wornArmor(character);
+  const shield = heldShield(character);
 
   const parts: string[] = [];
   let total: number;
+  const defense = character.unarmoredDefense;
+  const dexCap = (type: ArmorType) =>
+    type === 'medium' && ownedFeature(character, 'mediumMaster') ? 3 : DEX_CAP[type];
+  const armorDex = (type: ArmorType) => {
+    const cap = dexCap(type);
+    return cap === null ? dex : cap === 0 ? 0 : Math.min(dex, cap);
+  };
+  const wornArmorClass = () => (armor!.baseAc ?? 10) + armorDex(armor!.armorType!);
+  const wearing =
+    armor && !(defense?.overArmor && defenseTotal(character, defense) > wornArmorClass())
+      ? armor
+      : undefined;
 
-  if (armor?.armorType && armor.armorType !== 'shield') {
-    const base = armor.baseAc ?? 10;
-    const cap = DEX_CAP[armor.armorType];
-    const dexBonus = cap === null ? dex : Math.min(dex, cap);
+  if (wearing?.armorType && wearing.armorType !== 'shield') {
+    const base = wearing.baseAc ?? 10;
+    const dexBonus = armorDex(wearing.armorType);
     total = base + dexBonus;
-    parts.push(`${armor.name} ${base}`);
+    parts.push(`${wearing.name} ${base}`);
     if (dexBonus !== 0)
       parts.push(`${labels.abilityAbbr('dex')} ${formatModifier(dexBonus)}`);
-  } else if (character.unarmoredDefense) {
-    const { base, abilities } = character.unarmoredDefense;
+  } else if (defense) {
+    const { base, abilities } = defense;
     total = base;
-    parts.push(`${character.unarmoredDefense.source} ${base}`);
+    parts.push(`${defense.source} ${base}`);
     for (const key of abilities) {
-      const mod = abilityModifier(character.abilities[key]);
+      const mod = characterModifier(character, key);
       total += mod;
       parts.push(`${labels.abilityAbbr(key)} ${formatModifier(mod)}`);
     }
@@ -750,8 +1008,7 @@ export function armorClassBreakdown(
     if (dex !== 0) parts.push(`${labels.abilityAbbr('dex')} ${formatModifier(dex)}`);
   }
 
-  const shieldAllowed =
-    armor || !character.unarmoredDefense || character.unarmoredDefense.allowShield;
+  const shieldAllowed = wearing || !defense || defense.allowShield;
   if (shield && shieldAllowed) {
     const bonus = shield.baseAc ?? 2;
     total += bonus;
@@ -762,9 +1019,24 @@ export function armorClassBreakdown(
     const bonus = item.bonuses?.ac;
     if (!bonus || !isActiveItem(item)) continue;
     if (item.armorType === 'shield' && !(shield === item && shieldAllowed)) continue;
-    if (item.armorType && item.armorType !== 'shield' && item !== armor) continue;
+    if (item.armorType && item.armorType !== 'shield' && item !== wearing) continue;
+    if (item.bonusWhen && (shield || (item.bonusWhen === 'unarmored' && armor))) continue;
     total += bonus;
     parts.push(`${item.name} ${formatModifier(bonus)}`);
+  }
+  for (const feature of character.features) {
+    const bonus = feature.grants?.acBonus;
+    if (!bonus) continue;
+    total += bonus;
+    parts.push(`${feature.name} ${formatModifier(bonus)}`);
+  }
+  for (const feature of [
+    wearing ? ownedFeature(character, 'defense') : undefined,
+    pairedWeapons(character) ? ownedFeature(character, 'dualWielder') : undefined,
+  ]) {
+    if (!feature) continue;
+    total += 1;
+    parts.push(`${feature.name} +1`);
   }
 
   return { total: total + effectTotal, parts: [...parts, ...effectParts], manual: false };
@@ -774,29 +1046,148 @@ export function armorClass(character: Character): number {
   return armorClassBreakdown(character).total;
 }
 
+const FLAT_INITIATIVE_FEATS: Readonly<Record<string, number>> = { 'alert-phb': 5 };
+
+function featInitiativeBonus(character: Character): number {
+  const ids = new Set(character.features.map((feature) => feature.featId));
+  const flat = Object.entries(FLAT_INITIATIVE_FEATS).reduce(
+    (sum, [id, bonus]) => sum + (ids.has(id) ? bonus : 0),
+    0,
+  );
+  return flat + (ids.has('alert') ? proficiencyBonus(character) : 0);
+}
+
+function grantedInitiative(character: Character): number {
+  return character.features.reduce((sum, { grants }) => {
+    const grant = grants?.initiative;
+    if (!grant) return sum;
+    return (
+      sum +
+      (grant.ability ? characterModifier(character, grant.ability) : 0) +
+      (grant.proficiency ? proficiencyBonus(character) : 0)
+    );
+  }, 0);
+}
+
 export function initiativeBonus(character: Character): number {
+  const own =
+    characterModifier(character, 'dex') +
+    featInitiativeBonus(character) +
+    grantedInitiative(character) +
+    halfProficiencyBonus(character, ['checks']);
+  return (character.initiativeOverride ?? own) + effectBonus(character, 'initiative');
+}
+
+export function knownMasteries(character: Character): ReadonlySet<string> | null {
+  const lists = character.features.flatMap((feature) =>
+    feature.grants?.masteries ? [feature.grants.masteries] : [],
+  );
+  return lists.length ? new Set(lists.flat()) : null;
+}
+
+const CLASSES_WITHOUT_MASTERY = new Set([
+  'artificer',
+  'bard',
+  'cleric',
+  'druid',
+  'monk',
+  'mystic',
+  'sorcerer',
+  'warlock',
+  'wizard',
+]);
+
+export function hasMastery(character: Character, item: InventoryItem): boolean {
+  const known = knownMasteries(character);
+  if (known) return !item.itemId || known.has(item.itemId);
   return (
-    (character.initiativeOverride ?? abilityModifier(character.abilities.dex)) +
-    effectBonus(character, 'initiative')
+    character.features.some((feature) => feature.featId === 'weapon-master') ||
+    [character, ...character.multiclass].some(
+      ({ className }) =>
+        !CLASSES_WITHOUT_MASTERY.has(
+          className
+            .trim()
+            .toLowerCase()
+            .replace(/-(?:phb|tce)$/, ''),
+        ),
+    )
+  );
+}
+
+export interface CastingStats {
+  name: string;
+  ability: AbilityKey;
+  dc: number;
+  attack: number;
+}
+
+function castingStats(
+  character: Character,
+  ability: AbilityKey,
+  name = '',
+  classId = '',
+): CastingStats {
+  const base = proficiencyBonus(character) + characterModifier(character, ability);
+  const allowed = (item: InventoryItem) =>
+    !classId || !item.spellClasses || item.spellClasses.includes(classId);
+  return {
+    name,
+    ability,
+    dc: 8 + base + itemBonus(character, 'spellDc', allowed),
+    attack:
+      base +
+      itemBonus(character, 'spellAttack', allowed) +
+      effectBonus(character, 'attack', ability),
+  };
+}
+
+export function castingSources(character: Character): CastingStats[] {
+  const ability = character.spellcastingAbility;
+  if (!ability) return [];
+  const sources = character.casting ?? [];
+  if (sources.length < 2 || !sources.some((source) => source.ability === ability))
+    return [castingStats(character, ability)];
+  return sources.map((source) =>
+    castingStats(character, source.ability, source.name, source.classId),
+  );
+}
+
+export function spellDcText(character: Character): string | null {
+  const values = [...new Set(castingSources(character).map((source) => source.dc))];
+  return values.length ? values.join(' / ') : null;
+}
+
+export function spellStats(character: Character, ability: AbilityKey): CastingStats {
+  return castingStats(character, ability);
+}
+
+function mainCasting(character: Character): CastingStats | undefined {
+  const sources = castingSources(character);
+  return (
+    sources.find((source) => source.ability === character.spellcastingAbility) ??
+    sources[0]
   );
 }
 
 export function spellSaveDc(character: Character): number | null {
-  if (!character.spellcastingAbility) return null;
-  return (
-    8 +
-    proficiencyBonus(character) +
-    abilityModifier(character.abilities[character.spellcastingAbility])
-  );
+  return mainCasting(character)?.dc ?? null;
 }
 
 export function spellAttackBonus(character: Character): number | null {
-  if (!character.spellcastingAbility) return null;
-  return (
-    proficiencyBonus(character) +
-    abilityModifier(character.abilities[character.spellcastingAbility]) +
-    effectBonus(character, 'attack', character.spellcastingAbility)
-  );
+  return mainCasting(character)?.attack ?? null;
+}
+
+export interface GrantedResistance {
+  type: DamageType;
+  source: string;
+}
+
+export function grantedResistances(character: Character): GrantedResistance[] {
+  const found = new Map<DamageType, string>();
+  for (const feature of character.features)
+    for (const type of feature.grants?.resist ?? [])
+      if (!found.has(type)) found.set(type, feature.name);
+  return [...found].map(([type, source]) => ({ type, source }));
 }
 
 export const MAX_SPELL_LEVEL = 9;
@@ -811,6 +1202,35 @@ export function getSpellSlot(character: Character, level: number): SpellSlotLeve
       usedShortRest: 0,
     }
   );
+}
+
+export interface SlotPool {
+  level: number;
+  kind: 'long' | 'short';
+  max: number;
+  used: number;
+  pact: boolean;
+}
+
+export function slotPools(character: Pick<Character, 'spellSlots'>): SlotPool[] {
+  const slots = character.spellSlots.filter(
+    (slot) => slot.level >= 1 && slot.level <= MAX_SPELL_LEVEL,
+  );
+  const mixed =
+    slots.some((slot) => slot.longRestMax > 0) &&
+    slots.some((slot) => slot.shortRestMax > 0);
+  const pool = (kind: SlotPool['kind']) =>
+    slots
+      .map((slot) => ({
+        level: slot.level,
+        kind,
+        max: kind === 'long' ? slot.longRestMax : slot.shortRestMax,
+        used: kind === 'long' ? slot.usedLongRest : slot.usedShortRest,
+        pact: mixed && kind === 'short',
+      }))
+      .filter((item) => item.max > 0)
+      .sort((a, b) => a.level - b.level);
+  return [...pool('long'), ...pool('short')];
 }
 
 export function setSpellSlot(
@@ -842,7 +1262,7 @@ export const LIMITS = {
   currency: { min: 0, max: 9999999 },
   spellLevel: { min: 0, max: 9 },
   slots: { min: 0, max: 20 },
-  resource: { min: 1, max: 99 },
+  resource: { min: 1, max: 999 },
 } as const;
 
 export function clamp(value: number, min: number, max: number): number {
@@ -905,12 +1325,39 @@ export function damageCharacter(
   character: Character,
   amount: number,
 ): Partial<Character> {
-  const hp = applyDamage(character.hp, amount);
-  return hp.current === 0 && character.concentration ? { hp, concentration: '' } : { hp };
+  const before = character.hp;
+  const hp = applyDamage(before, amount);
+  const suffered = Math.max(0, Math.floor(amount)) - (before.temp - hp.temp);
+  const excess = suffered - before.current;
+  const deathSaves =
+    hp.current > 0 || suffered <= 0
+      ? undefined
+      : excess >= effectiveMaxHp(before)
+        ? { successes: 0, failures: 3 }
+        : before.current <= 0
+          ? {
+              successes:
+                character.deathSaves.successes >= 3 ? 0 : character.deathSaves.successes,
+              failures: Math.min(3, character.deathSaves.failures + 1),
+            }
+          : undefined;
+  return {
+    hp,
+    ...(deathSaves ? { deathSaves } : {}),
+    ...(hp.current === 0 && character.concentration ? { concentration: '' } : {}),
+  };
 }
 
-export function concentrationDc(damage: number): number {
-  return Math.min(30, Math.max(10, Math.floor(damage / 2)));
+export function deathSaveBonus(character: Character): number {
+  return (
+    itemBonus(character, 'save', (item) => !item.saveAbility) +
+    effectBonus(character, 'save')
+  );
+}
+
+export function concentrationDc(damage: number, edition?: Edition): number {
+  const dc = Math.max(10, Math.floor(damage / 2));
+  return edition === '2014' ? dc : Math.min(30, dc);
 }
 
 export function isIncapacitated(ids: readonly ConditionId[]): boolean {
@@ -942,14 +1389,48 @@ export function concentrationSpells(character: Character): string[] {
 }
 
 export interface WeaponAttack {
-  ability: 'str' | 'dex';
+  ability: AbilityKey;
   toHit: number;
   damage: string;
   critical: string;
+  versatile?: { damage: string; critical: string };
+  thrown?: { damage: string; critical: string };
+  sources?: string[];
+  damageType?: DamageType;
 }
+
+const THROWN_DAMAGE = 2;
 
 function withModifier(dice: string, modifier: number): string {
   return modifier === 0 ? dice : `${dice}${formatModifier(modifier)}`;
+}
+
+function criticalDice(dice: string): string {
+  return dice.replace(
+    /(\d*)d(\d+)/gi,
+    (_, count: string, sides: string) => `${(Number(count) || 1) * 2}d${sides}`,
+  );
+}
+
+function martialArts(character: Character): UnarmedGrant | undefined {
+  if (wornArmor(character) || heldShield(character)) return undefined;
+  return character.features.find((feature) => feature.grants?.unarmed?.monk)?.grants
+    ?.unarmed;
+}
+
+function isMonkWeapon(weapon: WeaponStats, edition: Edition): boolean {
+  if (weapon.ranged || !weapon.category) return false;
+  if (edition === '2024') return weapon.category === 'simple' || weaponCode(weapon, 'L');
+  return (
+    weapon.category === 'simple' && !weaponCode(weapon, 'H') && !weaponCode(weapon, '2H')
+  );
+}
+
+function dieAverage(dice: string): number {
+  return hitDicePools(dice).reduce(
+    (sum, pool) => sum + (pool.count * (pool.size + 1)) / 2,
+    0,
+  );
 }
 
 export function weaponAttack(
@@ -957,53 +1438,103 @@ export function weaponAttack(
   weapon: WeaponStats,
   bonuses: ItemBonuses = {},
 ): WeaponAttack {
-  const str = abilityModifier(character.abilities.str);
-  const dex = abilityModifier(character.abilities.dex);
-  const ability: 'str' | 'dex' =
+  const str = characterModifier(character, 'str');
+  const dex = characterModifier(character, 'dex');
+  const monk = martialArts(character);
+  const monkWeapon = monk?.monk && isMonkWeapon(weapon, monk.monk) ? monk : undefined;
+  const ability: AbilityKey =
     weapon.ability !== 'auto'
       ? weapon.ability
-      : weapon.ranged || (weapon.finesse && dex > str)
-        ? 'dex'
-        : 'str';
-  const modifier = ability === 'str' ? str : dex;
-  const dice =
-    (weapon.damage.trim().replace(/\s+/g, '') || '1') +
-    effectDice(character, 'damage', ability);
-  const damageBonus =
-    modifier + (bonuses.damage ?? 0) + effectBonus(character, 'damage', ability);
+      : weapon.finesse || monkWeapon
+        ? dex > str || (weapon.ranged && dex === str)
+          ? 'dex'
+          : 'str'
+        : weapon.ranged
+          ? 'dex'
+          : 'str';
+  const modifier = characterModifier(character, ability);
+  const base = weapon.damage.trim().replace(/\s+/g, '') || '1';
+  const own = (dice: string) =>
+    monkWeapon && dieAverage(dice) < (monkWeapon.die + 1) / 2
+      ? `1d${monkWeapon.die}`
+      : dice;
+  const extra = effectDice(character, 'damage', ability);
+  const archery = weapon.ranged ? ownedFeature(character, 'archery') : undefined;
+  const dueling =
+    !weapon.ranged && !weaponCode(weapon, '2H') && !pairedWeapons(character)
+      ? ownedFeature(character, 'dueling')
+      : undefined;
+  const heavy = weaponCode(weapon, 'H')
+    ? ownedFeature(character, 'greatWeaponMaster')
+    : undefined;
+  const thrower = weaponCode(weapon, 'T')
+    ? ownedFeature(character, 'thrownWeapons')
+    : undefined;
+  const flat =
+    modifier +
+    (bonuses.damage ?? 0) +
+    effectBonus(character, 'damage', ability) +
+    (heavy ? proficiencyBonus(character) : 0) +
+    (thrower && weapon.ranged ? THROWN_DAMAGE : 0);
+  const held = flat + (dueling ? 2 : 0);
+  const rolled = (dice: string, bonus: number) => ({
+    damage: withModifier(dice + extra, bonus),
+    critical: withModifier(criticalDice(dice + extra), bonus),
+  });
+  const sources = [archery, dueling, heavy, weapon.ranged ? thrower : undefined].flatMap(
+    (feature) => (feature ? [feature.name] : []),
+  );
   return {
     ability,
     toHit:
       modifier +
       (weapon.proficient ? proficiencyBonus(character) : 0) +
       (bonuses.attack ?? 0) +
+      (archery ? 2 : 0) +
       effectBonus(character, 'attack', ability),
-    damage: withModifier(dice, damageBonus),
-    critical: withModifier(
-      dice.replace(
-        /(\d*)d(\d+)/gi,
-        (_, count: string, sides: string) => `${(Number(count) || 1) * 2}d${sides}`,
-      ),
-      damageBonus,
-    ),
+    ...rolled(own(base), held),
+    ...(weapon.versatile ? { versatile: rolled(own(weapon.versatile), flat) } : {}),
+    ...(thrower && !weapon.ranged
+      ? { thrown: rolled(own(base), held + THROWN_DAMAGE) }
+      : {}),
+    ...(sources.length ? { sources } : {}),
   };
 }
 
 export function unarmedStrike(character: Character): WeaponAttack {
-  const modifier = abilityModifier(character.abilities.str);
-  const flat = String(
-    Math.max(0, 1 + modifier + effectBonus(character, 'damage', 'str')),
+  const monk = martialArts(character);
+  const natural = character.features.find(
+    (feature) => feature.grants?.unarmed && !feature.grants.unarmed.monk,
+  )?.grants?.unarmed;
+  const freeHands =
+    !heldShield(character) &&
+    !character.inventory.some((item) => item.equipped && item.weapon);
+  const die = Math.max(
+    monk?.die ?? 0,
+    natural?.die ?? 0,
+    ownedFeature(character, 'tavernBrawler') ? 4 : 0,
+    ownedFeature(character, 'unarmedFighting') ? (freeHands ? 8 : 6) : 0,
   );
-  const dice = effectDice(character, 'damage', 'str');
+  const str = characterModifier(character, 'str');
+  const dex = characterModifier(character, 'dex');
+  const ability = monk && dex > str ? 'dex' : 'str';
+  const modifier = ability === 'dex' ? dex : str;
+  const magic = itemBonus(character, 'unarmed');
+  const bonus = modifier + magic + effectBonus(character, 'damage', ability);
+  const extra = effectDice(character, 'damage', ability);
+  const flat = String(Math.max(0, 1 + bonus));
   return {
-    ability: 'str',
+    ability,
     toHit:
-      modifier + proficiencyBonus(character) + effectBonus(character, 'attack', 'str'),
-    damage: `${flat}${dice}`,
-    critical: `${flat}${dice.replace(
-      /(\d*)d(\d+)/gi,
-      (_, count: string, sides: string) => `${(Number(count) || 1) * 2}d${sides}`,
-    )}`,
+      modifier +
+      proficiencyBonus(character) +
+      magic +
+      effectBonus(character, 'attack', ability),
+    damage: die ? withModifier(`1d${die}${extra}`, bonus) : `${flat}${extra}`,
+    critical: die
+      ? withModifier(criticalDice(`1d${die}${extra}`), bonus)
+      : `${flat}${criticalDice(extra)}`,
+    ...(natural?.damageType ? { damageType: natural.damageType } : {}),
   };
 }
 
@@ -1056,7 +1587,8 @@ export function carriedWeight(character: Character): number {
 }
 
 export function carryingCapacity(character: Character): number {
-  return character.abilities.str * 15;
+  const powerful = character.features.some((feature) => feature.grants?.powerful);
+  return abilityScore(character, 'str') * 15 * (powerful ? 2 : 1);
 }
 
 export interface Recharged {
@@ -1094,10 +1626,10 @@ export function healCharacter(character: Character, amount: number): Partial<Cha
 
 export type DeathSaveResult = 'success' | 'failure' | 'critical' | 'fumble';
 
-export function deathSaveResult(roll: number): DeathSaveResult {
+export function deathSaveResult(roll: number, total = roll): DeathSaveResult {
   if (roll >= 20) return 'critical';
   if (roll <= 1) return 'fumble';
-  return roll >= 10 ? 'success' : 'failure';
+  return total >= 10 ? 'success' : 'failure';
 }
 
 export function applyDeathSave(
@@ -1165,13 +1697,19 @@ export function spendHitDie(character: Character, rolled: number): Partial<Chara
 export function shortRest(character: Character): Partial<Character> {
   return {
     spellSlots: character.spellSlots.map((slot) => ({ ...slot, usedShortRest: 0 })),
-    resources: recoverResources(character.resources, ['short']),
+    resources: recoverResources(character.resources, ['short']).map((resource) =>
+      resource.reset === 'oneShort'
+        ? { ...resource, used: Math.max(0, resource.used - 1) }
+        : resource,
+    ),
     inventory: rechargeItems(character.inventory, ['short']).inventory,
   };
 }
 
 export function longRestHitDice(character: Character): number {
-  return character.hitDiceUsed;
+  return character.edition === '2014'
+    ? Math.min(character.hitDiceUsed, Math.max(1, Math.floor(character.level / 2)))
+    : character.hitDiceUsed;
 }
 
 export function averageHitPoints(character: Character): number | null {
@@ -1200,7 +1738,7 @@ export function longRest(character: Character): Partial<Character> {
       usedShortRest: 0,
       usedLongRest: 0,
     })),
-    resources: recoverResources(character.resources, ['short', 'long']),
+    resources: recoverResources(character.resources, ['short', 'oneShort', 'long']),
     inventory: rechargeItems(character.inventory, ['short', 'long']).inventory,
     exhaustion: Math.max(0, character.exhaustion - 1),
   };

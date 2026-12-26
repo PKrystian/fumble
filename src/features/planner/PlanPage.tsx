@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
-import { ArrowLeft, BookOpen, Minus, Pencil, Plus } from 'lucide-react';
+import { ArrowLeft, BookOpen, ChevronsUp, Minus, Pencil, Plus } from 'lucide-react';
 import { useParams } from 'react-router-dom';
+import { useContentFilter } from '@/features/campaign/store';
 import { Panel } from '@/features/character/fields';
 import { useCharacterStore } from '@/features/character/store';
 import { EntryRenderer } from '@/features/compendium/EntryRenderer';
@@ -206,6 +207,7 @@ function PlanView({ plan }: { plan: Plan }) {
     ...plan.levels.map((level) => level.classId),
     ...Object.values(plan.subclasses),
   ]);
+  const { mode } = useContentFilter();
   const owner = useCharacterStore((state) => state.characters[plan.characterId]);
   const [editing, setEditing] = useState(false);
   const nextId = useId();
@@ -226,6 +228,10 @@ function PlanView({ plan }: { plan: Plan }) {
   );
   const hpTotal = hp[hp.length - 1]?.total ?? 0;
 
+  const planned = spellbookSettings(plan, plan.levels.length, name);
+  const casts = Boolean(
+    catalog && planned && bookContext(catalog, planned).casters.length,
+  );
   const createSpellbook = () => {
     const settings = spellbookSettings(plan, plan.levels.length, name);
     const id = settings && useSpellbookStore.getState().create(settings);
@@ -269,7 +275,12 @@ function PlanView({ plan }: { plan: Plan }) {
             ) : (
               <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {totals.map(([id, level]) => {
-                  const subclasses = subclassOptions(choices, id);
+                  const subclasses = subclassOptions(
+                    choices,
+                    id,
+                    mode,
+                    plan.subclasses[id],
+                  ).sort((a, b) => collator.compare(a.name, b.name));
                   const label = t('planner.summary.subclass', {
                     name: className(catalog, id),
                   });
@@ -307,10 +318,12 @@ function PlanView({ plan }: { plan: Plan }) {
                 <span className="text-sm text-ink-300">
                   {t('planner.summary.hp', { total: hpTotal })}
                 </span>
-                <Button size="sm" onClick={createSpellbook}>
-                  <BookOpen size={14} aria-hidden="true" />{' '}
-                  {t('planner.summary.spellbook')}
-                </Button>
+                {casts && (
+                  <Button size="sm" onClick={createSpellbook}>
+                    <BookOpen size={16} aria-hidden="true" />{' '}
+                    {t('planner.summary.spellbook')}
+                  </Button>
+                )}
               </div>
             )}
           </Panel>
@@ -354,6 +367,13 @@ function PlanView({ plan }: { plan: Plan }) {
             >
               <Plus size={16} aria-hidden="true" />
               {t('planner.addLevel', { level: plan.levels.length + 1 })}
+            </Button>
+            <Button
+              disabled={plan.levels.length >= MAX_LEVEL || !next}
+              onClick={() => store.fillLevels(plan.id, next)}
+            >
+              <ChevronsUp size={16} aria-hidden="true" />
+              {t('planner.fillLevels', { level: MAX_LEVEL })}
             </Button>
             <Button
               disabled={plan.levels.length === 0}

@@ -1,4 +1,4 @@
-import { Dices, FolderOpen, Save, Trash2 } from 'lucide-react';
+import { Dices, Save, Trash2 } from 'lucide-react';
 import { type ReactNode, useId, useMemo, useState } from 'react';
 import { NumberField } from '@/features/character/fields';
 import { applyContentMode } from '@/features/compendium/contentFilter';
@@ -10,6 +10,7 @@ import { Button, IconButton, Select } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
+import { BuyDialog } from './BuyDialog';
 import { loadFlavor, loadShopCatalog } from './catalog';
 import { generateShop } from './generate';
 import {
@@ -70,11 +71,13 @@ export function ShopsPage() {
     text: string;
     tone: 'success' | 'error';
   } | null>(null);
+  const [buying, setBuying] = useState<{ line: number; name: string } | null>(null);
   const catalog = useMemo(
     () =>
       catalogState.data && {
         items: applyContentMode(catalogState.data.items, mode),
         spells: applyContentMode(catalogState.data.spells, mode),
+        entries: catalogState.data.entries,
       },
     [catalogState.data, mode],
   );
@@ -97,7 +100,8 @@ export function ShopsPage() {
       {
         lodging: (tier) =>
           t('shops.tavern.lodging', { tier: t(`shops.tavern.tiers.${tier}`) }),
-        meal: (tier) => t('shops.tavern.meal', { tier: t(`shops.tavern.tiers.${tier}`) }),
+        meal: (tier) =>
+          t('shops.tavern.meal', { tier: t(`shops.tavern.mealTiers.${tier}`) }),
         drink: (key) => t(`shops.tavern.drinks.${key}`),
       },
       { id: crypto.randomUUID(), now: Date.now() },
@@ -159,12 +163,10 @@ export function ShopsPage() {
         <p className="page-description">{t('shops.description')}</p>
       </header>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+      <div className="grid items-start gap-6 grid-cols-1 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
         <div className="flex flex-col gap-6">
           <section className={panelClass('flex flex-col gap-4 p-4')}>
-            <h2 className="text-lg font-semibold text-ink-50">
-              {t('shops.settings.title')}
-            </h2>
+            <h2 className="panel-title">{t('shops.settings.title')}</h2>
             <SelectField
               label={t('shops.settings.kind')}
               value={settings.kind}
@@ -231,37 +233,30 @@ export function ShopsPage() {
           </section>
 
           <section className={panelClass('flex flex-col gap-3 p-4')}>
-            <h2 className="text-lg font-semibold text-ink-50">{t('shops.list.title')}</h2>
+            <h2 className="panel-title">{t('shops.list.title')}</h2>
             {saved.length === 0 ? (
               <p className="text-sm text-ink-300">{t('shops.list.empty')}</p>
             ) : (
               <ul className="flex flex-col gap-2">
                 {saved.map((item) => (
                   <li key={item.id} className="flex items-center gap-2">
-                    <div className="min-w-0 flex-1">
-                      <p
-                        className={`truncate text-sm font-semibold ${item.id === openId ? 'text-arcane-300' : 'text-ink-100'}`}
-                      >
-                        {item.name}
-                      </p>
-                      <p className="text-xs text-ink-400">
-                        {t(`shops.kinds.${item.settings.kind}`)}
-                      </p>
-                    </div>
-                    <IconButton
-                      label={t('shops.list.open', { name: item.name })}
-                      variant="ghost"
-                      size="sm"
+                    <button
+                      type="button"
+                      aria-pressed={item.id === openId}
+                      className="selection-row min-w-0 flex-1"
                       onClick={() => {
                         setOpenId(item.id);
                         setMessage(null);
                       }}
                     >
-                      <FolderOpen size={16} aria-hidden="true" />
-                    </IconButton>
+                      <span className="block truncate font-semibold">{item.name}</span>
+                      <span className="block text-xs font-normal text-ink-400">
+                        {t(`shops.kinds.${item.settings.kind}`)}
+                      </span>
+                    </button>
                     <IconButton
+                      variant="remove"
                       label={t('shops.list.delete', { name: item.name })}
-                      variant="ghost"
                       size="sm"
                       onClick={() => void remove(item)}
                     >
@@ -298,7 +293,25 @@ export function ShopsPage() {
                 shop={shop}
                 catalog={catalog}
                 onQuantity={quantity}
+                onBuy={(line, name) => {
+                  setMessage(null);
+                  setBuying({ line, name });
+                }}
               />
+              {buying && shop.lines[buying.line] && (
+                <BuyDialog
+                  line={shop.lines[buying.line]!}
+                  name={buying.name}
+                  entries={catalogState.data?.entries}
+                  onClose={() => setBuying(null)}
+                  onBought={(text, count) => {
+                    const { kind, quantity: stock } = shop.lines[buying.line]!;
+                    if (kind !== 'service') quantity(buying.line, stock - count);
+                    setBuying(null);
+                    setMessage({ text, tone: 'success' });
+                  }}
+                />
+              )}
             </>
           ) : (
             <p className={panelClass('p-6 text-sm text-ink-300')}>

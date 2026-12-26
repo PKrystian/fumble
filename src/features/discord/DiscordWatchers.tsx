@@ -2,7 +2,12 @@ import { useEffect } from 'react';
 import { isDmCharacter } from '@/features/character/model';
 import { useCharacterStore } from '@/features/character/store';
 import { useRollStore } from '@/features/dice/rollStore';
-import { sortCombatants, type Combatant } from '@/features/initiative/model';
+import {
+  isDefeated,
+  nextUp,
+  sortCombatants,
+  type Combatant,
+} from '@/features/initiative/model';
 import { useInitiativeStore } from '@/features/initiative/store';
 import { useLiveHost } from '@/features/live/hostStore';
 import { localizePath } from '@/i18n/pathUtils';
@@ -37,13 +42,13 @@ export function DiscordWatchers() {
       useRollStore.subscribe((state, previous) => {
         const known = new Set(previous.log.map((entry) => entry.id));
         for (const entry of state.log.filter((row) => !known.has(row.id)).reverse())
-          post('rolls', () => rollMessage(entry, t));
+          post('rolls', () => rollMessage(entry, t, locale));
       }),
       useLiveHost.subscribe((state, previous) => {
         const known = new Set(previous.rolls.map((roll) => roll.id));
         for (const roll of state.rolls.filter((row) => !known.has(row.id)).reverse())
           post('liveRolls', () =>
-            rollMessage(roll.entry, t, roll.name || t('character.unnamed')),
+            rollMessage(roll.entry, t, locale, roll.name || t('character.unnamed')),
           );
         if (state.status === 'open' && previous.status !== 'open' && state.code) {
           const link = `${window.location.origin}${import.meta.env.BASE_URL.replace(/\/$/, '')}${localizePath('/live', locale)}?join=${state.code}`;
@@ -53,7 +58,13 @@ export function DiscordWatchers() {
       useInitiativeStore.subscribe((state, previous) => {
         const order = visibleOrder(state.combatants);
         if (state.round > previous.round && state.round > 0)
-          post('rounds', () => roundMessage(state.round, order, t));
+          post('rounds', () =>
+            roundMessage(
+              state.round,
+              order.filter((row) => !isDefeated(row)),
+              t,
+            ),
+          );
         if (
           previous.round > 0 &&
           (state.round === 0 ||
@@ -63,10 +74,8 @@ export function DiscordWatchers() {
         if (state.turnId === previous.turnId || state.round === 0) return;
         const current = order.find((row) => row.id === state.turnId);
         if (!current) return;
-        const next = order[(order.indexOf(current) + 1) % order.length]!;
-        post('turns', () =>
-          turnMessage(current, next === current ? null : next, state.round, t),
-        );
+        const next = nextUp(order, current.id) ?? null;
+        post('turns', () => turnMessage(current, next, state.round, t));
       }),
       useCharacterStore.subscribe((state, previous) => {
         for (const character of Object.values(state.characters)) {

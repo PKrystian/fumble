@@ -7,14 +7,17 @@ import type {
   SpellEntry,
 } from '@/data/compendium/types';
 import { createCharacter, type Character } from './model';
+import { entriesToPlainText } from '@/features/compendium/plainText';
 import {
-  entriesToPlainText,
+  collectGrantedSpellSlugs,
   findSubclass,
   findSubclassPair,
   hitPointBonus,
   multiclassGains,
+  spellLands,
   subclassKey,
   syncClassFeatures,
+  type ProficiencyLabel,
 } from './compendiumSync';
 
 function makeCharacter(overrides: Partial<Character> = {}): Character {
@@ -141,7 +144,7 @@ describe('syncClassFeatures', () => {
           level: 1,
           name: 'Unarmored Defense',
           entries: [
-            'Your Armor Class equals 10 plus your Dexterity and your Wisdom modifiers.',
+            "While you aren't wearing armor or wielding a Shield, your Armor Class equals 10 plus your Dexterity and your Wisdom modifiers.",
           ],
         },
       ],
@@ -195,6 +198,62 @@ describe('syncClassFeatures', () => {
     const background = makeBackground({ tools: 'Gaming Set' });
     const patch = syncClassFeatures(character, cls, undefined, undefined, background);
     expect(patch.toolProficiencies).toBe("Thieves' Tools, Gaming Set");
+  });
+
+  it('compares whole proficiency names when it merges them', () => {
+    const picked = (tools: string[], weaponNames: string[]) =>
+      makeCharacter({
+        features: [
+          {
+            id: 'p',
+            name: 'Tools',
+            source: '',
+            notes: '',
+            grants: { tools, weaponNames },
+          },
+        ],
+      });
+    const patch = syncClassFeatures(
+      picked(['Lute', 'Flute'], ['Hand Crossbow', 'martial']),
+      makeClass({
+        toolProficiencies: 'Flute',
+        weaponProficiencies: 'Simple, Martial weapons; Crossbow, Hand',
+      }),
+      undefined,
+      undefined,
+      undefined,
+    );
+    expect(patch.toolProficiencies).toBe('Flute, Lute');
+    expect(patch.weaponProficiencies).toBe(
+      'Simple, Martial weapons; Crossbow, Hand, Hand Crossbow',
+    );
+  });
+
+  it('leaves out placeholder features', () => {
+    const feature = (name: string, level: number) => ({ name, level, entries: [] });
+    const features = [
+      feature('Subclass Feature', 3),
+      feature('Ability Score Improvement', 4),
+      feature('Ability Score Improvement', 6),
+      feature('Extra Attack', 5),
+    ];
+    const cls = makeClass({ features });
+    const names = (extra: Character['features']) =>
+      syncClassFeatures(
+        makeCharacter({ level: 6, features: extra }),
+        cls,
+        undefined,
+        undefined,
+        undefined,
+      ).features!.flatMap((item) => (item.auto ? [item.source] : []));
+    expect(names([])).toEqual(['Fighter 4', 'Fighter 6', 'Fighter 5']);
+    expect(
+      names([
+        { id: 'a', name: 'Alert', source: 'Fighter 4', notes: '', featId: 'alert' },
+        { id: 'b', name: 'Ability Score Improvement', source: 'Fighter 6', notes: '' },
+        { id: 'c', name: 'Own note', source: 'Fighter 5', notes: '' },
+      ]),
+    ).toEqual(['Fighter 5']);
   });
 
   it('syncs walk/fly/swim/climb speed from the species', () => {
@@ -342,6 +401,9 @@ describe('subclass lookup', () => {
     expect(findSubclass(localized, 'evoker|xphb')).toBe(newSubclass);
     expect(findSubclass(localized, 'Evoker')).toBe(oldSubclass);
     expect(findSubclass(undefined, 'Evoker')).toBeUndefined();
+    const hexblade = { ...oldSubclass, name: 'The Hexblade', source: 'XGE' };
+    const warlock = makeClass({ subclasses: [hexblade] });
+    expect(findSubclass(warlock, 'Sze\u015bcioostrze|XGE')).toBe(hexblade);
     expect(findSubclass(localized, ' ')).toBeUndefined();
   });
 
@@ -450,6 +512,63 @@ describe('granted spells', () => {
     expect(patch.spells?.every((s) => s.prepared && s.auto)).toBe(true);
   });
 
+  it('grants only the spells of the chosen land', () => {
+    const table = (caption: string, spell: string) => ({
+      type: 'table' as const,
+      caption,
+      colLabels: ['Druid Level', 'Circle Spells'],
+      rows: [['3rd', `{@spell ${spell}}`]],
+    });
+    const land = {
+      ...makeSubclass(),
+      features: [
+        {
+          name: 'Circle of the Land',
+          level: 3,
+          entries: [
+            {
+              type: 'entries' as const,
+              name: 'Circle Spells',
+              entries: [table('Arid Land', 'sleep'), table('Polar Land', 'counterspell')],
+            },
+          ],
+        },
+      ],
+    };
+    const spells = (circleLand?: string) =>
+      syncClassFeatures(
+        makeCharacter({ level: 5, ...(circleLand ? { circleLand } : {}) }),
+        makeClass(),
+        land,
+        undefined,
+        undefined,
+        { subclass: land, spellIndex },
+      ).spells!.map((spell) => spell.name);
+    expect(spellLands(land.features, 5)).toEqual(['Arid Land', 'Polar Land']);
+    expect(spellLands(land.features, 2)).toEqual([]);
+    expect(spellLands(undefined, 5)).toEqual([]);
+    expect(spells()).toEqual([]);
+    expect(spells('Arid Land')).toEqual(['Sen']);
+    expect(spells('Polar Land')).toEqual(['Kontrzaklęcie']);
+  });
+
+  it('reads lists of spells that a feature keeps prepared', () => {
+    expect(
+      collectGrantedSpellSlugs(
+        [
+          {
+            name: 'Star Map',
+            level: 3,
+            entries: [
+              'While holding the map, you have the {@spell Guidance|XPHB} and {@spell Guiding Bolt|XPHB} spells prepared.',
+            ],
+          },
+        ],
+        3,
+      ),
+    ).toEqual(['guidance', 'guiding-bolt']);
+  });
+
   it('unlocks higher-level rows as the character levels up', () => {
     const character = makeCharacter({ level: 9 });
     const patch = syncClassFeatures(
@@ -479,9 +598,11 @@ describe('granted spells', () => {
       undefined,
       undefined,
       undefined,
-      { cls, spellIndex },
+      { cls: { ...cls, name: 'English name' }, spellIndex },
     );
-    expect((patch.spells ?? []).map((s) => s.name)).toEqual(['Boskie Uderzenie']);
+    expect((patch.spells ?? []).map((s) => [s.name, s.source])).toEqual([
+      ['Boskie Uderzenie', cls.name],
+    ]);
   });
 
   it('keeps manually added spells and does not duplicate a granted one', () => {
@@ -638,7 +759,7 @@ describe('multiclass synchronization', () => {
     shortswords: 'Shortsword',
     thievesTools: "Thieves' Tools",
     tinkersTools: "Tinker's Tools",
-  };
+  } as Record<ProficiencyLabel, string>;
   const wizard = makeClass({
     id: 'wizard',
     name: 'Wizard',
@@ -990,5 +1111,112 @@ describe('hit point and armor features', () => {
       featureBonus: 5,
       featureSources: ['Draconic Resilience', 'Krasnolud'],
     });
+  });
+
+  it('adds hit points from feats and marks half proficiency', () => {
+    const bard = makeClass({
+      id: 'bard',
+      name: 'Bard',
+      source: 'XPHB',
+      features: [{ level: 2, name: 'Jack of All Trades', entries: ['Half.'] }],
+    });
+    const feat = (featId: string) => ({
+      id: featId,
+      name: featId,
+      source: '',
+      notes: '',
+      featId,
+    });
+    const patch = syncClassFeatures(
+      makeCharacter({
+        className: 'bard',
+        level: 3,
+        features: [feat('tough'), feat('boon-of-fortitude'), feat('alert')],
+      }),
+      bard,
+      undefined,
+      undefined,
+      undefined,
+    );
+    expect(patch.hp).toMatchObject({
+      featureBonus: 46,
+      featureSources: ['tough', 'boon-of-fortitude'],
+    });
+    const jack = (source: string) =>
+      syncClassFeatures(
+        makeCharacter({ className: 'bard', level: 2 }),
+        { ...bard, source },
+        undefined,
+        undefined,
+        undefined,
+      ).features!.find((feature) => feature.name === 'Jack of All Trades')!.grants;
+    expect(jack('XPHB')).toEqual({ halfProficiency: 'skills' });
+    expect(jack('PHB')).toEqual({ halfProficiency: 'checks' });
+    expect(
+      syncClassFeatures(
+        makeCharacter({ level: 2, features: [feat('tough-phb')] }),
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+      ).hp,
+    ).toMatchObject({ featureBonus: 4 });
+  });
+
+  it('uses the sheet language for sources and links the background feat', () => {
+    const patch = syncClassFeatures(
+      makeCharacter({ level: 1 }),
+      undefined,
+      undefined,
+      makeSpecies(),
+      makeBackground({ feat: 'Magic Initiate (Cleric)' }),
+      { labels: { species: 'Gatunek', background: 'Pochodzenie' }, locale: 'pl' },
+    );
+    expect(patch.features!.map((feature) => feature.source)).toEqual(
+      expect.arrayContaining(['Gatunek', 'Pochodzenie']),
+    );
+    expect(patch.features!.some((feature) => feature.featId === 'magic-initiate')).toBe(
+      true,
+    );
+    const two = syncClassFeatures(
+      makeCharacter({ level: 1 }),
+      undefined,
+      undefined,
+      undefined,
+      makeBackground({ feat: 'Alert, Tough' }),
+    );
+    expect(two.features!.some((feature) => feature.featId)).toBe(false);
+  });
+
+  it('replaces tool choices with the picked tools and keeps lineage speed', () => {
+    const picked = (toolChoice: 'class' | 'background', tool: string) => ({
+      id: tool,
+      name: tool,
+      source: '',
+      notes: '',
+      grants: { toolChoice, tools: [tool] },
+    });
+    const patch = syncClassFeatures(
+      makeCharacter({
+        className: 'bard',
+        level: 1,
+        features: [
+          picked('class', 'Lute'),
+          picked('background', 'Dice set'),
+          { id: 'l', name: 'Wood Elf', source: '', notes: '', grants: { walkSpeed: 35 } },
+        ],
+      }),
+      makeClass({
+        id: 'bard',
+        toolProficiencies: 'Choose 3 musical instruments, Forgery kit',
+      }),
+      undefined,
+      makeSpecies({ walkSpeed: 30 }),
+      makeBackground({ tools: 'Choose one gaming set' }),
+    );
+    expect(patch.toolProficiencies).toContain('Forgery kit');
+    expect(patch.toolProficiencies).toContain('Lute');
+    expect(patch.toolProficiencies).not.toMatch(/choose/i);
+    expect(patch.speed).toMatchObject({ walk: 35 });
   });
 });

@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { DEFAULT_LOCALE } from '../../src/i18n/locales';
 import { removeScriptElements } from '../../src/seo/removeScriptElements';
 import { spaFallbackScript } from '../../src/seo/spaFallback';
+import { buttonClass } from '../../src/features/ui/styles';
 import { translate } from '../../src/i18n/translate';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
@@ -40,14 +41,21 @@ html = html
   .replace(/<main id="prerendered-content"[\s\S]*?<\/main>/, '')
   .replace(
     appMount,
-    `${appMount}<main id="prerendered-content" data-prerendered="true"><h1>${escapeHtml(title)}</h1><p>${escapeHtml(message)}</p><a href="/">${escapeHtml(backLink)}</a></main>`,
+    `${appMount}<main id="prerendered-content" data-prerendered="true"><div class="page-shell flex min-h-dvh flex-col items-center justify-center gap-4 text-center"><a href="/" data-not-found-home class="font-display text-2xl font-bold text-ink-50">Fumble</a><p class="font-display text-6xl font-bold text-ember-400">404</p><h1 class="page-title" data-not-found="title">${escapeHtml(title)}</h1><p class="text-ink-200" data-not-found="message">${escapeHtml(message)}</p><a href="/" data-not-found-home data-not-found="backLink" class="${buttonClass({ variant: 'primary' })}">${escapeHtml(backLink)}</a></div></main>`,
   );
 
-writeFileSync(join(DIST, 'spa-fallback.js'), spaFallbackScript());
+writeFileSync(
+  join(DIST, 'spa-fallback.js'),
+  spaFallbackScript({
+    title: translate('pl', 'notFound.title'),
+    message: translate('pl', 'notFound.message'),
+    backLink: translate('pl', 'notFound.backLink'),
+  }),
+);
 writeFileSync(
   join(DIST, '404.html'),
   removeScriptElements(html).replace(
     '</head>',
-    '    <script src="/spa-fallback.js"></script>\n  </head>',
+    '    <script src="/theme.js"></script>\n    <script src="/spa-fallback.js"></script>\n  </head>',
   ),
 );

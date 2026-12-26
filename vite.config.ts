@@ -26,6 +26,7 @@ export default defineConfig(() => ({
   ],
   build: {
     chunkSizeWarningLimit: 7000,
+    assetsInlineLimit: (file: string) => (file.endsWith('.json') ? false : undefined),
   },
   resolve: {
     alias: {

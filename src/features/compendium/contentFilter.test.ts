@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { CompendiumEntryBase } from '@/data/compendium/types';
-import { FUMBLE_SOURCE } from '@/features/homebrew/fumbleHomebrew';
+import { FUMBLE_SOURCE } from '@/features/homebrew/fumbleCampaigns';
 import { HOMEBREW_SOURCE } from '@/features/homebrew/store';
 import { applyContentMode } from './contentFilter';
 

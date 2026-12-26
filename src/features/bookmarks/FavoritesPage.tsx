@@ -143,19 +143,14 @@ export function FavoritesPage() {
                           </Link>
                           <div className="flex gap-1">
                             {item.favorite && item.note.trim() && (
-                              <Button
-                                size="sm"
-                                variant="ghost"
-                                onClick={() => unfavorite(item)}
-                              >
+                              <Button size="sm" onClick={() => unfavorite(item)}>
                                 {t('bookmarks.unfavorite')}
                               </Button>
                             )}
                             <IconButton
+                              variant="danger"
                               label={t('bookmarks.remove', { name: label(item) })}
-                              variant="ghost"
                               size="sm"
-                              className="hover:text-red-300"
                               onClick={() => void remove(item)}
                             >
                               <Trash2 size={16} aria-hidden="true" />

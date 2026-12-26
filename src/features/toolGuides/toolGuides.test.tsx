@@ -43,7 +43,7 @@ describe('tool guides', () => {
       </MemoryRouter>,
     );
     expect(
-      screen.getByRole('heading', { name: 'Jak korzystać z rzutów kośćmi' }),
+      screen.getByRole('heading', { name: 'Jak używać rzutów kośćmi' }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: 'Pytania i odpowiedzi' }),
@@ -65,9 +65,7 @@ describe('tool guides', () => {
     expect(renderToolGuide('/dm/encounter')).toContain(
       'How to use the encounter builder',
     );
-    expect(renderToolGuide('/pl/dm/encounter')).toContain(
-      'Jak korzystać z kreatora starć',
-    );
+    expect(renderToolGuide('/pl/dm/encounter')).toContain('Jak używać kreatora starć');
     expect(renderToolGuide('/compendium')).toBe('');
   });
 });

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { conditionSummary } from '@/features/character/conditionSummary';
 import {
+  abilityScore,
   ABILITY_KEYS,
   abilityModifier,
   activeEffects,
@@ -14,11 +15,10 @@ import {
   savingThrowBonus,
   SKILLS,
   skillBonus,
-  spellAttackBonus,
-  spellSaveDc,
-  walkingSpeed,
+  castingSources,
   type Character,
 } from '@/features/character/model';
+import { walkingSpeed } from '@/features/character/situations';
 import { useCharacterLabels } from '@/features/character/useCharacterLabels';
 import { coinText } from '@/features/treasury/format';
 import { FormDialog } from '@/features/ui/FormDialog';
@@ -71,8 +71,7 @@ export function LiveCharacterDialog({
   const label = useCharacterLabels()(character);
   const name = character.name.trim() || t('character.unnamed');
   const none = t('live.details.none');
-  const dc = spellSaveDc(character);
-  const attack = spellAttackBonus(character);
+  const casting = castingSources(character);
   const slots = character.spellSlots
     .filter(
       (slot) => slot.level <= MAX_SPELL_LEVEL && slot.longRestMax + slot.shortRestMax > 0,
@@ -191,8 +190,8 @@ export function LiveCharacterDialog({
           rows={ABILITY_KEYS.map((key) => [
             t(`character.sheet.abilities.${key}`),
             t('live.details.abilityValue', {
-              score: character.abilities[key],
-              modifier: formatModifier(abilityModifier(character.abilities[key])),
+              score: abilityScore(character, key),
+              modifier: formatModifier(abilityModifier(abilityScore(character, key))),
               save: formatModifier(savingThrowBonus(character, key)),
             }),
           ])}
@@ -224,11 +223,18 @@ export function LiveCharacterDialog({
         </p>
       </Section>
 
-      {(dc !== null || spells.length > 0) && (
+      {(casting.length > 0 || spells.length > 0) && (
         <Section title={t('live.details.spells')}>
-          {dc !== null && (
-            <p>{t('live.details.spellStats', { dc, attack: formatModifier(attack!) })}</p>
-          )}
+          {casting.map(({ name: source, dc, attack }) => (
+            <p key={source}>
+              {[
+                casting.length > 1 ? source : '',
+                t('live.details.spellStats', { dc, attack: formatModifier(attack) }),
+              ]
+                .filter(Boolean)
+                .join(': ')}
+            </p>
+          ))}
           {slots.length > 0 && <p className="mt-1 text-ink-300">{slots.join(', ')}</p>}
           <div className="mt-2">
             <List items={spells} empty={none} />

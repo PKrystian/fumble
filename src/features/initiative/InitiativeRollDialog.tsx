@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import { Dices } from 'lucide-react';
 import { Button, IconButton, Select, TextInput } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
+import { useDialogDraft } from '@/features/ui/discardGuard';
 import { useT } from '@/i18n/useT';
 import { parseCombatStat, statText } from './combatStats';
 import { InitiativeDialog } from './InitiativeDialog';
@@ -37,6 +38,7 @@ function RollRow({
   const id = useId();
   const updateCombatant = useInitiativeStore((state) => state.updateCombatant);
   const [draft, setDraft] = useState<string | null>(null);
+  useDialogDraft(draft);
   const parsed = draft === null ? undefined : parseCombatStat(draft, true);
   const invalid = draft !== null && parsed !== null && !isInitiativeBonus(parsed);
   const commit = (value: string) => {

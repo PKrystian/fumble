@@ -2,18 +2,15 @@ import { create } from 'zustand';
 import type { RollMode } from '@/features/dice/engine';
 import { useRollStore } from '@/features/dice/rollStore';
 import {
-  combineRolls,
+  mergeRolls,
   effectDice,
   effectRoll,
   formatModifier,
-  type AbilityKey,
   type Character,
 } from './model';
+import { d20Penalty, situationRoll, type RollKind } from './situations';
 
-export interface RollKind {
-  target: 'save' | 'check' | 'attack' | 'initiative';
-  ability?: AbilityKey;
-}
+export type { RollKind };
 
 interface SheetRollModeState {
   mode: RollMode;
@@ -48,10 +45,14 @@ export function useSheetRoll(character: Character, fallbackName: string) {
     mode,
     rollCheck: (label: string, bonus: number, kind?: RollKind) =>
       roll(
-        d20Expression(bonus) +
+        d20Expression(bonus - (kind ? d20Penalty(character) : 0)) +
           (kind ? effectDice(character, kind.target, kind.ability) : ''),
         kind
-          ? combineRolls(mode, effectRoll(character, kind.target, kind.ability))
+          ? mergeRolls(
+              mode,
+              effectRoll(character, kind.target, kind.ability),
+              situationRoll(character, kind),
+            )
           : mode,
         rollLabel(character, label, fallbackName),
       ),

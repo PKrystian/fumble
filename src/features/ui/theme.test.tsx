@@ -44,7 +44,7 @@ describe('theme', () => {
         <ThemeSwitcher />
       </MemoryRouter>,
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Change theme' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Change theme/ }));
     expect(screen.getByRole('option', { name: 'Dark' })).toHaveFocus();
     fireEvent.keyDown(screen.getByRole('option', { name: 'Dark' }), { key: 'ArrowDown' });
     expect(screen.getByRole('option', { name: 'Light' })).toHaveFocus();
@@ -60,29 +60,33 @@ describe('theme', () => {
     expect(useThemeStore.getState().theme).toBe('light');
     expect(root.dataset.theme).toBe('light');
     expect(JSON.parse(localStorage.getItem(THEME_KEY)!).state.theme).toBe('light');
-    expect(screen.getByRole('button', { name: 'Change theme' })).toHaveTextContent(
+    expect(screen.getByRole('button', { name: /^Change theme/ })).toHaveTextContent(
       'Light',
     );
 
-    fireEvent.keyDown(screen.getByRole('button', { name: 'Change theme' }), { key: 'x' });
+    fireEvent.keyDown(screen.getByRole('button', { name: /^Change theme/ }), {
+      key: 'x',
+    });
     expect(screen.queryByRole('listbox')).toBeNull();
-    fireEvent.keyDown(screen.getByRole('button', { name: 'Change theme' }), { key: ' ' });
+    fireEvent.keyDown(screen.getByRole('button', { name: /^Change theme/ }), {
+      key: ' ',
+    });
     fireEvent.keyDown(screen.getByRole('option', { name: 'Light' }), { key: ' ' });
-    fireEvent.keyDown(screen.getByRole('button', { name: 'Change theme' }), {
+    fireEvent.keyDown(screen.getByRole('button', { name: /^Change theme/ }), {
       key: 'Enter',
     });
     fireEvent.keyDown(screen.getByRole('option', { name: 'Light' }), { key: 'Escape' });
-    fireEvent.keyDown(screen.getByRole('button', { name: 'Change theme' }), {
+    fireEvent.keyDown(screen.getByRole('button', { name: /^Change theme/ }), {
       key: 'ArrowDown',
     });
     fireEvent.click(screen.getByRole('listbox'));
     fireEvent.keyDown(window, { key: 'Tab' });
     fireEvent.click(screen.getByRole('option', { name: 'Dark' }));
     expect(useThemeStore.getState().theme).toBe('dark');
-    fireEvent.click(screen.getByRole('button', { name: 'Change theme' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Change theme/ }));
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByRole('listbox')).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Change theme' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Change theme/ }));
     fireEvent.click(document.body);
     expect(screen.queryByRole('listbox')).toBeNull();
   });
@@ -93,10 +97,10 @@ describe('theme', () => {
         <ThemeSwitcher compact />
       </MemoryRouter>,
     );
-    expect(screen.getByRole('button', { name: 'Change theme' })).not.toHaveTextContent(
+    expect(screen.getByRole('button', { name: /^Change theme/ })).not.toHaveTextContent(
       'Dark',
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Change theme' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Change theme/ }));
     expect(screen.getByRole('listbox')).toHaveClass('fixed');
     localStorage.setItem(
       THEME_KEY,

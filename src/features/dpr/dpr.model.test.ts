@@ -390,7 +390,7 @@ describe('importers', () => {
     expect(monsterAttacks({ ...short, actions: [] }, short)[0]!.name).toBe('Rend');
   });
 
-  it('uses a plain multiattack count for the first attack', () => {
+  it('uses a plain multiattack count for the strongest attack', () => {
     const base = monster('adult-red-dragon');
     const generic: MonsterEntry = {
       ...base,
@@ -402,9 +402,48 @@ describe('importers', () => {
       ],
       bonusActions: [],
     };
-    expect(monsterAttacks(generic).map((attack) => attack.count)).toEqual([2, 1]);
+    expect(monsterAttacks(generic).map((attack) => attack.count)).toEqual([2]);
     const none = { ...generic, actions: generic.actions.slice(1) };
-    expect(monsterAttacks(none).map((attack) => attack.count)).toEqual([1, 1]);
+    expect(monsterAttacks(none).map((attack) => attack.count)).toEqual([1]);
+  });
+
+  it('counts what a monster can do in one turn', () => {
+    const turn = (id: string) =>
+      monsterAttacks(monster(id)).map(({ name, count, damage }) => [count, name, damage]);
+    expect(turn('goblin-warrior')).toEqual([[1, 'Scimitar', '1d6 + 2']]);
+    expect(turn('ogre')).toEqual([[1, 'Greatclub', '2d8 + 4']]);
+    expect(turn('archmage')).toEqual([[4, 'Arcane Burst', '4d10 + 5']]);
+    expect(turn('bandit-captain')).toEqual([[2, 'Pistol', '1d10 + 3']]);
+    expect(turn('zephyros')).toEqual([[2, 'Staff of the Magi', '3d6 + 10']]);
+    expect(turn('azaka-stormfang')).toHaveLength(1);
+    expect(turn('auril-third-form')).toEqual([[2, 'Polar Ray', '4d6']]);
+    expect(turn('ancient-sea-serpent').map(([, name]) => name)).toEqual([
+      'Bite',
+      'Constrict',
+      'Rime Breath',
+    ]);
+    expect(turn('archduke-zariel-of-avernus').map(([count]) => count)).toEqual([2, 1]);
+    expect(turn('wererat-mm').map(([count]) => count)).toEqual([1, 1]);
+    expect(turn('adult-brass-dragon-mm').at(-1)).toEqual([1, 'Breath Weapons', '13d6']);
+    expect(turn('aartuk-elder')).toEqual([[2, 'Branch', '2d6 + 4']]);
+    expect(turn('adult-amethyst-dragon').at(-1)).toEqual([
+      1,
+      'Singularity Breath',
+      '10d8',
+    ]);
+  });
+
+  it('reads damage from the sentence after the saving throw', () => {
+    expect(
+      parseAction(
+        'Each creature in that area must make a {@dc 20} Strength saving throw. On a failed save, the creature takes 45 ({@damage 10d8}) force damage. On a successful save, the creature takes half as much damage.',
+      ),
+    ).toEqual({ kind: 'save', dc: 20, damage: '10d8', half: true });
+    expect(
+      parseAction(
+        '{@atk mw} {@hit +13} to hit. {@h}15 ({@damage 2d8 + 6}) force damage.',
+      ),
+    ).toEqual({ kind: 'attack', bonus: 13, damage: '2d8 + 6' });
   });
 
   it('builds weapon attacks', () => {

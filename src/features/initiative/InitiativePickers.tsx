@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Users } from 'lucide-react';
 import { normalizeSearchText } from '@/data/compendium/searchText';
 import { isDmCharacter } from '@/features/character/model';
 import { useCharacterList } from '@/features/character/store';
@@ -72,10 +73,14 @@ export function CombatantPicker({
 
 export function CharacterPicker({
   onAdd,
+  onAddParty,
+  tracked,
   onClose,
   blocked,
 }: {
   onAdd: (row: NewCombatant) => boolean;
+  onAddParty: (rows: NewCombatant[]) => boolean;
+  tracked: ReadonlySet<string>;
   onClose: () => void;
   blocked: boolean;
 }) {
@@ -85,6 +90,7 @@ export function CharacterPicker({
     (character) => !local.some((row) => row.id === character.id),
   );
   const characters = [...local, ...live];
+  const party = characters.filter((row) => !isDmCharacter(row) && !tracked.has(row.id));
   const [selectedId, setSelectedId] = useState('');
   const [query, setQuery] = useState('');
   const [role, setRole] = useState('all');
@@ -157,6 +163,15 @@ export function CharacterPicker({
               <option value="dm">{t('initiative.dmRole')}</option>
             </Select>
           </label>
+          {party.length > 1 && (
+            <Button
+              disabled={blocked}
+              onClick={() => onAddParty(party.map((row) => characterCombatant(row, t)))}
+            >
+              <Users size={16} aria-hidden="true" />
+              {t('initiative.addParty', { count: party.length })}
+            </Button>
+          )}
           <p className="text-sm text-ink-300" role="status">
             {t('initiative.results', { count: results.length })}
           </p>

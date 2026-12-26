@@ -1,7 +1,9 @@
 import {
+  abilityScore,
   ABILITY_KEYS,
   SKILLS,
   armorClass,
+  effectiveMaxHp,
   classLevel,
   type Character,
 } from '@/features/character/model';
@@ -93,10 +95,14 @@ const CREATURE_TYPES: Readonly<Record<string, string>> = {
   czart: 'fiend',
   giant: 'giant',
   olbrzym: 'giant',
+  fej: 'fey',
   humanoid: 'humanoid',
+  humanoidalny: 'humanoid',
   monstrosity: 'monstrosity',
+  monstrum: 'monstrosity',
   potworność: 'monstrosity',
   ooze: 'ooze',
+  maź: 'ooze',
   szlam: 'ooze',
   plant: 'plant',
   roślina: 'plant',
@@ -204,7 +210,11 @@ export function characterToFoundry(character: Character, context: CharacterConte
           armor: { value: entry.baseAc ?? 0 },
           type: { value: entry.armorType, baseItem: '' },
         })
-      : item(entry.name, 'loot', { ...described(entry.notes), quantity: entry.quantity }),
+      : item(entry.name, 'loot', {
+          ...described(entry.notes),
+          quantity: entry.quantity,
+          ...(entry.equipped === undefined ? {} : { equipped: entry.equipped }),
+        }),
   );
   const skills = Object.fromEntries(
     SKILLS.map((skill) => [
@@ -228,7 +238,7 @@ export function characterToFoundry(character: Character, context: CharacterConte
         ABILITY_KEYS.map((key) => [
           key,
           {
-            value: character.abilities[key],
+            value: abilityScore(character, key),
             proficient: character.savingThrowProficiencies.includes(key) ? 1 : 0,
           },
         ]),
@@ -237,7 +247,7 @@ export function characterToFoundry(character: Character, context: CharacterConte
         ac: { calc: 'flat', flat: armorClass(character) },
         hp: {
           value: character.hp.current,
-          max: character.hp.max,
+          max: effectiveMaxHp(character.hp),
           temp: character.hp.temp || null,
         },
         movement: {

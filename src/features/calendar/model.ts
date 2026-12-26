@@ -1,5 +1,5 @@
 export const CALENDAR_KEY = 'fumble-calendar';
-export const CALENDAR_VERSION = 1;
+export const CALENDAR_VERSION = 2;
 export const EVENT_LIMIT = 500;
 export const WEATHER_LIMIT = 400;
 export const TITLE_LIMIT = 120;
@@ -53,8 +53,10 @@ export interface CalendarDef {
   preset: Preset;
   months: MonthDef[];
   weekdays: string[];
+  weekdaysShort?: string[];
   weekMode: 'month' | 'continuous';
   moon: number;
+  firstNewMoon?: number;
   suffix: string;
 }
 
@@ -134,6 +136,23 @@ const HARPTOS: CalendarDef = {
   suffix: 'DR',
 };
 
+const FESTIVALS_PL: Readonly<Record<string, string>> = {
+  Midwinter: 'Środek zimy',
+  Greengrass: 'Zielone Święto',
+  Midsummer: 'Środek lata',
+  Shieldmeet: 'Spotkanie Tarcz',
+  Highharvestide: 'Wysokie Żniwa',
+  'Feast of the Moon': 'Święto Księżyca',
+};
+
+const HARPTOS_PL: CalendarDef = {
+  ...HARPTOS,
+  months: HARPTOS.months.map((entry) => ({
+    ...entry,
+    name: FESTIVALS_PL[entry.name] ?? entry.name,
+  })),
+};
+
 const GALIFAR: CalendarDef = {
   preset: 'galifar',
   months: [
@@ -160,10 +179,12 @@ const GREGORIAN_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
 function gregorian(locale: string): CalendarDef {
   const monthName = new Intl.DateTimeFormat(locale, { month: 'long', timeZone: 'UTC' });
-  const weekdayName = new Intl.DateTimeFormat(locale, {
-    weekday: 'long',
-    timeZone: 'UTC',
-  });
+  const weekdayNames = (weekday: 'long' | 'short') => {
+    const format = new Intl.DateTimeFormat(locale, { weekday, timeZone: 'UTC' });
+    return Array.from({ length: 7 }, (_, index) =>
+      format.format(Date.UTC(2024, 0, 1 + index)),
+    );
+  };
   return {
     preset: 'gregorian',
     months: GREGORIAN_DAYS.map((days, index) => ({
@@ -171,11 +192,11 @@ function gregorian(locale: string): CalendarDef {
       days,
       ...(index === 1 ? { leap: true } : {}),
     })),
-    weekdays: Array.from({ length: 7 }, (_, index) =>
-      weekdayName.format(Date.UTC(2024, 0, 1 + index)),
-    ),
+    weekdays: weekdayNames('long'),
+    weekdaysShort: weekdayNames('short'),
     weekMode: 'continuous',
     moon: 29.530589,
+    firstNewMoon: 9.98,
     suffix: '',
   };
 }
@@ -200,7 +221,7 @@ export function calendarDef(
   custom: CustomCalendar,
   locale: string,
 ): CalendarDef {
-  if (preset === 'harptos') return HARPTOS;
+  if (preset === 'harptos') return locale === 'pl' ? HARPTOS_PL : HARPTOS;
   if (preset === 'galifar') return GALIFAR;
   if (preset === 'gregorian') return gregorian(locale);
   return {
@@ -213,29 +234,47 @@ export function calendarDef(
   };
 }
 
-export const isLeapYear = (year: number) => year % 4 === 0;
+type LeapRule = 'fourth' | 'gregorian';
+
+function leapRule(def: CalendarDef): LeapRule {
+  return def.preset === 'gregorian' ? 'gregorian' : 'fourth';
+}
+
+function leapYearsBefore(year: number, rule: LeapRule): number {
+  const last = year - 1;
+  const fourth = Math.floor(last / 4);
+  return rule === 'fourth'
+    ? fourth
+    : fourth - Math.floor(last / 100) + Math.floor(last / 400);
+}
+
+export function isLeapYear(def: CalendarDef, year: number): boolean {
+  return leapYearsBefore(year + 1, leapRule(def)) > leapYearsBefore(year, leapRule(def));
+}
 
 export function monthLength(def: CalendarDef, year: number, index: number): number {
   const month = def.months[index]!;
-  return month.days + (month.leap && isLeapYear(year) ? 1 : 0);
+  return month.days + (month.leap && isLeapYear(def, year) ? 1 : 0);
 }
 
 export function yearLength(def: CalendarDef, year: number): number {
   return def.months.reduce((sum, _, index) => sum + monthLength(def, year, index), 0);
 }
 
-export function daysBeforeYear(def: CalendarDef, year: number): number {
-  const cycle = [1, 2, 3, 4].reduce((sum, value) => sum + yearLength(def, value), 0);
-  const full = Math.floor((year - 1) / 4);
-  let days = full * cycle;
-  for (let value = full * 4 + 1; value < year; value += 1) days += yearLength(def, value);
-  return days;
+export function daysBeforeYear(
+  def: CalendarDef,
+  year: number,
+  rule: LeapRule = leapRule(def),
+): number {
+  const days = def.months.reduce((sum, month) => sum + month.days, 0);
+  const leaps = def.months.filter((month) => month.leap).length;
+  return days * (year - 1) + leaps * leapYearsBefore(year, rule);
 }
 
 export function fromAbsolute(def: CalendarDef, absolute: number): CalendarDate {
-  const average =
-    [1, 2, 3, 4].reduce((sum, value) => sum + yearLength(def, value), 0) / 4;
+  const average = daysBeforeYear(def, 401) / 400;
   let year = Math.max(1, Math.floor(absolute / average) + 1);
+  while (year > 1 && daysBeforeYear(def, year) > absolute) year -= 1;
   while (daysBeforeYear(def, year + 1) <= absolute) year += 1;
   const dayOfYear = absolute - daysBeforeYear(def, year);
   let rest = dayOfYear;
@@ -290,7 +329,8 @@ export function season(def: CalendarDef, date: CalendarDate): Season {
 
 export function moonPhase(def: CalendarDef, absolute: number): MoonPhase | null {
   if (!def.moon) return null;
-  const age = (absolute % def.moon) / def.moon;
+  const days = (absolute - (def.firstNewMoon ?? 0)) % def.moon;
+  const age = (days < 0 ? days + def.moon : days) / def.moon;
   return MOON_PHASES[Math.floor(age * 8 + 0.5) % 8]!;
 }
 
@@ -413,10 +453,34 @@ export function isCalendarData(value: unknown): value is CalendarData {
   );
 }
 
+function withoutCenturyLeapDays(day: number, def: CalendarDef): number {
+  let year = Math.floor(day / 365.25) + 1;
+  while (daysBeforeYear(def, year + 1, 'fourth') <= day) year += 1;
+  const dayOfYear = day - daysBeforeYear(def, year, 'fourth');
+  const february = 59;
+  const dropped = year % 4 === 0 && !isLeapYear(def, year) && dayOfYear >= february;
+  return daysBeforeYear(def, year) + dayOfYear - (dropped ? 1 : 0);
+}
+
+export function migrateCalendar(value: unknown, version: number): unknown {
+  if (version !== 1 || !isCalendarData(value) || value.preset !== 'gregorian')
+    return value;
+  const def = calendarDef(value.preset, value.custom, 'en');
+  const move = (day: number) => withoutCenturyLeapDays(day, def);
+  return {
+    ...value,
+    day: move(value.day),
+    events: value.events.map((event) => ({ ...event, day: move(event.day) })),
+    weather: value.weather.map((weather) => ({ ...weather, day: move(weather.day) })),
+  };
+}
+
 export function isCalendarBackup(
   value: unknown,
 ): value is { state: CalendarData; version: number } {
   return (
-    record(value) && value.version === CALENDAR_VERSION && isCalendarData(value.state)
+    record(value) &&
+    (value.version === CALENDAR_VERSION || value.version === 1) &&
+    isCalendarData(value.state)
   );
 }

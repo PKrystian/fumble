@@ -2,7 +2,7 @@ import type { Entry } from '@/data/compendium/entry';
 import { normalizeSearchText } from '@/data/compendium/searchText';
 import type { Locale } from '@/i18n/locales';
 import { localizePlainText } from '@/features/compendium/markup';
-import type { FumbleHomebrewItem } from './fumbleHomebrew';
+import { type FumbleHomebrewItem } from './fumbleIndex';
 
 export const FUMBLE_LIBRARY_PAGE_SIZE = 50;
 

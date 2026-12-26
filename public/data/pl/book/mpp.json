@@ -20,20 +20,20 @@
           ],
           "by": "Morte"
         },
-        "Planarni podróżnicy często znajdują {@item Mimir|SatO|naśladuje} nieocenione w poznawaniu rzeczywistości i unikaniu zagłady rąk, pazurów, kłów, macek, trąb, pokładełków i innych przydatków niezliczonych drapieżnych i śmiertelnie zrzędliwych mieszkańców multiwersu.",
+        "Planarni podróżnicy często znajdują {@item Mimir|SatO|naśladuje} nieocenione w poznawaniu rzeczywistości i unikaniu zagłady rąk, pazurów, kłów, macek, trąb, pokładełków i innych przydatków niezliczonych drapieżnych i śmiertelnie zrzędliwych mieszkańców multiwersum.",
         {
           "type": "image",
           "href": {
             "type": "internal",
             "path": "book/MPP/000-00-001.sigil-busy.webp"
           },
-          "title": "Stworzenia z każdego zakątka wieloświata tłoczą się na ruchliwych drogach Sigil",
+          "title": "Stworzenia z każdego zakątka multiwersum tłoczą się na ruchliwych drogach Sigil",
           "credit": "Chris Seaman",
           "width": 1700,
           "height": 1136
         },
         "{@creature Morte|ToFW} jednak nie jest {@item mimir|SatO}.",
-        "Morte, pływająca czaszka, posiadająca cechy swoich myśli i zdobywania wiedzy specjalistycznej, jest jednym z wielu wyjątkowych mieszkańców Sigil i wyspecjalizowanym odkrywcą odrębnym. W zamian za udostępnienie dostępu pieniężnego lub przyszłą przysługę Morte szybko udostępnia rad, ostrzegań i komentarzy na temat wielu użytkowników detalicznych. Ta książka zawiera dane zaczerpnięte z opowieści i wędrówek Morte'a. Mimo że są one znalezione, a to, co Morte uznane za prawdę, może nie pasować do wszystkich okoliczności. Czytelniku, strzeż się.",
+        "Morte, pływająca czaszka, posiadająca cechy swoich myśli i zdobywania wiedzy specjalistycznej, jest jednym z wielu wyjątkowych mieszkańców Sigil i wyspecjalizowanym odkrywcą odrębnym. Za odpowiednią sumę lub przyszłą przysługę Morte chętnie dzieli się radami, spostrzeżeniami i uwagami o licznych mieszkańcach planów. Ta książka zawiera dane zaczerpnięte z opowieści i wędrówek Morte'a. Mimo że są one znalezione, a to, co Morte uznane za prawdę, może nie pasować do wszystkich okoliczności. Czytelniku, strzeż się.",
         {
           "type": "section",
           "name": "Korzystanie z bloku statystyk",
@@ -41,23 +41,23 @@
           "id": "001",
           "entries": [
             "Ta książka jest uzupełnieniem {@book Podręcznik Potworów|MM} i wykorzystuje podobną prezentację. Jeśli nie jesteś zaznajomiony z formatem bloku statystyk potworów, przed kontynuowaniem przeczytaj {@book introduction|MM|0} w {@book Podręczniku Potworów|MM}. Ta książka wyjaśnia terminologię związaną z blokami statystyk i podaje zasady dotyczące różnych cech potworów - informacje, które nie są tutaj powtarzane.",
-            "{@book Stat Blocks by Challenge Rating table|MPP|0|Bloki statystyki według oceny wyzwań} sortuje stworzenia w tej książce według oceny wyzwania. Większość tych stworzeń pojawia się w sekcji \"{@book Bestiary A to Z|MPP|1}\", ale te oznaczone gwiazdką (*) pojawiają się w sekcji \"{@book Faction Agents|MPP|1|Agenci frakcji}\".",
+            "{@book Stat Blocks by Challenge Rating table|MPP|0|Bloki statystyk według oceny wyzwania} sortuje stworzenia w tej książce według oceny wyzwania. Większość tych stworzeń pojawia się w sekcji \"{@book Bestiary A to Z|MPP|1}\", ale te oznaczone gwiazdką (*) pojawiają się w sekcji \"{@book Faction Agents|MPP|1|Agenci frakcji}\".",
             {
               "type": "entries",
               "name": "Niezwykłe ataki i magia",
               "page": 4,
               "id": "002",
               "entries": [
-                "Stanowiące zagrożenie zagrożenie i rzucające zaklęcie, które działa w inny sposób. Taki wyjątek jest wyjściowym modułem statystycznym i sposobem, w jaki sposób tworzy się twoje użycie broni lub rzuca zaklęcia; wyjątek nie ma wpływu na działanie broni lub zaklęcia dla innego stworzenia."
+                "Stanowiące zagrożenie i rzucające zaklęcie, które działa w inny sposób. Taki wyjątek to szczególna cecha bloku statystyk i pokazuje, jak dane stworzenie używa broni lub rzuca zaklęcia. Nie wpływa na działanie broni ani zaklęcia u innych stworzeń."
               ]
             },
             {
               "type": "entries",
-              "name": "Wypełnienie kwestii dotyczących magicznego przedmiotu",
+              "name": "Spełnianie wymagań magicznego przedmiotu",
               "page": 4,
               "id": "003",
               "entries": [
-                "Jeśli blok statystyczny zawiera definicję klasy w nawiasie pod nazwą tworzenia, to jest to następstwo, że jest to klasa w celu uzyskania wprowadzenia wstępnego dla magicznych.",
+                "Jeśli blok statystyk zawiera nazwę klasy w nawiasie pod nazwą stworzenia, stworzenie to jest uważane za członka tej klasy w celu spełnienia wymagań wstępnych dla magicznych przedmiotów.",
                 {
                   "type": "image",
                   "href": {
@@ -71,7 +71,7 @@
                 },
                 {
                   "type": "table",
-                  "caption": "Bloki statystyki według oceny wyzwań",
+                  "caption": "Bloki statystyk według oceny wyzwania",
                   "colLabels": [
                     "SW",
                     "Blok statystyk",
@@ -371,7 +371,7 @@
               "entries": [
                 {
                   "type": "entries",
-                  "name": "Samolot zablokowany",
+                  "name": "Plan zablokowany",
                   "page": 4,
                   "id": "006",
                   "entries": [
@@ -391,11 +391,11 @@
             },
             {
               "type": "entries",
-              "name": "Śmierć i samoloty",
+              "name": "Śmierć i plany",
               "page": 4,
               "id": "008",
               "entries": [
-                "Dusze śmiertelnicy, którzy umierają, w końcu powracają jako petenci w odległych zakątkach Planów Zewnętrznych. Tam manifestują się jako wyidealizowane wersje samych siebie. Formy te mogą być do formy, jakie mogą być za życie lub należeć do zupełnie innych tworzeń. Osoba składająca petycję lub inny Niebiański jest Czart, który został zniszczony, może po 100 latach odrodzić się na użytkownika, który ma ten sam charakter, lub może wystąpić, jeśli zostanie połączony z tą powierzchnią i nigdy nie został uruchomiony. Istota, która może zostać odradzana na planach, staje się coraz bardziej niepodobna do swojej podstawowejj formy."
+                "Dusze śmiertelnicy, którzy umierają, w końcu powracają jako petenci w odległych zakątkach Planów Zewnętrznych. Tam manifestują się jako wyidealizowane wersje samych siebie. Formy te mogą być do formy, jakie mogą być za życie lub należeć do zupełnie innych tworzeń. Petent albo inny niebianin lub czart, który zostanie zniszczony, może po 100 latach odrodzić się na planie zgodnym z jego charakterem albo zjednoczyć się z tym planem i nigdy nie wrócić. Istota, która może zostać odradzana na planach, staje się coraz bardziej niepodobna do swojej podstawowej formy."
               ]
             }
           ]
@@ -439,7 +439,7 @@
                       "CE"
                     ],
                     [
-                      "{@book Acheron|MPP|0|Acherona}",
+                      "{@book Acheron|MPP|0|Acheron}",
                       "LN, LE"
                     ],
                     [
@@ -475,11 +475,11 @@
                       "NE"
                     ],
                     [
-                      "{@book Limbo|MPP|0|Otchłań}",
+                      "{@book Limbo|MPP|0|Limbo}",
                       "CN"
                     ],
                     [
-                      "{@book Mechanus|MPP|0|Mechanizm}",
+                      "{@book Mechanus|MPP|0|Mechanus}",
                       "LN"
                     ],
                     [
@@ -537,7 +537,7 @@
                       "page": 6,
                       "id": "00f",
                       "entries": [
-                        "Stworzenie zadaje podwójne zastosowanie obiektu i budowlom."
+                        "Stworzenie zadaje podwójne obrażenia przedmiotom i budowlom."
                       ]
                     }
                   ]
@@ -546,11 +546,11 @@
             },
             {
               "type": "entries",
-              "name": "Acherona",
+              "name": "Acheron",
               "page": 6,
               "id": "010",
               "entries": [
-                "Stworzenia bezprzewodowe pod prądem Acherona mają szorstkę, pokrytą zagrożeniami bezpieczeństwa zbroję lub wżery. Stworzenie źródła zasilania Acherona jest także jednym lub więcej z funkcją, według wyboru:",
+                "Stworzenia, na które wpłynął Acheron, mają szorstką, pokrytą bliznami skórę, która przypomina zbroję lub skorodowany metal. Stworzenie źródła zasilania Acherona jest także jednym lub więcej z funkcją, według wyboru:",
                 {
                   "type": "inset",
                   "id": "011",
@@ -698,7 +698,7 @@
                       "page": 7,
                       "id": "021",
                       "entries": [
-                        "Stworzenie nieistotnych śladów, gdziekolwiek jest znalezione."
+                        "Stworzenie nie zostawia śladów, które wskazywałyby, gdzie było lub dokąd zmierza."
                       ]
                     }
                   ]
@@ -711,7 +711,7 @@
               "page": 7,
               "id": "022",
               "entries": [
-                "Stworzenie systemu transmisji danych Bytopii podlega wyrzeźbieniu, utworzonemu lub wyrzeźbionemu przez doświadczonego rzemieślnika. Stworzenie źródła zasilania Bytopii zasilania jest także jednym lub więcej z funkcją, według wyboru:",
+                "Stworzenia pod wpływem Bytopii wyglądają, jakby wyrzeźbił je, zbudował lub ulepił wybitny rzemieślnik. Stworzenie pod wpływem Bytopii zyskuje też jedną lub kilka z następujących cech do twojego wyboru:",
                 {
                   "type": "inset",
                   "id": "023",
@@ -722,7 +722,7 @@
                       "page": 7,
                       "id": "024",
                       "entries": [
-                        "Po występowaniu w ciągłym fizycznym przypadku z Małym, niemagicznym obiektem przez 1, istota może nasycić obiekt jeden z charakterystycznych właściwości (wybierz jeden lub odrzuć {@dice d6}):",
+                        "Po występowaniu w ciągłym fizycznym przypadku z Malutkim, niemagicznym obiektem przez 1, istota może nasycić obiekt jeden z charakterystycznych właściwości (wybierz jeden lub odrzuć {@dice d6}):",
                         {
                           "type": "list",
                           "style": "list-hang-notitle",
@@ -739,7 +739,7 @@
                             }
                           ]
                         },
-                        "Magia dostępna przez 24 godziny."
+                        "Magiczna właściwość działa przez 24 godziny."
                       ]
                     },
                     {
@@ -781,7 +781,7 @@
                       "page": 8,
                       "id": "029",
                       "entries": [
-                        "Tworzenie otaczającej niewidzialnej, zakłócającej magię aury. Każde utworzenie, które teleportuje się na obszar promieniu 20 stóp od niego, musi zostać zakończone arzut obronny na Kondycję {@dc 15}, wykonanie 16 ({@dice 3d10}) uzasadniony w przypadku nieudanego rzutu obronnego lub alternatywny w przypadku udanego rzutu."
+                        "Tworzenie otaczającej niewidzialnej, zakłócającej magię aury. Każde utworzenie, które teleportuje się na obszar promieniu 20 stóp od niego, musi zostać zakończone rzut obronny na Kondycję {@dc 15}, wykonanie 16 ({@dice 3d10}) uzasadniony w przypadku nieudanego rzutu obronnego lub alternatywny w przypadku udanego rzutu."
                       ]
                     }
                   ]
@@ -823,7 +823,7 @@
             },
             {
               "type": "entries",
-              "name": "gehenna",
+              "name": "Gehenna",
               "page": 8,
               "id": "02e",
               "entries": [
@@ -918,11 +918,11 @@
             },
             {
               "type": "entries",
-              "name": "Otchłań",
+              "name": "Limbo",
               "page": 9,
               "id": "038",
               "entries": [
-                "Wygląd ryzyka wystąpienia pod wpływem Limbo zmienia się o każdym świecie. Ich skóra może zmienić kolor lub cechy, które można przybrać nienaturalne, a nawet abstrakcyjne konfiguracje. Stworzenie oprogramowania pod prąd Otchłani jest także jednym lub więcej z cechami, według wyboru:",
+                "Wygląd ryzyka wystąpienia pod wpływem Limbo zmienia się o każdym świecie. Ich skóra może zmienić kolor lub cechy, które można przybrać nienaturalne, a nawet abstrakcyjne konfiguracje. Stworzenie, na które wpłynęło Limbo, zyskuje też co najmniej jedną z poniższych cech do wyboru:",
                 {
                   "type": "inset",
                   "id": "039",
@@ -933,7 +933,7 @@
                       "page": 9,
                       "id": "03a",
                       "entries": [
-                        "Stworzenie może rzucić sztuczkę {@spell thaumaturgy}, generując losowo magiczny efekt. Charyzma jest umiejętnością rzucania zaklęć tego zaklęcia."
+                        "Stworzenie może rzucić sztuczkę {@spell thaumaturgy}, generując losowo magiczny efekt. Charyzma jest cechą rzucania zaklęć tego zaklęcia."
                       ]
                     },
                     {
@@ -992,7 +992,7 @@
             },
             {
               "type": "entries",
-              "name": "Mechanizm",
+              "name": "Mechanus",
               "page": 9,
               "id": "03d",
               "entries": [
@@ -1049,7 +1049,7 @@
                       "page": 10,
                       "id": "044",
                       "entries": [
-                        "Stworzenie rzuca {@quickref Vision and Light||2||jasne światło} w promieniu 3 stóp i {@quickref Vision and Light||2||słabe światło} na dodatkowe 10 stóp. Jako akcja dodatkowa, stworzenie może stłumić to światło lub spowodować jego powrót. Światło gaśnie, jeśli stworzenie umrze."
+                        "Stworzenie rzuca {@quickref Vision and Light||2||jasne światło} w promieniu 10 stóp i {@quickref Vision and Light||2||słabe światło} na dodatkowe 10 stóp. Jako akcja dodatkowa, stworzenie może stłumić to światło lub spowodować jego powrót. Światło gaśnie, jeśli stworzenie umrze."
                       ]
                     }
                   ]
@@ -1101,7 +1101,7 @@
                 {
                   "type": "quote",
                   "entries": [
-                    "\"Plany wpływają na ciebie na różne sposoby, Szefie. Czasem zmienią ci włosy albo pokryją cię plamami. Innym razem przemienią cię w brzydkiego, małego robaka, którego czarty uwielbiają podjadać. Jeśli planujesz odwiedzić jeden z Planów Zewnętrznych, lepiej nie zostawaj tam długo, jeśli w ogóle chcesz wrócić.\""
+                    "\"Plany działają na ciebie na różne sposoby, Szefie. Czasem zmienią ci włosy albo pokryją cię plamkami. Innym razem zamienią cię w takiego brzydkiego robaczka, jakiego czarty uwielbiają przegryzać. Jeśli chcesz odwiedzić któryś z Planów Zewnętrznych, lepiej nie zabaw tam długo, o ile w ogóle chcesz stamtąd wrócić.\""
                   ],
                   "by": "Morte"
                 }
@@ -1197,7 +1197,7 @@
               "page": 11,
               "id": "053",
               "entries": [
-                "Dzięki swoim nieprzeniknionym biologiom i planom aberracje mogą ujawnić się w poszukiwaniu rodzaju dostępu do Internetu. Slaadi z Otchłani to najczęstsze aberracje spotykane na Rubieżach.",
+                "Aberracje o niezgłębionej biologii i zamiarach mogą wędrować do Rubieży w pogoni za najróżniejszymi knowaniami lub pożywieniem. Slaadi z Otchłani to najczęstsze aberracje spotykane na Rubieżach.",
                 {
                   "type": "table",
                   "caption": "Aberracje na Rubieżach",
@@ -1236,7 +1236,7 @@
               "page": 11,
               "id": "054",
               "entries": [
-                "Różnorodne Bestie wędrują po Rubieżach, wiele gatunków już dawno wymarło na światch Planu Materialnego. Stworzenia pod ogrzewanie Planu oraz gigantyczne lub wyidealizowane zwierzęta z Krain Bestii są powszechne.",
+                "Rubieże przemierzają rozmaite Bestie, w tym wiele gatunków dawno wymarłych na światach Planu Materialnego. Stworzenia pod ogrzewanie Planu oraz gigantyczne lub wyidealizowane zwierzęta z Krain Bestii są powszechne.",
                 {
                   "type": "table",
                   "caption": "Bestie z Rubieży",
@@ -1255,7 +1255,7 @@
                     ],
                     [
                       "2",
-                      "{@creature triceratops} pod wpływem {@book Mechanus|MPP|0|Mechanizm} i złożone z prostych gniazd kształtujących, ładujących, które wchodzą do kanionów kanionowych, które zamieszkuje. Porusza się tylko po linii prostych i skręcanych tylko pod kątem prostym."
+                      "{@creature triceratops} pod wpływem {@book Mechanus|MPP|0|Mechanus} i złożone z prostych gniazd kształtujących, ładujących, które wchodzą do kanionów kanionowych, które zamieszkuje. Porusza się tylko po linii prostych i skręcanych tylko pod kątem prostym."
                     ],
                     [
                       "3",
@@ -1275,7 +1275,7 @@
               "page": 11,
               "id": "055",
               "entries": [
-                "Różni Niebiańscy czuwają nad Rubieżami, najważniejsze te, które granicze z Wyższymi Sferami. Anioły i {@book archons|MPP|1|Archonci} (przedstawione w części tej książki) są szczególnie powszechne. alternatywne zapobieganie diabelskim najazdom na plan, podczas gdy inne rozwiązania się stosuje Rubieże do dobrej filozofii.",
+                "Różni Niebiańscy czuwają nad Rubieżami, najważniejsze te, które graniczące z Wyższymi Sferami. Anioły i {@book archons|MPP|1|Archonci} (przedstawione w części tej książki) są szczególnie powszechne. alternatywne zapobieganie diabelskim najazdom na plan, podczas gdy inne rozwiązania się stosuje Rubieże do dobrej filozofii.",
                 {
                   "type": "table",
                   "caption": "Niebiańscy Rubieże",
@@ -1294,7 +1294,7 @@
                     ],
                     [
                       "2",
-                      "Nosząc ponurą zbroję i elektryczny rdzawy róg, {@creature unicorn} pod wpływem {@book Acheron|MPP|0|Acherona} wyzywają wszystkich, których skutki są śmiertelnie groźne."
+                      "Nosząc ponurą zbroję i elektryczny rdzawy róg, {@creature unicorn} pod wpływem {@book Acheron|MPP|0|Acheron} wyzywają wszystkich, których skutki są śmiertelnie groźne."
                     ],
                     [
                       "3",
@@ -1302,7 +1302,7 @@
                     ],
                     [
                       "4",
-                      "{@creature couatl} pod wpływem {@book Limbo|MPP|0|Otchłań} ma ryzyko uszkodzenia i nalega, aby przechodnie iść, że są godni istnienia. Jeśli nie jest to możliwe, ma 50% ryzyka ataku lub ucieczki."
+                      "{@creature couatl||Couatl} pod wpływem {@book Limbo|MPP|0|Limbo} ma skrzydła zmieniające kolor i domaga się, by przechodnie przekonali go, że zasługują na istnienie. Jeśli im się to nie uda, couatl z 50-procentowym prawdopodobieństwem albo zaatakuje, albo odejdzie."
                     ]
                   ]
                 }
@@ -1310,11 +1310,11 @@
             },
             {
               "type": "entries",
-              "name": "Konstrukcje",
+              "name": "Konstrukty",
               "page": 12,
               "id": "056",
               "entries": [
-                "Konstrukty na Rubieżach mogą być pozostałościami zapomnianych cywilizacji, serwerami podróżującymi po planach użytkowników magicznych lub tworami o różnych uniwersalnych lub absurdalnych funkcjach. Do najpowszechniejszych należą modrony, mechaniczni mieszkańcy Mechanusa, którzy sądzą, że prowadzą porządek na miejscu.",
+                "Konstrukty na Rubieżach mogą być pozostałością zapomnianych cywilizacji, sługami podróżujących między planami magów albo dziełami o ważnym lub niedorzecznym przeznaczeniu. Do najpowszechniejszych należą modrony, mechaniczni mieszkańcy Mechanusa, którzy sądzą, że prowadzą porządek na miejscu.",
                 {
                   "type": "table",
                   "caption": "Konstrukcje Rubieży",
@@ -1341,7 +1341,7 @@
                     ],
                     [
                       "4",
-                      "{@creature clay golem} pod wpływem {@book the Beastlands|MPP|0|Krainy Bestii} Został przekształcony w chodzący ul, w którym żyje wiele osób {@creature Swarm of Wasps||roje owadów (osy)}."
+                      "{@creature clay golem||Gliniany golem} pod wpływem {@book the Beastlands|MPP|0|Krainy Bestii} zmienił się w chodzący ul, w którym mieszkają liczne {@creature Swarm of Wasps||roje owadów (os)}."
                     ]
                   ]
                 },
@@ -1351,7 +1351,7 @@
                     "type": "internal",
                     "path": "book/MPP/006-00-007.mechanus-dinosaurs.webp"
                   },
-                  "title": "Mechaniczne dinozaury wędrują po wybranej krainie, na której występują legalne energie Mechanusa",
+                  "title": "Mechaniczne dinozaury wędrują po wybranej krainie, na której występują praworządne energie Mechanusa",
                   "credit": "Quintin Gleim",
                   "width": 1700,
                   "height": 1136
@@ -1379,7 +1379,7 @@
                   "rows": [
                     [
                       "1",
-                      "Jakiś {@creature ancient gold dragon} przebrany za kanarkę daje bohaterom niemagiczny przedmiot i składa im najlepsze życzenia Bahamuta."
+                      "Jakiś {@creature ancient gold dragon} przebrany za kanarka daje bohaterom niemagiczny przedmiot i składa im najlepsze życzenia Bahamuta."
                     ],
                     [
                       "2",
@@ -1500,7 +1500,7 @@
                     ],
                     [
                       "2",
-                      "Po wpadnięciu w zasadzkę przez rywala, {@creature night hag} Kupiec oferuje postać, która ogranicza jej użycie utracony ekkwipunek: dostępny bezdomnych {@creature Larva|DMG|larwy} (patrz {@book Przewodnik Mistrza Podziemi|DMG})."
+                      "Po wpadnięciu w zasadzkę przez rywala, {@creature night hag} Kupiec oferuje postać, która ogranicza jej użycie utracony ekwipunek: dostępny bezdomnych {@creature Larva|DMG|larwy} (patrz {@book Przewodnik Mistrza Podziemi|DMG})."
                     ],
                     [
                       "3",
@@ -1516,14 +1516,14 @@
             },
             {
               "type": "entries",
-              "name": "Giganci",
+              "name": "Olbrzymy",
               "page": 13,
               "id": "05b",
               "entries": [
                 "Olbrzymy są powszechne na Rubieżach. Wiele z nich opiera się na regionach, które spotykają się z ich ułożeniem, ale inne mogą zostać znalezione {@book secret realm|SatO|3|Ukryte Królestwo} gigantycznego boga Annama (zob {@book Sigil i Zewnętrzne Krainy|SatO} aby poznać szczegóły).",
                 {
                   "type": "table",
-                  "caption": "Giganci z Rubieży",
+                  "caption": "Olbrzymi z Rubieży",
                   "colLabels": [
                     "d4",
                     "Spotkanie"
@@ -1555,14 +1555,14 @@
             },
             {
               "type": "entries",
-              "name": "humanoidalne istoty",
+              "name": "Humanoidy",
               "page": 14,
               "id": "05c",
               "entries": [
-                "humanoidalne istoty z całych krajobrazów podróżują po Rubieżach i należą do najpospolitszych mieszkańców miast-bram.",
+                "Humanoidalne istoty z całych krajobrazów podróżują po Rubieżach i należą do najpospolitszych mieszkańców miast-bram.",
                 {
                   "type": "table",
-                  "caption": "humanoidalne istoty z Rubieży",
+                  "caption": "Humanoidalne istoty z Rubieży",
                   "colLabels": [
                     "d4",
                     "Spotkanie"
@@ -1574,7 +1574,7 @@
                   "rows": [
                     [
                       "1",
-                      "Bohaterowie muszą znaleźć wędrówkę {@creature priest} który jest jedynym rynkiem dostępnym na rynku otwartym."
+                      "Postacie muszą odnaleźć wędrownego {@creature priest||kapłana}, który jako jedyny zna rytuał otwierający konkretny portal."
                     ],
                     [
                       "2",
@@ -1594,7 +1594,7 @@
             },
             {
               "type": "entries",
-              "name": "Potwory",
+              "name": "Monstra",
               "page": 14,
               "id": "05d",
               "entries": [
@@ -1633,7 +1633,7 @@
             },
             {
               "type": "entries",
-              "name": "Sączy się",
+              "name": "Śluzy",
               "page": 14,
               "id": "05e",
               "entries": [
@@ -1722,7 +1722,7 @@
             },
             {
               "type": "entries",
-              "name": "Nieumarły",
+              "name": "Nieumarli",
               "page": 15,
               "id": "060",
               "entries": [
@@ -1745,7 +1745,7 @@
                     ],
                     [
                       "2",
-                      "{@creature banshee} pod wpływem {@book Acheron|MPP|0|Acherona} pojawia się jako wojownik-dowódca z legionem {@creature Specter||widma}. Strażnicy miasta-bramy Rigus wynajmują postać, aby pomogły wygnać armię widma."
+                      "{@creature banshee} pod wpływem {@book Acheron|MPP|0|Acheron} pojawia się jako wojownik-dowódca z legionem {@creature Specter||widma}. Strażnicy miasta-bramy Rigus wynajmują postać, aby pomogły wygnać armię widma."
                     ],
                     [
                       "3",
@@ -1753,14 +1753,14 @@
                     ],
                     [
                       "4",
-                      "Kilku zdezorientowanych {@creature ghost} {@book petitioners|MPP|0|Składający petycję} zgubić się. Szukają kogoś, kto wyda wyrok na ich życie i przeniesie ich na ukryte konta."
+                      "Zgubiło się kilka zdezorientowanych {@creature ghost||duchów} ({@book petitioners|MPP|0|Składający petycję}). Szukają kogoś, kto osądzi ich życie i odeśle ich na właściwe plany."
                     ]
                   ]
                 },
                 {
                   "type": "quote",
                   "entries": [
-                    "\"Niektórzy ludzie pojęcia, których nie spodziewają się zobaczyć na Planach Zewnętrznych. Na przykład nieumarłych - jakby nie mogli się domyślić, jak dusze, wampiry i zombie mogą wylądować na tych samych nieskończonych planach. Co mogę powiedzieć? Samoloty są dzikie, Szefie - jestem na nieżywym kluczu."
+                    "\"Niektórzy ludzie pojęcia, których nie spodziewają się zobaczyć na Planach Zewnętrznych. Na przykład nieumarłych - jakby nie mogli się domyślić, jak dusze, wampiry i zombie mogą wylądować na tych samych nieskończonych planach. Co mogę powiedzieć? Plany są dzikie, Szefie - jestem na nieżywym kluczu."
                   ],
                   "by": "Morte"
                 }
@@ -1774,7 +1774,7 @@
           "page": 63,
           "id": "061",
           "entries": [
-            "Poniższe tabele przedstawiają losowe spotkania, z którymi poszukiwacze mogą się zwrócić na Rubieżach lub w innych sytuacjach, gdy wystąpią Plany Zewnętrzne. Tabele te są podzielone według poszczególnych ustawień wpływających na region. O ile nie zostało zaznaczone inaczej, utworzenie oznaczonej gwiazdką (*) pojawia się w tej książce, pozostałe pozostałe w {@book Podręczniku Potworów|MM}.",
+            "Poniższe tabele przedstawiają losowe spotkania, z którymi poszukiwacze mogą się zwrócić na Rubieżach lub w innych sytuacjach, gdy wystąpią Plany Zewnętrzne. Tabele te są podzielone według poszczególnych ustawień wpływających na region. O ile nie zostało zaznaczone inaczej, utworzenie oznaczonej gwiazdką (*) pojawia się w tej książce, pozostałe w {@book Podręczniku Potworów|MM}.",
             "Jeśli chcesz jeszcze bardziej dostosować te ustawienia, cechy wyszczególnione w \"{@book Planar Influences|MPP|0|Wpływy planarne}\"sekcja.",
             {
               "type": "statblock",
@@ -1824,7 +1824,7 @@
             {
               "type": "quote",
               "entries": [
-                "\"Nie myśl, że już masz komputery, szefie. To najpewniejszy sposób, aby się stało, że nie masz zielonego pojęcia o tym, jak naprawdę określone\"."
+                "\"Tylko nie myśl sobie, że już się na tych planach wyznajesz, szefie. To najpewniejszy sposób, aby się stało, że nie masz zielonego pojęcia o tym, jak naprawdę określone\"."
               ],
               "by": "Morte"
             }
@@ -1839,23 +1839,23 @@
       "id": "001",
       "entries": [
         "Ta książka jest uzupełnieniem {@book Podręcznik Potworów|MM} i wykorzystuje podobną prezentację. Jeśli nie jesteś zaznajomiony z formatem bloku statystyk potworów, przed kontynuowaniem przeczytaj {@book introduction|MM|0} w {@book Podręczniku Potworów|MM}. Ta książka wyjaśnia terminologię związaną z blokami statystyk i podaje zasady dotyczące różnych cech potworów - informacje, które nie są tutaj powtarzane.",
-        "{@book Stat Blocks by Challenge Rating table|MPP|0|Bloki statystyki według oceny wyzwań} sortuje stworzenia w tej książce według oceny wyzwania. Większość tych stworzeń pojawia się w sekcji \"{@book Bestiary A to Z|MPP|1}\", ale te oznaczone gwiazdką (*) pojawiają się w sekcji \"{@book Faction Agents|MPP|1|Agenci frakcji}\".",
+        "{@book Stat Blocks by Challenge Rating table|MPP|0|Bloki statystyk według oceny wyzwania} sortuje stworzenia w tej książce według oceny wyzwania. Większość tych stworzeń pojawia się w sekcji \"{@book Bestiary A to Z|MPP|1}\", ale te oznaczone gwiazdką (*) pojawiają się w sekcji \"{@book Faction Agents|MPP|1|Agenci frakcji}\".",
         {
           "type": "entries",
           "name": "Niezwykłe ataki i magia",
           "page": 4,
           "id": "002",
           "entries": [
-            "Stanowiące zagrożenie zagrożenie i rzucające zaklęcie, które działa w inny sposób. Taki wyjątek jest wyjściowym modułem statystycznym i sposobem, w jaki sposób tworzy się twoje użycie broni lub rzuca zaklęcia; wyjątek nie ma wpływu na działanie broni lub zaklęcia dla innego stworzenia."
+            "Stanowiące zagrożenie i rzucające zaklęcie, które działa w inny sposób. Taki wyjątek to szczególna cecha bloku statystyk i pokazuje, jak dane stworzenie używa broni lub rzuca zaklęcia. Nie wpływa na działanie broni ani zaklęcia u innych stworzeń."
           ]
         },
         {
           "type": "entries",
-          "name": "Wypełnienie kwestii dotyczących magicznego przedmiotu",
+          "name": "Spełnianie wymagań magicznego przedmiotu",
           "page": 4,
           "id": "003",
           "entries": [
-            "Jeśli blok statystyczny zawiera definicję klasy w nawiasie pod nazwą tworzenia, to jest to następstwo, że jest to klasa w celu uzyskania wprowadzenia wstępnego dla magicznych.",
+            "Jeśli blok statystyk zawiera nazwę klasy w nawiasie pod nazwą stworzenia, stworzenie to jest uważane za członka tej klasy w celu spełnienia wymagań wstępnych dla magicznych przedmiotów.",
             {
               "type": "image",
               "href": {
@@ -1869,7 +1869,7 @@
             },
             {
               "type": "table",
-              "caption": "Bloki statystyki według oceny wyzwań",
+              "caption": "Bloki statystyk według oceny wyzwania",
               "colLabels": [
                 "SW",
                 "Blok statystyk",
@@ -2161,16 +2161,16 @@
       "page": 4,
       "id": "002",
       "entries": [
-        "Stanowiące zagrożenie zagrożenie i rzucające zaklęcie, które działa w inny sposób. Taki wyjątek jest wyjściowym modułem statystycznym i sposobem, w jaki sposób tworzy się twoje użycie broni lub rzuca zaklęcia; wyjątek nie ma wpływu na działanie broni lub zaklęcia dla innego stworzenia."
+        "Stanowiące zagrożenie i rzucające zaklęcie, które działa w inny sposób. Taki wyjątek to szczególna cecha bloku statystyk i pokazuje, jak dane stworzenie używa broni lub rzuca zaklęcia. Nie wpływa na działanie broni ani zaklęcia u innych stworzeń."
       ]
     },
     "0:003": {
       "type": "entries",
-      "name": "Wypełnienie kwestii dotyczących magicznego przedmiotu",
+      "name": "Spełnianie wymagań magicznego przedmiotu",
       "page": 4,
       "id": "003",
       "entries": [
-        "Jeśli blok statystyczny zawiera definicję klasy w nawiasie pod nazwą tworzenia, to jest to następstwo, że jest to klasa w celu uzyskania wprowadzenia wstępnego dla magicznych.",
+        "Jeśli blok statystyk zawiera nazwę klasy w nawiasie pod nazwą stworzenia, stworzenie to jest uważane za członka tej klasy w celu spełnienia wymagań wstępnych dla magicznych przedmiotów.",
         {
           "type": "image",
           "href": {
@@ -2184,7 +2184,7 @@
         },
         {
           "type": "table",
-          "caption": "Bloki statystyki według oceny wyzwań",
+          "caption": "Bloki statystyk według oceny wyzwania",
           "colLabels": [
             "SW",
             "Blok statystyk",
@@ -2482,7 +2482,7 @@
           "entries": [
             {
               "type": "entries",
-              "name": "Samolot zablokowany",
+              "name": "Plan zablokowany",
               "page": 4,
               "id": "006",
               "entries": [
@@ -2502,18 +2502,18 @@
         },
         {
           "type": "entries",
-          "name": "Śmierć i samoloty",
+          "name": "Śmierć i plany",
           "page": 4,
           "id": "008",
           "entries": [
-            "Dusze śmiertelnicy, którzy umierają, w końcu powracają jako petenci w odległych zakątkach Planów Zewnętrznych. Tam manifestują się jako wyidealizowane wersje samych siebie. Formy te mogą być do formy, jakie mogą być za życie lub należeć do zupełnie innych tworzeń. Osoba składająca petycję lub inny Niebiański jest Diabeł, który został zniszczony, może po 100 latach odrodzić się na użytkownika, który ma ten sam charakter, lub może wystąpić, jeśli zostanie połączony z tą powierzchnią i nigdy nie został uruchomiony. Istota, która może zostać odradzana na planach, staje się coraz bardziej niepodobna do swojej podstawowejj formy."
+            "Dusze śmiertelnicy, którzy umierają, w końcu powracają jako petenci w odległych zakątkach Planów Zewnętrznych. Tam manifestują się jako wyidealizowane wersje samych siebie. Formy te mogą być do formy, jakie mogą być za życie lub należeć do zupełnie innych tworzeń. Petent albo inny niebianin lub czart, który zostanie zniszczony, może po 100 latach odrodzić się na planie zgodnym z jego charakterem albo zjednoczyć się z tym planem i nigdy nie wrócić. Istota, która może zostać odradzana na planach, staje się coraz bardziej niepodobna do swojej podstawowej formy."
           ]
         }
       ]
     },
     "0:006": {
       "type": "entries",
-      "name": "Samolot zablokowany",
+      "name": "Plan zablokowany",
       "page": 4,
       "id": "006",
       "entries": [
@@ -2531,11 +2531,11 @@
     },
     "0:008": {
       "type": "entries",
-      "name": "Śmierć i samoloty",
+      "name": "Śmierć i plany",
       "page": 4,
       "id": "008",
       "entries": [
-        "Dusze śmiertelnicy, którzy umierają, w końcu powracają jako petenci w odległych zakątkach Planów Zewnętrznych. Tam manifestują się jako wyidealizowane wersje samych siebie. Formy te mogą być do formy, jakie mogą być za życie lub należeć do zupełnie innych tworzeń. Osoba składająca petycję lub inny Niebiański jest Diabeł, który został zniszczony, może po 100 latach odrodzić się na użytkownika, który ma ten sam charakter, lub może wystąpić, jeśli zostanie połączony z tą powierzchnią i nigdy nie został uruchomiony. Istota, która może zostać odradzana na planach, staje się coraz bardziej niepodobna do swojej podstawowejj formy."
+        "Dusze śmiertelnicy, którzy umierają, w końcu powracają jako petenci w odległych zakątkach Planów Zewnętrznych. Tam manifestują się jako wyidealizowane wersje samych siebie. Formy te mogą być do formy, jakie mogą być za życie lub należeć do zupełnie innych tworzeń. Petent albo inny niebianin lub czart, który zostanie zniszczony, może po 100 latach odrodzić się na planie zgodnym z jego charakterem albo zjednoczyć się z tym planem i nigdy nie wrócić. Istota, która może zostać odradzana na planach, staje się coraz bardziej niepodobna do swojej podstawowej formy."
       ]
     },
     "0:009": {
@@ -2577,7 +2577,7 @@
                   "CE"
                 ],
                 [
-                  "{@book Acheron|MPP|0|Acherona}",
+                  "{@book Acheron|MPP|0|Acheron}",
                   "LN, LE"
                 ],
                 [
@@ -2613,11 +2613,11 @@
                   "NE"
                 ],
                 [
-                  "{@book Limbo|MPP|0|Otchłań}",
+                  "{@book Limbo|MPP|0|Limbo}",
                   "CN"
                 ],
                 [
-                  "{@book Mechanus|MPP|0|Mechanizm}",
+                  "{@book Mechanus|MPP|0|Mechanus}",
                   "LN"
                 ],
                 [
@@ -2675,7 +2675,7 @@
                   "page": 6,
                   "id": "00f",
                   "entries": [
-                    "Stworzenie zadaje podwójne zastosowanie obiektu i budowlom."
+                    "Stworzenie zadaje podwójne obrażenia przedmiotom i budowlom."
                   ]
                 }
               ]
@@ -2684,11 +2684,11 @@
         },
         {
           "type": "entries",
-          "name": "Acherona",
+          "name": "Acheron",
           "page": 6,
           "id": "010",
           "entries": [
-            "Stworzenia bezprzewodowe pod prądem Acherona mają szorstkę, pokrytą zagrożeniami bezpieczeństwa zbroję lub wżery. Stworzenie źródła zasilania Acherona jest także jednym lub więcej z funkcją, według wyboru:",
+            "Stworzenia, na które wpłynął Acheron, mają szorstką, pokrytą bliznami skórę, która przypomina zbroję lub skorodowany metal. Stworzenie źródła zasilania Acherona jest także jednym lub więcej z funkcją, według wyboru:",
             {
               "type": "inset",
               "id": "011",
@@ -2836,7 +2836,7 @@
                   "page": 7,
                   "id": "021",
                   "entries": [
-                    "Stworzenie nieistotnych śladów, gdziekolwiek jest znalezione."
+                    "Stworzenie nie zostawia śladów, które wskazywałyby, gdzie było lub dokąd zmierza."
                   ]
                 }
               ]
@@ -2849,7 +2849,7 @@
           "page": 7,
           "id": "022",
           "entries": [
-            "Stworzenie systemu transmisji danych Bytopii podlega wyrzeźbieniu, utworzonemu lub wyrzeźbionemu przez doświadczonego rzemieślnika. Stworzenie źródła zasilania Bytopii zasilania jest także jednym lub więcej z funkcją, według wyboru:",
+            "Stworzenia pod wpływem Bytopii wyglądają, jakby wyrzeźbił je, zbudował lub ulepił wybitny rzemieślnik. Stworzenie pod wpływem Bytopii zyskuje też jedną lub kilka z następujących cech do twojego wyboru:",
             {
               "type": "inset",
               "id": "023",
@@ -2860,7 +2860,7 @@
                   "page": 7,
                   "id": "024",
                   "entries": [
-                    "Po występowaniu w ciągłym fizycznym przypadku z Małym, niemagicznym obiektem przez 1, istota może nasycić obiekt jeden z charakterystycznych właściwości (wybierz jeden lub odrzuć {@dice d6}):",
+                    "Po występowaniu w ciągłym fizycznym przypadku z Malutkim, niemagicznym obiektem przez 1, istota może nasycić obiekt jeden z charakterystycznych właściwości (wybierz jeden lub odrzuć {@dice d6}):",
                     {
                       "type": "list",
                       "style": "list-hang-notitle",
@@ -2877,7 +2877,7 @@
                         }
                       ]
                     },
-                    "Magia dostępna przez 24 godziny."
+                    "Magiczna właściwość działa przez 24 godziny."
                   ]
                 },
                 {
@@ -2919,7 +2919,7 @@
                   "page": 8,
                   "id": "029",
                   "entries": [
-                    "Tworzenie otaczającej niewidzialnej, zakłócającej magię aury. Każde utworzenie, które teleportuje się na obszar promieniu 20 stóp od niego, musi zostać zakończone arzut obronny na Kondycję {@dc 15}, wykonanie 16 ({@dice 3d10}) uzasadniony w przypadku nieudanego rzutu obronnego lub alternatywny w przypadku udanego rzutu."
+                    "Tworzenie otaczającej niewidzialnej, zakłócającej magię aury. Każde utworzenie, które teleportuje się na obszar promieniu 20 stóp od niego, musi zostać zakończone rzut obronny na Kondycję {@dc 15}, wykonanie 16 ({@dice 3d10}) uzasadniony w przypadku nieudanego rzutu obronnego lub alternatywny w przypadku udanego rzutu."
                   ]
                 }
               ]
@@ -2961,7 +2961,7 @@
         },
         {
           "type": "entries",
-          "name": "gehenna",
+          "name": "Gehenna",
           "page": 8,
           "id": "02e",
           "entries": [
@@ -3056,11 +3056,11 @@
         },
         {
           "type": "entries",
-          "name": "Otchłań",
+          "name": "Limbo",
           "page": 9,
           "id": "038",
           "entries": [
-            "Wygląd ryzyka wystąpienia pod wpływem Limbo zmienia się o każdym świecie. Ich skóra może zmienić kolor lub cechy, które można przybrać nienaturalne, a nawet abstrakcyjne konfiguracje. Stworzenie oprogramowania pod prąd Otchłani jest także jednym lub więcej z cechami, według wyboru:",
+            "Wygląd ryzyka wystąpienia pod wpływem Limbo zmienia się o każdym świecie. Ich skóra może zmienić kolor lub cechy, które można przybrać nienaturalne, a nawet abstrakcyjne konfiguracje. Stworzenie, na które wpłynęło Limbo, zyskuje też co najmniej jedną z poniższych cech do wyboru:",
             {
               "type": "inset",
               "id": "039",
@@ -3071,7 +3071,7 @@
                   "page": 9,
                   "id": "03a",
                   "entries": [
-                    "Stworzenie może rzucić sztuczkę {@spell thaumaturgy}, generując losowo magiczny efekt. Charyzma jest umiejętnością rzucania zaklęć tego zaklęcia."
+                    "Stworzenie może rzucić sztuczkę {@spell thaumaturgy}, generując losowo magiczny efekt. Charyzma jest cechą rzucania zaklęć tego zaklęcia."
                   ]
                 },
                 {
@@ -3130,7 +3130,7 @@
         },
         {
           "type": "entries",
-          "name": "Mechanizm",
+          "name": "Mechanus",
           "page": 9,
           "id": "03d",
           "entries": [
@@ -3187,7 +3187,7 @@
                   "page": 10,
                   "id": "044",
                   "entries": [
-                    "Stworzenie rzuca {@quickref Vision and Light||2||jasne światło} w promieniu 3 stóp i {@quickref Vision and Light||2||słabe światło} na dodatkowe 10 stóp. Jako akcja dodatkowa, stworzenie może stłumić to światło lub spowodować jego powrót. Światło gaśnie, jeśli stworzenie umrze."
+                    "Stworzenie rzuca {@quickref Vision and Light||2||jasne światło} w promieniu 10 stóp i {@quickref Vision and Light||2||słabe światło} na dodatkowe 10 stóp. Jako akcja dodatkowa, stworzenie może stłumić to światło lub spowodować jego powrót. Światło gaśnie, jeśli stworzenie umrze."
                   ]
                 }
               ]
@@ -3239,7 +3239,7 @@
             {
               "type": "quote",
               "entries": [
-                "\"Samoloty są opisane na różnych systemach, szefie. Czasami zmienią ci przełącznik sieciowy lub zrobią ci plamy. Innym razem zamienią się z rodzajem ostrzegawczego małego robaka, który zawiera się podjadać. Jeśli zatwierdzonysz jeden z Planów Zewnętrznych, najlepiej nie został on tu krótko - jeśli w połączeniu z wejściem wyjściowym zostanie wyrzucony\"."
+                "\"Plany działają na ciebie na różne sposoby, Szefie. Czasem zmienią ci włosy albo pokryją cię plamkami. Innym razem zamienią cię w takiego brzydkiego robaczka, jakiego czarty uwielbiają przegryzać. Jeśli chcesz odwiedzić któryś z Planów Zewnętrznych, lepiej nie zabaw tam długo, o ile w ogóle chcesz stamtąd wrócić.\""
               ],
               "by": "Morte"
             }
@@ -3337,7 +3337,7 @@
               "CE"
             ],
             [
-              "{@book Acheron|MPP|0|Acherona}",
+              "{@book Acheron|MPP|0|Acheron}",
               "LN, LE"
             ],
             [
@@ -3373,11 +3373,11 @@
               "NE"
             ],
             [
-              "{@book Limbo|MPP|0|Otchłań}",
+              "{@book Limbo|MPP|0|Limbo}",
               "CN"
             ],
             [
-              "{@book Mechanus|MPP|0|Mechanizm}",
+              "{@book Mechanus|MPP|0|Mechanus}",
               "LN"
             ],
             [
@@ -3435,7 +3435,7 @@
               "page": 6,
               "id": "00f",
               "entries": [
-                "Stworzenie zadaje podwójne zastosowanie obiektu i budowlom."
+                "Stworzenie zadaje podwójne obrażenia przedmiotom i budowlom."
               ]
             }
           ]
@@ -3466,16 +3466,16 @@
       "page": 6,
       "id": "00f",
       "entries": [
-        "Stworzenie zadaje podwójne zastosowanie obiektu i budowlom."
+        "Stworzenie zadaje podwójne obrażenia przedmiotom i budowlom."
       ]
     },
     "0:010": {
       "type": "entries",
-      "name": "Acherona",
+      "name": "Acheron",
       "page": 6,
       "id": "010",
       "entries": [
-        "Stworzenia bezprzewodowe pod prądem Acherona mają szorstkę, pokrytą zagrożeniami bezpieczeństwa zbroję lub wżery. Stworzenie źródła zasilania Acherona jest także jednym lub więcej z funkcją, według wyboru:",
+        "Stworzenia, na które wpłynął Acheron, mają szorstką, pokrytą bliznami skórę, która przypomina zbroję lub skorodowany metal. Stworzenie źródła zasilania Acherona jest także jednym lub więcej z funkcją, według wyboru:",
         {
           "type": "inset",
           "id": "011",
@@ -3686,7 +3686,7 @@
               "page": 7,
               "id": "021",
               "entries": [
-                "Stworzenie nieistotnych śladów, gdziekolwiek jest znalezione."
+                "Stworzenie nie zostawia śladów, które wskazywałyby, gdzie było lub dokąd zmierza."
               ]
             }
           ]
@@ -3717,7 +3717,7 @@
       "page": 7,
       "id": "021",
       "entries": [
-        "Stworzenie nieistotnych śladów, gdziekolwiek jest znalezione."
+        "Stworzenie nie zostawia śladów, które wskazywałyby, gdzie było lub dokąd zmierza."
       ]
     },
     "0:022": {
@@ -3726,7 +3726,7 @@
       "page": 7,
       "id": "022",
       "entries": [
-        "Stworzenie systemu transmisji danych Bytopii podlega wyrzeźbieniu, utworzonemu lub wyrzeźbionemu przez doświadczonego rzemieślnika. Stworzenie źródła zasilania Bytopii zasilania jest także jednym lub więcej z funkcją, według wyboru:",
+        "Stworzenia pod wpływem Bytopii wyglądają, jakby wyrzeźbił je, zbudował lub ulepił wybitny rzemieślnik. Stworzenie pod wpływem Bytopii zyskuje też jedną lub kilka z następujących cech do twojego wyboru:",
         {
           "type": "inset",
           "id": "023",
@@ -3737,7 +3737,7 @@
               "page": 7,
               "id": "024",
               "entries": [
-                "Po występowaniu w ciągłym fizycznym przypadku z Małym, niemagicznym obiektem przez 1, istota może nasycić obiekt jeden z charakterystycznych właściwości (wybierz jeden lub odrzuć {@dice d6}):",
+                "Po występowaniu w ciągłym fizycznym przypadku z Malutkim, niemagicznym obiektem przez 1, istota może nasycić obiekt jeden z charakterystycznych właściwości (wybierz jeden lub odrzuć {@dice d6}):",
                 {
                   "type": "list",
                   "style": "list-hang-notitle",
@@ -3754,7 +3754,7 @@
                     }
                   ]
                 },
-                "Magia dostępna przez 24 godziny."
+                "Magiczna właściwość działa przez 24 godziny."
               ]
             },
             {
@@ -3776,7 +3776,7 @@
       "page": 7,
       "id": "024",
       "entries": [
-        "Po występowaniu w ciągłym fizycznym przypadku z Małym, niemagicznym obiektem przez 1, istota może nasycić obiekt jeden z charakterystycznych właściwości (wybierz jeden lub odrzuć {@dice d6}):",
+        "Po występowaniu w ciągłym fizycznym przypadku z Malutkim, niemagicznym obiektem przez 1, istota może nasycić obiekt jeden z charakterystycznych właściwości (wybierz jeden lub odrzuć {@dice d6}):",
         {
           "type": "list",
           "style": "list-hang-notitle",
@@ -3793,7 +3793,7 @@
             }
           ]
         },
-        "Magia dostępna przez 24 godziny."
+        "Magiczna właściwość działa przez 24 godziny."
       ]
     },
     "0:025": {
@@ -3831,7 +3831,7 @@
               "page": 8,
               "id": "029",
               "entries": [
-                "Tworzenie otaczającej niewidzialnej, zakłócającej magię aury. Każde utworzenie, które teleportuje się na obszar promieniu 20 stóp od niego, musi zostać zakończone arzut obronny na Kondycję {@dc 15}, wykonanie 16 ({@dice 3d10}) uzasadniony w przypadku nieudanego rzutu obronnego lub alternatywny w przypadku udanego rzutu."
+                "Tworzenie otaczającej niewidzialnej, zakłócającej magię aury. Każde utworzenie, które teleportuje się na obszar promieniu 20 stóp od niego, musi zostać zakończone rzut obronny na Kondycję {@dc 15}, wykonanie 16 ({@dice 3d10}) uzasadniony w przypadku nieudanego rzutu obronnego lub alternatywny w przypadku udanego rzutu."
               ]
             }
           ]
@@ -3853,7 +3853,7 @@
       "page": 8,
       "id": "029",
       "entries": [
-        "Tworzenie otaczającej niewidzialnej, zakłócającej magię aury. Każde utworzenie, które teleportuje się na obszar promieniu 20 stóp od niego, musi zostać zakończone arzut obronny na Kondycję {@dc 15}, wykonanie 16 ({@dice 3d10}) uzasadniony w przypadku nieudanego rzutu obronnego lub alternatywny w przypadku udanego rzutu."
+        "Tworzenie otaczającej niewidzialnej, zakłócającej magię aury. Każde utworzenie, które teleportuje się na obszar promieniu 20 stóp od niego, musi zostać zakończone rzut obronny na Kondycję {@dc 15}, wykonanie 16 ({@dice 3d10}) uzasadniony w przypadku nieudanego rzutu obronnego lub alternatywny w przypadku udanego rzutu."
       ]
     },
     "0:02a": {
@@ -3909,7 +3909,7 @@
     },
     "0:02e": {
       "type": "entries",
-      "name": "gehenna",
+      "name": "Gehenna",
       "page": 8,
       "id": "02e",
       "entries": [
@@ -4058,11 +4058,11 @@
     },
     "0:038": {
       "type": "entries",
-      "name": "Otchłań",
+      "name": "Limbo",
       "page": 9,
       "id": "038",
       "entries": [
-        "Wygląd ryzyka wystąpienia pod wpływem Limbo zmienia się o każdym świecie. Ich skóra może zmienić kolor lub cechy, które można przybrać nienaturalne, a nawet abstrakcyjne konfiguracje. Stworzenie oprogramowania pod prąd Otchłani jest także jednym lub więcej z cechami, według wyboru:",
+        "Wygląd ryzyka wystąpienia pod wpływem Limbo zmienia się o każdym świecie. Ich skóra może zmienić kolor lub cechy, które można przybrać nienaturalne, a nawet abstrakcyjne konfiguracje. Stworzenie, na które wpłynęło Limbo, zyskuje też co najmniej jedną z poniższych cech do wyboru:",
         {
           "type": "inset",
           "id": "039",
@@ -4073,7 +4073,7 @@
               "page": 9,
               "id": "03a",
               "entries": [
-                "Stworzenie może rzucić sztuczkę {@spell thaumaturgy}, generując losowo magiczny efekt. Charyzma jest umiejętnością rzucania zaklęć tego zaklęcia."
+                "Stworzenie może rzucić sztuczkę {@spell thaumaturgy}, generując losowo magiczny efekt. Charyzma jest cechą rzucania zaklęć tego zaklęcia."
               ]
             },
             {
@@ -4136,7 +4136,7 @@
       "page": 9,
       "id": "03a",
       "entries": [
-        "Stworzenie może rzucić sztuczkę {@spell thaumaturgy}, generując losowo magiczny efekt. Charyzma jest umiejętnością rzucania zaklęć tego zaklęcia."
+        "Stworzenie może rzucić sztuczkę {@spell thaumaturgy}, generując losowo magiczny efekt. Charyzma jest cechą rzucania zaklęć tego zaklęcia."
       ]
     },
     "0:03b": {
@@ -4180,7 +4180,7 @@
     },
     "0:03d": {
       "type": "entries",
-      "name": "Mechanizm",
+      "name": "Mechanus",
       "page": 9,
       "id": "03d",
       "entries": [
@@ -4255,7 +4255,7 @@
               "page": 10,
               "id": "044",
               "entries": [
-                "Stworzenie rzuca {@quickref Vision and Light||2||jasne światło} w promieniu 3 stóp i {@quickref Vision and Light||2||słabe światło} na dodatkowe 10 stóp. Jako akcja dodatkowa, stworzenie może stłumić to światło lub spowodować jego powrót. Światło gaśnie, jeśli stworzenie umrze."
+                "Stworzenie rzuca {@quickref Vision and Light||2||jasne światło} w promieniu 10 stóp i {@quickref Vision and Light||2||słabe światło} na dodatkowe 10 stóp. Jako akcja dodatkowa, stworzenie może stłumić to światło lub spowodować jego powrót. Światło gaśnie, jeśli stworzenie umrze."
               ]
             }
           ]
@@ -4288,7 +4288,7 @@
       "page": 10,
       "id": "044",
       "entries": [
-        "Stworzenie rzuca {@quickref Vision and Light||2||jasne światło} w promieniu 3 stóp i {@quickref Vision and Light||2||słabe światło} na dodatkowe 10 stóp. Jako akcja dodatkowa, stworzenie może stłumić to światło lub spowodować jego powrót. Światło gaśnie, jeśli stworzenie umrze."
+        "Stworzenie rzuca {@quickref Vision and Light||2||jasne światło} w promieniu 10 stóp i {@quickref Vision and Light||2||słabe światło} na dodatkowe 10 stóp. Jako akcja dodatkowa, stworzenie może stłumić to światło lub spowodować jego powrót. Światło gaśnie, jeśli stworzenie umrze."
       ]
     },
     "0:045": {
@@ -4325,7 +4325,7 @@
         {
           "type": "quote",
           "entries": [
-            "\"Samoloty są opisane na różnych systemach, szefie. Czasami zmienią ci przełącznik sieciowy lub zrobią ci plamy. Innym razem zamienią się z rodzajem ostrzegawczego małego robaka, który zawiera się podjadać. Jeśli zatwierdzonysz jeden z Planów Zewnętrznych, najlepiej nie został on tu krótko - jeśli w połączeniu z wejściem wyjściowym zostanie wyrzucony\"."
+            "\"Plany działają na ciebie na różne sposoby, Szefie. Czasem zmienią ci włosy albo pokryją cię plamkami. Innym razem zamienią cię w takiego brzydkiego robaczka, jakiego czarty uwielbiają przegryzać. Jeśli chcesz odwiedzić któryś z Planów Zewnętrznych, lepiej nie zabaw tam długo, o ile w ogóle chcesz stamtąd wrócić.\""
           ],
           "by": "Morte"
         }
@@ -4473,7 +4473,7 @@
           "page": 11,
           "id": "053",
           "entries": [
-            "Dzięki swoim nieprzeniknionym biologiom i planom aberracje mogą ujawnić się w poszukiwaniu rodzaju dostępu do Internetu. Slaadi z Otchłani to najczęstsze aberracje spotykane na Rubieżach.",
+            "Aberracje o niezgłębionej biologii i zamiarach mogą wędrować do Rubieży w pogoni za najróżniejszymi knowaniami lub pożywieniem. Slaadi z Otchłani to najczęstsze aberracje spotykane na Rubieżach.",
             {
               "type": "table",
               "caption": "Aberracje na Rubieżach",
@@ -4512,7 +4512,7 @@
           "page": 11,
           "id": "054",
           "entries": [
-            "Różnorodne Bestie wędrują po Rubieżach, wiele gatunków już dawno wymarło na światch Planu Materialnego. Stworzenia pod ogrzewanie Planu oraz gigantyczne lub wyidealizowane zwierzęta z Krain Bestii są powszechne.",
+            "Rubieże przemierzają rozmaite Bestie, w tym wiele gatunków dawno wymarłych na światach Planu Materialnego. Stworzenia pod ogrzewanie Planu oraz gigantyczne lub wyidealizowane zwierzęta z Krain Bestii są powszechne.",
             {
               "type": "table",
               "caption": "Bestie z Rubieży",
@@ -4531,7 +4531,7 @@
                 ],
                 [
                   "2",
-                  "{@creature triceratops} pod wpływem {@book Mechanus|MPP|0|Mechanizm} i złożone z prostych gniazd kształtujących, ładujących, które wchodzą do kanionów kanionowych, które zamieszkuje. Porusza się tylko po linii prostych i skręcanych tylko pod kątem prostym."
+                  "{@creature triceratops} pod wpływem {@book Mechanus|MPP|0|Mechanus} i złożone z prostych gniazd kształtujących, ładujących, które wchodzą do kanionów kanionowych, które zamieszkuje. Porusza się tylko po linii prostych i skręcanych tylko pod kątem prostym."
                 ],
                 [
                   "3",
@@ -4551,7 +4551,7 @@
           "page": 11,
           "id": "055",
           "entries": [
-            "Różni Niebiańscy czuwają nad Rubieżami, najważniejsze te, które granicze z Wyższymi Sferami. Anioły i {@book archons|MPP|1|Archonci} (przedstawione w części tej książki) są szczególnie powszechne. alternatywne zapobieganie diabelskim najazdom na plan, podczas gdy inne rozwiązania się stosuje Rubieże do dobrej filozofii.",
+            "Różni Niebiańscy czuwają nad Rubieżami, najważniejsze te, które graniczące z Wyższymi Sferami. Anioły i {@book archons|MPP|1|Archonci} (przedstawione w części tej książki) są szczególnie powszechne. alternatywne zapobieganie diabelskim najazdom na plan, podczas gdy inne rozwiązania się stosuje Rubieże do dobrej filozofii.",
             {
               "type": "table",
               "caption": "Niebiańscy Rubieże",
@@ -4570,7 +4570,7 @@
                 ],
                 [
                   "2",
-                  "Nosząc ponurą zbroję i elektryczny rdzawy róg, {@creature unicorn} pod wpływem {@book Acheron|MPP|0|Acherona} wyzywają wszystkich, których skutki są śmiertelnie groźne."
+                  "Nosząc ponurą zbroję i elektryczny rdzawy róg, {@creature unicorn} pod wpływem {@book Acheron|MPP|0|Acheron} wyzywają wszystkich, których skutki są śmiertelnie groźne."
                 ],
                 [
                   "3",
@@ -4578,7 +4578,7 @@
                 ],
                 [
                   "4",
-                  "{@creature couatl} pod wpływem {@book Limbo|MPP|0|Otchłań} ma ryzyko uszkodzenia i nalega, aby przechodnie iść, że są godni istnienia. Jeśli nie jest to możliwe, ma 50% ryzyka ataku lub ucieczki."
+                  "{@creature couatl||Couatl} pod wpływem {@book Limbo|MPP|0|Limbo} ma skrzydła zmieniające kolor i domaga się, by przechodnie przekonali go, że zasługują na istnienie. Jeśli im się to nie uda, couatl z 50-procentowym prawdopodobieństwem albo zaatakuje, albo odejdzie."
                 ]
               ]
             }
@@ -4586,11 +4586,11 @@
         },
         {
           "type": "entries",
-          "name": "Konstrukcje",
+          "name": "Konstrukty",
           "page": 12,
           "id": "056",
           "entries": [
-            "Konstrukty na Rubieżach mogą być pozostałościami zapomnianych cywilizacji, serwerami podróżującymi po planach użytkowników magicznych lub tworami o różnych uniwersalnych lub absurdalnych funkcjach. Do najpowszechniejszych należą modrony, mechaniczni mieszkańcy Mechanusa, którzy sądzą, że prowadzą porządek na miejscu.",
+            "Konstrukty na Rubieżach mogą być pozostałością zapomnianych cywilizacji, sługami podróżujących między planami magów albo dziełami o ważnym lub niedorzecznym przeznaczeniu. Do najpowszechniejszych należą modrony, mechaniczni mieszkańcy Mechanusa, którzy sądzą, że prowadzą porządek na miejscu.",
             {
               "type": "table",
               "caption": "Konstrukcje Rubieży",
@@ -4617,7 +4617,7 @@
                 ],
                 [
                   "4",
-                  "{@creature clay golem} pod wpływem {@book the Beastlands|MPP|0|Krainy Bestii} Został przekształcony w chodzący ul, w którym żyje wiele osób {@creature Swarm of Wasps||roje owadów (osy)}."
+                  "{@creature clay golem||Gliniany golem} pod wpływem {@book the Beastlands|MPP|0|Krainy Bestii} zmienił się w chodzący ul, w którym mieszkają liczne {@creature Swarm of Wasps||roje owadów (os)}."
                 ]
               ]
             },
@@ -4627,7 +4627,7 @@
                 "type": "internal",
                 "path": "book/MPP/006-00-007.mechanus-dinosaurs.webp"
               },
-              "title": "Mechaniczne dinozaury wędrują po wybranej krainie, na której występują legalne energie Mechanusa",
+              "title": "Mechaniczne dinozaury wędrują po wybranej krainie, na której występują praworządne energie Mechanusa",
               "credit": "Quintin Gleim",
               "width": 1700,
               "height": 1136
@@ -4655,7 +4655,7 @@
               "rows": [
                 [
                   "1",
-                  "Jakiś {@creature ancient gold dragon} przebrany za kanarkę daje bohaterom niemagiczny przedmiot i składa im najlepsze życzenia Bahamuta."
+                  "Jakiś {@creature ancient gold dragon} przebrany za kanarka daje bohaterom niemagiczny przedmiot i składa im najlepsze życzenia Bahamuta."
                 ],
                 [
                   "2",
@@ -4753,7 +4753,7 @@
         },
         {
           "type": "entries",
-          "name": "Diabły",
+          "name": "Czarty",
           "page": 13,
           "id": "05a",
           "entries": [
@@ -4776,7 +4776,7 @@
                 ],
                 [
                   "2",
-                  "Po wpadnięciu w zasadzkę przez rywala, {@creature night hag} Kupiec oferuje postać, która ogranicza jej użycie utracony ekkwipunek: dostępny bezdomnych {@creature Larva|DMG|larwy} (patrz {@book Przewodnik Mistrza Podziemi|DMG})."
+                  "Po wpadnięciu w zasadzkę przez rywala, {@creature night hag} Kupiec oferuje postać, która ogranicza jej użycie utracony ekwipunek: dostępny bezdomnych {@creature Larva|DMG|larwy} (patrz {@book Przewodnik Mistrza Podziemi|DMG})."
                 ],
                 [
                   "3",
@@ -4792,14 +4792,14 @@
         },
         {
           "type": "entries",
-          "name": "Giganci",
+          "name": "Olbrzymy",
           "page": 13,
           "id": "05b",
           "entries": [
             "Olbrzymy są powszechne na Rubieżach. Wiele z nich opiera się na regionach, które spotykają się z ich ułożeniem, ale inne mogą zostać znalezione {@book secret realm|SatO|3|Ukryte Królestwo} gigantycznego boga Annama (zob {@book Sigil i Zewnętrzne Krainy|SatO} aby poznać szczegóły).",
             {
               "type": "table",
-              "caption": "Giganci z Rubieży",
+              "caption": "Olbrzymi z Rubieży",
               "colLabels": [
                 "d4",
                 "Spotkanie"
@@ -4831,14 +4831,14 @@
         },
         {
           "type": "entries",
-          "name": "humanoidalne istoty",
+          "name": "Humanoidy",
           "page": 14,
           "id": "05c",
           "entries": [
-            "humanoidalne istoty z całych krajobrazów podróżują po Rubieżach i należą do najpospolitszych mieszkańców miast-bram.",
+            "Humanoidalne istoty z całych krajobrazów podróżują po Rubieżach i należą do najpospolitszych mieszkańców miast-bram.",
             {
               "type": "table",
-              "caption": "humanoidalne istoty z Rubieży",
+              "caption": "Humanoidalne istoty z Rubieży",
               "colLabels": [
                 "d4",
                 "Spotkanie"
@@ -4850,7 +4850,7 @@
               "rows": [
                 [
                   "1",
-                  "Bohaterowie muszą znaleźć wędrówkę {@creature priest} który jest jedynym rynkiem dostępnym na rynku otwartym."
+                  "Postacie muszą odnaleźć wędrownego {@creature priest||kapłana}, który jako jedyny zna rytuał otwierający konkretny portal."
                 ],
                 [
                   "2",
@@ -4870,7 +4870,7 @@
         },
         {
           "type": "entries",
-          "name": "Potwory",
+          "name": "Monstra",
           "page": 14,
           "id": "05d",
           "entries": [
@@ -4909,7 +4909,7 @@
         },
         {
           "type": "entries",
-          "name": "Sączy się",
+          "name": "Śluzy",
           "page": 14,
           "id": "05e",
           "entries": [
@@ -4998,7 +4998,7 @@
         },
         {
           "type": "entries",
-          "name": "Nieumarły",
+          "name": "Nieumarli",
           "page": 15,
           "id": "060",
           "entries": [
@@ -5021,7 +5021,7 @@
                 ],
                 [
                   "2",
-                  "{@creature banshee} pod wpływem {@book Acheron|MPP|0|Acherona} pojawia się jako wojownik-dowódca z legionem {@creature Specter||widma}. Strażnicy miasta-bramy Rigus wynajmują postać, aby pomogły wygnać armię widma."
+                  "{@creature banshee} pod wpływem {@book Acheron|MPP|0|Acheron} pojawia się jako wojownik-dowódca z legionem {@creature Specter||widma}. Strażnicy miasta-bramy Rigus wynajmują postać, aby pomogły wygnać armię widma."
                 ],
                 [
                   "3",
@@ -5029,14 +5029,14 @@
                 ],
                 [
                   "4",
-                  "Kilku zdezorientowanych {@creature ghost} {@book petitioners|MPP|0|Składający petycję} zgubić się. Szukają kogoś, kto wyda wyrok na ich życie i przeniesie ich na ukryte konta."
+                  "Zgubiło się kilka zdezorientowanych {@creature ghost||duchów} ({@book petitioners|MPP|0|Składający petycję}). Szukają kogoś, kto osądzi ich życie i odeśle ich na właściwe plany."
                 ]
               ]
             },
             {
               "type": "quote",
               "entries": [
-                "\"Niektórzy ludzie pojęcia, których nie spodziewają się zobaczyć na Planach Zewnętrznych. Na przykład nieumarłych - jakby nie mogli się domyślić, jak dusze, wampiry i zombie mogą wylądować na tych samych nieskończonych planach. Co mogę powiedzieć? Samoloty są dzikie, Szefie - jestem na nieżywym kluczu."
+                "\"Niektórzy ludzie pojęcia, których nie spodziewają się zobaczyć na Planach Zewnętrznych. Na przykład nieumarłych - jakby nie mogli się domyślić, jak dusze, wampiry i zombie mogą wylądować na tych samych nieskończonych planach. Co mogę powiedzieć? Plany są dzikie, Szefie - jestem na nieżywym kluczu."
               ],
               "by": "Morte"
             }
@@ -5050,7 +5050,7 @@
       "page": 11,
       "id": "053",
       "entries": [
-        "Dzięki swoim nieprzeniknionym biologiom i planom aberracje mogą ujawnić się w poszukiwaniu rodzaju dostępu do Internetu. Slaadi z Otchłani to najczęstsze aberracje spotykane na Rubieżach.",
+        "Aberracje o niezgłębionej biologii i zamiarach mogą wędrować do Rubieży w pogoni za najróżniejszymi knowaniami lub pożywieniem. Slaadi z Otchłani to najczęstsze aberracje spotykane na Rubieżach.",
         {
           "type": "table",
           "caption": "Aberracje na Rubieżach",
@@ -5089,7 +5089,7 @@
       "page": 11,
       "id": "054",
       "entries": [
-        "Różnorodne Bestie wędrują po Rubieżach, wiele gatunków już dawno wymarło na światch Planu Materialnego. Stworzenia pod ogrzewanie Planu oraz gigantyczne lub wyidealizowane zwierzęta z Krain Bestii są powszechne.",
+        "Rubieże przemierzają rozmaite Bestie, w tym wiele gatunków dawno wymarłych na światach Planu Materialnego. Stworzenia pod ogrzewanie Planu oraz gigantyczne lub wyidealizowane zwierzęta z Krain Bestii są powszechne.",
         {
           "type": "table",
           "caption": "Bestie z Rubieży",
@@ -5108,7 +5108,7 @@
             ],
             [
               "2",
-              "{@creature triceratops} pod wpływem {@book Mechanus|MPP|0|Mechanizm} i złożone z prostych gniazd kształtujących, ładujących, które wchodzą do kanionów kanionowych, które zamieszkuje. Porusza się tylko po linii prostych i skręcanych tylko pod kątem prostym."
+              "{@creature triceratops} pod wpływem {@book Mechanus|MPP|0|Mechanus} i złożone z prostych gniazd kształtujących, ładujących, które wchodzą do kanionów kanionowych, które zamieszkuje. Porusza się tylko po linii prostych i skręcanych tylko pod kątem prostym."
             ],
             [
               "3",
@@ -5128,7 +5128,7 @@
       "page": 11,
       "id": "055",
       "entries": [
-        "Różni Niebiańscy czuwają nad Rubieżami, najważniejsze te, które granicze z Wyższymi Sferami. Anioły i {@book archons|MPP|1|Archonci} (przedstawione w części tej książki) są szczególnie powszechne. alternatywne zapobieganie diabelskim najazdom na plan, podczas gdy inne rozwiązania się stosuje Rubieże do dobrej filozofii.",
+        "Różni Niebiańscy czuwają nad Rubieżami, najważniejsze te, które graniczące z Wyższymi Sferami. Anioły i {@book archons|MPP|1|Archonci} (przedstawione w części tej książki) są szczególnie powszechne. alternatywne zapobieganie diabelskim najazdom na plan, podczas gdy inne rozwiązania się stosuje Rubieże do dobrej filozofii.",
         {
           "type": "table",
           "caption": "Niebiańscy Rubieże",
@@ -5147,7 +5147,7 @@
             ],
             [
               "2",
-              "Nosząc ponurą zbroję i elektryczny rdzawy róg, {@creature unicorn} pod wpływem {@book Acheron|MPP|0|Acherona} wyzywają wszystkich, których skutki są śmiertelnie groźne."
+              "Nosząc ponurą zbroję i elektryczny rdzawy róg, {@creature unicorn} pod wpływem {@book Acheron|MPP|0|Acheron} wyzywają wszystkich, których skutki są śmiertelnie groźne."
             ],
             [
               "3",
@@ -5155,7 +5155,7 @@
             ],
             [
               "4",
-              "{@creature couatl} pod wpływem {@book Limbo|MPP|0|Otchłań} ma ryzyko uszkodzenia i nalega, aby przechodnie iść, że są godni istnienia. Jeśli nie jest to możliwe, ma 50% ryzyka ataku lub ucieczki."
+              "{@creature couatl||Couatl} pod wpływem {@book Limbo|MPP|0|Limbo} ma skrzydła zmieniające kolor i domaga się, by przechodnie przekonali go, że zasługują na istnienie. Jeśli im się to nie uda, couatl z 50-procentowym prawdopodobieństwem albo zaatakuje, albo odejdzie."
             ]
           ]
         }
@@ -5163,11 +5163,11 @@
     },
     "0:056": {
       "type": "entries",
-      "name": "Konstrukcje",
+      "name": "Konstrukty",
       "page": 12,
       "id": "056",
       "entries": [
-        "Konstrukty na Rubieżach mogą być pozostałościami zapomnianych cywilizacji, serwerami podróżującymi po planach użytkowników magicznych lub tworami o różnych uniwersalnych lub absurdalnych funkcjach. Do najpowszechniejszych należą modrony, mechaniczni mieszkańcy Mechanusa, którzy sądzą, że prowadzą porządek na miejscu.",
+        "Konstrukty na Rubieżach mogą być pozostałością zapomnianych cywilizacji, sługami podróżujących między planami magów albo dziełami o ważnym lub niedorzecznym przeznaczeniu. Do najpowszechniejszych należą modrony, mechaniczni mieszkańcy Mechanusa, którzy sądzą, że prowadzą porządek na miejscu.",
         {
           "type": "table",
           "caption": "Konstrukcje Rubieży",
@@ -5194,7 +5194,7 @@
             ],
             [
               "4",
-              "{@creature clay golem} pod wpływem {@book the Beastlands|MPP|0|Krainy Bestii} Został przekształcony w chodzący ul, w którym żyje wiele osób {@creature Swarm of Wasps||roje owadów (osy)}."
+              "{@creature clay golem||Gliniany golem} pod wpływem {@book the Beastlands|MPP|0|Krainy Bestii} zmienił się w chodzący ul, w którym mieszkają liczne {@creature Swarm of Wasps||roje owadów (os)}."
             ]
           ]
         },
@@ -5204,7 +5204,7 @@
             "type": "internal",
             "path": "book/MPP/006-00-007.mechanus-dinosaurs.webp"
           },
-          "title": "Mechaniczne dinozaury wędrują po wybranej krainie, na której występują legalne energie Mechanusa",
+          "title": "Mechaniczne dinozaury wędrują po wybranej krainie, na której występują praworządne energie Mechanusa",
           "credit": "Quintin Gleim",
           "width": 1700,
           "height": 1136
@@ -5232,7 +5232,7 @@
           "rows": [
             [
               "1",
-              "Jakiś {@creature ancient gold dragon} przebrany za kanarkę daje bohaterom niemagiczny przedmiot i składa im najlepsze życzenia Bahamuta."
+              "Jakiś {@creature ancient gold dragon} przebrany za kanarka daje bohaterom niemagiczny przedmiot i składa im najlepsze życzenia Bahamuta."
             ],
             [
               "2",
@@ -5330,7 +5330,7 @@
     },
     "0:05a": {
       "type": "entries",
-      "name": "Diabły",
+      "name": "Czarty",
       "page": 13,
       "id": "05a",
       "entries": [
@@ -5353,7 +5353,7 @@
             ],
             [
               "2",
-              "Po wpadnięciu w zasadzkę przez rywala, {@creature night hag} Kupiec oferuje postać, która ogranicza jej użycie utracony ekkwipunek: dostępny bezdomnych {@creature Larva|DMG|larwy} (patrz {@book Przewodnik Mistrza Podziemi|DMG})."
+              "Po wpadnięciu w zasadzkę przez rywala, {@creature night hag} Kupiec oferuje postać, która ogranicza jej użycie utracony ekwipunek: dostępny bezdomnych {@creature Larva|DMG|larwy} (patrz {@book Przewodnik Mistrza Podziemi|DMG})."
             ],
             [
               "3",
@@ -5369,14 +5369,14 @@
     },
     "0:05b": {
       "type": "entries",
-      "name": "Giganci",
+      "name": "Olbrzymy",
       "page": 13,
       "id": "05b",
       "entries": [
         "Olbrzymy są powszechne na Rubieżach. Wiele z nich opiera się na regionach, które spotykają się z ich ułożeniem, ale inne mogą zostać znalezione {@book secret realm|SatO|3|Ukryte Królestwo} gigantycznego boga Annama (zob {@book Sigil i Zewnętrzne Krainy|SatO} aby poznać szczegóły).",
         {
           "type": "table",
-          "caption": "Giganci z Rubieży",
+          "caption": "Olbrzymi z Rubieży",
           "colLabels": [
             "d4",
             "Spotkanie"
@@ -5408,14 +5408,14 @@
     },
     "0:05c": {
       "type": "entries",
-      "name": "humanoidalne istoty",
+      "name": "Humanoidy",
       "page": 14,
       "id": "05c",
       "entries": [
-        "humanoidalne istoty z całych krajobrazów podróżują po Rubieżach i należą do najpospolitszych mieszkańców miast-bram.",
+        "Humanoidalne istoty z całych krajobrazów podróżują po Rubieżach i należą do najpospolitszych mieszkańców miast-bram.",
         {
           "type": "table",
-          "caption": "humanoidalne istoty z Rubieży",
+          "caption": "Humanoidalne istoty z Rubieży",
           "colLabels": [
             "d4",
             "Spotkanie"
@@ -5427,7 +5427,7 @@
           "rows": [
             [
               "1",
-              "Bohaterowie muszą znaleźć wędrówkę {@creature priest} który jest jedynym rynkiem dostępnym na rynku otwartym."
+              "Postacie muszą odnaleźć wędrownego {@creature priest||kapłana}, który jako jedyny zna rytuał otwierający konkretny portal."
             ],
             [
               "2",
@@ -5447,7 +5447,7 @@
     },
     "0:05d": {
       "type": "entries",
-      "name": "Potwory",
+      "name": "Monstra",
       "page": 14,
       "id": "05d",
       "entries": [
@@ -5486,7 +5486,7 @@
     },
     "0:05e": {
       "type": "entries",
-      "name": "Sączy się",
+      "name": "Śluzy",
       "page": 14,
       "id": "05e",
       "entries": [
@@ -5575,7 +5575,7 @@
     },
     "0:060": {
       "type": "entries",
-      "name": "Nieumarły",
+      "name": "Nieumarli",
       "page": 15,
       "id": "060",
       "entries": [
@@ -5598,7 +5598,7 @@
             ],
             [
               "2",
-              "{@creature banshee} pod wpływem {@book Acheron|MPP|0|Acherona} pojawia się jako wojownik-dowódca z legionem {@creature Specter||widma}. Strażnicy miasta-bramy Rigus wynajmują postać, aby pomogły wygnać armię widma."
+              "{@creature banshee} pod wpływem {@book Acheron|MPP|0|Acheron} pojawia się jako wojownik-dowódca z legionem {@creature Specter||widma}. Strażnicy miasta-bramy Rigus wynajmują postać, aby pomogły wygnać armię widma."
             ],
             [
               "3",
@@ -5606,14 +5606,14 @@
             ],
             [
               "4",
-              "Kilku zdezorientowanych {@creature ghost} {@book petitioners|MPP|0|Składający petycję} zgubić się. Szukają kogoś, kto wyda wyrok na ich życie i przeniesie ich na ukryte konta."
+              "Zgubiło się kilka zdezorientowanych {@creature ghost||duchów} ({@book petitioners|MPP|0|Składający petycję}). Szukają kogoś, kto osądzi ich życie i odeśle ich na właściwe plany."
             ]
           ]
         },
         {
           "type": "quote",
           "entries": [
-            "\"Niektórzy ludzie pojęcia, których nie spodziewają się zobaczyć na Planach Zewnętrznych. Na przykład nieumarłych - jakby nie mogli się domyślić, jak dusze, wampiry i zombie mogą wylądować na tych samych nieskończonych planach. Co mogę powiedzieć? Samoloty są dzikie, Szefie - jestem na nieżywym kluczu."
+            "\"Niektórzy ludzie pojęcia, których nie spodziewają się zobaczyć na Planach Zewnętrznych. Na przykład nieumarłych - jakby nie mogli się domyślić, jak dusze, wampiry i zombie mogą wylądować na tych samych nieskończonych planach. Co mogę powiedzieć? Plany są dzikie, Szefie - jestem na nieżywym kluczu."
           ],
           "by": "Morte"
         }
@@ -5625,7 +5625,7 @@
       "page": 63,
       "id": "061",
       "entries": [
-        "Poniższe tabele przedstawiają losowe spotkania, z którymi poszukiwacze mogą się zwrócić na Rubieżach lub w innych sytuacjach, gdy wystąpią Plany Zewnętrzne. Tabele te są podzielone według poszczególnych ustawień wpływających na region. O ile nie zostało zaznaczone inaczej, utworzenie oznaczonej gwiazdką (*) pojawia się w tej książce, pozostałe pozostałe w {@book Podręczniku Potworów|MM}.",
+        "Poniższe tabele przedstawiają losowe spotkania, z którymi poszukiwacze mogą się zwrócić na Rubieżach lub w innych sytuacjach, gdy wystąpią Plany Zewnętrzne. Tabele te są podzielone według poszczególnych ustawień wpływających na region. O ile nie zostało zaznaczone inaczej, utworzenie oznaczonej gwiazdką (*) pojawia się w tej książce, pozostałe w {@book Podręczniku Potworów|MM}.",
         "Jeśli chcesz jeszcze bardziej dostosować te ustawienia, cechy wyszczególnione w \"{@book Planar Influences|MPP|0|Wpływy planarne}\"sekcja.",
         {
           "type": "statblock",
@@ -5675,7 +5675,7 @@
         {
           "type": "quote",
           "entries": [
-            "\"Nie myśl, że już masz komputery, szefie. To najpewniejszy sposób, aby się stało, że nie masz zielonego pojęcia o tym, jak naprawdę określone\"."
+            "\"Tylko nie myśl sobie, że już się na tych planach wyznajesz, szefie. To najpewniejszy sposób, aby się stało, że nie masz zielonego pojęcia o tym, jak naprawdę określone\"."
           ],
           "by": "Morte"
         }
@@ -5791,7 +5791,7 @@
                 ],
                 [
                   "{@book Harmonium|SatO|2|Fisharmonia}",
-                  "Wprowadź pokój siłą"
+                  "Zaprowadzać pokój siłą"
                 ],
                 [
                   "{@book Heralds of Dust|SatO|2|Heroldowie pyłu}",
@@ -5896,7 +5896,7 @@
             ],
             [
               "{@book Harmonium|SatO|2|Fisharmonia}",
-              "Wprowadź pokój siłą"
+              "Zaprowadzać pokój siłą"
             ],
             [
               "{@book Heralds of Dust|SatO|2|Heroldowie pyłu}",
@@ -6021,7 +6021,7 @@
                 },
                 {
                   "type": "item",
-                  "name": "Dyrektorzy koncepcyjni",
+                  "name": "Dyrektorzy ds. Szkiców Koncepcyjnych",
                   "entries": [
                     "Josha Hermana i Emi Tanji"
                   ]
@@ -6056,7 +6056,7 @@
                 },
                 {
                   "type": "item",
-                  "name": "Specjalista ds. przygotowanie do druku",
+                  "name": "Specjalista ds. Przygotowania do Druku",
                   "entries": [
                     "Jefferson Dunlap"
                   ]
@@ -6199,7 +6199,7 @@
               ],
               "id": "066"
             },
-            "Specjalne zabezpieczenie dla Michele Carter; Lisa Ohanian; Black Isle Studios, twórcy {@i Planescape: Udręka}; oraz testerów, dzięki którym ta książka jest inna!"
+            "Specjalne podziękowania dla Michele Carter; Lisa Ohanian; Black Isle Studios, twórcy {@i Planescape: Udręka}; oraz setki testerów, dzięki którym ta książka stała się lepsza!"
           ]
         },
         {
@@ -6213,7 +6213,7 @@
           "width": 1200,
           "height": 1412
         },
-        "Dodatkowe członkostwo projektanta oryginalnej scenerii Planescape, w tym Richowi Bakerowi, Wolfgangowi Baurowi, Timowi Beachowi, Karen Boomgarden, Michele Carterowi, Davidowi \"Zebowi\" Cookowi, Monte Cookowi, Tony’emu DiTerlizzi, Dale’owi Donovanowi, Jeffowi Grubbowi, Andrii Hayday, Dori Jean Hein, Brianowi Kowalowi, Robowi Lazzarettiemu, Colinowi McCombowi, Dawn Murin, rk post, Robhowi Ruppelowi, J. M. Salsbury, Billowi Slavicsek, Lester Smith, Rick Swan, Ray Vallese, James Ward, Sue Weinlein, Skip Williams, Steve Winter, David Wise i wielu innych.",
+        "Dodatkowe podziękowania należą się projektantom oryginalnej scenerii Planescape, w tym Richowi Bakerowi, Wolfgangowi Baurowi, Timowi Beachowi, Karen Boomgarden, Michele Carterowi, Davidowi \"Zebowi\" Cookowi, Monte Cookowi, Tony'emu DiTerlizzi, Dale'owi Donovanowi, Jeffowi Grubbowi, Andrii Hayday, Dori Jean Hein, Brianowi Kowalowi, Robowi Lazzarettiemu, Colinowi McCombowi, Dawn Murin, rk post, Robhowi Ruppelowi, J. M. Salsbury, Billowi Slavicsek, Lester Smith, Rick Swan, Ray Vallese, James Ward, Sue Weinlein, Skip Williams, Steve Winter, David Wise i wielu innych.",
         {
           "type": "gallery",
           "images": [
@@ -6223,7 +6223,7 @@
                 "type": "internal",
                 "path": "book/MPP/credits2.webp"
               },
-              "title": "Na okładce: Na tej okładce autorstwa Dmitry'ego Burmaka przypominający czaszkę planarny podróżnik Morte eksploruje wieloświat, ale gdziekolwiek się uda, nie zdobywa przyjaciół.",
+              "title": "Na okładce: Na tej okładce autorstwa Dmitry'ego Burmaka przypominający czaszkę planarny podróżnik Morte eksploruje multiwersum, ale gdziekolwiek się uda, nie zdobywa przyjaciół.",
               "width": 850,
               "height": 570
             },
@@ -6242,7 +6242,7 @@
         {
           "type": "entries",
           "entries": [
-            "{@note Zastrzeżenie: Wszystko w tej książce jest prawdą - z części, które jej nie są. Samoloty się zmieniają, monety i zagrożenie dostosowujące się do kilku wersji, które są bardziej alternatywne. Wiesz jak żartować. Co jest żartem? Jesteś ostrożny, szefie. Wiem, że się rozwiążesz.}"
+            "{@note Zastrzeżenie: Wszystko w tej książce jest prawdą - z części, które jej nie są. Plany się zmieniają, monety i zagrożenie dostosowujące się do kilku wersji, które są bardziej alternatywne. Wiesz jak żartować. Co jest żartem? Jesteś ostrożny, szefie. Wiem, że się rozwiążesz.}"
           ],
           "id": "068"
         }

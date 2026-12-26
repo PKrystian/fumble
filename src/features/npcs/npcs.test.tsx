@@ -84,7 +84,7 @@ describe('npc tracker', () => {
     useFactionsStore.getState().create('', 'arcane');
     mount();
     expect(screen.getByText(/No NPCs yet/)).toBeVisible();
-    click('New NPC');
+    fireEvent.click(screen.getAllByRole('button', { name: 'New NPC' })[1]!);
     expect(screen.getByRole('heading', { level: 2, name: 'NPC 1' })).toBeVisible();
     const details = panel('Details');
     change(within(details).getByLabelText('Name'), 'Volo');

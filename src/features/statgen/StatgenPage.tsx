@@ -11,6 +11,7 @@ import { confirmDialog } from '@/features/ui/confirmStore';
 import { Button, IconButton, Select, ToggleChip } from '@/features/ui/primitives';
 import { useUrlSearchState } from '@/features/ui/useUrlSearchState';
 import { Link } from '@/i18n/path';
+import { LoadErrorNotice } from '@/features/generators/DataStatus';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
 import { ApplyScoresDialog } from './ApplyScoresDialog';
@@ -36,7 +37,7 @@ import {
 } from './model';
 import { useStatgenStore } from './store';
 
-const ROW_GRID = 'sm:grid-cols-[9rem_minmax(0,16rem)_7rem_6rem_5rem_6rem]';
+const ROW_GRID = 'lg:grid-cols-[9rem_minmax(0,16rem)_7rem_6rem_5rem_6rem]';
 
 function signed(value: number): string {
   return value > 0 ? `+${value}` : String(value);
@@ -54,12 +55,12 @@ function RolledPanel() {
       title={t('statgen.rolled.title')}
       action={
         <Button variant="primary" size="sm" onClick={() => store().rollAll()}>
-          <Dices size={14} aria-hidden="true" />
+          <Dices size={16} aria-hidden="true" />
           {t(rolled.length ? 'statgen.rolled.reroll' : 'statgen.rolled.roll')}
         </Button>
       }
     >
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+      <div className="grid grid-cols-2 items-end gap-3 sm:grid-cols-5">
         <NumberField
           label={t('statgen.rolled.dice')}
           value={roll.dice}
@@ -201,7 +202,7 @@ function BaseControl({
           disabled={score <= POINT_BUY_RANGE.min}
           onClick={() => data.lower(ability)}
         >
-          <Minus size={14} aria-hidden="true" />
+          <Minus size={16} aria-hidden="true" />
         </IconButton>
         <span className="min-w-8 text-center tabular-nums text-ink-50">{score}</span>
         <IconButton
@@ -210,7 +211,7 @@ function BaseControl({
           disabled={!canRaise(data.pointBuy, ability, data.budget)}
           onClick={() => data.raise(ability)}
         >
-          <Plus size={14} aria-hidden="true" />
+          <Plus size={16} aria-hidden="true" />
         </IconButton>
         <span className="text-xs text-ink-400">
           {t('statgen.pointbuy.cost', { cost: POINT_BUY_COSTS[score]! })}
@@ -288,15 +289,7 @@ function BackgroundPanel() {
         </p>
       )}
       {status === 'error' && (
-        <div
-          role="alert"
-          className="notice notice-error flex flex-wrap items-center gap-2"
-        >
-          <span>{t('statgen.background.loadError')}</span>
-          <Button size="sm" onClick={retry}>
-            {t('common.retry')}
-          </Button>
-        </div>
+        <LoadErrorNotice text={t('statgen.background.loadError')} retry={retry} />
       )}
       {status === 'ready' && (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -473,7 +466,7 @@ export function StatgenPage() {
       <div
         role="tablist"
         aria-label={t('statgen.methods.label')}
-        className="mb-4 flex flex-wrap gap-1 border-b border-ink-700"
+        className="mb-4 ui-tabs"
       >
         {METHODS.map((value, index) => (
           <button
@@ -489,7 +482,7 @@ export function StatgenPage() {
             tabIndex={method === value ? 0 : -1}
             onClick={() => select(value)}
             onKeyDown={onTabKey}
-            className={`-mb-px min-h-10 border-b-2 px-3 text-sm font-semibold transition-colors ${method === value ? 'border-arcane-400 text-ink-50' : 'border-transparent text-ink-400 hover:text-ink-200'}`}
+            className="ui-tab"
           >
             {t(TAB_LABELS[value])}
           </button>
@@ -511,20 +504,19 @@ export function StatgenPage() {
           action={
             <Button
               size="sm"
-              variant="ghost"
               onClick={async () => {
                 if (await confirmDialog(t('statgen.resetConfirm')))
                   useStatgenStore.getState().resetMethod();
               }}
             >
-              <RotateCcw size={14} aria-hidden="true" />
+              <RotateCcw size={16} aria-hidden="true" />
               {t('statgen.reset')}
             </Button>
           }
         >
           <div
             aria-hidden="true"
-            className={`hidden gap-x-3 px-[13px] text-xs font-semibold uppercase tracking-wide text-ink-400 sm:grid ${ROW_GRID}`}
+            className={`hidden gap-x-3 px-[13px] text-xs font-semibold uppercase tracking-wide text-ink-400 lg:grid ${ROW_GRID}`}
           >
             <span>{t('statgen.table.ability')}</span>
             <span>{t('statgen.table.base')}</span>
@@ -545,8 +537,8 @@ export function StatgenPage() {
                   className={`grid grid-cols-2 items-center gap-x-3 gap-y-2 px-3 py-2 ${ROW_GRID}`}
                 >
                   <span className="order-1 font-medium text-ink-50">{name}</span>
-                  <span className="order-2 flex items-center justify-end gap-3 sm:contents">
-                    <span className="text-lg font-semibold tabular-nums text-ink-50 sm:order-5 sm:text-base">
+                  <span className="order-2 flex items-center justify-end gap-3 lg:contents">
+                    <span className="text-lg font-semibold tabular-nums text-ink-50 lg:order-5 lg:text-base">
                       <span className="sr-only">{t('statgen.table.total')} </span>
                       {total ?? '-'}
                       {total !== null && total > CREATION_MAX && (
@@ -555,22 +547,22 @@ export function StatgenPage() {
                         </span>
                       )}
                     </span>
-                    <span className="tabular-nums text-ink-300 sm:order-6 sm:font-semibold sm:text-ink-50">
+                    <span className="tabular-nums text-ink-300 lg:order-6 lg:font-semibold lg:text-ink-50">
                       <span className="sr-only">{t('statgen.table.modifier')} </span>
                       {total === null ? '-' : formatModifier(abilityModifier(total))}
                     </span>
                   </span>
-                  <span className="order-3 col-span-2 sm:order-2 sm:col-span-1">
+                  <span className="order-3 col-span-2 lg:order-2 lg:col-span-1">
                     <BaseControl method={method} ability={key} />
                   </span>
-                  <span className="order-4 text-sm tabular-nums text-ink-200 sm:order-3">
-                    <span className="text-xs text-ink-400 sm:sr-only">
+                  <span className="order-4 text-sm tabular-nums text-ink-200 lg:order-3">
+                    <span className="text-xs text-ink-400 lg:sr-only">
                       {t('statgen.table.background')}{' '}
                     </span>
                     {background[key] ? signed(background[key]) : '-'}
                   </span>
-                  <span className="order-5 flex items-center justify-end gap-2 sm:order-4 sm:justify-start">
-                    <span aria-hidden="true" className="text-xs text-ink-400 sm:hidden">
+                  <span className="order-5 flex items-center justify-end gap-2 lg:order-4 lg:justify-start">
+                    <span aria-hidden="true" className="text-xs text-ink-400 lg:hidden">
                       {t('statgen.table.other')}
                     </span>
                     <NumberField

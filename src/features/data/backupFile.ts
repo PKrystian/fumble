@@ -2,6 +2,7 @@ import { expandImages } from '@/features/storage/imageStore';
 
 export const BACKUP_VERSION = 1;
 export const MAX_BACKUP_BYTES = 10 * 1024 * 1024;
+export const MAX_FULL_BACKUP_BYTES = 200 * 1024 * 1024;
 export const MAX_BACKUP_KEYS = 100;
 
 export interface FumbleBackup {
@@ -27,11 +28,14 @@ export function createBackup(storage: Storage): FumbleBackup {
   };
 }
 
-export function serializeBackup(backup: FumbleBackup): string {
+export function serializeBackup(
+  backup: FumbleBackup,
+  limit = MAX_FULL_BACKUP_BYTES,
+): string {
   if (Object.keys(backup.data).length > MAX_BACKUP_KEYS)
     throw new Error('backup-too-many-keys');
   const text = JSON.stringify(backup, null, 2);
-  if (new Blob([text]).size > MAX_BACKUP_BYTES) throw new Error('backup-too-large');
+  if (new Blob([text]).size > limit) throw new Error('backup-too-large');
   return text;
 }
 

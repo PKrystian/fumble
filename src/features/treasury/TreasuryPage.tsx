@@ -1,3 +1,4 @@
+import { agreeRarity } from '@/features/compendium/creatureMeta';
 import { useState } from 'react';
 import { Coins, Trash2, Undo2 } from 'lucide-react';
 import type { ItemEntry } from '@/data/compendium/types';
@@ -128,10 +129,10 @@ export function TreasuryPage() {
       </header>
 
       <section className={panelClass('space-y-3 p-4')} aria-labelledby="treasury-coins">
-        <h2 id="treasury-coins" className="section-title">
+        <h2 id="treasury-coins" className="panel-title">
           {t('treasury.coins')}
         </h2>
-        <div className="grid grid-cols-2 gap-2 min-[420px]:grid-cols-3 sm:grid-cols-5">
+        <div className="grid grid-cols-2 gap-2 xs:grid-cols-3 sm:grid-cols-5">
           {CURRENCY_KEYS.map((key) => (
             <NumberField
               key={key}
@@ -146,7 +147,7 @@ export function TreasuryPage() {
       </section>
 
       <section className={panelClass('space-y-3 p-4')} aria-labelledby="treasury-items">
-        <h2 id="treasury-items" className="section-title">
+        <h2 id="treasury-items" className="panel-title">
           {t('treasury.items', { count: treasury.items.length })}
         </h2>
         <CompendiumPicker
@@ -155,7 +156,9 @@ export function TreasuryPage() {
           placeholder={t('treasury.addFromCompendium')}
           describe={(item) => {
             const entry = item as ItemEntry;
-            return [entry.type, entry.rarity].filter(Boolean).join(', ');
+            return [entry.type, agreeRarity(entry.rarity, entry.type)]
+              .filter(Boolean)
+              .join(', ');
           }}
           onPick={(item) => treasury.deposit(noCoins(), [itemRow(item as ItemEntry)])}
         />
@@ -173,7 +176,7 @@ export function TreasuryPage() {
                 setRemoved(null);
               }}
             >
-              <Undo2 size={14} aria-hidden="true" />
+              <Undo2 size={16} aria-hidden="true" />
               {t('character.sheet.rows.undo')}
             </Button>
           </div>
@@ -192,6 +195,7 @@ export function TreasuryPage() {
                 <NumberField
                   label={t('character.sheet.inventoryTab.quantityOf', { name })}
                   hideLabel
+                  phoneLabel={t('treasury.quantity')}
                   value={entry.item.quantity}
                   min={1}
                   max={LIMITS.quantity.max}
@@ -201,7 +205,7 @@ export function TreasuryPage() {
                     updateItem(entry.id, { item: { ...entry.item, quantity } })
                   }
                 />
-                <div className="flex min-w-0 flex-1 basis-48 flex-col gap-2">
+                <div className="flex min-w-0 flex-1 basis-48 flex-col gap-2 pt-5 sm:pt-0">
                   <TextField
                     label={t('character.sheet.inventoryTab.nameLabel')}
                     hideLabel
@@ -221,7 +225,7 @@ export function TreasuryPage() {
                     }
                   />
                 </div>
-                <div className="flex min-w-0 basis-44 flex-col gap-1 text-sm">
+                <div className="flex min-w-0 flex-1 basis-48 flex-col gap-1 self-end text-sm sm:flex-none sm:basis-56 sm:self-auto">
                   <label htmlFor={`assignee-${entry.id}`} className="field-label">
                     {t('treasury.assignee')}
                   </label>
@@ -245,13 +249,15 @@ export function TreasuryPage() {
                     ))}
                   </Select>
                 </div>
-                <RemoveButton
-                  name={entry.item.name}
-                  onClick={() => {
-                    const removedEntry = treasury.removeItem(entry.id)!;
-                    setRemoved({ entry: removedEntry, index });
-                  }}
-                />
+                <div className="self-end sm:self-start">
+                  <RemoveButton
+                    name={entry.item.name}
+                    onClick={() => {
+                      const removedEntry = treasury.removeItem(entry.id)!;
+                      setRemoved({ entry: removedEntry, index });
+                    }}
+                  />
+                </div>
               </li>
             );
           })}
@@ -269,7 +275,7 @@ export function TreasuryPage() {
       </section>
 
       <section className={panelClass('space-y-3 p-4')} aria-labelledby="treasury-split">
-        <h2 id="treasury-split" className="section-title">
+        <h2 id="treasury-split" className="panel-title">
           {t('treasury.split')}
         </h2>
         {party.length === 0 ? (
@@ -283,26 +289,28 @@ export function TreasuryPage() {
           <>
             <fieldset className="flex flex-col gap-1">
               <legend className="field-label mb-1">{t('treasury.recipients')}</legend>
-              {party.map((character) => (
-                <label
-                  key={character.id}
-                  className="flex min-h-8 items-center gap-2 text-sm text-ink-200"
-                >
-                  <input
-                    type="checkbox"
-                    className="accent-arcane-500"
-                    checked={recipients.includes(character.id)}
-                    onChange={(event) =>
-                      setChosen(
-                        event.target.checked
-                          ? [...recipients, character.id]
-                          : recipients.filter((id) => id !== character.id),
-                      )
-                    }
-                  />
-                  {labelOf(character)}
-                </label>
-              ))}
+              <div className="grid gap-x-4 gap-y-1 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+                {party.map((character) => (
+                  <label
+                    key={character.id}
+                    className="flex min-h-8 min-w-0 items-center gap-2 text-sm text-ink-200 [overflow-wrap:anywhere]"
+                  >
+                    <input
+                      type="checkbox"
+                      className="accent-arcane-500"
+                      checked={recipients.includes(character.id)}
+                      onChange={(event) =>
+                        setChosen(
+                          event.target.checked
+                            ? [...recipients, character.id]
+                            : recipients.filter((id) => id !== character.id),
+                        )
+                      }
+                    />
+                    {labelOf(character)}
+                  </label>
+                ))}
+              </div>
             </fieldset>
             <div className="flex max-w-xs flex-col gap-1 text-sm">
               <label htmlFor="treasury-remainder" className="field-label">
@@ -326,7 +334,7 @@ export function TreasuryPage() {
             {plan.length === 0 ? (
               <p className="text-sm text-ink-400">{t('treasury.nothing')}</p>
             ) : (
-              <ul className="flex flex-col gap-1 text-sm text-ink-200">
+              <ul className="flex flex-col gap-1 text-sm text-ink-200 [overflow-wrap:anywhere]">
                 {plan.map(({ character, bundle }) => (
                   <li key={character.id}>
                     <span className="font-semibold text-ink-50">
@@ -363,11 +371,11 @@ export function TreasuryPage() {
           aria-labelledby="treasury-packages"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 id="treasury-packages" className="section-title">
+            <h2 id="treasury-packages" className="panel-title">
               {t('treasury.packages')}
             </h2>
-            <Button size="sm" variant="ghost" onClick={treasury.clearPackages}>
-              {t('treasury.clearPackages')}
+            <Button variant="danger" size="sm" onClick={treasury.clearPackages}>
+              <Trash2 size={16} aria-hidden="true" /> {t('treasury.clearPackages')}
             </Button>
           </div>
           <p className="text-sm text-ink-300">{t('treasury.packagesHint')}</p>
@@ -378,7 +386,9 @@ export function TreasuryPage() {
                 className="flex flex-wrap items-center gap-2 rounded-lg border border-ink-700 p-3 text-sm"
               >
                 <div className="min-w-0 flex-1">
-                  <p className="font-semibold text-ink-50">{entry.name}</p>
+                  <p className="font-semibold text-ink-50 [overflow-wrap:anywhere]">
+                    {entry.name}
+                  </p>
                   <p className="text-ink-300 [overflow-wrap:anywhere]">
                     {bundleText(entry, t, locale)}
                   </p>
@@ -392,12 +402,12 @@ export function TreasuryPage() {
                   }}
                 />
                 <IconButton
+                  variant="danger"
                   size="sm"
-                  variant="ghost"
                   label={t('treasury.removePackage', { name: entry.name })}
                   onClick={() => treasury.removePackage(entry.id)}
                 >
-                  <Trash2 size={14} aria-hidden="true" />
+                  <Trash2 size={16} aria-hidden="true" />
                 </IconButton>
               </li>
             ))}

@@ -118,7 +118,7 @@ export function DiscordPage() {
             </Button>
           </div>
         </form>
-        <div className="mt-3 min-h-6" aria-live="polite">
+        <div className="mt-3 empty:hidden" aria-live="polite">
           {feedback && (
             <p
               role={

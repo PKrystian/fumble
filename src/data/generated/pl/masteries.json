@@ -2,49 +2,49 @@
   "cleave": {
     "name": "Rozłupanie",
     "entries": [
-      "Jeśli trafisz stwora atakiem wręcz przy użyciu tej broni, możesz wykonać rzut ataku wręcz tą samą bronią przeciwko drugiemu stworowi w promieniu 5 stóp od pierwszego, który również znajduje się w twoim zasięgu. W przypadku trafienia drugi stwór otrzymuje obrażenia od broni, lecz nie dodajesz do nich swojego modyfikatora cechy, chyba że modyfikator ten jest ujemny. Możesz wykonać ten dodatkowy atak tylko raz na turę."
+      "Jeśli trafisz stworzenie atakiem wręcz przy użyciu tej broni, możesz wykonać rzut ataku wręcz tą samą bronią przeciwko drugiemu stworzeniu w promieniu 5 stóp od pierwszego, które również znajduje się w twoim zasięgu. W przypadku trafienia drugie stworzenie otrzymuje obrażenia od broni, lecz nie dodajesz do nich swojego modyfikatora cechy, chyba że modyfikator ten jest ujemny. Możesz wykonać ten dodatkowy atak tylko raz na turę."
     ]
   },
   "graze": {
-    "name": "Musnięcie",
+    "name": "Muśnięcie",
     "entries": [
-      "Jeśli twój rzut ataku tą bronią chybi stwora, możesz zadać temu stworowi obrażenia równe modyfikatorowi cechy użytemu do wykonania rzutu ataku. Obrażenia te są tego samego typu, co obrażenia zadawane przez broń, a ich wartość można zwiększyć wyłącznie poprzez zwiększenie modyfikatora cechy."
+      "Jeśli twój rzut ataku tą bronią chybi stworzenie, możesz zadać temu stworzeniu obrażenia równe modyfikatorowi cechy użytemu do wykonania rzutu ataku. Obrażenia te są tego samego typu, co obrażenia zadawane przez broń, a ich wartość można zwiększyć wyłącznie poprzez zwiększenie modyfikatora cechy."
     ]
   },
   "nick": {
     "name": "Zadraśnięcie",
     "entries": [
-      "Kiedy wykonujesz dodatkowy atak wynikający z właściwości Lekka, możesz wykonać go jako część akcji {@action Attack|XPHB} zamiast jako {@variantrule Bonus Action|XPHB}. Możesz wykonać ten dodatkowy atak tylko raz na turę."
+      "Kiedy wykonujesz dodatkowy atak wynikający z właściwości Lekka, możesz wykonać go jako część akcji {@action Attack|XPHB} zamiast jako {@variantrule Bonus Action|XPHB|akcję dodatkową}. Możesz wykonać ten dodatkowy atak tylko raz na turę."
     ]
   },
   "push": {
     "name": "Odepchnięcie",
     "entries": [
-      "Jeśli trafisz stwora tą bronią, możesz odepchnąć go o maksymalnie 10 stóp w linii prostej od siebie, jeśli jest rozmiaru Dużego lub mniejszego."
+      "Jeśli trafisz stworzenie tą bronią, możesz odepchnąć je o maksymalnie 10 stóp w linii prostej od siebie, jeśli jest rozmiaru Dużego lub mniejszego."
     ]
   },
   "sap": {
     "name": "Osłabienie",
     "entries": [
-      "Jeśli trafisz stwora tą bronią, ten stwór ma {@variantrule Disadvantage|XPHB} na swój następny rzut ataku przed początkiem twojej następnej tury."
+      "Jeśli trafisz stworzenie tą bronią, to stworzenie ma {@variantrule Disadvantage|XPHB|utrudnienie} na swój następny rzut ataku przed początkiem twojej następnej tury."
     ]
   },
   "slow": {
     "name": "Spowolnienie",
     "entries": [
-      "Jeśli trafisz stwora tą bronią i zadasz mu obrażenia, możesz zmniejszyć jego {@variantrule Speed|XPHB} o 10 stóp do początku swojej następnej tury. Jeśli stwór zostanie trafiony więcej niż raz bronią posiadającą tę właściwość, zmniejszenie {@variantrule Speed|XPHB} nie przekracza 10 stóp."
+      "Jeśli trafisz stworzenie tą bronią i zadasz mu obrażenia, możesz zmniejszyć jego {@variantrule Speed|XPHB|szybkość} o 10 stóp do początku swojej następnej tury. Jeśli stworzenie zostanie trafione więcej niż raz bronią posiadającą tę właściwość, zmniejszenie {@variantrule Speed|XPHB|szybkości} nie przekracza 10 stóp."
     ]
   },
   "topple": {
     "name": "Powalenie",
     "entries": [
-      "Jeśli trafisz stwora tą bronią, możesz zmusić go do wykonania rzutu obronnego na Kondycję ({@dc 8} plus modyfikator cechy użyty do wykonania rzutu ataku oraz twój {@variantrule Proficiency|XPHB|Premia Biegłości}). W przypadku nieudanego rzutu obronnego stwór otrzymuje stan {@condition Prone|XPHB}."
+      "Jeśli trafisz stworzenie tą bronią, możesz zmusić je do wykonania rzutu obronnego na Kondycję ({@dc 8} plus modyfikator cechy użyty do wykonania rzutu ataku oraz twój {@variantrule Proficiency|XPHB|Premia Biegłości}). W przypadku nieudanego rzutu obronnego stworzenie otrzymuje stan {@condition Prone|XPHB|Powalony}."
     ]
   },
   "vex": {
     "name": "Zmylenie",
     "entries": [
-      "Jeśli trafisz stwora tą bronią i zadasz mu obrażenia, masz {@variantrule Advantage|XPHB} na swój następny rzut ataku przeciwko temu stworowi przed końcem swojej następnej tury."
+      "Jeśli trafisz stworzenie tą bronią i zadasz mu obrażenia, masz {@variantrule Advantage|XPHB|przewagę} na swój następny rzut ataku przeciwko temu stworzeniu przed końcem swojej następnej tury."
     ]
   }
 }

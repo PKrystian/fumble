@@ -116,6 +116,27 @@ export function parseRows(text: string, makeId: () => string): TableRow[] {
     });
 }
 
+export function rangesShifted(text: string, dice: string): boolean {
+  let next = parseDice(dice)?.count ?? 1;
+  return text
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .some((line, index) => {
+      const match = LINE.exec(line);
+      if (!match) {
+        next += 1;
+        return false;
+      }
+      const number = (value: string) => (value === '00' ? 100 : Number(value));
+      const min = number(match[1]!);
+      const max = match[2] === undefined ? min : number(match[2]);
+      const shifted = (index > 0 && min !== next) || max < min;
+      next = Math.max(min, max) + 1;
+      return shifted;
+    });
+}
+
 export function rowsText(table: Pick<RandomTable, 'dice' | 'rows'>): string {
   const ranges = tableRanges(table);
   return table.rows

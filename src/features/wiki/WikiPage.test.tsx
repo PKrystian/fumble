@@ -206,7 +206,7 @@ describe('WikiPage', () => {
     };
     render(<WikiPage />);
     expect(
-      screen.getByRole('heading', { name: 'wiki.chooseCampaign' }),
+      screen.getByRole('heading', { name: 'wiki.campaignWiki' }),
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Głód Smoka/ })).toHaveAttribute(
       'href',
@@ -223,7 +223,7 @@ describe('WikiPage', () => {
       ],
     };
     const view = render(<WikiPage />);
-    expect(screen.getByText('wiki.chultMap')).toBeInTheDocument();
+    expect(screen.getByText('wiki.includesMap')).toBeInTheDocument();
 
     mocks.campaignId = 'glod-smoka';
     view.rerender(<WikiPage />);

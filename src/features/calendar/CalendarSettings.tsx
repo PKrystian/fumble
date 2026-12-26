@@ -1,4 +1,4 @@
-import { Plus, Trash2 } from 'lucide-react';
+import { Plus, Trash2, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { NumberField } from '@/features/character/fields';
 import { SelectField, TextField } from '@/features/dpr/Fields';
@@ -58,9 +58,7 @@ export function CalendarSettings({ notify }: { notify: Notify }) {
 
   return (
     <section className={panelClass('flex flex-col gap-3 p-4')}>
-      <h2 className="text-lg font-semibold text-ink-50">
-        {t('calendar.settings.title')}
-      </h2>
+      <h2 className="panel-title">{t('calendar.settings.title')}</h2>
       <SelectField
         label={t('calendar.settings.calendar')}
         value={preset}
@@ -105,8 +103,8 @@ export function CalendarSettings({ notify }: { notify: Notify }) {
                   onChange={(days) => setMonth(index, { days })}
                 />
                 <IconButton
+                  variant="remove"
                   label={t('calendar.settings.removeMonth', { n: index + 1 })}
-                  variant="ghost"
                   disabled={draft.months.length <= 1}
                   onClick={() =>
                     setDraft({
@@ -148,7 +146,7 @@ export function CalendarSettings({ notify }: { notify: Notify }) {
             hint={t('calendar.settings.weekdaysHint')}
             onChange={setWeekdays}
           />
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 grid-cols-1 sm:grid-cols-2">
             <NumberField
               label={t('calendar.settings.moon')}
               value={Math.round(draft.moon)}
@@ -176,14 +174,13 @@ export function CalendarSettings({ notify }: { notify: Notify }) {
             </Button>
             <Button
               size="sm"
-              variant="ghost"
               onClick={() => {
                 const base = localDefault();
                 setDraft(base);
                 setWeekdays(base.weekdays.join(', '));
               }}
             >
-              {t('calendar.settings.restore')}
+              <RotateCcw size={16} aria-hidden="true" /> {t('calendar.settings.restore')}
             </Button>
           </div>
         </form>

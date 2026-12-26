@@ -175,8 +175,17 @@ describe('FilterBar', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Homebrew' }));
     expect(props.onToggle).toHaveBeenCalledWith('size', 'Size 1');
     expect(props.onToggle).toHaveBeenCalledWith('source', 'Homebrew');
-    fireEvent.click(screen.getByRole('button', { name: 'Toggle filter summary' }));
-    expect(screen.queryByRole('button', { name: 'Size 1' })).not.toBeInTheDocument();
+  });
+
+  it('shows a few active filters and opens the rest on request', () => {
+    const chosen = Array.from({ length: 8 }, (_, index) => `Size ${index + 1}`);
+    setup({ size: chosen });
+    expect(screen.getByRole('button', { name: 'Size 6' })).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Size 7' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Show all (8)' }));
+    expect(screen.getByRole('button', { name: 'Size 8' })).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Show less' }));
+    expect(screen.queryByRole('button', { name: 'Size 8' })).toBeNull();
   });
 
   it('updates all visible values in one operation', () => {

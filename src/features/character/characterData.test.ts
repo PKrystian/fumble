@@ -253,12 +253,12 @@ describe('character data', () => {
     expect(() => parseCharacterFile('{"name":"No id"}')).toThrow(
       'character-file-invalid',
     );
-    expect(() => parseCharacterFile('x'.repeat(10 * 1024 * 1024 + 1))).toThrow(
+    expect(() => parseCharacterFile('x'.repeat(200 * 1024 * 1024 + 1))).toThrow(
       'character-file-too-large',
     );
     expect(() => parseCharacterFile('{broken')).toThrow(SyntaxError);
     const huge = createCharacter('Huge');
-    huge.notes = 'x'.repeat(10 * 1024 * 1024);
+    huge.notes = 'x'.repeat(200 * 1024 * 1024);
     expect(() => characterFileText([huge])).toThrow('character-file-too-large');
   });
 

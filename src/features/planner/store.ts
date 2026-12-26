@@ -10,6 +10,7 @@ import {
   serializePlans,
   type Plan,
   type PlanSettings,
+  type PlanStart,
   type PlansData,
 } from './model';
 
@@ -33,12 +34,13 @@ interface PlansState {
   blocked: boolean;
   raw: string | null;
   deleted: { plan: Plan; index: number } | null;
-  create: (settings: PlanSettings, classId: string) => string | null;
+  create: (settings: PlanSettings, classId: string, start?: PlanStart) => string | null;
   update: (id: string, settings: PlanSettings) => void;
   duplicate: (id: string, name: string) => string | null;
   remove: (id: string) => void;
   undoRemove: () => string | null;
   addLevel: (id: string, classId: string) => void;
+  fillLevels: (id: string, classId: string) => void;
   removeLastLevel: (id: string) => void;
   setLevelClass: (id: string, index: number, classId: string) => void;
   setLevelNotes: (id: string, index: number, notes: string) => void;
@@ -86,10 +88,10 @@ export const usePlansStore = create<PlansState>((set, get) => {
   return {
     ...readPlans(),
     deleted: null,
-    create: (settings, classId) => {
+    create: (settings, classId, start) => {
       const { data } = get();
       if (data.plans.length >= PLAN_LIMIT) return null;
-      const plan = createPlan(crypto.randomUUID(), settings, classId, Date.now());
+      const plan = createPlan(crypto.randomUUID(), settings, classId, Date.now(), start);
       return commit({ plans: [...data.plans, plan] }) ? plan.id : null;
     },
     update: (id, settings) => void edit(id, (plan) => ({ ...plan, ...settings })),
@@ -131,6 +133,17 @@ export const usePlansStore = create<PlansState>((set, get) => {
           ? null
           : { ...plan, levels: [...plan.levels, { classId, notes: '' }] },
       ),
+    fillLevels: (id, classId) =>
+      void edit(id, (plan) => ({
+        ...plan,
+        levels: [
+          ...plan.levels,
+          ...Array.from({ length: MAX_LEVEL - plan.levels.length }, () => ({
+            classId,
+            notes: '',
+          })),
+        ],
+      })),
     removeLastLevel: (id) =>
       void edit(id, (plan) =>
         plan.levels.length ? { ...plan, levels: plan.levels.slice(0, -1) } : null,

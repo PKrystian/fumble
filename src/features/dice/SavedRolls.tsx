@@ -1,3 +1,4 @@
+import { diceText } from '@/features/dice/diceText';
 import { Pencil, Trash2, Undo2 } from 'lucide-react';
 import { useT } from '@/i18n/useT';
 import { Button, IconButton } from '@/features/ui/primitives';
@@ -18,14 +19,14 @@ export function SavedRolls({
   defenses: TargetDefenses;
   onDefenses: (defenses: TargetDefenses) => void;
 }) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const rolls = useCustomRollStore((state) => state.customRolls);
   const remove = useCustomRollStore((state) => state.removeCustomRoll);
   const removed = useCustomRollStore((state) => state.removed);
   const undo = useCustomRollStore((state) => state.undoRemove);
   return (
     <section aria-labelledby="saved-rolls-title" className={panelClass('order-3 p-5')}>
-      <h2 id="saved-rolls-title" className="section-title">
+      <h2 id="saved-rolls-title" className="panel-title">
         {t('dice.savedRolls')}
       </h2>
       <p className="mt-2 text-sm text-ink-400">{t('dice.savedRollsHelp')}</p>
@@ -44,7 +45,7 @@ export function SavedRolls({
                       {roll.name}
                     </span>
                     <span className="mt-1 block break-words text-xs text-ink-400 [overflow-wrap:anywhere]">
-                      {roll.expression}
+                      {diceText(roll.expression, locale)}
                     </span>
                   </span>
                 </Button>
@@ -56,8 +57,8 @@ export function SavedRolls({
                   <Pencil size={16} aria-hidden="true" />
                 </IconButton>
                 <IconButton
+                  variant="remove"
                   label={t('dice.removeSavedRoll', { name: roll.name })}
-                  variant="ghost"
                   onClick={() => remove(roll.id)}
                 >
                   <Trash2 size={16} aria-hidden="true" />
@@ -98,7 +99,7 @@ export function SavedRolls({
           <div className="notice flex flex-wrap items-center justify-between gap-2">
             <span>{t('dice.removedRoll', { name: removed.roll.name })}</span>
             <Button size="sm" onClick={undo}>
-              <Undo2 size={15} aria-hidden="true" />
+              <Undo2 size={16} aria-hidden="true" />
               {t('dice.undo')}
             </Button>
           </div>

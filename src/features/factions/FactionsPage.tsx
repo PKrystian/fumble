@@ -28,6 +28,7 @@ export function FactionsPage() {
   const factions = useFactionsStore((state) => state.factions);
   const activeId = useFactionsStore((state) => state.activeId);
   const [message, setMessage] = useState<Message | null>(null);
+  const [created, setCreated] = useState<string | null>(null);
   const [turn, setTurn] = useState<TurnResult[] | null>(null);
   const store = useFactionsStore.getState;
   const active = factions.find((faction) => faction.id === activeId) ?? factions[0];
@@ -47,6 +48,7 @@ export function FactionsPage() {
 
   const create = () => {
     store().create('', COLORS[factions.length % COLORS.length]!);
+    setCreated(store().activeId);
     setMessage(null);
   };
 
@@ -93,16 +95,16 @@ export function FactionsPage() {
           <h1 className="page-title">{t('factions.title')}</h1>
           <p className="page-description">{t('factions.description')}</p>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Button disabled={factions.length === 0} onClick={runTurn}>
-            <Dices size={16} aria-hidden="true" /> {t('factions.turn.run')}
-          </Button>
+        <div className="header-actions">
           <Button
             variant="primary"
             disabled={factions.length >= FACTION_LIMIT}
             onClick={create}
           >
             <Plus size={16} aria-hidden="true" /> {t('factions.add')}
+          </Button>
+          <Button disabled={factions.length === 0} onClick={runTurn}>
+            <Dices size={16} aria-hidden="true" /> {t('factions.turn.run')}
           </Button>
         </div>
       </header>
@@ -122,10 +124,10 @@ export function FactionsPage() {
           aria-labelledby="faction-turn"
         >
           <div className="flex items-center justify-between gap-2">
-            <h2 id="faction-turn" className="text-lg font-semibold text-ink-50">
+            <h2 id="faction-turn" className="panel-title">
               {t('factions.turn.title')}
             </h2>
-            <Button size="sm" variant="ghost" onClick={() => setTurn(null)}>
+            <Button size="sm" onClick={() => setTurn(null)}>
               {t('common.close')}
             </Button>
           </div>
@@ -153,14 +155,14 @@ export function FactionsPage() {
       )}
 
       {factions.length === 0 ? (
-        <div className={panelClass('flex flex-col items-start gap-3 p-6')}>
-          <p className="text-sm text-ink-300">{t('factions.empty')}</p>
+        <div className="empty-state flex flex-col items-center gap-3">
+          <p>{t('factions.empty')}</p>
           <Button variant="primary" onClick={create}>
             <Plus size={16} aria-hidden="true" /> {t('factions.add')}
           </Button>
         </div>
       ) : (
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
+        <div className="grid items-start gap-6 grid-cols-1 lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
           <nav aria-label={t('factions.list')} className={panelClass('p-2')}>
             <ul className="flex flex-col gap-1">
               {factions.map((faction) => {
@@ -209,7 +211,7 @@ export function FactionsPage() {
           <div key={active!.id} className="flex min-w-0 flex-col gap-6">
             <div className="flex flex-wrap items-center gap-3">
               <h2
-                className={`w-full min-w-0 text-2xl font-bold [overflow-wrap:anywhere] sm:w-auto sm:flex-1 ${COLOR_CLASSES[active!.color].text}`}
+                className={`w-full min-w-0 text-2xl font-bold [overflow-wrap:anywhere] sm:w-auto sm:flex-[1_1_14rem] ${COLOR_CLASSES[active!.color].text}`}
               >
                 {names.get(active!.id)}
               </h2>
@@ -238,9 +240,13 @@ export function FactionsPage() {
                 <Trash2 size={16} aria-hidden="true" /> {t('factions.delete')}
               </Button>
             </div>
+            <DetailsPanel
+              key={active!.id}
+              faction={active!}
+              focusName={created === active!.id}
+            />
             <StandingPanel faction={active!} />
             <ClocksPanel faction={active!} />
-            <DetailsPanel faction={active!} />
             <FactionNpcsPanel faction={active!} />
             <MembersPanel faction={active!} />
             <RelationsPanel faction={active!} names={names} />

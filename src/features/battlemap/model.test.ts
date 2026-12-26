@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Combatant } from '@/features/initiative/model';
 import { boardTokens, visibleToPlayers } from './boardTokens';
-import { loadMapImage } from './image';
+import { imageAspect, loadMapImage } from './image';
 import {
   BATTLE_MAP_KEY,
   MAX_TOKENS,
@@ -233,7 +233,7 @@ describe('battle map store', () => {
     ).toBe(2);
     expect(useBattleMapStore.getState().tokens).toMatchObject([
       { name: 'Mira', color: 'blue', x: 0, y: 0, combatantId: 'hero', hidden: false },
-      { name: 'ogre', color: 'red', x: 19, y: 0, hidden: true },
+      { name: 'ogre', color: 'red', x: 13, y: 0, hidden: true },
     ]);
     expect(store.addFromInitiative([row('hero')])).toBe(0);
     useBattleMapStore.setState({
@@ -310,6 +310,29 @@ describe('map images', () => {
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
     expect(await loadMapImage(file('image/png', 3))).toMatch(/^data:image\/png/);
     await expect(loadMapImage(file('image/png', 2_300_000))).rejects.toThrow('size');
+  });
+
+  it('reads the proportions of an image', async () => {
+    const stub = (size: { naturalWidth: number; naturalHeight: number } | null) =>
+      vi.stubGlobal(
+        'Image',
+        class {
+          naturalWidth = size?.naturalWidth;
+          naturalHeight = size?.naturalHeight;
+          onload = () => undefined;
+          onerror = () => undefined;
+          set src(_: string) {
+            queueMicrotask(() => (size ? this.onload() : this.onerror()));
+          }
+        },
+      );
+    stub({ naturalWidth: 300, naturalHeight: 200 });
+    expect(await imageAspect('data:image/png;base64,AA')).toBe(1.5);
+    stub({ naturalWidth: 0, naturalHeight: 0 });
+    expect(await imageAspect('data:image/svg+xml;base64,AA')).toBe(1);
+    stub(null);
+    await expect(imageAspect('data:image/png;base64,AA')).rejects.toThrow('read');
+    vi.unstubAllGlobals();
   });
 
   it('reports files that cannot be read', async () => {

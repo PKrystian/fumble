@@ -350,7 +350,7 @@
         },
         {
           "type": "entries",
-          "name": "Duszące",
+          "name": "Duszenie się",
           "entries": [
             "Możesz wstrzymać oddech na liczbę minut równą 1 + twój modyfikator Kondycji (minimum 30 sekund).",
             "Jeśli zabraknie ci tchu lub się zadławisz, możesz przetrwać liczbę rund równą twojemu modyfikatorowi Kondycji (minimum 1 runda). Na początku następnej tury spadasz do O i umierasz. Nie możesz odzyskać punktów wytrzymałości ani ustabilizować się, dopóki nie odzyskasz oddechu."
@@ -359,7 +359,7 @@
         },
         {
           "type": "entries",
-          "name": "Stężenie",
+          "name": "Koncentracja",
           "entries": [
             "Jeśli zaklęcie musi zostać utrzymane {@status concentration|PHB}, jego opis określa, jak długo możesz się na nim skoncentrować. Koncentrację możesz zakończyć w dowolnym momencie (nie jest wymagane żadne działanie). Następujące czynniki mogą zakłócić koncentrację:",
             {
@@ -391,7 +391,7 @@
               "rows": [
                 [
                   "1",
-                  "Wada w testach umiejętności"
+                  "Utrudnienie w testach cech"
                 ],
                 [
                   "2",
@@ -399,7 +399,7 @@
                 ],
                 [
                   "3",
-                  "Wada przy rzutach ataku i rzutach obronnych"
+                  "Utrudnienie w rzutach ataku i rzutach obronnych"
                 ],
                 [
                   "4",
@@ -420,7 +420,7 @@
         },
         {
           "type": "entries",
-          "name": "Warunki",
+          "name": "Stany",
           "entries": [
             {
               "type": "inlineBlock",
@@ -488,12 +488,12 @@
                 [
                   "4",
                   "Opuszczony",
-                  "Większość lochów jest pusta i cicha jak grobowiec. Zręczność ({@skill Stealth}) kontrole mają tę utrudnienie, że wszelkie dźwięki wyróżniają się jako niezwykłe."
+                  "Większość lochów jest pusta i cicha jak grobowiec. Zręczność ({@skill Stealth}) testy mają tę utrudnienie, że wszelkie dźwięki wyróżniają się jako niezwykłe."
                 ],
                 [
                   "5",
                   "Bezpieczny",
-                  "Kontrole umiejętności przeprowadzane w celu wyważenia drzwi, otwarcia zamków lub podobnych czynności włamań i włamań mają utrudnienie."
+                  "Testy umiejętności przeprowadzane w celu wyważenia drzwi, otwarcia zamków lub podobnych czynności włamań i włamań mają utrudnienie."
                 ],
                 [
                   "6",
@@ -596,7 +596,7 @@
                 ],
                 [
                   "14-16",
-                  "Komórka"
+                  "Cela"
                 ],
                 [
                   "17",
@@ -842,7 +842,7 @@
         },
         {
           "type": "table",
-          "caption": "Okładka",
+          "caption": "Osłona",
           "colLabels": [
             "Okładka",
             "Efekt"
@@ -952,7 +952,7 @@
         },
         {
           "type": "table",
-          "caption": "Śledzenie kontrolerów domeny",
+          "caption": "ST tropienia",
           "colLabels": [
             "Powierzchnia gruntu",
             "DC"
@@ -1069,7 +1069,7 @@
               "style": "row-indent-first",
               "row": [
                 "{@item Ale (mug)|phb|Kubek}",
-                "4 kp"
+                "4 sm"
               ]
             },
             [
@@ -1078,10 +1078,10 @@
             ],
             [
               "{@item loaf of bread|phb|Chleb, bochenek}",
-              "2 kp"
+              "2 sm"
             ],
             [
-              "{@item hunk of cheese|phb|Ser, przystojniaku}",
+              "{@item hunk of cheese|phb|Kawał sera}",
               "1 ss"
             ],
             [
@@ -1093,7 +1093,7 @@
               "style": "row-indent-first",
               "row": [
                 "Plugawy",
-                "7 kp"
+                "7 sm"
               ]
             },
             {
@@ -1145,7 +1145,7 @@
               "style": "row-indent-first",
               "row": [
                 "Plugawy",
-                "3 kp"
+                "3 sm"
               ]
             },
             {
@@ -1153,7 +1153,7 @@
               "style": "row-indent-first",
               "row": [
                 "Słaby",
-                "6 kp"
+                "6 sm"
               ]
             },
             {
@@ -1216,7 +1216,7 @@
         },
         {
           "type": "table",
-          "caption": "Żerowanie ST",
+          "caption": "ST zdobywania pożywienia",
           "colLabels": [
             "Dostępność żywności i wody",
             "DC"
@@ -1261,7 +1261,7 @@
     },
     "0:003": {
       "type": "entries",
-      "name": "Duszące",
+      "name": "Duszenie się",
       "entries": [
         "Możesz wstrzymać oddech na liczbę minut równą 1 + twój modyfikator Kondycji (minimum 30 sekund).",
         "Jeśli zabraknie ci tchu lub się zadławisz, możesz przetrwać liczbę rund równą twojemu modyfikatorowi Kondycji (minimum 1 runda). Na początku następnej tury spadasz do O i umierasz. Nie możesz odzyskać punktów wytrzymałości ani ustabilizować się, dopóki nie odzyskasz oddechu."
@@ -1270,7 +1270,7 @@
     },
     "0:004": {
       "type": "entries",
-      "name": "Stężenie",
+      "name": "Koncentracja",
       "entries": [
         "Jeśli zaklęcie musi zostać utrzymane {@status concentration|PHB}, jego opis określa, jak długo możesz się na nim skoncentrować. Koncentrację możesz zakończyć w dowolnym momencie (nie jest wymagane żadne działanie). Następujące czynniki mogą zakłócić koncentrację:",
         {
@@ -1302,7 +1302,7 @@
           "rows": [
             [
               "1",
-              "Wada w testach umiejętności"
+              "Utrudnienie w testach cech"
             ],
             [
               "2",
@@ -1310,7 +1310,7 @@
             ],
             [
               "3",
-              "Wada przy rzutach ataku i rzutach obronnych"
+              "Utrudnienie w rzutach ataku i rzutach obronnych"
             ],
             [
               "4",
@@ -1331,7 +1331,7 @@
     },
     "0:006": {
       "type": "entries",
-      "name": "Warunki",
+      "name": "Stany",
       "entries": [
         {
           "type": "inlineBlock",
@@ -1399,12 +1399,12 @@
             [
               "4",
               "Opuszczony",
-              "Większość lochów jest pusta i cicha jak grobowiec. Zręczność ({@skill Stealth}) kontrole mają tę utrudnienie, że wszelkie dźwięki wyróżniają się jako niezwykłe."
+              "Większość lochów jest pusta i cicha jak grobowiec. Zręczność ({@skill Stealth}) testy mają tę utrudnienie, że wszelkie dźwięki wyróżniają się jako niezwykłe."
             ],
             [
               "5",
               "Bezpieczny",
-              "Kontrole umiejętności przeprowadzane w celu wyważenia drzwi, otwarcia zamków lub podobnych czynności włamań i włamań mają utrudnienie."
+              "Testy umiejętności przeprowadzane w celu wyważenia drzwi, otwarcia zamków lub podobnych czynności włamań i włamań mają utrudnienie."
             ],
             [
               "6",
@@ -1507,7 +1507,7 @@
             ],
             [
               "14-16",
-              "Komórka"
+              "Cela"
             ],
             [
               "17",
@@ -1827,7 +1827,7 @@
                   },
                   "width": 564,
                   "height": 709,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -1846,7 +1846,7 @@
                   },
                   "width": 564,
                   "height": 709,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -1865,7 +1865,7 @@
                   },
                   "width": 564,
                   "height": 709,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -1884,7 +1884,7 @@
                   },
                   "width": 564,
                   "height": 709,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -1903,7 +1903,7 @@
                   },
                   "width": 564,
                   "height": 709,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -1922,7 +1922,7 @@
                   },
                   "width": 564,
                   "height": 709,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -1941,7 +1941,7 @@
                   },
                   "width": 564,
                   "height": 708,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -1960,7 +1960,7 @@
                   },
                   "width": 564,
                   "height": 708,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -1979,7 +1979,7 @@
                   },
                   "width": 564,
                   "height": 708,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -1998,7 +1998,7 @@
                   },
                   "width": 564,
                   "height": 711,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2017,7 +2017,7 @@
                   },
                   "width": 564,
                   "height": 711,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2036,7 +2036,7 @@
                   },
                   "width": 564,
                   "height": 711,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2055,7 +2055,7 @@
                   },
                   "width": 564,
                   "height": 711,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2074,7 +2074,7 @@
                   },
                   "width": 564,
                   "height": 711,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2093,7 +2093,7 @@
                   },
                   "width": 564,
                   "height": 711,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2112,7 +2112,7 @@
                   },
                   "width": 564,
                   "height": 709,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2131,7 +2131,7 @@
                   },
                   "width": 564,
                   "height": 709,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2149,7 +2149,7 @@
                   },
                   "width": 564,
                   "height": 709,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2168,7 +2168,7 @@
                   },
                   "width": 564,
                   "height": 711,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2187,7 +2187,7 @@
                   },
                   "width": 564,
                   "height": 711,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2206,7 +2206,7 @@
                   },
                   "width": 564,
                   "height": 711,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2225,7 +2225,7 @@
                   },
                   "width": 564,
                   "height": 711,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2244,7 +2244,7 @@
                   },
                   "width": 564,
                   "height": 711,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2263,7 +2263,7 @@
                   },
                   "width": 564,
                   "height": 711,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2282,7 +2282,7 @@
                   },
                   "width": 564,
                   "height": 710,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2301,7 +2301,7 @@
                   },
                   "width": 564,
                   "height": 710,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2320,7 +2320,7 @@
                   },
                   "width": 564,
                   "height": 710,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2339,7 +2339,7 @@
                   },
                   "width": 566,
                   "height": 712,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2358,7 +2358,7 @@
                   },
                   "width": 566,
                   "height": 712,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2377,7 +2377,7 @@
                   },
                   "width": 566,
                   "height": 712,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2396,7 +2396,7 @@
                   },
                   "width": 566,
                   "height": 712,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2415,7 +2415,7 @@
                   },
                   "width": 566,
                   "height": 712,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2434,7 +2434,7 @@
                   },
                   "width": 566,
                   "height": 712,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2453,7 +2453,7 @@
                   },
                   "width": 566,
                   "height": 712,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2472,7 +2472,7 @@
                   },
                   "width": 566,
                   "height": 712,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2491,7 +2491,7 @@
                   },
                   "width": 566,
                   "height": 712,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2525,7 +2525,7 @@
                   },
                   "width": 1692,
                   "height": 2126,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2544,7 +2544,7 @@
                   },
                   "width": 1692,
                   "height": 2131,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2563,7 +2563,7 @@
                   },
                   "width": 1692,
                   "height": 2132,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2582,7 +2582,7 @@
                   },
                   "width": 1698,
                   "height": 2136,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 54,
@@ -2723,7 +2723,7 @@
               },
               "width": 564,
               "height": 709,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -2742,7 +2742,7 @@
               },
               "width": 564,
               "height": 709,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -2761,7 +2761,7 @@
               },
               "width": 564,
               "height": 709,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -2780,7 +2780,7 @@
               },
               "width": 564,
               "height": 709,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -2799,7 +2799,7 @@
               },
               "width": 564,
               "height": 709,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -2818,7 +2818,7 @@
               },
               "width": 564,
               "height": 709,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -2837,7 +2837,7 @@
               },
               "width": 564,
               "height": 708,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -2856,7 +2856,7 @@
               },
               "width": 564,
               "height": 708,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -2875,7 +2875,7 @@
               },
               "width": 564,
               "height": 708,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -2894,7 +2894,7 @@
               },
               "width": 564,
               "height": 711,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -2913,7 +2913,7 @@
               },
               "width": 564,
               "height": 711,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -2932,7 +2932,7 @@
               },
               "width": 564,
               "height": 711,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -2951,7 +2951,7 @@
               },
               "width": 564,
               "height": 711,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -2970,7 +2970,7 @@
               },
               "width": 564,
               "height": 711,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -2989,7 +2989,7 @@
               },
               "width": 564,
               "height": 711,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3008,7 +3008,7 @@
               },
               "width": 564,
               "height": 709,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3027,7 +3027,7 @@
               },
               "width": 564,
               "height": 709,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3045,7 +3045,7 @@
               },
               "width": 564,
               "height": 709,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3064,7 +3064,7 @@
               },
               "width": 564,
               "height": 711,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3083,7 +3083,7 @@
               },
               "width": 564,
               "height": 711,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3102,7 +3102,7 @@
               },
               "width": 564,
               "height": 711,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3121,7 +3121,7 @@
               },
               "width": 564,
               "height": 711,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3140,7 +3140,7 @@
               },
               "width": 564,
               "height": 711,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3159,7 +3159,7 @@
               },
               "width": 564,
               "height": 711,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3178,7 +3178,7 @@
               },
               "width": 564,
               "height": 710,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3197,7 +3197,7 @@
               },
               "width": 564,
               "height": 710,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3216,7 +3216,7 @@
               },
               "width": 564,
               "height": 710,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3235,7 +3235,7 @@
               },
               "width": 566,
               "height": 712,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3254,7 +3254,7 @@
               },
               "width": 566,
               "height": 712,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3273,7 +3273,7 @@
               },
               "width": 566,
               "height": 712,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3292,7 +3292,7 @@
               },
               "width": 566,
               "height": 712,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3311,7 +3311,7 @@
               },
               "width": 566,
               "height": 712,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3330,7 +3330,7 @@
               },
               "width": 566,
               "height": 712,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3349,7 +3349,7 @@
               },
               "width": 566,
               "height": 712,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3368,7 +3368,7 @@
               },
               "width": 566,
               "height": 712,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3387,7 +3387,7 @@
               },
               "width": 566,
               "height": 712,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3421,7 +3421,7 @@
               },
               "width": 1692,
               "height": 2126,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3440,7 +3440,7 @@
               },
               "width": 1692,
               "height": 2131,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3459,7 +3459,7 @@
               },
               "width": 1692,
               "height": 2132,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,
@@ -3478,7 +3478,7 @@
               },
               "width": 1698,
               "height": 2136,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 54,

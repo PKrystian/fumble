@@ -5,34 +5,25 @@ import type {
   SpellEntry,
 } from '@/data/compendium/types';
 import { isUaSource, sourceEdition, sourceRank } from '@/data/compendium/sources';
-import { collectGrantedSpellSlugs } from '@/features/character/compendiumSync';
+import {
+  collectGrantedSpellSlugs,
+  subclassSpellSlugs,
+} from '@/features/character/compendiumSync';
 import { ABILITY_KEYS, type AbilityKey } from '@/features/character/model';
+import { CASTER_ABILITIES, THIRD_CASTERS } from '@/features/character/trainingRules';
 import { applyContentMode } from '@/features/compendium/contentFilter';
-import { isFumbleHomebrew } from '@/features/homebrew/fumbleHomebrew';
+import { isFumbleHomebrew } from '@/features/homebrew/fumbleIndex';
 import { HOMEBREW_SOURCE } from '@/features/homebrew/store';
 import { SPELL_LEVELS, type Spellbook, type SpellbookEdition } from './model';
 
-export const CASTER_ABILITIES: Readonly<Record<string, AbilityKey>> = {
-  Artificer: 'int',
-  Bard: 'cha',
-  Cleric: 'wis',
-  Druid: 'wis',
-  Paladin: 'cha',
-  Ranger: 'wis',
-  Sorcerer: 'cha',
-  Warlock: 'cha',
-  Wizard: 'int',
-  Witch: 'wis',
-  Apothecary: 'int',
-  Fighter: 'int',
-  Rogue: 'int',
-};
+export { CASTER_ABILITIES, THIRD_CASTERS };
 
-export const THIRD_CASTERS: Readonly<Record<string, string>> = {
-  Fighter: 'Eldritch Knight',
-  Rogue: 'Arcane Trickster',
+const SAVANT_SCHOOLS: Readonly<Record<string, string>> = {
+  Abjurer: 'Abjuration',
+  Diviner: 'Divination',
+  Evoker: 'Evocation',
+  Illusionist: 'Illusion',
 };
-
 const HALF_LEVEL_PREPARERS = new Set(['Paladin', 'Artificer']);
 const SLOT_HEADERS = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th'];
 const THIRD_SLOTS: number[][] = [
@@ -70,6 +61,7 @@ export interface CastingProfile {
   kind: CastingKind;
   limit: number;
   spellbookSize: number | null;
+  schoolSpells: number;
   slots: number[];
   pact: { count: number; level: number; magic: boolean } | null;
   maxSpellLevel: number;
@@ -151,6 +143,12 @@ function padSlots(slots: number[]): number[] {
   return Array.from({ length: SPELL_LEVELS }, (_, index) => slots[index] ?? 0);
 }
 
+export function savantSchool(
+  subclass: Pick<ClassSubclass, 'name' | 'englishName'> | undefined,
+): string | undefined {
+  return subclass && SAVANT_SCHOOLS[englishName(subclass)];
+}
+
 export function castingProfile(
   cls: ClassEntry,
   subclass: ClassSubclass | undefined,
@@ -180,6 +178,7 @@ export function castingProfile(
       kind: edition === '2014' ? 'known' : 'prepared',
       limit: THIRD_SPELLS[level - 1]!,
       spellbookSize: null,
+      schoolSpells: 0,
       slots,
       pact: null,
       maxSpellLevel: highestSlot(slots),
@@ -219,6 +218,13 @@ export function castingProfile(
     kind,
     limit: prepared ?? known ?? formula,
     spellbookSize: className === 'Wizard' ? 6 + 2 * (level - 1) : null,
+    schoolSpells:
+      className === 'Wizard' &&
+      subclass &&
+      savantSchool(subclass) !== undefined &&
+      level >= 3
+        ? 2 + Math.min(7, Math.floor((level - 3) / 2))
+        : 0,
     slots,
     pact,
     maxSpellLevel,
@@ -283,11 +289,7 @@ export function grantedSpells(
   const groups: Array<[string[], GrantedSpell['origin']]> = [
     [collectGrantedSpellSlugs(cls.features, book.level, true), 'class'],
   ];
-  if (subclass)
-    groups.push([
-      collectGrantedSpellSlugs(subclass.features, book.level, true),
-      'subclass',
-    ]);
+  if (subclass) groups.push([subclassSpellSlugs(subclass, book.level, true), 'subclass']);
   const seen = new Set<string>();
   const result: GrantedSpell[] = [];
   for (const [slugs, origin] of groups) {

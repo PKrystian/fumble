@@ -2,7 +2,7 @@
   "data": {
     "0:000": {
       "type": "section",
-      "name": "Przywracanie harmonii: Kapar z Cukrowej Góry",
+      "name": "Przywracanie harmonii: skok na Cukrowej Górze",
       "page": 2,
       "entries": [
         "Witamy w Restoring Harmony, serii przygodowej Dungeons & Dragons powstałej we współpracy ze smacznym i kolorowym światem NERDS.",
@@ -41,7 +41,7 @@
             "Możesz także dostosować historię tak, aby miała bardziej życzliwy charakter, pozwalając na automatyczne sukcesy w rzutach, pozwalając potworom natychmiastowo stać się przyjaciółmi lub dając graczowi przewagę we wszystkich rzutach.",
             {
               "type": "entries",
-              "name": "TPK: Całkowite zniszczenie drużyny",
+              "name": "TPK: Śmierć Całej Drużyny",
               "entries": [
                 "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
                 "W przypadku przedwczesnej śmierci możesz mieć pomocnego BN (np {@creature Mr. Honeycutt|NRH-TCMC}) uratować sytuację i ożywić je, albo możesz pozwolić im zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w jakieś nieprzyjemne miejsce."
@@ -142,7 +142,7 @@
                   "type": "list",
                   "items": [
                     "Młody NERD, który podziwia Pink, chce kiedyś zostać wielkim łotrzykiem. Różowy może nauczyć je sztuczek ręcznych, otwierania zamków, zakładania przebrania, aby oszukać znajomego sprzedawcę, lub innych nieuczciwych umiejętności, takich jak przewracanie się lub chodzenie po linie. Wszystkie te umiejętności są test Zręczności {@dc 10} (z odpowiednią umiejętnością, np {@skill Acrobatics} lub {@skill Sleight of Hand}) i jeśli się powiedzie, zadziw młodego NERDA, zwiększając jego podziw.",
-                    "Rose, handlarka, którą Pink dobrze zna, odciąga Pink na bok i wskazuje podejrzanego NERDA, który ukradł kilka cennych jagód Rose. Rose pyta, czy Pink mógłby je ukraść. Aby tego dokonać, Pink musi wykonać udany test Zręczności ({@skill Stealth}) {@dc 12}, czy podkraść się do złodzieja i wtedy zakończy się sukcesem w teście Zręczności ({@skill Sleight of Hand}) {@dc 12} zaznacz, aby przesunąć jagody z powrotem. Niezaliczenie któregokolwiek z tych testów może skutkować próbą ucieczki złodzieja lub, w przypadku opanowania, sprowokowaniem bójki."
+                    "Rose, handlarka, którą Pink dobrze zna, odciąga Pink na bok i wskazuje podejrzanego NERDA, który ukradł kilka cennych jagód Rose. Rose pyta, czy Pink mógłby je ukraść. Aby tego dokonać, Pink musi wykonać udany test Zręczności ({@skill Stealth}) {@dc 12}, czy podkraść się do złodzieja i wtedy przy udanym teście Zręczności ({@skill Sleight of Hand}) {@dc 12} zaznacz, aby przesunąć jagody z powrotem. Niezaliczenie któregokolwiek z tych testów może skutkować próbą ucieczki złodzieja lub, w przypadku opanowania, sprowokowaniem bójki."
                   ]
                 },
                 {
@@ -188,7 +188,7 @@
                         "U podnóża Candy Mountain znajduje się wejście do starej, opuszczonej kopalni. {@creature Mr. Honeycutt|NRH-TCMC} mówi, że cały kompleks jest otoczony śliskim kamiennym murem i strzeżony przez niesamowitych strażników bez twarzy."
                       ]
                     },
-                    "{@creature Mr. Honeycutt|NRH-TCMC} zakłada, że Pink wykona tę pracę z obowiązku obywatelskiego, ale jeśli Pink poprosi o rekompensatę pieniężną, {@creature Mr. Honeycutt|NRH-TCMC} ręce Różowy woreczek zawierający 20 sztuk.",
+                    "{@creature Mr. Honeycutt|NRH-TCMC} zakłada, że Pink wykona tę pracę z obowiązku obywatelskiego, ale jeśli Pink poprosi o rekompensatę pieniężną, {@creature Mr. Honeycutt|NRH-TCMC} ręce Różowy woreczek zawierający 20 sztuk złota.",
                     "Chyba, że Pink ma inne pytania, {@creature Mr. Honeycutt|NRH-TCMC} daje im A {@item potion of healing} i pozostawia Pink, aby wybrała swoją ścieżkę."
                   ],
                   "id": "00e"
@@ -264,7 +264,7 @@
                   "items": [
                     {
                       "type": "item",
-                      "name": "Pułapka",
+                      "name": "Dół z Pułapką",
                       "entries": [
                         "Podczas poruszania się ciemnym tunelem i bycia nękanym przez {@creature Slurmy|NRH-TCMC}, Różowy musi wykonać udany test Mądrości ({@skill Perception}) {@dc 14} lub wpadnij do dołu, biorąc 3 ({@damage 1d6}) obrażenia kłute od kolców. {@creature Slurmy|NRH-TCMC} wie dokładnie, gdzie znajduje się ta pułapka (i może ją łatwo ominąć) i radośnie wiwatuje, jeśli Różowy wpadnie do środka. Ale jeśli Różowej uda się uniknąć jamy, {@creature Slurmy|NRH-TCMC} przekleństwa odbijają się echem w tunelu. Jeśli Różowy wpadnie, {@creature Slurmy|NRH-TCMC} czeka, aż Pink wyjdzie, a następnie atakuje."
                       ]
@@ -944,7 +944,7 @@
                       ]
                     }
                   ],
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 70,
@@ -1044,7 +1044,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "C5. Wały kopalniane",
+                  "name": "C5. Szyby kopalniane",
                   "page": 7,
                   "entries": [
                     "Korytarze są tu jeszcze bardziej z grubsza wyciosane i mają nieregularną wysokość i szerokość. Tu i ówdzie wzdłuż tuneli połyskują kawałki pysznego cukierka skalnego, który wydobywano tu w przeszłości. Miejscami tworzą się kałuże wody o głębokości 6 cali lub większej; więcej niż wystarczająco, aby zgasić upuszczoną pochodnię.",
@@ -1071,7 +1071,7 @@
                       "type": "insetReadaloud",
                       "page": 7,
                       "entries": [
-                        "Na tym obszarze porozrzucane są różne gruzy i śmieci. Ściana jaskini ma prymitywne ślady po hackach, jakby ktoś wściekle machał w nią kilofem."
+                        "Na tym obszarze porozrzucane są różne gruzy i śmieci. Ściana jaskini ma prymitywne ślady po hakach, jakby ktoś wściekle machał w nią kilofem."
                       ],
                       "id": "023"
                     },
@@ -1093,7 +1093,7 @@
                       ],
                       "id": "025"
                     },
-                    "Jeśli zostanie zjedzony, cukierek skalny jest słodki i pyszny. Jeśli Różowy chce popracować przez 5 minut, można wydobyć ze ściany woreczek cukierków o wartości 5 punktów sp. Jeśli koboldy znajdują się w obszarze C5d, każdy hałas w tym miejscu je zaalarmuje.",
+                    "Jeśli zostanie zjedzony, cukierek skalny jest słodki i pyszny. Jeśli Różowy chce popracować przez 5 ss, można wydobyć ze ściany woreczek cukierków o wartości 5 punktów sp. Jeśli koboldy znajdują się w obszarze C5d, każdy hałas w tym miejscu je zaalarmuje.",
                     "W pokoju nie ma nic innego interesującego."
                   ],
                   "id": "024"
@@ -1229,7 +1229,7 @@
         "Możesz także dostosować historię tak, aby miała bardziej życzliwy charakter, pozwalając na automatyczne sukcesy w rzutach, pozwalając potworom natychmiastowo stać się przyjaciółmi lub dając graczowi przewagę we wszystkich rzutach.",
         {
           "type": "entries",
-          "name": "TPK: Całkowite zniszczenie drużyny",
+          "name": "TPK: Śmierć Całej Drużyny",
           "entries": [
             "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
             "W przypadku przedwczesnej śmierci możesz mieć pomocnego BN (np {@creature Mr. Honeycutt|NRH-TCMC}) uratować sytuację i ożywić je, albo możesz pozwolić im zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w jakieś nieprzyjemne miejsce."
@@ -1241,7 +1241,7 @@
     },
     "0:003": {
       "type": "entries",
-      "name": "TPK: Całkowite zniszczenie drużyny",
+      "name": "TPK: Śmierć Całej Drużyny",
       "entries": [
         "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
         "W przypadku przedwczesnej śmierci możesz mieć pomocnego BN (np {@creature Mr. Honeycutt|NRH-TCMC}) uratować sytuację i ożywić je, albo możesz pozwolić im zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w jakieś nieprzyjemne miejsce."
@@ -1339,7 +1339,7 @@
               "type": "list",
               "items": [
                 "Młody NERD, który podziwia Pink, chce kiedyś zostać wielkim łotrzykiem. Różowy może nauczyć je sztuczek ręcznych, otwierania zamków, zakładania przebrania, aby oszukać znajomego sprzedawcę, lub innych nieuczciwych umiejętności, takich jak przewracanie się lub chodzenie po linie. Wszystkie te umiejętności są test Zręczności {@dc 10} (z odpowiednią umiejętnością, np {@skill Acrobatics} lub {@skill Sleight of Hand}) i jeśli się powiedzie, zadziw młodego NERDA, zwiększając jego podziw.",
-                "Rose, handlarka, którą Pink dobrze zna, odciąga Pink na bok i wskazuje podejrzanego NERDA, który ukradł kilka cennych jagód Rose. Rose pyta, czy Pink mógłby je ukraść. Aby tego dokonać, Pink musi wykonać udany test Zręczności ({@skill Stealth}) {@dc 12}, czy podkraść się do złodzieja i wtedy zakończy się sukcesem w teście Zręczności ({@skill Sleight of Hand}) {@dc 12} zaznacz, aby przesunąć jagody z powrotem. Niezaliczenie któregokolwiek z tych testów może skutkować próbą ucieczki złodzieja lub, w przypadku opanowania, sprowokowaniem bójki."
+                "Rose, handlarka, którą Pink dobrze zna, odciąga Pink na bok i wskazuje podejrzanego NERDA, który ukradł kilka cennych jagód Rose. Rose pyta, czy Pink mógłby je ukraść. Aby tego dokonać, Pink musi wykonać udany test Zręczności ({@skill Stealth}) {@dc 12}, czy podkraść się do złodzieja i wtedy przy udanym teście Zręczności ({@skill Sleight of Hand}) {@dc 12} zaznacz, aby przesunąć jagody z powrotem. Niezaliczenie któregokolwiek z tych testów może skutkować próbą ucieczki złodzieja lub, w przypadku opanowania, sprowokowaniem bójki."
               ]
             },
             {
@@ -1385,7 +1385,7 @@
                     "U podnóża Candy Mountain znajduje się wejście do starej, opuszczonej kopalni. {@creature Mr. Honeycutt|NRH-TCMC} mówi, że cały kompleks jest otoczony śliskim kamiennym murem i strzeżony przez niesamowitych strażników bez twarzy."
                   ]
                 },
-                "{@creature Mr. Honeycutt|NRH-TCMC} zakłada, że Pink wykona tę pracę z obowiązku obywatelskiego, ale jeśli Pink poprosi o rekompensatę pieniężną, {@creature Mr. Honeycutt|NRH-TCMC} ręce Różowy woreczek zawierający 20 sztuk.",
+                "{@creature Mr. Honeycutt|NRH-TCMC} zakłada, że Pink wykona tę pracę z obowiązku obywatelskiego, ale jeśli Pink poprosi o rekompensatę pieniężną, {@creature Mr. Honeycutt|NRH-TCMC} ręce Różowy woreczek zawierający 20 sztuk złota.",
                 "Chyba, że Pink ma inne pytania, {@creature Mr. Honeycutt|NRH-TCMC} daje im A {@item potion of healing} i pozostawia Pink, aby wybrała swoją ścieżkę."
               ],
               "id": "00e"
@@ -1425,7 +1425,7 @@
           "type": "list",
           "items": [
             "Młody NERD, który podziwia Pink, chce kiedyś zostać wielkim łotrzykiem. Różowy może nauczyć je sztuczek ręcznych, otwierania zamków, zakładania przebrania, aby oszukać znajomego sprzedawcę, lub innych nieuczciwych umiejętności, takich jak przewracanie się lub chodzenie po linie. Wszystkie te umiejętności są test Zręczności {@dc 10} (z odpowiednią umiejętnością, np {@skill Acrobatics} lub {@skill Sleight of Hand}) i jeśli się powiedzie, zadziw młodego NERDA, zwiększając jego podziw.",
-            "Rose, handlarka, którą Pink dobrze zna, odciąga Pink na bok i wskazuje podejrzanego NERDA, który ukradł kilka cennych jagód Rose. Rose pyta, czy Pink mógłby je ukraść. Aby tego dokonać, Pink musi wykonać udany test Zręczności ({@skill Stealth}) {@dc 12}, czy podkraść się do złodzieja i wtedy zakończy się sukcesem w teście Zręczności ({@skill Sleight of Hand}) {@dc 12} zaznacz, aby przesunąć jagody z powrotem. Niezaliczenie któregokolwiek z tych testów może skutkować próbą ucieczki złodzieja lub, w przypadku opanowania, sprowokowaniem bójki."
+            "Rose, handlarka, którą Pink dobrze zna, odciąga Pink na bok i wskazuje podejrzanego NERDA, który ukradł kilka cennych jagód Rose. Rose pyta, czy Pink mógłby je ukraść. Aby tego dokonać, Pink musi wykonać udany test Zręczności ({@skill Stealth}) {@dc 12}, czy podkraść się do złodzieja i wtedy przy udanym teście Zręczności ({@skill Sleight of Hand}) {@dc 12} zaznacz, aby przesunąć jagody z powrotem. Niezaliczenie któregokolwiek z tych testów może skutkować próbą ucieczki złodzieja lub, w przypadku opanowania, sprowokowaniem bójki."
           ]
         },
         {
@@ -1471,7 +1471,7 @@
                 "U podnóża Candy Mountain znajduje się wejście do starej, opuszczonej kopalni. {@creature Mr. Honeycutt|NRH-TCMC} mówi, że cały kompleks jest otoczony śliskim kamiennym murem i strzeżony przez niesamowitych strażników bez twarzy."
               ]
             },
-            "{@creature Mr. Honeycutt|NRH-TCMC} zakłada, że Pink wykona tę pracę z obowiązku obywatelskiego, ale jeśli Pink poprosi o rekompensatę pieniężną, {@creature Mr. Honeycutt|NRH-TCMC} ręce Różowy woreczek zawierający 20 sztuk.",
+            "{@creature Mr. Honeycutt|NRH-TCMC} zakłada, że Pink wykona tę pracę z obowiązku obywatelskiego, ale jeśli Pink poprosi o rekompensatę pieniężną, {@creature Mr. Honeycutt|NRH-TCMC} ręce Różowy woreczek zawierający 20 sztuk złota.",
             "Chyba, że Pink ma inne pytania, {@creature Mr. Honeycutt|NRH-TCMC} daje im A {@item potion of healing} i pozostawia Pink, aby wybrała swoją ścieżkę."
           ],
           "id": "00e"
@@ -1503,7 +1503,7 @@
             "U podnóża Candy Mountain znajduje się wejście do starej, opuszczonej kopalni. {@creature Mr. Honeycutt|NRH-TCMC} mówi, że cały kompleks jest otoczony śliskim kamiennym murem i strzeżony przez niesamowitych strażników bez twarzy."
           ]
         },
-        "{@creature Mr. Honeycutt|NRH-TCMC} zakłada, że Pink wykona tę pracę z obowiązku obywatelskiego, ale jeśli Pink poprosi o rekompensatę pieniężną, {@creature Mr. Honeycutt|NRH-TCMC} ręce Różowy woreczek zawierający 20 sztuk.",
+        "{@creature Mr. Honeycutt|NRH-TCMC} zakłada, że Pink wykona tę pracę z obowiązku obywatelskiego, ale jeśli Pink poprosi o rekompensatę pieniężną, {@creature Mr. Honeycutt|NRH-TCMC} ręce Różowy woreczek zawierający 20 sztuk złota.",
         "Chyba, że Pink ma inne pytania, {@creature Mr. Honeycutt|NRH-TCMC} daje im A {@item potion of healing} i pozostawia Pink, aby wybrała swoją ścieżkę."
       ],
       "id": "00e"
@@ -1573,7 +1573,7 @@
               "items": [
                 {
                   "type": "item",
-                  "name": "Pułapka",
+                  "name": "Dół z Pułapką",
                   "entries": [
                     "Podczas poruszania się ciemnym tunelem i bycia nękanym przez {@creature Slurmy|NRH-TCMC}, Różowy musi wykonać udany test Mądrości ({@skill Perception}) {@dc 14} lub wpadnij do dołu, biorąc 3 ({@damage 1d6}) obrażenia kłute od kolców. {@creature Slurmy|NRH-TCMC} wie dokładnie, gdzie znajduje się ta pułapka (i może ją łatwo ominąć) i radośnie wiwatuje, jeśli Różowy wpadnie do środka. Ale jeśli Różowej uda się uniknąć jamy, {@creature Slurmy|NRH-TCMC} przekleństwa odbijają się echem w tunelu. Jeśli Różowy wpadnie, {@creature Slurmy|NRH-TCMC} czeka, aż Pink wyjdzie, a następnie atakuje."
                   ]
@@ -2253,7 +2253,7 @@
                   ]
                 }
               ],
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 70,
@@ -2353,7 +2353,7 @@
             },
             {
               "type": "entries",
-              "name": "C5. Wały kopalniane",
+              "name": "C5. Szyby kopalniane",
               "page": 7,
               "entries": [
                 "Korytarze są tu jeszcze bardziej z grubsza wyciosane i mają nieregularną wysokość i szerokość. Tu i ówdzie wzdłuż tuneli połyskują kawałki pysznego cukierka skalnego, który wydobywano tu w przeszłości. Miejscami tworzą się kałuże wody o głębokości 6 cali lub większej; więcej niż wystarczająco, aby zgasić upuszczoną pochodnię.",
@@ -2380,7 +2380,7 @@
                   "type": "insetReadaloud",
                   "page": 7,
                   "entries": [
-                    "Na tym obszarze porozrzucane są różne gruzy i śmieci. Ściana jaskini ma prymitywne ślady po hackach, jakby ktoś wściekle machał w nią kilofem."
+                    "Na tym obszarze porozrzucane są różne gruzy i śmieci. Ściana jaskini ma prymitywne ślady po hakach, jakby ktoś wściekle machał w nią kilofem."
                   ],
                   "id": "023"
                 },
@@ -2402,7 +2402,7 @@
                   ],
                   "id": "025"
                 },
-                "Jeśli zostanie zjedzony, cukierek skalny jest słodki i pyszny. Jeśli Różowy chce popracować przez 5 minut, można wydobyć ze ściany woreczek cukierków o wartości 5 punktów sp. Jeśli koboldy znajdują się w obszarze C5d, każdy hałas w tym miejscu je zaalarmuje.",
+                "Jeśli zostanie zjedzony, cukierek skalny jest słodki i pyszny. Jeśli Różowy chce popracować przez 5 ss, można wydobyć ze ściany woreczek cukierków o wartości 5 punktów sp. Jeśli koboldy znajdują się w obszarze C5d, każdy hałas w tym miejscu je zaalarmuje.",
                 "W pokoju nie ma nic innego interesującego."
               ],
               "id": "024"
@@ -2540,7 +2540,7 @@
           "items": [
             {
               "type": "item",
-              "name": "Pułapka",
+              "name": "Dół z Pułapką",
               "entries": [
                 "Podczas poruszania się ciemnym tunelem i bycia nękanym przez {@creature Slurmy|NRH-TCMC}, Różowy musi wykonać udany test Mądrości ({@skill Perception}) {@dc 14} lub wpadnij do dołu, biorąc 3 ({@damage 1d6}) obrażenia kłute od kolców. {@creature Slurmy|NRH-TCMC} wie dokładnie, gdzie znajduje się ta pułapka (i może ją łatwo ominąć) i radośnie wiwatuje, jeśli Różowy wpadnie do środka. Ale jeśli Różowej uda się uniknąć jamy, {@creature Slurmy|NRH-TCMC} przekleństwa odbijają się echem w tunelu. Jeśli Różowy wpadnie, {@creature Slurmy|NRH-TCMC} czeka, aż Pink wyjdzie, a następnie atakuje."
               ]
@@ -3220,7 +3220,7 @@
               ]
             }
           ],
-          "imageType": "mapa",
+          "imageType": "map",
           "grid": {
             "type": "square",
             "size": 70,
@@ -3320,7 +3320,7 @@
         },
         {
           "type": "entries",
-          "name": "C5. Wały kopalniane",
+          "name": "C5. Szyby kopalniane",
           "page": 7,
           "entries": [
             "Korytarze są tu jeszcze bardziej z grubsza wyciosane i mają nieregularną wysokość i szerokość. Tu i ówdzie wzdłuż tuneli połyskują kawałki pysznego cukierka skalnego, który wydobywano tu w przeszłości. Miejscami tworzą się kałuże wody o głębokości 6 cali lub większej; więcej niż wystarczająco, aby zgasić upuszczoną pochodnię.",
@@ -3347,7 +3347,7 @@
               "type": "insetReadaloud",
               "page": 7,
               "entries": [
-                "Na tym obszarze porozrzucane są różne gruzy i śmieci. Ściana jaskini ma prymitywne ślady po hackach, jakby ktoś wściekle machał w nią kilofem."
+                "Na tym obszarze porozrzucane są różne gruzy i śmieci. Ściana jaskini ma prymitywne ślady po hakach, jakby ktoś wściekle machał w nią kilofem."
               ],
               "id": "023"
             },
@@ -3369,7 +3369,7 @@
               ],
               "id": "025"
             },
-            "Jeśli zostanie zjedzony, cukierek skalny jest słodki i pyszny. Jeśli Różowy chce popracować przez 5 minut, można wydobyć ze ściany woreczek cukierków o wartości 5 punktów sp. Jeśli koboldy znajdują się w obszarze C5d, każdy hałas w tym miejscu je zaalarmuje.",
+            "Jeśli zostanie zjedzony, cukierek skalny jest słodki i pyszny. Jeśli Różowy chce popracować przez 5 ss, można wydobyć ze ściany woreczek cukierków o wartości 5 punktów sp. Jeśli koboldy znajdują się w obszarze C5d, każdy hałas w tym miejscu je zaalarmuje.",
             "W pokoju nie ma nic innego interesującego."
           ],
           "id": "024"
@@ -3532,7 +3532,7 @@
     },
     "0:020": {
       "type": "entries",
-      "name": "C5. Wały kopalniane",
+      "name": "C5. Szyby kopalniane",
       "page": 7,
       "entries": [
         "Korytarze są tu jeszcze bardziej z grubsza wyciosane i mają nieregularną wysokość i szerokość. Tu i ówdzie wzdłuż tuneli połyskują kawałki pysznego cukierka skalnego, który wydobywano tu w przeszłości. Miejscami tworzą się kałuże wody o głębokości 6 cali lub większej; więcej niż wystarczająco, aby zgasić upuszczoną pochodnię.",
@@ -3568,7 +3568,7 @@
           "type": "insetReadaloud",
           "page": 7,
           "entries": [
-            "Na tym obszarze porozrzucane są różne gruzy i śmieci. Ściana jaskini ma prymitywne ślady po hackach, jakby ktoś wściekle machał w nią kilofem."
+            "Na tym obszarze porozrzucane są różne gruzy i śmieci. Ściana jaskini ma prymitywne ślady po hakach, jakby ktoś wściekle machał w nią kilofem."
           ],
           "id": "023"
         },
@@ -3590,7 +3590,7 @@
           ],
           "id": "025"
         },
-        "Jeśli zostanie zjedzony, cukierek skalny jest słodki i pyszny. Jeśli Różowy chce popracować przez 5 minut, można wydobyć ze ściany woreczek cukierków o wartości 5 punktów sp. Jeśli koboldy znajdują się w obszarze C5d, każdy hałas w tym miejscu je zaalarmuje.",
+        "Jeśli zostanie zjedzony, cukierek skalny jest słodki i pyszny. Jeśli Różowy chce popracować przez 5 ss, można wydobyć ze ściany woreczek cukierków o wartości 5 punktów sp. Jeśli koboldy znajdują się w obszarze C5d, każdy hałas w tym miejscu je zaalarmuje.",
         "W pokoju nie ma nic innego interesującego."
       ],
       "id": "024"
@@ -3737,7 +3737,7 @@
                         },
                         {
                           "type": "item",
-                          "name": "Dodatkowy rozwój",
+                          "name": "Dodatkowe Opracowanie",
                           "entries": [
                             "Billa Benhama"
                           ]
@@ -3918,7 +3918,7 @@
                     },
                     {
                       "type": "item",
-                      "name": "Dodatkowy rozwój",
+                      "name": "Dodatkowe Opracowanie",
                       "entries": [
                         "Billa Benhama"
                       ]

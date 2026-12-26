@@ -14,9 +14,15 @@ export class DiceError extends Error {
 
 export type RollMode = 'normal' | 'advantage' | 'disadvantage';
 
+export interface KeepRule {
+  highest: boolean;
+  count: number;
+}
+
 export interface DiceTerm {
   count: number;
   sides: number;
+  keep?: KeepRule;
 }
 
 export interface ParsedExpression {
@@ -47,7 +53,7 @@ type Operator = '+' | '-' | '*' | '/';
 
 type ExpressionNode =
   | { type: 'number'; value: number }
-  | { type: 'dice'; count: number; sides: number }
+  | { type: 'dice'; count: number; sides: number; keep?: KeepRule }
   | { type: 'unary'; operator: '+' | '-'; value: ExpressionNode }
   | { type: 'binary'; operator: Operator; left: ExpressionNode; right: ExpressionNode };
 
@@ -143,7 +149,10 @@ class Parser {
         sides > MAX_SIDES
       )
         throw new DiceError('limit');
-      return count > 0 && sides > 0 ? { type: 'dice', count, sides } : null;
+      if (count < 1 || sides < 1) return null;
+      const keep = this.takeKeep(count);
+      if (keep === null) return null;
+      return { type: 'dice', count, sides, ...(keep ? { keep } : {}) };
     }
     if (!countText) {
       this.position = start;
@@ -153,6 +162,17 @@ class Parser {
     if (!Number.isSafeInteger(value) || value > 1_000_000_000)
       throw new DiceError('limit');
     return { type: 'number', value };
+  }
+
+  private takeKeep(count: number): KeepRule | null | undefined {
+    const match = /^([kd])([hl])(\d*)/i.exec(this.input.slice(this.position));
+    if (!match) return undefined;
+    this.position += match[0].length;
+    const amount = match[3] ? Number(match[3]) : 1;
+    const drops = match[1]!.toLowerCase() === 'd';
+    const kept = drops ? count - amount : amount;
+    if (amount < 1 || kept < 1 || kept > count) return null;
+    return { highest: (match[2]!.toLowerCase() === 'h') !== drops, count: kept };
   }
 
   private takeDigits(): string {
@@ -172,9 +192,20 @@ class Parser {
   }
 }
 
+function diceTerm(node: Extract<ExpressionNode, { type: 'dice' }>): DiceTerm {
+  return {
+    count: node.count,
+    sides: node.sides,
+    ...(node.keep ? { keep: node.keep } : {}),
+  };
+}
+
 function summarize(node: ExpressionNode, sign = 1): ParsedExpression {
   if (node.type === 'dice') {
-    return { terms: [{ count: sign * node.count, sides: node.sides }], modifier: 0 };
+    return {
+      terms: [{ ...diceTerm(node), count: sign * node.count }],
+      modifier: 0,
+    };
   }
   if (node.type === 'number') return { terms: [], modifier: sign * node.value };
   if (node.type === 'unary') {
@@ -192,7 +223,7 @@ function summarize(node: ExpressionNode, sign = 1): ParsedExpression {
 }
 
 function collectDice(node: ExpressionNode): DiceTerm[] {
-  if (node.type === 'dice') return [{ count: node.count, sides: node.sides }];
+  if (node.type === 'dice') return [diceTerm(node)];
   if (node.type === 'number') return [];
   if (node.type === 'unary') return collectDice(node.value);
   return [...collectDice(node.left), ...collectDice(node.right)];
@@ -207,7 +238,10 @@ export function validateExpression(input: string): {
   error: RollError | null;
 } {
   if (input.length > MAX_EXPRESSION_LENGTH) return { parsed: null, error: 'limit' };
-  const cleaned = input.replace(/\s+/g, '').replace(/k/gi, 'd');
+  const cleaned = input
+    .replace(/\s+/g, '')
+    .replace(/[dk]%/gi, 'd100')
+    .replace(/k(?![hl])/gi, 'd');
   try {
     const node = new Parser(cleaned).parse();
     if (!node) return { parsed: null, error: 'invalid' };
@@ -250,12 +284,31 @@ function constantValue(node: ExpressionNode): number | undefined {
     : calculate(node.operator, left, right);
 }
 
+function rollKeptGroup(term: DiceTerm, keep: KeepRule, rng: Rng): RolledGroup {
+  const rolls = Array.from({ length: Math.abs(term.count) }, () =>
+    rollDie(term.sides, rng),
+  );
+  const direction = keep.highest ? -1 : 1;
+  const keptIndices = rolls
+    .map((_, index) => index)
+    .sort((a, b) => direction * (rolls[a]! - rolls[b]!) || a - b)
+    .slice(0, keep.count)
+    .sort((a, b) => a - b);
+  return {
+    sides: term.sides,
+    rolls,
+    kept: keptIndices.map((index) => (term.count < 0 ? -rolls[index]! : rolls[index]!)),
+    keptIndices,
+  };
+}
+
 function rollGroup(term: DiceTerm, mode: RollMode, rng: Rng): RolledGroup {
   const rolls: number[] = [];
   const kept: number[] = [];
   const keptIndices: number[] = [];
   const negative = term.count < 0;
   const count = Math.abs(term.count);
+  if (term.keep) return rollKeptGroup(term, term.keep, rng);
   const useAdv = mode !== 'normal' && term.sides === 20;
 
   for (let i = 0; i < count; i += 1) {
@@ -284,7 +337,7 @@ function evaluate(
 ): number {
   if (node.type === 'number') return node.value;
   if (node.type === 'dice') {
-    const group = rollGroup({ count: node.count, sides: node.sides }, mode, rng);
+    const group = rollGroup(diceTerm(node), mode, rng);
     groups.push(group);
     return group.kept.reduce((sum, value) => sum + value, 0);
   }
@@ -342,7 +395,9 @@ export function rollParsed(
     )
   )
     throw new DiceError('limit');
-  const effectiveMode = parsed.terms.some((term) => term.sides === 20) ? mode : 'normal';
+  const effectiveMode = parsed.terms.some((term) => term.sides === 20 && !term.keep)
+    ? mode
+    : 'normal';
   const metadata = parsedMetadata.get(parsed);
   if (metadata) {
     const groups: RolledGroup[] = [];
@@ -390,13 +445,30 @@ export function describeRolls(outcome: RollOutcome): string {
   return parts.join('  -  ');
 }
 
+export function isKept(group: RolledGroup, index: number): boolean {
+  return group.keptIndices
+    ? group.keptIndices.includes(index)
+    : group.kept.some((value) => Math.abs(value) === group.rolls[index]);
+}
+
+export function rollSum(outcome: RollOutcome): string {
+  if (outcome.calculation) return outcome.calculation;
+  const values = outcome.groups.flatMap((group) => group.kept);
+  if (outcome.modifier) values.push(outcome.modifier);
+  return values.join(' + ').replaceAll('+ -', '- ');
+}
+
 function precedence(node: Extract<ExpressionNode, { type: 'binary' }>): number {
   return node.operator === '+' || node.operator === '-' ? 1 : 2;
 }
 
+function keepText(keep: KeepRule | undefined): string {
+  return keep ? `k${keep.highest ? 'h' : 'l'}${keep.count}` : '';
+}
+
 function formatNode(node: ExpressionNode, parentPrecedence = 0): string {
   if (node.type === 'number') return String(node.value);
-  if (node.type === 'dice') return `${node.count}d${node.sides}`;
+  if (node.type === 'dice') return `${node.count}d${node.sides}${keepText(node.keep)}`;
   if (node.type === 'unary') return `${node.operator}${formatNode(node.value, 3)}`;
   const currentPrecedence = precedence(node);
   const left = formatNode(node.left, currentPrecedence);
@@ -416,7 +488,7 @@ export function formatExpression(parsed: ParsedExpression): string {
   if (metadata) return metadata.expression;
   const parts = parsed.terms.map((term) => {
     const sign = term.count < 0 ? '-' : '';
-    return `${sign}${Math.abs(term.count)}d${term.sides}`;
+    return `${sign}${Math.abs(term.count)}d${term.sides}${keepText(term.keep)}`;
   });
   let expr = parts.join(' + ').replace(/\+ -/g, '- ');
   if (parsed.modifier > 0) expr += `${expr ? ' + ' : ''}${parsed.modifier}`;

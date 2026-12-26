@@ -14,7 +14,7 @@ import {
   isDmCharacter,
   passiveScore,
   rechargeItems,
-  spellSaveDc,
+  spellDcText,
 } from '@/features/character/model';
 import { useCharacterStore } from '@/features/character/store';
 import { useLiveCharacters } from '@/features/live/hostStore';
@@ -26,7 +26,7 @@ import { rollExpression } from '@/features/dice/engine';
 import { useRollStore } from '@/features/dice/rollStore';
 import { DataStatusNotice } from '@/features/generators/DataStatus';
 import { useLocalizedData } from '@/features/generators/useLocalizedData';
-import { sortCombatants } from '@/features/initiative/model';
+import { isDefeated, sortCombatants } from '@/features/initiative/model';
 import { useInitiativeStore } from '@/features/initiative/store';
 import { tableDice, diceLabel } from '@/features/tables/model';
 import { useTablesStore } from '@/features/tables/store';
@@ -50,7 +50,6 @@ import {
 } from './data';
 import { NOTES_LIMIT, PIN_LIMIT, type Pin, type ScreenWidget } from './model';
 import { useScreenStore } from './store';
-import { FitTable } from '@/features/ui/FitTable';
 
 const DICE = ['d4', 'd6', 'd8', 'd10', 'd12', 'd20', 'd100'] as const;
 
@@ -79,15 +78,18 @@ export function InitiativeWidget() {
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-sm text-ink-300">
-          {t('dmScreen.initiative.round', { round: Math.max(round, 1) })}
+          {round > 0
+            ? t('dmScreen.initiative.round', { round })
+            : t('initiative.notStarted')}
         </span>
-        <span className="flex gap-1">
-          <Button size="sm" onClick={previous}>
-            <ChevronLeft size={14} aria-hidden="true" />{' '}
+        <span className="flex flex-wrap gap-1">
+          <Button size="sm" onClick={previous} disabled={round === 0}>
+            <ChevronLeft size={16} aria-hidden="true" />{' '}
             {t('dmScreen.initiative.previous')}
           </Button>
           <Button size="sm" variant="primary" onClick={next}>
-            {t('dmScreen.initiative.next')} <ChevronRight size={14} aria-hidden="true" />
+            {t(round > 0 ? 'dmScreen.initiative.next' : 'initiative.start')}{' '}
+            <ChevronRight size={16} aria-hidden="true" />
           </Button>
         </span>
       </div>
@@ -104,7 +106,21 @@ export function InitiativeWidget() {
               {combatant.initiative ?? '-'}
             </span>
             <span className="min-w-0 [overflow-wrap:anywhere]">
-              <span className="font-semibold text-ink-50">{combatant.name}</span>
+              <span
+                className={`font-semibold ${isDefeated(combatant) ? 'text-ink-400 line-through' : 'text-ink-50'}`}
+              >
+                {combatant.name}
+              </span>
+              {(isDefeated(combatant) || combatant.hidden) && (
+                <span className="block text-xs text-ink-400">
+                  {[
+                    isDefeated(combatant) && t('initiative.defeated'),
+                    combatant.hidden && t('initiative.hiddenBadge'),
+                  ]
+                    .filter(Boolean)
+                    .join(', ')}
+                </span>
+              )}
               {combatant.conditions && (
                 <span className="block text-xs text-ember-400">
                   {combatant.conditions}
@@ -127,6 +143,27 @@ export function InitiativeWidget() {
         {t('dmScreen.initiative.open')}
       </Link>
     </div>
+  );
+}
+
+function Stats({
+  items,
+  strong = false,
+}: {
+  items: Array<[string, string | number]>;
+  strong?: boolean;
+}) {
+  return (
+    <dl
+      className={`flex flex-wrap gap-x-3 gap-y-0.5 ${strong ? 'text-ink-50' : 'text-xs text-ink-300'}`}
+    >
+      {items.map(([label, value]) => (
+        <div key={label} className="flex gap-1">
+          <dt className="text-ink-400">{label}</dt>
+          <dd className="tabular-nums">{value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -177,7 +214,7 @@ export function PartyWidget() {
       ) && (
         <div className="flex flex-wrap items-center gap-2">
           <Button size="sm" onClick={dawn}>
-            <Sunrise size={14} aria-hidden="true" />
+            <Sunrise size={16} aria-hidden="true" />
             {t('dmScreen.party.dawn')}
           </Button>
           <p role="status" className="text-sm text-ink-300">
@@ -185,27 +222,11 @@ export function PartyWidget() {
           </p>
         </div>
       )}
-      <FitTable
-        tabIndex={0}
-        role="region"
-        aria-label={t('common.tableScroll')}
-        tableClassName="text-sm"
-      >
-        <thead>
-          <tr>
-            <th scope="col">{t('dmScreen.party.name')}</th>
-            <th scope="col">{t('dmScreen.party.ac')}</th>
-            <th scope="col">{t('dmScreen.party.hp')}</th>
-            <th scope="col">{t('dmScreen.party.perception')}</th>
-            <th scope="col">{t('dmScreen.party.insight')}</th>
-            <th scope="col">{t('dmScreen.party.investigation')}</th>
-            <th scope="col">{t('dmScreen.party.dc')}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {[...party, ...live].map((character) => (
-            <tr key={character.id}>
-              <th scope="row" className="text-left font-semibold">
+      <ul className="divide-y divide-ink-700">
+        {[...party, ...live].map((character) => (
+          <li key={character.id} className="py-2 text-sm first:pt-0 last:pb-0">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 className="min-w-0 font-semibold [overflow-wrap:anywhere]">
                 {live.includes(character) ? (
                   <>
                     {character.name.trim() || t('character.unnamed')}
@@ -214,36 +235,51 @@ export function PartyWidget() {
                     </span>
                   </>
                 ) : (
-                  <Link to={`/character/${character.id}`} className="document-link">
+                  <Link
+                    to={`/character/${character.id}`}
+                    className="text-arcane-300 underline underline-offset-4 hover:text-ink-50"
+                  >
                     {character.name.trim() || t('character.unnamed')}
                   </Link>
                 )}
-                {conditionSummary(character, t) && (
-                  <span className="block text-xs font-normal text-ember-400">
-                    {conditionSummary(character, t)}
-                  </span>
-                )}
-                {character.concentration && (
-                  <span className="block text-xs font-normal text-arcane-300">
-                    {t('character.sheet.effects.concentrating', {
-                      name: character.concentration,
-                    })}
-                  </span>
-                )}
-              </th>
-              <td className="tabular-nums">{armorClass(character)}</td>
-              <td className="tabular-nums">
-                {character.hp.current}/{effectiveMaxHp(character.hp)}
-                {character.hp.temp > 0 ? ` +${character.hp.temp}` : ''}
-              </td>
-              <td className="tabular-nums">{passiveScore(character, 'perception')}</td>
-              <td className="tabular-nums">{passiveScore(character, 'insight')}</td>
-              <td className="tabular-nums">{passiveScore(character, 'investigation')}</td>
-              <td className="tabular-nums">{spellSaveDc(character) ?? '-'}</td>
-            </tr>
-          ))}
-        </tbody>
-      </FitTable>
+              </h3>
+              <Stats
+                items={[
+                  [t('dmScreen.party.ac'), armorClass(character)],
+                  [
+                    t('dmScreen.party.hp'),
+                    `${character.hp.current}/${effectiveMaxHp(character.hp)}${
+                      character.hp.temp > 0 ? ` +${character.hp.temp}` : ''
+                    }`,
+                  ],
+                  [t('dmScreen.party.dc'), spellDcText(character) ?? '-'],
+                ]}
+                strong
+              />
+            </div>
+            <Stats
+              items={[
+                [t('dmScreen.party.perception'), passiveScore(character, 'perception')],
+                [t('dmScreen.party.insight'), passiveScore(character, 'insight')],
+                [
+                  t('dmScreen.party.investigation'),
+                  passiveScore(character, 'investigation'),
+                ],
+              ]}
+            />
+            {conditionSummary(character, t) && (
+              <p className="text-xs text-ember-400">{conditionSummary(character, t)}</p>
+            )}
+            {character.concentration && (
+              <p className="text-xs text-arcane-300">
+                {t('character.sheet.effects.concentrating', {
+                  name: character.concentration,
+                })}
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -309,9 +345,9 @@ export function ConditionsWidget() {
   const mode = useContentFilter();
   const [selected, setSelected] = useState('');
   const collator = new Intl.Collator(locale, { sensitivity: 'base' });
-  const conditions = applyContentMode(data ?? [], mode)
-    .filter((item) => item.kind !== 'disease')
-    .sort((a, b) => collator.compare(a.name, b.name));
+  const conditions = applyContentMode(data ?? [], mode).sort((a, b) =>
+    collator.compare(a.name, b.name),
+  );
   const current = conditions.find((item) => item.id === selected);
 
   return (
@@ -370,7 +406,7 @@ function PinnedEntry({ widget, pin }: { widget: ScreenWidget; pin: Pin }) {
         </details>
         <IconButton
           label={t('dmScreen.reference.unpin', { name })}
-          variant="ghost"
+          variant="remove"
           size="sm"
           className="self-start"
           onClick={() =>
@@ -381,7 +417,7 @@ function PinnedEntry({ widget, pin }: { widget: ScreenWidget; pin: Pin }) {
             })
           }
         >
-          <X size={14} aria-hidden="true" />
+          <X size={16} aria-hidden="true" />
         </IconButton>
       </div>
     </li>

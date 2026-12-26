@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { Button, TextInput } from '@/features/ui/primitives';
+import { useDialogDraft } from '@/features/ui/discardGuard';
 import { useT } from '@/i18n/useT';
 import { parseYouTubeSource } from '../youtube';
 import type { SoundEffect } from '../validation';
@@ -28,6 +29,7 @@ export function EffectForm({
   );
   const [loop, setLoop] = useState(Boolean(effect?.loop));
   const [error, setError] = useState<EffectError | null>(null);
+  useDialogDraft([name, url, start, end, loop]);
   const describe = (field: EffectError) =>
     `${id}-help${error === field ? ` ${id}-error` : ''}`;
   return (
@@ -74,7 +76,7 @@ export function EffectForm({
           aria-describedby={describe('invalidLink')}
         />
       </label>
-      <div className="grid min-w-0 gap-3 sm:grid-cols-2">
+      <div className="grid min-w-0 gap-3 grid-cols-1 sm:grid-cols-2">
         <label className="min-w-0">
           <span className="field-label">{t('soundboard.effects.start')}</span>
           <TextInput
@@ -115,11 +117,11 @@ export function EffectForm({
           {t(`soundboard.effects.${error}`)}
         </p>
       )}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap justify-end gap-2">
+        <Button onClick={onCancel}>{t('common.cancel')}</Button>
         <Button type="submit" variant="primary">
           {t(effect ? 'common.save' : 'soundboard.add')}
         </Button>
-        <Button onClick={onCancel}>{t('common.cancel')}</Button>
       </div>
     </form>
   );

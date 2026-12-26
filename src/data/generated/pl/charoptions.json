@@ -14,7 +14,7 @@
               {
                 "type": "list",
                 "items": [
-                  "Masz przewagę w rzutach obronnych przeciwko byciu {@condition poisoned} i masz odporność na obrażenia od trucizn.",
+                  "Masz przewagę w rzutach obronnych przeciwko stanowi {@condition poisoned||Zatruty} i masz odporność na obrażenia od trucizn.",
                   "Nie musisz jeść, pić ani oddychać.",
                   "Jesteś niewrażliwy na choroby.",
                   "Nie musisz spać, a magia nie może cię uśpić."
@@ -27,7 +27,7 @@
             "name": "Spoczynek Strażnika",
             "page": 12,
             "entries": [
-              "Podczas długiego odpoczynku musisz spędzić co najmniej sześć godzin w bezczynnym, nieruchomym stanie, zamiast spać. W tym stanie wyglądasz na wyłączonego, lecz nie otrzymujesz stanu {@condition unconscious}, i możesz widzieć oraz słyszeć normalnie.",
+              "Podczas długiego odpoczynku musisz spędzić co najmniej sześć godzin w bezczynnym, nieruchomym stanie, zamiast spać. W tym stanie wyglądasz na wyłączonego, lecz nie otrzymujesz stanu {@condition unconscious||Nieprzytomny}, i możesz widzieć oraz słyszeć normalnie.",
               {
                 "type": "table",
                 "caption": "Cechy Kutara",
@@ -75,7 +75,7 @@
     "optionType": "Dar nadnaturalny"
   },
   "echoing-soul": {
-    "name": "Rozbrzmiewająca Dusza",
+    "name": "Echo Duszy",
     "entries": [
       "Twoja dusza nie zawsze była tylko twoja. Czy to przeżyłeś wcześniejsze życia, czy twoją duszę przeniesiono do innego ciała, czy łączy cię więź z inną istotą - doświadczasz echa innego życia. Echa te dają ci wiedzę, talenty, a nawet znajomość języków, których nie zawsze potrafisz wyjaśnić, ale zdarza się też, że w nieoczekiwanych momentach zakłócają twoje postrzeganie i przekonania.",
       "Rzuć kością lub wybierz opcję z tabeli Echa Duszy, by określić naturę tego Mrocznego Daru. Dodatkowo zyskujesz poniższe cechy.",
@@ -153,15 +153,15 @@
                 "rows": [
                   [
                     "1",
-                    "Zostajesz {@condition charmed} przez widoczne stworzenie (wybrane przez MG) na 1 minutę lub dopóki to stworzenie nie zada ci obrażeń."
+                    "Zostajesz {@condition charmed||Oczarowany} przez widoczne stworzenie (wybrane przez MG) na 1 minutę lub dopóki to stworzenie nie zada ci obrażeń."
                   ],
                   [
                     "2",
-                    "Zostajesz {@condition frightened} przez widoczne stworzenie (wybrane przez MG) na 1 minutę lub dopóki to stworzenie nie zada ci obrażeń."
+                    "Zostajesz {@condition frightened||Przestraszony} przez widoczne stworzenie (wybrane przez MG) na 1 minutę lub dopóki to stworzenie nie zada ci obrażeń."
                   ],
                   [
                     "3",
-                    "Postrzegasz inny czas lub miejsce wokół siebie do końca swojej następnej tury. W tym czasie masz stan {@condition blinded} wobec swojego rzeczywistego otoczenia."
+                    "Postrzegasz inny czas lub miejsce wokół siebie do końca swojej następnej tury. W tym czasie masz stan {@condition blinded||Oślepiony} wobec swojego rzeczywistego otoczenia."
                   ],
                   [
                     "4",
@@ -169,7 +169,7 @@
                   ],
                   [
                     "5",
-                    "Wspomnienia i doznania cię przytłaczają. Otrzymujesz stan {@condition incapacitated} do początku swojej następnej tury."
+                    "Wspomnienia i doznania cię przytłaczają. Otrzymujesz stan {@condition incapacitated||Bezradny} do początku swojej następnej tury."
                   ],
                   [
                     "6",
@@ -186,9 +186,9 @@
     "optionType": "Dar boski"
   },
   "gathered-whispers": {
-    "name": "Zgromadzone Szepty",
+    "name": "Zebrane Szepty",
     "entries": [
-      "Nawiedzają cię istoty duchowe - czy to dusze zmarłych, czy jestestwa z innego planu. Ich głosy nieustannie szepczą, drwią lub namawiają, czasem wznosząc się do nieziemskich wycia. Tylko ty potrafisz dostrzec te duchy, chyba że pozwolisz im przemawiać przez siebie. Duchy są niematerialne i niewidzialne; każdy, kto widzi istoty {@condition invisible}, dostrzega jedynie ulotne przebłyski tych duchów, gdy cię nawiedzają.",
+      "Nawiedzają cię istoty duchowe - czy to dusze zmarłych, czy jestestwa z innego planu. Ich głosy nieustannie szepczą, drwią lub namawiają, czasem wznosząc się do nieziemskich wycia. Tylko ty potrafisz dostrzec te duchy, chyba że pozwolisz im przemawiać przez siebie. Duchy są niematerialne i niewidzialne; każdy, kto widzi istoty {@condition invisible||Niewidzialny}, dostrzega jedynie ulotne przebłyski tych duchów, gdy cię nawiedzają.",
       "Rzuć kością lub wybierz opcję z tabeli Szepczące Duchy, by określić, co cię nawiedza. Dodatkowo zyskujesz poniższe cechy.",
       {
         "type": "table",
@@ -235,14 +235,14 @@
             "type": "entries",
             "name": "Szepty Ducha",
             "entries": [
-              "Poznajesz sztuczkę {@spell message}, jeśli jeszcze jej nie znasz, i nie potrzebujesz komponentów, by ją rzucić. Gdy rzucasz to zaklęcie, wiadomości są przekazywane przez jednego z twoich szepczących duchów, a nie przez twój głos lub głos celu. Twoją cechą rzucania zaklęć dla tego zaklęcia jest Inteligencja, Mądrość lub Charyzma (wybierasz w momencie zdobycia tego Mrocznego Daru)."
+              "Poznajesz sztuczkę {@spell message||Wiadomość}, jeśli jeszcze jej nie znasz, i nie potrzebujesz komponentów, by ją rzucić. Gdy rzucasz to zaklęcie, wiadomości są przekazywane przez jednego z twoich szepczących duchów, a nie przez twój głos lub głos celu. Twoją cechą rzucania zaklęć dla tego zaklęcia jest Inteligencja, Mądrość lub Charyzma (wybierasz w momencie zdobycia tego Mrocznego Daru)."
             ]
           },
           {
             "type": "entries",
             "name": "Nagła Kakofonia",
             "entries": [
-              "Gdy zostajesz trafiony rzutem ataku, możesz użyć reakcji, by przywołać nawiedzające cię duchy, pozwalając ich głosom zawyć przez ciebie. Jeśli atakujący nie ma stanu {@condition deafened}, dodaj swój premia biegłości do swojej KP przeciwko temu atakowi, co może sprawić, że chybi. Gdy ta cecha raz sprawi, że atak chybi, nie możesz jej ponownie użyć, dopóki nie skończysz długiego odpoczynku."
+              "Gdy zostajesz trafiony rzutem ataku, możesz użyć reakcji, by przywołać nawiedzające cię duchy, pozwalając ich głosom zawyć przez ciebie. Jeśli atakujący nie ma stanu {@condition deafened||Ogłuchły}, dodaj swoją premię biegłości do swojej KP przeciwko temu atakowi, co może sprawić, że chybi. Gdy ta cecha raz sprawi, że atak chybi, nie możesz jej ponownie użyć, dopóki nie skończysz długiego odpoczynku."
             ]
           },
           {
@@ -268,15 +268,15 @@
                   ],
                   [
                     "2",
-                    "Głosy powodują u ciebie stan {@condition deafened} na 1 minutę."
+                    "Głosy powodują u ciebie stan {@condition deafened||Ogłuchły} na 1 minutę."
                   ],
                   [
                     "3",
-                    "Jesteś {@condition frightened} stworzenia najbliżej ciebie, innego niż ty, aż do końca twojej następnej tury. Jeśli najbliżej jest kilka stworzeń, MG wybiera, do którego stworzenia ty należysz {@condition frightened}."
+                    "Jesteś {@condition frightened||Przestraszony} stworzenia najbliżej ciebie, innego niż ty, aż do końca twojej następnej tury. Jeśli najbliżej jest kilka stworzeń, MG wybiera, do którego stworzenia ty należysz {@condition frightened||Przestraszony}."
                   ],
                   [
                     "4",
-                    "W ciągu następnych 10 minut możesz zapytać swoje duchy o skutki konkretnego działania, które planujesz podjąć w ciągu najbliższych 30 minut. Możesz otrzymać wróżbę, jak gdybyś rzucił zaklęcie {@spell augury}. Wróżba objawia się jako szepty twoich duchów, dostrzegalne tylko dla ciebie."
+                    "W ciągu następnych 10 minut możesz zapytać swoje duchy o skutki konkretnego działania, które planujesz podjąć w ciągu najbliższych 30 minut. Możesz otrzymać wróżbę, jak gdybyś rzucił zaklęcie {@spell augury||Wróżba}. Wróżba objawia się jako szepty twoich duchów, dostrzegalne tylko dla ciebie."
                   ]
                 ]
               }
@@ -385,7 +385,7 @@
             "type": "entries",
             "name": "Niepokojąca Obecność",
             "entries": [
-              "Jako akcję, możesz zaniepokoić widoczne stworzenie w promieniu 15 stóp od siebie. Cel ma utrudnienie w następnym rzucie obronnym, jaki wykona w ciągu następnej minuty. Konstrukty, nieumarli i stworzenia, które nie mogą otrzymać stanu {@condition frightened}, są niewrażliwe na tę cechę. Gdy raz użyjesz tej cechy, nie możesz jej użyć ponownie, dopóki nie skończysz długiego odpoczynku."
+              "Jako akcję, możesz zaniepokoić widoczne stworzenie w promieniu 15 stóp od siebie. Cel ma utrudnienie w następnym rzucie obronnym, jaki wykona w ciągu następnej minuty. Konstrukty, nieumarli i stworzenia, które nie mogą otrzymać stanu {@condition frightened||Przestraszony}, są niewrażliwe na tę cechę. Gdy raz użyjesz tej cechy, nie możesz jej użyć ponownie, dopóki nie skończysz długiego odpoczynku."
             ]
           }
         ]
@@ -407,7 +407,7 @@
             "name": "Oświecona Ochrona",
             "page": 12,
             "entries": [
-              "Dzięki tej cesze możesz rzucić {@spell protection from evil and good}, celując wyłącznie w siebie i nie potrzebując komponentów materialnych. Gdy to zrobisz, nie możesz ponownie rzucić go w ten sposób, dopóki nie skończysz długiego odpoczynku. Mądrość jest twoją cechą rzucania zaklęć dla tej cechy."
+              "Dzięki tej cesze możesz rzucić {@spell protection from evil and good||Ochrona przed Złem i Dobrem}, celując wyłącznie w siebie i nie potrzebując komponentów materialnych. Gdy to zrobisz, nie możesz ponownie rzucić go w ten sposób, dopóki nie skończysz długiego odpoczynku. Mądrość jest twoją cechą rzucania zaklęć dla tej cechy."
             ]
           },
           {
@@ -425,7 +425,7 @@
         "page": 12,
         "entries": [
           "{@i Cecha Ikonoklasty na 5. poziomie}",
-          "Dzięki tej cesze możesz rzucić {@spell dispel magic}. Gdy to zrobisz, nie możesz ponownie rzucić go w ten sposób, dopóki nie skończysz długiego odpoczynku."
+          "Dzięki tej cesze możesz rzucić {@spell dispel magic||Rozproszenie Magii}. Gdy to zrobisz, nie możesz ponownie rzucić go w ten sposób, dopóki nie skończysz długiego odpoczynku."
         ]
       },
       {
@@ -434,8 +434,8 @@
         "page": 13,
         "entries": [
           "{@i Cecha Ikonoklasty na 11. poziomie}",
-          "Dzięki tej cesze możesz rzucić {@spell dispel evil and good}, nie potrzebując komponentów materialnych. Gdy to zrobisz, nie możesz ponownie rzucić go w ten sposób, dopóki nie skończysz długiego odpoczynku.",
-          "Dodatkowo, gdy rzucasz {@spell dispel magic} dzięki cesze Bohater Ikonoklastów, rzucasz je jako zaklęcie 4. poziomu."
+          "Dzięki tej cesze możesz rzucić {@spell dispel evil and good||Rozprosz Zło i Dobro}, nie potrzebując komponentów materialnych. Gdy to zrobisz, nie możesz ponownie rzucić go w ten sposób, dopóki nie skończysz długiego odpoczynku.",
+          "Dodatkowo, gdy rzucasz {@spell dispel magic||Rozproszenie Magii} dzięki cesze Bohater Ikonoklastów, rzucasz je jako zaklęcie 4. poziomu."
         ]
       },
       {
@@ -444,8 +444,8 @@
         "page": 13,
         "entries": [
           "{@i Cecha Ikonoklasty na 17. poziomie}",
-          "Dzięki tej cesze możesz rzucić {@spell antimagic field}, nie potrzebując komponentów materialnych. Gdy to zrobisz, nie możesz ponownie rzucić go w ten sposób, dopóki nie skończysz długiego odpoczynku.",
-          "Dodatkowo, gdy rzucasz {@spell dispel magic} dzięki cesze Bohater Ikonoklastów, rzucasz je jako zaklęcie 5. poziomu.",
+          "Dzięki tej cesze możesz rzucić {@spell antimagic field||Pole Antymagiczne}, nie potrzebując komponentów materialnych. Gdy to zrobisz, nie możesz ponownie rzucić go w ten sposób, dopóki nie skończysz długiego odpoczynku.",
+          "Dodatkowo, gdy rzucasz {@spell dispel magic||Rozproszenie Magii} dzięki cesze Bohater Ikonoklastów, rzucasz je jako zaklęcie 5. poziomu.",
           {
             "type": "table",
             "caption": "Cechy Ikonoklasty",
@@ -537,7 +537,7 @@
                   ],
                   [
                     "2",
-                    "Jestem żarliwym wyznawcą jednej ze szkół filozoficznych Meletis (opisanych w {@book chapter 3|MOT|3|Sieczne})."
+                    "Jestem żarliwym wyznawcą jednej ze szkół filozoficznych Meletis (opisanych w {@book chapter 3|MOT|3|Meletis})."
                   ],
                   [
                     "3",
@@ -577,7 +577,7 @@
             "name": "Aura Błogosławieństwa",
             "page": 14,
             "entries": [
-              "Twoi sprzymierzeńcy w promieniu 5 stóp od ciebie mają przewagę na rzuty obronne przeciwko stanom {@condition frightened} lub {@condition charmed}, pod warunkiem że nie masz stanu {@condition incapacitated}."
+              "Twoi sprzymierzeńcy w promieniu 5 stóp od ciebie mają przewagę na rzuty obronne przeciwko stanom {@condition frightened||Przestraszony} lub {@condition charmed||Oczarowany}, pod warunkiem że nie masz stanu {@condition incapacitated||Bezradny}."
             ]
           },
           {
@@ -662,11 +662,11 @@
           ],
           [
             "4",
-            "Ruchy mojego cienia lustrzanie odzwierciedlają moje w niewłaściwy sposób - gdy podnoszę lewą rękę, mój cień porusza prawą."
+            "Ruchy mojego cienia błędnie odzwierciedlają moje: gdy podnoszę lewą rękę, cień porusza prawą."
           ],
           [
             "5",
-            "Mój cień bawi się lub czasem niszczy Drobne, niemagiczne przedmioty."
+            "Mój cień bawi się lub czasem niszczy Malutkie, niemagiczne przedmioty."
           ],
           [
             "6",
@@ -681,14 +681,14 @@
             "type": "entries",
             "name": "Chwytająca Dłoń",
             "entries": [
-              "Poznajesz sztuczkę {@spell mage hand}, jeśli jeszcze jej nie znasz, i nie potrzebujesz komponentów, by ją rzucić. Dłoń stworzona przez zaklęcie jest cienista, lecz nie jest związana z twoim rzeczywistym cieniem. Twoją cechą rzucania zaklęć dla tego zaklęcia jest Inteligencja, Mądrość lub Charyzma (wybierasz w momencie zdobycia tego Mrocznego Daru)."
+              "Poznajesz sztuczkę {@spell mage hand||Dłoń Maga}, jeśli jeszcze jej nie znasz, i nie potrzebujesz komponentów, by ją rzucić. Dłoń stworzona przez zaklęcie jest cienista, lecz nie jest związana z twoim rzeczywistym cieniem. Twoją cechą rzucania zaklęć dla tego zaklęcia jest Inteligencja, Mądrość lub Charyzma (wybierasz w momencie zdobycia tego Mrocznego Daru)."
             ]
           },
           {
             "type": "entries",
             "name": "Uderzenie Cienia",
             "entries": [
-              "Gdy wykonujesz rzut ataku w zwarciu, możesz zwiększyć zasięg tego ataku o 10 stóp. Twój cień rozciąga się i wyprowadza atak, jakby to on był tobą. Możesz użyć tej cechy liczbę razy równą twojemu premii biegłości, a wszystkie zużyte użycia odzyskujesz po zakończeniu długiego odpoczynku."
+              "Gdy wykonujesz rzut ataku wręcz, możesz zwiększyć zasięg tego ataku o 10 stóp. Twój cień rozciąga się i wyprowadza atak, jakby to on był tobą. Możesz użyć tej cechy liczbę razy równą twojej premii biegłości, a wszystkie zużyte użycia odzyskujesz po zakończeniu długiego odpoczynku."
             ]
           },
           {
@@ -705,7 +705,7 @@
     "optionType": "Dar boski"
   },
   "mist-walker": {
-    "name": "Wędrowiec Mgły",
+    "name": "Kroczący we Mgle",
     "entries": [
       "Mgły trzymają w uścisku wszystkich, którzy stąpają po Domenach Grozy, lecz ty wiesz, jak wymknąć się z ich uchwytu. Możesz z powodzeniem poruszać się przez Mgły, jeśli masz wystarczająco dużo czasu i odrobinę szczęścia, lecz ta wolność ma swoją cenę; jeśli pozostaniesz w jednym miejscu zbyt długo, Mgły cię odnajdą i wyssą twoją siłę życiową.",
       "Rzuć kością lub wybierz opcję z tabeli Mgliste Podróże, by określić, jak zdobyłeś ten Mroczny Dar. Dodatkowo zyskujesz poniższe cechy.",
@@ -746,7 +746,7 @@
             "type": "entries",
             "name": "Mglisty Krok",
             "entries": [
-              "Możesz rzucić zaklęcie {@spell misty step}, nie potrzebując miejsca czarodziejskiego, i musisz skończyć długi odpoczynek, zanim ponownie rzucisz je w ten sposób. Twoją cechą rzucania zaklęć dla tego zaklęcia jest Inteligencja, Mądrość lub Charyzma (wybierasz w momencie zdobycia tego Mrocznego Daru). Jeśli masz miejsca czarodziejskie 2. poziomu lub wyższe, możesz rzucić to zaklęcie, korzystając z nich."
+              "Możesz rzucić zaklęcie {@spell misty step||Mglisty Krok}, nie potrzebując miejsca zaklęcia, i musisz skończyć długi odpoczynek, zanim ponownie rzucisz je w ten sposób. Twoją cechą rzucania zaklęć dla tego zaklęcia jest Inteligencja, Mądrość lub Charyzma (wybierasz w momencie zdobycia tego Mrocznego Daru). Jeśli masz miejsca zaklęć 2. poziomu lub wyższe, możesz rzucić to zaklęcie, korzystając z nich."
             ]
           },
           {
@@ -760,7 +760,7 @@
             "type": "entries",
             "name": "Zatrute Korzenie",
             "entries": [
-              "Gdy kończysz długi odpoczynek, świat wokół ciebie w promieniu 10 mil staje się ujściem, które w końcu wyssie twoją witalność. Możesz bezpiecznie pozostać w tym obszarze przez liczbę tygodni równą twojemu modyfikatorowi Kondycji (minimum 1 tydzień). Później, za każdym razem, gdy kończysz długi odpoczynek na tym obszarze, musisz wykonać udany rzut obronny na Kondycję o {@dc 15} lub zyskać 1 poziom {@condition exhaustion}, którego nie można usunąć, dopóki pozostajesz na tym obszarze."
+              "Gdy kończysz długi odpoczynek, świat wokół ciebie w promieniu 10 mil staje się ujściem, które w końcu wyssie twoją witalność. Możesz bezpiecznie pozostać w tym obszarze przez liczbę tygodni równą twojemu modyfikatorowi Kondycji (minimum 1 tydzień). Później, za każdym razem, gdy kończysz długi odpoczynek na tym obszarze, musisz wykonać udany rzut obronny na Kondycję o {@dc 15} lub zyskać 1 poziom {@condition exhaustion||Wyczerpania}, którego nie można usunąć, dopóki pozostajesz na tym obszarze."
             ]
           }
         ]
@@ -770,7 +770,7 @@
     "optionType": "Dar boski"
   },
   "mist-wanderer": {
-    "name": "Wędrowiec po Mgłach",
+    "name": "Wędrowiec Mgieł",
     "entries": [
       "Mgły szepczą do ciebie i prowadzą cię przez swoje tajemnicze wiry. Natychmiast wiesz, czy dotykany przez ciebie przedmiot jest talizmanem Mgły (opisanym w {@book chapter 3|VRGR|3|Talizmany mgły}). Rozpoznajesz, skąd pochodzi talizman, jeśli byłeś w jego domenie pochodzenia."
     ],
@@ -923,7 +923,7 @@
         "page": 16,
         "entries": [
           "{@i Cecha Wyroczni przy Pobożności 3+}",
-          "Dzięki tej cesze możesz rzucić {@spell augury} jako rytuał. Gdy to zrobisz, nie możesz ponownie rzucić go w ten sposób, dopóki nie skończysz długiego odpoczynku."
+          "Dzięki tej cesze możesz rzucić {@spell augury||Wróżba} jako rytuał. Gdy to zrobisz, nie możesz ponownie rzucić go w ten sposób, dopóki nie skończysz długiego odpoczynku."
         ]
       },
       {
@@ -932,7 +932,7 @@
         "page": 16,
         "entries": [
           "{@i Cecha Wyroczni przy Pobożności 10+}",
-          "Dzięki tej cesze możesz rzucić {@spell divination} jako rytuał. Gdy to zrobisz, nie możesz ponownie rzucić go w ten sposób, dopóki nie skończysz długiego odpoczynku."
+          "Dzięki tej cesze możesz rzucić {@spell divination||Wróżbiarstwo} jako rytuał. Gdy to zrobisz, nie możesz ponownie rzucić go w ten sposób, dopóki nie skończysz długiego odpoczynku."
         ]
       },
       {
@@ -941,8 +941,8 @@
         "page": 16,
         "entries": [
           "{@i Cecha Wyroczni przy Pobożności 25+}",
-          "Dzięki tej cesze możesz rzucić {@spell commune} jako rytuał. Gdy to zrobisz, nie możesz ponownie rzucić go w ten sposób, dopóki nie skończysz długiego odpoczynku.",
-          "Nie możesz też zostać {@status surprised}, pod warunkiem że nie masz stanu {@condition incapacitated}."
+          "Dzięki tej cesze możesz rzucić {@spell commune||Komunia} jako rytuał. Gdy to zrobisz, nie możesz ponownie rzucić go w ten sposób, dopóki nie skończysz długiego odpoczynku.",
+          "Nie możesz też zostać {@status surprised||Zaskoczony}, pod warunkiem że nie masz stanu {@condition incapacitated||Bezradny}."
         ]
       },
       {
@@ -1100,7 +1100,7 @@
           ],
           [
             "2",
-            "Hybrydowa forma humanoidalną istotę i bestii"
+            "Hybrydowa forma humanoida i bestii"
           ],
           [
             "3",
@@ -1127,15 +1127,15 @@
             "type": "entries",
             "name": "Transformacja",
             "entries": [
-              "Możesz rzucić zaklęcie {@spell alter self}, by przybrać swoją drugą formę. Gdy to robisz, zyskujesz efekty opcji Zmiana Wyglądu tego zaklęcia i nie możesz zakończyć jej, by uzyskać korzyści innej opcji. Rzucenie {@spell alter self} w ten sposób nie wymaga miejsca czarodziejskiego, i musisz skończyć długi odpoczynek, zanim ponownie rzucisz je w ten sposób. Twoją cechą rzucania zaklęć dla tego zaklęcia jest Inteligencja, Mądrość lub Charyzma (wybierasz w momencie zdobycia tego Mrocznego Daru). Jeśli masz miejsca czarodziejskie 2. poziomu lub wyższe, możesz rzucić to zaklęcie, korzystając z nich.",
-              "Gdy rzucasz {@spell alter self} dzięki tej cesze, jakiś kosmetyczny aspekt twojej drugiej formy pozostaje po zakończeniu zaklęcia. Widocznie cię naznacza, chyba że aktywnie go ukryjesz lub zamaskujesz. Znak jest dostrzegalną zmianą, taką jak łuskowata skóra, uwstecznione skrzydła, oczy bez źrenic lub rogi. Znak znika po zakończeniu długiego odpoczynku."
+              "Możesz rzucić zaklęcie {@spell alter self||Zmiana Postaci}, by przybrać swoją drugą formę. Gdy to robisz, zyskujesz efekty opcji Zmiana Wyglądu tego zaklęcia i nie możesz zakończyć jej, by uzyskać korzyści innej opcji. Rzucenie {@spell alter self||Zmiana Postaci} w ten sposób nie wymaga miejsca zaklęcia, i musisz skończyć długi odpoczynek, zanim ponownie rzucisz je w ten sposób. Twoją cechą rzucania zaklęć dla tego zaklęcia jest Inteligencja, Mądrość lub Charyzma (wybierasz w momencie zdobycia tego Mrocznego Daru). Jeśli masz miejsca zaklęć 2. poziomu lub wyższe, możesz rzucić to zaklęcie, korzystając z nich.",
+              "Gdy rzucasz {@spell alter self||Zmiana Postaci} dzięki tej cesze, jakiś kosmetyczny aspekt twojej drugiej formy pozostaje po zakończeniu zaklęcia. Widocznie cię naznacza, chyba że aktywnie go ukryjesz lub zamaskujesz. Znak jest dostrzegalną zmianą, taką jak łuskowata skóra, uwstecznione skrzydła, oczy bez źrenic lub rogi. Znak znika po zakończeniu długiego odpoczynku."
             ]
           },
           {
             "type": "entries",
             "name": "Mimowolna Zmiana",
             "entries": [
-              "Pewne okoliczności mogą aktywować twój Mroczny Dar. Po doświadczeniu tego katalizatora, na początku swojej następnej tury musisz wykonać udany rzut obronny na Charyzmę o {@dc 15} lub użyć swojej akcji, by rzucić {@spell alter self} zgodnie z opisem cechy Transformacja, nawet jeśli już jej użyłeś.",
+              "Pewne okoliczności mogą aktywować twój Mroczny Dar. Po doświadczeniu tego katalizatora, na początku swojej następnej tury musisz wykonać udany rzut obronny na Charyzmę o {@dc 15} lub użyć swojej akcji, by rzucić {@spell alter self||Zmiana Postaci} zgodnie z opisem cechy Transformacja, nawet jeśli już jej użyłeś.",
               "Rzuć kością lub wybierz opcję z tabeli Katalizator Zmiany, by określić, co wywołuje twoją mimowolną zmianę.",
               {
                 "type": "table",
@@ -1186,7 +1186,7 @@
   "spirit-medium": {
     "name": "Medium Duchów",
     "entries": [
-      "Po przełomowym doświadczeniu wierzysz, że jesteś powiązany z duchami i możesz służyć jako medium dla ich wglądów i celów. Masz przewagę na dowolny test {@skill Arcana} lub {@skill Religion} wykonywany, by przypomnieć sobie lub zbadać informacje o duchach i zaświatach. Dodatkowo rozpoczynasz karierę przygodową z niestandardowo wykonanym urządzeniem do komunikowania się z siłami z zaświatów - być może planszą spirytystyczną, {@deck tarokka deck|CoS}, samopiszącą wskazówką, różdżkami do wróżenia, filiżanką do fusów herbacianych, albo urządzeniem własnego projektu. Dodaj swój premia biegłości do dowolnego testu cechy wykonywanego przy użyciu tego typu narzędzia wróżebnego."
+      "Po przełomowym doświadczeniu wierzysz, że jesteś powiązany z duchami i możesz służyć jako medium dla ich wglądów i celów. Masz przewagę na dowolny test {@skill Arcana} lub {@skill Religion} wykonywany, by przypomnieć sobie lub zbadać informacje o duchach i zaświatach. Dodatkowo rozpoczynasz karierę przygodową z niestandardowo wykonanym urządzeniem do komunikowania się z siłami z zaświatów - być może planszą spirytystyczną, {@deck tarokka deck|CoS|Talia Tarokka}, samopiszącą wskazówką, różdżkami do wróżenia, filiżanką do fusów herbacianych, albo urządzeniem własnego projektu. Dodaj swoją premię biegłości do dowolnego testu cechy wykonywanego przy użyciu tego typu narzędzia wróżebnego."
     ],
     "prerequisite": "",
     "optionType": "Cecha gatunku pochodzenia"
@@ -1210,7 +1210,7 @@
         "rows": [
           [
             "1",
-            "Drobne, humanoidalne rysy twarzy wystające z twojego torsu, dłoni lub tyłu głowy"
+            "Malutkie, humanoidalne rysy twarzy wystające z twojego torsu, dłoni lub tyłu głowy"
           ],
           [
             "2",
@@ -1258,7 +1258,7 @@
             "type": "entries",
             "name": "Cel Symbionta",
             "entries": [
-              "Twój symbiont kieruje się własnym celem i oczekuje, że pomożesz mu go osiągnąć. To, jak wyrozumiały lub cierpliwy jest w dążeniu do swojego celu, zależy od jego osobowości (ustal te szczegóły z MG). Jeśli masz okazję wspomóc jego cel i tego nie zrobisz, symbiont może spróbować wymusić na tobie działanie. Musisz wykonać udany rzut obronny na Charyzmę ({@dc 12} + modyfikator Charyzmy symbionta) lub otrzymać od symbionta stan {@condition charmed} na {@dice 1d12} godzin. Będąc {@condition charmed}, musisz starać się wykonywać polecenia symbionta. Jeśli otrzymasz obrażenia, które nie są zadane przez ciebie samego, możesz powtórzyć rzut obronny, kończąc efekt przy sukcesie.",
+              "Twój symbiont kieruje się własnym celem i oczekuje, że pomożesz mu go osiągnąć. To, jak wyrozumiały lub cierpliwy jest w dążeniu do swojego celu, zależy od jego osobowości (ustal te szczegóły z MG). Jeśli masz okazję wspomóc jego cel i tego nie zrobisz, symbiont może spróbować wymusić na tobie działanie. Musisz wykonać udany rzut obronny na Charyzmę ({@dc 12} + modyfikator Charyzmy symbionta) lub otrzymać od symbionta stan {@condition charmed||Oczarowany} na {@dice 1d12} godzin. Będąc {@condition charmed||Oczarowany}, musisz starać się wykonywać polecenia symbionta. Jeśli otrzymasz obrażenia, które nie są zadane przez ciebie samego, możesz powtórzyć rzut obronny, kończąc efekt przy sukcesie.",
               "Rzuć na tabelę Cel Symbionta lub wybierz z niej opcję, by określić cel symbionta, współpracując z MG przy ustalaniu szczegółów lub tworzeniu innego celu.",
               {
                 "type": "table",
@@ -1370,7 +1370,7 @@
             "type": "entries",
             "name": "Więdnący Kontakt",
             "entries": [
-              "Gdy zaczynasz swoją turę, trzymając stworzenie w chwycie lub sam mając stan {@condition grappled} przez nie, stworzenie to otrzymuje {@damage 1d10} obrażeń nekrotycznych."
+              "Gdy zaczynasz swoją turę, trzymając stworzenie w chwycie lub sam mając stan {@condition grappled||Chwycony} przez nie, stworzenie to otrzymuje {@damage 1d10} obrażeń nekrotycznych."
             ]
           }
         ]
@@ -1456,7 +1456,7 @@
   "watchers": {
     "name": "Obserwatorzy",
     "entries": [
-      "Coś zawsze cię obserwuje i przyciąga eteryczne duchy przybierające postać istot zbudowanych z materii cienia, zwykle w kształcie Drobnych bestii, które podążają za tobą i gromadzą się w twoim otoczeniu. Te istoty zachowują się jak zwyczajni przedstawiciele swojego rodzaju, lecz ich zachowanie sugeruje odrobinę złośliwości. Niezależnie od podjętych środków ostrożności, nie możesz trwale odpędzić tych duchów. Zawsze wracają, czekają tuż poza zasięgiem środków odstraszających, albo później wypełzają z twoich ubrań i ekwipunku.",
+      "Coś zawsze cię obserwuje i przyciąga eteryczne duchy przybierające postać istot zbudowanych z materii cienia, zwykle w kształcie Malutkich bestii, które podążają za tobą i gromadzą się w twoim otoczeniu. Te istoty zachowują się jak zwyczajni przedstawiciele swojego rodzaju, lecz ich zachowanie sugeruje odrobinę złośliwości. Niezależnie od podjętych środków ostrożności, nie możesz trwale odpędzić tych duchów. Zawsze wracają, czekają tuż poza zasięgiem środków odstraszających, albo później wypełzają z twoich ubrań i ekwipunku.",
       "Rzuć kością lub wybierz opcję z tabeli Obserwatorzy, by określić, jakie formy zwykle przyjmują duchy, gdy za tobą podążają.",
       {
         "type": "table",
@@ -1511,14 +1511,14 @@
             "type": "entries",
             "name": "Pożyczone Oczy",
             "entries": [
-              "Jako akcję, możesz wpłynąć na obecność kierującą obserwatorami na 1 godzinę. Przez ten czas zyskujesz przewagę na testy Inteligencji ({@skill Investigation}) i Mądrości ({@skill Perception}), i nie możesz otrzymać stanu {@condition blinded}. Gdy raz użyjesz tej cechy, nie możesz jej użyć ponownie, dopóki nie skończysz długiego odpoczynku."
+              "Jako akcję, możesz wpłynąć na obecność kierującą obserwatorami na 1 godzinę. Przez ten czas zyskujesz przewagę na testy Inteligencji ({@skill Investigation}) i Mądrości ({@skill Perception}), i nie możesz otrzymać stanu {@condition blinded||Oślepiony}. Gdy raz użyjesz tej cechy, nie możesz jej użyć ponownie, dopóki nie skończysz długiego odpoczynku."
             ]
           },
           {
             "type": "entries",
             "name": "Przerażająca Obecność",
             "entries": [
-              "Masz utrudnienie w testach Charyzmy ({@skill Deception}), Charyzmy ({@skill Performance}) i Charyzmy ({@skill Persuasion}) wykonywanych przeciwko stworzeniom, które widzą obserwatorów, oraz masz utrudnienie na rzuty obronne przeciwko zaklęciu {@spell scrying}.",
+              "Masz utrudnienie w testach Charyzmy ({@skill Deception}), Charyzmy ({@skill Performance}) i Charyzmy ({@skill Persuasion}) wykonywanych przeciwko stworzeniom, które widzą obserwatorów, oraz masz utrudnienie na rzuty obronne przeciwko zaklęciu {@spell scrying||Podglądanie}.",
               "Możesz tymczasowo rozproszyć lub ukryć obserwatorów pewnym wysiłkiem. Poświęcając 1 minutę pracy i wykonując udany test Charyzmy ({@skill Animal Handling}) o {@dc 15}, możesz stłumić swoje cechy Pożyczone Oczy i Przerażająca Obecność na 1 godzinę. Gdy raz skutecznie stłumisz te cechy, nie możesz zrobić tego ponownie, dopóki nie skończysz długiego odpoczynku."
             ]
           }
@@ -1555,8 +1555,8 @@
   "doppelganger": {
     "name": "Sobowtór",
     "entries": [
-      "Jestem zmiennokształtnym. Nie mam żadnych cech rasy, którą naśladuję, ale zachowuję swoje cechy klasowe, pochodzenie i charakter. Mam {@sense darkvision} do zasięgu 60 stóp. Mogę użyć akcji, by dowolnie zrobić jedną z następujących rzeczy:",
-      "Mogę wrodzenie rzucić {@spell detect thoughts}, bez potrzeby komponentów. Moim współczynnikiem rzucania zaklęć jest Inteligencja. ST rzutu obronnego Roztropności zaklęcia wynosi 8 + moja premia biegłości + mój modyfikator Inteligencji. Mogę przekształcić się w dowolnego humanoidalną istotę, którego widziałem, lub z powrotem w moją prawdziwą postać. Moje statystyki, poza rozmiarem, nie zmieniają się. Żaden noszony ani niesiony przeze mnie ekwipunek nie ulega przemianie. Wracam do prawdziwej postaci, gdy umieram."
+      "Jestem zmiennokształtnym. Nie mam żadnych cech rasy, którą naśladuję, ale zachowuję swoje cechy klasowe, pochodzenie i charakter. Mam {@sense darkvision||widzenie w ciemności} do zasięgu 60 stóp. Mogę użyć akcji, by dowolnie zrobić jedną z następujących rzeczy:",
+      "Mogę wrodzenie rzucić {@spell detect thoughts||Wykryj Myśli}, bez potrzeby komponentów. Moim cechą rzucania zaklęć jest Inteligencja. ST rzutu obronnego Mądrości zaklęcia wynosi 8 + moja premia biegłości + mój modyfikator Inteligencji. Mogę przekształcić się w dowolnego humanoida, którego widziałem, lub z powrotem w moją prawdziwą postać. Moje statystyki, poza rozmiarem, nie zmieniają się. Żaden noszony ani niesiony przeze mnie ekwipunek nie ulega przemianie. Wracam do prawdziwej postaci, gdy umieram."
     ],
     "prerequisite": "",
     "optionType": "Sekret postaci"
@@ -1588,7 +1588,7 @@
   "escaped-prisoner": {
     "name": "Zbiegły Więzień",
     "entries": [
-      "Zostałem sprowadzony tutaj z innego świata przez podróżujące w przestworzach illithidy. Statek, w którym byłem uwięziony, rozbił się w górach na południe od Dziesięciu Miast. Przeżywszy katastrofę, o mało nie zamarzłem na śmierć, przemierzając tundrę, by dotrzeć do Dziesięciu Miast. Gdyby nie znaleźli mnie życzliwi traperzy, zginąłbym. Obawiam się, że niektórzy z moich porywaczy również przeżyli katastrofę i mogą przyjść mnie szukać."
+      "Zostałem sprowadzony tutaj z innego świata przez podróżujące w przestworzach ilithidy. Statek, w którym byłem uwięziony, rozbił się w górach na południe od Dziesięciu Miast. Przeżywszy katastrofę, o mało nie zamarzłem na śmierć, przemierzając tundrę, by dotrzeć do Dziesięciu Miast. Gdyby nie znaleźli mnie życzliwi traperzy, zginąłbym. Obawiam się, że niektórzy z moich porywaczy również przeżyli katastrofę i mogą przyjść mnie szukać."
     ],
     "prerequisite": "",
     "optionType": "Sekret postaci"
@@ -1655,7 +1655,7 @@
   "reincarnation": {
     "name": "Reinkarnacja",
     "entries": [
-      "Umarłem i zostałem przywrócony do życia przez życzliwego ludzkiego druida za pomocą zaklęcia {@spell reincarnate}. Nie mam pojęcia, co stało się z druidem, którego imienia nie znam. Zachowuję wspomnienia z poprzedniego życia, którego część lub całość spędziłem w Dolinie Lodowego Wichru. (Rzuć na tabeli w opisie zaklęcia, aby ustalić poprzednią rasę swojej postaci, lub wybierz z tabeli rasę, która ci odpowiada, a następnie rozwiń historię swojego poprzedniego życia.)"
+      "Umarłem i zostałem przywrócony do życia przez życzliwego ludzkiego druida za pomocą zaklęcia {@spell reincarnate||Reinkarnacja}. Nie mam pojęcia, co stało się z druidem, którego imienia nie znam. Zachowuję wspomnienia z poprzedniego życia, którego część lub całość spędziłem w Dolinie Lodowego Wichru. (Rzuć na tabeli w opisie zaklęcia, aby ustalić poprzednią rasę swojej postaci, lub wybierz z tabeli rasę, która ci odpowiada, a następnie rozwiń historię swojego poprzedniego życia.)"
     ],
     "prerequisite": "",
     "optionType": "Sekret postaci"

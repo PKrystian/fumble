@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Copy, Plus, Route, Trash2, Upload } from 'lucide-react';
+import { Copy, Plus, Route, Trash2, Upload, Undo2 } from 'lucide-react';
 import { DataStatusNotice } from '@/features/generators/DataStatus';
 import {
   useSpellbookCatalog,
   useVisibleSpellbookCatalog,
 } from '@/features/spellbook/catalog';
+import { copyName } from '@/features/ui/copyName';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { Button, IconButton } from '@/features/ui/primitives';
 import { buttonClass, panelClass } from '@/features/ui/styles';
@@ -13,7 +14,7 @@ import { useNavigate } from '@/i18n/pathUtils';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
 import { planClasses, planSummary } from './catalog';
-import { type Plan, type PlanSettings } from './model';
+import type { Plan, PlanSettings, PlanStart } from './model';
 import { PlanDialog } from './PlanDialog';
 import { PlansDataNotice } from './PlansDataNotice';
 import { usePlansStore } from './store';
@@ -38,8 +39,8 @@ export function PlansListPage() {
       document.querySelector<HTMLElement>(`[data-plan-open="${id}"]`)?.focus(),
     );
 
-  const create = (settings: PlanSettings, classId: string) => {
-    const id = usePlansStore.getState().create(settings, classId);
+  const create = (settings: PlanSettings, classId: string, start?: PlanStart) => {
+    const id = usePlansStore.getState().create(settings, classId, start);
     if (id) navigate(`/plans/${id}`);
   };
 
@@ -70,7 +71,7 @@ export function PlansListPage() {
   const duplicate = (plan: Plan) => {
     const id = usePlansStore
       .getState()
-      .duplicate(plan.id, t('planner.list.copyName', { name: displayName(plan) }));
+      .duplicate(plan.id, copyName(displayName(plan), plans.map(displayName), t));
     if (!id) return;
     setMessage({
       text: t('planner.list.duplicated', { name: displayName(plan) }),
@@ -81,23 +82,22 @@ export function PlansListPage() {
 
   return (
     <div className="page-shell">
-      <header className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-start sm:justify-between">
+      <header className="mb-6 flex flex-col gap-4 sm:mb-8 md:flex-row md:items-start md:justify-between">
         <div className="min-w-0">
           <h1 className="page-title">{t('planner.title')}</h1>
           <p className="page-description">{t('planner.description')}</p>
         </div>
-        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-end">
-          <Link to="/data" className={buttonClass({ className: 'w-full sm:w-auto' })}>
-            <Upload size={16} aria-hidden="true" /> {t('planner.list.transfer')}
-          </Link>
+        <div className="header-actions md:shrink-0 md:justify-end">
           <Button
-            className="order-first w-full sm:order-none sm:w-auto"
             variant="primary"
             disabled={blocked || !catalog}
             onClick={() => setCreating(true)}
           >
             <Plus size={16} aria-hidden="true" /> {t('planner.newPlan')}
           </Button>
+          <Link to="/data" className={buttonClass()}>
+            <Upload size={16} aria-hidden="true" /> {t('planner.list.transfer')}
+          </Link>
         </div>
       </header>
 
@@ -112,7 +112,7 @@ export function PlansListPage() {
           <span>{message.text}</span>
           {message.undo && deleted && (
             <Button size="sm" onClick={undo}>
-              {t('planner.undo')}
+              <Undo2 size={16} aria-hidden="true" /> {t('planner.undo')}
             </Button>
           )}
         </div>
@@ -128,14 +128,13 @@ export function PlansListPage() {
               <li key={plan.id} className="min-w-0">
                 <article
                   className={panelClass(
-                    'flex h-full min-w-0 flex-col gap-3 p-4 transition-colors duration-150 hover:border-arcane-500 hover:bg-ink-800',
+                    'relative flex h-full min-w-0 flex-col gap-3 p-4 transition-colors duration-150 hover:border-arcane-500 hover:bg-ink-800',
                   )}
                 >
-                  <button
-                    type="button"
+                  <Link
+                    to={`/plans/${plan.id}`}
                     data-plan-open={plan.id}
-                    onClick={() => navigate(`/plans/${plan.id}`)}
-                    className="flex min-w-0 items-start gap-3 rounded-lg text-left"
+                    className="flex min-w-0 items-start gap-3 rounded-lg text-left after:absolute after:inset-0 after:rounded-xl"
                   >
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-ink-700 bg-ink-950">
                       <Route className="text-arcane-300" size={22} aria-hidden="true" />
@@ -155,8 +154,8 @@ export function PlansListPage() {
                         })}
                       </span>
                     </span>
-                  </button>
-                  <div className="mt-auto flex flex-wrap justify-end gap-1">
+                  </Link>
+                  <div className="relative z-10 mt-auto flex flex-wrap justify-end gap-1">
                     <IconButton
                       label={t('planner.list.duplicateLabel', { name })}
                       variant="ghost"
@@ -167,10 +166,9 @@ export function PlansListPage() {
                       <Copy size={16} aria-hidden="true" />
                     </IconButton>
                     <IconButton
+                      variant="remove"
                       label={t('planner.list.deleteLabel', { name })}
-                      variant="ghost"
                       size="sm"
-                      className="hover:text-red-300"
                       disabled={blocked}
                       onClick={() => void remove(plan)}
                     >

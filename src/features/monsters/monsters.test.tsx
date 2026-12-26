@@ -14,6 +14,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { HOMEBREW_KEY, useHomebrewStore } from '@/features/homebrew/store';
 import { generatedItems } from '@/features/spellbook/testCatalog';
 import { useDialogStore } from '@/features/ui/confirmStore';
+import { localSpeed } from './labels';
 import { defaultDraft } from './model';
 import { MonsterBuilderPage } from './MonsterBuilderPage';
 import { useMonsterBuilderStore } from './store';
@@ -61,6 +62,14 @@ function mount(path = '/dm/monster-builder') {
     </MemoryRouter>,
   );
 }
+
+describe('default speed', () => {
+  it('uses the page language and keeps typed values', () => {
+    const t = ((key: string, vars: { value: number }) => `${key} ${vars.value}`) as never;
+    expect(localSpeed('30 ft.', t)).toBe('npcStatblock.speed.walk 30');
+    expect(localSpeed('40 ft., fly 60 ft.', t)).toBe('40 ft., fly 60 ft.');
+  });
+});
 
 const draft = () => useMonsterBuilderStore.getState().draft;
 const preview = () => screen.getByRole('region', { name: 'Stat block preview' });
