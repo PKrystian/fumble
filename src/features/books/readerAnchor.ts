@@ -46,7 +46,42 @@ export function bookEntryReference(entry: Entry): string | undefined {
 }
 
 export function bookAnchorName(name: string): string {
-  return normalizeSearchText(stripMarkup(name)).trim();
+  return normalizeSearchText(stripMarkup(name))
+    .replace(/['\u2019]/g, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+}
+
+function bookEntryChildren(entry: Exclude<Entry, string>): Entry[] {
+  return [entry.entries, entry.items, entry.images, entry.entry].flatMap((value) =>
+    Array.isArray(value) ? (value as Entry[]) : value ? [value as Entry] : [],
+  );
+}
+
+export function bookEntryLabel(entry: Exclude<Entry, string>): string | undefined {
+  const label = entry.type === 'image' ? entry.title : entry.caption;
+  return typeof label === 'string' ? label : undefined;
+}
+
+export function bookLabels(
+  chapter: Entry | undefined,
+  type: 'image' | 'table',
+): string[] {
+  if (!chapter || typeof chapter === 'string') return [];
+  const label = chapter.type === type ? bookEntryLabel(chapter) : undefined;
+  return [
+    ...(label ? [bookAnchorName(label)] : []),
+    ...bookEntryChildren(chapter).flatMap((child) => bookLabels(child, type)),
+  ];
+}
+
+export function hasBookReference(chapter: Entry | undefined, name: string): boolean {
+  if (!chapter) return false;
+  if (typeof chapter === 'string')
+    return [...chapter.matchAll(/\{@(?:spell|item|creature|feat) ([^|}]+)/g)].some(
+      (match) => bookAnchorName(match[1]!) === name,
+    );
+  return bookEntryChildren(chapter).some((child) => hasBookReference(child, name));
 }
 
 export function findBookEntry(
@@ -55,7 +90,7 @@ export function findBookEntry(
 ): Exclude<Entry, string> | undefined {
   if (!chapter || typeof chapter === 'string') return undefined;
   if (match(chapter)) return chapter;
-  for (const child of chapter.entries ?? []) {
+  for (const child of bookEntryChildren(chapter)) {
     const found = findBookEntry(child, match);
     if (found) return found;
   }
@@ -63,5 +98,7 @@ export function findBookEntry(
 }
 
 export function matchesBookEntry(entry: Exclude<Entry, string>, name: string): boolean {
-  return !!entry.name && bookAnchorName(entry.name) === name;
+  return [entry.name, bookEntryLabel(entry)].some(
+    (label) => !!label && bookAnchorName(label) === name,
+  );
 }

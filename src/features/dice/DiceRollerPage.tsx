@@ -1,5 +1,6 @@
+import { diceText } from '@/features/dice/diceText';
 import { useRef, useState } from 'react';
-import { Eraser, Minus, Plus, Save } from 'lucide-react';
+import { Eraser, Minus, Plus, Save, Trash2 } from 'lucide-react';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
 import { Button, IconButton, TextInput, ToggleChip } from '@/features/ui/primitives';
@@ -86,8 +87,21 @@ export function DiceRollerPage() {
             modifier.trim() !== '' &&
             Number.isSafeInteger(Number(modifier))));
   const hasD20 =
-    composer !== 'damage' && checked.parsed?.terms.some((term) => term.sides === 20);
+    composer !== 'damage' &&
+    checked.parsed?.terms.some((term) => term.sides === 20 && !term.keep);
   const expressionError = composer === 'expression' && expression ? checked.error : null;
+  const unknownCharacter = /[^\dkdhl+\-*/().\s]/i.exec(
+    expression.replace(/[dk]%/gi, ''),
+  )?.[0];
+  const expressionProblem = !expressionError
+    ? null
+    : /[dk]\d*(?:!|r[\d<>=o])/i.test(expression)
+      ? t('dice.errors.unsupported')
+      : unknownCharacter
+        ? t('dice.errors.character', { character: unknownCharacter })
+        : /(?:^|\D)0+[dk]\d|[dk]0+(?!\d)/i.test(expression)
+          ? t('dice.errors.zero')
+          : t(`dice.errors.${expressionError}`);
   const effectiveMode = hasD20 ? mode : 'normal';
   const changeComposer = (next: Composer) => {
     setComposer(next);
@@ -179,7 +193,7 @@ export function DiceRollerPage() {
     <div className="page-shell page-shell-wide">
       <h1 className="page-title">{t('dice.title')}</h1>
       <p className="page-description">{t('dice.description')}</p>
-      <div className="mt-8 grid items-start gap-6 lg:grid-cols-2">
+      <div className="mt-8 grid items-start gap-6 grid-cols-1 lg:grid-cols-2">
         <div className="contents lg:block lg:min-w-0 lg:space-y-6">
           <section
             className={panelClass('order-1 p-5')}
@@ -189,7 +203,7 @@ export function DiceRollerPage() {
               ref={headingRef}
               tabIndex={-1}
               id="dice-composer-title"
-              className="section-title"
+              className="panel-title"
             >
               {t(editingId ? 'dice.editRoll' : 'dice.prepareRoll')}
             </h2>
@@ -219,7 +233,7 @@ export function DiceRollerPage() {
                       disabled={count >= MAX_DICE}
                       title={t('dice.addDie', { sides })}
                     >
-                      d{sides}
+                      {diceText(`d${sides}`, locale)}
                     </Button>
                   ))}
                 </div>
@@ -235,10 +249,10 @@ export function DiceRollerPage() {
                           size="sm"
                           onClick={() => changeDie(term.sides, -1)}
                         >
-                          <Minus size={15} aria-hidden="true" />
+                          <Minus size={16} aria-hidden="true" />
                         </IconButton>
                         <span className="min-w-12 text-center text-sm text-ink-50 tabular-nums">
-                          {term.count}d{term.sides}
+                          {diceText(`${term.count}d${term.sides}`, locale)}
                         </span>
                         <IconButton
                           label={t('dice.addDie', { sides: term.sides })}
@@ -246,7 +260,7 @@ export function DiceRollerPage() {
                           onClick={() => changeDie(term.sides, 1)}
                           disabled={count >= MAX_DICE}
                         >
-                          <Plus size={15} aria-hidden="true" />
+                          <Plus size={16} aria-hidden="true" />
                         </IconButton>
                       </li>
                     ))}
@@ -274,7 +288,7 @@ export function DiceRollerPage() {
                     }}
                     disabled={!terms.length && modifier === '0'}
                   >
-                    <Eraser size={15} aria-hidden="true" />
+                    <Eraser size={16} aria-hidden="true" />
                     {t('dice.clearPool')}
                   </Button>
                 </div>
@@ -311,7 +325,7 @@ export function DiceRollerPage() {
                   className="mt-2 min-h-5 text-sm text-red-300"
                   aria-live="polite"
                 >
-                  {expressionError && t(`dice.errors.${expressionError}`)}
+                  {expressionProblem}
                 </div>
               </div>
             )}
@@ -403,17 +417,6 @@ export function DiceRollerPage() {
               </label>
               <p className="mt-2 text-xs leading-5 text-ink-400">{t('dice.saveHelp')}</p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <Button
-                  type="submit"
-                  disabled={
-                    !name.trim() ||
-                    !valid ||
-                    (!editingId && customRolls.length >= MAX_CUSTOM_ROLLS)
-                  }
-                >
-                  <Save size={15} aria-hidden="true" />
-                  {t(editingId ? 'dice.saveChanges' : 'dice.saveRoll')}
-                </Button>
                 {editingId && (
                   <Button
                     onClick={() => {
@@ -424,6 +427,17 @@ export function DiceRollerPage() {
                     {t('common.cancel')}
                   </Button>
                 )}
+                <Button
+                  type="submit"
+                  disabled={
+                    !name.trim() ||
+                    !valid ||
+                    (!editingId && customRolls.length >= MAX_CUSTOM_ROLLS)
+                  }
+                >
+                  <Save size={16} aria-hidden="true" />
+                  {t(editingId ? 'dice.saveChanges' : 'dice.saveRoll')}
+                </Button>
               </div>
               {customRolls.length >= MAX_CUSTOM_ROLLS && !editingId && (
                 <p className="mt-2 text-sm text-ink-400">{t('dice.savedLimit')}</p>
@@ -469,13 +483,13 @@ export function DiceRollerPage() {
             className={panelClass('order-2 p-5')}
             aria-labelledby="latest-roll-title"
           >
-            <h2 id="latest-roll-title" tabIndex={-1} className="section-title">
+            <h2 id="latest-roll-title" tabIndex={-1} className="panel-title">
               {t('dice.latestRoll')}
             </h2>
             <p role="status" aria-atomic="true" className="sr-only">
               {log[0] &&
                 t('dice.announcedResult', {
-                  expression: log[0].outcome.expression,
+                  expression: diceText(log[0].outcome.expression, locale),
                   total: log[0].outcome.total,
                 })}
             </p>
@@ -492,12 +506,12 @@ export function DiceRollerPage() {
             aria-labelledby="roll-history-title"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 id="roll-history-title" className="section-title">
+              <h2 id="roll-history-title" className="panel-title">
                 {t('dice.history')}
               </h2>
               {log.length > 0 && (
                 <Button onClick={() => void clearHistory()} size="sm" variant="danger">
-                  {t('dice.clearHistory')}
+                  <Trash2 size={16} aria-hidden="true" /> {t('dice.clearHistory')}
                 </Button>
               )}
             </div>

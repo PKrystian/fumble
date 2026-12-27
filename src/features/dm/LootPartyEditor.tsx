@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import { normalizeSearchText } from '@/data/compendium/searchText';
 import { isDmCharacter, type Character } from '@/features/character/model';
+import { useCharacterLabels } from '@/features/character/useCharacterLabels';
 import {
   Button,
   IconButton,
@@ -23,6 +24,7 @@ interface Props {
 
 export function LootPartyEditor({ settings, characters, selectedIds, update }: Props) {
   const { locale, t } = useT();
+  const labels = useCharacterLabels();
   const addRef = useRef<HTMLButtonElement>(null);
   const [requestedPage, setPage] = useState(1);
   const term = normalizeSearchText(settings.search.trim());
@@ -32,7 +34,7 @@ export function LootPartyEditor({ settings, characters, selectedIds, update }: P
         (settings.role === 'all' ||
           isDmCharacter(character) === (settings.role === 'dm')) &&
         normalizeSearchText(
-          `${character.name} ${character.className} ${character.subclass}`,
+          `${character.name} ${labels(character).className} ${labels(character).subclass}`,
         ).includes(term),
     )
     .sort(
@@ -129,8 +131,8 @@ export function LootPartyEditor({ settings, characters, selectedIds, update }: P
               })}
               {settings.groups.length > 1 && (
                 <IconButton
+                  variant="remove"
                   label={t('dm.loot.removeLevelGroup')}
-                  variant="ghost"
                   className="self-end"
                   onClick={() => {
                     update({
@@ -279,11 +281,11 @@ export function LootPartyEditor({ settings, characters, selectedIds, update }: P
                         <span className="mt-1 block text-xs text-ink-400">
                           {[
                             t('dm.loot.level', { level: character.level }),
-                            character.className,
-                            character.subclass,
+                            labels(character).className,
+                            labels(character).subclass,
                           ]
                             .filter(Boolean)
-                            .join(' - ')}
+                            .join(', ')}
                         </span>
                       </span>
                     </label>

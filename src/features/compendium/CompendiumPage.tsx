@@ -1,3 +1,4 @@
+import { useFirearmsVisible } from '@/features/homebrew/fumbleHomebrewStore';
 import { DetailPresentation } from '@/features/ui/detailPresentationContext';
 import {
   useEffect,
@@ -17,6 +18,10 @@ import {
   Printer,
   SquareStack,
   Star,
+  Pencil,
+  Swords,
+  Wand2,
+  RotateCcw,
 } from 'lucide-react';
 import {
   type CategoryFilter,
@@ -53,10 +58,7 @@ import { PrivateArtwork } from '@/features/homebrew/artworkPolicy';
 import { HomebrewDetail } from '@/features/homebrew/HomebrewDetail';
 import { FumbleBadge } from '@/features/homebrew/FumbleBadge';
 import { FumbleDetail } from '@/features/homebrew/FumbleDetail';
-import {
-  fumbleParentClassId,
-  isFumbleHomebrew,
-} from '@/features/homebrew/fumbleHomebrew';
+import { fumbleParentClassId, isFumbleHomebrew } from '@/features/homebrew/fumbleIndex';
 import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
 import { useContentFilter } from '@/features/campaign/store';
 import { CampaignBlockButton } from '@/features/campaign/CampaignBlockButton';
@@ -74,7 +76,11 @@ import { useSeo } from '@/seo/useSeo';
 import { useUrlSearchState } from '@/features/ui/useUrlSearchState';
 import { Button, SearchField } from '@/features/ui/primitives';
 import { toggleChipClass } from '@/features/ui/styles';
-import { normalizeSearchText } from '@/data/compendium/searchText';
+import {
+  includesTerm,
+  normalizeSearchText,
+  similarNames,
+} from '@/data/compendium/searchText';
 import { stripMarkup } from '@/data/transform/util';
 import {
   compendiumPrintingSeo,
@@ -111,11 +117,24 @@ import { findSubclassByRouteKey, subclassRouteKey } from './subclassRoute';
 const OWN_CONTENT_SEO: ReturnType<typeof compendiumPrintingSeo> = { indexable: true };
 import { localizePlainText, parseMarkup } from './markup';
 import { hasPrerenderedPage, revealApp, showPrerenderedRetry } from '@/seo/prerendered';
-import packageInfo from '../../../package.json';
 
 function categoryLabel(category: CompendiumCategory, t: (key: string) => string): string {
   return t(`compendium.categories.${category.id}`);
 }
+
+const MAIN_CATEGORIES = new Set<string>([
+  'spells',
+  'items',
+  'bestiary',
+  'classes',
+  'species',
+  'backgrounds',
+  'feats',
+  'conditions',
+  'rules',
+  'actions',
+  'optionalfeatures',
+]);
 
 const NO_FILTERS: CategoryFilter[] = [];
 const LIST_PAGE_SIZE = 200;
@@ -140,6 +159,7 @@ const LEGACY_ENTRY_ALIASES: Record<string, string> = {
 
 function CompendiumLandingPage() {
   const { t } = useT();
+  const firearms = useFirearmsVisible();
   useEffect(() => {
     revealApp();
   }, []);
@@ -155,19 +175,21 @@ function CompendiumLandingPage() {
         <ContentStatus />
       </header>
       <nav aria-label={t('compendium.categoriesNav')}>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((category) => (
-            <li key={category.id}>
-              <Link to={`/compendium/${category.id}`} className="catalog-card">
-                <h2 className="text-ink-50 section-title">
-                  {categoryLabel(category, t)}
-                </h2>
-                <p className="mt-2 text-sm text-ink-300">
-                  {t(`compendium.seo.categoryDescriptions.${category.id}`)}
-                </p>
-              </Link>
-            </li>
-          ))}
+        <ul className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+          {categories
+            .filter((category) => firearms || category.id !== 'firearms')
+            .map((category) => (
+              <li key={category.id}>
+                <Link to={`/compendium/${category.id}`} className="catalog-card">
+                  <h2 className="text-ink-50 section-title">
+                    {categoryLabel(category, t)}
+                  </h2>
+                  <p className="mt-2 text-sm text-ink-300">
+                    {t(`compendium.seo.categoryDescriptions.${category.id}`)}
+                  </p>
+                </Link>
+              </li>
+            ))}
         </ul>
       </nav>
     </div>
@@ -209,6 +231,8 @@ function CompendiumBrowser({
 }) {
   const category = getCategory(categoryId)!;
   const categoryNavRef = useRef<HTMLElement>(null);
+  const firearms = useFirearmsVisible();
+  const [showAll, setShowAll] = useState(false);
   const listRef = useRef<HTMLUListElement>(null);
   useEffect(() => {
     const nav = categoryNavRef.current;
@@ -424,14 +448,49 @@ function CompendiumBrowser({
       const [name, englishName] = normalizedNames.get(item)!;
       if (
         term &&
-        !name.includes(term) &&
-        !englishName.includes(term) &&
+        !includesTerm(name, term) &&
+        !includesTerm(englishName, term) &&
         !(searchContent && catalogSearchText(item).includes(term))
       )
         return false;
       return true;
     });
   }, [visibleItems, normalizedNames, query, searchContent]);
+  const suggestions = useMemo(
+    () =>
+      queryItems.length > 0
+        ? []
+        : similarNames(
+            query,
+            visibleItems.flatMap((item) => {
+              const names = normalizedNames.get(item)!;
+              return [
+                { name: item.name, text: names[0]! },
+                ...(names[1] ? [{ name: item.englishName!, text: names[1] }] : []),
+              ];
+            }),
+          ),
+    [queryItems, query, visibleItems, normalizedNames],
+  );
+  const search = (value: string) => {
+    clearQueryUpdate();
+    queryRef.current = value;
+    setQuery(value);
+    update({ q: value || null, page: null }, true);
+  };
+  const clearSearch = () => {
+    clearQueryUpdate();
+    queryRef.current = '';
+    setQuery('');
+    update(
+      Object.fromEntries([
+        ['q', null],
+        ['page', null],
+        ['includeAny', null],
+        ...filters.map((filter) => [filter.id, null]),
+      ]),
+    );
+  };
   const filtered = useMemo(
     () =>
       queryItems.filter((item) =>
@@ -617,6 +676,19 @@ function CompendiumBrowser({
     });
   };
 
+  const listToggle = (className: string) => (
+    <div className={`hidden lg:block print:hidden ${className}`}>
+      <Button size="sm" aria-pressed={listCollapsed} onClick={toggleList}>
+        {listCollapsed ? (
+          <PanelLeftOpen size={16} aria-hidden="true" />
+        ) : (
+          <PanelLeftClose size={16} aria-hidden="true" />
+        )}
+        {t(listCollapsed ? 'compendium.showList' : 'compendium.hideList')}
+      </Button>
+    </div>
+  );
+
   return (
     <div className="flex h-full flex-col">
       <div className="border-b border-ink-700 px-4 py-3">
@@ -625,28 +697,38 @@ function CompendiumBrowser({
         ) : (
           <h1 className="page-title">{categoryTitle}</h1>
         )}
-        <p className="mt-1 text-xs text-ink-400">
-          {t('compendium.revision', { version: packageInfo.version })}
-        </p>
         <ContentStatus />
         <nav
           ref={categoryNavRef}
-          className="mt-3 flex gap-2 overflow-x-auto p-1 md:flex-wrap"
+          className="mt-3 flex gap-2 overflow-x-auto p-1 md:flex-wrap print:hidden"
           aria-label={t('compendium.categoriesNav')}
         >
-          {categories.map((cat) => (
-            <Link
-              key={cat.id}
-              to={`/compendium/${cat.id}`}
-              className={toggleChipClass(
-                cat.id === categoryId,
-                'shrink-0 whitespace-nowrap',
-              )}
-              aria-current={cat.id === categoryId ? 'page' : undefined}
-            >
-              {categoryLabel(cat, t)}
-            </Link>
-          ))}
+          {categories
+            .filter((cat) => firearms || cat.id !== 'firearms' || cat.id === categoryId)
+            .map((cat) => (
+              <Link
+                key={cat.id}
+                to={`/compendium/${cat.id}`}
+                className={toggleChipClass(
+                  cat.id === categoryId,
+                  showAll || cat.id === categoryId || MAIN_CATEGORIES.has(cat.id)
+                    ? 'shrink-0 whitespace-nowrap'
+                    : 'shrink-0 whitespace-nowrap md:hidden',
+                )}
+                aria-current={cat.id === categoryId ? 'page' : undefined}
+              >
+                {categoryLabel(cat, t)}
+              </Link>
+            ))}
+          <Button
+            size="sm"
+            variant="ghost"
+            className="hidden shrink-0 md:inline-flex"
+            aria-expanded={showAll}
+            onClick={() => setShowAll((value) => !value)}
+          >
+            {t(showAll ? 'compendium.fewerCategories' : 'compendium.moreCategories')}
+          </Button>
         </nav>
         {!selectedId && (
           <Link
@@ -688,8 +770,8 @@ function CompendiumBrowser({
           className={[
             fullCatalog
               ? 'flex min-h-0 w-full flex-col'
-              : 'flex min-h-0 w-full flex-col border-r border-ink-700 md:sticky md:top-0 md:h-dvh md:w-80 md:self-start lg:w-96',
-            listHidden ? 'hidden' : selectedId ? 'hidden md:flex' : 'flex',
+              : 'flex min-h-0 w-full flex-col border-r border-ink-700 lg:sticky lg:top-0 lg:h-dvh lg:w-80 lg:self-start xl:w-96',
+            listHidden ? 'hidden' : selectedId ? 'hidden lg:flex print:hidden' : 'flex',
           ].join(' ')}
         >
           <div className="border-b border-ink-700 p-3">
@@ -828,6 +910,23 @@ function CompendiumBrowser({
             {!entrySnapshot && status === 'ready' && sorted.length === 0 && (
               <li className="flex flex-col items-start gap-3 p-4 text-sm text-ink-400">
                 <p>{t('compendium.noMatches')}</p>
+                {suggestions.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span>{t('compendium.didYouMean')}</span>
+                    {suggestions.map((name) => (
+                      <Button key={name} size="sm" onClick={() => search(name)}>
+                        {name}
+                      </Button>
+                    ))}
+                  </div>
+                )}
+                {(query ||
+                  Object.values(selectedFilters).some((list) => list.length)) && (
+                  <Button size="sm" onClick={clearSearch}>
+                    <RotateCcw size={16} aria-hidden="true" />{' '}
+                    {t('compendium.clearSearchAndFilters')}
+                  </Button>
+                )}
                 {categoryId === 'firearms' &&
                   !items.some(
                     (item) => isFumbleHomebrew(item) && fumbleVisible(item.id),
@@ -945,7 +1044,7 @@ function CompendiumBrowser({
         <section
           className={[
             'min-w-0 flex-1 p-5',
-            fullCatalog ? 'hidden' : selectedId ? 'block' : 'hidden md:block',
+            fullCatalog ? 'hidden' : selectedId ? 'block' : 'hidden lg:block',
           ].join(' ')}
         >
           <Link
@@ -953,27 +1052,11 @@ function CompendiumBrowser({
               pathname: `/compendium/${categoryId}`,
               search: currentSearch().toString(),
             }}
-            className={browseAll ? 'back-link mb-4' : 'back-link md:hidden'}
+            className={browseAll ? 'back-link mb-4' : 'back-link lg:hidden'}
           >
             <ArrowLeft size={16} aria-hidden="true" /> {t('compendium.back')}
           </Link>
-          {selected && (
-            <div className="mb-3 hidden md:flex">
-              <Button
-                variant="ghost"
-                size="sm"
-                aria-pressed={listCollapsed}
-                onClick={toggleList}
-              >
-                {listCollapsed ? (
-                  <PanelLeftOpen size={16} aria-hidden="true" />
-                ) : (
-                  <PanelLeftClose size={16} aria-hidden="true" />
-                )}
-                {t(listCollapsed ? 'compendium.showList' : 'compendium.hideList')}
-              </Button>
-            </div>
-          )}
+          {selected && isPartial(selected) && listToggle('mb-3')}
 
           {selected && !isPartial(selected) ? (
             <PrivateArtwork.Provider value={Boolean(privateEntry)}>
@@ -1053,7 +1136,8 @@ function CompendiumBrowser({
                   ),
                 }}
               >
-                <div className="mb-4 flex flex-wrap justify-end gap-2">
+                <div className="action-row mb-4 justify-end">
+                  {listToggle('mr-auto')}
                   <Link
                     to={`/print/${categoryId}/${selected.id}${selectedSubclassId ? `/${selectedSubclassId}` : ''}`}
                     className={buttonClass({ size: 'sm' })}
@@ -1118,7 +1202,7 @@ function CompendiumBrowser({
                     setNoteEditing(editing ? selected.id : null)
                   }
                 />
-                <DetailContents key={selected.id}>
+                <DetailContents key={`${selected.id}-contents`}>
                   {isFumbleHomebrew(selected) ? (
                     <FumbleDetail item={selected} />
                   ) : isHomebrew(selected) && selected._manual ? (
@@ -1129,14 +1213,20 @@ function CompendiumBrowser({
                 </DetailContents>
 
                 {categoryId === 'bestiary' && !isHomebrew(selected) && (
-                  <div className="mt-4 flex flex-wrap gap-4 text-sm text-arcane-300">
+                  <div className="action-row mt-4">
+                    <BestiaryInitiativeAction
+                      key={selected.id}
+                      monster={selected as MonsterEntry}
+                      onAdded={() => navigate('/dm/initiative')}
+                    />
                     <Link
                       to={{
                         pathname: '/dm/encounter',
                         search: new URLSearchParams({ monster: selected.id }).toString(),
                       }}
-                      className="underline"
+                      className={buttonClass({ size: 'sm' })}
                     >
+                      <Swords size={16} aria-hidden="true" />{' '}
                       {t('encounter.openForMonster')}
                     </Link>
                     <Link
@@ -1144,29 +1234,26 @@ function CompendiumBrowser({
                         pathname: '/dm/monster-builder',
                         search: new URLSearchParams({ from: selected.id }).toString(),
                       }}
-                      className="underline"
+                      className={buttonClass({ size: 'sm' })}
                     >
+                      <Wand2 size={16} aria-hidden="true" />{' '}
                       {t('compendium.useInBuilder')}
                     </Link>
-                    <BestiaryInitiativeAction
-                      key={selected.id}
-                      monster={selected as MonsterEntry}
-                      onAdded={() => navigate('/dm/initiative')}
-                    />
                   </div>
                 )}
 
                 {categoryId === 'bestiary' &&
                   isHomebrew(selected) &&
                   !selected._manual && (
-                    <div className="mt-4 text-sm text-arcane-300">
+                    <div className="action-row mt-4">
                       <Link
                         to={{
                           pathname: '/dm/monster-builder',
                           search: new URLSearchParams({ from: selected.id }).toString(),
                         }}
-                        className="underline"
+                        className={buttonClass({ size: 'sm' })}
                       >
+                        <Pencil size={16} aria-hidden="true" />{' '}
                         {t('compendium.editInBuilder')}
                       </Link>
                     </div>
@@ -1174,11 +1261,11 @@ function CompendiumBrowser({
 
                 {selected.lore && selected.lore.length > 0 && (
                   <section className="mt-6 flex flex-col gap-3 border-t border-ink-800 pt-4">
-                    <h3 className="font-display text-lg font-bold text-ember-400">
+                    <h2 className="font-display text-lg font-bold text-ember-400">
                       {t('compendium.lore')}
-                    </h3>
+                    </h2>
                     <div className="flex flex-col gap-3">
-                      <EntryRenderer entries={selected.lore} />
+                      <EntryRenderer entries={selected.lore} headingLevel={3} />
                     </div>
                   </section>
                 )}
@@ -1241,7 +1328,7 @@ function CompendiumBrowser({
                   )}
 
                 {ADD_TO_CHARACTER.has(categoryId) && (
-                  <div className="mt-6 flex flex-col gap-3 border-t border-ink-800 pt-4 empty:hidden">
+                  <div className="action-row mt-6 border-t border-ink-800 pt-4 empty:hidden">
                     {categoryId === 'spells' && (
                       <AddToSpellbook
                         key={`spellbook-${selected.id}`}

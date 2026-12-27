@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { followStoredChanges, fumbleStorage } from '@/features/storage/safeStorage';
+import { mergeStored, protectedStorage } from '@/features/storage/keptData';
+import { followStoredChanges } from '@/features/storage/safeStorage';
 import {
   copyFaction,
   createFaction,
@@ -155,14 +156,13 @@ export const useFactionsStore = create<FactionsState>()(
     {
       name: FACTIONS_KEY,
       version: FACTIONS_VERSION,
-      storage: fumbleStorage,
+      storage: protectedStorage(FACTIONS_VERSION),
       partialize: ({ factions, relations, activeId }) => ({
         factions,
         relations,
         activeId,
       }),
-      merge: (persisted, current) =>
-        isFactionsData(persisted) ? { ...current, ...persisted } : current,
+      merge: mergeStored(FACTIONS_KEY, isFactionsData),
     },
   ),
 );

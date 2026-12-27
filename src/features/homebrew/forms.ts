@@ -1377,6 +1377,14 @@ export function formData(form: HomebrewForm, locale: Locale, base: Locale): Form
   return featData(form, locale, base);
 }
 
+export function hasFormTexts(form: unknown, locale: Locale): boolean {
+  if (Array.isArray(form)) return form.some((item) => hasFormTexts(item, locale));
+  if (form === null || typeof form !== 'object') return false;
+  const own = (form as Record<string, unknown>)[locale];
+  if (typeof own === 'string' && own.trim()) return true;
+  return Object.values(form).some((item) => hasFormTexts(item, locale));
+}
+
 export function formEntryParts(form: HomebrewForm, base: Locale, id: string) {
   const data = { ...formData(form, base, base), id };
   return {

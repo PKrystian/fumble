@@ -202,4 +202,19 @@ describe('dice roller interactions', () => {
     );
     expect(await screen.findByRole('alert')).toHaveTextContent('dice.copyFailed');
   });
+
+  it('says that rerolls and exploding dice are not supported', () => {
+    page();
+    selectMode('expression');
+    const field = input('dice.orTypeExpression');
+    for (const value of ['1k6r1', '10k6!', '2d6r<3', '4d6ro1']) {
+      fireEvent.change(field, { target: { value } });
+      expect(screen.getByText('dice.errors.unsupported')).toBeInTheDocument();
+    }
+    fireEvent.change(field, { target: { value: 'k%' } });
+    expect(screen.queryByText(/dice\.errors/)).toBeNull();
+    expect(button('dice.roll')).toBeEnabled();
+    fireEvent.change(field, { target: { value: 'k%x' } });
+    expect(screen.getByText('dice.errors.character')).toBeInTheDocument();
+  });
 });

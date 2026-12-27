@@ -59,13 +59,3 @@ export function rollText(
     mode: t('initiative.modes.' + roll.mode),
   });
 }
-
-export function characterInitiativeMode(character: {
-  conditionIds: readonly string[];
-  features: readonly { name: string; notes: string }[];
-}): InitiativeMode {
-  return character.conditionIds.includes('invisible') ||
-    character.features.some((feature) => grantsInitiativeAdvantage(feature.notes))
-    ? 'advantage'
-    : 'normal';
-}

@@ -8,7 +8,7 @@
         "type": "entries",
         "name": "Żądania Nessus",
         "entries": [
-          "Na początku każdej swojej tury ten stwór może wybrać jednego widocznego przez siebie sojusznika w promieniu 30 stóp. Wybrany sojusznik traci 10 punktów wytrzymałości, a ten stwór odzyskuje tyle samo punktów wytrzymałości. Jeśli stwór ma stan {@condition incapacitated}, nie dokonuje wyboru; zamiast tego wybranym sojusznikiem jest najbliższy sojusznik w promieniu 30 stóp."
+          "Na początku każdej swojej tury to stworzenie może wybrać jednego widocznego przez siebie sojusznika w promieniu 30 stóp. Wybrany sojusznik traci 10 punktów wytrzymałości, a to stworzenie odzyskuje tyle samo punktów wytrzymałości. Jeśli stworzenie ma stan {@condition incapacitated||Bezradny}, nie dokonuje wyboru; zamiast tego wybranym sojusznikiem jest najbliższy sojusznik w promieniu 30 stóp."
         ]
       }
     ],
@@ -22,7 +22,7 @@
         "name": "Spojrzenie Skażenia {@recharge}",
         "type": "entries",
         "entries": [
-          "Kultysta obiera za cel jednego widocznego przez siebie stwora w promieniu 30 stóp. Cel musi zdać rzut obronny na Kondycję ({@dc 15}) albo otrzymać 16 ({@damage 3d10}) obrażeń nekrotycznych i otrzymać stan {@condition poisoned} na 1 minutę. Cel ze stanem {@condition poisoned} może powtórzyć rzut obronny na koniec każdej swojej tury, kończąc ten efekt na sobie przy sukcesie."
+          "Kultysta obiera za cel jedno widoczne przez siebie stworzenie w promieniu 30 stóp. Cel musi zdać rzut obronny na Kondycję ({@dc 15}) albo otrzymać 16 ({@damage 3d10}) obrażeń nekrotycznych i otrzymać stan {@condition poisoned||Zatruty} na 1 minutę. Cel ze stanem {@condition poisoned||Zatruty} może powtórzyć rzut obronny na koniec każdej swojej tury, kończąc ten efekt na sobie przy sukcesie."
         ]
       }
     ],
@@ -38,7 +38,7 @@
         "type": "entries",
         "name": "Ścieżka Baalzebula",
         "entries": [
-          "Jako akcję dodatkową w swojej turze, ten stwór może wybrać jednego widocznego przez siebie sojusznika w promieniu 30 stóp. Do początku następnej tury tego stwora, zyskuje on przewagę na wszystkich testach cechy i rzutach ataku, podczas gdy wybrany sojusznik ma utrudnienie na wszystkich testach cechy, rzutach ataku i rzutach obronnych."
+          "Jako akcję dodatkową w swojej turze, to stworzenie może wybrać jednego widocznego przez siebie sojusznika w promieniu 30 stóp. Do początku następnej tury tego stworzenia, zyskuje ono przewagę na wszystkich testach cechy i rzutach ataku, podczas gdy wybrany sojusznik ma utrudnienie na wszystkich testach cechy, rzutach ataku i rzutach obronnych."
         ]
       }
     ],
@@ -56,21 +56,21 @@
             "type": "entries",
             "name": "Labiryntowa Pamięć",
             "entries": [
-              "Ten stwór potrafi doskonale odtworzyć z pamięci każdą przebytą trasę."
+              "To stworzenie potrafi doskonale odtworzyć z pamięci każdą przebytą trasę."
             ]
           },
           {
             "type": "entries",
             "name": "Nieomylny Tropiciel",
             "entries": [
-              "Jako akcję dodatkową, ten stwór magicznie tworzy psychiczną więź z jednym widocznym przez siebie stworem. Przez następną godzinę, jako akcję dodatkową ten stwór poznaje aktualną odległość i kierunek do celu, jeśli znajduje się na tym samym planie istnienia. Więź kończy się, jeśli ten stwór ma stan {@condition incapacitated} lub użyje tej zdolności na innym celu."
+              "Jako akcję dodatkową, to stworzenie magicznie tworzy psychiczną więź z jednym widocznym przez siebie stworzeniem. Przez następną godzinę, jako akcję dodatkową to stworzenie poznaje aktualną odległość i kierunek do celu, jeśli znajduje się na tym samym planie istnienia. Więź kończy się, jeśli to stworzenie ma stan {@condition incapacitated||Bezradny} lub użyje tej zdolności na innym celu."
             ]
           },
           {
             "type": "entries",
             "name": "Podburzenie Łowców (Odnawia się po Krótkim lub Długim Odpoczynku)",
             "entries": [
-              "Jako akcję, ten stwór pozwala każdemu sojusznikowi w promieniu 30 stóp od siebie, który posiada cechę Nieomylny Tropiciel, wykonać jeden atak bronią jako reakcję przeciwko celowi Nieomylnego Tropiciela tego sojusznika."
+              "Jako akcję, to stworzenie pozwala każdemu sojusznikowi w promieniu 30 stóp od siebie, który posiada cechę Nieomylny Tropiciel, wykonać jeden atak bronią jako reakcję przeciwko celowi Nieomylnego Tropiciela tego sojusznika."
             ]
           }
         ]
@@ -86,7 +86,7 @@
         "type": "entries",
         "name": "Kultyści Belzenloka",
         "entries": [
-          "Kabaliści są jednolicie fanatyczni, doprowadzeni do zapamiętania bólem, chciwością i osobliwą mocą swojej magii szaleństwa. Od początku istnienia Kabały, rzucający zaklęcia znani jako dementyści manipulowali samą materią koszmarów, przekształcając rzeczywistość i tworząc przedmioty oraz stwory z równoległej krainy \"przestrzeni szaleństwa\". Choć stulecia trudów znacznie ją zmieniły, magia szaleństwa pozostaje potężnym atutem Kabały, a kabaliści cenią biegłość w takiej magii ponad wszystko poza łaską Belzenloka."
+          "Kabaliści są jednolicie fanatyczni, doprowadzeni do zapamiętania bólem, chciwością i osobliwą mocą swojej magii szaleństwa. Od początku istnienia Kabały, rzucający zaklęcia znani jako dementyści manipulowali samą materią koszmarów, przekształcając rzeczywistość i tworząc przedmioty oraz stworzenia z równoległej krainy \"przestrzeni szaleństwa\". Choć stulecia trudów znacznie ją zmieniły, magia szaleństwa pozostaje potężnym atutem Kabały, a kabaliści cenią biegłość w takiej magii ponad wszystko poza łaską Belzenloka."
         ]
       },
       {
@@ -116,14 +116,14 @@
         "type": "entries",
         "name": "Demoniczny Wigor (1/dzień)",
         "entries": [
-          "Jako akcję dodatkową, lub jako reakcję, gdy ten stwór miałby spaść do 0 punktów wytrzymałości, odzyskuje on 1 punkt wytrzymałości i zyskuje tymczasowe punkty wytrzymałości równe swojemu modyfikatorowi Kondycji plus maksymalnej liczbie swoich Kości Wytrzymałości."
+          "Jako akcję dodatkową, lub jako reakcję, gdy to stworzenie miałoby spaść do 0 punktów wytrzymałości, odzyskuje ono 1 punkt wytrzymałości i zyskuje tymczasowe punkty wytrzymałości równe swojemu modyfikatorowi Kondycji plus maksymalnej liczbie swoich Kości Wytrzymałości."
         ]
       },
       {
         "type": "entries",
         "name": "Nieświęte Powiązanie",
         "entries": [
-          "Jako reakcję, gdy sojusznik tego stwora w promieniu 30 stóp od niego umiera, ten stwór odzyskuje punkty wytrzymałości równe dwukrotności modyfikatora Kondycji zmarłego stwora."
+          "Jako reakcję, gdy sojusznik tego stworzenia w promieniu 30 stóp od niego umiera, to stworzenie odzyskuje punkty wytrzymałości równe dwukrotności modyfikatora Kondycji zmarłego stworzenia."
         ]
       }
     ],
@@ -137,7 +137,7 @@
         "type": "entries",
         "name": "Uścisk Borema (1/dzień)",
         "entries": [
-          "Kultysta dotyka jednego stwora w promieniu 5 stóp od siebie. Cel musi zdać rzut obronny na Zręczność ({@dc 15}) albo zostanie pokryty lepkim, parującym błotem. Podczas gdy jest tak pokryty, prędkość celu zostaje zmniejszona o połowę, nie może wykonywać reakcji i otrzymuje 10 ({@damage 3d6}) obrażeń od ognia na początku każdej swojej tury. Efekt trwa 1 minutę, dopóki kultysta nie otrzyma stanu {@condition incapacitated} lub nie umrze, albo dopóki cel nie zostanie zanurzony w wodzie."
+          "Kultysta dotyka jednego stworzenia w promieniu 5 stóp od siebie. Cel musi zdać rzut obronny na Zręczność ({@dc 15}) albo zostanie pokryty lepkim, parującym błotem. Podczas gdy jest tak pokryty, prędkość celu zostaje zmniejszona o połowę, nie może wykonywać reakcji i otrzymuje 10 ({@damage 3d6}) obrażeń od ognia na początku każdej swojej tury. Efekt trwa 1 minutę, dopóki kultysta nie otrzyma stanu {@condition incapacitated||Bezradny} lub nie umrze, albo dopóki cel nie zostanie zanurzony w wodzie."
         ]
       }
     ],
@@ -155,7 +155,7 @@
             "type": "entries",
             "name": "Dwa Umysły Chaosu",
             "entries": [
-              "Ten stwór ma przewagę na wszystkich rzutach obronnych na Inteligencję, Mądrości i Charyzmy."
+              "To stworzenie ma przewagę na wszystkich rzutach obronnych na Inteligencję, Mądrości i Charyzmy."
             ]
           }
         ]
@@ -167,21 +167,21 @@
   "cult-of-dispater": {
     "name": "Kult Dispatera",
     "entries": [
-      "Dispater handluje sekretami, oferując je w zamian za duszę stwora. Jego kulty zwykle wymieniają sekrety z diabłami w zamian za inne informacje. Często wysnuwają spiski mające na celu obalenie i zastąpienie rządów lub zakonów religijnych.",
-      "Zbuntowani {@creature mind flayer||pożeracze umysłów} czasem zawierają pakty z Dispaterem w poszukiwaniu sekretów potrzebnych, by na zawsze uciec spod dominacji {@creature Elder Brain|vgm}.",
+      "Dispater handluje sekretami, oferując je w zamian za duszę stworzenia. Jego kulty zwykle wymieniają sekrety z diabłami w zamian za inne informacje. Często wysnuwają spiski mające na celu obalenie i zastąpienie rządów lub zakonów religijnych.",
+      "Zbuntowani {@creature mind flayer||pożeracze umysłów} czasem zawierają pakty z Dispaterem w poszukiwaniu sekretów potrzebnych, by na zawsze uciec spod dominacji {@creature Elder Brain|vgm|Starszy Mózg}.",
       "Kultyści mogą zyskać cechę Piekielny Intuicja. Przywódcy kultu mogą też posiadać cechę Frustrująca Ucieczka.",
       {
         "type": "entries",
         "name": "Piekielny Intuicja (Odnawia się po Krótkim lub Długim Odpoczynku)",
         "entries": [
-          "Jako akcję dodatkową, ten stwór zyskuje przewagę na wszystkich testach cechy i rzutach ataku wykonywanych do końca obecnej tury."
+          "Jako akcję dodatkową, to stworzenie zyskuje przewagę na wszystkich testach cechy i rzutach ataku wykonywanych do końca obecnej tury."
         ]
       },
       {
         "type": "entries",
         "name": "Frustrująca Ucieczka (1/dzień)",
         "entries": [
-          "Jako reakcję, gdy ten stwór otrzymuje obrażenia, redukuje te obrażenia do 0 i teleportuje się na odległość do 60 stóp do widocznej przez siebie wolnej przestrzeni."
+          "Jako reakcję, gdy to stworzenie otrzymuje obrażenia, redukuje te obrażenia do 0 i teleportuje się na odległość do 60 stóp do widocznej przez siebie wolnej przestrzeni."
         ]
       }
     ],
@@ -197,14 +197,14 @@
         "type": "entries",
         "name": "Piekielna Lojalność",
         "entries": [
-          "Ten stwór ma przewagę na rzutach obronnych, dopóki widzi stwora w promieniu 30 stóp od siebie posiadającego cechę Lojalność Poza Śmierć."
+          "To stworzenie ma przewagę na rzutach obronnych, dopóki widzi stworzenie w promieniu 30 stóp od siebie posiadającego cechę Lojalność Poza Śmierć."
         ]
       },
       {
         "type": "entries",
         "name": "Lojalność Poza Śmierć (Odnawia się po Krótkim lub Długim Odpoczynku)",
         "entries": [
-          "Jako reakcję, gdy widoczny przez tego stwora sojusznik zostaje zredukowany do 0 punktów wytrzymałości, ten sojusznik zamiast tego zostaje zredukowany do 1 punktu wytrzymałości i zyskuje tymczasowe punkty wytrzymałości równe wartości Charyzmy tego stwora plus połowa liczby jego Kości Wytrzymałości."
+          "Jako reakcję, gdy widoczny przez to stworzenie sojusznik zostaje zredukowany do 0 punktów wytrzymałości, ten sojusznik zamiast tego zostaje zredukowany do 1 punktu wytrzymałości i zyskuje tymczasowe punkty wytrzymałości równe wartości Charyzmy tego stworzenia plus połowa liczby jego Kości Wytrzymałości."
         ]
       }
     ],
@@ -219,8 +219,8 @@
         "type": "entries",
         "name": "Oko Kłamcy",
         "entries": [
-          "Ten stwór ma przewagę na testach Mądrości ({@skill Insight} lub {@skill Perception}).",
-          "Jako akcję dodatkową, stwór wykrywa lokalizację wszystkich iluzji i ukrytych stworów w promieniu 15 stóp od siebie."
+          "To stworzenie ma przewagę na testach Mądrości ({@skill Insight} lub {@skill Perception}).",
+          "Jako akcję dodatkową, stworzenie wykrywa lokalizację wszystkich iluzji i ukrytych stworzeń w promieniu 15 stóp od siebie."
         ]
       }
     ],
@@ -238,14 +238,14 @@
             "name": "Miażdżące Uderzenie (Odnawia się po Krótkim lub Długim Odpoczynku)",
             "type": "entries",
             "entries": [
-              "Jako akcję dodatkową, stwór zyskuje premię do rzutu na obrażenia swojego następnego trafiającego ataku bronią wręcz w ciągu najbliższej minuty. Premia jest równa jego modyfikatorowi Siły (minimum +1)."
+              "Jako akcję dodatkową, stworzenie zyskuje premię do rzutu na obrażenia swojego następnego trafiającego ataku bronią wręcz w ciągu najbliższej minuty. Premia jest równa jego modyfikatorowi Siły (minimum +1)."
             ]
           },
           {
             "name": "Niezłomna Siła {@recharge 5}",
             "type": "entries",
             "entries": [
-              "Jako reakcję, gdy ten stwór otrzymuje obrażenia, może rzucić {@dice d10} i odjąć wyrzucony wynik od obrażeń."
+              "Jako reakcję, gdy to stworzenie otrzymuje obrażenia, może rzucić {@dice d10} i odjąć wyrzucony wynik od obrażeń."
             ]
           }
         ]
@@ -270,14 +270,14 @@
         "type": "entries",
         "name": "Miażdżące Uderzenie (Odnawia się po Krótkim lub Długim Odpoczynku)",
         "entries": [
-          "Jako akcję dodatkową, stwór zyskuje premię do rzutu na obrażenia swojego następnego trafiającego ataku bronią wręcz w ciągu najbliższej minuty. Premia jest równa jego modyfikatorowi Siły (minimum +1)."
+          "Jako akcję dodatkową, stworzenie zyskuje premię do rzutu na obrażenia swojego następnego trafiającego ataku bronią wręcz w ciągu najbliższej minuty. Premia jest równa jego modyfikatorowi Siły (minimum +1)."
         ]
       },
       {
         "type": "entries",
         "name": "Niezłomna Siła {@recharge 5}",
         "entries": [
-          "Jako reakcję, gdy ten stwór otrzymuje obrażenia, może rzucić {@dice d10} i odjąć wyrzucony wynik od obrażeń."
+          "Jako reakcję, gdy to stworzenie otrzymuje obrażenia, może rzucić {@dice d10} i odjąć wyrzucony wynik od obrażeń."
         ]
       }
     ],
@@ -300,14 +300,14 @@
         "type": "entries",
         "name": "Krok w Cienie (Odnawia się po Krótkim lub Długim Odpoczynku)",
         "entries": [
-          "Jako akcję, ten stwór, wraz ze wszystkim, co nosi i niesie, magicznie otrzymuje stan {@condition invisible} do końca swojej następnej tury."
+          "Jako akcję, to stworzenie, wraz ze wszystkim, co nosi i niesie, magicznie otrzymuje stan {@condition invisible||Niewidzialny} do końca swojej następnej tury."
         ]
       },
       {
         "type": "entries",
         "name": "Piekielny Herszt",
         "entries": [
-          "Jako reakcję, gdy ten stwór zostaje trafiony atakiem, może wybrać jednego widocznego przez siebie sojusznika w promieniu 5 stóp i sprawić, że ten atak trafi zamiast tego jego."
+          "Jako reakcję, gdy to stworzenie zostaje trafione atakiem, może wybrać jednego widocznego przez siebie sojusznika w promieniu 5 stóp i sprawić, że ten atak trafi zamiast tego jego."
         ]
       }
     ],
@@ -325,14 +325,14 @@
             "name": "Radość z Bólu",
             "type": "entries",
             "entries": [
-              "Ilekroć ten stwór otrzyma trafienie krytyczne, może wykonać jeden atak bronią wręcz jako reakcję."
+              "Ilekroć to stworzenie otrzyma trafienie krytyczne, może wykonać jeden atak bronią wręcz jako reakcję."
             ]
           },
           {
             "name": "Mistrz Przyjemności",
             "type": "entries",
             "entries": [
-              "Jako reakcję, gdy ten stwór otrzymuje obrażenia, może magicznie udzielić 5 tymczasowych punktów wytrzymałości sobie i do trzem sojusznikom w promieniu 30 stóp od siebie."
+              "Jako reakcję, gdy to stworzenie otrzymuje obrażenia, może magicznie udzielić 5 tymczasowych punktów wytrzymałości sobie i do trzem sojusznikom w promieniu 30 stóp od siebie."
             ]
           }
         ]
@@ -348,7 +348,7 @@
         "name": "Obecność Haaska (1/dzień)",
         "type": "entries",
         "entries": [
-          "Kultysta przemienia się w Drobną, ślimakopodobną istotę i teleportuje się na ramię widocznego przez siebie humanoidalną istotę w promieniu 30 stóp. Docelowa humanoidalna istota musi zdać rzut obronny na Charyzmę ({@dc 15}) albo otrzyma od kultysty stan {@condition charmed}. Podczas gdy cel jest {@condition charmed}, kultysta ma nad nim kontrolę w jego następnej turze. Na koniec tej tury kultysta teleportuje się do widocznej przez siebie wolnej przestrzeni w promieniu 30 stóp i powraca do swojej normalnej formy. Kultysta nie może zostać bezpośrednim celem żadnego ataku ani innego efektu, będąc w formie ślimakopodobnej, ale podlega normalnie obszarom działania efektów."
+          "Kultysta przemienia się w Malutką, ślimakopodobną istotę i teleportuje się na ramię widocznego przez siebie humanoida w promieniu 30 stóp. Docelowa humanoidalna istota musi zdać rzut obronny na Charyzmę ({@dc 15}) albo otrzyma od kultysty stan {@condition charmed||Oczarowany}. Podczas gdy cel jest {@condition charmed||Oczarowany}, kultysta ma nad nim kontrolę w jego następnej turze. Na koniec tej tury kultysta teleportuje się do widocznej przez siebie wolnej przestrzeni w promieniu 30 stóp i powraca do swojej normalnej formy. Kultysta nie może zostać bezpośrednim celem żadnego ataku ani innego efektu, będąc w formie ślimakopodobnej, ale podlega normalnie obszarom działania efektów."
         ]
       }
     ],
@@ -366,15 +366,15 @@
             "type": "entries",
             "name": "Płynny Ruch",
             "entries": [
-              "Jako akcję, ten stwór może przemieścić się o maksymalnie 20 stóp przez przestrzenie o średnicy nie większej niż cal. Musi zakończyć ten ruch w przestrzeni, która pomieści go w pełnym rozmiarze. W przeciwnym razie otrzymuje 5 obrażeń od mocy i wraca do przestrzeni, w której rozpoczął ten ruch."
+              "Jako akcję, to stworzenie może przemieścić się o maksymalnie 20 stóp przez przestrzenie o średnicy nie większej niż cal. Musi zakończyć ten ruch w przestrzeni, która pomieści je w pełnym rozmiarze. W przeciwnym razie otrzymuje 5 obrażeń od mocy i wraca do przestrzeni, w której rozpoczął ten ruch."
             ]
           },
           {
             "type": "entries",
             "name": "Śluzowate Organy",
             "entries": [
-              "Ten stwór ma odporność na obrażenia obuchowe, kłute i sieczne od niemagicznych ataków.",
-              "Ilekroć ten stwór otrzyma trafienie krytyczne lub zostanie zredukowany do 0 punktów wytrzymałości, tryska kwasem; każdy stwór w promieniu 5 stóp od niego otrzymuje obrażenia od kwasu równe liczbie jego Kości Wytrzymałości."
+              "To stworzenie ma odporność na obrażenia obuchowe, kłute i sieczne od niemagicznych ataków.",
+              "Ilekroć to stworzenie otrzyma trafienie krytyczne lub zostanie zredukowane do 0 punktów wytrzymałości, tryska kwasem; każde stworzenie w promieniu 5 stóp od niego otrzymuje obrażenia od kwasu równe liczbie jego Kości Wytrzymałości."
             ]
           }
         ]
@@ -393,7 +393,7 @@
         "type": "entries",
         "name": "Ścieżka Levistusa",
         "entries": [
-          "Ten stwór magicznie teleportuje się do lokalizacji wybranej przez Levistusa w promieniu 1 mili od swojej pozycji. Użycie tej zdolności przywraca też wszystkie punkty wytrzymałości stwora. Tę zdolność można przywołać jako akcję lub gdy stwór miałby umrzeć. Gdy stwór jej użyje, nie może użyć jej ponownie."
+          "To stworzenie magicznie teleportuje się do lokalizacji wybranej przez Levistusa w promieniu 1 mili od swojej pozycji. Użycie tej zdolności przywraca też wszystkie punkty wytrzymałości stworzenia. Tę zdolność można przywołać jako akcję lub gdy stworzenie miałoby umrzeć. Gdy stworzenie jej użyje, nie może użyć jej ponownie."
         ]
       }
     ],
@@ -410,14 +410,14 @@
         "type": "entries",
         "name": "Chwytające Dłonie (Odnawia się po Krótkim lub Długim Odpoczynku)",
         "entries": [
-          "Jako akcję dodatkową, ten stwór wykonuje test Zręczności (Zwinne dłonie), przeciwstawiony testowi Mądrości (Intuicja) widocznego przez siebie stwora w promieniu 15 stóp. Jeśli ten stwór zwycięży, jeden wybrany, trzymany w dłoni przedmiot widoczny na celu magicznie teleportuje się do jego otwartej dłoni. Przedmiot nie może być tym, który cel akurat trzyma, i musi ważyć nie więcej niż 10 funtów."
+          "Jako akcję dodatkową, to stworzenie wykonuje test Zręczności (Zwinne dłonie), przeciwstawiony testowi Mądrości (Intuicja) widocznego przez siebie stworzenia w promieniu 15 stóp. Jeśli to stworzenie zwycięży, jeden wybrany, trzymany w dłoni przedmiot widoczny na celu magicznie teleportuje się do jego otwartej dłoni. Przedmiot nie może być tym, który cel akurat trzyma, i musi ważyć nie więcej niż 10 funtów."
         ]
       },
       {
         "type": "entries",
         "name": "Obietnica Bogactwa (Odnawia się po Krótkim lub Długim Odpoczynku)",
         "entries": [
-          "Jako akcję dodatkową, ten stwór wybiera jednego widocznego przez siebie stwora. Do pięciu wybranych przez niego sojuszników zostaje przekonanych, że cel niesie wielkie bogactwo. Do końca następnej tury tego stwora, ci sojusznicy zyskują przewagę na wszystkich rzutach ataku przeciwko celowi."
+          "Jako akcję dodatkową, to stworzenie wybiera jedno widoczne przez siebie stworzenie. Do pięciu wybranych przez niego sojuszników zostaje przekonanych, że cel niesie wielkie bogactwo. Do końca następnej tury tego stworzenia, ci sojusznicy zyskują przewagę na wszystkich rzutach ataku przeciwko celowi."
         ]
       }
     ],
@@ -433,14 +433,14 @@
         "type": "entries",
         "name": "Tarcza Zaklęć",
         "entries": [
-          "Ten stwór zyskuje przewagę na rzutach obronnych przeciwko zaklęciom. Jeśli zda taki rzut obronny, zyskuje tymczasowe punkty wytrzymałości równe poziomowi zaklęcia."
+          "To stworzenie zyskuje przewagę na rzutach obronnych przeciwko zaklęciom. Jeśli zda taki rzut obronny, zyskuje tymczasowe punkty wytrzymałości równe poziomowi zaklęcia."
         ]
       },
       {
         "type": "entries",
         "name": "Pijawka Zaklęć",
         "entries": [
-          "Jako akcję dodatkową, ten stwór wybiera jednego widocznego przez siebie sojusznika w promieniu 30 stóp. Cel traci swoje miejsce zaklęcia najniższego poziomu, a ten stwór je zyskuje."
+          "Jako akcję dodatkową, to stworzenie wybiera jednego widocznego przez siebie sojusznika w promieniu 30 stóp. Cel traci swoje miejsce zaklęcia najniższego poziomu, a to stworzenie je zyskuje."
         ]
       }
     ],
@@ -458,14 +458,14 @@
             "type": "entries",
             "name": "Nieśmiertelna Dusza (Odnawia się po Krótkim lub Długim Odpoczynku)",
             "entries": [
-              "Jeśli ten stwór zostanie zredukowany do 0 punktów wytrzymałości, natychmiast wykonuje rzut obronny na Kondycję ({@dc 10}). Jeśli mu się powiedzie, zamiast tego zostaje zredukowany do 1 punktu wytrzymałości."
+              "Jeśli to stworzenie zostanie zredukowane do 0 punktów wytrzymałości, natychmiast wykonuje rzut obronny na Kondycję ({@dc 10}). Jeśli mu się powiedzie, zamiast tego zostaje zredukowane do 1 punktu wytrzymałości."
             ]
           },
           {
             "type": "entries",
             "name": "Aura Śmierci",
             "entries": [
-              "Ten stwór emanuje śmiertelną aurą sięgającą 30 stóp we wszystkich kierunkach od jego przestrzeni, dopóki nie ma stanu Bezradny. Aurę blokuje {@quickref Cover||3||pełna osłona}. Będąc w aurze, ten stwór i wszelkie zaprzyjaźnione Nieumarłe są odporne na stan {@condition frightened} i mają odporność na obrażenia promieniste. Wrogowie mają utrudnienie na rzutach przeciw śmierci, będąc w aurze."
+              "To stworzenie emanuje śmiertelną aurą sięgającą 30 stóp we wszystkich kierunkach od jego przestrzeni, dopóki nie ma stanu Bezradny. Aurę blokuje {@quickref Cover||3||pełna osłona}. Będąc w aurze, to stworzenie i wszelkie zaprzyjaźnione Nieumarłe są niewrażliwe na stan {@condition frightened||Przestraszony} i mają odporność na obrażenia promieniste. Wrogowie mają utrudnienie na rzutach przeciw śmierci, będąc w aurze."
             ]
           }
         ]
@@ -481,7 +481,7 @@
         "name": "Iskra Tharizduna {@recharge 6}",
         "type": "entries",
         "entries": [
-          "Jako akcję dodatkową, kultysta dotyka {@filter prostej lub wojskowej broni|items|source=phb|category=basic|type=martial weapon;simple weapon} lub naturalnej broni, jeśli taką posiada. Następny stwór trafiony dotkniętą bronią musi zdać rzut obronny na Mądrość ({@dc 15}) albo otrzyma utrudnienie na wszystkich testach cechy. Dotknięty efektem stwór może powtórzyć rzut obronny na koniec każdej minuty, kończąc ten efekt na sobie przy sukcesie."
+          "Jako akcję dodatkową, kultysta dotyka {@filter prostej lub wojskowej broni|items|source=phb|category=basic|type=martial weapon;simple weapon} lub naturalnej broni, jeśli taką posiada. Następne stworzenie trafione dotkniętą bronią musi zdać rzut obronny na Mądrość ({@dc 15}) albo otrzyma utrudnienie na wszystkich testach cechy. Dotknięte efektem stworzenie może powtórzyć rzut obronny na koniec każdej minuty, kończąc ten efekt na sobie przy sukcesie."
         ]
       }
     ],
@@ -495,7 +495,7 @@
         "name": "Promienne Płomienie (1/dzień)",
         "type": "entries",
         "entries": [
-          "Wielobarwny płomień otacza kultystę na 1 minutę, dopóki kultysta nie otrzyma stanu {@condition incapacitated} lub nie umrze, albo dopóki kultysta nie zgasi płomienia (nie wymaga to akcji). Będąc w ogniu, kultysta ma telepatię o zasięgu 30 stóp i może teleportować się jako akcję dodatkową na odległość do 30 stóp do widocznej przez siebie wolnej przestrzeni. Dodatkowo, każdy stwór, który rozpoczyna swoją turę w promieniu 5 stóp od kultysty, musi wykonać rzut obronny na Zręczność ({@dc 15}), otrzymując 16 ({@damage 3d10}) obrażeń promienistych przy nieudanym rzucie obronnym, lub połowę tych obrażeń przy udanym."
+          "Wielobarwny płomień otacza kultystę na 1 minutę, dopóki kultysta nie otrzyma stanu {@condition incapacitated||Bezradny} lub nie umrze, albo dopóki kultysta nie zgasi płomienia (nie wymaga to akcji). Będąc w ogniu, kultysta ma telepatię o zasięgu 30 stóp i może teleportować się jako akcję dodatkową na odległość do 30 stóp do widocznej przez siebie wolnej przestrzeni. Dodatkowo, każde stworzenie, które rozpoczyna swoją turę w promieniu 5 stóp od kultysty, musi wykonać rzut obronny na Zręczność ({@dc 15}), otrzymując 16 ({@damage 3d10}) obrażeń promienistych przy nieudanym rzucie obronnym, lub połowę tych obrażeń przy udanym."
         ]
       }
     ],
@@ -513,21 +513,21 @@
             "type": "entries",
             "name": "Szczękające Szczęki",
             "entries": [
-              "{@atk mw} premia do trafienia równa premii biegłości tego stwora plus jego modyfikator Siły, zasięg 5 stóp, jeden cel. {@h}{@damage 1d4} + modyfikator Siły tego stwora obrażeń kłutych."
+              "{@atk mw} premia do trafienia równa premii biegłości tego stworzenia plus jego modyfikator Siły, zasięg 5 stóp, jeden cel. {@h}{@damage 1d4} + modyfikator Siły tego stworzenia obrażeń kłutych."
             ]
           },
           {
             "type": "entries",
             "name": "Szał",
             "entries": [
-              "Gdy ten stwór zredukuje stwora do 0 punktów wytrzymałości atakiem wręcz w swojej turze, może wykorzystać akcję dodatkową, by przemieścić się o maksymalnie połowę swojej prędkości i wykonać jeden atak Szczękające Szczęki."
+              "Gdy to stworzenie zredukuje stworzenie do 0 punktów wytrzymałości atakiem wręcz w swojej turze, może wykorzystać akcję dodatkową, by przemieścić się o maksymalnie połowę swojej prędkości i wykonać jeden atak Szczękające Szczęki."
             ]
           },
           {
             "type": "entries",
             "name": "Aura Krwiożerczości",
             "entries": [
-              "Jeśli ten stwór nie ma stanu Bezradny, dowolny stwór posiadający cechę Szał może wykonać swój atak Szczękające Szczęki jako akcję dodatkową, będąc w promieniu 10 stóp od tego stwora."
+              "Jeśli to stworzenie nie ma stanu Bezradne, dowolne stworzenie posiadające cechę Szał może wykonać swój atak Szczękające Szczęki jako akcję dodatkową, będąc w promieniu 10 stóp od to stworzenia."
             ]
           }
         ]
@@ -547,14 +547,14 @@
             "type": "entries",
             "name": "Zajadły Zryw (Odnawia się po Krótkim lub Długim Odpoczynku)",
             "entries": [
-              "Gdy ten stwór trafi rzutem ataku, który nie jest trafieniem krytycznym, może zamienić to trafienie w trafienie krytyczne."
+              "Gdy to stworzenie trafi rzutem ataku, który nie jest trafieniem krytycznym, może zamienić to trafienie w trafienie krytyczne."
             ]
           },
           {
             "type": "entries",
             "name": "Piekielna Taktyka",
             "entries": [
-              "Natychmiast po rzucie na inicjatywę, ta istota może wybrać siebie i maksymalnie trzech sojuszników, których może zobaczyć, jeśli nie jest to {@condition incapacitated} .Może zamieniać między sobą wyniki inicjatywy wybranych stworzeń."
+              "Natychmiast po rzucie na inicjatywę, ta istota może wybrać siebie i maksymalnie trzech sojuszników, których może zobaczyć, jeśli nie ma stanu {@condition incapacitated||Bezradny} .Może zamieniać między sobą wyniki inicjatywy wybranych stworzeń."
             ]
           }
         ]
@@ -579,14 +579,14 @@
         "type": "entries",
         "name": "Zajadły Zryw (Odnawia się po Krótkim lub Długim Odpoczynku)",
         "entries": [
-          "Gdy ten stwór trafi atakiem, który nie jest trafieniem krytycznym, może zamienić to trafienie w trafienie krytyczne."
+          "Gdy to stworzenie trafi atakiem, który nie jest trafieniem krytycznym, może zamienić to trafienie w trafienie krytyczne."
         ]
       },
       {
         "type": "entries",
         "name": "Piekielna Taktyka",
         "entries": [
-          "To stworzenie ma bystre oko do wykorzystywania przewagi taktycznej. Natychmiast po rzucie na inicjatywę może wybrać siebie i maksymalnie trzech sojuszników, których może zobaczyć, jeśli nie jest to {@condition incapacitated}. Może zamieniać między sobą wyniki inicjatywy wybranych stworzeń."
+          "To stworzenie ma bystre oko do wykorzystywania przewagi taktycznej. Natychmiast po rzucie na inicjatywę może wybrać siebie i maksymalnie trzech sojuszników, których może zobaczyć, jeśli nie ma stanu {@condition incapacitated||Bezradny}. Może zamieniać między sobą wyniki inicjatywy wybranych stworzeń."
         ]
       }
     ],
@@ -610,7 +610,7 @@
             "type": "entries",
             "name": "Ucałowany Zarodnikiem",
             "entries": [
-              "Ten stwór jest niewrażliwy na stany {@condition charmed} i {@condition frightened}. Dodatkowo, jeśli zostanie zredukowany do 0 punktów wytrzymałości, każdy stwór w promieniu 10 stóp od niego otrzymuje obrażenia od trucizny równe liczbie jego Kości Wytrzymałości."
+              "To stworzenie jest niewrażliwe na stany {@condition charmed||Oczarowany} i {@condition frightened||Przestraszony}. Dodatkowo, jeśli zostanie zredukowany do 0 punktów wytrzymałości, każde stworzenie w promieniu 10 stóp od niego otrzymuje obrażenia od trucizny równe liczbie jego Kości Wytrzymałości."
             ]
           }
         ]
@@ -627,7 +627,7 @@
         "type": "entries",
         "name": "Ognista Dusza",
         "entries": [
-          "Ten stwór ma odporność na obrażenia od ognia. Gdy umiera, eksploduje; każdy stwór w promieniu 10 stóp od niego otrzymuje obrażenia od ognia równe liczbie jego Kości Wytrzymałości."
+          "To stworzenie ma odporność na obrażenia od ognia. Gdy umiera, eksploduje; każde stworzenie w promieniu 10 stóp od niego otrzymuje obrażenia od ognia równe liczbie jego Kości Wytrzymałości."
         ]
       }
     ],
@@ -642,21 +642,21 @@
         "type": "entries",
         "name": "Nieomylny Tropiciel",
         "entries": [
-          "Jako akcję dodatkową, ten stwór magicznie tworzy psychiczną więź z jednym widocznym przez siebie stworem. Przez następną godzinę, jako akcję dodatkową ten stwór poznaje aktualną odległość i kierunek do celu, jeśli znajduje się na tym samym planie istnienia. Więź kończy się, jeśli ten stwór ma stan {@condition incapacitated} lub użyje tej zdolności na innym celu."
+          "Jako akcję dodatkową, to stworzenie magicznie tworzy psychiczną więź z jednym widocznym przez siebie stworzeniem. Przez następną godzinę, jako akcję dodatkową to stworzenie poznaje aktualną odległość i kierunek do celu, jeśli znajduje się na tym samym planie istnienia. Więź kończy się, jeśli to stworzenie ma stan {@condition incapacitated||Bezradny} lub użyje tej zdolności na innym celu."
         ]
       },
       {
         "type": "entries",
         "name": "Podburzenie Łowców (Odnawia się po Krótkim lub Długim Odpoczynku)",
         "entries": [
-          "Jako akcję, ten stwór pozwala każdemu sojusznikowi w promieniu 30 stóp od siebie, który posiada cechę Nieomylny Tropiciel, wykonać jeden atak bronią jako reakcję przeciwko celowi Nieomylnego Tropiciela tego sojusznika."
+          "Jako akcję, to stworzenie pozwala każdemu sojusznikowi w promieniu 30 stóp od siebie, który posiada cechę Nieomylny Tropiciel, wykonać jeden atak bronią jako reakcję przeciwko celowi Nieomylnego Tropiciela tego sojusznika."
         ]
       },
       {
         "type": "entries",
         "name": "Labiryntowa Pamięć",
         "entries": [
-          "Ten stwór potrafi doskonale odtworzyć z pamięci każdą przebytą trasę."
+          "To stworzenie potrafi doskonale odtworzyć z pamięci każdą przebytą trasę."
         ]
       }
     ],
@@ -671,7 +671,7 @@
         "type": "entries",
         "name": "Dwa Umysły Szaleństwa",
         "entries": [
-          "Ten stwór ma przewagę na wszystkich rzutach obronnych na Inteligencję, Mądrości i Charyzmy."
+          "To stworzenie ma przewagę na wszystkich rzutach obronnych na Inteligencję, Mądrości i Charyzmy."
         ]
       }
     ],
@@ -686,8 +686,8 @@
         "type": "entries",
         "name": "Oko Kłamcy",
         "entries": [
-          "Ten stwór ma przewagę na testach Mądrości ({@skill Insight} lub {@skill Perception}).",
-          "Jako akcję dodatkową, automatycznie wykrywa lokalizację wszystkich iluzji i ukrytych stworów w promieniu 15 stóp od siebie."
+          "To stworzenie ma przewagę na testach Mądrości ({@skill Insight} lub {@skill Perception}).",
+          "Jako akcję dodatkową, automatycznie wykrywa lokalizację wszystkich iluzji i ukrytych stworzeń w promieniu 15 stóp od siebie."
         ]
       }
     ],
@@ -702,7 +702,7 @@
         "type": "entries",
         "name": "Labiryntowa Pamięć",
         "entries": [
-          "Ten stwór potrafi doskonale odtworzyć z pamięci każdą przebytą trasę."
+          "To stworzenie potrafi doskonale odtworzyć z pamięci każdą przebytą trasę."
         ]
       }
     ],
@@ -717,14 +717,14 @@
         "type": "entries",
         "name": "Radość z Bólu",
         "entries": [
-          "Ilekroć ten stwór otrzyma trafienie krytyczne, może wykonać jeden atak bronią wręcz jako reakcję."
+          "Ilekroć to stworzenie otrzyma trafienie krytyczne, może wykonać jeden atak bronią wręcz jako reakcję."
         ]
       },
       {
         "type": "entries",
         "name": "Mistrz Przyjemności",
         "entries": [
-          "Jako reakcję, gdy ten stwór otrzymuje obrażenia, może magicznie udzielić 5 tymczasowych punktów wytrzymałości sobie i do trzem sojusznikom w promieniu 30 stóp od siebie."
+          "Jako reakcję, gdy to stworzenie otrzymuje obrażenia, może magicznie udzielić 5 tymczasowych punktów wytrzymałości sobie i do trzem sojusznikom w promieniu 30 stóp od siebie."
         ]
       }
     ],
@@ -734,20 +734,20 @@
   "demonic-boon-of-juiblex": {
     "name": "Demoniczny Dar Juibleksa",
     "entries": [
-      "Wyznawcy Bezlicego Władcy to osobliwi samotnicy, którzy wolą towarzystwo mazi i oślizgów niż innych stworów. Zyskują wytrzymałość mazi kosztem swoich umysłów. Mniej oddani wyznawcy zyskują cechę Płynny Ruch. Najbardziej oddani czciciele mazi zyskują też cechę Śluzowate Organy.",
+      "Wyznawcy Bezlicego Władcy to osobliwi samotnicy, którzy wolą towarzystwo mazi i oślizgów niż innych stworzeń. Zyskują wytrzymałość mazi kosztem swoich umysłów. Mniej oddani wyznawcy zyskują cechę Płynny Ruch. Najbardziej oddani czciciele mazi zyskują też cechę Śluzowate Organy.",
       {
         "type": "entries",
         "name": "Płynny Ruch",
         "entries": [
-          "Jako akcję, ten stwór może przemieścić się o maksymalnie 20 stóp przez przestrzenie o średnicy nie większej niż cal. Musi zakończyć ten ruch w przestrzeni, która pomieści go w pełnym rozmiarze. W przeciwnym razie otrzymuje 5 obrażeń od mocy i wraca do przestrzeni, w której rozpoczął ten ruch."
+          "Jako akcję, to stworzenie może przemieścić się o maksymalnie 20 stóp przez przestrzenie o średnicy nie większej niż cal. Musi zakończyć ten ruch w przestrzeni, która pomieści je w pełnym rozmiarze. W przeciwnym razie otrzymuje 5 obrażeń od mocy i wraca do przestrzeni, w której rozpoczął ten ruch."
         ]
       },
       {
         "type": "entries",
         "name": "Śluzowate Organy",
         "entries": [
-          "Ten stwór ma odporność na obrażenia obuchowe, kłute i sieczne od niemagicznych ataków.",
-          "Ilekroć ten stwór otrzyma trafienie krytyczne lub zostanie zredukowany do 0 punktów wytrzymałości, wszystkie stwory w promieniu 5 stóp od niego otrzymują obrażenia od kwasu równe liczbie jego Kości Wytrzymałości."
+          "To stworzenie ma odporność na obrażenia obuchowe, kłute i sieczne od niemagicznych ataków.",
+          "Ilekroć to stworzenie otrzyma trafienie krytyczne lub zostanie zredukowane do 0 punktów wytrzymałości, wszystkie stworzenia w promieniu 5 stóp od niego otrzymują obrażenia od kwasu równe liczbie jego Kości Wytrzymałości."
         ]
       }
     ],
@@ -757,12 +757,12 @@
   "demonic-boon-of-marilith": {
     "name": "Demoniczny Dar Mariliki",
     "entries": [
-      "Demony o wystarczającej przebiegłości i mocy mogą udzielać darów, wykorzystując ich odbiorców jako pionki. {@creature marilith} może udzielić następującej specjalnej cechy:",
+      "Demony o wystarczającej przebiegłości i mocy mogą udzielać darów, wykorzystując ich odbiorców jako pionki. {@creature marilith||Marilit} może udzielić następującej specjalnej cechy:",
       {
         "type": "entries",
         "name": "Wężowa Reakcja",
         "entries": [
-          "Ten stwór może wykonać dodatkową reakcję w każdej rundzie, ale ta reakcja może zostać użyta wyłącznie do wykonania ataku okazyjnego."
+          "To stworzenie może wykonać dodatkową reakcję w każdej rundzie, ale ta reakcja może zostać użyta wyłącznie do wykonania ataku okazyjnego."
         ]
       }
     ],
@@ -777,7 +777,7 @@
         "type": "entries",
         "name": "Strzeżony Umysł",
         "entries": [
-          "Ten stwór jest niewrażliwy na stan {@condition frightened}."
+          "To stworzenie jest niewrażliwe na stan {@condition frightened||Przestraszony}."
         ]
       }
     ],
@@ -787,19 +787,19 @@
   "demonic-boon-of-orcus": {
     "name": "Demoniczny Dar Orkusa",
     "entries": [
-      "W większości przypadków Orkus przemienia swoich wyznawców w nieumarłe stwory, takie jak ghule i widma. Czasem potrzebuje, by jego wyznawcy zachowali swoje śmiertelne formy, by łatwiej infiltrować królestwo lub miasto. Udziela szeregowym kultystom cechy Nieśmiertelna Dusza, a przywódcy jego kultu zyskują cechę Aura Śmierci.",
+      "W większości przypadków Orkus przemienia swoich wyznawców w nieumarłe stworzenia, takie jak ghule i widma. Czasem potrzebuje, by jego wyznawcy zachowali swoje śmiertelne formy, by łatwiej infiltrować królestwo lub miasto. Udziela szeregowym kultystom cechy Nieśmiertelna Dusza, a przywódcy jego kultu zyskują cechę Aura Śmierci.",
       {
         "type": "entries",
         "name": "Nieśmiertelna Dusza (Odnawia się po Krótkim lub Długim Odpoczynku)",
         "entries": [
-          "Jeśli ten stwór zostanie zredukowany do 0 punktów wytrzymałości, natychmiast wykonuje rzut obronny na Kondycję ({@dc 10}). Jeśli mu się powiedzie, zamiast tego zostaje zredukowany do 1 punktu wytrzymałości."
+          "Jeśli to stworzenie zostanie zredukowane do 0 punktów wytrzymałości, natychmiast wykonuje rzut obronny na Kondycję ({@dc 10}). Jeśli mu się powiedzie, zamiast tego zostaje zredukowane do 1 punktu wytrzymałości."
         ]
       },
       {
         "type": "entries",
         "name": "Aura Śmierci",
         "entries": [
-          "Ten stwór emanuje śmiertelną aurą sięgającą 30 stóp we wszystkich kierunkach od jego przestrzeni, dopóki nie ma stanu {@condition incapacitated}. Aurę blokuje {@quickref Cover||3||pełna osłona}. Będąc w aurze, ten stwór i wszelkie zaprzyjaźnione nieumarłe są odporne na stan {@condition frightened} i mają odporność na obrażenia promieniste. Wrogowie mają utrudnienie na rzutach przeciw śmierci, będąc w aurze."
+          "To stworzenie emanuje śmiertelną aurą sięgającą 30 stóp we wszystkich kierunkach od jego przestrzeni, dopóki nie ma stanu {@condition incapacitated||Bezradny}. Aurę blokuje {@quickref Cover||3||pełna osłona}. Będąc w aurze, to stworzenie i wszelkie zaprzyjaźnione nieumarłe są niewrażliwe na stan {@condition frightened||Przestraszony} i mają odporność na obrażenia promieniste. Wrogowie mają utrudnienie na rzutach przeciw śmierci, będąc w aurze."
         ]
       }
     ],
@@ -814,21 +814,21 @@
         "type": "entries",
         "name": "Szczękające Szczęki",
         "entries": [
-          "{@i Atak Bronią Wręcz}: premia do trafienia równa premii biegłości tego stwora plus jego modyfikator Siły, zasięg 5 stóp, jeden cel. Trafienie: {@damage 1d4} + modyfikator Siły tego stwora obrażeń kłutych"
+          "{@i Atak Bronią Wręcz}: premia do trafienia równa premii biegłości tego stworzenia plus jego modyfikator Siły, zasięg 5 stóp, jeden cel. Trafienie: {@damage 1d4} + modyfikator Siły tego stworzenia obrażeń kłutych"
         ]
       },
       {
         "type": "entries",
         "name": "Szał",
         "entries": [
-          "Gdy ten stwór zredukuje stwora do 0 punktów wytrzymałości atakiem wręcz w swojej turze, może wykorzystać akcję dodatkową, by przemieścić się o maksymalnie połowę swojej prędkości i wykonać swój atak Szczękające Szczęki raz."
+          "Gdy to stworzenie zredukuje stworzenie do 0 punktów wytrzymałości atakiem wręcz w swojej turze, może wykorzystać akcję dodatkową, by przemieścić się o maksymalnie połowę swojej prędkości i wykonać swój atak Szczękające Szczęki raz."
         ]
       },
       {
         "type": "entries",
         "name": "Aura Krwiożerczości",
         "entries": [
-          "Jeśli ten stwór nie ma stanu {@condition incapacitated}, dowolny stwór posiadający cechę Szał może wykonać swój atak Szczękające Szczęki jako akcję dodatkową, będąc w promieniu 10 stóp od tego stwora."
+          "Jeśli to stworzenie nie ma stanu {@condition incapacitated||Bezradny}, dowolne stworzenie posiadające cechę Szał może wykonać swój atak Szczękające Szczęki jako akcję dodatkową, będąc w promieniu 10 stóp od to stworzenia."
         ]
       }
     ],
@@ -843,7 +843,7 @@
         "type": "entries",
         "name": "Ucałowany Zarodnikiem",
         "entries": [
-          "Ten stwór jest niewrażliwy na stany {@condition charmed} i {@condition frightened}. Dodatkowo, jeśli zostanie zredukowany do 0 punktów wytrzymałości, każdy stwór w promieniu 10 stóp od niego otrzymuje obrażenia od trucizny równe liczbie jego Kości Wytrzymałości."
+          "To stworzenie jest niewrażliwe na stany {@condition charmed||Oczarowany} i {@condition frightened||Przestraszony}. Dodatkowo, jeśli zostanie zredukowany do 0 punktów wytrzymałości, każde stworzenie w promieniu 10 stóp od niego otrzymuje obrażenia od trucizny równe liczbie jego Kości Wytrzymałości."
         ]
       }
     ],
@@ -886,10 +886,10 @@
                 "type": "entries",
                 "name": "Prorok Ziemi",
                 "entries": [
-                  "Kultem Czarnej Ziemi przewodzi meduza imieniem Marlos Urnrayle. Dzierży żywiołową broń {@item Ironfang|PotA}, wojenny czekan nasycony mocą Ogrémocha, Księcia Złej Ziemi. Marlos jest próżny i okrutny, skrajny narcyz, który rozkoszuje się otaczaniem siebie przedmiotami piękna i luksusowymi wygodami. Pod tą drwiącą pewnością siebie kryje się zgorzkniała istota, która gardzi samą sobą i pogardza wszystkimi wokół.",
+                  "Kultem Czarnej Ziemi przewodzi meduza imieniem Marlos Urnrayle. Dzierży żywiołową broń {@item Ironfang|PotA|Żelazny Kieł}, wojenny czekan nasycony mocą Ogrémocha, Księcia Złej Ziemi. Marlos jest próżny i okrutny, skrajny narcyz, który rozkoszuje się otaczaniem siebie przedmiotami piękna i luksusowymi wygodami. Pod tą drwiącą pewnością siebie kryje się zgorzkniała istota, która gardzi samą sobą i pogardza wszystkimi wokół.",
                   "Marlos rozpoczął życie jako ludzki arystokrata, urodzony w zamożnej kormyrskiej rodzinie. Roztrwonił majątek rodziny na niekończące się dogadzanie sobie, z biegiem lat poszukując coraz bardziej wątpliwych form rozrywki. Posiadłość Urnrayle'ów stała się znana jako miejsce skandalicznych maskarad, dziwacznych bankietów i groteskowych orgii. Marlos wymagał od gości noszenia brzydkich lub monstrualnych masek, zapewniając w ten sposób, że niczyje piękno nie przyćmi jego własnego.",
                   "Z wiekiem Marlos zwrócił się ku magii, by zachować gasnące piękno. Po latach poszukiwań znalazł pierścień zawierający skradzioną witalność uroczego stworzenia fej. Dopóki nosił pierścień, jego niedoskonałości znikały i nikt nie mógł oprzeć się jego fizycznemu urokowi - aż do dnia, gdy pierścień przemienił Marlosa w meduzę. Groza jego losu doprowadziła Marlosa do szaleństwa. Uciekł z rodzinnego domu, zabierając ze sobą kolekcję masek.",
-                  "Po latach tułaczki i ukrywania się w tej czy innej zrujnowanej posiadłości w Zachodnich Rubieżach, Marlos poczuł się przyciągany do opustoszałych Wzgórz Sumber przez niepokojące sny i wizje. Długie schody pod zrujnowanym klasztorem zawiodły go do prastarej jaskini z ohydnym ołtarzem, na którym leżał żelazny wojenny czekan. Gdy meduza zawładnęła {@item Ironfang|PotA}, jego cel wreszcie stał się dla niego jasny. Założył legowisko w pobliskim lochu i zaczął budować Kult Czarnej Ziemi.",
+                  "Po latach tułaczki i ukrywania się w tej czy innej zrujnowanej posiadłości w Zachodnich Rubieżach, Marlos poczuł się przyciągany do opustoszałych Wzgórz Sumber przez niepokojące sny i wizje. Długie schody pod zrujnowanym klasztorem zawiodły go do prastarej jaskini z ohydnym ołtarzem, na którym leżał żelazny wojenny czekan. Gdy meduza zawładnęła {@item Ironfang|PotA|Żelazny Kieł}, jego cel wreszcie stał się dla niego jasny. Założył legowisko w pobliskim lochu i zaczął budować Kult Czarnej Ziemi.",
                   {
                     "type": "entries",
                     "name": "Cechy",
@@ -950,7 +950,7 @@
                 "type": "entries",
                 "name": "Prorok Wody",
                 "entries": [
-                  "Kultem Miażdżącej Fali przewodzi były marynarz Gar Shatterkeel. Dzierży żywiołową broń {@item Drown|PotA}, trójząb przesycony esencją Olhydry, Księżniczki Złej Wody. Gar to posępny człowiek, który mówi niewiele, pozwalając, by jego czyny mówiły za niego. Wierzy, że świat go skrzywdził, i nienawidzi wszystkich ludzi prócz tych równie złamanych i nieszczęśliwych jak on sam. Gar gardzi też słabością u innych.",
+                  "Kultem Miażdżącej Fali przewodzi były marynarz Gar Shatterkeel. Dzierży żywiołową broń {@item Drown|PotA|Utopić}, trójząb przesycony esencją Olhydry, Księżniczki Złej Wody. Gar to posępny człowiek, który mówi niewiele, pozwalając, by jego czyny mówiły za niego. Wierzy, że świat go skrzywdził, i nienawidzi wszystkich ludzi prócz tych równie złamanych i nieszczęśliwych jak on sam. Gar gardzi też słabością u innych.",
                   "Gar urodził się w biednej wiosce rybackiej na Wyspach Nelanther. W młodym wieku stracił rodzinę wskutek napaści sahuaginów. Morskie diabły wyrżnęły niemal wszystkich, których znał. Tethyryjska galera kupiecka wcieliła młodego sierotę do służby i Gar został zmuszony do brutalnej niewoli, która była ledwie lepsza od bycia zniewolonym. Jego przymusowa służba dobiegła końca, gdy statek kupiecki zaatakowali piraci. Podczas walki Gar wypadł za burtę. Przez wiele dni przeżył, czepiając się wraku statku, aż rekin oderwał mu lewe ramię. Śmierć zdawała się nieuchronna, lecz potężny prąd uniósł się i porwał go z dala od głodnego drapieżcy. W ciągu godziny wyrzuciło go na brzegi Wybrzeża Mieczy.",
                   "Gar uwierzył, że prąd, który ocalił mu życie, był żywiołakiem zesłanym przez morze. Od tego dnia poświęcił się oceanowi, samodzielnie ucząc się jego sekretów i poznając potężną magię wody przez lata samotnej tułaczki. Gardził wszystkimi innymi ludźmi, pamiętając jedynie surowe traktowanie przez załogę kupiecką i brutalność piratów. Z czasem jednak stał się świadomy wezwania do wyższego celu, popychającego go do odnajdywania innych przykładów ludzkiego wraku i nauczania ich o potędze morza.",
                   "Wizje Gara zawiodły go do ukrytych wód pod Wzgórzami Sumber. Odnalazł ukrytą jaskiniową świątynię, na której ołtarzu leżał potężny magiczny trójząb. Wyczuwając jego moc, Gar podniósł broń i zaczął wzywać swój kult, by dołączył do niego w Świątyni Miażdżącej Fali.",
@@ -958,7 +958,7 @@
                     "type": "entries",
                     "name": "Cechy",
                     "entries": [
-                      "Gar jest pokryty pąklami i nosi sztuczne ramię w kształcie krabiego szczypca na kikucie lewej ręki. Nigdy nie używa dwóch słów, gdy wystarczy jedno, i wierzy, że każdy zwracający się do niego z uprzejmością jest albo nieszczery, albo subtelnie z niego drwi. Główną motywacją proroka wody jest odwet; świat był dla niego okrutny, a on zamierza sprawić, by wszyscy inni cierpieli tak jak on. Tęskni za tym, by znów być blisko oceanu, i dręczy go fakt, że siła napędowa jego wizji trzyma go tak daleko od morza."
+                      "Gar jest pokryty pąklami i nosi sztuczne ramię w kształcie szczypiec kraba na kikucie lewej ręki. Nigdy nie używa dwóch słów, gdy wystarczy jedno, i wierzy, że każdy zwracający się do niego z uprzejmością jest albo nieszczery, albo subtelnie z niego drwi. Główną motywacją proroka wody jest odwet; świat był dla niego okrutny, a on zamierza sprawić, by wszyscy inni cierpieli tak jak on. Tęskni za tym, by znów być blisko oceanu, i dręczy go fakt, że siła napędowa jego wizji trzyma go tak daleko od morza."
                     ]
                   }
                 ]
@@ -1080,7 +1080,7 @@
                   "Aerisi dorastała w zaczarowanym zamku w odległej części Faerûnu, otoczona opowieściami, kronikami i tomami magii. Wczesne lata spędziła na grach, ćwiczeniu zaklęć i wyobrażaniu sobie siebie jako jednej z avariel (skrzydlatych elfów) ze swoich książek. Rodzice chronili ją przed konfliktami Faerûnu i wkroczyła w dorosłość o łagodnym i kruchym usposobieniu.",
                   "W końcu jej rodzice uznali, że nadszedł czas, by córka weszła w elfie społeczeństwo, i sprowadzili ją do ukrytego miasta Evereska. Wtedy rodzice pojęli swój poważny błąd. Rozpieszczając i chroniąc córkę, wychowali nie młodą damę, lecz rozpuszczone dziecko. Przyzwyczajona do posiadania wszystkiego, czego zapragnęła, księżniczka wybuchała napadami złości, ilekroć odmówiono jej najdrobniejszej zachcianki, i elfy księżycowe z Evereski ledwie mogły ją znieść.",
                   "Aerisi czuła się bezsilna pośród elfów księżycowych. Choć w Krainie Feerii stała się biegłą zaklinaczką, jej lud był odporny na takie czary. W snach zaczęła wyobrażać sobie siebie jako jedną ze skrzydlatych elfek ze swoich książek. Pragnęła kontrolować wiatr i podążać, dokąd zechce, oraz karać tych, którzy ją obrazili. Dziecięce fantazje jej młodości stały się mrocznymi wizjami, w których władała burzami i samym powietrzem. Śniła o starym mistyku o brązowej skórze i białych włosach, który obiecał nauczyć ją wszystkiego, co pragnęła wiedzieć - wizji Yan-C-Bina, Księcia Złego Powietrza. Aerisi zwróciła swoje studia ku żywiołowemu powietrzu, poznając sekret lotu i uciekając z Evereski, by podążać za obłąkanymi wizjami swoich snów.",
-                  "Wizje Aerisi zawiodły ją do dziwnego ołtarza w jaskini pod Wzgórzami Sumber, gdzie zdobyła włócznię {@item Windvane|PotA}. Napędzana przez Yan-C-Bina, mianowała się królową i wyruszyła, by znaleźć wyznawców, którymi mogłaby rządzić. Jej zaklęcia pomogły zapełnić szeregi Kultu Wyjącej Nienawiści wtajemniczonymi beznadziejnie jej oddanymi.",
+                  "Wizje Aerisi zawiodły ją do dziwnego ołtarza w jaskini pod Wzgórzami Sumber, gdzie zdobyła włócznię {@item Windvane|PotA|Wiatrowskaz}. Napędzana przez Yan-C-Bina, mianowała się królową i wyruszyła, by znaleźć wyznawców, którymi mogłaby rządzić. Jej zaklęcia pomogły zapełnić szeregi Kultu Wyjącej Nienawiści wtajemniczonymi beznadziejnie jej oddanymi.",
                   {
                     "type": "entries",
                     "name": "Cechy",

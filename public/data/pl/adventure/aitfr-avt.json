@@ -33,7 +33,7 @@
           "name": "Tło",
           "page": 3,
           "entries": [
-            "Potężny mag pracuje nad realizacją nikczemnego planu w pobliżu Wybrzeża Mieczy. To intruz z innego samolotu. Przybył tu w poszukiwaniu legend i tradycji, podążając śladami przodków, którzy przybyli tu dawno temu. Nazywa się Tyreus, choć niewielu tutaj zna go z imienia.",
+            "Potężny mag pracuje nad realizacją nikczemnego planu w pobliżu Wybrzeża Mieczy. To intruz z innego planu. Przybył tu w poszukiwaniu legend i tradycji, podążając śladami przodków, którzy przybyli tu dawno temu. Nazywa się Tyreus, choć niewielu tutaj zna go z imienia.",
             {
               "type": "entries",
               "name": "W poprzednich przygodach",
@@ -80,7 +80,7 @@
         },
         {
           "type": "section",
-          "name": "Haczyki na przygody",
+          "name": "Zaczepki Przygód",
           "page": 3,
           "entries": [
             "Poszukiwacze przygód mogą zaangażować się w ten scenariusz na kilka sposobów, niezależnie od tego, czy kontynuują poprzednie scenariusze, czy też rozpoczynają walkę w tym scenariuszu.",
@@ -125,7 +125,7 @@
       "name": "Tło",
       "page": 3,
       "entries": [
-        "Potężny mag pracuje nad realizacją nikczemnego planu w pobliżu Wybrzeża Mieczy. To intruz z innego samolotu. Przybył tu w poszukiwaniu legend i tradycji, podążając śladami przodków, którzy przybyli tu dawno temu. Nazywa się Tyreus, choć niewielu tutaj zna go z imienia.",
+        "Potężny mag pracuje nad realizacją nikczemnego planu w pobliżu Wybrzeża Mieczy. To intruz z innego planu. Przybył tu w poszukiwaniu legend i tradycji, podążając śladami przodków, którzy przybyli tu dawno temu. Nazywa się Tyreus, choć niewielu tutaj zna go z imienia.",
         {
           "type": "entries",
           "name": "W poprzednich przygodach",
@@ -203,7 +203,7 @@
     },
     "0:007": {
       "type": "section",
-      "name": "Haczyki na przygody",
+      "name": "Zaczepki Przygód",
       "page": 3,
       "entries": [
         "Poszukiwacze przygód mogą zaangażować się w ten scenariusz na kilka sposobów, niezależnie od tego, czy kontynuują poprzednie scenariusze, czy też rozpoczynają walkę w tym scenariuszu.",
@@ -285,7 +285,7 @@
           "title": "Mapa 1",
           "width": 633,
           "height": 662,
-          "imageType": "mapa",
+          "imageType": "map",
           "grid": {
             "type": "square",
             "size": 50,
@@ -750,7 +750,7 @@
           "entries": [
             {
               "type": "entries",
-              "name": "Funkcje ogólne",
+              "name": "Cechy Ogólne",
               "page": 5,
               "entries": [
                 "Grobowce charakteryzują się doskonałymi projektami i wysokiej jakości pracą, a wszystko to mogło zgnić w wyniku zaniedbania."
@@ -967,7 +967,7 @@
             "Ten krótki fragment był prezentem dla Sylvene od Artury, aby zaimponować jej po wejściu na miejsce pochówku Waltarna. Nigdy nie miało być uwięzione, ale teraz tak się stało. To tyle, ile Tyreus zapuścił się do grobowca po wejściu do obszaru 11. Zostawił tu dwie pułapki za pomocą {@spell linked glyphs|AitFR-AVT} (patrz dodatek A). Znalezienie któregokolwiek z tych glifów wymaga powodzenia w teście Inteligencji ({@skill Investigation}) {@dc 17}.",
             "Po pierwsze, na schodach (A) umieszczono glif alarmowy, który ma zaalarmować Tyreusa i dać mu znać, że nadszedł czas, aby rzucić zaklęcie {@spell project image} i pojawiają się w obszarze 11.",
             "Po drugie, na schodach umieszczono glif wykrywający, niemal w tym samym miejscu (A), powiązany z glifem efektu (B), który rzuca {@spell fear} ({@dc 17}) po schodach na wschód, gdy jakakolwiek humanoidalna istota dotknie glifu wykrywania lub przejdzie nad nim.",
-            "Celem Tyreusa jest prowadzenie samochodu {@condition frightened} intruzów w kierunku glifów zaklęć na obszarze 10."
+            "Celem Tyreusa jest zapędzenie {@condition frightened||przestraszonych} intruzów w stronę glifów zaklęć w obszarze 10."
           ],
           "id": "02e"
         },
@@ -1099,7 +1099,7 @@
       "entries": [
         {
           "type": "entries",
-          "name": "Funkcje ogólne",
+          "name": "Cechy Ogólne",
           "page": 5,
           "entries": [
             "Grobowce charakteryzują się doskonałymi projektami i wysokiej jakości pracą, a wszystko to mogło zgnić w wyniku zaniedbania."
@@ -1147,7 +1147,7 @@
     },
     "2:016": {
       "type": "entries",
-      "name": "Funkcje ogólne",
+      "name": "Cechy Ogólne",
       "page": 5,
       "entries": [
         "Grobowce charakteryzują się doskonałymi projektami i wysokiej jakości pracą, a wszystko to mogło zgnić w wyniku zaniedbania."
@@ -1453,7 +1453,7 @@
         "Ten krótki fragment był prezentem dla Sylvene od Artury, aby zaimponować jej po wejściu na miejsce pochówku Waltarna. Nigdy nie miało być uwięzione, ale teraz tak się stało. To tyle, ile Tyreus zapuścił się do grobowca po wejściu do obszaru 11. Zostawił tu dwie pułapki za pomocą {@spell linked glyphs|AitFR-AVT} (patrz dodatek A). Znalezienie któregokolwiek z tych glifów wymaga powodzenia w teście Inteligencji ({@skill Investigation}) {@dc 17}.",
         "Po pierwsze, na schodach (A) umieszczono glif alarmowy, który ma zaalarmować Tyreusa i dać mu znać, że nadszedł czas, aby rzucić zaklęcie {@spell project image} i pojawiają się w obszarze 11.",
         "Po drugie, na schodach umieszczono glif wykrywający, niemal w tym samym miejscu (A), powiązany z glifem efektu (B), który rzuca {@spell fear} ({@dc 17}) po schodach na wschód, gdy jakakolwiek humanoidalna istota dotknie glifu wykrywania lub przejdzie nad nim.",
-        "Celem Tyreusa jest prowadzenie samochodu {@condition frightened} intruzów w kierunku glifów zaklęć na obszarze 10."
+        "Celem Tyreusa jest zapędzenie {@condition frightened||przestraszonych} intruzów w stronę glifów zaklęć w obszarze 10."
       ],
       "id": "02e"
     },
@@ -1715,14 +1715,14 @@
           "items": [
             {
               "type": "item",
-              "name": "Pisanie przygodowe i mapy",
+              "name": "Tekst Przygody i Mapy",
               "entries": [
                 "Willa Hindmarcha"
               ]
             },
             {
               "type": "item",
-              "name": "Projektant graficzny przygodowy",
+              "name": "Projektant Graficzny Przygody",
               "entries": [
                 "Bree Heiss"
               ]
@@ -1736,7 +1736,7 @@
             },
             {
               "type": "item",
-              "name": "Przygody w zapomnianych krainach prowadzą",
+              "name": "Kierownicy Zestawu Adventures in the Forgotten Realms",
               "entries": [
                 "James Wyatt (narracja), Zach Stella (grafika), przy udziale Tylera Jacobsona"
               ]

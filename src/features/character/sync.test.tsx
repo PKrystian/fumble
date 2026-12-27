@@ -34,6 +34,7 @@ vi.mock('./compendiumSync', () => ({
     english: undefined,
     ready: true,
   }),
+  useOriginFeat: () => ({ feat: undefined, ready: true }),
   useSpellIndex: () => ({ index: new Map(), ready: mocks.spellsReady }),
   findSubclassPair: () => ({ localized: undefined, english: undefined }),
   syncClassFeatures: (...args: unknown[]) => mocks.sync(...args),
@@ -79,7 +80,7 @@ describe('class synchronization', () => {
     expect(buildSyncPatch(legacy, computed)).toEqual({
       features: computed.features,
       spells: [],
-      syncSignature: syncSignature(legacy),
+      syncSignature: expect.stringMatching(/#traits:legacy$/),
     });
   });
 

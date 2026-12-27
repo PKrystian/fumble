@@ -45,7 +45,7 @@
           "name": "Tło",
           "page": 3,
           "entries": [
-            "Samotny mag pracuje nad realizacją swojego nikczemnego planu w pobliżu Wybrzeża Mieczy. To intruz z innego samolotu. Przybył tutaj w poszukiwaniu legend i tradycji, podążając śladami swoich przodków, którzy przybyli tu dawno temu. Nazywa się Tyreus, choć niewielu tutaj zna go z imienia.",
+            "Samotny mag pracuje nad realizacją swojego nikczemnego planu w pobliżu Wybrzeża Mieczy. To intruz z innego planu. Przybył tutaj w poszukiwaniu legend i tradycji, podążając śladami swoich przodków, którzy przybyli tu dawno temu. Nazywa się Tyreus, choć niewielu tutaj zna go z imienia.",
             "Plądrując i plądrując przeszłość, Tyreus ma nadzieję zebrać wystarczającą ilość tajemnej mocy, aby stworzyć dla siebie potężną, ważną przyszłość. Jego zdaniem oznacza to, że ludzie będą mu się kłaniać. Tyreus szuka przede wszystkim własnej wielkości.",
             "Plądrując półplanowe schronienie swojej babci, Sylvene, Tyreus robi sobie wrogów ze starych sojuszników Sylvene, którzy wzywają pomocy w jedyny znany im sposób - poprzez pozostałą magię Sylvene. Ich wołanie o pomoc może być tym, co przyciągnie poszukiwaczy przygód do ukrytego schronienia Sylvene, decydując w ten sposób o losie półplanu i ujawniając niebezpieczny plan Tyreusa na przyszłość.",
             {
@@ -76,7 +76,7 @@
         },
         {
           "type": "section",
-          "name": "Haczyki na przygody",
+          "name": "Zaczepki Przygód",
           "page": 3,
           "entries": [
             "Poszukiwacze przygód mogą zaangażować się w ten scenariusz na wiele sposobów - niektóre z nich mogą wydawać się przypadkowe. Kiedy tajemniczy opiekunowie terenu schroniska Sylvene wołają o pomoc, krzyki te mogą zamanifestować się w Krainach w najsubtelniejszy sposób.",
@@ -197,7 +197,7 @@
       "name": "Tło",
       "page": 3,
       "entries": [
-        "Samotny mag pracuje nad realizacją swojego nikczemnego planu w pobliżu Wybrzeża Mieczy. To intruz z innego samolotu. Przybył tutaj w poszukiwaniu legend i tradycji, podążając śladami swoich przodków, którzy przybyli tu dawno temu. Nazywa się Tyreus, choć niewielu tutaj zna go z imienia.",
+        "Samotny mag pracuje nad realizacją swojego nikczemnego planu w pobliżu Wybrzeża Mieczy. To intruz z innego planu. Przybył tutaj w poszukiwaniu legend i tradycji, podążając śladami swoich przodków, którzy przybyli tu dawno temu. Nazywa się Tyreus, choć niewielu tutaj zna go z imienia.",
         "Plądrując i plądrując przeszłość, Tyreus ma nadzieję zebrać wystarczającą ilość tajemnej mocy, aby stworzyć dla siebie potężną, ważną przyszłość. Jego zdaniem oznacza to, że ludzie będą mu się kłaniać. Tyreus szuka przede wszystkim własnej wielkości.",
         "Plądrując półplanowe schronienie swojej babci, Sylvene, Tyreus robi sobie wrogów ze starych sojuszników Sylvene, którzy wzywają pomocy w jedyny znany im sposób - poprzez pozostałą magię Sylvene. Ich wołanie o pomoc może być tym, co przyciągnie poszukiwaczy przygód do ukrytego schronienia Sylvene, decydując w ten sposób o losie półplanu i ujawniając niebezpieczny plan Tyreusa na przyszłość.",
         {
@@ -251,7 +251,7 @@
     },
     "0:006": {
       "type": "section",
-      "name": "Haczyki na przygody",
+      "name": "Zaczepki Przygód",
       "page": 3,
       "entries": [
         "Poszukiwacze przygód mogą zaangażować się w ten scenariusz na wiele sposobów - niektóre z nich mogą wydawać się przypadkowe. Kiedy tajemniczy opiekunowie terenu schroniska Sylvene wołają o pomoc, krzyki te mogą zamanifestować się w Krainach w najsubtelniejszy sposób.",
@@ -470,7 +470,7 @@
           "title": "Mapa 1",
           "width": 1263,
           "height": 1131,
-          "imageType": "mapa",
+          "imageType": "map",
           "mapRegions": [
             {
               "area": "01a",
@@ -633,7 +633,7 @@
           "entries": [
             {
               "type": "entries",
-              "name": "Funkcje ogólne",
+              "name": "Cechy Ogólne",
               "page": 5,
               "entries": [
                 "Te ukryte komnaty zbudowane są z solidnych, szarych kamieni, suchych i zakurzonych ze starości.",
@@ -701,7 +701,7 @@
                   "name": "Magiczna pułapka na strzałki",
                   "page": 5,
                   "entries": [
-                    "W ścianach w tym obszarze wmurowano kilkanaście maleńkich lusterek, pozornie przypadkowych. Jeśli jakakolwiek żywa istota rzuca odbicie w jedno z tych luster, każde nienaruszone lustro przywołuje strzałkę magicznej mocy, która dziko przelatuje w powietrzu pod koniec tury tego stworzenia, atakując maksymalnie 12 stworzeń w korytarzu. Wykonaj pojedynczy rzut ataku na stworzenie z a {@hit 8} premia do trafienia, zadając 22 ({@damage 4d10}) wymusza obrażenia przy trafieniu.",
+                    "W ścianach w tym obszarze wmurowano kilkanaście maleńkich lusterek, pozornie przypadkowych. Jeśli jakakolwiek żywa istota rzuca odbicie w jedno z tych luster, każde nienaruszone lustro przywołuje strzałkę magicznej mocy, która dziko przelatuje w powietrzu pod koniec tury tego stworzenia, atakując maksymalnie 12 stworzeń w korytarzu. Wykonaj pojedynczy rzut ataku na stworzenie z a {@hit 8} premia do trafienia, zadając 22 ({@damage 4d10}) obrażeń od mocy przy trafieniu.",
                     "Lustra można usunąć za pomocą różnych narzędzi i pomyślnego testu umiejętności ({@dc 13}) lub zaatakowany (KP 15, 2 punkty wytrzymałości), aby wyłączyć pułapkę. Każde wyłączone lustro zmniejsza premię do ataku pułapki o 1."
                   ],
                   "id": "019"
@@ -853,7 +853,7 @@
                     "Po aktywacji długie włócznie pokryte mieczowymi ostrzami natychmiast przebijają się przez płytki podłogowe od dołu, wbijając się w powietrze na wysokość prawie 6 cali pod dziwnymi kątami. (Włócznie są przymocowane do metalowego stojaka pod podłogą; stojak ten wznosi się coraz wyżej z każdą rundą, aż ostrza w końcu osiągną sufit, czyli maksymalny limit pułapki.)",
                     "Następnie podłoga jest {@quickref difficult terrain||3}. Wszelkie stworzenia na podłodze w momencie pojawienia się włóczni muszą wykonać rzut obronny na Zręczność {@dc 15}, otrzymując 22 ({@damage 4d10}) obrażenia kłute w przypadku niepowodzenia lub połowę mniej w przypadku sukcesu.",
                     "Następnie, przy liczbie inicjatywy wynoszącej 20 i 10 (przegrana remisu inicjatywy), ostrza wbijają się 1 stopę wyżej w kierunku sufitu. Każde stworzenie znajdujące się na obszarze w turze pułapki musi spróbować wykonać nową rzut obronny na Zręczność {@dc 15}, aby uniknąć 11 ({@damage 2d10}) obrażenia sieczne, gdy ostrza przecinają je.",
-                    "Sukces test Zręczności {@dc 15} z {@item Thieves' Tools|PHB} (lub podobny) może wyłączyć tę pułapkę, wchodząc w interakcję z mechanizmem znajdującym się wewnątrz dołu pod obszarem 5.",
+                    "Udany test Zręczności {@dc 15} z {@item Thieves' Tools|PHB} (lub podobny) może wyłączyć tę pułapkę, wchodząc w interakcję z mechanizmem znajdującym się wewnątrz dołu pod obszarem 5.",
                     "Ścieżkę można przełamać przez obszar, atakując drzewce włóczni na dowolnym obszarze o długości 5 stóp (KP 12, 12 punktów wytrzymałości)."
                   ],
                   "id": "02b"
@@ -863,7 +863,7 @@
                   "name": "Klatka",
                   "page": 7,
                   "entries": [
-                    "Pułapka nie ma wpływu na przestrzeń pod podium. Do klatki otaczającej podium można dostać się przez zamkniętą bramę naprzeciwko wejścia. Postać może otworzyć zamek, jeśli zakończy się sukcesem w teście Zręczności {@dc 20} ({@item Thieves' Tools|PHB}) sprawdzać."
+                    "Pułapka nie ma wpływu na przestrzeń pod podium. Do klatki otaczającej podium można dostać się przez zamkniętą bramę naprzeciwko wejścia. Postać może otworzyć zamek, zdając test Zręczności {@dc 20} ({@item Thieves' Tools|PHB}) sprawdzać."
                   ],
                   "id": "02c"
                 }
@@ -894,7 +894,7 @@
                     "Imię i tożsamość Sylvene jako czarodziejki \"podróżującej po planach\".",
                     "\"Moja wyspa zostanie zbudowana z magicznego kamienia, który zdobyłem niedawno - półplanu mojego własnego projektu\".",
                     "Zaklęcia magicznego kręgu, wiernego psa Mordenkainena i kręgu teleportacji.",
-                    "Przepis na gulasz ziemniaczano-porowy z szalotką i czosnkiem.",
+                    "Przepis na zupę ziemniaczano-porową z szalotką i czosnkiem.",
                     "Nazwa (Kolendra) i lokalizacja pomnika wiernego psa na terenie 2 schroniska (w części 3): \"Przy kominku śpi kolendra. Jaki grzeczny chłopiec\".",
                     "Notatki wyjaśniające, \"jak będzie działać czas na mojej wyspie\" (po jednej godzinie o świcie, dniu, zmierzchu i nocy).",
                     "Lista strażników opiekujących się półplanem: Ahma, Noa, Ohwo i Seero."
@@ -937,7 +937,7 @@
                 "offsetY": 28,
                 "distance": 586
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "credit": "Will Hindmarch",
               "id": "05e"
             },
@@ -946,7 +946,7 @@
               "entries": [
                 {
                   "type": "entries",
-                  "name": "Funkcje ogólne",
+                  "name": "Cechy Ogólne",
                   "page": 7,
                   "entries": [
                     "Wyspa Sylvene jest prawie prostokątna, ma około trzech mil długości i dwóch mil szerokości.",
@@ -1031,7 +1031,7 @@
               "name": "Strażnicy Sanktuarium",
               "page": 8,
               "entries": [
-                "Pewnego razu cztery stworzenia czuwały nad wyspą. Cała czwórka była osobliwymi, zmiennokształtnymi stworzeniami, zwanymi {@creature usagt|AitFR-THP}, przywieziony z odległego samolotu przez Sylvene, aby utrzymać tutejsze tereny pod jej nieobecność. Chociaż nigdy nie wróciła, czterech strażników pozostało. Ich imiona to Ahma, Noa, Ohwo i Seero.",
+                "Pewnego razu cztery stworzenia czuwały nad wyspą. Cała czwórka była osobliwymi, zmiennokształtnymi stworzeniami, zwanymi {@creature usagt|AitFR-THP}, przywieziony z odległego planu przez Sylvene, aby utrzymać tutejsze tereny pod jej nieobecność. Chociaż nigdy nie wróciła, czterech strażników pozostało. Ich imiona to Ahma, Noa, Ohwo i Seero.",
                 "Sylvene zawarła pakt ze strażnikami: jeśli pozostaną, utrzymają razem półplan i w zamian będą tam żyć w pokoju. Sylvene przynosiła im jedzenie i napoje z Faerunu. Będą czuwać, zajmować się gośćmi, a Noa będzie dostrojona do zwornika w piwnicy schroniska.",
                 "Niestety, Tyreus nie ufał strażnikom sanktuarium i nie chciał ich zrozumieć. W przypływie wściekłości zabił Seero.",
                 "Trzej ocalali strażnicy usagt są {@condition invisible} i w ukryciu, czekając, co zrobi Morwena, i mając nadzieję, że nie będą musieli opuszczać sanktuarium, aby całkowicie się rozpuścić i uciec do innego planu. Kiedy poszukiwacze przygód przybywają, strażnicy obserwują ich w nadziei, że uda im się współpracować, aby ocalić to miejsce.",
@@ -1121,7 +1121,7 @@
               "title": "Mapa 3",
               "width": 1894,
               "height": 1713,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 52,
@@ -1310,7 +1310,7 @@
               "entries": [
                 {
                   "type": "entries",
-                  "name": "Funkcje ogólne",
+                  "name": "Cechy Ogólne",
                   "page": 10,
                   "entries": [
                     "Ukryta Strona wykonana jest z grubych drewnianych belek i otynkowanych kamieni, zaprezentowana w prostym, jasnym stylu z szerokim, płaskim dachem. Układ miejsca przedstawiono na mapie 3.",
@@ -1554,7 +1554,7 @@
       "entries": [
         {
           "type": "entries",
-          "name": "Funkcje ogólne",
+          "name": "Cechy Ogólne",
           "page": 5,
           "entries": [
             "Te ukryte komnaty zbudowane są z solidnych, szarych kamieni, suchych i zakurzonych ze starości.",
@@ -1604,7 +1604,7 @@
     },
     "1:011": {
       "type": "entries",
-      "name": "Funkcje ogólne",
+      "name": "Cechy Ogólne",
       "page": 5,
       "entries": [
         "Te ukryte komnaty zbudowane są z solidnych, szarych kamieni, suchych i zakurzonych ze starości.",
@@ -1696,7 +1696,7 @@
               "name": "Magiczna pułapka na strzałki",
               "page": 5,
               "entries": [
-                "W ścianach w tym obszarze wmurowano kilkanaście maleńkich lusterek, pozornie przypadkowych. Jeśli jakakolwiek żywa istota rzuca odbicie w jedno z tych luster, każde nienaruszone lustro przywołuje strzałkę magicznej mocy, która dziko przelatuje w powietrzu pod koniec tury tego stworzenia, atakując maksymalnie 12 stworzeń w korytarzu. Wykonaj pojedynczy rzut ataku na stworzenie z a {@hit 8} premia do trafienia, zadając 22 ({@damage 4d10}) wymusza obrażenia przy trafieniu.",
+                "W ścianach w tym obszarze wmurowano kilkanaście maleńkich lusterek, pozornie przypadkowych. Jeśli jakakolwiek żywa istota rzuca odbicie w jedno z tych luster, każde nienaruszone lustro przywołuje strzałkę magicznej mocy, która dziko przelatuje w powietrzu pod koniec tury tego stworzenia, atakując maksymalnie 12 stworzeń w korytarzu. Wykonaj pojedynczy rzut ataku na stworzenie z a {@hit 8} premia do trafienia, zadając 22 ({@damage 4d10}) obrażeń od mocy przy trafieniu.",
                 "Lustra można usunąć za pomocą różnych narzędzi i pomyślnego testu umiejętności ({@dc 13}) lub zaatakowany (KP 15, 2 punkty wytrzymałości), aby wyłączyć pułapkę. Każde wyłączone lustro zmniejsza premię do ataku pułapki o 1."
               ],
               "id": "019"
@@ -1715,7 +1715,7 @@
           "name": "Magiczna pułapka na strzałki",
           "page": 5,
           "entries": [
-            "W ścianach w tym obszarze wmurowano kilkanaście maleńkich lusterek, pozornie przypadkowych. Jeśli jakakolwiek żywa istota rzuca odbicie w jedno z tych luster, każde nienaruszone lustro przywołuje strzałkę magicznej mocy, która dziko przelatuje w powietrzu pod koniec tury tego stworzenia, atakując maksymalnie 12 stworzeń w korytarzu. Wykonaj pojedynczy rzut ataku na stworzenie z a {@hit 8} premia do trafienia, zadając 22 ({@damage 4d10}) wymusza obrażenia przy trafieniu.",
+            "W ścianach w tym obszarze wmurowano kilkanaście maleńkich lusterek, pozornie przypadkowych. Jeśli jakakolwiek żywa istota rzuca odbicie w jedno z tych luster, każde nienaruszone lustro przywołuje strzałkę magicznej mocy, która dziko przelatuje w powietrzu pod koniec tury tego stworzenia, atakując maksymalnie 12 stworzeń w korytarzu. Wykonaj pojedynczy rzut ataku na stworzenie z a {@hit 8} premia do trafienia, zadając 22 ({@damage 4d10}) obrażeń od mocy przy trafieniu.",
             "Lustra można usunąć za pomocą różnych narzędzi i pomyślnego testu umiejętności ({@dc 13}) lub zaatakowany (KP 15, 2 punkty wytrzymałości), aby wyłączyć pułapkę. Każde wyłączone lustro zmniejsza premię do ataku pułapki o 1."
           ],
           "id": "019"
@@ -1728,7 +1728,7 @@
       "name": "Magiczna pułapka na strzałki",
       "page": 5,
       "entries": [
-        "W ścianach w tym obszarze wmurowano kilkanaście maleńkich lusterek, pozornie przypadkowych. Jeśli jakakolwiek żywa istota rzuca odbicie w jedno z tych luster, każde nienaruszone lustro przywołuje strzałkę magicznej mocy, która dziko przelatuje w powietrzu pod koniec tury tego stworzenia, atakując maksymalnie 12 stworzeń w korytarzu. Wykonaj pojedynczy rzut ataku na stworzenie z a {@hit 8} premia do trafienia, zadając 22 ({@damage 4d10}) wymusza obrażenia przy trafieniu.",
+        "W ścianach w tym obszarze wmurowano kilkanaście maleńkich lusterek, pozornie przypadkowych. Jeśli jakakolwiek żywa istota rzuca odbicie w jedno z tych luster, każde nienaruszone lustro przywołuje strzałkę magicznej mocy, która dziko przelatuje w powietrzu pod koniec tury tego stworzenia, atakując maksymalnie 12 stworzeń w korytarzu. Wykonaj pojedynczy rzut ataku na stworzenie z a {@hit 8} premia do trafienia, zadając 22 ({@damage 4d10}) obrażeń od mocy przy trafieniu.",
         "Lustra można usunąć za pomocą różnych narzędzi i pomyślnego testu umiejętności ({@dc 13}) lub zaatakowany (KP 15, 2 punkty wytrzymałości), aby wyłączyć pułapkę. Każde wyłączone lustro zmniejsza premię do ataku pułapki o 1."
       ],
       "id": "019"
@@ -1966,7 +1966,7 @@
                 "Po aktywacji długie włócznie pokryte mieczowymi ostrzami natychmiast przebijają się przez płytki podłogowe od dołu, wbijając się w powietrze na wysokość prawie 6 cali pod dziwnymi kątami. (Włócznie są przymocowane do metalowego stojaka pod podłogą; stojak ten wznosi się coraz wyżej z każdą rundą, aż ostrza w końcu osiągną sufit, czyli maksymalny limit pułapki.)",
                 "Następnie podłoga jest {@quickref difficult terrain||3}. Wszelkie stworzenia na podłodze w momencie pojawienia się włóczni muszą wykonać rzut obronny na Zręczność {@dc 15}, otrzymując 22 ({@damage 4d10}) obrażenia kłute w przypadku niepowodzenia lub połowę mniej w przypadku sukcesu.",
                 "Następnie, przy liczbie inicjatywy wynoszącej 20 i 10 (przegrana remisu inicjatywy), ostrza wbijają się 1 stopę wyżej w kierunku sufitu. Każde stworzenie znajdujące się na obszarze w turze pułapki musi spróbować wykonać nową rzut obronny na Zręczność {@dc 15}, aby uniknąć 11 ({@damage 2d10}) obrażenia sieczne, gdy ostrza przecinają je.",
-                "Sukces test Zręczności {@dc 15} z {@item Thieves' Tools|PHB} (lub podobny) może wyłączyć tę pułapkę, wchodząc w interakcję z mechanizmem znajdującym się wewnątrz dołu pod obszarem 5.",
+                "Udany test Zręczności {@dc 15} z {@item Thieves' Tools|PHB} (lub podobny) może wyłączyć tę pułapkę, wchodząc w interakcję z mechanizmem znajdującym się wewnątrz dołu pod obszarem 5.",
                 "Ścieżkę można przełamać przez obszar, atakując drzewce włóczni na dowolnym obszarze o długości 5 stóp (KP 12, 12 punktów wytrzymałości)."
               ],
               "id": "02b"
@@ -1976,7 +1976,7 @@
               "name": "Klatka",
               "page": 7,
               "entries": [
-                "Pułapka nie ma wpływu na przestrzeń pod podium. Do klatki otaczającej podium można dostać się przez zamkniętą bramę naprzeciwko wejścia. Postać może otworzyć zamek, jeśli zakończy się sukcesem w teście Zręczności {@dc 20} ({@item Thieves' Tools|PHB}) sprawdzać."
+                "Pułapka nie ma wpływu na przestrzeń pod podium. Do klatki otaczającej podium można dostać się przez zamkniętą bramę naprzeciwko wejścia. Postać może otworzyć zamek, zdając test Zręczności {@dc 20} ({@item Thieves' Tools|PHB}) sprawdzać."
               ],
               "id": "02c"
             }
@@ -2007,7 +2007,7 @@
                 "Imię i tożsamość Sylvene jako czarodziejki \"podróżującej po planach\".",
                 "\"Moja wyspa zostanie zbudowana z magicznego kamienia, który zdobyłem niedawno - półplanu mojego własnego projektu\".",
                 "Zaklęcia magicznego kręgu, wiernego psa Mordenkainena i kręgu teleportacji.",
-                "Przepis na gulasz ziemniaczano-porowy z szalotką i czosnkiem.",
+                "Przepis na zupę ziemniaczano-porową z szalotką i czosnkiem.",
                 "Nazwa (Kolendra) i lokalizacja pomnika wiernego psa na terenie 2 schroniska (w części 3): \"Przy kominku śpi kolendra. Jaki grzeczny chłopiec\".",
                 "Notatki wyjaśniające, \"jak będzie działać czas na mojej wyspie\" (po jednej godzinie o świcie, dniu, zmierzchu i nocy).",
                 "Lista strażników opiekujących się półplanem: Ahma, Noa, Ohwo i Seero."
@@ -2039,7 +2039,7 @@
             "Po aktywacji długie włócznie pokryte mieczowymi ostrzami natychmiast przebijają się przez płytki podłogowe od dołu, wbijając się w powietrze na wysokość prawie 6 cali pod dziwnymi kątami. (Włócznie są przymocowane do metalowego stojaka pod podłogą; stojak ten wznosi się coraz wyżej z każdą rundą, aż ostrza w końcu osiągną sufit, czyli maksymalny limit pułapki.)",
             "Następnie podłoga jest {@quickref difficult terrain||3}. Wszelkie stworzenia na podłodze w momencie pojawienia się włóczni muszą wykonać rzut obronny na Zręczność {@dc 15}, otrzymując 22 ({@damage 4d10}) obrażenia kłute w przypadku niepowodzenia lub połowę mniej w przypadku sukcesu.",
             "Następnie, przy liczbie inicjatywy wynoszącej 20 i 10 (przegrana remisu inicjatywy), ostrza wbijają się 1 stopę wyżej w kierunku sufitu. Każde stworzenie znajdujące się na obszarze w turze pułapki musi spróbować wykonać nową rzut obronny na Zręczność {@dc 15}, aby uniknąć 11 ({@damage 2d10}) obrażenia sieczne, gdy ostrza przecinają je.",
-            "Sukces test Zręczności {@dc 15} z {@item Thieves' Tools|PHB} (lub podobny) może wyłączyć tę pułapkę, wchodząc w interakcję z mechanizmem znajdującym się wewnątrz dołu pod obszarem 5.",
+            "Udany test Zręczności {@dc 15} z {@item Thieves' Tools|PHB} (lub podobny) może wyłączyć tę pułapkę, wchodząc w interakcję z mechanizmem znajdującym się wewnątrz dołu pod obszarem 5.",
             "Ścieżkę można przełamać przez obszar, atakując drzewce włóczni na dowolnym obszarze o długości 5 stóp (KP 12, 12 punktów wytrzymałości)."
           ],
           "id": "02b"
@@ -2049,7 +2049,7 @@
           "name": "Klatka",
           "page": 7,
           "entries": [
-            "Pułapka nie ma wpływu na przestrzeń pod podium. Do klatki otaczającej podium można dostać się przez zamkniętą bramę naprzeciwko wejścia. Postać może otworzyć zamek, jeśli zakończy się sukcesem w teście Zręczności {@dc 20} ({@item Thieves' Tools|PHB}) sprawdzać."
+            "Pułapka nie ma wpływu na przestrzeń pod podium. Do klatki otaczającej podium można dostać się przez zamkniętą bramę naprzeciwko wejścia. Postać może otworzyć zamek, zdając test Zręczności {@dc 20} ({@item Thieves' Tools|PHB}) sprawdzać."
           ],
           "id": "02c"
         }
@@ -2065,7 +2065,7 @@
         "Po aktywacji długie włócznie pokryte mieczowymi ostrzami natychmiast przebijają się przez płytki podłogowe od dołu, wbijając się w powietrze na wysokość prawie 6 cali pod dziwnymi kątami. (Włócznie są przymocowane do metalowego stojaka pod podłogą; stojak ten wznosi się coraz wyżej z każdą rundą, aż ostrza w końcu osiągną sufit, czyli maksymalny limit pułapki.)",
         "Następnie podłoga jest {@quickref difficult terrain||3}. Wszelkie stworzenia na podłodze w momencie pojawienia się włóczni muszą wykonać rzut obronny na Zręczność {@dc 15}, otrzymując 22 ({@damage 4d10}) obrażenia kłute w przypadku niepowodzenia lub połowę mniej w przypadku sukcesu.",
         "Następnie, przy liczbie inicjatywy wynoszącej 20 i 10 (przegrana remisu inicjatywy), ostrza wbijają się 1 stopę wyżej w kierunku sufitu. Każde stworzenie znajdujące się na obszarze w turze pułapki musi spróbować wykonać nową rzut obronny na Zręczność {@dc 15}, aby uniknąć 11 ({@damage 2d10}) obrażenia sieczne, gdy ostrza przecinają je.",
-        "Sukces test Zręczności {@dc 15} z {@item Thieves' Tools|PHB} (lub podobny) może wyłączyć tę pułapkę, wchodząc w interakcję z mechanizmem znajdującym się wewnątrz dołu pod obszarem 5.",
+        "Udany test Zręczności {@dc 15} z {@item Thieves' Tools|PHB} (lub podobny) może wyłączyć tę pułapkę, wchodząc w interakcję z mechanizmem znajdującym się wewnątrz dołu pod obszarem 5.",
         "Ścieżkę można przełamać przez obszar, atakując drzewce włóczni na dowolnym obszarze o długości 5 stóp (KP 12, 12 punktów wytrzymałości)."
       ],
       "id": "02b"
@@ -2075,7 +2075,7 @@
       "name": "Klatka",
       "page": 7,
       "entries": [
-        "Pułapka nie ma wpływu na przestrzeń pod podium. Do klatki otaczającej podium można dostać się przez zamkniętą bramę naprzeciwko wejścia. Postać może otworzyć zamek, jeśli zakończy się sukcesem w teście Zręczności {@dc 20} ({@item Thieves' Tools|PHB}) sprawdzać."
+        "Pułapka nie ma wpływu na przestrzeń pod podium. Do klatki otaczającej podium można dostać się przez zamkniętą bramę naprzeciwko wejścia. Postać może otworzyć zamek, zdając test Zręczności {@dc 20} ({@item Thieves' Tools|PHB}) sprawdzać."
       ],
       "id": "02c"
     },
@@ -2093,7 +2093,7 @@
             "Imię i tożsamość Sylvene jako czarodziejki \"podróżującej po planach\".",
             "\"Moja wyspa zostanie zbudowana z magicznego kamienia, który zdobyłem niedawno - półplanu mojego własnego projektu\".",
             "Zaklęcia magicznego kręgu, wiernego psa Mordenkainena i kręgu teleportacji.",
-            "Przepis na gulasz ziemniaczano-porowy z szalotką i czosnkiem.",
+            "Przepis na zupę ziemniaczano-porową z szalotką i czosnkiem.",
             "Nazwa (Kolendra) i lokalizacja pomnika wiernego psa na terenie 2 schroniska (w części 3): \"Przy kominku śpi kolendra. Jaki grzeczny chłopiec\".",
             "Notatki wyjaśniające, \"jak będzie działać czas na mojej wyspie\" (po jednej godzinie o świcie, dniu, zmierzchu i nocy).",
             "Lista strażników opiekujących się półplanem: Ahma, Noa, Ohwo i Seero."
@@ -2133,7 +2133,7 @@
             "offsetY": 28,
             "distance": 586
           },
-          "imageType": "mapa",
+          "imageType": "map",
           "credit": "Will Hindmarch",
           "id": "05e"
         },
@@ -2142,7 +2142,7 @@
           "entries": [
             {
               "type": "entries",
-              "name": "Funkcje ogólne",
+              "name": "Cechy Ogólne",
               "page": 7,
               "entries": [
                 "Wyspa Sylvene jest prawie prostokątna, ma około trzech mil długości i dwóch mil szerokości.",
@@ -2227,7 +2227,7 @@
           "name": "Strażnicy Sanktuarium",
           "page": 8,
           "entries": [
-            "Pewnego razu cztery stworzenia czuwały nad wyspą. Cała czwórka była osobliwymi, zmiennokształtnymi stworzeniami, zwanymi {@creature usagt|AitFR-THP}, przywieziony z odległego samolotu przez Sylvene, aby utrzymać tutejsze tereny pod jej nieobecność. Chociaż nigdy nie wróciła, czterech strażników pozostało. Ich imiona to Ahma, Noa, Ohwo i Seero.",
+            "Pewnego razu cztery stworzenia czuwały nad wyspą. Cała czwórka była osobliwymi, zmiennokształtnymi stworzeniami, zwanymi {@creature usagt|AitFR-THP}, przywieziony z odległego planu przez Sylvene, aby utrzymać tutejsze tereny pod jej nieobecność. Chociaż nigdy nie wróciła, czterech strażników pozostało. Ich imiona to Ahma, Noa, Ohwo i Seero.",
             "Sylvene zawarła pakt ze strażnikami: jeśli pozostaną, utrzymają razem półplan i w zamian będą tam żyć w pokoju. Sylvene przynosiła im jedzenie i napoje z Faerunu. Będą czuwać, zajmować się gośćmi, a Noa będzie dostrojona do zwornika w piwnicy schroniska.",
             "Niestety, Tyreus nie ufał strażnikom sanktuarium i nie chciał ich zrozumieć. W przypływie wściekłości zabił Seero.",
             "Trzej ocalali strażnicy usagt są {@condition invisible} i w ukryciu, czekając, co zrobi Morwena, i mając nadzieję, że nie będą musieli opuszczać sanktuarium, aby całkowicie się rozpuścić i uciec do innego planu. Kiedy poszukiwacze przygód przybywają, strażnicy obserwują ich w nadziei, że uda im się współpracować, aby ocalić to miejsce.",
@@ -2305,7 +2305,7 @@
       "entries": [
         {
           "type": "entries",
-          "name": "Funkcje ogólne",
+          "name": "Cechy Ogólne",
           "page": 7,
           "entries": [
             "Wyspa Sylvene jest prawie prostokątna, ma około trzech mil długości i dwóch mil szerokości.",
@@ -2370,7 +2370,7 @@
     },
     "1:031": {
       "type": "entries",
-      "name": "Funkcje ogólne",
+      "name": "Cechy Ogólne",
       "page": 7,
       "entries": [
         "Wyspa Sylvene jest prawie prostokątna, ma około trzech mil długości i dwóch mil szerokości.",
@@ -2422,7 +2422,7 @@
       "name": "Strażnicy Sanktuarium",
       "page": 8,
       "entries": [
-        "Pewnego razu cztery stworzenia czuwały nad wyspą. Cała czwórka była osobliwymi, zmiennokształtnymi stworzeniami, zwanymi {@creature usagt|AitFR-THP}, przywieziony z odległego samolotu przez Sylvene, aby utrzymać tutejsze tereny pod jej nieobecność. Chociaż nigdy nie wróciła, czterech strażników pozostało. Ich imiona to Ahma, Noa, Ohwo i Seero.",
+        "Pewnego razu cztery stworzenia czuwały nad wyspą. Cała czwórka była osobliwymi, zmiennokształtnymi stworzeniami, zwanymi {@creature usagt|AitFR-THP}, przywieziony z odległego planu przez Sylvene, aby utrzymać tutejsze tereny pod jej nieobecność. Chociaż nigdy nie wróciła, czterech strażników pozostało. Ich imiona to Ahma, Noa, Ohwo i Seero.",
         "Sylvene zawarła pakt ze strażnikami: jeśli pozostaną, utrzymają razem półplan i w zamian będą tam żyć w pokoju. Sylvene przynosiła im jedzenie i napoje z Faerunu. Będą czuwać, zajmować się gośćmi, a Noa będzie dostrojona do zwornika w piwnicy schroniska.",
         "Niestety, Tyreus nie ufał strażnikom sanktuarium i nie chciał ich zrozumieć. W przypływie wściekłości zabił Seero.",
         "Trzej ocalali strażnicy usagt są {@condition invisible} i w ukryciu, czekając, co zrobi Morwena, i mając nadzieję, że nie będą musieli opuszczać sanktuarium, aby całkowicie się rozpuścić i uciec do innego planu. Kiedy poszukiwacze przygód przybywają, strażnicy obserwują ich w nadziei, że uda im się współpracować, aby ocalić to miejsce.",
@@ -2509,7 +2509,7 @@
           "title": "Mapa 3",
           "width": 1894,
           "height": 1713,
-          "imageType": "mapa",
+          "imageType": "map",
           "grid": {
             "type": "square",
             "size": 52,
@@ -2698,7 +2698,7 @@
           "entries": [
             {
               "type": "entries",
-              "name": "Funkcje ogólne",
+              "name": "Cechy Ogólne",
               "page": 10,
               "entries": [
                 "Ukryta Strona wykonana jest z grubych drewnianych belek i otynkowanych kamieni, zaprezentowana w prostym, jasnym stylu z szerokim, płaskim dachem. Układ miejsca przedstawiono na mapie 3.",
@@ -2752,7 +2752,7 @@
       "entries": [
         {
           "type": "entries",
-          "name": "Funkcje ogólne",
+          "name": "Cechy Ogólne",
           "page": 10,
           "entries": [
             "Ukryta Strona wykonana jest z grubych drewnianych belek i otynkowanych kamieni, zaprezentowana w prostym, jasnym stylu z szerokim, płaskim dachem. Układ miejsca przedstawiono na mapie 3.",
@@ -2800,7 +2800,7 @@
     },
     "1:03c": {
       "type": "entries",
-      "name": "Funkcje ogólne",
+      "name": "Cechy Ogólne",
       "page": 10,
       "entries": [
         "Ukryta Strona wykonana jest z grubych drewnianych belek i otynkowanych kamieni, zaprezentowana w prostym, jasnym stylu z szerokim, płaskim dachem. Układ miejsca przedstawiono na mapie 3.",
@@ -3159,14 +3159,14 @@
           "items": [
             {
               "type": "item",
-              "name": "Pisanie przygodowe i mapy",
+              "name": "Tekst Przygody i Mapy",
               "entries": [
                 "Willa Hindmarcha"
               ]
             },
             {
               "type": "item",
-              "name": "Projektant graficzny przygodowy",
+              "name": "Projektant Graficzny Przygody",
               "entries": [
                 "Bree Heiss"
               ]
@@ -3180,7 +3180,7 @@
             },
             {
               "type": "item",
-              "name": "Przygody w zapomnianych krainach prowadzą",
+              "name": "Kierownicy Zestawu Adventures in the Forgotten Realms",
               "entries": [
                 "James Wyatt (narracja), Zach Stella (grafika), przy udziale Tylera Jacobsona"
               ]

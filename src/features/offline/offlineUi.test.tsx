@@ -399,6 +399,17 @@ describe('service worker registration', () => {
     });
     containerListeners.get('controllerchange')!();
     expect(useOfflineStore.getState().controlled).toBe(true);
+    const postMessage = vi.fn();
+    container.controller = { postMessage };
+    const entries = vi
+      .spyOn(performance, 'getEntriesByType')
+      .mockReturnValue([{ name: 'https://fumble.test/a.js' }] as PerformanceEntryList);
+    containerListeners.get('controllerchange')!();
+    expect(postMessage).toHaveBeenCalledWith({
+      type: 'REMEMBER',
+      urls: ['https://fumble.test/a.js'],
+    });
+    entries.mockRestore();
 
     container.controller = {};
     registrationListeners.get('updatefound')!();
@@ -412,6 +423,8 @@ describe('service worker registration', () => {
 
     await registerServiceWorker(true, '/');
     expect(useOfflineStore.getState()).toMatchObject({ controlled: true, waiting });
+    containerListeners.get('controllerchange')!();
+    expect(postMessage).toHaveBeenCalledTimes(1);
   });
 
   it('marks failed registration as unsupported', async () => {

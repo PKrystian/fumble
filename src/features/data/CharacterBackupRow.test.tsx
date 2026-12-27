@@ -87,7 +87,7 @@ describe('CharacterBackupRow', () => {
     const first = mount();
     expect(screen.getByText('Characters: 0')).toBeVisible();
     expect(
-      screen.getByRole('button', { name: 'Characters: download a backup' }),
+      screen.getByRole('button', { name: 'Download backup: Characters' }),
     ).toBeDisabled();
     first.unmount();
     seed([hero('Mira')]);
@@ -96,9 +96,7 @@ describe('CharacterBackupRow', () => {
       'href',
       '/character/',
     );
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Characters: download a backup' }),
-    );
+    fireEvent.click(screen.getByRole('button', { name: 'Download backup: Characters' }));
     expect(mocks.download).toHaveBeenLastCalledWith(
       expect.stringContaining('"layout"'),
       'fumble-characters.json',
@@ -109,9 +107,7 @@ describe('CharacterBackupRow', () => {
     mocks.download.mockImplementation(() => {
       throw new Error('blocked');
     });
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Characters: download a backup' }),
-    );
+    fireEvent.click(screen.getByRole('button', { name: 'Download backup: Characters' }));
     expect(screen.getByRole('alert')).toHaveTextContent('The file could not be created.');
   });
 
@@ -119,7 +115,7 @@ describe('CharacterBackupRow', () => {
     seed([hero('Mira')]);
     const busy = mount(true);
     expect(
-      screen.getByRole('button', { name: 'Characters: import from a file' }),
+      screen.getByRole('button', { name: 'Import from file: Characters' }),
     ).toBeDisabled();
     busy.unmount();
     localStorage.setItem(CHARACTERS_KEY, '{broken');
@@ -127,7 +123,7 @@ describe('CharacterBackupRow', () => {
     mount();
     expect(screen.getByText(/needs attention/)).toBeVisible();
     expect(
-      screen.getByRole('button', { name: 'Characters: import from a file' }),
+      screen.getByRole('button', { name: 'Import from file: Characters' }),
     ).toBeDisabled();
   });
 
@@ -136,9 +132,7 @@ describe('CharacterBackupRow', () => {
     seed([mira]);
     mount();
     const click = vi.spyOn(HTMLInputElement.prototype, 'click');
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Characters: import from a file' }),
-    );
+    fireEvent.click(screen.getByRole('button', { name: 'Import from file: Characters' }));
     expect(click).toHaveBeenCalled();
     await upload(
       characterFileText([{ ...mira, name: 'Mira v2' }, hero('Nowa'), hero(' ')], {
@@ -194,7 +188,7 @@ describe('CharacterBackupRow', () => {
     expect(names()).toEqual(['Mira', 'Ola']);
     fireEvent.click(within(dialog).getByRole('button', { name: 'Replace and import' }));
     expect(useDialogStore.getState().request?.message).toBe(
-      'Replace 1 saved characters with the versions from this file?',
+      'Replace 1 saved character with the versions from this file?',
     );
     await answer(true);
     expect(names()).toEqual(['Mira v2', 'Ola']);
@@ -226,7 +220,7 @@ describe('CharacterBackupRow', () => {
     fireEvent.click(within(dialog).getByRole('checkbox', { name: /will be removed/ }));
     fireEvent.click(replace);
     expect(useDialogStore.getState().request?.message).toBe(
-      'Remove all 1 saved characters and import this file?',
+      'Remove 1 saved character and import this file?',
     );
     await answer(true);
     expect(names()).toEqual([]);
@@ -256,9 +250,15 @@ describe('CharacterBackupRow', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(
       'empty.json does not contain characters.',
     );
-    await upload('x'.repeat(10 * 1024 * 1024 + 1), 'huge.json');
+    const large = new File(['x'], 'huge.json');
+    Object.defineProperty(large, 'size', { value: 200 * 1024 * 1024 + 1 });
+    await act(async () => {
+      fireEvent.change(document.querySelector('input[type="file"]')!, {
+        target: { files: [large] },
+      });
+    });
     expect(screen.getByRole('alert')).toHaveTextContent(
-      'huge.json is larger than 10 MB.',
+      'huge.json is larger than 200 MB.',
     );
     await upload('{"id":"x","abilities":"nope"}', 'bad.json');
     expect(screen.getByRole('alert')).toHaveTextContent('bad.json is not a valid');

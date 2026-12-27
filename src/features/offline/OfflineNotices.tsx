@@ -5,7 +5,7 @@ import { useT } from '@/i18n/useT';
 import { applyUpdate, useOfflineStore } from './register';
 
 const TOAST =
-  'fixed bottom-4 left-4 right-4 z-[80] flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-ink-900 p-3 text-sm shadow-xl md:left-auto md:max-w-md print:hidden';
+  'flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-ink-900 p-3 text-sm shadow-xl';
 
 export function OfflineNotices() {
   const { t } = useT();
@@ -40,7 +40,7 @@ export function OfflineNotices() {
       <span className="min-w-0 flex-1">{t('offline.updateReady')}</span>
       <div className="flex gap-2">
         <Button size="sm" variant="primary" onClick={() => applyUpdate()}>
-          <RefreshCw size={14} aria-hidden="true" />
+          <RefreshCw size={16} aria-hidden="true" />
           {t('offline.reload')}
         </Button>
         <Button size="sm" onClick={() => useOfflineStore.setState({ waiting: null })}>

@@ -5,7 +5,7 @@ import { useT } from '@/i18n/useT';
 import { FormDialog } from '@/features/ui/FormDialog';
 import { Button, TextInput } from '@/features/ui/primitives';
 import { encodeShare, LONG_LINK } from './codec';
-import { prepareShare, type ShareEntry, shareName } from './entries';
+import { hasPrivateNotes, prepareShare, type ShareEntry, shareName } from './entries';
 
 export function ShareButton({
   entry,
@@ -22,15 +22,17 @@ export function ShareButton({
   const inputId = useId();
   const [link, setLink] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
+  const [withNotes, setWithNotes] = useState(false);
   const [copied, setCopied] = useState<'copied' | 'failed' | null>(null);
   const name = shareName(entry) || t('share.untitled');
 
-  const start = () => {
-    const prepared = prepareShare(entry);
+  const prepare = (notes: boolean) => {
+    const prepared = prepareShare(entry, notes);
+    setWithNotes(notes);
     setOpen(true);
     setLink(null);
     setCopied(null);
-    void encodeShare(prepared.kind, prepared.data).then((fragment) =>
+    void encodeShare(prepared.kind, prepared.data, locale).then((fragment) =>
       setLink(
         `${window.location.origin}${import.meta.env.BASE_URL.replace(/\/$/, '')}${localizePath(
           '/share',
@@ -48,7 +50,12 @@ export function ShareButton({
 
   return (
     <>
-      <Button size={size} className={className} aria-label={label} onClick={start}>
+      <Button
+        size={size}
+        className={className}
+        aria-label={label}
+        onClick={() => prepare(false)}
+      >
         <Share2 size={16} aria-hidden="true" /> {t('share.button')}
       </Button>
       {open && (
@@ -63,6 +70,17 @@ export function ShareButton({
         >
           <div className="flex flex-col gap-3 text-sm">
             <p className="text-ink-200">{t('share.dialog.description')}</p>
+            {hasPrivateNotes(entry) && (
+              <label className="flex min-h-10 items-center gap-2 text-ink-100">
+                <input
+                  type="checkbox"
+                  className="accent-arcane-500"
+                  checked={withNotes}
+                  onChange={(event) => prepare(event.target.checked)}
+                />
+                {t('share.dialog.withNotes')}
+              </label>
+            )}
             <label htmlFor={inputId} className="field-label">
               {t('share.dialog.link')}
             </label>

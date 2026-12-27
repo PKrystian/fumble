@@ -163,6 +163,9 @@ localized name automatically, so an untranslated tag still renders in Polish.
   (gitignored). CI does not rebuild; the committed JSON in `src/data/generated/` is what
   ships. Regenerating overwrites hand-fixes - prefer the `pl/` overlay.
 - `@mlc-ai/web-llm` is lazy-loaded on purpose (huge chunk; `chunkSizeWarningLimit: 7000`).
+- Never give two files in one folder names that differ only in letter case or extension
+  (`levelUp.ts` and `LevelUp.tsx`). Windows treats them as one file and the import loads the
+  wrong module, while Linux and CI stay green. `src/fileNames.test.ts` checks this.
 - Vite `base` is `/` for `fumble.krystianpinczak.com` (`BASE_PATH` overrides).
 - Strict TS: `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`,
   `verbatimModuleSyntax`. Match existing `?? []` / `!` / optional-spread patterns.

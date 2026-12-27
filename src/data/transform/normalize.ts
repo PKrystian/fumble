@@ -41,6 +41,7 @@ import type {
 import { SPELL_SCHOOLS, proficiencyBonus, slugify, stripMarkup } from './util';
 import type { Locale } from '../../i18n/locales';
 import { interpolateVariantEntries, variantInherits } from '../compendium/itemVariants';
+import { itemMechanics } from './itemMechanics';
 import {
   crToProficiency,
   formatAbilityChoices,
@@ -260,25 +261,90 @@ export interface RawSubrace {
   page?: number;
   srd52?: boolean;
   raceName: string;
+  raceSource?: string;
+  size?: string[];
+  speed?: RawSpecies['speed'];
+  creatureTypes?: string[];
   entries?: Entry[];
+}
+
+function replacedTrait(entry: Entry): string | undefined {
+  const data = (entry as { data?: { overwrite?: unknown } }).data;
+  return typeof data?.overwrite === 'string' ? data.overwrite : undefined;
+}
+
+function traitName(entry: Entry): string | undefined {
+  return typeof entry === 'string' ? undefined : (entry as { name?: string }).name;
+}
+
+export function findParentRace<T extends { name: string; source: string }>(
+  races: readonly T[],
+  sub: Pick<RawSubrace, 'raceName' | 'raceSource' | 'source'>,
+): T | undefined {
+  const source = (sub.raceSource ?? sub.source).toLowerCase();
+  return races.find(
+    (race) =>
+      race.name.toLowerCase() === sub.raceName.toLowerCase() &&
+      race.source.toLowerCase() === source,
+  );
+}
+
+export interface InheritedTrait {
+  from: 'parent' | 'own';
+  index: number;
+}
+
+export function inheritedTraits(
+  parent: readonly Entry[],
+  own: readonly Entry[],
+): InheritedTrait[] {
+  const used = new Set<number>();
+  const inherited = parent.flatMap((entry, index): InheritedTrait[] => {
+    const name = traitName(entry);
+    const at = name
+      ? own.findIndex((item) => replacedTrait(item) === name || traitName(item) === name)
+      : -1;
+    if (at < 0) return [{ from: 'parent', index }];
+    if (used.has(at)) return [];
+    used.add(at);
+    return [{ from: 'own', index: at }];
+  });
+  return [
+    ...inherited,
+    ...own.flatMap((_, index): InheritedTrait[] =>
+      used.has(index) ? [] : [{ from: 'own', index }],
+    ),
+  ];
 }
 
 export function normalizeSubrace(
   raw: RawSubrace,
   fluff: Map<string, string> = EMPTY_IMAGES,
-  _locale: Locale = 'en',
+  locale: Locale = 'en',
+  parent?: RawSpecies,
 ): SpeciesEntry {
   const name = raw.name ? `${raw.raceName} (${raw.name})` : raw.raceName;
+  const size = raw.size ?? parent?.size;
+  const speed = raw.speed ?? parent?.speed;
+  const types = raw.creatureTypes ?? parent?.creatureTypes;
+  const own = raw.entries ?? [];
+  const inherited = parent?.entries ?? [];
   return {
     ...baseFields({ ...raw, name }),
     ...imageField(fluff, name, raw.source),
-    size: '',
-    speed: '',
-
-    ...extractSpeeds(undefined),
-    creatureType: '',
+    size: size ? formatSize(size, locale) : '',
+    speed: speed == null ? '' : formatSpeed(speed, locale),
+    ...extractSpeeds(speed),
+    creatureType:
+      parent || types
+        ? (types ?? ['Humanoid'])
+            .map((type) => formatMonsterType(type, locale))
+            .join(', ')
+        : '',
     parentRace: raw.raceName,
-    entries: raw.entries ?? [],
+    entries: inheritedTraits(inherited, own).map(({ from, index }) =>
+      from === 'own' ? own[index]! : inherited[index]!,
+    ),
   };
 }
 
@@ -398,18 +464,21 @@ export function normalizeItem(
           masteryRefs: formatItemReferences(raw.mastery),
         }
       : {}),
+    ...itemMechanics(raw),
     ...(raw.variant ? { variant: raw.variant } : {}),
     entries: interpolateVariantEntries(raw.entries, variantInherits(raw.variant)),
   };
 }
 
+type RawSpellRef = string | { entry: string; hidden?: boolean };
+
 interface RawSpellcasting {
   name?: string;
   headerEntries?: Entry[];
   footerEntries?: Entry[];
-  will?: string[];
-  daily?: Record<string, string[]>;
-  spells?: Record<string, { slots?: number; spells?: string[] }>;
+  will?: RawSpellRef[];
+  daily?: Record<string, RawSpellRef[]>;
+  spells?: Record<string, { slots?: number; spells?: RawSpellRef[] }>;
 }
 
 export interface RawMonster {
@@ -454,6 +523,14 @@ export interface RawMonster {
   hasToken?: boolean;
 }
 
+function spellNames(list: readonly RawSpellRef[] | undefined): string {
+  return (list ?? [])
+    .flatMap((spell) =>
+      typeof spell === 'string' ? [spell] : spell.hidden ? [] : [spell.entry],
+    )
+    .join(', ');
+}
+
 function spellcastingSections(
   list: RawSpellcasting[] | undefined,
   locale: Locale = 'en',
@@ -461,17 +538,15 @@ function spellcastingSections(
   if (!list?.length) return [];
   return list.map((sc) => {
     const entries: Entry[] = [...(sc.headerEntries ?? [])];
-    if (sc.will?.length)
-      entries.push(
-        `${locale === 'pl' ? 'Na żądanie' : 'At will'}: ${sc.will.join(', ')}`,
-      );
+    const will = spellNames(sc.will);
+    if (will) entries.push(`${locale === 'pl' ? 'Na żądanie' : 'At will'}: ${will}`);
     for (const [key, spells] of Object.entries(sc.daily ?? {})) {
-      if (Array.isArray(spells) && spells.length) {
-        entries.push(`${formatDailyLabel(key, locale)}: ${spells.join(', ')}`);
-      }
+      const names = Array.isArray(spells) ? spellNames(spells) : '';
+      if (names) entries.push(`${formatDailyLabel(key, locale)}: ${names}`);
     }
     for (const [level, data] of Object.entries(sc.spells ?? {})) {
-      if (data.spells?.length) {
+      const names = spellNames(data.spells);
+      if (names) {
         const label =
           level === '0'
             ? locale === 'pl'
@@ -482,7 +557,7 @@ function spellcastingSections(
                   ? ` (${data.slots} ${locale === 'pl' ? 'miejsc' : 'slots'})`
                   : ''
               }`;
-        entries.push(`${label}: ${data.spells.join(', ')}`);
+        entries.push(`${label}: ${names}`);
       }
     }
     if (sc.footerEntries?.length) entries.push(...sc.footerEntries);
@@ -1009,6 +1084,11 @@ interface RawClass {
   classFeatures?: Array<string | RawFeatureRef>;
   classTableGroups?: RawTableGroup[];
   subclassTitle?: string;
+  startingEquipment?: { entries?: Entry[]; default?: string[]; goldAlternative?: string };
+  multiclassing?: {
+    requirements?: Record<string, unknown>;
+    proficienciesGained?: Parameters<typeof formatStartingProficiencies>[0];
+  };
 }
 
 interface RawSubclass {
@@ -1017,6 +1097,7 @@ interface RawSubclass {
   shortName?: string;
   className?: string;
   subclassFeatures?: Array<string | RawFeatureRef>;
+  additionalSpells?: Array<Record<string, unknown>>;
   subclassTableGroups?: RawTableGroup[];
 }
 
@@ -1035,8 +1116,18 @@ function cellToString(
   if (cell == null) return '-';
   if (typeof cell === 'number') return `${cell}`;
   if (typeof cell === 'string') return stripMarkup(cell) || '-';
-  const obj = cell as { entry?: string; value?: number };
+  const obj = cell as {
+    type?: string;
+    entry?: string;
+    value?: number;
+    toRoll?: Array<{ number: number; faces: number }>;
+  };
   if (typeof obj.entry === 'string') return stripMarkup(obj.entry);
+  if (Array.isArray(obj.toRoll))
+    return obj.toRoll.map((roll) => `${roll.number}d${roll.faces}`).join(' + ') || '-';
+  if (typeof obj.value === 'number' && obj.type === 'bonusSpeed')
+    return obj.value > 0 ? `+${obj.value} ft.` : '-';
+  if (typeof obj.value === 'number' && obj.type === 'bonus') return `+${obj.value}`;
   if (typeof obj.value === 'number') return `${obj.value}`;
   return '-';
 }
@@ -1228,7 +1319,81 @@ function resolveFeatures(
   return out;
 }
 
+function startingEquipment(raw: RawClass): Entry[] | undefined {
+  const equipment = raw.startingEquipment;
+  if (equipment?.entries?.length) return equipment.entries;
+  if (!equipment?.default?.length) return undefined;
+  return [
+    { type: 'list', items: equipment.default },
+    ...(equipment.goldAlternative ? [`${equipment.goldAlternative} GP`] : []),
+  ];
+}
+
+const MULTICLASS_SCORE = 13;
+
+export function multiclassRequirementText(
+  raw: Pick<RawClass, 'multiclassing' | 'primaryAbility'>,
+  locale: Locale = 'en',
+): string {
+  const listed = raw.multiclassing?.requirements;
+  const either = Array.isArray(listed?.or)
+    ? (listed.or as Record<string, unknown>[])
+    : [];
+  const options = either.length
+    ? either.flatMap((entry) => Object.keys(entry).map((key) => [key]))
+    : listed
+      ? [Object.keys(listed)]
+      : (raw.primaryAbility ?? []).map((entry) => Object.keys(entry));
+  return options
+    .map((keys) =>
+      keys
+        .map((key) => `${formatAbilityList([key], locale)} ${MULTICLASS_SCORE}`)
+        .join(locale === 'pl' ? ' i ' : ' and '),
+    )
+    .join(locale === 'pl' ? ' lub ' : ' or ');
+}
+
+function multiclassFields(raw: RawClass, locale: Locale): Partial<ClassEntry> {
+  if (!raw.multiclassing) return {};
+  const proficiencies = formatStartingProficiencies(
+    raw.multiclassing.proficienciesGained,
+    locale,
+  );
+  return {
+    multiclassRequirement: multiclassRequirementText(raw, locale),
+    ...(proficiencies ? { multiclassProficiencies: proficiencies } : {}),
+  };
+}
+
 type KeepFn = (x: { source: string; _copy?: unknown }) => boolean;
+
+function namedSpells(value: unknown): string[] {
+  if (typeof value === 'string') return [slugify(value.replace(/[#|].*$/, ''))];
+  if (Array.isArray(value)) return value.flatMap(namedSpells);
+  if (typeof value !== 'object' || value === null) return [];
+  if ('choose' in value || 'all' in value) return [];
+  return Object.values(value).flatMap(namedSpells);
+}
+
+export function grantedSpells(
+  blocks: RawSubclass['additionalSpells'],
+): Array<{ level: number; spells: string[] }> {
+  if (blocks?.length !== 1) return [];
+  const levels = new Map<number, Set<string>>();
+  for (const kind of ['known', 'innate', 'prepared']) {
+    const group = blocks[0]![kind];
+    if (typeof group !== 'object' || group === null) continue;
+    for (const [key, value] of Object.entries(group)) {
+      const level = key === '_' ? 1 : Number(key);
+      const spells = namedSpells(value);
+      if (!Number.isInteger(level) || !spells.length) continue;
+      levels.set(level, new Set([...(levels.get(level) ?? []), ...spells]));
+    }
+  }
+  return [...levels]
+    .sort(([a], [b]) => a - b)
+    .map(([level, spells]) => ({ level, spells: [...spells] }));
+}
 
 function buildSubclasses(
   subclassData: RawSubclass[],
@@ -1247,6 +1412,7 @@ function buildSubclasses(
   return [...byKey.values()]
     .map<ClassSubclass>((sub) => {
       const media = fluff.get(`${sub.name.toLowerCase()}|${sub.source}`);
+      const spells = grantedSpells(sub.additionalSpells);
       return {
         name: sub.name,
         source: sub.source,
@@ -1263,6 +1429,7 @@ function buildSubclasses(
         ...(sub.subclassTableGroups?.length
           ? { table: tableGroupColumns(sub.subclassTableGroups) }
           : {}),
+        ...(spells.length ? { grantedSpells: spells } : {}),
       };
     })
     .sort((a, b) => a.name.localeCompare(b.name) || a.source.localeCompare(b.source));
@@ -1298,6 +1465,7 @@ export function normalizeClasses(
       subclassFluff,
     );
 
+    const equipment = startingEquipment(raw);
     classes.push({
       ...baseFields(raw),
       ...imageField(fluff, raw.name, raw.source),
@@ -1310,6 +1478,8 @@ export function normalizeClasses(
       weaponProficiencies: formatProfList(raw.startingProficiencies?.weapons, locale),
       toolProficiencies: formatProfList(raw.startingProficiencies?.tools, locale),
       subclassTitle: raw.subclassTitle ?? (locale === 'pl' ? 'Podklasa' : 'Subclass'),
+      ...(equipment ? { startingEquipment: equipment } : {}),
+      ...multiclassFields(raw, locale),
       table: buildClassTable(raw, features, locale),
       features,
       subclasses,

@@ -17,7 +17,7 @@ for (const locale of ['pl', 'en'] as const) {
     await page.goto(`${prefix}/wiki/`);
     await expect(
       page.getByRole('heading', {
-        name: locale === 'pl' ? 'Wybierz kampanię' : 'Choose a campaign',
+        name: locale === 'pl' ? 'Wiki kampanii' : 'Campaign wiki',
       }),
     ).toBeVisible();
     const tomb = page.locator('main a').filter({ hasText: 'Grobowiec Zagłady' });
@@ -43,6 +43,10 @@ for (const locale of ['pl', 'en'] as const) {
     let panel = await catalog(page, label);
     await panel.getByRole('searchbox').fill('  SLONCE  ');
     await panel.getByRole('combobox').selectOption({ label: 'Postacie' });
+    await expect(panel.locator('nav a').first()).toHaveAttribute(
+      'href',
+      /category=Postacie/,
+    );
     await expect(panel.getByRole('status')).not.toContainText(
       locale === 'pl' ? 'Wyniki: 0,' : '0 results,',
     );

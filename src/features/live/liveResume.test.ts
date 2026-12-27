@@ -209,6 +209,10 @@ describe('live session resume and DM changes', () => {
     resumeLiveHost();
     await flush();
     act(() => lastPeer().emit('error', { type: 'network' }));
+    expect(readHostSession()).toBe('ABCD23');
+    resumeLiveHost();
+    await flush();
+    act(() => lastPeer().emit('error', { type: 'server-error' }));
     expect(readHostSession()).toBeNull();
   });
 

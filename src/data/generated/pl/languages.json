@@ -3,7 +3,7 @@
     "name": "Aarakocki",
     "script": "",
     "entries": [],
-    "typicalSpeakers": "{@creature Aarakocra Aeromancer|XMM}, {@creature Aarakocra Skirmisher|XMM}",
+    "typicalSpeakers": "{@creature Aarakocra Aeromancer|XMM|Aarakocra Aeromanta}, {@creature Aarakocra Skirmisher|XMM|Aarakocra Harcownik}",
     "languageType": "Język"
   },
   "aarakocra-mm": {
@@ -69,7 +69,7 @@
     "entries": []
   },
   "blink-dog": {
-    "name": "Migoczącego Psa",
+    "name": "Mrugającego Psa",
     "script": "",
     "typicalSpeakers": "{@creature Blink Dog||mrugnij Psy}",
     "languageType": "Język",
@@ -87,7 +87,7 @@
     "script": "",
     "languageType": "Język",
     "entries": [],
-    "typicalSpeakers": "{@creature Bullywug Bog Sage|XMM}, {@creature Bullywug Warrior|XMM}"
+    "typicalSpeakers": "{@creature Bullywug Bog Sage|XMM|Bagienny Mędrzec Bullywugów}, {@creature Bullywug Warrior|XMM|Wojownik Bullywugów}"
   },
   "bullywug-mm": {
     "name": "Bullywugi",
@@ -281,7 +281,7 @@
     "script": "Espruar"
   },
   "deep-crow": {
-    "name": "Głębinowych Kruków",
+    "name": "Głębinowej Wrony",
     "script": "",
     "typicalSpeakers": "{@creature Deep Crow|AI|głębokie wrony}",
     "languageType": "Język",
@@ -324,7 +324,7 @@
     "name": "Smoczy",
     "languageType": "Egzotyczny",
     "script": "Smoczy",
-    "typicalSpeakers": "{@filter Smoki|bestiary|source=ERLW|type=dragon}, {@filter Smocze Dziecię|bestiary|type=humanoid|tag=any Race;dragonborn|source=ERLW}"
+    "typicalSpeakers": "{@filter Smoki|bestiary|source=ERLW|type=dragon}, {@filter Smokorodzony|bestiary|type=humanoid|tag=any Race;dragonborn|source=ERLW}"
   },
   "draconic-ggr": {
     "name": "Smoczy",
@@ -345,7 +345,7 @@
     ],
     "languageType": "Egzotyczny",
     "script": "Smoczy",
-    "typicalSpeakers": "{@filter Smoki|bestiary|type=dragon}, {@race Dragonborn}"
+    "typicalSpeakers": "{@filter Smoki|bestiary|type=dragon}, {@race Dragonborn||Smokorodzony}"
   },
   "druidic": {
     "name": "Druidyczny",
@@ -430,7 +430,7 @@
     "name": "Olbrzymi",
     "languageType": "Język",
     "script": "Minotaur",
-    "typicalSpeakers": "Cyklopy, Giganci"
+    "typicalSpeakers": "Cyklopy, Olbrzymi"
   },
   "giant-erlw": {
     "name": "Olbrzymi",
@@ -442,44 +442,44 @@
     "name": "Olbrzymi",
     "languageType": "Standardowy",
     "script": "Minotaur",
-    "typicalSpeakers": "{@creature Ogre||ogry}, {@filter Giganci|bestiary|type=giant|source=ERLW}"
+    "typicalSpeakers": "{@creature Ogre||ogry}, {@filter Olbrzymi|bestiary|type=giant|source=ERLW}"
   },
   "giant-phb": {
     "name": "Olbrzymi",
     "languageType": "Standardowy",
     "script": "Krasnoludzki",
-    "typicalSpeakers": "{@creature Ogre||ogry}, {@filter Giganci|bestiary|type=giant}"
+    "typicalSpeakers": "{@creature Ogre||ogry}, {@filter Olbrzymi|bestiary|type=giant}"
   },
   "giant-eagle": {
-    "name": "Wielkiego Orła",
+    "name": "Olbrzymiego Orła",
     "script": "",
     "typicalSpeakers": "{@creature Giant Eagle||olbrzymie Orły}",
     "languageType": "Język",
     "entries": []
   },
   "giant-elk": {
-    "name": "Wielkiego Łosia",
+    "name": "Olbrzymiego Łosia",
     "script": "",
     "typicalSpeakers": "{@creature Giant Elk||olbrzymie łosie}",
     "languageType": "Język",
     "entries": []
   },
   "giant-owl": {
-    "name": "Wielkiej Sowy",
+    "name": "Olbrzymiej Sowy",
     "script": "",
     "typicalSpeakers": "{@creature Giant Owl||olbrzymie sowy}",
     "languageType": "Język",
     "entries": []
   },
   "gith": {
-    "name": "Git",
+    "name": "Gith",
     "script": "",
     "languageType": "Język",
     "entries": [],
-    "typicalSpeakers": "{@creature Githyanki Dracomancer|XMM}, {@creature Githyanki Knight|XMM}, {@creature Githyanki Warrior|XMM}, {@creature Githzerai Monk|XMM}, {@creature Githzerai Psion|XMM}, {@creature Githzerai Zerth|XMM}"
+    "typicalSpeakers": "{@creature Githyanki Dracomancer|XMM|Githyanki Smokomanta}, {@creature Githyanki Knight|XMM|Githyanki Rycerz}, {@creature Githyanki Warrior|XMM|Githyanki Wojownik}, {@creature Githzerai Monk|XMM|Githzerai Mnich}, {@creature Githzerai Psion|XMM|Githzerai Psjonik}, {@creature Githzerai Zerth|XMM}"
   },
   "gith-mm": {
-    "name": "Git",
+    "name": "Gith",
     "entries": [
       {
         "type": "inset",
@@ -499,7 +499,7 @@
     "script": "",
     "languageType": "Język",
     "entries": [],
-    "typicalSpeakers": "{@creature Gnoll Demoniac|XMM}, {@creature Gnoll Fang Of Yeenoghu|XMM}, {@creature Gnoll Pack Lord|XMM}, {@creature Gnoll Warrior|XMM}"
+    "typicalSpeakers": "{@creature Gnoll Demoniac|XMM|Gnoll Demoniczny}, {@creature Gnoll Fang Of Yeenoghu|XMM|Gnoll Kieł Yeenoghu}, {@creature Gnoll Pack Lord|XMM|Gnoll Watażka}, {@creature Gnoll Warrior|XMM|Gnoll Wojownik}"
   },
   "gnoll-mm": {
     "name": "Gnollski",
@@ -540,7 +540,7 @@
     "name": "Gobliński",
     "languageType": "Standardowy",
     "script": "Gobliński",
-    "typicalSpeakers": "Darguun, Droaam, Marsze Cieni, Potwory z Khorvaire"
+    "typicalSpeakers": "Darguun, Droaam, Marchie Cieni, Potwory z Khorvaire"
   },
   "goblin-ggr": {
     "name": "Gobliński",
@@ -634,14 +634,14 @@
     "entries": []
   },
   "hook-horror": {
-    "name": "Hakogrozy",
+    "name": "Hakowego Horroru",
     "script": "",
-    "typicalSpeakers": "{@creature Hook Horror|XMM}",
+    "typicalSpeakers": "{@creature Hook Horror|XMM|Hakowy Horror}",
     "languageType": "Język",
     "entries": []
   },
   "hook-horror-mm": {
-    "name": "Hakogrozy",
+    "name": "Hakowego Horroru",
     "typicalSpeakers": "{@creature Hook Horror||horrory hakowe}",
     "languageType": "Język",
     "script": ""
@@ -807,7 +807,7 @@
     "script": "",
     "languageType": "Język",
     "entries": [],
-    "typicalSpeakers": "{@creature Modron Duodrone|XMM}, {@creature Modron Monodrone|XMM}, {@creature Modron Pentadrone|XMM}, {@creature Modron Quadrone|XMM}, {@creature Modron Tridrone|XMM}"
+    "typicalSpeakers": "{@creature Modron Duodrone|XMM|Modron Duodron}, {@creature Modron Monodrone|XMM|Modron Monodron}, {@creature Modron Pentadrone|XMM|Modron Pentadron}, {@creature Modron Quadrone|XMM|Modron Kwadron}, {@creature Modron Tridrone|XMM|Modron Tridron}"
   },
   "modron-mm": {
     "name": "Modroński",
@@ -934,9 +934,9 @@
     "name": "Qualith",
     "entries": [
       "\"Pismo\" pożeraczy umysłów, znane jako Qualith, nie jest tak proste jak zbiór symboli reprezentujących dźwięki czy idee. Inskrypcja w Qualith zapisuje myśli swojego twórcy i psionicznie przekazuje je pożeraczowi umysłów, który później odczytuje inskrypcję, dotykając jej mackami. Pożeracze umysłów piszą w Qualith, psionicznie odciskając swoje wiadomości na niemagicznym, nieożywionym materiale, który chwytają lub głaszczą mackami. Odciskanie powoduje niedostrzegalne zmiany powierzchni przedmiotu, a ścieranie lub degradacja materiału może sprawić, że inskrypcja zblednie i zniknie.",
-      "Wypowiedź w Qualith składa się z czterowierszowych strof upakowanych w powiązane ze sobą bloki, tworzących złożone wzory niemożliwe do odczytania przez inne stworzenia. Ktoś, kto dotknie inskrypcji Qualith, może jednak otrzymać fragmentaryczny wgląd w wielowarstwowe myśli w niej zawarte. Istota nie będąca illithidem, chcąca zrozumieć inskrypcję Qualith, może wykonać test Inteligencji (ST zależny od złożoności zawartych myśli), by spróbować odczytać część znaczenia inskrypcji. Wielokrotne udane próby mogą ujawnić różne aspekty dotyczące illithidzkiego autora, jego zamierzonego znaczenia i odbiorców. Nieudana próba skutkuje potężnym bólem głowy, a w skrajnych przypadkach szaleństwem. Zaklęcie {@spell comprehend languages} zapewnia zrozumienie inskrypcji w przybliżeniu równoważne temu, co uzyskałby pożeracz umysłów."
+      "Wypowiedź w Qualith składa się z czterowierszowych strof upakowanych w powiązane ze sobą bloki, tworzących złożone wzory niemożliwe do odczytania przez inne stworzenia. Ktoś, kto dotknie inskrypcji Qualith, może jednak otrzymać fragmentaryczny wgląd w wielowarstwowe myśli w niej zawarte. Istota nie będąca ilithidem, chcąca zrozumieć inskrypcję Qualith, może wykonać test Inteligencji (ST zależny od złożoności zawartych myśli), by spróbować odczytać część znaczenia inskrypcji. Wielokrotne udane próby mogą ujawnić różne aspekty dotyczące ilithidzkiego autora, jego zamierzonego znaczenia i odbiorców. Nieudana próba skutkuje potężnym bólem głowy, a w skrajnych przypadkach szaleństwem. Zaklęcie {@spell comprehend languages||Zrozumienie Języków} zapewnia zrozumienie inskrypcji w przybliżeniu równoważne temu, co uzyskałby pożeracz umysłów."
     ],
-    "typicalSpeakers": "{@creature Mind Flayer||Łupieżcy Umysłów}",
+    "typicalSpeakers": "{@creature Mind Flayer||Pożeracze Umysłów}",
     "languageType": "Język",
     "script": "Qualith"
   },
@@ -945,7 +945,7 @@
     "languageType": "Egzotyczny",
     "entries": [],
     "script": "Quori",
-    "typicalSpeakers": "{@creature Inspired|ERLW}, Kałasztar, {@filter Quori|bestiary|source=ERLW|search=quori}"
+    "typicalSpeakers": "{@creature Inspired|ERLW|Natchniony}, Kalashtar, {@filter Quori|bestiary|source=ERLW|search=quori}"
   },
   "rashemi": {
     "name": "Raszemi",
@@ -1005,7 +1005,7 @@
     "script": "",
     "languageType": "Język",
     "entries": [],
-    "typicalSpeakers": "{@creature Sahuagin Baron|XMM}, {@creature Sahuagin Priest|XMM}, {@creature Sahuagin Warrior|XMM}"
+    "typicalSpeakers": "{@creature Sahuagin Baron|XMM|Baron Sahuaginów}, {@creature Sahuagin Priest|XMM|Kapłan Sahuaginów}, {@creature Sahuagin Warrior|XMM|Wojownik Sahuaginów}"
   },
   "sahuagin-mm": {
     "name": "Sahuaginów",
@@ -1064,7 +1064,7 @@
     "script": "",
     "languageType": "Język",
     "entries": [],
-    "typicalSpeakers": "{@creature Blue Slaad|XMM}, {@creature Death Slaad|XMM}, {@creature Gray Slaad|XMM}, {@creature Green Slaad|XMM}, {@creature Red Slaad|XMM}"
+    "typicalSpeakers": "{@creature Blue Slaad|XMM|Niebieski Slaad}, {@creature Death Slaad|XMM|Slaad Śmierci}, {@creature Gray Slaad|XMM|Szary Slaad}, {@creature Green Slaad|XMM|Zielony Slaad}, {@creature Red Slaad|XMM|Czerwony Slaad}"
   },
   "slaad-mm": {
     "name": "Slaadzki",
@@ -1175,7 +1175,7 @@
     "script": "",
     "languageType": "Język",
     "entries": [],
-    "typicalSpeakers": "{@creature Thri-kreen Marauder|XMM}, {@creature Thri-kreen Psion|XMM}"
+    "typicalSpeakers": "{@creature Thri-kreen Marauder|XMM|Maruder Thri-kreen}, {@creature Thri-kreen Psion|XMM|Psion Thri-kreen}"
   },
   "thri-kreen-mm": {
     "name": "Thri-kreeński",
@@ -1193,7 +1193,7 @@
   "troglodyte": {
     "name": "Troglodycki",
     "script": "",
-    "typicalSpeakers": "{@creature Troglodyte|XMM}",
+    "typicalSpeakers": "{@creature Troglodyte|XMM|Troglodyta}",
     "languageType": "Język",
     "entries": []
   },
@@ -1259,14 +1259,14 @@
     "typicalSpeakers": "Grupa etniczna Ulutiun"
   },
   "umber-hulk": {
-    "name": "Umbrowego Kadłuba",
+    "name": "Umbrowego Kolosa",
     "script": "",
-    "typicalSpeakers": "{@creature Umber Hulk|XMM}",
+    "typicalSpeakers": "{@creature Umber Hulk|XMM|Umbrowy Kolos}",
     "languageType": "Język",
     "entries": []
   },
   "umber-hulk-mm": {
-    "name": "Umbrowego Kadłuba",
+    "name": "Umbrowego Kolosa",
     "typicalSpeakers": "{@creature Umber Hulk||umber hulki}",
     "languageType": "Język",
     "script": ""
@@ -1358,7 +1358,7 @@
     "script": "",
     "languageType": "Język",
     "entries": [],
-    "typicalSpeakers": "{@creature Dire Worg|XMM}, {@creature Worg|XMM}"
+    "typicalSpeakers": "{@creature Dire Worg|XMM|Worg Straszliwy}, {@creature Worg|XMM}"
   },
   "worg-mm": {
     "name": "Worgów",
@@ -1371,7 +1371,7 @@
     "script": "",
     "languageType": "Język",
     "entries": [],
-    "typicalSpeakers": "{@creature Abominable Yeti|XMM}, {@creature Yeti|XMM}"
+    "typicalSpeakers": "{@creature Abominable Yeti|XMM|Ohydny Yeti}, {@creature Yeti|XMM}"
   },
   "yeti-mm": {
     "name": "Yeti",
@@ -1463,7 +1463,7 @@
     "script": "",
     "languageType": "Język",
     "entries": [],
-    "typicalSpeakers": "{@creature Ixitxachitl|OotA}, {@creature Ixitxachitl Cleric|OotA|ixitxachitl Kapłani}, {@creature Vampiric Ixitxachitl|OotA}, {@creature Vampiric Ixitxachitl Cleric|OotA|wampiryczni kapłani Ixitxachitl}"
+    "typicalSpeakers": "{@creature Ixitxachitl|OotA}, {@creature Ixitxachitl Cleric|OotA|ixitxachitl Kapłani}, {@creature Vampiric Ixitxachitl|OotA|Wampiryczny Ixitxachitl}, {@creature Vampiric Ixitxachitl Cleric|OotA|wampiryczni kapłani Ixitxachitl}"
   },
   "kenderspeak": {
     "name": "Kenderski",
@@ -1496,7 +1496,7 @@
   "loross": {
     "name": "Loross",
     "entries": [
-      "Loross, język używany przez Netherczyków, jest martwą mową. Bardzo niewiele stworzeń w dzisiejszym świecie rozpoznałoby go, a tym bardziej nim mówiło. W formie pisanej Loross używał smoczego alfabetu, podczas gdy język mówiony miał wiele podobieństw z elfim, ze względu na kulturowy wpływ, jaki elfy wywarły na cywilizację Netheril. Postać, która mówi w języku elfim, potrafi zrozumieć, co mówi stworzenie posługujące się loross, i odwrotnie. Postać z pochodzeniem Odosobniony Uczony lub Mędrzec, albo czarownik znający inwokację Oczy Strażnika Run, potrafi przetłumaczyć pisany loross bez testu współczynnika."
+      "Loross, język używany przez Netherczyków, jest martwą mową. Bardzo niewiele stworzeń w dzisiejszym świecie rozpoznałoby go, a tym bardziej nim mówiło. W formie pisanej Loross używał smoczego alfabetu, podczas gdy język mówiony miał wiele podobieństw z elfim, ze względu na kulturowy wpływ, jaki elfy wywarły na cywilizację Netheril. Postać, która mówi w języku elfim, potrafi zrozumieć, co mówi stworzenie posługujące się loross, i odwrotnie. Postać z pochodzeniem Odosobniony Uczony lub Mędrzec, albo czarownik znający inwokację Oczy Strażnika Run, potrafi przetłumaczyć pisany loross bez testu cechy."
     ],
     "typicalSpeakers": "",
     "languageType": "Język",

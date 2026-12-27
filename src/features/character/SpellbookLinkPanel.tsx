@@ -64,12 +64,12 @@ export function SpellbookLinkPanel({ character, update }: SectionProps) {
         <div className="flex flex-wrap gap-2">
           {book && (
             <Link to={`/spellbooks/${book.id}`} className={buttonClass({ size: 'sm' })}>
-              <BookOpen size={14} aria-hidden="true" />
+              <BookOpen size={16} aria-hidden="true" />
               {t('character.sheet.spellsTab.book.open')}
             </Link>
           )}
-          <Button size="sm" variant="ghost" onClick={unlink}>
-            <Link2Off size={14} aria-hidden="true" />
+          <Button size="sm" onClick={unlink}>
+            <Link2Off size={16} aria-hidden="true" />
             {t('character.sheet.spellsTab.book.unlink')}
           </Button>
         </div>
@@ -112,7 +112,7 @@ export function SpellbookLinkPanel({ character, update }: SectionProps) {
           </div>
         )}
         <Button size="sm" onClick={create} disabled={!main}>
-          <Plus size={14} aria-hidden="true" />
+          <Plus size={16} aria-hidden="true" />
           {t('character.sheet.spellsTab.book.create')}
         </Button>
       </div>

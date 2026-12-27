@@ -75,7 +75,7 @@ export function ResultsPanel({
       aria-labelledby="dpr-results"
     >
       <div>
-        <h2 id="dpr-results" className="text-lg font-semibold text-ink-50">
+        <h2 id="dpr-results" className="panel-title">
           {t('dpr.results.title')}
         </h2>
         <p className="text-sm text-ink-300">
@@ -85,7 +85,7 @@ export function ResultsPanel({
       <p className="text-4xl font-bold tabular-nums text-ink-50" aria-live="polite">
         {number(result.total)}
       </p>
-      <dl className="grid gap-2 text-sm sm:grid-cols-2">
+      <dl className="grid gap-2 text-sm grid-cols-1 sm:grid-cols-2">
         {result.anyHit !== null && (
           <div>
             <dt className="text-ink-400">{t('dpr.results.anyHit')}</dt>
@@ -298,7 +298,7 @@ export function ComparisonPanel({
   const number = (value: number) => formatNumber(value, locale);
   return (
     <section className={panelClass('flex flex-col gap-4 p-4')}>
-      <h2 className="text-lg font-semibold text-ink-50">{t('dpr.compare.title')}</h2>
+      <h2 className="panel-title">{t('dpr.compare.title')}</h2>
       <FitTable tabIndex={0} aria-label={t('dpr.compare.title')} tableClassName="w-full">
         <thead>
           <tr>

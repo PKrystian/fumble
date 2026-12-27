@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Check, Plus } from 'lucide-react';
 import type { SpellEntry } from '@/data/compendium/types';
-import { normalizeSearchText } from '@/data/compendium/searchText';
+import { includesTerm, normalizeSearchText } from '@/data/compendium/searchText';
 import {
   Button,
   IconButton,
@@ -59,7 +59,7 @@ export function ClassSpellList({
           (!castable || spell.level <= maxSpellLevel) &&
           (!term ||
             [spell.name, spell.englishName ?? ''].some((value) =>
-              normalizeSearchText(value).includes(term),
+              includesTerm(normalizeSearchText(value), term),
             )),
       )
       .sort((a, b) => a.level - b.level || collator.compare(a.name, b.name));

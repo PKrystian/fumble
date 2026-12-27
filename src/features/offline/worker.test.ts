@@ -122,6 +122,11 @@ describe('offline manifest helpers', () => {
     expect(classifyFile('campaign-maps/b.jpg')).toBe('wiki');
     expect(classifyFile('assets/bestiary-abc123XY.json')).toBe('compendium');
     expect(classifyFile('bestiary-references-pl.json')).toBe('compendium');
+    expect(classifyFile('assets/compendium-bestiary-pl-3-abc123XY.json')).toBe(
+      'compendium',
+    );
+    expect(classifyFile('assets/compendium-spells-pl-3-abc123XY.json')).toBe('app');
+    expect(classifyFile('assets/names-abc123XY.json')).toBe('app');
     expect(classifyFile('assets/index-abc123XY.js')).toBe('app');
     expect(classifyFile('search-index-en.json')).toBe('app');
     expect(needsRevision('assets/index-abc123XY.js')).toBe(false);
@@ -234,6 +239,30 @@ describe('offline worker', () => {
     expect((await caches.open(FILES_CACHE)).store.has(spells.url)).toBe(true);
   });
 
+  it('keeps files that the page loaded before the worker took over', async () => {
+    const spells = `${SCOPE}assets/spells-abcdefgh.json`;
+    const urls = [
+      spells,
+      `${SCOPE}assets/unknown.js`,
+      `${spells}?v=1`,
+      `${SCOPE}pl/index.html`,
+      'https://other.test/x.js',
+    ];
+    const { worker, fetch, caches } = await installed({
+      [spells]: () => new Response('spells'),
+    });
+    fetch.mockClear();
+    await worker.remembered(urls);
+    expect(fetch.mock.calls.map(([request]) => keyOf(request))).toEqual([
+      spells,
+      `${SCOPE}pl/index.html`,
+    ]);
+    expect((await caches.open(FILES_CACHE)).store.has(spells)).toBe(true);
+    const idle = setup();
+    await idle.worker.remembered(urls);
+    expect(idle.fetch).not.toHaveBeenCalled();
+  });
+
   it('passes other requests to the network with a cache fallback', async () => {
     const { worker, caches } = await installed({
       [`${SCOPE}search-index-en.json`]: () => new Response('index'),
@@ -330,6 +359,8 @@ describe('service worker events', () => {
     expect(scope.skipWaiting).not.toHaveBeenCalled();
     await fire('message', { data: { type: 'SKIP_WAITING' } });
     expect(scope.skipWaiting).toHaveBeenCalled();
+    await fire('message', { data: { type: 'REMEMBER', urls: [`${SCOPE}index.html`] } });
+    await fire('message', { data: { type: 'REMEMBER' } });
     const response = (await fire('fetch', {
       request: new Request(`${SCOPE}index.html`),
     })) as Response;

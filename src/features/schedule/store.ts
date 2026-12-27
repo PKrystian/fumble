@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { followStoredChanges, fumbleStorage } from '@/features/storage/safeStorage';
+import { mergeStored, protectedStorage } from '@/features/storage/keptData';
+import { followStoredChanges } from '@/features/storage/safeStorage';
 import {
   MEETING_LIMIT,
   SCHEDULE_KEY,
@@ -9,6 +10,7 @@ import {
   isScheduleData,
   mergeShared,
   repeatDates,
+  repeatedFields,
   type Meeting,
   type MeetingFields,
   type ScheduleData,
@@ -32,8 +34,8 @@ export const useScheduleStore = create<ScheduleState>()(
           Math.max(0, MEETING_LIMIT - get().meetings.length),
         );
         const now = Date.now();
-        const added = dates.map((date) => ({
-          ...fields,
+        const added = dates.map((date, index) => ({
+          ...repeatedFields(fields, index),
           date,
           id: crypto.randomUUID(),
           sessionId: null,
@@ -72,10 +74,9 @@ export const useScheduleStore = create<ScheduleState>()(
     {
       name: SCHEDULE_KEY,
       version: SCHEDULE_VERSION,
-      storage: fumbleStorage,
+      storage: protectedStorage(SCHEDULE_VERSION),
       partialize: ({ meetings }) => ({ meetings }),
-      merge: (persisted, current) =>
-        isScheduleData(persisted) ? { ...current, ...persisted } : current,
+      merge: mergeStored(SCHEDULE_KEY, isScheduleData),
     },
   ),
 );

@@ -9,7 +9,10 @@ import {
 } from '@/data/compendium/overlay';
 import { translate } from '@/i18n/useT';
 import type { Locale } from '@/i18n/locales';
-import { fumbleHomebrewItems } from '@/features/homebrew/fumbleHomebrew';
+import {
+  fumbleHomebrewItems,
+  loadFumbleContent,
+} from '@/features/homebrew/fumbleContent';
 import {
   homebrewToItem,
   useHomebrewStore,
@@ -109,7 +112,7 @@ async function loadReferenceItems(
   locale: Locale,
   source?: string,
 ): Promise<CompendiumEntryBase[]> {
-  const items = await loadItems(categoryId, locale);
+  const [items] = await Promise.all([loadItems(categoryId, locale), loadFumbleContent()]);
   const allItems = [...items, ...supplementalItems(categoryId, locale)];
   const normalizedSource = source?.toLowerCase();
   return normalizedSource

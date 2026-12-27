@@ -1,3 +1,4 @@
+import { diceText } from '@/features/dice/diceText';
 import type { Locale } from '@/i18n/locales';
 
 const FORMULA_TERMS: Record<Locale, Record<string, string>> = {
@@ -7,12 +8,12 @@ const FORMULA_TERMS: Record<Locale, Record<string, string>> = {
   },
   pl: {
     summonSpellLevel: 'poziom zaklęcia',
-    PB: 'Bonus Biegłości',
+    PB: 'premia biegłości',
   },
 };
 
 export function localizeFormula(text: string, locale: Locale): string {
-  let result = text;
+  let result = diceText(text, locale);
   for (const [term, replacement] of Object.entries(FORMULA_TERMS[locale])) {
     result = result.replace(new RegExp(`\\b${term}\\b`, 'g'), replacement);
   }
@@ -20,10 +21,6 @@ export function localizeFormula(text: string, locale: Locale): string {
   return result
     .replace(
       /the steed has a number of Hit Dice \[k10s?\] equal to the spell's level/gi,
-      'wierzchowiec ma liczbę Kości Wytrzymałości [k10] równą poziomowi zaklęcia',
-    )
-    .replace(
-      /the steed has a number of Hit Dice \[d10s?\] equal to the spell's level/gi,
       'wierzchowiec ma liczbę Kości Wytrzymałości [k10] równą poziomowi zaklęcia',
     )
     .replace(/per spell level/gi, 'za każdy poziom zaklęcia')

@@ -1,8 +1,12 @@
 import { allNavItems, compendiumNavItem } from '@/app/navigation';
-import type { CompendiumEntryBase } from '@/data/compendium/types';
+import type { BookIndexEntry, CompendiumEntryBase } from '@/data/compendium/types';
+import { classFilterLabel } from '@/features/compendium/classNames';
+import { GUIDE_LIST } from '@/features/guides/articles';
+import { PREMADE_CLASSES, PREMADE_NAMES } from '@/features/guides/ids';
 import { loadLocalizedItems } from '@/data/compendium/overlay';
 import { categories, getCategory } from '@/features/compendium/categories';
 import {
+  homebrewSubclassParent,
   homebrewToItem,
   type HomebrewEntry,
   type HomebrewImportedEntry,
@@ -16,14 +20,18 @@ import type { ContentMode } from '@/features/ui/contentModeStore';
 import type { WikiData } from '@/features/wiki/types';
 import { translate } from '@/i18n/useT';
 import type { Locale } from '@/i18n/locales';
-import { normalizeSearchText } from '@/data/compendium/searchText';
+import { matchedWords, normalizeSearchText } from '@/data/compendium/searchText';
+import { searchAliases } from './searchAliases';
 import {
   fumbleHomebrewItems,
+  loadFumbleContent,
+} from '@/features/homebrew/fumbleContent';
+import {
   fumbleParentClassId,
   type FumbleHomebrewItem,
-} from '@/features/homebrew/fumbleHomebrew';
+} from '@/features/homebrew/fumbleIndex';
 
-export type SearchKind = 'tool' | 'compendium' | 'homebrew' | 'wiki';
+export type SearchKind = 'tool' | 'compendium' | 'homebrew' | 'wiki' | 'library';
 
 export interface SearchResult {
   kind: SearchKind;
@@ -144,9 +152,57 @@ function compactSearchItem(item: CompendiumEntryBase): CompendiumEntryBase {
 export interface SearchIndex {
   categories: CategoryIndex[];
   wiki: SearchResult[];
+  library?: SearchResult[];
+}
+
+async function bookResults(locale: Locale, t: TranslateFn): Promise<SearchResult[]> {
+  const [index, polish] = await Promise.all([
+    import('@/data/generated/books.json'),
+    import('@/data/generated/pl/books.json'),
+  ]);
+  const names = polish.default as Record<string, { name?: string }>;
+  return (index.default as BookIndexEntry[]).map((book) => {
+    const name = (locale === 'pl' && names[book.id]?.name) || book.name;
+    return {
+      kind: 'library',
+      id: `book-${book.id}`,
+      name,
+      ...(name === book.name ? {} : { englishName: book.name }),
+      subtitle: book.source,
+      categoryLabel: t('nav.books'),
+      to: `/books/${book.id}`,
+    };
+  });
+}
+
+function guideResults(t: TranslateFn): SearchResult[] {
+  return [
+    ...GUIDE_LIST.map(({ to, key }) => ({
+      kind: 'library' as const,
+      id: to,
+      name: t(`${key}.title`),
+      subtitle: t(`${key}.description`),
+      categoryLabel: t('nav.guides'),
+      to,
+    })),
+    ...PREMADE_CLASSES.map((id) => ({
+      kind: 'library' as const,
+      id: `premade-${id}`,
+      name: PREMADE_NAMES[id],
+      subtitle: t(`guides.premades.items.${id}.title`),
+      categoryLabel: t('guides.premades.title'),
+      to: `/premade-characters/${id}`,
+    })),
+  ];
+}
+
+async function libraryResults(locale: Locale): Promise<SearchResult[]> {
+  const t = translator(locale);
+  return [...guideResults(t), ...(await bookResults(locale, t).catch(() => []))];
 }
 
 async function buildFallbackIndex(locale: Locale, t: TranslateFn): Promise<SearchIndex> {
+  await loadFumbleContent();
   const categoryData = await Promise.all(
     categories.map(async (category) => ({
       id: category.id,
@@ -223,7 +279,9 @@ async function buildIndex(locale: Locale): Promise<SearchIndex> {
 export function loadSearchIndex(locale: Locale): Promise<SearchIndex> {
   const cached = indexCache.get(locale);
   if (cached) return cached;
-  const promise = buildIndex(locale);
+  const promise = Promise.all([buildIndex(locale), libraryResults(locale)]).then(
+    ([index, library]) => ({ ...index, library }),
+  );
   indexCache.set(locale, promise);
   void promise.catch(() => {
     if (indexCache.get(locale) === promise) indexCache.delete(locale);
@@ -250,7 +308,7 @@ export function buildPool(
       ),
     );
   });
-  return [...compendium, ...index.wiki];
+  return [...compendium, ...index.wiki, ...(index.library ?? [])];
 }
 
 export function buildToolResults(locale: Locale): SearchResult[] {
@@ -278,7 +336,25 @@ export function buildHomebrewResults(
   locale: Locale,
 ): SearchResult[] {
   const t = translator(locale);
-  return entries
+  const subclasses = entries.flatMap((entry): SearchResult[] => {
+    if (entry.kind !== 'subclass') return [];
+    const parentId = homebrewSubclassParent(entry);
+    return [
+      {
+        kind: 'homebrew',
+        id: entry.id,
+        name: entry.subclass.name,
+        subtitle: t('homebrew.subclassOf', {
+          className: classFilterLabel(entry.className, locale),
+        }),
+        categoryLabel: t('nav.homebrew'),
+        to: parentId
+          ? `/compendium/classes/${encodeURIComponent(parentId)}/${encodeURIComponent(entry.id)}`
+          : '/homebrew',
+      },
+    ];
+  });
+  const others = entries
     .filter(
       (entry): entry is HomebrewManualEntry | HomebrewImportedEntry =>
         entry.kind !== 'subclass',
@@ -293,27 +369,49 @@ export function buildHomebrewResults(
         item.subtitle || (category ? category.subtitle(item, t, locale) : '');
       return toResult('homebrew', item, entry.category, subtitle, categoryLabel);
     });
+  return [...others, ...subclasses];
 }
+
+const EXACT_SCORE = 100;
+const isCraft = ({ to }: SearchResult) =>
+  /^\/compendium\/(?:recipes|homecrafts)\//.test(to);
+const PARTIAL_SCORE = 10;
 
 export function scoreResult(result: SearchResult, term: string): number {
   const name = normalizeSearchText(result.name);
   const english = result.englishName ? normalizeSearchText(result.englishName) : '';
   const normalizedTerm = normalizeSearchText(term);
-  if (name === normalizedTerm || english === normalizedTerm) return 100;
+  const aliases = searchAliases(result.to);
+  if (
+    name === normalizedTerm ||
+    english === normalizedTerm ||
+    aliases.includes(normalizedTerm)
+  )
+    return EXACT_SCORE;
   if (name.startsWith(normalizedTerm) || english.startsWith(normalizedTerm)) return 80;
   if (
     ` ${name}`.includes(` ${normalizedTerm}`) ||
     ` ${english}`.includes(` ${normalizedTerm}`)
   )
     return 60;
+  if (
+    normalizedTerm.length >= 4 &&
+    aliases.some((alias) => alias.startsWith(normalizedTerm))
+  )
+    return 50;
   if (name.includes(normalizedTerm) || english.includes(normalizedTerm)) return 40;
+  const words = Math.max(
+    matchedWords(name, normalizedTerm),
+    matchedWords(english, normalizedTerm),
+  );
+  if (words === 1) return 30;
   if (
     result.keywords &&
     normalizedTerm.length >= 3 &&
     ` ${normalizeSearchText(result.keywords)}`.includes(` ${normalizedTerm}`)
   )
     return 20;
-  return 0;
+  return words >= 0.5 ? PARTIAL_SCORE * words : 0;
 }
 
 export function searchResults(
@@ -328,14 +426,20 @@ export function searchResults(
     const score = scoreResult(result, term);
     if (score > 0) scored.push({ result, score });
   }
-  scored.sort((a, b) => {
+  const full = scored.filter((entry) => entry.score >= PARTIAL_SCORE);
+  const listed = full.length ? full : scored;
+  const exact = ({ score }: { score: number }) => Number(score === EXACT_SCORE);
+  listed.sort((a, b) => {
+    if (exact(a) !== exact(b)) return exact(b) - exact(a);
     const tools = Number(b.result.kind === 'tool') - Number(a.result.kind === 'tool');
     if (tools !== 0) return tools;
     if (a.score !== b.score) return b.score - a.score;
+    const craft = Number(isCraft(a.result)) - Number(isCraft(b.result));
+    if (craft !== 0) return craft;
     if (a.result.name.length !== b.result.name.length) {
       return a.result.name.length - b.result.name.length;
     }
     return a.result.name.localeCompare(b.result.name);
   });
-  return scored.slice(0, limit).map((entry) => entry.result);
+  return listed.slice(0, limit).map((entry) => entry.result);
 }

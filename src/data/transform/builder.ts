@@ -25,6 +25,7 @@ export interface BuilderItem {
   name: string;
   quantity: number;
   choice?: EquipmentChoice;
+  classTool?: boolean;
 }
 
 export interface BuilderEquipment {
@@ -38,12 +39,24 @@ export interface BuilderChoice {
   from: string[] | null;
 }
 
+export interface BuilderTools {
+  count: number;
+  kinds: ToolChoice[];
+}
+
+export interface BuilderMulticlass {
+  skills?: BuilderChoice;
+  tools?: BuilderTools;
+}
+
 export interface BuilderClass {
   skills: BuilderChoice | null;
   spellcastingAbility: BuilderAbility | null;
   cantrips: number[] | null;
   prepared: number[] | null;
   equipment: BuilderEquipment[];
+  tools?: BuilderTools;
+  multiclass?: BuilderMulticlass;
 }
 
 export interface BuilderBackground {
@@ -70,6 +83,7 @@ export interface BuilderSpellGrant {
 
 export interface BuilderLineage extends BuilderSpellGrant {
   name: string;
+  speed?: number;
 }
 
 export interface BuilderLanguages {
@@ -92,6 +106,59 @@ export interface BuilderFeat {
   max: number;
 }
 
+export interface BuilderSpellPick {
+  count: number;
+  lists?: string[];
+  schools?: string[];
+  levels?: number[];
+  ritual?: boolean;
+  attack?: boolean;
+  ids?: string[];
+}
+
+export interface BuilderGainStep {
+  at?: number;
+  skills?: string[];
+  expertise?: string[];
+  languages?: string[];
+  languageFallback?: boolean;
+  spells?: string[];
+  training?: Array<{
+    count: number;
+    skills?: string[] | 'any';
+    tools?: ToolChoice[];
+    weapons?: 'any';
+    languages?: boolean;
+  }>;
+  options?: Array<{ type: string; count: number }>;
+  styles?: 'any';
+  spellChoices?: BuilderSpellPick[];
+  expertiseChoice?: number;
+}
+
+export interface BuilderFeatGains {
+  steps?: BuilderGainStep[];
+  variants?: Array<{
+    name: string;
+    steps: BuilderGainStep[];
+    casting?: BuilderAbility[];
+  }>;
+  casting?: BuilderAbility[] | 'inherit';
+  saveInherit?: boolean;
+}
+
+export interface BuilderPrerequisite {
+  level?: number;
+  ability?: Array<Partial<Record<BuilderAbility, number>>>;
+  armor?: string[];
+  weapons?: string[];
+  feats?: string[];
+  spellcasting?: boolean;
+  className?: string;
+  featCategories?: string[];
+  other?: boolean;
+}
+
 export interface BuilderOption {
   level: number;
   requires?: string[];
@@ -103,6 +170,8 @@ export interface BuilderData {
   species: Record<string, BuilderSpecies>;
   feats?: Record<string, BuilderFeat>;
   options?: Record<string, BuilderOption>;
+  prerequisites?: Record<string, BuilderPrerequisite[]>;
+  gains?: Record<string, BuilderFeatGains>;
 }
 
 type Raw = Record<string, unknown>;
@@ -145,8 +214,9 @@ function index(
     ]),
   );
   return (ref, fallback = 'xphb') => {
-    const [name = '', source = fallback] = ref.split('#')[0]!.split('|');
-    return map.get(`${name.toLowerCase()}|${source.toLowerCase()}`);
+    const [name = '', source] = ref.split('#')[0]!.split('|');
+    const find = (from: string) => map.get(`${name.toLowerCase()}|${from.toLowerCase()}`);
+    return source ? find(source) : (find(fallback) ?? find('phb'));
   };
 }
 
@@ -174,6 +244,7 @@ const ITEM_CHOICES: Readonly<Record<string, EquipmentChoice>> = {
   'holy symbol': 'focusSpellcastingHoly',
   'druidic focus': 'focusSpellcastingDruidic',
   'arcane focus': 'focusSpellcastingArcane',
+  'gaming set': 'setGaming',
 };
 
 function equipmentChoice(value: unknown): EquipmentChoice | undefined {
@@ -182,9 +253,12 @@ function equipmentChoice(value: unknown): EquipmentChoice | undefined {
     : undefined;
 }
 
+const GOLD_CORRECTIONS: Readonly<Record<string, number>> = { 'cleric|xphb|a': 7 };
+
 function equipment(
   value: unknown,
   item: (ref: string) => Lookup | undefined,
+  owner = '',
 ): BuilderEquipment[] {
   const data = record(value) ? value.defaultData : value;
   if (!Array.isArray(data) || !record(data[0])) return [];
@@ -201,8 +275,22 @@ function equipment(
           continue;
         }
         const display =
-          typeof part.displayName === 'string' ? part.displayName : undefined;
+          typeof part.displayName === 'string'
+            ? part.displayName.replace(/ \(same as [^)]*\)$/i, '')
+            : undefined;
         const quantity = typeof part.quantity === 'number' ? part.quantity : 1;
+        if (Array.isArray(part.equipmentTypes)) {
+          items.push({ id: null, name: display ?? '', quantity, classTool: true });
+          continue;
+        }
+        if (typeof part.special === 'string') {
+          items.push({
+            id: item(part.special)?.id ?? item(`${part.special}|phb`)?.id ?? null,
+            name: display ?? part.special,
+            quantity,
+          });
+          continue;
+        }
         const typed = equipmentChoice(part.equipmentType);
         if (typed) {
           items.push({ id: null, name: display ?? typed, quantity, choice: typed });
@@ -219,7 +307,11 @@ function equipment(
           ...(choice ? { choice } : {}),
         });
       }
-      return { key: key.toUpperCase(), items, gp };
+      return {
+        key: key.toUpperCase(),
+        items,
+        gp: GOLD_CORRECTIONS[`${owner}|${key}`.toLowerCase()] ?? gp,
+      };
     });
 }
 
@@ -314,6 +406,10 @@ function lineage(
   return { name, ...spellGrant(value, spell) };
 }
 
+function withSpeed(entry: BuilderLineage, speed: unknown): BuilderLineage {
+  return typeof speed === 'number' ? { ...entry, speed } : entry;
+}
+
 function versionLineages(
   raw: Raw,
   spell: (ref: string) => Lookup | undefined,
@@ -346,15 +442,20 @@ function versionLineages(
       continue;
     }
     if (typeof version.name !== 'string') continue;
+    const shared = Array.isArray(raw.additionalSpells) ? raw.additionalSpells : [];
     const base =
-      Array.isArray(raw.additionalSpells) && JSON.stringify(version).includes('cantrip')
-        ? raw.additionalSpells[0]
-        : undefined;
+      'additionalSpells' in version ||
+      (shared.length !== 1 && !JSON.stringify(version).includes('cantrip'))
+        ? undefined
+        : shared[0];
     lineages.push(
-      lineage(
-        lineageName(version.name),
-        Array.isArray(version.additionalSpells) ? version.additionalSpells[0] : base,
-        spell,
+      withSpeed(
+        lineage(
+          lineageName(version.name),
+          Array.isArray(version.additionalSpells) ? version.additionalSpells[0] : base,
+          spell,
+        ),
+        version.speed,
       ),
     );
   }
@@ -387,6 +488,79 @@ const TOOL_ANY: Readonly<Record<string, ToolChoice>> = {
   anyGamingSet: 'setGaming',
 };
 
+function versionSpeed(raw: Raw, name: string): unknown {
+  const versions = Array.isArray(raw._versions) ? raw._versions.filter(record) : [];
+  return versions.find(
+    (version) => typeof version.name === 'string' && lineageName(version.name) === name,
+  )?.speed;
+}
+
+function toolRule(value: unknown): BuilderTools | undefined {
+  const options = (Array.isArray(value) ? value.filter(record) : []).flatMap((option) =>
+    Object.entries(option).flatMap(([key, count]) => {
+      const kind = TOOL_ANY[key];
+      return kind ? [{ kind, count: Number(count) }] : [];
+    }),
+  );
+  return options.length
+    ? { count: options[0]!.count, kinds: options.map((option) => option.kind) }
+    : undefined;
+}
+
+function multiclassRule(value: unknown): BuilderMulticlass | undefined {
+  const gained = record(value) ? value.proficienciesGained : undefined;
+  if (!record(gained)) return undefined;
+  const skills = skillChoice(gained.skills);
+  const tools = toolRule(gained.toolProficiencies);
+  if (!skills && !tools) return undefined;
+  return { ...(skills ? { skills } : {}), ...(tools ? { tools } : {}) };
+}
+
+const strings = (value: unknown): string[] =>
+  Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === 'string')
+    : [];
+
+export function featPrerequisites(
+  value: unknown,
+  feat: (ref: string) => Lookup | undefined,
+): BuilderPrerequisite[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter(record).map((raw) => {
+    const rule: BuilderPrerequisite = {};
+    if (typeof raw.level === 'number') rule.level = raw.level;
+    if (record(raw.level)) {
+      if (typeof raw.level.level === 'number') rule.level = raw.level.level;
+      if (record(raw.level.class) && typeof raw.level.class.name === 'string')
+        rule.className = raw.level.class.name;
+    }
+    if (Array.isArray(raw.ability))
+      rule.ability = raw.ability as NonNullable<BuilderPrerequisite['ability']>;
+    const proficiencies = Array.isArray(raw.proficiency)
+      ? raw.proficiency.filter(record)
+      : [];
+    const named = (key: string) =>
+      proficiencies.flatMap((entry) => strings([entry[key]]));
+    const armor = named('armor');
+    const weapons = [...named('weapon'), ...named('weaponGroup')];
+    if (armor.length) rule.armor = armor;
+    if (weapons.length) rule.weapons = weapons;
+    const feats = strings(raw.feat).flatMap((ref) => feat(ref)?.id ?? []);
+    if (feats.length) rule.feats = feats;
+    if (
+      raw.spellcasting === true ||
+      raw.spellcasting2020 === true ||
+      raw.spellcastingFeature === true ||
+      strings(raw.feature).some((name) => /spellcasting|pact magic/i.test(name))
+    )
+      rule.spellcasting = true;
+    const categories = strings(raw.featCategory);
+    if (categories.length) rule.featCategories = categories;
+    if (raw.race || raw.background || raw.otherSummary) rule.other = true;
+    return rule;
+  });
+}
+
 function speciesEntry(
   raw: Raw,
   spell: (ref: string) => Lookup | undefined,
@@ -407,7 +581,7 @@ function speciesEntry(
         grant.spells = fallback.flatMap((ref) => spell(ref)?.id ?? []);
         delete grant.spellChoice;
       }
-      return grant;
+      return withSpeed(grant, versionSpeed(raw, name));
     });
   const lineages = named.length ? named : versionLineages(raw, spell);
   const own = lineages.length ? { spells: [] } : spellGrant(extra[0], spell);
@@ -501,6 +675,170 @@ function backgroundFeats(
   return result;
 }
 
+const SCHOOLS: Readonly<Record<string, string>> = {
+  A: 'Abjuration',
+  C: 'Conjuration',
+  D: 'Divination',
+  E: 'Enchantment',
+  I: 'Illusion',
+  N: 'Necromancy',
+  T: 'Transmutation',
+  V: 'Evocation',
+};
+const OPTION_TYPES: Readonly<Record<string, string>> = {
+  EI: 'Eldritch Invocation',
+  MM: 'Metamagic',
+  'MV:B': 'Maneuver',
+  AS: 'AS',
+  RN: 'Rune',
+  ED: 'ED',
+};
+const RANDOM_SPELL_FEATS = new Set(['Rune Shaper']);
+
+type Find = (ref: string) => Lookup | undefined;
+
+function spellFilter(filter: string, count: number): BuilderSpellPick {
+  const pick: BuilderSpellPick = { count };
+  for (const part of filter.split('|')) {
+    const [key = '', value = ''] = part.split('=');
+    const values = value.split(';').map((item) => item.trim());
+    if (key === 'level') pick.levels = values.map(Number);
+    else if (key === 'class') pick.lists = values.map(titleCase);
+    else if (key === 'school') pick.schools = values.flatMap((id) => SCHOOLS[id] ?? []);
+    else if (key === 'spell attack') pick.attack = true;
+    else if (values.includes('ritual')) pick.ritual = true;
+  }
+  return pick;
+}
+
+function spellLeaves(value: unknown): unknown[] {
+  if (Array.isArray(value)) return value;
+  return record(value) ? Object.values(value).flatMap(spellLeaves) : [];
+}
+
+function spellSteps(block: Raw, spell: Find): BuilderGainStep[] {
+  const steps = new Map<number, BuilderGainStep>();
+  const current = (ref: string) => {
+    const name = ref.replace(/#c$/, '').split('|')[0]!;
+    return (spell(`${name}|xphb`) ?? spell(`${name}|phb`))?.id;
+  };
+  for (const kind of ['known', 'prepared', 'innate'])
+    for (const [key, value] of Object.entries(record(block[kind]) ? block[kind] : {})) {
+      const at = Number(key) || 1;
+      const step = steps.get(at) ?? (at > 1 ? { at } : {});
+      for (const leaf of spellLeaves(value)) {
+        if (typeof leaf === 'string') {
+          const id = current(leaf);
+          if (id) step.spells = [...(step.spells ?? []), id];
+          continue;
+        }
+        if (!record(leaf)) continue;
+        const count = typeof leaf.count === 'number' ? leaf.count : 1;
+        const choose = leaf.choose;
+        const pick =
+          typeof choose === 'string'
+            ? spellFilter(choose, count)
+            : record(choose)
+              ? {
+                  count: typeof choose.count === 'number' ? choose.count : 1,
+                  ids: strings(choose.from).flatMap((ref) => current(ref) ?? []),
+                }
+              : null;
+        if (pick) step.spellChoices = [...(step.spellChoices ?? []), pick];
+      }
+      if (step.spells || step.spellChoices) steps.set(at, step);
+    }
+  return [...steps.values()].sort((a, b) => (a.at ?? 1) - (b.at ?? 1));
+}
+
+function trainingStep(raw: Raw, language: (name: string) => string): BuilderGainStep {
+  const first = (value: unknown): Raw =>
+    Array.isArray(value) && record(value[0]) ? value[0] : {};
+  const step: BuilderGainStep = {};
+  const training: NonNullable<BuilderGainStep['training']> = [];
+  const fixed = (value: Raw) => Object.keys(value).filter((key) => value[key] === true);
+  const skills = first(raw.skillProficiencies);
+  if (fixed(skills).length) step.skills = fixed(skills).map(skillId);
+  if (typeof skills.any === 'number') training.push({ count: skills.any, skills: 'any' });
+  if (record(skills.choose))
+    training.push({
+      count: typeof skills.choose.count === 'number' ? skills.choose.count : 1,
+      skills: strings(skills.choose.from).map(skillId),
+    });
+  const tools = first(raw.toolProficiencies);
+  for (const [key, value] of Object.entries(tools)) {
+    if (typeof value !== 'number') continue;
+    const kind = TOOL_ANY[key];
+    if (kind) training.push({ count: value, tools: [kind] });
+    else if (key === 'any') training.push({ count: value, tools: [...ANY_TOOL] });
+  }
+  if (Array.isArray(raw.skillToolLanguageProficiencies))
+    training.push({ count: 3, skills: 'any', tools: [...ANY_TOOL] });
+  const weapons = first(raw.weaponProficiencies);
+  if (record(weapons.choose) && typeof weapons.choose.count === 'number')
+    training.push({ count: weapons.choose.count, weapons: 'any' });
+  const languages = first(raw.languageProficiencies);
+  if (fixed(languages).length) {
+    step.languages = fixed(languages).map(language);
+    if ((raw.languageProficiencies as unknown[]).length > 1) step.languageFallback = true;
+  }
+  if (typeof languages.any === 'number')
+    training.push({ count: languages.any, languages: true });
+  if (training.length) step.training = training;
+  const expertise = first(raw.expertise);
+  if (fixed(expertise).length) step.expertise = fixed(expertise).map(skillId);
+  if (typeof expertise.anyProficientSkill === 'number')
+    step.expertiseChoice = expertise.anyProficientSkill;
+  for (const progression of Array.isArray(raw.optionalfeatureProgression)
+    ? raw.optionalfeatureProgression.filter(record)
+    : []) {
+    const type = strings(progression.featureType)[0] ?? '';
+    const count = record(progression.progression) ? progression.progression['*'] : 0;
+    if (type.startsWith('FS')) step.styles = 'any';
+    else if (OPTION_TYPES[type] && typeof count === 'number')
+      step.options = [{ type: OPTION_TYPES[type], count }];
+  }
+  return step;
+}
+
+const ANY_TOOL: readonly ToolChoice[] = ['toolArtisan', 'instrumentMusical', 'setGaming'];
+
+function featGains(raw: Raw, spell: Find): BuilderFeatGains | null {
+  const base = trainingStep(raw, (name) =>
+    name.replace(/'/g, '').replace(/\s+/g, '-').toLowerCase(),
+  );
+  const steps = Object.keys(base).length ? [base] : [];
+  const blocks = Array.isArray(raw.additionalSpells)
+    ? raw.additionalSpells.filter(record)
+    : [];
+  const gains: BuilderFeatGains = {};
+  if (blocks.length === 1) {
+    const [first] = spellSteps(blocks[0]!, spell);
+    if (first?.spells && RANDOM_SPELL_FEATS.has(raw.name as string)) {
+      const [known = '', ...ids] = first.spells;
+      steps.push({ spells: [known], spellChoices: [{ count: 1, ids }] });
+    } else steps.push(...spellSteps(blocks[0]!, spell));
+  } else if (blocks.length)
+    gains.variants = blocks.map((block) => ({
+      name: typeof block.name === 'string' ? block.name : '',
+      steps: spellSteps(block, spell),
+      ...(typeof block.ability === 'string' && block.ability !== 'inherit'
+        ? { casting: [block.ability as BuilderAbility] }
+        : {}),
+    }));
+  if (steps.length) gains.steps = steps;
+  const casting = blocks.every((block) => typeof block.ability === 'string')
+    ? blocks.length === 1 || blocks[0]?.ability === 'inherit'
+      ? blocks[0]?.ability
+      : undefined
+    : blocks[0]?.ability;
+  if (casting === 'inherit') gains.casting = 'inherit';
+  else if (typeof casting === 'string') gains.casting = [casting as BuilderAbility];
+  else if (record(casting)) gains.casting = strings(casting.choose) as BuilderAbility[];
+  if (Array.isArray(raw.savingThrowProficiencies)) gains.saveInherit = true;
+  return gains.steps || gains.variants || gains.saveInherit ? gains : null;
+}
+
 export function buildBuilderData(sources: BuilderSources): BuilderData {
   const item = index(sources.items);
   const feat = index(sources.feats);
@@ -517,6 +855,8 @@ export function buildBuilderData(sources: BuilderSources): BuilderData {
     const proficiencies = record(raw.startingProficiencies)
       ? raw.startingProficiencies
       : {};
+    const tools = toolRule(proficiencies.toolProficiencies);
+    const multiclass = multiclassRule(raw.multiclassing);
     data.classes[target.id] = {
       skills: skillChoice(proficiencies.skills),
       spellcastingAbility:
@@ -529,7 +869,13 @@ export function buildBuilderData(sources: BuilderSources): BuilderData {
       prepared: Array.isArray(raw.preparedSpellsProgression)
         ? (raw.preparedSpellsProgression as number[])
         : null,
-      equipment: equipment(raw.startingEquipment, item),
+      equipment: equipment(
+        raw.startingEquipment,
+        item,
+        `${raw.name as string}|${raw.source as string}`,
+      ),
+      ...(tools ? { tools } : {}),
+      ...(multiclass ? { multiclass } : {}),
     };
   }
 
@@ -599,8 +945,15 @@ export function buildBuilderData(sources: BuilderSources): BuilderData {
   }
 
   const featAbilities: Record<string, BuilderFeat> = {};
+  const prerequisites: Record<string, BuilderPrerequisite[]> = {};
+  const gains: Record<string, BuilderFeatGains> = {};
   for (const raw of sources.featData ?? []) {
     const target = feat(`${raw.name as string}|${raw.source as string}`);
+    const rules = target ? featPrerequisites(raw.prerequisite, feat) : [];
+    if (target && rules.some((rule) => Object.keys(rule).length))
+      prerequisites[target.id] = rules;
+    const gained = target ? featGains(raw, spell) : null;
+    if (target && gained) gains[target.id] = gained;
     const first =
       Array.isArray(raw.ability) && record(raw.ability[0]) ? raw.ability[0] : undefined;
     if (!target || !first || first.hidden) continue;
@@ -618,11 +971,12 @@ export function buildBuilderData(sources: BuilderSources): BuilderData {
       };
   }
   if (Object.keys(featAbilities).length) data.feats = featAbilities;
+  if (Object.keys(prerequisites).length) data.prerequisites = prerequisites;
   const option = index(sources.options ?? []);
   const options: Record<string, BuilderOption> = {};
   for (const raw of sources.optionData ?? []) {
     const types = Array.isArray(raw.featureType) ? raw.featureType : [];
-    if (!types.includes('EI') && !types.includes('MM')) continue;
+    if (!types.some((type) => typeof type === 'string' && type in OPTION_TYPES)) continue;
     const target = option(`${raw.name as string}|${raw.source as string}`);
     if (!target) continue;
     const prerequisite =
@@ -641,5 +995,6 @@ export function buildBuilderData(sources: BuilderSources): BuilderData {
     options[target.id] = { level, ...(requires.length ? { requires } : {}) };
   }
   if (Object.keys(options).length) data.options = options;
+  if (Object.keys(gains).length) data.gains = gains;
   return data;
 }

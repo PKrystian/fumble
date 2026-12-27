@@ -6,10 +6,23 @@ import { STORAGE_ERROR_EVENT } from '@/features/storage/safeStorage';
 import { useSidebarStore } from '@/features/ui/sidebarStore';
 
 vi.mock('./Sidebar', () => ({
-  Sidebar: ({ onNavigate }: { onNavigate?: () => void }) => (
-    <button type="button" onClick={onNavigate}>
-      Sidebar
-    </button>
+  Sidebar: ({
+    onNavigate,
+    onExpand,
+  }: {
+    onNavigate?: () => void;
+    onExpand?: () => void;
+  }) => (
+    <>
+      <button type="button" onClick={onNavigate}>
+        Sidebar
+      </button>
+      {onExpand && (
+        <button type="button" onClick={onExpand}>
+          Expand rail
+        </button>
+      )}
+    </>
   ),
 }));
 vi.mock('@/features/dice/RollResultDock', () => ({
@@ -22,6 +35,8 @@ vi.mock('@/features/ui/Lightbox', () => ({ Lightbox: () => <div>Lightbox</div> }
 vi.mock('@/features/search/SearchPalette', () => ({
   SearchPalette: () => <div>Search palette</div>,
 }));
+
+vi.mock('@/features/ui/DialogBackGuard', () => ({ DialogBackGuard: () => null }));
 
 import { AppLayout } from './AppLayout';
 
@@ -68,7 +83,7 @@ describe('AppLayout', () => {
   it('renders page content and changes desktop width with sidebar state', () => {
     const { container, rerender } = renderLayout();
     expect(screen.getByText('Page content')).toBeInTheDocument();
-    expect(container.querySelector('aside')).toHaveClass('w-64');
+    expect(container.querySelector('.w-64, .w-16')).toHaveClass('w-64');
 
     useSidebarStore.setState({ collapsed: true });
     rerender(
@@ -80,7 +95,7 @@ describe('AppLayout', () => {
         </Routes>
       </MemoryRouter>,
     );
-    expect(container.querySelector('aside')).toHaveClass('w-16');
+    expect(container.querySelector('.w-64, .w-16')).toHaveClass('w-16');
   });
 
   it('keeps prerendered content on compendium routes', () => {
@@ -117,6 +132,35 @@ describe('AppLayout', () => {
     expect(screen.getByRole('button', { name: 'Open menu' })).toBeInTheDocument();
   });
 
+  it('keeps a narrow rail on small windows and opens the menu from it', () => {
+    vi.stubGlobal('matchMedia', () => ({
+      matches: false,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    useSidebarStore.setState({ collapsed: false });
+    renderLayout();
+    const expand = screen.getByRole('button', { name: 'Expand rail' });
+    expect(expand.parentElement).toHaveClass('w-16');
+    fireEvent.click(expand);
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(useSidebarStore.getState().collapsed).toBe(false);
+    vi.unstubAllGlobals();
+  });
+
+  it('gives the rail room for names on touch screens', () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(pointer: coarse)',
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    renderLayout();
+    expect(screen.getByRole('button', { name: 'Expand rail' }).parentElement).toHaveClass(
+      'w-22',
+    );
+    vi.unstubAllGlobals();
+  });
+
   it('keeps the skip link out of the page flow', () => {
     renderLayout();
     const link = screen.getByRole('link', { name: 'Skip to content' });
@@ -149,7 +193,7 @@ describe('AppLayout', () => {
 
   it('opens search and returns home from the mobile header', () => {
     renderLayout('/dice');
-    expect(screen.getByRole('link', { name: 'Return to home page' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Fumble, home page' })).toHaveAttribute(
       'href',
       '/',
     );

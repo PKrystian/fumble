@@ -47,11 +47,10 @@ import {
 } from '../../src/features/campaign-map/maps';
 import { renderWikiArticle } from '../wiki/render';
 import { generateCompendiumChunks } from '../vite/compendiumChunks';
-import {
-  fumbleHomebrewItems,
-  fumbleParentClassId,
-} from '../../src/features/homebrew/fumbleHomebrew';
+import { fumbleHomebrewItems } from '../../src/features/homebrew/fumbleHomebrew';
+import { fumbleParentClassId } from '../../src/features/homebrew/fumbleIndex';
 import { slugify } from '../../src/data/transform/util';
+import { diceText } from '../../src/features/dice/diceText';
 import { GUIDE_SLUGS } from '../../src/features/guides/articles';
 import {
   comparePairs,
@@ -107,6 +106,7 @@ interface PageInfo {
 }
 
 interface StaticEntryRenderer {
+  markupToPlainText: (text: string, locale: Locale) => string;
   renderPublicPage: (path: string) => string | null;
   renderToolGuide: (path: string) => string;
   renderStaticShell: (content: string, path: string) => string;
@@ -792,7 +792,7 @@ const POLISH_STATIC_PAGES: Record<string, Pick<PageInfo, 'title' | 'description'
       'Narzędzia na sesję zero do D&D: lista linii i zasłon, oczekiwania wobec kampanii, narzędzia bezpieczeństwa, odpowiedzi graczy oraz karty X i zmiany scenariusza.',
   },
   '/factions': {
-    title: 'Tracker frakcji D&D - Fumble',
+    title: 'Frakcje kampanii D&D - Fumble',
     description:
       'Śledź frakcje w D&D: reputację i renomę drużyny z rangami, zegary celów, tury frakcji, członków, relacje i historię.',
   },
@@ -1159,80 +1159,12 @@ function cleanText(value: string): string {
   return value.replaceAll('\u2014', '-').replaceAll('\u2013', '-');
 }
 
-function localizePolishGenericLabels(value: string, locale: Locale): string {
-  if (locale !== 'pl') return value;
-  return value
-    .replace(/\bsee\s+the\s+appendix\b/gi, 'zobacz dodatek')
-    .replace(/\bsee\s+appendix\s+([A-Z])\b/gi, 'zobacz dodatek $1')
-    .replace(/\bchapters\s+(\d+)\b/gi, 'Rozdziały $1')
-    .replace(/\bchapter\s+(\d+)\b/gi, 'Rozdział $1')
-    .replace(/\bappendix\s+([A-Z])\b/gi, 'Dodatek $1')
-    .replace(/\brules glossary\b/gi, 'słownik zasad')
-    .replace(/\bspellcasting focus\b/gi, 'Ognisko Magiczne')
-    .replace(/\bspellcasting\b/gi, 'Rzucanie Czarów')
-    .replace(/\bdisadvantage\b/gi, 'Utrudnienie')
-    .replace(/\badvantage\b/gi, 'Przewaga')
-    .replace(/\bconcentration\b/gi, 'Koncentracja')
-    .replace(/\bsearch\b/gi, 'Przeszukanie')
-    .replace(/\bstudy\b/gi, 'Nauka')
-    .replace(/\bnothing here\b/gi, 'Brak treści')
-    .replace(/\bchapter\b/gi, 'rozdział')
-    .replace(/\bappendix\b/gi, 'dodatek')
-    .replace(/\bhere\b/gi, 'tutaj')
-    .replace(/\bsee\b/gi, 'zobacz');
-}
-
-const POLISH_REFERENCE_LABELS: Record<string, string> = {
-  Attack: 'Atak',
-  Advantage: 'Przewaga',
-  Burrow: 'Kopanie',
-  Climb: 'Wspinaczka',
-  Concentration: 'Koncentracja',
-  Dash: 'Bieg',
-  Disadvantage: 'Utrudnienie',
-  Disengage: 'Wycofanie',
-  Dodge: 'Unik',
-  Fly: 'Lot',
-  Finesse: 'Finezja',
-  Help: 'Pomoc',
-  Hide: 'Ukrycie',
-  Incapacitated: 'Bezradny',
-  Influence: 'Wpływ',
-  Magic: 'Magia',
-  'Opportunity Attack': 'Atak Okazyjny',
-  Ready: 'Gotowość',
-  Reaction: 'Reakcja',
-  Speed: 'Szybkość',
-  Swim: 'Pływanie',
-  Touch: 'Dotyk',
-  'Two-Handed': 'Dwuręczna',
-  'Unarmed Strike': 'Atak Bez Broni',
-  Utilize: 'Wykorzystanie',
-};
-
-function localizePolishReference(tag: string, value: string, locale: Locale): string {
-  const parts = value.split('|').map((part) => part.trim());
-  const target = parts[0] ?? '';
-  if (locale !== 'pl') return target;
-  const display = tag === 'book' || tag === 'adventure' ? parts[3] : parts[2];
-  return localizePolishGenericLabels(
-    display || POLISH_REFERENCE_LABELS[target] || target,
-    locale,
-  );
-}
-
 function plainText(value: unknown, locale: Locale = DEFAULT_LOCALE): string {
   if (typeof value === 'string') {
-    const text = cleanText(value)
-      .replace(/\{@(\w+)\s+([^}]+)}/g, (_, tag, content) =>
-        localizePolishReference(tag, content, locale),
-      )
-      .replace(/\{#(?:itemEntry|item|[^\s}]+)\s+([^}|]+)(?:\|[^}]*)?\}/gu, '$1')
-      .replace(/\{(?:@|#)[^}]+}/g, ' ')
+    return cleanText(render.markupToPlainText(value, locale))
       .replace(/<[^>]+>/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
-    return localizePolishGenericLabels(text, locale);
   }
   if (Array.isArray(value)) {
     return value
@@ -1398,6 +1330,12 @@ function compendiumContext(item: CompendiumItem, locale: Locale): string {
     .join(' ');
 }
 
+function entryBody(item: CompendiumItem): Entry[] {
+  return [item.entries, item.entriesHigherLevel].flatMap((entries) =>
+    Array.isArray(entries) ? (entries as Entry[]) : [],
+  );
+}
+
 function compendiumSections(category: string, item: CompendiumItem, locale: Locale) {
   const fields =
     category === 'bestiary'
@@ -1408,12 +1346,7 @@ function compendiumSections(category: string, item: CompendiumItem, locale: Loca
           ['reactions', 'compendium.detail.reactions'],
           ['legendaryActions', 'compendium.detail.legendaryActions'],
         ]
-      : category === 'spells'
-        ? [
-            ['entries', ''],
-            ['entriesHigherLevel', 'seo.higherLevels'],
-          ]
-        : [];
+      : [];
   return fields.flatMap(([field, key]) => {
     const text = plainText(item[field!], locale);
     return text ? [{ title: key ? translate(locale, key) : '', text }] : [];
@@ -1584,6 +1517,7 @@ function collectPages(locale: Locale): PageInfo[] {
       const canonicalId = printing.canonicalId;
       const sections = compendiumSections(categoryId, item, locale);
       const context = compendiumContext(item, locale);
+      const body = categoryId === 'bestiary' ? [] : entryBody(item);
       const source = plainText(item.source);
       const sourceBookId = BOOK_IDS_BY_SOURCE.get(source);
       const localizedIdentity = `${item.name}|${source}`;
@@ -1615,16 +1549,18 @@ function collectPages(locale: Locale): PageInfo[] {
         title: `${seo.title} - Fumble`,
         description: seo.description,
         content:
-          sections.length > 0
-            ? seo.description
-            : excerpt(
-                [seo.description, context].filter(Boolean).join(' '),
-                seo.description,
-              ),
+          body.length || sections.length
+            ? seo.summary
+            : excerpt([seo.summary, context].filter(Boolean).join(' '), seo.summary),
+        ...(body.length
+          ? {
+              appendix: { title: '', entry: { type: 'entries', entries: body } as Entry },
+            }
+          : {}),
         heading: displayName,
         source: {
           label: sourceLabel(source, locale),
-          name: item.name,
+          name: baseItem.name,
           ...(sourceBookId ? { bookId: sourceBookId } : {}),
           ...(typeof item.page === 'number' ? { page: item.page } : {}),
         },
@@ -1718,6 +1654,7 @@ function collectPages(locale: Locale): PageInfo[] {
         yes: translate(locale, 'compare.yes'),
         no: translate(locale, 'compare.no'),
         none: translate(locale, 'compare.none'),
+        dice: (text) => diceText(text, locale),
         spellLevel: (level) =>
           level === 0
             ? translate(locale, 'compare.cantrip')
@@ -2467,7 +2404,6 @@ function buildHtml(
   page: PageInfo,
   locale: Locale,
   indexablePaths: Map<string, Set<string>>,
-  render: StaticEntryRenderer,
 ): string {
   if (page.redirectTo) return buildRedirectHtml(template, page, locale);
   const url = absolute(page.path, locale);
@@ -2518,7 +2454,7 @@ function buildHtml(
         ? render.renderMonster(page.monster, pathname)
         : `<p>${content}</p>${sections}${page.html ?? ''}${
             page.appendix
-              ? `<h2>${escapeHtml(page.appendix.title)}</h2>${render.renderBookChapter(page.appendix.entry, pathname)}`
+              ? `${page.appendix.title ? `<h2>${escapeHtml(page.appendix.title)}</h2>` : ''}${render.renderBookChapter(page.appendix.entry, pathname)}`
               : ''
           }`);
   const source = page.source;
@@ -2860,27 +2796,27 @@ function buildSearchIndex(locale: Locale): string {
   });
 }
 
-const pagesByLocale = new Map(
-  SUPPORTED_LOCALES.map(({ code }) => [code, collectPages(code)]),
-);
-const indexablePaths = indexablePathMap(pagesByLocale);
-const pages = pagesByLocale.get(DEFAULT_LOCALE)!;
-const template = readFileSync(join(OUT_DIR, 'index.html'), 'utf8');
 const renderer = await createServer({
   root: ROOT,
   server: { middlewareMode: true, watch: null, hmr: false },
   optimizeDeps: { noDiscovery: true, include: [] },
   appType: 'custom',
 });
+const render = (await renderer.ssrLoadModule(
+  '/src/seo/staticEntryRenderer.tsx',
+)) as StaticEntryRenderer;
+const pagesByLocale = new Map(
+  SUPPORTED_LOCALES.map(({ code }) => [code, collectPages(code)]),
+);
+const indexablePaths = indexablePathMap(pagesByLocale);
+const pages = pagesByLocale.get(DEFAULT_LOCALE)!;
+const template = readFileSync(join(OUT_DIR, 'index.html'), 'utf8');
 try {
-  const render = (await renderer.ssrLoadModule(
-    '/src/seo/staticEntryRenderer.tsx',
-  )) as StaticEntryRenderer;
   for (const { code } of SUPPORTED_LOCALES) {
     for (const page of pagesByLocale.get(code) ?? []) {
       writeRoute(
         localizePath(page.path, code),
-        buildHtml(template, page, code, indexablePaths, render),
+        buildHtml(template, page, code, indexablePaths),
       );
     }
   }

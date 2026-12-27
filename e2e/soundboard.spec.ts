@@ -71,7 +71,7 @@ for (const locale of ['en', 'pl'] as const) {
     const download = page.waitForEvent('download');
     await page
       .getByRole('button', {
-        name: pl ? `${tool}: pobierz kopię` : `${tool}: download a backup`,
+        name: pl ? `${tool}: pobierz kopię` : `Download backup: ${tool}`,
         exact: true,
       })
       .click();
@@ -106,7 +106,7 @@ for (const locale of ['en', 'pl'] as const) {
     await page.goto(`${root}/data`);
     await chooseToolBackup(
       page,
-      pl ? `${tool}: przywróć z pliku` : `${tool}: restore from a file`,
+      pl ? `${tool}: przywróć z pliku` : `Restore from file: ${tool}`,
       path!,
     );
     const preview = page.getByRole('group', {

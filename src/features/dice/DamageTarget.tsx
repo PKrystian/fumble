@@ -1,3 +1,4 @@
+import { RotateCcw } from 'lucide-react';
 import { useId, useState } from 'react';
 import { useT } from '@/i18n/useT';
 import { Button } from '@/features/ui/primitives';
@@ -22,7 +23,7 @@ export function DamageTarget({ types, defenses, onDefenses }: TargetProps) {
           onClick={() => onDefenses({})}
           disabled={!Object.keys(defenses).length}
         >
-          {t('dice.resetTarget')}
+          <RotateCcw size={16} aria-hidden="true" /> {t('dice.resetTarget')}
         </Button>
       </div>
       <p className="mt-2 text-sm leading-6 text-ink-400">{t('dice.targetHelp')}</p>

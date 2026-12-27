@@ -128,6 +128,7 @@ export interface LifeLine {
   ref?: [string, number];
   value?: string;
   number?: number;
+  half?: 0 | 1;
   children?: LifeLine[];
 }
 
@@ -147,9 +148,14 @@ const MIXED_PARENTS: Partial<Record<LifeRace, string>> = {
 };
 
 function line(tables: LifeTables, label: string, key: string, rng: Rng, modifier = 0) {
-  return { label, ref: [key, rollOn(tables[key]!, rng, modifier)] } as LifeLine & {
-    ref: [string, number];
-  };
+  const table = tables[key]!;
+  const row = rollOn(table, rng, modifier);
+  const halves = table.rows[row]!.text[0]!.includes('(50%)');
+  return {
+    label,
+    ref: [key, row],
+    ...(halves ? { half: rng() < 0.5 ? 0 : 1 } : {}),
+  } as LifeLine & { ref: [string, number] };
 }
 
 function withCause(
@@ -315,9 +321,21 @@ export function generateLife(
   return { race: finalRace, background, className, origins, decisions, events };
 }
 
+const TABLE_HINT =
+  /\s*(?:(?:Roll on|Rzuć na|Use the supplemental tables|Użyj tabel dodatkowych) ?[^.]*\.(?=\s|$)|\((?:roll on|rzuć na) [^)]*\))/g;
+
+function chosenHalf(text: string, half: 0 | 1): string {
+  const chosen = text.split(/ (?:or|lub) /)[half]!.replace(' (50%)', '');
+  return chosen.charAt(0).toUpperCase() + chosen.slice(1);
+}
+
 export function lineText(tables: LifeTables, entry: LifeLine): string {
-  if (entry.ref) return tables[entry.ref[0]]?.rows[entry.ref[1]]?.text[0] ?? '';
-  return entry.value ?? '';
+  if (!entry.ref) return entry.value ?? '';
+  const text = tables[entry.ref[0]]?.rows[entry.ref[1]]?.text[0] ?? '';
+  if (entry.half !== undefined && text.includes('(50%)'))
+    return chosenHalf(text, entry.half);
+  if (entry.ref[0] === 'family-lifestyle') return text.replace(/\s*\([+-]\d+\)$/, '');
+  return entry.children?.length ? text.replace(TABLE_HINT, '').trim() : text;
 }
 
 export function lifeSummary(tables: LifeTables, result: LifeResult) {
@@ -375,6 +393,7 @@ function isLifeLine(value: unknown, depth = 0): value is LifeLine {
     return false;
   if (value.value !== undefined && typeof value.value !== 'string') return false;
   if (value.number !== undefined && !Number.isInteger(value.number)) return false;
+  if (value.half !== undefined && value.half !== 0 && value.half !== 1) return false;
   return (
     value.children === undefined ||
     (depth < 4 &&

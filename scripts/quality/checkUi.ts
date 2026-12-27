@@ -9,6 +9,12 @@ const colors = new Map(
   ),
 );
 const problems: string[] = [];
+const DEFAULT_BREAKPOINTS = ['sm', 'md', 'lg', 'xl', '2xl'];
+for (const [, name] of theme.matchAll(/@custom-variant (\w+) \{\s*@media \(width/g))
+  if (!DEFAULT_BREAKPOINTS.includes(name!) && !theme.includes(`--breakpoint-${name}:`))
+    problems.push(
+      `src/index.css: ${name} needs --breakpoint-${name}, or it overrides larger breakpoints`,
+    );
 for (const file of readdirSync('src', { recursive: true }) as string[]) {
   if (!/\.(?:tsx?|css)$/.test(file) || /(?:generated|\.test\.|\.d\.ts)/.test(file))
     continue;
@@ -48,6 +54,39 @@ for (const file of readdirSync('src', { recursive: true }) as string[]) {
         problems.push(
           `${target}: use the control size prop instead of min-height overrides`,
         );
+      }
+    }
+    if (ts.isJsxElement(node)) {
+      const tag = node.openingElement.tagName.getText(ast);
+      if (tag === 'Button' || tag === 'IconButton') {
+        const text = node.children.map((child) => child.getText(ast)).join('');
+        const line = ast.getLineAndCharacterOfPosition(node.getStart(ast)).line + 1;
+        for (const [, size] of text.matchAll(/<[A-Z]\w*\s[^<>]*?size=\{(\d+)\}/g))
+          if (Number(size) !== 16 && Number(size) < 20)
+            problems.push(`${target}:${line}: icons in buttons are 16 px`);
+        if (/<([A-Z]\w*)\b[^<>]*\/>(?:\s|\{' '\})*<\1\b/.test(text))
+          problems.push(`${target}:${line}: the same icon twice in one button`);
+        const variant = /\bvariant=(?:"(\w+)"|\{)/.exec(
+          node.openingElement.attributes.getText(ast),
+        );
+        const allowed = tag === 'IconButton' ? ['remove', 'danger'] : ['danger'];
+        if (/<Trash2?\b/.test(text) && !allowed.includes(variant?.[1] ?? ''))
+          problems.push(`${target}:${line}: use the ${allowed[0]} variant to delete`);
+      }
+    }
+    if (ts.isJsxElement(node)) {
+      const buttons = node.children
+        .map((child) => child.getText(ast))
+        .filter(
+          (text) => /<Button\b/.test(text) && !/<(?:div|form|li|span)\b/.test(text),
+        );
+      const cancel = buttons.findIndex((text) => text.includes("t('common.cancel')"));
+      const submit = buttons.findIndex((text) =>
+        /type="submit"|variant="danger"/.test(text),
+      );
+      if (submit >= 0 && cancel > submit) {
+        const line = ast.getLineAndCharacterOfPosition(node.getStart(ast)).line + 1;
+        problems.push(`${target}:${line}: Cancel comes before the main action`);
       }
     }
     ts.forEachChild(node, visit);

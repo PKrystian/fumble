@@ -121,7 +121,7 @@ describe('dice editing and presentation edge cases', () => {
     });
     fireEvent.click(button('dice.copyResult'));
     await screen.findByText('dice.copied');
-    expect(writeText).toHaveBeenCalledWith(expect.stringContaining('d6: [1, 2] = 2'));
+    expect(writeText).toHaveBeenCalledWith(expect.stringContaining('k6: [1, 2] = 2'));
   });
   it('shows runtime errors and rejects compound damage over the shared limit', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0);

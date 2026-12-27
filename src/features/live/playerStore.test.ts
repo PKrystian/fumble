@@ -177,6 +177,13 @@ describe('live player', () => {
     expect(state().notes).toEqual([]);
   });
 
+  it('stays connected when only the signalling server is lost', async () => {
+    const { peer, link } = await connect();
+    act(() => link.emit('data', { type: 'welcome', version: 1 }));
+    act(() => peer.emit('error', { type: 'network' }));
+    expect(state()).toMatchObject({ status: 'connected', error: null });
+  });
+
   it('reports a lost connection', async () => {
     const { link } = await connect();
     act(() => link.emit('close'));

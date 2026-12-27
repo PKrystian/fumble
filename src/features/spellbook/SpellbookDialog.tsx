@@ -7,6 +7,7 @@ import { formatModifier } from '@/features/character/model';
 import { FormDialog } from '@/features/ui/FormDialog';
 import { Button, Select, TextInput } from '@/features/ui/primitives';
 import { Link } from '@/i18n/path';
+import { LoadErrorNotice } from '@/features/generators/DataStatus';
 import { useT } from '@/i18n/useT';
 import {
   casterAbility,
@@ -161,8 +162,8 @@ function MulticlassRow({
         )}
       </div>
       <div className="flex justify-end">
-        <Button size="sm" variant="ghost" onClick={onRemove}>
-          <Trash2 size={14} aria-hidden="true" />
+        <Button variant="danger" size="sm" onClick={onRemove}>
+          <Trash2 size={16} aria-hidden="true" />
           {t('spellbook.multiclass.remove', { number })}
         </Button>
       </div>
@@ -297,6 +298,7 @@ export function SpellbookDialog({
 
   return (
     <FormDialog
+      draft={form}
       title={title}
       onClose={onClose}
       actions={
@@ -333,15 +335,7 @@ export function SpellbookDialog({
           </p>
         )}
         {status === 'error' && (
-          <div
-            role="alert"
-            className="notice notice-error flex flex-wrap items-center gap-2"
-          >
-            <span>{t('spellbook.form.loadError')}</span>
-            <Button size="sm" onClick={retry}>
-              {t('common.retry')}
-            </Button>
-          </div>
+          <LoadErrorNotice text={t('spellbook.form.loadError')} retry={retry} />
         )}
         {status === 'ready' && (
           <>
@@ -474,7 +468,7 @@ export function SpellbookDialog({
                     ])
                   }
                 >
-                  <Plus size={14} aria-hidden="true" />
+                  <Plus size={16} aria-hidden="true" />
                   {t('spellbook.multiclass.add')}
                 </Button>
               </div>

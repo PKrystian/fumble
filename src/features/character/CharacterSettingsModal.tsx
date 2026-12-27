@@ -1,3 +1,4 @@
+import { RotateCcw, Trash2 } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { ImageCropperModal } from '@/features/ui/ImageCropperModal';
 import { confirmDialog } from '@/features/ui/confirmStore';
@@ -67,7 +68,8 @@ function AppearanceSettings({
             )}
           </Button>
           {character.backdrop && (
-            <Button onClick={() => update({ backdrop: undefined })}>
+            <Button variant="danger" onClick={() => update({ backdrop: undefined })}>
+              <Trash2 size={16} aria-hidden="true" />{' '}
               {t('character.sheet.settingsModal.removeBackdrop')}
             </Button>
           )}
@@ -190,6 +192,7 @@ export function CharacterSettingsModal({
             {t('character.sheet.settingsModal.dmCharacter')}
           </label>
           <Button className="self-start" onClick={() => void resetLayout()}>
+            <RotateCcw size={16} aria-hidden="true" />{' '}
             {t('character.sheet.settingsModal.resetLayout')}
           </Button>
         </section>

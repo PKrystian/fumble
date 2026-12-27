@@ -91,7 +91,7 @@ export function TodayPanel({ def }: { def: CalendarDef }) {
           {t('calendar.today.week', { n: week })}
         </Button>
       </div>
-      <div className="grid items-end gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_auto]">
+      <div className="grid items-end gap-3 grid-cols-1 sm:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_auto]">
         <NumberField
           label={t('calendar.today.amount')}
           value={amount}
@@ -110,7 +110,7 @@ export function TodayPanel({ def }: { def: CalendarDef }) {
             </option>
           ))}
         </SelectField>
-        <Button size="sm" variant="ghost" onClick={() => advance(-amount * UNITS[unit])}>
+        <Button size="sm" onClick={() => advance(-amount * UNITS[unit])}>
           <Rewind size={16} aria-hidden="true" /> {t('calendar.today.back')}
         </Button>
         <Button size="sm" onClick={() => advance(amount * UNITS[unit])}>
@@ -122,7 +122,7 @@ export function TodayPanel({ def }: { def: CalendarDef }) {
           {t('calendar.today.set')}
         </summary>
         <form
-          className="mt-3 grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto]"
+          className="mt-3 grid items-end gap-3 grid-cols-[repeat(auto-fit,minmax(min(8rem,100%),1fr))]"
           onSubmit={(event) => {
             event.preventDefault();
             store().setMoment(toAbsolute(def, year, month, dayOfMonth), parsedTime!);

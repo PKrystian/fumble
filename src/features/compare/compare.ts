@@ -59,6 +59,7 @@ export interface CompareFormat {
   yes: string;
   no: string;
   none: string;
+  dice: (text: string) => string;
   spellLevel: (level: number) => string;
   featureLevel: (level: number) => string;
 }
@@ -132,14 +133,23 @@ export function compareRows(
   { legacy, modern }: ComparePair,
   format: CompareFormat,
 ): CompareRow[] {
-  const rows = FIELDS[category].map((field) =>
+  const fields = FIELDS[category].filter(
+    (field) => field !== 'primaryAbility' || legacy[field],
+  );
+  const rows = fields.map((field) =>
     field === 'level'
       ? row(
           field,
           format.spellLevel(Number(legacy.level)),
           format.spellLevel(Number(modern.level)),
         )
-      : row(field, text(legacy[field], format), text(modern[field], format)),
+      : field === 'hitDie'
+        ? row(
+            field,
+            format.dice(text(legacy[field], format)),
+            format.dice(text(modern[field], format)),
+          )
+        : row(field, text(legacy[field], format), text(modern[field], format)),
   );
   if (category === 'classes') {
     for (let level = 1; level <= 20; level += 1) {

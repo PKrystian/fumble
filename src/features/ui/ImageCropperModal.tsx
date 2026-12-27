@@ -223,7 +223,7 @@ export function ImageCropperModal({
             size="sm"
             iconOnly
           >
-            <X size={18} />
+            <X size={16} />
           </Button>
         </div>
 

@@ -162,6 +162,7 @@ describe('discord in the interface', () => {
         combatants: [
           row('a', { initiative: 15 }),
           row('b', { initiative: 12, hidden: true }),
+          row('d', { initiative: 8, hpCurrent: 0 }),
           row('c', { initiative: 5 }),
         ],
         round: 1,

@@ -2,7 +2,7 @@
   "data": {
     "0:000": {
       "type": "section",
-      "name": "Przywracanie harmonii: głos na pustyni",
+      "name": "Przywracanie harmonii: głos w dziczy",
       "page": 2,
       "entries": [
         "Witamy w Restoring Harmony, serii przygodowej Dungeons & Dragons powstałej we współpracy ze smacznym i kolorowym światem NERDS.",
@@ -41,7 +41,7 @@
             "Możesz także dostosować historię tak, aby miała bardziej życzliwy charakter, pozwalając na automatyczne sukcesy w rzutach, pozwalając potworom natychmiastowo stać się przyjaciółmi lub dając graczowi przewagę we wszystkich rzutach.",
             {
               "type": "entries",
-              "name": "TPK: Całkowite zniszczenie drużyny",
+              "name": "TPK: Śmierć Całej Drużyny",
               "entries": [
                 "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
                 "W przypadku przedwczesnej śmierci możesz poprosić pomocnego BN (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
@@ -81,7 +81,7 @@
         },
         {
           "type": "section",
-          "name": "Głos na pustyni",
+          "name": "Głos w dziczy",
           "page": 3,
           "entries": [
             "Na początku tej przygody strażnik Red jest w swoim naturalnym żywiole - eksploruje las. Przeczytaj co następuje:",
@@ -104,13 +104,13 @@
                   "entries": [
                     "Szlachetny strażniku, pomóż nam rozwiązać zagadkę przerw w dostawie kolorów. Wysłałem moją Sapling Scout, Elowen Greenleaf, aby czekała na ciebie w Old Oak Grove. Ona wie, kim jesteś i czeka na twoją pomoc. Pospiesz się, ona może być już w niebezpieczeństwie."
                   ],
-                  "by": "Panie Honeycutt"
+                  "by": "Pan Honeycutt"
                 }
               ],
               "id": "008"
             },
             "Red zna pana Honeycutta jako życzliwego bibliotekarza o łagodnym głosie w Bibliotece Harmony.",
-            "Red wie też, gdzie jest Old Oak Grove. Z sukcesem w teście Inteligencji ({@skill Nature}) {@dc 12}, Czerwony pamięta, jak się tam dostać w mniej niż 15 minut i przybywa, zanim Elowen wpadnie w zasadzkę (patrz \"Przybycie przed zasadzką\" poniżej). W przypadku nieudanego testu dotarcie na miejsce zajmuje Czerwonemu 25 minut i pojawia się, gdy Elowen znajduje się w zasadzce (patrz \"Przybycie podczas zasadzki\" poniżej)."
+            "Red wie też, gdzie jest Old Oak Grove. Przy udanym teście Inteligencji ({@skill Nature}) {@dc 12}, Czerwony pamięta, jak się tam dostać w mniej niż 15 minut i przybywa, zanim Elowen wpadnie w zasadzkę (patrz \"Przybycie przed zasadzką\" poniżej). W przypadku nieudanego testu dotarcie na miejsce zajmuje Czerwonemu 25 minut i pojawia się, gdy Elowen znajduje się w zasadzce (patrz \"Przybycie podczas zasadzki\" poniżej)."
           ],
           "id": "006"
         },
@@ -210,7 +210,7 @@
               "id": "012"
             },
             "Sukces w teście Inteligencji ({@skill Nature}) {@dc 10} ujawnia, że cierniowych krzaków jest dwa {@creature twig blight||skazy gałęzi}, podczas gdy {@condition frightened} drzewko noszące zieloną szarfę z naszytymi naszywkami to m.in {@creature awakened shrub}, Elowen Greenleaf.",
-            "Czerwony może radzić sobie z zarazą gałązek na wiele sposobów. Próba zastraszenia lub przekonania ich jest trudna i Czerwony musi wykonać udany test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 15}, czy zmienili zdanie.",
+            "Czerwony może radzić sobie ze skazą gałęzi na wiele sposobów. Próba zastraszenia lub przekonania ich jest trudna i Czerwony musi wykonać udany test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 15}, czy zmienili zdanie.",
             "{@creature twig blight||skazy gałęzi} mają rozkaz od mrocznego pana Greystone'a, aby odnaleźć Szkarłatnego Strażnika i odzyskać Karmazynowy Klejnot. Nie wiedzą, w jakim celu, ale wiedzą, że sprowadzenie Elowen Greenleaf z powrotem do ich pana to dobry pierwszy krok na drodze do odnalezienia klejnotu.",
             "Jeśli wszystko przebiegnie pomyślnie, po konflikcie spotkają się Red i Elowen (patrz \"Spotkanie z Elowen\" powyżej)."
           ],
@@ -221,7 +221,7 @@
           "name": "Podróż do Lemondrop Ledges",
           "page": 5,
           "entries": [
-            "Jeśli Red zdecyduje się pomóc Elowen, wyruszają do Lemondrop Ledges, które jest dwugodzinną wędrówką od Old Oak Grove. Podczas podróży Red zauważa, że przerwy w wyświetlaniu kolorów rozciągają się na pustynię. Nawet zwierzęta są zauważalnie bardziej matowe, a niektóre mają teraz tylko odcienie szarości. Czerwony zauważa również {@creature chimeric fox|NRH-AVitW} który zdaje się ich śledzić. Lis jest ciekawski i może nawet trochę wścibski, ale jest płochliwy i nie przepada za głośnymi dźwiękami. Jeśli Czerwony jest miły dla lisa, towarzyszy mu przez resztę przygody i pomaga drużynie najlepiej, jak potrafi - szczekając, gdy istnieje niebezpieczeństwo, lub odwracając uwagę niebezpiecznego wroga.",
+            "Jeśli Red zdecyduje się pomóc Elowen, wyruszają do Lemondrop Ledges, które jest dwugodzinną wędrówką od Old Oak Grove. Podczas podróży Red zauważa, że przerwy w wyświetlaniu kolorów rozciągają się na dzicz. Nawet zwierzęta są zauważalnie bardziej matowe, a niektóre mają teraz tylko odcienie szarości. Czerwony zauważa również {@creature chimeric fox|NRH-AVitW} który zdaje się ich śledzić. Lis jest ciekawski i może nawet trochę wścibski, ale jest płochliwy i nie przepada za głośnymi dźwiękami. Jeśli Czerwony jest miły dla lisa, towarzyszy mu przez resztę przygody i pomaga drużynie najlepiej, jak potrafi - szczekając, gdy istnieje niebezpieczeństwo, lub odwracając uwagę niebezpiecznego wroga.",
             "Jest to również dobre miejsce, aby Red odkrył rośliny lecznicze, z których Red (lub Elowen) może zaparzyć {@item potion of healing}. Znalezienie roślin leczniczych wymaga powodzenia w teście Inteligencji ({@skill Nature}) {@dc 14}, albo możesz pozwolić Redowi automatycznie znaleźć rośliny i uwarzyć miksturę.",
             {
               "type": "entries",
@@ -255,7 +255,7 @@
               "name": "Znalezienie wejścia",
               "page": 5,
               "entries": [
-                "Wejście do Świątyni Szkarłatnego Strażnika znajduje się w ścianie klifu po drugiej stronie wąwozu od Lemondrop Ledges i wymaga udanego testu Mądrości ({@skill Perception}) {@dc 14}, czy widzisz. Jeśli Elowen lub Czerwony pamiętają o użyciu lornetki, którą Elowen ma w swoim zestawie Sapling Scout, mają przewagę w teście. Jeśli test się nie powiedzie, nadal znajdują wejście, ale dwie zarazy gałązek podkradają się do nich i atakują, gdy są zajęci ich szukaniem.",
+                "Wejście do Świątyni Szkarłatnego Strażnika znajduje się w ścianie klifu po drugiej stronie wąwozu od Lemondrop Ledges i wymaga udanego testu Mądrości ({@skill Perception}) {@dc 14}, czy widzisz. Jeśli Elowen lub Czerwony pamiętają o użyciu lornetki, którą Elowen ma w swoim zestawie Sapling Scout, mają przewagę w teście. Jeśli test się nie powiedzie, nadal znajdują wejście, ale dwie skazy gałęzi podkradają się do nich i atakują, gdy są zajęci ich szukaniem.",
                 "Dotarcie do wejścia oznacza zejście w dół po 100-stopowym klifie do wąwozu, przejście przez wąwóz i wspięcie się do połowy na drugą stronę. Jednakże na północy niebezpiecznie wyglądający most linowy przecina wąwóz, jeśli poszukiwacze przygód wybiorą tę ścieżkę."
               ],
               "id": "017"
@@ -281,7 +281,7 @@
                   "name": "Zabawa z mostami linowymi!",
                   "page": 6,
                   "entries": [
-                    "Most linowy to świetne miejsce, w którym możesz rzucić na gracza niebezpieczeństwo. Możesz sprawić, że będzie ich ścigać horda zarazy igłowej, tak że będą musieli przejść przez most, lub możesz sprawić, że zaraza igłowa będzie ich nękać, gdy będą w połowie drogi. Możesz wymyślać zabawne komplikacje dla gracza, gdy będzie się po nim poruszał - nic nie wywołuje większego napięcia niż przepiłowanie mostu linowego, gdy twoi bohaterowie uciekają, by ratować życie, lub sytuacja, gdy bohaterowie muszą przeciąć liny, gdy banda igieł wspina się za nimi!"
+                    "Most linowy to świetne miejsce, w którym możesz rzucić na gracza niebezpieczeństwo. Możesz sprawić, że będzie ich ścigać horda skazy igieł, tak że będą musieli przejść przez most, lub możesz sprawić, że skaza igieł będzie ich nękać, gdy będą w połowie drogi. Możesz wymyślać zabawne komplikacje dla gracza, gdy będzie się po nim poruszał - nic nie wywołuje większego napięcia niż przepiłowanie mostu linowego, gdy twoi bohaterowie uciekają, by ratować życie, lub sytuacja, gdy bohaterowie muszą przeciąć liny, gdy banda igieł wspina się za nimi!"
                   ],
                   "id": "01a"
                 }
@@ -844,7 +844,7 @@
                   ]
                 }
               ],
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 70,
@@ -1000,7 +1000,7 @@
         "Możesz także dostosować historię tak, aby miała bardziej życzliwy charakter, pozwalając na automatyczne sukcesy w rzutach, pozwalając potworom natychmiastowo stać się przyjaciółmi lub dając graczowi przewagę we wszystkich rzutach.",
         {
           "type": "entries",
-          "name": "TPK: Całkowite zniszczenie drużyny",
+          "name": "TPK: Śmierć Całej Drużyny",
           "entries": [
             "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
             "W przypadku przedwczesnej śmierci możesz poprosić pomocnego BN (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
@@ -1012,7 +1012,7 @@
     },
     "0:003": {
       "type": "entries",
-      "name": "TPK: Całkowite zniszczenie drużyny",
+      "name": "TPK: Śmierć Całej Drużyny",
       "entries": [
         "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
         "W przypadku przedwczesnej śmierci możesz poprosić pomocnego BN (takiego jak Mr. Honeycutt) ocalić sytuację i ożywić go, lub możesz pozwolić mu zrezygnować z rzutów obronnych na śmierć i obudzić się, gdy są ciągnięci w nieprzyjemne miejsce."
@@ -1049,7 +1049,7 @@
     },
     "0:006": {
       "type": "section",
-      "name": "Głos na pustyni",
+      "name": "Głos w dziczy",
       "page": 3,
       "entries": [
         "Na początku tej przygody strażnik Red jest w swoim naturalnym żywiole - eksploruje las. Przeczytaj co następuje:",
@@ -1072,13 +1072,13 @@
               "entries": [
                 "Szlachetny strażniku, pomóż nam rozwiązać zagadkę przerw w dostawie kolorów. Wysłałem moją Sapling Scout, Elowen Greenleaf, aby czekała na ciebie w Old Oak Grove. Ona wie, kim jesteś i czeka na twoją pomoc. Pospiesz się, ona może być już w niebezpieczeństwie."
               ],
-              "by": "Panie Honeycutt"
+              "by": "Pan Honeycutt"
             }
           ],
           "id": "008"
         },
         "Red zna pana Honeycutta jako życzliwego bibliotekarza o łagodnym głosie w Bibliotece Harmony.",
-        "Red wie też, gdzie jest Old Oak Grove. Z sukcesem w teście Inteligencji ({@skill Nature}) {@dc 12}, Czerwony pamięta, jak się tam dostać w mniej niż 15 minut i przybywa, zanim Elowen wpadnie w zasadzkę (patrz \"Przybycie przed zasadzką\" poniżej). W przypadku nieudanego testu dotarcie na miejsce zajmuje Czerwonemu 25 minut i pojawia się, gdy Elowen znajduje się w zasadzce (patrz \"Przybycie podczas zasadzki\" poniżej)."
+        "Red wie też, gdzie jest Old Oak Grove. Przy udanym teście Inteligencji ({@skill Nature}) {@dc 12}, Czerwony pamięta, jak się tam dostać w mniej niż 15 minut i przybywa, zanim Elowen wpadnie w zasadzkę (patrz \"Przybycie przed zasadzką\" poniżej). W przypadku nieudanego testu dotarcie na miejsce zajmuje Czerwonemu 25 minut i pojawia się, gdy Elowen znajduje się w zasadzce (patrz \"Przybycie podczas zasadzki\" poniżej)."
       ],
       "id": "006"
     },
@@ -1250,7 +1250,7 @@
           "id": "012"
         },
         "Sukces w teście Inteligencji ({@skill Nature}) {@dc 10} ujawnia, że cierniowych krzaków jest dwa {@creature twig blight||skazy gałęzi}, podczas gdy {@condition frightened} drzewko noszące zieloną szarfę z naszytymi naszywkami to m.in {@creature awakened shrub}, Elowen Greenleaf.",
-        "Czerwony może radzić sobie z zarazą gałązek na wiele sposobów. Próba zastraszenia lub przekonania ich jest trudna i Czerwony musi wykonać udany test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 15}, czy zmienili zdanie.",
+        "Czerwony może radzić sobie ze skazą gałęzi na wiele sposobów. Próba zastraszenia lub przekonania ich jest trudna i Czerwony musi wykonać udany test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 15}, czy zmienili zdanie.",
         "{@creature twig blight||skazy gałęzi} mają rozkaz od mrocznego pana Greystone'a, aby odnaleźć Szkarłatnego Strażnika i odzyskać Karmazynowy Klejnot. Nie wiedzą, w jakim celu, ale wiedzą, że sprowadzenie Elowen Greenleaf z powrotem do ich pana to dobry pierwszy krok na drodze do odnalezienia klejnotu.",
         "Jeśli wszystko przebiegnie pomyślnie, po konflikcie spotkają się Red i Elowen (patrz \"Spotkanie z Elowen\" powyżej)."
       ],
@@ -1261,7 +1261,7 @@
       "name": "Podróż do Lemondrop Ledges",
       "page": 5,
       "entries": [
-        "Jeśli Red zdecyduje się pomóc Elowen, wyruszają do Lemondrop Ledges, które jest dwugodzinną wędrówką od Old Oak Grove. Podczas podróży Red zauważa, że przerwy w wyświetlaniu kolorów rozciągają się na pustynię. Nawet zwierzęta są zauważalnie bardziej matowe, a niektóre mają teraz tylko odcienie szarości. Czerwony zauważa również {@creature chimeric fox|NRH-AVitW} który zdaje się ich śledzić. Lis jest ciekawski i może nawet trochę wścibski, ale jest płochliwy i nie przepada za głośnymi dźwiękami. Jeśli Czerwony jest miły dla lisa, towarzyszy mu przez resztę przygody i pomaga drużynie najlepiej, jak potrafi - szczekając, gdy istnieje niebezpieczeństwo, lub odwracając uwagę niebezpiecznego wroga.",
+        "Jeśli Red zdecyduje się pomóc Elowen, wyruszają do Lemondrop Ledges, które jest dwugodzinną wędrówką od Old Oak Grove. Podczas podróży Red zauważa, że przerwy w wyświetlaniu kolorów rozciągają się na dzicz. Nawet zwierzęta są zauważalnie bardziej matowe, a niektóre mają teraz tylko odcienie szarości. Czerwony zauważa również {@creature chimeric fox|NRH-AVitW} który zdaje się ich śledzić. Lis jest ciekawski i może nawet trochę wścibski, ale jest płochliwy i nie przepada za głośnymi dźwiękami. Jeśli Czerwony jest miły dla lisa, towarzyszy mu przez resztę przygody i pomaga drużynie najlepiej, jak potrafi - szczekając, gdy istnieje niebezpieczeństwo, lub odwracając uwagę niebezpiecznego wroga.",
         "Jest to również dobre miejsce, aby Red odkrył rośliny lecznicze, z których Red (lub Elowen) może zaparzyć {@item potion of healing}. Znalezienie roślin leczniczych wymaga powodzenia w teście Inteligencji ({@skill Nature}) {@dc 14}, albo możesz pozwolić Redowi automatycznie znaleźć rośliny i uwarzyć miksturę.",
         {
           "type": "entries",
@@ -1295,7 +1295,7 @@
           "name": "Znalezienie wejścia",
           "page": 5,
           "entries": [
-            "Wejście do Świątyni Szkarłatnego Strażnika znajduje się w ścianie klifu po drugiej stronie wąwozu od Lemondrop Ledges i wymaga udanego testu Mądrości ({@skill Perception}) {@dc 14}, czy widzisz. Jeśli Elowen lub Czerwony pamiętają o użyciu lornetki, którą Elowen ma w swoim zestawie Sapling Scout, mają przewagę w teście. Jeśli test się nie powiedzie, nadal znajdują wejście, ale dwie zarazy gałązek podkradają się do nich i atakują, gdy są zajęci ich szukaniem.",
+            "Wejście do Świątyni Szkarłatnego Strażnika znajduje się w ścianie klifu po drugiej stronie wąwozu od Lemondrop Ledges i wymaga udanego testu Mądrości ({@skill Perception}) {@dc 14}, czy widzisz. Jeśli Elowen lub Czerwony pamiętają o użyciu lornetki, którą Elowen ma w swoim zestawie Sapling Scout, mają przewagę w teście. Jeśli test się nie powiedzie, nadal znajdują wejście, ale dwie skazy gałęzi podkradają się do nich i atakują, gdy są zajęci ich szukaniem.",
             "Dotarcie do wejścia oznacza zejście w dół po 100-stopowym klifie do wąwozu, przejście przez wąwóz i wspięcie się do połowy na drugą stronę. Jednakże na północy niebezpiecznie wyglądający most linowy przecina wąwóz, jeśli poszukiwacze przygód wybiorą tę ścieżkę."
           ],
           "id": "017"
@@ -1321,7 +1321,7 @@
               "name": "Zabawa z mostami linowymi!",
               "page": 6,
               "entries": [
-                "Most linowy to świetne miejsce, w którym możesz rzucić na gracza niebezpieczeństwo. Możesz sprawić, że będzie ich ścigać horda zarazy igłowej, tak że będą musieli przejść przez most, lub możesz sprawić, że zaraza igłowa będzie ich nękać, gdy będą w połowie drogi. Możesz wymyślać zabawne komplikacje dla gracza, gdy będzie się po nim poruszał - nic nie wywołuje większego napięcia niż przepiłowanie mostu linowego, gdy twoi bohaterowie uciekają, by ratować życie, lub sytuacja, gdy bohaterowie muszą przeciąć liny, gdy banda igieł wspina się za nimi!"
+                "Most linowy to świetne miejsce, w którym możesz rzucić na gracza niebezpieczeństwo. Możesz sprawić, że będzie ich ścigać horda skazy igieł, tak że będą musieli przejść przez most, lub możesz sprawić, że skaza igieł będzie ich nękać, gdy będą w połowie drogi. Możesz wymyślać zabawne komplikacje dla gracza, gdy będzie się po nim poruszał - nic nie wywołuje większego napięcia niż przepiłowanie mostu linowego, gdy twoi bohaterowie uciekają, by ratować życie, lub sytuacja, gdy bohaterowie muszą przeciąć liny, gdy banda igieł wspina się za nimi!"
               ],
               "id": "01a"
             }
@@ -1363,7 +1363,7 @@
       "name": "Znalezienie wejścia",
       "page": 5,
       "entries": [
-        "Wejście do Świątyni Szkarłatnego Strażnika znajduje się w ścianie klifu po drugiej stronie wąwozu od Lemondrop Ledges i wymaga udanego testu Mądrości ({@skill Perception}) {@dc 14}, czy widzisz. Jeśli Elowen lub Czerwony pamiętają o użyciu lornetki, którą Elowen ma w swoim zestawie Sapling Scout, mają przewagę w teście. Jeśli test się nie powiedzie, nadal znajdują wejście, ale dwie zarazy gałązek podkradają się do nich i atakują, gdy są zajęci ich szukaniem.",
+        "Wejście do Świątyni Szkarłatnego Strażnika znajduje się w ścianie klifu po drugiej stronie wąwozu od Lemondrop Ledges i wymaga udanego testu Mądrości ({@skill Perception}) {@dc 14}, czy widzisz. Jeśli Elowen lub Czerwony pamiętają o użyciu lornetki, którą Elowen ma w swoim zestawie Sapling Scout, mają przewagę w teście. Jeśli test się nie powiedzie, nadal znajdują wejście, ale dwie skazy gałęzi podkradają się do nich i atakują, gdy są zajęci ich szukaniem.",
         "Dotarcie do wejścia oznacza zejście w dół po 100-stopowym klifie do wąwozu, przejście przez wąwóz i wspięcie się do połowy na drugą stronę. Jednakże na północy niebezpiecznie wyglądający most linowy przecina wąwóz, jeśli poszukiwacze przygód wybiorą tę ścieżkę."
       ],
       "id": "017"
@@ -1389,7 +1389,7 @@
           "name": "Zabawa z mostami linowymi!",
           "page": 6,
           "entries": [
-            "Most linowy to świetne miejsce, w którym możesz rzucić na gracza niebezpieczeństwo. Możesz sprawić, że będzie ich ścigać horda zarazy igłowej, tak że będą musieli przejść przez most, lub możesz sprawić, że zaraza igłowa będzie ich nękać, gdy będą w połowie drogi. Możesz wymyślać zabawne komplikacje dla gracza, gdy będzie się po nim poruszał - nic nie wywołuje większego napięcia niż przepiłowanie mostu linowego, gdy twoi bohaterowie uciekają, by ratować życie, lub sytuacja, gdy bohaterowie muszą przeciąć liny, gdy banda igieł wspina się za nimi!"
+            "Most linowy to świetne miejsce, w którym możesz rzucić na gracza niebezpieczeństwo. Możesz sprawić, że będzie ich ścigać horda skazy igieł, tak że będą musieli przejść przez most, lub możesz sprawić, że skaza igieł będzie ich nękać, gdy będą w połowie drogi. Możesz wymyślać zabawne komplikacje dla gracza, gdy będzie się po nim poruszał - nic nie wywołuje większego napięcia niż przepiłowanie mostu linowego, gdy twoi bohaterowie uciekają, by ratować życie, lub sytuacja, gdy bohaterowie muszą przeciąć liny, gdy banda igieł wspina się za nimi!"
           ],
           "id": "01a"
         }
@@ -1949,7 +1949,7 @@
               ]
             }
           ],
-          "imageType": "mapa",
+          "imageType": "map",
           "grid": {
             "type": "square",
             "size": 70,
@@ -2192,7 +2192,7 @@
                         },
                         {
                           "type": "item",
-                          "name": "Dodatkowy rozwój",
+                          "name": "Dodatkowe Opracowanie",
                           "entries": [
                             "Billa Benhama"
                           ]
@@ -2373,7 +2373,7 @@
                     },
                     {
                       "type": "item",
-                      "name": "Dodatkowy rozwój",
+                      "name": "Dodatkowe Opracowanie",
                       "entries": [
                         "Billa Benhama"
                       ]

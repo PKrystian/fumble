@@ -62,7 +62,7 @@ export function WikiPage() {
     (!requested || isWikiPageIndexable(requested)) &&
     (!campaignId || Boolean(pages.length || hasMap));
   const title =
-    selected?.title ?? (campaign ? campaignTitle(campaign, t) : t('wiki.chooseCampaign'));
+    selected?.title ?? (campaign ? campaignTitle(campaign, t) : t('wiki.campaignWiki'));
   const excerpt = selected
     ? [selected.category, wikiText(selected.html)].filter(Boolean).join('. ')
     : campaign
@@ -99,8 +99,9 @@ export function WikiPage() {
   if (!campaign && sorted.length > 1)
     return (
       <div className="page-shell">
-        <h1 className="page-title">{t('wiki.chooseCampaign')}</h1>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        <h1 className="page-title">{t('wiki.campaignWiki')}</h1>
+        <p className="page-description">{t('wiki.intro')}</p>
+        <div className="mt-8 grid gap-4 grid-cols-1 sm:grid-cols-2">
           {sorted.map((entry) => (
             <Link key={entry.id} to={`/wiki/${entry.id}`} className="catalog-card">
               <h2 className="section-title">{campaignTitle(entry, t)}</h2>
@@ -111,9 +112,9 @@ export function WikiPage() {
                 )}
               </p>
               {getCampaignMap(entry.id) && (
-                <p className="mt-4 flex items-center gap-2 text-sm text-arcane-300">
+                <p className="mt-4 flex items-center gap-2 text-sm text-ink-300">
                   <MapIcon size={18} aria-hidden="true" />
-                  {t('wiki.chultMap')}
+                  {t('wiki.includesMap')}
                 </p>
               )}
             </Link>
@@ -157,13 +158,11 @@ export function WikiPage() {
               <ArrowLeft size={16} aria-hidden="true" />
               {t('wiki.backToCampaigns')}
             </Link>
-            <Link
-              to={`/wiki/${campaign.id}`}
-              className="back-link mb-0"
-              aria-current={!slug && !legacy ? 'page' : undefined}
-            >
-              {campaignName}
-            </Link>
+            {(slug || legacy) && (
+              <Link to={`/wiki/${campaign.id}`} className="back-link mb-0">
+                {campaignName}
+              </Link>
+            )}
             {hasMap && (
               <Link to={`/wiki/${campaign.id}/map`} className="back-link mb-0">
                 {t('wiki.chultMap')}
@@ -198,7 +197,7 @@ export function WikiPage() {
                 size="sm"
                 onClick={closeCatalog}
               >
-                <X size={18} aria-hidden="true" />
+                <X size={16} aria-hidden="true" />
               </IconButton>
             </div>
             <div className="overflow-y-auto p-4">
@@ -331,7 +330,7 @@ function CampaignLanding({ campaign }: { campaign: WikiCampaignView }) {
           to={`/wiki/${campaign.id}/map`}
           className={buttonClass({ variant: 'primary', className: 'mt-6' })}
         >
-          <MapIcon size={18} aria-hidden="true" />
+          <MapIcon size={16} aria-hidden="true" />
           {t('wiki.chultMap')}
         </Link>
       )}

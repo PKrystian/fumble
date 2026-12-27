@@ -9,7 +9,12 @@ import { isPlan, type Plan } from '@/features/planner/model';
 import { isSafetySheet, type SafetySheet } from '@/features/safety/model';
 import { isShop, type Shop } from '@/features/shops/model';
 import { isSpellbook, type Spellbook } from '@/features/spellbook/model';
-import { isTable, type RandomTable } from '@/features/tables/model';
+import {
+  diceLabel,
+  isTable,
+  TABLE_LIMIT,
+  type RandomTable,
+} from '@/features/tables/model';
 import { isLootBundle, type LootBundle } from '@/features/treasury/model';
 import { bundleText } from '@/features/treasury/format';
 import {
@@ -23,12 +28,14 @@ import { dateText } from '@/features/schedule/format';
 import { readProfile, type CampaignProfile } from '@/features/campaign/model';
 import type { SharePayload } from './codec';
 
+export type SharedTable = RandomTable & { linked?: RandomTable[] };
+
 export type ShareEntry =
   | { kind: 'character'; data: Character }
   | { kind: 'spellbook'; data: Spellbook }
   | { kind: 'plan'; data: Plan }
   | { kind: 'encounter'; data: SavedEncounter }
-  | { kind: 'table'; data: RandomTable }
+  | { kind: 'table'; data: SharedTable }
   | { kind: 'shop'; data: Shop }
   | { kind: 'dpr'; data: DprSetup }
   | { kind: 'monster'; data: MonsterDraft }
@@ -39,12 +46,21 @@ export type ShareEntry =
   | { kind: 'schedule'; data: SharedSchedule }
   | { kind: 'campaign'; data: CampaignProfile };
 
+function isSharedTable(value: unknown): value is SharedTable {
+  if (!isTable(value)) return false;
+  const { linked } = value as { linked?: unknown };
+  return (
+    linked === undefined ||
+    (Array.isArray(linked) && linked.length <= TABLE_LIMIT && linked.every(isTable))
+  );
+}
+
 const READERS: { [K in ShareEntry['kind']]: (value: unknown) => boolean } = {
   character: (value) => readCharacter(value) !== null,
   spellbook: isSpellbook,
   plan: isPlan,
   encounter: isSavedEncounter,
-  table: isTable,
+  table: isSharedTable,
   shop: isShop,
   dpr: isDprSetup,
   monster: isMonsterDraft,
@@ -69,11 +85,37 @@ export function shareName(entry: ShareEntry): string {
   return entry.data.name.trim();
 }
 
-export function prepareShare(entry: ShareEntry): ShareEntry {
-  if (entry.kind === 'character' && entry.data.portrait.startsWith('data:'))
-    return { kind: 'character', data: { ...entry.data, portrait: '' } };
+export function hasPrivateNotes(entry: ShareEntry): boolean {
+  return (
+    entry.kind === 'character' &&
+    Boolean(entry.data.notes.trim() || entry.data.downtime.length)
+  );
+}
+
+export function prepareShare(entry: ShareEntry, withNotes = false): ShareEntry {
+  if (entry.kind === 'character') {
+    const { backdrop, ...data } = entry.data;
+    return {
+      kind: 'character',
+      data: {
+        ...data,
+        portrait: data.portrait.startsWith('data:') ? '' : data.portrait,
+        ...(backdrop && !backdrop.startsWith('data:') ? { backdrop } : {}),
+        ...(withNotes ? {} : { notes: '', downtime: [] }),
+      },
+    };
+  }
   if (entry.kind === 'table')
-    return { kind: 'table', data: { ...entry.data, history: [] } };
+    return {
+      kind: 'table',
+      data: {
+        ...entry.data,
+        history: [],
+        ...(entry.data.linked?.length
+          ? { linked: entry.data.linked.map((table) => ({ ...table, history: [] })) }
+          : {}),
+      },
+    };
   if (entry.kind === 'monster')
     return { kind: 'monster', data: { ...entry.data, homebrewId: '' } };
   if (entry.kind === 'npc')
@@ -93,7 +135,7 @@ export function shareSummary(entry: ShareEntry, t: Translate, locale = 'en'): st
     case 'character':
       return t('share.summary.character', {
         level: entry.data.level,
-        details: [entry.data.species, entry.data.className].filter(Boolean).join(' '),
+        details: [entry.data.species, entry.data.className].filter(Boolean).join(', '),
       });
     case 'spellbook':
       return t('share.summary.spellbook', { count: entry.data.spells.length });
@@ -104,10 +146,17 @@ export function shareSummary(entry: ShareEntry, t: Translate, locale = 'en'): st
         count: entry.data.monsters.reduce((sum, monster) => sum + monster.count, 0),
       });
     case 'table':
-      return t('share.summary.table', {
-        count: entry.data.rows.length,
-        dice: entry.data.dice,
-      });
+      return [
+        t('share.summary.table', {
+          count: entry.data.rows.length,
+          dice: diceLabel(entry.data.dice, locale),
+        }),
+        entry.data.linked?.length
+          ? t('share.summary.tableLinked', { count: entry.data.linked.length })
+          : '',
+      ]
+        .filter(Boolean)
+        .join(', ');
     case 'shop':
       return t('share.summary.shop', { count: entry.data.lines.length });
     case 'dpr':

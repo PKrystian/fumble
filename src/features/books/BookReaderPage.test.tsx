@@ -247,7 +247,7 @@ describe('BookReaderPage', () => {
       { type: 'entries', page: 8, entries: [] },
     ]);
     renderReader('/books/test-book/1');
-    await screen.findByRole('link', { name: '2. Chapter 2' });
+    await screen.findByRole('link', { name: 'Chapter 2' });
     expect(screen.queryByText('Author')).toBeNull();
     expect(screen.getAllByRole('link', { name: /Chapter 1$/ })).toHaveLength(2);
   });

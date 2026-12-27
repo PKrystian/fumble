@@ -651,18 +651,18 @@ describe('CompendiumPage', () => {
     useSidebarStore.setState({ listCollapsed: false });
     renderPage('/compendium/species/dragon');
     const search = screen.getByRole('searchbox');
-    expect(search.closest('section')).toHaveClass('md:flex');
+    expect(search.closest('section')).toHaveClass('lg:flex');
 
     fireEvent.click(screen.getByRole('button', { name: 'Hide list' }));
     expect(useSidebarStore.getState().listCollapsed).toBe(true);
-    expect(search.closest('section')).not.toHaveClass('md:flex');
+    expect(search.closest('section')).not.toHaveClass('lg:flex');
     expect(screen.getByRole('button', { name: 'Show list' })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
 
     fireEvent.click(screen.getByRole('button', { name: 'Show list' }));
-    expect(search.closest('section')).toHaveClass('md:flex');
+    expect(search.closest('section')).toHaveClass('lg:flex');
   });
 
   it('keeps the entry list visible without a selected entry', () => {

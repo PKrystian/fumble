@@ -149,7 +149,7 @@ export function HomePage() {
             <h2 id="home-continue" className="section-title mb-4">
               {t('home.continue.title')}
             </h2>
-            <ul className="grid grid-cols-1 gap-2 min-[380px]:gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-2 xs:gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {cards.map((card) => (
                 <li key={card.key} className="min-w-0">
                   <Link to={card.to} className="nav-card">
@@ -174,8 +174,8 @@ export function HomePage() {
               {t('home.start.title')}
             </h2>
             <p className="mb-4 text-sm leading-6 text-ink-300">{t('home.start.text')}</p>
-            <div className="flex flex-col gap-2 min-[380px]:flex-row min-[380px]:flex-wrap">
-              <Link to="/character" className={buttonClass({ variant: 'primary' })}>
+            <div className="flex flex-col gap-2 xs:flex-row xs:flex-wrap">
+              <Link to="/character/new" className={buttonClass({ variant: 'primary' })}>
                 {t('home.start.character')}
               </Link>
               <Link to="/compendium" className={buttonClass()}>
@@ -195,7 +195,7 @@ export function HomePage() {
             >
               {t(section.titleKey)}
             </h2>
-            <ul className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2 min-[380px]:gap-4 lg:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-2 xs:grid-cols-2 xs:gap-4 lg:grid-cols-3">
               {sectionItems(section.titleKey, section.items).map((item) => (
                 <li key={item.to} className="min-w-0">
                   <Link to={item.to} className="nav-card lg:items-start">

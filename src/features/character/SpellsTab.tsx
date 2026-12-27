@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { ExternalLink, Minus, Pencil, Plus } from 'lucide-react';
+import { ChevronDown, Minus, Pencil, Plus } from 'lucide-react';
 import type { SpellEntry } from '@/data/compendium/types';
 import { FormDialog } from '@/features/ui/FormDialog';
 import { Button, IconButton, Select, ToggleChip } from '@/features/ui/primitives';
@@ -9,21 +9,33 @@ import {
   ABILITY_KEYS,
   LIMITS,
   MAX_SPELL_LEVEL,
+  classLevel,
   formatModifier,
   getSpellSlot,
   setSpellSlot,
-  spellAttackBonus,
-  spellSaveDc,
+  slotPools,
+  castingSources,
+  spellStats,
+  type CastingStats,
   uid,
   type AbilityKey,
   type KnownSpell,
+  type SlotPool,
 } from './model';
 import { NumberField, TextField } from './fields';
 import { CompendiumPicker } from './CompendiumPicker';
 import { spellRow } from './compendiumRows';
+import {
+  findSubclassPair,
+  resolvePair,
+  spellLands,
+  useClassLists,
+  useSpellIndex,
+} from './compendiumSync';
 import type { SectionProps } from './sections';
 import { AddButton, RemoveButton, RemovedNotice } from './rows';
 import { focusNewRow, useRowRemoval } from './rowRemoval';
+import { CastButton, SpellDescription } from './SpellCast';
 import { SpellbookLinkPanel } from './SpellbookLinkPanel';
 import { useLinkedBook } from './spellbookLink';
 import { useSpellbookStore } from '@/features/spellbook/store';
@@ -106,38 +118,15 @@ function SpellSlotsDialog({
 function SpellSlots({ character, update }: SectionProps) {
   const { t } = useT();
   const [editing, setEditing] = useState(false);
-  const configuredLevels = Array.from(
-    { length: MAX_SPELL_LEVEL },
-    (_, i) => i + 1,
-  ).filter((level) => {
-    const slot = getSpellSlot(character, level);
-    return slot.longRestMax > 0 || slot.shortRestMax > 0;
-  });
-
-  const spendSlot = (level: number) => {
-    const slot = getSpellSlot(character, level);
+  const pools = slotPools(character);
+  const setUsed = (pool: SlotPool, used: number) =>
     update({
       spellSlots: setSpellSlot(
         character.spellSlots,
-        level,
-        slot.usedLongRest < slot.longRestMax
-          ? { usedLongRest: slot.usedLongRest + 1 }
-          : { usedShortRest: slot.usedShortRest + 1 },
+        pool.level,
+        pool.kind === 'long' ? { usedLongRest: used } : { usedShortRest: used },
       ),
     });
-  };
-  const recoverSlot = (level: number) => {
-    const slot = getSpellSlot(character, level);
-    update({
-      spellSlots: setSpellSlot(
-        character.spellSlots,
-        level,
-        slot.usedShortRest > 0
-          ? { usedShortRest: slot.usedShortRest - 1 }
-          : { usedLongRest: slot.usedLongRest - 1 },
-      ),
-    });
-  };
 
   return (
     <section className="flex flex-col gap-2">
@@ -146,43 +135,62 @@ function SpellSlots({ character, update }: SectionProps) {
           {t('character.sheet.spellsTab.slots')}
         </h3>
         <Button size="sm" onClick={() => setEditing(true)}>
-          <Pencil size={14} aria-hidden="true" />
+          <Pencil size={16} aria-hidden="true" />
           {t('character.sheet.spellsTab.editSlots')}
         </Button>
       </div>
-      {configuredLevels.length === 0 ? (
+      {pools.length === 0 ? (
         <p className="text-sm text-ink-400">
           {t('character.sheet.spellsTab.noSlotsHint')}
         </p>
       ) : (
         <ul className="flex flex-col gap-1">
-          {configuredLevels.map((level) => {
-            const slot = getSpellSlot(character, level);
-            const max = slot.longRestMax + slot.shortRestMax;
-            const remaining = Math.max(0, max - slot.usedLongRest - slot.usedShortRest);
+          {pools.map((pool) => {
+            const { level, max, used, pact } = pool;
+            const remaining = Math.max(0, max - used);
             return (
-              <li key={level} className="flex flex-wrap items-center gap-2 text-sm">
-                <span className="w-20 text-ink-300">
-                  {t('character.sheet.spellsTab.level', { level })}
+              <li
+                key={`${pool.kind}-${level}`}
+                className="flex flex-wrap items-center gap-2 text-sm"
+              >
+                <span
+                  className={pact ? 'w-full text-ink-300 sm:w-40' : 'w-20 text-ink-300'}
+                >
+                  {t(
+                    pact
+                      ? 'character.sheet.spellsTab.pactLevel'
+                      : 'character.sheet.spellsTab.level',
+                    { level },
+                  )}
                 </span>
                 <IconButton
-                  label={t('character.sheet.spellsTab.spendSlot', { level })}
-                  onClick={() => spendSlot(level)}
+                  label={t(
+                    pact
+                      ? 'character.sheet.spellsTab.spendPactSlot'
+                      : 'character.sheet.spellsTab.spendSlot',
+                    { level },
+                  )}
+                  onClick={() => setUsed(pool, used + 1)}
                   disabled={remaining <= 0}
                   size="sm"
                 >
-                  <Minus size={14} aria-hidden="true" />
+                  <Minus size={16} aria-hidden="true" />
                 </IconButton>
                 <span className="min-w-20 text-center tabular-nums text-ink-50">
                   {t('character.sheet.spellcasting.remaining', { remaining, max })}
                 </span>
                 <IconButton
-                  label={t('character.sheet.spellsTab.recoverSlot', { level })}
-                  onClick={() => recoverSlot(level)}
-                  disabled={remaining >= max}
+                  label={t(
+                    pact
+                      ? 'character.sheet.spellsTab.recoverPactSlot'
+                      : 'character.sheet.spellsTab.recoverSlot',
+                    { level },
+                  )}
+                  onClick={() => setUsed(pool, used - 1)}
+                  disabled={used <= 0}
                   size="sm"
                 >
-                  <Plus size={14} aria-hidden="true" />
+                  <Plus size={16} aria-hidden="true" />
                 </IconButton>
               </li>
             );
@@ -220,18 +228,25 @@ function ConcentrationChip({
   );
 }
 
-function SpellLink({ spell }: { spell: KnownSpell }) {
-  const { t } = useT();
-  if (!spell.spellId) return null;
+function CastingValues({
+  sources,
+  value,
+}: {
+  sources: CastingStats[];
+  value: (source: CastingStats) => string;
+}) {
+  if (sources.length < 2)
+    return (
+      <span className="stat-tile-value">{sources[0] ? value(sources[0]) : '-'}</span>
+    );
   return (
-    <Link
-      to={`/compendium/spells/${spell.spellId}`}
-      className="back-link mb-0"
-      aria-label={t('character.sheet.spellsTab.openSpell', { name: spell.name })}
-      title={t('character.sheet.spellsTab.openSpell', { name: spell.name })}
-    >
-      <ExternalLink size={14} aria-hidden="true" />
-    </Link>
+    <ul className="flex flex-wrap justify-center gap-x-3">
+      {sources.map((source) => (
+        <li key={source.name} className="text-sm text-ink-300">
+          {source.name} <span className="stat-tile-value">{value(source)}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -242,8 +257,8 @@ export function SpellsTab({ character, update }: SectionProps) {
   const removal = useRowRemoval(character, 'spells', update);
   const book = useLinkedBook(character);
   const [removedBookSpell, setRemovedBookSpell] = useState<SpellbookSpell | null>(null);
-  const dc = spellSaveDc(character);
-  const attack = spellAttackBonus(character);
+  const sources = castingSources(character);
+  const { index } = useSpellIndex();
 
   const patchSpell = (id: string, patch: Partial<KnownSpell>) =>
     update({
@@ -277,6 +292,21 @@ export function SpellsTab({ character, update }: SectionProps) {
     setRemovedBookSpell(null);
   };
 
+  const rowActions = (spell: KnownSpell) => {
+    if (spell.auto) return {};
+    if (spell.bookSpell && book)
+      return {
+        onPrepared: (prepared: boolean) =>
+          useSpellbookStore.getState().setPrepared(book.id, spell.spellId!, prepared),
+        onRemove: () => removeBookSpell(spell.spellId!),
+      };
+    return {
+      onPrepared: (prepared: boolean) => patchSpell(spell.id, { prepared }),
+      onPatch: (patch: Partial<KnownSpell>) => patchSpell(spell.id, patch),
+      onRemove: () => removal.remove(spell),
+    };
+  };
+
   const shown = character.spells.filter((spell) => !preparedOnly || spell.prepared);
   const levels = [...new Set(shown.map((spell) => spell.level))].sort((a, b) => a - b);
   const preparedCount = character.spells.filter((spell) => spell.prepared).length;
@@ -307,17 +337,20 @@ export function SpellsTab({ character, update }: SectionProps) {
         </div>
         <div className="stat-tile">
           <span className="stat-tile-label">{t('character.sheet.spellsTab.saveDc')}</span>
-          <span className="stat-tile-value">{dc ?? '-'}</span>
+          <CastingValues sources={sources} value={({ dc }) => `${dc}`} />
         </div>
         <div className="stat-tile">
           <span className="stat-tile-label">{t('character.sheet.spellsTab.attack')}</span>
-          <span className="stat-tile-value">
-            {attack == null ? '-' : formatModifier(attack)}
-          </span>
+          <CastingValues
+            sources={sources}
+            value={({ attack }) => formatModifier(attack)}
+          />
         </div>
       </div>
 
       <SpellbookLinkPanel character={character} update={update} />
+
+      <LandPicker character={character} update={update} />
 
       <SpellSlots character={character} update={update} />
 
@@ -373,35 +406,14 @@ export function SpellsTab({ character, update }: SectionProps) {
               {shown
                 .filter((spell) => spell.level === level)
                 .map((spell) => (
-                  <li
+                  <SpellRow
                     key={spell.id}
-                    data-row={spell.id}
-                    className="flex flex-col gap-2 rounded-lg border border-ink-700 p-3"
-                  >
-                    {spell.auto ? (
-                      <AutoSpellRow spell={spell} character={character} update={update} />
-                    ) : spell.bookSpell && book ? (
-                      <BookSpellRow
-                        spell={spell}
-                        character={character}
-                        update={update}
-                        onPrepared={(prepared) =>
-                          useSpellbookStore
-                            .getState()
-                            .setPrepared(book.id, spell.spellId!, prepared)
-                        }
-                        onRemove={() => removeBookSpell(spell.spellId!)}
-                      />
-                    ) : (
-                      <ManualSpellRow
-                        spell={spell}
-                        character={character}
-                        update={update}
-                        onPatch={(patch) => patchSpell(spell.id, patch)}
-                        onRemove={() => removal.remove(spell)}
-                      />
-                    )}
-                  </li>
+                    spell={spell}
+                    ritual={index.get(spell.spellId ?? '')?.ritual}
+                    character={character}
+                    update={update}
+                    {...rowActions(spell)}
+                  />
                 ))}
             </ul>
           </section>
@@ -412,134 +424,188 @@ export function SpellsTab({ character, update }: SectionProps) {
   );
 }
 
-function AutoSpellRow({
-  spell,
-  character,
-  update,
-}: SectionProps & { spell: KnownSpell }) {
+const LAND_KEYS = {
+  'Arid Land': 'arid',
+  'Polar Land': 'polar',
+  'Temperate Land': 'temperate',
+  'Tropical Land': 'tropical',
+  Arctic: 'arctic',
+  Coast: 'coast',
+  Desert: 'desert',
+  Forest: 'forest',
+  Grassland: 'grassland',
+  Mountain: 'mountain',
+  Swamp: 'swamp',
+  Underdark: 'underdark',
+} as const;
+
+function LandPicker({ character, update }: SectionProps) {
   const { t } = useT();
+  const id = useId();
+  const classLists = useClassLists();
+  const lands = [
+    ...new Set(
+      [{ ...character, level: classLevel(character) }, ...character.multiclass].flatMap(
+        (entry) => {
+          const { english } = findSubclassPair(
+            resolvePair(classLists, entry.className),
+            entry.subclass,
+          );
+          return spellLands(english?.features, entry.level);
+        },
+      ),
+    ),
+  ];
+  if (!lands.length) return null;
   return (
-    <div className="flex flex-wrap items-center gap-2 text-sm">
-      <span className="min-w-32 flex-1 font-semibold text-ink-50 [overflow-wrap:anywhere]">
-        {spell.name}
-      </span>
-      <span className="badge">
-        {t('character.sheet.spellsTab.grantedBy', { source: spell.source ?? '' })}
-      </span>
-      <span className="text-xs text-ink-400">
-        {t('character.sheet.spellsTab.alwaysPrepared')}
-      </span>
-      <ConcentrationChip spell={spell} character={character} update={update} />
-      <SpellLink spell={spell} />
+    <div className="flex min-w-0 flex-col gap-1 text-sm">
+      <label htmlFor={id} className="field-label">
+        {t('character.sheet.spellsTab.land')}
+      </label>
+      <Select
+        id={id}
+        className="sm:max-w-xs"
+        value={lands.includes(character.circleLand ?? '') ? character.circleLand : ''}
+        onChange={(event) => update({ circleLand: event.target.value })}
+      >
+        <option value="">{t('character.sheet.spellsTab.landNone')}</option>
+        {lands.map((land) => (
+          <option key={land} value={land}>
+            {Object.hasOwn(LAND_KEYS, land)
+              ? t(
+                  `character.sheet.spellsTab.lands.${LAND_KEYS[land as keyof typeof LAND_KEYS]}`,
+                )
+              : land}
+          </option>
+        ))}
+      </Select>
+      <p className="text-xs text-ink-400">{t('character.sheet.spellsTab.landHint')}</p>
     </div>
   );
 }
 
-function BookSpellRow({
+function SpellRow({
   spell,
+  ritual,
   character,
   update,
   onPrepared,
-  onRemove,
-}: SectionProps & {
-  spell: KnownSpell;
-  onPrepared: (prepared: boolean) => void;
-  onRemove: () => void;
-}) {
-  const { t } = useT();
-  return (
-    <div className="flex flex-wrap items-center gap-2 text-sm">
-      <span className="min-w-32 flex-1 font-semibold text-ink-50 [overflow-wrap:anywhere]">
-        {spell.name}
-      </span>
-      <label className="flex items-center gap-2 text-sm text-ink-300">
-        <input
-          type="checkbox"
-          checked={spell.prepared}
-          onChange={(event) => onPrepared(event.target.checked)}
-          className="accent-arcane-500"
-        />
-        {t('character.sheet.spellsTab.prep')}
-      </label>
-      <ConcentrationChip spell={spell} character={character} update={update} />
-      <SpellOrigin spell={spell} />
-      <SpellLink spell={spell} />
-      <RemoveButton onClick={onRemove} name={spell.name} />
-    </div>
-  );
-}
-
-function SpellOrigin({ spell }: { spell: KnownSpell }) {
-  const { t } = useT();
-  if (!spell.extra && !spell.ability) return null;
-  return (
-    <>
-      {spell.extra && spell.source && (
-        <span className="badge">
-          {t('character.sheet.spellsTab.grantedBy', { source: spell.source })}
-        </span>
-      )}
-      {spell.ability && (
-        <span className="badge">
-          {t('character.sheet.spellsTab.castsWith', {
-            ability: t(`character.sheet.abilities.${spell.ability}`),
-          })}
-        </span>
-      )}
-    </>
-  );
-}
-
-function ManualSpellRow({
-  spell,
-  character,
-  update,
   onPatch,
   onRemove,
 }: SectionProps & {
   spell: KnownSpell;
-  onPatch: (patch: Partial<KnownSpell>) => void;
-  onRemove: () => void;
+  ritual: boolean | undefined;
+  onPrepared?: (prepared: boolean) => void;
+  onPatch?: (patch: Partial<KnownSpell>) => void;
+  onRemove?: () => void;
 }) {
   const { t } = useT();
+  const [open, setOpen] = useState(Boolean(onPatch) && !spell.name.trim());
+  const name = spell.name.trim() || t('character.sheet.rows.unnamed');
+  const concentrating = character.concentration === spell.name;
+  const facts = [
+    ...(spell.source && (spell.auto || spell.extra)
+      ? [t('character.sheet.spellsTab.grantedBy', { source: spell.source })]
+      : []),
+    ...(spell.auto ? [t('character.sheet.spellsTab.alwaysPrepared')] : []),
+    ...(spell.ability
+      ? [
+          t('character.sheet.spellsTab.castsWith', {
+            ability: t(`character.sheet.abilities.${spell.ability}`),
+            dc: spellStats(character, spell.ability).dc,
+            attack: formatModifier(spellStats(character, spell.ability).attack),
+          }),
+        ]
+      : []),
+  ];
   return (
-    <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
-      <div className="min-w-0 flex-1">
-        <TextField
-          label={t('character.sheet.spellsTab.nameLabel')}
-          hideLabel
-          value={spell.name}
-          onChange={(name) => onPatch({ name })}
-          placeholder={t('character.sheet.spellsTab.namePlaceholder')}
-        />
-      </div>
-      <div className="flex flex-wrap items-center gap-2">
-        <NumberField
-          label={t('character.sheet.spellsTab.spellLevelLabel', {
-            name: spell.name.trim() || t('character.sheet.rows.unnamed'),
-          })}
-          hideLabel
-          value={spell.level}
-          min={LIMITS.spellLevel.min}
-          max={LIMITS.spellLevel.max}
-          className="w-16"
-          inputClassName="text-center"
-          onChange={(level) => onPatch({ level })}
-        />
-        <label className="flex items-center gap-2 text-sm text-ink-300">
-          <input
-            type="checkbox"
-            checked={spell.prepared}
-            onChange={(event) => onPatch({ prepared: event.target.checked })}
-            className="accent-arcane-500"
+    <li
+      data-row={spell.id}
+      className="flex flex-col gap-2 rounded-lg border border-ink-700 px-3 py-2"
+    >
+      <div className="flex flex-wrap items-center gap-2 text-sm">
+        {onPrepared && (
+          <label
+            className="flex min-h-8 items-center"
+            title={t('character.sheet.spellsTab.prep')}
+          >
+            <input
+              type="checkbox"
+              checked={spell.prepared}
+              onChange={(event) => onPrepared(event.target.checked)}
+              className="accent-arcane-500"
+            />
+            <span className="sr-only">
+              {t('character.sheet.spellsTab.preparedNamed', { name })}
+            </span>
+          </label>
+        )}
+        <div className="min-w-0 flex-[1_1_9rem] [overflow-wrap:anywhere]">
+          <span className="font-semibold text-ink-50">{name}</span>
+          {concentrating && (
+            <span className="badge ml-2">
+              {t('character.sheet.spellsTab.concentrating')}
+            </span>
+          )}
+          {ritual && <span className="badge ml-2">{t('spellbook.spells.ritual')}</span>}
+          {facts.length > 0 && (
+            <span className="block text-xs text-ink-400">{facts.join(', ')}</span>
+          )}
+        </div>
+        <CastButton spell={spell} ritual={ritual} character={character} update={update} />
+        <IconButton
+          size="sm"
+          variant="ghost"
+          aria-expanded={open}
+          label={t('character.sheet.spellsTab.details', { name })}
+          onClick={() => setOpen(!open)}
+        >
+          <ChevronDown
+            size={16}
+            aria-hidden="true"
+            className={open ? '' : '-rotate-90'}
           />
-          {t('character.sheet.spellsTab.prep')}
-        </label>
-        <ConcentrationChip spell={spell} character={character} update={update} />
-        <SpellOrigin spell={spell} />
-        <SpellLink spell={spell} />
-        <RemoveButton onClick={onRemove} name={spell.name} />
+        </IconButton>
       </div>
-    </div>
+      {open && (
+        <div className="flex flex-col gap-3 border-t border-ink-700 pt-3">
+          {onPatch && (
+            <div className="flex flex-wrap items-end gap-2">
+              <div className="min-w-0 flex-1">
+                <TextField
+                  label={t('character.sheet.spellsTab.nameLabel')}
+                  value={spell.name}
+                  onChange={(value) => onPatch({ name: value })}
+                  placeholder={t('character.sheet.spellsTab.namePlaceholder')}
+                />
+              </div>
+              <NumberField
+                label={t('character.sheet.spellsTab.spellLevelLabel', { name })}
+                hideLabel
+                value={spell.level}
+                min={LIMITS.spellLevel.min}
+                max={LIMITS.spellLevel.max}
+                className="w-16"
+                inputClassName="text-center"
+                onChange={(level) => onPatch({ level })}
+              />
+            </div>
+          )}
+          <div className="flex flex-wrap items-center gap-2">
+            <ConcentrationChip spell={spell} character={character} update={update} />
+            {spell.spellId && (
+              <Link
+                to={`/compendium/spells/${spell.spellId}`}
+                className="document-link text-sm"
+              >
+                {t('character.sheet.spellsTab.openSpell', { name })}
+              </Link>
+            )}
+            {onRemove && <RemoveButton onClick={onRemove} name={spell.name} />}
+          </div>
+          {spell.spellId && <SpellDescription spellId={spell.spellId} />}
+        </div>
+      )}
+    </li>
   );
 }

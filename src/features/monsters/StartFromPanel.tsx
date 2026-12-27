@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import type { MonsterEntry } from '@/data/compendium/types';
 import { getCategory } from '@/features/compendium/categories';
 import { useCategoryItems } from '@/features/compendium/useCategoryItems';
 import { DataStatusNotice } from '@/features/generators/DataStatus';
-import { isFumbleHomebrew } from '@/features/homebrew/fumbleHomebrew';
+import { isFumbleHomebrew } from '@/features/homebrew/fumbleIndex';
 import { isHomebrew } from '@/features/homebrew/store';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { Button, SearchField } from '@/features/ui/primitives';
@@ -19,7 +19,14 @@ function fold(text: string): string {
   return text.normalize('NFD').replace(/\p{M}/gu, '').replace(/ł/g, 'l').toLowerCase();
 }
 
-export function StartFromPanel({ onLoaded }: { onLoaded: (name: string) => void }) {
+export function StartFromPanel({
+  onLoaded,
+  focusSearch = false,
+}: {
+  onLoaded: (name: string) => void;
+  focusSearch?: boolean;
+}) {
+  const search = useRef<HTMLInputElement>(null);
   const { t } = useT();
   const [params, setParams] = useSearchParams();
   const from = params.get('from') ?? undefined;
@@ -57,6 +64,10 @@ export function StartFromPanel({ onLoaded }: { onLoaded: (name: string) => void 
     if (monster) void use(monster);
   });
 
+  useEffect(() => {
+    if (focusSearch && status === 'ready') search.current?.focus();
+  }, [focusSearch, status]);
+
   const needle = fold(query.trim());
   const results = needle
     ? monsters
@@ -70,14 +81,13 @@ export function StartFromPanel({ onLoaded }: { onLoaded: (name: string) => void 
 
   return (
     <section className={panelClass('flex flex-col gap-3 p-4')}>
-      <h2 className="text-lg font-semibold text-ink-50">
-        {t('monsterBuilder.start.title')}
-      </h2>
+      <h2 className="panel-title">{t('monsterBuilder.start.title')}</h2>
       <p className="text-sm text-ink-300">{t('monsterBuilder.start.description')}</p>
       <DataStatusNotice status={status} retry={() => setRetry((value) => value + 1)} />
       {status === 'ready' && (
         <>
           <SearchField
+            ref={search}
             label={t('monsterBuilder.start.search')}
             placeholder={t('monsterBuilder.start.search')}
             value={query}

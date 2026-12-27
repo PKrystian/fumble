@@ -171,7 +171,7 @@ const RARITY_LABELS: Record<string, Labels> = {
   Uncommon: { en: 'Uncommon', pl: 'Niepospolita' },
   'Unknown (magic)': { en: 'Unknown (magic)', pl: 'Nieznana (magiczna)' },
   Varies: { en: 'Varies', pl: 'Różnie' },
-  'Very Rare': { en: 'Very Rare', pl: 'Bardzo Rzadka' },
+  'Very Rare': { en: 'Very Rare', pl: 'Bardzo rzadka' },
 };
 
 const PROPERTY_ALIASES: Record<string, string> = {

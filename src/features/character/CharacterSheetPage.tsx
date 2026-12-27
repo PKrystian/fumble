@@ -18,6 +18,7 @@ import {
   useSensor,
   useSensors,
 } from '@dnd-kit/core';
+import { diceText } from '@/features/dice/diceText';
 import { ActionMenu } from '@/features/ui/ActionMenu';
 import { downloadBlob, downloadTextFile } from '@/features/storage/downloadFile';
 import { Button } from '@/features/ui/primitives';
@@ -42,7 +43,8 @@ import {
   layoutSnapshot,
   useLayoutStore,
 } from './layoutStore';
-import type { Character } from './model';
+import { attackRows } from './attacks';
+import { ABILITY_KEYS, type AbilityKey, type Character } from './model';
 import {
   AbilityScoresPanel,
   CombatPanel,
@@ -56,15 +58,18 @@ import {
   type UpdateCharacter,
 } from './sections';
 import { TrackingPanel } from './TrackingPanel';
+import type { ClassResource } from './classResources';
 import { ResourcesPanel } from './ResourcesPanel';
 import { SheetStatusBar } from './SheetStatusBar';
 import { SortablePanel, SortableZone } from './SortablePanel';
 import { useWideLayout } from './layoutMeta';
+import type { SpellIndex } from './compendiumSync';
 import { SheetSyncContext, useSheetSync } from './sync';
 import { useLinkedSpellbook } from './spellbookLink';
 import { SheetTabs } from './tabs';
 import { useCharacter, useCharacterStore } from './store';
 import { useCharacterLabels } from './useCharacterLabels';
+import { useRelocalizedContent } from './relocalize';
 import { ShareButton } from '@/features/share/ShareButton';
 import { LiveSheetButton } from '@/features/live/LiveWidgets';
 
@@ -81,6 +86,7 @@ export function CharacterSheetPage() {
   );
   const sync = useSheetSync(character, update);
   useLinkedSpellbook(character, update, sync.spellIndex);
+  useRelocalizedContent(character, update);
   useSeo(character?.name || t('character.unnamed'), undefined, false);
 
   if (!character) {
@@ -102,6 +108,8 @@ export function CharacterSheetPage() {
         character={character}
         update={update}
         computed={sync.computed}
+        classResources={sync.resources}
+        spellIndex={sync.spellIndex}
       />
     </SheetSyncContext.Provider>
   );
@@ -111,16 +119,20 @@ function CharacterSheetBody({
   character,
   update,
   computed,
+  classResources,
+  spellIndex,
 }: {
   character: Character;
   update: UpdateCharacter;
   computed: Partial<Character> | null;
+  classResources: readonly ClassResource[];
+  spellIndex: SpellIndex;
 }) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const labels = useCharacterLabels();
   const wide = useWideLayout();
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [levelUpOpen, setLevelUpOpen] = useState(false);
+  const [levelUp, setLevelUp] = useState<'level' | 'class' | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [message, setMessage] = useState<{ text: string; error: boolean } | null>(null);
   const [vttOpen, setVttOpen] = useState(false);
@@ -149,13 +161,21 @@ function CharacterSheetBody({
     passives: <PassivesPanel character={character} />,
     combat: <CombatPanel character={character} update={update} />,
     hitPoints: <HitPointsPanel character={character} update={update} />,
-    resources: <ResourcesPanel character={character} update={update} />,
+    resources: (
+      <ResourcesPanel character={character} update={update} computed={classResources} />
+    ),
     tabs: <SheetTabs character={character} update={update} />,
     skills: <SkillsPanel character={character} update={update} />,
     proficiencies: <ProficienciesPanel character={character} update={update} />,
     tracking: <TrackingPanel character={character} update={update} />,
     spellcasting: <SpellcastingPanel character={character} />,
     sessionLog: <SessionLogQuickPanel />,
+  };
+
+  const currentSize = () => {
+    const prefix = `${t('creator.species.size')}: `;
+    const chosen = character.features.find((feature) => feature.name.startsWith(prefix));
+    return chosen?.name.slice(prefix.length) ?? label.size;
   };
 
   const toStatblock = async () => {
@@ -170,7 +190,9 @@ function CharacterSheetBody({
       return;
     useMonsterBuilderStore
       .getState()
-      .load(characterStatblock(character, { species: label.species }, t));
+      .load(
+        characterStatblock(character, { species: label.species, size: currentSize() }, t),
+      );
     navigate('/dm/monster-builder');
   };
 
@@ -191,12 +213,34 @@ function CharacterSheetBody({
     setMessage({ text: t('character.sheet.filling'), error: false });
     try {
       const { fillCharacterSheetPdf } = await import('./pdfExport');
-      const blob = await fillCharacterSheetPdf(character, edition, {
-        className: label.className,
-        subclass: character.subclass.replace(/\|.*$/, ''),
-        species: label.species,
-        background: label.background,
-      });
+      const blob = await fillCharacterSheetPdf(
+        character,
+        edition,
+        {
+          className: label.className,
+          subclass: label.subclass,
+          species: label.species,
+          background: label.background,
+        },
+        {
+          attacks: attackRows(character, t),
+          spells: spellIndex,
+          size: currentSize(),
+          labels: {
+            feet: (value) => t('npcStatblock.speed.walk', { value }),
+            dice: (value) => diceText(value, locale),
+            armor: t('character.sheet.proficiencies.armor'),
+            weapons: t('character.sheet.proficiencies.weapons'),
+            tools: t('character.sheet.proficiencies.tools'),
+            languages: t('character.sheet.proficiencies.languages'),
+            abilities: Object.fromEntries(
+              ABILITY_KEYS.map((key) => [key, t(`character.sheet.abilities.${key}`)]),
+            ) as Record<AbilityKey, string>,
+            species: t('character.sheet.fields.species'),
+            background: t('character.sheet.fields.background'),
+          },
+        },
+      );
       downloadBlob(blob, `${safeFilename(name, 'character')}-${edition}.pdf`);
       setMessage({ text: t('character.sheet.pdfReady', { edition }), error: false });
     } catch {
@@ -224,16 +268,16 @@ function CharacterSheetBody({
       <Link to="/character" className="back-link">
         <ArrowLeft size={16} aria-hidden="true" /> {t('character.list.title')}
       </Link>
-      <header className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0">
+      <header className="mb-4 flex flex-wrap items-start justify-between gap-4">
+        <div className="min-w-0 flex-[1_1_18rem]">
           <h1 className="page-title">{name}</h1>
           {summary && <p className="page-description mt-1">{summary}</p>}
         </div>
-        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:justify-end">
+        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap lg:justify-end">
           <Button
             variant="primary"
             disabled={character.level >= MAX_CHARACTER_LEVEL}
-            onClick={() => setLevelUpOpen(true)}
+            onClick={() => setLevelUp('level')}
           >
             <TrendingUp size={16} aria-hidden="true" /> {t('character.levelUp.open')}
           </Button>
@@ -292,19 +336,20 @@ function CharacterSheetBody({
       <SheetStatusBar
         character={character}
         update={update}
-        onLevelUp={() => setLevelUpOpen(true)}
+        onLevelUp={() => setLevelUp('level')}
       />
 
       {vttOpen && (
         <CharacterVttDialog character={character} onClose={() => setVttOpen(false)} />
       )}
-      {levelUpOpen && (
+      {levelUp && (
         <LevelUpDialog
           character={character}
-          onClose={() => setLevelUpOpen(false)}
+          addClass={levelUp === 'class'}
+          onClose={() => setLevelUp(null)}
           onDone={(patch) => {
             update(patch);
-            setLevelUpOpen(false);
+            setLevelUp(null);
             setMessage({
               text: t('character.levelUp.done', {
                 name,
@@ -329,7 +374,11 @@ function CharacterSheetBody({
       </p>
 
       <div className="flex flex-col gap-4">
-        <IdentityHeader character={character} update={update} />
+        <IdentityHeader
+          character={character}
+          update={update}
+          onAddClass={() => setLevelUp('class')}
+        />
 
         {wide ? (
           <DndContext

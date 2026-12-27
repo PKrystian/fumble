@@ -117,4 +117,26 @@ describe('creator store resets for new choices', () => {
     act(() => store().setEquipment('background', 'A'));
     expect(store().draft.backgroundEquipment).toBe('A');
   });
+
+  it('replaces the whole draft at once', () => {
+    const draft = { ...store().draft, classId: 'bard', classTools: ['lute'] };
+    act(() => store().replace(draft));
+    expect(store().draft).toEqual(draft);
+    act(() => store().setClass('monk'));
+    expect(store().draft.classTools).toEqual([]);
+  });
+
+  it('clears school spells with the class, level or subclass', () => {
+    const changes: (() => void)[] = [
+      () => store().setClass('bard'),
+      () => store().setLevel(4),
+      () => store().setSubclass('Diviner|XPHB'),
+    ];
+    for (const change of changes) {
+      store().reset();
+      store().edit({ classId: 'wizard', level: 3, schoolSpells: ['fireball'] });
+      change();
+      expect(store().draft.schoolSpells).toEqual([]);
+    }
+  });
 });

@@ -1,18 +1,68 @@
+import { diceText } from '@/features/dice/diceText';
 import { useState } from 'react';
 import { Copy, RotateCw } from 'lucide-react';
 import { useT } from '@/i18n/useT';
 import { Button } from '@/features/ui/primitives';
-import { describeRolls, type RollOutcome } from './engine';
+import { describeRolls, isKept, rollSum, type RollOutcome } from './engine';
+import type { DamageType } from './damage';
 import { DamageBadge } from './DamageBadge';
 import { focusRollResult } from './resultFocus';
 import { useRollStore, type RollLogEntry } from './rollStore';
 
-function outcomeText(outcome: RollOutcome): string {
-  return `${outcome.calculation ?? describeRolls(outcome)} = ${outcome.total}`;
+function rollsText(outcome: RollOutcome, locale: string): string {
+  return diceText(outcome.calculation ?? describeRolls(outcome), locale);
+}
+
+function SumLine({ outcome, type }: { outcome: RollOutcome; type?: DamageType }) {
+  const { t } = useT();
+  const sum = rollSum(outcome);
+  const dropped = outcome.groups.flatMap((group) =>
+    group.rolls.filter((_, index) => !isKept(group, index)),
+  );
+  const single = sum === String(outcome.total);
+  if (single && !type && !dropped.length) return null;
+  return (
+    <div className="text-base text-ink-100 tabular-nums [overflow-wrap:anywhere]">
+      {(!single || type) && (
+        <p className="line-clamp-4">
+          {single ? '' : `${sum} = `}
+          <strong>{outcome.total}</strong>
+          {type && ` ${t(`dice.damageTypes.${type}`)}`}
+        </p>
+      )}
+      {dropped.length > 0 && (
+        <p className="line-clamp-2 text-sm text-ink-400">
+          {t('dice.droppedDice', { values: dropped.join(', ') })}
+        </p>
+      )}
+    </div>
+  );
+}
+
+export function RollSummary({ outcome }: { outcome: RollOutcome }) {
+  const { t } = useT();
+  if (!outcome.damage) return <SumLine outcome={outcome} />;
+  return (
+    <>
+      {outcome.damage.parts.map(({ component, outcome: part }, index) => (
+        <SumLine key={`${component.id}-${index}`} outcome={part} type={component.type} />
+      ))}
+      {outcome.damage.totals
+        .filter((group) => group.raw !== group.total)
+        .map((group) => (
+          <p key={group.type} className="text-sm text-ink-300 tabular-nums">
+            {t('dice.afterDefenses', {
+              type: t(`dice.damageTypes.${group.type}`),
+              total: group.total,
+            })}
+          </p>
+        ))}
+    </>
+  );
 }
 
 export function RollDetails({ outcome }: { outcome: RollOutcome }) {
-  const { t } = useT();
+  const { t, locale } = useT();
   if (outcome.damage)
     return (
       <div className="mt-4 space-y-4">
@@ -29,7 +79,9 @@ export function RollDetails({ outcome }: { outcome: RollOutcome }) {
                 </span>
                 <DamageBadge type={component.type} />
               </div>
-              <p className="mt-2 break-words text-sm text-ink-300">{part.expression}</p>
+              <p className="mt-2 break-words text-sm text-ink-300">
+                {diceText(part.expression, locale)}
+              </p>
               <RollDetails outcome={part} />
             </li>
           ))}
@@ -64,11 +116,9 @@ export function RollDetails({ outcome }: { outcome: RollOutcome }) {
     <div className="mt-3 space-y-2 text-sm">
       {outcome.groups.map((group, index) => (
         <div key={index} className="flex flex-wrap items-center gap-2">
-          <span className="text-ink-400">d{group.sides}</span>
+          <span className="text-ink-400">{diceText(`d${group.sides}`, locale)}</span>
           {group.rolls.map((face, faceIndex) => {
-            const kept = group.keptIndices
-              ? group.keptIndices.includes(faceIndex)
-              : group.kept.includes(face);
+            const kept = isKept(group, faceIndex);
             return (
               <span
                 key={faceIndex}
@@ -88,7 +138,7 @@ export function RollDetails({ outcome }: { outcome: RollOutcome }) {
         </div>
       ))}
       <p className="break-words text-ink-200 [overflow-wrap:anywhere]">
-        {outcome.calculation ?? describeRolls(outcome)} = <strong>{outcome.total}</strong>
+        {rollsText(outcome, locale)} = <strong>{outcome.total}</strong>
       </p>
     </div>
   );
@@ -111,7 +161,7 @@ export function RollResult({
       ? damage.parts
           .map(
             (part) =>
-              `${part.component.name}: ${part.outcome.expression} = ${part.outcome.total} (${t(`dice.damageTypes.${part.component.type}`)})`,
+              `${part.component.name}: ${diceText(part.outcome.expression, locale)} = ${part.outcome.total} (${t(`dice.damageTypes.${part.component.type}`)})`,
           )
           .join('\n') +
         '\n' +
@@ -121,10 +171,10 @@ export function RollResult({
               `${t(`dice.damageTypes.${group.type}`)}: ${group.raw} -> ${group.total}`,
           )
           .join('\n')
-      : outcomeText(outcome);
+      : `${rollsText(outcome, locale)} = ${outcome.total}`;
     try {
       await navigator.clipboard.writeText(
-        `${entry.label ? entry.label + ': ' : ''}${outcome.expression} (${t(`dice.mode${outcome.mode[0]!.toUpperCase()}${outcome.mode.slice(1)}`)})\n${details}\n${t('dice.total')}: ${outcome.total}`,
+        `${entry.label ? entry.label + ': ' : ''}${diceText(outcome.expression, locale)} (${t(`dice.mode${outcome.mode[0]!.toUpperCase()}${outcome.mode.slice(1)}`)})\n${details}\n${t('dice.total')}: ${outcome.total}`,
       );
       setCopyStatus('copied');
     } catch {
@@ -139,7 +189,7 @@ export function RollResult({
         </p>
       )}
       <p className="mt-1 break-words text-sm text-ink-300 [overflow-wrap:anywhere]">
-        {entry.outcome.expression}
+        {diceText(entry.outcome.expression, locale)}
       </p>
       {entry.outcome.mode !== 'normal' && (
         <p className="mt-1 text-sm text-arcane-300">
@@ -179,11 +229,11 @@ export function RollResult({
           }}
           size={compact ? 'sm' : 'md'}
         >
-          <RotateCw size={15} aria-hidden="true" />
+          <RotateCw size={16} aria-hidden="true" />
           {t('dice.reroll')}
         </Button>
         <Button onClick={() => void copy()} size={compact ? 'sm' : 'md'}>
-          <Copy size={15} aria-hidden="true" />
+          <Copy size={16} aria-hidden="true" />
           {t('dice.copyResult')}
         </Button>
       </div>
@@ -200,7 +250,7 @@ export function RollResult({
 }
 
 export function RollHistoryItem({ entry }: { entry: RollLogEntry }) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const [expanded, setExpanded] = useState(false);
   return (
     <details
@@ -210,7 +260,7 @@ export function RollHistoryItem({ entry }: { entry: RollLogEntry }) {
       <summary className="cursor-pointer text-sm text-ink-200 [overflow-wrap:anywhere]">
         <span className="font-semibold">
           {entry.label ? entry.label + ': ' : ''}
-          {entry.outcome.expression}
+          {diceText(entry.outcome.expression, locale)}
         </span>
         <span className="ml-2 text-ink-50 tabular-nums">= {entry.outcome.total}</span>
         {entry.outcome.mode !== 'normal' && (

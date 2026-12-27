@@ -77,6 +77,7 @@ export function NpcsPage() {
         </div>
         <Button
           variant="primary"
+          className="w-full sm:w-auto"
           disabled={npcs.length >= NPC_LIMIT}
           onClick={() => {
             store().add();
@@ -92,9 +93,14 @@ export function NpcsPage() {
         </p>
       )}
       {npcs.length === 0 ? (
-        <p className={panelClass('p-6 text-sm text-ink-300')}>{t('npcs.empty')}</p>
+        <div className="empty-state flex flex-col items-center gap-3">
+          <p>{t('npcs.empty')}</p>
+          <Button variant="primary" onClick={() => store().add()}>
+            <Plus size={16} aria-hidden="true" /> {t('npcs.add')}
+          </Button>
+        </div>
       ) : (
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+        <div className="grid items-start gap-6 grid-cols-1 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
           <div className={panelClass('flex flex-col gap-3 p-3')}>
             <SearchField
               label={t('npcs.search')}

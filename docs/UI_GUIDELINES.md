@@ -32,7 +32,8 @@ Use `Button` for actions.
 | `secondary` | Normal actions, such as import, edit, or apply    |
 | `danger`    | Delete, replace, clear all, or another risky step |
 | `success`   | A positive state change, such as healing          |
-| `ghost`     | Low-priority toolbar and inline actions           |
+| `ghost`     | Icon tools of a list row, resets, and show more   |
+| `remove`    | The delete icon among the icon tools of a row     |
 
 Sizes are `sm`, `md`, and `lg`. The default is `md`. Use `IconButton` for an action that
 contains only an icon. Always provide its `label` prop.
@@ -52,6 +53,31 @@ Do not create a new set of border, background, hover, focus, padding, and disabl
 for a normal button. Add a shared variant only when the action has a recurring semantic
 role that the existing variants cannot express.
 
+#### Actions in a row
+
+The same action looks the same on every page.
+
+- Buttons with text have a border. `ghost` with text is only for resetting filters, Select
+  all and Clear in a list of choices, Show more or Show less, and rows as wide as their list
+  that open a group or pick an item.
+- All buttons in one row have the same size and the same border. An icon button next to
+  buttons with text or next to fields is `secondary`, and its delete button is `danger`.
+- Icon tools repeated in every row or card of a list are `ghost` and `sm`, and the delete
+  one is `remove`. The X that takes an item off a list is `remove` too. The X that closes a
+  dialog or a message is `ghost`.
+- Use `md` in page headers, dialogs, and empty states, and `sm` inside a panel, an entry, or
+  a card.
+- The primary action comes first, at most one per row. Next to Cancel or Back it comes last,
+  in dialogs, inline forms, and step navigation. The actions that close a dialog stand on the
+  right.
+- Page headers use `header-actions`, other rows `action-row`. Related actions share one row
+  that wraps. Do not stack each of them on its own line and do not mix them with text links.
+- Icons in buttons are 16 px. Actions that add, delete, edit, copy, share, print, download,
+  import, undo, or reset always carry their icon: Plus, Trash2, Pencil, Copy, Share2,
+  Printer, Download, Upload, Undo2, RotateCcw. Submit and Cancel in a form have only text.
+- `npm run ui:check` fails on other icon sizes, a delete icon without its variant, the same
+  icon twice in one button, and Cancel after the main action.
+
 ### Fields
 
 Use `TextInput` for text and number fields, `Select` for native select controls, and
@@ -61,8 +87,12 @@ Every field needs a visible label. A visually hidden label is acceptable for sea
 the surrounding context and placeholder are clear. Place help text below the control and
 associate validation errors with `aria-describedby`.
 
+A label that wraps its field (`label.field-label`) stacks the text above the field with a
+4 px gap, the same as a label next to the field, so fields in one row line up.
+
 Fields use a 40 px default height, an `ink-950` background, an `ink-600` border, and an
-`arcane-500` focus border. Do not use a different field height on the same toolbar.
+`arcane-500` focus border. Do not use a different field height on the same toolbar. The
+focus ring of a field lies on its border, so it never covers the label above it.
 
 Single-choice dropdowns use the shared chevron, inset 12 px from the right border,
 with 40 px of reserved end padding so text never touches the icon. Apply this to all
@@ -149,6 +179,12 @@ Filter behavior:
   Data backup and preserve identifiers, dates, translations, and local artwork.
 - Report failed writes, unreadable storage, and conflicts between tabs persistently.
   Offer retry, current-data export, original export, and explicit recovery actions.
+- A new persisted store with user data uses `protectedStorage(VERSION)` and `mergeStored`
+  from `src/features/storage/keptData.ts`, never `fumbleStorage` directly, and gets a label
+  in `keptLabels.ts`. Data that cannot be read is copied to `fumble.unreadable.<key>` before
+  the first write, data saved by a newer version is never overwritten, and one shared notice
+  leads to Kept originals on Data backup. Only plain preferences, such as the theme or the
+  sidebar, stay on `fumbleStorage`.
 - Keep local artwork visible. Require an explicit action per detail view to load remote
   Homebrew artwork. Provide keyboard panning and visible image errors in the crop dialog.
 
@@ -168,10 +204,12 @@ Filter behavior:
 - Omit empty metadata containers. Preserve the exact source when inheriting species fields.
 - Long details use a collapsible table of contents. Subclass search and view mode belong
   in the URL. Keep printing sources alongside subclass names without duplicating them.
-- From tablet width up, a selected entry shows a Hide list / Show list button above its
+- The list and the entry stand side by side from the `lg` breakpoint. Below it a page shows
+  the list or the entry, never both, so an entry keeps a readable width on tablets.
+- From the `lg` breakpoint a selected entry shows a Hide list / Show list button above its
   detail. Hiding the list gives the detail the full width; the choice lives under
   `fumble-sidebar` and the list always shows when no entry is selected.
-- From tablet width up the entry list sticks to the top of the window at full window
+- From the `lg` breakpoint the entry list sticks to the top of the window at full window
   height and scrolls on its own, while the detail scrolls with the page, so there is only
   one scroll bar for the entry. The list keeps its scroll position per category, also when
   the route changes, brings the selected entry into view, and returns to the top only when
@@ -180,13 +218,23 @@ Filter behavior:
   box must be `relative` itself. Otherwise absolutely positioned descendants, such as
   `sr-only` labels, escape its clipping and stretch the page with empty space.
 - The catalog toolbar is one row at every width: Filters, the sort field filling the free
-  space, the sort direction, active filter actions, and random entry.
+  space, the sort direction, and random entry. Active filters stand in the row below as
+  chips, six at first, with Show all and Reset filters.
+- An entry has one action row above its name, which starts with Hide list, and one row at
+  its end for sending it to other tools.
 - A class progression adds the columns of every selected subclass that has its own table
   (spellcasting, slots, psionic dice), under a column group named after the subclass. When
   the progression does not fit, each level becomes a row with its features, the extra
   columns as label and value pairs, and spell slots joined on one line.
 - Tables have one named roll action, an announced result, and a highlighted matching row.
   Percentile ranges treat 00 as 100. Article illustrations retain their natural proportions.
+- From the `md` breakpoint the category chips show the main categories and the open one; More
+  categories shows the rest. Firearms appears only when a campaign extra or personal
+  homebrew adds an entry to it.
+- An empty result offers up to three similar names when the search looks misspelled, and one
+  action that clears the search and the filters.
+- Polish pages write dice with k (2k6) through `diceText`. Fields that take dice accept both
+  letters and store d.
 
 ### Books and adventures
 
@@ -221,6 +269,8 @@ Do not add decorative colored strips, rounded bars, or capsule accents along one
 of cards, panels, buttons, or list rows. Mark a selected row with its background, font
 weight, and semantic state. When a colored border is needed, use the whole outline
 with equal thickness on every side.
+A card that opens a page is a link stretched over the card, so it opens in a new tab and
+with the middle button; its secondary actions sit above it.
 
 ## Layout rules
 
@@ -236,10 +286,27 @@ with equal thickness on every side.
   rendered HTML). A table that does not fit its container switches to stacked rows: each
   row becomes a block of header label and value pairs, and returns to a table once the
   container is wide enough again.
+- Two-column grids start with `grid-cols-1`, so long options or words cannot widen the page
+  below the breakpoint.
+- Breakpoints in `src/index.css` (`xs` 380 px, then `sm` to `2xl`) grow with the text size
+  from 125% up: at 150% `lg` starts at 1536 px. A breakpoint that
+  Tailwind does not have, such as `xs`, also needs its `--breakpoint-` value in `@theme`;
+  without it its classes override larger breakpoints. Do not write `min-[...]` widths by hand. In
+  code read the width with `useMinWidth` from `src/features/ui/viewport.ts`, which follows
+  the same rule.
+- Count the 256 px sidebar and any second column before you choose a breakpoint. Two dense
+  panels stand side by side from `xl`, a list next to a panel from `lg`. When the width of
+  the container varies, use an auto-fit grid with a minimum column width.
+- Fields and text next to actions in a wrapping row get a minimum width
+  (`flex-[1_1_9rem]`), so the actions wrap before a name breaks inside a word.
 - Dialogs use a dark overlay, an `ink-900` panel, an `ink-700` border, and a maximum height
   with internal scrolling.
 - On mobile, keep the primary action visible and move secondary actions below it when
   horizontal space is limited.
+- Buttons in a page header use `header-actions`: full width and equal on phones, a wrapping row
+  from `sm`. Fields without a visible label on wide screens get a `phoneLabel`.
+- Messages pinned to the bottom of the window go into the `notice-stack` container, so they
+  stand one above another instead of covering each other.
 
 ## Interaction rules
 
@@ -257,6 +324,26 @@ with equal thickness on every side.
   that opened it when practical.
 - Status changes use an `aria-live` region. Errors that need immediate attention use
   `role="alert"`.
+
+- `FormDialog` with `draft={state}` compares the draft with its first value and asks before
+  closing when anything differs, including values set by buttons and pickers. Pass the
+  whole form state in every dialog with fields. Its `notice` slot keeps a list of problems visible
+  above the actions of a long form, and each problem moves focus to its field.
+- Fields in a component inside a dialog report changes with `useDialogDraft(state)`. The
+  dialog that owns the close action uses `useDiscardGuard`, as `FormDialog`,
+  `InitiativeDialog`, and the soundboard dialogs do, and asks once for all of them.
+- `aria-label` on a control with visible text contains that text, for example Change theme:
+  Dark.
+- Progress bars use `.progress-bar` on the native `progress` element.
+- The Back button closes the topmost dialog and stays on the page. `DialogBackGuard` in the
+  layout handles it for every dialog. On a page opened directly from a link there is no
+  earlier entry to block, so `backEntry.ts` adds one with the first dialog. `watchBack`
+  runs in `main.tsx` before the router starts, because listeners on the window run in the
+  order they were added. A page that guards unsaved work uses `usePageLeaveBlocker`,
+  because only one router blocker can work at a time.
+- Name copies with `copyName`, which numbers them instead of stacking the copy mark.
+- In Polish show dice with k: `diceText` for a value or expression, `proseDice` for prose,
+  and `typedDice` for what the user types. This also covers text for screen readers and PDFs.
 
 ### Backup imports
 
@@ -284,6 +371,8 @@ with equal thickness on every side.
   them) and matches class, subclass, species, background, feats, spells, and items
   against the Compendium in the current language. Matched items get their Compendium
   stats; the rest stay as text.
+  Tools stored as one browser entry (NPCs, factions, treasury, shops, calendar, schedule,
+  and campaigns) use `storedTool()`. Download is disabled when there is nothing to save.
   Personal Homebrew keeps
   its own import and export for exchanging content.
 - The Homebrew editor offers rules forms for spells, items, feats, species,
@@ -306,6 +395,9 @@ with equal thickness on every side.
   use, with a warning from 80 percent.
 - Stores reload silently when another tab changes their key and nothing is unsaved here.
   With unsaved or conflicting data they stop writing and ask the user which version to keep.
+- Full backups, Google Drive copies, and character files may have up to 200 MB, because they
+  carry images. Files of a single tool stay under 10 MB. The preview of a chosen backup
+  opens right below the file buttons.
 
 ### Google Drive sync
 
@@ -337,6 +429,8 @@ with equal thickness on every side.
 - Connected players appear in a `FitTable` with HP, AC, conditions, and a named Disconnect
   action. A player who has not sent a character yet reads as joining. Player rolls appear
   newest first with the character name, the roll label, the result, and the time.
+- When the signalling server is out of reach, an open room keeps its players and code, says
+  that new players cannot join, and reconnects by itself.
 - Players pick one of their party characters and type the code. Connecting, connected, and
   error states replace the form with a status notice and Cancel or Disconnect.
 - Connected characters also appear in the Party panel of the DM Screen and in Add from
@@ -386,8 +480,21 @@ with equal thickness on every side.
   Groups with no files are hidden. The section states what still needs a connection and
   shows browser storage use and whether it is persistent; downloading asks for
   persistent storage.
+- Ten seconds after the service worker is ready, the tools and interface group is downloaded
+  in the background, two files at a time, so every tool opens offline after the first visit.
+  Data saver, 2G, 3G, and being offline skip it. The group includes the lists the tools read,
+  such as classes, spells, items, and loot tables (`TOOL_DATA` in `offline/manifest.ts`). The
+  rest of the Compendium, books, and wiki stay on demand.
+- After the first visit the page tells the worker which files it has loaded, so the opened
+  page works offline. When Fumble cannot start, a `role="alert"` notice appears above the
+  prerendered text.
 - Going offline shows a dismissible status toast linking to Offline use. A new version
   waits until the user chooses Reload in a status toast; Later dismisses it.
+- A page that was not downloaded shows the application with a message that the browser is
+  offline and a link to Offline use, not the message about an updated version.
+- When data does not load, use `LoadErrorNotice` or `DataStatusNotice` from
+  `generators/DataStatus.tsx`: the text, Try again, and, without a connection, a link to
+  Offline use. A form that needs the data, such as Level up, stays blocked until it is there.
 
 ### Typed damage and dice results
 
@@ -405,6 +512,10 @@ with equal thickness on every side.
   adjusted totals, including immunity and rounding.
 - The dice page owns its inline latest result and history. Other pages use a collapsible
   result dock, initially compact, with the same detail presentation.
+- The compact dock shows every die that counts and the modifiers as a sum
+  (`4 + 3 + 4 + 2 = 13`), and discarded dice on a line below. Damage has one line per
+  component with its type, then the value after defenses when they changed it. A single die
+  without a modifier shows only the total.
 
 ### Session journal
 
@@ -424,6 +535,8 @@ with equal thickness on every side.
   delete dialogs name the item, request initial focus on Cancel, and offer undo.
 - Opening the journal never writes. Keep an unreadable journal and a journal changed in
   another tab untouched until the user loads the saved version or replaces it explicitly.
+- The list and exports show dates in the page language, and a recording time only when
+  something was recorded.
 
 ### Soundboard
 
@@ -454,6 +567,8 @@ with equal thickness on every side.
 - Each effect plays a YouTube fragment in a small visible player, at most four at once,
   each with its own stop action. Loops seek back to their start; one-shots close when
   the fragment ends.
+- Names of ready tracks are shown without the genre and length added by YouTube. A name typed
+  by the user is shown as typed.
 
 ### Campaign wiki
 
@@ -526,6 +641,7 @@ with equal thickness on every side.
 - Loot links use the share link format. On the share page the player picks a character
   (the most recently edited is preselected) or is told to create one first; the coins and
   items are added to that character's sheet.
+- Adding an item by hand is a separate, named action below the list.
 
 ### Encounter builder
 
@@ -546,14 +662,15 @@ with equal thickness on every side.
   and library in full backups. Scoped backups and restores live on Data backup.
 - Generate encounter builds a whole roster for the target difficulty from the monsters that
   match the search and habitat, in one of four styles (mixed group, one strong monster,
-  leader with minions, horde). Monsters from adventures are left out unless the DM includes
+  leader with minions, horde). Without other settings it takes monsters of one habitat from
+  the Monster Manual, and a checkbox adds the other books. Monsters from adventures are left out unless the DM includes
   them, later groups prefer the creature type of the first one, and the total never exceeds
   the budget. Replacing a roster asks first; a selection where nothing fits says so.
 - Add combatants carries each monster's initiative modifier and advantage to the tracker
   and lists Advantage with its stats. Monsters also bring saving throw bonuses (from the
   English stat block, with ability modifiers for the rest), legendary actions, and Legendary
   Resistance. Monsters marked In lair use the lair counts, and a monster with lair actions
-  adds one Lair actions entry at initiative 20.
+  adds one Lair actions entry at initiative 20, hidden from players.
 - Loot for this encounter is a closed disclosure that loads items only when opened. It rolls
   individual treasure or a hoard for the tier of the average party level, saves the result
   in the Loot Generator history, lists gold, gems, and items, and offers Send to treasury.
@@ -567,6 +684,11 @@ with equal thickness on every side.
 - Wrap names and stack controls at 320 px. Participant search jumps to a named row
   without filtering or reordering the queue. Keep search text local and use shared
   fields, role filters, and accessible dialogs for finding and previewing characters.
+- The character dialog adds the whole party at once. The Encounter Builder and the Loot
+  Generator start with the saved party while nothing else is saved.
+- On phones the name takes the first line of a row and hit points with the row actions the
+  second, so a name breaks only between words. Rows of lair actions have no hit points,
+  Armor Class, or legendary fields.
 - Distinguish missing stats from zero. Use explicit save and cancel for detailed edits.
   Confirm named removals and clear actions with initial focus on Cancel, then offer
   undo and return focus to a nearby row or the add form.
@@ -632,18 +754,26 @@ with equal thickness on every side.
   reports the count.
 - The player screen lists condition names, effects with rounds left, and notes when
   conditions are shown.
+- With more than three participants, rows that are not active are compact: name, badges, hit
+  points, and actions, with the rest behind a named Details toggle.
+- The hit points field also takes a change, such as -7 or +5. A monster or NPC at 0 hit
+  points is marked Defeated and skipped by the turn controls.
+- Add from the Bestiary searches monsters on the page and adds up to twenty copies with
+  numbers. A name that came from the Bestiary links to its entry.
+- During a fight the order stands above the add section, so the active turn is in view.
+- Lair actions start hidden from players. The player screen has no sidebar.
 
 ### Battle map
 
 - The Battle Map (`/dm/battle-map`, in the DM section after Initiative) keeps one grid in
-  `fumble-battle-map`: squares or hexes (pointy top, odd rows shifted right; maps saved
-  before the option count as squares), 5 to 60 columns and rows, 1 to 100 feet per space,
+  `fumble-battle-map`: squares, hexes (pointy top, odd rows shifted right), or none (maps
+  saved before the option count as squares), 5 to 60 columns and rows, 1 to 100 feet per space,
   an optional
   background image (scaled to at most 2000 px and stretched over the grid), fog, revealed
   squares as ranges, and up to 200 tokens. Full backups validate it.
 - The toolbar has pressed tool buttons (Move, Measure, Reveal, Cover), the Fog of war for
   players checkbox, Reveal all and Cover all (disabled without fog), the Grid select
-  (Squares or Hexes, announced in the status), and a Space size select. A status line under it shows the hint for the tool or the last result.
+  (Squares, Hexes, or None, announced in the status), and a Space size select. A status line under it shows the hint for the tool or the last result.
 - The map is an SVG group in a scrollable, focusable region. Move drags tokens by the
   square; tokens are buttons named with their column and row, and arrow keys move a
   focused token one square. Measure drags a dashed line and shows the distance on the map
@@ -651,12 +781,20 @@ with equal thickness on every side.
   times the feet per space). Reveal and Cover paint the dragged rectangle of rows and
   columns. On hexes a token sits on its center hex and covers the hexes within half its
   size, rounded down; distances between tokens and Reveal around use those hexes. Fog dims hidden squares for the DM.
+- Without a grid no lines are drawn, tokens keep fractional positions, arrow keys move them
+  a quarter of a space (a whole space with Shift), and distances are straight lines in feet.
+  The background image keeps its proportions from the top left corner, and the rows follow
+  them. Columns and rows still set the scale and the invisible cells of the fog. With a
+  background image the toolbar also has Set scale: the user picks a line length of 1, 5, or
+  10 spaces and drags it along the grid drawn on the map. The map then changes its columns
+  and rows, keeps tokens and fog on the same spot of the image, reports the new size in the
+  status, and returns to Move. Going back to squares or hexes moves tokens to the nearest
+  space.
 - Tokens list their name, the distance from the selected token, and a named remove
   button. The selected token shows its size (Medium or smaller to Gargantuan), color, Hide
   from players (locked when the Initiative participant is hidden), and, with fog, a reveal
   radius and Reveal around. Add tokens from Initiative adds every participant without a
-  token, except lair entries (player characters from the top left, others from the top
-  right) and reports the count; Add token needs a name and moves focus to the field when
+  token, except lair entries (player characters from the top left, others 14 columns away) and reports the count; Add token needs a name and moves focus to the field when
   it is empty. Tokens linked to Initiative use the participant's name, show the active
   turn with a gold ring, and fade at 0 hit points.
 - Map settings is a closed disclosure with columns, rows, and feet per square (one inline
@@ -667,6 +805,8 @@ with equal thickness on every side.
   map and Initiative from storage, shows the round and the visible turn, hides tokens
   that are hidden or have no revealed square, draws fog as solid black, and offers full
   screen like the Initiative player screen.
+- The empty board follows the theme through `--map-board`, `--map-grid`, and
+  `--map-measure`. A background image keeps the light grid lines.
 
 ### Character sheets
 
@@ -738,10 +878,17 @@ with equal thickness on every side.
   condition ends concentration and says so.
 - Conditions are toggle chips; exhaustion has lower and raise buttons, a level of 6, and a
   short description of its effect. A long rest lowers exhaustion by one level. Free text
-  covers other conditions and effects.
+  covers other conditions and effects. Conditions, exhaustion, and worn armor change rolls
+  made from the sheet and the current speed, never the stored values or shown bonuses; the
+  Combat panel lists each active effect in one short line.
+- A calculated value that differs from the typed one, such as an ability score raised by an
+  item, is shown under the field with the name of its source. The field keeps the base value.
+- With two or more spellcasting classes, the save DC and spell attack are listed once per
+  class with the class name.
 - Limited uses live in their own panel. Small pools show one checkbox per use, larger
   pools show spend and regain buttons. Editing name, uses, and recharge happens in an
-  explicit edit mode. Rests restore the pools they recharge on.
+  explicit edit mode. Rests restore the pools they recharge on. A pool can also regain one
+  use on a short rest and all of them on a long rest.
 - Items that need attunement, and manual items, show an Attuned checkbox. The inventory
   shows the attuned count and warns above three.
 - The Actions tab starts with Attacks: every equipped weapon and an Unarmed Strike, with
@@ -762,9 +909,11 @@ with equal thickness on every side.
   torches, oil, acid, and rations, unless they have charges; D&D Beyond imports keep their
   consumable flag. Details has a checkbox to turn it on or off for any item.
 - Item bonuses apply only while the item is equipped and, if it needs attunement,
-  attuned: Armor Class and saving throws for the character, attack and damage for that
-  weapon. Adding an item from the Compendium reads weight, weapon stats, charges, regain
-  dice, bonuses, and containers from its text as a starting point the user can edit.
+  attuned: Armor Class, saving throws, ability checks, proficiency bonus, spell attack,
+  spell save DC, Unarmed Strikes, and ability scores for the character, attack and damage
+  for that weapon. Adding an item from the Compendium takes weight, weapon stats, charges,
+  regain dice, bonuses, armor limits, and containers from the item data as a starting point
+  the user can edit. Only personal homebrew without such fields is read from its text.
 - Spell, item, and feat entries in the Compendium show Add to character when characters
   exist. The dialog preselects the most recently edited character, blocks duplicate spells
   and feats, raises the quantity of an item already carried, and links to the sheet tab.
@@ -774,7 +923,8 @@ with equal thickness on every side.
   an Add a class button, disabled without a main class or at character level 20. Each
   row has a class select labelled by its number (Class 2, Class 3), the subclass select,
   a level field limited by the room left to level 20, and a remove button named with the
-  class number. The main level field becomes Class level, the total shows as Character
+  class number. Add a class opens the Level up dialog with a new class chosen, so a new
+  class is always a gained level. The main level field becomes Class level, the total shows as Character
   level, and the character level always equals the sum of class levels. Missing multiclass
   minimums (13 in the primary abilities of the main and the new class) show as amber
   text under the row and never block the choice. Synchronization adds every class's
@@ -794,6 +944,26 @@ with equal thickness on every side.
   prepared spell, and slot changes (combined across classes by the multiclass table, with
   Pact Magic kept apart) with an Update spell slots option that keeps used slots. Feats already on the sheet are left out.
   Without a class it asks for the hit point increase. The sheet announces the new level.
+- Level up asks for every choice a 2024 class gives at that level in a Choices at this level
+  section of checkbox groups: skills and tools gained by multiclassing, Divine or Primal
+  Order, Blessed Strikes or Elemental Fury, Weapon Mastery, Expertise, Eldritch Invocations,
+  Metamagic, cantrips, spells, and Mystic Arcanum. They are optional and can be added on the
+  sheet later. The first casting class also sets the spellcasting ability.
+- A feat, a subclass, and later levels of feats already on the sheet add their own choices to
+  the same section (ability increase, spells, skills, saving throws, languages, maneuvers,
+  runes). The creator asks for the same groups under the feat or subclass that gives them.
+- Proficiencies, speed, and Armor Class from subclasses, feats, and species traits are added
+  by the sheet. An older sheet is updated only where the player did not change the value.
+- Limited uses of class and subclass features (Rage, Bardic Inspiration, Channel Divinity,
+  Focus Points, Superiority Dice, and similar) are added by the creator and by Level up. Update from class features in the
+  resources panel appears only when the counts differ from the class table.
+- Regular and Pact Magic slots of the same level are separate rows with their own spend and
+  recover buttons.
+- Subclass lists show each subclass once, prefer the edition of the class, and add the book
+  in parentheses to a subclass from another edition.
+- Content added from the Compendium changes its language with the page. Text typed by hand
+  stays as it is.
+- The three column sheet layout starts at 1280 px. Narrower screens use the single column.
 - The Companions tab keeps familiars, companions, mounts, summons, and forms, each with a
   name, kind, AC, current and maximum HP, speed, and notes. Creatures come from a bestiary
   picker under an Add as kind select, or Add your own. Bestiary creatures show their stat
@@ -823,6 +993,14 @@ with equal thickness on every side.
 - Effects change AC (with the effect named in the breakdown), saving throws, ability
   checks, skills and passives, initiative, walking speed, and weapon and spell attacks.
   Effect dice and advantage or disadvantage are added only to rolls made from the sheet.
+- Every spell row with a Compendium entry opens its description on the sheet and has Cast,
+  which spends the lowest free slot or offers a higher one or a free use, and
+  starts concentration. The result says what was spent and offers Undo. A linked spellbook and its characters share used spell slots.
+- On phones the status bar has shortcuts to combat, spells, and equipment.
+- Inventory rows are compact; the description, container, and weapon data are in Details.
+- War Caster, Eldritch Mind, and similar traits give Advantage on concentration saves.
+- Classes of sidekicks and playtest material are a separate group at the end of the class
+  list.
 
 ### Crafting and downtime
 
@@ -855,6 +1033,9 @@ with equal thickness on every side.
   with the book shown in the card. Multi-choice lists are checkbox groups that say how many
   are chosen and disable the rest at the limit; skills the character already has are checked,
   disabled, and marked.
+- Class steps say "choose a class first" and show no check until a class is chosen.
+- Feats and origin feats follow the same Show other books checkbox as backgrounds and
+  species.
 - The draft lives under `fumble-creator` until the character is created. Class skill choices,
   spellcasting, starting equipment with item ids, background ability options and feats, and
   species skill, origin feat, and lineage choices come from `src/data/generated/builder.json`,
@@ -881,6 +1062,8 @@ with equal thickness on every side.
   increase choice appears once three abilities are chosen. The created character keeps the
   background name as text, the tool, a feature with the description, and the feat with its
   id. Switching to another background keeps the custom draft.
+- Lists of spells show the core books and a switch for other books, also in Level up. With D&D
+  2014 content a notice says that the creator uses the 2024 rules.
 - Below the missing choices, the review shows a "Worth checking" notice for choices that are
   allowed but likely mistakes: the same skill twice, the background Origin feat taken again
   when it is not repeatable, a main class ability below 13, a spellcasting ability below 13,
@@ -890,6 +1073,13 @@ with equal thickness on every side.
   species without repeated skills, the suggested standard array, equipment, languages,
   spells, and a name from the species name table. It keeps the level and opens the review.
   When the draft already has a class, background, species, or name, it asks first.
+- Feats, spells, invocations, and metamagic from other books follow the same More options
+  rule, also in the random character. Spells are grouped by level in collapsible groups, and
+  every option can show its description in place.
+- The spellcasting ability field names the feat or species it applies to.
+- Spells that the class or subclass always has prepared are left out of the picks, also in
+  the random character and in Level up. A Wizard of a 2024 school picks its free spells in a
+  separate group.
 
 ### Reading settings
 
@@ -897,10 +1087,16 @@ with equal thickness on every side.
   aligned: icon and label on the left, a chevron or shortcut on the right.
 - In the collapsed sidebar, the language list opens beside its button, to the right of the
   sidebar and above the page, so it is never clipped.
+- Between the `md` and `lg` breakpoints the sidebar is always the narrow rail. Its Expand
+  button opens the full menu over the page and does not change the stored choice.
+- With `(pointer: coarse)` the narrow rail shows only Home, Compendium, and one button per
+  section, each at least 44 px high with its name under the icon. A section button opens the
+  full menu. Every section in `navigation.ts` has an `icon` for this. Rows of the full menu
+  are also at least 44 px high on touch screens.
 - The Reading panel on Settings has radio groups for the font (default,
   Atkinson Hyperlegible, OpenDyslexic), text size (100 to 150%), and spacing. Settings live
-  under `fumble-reading` and set `data-font`, `data-spacing`, and the root font size on
-  `<html>`, so every rem-based size scales. Print views keep their own fonts and spacing.
+  under `fumble-reading` and set `data-font`, `data-spacing`, `data-size` (from 125%), and
+  the root font size on `<html>`, so every rem-based size scales. Print views keep their own fonts and spacing.
   Fonts are served from `public/fonts/reading` with their OFL license files.
 
 ### Spellbooks
@@ -991,6 +1187,8 @@ with equal thickness on every side.
   On phones the four cards form a 2 by 2 grid that fills the screen below the title, so all
   of them are visible without scrolling; the dialog still scrolls vertically on very short
   screens.
+- A topic without an answer stays unanswered. It is never counted as Fine; the page and the
+  summary say how many answers are missing.
 
 ### Faction tracker
 
@@ -1004,6 +1202,7 @@ with equal thickness on every side.
 - Goal clocks have 4, 6, 8, or 12 segments drawn as a pie with a text label for screen
   readers. A faction turn rolls a d6 for each unfinished clock: 1 to 3 no progress, 4 or 5
   one segment, 6 two segments, and records the results in each faction's history.
+- A new faction opens with the name field focused; Details is the first panel.
 
 ### Share links
 
@@ -1012,12 +1211,24 @@ with equal thickness on every side.
   treasury loot links, and the session schedule have a Share button. It opens a dialog with the link in a read-only field and a Copy link button;
   the link is built after the dialog opens, so the field reads as preparing until then.
 - The data travels in the link fragment after `/share/#`, compressed with `deflate-raw` and
-  encoded as base64url, so it never reaches the server. Character portraits stored as data
+  encoded as base64url, so it never reaches the server. Portraits and backdrops stored as data
   URLs and table roll history are left out. Links over 8000 characters show a warning.
+- Links use format 2: field names have short codes (`packing.ts`), and default values, ids,
+  and dates that the receiver gets anew are left out. Rows linked to the Compendium (items,
+  spells, feats, shop stock) carry the entry id and only what differs from it. Character
+  links (`compactCharacter.ts`) also leave out the class features and spells that the sheet
+  adds by itself. Every other kind has its fields in `SHAPES` in `compactEntry.ts`.
+- Links that people already have must keep opening, in format 1 and 2. Never reorder or
+  remove `PACKED_KEYS`, only add new fields at the end, and never change the defaults in
+  `SHAPES`. A new shared kind needs its shape there and a case in `compactEntry.test.ts`.
+  When the Compendium data does not load, the share page says so and offers Try again.
+- When an entry has private notes, the dialog leaves them out unless Include notes and
+  downtime is checked.
 - The share page validates the data with the same checks as backups, shows the kind, name,
   and a one-line summary, and adds a copy with new ids only when the user chooses Add to my
-  Fumble. Shared Monster Builder drafts and encounters warn that they replace the current
-  draft. The page is not indexed.
+  Fumble. A shared monster shows its stat block; Add saves it to My
+  Homebrew, and Open in the Monster Builder asks before it replaces a draft. Shared
+  encounters warn that they replace the current draft. The page is not indexed.
 - A shared schedule says that its dates go to the Session Schedule, where dates added from
   the same schedule before are updated by id and keep the receiver's plans and session log
   links, and the receiver's own dates stay.
@@ -1043,6 +1254,8 @@ with equal thickness on every side.
 - Share and Download dates (.ics) leave out plans and session log links. The .ics file
   holds upcoming dates as local-time events (4 hours when no length is set) or all-day
   events without a start time.
+- Repeated dates continue the number in the title (Session 1, Session 2) and leave out the
+  private plan and recap of the first date.
 
 ### Campaign calendar
 
@@ -1082,6 +1295,9 @@ with equal thickness on every side.
 - Stock is grouped under section titles in data tables with a price column; item and scroll
   names link to the compendium. Stock counts change with minus and plus buttons, and a count
   of zero reads as sold out. Taverns list offers without stock counts.
+- Buy opens a dialog with the buyer (a party character or the party treasury), the number
+  of items, and the total. It takes coins from the buyer, adds the item, and lowers the
+  stock.
 - Magic item prices use the 2024 values by rarity, halved for consumables. Spell scrolls
   cost twice the 2024 scribing cost, and the scriptorium shows the wizard copying cost with
   filters for class, spell level, and name.
@@ -1091,8 +1307,8 @@ with equal thickness on every side.
 ### Monster builder
 
 - The monster builder keeps one draft under `fumble-monster-builder`. Form panels sit in the
-  left column; the challenge rating calculator and a stat block preview in the print style
-  sit in a sticky right column on wide screens.
+  left column; a stat block preview in the print style and the challenge rating calculator
+  below it sit in a sticky right column on wide screens.
 - Hit points come from hit dice, size, Constitution, and an extra value; Armor Class is a
   number with an optional note. Saving throw bonuses and initiative are calculated.
 - The calculator follows the Dungeon Master's Guide (2014) table: defensive and offensive
@@ -1110,6 +1326,7 @@ with equal thickness on every side.
   become a Spellcasting trait by level with slot counts, features become traits, and an
   unarmed strike stands in when there are no weapons. The rating and calculator inputs are
   estimated from these numbers.
+- Text with markers such as `{@hit 7}` shows how it reads in the stat block below the field.
 
 ### Party overview
 
@@ -1150,7 +1367,7 @@ with equal thickness on every side.
 - `/compare/:category/:id` (the 2024 id) shows the title `Name: D&D 2014 vs 2024`, a What
   changed panel that lists each changed detail as a sentence and notes rewritten rules text,
   a three column table (detail, 2014, 2024) with a Changed badge and the 2024 value in bold
-  for changed rows, both texts side by side (not for classes), and buttons to open each
+  for changed rows, which stacks on phones, both texts side by side (not for classes), and buttons to open each
   version. Classes add one row per level with the feature names.
 - `/compare` lists the comparisons by category with a search field. Compendium entries in
   a pair show Compare 2014 and 2024 in their action row. Comparison pages are prerendered
@@ -1282,6 +1499,10 @@ with equal thickness on every side.
   a details element whose open state is saved, with move, remove, and for own snippets
   edit icon buttons at the top right so the text uses the full width. Rules tab adds a tab
   with one panel per topic. Summaries are short rewordings of the 2024 rules, not quotes.
+- Panels sit in a masonry grid: `MasonryItem` spans as many rows as its content needs, so a
+  short panel leaves no gap below it.
+- The party panel is a compact list: name, Armor Class, hit points, and spell DC on one line,
+  passive scores on the next.
 
 ### Random tables
 
@@ -1296,8 +1517,12 @@ with equal thickness on every side.
 - Row text may contain `[[2d6]]` and `[[@Table name]]`; rolling resolves them up to five
   levels deep. Results are announced in a status region, the rolled row is highlighted
   for a single roll, and the last twenty results stay in the history.
+- The table page lists parts in double brackets that cannot be rolled or found. Sharing a table
+  sends the tables it refers to, and importing adds only the missing ones.
 - Rollable tables in the compendium and books show Save to my tables next to the roll
   result; after saving, the button becomes a link to the new table.
+- When typed ranges overlap or leave gaps, the dialog says that the rows will be put one after
+  another.
 
 ### Bastions
 
@@ -1320,6 +1545,7 @@ with equal thickness on every side.
 - Adding a special facility uses a dialog with search and selection rows limited to the
   bastion level; built facilities are disabled. Basic facilities show the cost and time
   from the rules before adding or enlarging.
+- Ending a turn offers Undo turn until something else changes.
 
 ### Generators from data tables
 
@@ -1391,6 +1617,8 @@ with equal thickness on every side.
   link to the Compendium, and the tips as a list. Using it fills the character creator
   draft and opens the last step; a draft in progress is replaced only after a confirm.
 - Guides, the premade list, and every premade page are prerendered in both languages.
+- A premade page also lists Armor Class, hit points, the origin feat, and the starting
+  equipment, worked out by the character creator.
 
 ### Tool guides
 
@@ -1476,6 +1704,9 @@ with equal thickness on every side.
   name, and description with Polish normalization. It is a combobox: focus stays in the
   field, arrow keys move the highlighted option, Enter opens it, and a polite status
   announces the result count.
+- Common names, abbreviations, and old terms that point to one page (KP, dexterity, race,
+  warlock in older Polish books) live in `src/features/search/searchAliases.ts`. An alias
+  counts as an exact match, and exact matches stand above everything else.
 - The mobile header holds the menu button, the logo as a home link, and a search button.
   The menu lists Home and Compendium before the sections; Compendium is current on its hub
   and on categories that have no menu entry of their own.
@@ -1553,8 +1784,8 @@ before changing a recurring pattern at individual call sites.
   80, and 48 rem. A split browser is a distinct layout with the same inner gutters.
 - Use `page-title` for the one visible h1: 30 px, weight 700, line height 1.2.
   Detail titles use `detail-title`: 24 px. Keep the title present on mobile.
-- Use `section-title` for article sections: 20 px, weight 700. Use `panel-title`
-  for tool panels: 14 px, weight 700, uppercase, ember. Nested article headings
+- Use `section-title` for article sections and dialogs: 20 px, weight 700. Use `panel-title`
+  for the fixed title of every tool panel: 14 px, weight 700, uppercase, ember. Nested article headings
   descend through 20, 18, and 16 px without skipping semantic levels.
 - Body text is 16 px with 1.75 line height when reading. Interface text is 14 px.
   Supporting labels and badges are at least 12 px. Do not shrink long labels to fit.
@@ -1576,13 +1807,17 @@ before changing a recurring pattern at individual call sites.
 - Clickable cards share a border/background hover without translation or decorative
   shadow. Raised shadows are reserved for dialogs, popovers, and drag previews.
 
+- Tab strips use `ui-tabs` with `ui-tab` buttons everywhere.
+
 ## Content, navigation, and states
 
 - The footer has project links, discovery links, and legal/help links. Use one short
   project description and retain the version from package.json and the current year.
   Standalone footer and document action links have 44 px touch targets and visible focus.
+- Lists of choices are sorted by the visible label (`sortedByLabel`), not by the English name or id.
 - Keep the footer outside the main landmark, with both inside the application scroll
   container. Preserve full-height tools and reset that container on page navigation.
+  Back and Forward restore the last position of the page (`useScrollMemory`).
 - Public legal documents, the site map, and release history render complete HTML before
   JavaScript, using the same components, labels, and links as the application.
 - Legal documents use explicit named references rather than raw HTML from translations.

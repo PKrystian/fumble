@@ -1,3 +1,4 @@
+import { Download } from 'lucide-react';
 import { useEffect, useState, type RefObject } from 'react';
 import { downloadTextFile } from '@/features/storage/downloadFile';
 import { confirmDialog } from '@/features/ui/confirmStore';
@@ -68,13 +69,15 @@ export function InitiativeDataControls({
       </summary>
       <p className="text-sm text-ink-300">{t('initiative.backupScope')}</p>
       <div className="flex flex-wrap items-center gap-2">
-        <Button onClick={() => download()}>{t('initiative.export')}</Button>
+        <Button onClick={() => download()}>
+          <Download size={16} aria-hidden="true" /> {t('initiative.export')}
+        </Button>
         {status === 'unsaved' && (
           <Button onClick={retrySave}>{t('initiative.retrySave')}</Button>
         )}
         {raw !== null && (
           <Button onClick={() => download(raw)}>
-            {t('initiative.downloadOriginal')}
+            <Download size={16} aria-hidden="true" /> {t('initiative.downloadOriginal')}
           </Button>
         )}
         {blocked && (

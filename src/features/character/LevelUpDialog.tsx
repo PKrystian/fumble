@@ -14,19 +14,41 @@ import { featRow } from './compendiumRows';
 import {
   findSubclass,
   findSubclassPair,
-  subclassKey,
   resolvePair,
   useClassLists,
+  useSpeciesEntryPair,
 } from './compendiumSync';
+import type { SyncedClass } from './compendiumSync';
+import { classResources, mergeResources } from './classResources';
+import { featResources, speciesResources, speciesSpellResources } from './traitResources';
+import { GainChoices, LevelUpChoices } from './LevelUpChoiceFields';
+import { featSource, resolveGains, type GainPicks, type GainSource } from './gains';
+import { subclassGains } from './trainingRules';
+import { useGainNames } from './useGainNames';
+import {
+  levelUpGains,
+  levelUpGroups,
+  type LevelUpInput,
+  type LevelUpPicks,
+} from './levelUpChoices';
+import { subclassChoices, type SubclassChoice } from './subclassChoices';
+import { isCoreSource } from '@/features/creator/coreOptions';
+import { ASI_FEAT, classChoices, featAbilities } from '@/features/creator/choices';
+import { loadCreatorData, type CreatorData } from '@/features/creator/data';
+import { classOrders, orderTitle } from '@/features/creator/grants';
+import { LoadErrorNotice } from '@/features/generators/DataStatus';
+import { useLocalizedData } from '@/features/generators/useLocalizedData';
+import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
 import { meetsRequirement, multiclassRequirement } from './multiclass';
 import { allowsEntry } from '@/features/campaign/model';
 import { profileName } from '@/features/campaign/labels';
-import { useActiveProfile } from '@/features/campaign/store';
+import { useActiveProfile, useContentFilter } from '@/features/campaign/store';
 import { NumberField } from './fields';
 import {
   FEAT_CATEGORIES,
   abilityChoiceComplete,
   abilityIncrease,
+  capstoneIncrease,
   averageGain,
   choicesAt,
   combinedCasting,
@@ -34,7 +56,6 @@ import {
   hitPointIncrease,
   levelUpPatch,
   needsSubclass,
-  slotSummary,
   slotsFromProfile,
   targetClass,
   type AbilityChoice,
@@ -49,6 +70,8 @@ import {
   type AbilityKey,
   type Character,
   type FeatureItem,
+  MAX_SPELL_LEVEL,
+  type SpellSlotLevel,
 } from './model';
 import { useSheetRoll } from './rolls';
 import { dieSize } from '@/features/planner/model';
@@ -71,6 +94,7 @@ function useFeatPairs(): FeatPair[] {
         const byId = new Map(local.map((entry) => [entry.id, entry]));
         setPairs(english.map((en) => ({ en, local: byId.get(en.id) ?? en })));
       },
+      () => undefined,
     );
     return () => {
       active = false;
@@ -79,19 +103,87 @@ function useFeatPairs(): FeatPair[] {
   return pairs;
 }
 
-export function LevelUpDialog({
-  character,
-  onDone,
-  onClose,
-}: {
+function withoutGains(picks: GainPicks, source: string): GainPicks {
+  return Object.fromEntries(
+    Object.entries(picks).filter(([key]) => !key.startsWith(`${source}:`)),
+  );
+}
+
+interface LevelUpProps {
   character: Character;
+  addClass?: boolean;
   onDone: (patch: Partial<Character>) => void;
   onClose: () => void;
+}
+
+export function LevelUpDialog(props: LevelUpProps) {
+  const { t } = useT();
+  const { character, onClose } = props;
+  const classLists = useClassLists();
+  const speciesPair = useSpeciesEntryPair(character.species);
+  const { data, status, retry } = useLocalizedData(loadCreatorData);
+  if (classLists.ready && speciesPair.ready && data)
+    return (
+      <LevelUpForm
+        {...props}
+        classLists={classLists}
+        speciesPair={speciesPair}
+        data={data}
+      />
+    );
+  const sources = [classLists, speciesPair, { failed: status === 'error', retry }];
+  const failed = sources.filter((source) => source.failed);
+  return (
+    <FormDialog
+      title={levelUpTitle(character, t)}
+      onClose={onClose}
+      actions={
+        <>
+          <Button onClick={onClose}>{t('common.cancel')}</Button>
+          <Button variant="primary" disabled>
+            {t('character.levelUp.confirm', { level: character.level + 1 })}
+          </Button>
+        </>
+      }
+    >
+      {failed.length ? (
+        <LoadErrorNotice
+          text={t('character.levelUp.loadError')}
+          retry={() => failed.forEach((source) => source.retry!())}
+        />
+      ) : (
+        <p role="status" className="text-sm text-ink-300">
+          {t('common.loading')}
+        </p>
+      )}
+    </FormDialog>
+  );
+}
+
+function levelUpTitle(character: Character, t: ReturnType<typeof useT>['t']): string {
+  return t('character.levelUp.title', {
+    name: character.name.trim() || t('character.unnamed'),
+    from: character.level,
+    to: character.level + 1,
+  });
+}
+
+function LevelUpForm({
+  character,
+  addClass = false,
+  onDone,
+  onClose,
+  classLists,
+  speciesPair,
+  data,
+}: LevelUpProps & {
+  classLists: ReturnType<typeof useClassLists>;
+  speciesPair: ReturnType<typeof useSpeciesEntryPair>;
+  data: CreatorData;
 }) {
   const { t, locale } = useT();
   const id = useId();
   const level = character.level + 1;
-  const classLists = useClassLists();
   const feats = useFeatPairs();
   const plans = usePlansStore((state) => state.data.plans);
   const plan = plans.find((item) => item.characterId === character.id);
@@ -104,7 +196,25 @@ export function LevelUpDialog({
   const campaign = useActiveProfile();
   const multiclassAllowed = campaign?.multiclass !== false;
 
+  const newClassOptions = classLists.english
+    .filter(
+      (entry) =>
+        multiclassAllowed &&
+        allowsEntry(entry, campaign) &&
+        !entry.hidden &&
+        isMulticlassOption(entry, primaryEdition) &&
+        ![character.className, ...character.multiclass.map((item) => item.className)]
+          .map((value) => resolvePair(classLists, value).english?.id)
+          .includes(entry.id),
+    )
+    .map((entry) => ({
+      id: entry.id,
+      name: classLists.localized.find((item) => item.id === entry.id)?.name ?? entry.name,
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name, locale));
   const plannedTarget = (): LevelTarget => {
+    if (addClass && newClassOptions[0])
+      return { kind: 'new', className: newClassOptions[0].id };
     const classId = planned?.classId;
     if (!classId || !character.className) return { kind: 'primary' };
     const same = (value: string) =>
@@ -125,22 +235,6 @@ export function LevelUpDialog({
   const edition = english ? sourceEdition(english.source) : primaryEdition;
   const die = cls ? dieSize(cls.hitDie) : 0;
   const nextClassLevel = current.level + 1;
-  const newClassOptions = classLists.english
-    .filter(
-      (entry) =>
-        multiclassAllowed &&
-        allowsEntry(entry, campaign) &&
-        !entry.hidden &&
-        isMulticlassOption(entry, primaryEdition) &&
-        ![character.className, ...character.multiclass.map((item) => item.className)]
-          .map((value) => resolvePair(classLists, value).english?.id)
-          .includes(entry.id),
-    )
-    .map((entry) => ({
-      id: entry.id,
-      name: classLists.localized.find((item) => item.id === entry.id)?.name ?? entry.name,
-    }))
-    .sort((a, b) => a.name.localeCompare(b.name, locale));
   const requirements =
     target.kind === 'new'
       ? [primaryPair, classPair].flatMap((pair) => {
@@ -173,13 +267,54 @@ export function LevelUpDialog({
   const [picked, setPicked] = useState<Partial<Record<ChoiceKind, string>>>({});
   const [updateSlots, setUpdateSlots] = useState(true);
   const [attempted, setAttempted] = useState(false);
+  const [picks, setPicks] = useState<LevelUpPicks>({});
+  const [gainPicks, setGainPicks] = useState<GainPicks>({});
+  const [featRaise, setFeatRaise] = useState<Partial<Record<ChoiceKind, AbilityKey>>>({});
+  const gainNames = useGainNames();
+  const visible = useFumbleVisible();
+  const { mode } = useContentFilter();
 
   const choices = choicesAt(english, nextClassLevel);
   const chosenSubclass = subclass ? findSubclass(cls, subclass) : subclassPair.localized;
   const chosenEnglish = subclass ? findSubclass(english, subclass) : subclassPair.english;
+  const listedSubclasses = subclassChoices(cls, english, {
+    mode,
+    selected: chosenSubclass,
+    allowed: (item) => visible(item.id),
+  }).sort((a, b) => a.label.localeCompare(b.label, locale));
+  const coreChoices = listedSubclasses.filter(
+    ({ subclass: item }) => item.id !== undefined || isCoreSource(item.source),
+  );
+  const subclassGroups =
+    coreChoices.length > 0 && coreChoices.length < listedSubclasses.length
+      ? [
+          { label: t('character.levelUp.coreSubclasses'), choices: coreChoices },
+          {
+            label: t('character.levelUp.otherSubclasses'),
+            choices: listedSubclasses.filter((item) => !coreChoices.includes(item)),
+          },
+        ]
+      : [{ label: '', choices: listedSubclasses }];
+  const subclassOption = (item: SubclassChoice) => (
+    <option key={item.key} value={item.key}>
+      {item.label}
+    </option>
+  );
   const askSubclass = needsSubclass(cls, subclassPair.localized, nextClassLevel);
+  const placeholders = new Set(
+    (cls?.features ?? []).filter((_, index) => {
+      const name = english?.features[index]?.name ?? '';
+      return (
+        / feature$/i.test(name) ||
+        (Boolean(chosenSubclass) && name === english?.subclassTitle)
+      );
+    }),
+  );
   const newFeatures = [
-    ...featuresAt(cls?.features, nextClassLevel).map((feature) => ({
+    ...featuresAt(
+      cls?.features.filter((feature) => !placeholders.has(feature)),
+      nextClassLevel,
+    ).map((feature) => ({
       name: feature.name,
       source: cls!.name,
     })),
@@ -188,10 +323,29 @@ export function LevelUpDialog({
       source: chosenSubclass!.name,
     })),
   ];
-  const abilities = abilityIncrease(
+  const chosenFeats = choices.flatMap((kind) => {
+    const featId =
+      kind === 'asi' && abilityChoice.mode !== 'feat' ? undefined : picked[kind];
+    const pair = feats.find((item) => item.en.id === featId);
+    if (!pair) return [];
+    const rule = featAbilities(data.builder, pair.en.id);
+    const raised =
+      rule?.ability.length === 1
+        ? rule.ability[0]
+        : rule?.ability.find((key) => key === featRaise[kind]);
+    return [{ kind, pair, rule, raised }];
+  });
+  const chosenAbilities = abilityIncrease(
     character.abilities,
     choices.includes('asi') ? abilityChoice : { mode: 'later' },
   );
+  for (const { rule, raised } of chosenFeats)
+    if (raised)
+      chosenAbilities[raised] = Math.max(
+        chosenAbilities[raised],
+        Math.min(rule!.max, chosenAbilities[raised] + 1),
+      );
+  const abilities = capstoneIncrease(chosenAbilities, english, nextClassLevel);
   const con = abilityModifier(character.abilities.con);
   const gain = die ? hitPointIncrease(die, con, hpMode, rolled) : Math.max(0, manualGain);
   const conBonus = (abilityModifier(abilities.con) - con) * level;
@@ -251,12 +405,141 @@ export function LevelUpDialog({
   const after = profileFor(nextClassLevel, abilities);
   const combined = combinedCasting(castingClasses(abilities), level);
   const slots = combined ? slotsFromProfile(combined, character.spellSlots) : null;
+  const input: LevelUpInput | null =
+    english && cls
+      ? {
+          character,
+          data,
+          cls: english,
+          localClass: cls,
+          subclass: chosenEnglish,
+          from: current.level,
+          to: nextClassLevel,
+          joining: target.kind === 'new',
+          before,
+          after,
+          picks,
+          locale,
+          visible,
+          skillName: (skill) => t(`character.sheet.skillNames.${skill}` as never),
+          orderName: (order) => t(`creator.orders.${order}`),
+        }
+      : null;
+  const groups = input ? levelUpGroups(input) : [];
+  const classGains = input
+    ? levelUpGains(
+        input,
+        groups,
+        t('character.levelUp.featSource', { name: cls!.name, level: nextClassLevel }),
+        {
+          mastery: t('creator.features.masteryFeature'),
+          order: t(`creator.orders.${orderTitle(classOrders(english))}`),
+          proficiencies: t('creator.choices.proficiencies'),
+          arcanum: t('creator.spells.arcanumSource'),
+        },
+      )
+    : null;
+  const newSubclass = askSubclass && Boolean(chosenEnglish);
+  const steps = subclassGains(chosenEnglish).filter((step) => {
+    const at = step.at ?? 1;
+    return at <= nextClassLevel && (newSubclass || at > current.level);
+  });
+  const gainSources: GainSource[] = [
+    ...(steps.length && (newSubclass || subclassPair.localized)
+      ? [
+          {
+            id: 'subclass',
+            title: chosenSubclass!.name,
+            steps,
+            level: nextClassLevel,
+            synced: true,
+          },
+        ]
+      : []),
+    ...chosenFeats.flatMap(
+      ({ pair, raised }) =>
+        featSource(
+          data.builder.gains?.[pair.en.id],
+          `feat-${pair.en.id}`,
+          pair.local.name,
+          level,
+          raised,
+        ) ?? [],
+    ),
+    ...character.features.flatMap(
+      (feature) =>
+        (feature.featId &&
+          featSource(
+            data.builder.gains?.[feature.featId],
+            `later-${feature.id}`,
+            feature.name,
+            level,
+            undefined,
+            character.level,
+          )) ||
+        [],
+    ),
+  ];
+  const gained = english
+    ? resolveGains(gainSources, gainPicks, {
+        data,
+        locale,
+        ...gainNames,
+        skills: [...character.skillProficiencies, ...(classGains?.skills ?? [])],
+        expertise: [...character.skillExpertise, ...(classGains?.expertise ?? [])],
+        classSkills: data.builder.classes[english.id]?.skills?.from ?? null,
+        saves: character.savingThrowProficiencies,
+        languages: character.languages,
+        tools: `${character.toolProficiencies}, ${character.weaponProficiencies}`,
+        options: [...character.features, ...(classGains?.features ?? [])].flatMap(
+          (feature) => feature.optionalFeatureId ?? [],
+        ),
+        feats: [
+          ...character.features.flatMap((feature) => feature.featId ?? []),
+          ...chosenFeats.map(({ pair }) => pair.en.id),
+        ],
+        spells: [...character.spells, ...(classGains?.spells ?? [])].flatMap(
+          (spell) => spell.spellId ?? [],
+        ),
+        maxSpellLevel: after?.maxSpellLevel ?? 0,
+        visible,
+      })
+    : null;
+  const classRows = (levelled: boolean): SyncedClass[] =>
+    [
+      {
+        className: character.className,
+        subclass: character.subclass,
+        level: classLevel(character),
+        key: 'primary',
+      },
+      ...character.multiclass.map((entry) => ({ ...entry, key: entry.id })),
+      ...(levelled && target.kind === 'new'
+        ? [{ className: target.className, subclass: '', level: 0, key: 'new' }]
+        : []),
+    ].map((row) => {
+      const pair = resolvePair(classLists, row.className);
+      const isTarget = levelled && row.key === targetValue;
+      const sub = findSubclassPair(pair, isTarget && subclass ? subclass : row.subclass);
+      return {
+        cls: pair.localized,
+        english: pair.english,
+        subclass: sub.localized,
+        englishSubclass: sub.english,
+        level: row.level + Number(isTarget),
+      };
+    });
   const optionsFor = (kind: ChoiceKind) => {
-    const category = FEAT_CATEGORIES[kind][edition];
+    const categories = [
+      FEAT_CATEGORIES[kind][edition],
+      ...(kind === 'fightingStyle' ? classChoices(english, nextClassLevel).styles : []),
+    ];
     return feats
-      .filter((pair) => category && pair.en.category === category)
+      .filter((pair) => pair.en.category && categories.includes(pair.en.category))
       .filter(
-        (pair) => !character.features.some((feature) => feature.featId === pair.en.id),
+        (pair) =>
+          pair.en.id !== ASI_FEAT &&
+          !character.features.some((feature) => feature.featId === pair.en.id),
       )
       .sort((a, b) => a.local.name.localeCompare(b.local.name, locale));
   };
@@ -267,7 +550,8 @@ export function LevelUpDialog({
   };
   const incomplete =
     (hpMode === 'roll' && rolled === null && die > 0) ||
-    (choices.includes('asi') && !abilityChoiceComplete(abilityChoice));
+    (choices.includes('asi') && !abilityChoiceComplete(abilityChoice)) ||
+    chosenFeats.some(({ rule, raised }) => rule && !raised);
 
   const confirm = () => {
     setAttempted(true);
@@ -277,25 +561,62 @@ export function LevelUpDialog({
       name: cls?.name ?? '',
       level: nextClassLevel,
     }).trim();
-    for (const kind of choices) {
-      const chosen =
-        kind === 'asi' && abilityChoice.mode !== 'feat' ? undefined : picked[kind];
-      const pair = feats.find((item) => item.en.id === chosen);
-      if (pair) features.push(featRow(pair.local, source));
-    }
+    for (const { pair, raised } of chosenFeats)
+      features.push({
+        ...featRow(pair.local, source),
+        ...(raised ? { notes: `+1 ${abilityName(raised)}` } : {}),
+      });
+    const chosen = [
+      ...features,
+      ...(classGains?.features ?? []),
+      ...(gained?.features ?? []),
+    ];
+    const resourcesAt = (levelled: boolean) => {
+      const scores = levelled ? abilities : character.abilities;
+      const at = character.level + Number(levelled);
+      return [
+        ...classResources(classRows(levelled), scores),
+        ...speciesResources(speciesPair.localized, speciesPair.english, at, scores),
+        ...speciesSpellResources(
+          character.spells,
+          [speciesPair.localized?.name, speciesPair.english?.name],
+          at,
+        ),
+        ...featResources([...character.features, ...(levelled ? chosen : [])], at),
+      ];
+    };
+    const resources = mergeResources(
+      character.resources,
+      resourcesAt(true),
+      resourcesAt(false),
+    );
     onDone(
       levelUpPatch(character, {
         gain,
         abilities,
         subclass: askSubclass ? subclass : '',
-        features,
+        features: chosen,
         spellSlots: slots && updateSlots ? slots : null,
         target,
+        spellcastingAbility: after?.ability,
+        skills: [...(classGains?.skills ?? []), ...(gained?.skills ?? [])],
+        expertise: [...(classGains?.expertise ?? []), ...(gained?.expertise ?? [])],
+        spells: [...(classGains?.spells ?? []), ...(gained?.spells ?? [])],
+        languages: gained?.languages ?? [],
+        resources,
       }),
     );
   };
 
-  const summary = (list: Parameters<typeof slotSummary>[0]) => slotSummary(list) || '-';
+  const slotCount = (list: readonly SpellSlotLevel[], slotLevel: number) => {
+    const slot = list.find((item) => item.level === slotLevel);
+    return slot ? slot.longRestMax + slot.shortRestMax : 0;
+  };
+  const slotChanges = Array.from({ length: MAX_SPELL_LEVEL }, (_, index) => ({
+    slotLevel: index + 1,
+    before: slotCount(character.spellSlots, index + 1),
+    after: slotCount(slots ?? [], index + 1),
+  })).filter((change) => change.before !== change.after);
   const abilityName = (key: AbilityKey) => t(`character.sheet.abilities.${key}`);
   const abilitySelect = (
     label: string,
@@ -321,6 +642,7 @@ export function LevelUpDialog({
   const featSelect = (kind: ChoiceKind) => {
     const options = optionsFor(kind);
     const chosen = options.find((pair) => pair.en.id === picked[kind]);
+    const raise = chosenFeats.find((item) => item.kind === kind);
     if (!options.length) return null;
     return (
       <div className="flex flex-col gap-1">
@@ -343,17 +665,54 @@ export function LevelUpDialog({
             {t('character.levelUp.prerequisite', { text: chosen.local.prerequisite })}
           </p>
         )}
+        {raise?.rule && raise.rule.ability.length > 1 && (
+          <label className="flex min-w-0 flex-col gap-1 text-sm sm:max-w-md">
+            <span className="field-label">{t('character.levelUp.plusOne')}</span>
+            <Select
+              value={raise.raised ?? ''}
+              onChange={(event) =>
+                setFeatRaise({ ...featRaise, [kind]: event.target.value as AbilityKey })
+              }
+            >
+              <option value="">{t('character.levelUp.choose')}</option>
+              {raise.rule.ability.map((key) => (
+                <option key={key} value={key}>
+                  {abilityName(key)} ({character.abilities[key]})
+                </option>
+              ))}
+            </Select>
+          </label>
+        )}
+        {raise?.rule && raise.rule.ability.length === 1 && (
+          <p className="text-sm text-ink-200">
+            {t('character.levelUp.featRaise', { name: abilityName(raise.raised!) })}
+          </p>
+        )}
+        {attempted && raise?.rule && !raise.raised && (
+          <p className="text-sm text-red-300" role="alert">
+            {t('character.levelUp.asiMissing')}
+          </p>
+        )}
       </div>
     );
   };
 
   return (
     <FormDialog
-      title={t('character.levelUp.title', {
-        name: character.name.trim() || t('character.unnamed'),
-        from: character.level,
-        to: level,
-      })}
+      draft={[
+        targetChoice,
+        hpMode,
+        rolled,
+        manualGain,
+        subclassChoice,
+        abilityChoice,
+        picked,
+        updateSlots,
+        picks,
+        gainPicks,
+        featRaise,
+      ]}
+      title={levelUpTitle(character, t)}
       onClose={onClose}
       actions={
         <>
@@ -394,6 +753,8 @@ export function LevelUpDialog({
                   setSubclass(null);
                   setAbilityChoice({ mode: 'later' });
                   setPicked({});
+                  setPicks({});
+                  setGainPicks({});
                 }}
               >
                 {[
@@ -432,6 +793,9 @@ export function LevelUpDialog({
                   onChange={(event) => {
                     setTarget({ kind: 'new', className: event.target.value });
                     setSubclass(null);
+                    setPicked({});
+                    setPicks({});
+                    setGainPicks({});
                   }}
                 >
                   {!newClassOptions.some((option) => option.id === target.className) && (
@@ -453,6 +817,73 @@ export function LevelUpDialog({
               </p>
             ))}
           </div>
+        )}
+
+        <section className="flex flex-col gap-2" aria-labelledby={id + '-features'}>
+          <h3 id={id + '-features'} className="text-sm font-semibold text-ink-100">
+            {t('character.levelUp.features')}
+          </h3>
+          {newFeatures.length ? (
+            <ul className="flex flex-col gap-1 text-sm text-ink-200">
+              {newFeatures.map((feature, index) => (
+                <li key={index}>
+                  {feature.name}{' '}
+                  <span className="text-xs text-ink-400">{feature.source}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm text-ink-300">{t('character.levelUp.noFeatures')}</p>
+          )}
+          {character.autoSyncFeatures ? (
+            <p className="text-xs text-ink-400">{t('character.levelUp.syncNote')}</p>
+          ) : (
+            <p className="text-xs text-ink-400">{t('character.levelUp.manualNote')}</p>
+          )}
+        </section>
+
+        {slots && (
+          <section className="flex flex-col gap-2" aria-labelledby={id + '-spells'}>
+            <h3 id={id + '-spells'} className="text-sm font-semibold text-ink-100">
+              {t('character.levelUp.spells')}
+            </h3>
+            {after && (
+              <p className="text-sm text-ink-200">
+                {t('character.levelUp.spellCounts', {
+                  cantrips: after.cantrips,
+                  cantripsBefore: before?.cantrips ?? 0,
+                  limit: after.limit,
+                  limitBefore: before?.limit ?? 0,
+                })}
+              </p>
+            )}
+            {slotChanges.length ? (
+              <ul className="flex flex-col gap-1 text-sm text-ink-200">
+                {slotChanges.map((change) => (
+                  <li key={change.slotLevel}>
+                    {t('character.levelUp.slotChange', {
+                      level: change.slotLevel,
+                      before: change.before,
+                      after: change.after,
+                    })}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-sm text-ink-200">
+                {t('character.levelUp.slotsUnchanged')}
+              </p>
+            )}
+            <label className="flex min-h-10 items-center gap-2 text-sm text-ink-100">
+              <input
+                type="checkbox"
+                className="accent-arcane-500"
+                checked={updateSlots}
+                onChange={(event) => setUpdateSlots(event.target.checked)}
+              />
+              {t('character.levelUp.updateSlots')}
+            </label>
+          </section>
         )}
 
         <fieldset className="flex flex-col gap-2">
@@ -528,16 +959,21 @@ export function LevelUpDialog({
             </span>
             <Select
               value={subclass}
-              onChange={(event) => setSubclass(event.target.value)}
+              onChange={(event) => {
+                setSubclass(event.target.value);
+                setGainPicks(withoutGains(gainPicks, 'subclass'));
+              }}
             >
               <option value="">{t('character.levelUp.later')}</option>
-              {[...cls.subclasses]
-                .sort((a, b) => a.name.localeCompare(b.name, locale))
-                .map((item) => (
-                  <option key={subclassKey(item)} value={subclassKey(item)}>
-                    {item.name}
-                  </option>
-                ))}
+              {subclassGroups.map(({ label, choices: listed }) =>
+                label ? (
+                  <optgroup key={label} label={label}>
+                    {listed.map(subclassOption)}
+                  </optgroup>
+                ) : (
+                  listed.map(subclassOption)
+                ),
+              )}
             </Select>
           </label>
         )}
@@ -576,7 +1012,7 @@ export function LevelUpDialog({
                 (first) => setAbilityChoice({ mode: 'two', first }),
               )}
             {abilityChoice.mode === 'split' && (
-              <div className="grid gap-3 sm:max-w-md sm:grid-cols-2">
+              <div className="grid gap-3 sm:max-w-md grid-cols-1 sm:grid-cols-2">
                 {abilitySelect(
                   t('character.levelUp.plusOne'),
                   abilityChoice.first,
@@ -602,61 +1038,17 @@ export function LevelUpDialog({
         {choices.includes('epicBoon') && featSelect('epicBoon')}
         {choices.includes('fightingStyle') && featSelect('fightingStyle')}
 
-        <section className="flex flex-col gap-2" aria-labelledby={id + '-features'}>
-          <h3 id={id + '-features'} className="text-sm font-semibold text-ink-100">
-            {t('character.levelUp.features')}
-          </h3>
-          {newFeatures.length ? (
-            <ul className="flex flex-col gap-1 text-sm text-ink-200">
-              {newFeatures.map((feature, index) => (
-                <li key={index}>
-                  {feature.name}{' '}
-                  <span className="text-xs text-ink-400">{feature.source}</span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="text-sm text-ink-300">{t('character.levelUp.noFeatures')}</p>
-          )}
-          {character.autoSyncFeatures ? (
-            <p className="text-xs text-ink-400">{t('character.levelUp.syncNote')}</p>
-          ) : (
-            <p className="text-xs text-ink-400">{t('character.levelUp.manualNote')}</p>
-          )}
-        </section>
-
-        {slots && (
-          <section className="flex flex-col gap-2" aria-labelledby={id + '-spells'}>
-            <h3 id={id + '-spells'} className="text-sm font-semibold text-ink-100">
-              {t('character.levelUp.spells')}
-            </h3>
-            {after && (
-              <p className="text-sm text-ink-200">
-                {t('character.levelUp.spellCounts', {
-                  cantrips: after.cantrips,
-                  cantripsBefore: before?.cantrips ?? 0,
-                  limit: after.limit,
-                  limitBefore: before?.limit ?? 0,
-                })}
-              </p>
-            )}
-            <p className="text-sm text-ink-200">
-              {t('character.levelUp.slots', {
-                before: summary(character.spellSlots),
-                after: summary(slots),
-              })}
-            </p>
-            <label className="flex min-h-10 items-center gap-2 text-sm text-ink-100">
-              <input
-                type="checkbox"
-                className="accent-arcane-500"
-                checked={updateSlots}
-                onChange={(event) => setUpdateSlots(event.target.checked)}
-              />
-              {t('character.levelUp.updateSlots')}
-            </label>
-          </section>
-        )}
+        <LevelUpChoices
+          everyBook={edition === '2014'}
+          groups={groups}
+          picks={picks}
+          onChange={(kind, value) => setPicks({ ...picks, [kind]: value })}
+        />
+        <GainChoices
+          groups={gained?.groups ?? []}
+          picks={gainPicks}
+          onChange={(key, value) => setGainPicks({ ...gainPicks, [key]: value })}
+        />
       </div>
     </FormDialog>
   );

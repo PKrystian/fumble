@@ -1,5 +1,15 @@
 import { useId, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import { Eye, Grid3x3, Hand, MonitorUp, Ruler, Trash2, X } from 'lucide-react';
+import {
+  Eye,
+  Grid3x3,
+  Hand,
+  MonitorUp,
+  Plus,
+  Ruler,
+  RulerDimensionLine,
+  Trash2,
+  X,
+} from 'lucide-react';
 import { useStoredInitiative } from '@/features/initiative/playerScreen';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { Button, IconButton, Select, TextInput } from '@/features/ui/primitives';
@@ -8,13 +18,16 @@ import { Link } from '@/i18n/path';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
 import { boardTokens, type BoardToken } from './boardTokens';
-import { boardSize, pointToCell } from './geometry';
-import { loadMapImage } from './image';
+import { boardSize, pointOnBoard, pointToCell } from './geometry';
+import { imageAspect, loadMapImage } from './image';
 import { MapBoard } from './MapBoard';
 import {
+  FREE_STEP,
   MAX_CELL_FEET,
   MAX_GRID,
   MIN_GRID,
+  MIN_SCALE_LINE,
+  SCALE_SPANS,
   TOKEN_COLORS,
   TOKEN_NAME_LIMIT,
   TOKEN_SIZES,
@@ -22,16 +35,25 @@ import {
   cellsAround,
   cellsInRect,
   gridDistance,
+  imageSpan,
   squaresBetween,
+  tokenAt,
   tokenCells,
   type Cell,
+  type ImageArea,
   type TokenColor,
 } from './model';
 import { useBattleMapStore } from './store';
 
-const TOOLS = ['move', 'measure', 'reveal', 'cover'] as const;
+const TOOLS = ['move', 'measure', 'reveal', 'cover', 'scale'] as const;
 type Tool = (typeof TOOLS)[number];
-const TOOL_ICONS = { move: Hand, measure: Ruler, reveal: Eye, cover: Grid3x3 } as const;
+const TOOL_ICONS = {
+  move: Hand,
+  measure: Ruler,
+  reveal: Eye,
+  cover: Grid3x3,
+  scale: RulerDimensionLine,
+} as const;
 const ZOOMS = [24, 32, 40, 56] as const;
 const RADII = [1, 2, 3, 4, 6, 8, 12] as const;
 
@@ -45,7 +67,7 @@ type Gesture =
       y: number;
       room: number;
     }
-  | { kind: 'measure'; from: Cell; to: Cell }
+  | { kind: 'measure' | 'scale'; from: Cell; to: Cell }
   | { kind: 'paint'; from: Cell; to: Cell };
 
 export function BattleMapPage() {
@@ -56,7 +78,11 @@ export function BattleMapPage() {
   const stored = useStoredInitiative();
   const initiative =
     stored.status === 'ready' ? stored.data : { combatants: [], round: 0, turnId: null };
-  const [tool, setTool] = useState<Tool>('move');
+  const [chosenTool, setTool] = useState<Tool>('move');
+  const free = store.grid === 'none';
+  const tools = TOOLS.filter((value) => value !== 'scale' || (free && store.image));
+  const tool = tools.includes(chosenTool) ? chosenTool : 'move';
+  const [span, setSpan] = useState<number>(SCALE_SPANS[0]);
   const [zoom, setZoom] = useState<number>(40);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [gesture, setGesture] = useState<Gesture | null>(null);
@@ -84,42 +110,79 @@ export function BattleMapPage() {
       : token,
   );
   const selected = tokens.find((token) => token.id === selectedId) ?? null;
-  const feet = (squares: number) => squares * store.cellFeet;
-  const line = gesture?.kind === 'measure' ? gesture : measure;
+  const feet = (squares: number) => Math.round(squares * store.cellFeet);
+  const line =
+    gesture?.kind === 'measure' || gesture?.kind === 'scale' ? gesture : measure;
   const lineSquares = line ? gridDistance(store.grid, line.from, line.to) : 0;
-  const distanceText = t('battleMap.distance', {
+  const distanceText = t(free ? 'battleMap.distanceFree' : 'battleMap.distance', {
     feet: feet(lineSquares),
     squares: lineSquares,
   });
+  const lineText =
+    gesture?.kind === 'scale' ? t('battleMap.spaces', { count: span }) : distanceText;
   const paintCells =
     gesture?.kind === 'paint'
       ? new Set(cellsInRect(gesture.from, gesture.to, store.columns))
       : null;
 
-  const cellAt = (event: PointerEvent<SVGSVGElement>): Cell | null => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    if (!rect.width || !rect.height) return null;
-    const board = boardSize(store.grid, store.columns, store.rows);
-    return pointToCell(
-      store.grid,
-      store.columns,
-      store.rows,
-      ((event.clientX - rect.left) / rect.width) * board.width,
-      ((event.clientY - rect.top) / rect.height) * board.height,
+  const showGrid = () => {
+    const { columns, rows, cellFeet } = useBattleMapStore.getState();
+    setGrid({ columns: String(columns), rows: String(rows), feet: String(cellFeet) });
+    return { columns, rows };
+  };
+
+  const keepProportions = (image: string, before: (aspect: number) => ImageArea) =>
+    imageAspect(image).then((aspect) => {
+      const state = useBattleMapStore.getState();
+      if (state.grid !== 'none' || state.image !== image) return;
+      state.fitImage(aspect, state.columns, before(aspect));
+      showGrid();
+    });
+
+  const applyScale = (length: number) => {
+    if (length < MIN_SCALE_LINE) {
+      setStatus(t('battleMap.scaleShort'));
+      return;
+    }
+    imageAspect(store.image).then(
+      (aspect) => {
+        const width = imageSpan(store.columns, store.rows, aspect);
+        const across = (width / length) * span;
+        store.fitImage(aspect, across, { width, height: width / aspect });
+        const size = showGrid();
+        const exact = Math.abs(size.columns - across) <= 1;
+        setMeasure(null);
+        setTool('move');
+        setStatus(t(exact ? 'battleMap.scaleSet' : 'battleMap.scaleLimit', size));
+      },
+      () => setStatus(t('battleMap.imageErrors.read')),
     );
   };
 
+  const cellAt = (event: PointerEvent<SVGSVGElement>, exact: boolean): Cell | null => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
+    const board = boardSize(store.grid, store.columns, store.rows);
+    const px = ((event.clientX - rect.left) / rect.width) * board.width;
+    const py = ((event.clientY - rect.top) / rect.height) * board.height;
+    return exact
+      ? pointOnBoard(store.columns, store.rows, px, py)
+      : pointToCell(store.grid, store.columns, store.rows, px, py);
+  };
+
+  const paints = tool === 'reveal' || tool === 'cover';
+
   const onPointerDown = (event: PointerEvent<SVGSVGElement>) => {
-    const cell = cellAt(event);
+    const cell = cellAt(event, free && !paints);
     if (!cell) return;
     event.currentTarget.setPointerCapture?.(event.pointerId);
     if (tool === 'move') {
       const index = cell.y * store.columns + cell.x;
-      const token = [...tokens]
-        .reverse()
-        .find((item) =>
-          tokenCells(item, store.columns, store.rows, store.grid).includes(index),
-        );
+      const token = free
+        ? tokenAt(tokens, cell)
+        : tokens.findLast((item) =>
+            tokenCells(item, store.columns, store.rows, store.grid).includes(index),
+          );
       if (!token) return;
       setSelectedId(token.id);
       setGesture({
@@ -131,13 +194,12 @@ export function BattleMapPage() {
         y: token.y,
         room: store.grid === 'hex' ? 1 : token.size,
       });
-    } else if (tool === 'measure') setGesture({ kind: 'measure', from: cell, to: cell });
-    else setGesture({ kind: 'paint', from: cell, to: cell });
+    } else setGesture({ kind: paints ? 'paint' : tool, from: cell, to: cell });
   };
 
   const onPointerMove = (event: PointerEvent<SVGSVGElement>) => {
     if (!gesture) return;
-    const cell = cellAt(event);
+    const cell = cellAt(event, free && gesture.kind !== 'paint');
     if (!cell) return;
     if (gesture.kind === 'drag')
       setGesture({
@@ -155,7 +217,8 @@ export function BattleMapPage() {
     else if (gesture.kind === 'measure') {
       setMeasure({ from: gesture.from, to: gesture.to });
       setStatus(distanceText);
-    } else
+    } else if (gesture.kind === 'scale') applyScale(lineSquares);
+    else
       store.reveal(
         cellsInRect(gesture.from, gesture.to, store.columns),
         tool === 'reveal',
@@ -178,7 +241,11 @@ export function BattleMapPage() {
     if (!step) return;
     event.preventDefault();
     setSelectedId(token.id);
-    store.updateToken(token.id, { x: token.x + step[0]!, y: token.y + step[1]! });
+    const length = free && !event.shiftKey ? FREE_STEP : 1;
+    store.updateToken(token.id, {
+      x: token.x + step[0]! * length,
+      y: token.y + step[1]! * length,
+    });
   };
 
   const addToken = () => {
@@ -217,7 +284,9 @@ export function BattleMapPage() {
     if (!valid) return;
     store.setGrid(columns, rows, cellFeet);
     setMeasure(null);
-    setStatus(t('battleMap.gridApplied', { columns, rows }));
+    setStatus(
+      t(free ? 'battleMap.scaleSet' : 'battleMap.gridApplied', { columns, rows }),
+    );
   };
 
   return (
@@ -251,7 +320,7 @@ export function BattleMapPage() {
           aria-label={t('battleMap.tool')}
           className="flex flex-wrap gap-1"
         >
-          {TOOLS.map((value) => {
+          {tools.map((value) => {
             const Icon = TOOL_ICONS[value];
             return (
               <Button
@@ -259,7 +328,10 @@ export function BattleMapPage() {
                 size="sm"
                 variant={tool === value ? 'primary' : 'secondary'}
                 aria-pressed={tool === value}
-                onClick={() => setTool(value)}
+                onClick={() => {
+                  setTool(value);
+                  setStatus('');
+                }}
               >
                 <Icon size={16} aria-hidden="true" />
                 {t('battleMap.tools.' + value)}
@@ -292,9 +364,12 @@ export function BattleMapPage() {
             value={store.grid}
             onChange={(event) => {
               const kind = GRID_KINDS.find((value) => value === event.target.value)!;
+              const before = { width: store.columns, height: store.rows };
               store.setGridKind(kind);
               setMeasure(null);
               setStatus(t('battleMap.gridKindSet.' + kind));
+              if (kind === 'none' && store.image)
+                void keepProportions(store.image, () => before).catch(() => undefined);
             }}
           >
             {GRID_KINDS.map((kind) => (
@@ -321,12 +396,31 @@ export function BattleMapPage() {
             ))}
           </Select>
         </div>
+        {tool === 'scale' && (
+          <div className="flex flex-col gap-1">
+            <label className="field-label" htmlFor={id + '-span'}>
+              {t('battleMap.scaleSpan')}
+            </label>
+            <Select
+              id={id + '-span'}
+              size="sm"
+              value={String(span)}
+              onChange={(event) => setSpan(Number(event.target.value))}
+            >
+              {SCALE_SPANS.map((value) => (
+                <option key={value} value={value}>
+                  {t('battleMap.spaces', { count: value })}
+                </option>
+              ))}
+            </Select>
+          </div>
+        )}
         <p className="min-w-0 flex-1 basis-full text-sm text-ink-300" role="status">
-          {status || t('battleMap.hints.' + tool)}
+          {status || t((free ? 'battleMap.freeHints.' : 'battleMap.hints.') + tool)}
         </p>
       </section>
 
-      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_22rem]">
+      <div className="grid items-start gap-4 grid-cols-1 xl:grid-cols-[minmax(0,1fr)_22rem]">
         <div
           className="max-h-[75vh] overflow-auto rounded-lg border border-ink-700 bg-ink-950"
           tabIndex={0}
@@ -340,7 +434,7 @@ export function BattleMapPage() {
             zoom={zoom}
             selectedId={selectedId}
             paint={paintCells && { cells: paintCells, shown: tool === 'reveal' }}
-            measure={line && { ...line, text: distanceText }}
+            measure={line && { ...line, text: lineText }}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
@@ -354,7 +448,7 @@ export function BattleMapPage() {
             className={panelClass('space-y-3 p-4')}
             aria-labelledby={id + '-tokens'}
           >
-            <h2 id={id + '-tokens'} className="section-title">
+            <h2 id={id + '-tokens'} className="panel-title">
               {t('battleMap.tokens')}
             </h2>
             <Button
@@ -368,7 +462,7 @@ export function BattleMapPage() {
                 );
               }}
             >
-              {t('battleMap.fromInitiative')}
+              <Plus size={16} aria-hidden="true" /> {t('battleMap.fromInitiative')}
             </Button>
             <form
               className="flex items-end gap-2"
@@ -428,14 +522,14 @@ export function BattleMapPage() {
                       )}
                       <IconButton
                         size="sm"
-                        variant="ghost"
+                        variant="remove"
                         label={t('battleMap.remove', { name: token.label })}
                         onClick={() => {
                           store.removeToken(token.id);
                           if (selectedId === token.id) setSelectedId(null);
                         }}
                       >
-                        <X size={14} aria-hidden="true" />
+                        <X size={16} aria-hidden="true" />
                       </IconButton>
                     </div>
                     {token.id === selectedId && (
@@ -567,6 +661,7 @@ export function BattleMapPage() {
                   {t('battleMap.gridInvalid', { min: MIN_GRID, max: MAX_GRID })}
                 </p>
               )}
+              {free && <p className="text-xs text-ink-400">{t('battleMap.scaleHint')}</p>}
               <Button size="sm" onClick={applyGrid}>
                 {t('battleMap.applyGrid')}
               </Button>
@@ -589,6 +684,10 @@ export function BattleMapPage() {
                       (image) => {
                         store.setImage(image);
                         setStatus(t('battleMap.imageAdded'));
+                        void keepProportions(image, (aspect) => ({
+                          width: store.columns,
+                          height: store.columns / aspect,
+                        })).catch(() => undefined);
                       },
                       (error: Error) =>
                         setImageError(
@@ -603,7 +702,7 @@ export function BattleMapPage() {
                   }}
                 />
                 <p id={id + '-image-hint'} className="text-xs text-ink-400">
-                  {t('battleMap.imageHint')}
+                  {t(free ? 'battleMap.imageHintFree' : 'battleMap.imageHint')}
                 </p>
                 {imageError && (
                   <p role="alert" className="text-sm text-red-300">
@@ -612,8 +711,8 @@ export function BattleMapPage() {
                 )}
               </div>
               {store.image && (
-                <Button size="sm" onClick={() => store.setImage('')}>
-                  {t('battleMap.removeImage')}
+                <Button variant="danger" size="sm" onClick={() => store.setImage('')}>
+                  <Trash2 size={16} aria-hidden="true" /> {t('battleMap.removeImage')}
                 </Button>
               )}
               <Button
@@ -627,12 +726,7 @@ export function BattleMapPage() {
                     })
                   ) {
                     store.reset();
-                    const fresh = useBattleMapStore.getState();
-                    setGrid({
-                      columns: String(fresh.columns),
-                      rows: String(fresh.rows),
-                      feet: String(fresh.cellFeet),
-                    });
+                    showGrid();
                     setSelectedId(null);
                     setMeasure(null);
                     setStatus(t('battleMap.cleared'));

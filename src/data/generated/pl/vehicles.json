@@ -1,14 +1,14 @@
 {
   "apparatus-of-kwalish": {
-    "name": "Aparat Kwalisza",
+    "name": "Aparat Kwalisha",
     "entries": [
       "Ten przedmiot z wyglądu przypomina zapieczętowaną żelazną beczkę ważącą 500 funtów. Beczka posiada ukrytą zapadkę, którą można znaleźć po udanym teście Inteligencji ({@skill Investigation|XPHB}) o {@dc 20}. Zwolnienie zapadki odblokowuje właz na jednym końcu beczki, umożliwiając dwóm Średnim lub mniejszym stworzeniom wpełznięcie do środka. Na dalszym końcu znajduje się dziesięć dźwigni ustawionych w rzędzie, każda w pozycji neutralnej, mogąca poruszać się w górę lub w dół. Gdy użyje się określonych dźwigni, aparat przekształca się, przypominając olbrzymiego homara.",
       "Aby użyć go jako pojazdu, aparat wymaga jednego pilota. Gdy właz aparatu jest zamknięty, komora jest szczelna i wodoszczelna. Komora zawiera wystarczająco dużo powietrza na 10 godzin oddychania, podzielonych między liczbę oddychających stworzeń wewnątrz.",
       "Aparat unosi się na wodzie. Może również zanurzyć się pod wodę na głębokość do 900 stóp. Poniżej tej głębokości pojazd otrzymuje co minutę {@damage 2d6} obrażeń obuchowych od ciśnienia.",
-      "Stworzenie znajdujące się w komorze może wykonać akcję {@action Utilize|XPHB}, by przesunąć maksymalnie dwie dźwignie aparatu w górę lub w dół. Po każdym użyciu dźwignia wraca do pozycji neutralnej. Każda dźwignia, licząc od lewej do prawej, działa zgodnie z tabelą Dźwignie Aparatu Kwalisza.",
+      "Stworzenie znajdujące się w komorze może wykonać akcję {@action Utilize|XPHB}, by przesunąć maksymalnie dwie dźwignie aparatu w górę lub w dół. Po każdym użyciu dźwignia wraca do pozycji neutralnej. Każda dźwignia, licząc od lewej do prawej, działa zgodnie z tabelą Dźwignie Aparatu Kwalisha.",
       {
         "type": "table",
-        "caption": "Dźwignie Aparatu Kwalisza",
+        "caption": "Dźwignie Aparatu Kwalisha",
         "colStyles": [
           "col-1 text-center",
           "col-5-5",
@@ -23,7 +23,7 @@
           [
             "1",
             "Nogi wysuwają się, umożliwiając aparatowi chodzenie i pływanie.",
-            "Nogi chowają się, redukując {@variantrule Speed|XPHB} i {@variantrule Swim Speed|XPHB} aparatu do 0 i uniemożliwiając korzystanie z premii do prędkości."
+            "Nogi chowają się, redukując {@variantrule Speed|XPHB|szybkość} i {@variantrule Swim Speed|XPHB|Szybkość Pływania} aparatu do 0 i uniemożliwiając korzystanie z premii do prędkości."
           ],
           [
             "2",
@@ -42,8 +42,8 @@
           ],
           [
             "5",
-            "Każde wysunięte szczypce wykonują następujący atak w zwarciu: {@hit 8} do trafienia, zasięg 5 stóp. {@h}7 ({@damage 2d6}) obrażeń obuchowych.",
-            "Każde wysunięte szczypce wykonują następujący atak w zwarciu: {@hit 8} do trafienia, zasięg 5 stóp. {@h} Cel otrzymuje stan {@condition Grappled|XPHB} (ucieczka {@dc 15})."
+            "Każde wysunięte szczypce wykonują następujący atak wręcz: {@hit 8} do trafienia, zasięg 5 stóp. {@h}7 ({@damage 2d6}) obrażeń obuchowych.",
+            "Każde wysunięte szczypce wykonują następujący atak wręcz: {@hit 8} do trafienia, zasięg 5 stóp. {@h} Cel otrzymuje stan {@condition Grappled|XPHB|Chwycony} (ucieczka {@dc 15})."
           ],
           [
             "6",
@@ -57,7 +57,7 @@
           ],
           [
             "8",
-            "Elementy przypominające oczy emitują {@variantrule Bright Light|XPHB} w promieniu 30 stóp i {@variantrule Dim Light|XPHB} na kolejne 30 stóp.",
+            "Elementy przypominające oczy emitują {@variantrule Bright Light|XPHB|jasne światło} w promieniu 30 stóp i {@variantrule Dim Light|XPHB|Półmrok} na kolejne 30 stóp.",
             "Światło gaśnie."
           ],
           [
@@ -89,20 +89,20 @@
     "gallery": [
       {
         "path": "items/XDMG/Apparatus of Kwalish.webp",
-        "credit": "Konceptopolis"
+        "credit": "Conceptopolis"
       }
     ]
   },
   "apparatus-of-kwalish-dmg": {
-    "name": "Aparat Kwalisza",
+    "name": "Aparat Kwalisha",
     "entries": [
       "Ten przedmiot z wyglądu przypomina zapieczętowaną żelazną beczkę ważącą 500 funtów. Beczka posiada ukrytą zapadkę, którą można znaleźć po udanym teście Inteligencji ({@skill Investigation}) o {@dc 20}. Zwolnienie zapadki odblokowuje właz na jednym końcu beczki, umożliwiając dwóm Średnim lub mniejszym stworzeniom wpełznięcie do środka. Na dalszym końcu znajduje się dziesięć dźwigni ustawionych w rzędzie, każda w pozycji neutralnej, mogąca poruszać się w górę lub w dół. Gdy użyje się określonych dźwigni, aparat przekształca się, przypominając olbrzymiego homara.",
       "Aby użyć go jako pojazdu, aparat wymaga jednego pilota. Gdy właz aparatu jest zamknięty, komora jest szczelna i wodoszczelna. Komora zawiera wystarczająco dużo powietrza na 10 godzin oddychania, podzielonych między liczbę oddychających stworzeń wewnątrz.",
       "Aparat unosi się na wodzie. Może również zanurzyć się pod wodę na głębokość do 900 stóp. Poniżej tej głębokości pojazd otrzymuje co minutę {@damage 2d6} obrażeń obuchowych od ciśnienia.",
-      "Stworzenie znajdujące się w komorze może wykonać akcję {@action Utilize|XPHB}, by przesunąć maksymalnie dwie dźwignie aparatu w górę lub w dół. Po każdym użyciu dźwignia wraca do pozycji neutralnej. Każda dźwignia, licząc od lewej do prawej, działa zgodnie z tabelą Dźwignie Aparatu Kwalisza.",
+      "Stworzenie znajdujące się w komorze może wykonać akcję {@action Utilize|XPHB}, by przesunąć maksymalnie dwie dźwignie aparatu w górę lub w dół. Po każdym użyciu dźwignia wraca do pozycji neutralnej. Każda dźwignia, licząc od lewej do prawej, działa zgodnie z tabelą Dźwignie Aparatu Kwalisha.",
       {
         "type": "table",
-        "caption": "Dźwignie Aparatu Kwalisza",
+        "caption": "Dźwignie Aparatu Kwalisha",
         "colLabels": [
           "Dźwignia",
           "Góra",
@@ -117,7 +117,7 @@
           [
             "1",
             "Nogi wysuwają się, umożliwiając aparatowi chodzenie i pływanie.",
-            "Nogi chowają się, redukując {@variantrule Speed|XPHB} i {@variantrule Swim Speed|XPHB} aparatu do 0 i uniemożliwiając korzystanie z premii do prędkości."
+            "Nogi chowają się, redukując {@variantrule Speed|XPHB|szybkość} i {@variantrule Swim Speed|XPHB|Szybkość Pływania} aparatu do 0 i uniemożliwiając korzystanie z premii do prędkości."
           ],
           [
             "2",
@@ -136,8 +136,8 @@
           ],
           [
             "5",
-            "Każde wysunięte szczypce wykonują następujący atak w zwarciu: {@hit 8} do trafienia, zasięg 5 stóp. {@h}7 ({@damage 2d6}) obrażeń obuchowych.",
-            "Każde wysunięte szczypce wykonują następujący atak w zwarciu: {@hit 8} do trafienia, zasięg 5 stóp. {@h} Cel otrzymuje stan {@condition grappled} (ucieczka {@dc 15})."
+            "Każde wysunięte szczypce wykonują następujący atak wręcz: {@hit 8} do trafienia, zasięg 5 stóp. {@h}7 ({@damage 2d6}) obrażeń obuchowych.",
+            "Każde wysunięte szczypce wykonują następujący atak wręcz: {@hit 8} do trafienia, zasięg 5 stóp. {@h} Cel otrzymuje stan {@condition grappled||Chwycony} (ucieczka {@dc 15})."
           ],
           [
             "6",
@@ -151,7 +151,7 @@
           ],
           [
             "8",
-            "Elementy przypominające oczy emitują {@variantrule Bright Light|XPHB} w promieniu 30 stóp i {@variantrule Dim Light|XPHB} na kolejne 30 stóp.",
+            "Elementy przypominające oczy emitują {@variantrule Bright Light|XPHB|jasne światło} w promieniu 30 stóp i {@variantrule Dim Light|XPHB|Półmrok} na kolejne 30 stóp.",
             "Światło gaśnie."
           ],
           [
@@ -178,7 +178,7 @@
     "gallery": [
       {
         "path": "items/DMG/Apparatus of Kwalish.webp",
-        "credit": "Aarona Hubricha"
+        "credit": "Aaron Hübrich"
       }
     ]
   },
@@ -243,7 +243,7 @@
         "name": "Wyrzutnia Harpunów (×3)",
         "entries": [
           "KP 15, PW 50",
-          "{@atk rw} {@hit 8} do trafienia, zasięg 120/480 stóp, jeden cel. {@h} 11 ( {@damage 2d10} ) obrażenia kłute, a celem jest {@condition grappled} (ucieczka {@dc 16}).Dopóki chwytanie się nie zakończy, prędkość celu zmniejsza się o połowę i nie może on oddalić się od balonu bojowego. Każdy z dział harpunowych balonu bojowego może chwycić jeden cel. Chociaż ma jeden lub więcej celów {@condition grappled} za pomocą ataku harpunowego, prędkość balonu bojowego nie zmniejsza się o połowę."
+          "{@atk rw} {@hit 8} do trafienia, zasięg 120/480 stóp, jeden cel. {@h} 11 ({@damage 2d10}) obrażenia kłute, a celem jest {@condition grappled||Chwycony} (ucieczka {@dc 16}).Dopóki chwytanie się nie zakończy, prędkość celu zmniejsza się o połowę i nie może on oddalić się od balonu bojowego. Każdy z dział harpunowych balonu bojowego może chwycić jeden cel. Chociaż ma jeden lub więcej celów {@condition grappled||Chwycony} za pomocą ataku harpunowego, prędkość balonu bojowego nie zmniejsza się o połowę."
         ]
       }
     ],
@@ -273,7 +273,7 @@
                 "type": "entries",
                 "name": "Początki i operacje",
                 "entries": [
-                  "Tajemnica zawodowa i agresywny marketing sprawiają, że nie jest jasne, skąd pochodzi sterowiec. Niektórzy twierdzą, że balony bojowe były oryginalnym projektem stworzonym przez dział badań i rozwoju Heuristic Arcane firmy Acquisitions Incorporated. Ale czarodzieje z Halruaa opracowali w przeszłości podobne statki powietrzne, a Kult Smoka był widziany z własnymi statkami latającymi. Mimo to, wśród niewielkiej liczby frakcji i organizacji, o których wiadomo, że posiadają lub budują sterowce, Acquisitions Incorporated może być najbardziej znana ze swoich głośnych eskapad powietrznych. Pewne jest, że ani magowie z Halruaa, ani członkowie Kultu Smoka nigdy nie używali balonu bojowego z robotami beczkowymi ani nie używali go do zmiażdżenia tyranozaura."
+                  "Tajemnica zawodowa i agresywny marketing sprawiają, że nie jest jasne, skąd pochodzi sterowiec. Niektórzy mówią, że balony bojowe to oryginalny projekt Działu Heurystycznych Badań i Rozwoju Magii w Acquisitions Incorporated. Ale czarodzieje z Halruaa opracowali w przeszłości podobne statki powietrzne, a Kult Smoka był widziany z własnymi statkami latającymi. Mimo to, wśród niewielkiej liczby frakcji i organizacji, o których wiadomo, że posiadają lub budują sterowce, Acquisitions Incorporated może być najbardziej znana ze swoich głośnych eskapad powietrznych. Pewne jest, że ani magowie z Halruaa, ani członkowie Kultu Smoka nigdy nie używali balonu bojowego z robotami beczkowymi ani nie używali go do zmiażdżenia tyranozaura."
                 ]
               },
               {
@@ -320,7 +320,7 @@
     "gallery": [
       {
         "path": "vehicles/AI/battle-balloon.webp",
-        "credit": "Kima Van Deuna"
+        "credit": "Kim Van Deun"
       }
     ]
   },
@@ -331,7 +331,7 @@
         "name": "Balisty (×2)",
         "entries": [
           "KP 15, PW 50, Załoga 3",
-          "Załadowanie balisty wymaga 1 akcji.",
+          "Załadowanie balisty wymaga 1 akcji, wycelowanie 1 akcji, a wystrzelenie 1 akcji.",
           {
             "type": "entries",
             "name": "Bełt",
@@ -350,7 +350,7 @@
             "type": "entries",
             "name": "Kula Armatnia",
             "entries": [
-              "{@atk rw} {@hit 6} do trafienia, zasięg 600/2,400 stóp, jeden cel. {@h}88 ({@damage 16d10}) obrażeń obuchowych."
+              "{@atk rw} {@hit 6} do trafienia, zasięg 600/2400 stóp, jeden cel. {@h}88 ({@damage 16d10}) obrażeń obuchowych."
             ]
           }
         ]
@@ -359,7 +359,7 @@
     "token": "vehicles/tokens/AAG/Bombard.webp",
     "size": "",
     "dimensions": "140 stóp × 30 stóp",
-    "cost": "5,000,000 sz",
+    "cost": "5 000 000 sz",
     "ac": "15",
     "hp": "300",
     "immune": "",
@@ -376,28 +376,28 @@
     "gallery": [
       {
         "path": "vehicles/AAG/Bombard.webp",
-        "credit": "Neda Rogersa"
+        "credit": "Ned Rogers"
       },
       {
         "path": "vehicles/AAG/Bombard Map.webp",
         "title": "Plany pokładu bombowego",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       },
       {
         "path": "vehicles/AAG/Bombard Map Player Version.webp",
         "title": "Wersja bez etykiety",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       }
     ]
   },
   "damselfly-ship": {
-    "name": "Statek-Ważka",
+    "name": "Statek Ważka",
     "weapons": [
       {
         "name": "Balista",
         "entries": [
           "KP 15, PW 50, Załoga 3",
-          "Załadowanie balisty wymaga 1 akcji.",
+          "Załadowanie balisty wymaga 1 akcji, wycelowanie 1 akcji, a wystrzelenie 1 akcji.",
           {
             "type": "entries",
             "name": "Bełt",
@@ -424,7 +424,7 @@
     ],
     "size": "",
     "dimensions": "100 stóp × 20 stóp",
-    "cost": "2,000,000 sz",
+    "cost": "2 000 000 sz",
     "ac": "19",
     "hp": "200",
     "immune": "",
@@ -443,28 +443,28 @@
     "gallery": [
       {
         "path": "vehicles/AAG/Damselfly Ship.webp",
-        "credit": "Kenta Davisa"
+        "credit": "Kent Davis"
       },
       {
         "path": "vehicles/AAG/Damselfly Ship Map.webp",
         "title": "Plany pokładów statków Damselfly",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       },
       {
         "path": "vehicles/AAG/Damselfly Ship Map Player Version.webp",
         "title": "Wersja bez etykiety",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       }
     ]
   },
   "flying-fish-ship": {
-    "name": "Statek Latającej Ryby",
+    "name": "Statek Latająca Ryba",
     "weapons": [
       {
         "name": "Balista",
         "entries": [
           "KP 15, PW 50, Załoga 3",
-          "Załadowanie balisty wymaga 1 akcji.",
+          "Załadowanie balisty wymaga 1 akcji, wycelowanie 1 akcji, a wystrzelenie 1 akcji.",
           {
             "type": "entries",
             "name": "Bełt",
@@ -491,7 +491,7 @@
     ],
     "size": "",
     "dimensions": "120 stóp × 30 stóp",
-    "cost": "2,000,000 sz",
+    "cost": "2 000 000 sz",
     "ac": "15",
     "hp": "250",
     "immune": "",
@@ -510,28 +510,28 @@
     "gallery": [
       {
         "path": "vehicles/AAG/Flying Fish Ship.webp",
-        "credit": "Davida Rene Christensena"
+        "credit": "David Rene Christensen"
       },
       {
         "path": "vehicles/AAG/Flying Fish Ship Map.webp",
         "title": "Plany pokładów statków latających ryb",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       },
       {
         "path": "vehicles/AAG/Flying Fish Ship Map Player Version.webp",
         "title": "Wersja bez etykiety",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       }
     ]
   },
   "hammerhead-ship": {
-    "name": "Statek Głowomłota",
+    "name": "Statek Głowomłot",
     "weapons": [
       {
         "name": "Balista",
         "entries": [
           "KP 15, PW 50, Załoga 3",
-          "Załadowanie balisty wymaga 1 akcji.",
+          "Załadowanie balisty wymaga 1 akcji, wycelowanie 1 akcji, a wystrzelenie 1 akcji.",
           {
             "type": "entries",
             "name": "Bełt",
@@ -571,7 +571,7 @@
     ],
     "size": "",
     "dimensions": "250 stóp × 25 stóp",
-    "cost": "4,000,000 sz",
+    "cost": "4 000 000 sz",
     "ac": "15",
     "hp": "400",
     "immune": "",
@@ -588,17 +588,17 @@
     "gallery": [
       {
         "path": "vehicles/AAG/Hammerhead Ship.webp",
-        "credit": "Ralpha Horsleya"
+        "credit": "Ralph Horsley"
       },
       {
         "path": "vehicles/AAG/Hammerhead Ship Map.webp",
         "title": "Plany pokładów statku Hammerhead",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       },
       {
         "path": "vehicles/AAG/Hammerhead Ship Map Player Version.webp",
         "title": "Wersja bez etykiety",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       }
     ]
   },
@@ -609,7 +609,7 @@
         "name": "Balisty (×4)",
         "entries": [
           "KP 15, PW 50, Załoga 3",
-          "Załadowanie balisty wymaga 1 akcji.",
+          "Załadowanie balisty wymaga 1 akcji, wycelowanie 1 akcji, a wystrzelenie 1 akcji.",
           {
             "type": "entries",
             "name": "Bełt",
@@ -636,7 +636,7 @@
     ],
     "size": "",
     "dimensions": "115 stóp × 25 stóp",
-    "cost": "2,000,000 sz",
+    "cost": "2 000 000 sz",
     "ac": "15",
     "hp": "250",
     "immune": "",
@@ -650,17 +650,17 @@
     "gallery": [
       {
         "path": "vehicles/AAG/Lamprey Ship.webp",
-        "credit": "Kenta Davisa"
+        "credit": "Kent Davis"
       },
       {
         "path": "vehicles/AAG/Lamprey Ship Map.webp",
         "title": "Plany pokładów statków minogów",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       },
       {
         "path": "vehicles/AAG/Lamprey Ship Map Player Version.webp",
         "title": "Wersja bez etykiety",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       }
     ],
     "lore": [
@@ -676,7 +676,7 @@
         "name": "Balista",
         "entries": [
           "KP 15, PW 50, Załoga 3",
-          "Załadowanie balisty wymaga 1 akcji.",
+          "Załadowanie balisty wymaga 1 akcji, wycelowanie 1 akcji, a wystrzelenie 1 akcji.",
           {
             "type": "entries",
             "name": "Bełt",
@@ -689,7 +689,7 @@
     ],
     "size": "",
     "dimensions": "80 stóp × 20 stóp",
-    "cost": "2,500,000 sz",
+    "cost": "2 500 000 sz",
     "ac": "15",
     "hp": "250",
     "immune": "",
@@ -701,7 +701,7 @@
     "capacity": "Załoga 5, ładunek 10 ton",
     "lore": [
       "Na pokładach żywych statków często można znaleźć druidów, łowców i kapłanów oddanych bogom natury, podobnie jak badaczy dzikiej przestrzeni, którzy nie chcą się martwić, że powłoka powietrzna ich statku ulegnie zanieczyszczeniu podczas długiej podróży.",
-      "Główną cechą wyróżniającą ten statek jest w pełni rozwinięty {@creature treant} na pokładzie rufowym. Drzewiec ma prędkość 0, ponieważ jego korzenie są wplecione w pokład; drzewiec i statek są nierozłączne. Jeśli wytrzymałość statku spadnie do 0, drzewiec umiera z powodu szoku. Statek może działać, jeśli drzewiec umrze, ale nie można go zastąpić innym.",
+      "Główną cechą wyróżniającą ten statek jest w pełni rozwinięty {@creature treant||Drzewiec} na pokładzie rufowym. Drzewiec ma prędkość 0, ponieważ jego korzenie są wplecione w pokład; drzewiec i statek są nierozłączne. Jeśli wytrzymałość statku spadnie do 0, drzewiec umiera z powodu szoku. Statek może działać, jeśli drzewiec umrze, ale nie można go zastąpić innym.",
       "Kiedy drzewiec zakończy długi odpoczynek, naprawia kadłub statku, umożliwiając statkowi odzyskanie punktów wytrzymałości {@dice 4d12} i odświeża powłokę powietrzną statku (zamieniając śmiercionośne powietrze w cuchnące powietrze lub cuchnące powietrze w świeże powietrze).",
       "Żywy statek może unosić się na wodzie i przepłynąć po niej, ale nie może bezpiecznie wylądować na ziemi (kil spowodowałby, że przewróciłby się na bok). Jego standardową bronią jest balista montowana na rufie."
     ],
@@ -709,17 +709,17 @@
     "gallery": [
       {
         "path": "vehicles/AAG/Living Ship.webp",
-        "credit": "Alfvena Ato"
+        "credit": "Alfven Ato"
       },
       {
         "path": "vehicles/AAG/Living Ship Map.webp",
         "title": "Plany pokładów żywych statków",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       },
       {
         "path": "vehicles/AAG/Living Ship Map Player Version.webp",
         "title": "Wersja bez etykiety",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       }
     ]
   },
@@ -745,7 +745,7 @@
     "size": "",
     "dimensions": "",
     "speed": "lot 100 stóp [zawis]",
-    "cost": "5,000,000 sz",
+    "cost": "5 000 000 sz",
     "ac": "16",
     "hp": "600",
     "immune": "",
@@ -757,7 +757,7 @@
     "gallery": [
       {
         "path": "vehicles/EFA/Lyrandar Air Cruiser.webp",
-        "credit": "Dave'a Sarabii"
+        "credit": "Dave Sarabia"
       }
     ],
     "pace": "lecieć 10 mil na godzinę",
@@ -777,7 +777,7 @@
             "type": "entries",
             "name": "Harpun",
             "entries": [
-              "{@atkr rw} {@hit 6}, zasięg 50/100 stóp. {@h}5 ({@damage 2d4}) obrażeń kłutych, a cel zostaje zaharpunowany. Dopóki jest zaharpunowany, cel i statek nie mogą oddalić się od siebie o więcej niż 100 stóp, a jeśli cel jest Średnim lub mniejszym stworzeniem, otrzymuje stan {@condition Grappled|XPHB}. Członek załogi obsługujący to stanowisko może uwolnić zaharpunowany cel (bez wymaganej akcji)."
+              "{@atkr rw} {@hit 6}, zasięg 50/100 stóp. {@h}5 ({@damage 2d4}) obrażeń kłutych, a cel zostaje zaharpunowany. Dopóki jest zaharpunowany, cel i statek nie mogą oddalić się od siebie o więcej niż 100 stóp, a jeśli cel jest Średnim lub mniejszym stworzeniem, otrzymuje stan {@condition Grappled|XPHB|Chwycony}. Członek załogi obsługujący to stanowisko może uwolnić zaharpunowany cel (bez wymaganej akcji)."
             ]
           },
           {
@@ -793,7 +793,7 @@
     "size": "",
     "dimensions": "",
     "speed": "lot 70 stóp [zawis]",
-    "cost": "2,000,000 sz",
+    "cost": "2 000 000 sz",
     "ac": "18",
     "hp": "150",
     "immune": "",
@@ -822,7 +822,7 @@
               {
                 "type": "item",
                 "name": "Promień Dezintegracji",
-                "entry": "Jeśli cel jest stworzeniem, musi wykonać udany rzut obronny na Zręczność o {@dc 15} lub otrzymać 18 ({@damage 4d8}) obrażeń od mocy. Jeśli te obrażenia zredukują stworzenie do 0 punktów wytrzymałości, jego ciało zamienia się w stertę drobnego szarego pyłu. Jeśli cel jest Dużym lub mniejszym niemagicznym obiektem lub tworem magicznej siły, ulega dezintegracji bez rzutu obronnego. Jeśli cel jest Ogromnym lub większym obiektem lub tworem magicznej siły, promień ten dezintegruje 10-stopowy sześcian tego obiektu."
+                "entry": "Jeśli cel jest stworzeniem, musi wykonać udany rzut obronny na Zręczność o {@dc 15} lub otrzymać 18 ({@damage 4d8}) obrażeń od mocy. Jeśli te obrażenia zredukują stworzenie do 0 punktów wytrzymałości, jego ciało zamienia się w stertę drobnego szarego pyłu. Jeśli cel jest Dużym lub mniejszym niemagicznym obiektem lub tworem magicznej siły, ulega dezintegracji bez rzutu obronnego. Jeśli cel jest Wielkim lub większym obiektem lub tworem magicznej siły, promień ten dezintegruje 10-stopowy sześcian tego obiektu."
               },
               {
                 "type": "item",
@@ -832,7 +832,7 @@
               {
                 "type": "item",
                 "name": "Promień Paraliżujący",
-                "entry": "Docelowe stworzenie musi wykonać udany rzut obronny na Kondycję o {@dc 15}, w przeciwnym razie otrzymuje stan {@condition paralyzed} na 1 minutę. Cel może powtarzać rzut obronny na koniec każdej swojej tury, kończąc efekt na sobie przy sukcesie."
+                "entry": "Docelowe stworzenie musi wykonać udany rzut obronny na Kondycję o {@dc 15}, w przeciwnym razie otrzymuje stan {@condition paralyzed||Sparaliżowany} na 1 minutę. Cel może powtarzać rzut obronny na koniec każdej swojej tury, kończąc efekt na sobie przy sukcesie."
               }
             ]
           }
@@ -855,7 +855,7 @@
     "gallery": [
       {
         "path": "vehicles/AI/mechanical-beholder.webp",
-        "credit": "Chrisa Waltona"
+        "credit": "Chris Walton"
       }
     ],
     "lore": [
@@ -887,7 +887,7 @@
         "name": "Balisty (×4)",
         "entries": [
           "KP 15, PW 50, Załoga 3",
-          "Załadowanie balisty wymaga 1 akcji.",
+          "Załadowanie balisty wymaga 1 akcji, wycelowanie 1 akcji, a wystrzelenie 1 akcji.",
           {
             "type": "entries",
             "name": "Bełt",
@@ -919,7 +919,7 @@
             "type": "entries",
             "name": "Macki Chwytające",
             "entries": [
-              "{@atk mw} {@hit 8} do trafienia, zasięg 30 stóp, jeden Ogromny lub Kolosalny cel. {@h}22 ({@damage 4d10}) obrażenia obuchowe, a prędkość nautiloida staje się 0, dopóki jego spelljammer nie użyje akcji, by uwolnić cel. Jeśli cel jest stworzeniem, otrzymuje stan {@condition grappled} (ucieczka {@dc 16}). Jeśli cel jest innym statkiem, jego prędkość staje się 0, dopóki nautiloid go nie uwolni lub dopóki cel lub nautiloid nie spadną do 0 punktów wytrzymałości."
+              "{@atk mw} {@hit 8} do trafienia, zasięg 30 stóp, jeden Wielki lub Gigantyczny cel. {@h}22 ({@damage 4d10}) obrażenia obuchowe, a prędkość nautiloida staje się 0, dopóki jego spelljammer nie użyje akcji, by uwolnić cel. Jeśli cel jest stworzeniem, otrzymuje stan {@condition grappled||Chwycony} (ucieczka {@dc 16}). Jeśli cel jest innym statkiem, jego prędkość staje się 0, dopóki nautiloid go nie uwolni lub dopóki cel lub nautiloid nie spadną do 0 punktów wytrzymałości."
             ]
           },
           {
@@ -935,7 +935,7 @@
     "token": "vehicles/tokens/AAG/Nautiloid.webp",
     "size": "",
     "dimensions": "180 stóp × 30 stóp",
-    "cost": "5,000,000 sz",
+    "cost": "5 000 000 sz",
     "ac": "15",
     "hp": "400",
     "immune": "",
@@ -948,22 +948,22 @@
     "gallery": [
       {
         "path": "vehicles/AAG/Nautiloid.webp",
-        "credit": "Kenta Davisa"
+        "credit": "Kent Davis"
       },
       {
         "path": "vehicles/AAG/Nautiloid Map.webp",
         "title": "Plany pokładu Nautiloid",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       },
       {
         "path": "vehicles/AAG/Nautiloid Map Player Version.webp",
         "title": "Wersja bez etykiety",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       }
     ],
     "lore": [
-      "Zbudowane i używane przez {@creature Mind Flayer||łupieżcy umysłów}, nautiloidy są przeznaczone wyłącznie do podróży kosmicznych. Nie potrafią unosić się na wodzie ani bezpiecznie lądować na ziemi.",
-      "W ramach akcji istota dostrojona do {@item spelljamming helm|AAG} nautiloidu i będąca w fizycznym kontakcie ze statkiem, może przetransportować nautiloid wraz ze wszystkimi stworzeniami i obiektami na jego pokładzie na inny plan istnienia, do miejsca docelowego określonego przez zakłócacz zaklęć lub w jego pobliżu (lub do losowego miejsca w samolocie, jeśli nie przewidziano żadnego celu). Ta właściwość jest cechą statku, a nie {@item spelljamming helm|AAG}. Za każdym razem, gdy używana jest ta właściwość, rzuć {@dice d6}. W przypadku 5 - 6 obiekt ładuje się po 1 minucie; w przeciwnym razie nie będzie można go ponownie użyć przez 24 godziny."
+      "Zbudowane i używane przez {@creature Mind Flayer||pożeracze umysłów}, nautiloidy są przeznaczone wyłącznie do podróży kosmicznych. Nie potrafią unosić się na wodzie ani bezpiecznie lądować na ziemi.",
+      "W ramach akcji istota dostrojona do {@item spelljamming helm|AAG|Ster Żeglugi Astralnej} nautiloidu i będąca w fizycznym kontakcie ze statkiem, może przetransportować nautiloid wraz ze wszystkimi stworzeniami i obiektami na jego pokładzie na inny plan istnienia, do miejsca docelowego określonego przez zakłócacz zaklęć lub w jego pobliżu (lub do losowego miejsca w planie, jeśli nie przewidziano żadnego celu). Ta właściwość jest cechą statku, a nie {@item spelljamming helm|AAG|Ster Żeglugi Astralnej}. Za każdym razem, gdy używana jest ta właściwość, rzuć {@dice d6}. W przypadku 5 - 6 obiekt ładuje się po 1 minucie; w przeciwnym razie nie będzie można go ponownie użyć przez 24 godziny."
     ]
   },
   "nightspider": {
@@ -973,7 +973,7 @@
         "name": "Balisty (×4)",
         "entries": [
           "KP 15, PW 50, Załoga 3",
-          "Załadowanie balisty wymaga 1 akcji.",
+          "Załadowanie balisty wymaga 1 akcji, wycelowanie 1 akcji, a wystrzelenie 1 akcji.",
           {
             "type": "entries",
             "name": "Bełt",
@@ -1001,7 +1001,7 @@
     "token": "vehicles/tokens/AAG/Nightspider.webp",
     "size": "",
     "dimensions": "175 stóp × 50 stóp",
-    "cost": "5,000,000 sz",
+    "cost": "5 000 000 sz",
     "ac": "19",
     "hp": "300",
     "immune": "",
@@ -1014,21 +1014,21 @@
     "gallery": [
       {
         "path": "vehicles/AAG/Nightspider.webp",
-        "credit": "Jessiki Nguyen"
+        "credit": "Jessica Nguyen"
       },
       {
         "path": "vehicles/AAG/Nightspider Map.webp",
         "title": "Plany talii Nightspidera",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       },
       {
         "path": "vehicles/AAG/Nightspider Map Player Version.webp",
         "title": "Wersja bez etykiety",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       }
     ],
     "lore": [
-      "Neogi terroryzują Dziką Przestrzeń na statkach własnej konstrukcji, które inni nazywają nocnymi pająkami. Statki te często czekają w zasadzce na inne statki. Po zidentyfikowaniu docelowego statku neogi próbują ukraść jego {@item spelljamming helm|AAG} i schwytać jego załogę.",
+      "Neogi terroryzują Dziką Przestrzeń na statkach własnej konstrukcji, które inni nazywają nocnymi pająkami. Statki te często czekają w zasadzce na inne statki. Po zidentyfikowaniu docelowego statku neogi próbują ukraść jego {@item spelljamming helm|AAG|Ster Żeglugi Astralnej} i schwytać jego załogę.",
       "Załoga nocnego pająka składa się zwykle z dziewiętnastu neogi i do pół tuzina {@creature Umber Hulk||umbrowe kadłuby}, których neogi używają jako oddziałów szturmowych.",
       "Nocne pająki są przeznaczone do samodzielnych podróży kosmicznych i nie mogą unosić się na wodzie ani bezpiecznie lądować na ziemi (ciężar statku złamałby jego wrzecionowate nogi, niszcząc przy tym jego pajęczynowe osprzęt). Standardowe uzbrojenie nocnego pająka obejmuje cztery balisty (dwie skierowane do przodu i dwie skierowane do tyłu) oraz skierowany do przodu mangonel."
     ]
@@ -1067,13 +1067,13 @@
     "token": "vehicles/tokens/MTF/Planar Raider.webp"
   },
   "scorpion-ship": {
-    "name": "Statek Skorpiona",
+    "name": "Statek Skorpion",
     "weapons": [
       {
         "name": "Balista",
         "entries": [
           "KP 15, PW 50, Załoga 3",
-          "Załadowanie balisty wymaga 1 akcji.",
+          "Załadowanie balisty wymaga 1 akcji, wycelowanie 1 akcji, a wystrzelenie 1 akcji.",
           {
             "type": "entries",
             "name": "Bełt",
@@ -1092,7 +1092,7 @@
             "type": "entries",
             "name": "Szczypce",
             "entries": [
-              "{@atk mw} {@hit 3} do trafienia, zasięg 20 stóp, jeden cel. {@h}11 ({@damage 2d10}) obrażeń obuchowych. Jeśli cel jest Ogromnym lub mniejszym stworzeniem, otrzymuje również stan {@condition grappled} (ucieczka {@dc 13}). Dopóki ten chwyt trwa, stworzenie otrzymuje 11 ({@damage 2d10}) obrażeń obuchowych na początku każdej swojej tury."
+              "{@atk mw} {@hit 3} do trafienia, zasięg 20 stóp, jeden cel. {@h}11 ({@damage 2d10}) obrażeń obuchowych. Jeśli cel jest Wielkim lub mniejszym stworzeniem, otrzymuje również stan {@condition grappled||Chwycony} (ucieczka {@dc 13}). Dopóki ten chwyt trwa, stworzenie otrzymuje 11 ({@damage 2d10}) obrażeń obuchowych na początku każdej swojej tury."
             ]
           }
         ]
@@ -1114,7 +1114,7 @@
     ],
     "size": "",
     "dimensions": "75 stóp × 25 stóp",
-    "cost": "2,500,000 sz",
+    "cost": "2 500 000 sz",
     "ac": "19",
     "hp": "250",
     "immune": "",
@@ -1131,28 +1131,28 @@
     "gallery": [
       {
         "path": "vehicles/AAG/Scorpion Ship.webp",
-        "credit": "Davida Rene Christensena"
+        "credit": "David Rene Christensen"
       },
       {
         "path": "vehicles/AAG/Scorpion Ship Map.webp",
         "title": "Plany pokładów statku Skorpion",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       },
       {
         "path": "vehicles/AAG/Scorpion Ship Map Player Version.webp",
         "title": "Wersja bez etykiety",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       }
     ]
   },
   "shrike-ship": {
-    "name": "Statek Dzierzby",
+    "name": "Statek Dzierzba",
     "weapons": [
       {
         "name": "Balisty (×3)",
         "entries": [
           "KP 15, PW 50, Załoga 3",
-          "Załadowanie balisty wymaga 1 akcji.",
+          "Załadowanie balisty wymaga 1 akcji, wycelowanie 1 akcji, a wystrzelenie 1 akcji.",
           {
             "type": "entries",
             "name": "Bełt",
@@ -1178,7 +1178,7 @@
     ],
     "size": "",
     "dimensions": "100 stóp × 20 stóp",
-    "cost": "2,000,000 sz",
+    "cost": "2 000 000 sz",
     "ac": "15",
     "hp": "250",
     "immune": "",
@@ -1196,28 +1196,28 @@
     "gallery": [
       {
         "path": "vehicles/AAG/Shrike Ship.webp",
-        "credit": "Olly'ego Lawsona"
+        "credit": "Olly Lawson"
       },
       {
         "path": "vehicles/AAG/Shrike Ship Map.webp",
         "title": "Plany pokładów statku Shrike",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       },
       {
         "path": "vehicles/AAG/Shrike Ship Map Player Version.webp",
         "title": "Wersja bez etykiety",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       }
     ]
   },
   "space-galleon": {
-    "name": "Kosmiczny Galeon",
+    "name": "Galeon Kosmiczny",
     "weapons": [
       {
         "name": "Balisty (×2)",
         "entries": [
           "KP 15, PW 50, Załoga 3",
-          "Załadowanie balisty wymaga 1 akcji.",
+          "Załadowanie balisty wymaga 1 akcji, wycelowanie 1 akcji, a wystrzelenie 1 akcji.",
           {
             "type": "entries",
             "name": "Bełt",
@@ -1244,7 +1244,7 @@
     ],
     "size": "",
     "dimensions": "130 stóp × 30 stóp",
-    "cost": "3,000,000 sz",
+    "cost": "3 000 000 sz",
     "ac": "15",
     "hp": "400",
     "immune": "",
@@ -1261,28 +1261,28 @@
     "gallery": [
       {
         "path": "vehicles/AAG/Space Galleon.webp",
-        "credit": "Davida Rene Christensena"
+        "credit": "David Rene Christensen"
       },
       {
         "path": "vehicles/AAG/Space Galleon Map.webp",
         "title": "Plany pokładu kosmicznego galeonu",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       },
       {
         "path": "vehicles/AAG/Space Galleon Map Player Version.webp",
         "title": "Wersja bez etykiety",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       }
     ]
   },
   "squid-ship": {
-    "name": "Statek Kałamarnicy",
+    "name": "Statek Kałamarnica",
     "weapons": [
       {
         "name": "Balista (×2)",
         "entries": [
           "KP 15, PW 50, Załoga 3",
-          "Załadowanie balisty wymaga 1 akcji.",
+          "Załadowanie balisty wymaga 1 akcji, wycelowanie 1 akcji, a wystrzelenie 1 akcji.",
           {
             "type": "entries",
             "name": "Bełt",
@@ -1322,7 +1322,7 @@
     ],
     "size": "",
     "dimensions": "250 stóp × 25 stóp",
-    "cost": "2,500,000 sz",
+    "cost": "2 500 000 sz",
     "ac": "15",
     "hp": "300",
     "immune": "",
@@ -1340,17 +1340,17 @@
     "gallery": [
       {
         "path": "vehicles/AAG/Squid Ship.webp",
-        "credit": "Katarzyna Ladon"
+        "credit": "Katerina Ladon"
       },
       {
         "path": "vehicles/AAG/Squid Ship Map.webp",
         "title": "Plany pokładów statków kałamarnic",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       },
       {
         "path": "vehicles/AAG/Squid Ship Map Player Version.webp",
         "title": "Wersja bez etykiety",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       }
     ]
   },
@@ -1361,7 +1361,7 @@
         "name": "Balisty (×2)",
         "entries": [
           "KP 15, PW 50, Załoga 3",
-          "Załadowanie balisty wymaga 1 akcji.",
+          "Załadowanie balisty wymaga 1 akcji, wycelowanie 1 akcji, a wystrzelenie 1 akcji.",
           {
             "type": "entries",
             "name": "Bełt",
@@ -1388,7 +1388,7 @@
     ],
     "size": "",
     "dimensions": "200 stóp × 20 stóp",
-    "cost": "4,000,000 sz",
+    "cost": "4 000 000 sz",
     "ac": "13",
     "hp": "400",
     "immune": "",
@@ -1406,17 +1406,17 @@
     "gallery": [
       {
         "path": "vehicles/AAG/Star Moth.webp",
-        "credit": "Bruce'a Brenneise'a"
+        "credit": "Bruce Brenneise"
       },
       {
         "path": "vehicles/AAG/Star Moth Map.webp",
         "title": "Plany pokładu Star Moth",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       },
       {
         "path": "vehicles/AAG/Star Moth Map Player Version.webp",
         "title": "Wersja bez etykiety",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       }
     ]
   },
@@ -1441,7 +1441,7 @@
     "size": "",
     "dimensions": "",
     "speed": "lot 80 stóp [zawis]",
-    "cost": "4,000,000 sz",
+    "cost": "4 000 000 sz",
     "ac": "16",
     "hp": "350",
     "immune": "",
@@ -1455,7 +1455,7 @@
       {
         "path": "vehicles/EFA/Strider Airship.webp",
         "title": "Mapa sterowca Strider",
-        "credit": "Seana Macdonalda"
+        "credit": "Sean Macdonald"
       },
       {
         "path": "vehicles/EFA/Strider Airship Player Version.webp",
@@ -1468,13 +1468,13 @@
     ]
   },
   "turtle-ship": {
-    "name": "Statek Żółwia",
+    "name": "Statek Żółw",
     "weapons": [
       {
         "name": "Balisty (×3)",
         "entries": [
           "KP 15, PW 50, Załoga 3",
-          "Załadowanie balisty wymaga 1 akcji.",
+          "Załadowanie balisty wymaga 1 akcji, wycelowanie 1 akcji, a wystrzelenie 1 akcji.",
           {
             "type": "entries",
             "name": "Bełt",
@@ -1501,7 +1501,7 @@
     ],
     "size": "",
     "dimensions": "95 stóp × 70 stóp",
-    "cost": "4,000,000 sz",
+    "cost": "4 000 000 sz",
     "ac": "19",
     "hp": "300",
     "immune": "",
@@ -1519,17 +1519,17 @@
     "gallery": [
       {
         "path": "vehicles/AAG/Turtle Ship.webp",
-        "credit": "Alfvena Ato"
+        "credit": "Alfven Ato"
       },
       {
         "path": "vehicles/AAG/Turtle Ship Map.webp",
         "title": "Plany pokładów statków żółwi",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       },
       {
         "path": "vehicles/AAG/Turtle Ship Map Player Version.webp",
         "title": "Wersja bez etykiety",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       }
     ]
   },
@@ -1566,34 +1566,34 @@
     "capacity": "Załoga 10, ładunek 20 ton",
     "lore": [
       "{@creature Beholder||Obserwatorzy} rzeźbi statki tyranów w kamieniu, używając ich promieni dezintegracji i używa tych statków do wędrówek po Planie Astralnym w poszukiwaniu światów do podbicia i rywalizujących ze sobą obserwatorów do zniszczenia. Nie ma dwóch identycznych statków tyranów, ale wszystkie mają jedną lub więcej cech przypominających ich twórców, takich jak bulwiasty kształt i łodygi oczu",
-      "Kulista komora na pokładzie dowodzenia statku działa jak {@item spelljamming helm|AAG}, do którego mogą się dostroić tylko obserwatorzy. Każdy obserwator przebywający w tej komnacie może się do niej dostroić. Zmniejszenie statku tyrana do 0 punktów wytrzymałości nie tylko go niszczy, ale także niszczy {@item spelljamming helm|AAG} statku i działa gałki ocznej.",
+      "Kulista komora na pokładzie dowodzenia statku działa jak {@item spelljamming helm|AAG|Ster Żeglugi Astralnej}, do którego mogą się dostroić tylko obserwatorzy. Każdy obserwator przebywający w tej komnacie może się do niej dostroić. Zmniejszenie statku tyrana do 0 punktów wytrzymałości nie tylko go niszczy, ale także niszczy {@item spelljamming helm|AAG|Ster Żeglugi Astralnej} statku i działa gałki ocznej.",
       "Statek tyranów nie może unosić się na wodzie, ale może bezpiecznie wylądować na ziemi."
     ],
     "gallery": [
       {
         "path": "vehicles/AAG/Tyrant Ship.webp",
-        "credit": "Olly'ego Lawsona"
+        "credit": "Olly Lawson"
       },
       {
         "path": "vehicles/AAG/Tyrant Ship Map.webp",
         "title": "Plany pokładów statku Tyran",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       },
       {
         "path": "vehicles/AAG/Tyrant Ship Map Player Version.webp",
         "title": "Wersja bez etykiety",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       }
     ]
   },
   "wasp-ship": {
-    "name": "Statek Osy",
+    "name": "Statek Osa",
     "weapons": [
       {
         "name": "Balista",
         "entries": [
           "KP 15, PW 50, Załoga 3",
-          "Załadowanie balisty wymaga 1 akcji.",
+          "Załadowanie balisty wymaga 1 akcji, wycelowanie 1 akcji, a wystrzelenie 1 akcji.",
           {
             "type": "entries",
             "name": "Bełt",
@@ -1606,7 +1606,7 @@
     ],
     "size": "",
     "dimensions": "80 stóp × 20 stóp",
-    "cost": "2,000,000 sz",
+    "cost": "2 000 000 sz",
     "ac": "15",
     "hp": "250",
     "immune": "",
@@ -1624,17 +1624,17 @@
     "gallery": [
       {
         "path": "vehicles/AAG/Wasp Ship.webp",
-        "credit": "Olly'ego Lawsona"
+        "credit": "Olly Lawson"
       },
       {
         "path": "vehicles/AAG/Wasp Ship Map.webp",
         "title": "Plany pokładów statków Wasp",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       },
       {
         "path": "vehicles/AAG/Wasp Ship Map Player Version.webp",
         "title": "Wersja bez etykiety",
-        "credit": "Logo Dysona"
+        "credit": "Dyson Logos"
       }
     ]
   },
@@ -1750,7 +1750,7 @@
       {
         "path": "vehicles/GoS/galley-ship.webp",
         "title": "Galera",
-        "credit": "Mike'a Schleya"
+        "credit": "Mike Schley"
       }
     ],
     "lore": [
@@ -1793,7 +1793,7 @@
               {
                 "type": "list",
                 "items": [
-                  "Jeden kapitan ({@creature bandit captain})",
+                  "Jeden kapitan ({@creature bandit captain||Kapitan Bandytów})",
                   "Pięciu innych oficerów: pierwszy oficer, bosman, kwatermistrz, chirurg i kucharz ({@creature scout||zwiadowcy})",
                   "Czterdziestu dwóch marynarzy ({@creature commoner||zwykli ludzie})",
                   "Dwunastu inżynierów oblężniczych ({@creature guard||strażnicy})",
@@ -1911,7 +1911,7 @@
       {
         "path": "vehicles/GoS/smaller-ships.webp",
         "title": "Mniejsze statki",
-        "credit": "Mike'a Schleya"
+        "credit": "Mike Schley"
       }
     ],
     "lore": [
@@ -1945,7 +1945,7 @@
             "type": "entries",
             "name": "Przykładowa załoga łodzi kilowej",
             "entries": [
-              "Do sprawnego działania łodzi kilowej potrzebny jest jeden członek załogi. Jeśli postacie są gośćmi na łodzi kilowej, załoga składa się z jednego kapitana, który posiada statystyki {@creature bandit captain} ze znajomością pojazdów wodnych."
+              "Do sprawnego działania łodzi kilowej potrzebny jest jeden członek załogi. Jeśli postacie są gośćmi na łodzi kilowej, załoga składa się z jednego kapitana, który posiada statystyki {@creature bandit captain||Kapitan Bandytów} ze znajomością pojazdów wodnych."
             ]
           },
           {
@@ -2021,7 +2021,7 @@
       {
         "path": "vehicles/GoS/smaller-ships.webp",
         "title": "Mniejsze statki",
-        "credit": "Mike'a Schleya"
+        "credit": "Mike Schley"
       }
     ],
     "pace": "5 mil na godzinę",
@@ -2165,7 +2165,7 @@
       {
         "path": "vehicles/GoS/sailing-ship.webp",
         "title": "Żaglowiec",
-        "credit": "Mike'a Schleya"
+        "credit": "Mike Schley"
       }
     ],
     "lore": [
@@ -2218,7 +2218,7 @@
               {
                 "type": "list",
                 "items": [
-                  "Jeden kapitan ({@creature bandit captain})",
+                  "Jeden kapitan ({@creature bandit captain||Kapitan Bandytów})",
                   "Czterech innych oficerów: pierwszy oficer, bosman, kwatermistrz i kucharz ({@creature noble||szlachta})",
                   "Dwudziestu pięciu marynarzy ({@creature commoner||zwykli ludzie})"
                 ]
@@ -2298,7 +2298,7 @@
                   {
                     "type": "item",
                     "name": "Balista",
-                    "entry": "Do talii przymocowany jest {@object ballista} (DMG, rozdz. 8). Dziesięć strzał balisty jest ułożonych i zabezpieczonych w pobliżu."
+                    "entry": "Do talii przymocowany jest {@object ballista||Balista} (DMG, rozdz. 8). Dziesięć strzał balisty jest ułożonych i zabezpieczonych w pobliżu."
                   },
                   {
                     "type": "item",
@@ -2544,7 +2544,7 @@
       {
         "path": "vehicles/GoS/warship.webp",
         "title": "Okręt wojenny",
-        "credit": "Mike'a Schleya"
+        "credit": "Mike Schley"
       }
     ],
     "lore": [
@@ -2597,7 +2597,7 @@
               {
                 "type": "list",
                 "items": [
-                  "Jeden kapitan ({@creature bandit captain})",
+                  "Jeden kapitan ({@creature bandit captain||Kapitan Bandytów})",
                   "Czterech innych oficerów: pierwszy oficer, bosman, kwatermistrz i kucharz ({@creature noble||szlachta})",
                   "Dwudziestu pięciu marynarzy ({@creature commoner||zwykli ludzie})"
                 ]
@@ -2608,7 +2608,7 @@
                 "items": [
                   "Czterdziestu żołnierzy ({@creature guard||strażnicy})",
                   "Ośmiu inżynierów oblężniczych ({@creature guard||strażnicy})",
-                  "Jeden {@creature priest} (chirurg okrętowy)"
+                  "Jeden {@creature priest||Duchowny} (chirurg okrętowy)"
                 ]
               }
             ]
@@ -2686,7 +2686,7 @@
                   {
                     "type": "item",
                     "name": "Balista",
-                    "entry": "Do talii przymocowany jest {@object ballista} (DMG, rozdz. 8). Dziesięć strzał balisty jest ułożonych i zabezpieczonych w pobliżu."
+                    "entry": "Do talii przymocowany jest {@object ballista||Balista} (DMG, rozdz. 8). Dziesięć strzał balisty jest ułożonych i zabezpieczonych w pobliżu."
                   },
                   {
                     "type": "item",
@@ -2714,7 +2714,7 @@
                   {
                     "type": "item",
                     "name": "Balista",
-                    "entry": "Na okręcie wojennym do pokładu przymocowany jest {@object ballista} (DMG, rozdz. 8). Dziesięć strzał balisty jest ułożonych i zabezpieczonych w pobliżu."
+                    "entry": "Na okręcie wojennym do pokładu przymocowany jest {@object ballista||Balista} (DMG, rozdz. 8). Dziesięć strzał balisty jest ułożonych i zabezpieczonych w pobliżu."
                   },
                   {
                     "type": "item",
@@ -2755,7 +2755,7 @@
             "type": "entries",
             "name": "11. Bryg",
             "entries": [
-              "Kabina ta przeznaczona jest dla gości i wizytujących ją wysokich rangą urzędników podczas podróży. Ponieważ okręty wojenne często częściej potrzebują zakwaterowania więźniów niż gości, każde łóżko na pokładzie takiego statku ma również zestaw {@item manacles|phb} (patrz rozdział 5 w Podręczniku gracza) przymocowany do ramy."
+              "Kabina ta przeznaczona jest dla gości i wizytujących ją wysokich rangą urzędników podczas podróży. Ponieważ okręty wojenne często częściej potrzebują zakwaterowania więźniów niż gości, każde łóżko na pokładzie takiego statku ma również zestaw {@item manacles|phb|Kajdany} (patrz rozdział 5 w Podręczniku gracza) przymocowany do ramy."
             ]
           },
           {

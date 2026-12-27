@@ -1,3 +1,4 @@
+import { diceText } from '@/features/dice/diceText';
 import { Fragment, type ReactNode, useContext, useId, useState } from 'react';
 import type { Entry, EntryNode, TableCell } from '@/data/compendium/entry';
 import { imageUrl } from '@/data/compendium/images';
@@ -11,7 +12,7 @@ import { StaticReading } from '@/features/ui/staticReading';
 import { useLocale } from '@/i18n/pathUtils';
 import type { Locale } from '@/i18n/locales';
 import { translate } from '@/i18n/useT';
-import { localizePlainText, markupLabel, parseMarkup } from './markup';
+import { localizePlainText, markupLabel, nameEnd, parseMarkup } from './markup';
 import { ReferenceLink } from './ReferenceLink';
 import { bookAnchorName, bookEntryReference } from '@/features/books/readerAnchor';
 import { EntryLanguage } from './entryLanguage';
@@ -187,7 +188,8 @@ function renderNode(
         <li key={key} {...bookEntryAttributes(node)}>
           {node.name && (
             <span className="font-semibold text-ink-50">
-              {parseMarkup(node.name, locale)}.{' '}
+              {parseMarkup(node.name, locale)}
+              {nameEnd(node.name)}{' '}
             </span>
           )}
           {renderListItem(node.entry ?? '', locale)}
@@ -348,7 +350,10 @@ function EntrySection({
         </Heading>
       )}
       {node.entries && (
-        <EntryRenderer entries={node.entries} headingLevel={headingLevel + 1} />
+        <EntryRenderer
+          entries={node.entries}
+          headingLevel={node.name ? headingLevel + 1 : headingLevel}
+        />
       )}
     </div>
   );
@@ -455,6 +460,18 @@ function rowCells(row: TableCell[] | EntryNode): {
   };
 }
 
+function tableRegionLabel(node: EntryNode, locale: Locale): string {
+  const about = node.caption ? [node.caption] : (node.colLabels ?? []);
+  const text = about
+    .map((label) =>
+      diceText(localizePlainText(stripMarkup(label), locale), locale).trim(),
+    )
+    .filter(Boolean)
+    .join(', ');
+  const base = translate(locale, 'common.tableScroll');
+  return text ? `${text}. ${base}` : base;
+}
+
 function RollableTable({ node }: { node: EntryNode }) {
   const roll = useRollStore((s) => s.roll);
   const locale = useLocale();
@@ -477,7 +494,7 @@ function RollableTable({ node }: { node: EntryNode }) {
     <FitTable
       tabIndex={0}
       role="region"
-      aria-label={translate(locale, 'common.tableScroll')}
+      aria-label={tableRegionLabel(node, locale)}
       labelledBy={node.caption ? captionId : undefined}
       before={
         <>
@@ -514,11 +531,11 @@ function RollableTable({ node }: { node: EntryNode }) {
                       type="button"
                       onClick={doRoll}
                       title={translate(locale, 'compendium.detail.rollOnTable', {
-                        dice,
+                        dice: diceText(dice, locale),
                       })}
                       className="cursor-pointer text-arcane-300 underline decoration-dotted underline-offset-2 hover:text-arcane-500"
                     >
-                      {localizePlainText(dice, locale).replace(/^1(?=[dk])/i, '')}
+                      {diceText(dice, locale).replace(/^1(?=[dk])/i, '')}
                     </button>
                   ) : (
                     content

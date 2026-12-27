@@ -1,3 +1,10 @@
+import { NPCS_KEY } from '@/features/npcs/model';
+import { FACTIONS_KEY } from '@/features/factions/model';
+import { TREASURY_KEY } from '@/features/treasury/model';
+import { SHOPS_KEY } from '@/features/shops/model';
+import { CALENDAR_KEY } from '@/features/calendar/model';
+import { SCHEDULE_KEY } from '@/features/schedule/model';
+import { CAMPAIGNS_KEY } from '@/features/campaign/model';
 import { SOUND_EFFECTS_KEY } from '@/features/soundboard/effects/volumeStore';
 import { BACKUP_REMINDER_KEY } from './backupReminder';
 import type { FumbleBackup } from './backupFile';
@@ -8,6 +15,16 @@ import { isSpellbookBackup, SPELLBOOKS_KEY } from '@/features/spellbook/model';
 import { BASTIONS_KEY, readBastionBackup } from '@/features/bastion/model';
 import { readTablesBackup, TABLES_KEY } from '@/features/tables/model';
 import { PLANS_KEY, readPlansBackup } from '@/features/planner/model';
+
+const STORED_FIELDS: Record<string, [keyof BackupSummary, string]> = {
+  [NPCS_KEY]: ['npcs', 'npcs'],
+  [FACTIONS_KEY]: ['factions', 'factions'],
+  [TREASURY_KEY]: ['treasury', 'items'],
+  [SHOPS_KEY]: ['shops', 'shops'],
+  [CALENDAR_KEY]: ['calendar', 'events'],
+  [SCHEDULE_KEY]: ['schedule', 'meetings'],
+  [CAMPAIGNS_KEY]: ['campaigns', 'profiles'],
+};
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -28,6 +45,13 @@ export const SUMMARY_GROUPS = [
   'tables',
   'encounters',
   'encounterDraft',
+  'npcs',
+  'factions',
+  'treasury',
+  'shops',
+  'calendar',
+  'schedule',
+  'campaigns',
   'reading',
   'maps',
   'settings',
@@ -52,6 +76,13 @@ export function summarizeBackup(backup: FumbleBackup): BackupSummary {
     loot: 0,
     encounters: 0,
     encounterDraft: 0,
+    npcs: 0,
+    factions: 0,
+    treasury: 0,
+    shops: 0,
+    calendar: 0,
+    schedule: 0,
+    campaigns: 0,
     reading: 0,
     maps: 0,
     settings: 0,
@@ -111,6 +142,12 @@ export function summarizeBackup(backup: FumbleBackup): BackupSummary {
       summary[group] = Object.keys(items).length;
       if (group === 'sessions')
         summary.contexts = Object.keys(value.state.contexts ?? {}).length;
+    } else if (STORED_FIELDS[key]) {
+      const [name, field] = STORED_FIELDS[key];
+      const value: unknown = JSON.parse(raw);
+      if (!isRecord(value) || !isRecord(value.state))
+        throw new Error('backup-invalid-data');
+      summary[name] = Object.keys(value.state[field] ?? {}).length;
     } else if (key.startsWith('fumble-campaign-map-editor:')) {
       summary.maps += 1;
     } else if (

@@ -70,7 +70,7 @@
                 "Odkąd czterdzieści lat wcześniej jego ojciec został zabity przez kryńskiego wzorca, Sunbreakera Olomona, Buhfal II był świadkiem powolnego wzrostu niezadowolenia wśród goblinoidalnej populacji Urzina, która niestrudzenie pracuje nad realizacją tajnych planów dynastii Kryn. Coraz większa liczba mieszkańców Urzin oczekuje przywództwa od Buhlala i jego doradców, pomimo jawnej władzy dynastii nad tym obszarem.",
                 "Trzy noce temu najbardziej zaufana doradczyni Buhofala, goblińska wiedźma {@creature Bol'bara|EGW}, udała się do podnóża Bluffów Brokenveil na zachodzie, gdzie regularnie zdobywa składniki rytualne. Nigdy nie wróciła.",
                 "Buhfal nie wie, co się z nią stało, ale wie, że w poprzednich tygodniach widywano w okolicy patrole Imperium Dwendali. Patrole wyruszają z placówki znanej jako Fort Venture, która pilnuje urwisk Brokenveil Bluffs.",
-                "Bol'bara, starszy wieśniak pamiętający panowanie pierwszego Buhfala, jest głównym mistrzem wiedzy Urzina i kluczowym sojusznikiem zarówno w toczącej się bitwie z imperium, jak i w nieustającej walce z okrutnym otoczeniem bagien Xhorhasian. Niewiele wiadomo o nieziemskiej patronce Bol'bary, ale wszyscy szanowają jej czarownicze moce.",
+                "Bol'bara, starszy wieśniak pamiętający panowanie pierwszego Buhfala, jest głównym mistrzem wiedzy Urzina i kluczowym sojusznikiem zarówno w toczącej się bitwie z imperium, jak i w nieustającej walce z okrutnym otoczeniem bagien Xhorhasian. Niewiele wiadomo o nieziemskiej patronce Bol'bary, ale wszyscy szanują jej czarownicze moce.",
                 "Bez tajemnej ochrony Bol'bary i politycznej przebiegłości Buhfal obawia się, że jego lud stanie się uległy kaprysom dynastii Kryn, co sprawi, że Urzin stanie się bardziej zauważalnym celem imperialnych represji."
               ]
             },
@@ -120,9 +120,9 @@
               "id": "8ff",
               "entries": [
                 "Niech gracze wyznaczą jednego członka drużyny na nawigatora. Nawigatorem może być BN, taki jak hobgoblin Morgid lub inny przewodnik, a drużyna może zmieniać nawigatora z dnia na dzień.",
-                "Na początku każdego nowego dnia podróży MG dokonuje: test Mądrości ({@skill Survival}) {@dc 15} w imieniu nawigatora. Kontrola ta określa, czy impreza zaginie w ciągu dnia. Zastosuj premię +5 do testu, jeśli grupa ustaliła wolne tempo w ciągu dnia, lub karę -5, jeśli grupa porusza się w szybkim tempie. Na rzece można się zgubić, podążając jej dopływem zamiast główną odnogą.",
-                "Jeśli test się powiedzie, nawigator dokładnie wie, gdzie w ciągu dnia znajduje się impreza na mapie graczy Brokenveil Marsh.",
-                "Jeśli test się nie powiedzie, partia przepada. Każdy heks na mapie jest otoczony sześcioma innymi heksami; ilekroć przegrana drużyna poruszy się o 1 heks, rzuć {@dice d6} aby losowo określić, na który sąsiedni heks wchodzi partia, i nie ujawniać graczom lokalizacji drużyny. Kiedy drużyna jest przegrana, gracze nie mogą wskazać lokalizacji grupy na mapie Brokenveil Marsh. Następnym razem, gdy nawigatorowi uda się wykonać Mądrość ({@skill Survival}) nawigacji, ujawnienie graczom rzeczywistej lokalizacji drużyny.",
+                "Na początku każdego nowego dnia podróży MG dokonuje: test Mądrości ({@skill Survival}) {@dc 15} w imieniu nawigatora. Test ten określa, czy drużyna zaginie w ciągu dnia. Zastosuj premię +5 do testu, jeśli grupa ustaliła wolne tempo w ciągu dnia, lub karę -5, jeśli grupa porusza się w szybkim tempie. Na rzece można się zgubić, podążając jej dopływem zamiast główną odnogą.",
+                "Jeśli test się powiedzie, nawigator dokładnie wie, gdzie w ciągu dnia znajduje się drużyna na mapie graczy Brokenveil Marsh.",
+                "Jeśli test się nie powiedzie, drużyna przepada. Każdy heks na mapie jest otoczony sześcioma innymi heksami; ilekroć przegrana drużyna poruszy się o 1 heks, rzuć {@dice d6} aby losowo określić, na który sąsiedni heks wchodzi drużyna, i nie ujawniać graczom lokalizacji drużyny. Kiedy drużyna jest przegrana, gracze nie mogą wskazać lokalizacji grupy na mapie Brokenveil Marsh. Następnym razem, gdy nawigatorowi uda się wykonać Mądrość ({@skill Survival}) nawigacji, ujawnienie graczom rzeczywistej lokalizacji drużyny.",
                 {
                   "type": "gallery",
                   "images": [
@@ -135,14 +135,14 @@
                       "title": "Mapa 5.11: Bagna Brokenveil",
                       "width": 2550,
                       "height": 1650,
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "grid": {
                         "type": "hexRowsOdd",
                         "size": 98,
                         "offsetX": -5,
                         "offsetY": 23,
                         "distance": 1,
-                        "units": "mile"
+                        "units": "miles"
                       },
                       "mapRegions": [
                         {
@@ -358,7 +358,7 @@
                         "offsetX": -4,
                         "offsetY": 26,
                         "distance": 1,
-                        "units": "mile"
+                        "units": "miles"
                       },
                       "mapParent": {
                         "id": "000"
@@ -390,7 +390,7 @@
             },
             {
               "type": "entries",
-              "name": "Przypadkowe spotkania",
+              "name": "Losowe Spotkania",
               "page": 252,
               "id": "902",
               "entries": [
@@ -418,7 +418,7 @@
                         ],
                         [
                           "2",
-                          "Przechodząc przez zagajnik poczerniałych drzew namorzynowych, bohaterowie wpadają w zasadzkę {@dice 1d4} {@creature Vine Blight||skazy pnączy} które wyłaniają się ze splątanych korzeni drzew. Dowolna postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 13 lub wyższy oznacza zarazę, ale wszystkie inne są {@status surprised}."
+                          "Przechodząc przez zagajnik poczerniałych drzew namorzynowych, bohaterowie wpadają w zasadzkę {@dice 1d4} {@creature Vine Blight||skazy pnączy} które wyłaniają się ze splątanych korzeni drzew. Dowolna postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 13 lub wyższy oznacza skazę, ale wszystkie inne są {@status surprised}."
                         ],
                         [
                           "3",
@@ -591,11 +591,11 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Klatka piersiowa",
+                  "name": "Skrzynia",
                   "page": 255,
                   "id": "910",
                   "entries": [
-                    "Każda postać, która przeszuka wodnisty obszar pierwszego piętra i wykona udany test Mądrości ({@skill Perception}) {@dc 12} odkrywa zamkniętą drewnianą skrzynię do połowy zakopaną pomiędzy oślizgłym błotem bagiennym a zgniłą klapą. Po wyciągnięciu z wody zardzewiały zamek skrzyni można z sukcesem otworzyć test Zręczności {@dc 18} przy użyciu narzędzi złodziei lub skrzynię można otworzyć siłą, jeśli zakończy się sukcesem test Siły {@dc 20}."
+                    "Każda postać, która przeszuka wodnisty obszar pierwszego piętra i wykona udany test Mądrości ({@skill Perception}) {@dc 12} odkrywa zamkniętą drewnianą skrzynię do połowy zakopaną pomiędzy oślizgłym błotem bagiennym a zgniłą klapą. Po wyciągnięciu z wody zardzewiały zamek skrzyni można z sukcesem otworzyć test Zręczności {@dc 18} przy użyciu narzędzi złodziei lub skrzynię można otworzyć siłą, zdając test Siły {@dc 20}."
                   ]
                 },
                 {
@@ -631,7 +631,7 @@
                   "page": 255,
                   "id": "914",
                   "entries": [
-                    "Zarośnięta kolonia grzybów otaczająca małe wzgórze jest szkodliwa. Każda postać, która przejdzie przez bagna w promieniu 40 stóp od wzgórza, musi wykonać udany test Zręczności ({@skill Acrobatics}) {@dc 12}, czy nie dotykasz dużych fioletowych grzybów, które osiągają wysokość od 1 do 3 stóp. Każda postać, która dotknie grzybów, musi wykonać udany rzut obronny na Kondycję {@dc 15} lub zostać {@condition poisoned} dopóki nie zakończą długiego odpoczynku.",
+                    "Zarośnięta kolonia grzybów otaczająca małe wzgórze jest szkodliwa. Każda postać, która przejdzie przez bagna w promieniu 40 stóp od wzgórza, musi wykonać udany test Zręczności ({@skill Acrobatics}) {@dc 12}, czy nie dotykasz dużych fioletowych grzybów, które osiągają wysokość od 1 do 10 stóp. Każda postać, która dotknie grzybów, musi wykonać udany rzut obronny na Kondycję {@dc 15} lub zostać {@condition poisoned} dopóki nie zakończą długiego odpoczynku.",
                     "Postacie poruszające się wyłącznie po oślizgłej ścieżce wijącej się w stronę wylotu jaskini mogą z łatwością ominąć toksyczne muchomory."
                   ]
                 },
@@ -669,7 +669,7 @@
                         "Zniszczony garnitur wielkości krasnoluda {@item Plate Armor|PHB|poczta płytowa} wykonany z ciekawego stopu",
                         "{@item magnifying glass|PHB} ze srebrną ramą i uchwytem",
                         "Miedziany kufel z wyrytym misternym wizerunkiem winorośli (o wartości 25 sz)",
-                        "Słoik do połowy wypełniony szklanymi kulkami plus pięć kulek z klejnotami tygrysiego oka (10 sztuk każda)"
+                        "Słoik do połowy wypełniony szklanymi kulkami plus pięć kulek z klejnotami tygrysiego oka (10 sztuk złota każda)"
                       ]
                     }
                   ]
@@ -696,7 +696,7 @@
                   "page": 256,
                   "id": "91a",
                   "entries": [
-                    "Każdy rzucający zaklęcie, które spędza krótki lub długi odpoczynek, dostrajając się do kamienia rytualnego, może wykonać akcję, aby rzucić zaklęcie {@spell commune} zaklęcie. Raz użytej właściwości kamienia rytualnego nie można użyć ponownie aż do następnej pełni księżyca. Każdy czarownik, który używa rytualnego kamienia do komunikowania się ze swoim nieziemskim patronem, czerpie inspirację i zachowuje się tak, jakby był pod wpływem {@spell guidance} kantrip dla {@dice 1d2 + 1} dni."
+                    "Każdy rzucający zaklęcie, które spędza krótki lub długi odpoczynek, dostrajając się do kamienia rytualnego, może wykonać akcję, aby rzucić zaklęcie {@spell commune} zaklęcie. Raz użytej właściwości kamienia rytualnego nie można użyć ponownie aż do następnej pełni księżyca. Każdy czarownik, który używa rytualnego kamienia do komunikowania się ze swoim nieziemskim patronem, czerpie inspirację i zachowuje się tak, jakby był pod wpływem sztuczki {@spell guidance} przez {@dice 1d2 + 1} dni."
                   ]
                 },
                 {
@@ -706,7 +706,7 @@
                   "id": "91b",
                   "entries": [
                     "Każda postać, która wykona udany test Mądrości ({@skill Perception}) {@dc 16} dokonana w celu oględzin kamienia rytualnego odkrywa, że trzy naturalnie rozluźnione fragmenty kamienia można łatwo usunąć i wymienić. Fragment niesie ze sobą pozory magii kamienia, pozwalając postaci, która go nosi, na rzucenie zaklęcia {@spell augury} zaklęcie. Raz wykorzystanej właściwości fragmentu nie można użyć ponownie aż do następnego zmierzchu.",
-                    "Jeśli fragment zostanie zabrany dalej niż 10 stóp od kamienia rytualnego, jego magia zanika i przestaje działać {@dice 1d3 + 1} dni. Postać próbująca odłupać kawałek rytualnego kamienia oprócz trzech fragmentów, musi wykonać udany rzut obronny na Charyzmę {@dc 20} lub weź 3 ({@dice 1d6}) obrażenia psychiczne."
+                    "Jeśli fragment zostanie zabrany dalej niż 10 stóp od kamienia rytualnego, jego magia zanika i przestaje działać {@dice 1d3 + 1} dni. Postać próbująca odłupać kawałek rytualnego kamienia oprócz trzech fragmentów, musi wykonać udany rzut obronny na Charyzmę {@dc 20} albo otrzymuje 3 ({@dice 1d6}) obrażenia psychiczne."
                   ]
                 }
               ]
@@ -776,7 +776,7 @@
                       "items": [
                         "{@creature Mossback Steward|EGW} ma Inteligencję 12 (+1) i Mądrość 17 (+3). Posiada następujące umiejętności: {@skill Arcana} +5, {@skill Insight} +7, {@skill Nature} +5, {@skill Perception} +7, {@skill Persuasion} +5.",
                         "Rozumie języki wspólne i pierwotne oraz posiada telepatię w zasięgu 120 stóp.",
-                        "Jako akcję może rzucić sztuczkę {@spell friends}, {@spell suggestion} zaklęcie (zapisz {@dc 15}) lub {@spell divination} zaklęcie. Po rzuceniu {@spell suggestion} lub {@spell divination}, nie może rzucić tego zaklęcia ponownie, dopóki nie zakończy krótkiego lub długiego odpoczynku."
+                        "Jako akcję może rzucić sztuczkę {@spell friends}, {@spell suggestion} zaklęcie (rzut obronny {@dc 15}) lub {@spell divination} zaklęcie. Po rzuceniu {@spell suggestion} lub {@spell divination}, nie może rzucić tego zaklęcia ponownie, dopóki nie zakończy krótkiego lub długiego odpoczynku."
                       ]
                     },
                     "{@creature Mossback Steward|EGW} jest świadomy sytuacji dotyczącej {@creature Bol'bara|EGW} i garnizonu Dwendali w Fort Venture. Podczas gdy wielki żółw doskonale rozumie Bol'barę i jej relacje z ludźmi i żółwiami z Urzin, prawdziwe intencje placówki Imperium Dwendali i jego przywódców pozostają tajemnicą.",
@@ -832,14 +832,14 @@
               "id": "927",
               "entries": [
                 "Czas podróży drużyny z Urzin do Fort Venture określa, czy goblin jest czarownikiem {@creature Bol'bara|EGW} nadal jest więźniem imperium lub stał się nieskrępowanym naczyniem opętania i rozerwał fort na kawałki. Po trzech dniach tortur i eksperymentów pastor Pellinost wyzwala pełne opętanie Bol'bary, czyniąc ją wystarczająco potężną, aby zabić inkwizytora i uciec z niewoli.",
-                "Jeśli bohaterowie spędzą minimum trzy dni przemierzając bagna i od razu wejdą do Fort Venture, mogą albo zapobiec drugiej fazie opętania Bol'bary, albo stać się jej świadkami. Z interwencją partii lub bez niej, gdy Bol'bara wejdzie w drugą fazę swego opętania, planuje powrót do Urzina i próbuje zniszczyć wszystko i wszystko, co stanie jej na drodze.",
+                "Jeśli bohaterowie spędzą minimum trzy dni przemierzając bagna i od razu wejdą do Fort Venture, mogą albo zapobiec drugiej fazie opętania Bol'bary, albo stać się jej świadkami. Z interwencją drużyny lub bez niej, gdy Bol'bara wejdzie w drugą fazę swego opętania, planuje powrót do Urzina i próbuje zniszczyć wszystko i wszystko, co stanie jej na drodze.",
                 {
                   "type": "entries",
                   "name": "Punkt bez powrotu",
                   "page": 257,
                   "id": "928",
                   "entries": [
-                    "{@creature Parson Pellinost|EGW|Pastora Pellinosta} metody przesłuchań \"wichrzycieli\" są uważane za brutalne według normalnych imperialnych standardów, ale odległe położenie placówki i strach żołnierzy przed nim działały na jego korzyść. {@creature Bol'bara|EGW} jest szczególnie interesująca dla inkwizytora, który torturował ją na śmierć, a następnie przywrócił ją z powrotem za pomocą boskiej magii uzdrawiającej. Pełne opętanie Bol'bary zostaje wywołane pod koniec trzeciego dnia po tym, jak postacie wyruszyły z Urzin, kiedy Pellinost wykorzystuje {@spell revivify} zaklęj po raz trzeci, aby przywrócić Bol'barę do życia."
+                    "{@creature Parson Pellinost|EGW|Pastora Pellinosta} metody przesłuchań \"wichrzycieli\" są uważane za brutalne według normalnych imperialnych standardów, ale odległe położenie placówki i strach żołnierzy przed nim działały na jego korzyść. {@creature Bol'bara|EGW} jest szczególnie interesująca dla inkwizytora, który torturował ją na śmierć, a następnie przywrócił ją z powrotem za pomocą boskiej magii uzdrawiającej. Pełne demoniczne opętanie Bol'bary następuje pod koniec trzeciego dnia od wyruszenia postaci z Urzin, gdy Pellinost po raz trzeci używa zaklęcia {@spell revivify||ożywienie}, by przywrócić ją do życia."
                   ]
                 },
                 {
@@ -870,7 +870,7 @@
                           "title": "Mapa 5.12: Fort Venture",
                           "width": 2550,
                           "height": 1650,
-                          "imageType": "mapa",
+                          "imageType": "map",
                           "grid": {
                             "type": "square",
                             "size": 58,
@@ -1202,10 +1202,10 @@
                   "type": "insetReadaloud",
                   "id": "92c",
                   "entries": [
-                    "Drewniana palisada otaczająca Fort Venture ma ponad trzy metry wysokości i jest zwieńczona ogromnymi kolcami. Brama pośrodku wschodniej ściany jest otoczona dwiema wieżami strażniczymi i wydaje się być jedyną drogą do wejścia i wyjścia z kompleksu. Ze środka terenu widać attykę kamiennej wieży fortu. Wysoka trawa i sękate jeżyny częściowo zasłaniają wydeptaną ścieżkę wijącą się od bagna do bramy. Rzędy kolczastych barykad otaczają palisadę, dopełniając wygląd dobrze ufortyfikowanej placówki wojskowej."
+                    "Drewniana palisada otaczająca Fort Venture ma ponad dziesięć stóp wysokości i jest zwieńczona ogromnymi kolcami. Brama pośrodku wschodniej ściany jest otoczona dwiema wieżami strażniczymi i wydaje się być jedyną drogą do wejścia i wyjścia z kompleksu. Ze środka terenu widać attykę kamiennej wieży fortu. Wysoka trawa i sękate jeżyny częściowo zasłaniają wydeptaną ścieżkę wijącą się od bagna do bramy. Rzędy kolczastych barykad otaczają palisadę, dopełniając wygląd dobrze ufortyfikowanej placówki wojskowej."
                   ]
                 },
-                "W dowolnym momencie każda wieża strażnicza (w tym dwie wieże graniczące z bramą) jest okupowana przez Dwendalczyka. {@creature guard} wyposażony w kuszę i pochodnię. Strażnicy pracują na ośmiogodzinne zmiany, a w każdej wieży strażniczej podczas zmian zmian jest obecnych dwóch strażników. Postacie próbujące wkraść się do Fort Venture muszą znaleźć sposób na uniknięcie wykrycia przez strażników z wieży strażniczej, których pozycja daje im przewagę nad całą Mądrością ({@skill Perception}), czy zauważa aktywność na terenie wokół lub wewnątrz palisady.",
+                "W dowolnym momencie każda wieża strażnicza (w tym dwie wieże graniczące z bramą) jest okupowana przez Dwendalczyka. {@creature guard} wyposażony w kuszę i pochodnię. Strażnicy pracują na ośmiogodzinne zmiany, a w każdej wieży strażniczej podczas zmian jest obecnych dwóch strażników. Postacie próbujące wkraść się do Fort Venture muszą znaleźć sposób na uniknięcie wykrycia przez strażników z wieży strażniczej, których pozycja daje im przewagę nad całą Mądrością ({@skill Perception}), czy zauważa aktywność na terenie wokół lub wewnątrz palisady.",
                 "Nieznajomi zbliżający się do fortu są witani przez strażników strażniczych i proszeni o przedstawienie się. Przy pierwszych oznakach kłopotów (a strażnicy są skłonni postrzegać wszystko niezwykłe jako \"kłopoty\"), strażnik włącza alarm, którego wołanie słychać w całej fortecy.",
                 {
                   "type": "entries",
@@ -1214,7 +1214,7 @@
                   "id": "92d",
                   "entries": [
                     "W wysokiej trawie na obszarze otaczającym palisadę o szerokości 40 stóp ukrytych jest wiele pułapek na niedźwiedzie. Postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 12 lub wyższy jest w stanie wykryć pułapki i ich uniknąć. Postacie, które nie dostrzegają pułapek, mają {@chance 50} szansa na nadepnięcie na pułapkę na niedźwiedzie i uruchomienie jej za każdym razem, gdy poruszają się po danym obszarze.",
-                    "Atak pułapki na niedźwiedzie jest {@hit 8} do trafienia i zadaje 5 ({@dice 1d10}) obrażenia kłute przy trafieniu. Tego ataku nie można przeprowadzić z korzyścią lub utrudnieniem. Stworzenie trafione pułapką również ma zmniejszoną prędkość do 0 i nie może się poruszać, dopóki nie uwolni się z pułapki. Uwolnienie się wymaga udanego testu Siły {@dc 15} wykonany przez uwięzione stworzenie lub inne stworzenie w promieniu 5 stóp od pułapki. Sukces test Zręczności {@dc 10} przy użyciu narzędzi złodziei unieszkodliwia pułapkę na niedźwiedzie."
+                    "Atak pułapki na niedźwiedzie jest {@hit 8} do trafienia i zadaje 5 ({@dice 1d10}) obrażenia kłute przy trafieniu. Tego ataku nie można przeprowadzić z korzyścią lub utrudnieniem. Stworzenie trafione pułapką również ma zmniejszoną prędkość do 0 i nie może się poruszać, dopóki nie uwolni się z pułapki. Uwolnienie się wymaga udanego testu Siły {@dc 15} wykonany przez uwięzione stworzenie lub inne stworzenie w promieniu 5 stóp od pułapki. Udany test Zręczności {@dc 10} przy użyciu narzędzi złodziei unieszkodliwia pułapkę na niedźwiedzie."
                   ]
                 },
                 {
@@ -1223,7 +1223,7 @@
                   "page": 258,
                   "id": "92e",
                   "entries": [
-                    "Choć wizualnie groźne, te barykady zbudowane ze skrzyżowanych rzędów kolczastych żerdzi stanowią zagrożenie tylko dla Dużych i większych stworzeń. Każdy obszar zawierający kolczastą barykadę to {@quickref difficult terrain||3}. Każde duże lub większe stworzenie, które porusza się przez obszar kolczastych barykad, musi wykonać pomyślny rzut obronny na Zręczność {@dc 14} lub otrzymać 5 ({@dice 1d6 + 2}) obrażeń kłutych."
+                    "Choć wizualnie groźne, te barykady zbudowane ze skrzyżowanych rzędów kolczastych żerdzi stanowią zagrożenie tylko dla Dużych i większych stworzeń. Każdy obszar zawierający kolczastą barykadę to {@quickref difficult terrain||3}. Każde duże lub większe stworzenie, które porusza się przez obszar kolczastych barykad, musi zdać rzut obronny na Zręczność {@dc 14} lub otrzymać 5 ({@dice 1d6 + 2}) obrażeń kłutych."
                   ]
                 },
                 {
@@ -1241,7 +1241,7 @@
                   "page": 258,
                   "id": "930",
                   "entries": [
-                    "Po nieobrobionych kłodach palisady można stosunkowo łatwo się wspiąć, pomimo ryzyka wykrycia. Postać musi odnieść test Siły ({@skill Athletics}) {@dc 12}, czy chcesz wspiąć się po ścianie, a następnie wykonaj tę samą czynność, aby zejść po drugiej stronie, chyba że lina zostanie opuszczona. Na szczycie ściany postać musi wykonać test Zręczności ({@skill Acrobatics}) {@dc 12}, czy bezpiecznie prześlizgujesz się po kolcach palisady. W przypadku nieudanego testu postać otrzymuje 3 ({@dice 1d6}) obrażenia kłute."
+                    "Po nieobrobionych kłodach palisady można stosunkowo łatwo się wspiąć, pomimo ryzyka wykrycia. Postać musi zdać test Siły ({@skill Athletics}) {@dc 12}, czy chcesz wspiąć się po ścianie, a następnie wykonaj tę samą czynność, aby zejść po drugiej stronie, chyba że lina zostanie opuszczona. Na szczycie ściany postać musi wykonać test Zręczności ({@skill Acrobatics}) {@dc 12}, czy bezpiecznie prześlizgujesz się po kolcach palisady. W przypadku nieudanego testu postać otrzymuje 3 ({@dice 1d6}) obrażenia kłute."
                   ]
                 },
                 {
@@ -1257,7 +1257,7 @@
                       "page": 258,
                       "id": "932",
                       "entries": [
-                        "Jeśli {@creature Bol'bara|EGW} został już opętany w wyniku nieudanego egzorcyzmu, strażnicy strażnicy albo nie żyją na swoich stanowiskach, albo zaginęli, uciekli do głównej sali ({@adventure area V5|US|0|V5. Sala Główna}). Okute żelazem drzwi bramy są zachęcająco uchylone."
+                        "Jeśli {@creature Bol'bara|EGW} został już opętany w wyniku nieudanego egzorcyzmu, strażnicy albo nie żyją na swoich stanowiskach, albo zaginęli, uciekli do głównej sali ({@adventure area V5|US|0|V5. Sala Główna}). Okute żelazem drzwi bramy są zachęcająco uchylone."
                       ]
                     }
                   ]
@@ -1422,7 +1422,7 @@
                   "id": "944",
                   "entries": [
                     "Każda postać, która wykona udany test Mądrości ({@skill Perception}) {@dc 15} w tym obszarze, że słychać stłumione krzyki dochodzące zza zamkniętych drzwi po zachodniej stronie pokoju.",
-                    "Dwóch Dwendalijczyków {@creature Guard||strażnicy} zwykle stoją na straży przed drzwiami kaplicy. Dowolna postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 12 lub wyższy oznacza dyskomfort i niepokój w obu przypadkach. Chociaż strażnicy sumiennie pełnią wachtę, działania Pellinosta wprawiły ich w zdenerwowanie, utrudniając rzuty obronne przeciwko byciu {@condition frightened}.",
+                    "Dwóch Dwendalijczyków {@creature Guard||strażnicy} zwykle stoją na straży przed drzwiami kaplicy. Dowolna postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 12 lub wyższy oznacza dyskomfort i niepokój w obu przypadkach. Chociaż strażnicy sumiennie pełnią wachtę, działania Pellinosta wprawiły ich w zdenerwowanie, utrudniając rzuty obronne przeciwko stanowi {@condition frightened}.",
                     "Jeden ze strażników ma przy sobie klucz do drzwi kaplicy, który również można otworzyć pomyślnie test Zręczności {@dc 15} przy użyciu narzędzi złodziei."
                   ]
                 },
@@ -1601,7 +1601,7 @@
                   "page": 262,
                   "id": "957",
                   "entries": [
-                    "Oprócz zestawu kart do gry i kości, których używają dla rozrywki, obaj strażnicy mają sakiewki na monety zawierające odpowiednio 26 i 17 punktów. Oprócz {@i płaszcz myśliwski}, który nosi Alonne Frith (patrz {@book chapter 6|EGW|7|Płaszcz myśliwego}), jeden ze strażników nosi także broń Fritha, {@item +1 Scimitar||bułat o czarnym ostrzu +1}, ale nie jest świadomy jej magicznych właściwości i nie używa tej broni w walce."
+                    "Oprócz zestawu kart do gry i kości, których używają dla rozrywki, obaj strażnicy mają sakiewki na monety zawierające odpowiednio 26 i 17 sm. Oprócz {@i płaszcz myśliwski}, który nosi Alonne Frith (patrz {@book chapter 6|EGW|7|Płaszcz myśliwego}), jeden ze strażników nosi także broń Fritha, {@item +1 Scimitar||sejmitar o czarnym ostrzu +1}, ale nie jest świadomy jej magicznych właściwości i nie używa tej broni w walce."
                   ]
                 },
                 {
@@ -1705,7 +1705,7 @@
           "entries": [
             "Jeśli postacie nie uratują {@creature Bol'bara|EGW} z wcześniejszej niewoli {@creature Parson Pellinost|EGW} kończy przesłuchanie i powoduje jej pełne opętanie, gobliński czarownik zostaje przejęty przez swojego nieziemskiego patrona. Jej charakter staje się chaotycznie zły, a ona zyskuje legendarne działania zapisane w jej bloku statystyk. Po zniszczeniu Pellinost i garnizonu Fort Venture, Bol'bara udaje się na Bagna Brokenveil, zabijając każde stworzenie, które spotka w drodze powrotnej, aby zniszczyć wioskę Urzin.",
             "Aby zapobiec straszliwemu losowi mieszkańców Urzina, bohaterowie muszą wyśledzić Bol'barę przez bagna i przechwycić ją w celu ostatecznej konfrontacji. Możesz wykorzystać miejsce, którego bohaterowie nie odwiedzili w drodze do fortu, jako miejsce kulminacyjnej bitwy lub ponownie wykorzystać już odwiedzone miejsce jako miejsce na śmiertelną zasadzkę. Alternatywnie możesz pozwolić, aby bohaterowie złapali czarownika, gdy dotrze do Urzina, zamieniając wyjątkową wioskę w miejsce śmiertelnej bitwy.",
-            "Zakończenie opętania Bol'bary za jej życia przekracza możliwości postaci. Jeśli jednak podczas konfrontacji drużyny z nią, czarownik spadnie do 0 punktów wytrzymałości, zamiast od razu umrzeć, upadnie {@condition unconscious}. Jeśli w ciągu 3 rund odzyska 1 punkt wytrzymałości, zostanie przywrócona do normalnego stanu. To przywraca jej charakter chaotyczny i powoduje, że traci swoje legendarne działania. Postać, która pomyślnie przejdzie test Inteligencji ({@skill Arcana} lub {@skill Religion}) {@dc 13}, kiedy czarownik upadnie, może wywnioskować ten fakt z obserwacji, jak rozprasza się nienaturalna magia, która ją wypełnia, lub postacie mogą otrzymać tę informację jako proroczy wgląd z {@creature Mossback Steward|EGW} ({@adventure area B8|US|0|B8. Steward z Mossback})."
+            "Zakończenie opętania Bol'bary za jej życia przekracza możliwości postaci. Jeśli jednak podczas konfrontacji drużyny z nią, czarownik spadnie do 0 punktów wytrzymałości, zamiast od razu umrzeć, zyska stan {@condition unconscious}. Jeśli w ciągu 3 rund odzyska 1 punkt wytrzymałości, zostanie przywrócona do normalnego stanu. To przywraca jej charakter chaotyczny i powoduje, że traci swoje legendarne działania. Postać, która pomyślnie przejdzie test Inteligencji ({@skill Arcana} lub {@skill Religion}) {@dc 13}, kiedy czarownik upadnie, może wywnioskować ten fakt z obserwacji, jak rozprasza się nienaturalna magia, która ją wypełnia, lub postacie mogą otrzymać tę informację jako proroczy wgląd z {@creature Mossback Steward|EGW} ({@adventure area B8|US|0|B8. Steward z Mossback})."
           ]
         },
         {
@@ -1800,7 +1800,7 @@
             "Odkąd czterdzieści lat wcześniej jego ojciec został zabity przez kryńskiego wzorca, Sunbreakera Olomona, Buhfal II był świadkiem powolnego wzrostu niezadowolenia wśród goblinoidalnej populacji Urzina, która niestrudzenie pracuje nad realizacją tajnych planów dynastii Kryn. Coraz większa liczba mieszkańców Urzin oczekuje przywództwa od Buhlala i jego doradców, pomimo jawnej władzy dynastii nad tym obszarem.",
             "Trzy noce temu najbardziej zaufana doradczyni Buhofala, goblińska wiedźma {@creature Bol'bara|EGW}, udała się do podnóża Bluffów Brokenveil na zachodzie, gdzie regularnie zdobywa składniki rytualne. Nigdy nie wróciła.",
             "Buhfal nie wie, co się z nią stało, ale wie, że w poprzednich tygodniach widywano w okolicy patrole Imperium Dwendali. Patrole wyruszają z placówki znanej jako Fort Venture, która pilnuje urwisk Brokenveil Bluffs.",
-            "Bol'bara, starszy wieśniak pamiętający panowanie pierwszego Buhfala, jest głównym mistrzem wiedzy Urzina i kluczowym sojusznikiem zarówno w toczącej się bitwie z imperium, jak i w nieustającej walce z okrutnym otoczeniem bagien Xhorhasian. Niewiele wiadomo o nieziemskiej patronce Bol'bary, ale wszyscy szanowają jej czarownicze moce.",
+            "Bol'bara, starszy wieśniak pamiętający panowanie pierwszego Buhfala, jest głównym mistrzem wiedzy Urzina i kluczowym sojusznikiem zarówno w toczącej się bitwie z imperium, jak i w nieustającej walce z okrutnym otoczeniem bagien Xhorhasian. Niewiele wiadomo o nieziemskiej patronce Bol'bary, ale wszyscy szanują jej czarownicze moce.",
             "Bez tajemnej ochrony Bol'bary i politycznej przebiegłości Buhfal obawia się, że jego lud stanie się uległy kaprysom dynastii Kryn, co sprawi, że Urzin stanie się bardziej zauważalnym celem imperialnych represji."
           ]
         },
@@ -1878,9 +1878,9 @@
           "id": "8ff",
           "entries": [
             "Niech gracze wyznaczą jednego członka drużyny na nawigatora. Nawigatorem może być BN, taki jak hobgoblin Morgid lub inny przewodnik, a drużyna może zmieniać nawigatora z dnia na dzień.",
-            "Na początku każdego nowego dnia podróży MG dokonuje: test Mądrości ({@skill Survival}) {@dc 15} w imieniu nawigatora. Kontrola ta określa, czy impreza zaginie w ciągu dnia. Zastosuj premię +5 do testu, jeśli grupa ustaliła wolne tempo w ciągu dnia, lub karę -5, jeśli grupa porusza się w szybkim tempie. Na rzece można się zgubić, podążając jej dopływem zamiast główną odnogą.",
-            "Jeśli test się powiedzie, nawigator dokładnie wie, gdzie w ciągu dnia znajduje się impreza na mapie graczy Brokenveil Marsh.",
-            "Jeśli test się nie powiedzie, partia przepada. Każdy heks na mapie jest otoczony sześcioma innymi heksami; ilekroć przegrana drużyna poruszy się o 1 heks, rzuć {@dice d6} aby losowo określić, na który sąsiedni heks wchodzi partia, i nie ujawniać graczom lokalizacji drużyny. Kiedy drużyna jest przegrana, gracze nie mogą wskazać lokalizacji grupy na mapie Brokenveil Marsh. Następnym razem, gdy nawigatorowi uda się wykonać Mądrość ({@skill Survival}) nawigacji, ujawnienie graczom rzeczywistej lokalizacji drużyny.",
+            "Na początku każdego nowego dnia podróży MG dokonuje: test Mądrości ({@skill Survival}) {@dc 15} w imieniu nawigatora. Test ten określa, czy drużyna zaginie w ciągu dnia. Zastosuj premię +5 do testu, jeśli grupa ustaliła wolne tempo w ciągu dnia, lub karę -5, jeśli grupa porusza się w szybkim tempie. Na rzece można się zgubić, podążając jej dopływem zamiast główną odnogą.",
+            "Jeśli test się powiedzie, nawigator dokładnie wie, gdzie w ciągu dnia znajduje się drużyna na mapie graczy Brokenveil Marsh.",
+            "Jeśli test się nie powiedzie, drużyna przepada. Każdy heks na mapie jest otoczony sześcioma innymi heksami; ilekroć przegrana drużyna poruszy się o 1 heks, rzuć {@dice d6} aby losowo określić, na który sąsiedni heks wchodzi drużyna, i nie ujawniać graczom lokalizacji drużyny. Kiedy drużyna jest przegrana, gracze nie mogą wskazać lokalizacji grupy na mapie Brokenveil Marsh. Następnym razem, gdy nawigatorowi uda się wykonać Mądrość ({@skill Survival}) nawigacji, ujawnienie graczom rzeczywistej lokalizacji drużyny.",
             {
               "type": "gallery",
               "images": [
@@ -1893,14 +1893,14 @@
                   "title": "Mapa 5.11: Bagna Brokenveil",
                   "width": 2550,
                   "height": 1650,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "hexRowsOdd",
                     "size": 98,
                     "offsetX": -5,
                     "offsetY": 23,
                     "distance": 1,
-                    "units": "mile"
+                    "units": "miles"
                   },
                   "mapRegions": [
                     {
@@ -2116,7 +2116,7 @@
                     "offsetX": -4,
                     "offsetY": 26,
                     "distance": 1,
-                    "units": "mile"
+                    "units": "miles"
                   },
                   "mapParent": {
                     "id": "000"
@@ -2148,7 +2148,7 @@
         },
         {
           "type": "entries",
-          "name": "Przypadkowe spotkania",
+          "name": "Losowe Spotkania",
           "page": 252,
           "id": "902",
           "entries": [
@@ -2176,7 +2176,7 @@
                     ],
                     [
                       "2",
-                      "Przechodząc przez zagajnik poczerniałych drzew namorzynowych, bohaterowie wpadają w zasadzkę {@dice 1d4} {@creature Vine Blight||skazy pnączy} które wyłaniają się ze splątanych korzeni drzew. Dowolna postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 13 lub wyższy oznacza zarazę, ale wszystkie inne są {@status surprised}."
+                      "Przechodząc przez zagajnik poczerniałych drzew namorzynowych, bohaterowie wpadają w zasadzkę {@dice 1d4} {@creature Vine Blight||skazy pnączy} które wyłaniają się ze splątanych korzeni drzew. Dowolna postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 13 lub wyższy oznacza skazę, ale wszystkie inne są {@status surprised}."
                     ],
                     [
                       "3",
@@ -2349,11 +2349,11 @@
             },
             {
               "type": "entries",
-              "name": "Klatka piersiowa",
+              "name": "Skrzynia",
               "page": 255,
               "id": "910",
               "entries": [
-                "Każda postać, która przeszuka wodnisty obszar pierwszego piętra i wykona udany test Mądrości ({@skill Perception}) {@dc 12} odkrywa zamkniętą drewnianą skrzynię do połowy zakopaną pomiędzy oślizgłym błotem bagiennym a zgniłą klapą. Po wyciągnięciu z wody zardzewiały zamek skrzyni można z sukcesem otworzyć test Zręczności {@dc 18} przy użyciu narzędzi złodziei lub skrzynię można otworzyć siłą, jeśli zakończy się sukcesem test Siły {@dc 20}."
+                "Każda postać, która przeszuka wodnisty obszar pierwszego piętra i wykona udany test Mądrości ({@skill Perception}) {@dc 12} odkrywa zamkniętą drewnianą skrzynię do połowy zakopaną pomiędzy oślizgłym błotem bagiennym a zgniłą klapą. Po wyciągnięciu z wody zardzewiały zamek skrzyni można z sukcesem otworzyć test Zręczności {@dc 18} przy użyciu narzędzi złodziei lub skrzynię można otworzyć siłą, zdając test Siły {@dc 20}."
               ]
             },
             {
@@ -2389,7 +2389,7 @@
               "page": 255,
               "id": "914",
               "entries": [
-                "Zarośnięta kolonia grzybów otaczająca małe wzgórze jest szkodliwa. Każda postać, która przejdzie przez bagna w promieniu 40 stóp od wzgórza, musi wykonać udany test Zręczności ({@skill Acrobatics}) {@dc 12}, czy nie dotykasz dużych fioletowych grzybów, które osiągają wysokość od 1 do 3 stóp. Każda postać, która dotknie grzybów, musi wykonać udany rzut obronny na Kondycję {@dc 15} lub zostać {@condition poisoned} dopóki nie zakończą długiego odpoczynku.",
+                "Zarośnięta kolonia grzybów otaczająca małe wzgórze jest szkodliwa. Każda postać, która przejdzie przez bagna w promieniu 40 stóp od wzgórza, musi wykonać udany test Zręczności ({@skill Acrobatics}) {@dc 12}, czy nie dotykasz dużych fioletowych grzybów, które osiągają wysokość od 1 do 10 stóp. Każda postać, która dotknie grzybów, musi wykonać udany rzut obronny na Kondycję {@dc 15} lub zostać {@condition poisoned} dopóki nie zakończą długiego odpoczynku.",
                 "Postacie poruszające się wyłącznie po oślizgłej ścieżce wijącej się w stronę wylotu jaskini mogą z łatwością ominąć toksyczne muchomory."
               ]
             },
@@ -2427,7 +2427,7 @@
                     "Zniszczony garnitur wielkości krasnoluda {@item Plate Armor|PHB|poczta płytowa} wykonany z ciekawego stopu",
                     "{@item magnifying glass|PHB} ze srebrną ramą i uchwytem",
                     "Miedziany kufel z wyrytym misternym wizerunkiem winorośli (o wartości 25 sz)",
-                    "Słoik do połowy wypełniony szklanymi kulkami plus pięć kulek z klejnotami tygrysiego oka (10 sztuk każda)"
+                    "Słoik do połowy wypełniony szklanymi kulkami plus pięć kulek z klejnotami tygrysiego oka (10 sztuk złota każda)"
                   ]
                 }
               ]
@@ -2454,7 +2454,7 @@
               "page": 256,
               "id": "91a",
               "entries": [
-                "Każdy rzucający zaklęcie, które spędza krótki lub długi odpoczynek, dostrajając się do kamienia rytualnego, może wykonać akcję, aby rzucić zaklęcie {@spell commune} zaklęcie. Raz użytej właściwości kamienia rytualnego nie można użyć ponownie aż do następnej pełni księżyca. Każdy czarownik, który używa rytualnego kamienia do komunikowania się ze swoim nieziemskim patronem, czerpie inspirację i zachowuje się tak, jakby był pod wpływem {@spell guidance} kantrip dla {@dice 1d2 + 1} dni."
+                "Każdy rzucający zaklęcie, które spędza krótki lub długi odpoczynek, dostrajając się do kamienia rytualnego, może wykonać akcję, aby rzucić zaklęcie {@spell commune} zaklęcie. Raz użytej właściwości kamienia rytualnego nie można użyć ponownie aż do następnej pełni księżyca. Każdy czarownik, który używa rytualnego kamienia do komunikowania się ze swoim nieziemskim patronem, czerpie inspirację i zachowuje się tak, jakby był pod wpływem sztuczki {@spell guidance} przez {@dice 1d2 + 1} dni."
               ]
             },
             {
@@ -2464,7 +2464,7 @@
               "id": "91b",
               "entries": [
                 "Każda postać, która wykona udany test Mądrości ({@skill Perception}) {@dc 16} dokonana w celu oględzin kamienia rytualnego odkrywa, że trzy naturalnie rozluźnione fragmenty kamienia można łatwo usunąć i wymienić. Fragment niesie ze sobą pozory magii kamienia, pozwalając postaci, która go nosi, na rzucenie zaklęcia {@spell augury} zaklęcie. Raz wykorzystanej właściwości fragmentu nie można użyć ponownie aż do następnego zmierzchu.",
-                "Jeśli fragment zostanie zabrany dalej niż 10 stóp od kamienia rytualnego, jego magia zanika i przestaje działać {@dice 1d3 + 1} dni. Postać próbująca odłupać kawałek rytualnego kamienia oprócz trzech fragmentów, musi wykonać udany rzut obronny na Charyzmę {@dc 20} lub weź 3 ({@dice 1d6}) obrażenia psychiczne."
+                "Jeśli fragment zostanie zabrany dalej niż 10 stóp od kamienia rytualnego, jego magia zanika i przestaje działać {@dice 1d3 + 1} dni. Postać próbująca odłupać kawałek rytualnego kamienia oprócz trzech fragmentów, musi wykonać udany rzut obronny na Charyzmę {@dc 20} albo otrzymuje 3 ({@dice 1d6}) obrażenia psychiczne."
               ]
             }
           ]
@@ -2534,7 +2534,7 @@
                   "items": [
                     "{@creature Mossback Steward|EGW} ma Inteligencję 12 (+1) i Mądrość 17 (+3). Posiada następujące umiejętności: {@skill Arcana} +5, {@skill Insight} +7, {@skill Nature} +5, {@skill Perception} +7, {@skill Persuasion} +5.",
                     "Rozumie języki wspólne i pierwotne oraz posiada telepatię w zasięgu 120 stóp.",
-                    "Jako akcję może rzucić sztuczkę {@spell friends}, {@spell suggestion} zaklęcie (zapisz {@dc 15}) lub {@spell divination} zaklęcie. Po rzuceniu {@spell suggestion} lub {@spell divination}, nie może rzucić tego zaklęcia ponownie, dopóki nie zakończy krótkiego lub długiego odpoczynku."
+                    "Jako akcję może rzucić sztuczkę {@spell friends}, {@spell suggestion} zaklęcie (rzut obronny {@dc 15}) lub {@spell divination} zaklęcie. Po rzuceniu {@spell suggestion} lub {@spell divination}, nie może rzucić tego zaklęcia ponownie, dopóki nie zakończy krótkiego lub długiego odpoczynku."
                   ]
                 },
                 "{@creature Mossback Steward|EGW} jest świadomy sytuacji dotyczącej {@creature Bol'bara|EGW} i garnizonu Dwendali w Fort Venture. Podczas gdy wielki żółw doskonale rozumie Bol'barę i jej relacje z ludźmi i żółwiami z Urzin, prawdziwe intencje placówki Imperium Dwendali i jego przywódców pozostają tajemnicą.",
@@ -2582,9 +2582,9 @@
       "id": "8ff",
       "entries": [
         "Niech gracze wyznaczą jednego członka drużyny na nawigatora. Nawigatorem może być BN, taki jak hobgoblin Morgid lub inny przewodnik, a drużyna może zmieniać nawigatora z dnia na dzień.",
-        "Na początku każdego nowego dnia podróży MG dokonuje: test Mądrości ({@skill Survival}) {@dc 15} w imieniu nawigatora. Kontrola ta określa, czy impreza zaginie w ciągu dnia. Zastosuj premię +5 do testu, jeśli grupa ustaliła wolne tempo w ciągu dnia, lub karę -5, jeśli grupa porusza się w szybkim tempie. Na rzece można się zgubić, podążając jej dopływem zamiast główną odnogą.",
-        "Jeśli test się powiedzie, nawigator dokładnie wie, gdzie w ciągu dnia znajduje się impreza na mapie graczy Brokenveil Marsh.",
-        "Jeśli test się nie powiedzie, partia przepada. Każdy heks na mapie jest otoczony sześcioma innymi heksami; ilekroć przegrana drużyna poruszy się o 1 heks, rzuć {@dice d6} aby losowo określić, na który sąsiedni heks wchodzi partia, i nie ujawniać graczom lokalizacji drużyny. Kiedy drużyna jest przegrana, gracze nie mogą wskazać lokalizacji grupy na mapie Brokenveil Marsh. Następnym razem, gdy nawigatorowi uda się wykonać Mądrość ({@skill Survival}) nawigacji, ujawnienie graczom rzeczywistej lokalizacji drużyny.",
+        "Na początku każdego nowego dnia podróży MG dokonuje: test Mądrości ({@skill Survival}) {@dc 15} w imieniu nawigatora. Test ten określa, czy drużyna zaginie w ciągu dnia. Zastosuj premię +5 do testu, jeśli grupa ustaliła wolne tempo w ciągu dnia, lub karę -5, jeśli grupa porusza się w szybkim tempie. Na rzece można się zgubić, podążając jej dopływem zamiast główną odnogą.",
+        "Jeśli test się powiedzie, nawigator dokładnie wie, gdzie w ciągu dnia znajduje się drużyna na mapie graczy Brokenveil Marsh.",
+        "Jeśli test się nie powiedzie, drużyna przepada. Każdy heks na mapie jest otoczony sześcioma innymi heksami; ilekroć przegrana drużyna poruszy się o 1 heks, rzuć {@dice d6} aby losowo określić, na który sąsiedni heks wchodzi drużyna, i nie ujawniać graczom lokalizacji drużyny. Kiedy drużyna jest przegrana, gracze nie mogą wskazać lokalizacji grupy na mapie Brokenveil Marsh. Następnym razem, gdy nawigatorowi uda się wykonać Mądrość ({@skill Survival}) nawigacji, ujawnienie graczom rzeczywistej lokalizacji drużyny.",
         {
           "type": "gallery",
           "images": [
@@ -2597,14 +2597,14 @@
               "title": "Mapa 5.11: Bagna Brokenveil",
               "width": 2550,
               "height": 1650,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "hexRowsOdd",
                 "size": 98,
                 "offsetX": -5,
                 "offsetY": 23,
                 "distance": 1,
-                "units": "mile"
+                "units": "miles"
               },
               "mapRegions": [
                 {
@@ -2820,7 +2820,7 @@
                 "offsetX": -4,
                 "offsetY": 26,
                 "distance": 1,
-                "units": "mile"
+                "units": "miles"
               },
               "mapParent": {
                 "id": "000"
@@ -2852,7 +2852,7 @@
     },
     "0:902": {
       "type": "entries",
-      "name": "Przypadkowe spotkania",
+      "name": "Losowe Spotkania",
       "page": 252,
       "id": "902",
       "entries": [
@@ -2880,7 +2880,7 @@
                 ],
                 [
                   "2",
-                  "Przechodząc przez zagajnik poczerniałych drzew namorzynowych, bohaterowie wpadają w zasadzkę {@dice 1d4} {@creature Vine Blight||skazy pnączy} które wyłaniają się ze splątanych korzeni drzew. Dowolna postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 13 lub wyższy oznacza zarazę, ale wszystkie inne są {@status surprised}."
+                  "Przechodząc przez zagajnik poczerniałych drzew namorzynowych, bohaterowie wpadają w zasadzkę {@dice 1d4} {@creature Vine Blight||skazy pnączy} które wyłaniają się ze splątanych korzeni drzew. Dowolna postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 13 lub wyższy oznacza skazę, ale wszystkie inne są {@status surprised}."
                 ],
                 [
                   "3",
@@ -2951,7 +2951,7 @@
             ],
             [
               "2",
-              "Przechodząc przez zagajnik poczerniałych drzew namorzynowych, bohaterowie wpadają w zasadzkę {@dice 1d4} {@creature Vine Blight||skazy pnączy} które wyłaniają się ze splątanych korzeni drzew. Dowolna postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 13 lub wyższy oznacza zarazę, ale wszystkie inne są {@status surprised}."
+              "Przechodząc przez zagajnik poczerniałych drzew namorzynowych, bohaterowie wpadają w zasadzkę {@dice 1d4} {@creature Vine Blight||skazy pnączy} które wyłaniają się ze splątanych korzeni drzew. Dowolna postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 13 lub wyższy oznacza skazę, ale wszystkie inne są {@status surprised}."
             ],
             [
               "3",
@@ -3141,11 +3141,11 @@
         },
         {
           "type": "entries",
-          "name": "Klatka piersiowa",
+          "name": "Skrzynia",
           "page": 255,
           "id": "910",
           "entries": [
-            "Każda postać, która przeszuka wodnisty obszar pierwszego piętra i wykona udany test Mądrości ({@skill Perception}) {@dc 12} odkrywa zamkniętą drewnianą skrzynię do połowy zakopaną pomiędzy oślizgłym błotem bagiennym a zgniłą klapą. Po wyciągnięciu z wody zardzewiały zamek skrzyni można z sukcesem otworzyć test Zręczności {@dc 18} przy użyciu narzędzi złodziei lub skrzynię można otworzyć siłą, jeśli zakończy się sukcesem test Siły {@dc 20}."
+            "Każda postać, która przeszuka wodnisty obszar pierwszego piętra i wykona udany test Mądrości ({@skill Perception}) {@dc 12} odkrywa zamkniętą drewnianą skrzynię do połowy zakopaną pomiędzy oślizgłym błotem bagiennym a zgniłą klapą. Po wyciągnięciu z wody zardzewiały zamek skrzyni można z sukcesem otworzyć test Zręczności {@dc 18} przy użyciu narzędzi złodziei lub skrzynię można otworzyć siłą, zdając test Siły {@dc 20}."
           ]
         },
         {
@@ -3189,11 +3189,11 @@
     },
     "0:910": {
       "type": "entries",
-      "name": "Klatka piersiowa",
+      "name": "Skrzynia",
       "page": 255,
       "id": "910",
       "entries": [
-        "Każda postać, która przeszuka wodnisty obszar pierwszego piętra i wykona udany test Mądrości ({@skill Perception}) {@dc 12} odkrywa zamkniętą drewnianą skrzynię do połowy zakopaną pomiędzy oślizgłym błotem bagiennym a zgniłą klapą. Po wyciągnięciu z wody zardzewiały zamek skrzyni można z sukcesem otworzyć test Zręczności {@dc 18} przy użyciu narzędzi złodziei lub skrzynię można otworzyć siłą, jeśli zakończy się sukcesem test Siły {@dc 20}."
+        "Każda postać, która przeszuka wodnisty obszar pierwszego piętra i wykona udany test Mądrości ({@skill Perception}) {@dc 12} odkrywa zamkniętą drewnianą skrzynię do połowy zakopaną pomiędzy oślizgłym błotem bagiennym a zgniłą klapą. Po wyciągnięciu z wody zardzewiały zamek skrzyni można z sukcesem otworzyć test Zręczności {@dc 18} przy użyciu narzędzi złodziei lub skrzynię można otworzyć siłą, zdając test Siły {@dc 20}."
       ]
     },
     "0:911": {
@@ -3227,7 +3227,7 @@
           "page": 255,
           "id": "914",
           "entries": [
-            "Zarośnięta kolonia grzybów otaczająca małe wzgórze jest szkodliwa. Każda postać, która przejdzie przez bagna w promieniu 40 stóp od wzgórza, musi wykonać udany test Zręczności ({@skill Acrobatics}) {@dc 12}, czy nie dotykasz dużych fioletowych grzybów, które osiągają wysokość od 1 do 3 stóp. Każda postać, która dotknie grzybów, musi wykonać udany rzut obronny na Kondycję {@dc 15} lub zostać {@condition poisoned} dopóki nie zakończą długiego odpoczynku.",
+            "Zarośnięta kolonia grzybów otaczająca małe wzgórze jest szkodliwa. Każda postać, która przejdzie przez bagna w promieniu 40 stóp od wzgórza, musi wykonać udany test Zręczności ({@skill Acrobatics}) {@dc 12}, czy nie dotykasz dużych fioletowych grzybów, które osiągają wysokość od 1 do 10 stóp. Każda postać, która dotknie grzybów, musi wykonać udany rzut obronny na Kondycję {@dc 15} lub zostać {@condition poisoned} dopóki nie zakończą długiego odpoczynku.",
             "Postacie poruszające się wyłącznie po oślizgłej ścieżce wijącej się w stronę wylotu jaskini mogą z łatwością ominąć toksyczne muchomory."
           ]
         },
@@ -3265,7 +3265,7 @@
                 "Zniszczony garnitur wielkości krasnoluda {@item Plate Armor|PHB|poczta płytowa} wykonany z ciekawego stopu",
                 "{@item magnifying glass|PHB} ze srebrną ramą i uchwytem",
                 "Miedziany kufel z wyrytym misternym wizerunkiem winorośli (o wartości 25 sz)",
-                "Słoik do połowy wypełniony szklanymi kulkami plus pięć kulek z klejnotami tygrysiego oka (10 sztuk każda)"
+                "Słoik do połowy wypełniony szklanymi kulkami plus pięć kulek z klejnotami tygrysiego oka (10 sztuk złota każda)"
               ]
             }
           ]
@@ -3278,7 +3278,7 @@
       "page": 255,
       "id": "914",
       "entries": [
-        "Zarośnięta kolonia grzybów otaczająca małe wzgórze jest szkodliwa. Każda postać, która przejdzie przez bagna w promieniu 40 stóp od wzgórza, musi wykonać udany test Zręczności ({@skill Acrobatics}) {@dc 12}, czy nie dotykasz dużych fioletowych grzybów, które osiągają wysokość od 1 do 3 stóp. Każda postać, która dotknie grzybów, musi wykonać udany rzut obronny na Kondycję {@dc 15} lub zostać {@condition poisoned} dopóki nie zakończą długiego odpoczynku.",
+        "Zarośnięta kolonia grzybów otaczająca małe wzgórze jest szkodliwa. Każda postać, która przejdzie przez bagna w promieniu 40 stóp od wzgórza, musi wykonać udany test Zręczności ({@skill Acrobatics}) {@dc 12}, czy nie dotykasz dużych fioletowych grzybów, które osiągają wysokość od 1 do 10 stóp. Każda postać, która dotknie grzybów, musi wykonać udany rzut obronny na Kondycję {@dc 15} lub zostać {@condition poisoned} dopóki nie zakończą długiego odpoczynku.",
         "Postacie poruszające się wyłącznie po oślizgłej ścieżce wijącej się w stronę wylotu jaskini mogą z łatwością ominąć toksyczne muchomory."
       ]
     },
@@ -3316,7 +3316,7 @@
             "Zniszczony garnitur wielkości krasnoluda {@item Plate Armor|PHB|poczta płytowa} wykonany z ciekawego stopu",
             "{@item magnifying glass|PHB} ze srebrną ramą i uchwytem",
             "Miedziany kufel z wyrytym misternym wizerunkiem winorośli (o wartości 25 sz)",
-            "Słoik do połowy wypełniony szklanymi kulkami plus pięć kulek z klejnotami tygrysiego oka (10 sztuk każda)"
+            "Słoik do połowy wypełniony szklanymi kulkami plus pięć kulek z klejnotami tygrysiego oka (10 sztuk złota każda)"
           ]
         }
       ]
@@ -3341,7 +3341,7 @@
           "page": 256,
           "id": "91a",
           "entries": [
-            "Każdy rzucający zaklęcie, które spędza krótki lub długi odpoczynek, dostrajając się do kamienia rytualnego, może wykonać akcję, aby rzucić zaklęcie {@spell commune} zaklęcie. Raz użytej właściwości kamienia rytualnego nie można użyć ponownie aż do następnej pełni księżyca. Każdy czarownik, który używa rytualnego kamienia do komunikowania się ze swoim nieziemskim patronem, czerpie inspirację i zachowuje się tak, jakby był pod wpływem {@spell guidance} kantrip dla {@dice 1d2 + 1} dni."
+            "Każdy rzucający zaklęcie, które spędza krótki lub długi odpoczynek, dostrajając się do kamienia rytualnego, może wykonać akcję, aby rzucić zaklęcie {@spell commune} zaklęcie. Raz użytej właściwości kamienia rytualnego nie można użyć ponownie aż do następnej pełni księżyca. Każdy czarownik, który używa rytualnego kamienia do komunikowania się ze swoim nieziemskim patronem, czerpie inspirację i zachowuje się tak, jakby był pod wpływem sztuczki {@spell guidance} przez {@dice 1d2 + 1} dni."
           ]
         },
         {
@@ -3351,7 +3351,7 @@
           "id": "91b",
           "entries": [
             "Każda postać, która wykona udany test Mądrości ({@skill Perception}) {@dc 16} dokonana w celu oględzin kamienia rytualnego odkrywa, że trzy naturalnie rozluźnione fragmenty kamienia można łatwo usunąć i wymienić. Fragment niesie ze sobą pozory magii kamienia, pozwalając postaci, która go nosi, na rzucenie zaklęcia {@spell augury} zaklęcie. Raz wykorzystanej właściwości fragmentu nie można użyć ponownie aż do następnego zmierzchu.",
-            "Jeśli fragment zostanie zabrany dalej niż 10 stóp od kamienia rytualnego, jego magia zanika i przestaje działać {@dice 1d3 + 1} dni. Postać próbująca odłupać kawałek rytualnego kamienia oprócz trzech fragmentów, musi wykonać udany rzut obronny na Charyzmę {@dc 20} lub weź 3 ({@dice 1d6}) obrażenia psychiczne."
+            "Jeśli fragment zostanie zabrany dalej niż 10 stóp od kamienia rytualnego, jego magia zanika i przestaje działać {@dice 1d3 + 1} dni. Postać próbująca odłupać kawałek rytualnego kamienia oprócz trzech fragmentów, musi wykonać udany rzut obronny na Charyzmę {@dc 20} albo otrzymuje 3 ({@dice 1d6}) obrażenia psychiczne."
           ]
         }
       ]
@@ -3362,7 +3362,7 @@
       "page": 256,
       "id": "91a",
       "entries": [
-        "Każdy rzucający zaklęcie, które spędza krótki lub długi odpoczynek, dostrajając się do kamienia rytualnego, może wykonać akcję, aby rzucić zaklęcie {@spell commune} zaklęcie. Raz użytej właściwości kamienia rytualnego nie można użyć ponownie aż do następnej pełni księżyca. Każdy czarownik, który używa rytualnego kamienia do komunikowania się ze swoim nieziemskim patronem, czerpie inspirację i zachowuje się tak, jakby był pod wpływem {@spell guidance} kantrip dla {@dice 1d2 + 1} dni."
+        "Każdy rzucający zaklęcie, które spędza krótki lub długi odpoczynek, dostrajając się do kamienia rytualnego, może wykonać akcję, aby rzucić zaklęcie {@spell commune} zaklęcie. Raz użytej właściwości kamienia rytualnego nie można użyć ponownie aż do następnej pełni księżyca. Każdy czarownik, który używa rytualnego kamienia do komunikowania się ze swoim nieziemskim patronem, czerpie inspirację i zachowuje się tak, jakby był pod wpływem sztuczki {@spell guidance} przez {@dice 1d2 + 1} dni."
       ]
     },
     "0:91b": {
@@ -3372,7 +3372,7 @@
       "id": "91b",
       "entries": [
         "Każda postać, która wykona udany test Mądrości ({@skill Perception}) {@dc 16} dokonana w celu oględzin kamienia rytualnego odkrywa, że trzy naturalnie rozluźnione fragmenty kamienia można łatwo usunąć i wymienić. Fragment niesie ze sobą pozory magii kamienia, pozwalając postaci, która go nosi, na rzucenie zaklęcia {@spell augury} zaklęcie. Raz wykorzystanej właściwości fragmentu nie można użyć ponownie aż do następnego zmierzchu.",
-        "Jeśli fragment zostanie zabrany dalej niż 10 stóp od kamienia rytualnego, jego magia zanika i przestaje działać {@dice 1d3 + 1} dni. Postać próbująca odłupać kawałek rytualnego kamienia oprócz trzech fragmentów, musi wykonać udany rzut obronny na Charyzmę {@dc 20} lub weź 3 ({@dice 1d6}) obrażenia psychiczne."
+        "Jeśli fragment zostanie zabrany dalej niż 10 stóp od kamienia rytualnego, jego magia zanika i przestaje działać {@dice 1d3 + 1} dni. Postać próbująca odłupać kawałek rytualnego kamienia oprócz trzech fragmentów, musi wykonać udany rzut obronny na Charyzmę {@dc 20} albo otrzymuje 3 ({@dice 1d6}) obrażenia psychiczne."
       ]
     },
     "0:91c": {
@@ -3459,7 +3459,7 @@
               "items": [
                 "{@creature Mossback Steward|EGW} ma Inteligencję 12 (+1) i Mądrość 17 (+3). Posiada następujące umiejętności: {@skill Arcana} +5, {@skill Insight} +7, {@skill Nature} +5, {@skill Perception} +7, {@skill Persuasion} +5.",
                 "Rozumie języki wspólne i pierwotne oraz posiada telepatię w zasięgu 120 stóp.",
-                "Jako akcję może rzucić sztuczkę {@spell friends}, {@spell suggestion} zaklęcie (zapisz {@dc 15}) lub {@spell divination} zaklęcie. Po rzuceniu {@spell suggestion} lub {@spell divination}, nie może rzucić tego zaklęcia ponownie, dopóki nie zakończy krótkiego lub długiego odpoczynku."
+                "Jako akcję może rzucić sztuczkę {@spell friends}, {@spell suggestion} zaklęcie (rzut obronny {@dc 15}) lub {@spell divination} zaklęcie. Po rzuceniu {@spell suggestion} lub {@spell divination}, nie może rzucić tego zaklęcia ponownie, dopóki nie zakończy krótkiego lub długiego odpoczynku."
               ]
             },
             "{@creature Mossback Steward|EGW} jest świadomy sytuacji dotyczącej {@creature Bol'bara|EGW} i garnizonu Dwendali w Fort Venture. Podczas gdy wielki żółw doskonale rozumie Bol'barę i jej relacje z ludźmi i żółwiami z Urzin, prawdziwe intencje placówki Imperium Dwendali i jego przywódców pozostają tajemnicą.",
@@ -3480,7 +3480,7 @@
           "items": [
             "{@creature Mossback Steward|EGW} ma Inteligencję 12 (+1) i Mądrość 17 (+3). Posiada następujące umiejętności: {@skill Arcana} +5, {@skill Insight} +7, {@skill Nature} +5, {@skill Perception} +7, {@skill Persuasion} +5.",
             "Rozumie języki wspólne i pierwotne oraz posiada telepatię w zasięgu 120 stóp.",
-            "Jako akcję może rzucić sztuczkę {@spell friends}, {@spell suggestion} zaklęcie (zapisz {@dc 15}) lub {@spell divination} zaklęcie. Po rzuceniu {@spell suggestion} lub {@spell divination}, nie może rzucić tego zaklęcia ponownie, dopóki nie zakończy krótkiego lub długiego odpoczynku."
+            "Jako akcję może rzucić sztuczkę {@spell friends}, {@spell suggestion} zaklęcie (rzut obronny {@dc 15}) lub {@spell divination} zaklęcie. Po rzuceniu {@spell suggestion} lub {@spell divination}, nie może rzucić tego zaklęcia ponownie, dopóki nie zakończy krótkiego lub długiego odpoczynku."
           ]
         },
         "{@creature Mossback Steward|EGW} jest świadomy sytuacji dotyczącej {@creature Bol'bara|EGW} i garnizonu Dwendali w Fort Venture. Podczas gdy wielki żółw doskonale rozumie Bol'barę i jej relacje z ludźmi i żółwiami z Urzin, prawdziwe intencje placówki Imperium Dwendali i jego przywódców pozostają tajemnicą.",
@@ -3532,14 +3532,14 @@
           "id": "927",
           "entries": [
             "Czas podróży drużyny z Urzin do Fort Venture określa, czy goblin jest czarownikiem {@creature Bol'bara|EGW} nadal jest więźniem imperium lub stał się nieskrępowanym naczyniem opętania i rozerwał fort na kawałki. Po trzech dniach tortur i eksperymentów pastor Pellinost wyzwala pełne opętanie Bol'bary, czyniąc ją wystarczająco potężną, aby zabić inkwizytora i uciec z niewoli.",
-            "Jeśli bohaterowie spędzą minimum trzy dni przemierzając bagna i od razu wejdą do Fort Venture, mogą albo zapobiec drugiej fazie opętania Bol'bary, albo stać się jej świadkami. Z interwencją partii lub bez niej, gdy Bol'bara wejdzie w drugą fazę swego opętania, planuje powrót do Urzina i próbuje zniszczyć wszystko i wszystko, co stanie jej na drodze.",
+            "Jeśli bohaterowie spędzą minimum trzy dni przemierzając bagna i od razu wejdą do Fort Venture, mogą albo zapobiec drugiej fazie opętania Bol'bary, albo stać się jej świadkami. Z interwencją drużyny lub bez niej, gdy Bol'bara wejdzie w drugą fazę swego opętania, planuje powrót do Urzina i próbuje zniszczyć wszystko i wszystko, co stanie jej na drodze.",
             {
               "type": "entries",
               "name": "Punkt bez powrotu",
               "page": 257,
               "id": "928",
               "entries": [
-                "{@creature Parson Pellinost|EGW|Pastora Pellinosta} metody przesłuchań \"wichrzycieli\" są uważane za brutalne według normalnych imperialnych standardów, ale odległe położenie placówki i strach żołnierzy przed nim działały na jego korzyść. {@creature Bol'bara|EGW} jest szczególnie interesująca dla inkwizytora, który torturował ją na śmierć, a następnie przywrócił ją z powrotem za pomocą boskiej magii uzdrawiającej. Pełne opętanie Bol'bary zostaje wywołane pod koniec trzeciego dnia po tym, jak postacie wyruszyły z Urzin, kiedy Pellinost wykorzystuje {@spell revivify} zaklęj po raz trzeci, aby przywrócić Bol'barę do życia."
+                "{@creature Parson Pellinost|EGW|Pastora Pellinosta} metody przesłuchań \"wichrzycieli\" są uważane za brutalne według normalnych imperialnych standardów, ale odległe położenie placówki i strach żołnierzy przed nim działały na jego korzyść. {@creature Bol'bara|EGW} jest szczególnie interesująca dla inkwizytora, który torturował ją na śmierć, a następnie przywrócił ją z powrotem za pomocą boskiej magii uzdrawiającej. Pełne demoniczne opętanie Bol'bary następuje pod koniec trzeciego dnia od wyruszenia postaci z Urzin, gdy Pellinost po raz trzeci używa zaklęcia {@spell revivify||ożywienie}, by przywrócić ją do życia."
               ]
             },
             {
@@ -3570,7 +3570,7 @@
                       "title": "Mapa 5.12: Fort Venture",
                       "width": 2550,
                       "height": 1650,
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "grid": {
                         "type": "square",
                         "size": 58,
@@ -3902,10 +3902,10 @@
               "type": "insetReadaloud",
               "id": "92c",
               "entries": [
-                "Drewniana palisada otaczająca Fort Venture ma ponad trzy metry wysokości i jest zwieńczona ogromnymi kolcami. Brama pośrodku wschodniej ściany jest otoczona dwiema wieżami strażniczymi i wydaje się być jedyną drogą do wejścia i wyjścia z kompleksu. Ze środka terenu widać attykę kamiennej wieży fortu. Wysoka trawa i sękate jeżyny częściowo zasłaniają wydeptaną ścieżkę wijącą się od bagna do bramy. Rzędy kolczastych barykad otaczają palisadę, dopełniając wygląd dobrze ufortyfikowanej placówki wojskowej."
+                "Drewniana palisada otaczająca Fort Venture ma ponad dziesięć stóp wysokości i jest zwieńczona ogromnymi kolcami. Brama pośrodku wschodniej ściany jest otoczona dwiema wieżami strażniczymi i wydaje się być jedyną drogą do wejścia i wyjścia z kompleksu. Ze środka terenu widać attykę kamiennej wieży fortu. Wysoka trawa i sękate jeżyny częściowo zasłaniają wydeptaną ścieżkę wijącą się od bagna do bramy. Rzędy kolczastych barykad otaczają palisadę, dopełniając wygląd dobrze ufortyfikowanej placówki wojskowej."
               ]
             },
-            "W dowolnym momencie każda wieża strażnicza (w tym dwie wieże graniczące z bramą) jest okupowana przez Dwendalczyka. {@creature guard} wyposażony w kuszę i pochodnię. Strażnicy pracują na ośmiogodzinne zmiany, a w każdej wieży strażniczej podczas zmian zmian jest obecnych dwóch strażników. Postacie próbujące wkraść się do Fort Venture muszą znaleźć sposób na uniknięcie wykrycia przez strażników z wieży strażniczej, których pozycja daje im przewagę nad całą Mądrością ({@skill Perception}), czy zauważa aktywność na terenie wokół lub wewnątrz palisady.",
+            "W dowolnym momencie każda wieża strażnicza (w tym dwie wieże graniczące z bramą) jest okupowana przez Dwendalczyka. {@creature guard} wyposażony w kuszę i pochodnię. Strażnicy pracują na ośmiogodzinne zmiany, a w każdej wieży strażniczej podczas zmian jest obecnych dwóch strażników. Postacie próbujące wkraść się do Fort Venture muszą znaleźć sposób na uniknięcie wykrycia przez strażników z wieży strażniczej, których pozycja daje im przewagę nad całą Mądrością ({@skill Perception}), czy zauważa aktywność na terenie wokół lub wewnątrz palisady.",
             "Nieznajomi zbliżający się do fortu są witani przez strażników strażniczych i proszeni o przedstawienie się. Przy pierwszych oznakach kłopotów (a strażnicy są skłonni postrzegać wszystko niezwykłe jako \"kłopoty\"), strażnik włącza alarm, którego wołanie słychać w całej fortecy.",
             {
               "type": "entries",
@@ -3914,7 +3914,7 @@
               "id": "92d",
               "entries": [
                 "W wysokiej trawie na obszarze otaczającym palisadę o szerokości 40 stóp ukrytych jest wiele pułapek na niedźwiedzie. Postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 12 lub wyższy jest w stanie wykryć pułapki i ich uniknąć. Postacie, które nie dostrzegają pułapek, mają {@chance 50} szansa na nadepnięcie na pułapkę na niedźwiedzie i uruchomienie jej za każdym razem, gdy poruszają się po danym obszarze.",
-                "Atak pułapki na niedźwiedzie jest {@hit 8} do trafienia i zadaje 5 ({@dice 1d10}) obrażenia kłute przy trafieniu. Tego ataku nie można przeprowadzić z korzyścią lub utrudnieniem. Stworzenie trafione pułapką również ma zmniejszoną prędkość do 0 i nie może się poruszać, dopóki nie uwolni się z pułapki. Uwolnienie się wymaga udanego testu Siły {@dc 15} wykonany przez uwięzione stworzenie lub inne stworzenie w promieniu 5 stóp od pułapki. Sukces test Zręczności {@dc 10} przy użyciu narzędzi złodziei unieszkodliwia pułapkę na niedźwiedzie."
+                "Atak pułapki na niedźwiedzie jest {@hit 8} do trafienia i zadaje 5 ({@dice 1d10}) obrażenia kłute przy trafieniu. Tego ataku nie można przeprowadzić z korzyścią lub utrudnieniem. Stworzenie trafione pułapką również ma zmniejszoną prędkość do 0 i nie może się poruszać, dopóki nie uwolni się z pułapki. Uwolnienie się wymaga udanego testu Siły {@dc 15} wykonany przez uwięzione stworzenie lub inne stworzenie w promieniu 5 stóp od pułapki. Udany test Zręczności {@dc 10} przy użyciu narzędzi złodziei unieszkodliwia pułapkę na niedźwiedzie."
               ]
             },
             {
@@ -3923,7 +3923,7 @@
               "page": 258,
               "id": "92e",
               "entries": [
-                "Choć wizualnie groźne, te barykady zbudowane ze skrzyżowanych rzędów kolczastych żerdzi stanowią zagrożenie tylko dla Dużych i większych stworzeń. Każdy obszar zawierający kolczastą barykadę to {@quickref difficult terrain||3}. Każde duże lub większe stworzenie, które porusza się przez obszar kolczastych barykad, musi wykonać pomyślny rzut obronny na Zręczność {@dc 14} lub otrzymać 5 ({@dice 1d6 + 2}) obrażeń kłutych."
+                "Choć wizualnie groźne, te barykady zbudowane ze skrzyżowanych rzędów kolczastych żerdzi stanowią zagrożenie tylko dla Dużych i większych stworzeń. Każdy obszar zawierający kolczastą barykadę to {@quickref difficult terrain||3}. Każde duże lub większe stworzenie, które porusza się przez obszar kolczastych barykad, musi zdać rzut obronny na Zręczność {@dc 14} lub otrzymać 5 ({@dice 1d6 + 2}) obrażeń kłutych."
               ]
             },
             {
@@ -3941,7 +3941,7 @@
               "page": 258,
               "id": "930",
               "entries": [
-                "Po nieobrobionych kłodach palisady można stosunkowo łatwo się wspiąć, pomimo ryzyka wykrycia. Postać musi odnieść test Siły ({@skill Athletics}) {@dc 12}, czy chcesz wspiąć się po ścianie, a następnie wykonaj tę samą czynność, aby zejść po drugiej stronie, chyba że lina zostanie opuszczona. Na szczycie ściany postać musi wykonać test Zręczności ({@skill Acrobatics}) {@dc 12}, czy bezpiecznie prześlizgujesz się po kolcach palisady. W przypadku nieudanego testu postać otrzymuje 3 ({@dice 1d6}) obrażenia kłute."
+                "Po nieobrobionych kłodach palisady można stosunkowo łatwo się wspiąć, pomimo ryzyka wykrycia. Postać musi zdać test Siły ({@skill Athletics}) {@dc 12}, czy chcesz wspiąć się po ścianie, a następnie wykonaj tę samą czynność, aby zejść po drugiej stronie, chyba że lina zostanie opuszczona. Na szczycie ściany postać musi wykonać test Zręczności ({@skill Acrobatics}) {@dc 12}, czy bezpiecznie prześlizgujesz się po kolcach palisady. W przypadku nieudanego testu postać otrzymuje 3 ({@dice 1d6}) obrażenia kłute."
               ]
             },
             {
@@ -3957,7 +3957,7 @@
                   "page": 258,
                   "id": "932",
                   "entries": [
-                    "Jeśli {@creature Bol'bara|EGW} został już opętany w wyniku nieudanego egzorcyzmu, strażnicy strażnicy albo nie żyją na swoich stanowiskach, albo zaginęli, uciekli do głównej sali ({@adventure area V5|US|0|V5. Sala Główna}). Okute żelazem drzwi bramy są zachęcająco uchylone."
+                    "Jeśli {@creature Bol'bara|EGW} został już opętany w wyniku nieudanego egzorcyzmu, strażnicy albo nie żyją na swoich stanowiskach, albo zaginęli, uciekli do głównej sali ({@adventure area V5|US|0|V5. Sala Główna}). Okute żelazem drzwi bramy są zachęcająco uchylone."
                   ]
                 }
               ]
@@ -4122,7 +4122,7 @@
               "id": "944",
               "entries": [
                 "Każda postać, która wykona udany test Mądrości ({@skill Perception}) {@dc 15} w tym obszarze, że słychać stłumione krzyki dochodzące zza zamkniętych drzwi po zachodniej stronie pokoju.",
-                "Dwóch Dwendalijczyków {@creature Guard||strażnicy} zwykle stoją na straży przed drzwiami kaplicy. Dowolna postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 12 lub wyższy oznacza dyskomfort i niepokój w obu przypadkach. Chociaż strażnicy sumiennie pełnią wachtę, działania Pellinosta wprawiły ich w zdenerwowanie, utrudniając rzuty obronne przeciwko byciu {@condition frightened}.",
+                "Dwóch Dwendalijczyków {@creature Guard||strażnicy} zwykle stoją na straży przed drzwiami kaplicy. Dowolna postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 12 lub wyższy oznacza dyskomfort i niepokój w obu przypadkach. Chociaż strażnicy sumiennie pełnią wachtę, działania Pellinosta wprawiły ich w zdenerwowanie, utrudniając rzuty obronne przeciwko stanowi {@condition frightened}.",
                 "Jeden ze strażników ma przy sobie klucz do drzwi kaplicy, który również można otworzyć pomyślnie test Zręczności {@dc 15} przy użyciu narzędzi złodziei."
               ]
             },
@@ -4164,14 +4164,14 @@
       "id": "927",
       "entries": [
         "Czas podróży drużyny z Urzin do Fort Venture określa, czy goblin jest czarownikiem {@creature Bol'bara|EGW} nadal jest więźniem imperium lub stał się nieskrępowanym naczyniem opętania i rozerwał fort na kawałki. Po trzech dniach tortur i eksperymentów pastor Pellinost wyzwala pełne opętanie Bol'bary, czyniąc ją wystarczająco potężną, aby zabić inkwizytora i uciec z niewoli.",
-        "Jeśli bohaterowie spędzą minimum trzy dni przemierzając bagna i od razu wejdą do Fort Venture, mogą albo zapobiec drugiej fazie opętania Bol'bary, albo stać się jej świadkami. Z interwencją partii lub bez niej, gdy Bol'bara wejdzie w drugą fazę swego opętania, planuje powrót do Urzina i próbuje zniszczyć wszystko i wszystko, co stanie jej na drodze.",
+        "Jeśli bohaterowie spędzą minimum trzy dni przemierzając bagna i od razu wejdą do Fort Venture, mogą albo zapobiec drugiej fazie opętania Bol'bary, albo stać się jej świadkami. Z interwencją drużyny lub bez niej, gdy Bol'bara wejdzie w drugą fazę swego opętania, planuje powrót do Urzina i próbuje zniszczyć wszystko i wszystko, co stanie jej na drodze.",
         {
           "type": "entries",
           "name": "Punkt bez powrotu",
           "page": 257,
           "id": "928",
           "entries": [
-            "{@creature Parson Pellinost|EGW|Pastora Pellinosta} metody przesłuchań \"wichrzycieli\" są uważane za brutalne według normalnych imperialnych standardów, ale odległe położenie placówki i strach żołnierzy przed nim działały na jego korzyść. {@creature Bol'bara|EGW} jest szczególnie interesująca dla inkwizytora, który torturował ją na śmierć, a następnie przywrócił ją z powrotem za pomocą boskiej magii uzdrawiającej. Pełne opętanie Bol'bary zostaje wywołane pod koniec trzeciego dnia po tym, jak postacie wyruszyły z Urzin, kiedy Pellinost wykorzystuje {@spell revivify} zaklęj po raz trzeci, aby przywrócić Bol'barę do życia."
+            "{@creature Parson Pellinost|EGW|Pastora Pellinosta} metody przesłuchań \"wichrzycieli\" są uważane za brutalne według normalnych imperialnych standardów, ale odległe położenie placówki i strach żołnierzy przed nim działały na jego korzyść. {@creature Bol'bara|EGW} jest szczególnie interesująca dla inkwizytora, który torturował ją na śmierć, a następnie przywrócił ją z powrotem za pomocą boskiej magii uzdrawiającej. Pełne demoniczne opętanie Bol'bary następuje pod koniec trzeciego dnia od wyruszenia postaci z Urzin, gdy Pellinost po raz trzeci używa zaklęcia {@spell revivify||ożywienie}, by przywrócić ją do życia."
           ]
         },
         {
@@ -4202,7 +4202,7 @@
                   "title": "Mapa 5.12: Fort Venture",
                   "width": 2550,
                   "height": 1650,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 58,
@@ -4529,7 +4529,7 @@
       "page": 257,
       "id": "928",
       "entries": [
-        "{@creature Parson Pellinost|EGW|Pastora Pellinosta} metody przesłuchań \"wichrzycieli\" są uważane za brutalne według normalnych imperialnych standardów, ale odległe położenie placówki i strach żołnierzy przed nim działały na jego korzyść. {@creature Bol'bara|EGW} jest szczególnie interesująca dla inkwizytora, który torturował ją na śmierć, a następnie przywrócił ją z powrotem za pomocą boskiej magii uzdrawiającej. Pełne opętanie Bol'bary zostaje wywołane pod koniec trzeciego dnia po tym, jak postacie wyruszyły z Urzin, kiedy Pellinost wykorzystuje {@spell revivify} zaklęj po raz trzeci, aby przywrócić Bol'barę do życia."
+        "{@creature Parson Pellinost|EGW|Pastora Pellinosta} metody przesłuchań \"wichrzycieli\" są uważane za brutalne według normalnych imperialnych standardów, ale odległe położenie placówki i strach żołnierzy przed nim działały na jego korzyść. {@creature Bol'bara|EGW} jest szczególnie interesująca dla inkwizytora, który torturował ją na śmierć, a następnie przywrócił ją z powrotem za pomocą boskiej magii uzdrawiającej. Pełne demoniczne opętanie Bol'bary następuje pod koniec trzeciego dnia od wyruszenia postaci z Urzin, gdy Pellinost po raz trzeci używa zaklęcia {@spell revivify||ożywienie}, by przywrócić ją do życia."
       ]
     },
     "0:929": {
@@ -4560,7 +4560,7 @@
               "title": "Mapa 5.12: Fort Venture",
               "width": 2550,
               "height": 1650,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 58,
@@ -4890,10 +4890,10 @@
           "type": "insetReadaloud",
           "id": "92c",
           "entries": [
-            "Drewniana palisada otaczająca Fort Venture ma ponad trzy metry wysokości i jest zwieńczona ogromnymi kolcami. Brama pośrodku wschodniej ściany jest otoczona dwiema wieżami strażniczymi i wydaje się być jedyną drogą do wejścia i wyjścia z kompleksu. Ze środka terenu widać attykę kamiennej wieży fortu. Wysoka trawa i sękate jeżyny częściowo zasłaniają wydeptaną ścieżkę wijącą się od bagna do bramy. Rzędy kolczastych barykad otaczają palisadę, dopełniając wygląd dobrze ufortyfikowanej placówki wojskowej."
+            "Drewniana palisada otaczająca Fort Venture ma ponad dziesięć stóp wysokości i jest zwieńczona ogromnymi kolcami. Brama pośrodku wschodniej ściany jest otoczona dwiema wieżami strażniczymi i wydaje się być jedyną drogą do wejścia i wyjścia z kompleksu. Ze środka terenu widać attykę kamiennej wieży fortu. Wysoka trawa i sękate jeżyny częściowo zasłaniają wydeptaną ścieżkę wijącą się od bagna do bramy. Rzędy kolczastych barykad otaczają palisadę, dopełniając wygląd dobrze ufortyfikowanej placówki wojskowej."
           ]
         },
-        "W dowolnym momencie każda wieża strażnicza (w tym dwie wieże graniczące z bramą) jest okupowana przez Dwendalczyka. {@creature guard} wyposażony w kuszę i pochodnię. Strażnicy pracują na ośmiogodzinne zmiany, a w każdej wieży strażniczej podczas zmian zmian jest obecnych dwóch strażników. Postacie próbujące wkraść się do Fort Venture muszą znaleźć sposób na uniknięcie wykrycia przez strażników z wieży strażniczej, których pozycja daje im przewagę nad całą Mądrością ({@skill Perception}), czy zauważa aktywność na terenie wokół lub wewnątrz palisady.",
+        "W dowolnym momencie każda wieża strażnicza (w tym dwie wieże graniczące z bramą) jest okupowana przez Dwendalczyka. {@creature guard} wyposażony w kuszę i pochodnię. Strażnicy pracują na ośmiogodzinne zmiany, a w każdej wieży strażniczej podczas zmian jest obecnych dwóch strażników. Postacie próbujące wkraść się do Fort Venture muszą znaleźć sposób na uniknięcie wykrycia przez strażników z wieży strażniczej, których pozycja daje im przewagę nad całą Mądrością ({@skill Perception}), czy zauważa aktywność na terenie wokół lub wewnątrz palisady.",
         "Nieznajomi zbliżający się do fortu są witani przez strażników strażniczych i proszeni o przedstawienie się. Przy pierwszych oznakach kłopotów (a strażnicy są skłonni postrzegać wszystko niezwykłe jako \"kłopoty\"), strażnik włącza alarm, którego wołanie słychać w całej fortecy.",
         {
           "type": "entries",
@@ -4902,7 +4902,7 @@
           "id": "92d",
           "entries": [
             "W wysokiej trawie na obszarze otaczającym palisadę o szerokości 40 stóp ukrytych jest wiele pułapek na niedźwiedzie. Postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 12 lub wyższy jest w stanie wykryć pułapki i ich uniknąć. Postacie, które nie dostrzegają pułapek, mają {@chance 50} szansa na nadepnięcie na pułapkę na niedźwiedzie i uruchomienie jej za każdym razem, gdy poruszają się po danym obszarze.",
-            "Atak pułapki na niedźwiedzie jest {@hit 8} do trafienia i zadaje 5 ({@dice 1d10}) obrażenia kłute przy trafieniu. Tego ataku nie można przeprowadzić z korzyścią lub utrudnieniem. Stworzenie trafione pułapką również ma zmniejszoną prędkość do 0 i nie może się poruszać, dopóki nie uwolni się z pułapki. Uwolnienie się wymaga udanego testu Siły {@dc 15} wykonany przez uwięzione stworzenie lub inne stworzenie w promieniu 5 stóp od pułapki. Sukces test Zręczności {@dc 10} przy użyciu narzędzi złodziei unieszkodliwia pułapkę na niedźwiedzie."
+            "Atak pułapki na niedźwiedzie jest {@hit 8} do trafienia i zadaje 5 ({@dice 1d10}) obrażenia kłute przy trafieniu. Tego ataku nie można przeprowadzić z korzyścią lub utrudnieniem. Stworzenie trafione pułapką również ma zmniejszoną prędkość do 0 i nie może się poruszać, dopóki nie uwolni się z pułapki. Uwolnienie się wymaga udanego testu Siły {@dc 15} wykonany przez uwięzione stworzenie lub inne stworzenie w promieniu 5 stóp od pułapki. Udany test Zręczności {@dc 10} przy użyciu narzędzi złodziei unieszkodliwia pułapkę na niedźwiedzie."
           ]
         },
         {
@@ -4911,7 +4911,7 @@
           "page": 258,
           "id": "92e",
           "entries": [
-            "Choć wizualnie groźne, te barykady zbudowane ze skrzyżowanych rzędów kolczastych żerdzi stanowią zagrożenie tylko dla Dużych i większych stworzeń. Każdy obszar zawierający kolczastą barykadę to {@quickref difficult terrain||3}. Każde duże lub większe stworzenie, które porusza się przez obszar kolczastych barykad, musi wykonać pomyślny rzut obronny na Zręczność {@dc 14} lub otrzymać 5 ({@dice 1d6 + 2}) obrażeń kłutych."
+            "Choć wizualnie groźne, te barykady zbudowane ze skrzyżowanych rzędów kolczastych żerdzi stanowią zagrożenie tylko dla Dużych i większych stworzeń. Każdy obszar zawierający kolczastą barykadę to {@quickref difficult terrain||3}. Każde duże lub większe stworzenie, które porusza się przez obszar kolczastych barykad, musi zdać rzut obronny na Zręczność {@dc 14} lub otrzymać 5 ({@dice 1d6 + 2}) obrażeń kłutych."
           ]
         },
         {
@@ -4929,7 +4929,7 @@
           "page": 258,
           "id": "930",
           "entries": [
-            "Po nieobrobionych kłodach palisady można stosunkowo łatwo się wspiąć, pomimo ryzyka wykrycia. Postać musi odnieść test Siły ({@skill Athletics}) {@dc 12}, czy chcesz wspiąć się po ścianie, a następnie wykonaj tę samą czynność, aby zejść po drugiej stronie, chyba że lina zostanie opuszczona. Na szczycie ściany postać musi wykonać test Zręczności ({@skill Acrobatics}) {@dc 12}, czy bezpiecznie prześlizgujesz się po kolcach palisady. W przypadku nieudanego testu postać otrzymuje 3 ({@dice 1d6}) obrażenia kłute."
+            "Po nieobrobionych kłodach palisady można stosunkowo łatwo się wspiąć, pomimo ryzyka wykrycia. Postać musi zdać test Siły ({@skill Athletics}) {@dc 12}, czy chcesz wspiąć się po ścianie, a następnie wykonaj tę samą czynność, aby zejść po drugiej stronie, chyba że lina zostanie opuszczona. Na szczycie ściany postać musi wykonać test Zręczności ({@skill Acrobatics}) {@dc 12}, czy bezpiecznie prześlizgujesz się po kolcach palisady. W przypadku nieudanego testu postać otrzymuje 3 ({@dice 1d6}) obrażenia kłute."
           ]
         },
         {
@@ -4945,7 +4945,7 @@
               "page": 258,
               "id": "932",
               "entries": [
-                "Jeśli {@creature Bol'bara|EGW} został już opętany w wyniku nieudanego egzorcyzmu, strażnicy strażnicy albo nie żyją na swoich stanowiskach, albo zaginęli, uciekli do głównej sali ({@adventure area V5|US|0|V5. Sala Główna}). Okute żelazem drzwi bramy są zachęcająco uchylone."
+                "Jeśli {@creature Bol'bara|EGW} został już opętany w wyniku nieudanego egzorcyzmu, strażnicy albo nie żyją na swoich stanowiskach, albo zaginęli, uciekli do głównej sali ({@adventure area V5|US|0|V5. Sala Główna}). Okute żelazem drzwi bramy są zachęcająco uchylone."
               ]
             }
           ]
@@ -4959,7 +4959,7 @@
       "id": "92d",
       "entries": [
         "W wysokiej trawie na obszarze otaczającym palisadę o szerokości 40 stóp ukrytych jest wiele pułapek na niedźwiedzie. Postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 12 lub wyższy jest w stanie wykryć pułapki i ich uniknąć. Postacie, które nie dostrzegają pułapek, mają {@chance 50} szansa na nadepnięcie na pułapkę na niedźwiedzie i uruchomienie jej za każdym razem, gdy poruszają się po danym obszarze.",
-        "Atak pułapki na niedźwiedzie jest {@hit 8} do trafienia i zadaje 5 ({@dice 1d10}) obrażenia kłute przy trafieniu. Tego ataku nie można przeprowadzić z korzyścią lub utrudnieniem. Stworzenie trafione pułapką również ma zmniejszoną prędkość do 0 i nie może się poruszać, dopóki nie uwolni się z pułapki. Uwolnienie się wymaga udanego testu Siły {@dc 15} wykonany przez uwięzione stworzenie lub inne stworzenie w promieniu 5 stóp od pułapki. Sukces test Zręczności {@dc 10} przy użyciu narzędzi złodziei unieszkodliwia pułapkę na niedźwiedzie."
+        "Atak pułapki na niedźwiedzie jest {@hit 8} do trafienia i zadaje 5 ({@dice 1d10}) obrażenia kłute przy trafieniu. Tego ataku nie można przeprowadzić z korzyścią lub utrudnieniem. Stworzenie trafione pułapką również ma zmniejszoną prędkość do 0 i nie może się poruszać, dopóki nie uwolni się z pułapki. Uwolnienie się wymaga udanego testu Siły {@dc 15} wykonany przez uwięzione stworzenie lub inne stworzenie w promieniu 5 stóp od pułapki. Udany test Zręczności {@dc 10} przy użyciu narzędzi złodziei unieszkodliwia pułapkę na niedźwiedzie."
       ]
     },
     "0:92e": {
@@ -4968,7 +4968,7 @@
       "page": 258,
       "id": "92e",
       "entries": [
-        "Choć wizualnie groźne, te barykady zbudowane ze skrzyżowanych rzędów kolczastych żerdzi stanowią zagrożenie tylko dla Dużych i większych stworzeń. Każdy obszar zawierający kolczastą barykadę to {@quickref difficult terrain||3}. Każde duże lub większe stworzenie, które porusza się przez obszar kolczastych barykad, musi wykonać pomyślny rzut obronny na Zręczność {@dc 14} lub otrzymać 5 ({@dice 1d6 + 2}) obrażeń kłutych."
+        "Choć wizualnie groźne, te barykady zbudowane ze skrzyżowanych rzędów kolczastych żerdzi stanowią zagrożenie tylko dla Dużych i większych stworzeń. Każdy obszar zawierający kolczastą barykadę to {@quickref difficult terrain||3}. Każde duże lub większe stworzenie, które porusza się przez obszar kolczastych barykad, musi zdać rzut obronny na Zręczność {@dc 14} lub otrzymać 5 ({@dice 1d6 + 2}) obrażeń kłutych."
       ]
     },
     "0:92f": {
@@ -4986,7 +4986,7 @@
       "page": 258,
       "id": "930",
       "entries": [
-        "Po nieobrobionych kłodach palisady można stosunkowo łatwo się wspiąć, pomimo ryzyka wykrycia. Postać musi odnieść test Siły ({@skill Athletics}) {@dc 12}, czy chcesz wspiąć się po ścianie, a następnie wykonaj tę samą czynność, aby zejść po drugiej stronie, chyba że lina zostanie opuszczona. Na szczycie ściany postać musi wykonać test Zręczności ({@skill Acrobatics}) {@dc 12}, czy bezpiecznie prześlizgujesz się po kolcach palisady. W przypadku nieudanego testu postać otrzymuje 3 ({@dice 1d6}) obrażenia kłute."
+        "Po nieobrobionych kłodach palisady można stosunkowo łatwo się wspiąć, pomimo ryzyka wykrycia. Postać musi zdać test Siły ({@skill Athletics}) {@dc 12}, czy chcesz wspiąć się po ścianie, a następnie wykonaj tę samą czynność, aby zejść po drugiej stronie, chyba że lina zostanie opuszczona. Na szczycie ściany postać musi wykonać test Zręczności ({@skill Acrobatics}) {@dc 12}, czy bezpiecznie prześlizgujesz się po kolcach palisady. W przypadku nieudanego testu postać otrzymuje 3 ({@dice 1d6}) obrażenia kłute."
       ]
     },
     "0:931": {
@@ -5002,7 +5002,7 @@
           "page": 258,
           "id": "932",
           "entries": [
-            "Jeśli {@creature Bol'bara|EGW} został już opętany w wyniku nieudanego egzorcyzmu, strażnicy strażnicy albo nie żyją na swoich stanowiskach, albo zaginęli, uciekli do głównej sali ({@adventure area V5|US|0|V5. Sala Główna}). Okute żelazem drzwi bramy są zachęcająco uchylone."
+            "Jeśli {@creature Bol'bara|EGW} został już opętany w wyniku nieudanego egzorcyzmu, strażnicy albo nie żyją na swoich stanowiskach, albo zaginęli, uciekli do głównej sali ({@adventure area V5|US|0|V5. Sala Główna}). Okute żelazem drzwi bramy są zachęcająco uchylone."
           ]
         }
       ]
@@ -5013,7 +5013,7 @@
       "page": 258,
       "id": "932",
       "entries": [
-        "Jeśli {@creature Bol'bara|EGW} został już opętany w wyniku nieudanego egzorcyzmu, strażnicy strażnicy albo nie żyją na swoich stanowiskach, albo zaginęli, uciekli do głównej sali ({@adventure area V5|US|0|V5. Sala Główna}). Okute żelazem drzwi bramy są zachęcająco uchylone."
+        "Jeśli {@creature Bol'bara|EGW} został już opętany w wyniku nieudanego egzorcyzmu, strażnicy albo nie żyją na swoich stanowiskach, albo zaginęli, uciekli do głównej sali ({@adventure area V5|US|0|V5. Sala Główna}). Okute żelazem drzwi bramy są zachęcająco uchylone."
       ]
     },
     "0:933": {
@@ -5246,7 +5246,7 @@
           "id": "944",
           "entries": [
             "Każda postać, która wykona udany test Mądrości ({@skill Perception}) {@dc 15} w tym obszarze, że słychać stłumione krzyki dochodzące zza zamkniętych drzwi po zachodniej stronie pokoju.",
-            "Dwóch Dwendalijczyków {@creature Guard||strażnicy} zwykle stoją na straży przed drzwiami kaplicy. Dowolna postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 12 lub wyższy oznacza dyskomfort i niepokój w obu przypadkach. Chociaż strażnicy sumiennie pełnią wachtę, działania Pellinosta wprawiły ich w zdenerwowanie, utrudniając rzuty obronne przeciwko byciu {@condition frightened}.",
+            "Dwóch Dwendalijczyków {@creature Guard||strażnicy} zwykle stoją na straży przed drzwiami kaplicy. Dowolna postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 12 lub wyższy oznacza dyskomfort i niepokój w obu przypadkach. Chociaż strażnicy sumiennie pełnią wachtę, działania Pellinosta wprawiły ich w zdenerwowanie, utrudniając rzuty obronne przeciwko stanowi {@condition frightened}.",
             "Jeden ze strażników ma przy sobie klucz do drzwi kaplicy, który również można otworzyć pomyślnie test Zręczności {@dc 15} przy użyciu narzędzi złodziei."
           ]
         },
@@ -5286,7 +5286,7 @@
       "id": "944",
       "entries": [
         "Każda postać, która wykona udany test Mądrości ({@skill Perception}) {@dc 15} w tym obszarze, że słychać stłumione krzyki dochodzące zza zamkniętych drzwi po zachodniej stronie pokoju.",
-        "Dwóch Dwendalijczyków {@creature Guard||strażnicy} zwykle stoją na straży przed drzwiami kaplicy. Dowolna postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 12 lub wyższy oznacza dyskomfort i niepokój w obu przypadkach. Chociaż strażnicy sumiennie pełnią wachtę, działania Pellinosta wprawiły ich w zdenerwowanie, utrudniając rzuty obronne przeciwko byciu {@condition frightened}.",
+        "Dwóch Dwendalijczyków {@creature Guard||strażnicy} zwykle stoją na straży przed drzwiami kaplicy. Dowolna postać posiadająca pasywną Mądrość ({@skill Perception}) wynik 12 lub wyższy oznacza dyskomfort i niepokój w obu przypadkach. Chociaż strażnicy sumiennie pełnią wachtę, działania Pellinosta wprawiły ich w zdenerwowanie, utrudniając rzuty obronne przeciwko stanowi {@condition frightened}.",
         "Jeden ze strażników ma przy sobie klucz do drzwi kaplicy, który również można otworzyć pomyślnie test Zręczności {@dc 15} przy użyciu narzędzi złodziei."
       ]
     },
@@ -5461,7 +5461,7 @@
               "page": 262,
               "id": "957",
               "entries": [
-                "Oprócz zestawu kart do gry i kości, których używają dla rozrywki, obaj strażnicy mają sakiewki na monety zawierające odpowiednio 26 i 17 punktów. Oprócz {@i płaszcz myśliwski}, który nosi Alonne Frith (patrz {@book chapter 6|EGW|7|Płaszcz myśliwego}), jeden ze strażników nosi także broń Fritha, {@item +1 Scimitar||bułat o czarnym ostrzu +1}, ale nie jest świadomy jej magicznych właściwości i nie używa tej broni w walce."
+                "Oprócz zestawu kart do gry i kości, których używają dla rozrywki, obaj strażnicy mają sakiewki na monety zawierające odpowiednio 26 i 17 sm. Oprócz {@i płaszcz myśliwski}, który nosi Alonne Frith (patrz {@book chapter 6|EGW|7|Płaszcz myśliwego}), jeden ze strażników nosi także broń Fritha, {@item +1 Scimitar||sejmitar o czarnym ostrzu +1}, ale nie jest świadomy jej magicznych właściwości i nie używa tej broni w walce."
               ]
             },
             {
@@ -5749,7 +5749,7 @@
           "page": 262,
           "id": "957",
           "entries": [
-            "Oprócz zestawu kart do gry i kości, których używają dla rozrywki, obaj strażnicy mają sakiewki na monety zawierające odpowiednio 26 i 17 punktów. Oprócz {@i płaszcz myśliwski}, który nosi Alonne Frith (patrz {@book chapter 6|EGW|7|Płaszcz myśliwego}), jeden ze strażników nosi także broń Fritha, {@item +1 Scimitar||bułat o czarnym ostrzu +1}, ale nie jest świadomy jej magicznych właściwości i nie używa tej broni w walce."
+            "Oprócz zestawu kart do gry i kości, których używają dla rozrywki, obaj strażnicy mają sakiewki na monety zawierające odpowiednio 26 i 17 sm. Oprócz {@i płaszcz myśliwski}, który nosi Alonne Frith (patrz {@book chapter 6|EGW|7|Płaszcz myśliwego}), jeden ze strażników nosi także broń Fritha, {@item +1 Scimitar||sejmitar o czarnym ostrzu +1}, ale nie jest świadomy jej magicznych właściwości i nie używa tej broni w walce."
           ]
         },
         {
@@ -5789,7 +5789,7 @@
       "page": 262,
       "id": "957",
       "entries": [
-        "Oprócz zestawu kart do gry i kości, których używają dla rozrywki, obaj strażnicy mają sakiewki na monety zawierające odpowiednio 26 i 17 punktów. Oprócz {@i płaszcz myśliwski}, który nosi Alonne Frith (patrz {@book chapter 6|EGW|7|Płaszcz myśliwego}), jeden ze strażników nosi także broń Fritha, {@item +1 Scimitar||bułat o czarnym ostrzu +1}, ale nie jest świadomy jej magicznych właściwości i nie używa tej broni w walce."
+        "Oprócz zestawu kart do gry i kości, których używają dla rozrywki, obaj strażnicy mają sakiewki na monety zawierające odpowiednio 26 i 17 sm. Oprócz {@i płaszcz myśliwski}, który nosi Alonne Frith (patrz {@book chapter 6|EGW|7|Płaszcz myśliwego}), jeden ze strażników nosi także broń Fritha, {@item +1 Scimitar||sejmitar o czarnym ostrzu +1}, ale nie jest świadomy jej magicznych właściwości i nie używa tej broni w walce."
       ]
     },
     "0:958": {
@@ -5926,7 +5926,7 @@
       "entries": [
         "Jeśli postacie nie uratują {@creature Bol'bara|EGW} z wcześniejszej niewoli {@creature Parson Pellinost|EGW} kończy przesłuchanie i powoduje jej pełne opętanie, gobliński czarownik zostaje przejęty przez swojego nieziemskiego patrona. Jej charakter staje się chaotycznie zły, a ona zyskuje legendarne działania zapisane w jej bloku statystyk. Po zniszczeniu Pellinost i garnizonu Fort Venture, Bol'bara udaje się na Bagna Brokenveil, zabijając każde stworzenie, które spotka w drodze powrotnej, aby zniszczyć wioskę Urzin.",
         "Aby zapobiec straszliwemu losowi mieszkańców Urzina, bohaterowie muszą wyśledzić Bol'barę przez bagna i przechwycić ją w celu ostatecznej konfrontacji. Możesz wykorzystać miejsce, którego bohaterowie nie odwiedzili w drodze do fortu, jako miejsce kulminacyjnej bitwy lub ponownie wykorzystać już odwiedzone miejsce jako miejsce na śmiertelną zasadzkę. Alternatywnie możesz pozwolić, aby bohaterowie złapali czarownika, gdy dotrze do Urzina, zamieniając wyjątkową wioskę w miejsce śmiertelnej bitwy.",
-        "Zakończenie opętania Bol'bary za jej życia przekracza możliwości postaci. Jeśli jednak podczas konfrontacji drużyny z nią, czarownik spadnie do 0 punktów wytrzymałości, zamiast od razu umrzeć, upadnie {@condition unconscious}. Jeśli w ciągu 3 rund odzyska 1 punkt wytrzymałości, zostanie przywrócona do normalnego stanu. To przywraca jej charakter chaotyczny i powoduje, że traci swoje legendarne działania. Postać, która pomyślnie przejdzie test Inteligencji ({@skill Arcana} lub {@skill Religion}) {@dc 13}, kiedy czarownik upadnie, może wywnioskować ten fakt z obserwacji, jak rozprasza się nienaturalna magia, która ją wypełnia, lub postacie mogą otrzymać tę informację jako proroczy wgląd z {@creature Mossback Steward|EGW} ({@adventure area B8|US|0|B8. Steward z Mossback})."
+        "Zakończenie opętania Bol'bary za jej życia przekracza możliwości postaci. Jeśli jednak podczas konfrontacji drużyny z nią, czarownik spadnie do 0 punktów wytrzymałości, zamiast od razu umrzeć, zyska stan {@condition unconscious}. Jeśli w ciągu 3 rund odzyska 1 punkt wytrzymałości, zostanie przywrócona do normalnego stanu. To przywraca jej charakter chaotyczny i powoduje, że traci swoje legendarne działania. Postać, która pomyślnie przejdzie test Inteligencji ({@skill Arcana} lub {@skill Religion}) {@dc 13}, kiedy czarownik upadnie, może wywnioskować ten fakt z obserwacji, jak rozprasza się nienaturalna magia, która ją wypełnia, lub postacie mogą otrzymać tę informację jako proroczy wgląd z {@creature Mossback Steward|EGW} ({@adventure area B8|US|0|B8. Steward z Mossback})."
       ]
     },
     "0:963": {
@@ -6085,7 +6085,7 @@
             },
             {
               "type": "item",
-              "name": "Specjalista ds. przygotowania do druku",
+              "name": "Specjalista ds. Przygotowania do Druku",
               "entries": [
                 "Jefferson Dunlap"
               ]
@@ -6141,7 +6141,7 @@
             },
             {
               "type": "item",
-              "name": "Zespół ds. ról krytycznych",
+              "name": "Zespół Critical Role",
               "entries": [
                 "Laura Bailey, Taliesin Jaffe, Ashley Johnson, Liam O'Brien, Marisha Ray, Sam Riegel, Rachel Romero, Ben Van Der Fluit, Travis Willingham"
               ]

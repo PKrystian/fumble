@@ -1,3 +1,4 @@
+import { Download } from 'lucide-react';
 import { useId, useState } from 'react';
 import { downloadTextFile } from '@/features/storage/downloadFile';
 import { confirmDialog } from '@/features/ui/confirmStore';
@@ -83,6 +84,7 @@ export function CharacterImportDialog({
 
   return (
     <FormDialog
+      draft={[mode, useLayout, emptyAccepted]}
       title={t('character.import.title')}
       onClose={onCancel}
       actions={
@@ -212,6 +214,7 @@ export function CharacterImportDialog({
           <div className="notice notice-warning flex flex-col gap-2">
             <p>{t('character.import.replaceWarning')}</p>
             <Button className="self-start" onClick={downloadCurrent}>
+              <Download size={16} aria-hidden="true" />{' '}
               {t('character.data.downloadCurrent')}
             </Button>
           </div>

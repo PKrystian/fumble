@@ -26,6 +26,7 @@ vi.mock('@/features/compendium/categories', () => ({
 vi.mock('@/features/homebrew/store', () => ({
   HOMEBREW_SOURCE: 'Homebrew',
   isHomebrew: () => false,
+  homebrewSubclassParent: (entry: { className: string }) => entry.className.toLowerCase(),
   homebrewToItem: (entry: {
     id: string;
     name: string;
@@ -154,7 +155,7 @@ describe('search index construction', () => {
     );
   });
 
-  it('builds homebrew results and excludes subclasses', () => {
+  it('builds homebrew results and includes subclasses', () => {
     const entries = [
       {
         kind: 'manual' as const,
@@ -192,7 +193,7 @@ describe('search index construction', () => {
       },
     ];
     const results = buildHomebrewResults(entries, 'en');
-    expect(results).toHaveLength(3);
+    expect(results).toHaveLength(4);
     expect(results[0]).toMatchObject({
       subtitle: 'Own subtitle',
       categoryLabel: 'compendium.categories.spells',
@@ -205,6 +206,7 @@ describe('search index construction', () => {
       subtitle: '',
       categoryLabel: 'nav.homebrew',
     });
+    expect(results[3]).toMatchObject({ name: 'Subclass' });
   });
 });
 

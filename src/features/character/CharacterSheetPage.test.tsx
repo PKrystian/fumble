@@ -151,6 +151,7 @@ function setWide(wide: boolean) {
 
 describe('CharacterSheetPage', () => {
   beforeEach(() => {
+    setWide(true);
     localStorage.clear();
     useLayoutStore.getState().reset();
     mocks.fill.mockReset();
@@ -254,6 +255,7 @@ describe('CharacterSheetPage', () => {
       ...createCharacter('Mira/Ola'),
       className: 'barbarian',
       subclass: 'Berserker|XPHB',
+      features: [{ id: 'size', name: 'Size: Small', source: '', notes: '' }],
     };
     seed(hero);
     mount(hero.id);
@@ -284,7 +286,15 @@ describe('CharacterSheetPage', () => {
       expect.objectContaining({ id: hero.id }),
       '2024',
       { className: 'Barbarian', subclass: 'Berserker', species: '', background: '' },
+      expect.objectContaining({
+        attacks: [expect.objectContaining({ id: 'unarmed', name: 'Unarmed Strike' })],
+        size: 'Small',
+      }),
     );
+    const { labels } = mocks.fill.mock.calls[0]![3];
+    expect(labels.feet(30)).toBe('30 ft.');
+    expect(labels.dice('1d8+2')).toBe('1d8+2');
+    expect(labels).toMatchObject({ armor: 'Armor', abilities: { wis: 'Wisdom' } });
     expect(mocks.downloadBlob).toHaveBeenCalledWith(
       expect.any(Blob),
       'Mira Ola-2024.pdf',

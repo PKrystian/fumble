@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { NotebookPen, Star } from 'lucide-react';
+import { NotebookPen, Star, Pencil, Trash2 } from 'lucide-react';
 import { Button } from '@/features/ui/primitives';
 import { inputClass, panelClass } from '@/features/ui/styles';
 import { useT } from '@/i18n/useT';
@@ -15,7 +15,7 @@ export function FavoriteButton({ target }: { target: BookmarkTarget }) {
     <>
       <Button
         size="sm"
-        variant={favorite ? 'secondary' : 'ghost'}
+
         aria-pressed={favorite}
         aria-label={t(favorite ? 'bookmarks.favorited' : 'bookmarks.favorite')}
         title={t(favorite ? 'bookmarks.favorited' : 'bookmarks.favorite')}
@@ -49,7 +49,6 @@ export function NoteButton({
   return (
     <Button
       size="sm"
-      variant="ghost"
       aria-label={t('bookmarks.addNote')}
       title={t('bookmarks.addNote')}
       onClick={onOpen}
@@ -119,11 +118,11 @@ export function EntryNote({
             </p>
           )}
           <div className="flex flex-wrap gap-2">
-            <Button size="sm" variant="primary" onClick={() => save(draft)}>
-              {t('common.save')}
-            </Button>
             <Button size="sm" onClick={() => onEditingChange(false)}>
               {t('common.cancel')}
+            </Button>
+            <Button size="sm" variant="primary" onClick={() => save(draft)}>
+              {t('common.save')}
             </Button>
           </div>
         </>
@@ -134,10 +133,10 @@ export function EntryNote({
           </p>
           <div className="flex flex-wrap gap-2">
             <Button size="sm" onClick={() => onEditingChange(true)}>
-              {t('bookmarks.editNote')}
+              <Pencil size={16} aria-hidden="true" /> {t('bookmarks.editNote')}
             </Button>
-            <Button size="sm" variant="ghost" onClick={() => save('')}>
-              {t('bookmarks.deleteNote')}
+            <Button variant="danger" size="sm" onClick={() => save('')}>
+              <Trash2 size={16} aria-hidden="true" /> {t('bookmarks.deleteNote')}
             </Button>
           </div>
         </>

@@ -9,6 +9,7 @@ import {
   formName,
   formText,
   hasArmorClass,
+  hasFormTexts,
   isArmor,
   isWeapon,
   itemBonuses,
@@ -212,7 +213,7 @@ describe('homebrew forms', () => {
       entriesHigherLevel: [
         {
           type: 'entries',
-          name: 'Użycie Miejsca Zaklęcia Wyższego Poziomu',
+          name: 'Użycie miejsca zaklęcia wyższego poziomu',
           entries: ['More fire.'],
         },
       ],
@@ -571,11 +572,11 @@ describe('homebrew forms', () => {
         .headers,
     ).toEqual([
       'Poziom',
-      'Premia Biegłości',
+      'Premia biegłości',
       'Cechy',
-      'Przygotowane Zaklęcia',
-      'Miejsca Zaklęć',
-      'Poziom Miejsca',
+      'Przygotowane zaklęcia',
+      'Miejsca zaklęć',
+      'Poziom miejsca',
     ]);
   });
 
@@ -699,5 +700,16 @@ describe('homebrew forms', () => {
     });
     expect(formEntryParts(spell(), 'en', 'x').category).toBe('spells');
     expect(formEntryParts(item(), 'en', 'x').category).toBe('items');
+  });
+});
+
+describe('translated forms', () => {
+  it('counts a form as translated only with its own texts in that language', () => {
+    expect(hasFormTexts(spell(), 'pl')).toBe(true);
+    expect(hasFormTexts(item(), 'pl')).toBe(false);
+    expect(hasFormTexts(item({ name: { en: 'Ember Blade', pl: ' ' } }), 'pl')).toBe(
+      false,
+    );
+    expect(hasFormTexts(null, 'pl')).toBe(false);
   });
 });

@@ -1,30 +1,58 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type {
   BackgroundEntry,
   ClassEntry,
   ClassFeature,
   ClassSubclass,
+  FeatEntry,
   SpeciesEntry,
   SpellEntry,
 } from '@/data/compendium/types';
 import type { Entry, EntryNode } from '@/data/compendium/entry';
 import { getCategory } from '@/features/compendium/categories';
 import { loadLocalizedItems } from '@/data/compendium/overlay';
+import type { Locale } from '@/i18n/locales';
 import { useLocale } from '@/i18n/pathUtils';
-import { stripMarkup } from '@/data/transform/util';
-import { sourceEdition } from '@/data/compendium/sources';
+import { entriesToPlainText } from '@/features/compendium/plainText';
+import { sourceEdition, sourceRank } from '@/data/compendium/sources';
 import { useHomebrewStore } from '@/features/homebrew/store';
 import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
+import { loadFumbleContent } from '@/features/homebrew/fumbleContent';
 import { withCampaignContent, withCampaignSpells } from './campaignContent';
 import {
+  CASTER_ABILITIES,
+  THIRD_CASTERS,
+  classFeatureGrants,
+  FEAT_ARMOR_CLASS,
+  FEAT_EFFECTS,
+  NATURAL_ARMOR,
+  speciesGrants,
+  SUBCLASS_FEATURE_GRANTS,
+  subclassGains,
+  type GainStep,
+  type ProficiencyLabel,
+  type Training,
+} from './trainingRules';
+import {
+  ABILITY_KEYS,
   SKILLS,
+  abilityBonusItems,
+  abilityModifier,
+  characterModifier,
   classLevel,
+  defenseTotal,
+  hitDicePools,
   hitDiceText,
   withFeatureHp,
   type AbilityKey,
+  type CastingSource,
   type Character,
+  type FeatureGrants,
   type FeatureItem,
+  type InventoryItem,
   type KnownSpell,
+  type SpeedGrant,
+  type ToolChoiceSource,
   type UnarmoredDefense,
 } from './model';
 
@@ -37,27 +65,16 @@ const ABILITY_NAME_TO_KEY: Record<string, AbilityKey> = {
   charisma: 'cha',
 };
 
-export function entriesToPlainText(entries: Entry[]): string {
-  const lines: string[] = [];
-  const visit = (entry: Entry): void => {
-    if (typeof entry === 'string') {
-      lines.push(stripMarkup(entry));
-      return;
-    }
-    const node = entry as EntryNode;
-    if (typeof node.name === 'string') lines.push(stripMarkup(node.name));
-    if (Array.isArray(node.entries)) node.entries.forEach(visit);
-    if (node.entry !== undefined) visit(node.entry);
-    if (Array.isArray(node.items)) node.items.forEach(visit);
-  };
-  entries.forEach(visit);
-  return lines.filter(Boolean).join('\n\n');
-}
-
 const HIT_POINT_PATTERNS = [
   /hit points? maximum increases by (\d+),? and (?:it )?increases by (\d+)(?: again)? (?:whenever|every time) you gain (?:another \w+ level|a level)/i,
   /hit points? maximum increases by (\d+),? and each time you gain a level in the \w+ class,? your hit points? maximum increases by an additional (\d+)/i,
 ];
+
+const FEAT_HIT_POINTS: Readonly<Record<string, (level: number) => number>> = {
+  tough: (level) => level * 2,
+  'tough-phb': (level) => level * 2,
+  'boon-of-fortitude': () => 40,
+};
 
 export function hitPointBonus(
   text: string,
@@ -121,12 +138,16 @@ export interface EntryPair<T> {
   localized: T | undefined;
   english: T | undefined;
   ready?: boolean;
+  failed?: boolean;
+  retry?: () => void;
 }
 
 export interface EntryLists<T> {
   localized: T[];
   english: T[];
   ready: boolean;
+  failed?: boolean;
+  retry?: () => void;
 }
 
 export function resolvePair<T extends Identifiable>(
@@ -148,6 +169,12 @@ function useCompendiumLists<T extends Identifiable>(
   const [localized, setLocalized] = useState<T[]>([]);
   const [english, setEnglish] = useState<T[]>([]);
   const [loaded, setLoaded] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const retry = useCallback(() => {
+    setFailed(false);
+    setAttempt((value) => value + 1);
+  }, []);
 
   useEffect(() => {
     const category = getCategory(categoryId);
@@ -157,18 +184,22 @@ function useCompendiumLists<T extends Identifiable>(
     void Promise.all([
       loadLocalizedItems(categoryId, load, locale),
       locale === 'en' ? load() : loadLocalizedItems(categoryId, load, 'en'),
+      loadFumbleContent(),
     ])
       .then(([localizedItems, englishItems]) => {
         if (cancelled) return;
         setLocalized(localizedItems as unknown as T[]);
         setEnglish(englishItems as unknown as T[]);
         setLoaded(locale);
+        setFailed(false);
       })
-      .catch(() => undefined);
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
     return () => {
       cancelled = true;
     };
-  }, [categoryId, locale]);
+  }, [categoryId, locale, attempt]);
 
   const ready = loaded === locale;
   const homebrew = useHomebrewStore((state) => state.entries);
@@ -178,8 +209,10 @@ function useCompendiumLists<T extends Identifiable>(
       localized: withCampaignContent(localized, categoryId, locale, visible, homebrew),
       english: withCampaignContent(english, categoryId, 'en', visible, homebrew),
       ready,
+      failed: failed && !ready,
+      retry,
     }),
-    [localized, english, ready, categoryId, locale, visible, homebrew],
+    [localized, english, ready, failed, retry, categoryId, locale, visible, homebrew],
   );
 }
 
@@ -187,7 +220,12 @@ function useCompendiumEntry<T extends Identifiable>(
   categoryId: 'classes' | 'species' | 'backgrounds',
   value: string,
 ): EntryPair<T> {
-  return resolvePair(useCompendiumLists<T>(categoryId), value);
+  const lists = useCompendiumLists<T>(categoryId);
+  return {
+    ...resolvePair(lists, value),
+    failed: Boolean(value.trim()) && Boolean(lists.failed),
+    retry: lists.retry!,
+  };
 }
 
 export function useClassLists(): EntryLists<ClassEntry> {
@@ -204,6 +242,42 @@ export function useSpeciesEntryPair(species: string): EntryPair<SpeciesEntry> {
 
 export function useBackgroundEntryPair(background: string): EntryPair<BackgroundEntry> {
   return useCompendiumEntry<BackgroundEntry>('backgrounds', background);
+}
+
+export function useOriginFeat(background: BackgroundEntry | undefined): {
+  feat: FeatEntry | undefined;
+  ready: boolean;
+} {
+  const locale = useLocale();
+  const [state, setState] = useState<{
+    locale: string | null;
+    feats: Map<string, FeatEntry>;
+  }>({ locale: null, feats: new Map() });
+  const id = backgroundFeatId(background?.feat);
+  const wanted = id !== undefined;
+
+  useEffect(() => {
+    const category = getCategory('feats');
+    if (!category || !wanted) return;
+    let cancelled = false;
+    void loadLocalizedItems('feats', category.load, locale)
+      .then((items) => {
+        if (cancelled) return;
+        setState({
+          locale,
+          feats: new Map((items as FeatEntry[]).map((feat) => [feat.id, feat])),
+        });
+      })
+      .catch(() => {
+        if (!cancelled) setState({ locale, feats: new Map() });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [locale, wanted]);
+
+  const ready = !wanted || state.locale === locale;
+  return { feat: wanted && ready ? state.feats.get(id) : undefined, ready };
 }
 
 export function useClassEntry(className: string): ClassEntry | undefined {
@@ -229,8 +303,11 @@ export function useSpellIndex(): SpellIndexState {
     const category = getCategory('spells');
     if (!category) return;
     let cancelled = false;
-    void loadLocalizedItems('spells', category.load, locale)
-      .then((items) => {
+    void Promise.all([
+      loadLocalizedItems('spells', category.load, locale),
+      loadFumbleContent(),
+    ])
+      .then(([items]) => {
         if (cancelled) return;
         setState({
           index: new Map(
@@ -271,12 +348,19 @@ export function subclassKey(subclass: { name: string; source: string }): string 
   return `${subclass.name}|${subclass.source}`;
 }
 
+const RENAMED_SUBCLASSES: Readonly<Record<string, string>> = {
+  'sze\u015bcioostrze|xge': 'the hexblade|xge',
+  'wielki stary|phb': 'the great old one|phb',
+  'patron wielki przedwieczny|xphb': 'great old one patron|xphb',
+};
+
 export function findSubclass(
   cls: ClassEntry | undefined,
   subclass: string,
 ): ClassSubclass | undefined {
   if (!cls || !subclass.trim()) return undefined;
-  const term = subclass.trim().toLowerCase();
+  const typed = subclass.trim().toLowerCase();
+  const term = RENAMED_SUBCLASSES[typed] ?? typed;
   const english = (s: ClassSubclass) =>
     s.englishName ? { name: s.englishName, source: s.source } : null;
   const byName = (name: string) =>
@@ -328,10 +412,33 @@ function isSpellTable(node: EntryNode): boolean {
   return labels.some((label) => /spell/i.test(label));
 }
 
+const PREPARED_SPELLS =
+  /\bhave (?:the )?((?:\{@spell [^}]+\}(?:,? and |, )?)+) ?(?:spells? |cantrips? )?(?:always )?prepared/gi;
+
+function spellTables(entry: Entry): EntryNode[] {
+  if (typeof entry === 'string') return [];
+  const node = entry as EntryNode;
+  if (isSpellTable(node)) return [node];
+  return Array.isArray(node.entries) ? node.entries.flatMap(spellTables) : [];
+}
+
+export function spellLands(
+  features: ClassFeature[] | undefined,
+  characterLevel: number,
+): string[] {
+  return (features ?? [])
+    .filter((feature) => feature.level <= characterLevel)
+    .flatMap((feature) => {
+      const tables = feature.entries.flatMap(spellTables);
+      return tables.length > 1 ? tables.map((table) => String(table.caption)) : [];
+    });
+}
+
 export function collectGrantedSpellSlugs(
   features: ClassFeature[] | undefined,
   characterLevel: number,
   strict = false,
+  land = '',
 ): string[] {
   const slugs: string[] = [];
   if (!features) return slugs;
@@ -341,10 +448,12 @@ export function collectGrantedSpellSlugs(
       for (const m of entry.matchAll(/always have (?:the )?\{@spell\s+([^}|]+)/gi)) {
         slugs.push(slugifySpell(m[1]!));
       }
+      for (const m of entry.matchAll(PREPARED_SPELLS)) slugs.push(...spellSlugsIn(m[1]!));
       return;
     }
     const node = entry as EntryNode;
     if (isSpellTable(node)) {
+      if (lands.length && String(node.caption) !== land) return;
       if ((strict && !isClassLevelTable(node)) || isSpellLevelTable(node)) return;
       for (const row of node.rows as string[][]) {
         const rowLevel = parseTableLevel(row[0] ?? '');
@@ -357,22 +466,42 @@ export function collectGrantedSpellSlugs(
     if (Array.isArray(node.entries)) node.entries.forEach(visit);
   };
 
-  const countTables = (entry: Entry): number => {
-    if (typeof entry === 'string') return 0;
-    const node = entry as EntryNode;
-    if (isSpellTable(node)) return 1;
-    return Array.isArray(node.entries)
-      ? node.entries.reduce((sum: number, child) => sum + countTables(child), 0)
-      : 0;
-  };
-
+  let lands: string[] = [];
   for (const feature of features) {
     if (feature.level > characterLevel) continue;
-    if (strict && feature.entries.reduce((sum, e) => sum + countTables(e), 0) > 1)
-      continue;
+    lands = spellLands([feature], characterLevel);
     feature.entries.forEach(visit);
   }
   return [...new Set(slugs.filter(Boolean))];
+}
+
+export function subclassSpellSlugs(
+  subclass: ClassSubclass | undefined,
+  level: number,
+  strict = false,
+  land = '',
+): string[] {
+  return [
+    ...new Set([
+      ...collectGrantedSpellSlugs(subclass?.features, level, strict, land),
+      ...(subclass?.grantedSpells ?? []).flatMap((group) =>
+        group.level <= level ? group.spells : [],
+      ),
+    ]),
+  ];
+}
+
+export function classSpellSlugs(
+  cls: ClassEntry | undefined,
+  subclass: ClassSubclass | undefined,
+  level: number,
+): string[] {
+  return [
+    ...new Set([
+      ...collectGrantedSpellSlugs(cls?.features, level),
+      ...subclassSpellSlugs(subclass, level),
+    ]),
+  ];
 }
 
 function parseUnarmoredDefense(
@@ -388,7 +517,11 @@ function parseUnarmoredDefense(
     const match =
       /Armor Class equals (\d+) plus your ([A-Za-z]+)(?: and your| and) ([A-Za-z]+) modifiers/i.exec(
         text,
-      ) ?? /Armor Class equals (\d+) plus your ([A-Za-z]+) modifier/i.exec(text);
+      ) ??
+      /Armor Class equals (\d+) plus your ([A-Za-z]+) modifier/i.exec(text) ??
+      /(?:Armor Class|AC) equals (\d+) \+ your ([A-Za-z]+) modifier(?: \+ your ([A-Za-z]+) modifier)?/i.exec(
+        text,
+      );
     if (!match) continue;
 
     const abilities = [match[2], match[3]]
@@ -400,7 +533,7 @@ function parseUnarmoredDefense(
     return {
       base: Number(match[1]),
       abilities,
-      allowShield: /Shield and still gain this benefit/i.test(text),
+      allowShield: !/(?:or|not) wielding a shield/i.test(text),
       source: local?.[index]?.name ?? feature.name,
     };
   }
@@ -425,20 +558,19 @@ export interface SyncedClass {
   englishSubclass?: ClassSubclass | undefined;
 }
 
-export type ProficiencyLabel =
-  | 'light'
-  | 'medium'
-  | 'heavy'
-  | 'shields'
-  | 'simple'
-  | 'martial'
-  | 'shortswords'
-  | 'thievesTools'
-  | 'tinkersTools';
+export type { ProficiencyLabel };
+
+export interface SyncLabels {
+  species: string;
+  background: string;
+}
+
+const DEFAULT_LABELS: SyncLabels = { species: 'Species', background: 'Background' };
 
 type Gains = Partial<Record<'armor' | 'weapons' | 'tools', ProficiencyLabel[]>>;
 
 const GAINS_2024: Record<string, Gains> = {
+  Artificer: { armor: ['light', 'medium', 'shields'], tools: ['tinkersTools'] },
   Barbarian: { armor: ['shields'], weapons: ['martial'] },
   Bard: { armor: ['light'] },
   Cleric: { armor: ['light', 'medium', 'shields'] },
@@ -473,10 +605,22 @@ export function multiclassGains(cls: ClassEntry | undefined): Gains {
   return (sourceEdition(cls.source) === '2014' ? GAINS_2014 : GAINS_2024)[name] ?? {};
 }
 
+function plainName(name: string): string {
+  return name
+    .trim()
+    .toLowerCase()
+    .replace(/ (?:weapons?|armou?r)$/, '');
+}
+
+function listsName(parts: readonly string[], name: string): boolean {
+  return parts
+    .flatMap((part) => part.split(/[,;]/))
+    .some((part) => plainName(part) === plainName(name));
+}
+
 function withNames(base: string, names: readonly string[]): string {
   const parts = base ? [base] : [];
-  for (const name of names)
-    if (!parts.join(', ').toLowerCase().includes(name.toLowerCase())) parts.push(name);
+  for (const name of names) if (!listsName(parts, name)) parts.push(name);
   return parts.join(', ');
 }
 
@@ -489,9 +633,128 @@ function withGains(
   const parts = base ? [base] : [];
   for (const key of gained) {
     const label = labels[key];
-    if (!parts.join(', ').toLowerCase().includes(label.toLowerCase())) parts.push(label);
+    if (!listsName(parts, label)) parts.push(label);
   }
   return parts.join(', ');
+}
+
+function reachedGains(
+  subclass: ClassSubclass | undefined,
+  english: ClassSubclass | undefined,
+  level: number,
+): GainStep[] {
+  return subclassGains(english ?? subclass).filter((step) => (step.at ?? 1) <= level);
+}
+
+function speedAllowed(grant: SpeedGrant, inventory: readonly InventoryItem[]): boolean {
+  const worn = inventory.flatMap((item) =>
+    item.equipped && item.armorType ? [item.armorType] : [],
+  );
+  if (grant.when === 'unarmored') return worn.length === 0;
+  return grant.when !== 'noHeavy' || !worn.includes('heavy');
+}
+
+function bestDefense(
+  character: Character,
+  options: readonly (UnarmoredDefense | null)[],
+): UnarmoredDefense | null {
+  return options.reduce(
+    (best, option) =>
+      option && (!best || defenseTotal(character, option) > defenseTotal(character, best))
+        ? option
+        : best,
+    null,
+  );
+}
+
+export interface HitPointInput {
+  classes: readonly SyncedClass[];
+  species?: SpeciesEntry | undefined;
+  englishSpecies?: SpeciesEntry | undefined;
+  level: number;
+  feats: readonly { id: string; name: string }[];
+}
+
+export function featureHitPoints(input: HitPointInput): {
+  bonus: number;
+  sources: string[];
+} {
+  let bonus = 0;
+  const sources: string[] = [];
+  const add = (
+    english: LeveledFeature[] | undefined,
+    local: LeveledFeature[] | undefined,
+    level: number,
+  ) =>
+    english?.forEach((feature, index) => {
+      if (feature.level > level) return;
+      const amount = hitPointBonus(
+        entriesToPlainText(feature.entries),
+        feature.level,
+        level,
+      );
+      if (amount === null) return;
+      bonus += amount;
+      sources.push(local?.[index]?.name ?? feature.name);
+    });
+  for (const entry of input.classes) {
+    add((entry.english ?? entry.cls)?.features, entry.cls?.features, entry.level);
+    add(
+      (entry.englishSubclass ?? entry.subclass)?.features,
+      entry.subclass?.features,
+      entry.level,
+    );
+  }
+  add(
+    namedEntries((input.englishSpecies ?? input.species)?.entries),
+    namedEntries(input.species?.entries),
+    input.level,
+  );
+  for (const feat of input.feats) {
+    const amount = FEAT_HIT_POINTS[feat.id]?.(input.level);
+    if (!amount) continue;
+    bonus += amount;
+    sources.push(feat.name);
+  }
+  return { bonus, sources };
+}
+
+function featureGrants(
+  cls: ClassEntry | undefined,
+  feature: ClassFeature | undefined,
+  level: number,
+): FeatureGrants | undefined {
+  return cls && feature
+    ? classFeatureGrants(feature.name, sourceEdition(cls.source), level)
+    : undefined;
+}
+
+function castingSource(entry: SyncedClass): CastingSource | undefined {
+  const base = entry.english ?? entry.cls;
+  if (!base || !entry.cls) return undefined;
+  const name = base.englishName ?? base.name;
+  const sub = entry.englishSubclass ?? entry.subclass;
+  const third = THIRD_CASTERS[name];
+  if (third && (sub?.englishName ?? sub?.name) !== third) return undefined;
+  const ability = CASTER_ABILITIES[name] ?? base.spellcastingAbility;
+  return ability && ABILITY_KEYS.includes(ability)
+    ? { name: entry.cls.name, ability, classId: name.toLowerCase() }
+    : undefined;
+}
+
+function backgroundFeatId(feat: string | undefined): string | undefined {
+  if (!feat || feat.includes(',') || feat.startsWith('any ')) return undefined;
+  return slugifySpell(feat.replace(/\s*\([^)]*\)$/, ''));
+}
+
+const TOOL_CHOICE =
+  /choose|of your choice|gaming set|musical instrument|artisan's tools|wybierz|do wyboru|wybran|zestaw do gier|instrumenty? muzyczn|rzemie/i;
+
+function withoutToolChoice(tools: string): string {
+  return tools
+    .split(/,\s*/)
+    .filter((part) => !TOOL_CHOICE.test(part))
+    .join(', ');
 }
 
 function dieOf(cls: ClassEntry): number {
@@ -512,6 +775,10 @@ export function syncClassFeatures(
     spellIndex?: SpellIndex;
     multiclass?: SyncedClass[];
     proficiencyLabels?: Record<ProficiencyLabel, string>;
+    labels?: SyncLabels;
+    locale?: Locale;
+    baseline?: boolean;
+    originFeat?: FeatEntry | undefined;
   } = {},
 ): Partial<Character> {
   const clsMechanics = mechanics.cls ?? cls;
@@ -521,74 +788,140 @@ export function syncClassFeatures(
   const manualFeatures = character.features.filter((f) => !f.auto);
   const autoFeatures: FeatureItem[] = [];
   const autoId = () => `auto-feature-${autoFeatures.length}`;
+  const labels = mechanics.labels ?? DEFAULT_LABELS;
+  const plainText = (entries: Entry[]) => entriesToPlainText(entries, mechanics.locale);
+  const isPlaceholder = (feature: ClassFeature, source: string, english: string) =>
+    / feature$/i.test(english) ||
+    (/^(?:ability score improvement|epic boon)$/i.test(english) &&
+      manualFeatures.some(
+        (item) =>
+          item.source === source &&
+          (item.featId !== undefined || item.name === feature.name),
+      ));
 
   const addClass = (
     entry: ClassEntry | undefined,
     sub: ClassSubclass | undefined,
     level: number,
+    english: ClassEntry | undefined,
+    englishSub: ClassSubclass | undefined,
   ) => {
     if (!entry) return;
     for (const group of [entry, sub])
-      for (const feature of group?.features ?? []) {
+      for (const [index, feature] of (group?.features ?? []).entries()) {
         if (feature.level > level) continue;
+        const source = `${group!.name} ${feature.level}`;
+        const own = group === entry;
+        const mechanical = own ? english?.features[index] : undefined;
+        if (
+          mechanical &&
+          (isPlaceholder(feature, source, mechanical.name) ||
+            (sub && mechanical.name === english!.subclassTitle))
+        )
+          continue;
+        const grants = own
+          ? featureGrants(english, mechanical, level)
+          : SUBCLASS_FEATURE_GRANTS[
+              `${(englishSub ?? sub!).features[index]?.name}|${sub!.source}`
+            ];
         autoFeatures.push({
           id: autoId(),
           name: feature.name,
-          source: `${group!.name} ${feature.level}`,
-          notes: entriesToPlainText(feature.entries),
+          source,
+          notes: plainText(feature.entries),
           auto: true,
+          ...(grants ? { grants } : {}),
         });
       }
   };
-  addClass(cls, subclass, primaryLevel);
-  for (const extra of extras) addClass(extra.cls, extra.subclass, extra.level);
+  addClass(cls, subclass, primaryLevel, clsMechanics, mechanics.subclass);
+  for (const extra of extras)
+    addClass(
+      extra.cls,
+      extra.subclass,
+      extra.level,
+      extra.english ?? extra.cls,
+      extra.englishSubclass,
+    );
 
   if (species) {
+    const grants = speciesGrants(species.id);
     autoFeatures.push({
       id: autoId(),
       name: species.name,
-      source: 'Species',
-      notes: entriesToPlainText(species.entries),
+      source: labels.species,
+      notes: plainText(species.entries),
       auto: true,
+      ...(grants ? { grants } : {}),
     });
   }
 
-  if (background?.feat) {
+  const featId = backgroundFeatId(backgroundMechanics?.feat);
+  const chosenFeat =
+    !featId &&
+    manualFeatures.some((item) => item.featId && item.source === background?.name);
+  if (background?.feat && !chosenFeat) {
     autoFeatures.push({
       id: autoId(),
       name: background.feat,
-      source: 'Background',
-      notes: entriesToPlainText(background.entries),
+      source: labels.background,
+      notes: mechanics.originFeat ? plainText(mechanics.originFeat.entries) : '',
       auto: true,
+      ...(featId ? { featId } : {}),
     });
   }
 
   const patch: Partial<Character> = {
     features: [...manualFeatures, ...autoFeatures],
   };
+  const everything = patch.features!;
+  const gains: GainStep[] = [
+    ...reachedGains(subclass, mechanics.subclass, primaryLevel),
+    ...extras.flatMap((extra) =>
+      reachedGains(extra.subclass, extra.englishSubclass, extra.level),
+    ),
+  ];
+  const featEffects = everything.flatMap((feature) =>
+    feature.featId ? (FEAT_EFFECTS[feature.featId] ?? []) : [],
+  );
+  const training = (kind: keyof Training): ProficiencyLabel[] =>
+    mechanics.baseline
+      ? []
+      : [...gains, ...featEffects].flatMap((entry) => entry[kind] ?? []);
 
   if (cls) {
-    patch.hitDice = extras.length
-      ? hitDiceText([
-          { count: primaryLevel, size: dieOf(cls) },
-          ...extras.map((extra) => ({ count: extra.level, size: dieOf(extra.cls!) })),
-        ])
-      : `${character.level}${cls.hitDie}`;
+    const own = dieOf(cls) || hitDicePools(character.hitDice)[0]?.size || 0;
+    patch.hitDice = hitDiceText(
+      [
+        { count: primaryLevel, size: own },
+        ...extras.map((extra) => ({ count: extra.level, size: dieOf(extra.cls!) })),
+      ].filter((pool) => pool.size > 0),
+    );
     const saves = clsMechanics!.savingThrows
       .split(',')
       .map((s) => ABILITY_NAME_TO_KEY[s.trim().toLowerCase()])
       .filter((k): k is AbilityKey => Boolean(k));
-    if (saves.length > 0) patch.savingThrowProficiencies = saves;
+    if (saves.length > 0)
+      patch.savingThrowProficiencies = mechanics.baseline
+        ? saves
+        : [
+            ...new Set([
+              ...saves,
+              ...gains.flatMap((step) => step.saves ?? []),
+              ...everything.flatMap((feature) => feature.grants?.saves ?? []),
+            ]),
+          ];
 
-    const gains = extras.map((extra) => multiclassGains(extra.english ?? extra.cls));
+    const joined = extras.map((extra) => multiclassGains(extra.english ?? extra.cls));
     const granted = manualFeatures.flatMap((feature) =>
       feature.grants ? [feature.grants] : [],
     );
     patch.armorProficiencies = withGains(
       cls.armorProficiencies,
       [
-        ...gains.flatMap((gain) => gain.armor ?? []),
+        ...joined.flatMap((gain) => gain.armor ?? []),
         ...granted.flatMap((grant) => grant.armor ?? []),
+        ...training('armor'),
       ],
       mechanics.proficiencyLabels,
     );
@@ -596,8 +929,9 @@ export function syncClassFeatures(
       withGains(
         cls.weaponProficiencies,
         [
-          ...gains.flatMap((gain) => gain.weapons ?? []),
+          ...joined.flatMap((gain) => gain.weapons ?? []),
           ...granted.flatMap((grant) => grant.weapons ?? []),
+          ...training('weapons'),
         ],
         mechanics.proficiencyLabels,
       ),
@@ -606,34 +940,85 @@ export function syncClassFeatures(
   }
 
   const grantedTools = manualFeatures.flatMap((feature) => feature.grants?.tools ?? []);
+  const listedTools = (source: ToolChoiceSource, tools: string | undefined) =>
+    tools && manualFeatures.some((feature) => feature.grants?.toolChoice === source)
+      ? withoutToolChoice(tools)
+      : tools;
   const toolProficiencies = withGains(
     withNames(
-      [cls?.toolProficiencies, background?.tools].filter(Boolean).join(', '),
+      [
+        listedTools('class', cls?.toolProficiencies),
+        listedTools('background', background?.tools),
+      ]
+        .filter(Boolean)
+        .join(', '),
       grantedTools,
     ),
-    cls
-      ? extras.flatMap((extra) => multiclassGains(extra.english ?? extra.cls).tools ?? [])
-      : [],
+    [
+      ...(cls
+        ? extras.flatMap(
+            (extra) => multiclassGains(extra.english ?? extra.cls).tools ?? [],
+          )
+        : []),
+      ...training('tools'),
+    ],
     mechanics.proficiencyLabels,
   );
   if (cls || background) patch.toolProficiencies = toolProficiencies;
 
   if (species) {
+    const speeds = mechanics.baseline
+      ? []
+      : [
+          ...everything.flatMap((feature) => feature.grants?.speed ?? []),
+          ...featEffects.flatMap((effect) => effect.speed ?? []),
+        ].filter((grant) => speedAllowed(grant, character.inventory));
+    const walk =
+      Math.max(
+        species.walkSpeed,
+        ...manualFeatures.map((feature) => feature.grants?.walkSpeed ?? 0),
+      ) + speeds.reduce((sum, grant) => sum + (grant.bonus ?? 0), 0);
+    const equal = (kind: 'climb' | 'swim') =>
+      speeds.some((grant) => grant[kind]) ? walk : 0;
     patch.speed = {
-      walk: species.walkSpeed,
+      walk,
       fly: species.flySpeed,
-      swim: species.swimSpeed,
-      climb: species.climbSpeed,
+      swim: Math.max(species.swimSpeed, equal('swim')),
+      climb: Math.max(species.climbSpeed, equal('climb')),
     };
   }
 
-  if (backgroundMechanics?.skills) {
-    const backgroundSkillIds = parseFixedSkillIds(backgroundMechanics.skills);
-    const merged = new Set([...character.skillProficiencies, ...backgroundSkillIds]);
-    patch.skillProficiencies = [...merged];
-  }
+  const fixedSkills = [
+    ...parseFixedSkillIds(backgroundMechanics?.skills ?? ''),
+    ...gains.flatMap((step) => step.skills ?? []),
+  ];
+  if (backgroundMechanics?.skills || fixedSkills.length)
+    patch.skillProficiencies = [
+      ...new Set([...character.skillProficiencies, ...fixedSkills]),
+    ];
 
-  patch.unarmoredDefense =
+  const baseCon = abilityModifier(character.abilities.con);
+  const known = [
+    {
+      cls,
+      english: clsMechanics,
+      subclass,
+      englishSubclass: mechanics.subclass,
+      level: primaryLevel,
+    },
+    ...extras,
+  ];
+  const casting = known.flatMap((entry) => castingSource(entry) ?? []);
+  if (JSON.stringify(casting) !== JSON.stringify(character.casting ?? []))
+    patch.casting = casting;
+  const edition =
+    clsMechanics && sourceRank(clsMechanics.source) > 0
+      ? sourceEdition(clsMechanics.source)
+      : undefined;
+  if (edition && edition !== character.edition) patch.edition = edition;
+
+  const natural = species && NATURAL_ARMOR[species.id];
+  const classDefense =
     parseUnarmoredDefense(clsMechanics?.features, primaryLevel, cls?.features) ??
     parseUnarmoredDefense(
       (mechanics.subclass ?? subclass)?.features,
@@ -650,50 +1035,33 @@ export function syncClassFeatures(
         ),
       null,
     );
+  patch.unarmoredDefense = bestDefense(character, [
+    classDefense,
+    natural ? { ...natural, source: species.name } : null,
+    ...everything.map((feature) => {
+      const defense = feature.featId ? FEAT_ARMOR_CLASS[feature.featId] : undefined;
+      return defense ? { ...defense, source: feature.name } : null;
+    }),
+  ]);
 
-  if (cls || species) {
-    let hpBonus = 0;
-    const hpSources: string[] = [];
-    const addHitPoints = (
-      english: LeveledFeature[] | undefined,
-      local: LeveledFeature[] | undefined,
-      level: number,
-    ) =>
-      english?.forEach((feature, index) => {
-        if (feature.level > level) return;
-        const amount = hitPointBonus(
-          entriesToPlainText(feature.entries),
-          feature.level,
-          level,
-        );
-        if (amount === null) return;
-        hpBonus += amount;
-        hpSources.push(local?.[index]?.name ?? feature.name);
-      });
-    addHitPoints(clsMechanics?.features, cls?.features, primaryLevel);
-    addHitPoints(
-      (mechanics.subclass ?? subclass)?.features,
-      subclass?.features,
-      primaryLevel,
+  const raised = characterModifier(character, 'con') - baseCon;
+  if (cls || species || raised || patch.features!.some((feature) => feature.featId)) {
+    const { bonus, sources } = featureHitPoints({
+      classes: known,
+      species,
+      englishSpecies: mechanics.species,
+      level: character.level,
+      feats: patch.features!.flatMap((feature) =>
+        feature.featId ? [{ id: feature.featId, name: feature.name }] : [],
+      ),
+    });
+    const hp = withFeatureHp(
+      character.hp,
+      bonus + raised * character.level,
+      raised
+        ? [...sources, ...abilityBonusItems(character, 'con').map((item) => item.name)]
+        : sources,
     );
-    for (const extra of extras) {
-      addHitPoints(
-        (extra.english ?? extra.cls)!.features,
-        extra.cls!.features,
-        extra.level,
-      );
-      addHitPoints(
-        (extra.englishSubclass ?? extra.subclass)?.features,
-        extra.subclass?.features,
-        extra.level,
-      );
-    }
-    addHitPoints(
-      namedEntries((mechanics.species ?? species)?.entries),
-      namedEntries(species?.entries),
-      character.level,
-    );
-    const hp = withFeatureHp(character.hp, hpBonus, hpSources);
     if (
       hp.featureBonus !== character.hp.featureBonus ||
       (hp.featureSources ?? []).join('\n') !==
@@ -706,11 +1074,13 @@ export function syncClassFeatures(
   if (spellIndex && spellIndex.size > 0 && (cls || subclass)) {
     const granted = [
       ...collectGrantedSpellSlugs(clsMechanics?.features, primaryLevel).map(
-        (slug) => [slug, clsMechanics!.name] as const,
+        (slug) => [slug, (cls ?? clsMechanics)!.name] as const,
       ),
-      ...collectGrantedSpellSlugs(
-        (mechanics.subclass ?? subclass)?.features,
+      ...subclassSpellSlugs(
+        mechanics.subclass ?? subclass,
         primaryLevel,
+        false,
+        character.circleLand,
       ).map((slug) => [slug, (subclass ?? mechanics.subclass)!.name] as const),
       ...extras.flatMap((extra) => {
         const base = extra.english ?? extra.cls!;
@@ -719,7 +1089,7 @@ export function syncClassFeatures(
           ...collectGrantedSpellSlugs(base.features, extra.level).map(
             (slug) => [slug, extra.cls!.name] as const,
           ),
-          ...collectGrantedSpellSlugs(sub?.features, extra.level).map(
+          ...subclassSpellSlugs(sub, extra.level, false, character.circleLand).map(
             (slug) => [slug, (extra.subclass ?? sub)!.name] as const,
           ),
         ];

@@ -5,6 +5,7 @@ import { generatedItems } from '@/features/spellbook/testCatalog';
 import {
   abilityChoiceComplete,
   abilityIncrease,
+  capstoneIncrease,
   averageGain,
   choicesAt,
   combinedCasting,
@@ -12,7 +13,6 @@ import {
   hitPointIncrease,
   levelUpPatch,
   needsSubclass,
-  slotSummary,
   slotsFromProfile,
   subclassLevel,
   targetClass,
@@ -90,6 +90,22 @@ describe('level up rules', () => {
     expect(abilityChoiceComplete({ mode: 'later' })).toBe(true);
   });
 
+  it('raises scores with the level 20 features of the Barbarian and Monk', () => {
+    const scores = { str: 20, dex: 18, con: 23, int: 8, wis: 22, cha: 8 };
+    const raised = (id: string, level: number) =>
+      capstoneIncrease(
+        scores,
+        classes.find((entry) => entry.id === id),
+        level,
+      );
+    expect(raised('barbarian', 20)).toEqual({ ...scores, str: 24, con: 25 });
+    expect(raised('barbarian-phb', 20)).toEqual({ ...scores, str: 24, con: 24 });
+    expect(raised('monk', 20)).toEqual({ ...scores, dex: 22, wis: 25 });
+    expect(raised('monk', 19)).toEqual(scores);
+    expect(raised('wizard', 20)).toEqual(scores);
+    expect(capstoneIncrease(scores, undefined, 20)).toEqual(scores);
+  });
+
   it('builds spell slots and keeps used slots', () => {
     const wizard = castingProfile(cls('wizard'), undefined, 3, 3, '2024')!;
     const slots = slotsFromProfile(wizard, [
@@ -100,7 +116,6 @@ describe('level up rules', () => {
       { level: 1, longRestMax: 4, usedLongRest: 3, shortRestMax: 0, usedShortRest: 0 },
       { level: 2, longRestMax: 2, usedLongRest: 2, shortRestMax: 0, usedShortRest: 0 },
     ]);
-    expect(slotSummary(slots)).toBe('1: 4, 2: 2');
     const warlock = castingProfile(cls('warlock'), undefined, 5, 3, '2024')!;
     expect(
       slotsFromProfile(warlock, [
@@ -116,7 +131,6 @@ describe('level up rules', () => {
         { level: 1, longRestMax: 4, usedLongRest: 0, shortRestMax: 1, usedShortRest: 0 },
       ]),
     );
-    expect(slotSummary([])).toBe('');
   });
 
   it('applies the level up with retroactive Constitution hit points', () => {
@@ -135,6 +149,7 @@ describe('level up rules', () => {
     });
     expect(patch).toEqual({
       level: 4,
+      xp: 2700,
       hp: { current: 31, max: 39, temp: 2 },
       abilities: { ...hero.abilities, con: 14 },
       subclass: 'Champion|XPHB',
@@ -152,7 +167,20 @@ describe('level up rules', () => {
           spellSlots: null,
         },
       ),
-    ).toEqual({ level: 20, hp: hero.hp });
+    ).toEqual({ level: 20, xp: 355000, hp: hero.hp });
+    expect(
+      levelUpPatch(
+        { ...hero, xp: 5000 },
+        {
+          gain: 0,
+          abilities: hero.abilities,
+          subclass: '',
+          features: [],
+          spellSlots: null,
+          languages: ['Giant'],
+        },
+      ),
+    ).toEqual({ level: 4, hp: hero.hp, languages: 'Giant' });
   });
 
   it('finds the class a level goes to', () => {
@@ -243,5 +271,68 @@ describe('level up rules', () => {
       levelUpPatch(hero, { ...base, subclass: '', target: { kind: 'extra', id: 'r' } })
         .multiclass,
     ).toEqual([hero.multiclass[0], { ...hero.multiclass[1], level: 2 }]);
+  });
+});
+
+describe('level up patch with class choices', () => {
+  const hero = {
+    ...createCharacter('Vex'),
+    className: 'fighter',
+    level: 1,
+    skillProficiencies: ['athletics'],
+    spells: [],
+  };
+  const base = {
+    gain: 5,
+    abilities: hero.abilities,
+    subclass: '',
+    features: [],
+    spellSlots: null,
+  };
+
+  it('adds skills, expertise, spells, uses, and a casting ability', () => {
+    const spell = { id: 's', name: 'Light', level: 0, prepared: true };
+    const uses = {
+      id: 'r',
+      key: 'rage',
+      name: 'Rage',
+      max: 2,
+      used: 0,
+      reset: 'long',
+    } as const;
+    const changes = {
+      ...base,
+      spellcastingAbility: 'cha',
+      skills: ['athletics', 'arcana'],
+      expertise: ['arcana'],
+      spells: [spell as never],
+      resources: [uses],
+    } as const;
+    expect(
+      levelUpPatch(hero, {
+        ...changes,
+        skills: [...changes.skills],
+        expertise: [...changes.expertise],
+        spells: [...changes.spells],
+        resources: [...changes.resources],
+      }),
+    ).toMatchObject({
+      spellcastingAbility: 'cha',
+      skillProficiencies: ['athletics', 'arcana'],
+      skillExpertise: ['arcana'],
+      spells: [spell],
+      resources: [uses],
+    });
+    const same = levelUpPatch(
+      { ...hero, spellcastingAbility: 'int' },
+      { ...base, spellcastingAbility: 'cha', resources: [], skills: [], spells: [] },
+    );
+    for (const key of [
+      'spellcastingAbility',
+      'resources',
+      'skillProficiencies',
+      'spells',
+    ])
+      expect(same).not.toHaveProperty(key);
   });
 });

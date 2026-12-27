@@ -31,8 +31,8 @@ describe('crafting rules', () => {
   it('works out the days and materials of the 2024 rules', () => {
     expect(nonmagicalPlan(1500)).toEqual({ days: 150, cost: 750 });
     expect(nonmagicalPlan(50)).toEqual({ days: 5, cost: 25 });
-    expect(nonmagicalPlan(0.5)).toEqual({ days: 1, cost: 0 });
-    expect(nonmagicalPlan(15)).toEqual({ days: 2, cost: 7 });
+    expect(nonmagicalPlan(0.5)).toEqual({ days: 1, cost: 0.25 });
+    expect(nonmagicalPlan(15)).toEqual({ days: 2, cost: 7.5 });
     expect(magicItemPlan('rare', false)).toEqual({ days: 50, cost: 2000 });
     expect(magicItemPlan('common', true)).toEqual({ days: 3, cost: 25 });
     expect(spellScrollPlan(0)).toEqual({ days: 1, cost: 15 });

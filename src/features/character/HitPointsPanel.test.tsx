@@ -240,6 +240,26 @@ describe('HitPointsPanel', () => {
     expect(screen.queryByRole('group', { name: 'Death saves' })).toBeNull();
   });
 
+  it('asks before healing a character that died', async () => {
+    mount(
+      hero({
+        hp: { current: 0, max: 30, temp: 0 },
+        deathSaves: { successes: 0, failures: 3 },
+      }),
+    );
+    fireEvent.change(screen.getByRole('spinbutton', { name: 'Amount' }), {
+      target: { value: '5' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Heal' }));
+    expect(useDialogStore.getState().request?.initialFocus).toBe('cancel');
+    await answer(false);
+    expect(currentCharacter().hp.current).toBe(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Heal' }));
+    await answer(true);
+    expect(currentCharacter().hp.current).toBe(5);
+    expect(currentCharacter().deathSaves).toEqual({ successes: 0, failures: 0 });
+  });
+
   it('ignores a death save roll that the dice store rejects', () => {
     mount(hero({ hp: { current: 0, max: 30, temp: 0 } }));
     act(() => useRollStore.setState({ roll: () => null }));

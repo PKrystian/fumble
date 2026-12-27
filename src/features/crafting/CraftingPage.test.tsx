@@ -154,7 +154,7 @@ describe('crafting calculator', () => {
     });
     expect(within(result()).getByText('150 GP')).toBeVisible();
     fireEvent.change(kind, { target: { value: 'potion' } });
-    expect(within(result()).getByText('1 days of 8 hours')).toBeVisible();
+    expect(within(result()).getByText('1 day of 8 hours')).toBeVisible();
     expect(
       within(result()).getByText('Proficiency with an Herbalism Kit.'),
     ).toBeVisible();

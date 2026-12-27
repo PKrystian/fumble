@@ -1,5 +1,5 @@
 import { downloadTextFile as downloadLootFile } from '@/features/storage/downloadFile';
-import type { CompendiumEntryBase } from '@/data/compendium/types';
+import type { CompendiumEntryBase, ItemEntry } from '@/data/compendium/types';
 import { sourceName } from '@/data/compendium/sources';
 import { itemRarityLabel, itemTypeLabel } from '@/features/compendium/filterValues';
 import { localizePlainText } from '@/features/compendium/markup';
@@ -29,7 +29,9 @@ export function displayLootItem(
     original: current?.englishName,
     type: itemTypeLabel(item.type, locale),
     rarity: itemRarityLabel(item.rarity, locale),
-    attunement: localizePlainText(item.attunement, locale),
+    attunement:
+      (current as Partial<ItemEntry> | undefined)?.attunement ||
+      localizePlainText(item.attunement, locale),
     source: sourceName(item.source, locale),
     missing: !current,
   };

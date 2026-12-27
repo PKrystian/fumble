@@ -5,17 +5,22 @@ import {
   boardSize,
   cellCenter,
   hexPoints,
+  pointOnBoard,
   pointToCell,
   tokenCenter,
 } from './geometry';
 import {
   cellsAround,
   clampToken,
+  fitToImage,
   freeSpot,
   gridDistance,
   hexDistance,
+  imageSpan,
   isBattleMapData,
+  scaledGrid,
   squaresBetween,
+  tokenAt,
   tokenCells,
   defaultBattleMap,
   type MapToken,
@@ -126,5 +131,87 @@ describe('hex grids', () => {
     expect(pointToCell('hex', 10, 5, -30, 5)).toBeNull();
     expect(pointToCell('square', 20, 15, 85, 41)).toEqual({ x: 2, y: 1 });
     expect(pointToCell('square', 20, 15, 801, 41)).toBeNull();
+  });
+});
+
+describe('maps without a grid', () => {
+  it('keeps exact positions and accepts them only without a grid', () => {
+    const map = { ...defaultBattleMap(), grid: 'none', tokens: [token({ x: 2.25 })] };
+    expect(isBattleMapData(map)).toBe(true);
+    expect(isBattleMapData({ ...map, grid: 'square' })).toBe(false);
+    for (const x of [-0.5, 19.5, NaN, '2'])
+      expect(isBattleMapData({ ...map, tokens: [token({ x: x as number })] })).toBe(
+        false,
+      );
+    expect(clampToken(token({ x: 1.23456, y: 30 }), 10, 8, 'none')).toMatchObject({
+      x: 1.23,
+      y: 7,
+    });
+    expect(clampToken(token({ x: 1.6, y: 2.4 }), 10, 8)).toMatchObject({ x: 2, y: 2 });
+    expect(clampToken(token({ x: 9.4, y: 2.4 }), 10, 8, 'hex')).toMatchObject({
+      x: 9,
+      y: 2,
+    });
+  });
+
+  it('measures straight lines and finds the token under a point', () => {
+    expect(gridDistance('none', { x: 0, y: 0 }, { x: 3, y: 4 })).toBe(5);
+    const near = token({ x: 0, y: 0 });
+    expect(squaresBetween(near, token({ x: 1, y: 0 }), 'none')).toBe(1);
+    expect(squaresBetween(near, token({ x: 6, y: 8 }), 'none')).toBe(10);
+    expect(squaresBetween(near, token({ x: 0, y: 0, size: 4 }), 'none')).toBeCloseTo(
+      0.62,
+      1,
+    );
+    expect(squaresBetween(near, token({ x: 0.1, y: 0 }), 'none')).toBeCloseTo(0.1);
+    const low = token({ id: 'low', x: 1.5, y: 1.5, size: 2 });
+    const top = token({ id: 'top', x: 2, y: 2 });
+    expect(tokenAt([low, top], { x: 2.5, y: 2.5 })?.id).toBe('top');
+    expect(tokenAt([low, top], { x: 1.7, y: 2.4 })?.id).toBe('low');
+    expect(tokenAt([low, top], { x: 1.5, y: 1.5 })).toBeUndefined();
+    expect(pointOnBoard(20, 15, 50, 9000)).toEqual({ x: 1.25, y: 15 });
+    expect(pointOnBoard(20, 15, -5, 20)).toEqual({ x: 0, y: 0.5 });
+    expect(cellCenter('none', { x: 1.5, y: 2 })).toEqual({ x: 60, y: 80 });
+    expect(tokenCells(token({ x: 1.4, y: 0.6 }), 10, 10, 'none')).toEqual([11]);
+    expect(cellsAround(token({ x: 0.4, y: 0.4 }), 1, 5, 5, 'none')).toEqual([0, 1, 5, 6]);
+  });
+
+  it('works out the size of the map from an image', () => {
+    expect(scaledGrid(30.4, 1.5)).toEqual({ columns: 30, rows: 20 });
+    expect(scaledGrid(200, 2)).toEqual({ columns: 60, rows: 30 });
+    expect(scaledGrid(50, 0.5)).toEqual({ columns: 30, rows: 60 });
+    expect(scaledGrid(1, 1)).toEqual({ columns: 5, rows: 5 });
+    expect(scaledGrid(60, 0.01)).toEqual({ columns: 5, rows: 60 });
+    expect(imageSpan(20, 10, 1)).toBe(10);
+    expect(imageSpan(20, 15, 1)).toBe(15);
+    expect(imageSpan(20, 21, 1)).toBe(20);
+  });
+
+  it('keeps tokens and fog on the same spot of the image', () => {
+    const data = {
+      ...defaultBattleMap(),
+      grid: 'none' as const,
+      columns: 10,
+      rows: 10,
+      revealed: ['0', '99'],
+      tokens: [token({ x: 4.5, y: 4.5 })],
+    };
+    const larger = fitToImage(data, 1, 20, { width: 10, height: 10 });
+    expect(larger).toMatchObject({ columns: 20, rows: 20 });
+    expect(larger.revealed).toEqual(['0-1', '20-21', '378-379', '398-399']);
+    expect(larger.tokens[0]).toMatchObject({ x: 9.5, y: 9.5 });
+    const wide = fitToImage(data, 2, 10, { width: 10, height: 10 });
+    expect(wide).toMatchObject({ columns: 10, rows: 5, revealed: ['49'] });
+    expect(wide.tokens[0]).toMatchObject({ x: 4.5, y: 2 });
+    const tall = fitToImage({ ...data, revealed: ['0-99'] }, 1, 10, {
+      width: 5,
+      height: 5,
+    });
+    expect(tall.revealed).toEqual(['0-99']);
+    const shifted = fitToImage({ ...data, revealed: ['0-99'] }, 1, 10, {
+      width: 20,
+      height: 20,
+    });
+    expect(shifted.revealed).toEqual(['0-4', '10-14', '20-24', '30-34', '40-44']);
   });
 });

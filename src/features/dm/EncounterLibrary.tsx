@@ -1,5 +1,7 @@
+import { Plus, Trash2 } from 'lucide-react';
 import { useRef } from 'react';
 import { useT } from '@/i18n/useT';
+import { copyName } from '@/features/ui/copyName';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { Button, TextInput } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
@@ -41,7 +43,7 @@ export function EncounterLibrary({
         {t('encounter.library', { count: data.library.length })}
       </summary>
       <form
-        className="grid items-end gap-2 sm:grid-cols-[minmax(0,1fr)_auto_auto]"
+        className="grid items-end gap-2 grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto_auto]"
         onSubmit={(event) => {
           event.preventDefault();
           if (!valid || !data.draft.name.trim() || (full && !data.selectedId)) return;
@@ -66,7 +68,7 @@ export function EncounterLibrary({
           {t(data.selectedId ? 'encounter.updateNamed' : 'encounter.saveNamed')}
         </Button>
         <Button ref={newRef} onClick={() => confirmReplace(startNew)}>
-          {t('encounter.newDraft')}
+          <Plus size={16} aria-hidden="true" /> {t('encounter.newDraft')}
         </Button>
       </form>
       <p className="text-sm text-ink-300">{t('encounter.libraryHelp')}</p>
@@ -105,10 +107,14 @@ export function EncounterLibrary({
                   aria-label={t('encounter.duplicateNamed', { name: row.name })}
                   disabled={full}
                   onClick={() => {
-                    const suffix = t('encounter.copySuffix');
                     duplicate(
                       row.id,
-                      row.name.slice(0, ENCOUNTER_NAME_LIMIT - suffix.length) + suffix,
+                      copyName(
+                        row.name,
+                        data.library.map((item) => item.name),
+                        t,
+                        ENCOUNTER_NAME_LIMIT,
+                      ),
                     );
                     announce(t('encounter.duplicated'));
                   }}
@@ -141,7 +147,7 @@ export function EncounterLibrary({
                     });
                   }}
                 >
-                  {t('common.delete')}
+                  <Trash2 size={16} aria-hidden="true" /> {t('common.delete')}
                 </Button>
               </div>
             </li>

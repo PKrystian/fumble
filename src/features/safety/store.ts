@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { followStoredChanges, fumbleStorage } from '@/features/storage/safeStorage';
+import { mergeStored, protectedStorage } from '@/features/storage/keptData';
+import { followStoredChanges } from '@/features/storage/safeStorage';
 import {
   CUSTOM_LIMIT,
   defaultSafety,
@@ -35,10 +36,7 @@ export const useSafetyStore = create<SafetyState>()(
       return {
         ...defaultSafety(),
         setRating: (topic, rating) => {
-          const ratings = { ...get().sheet.ratings };
-          if (rating === 'ok') delete ratings[topic];
-          else ratings[topic] = rating;
-          sheet({ ratings });
+          sheet({ ratings: { ...get().sheet.ratings, [topic]: rating } });
         },
         updateSheet: (patch) => sheet(patch),
         addCustom: (label) => {
@@ -90,14 +88,13 @@ export const useSafetyStore = create<SafetyState>()(
     {
       name: SAFETY_KEY,
       version: SAFETY_VERSION,
-      storage: fumbleStorage,
+      storage: protectedStorage(SAFETY_VERSION),
       partialize: ({ sheet, responses, expectations }) => ({
         sheet,
         responses,
         expectations,
       }),
-      merge: (persisted, current) =>
-        isSafetyData(persisted) ? { ...current, ...persisted } : current,
+      merge: mergeStored(SAFETY_KEY, isSafetyData),
     },
   ),
 );

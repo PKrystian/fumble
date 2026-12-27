@@ -7,6 +7,7 @@ import { useContentModeStore } from '@/features/ui/contentModeStore';
 import { Button } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
 import { Link } from '@/i18n/path';
+import { LoadErrorNotice } from '@/features/generators/DataStatus';
 import { useT } from '@/i18n/useT';
 import { tierForLevel } from './loot';
 import type { LootReward, LootResult } from './lootData';
@@ -74,15 +75,10 @@ function LootRoller({ party, name }: { party: LootParty | null; name: string }) 
         </p>
       )}
       {status === 'error' && (
-        <div
-          role="alert"
-          className="notice notice-error flex flex-wrap items-center gap-2"
-        >
-          <span>{t('encounter.loot.loadError')}</span>
-          <Button size="sm" onClick={() => setRetryKey((value) => value + 1)}>
-            {t('common.retry')}
-          </Button>
-        </div>
+        <LoadErrorNotice
+          text={t('encounter.loot.loadError')}
+          retry={() => setRetryKey((value) => value + 1)}
+        />
       )}
       <div className="flex flex-wrap gap-2">
         <Button disabled={disabled} onClick={() => roll('minor')}>

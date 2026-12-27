@@ -1,7 +1,9 @@
 import type { Entry } from '@/data/compendium/entry';
 import {
   bookAnchorName,
+  bookLabels,
   findBookEntry,
+  hasBookReference,
   matchesBookEntry,
   type ReaderAnchor,
 } from './readerAnchor';
@@ -28,6 +30,48 @@ export function chapterForAnchor(chapters: Entry[], anchor: ReaderAnchor): numbe
     ),
   );
   return index === -1 ? 0 : index;
+}
+
+export function requestedReaderChapter(
+  chapters: Entry[],
+  requested: number,
+  anchor: ReaderAnchor,
+  translated: (index: number) => Entry | undefined,
+): number {
+  const name = anchor.name ? bookAnchorName(anchor.name) : '';
+  if (!name || anchor.section || !chapters[requested]) return requested;
+  const headed = (chapter: Entry | undefined) =>
+    findBookEntry(chapter, (entry) => matchesBookEntry(entry, name)) !== undefined;
+  const linked = (chapter: Entry | undefined) => hasBookReference(chapter, name);
+  for (const found of [headed, linked]) {
+    if (found(chapters[requested]) || found(translated(requested))) return requested;
+    const index = chapters.findIndex(
+      (chapter, position) => found(chapter) || found(translated(position)),
+    );
+    if (index >= 0) return index;
+  }
+  return requested;
+}
+
+function labelTarget(
+  root: HTMLElement,
+  original: Entry | undefined,
+  name: string,
+): HTMLElement | undefined {
+  for (const [type, selector] of [
+    ['table', '[data-table-caption]'],
+    ['image', 'figcaption'],
+  ] as const) {
+    const shown = [...root.querySelectorAll<HTMLElement>(selector)];
+    const named = shown.find((item) => bookAnchorName(item.textContent ?? '') === name);
+    if (named) return named;
+    const labels = bookLabels(original, type);
+    const position = labels.indexOf(name);
+    if (position >= 0 && labels.length === shown.length) return shown[position];
+  }
+  return [...root.querySelectorAll<HTMLElement>('[data-inset-title]')].find(
+    (item) => bookAnchorName(item.textContent ?? '') === name,
+  );
 }
 
 export function resolveReaderTarget(
@@ -60,6 +104,9 @@ export function resolveReaderTarget(
     };
   }
 
+  const label = name ? labelTarget(root, original, name) : undefined;
+  if (label) return { target: label };
+
   const reference = name
     ? [...root.querySelectorAll<HTMLElement>('[data-entry-reference]')].find(
         (entry) =>
@@ -68,6 +115,12 @@ export function resolveReaderTarget(
       )
     : undefined;
   if (reference) return { target: reference, notice: 'reference' as const };
+  const mention = name
+    ? [...root.querySelectorAll<HTMLElement>('a')].find(
+        (link) => bookAnchorName(link.textContent ?? '') === name,
+      )
+    : undefined;
+  if (mention) return { target: mention, notice: 'reference' as const };
 
   if (anchor.page !== null) {
     let nearest: HTMLElement | undefined;

@@ -45,14 +45,17 @@ export function GlobalSearch({ compact = false, placeholder }: GlobalSearchProps
       onClick={() => setOpen(true)}
       onPointerEnter={preloadPalette}
       onFocus={preloadPalette}
-      aria-label={t('search.title')}
+      aria-keyshortcuts="Control+K Meta+K"
       className="w-full justify-start text-ink-400"
     >
       <Search size={16} aria-hidden="true" />
       <span className="min-w-0 flex-1 truncate text-left">
         {placeholder ?? t('search.placeholder')}
       </span>
-      <kbd className="rounded border border-ink-600 px-1.5 py-0.5 text-xs font-medium text-ink-400">
+      <kbd
+        aria-hidden="true"
+        className="hidden rounded border border-ink-600 px-1.5 py-0.5 text-xs font-medium text-ink-400 md:inline"
+      >
         {t('search.shortcut')}
       </kbd>
     </Button>

@@ -159,12 +159,12 @@
               ]
             },
             "jako {@action Search|XPHB} akcji, postać może sprawdzić odciski i wykonać test Mądrości ({@skill Survival|XPHB}) {@dc 10}, identyfikując je po udanym teście jako należące do osób o średnich i małych butach, niektóre z nich to goblinoidy. Drzwi otwierają się, ukazując korytarz prowadzący na północ do obszaru 1.",
-            "Postać przeszukująca pobliski obszar znajduje jaskinię 50 stóp od drzwi biblioteki. Postać, która bierze {@action Study|XPHB} akcji i odnosi sukces na test Inteligencji ({@skill Nature|XPHB}) {@dc 10} określa jaskinię prowadzącą do jaskini niedźwiedzia. To wejście do jaskini prowadzi do obszaru 3."
+            "Postać przeszukująca pobliski obszar znajduje jaskinię 150 stóp od drzwi biblioteki. Postać, która bierze {@action Study|XPHB} akcji i odnosi sukces na test Inteligencji ({@skill Nature|XPHB}) {@dc 10} określa jaskinię prowadzącą do jaskini niedźwiedzia. To wejście do jaskini prowadzi do obszaru 3."
           ]
         },
         {
           "type": "section",
-          "name": "Funkcje biblioteki",
+          "name": "Cechy biblioteki",
           "page": 229,
           "id": "482",
           "entries": [
@@ -193,7 +193,7 @@
               "page": 229,
               "id": "485",
               "entries": [
-                "Postać, która przesłuchuje goblina lub hobgoblina i kończy się sukcesem w teście Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 15}, dowiaduje się, co następuje.",
+                "Postać, która przesłuchuje goblina lub hobgoblina i zda test Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 15}, dowiaduje się, co następuje.",
                 {
                   "type": "entries",
                   "id": "486",
@@ -232,7 +232,7 @@
                                 "type": "internal",
                                 "path": "adventure/FRAiF/176-map-07.001-lost-library-upper-level.webp"
                               },
-                              "imageType": "mapa",
+                              "imageType": "map",
                               "title": "Mapa 7.1: Górny poziom zaginionej biblioteki",
                               "width": 4096,
                               "height": 2650,
@@ -1096,7 +1096,7 @@
                       ]
                     },
                     "Jeśli drużyna nie wycofa się, gobliny i worgi rozpoczynają walkę.",
-                    "Jeśli brama do klatki się zamknie, zamknie się. Klatka ma stulecia i żaden z goblinów nie ma do niej klucza. jako {@action Utilize|XPHB} akcja, postać może spróbować otworzyć zamek za pomocą Narzędzi Złodziei, co zakończy się sukcesem w teście Zręczności ({@skill Sleight of Hand|XPHB}) {@dc 10}. Aby otworzyć stare żelazne pręty klatki, stworzenie musi odnieść test Siły ({@skill Athletics|XPHB}) {@dc 20} jako akcję. Poprzeczki klatki są na tyle szerokie, że Małe stworzenia mogą się między nimi prześlizgiwać.",
+                    "Jeśli brama do klatki się zamknie, zamknie się. Klatka ma stulecia i żaden z goblinów nie ma do niej klucza. jako {@action Utilize|XPHB} akcja, postać może spróbować otworzyć zamek za pomocą Narzędzi Złodziei, zdając test Zręczności ({@skill Sleight of Hand|XPHB}) {@dc 10}. Aby otworzyć stare żelazne pręty klatki, stworzenie musi zdać test Siły ({@skill Athletics|XPHB}) {@dc 20} jako akcję. Poprzeczki klatki są na tyle szerokie, że Małe stworzenia mogą się między nimi prześlizgiwać.",
                     {
                       "type": "entries",
                       "name": "Skarb",
@@ -1288,7 +1288,7 @@
                         "Drzwi otwierają się, ukazując sypialnię zawierającą zatęchłe meble. Drugie drzwi znajdują się na przeciwległej ścianie."
                       ]
                     },
-                    "Powell i jej goblińskie sługi wiedzą o tym pokoju, ale nie mają powodu tu przychodzić, wchodząc do rotundy (obszar 8) przez obszar 2 lub 5. Dlatego to pomieszczenie jest bezpieczniejsze niż inne części biblioteki. Jeśli impreza zamknie drzwi i nie zwróci na siebie uwagi, może tu spokojnie odpocząć."
+                    "Powell i jej goblińskie sługi wiedzą o tym pokoju, ale nie mają powodu tu przychodzić, wchodząc do rotundy (obszar 8) przez obszar 2 lub 5. Dlatego to pomieszczenie jest bezpieczniejsze niż inne części biblioteki. Jeśli drużyna zamknie drzwi i nie zwróci na siebie uwagi, może tu spokojnie odpocząć."
                   ]
                 },
                 {
@@ -1368,7 +1368,7 @@
                             ],
                             [
                               "11",
-                              "Co jeść (i czego nie jeść) na pustyni"
+                              "Co jeść (i czego nie jeść) w dziczy"
                             ],
                             [
                               "12",
@@ -1404,7 +1404,7 @@
                                 "type": "internal",
                                 "path": "adventure/FRAiF/179-map-07.002-lost-library-lower-level.webp"
                               },
-                              "imageType": "mapa",
+                              "imageType": "map",
                               "title": "Mapa 7.2: Dolny poziom zaginionej biblioteki",
                               "width": 4096,
                               "height": 2650,
@@ -1666,7 +1666,7 @@
                                   ]
                                 },
                                 {
-                                  "area": "4b",
+                                  "area": "4bd",
                                   "points": [
                                     [
                                       1683,
@@ -2161,7 +2161,7 @@
                       "page": 233,
                       "id": "4ac",
                       "entries": [
-                        "Postać posiadająca biegłość w {@skill Arcana|XPHB} umiejętność może zająć {@action Magic|XPHB} akcja, aby dotknąć koła i rzucić {@spell Summon Beast|XPHB} zaklęcie. Stworzenie musi zapewnić komponent materialny zaklęcia, który można znaleźć w obszarze 6. Rzucone za pomocą koła zaklęcie przywołuje jedynie ducha lądu (który przypomina wilka) i nie wymaga {@status Concentration|XPHB} zamiast tego trwać przez cały czas trwania. Kiedy okrąg zostanie użyty do rzucenia zaklęcia, nie można go już użyć w ten sposób ponownie {@dice 2d4} dni."
+                        "Postać posiadająca biegłość w {@skill Arcana|XPHB} umiejętność może zająć {@action Magic|XPHB} akcja, aby dotknąć koła i rzucić {@spell Summon Beast|XPHB} zaklęcie. Stworzenie musi zapewnić komponent materialny zaklęcia, który można znaleźć w obszarze 6. Rzucone za pomocą koła zaklęcie przywołuje jedynie ducha lądu (który przypomina wilka) i nie wymaga {@status Concentration|XPHB|koncentracji} zamiast tego trwać przez cały czas trwania. Kiedy okrąg zostanie użyty do rzucenia zaklęcia, nie można go już użyć w ten sposób ponownie {@dice 2d4} dni."
                       ]
                     }
                   ]
@@ -2262,7 +2262,7 @@
                       ]
                     },
                     "Powell zagarnęła tę sypialnię dla siebie. Nie wie jednak, że szafa ma zmieniony kształt {@creature Mimic|XMM}. Stworzenie to ukrywało się w wychodku (obszar 15), ale przeniosło się tutaj po zamordowaniu Erika, jednego z żołnierzy Zhentarim Powella i pożarciu jego zwłok.",
-                    "Postać, która bierze {@action Search|XPHB} akcja polegająca na inspekcji pokoju i kończy się sukcesem w teście Mądrości ({@skill Perception|XPHB}) {@dc 10} plamy krwi na powierzchni szafy i przy wejściu do pokoju.",
+                    "Postać, która bierze {@action Search|XPHB} akcja polegająca na inspekcji pokoju i zda test Mądrości ({@skill Perception|XPHB}) {@dc 10} plamy krwi na powierzchni szafy i przy wejściu do pokoju.",
                     "Mimik rozpoczyna walkę, jeśli dotknie go istota. W przeciwnym razie mim pozostaje w kształcie szafy i trawi swój posiłek, chyba że postacie rozpoczną z nią walkę.",
                     {
                       "type": "entries",
@@ -2301,7 +2301,7 @@
                       ]
                     },
                     "Ta sypialnia jest pusta. Jej wyposażenie jest identyczne jak w strefie 13, za wyjątkiem szafy.",
-                    "Ani Powell, ani jej zwolennicy nie mają powodu wchodzić do tego pokoju. Impreza może tu odpocząć w spokoju, jeśli zachowa ciszę."
+                    "Ani Powell, ani jej zwolennicy nie mają powodu wchodzić do tego pokoju. Drużyna może tu odpocząć w spokoju, jeśli zachowa ciszę."
                   ]
                 },
                 {
@@ -2338,7 +2338,7 @@
                       ]
                     },
                     "Książka na półce to {@i Nathlum}. Wysoki, chudy człowiek to Powell \"Sowa\" (średni, neutralny zły {@creature Mage Apprentice|XMM}; zna język goblinów). Rozpoznaje {@area Nathlum|4d0|x}, ale boi się go dotknąć, podejrzewając, że książka jest uwięziona. Powellowi towarzyszy ludzki ochroniarz Zhentarim (średni {@creature Zhentilar Soldier|FRAiF}; patrz {@book rozdział 9|FRAiF|9}) i trzech {@creature Goblin Warrior|XMM|Goblińscy Wojownicy}.",
-                    "Jeśli ona lub jej zwolennicy wykryją imprezę, Powell odwraca się do bohaterów i mówi:",
+                    "Jeśli ona lub jej zwolennicy wykryją drużynę, Powell odwraca się do bohaterów i mówi:",
                     {
                       "type": "insetReadaloud",
                       "page": 235,
@@ -2504,12 +2504,12 @@
         },
         {
           "type": "section",
-          "name": "Wnioski",
+          "name": "Zakończenie",
           "page": 237,
           "id": "4cf",
           "entries": [
             "Jeśli drużyna zwróci Myrnie {@area Nathlum|4d0|x}, jest ona uszczęśliwiona ich sukcesem i nagradza każdą postać obiecanymi 100 sz, prosząc o opowiedzenie o wszystkim, co odkryła. Jest szczególnie zadowolona, jeśli mają dziennik Lethchauntosa, który potwierdza teorie Myrny na temat życia czarodzieja. Za ukończenie zadania każda postać otrzymuje 100 PD. Postacie powinny teraz mieć poziom 3.",
-            "Jeśli impreza się powiodła, Myrna wskazuje, że Lethchauntos zbudował cztery kolejne biblioteki w różnych częściach Faerûnu. Każde z nich czeka na odkrycie i kto wie, jakie tajemnice kryją? Biblioteki te możesz zaprojektować samodzielnie, korzystając z biblioteki opisanej w tym rozdziale jako inspiracji.",
+            "Jeśli drużyna się powiodła, Myrna wskazuje, że Lethchauntos zbudował cztery kolejne biblioteki w różnych częściach Faerûnu. Każde z nich czeka na odkrycie i kto wie, jakie tajemnice kryją? Biblioteki te możesz zaprojektować samodzielnie, korzystając z biblioteki opisanej w tym rozdziale jako inspiracji.",
             "Alternatywnie, rozdziały od {@book 1|FRAiF|1} do {@book 6|FRAiF|6} tej książki zawierają przygody, w tym kilka zaprojektowanych dla postaci poziomu 3, które byłyby trafnymi kontynuacjami tej przygody."
           ]
         },
@@ -2543,7 +2543,7 @@
             "Lethchauntos zbudował pięć bibliotek, po jednej w każdej z tych lokalizacji: Dalelands, Icewind Dale, Calimshan, Moonshae Isles i Baldur's Gate. Biblioteka opisana w tym rozdziale pojawia się w Dalelands, ale możesz dostosować przygodę tak, aby pasowała do jednego z pozostałych ustawień opisanych poniżej.",
             {
               "type": "entries",
-              "name": "Dale Lodowego Wichru",
+              "name": "Icewind Dale",
               "page": 238,
               "id": "4d6",
               "entries": [
@@ -2560,7 +2560,7 @@
                 "Wersja tej przygody Icewind Dale zagłębia się w gatunek survival horroru. Myrna zwołuje bohaterów w Bryn Shander. Biblioteka jest wykopana w Kelvin's Cairn. Powell odnalazł bibliotekę, oczyścił drzwi z lodu i śniegu i poprowadził zespół do środka, ale natknął się na nieumarłe zwłoki poprzednich odkrywców. Większość jej wyznawców nie żyje, ale nieumarli pozostają aktywni i głodni.",
                 {
                   "type": "entries",
-                  "name": "Funkcje biblioteki",
+                  "name": "Cechy biblioteki",
                   "page": 238,
                   "id": "4d7",
                   "entries": [
@@ -2629,7 +2629,7 @@
                         {
                           "type": "item",
                           "name": "16: Galeria",
-                          "entry": "Zastąp trzy gobliny ludzkim lokajem (średni {@creature Tough|XMM}). Ten wyznawca i ochroniarz Zhentarim, również znajdujący się w tym pomieszczeniu, to jedyne pozostałości po sojusznikach Powella. Powell próbuje negocjować z partią, sugerując obu grupom współpracę w celu ucieczki z biblioteki, sprzedania {@area Nathlum|4d0|x} Zhentarimom i podzielenia się pieniędzmi. Jeśli strona odmówi, ona inicjuje walkę. Jeśli partia przyjmie jej ofertę, ona i jej zwolennicy zdradzą drużynę, gdy tylko opuszczą bibliotekę"
+                          "entry": "Zastąp trzy gobliny ludzkim lokajem (średni {@creature Tough|XMM}). Ten wyznawca i ochroniarz Zhentarim, również znajdujący się w tym pomieszczeniu, to jedyne pozostałości po sojusznikach Powella. Powell próbuje negocjować z drużyną, sugerując obu grupom współpracę w celu ucieczki z biblioteki, sprzedania {@area Nathlum|4d0|x} Zhentarimom i podzielenia się pieniędzmi. Jeśli strona odmówi, ona inicjuje walkę. Jeśli drużyna przyjmie jej ofertę, ona i jej zwolennicy zdradzą drużynę, gdy tylko opuszczą bibliotekę"
                         }
                       ],
                       "style": "list-hang-notitle"
@@ -2773,7 +2773,7 @@
                         {
                           "type": "item",
                           "name": "5: Pomieszczenie zaopatrzenia",
-                          "entry": "Zamień hobgobliny na trzy {@creature Satyr|XMM|Satyry} regenerując się tutaj po nocy pełnej hulanek. Powell oskarżył satyrów o wypędzenie postaci z biblioteki, ale satyry są obojętne na imprezę i nie mają specjalnie ochoty na walkę. Jeśli się z nimi porozmawia, opowiadają drużynie o Powellu i pułapce z trującym gazem w obszarze 6, której nie wiedzą, jak dezaktywować. Nie chcą dołączyć do bohaterów, twierdząc, że mają straszne bóle głowy."
+                          "entry": "Zamień hobgobliny na trzy {@creature Satyr|XMM|Satyry} regenerując się tutaj po nocy pełnej hulanek. Powell oskarżył satyrów o wypędzenie postaci z biblioteki, ale satyry są obojętne na drużynę i nie mają specjalnie ochoty na walkę. Jeśli się z nimi porozmawia, opowiadają drużynie o Powellu i pułapce z trującym gazem w obszarze 6, której nie wiedzą, jak dezaktywować. Nie chcą dołączyć do bohaterów, twierdząc, że mają straszne bóle głowy."
                         },
                         {
                           "type": "item",
@@ -2783,12 +2783,12 @@
                         {
                           "type": "item",
                           "name": "8: Rotunda",
-                          "entry": "Pokój ten otoczony jest dużymi magicznymi oknami, które ukazują Kraina Feerii na zewnątrz biblioteki. Wymień {@creature Goblin Boss|XMM} z {@creature Giant Toad|XMM} który jest posłuszny tyranom, którzy czyhają na imprezę. Gdy tylko zobaczą postacie, łobuzy atakują ich."
+                          "entry": "Pokój ten otoczony jest dużymi magicznymi oknami, które ukazują Kraina Feerii na zewnątrz biblioteki. Wymień {@creature Goblin Boss|XMM} z {@creature Giant Toad|XMM} który jest posłuszny tyranom, którzy czyhają na drużynę. Gdy tylko zobaczą postacie, łobuzy atakują ich."
                         },
                         {
                           "type": "item",
                           "name": "12: Pokój dzienny",
-                          "entry": "Postacie podsłuchujące żołnierzy słyszą, jak przechwalają się, jak Powell oszukał tyranów, aby jej służyli, twierdząc, że chroni {@area Nathlum|4d0|x}, gdy ona zamierza go ukraść. Żołnierze to tchórze; jeśli partia ich zaskoczy, poddają się."
+                          "entry": "Postacie podsłuchujące żołnierzy słyszą, jak przechwalają się, jak Powell oszukał tyranów, aby jej służyli, twierdząc, że chroni {@area Nathlum|4d0|x}, gdy ona zamierza go ukraść. Żołnierze to tchórze; jeśli drużyna ich zaskoczy, poddają się."
                         },
                         {
                           "type": "item",
@@ -2814,7 +2814,7 @@
             },
             {
               "type": "entries",
-              "name": "Brama Baldura",
+              "name": "Baldur's Gate",
               "page": 241,
               "id": "4e0",
               "entries": [
@@ -2838,7 +2838,7 @@
                         {
                           "type": "item",
                           "name": "3: Jaskinia",
-                          "entry": "Zamień niedźwiedzia na {@creature Ghoul|XMM} imieniem Slymon. Slymon jest obojętny na drużynę i przepuści ich, jeśli zgodzą się przynieść mu zwłoki humanoidalną istotę, które będzie mógł zjeść. Jeżeli strona odmówi, on inicjuje walkę."
+                          "entry": "Zamień niedźwiedzia na {@creature Ghoul|XMM} imieniem Slymon. Slymon jest obojętny na drużynę i przepuści ich, jeśli zgodzą się przynieść mu zwłoki humanoida, które będzie mógł zjeść. Jeżeli strona odmówi, on inicjuje walkę."
                         },
                         {
                           "type": "item",
@@ -2873,7 +2873,7 @@
                         {
                           "type": "item",
                           "name": "16: Galeria",
-                          "entry": "Impreza przybywa w samą porę, aby zobaczyć, jak Powell zostaje zdradzony przez Aglannę (Średni, Neutralny Zły {@creature Cultist Fanatic|XMM}), która udaje jej ochroniarza, ale tak naprawdę służy jednemu z Martwej Trójki. Aglanna wbija Powella w plecy, zabijając ją i chwyta {@i Nathlum}. Obsługiwana jest przez {@creature Manes Vaporspawn|XMM} i sześciu ludzkich wyznawców (Średni, Neutralny Zły {@creature Cultist|XMM|Kultyści}). Aglanna oferuje bohaterom podwójną kwotę, jaką płaci im Myrna (200 sz za sztukę), aby pozwolili jej odejść z {@i Nathlum}. Jeżeli partia się zgodzi, to dotrzymuje słowa. Jeśli odmówią, ona i jej sojusznicy rozpoczynają walkę."
+                          "entry": "Drużyna przybywa w samą porę, aby zobaczyć, jak Powell zostaje zdradzony przez Aglannę (Średni, Neutralny Zły {@creature Cultist Fanatic|XMM}), która udaje jej ochroniarza, ale tak naprawdę służy jednemu z Martwej Trójki. Aglanna wbija Powella w plecy, zabijając ją i chwyta {@i Nathlum}. Obsługiwana jest przez {@creature Manes Vaporspawn|XMM} i sześciu ludzkich wyznawców (Średni, Neutralny Zły {@creature Cultist|XMM|Kultyści}). Aglanna oferuje bohaterom podwójną kwotę, jaką płaci im Myrna (200 sz za sztukę), aby pozwolili jej odejść z {@i Nathlum}. Jeżeli drużyna się zgodzi, to dotrzymuje słowa. Jeśli odmówią, ona i jej sojusznicy rozpoczynają walkę."
                         }
                       ],
                       "style": "list-hang-notitle"
@@ -3075,12 +3075,12 @@
           ]
         },
         "jako {@action Search|XPHB} akcji, postać może sprawdzić odciski i wykonać test Mądrości ({@skill Survival|XPHB}) {@dc 10}, identyfikując je po udanym teście jako należące do osób o średnich i małych butach, niektóre z nich to goblinoidy. Drzwi otwierają się, ukazując korytarz prowadzący na północ do obszaru 1.",
-        "Postać przeszukująca pobliski obszar znajduje jaskinię 50 stóp od drzwi biblioteki. Postać, która bierze {@action Study|XPHB} akcji i odnosi sukces na test Inteligencji ({@skill Nature|XPHB}) {@dc 10} określa jaskinię prowadzącą do jaskini niedźwiedzia. To wejście do jaskini prowadzi do obszaru 3."
+        "Postać przeszukująca pobliski obszar znajduje jaskinię 150 stóp od drzwi biblioteki. Postać, która bierze {@action Study|XPHB} akcji i odnosi sukces na test Inteligencji ({@skill Nature|XPHB}) {@dc 10} określa jaskinię prowadzącą do jaskini niedźwiedzia. To wejście do jaskini prowadzi do obszaru 3."
       ]
     },
     "0:482": {
       "type": "section",
-      "name": "Funkcje biblioteki",
+      "name": "Cechy biblioteki",
       "page": 229,
       "id": "482",
       "entries": [
@@ -3109,7 +3109,7 @@
           "page": 229,
           "id": "485",
           "entries": [
-            "Postać, która przesłuchuje goblina lub hobgoblina i kończy się sukcesem w teście Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 15}, dowiaduje się, co następuje.",
+            "Postać, która przesłuchuje goblina lub hobgoblina i zda test Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 15}, dowiaduje się, co następuje.",
             {
               "type": "entries",
               "id": "486",
@@ -3148,7 +3148,7 @@
                             "type": "internal",
                             "path": "adventure/FRAiF/176-map-07.001-lost-library-upper-level.webp"
                           },
-                          "imageType": "mapa",
+                          "imageType": "map",
                           "title": "Mapa 7.1: Górny poziom zaginionej biblioteki",
                           "width": 4096,
                           "height": 2650,
@@ -4012,7 +4012,7 @@
                   ]
                 },
                 "Jeśli drużyna nie wycofa się, gobliny i worgi rozpoczynają walkę.",
-                "Jeśli brama do klatki się zamknie, zamknie się. Klatka ma stulecia i żaden z goblinów nie ma do niej klucza. jako {@action Utilize|XPHB} akcja, postać może spróbować otworzyć zamek za pomocą Narzędzi Złodziei, co zakończy się sukcesem w teście Zręczności ({@skill Sleight of Hand|XPHB}) {@dc 10}. Aby otworzyć stare żelazne pręty klatki, stworzenie musi odnieść test Siły ({@skill Athletics|XPHB}) {@dc 20} jako akcję. Poprzeczki klatki są na tyle szerokie, że Małe stworzenia mogą się między nimi prześlizgiwać.",
+                "Jeśli brama do klatki się zamknie, zamknie się. Klatka ma stulecia i żaden z goblinów nie ma do niej klucza. jako {@action Utilize|XPHB} akcja, postać może spróbować otworzyć zamek za pomocą Narzędzi Złodziei, zdając test Zręczności ({@skill Sleight of Hand|XPHB}) {@dc 10}. Aby otworzyć stare żelazne pręty klatki, stworzenie musi zdać test Siły ({@skill Athletics|XPHB}) {@dc 20} jako akcję. Poprzeczki klatki są na tyle szerokie, że Małe stworzenia mogą się między nimi prześlizgiwać.",
                 {
                   "type": "entries",
                   "name": "Skarb",
@@ -4204,7 +4204,7 @@
                     "Drzwi otwierają się, ukazując sypialnię zawierającą zatęchłe meble. Drugie drzwi znajdują się na przeciwległej ścianie."
                   ]
                 },
-                "Powell i jej goblińskie sługi wiedzą o tym pokoju, ale nie mają powodu tu przychodzić, wchodząc do rotundy (obszar 8) przez obszar 2 lub 5. Dlatego to pomieszczenie jest bezpieczniejsze niż inne części biblioteki. Jeśli impreza zamknie drzwi i nie zwróci na siebie uwagi, może tu spokojnie odpocząć."
+                "Powell i jej goblińskie sługi wiedzą o tym pokoju, ale nie mają powodu tu przychodzić, wchodząc do rotundy (obszar 8) przez obszar 2 lub 5. Dlatego to pomieszczenie jest bezpieczniejsze niż inne części biblioteki. Jeśli drużyna zamknie drzwi i nie zwróci na siebie uwagi, może tu spokojnie odpocząć."
               ]
             },
             {
@@ -4284,7 +4284,7 @@
                         ],
                         [
                           "11",
-                          "Co jeść (i czego nie jeść) na pustyni"
+                          "Co jeść (i czego nie jeść) w dziczy"
                         ],
                         [
                           "12",
@@ -4320,7 +4320,7 @@
                             "type": "internal",
                             "path": "adventure/FRAiF/179-map-07.002-lost-library-lower-level.webp"
                           },
-                          "imageType": "mapa",
+                          "imageType": "map",
                           "title": "Mapa 7.2: Dolny poziom zaginionej biblioteki",
                           "width": 4096,
                           "height": 2650,
@@ -4582,7 +4582,7 @@
                               ]
                             },
                             {
-                              "area": "4b",
+                              "area": "4bd",
                               "points": [
                                 [
                                   1683,
@@ -5077,7 +5077,7 @@
                   "page": 233,
                   "id": "4ac",
                   "entries": [
-                    "Postać posiadająca biegłość w {@skill Arcana|XPHB} umiejętność może zająć {@action Magic|XPHB} akcja, aby dotknąć koła i rzucić {@spell Summon Beast|XPHB} zaklęcie. Stworzenie musi zapewnić komponent materialny zaklęcia, który można znaleźć w obszarze 6. Rzucone za pomocą koła zaklęcie przywołuje jedynie ducha lądu (który przypomina wilka) i nie wymaga {@status Concentration|XPHB} zamiast tego trwać przez cały czas trwania. Kiedy okrąg zostanie użyty do rzucenia zaklęcia, nie można go już użyć w ten sposób ponownie {@dice 2d4} dni."
+                    "Postać posiadająca biegłość w {@skill Arcana|XPHB} umiejętność może zająć {@action Magic|XPHB} akcja, aby dotknąć koła i rzucić {@spell Summon Beast|XPHB} zaklęcie. Stworzenie musi zapewnić komponent materialny zaklęcia, który można znaleźć w obszarze 6. Rzucone za pomocą koła zaklęcie przywołuje jedynie ducha lądu (który przypomina wilka) i nie wymaga {@status Concentration|XPHB|koncentracji} zamiast tego trwać przez cały czas trwania. Kiedy okrąg zostanie użyty do rzucenia zaklęcia, nie można go już użyć w ten sposób ponownie {@dice 2d4} dni."
                   ]
                 }
               ]
@@ -5178,7 +5178,7 @@
                   ]
                 },
                 "Powell zagarnęła tę sypialnię dla siebie. Nie wie jednak, że szafa ma zmieniony kształt {@creature Mimic|XMM}. Stworzenie to ukrywało się w wychodku (obszar 15), ale przeniosło się tutaj po zamordowaniu Erika, jednego z żołnierzy Zhentarim Powella i pożarciu jego zwłok.",
-                "Postać, która bierze {@action Search|XPHB} akcja polegająca na inspekcji pokoju i kończy się sukcesem w teście Mądrości ({@skill Perception|XPHB}) {@dc 10} plamy krwi na powierzchni szafy i przy wejściu do pokoju.",
+                "Postać, która bierze {@action Search|XPHB} akcja polegająca na inspekcji pokoju i zda test Mądrości ({@skill Perception|XPHB}) {@dc 10} plamy krwi na powierzchni szafy i przy wejściu do pokoju.",
                 "Mimik rozpoczyna walkę, jeśli dotknie go istota. W przeciwnym razie mim pozostaje w kształcie szafy i trawi swój posiłek, chyba że postacie rozpoczną z nią walkę.",
                 {
                   "type": "entries",
@@ -5217,7 +5217,7 @@
                   ]
                 },
                 "Ta sypialnia jest pusta. Jej wyposażenie jest identyczne jak w strefie 13, za wyjątkiem szafy.",
-                "Ani Powell, ani jej zwolennicy nie mają powodu wchodzić do tego pokoju. Impreza może tu odpocząć w spokoju, jeśli zachowa ciszę."
+                "Ani Powell, ani jej zwolennicy nie mają powodu wchodzić do tego pokoju. Drużyna może tu odpocząć w spokoju, jeśli zachowa ciszę."
               ]
             },
             {
@@ -5254,7 +5254,7 @@
                   ]
                 },
                 "Książka na półce to {@i Nathlum}. Wysoki, chudy człowiek to Powell \"Sowa\" (średni, neutralny zły {@creature Mage Apprentice|XMM}; zna język goblinów). Rozpoznaje {@area Nathlum|4d0|x}, ale boi się go dotknąć, podejrzewając, że książka jest uwięziona. Powellowi towarzyszy ludzki ochroniarz Zhentarim (średni {@creature Zhentilar Soldier|FRAiF}; patrz {@book rozdział 9|FRAiF|9}) i trzech {@creature Goblin Warrior|XMM|Goblińscy Wojownicy}.",
-                "Jeśli ona lub jej zwolennicy wykryją imprezę, Powell odwraca się do bohaterów i mówi:",
+                "Jeśli ona lub jej zwolennicy wykryją drużynę, Powell odwraca się do bohaterów i mówi:",
                 {
                   "type": "insetReadaloud",
                   "page": 235,
@@ -5442,7 +5442,7 @@
       "page": 229,
       "id": "485",
       "entries": [
-        "Postać, która przesłuchuje goblina lub hobgoblina i kończy się sukcesem w teście Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 15}, dowiaduje się, co następuje.",
+        "Postać, która przesłuchuje goblina lub hobgoblina i zda test Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 15}, dowiaduje się, co następuje.",
         {
           "type": "entries",
           "id": "486",
@@ -5481,7 +5481,7 @@
                         "type": "internal",
                         "path": "adventure/FRAiF/176-map-07.001-lost-library-upper-level.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "title": "Mapa 7.1: Górny poziom zaginionej biblioteki",
                       "width": 4096,
                       "height": 2650,
@@ -6351,7 +6351,7 @@
                     "type": "internal",
                     "path": "adventure/FRAiF/176-map-07.001-lost-library-upper-level.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "title": "Mapa 7.1: Górny poziom zaginionej biblioteki",
                   "width": 4096,
                   "height": 2650,
@@ -7215,7 +7215,7 @@
                 "type": "internal",
                 "path": "adventure/FRAiF/176-map-07.001-lost-library-upper-level.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "title": "Mapa 7.1: Górny poziom zaginionej biblioteki",
               "width": 4096,
               "height": 2650,
@@ -8075,7 +8075,7 @@
               ]
             },
             "Jeśli drużyna nie wycofa się, gobliny i worgi rozpoczynają walkę.",
-            "Jeśli brama do klatki się zamknie, zamknie się. Klatka ma stulecia i żaden z goblinów nie ma do niej klucza. jako {@action Utilize|XPHB} akcja, postać może spróbować otworzyć zamek za pomocą Narzędzi Złodziei, co zakończy się sukcesem w teście Zręczności ({@skill Sleight of Hand|XPHB}) {@dc 10}. Aby otworzyć stare żelazne pręty klatki, stworzenie musi odnieść test Siły ({@skill Athletics|XPHB}) {@dc 20} jako akcję. Poprzeczki klatki są na tyle szerokie, że Małe stworzenia mogą się między nimi prześlizgiwać.",
+            "Jeśli brama do klatki się zamknie, zamknie się. Klatka ma stulecia i żaden z goblinów nie ma do niej klucza. jako {@action Utilize|XPHB} akcja, postać może spróbować otworzyć zamek za pomocą Narzędzi Złodziei, zdając test Zręczności ({@skill Sleight of Hand|XPHB}) {@dc 10}. Aby otworzyć stare żelazne pręty klatki, stworzenie musi zdać test Siły ({@skill Athletics|XPHB}) {@dc 20} jako akcję. Poprzeczki klatki są na tyle szerokie, że Małe stworzenia mogą się między nimi prześlizgiwać.",
             {
               "type": "entries",
               "name": "Skarb",
@@ -8267,7 +8267,7 @@
                 "Drzwi otwierają się, ukazując sypialnię zawierającą zatęchłe meble. Drugie drzwi znajdują się na przeciwległej ścianie."
               ]
             },
-            "Powell i jej goblińskie sługi wiedzą o tym pokoju, ale nie mają powodu tu przychodzić, wchodząc do rotundy (obszar 8) przez obszar 2 lub 5. Dlatego to pomieszczenie jest bezpieczniejsze niż inne części biblioteki. Jeśli impreza zamknie drzwi i nie zwróci na siebie uwagi, może tu spokojnie odpocząć."
+            "Powell i jej goblińskie sługi wiedzą o tym pokoju, ale nie mają powodu tu przychodzić, wchodząc do rotundy (obszar 8) przez obszar 2 lub 5. Dlatego to pomieszczenie jest bezpieczniejsze niż inne części biblioteki. Jeśli drużyna zamknie drzwi i nie zwróci na siebie uwagi, może tu spokojnie odpocząć."
           ]
         },
         {
@@ -8347,7 +8347,7 @@
                     ],
                     [
                       "11",
-                      "Co jeść (i czego nie jeść) na pustyni"
+                      "Co jeść (i czego nie jeść) w dziczy"
                     ],
                     [
                       "12",
@@ -8383,7 +8383,7 @@
                         "type": "internal",
                         "path": "adventure/FRAiF/179-map-07.002-lost-library-lower-level.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "title": "Mapa 7.2: Dolny poziom zaginionej biblioteki",
                       "width": 4096,
                       "height": 2650,
@@ -8645,7 +8645,7 @@
                           ]
                         },
                         {
-                          "area": "4b",
+                          "area": "4bd",
                           "points": [
                             [
                               1683,
@@ -9128,7 +9128,7 @@
           ]
         },
         "Jeśli drużyna nie wycofa się, gobliny i worgi rozpoczynają walkę.",
-        "Jeśli brama do klatki się zamknie, zamknie się. Klatka ma stulecia i żaden z goblinów nie ma do niej klucza. jako {@action Utilize|XPHB} akcja, postać może spróbować otworzyć zamek za pomocą Narzędzi Złodziei, co zakończy się sukcesem w teście Zręczności ({@skill Sleight of Hand|XPHB}) {@dc 10}. Aby otworzyć stare żelazne pręty klatki, stworzenie musi odnieść test Siły ({@skill Athletics|XPHB}) {@dc 20} jako akcję. Poprzeczki klatki są na tyle szerokie, że Małe stworzenia mogą się między nimi prześlizgiwać.",
+        "Jeśli brama do klatki się zamknie, zamknie się. Klatka ma stulecia i żaden z goblinów nie ma do niej klucza. jako {@action Utilize|XPHB} akcja, postać może spróbować otworzyć zamek za pomocą Narzędzi Złodziei, zdając test Zręczności ({@skill Sleight of Hand|XPHB}) {@dc 10}. Aby otworzyć stare żelazne pręty klatki, stworzenie musi zdać test Siły ({@skill Athletics|XPHB}) {@dc 20} jako akcję. Poprzeczki klatki są na tyle szerokie, że Małe stworzenia mogą się między nimi prześlizgiwać.",
         {
           "type": "entries",
           "name": "Skarb",
@@ -9413,7 +9413,7 @@
             "Drzwi otwierają się, ukazując sypialnię zawierającą zatęchłe meble. Drugie drzwi znajdują się na przeciwległej ścianie."
           ]
         },
-        "Powell i jej goblińskie sługi wiedzą o tym pokoju, ale nie mają powodu tu przychodzić, wchodząc do rotundy (obszar 8) przez obszar 2 lub 5. Dlatego to pomieszczenie jest bezpieczniejsze niż inne części biblioteki. Jeśli impreza zamknie drzwi i nie zwróci na siebie uwagi, może tu spokojnie odpocząć."
+        "Powell i jej goblińskie sługi wiedzą o tym pokoju, ale nie mają powodu tu przychodzić, wchodząc do rotundy (obszar 8) przez obszar 2 lub 5. Dlatego to pomieszczenie jest bezpieczniejsze niż inne części biblioteki. Jeśli drużyna zamknie drzwi i nie zwróci na siebie uwagi, może tu spokojnie odpocząć."
       ]
     },
     "0:4a3": {
@@ -9493,7 +9493,7 @@
                 ],
                 [
                   "11",
-                  "Co jeść (i czego nie jeść) na pustyni"
+                  "Co jeść (i czego nie jeść) w dziczy"
                 ],
                 [
                   "12",
@@ -9529,7 +9529,7 @@
                     "type": "internal",
                     "path": "adventure/FRAiF/179-map-07.002-lost-library-lower-level.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "title": "Mapa 7.2: Dolny poziom zaginionej biblioteki",
                   "width": 4096,
                   "height": 2650,
@@ -9791,7 +9791,7 @@
                       ]
                     },
                     {
-                      "area": "4b",
+                      "area": "4bd",
                       "points": [
                         [
                           1683,
@@ -10308,7 +10308,7 @@
             ],
             [
               "11",
-              "Co jeść (i czego nie jeść) na pustyni"
+              "Co jeść (i czego nie jeść) w dziczy"
             ],
             [
               "12",
@@ -10344,7 +10344,7 @@
                 "type": "internal",
                 "path": "adventure/FRAiF/179-map-07.002-lost-library-lower-level.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "title": "Mapa 7.2: Dolny poziom zaginionej biblioteki",
               "width": 4096,
               "height": 2650,
@@ -10606,7 +10606,7 @@
                   ]
                 },
                 {
-                  "area": "4b",
+                  "area": "4bd",
                   "points": [
                     [
                       1683,
@@ -11097,7 +11097,7 @@
               "page": 233,
               "id": "4ac",
               "entries": [
-                "Postać posiadająca biegłość w {@skill Arcana|XPHB} umiejętność może zająć {@action Magic|XPHB} akcja, aby dotknąć koła i rzucić {@spell Summon Beast|XPHB} zaklęcie. Stworzenie musi zapewnić komponent materialny zaklęcia, który można znaleźć w obszarze 6. Rzucone za pomocą koła zaklęcie przywołuje jedynie ducha lądu (który przypomina wilka) i nie wymaga {@status Concentration|XPHB} zamiast tego trwać przez cały czas trwania. Kiedy okrąg zostanie użyty do rzucenia zaklęcia, nie można go już użyć w ten sposób ponownie {@dice 2d4} dni."
+                "Postać posiadająca biegłość w {@skill Arcana|XPHB} umiejętność może zająć {@action Magic|XPHB} akcja, aby dotknąć koła i rzucić {@spell Summon Beast|XPHB} zaklęcie. Stworzenie musi zapewnić komponent materialny zaklęcia, który można znaleźć w obszarze 6. Rzucone za pomocą koła zaklęcie przywołuje jedynie ducha lądu (który przypomina wilka) i nie wymaga {@status Concentration|XPHB|koncentracji} zamiast tego trwać przez cały czas trwania. Kiedy okrąg zostanie użyty do rzucenia zaklęcia, nie można go już użyć w ten sposób ponownie {@dice 2d4} dni."
               ]
             }
           ]
@@ -11198,7 +11198,7 @@
               ]
             },
             "Powell zagarnęła tę sypialnię dla siebie. Nie wie jednak, że szafa ma zmieniony kształt {@creature Mimic|XMM}. Stworzenie to ukrywało się w wychodku (obszar 15), ale przeniosło się tutaj po zamordowaniu Erika, jednego z żołnierzy Zhentarim Powella i pożarciu jego zwłok.",
-            "Postać, która bierze {@action Search|XPHB} akcja polegająca na inspekcji pokoju i kończy się sukcesem w teście Mądrości ({@skill Perception|XPHB}) {@dc 10} plamy krwi na powierzchni szafy i przy wejściu do pokoju.",
+            "Postać, która bierze {@action Search|XPHB} akcja polegająca na inspekcji pokoju i zda test Mądrości ({@skill Perception|XPHB}) {@dc 10} plamy krwi na powierzchni szafy i przy wejściu do pokoju.",
             "Mimik rozpoczyna walkę, jeśli dotknie go istota. W przeciwnym razie mim pozostaje w kształcie szafy i trawi swój posiłek, chyba że postacie rozpoczną z nią walkę.",
             {
               "type": "entries",
@@ -11237,7 +11237,7 @@
               ]
             },
             "Ta sypialnia jest pusta. Jej wyposażenie jest identyczne jak w strefie 13, za wyjątkiem szafy.",
-            "Ani Powell, ani jej zwolennicy nie mają powodu wchodzić do tego pokoju. Impreza może tu odpocząć w spokoju, jeśli zachowa ciszę."
+            "Ani Powell, ani jej zwolennicy nie mają powodu wchodzić do tego pokoju. Drużyna może tu odpocząć w spokoju, jeśli zachowa ciszę."
           ]
         },
         {
@@ -11274,7 +11274,7 @@
               ]
             },
             "Książka na półce to {@i Nathlum}. Wysoki, chudy człowiek to Powell \"Sowa\" (średni, neutralny zły {@creature Mage Apprentice|XMM}; zna język goblinów). Rozpoznaje {@area Nathlum|4d0|x}, ale boi się go dotknąć, podejrzewając, że książka jest uwięziona. Powellowi towarzyszy ludzki ochroniarz Zhentarim (średni {@creature Zhentilar Soldier|FRAiF}; patrz {@book rozdział 9|FRAiF|9}) i trzech {@creature Goblin Warrior|XMM|Goblińscy Wojownicy}.",
-            "Jeśli ona lub jej zwolennicy wykryją imprezę, Powell odwraca się do bohaterów i mówi:",
+            "Jeśli ona lub jej zwolennicy wykryją drużynę, Powell odwraca się do bohaterów i mówi:",
             {
               "type": "insetReadaloud",
               "page": 235,
@@ -11466,7 +11466,7 @@
           "page": 233,
           "id": "4ac",
           "entries": [
-            "Postać posiadająca biegłość w {@skill Arcana|XPHB} umiejętność może zająć {@action Magic|XPHB} akcja, aby dotknąć koła i rzucić {@spell Summon Beast|XPHB} zaklęcie. Stworzenie musi zapewnić komponent materialny zaklęcia, który można znaleźć w obszarze 6. Rzucone za pomocą koła zaklęcie przywołuje jedynie ducha lądu (który przypomina wilka) i nie wymaga {@status Concentration|XPHB} zamiast tego trwać przez cały czas trwania. Kiedy okrąg zostanie użyty do rzucenia zaklęcia, nie można go już użyć w ten sposób ponownie {@dice 2d4} dni."
+            "Postać posiadająca biegłość w {@skill Arcana|XPHB} umiejętność może zająć {@action Magic|XPHB} akcja, aby dotknąć koła i rzucić {@spell Summon Beast|XPHB} zaklęcie. Stworzenie musi zapewnić komponent materialny zaklęcia, który można znaleźć w obszarze 6. Rzucone za pomocą koła zaklęcie przywołuje jedynie ducha lądu (który przypomina wilka) i nie wymaga {@status Concentration|XPHB|koncentracji} zamiast tego trwać przez cały czas trwania. Kiedy okrąg zostanie użyty do rzucenia zaklęcia, nie można go już użyć w ten sposób ponownie {@dice 2d4} dni."
           ]
         }
       ]
@@ -11486,7 +11486,7 @@
       "page": 233,
       "id": "4ac",
       "entries": [
-        "Postać posiadająca biegłość w {@skill Arcana|XPHB} umiejętność może zająć {@action Magic|XPHB} akcja, aby dotknąć koła i rzucić {@spell Summon Beast|XPHB} zaklęcie. Stworzenie musi zapewnić komponent materialny zaklęcia, który można znaleźć w obszarze 6. Rzucone za pomocą koła zaklęcie przywołuje jedynie ducha lądu (który przypomina wilka) i nie wymaga {@status Concentration|XPHB} zamiast tego trwać przez cały czas trwania. Kiedy okrąg zostanie użyty do rzucenia zaklęcia, nie można go już użyć w ten sposób ponownie {@dice 2d4} dni."
+        "Postać posiadająca biegłość w {@skill Arcana|XPHB} umiejętność może zająć {@action Magic|XPHB} akcja, aby dotknąć koła i rzucić {@spell Summon Beast|XPHB} zaklęcie. Stworzenie musi zapewnić komponent materialny zaklęcia, który można znaleźć w obszarze 6. Rzucone za pomocą koła zaklęcie przywołuje jedynie ducha lądu (który przypomina wilka) i nie wymaga {@status Concentration|XPHB|koncentracji} zamiast tego trwać przez cały czas trwania. Kiedy okrąg zostanie użyty do rzucenia zaklęcia, nie można go już użyć w ten sposób ponownie {@dice 2d4} dni."
       ]
     },
     "0:4ad": {
@@ -11612,7 +11612,7 @@
           ]
         },
         "Powell zagarnęła tę sypialnię dla siebie. Nie wie jednak, że szafa ma zmieniony kształt {@creature Mimic|XMM}. Stworzenie to ukrywało się w wychodku (obszar 15), ale przeniosło się tutaj po zamordowaniu Erika, jednego z żołnierzy Zhentarim Powella i pożarciu jego zwłok.",
-        "Postać, która bierze {@action Search|XPHB} akcja polegająca na inspekcji pokoju i kończy się sukcesem w teście Mądrości ({@skill Perception|XPHB}) {@dc 10} plamy krwi na powierzchni szafy i przy wejściu do pokoju.",
+        "Postać, która bierze {@action Search|XPHB} akcja polegająca na inspekcji pokoju i zda test Mądrości ({@skill Perception|XPHB}) {@dc 10} plamy krwi na powierzchni szafy i przy wejściu do pokoju.",
         "Mimik rozpoczyna walkę, jeśli dotknie go istota. W przeciwnym razie mim pozostaje w kształcie szafy i trawi swój posiłek, chyba że postacie rozpoczną z nią walkę.",
         {
           "type": "entries",
@@ -11671,7 +11671,7 @@
           ]
         },
         "Ta sypialnia jest pusta. Jej wyposażenie jest identyczne jak w strefie 13, za wyjątkiem szafy.",
-        "Ani Powell, ani jej zwolennicy nie mają powodu wchodzić do tego pokoju. Impreza może tu odpocząć w spokoju, jeśli zachowa ciszę."
+        "Ani Powell, ani jej zwolennicy nie mają powodu wchodzić do tego pokoju. Drużyna może tu odpocząć w spokoju, jeśli zachowa ciszę."
       ]
     },
     "0:4bb": {
@@ -11708,7 +11708,7 @@
           ]
         },
         "Książka na półce to {@i Nathlum}. Wysoki, chudy człowiek to Powell \"Sowa\" (średni, neutralny zły {@creature Mage Apprentice|XMM}; zna język goblinów). Rozpoznaje {@area Nathlum|4d0|x}, ale boi się go dotknąć, podejrzewając, że książka jest uwięziona. Powellowi towarzyszy ludzki ochroniarz Zhentarim (średni {@creature Zhentilar Soldier|FRAiF}; patrz {@book rozdział 9|FRAiF|9}) i trzech {@creature Goblin Warrior|XMM|Goblińscy Wojownicy}.",
-        "Jeśli ona lub jej zwolennicy wykryją imprezę, Powell odwraca się do bohaterów i mówi:",
+        "Jeśli ona lub jej zwolennicy wykryją drużynę, Powell odwraca się do bohaterów i mówi:",
         {
           "type": "insetReadaloud",
           "page": 235,
@@ -11963,12 +11963,12 @@
     },
     "0:4cf": {
       "type": "section",
-      "name": "Wnioski",
+      "name": "Zakończenie",
       "page": 237,
       "id": "4cf",
       "entries": [
         "Jeśli drużyna zwróci Myrnie {@area Nathlum|4d0|x}, jest ona uszczęśliwiona ich sukcesem i nagradza każdą postać obiecanymi 100 sz, prosząc o opowiedzenie o wszystkim, co odkryła. Jest szczególnie zadowolona, jeśli mają dziennik Lethchauntosa, który potwierdza teorie Myrny na temat życia czarodzieja. Za ukończenie zadania każda postać otrzymuje 100 PD. Postacie powinny teraz mieć poziom 3.",
-        "Jeśli impreza się powiodła, Myrna wskazuje, że Lethchauntos zbudował cztery kolejne biblioteki w różnych częściach Faerûnu. Każde z nich czeka na odkrycie i kto wie, jakie tajemnice kryją? Biblioteki te możesz zaprojektować samodzielnie, korzystając z biblioteki opisanej w tym rozdziale jako inspiracji.",
+        "Jeśli drużyna się powiodła, Myrna wskazuje, że Lethchauntos zbudował cztery kolejne biblioteki w różnych częściach Faerûnu. Każde z nich czeka na odkrycie i kto wie, jakie tajemnice kryją? Biblioteki te możesz zaprojektować samodzielnie, korzystając z biblioteki opisanej w tym rozdziale jako inspiracji.",
         "Alternatywnie, rozdziały od {@book 1|FRAiF|1} do {@book 6|FRAiF|6} tej książki zawierają przygody, w tym kilka zaprojektowanych dla postaci poziomu 3, które byłyby trafnymi kontynuacjami tej przygody."
       ]
     },
@@ -12002,7 +12002,7 @@
         "Lethchauntos zbudował pięć bibliotek, po jednej w każdej z tych lokalizacji: Dalelands, Icewind Dale, Calimshan, Moonshae Isles i Baldur's Gate. Biblioteka opisana w tym rozdziale pojawia się w Dalelands, ale możesz dostosować przygodę tak, aby pasowała do jednego z pozostałych ustawień opisanych poniżej.",
         {
           "type": "entries",
-          "name": "Dale Lodowego Wichru",
+          "name": "Icewind Dale",
           "page": 238,
           "id": "4d6",
           "entries": [
@@ -12019,7 +12019,7 @@
             "Wersja tej przygody Icewind Dale zagłębia się w gatunek survival horroru. Myrna zwołuje bohaterów w Bryn Shander. Biblioteka jest wykopana w Kelvin's Cairn. Powell odnalazł bibliotekę, oczyścił drzwi z lodu i śniegu i poprowadził zespół do środka, ale natknął się na nieumarłe zwłoki poprzednich odkrywców. Większość jej wyznawców nie żyje, ale nieumarli pozostają aktywni i głodni.",
             {
               "type": "entries",
-              "name": "Funkcje biblioteki",
+              "name": "Cechy biblioteki",
               "page": 238,
               "id": "4d7",
               "entries": [
@@ -12088,7 +12088,7 @@
                     {
                       "type": "item",
                       "name": "16: Galeria",
-                      "entry": "Zastąp trzy gobliny ludzkim lokajem (średni {@creature Tough|XMM}). Ten wyznawca i ochroniarz Zhentarim, również znajdujący się w tym pomieszczeniu, to jedyne pozostałości po sojusznikach Powella. Powell próbuje negocjować z partią, sugerując obu grupom współpracę w celu ucieczki z biblioteki, sprzedania {@area Nathlum|4d0|x} Zhentarimom i podzielenia się pieniędzmi. Jeśli strona odmówi, ona inicjuje walkę. Jeśli partia przyjmie jej ofertę, ona i jej zwolennicy zdradzą drużynę, gdy tylko opuszczą bibliotekę"
+                      "entry": "Zastąp trzy gobliny ludzkim lokajem (średni {@creature Tough|XMM}). Ten wyznawca i ochroniarz Zhentarim, również znajdujący się w tym pomieszczeniu, to jedyne pozostałości po sojusznikach Powella. Powell próbuje negocjować z drużyną, sugerując obu grupom współpracę w celu ucieczki z biblioteki, sprzedania {@area Nathlum|4d0|x} Zhentarimom i podzielenia się pieniędzmi. Jeśli strona odmówi, ona inicjuje walkę. Jeśli drużyna przyjmie jej ofertę, ona i jej zwolennicy zdradzą drużynę, gdy tylko opuszczą bibliotekę"
                     }
                   ],
                   "style": "list-hang-notitle"
@@ -12232,7 +12232,7 @@
                     {
                       "type": "item",
                       "name": "5: Pomieszczenie zaopatrzenia",
-                      "entry": "Zamień hobgobliny na trzy {@creature Satyr|XMM|Satyry} regenerując się tutaj po nocy pełnej hulanek. Powell oskarżył satyrów o wypędzenie postaci z biblioteki, ale satyry są obojętne na imprezę i nie mają specjalnie ochoty na walkę. Jeśli się z nimi porozmawia, opowiadają drużynie o Powellu i pułapce z trującym gazem w obszarze 6, której nie wiedzą, jak dezaktywować. Nie chcą dołączyć do bohaterów, twierdząc, że mają straszne bóle głowy."
+                      "entry": "Zamień hobgobliny na trzy {@creature Satyr|XMM|Satyry} regenerując się tutaj po nocy pełnej hulanek. Powell oskarżył satyrów o wypędzenie postaci z biblioteki, ale satyry są obojętne na drużynę i nie mają specjalnie ochoty na walkę. Jeśli się z nimi porozmawia, opowiadają drużynie o Powellu i pułapce z trującym gazem w obszarze 6, której nie wiedzą, jak dezaktywować. Nie chcą dołączyć do bohaterów, twierdząc, że mają straszne bóle głowy."
                     },
                     {
                       "type": "item",
@@ -12242,12 +12242,12 @@
                     {
                       "type": "item",
                       "name": "8: Rotunda",
-                      "entry": "Pokój ten otoczony jest dużymi magicznymi oknami, które ukazują Kraina Feerii na zewnątrz biblioteki. Wymień {@creature Goblin Boss|XMM} z {@creature Giant Toad|XMM} który jest posłuszny tyranom, którzy czyhają na imprezę. Gdy tylko zobaczą postacie, łobuzy atakują ich."
+                      "entry": "Pokój ten otoczony jest dużymi magicznymi oknami, które ukazują Kraina Feerii na zewnątrz biblioteki. Wymień {@creature Goblin Boss|XMM} z {@creature Giant Toad|XMM} który jest posłuszny tyranom, którzy czyhają na drużynę. Gdy tylko zobaczą postacie, łobuzy atakują ich."
                     },
                     {
                       "type": "item",
                       "name": "12: Pokój dzienny",
-                      "entry": "Postacie podsłuchujące żołnierzy słyszą, jak przechwalają się, jak Powell oszukał tyranów, aby jej służyli, twierdząc, że chroni {@area Nathlum|4d0|x}, gdy ona zamierza go ukraść. Żołnierze to tchórze; jeśli partia ich zaskoczy, poddają się."
+                      "entry": "Postacie podsłuchujące żołnierzy słyszą, jak przechwalają się, jak Powell oszukał tyranów, aby jej służyli, twierdząc, że chroni {@area Nathlum|4d0|x}, gdy ona zamierza go ukraść. Żołnierze to tchórze; jeśli drużyna ich zaskoczy, poddają się."
                     },
                     {
                       "type": "item",
@@ -12273,7 +12273,7 @@
         },
         {
           "type": "entries",
-          "name": "Brama Baldura",
+          "name": "Baldur's Gate",
           "page": 241,
           "id": "4e0",
           "entries": [
@@ -12297,7 +12297,7 @@
                     {
                       "type": "item",
                       "name": "3: Jaskinia",
-                      "entry": "Zamień niedźwiedzia na {@creature Ghoul|XMM} imieniem Slymon. Slymon jest obojętny na drużynę i przepuści ich, jeśli zgodzą się przynieść mu zwłoki humanoidalną istotę, które będzie mógł zjeść. Jeżeli strona odmówi, on inicjuje walkę."
+                      "entry": "Zamień niedźwiedzia na {@creature Ghoul|XMM} imieniem Slymon. Slymon jest obojętny na drużynę i przepuści ich, jeśli zgodzą się przynieść mu zwłoki humanoida, które będzie mógł zjeść. Jeżeli strona odmówi, on inicjuje walkę."
                     },
                     {
                       "type": "item",
@@ -12332,7 +12332,7 @@
                     {
                       "type": "item",
                       "name": "16: Galeria",
-                      "entry": "Impreza przybywa w samą porę, aby zobaczyć, jak Powell zostaje zdradzony przez Aglannę (Średni, Neutralny Zły {@creature Cultist Fanatic|XMM}), która udaje jej ochroniarza, ale tak naprawdę służy jednemu z Martwej Trójki. Aglanna wbija Powella w plecy, zabijając ją i chwyta {@i Nathlum}. Obsługiwana jest przez {@creature Manes Vaporspawn|XMM} i sześciu ludzkich wyznawców (Średni, Neutralny Zły {@creature Cultist|XMM|Kultyści}). Aglanna oferuje bohaterom podwójną kwotę, jaką płaci im Myrna (200 sz za sztukę), aby pozwolili jej odejść z {@i Nathlum}. Jeżeli partia się zgodzi, to dotrzymuje słowa. Jeśli odmówią, ona i jej sojusznicy rozpoczynają walkę."
+                      "entry": "Drużyna przybywa w samą porę, aby zobaczyć, jak Powell zostaje zdradzony przez Aglannę (Średni, Neutralny Zły {@creature Cultist Fanatic|XMM}), która udaje jej ochroniarza, ale tak naprawdę służy jednemu z Martwej Trójki. Aglanna wbija Powella w plecy, zabijając ją i chwyta {@i Nathlum}. Obsługiwana jest przez {@creature Manes Vaporspawn|XMM} i sześciu ludzkich wyznawców (Średni, Neutralny Zły {@creature Cultist|XMM|Kultyści}). Aglanna oferuje bohaterom podwójną kwotę, jaką płaci im Myrna (200 sz za sztukę), aby pozwolili jej odejść z {@i Nathlum}. Jeżeli drużyna się zgodzi, to dotrzymuje słowa. Jeśli odmówią, ona i jej sojusznicy rozpoczynają walkę."
                     }
                   ],
                   "style": "list-hang-notitle"
@@ -12355,7 +12355,7 @@
     },
     "0:4d6": {
       "type": "entries",
-      "name": "Dale Lodowego Wichru",
+      "name": "Icewind Dale",
       "page": 238,
       "id": "4d6",
       "entries": [
@@ -12372,7 +12372,7 @@
         "Wersja tej przygody Icewind Dale zagłębia się w gatunek survival horroru. Myrna zwołuje bohaterów w Bryn Shander. Biblioteka jest wykopana w Kelvin's Cairn. Powell odnalazł bibliotekę, oczyścił drzwi z lodu i śniegu i poprowadził zespół do środka, ale natknął się na nieumarłe zwłoki poprzednich odkrywców. Większość jej wyznawców nie żyje, ale nieumarli pozostają aktywni i głodni.",
         {
           "type": "entries",
-          "name": "Funkcje biblioteki",
+          "name": "Cechy biblioteki",
           "page": 238,
           "id": "4d7",
           "entries": [
@@ -12441,7 +12441,7 @@
                 {
                   "type": "item",
                   "name": "16: Galeria",
-                  "entry": "Zastąp trzy gobliny ludzkim lokajem (średni {@creature Tough|XMM}). Ten wyznawca i ochroniarz Zhentarim, również znajdujący się w tym pomieszczeniu, to jedyne pozostałości po sojusznikach Powella. Powell próbuje negocjować z partią, sugerując obu grupom współpracę w celu ucieczki z biblioteki, sprzedania {@area Nathlum|4d0|x} Zhentarimom i podzielenia się pieniędzmi. Jeśli strona odmówi, ona inicjuje walkę. Jeśli partia przyjmie jej ofertę, ona i jej zwolennicy zdradzą drużynę, gdy tylko opuszczą bibliotekę"
+                  "entry": "Zastąp trzy gobliny ludzkim lokajem (średni {@creature Tough|XMM}). Ten wyznawca i ochroniarz Zhentarim, również znajdujący się w tym pomieszczeniu, to jedyne pozostałości po sojusznikach Powella. Powell próbuje negocjować z drużyną, sugerując obu grupom współpracę w celu ucieczki z biblioteki, sprzedania {@area Nathlum|4d0|x} Zhentarimom i podzielenia się pieniędzmi. Jeśli strona odmówi, ona inicjuje walkę. Jeśli drużyna przyjmie jej ofertę, ona i jej zwolennicy zdradzą drużynę, gdy tylko opuszczą bibliotekę"
                 }
               ],
               "style": "list-hang-notitle"
@@ -12452,7 +12452,7 @@
     },
     "0:4d7": {
       "type": "entries",
-      "name": "Funkcje biblioteki",
+      "name": "Cechy biblioteki",
       "page": 238,
       "id": "4d7",
       "entries": [
@@ -12521,7 +12521,7 @@
             {
               "type": "item",
               "name": "16: Galeria",
-              "entry": "Zastąp trzy gobliny ludzkim lokajem (średni {@creature Tough|XMM}). Ten wyznawca i ochroniarz Zhentarim, również znajdujący się w tym pomieszczeniu, to jedyne pozostałości po sojusznikach Powella. Powell próbuje negocjować z partią, sugerując obu grupom współpracę w celu ucieczki z biblioteki, sprzedania {@area Nathlum|4d0|x} Zhentarimom i podzielenia się pieniędzmi. Jeśli strona odmówi, ona inicjuje walkę. Jeśli partia przyjmie jej ofertę, ona i jej zwolennicy zdradzą drużynę, gdy tylko opuszczą bibliotekę"
+              "entry": "Zastąp trzy gobliny ludzkim lokajem (średni {@creature Tough|XMM}). Ten wyznawca i ochroniarz Zhentarim, również znajdujący się w tym pomieszczeniu, to jedyne pozostałości po sojusznikach Powella. Powell próbuje negocjować z drużyną, sugerując obu grupom współpracę w celu ucieczki z biblioteki, sprzedania {@area Nathlum|4d0|x} Zhentarimom i podzielenia się pieniędzmi. Jeśli strona odmówi, ona inicjuje walkę. Jeśli drużyna przyjmie jej ofertę, ona i jej zwolennicy zdradzą drużynę, gdy tylko opuszczą bibliotekę"
             }
           ],
           "style": "list-hang-notitle"
@@ -12737,7 +12737,7 @@
                 {
                   "type": "item",
                   "name": "5: Pomieszczenie zaopatrzenia",
-                  "entry": "Zamień hobgobliny na trzy {@creature Satyr|XMM|Satyry} regenerując się tutaj po nocy pełnej hulanek. Powell oskarżył satyrów o wypędzenie postaci z biblioteki, ale satyry są obojętne na imprezę i nie mają specjalnie ochoty na walkę. Jeśli się z nimi porozmawia, opowiadają drużynie o Powellu i pułapce z trującym gazem w obszarze 6, której nie wiedzą, jak dezaktywować. Nie chcą dołączyć do bohaterów, twierdząc, że mają straszne bóle głowy."
+                  "entry": "Zamień hobgobliny na trzy {@creature Satyr|XMM|Satyry} regenerując się tutaj po nocy pełnej hulanek. Powell oskarżył satyrów o wypędzenie postaci z biblioteki, ale satyry są obojętne na drużynę i nie mają specjalnie ochoty na walkę. Jeśli się z nimi porozmawia, opowiadają drużynie o Powellu i pułapce z trującym gazem w obszarze 6, której nie wiedzą, jak dezaktywować. Nie chcą dołączyć do bohaterów, twierdząc, że mają straszne bóle głowy."
                 },
                 {
                   "type": "item",
@@ -12747,12 +12747,12 @@
                 {
                   "type": "item",
                   "name": "8: Rotunda",
-                  "entry": "Pokój ten otoczony jest dużymi magicznymi oknami, które ukazują Kraina Feerii na zewnątrz biblioteki. Wymień {@creature Goblin Boss|XMM} z {@creature Giant Toad|XMM} który jest posłuszny tyranom, którzy czyhają na imprezę. Gdy tylko zobaczą postacie, łobuzy atakują ich."
+                  "entry": "Pokój ten otoczony jest dużymi magicznymi oknami, które ukazują Kraina Feerii na zewnątrz biblioteki. Wymień {@creature Goblin Boss|XMM} z {@creature Giant Toad|XMM} który jest posłuszny tyranom, którzy czyhają na drużynę. Gdy tylko zobaczą postacie, łobuzy atakują ich."
                 },
                 {
                   "type": "item",
                   "name": "12: Pokój dzienny",
-                  "entry": "Postacie podsłuchujące żołnierzy słyszą, jak przechwalają się, jak Powell oszukał tyranów, aby jej służyli, twierdząc, że chroni {@area Nathlum|4d0|x}, gdy ona zamierza go ukraść. Żołnierze to tchórze; jeśli partia ich zaskoczy, poddają się."
+                  "entry": "Postacie podsłuchujące żołnierzy słyszą, jak przechwalają się, jak Powell oszukał tyranów, aby jej służyli, twierdząc, że chroni {@area Nathlum|4d0|x}, gdy ona zamierza go ukraść. Żołnierze to tchórze; jeśli drużyna ich zaskoczy, poddają się."
                 },
                 {
                   "type": "item",
@@ -12809,7 +12809,7 @@
             {
               "type": "item",
               "name": "5: Pomieszczenie zaopatrzenia",
-              "entry": "Zamień hobgobliny na trzy {@creature Satyr|XMM|Satyry} regenerując się tutaj po nocy pełnej hulanek. Powell oskarżył satyrów o wypędzenie postaci z biblioteki, ale satyry są obojętne na imprezę i nie mają specjalnie ochoty na walkę. Jeśli się z nimi porozmawia, opowiadają drużynie o Powellu i pułapce z trującym gazem w obszarze 6, której nie wiedzą, jak dezaktywować. Nie chcą dołączyć do bohaterów, twierdząc, że mają straszne bóle głowy."
+              "entry": "Zamień hobgobliny na trzy {@creature Satyr|XMM|Satyry} regenerując się tutaj po nocy pełnej hulanek. Powell oskarżył satyrów o wypędzenie postaci z biblioteki, ale satyry są obojętne na drużynę i nie mają specjalnie ochoty na walkę. Jeśli się z nimi porozmawia, opowiadają drużynie o Powellu i pułapce z trującym gazem w obszarze 6, której nie wiedzą, jak dezaktywować. Nie chcą dołączyć do bohaterów, twierdząc, że mają straszne bóle głowy."
             },
             {
               "type": "item",
@@ -12819,12 +12819,12 @@
             {
               "type": "item",
               "name": "8: Rotunda",
-              "entry": "Pokój ten otoczony jest dużymi magicznymi oknami, które ukazują Kraina Feerii na zewnątrz biblioteki. Wymień {@creature Goblin Boss|XMM} z {@creature Giant Toad|XMM} który jest posłuszny tyranom, którzy czyhają na imprezę. Gdy tylko zobaczą postacie, łobuzy atakują ich."
+              "entry": "Pokój ten otoczony jest dużymi magicznymi oknami, które ukazują Kraina Feerii na zewnątrz biblioteki. Wymień {@creature Goblin Boss|XMM} z {@creature Giant Toad|XMM} który jest posłuszny tyranom, którzy czyhają na drużynę. Gdy tylko zobaczą postacie, łobuzy atakują ich."
             },
             {
               "type": "item",
               "name": "12: Pokój dzienny",
-              "entry": "Postacie podsłuchujące żołnierzy słyszą, jak przechwalają się, jak Powell oszukał tyranów, aby jej służyli, twierdząc, że chroni {@area Nathlum|4d0|x}, gdy ona zamierza go ukraść. Żołnierze to tchórze; jeśli partia ich zaskoczy, poddają się."
+              "entry": "Postacie podsłuchujące żołnierzy słyszą, jak przechwalają się, jak Powell oszukał tyranów, aby jej służyli, twierdząc, że chroni {@area Nathlum|4d0|x}, gdy ona zamierza go ukraść. Żołnierze to tchórze; jeśli drużyna ich zaskoczy, poddają się."
             },
             {
               "type": "item",
@@ -12848,7 +12848,7 @@
     },
     "0:4e0": {
       "type": "entries",
-      "name": "Brama Baldura",
+      "name": "Baldur's Gate",
       "page": 241,
       "id": "4e0",
       "entries": [
@@ -12872,7 +12872,7 @@
                 {
                   "type": "item",
                   "name": "3: Jaskinia",
-                  "entry": "Zamień niedźwiedzia na {@creature Ghoul|XMM} imieniem Slymon. Slymon jest obojętny na drużynę i przepuści ich, jeśli zgodzą się przynieść mu zwłoki humanoidalną istotę, które będzie mógł zjeść. Jeżeli strona odmówi, on inicjuje walkę."
+                  "entry": "Zamień niedźwiedzia na {@creature Ghoul|XMM} imieniem Slymon. Slymon jest obojętny na drużynę i przepuści ich, jeśli zgodzą się przynieść mu zwłoki humanoida, które będzie mógł zjeść. Jeżeli strona odmówi, on inicjuje walkę."
                 },
                 {
                   "type": "item",
@@ -12907,7 +12907,7 @@
                 {
                   "type": "item",
                   "name": "16: Galeria",
-                  "entry": "Impreza przybywa w samą porę, aby zobaczyć, jak Powell zostaje zdradzony przez Aglannę (Średni, Neutralny Zły {@creature Cultist Fanatic|XMM}), która udaje jej ochroniarza, ale tak naprawdę służy jednemu z Martwej Trójki. Aglanna wbija Powella w plecy, zabijając ją i chwyta {@i Nathlum}. Obsługiwana jest przez {@creature Manes Vaporspawn|XMM} i sześciu ludzkich wyznawców (Średni, Neutralny Zły {@creature Cultist|XMM|Kultyści}). Aglanna oferuje bohaterom podwójną kwotę, jaką płaci im Myrna (200 sz za sztukę), aby pozwolili jej odejść z {@i Nathlum}. Jeżeli partia się zgodzi, to dotrzymuje słowa. Jeśli odmówią, ona i jej sojusznicy rozpoczynają walkę."
+                  "entry": "Drużyna przybywa w samą porę, aby zobaczyć, jak Powell zostaje zdradzony przez Aglannę (Średni, Neutralny Zły {@creature Cultist Fanatic|XMM}), która udaje jej ochroniarza, ale tak naprawdę służy jednemu z Martwej Trójki. Aglanna wbija Powella w plecy, zabijając ją i chwyta {@i Nathlum}. Obsługiwana jest przez {@creature Manes Vaporspawn|XMM} i sześciu ludzkich wyznawców (Średni, Neutralny Zły {@creature Cultist|XMM|Kultyści}). Aglanna oferuje bohaterom podwójną kwotę, jaką płaci im Myrna (200 sz za sztukę), aby pozwolili jej odejść z {@i Nathlum}. Jeżeli drużyna się zgodzi, to dotrzymuje słowa. Jeśli odmówią, ona i jej sojusznicy rozpoczynają walkę."
                 }
               ],
               "style": "list-hang-notitle"
@@ -12944,7 +12944,7 @@
             {
               "type": "item",
               "name": "3: Jaskinia",
-              "entry": "Zamień niedźwiedzia na {@creature Ghoul|XMM} imieniem Slymon. Slymon jest obojętny na drużynę i przepuści ich, jeśli zgodzą się przynieść mu zwłoki humanoidalną istotę, które będzie mógł zjeść. Jeżeli strona odmówi, on inicjuje walkę."
+              "entry": "Zamień niedźwiedzia na {@creature Ghoul|XMM} imieniem Slymon. Slymon jest obojętny na drużynę i przepuści ich, jeśli zgodzą się przynieść mu zwłoki humanoida, które będzie mógł zjeść. Jeżeli strona odmówi, on inicjuje walkę."
             },
             {
               "type": "item",
@@ -12979,7 +12979,7 @@
             {
               "type": "item",
               "name": "16: Galeria",
-              "entry": "Impreza przybywa w samą porę, aby zobaczyć, jak Powell zostaje zdradzony przez Aglannę (Średni, Neutralny Zły {@creature Cultist Fanatic|XMM}), która udaje jej ochroniarza, ale tak naprawdę służy jednemu z Martwej Trójki. Aglanna wbija Powella w plecy, zabijając ją i chwyta {@i Nathlum}. Obsługiwana jest przez {@creature Manes Vaporspawn|XMM} i sześciu ludzkich wyznawców (Średni, Neutralny Zły {@creature Cultist|XMM|Kultyści}). Aglanna oferuje bohaterom podwójną kwotę, jaką płaci im Myrna (200 sz za sztukę), aby pozwolili jej odejść z {@i Nathlum}. Jeżeli partia się zgodzi, to dotrzymuje słowa. Jeśli odmówią, ona i jej sojusznicy rozpoczynają walkę."
+              "entry": "Drużyna przybywa w samą porę, aby zobaczyć, jak Powell zostaje zdradzony przez Aglannę (Średni, Neutralny Zły {@creature Cultist Fanatic|XMM}), która udaje jej ochroniarza, ale tak naprawdę służy jednemu z Martwej Trójki. Aglanna wbija Powella w plecy, zabijając ją i chwyta {@i Nathlum}. Obsługiwana jest przez {@creature Manes Vaporspawn|XMM} i sześciu ludzkich wyznawców (Średni, Neutralny Zły {@creature Cultist|XMM|Kultyści}). Aglanna oferuje bohaterom podwójną kwotę, jaką płaci im Myrna (200 sz za sztukę), aby pozwolili jej odejść z {@i Nathlum}. Jeżeli drużyna się zgodzi, to dotrzymuje słowa. Jeśli odmówią, ona i jej sojusznicy rozpoczynają walkę."
             }
           ],
           "style": "list-hang-notitle"

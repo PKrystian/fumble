@@ -98,7 +98,7 @@ function CompanionCard({
       )}
     >
       <div className="flex gap-2">
-        <div className="grid min-w-0 flex-1 gap-2 sm:grid-cols-2">
+        <div className="grid min-w-0 flex-1 gap-2 grid-cols-1 sm:grid-cols-2">
           <TextField
             label={t('character.companions.name')}
             value={companion.name}
@@ -182,7 +182,6 @@ function CompanionCard({
           <>
             <Button
               size="sm"
-              variant="ghost"
               aria-expanded={open}
               aria-controls={id + '-statblock'}
               onClick={() => setOpen(!open)}

@@ -1,4 +1,5 @@
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -14,13 +15,25 @@ import { createCharacter } from '@/features/character/model';
 import { useCharacterStore } from '@/features/character/store';
 import { defaultDraft } from '@/features/monsters/model';
 import { useMonsterBuilderStore } from '@/features/monsters/store';
-import { encodeShare } from './codec';
+import { useHomebrewStore } from '@/features/homebrew/store';
+import { useDialogStore } from '@/features/ui/confirmStore';
+import { decodeShare, encodeShare } from './codec';
 import type { ShareEntry } from './entries';
 import { ShareButton } from './ShareButton';
 import { SharePage } from './SharePage';
 import { PROFILE_LIMIT } from '@/features/campaign/model';
 import { activeProfile, useCampaignStore } from '@/features/campaign/store';
 import { setExtras, testProfile } from '@/features/campaign/testCampaign';
+
+const link = vi.hoisted(() => ({ failing: false }));
+vi.mock('./compactCharacter', async (original) => {
+  const actual = await original<typeof import('./compactCharacter')>();
+  return {
+    ...actual,
+    unpackCharacter: (value: unknown) =>
+      link.failing ? Promise.reject(new Error('offline')) : actual.unpackCharacter(value),
+  };
+});
 
 function Where() {
   const location = useLocation();
@@ -76,7 +89,7 @@ describe('share button', () => {
     expect(within(dialog).getByRole('button', { name: 'Copy link' })).toBeDisabled();
     await waitFor(() =>
       expect((input as HTMLInputElement).value).toMatch(
-        /^http:\/\/localhost(:\d+)?\/share\/#1\.dpr\.z/,
+        /^http:\/\/localhost(:\d+)?\/share\/#2\.dpr\.z/,
       ),
     );
     fireEvent.focus(input);
@@ -94,6 +107,26 @@ describe('share button', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
+  it('leaves private notes out unless the player adds them', async () => {
+    mountButton({
+      kind: 'character',
+      data: { ...createCharacter('Mira'), notes: 'Secret pact' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Share it' }));
+    const box = screen.getByRole('checkbox', { name: 'Include notes and downtime' });
+    expect(box).not.toBeChecked();
+    const shared = async () => {
+      const input = screen.getByLabelText('Link') as HTMLInputElement;
+      await waitFor(() => expect(input.value).toMatch(/#2\.character/));
+      const payload = await decodeShare(new URL(input.value).hash);
+      return (payload!.data as { notes: string }).notes;
+    };
+    expect(await shared()).toBe('');
+    fireEvent.click(box);
+    expect(box).toBeChecked();
+    expect(await shared()).toBe('Secret pact');
+  });
+
   it('warns about long links and uses the Polish path', async () => {
     const rows = Array.from({ length: 400 }, (_, index) => ({
       ...setup.attacks[0]!,
@@ -108,11 +141,11 @@ describe('share button', () => {
       </MemoryRouter>,
     );
     fireEvent.click(screen.getByRole('button', { name: 'Udostępnij' }));
-    const dialog = screen.getByRole('dialog', { name: 'Udostępnij Bez nazwy' });
+    const dialog = screen.getByRole('dialog', { name: 'Udostępnij: Bez nazwy' });
     await waitFor(() =>
       expect(
         (within(dialog).getByLabelText('Link') as HTMLInputElement).value.includes(
-          '/pl/share/#1.dpr.',
+          '/pl/share/#2.dpr.',
         ),
       ).toBe(true),
     );
@@ -134,6 +167,43 @@ describe('share page', () => {
     expect(useDprStore.getState().setups.at(-1)).toMatchObject({ name: 'Archer' });
   });
 
+  it('shows a shared monster and adds it to My Homebrew', async () => {
+    mountPage(
+      `/share#${await encodeShare('monster', { ...defaultDraft(), name: 'Ogre King' })}`,
+    );
+    expect(
+      await screen.findByRole('region', { name: 'Stat block preview' }),
+    ).toHaveTextContent('Ogre King');
+    fireEvent.click(screen.getByRole('button', { name: 'Add to my Fumble' }));
+    const saved = useHomebrewStore
+      .getState()
+      .entries.find((entry) => entry.kind === 'imported');
+    expect(saved).toMatchObject({ category: 'bestiary', name: 'Ogre King' });
+    expect(screen.getByTestId('where')).toHaveTextContent(
+      `/compendium/bestiary/${saved!.id}/`,
+    );
+  });
+
+  it('asks before a shared monster replaces a draft', async () => {
+    useMonsterBuilderStore.getState().load({ ...defaultDraft(), name: 'Mine' });
+    mountPage(
+      `/share#${await encodeShare('monster', { ...defaultDraft(), name: 'Theirs' })}`,
+    );
+    const edit = await screen.findByRole('button', {
+      name: 'Open in the Monster Builder',
+    });
+    fireEvent.click(edit);
+    await waitFor(() => expect(useDialogStore.getState().request).not.toBeNull());
+    await act(async () => useDialogStore.getState().respond(false));
+    expect(useMonsterBuilderStore.getState().draft.name).toBe('Mine');
+    fireEvent.click(edit);
+    await waitFor(() => expect(useDialogStore.getState().request).not.toBeNull());
+    await act(async () => useDialogStore.getState().respond(true));
+    await waitFor(() =>
+      expect(useMonsterBuilderStore.getState().draft.name).toBe('Theirs'),
+    );
+  });
+
   it('reports a full tool', async () => {
     for (let index = 1; index < SETUP_LIMIT; index += 1)
       useDprStore.getState().addSetup('', false);
@@ -149,8 +219,7 @@ describe('share page', () => {
     mountPage(
       `/pl/share#${await encodeShare('monster', { ...defaultDraft(), name: 'Ogr' })}`,
     );
-    expect(await screen.findByText(/zastąpi potwora/)).toBeVisible();
-    fireEvent.click(screen.getByRole('button', { name: 'Dodaj do mojego Fumble' }));
+    fireEvent.click(await screen.findByRole('button', { name: /kreatorze potworów/ }));
     expect(screen.getByTestId('where')).toHaveTextContent('/pl/dm/monster-builder/');
     expect(useMonsterBuilderStore.getState().draft.name).toBe('Ogr');
     cleanup();
@@ -176,6 +245,36 @@ describe('share page', () => {
     cleanup();
     mountPage(`/share#${await encodeShare('shop', { name: 'x' })}`);
     expect(await screen.findByRole('alert')).toBeVisible();
+  });
+});
+
+describe('shared character page', () => {
+  it('offers another try when the Compendium data does not load', async () => {
+    const fragment = await encodeShare('character', {
+      ...createCharacter('Mira'),
+      level: 4,
+    });
+    link.failing = true;
+    mountPage(`/share#${fragment}`);
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'The Compendium data this link needs could not be loaded.',
+    );
+    link.failing = false;
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(await screen.findByRole('heading', { name: 'Mira' })).toBeVisible();
+    expect(screen.getByText(/^Level 4/)).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Add to my Fumble' }));
+    expect(screen.getByTestId('where')).toHaveTextContent('/character/');
+  });
+
+  it('ignores a link that was closed before it loaded', async () => {
+    const fragment = await encodeShare('character', createCharacter('Mira'));
+    link.failing = true;
+    mountPage(`/share#${fragment}`);
+    cleanup();
+    await act(async () => undefined);
+    link.failing = false;
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 });
 
@@ -285,8 +384,8 @@ describe('shared schedule page', () => {
     setExtras(false);
   });
 
-  it('refuses a shared campaign without an id', async () => {
-    mountPage(`/share#${await encodeShare('campaign', { name: 'Broken' })}`);
+  it('refuses an old campaign link without an id', async () => {
+    mountPage(`/share#1.campaign.j${btoa('{"name":"Broken"}').replace(/=+$/, '')}`);
     expect(await screen.findByText(/link is broken/)).toBeVisible();
   });
 });

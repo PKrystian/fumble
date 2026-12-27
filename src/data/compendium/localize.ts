@@ -1,4 +1,12 @@
-import type { ClassEntry, ClassSubclass, CompendiumEntryBase, SpellEntry } from './types';
+import type { Entry } from './entry';
+import { interpolateVariantEntries, variantInherits } from './itemVariants';
+import type {
+  ClassEntry,
+  ClassSubclass,
+  CompendiumEntryBase,
+  JsonObject,
+  SpellEntry,
+} from './types';
 import { localizeCompendiumValue, repairLocalizedMeasurements } from './localizeValue';
 import type { Locale } from '../../i18n/locales';
 import { repairSourceMetadata } from './sourceMetadata';
@@ -354,5 +362,13 @@ export function localizeItems<T extends CompendiumEntryBase>(
   });
   if (!overlay)
     return resolved.every((item, index) => item === items[index]) ? items : resolved;
-  return resolved.map((item) => localizeEntry(item, overlay, locale));
+  return resolved.map((item) => {
+    const entry = localizeEntry(item, overlay, locale) as T & {
+      entries?: Entry[];
+      variant?: JsonObject;
+    };
+    if (entry === item || !entry.variant || !entry.entries) return entry;
+    const variables = variantInherits(entry.variant);
+    return { ...entry, entries: interpolateVariantEntries(entry.entries, variables) };
+  });
 }

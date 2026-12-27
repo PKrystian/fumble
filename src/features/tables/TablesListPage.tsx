@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Copy, Dices, Plus, Table2, Trash2, Upload } from 'lucide-react';
+import { Copy, Dices, Plus, Table2, Trash2, Upload, Undo2 } from 'lucide-react';
 import { parseMarkup } from '@/features/compendium/markup';
+import { copyName } from '@/features/ui/copyName';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { Button, IconButton } from '@/features/ui/primitives';
 import { buttonClass, panelClass } from '@/features/ui/styles';
@@ -79,7 +80,7 @@ export function TablesListPage() {
   const duplicate = (table: RandomTable) => {
     const id = useTablesStore
       .getState()
-      .duplicate(table.id, t('tables.list.copyName', { name: displayName(table) }));
+      .duplicate(table.id, copyName(displayName(table), tables.map(displayName), t));
     if (!id) return;
     setMessage({
       text: t('tables.list.duplicated', { name: displayName(table) }),
@@ -90,23 +91,18 @@ export function TablesListPage() {
 
   return (
     <div className="page-shell">
-      <header className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-start sm:justify-between">
+      <header className="mb-6 flex flex-col gap-4 sm:mb-8 md:flex-row md:items-start md:justify-between">
         <div className="min-w-0">
           <h1 className="page-title">{t('tables.title')}</h1>
           <p className="page-description">{t('tables.description')}</p>
         </div>
-        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-end">
-          <Link to="/data" className={buttonClass({ className: 'w-full sm:w-auto' })}>
-            <Upload size={16} aria-hidden="true" /> {t('tables.list.transfer')}
-          </Link>
-          <Button
-            className="order-first w-full sm:order-none sm:w-auto"
-            variant="primary"
-            disabled={blocked}
-            onClick={() => setCreating(true)}
-          >
+        <div className="header-actions md:shrink-0 md:justify-end">
+          <Button variant="primary" disabled={blocked} onClick={() => setCreating(true)}>
             <Plus size={16} aria-hidden="true" /> {t('tables.newTable')}
           </Button>
+          <Link to="/data" className={buttonClass()}>
+            <Upload size={16} aria-hidden="true" /> {t('tables.list.transfer')}
+          </Link>
         </div>
       </header>
 
@@ -120,7 +116,7 @@ export function TablesListPage() {
           <span>{message.text}</span>
           {message.undo && deleted && (
             <Button size="sm" onClick={undo}>
-              {t('tables.undo')}
+              <Undo2 size={16} aria-hidden="true" /> {t('tables.undo')}
             </Button>
           )}
         </div>
@@ -130,7 +126,7 @@ export function TablesListPage() {
         <div className="empty-state flex flex-col items-center gap-3">
           <p>{t('tables.list.empty')}</p>
           <Button size="sm" disabled={blocked} onClick={addExamples}>
-            {t('tables.list.examples')}
+            <Plus size={16} aria-hidden="true" /> {t('tables.list.examples')}
           </Button>
         </div>
       ) : (
@@ -196,10 +192,9 @@ export function TablesListPage() {
                       <Copy size={16} aria-hidden="true" />
                     </IconButton>
                     <IconButton
+                      variant="remove"
                       label={t('tables.list.deleteLabel', { name })}
-                      variant="ghost"
                       size="sm"
-                      className="hover:text-red-300"
                       disabled={blocked}
                       onClick={() => void remove(table)}
                     >

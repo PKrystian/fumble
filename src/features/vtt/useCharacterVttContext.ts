@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import { entriesToPlainText, useSpellIndex } from '@/features/character/compendiumSync';
+import { useSpellIndex } from '@/features/character/compendiumSync';
+import { entriesToPlainText } from '@/features/compendium/plainText';
 import type { Character } from '@/features/character/model';
 import { useCharacterLabels } from '@/features/character/useCharacterLabels';
 import { getCategory } from '@/features/compendium/categories';

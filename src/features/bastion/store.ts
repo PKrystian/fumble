@@ -52,6 +52,7 @@ interface BastionState {
   blocked: boolean;
   raw: string | null;
   deleted: { bastion: Bastion; index: number } | null;
+  endedTurn: { bastion: Bastion; number: number } | null;
   create: (settings: BastionSettings, basics?: NewFacility[]) => string | null;
   update: (id: string, patch: BastionPatch) => void;
   remove: (id: string) => void;
@@ -65,6 +66,7 @@ interface BastionState {
   removeFacility: (id: string, facilityId: string) => void;
   setDraft: (id: string, draft: BastionDraft) => void;
   endTurn: (id: string, rng?: Rng) => void;
+  undoTurn: () => void;
   answerOpportunity: (
     id: string,
     turn: number,
@@ -87,7 +89,7 @@ export const useBastionStore = create<BastionState>((set, get) => {
   const commit = (data: BastionData) => {
     if (get().blocked) return false;
     const saved = writeLocalStorage(BASTIONS_KEY, serializeBastions(data));
-    set({ data, saved });
+    set({ data, saved, endedTurn: null });
     return true;
   };
   const edit = (id: string, change: (bastion: Bastion) => Bastion | null) => {
@@ -128,6 +130,7 @@ export const useBastionStore = create<BastionState>((set, get) => {
 
   return {
     ...readBastions(),
+    endedTurn: null,
     deleted: null,
     create: (settings, basics = []) => {
       const { data } = get();
@@ -181,8 +184,13 @@ export const useBastionStore = create<BastionState>((set, get) => {
         },
       })),
     setDraft: (id, draft) => void edit(id, (bastion) => ({ ...bastion, draft })),
-    endTurn: (id, rng = Math.random) =>
-      void edit(id, (bastion) => {
+    undoTurn: () => {
+      const ended = get().endedTurn;
+      if (ended) edit(ended.bastion.id, () => ended.bastion);
+    },
+    endTurn: (id, rng = Math.random) => {
+      const before = get().data.bastions.find((bastion) => bastion.id === id);
+      const done = edit(id, (bastion) => {
         const number = currentTurn(bastion);
         const open = new Set(
           bastion.facilities
@@ -205,7 +213,10 @@ export const useBastionStore = create<BastionState>((set, get) => {
             ...next.turns,
           ].slice(0, TURN_LIMIT),
         };
-      }),
+      });
+      if (done && before)
+        set({ endedTurn: { bastion: before, number: currentTurn(before) } });
+    },
     answerOpportunity: (id, turn, index, accept, rng = Math.random) =>
       editEvent(id, turn, index, (bastion, event) => {
         if (event.key !== 'extraordinary-opportunity') return null;

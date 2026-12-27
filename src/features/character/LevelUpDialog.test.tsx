@@ -1,9 +1,11 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useCampaignStore } from '@/features/campaign/store';
 import { setExtras, testProfile } from '@/features/campaign/testCampaign';
 import type { ClassEntry } from '@/data/compendium/types';
+import { loadCreatorData } from '@/features/creator/data';
+import { clearSpellbookCatalog } from '@/features/spellbook/catalog';
 import { usePlansStore } from '@/features/planner/store';
 import { generatedItems } from '@/features/spellbook/testCatalog';
 import { LevelUpDialog } from './LevelUpDialog';
@@ -17,7 +19,10 @@ vi.mock('@/data/compendium/overlay', () => ({
   loadLocalizedItems: async (_id: string, load: () => Promise<unknown[]>) =>
     overlay.empty ? [] : load(),
 }));
-const lists = vi.hoisted(() => ({ value: null as unknown }));
+const lists = vi.hoisted(() => ({
+  value: null as unknown,
+  state: null as null | { ready: boolean; failed?: boolean; retry?: () => void },
+}));
 vi.mock('./compendiumSync', async (importOriginal) => {
   const actual = await importOriginal<typeof import('./compendiumSync')>();
   return {
@@ -48,7 +53,7 @@ vi.mock('./compendiumSync', async (importOriginal) => {
         ],
         ready: true,
       };
-      return lists.value;
+      return lists.state ? { localized: [], english: [], ...lists.state } : lists.value;
     },
   };
 });
@@ -63,14 +68,20 @@ const hero = (patch: Partial<Character> = {}): Character => ({
   ...patch,
 });
 
-function open(character: Character) {
+async function open(character: Character, addClass = false) {
   const onDone = vi.fn();
   const onClose = vi.fn();
   render(
     <MemoryRouter>
-      <LevelUpDialog character={character} onDone={onDone} onClose={onClose} />
+      <LevelUpDialog
+        character={character}
+        addClass={addClass}
+        onDone={onDone}
+        onClose={onClose}
+      />
     </MemoryRouter>,
   );
+  await screen.findByRole('heading', { name: 'New features at this level' });
   return { onDone, onClose };
 }
 
@@ -79,11 +90,43 @@ const confirm = (level: number) =>
 
 beforeEach(() => {
   overlay.empty = false;
+  lists.state = null;
+  loadCreatorData.clear();
+  clearSpellbookCatalog();
   usePlansStore.setState({ data: { plans: [] } });
 });
 afterEach(() => vi.restoreAllMocks());
 
 describe('level up dialog', () => {
+  it('waits for class data and does not level up without it', async () => {
+    const onDone = vi.fn();
+    const dialog = (
+      <MemoryRouter>
+        <LevelUpDialog character={hero()} onDone={onDone} onClose={vi.fn()} />
+      </MemoryRouter>
+    );
+    lists.state = { ready: false };
+    const view = render(dialog);
+    expect(screen.getByRole('status')).toHaveTextContent('Loading');
+    expect(screen.getByRole('button', { name: 'Level up to 4' })).toBeDisabled();
+    const retry = vi.fn();
+    lists.state = { ready: false, failed: true, retry };
+    view.rerender(
+      <MemoryRouter>
+        <LevelUpDialog character={{ ...hero() }} onDone={onDone} onClose={vi.fn()} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('alert')).toHaveTextContent('Class data could not be loaded');
+    expect(screen.getByRole('button', { name: 'Level up to 4' })).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(retry).toHaveBeenCalledOnce();
+    confirm(4);
+    expect(onDone).not.toHaveBeenCalled();
+    lists.state = null;
+    view.rerender(dialog);
+    expect(await screen.findByText('Maximum hit points grow by 8 to 36.')).toBeVisible();
+  });
+
   it('lists subclass features, falls back to the class name, and stops loading on close', async () => {
     overlay.empty = true;
     render(
@@ -91,6 +134,10 @@ describe('level up dialog', () => {
         <LevelUpDialog character={hero()} onDone={vi.fn()} onClose={vi.fn()} />
       </MemoryRouter>,
     ).unmount();
+    await act(async () => {});
+    overlay.empty = false;
+    loadCreatorData.clear();
+    clearSpellbookCatalog();
     render(
       <MemoryRouter>
         <LevelUpDialog
@@ -100,7 +147,7 @@ describe('level up dialog', () => {
         />
       </MemoryRouter>,
     );
-    fireEvent.change(screen.getByLabelText('Subclass'), {
+    fireEvent.change(await screen.findByLabelText('Subclass'), {
       target: { value: 'Champion|XPHB' },
     });
     expect(
@@ -116,7 +163,7 @@ describe('level up dialog', () => {
   });
 
   it('rolls hit points, picks a subclass, and raises an ability', async () => {
-    const { onDone, onClose } = open(hero());
+    const { onDone, onClose } = await open(hero());
     expect(screen.getByRole('dialog', { name: 'Vex: level 3 to 4' })).toBeVisible();
     expect(screen.getByText('Maximum hit points grow by 8 to 36.')).toBeVisible();
     fireEvent.click(screen.getByLabelText('Roll a d10'));
@@ -146,6 +193,7 @@ describe('level up dialog', () => {
     confirm(4);
     expect(onDone).toHaveBeenCalledWith({
       level: 4,
+      xp: 2700,
       hp: { current: 44, max: 44, temp: 0 },
       abilities: expect.objectContaining({ con: 16 }),
       subclass: 'Champion|XPHB',
@@ -155,7 +203,7 @@ describe('level up dialog', () => {
   });
 
   it('takes a feat instead or splits the increase', async () => {
-    const { onDone } = open(hero({ subclass: 'Champion|XPHB', features: [] }));
+    const { onDone } = await open(hero({ subclass: 'Champion|XPHB', features: [] }));
     expect(screen.queryByLabelText('Fighter Subclass')).toBeNull();
     fireEvent.click(screen.getByLabelText('+1 to two abilities'));
     fireEvent.change(screen.getByLabelText('Increase by 1'), {
@@ -183,11 +231,120 @@ describe('level up dialog', () => {
         ],
       }),
     );
-    expect(onDone.mock.calls[0]![0]).not.toHaveProperty('abilities');
+    expect(onDone.mock.calls[0]![0].abilities).toMatchObject({ cha: 9, str: 16 });
+  });
+
+  it('asks what a chosen feat gives and stores it on the sheet', async () => {
+    const { onDone } = await open(hero({ subclass: 'Champion|XPHB' }));
+    fireEvent.click(screen.getByLabelText('A feat instead'));
+    const feat = await screen.findByRole('combobox', { name: 'Feat' });
+    expect(
+      screen.queryByRole('option', { name: 'Ability Score Improvement' }),
+    ).toBeNull();
+    fireEvent.change(feat, { target: { value: 'fey-touched-xphb' } });
+    confirm(4);
+    expect(screen.getByRole('alert')).toHaveTextContent('Choose the abilities');
+    expect(onDone).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByLabelText('Increase by 1'), {
+      target: { value: 'wis' },
+    });
+    const spells = screen.getByRole('group', { name: /^Fey-Touched: spells/ });
+    fireEvent.click(within(spells).getByRole('checkbox', { name: /^Bless/ }));
+    confirm(4);
+    expect(onDone).toHaveBeenCalledWith(
+      expect.objectContaining({
+        abilities: expect.objectContaining({ wis: 11 }),
+        features: [
+          expect.objectContaining({ featId: 'fey-touched-xphb', notes: '+1 Wisdom' }),
+        ],
+        spells: [
+          expect.objectContaining({
+            spellId: 'misty-step',
+            ability: 'wis',
+            prepared: true,
+            extra: true,
+          }),
+          expect.objectContaining({ spellId: 'bless', source: 'Fey-Touched' }),
+        ],
+      }),
+    );
+  });
+
+  it('raises the only ability of a feat and the save that goes with it', async () => {
+    const { onDone } = await open(hero({ subclass: 'Champion|XPHB' }));
+    fireEvent.click(screen.getByLabelText('A feat instead'));
+    const feat = await screen.findByRole('combobox', { name: 'Feat' });
+    fireEvent.change(feat, { target: { value: 'actor' } });
+    expect(screen.getByText('This feat also raises Charisma by 1.')).toBeVisible();
+    fireEvent.change(feat, { target: { value: 'resilient' } });
+    fireEvent.change(screen.getByLabelText('Increase by 1'), {
+      target: { value: 'dex' },
+    });
+    confirm(4);
+    expect(onDone).toHaveBeenCalledWith(
+      expect.objectContaining({
+        abilities: expect.objectContaining({ dex: 13 }),
+        features: [
+          expect.objectContaining({ featId: 'resilient' }),
+          expect.objectContaining({ grants: { saves: ['dex'] }, notes: 'Dexterity' }),
+        ],
+      }),
+    );
+  });
+
+  it('asks for subclass choices and clears them with the subclass', async () => {
+    const { onDone } = await open(hero({ level: 2 }));
+    const subclass = screen.getByLabelText('Fighter Subclass');
+    fireEvent.change(subclass, { target: { value: 'Battle Master|XPHB' } });
+    const maneuvers = await screen.findByRole('group', {
+      name: /^Battle Master: maneuvers/,
+    });
+    expect(maneuvers).toHaveAccessibleName(/0 of 3/);
+    fireEvent.click(within(maneuvers).getByRole('checkbox', { name: /^Riposte/ }));
+    fireEvent.change(subclass, { target: { value: 'Champion|XPHB' } });
+    expect(screen.queryByRole('group', { name: /maneuvers/ })).toBeNull();
+    fireEvent.change(subclass, { target: { value: 'Battle Master|XPHB' } });
+    const again = screen.getByRole('group', { name: /^Battle Master: maneuvers/ });
+    expect(again).toHaveAccessibleName(/0 of 3/);
+    fireEvent.click(within(again).getByRole('checkbox', { name: /^Parry/ }));
+    confirm(3);
+    expect(onDone).toHaveBeenCalledWith(
+      expect.objectContaining({
+        subclass: 'Battle Master|XPHB',
+        features: [
+          expect.objectContaining({
+            optionalFeatureId: 'parry',
+            source: 'Battle Master',
+          }),
+        ],
+      }),
+    );
+  });
+
+  it('continues subclass and feat choices at later levels', async () => {
+    await open(
+      hero({
+        level: 8,
+        subclass: 'Arcane Archer|XGE',
+        features: [
+          {
+            id: 'r',
+            name: 'Ritual Caster',
+            source: 'Fighter 4',
+            notes: '',
+            featId: 'ritual-caster',
+          },
+        ],
+      }),
+    );
+    expect(
+      await screen.findByRole('group', { name: /^Ritual Caster: spells/ }),
+    ).toHaveAccessibleName(/0 of 1/);
+    expect(screen.queryByRole('group', { name: /Arcane Shot/ })).toBeNull();
   });
 
   it('offers epic boons and fighting styles and hides taken feats', async () => {
-    open(hero({ level: 18, subclass: 'Champion|XPHB' }));
+    await open(hero({ level: 18, subclass: 'Champion|XPHB' }));
     const boon = await screen.findByRole('combobox', { name: 'Epic boon' });
     await waitFor(() =>
       expect(boon.querySelectorAll('option').length).toBeGreaterThan(5),
@@ -199,7 +356,7 @@ describe('level up dialog', () => {
   });
 
   it('shows fighting styles for a paladin and keeps a picked style', async () => {
-    const { onDone } = open(
+    const { onDone } = await open(
       hero({
         className: 'paladin',
         level: 1,
@@ -237,13 +394,12 @@ describe('level up dialog', () => {
         { level: 1, longRestMax: 3, usedLongRest: 1, shortRestMax: 0, usedShortRest: 0 },
       ],
     });
-    const { onDone } = open(wizard);
+    const { onDone } = await open(wizard);
     expect(
       screen.getByText(/Cantrips: 3 to 3\. Prepared or known spells: 5 to 6\./),
     ).toBeVisible();
-    expect(
-      screen.getByText('Spell slots by level: 1: 3 now, 1: 4, 2: 2 after the level up.'),
-    ).toBeVisible();
+    expect(screen.getByText('Level 1 slots: 4 (now 3)')).toBeVisible();
+    expect(screen.getByText('Level 2 slots: 2 (now 0)')).toBeVisible();
     confirm(3);
     expect(onDone.mock.calls[0]![0].spellSlots).toEqual([
       { level: 1, longRestMax: 4, usedLongRest: 1, shortRestMax: 0, usedShortRest: 0 },
@@ -279,9 +435,9 @@ describe('level up dialog', () => {
     );
   }
 
-  it('preselects the planned subclass for the main class', () => {
+  it('preselects the planned subclass for the main class', async () => {
     plan(['fighter', 'fighter', 'fighter', 'fighter'], 'Keep fighting.');
-    const { onDone } = open(hero());
+    const { onDone } = await open(hero());
     expect(screen.getByText('Level plan: Road to 20')).toBeVisible();
     expect(screen.getByText('Keep fighting.')).toBeVisible();
     expect(screen.getByLabelText('Class to level up')).toHaveValue('primary');
@@ -292,9 +448,9 @@ describe('level up dialog', () => {
     );
   });
 
-  it('takes a planned level in a new class and warns about requirements', () => {
+  it('takes a planned level in a new class and warns about requirements', async () => {
     plan(['fighter', 'fighter', 'fighter', 'wizard'], 'Dip into wizard.');
-    const { onDone } = open(hero());
+    const { onDone } = await open(hero());
     expect(screen.getByLabelText('Class to level up')).toHaveValue('new');
     expect(screen.getByLabelText('New class')).toHaveValue('wizard');
     expect(
@@ -302,7 +458,7 @@ describe('level up dialog', () => {
     ).toBeVisible();
     expect(screen.getByText('Maximum hit points grow by 6 to 34.')).toBeVisible();
     expect(screen.getByText(/Cantrips: 0 to 3/)).toBeVisible();
-    expect(screen.getByText(/Spell slots by level/)).toHaveTextContent('1: 2');
+    expect(screen.getByText('Level 1 slots: 2 (now 0)')).toBeVisible();
     confirm(4);
     expect(onDone).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -316,7 +472,7 @@ describe('level up dialog', () => {
     expect(onDone.mock.calls[0]![0]).not.toHaveProperty('subclass');
   });
 
-  it('follows the multiclassing rule of the campaign in use', () => {
+  it('follows the multiclassing rule of the campaign in use', async () => {
     plan(['fighter', 'fighter', 'fighter', 'fighter', 'cleric']);
     act(() =>
       useCampaignStore.setState({
@@ -324,7 +480,7 @@ describe('level up dialog', () => {
         activeId: 'test-campaign',
       }),
     );
-    open(
+    await open(
       hero({
         level: 4,
         abilities: { str: 16, dex: 12, con: 14, int: 13, wis: 13, cha: 8 },
@@ -336,9 +492,9 @@ describe('level up dialog', () => {
     setExtras(false);
   });
 
-  it('levels an extra class, switches targets, and picks another new class', () => {
+  it('levels an extra class, switches targets, and picks another new class', async () => {
     plan(['fighter', 'fighter', 'fighter', 'fighter', 'cleric']);
-    const { onDone } = open(
+    const { onDone } = await open(
       hero({
         level: 4,
         abilities: { str: 16, dex: 12, con: 14, int: 13, wis: 8, cha: 8 },
@@ -361,7 +517,7 @@ describe('level up dialog', () => {
     fireEvent.change(screen.getByLabelText('Wizard Subclass'), {
       target: { value: 'Evoker|XPHB' },
     });
-    expect(screen.getByText(/Spell slots by level/)).toHaveTextContent('1: 4, 2: 2');
+    expect(screen.getByText('Level 2 slots: 2 (now 0)')).toBeVisible();
     confirm(5);
     expect(onDone).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -375,9 +531,9 @@ describe('level up dialog', () => {
     expect(screen.getByLabelText('Fighter Subclass')).toBeVisible();
   });
 
-  it('levels the extra class picked in the plan', () => {
+  it('levels the extra class picked in the plan', async () => {
     plan(['fighter', 'fighter', 'wizard', 'fighter', 'wizard']);
-    open(
+    await open(
       hero({
         level: 4,
         abilities: { str: 16, dex: 12, con: 14, int: 14, wis: 10, cha: 8 },
@@ -385,12 +541,12 @@ describe('level up dialog', () => {
       }),
     );
     expect(screen.getByLabelText('Class to level up')).toHaveValue('w');
-    expect(screen.getByText(/Spell slots by level/)).toHaveTextContent('1: 3');
+    expect(screen.getByText('Level 1 slots: 3 (now 0)')).toBeVisible();
   });
 
-  it('names unknown classes and warns about both multiclass requirements', () => {
+  it('names unknown classes and warns about both multiclass requirements', async () => {
     plan(['fighter', 'fighter', 'fighter', 'wizard-phb']);
-    open(hero({ abilities: { str: 8, dex: 8, con: 14, int: 8, wis: 10, cha: 8 } }));
+    await open(hero({ abilities: { str: 8, dex: 8, con: 14, int: 8, wis: 10, cha: 8 } }));
     const choice = screen.getByLabelText('New class');
     expect(choice).toHaveValue('wizard-phb');
     expect(choice.querySelector('option')).toHaveTextContent('Wizard');
@@ -404,9 +560,9 @@ describe('level up dialog', () => {
     ).toBeVisible();
   });
 
-  it('keeps unknown class names in the target list', () => {
+  it('keeps unknown class names in the target list', async () => {
     plan(['x', 'x', 'x', 'nonexistent']);
-    open(
+    await open(
       hero({
         className: 'mystery',
         level: 3,
@@ -424,8 +580,8 @@ describe('level up dialog', () => {
     expect(screen.getByRole('option', { name: 'Zealot' })).toBeInTheDocument();
   });
 
-  it('asks for the hit point increase when there is no class', () => {
-    const { onDone } = open(hero({ className: '', name: ' ' }));
+  it('asks for the hit point increase when there is no class', async () => {
+    const { onDone } = await open(hero({ className: '', name: ' ' }));
     expect(screen.getByRole('dialog', { name: 'Unnamed: level 3 to 4' })).toBeVisible();
     expect(
       screen.getByText('Choose a class on the sheet to use its hit die.'),
@@ -438,7 +594,60 @@ describe('level up dialog', () => {
     confirm(4);
     expect(onDone).toHaveBeenCalledWith({
       level: 4,
+      xp: 2700,
       hp: { current: 37, max: 37, temp: 0 },
     });
+  });
+
+  it('adds a Bard with a skill, an instrument, spells, and a casting ability', async () => {
+    const { onDone } = await open(
+      hero({ abilities: { str: 16, dex: 12, con: 14, int: 10, wis: 10, cha: 14 } }),
+      true,
+    );
+    expect(screen.getByLabelText('Class to level up')).toHaveValue('new');
+    fireEvent.change(screen.getByLabelText('New class'), { target: { value: 'bard' } });
+    const choices = within(
+      await screen.findByLabelText('Choices at this level', {}, { timeout: 8000 }),
+    );
+    fireEvent.click(choices.getAllByLabelText(/^Arcana/)[0]!);
+    fireEvent.click(choices.getAllByLabelText(/^Lute/)[0]!);
+    fireEvent.click(choices.getAllByLabelText(/^Vicious Mockery/)[0]!);
+    confirm(4);
+    const patch = onDone.mock.calls[0]![0] as Partial<Character>;
+    expect(patch).toMatchObject({
+      level: 4,
+      spellcastingAbility: 'cha',
+      multiclass: [expect.objectContaining({ className: 'bard', level: 1 })],
+    });
+    expect(patch.skillProficiencies).toContain('arcana');
+    expect(patch.features).toContainEqual(
+      expect.objectContaining({ grants: { tools: ['Lute'] } }),
+    );
+    expect(patch.spells).toEqual([expect.objectContaining({ name: 'Vicious Mockery' })]);
+    expect(patch.resources).toContainEqual(
+      expect.objectContaining({ key: 'bardic-inspiration', max: 2 }),
+    );
+  });
+
+  it('lists subclasses from the core books before the other books', async () => {
+    await open(hero({ level: 2 }));
+    const groups = within(screen.getByLabelText('Fighter Subclass')).getAllByRole(
+      'group',
+    ) as HTMLOptGroupElement[];
+    expect(groups.map((group) => group.label)).toEqual([
+      "Player's Handbook 2024",
+      'Other books',
+    ]);
+    const names = groups.map((group) =>
+      within(group)
+        .getAllByRole('option')
+        .map((option) => option.textContent),
+    );
+    expect(names[0]).toEqual(
+      expect.arrayContaining([expect.stringContaining('Champion')]),
+    );
+    expect(names[1]).toEqual(
+      expect.arrayContaining([expect.stringContaining('Samurai')]),
+    );
   });
 });

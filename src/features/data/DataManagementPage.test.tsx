@@ -5,7 +5,7 @@ import { DataManagementPage } from './DataManagementPage';
 import { CHARACTERS_KEY, serializeCharacters } from '@/features/character/characterData';
 import { createCharacter } from '@/features/character/model';
 import { useCharacterStore } from '@/features/character/store';
-import { MAX_BACKUP_BYTES, type FumbleBackup } from './backup';
+import { MAX_FULL_BACKUP_BYTES, type FumbleBackup } from './backup';
 import { useSoundboardStore } from '@/features/soundboard/store';
 import { useLootStore } from '@/features/dm/lootStore';
 import { useSessionStore } from '@/features/session-log/store';
@@ -428,9 +428,9 @@ describe('data management page', () => {
     renderPage();
     const file = makeFile();
     const read = vi.fn();
-    Object.defineProperty(file, 'size', { value: MAX_BACKUP_BYTES + 1 });
+    Object.defineProperty(file, 'size', { value: MAX_FULL_BACKUP_BYTES + 1 });
     const large = new File([], 'large.json');
-    Object.defineProperty(large, 'size', { value: MAX_BACKUP_BYTES + 1 });
+    Object.defineProperty(large, 'size', { value: MAX_FULL_BACKUP_BYTES + 1 });
     Object.defineProperty(large, 'text', { value: read });
     fireEvent.change(screen.getByLabelText('data.chooseFile'), {
       target: { files: [large] },

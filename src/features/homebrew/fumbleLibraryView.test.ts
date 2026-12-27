@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { FumbleHomebrewItem } from './fumbleHomebrew';
+import { type FumbleHomebrewItem } from './fumbleIndex';
 import { libraryExcerpt, libraryPage, librarySearchRank } from './fumbleLibraryView';
 
 const item: FumbleHomebrewItem = {

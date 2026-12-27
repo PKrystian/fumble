@@ -17,8 +17,8 @@
               "items": [
                 {
                   "type": "item",
-                  "name": "Rozdział 1, \"Fantastyczne wyścigi\"",
-                  "entry": "stwarza ponad 30 alternatywnych wyścigów dla postaci graczy, dodatkową opcję w {@book Podręczniku Gracza|PHB} i inne książki D&D. Rasy te, gdzie indziej, a tutaj po raz pierwszy pojawia się razem, a każde z nich zostało poprawione, aby powiadomić o aktualnym stanie gry."
+                  "name": "Rozdział 1, \"Fantastyczne rasy\"",
+                  "entry": "stwarza ponad 30 alternatywnych ras dla postaci graczy, dodatkową opcję w {@book Podręczniku Gracza|PHB} i inne książki D&D. Rasy te, gdzie indziej, a tutaj po raz pierwszy pojawia się razem, a każde z nich zostało poprawione, aby powiadomić o aktualnym stanie gry."
                 },
                 {
                   "type": "item",
@@ -49,8 +49,8 @@
           "items": [
             {
               "type": "item",
-              "name": "Rozdział 1, \"Fantastyczne wyścigi\"",
-              "entry": "stwarza ponad 30 alternatywnych wyścigów dla postaci graczy, dodatkową opcję w {@book Podręczniku Gracza|PHB} i inne książki D&D. Rasy te, gdzie indziej, a tutaj po raz pierwszy pojawia się razem, a każde z nich zostało poprawione, aby powiadomić o aktualnym stanie gry."
+              "name": "Rozdział 1, \"Fantastyczne rasy\"",
+              "entry": "stwarza ponad 30 alternatywnych ras dla postaci graczy, dodatkową opcję w {@book Podręczniku Gracza|PHB} i inne książki D&D. Rasy te, gdzie indziej, a tutaj po raz pierwszy pojawia się razem, a każde z nich zostało poprawione, aby powiadomić o aktualnym stanie gry."
             },
             {
               "type": "item",
@@ -69,7 +69,7 @@
     },
     "1:002": {
       "type": "section",
-      "name": "Fantastyczne wyścigi",
+      "name": "Fantastyczne rasy",
       "page": 5,
       "entries": [
         {
@@ -122,7 +122,7 @@
             "{@race Yuan-ti|MPMM}"
           ]
         },
-        "Wiele z tych ras następuje, gdy powstają, pojawiające się w {@book Podręczniku Potworów|MM} lub bestiariusz tej książki. Skosultuj się ze swoim MG, aby sprawdzić, czy dana opcja jest dostępna dla twojej aplikacji. Jeśli w tym systemie dystrybucji ras, najpierw przeczytaj sekcję \"Tworzenie swojej postaci\" poniżej.",
+        "Wiele z tych ras następuje, gdy powstają, pojawiające się w {@book Podręczniku Potworów|MM} lub bestiariusz tej książki. Zapytaj MG, czy dana opcja pasuje do waszej kampanii. Jeśli w tym systemie dystrybucji ras, najpierw przeczytaj sekcję \"Tworzenie swojej postaci\" poniżej.",
         {
           "type": "section",
           "name": "Tworzenie swojej postaci",
@@ -131,7 +131,7 @@
             "Na pierwszym poziomie wybierasz, czy twoja postać należy do ras ludzkich, czy do klas wyróżniaj. Jeśli w tym rozdziale wybierzesz fantastyczną rasę, podział zostanie wyodrębniony podczas tworzenia postaci.",
             {
               "type": "entries",
-              "name": "Zwiększa się wynik umiejętności",
+              "name": "Zwiększenie Wartości Cech",
               "page": 5,
               "entries": [
                 "osiągając wyniki swojej postaci, zwiększ jeden wynik o 2 i zwiększ inny wynik o 1 lub zwiększ trzy różne wyniki o 1. Postępuj zgodnie z tą zasadą metody od metod, których przeznaczeniem jest określenie wyników, np. rzucania lub kupowania punktów. Sekcja \"Szybki rozwój\" dla klasy głównej postaci zawiera uwagi dotyczące punktów, które są odpowiedzialne. Możesz sprawdzić te sugestii lub je usunąć, ale nie możesz pominąć żadnego ze swoich wyników powyżej 20."
@@ -188,7 +188,7 @@
         "Na pierwszym poziomie wybierasz, czy twoja postać należy do ras ludzkich, czy do klas wyróżniaj. Jeśli w tym rozdziale wybierzesz fantastyczną rasę, podział zostanie wyodrębniony podczas tworzenia postaci.",
         {
           "type": "entries",
-          "name": "Zwiększa się wynik umiejętności",
+          "name": "Zwiększenie Wartości Cech",
           "page": 5,
           "entries": [
             "osiągając wyniki swojej postaci, zwiększ jeden wynik o 2 i zwiększ inny wynik o 1 lub zwiększ trzy różne wyniki o 1. Postępuj zgodnie z tą zasadą metody od metod, których przeznaczeniem jest określenie wyników, np. rzucania lub kupowania punktów. Sekcja \"Szybki rozwój\" dla klasy głównej postaci zawiera uwagi dotyczące punktów, które są odpowiedzialne. Możesz sprawdzić te sugestii lub je usunąć, ale nie możesz pominąć żadnego ze swoich wyników powyżej 20."
@@ -236,7 +236,7 @@
     },
     "1:003": {
       "type": "entries",
-      "name": "Zwiększa się wynik umiejętności",
+      "name": "Zwiększenie Wartości Cech",
       "page": 5,
       "entries": [
         "osiągając wyniki swojej postaci, zwiększ jeden wynik o 2 i zwiększ inny wynik o 1 lub zwiększ trzy różne wyniki o 1. Postępuj zgodnie z tą zasadą metody od metod, których przeznaczeniem jest określenie wyników, np. rzucania lub kupowania punktów. Sekcja \"Szybki rozwój\" dla klasy głównej postaci zawiera uwagi dotyczące punktów, które są odpowiedzialne. Możesz sprawdzić te sugestii lub je usunąć, ale nie możesz pominąć żadnego ze swoich wyników powyżej 20."
@@ -503,7 +503,7 @@
             "{@creature Shadow Mastiff Alpha|MPMM}",
             "{@creature Shoosuva|MPMM}",
             "{@creature Sibriex|MPMM}",
-            "{@creature Skulk|MPMM}",
+            "{@creature Skulk|MPMM|Skradacz}",
             "{@creature Skull Lord|MPMM}",
             "{@creature Slithering Tracker|MPMM}",
             "{@creature Angry Sorrowsworn|MPMM}",
@@ -545,7 +545,7 @@
             "{@creature Vegepygmy Chief|MPMM}",
             "{@creature War Priest|MPMM}",
             "{@creature Warlock of the Archfey|MPMM|Czarownik Arcyfeya}",
-            "{@creature Warlock of the Czart|MPMM}",
+            "{@creature Warlock of the Fiend|MPMM|Czarownik Czarta}",
             "{@creature Warlock of the Great Old One|MPMM}",
             "{@creature Warlord|MPMM}",
             "{@creature Wastrilith|MPMM}",
@@ -590,8 +590,8 @@
                 "type": "internal",
                 "path": "book/MPMM/Mind Flayer Colony.webp"
               },
-              "title": "Kolonia Łupieżców Umysłów",
-              "imageType": "mapa",
+              "title": "Kolonia Pożeraczy Umysłów",
+              "imageType": "map",
               "credit": "{@link Jared Blando|https://jaredblando.com/}",
               "width": 3200,
               "height": 4400,
@@ -634,7 +634,7 @@
                 "path": "book/MPMM/Yuan-ti Temple.webp"
               },
               "title": "Świątynia Yuan-ti",
-              "imageType": "mapa",
+              "imageType": "map",
               "credit": "{@link Jared Blando|https://jaredblando.com/}",
               "width": 3200,
               "height": 4400,
@@ -762,7 +762,7 @@
                     },
                     {
                       "type": "item",
-                      "name": "Specjalista ds. przygotowanie do druku",
+                      "name": "Specjalista ds. Przygotowania do Druku",
                       "entries": [
                         "Jefferson Dunlap"
                       ]
@@ -953,7 +953,7 @@
         {
           "type": "entries",
           "entries": [
-            "{@note Zastrzeżenie: Poprosiliśmy czarodzieja Mordenkainena o napisanie humorystycznego zastrzeżenia do tej książki. Przedstawiliśmy następującą informację: \"Dzień, w którym występuje zapis niepoważny do stosowania w grach, który będzie, w którym wystąpią wycofanie się z magii i porzucę dodatkowe znaczenie do samego siebie\". Rywalizująca z Mordenkainenem czarodziejka, Tasha, wywołująca przechwyta nasze użycie i przesłała nam następującą notatkę: \"Mordenkainen utracone wrażenie gdzieś pomiędzy Miastem Greyhawk a Planem Astralnym. Głowy do góry, najdrożsi. Wieloświat jest okropności, z których jest odbierane w tej książce. Powstrzymaj swój wzrok i dobry zaklęć. ciemność z uśmiechem\".}"
+            "{@note Zastrzeżenie: Poprosiliśmy czarodzieja Mordenkainena o napisanie humorystycznego zastrzeżenia do tej książki. Przedstawiliśmy następującą informację: \"Dzień, w którym występuje zapis niepoważny do stosowania w grach, który będzie, w którym wystąpią wycofanie się z magii i porzucę dodatkowe znaczenie do samego siebie\". Rywalizująca z Mordenkainenem czarodziejka, Tasha, wywołująca przechwyta nasze użycie i przesłała nam następującą notatkę: \"Mordenkainen utracone wrażenie gdzieś pomiędzy Miastem Greyhawk a Planem Astralnym. Głowy do góry, najdrożsi. Multiwersum jest okropności, z których jest odbierane w tej książce. Powstrzymaj swój wzrok i dobry zaklęć. ciemność z uśmiechem\".}"
           ],
           "id": "010"
         }
@@ -1044,7 +1044,7 @@
                 },
                 {
                   "type": "item",
-                  "name": "Specjalista ds. przygotowanie do druku",
+                  "name": "Specjalista ds. Przygotowania do Druku",
                   "entries": [
                     "Jefferson Dunlap"
                   ]

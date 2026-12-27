@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { ItemEntry } from '@/data/compendium/types';
+import type { ClassEntry, ItemEntry } from '@/data/compendium/types';
 import {
   blankForm,
   type BackgroundForm,
@@ -9,7 +9,7 @@ import {
   type SpellForm,
 } from '@/features/homebrew/forms';
 import { useHomebrewStore } from '@/features/homebrew/store';
-import { withHomebrewCreatorData, type CreatorData } from './data';
+import { campaignClassBuilder, withHomebrewCreatorData, type CreatorData } from './data';
 
 const official = {
   id: 'alert',
@@ -225,5 +225,15 @@ describe('creator homebrew', () => {
         (entry) => entry.skills?.from === null && entry.skills.count === 2,
       ),
     ).toBe(true);
+  });
+
+  it('gives campaign classes a skill choice from their text', () => {
+    const cls = (proficiencies: string) => ({ proficiencies }) as ClassEntry;
+    expect(
+      campaignClassBuilder(
+        cls('Weapons: simple - Skills: choose 2 from Arcana, Animal Handling, Luck'),
+      ).skills,
+    ).toEqual({ count: 2, from: ['arcana', 'animal-handling'] });
+    expect(campaignClassBuilder(cls('Weapons: simple')).skills).toBeNull();
   });
 });

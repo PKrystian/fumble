@@ -65,10 +65,10 @@
     "2:003": {
       "type": "section",
       "page": 2,
-      "name": "Haczyki na przygody",
+      "name": "Zaczepki Przygód",
       "entries": [
         "Bohaterowie wyruszają na misję dla Zakonu Pięciu Sakramentów, aby odzyskać Kielich Hierofanta ze Świątyni Aclazotza, położonej głęboko w niezbadanych lasach Ixalan. Oprócz umów zawartych z kościołem, każdej postaci zaoferowano 100 sztuk złota za odzyskanie świętego przedmiotu i dostarczenie go do miejsca spotkania na południe od twierdzy na wyspie Fort Durron.",
-        "Tła znajdujące się na {@adventure character sheets|XMtS|9} również motywują postacie do zebrania się w ramach imprezy.",
+        "Pochodzenia znajdujące się na {@adventure character sheets|XMtS|9} również motywują postacie do zebrania się w ramach drużyny.",
         "{@b Alante} ma nadzieję zyskać przychylność Zakonu Pięciu Sakramentów, sekty kościoła, która wierzy w nawiązanie stosunków handlowych z Imperium Słońca.",
         "{@b Velisha} pragnie wypędzić nienaturalne siły, które według plotek zamieszkują Świątynię Aclazotza.",
         "{@b Rouxil} chce położyć kres konfliktowi w tym regionie Ixalan, zapewniając dojście do władzy Zakonu Pięciu Sakramentów.",
@@ -181,7 +181,7 @@
                   "type": "entries",
                   "name": "Odkrycie i pogoń",
                   "entries": [
-                    "Godzinę po walce bohaterów ze strażnikami do komnaty kata wchodzi kolejny patrol i odkrywa drogę ucieczki. W forcie włącza się alarm dźwiękowy i patrol składa się z dwunastu osób {@creature guard|mm|strażnicy} zostaje wysłany, aby przeczesać teren w poszukiwaniu więźniów i dwulicowego Alante. Dodatkowo zapalają się wieże sygnalizacyjne pomiędzy Przyczółkiem Zdobywcy, Fortem Leor i Fortem Durron, co utrudnia postaciom nienależącym do Legionu Zmierzchu poruszanie się po plaży niezauważone. Dowolna zręczność ({@skill Stealth}) kontrole podejmowane przez postacie w celu uniknięcia strażników są wykonywane z utrudnieniem.",
+                    "Godzinę po walce bohaterów ze strażnikami do komnaty kata wchodzi kolejny patrol i odkrywa drogę ucieczki. W forcie włącza się alarm dźwiękowy i patrol składa się z dwunastu osób {@creature guard|mm|strażnicy} zostaje wysłany, aby przeczesać teren w poszukiwaniu więźniów i dwulicowego Alante. Dodatkowo zapalają się wieże sygnalizacyjne pomiędzy Przyczółkiem Zdobywcy, Fortem Leor i Fortem Durron, co utrudnia postaciom nienależącym do Legionu Zmierzchu poruszanie się po plaży niezauważone. Dowolna zręczność ({@skill Stealth}) testy podejmowane przez postacie w celu uniknięcia strażników są wykonywane z utrudnieniem.",
                     "Dwie godziny po ucieczce Vona odkrywa, że Alante próbuje przejąć {@i Kielich Hierofanta}, zanim on to zrobi. Rzeźnik z Magan gromadzi siły i wysyła ich, aby pierwsi odnaleźli relikt. Łowcy reliktów Vony składają się z dwóch wampirzych żołnierzy (użyj statystyk {@creature guard}), ludzkiego duchownego (użyj statystyk {@creature priest}) i człowieka {@creature scout}, wszyscy na koniach. Wybierają najbardziej bezpośrednią drogę do Świątyni Aclazotza, mijając Fort Leor i Fort Durron po drugiej stronie plaży. Jednakże później gubią się na Terytorium Nieodebranym i można je tam losowo spotkać."
                   ],
                   "id": "00f"
@@ -191,7 +191,7 @@
                   "name": "Niebezpieczeństwo na plaży",
                   "entries": [
                     "Jeśli bohaterowie będą kontynuować podróż wzdłuż linii brzegowej, natkną się na wraki licznych statków. Wśród zabitych jest kapitan orków Beelzebufo ze statku pirackiego Relentless, na którym służyli zarówno Ellie, jak i Turk. Każda postać, która wykona udany test Inteligencji ({@skill Investigation}) {@dc 10} notatki, które wskazują, że ork zmarł w wyniku ran kłutych, a nie utonięcia.",
-                    "Dowolna postać uważnie obserwująca obszar zakończyła się sukcesem w teście Mądrości ({@skill Perception}) {@dc 15}, zauważa ruch w falach.",
+                    "Dowolna postać uważnie obserwująca obszar przy udanym teście Mądrości ({@skill Perception}) {@dc 15}, zauważa ruch w falach.",
                     {
                       "type": "insetReadaloud",
                       "entries": [
@@ -246,7 +246,7 @@
               "entries": [
                 {
                   "type": "entries",
-                  "name": "Przypadkowe spotkania",
+                  "name": "Losowe Spotkania",
                   "entries": [
                     "Jeśli drużyna podróżuje brzegiem w pobliżu fortów, w przypadku losowego spotkania skorzystaj z poniższej tabeli.",
                     {
@@ -387,7 +387,7 @@
               ],
               "id": "01d"
             },
-            "Obszar wokół źródła wodospadu pokryty jest gęstą roślinnością i kępami winorośli, co czyni go {@quickref difficult terrain||3}. Ponieważ przez ten region nie prowadzi naturalna ścieżka, nawigator drużyny musi pomyślnie przejść test Mądrości ({@skill Survival}) {@dc 15}, aby znaleźć drogę do następnego regionu. Jeśli drużyna porusza się w wolnym tempie, nawigator otrzymuje premię +5 do testu, natomiast szybkie tempo nakłada karę -5. Nawigator drużyny może powtórzyć kontrolę po tym, jak strona spędzi {@dice 1d6} godziny na próbach powrotu na kurs.",
+            "Obszar wokół źródła wodospadu pokryty jest gęstą roślinnością i kępami winorośli, co czyni go {@quickref difficult terrain||3}. Ponieważ przez ten region nie prowadzi naturalna ścieżka, nawigator drużyny musi pomyślnie przejść test Mądrości ({@skill Survival}) {@dc 15}, aby znaleźć drogę do następnego regionu. Jeśli drużyna porusza się w wolnym tempie, nawigator otrzymuje premię +5 do testu, natomiast szybkie tempo nakłada karę -5. Nawigator drużyny może powtórzyć test po tym, jak strona spędzi {@dice 1d6} godziny na próbach powrotu na kurs.",
             {
               "type": "entries",
               "entries": [
@@ -442,7 +442,7 @@
                   "type": "entries",
                   "name": "Nieoczekiwany sojusznik",
                   "entries": [
-                    "Każda postać, która wykona udany test Mądrości ({@skill Perception}) {@dc 15} podczas poruszania się po Terytorium Nieodebranym stwierdza, że partia jest śledzona. W odpowiedzi na wykrycie (lub w dowolnym dogodnym momencie) wampirzy kapłan o imieniu Mavren ujawnia się bohaterom (użyj {@creature cult fanatic} statystyka).",
+                    "Każda postać, która wykona udany test Mądrości ({@skill Perception}) {@dc 15} podczas poruszania się po Terytorium Nieodebranym stwierdza, że drużyna jest śledzona. W odpowiedzi na wykrycie (lub w dowolnym dogodnym momencie) wampirzy kapłan o imieniu Mavren ujawnia się bohaterom (użyj {@creature cult fanatic} statystyka).",
                     "Wszystko wskazywało na to, że Mavren oszalał. Wysoka postać o ciemnych włosach, zapadniętych oczach i bladej skórze, jest apostołem proroka Arguela i nosi postrzępione szaty duchowieństwa Legionu Zmierzchu. Bohaterowie nie wiedzą jednak, że Mavren potajemnie znajduje się pod kontrolą demona o imieniu Zotz - potomka przerażającego boga-nietoperza.",
                     "Mavren zna następujące informacje, którymi dzieli się w trakcie każdej rozmowy z bohaterami:",
                     {
@@ -454,13 +454,13 @@
                       ]
                     },
                     "Każda postać, która wykona udany test Mądrości ({@skill Insight}) {@dc 10}, czy Mavren wierzy, że pracuje dla jakiegoś wyższego celu, ale też coś ukrywa. Jeśli postać wykona udany test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 20} po naciśnięciu Mavrena, kapłan poprzez swoje brednie wyjawia, że Świątynia Aclazotza jest domem jego demonicznego mistrza.",
-                    "Mavren może poprowadzić drużynę bezpośrednio do Świątyni Aclazotza. Jeśli postacie odmówią mu pomocy, nawigator drużyny musi wykonać udany test Mądrości ({@skill Survival}) {@dc 15}, aby znaleźć drogę do świątyni. Jeśli drużyna porusza się w wolnym tempie, nawigator otrzymuje premię +5 do testu, natomiast szybkie tempo nakłada karę -5. Nawigator drużyny może powtórzyć kontrolę po wydaniu przez grupę środków {@dice 1d6} godziny, próbując wrócić na kurs."
+                    "Mavren może poprowadzić drużynę bezpośrednio do Świątyni Aclazotza. Jeśli postacie odmówią mu pomocy, nawigator drużyny musi wykonać udany test Mądrości ({@skill Survival}) {@dc 15}, aby znaleźć drogę do świątyni. Jeśli drużyna porusza się w wolnym tempie, nawigator otrzymuje premię +5 do testu, natomiast szybkie tempo nakłada karę -5. Nawigator drużyny może powtórzyć test po wydaniu przez grupę środków {@dice 1d6} godziny, próbując wrócić na kurs."
                   ],
                   "id": "024"
                 },
                 {
                   "type": "entries",
-                  "name": "Przypadkowe spotkania",
+                  "name": "Losowe Spotkania",
                   "entries": [
                     "Gdy drużyna podróżuje przez Terytorium Niezdobyte, skorzystaj z poniższej tabeli, jeśli wypadnie losowe spotkanie.",
                     {
@@ -540,7 +540,7 @@
                   "name": "Nocny horror",
                   "entries": [
                     "Jeśli Marven przyprowadził tu poszukiwaczy przygód, namawia ich, aby szybko weszli, zanim obudzą czającą się w okolicy kreaturę.",
-                    "Stworzenia kundle odnoszą sukces na {@dc 15} grupa Zręczności ({@skill Stealth}), aby przejść niezauważonym przez to {@creature chupacabra|psx}, który atakuje, jeśli wyczuje wtargnięcie na jego terytorium. Marven porzuca i wycofuje się do świątyni, jeśli postacie zostaną zaatakowane."
+                    "Stworzenia kundle odnoszą sukces na grupowy test Zręczności ({@skill Stealth}) {@dc 15}, aby przejść niezauważonym przez to {@creature chupacabra|psx}, który atakuje, jeśli wyczuje wtargnięcie na jego terytorium. Marven porzuca i wycofuje się do świątyni, jeśli postacie zostaną zaatakowane."
                   ],
                   "id": "029"
                 },
@@ -557,7 +557,7 @@
                   "type": "entries",
                   "name": "Koniec Arguela",
                   "entries": [
-                    "Wnętrze świątyni to pojedyncza komora ze stropem wysokim na trzydzieści stóp. Jest nieoświetlona, a postacie muszą używać światła lub je mieć {@sense darkvision} odkrywać.",
+                    "Wnętrze świątyni to pojedyncza komora ze stropem wysokim na trzydzieści stóp. Jest nieoświetlona, a postacie muszą używać światła lub je mieć {@sense darkvision||widzenie w ciemności} odkrywać.",
                     {
                       "type": "insetReadaloud",
                       "entries": [
@@ -574,7 +574,7 @@
                   "type": "entries",
                   "name": "Demoniczni Strażnicy",
                   "entries": [
-                    "Z sufitu nad ołtarzem zwisają czterej strażnicy zarazy (użyj {@creature giant bat} statystyki) i demon o imieniu Zotz (użyj {@creature vrock} statystyka). Jeśli Mavren uciekł przed atakiem chupacabry, ostrzega Zotza, swojego demonicznego pana, o obecności drużyny na zewnątrz. W przeciwnym razie, jeśli postacie przybędą za dnia, zastaną śpiące stworzenia i mogą je zaskoczyć, jeśli zaatakują od razu i nie będą wydawać głośnego dźwięku. W nocy postacie muszą odnieść {@dc 10} grupa Zręczności ({@skill Stealth}), czy możesz wejść do świątyni niezauważony i zrzucić demona i jego sługi.",
+                    "Z sufitu nad ołtarzem zwisają czterej strażnicy zarazy (użyj {@creature giant bat} statystyki) i demon o imieniu Zotz (użyj {@creature vrock} statystyka). Jeśli Mavren uciekł przed atakiem chupacabry, ostrzega Zotza, swojego demonicznego pana, o obecności drużyny na zewnątrz. W przeciwnym razie, jeśli postacie przybędą za dnia, zastaną śpiące stworzenia i mogą je zaskoczyć, jeśli zaatakują od razu i nie będą wydawać głośnego dźwięku. W nocy postacie muszą zdać grupowy test Zręczności ({@skill Stealth}) {@dc 10}, czy możesz wejść do świątyni niezauważony i zrzucić demona i jego sługi.",
                     "Potomek zapomnianego boga-nietoperza, demona Zotza, który zamierza szerzyć plagę i zepsucie w Ixalanie. Od dawna wykorzystywał swój wpływ na szalonego Mavrena, aby sprowadzać ofiary do świątyni. Widząc, jak {@i Kielich Hierofanta} można wykorzystać jako środek do zawarcia pokoju między Legionem Zmierzchu a lokalnymi mieszkańcami poprzez zmniejszenie potrzeby składania krwawych ofiar, Zotz chroni przedmiot i próbuje zepsuć go swoją demoniczną esencją.",
                     "Mavren pomaga swemu panu w walce. Jeśli przeżyje po pokonaniu Zotza, kapłan nie będzie już pod wpływem demona, ale pamięta i prześladują go wszystkie okropne rzeczy, które zrobił w imię Zotza."
                   ],
@@ -687,7 +687,7 @@
               "type": "entries",
               "name": "Odkrycie i pogoń",
               "entries": [
-                "Godzinę po walce bohaterów ze strażnikami do komnaty kata wchodzi kolejny patrol i odkrywa drogę ucieczki. W forcie włącza się alarm dźwiękowy i patrol składa się z dwunastu osób {@creature guard|mm|strażnicy} zostaje wysłany, aby przeczesać teren w poszukiwaniu więźniów i dwulicowego Alante. Dodatkowo zapalają się wieże sygnalizacyjne pomiędzy Przyczółkiem Zdobywcy, Fortem Leor i Fortem Durron, co utrudnia postaciom nienależącym do Legionu Zmierzchu poruszanie się po plaży niezauważone. Dowolna zręczność ({@skill Stealth}) kontrole podejmowane przez postacie w celu uniknięcia strażników są wykonywane z utrudnieniem.",
+                "Godzinę po walce bohaterów ze strażnikami do komnaty kata wchodzi kolejny patrol i odkrywa drogę ucieczki. W forcie włącza się alarm dźwiękowy i patrol składa się z dwunastu osób {@creature guard|mm|strażnicy} zostaje wysłany, aby przeczesać teren w poszukiwaniu więźniów i dwulicowego Alante. Dodatkowo zapalają się wieże sygnalizacyjne pomiędzy Przyczółkiem Zdobywcy, Fortem Leor i Fortem Durron, co utrudnia postaciom nienależącym do Legionu Zmierzchu poruszanie się po plaży niezauważone. Dowolna zręczność ({@skill Stealth}) testy podejmowane przez postacie w celu uniknięcia strażników są wykonywane z utrudnieniem.",
                 "Dwie godziny po ucieczce Vona odkrywa, że Alante próbuje przejąć {@i Kielich Hierofanta}, zanim on to zrobi. Rzeźnik z Magan gromadzi siły i wysyła ich, aby pierwsi odnaleźli relikt. Łowcy reliktów Vony składają się z dwóch wampirzych żołnierzy (użyj statystyk {@creature guard}), ludzkiego duchownego (użyj statystyk {@creature priest}) i człowieka {@creature scout}, wszyscy na koniach. Wybierają najbardziej bezpośrednią drogę do Świątyni Aclazotza, mijając Fort Leor i Fort Durron po drugiej stronie plaży. Jednakże później gubią się na Terytorium Nieodebranym i można je tam losowo spotkać."
               ],
               "id": "00f"
@@ -697,7 +697,7 @@
               "name": "Niebezpieczeństwo na plaży",
               "entries": [
                 "Jeśli bohaterowie będą kontynuować podróż wzdłuż linii brzegowej, natkną się na wraki licznych statków. Wśród zabitych jest kapitan orków Beelzebufo ze statku pirackiego Relentless, na którym służyli zarówno Ellie, jak i Turk. Każda postać, która wykona udany test Inteligencji ({@skill Investigation}) {@dc 10} notatki, które wskazują, że ork zmarł w wyniku ran kłutych, a nie utonięcia.",
-                "Dowolna postać uważnie obserwująca obszar zakończyła się sukcesem w teście Mądrości ({@skill Perception}) {@dc 15}, zauważa ruch w falach.",
+                "Dowolna postać uważnie obserwująca obszar przy udanym teście Mądrości ({@skill Perception}) {@dc 15}, zauważa ruch w falach.",
                 {
                   "type": "insetReadaloud",
                   "entries": [
@@ -739,7 +739,7 @@
           "type": "entries",
           "name": "Odkrycie i pogoń",
           "entries": [
-            "Godzinę po walce bohaterów ze strażnikami do komnaty kata wchodzi kolejny patrol i odkrywa drogę ucieczki. W forcie włącza się alarm dźwiękowy i patrol składa się z dwunastu osób {@creature guard|mm|strażnicy} zostaje wysłany, aby przeczesać teren w poszukiwaniu więźniów i dwulicowego Alante. Dodatkowo zapalają się wieże sygnalizacyjne pomiędzy Przyczółkiem Zdobywcy, Fortem Leor i Fortem Durron, co utrudnia postaciom nienależącym do Legionu Zmierzchu poruszanie się po plaży niezauważone. Dowolna zręczność ({@skill Stealth}) kontrole podejmowane przez postacie w celu uniknięcia strażników są wykonywane z utrudnieniem.",
+            "Godzinę po walce bohaterów ze strażnikami do komnaty kata wchodzi kolejny patrol i odkrywa drogę ucieczki. W forcie włącza się alarm dźwiękowy i patrol składa się z dwunastu osób {@creature guard|mm|strażnicy} zostaje wysłany, aby przeczesać teren w poszukiwaniu więźniów i dwulicowego Alante. Dodatkowo zapalają się wieże sygnalizacyjne pomiędzy Przyczółkiem Zdobywcy, Fortem Leor i Fortem Durron, co utrudnia postaciom nienależącym do Legionu Zmierzchu poruszanie się po plaży niezauważone. Dowolna zręczność ({@skill Stealth}) testy podejmowane przez postacie w celu uniknięcia strażników są wykonywane z utrudnieniem.",
             "Dwie godziny po ucieczce Vona odkrywa, że Alante próbuje przejąć {@i Kielich Hierofanta}, zanim on to zrobi. Rzeźnik z Magan gromadzi siły i wysyła ich, aby pierwsi odnaleźli relikt. Łowcy reliktów Vony składają się z dwóch wampirzych żołnierzy (użyj statystyk {@creature guard}), ludzkiego duchownego (użyj statystyk {@creature priest}) i człowieka {@creature scout}, wszyscy na koniach. Wybierają najbardziej bezpośrednią drogę do Świątyni Aclazotza, mijając Fort Leor i Fort Durron po drugiej stronie plaży. Jednakże później gubią się na Terytorium Nieodebranym i można je tam losowo spotkać."
           ],
           "id": "00f"
@@ -749,7 +749,7 @@
           "name": "Niebezpieczeństwo na plaży",
           "entries": [
             "Jeśli bohaterowie będą kontynuować podróż wzdłuż linii brzegowej, natkną się na wraki licznych statków. Wśród zabitych jest kapitan orków Beelzebufo ze statku pirackiego Relentless, na którym służyli zarówno Ellie, jak i Turk. Każda postać, która wykona udany test Inteligencji ({@skill Investigation}) {@dc 10} notatki, które wskazują, że ork zmarł w wyniku ran kłutych, a nie utonięcia.",
-            "Dowolna postać uważnie obserwująca obszar zakończyła się sukcesem w teście Mądrości ({@skill Perception}) {@dc 15}, zauważa ruch w falach.",
+            "Dowolna postać uważnie obserwująca obszar przy udanym teście Mądrości ({@skill Perception}) {@dc 15}, zauważa ruch w falach.",
             {
               "type": "insetReadaloud",
               "entries": [
@@ -768,7 +768,7 @@
       "type": "entries",
       "name": "Odkrycie i pogoń",
       "entries": [
-        "Godzinę po walce bohaterów ze strażnikami do komnaty kata wchodzi kolejny patrol i odkrywa drogę ucieczki. W forcie włącza się alarm dźwiękowy i patrol składa się z dwunastu osób {@creature guard|mm|strażnicy} zostaje wysłany, aby przeczesać teren w poszukiwaniu więźniów i dwulicowego Alante. Dodatkowo zapalają się wieże sygnalizacyjne pomiędzy Przyczółkiem Zdobywcy, Fortem Leor i Fortem Durron, co utrudnia postaciom nienależącym do Legionu Zmierzchu poruszanie się po plaży niezauważone. Dowolna zręczność ({@skill Stealth}) kontrole podejmowane przez postacie w celu uniknięcia strażników są wykonywane z utrudnieniem.",
+        "Godzinę po walce bohaterów ze strażnikami do komnaty kata wchodzi kolejny patrol i odkrywa drogę ucieczki. W forcie włącza się alarm dźwiękowy i patrol składa się z dwunastu osób {@creature guard|mm|strażnicy} zostaje wysłany, aby przeczesać teren w poszukiwaniu więźniów i dwulicowego Alante. Dodatkowo zapalają się wieże sygnalizacyjne pomiędzy Przyczółkiem Zdobywcy, Fortem Leor i Fortem Durron, co utrudnia postaciom nienależącym do Legionu Zmierzchu poruszanie się po plaży niezauważone. Dowolna zręczność ({@skill Stealth}) testy podejmowane przez postacie w celu uniknięcia strażników są wykonywane z utrudnieniem.",
         "Dwie godziny po ucieczce Vona odkrywa, że Alante próbuje przejąć {@i Kielich Hierofanta}, zanim on to zrobi. Rzeźnik z Magan gromadzi siły i wysyła ich, aby pierwsi odnaleźli relikt. Łowcy reliktów Vony składają się z dwóch wampirzych żołnierzy (użyj statystyk {@creature guard}), ludzkiego duchownego (użyj statystyk {@creature priest}) i człowieka {@creature scout}, wszyscy na koniach. Wybierają najbardziej bezpośrednią drogę do Świątyni Aclazotza, mijając Fort Leor i Fort Durron po drugiej stronie plaży. Jednakże później gubią się na Terytorium Nieodebranym i można je tam losowo spotkać."
       ],
       "id": "00f"
@@ -778,7 +778,7 @@
       "name": "Niebezpieczeństwo na plaży",
       "entries": [
         "Jeśli bohaterowie będą kontynuować podróż wzdłuż linii brzegowej, natkną się na wraki licznych statków. Wśród zabitych jest kapitan orków Beelzebufo ze statku pirackiego Relentless, na którym służyli zarówno Ellie, jak i Turk. Każda postać, która wykona udany test Inteligencji ({@skill Investigation}) {@dc 10} notatki, które wskazują, że ork zmarł w wyniku ran kłutych, a nie utonięcia.",
-        "Dowolna postać uważnie obserwująca obszar zakończyła się sukcesem w teście Mądrości ({@skill Perception}) {@dc 15}, zauważa ruch w falach.",
+        "Dowolna postać uważnie obserwująca obszar przy udanym teście Mądrości ({@skill Perception}) {@dc 15}, zauważa ruch w falach.",
         {
           "type": "insetReadaloud",
           "entries": [
@@ -810,7 +810,7 @@
           "entries": [
             {
               "type": "entries",
-              "name": "Przypadkowe spotkania",
+              "name": "Losowe Spotkania",
               "entries": [
                 "Jeśli drużyna podróżuje brzegiem w pobliżu fortów, w przypadku losowego spotkania skorzystaj z poniższej tabeli.",
                 {
@@ -905,7 +905,7 @@
       "entries": [
         {
           "type": "entries",
-          "name": "Przypadkowe spotkania",
+          "name": "Losowe Spotkania",
           "entries": [
             "Jeśli drużyna podróżuje brzegiem w pobliżu fortów, w przypadku losowego spotkania skorzystaj z poniższej tabeli.",
             {
@@ -985,7 +985,7 @@
     },
     "3:016": {
       "type": "entries",
-      "name": "Przypadkowe spotkania",
+      "name": "Losowe Spotkania",
       "entries": [
         "Jeśli drużyna podróżuje brzegiem w pobliżu fortów, w przypadku losowego spotkania skorzystaj z poniższej tabeli.",
         {
@@ -1133,7 +1133,7 @@
           ],
           "id": "01d"
         },
-        "Obszar wokół źródła wodospadu pokryty jest gęstą roślinnością i kępami winorośli, co czyni go {@quickref difficult terrain||3}. Ponieważ przez ten region nie prowadzi naturalna ścieżka, nawigator drużyny musi pomyślnie przejść test Mądrości ({@skill Survival}) {@dc 15}, aby znaleźć drogę do następnego regionu. Jeśli drużyna porusza się w wolnym tempie, nawigator otrzymuje premię +5 do testu, natomiast szybkie tempo nakłada karę -5. Nawigator drużyny może powtórzyć kontrolę po tym, jak strona spędzi {@dice 1d6} godziny na próbach powrotu na kurs.",
+        "Obszar wokół źródła wodospadu pokryty jest gęstą roślinnością i kępami winorośli, co czyni go {@quickref difficult terrain||3}. Ponieważ przez ten region nie prowadzi naturalna ścieżka, nawigator drużyny musi pomyślnie przejść test Mądrości ({@skill Survival}) {@dc 15}, aby znaleźć drogę do następnego regionu. Jeśli drużyna porusza się w wolnym tempie, nawigator otrzymuje premię +5 do testu, natomiast szybkie tempo nakłada karę -5. Nawigator drużyny może powtórzyć test po tym, jak strona spędzi {@dice 1d6} godziny na próbach powrotu na kurs.",
         {
           "type": "entries",
           "entries": [
@@ -1226,7 +1226,7 @@
               "type": "entries",
               "name": "Nieoczekiwany sojusznik",
               "entries": [
-                "Każda postać, która wykona udany test Mądrości ({@skill Perception}) {@dc 15} podczas poruszania się po Terytorium Nieodebranym stwierdza, że partia jest śledzona. W odpowiedzi na wykrycie (lub w dowolnym dogodnym momencie) wampirzy kapłan o imieniu Mavren ujawnia się bohaterom (użyj {@creature cult fanatic} statystyka).",
+                "Każda postać, która wykona udany test Mądrości ({@skill Perception}) {@dc 15} podczas poruszania się po Terytorium Nieodebranym stwierdza, że drużyna jest śledzona. W odpowiedzi na wykrycie (lub w dowolnym dogodnym momencie) wampirzy kapłan o imieniu Mavren ujawnia się bohaterom (użyj {@creature cult fanatic} statystyka).",
                 "Wszystko wskazywało na to, że Mavren oszalał. Wysoka postać o ciemnych włosach, zapadniętych oczach i bladej skórze, jest apostołem proroka Arguela i nosi postrzępione szaty duchowieństwa Legionu Zmierzchu. Bohaterowie nie wiedzą jednak, że Mavren potajemnie znajduje się pod kontrolą demona o imieniu Zotz - potomka przerażającego boga-nietoperza.",
                 "Mavren zna następujące informacje, którymi dzieli się w trakcie każdej rozmowy z bohaterami:",
                 {
@@ -1238,13 +1238,13 @@
                   ]
                 },
                 "Każda postać, która wykona udany test Mądrości ({@skill Insight}) {@dc 10}, czy Mavren wierzy, że pracuje dla jakiegoś wyższego celu, ale też coś ukrywa. Jeśli postać wykona udany test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 20} po naciśnięciu Mavrena, kapłan poprzez swoje brednie wyjawia, że Świątynia Aclazotza jest domem jego demonicznego mistrza.",
-                "Mavren może poprowadzić drużynę bezpośrednio do Świątyni Aclazotza. Jeśli postacie odmówią mu pomocy, nawigator drużyny musi wykonać udany test Mądrości ({@skill Survival}) {@dc 15}, aby znaleźć drogę do świątyni. Jeśli drużyna porusza się w wolnym tempie, nawigator otrzymuje premię +5 do testu, natomiast szybkie tempo nakłada karę -5. Nawigator drużyny może powtórzyć kontrolę po wydaniu przez grupę środków {@dice 1d6} godziny, próbując wrócić na kurs."
+                "Mavren może poprowadzić drużynę bezpośrednio do Świątyni Aclazotza. Jeśli postacie odmówią mu pomocy, nawigator drużyny musi wykonać udany test Mądrości ({@skill Survival}) {@dc 15}, aby znaleźć drogę do świątyni. Jeśli drużyna porusza się w wolnym tempie, nawigator otrzymuje premię +5 do testu, natomiast szybkie tempo nakłada karę -5. Nawigator drużyny może powtórzyć test po wydaniu przez grupę środków {@dice 1d6} godziny, próbując wrócić na kurs."
               ],
               "id": "024"
             },
             {
               "type": "entries",
-              "name": "Przypadkowe spotkania",
+              "name": "Losowe Spotkania",
               "entries": [
                 "Gdy drużyna podróżuje przez Terytorium Niezdobyte, skorzystaj z poniższej tabeli, jeśli wypadnie losowe spotkanie.",
                 {
@@ -1310,7 +1310,7 @@
           "type": "entries",
           "name": "Nieoczekiwany sojusznik",
           "entries": [
-            "Każda postać, która wykona udany test Mądrości ({@skill Perception}) {@dc 15} podczas poruszania się po Terytorium Nieodebranym stwierdza, że partia jest śledzona. W odpowiedzi na wykrycie (lub w dowolnym dogodnym momencie) wampirzy kapłan o imieniu Mavren ujawnia się bohaterom (użyj {@creature cult fanatic} statystyka).",
+            "Każda postać, która wykona udany test Mądrości ({@skill Perception}) {@dc 15} podczas poruszania się po Terytorium Nieodebranym stwierdza, że drużyna jest śledzona. W odpowiedzi na wykrycie (lub w dowolnym dogodnym momencie) wampirzy kapłan o imieniu Mavren ujawnia się bohaterom (użyj {@creature cult fanatic} statystyka).",
             "Wszystko wskazywało na to, że Mavren oszalał. Wysoka postać o ciemnych włosach, zapadniętych oczach i bladej skórze, jest apostołem proroka Arguela i nosi postrzępione szaty duchowieństwa Legionu Zmierzchu. Bohaterowie nie wiedzą jednak, że Mavren potajemnie znajduje się pod kontrolą demona o imieniu Zotz - potomka przerażającego boga-nietoperza.",
             "Mavren zna następujące informacje, którymi dzieli się w trakcie każdej rozmowy z bohaterami:",
             {
@@ -1322,13 +1322,13 @@
               ]
             },
             "Każda postać, która wykona udany test Mądrości ({@skill Insight}) {@dc 10}, czy Mavren wierzy, że pracuje dla jakiegoś wyższego celu, ale też coś ukrywa. Jeśli postać wykona udany test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 20} po naciśnięciu Mavrena, kapłan poprzez swoje brednie wyjawia, że Świątynia Aclazotza jest domem jego demonicznego mistrza.",
-            "Mavren może poprowadzić drużynę bezpośrednio do Świątyni Aclazotza. Jeśli postacie odmówią mu pomocy, nawigator drużyny musi wykonać udany test Mądrości ({@skill Survival}) {@dc 15}, aby znaleźć drogę do świątyni. Jeśli drużyna porusza się w wolnym tempie, nawigator otrzymuje premię +5 do testu, natomiast szybkie tempo nakłada karę -5. Nawigator drużyny może powtórzyć kontrolę po wydaniu przez grupę środków {@dice 1d6} godziny, próbując wrócić na kurs."
+            "Mavren może poprowadzić drużynę bezpośrednio do Świątyni Aclazotza. Jeśli postacie odmówią mu pomocy, nawigator drużyny musi wykonać udany test Mądrości ({@skill Survival}) {@dc 15}, aby znaleźć drogę do świątyni. Jeśli drużyna porusza się w wolnym tempie, nawigator otrzymuje premię +5 do testu, natomiast szybkie tempo nakłada karę -5. Nawigator drużyny może powtórzyć test po wydaniu przez grupę środków {@dice 1d6} godziny, próbując wrócić na kurs."
           ],
           "id": "024"
         },
         {
           "type": "entries",
-          "name": "Przypadkowe spotkania",
+          "name": "Losowe Spotkania",
           "entries": [
             "Gdy drużyna podróżuje przez Terytorium Niezdobyte, skorzystaj z poniższej tabeli, jeśli wypadnie losowe spotkanie.",
             {
@@ -1379,7 +1379,7 @@
       "type": "entries",
       "name": "Nieoczekiwany sojusznik",
       "entries": [
-        "Każda postać, która wykona udany test Mądrości ({@skill Perception}) {@dc 15} podczas poruszania się po Terytorium Nieodebranym stwierdza, że partia jest śledzona. W odpowiedzi na wykrycie (lub w dowolnym dogodnym momencie) wampirzy kapłan o imieniu Mavren ujawnia się bohaterom (użyj {@creature cult fanatic} statystyka).",
+        "Każda postać, która wykona udany test Mądrości ({@skill Perception}) {@dc 15} podczas poruszania się po Terytorium Nieodebranym stwierdza, że drużyna jest śledzona. W odpowiedzi na wykrycie (lub w dowolnym dogodnym momencie) wampirzy kapłan o imieniu Mavren ujawnia się bohaterom (użyj {@creature cult fanatic} statystyka).",
         "Wszystko wskazywało na to, że Mavren oszalał. Wysoka postać o ciemnych włosach, zapadniętych oczach i bladej skórze, jest apostołem proroka Arguela i nosi postrzępione szaty duchowieństwa Legionu Zmierzchu. Bohaterowie nie wiedzą jednak, że Mavren potajemnie znajduje się pod kontrolą demona o imieniu Zotz - potomka przerażającego boga-nietoperza.",
         "Mavren zna następujące informacje, którymi dzieli się w trakcie każdej rozmowy z bohaterami:",
         {
@@ -1391,13 +1391,13 @@
           ]
         },
         "Każda postać, która wykona udany test Mądrości ({@skill Insight}) {@dc 10}, czy Mavren wierzy, że pracuje dla jakiegoś wyższego celu, ale też coś ukrywa. Jeśli postać wykona udany test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 20} po naciśnięciu Mavrena, kapłan poprzez swoje brednie wyjawia, że Świątynia Aclazotza jest domem jego demonicznego mistrza.",
-        "Mavren może poprowadzić drużynę bezpośrednio do Świątyni Aclazotza. Jeśli postacie odmówią mu pomocy, nawigator drużyny musi wykonać udany test Mądrości ({@skill Survival}) {@dc 15}, aby znaleźć drogę do świątyni. Jeśli drużyna porusza się w wolnym tempie, nawigator otrzymuje premię +5 do testu, natomiast szybkie tempo nakłada karę -5. Nawigator drużyny może powtórzyć kontrolę po wydaniu przez grupę środków {@dice 1d6} godziny, próbując wrócić na kurs."
+        "Mavren może poprowadzić drużynę bezpośrednio do Świątyni Aclazotza. Jeśli postacie odmówią mu pomocy, nawigator drużyny musi wykonać udany test Mądrości ({@skill Survival}) {@dc 15}, aby znaleźć drogę do świątyni. Jeśli drużyna porusza się w wolnym tempie, nawigator otrzymuje premię +5 do testu, natomiast szybkie tempo nakłada karę -5. Nawigator drużyny może powtórzyć test po wydaniu przez grupę środków {@dice 1d6} godziny, próbując wrócić na kurs."
       ],
       "id": "024"
     },
     "3:025": {
       "type": "entries",
-      "name": "Przypadkowe spotkania",
+      "name": "Losowe Spotkania",
       "entries": [
         "Gdy drużyna podróżuje przez Terytorium Niezdobyte, skorzystaj z poniższej tabeli, jeśli wypadnie losowe spotkanie.",
         {
@@ -1462,7 +1462,7 @@
               "name": "Nocny horror",
               "entries": [
                 "Jeśli Marven przyprowadził tu poszukiwaczy przygód, namawia ich, aby szybko weszli, zanim obudzą czającą się w okolicy kreaturę.",
-                "Stworzenia kundle odnoszą sukces na {@dc 15} grupa Zręczności ({@skill Stealth}), aby przejść niezauważonym przez to {@creature chupacabra|psx}, który atakuje, jeśli wyczuje wtargnięcie na jego terytorium. Marven porzuca i wycofuje się do świątyni, jeśli postacie zostaną zaatakowane."
+                "Stworzenia kundle odnoszą sukces na grupowy test Zręczności ({@skill Stealth}) {@dc 15}, aby przejść niezauważonym przez to {@creature chupacabra|psx}, który atakuje, jeśli wyczuje wtargnięcie na jego terytorium. Marven porzuca i wycofuje się do świątyni, jeśli postacie zostaną zaatakowane."
               ],
               "id": "029"
             },
@@ -1479,7 +1479,7 @@
               "type": "entries",
               "name": "Koniec Arguela",
               "entries": [
-                "Wnętrze świątyni to pojedyncza komora ze stropem wysokim na trzydzieści stóp. Jest nieoświetlona, a postacie muszą używać światła lub je mieć {@sense darkvision} odkrywać.",
+                "Wnętrze świątyni to pojedyncza komora ze stropem wysokim na trzydzieści stóp. Jest nieoświetlona, a postacie muszą używać światła lub je mieć {@sense darkvision||widzenie w ciemności} odkrywać.",
                 {
                   "type": "insetReadaloud",
                   "entries": [
@@ -1496,7 +1496,7 @@
               "type": "entries",
               "name": "Demoniczni Strażnicy",
               "entries": [
-                "Z sufitu nad ołtarzem zwisają czterej strażnicy zarazy (użyj {@creature giant bat} statystyki) i demon o imieniu Zotz (użyj {@creature vrock} statystyka). Jeśli Mavren uciekł przed atakiem chupacabry, ostrzega Zotza, swojego demonicznego pana, o obecności drużyny na zewnątrz. W przeciwnym razie, jeśli postacie przybędą za dnia, zastaną śpiące stworzenia i mogą je zaskoczyć, jeśli zaatakują od razu i nie będą wydawać głośnego dźwięku. W nocy postacie muszą odnieść {@dc 10} grupa Zręczności ({@skill Stealth}), czy możesz wejść do świątyni niezauważony i zrzucić demona i jego sługi.",
+                "Z sufitu nad ołtarzem zwisają czterej strażnicy zarazy (użyj {@creature giant bat} statystyki) i demon o imieniu Zotz (użyj {@creature vrock} statystyka). Jeśli Mavren uciekł przed atakiem chupacabry, ostrzega Zotza, swojego demonicznego pana, o obecności drużyny na zewnątrz. W przeciwnym razie, jeśli postacie przybędą za dnia, zastaną śpiące stworzenia i mogą je zaskoczyć, jeśli zaatakują od razu i nie będą wydawać głośnego dźwięku. W nocy postacie muszą zdać grupowy test Zręczności ({@skill Stealth}) {@dc 10}, czy możesz wejść do świątyni niezauważony i zrzucić demona i jego sługi.",
                 "Potomek zapomnianego boga-nietoperza, demona Zotza, który zamierza szerzyć plagę i zepsucie w Ixalanie. Od dawna wykorzystywał swój wpływ na szalonego Mavrena, aby sprowadzać ofiary do świątyni. Widząc, jak {@i Kielich Hierofanta} można wykorzystać jako środek do zawarcia pokoju między Legionem Zmierzchu a lokalnymi mieszkańcami poprzez zmniejszenie potrzeby składania krwawych ofiar, Zotz chroni przedmiot i próbuje zepsuć go swoją demoniczną esencją.",
                 "Mavren pomaga swemu panu w walce. Jeśli przeżyje po pokonaniu Zotza, kapłan nie będzie już pod wpływem demona, ale pamięta i prześladują go wszystkie okropne rzeczy, które zrobił w imię Zotza."
               ],
@@ -1525,7 +1525,7 @@
           "name": "Nocny horror",
           "entries": [
             "Jeśli Marven przyprowadził tu poszukiwaczy przygód, namawia ich, aby szybko weszli, zanim obudzą czającą się w okolicy kreaturę.",
-            "Stworzenia kundle odnoszą sukces na {@dc 15} grupa Zręczności ({@skill Stealth}), aby przejść niezauważonym przez to {@creature chupacabra|psx}, który atakuje, jeśli wyczuje wtargnięcie na jego terytorium. Marven porzuca i wycofuje się do świątyni, jeśli postacie zostaną zaatakowane."
+            "Stworzenia kundle odnoszą sukces na grupowy test Zręczności ({@skill Stealth}) {@dc 15}, aby przejść niezauważonym przez to {@creature chupacabra|psx}, który atakuje, jeśli wyczuje wtargnięcie na jego terytorium. Marven porzuca i wycofuje się do świątyni, jeśli postacie zostaną zaatakowane."
           ],
           "id": "029"
         },
@@ -1542,7 +1542,7 @@
           "type": "entries",
           "name": "Koniec Arguela",
           "entries": [
-            "Wnętrze świątyni to pojedyncza komora ze stropem wysokim na trzydzieści stóp. Jest nieoświetlona, a postacie muszą używać światła lub je mieć {@sense darkvision} odkrywać.",
+            "Wnętrze świątyni to pojedyncza komora ze stropem wysokim na trzydzieści stóp. Jest nieoświetlona, a postacie muszą używać światła lub je mieć {@sense darkvision||widzenie w ciemności} odkrywać.",
             {
               "type": "insetReadaloud",
               "entries": [
@@ -1559,7 +1559,7 @@
           "type": "entries",
           "name": "Demoniczni Strażnicy",
           "entries": [
-            "Z sufitu nad ołtarzem zwisają czterej strażnicy zarazy (użyj {@creature giant bat} statystyki) i demon o imieniu Zotz (użyj {@creature vrock} statystyka). Jeśli Mavren uciekł przed atakiem chupacabry, ostrzega Zotza, swojego demonicznego pana, o obecności drużyny na zewnątrz. W przeciwnym razie, jeśli postacie przybędą za dnia, zastaną śpiące stworzenia i mogą je zaskoczyć, jeśli zaatakują od razu i nie będą wydawać głośnego dźwięku. W nocy postacie muszą odnieść {@dc 10} grupa Zręczności ({@skill Stealth}), czy możesz wejść do świątyni niezauważony i zrzucić demona i jego sługi.",
+            "Z sufitu nad ołtarzem zwisają czterej strażnicy zarazy (użyj {@creature giant bat} statystyki) i demon o imieniu Zotz (użyj {@creature vrock} statystyka). Jeśli Mavren uciekł przed atakiem chupacabry, ostrzega Zotza, swojego demonicznego pana, o obecności drużyny na zewnątrz. W przeciwnym razie, jeśli postacie przybędą za dnia, zastaną śpiące stworzenia i mogą je zaskoczyć, jeśli zaatakują od razu i nie będą wydawać głośnego dźwięku. W nocy postacie muszą zdać grupowy test Zręczności ({@skill Stealth}) {@dc 10}, czy możesz wejść do świątyni niezauważony i zrzucić demona i jego sługi.",
             "Potomek zapomnianego boga-nietoperza, demona Zotza, który zamierza szerzyć plagę i zepsucie w Ixalanie. Od dawna wykorzystywał swój wpływ na szalonego Mavrena, aby sprowadzać ofiary do świątyni. Widząc, jak {@i Kielich Hierofanta} można wykorzystać jako środek do zawarcia pokoju między Legionem Zmierzchu a lokalnymi mieszkańcami poprzez zmniejszenie potrzeby składania krwawych ofiar, Zotz chroni przedmiot i próbuje zepsuć go swoją demoniczną esencją.",
             "Mavren pomaga swemu panu w walce. Jeśli przeżyje po pokonaniu Zotza, kapłan nie będzie już pod wpływem demona, ale pamięta i prześladują go wszystkie okropne rzeczy, które zrobił w imię Zotza."
           ],
@@ -1573,7 +1573,7 @@
       "name": "Nocny horror",
       "entries": [
         "Jeśli Marven przyprowadził tu poszukiwaczy przygód, namawia ich, aby szybko weszli, zanim obudzą czającą się w okolicy kreaturę.",
-        "Stworzenia kundle odnoszą sukces na {@dc 15} grupa Zręczności ({@skill Stealth}), aby przejść niezauważonym przez to {@creature chupacabra|psx}, który atakuje, jeśli wyczuje wtargnięcie na jego terytorium. Marven porzuca i wycofuje się do świątyni, jeśli postacie zostaną zaatakowane."
+        "Stworzenia kundle odnoszą sukces na grupowy test Zręczności ({@skill Stealth}) {@dc 15}, aby przejść niezauważonym przez to {@creature chupacabra|psx}, który atakuje, jeśli wyczuje wtargnięcie na jego terytorium. Marven porzuca i wycofuje się do świątyni, jeśli postacie zostaną zaatakowane."
       ],
       "id": "029"
     },
@@ -1581,7 +1581,7 @@
       "type": "entries",
       "name": "Koniec Arguela",
       "entries": [
-        "Wnętrze świątyni to pojedyncza komora ze stropem wysokim na trzydzieści stóp. Jest nieoświetlona, a postacie muszą używać światła lub je mieć {@sense darkvision} odkrywać.",
+        "Wnętrze świątyni to pojedyncza komora ze stropem wysokim na trzydzieści stóp. Jest nieoświetlona, a postacie muszą używać światła lub je mieć {@sense darkvision||widzenie w ciemności} odkrywać.",
         {
           "type": "insetReadaloud",
           "entries": [
@@ -1598,7 +1598,7 @@
       "type": "entries",
       "name": "Demoniczni Strażnicy",
       "entries": [
-        "Z sufitu nad ołtarzem zwisają czterej strażnicy zarazy (użyj {@creature giant bat} statystyki) i demon o imieniu Zotz (użyj {@creature vrock} statystyka). Jeśli Mavren uciekł przed atakiem chupacabry, ostrzega Zotza, swojego demonicznego pana, o obecności drużyny na zewnątrz. W przeciwnym razie, jeśli postacie przybędą za dnia, zastaną śpiące stworzenia i mogą je zaskoczyć, jeśli zaatakują od razu i nie będą wydawać głośnego dźwięku. W nocy postacie muszą odnieść {@dc 10} grupa Zręczności ({@skill Stealth}), czy możesz wejść do świątyni niezauważony i zrzucić demona i jego sługi.",
+        "Z sufitu nad ołtarzem zwisają czterej strażnicy zarazy (użyj {@creature giant bat} statystyki) i demon o imieniu Zotz (użyj {@creature vrock} statystyka). Jeśli Mavren uciekł przed atakiem chupacabry, ostrzega Zotza, swojego demonicznego pana, o obecności drużyny na zewnątrz. W przeciwnym razie, jeśli postacie przybędą za dnia, zastaną śpiące stworzenia i mogą je zaskoczyć, jeśli zaatakują od razu i nie będą wydawać głośnego dźwięku. W nocy postacie muszą zdać grupowy test Zręczności ({@skill Stealth}) {@dc 10}, czy możesz wejść do świątyni niezauważony i zrzucić demona i jego sługi.",
         "Potomek zapomnianego boga-nietoperza, demona Zotza, który zamierza szerzyć plagę i zepsucie w Ixalanie. Od dawna wykorzystywał swój wpływ na szalonego Mavrena, aby sprowadzać ofiary do świątyni. Widząc, jak {@i Kielich Hierofanta} można wykorzystać jako środek do zawarcia pokoju między Legionem Zmierzchu a lokalnymi mieszkańcami poprzez zmniejszenie potrzeby składania krwawych ofiar, Zotz chroni przedmiot i próbuje zepsuć go swoją demoniczną esencją.",
         "Mavren pomaga swemu panu w walce. Jeśli przeżyje po pokonaniu Zotza, kapłan nie będzie już pod wpływem demona, ale pamięta i prześladują go wszystkie okropne rzeczy, które zrobił w imię Zotza."
       ],
@@ -1607,9 +1607,9 @@
     "4:02d": {
       "type": "section",
       "page": 8,
-      "name": "Wnioski",
+      "name": "Zakończenie",
       "entries": [
-        "Po odzyskaniu {@i Kielich Hierofanta} ze Świątyni Aclazotza postacie mogą udać się na południe do miejsca spotkania na południe od Fortu Durron, wcześniej zorganizowanego przez Alante. Spotyka ich dwóch emisariuszy Zakonu Pięciu Sakramentów, którzy wypełniają warunki różnych porozumień zawartych z członkami partii."
+        "Po odzyskaniu {@i Kielich Hierofanta} ze Świątyni Aclazotza postacie mogą udać się na południe do miejsca spotkania na południe od Fortu Durron, wcześniej zorganizowanego przez Alante. Spotyka ich dwóch emisariuszy Zakonu Pięciu Sakramentów, którzy wypełniają warunki różnych porozumień zawartych z członkami drużyny."
       ],
       "id": "02d"
     },
@@ -1720,7 +1720,7 @@
           },
           "width": 1403,
           "height": 936,
-          "imageType": "mapa",
+          "imageType": "map",
           "title": "Mapa Ixalanu",
           "grid": {
             "type": "none"
@@ -1806,7 +1806,7 @@
                 "width": 280,
                 "height": 208
               },
-              "Zakrzywione ostrze przydatne na pokładzie statku lub jako narzędzie tnące w dziczy. {@item +1 shortsword} zapewnia posiadaczowi przewagę w testach Siły ({@skill Athletics}) umożliwiającej wspinanie się lub ucieczkę podczas {@condition restrained}."
+              "Zakrzywione ostrze przydatne na pokładzie statku lub jako narzędzie tnące w dziczy. {@item +1 shortsword} zapewnia posiadaczowi przewagę w testach Siły ({@skill Athletics}) umożliwiającej wspinanie się lub ucieczkę w stanie {@condition restrained}."
             ],
             [
               "5",
@@ -1834,7 +1834,7 @@
                 "width": 280,
                 "height": 206
               },
-              "Ten zniszczony w bitwie, ale nienaruszony sztandar nosi insygnia jednej z sił Legionu Zmierzchu. Istota trzymająca sztandar pogromcy może skorzystać z dodatkowej akcji, aby zapewnić sojusznikowi przewagę w następnym rzucie ataku, rzucie obronnym lub teście zdolności."
+              "Ten zniszczony w bitwie, ale nienaruszony sztandar nosi insygnia jednej z sił Legionu Zmierzchu. Istota trzymająca sztandar pogromcy może skorzystać z akcji dodatkowej, aby zapewnić sojusznikowi przewagę w następnym rzucie ataku, rzucie obronnym lub teście cechy."
             ]
           ]
         }
@@ -1988,7 +1988,7 @@
             },
             {
               "type": "item",
-              "name": "Przesunięcie samolotu: projekt Ixalan",
+              "name": "Przesunięcie planu: projekt Ixalan",
               "entries": [
                 "James Wyatt"
               ]

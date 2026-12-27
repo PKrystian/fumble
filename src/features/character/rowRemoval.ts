@@ -32,6 +32,8 @@ export function useRowRemoval<K extends ListKey>(
 
 export function focusNewRow(id: string) {
   requestAnimationFrame(() =>
-    document.querySelector<HTMLElement>(`[data-row="${id}"] input`)?.focus(),
+    document
+      .querySelector<HTMLElement>(`[data-row="${id}"] input:not([type=checkbox])`)
+      ?.focus(),
   );
 }

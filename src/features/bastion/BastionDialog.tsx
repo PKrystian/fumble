@@ -41,6 +41,7 @@ export function BastionDialog({
 
   return (
     <FormDialog
+      draft={settings}
       title={title}
       onClose={onClose}
       actions={

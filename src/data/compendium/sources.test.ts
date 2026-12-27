@@ -14,7 +14,7 @@ describe('compendium sources', () => {
   it('resolves source names with locale fallbacks', () => {
     expect(sourceName('XPHB')).not.toBe('XPHB');
     expect(sourceName('XPHB', 'pl')).not.toBe('XPHB');
-    expect(sourceName('TftYP', 'pl')).toBe('Opowieści z Ziewającego Portalu');
+    expect(sourceName('TftYP', 'pl')).toBe('Opowieści z Yawning Portal');
     expect(sourceName('UNKNOWN', 'pl')).toBe('UNKNOWN');
     expect(sourceName('UNTRANSLATED', 'pl')).toBe('UNTRANSLATED');
   });

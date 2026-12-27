@@ -181,8 +181,15 @@ describe('names', () => {
       'Adrik Balderk',
     ]);
     expect(rollNames(table, null, 1, () => 0)).toEqual(['Adrik']);
+    const values = [0, 0, 0.99];
+    expect(rollNames(table, null, 2, () => values.shift()!)).toEqual(['Adrik', 'Baern']);
     expect(rollNames(table, null, 1)).toHaveLength(1);
     expect(pickRow(table.rows)).toBeDefined();
+    const glossed = {
+      option: 'Clan',
+      rows: [{ min: 1, max: 1, result: 'Vutha (black)' }],
+    };
+    expect(rollNames(glossed, glossed, 1)).toEqual(['Vutha Vutha']);
   });
 
   it('loads localized name lists', async () => {
@@ -302,6 +309,42 @@ describe('life tables', () => {
       expect(seen).toContain(key);
   });
 
+  it('settles half and half rows and drops the notes for the roller', () => {
+    const half: LifeTables = {
+      cause: {
+        caption: 'Cause',
+        dice: 'd1',
+        rows: [{ min: 1, max: 1, text: ['a sword (50%) or a fall (50%)'] }],
+      },
+      next: {
+        caption: 'Next',
+        dice: 'd1',
+        rows: [
+          { min: 1, max: 1, text: ['You met a friend. Roll on the Friends table.'] },
+        ],
+      },
+    };
+    expect(lineText(half, { label: 'x', ref: ['cause', 0], half: 0 })).toBe('A sword');
+    expect(lineText(half, { label: 'x', ref: ['cause', 0], half: 1 })).toBe('A fall');
+    const met: LifeLine = { label: 'x', ref: ['next', 0] };
+    expect(lineText(half, met)).toContain('Roll on the Friends table.');
+    expect(lineText(half, { ...met, children: [{ label: 'y' }] })).toBe(
+      'You met a friend.',
+    );
+
+    const rng = seeded(11);
+    const halves = new Set<unknown>();
+    for (let index = 0; index < 400; index++) {
+      const result = generateLife(tables, DEFAULT_LIFE_OPTIONS, rng);
+      for (const section of [result.origins, result.decisions, result.events])
+        walk(section, (line) => {
+          expect(lineText(tables, line)).not.toContain('(50%)');
+          if (line.half !== undefined) halves.add(line.half);
+        });
+    }
+    expect([...halves].sort()).toEqual([0, 1]);
+  });
+
   it('writes the result as text', () => {
     const result = generateLife(tables, DEFAULT_LIFE_OPTIONS, seeded(3));
     expect(lifeSummary(tables, result).race).toBeTruthy();
@@ -350,6 +393,8 @@ describe('life tables', () => {
     expect(bad({ label: 'x', ref: 'a' })).toBe(false);
     expect(bad({ label: 'x', value: 1 })).toBe(false);
     expect(bad({ label: 'x', number: 'one' })).toBe(false);
+    expect(bad({ label: 'x', half: 2 })).toBe(false);
+    expect(bad({ label: 'x', half: 1 })).toBe(true);
     expect(bad({ label: 'x', children: 'x' })).toBe(false);
     expect(bad({ label: 'x', children: [{ label: 2 }] })).toBe(false);
     const deep = (depth: number): LifeLine =>

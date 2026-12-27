@@ -1,3 +1,4 @@
+import { dateText } from '@/features/schedule/format';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Check, Copy, Download, Sparkles, X } from 'lucide-react';
 import { Button, IconButton, Select } from '@/features/ui/primitives';
@@ -21,7 +22,7 @@ export function SessionExportDialog({
   session: Session;
   onClose: () => void;
 }) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const titleId = useId();
   const ref = useDialogFocus(true, onClose);
   const previewRef = useRef<HTMLTextAreaElement>(null);
@@ -42,7 +43,13 @@ export function SessionExportDialog({
     summary: t('sessionLog.summaryTab'),
     context: t('sessionLog.contextHeading'),
   };
-  const options = { scope, includeContext, markdown: false, labels };
+  const options = {
+    scope,
+    includeContext,
+    markdown: false,
+    labels,
+    formatDate: (date: string) => dateText(date, locale),
+  };
   const text = formatSessionExport(session, contexts, options);
   const enabled = hasExportContent(session, scope);
   useEffect(() => {
@@ -102,7 +109,7 @@ export function SessionExportDialog({
             size="sm"
             onClick={onClose}
           >
-            <X size={18} aria-hidden="true" />
+            <X size={16} aria-hidden="true" />
           </IconButton>
         </header>
         <div className="space-y-4 overflow-y-auto p-4">

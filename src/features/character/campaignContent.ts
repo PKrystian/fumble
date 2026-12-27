@@ -7,11 +7,8 @@ import type {
   SpellEntry,
 } from '@/data/compendium/types';
 import type { Locale } from '@/i18n/locales';
-import {
-  fumbleHomebrewItems,
-  fumbleParentClassId,
-  fumbleSubclass,
-} from '@/features/homebrew/fumbleHomebrew';
+import { fumbleHomebrewItems } from '@/features/homebrew/fumbleContent';
+import { fumbleParentClassId, fumbleSubclass } from '@/features/homebrew/fumbleIndex';
 import {
   homebrewSubclassesFor,
   homebrewToItem,

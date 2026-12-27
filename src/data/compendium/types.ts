@@ -162,7 +162,33 @@ export interface ItemEntry extends CompendiumEntryBase {
   mastery?: string;
   masteryRefs?: string[];
   variant?: JsonObject;
-  bonuses?: Partial<Record<'ac' | 'attack' | 'damage' | 'save', number>>;
+  bonuses?: Partial<
+    Record<
+      | 'ac'
+      | 'attack'
+      | 'damage'
+      | 'save'
+      | 'check'
+      | 'proficiency'
+      | 'spellAttack'
+      | 'spellDc'
+      | 'unarmed',
+      number
+    >
+  >;
+  bonusWhen?: 'unarmored' | 'noShield';
+  saveAbility?: 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha';
+  spellClasses?: string[];
+  abilityBonuses?: Array<{
+    ability: 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha';
+    value: number;
+    set?: true;
+  }>;
+  strength?: number;
+  stealth?: true;
+  versatile?: string;
+  container?: true;
+  weightless?: true;
   charges?: { max: number; reset: 'dawn' | 'long' | 'short' | 'none'; regain?: string };
   entries: Entry[];
 }
@@ -194,6 +220,7 @@ export interface ClassSubclass {
   features: ClassFeature[];
   lore?: Entry[];
   table?: ClassTable;
+  grantedSpells?: Array<{ level: number; spells: string[] }>;
 }
 
 export interface ClassTable {
@@ -212,6 +239,9 @@ export interface ClassEntry extends CompendiumEntryBase {
   weaponProficiencies: string;
   toolProficiencies: string;
   subclassTitle: string;
+  startingEquipment?: Entry[];
+  multiclassRequirement?: string;
+  multiclassProficiencies?: string;
   table: ClassTable;
   features: ClassFeature[];
   subclasses: ClassSubclass[];

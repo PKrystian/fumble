@@ -62,8 +62,8 @@ export function DamageEditor({
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <DamageBadge type={component.type} />
               <IconButton
+                variant="remove"
                 label={t('dice.removeComponent', { number: index + 1 })}
-                variant="ghost"
                 size="sm"
                 disabled={components.length === 1}
                 onClick={() =>
@@ -73,7 +73,7 @@ export function DamageEditor({
                 <Trash2 size={16} aria-hidden="true" />
               </IconButton>
             </div>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-3 grid-cols-1 sm:grid-cols-2">
               <label className="grid gap-1">
                 <span className="field-label">{t('dice.componentName')}</span>
                 <TextInput

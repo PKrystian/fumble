@@ -71,7 +71,7 @@ export function SoundboardPlayer({
         title={name}
         src={`${embedUrl(track.videoId, track.playlistId)}&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}&widgetid=${widgetId}&hl=${language.current}&playsinline=1`}
         onLoad={configure}
-        allow="autoplay; encrypted-media; fullscreen"
+        allow="autoplay; encrypted-media"
         allowFullScreen
         className="aspect-video min-h-[200px] min-w-0 w-full max-w-[480px]"
       />

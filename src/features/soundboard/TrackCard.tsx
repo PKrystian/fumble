@@ -128,10 +128,10 @@ export function TrackCard({
           <Pencil size={16} aria-hidden="true" />
         </IconButton>
         <IconButton
+          variant="remove"
           size="sm"
           label={t('soundboard.removeTrack', { name })}
           onClick={onRemove}
-          variant="danger"
         >
           <Trash2 size={16} aria-hidden="true" />
         </IconButton>

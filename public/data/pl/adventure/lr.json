@@ -237,18 +237,18 @@
           ]
         },
         "Grupa składająca się z dwóch osób {@creature Sahuagin Blademaster|GoS|mistrzowie ostrzy sahuagin}, dwa {@creature Sahuagin Deep Diver|GoS|nurkowie głębinowi Sahuagin}, oraz {@creature giant shark} krążą po tym obszarze, omijając bohaterów szerokim łukiem. Te stworzenia, które widzą w ciemności, potrafią całkiem dobrze widzieć \"ciemność\". Chociaż baron nakazał im zbadać okolicę, oni są gotowi poczekać i zobaczyć, co się stanie, jeśli postacie spróbują wejść do środka jako pierwsze.",
-        "Jeśli postaciom uda się w jakiś sposób dostrzec grupę sahuaginów, która stara się zachować odległość co najmniej trzydziestu metrów od nich, sahuagin natychmiast atakuje. W przeciwnym razie podążają i obserwują z daleka, pozwalając postaciom na otwarcie potencjalnych pułapek i zagrożeń.",
+        "Jeśli postaciom uda się w jakiś sposób dostrzec grupę sahuaginów, która stara się zachować odległość co najmniej stu stóp od nich, sahuagin natychmiast atakuje. W przeciwnym razie podążają i obserwują z daleka, pozwalając postaciom na otwarcie potencjalnych pułapek i zagrożeń.",
         "W tym celu sahuaginowie najprawdopodobniej zaatakują postacie zaraz po wejściu drużyny w walkę z nieumarłymi w {@area obszarze 2|011|x}.",
         {
           "type": "inset",
-          "name": "Funkcje zewnętrzne",
+          "name": "Cechy zewnętrzne",
           "page": 4,
           "id": "00a",
           "entries": [
             "Obecność {@creature Gar Shatterkeel|LR} i szczelina, którą otworzył (Paszcza Umberlee) stworzyły obszar w oceanie, który działa jak latarnia morska dla silnych, nieregularnych prądów i złej pogody. Pod wodą efekt objawia się ogólną ciemnością w dziwnie specyficznym obszarze, otaczającym koralową górę, która otacza wiele zatopionych statków, które niedawno przedwcześnie zginęły.",
             {
               "type": "entries",
-              "name": "Aktualny",
+              "name": "Prąd",
               "page": 4,
               "id": "00b",
               "entries": [
@@ -261,7 +261,7 @@
               "page": 4,
               "id": "00c",
               "entries": [
-                "Prawie nie ma tu światła; obszar jest {@quickref Vision and Light||2||lekko przesłonięty}. Bez jakiegoś źródła światła lub widzenia w ciemności wszystkie testy Mądrości ({@skill Perception}) opierające się na wzroku są niekorzystne, a odległość spotkania zostaje zmniejszona do 3 stóp (patrz \"{@book Unusual Environments|DMG|5|Niezwykłe środowiska}\" w rozdziale 5 {@book Przewodnika Mistrza Podziemi|DMG}). Zakładając, że gracze mają postacie Locathah, będą musieli użyć jakiejś magii, aby zajrzeć do środka."
+                "Prawie nie ma tu światła; obszar jest {@quickref Vision and Light||2||lekko przesłonięty}. Bez jakiegoś źródła światła lub widzenia w ciemności wszystkie testy Mądrości ({@skill Perception}) opierające się na wzroku są niekorzystne, a odległość spotkania zostaje zmniejszona do 10 stóp (patrz \"{@book Unusual Environments|DMG|5|Niezwykłe środowiska}\" w rozdziale 5 {@book Przewodnika Mistrza Podziemi|DMG}). Zakładając, że gracze mają postacie Locathah, będą musieli użyć jakiejś magii, aby zajrzeć do środka."
               ]
             }
           ]
@@ -276,7 +276,7 @@
             "Jedynym sposobem, aby dostać się do Paszczy Umberlee, jest przejście przez {@area obszar 1|00f|x}. W przeciwnym razie góra koralowa jest zabezpieczona przed wtargnięciem.",
             {
               "type": "inset",
-              "name": "Podwodna walka",
+              "name": "Walka pod wodą",
               "page": 4,
               "id": "00e",
               "entries": [
@@ -302,7 +302,7 @@
                   "title": "Mapa 1: Paszcza Umberlee",
                   "width": 1301,
                   "height": 1734,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 69,
@@ -3667,14 +3667,14 @@
                 "Jeśli postacie nie spotkały sahuagina czającego się poza koralową górą, istoty te korzystają z okazji i przyłączają się do bitwy pod koniec drugiej rundy w nadziei, że przytłoczą drużynę. Gigantyczny rekin jest zbyt duży, aby dostać się na dolne pokłady, dlatego może zostać wykluczony z tej walki, jeśli cała drużyna znajdzie się na dole.",
                 {
                   "type": "inset",
-                  "name": "Funkcje wnętrza",
+                  "name": "Cechy wnętrza",
                   "page": 7,
                   "id": "013",
                   "entries": [
                     "Obszar ten ma następujące cechy.",
                     {
                       "type": "entries",
-                      "name": "Aktualny",
+                      "name": "Prąd",
                       "page": 7,
                       "id": "014",
                       "entries": [
@@ -3687,7 +3687,7 @@
                       "page": 7,
                       "id": "015",
                       "entries": [
-                        "Nie ma tu światła; obszar, który jest {@quickref Vision and Light||2||silnie przesłonięty}. Postacie nieposiadające magicznego światła lub widzenia w ciemności są uważane za niewidome. W takich przypadkach odległość spotkania zostaje zmniejszona do 3 stóp (patrz \"{@book Unusual Environments|DMG|5|Niezwykłe środowiska}\" w rozdziale 5 {@book Przewodnika Mistrza Podziemi|DMG}). W przypadku postaci posiadających magiczne źródło światła lub widzenie w ciemności, woda jest uważana za przejrzystą."
+                        "Nie ma tu światła; obszar, który jest {@quickref Vision and Light||2||silnie przesłonięty}. Postacie nieposiadające magicznego światła lub widzenia w ciemności są uważane za niewidome. W takich przypadkach odległość spotkania zostaje zmniejszona do 10 stóp (patrz \"{@book Unusual Environments|DMG|5|Niezwykłe środowiska}\" w rozdziale 5 {@book Przewodnika Mistrza Podziemi|DMG}). W przypadku postaci posiadających magiczne źródło światła lub widzenie w ciemności, woda jest uważana za przejrzystą."
                       ]
                     },
                     {
@@ -3768,7 +3768,7 @@
                   "type": "insetReadaloud",
                   "id": "01e",
                   "entries": [
-                    "Na oświetlonym obszarze żyje mnóstwo życia. Rozgwiazdy wszystkich odcieni rosną na koralowcach, w otworze i wewnątrz kadłuba statku. W ławicach pływają maleńkie rybki lśniące srebrem i zielenią, a glony, wodorosty i inne podwodne rośliny rosną w obfitości, a wszystko oświetlone delikatnym zielonym blaskiem."
+                    "Na oświetlonym obszarze żyje mnóstwo życia. Rozgwiazdy wszystkich odcieni rosną na koralowcach, w otworze i wewnątrz kadłuba statku. W ławicach pływają malutkie rybki lśniące srebrem i zielenią, a glony, wodorosty i inne podwodne rośliny rosną w obfitości, a wszystko oświetlone delikatnym zielonym blaskiem."
                   ]
                 },
                 "Jeśli jakakolwiek postać zagląda bezpośrednio do dziury, przeczytaj lub sparafrazuj następujący tekst w ramce:",
@@ -3797,7 +3797,7 @@
                       "page": 8,
                       "id": "021",
                       "entries": [
-                        "Żółw nigdy nie zaatakuje bestii ani humanoidalną istotę z zamiarem zadania im obrażeń. Jeśli takie stworzenie jest wrogie, {@creature Amble|LR} użyje magii, aby je powstrzymać i ma mnóstwo zaklęć, dzięki którym to osiągnie. {@creature Amble|LR} nie ma takich ograniczeń w stosunku do wrogich stworzeń innych typów (nieumarłych, czartów, konstruktów, potworności, aberracji itp.) i będzie walczył, aby je zniszczyć."
+                        "Żółw nigdy nie zaatakuje bestii ani humanoida z zamiarem zadania im obrażeń. Jeśli takie stworzenie jest wrogie, {@creature Amble|LR} użyje magii, aby je powstrzymać i ma mnóstwo zaklęć, dzięki którym to osiągnie. {@creature Amble|LR} nie ma takich ograniczeń w stosunku do wrogich stworzeń innych typów (nieumarłych, czartów, konstruktów, potworności, aberracji itp.) i będzie walczył, aby je zniszczyć."
                       ]
                     }
                   ]
@@ -3910,7 +3910,7 @@
                             "{@i Prosta pułapka (poziom 5-10, niebezpieczne zagrożenie})",
                             {
                               "type": "entries",
-                              "name": "Spust",
+                              "name": "Wyzwalacz",
                               "page": 9,
                               "id": "02e",
                               "entries": [
@@ -4203,11 +4203,11 @@
                   ]
                 },
                 "Kiedy Gar opuści ten obszar, {@creature Sea Lion|TftYP|lwy morskie} zaatakuj postacie, a cały pokój zostanie zalany magią, która działa jak {@spell entangle} zaklęcie o ogromnych rozmiarach.",
-                "W każdej rundzie postacie znajdują się w pokoju, koralowiec próbuje dorosnąć i wokół nich, zmuszając je do wykonania rzut obronny na Siłę {@dc 18} lub bądź {@condition restrained}.",
+                "W każdej rundzie postacie znajdują się w pokoju, koralowiec próbuje dorosnąć i wokół nich, zmuszając je do wykonania rzut obronny na Siłę {@dc 18} albo zyskuje stan {@condition restrained}.",
                 "Postać unieruchomiona przez koralowiec może wykorzystać swoją akcję do wykonania: test Siły ({@skill Athletics}) {@dc 18} lub Zręczność ({@skill Acrobatics}), czy się uwolnić. Lwy morskie są niewrażliwe na ten efekt.",
                 "Postać, która pomyślnie rzuca zaklęcie {@spell dispel magic} przeciwko zaklęciu 6. poziomu tłumi ten efekt na 1 minutę.",
-                "Aby opuścić tę komnatę, bohaterowie będą musieli przebić się na zewnątrz lub przejść przez koralowiec blokujący wejście. Koral pokrywający wejście ma KP 15, 40 punktów wytrzymałości, odporność na obrażenia psychiczne i trucizny oraz odporność na obrażenia kłute i sieczne.",
-                "Można przepchnąć się przez koralowiec, ale wymaga to powodzenia rzut obronny na Zręczność {@dc 18}. Stworzenie, któremu nie powiedzie się ten rzut obronny, bierze {@dice 7d8} siejące obrażenia lub o połowę mniejsze w przypadku sukcesu. Ściana ma 5 stóp grubości, a każda 1 stopa kosztuje 5 stóp ruchu. Postacie utknięte w ścianie uważa się za unieruchomione, dopóki nie przebiją się przez nie i muszą wykonać powyższy rzut obronny na Zręczność w swojej turze w każdej rundzie."
+                "Aby opuścić tę komnatę, bohaterowie będą musieli przebić się na zewnątrz lub przejść przez koralowiec blokujący wejście. Koral pokrywający wejście ma KP 15, 40 punktów wytrzymałości, niewrażliwość na obrażenia psychiczne i trucizny oraz odporność na obrażenia kłute i sieczne.",
+                "Można przepchnąć się przez koralowiec, ale wymaga to powodzenia rzut obronny na Zręczność {@dc 18}. Stworzenie, któremu nie powiedzie się ten rzut obronny, bierze {@dice 7d8} obrażenia sieczne lub o połowę mniejsze w przypadku sukcesu. Ściana ma 5 stóp grubości, a każda 1 stopa kosztuje 5 stóp ruchu. Postacie utknięte w ścianie uważa się za unieruchomione, dopóki nie przebiją się przez nie i muszą wykonać powyższy rzut obronny na Zręczność w swojej turze w każdej rundzie."
               ]
             }
           ]
@@ -4234,7 +4234,7 @@
               "page": 13,
               "id": "047",
               "entries": [
-                "Chociaż uznano, że \"najprawdopodobniej umrą, zanim postacie w ogóle się pojawią\", sposób ich śmierci może zależeć od tego, czy postaciom udało się się z nimi zaprzyjaźnić. Poniżej znajduje się szereg możliwości.",
+                "Chociaż uznano, że \"najprawdopodobniej umrą, zanim postacie w ogóle się pojawią\", sposób ich śmierci może zależeć od tego, czy postaciom udało się z nimi zaprzyjaźnić. Poniżej znajduje się szereg możliwości.",
                 {
                   "type": "entries",
                   "id": "048",
@@ -4445,7 +4445,7 @@
     },
     "1:00b": {
       "type": "entries",
-      "name": "Aktualny",
+      "name": "Prąd",
       "page": 4,
       "id": "00b",
       "entries": [
@@ -4458,7 +4458,7 @@
       "page": 4,
       "id": "00c",
       "entries": [
-        "Prawie nie ma tu światła; obszar jest {@quickref Vision and Light||2||lekko przesłonięty}. Bez jakiegoś źródła światła lub widzenia w ciemności wszystkie testy Mądrości ({@skill Perception}) opierające się na wzroku są niekorzystne, a odległość spotkania zostaje zmniejszona do 3 stóp (patrz \"{@book Unusual Environments|DMG|5|Niezwykłe środowiska}\" w rozdziale 5 {@book Przewodnika Mistrza Podziemi|DMG}). Zakładając, że gracze mają postacie Locathah, będą musieli użyć jakiejś magii, aby zajrzeć do środka."
+        "Prawie nie ma tu światła; obszar jest {@quickref Vision and Light||2||lekko przesłonięty}. Bez jakiegoś źródła światła lub widzenia w ciemności wszystkie testy Mądrości ({@skill Perception}) opierające się na wzroku są niekorzystne, a odległość spotkania zostaje zmniejszona do 10 stóp (patrz \"{@book Unusual Environments|DMG|5|Niezwykłe środowiska}\" w rozdziale 5 {@book Przewodnika Mistrza Podziemi|DMG}). Zakładając, że gracze mają postacie Locathah, będą musieli użyć jakiejś magii, aby zajrzeć do środka."
       ]
     },
     "1:00d": {
@@ -4471,7 +4471,7 @@
         "Jedynym sposobem, aby dostać się do Paszczy Umberlee, jest przejście przez {@area obszar 1|00f|x}. W przeciwnym razie góra koralowa jest zabezpieczona przed wtargnięciem.",
         {
           "type": "inset",
-          "name": "Podwodna walka",
+          "name": "Walka pod wodą",
           "page": 4,
           "id": "00e",
           "entries": [
@@ -4497,7 +4497,7 @@
               "title": "Mapa 1: Paszcza Umberlee",
               "width": 1301,
               "height": 1734,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 69,
@@ -7862,14 +7862,14 @@
             "Jeśli postacie nie spotkały sahuagina czającego się poza koralową górą, istoty te korzystają z okazji i przyłączają się do bitwy pod koniec drugiej rundy w nadziei, że przytłoczą drużynę. Gigantyczny rekin jest zbyt duży, aby dostać się na dolne pokłady, dlatego może zostać wykluczony z tej walki, jeśli cała drużyna znajdzie się na dole.",
             {
               "type": "inset",
-              "name": "Funkcje wnętrza",
+              "name": "Cechy wnętrza",
               "page": 7,
               "id": "013",
               "entries": [
                 "Obszar ten ma następujące cechy.",
                 {
                   "type": "entries",
-                  "name": "Aktualny",
+                  "name": "Prąd",
                   "page": 7,
                   "id": "014",
                   "entries": [
@@ -7882,7 +7882,7 @@
                   "page": 7,
                   "id": "015",
                   "entries": [
-                    "Nie ma tu światła; obszar, który jest {@quickref Vision and Light||2||silnie przesłonięty}. Postacie nieposiadające magicznego światła lub widzenia w ciemności są uważane za niewidome. W takich przypadkach odległość spotkania zostaje zmniejszona do 3 stóp (patrz \"{@book Unusual Environments|DMG|5|Niezwykłe środowiska}\" w rozdziale 5 {@book Przewodnika Mistrza Podziemi|DMG}). W przypadku postaci posiadających magiczne źródło światła lub widzenie w ciemności, woda jest uważana za przejrzystą."
+                    "Nie ma tu światła; obszar, który jest {@quickref Vision and Light||2||silnie przesłonięty}. Postacie nieposiadające magicznego światła lub widzenia w ciemności są uważane za niewidome. W takich przypadkach odległość spotkania zostaje zmniejszona do 10 stóp (patrz \"{@book Unusual Environments|DMG|5|Niezwykłe środowiska}\" w rozdziale 5 {@book Przewodnika Mistrza Podziemi|DMG}). W przypadku postaci posiadających magiczne źródło światła lub widzenie w ciemności, woda jest uważana za przejrzystą."
                   ]
                 },
                 {
@@ -7963,7 +7963,7 @@
               "type": "insetReadaloud",
               "id": "01e",
               "entries": [
-                "Na oświetlonym obszarze żyje mnóstwo życia. Rozgwiazdy wszystkich odcieni rosną na koralowcach, w otworze i wewnątrz kadłuba statku. W ławicach pływają maleńkie rybki lśniące srebrem i zielenią, a glony, wodorosty i inne podwodne rośliny rosną w obfitości, a wszystko oświetlone delikatnym zielonym blaskiem."
+                "Na oświetlonym obszarze żyje mnóstwo życia. Rozgwiazdy wszystkich odcieni rosną na koralowcach, w otworze i wewnątrz kadłuba statku. W ławicach pływają malutkie rybki lśniące srebrem i zielenią, a glony, wodorosty i inne podwodne rośliny rosną w obfitości, a wszystko oświetlone delikatnym zielonym blaskiem."
               ]
             },
             "Jeśli jakakolwiek postać zagląda bezpośrednio do dziury, przeczytaj lub sparafrazuj następujący tekst w ramce:",
@@ -7992,7 +7992,7 @@
                   "page": 8,
                   "id": "021",
                   "entries": [
-                    "Żółw nigdy nie zaatakuje bestii ani humanoidalną istotę z zamiarem zadania im obrażeń. Jeśli takie stworzenie jest wrogie, {@creature Amble|LR} użyje magii, aby je powstrzymać i ma mnóstwo zaklęć, dzięki którym to osiągnie. {@creature Amble|LR} nie ma takich ograniczeń w stosunku do wrogich stworzeń innych typów (nieumarłych, demonów, konstruktów, potworności, aberracji itp.) i będzie walczył, aby je zniszczyć."
+                    "Żółw nigdy nie zaatakuje bestii ani humanoida z zamiarem zadania im obrażeń. Jeśli takie stworzenie jest wrogie, {@creature Amble|LR} użyje magii, aby je powstrzymać i ma mnóstwo zaklęć, dzięki którym to osiągnie. {@creature Amble|LR} nie ma takich ograniczeń w stosunku do wrogich stworzeń innych typów (nieumarłych, demonów, konstruktów, potworności, aberracji itp.) i będzie walczył, aby je zniszczyć."
                   ]
                 }
               ]
@@ -8105,7 +8105,7 @@
                         "{@i Prosta pułapka (poziom 5-10, niebezpieczne zagrożenie})",
                         {
                           "type": "entries",
-                          "name": "Spust",
+                          "name": "Wyzwalacz",
                           "page": 9,
                           "id": "02e",
                           "entries": [
@@ -8398,11 +8398,11 @@
               ]
             },
             "Kiedy Gar opuści ten obszar, {@creature Sea Lion|TftYP|lwy morskie} zaatakuj postacie, a cały pokój zostanie zalany magią, która działa jak {@spell entangle} zaklęcie o ogromnych rozmiarach.",
-            "W każdej rundzie postacie znajdują się w pokoju, koralowiec próbuje dorosnąć i wokół nich, zmuszając je do wykonania rzut obronny na Siłę {@dc 18} lub bądź {@condition restrained}.",
+            "W każdej rundzie postacie znajdują się w pokoju, koralowiec próbuje dorosnąć i wokół nich, zmuszając je do wykonania rzut obronny na Siłę {@dc 18} albo zyskuje stan {@condition restrained}.",
             "Postać unieruchomiona przez koralowiec może wykorzystać swoją akcję do wykonania: test Siły ({@skill Athletics}) {@dc 18} lub Zręczność ({@skill Acrobatics}), czy się uwolnić. Lwy morskie są niewrażliwe na ten efekt.",
             "Postać, która pomyślnie rzuca zaklęcie {@spell dispel magic} przeciwko zaklęciu 6. poziomu tłumi ten efekt na 1 minutę.",
-            "Aby opuścić tę komnatę, bohaterowie będą musieli przebić się na zewnątrz lub przejść przez koralowiec blokujący wejście. Koral pokrywający wejście ma KP 15, 40 punktów wytrzymałości, odporność na obrażenia psychiczne i trucizny oraz odporność na obrażenia kłute i sieczne.",
-            "Można przepchnąć się przez koralowiec, ale wymaga to powodzenia rzut obronny na Zręczność {@dc 18}. Stworzenie, któremu nie powiedzie się ten rzut obronny, bierze {@dice 7d8} siejące obrażenia lub o połowę mniejsze w przypadku sukcesu. Ściana ma 5 stóp grubości, a każda 1 stopa kosztuje 5 stóp ruchu. Postacie utknięte w ścianie uważa się za unieruchomione, dopóki nie przebiją się przez nie i muszą wykonać powyższy rzut obronny na Zręczność w swojej turze w każdej rundzie."
+            "Aby opuścić tę komnatę, bohaterowie będą musieli przebić się na zewnątrz lub przejść przez koralowiec blokujący wejście. Koral pokrywający wejście ma KP 15, 40 punktów wytrzymałości, niewrażliwość na obrażenia psychiczne i trucizny oraz odporność na obrażenia kłute i sieczne.",
+            "Można przepchnąć się przez koralowiec, ale wymaga to powodzenia rzut obronny na Zręczność {@dc 18}. Stworzenie, któremu nie powiedzie się ten rzut obronny, bierze {@dice 7d8} obrażenia sieczne lub o połowę mniejsze w przypadku sukcesu. Ściana ma 5 stóp grubości, a każda 1 stopa kosztuje 5 stóp ruchu. Postacie utknięte w ścianie uważa się za unieruchomione, dopóki nie przebiją się przez nie i muszą wykonać powyższy rzut obronny na Zręczność w swojej turze w każdej rundzie."
           ]
         }
       ]
@@ -8458,14 +8458,14 @@
         "Jeśli postacie nie spotkały sahuagina czającego się poza koralową górą, istoty te korzystają z okazji i przyłączają się do bitwy pod koniec drugiej rundy w nadziei, że przytłoczą drużynę. Gigantyczny rekin jest zbyt duży, aby dostać się na dolne pokłady, dlatego może zostać wykluczony z tej walki, jeśli cała drużyna znajdzie się na dole.",
         {
           "type": "inset",
-          "name": "Funkcje wnętrza",
+          "name": "Cechy wnętrza",
           "page": 7,
           "id": "013",
           "entries": [
             "Obszar ten ma następujące cechy.",
             {
               "type": "entries",
-              "name": "Aktualny",
+              "name": "Prąd",
               "page": 7,
               "id": "014",
               "entries": [
@@ -8478,7 +8478,7 @@
               "page": 7,
               "id": "015",
               "entries": [
-                "Nie ma tu światła; obszar, który jest {@quickref Vision and Light||2||silnie przesłonięty}. Postacie nieposiadające magicznego światła lub widzenia w ciemności są uważane za niewidome. W takich przypadkach odległość spotkania zostaje zmniejszona do 3 stóp (patrz \"{@book Unusual Environments|DMG|5|Niezwykłe środowiska}\" w rozdziale 5 {@book Przewodnika Mistrza Podziemi|DMG}). W przypadku postaci posiadających magiczne źródło światła lub widzenie w ciemności, woda jest uważana za przejrzystą."
+                "Nie ma tu światła; obszar, który jest {@quickref Vision and Light||2||silnie przesłonięty}. Postacie nieposiadające magicznego światła lub widzenia w ciemności są uważane za niewidome. W takich przypadkach odległość spotkania zostaje zmniejszona do 10 stóp (patrz \"{@book Unusual Environments|DMG|5|Niezwykłe środowiska}\" w rozdziale 5 {@book Przewodnika Mistrza Podziemi|DMG}). W przypadku postaci posiadających magiczne źródło światła lub widzenie w ciemności, woda jest uważana za przejrzystą."
               ]
             },
             {
@@ -8506,7 +8506,7 @@
     },
     "1:014": {
       "type": "entries",
-      "name": "Aktualny",
+      "name": "Prąd",
       "page": 7,
       "id": "014",
       "entries": [
@@ -8519,7 +8519,7 @@
       "page": 7,
       "id": "015",
       "entries": [
-        "Nie ma tu światła; obszar, który jest {@quickref Vision and Light||2||silnie przesłonięty}. Postacie nieposiadające magicznego światła lub widzenia w ciemności są uważane za niewidome. W takich przypadkach odległość spotkania zostaje zmniejszona do 3 stóp (patrz \"{@book Unusual Environments|DMG|5|Niezwykłe środowiska}\" w rozdziale 5 {@book Przewodnika Mistrza Podziemi|DMG}). W przypadku postaci posiadających magiczne źródło światła lub widzenie w ciemności, woda jest uważana za przejrzystą."
+        "Nie ma tu światła; obszar, który jest {@quickref Vision and Light||2||silnie przesłonięty}. Postacie nieposiadające magicznego światła lub widzenia w ciemności są uważane za niewidome. W takich przypadkach odległość spotkania zostaje zmniejszona do 10 stóp (patrz \"{@book Unusual Environments|DMG|5|Niezwykłe środowiska}\" w rozdziale 5 {@book Przewodnika Mistrza Podziemi|DMG}). W przypadku postaci posiadających magiczne źródło światła lub widzenie w ciemności, woda jest uważana za przejrzystą."
       ]
     },
     "1:016": {
@@ -8624,7 +8624,7 @@
           "type": "insetReadaloud",
           "id": "01e",
           "entries": [
-            "Na oświetlonym obszarze żyje mnóstwo życia. Rozgwiazdy wszystkich odcieni rosną na koralowcach, w otworze i wewnątrz kadłuba statku. W ławicach pływają maleńkie rybki lśniące srebrem i zielenią, a glony, wodorosty i inne podwodne rośliny rosną w obfitości, a wszystko oświetlone delikatnym zielonym blaskiem."
+            "Na oświetlonym obszarze żyje mnóstwo życia. Rozgwiazdy wszystkich odcieni rosną na koralowcach, w otworze i wewnątrz kadłuba statku. W ławicach pływają malutkie rybki lśniące srebrem i zielenią, a glony, wodorosty i inne podwodne rośliny rosną w obfitości, a wszystko oświetlone delikatnym zielonym blaskiem."
           ]
         },
         "Jeśli jakakolwiek postać zagląda bezpośrednio do dziury, przeczytaj lub sparafrazuj następujący tekst w ramce:",
@@ -8653,7 +8653,7 @@
               "page": 8,
               "id": "021",
               "entries": [
-                "Żółw nigdy nie zaatakuje bestii ani humanoidalną istotę z zamiarem zadania im obrażeń. Jeśli takie stworzenie jest wrogie, {@creature Amble|LR} użyje magii, aby je powstrzymać i ma mnóstwo zaklęć, dzięki którym to osiągnie. {@creature Amble|LR} nie ma takich ograniczeń w stosunku do wrogich stworzeń innych typów (nieumarłych, demonów, konstruktów, potworności, aberracji itp.) i będzie walczył, aby je zniszczyć."
+                "Żółw nigdy nie zaatakuje bestii ani humanoida z zamiarem zadania im obrażeń. Jeśli takie stworzenie jest wrogie, {@creature Amble|LR} użyje magii, aby je powstrzymać i ma mnóstwo zaklęć, dzięki którym to osiągnie. {@creature Amble|LR} nie ma takich ograniczeń w stosunku do wrogich stworzeń innych typów (nieumarłych, demonów, konstruktów, potworności, aberracji itp.) i będzie walczył, aby je zniszczyć."
               ]
             }
           ]
@@ -8666,7 +8666,7 @@
       "page": 8,
       "id": "021",
       "entries": [
-        "Żółw nigdy nie zaatakuje bestii ani humanoidalną istotę z zamiarem zadania im obrażeń. Jeśli takie stworzenie jest wrogie, {@creature Amble|LR} użyje magii, aby je powstrzymać i ma mnóstwo zaklęć, dzięki którym to osiągnie. {@creature Amble|LR} nie ma takich ograniczeń w stosunku do wrogich stworzeń innych typów (nieumarłych, demonów, konstruktów, potworności, aberracji itp.) i będzie walczył, aby je zniszczyć."
+        "Żółw nigdy nie zaatakuje bestii ani humanoida z zamiarem zadania im obrażeń. Jeśli takie stworzenie jest wrogie, {@creature Amble|LR} użyje magii, aby je powstrzymać i ma mnóstwo zaklęć, dzięki którym to osiągnie. {@creature Amble|LR} nie ma takich ograniczeń w stosunku do wrogich stworzeń innych typów (nieumarłych, demonów, konstruktów, potworności, aberracji itp.) i będzie walczył, aby je zniszczyć."
       ]
     },
     "1:022": {
@@ -8784,7 +8784,7 @@
                     "{@i Prosta pułapka (poziom 5-10, niebezpieczne zagrożenie})",
                     {
                       "type": "entries",
-                      "name": "Spust",
+                      "name": "Wyzwalacz",
                       "page": 9,
                       "id": "02e",
                       "entries": [
@@ -8838,7 +8838,7 @@
                 "{@i Prosta pułapka (poziom 5-10, niebezpieczne zagrożenie})",
                 {
                   "type": "entries",
-                  "name": "Spust",
+                  "name": "Wyzwalacz",
                   "page": 9,
                   "id": "02e",
                   "entries": [
@@ -8886,7 +8886,7 @@
             "{@i Prosta pułapka (poziom 5-10, niebezpieczne zagrożenie})",
             {
               "type": "entries",
-              "name": "Spust",
+              "name": "Wyzwalacz",
               "page": 9,
               "id": "02e",
               "entries": [
@@ -8917,7 +8917,7 @@
     },
     "1:02e": {
       "type": "entries",
-      "name": "Spust",
+      "name": "Wyzwalacz",
       "page": 9,
       "id": "02e",
       "entries": [
@@ -9314,11 +9314,11 @@
           ]
         },
         "Kiedy Gar opuści ten obszar, {@creature Sea Lion|TftYP|lwy morskie} zaatakuj postacie, a cały pokój zostanie zalany magią, która działa jak {@spell entangle} zaklęcie o ogromnych rozmiarach.",
-        "W każdej rundzie postacie znajdują się w pokoju, koralowiec próbuje dorosnąć i wokół nich, zmuszając je do wykonania rzut obronny na Siłę {@dc 18} lub bądź {@condition restrained}.",
+        "W każdej rundzie postacie znajdują się w pokoju, koralowiec próbuje dorosnąć i wokół nich, zmuszając je do wykonania rzut obronny na Siłę {@dc 18} albo zyskuje stan {@condition restrained}.",
         "Postać unieruchomiona przez koralowiec może wykorzystać swoją akcję do wykonania: test Siły ({@skill Athletics}) {@dc 18} lub Zręczność ({@skill Acrobatics}), czy się uwolnić. Lwy morskie są niewrażliwe na ten efekt.",
         "Postać, która pomyślnie rzuca zaklęcie {@spell dispel magic} przeciwko zaklęciu 6. poziomu tłumi ten efekt na 1 minutę.",
-        "Aby opuścić tę komnatę, bohaterowie będą musieli przebić się na zewnątrz lub przejść przez koralowiec blokujący wejście. Koral pokrywający wejście ma KP 15, 40 punktów wytrzymałości, odporność na obrażenia psychiczne i trucizny oraz odporność na obrażenia kłute i sieczne.",
-        "Można przepchnąć się przez koralowiec, ale wymaga to powodzenia rzut obronny na Zręczność {@dc 18}. Stworzenie, któremu nie powiedzie się ten rzut obronny, bierze {@dice 7d8} siejące obrażenia lub o połowę mniejsze w przypadku sukcesu. Ściana ma 5 stóp grubości, a każda 1 stopa kosztuje 5 stóp ruchu. Postacie utknięte w ścianie uważa się za unieruchomione, dopóki nie przebiją się przez nie i muszą wykonać powyższy rzut obronny na Zręczność w swojej turze w każdej rundzie."
+        "Aby opuścić tę komnatę, bohaterowie będą musieli przebić się na zewnątrz lub przejść przez koralowiec blokujący wejście. Koral pokrywający wejście ma KP 15, 40 punktów wytrzymałości, niewrażliwość na obrażenia psychiczne i trucizny oraz odporność na obrażenia kłute i sieczne.",
+        "Można przepchnąć się przez koralowiec, ale wymaga to powodzenia rzut obronny na Zręczność {@dc 18}. Stworzenie, któremu nie powiedzie się ten rzut obronny, bierze {@dice 7d8} obrażenia sieczne lub o połowę mniejsze w przypadku sukcesu. Ściana ma 5 stóp grubości, a każda 1 stopa kosztuje 5 stóp ruchu. Postacie utknięte w ścianie uważa się za unieruchomione, dopóki nie przebiją się przez nie i muszą wykonać powyższy rzut obronny na Zręczność w swojej turze w każdej rundzie."
       ]
     },
     "1:045": {
@@ -9343,7 +9343,7 @@
           "page": 13,
           "id": "047",
           "entries": [
-            "Chociaż uznano, że \"najprawdopodobniej umrą, zanim postacie w ogóle się pojawią\", sposób ich śmierci może zależeć od tego, czy postaciom udało się się z nimi zaprzyjaźnić. Poniżej znajduje się szereg możliwości.",
+            "Chociaż uznano, że \"najprawdopodobniej umrą, zanim postacie w ogóle się pojawią\", sposób ich śmierci może zależeć od tego, czy postaciom udało się z nimi zaprzyjaźnić. Poniżej znajduje się szereg możliwości.",
             {
               "type": "entries",
               "id": "048",
@@ -9565,7 +9565,7 @@
       "page": 13,
       "id": "047",
       "entries": [
-        "Chociaż uznano, że \"najprawdopodobniej umrą, zanim postacie w ogóle się pojawią\", sposób ich śmierci może zależeć od tego, czy postaciom udało się się z nimi zaprzyjaźnić. Poniżej znajduje się szereg możliwości.",
+        "Chociaż uznano, że \"najprawdopodobniej umrą, zanim postacie w ogóle się pojawią\", sposób ich śmierci może zależeć od tego, czy postaciom udało się z nimi zaprzyjaźnić. Poniżej znajduje się szereg możliwości.",
         {
           "type": "entries",
           "id": "048",

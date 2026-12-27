@@ -72,7 +72,7 @@
             "To zaginione legowisko rzekomo leży głęboko w szeregu jaskiń gdzieś w górach Yatil. Przez dziesięciolecia, które upłynęły od zniknięcia Iggwilva, poszukiwacze przygód i poszukiwacze skarbów szukali Zaginionych Jaskiń Tsojcanth i znajdujących się w nich skarbów. Przygoda ta zakłada, że bohaterowie znają drogę do legendarnego legowiska, zgromadzili fragmenty informacji na temat lokalizacji jaskiń lub uzyskali je z innego wiarygodnego źródła.",
             {
               "type": "entries",
-              "name": "Haczyki na przygody",
+              "name": "Zaczepki Przygód",
               "id": "006",
               "entries": [
                 "Jeśli perspektywa zdobycia skarbu Iggwilva nie wystarczy, aby przekonać postacie do podjęcia się tego zadania, możesz dodatkowo zmotywować drużynę za pomocą jednego z poniższych haków przygodowych:",
@@ -107,7 +107,7 @@
                   "items": [
                     {
                       "type": "item",
-                      "name": "Smocza Lanca",
+                      "name": "Dragonlance",
                       "entry": "Mówca Słońc, przywódca elfów Qualinesti, może zlecić postaciom poszukiwanie Zaginionych Jaskiń w Górach Kharolis na południe od leśnego domu elfów."
                     },
                     {
@@ -167,7 +167,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Spoczynkowy",
+                  "name": "Odpoczynek",
                   "id": "00c",
                   "entries": [
                     "Aby loch był trudny, postacie mogą w trakcie sesji wziąć tylko jeden krótki odpoczynek. Długie odpoczynki są zabronione w przypadku turniejowej rozgrywki w tej przygodzie."
@@ -250,7 +250,7 @@
                         "type": "internal",
                         "path": "adventure/DitLCoT/002-map-0.01-lesser-caverns.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "title": "Mapa 1.1: Mniejsze Jaskinie",
                       "credit": "Mike Schley",
                       "width": 4096,
@@ -6111,7 +6111,7 @@
                       "name": "Skarb",
                       "id": "018",
                       "entries": [
-                        "Broń utknięta w glinianym golemie ma smukłe ostrze {@item Giant Slayer Shortsword||Pogromca Gigantów (krótki miecz)}. Nazwa miecza (\"Długi Ząb\") jest wygrawerowana na ostrzu w języku gnomim. Gdy golem zostanie zniszczony, miecz można łatwo uwolnić z jego piersi."
+                        "Broń utknięta w glinianym golemie ma smukłe ostrze {@item Giant Slayer Shortsword||Pogromca Olbrzymów (krótki miecz)}. Nazwa miecza (\"Długi Ząb\") jest wygrawerowana na ostrzu w języku gnomim. Gdy golem zostanie zniszczony, miecz można łatwo uwolnić z jego piersi."
                       ]
                     }
                   ]
@@ -6198,7 +6198,7 @@
                     },
                     "Ośmiu {@creature Pech|DitLCoT|pecz} (patrz {@area dodatek B|062|x}) pilnie drąży tunel z tej groty w górę w kierunku zamkniętej jaskini, którą mogą wyczuć. Na razie tunel prowadzi tylko w ślepy zaułek. Jeśli postacie zwracają uwagę światłem lub hałasem, pecz bada sprawę.",
                     "Pecze są początkowo obojętne w stosunku do postaci, upominając je, aby zgasiły wszelkie jasne światła, które niosą, ponieważ światła ranią pecze w oczy. Jeśli postacie się podporządkują, pecze stają się ciekawskie i chętne do rozmowy. W przeciwnym razie wznawiają pracę, broniąc się, jeśli to konieczne.",
-                    "W rozmowie pechy ostrzegają postacie przed glinianym golemem w łupkowej komnacie ({@area obszar L2|016|x}). Postacie mogą poprawić nastawienie pecz do nich, oferując peczom co najmniej 500 sztuk klejnotów lub unikalną rzeźbę lub rzeźbę, zwłaszcza wykonaną z kamienia. Przyjazne pechy mogą chcieć pomóc w walce z glinianym golemem lub skorzystać ze swojej wspólnej akcji rzucania zaklęć, aby przywrócić postacie {@condition petrified}.",
+                    "W rozmowie pechy ostrzegają postacie przed glinianym golemem w łupkowej komnacie ({@area obszar L2|016|x}). Postacie mogą poprawić nastawienie pecz do nich, oferując peczom co najmniej 500 sztuk złota klejnotów lub unikalną rzeźbę lub rzeźbę, zwłaszcza wykonaną z kamienia. Przyjazne pechy mogą chcieć pomóc w walce z glinianym golemem lub skorzystać ze swojej wspólnej akcji rzucania zaklęć, aby przywrócić postacie {@condition petrified}.",
                     {
                       "type": "entries",
                       "name": "Rzeźby",
@@ -6303,7 +6303,7 @@
                       "name": "Skarb",
                       "id": "02d",
                       "entries": [
-                        "Pod łóżkami trolli zebrano ich łupy: 120 sz, 900 sz, cztery klejnoty po 50 sz każdy, drewniane protezy wielkości gnoma z zębami z masy perłowej (o wartości 50 sz), {@item quiver|PHB} z dwudziestoma {@item silvered arrow|PHB|srebrzone strzałki}, oraz {@item Potion of Greater Healing||Mikstura Większego Leczenia}."
+                        "Pod łóżkami trolli zebrano ich łupy: 120 sz, 900 ss, cztery klejnoty po 50 sz każdy, drewniane protezy wielkości gnoma z zębami z masy perłowej (o wartości 50 sz), {@item quiver|PHB} z dwudziestoma {@item silvered arrow|PHB|srebrzone strzałki}, oraz {@item Potion of Greater Healing||Mikstura Większego Leczenia}."
                       ]
                     }
                   ]
@@ -6355,8 +6355,8 @@
                         "Dwaj okropni olbrzymy kucają w pobliżu kręgu z potężnych kamieni otaczających trzaskający ogień. Nad ryczącymi płomieniami zwęglony gigantyczny owad obraca się powoli na rożnie."
                       ]
                     },
-                    "Dwa {@creature Fomorian||fomorianie} zamieszkują tę jaskinię. Łóżka, miejsce na ognisko i przybory kuchenne są dostosowane do rozmiarów ogromnych stworzeń.",
-                    "Fomorianie są okrutni, brutalni i znudzeni. Kiedy giganci zauważają postacie, porzucają posiłek i atakują. Jeden z fomorianów dzierży rożen jako broń i między zamachami odrywa kawałki zakończonego robaczkiem szpikulca.",
+                    "Dwa {@creature Fomorian||fomorianie} zamieszkują tę jaskinię. Łóżka, miejsce na ognisko i przybory kuchenne są dostosowane do rozmiarów wielkich stworzeń.",
+                    "Fomorianie są okrutni, brutalni i znudzeni. Kiedy olbrzymi zauważają postacie, porzucają posiłek i atakują. Jeden z fomorianów dzierży rożen jako broń i między zamachami odrywa kawałki zakończonego robaczkiem szpikulca.",
                     {
                       "type": "entries",
                       "name": "Skarb",
@@ -6477,7 +6477,7 @@
                       "id": "041",
                       "entries": [
                         "Jeśli bohaterowie porozmawiają z Lluddem, ten zaproponuje, że wskaże im miejsce, w którym mogą znaleźć skarb, w zamian za pozostawienie go w spokoju. Behir nie posiada własnego skarbu. Jeśli się zgodzą, Lludd kieruje ich w stronę \"ogromnego skarbu\" w jeziorze z czarną wodą ({@area obszar L18|04e|x}).",
-                        "Podczas rozmowy Lludd ocenia imprezę. Jeśli bohaterowie wydają się zranieni lub obrażają behira, ten wykorzystuje swoją szansę i spuszcza na nich swój oddech."
+                        "Podczas rozmowy Lludd ocenia drużynę. Jeśli bohaterowie wydają się zranieni lub obrażają behira, ten wykorzystuje swoją szansę i spuszcza na nich swój oddech."
                       ]
                     },
                     {
@@ -6612,7 +6612,7 @@
                           "type": "list",
                           "items": [
                             "\"Głupcy! To ślepy zaułek. Uciekajcie, póki jeszcze możecie!\"",
-                            "- Nie miałeś w ogóle ochoty wejść, więc prawdopodobnie powinieneś tu zostać.",
+                            "\"Bezmyślnością było tu w ogóle wchodzić, więc chyba powinniście już tu zostać.\"",
                             "(Parły okropnego, drwiącego śmiechu)"
                           ]
                         }
@@ -6655,7 +6655,7 @@
                       "name": "Skarb",
                       "id": "056",
                       "entries": [
-                        "Xorn ukrył nieoszlifowane klejnoty o wartości 500 sz za dużą formacją kryształów w północno-zachodnim rogu pomieszczenia. Postać przeszukująca kryształy odnalazła skrytkę z sukcesem w teście Mądrości ({@skill Perception}) {@dc 17}."
+                        "Xorn ukrył nieoszlifowane klejnoty o wartości 500 sz za dużą formacją kryształów w północno-zachodnim rogu pomieszczenia. Postać przeszukująca kryształy odnalazła skrytkę udanym testem Mądrości ({@skill Perception}) {@dc 17}."
                       ]
                     }
                   ]
@@ -6716,7 +6716,7 @@
         },
         {
           "type": "section",
-          "name": "Wnioski",
+          "name": "Zakończenie",
           "id": "05c",
           "entries": [
             "Niezależnie od tego, czy bohaterowie odnaleźli wejście do większych jaskiń (patrz {@area obszar L16|043|x}), ulegli licznym zagrożeniom płynącym z lochów, mądrze zdecydowali się zawrócić, czy po prostu zabrakło im czasu, największe skarby Iggwilva pozostają jeszcze do odkrycia. Ta przygoda kończy się na cliffhangerze.",
@@ -7048,7 +7048,7 @@
                 [
                   "Dunila",
                   "Niziołek",
-                  "Łobuz"
+                  "Łotrzyk"
                 ],
                 [
                   "Ethelrede",
@@ -7057,7 +7057,7 @@
                 ],
                 [
                   "Flemina",
-                  "Karzeł",
+                  "Krasnolud",
                   "Mnich"
                 ],
                 [
@@ -7455,7 +7455,7 @@
         "To zaginione legowisko rzekomo leży głęboko w szeregu jaskiń gdzieś w górach Yatil. Przez dziesięciolecia, które upłynęły od zniknięcia Iggwilva, poszukiwacze przygód i poszukiwacze skarbów szukali Zaginionych Jaskiń Tsojcanth i znajdujących się w nich skarbów. Przygoda ta zakłada, że bohaterowie znają drogę do legendarnego legowiska, zgromadzili fragmenty informacji na temat lokalizacji jaskiń lub uzyskali je z innego wiarygodnego źródła.",
         {
           "type": "entries",
-          "name": "Haczyki na przygody",
+          "name": "Zaczepki Przygód",
           "id": "006",
           "entries": [
             "Jeśli perspektywa zdobycia skarbu Iggwilva nie wystarczy, aby przekonać postacie do podjęcia się tego zadania, możesz dodatkowo zmotywować drużynę za pomocą jednego z poniższych haków przygodowych:",
@@ -7490,7 +7490,7 @@
               "items": [
                 {
                   "type": "item",
-                  "name": "Smocza Lanca",
+                  "name": "Dragonlance",
                   "entry": "Mówca Słońc, przywódca elfów Qualinesti, może zlecić postaciom poszukiwanie Zaginionych Jaskiń w Górach Kharolis na południe od leśnego domu elfów."
                 },
                 {
@@ -7511,7 +7511,7 @@
     },
     "0:006": {
       "type": "entries",
-      "name": "Haczyki na przygody",
+      "name": "Zaczepki Przygód",
       "id": "006",
       "entries": [
         "Jeśli perspektywa zdobycia skarbu Iggwilva nie wystarczy, aby przekonać postacie do podjęcia się tego zadania, możesz dodatkowo zmotywować drużynę za pomocą jednego z poniższych haków przygodowych:",
@@ -7546,7 +7546,7 @@
           "items": [
             {
               "type": "item",
-              "name": "Smocza Lanca",
+              "name": "Dragonlance",
               "entry": "Mówca Słońc, przywódca elfów Qualinesti, może zlecić postaciom poszukiwanie Zaginionych Jaskiń w Górach Kharolis na południe od leśnego domu elfów."
             },
             {
@@ -7604,7 +7604,7 @@
             },
             {
               "type": "entries",
-              "name": "Spoczynkowy",
+              "name": "Odpoczynek",
               "id": "00c",
               "entries": [
                 "Aby loch był trudny, postacie mogą w trakcie sesji wziąć tylko jeden krótki odpoczynek. Długie odpoczynki są zabronione w przypadku turniejowej rozgrywki w tej przygodzie."
@@ -7648,7 +7648,7 @@
         },
         {
           "type": "entries",
-          "name": "Spoczynkowy",
+          "name": "Odpoczynek",
           "id": "00c",
           "entries": [
             "Aby loch był trudny, postacie mogą w trakcie sesji wziąć tylko jeden krótki odpoczynek. Długie odpoczynki są zabronione w przypadku turniejowej rozgrywki w tej przygodzie."
@@ -7658,7 +7658,7 @@
     },
     "0:00c": {
       "type": "entries",
-      "name": "Spoczynkowy",
+      "name": "Odpoczynek",
       "id": "00c",
       "entries": [
         "Aby loch był trudny, postacie mogą w trakcie sesji wziąć tylko jeden krótki odpoczynek. Długie odpoczynki są zabronione w przypadku turniejowej rozgrywki w tej przygodzie."
@@ -7737,7 +7737,7 @@
                     "type": "internal",
                     "path": "adventure/DitLCoT/002-map-0.01-lesser-caverns.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "title": "Mapa 1.1: Mniejsze Jaskinie",
                   "credit": "Mike Schley",
                   "width": 4096,
@@ -13598,7 +13598,7 @@
                   "name": "Skarb",
                   "id": "018",
                   "entries": [
-                    "Broń utknięta w glinianym golemie ma smukłe ostrze {@item Giant Slayer Shortsword||Pogromca Gigantów (krótki miecz)}. Nazwa miecza (\"Długi Ząb\") jest wygrawerowana na ostrzu w języku gnomim. Gdy golem zostanie zniszczony, miecz można łatwo uwolnić z jego piersi."
+                    "Broń utknięta w glinianym golemie ma smukłe ostrze {@item Giant Slayer Shortsword||Pogromca Olbrzymów (krótki miecz)}. Nazwa miecza (\"Długi Ząb\") jest wygrawerowana na ostrzu w języku gnomim. Gdy golem zostanie zniszczony, miecz można łatwo uwolnić z jego piersi."
                   ]
                 }
               ]
@@ -13685,7 +13685,7 @@
                 },
                 "Ośmiu {@creature Pech|DitLCoT|pecz} (patrz {@area dodatek B|062|x}) pilnie drąży tunel z tej groty w górę w kierunku zamkniętej jaskini, którą mogą wyczuć. Na razie tunel prowadzi tylko w ślepy zaułek. Jeśli postacie zwracają uwagę światłem lub hałasem, pecz bada sprawę.",
                 "Pecze są początkowo obojętne w stosunku do postaci, upominając je, aby zgasiły wszelkie jasne światła, które niosą, ponieważ światła ranią pecze w oczy. Jeśli postacie się podporządkują, pecze stają się ciekawskie i chętne do rozmowy. W przeciwnym razie wznawiają pracę, broniąc się, jeśli to konieczne.",
-                "W rozmowie pechy ostrzegają postacie przed glinianym golemem w łupkowej komnacie ({@area obszar L2|016|x}). Postacie mogą poprawić nastawienie pecz do nich, oferując peczom co najmniej 500 sztuk klejnotów lub unikalną rzeźbę lub rzeźbę, zwłaszcza wykonaną z kamienia. Przyjazne pechy mogą chcieć pomóc w walce z glinianym golemem lub skorzystać ze swojej wspólnej akcji rzucania zaklęć, aby przywrócić postacie {@condition petrified}.",
+                "W rozmowie pechy ostrzegają postacie przed glinianym golemem w łupkowej komnacie ({@area obszar L2|016|x}). Postacie mogą poprawić nastawienie pecz do nich, oferując peczom co najmniej 500 sztuk złota klejnotów lub unikalną rzeźbę lub rzeźbę, zwłaszcza wykonaną z kamienia. Przyjazne pechy mogą chcieć pomóc w walce z glinianym golemem lub skorzystać ze swojej wspólnej akcji rzucania zaklęć, aby przywrócić postacie {@condition petrified}.",
                 {
                   "type": "entries",
                   "name": "Rzeźby",
@@ -13790,7 +13790,7 @@
                   "name": "Skarb",
                   "id": "02d",
                   "entries": [
-                    "Pod łóżkami trolli zebrano ich łupy: 120 sz, 900 sz, cztery klejnoty po 50 sz każdy, drewniane protezy wielkości gnoma z zębami z masy perłowej (o wartości 50 sz), {@item quiver|PHB} z dwudziestoma {@item silvered arrow|PHB|srebrzone strzałki}, oraz {@item Potion of Greater Healing||Mikstura Większego Leczenia}."
+                    "Pod łóżkami trolli zebrano ich łupy: 120 sz, 900 ss, cztery klejnoty po 50 sz każdy, drewniane protezy wielkości gnoma z zębami z masy perłowej (o wartości 50 sz), {@item quiver|PHB} z dwudziestoma {@item silvered arrow|PHB|srebrzone strzałki}, oraz {@item Potion of Greater Healing||Mikstura Większego Leczenia}."
                   ]
                 }
               ]
@@ -13842,8 +13842,8 @@
                     "Dwaj okropni olbrzymy kucają w pobliżu kręgu z potężnych kamieni otaczających trzaskający ogień. Nad ryczącymi płomieniami zwęglony gigantyczny owad obraca się powoli na rożnie."
                   ]
                 },
-                "Dwa {@creature Fomorian||fomorianie} zamieszkują tę jaskinię. Łóżka, miejsce na ognisko i przybory kuchenne są dostosowane do rozmiarów ogromnych stworzeń.",
-                "Fomorianie są okrutni, brutalni i znudzeni. Kiedy giganci zauważają postacie, porzucają posiłek i atakują. Jeden z fomorianów dzierży rożen jako broń i między zamachami odrywa kawałki zakończonego robaczkiem szpikulca.",
+                "Dwa {@creature Fomorian||fomorianie} zamieszkują tę jaskinię. Łóżka, miejsce na ognisko i przybory kuchenne są dostosowane do rozmiarów wielkich stworzeń.",
+                "Fomorianie są okrutni, brutalni i znudzeni. Kiedy olbrzymi zauważają postacie, porzucają posiłek i atakują. Jeden z fomorianów dzierży rożen jako broń i między zamachami odrywa kawałki zakończonego robaczkiem szpikulca.",
                 {
                   "type": "entries",
                   "name": "Skarb",
@@ -13964,7 +13964,7 @@
                   "id": "041",
                   "entries": [
                     "Jeśli bohaterowie porozmawiają z Lluddem, ten zaproponuje, że wskaże im miejsce, w którym mogą znaleźć skarb, w zamian za pozostawienie go w spokoju. Behir nie posiada własnego skarbu. Jeśli się zgodzą, Lludd kieruje ich w stronę \"ogromnego skarbu\" w jeziorze z czarną wodą ({@area obszar L18|04e|x}).",
-                    "Podczas rozmowy Lludd ocenia imprezę. Jeśli bohaterowie wydają się zranieni lub obrażają behira, ten wykorzystuje swoją szansę i spuszcza na nich swój oddech."
+                    "Podczas rozmowy Lludd ocenia drużynę. Jeśli bohaterowie wydają się zranieni lub obrażają behira, ten wykorzystuje swoją szansę i spuszcza na nich swój oddech."
                   ]
                 },
                 {
@@ -14099,7 +14099,7 @@
                       "type": "list",
                       "items": [
                         "\"Głupcy! To ślepy zaułek. Uciekajcie, póki jeszcze możecie!\"",
-                        "- Nie miałeś w ogóle ochoty wejść, więc prawdopodobnie powinieneś tu zostać.",
+                        "\"Bezmyślnością było tu w ogóle wchodzić, więc chyba powinniście już tu zostać.\"",
                         "(Parły okropnego, drwiącego śmiechu)"
                       ]
                     }
@@ -14142,7 +14142,7 @@
                   "name": "Skarb",
                   "id": "056",
                   "entries": [
-                    "Xorn ukrył nieoszlifowane klejnoty o wartości 500 sz za dużą formacją kryształów w północno-zachodnim rogu pomieszczenia. Postać przeszukująca kryształy odnalazła skrytkę z sukcesem w teście Mądrości ({@skill Perception}) {@dc 17}."
+                    "Xorn ukrył nieoszlifowane klejnoty o wartości 500 sz za dużą formacją kryształów w północno-zachodnim rogu pomieszczenia. Postać przeszukująca kryształy odnalazła skrytkę udanym testem Mądrości ({@skill Perception}) {@dc 17}."
                   ]
                 }
               ]
@@ -14267,7 +14267,7 @@
                 "type": "internal",
                 "path": "adventure/DitLCoT/002-map-0.01-lesser-caverns.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "title": "Mapa 1.1: Mniejsze Jaskinie",
               "credit": "Mike Schley",
               "width": 4096,
@@ -20128,7 +20128,7 @@
               "name": "Skarb",
               "id": "018",
               "entries": [
-                "Broń utknięta w glinianym golemie ma smukłe ostrze {@item Giant Slayer Shortsword||Pogromca Gigantów (krótki miecz)}. Nazwa miecza (\"Długi Ząb\") jest wygrawerowana na ostrzu w języku gnomim. Gdy golem zostanie zniszczony, miecz można łatwo uwolnić z jego piersi."
+                "Broń utknięta w glinianym golemie ma smukłe ostrze {@item Giant Slayer Shortsword||Pogromca Olbrzymów (krótki miecz)}. Nazwa miecza (\"Długi Ząb\") jest wygrawerowana na ostrzu w języku gnomim. Gdy golem zostanie zniszczony, miecz można łatwo uwolnić z jego piersi."
               ]
             }
           ]
@@ -20215,7 +20215,7 @@
             },
             "Ośmiu {@creature Pech|DitLCoT|pecz} (patrz {@area dodatek B|062|x}) pilnie drąży tunel z tej groty w górę w kierunku zamkniętej jaskini, którą mogą wyczuć. Na razie tunel prowadzi tylko w ślepy zaułek. Jeśli postacie zwracają uwagę światłem lub hałasem, pecz bada sprawę.",
             "Pecze są początkowo obojętne w stosunku do postaci, upominając je, aby zgasiły wszelkie jasne światła, które niosą, ponieważ światła ranią pecze w oczy. Jeśli postacie się podporządkują, pecze stają się ciekawskie i chętne do rozmowy. W przeciwnym razie wznawiają pracę, broniąc się, jeśli to konieczne.",
-            "W rozmowie pechy ostrzegają postacie przed glinianym golemem w łupkowej komnacie ({@area obszar L2|016|x}). Postacie mogą poprawić nastawienie pecz do nich, oferując peczom co najmniej 500 sztuk klejnotów lub unikalną rzeźbę lub rzeźbę, zwłaszcza wykonaną z kamienia. Przyjazne pechy mogą chcieć pomóc w walce z glinianym golemem lub skorzystać ze swojej wspólnej akcji rzucania zaklęć, aby przywrócić postacie {@condition petrified}.",
+            "W rozmowie pechy ostrzegają postacie przed glinianym golemem w łupkowej komnacie ({@area obszar L2|016|x}). Postacie mogą poprawić nastawienie pecz do nich, oferując peczom co najmniej 500 sztuk złota klejnotów lub unikalną rzeźbę lub rzeźbę, zwłaszcza wykonaną z kamienia. Przyjazne pechy mogą chcieć pomóc w walce z glinianym golemem lub skorzystać ze swojej wspólnej akcji rzucania zaklęć, aby przywrócić postacie {@condition petrified}.",
             {
               "type": "entries",
               "name": "Rzeźby",
@@ -20320,7 +20320,7 @@
               "name": "Skarb",
               "id": "02d",
               "entries": [
-                "Pod łóżkami trolli zebrano ich łupy: 120 sz, 900 sz, cztery klejnoty po 50 sz każdy, drewniane protezy wielkości gnoma z zębami z masy perłowej (o wartości 50 sz), {@item quiver|PHB} z dwudziestoma {@item silvered arrow|PHB|srebrzone strzałki}, oraz {@item Potion of Greater Healing||Mikstura Większego Leczenia}."
+                "Pod łóżkami trolli zebrano ich łupy: 120 sz, 900 ss, cztery klejnoty po 50 sz każdy, drewniane protezy wielkości gnoma z zębami z masy perłowej (o wartości 50 sz), {@item quiver|PHB} z dwudziestoma {@item silvered arrow|PHB|srebrzone strzałki}, oraz {@item Potion of Greater Healing||Mikstura Większego Leczenia}."
               ]
             }
           ]
@@ -20372,8 +20372,8 @@
                 "Dwaj okropni olbrzymy kucają w pobliżu kręgu z potężnych kamieni otaczających trzaskający ogień. Nad ryczącymi płomieniami zwęglony gigantyczny owad obraca się powoli na rożnie."
               ]
             },
-            "Dwa {@creature Fomorian||fomorianie} zamieszkują tę jaskinię. Łóżka, miejsce na ognisko i przybory kuchenne są dostosowane do rozmiarów ogromnych stworzeń.",
-            "Fomorianie są okrutni, brutalni i znudzeni. Kiedy giganci zauważają postacie, porzucają posiłek i atakują. Jeden z fomorianów dzierży rożen jako broń i między zamachami odrywa kawałki zakończonego robaczkiem szpikulca.",
+            "Dwa {@creature Fomorian||fomorianie} zamieszkują tę jaskinię. Łóżka, miejsce na ognisko i przybory kuchenne są dostosowane do rozmiarów wielkich stworzeń.",
+            "Fomorianie są okrutni, brutalni i znudzeni. Kiedy olbrzymi zauważają postacie, porzucają posiłek i atakują. Jeden z fomorianów dzierży rożen jako broń i między zamachami odrywa kawałki zakończonego robaczkiem szpikulca.",
             {
               "type": "entries",
               "name": "Skarb",
@@ -20494,7 +20494,7 @@
               "id": "041",
               "entries": [
                 "Jeśli bohaterowie porozmawiają z Lluddem, ten zaproponuje, że wskaże im miejsce, w którym mogą znaleźć skarb, w zamian za pozostawienie go w spokoju. Behir nie posiada własnego skarbu. Jeśli się zgodzą, Lludd kieruje ich w stronę \"ogromnego skarbu\" w jeziorze z czarną wodą ({@area obszar L18|04e|x}).",
-                "Podczas rozmowy Lludd ocenia imprezę. Jeśli bohaterowie wydają się zranieni lub obrażają behira, ten wykorzystuje swoją szansę i spuszcza na nich swój oddech."
+                "Podczas rozmowy Lludd ocenia drużynę. Jeśli bohaterowie wydają się zranieni lub obrażają behira, ten wykorzystuje swoją szansę i spuszcza na nich swój oddech."
               ]
             },
             {
@@ -20629,7 +20629,7 @@
                   "type": "list",
                   "items": [
                     "\"Głupcy! To ślepy zaułek. Uciekajcie, póki jeszcze możecie!\"",
-                    "- Nie miałeś w ogóle ochoty wejść, więc prawdopodobnie powinieneś tu zostać.",
+                    "\"Bezmyślnością było tu w ogóle wchodzić, więc chyba powinniście już tu zostać.\"",
                     "(Parły okropnego, drwiącego śmiechu)"
                   ]
                 }
@@ -20672,7 +20672,7 @@
               "name": "Skarb",
               "id": "056",
               "entries": [
-                "Xorn ukrył nieoszlifowane klejnoty o wartości 500 sz za dużą formacją kryształów w północno-zachodnim rogu pomieszczenia. Postać przeszukująca kryształy odnalazła skrytkę z sukcesem w teście Mądrości ({@skill Perception}) {@dc 17}."
+                "Xorn ukrył nieoszlifowane klejnoty o wartości 500 sz za dużą formacją kryształów w północno-zachodnim rogu pomieszczenia. Postać przeszukująca kryształy odnalazła skrytkę udanym testem Mądrości ({@skill Perception}) {@dc 17}."
               ]
             }
           ]
@@ -20841,7 +20841,7 @@
           "name": "Skarb",
           "id": "018",
           "entries": [
-            "Broń utknięta w glinianym golemie ma smukłe ostrze {@item Giant Slayer Shortsword||Pogromca Gigantów (krótki miecz)}. Nazwa miecza (\"Długi Ząb\") jest wygrawerowana na ostrzu w języku gnomim. Gdy golem zostanie zniszczony, miecz można łatwo uwolnić z jego piersi."
+            "Broń utknięta w glinianym golemie ma smukłe ostrze {@item Giant Slayer Shortsword||Pogromca Olbrzymów (krótki miecz)}. Nazwa miecza (\"Długi Ząb\") jest wygrawerowana na ostrzu w języku gnomim. Gdy golem zostanie zniszczony, miecz można łatwo uwolnić z jego piersi."
           ]
         }
       ]
@@ -20851,7 +20851,7 @@
       "name": "Skarb",
       "id": "018",
       "entries": [
-        "Broń utknięta w glinianym golemie ma smukłe ostrze {@item Giant Slayer Shortsword||Pogromca Gigantów (krótki miecz)}. Nazwa miecza (\"Długi Ząb\") jest wygrawerowana na ostrzu w języku gnomim. Gdy golem zostanie zniszczony, miecz można łatwo uwolnić z jego piersi."
+        "Broń utknięta w glinianym golemie ma smukłe ostrze {@item Giant Slayer Shortsword||Pogromca Olbrzymów (krótki miecz)}. Nazwa miecza (\"Długi Ząb\") jest wygrawerowana na ostrzu w języku gnomim. Gdy golem zostanie zniszczony, miecz można łatwo uwolnić z jego piersi."
       ]
     },
     "0:019": {
@@ -20962,7 +20962,7 @@
         },
         "Ośmiu {@creature Pech|DitLCoT|pecz} (patrz {@area dodatek B|062|x}) pilnie drąży tunel z tej groty w górę w kierunku zamkniętej jaskini, którą mogą wyczuć. Na razie tunel prowadzi tylko w ślepy zaułek. Jeśli postacie zwracają uwagę światłem lub hałasem, pecz bada sprawę.",
         "Pecze są początkowo obojętne w stosunku do postaci, upominając je, aby zgasiły wszelkie jasne światła, które niosą, ponieważ światła ranią pecze w oczy. Jeśli postacie się podporządkują, pecze stają się ciekawskie i chętne do rozmowy. W przeciwnym razie wznawiają pracę, broniąc się, jeśli to konieczne.",
-        "W rozmowie pechy ostrzegają postacie przed glinianym golemem w łupkowej komnacie ({@area obszar L2|016|x}). Postacie mogą poprawić nastawienie pecz do nich, oferując peczom co najmniej 500 sztuk klejnotów lub unikalną rzeźbę lub rzeźbę, zwłaszcza wykonaną z kamienia. Przyjazne pechy mogą chcieć pomóc w walce z glinianym golemem lub skorzystać ze swojej wspólnej akcji rzucania zaklęć, aby przywrócić postacie {@condition petrified}.",
+        "W rozmowie pechy ostrzegają postacie przed glinianym golemem w łupkowej komnacie ({@area obszar L2|016|x}). Postacie mogą poprawić nastawienie pecz do nich, oferując peczom co najmniej 500 sztuk złota klejnotów lub unikalną rzeźbę lub rzeźbę, zwłaszcza wykonaną z kamienia. Przyjazne pechy mogą chcieć pomóc w walce z glinianym golemem lub skorzystać ze swojej wspólnej akcji rzucania zaklęć, aby przywrócić postacie {@condition petrified}.",
         {
           "type": "entries",
           "name": "Rzeźby",
@@ -21107,7 +21107,7 @@
           "name": "Skarb",
           "id": "02d",
           "entries": [
-            "Pod łóżkami trolli zebrano ich łupy: 120 sz, 900 sz, cztery klejnoty po 50 sz każdy, drewniane protezy wielkości gnoma z zębami z masy perłowej (o wartości 50 sz), {@item quiver|PHB} z dwudziestoma {@item silvered arrow|PHB|srebrzone strzałki}, oraz {@item Potion of Greater Healing||Mikstura Większego Leczenia}."
+            "Pod łóżkami trolli zebrano ich łupy: 120 sz, 900 ss, cztery klejnoty po 50 sz każdy, drewniane protezy wielkości gnoma z zębami z masy perłowej (o wartości 50 sz), {@item quiver|PHB} z dwudziestoma {@item silvered arrow|PHB|srebrzone strzałki}, oraz {@item Potion of Greater Healing||Mikstura Większego Leczenia}."
           ]
         }
       ]
@@ -21117,7 +21117,7 @@
       "name": "Skarb",
       "id": "02d",
       "entries": [
-        "Pod łóżkami trolli zebrano ich łupy: 120 sz, 900 sz, cztery klejnoty po 50 sz każdy, drewniane protezy wielkości gnoma z zębami z masy perłowej (o wartości 50 sz), {@item quiver|PHB} z dwudziestoma {@item silvered arrow|PHB|srebrzone strzałki}, oraz {@item Potion of Greater Healing||Mikstura Większego Leczenia}."
+        "Pod łóżkami trolli zebrano ich łupy: 120 sz, 900 ss, cztery klejnoty po 50 sz każdy, drewniane protezy wielkości gnoma z zębami z masy perłowej (o wartości 50 sz), {@item quiver|PHB} z dwudziestoma {@item silvered arrow|PHB|srebrzone strzałki}, oraz {@item Potion of Greater Healing||Mikstura Większego Leczenia}."
       ]
     },
     "0:02e": {
@@ -21167,8 +21167,8 @@
             "Dwaj okropni olbrzymy kucają w pobliżu kręgu z potężnych kamieni otaczających trzaskający ogień. Nad ryczącymi płomieniami zwęglony gigantyczny owad obraca się powoli na rożnie."
           ]
         },
-        "Dwa {@creature Fomorian||fomorianie} zamieszkują tę jaskinię. Łóżka, miejsce na ognisko i przybory kuchenne są dostosowane do rozmiarów ogromnych stworzeń.",
-        "Fomorianie są okrutni, brutalni i znudzeni. Kiedy giganci zauważają postacie, porzucają posiłek i atakują. Jeden z fomorianów dzierży rożen jako broń i między zamachami odrywa kawałki zakończonego robaczkiem szpikulca.",
+        "Dwa {@creature Fomorian||fomorianie} zamieszkują tę jaskinię. Łóżka, miejsce na ognisko i przybory kuchenne są dostosowane do rozmiarów wielkich stworzeń.",
+        "Fomorianie są okrutni, brutalni i znudzeni. Kiedy olbrzymi zauważają postacie, porzucają posiłek i atakują. Jeden z fomorianów dzierży rożen jako broń i między zamachami odrywa kawałki zakończonego robaczkiem szpikulca.",
         {
           "type": "entries",
           "name": "Skarb",
@@ -21329,7 +21329,7 @@
           "id": "041",
           "entries": [
             "Jeśli bohaterowie porozmawiają z Lluddem, ten zaproponuje, że wskaże im miejsce, w którym mogą znaleźć skarb, w zamian za pozostawienie go w spokoju. Behir nie posiada własnego skarbu. Jeśli się zgodzą, Lludd kieruje ich w stronę \"ogromnego skarbu\" w jeziorze z czarną wodą ({@area obszar L18|04e|x}).",
-            "Podczas rozmowy Lludd ocenia imprezę. Jeśli bohaterowie wydają się zranieni lub obrażają behira, ten wykorzystuje swoją szansę i spuszcza na nich swój oddech."
+            "Podczas rozmowy Lludd ocenia drużynę. Jeśli bohaterowie wydają się zranieni lub obrażają behira, ten wykorzystuje swoją szansę i spuszcza na nich swój oddech."
           ]
         },
         {
@@ -21348,7 +21348,7 @@
       "id": "041",
       "entries": [
         "Jeśli bohaterowie porozmawiają z Lluddem, ten zaproponuje, że wskaże im miejsce, w którym mogą znaleźć skarb, w zamian za pozostawienie go w spokoju. Behir nie posiada własnego skarbu. Jeśli się zgodzą, Lludd kieruje ich w stronę \"ogromnego skarbu\" w jeziorze z czarną wodą ({@area obszar L18|04e|x}).",
-        "Podczas rozmowy Lludd ocenia imprezę. Jeśli bohaterowie wydają się zranieni lub obrażają behira, ten wykorzystuje swoją szansę i spuszcza na nich swój oddech."
+        "Podczas rozmowy Lludd ocenia drużynę. Jeśli bohaterowie wydają się zranieni lub obrażają behira, ten wykorzystuje swoją szansę i spuszcza na nich swój oddech."
       ]
     },
     "0:042": {
@@ -21538,7 +21538,7 @@
               "type": "list",
               "items": [
                 "\"Głupcy! To ślepy zaułek. Uciekajcie, póki jeszcze możecie!\"",
-                "- Nie miałeś w ogóle ochoty wejść, więc prawdopodobnie powinieneś tu zostać.",
+                "\"Bezmyślnością było tu w ogóle wchodzić, więc chyba powinniście już tu zostać.\"",
                 "(Parły okropnego, drwiącego śmiechu)"
               ]
             }
@@ -21572,7 +21572,7 @@
           "type": "list",
           "items": [
             "\"Głupcy! To ślepy zaułek. Uciekajcie, póki jeszcze możecie!\"",
-            "- Nie miałeś w ogóle ochoty wejść, więc prawdopodobnie powinieneś tu zostać.",
+            "\"Bezmyślnością było tu w ogóle wchodzić, więc chyba powinniście już tu zostać.\"",
             "(Parły okropnego, drwiącego śmiechu)"
           ]
         }
@@ -21613,7 +21613,7 @@
           "name": "Skarb",
           "id": "056",
           "entries": [
-            "Xorn ukrył nieoszlifowane klejnoty o wartości 500 sz za dużą formacją kryształów w północno-zachodnim rogu pomieszczenia. Postać przeszukująca kryształy odnalazła skrytkę z sukcesem w teście Mądrości ({@skill Perception}) {@dc 17}."
+            "Xorn ukrył nieoszlifowane klejnoty o wartości 500 sz za dużą formacją kryształów w północno-zachodnim rogu pomieszczenia. Postać przeszukująca kryształy odnalazła skrytkę udanym testem Mądrości ({@skill Perception}) {@dc 17}."
           ]
         }
       ]
@@ -21632,7 +21632,7 @@
       "name": "Skarb",
       "id": "056",
       "entries": [
-        "Xorn ukrył nieoszlifowane klejnoty o wartości 500 sz za dużą formacją kryształów w północno-zachodnim rogu pomieszczenia. Postać przeszukująca kryształy odnalazła skrytkę z sukcesem w teście Mądrości ({@skill Perception}) {@dc 17}."
+        "Xorn ukrył nieoszlifowane klejnoty o wartości 500 sz za dużą formacją kryształów w północno-zachodnim rogu pomieszczenia. Postać przeszukująca kryształy odnalazła skrytkę udanym testem Mądrości ({@skill Perception}) {@dc 17}."
       ]
     },
     "0:057": {
@@ -21722,7 +21722,7 @@
     },
     "0:05c": {
       "type": "section",
-      "name": "Wnioski",
+      "name": "Zakończenie",
       "id": "05c",
       "entries": [
         "Niezależnie od tego, czy bohaterowie odnaleźli wejście do większych jaskiń (patrz {@area obszar L16|043|x}), ulegli licznym zagrożeniom płynącym z lochów, mądrze zdecydowali się zawrócić, czy po prostu zabrakło im czasu, największe skarby Iggwilva pozostają jeszcze do odkrycia. Ta przygoda kończy się na cliffhangerze.",
@@ -22054,7 +22054,7 @@
             [
               "Dunila",
               "Niziołek",
-              "Łobuz"
+              "Łotrzyk"
             ],
             [
               "Ethelrede",
@@ -22063,7 +22063,7 @@
             ],
             [
               "Flemina",
-              "Karzeł",
+              "Krasnolud",
               "Mnich"
             ],
             [

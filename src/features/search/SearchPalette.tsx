@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { FlaskConical, LayoutGrid, Search, Shield, X } from 'lucide-react';
+import { BookOpen, FlaskConical, LayoutGrid, Search, Shield, X } from 'lucide-react';
 import { useHomebrewStore } from '@/features/homebrew/store';
 import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
 import { OriginalName } from '@/features/ui/OriginalName';
@@ -30,6 +30,9 @@ function KindIcon({ kind }: { kind: SearchResult['kind'] }) {
     return (
       <LayoutGrid size={14} className="shrink-0 text-arcane-300" aria-hidden="true" />
     );
+  }
+  if (kind === 'library') {
+    return <BookOpen size={14} className="shrink-0 text-arcane-300" aria-hidden="true" />;
   }
   if (kind === 'wiki') {
     return <Shield size={14} className="shrink-0 text-arcane-300" aria-hidden="true" />;
@@ -109,7 +112,7 @@ export function SearchPalette() {
       } else if (event.key === 'ArrowUp') {
         event.preventDefault();
         setActive((i) => Math.max(i - 1, 0));
-      } else if (event.key === 'Enter') {
+      } else if (event.key === 'Enter' && event.target === inputRef.current) {
         const pick = results[active];
         if (pick) {
           setOpen(false);
@@ -171,7 +174,7 @@ export function SearchPalette() {
             label={t('common.close')}
             variant="ghost"
           >
-            <X size={18} />
+            <X size={16} />
           </IconButton>
         </div>
 
@@ -200,7 +203,9 @@ export function SearchPalette() {
           {query.trim() === ''
             ? t('search.hint')
             : results.length === 0
-              ? t('search.noResults')
+              ? index || loadError
+                ? t('search.noResults')
+                : t('common.loading')
               : t('search.resultCount', { count: results.length })}
         </p>
         <ul
@@ -226,11 +231,20 @@ export function SearchPalette() {
               <KindIcon kind={result.kind} />
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-baseline gap-x-2">
-                  <span className="font-medium text-ink-50">{result.name}</span>
-                  <OriginalName name={result.englishName} className="text-xs" />
+                  <span
+                    className={i === active ? 'font-medium' : 'font-medium text-ink-50'}
+                  >
+                    {result.name}
+                  </span>
+                  <OriginalName
+                    name={result.englishName}
+                    className={i === active ? 'text-xs !text-white' : 'text-xs'}
+                  />
                 </span>
                 {result.subtitle && (
-                  <span className="block truncate text-xs text-ink-400">
+                  <span
+                    className={`block truncate text-xs ${i === active ? 'text-white' : 'text-ink-400'}`}
+                  >
                     {result.subtitle}
                   </span>
                 )}

@@ -87,7 +87,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
     return (
       <div
         className={classes(
-          'ui-search flex min-h-10 w-full self-start items-center gap-2 rounded-lg border border-ink-600 bg-ink-950 px-3',
+          'ui-search flex min-h-10 w-full min-w-0 self-start items-center gap-2 rounded-lg border border-ink-600 bg-ink-950 px-3',
           'text-ink-500 transition-colors hover:border-ink-600 focus-within:border-arcane-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-arcane-400 focus-within:ring-offset-2 focus-within:ring-offset-ink-950',
           className,
         )}

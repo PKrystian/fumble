@@ -1,14 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import type { CompendiumEntryBase } from '@/data/compendium/types';
-import type { FumbleHomebrewItem } from './fumbleHomebrew';
-import {
-  FUMBLE_CAMPAIGNS,
-  fumbleHomebrewDefinitions,
-  fumbleHomebrewItems,
-  fumbleParentClassId,
-  FUMBLE_SOURCE,
-  isFumbleHomebrew,
-} from './fumbleHomebrew';
+import { type FumbleHomebrewItem } from './fumbleIndex';
+import { FUMBLE_CAMPAIGNS, FUMBLE_SOURCE } from './fumbleCampaigns';
+import { fumbleExtras } from './fumbleExtras';
+import { fumbleHomebrewItems } from './fumbleHomebrew';
+import { fumbleParentClassId, isFumbleHomebrew } from './fumbleIndex';
 
 describe('Fumble homebrew catalog', () => {
   it('maps every localized definition to a Fumble compendium item', () => {
@@ -16,9 +12,9 @@ describe('Fumble homebrew catalog', () => {
     const ids = new Set(items.map((item) => item.id));
     const homebrewItems = items.filter(isFumbleHomebrew);
 
-    expect(items).toHaveLength(fumbleHomebrewDefinitions.length);
+    expect(items).toHaveLength(fumbleExtras.length);
     expect(ids.size).toBe(items.length);
-    expect(homebrewItems).toHaveLength(fumbleHomebrewDefinitions.length - 1);
+    expect(homebrewItems).toHaveLength(fumbleExtras.length - 1);
     const fumbleSources = new Set([FUMBLE_SOURCE, 'TalPsi', 'GuideDrakkenheim']);
     expect(items.filter((item) => fumbleSources.has(item.source))).toHaveLength(
       homebrewItems.length,
@@ -680,7 +676,7 @@ describe('Fumble homebrew catalog', () => {
       subtitle: 'Construct, Medium',
     });
     expect(polish.find((item) => item.id === 'wooden-warforged')).toMatchObject({
-      subtitle: 'Humanoidalny, średni',
+      subtitle: 'Humanoid, średni',
     });
     expect(
       JSON.stringify(polish.find((item) => item.id === 'wooden-warforged')),
@@ -742,8 +738,8 @@ describe('Fumble homebrew catalog', () => {
     expect(serialized).toContain('Funkcje trybu niszczenia');
     expect(serialized).toContain('Funkcje trybu tworzenia');
     expect(serialized).toContain('Funkcje trybu teleportacji');
-    expect(serialized).toContain('{@spell Summon Aberration|TCE}');
-    expect(serialized).toContain('{@item Sphere of Annihilation|XDMG}');
+    expect(serialized).toContain('{@spell Summon Aberration|TCE|');
+    expect(serialized).toContain('{@item Sphere of Annihilation|XDMG|');
 
     const findMode = (name: string) =>
       crystal?.entries?.find(
@@ -756,16 +752,16 @@ describe('Fumble homebrew catalog', () => {
     const destruction = JSON.stringify(findMode('Tryb niszczenia') ?? '');
     const creation = JSON.stringify(findMode('Tryb tworzenia') ?? '');
     const transformation = JSON.stringify(findMode('Tryb przemiany') ?? '');
-    expect(destruction).toContain('{@spell Meteor Swarm|XPHB}');
-    expect(destruction).toContain('{@spell Fire Storm|XPHB}');
-    expect(creation).toContain('{@spell Major Image|XPHB}');
-    expect(creation).not.toContain('{@spell Meteor Swarm|XPHB}');
-    expect(transformation).toContain('{@spell Mass Polymorph|XGE}');
+    expect(destruction).toContain('{@spell Meteor Swarm|XPHB|');
+    expect(destruction).toContain('{@spell Fire Storm|XPHB|');
+    expect(creation).toContain('{@spell Major Image|XPHB|');
+    expect(creation).not.toContain('{@spell Meteor Swarm|XPHB|');
+    expect(transformation).toContain('{@spell Mass Polymorph|XGE|');
 
     const timeChanger = JSON.stringify(findMode('Tryb czaso-zmieniacza') ?? '');
     const disrupted = JSON.stringify(findMode('Rozstrojony') ?? '');
-    expect(timeChanger).toContain('{@spell Time Ravage|EGW}');
-    expect(disrupted).not.toContain('{@spell Time Ravage|EGW}');
+    expect(timeChanger).toContain('{@spell Time Ravage|EGW|');
+    expect(disrupted).not.toContain('{@spell Time Ravage|EGW|');
     expect(disrupted).not.toContain('Odbicie');
   });
 

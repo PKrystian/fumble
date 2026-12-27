@@ -1,4 +1,9 @@
 import { toBookSources } from '../../src/data/transform/bookSources';
+import { itemMechanics } from '../../src/data/transform/itemMechanics';
+import {
+  expandItemEntries,
+  type ItemEntryTemplate,
+} from '../../src/data/transform/itemEntries';
 import { readdirSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Entry } from '../../src/data/compendium/entry';
@@ -126,6 +131,7 @@ import {
   normalizeMastery,
   normalizeMonster,
   normalizeSpecies,
+  findParentRace,
   normalizeSubrace,
   normalizeTable,
 } from '../../src/data/transform/normalize';
@@ -299,12 +305,13 @@ function buildSpecies(inputDir: string): SpeciesEntry[] {
     'races.json',
   );
   const fluff = loadFluffImages(inputDir, 'fluff-races.json', 'raceFluff');
-  const races = resolveCopies(data.race ?? [])
+  const rawRaces = resolveCopies(data.race ?? []);
+  const races = rawRaces
     .filter((raw) => keepEntry(raw))
     .map((raw) => normalizeSpecies(raw, fluff));
   const subraces = resolveCopies(data.subrace ?? [])
     .filter((raw) => keepEntry(raw))
-    .map((raw) => normalizeSubrace(raw, fluff));
+    .map((raw) => normalizeSubrace(raw, fluff, 'en', findParentRace(rawRaces, raw)));
   return [...races, ...subraces].sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -429,6 +436,16 @@ interface RawMagicVariant {
   [key: string]: unknown;
 }
 
+function variantTemplate(raw: RawMagicVariant): Entry[] | undefined {
+  const inherited = raw.inherits.entries;
+  const text = JSON.stringify(inherited ?? []);
+  if (text.includes('{=baseName') && Array.isArray(raw.entries))
+    return raw.entries as Entry[];
+  return JSON.parse(
+    text.replaceAll('{=dmgType} damage', "damage of the weapon's type"),
+  ) as Entry[];
+}
+
 interface RawItemProperty {
   abbreviation: string;
   source: string;
@@ -472,6 +489,7 @@ function normalizeItem(raw: RawItem): ItemEntry {
           masteryRefs: formatItemReferences(raw.mastery),
         }
       : {}),
+    ...itemMechanics(raw as unknown as Record<string, unknown>),
     entries: raw.entries ?? [],
   };
 }
@@ -480,6 +498,7 @@ function buildMagicVariantItems(
   inputDir: string,
   fluff: Map<string, string>,
   baseItems: RawItem[],
+  templates: ItemEntryTemplate[],
 ): ItemEntry[] {
   const data = readDataFile<{ magicvariant?: RawMagicVariant[] }>(
     inputDir,
@@ -494,8 +513,13 @@ function buildMagicVariantItems(
     )
     .map((raw) => {
       const inherits = variantInherits(raw.inherits as unknown as JsonObject);
+      const inherited = variantTemplate(raw);
       const entries = interpolateVariantEntries(
-        raw.inherits.entries as Entry[] | undefined,
+        expandItemEntries(
+          inherited,
+          raw.inherits as unknown as Record<string, unknown>,
+          templates,
+        ),
         inherits,
       );
       const item: RawItem = {
@@ -626,12 +650,28 @@ function buildItems(inputDir: string): ItemEntry[] {
     readDataFile<{ item?: RawItem[] }>(inputDir, 'items.json').item ?? [],
   );
   const fluff = loadFluffImages(inputDir, 'fluff-items.json', 'itemFluff');
+  const templates =
+    readDataFile<{ itemEntry?: ItemEntryTemplate[] }>(inputDir, 'items-base.json')
+      .itemEntry ?? [];
   const usableBase = base.filter((raw) => keepEntry(raw));
   const standardItems = [...usableBase, ...magic]
     .filter((raw) => keepEntry(raw))
-    .map((raw) => ({ ...normalizeItem(raw), ...imageField(fluff, raw.name, raw.source) }))
+    .map((raw) => ({
+      ...normalizeItem({
+        ...raw,
+        entries: expandItemEntries(
+          raw.entries,
+          raw as unknown as Record<string, unknown>,
+          templates,
+        ),
+      }),
+      ...imageField(fluff, raw.name, raw.source),
+    }))
     .sort((a, b) => a.name.localeCompare(b.name));
-  return [...standardItems, ...buildMagicVariantItems(inputDir, fluff, usableBase)];
+  return [
+    ...standardItems,
+    ...buildMagicVariantItems(inputDir, fluff, usableBase, templates),
+  ];
 }
 
 function buildItemProperties(inputDir: string): ItemPropertyEntry[] {
@@ -1274,6 +1314,23 @@ function buildTables(inputDir: string): TableEntry[] {
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
+const MISSING_DECK_CARDS: Record<string, string[]> = {
+  'Deck of Many Things|XDMG': [
+    'Throne|Deck of Many Things|XDMG',
+    'Void|Deck of Many Things|XDMG',
+  ],
+};
+
+function withMissingCards(raw: RawDeck): RawDeck {
+  const known = new Set(
+    (raw.cards ?? []).map((card) => (typeof card === 'string' ? card : card.uid)),
+  );
+  const missing = (MISSING_DECK_CARDS[`${raw.name}|${raw.source}`] ?? []).filter(
+    (uid) => !known.has(uid),
+  );
+  return missing.length ? { ...raw, cards: [...(raw.cards ?? []), ...missing] } : raw;
+}
+
 function buildDecks(inputDir: string): DeckEntry[] {
   const data = readDataFile<{ deck?: RawDeck[]; card?: RawCard[] }>(
     inputDir,
@@ -1284,7 +1341,7 @@ function buildDecks(inputDir: string): DeckEntry[] {
   );
   return resolveCopies(data.deck ?? [])
     .filter((raw) => keepEntry(raw))
-    .map((raw) => normalizeDeckCards(raw, cards))
+    .map((raw) => normalizeDeckCards(withMissingCards(raw), cards))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -1507,6 +1564,8 @@ function dedupeIds<T extends { id: string; source: string }>(items: T[]): T[] {
   return items;
 }
 
+const CORE_BOOKS = new Set(['XPHB', 'XDMG', 'XMM']);
+
 function finalize<
   T extends {
     id: string;
@@ -1536,7 +1595,11 @@ function finalize<
 
   for (const group of groups.values()) {
     if (group.length < 2) continue;
-    group.sort((a, b) => sourceRank(b.source) - sourceRank(a.source));
+    group.sort(
+      (a, b) =>
+        Number(CORE_BOOKS.has(b.source)) - Number(CORE_BOOKS.has(a.source)) ||
+        sourceRank(b.source) - sourceRank(a.source),
+    );
     group.forEach((item, index) => {
       if (index > 0) item.hidden = true;
       item.otherVersions = group
@@ -1582,6 +1645,7 @@ interface RawBookMeta {
 }
 
 const BOOKS_OUTPUT_DIR = 'public/data';
+const MISPLACED_AREA = /\{@book ([^|}]+)\|SCC\|14\|/g;
 
 function buildBooks(inputDir: string): void {
   const index: BookIndexEntry[] = [];
@@ -1602,7 +1666,10 @@ function buildBooks(inputDir: string): void {
     mkdirSync(join(BOOKS_OUTPUT_DIR, subDir), { recursive: true });
     writeFileSync(
       join(BOOKS_OUTPUT_DIR, subDir, `${idLower}.json`),
-      JSON.stringify({ data: data.data ?? [] }),
+      JSON.stringify({ data: data.data ?? [] }).replace(
+        MISPLACED_AREA,
+        '{@adventure area $1|SCC-ARiR|0|',
+      ),
     );
     const cover = meta.cover?.href?.path ?? meta.cover?.path;
     index.push({

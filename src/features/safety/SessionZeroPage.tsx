@@ -55,7 +55,7 @@ export function SessionZeroPage() {
           <Button onClick={copy}>
             <ClipboardCopy size={16} aria-hidden="true" /> {t('sessionZero.copy')}
           </Button>
-          <Button variant="ghost" onClick={() => void reset()}>
+          <Button onClick={() => void reset()}>
             <RotateCcw size={16} aria-hidden="true" /> {t('sessionZero.reset')}
           </Button>
         </div>
@@ -68,7 +68,7 @@ export function SessionZeroPage() {
           {message.text}
         </p>
       )}
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+      <div className="grid items-start gap-6 grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
         <AnswersPanel />
         <div className="flex min-w-0 flex-col gap-6">
           <GroupPanel />

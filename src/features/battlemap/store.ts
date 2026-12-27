@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { followStoredChanges, fumbleStorage } from '@/features/storage/safeStorage';
+import { mergeStored, protectedStorage } from '@/features/storage/keptData';
+import { followStoredChanges } from '@/features/storage/safeStorage';
 import type { Combatant } from '@/features/initiative/model';
 import {
   BATTLE_MAP_KEY,
@@ -10,14 +11,17 @@ import {
   MAX_TOKENS,
   MIN_GRID,
   TOKEN_NAME_LIMIT,
+  TOKEN_SPREAD,
   clampToken,
   decodeRanges,
   defaultBattleMap,
   encodeRanges,
+  fitToImage,
   freeSpot,
   isBattleMapData,
   type BattleMapData,
   type GridKind,
+  type ImageArea,
   type MapToken,
 } from './model';
 
@@ -28,6 +32,7 @@ interface BattleMapState extends BattleMapData {
   setGrid: (columns: number, rows: number, cellFeet: number) => void;
   setGridKind: (grid: GridKind) => void;
   setImage: (image: string) => void;
+  fitImage: (aspect: number, across: number, before: ImageArea) => void;
   setFog: (fog: boolean) => void;
   reveal: (cells: readonly number[], shown: boolean) => void;
   revealAll: () => void;
@@ -74,6 +79,8 @@ export const useBattleMapStore = create<BattleMapState>()(
         });
       },
       setImage: (image) => set({ image }),
+      fitImage: (aspect, across, before) =>
+        set(fitToImage(get(), aspect, across, before)),
       setFog: (fog) => set({ fog }),
       reveal: (cells, shown) => {
         const current = decodeRanges(get().revealed);
@@ -134,6 +141,7 @@ export const useBattleMapStore = create<BattleMapState>()(
             state.rows,
             !row.isPlayer,
             state.grid,
+            TOKEN_SPREAD,
           );
           if (
             !state.addToken({
@@ -155,7 +163,7 @@ export const useBattleMapStore = create<BattleMapState>()(
     {
       name: BATTLE_MAP_KEY,
       version: BATTLE_MAP_VERSION,
-      storage: fumbleStorage,
+      storage: protectedStorage(BATTLE_MAP_VERSION),
       partialize: ({ grid, columns, rows, cellFeet, image, fog, revealed, tokens }) => ({
         grid,
         columns,
@@ -166,8 +174,7 @@ export const useBattleMapStore = create<BattleMapState>()(
         revealed,
         tokens,
       }),
-      merge: (persisted, current) =>
-        isBattleMapData(persisted) ? { ...current, ...persisted } : current,
+      merge: mergeStored(BATTLE_MAP_KEY, isBattleMapData),
     },
   ),
 );

@@ -1,3 +1,4 @@
+import { diceText } from '@/features/dice/diceText';
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ChevronDown, ChevronUp, X } from 'lucide-react';
@@ -5,10 +6,10 @@ import { useT } from '@/i18n/useT';
 import { stripLocale } from '@/i18n/pathUtils';
 import { Button, IconButton } from '@/features/ui/primitives';
 import { useRollStore } from './rollStore';
-import { RollResult } from './RollResult';
+import { RollResult, RollSummary } from './RollResult';
 
 export function RollResultDock() {
-  const { t } = useT();
+  const { t, locale } = useT();
   const { pathname } = useLocation();
   const latest = useRollStore((state) => state.log[0]);
   const open = useRollStore((state) => state.dockOpen);
@@ -50,7 +51,7 @@ export function RollResultDock() {
         </div>
         <p role="status" aria-atomic="true" className="sr-only">
           {t('dice.announcedResult', {
-            expression: latest.outcome.expression,
+            expression: diceText(latest.outcome.expression, locale),
             total: latest.outcome.total,
           })}
         </p>
@@ -73,8 +74,11 @@ export function RollResultDock() {
             <div>
               <p className="break-words text-sm text-ink-300 [overflow-wrap:anywhere]">
                 {latest.label ? latest.label + ': ' : ''}
-                {latest.outcome.expression}
+                {diceText(latest.outcome.expression, locale)}
               </p>
+              <div className="mt-1 space-y-1">
+                <RollSummary outcome={latest.outcome} />
+              </div>
               <div className="mt-2 flex items-center justify-between gap-2">
                 <strong className="text-3xl text-ink-50 tabular-nums">
                   {latest.outcome.total}

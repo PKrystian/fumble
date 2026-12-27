@@ -37,3 +37,17 @@ export async function loadMapImage(file: File): Promise<string> {
   await storeImage(image);
   return image;
 }
+
+export function imageAspect(source: string): Promise<number> {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () =>
+      resolve(
+        image.naturalWidth && image.naturalHeight
+          ? image.naturalWidth / image.naturalHeight
+          : 1,
+      );
+    image.onerror = () => reject(new Error('read'));
+    image.src = source;
+  });
+}

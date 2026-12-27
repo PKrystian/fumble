@@ -47,7 +47,7 @@ export function UsesTracker({
             disabled={remaining === 0}
             onClick={() => onUsed(spent + 1)}
           >
-            <Minus size={14} aria-hidden="true" />
+            <Minus size={16} aria-hidden="true" />
           </IconButton>
           <IconButton
             size="sm"
@@ -55,7 +55,7 @@ export function UsesTracker({
             disabled={spent === 0}
             onClick={() => onUsed(spent - 1)}
           >
-            <Plus size={14} aria-hidden="true" />
+            <Plus size={16} aria-hidden="true" />
           </IconButton>
         </>
       )}

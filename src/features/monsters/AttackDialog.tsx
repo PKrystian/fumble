@@ -2,6 +2,7 @@ import { useId, useState, type FormEvent } from 'react';
 import { NumberField } from '@/features/character/fields';
 import { FormDialog } from '@/features/ui/FormDialog';
 import { Button, Select, TextInput } from '@/features/ui/primitives';
+import { diceText } from '@/features/dice/diceText';
 import { useT } from '@/i18n/useT';
 import {
   type AttackInput,
@@ -21,7 +22,7 @@ export function AttackDialog({
   onAdd: (name: string, text: string) => void;
   onClose: () => void;
 }) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const formId = useId();
   const nameId = useId();
   const kindId = useId();
@@ -60,6 +61,7 @@ export function AttackDialog({
 
   return (
     <FormDialog
+      draft={input}
       title={t('monsterBuilder.attack.title')}
       onClose={onClose}
       actions={
@@ -84,7 +86,7 @@ export function AttackDialog({
             onChange={(event) => set({ name: event.target.value })}
           />
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 grid-cols-1 sm:grid-cols-2">
           <div className="flex flex-col gap-1 text-sm">
             <label htmlFor={kindId} className="field-label">
               {t('monsterBuilder.attack.kind')}
@@ -149,7 +151,7 @@ export function AttackDialog({
             >
               {DICE.map((die) => (
                 <option key={die} value={die}>
-                  d{die}
+                  {diceText(`d${die}`, locale)}
                 </option>
               ))}
             </Select>
@@ -165,14 +167,18 @@ export function AttackDialog({
             >
               {DAMAGE_TYPES.map((type) => (
                 <option key={type} value={type}>
-                  {t(`monsterBuilder.damageTypes.${type}`)}
+                  {t(`dice.damageTypes.${type}`)}
                 </option>
               ))}
             </Select>
           </div>
         </div>
         <p role="status" className="text-sm text-ink-300">
-          {t('monsterBuilder.attack.preview', { bonus: signed(bonus), average, dice })}
+          {t('monsterBuilder.attack.preview', {
+            bonus: signed(bonus),
+            average,
+            dice: diceText(dice, locale),
+          })}
         </p>
       </form>
     </FormDialog>

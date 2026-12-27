@@ -1,10 +1,7 @@
 import type { ClassFeature, ClassSubclass } from '@/data/compendium/types';
 import { collectGrantedSpellSlugs } from '@/features/character/compendiumSync';
-import {
-  fumbleHomebrewDefinitions,
-  fumbleHomebrewItems,
-  type FumbleHomebrewItem,
-} from '@/features/homebrew/fumbleHomebrew';
+import { fumbleHomebrewItems } from '@/features/homebrew/fumbleContent';
+import { type FumbleHomebrewItem } from '@/features/homebrew/fumbleIndex';
 import type { Locale } from '@/i18n/locales';
 import { classFilterLabel } from './classNames';
 import { rememberSubclassLabel } from './subclassLabels';
@@ -25,11 +22,11 @@ export function fumbleSubclassSpells(locale: Locale): Map<string, SubclassSpellT
   const cached = fumbleTags.get(locale);
   if (cached) return cached;
   const tags = collectSubclassSpells(
-    fumbleHomebrewDefinitions,
+    fumbleHomebrewItems('en'),
     fumbleHomebrewItems(locale),
     locale,
   );
-  fumbleTags.set(locale, tags);
+  if (fumbleHomebrewItems('en').length) fumbleTags.set(locale, tags);
   return tags;
 }
 

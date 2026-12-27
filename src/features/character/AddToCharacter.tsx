@@ -19,11 +19,13 @@ import { NumberField } from './fields';
 import {
   boonRow,
   featRow,
+  isVariantRow,
   itemRow,
   ownedEntry,
   spellRow,
   type CompendiumKind,
 } from './compendiumRows';
+import { addedItem } from './situations';
 import { useCharacterList, useCharacterStore } from './store';
 
 type Entry = SpellEntry | ItemEntry | FeatEntry | BoonEntry | CharOptionEntry;
@@ -53,7 +55,9 @@ function addPatch(
     return { features: [...character.features, featRow(entry as FeatEntry, source)] };
   if (kind === 'boons' || kind === 'charoptions')
     return { features: [...character.features, boonRow(kind, entry, source)] };
-  const existing = character.inventory.find((item) => item.itemId === entry.id);
+  const existing = character.inventory.find(
+    (item) => item.itemId === entry.id && !isVariantRow(item, entry as ItemEntry),
+  );
   return {
     inventory: existing
       ? character.inventory.map((item) =>
@@ -66,7 +70,10 @@ function addPatch(
         )
       : [
           ...character.inventory,
-          itemRow(entry as ItemEntry, quantity, character.weaponProficiencies),
+          addedItem(
+            character,
+            itemRow(entry as ItemEntry, quantity, character.weaponProficiencies),
+          ),
         ],
   };
 }
@@ -217,14 +224,12 @@ export function AddToCharacter({ kind, entry }: { kind: CompendiumKind; entry: E
 
   if (status === 'unreadable' || characters.length === 0) return null;
   return (
-    <div className="flex flex-col gap-2">
-      <div>
-        <Button onClick={() => setOpen(true)}>
-          <UserPlus size={16} aria-hidden="true" />
-          {t('character.add.open')}
-        </Button>
-      </div>
-      <div role="status" className="min-h-0 text-sm">
+    <>
+      <Button size="sm" onClick={() => setOpen(true)}>
+        <UserPlus size={16} aria-hidden="true" />
+        {t('character.add.open')}
+      </Button>
+      <div role="status" className="order-last basis-full text-sm empty:hidden">
         {added && (
           <span className={added.error ? 'text-ember-300' : 'text-ink-300'}>
             {added.text}{' '}
@@ -267,6 +272,6 @@ export function AddToCharacter({ kind, entry }: { kind: CompendiumKind; entry: E
           onClose={() => setOpen(false)}
         />
       )}
-    </div>
+    </>
   );
 }

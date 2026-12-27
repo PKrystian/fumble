@@ -3,7 +3,7 @@
     "category": "builder",
     "sourceRepo": "https://github.com/5etools-mirror-3/5etools-src",
     "sourceCommit": "ebd1827660ee61d1a59227d5979a137494dce1c8",
-    "generatedAt": "2026-12-21T18:15:14.701Z"
+    "generatedAt": "2026-12-22T16:59:19.248Z"
   },
   "classes": {
     "artificer": {
@@ -101,7 +101,27 @@
           "items": [],
           "gp": 150
         }
-      ]
+      ],
+      "tools": {
+        "count": 1,
+        "kinds": [
+          "toolArtisan"
+        ]
+      },
+      "multiclass": {
+        "skills": {
+          "count": 1,
+          "from": [
+            "arcana",
+            "history",
+            "investigation",
+            "medicine",
+            "nature",
+            "perception",
+            "sleight-of-hand"
+          ]
+        }
+      }
     },
     "barbarian": {
       "skills": {
@@ -230,7 +250,44 @@
           "items": [],
           "gp": 90
         }
-      ]
+      ],
+      "tools": {
+        "count": 3,
+        "kinds": [
+          "instrumentMusical"
+        ]
+      },
+      "multiclass": {
+        "skills": {
+          "count": 1,
+          "from": [
+            "athletics",
+            "acrobatics",
+            "sleight-of-hand",
+            "stealth",
+            "arcana",
+            "history",
+            "investigation",
+            "nature",
+            "religion",
+            "animal-handling",
+            "insight",
+            "medicine",
+            "perception",
+            "survival",
+            "deception",
+            "intimidation",
+            "performance",
+            "persuasion"
+          ]
+        },
+        "tools": {
+          "count": 1,
+          "kinds": [
+            "instrumentMusical"
+          ]
+        }
+      }
     },
     "cleric": {
       "skills": {
@@ -319,7 +376,7 @@
               "quantity": 1
             }
           ],
-          "gp": 70
+          "gp": 7
         },
         {
           "key": "B",
@@ -560,6 +617,12 @@
               "quantity": 5
             },
             {
+              "id": null,
+              "name": "",
+              "quantity": 1,
+              "classTool": true
+            },
+            {
               "id": "explorer-s-pack",
               "name": "Explorer's Pack",
               "quantity": 1
@@ -572,7 +635,14 @@
           "items": [],
           "gp": 50
         }
-      ]
+      ],
+      "tools": {
+        "count": 1,
+        "kinds": [
+          "toolArtisan",
+          "instrumentMusical"
+        ]
+      }
     },
     "paladin": {
       "skills": {
@@ -745,7 +815,22 @@
           "items": [],
           "gp": 150
         }
-      ]
+      ],
+      "multiclass": {
+        "skills": {
+          "count": 1,
+          "from": [
+            "animal-handling",
+            "athletics",
+            "insight",
+            "investigation",
+            "nature",
+            "perception",
+            "stealth",
+            "survival"
+          ]
+        }
+      }
     },
     "rogue": {
       "skills": {
@@ -818,7 +903,24 @@
           "items": [],
           "gp": 100
         }
-      ]
+      ],
+      "multiclass": {
+        "skills": {
+          "count": 1,
+          "from": [
+            "acrobatics",
+            "athletics",
+            "deception",
+            "insight",
+            "intimidation",
+            "investigation",
+            "perception",
+            "persuasion",
+            "sleight-of-hand",
+            "stealth"
+          ]
+        }
+      }
     },
     "sorcerer": {
       "skills": {
@@ -1091,6 +1193,11 @@
               "quantity": 1
             },
             {
+              "id": "spellbook",
+              "name": "Spellbook",
+              "quantity": 1
+            },
+            {
               "id": "scholar-s-pack",
               "name": "Scholar's Pack",
               "quantity": 1
@@ -1332,8 +1439,9 @@
             },
             {
               "id": null,
-              "name": "Gaming Set (same as chosen proficiency)",
-              "quantity": 1
+              "name": "Gaming Set",
+              "quantity": 1,
+              "choice": "setGaming"
             },
             {
               "id": "fine-clothes",
@@ -2190,7 +2298,7 @@
           "items": [
             {
               "id": null,
-              "name": "Gaming Set (same as above)",
+              "name": "Gaming Set",
               "quantity": 1,
               "choice": "setGaming"
             },
@@ -2434,7 +2542,8 @@
             {
               "id": null,
               "name": "Gaming Set",
-              "quantity": 1
+              "quantity": 1,
+              "choice": "setGaming"
             },
             {
               "id": "fine-clothes",
@@ -2824,7 +2933,8 @@
             {
               "id": null,
               "name": "Gaming Set",
-              "quantity": 1
+              "quantity": 1,
+              "choice": "setGaming"
             },
             {
               "id": "climber-s-kit",
@@ -3359,7 +3469,7 @@
           "items": [
             {
               "id": null,
-              "name": "Artisan's Tools (same as above)",
+              "name": "Artisan's Tools",
               "quantity": 1,
               "choice": "toolArtisan"
             },
@@ -4171,8 +4281,9 @@
           "items": [
             {
               "id": null,
-              "name": "Gaming Set (same as above)",
-              "quantity": 1
+              "name": "Gaming Set",
+              "quantity": 1,
+              "choice": "setGaming"
             },
             {
               "id": null,
@@ -4224,7 +4335,7 @@
             },
             {
               "id": null,
-              "name": "Gaming Set (same as above)",
+              "name": "Gaming Set",
               "quantity": 1,
               "choice": "setGaming"
             },
@@ -4617,15 +4728,36 @@
       "lineages": [
         {
           "name": "Necrotic Shroud",
-          "spells": []
+          "spells": [
+            "light"
+          ],
+          "ability": [
+            "int",
+            "wis",
+            "cha"
+          ]
         },
         {
           "name": "Radiant Consumption",
-          "spells": []
+          "spells": [
+            "light"
+          ],
+          "ability": [
+            "int",
+            "wis",
+            "cha"
+          ]
         },
         {
           "name": "Radiant Soul",
-          "spells": []
+          "spells": [
+            "light"
+          ],
+          "ability": [
+            "int",
+            "wis",
+            "cha"
+          ]
         }
       ],
       "spells": []
@@ -4702,6 +4834,23 @@
       ]
     },
     "centaur-ggr": {
+      "skills": {
+        "count": 1,
+        "from": [
+          "animal-handling",
+          "medicine",
+          "nature",
+          "survival"
+        ]
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "sylvan"
+      ]
+    },
+    "centaur-mot": {
       "skills": {
         "count": 1,
         "from": [
@@ -4873,23 +5022,23 @@
       "originFeat": false,
       "lineages": [
         {
-          "name": "Black / acid",
+          "name": "Black / Acid",
           "spells": []
         },
         {
-          "name": "Blue / lightning",
+          "name": "Blue / Lightning",
           "spells": []
         },
         {
-          "name": "Green / poison",
+          "name": "Green / Poison",
           "spells": []
         },
         {
-          "name": "Red / fire",
+          "name": "Red / Fire",
           "spells": []
         },
         {
-          "name": "White / cold",
+          "name": "White / Cold",
           "spells": []
         }
       ],
@@ -4900,23 +5049,23 @@
       "originFeat": false,
       "lineages": [
         {
-          "name": "Amethyst / force",
+          "name": "Amethyst / Force",
           "spells": []
         },
         {
-          "name": "Crystal / radiant",
+          "name": "Crystal / Radiant",
           "spells": []
         },
         {
-          "name": "Emerald / psychic",
+          "name": "Emerald / Psychic",
           "spells": []
         },
         {
-          "name": "Sapphire / thunder",
+          "name": "Sapphire / Thunder",
           "spells": []
         },
         {
-          "name": "Topaz / necrotic",
+          "name": "Topaz / Necrotic",
           "spells": []
         }
       ],
@@ -4927,23 +5076,23 @@
       "originFeat": false,
       "lineages": [
         {
-          "name": "Brass / fire",
+          "name": "Brass / Fire",
           "spells": []
         },
         {
-          "name": "Bronze / lightning",
+          "name": "Bronze / Lightning",
           "spells": []
         },
         {
-          "name": "Copper / acid",
+          "name": "Copper / Acid",
           "spells": []
         },
         {
-          "name": "Gold / fire",
+          "name": "Gold / Fire",
           "spells": []
         },
         {
-          "name": "Silver / cold",
+          "name": "Silver / Cold",
           "spells": []
         }
       ],
@@ -4994,7 +5143,14 @@
       "tool": "toolArtisan"
     },
     "elf": {
-      "skills": null,
+      "skills": {
+        "count": 1,
+        "from": [
+          "insight",
+          "perception",
+          "survival"
+        ]
+      },
       "originFeat": false,
       "lineages": [
         {
@@ -5117,7 +5273,8 @@
             "int",
             "wis",
             "cha"
-          ]
+          ],
+          "speed": 35
         }
       ],
       "spells": []
@@ -5152,11 +5309,41 @@
       "lineages": [
         {
           "name": "Lorwyn",
-          "spells": []
+          "spells": [
+            "druidcraft"
+          ],
+          "levelSpells": {
+            "3": [
+              "faerie-fire"
+            ],
+            "5": [
+              "enlarge-reduce"
+            ]
+          },
+          "ability": [
+            "int",
+            "wis",
+            "cha"
+          ]
         },
         {
           "name": "Shadowmoor",
-          "spells": []
+          "spells": [
+            "druidcraft"
+          ],
+          "levelSpells": {
+            "3": [
+              "faerie-fire"
+            ],
+            "5": [
+              "enlarge-reduce"
+            ]
+          },
+          "ability": [
+            "int",
+            "wis",
+            "cha"
+          ]
         }
       ],
       "spells": []
@@ -5389,6 +5576,24 @@
         "goblin"
       ]
     },
+    "goblin-erlw": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "goblin"
+      ]
+    },
+    "goblin-ggr": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "goblin"
+      ]
+    },
     "goblin-psz": {
       "skills": null,
       "originFeat": false,
@@ -5399,6 +5604,15 @@
       ]
     },
     "goblin-vgm": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "goblin"
+      ]
+    },
+    "goblin-dankwood": {
       "skills": null,
       "originFeat": false,
       "lineages": [],
@@ -5518,6 +5732,15 @@
       ]
     },
     "hobgoblin-dmg": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "languages": [
+        "goblin"
+      ]
+    },
+    "hobgoblin-erlw": {
       "skills": null,
       "originFeat": false,
       "lineages": [],
@@ -5817,6 +6040,18 @@
       "lineages": [],
       "spells": []
     },
+    "minotaur-mot": {
+      "skills": {
+        "count": 1,
+        "from": [
+          "intimidation",
+          "persuasion"
+        ]
+      },
+      "originFeat": false,
+      "lineages": [],
+      "spells": []
+    },
     "naga": {
       "skills": null,
       "originFeat": false,
@@ -5849,7 +6084,10 @@
       },
       "originFeat": false,
       "lineages": [],
-      "spells": []
+      "spells": [],
+      "languages": [
+        "orc"
+      ]
     },
     "orc-erlw": {
       "skills": {
@@ -6129,6 +6367,28 @@
       "spells": [],
       "languages": [
         "aquan"
+      ]
+    },
+    "triton-mot": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "fog-cloud"
+      ],
+      "levelSpells": {
+        "3": [
+          "gust-of-wind"
+        ],
+        "5": [
+          "wall-of-water"
+        ]
+      },
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "primordial"
       ]
     },
     "triton": {
@@ -7882,6 +8142,9 @@
       "levelSpells": {
         "3": [
           "searing-smite"
+        ],
+        "5": [
+          "branding-smite"
         ]
       },
       "ability": [
@@ -9232,12 +9495,1265 @@
       "max": 20
     }
   },
+  "prerequisites": {
+    "ability-score-improvement": [
+      {
+        "level": 4
+      }
+    ],
+    "actor": [
+      {
+        "level": 4,
+        "ability": [
+          {
+            "cha": 13
+          }
+        ]
+      }
+    ],
+    "adept-of-the-black-robes": [
+      {
+        "level": 4,
+        "feats": [
+          "initiate-of-high-sorcery"
+        ]
+      }
+    ],
+    "adept-of-the-red-robes": [
+      {
+        "level": 4,
+        "feats": [
+          "initiate-of-high-sorcery"
+        ]
+      }
+    ],
+    "adept-of-the-white-robes": [
+      {
+        "level": 4,
+        "feats": [
+          "initiate-of-high-sorcery"
+        ]
+      }
+    ],
+    "agent-of-order": [
+      {
+        "level": 4,
+        "feats": [
+          "scion-of-the-outer-planes"
+        ]
+      }
+    ],
+    "athlete": [
+      {
+        "level": 4,
+        "ability": [
+          {
+            "str": 13
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "ability": [
+          {
+            "dex": 13
+          }
+        ]
+      }
+    ],
+    "baleful-scion": [
+      {
+        "level": 4,
+        "feats": [
+          "scion-of-the-outer-planes"
+        ]
+      }
+    ],
+    "blessed-warrior": [
+      {
+        "other": true
+      }
+    ],
+    "bloodlust": [
+      {
+        "level": 4
+      }
+    ],
+    "bomber": [
+      {
+        "level": 4
+      }
+    ],
+    "boon-of-blazing-dawn": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-bloodshed": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-bountiful-health": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-combat-prowess": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-communication": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-desperate-resilience": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-dimensional-travel": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-energy-resistance": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-exquisite-radiance": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-fate": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-fluid-forms": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-fortitude": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-fortune-s-favor": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-irresistible-offense": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-looming-shadows": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-misty-escape": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-poison-mastery": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-recovery": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-revelry": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-siberys": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-skill": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-speed": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-spell-recall": [
+      {
+        "level": 19,
+        "spellcasting": true
+      }
+    ],
+    "boon-of-terror": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-the-bright-sun": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-the-furious-storm": [
+      {
+        "level": 19,
+        "spellcasting": true
+      }
+    ],
+    "boon-of-the-night-spirit": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-the-soul-drinker": [
+      {
+        "level": 19
+      }
+    ],
+    "boon-of-truesight": [
+      {
+        "level": 19
+      }
+    ],
+    "bountiful-luck": [
+      {
+        "other": true
+      }
+    ],
+    "cartomancer": [
+      {
+        "level": 4,
+        "spellcasting": true
+      }
+    ],
+    "charger": [
+      {
+        "level": 4,
+        "ability": [
+          {
+            "str": 13
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "ability": [
+          {
+            "dex": 13
+          }
+        ]
+      }
+    ],
+    "chef": [
+      {
+        "level": 4
+      }
+    ],
+    "cloying-mists": [
+      {
+        "level": 4
+      }
+    ],
+    "cohort-of-chaos": [
+      {
+        "level": 4,
+        "feats": [
+          "scion-of-the-outer-planes"
+        ]
+      }
+    ],
+    "cold-caster": [
+      {
+        "level": 4
+      }
+    ],
+    "crossbow-expert": [
+      {
+        "level": 4,
+        "ability": [
+          {
+            "dex": 13
+          }
+        ]
+      }
+    ],
+    "crusher": [
+      {
+        "level": 4
+      }
+    ],
+    "defensive-duelist-phb": [
+      {
+        "ability": [
+          {
+            "dex": 13
+          }
+        ]
+      }
+    ],
+    "defensive-duelist": [
+      {
+        "level": 4,
+        "ability": [
+          {
+            "dex": 13
+          }
+        ]
+      }
+    ],
+    "delicious-pain": [
+      {
+        "level": 4
+      }
+    ],
+    "divinely-favored": [
+      {
+        "level": 4
+      }
+    ],
+    "dragon-fear": [
+      {
+        "other": true
+      }
+    ],
+    "dragon-hide": [
+      {
+        "other": true
+      }
+    ],
+    "dragonscarred": [
+      {
+        "level": 4,
+        "feats": [
+          "cult-of-the-dragon-initiate"
+        ]
+      }
+    ],
+    "drow-high-magic": [
+      {
+        "other": true
+      }
+    ],
+    "druidic-warrior": [
+      {
+        "other": true
+      }
+    ],
+    "dual-wielder": [
+      {
+        "level": 4,
+        "ability": [
+          {
+            "str": 13
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "ability": [
+          {
+            "dex": 13
+          }
+        ]
+      }
+    ],
+    "durable": [
+      {
+        "level": 4
+      }
+    ],
+    "dwarven-fortitude": [
+      {
+        "other": true
+      }
+    ],
+    "eldritch-adept": [
+      {
+        "spellcasting": true
+      }
+    ],
+    "elemental-adept-phb": [
+      {
+        "spellcasting": true
+      }
+    ],
+    "elemental-adept": [
+      {
+        "level": 4,
+        "spellcasting": true
+      }
+    ],
+    "elven-accuracy": [
+      {
+        "other": true
+      }
+    ],
+    "ember-of-the-fire-giant": [
+      {
+        "level": 4,
+        "feats": [
+          "strike-of-the-giants"
+        ]
+      }
+    ],
+    "enclave-magic": [
+      {
+        "level": 4,
+        "feats": [
+          "emerald-enclave-fledgling"
+        ]
+      }
+    ],
+    "fade-away": [
+      {
+        "other": true
+      }
+    ],
+    "fairy-trickster": [
+      {
+        "level": 4
+      }
+    ],
+    "fey-teleportation": [
+      {
+        "other": true
+      }
+    ],
+    "fey-touched-xphb": [
+      {
+        "level": 4
+      }
+    ],
+    "fighting-initiate": [
+      {
+        "weapons": [
+          "martial"
+        ]
+      }
+    ],
+    "flames-of-phlegethos": [
+      {
+        "other": true
+      }
+    ],
+    "fury-of-the-frost-giant": [
+      {
+        "level": 4,
+        "feats": [
+          "strike-of-the-giants"
+        ]
+      }
+    ],
+    "genie-magic": [
+      {
+        "level": 4
+      }
+    ],
+    "grappler-phb": [
+      {
+        "ability": [
+          {
+            "str": 13
+          }
+        ]
+      }
+    ],
+    "grappler": [
+      {
+        "level": 4,
+        "ability": [
+          {
+            "str": 13
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "ability": [
+          {
+            "dex": 13
+          }
+        ]
+      }
+    ],
+    "great-weapon-master": [
+      {
+        "level": 4,
+        "ability": [
+          {
+            "str": 13
+          }
+        ]
+      }
+    ],
+    "greater-aberrant-mark": [
+      {
+        "level": 4,
+        "feats": [
+          "aberrant-dragonmark"
+        ]
+      }
+    ],
+    "greater-mark-of-detection": [
+      {
+        "level": 4,
+        "feats": [
+          "mark-of-detection"
+        ]
+      }
+    ],
+    "greater-mark-of-finding": [
+      {
+        "level": 4,
+        "feats": [
+          "mark-of-finding"
+        ]
+      }
+    ],
+    "greater-mark-of-handling": [
+      {
+        "level": 4,
+        "feats": [
+          "mark-of-handling"
+        ]
+      }
+    ],
+    "greater-mark-of-healing": [
+      {
+        "level": 4,
+        "feats": [
+          "mark-of-healing"
+        ]
+      }
+    ],
+    "greater-mark-of-hospitality": [
+      {
+        "level": 4,
+        "feats": [
+          "mark-of-hospitality"
+        ]
+      }
+    ],
+    "greater-mark-of-making": [
+      {
+        "level": 4,
+        "feats": [
+          "mark-of-making"
+        ]
+      }
+    ],
+    "greater-mark-of-passage": [
+      {
+        "level": 4,
+        "feats": [
+          "mark-of-passage"
+        ]
+      }
+    ],
+    "greater-mark-of-scribing": [
+      {
+        "level": 4,
+        "feats": [
+          "mark-of-scribing"
+        ]
+      }
+    ],
+    "greater-mark-of-sentinel": [
+      {
+        "level": 4,
+        "feats": [
+          "mark-of-sentinel"
+        ]
+      }
+    ],
+    "greater-mark-of-shadow": [
+      {
+        "level": 4,
+        "feats": [
+          "mark-of-shadow"
+        ]
+      }
+    ],
+    "greater-mark-of-storm": [
+      {
+        "level": 4,
+        "feats": [
+          "mark-of-storm"
+        ]
+      }
+    ],
+    "greater-mark-of-warding": [
+      {
+        "level": 4,
+        "feats": [
+          "mark-of-warding"
+        ]
+      }
+    ],
+    "guile-of-the-cloud-giant": [
+      {
+        "level": 4,
+        "feats": [
+          "strike-of-the-giants"
+        ]
+      }
+    ],
+    "harper-teamwork": [
+      {
+        "level": 4,
+        "feats": [
+          "harper-agent"
+        ]
+      }
+    ],
+    "heavily-armored-phb": [
+      {
+        "armor": [
+          "medium"
+        ]
+      }
+    ],
+    "heavily-armored": [
+      {
+        "level": 4,
+        "armor": [
+          "medium"
+        ]
+      }
+    ],
+    "heavy-armor-master-phb": [
+      {
+        "armor": [
+          "heavy"
+        ]
+      }
+    ],
+    "heavy-armor-master": [
+      {
+        "level": 4,
+        "armor": [
+          "heavy"
+        ]
+      }
+    ],
+    "infernal-constitution": [
+      {
+        "other": true
+      }
+    ],
+    "initiate-of-high-sorcery": [
+      {
+        "level": 1,
+        "className": "Sorcerer"
+      },
+      {
+        "level": 1,
+        "className": "Wizard"
+      },
+      {
+        "other": true
+      }
+    ],
+    "inspiring-leader-phb": [
+      {
+        "ability": [
+          {
+            "cha": 13
+          }
+        ]
+      }
+    ],
+    "inspiring-leader": [
+      {
+        "level": 4,
+        "ability": [
+          {
+            "wis": 13
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "ability": [
+          {
+            "cha": 13
+          }
+        ]
+      }
+    ],
+    "keen-mind": [
+      {
+        "level": 4,
+        "ability": [
+          {
+            "int": 13
+          }
+        ]
+      }
+    ],
+    "keenness-of-the-stone-giant": [
+      {
+        "level": 4,
+        "feats": [
+          "strike-of-the-giants"
+        ]
+      }
+    ],
+    "knight-of-the-crown": [
+      {
+        "level": 4,
+        "feats": [
+          "squire-of-solamnia"
+        ]
+      }
+    ],
+    "knight-of-the-rose": [
+      {
+        "level": 4,
+        "feats": [
+          "squire-of-solamnia"
+        ]
+      }
+    ],
+    "knight-of-the-sword": [
+      {
+        "level": 4,
+        "feats": [
+          "squire-of-solamnia"
+        ]
+      }
+    ],
+    "light-bringer": [
+      {
+        "level": 4
+      }
+    ],
+    "lightly-armored": [
+      {
+        "level": 4
+      }
+    ],
+    "lordly-resolve": [
+      {
+        "level": 4,
+        "feats": [
+          "lords-alliance-agent"
+        ]
+      }
+    ],
+    "love-bites": [
+      {
+        "level": 4
+      }
+    ],
+    "mage-slayer": [
+      {
+        "level": 4
+      }
+    ],
+    "martial-weapon-training": [
+      {
+        "level": 4
+      }
+    ],
+    "medium-armor-master-phb": [
+      {
+        "armor": [
+          "medium"
+        ]
+      }
+    ],
+    "medium-armor-master": [
+      {
+        "level": 4,
+        "armor": [
+          "medium"
+        ]
+      }
+    ],
+    "metamagic-adept": [
+      {
+        "spellcasting": true
+      }
+    ],
+    "moderately-armored-phb": [
+      {
+        "armor": [
+          "light"
+        ]
+      }
+    ],
+    "moderately-armored": [
+      {
+        "level": 4,
+        "armor": [
+          "light"
+        ]
+      }
+    ],
+    "mounted-combatant": [
+      {
+        "level": 4
+      }
+    ],
+    "mythal-touched": [
+      {
+        "level": 4
+      }
+    ],
+    "observant": [
+      {
+        "level": 4,
+        "ability": [
+          {
+            "int": 13
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "ability": [
+          {
+            "wis": 13
+          }
+        ]
+      }
+    ],
+    "orcish-fury": [
+      {
+        "other": true
+      }
+    ],
+    "order-s-resilience": [
+      {
+        "level": 4,
+        "feats": [
+          "tyro-of-the-gauntlet"
+        ]
+      }
+    ],
+    "outlands-envoy": [
+      {
+        "level": 4,
+        "feats": [
+          "scion-of-the-outer-planes"
+        ]
+      }
+    ],
+    "piercer": [
+      {
+        "level": 4
+      }
+    ],
+    "planar-wanderer": [
+      {
+        "level": 4,
+        "feats": [
+          "scion-of-the-outer-planes"
+        ]
+      }
+    ],
+    "poisoner": [
+      {
+        "level": 4
+      }
+    ],
+    "polearm-master": [
+      {
+        "level": 4,
+        "ability": [
+          {
+            "str": 13
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "ability": [
+          {
+            "dex": 13
+          }
+        ]
+      }
+    ],
+    "potent-dragonmark": [
+      {
+        "level": 4,
+        "featCategories": [
+          "D"
+        ]
+      }
+    ],
+    "prodigy": [
+      {
+        "other": true
+      }
+    ],
+    "purple-dragon-commandant": [
+      {
+        "level": 4,
+        "feats": [
+          "purple-dragon-rook"
+        ]
+      },
+      {
+        "weapons": [
+          "martial"
+        ]
+      }
+    ],
+    "putrefy": [
+      {
+        "level": 4
+      }
+    ],
+    "quicksmithing": [
+      {
+        "ability": [
+          {
+            "int": 13
+          }
+        ]
+      }
+    ],
+    "rebuke": [
+      {
+        "level": 4
+      }
+    ],
+    "resilient": [
+      {
+        "level": 4
+      }
+    ],
+    "revenant-blade": [
+      {
+        "other": true
+      }
+    ],
+    "righteous-heritor": [
+      {
+        "level": 4,
+        "feats": [
+          "scion-of-the-outer-planes"
+        ]
+      }
+    ],
+    "ritual-caster-phb": [
+      {
+        "ability": [
+          {
+            "int": 13
+          },
+          {
+            "wis": 13
+          }
+        ]
+      }
+    ],
+    "ritual-caster": [
+      {
+        "level": 4,
+        "ability": [
+          {
+            "int": 13
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "ability": [
+          {
+            "wis": 13
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "ability": [
+          {
+            "cha": 13
+          }
+        ]
+      }
+    ],
+    "rune-shaper": [
+      {
+        "spellcasting": true
+      },
+      {
+        "other": true
+      }
+    ],
+    "second-chance": [
+      {
+        "other": true
+      }
+    ],
+    "sentinel": [
+      {
+        "level": 4,
+        "ability": [
+          {
+            "str": 13
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "ability": [
+          {
+            "dex": 13
+          }
+        ]
+      }
+    ],
+    "servo-crafting": [
+      {
+        "ability": [
+          {
+            "int": 13
+          }
+        ]
+      }
+    ],
+    "shadow-touched-xphb": [
+      {
+        "level": 4
+      }
+    ],
+    "sharpshooter": [
+      {
+        "level": 4,
+        "ability": [
+          {
+            "dex": 13
+          }
+        ]
+      }
+    ],
+    "shield-master": [
+      {
+        "level": 4,
+        "armor": [
+          "shield"
+        ]
+      }
+    ],
+    "skill-expert": [
+      {
+        "level": 4
+      }
+    ],
+    "skulker-phb": [
+      {
+        "ability": [
+          {
+            "dex": 13
+          }
+        ]
+      }
+    ],
+    "skulker": [
+      {
+        "level": 4,
+        "ability": [
+          {
+            "dex": 13
+          }
+        ]
+      }
+    ],
+    "slasher": [
+      {
+        "level": 4
+      }
+    ],
+    "soul-of-the-storm-giant": [
+      {
+        "level": 4,
+        "feats": [
+          "strike-of-the-giants"
+        ]
+      }
+    ],
+    "speedy": [
+      {
+        "level": 4,
+        "ability": [
+          {
+            "dex": 13
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "ability": [
+          {
+            "con": 13
+          }
+        ]
+      }
+    ],
+    "spell-sniper-phb": [
+      {
+        "spellcasting": true
+      }
+    ],
+    "spell-sniper": [
+      {
+        "level": 4,
+        "spellcasting": true
+      }
+    ],
+    "spellfire-adept": [
+      {
+        "level": 4,
+        "feats": [
+          "spellfire-spark"
+        ]
+      },
+      {
+        "spellcasting": true
+      }
+    ],
+    "squat-nimbleness": [
+      {
+        "other": true
+      }
+    ],
+    "squire-of-solamnia": [
+      {
+        "level": 1,
+        "className": "Fighter"
+      },
+      {
+        "level": 1,
+        "className": "Paladin"
+      },
+      {
+        "other": true
+      }
+    ],
+    "street-justice": [
+      {
+        "level": 4
+      }
+    ],
+    "strike-of-the-giants": [
+      {
+        "weapons": [
+          "martial"
+        ]
+      },
+      {
+        "other": true
+      }
+    ],
+    "strixhaven-mascot": [
+      {
+        "level": 4,
+        "feats": [
+          "strixhaven-initiate"
+        ]
+      }
+    ],
+    "svirfneblin-magic": [
+      {
+        "other": true
+      }
+    ],
+    "telekinetic": [
+      {
+        "level": 4
+      }
+    ],
+    "telepathic": [
+      {
+        "level": 4
+      }
+    ],
+    "treacherous-allure": [
+      {
+        "level": 4
+      }
+    ],
+    "vampire-touched": [
+      {
+        "level": 4
+      }
+    ],
+    "vampiric-exultation": [
+      {
+        "other": true
+      }
+    ],
+    "vigor-of-the-hill-giant": [
+      {
+        "level": 4,
+        "feats": [
+          "strike-of-the-giants"
+        ]
+      }
+    ],
+    "war-caster-phb": [
+      {
+        "spellcasting": true
+      }
+    ],
+    "war-caster": [
+      {
+        "level": 4,
+        "spellcasting": true
+      }
+    ],
+    "weapon-master": [
+      {
+        "level": 4
+      }
+    ],
+    "wood-elf-magic": [
+      {
+        "other": true
+      }
+    ],
+    "zhentarim-tactics": [
+      {
+        "level": 4,
+        "feats": [
+          "zhentarim-ruffian"
+        ]
+      }
+    ]
+  },
   "options": {
     "agonizing-blast-phb": {
       "level": 1
     },
     "agonizing-blast": {
       "level": 2
+    },
+    "ambush-tce": {
+      "level": 1
+    },
+    "ambush": {
+      "level": 1
     },
     "armor-of-shadows-phb": {
       "level": 1
@@ -9254,7 +10770,19 @@
     "aspect-of-the-moon": {
       "level": 1
     },
+    "bait-and-switch-tce": {
+      "level": 1
+    },
+    "bait-and-switch": {
+      "level": 1
+    },
+    "banishing-arrow": {
+      "level": 1
+    },
     "beast-speech": {
+      "level": 1
+    },
+    "beguiling-arrow": {
       "level": 1
     },
     "beguiling-influence": {
@@ -9269,6 +10797,15 @@
     "book-of-ancient-secrets": {
       "level": 1
     },
+    "brace": {
+      "level": 1
+    },
+    "breath-of-winter": {
+      "level": 17
+    },
+    "bursting-arrow": {
+      "level": 1
+    },
     "careful-spell-phb": {
       "level": 1
     },
@@ -9278,8 +10815,26 @@
     "chains-of-carceri": {
       "level": 15
     },
+    "clench-of-the-north-wind": {
+      "level": 6
+    },
     "cloak-of-flies": {
       "level": 5
+    },
+    "cloud-rune": {
+      "level": 1
+    },
+    "commander-s-strike-phb": {
+      "level": 1
+    },
+    "commander-s-strike": {
+      "level": 1
+    },
+    "commanding-presence-tce": {
+      "level": 1
+    },
+    "commanding-presence": {
+      "level": 1
     },
     "devil-s-sight-phb": {
       "level": 1
@@ -9293,10 +10848,22 @@
         "thirsting-blade"
       ]
     },
+    "disarming-attack-phb": {
+      "level": 1
+    },
+    "disarming-attack": {
+      "level": 1
+    },
     "distant-spell-phb": {
       "level": 1
     },
     "distant-spell": {
+      "level": 1
+    },
+    "distracting-strike-phb": {
+      "level": 1
+    },
+    "distracting-strike": {
       "level": 1
     },
     "dreadful-word": {
@@ -9326,10 +10893,25 @@
     "eldritch-spear": {
       "level": 2
     },
+    "elemental-attunement": {
+      "level": 1
+    },
     "empowered-spell-phb": {
       "level": 1
     },
     "empowered-spell": {
+      "level": 1
+    },
+    "enfeebling-arrow": {
+      "level": 1
+    },
+    "eternal-mountain-defense": {
+      "level": 17
+    },
+    "evasive-footwork-phb": {
+      "level": 1
+    },
+    "evasive-footwork": {
       "level": 1
     },
     "extended-spell-phb": {
@@ -9341,14 +10923,35 @@
     "eyes-of-the-rune-keeper": {
       "level": 1
     },
+    "fangs-of-the-fire-snake": {
+      "level": 1
+    },
     "far-scribe": {
       "level": 5
+    },
+    "feinting-attack-phb": {
+      "level": 1
+    },
+    "feinting-attack": {
+      "level": 1
     },
     "fiendish-vigor-phb": {
       "level": 1
     },
     "fiendish-vigor": {
       "level": 2
+    },
+    "fire-rune": {
+      "level": 1
+    },
+    "fist-of-four-thunders": {
+      "level": 1
+    },
+    "flames-of-the-phoenix": {
+      "level": 11
+    },
+    "frost-rune": {
+      "level": 1
     },
     "gaze-of-two-minds-phb": {
       "level": 1
@@ -9377,7 +10980,22 @@
         "pact-of-the-tome"
       ]
     },
+    "goading-attack-phb": {
+      "level": 1
+    },
+    "goading-attack": {
+      "level": 1
+    },
+    "gong-of-the-summit": {
+      "level": 6
+    },
+    "grappling-strike": {
+      "level": 1
+    },
     "grasp-of-hadar": {
+      "level": 1
+    },
+    "grasping-arrow": {
       "level": 1
     },
     "heightened-spell-phb": {
@@ -9385,6 +11003,9 @@
     },
     "heightened-spell": {
       "level": 1
+    },
+    "hill-rune": {
+      "level": 7
     },
     "improved-pact-weapon": {
       "level": 1
@@ -9413,8 +11034,20 @@
         "pact-of-the-blade"
       ]
     },
+    "lunging-attack-phb": {
+      "level": 1
+    },
+    "lunging-attack": {
+      "level": 1
+    },
     "maddening-hex": {
       "level": 5
+    },
+    "maneuvering-attack-phb": {
+      "level": 1
+    },
+    "maneuvering-attack": {
+      "level": 1
     },
     "mask-of-many-faces-phb": {
       "level": 1
@@ -9428,11 +11061,20 @@
     "master-of-myriad-forms": {
       "level": 5
     },
+    "menacing-attack-phb": {
+      "level": 1
+    },
+    "menacing-attack": {
+      "level": 1
+    },
     "minions-of-chaos": {
       "level": 9
     },
     "mire-the-mind": {
       "level": 5
+    },
+    "mist-stance": {
+      "level": 11
     },
     "misty-visions-phb": {
       "level": 1
@@ -9461,13 +11103,43 @@
     "pact-of-the-tome": {
       "level": 1
     },
+    "parry-phb": {
+      "level": 1
+    },
+    "parry": {
+      "level": 1
+    },
+    "piercing-arrow": {
+      "level": 1
+    },
+    "precision-attack-phb": {
+      "level": 1
+    },
+    "precision-attack": {
+      "level": 1
+    },
     "protection-of-the-talisman": {
       "level": 7
+    },
+    "pushing-attack-phb": {
+      "level": 1
+    },
+    "pushing-attack": {
+      "level": 1
+    },
+    "quick-toss": {
+      "level": 1
     },
     "quickened-spell-phb": {
       "level": 1
     },
     "quickened-spell": {
+      "level": 1
+    },
+    "rally-phb": {
+      "level": 1
+    },
+    "rally": {
       "level": 1
     },
     "rebuke-of-the-talisman": {
@@ -9482,13 +11154,37 @@
     "repelling-blast": {
       "level": 2
     },
+    "ride-the-wind": {
+      "level": 11
+    },
+    "riposte-phb": {
+      "level": 1
+    },
+    "riposte": {
+      "level": 1
+    },
+    "river-of-hungry-flame": {
+      "level": 17
+    },
+    "rush-of-the-gale-spirits": {
+      "level": 1
+    },
     "sculptor-of-flesh": {
       "level": 7
+    },
+    "seeking-arrow": {
+      "level": 1
     },
     "seeking-spell-tce": {
       "level": 1
     },
     "seeking-spell": {
+      "level": 1
+    },
+    "shadow-arrow": {
+      "level": 1
+    },
+    "shape-the-flowing-river": {
       "level": 1
     },
     "shroud-of-shadow": {
@@ -9497,10 +11193,31 @@
     "sign-of-ill-omen": {
       "level": 5
     },
+    "stone-rune": {
+      "level": 1
+    },
+    "storm-rune": {
+      "level": 7
+    },
     "subtle-spell-phb": {
       "level": 1
     },
     "subtle-spell": {
+      "level": 1
+    },
+    "sweeping-attack-phb": {
+      "level": 1
+    },
+    "sweeping-attack": {
+      "level": 1
+    },
+    "sweeping-cinder-strike": {
+      "level": 1
+    },
+    "tactical-assessment-tce": {
+      "level": 1
+    },
+    "tactical-assessment": {
       "level": 1
     },
     "thief-of-five-fates": {
@@ -9527,10 +11244,19 @@
     "trickster-s-escape": {
       "level": 7
     },
+    "trip-attack-phb": {
+      "level": 1
+    },
+    "trip-attack": {
+      "level": 1
+    },
     "twinned-spell-phb": {
       "level": 1
     },
     "twinned-spell": {
+      "level": 1
+    },
+    "unbroken-air": {
       "level": 1
     },
     "undying-servitude": {
@@ -9545,6 +11271,12 @@
     "voice-of-the-chain-master": {
       "level": 1
     },
+    "water-whip": {
+      "level": 1
+    },
+    "wave-of-rolling-earth": {
+      "level": 17
+    },
     "whispers-of-the-grave-phb": {
       "level": 9
     },
@@ -9556,6 +11288,2766 @@
     },
     "witch-sight": {
       "level": 15
+    }
+  },
+  "gains": {
+    "aberrant-anatomy": {
+      "steps": [
+        {
+          "skills": [
+            "perception"
+          ],
+          "expertise": [
+            "perception"
+          ]
+        }
+      ]
+    },
+    "aberrant-dragonmark": {
+      "steps": [
+        {
+          "spellChoices": [
+            {
+              "count": 1,
+              "levels": [
+                0
+              ],
+              "lists": [
+                "Sorcerer"
+              ]
+            },
+            {
+              "count": 1,
+              "levels": [
+                1
+              ],
+              "lists": [
+                "Sorcerer"
+              ]
+            }
+          ]
+        }
+      ],
+      "casting": [
+        "con"
+      ]
+    },
+    "aberrant-dragonmark-erlw": {
+      "steps": [
+        {
+          "spellChoices": [
+            {
+              "count": 1,
+              "levels": [
+                0
+              ],
+              "lists": [
+                "Sorcerer"
+              ]
+            },
+            {
+              "count": 1,
+              "levels": [
+                1
+              ],
+              "lists": [
+                "Sorcerer"
+              ]
+            }
+          ]
+        }
+      ],
+      "casting": [
+        "con"
+      ]
+    },
+    "adept-of-the-black-robes": {
+      "steps": [
+        {
+          "spellChoices": [
+            {
+              "count": 1,
+              "levels": [
+                2
+              ],
+              "schools": [
+                "Enchantment",
+                "Necromancy"
+              ]
+            }
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "adept-of-the-red-robes": {
+      "steps": [
+        {
+          "spellChoices": [
+            {
+              "count": 1,
+              "levels": [
+                2
+              ],
+              "schools": [
+                "Illusion",
+                "Transmutation"
+              ]
+            }
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "adept-of-the-white-robes": {
+      "steps": [
+        {
+          "spellChoices": [
+            {
+              "count": 1,
+              "levels": [
+                2
+              ],
+              "schools": [
+                "Abjuration",
+                "Divination"
+              ]
+            }
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "artificer-initiate": {
+      "steps": [
+        {
+          "training": [
+            {
+              "count": 1,
+              "tools": [
+                "toolArtisan"
+              ]
+            }
+          ]
+        },
+        {
+          "spellChoices": [
+            {
+              "count": 1,
+              "levels": [
+                0
+              ],
+              "lists": [
+                "Artificer"
+              ]
+            },
+            {
+              "count": 1,
+              "levels": [
+                1
+              ],
+              "lists": [
+                "Artificer"
+              ]
+            }
+          ]
+        }
+      ],
+      "casting": [
+        "int"
+      ]
+    },
+    "blessed-warrior": {
+      "steps": [
+        {
+          "spellChoices": [
+            {
+              "count": 2,
+              "levels": [
+                0
+              ],
+              "lists": [
+                "Cleric"
+              ]
+            }
+          ]
+        }
+      ],
+      "casting": [
+        "cha"
+      ]
+    },
+    "boon-of-misty-escape": {
+      "steps": [
+        {
+          "spells": [
+            "gaseous-form"
+          ]
+        }
+      ]
+    },
+    "boon-of-revelry": {
+      "steps": [
+        {
+          "spells": [
+            "otto-s-irresistible-dance"
+          ]
+        }
+      ]
+    },
+    "boon-of-siberys": {
+      "variants": [
+        {
+          "name": "Mark of Handling",
+          "steps": [
+            {
+              "spells": [
+                "animal-shapes"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mark of Storm",
+          "steps": [
+            {
+              "spells": [
+                "control-weather"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mark of Making",
+          "steps": [
+            {
+              "spells": [
+                "demiplane"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mark of Hospitality",
+          "steps": [
+            {
+              "spells": [
+                "heroes-feast"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mark of Warding",
+          "steps": [
+            {
+              "spells": [
+                "maze"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mark of Sentinel",
+          "steps": [
+            {
+              "spells": [
+                "mind-blank"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mark of Passage",
+          "steps": [
+            {
+              "spells": [
+                "plane-shift"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mark of Shadow",
+          "steps": [
+            {
+              "spells": [
+                "project-image"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mark of Healing",
+          "steps": [
+            {
+              "spells": [
+                "regenerate"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mark of Scribing",
+          "steps": [
+            {
+              "spells": [
+                "symbol"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mark of Finding",
+          "steps": [
+            {
+              "spells": [
+                "teleport"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mark of Detection",
+          "steps": [
+            {
+              "spells": [
+                "true-seeing"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Sorcerer Spell",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                  ],
+                  "lists": [
+                    "Sorcerer"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "boon-of-skill": {
+      "steps": [
+        {
+          "skills": [
+            "athletics",
+            "acrobatics",
+            "sleight-of-hand",
+            "stealth",
+            "arcana",
+            "history",
+            "investigation",
+            "nature",
+            "religion",
+            "animal-handling",
+            "insight",
+            "medicine",
+            "perception",
+            "survival",
+            "deception",
+            "intimidation",
+            "performance",
+            "persuasion"
+          ],
+          "expertiseChoice": 1
+        }
+      ]
+    },
+    "boon-of-terror": {
+      "steps": [
+        {
+          "skills": [
+            "intimidation"
+          ],
+          "expertise": [
+            "intimidation"
+          ]
+        }
+      ]
+    },
+    "cartomancer": {
+      "steps": [
+        {
+          "spells": [
+            "prestidigitation"
+          ]
+        }
+      ]
+    },
+    "child-of-the-sun": {
+      "steps": [
+        {
+          "spells": [
+            "faerie-fire"
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "cloying-mists": {
+      "steps": [
+        {
+          "spells": [
+            "fog-cloud"
+          ]
+        }
+      ]
+    },
+    "cold-caster": {
+      "variants": [
+        {
+          "name": "",
+          "steps": [
+            {
+              "spells": [
+                "ray-of-frost"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    0
+                  ],
+                  "lists": [
+                    "Wizard"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "cult-of-the-dragon-initiate": {
+      "steps": [
+        {
+          "languages": [
+            "draconic"
+          ],
+          "languageFallback": true
+        }
+      ]
+    },
+    "divinely-favored": {
+      "variants": [
+        {
+          "name": "Evil",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    0
+                  ],
+                  "lists": [
+                    "Cleric"
+                  ]
+                },
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Warlock"
+                  ]
+                }
+              ],
+              "spells": [
+                "augury"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Good",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    0
+                  ],
+                  "lists": [
+                    "Cleric"
+                  ]
+                },
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Cleric"
+                  ]
+                }
+              ],
+              "spells": [
+                "augury"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Neutral",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    0
+                  ],
+                  "lists": [
+                    "Cleric"
+                  ]
+                },
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Druid"
+                  ]
+                }
+              ],
+              "spells": [
+                "augury"
+              ]
+            }
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "drow-high-magic": {
+      "steps": [
+        {
+          "spells": [
+            "detect-magic",
+            "levitate",
+            "dispel-magic"
+          ]
+        }
+      ],
+      "casting": [
+        "cha"
+      ]
+    },
+    "druidic-warrior": {
+      "steps": [
+        {
+          "spellChoices": [
+            {
+              "count": 2,
+              "levels": [
+                0
+              ],
+              "lists": [
+                "Druid"
+              ]
+            }
+          ]
+        }
+      ],
+      "casting": [
+        "wis"
+      ]
+    },
+    "echoing-soul": {
+      "steps": [
+        {
+          "training": [
+            {
+              "count": 1,
+              "skills": "any"
+            },
+            {
+              "count": 1,
+              "languages": true
+            }
+          ],
+          "expertiseChoice": 1
+        }
+      ]
+    },
+    "eldritch-adept": {
+      "steps": [
+        {
+          "options": [
+            {
+              "type": "Eldritch Invocation",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    "emerald-enclave-fledgling": {
+      "steps": [
+        {
+          "spells": [
+            "speak-with-animals"
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "enclave-magic": {
+      "steps": [
+        {
+          "spells": [
+            "beast-sense"
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "fey-teleportation": {
+      "steps": [
+        {
+          "languages": [
+            "sylvan"
+          ]
+        },
+        {
+          "spells": [
+            "misty-step"
+          ]
+        }
+      ],
+      "casting": [
+        "int"
+      ]
+    },
+    "fey-touched": {
+      "steps": [
+        {
+          "spells": [
+            "misty-step"
+          ],
+          "spellChoices": [
+            {
+              "count": 1,
+              "levels": [
+                1
+              ],
+              "schools": [
+                "Enchantment",
+                "Divination"
+              ]
+            }
+          ]
+        }
+      ],
+      "casting": "inherit"
+    },
+    "fey-touched-xphb": {
+      "steps": [
+        {
+          "spells": [
+            "misty-step"
+          ],
+          "spellChoices": [
+            {
+              "count": 1,
+              "levels": [
+                1
+              ],
+              "schools": [
+                "Enchantment",
+                "Divination"
+              ]
+            }
+          ]
+        }
+      ],
+      "casting": "inherit"
+    },
+    "fighting-initiate": {
+      "steps": [
+        {
+          "styles": "any"
+        }
+      ]
+    },
+    "gathered-whispers": {
+      "steps": [
+        {
+          "spells": [
+            "message",
+            "augury"
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "gift-of-the-metallic-dragon": {
+      "steps": [
+        {
+          "spells": [
+            "cure-wounds"
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "harper-agent": {
+      "steps": [
+        {
+          "languages": [
+            "thieves-cant"
+          ],
+          "training": [
+            {
+              "count": 3,
+              "tools": [
+                "instrumentMusical"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "initiate-of-high-sorcery": {
+      "variants": [
+        {
+          "name": "Nuitari",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    0
+                  ],
+                  "lists": [
+                    "Wizard"
+                  ]
+                },
+                {
+                  "count": 2,
+                  "ids": [
+                    "dissonant-whispers",
+                    "false-life",
+                    "hex",
+                    "ray-of-sickness"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Lunitari",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    0
+                  ],
+                  "lists": [
+                    "Wizard"
+                  ]
+                },
+                {
+                  "count": 2,
+                  "ids": [
+                    "color-spray",
+                    "disguise-self",
+                    "feather-fall",
+                    "longstrider"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Solinari",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    0
+                  ],
+                  "lists": [
+                    "Wizard"
+                  ]
+                },
+                {
+                  "count": 2,
+                  "ids": [
+                    "comprehend-languages",
+                    "detect-evil-and-good",
+                    "protection-from-evil-and-good",
+                    "shield"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "keen-mind": {
+      "steps": [
+        {
+          "training": [
+            {
+              "count": 1,
+              "skills": [
+                "arcana",
+                "history",
+                "investigation",
+                "nature",
+                "religion"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "light-bringer": {
+      "variants": [
+        {
+          "name": "Light",
+          "steps": [
+            {
+              "spells": [
+                "light"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Cleric Cantrip",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    0
+                  ],
+                  "lists": [
+                    "Cleric"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "linguist": {
+      "steps": [
+        {
+          "training": [
+            {
+              "count": 3,
+              "languages": true
+            }
+          ]
+        }
+      ]
+    },
+    "living-shadow": {
+      "steps": [
+        {
+          "spells": [
+            "mage-hand"
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "magic-initiate-phb": {
+      "variants": [
+        {
+          "name": "Bard Spells",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 2,
+                  "levels": [
+                    0
+                  ],
+                  "lists": [
+                    "Bard"
+                  ]
+                },
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Bard"
+                  ]
+                }
+              ]
+            }
+          ],
+          "casting": [
+            "cha"
+          ]
+        },
+        {
+          "name": "Cleric Spells",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 2,
+                  "levels": [
+                    0
+                  ],
+                  "lists": [
+                    "Cleric"
+                  ]
+                },
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Cleric"
+                  ]
+                }
+              ]
+            }
+          ],
+          "casting": [
+            "wis"
+          ]
+        },
+        {
+          "name": "Druid Spells",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 2,
+                  "levels": [
+                    0
+                  ],
+                  "lists": [
+                    "Druid"
+                  ]
+                },
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Druid"
+                  ]
+                }
+              ]
+            }
+          ],
+          "casting": [
+            "wis"
+          ]
+        },
+        {
+          "name": "Sorcerer Spells",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 2,
+                  "levels": [
+                    0
+                  ],
+                  "lists": [
+                    "Sorcerer"
+                  ]
+                },
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Sorcerer"
+                  ]
+                }
+              ]
+            }
+          ],
+          "casting": [
+            "cha"
+          ]
+        },
+        {
+          "name": "Warlock Spells",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 2,
+                  "levels": [
+                    0
+                  ],
+                  "lists": [
+                    "Warlock"
+                  ]
+                },
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Warlock"
+                  ]
+                }
+              ]
+            }
+          ],
+          "casting": [
+            "cha"
+          ]
+        },
+        {
+          "name": "Wizard Spells",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 2,
+                  "levels": [
+                    0
+                  ],
+                  "lists": [
+                    "Wizard"
+                  ]
+                },
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Wizard"
+                  ]
+                }
+              ]
+            }
+          ],
+          "casting": [
+            "int"
+          ]
+        }
+      ]
+    },
+    "magic-initiate": {
+      "variants": [
+        {
+          "name": "Cleric Spells",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 2,
+                  "levels": [
+                    0
+                  ],
+                  "lists": [
+                    "Cleric"
+                  ]
+                },
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Cleric"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Druid Spells",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 2,
+                  "levels": [
+                    0
+                  ],
+                  "lists": [
+                    "Druid"
+                  ]
+                },
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Druid"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Wizard Spells",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 2,
+                  "levels": [
+                    0
+                  ],
+                  "lists": [
+                    "Wizard"
+                  ]
+                },
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Wizard"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "mark-of-detection": {
+      "steps": [
+        {
+          "spells": [
+            "detect-magic"
+          ]
+        },
+        {
+          "at": 3,
+          "spells": [
+            "see-invisibility"
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "mark-of-finding": {
+      "steps": [
+        {
+          "spells": [
+            "hunter-s-mark"
+          ]
+        },
+        {
+          "at": 3,
+          "spells": [
+            "locate-object"
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "mark-of-handling": {
+      "steps": [
+        {
+          "spells": [
+            "animal-friendship",
+            "speak-with-animals"
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "mark-of-healing": {
+      "steps": [
+        {
+          "spells": [
+            "cure-wounds"
+          ]
+        },
+        {
+          "at": 3,
+          "spells": [
+            "lesser-restoration"
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "mark-of-hospitality": {
+      "steps": [
+        {
+          "spells": [
+            "purify-food-and-drink",
+            "unseen-servant"
+          ]
+        },
+        {
+          "at": 3,
+          "spells": [
+            "calm-emotions"
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "mark-of-making": {
+      "steps": [
+        {
+          "spells": [
+            "mending",
+            "magic-weapon"
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "mark-of-passage": {
+      "steps": [
+        {
+          "spells": [
+            "misty-step"
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "mark-of-scribing": {
+      "steps": [
+        {
+          "spells": [
+            "message",
+            "comprehend-languages"
+          ]
+        },
+        {
+          "at": 3,
+          "spells": [
+            "magic-mouth"
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "mark-of-sentinel": {
+      "steps": [
+        {
+          "spells": [
+            "shield"
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "mark-of-shadow": {
+      "steps": [
+        {
+          "spells": [
+            "minor-illusion",
+            "invisibility"
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "mark-of-storm": {
+      "steps": [
+        {
+          "spells": [
+            "thunderclap"
+          ]
+        },
+        {
+          "at": 3,
+          "spells": [
+            "gust-of-wind"
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "mark-of-warding": {
+      "steps": [
+        {
+          "spells": [
+            "alarm",
+            "mage-armor"
+          ]
+        },
+        {
+          "at": 3,
+          "spells": [
+            "arcane-lock"
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "martial-adept": {
+      "steps": [
+        {
+          "options": [
+            {
+              "type": "Maneuver",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    "metamagic-adept": {
+      "steps": [
+        {
+          "options": [
+            {
+              "type": "Metamagic",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    "musician": {
+      "steps": [
+        {
+          "training": [
+            {
+              "count": 3,
+              "tools": [
+                "instrumentMusical"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "observant": {
+      "steps": [
+        {
+          "training": [
+            {
+              "count": 1,
+              "skills": [
+                "insight",
+                "investigation",
+                "perception"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "outlands-envoy": {
+      "steps": [
+        {
+          "spells": [
+            "misty-step",
+            "tongues"
+          ]
+        }
+      ]
+    },
+    "prodigy": {
+      "steps": [
+        {
+          "training": [
+            {
+              "count": 1,
+              "skills": [
+                "athletics",
+                "acrobatics",
+                "sleight-of-hand",
+                "stealth",
+                "arcana",
+                "history",
+                "investigation",
+                "nature",
+                "religion",
+                "animal-handling",
+                "insight",
+                "medicine",
+                "perception",
+                "survival",
+                "deception",
+                "intimidation",
+                "performance",
+                "persuasion"
+              ]
+            },
+            {
+              "count": 1,
+              "tools": [
+                "toolArtisan",
+                "instrumentMusical",
+                "setGaming"
+              ]
+            },
+            {
+              "count": 1,
+              "languages": true
+            }
+          ],
+          "expertiseChoice": 1
+        }
+      ]
+    },
+    "purple-dragon-rook": {
+      "steps": [
+        {
+          "training": [
+            {
+              "count": 1,
+              "skills": [
+                "insight",
+                "performance",
+                "persuasion"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "quicksmithing": {
+      "steps": [
+        {
+          "training": [
+            {
+              "count": 1,
+              "tools": [
+                "toolArtisan"
+              ]
+            }
+          ]
+        },
+        {
+          "spellChoices": [
+            {
+              "count": 2,
+              "levels": [
+                1
+              ],
+              "ritual": true
+            }
+          ]
+        }
+      ],
+      "casting": [
+        "int"
+      ]
+    },
+    "resilient-phb": {
+      "saveInherit": true
+    },
+    "resilient": {
+      "saveInherit": true
+    },
+    "ritual-caster-phb": {
+      "variants": [
+        {
+          "name": "Bard Spells",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 2,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Bard"
+                  ],
+                  "ritual": true
+                }
+              ]
+            }
+          ],
+          "casting": [
+            "cha"
+          ]
+        },
+        {
+          "name": "Cleric Spells",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 2,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Cleric"
+                  ],
+                  "ritual": true
+                }
+              ]
+            }
+          ],
+          "casting": [
+            "wis"
+          ]
+        },
+        {
+          "name": "Druid Spells",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 2,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Druid"
+                  ],
+                  "ritual": true
+                }
+              ]
+            }
+          ],
+          "casting": [
+            "wis"
+          ]
+        },
+        {
+          "name": "Sorcerer Spells",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 2,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Sorcerer"
+                  ],
+                  "ritual": true
+                }
+              ]
+            }
+          ],
+          "casting": [
+            "cha"
+          ]
+        },
+        {
+          "name": "Warlock Spells",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 2,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Warlock"
+                  ],
+                  "ritual": true
+                }
+              ]
+            }
+          ],
+          "casting": [
+            "cha"
+          ]
+        },
+        {
+          "name": "Wizard Spells",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 2,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Wizard"
+                  ],
+                  "ritual": true
+                }
+              ]
+            }
+          ],
+          "casting": [
+            "int"
+          ]
+        }
+      ]
+    },
+    "ritual-caster": {
+      "steps": [
+        {
+          "spellChoices": [
+            {
+              "count": 2,
+              "levels": [
+                1
+              ],
+              "ritual": true
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "spellChoices": [
+            {
+              "count": 1,
+              "levels": [
+                1
+              ],
+              "ritual": true
+            }
+          ]
+        },
+        {
+          "at": 9,
+          "spellChoices": [
+            {
+              "count": 1,
+              "levels": [
+                1
+              ],
+              "ritual": true
+            }
+          ]
+        },
+        {
+          "at": 13,
+          "spellChoices": [
+            {
+              "count": 1,
+              "levels": [
+                1
+              ],
+              "ritual": true
+            }
+          ]
+        },
+        {
+          "at": 17,
+          "spellChoices": [
+            {
+              "count": 1,
+              "levels": [
+                1
+              ],
+              "ritual": true
+            }
+          ]
+        }
+      ]
+    },
+    "rune-shaper": {
+      "steps": [
+        {
+          "spells": [
+            "comprehend-languages"
+          ],
+          "spellChoices": [
+            {
+              "count": 1,
+              "ids": [
+                "fog-cloud",
+                "inflict-wounds",
+                "chromatic-orb",
+                "disguise-self",
+                "burning-hands",
+                "speak-with-animals",
+                "armor-of-agathys",
+                "goodberry",
+                "longstrider",
+                "command",
+                "entangle",
+                "sanctuary",
+                "thunderwave"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "scion-of-the-outer-planes": {
+      "variants": [
+        {
+          "name": "Chaotic Outer Plane",
+          "steps": [
+            {
+              "spells": [
+                "minor-illusion"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Evil Outer Plane",
+          "steps": [
+            {
+              "spells": [
+                "chill-touch"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Good Outer Plane",
+          "steps": [
+            {
+              "spells": [
+                "sacred-flame"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Lawful Outer Plane",
+          "steps": [
+            {
+              "spells": [
+                "guidance"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "The Outlands",
+          "steps": [
+            {
+              "spells": [
+                "mage-hand"
+              ]
+            }
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "second-skin": {
+      "steps": [
+        {
+          "spells": [
+            "alter-self"
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "servo-crafting": {
+      "steps": [
+        {
+          "spells": [
+            "find-familiar"
+          ]
+        }
+      ]
+    },
+    "shadow-touched": {
+      "steps": [
+        {
+          "spells": [
+            "invisibility"
+          ],
+          "spellChoices": [
+            {
+              "count": 1,
+              "levels": [
+                1
+              ],
+              "schools": [
+                "Illusion",
+                "Necromancy"
+              ]
+            }
+          ]
+        }
+      ],
+      "casting": "inherit"
+    },
+    "shadow-touched-xphb": {
+      "steps": [
+        {
+          "spells": [
+            "invisibility"
+          ],
+          "spellChoices": [
+            {
+              "count": 1,
+              "levels": [
+                1
+              ],
+              "schools": [
+                "Illusion",
+                "Necromancy"
+              ]
+            }
+          ]
+        }
+      ],
+      "casting": "inherit"
+    },
+    "shadowmoor-hexer": {
+      "steps": [
+        {
+          "spells": [
+            "hex"
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "skill-expert-tce": {
+      "steps": [
+        {
+          "training": [
+            {
+              "count": 1,
+              "skills": [
+                "athletics",
+                "acrobatics",
+                "sleight-of-hand",
+                "stealth",
+                "arcana",
+                "history",
+                "investigation",
+                "nature",
+                "religion",
+                "animal-handling",
+                "insight",
+                "medicine",
+                "perception",
+                "survival",
+                "deception",
+                "intimidation",
+                "performance",
+                "persuasion"
+              ]
+            }
+          ],
+          "expertiseChoice": 1
+        }
+      ]
+    },
+    "skill-expert": {
+      "steps": [
+        {
+          "training": [
+            {
+              "count": 1,
+              "skills": "any"
+            }
+          ],
+          "expertiseChoice": 1
+        }
+      ]
+    },
+    "skilled-phb": {
+      "steps": [
+        {
+          "training": [
+            {
+              "count": 3,
+              "skills": "any",
+              "tools": [
+                "toolArtisan",
+                "instrumentMusical",
+                "setGaming"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "skilled": {
+      "steps": [
+        {
+          "training": [
+            {
+              "count": 3,
+              "skills": "any",
+              "tools": [
+                "toolArtisan",
+                "instrumentMusical",
+                "setGaming"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "spell-sniper-phb": {
+      "variants": [
+        {
+          "name": "Bard Spells",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    0
+                  ],
+                  "lists": [
+                    "Bard"
+                  ],
+                  "attack": true
+                }
+              ]
+            }
+          ],
+          "casting": [
+            "cha"
+          ]
+        },
+        {
+          "name": "Cleric Spells",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    0
+                  ],
+                  "lists": [
+                    "Cleric"
+                  ],
+                  "attack": true
+                }
+              ]
+            }
+          ],
+          "casting": [
+            "wis"
+          ]
+        },
+        {
+          "name": "Druid Spells",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    0
+                  ],
+                  "lists": [
+                    "Druid"
+                  ],
+                  "attack": true
+                }
+              ]
+            }
+          ],
+          "casting": [
+            "wis"
+          ]
+        },
+        {
+          "name": "Sorcerer Spells",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    0
+                  ],
+                  "lists": [
+                    "Sorcerer"
+                  ],
+                  "attack": true
+                }
+              ]
+            }
+          ],
+          "casting": [
+            "cha"
+          ]
+        },
+        {
+          "name": "Warlock Spells",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    0
+                  ],
+                  "lists": [
+                    "Warlock"
+                  ],
+                  "attack": true
+                }
+              ]
+            }
+          ],
+          "casting": [
+            "cha"
+          ]
+        },
+        {
+          "name": "Wizard Spells",
+          "steps": [
+            {
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    0
+                  ],
+                  "lists": [
+                    "Wizard"
+                  ],
+                  "attack": true
+                }
+              ]
+            }
+          ],
+          "casting": [
+            "int"
+          ]
+        }
+      ]
+    },
+    "spellfire-spark": {
+      "steps": [
+        {
+          "spells": [
+            "sacred-flame"
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "squat-nimbleness": {
+      "steps": [
+        {
+          "training": [
+            {
+              "count": 1,
+              "skills": [
+                "acrobatics",
+                "athletics"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "strixhaven-initiate": {
+      "variants": [
+        {
+          "name": "Lorehold 1",
+          "steps": [
+            {
+              "spells": [
+                "light",
+                "sacred-flame"
+              ],
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Cleric",
+                    "Wizard"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Lorehold 2",
+          "steps": [
+            {
+              "spells": [
+                "light",
+                "thaumaturgy"
+              ],
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Cleric",
+                    "Wizard"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Lorehold 3",
+          "steps": [
+            {
+              "spells": [
+                "sacred-flame",
+                "thaumaturgy"
+              ],
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Cleric",
+                    "Wizard"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Prismari 1",
+          "steps": [
+            {
+              "spells": [
+                "fire-bolt",
+                "prestidigitation"
+              ],
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Bard",
+                    "Sorcerer"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Prismari 2",
+          "steps": [
+            {
+              "spells": [
+                "fire-bolt",
+                "ray-of-frost"
+              ],
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Bard",
+                    "Sorcerer"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Prismari 3",
+          "steps": [
+            {
+              "spells": [
+                "prestidigitation",
+                "ray-of-frost"
+              ],
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Bard",
+                    "Sorcerer"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Quandrix 1",
+          "steps": [
+            {
+              "spells": [
+                "druidcraft",
+                "guidance"
+              ],
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Druid",
+                    "Wizard"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Quandrix 2",
+          "steps": [
+            {
+              "spells": [
+                "druidcraft",
+                "mage-hand"
+              ],
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Druid",
+                    "Wizard"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Quandrix 3",
+          "steps": [
+            {
+              "spells": [
+                "guidance",
+                "mage-hand"
+              ],
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Druid",
+                    "Wizard"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Silverquill 1",
+          "steps": [
+            {
+              "spells": [
+                "sacred-flame",
+                "thaumaturgy"
+              ],
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Bard",
+                    "Cleric"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Silverquill 2",
+          "steps": [
+            {
+              "spells": [
+                "sacred-flame",
+                "vicious-mockery"
+              ],
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Bard",
+                    "Cleric"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Silverquill 3",
+          "steps": [
+            {
+              "spells": [
+                "thaumaturgy",
+                "vicious-mockery"
+              ],
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Bard",
+                    "Cleric"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Witherbloom 1",
+          "steps": [
+            {
+              "spells": [
+                "chill-touch",
+                "druidcraft"
+              ],
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Druid",
+                    "Wizard"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Witherbloom 2",
+          "steps": [
+            {
+              "spells": [
+                "chill-touch",
+                "spare-the-dying"
+              ],
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Druid",
+                    "Wizard"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Witherbloom 3",
+          "steps": [
+            {
+              "spells": [
+                "druidcraft",
+                "spare-the-dying"
+              ],
+              "spellChoices": [
+                {
+                  "count": 1,
+                  "levels": [
+                    1
+                  ],
+                  "lists": [
+                    "Druid",
+                    "Wizard"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "strixhaven-mascot": {
+      "steps": [
+        {
+          "spells": [
+            "find-familiar"
+          ]
+        }
+      ]
+    },
+    "svirfneblin-magic": {
+      "steps": [
+        {
+          "spells": [
+            "nondetection",
+            "blindness-deafness",
+            "blur",
+            "disguise-self"
+          ]
+        }
+      ],
+      "casting": [
+        "int"
+      ]
+    },
+    "symbiotic-being": {
+      "steps": [
+        {
+          "training": [
+            {
+              "count": 1,
+              "skills": [
+                "arcana",
+                "deception",
+                "history",
+                "intimidation",
+                "insight",
+                "investigation",
+                "nature",
+                "religion",
+                "perception",
+                "persuasion"
+              ]
+            },
+            {
+              "count": 1,
+              "languages": true
+            }
+          ]
+        }
+      ]
+    },
+    "telekinetic-tce": {
+      "steps": [
+        {
+          "spells": [
+            "mage-hand"
+          ]
+        }
+      ],
+      "casting": "inherit"
+    },
+    "telekinetic": {
+      "steps": [
+        {
+          "spells": [
+            "mage-hand"
+          ]
+        }
+      ],
+      "casting": "inherit"
+    },
+    "telepathic-tce": {
+      "steps": [
+        {
+          "spells": [
+            "detect-thoughts"
+          ]
+        }
+      ],
+      "casting": "inherit"
+    },
+    "telepathic": {
+      "steps": [
+        {
+          "spells": [
+            "detect-thoughts"
+          ]
+        }
+      ],
+      "casting": "inherit"
+    },
+    "touch-of-death": {
+      "steps": [
+        {
+          "spells": [
+            "chill-touch"
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "treacherous-allure": {
+      "steps": [
+        {
+          "spells": [
+            "charm-person"
+          ]
+        }
+      ]
+    },
+    "vampire-touched": {
+      "steps": [
+        {
+          "spells": [
+            "spider-climb"
+          ],
+          "spellChoices": [
+            {
+              "count": 1,
+              "levels": [
+                1
+              ],
+              "schools": [
+                "Enchantment",
+                "Illusion"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "watchers": {
+      "steps": [
+        {
+          "spells": [
+            "beast-sense",
+            "speak-with-animals"
+          ]
+        }
+      ],
+      "casting": [
+        "int",
+        "wis",
+        "cha"
+      ]
+    },
+    "weapon-master-phb": {
+      "steps": [
+        {
+          "training": [
+            {
+              "count": 4,
+              "weapons": "any"
+            }
+          ]
+        }
+      ]
+    },
+    "wood-elf-magic": {
+      "steps": [
+        {
+          "spellChoices": [
+            {
+              "count": 1,
+              "levels": [
+                0
+              ],
+              "lists": [
+                "Druid"
+              ]
+            }
+          ],
+          "spells": [
+            "longstrider",
+            "pass-without-trace"
+          ]
+        }
+      ],
+      "casting": [
+        "wis"
+      ]
     }
   }
 }

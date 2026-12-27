@@ -174,6 +174,9 @@ describe('InventoryTab equipment', () => {
     render(<SheetHarness initial={character} component={InventoryTab} />);
   }
 
+  const details = (name: string) =>
+    screen.getByText(`: ${name}`, { selector: '.sr-only' }).closest('details')!;
+
   it('nests containers, counts weight, and restores charges at dawn', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0);
     mount(
@@ -215,20 +218,17 @@ describe('InventoryTab equipment', () => {
     expect(currentCharacter().inventory[1]!.charges!.used).toBe(6);
     fireEvent.click(screen.getByRole('checkbox', { name: 'Equipped' }));
     expect(currentCharacter().inventory[2]!.equipped).toBe(true);
-    fireEvent.click(screen.getByText('Details of pack'));
+    fireEvent.click(details('pack').querySelector('summary')!);
     expect(
-      within(screen.getByText('Details of pack').closest('details')!)
+      within(within(details('pack')).getByRole('combobox', { name: 'Kept in' }))
         .getAllByRole('option')
         .map((o) => o.textContent),
     ).toEqual(['Carried directly', 'bag']);
-    fireEvent.click(screen.getByText('Details of wand'));
+    fireEvent.click(details('wand').querySelector('summary')!);
     fireEvent.change(
-      within(screen.getByText('Details of wand').closest('details')!).getByRole(
-        'textbox',
-        {
-          name: 'Weight per item (lb)',
-        },
-      ),
+      within(details('wand')).getByRole('textbox', {
+        name: 'Weight per item (lb)',
+      }),
       { target: { value: '2' } },
     );
     expect(currentCharacter().inventory[1]!.weight).toBe(2);
@@ -255,22 +255,20 @@ describe('InventoryTab equipment', () => {
     fireEvent.click(use);
     expect(currentCharacter().inventory[0]!.quantity).toBe(0);
     expect(use).toBeDisabled();
-    fireEvent.click(screen.getByText('Details of Rope'));
+    fireEvent.click(details('Rope').querySelector('summary')!);
     fireEvent.click(
-      within(screen.getByText('Details of Rope').closest('details')!).getByRole(
-        'checkbox',
-        { name: 'Used up on use (shows a Use button)' },
-      ),
+      within(details('Rope')).getByRole('checkbox', {
+        name: 'Used up on use (shows a Use button)',
+      }),
     );
     expect(currentCharacter().inventory[1]!.consumable).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: 'Use one Rope' }));
     expect(currentCharacter().inventory[1]!.quantity).toBe(0);
-    fireEvent.click(screen.getByText('Details of Potion'));
+    fireEvent.click(details('Potion').querySelector('summary')!);
     fireEvent.click(
-      within(screen.getByText('Details of Potion').closest('details')!).getByRole(
-        'checkbox',
-        { name: 'Used up on use (shows a Use button)' },
-      ),
+      within(details('Potion')).getByRole('checkbox', {
+        name: 'Used up on use (shows a Use button)',
+      }),
     );
     expect(currentCharacter().inventory[0]).not.toHaveProperty('consumable');
   });

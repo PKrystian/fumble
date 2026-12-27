@@ -87,7 +87,9 @@ export function variantBases(
       isUsableByParty(
         {
           ...item,
+          name: base.name,
           type: base.type,
+          propertyRefs: base.propertyRefs ?? [],
           ...(base.weaponCategory ? { weaponCategory: base.weaponCategory } : {}),
         },
         context.party,

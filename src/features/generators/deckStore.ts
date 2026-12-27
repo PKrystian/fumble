@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { followStoredChanges, fumbleStorage } from '@/features/storage/safeStorage';
+import { mergeStored, protectedStorage } from '@/features/storage/keptData';
+import { followStoredChanges } from '@/features/storage/safeStorage';
 import {
   DECKS_KEY,
   DECKS_VERSION,
@@ -46,10 +47,9 @@ export const useDeckStore = create<DeckStoreState>()(
     {
       name: DECKS_KEY,
       version: DECKS_VERSION,
-      storage: fumbleStorage,
+      storage: protectedStorage(DECKS_VERSION),
       partialize: ({ deckId, decks }) => ({ deckId, decks }),
-      merge: (persisted, current) =>
-        isDecksData(persisted) ? { ...current, ...persisted } : current,
+      merge: mergeStored(DECKS_KEY, isDecksData),
     },
   ),
 );

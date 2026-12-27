@@ -1,5 +1,5 @@
 import { useId, useState, type FormEvent } from 'react';
-import { X } from 'lucide-react';
+import { X, Plus } from 'lucide-react';
 import { FormDialog } from '@/features/ui/FormDialog';
 import { Button, TextInput } from '@/features/ui/primitives';
 import { useT } from '@/i18n/useT';
@@ -41,6 +41,7 @@ export function OrganizeDialog({
 
   return (
     <FormDialog
+      draft={[folder, tags, draft]}
       title={t('character.organize.title', { name })}
       onClose={onClose}
       actions={
@@ -115,7 +116,7 @@ export function OrganizeDialog({
               }}
             />
             <Button disabled={full || !draft.trim()} onClick={commitDraft}>
-              {t('character.organize.addTag')}
+              <Plus size={16} aria-hidden="true" /> {t('character.organize.addTag')}
             </Button>
           </div>
           <datalist id={`${id}-tags`}>

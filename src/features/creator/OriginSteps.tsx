@@ -1,17 +1,19 @@
+import { lineageNotes } from './lineages';
+import { diceText } from '@/features/dice/diceText';
 import { useId, useState } from 'react';
-import { sourceRank } from '@/data/compendium/sources';
 import { subclassKey } from '@/features/character/compendiumSync';
+import { subclassChoices } from '@/features/character/subclassChoices';
 import { NumberField } from '@/features/character/fields';
 import { ABILITY_KEYS, SKILLS, type AbilityKey } from '@/features/character/model';
+import { EntryRenderer } from '@/features/compendium/EntryRenderer';
 import { TextInput } from '@/features/ui/primitives';
 import { inputClass } from '@/features/ui/styles';
 import { SelectField } from '@/features/dpr/Fields';
 import { allowsEntry } from '@/features/campaign/model';
-import { useActiveProfile } from '@/features/campaign/store';
+import { useActiveProfile, useContentFilter } from '@/features/campaign/store';
 import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
-import { HOMEBREW_SOURCE } from '@/features/homebrew/store';
 import { useT } from '@/i18n/useT';
-import type { CreatorData, Pair } from './data';
+import type { CreatorData } from './data';
 import {
   CUSTOM_ABILITY_COUNT,
   CUSTOM_BACKGROUND,
@@ -25,7 +27,9 @@ import {
   type CreatorDraft,
   type Size,
 } from './model';
-import { CheckGroup, ChoiceList, EntryDetail, StepSection } from './parts';
+import { CORE_SOURCE, corePairs, coreSubclasses } from './coreOptions';
+import { subclassSummary } from './subclassSummary';
+import { CheckGroup, ChoiceList, EntryDetail, MoreToggle, StepSection } from './parts';
 import { classOrders, orderCantrips, orderTitle } from './grants';
 import { BackgroundExtras, SpeciesExtras } from './ChoiceSteps';
 import type { Resolved } from './resolve';
@@ -38,43 +42,6 @@ interface StepProps {
 }
 
 const store = () => useCreatorStore.getState();
-
-const CORE = 'XPHB';
-
-function core<T extends { source: string }>(
-  pairs: Pair<T>[],
-  more: boolean,
-  selected: string,
-) {
-  return pairs.filter(
-    (pair) =>
-      more ||
-      pair.en.source === CORE ||
-      pair.en.source === HOMEBREW_SOURCE ||
-      pair.id === selected,
-  );
-}
-
-function MoreToggle({
-  checked,
-  onChange,
-}: {
-  checked: boolean;
-  onChange: (value: boolean) => void;
-}) {
-  const { t } = useT();
-  return (
-    <label className="flex min-h-10 items-center gap-2 text-sm text-ink-100">
-      <input
-        type="checkbox"
-        className="accent-arcane-500"
-        checked={checked}
-        onChange={(event) => onChange(event.target.checked)}
-      />
-      {t('creator.more')}
-    </label>
-  );
-}
 
 function useAbilityName() {
   const { t } = useT();
@@ -121,28 +88,45 @@ function OrderChoice({ draft, resolved }: Omit<StepProps, 'data'>) {
 export function ClassStep({ data, draft, resolved }: StepProps) {
   const { t, locale } = useT();
   const { clsPair } = resolved;
+  const { mode } = useContentFilter();
   const visible = useFumbleVisible();
   const profile = useActiveProfile();
-  const options = data.classes.map(({ id, local }) => ({
-    id,
-    name: local.name,
-    meta: t('creator.class.meta', { die: local.hitDie, ability: local.primaryAbility }),
-  }));
-  const subclasses = new Map<string, { key: string; name: string }>();
-  clsPair?.en.subclasses
-    .map((subclass, index) => ({ subclass, local: clsPair.local.subclasses[index]! }))
-    .filter(
-      ({ subclass }) =>
-        subclassKey(subclass) === draft.subclass ||
-        (visible(subclass.id) &&
-          allowsEntry({ id: subclass.id ?? '', source: subclass.source }, profile)),
-    )
-    .sort((a, b) => sourceRank(b.subclass.source) - sourceRank(a.subclass.source))
-    .forEach(({ subclass, local }) => {
-      if (!subclasses.has(subclass.name))
-        subclasses.set(subclass.name, { key: subclassKey(subclass), name: local.name });
-    });
+  const options = data.classes
+    .filter(({ id }) => id === draft.classId || visible(id))
+    .map(({ id, local }) => ({
+      id,
+      name: local.name,
+      meta: t('creator.class.meta', {
+        die: diceText(local.hitDie, locale),
+        ability: local.primaryAbility,
+      }),
+    }));
   const collator = new Intl.Collator(locale);
+  const selected = clsPair?.local.subclasses.find(
+    (_, index) => subclassKey(clsPair.en.subclasses[index]!) === draft.subclass,
+  );
+  const [more, setMore] = useState(false);
+  const offered = subclassChoices(clsPair?.local, clsPair?.en, {
+    mode,
+    selected,
+    allowed: (subclass) =>
+      visible(subclass.id) &&
+      allowsEntry({ id: subclass.id ?? '', source: subclass.source }, profile),
+  });
+  const core = coreSubclasses(
+    offered.map((item) => item.subclass),
+    clsPair?.en.source ?? '',
+  );
+  const own = offered.filter(
+    ({ subclass }) => subclass === selected || subclass.id || core.includes(subclass),
+  );
+  const subclasses = (more ? offered : own)
+    .map(({ english, label, subclass }) => ({
+      id: subclassKey(english),
+      name: label,
+      meta: subclassSummary(subclass, locale),
+    }))
+    .sort((a, b) => collator.compare(a.name, b.name));
   return (
     <StepSection
       title={t('creator.steps.class')}
@@ -164,22 +148,36 @@ export function ClassStep({ data, draft, resolved }: StepProps) {
         value={draft.classId}
         onChange={(id) => store().setClass(id)}
       />
-      {clsPair && draft.level >= 3 && subclasses.size > 0 && (
-        <div className="max-w-sm">
-          <SelectField
-            label={clsPair.local.subclassTitle}
+      {clsPair && draft.level >= 3 && subclasses.length > 0 && (
+        <div className="flex flex-col gap-3">
+          <h3 className="text-sm font-semibold text-ink-100">
+            {clsPair.local.subclassTitle}
+          </h3>
+          {own.length < offered.length && (
+            <MoreToggle checked={more} onChange={setMore} />
+          )}
+          <ChoiceList
+            legend={clsPair.local.subclassTitle}
+            options={subclasses}
             value={draft.subclass}
-            onChange={(subclass) => store().edit({ subclass })}
-          >
-            <option value="">{t('creator.choose')}</option>
-            {[...subclasses.values()]
-              .sort((a, b) => collator.compare(a.name, b.name))
-              .map((item) => (
-                <option key={item.key} value={item.key}>
-                  {item.name}
-                </option>
-              ))}
-          </SelectField>
+            onChange={(subclass) => store().setSubclass(subclass)}
+          />
+          {selected && (
+            <details className="rounded-lg border border-ink-700 bg-ink-900 px-3 py-1 text-sm">
+              <summary className="cursor-pointer py-2 font-semibold text-ink-100">
+                {t('creator.about', { name: selected.name })}
+              </summary>
+              <div className="border-t border-ink-700 py-3">
+                <EntryRenderer
+                  entries={selected.features.map(({ name, entries }) => ({
+                    type: 'entries',
+                    name,
+                    entries,
+                  }))}
+                />
+              </div>
+            </details>
+          )}
         </div>
       )}
       <OrderChoice draft={draft} resolved={resolved} />
@@ -215,7 +213,7 @@ function BonusChoice({ draft, resolved }: Omit<StepProps, 'data'>) {
         ))}
       </div>
       {draft.bonusMode === 'split' && (
-        <div className="grid max-w-md gap-3 sm:grid-cols-2">
+        <div className="grid max-w-md gap-3 grid-cols-1 sm:grid-cols-2">
           <SelectField
             label={t('creator.background.plus2')}
             value={draft.plus2 ?? ''}
@@ -255,7 +253,11 @@ function BonusChoice({ draft, resolved }: Omit<StepProps, 'data'>) {
   );
 }
 
-function CustomBackgroundForm({ data, draft }: Omit<StepProps, 'resolved'>) {
+function CustomBackgroundForm({
+  data,
+  draft,
+  more,
+}: Omit<StepProps, 'resolved'> & { more: boolean }) {
   const { t } = useT();
   const id = useId();
   const abilityName = useAbilityName();
@@ -266,7 +268,7 @@ function CustomBackgroundForm({ data, draft }: Omit<StepProps, 'resolved'>) {
   return (
     <div className="flex flex-col gap-4 rounded-lg border border-ink-700 p-3 sm:p-4">
       <p className="text-sm text-ink-300">{t('creator.background.customRules')}</p>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 grid-cols-1 sm:grid-cols-2">
         <label className="flex min-w-0 flex-col gap-1 text-sm">
           <span className="field-label">{t('creator.background.customName')}</span>
           <TextInput
@@ -282,7 +284,7 @@ function CustomBackgroundForm({ data, draft }: Omit<StepProps, 'resolved'>) {
           onChange={(feat) => store().setCustom({ feat })}
         >
           <option value="">{t('creator.choose')}</option>
-          {data.originFeats.map(({ id: featId, local }) => (
+          {corePairs(data.originFeats, more, custom.feat).map(({ id: featId, local }) => (
             <option key={featId} value={featId}>
               {local.name}
             </option>
@@ -377,7 +379,7 @@ export function BackgroundStep({ data, draft, resolved }: StepProps) {
     name: t('creator.background.custom'),
     meta: t('creator.background.customMeta'),
   };
-  const options = core(data.backgrounds, more, draft.backgroundId).map(
+  const options = corePairs(data.backgrounds, more, draft.backgroundId).map(
     ({ id, local, en }) => {
       const info = data.builder.backgrounds[id]!;
       return {
@@ -386,7 +388,7 @@ export function BackgroundStep({ data, draft, resolved }: StepProps) {
         meta: [
           (info.abilities as AbilityKey[]).map(abilityName).join(', '),
           featName(info.feat) ?? info.featLabel,
-          en.source !== CORE && en.source,
+          en.source !== CORE_SOURCE && en.source,
         ]
           .filter(Boolean)
           .join(', '),
@@ -406,7 +408,7 @@ export function BackgroundStep({ data, draft, resolved }: StepProps) {
         onChange={(id) => store().setBackground(id)}
         searchLabel={t('creator.background.search')}
       />
-      {custom && <CustomBackgroundForm data={data} draft={draft} />}
+      {custom && <CustomBackgroundForm data={data} draft={draft} more={more} />}
       {resolved.backgroundPair && resolved.bonusAbilities.length > 0 && (
         <BonusChoice draft={draft} resolved={resolved} />
       )}
@@ -419,20 +421,29 @@ export function BackgroundStep({ data, draft, resolved }: StepProps) {
 }
 
 export function SpeciesStep({ data, draft, resolved }: StepProps) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const sizeName = useId();
   const lineageName = useId();
   const [more, setMore] = useState(false);
   const { speciesPair, builderSpecies } = resolved;
-  const options = core(data.species, more, draft.speciesId).map(({ id, local, en }) => ({
-    id,
-    name: local.name,
-    meta: [local.size, local.speed, en.source !== CORE && en.source]
-      .filter(Boolean)
-      .join(', '),
-  }));
+  const options = corePairs(data.species, more, draft.speciesId).map(
+    ({ id, local, en }) => ({
+      id,
+      name: local.name,
+      meta: [local.size, local.speed, en.source !== CORE_SOURCE && en.source]
+        .filter(Boolean)
+        .join(', '),
+    }),
+  );
   const sizes = sizeOptions(resolved);
   const skills = builderSpecies?.skills;
+  const lineages = (builderSpecies?.lineages ?? []).map(({ name }) => ({
+    name,
+    label: lineageLabel(name, (key) => t(`creator.lineages.${key}` as never)),
+    notes: name.includes(' / ')
+      ? ''
+      : lineageNotes(speciesPair?.en.entries, speciesPair?.local.entries, name, locale),
+  }));
   return (
     <StepSection
       title={t('creator.steps.species')}
@@ -467,25 +478,40 @@ export function SpeciesStep({ data, draft, resolved }: StepProps) {
           </div>
         </fieldset>
       )}
-      {builderSpecies && builderSpecies.lineages.length > 0 && (
+      {lineages.length > 0 && (
         <fieldset className="flex flex-col gap-1">
           <legend className="mb-1 text-sm font-semibold text-ink-100">
             {t('creator.species.lineage')}
           </legend>
-          <div className="flex flex-wrap gap-4 text-sm text-ink-100">
-            {builderSpecies.lineages.map((lineage) => (
-              <label key={lineage.name} className="flex min-h-10 items-center gap-2">
-                <input
-                  type="radio"
-                  name={lineageName}
-                  className="accent-arcane-500"
-                  checked={draft.lineage === lineage.name}
-                  onChange={() => store().setLineage(lineage.name)}
-                />
-                {lineageLabel(lineage.name, (key) =>
-                  t(`creator.lineages.${key}` as never),
+          <div
+            className={
+              lineages.some(({ notes }) => notes)
+                ? 'grid grid-cols-1 gap-3 text-sm text-ink-100 xl:grid-cols-2'
+                : 'flex flex-wrap gap-4 text-sm text-ink-100'
+            }
+          >
+            {lineages.map(({ name, label, notes }, index) => (
+              <div key={name}>
+                <label className="flex min-h-10 items-center gap-2">
+                  <input
+                    type="radio"
+                    name={lineageName}
+                    className="accent-arcane-500"
+                    checked={draft.lineage === name}
+                    aria-describedby={notes ? `${lineageName}-${index}` : undefined}
+                    onChange={() => store().setLineage(name)}
+                  />
+                  {label}
+                </label>
+                {notes && (
+                  <p
+                    id={`${lineageName}-${index}`}
+                    className="whitespace-pre-line pl-6 text-xs leading-5 text-ink-300"
+                  >
+                    {notes}
+                  </p>
                 )}
-              </label>
+              </div>
             ))}
           </div>
         </fieldset>
@@ -512,7 +538,7 @@ export function SpeciesStep({ data, draft, resolved }: StepProps) {
             onChange={(originFeat) => store().setOriginFeat(originFeat)}
           >
             <option value="">{t('creator.choose')}</option>
-            {data.originFeats.map(({ id, local }) => (
+            {corePairs(data.originFeats, more, draft.originFeat).map(({ id, local }) => (
               <option key={id} value={id}>
                 {local.name}
               </option>

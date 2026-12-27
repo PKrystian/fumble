@@ -71,10 +71,10 @@ describe('data backup', () => {
     ).toThrow('backup-too-many-keys');
 
     expect(() =>
-      serializeBackup({
-        ...backup,
-        data: { 'fumble-state': 'x'.repeat(MAX_BACKUP_BYTES) },
-      }),
+      serializeBackup(
+        { ...backup, data: { 'fumble-state': 'x'.repeat(MAX_BACKUP_BYTES) } },
+        MAX_BACKUP_BYTES,
+      ),
     ).toThrow('backup-too-large');
   });
 
@@ -201,6 +201,7 @@ describe('data backup', () => {
       'fumble-locale': '{"state":{"locale":"pl"},"version":1}',
       'fumble-sound-effects': '{"state":{"volume":0.4},"version":1}',
       'fumble-backup-reminder': '{"state":{"lastBackupAt":1},"version":1}',
+      'fumble-npcs': JSON.stringify({ state: { npcs: [{}] } }),
       'fumble-new-tool': '{}',
       'fumble-roll-history': JSON.stringify({ state: { log: [{}] } }),
       'fumble-spellbooks': JSON.stringify({
@@ -233,12 +234,22 @@ describe('data backup', () => {
       tables: 0,
       encounters: 0,
       encounterDraft: 0,
+      npcs: 1,
+      factions: 0,
+      treasury: 0,
+      shops: 0,
+      calendar: 0,
+      schedule: 0,
+      campaigns: 0,
       reading: 0,
       maps: 2,
       settings: 3,
       other: 1,
     });
     for (const raw of ['null', '{"state":null}']) {
+      expect(() => summarizeBackup({ ...backup, data: { 'fumble-npcs': raw } })).toThrow(
+        'backup-invalid-data',
+      );
       expect(() =>
         summarizeBackup({ ...backup, data: { 'fumble-sessions': raw } }),
       ).toThrow('backup-invalid-data');

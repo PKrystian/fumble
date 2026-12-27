@@ -11,7 +11,7 @@
           "type": "section",
           "name": "Awans i korzyści frakcji",
           "entries": [
-            "Jako członek należący do jednej z frakcji, zdobywający prawo do korzystania przez użytkowników z celami frakcji. Wyraża się w postaci punktów zabezpieczających na końcu własnej gry.",
+            "Postać należąca do jednej z frakcji zdobywa podczas przygód renomę za wykonywanie zadań zgodnych z celami frakcji. Wyraża się w postaci punktów zabezpieczających na końcu własnej gry.",
             {
               "type": "entries",
               "name": "Awans frakcji",
@@ -74,7 +74,7 @@
                       "type": "entries",
                       "name": "Weź udział w działaniach frakcji",
                       "entries": [
-                        "Możesz mieć udziały w zmiennych działaniach, które są powiązane z jednostką."
+                        "Możesz brać udział we wszystkich aktywnościach, które uznaje się za właściwe dla twojej frakcji."
                       ],
                       "id": "005"
                     },
@@ -96,7 +96,7 @@
                     },
                     {
                       "type": "entries",
-                      "name": "Zdobądź odznaki swojej frakcji",
+                      "name": "Otrzymaj insygnia swojej frakcji",
                       "entries": [
                         "Otrzymujesz insygnia swojej frakcji, przekształcone w przedmiot do noszenia lub trzymania.",
                         {
@@ -120,11 +120,11 @@
                               "Wisiorek"
                             ],
                             [
-                              "Enklawa Szmaragdów",
+                              "Szmaragdowa Enklawa",
                               "Zapięcie w kształcie liścia"
                             ],
                             [
-                              "Sojusz Lordów",
+                              "Sojusz Panów",
                               "Sygnet prawy (symbol po stronie dłoni)"
                             ],
                             [
@@ -164,7 +164,7 @@
                       "type": "entries",
                       "name": "Szkolenie frakcji",
                       "entries": [
-                        "Twoja jednostka może być zarządzana z zaawansowanymi programami do obsługi podstawowej przez moduł zestawu narzędzi. Szkolenie jest dostępne niż zwykłe szkolenie w zakresie narzędzi i trwa ostateczną wersję (125 dni przezstoju), ale za każdą biegłość należy korzystać z dodatkowego 125 sz jako koszt szkolenia.",
+                        "Twoja postać może skorzystać z przyspieszonego szkolenia w posługiwaniu się zestawami narzędzi najczęściej używanymi przez jej frakcję. Szkolenie jest dostępne niż zwykłe szkolenie w zakresie narzędzi i trwa ostateczną wersję (125 dni przestoju), ale za każdą biegłość należy korzystać z dodatkowego 125 sz jako koszt szkolenia.",
                         {
                           "type": "table",
                           "caption": "Szkolenie frakcji",
@@ -186,11 +186,11 @@
                               "{@item Smith's tools|phb}, {@item Leatherworker's tools|phb}, {@item Carpenter's tools|phb}, {@item Mason's tools|phb}, Pojazdy"
                             ],
                             [
-                              "Enklawa Szmaragdów",
+                              "Szmaragdowa Enklawa",
                               "{@item Herbalism kit|phb}, {@item Woodcarver's tools|phb}, {@item Cartographer's tools|phb}"
                             ],
                             [
-                              "Sojusz Lordów",
+                              "Sojusz Panów",
                               "{@item Jeweler's tools|phb}, {@item Mason's tools|phb}, {@item Navigator's tools|phb}, {@item Painter's supplies|phb}, zestaw do gier, dowolny standardowy język"
                             ],
                             [
@@ -214,7 +214,7 @@
                       "type": "entries",
                       "name": "Aktywność w czasie przestoju frakcji",
                       "entries": [
-                        "Dostępny jest dostęp do konkretnej grupy aktywności przestojowej, która daje dodatkowe korzyści, gdy z niej korzystasz. Jeśli twoja jednostka ma jakieś specjalne miejsce związane z sezonem sezonowym, możesz je znaleźć w Przewodniku Mistrza Lochów D&D Adventurers League."
+                        "Dostępny jest dostęp do konkretnej grupy aktywności przestojowej, która daje dodatkowe korzyści, gdy z niej korzystasz. Jeśli twoja jednostka ma jakieś specjalne miejsce związane z sezonem sezonowym, możesz je znaleźć w Przewodniku Mistrza Podziemi D&D Adventurers League."
                       ],
                       "id": "00e"
                     }
@@ -225,7 +225,7 @@
                   "type": "entries",
                   "name": "Stopień 4: Mentor",
                   "entries": [
-                    "Mentorzy do zaufanych uprawnień w obrębie biblioteki. Są postrzegani jako mistrzowie, jednostki przez jednostki i jako mentorzy przez tych uderzeń randze.",
+                    "Mentorzy cieszą się zaufaniem w swojej frakcji. Uważa się ich za orędowników jej przekonań, a członkowie niższej rangi widzą w nich nauczycieli.",
                     {
                       "type": "entries",
                       "name": "Zostań Mentorem",
@@ -304,7 +304,7 @@
                       "type": "entries",
                       "name": "Partnerzy w walce",
                       "entries": [
-                        "Ćwicząc wyzwanie przed przygodęmi, uczeń i mentor może zdobyć umiejętności bojowe. Kiedy uczniowie, jak i mentor, są objęci tą samą grupą poszukiwaczy ukrytych (muszą być razem przy tym samym ukradł, a nie tylko w tym samym Eposie), uczeń i mentor może zgłosić 5 przestojów przed zagrożeniami. Jeżeli jest to możliwe, uzyskają dodatkowe korzyści:",
+                        "Ćwicząc wyzwanie przed przygodami, uczeń i mentor może zdobyć umiejętności bojowe. Kiedy uczniowie, jak i mentor, są objęci tą samą grupą poszukiwaczy ukrytych (muszą być razem przy tym samym ukradł, a nie tylko w tym samym Eposie), uczeń i mentor może zgłosić 5 przestojów przed zagrożeniami. Jeżeli jest to możliwe, uzyskają dodatkowe korzyści:",
                         {
                           "type": "list",
                           "items": [
@@ -428,7 +428,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Szeregi",
+                  "name": "Rangi",
                   "entries": [
                     {
                       "type": "list",
@@ -478,7 +478,7 @@
                       "type": "list",
                       "items": [
                         "Wiara jest zabezpieczona przed złu - wiara w boga, samego siebie.",
-                        "Walka ze złem do wyjątkowych zadań, które wymagają wyjątkowej mocy i wytrzymałości.",
+                        "Walka ze złem to niezwykłe zadanie, które wymaga niezwykłej siły i odwagi.",
                         "Karanie złego czynu jest sprawiedliwe. Karanie złych myśli nie jest takie."
                       ]
                     }
@@ -495,7 +495,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Szeregi",
+                  "name": "Rangi",
                   "entries": [
                     {
                       "type": "list",
@@ -518,7 +518,7 @@
             },
             {
               "type": "entries",
-              "name": "Enklawa Szmaragdów",
+              "name": "Szmaragdowa Enklawa",
               "entries": [
                 "Szmaragdowa Enklawa to szeroko rozpowszechniona grupa przetrwania w dziczy, która jest dostępna dla zapewnienia zgodności, jednocześnie wykorzeniając nienaturalne użycie. Organizacja jest zdecentralizowana, konieczna i niepotrzebna. Barbarzyńcy, druidzi i łowcy o dobrym lub neutralnym charakterze są obiektami rzucanymi do Szmaragdowej Enklawy.",
                 {
@@ -557,7 +557,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Szeregi",
+                  "name": "Rangi",
                   "entries": [
                     {
                       "type": "list",
@@ -580,9 +580,9 @@
             },
             {
               "type": "entries",
-              "name": "Sojusz Lordów",
+              "name": "Sojusz Panów",
               "entries": [
-                "Sojusz Lordów to luźna koalicja wyznaczona przez organy objęte, które obejmują bezpieczne i bezpieczne działanie. Organizacja jest agresywna, bojowa i polityczna. Wojownicy i zaklinacze o legalnym lub neutralnym charakterze często przyciągają Sojusz Lordów.",
+                "Sojusz Panów to luźna koalicja wyznaczona przez organy objęte, które obejmują bezpieczne i bezpieczne działanie. Organizacja jest agresywna, bojowa i polityczna. Wojownicy i zaklinacze o praworządnym lub neutralnym charakterze często przyciągają Sojusz Panów.",
                 {
                   "type": "entries",
                   "name": "Cele",
@@ -592,7 +592,7 @@
                       "items": [
                         "bezpieczeństwo i bezpieczeństwo w miastach i innych osadach Faerûnu.",
                         "Utrzymuj eliminację koalicji przeciwko siłom nieporządku.",
-                        "Proaktywnie eliminuj uruchamianie dla wydanych uprawnień.",
+                        "Aktywnie usuwaj zagrożenia dla ustanowionych władz.",
                         "Przynieś cześć i chwałę swoim przywódcom i ojczyźnie."
                       ]
                     }
@@ -613,13 +613,13 @@
                   "type": "entries",
                   "name": "Cechy członkowskie",
                   "entries": [
-                    "Aby wyszukiwać i niszczyć zagrożenia dla swoich ojczyzn, zabezpieczenia Sojuszu Lordów muszą być dokładnie wyszkoleni w tym, co robią. Niewielu może dorównać swoim umiejętnościom w tej dziedzinie. Walczą o chwałę i bezpieczeństwo swojego ludu oraz o panów, którzy są kluczowi, i robią to z dumą. Jednak Sojusz Lordów może tylko zostać poddany, gdy jego członkowie \"dobrze się ze sobą bawią\", co wymaga pewnej dozy dyplomacji. Nieuczciwi agenci w ramach Sojuszu Lordów są rzadkością, ale znane są przypadki dezercji."
+                    "Aby wyszukiwać i niszczyć zagrożenia dla swoich ojczyzn, zabezpieczenia Sojuszu Panów muszą być dokładnie wyszkoleni w tym, co robią. Niewielu może dorównać swoim umiejętnościom w tej dziedzinie. Walczą o chwałę i bezpieczeństwo swojego ludu oraz o panów, którzy są kluczowi, i robią to z dumą. Jednak Sojusz Panów może tylko zostać poddany, gdy jego członkowie \"dobrze się ze sobą bawią\", co wymaga pewnej dozy dyplomacji. Nieuczciwi agenci w ramach Sojuszu Panów są rzadkością, ale znane są przypadki dezercji."
                   ],
                   "id": "034"
                 },
                 {
                   "type": "entries",
-                  "name": "Szeregi",
+                  "name": "Rangi",
                   "entries": [
                     {
                       "type": "list",
@@ -681,7 +681,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Szeregi",
+                  "name": "Rangi",
                   "entries": [
                     {
                       "type": "list",
@@ -712,7 +712,7 @@
       "type": "section",
       "name": "Awans i korzyści frakcji",
       "entries": [
-        "Jako członek należący do jednej z frakcji, zdobywający prawo do korzystania przez użytkowników z celami frakcji. Wyraża się w postaci punktów zabezpieczających na końcu własnej gry.",
+        "Postać należąca do jednej z frakcji zdobywa podczas przygód renomę za wykonywanie zadań zgodnych z celami frakcji. Wyraża się w postaci punktów zabezpieczających na końcu własnej gry.",
         {
           "type": "entries",
           "name": "Awans frakcji",
@@ -775,7 +775,7 @@
                   "type": "entries",
                   "name": "Weź udział w działaniach frakcji",
                   "entries": [
-                    "Możesz mieć udziały w zmiennych działaniach, które są powiązane z jednostką."
+                    "Możesz brać udział we wszystkich aktywnościach, które uznaje się za właściwe dla twojej frakcji."
                   ],
                   "id": "005"
                 },
@@ -797,7 +797,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Zdobądź odznaki swojej frakcji",
+                  "name": "Otrzymaj insygnia swojej frakcji",
                   "entries": [
                     "Otrzymujesz insygnia swojej frakcji, przekształcone w przedmiot do noszenia lub trzymania.",
                     {
@@ -821,11 +821,11 @@
                           "Wisiorek"
                         ],
                         [
-                          "Enklawa Szmaragdów",
+                          "Szmaragdowa Enklawa",
                           "Zapięcie w kształcie liścia"
                         ],
                         [
-                          "Sojusz Lordów",
+                          "Sojusz Panów",
                           "Sygnet prawy (symbol po stronie dłoni)"
                         ],
                         [
@@ -865,7 +865,7 @@
                   "type": "entries",
                   "name": "Szkolenie frakcji",
                   "entries": [
-                    "Twoja jednostka może być zarządzana z zaawansowanymi programami do obsługi podstawowej przez moduł zestawu narzędzi. Szkolenie jest dostępne niż zwykłe szkolenie w zakresie narzędzi i trwa ostateczną wersję (125 dni przezstoju), ale za każdą biegłość należy korzystać z dodatkowego 125 sz jako koszt szkolenia.",
+                    "Twoja postać może skorzystać z przyspieszonego szkolenia w posługiwaniu się zestawami narzędzi najczęściej używanymi przez jej frakcję. Szkolenie jest dostępne niż zwykłe szkolenie w zakresie narzędzi i trwa ostateczną wersję (125 dni przestoju), ale za każdą biegłość należy korzystać z dodatkowego 125 sz jako koszt szkolenia.",
                     {
                       "type": "table",
                       "caption": "Szkolenie frakcji",
@@ -887,11 +887,11 @@
                           "{@item Smith's tools|phb}, {@item Leatherworker's tools|phb}, {@item Carpenter's tools|phb}, {@item Mason's tools|phb}, Pojazdy"
                         ],
                         [
-                          "Enklawa Szmaragdów",
+                          "Szmaragdowa Enklawa",
                           "{@item Herbalism kit|phb}, {@item Woodcarver's tools|phb}, {@item Cartographer's tools|phb}"
                         ],
                         [
-                          "Sojusz Lordów",
+                          "Sojusz Panów",
                           "{@item Jeweler's tools|phb}, {@item Mason's tools|phb}, {@item Navigator's tools|phb}, {@item Painter's supplies|phb}, zestaw do gier, dowolny standardowy język"
                         ],
                         [
@@ -915,7 +915,7 @@
                   "type": "entries",
                   "name": "Aktywność w czasie przestoju frakcji",
                   "entries": [
-                    "Dostępny jest dostęp do konkretnej grupy aktywności przestojowej, która daje dodatkowe korzyści, gdy z niej korzystasz. Jeśli twoja jednostka ma jakieś specjalne miejsce związane z sezonem sezonowym, możesz je znaleźć w Przewodniku Mistrza Lochów D&D Adventurers League."
+                    "Dostępny jest dostęp do konkretnej grupy aktywności przestojowej, która daje dodatkowe korzyści, gdy z niej korzystasz. Jeśli twoja jednostka ma jakieś specjalne miejsce związane z sezonem sezonowym, możesz je znaleźć w Przewodniku Mistrza Podziemi D&D Adventurers League."
                   ],
                   "id": "00e"
                 }
@@ -926,7 +926,7 @@
               "type": "entries",
               "name": "Stopień 4: Mentor",
               "entries": [
-                "Mentorzy do zaufanych uprawnień w obrębie biblioteki. Są postrzegani jako mistrzowie, jednostki przez jednostki i jako mentorzy przez tych uderzeń randze.",
+                "Mentorzy cieszą się zaufaniem w swojej frakcji. Uważa się ich za orędowników jej przekonań, a członkowie niższej rangi widzą w nich nauczycieli.",
                 {
                   "type": "entries",
                   "name": "Zostań Mentorem",
@@ -1033,7 +1033,7 @@
               "type": "entries",
               "name": "Weź udział w działaniach frakcji",
               "entries": [
-                "Możesz mieć udziały w zmiennych działaniach, które są powiązane z jednostką."
+                "Możesz brać udział we wszystkich aktywnościach, które uznaje się za właściwe dla twojej frakcji."
               ],
               "id": "005"
             },
@@ -1055,7 +1055,7 @@
             },
             {
               "type": "entries",
-              "name": "Zdobądź odznaki swojej frakcji",
+              "name": "Otrzymaj insygnia swojej frakcji",
               "entries": [
                 "Otrzymujesz insygnia swojej frakcji, przekształcone w przedmiot do noszenia lub trzymania.",
                 {
@@ -1079,11 +1079,11 @@
                       "Wisiorek"
                     ],
                     [
-                      "Enklawa Szmaragdów",
+                      "Szmaragdowa Enklawa",
                       "Zapięcie w kształcie liścia"
                     ],
                     [
-                      "Sojusz Lordów",
+                      "Sojusz Panów",
                       "Sygnet prawy (symbol po stronie dłoni)"
                     ],
                     [
@@ -1123,7 +1123,7 @@
               "type": "entries",
               "name": "Szkolenie frakcji",
               "entries": [
-                "Twoja jednostka może być zarządzana z zaawansowanymi programami do obsługi podstawowej przez moduł zestawu narzędzi. Szkolenie jest dostępne niż zwykłe szkolenie w zakresie narzędzi i trwa ostateczną wersję (125 dni przezstoju), ale za każdą biegłość należy korzystać z dodatkowego 125 sz jako koszt szkolenia.",
+                "Twoja postać może skorzystać z przyspieszonego szkolenia w posługiwaniu się zestawami narzędzi najczęściej używanymi przez jej frakcję. Szkolenie jest dostępne niż zwykłe szkolenie w zakresie narzędzi i trwa ostateczną wersję (125 dni przestoju), ale za każdą biegłość należy korzystać z dodatkowego 125 sz jako koszt szkolenia.",
                 {
                   "type": "table",
                   "caption": "Szkolenie frakcji",
@@ -1145,11 +1145,11 @@
                       "{@item Smith's tools|phb}, {@item Leatherworker's tools|phb}, {@item Carpenter's tools|phb}, {@item Mason's tools|phb}, Pojazdy"
                     ],
                     [
-                      "Enklawa Szmaragdów",
+                      "Szmaragdowa Enklawa",
                       "{@item Herbalism kit|phb}, {@item Woodcarver's tools|phb}, {@item Cartographer's tools|phb}"
                     ],
                     [
-                      "Sojusz Lordów",
+                      "Sojusz Panów",
                       "{@item Jeweler's tools|phb}, {@item Mason's tools|phb}, {@item Navigator's tools|phb}, {@item Painter's supplies|phb}, zestaw do gier, dowolny standardowy język"
                     ],
                     [
@@ -1173,7 +1173,7 @@
               "type": "entries",
               "name": "Aktywność w czasie przestoju frakcji",
               "entries": [
-                "Dostępny jest dostęp do konkretnej grupy aktywności przestojowej, która daje dodatkowe korzyści, gdy z niej korzystasz. Jeśli twoja jednostka ma jakieś specjalne miejsce związane z sezonem sezonowym, możesz je znaleźć w Przewodniku Mistrza Lochów D&D Adventurers League."
+                "Dostępny jest dostęp do konkretnej grupy aktywności przestojowej, która daje dodatkowe korzyści, gdy z niej korzystasz. Jeśli twoja jednostka ma jakieś specjalne miejsce związane z sezonem sezonowym, możesz je znaleźć w Przewodniku Mistrza Podziemi D&D Adventurers League."
               ],
               "id": "00e"
             }
@@ -1184,7 +1184,7 @@
           "type": "entries",
           "name": "Stopień 4: Mentor",
           "entries": [
-            "Mentorzy do zaufanych uprawnień w obrębie biblioteki. Są postrzegani jako mistrzowie, jednostki przez jednostki i jako mentorzy przez tych uderzeń randze.",
+            "Mentorzy cieszą się zaufaniem w swojej frakcji. Uważa się ich za orędowników jej przekonań, a członkowie niższej rangi widzą w nich nauczycieli.",
             {
               "type": "entries",
               "name": "Zostań Mentorem",
@@ -1232,7 +1232,7 @@
           "type": "entries",
           "name": "Weź udział w działaniach frakcji",
           "entries": [
-            "Możesz mieć udziały w zmiennych działaniach, które są powiązane z jednostką."
+            "Możesz brać udział we wszystkich aktywnościach, które uznaje się za właściwe dla twojej frakcji."
           ],
           "id": "005"
         },
@@ -1254,7 +1254,7 @@
         },
         {
           "type": "entries",
-          "name": "Zdobądź odznaki swojej frakcji",
+          "name": "Otrzymaj insygnia swojej frakcji",
           "entries": [
             "Otrzymujesz insygnia swojej frakcji, przekształcone w przedmiot do noszenia lub trzymania.",
             {
@@ -1278,11 +1278,11 @@
                   "Wisiorek"
                 ],
                 [
-                  "Enklawa Szmaragdów",
+                  "Szmaragdowa Enklawa",
                   "Zapięcie w kształcie liścia"
                 ],
                 [
-                  "Sojusz Lordów",
+                  "Sojusz Panów",
                   "Sygnet prawy (symbol po stronie dłoni)"
                 ],
                 [
@@ -1301,7 +1301,7 @@
       "type": "entries",
       "name": "Weź udział w działaniach frakcji",
       "entries": [
-        "Możesz mieć udziały w zmiennych działaniach, które są powiązane z jednostką."
+        "Możesz brać udział we wszystkich aktywnościach, które uznaje się za właściwe dla twojej frakcji."
       ],
       "id": "005"
     },
@@ -1323,7 +1323,7 @@
     },
     "0:008": {
       "type": "entries",
-      "name": "Zdobądź odznaki swojej frakcji",
+      "name": "Otrzymaj insygnia swojej frakcji",
       "entries": [
         "Otrzymujesz insygnia swojej frakcji, przekształcone w przedmiot do noszenia lub trzymania.",
         {
@@ -1347,11 +1347,11 @@
               "Wisiorek"
             ],
             [
-              "Enklawa Szmaragdów",
+              "Szmaragdowa Enklawa",
               "Zapięcie w kształcie liścia"
             ],
             [
-              "Sojusz Lordów",
+              "Sojusz Panów",
               "Sygnet prawy (symbol po stronie dłoni)"
             ],
             [
@@ -1388,7 +1388,7 @@
           "type": "entries",
           "name": "Szkolenie frakcji",
           "entries": [
-            "Twoja jednostka może być zarządzana z zaawansowanymi programami do obsługi podstawowej przez moduł zestawu narzędzi. Szkolenie jest dostępne niż zwykłe szkolenie w zakresie narzędzi i trwa ostateczną wersję (125 dni przezstoju), ale za każdą biegłość należy korzystać z dodatkowego 125 sz jako koszt szkolenia.",
+            "Twoja postać może skorzystać z przyspieszonego szkolenia w posługiwaniu się zestawami narzędzi najczęściej używanymi przez jej frakcję. Szkolenie jest dostępne niż zwykłe szkolenie w zakresie narzędzi i trwa ostateczną wersję (125 dni przestoju), ale za każdą biegłość należy korzystać z dodatkowego 125 sz jako koszt szkolenia.",
             {
               "type": "table",
               "caption": "Szkolenie frakcji",
@@ -1410,11 +1410,11 @@
                   "{@item Smith's tools|phb}, {@item Leatherworker's tools|phb}, {@item Carpenter's tools|phb}, {@item Mason's tools|phb}, Pojazdy"
                 ],
                 [
-                  "Enklawa Szmaragdów",
+                  "Szmaragdowa Enklawa",
                   "{@item Herbalism kit|phb}, {@item Woodcarver's tools|phb}, {@item Cartographer's tools|phb}"
                 ],
                 [
-                  "Sojusz Lordów",
+                  "Sojusz Panów",
                   "{@item Jeweler's tools|phb}, {@item Mason's tools|phb}, {@item Navigator's tools|phb}, {@item Painter's supplies|phb}, zestaw do gier, dowolny standardowy język"
                 ],
                 [
@@ -1449,7 +1449,7 @@
       "type": "entries",
       "name": "Szkolenie frakcji",
       "entries": [
-        "Twoja jednostka może być zarządzana z zaawansowanymi programami do obsługi podstawowej przez moduł zestawu narzędzi. Szkolenie jest dostępne niż zwykłe szkolenie w zakresie narzędzi i trwa ostateczną wersję (125 dni przezstoju), ale za każdą biegłość należy korzystać z dodatkowego 125 sz jako koszt szkolenia.",
+        "Twoja postać może skorzystać z przyspieszonego szkolenia w posługiwaniu się zestawami narzędzi najczęściej używanymi przez jej frakcję. Szkolenie jest dostępne niż zwykłe szkolenie w zakresie narzędzi i trwa ostateczną wersję (125 dni przestoju), ale za każdą biegłość należy korzystać z dodatkowego 125 sz jako koszt szkolenia.",
         {
           "type": "table",
           "caption": "Szkolenie frakcji",
@@ -1471,11 +1471,11 @@
               "{@item Smith's tools|phb}, {@item Leatherworker's tools|phb}, {@item Carpenter's tools|phb}, {@item Mason's tools|phb}, Pojazdy"
             ],
             [
-              "Enklawa Szmaragdów",
+              "Szmaragdowa Enklawa",
               "{@item Herbalism kit|phb}, {@item Woodcarver's tools|phb}, {@item Cartographer's tools|phb}"
             ],
             [
-              "Sojusz Lordów",
+              "Sojusz Panów",
               "{@item Jeweler's tools|phb}, {@item Mason's tools|phb}, {@item Navigator's tools|phb}, {@item Painter's supplies|phb}, zestaw do gier, dowolny standardowy język"
             ],
             [
@@ -1496,7 +1496,7 @@
           "type": "entries",
           "name": "Aktywność w czasie przestoju frakcji",
           "entries": [
-            "Dostępny jest dostęp do konkretnej grupy aktywności przestojowej, która daje dodatkowe korzyści, gdy z niej korzystasz. Jeśli twoja jednostka ma jakieś specjalne miejsce związane z sezonem sezonowym, możesz je znaleźć w Przewodniku Mistrza Lochów D&D Adventurers League."
+            "Dostępny jest dostęp do konkretnej grupy aktywności przestojowej, która daje dodatkowe korzyści, gdy z niej korzystasz. Jeśli twoja jednostka ma jakieś specjalne miejsce związane z sezonem sezonowym, możesz je znaleźć w Przewodniku Mistrza Podziemi D&D Adventurers League."
           ],
           "id": "00e"
         }
@@ -1507,7 +1507,7 @@
       "type": "entries",
       "name": "Aktywność w czasie przestoju frakcji",
       "entries": [
-        "Dostępny jest dostęp do konkretnej grupy aktywności przestojowej, która daje dodatkowe korzyści, gdy z niej korzystasz. Jeśli twoja jednostka ma jakieś specjalne miejsce związane z sezonem sezonowym, możesz je znaleźć w Przewodniku Mistrza Lochów D&D Adventurers League."
+        "Dostępny jest dostęp do konkretnej grupy aktywności przestojowej, która daje dodatkowe korzyści, gdy z niej korzystasz. Jeśli twoja jednostka ma jakieś specjalne miejsce związane z sezonem sezonowym, możesz je znaleźć w Przewodniku Mistrza Podziemi D&D Adventurers League."
       ],
       "id": "00e"
     },
@@ -1515,7 +1515,7 @@
       "type": "entries",
       "name": "Stopień 4: Mentor",
       "entries": [
-        "Mentorzy do zaufanych uprawnień w obrębie biblioteki. Są postrzegani jako mistrzowie, jednostki przez jednostki i jako mentorzy przez tych uderzeń randze.",
+        "Mentorzy cieszą się zaufaniem w swojej frakcji. Uważa się ich za orędowników jej przekonań, a członkowie niższej rangi widzą w nich nauczycieli.",
         {
           "type": "entries",
           "name": "Zostań Mentorem",
@@ -1609,7 +1609,7 @@
                   "type": "entries",
                   "name": "Partnerzy w walce",
                   "entries": [
-                    "Ćwicząc wyzwanie przed przygodęmi, uczeń i mentor może zdobyć umiejętności bojowe. Kiedy uczniowie, jak i mentor, są objęci tą samą grupą poszukiwaczy ukrytych (muszą być razem przy tym samym ukradł, a nie tylko w tym samym Eposie), uczeń i mentor może zgłosić 5 przestojów przed zagrożeniami. Jeżeli jest to możliwe, uzyskają dodatkowe korzyści:",
+                    "Ćwicząc wyzwanie przed przygodami, uczeń i mentor może zdobyć umiejętności bojowe. Kiedy uczniowie, jak i mentor, są objęci tą samą grupą poszukiwaczy ukrytych (muszą być razem przy tym samym ukradł, a nie tylko w tym samym Eposie), uczeń i mentor może zgłosić 5 przestojów przed zagrożeniami. Jeżeli jest to możliwe, uzyskają dodatkowe korzyści:",
                     {
                       "type": "list",
                       "items": [
@@ -1733,7 +1733,7 @@
             },
             {
               "type": "entries",
-              "name": "Szeregi",
+              "name": "Rangi",
               "entries": [
                 {
                   "type": "list",
@@ -1783,7 +1783,7 @@
                   "type": "list",
                   "items": [
                     "Wiara jest zabezpieczona przed złu - wiara w boga, samego siebie.",
-                    "Walka ze złem do wyjątkowych zadań, które wymagają wyjątkowej mocy i wytrzymałości.",
+                    "Walka ze złem to niezwykłe zadanie, które wymaga niezwykłej siły i odwagi.",
                     "Karanie złego czynu jest sprawiedliwe. Karanie złych myśli nie jest takie."
                   ]
                 }
@@ -1800,7 +1800,7 @@
             },
             {
               "type": "entries",
-              "name": "Szeregi",
+              "name": "Rangi",
               "entries": [
                 {
                   "type": "list",
@@ -1823,7 +1823,7 @@
         },
         {
           "type": "entries",
-          "name": "Enklawa Szmaragdów",
+          "name": "Szmaragdowa Enklawa",
           "entries": [
             "Szmaragdowa Enklawa to szeroko rozpowszechniona grupa przetrwania w dziczy, która jest dostępna dla zapewnienia zgodności, jednocześnie wykorzeniając nienaturalne użycie. Organizacja jest zdecentralizowana, konieczna i niepotrzebna. Barbarzyńcy, druidzi i łowcy o dobrym lub neutralnym charakterze są obiektami rzucanymi do Szmaragdowej Enklawy.",
             {
@@ -1862,7 +1862,7 @@
             },
             {
               "type": "entries",
-              "name": "Szeregi",
+              "name": "Rangi",
               "entries": [
                 {
                   "type": "list",
@@ -1885,9 +1885,9 @@
         },
         {
           "type": "entries",
-          "name": "Sojusz Lordów",
+          "name": "Sojusz Panów",
           "entries": [
-            "Sojusz Lordów to luźna koalicja wyznaczona przez organy objęte, które obejmują bezpieczne i bezpieczne działanie. Organizacja jest agresywna, bojowa i polityczna. Wojownicy i zaklinacze o legalnym lub neutralnym charakterze często przyciągają Sojusz Lordów.",
+            "Sojusz Panów to luźna koalicja wyznaczona przez organy objęte, które obejmują bezpieczne i bezpieczne działanie. Organizacja jest agresywna, bojowa i polityczna. Wojownicy i zaklinacze o praworządnym lub neutralnym charakterze często przyciągają Sojusz Panów.",
             {
               "type": "entries",
               "name": "Cele",
@@ -1897,7 +1897,7 @@
                   "items": [
                     "bezpieczeństwo i bezpieczeństwo w miastach i innych osadach Faerûnu.",
                     "Utrzymuj eliminację koalicji przeciwko siłom nieporządku.",
-                    "Proaktywnie eliminuj uruchamianie dla wydanych uprawnień.",
+                    "Aktywnie usuwaj zagrożenia dla ustanowionych władz.",
                     "Przynieś cześć i chwałę swoim przywódcom i ojczyźnie."
                   ]
                 }
@@ -1918,13 +1918,13 @@
               "type": "entries",
               "name": "Cechy członkowskie",
               "entries": [
-                "Aby wyszukiwać i niszczyć zagrożenia dla swoich ojczyzn, zabezpieczenia Sojuszu Lordów muszą być dokładnie wyszkoleni w tym, co robią. Niewielu może dorównać swoim umiejętnościom w tej dziedzinie. Walczą o chwałę i bezpieczeństwo swojego ludu oraz o panów, którzy są kluczowi, i robią to z dumą. Jednak Sojusz Lordów może tylko zostać poddany, gdy jego członkowie \"dobrze się ze sobą bawią\", co wymaga pewnej dozy dyplomacji. Nieuczciwi agenci w ramach Sojuszu Lordów są rzadkością, ale znane są przypadki dezercji."
+                "Aby wyszukiwać i niszczyć zagrożenia dla swoich ojczyzn, zabezpieczenia Sojuszu Panów muszą być dokładnie wyszkoleni w tym, co robią. Niewielu może dorównać swoim umiejętnościom w tej dziedzinie. Walczą o chwałę i bezpieczeństwo swojego ludu oraz o panów, którzy są kluczowi, i robią to z dumą. Jednak Sojusz Panów może tylko zostać poddany, gdy jego członkowie \"dobrze się ze sobą bawią\", co wymaga pewnej dozy dyplomacji. Nieuczciwi agenci w ramach Sojuszu Panów są rzadkością, ale znane są przypadki dezercji."
               ],
               "id": "034"
             },
             {
               "type": "entries",
-              "name": "Szeregi",
+              "name": "Rangi",
               "entries": [
                 {
                   "type": "list",
@@ -1986,7 +1986,7 @@
             },
             {
               "type": "entries",
-              "name": "Szeregi",
+              "name": "Rangi",
               "entries": [
                 {
                   "type": "list",
@@ -2038,7 +2038,7 @@
               "type": "entries",
               "name": "Partnerzy w walce",
               "entries": [
-                "Ćwicząc wyzwanie przed przygodęmi, uczeń i mentor może zdobyć umiejętności bojowe. Kiedy uczniowie, jak i mentor, są objęci tą samą grupą poszukiwaczy ukrytych (muszą być razem przy tym samym ukradł, a nie tylko w tym samym Eposie), uczeń i mentor może zgłosić 5 przestojów przed zagrożeniami. Jeżeli jest to możliwe, uzyskają dodatkowe korzyści:",
+                "Ćwicząc wyzwanie przed przygodami, uczeń i mentor może zdobyć umiejętności bojowe. Kiedy uczniowie, jak i mentor, są objęci tą samą grupą poszukiwaczy ukrytych (muszą być razem przy tym samym ukradł, a nie tylko w tym samym Eposie), uczeń i mentor może zgłosić 5 przestojów przed zagrożeniami. Jeżeli jest to możliwe, uzyskają dodatkowe korzyści:",
                 {
                   "type": "list",
                   "items": [
@@ -2144,7 +2144,7 @@
           "type": "entries",
           "name": "Partnerzy w walce",
           "entries": [
-            "Ćwicząc wyzwanie przed przygodęmi, uczeń i mentor może zdobyć umiejętności bojowe. Kiedy uczniowie, jak i mentor, są objęci tą samą grupą poszukiwaczy ukrytych (muszą być razem przy tym samym ukradł, a nie tylko w tym samym Eposie), uczeń i mentor może zgłosić 5 przestojów przed zagrożeniami. Jeżeli jest to możliwe, uzyskają dodatkowe korzyści:",
+            "Ćwicząc wyzwanie przed przygodami, uczeń i mentor może zdobyć umiejętności bojowe. Kiedy uczniowie, jak i mentor, są objęci tą samą grupą poszukiwaczy ukrytych (muszą być razem przy tym samym ukradł, a nie tylko w tym samym Eposie), uczeń i mentor może zgłosić 5 przestojów przed zagrożeniami. Jeżeli jest to możliwe, uzyskają dodatkowe korzyści:",
             {
               "type": "list",
               "items": [
@@ -2179,7 +2179,7 @@
       "type": "entries",
       "name": "Partnerzy w walce",
       "entries": [
-        "Ćwicząc wyzwanie przed przygodęmi, uczeń i mentor może zdobyć umiejętności bojowe. Kiedy uczniowie, jak i mentor, są objęci tą samą grupą poszukiwaczy ukrytych (muszą być razem przy tym samym ukradł, a nie tylko w tym samym Eposie), uczeń i mentor może zgłosić 5 przestojów przed zagrożeniami. Jeżeli jest to możliwe, uzyskają dodatkowe korzyści:",
+        "Ćwicząc wyzwanie przed przygodami, uczeń i mentor może zdobyć umiejętności bojowe. Kiedy uczniowie, jak i mentor, są objęci tą samą grupą poszukiwaczy ukrytych (muszą być razem przy tym samym ukradł, a nie tylko w tym samym Eposie), uczeń i mentor może zgłosić 5 przestojów przed zagrożeniami. Jeżeli jest to możliwe, uzyskają dodatkowe korzyści:",
         {
           "type": "list",
           "items": [
@@ -2342,7 +2342,7 @@
         },
         {
           "type": "entries",
-          "name": "Szeregi",
+          "name": "Rangi",
           "entries": [
             {
               "type": "list",
@@ -2399,7 +2399,7 @@
     },
     "0:026": {
       "type": "entries",
-      "name": "Szeregi",
+      "name": "Rangi",
       "entries": [
         {
           "type": "list",
@@ -2443,7 +2443,7 @@
               "type": "list",
               "items": [
                 "Wiara jest zabezpieczona przed złu - wiara w boga, samego siebie.",
-                "Walka ze złem do wyjątkowych zadań, które wymagają wyjątkowej mocy i wytrzymałości.",
+                "Walka ze złem to niezwykłe zadanie, które wymaga niezwykłej siły i odwagi.",
                 "Karanie złego czynu jest sprawiedliwe. Karanie złych myśli nie jest takie."
               ]
             }
@@ -2460,7 +2460,7 @@
         },
         {
           "type": "entries",
-          "name": "Szeregi",
+          "name": "Rangi",
           "entries": [
             {
               "type": "list",
@@ -2505,7 +2505,7 @@
           "type": "list",
           "items": [
             "Wiara jest zabezpieczona przed złu - wiara w boga, samego siebie.",
-            "Walka ze złem do wyjątkowych zadań, które wymagają wyjątkowej mocy i wytrzymałości.",
+            "Walka ze złem to niezwykłe zadanie, które wymaga niezwykłej siły i odwagi.",
             "Karanie złego czynu jest sprawiedliwe. Karanie złych myśli nie jest takie."
           ]
         }
@@ -2522,7 +2522,7 @@
     },
     "0:02b": {
       "type": "entries",
-      "name": "Szeregi",
+      "name": "Rangi",
       "entries": [
         {
           "type": "list",
@@ -2539,7 +2539,7 @@
     },
     "0:02c": {
       "type": "entries",
-      "name": "Enklawa Szmaragdów",
+      "name": "Szmaragdowa Enklawa",
       "entries": [
         "Szmaragdowa Enklawa to szeroko rozpowszechniona grupa przetrwania w dziczy, która jest dostępna dla zapewnienia zgodności, jednocześnie wykorzeniając nienaturalne użycie. Organizacja jest zdecentralizowana, konieczna i niepotrzebna. Barbarzyńcy, druidzi i łowcy o dobrym lub neutralnym charakterze są obiektami rzucanymi do Szmaragdowej Enklawy.",
         {
@@ -2578,7 +2578,7 @@
         },
         {
           "type": "entries",
-          "name": "Szeregi",
+          "name": "Rangi",
           "entries": [
             {
               "type": "list",
@@ -2635,7 +2635,7 @@
     },
     "0:030": {
       "type": "entries",
-      "name": "Szeregi",
+      "name": "Rangi",
       "entries": [
         {
           "type": "list",
@@ -2652,9 +2652,9 @@
     },
     "0:031": {
       "type": "entries",
-      "name": "Sojusz Lordów",
+      "name": "Sojusz Panów",
       "entries": [
-        "Sojusz Lordów to luźna koalicja wyznaczona przez organy objęte, które obejmują bezpieczne i bezpieczne działanie. Organizacja jest agresywna, bojowa i polityczna. Wojownicy i zaklinacze o legalnym lub neutralnym charakterze często przyciągają Sojusz Lordów.",
+        "Sojusz Panów to luźna koalicja wyznaczona przez organy objęte, które obejmują bezpieczne i bezpieczne działanie. Organizacja jest agresywna, bojowa i polityczna. Wojownicy i zaklinacze o praworządnym lub neutralnym charakterze często przyciągają Sojusz Panów.",
         {
           "type": "entries",
           "name": "Cele",
@@ -2664,7 +2664,7 @@
               "items": [
                 "bezpieczeństwo i bezpieczeństwo w miastach i innych osadach Faerûnu.",
                 "Utrzymuj eliminację koalicji przeciwko siłom nieporządku.",
-                "Proaktywnie eliminuj uruchamianie dla wydanych uprawnień.",
+                "Aktywnie usuwaj zagrożenia dla ustanowionych władz.",
                 "Przynieś cześć i chwałę swoim przywódcom i ojczyźnie."
               ]
             }
@@ -2685,13 +2685,13 @@
           "type": "entries",
           "name": "Cechy członkowskie",
           "entries": [
-            "Aby wyszukiwać i niszczyć zagrożenia dla swoich ojczyzn, zabezpieczenia Sojuszu Lordów muszą być dokładnie wyszkoleni w tym, co robią. Niewielu może dorównać swoim umiejętnościom w tej dziedzinie. Walczą o chwałę i bezpieczeństwo swojego ludu oraz o panów, którzy są kluczowi, i robią to z dumą. Jednak Sojusz Lordów może tylko zostać poddany, gdy jego członkowie \"dobrze się ze sobą bawią\", co wymaga pewnej dozy dyplomacji. Nieuczciwi agenci w ramach Sojuszu Lordów są rzadkością, ale znane są przypadki dezercji."
+            "Aby wyszukiwać i niszczyć zagrożenia dla swoich ojczyzn, zabezpieczenia Sojuszu Panów muszą być dokładnie wyszkoleni w tym, co robią. Niewielu może dorównać swoim umiejętnościom w tej dziedzinie. Walczą o chwałę i bezpieczeństwo swojego ludu oraz o panów, którzy są kluczowi, i robią to z dumą. Jednak Sojusz Panów może tylko zostać poddany, gdy jego członkowie \"dobrze się ze sobą bawią\", co wymaga pewnej dozy dyplomacji. Nieuczciwi agenci w ramach Sojuszu Panów są rzadkością, ale znane są przypadki dezercji."
           ],
           "id": "034"
         },
         {
           "type": "entries",
-          "name": "Szeregi",
+          "name": "Rangi",
           "entries": [
             {
               "type": "list",
@@ -2721,7 +2721,7 @@
           "items": [
             "bezpieczeństwo i bezpieczeństwo w miastach i innych osadach Faerûnu.",
             "Utrzymuj eliminację koalicji przeciwko siłom nieporządku.",
-            "Proaktywnie eliminuj uruchamianie dla wydanych uprawnień.",
+            "Aktywnie usuwaj zagrożenia dla ustanowionych władz.",
             "Przynieś cześć i chwałę swoim przywódcom i ojczyźnie."
           ]
         }
@@ -2742,13 +2742,13 @@
       "type": "entries",
       "name": "Cechy członkowskie",
       "entries": [
-        "Aby wyszukiwać i niszczyć zagrożenia dla swoich ojczyzn, zabezpieczenia Sojuszu Lordów muszą być dokładnie wyszkoleni w tym, co robią. Niewielu może dorównać swoim umiejętnościom w tej dziedzinie. Walczą o chwałę i bezpieczeństwo swojego ludu oraz o panów, którzy są kluczowi, i robią to z dumą. Jednak Sojusz Lordów może tylko zostać poddany, gdy jego członkowie \"dobrze się ze sobą bawią\", co wymaga pewnej dozy dyplomacji. Nieuczciwi agenci w ramach Sojuszu Lordów są rzadkością, ale znane są przypadki dezercji."
+        "Aby wyszukiwać i niszczyć zagrożenia dla swoich ojczyzn, zabezpieczenia Sojuszu Panów muszą być dokładnie wyszkoleni w tym, co robią. Niewielu może dorównać swoim umiejętnościom w tej dziedzinie. Walczą o chwałę i bezpieczeństwo swojego ludu oraz o panów, którzy są kluczowi, i robią to z dumą. Jednak Sojusz Panów może tylko zostać poddany, gdy jego członkowie \"dobrze się ze sobą bawią\", co wymaga pewnej dozy dyplomacji. Nieuczciwi agenci w ramach Sojuszu Panów są rzadkością, ale znane są przypadki dezercji."
       ],
       "id": "034"
     },
     "0:035": {
       "type": "entries",
-      "name": "Szeregi",
+      "name": "Rangi",
       "entries": [
         {
           "type": "list",
@@ -2804,7 +2804,7 @@
         },
         {
           "type": "entries",
-          "name": "Szeregi",
+          "name": "Rangi",
           "entries": [
             {
               "type": "list",
@@ -2861,7 +2861,7 @@
     },
     "0:03a": {
       "type": "entries",
-      "name": "Szeregi",
+      "name": "Rangi",
       "entries": [
         {
           "type": "list",

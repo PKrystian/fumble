@@ -113,7 +113,7 @@
           "title": "Jest tam kilka szalonych potworów.",
           "credit": "Emi Tanji",
           "expectsLightBackground": true,
-          "altText": "Beholder: Dziesięć stosowania ma jednoaście oczu! Grick: Uważaj na jego dziób! Gray Slaad: W niczym nie przypomina sałatki! Fuj! Jest tam kilka szalonych potworów. Lepiej trzymaj się z nami!",
+          "altText": "Obserwator: Dziesięć stosowania ma jednoaście oczu! Grick: Uważaj na jego dziób! Gray Slaad: W niczym nie przypomina sałatki! Fuj! Jest tam kilka szalonych potworów. Lepiej trzymaj się z nami!",
           "width": 2175,
           "height": 2925
         },
@@ -165,7 +165,7 @@
           "title": "Czas na przygodę!",
           "credit": "Emi Tanji",
           "expectsLightBackground": true,
-          "altText": "Czas na użycie! Hej! Możesz mieć moją mapę. Mam już najlepszego skarba. błyszcząca skała. Mój przyjaciel siorbany. Zaśnieżone wzgórze. Strzeżcie się gigantów. Skarb? Duża woda. Goblin Manekiny. Miasto Gob. Dankwooda.",
+          "altText": "Czas na przygodę! Hej! Możesz wziąć moją mapę. Ja już mam najlepszy skarb. Najbłyszczący kamień. Mój przyjaciel Slurpy. Śnieżne wzgórza. Uwaga na olbrzymy. Skarb? Wielka woda. Głupie gobliny. Goblin-miasto. Dankwood.",
           "width": 2175,
           "height": 2925
         },
@@ -226,7 +226,7 @@
               "height": 2925
             },
             "To magiczna torba, która może przyprawić futrzanego przyjaciela, aby być pierwszym w przygodzie!",
-            "Rzuć {@dice 2d6|two, 6-sided dice} Skorzystaj z wykresów, aby zobaczyć, jakie produkty pochodzą z jego elementów!",
+            "Rzuć {@dice 2d6|dwiema kośćmi sześciościennymi} Skorzystaj z wykresów, aby zobaczyć, jakie produkty pochodzą z jego elementów!",
             {
               "type": "list",
               "style": "list-no-bullets",
@@ -1017,7 +1017,7 @@
           "height": 2925
         },
         "To magiczna torba, która może przyprawić futrzanego przyjaciela, aby być pierwszym w przygodzie!",
-        "Rzuć {@dice 2d6|two, 6-sided dice} Skorzystaj z wykresów, aby zobaczyć, jakie produkty pochodzą z jego elementów!",
+        "Rzuć {@dice 2d6|dwiema kośćmi sześciościennymi} Skorzystaj z wykresów, aby zobaczyć, jakie produkty pochodzą z jego elementów!",
         {
           "type": "list",
           "style": "list-no-bullets",
@@ -1693,7 +1693,7 @@
       "name": "Muk i przyjaciele",
       "page": 26,
       "entries": [
-        "Witamy w świecie Muka, małego, dzielnego goblina i jego wiernego towarzysza, {@creature Birdsquirrel|AWM}. Mieszkają w Gob-Town, głęboko w Lesie Dankwood, wraz z ich goblińskimi użytkownikami, kopiąc larwy, budując domy z gliny i zbierając jadalne orzechy, korzenie i jagody na swoje goblińskie uczty.",
+        "Witamy w świecie Muka, małego, dzielnego goblina i jego wiernego towarzysza, {@creature Birdsquirrel|AWM}. Mieszkają w Gob-Town, głęboko w Lesie Dankwood, z całą gromadą goblińskich przyjaciół: wykopują larwy, lepią domy z błota i zbierają jadalne orzechy, korzonki i jagody na goblińskie uczty.",
         "Ale Dankwood to magiczne miejsce zamieszkiwane przez potwory i starożytne ruiny. Mukujemy wiele eksperymentatorów eksplorujących swój dom i napotkaliśmy wiele stworzeń - niektóre przyjazne i inne bardzo zrzędliwe.",
         "Przyjaciel Muka, ekscentryczny czarodziej-gnom, Doonwaggle, który stworzył {@creature Birdsquirrel|AWM}, wiele rzeczy, które można zrobić dla Muka w Dankwood. Doonwaggle ciągle wymyśla nowe eksperymenty i wymaga ich składników, co dotyczy Muka i jego przyjaciół.",
         {
@@ -1714,7 +1714,7 @@
             "Ta książka przygodowa zawiera własną obsadę postaci, z których dwie gry mogą być wykorzystywane z funkcjami poszukiwawczymi. Każdy bohater jest postacią, która może zostać przedstawiona graczowi, aby przekazać mu wyobrażenie o tym, jaka jest jego postać, lub może zostać wykorzystana przez samodzielnie wymyślonego, zupełnie nową historię.",
             {
               "type": "inset",
-              "name": "Lubisz haki przygodowe?",
+              "name": "Lubisz zaczepki przygód?",
               "page": 26,
               "entries": [
                 "Oto lista zabawnych pomysłów, na które Muk i przyjaciele mogą natknąć się w Dankwood. Można je przechowywać!",
@@ -1813,7 +1813,7 @@
               "name": "Wam i Rikruku",
               "page": 27,
               "entries": [
-                "Wam to twardy wojownik o złotym sercu. Jest starsza od Muka i prowadzącya go, jak wyniki w Dankwood. sezon kilka temu znalezionego porzuconego w lesie małego goblina, nadała imię Rikruk. Wam wierzy, że goblińscy bogowie dali jej Rikruka, aby wywyższyć na wielką wodę goblinów.",
+                "Wam to twardy wojownik o złotym sercu. Jest starsza od Muka i prowadzący go, jak wyniki w Dankwood. sezon kilka temu znalezionego porzuconego w lesie małego goblina, nadała imię Rikruk. Wam wierzy, że goblińscy bogowie dali jej Rikruka, aby wywyższyć na wielką wodę goblinów.",
                 {
                   "type": "image",
                   "href": {
@@ -1934,7 +1934,7 @@
                   "name": "Nieurodzajny",
                   "page": 27,
                   "entries": [
-                    "Slurpy to goblin, przyjaciel Muka, który mieszka w pobliżu Wielkiej Wody. udostępnić skarbów i wiele sekretnych miejsc. Jego najcenniejszą aplikacją jest Najbłyszcząca Skała, sprytnie wygrana od głupiego, ludzka poszukiwacza przez znajomego Grega."
+                    "Slurpy to zaprzyjaźniony z Mukiem goblin, który mieszka w pobliżu Wielkiej Wody. Uwielbia polować na skarby i zna wiele tajemnych miejsc. Jego najcenniejszą własnością jest Najbłyszczący Kamień, który sprytnie wygrał od niemądrego poszukiwacza przygód, człowieka imieniem Greg."
                   ],
                   "id": "019"
                 }
@@ -1999,9 +1999,9 @@
                   "page": 28,
                   "name": "Pytania, które należy zadać:",
                   "items": [
-                    "Jakie jeszcze urządzenia są dostępne w zupie wiedźmy?",
+                    "Jakie inne składniki trafią do zupy wiedźmy?",
                     "Dlaczego wiedźma robi zupę?",
-                    "Czy ona jest zrzędliwa? A może ona ma słaby punkt?",
+                    "Czy jest zrzędliwa? A może ma słaby punkt?",
                     "Czy ona ma jakieś zwierzęta?",
                     "Czy jest samotna?"
                   ]
@@ -2054,7 +2054,7 @@
               "name": "Wielka Wodna Siorba",
               "page": 28,
               "entries": [
-                "Wielka Woda do miejsca, do którego dotarłeś do niewielkiej przestrzeni goblinów. Starsi mówią, że wieża wielka czarodzieja kiedyś na wyspie pośrodku Wielkiej Wody. Czarodziej stworzył gigantycznego potwora, który pływał na wyspie i widział wszystkich skarbów w wieży. Legenda głosi, że pewnego dnia, dawno temu, czarodziej rzucił zakazane zaklęcie i cała wieża zatonnęła w jeziorze, a wraz z nim wszystkie jej skarby.",
+                "Wielka Woda do miejsca, do którego dotarłeś do niewielkiej przestrzeni goblinów. Starsi mówią, że wieża wielka czarodzieja kiedyś na wyspie pośrodku Wielkiej Wody. Czarodziej stworzył gigantycznego potwora, który pływał na wyspie i widział wszystkich skarbów w wieży. Legenda głosi, że pewnego dnia, dawno temu, czarodziej rzucił zakazane zaklęcie i cała wieża zatonęła w jeziorze, a wraz z nim wszystkie jej skarby.",
                 "Wielka woda do przypadkowego i magicznego miejsca, do którego prowadzą dane, ale Lord Fishbone pochodzi, że ktoś może przejąć pod wodą i do niej dotrzeć, może sprawdzić, czy jest tam skarb.",
                 {
                   "type": "list",
@@ -2063,7 +2063,7 @@
                   "items": [
                     "Jak głęboko pod wodą znajduje się wieża?",
                     "Jakie są pogłoski na temat skarbu wykorzystywanego w wieży?",
-                    "Jak dojdziesz do {@creature Big Water Slurpent|AWM}? Czy lubi zjadać gobliny? Czy można przejść do aplikacji za pomocą magii?",
+                    "Jak dojdziesz do {@creature Big Water Slurpent|AWM}? Czy lubi zjadać gobliny? Czy potrafisz to zmniejszyć za pomocą magii?",
                     "Czy powstaje magiczna mikstura z roślin leśnych, która pozwala na Mukowi i jego odprowadzanie pod wodą?"
                   ]
                 }
@@ -2082,10 +2082,10 @@
                   "page": 28,
                   "name": "Pytania, które należy zadać:",
                   "items": [
-                    "Dlaczego Dum-Dums podlega grzechotkę?",
+                    "Dlaczego Dum-Dumy zabrały grzechotkę?",
                     "Czy grzechotka jest magiczna?",
                     "Gdzie ukryta jest grzechotka?",
-                    "Jak Muk może nastąpić bez uruchomienia?"
+                    "Jak Muk może zdobyć grzechotkę, nie wszczynając bójki?"
                   ]
                 }
               ],
@@ -2096,15 +2096,15 @@
               "name": "Król Krasnoludów",
               "page": 29,
               "entries": [
-                "Zaraz po dotarciu do Śnieżnych Wzgórz znajduje się jaskinia, o której opowiada wiele goblinom, gdy są występowani kielichami. Jaskinia ta zwana jest Jaskinią Olbrzyma, ponieważ krążą pogłoski, że jest domem dla... {@creature Hill Giant, Blorbo|AWM|bardzo zrzędliwy olbrzym ze wzgórza}. Wiadomości, że Wzgórzowe Olbrzymy zjadają gobliny, które zabłąkały się zbyt daleko od Gob-Town, więc tylko głupie gobliny udają się do Jaskini Olbrzyma.",
+                "Zaraz po dotarciu do Śnieżnych Wzgórz znajduje się jaskinia, o której opowiada wiele goblinom, gdy są występowanie kielichami. Jaskinia ta zwana jest Jaskinią Olbrzyma, ponieważ krążą pogłoski, że jest domem dla... {@creature Hill Giant, Blorbo|AWM|bardzo zrzędliwy olbrzym ze wzgórza}. Wiadomości, że Wzgórzowe Olbrzymy zjadają gobliny, które zabłąkały się zbyt daleko od Gob-Town, więc tylko głupie gobliny udają się do Jaskini Olbrzyma.",
                 "Ale istnieje inna historia, która głosi, że dawno temu król krasnoludów pojawił się tam w poszukiwaniu legendarnego kamienia pochodzącego znanego jako Orle Oko. Nigdy nie wyruszyłem ze swoich wypraw. Gobliny widziały krasnoludy królewskie, ale nigdy nie zaglądały do Jaskini Olbrzyma, a gobliny boją się krasnoludów, więc nikt im nie powiedział o ich królu.",
-                "Ale teraz Muk znalazł {@creature dwarf|AWM} płacze w Dankwood, jest córką króla i tęskni za tatą. Czy Mukowi i jego przyjaciołom uda się uruchomić początek wzgórzu giganta i może być pierwszym królem krasnoludów?",
+                "Ale teraz Muk znalazł {@creature dwarf|AWM} płacze w Dankwood, jest córką króla i tęskni za tatą. Czy Mukowi i jego przyjaciołom uda się uruchomić początek wzgórzu olbrzyma i może być pierwszym królem krasnoludów?",
                 {
                   "type": "list",
                   "page": 29,
                   "name": "Pytania, które należy zadać:",
                   "items": [
-                    "Jak Muk przedostaje się przez zrzędliwego giganta ze wzgórza?",
+                    "Jak Muk przedostaje się przez zrzędliwego olbrzyma ze wzgórza?",
                     "Czy Orle Oko uśpiło króla krasnoludów w magiczny sen?",
                     "Czy ocalenie króla sprawia, że krasnoludy i gobliny występują?"
                   ]
@@ -2120,7 +2120,7 @@
           "name": "Potwory",
           "page": 29,
           "entries": [
-            "Moduł potwory został uproszczone/zmodyfikowany na potrzeby gry Muk's Adventures. Następujące bloki statystyczne są przeznaczone do celów informacyjnych. Można to zrobić lub uzyskać dostęp, co chcesz, aby dostosować go do swojej historii.",
+            "Poniższe potwory zostały uproszczone lub zmienione na potrzeby Przygód Muka. Następujące bloki statystyczne są przeznaczone do celów informacyjnych. Można to zrobić lub uzyskać dostęp, co chcesz, aby dostosować go do swojej historii.",
             {
               "type": "image",
               "href": {
@@ -2136,14 +2136,14 @@
               "type": "statblock",
               "tag": "creature",
               "source": "AWM",
-              "name": "Wielka Wodna Siorba",
+              "name": "Wielki Wodny Chłept",
               "page": 29,
               "style": "narrow"
             },
             {
               "type": "statblock",
-              "name": "Wielka Wodna Siorba",
-              "prop": "potwórFluf",
+              "name": "Wielki Wodny Chłept",
+              "prop": "monsterFluff",
               "source": "AWM",
               "page": 29,
               "data": {
@@ -2156,14 +2156,14 @@
               "type": "statblock",
               "tag": "creature",
               "source": "AWM",
-              "name": "Ptasia wiewiórka",
+              "name": "Ptakowiewiórka",
               "page": 30,
               "style": "narrow"
             },
             {
               "type": "statblock",
-              "name": "Ptasia wiewiórka",
-              "prop": "potwórFluf",
+              "name": "Ptakowiewiórka",
+              "prop": "monsterFluff",
               "source": "AWM",
               "page": 30,
               "data": {
@@ -2183,7 +2183,7 @@
             {
               "type": "statblock",
               "name": "Małpa Boontu",
-              "prop": "potwórFluf",
+              "prop": "monsterFluff",
               "source": "AWM",
               "page": 30,
               "data": {
@@ -2203,7 +2203,7 @@
             {
               "type": "statblock",
               "name": "Merfolk z Kryształowej Jaskini",
-              "prop": "potwórFluf",
+              "prop": "monsterFluff",
               "source": "AWM",
               "page": 31,
               "data": {
@@ -2216,14 +2216,14 @@
               "type": "statblock",
               "tag": "creature",
               "source": "AWM",
-              "name": "Wiedźma Dankwood",
+              "name": "Wiedźma z Dankwood",
               "page": 31,
               "style": "narrow"
             },
             {
               "type": "statblock",
-              "name": "Wiedźma Dankwood",
-              "prop": "potwórFluf",
+              "name": "Wiedźma z Dankwood",
+              "prop": "monsterFluff",
               "source": "AWM",
               "page": 31,
               "data": {
@@ -2236,34 +2236,14 @@
               "type": "statblock",
               "tag": "creature",
               "source": "AWM",
-              "name": "Dum-Dum Goblin",
+              "name": "Goblin Dum-Dum",
               "page": 32,
               "style": "narrow"
             },
             {
               "type": "statblock",
-              "name": "Dum-Dum Goblin",
-              "prop": "potwórFluf",
-              "source": "AWM",
-              "page": 32,
-              "data": {
-                "renderCompact": {
-                  "isSkipRootName": true
-                }
-              }
-            },
-            {
-              "type": "statblock",
-              "tag": "creature",
-              "source": "AWM",
-              "name": "Karzeł",
-              "page": 32,
-              "style": "narrow"
-            },
-            {
-              "type": "statblock",
-              "name": "Karzeł",
-              "prop": "potwórFluf",
+              "name": "Goblin Dum-Dum",
+              "prop": "monsterFluff",
               "source": "AWM",
               "page": 32,
               "data": {
@@ -2276,14 +2256,34 @@
               "type": "statblock",
               "tag": "creature",
               "source": "AWM",
-              "name": "Wielki Kroom, Fioletowy Robak",
+              "name": "Krasnolud",
+              "page": 32,
+              "style": "narrow"
+            },
+            {
+              "type": "statblock",
+              "name": "Krasnolud",
+              "prop": "monsterFluff",
+              "source": "AWM",
+              "page": 32,
+              "data": {
+                "renderCompact": {
+                  "isSkipRootName": true
+                }
+              }
+            },
+            {
+              "type": "statblock",
+              "tag": "creature",
+              "source": "AWM",
+              "name": "Wielki Kroom, Purpurowy Robak",
               "page": 33,
               "style": "narrow"
             },
             {
               "type": "statblock",
-              "name": "Wielki Kroom, Fioletowy Robak",
-              "prop": "potwórFluf",
+              "name": "Wielki Kroom, Purpurowy Robak",
+              "prop": "monsterFluff",
               "source": "AWM",
               "page": 33,
               "data": {
@@ -2296,14 +2296,14 @@
               "type": "statblock",
               "tag": "creature",
               "source": "AWM",
-              "name": "Hangry Otyugh",
+              "name": "Wygłodniały Otyugh",
               "page": 33,
               "style": "narrow"
             },
             {
               "type": "statblock",
-              "name": "Hangry Otyugh",
-              "prop": "potwórFluf",
+              "name": "Wygłodniały Otyugh",
+              "prop": "monsterFluff",
               "source": "AWM",
               "page": 33,
               "data": {
@@ -2316,14 +2316,14 @@
               "type": "statblock",
               "tag": "creature",
               "source": "AWM",
-              "name": "Hill Giant, Blorbo",
+              "name": "Wzgórzowy Olbrzym, Blorbo",
               "page": 34,
               "style": "narrow"
             },
             {
               "type": "statblock",
-              "name": "Hill Giant, Blorbo",
-              "prop": "potwórFluf",
+              "name": "Wzgórzowy Olbrzym, Blorbo",
+              "prop": "monsterFluff",
               "source": "AWM",
               "page": 34,
               "data": {
@@ -2336,14 +2336,14 @@
               "type": "statblock",
               "tag": "creature",
               "source": "AWM",
-              "name": "Saleeth z Couatl",
+              "name": "Saleeth Couatl",
               "page": 34,
               "style": "narrow"
             },
             {
               "type": "statblock",
-              "name": "Saleeth z Couatl",
-              "prop": "potwórFluf",
+              "name": "Saleeth Couatl",
+              "prop": "monsterFluff",
               "source": "AWM",
               "page": 34,
               "data": {
@@ -2363,12 +2363,12 @@
             {
               "type": "quote",
               "entries": [
-                "Twój gobliny z Dankwood! W swoim czasie podróżowałem daleko i szeroko i nigdy nie spotkałem się z wyjątkowymi i dostępnymi goblinów jak te. Być może jest to magiczna istota samego Dankwood, ponieważ istniała pogłoski, że ten las był starożytnym sanktuarium netheryjskiego czarodzieja, ale kto ma to powiedzieć? Ten świat jest cudowny i gdziekolwiek się udasz, coś nowego, co będzie olśniewać i zadziwiać!"
+                "Ach te gobliny z Dankwood! W swoim czasie podróżowałem daleko i szeroko i nigdy nie spotkałem tak wyjątkowych i interesujących goblinów jak te. Być może jest to spowodowane magiczną naturą samego Dankwood, ponieważ kiedyś krążyły pogłoski, że ten las był starożytnym sanktuarium potężnego netheryjskiego czarodzieja, ale kto ma to powiedzieć? Ten świat jest cudowny i gdziekolwiek się udasz, znajdziesz coś nowego, co będzie olśniewać i zadziwiać!"
               ],
               "by": "Strażnicy Liściaste Skiptoes"
             },
-            "Gobliny z Dankwood do innego zastosowania goblinów, ale są o wiele delikatniejsze i bardziej artystyczne niż dzikie i nieokrzesane gobliny tego świata.",
-            "Są ciekawe i praktyczne połączenie z aplikacjami leśnymi, które często się komunikują. Są szybkie, zwinne i uwielbiają eksplorować. Z tego względu są oni zajęci przez kontrolowach i przewodników.",
+            "Gobliny z Dankwood są podobne do innych zwykłych goblinów, ale są o wiele delikatniejsze i bardziej artystyczne niż dzikie i nieokrzesane gobliny tego świata.",
+            "Są ciekawskie i mają magiczną więź z małymi leśnymi stworzeniami, z którymi często się przyjaźnią. Są szybkie, zwinne i uwielbiają eksplorować. Z tego powodu są świetnymi poszukiwaczami przygód i przewodnikami.",
             {
               "type": "statblock",
               "tag": "race",
@@ -2391,14 +2391,14 @@
                 "type": "internal",
                 "path": "book/AWM/00033.webp"
               },
-              "title": "Przygoda z Mukiem: Karty Postaci",
+              "title": "Przygoda z Mukiem: karty postaci",
               "credit": "Emi Tanji",
               "expectsLightBackground": true,
-              "altText": "Przygoda z Mukiem: Karty Postaci",
+              "altText": "Przygoda z Mukiem: karty postaci",
               "width": 2175,
               "height": 2100
             },
-            "Stwórz swój {@i własny} Poszukiwacz detektyw Dankwood lub wciel się w jednego z bohaterów goblinów!",
+            "Stwórz {@i własnego} poszukiwacza przygód z Dankwood albo zagraj jednym z goblińskich bohaterów!",
             {
               "type": "gallery",
               "images": [
@@ -2492,7 +2492,7 @@
               "page": 44,
               "style": "text-center",
               "entries": [
-                "Przeszkody i zagrożenia, które nie powodują zagrożenia, wystąpią razem.",
+                "Przeszkody i wrogowie nie mają szans, jeśli trzymamy się razem i współpracujemy.",
                 {
                   "type": "entries",
                   "name": "Dziękuję",
@@ -2547,7 +2547,7 @@
         "Ta książka przygodowa zawiera własną obsadę postaci, z których dwie gry mogą być wykorzystywane z funkcjami poszukiwawczymi. Każdy bohater jest postacią, która może zostać przedstawiona graczowi, aby przekazać mu wyobrażenie o tym, jaka jest jego postać, lub może zostać wykorzystana przez samodzielnie wymyślonego, zupełnie nową historię.",
         {
           "type": "inset",
-          "name": "Lubisz haki przygodowe?",
+          "name": "Lubisz zaczepki przygód?",
           "page": 26,
           "entries": [
             "Oto lista zabawnych pomysłów, na które Muk i przyjaciele mogą natknąć się w Dankwood. Można je przechowywać!",
@@ -2646,7 +2646,7 @@
           "name": "Wam i Rikruku",
           "page": 27,
           "entries": [
-            "Wam to twardy wojownik o złotym sercu. Jest starsza od Muka i prowadzącya go, jak wyniki w Dankwood. sezon kilka temu znalezionego porzuconego w lesie małego goblina, nadała imię Rikruk. Wam wierzy, że goblińscy bogowie dali jej Rikruka, aby wywyższyć na wielką wodę goblinów.",
+            "Wam to twardy wojownik o złotym sercu. Jest starsza od Muka i prowadzący go, jak wyniki w Dankwood. sezon kilka temu znalezionego porzuconego w lesie małego goblina, nadała imię Rikruk. Wam wierzy, że goblińscy bogowie dali jej Rikruka, aby wywyższyć na wielką wodę goblinów.",
             {
               "type": "image",
               "href": {
@@ -2767,7 +2767,7 @@
               "name": "Nieurodzajny",
               "page": 27,
               "entries": [
-                "Slurpy to goblin, przyjaciel Muka, który mieszka w pobliżu Wielkiej Wody. udostępnić skarbów i wiele sekretnych miejsc. Jego najcenniejszą aplikacją jest Najbłyszcząca Skała, sprytnie wygrana od głupiego, ludzka poszukiwacza przez znajomego Grega."
+                "Slurpy to zaprzyjaźniony z Mukiem goblin, który mieszka w pobliżu Wielkiej Wody. Uwielbia polować na skarby i zna wiele tajemnych miejsc. Jego najcenniejszą własnością jest Najbłyszczący Kamień, który sprytnie wygrał od niemądrego poszukiwacza przygód, człowieka imieniem Greg."
               ],
               "id": "019"
             }
@@ -2822,7 +2822,7 @@
       "name": "Wam i Rikruku",
       "page": 27,
       "entries": [
-        "Wam to twardy wojownik o złotym sercu. Jest starsza od Muka i prowadzącya go, jak wyniki w Dankwood. sezon kilka temu znalezionego porzuconego w lesie małego goblina, nadała imię Rikruk. Wam wierzy, że goblińscy bogowie dali jej Rikruka, aby wywyższyć na wielką wodę goblinów.",
+        "Wam to twardy wojownik o złotym sercu. Jest starsza od Muka i prowadzący go, jak wyniki w Dankwood. sezon kilka temu znalezionego porzuconego w lesie małego goblina, nadała imię Rikruk. Wam wierzy, że goblińscy bogowie dali jej Rikruka, aby wywyższyć na wielką wodę goblinów.",
         {
           "type": "image",
           "href": {
@@ -2889,7 +2889,7 @@
       "name": "Nieurodzajny",
       "page": 27,
       "entries": [
-        "Slurpy to goblin, przyjaciel Muka, który mieszka w pobliżu Wielkiej Wody. udostępnić skarbów i wiele sekretnych miejsc. Jego najcenniejszą aplikacją jest Najbłyszcząca Skała, sprytnie wygrana od głupiego, ludzka poszukiwacza przez znajomego Grega."
+        "Slurpy to zaprzyjaźniony z Mukiem goblin, który mieszka w pobliżu Wielkiej Wody. Uwielbia polować na skarby i zna wiele tajemnych miejsc. Jego najcenniejszą własnością jest Najbłyszczący Kamień, który sprytnie wygrał od niemądrego poszukiwacza przygód, człowieka imieniem Greg."
       ],
       "id": "019"
     },
@@ -2948,9 +2948,9 @@
               "page": 28,
               "name": "Pytania, które należy zadać:",
               "items": [
-                "Jakie jeszcze urządzenia są dostępne w zupie wiedźmy?",
+                "Jakie inne składniki trafią do zupy wiedźmy?",
                 "Dlaczego wiedźma robi zupę?",
-                "Czy ona jest zrzędliwa? A może ona ma słaby punkt?",
+                "Czy jest zrzędliwa? A może ma słaby punkt?",
                 "Czy ona ma jakieś zwierzęta?",
                 "Czy jest samotna?"
               ]
@@ -3003,7 +3003,7 @@
           "name": "Wielka Wodna Siorba",
           "page": 28,
           "entries": [
-            "Wielka Woda do miejsca, do którego dotarłeś do niewielkiej przestrzeni goblinów. Starsi mówią, że wieża wielka czarodzieja kiedyś na wyspie pośrodku Wielkiej Wody. Czarodziej stworzył gigantycznego potwora, który pływał na wyspie i widział wszystkich skarbów w wieży. Legenda głosi, że pewnego dnia, dawno temu, czarodziej rzucił zakazane zaklęcie i cała wieża zatonnęła w jeziorze, a wraz z nim wszystkie jej skarby.",
+            "Wielka Woda do miejsca, do którego dotarłeś do niewielkiej przestrzeni goblinów. Starsi mówią, że wieża wielka czarodzieja kiedyś na wyspie pośrodku Wielkiej Wody. Czarodziej stworzył gigantycznego potwora, który pływał na wyspie i widział wszystkich skarbów w wieży. Legenda głosi, że pewnego dnia, dawno temu, czarodziej rzucił zakazane zaklęcie i cała wieża zatonęła w jeziorze, a wraz z nim wszystkie jej skarby.",
             "Wielka woda do przypadkowego i magicznego miejsca, do którego prowadzą dane, ale Lord Fishbone pochodzi, że ktoś może przejąć pod wodą i do niej dotrzeć, może sprawdzić, czy jest tam skarb.",
             {
               "type": "list",
@@ -3012,7 +3012,7 @@
               "items": [
                 "Jak głęboko pod wodą znajduje się wieża?",
                 "Jakie są pogłoski na temat skarbu wykorzystywanego w wieży?",
-                "Jak dojdziesz do {@creature Big Water Slurpent|AWM}? Czy lubi zjadać gobliny? Czy można przejść do aplikacji za pomocą magii?",
+                "Jak dojdziesz do {@creature Big Water Slurpent|AWM}? Czy lubi zjadać gobliny? Czy potrafisz to zmniejszyć za pomocą magii?",
                 "Czy powstaje magiczna mikstura z roślin leśnych, która pozwala na Mukowi i jego odprowadzanie pod wodą?"
               ]
             }
@@ -3031,10 +3031,10 @@
               "page": 28,
               "name": "Pytania, które należy zadać:",
               "items": [
-                "Dlaczego Dum-Dums podlega grzechotkę?",
+                "Dlaczego Dum-Dumy zabrały grzechotkę?",
                 "Czy grzechotka jest magiczna?",
                 "Gdzie ukryta jest grzechotka?",
-                "Jak Muk może nastąpić bez uruchomienia?"
+                "Jak Muk może zdobyć grzechotkę, nie wszczynając bójki?"
               ]
             }
           ],
@@ -3045,15 +3045,15 @@
           "name": "Król Krasnoludów",
           "page": 29,
           "entries": [
-            "Zaraz po dotarciu do Śnieżnych Wzgórz znajduje się jaskinia, o której opowiada wiele goblinom, gdy są występowani kielichami. Jaskinia ta zwana jest Jaskinią Olbrzyma, ponieważ krążą pogłoski, że jest domem dla... {@creature Hill Giant, Blorbo|AWM|bardzo zrzędliwy olbrzym ze wzgórza}. Wiadomości, że Wzgórzowe Olbrzymy zjadają gobliny, które zabłąkały się zbyt daleko od Gob-Town, więc tylko głupie gobliny udają się do Jaskini Olbrzyma.",
+            "Zaraz po dotarciu do Śnieżnych Wzgórz znajduje się jaskinia, o której opowiada wiele goblinom, gdy są występowanie kielichami. Jaskinia ta zwana jest Jaskinią Olbrzyma, ponieważ krążą pogłoski, że jest domem dla... {@creature Hill Giant, Blorbo|AWM|bardzo zrzędliwy olbrzym ze wzgórza}. Wiadomości, że Wzgórzowe Olbrzymy zjadają gobliny, które zabłąkały się zbyt daleko od Gob-Town, więc tylko głupie gobliny udają się do Jaskini Olbrzyma.",
             "Ale istnieje inna historia, która głosi, że dawno temu król krasnoludów pojawił się tam w poszukiwaniu legendarnego kamienia pochodzącego znanego jako Orle Oko. Nigdy nie wyruszyłem ze swoich wypraw. Gobliny widziały krasnoludy królewskie, ale nigdy nie zaglądały do Jaskini Olbrzyma, a gobliny boją się krasnoludów, więc nikt im nie powiedział o ich królu.",
-            "Ale teraz Muk znalazł {@creature dwarf|AWM} płacze w Dankwood, jest córką króla i tęskni za tatą. Czy Mukowi i jego przyjaciołom uda się uruchomić początek wzgórzu giganta i może być pierwszym królem krasnoludów?",
+            "Ale teraz Muk znalazł {@creature dwarf|AWM} płacze w Dankwood, jest córką króla i tęskni za tatą. Czy Mukowi i jego przyjaciołom uda się uruchomić początek wzgórzu olbrzyma i może być pierwszym królem krasnoludów?",
             {
               "type": "list",
               "page": 29,
               "name": "Pytania, które należy zadać:",
               "items": [
-                "Jak Muk przedostaje się przez zrzędliwego giganta ze wzgórza?",
+                "Jak Muk przedostaje się przez zrzędliwego olbrzyma ze wzgórza?",
                 "Czy Orle Oko uśpiło króla krasnoludów w magiczny sen?",
                 "Czy ocalenie króla sprawia, że krasnoludy i gobliny występują?"
               ]
@@ -3113,9 +3113,9 @@
           "page": 28,
           "name": "Pytania, które należy zadać:",
           "items": [
-            "Jakie jeszcze urządzenia są dostępne w zupie wiedźmy?",
+            "Jakie inne składniki trafią do zupy wiedźmy?",
             "Dlaczego wiedźma robi zupę?",
-            "Czy ona jest zrzędliwa? A może ona ma słaby punkt?",
+            "Czy jest zrzędliwa? A może ma słaby punkt?",
             "Czy ona ma jakieś zwierzęta?",
             "Czy jest samotna?"
           ]
@@ -3159,7 +3159,7 @@
       "name": "Wielka Wodna Siorba",
       "page": 28,
       "entries": [
-        "Wielka Woda do miejsca, do którego dotarłeś do niewielkiej przestrzeni goblinów. Starsi mówią, że wieża wielka czarodzieja kiedyś na wyspie pośrodku Wielkiej Wody. Czarodziej stworzył gigantycznego potwora, który pływał na wyspie i widział wszystkich skarbów w wieży. Legenda głosi, że pewnego dnia, dawno temu, czarodziej rzucił zakazane zaklęcie i cała wieża zatonnęła w jeziorze, a wraz z nim wszystkie jej skarby.",
+        "Wielka Woda do miejsca, do którego dotarłeś do niewielkiej przestrzeni goblinów. Starsi mówią, że wieża wielka czarodzieja kiedyś na wyspie pośrodku Wielkiej Wody. Czarodziej stworzył gigantycznego potwora, który pływał na wyspie i widział wszystkich skarbów w wieży. Legenda głosi, że pewnego dnia, dawno temu, czarodziej rzucił zakazane zaklęcie i cała wieża zatonęła w jeziorze, a wraz z nim wszystkie jej skarby.",
         "Wielka woda do przypadkowego i magicznego miejsca, do którego prowadzą dane, ale Lord Fishbone pochodzi, że ktoś może przejąć pod wodą i do niej dotrzeć, może sprawdzić, czy jest tam skarb.",
         {
           "type": "list",
@@ -3168,7 +3168,7 @@
           "items": [
             "Jak głęboko pod wodą znajduje się wieża?",
             "Jakie są pogłoski na temat skarbu wykorzystywanego w wieży?",
-            "Jak dojdziesz do {@creature Big Water Slurpent|AWM}? Czy lubi zjadać gobliny? Czy można przejść do aplikacji za pomocą magii?",
+            "Jak dojdziesz do {@creature Big Water Slurpent|AWM}? Czy lubi zjadać gobliny? Czy potrafisz to zmniejszyć za pomocą magii?",
             "Czy powstaje magiczna mikstura z roślin leśnych, która pozwala na Mukowi i jego odprowadzanie pod wodą?"
           ]
         }
@@ -3187,10 +3187,10 @@
           "page": 28,
           "name": "Pytania, które należy zadać:",
           "items": [
-            "Dlaczego Dum-Dums podlega grzechotkę?",
+            "Dlaczego Dum-Dumy zabrały grzechotkę?",
             "Czy grzechotka jest magiczna?",
             "Gdzie ukryta jest grzechotka?",
-            "Jak Muk może nastąpić bez uruchomienia?"
+            "Jak Muk może zdobyć grzechotkę, nie wszczynając bójki?"
           ]
         }
       ],
@@ -3201,15 +3201,15 @@
       "name": "Król Krasnoludów",
       "page": 29,
       "entries": [
-        "Zaraz po dotarciu do Śnieżnych Wzgórz znajduje się jaskinia, o której opowiada wiele goblinom, gdy są występowani kielichami. Jaskinia ta zwana jest Jaskinią Olbrzyma, ponieważ krążą pogłoski, że jest domem dla... {@creature Hill Giant, Blorbo|AWM|bardzo zrzędliwy olbrzym ze wzgórza}. Wiadomości, że Wzgórzowe Olbrzymy zjadają gobliny, które zabłąkały się zbyt daleko od Gob-Town, więc tylko głupie gobliny udają się do Jaskini Olbrzyma.",
+        "Zaraz po dotarciu do Śnieżnych Wzgórz znajduje się jaskinia, o której opowiada wiele goblinom, gdy są występowanie kielichami. Jaskinia ta zwana jest Jaskinią Olbrzyma, ponieważ krążą pogłoski, że jest domem dla... {@creature Hill Giant, Blorbo|AWM|bardzo zrzędliwy olbrzym ze wzgórza}. Wiadomości, że Wzgórzowe Olbrzymy zjadają gobliny, które zabłąkały się zbyt daleko od Gob-Town, więc tylko głupie gobliny udają się do Jaskini Olbrzyma.",
         "Ale istnieje inna historia, która głosi, że dawno temu król krasnoludów pojawił się tam w poszukiwaniu legendarnego kamienia pochodzącego znanego jako Orle Oko. Nigdy nie wyruszyłem ze swoich wypraw. Gobliny widziały krasnoludy królewskie, ale nigdy nie zaglądały do Jaskini Olbrzyma, a gobliny boją się krasnoludów, więc nikt im nie powiedział o ich królu.",
-        "Ale teraz Muk znalazł {@creature dwarf|AWM} płacze w Dankwood, jest córką króla i tęskni za tatą. Czy Mukowi i jego przyjaciołom uda się uruchomić początek wzgórzu giganta i może być pierwszym królem krasnoludów?",
+        "Ale teraz Muk znalazł {@creature dwarf|AWM} płacze w Dankwood, jest córką króla i tęskni za tatą. Czy Mukowi i jego przyjaciołom uda się uruchomić początek wzgórzu olbrzyma i może być pierwszym królem krasnoludów?",
         {
           "type": "list",
           "page": 29,
           "name": "Pytania, które należy zadać:",
           "items": [
-            "Jak Muk przedostaje się przez zrzędliwego giganta ze wzgórza?",
+            "Jak Muk przedostaje się przez zrzędliwego olbrzyma ze wzgórza?",
             "Czy Orle Oko uśpiło króla krasnoludów w magiczny sen?",
             "Czy ocalenie króla sprawia, że krasnoludy i gobliny występują?"
           ]
@@ -3222,7 +3222,7 @@
       "name": "Potwory",
       "page": 29,
       "entries": [
-        "Moduł potwory został uproszczone/zmodyfikowany na potrzeby gry Muk's Adventures. Następujące bloki statystyczne są przeznaczone do celów informacyjnych. Można to zrobić lub uzyskać dostęp, co chcesz, aby dostosować go do swojej historii.",
+        "Poniższe potwory zostały uproszczone lub zmienione na potrzeby Przygód Muka. Następujące bloki statystyczne są przeznaczone do celów informacyjnych. Można to zrobić lub uzyskać dostęp, co chcesz, aby dostosować go do swojej historii.",
         {
           "type": "image",
           "href": {
@@ -3238,14 +3238,14 @@
           "type": "statblock",
           "tag": "creature",
           "source": "AWM",
-          "name": "Wielka Wodna Siorba",
+          "name": "Wielki Wodny Chłept",
           "page": 29,
           "style": "narrow"
         },
         {
           "type": "statblock",
-          "name": "Wielka Wodna Siorba",
-          "prop": "potwórFluf",
+          "name": "Wielki Wodny Chłept",
+          "prop": "monsterFluff",
           "source": "AWM",
           "page": 29,
           "data": {
@@ -3258,14 +3258,14 @@
           "type": "statblock",
           "tag": "creature",
           "source": "AWM",
-          "name": "Ptasia wiewiórka",
+          "name": "Ptakowiewiórka",
           "page": 30,
           "style": "narrow"
         },
         {
           "type": "statblock",
-          "name": "Ptasia wiewiórka",
-          "prop": "potwórFluf",
+          "name": "Ptakowiewiórka",
+          "prop": "monsterFluff",
           "source": "AWM",
           "page": 30,
           "data": {
@@ -3285,7 +3285,7 @@
         {
           "type": "statblock",
           "name": "Małpa Boontu",
-          "prop": "potwórFluf",
+          "prop": "monsterFluff",
           "source": "AWM",
           "page": 30,
           "data": {
@@ -3305,7 +3305,7 @@
         {
           "type": "statblock",
           "name": "Merfolk z Kryształowej Jaskini",
-          "prop": "potwórFluf",
+          "prop": "monsterFluff",
           "source": "AWM",
           "page": 31,
           "data": {
@@ -3318,14 +3318,14 @@
           "type": "statblock",
           "tag": "creature",
           "source": "AWM",
-          "name": "Wiedźma Dankwood",
+          "name": "Wiedźma z Dankwood",
           "page": 31,
           "style": "narrow"
         },
         {
           "type": "statblock",
-          "name": "Wiedźma Dankwood",
-          "prop": "potwórFluf",
+          "name": "Wiedźma z Dankwood",
+          "prop": "monsterFluff",
           "source": "AWM",
           "page": 31,
           "data": {
@@ -3338,34 +3338,14 @@
           "type": "statblock",
           "tag": "creature",
           "source": "AWM",
-          "name": "Dum-Dum Goblin",
+          "name": "Goblin Dum-Dum",
           "page": 32,
           "style": "narrow"
         },
         {
           "type": "statblock",
-          "name": "Dum-Dum Goblin",
-          "prop": "potwórFluf",
-          "source": "AWM",
-          "page": 32,
-          "data": {
-            "renderCompact": {
-              "isSkipRootName": true
-            }
-          }
-        },
-        {
-          "type": "statblock",
-          "tag": "creature",
-          "source": "AWM",
-          "name": "Karzeł",
-          "page": 32,
-          "style": "narrow"
-        },
-        {
-          "type": "statblock",
-          "name": "Karzeł",
-          "prop": "potwórFluf",
+          "name": "Goblin Dum-Dum",
+          "prop": "monsterFluff",
           "source": "AWM",
           "page": 32,
           "data": {
@@ -3378,14 +3358,34 @@
           "type": "statblock",
           "tag": "creature",
           "source": "AWM",
-          "name": "Wielki Kroom, Fioletowy Robak",
+          "name": "Krasnolud",
+          "page": 32,
+          "style": "narrow"
+        },
+        {
+          "type": "statblock",
+          "name": "Krasnolud",
+          "prop": "monsterFluff",
+          "source": "AWM",
+          "page": 32,
+          "data": {
+            "renderCompact": {
+              "isSkipRootName": true
+            }
+          }
+        },
+        {
+          "type": "statblock",
+          "tag": "creature",
+          "source": "AWM",
+          "name": "Wielki Kroom, Purpurowy Robak",
           "page": 33,
           "style": "narrow"
         },
         {
           "type": "statblock",
-          "name": "Wielki Kroom, Fioletowy Robak",
-          "prop": "potwórFluf",
+          "name": "Wielki Kroom, Purpurowy Robak",
+          "prop": "monsterFluff",
           "source": "AWM",
           "page": 33,
           "data": {
@@ -3398,14 +3398,14 @@
           "type": "statblock",
           "tag": "creature",
           "source": "AWM",
-          "name": "Hangry Otyugh",
+          "name": "Wygłodniały Otyugh",
           "page": 33,
           "style": "narrow"
         },
         {
           "type": "statblock",
-          "name": "Hangry Otyugh",
-          "prop": "potwórFluf",
+          "name": "Wygłodniały Otyugh",
+          "prop": "monsterFluff",
           "source": "AWM",
           "page": 33,
           "data": {
@@ -3418,14 +3418,14 @@
           "type": "statblock",
           "tag": "creature",
           "source": "AWM",
-          "name": "Hill Giant, Blorbo",
+          "name": "Wzgórzowy Olbrzym, Blorbo",
           "page": 34,
           "style": "narrow"
         },
         {
           "type": "statblock",
-          "name": "Hill Giant, Blorbo",
-          "prop": "potwórFluf",
+          "name": "Wzgórzowy Olbrzym, Blorbo",
+          "prop": "monsterFluff",
           "source": "AWM",
           "page": 34,
           "data": {
@@ -3438,14 +3438,14 @@
           "type": "statblock",
           "tag": "creature",
           "source": "AWM",
-          "name": "Saleeth z Couatl",
+          "name": "Saleeth Couatl",
           "page": 34,
           "style": "narrow"
         },
         {
           "type": "statblock",
-          "name": "Saleeth z Couatl",
-          "prop": "potwórFluf",
+          "name": "Saleeth Couatl",
+          "prop": "monsterFluff",
           "source": "AWM",
           "page": 34,
           "data": {
@@ -3465,12 +3465,12 @@
         {
           "type": "quote",
           "entries": [
-            "Twój gobliny z Dankwood! W swoim czasie podróżowałem daleko i szeroko i nigdy nie spotkałem się z wyjątkowymi i dostępnymi goblinów jak te. Być może jest to magiczna istota samego Dankwood, ponieważ istniała pogłoski, że ten las był starożytnym sanktuarium netheryjskiego czarodzieja, ale kto ma to powiedzieć? Ten świat jest cudowny i gdziekolwiek się udasz, coś nowego, co będzie olśniewać i zadziwiać!"
+            "Ach te gobliny z Dankwood! W swoim czasie podróżowałem daleko i szeroko i nigdy nie spotkałem tak wyjątkowych i interesujących goblinów jak te. Być może jest to spowodowane magiczną naturą samego Dankwood, ponieważ kiedyś krążyły pogłoski, że ten las był starożytnym sanktuarium potężnego netheryjskiego czarodzieja, ale kto ma to powiedzieć? Ten świat jest cudowny i gdziekolwiek się udasz, znajdziesz coś nowego, co będzie olśniewać i zadziwiać!"
           ],
           "by": "Strażnicy Liściaste Skiptoes"
         },
-        "Gobliny z Dankwood do innego zastosowania goblinów, ale są o wiele delikatniejsze i bardziej artystyczne niż dzikie i nieokrzesane gobliny tego świata.",
-        "Są ciekawe i praktyczne połączenie z aplikacjami leśnymi, które często się komunikują. Są szybkie, zwinne i uwielbiają eksplorować. Z tego względu są oni zajęci przez kontrolowach i przewodników.",
+        "Gobliny z Dankwood są podobne do innych zwykłych goblinów, ale są o wiele delikatniejsze i bardziej artystyczne niż dzikie i nieokrzesane gobliny tego świata.",
+        "Są ciekawskie i mają magiczną więź z małymi leśnymi stworzeniami, z którymi często się przyjaźnią. Są szybkie, zwinne i uwielbiają eksplorować. Z tego powodu są świetnymi poszukiwaczami przygód i przewodnikami.",
         {
           "type": "statblock",
           "tag": "race",
@@ -3493,14 +3493,14 @@
             "type": "internal",
             "path": "book/AWM/00033.webp"
           },
-          "title": "Przygoda z Mukiem: Karty Postaci",
+          "title": "Przygoda z Mukiem: karty postaci",
           "credit": "Emi Tanji",
           "expectsLightBackground": true,
-          "altText": "Przygoda z Mukiem: Karty Postaci",
+          "altText": "Przygoda z Mukiem: karty postaci",
           "width": 2175,
           "height": 2100
         },
-        "Stwórz swój {@i własny} Poszukiwacz detektyw Dankwood lub wciel się w jednego z bohaterów goblinów!",
+        "Stwórz {@i własnego} poszukiwacza przygód z Dankwood albo zagraj jednym z goblińskich bohaterów!",
         {
           "type": "gallery",
           "images": [
@@ -3594,7 +3594,7 @@
           "page": 44,
           "style": "text-center",
           "entries": [
-            "Przeszkody i zagrożenia, które nie powodują zagrożenia, wystąpią razem.",
+            "Przeszkody i wrogowie nie mają szans, jeśli trzymamy się razem i współpracujemy.",
             {
               "type": "entries",
               "name": "Dziękuję",

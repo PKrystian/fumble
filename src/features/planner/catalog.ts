@@ -1,3 +1,5 @@
+import { subclassChoices } from '@/features/character/subclassChoices';
+import type { ContentMode } from '@/features/ui/contentModeStore';
 import type { ClassEntry, ClassFeature } from '@/data/compendium/types';
 import {
   findBookSubclass,
@@ -104,15 +106,19 @@ export function tableExtras(
 export function subclassOptions(
   catalog: SpellbookCatalog,
   classId: string,
+  mode: ContentMode = 'all',
+  selected = '',
 ): Array<{ value: string; name: string }> {
   const english = catalog.classes.find((item) => item.id === classId);
+  const translated = catalog.localizedClasses.find((item) => item.id === classId);
   const localized =
-    catalog.localizedClasses.find((item) => item.id === classId) ?? english;
-  if (!english || !localized) return [];
-  return english.subclasses.map((sub, index) => ({
-    value: subclassValue(sub),
-    name: localized.subclasses[index]?.name ?? sub.name,
-  }));
+    translated?.subclasses.length === english?.subclasses.length ? translated : english;
+  const at =
+    english?.subclasses.findIndex((sub) => subclassValue(sub) === selected) ?? -1;
+  return subclassChoices(localized, english, {
+    mode,
+    selected: localized?.subclasses[at],
+  }).map((item) => ({ value: subclassValue(item.english), name: item.label }));
 }
 
 export function className(catalog: SpellbookCatalog, classId: string): string {

@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Copy, Download, ExternalLink, RefreshCw } from 'lucide-react';
+import { Copy, Download, ExternalLink, RefreshCw, Pencil } from 'lucide-react';
 import type { CompendiumEntryBase, ItemEntry } from '@/data/compendium/types';
+import { agreeRarity } from '@/features/compendium/creatureMeta';
 import { parseMarkup } from '@/features/compendium/markup';
 import { OriginalName } from '@/features/ui/OriginalName';
 import { Button, Select, TextInput } from '@/features/ui/primitives';
@@ -72,7 +73,7 @@ export function LootResultPanel({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 [overflow-wrap:anywhere]">
           <p className="text-xs uppercase text-ink-400">{t('dm.loot.selectedResult')}</p>
-          <h2 id="loot-result-title" className="section-title">
+          <h2 id="loot-result-title" className="panel-title">
             {title}
           </h2>
           <time
@@ -89,7 +90,7 @@ export function LootResultPanel({
             setEditing(true);
           }}
         >
-          {t('dm.loot.rename')}
+          <Pencil size={16} aria-hidden="true" /> {t('dm.loot.rename')}
         </Button>
       </div>
       {editing && (
@@ -110,8 +111,10 @@ export function LootResultPanel({
               onChange={(event) => setName(event.target.value)}
             />
           </label>
-          <Button type="submit">{t('dm.loot.saveName')}</Button>
           <Button onClick={() => setEditing(false)}>{t('common.cancel')}</Button>
+          <Button type="submit" variant="primary">
+            {t('dm.loot.saveName')}
+          </Button>
         </form>
       )}
       <div className={panelClass('space-y-2 p-4 text-sm text-ink-300')}>
@@ -207,7 +210,9 @@ export function LootResultPanel({
                   isUsableByParty(
                     {
                       ...row.item,
+                      name: base.name,
                       type: base.type,
+                      propertyRefs: base.propertyRefs ?? [],
                       ...(base.weaponCategory
                         ? { weaponCategory: base.weaponCategory }
                         : {}),
@@ -221,15 +226,20 @@ export function LootResultPanel({
                   display: displayLootItem(snapshotItem(base), catalog, locale),
                 }))
                 .sort((a, b) => a.display.name.localeCompare(b.display.name, locale));
+              const known = canonical.find(
+                (entry) => entry.id === (row.base ?? row.item).id,
+              );
               const usable = row.base
                 ? {
                     ...row.item,
+                    name: row.base.name,
                     type: row.base.type,
+                    propertyRefs: known?.propertyRefs ?? [],
                     ...(row.base.weaponCategory
                       ? { weaponCategory: row.base.weaponCategory }
                       : {}),
                   }
-                : row.item;
+                : { ...row.item, propertyRefs: known?.propertyRefs ?? [] };
               return (
                 <li
                   key={`${row.item.id}-${index}`}
@@ -249,7 +259,9 @@ export function LootResultPanel({
                       <OriginalName name={item.original} className="ml-2" />
                     </div>
                     <p className="text-ink-300">
-                      {[item.type, item.rarity].filter(Boolean).join(' - ')}
+                      {[item.type, agreeRarity(item.rarity, item.type)]
+                        .filter(Boolean)
+                        .join(' - ')}
                     </p>
                   </div>
                   <p className="text-xs text-ink-400">{item.source}</p>
@@ -292,21 +304,16 @@ export function LootResultPanel({
                           ))}
                         </Select>
                       </label>
-                      {!row.base && (
-                        <p className="notice">
-                          {t(
-                            choices.length
-                              ? 'dm.loot.chooseBase'
-                              : 'dm.loot.noBaseChoices',
-                          )}
-                        </p>
+                      {!row.base && choices.length === 0 && (
+                        <p className="notice">{t('dm.loot.noBaseChoices')}</p>
                       )}
                       {bases.length < row.baseIds.length && (
                         <p className="text-xs text-ink-400">{t('dm.loot.baseMissing')}</p>
                       )}
                     </>
                   )}
-                  {result.context.party.length > 0 &&
+                  {usableByNames(usable, result.context.party, t('character.unnamed'))
+                    .length < result.context.party.length &&
                     (row.item.type !== 'Generic Variant' || row.base) && (
                       <p className="text-xs text-ink-400">
                         {t('dm.loot.matchedCharacters', {

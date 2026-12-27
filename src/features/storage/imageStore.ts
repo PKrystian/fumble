@@ -1,6 +1,7 @@
 import { openImageDatabase, type ImageBackend } from './imageDatabase';
 
 export const IMAGE_REF_PREFIX = 'fumble-image:';
+export const KEPT_PREFIX = 'fumble.unreadable.';
 export const IMAGE_MIN_LENGTH = 4096;
 export const UNUSED_IMAGE_AGE = 24 * 60 * 60 * 1000;
 const PREPARE_TIMEOUT = 3000;
@@ -104,17 +105,17 @@ export function saveWithImages(storage: Storage, key: string, text: string): voi
   });
 }
 
-function fumbleKeys(storage: Storage): string[] {
+function keysWith(storage: Storage, prefixes: string[]): string[] {
   const keys: string[] = [];
   for (let index = 0; index < storage.length; index++) {
     const key = storage.key(index);
-    if (key?.startsWith('fumble-')) keys.push(key);
+    if (key && prefixes.some((prefix) => key.startsWith(prefix))) keys.push(key);
   }
   return keys;
 }
 
 async function moveInlineImages(storage: Storage): Promise<void> {
-  for (const key of fumbleKeys(storage)) {
+  for (const key of keysWith(storage, ['fumble-'])) {
     const raw = storage.getItem(key)!;
     if (!raw.includes('"data:image/')) continue;
     await storeImagesIn(raw);
@@ -134,7 +135,7 @@ export async function removeUnusedImages(
 ): Promise<void> {
   if (!backend) return;
   const used = new Set<string>();
-  for (const key of fumbleKeys(storage)) {
+  for (const key of keysWith(storage, ['fumble-', KEPT_PREFIX])) {
     const raw = storage.getItem(key)!;
     for (const match of raw.matchAll(REF)) used.add(match[1]!);
     for (const match of raw.matchAll(DATA_URL)) {

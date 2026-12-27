@@ -12,9 +12,12 @@ import {
   abilityModifier,
   classLevel,
   uid,
+  xpForLevel,
   type AbilityKey,
   type Character,
   type FeatureItem,
+  type KnownSpell,
+  type Resource,
   type SpellSlotLevel,
 } from './model';
 
@@ -116,6 +119,36 @@ export function abilityIncrease(
   return next;
 }
 
+const CAPSTONES: Readonly<
+  Record<
+    string,
+    { abilities: readonly AbilityKey[]; max: Record<'2014' | '2024', number> }
+  >
+> = {
+  'Body and Mind': { abilities: ['dex', 'wis'], max: { '2014': 25, '2024': 25 } },
+  'Primal Champion': { abilities: ['str', 'con'], max: { '2014': 24, '2024': 25 } },
+};
+const CAPSTONE_BONUS = 4;
+
+export function capstoneIncrease<T extends number | null>(
+  abilities: Record<AbilityKey, T>,
+  english: ClassEntry | undefined,
+  level: number,
+): Record<AbilityKey, T> {
+  const next = { ...abilities };
+  if (level < MAX_CHARACTER_LEVEL || !english) return next;
+  for (const feature of featuresAt(english.features, MAX_CHARACTER_LEVEL)) {
+    const capstone = CAPSTONES[feature.name];
+    for (const key of capstone?.abilities ?? []) {
+      const score = next[key];
+      const max = capstone!.max[sourceEdition(english.source)];
+      if (score !== null)
+        next[key] = Math.max(score, Math.min(max, score + CAPSTONE_BONUS)) as T;
+    }
+  }
+  return next;
+}
+
 export function abilityChoiceComplete(choice: AbilityChoice): boolean {
   if (choice.mode === 'two') return Boolean(choice.first);
   if (choice.mode === 'split')
@@ -166,13 +199,6 @@ export function slotsFromProfile(
     .sort((a, b) => a.level - b.level);
 }
 
-export function slotSummary(slots: readonly SpellSlotLevel[]): string {
-  return slots
-    .filter((slot) => slot.longRestMax + slot.shortRestMax > 0)
-    .map((slot) => `${slot.level}: ${slot.longRestMax + slot.shortRestMax}`)
-    .join(', ');
-}
-
 export type LevelTarget =
   | { kind: 'primary' }
   | { kind: 'extra'; id: string }
@@ -185,6 +211,12 @@ export interface LevelUpChanges {
   features: FeatureItem[];
   spellSlots: SpellSlotLevel[] | null;
   target?: LevelTarget;
+  spellcastingAbility?: AbilityKey | undefined;
+  skills?: string[];
+  expertise?: string[];
+  spells?: KnownSpell[];
+  resources?: Resource[];
+  languages?: string[];
 }
 
 export function targetClass(
@@ -254,6 +286,10 @@ export function combinedCasting(
   };
 }
 
+function withAll(list: readonly string[], added: readonly string[]): string[] {
+  return [...new Set([...list, ...added])];
+}
+
 export function levelUpPatch(
   character: Character,
   changes: LevelUpChanges,
@@ -289,8 +325,10 @@ export function levelUpPatch(
   const changed = ABILITY_KEYS.some(
     (key) => changes.abilities[key] !== character.abilities[key],
   );
+  const xp = Math.max(character.xp, xpForLevel(level));
   return {
     level,
+    ...(xp === character.xp ? {} : { xp }),
     hp: {
       ...character.hp,
       max: character.hp.max + increase,
@@ -305,5 +343,28 @@ export function levelUpPatch(
       ? { features: [...character.features, ...changes.features] }
       : {}),
     ...(changes.spellSlots ? { spellSlots: changes.spellSlots } : {}),
+    ...(changes.spellcastingAbility && !character.spellcastingAbility
+      ? { spellcastingAbility: changes.spellcastingAbility }
+      : {}),
+    ...(changes.skills?.length
+      ? { skillProficiencies: withAll(character.skillProficiencies, changes.skills) }
+      : {}),
+    ...(changes.languages?.length
+      ? {
+          languages: [character.languages.trim(), ...changes.languages]
+            .filter(Boolean)
+            .join(', '),
+        }
+      : {}),
+    ...(changes.expertise?.length
+      ? { skillExpertise: withAll(character.skillExpertise, changes.expertise) }
+      : {}),
+    ...(changes.spells?.length
+      ? { spells: [...character.spells, ...changes.spells] }
+      : {}),
+    ...(changes.resources &&
+    JSON.stringify(changes.resources) !== JSON.stringify(character.resources)
+      ? { resources: changes.resources }
+      : {}),
   };
 }

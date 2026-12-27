@@ -1,6 +1,8 @@
+import { diceText, typedDice } from '@/features/dice/diceText';
 import { Copy, Plus, RotateCcw, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { NumberField } from '@/features/character/fields';
+import { copyName } from '@/features/ui/copyName';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { Button, ToggleChip } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
@@ -30,7 +32,7 @@ import { ShareButton } from '@/features/share/ShareButton';
 type Message = { text: string; tone: 'success' | 'error' };
 
 export function DprPage() {
-  const { t } = useT();
+  const { t, locale } = useT();
   useSeo(t('dpr.title'), t('dpr.seoDescription'));
   const setups = useDprStore((state) => state.setups);
   const activeId = useDprStore((state) => state.active);
@@ -57,7 +59,12 @@ export function DprPage() {
   const addSetup = (copy: boolean) => {
     store().addSetup(
       copy
-        ? t('dpr.setups.copyName', { name: setupName(activeIndex) }).slice(0, NAME_LIMIT)
+        ? copyName(
+            setupName(activeIndex),
+            setups.map((_, at) => setupName(at)),
+            t,
+            NAME_LIMIT,
+          )
         : '',
       copy,
     );
@@ -98,7 +105,7 @@ export function DprPage() {
           <h1 className="page-title">{t('dpr.title')}</h1>
           <p className="page-description">{t('dpr.description')}</p>
         </div>
-        <Button variant="ghost" onClick={() => void reset()}>
+        <Button onClick={() => void reset()}>
           <RotateCcw size={16} aria-hidden="true" /> {t('dpr.reset')}
         </Button>
       </header>
@@ -112,10 +119,10 @@ export function DprPage() {
         </p>
       )}
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+      <div className="grid items-start gap-6 grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
         <div className="flex min-w-0 flex-col gap-6">
           <section className={panelClass('flex flex-col gap-4 p-4')}>
-            <h2 className="text-lg font-semibold text-ink-50">{t('dpr.setups.title')}</h2>
+            <h2 className="panel-title">{t('dpr.setups.title')}</h2>
             <div
               className="flex flex-wrap gap-2"
               role="group"
@@ -131,7 +138,7 @@ export function DprPage() {
                 </ToggleChip>
               ))}
             </div>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-3 grid-cols-1 sm:grid-cols-2">
               <TextField
                 label={t('dpr.setups.name')}
                 value={setup.name}
@@ -168,16 +175,17 @@ export function DprPage() {
               >
                 <Trash2 size={16} aria-hidden="true" /> {t('dpr.setups.delete')}
               </Button>
-              <ShareButton size="sm" entry={{ kind: 'dpr', data: setup }} />
+              <ShareButton
+                size="sm"
+                entry={{ kind: 'dpr', data: { ...setup, name: setupName(activeIndex) } }}
+              />
             </div>
             <p className="text-xs text-ink-400">{t('dpr.setups.help')}</p>
           </section>
 
           <section className={panelClass('flex flex-col gap-4 p-4')}>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-lg font-semibold text-ink-50">
-                {t('dpr.attacks.title')}
-              </h2>
+              <h2 className="panel-title">{t('dpr.attacks.title')}</h2>
               <div className="flex flex-wrap gap-2">
                 {ATTACK_KINDS.map((kind) => (
                   <Button
@@ -211,9 +219,7 @@ export function DprPage() {
 
           <section className={panelClass('flex flex-col gap-4 p-4')}>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-lg font-semibold text-ink-50">
-                {t('dpr.riders.title')}
-              </h2>
+              <h2 className="panel-title">{t('dpr.riders.title')}</h2>
               <Button
                 size="sm"
                 disabled={setup.riders.length >= RIDER_LIMIT}
@@ -230,7 +236,7 @@ export function DprPage() {
                   key={rider.id}
                   role="group"
                   aria-label={name}
-                  className="grid items-start gap-3 rounded-lg border border-ink-700 p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]"
+                  className="grid items-start gap-3 rounded-lg border border-ink-700 p-3 grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]"
                 >
                   <TextField
                     label={t('dpr.riders.name')}
@@ -241,17 +247,19 @@ export function DprPage() {
                   />
                   <TextField
                     label={t('dpr.riders.damage')}
-                    value={rider.damage}
+                    value={diceText(rider.damage, locale)}
                     maxLength={DAMAGE_LIMIT}
                     mono
                     error={
                       parseDamage(rider.damage) ? null : t('dpr.attacks.damageInvalid')
                     }
-                    onChange={(damage) => store().updateRider(rider.id, { damage })}
+                    onChange={(damage) =>
+                      store().updateRider(rider.id, { damage: typedDice(damage) })
+                    }
                   />
                   <Button
+                    variant="danger"
                     size="sm"
-                    variant="ghost"
                     className="sm:mt-6"
                     aria-label={t('dpr.riders.remove', { name })}
                     onClick={() => store().removeRider(rider.id)}
@@ -268,8 +276,8 @@ export function DprPage() {
 
         <div className="flex min-w-0 flex-col gap-6">
           <section className={panelClass('flex flex-col gap-3 p-4')}>
-            <h2 className="text-lg font-semibold text-ink-50">{t('dpr.target.title')}</h2>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <h2 className="panel-title">{t('dpr.target.title')}</h2>
+            <div className="grid gap-3 grid-cols-1 sm:grid-cols-2">
               <NumberField
                 label={t('dpr.target.ac')}
                 value={target.ac}

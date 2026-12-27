@@ -1,12 +1,12 @@
 import { useId, useMemo, useState } from 'react';
-import { X } from 'lucide-react';
+import { X, RotateCcw } from 'lucide-react';
 import type { CompendiumCategoryId } from '@/data/compendium/types';
 import { sourceName } from '@/data/compendium/sources';
 import {
   FUMBLE_CAMPAIGNS,
-  fumbleHomebrewDefinitions,
   type FumbleCampaignId,
-} from '@/features/homebrew/fumbleHomebrew';
+} from '@/features/homebrew/fumbleCampaigns';
+import { fumbleExtras } from '@/features/homebrew/fumbleExtras';
 import { FormDialog } from '@/features/ui/FormDialog';
 import {
   Button,
@@ -31,7 +31,7 @@ import {
 
 const EDITIONS: ContentMode[] = ['all', '2024', '2014'];
 const EXTRA_CATEGORIES = [
-  ...new Set(fumbleHomebrewDefinitions.map((item) => item.category)),
+  ...new Set(fumbleExtras.map((item) => item.category)),
 ] as CompendiumCategoryId[];
 
 function toggle<T>(list: T[], value: T): T[] {
@@ -104,6 +104,7 @@ export function CampaignDialog({
 
   return (
     <FormDialog
+      draft={fields}
       title={t(editing ? 'campaigns.dialog.edit' : 'campaigns.dialog.create')}
       onClose={onClose}
       actions={
@@ -116,7 +117,7 @@ export function CampaignDialog({
       }
     >
       <div className="flex flex-col gap-6">
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 grid-cols-1 sm:grid-cols-3">
           <div className="min-w-0 space-y-1 sm:col-span-2">
             <label className="field-label block" htmlFor={`${id}-name`}>
               {t('campaigns.dialog.name')}
@@ -248,10 +249,11 @@ export function CampaignDialog({
                           variant="ghost"
                           onClick={() => setGroup(shown, false)}
                         >
+                          <RotateCcw size={16} aria-hidden="true" />{' '}
                           {t('campaigns.dialog.clearGroup')}
                         </Button>
                       </div>
-                      <div className="grid gap-2 sm:grid-cols-2">
+                      <div className="grid gap-2 grid-cols-1 sm:grid-cols-2">
                         {shown.map((code) => (
                           <label key={code} className={checkRow}>
                             <input
@@ -277,7 +279,7 @@ export function CampaignDialog({
         <fieldset className="flex flex-col gap-3">
           <legend className="section-title mb-2">{t('campaigns.dialog.extras')}</legend>
           <p className="text-sm text-ink-300">{t('campaigns.dialog.extrasHint')}</p>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid gap-2 grid-cols-1 sm:grid-cols-2">
             {[...FUMBLE_CAMPAIGNS]
               .sort((a, b) => t(a.labelKey).localeCompare(t(b.labelKey), locale))
               .map((campaign) => (
@@ -301,7 +303,7 @@ export function CampaignDialog({
               <legend className="field-label mb-1">
                 {t('campaigns.dialog.extraTypes')}
               </legend>
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className="grid gap-2 grid-cols-1 sm:grid-cols-2">
                 {categoryOptions.map((category) => (
                   <label key={category} className={checkRow}>
                     <input
@@ -359,7 +361,7 @@ export function CampaignDialog({
                   <IconButton
                     label={t('campaigns.dialog.unblockEntry', { name: entry.name })}
                     size="sm"
-                    variant="ghost"
+                    variant="remove"
                     onClick={() =>
                       set({
                         blocked: fields.blocked.filter((item) => item.id !== entry.id),

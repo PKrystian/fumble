@@ -1,8 +1,19 @@
 import { useEffect, useRef, type RefObject } from 'react';
+import { connectDialogs, keepPageOnBack } from './backEntry';
 
 const FOCUSABLE =
   'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
-const dialogs: HTMLElement[] = [];
+const dialogs: { close: () => void }[] = [];
+
+export function isDialogOpen(): boolean {
+  return dialogs.length > 0;
+}
+
+export function closeTopDialog(): void {
+  dialogs.at(-1)?.close();
+}
+
+connectDialogs(isDialogOpen, closeTopDialog);
 
 export function useDialogFocus<T extends HTMLElement = HTMLDivElement>(
   open: boolean,
@@ -19,12 +30,14 @@ export function useDialogFocus<T extends HTMLElement = HTMLDivElement>(
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const dialog = dialogRef.current;
     if (!dialog) return;
-    dialogs.push(dialog);
+    const layer = { close: () => closeRef.current?.() };
+    dialogs.push(layer);
+    keepPageOnBack();
     const first = dialog.querySelector<HTMLElement>(FOCUSABLE);
     (first ?? dialog).focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (dialogs.at(-1) !== dialog) return;
+      if (dialogs.at(-1) !== layer) return;
       if (event.key === 'Escape' && closeRef.current) {
         event.stopImmediatePropagation();
         closeRef.current();
@@ -49,7 +62,7 @@ export function useDialogFocus<T extends HTMLElement = HTMLDivElement>(
     };
 
     const onFocus = (event: FocusEvent) => {
-      if (dialogs.at(-1) === dialog && !dialog.contains(event.target as Node)) {
+      if (dialogs.at(-1) === layer && !dialog.contains(event.target as Node)) {
         (dialog.querySelector<HTMLElement>(FOCUSABLE) ?? dialog).focus();
       }
     };
@@ -58,7 +71,7 @@ export function useDialogFocus<T extends HTMLElement = HTMLDivElement>(
     return () => {
       window.removeEventListener('keydown', onKeyDown, true);
       document.removeEventListener('focusin', onFocus);
-      dialogs.splice(dialogs.indexOf(dialog), 1);
+      dialogs.splice(dialogs.indexOf(layer), 1);
       previousRef.current?.focus();
       previousRef.current = null;
     };

@@ -25,13 +25,13 @@ describe('Sidebar', () => {
   it('renders expanded navigation and toggles to compact controls', () => {
     renderSidebar(<Sidebar />);
     expect(screen.getByText('Fumble')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Return to home page' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Fumble, home page' })).toHaveAttribute(
       'href',
       '/',
     );
     expect(screen.getByText('Full search')).toBeInTheDocument();
     expect(screen.getByText('Full language')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Change theme' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Change theme/ })).toBeInTheDocument();
     expect(
       screen.queryByRole('button', { name: /^(Campaign|Reading|Install)/ }),
     ).toBeNull();
@@ -47,14 +47,23 @@ describe('Sidebar', () => {
     expect(screen.getByTitle('Home')).toBeInTheDocument();
   });
 
+  it('opens the full menu instead of widening the narrow rail', () => {
+    const onExpand = vi.fn();
+    renderSidebar(<Sidebar onExpand={onExpand} />);
+    expect(screen.getByText('Compact search')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Expand sidebar' }));
+    expect(onExpand).toHaveBeenCalledOnce();
+    expect(useSidebarStore.getState().collapsed).toBe(false);
+  });
+
   it('stays labeled when collapse is disabled and reports navigation', () => {
     const onNavigate = vi.fn();
     useSidebarStore.setState({ collapsed: true });
     renderSidebar(<Sidebar collapsible={false} onNavigate={onNavigate} />, '/dice/');
     expect(screen.getByText('Full language')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Change theme' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Change theme/ })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /sidebar/i })).toBeNull();
-    fireEvent.click(screen.getByRole('link', { name: 'Return to home page' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Fumble, home page' }));
     expect(onNavigate).toHaveBeenCalledTimes(1);
     fireEvent.click(screen.getByRole('link', { name: 'Home' }));
     expect(onNavigate).toHaveBeenCalledTimes(2);
@@ -135,5 +144,43 @@ describe('Sidebar', () => {
   it('renders inactive navigation states', () => {
     renderSidebar(<Sidebar />, '/not-a-route');
     expect(screen.queryByRole('link', { current: 'page' })).toBeNull();
+  });
+
+  it('shows a short rail with names on touch screens', () => {
+    vi.stubGlobal('matchMedia', () => ({
+      matches: true,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    const onExpand = vi.fn();
+    const rail = renderSidebar(<Sidebar onExpand={onExpand} />, '/dm/initiative');
+    expect(screen.getAllByRole('link').map((link) => link.textContent)).toEqual([
+      'Home',
+      'Compendium',
+    ]);
+    const section = screen.getByRole('button', { name: 'Dungeon Master' });
+    expect(section.querySelector('.bg-arcane-700')).not.toBeNull();
+    expect(
+      screen.getByRole('button', { name: 'Player' }).querySelector('.bg-arcane-700'),
+    ).toBeNull();
+    fireEvent.click(section);
+    expect(onExpand).toHaveBeenCalledOnce();
+    rail.unmount();
+
+    useSidebarStore.setState({ collapsed: true });
+    const collapsed = renderSidebar(<Sidebar />);
+    fireEvent.click(screen.getByRole('button', { name: 'Campaign' }));
+    expect(useSidebarStore.getState().collapsed).toBe(false);
+    expect(screen.getByRole('link', { name: 'Initiative' })).toBeInTheDocument();
+    collapsed.unmount();
+
+    const home = renderSidebar(<Sidebar onExpand={onExpand} />, '/pl/');
+    expect(screen.getByRole('link', { current: 'page' })).toHaveTextContent(
+      'Strona główna',
+    );
+    home.unmount();
+    renderSidebar(<Sidebar onExpand={onExpand} />, '/compendium');
+    expect(screen.getByRole('link', { current: 'page' })).toHaveTextContent('Compendium');
+    vi.unstubAllGlobals();
   });
 });

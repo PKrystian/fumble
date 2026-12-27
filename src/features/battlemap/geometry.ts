@@ -11,6 +11,7 @@ export function boardSize(grid: GridKind, columns: number, rows: number) {
 }
 
 export function cellCenter(grid: GridKind, cell: Cell) {
+  if (grid === 'none') return { x: cell.x * CELL, y: cell.y * CELL };
   return grid === 'hex'
     ? {
         x: cell.x * CELL + CELL / 2 + (cell.y & 1 ? CELL / 2 : 0),
@@ -64,4 +65,16 @@ export function pointToCell(
     cell = { x: rq + (rr - (rr & 1)) / 2 + 0, y: rr + 0 };
   } else cell = { x: Math.floor(px / CELL), y: Math.floor(py / CELL) };
   return cell.x >= 0 && cell.y >= 0 && cell.x < columns && cell.y < rows ? cell : null;
+}
+
+export function pointOnBoard(
+  columns: number,
+  rows: number,
+  px: number,
+  py: number,
+): Cell {
+  return {
+    x: Math.min(columns, Math.max(0, px / CELL)),
+    y: Math.min(rows, Math.max(0, py / CELL)),
+  };
 }

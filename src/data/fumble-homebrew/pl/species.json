@@ -14,14 +14,14 @@
         "type": "entries",
         "name": "Tryb życia",
         "entries": [
-          "Ciemy nocne prowadzą nomadyczny tryb życia. {@spell Daylight|XPHB} oślepia je, dlatego nie mogą mieszkać w miastach. Ich karawany są ruchomymi miasteczkami zwanymi Układami Gwiezdnymi. Karawana-gwiazda stanowi centrum, satelity tworzą zewnętrzny krąg, a zwiadowcy zwani Kometami pozostają rozproszeni na obrzeżach. Gdy Kometa wykryje cień, ostrzega karawanę, która zmienia trasę. Odmowa pomocy lub odrzucenie ofiarowanej pomocy jest w ich kulturze uznawane za moralnie niewłaściwe, choć postać może pochodzić z innej kultury."
+          "Ciemy nocne prowadzą nomadyczny tryb życia. {@spell Daylight|XPHB|Światło Dzienne} oślepia je, dlatego nie mogą mieszkać w miastach. Ich karawany są ruchomymi miasteczkami zwanymi Układami Gwiezdnymi. Karawana-gwiazda stanowi centrum, satelity tworzą zewnętrzny krąg, a zwiadowcy zwani Kometami pozostają rozproszeni na obrzeżach. Gdy Kometa wykryje cień, ostrzega karawanę, która zmienia trasę. Odmowa pomocy lub odrzucenie ofiarowanej pomocy jest w ich kulturze uznawane za moralnie niewłaściwe, choć postać może pochodzić z innej kultury."
         ]
       },
       {
         "type": "entries",
         "name": "Języki",
         "entries": [
-          "Potrafisz mówić, czytać i pisać we wspólnym oraz w mowie ciemów. Mowa ciemów przekazuje informacje poprzez zmieniające się wzory {@spell Light|XPHB}, przypominające szybki alfabet Morse'a."
+          "Potrafisz mówić, czytać i pisać we wspólnym oraz w mowie ciemów. Mowa ciemów przekazuje informacje poprzez zmieniające się wzory {@spell Light|XPHB|Światło}, przypominające szybki alfabet Morse'a."
         ]
       },
       {
@@ -56,14 +56,14 @@
         "type": "entries",
         "name": "Widzenie w ciemności",
         "entries": [
-          "Widzisz w {@variantrule Dim Light|XPHB} w promieniu 120 stóp tak, jakby było jasnym światłem, a w {@variantrule Darkness|XPHB} tak, jakby było słabym światłem. W ciemności rozróżniasz kolory jako odcienie szarości."
+          "Widzisz w {@variantrule Dim Light|XPHB|półmroku} w promieniu 120 stóp tak, jakby było jasnym światłem, a w {@variantrule Darkness|XPHB|ciemności} tak, jakby było słabym światłem. W ciemności rozróżniasz kolory jako odcienie szarości."
         ]
       },
       {
         "type": "entries",
         "name": "Wrażliwość na światło słoneczne",
         "entries": [
-          "Gdy znajdujesz się w bezpośrednim świetle słonecznym, masz {@variantrule Disadvantage|XPHB} w testach Mądrości ({@skill Perception|XPHB})."
+          "Gdy znajdujesz się w bezpośrednim świetle słonecznym, masz {@variantrule Disadvantage|XPHB|utrudnienie} w testach Mądrości ({@skill Perception|XPHB})."
         ]
       },
       {
@@ -77,14 +77,14 @@
         "type": "entries",
         "name": "Łaska Księżyca",
         "entries": [
-          "Masz {@variantrule Advantage|XPHB} w testach Zręczności ({@skill Stealth|XPHB}) wykonywanych, aby ukryć się przed sylwetkami, oraz w testach Mądrości ({@skill Survival|XPHB}, {@skill Insight|XPHB} i {@skill Perception|XPHB}) dotyczących sylwetek."
+          "Masz {@variantrule Advantage|XPHB|przewagę} w testach Zręczności ({@skill Stealth|XPHB}) wykonywanych, aby ukryć się przed sylwetkami, oraz w testach Mądrości ({@skill Survival|XPHB}, {@skill Insight|XPHB} i {@skill Perception|XPHB}) dotyczących sylwetek."
         ]
       },
       {
         "type": "entries",
         "name": "Mówca Światła",
         "entries": [
-          "Znasz sztuczkę {@spell Light|XPHB} i możesz używać jej również jako sztuczki {@spell Message|XPHB}. Istoty, które widzą wytwarzane przez ciebie światło i znają mowę ciemów, rozumieją twoje sygnały."
+          "Znasz sztuczkę {@spell Light|XPHB|Światło} i możesz używać jej również jako sztuczki {@spell Message|XPHB|Wiadomość}. Istoty, które widzą wytwarzane przez ciebie światło i znają mowę ciemów, rozumieją twoje sygnały."
         ]
       },
       {
@@ -110,21 +110,21 @@
               {
                 "type": "item",
                 "name": "Dodatkowe ramiona",
-                "entry": "Masz dwie nieco mniejsze dodatkowe ręce poniżej głównej pary. Mogą manipulować {@variantrule Object|XPHB|obiektem}, otwierać i zamykać drzwi lub pojemniki, podnosić i odkładać mały {@variantrule Object|XPHB|obiekt} oraz władać bronią."
+                "entry": "Masz dwie nieco mniejsze dodatkowe ręce poniżej głównej pary. Mogą manipulować {@variantrule Object|XPHB|obiektem}, otwierać i zamykać drzwi lub pojemniki, podnosić i odkładać Malutki {@variantrule Object|XPHB|obiekt} oraz władać bronią."
               },
               {
                 "type": "item",
                 "name": "Księżycowe czarowanie",
                 "entries": [
-                  "Znasz sztuczkę {@spell Sacred Flame|XPHB}.",
-                  "Od 3. poziomu możesz rzucać {@spell Faerie Fire|XPHB} za pomocą tej cechy.",
-                  "Od 5. poziomu możesz również rzucać {@spell Moonbeam|XPHB} za pomocą tej cechy. Możesz rzucać oba te zaklęcia, zużywając dowolne posiadane miejsca zaklęć odpowiedniego poziomu."
+                  "Znasz sztuczkę {@spell Sacred Flame|XPHB|Święty Płomień}.",
+                  "Od 3. poziomu możesz rzucać {@spell Faerie Fire|XPHB|Wróżkowy Ogień} za pomocą tej cechy.",
+                  "Od 5. poziomu możesz również rzucać {@spell Moonbeam|XPHB|Promień Księżyca} za pomocą tej cechy. Możesz rzucać oba te zaklęcia, zużywając dowolne posiadane miejsca zaklęć odpowiedniego poziomu."
                 ]
               },
               {
                 "type": "item",
                 "name": "Jedwab",
-                "entry": "Możesz rzucać {@spell Web|XPHB} jako akcję liczbę razy równą premii biegłości. Odzyskujesz wszystkie zużyte użycia po zakończeniu {@variantrule Long Rest|XPHB}. Możesz też rzucać to zaklęcie, zużywając dowolne posiadane miejsca zaklęć odpowiedniego poziomu."
+                "entry": "Możesz rzucać {@spell Web|XPHB|Pajęczyna} jako akcję liczbę razy równą premii biegłości. Odzyskujesz wszystkie zużyte użycia po zakończeniu {@variantrule Long Rest|XPHB|długiego odpoczynku}. Możesz też rzucać to zaklęcie, zużywając dowolne posiadane miejsca zaklęć odpowiedniego poziomu."
               }
             ]
           }
@@ -175,28 +175,28 @@
         "type": "entries",
         "name": "Widzenie w ciemności",
         "entries": [
-          "Widzisz w {@variantrule Dim Light|XPHB} w promieniu 120 stóp tak, jakby było jasnym światłem, a w {@variantrule Darkness|XPHB} tak, jakby było słabym światłem. W ciemności rozróżniasz kolory jako odcienie szarości."
+          "Widzisz w {@variantrule Dim Light|XPHB|półmroku} w promieniu 120 stóp tak, jakby było jasnym światłem, a w {@variantrule Darkness|XPHB|ciemności} tak, jakby było słabym światłem. W ciemności rozróżniasz kolory jako odcienie szarości."
         ]
       },
       {
         "type": "entries",
         "name": "Wrażliwość na światło słoneczne",
         "entries": [
-          "Gdy znajdujesz się w bezpośrednim świetle słonecznym, masz {@variantrule Disadvantage|XPHB} w testach Mądrości ({@skill Perception|XPHB})."
+          "Gdy znajdujesz się w bezpośrednim świetle słonecznym, masz {@variantrule Disadvantage|XPHB|utrudnienie} w testach Mądrości ({@skill Perception|XPHB})."
         ]
       },
       {
         "type": "entries",
         "name": "Łaska Księżyca",
         "entries": [
-          "Masz {@variantrule Advantage|XPHB} w testach Zręczności ({@skill Stealth|XPHB}) wykonywanych, aby ukryć się przed sylwetkami, oraz w testach Mądrości ({@skill Survival|XPHB}, {@skill Insight|XPHB} i {@skill Perception|XPHB}) dotyczących sylwetek."
+          "Masz {@variantrule Advantage|XPHB|przewagę} w testach Zręczności ({@skill Stealth|XPHB}) wykonywanych, aby ukryć się przed sylwetkami, oraz w testach Mądrości ({@skill Survival|XPHB}, {@skill Insight|XPHB} i {@skill Perception|XPHB}) dotyczących sylwetek."
         ]
       },
       {
         "type": "entries",
         "name": "Mówca Światła",
         "entries": [
-          "Znasz sztuczkę {@spell Light|XPHB} i możesz używać jej również jako sztuczki {@spell Message|XPHB}. Istoty, które widzą wytwarzane przez ciebie światło i znają mowę ciemów, rozumieją twoje sygnały."
+          "Znasz sztuczkę {@spell Light|XPHB|Światło} i możesz używać jej również jako sztuczki {@spell Message|XPHB|Wiadomość}. Istoty, które widzą wytwarzane przez ciebie światło i znają mowę ciemów, rozumieją twoje sygnały."
         ]
       },
       {
@@ -223,7 +223,7 @@
                 "type": "item",
                 "name": "Żołnierz",
                 "entries": [
-                  "Dodatkowe ramiona. Masz dwie mniejsze dodatkowe ręce poniżej głównej pary. Mogą manipulować obiektami, otwierać i zamykać drzwi lub pojemniki, podnosić i odkładać małe obiekty oraz władać bronią.",
+                  "Dodatkowe ramiona. Masz dwie mniejsze dodatkowe ręce poniżej głównej pary. Mogą manipulować obiektami, otwierać i zamykać drzwi lub pojemniki, podnosić i odkładać Malutkie obiekty oraz władać bronią.",
                   "Ugryzienie. Masz żuwaczki przypominające kły, których możesz używać do wykonywania ataków bez broni. Trafienie zadaje {@damage 1d6} plus modyfikator Siły obrażeń siecznych zamiast normalnych obrażeń obuchowych.",
                   "Jadowite ugryzienie. Jako akcję dodatkową możesz wykonać specjalny atak za pomocą Ugryzienia. Trafienie zadaje dodatkowe obrażenia od trucizny równe twojej premii biegłości pomnożonej przez {@dice d6}. Możesz użyć tej zdolności liczbę razy równą premii biegłości i odzyskujesz wszystkie zużyte użycia po zakończeniu {@variantrule Long Rest|XPHB|długiego odpoczynku}."
                 ]
@@ -249,7 +249,7 @@
   },
   "wooden-warforged": {
     "name": "Drewniany Warforged",
-    "subtitle": "Humanoidalny, średni",
+    "subtitle": "Humanoid, średni",
     "entries": [
       {
         "type": "entries",
@@ -283,21 +283,21 @@
         "type": "entries",
         "name": "Odporność warforgeda",
         "entries": [
-          "Masz {@variantrule Advantage|XPHB} w rzutach obronnych przeciwko zatruciu, odporność na obrażenia od trucizny, {@variantrule Immunity|XPHB} na choroby i nie musisz jeść, pić ani oddychać. Nie potrzebujesz {@spell Sleep|XPHB}, nie zyskujesz {@condition Exhaustion|XPHB} z powodu braku odpoczynku, a magia nie może uśpić cię zaklęciem."
+          "Masz {@variantrule Advantage|XPHB|przewagę} w rzutach obronnych przeciwko zatruciu, odporność na obrażenia od trucizny, {@variantrule Immunity|XPHB} na choroby i nie musisz jeść, pić ani oddychać. Nie potrzebujesz {@spell Sleep|XPHB|Sen}, nie zyskujesz stanu {@condition Exhaustion|XPHB} z powodu braku odpoczynku, a magia nie może uśpić cię zaklęciem."
         ]
       },
       {
         "type": "entries",
         "name": "Czuwanie wartownika",
         "entries": [
-          "Podczas {@variantrule Long Rest|XPHB} spędzasz co najmniej 6 godzin w bezruchu zamiast spać. Wyglądasz wtedy jak nieaktywny, ale pozostajesz przytomny i normalnie widzisz oraz słyszysz."
+          "Podczas {@variantrule Long Rest|XPHB|długiego odpoczynku} spędzasz co najmniej 6 godzin w bezruchu zamiast spać. Wyglądasz wtedy jak nieaktywny, ale pozostajesz przytomny i normalnie widzisz oraz słyszysz."
         ]
       },
       {
         "type": "entries",
         "name": "Wbudowana ochrona",
         "entries": [
-          "Twoje ciało ma wbudowane warstwy ochronne. Nie zyskujesz korzyści z noszenia pancerza, ale normalnie stosujesz premię od {@item Shield|XPHB}. Rdzeń z ciemnego drewna ustala twoją klasę pancerza na 11 + modyfikator Zręczności, a jeśli masz biegłość w lekkim pancerzu, dodajesz również premię biegłości."
+          "Twoje ciało ma wbudowane warstwy ochronne. Nie zyskujesz korzyści z noszenia pancerza, ale normalnie stosujesz premię od {@item Shield|XPHB|Tarcza}. Rdzeń z ciemnego drewna ustala twoją klasę pancerza na 11 + modyfikator Zręczności, a jeśli masz biegłość w lekkim pancerzu, dodajesz również premię biegłości."
         ]
       },
       {
@@ -338,7 +338,7 @@
         "type": "entries",
         "name": "Natura świecy",
         "entries": [
-          "Zyskujesz {@variantrule Immunity|XPHB} na obrażenia od trucizny i choroby oraz {@variantrule Advantage|XPHB} w rzutach obronnych przeciwko paraliżowi i zatruciu. Nie musisz jeść, pić ani oddychać. Masz odporność na obrażenia od zimna, ale podatność na obrażenia od ognia. Nie możesz korzystać z odporności na ogień, ale możesz korzystać z niewrażliwości na ogień."
+          "Zyskujesz {@variantrule Immunity|XPHB|niewrażliwość} na obrażenia od trucizny i choroby oraz {@variantrule Advantage|XPHB} w rzutach obronnych przeciwko paraliżowi i zatruciu. Nie musisz jeść, pić ani oddychać. Masz odporność na obrażenia od zimna, ale podatność na obrażenia od ognia. Nie możesz korzystać z odporności na ogień, ale możesz korzystać z niewrażliwości na ogień."
         ]
       },
       {
@@ -352,21 +352,21 @@
         "type": "entries",
         "name": "Świeca duszy",
         "entries": [
-          "Emitujesz magiczne {@variantrule Dim Light|XPHB} w promieniu 20 stóp. To {@spell Light|XPHB} ma poziom równy twojej premii biegłości. Jeśli na początku tury istoty jest jedynym światłem, które na nią oddziałuje, istota zyskuje tymczasowe punkty wytrzymałości równe twojej premii biegłości. humanoidalne istoty zawsze odnoszą tę korzyść, a w przypadku innych istot niebędących nieumarłymi wybierasz, czy ją otrzymają. W chwili wielkiej potrzeby możesz rozbłysnąć płomieniem i poświęcić 1 rok swojego krótkiego życia, aby rzucić {@spell Aura of Life|XPHB} bez {@condition Concentration|XPHB}."
+          "Emitujesz magiczne {@variantrule Dim Light|XPHB|półmrok} w promieniu 20 stóp. To {@spell Light|XPHB|Światło} ma poziom równy twojej premii biegłości. Jeśli na początku tury istoty jest jedynym światłem, które na nią oddziałuje, istota zyskuje tymczasowe punkty wytrzymałości równe twojej premii biegłości. humanoidalne istoty zawsze odnoszą tę korzyść, a w przypadku innych istot niebędących nieumarłymi wybierasz, czy ją otrzymają. W chwili wielkiej potrzeby możesz rozbłysnąć płomieniem i poświęcić 1 rok swojego krótkiego życia, aby rzucić {@spell Aura of Life|XPHB|Aura Życia} bez {@condition Concentration|XPHB|koncentracji}."
         ]
       },
       {
         "type": "entries",
         "name": "Maszyna lecznicza",
         "entries": [
-          "Gdy ktoś rzuca na ciebie {@spell Mending|XPHB}, możesz zużyć Kość Wytrzymałości, rzucić ją i odzyskać liczbę punktów wytrzymałości równą wynikowi + modyfikator Kondycji, minimum 1. Możesz również korzystać z {@spell Cure Wounds|XPHB}, {@spell Healing Word|XPHB}, {@spell Mass Cure Wounds|XPHB}, {@spell Mass Healing Word|XPHB} i {@spell Spare the Dying|XPHB}, choć zaklęcia te normalnie nie działają na Konstrukty."
+          "Gdy ktoś rzuca na ciebie {@spell Mending|XPHB|Naprawa}, możesz zużyć Kość Wytrzymałości, rzucić ją i odzyskać liczbę punktów wytrzymałości równą wynikowi + modyfikator Kondycji, minimum 1. Możesz również korzystać z {@spell Cure Wounds|XPHB|Leczenie Ran}, {@spell Healing Word|XPHB|Słowo Leczenia}, {@spell Mass Cure Wounds|XPHB|Masowe Leczenie Ran}, {@spell Mass Healing Word|XPHB|Masowe Słowo Leczenia} i {@spell Spare the Dying|XPHB|Oszczędź Umierającego}, choć zaklęcia te normalnie nie działają na Konstrukty."
         ]
       },
       {
         "type": "entries",
         "name": "Czuwanie wartownika",
         "entries": [
-          "Podczas {@variantrule Long Rest|XPHB} spędzasz co najmniej 6 godzin w bezruchu zamiast spać, ale pozostajesz przytomny."
+          "Podczas {@variantrule Long Rest|XPHB|długiego odpoczynku} spędzasz co najmniej 6 godzin w bezruchu zamiast spać, ale pozostajesz przytomny."
         ]
       },
       {

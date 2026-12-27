@@ -59,7 +59,7 @@ const renderTools = () =>
 const button = (name: string) => screen.getByRole('button', { name });
 const input = () => screen.getByLabelText('Restore from file', { selector: 'input' });
 async function choose(value = file()) {
-  fireEvent.click(button('Loot Generator: restore from a file'));
+  fireEvent.click(button('Restore from file: Loot Generator'));
   fireEvent.change(input(), { target: { files: [value] } });
   return screen.findByRole('group', { name: 'Check the backup: Loot Generator' });
 }
@@ -86,19 +86,19 @@ describe('tool backups', () => {
     );
     expect(screen.getByText('Loot rewards: 3')).toBeVisible();
     expect(screen.getByText(/needs attention/)).toBeVisible();
-    expect(button('Soundboard: download a backup')).toBeDisabled();
-    expect(button('Soundboard: restore from a file')).toBeDisabled();
+    expect(button('Download backup: Soundboard')).toBeDisabled();
+    expect(button('Restore from file: Soundboard')).toBeDisabled();
     expect(screen.getByRole('link', { name: 'Characters' })).toHaveAttribute(
       'href',
       '/character/',
     );
 
-    fireEvent.click(button('Loot Generator: download a backup'));
+    fireEvent.click(button('Download backup: Loot Generator'));
     expect(screen.getByText('Backup download started: Loot Generator.')).toBeVisible();
     download.mockImplementation(() => {
       throw new Error('denied');
     });
-    fireEvent.click(button('Loot Generator: download a backup'));
+    fireEvent.click(button('Download backup: Loot Generator'));
     expect(screen.getByRole('alert')).toHaveTextContent('could not be downloaded');
   });
 
@@ -107,7 +107,7 @@ describe('tool backups', () => {
     const click = vi.spyOn(HTMLInputElement.prototype, 'click');
     fireEvent.change(input(), { target: { files: [file()] } });
     expect(parse).not.toHaveBeenCalled();
-    fireEvent.click(button('Loot Generator: restore from a file'));
+    fireEvent.click(button('Restore from file: Loot Generator'));
     expect(click).toHaveBeenCalledOnce();
     fireEvent.change(input(), { target: { files: [] } });
     const preview = await choose(file('{"a":1}', 'saved.json'));
@@ -175,7 +175,7 @@ describe('tool backups', () => {
     parse.mockImplementation(() => {
       throw new Error('invalid');
     });
-    fireEvent.click(button('Loot Generator: restore from a file'));
+    fireEvent.click(button('Restore from file: Loot Generator'));
     fireEvent.change(input(), { target: { files: [file('bad')] } });
     expect(await screen.findByRole('alert')).toHaveTextContent('not a valid backup');
     const oversized = file('x');
@@ -196,7 +196,7 @@ describe('tool backups', () => {
         }),
     });
     const first = renderTools();
-    fireEvent.click(button('Loot Generator: restore from a file'));
+    fireEvent.click(button('Restore from file: Loot Generator'));
     fireEvent.change(input(), { target: { files: [slow] } });
     first.unmount();
     await act(async () => resolveRead('{}'));
@@ -211,7 +211,7 @@ describe('tool backups', () => {
         }),
     });
     const second = renderTools();
-    fireEvent.click(button('Loot Generator: restore from a file'));
+    fireEvent.click(button('Restore from file: Loot Generator'));
     fireEvent.change(input(), { target: { files: [failing] } });
     second.unmount();
     await act(async () => rejectRead(new Error('read')));

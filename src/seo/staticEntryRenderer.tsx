@@ -5,9 +5,10 @@ import { MemoryRouter } from 'react-router-dom';
 import type { Entry } from '@/data/compendium/entry';
 import type { MonsterEntry } from '@/data/compendium/types';
 import { MonsterDetail } from '@/features/compendium/details';
+import { markupToPlainText } from '@/features/compendium/plainText';
 import { EntryRenderer } from '@/features/compendium/EntryRenderer';
 import { FumbleDetail } from '@/features/homebrew/FumbleDetail';
-import { isFumbleHomebrew } from '@/features/homebrew/fumbleHomebrew';
+import { isFumbleHomebrew } from '@/features/homebrew/fumbleIndex';
 import { StaticReading } from '@/features/ui/staticReading';
 import type { ReactNode } from 'react';
 import {
@@ -55,6 +56,8 @@ function publicElement(rest: string): ReactNode {
   const Page = PUBLIC_DOCUMENTS[rest as keyof typeof PUBLIC_DOCUMENTS];
   return Page ? <Page /> : null;
 }
+
+export { markupToPlainText };
 
 export function renderPublicPage(path: string): string | null {
   const page = publicElement(stripLocale(path).rest.replace(/\/+$/, ''));

@@ -85,7 +85,7 @@
             },
             {
               "type": "entries",
-              "name": "Przypadkowe spotkania",
+              "name": "Losowe Spotkania",
               "page": 97,
               "id": "23d",
               "entries": [
@@ -241,7 +241,7 @@
               "page": 98,
               "id": "242",
               "entries": [
-                "Wieża Maga to jedna z najpopularniejszych gier studenckich firmy Strixhaven. Bitwa o Strixhaven to stacjonarne mistrzostwa organizowane co trzy lata na stadionie Strixhaven, których celem jest przechwalanie się wśród studentów. Więcej informacji na temat tego wydarzenia można znaleźć w sekcji \"{@adventure Battle of Strixhaven|SCC-HfMT|0|Bitwa o Strixhaven to jedno z najgłośniejszych wydarzeń na terenie kampusu. O grach mówi się często latami po zagraniu}\".",
+                "Wieża Magów to jedna z najpopularniejszych gier studenckich w Strixhaven. Bitwa o Strixhaven to stacjonarne mistrzostwa organizowane co trzy lata na stadionie Strixhaven, których celem jest przechwalanie się wśród studentów. Więcej informacji na temat tego wydarzenia można znaleźć w sekcji \"{@adventure Battle of Strixhaven|SCC-HfMT|0|Bitwa o Strixhaven to jedno z najgłośniejszych wydarzeń na terenie kampusu. O grach mówi się często latami po zagraniu}\".",
                 {
                   "type": "entries",
                   "name": "Zasady Wieży Magów",
@@ -386,7 +386,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Funkcje Sala Wiltroot",
+                  "name": "Cechy Sala Wiltroot",
                   "page": 101,
                   "id": "24f",
                   "entries": [
@@ -413,7 +413,7 @@
                         {
                           "type": "item",
                           "name": "Chodniki",
-                          "entry": "Chodniki i platforma pod salą są wykonane z magicznie wzmocnionego drewna i otoczone krótkimi poręczami. Chodniki znajdują się dwie stopy nad bagnem. Przeskakiwanie przez barierkę do bagien lub polan poniżej albo wciągnięcie się na chodnik z ziemi poniżej wymaga wykonania akcji, ale nie wymaga testu umiejętności."
+                          "entry": "Chodniki i platforma pod salą są wykonane z magicznie wzmocnionego drewna i otoczone krótkimi poręczami. Chodniki znajdują się dwie stopy nad bagnem. Przeskakiwanie przez barierkę do bagien lub polan poniżej albo wciągnięcie się na chodnik z ziemi poniżej wymaga wykonania akcji, ale nie wymaga testu cechy."
                         }
                       ]
                     }
@@ -437,7 +437,7 @@
                         "type": "internal",
                         "path": "book/SCC/071-map-4.1-wiltroot-hall-and-outer-grounds.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "grid": {
                         "type": "square",
                         "size": 82,
@@ -1102,7 +1102,7 @@
                         "Na tej otwartej polanie w południowym narożniku znajduje się znaczący basen czarnych, mulistych śmieci."
                       ]
                     },
-                    "Jeśli bohaterowie podejdą do śmieci, okazuje się, że są one agresywne {@creature black pudding}. Kaszanka pożarła resztki stworzeń zabitych niedawno w tym regionie, więc jest Ogromna. Poza tym statystyki gry są takie same. Kaszanka próbuje uciec, gdy zostanie zmniejszona do 10 lub mniej punktów wytrzymałości, podobnie jak wszelkie budynie powstałe w wyniku jej rozłupania."
+                    "Jeśli bohaterowie podejdą do śmieci, okazuje się, że są one agresywne {@creature black pudding}. Kaszanka pożarła resztki stworzeń zabitych niedawno w tym regionie, więc jest Wielka. Poza tym statystyki gry są takie same. Kaszanka próbuje uciec, gdy zostanie zmniejszona do 10 lub mniej punktów wytrzymałości, podobnie jak wszelkie budynie powstałe w wyniku jej rozłupania."
                   ]
                 },
                 {
@@ -1134,7 +1134,7 @@
                       "page": 103,
                       "id": "25f",
                       "entries": [
-                        "Sukces w teście Mądrości ({@skill Perception}) {@dc 17} lub Inteligencja ({@skill Investigation}) kontrola ujawnia nieczytelne bazgroły w ziemi, które odpowiadają zapisom w dzienniku, które odnaleziono w Sedgemoor w zeszłym roku akademickim.",
+                        "Sukces w teście Mądrości ({@skill Perception}) {@dc 17} lub test Inteligencji ({@skill Investigation}) ujawnia nieczytelne bazgroły w ziemi, które odpowiadają zapisom w dzienniku, które odnaleziono w Sedgemoor w zeszłym roku akademickim.",
                         {
                           "type": "image",
                           "href": {
@@ -1221,7 +1221,7 @@
                       "page": 104,
                       "id": "269",
                       "entries": [
-                        "Gdy zaczyna się kłótnia o galaretki ochrowe, Urzmaktok i Melwythorne uciekają w bezpieczne miejsce. Po zakończeniu walki każde przyjazne słowo przekonuje ich do pomocy postaciom w wyśledzeniu i skatalogowaniu zabłąkanych maskotek. Postacie mają przewagę w testach umiejętności przeprowadzanych w celu skatalogowania maskotki, jeśli Urzmaktok lub Melwythorne są obecne, aby udzielić pomocy."
+                        "Gdy zaczyna się kłótnia o galaretki ochrowe, Urzmaktok i Melwythorne uciekają w bezpieczne miejsce. Po zakończeniu walki każde przyjazne słowo przekonuje ich do pomocy postaciom w wyśledzeniu i skatalogowaniu zabłąkanych maskotek. Postacie mają przewagę w testach cech przeprowadzanych w celu skatalogowania maskotki, jeśli Urzmaktok lub Melwythorne są obecne, aby udzielić pomocy."
                       ]
                     }
                   ]
@@ -1361,7 +1361,7 @@
                       "page": 106,
                       "id": "278",
                       "entries": [
-                        "Jeśli postacie przeszukają ten obszar, zakończy się sukcesem w teście Mądrości ({@skill Perception}) {@dc 15} kratka ukazuje szmaragdowy połysk na pręciku dużego różowego kwiatu. To jest {@item Elemental Gem, Emerald||klejnot żywiołu (szmaragd)}, odrzucone lub być może utracone. Jeśli bohaterowie rozmawiają o tym z członkami wydziału Witherbloom, dowiadują się, że nikt nie zgłosił zagubienia przedmiotu, więc mogą go zatrzymać."
+                        "Jeśli postacie przeszukają ten obszar, przy udanym teście Mądrości ({@skill Perception}) {@dc 15} kratka ukazuje szmaragdowy połysk na pręciku dużego różowego kwiatu. To jest {@item Elemental Gem, Emerald||klejnot żywiołu (szmaragd)}, odrzucone lub być może utracone. Jeśli bohaterowie rozmawiają o tym z członkami wydziału Witherbloom, dowiadują się, że nikt nie zgłosił zagubienia przedmiotu, więc mogą go zatrzymać."
                       ]
                     }
                   ]
@@ -1439,7 +1439,7 @@
               "page": 107,
               "id": "27f",
               "entries": [
-                "W dniu egzaminu każda postać wykonuje dwa testy umiejętności związane z częściami testu:",
+                "W dniu egzaminu każda postać wykonuje dwa testy cech związane z częściami testu:",
                 {
                   "type": "list",
                   "style": "list-hang-notitle",
@@ -1498,7 +1498,7 @@
                   "type": "insetReadaloud",
                   "id": "284",
                   "entries": [
-                    "Słyszysz imprezę, zanim ją zobaczysz. Śmiech, okrzyki i krzyki dobiegają ze sceny, gdy w zasięgu wzroku pojawia się chaotyczna scena.",
+                    "Słyszysz drużynę, zanim ją zobaczysz. Śmiech, okrzyki i krzyki dobiegają ze sceny, gdy w zasięgu wzroku pojawia się chaotyczna scena.",
                     "Na głównej Scenie Różanej kilkunastu uczniów żartobliwie ucieka przed kilkoma szkodnikami, podczas gdy inne maskotki przyglądają się w pobliżu. Biegający uczniowie trzymają w rękach lepką substancję, która wygląda jak miód zmieszany z kawałkami grzybów. Z boku stoi więcej uczniów, śmiejąc się i trzymając dziwnie wyglądające różdżki."
                   ]
                 },
@@ -1542,12 +1542,12 @@
                         {
                           "type": "item",
                           "name": "Zachęć zespół",
-                          "entry": "Postać może krzyczeć zachętę do jednej drużyny. Jeśli tak się stanie, jeden z członków tej drużyny będzie miał przewagę w teście umiejętności w grze kumulacyjnej."
+                          "entry": "Postać może krzyczeć zachętę do jednej drużyny. Jeśli tak się stanie, jeden z członków tej drużyny będzie miał przewagę w teście cechy w grze kumulacyjnej."
                         },
                         {
                           "type": "item",
                           "name": "Zmiażdż zespół",
-                          "entry": "Postać może drwić i drażnić pojedynczą drużynę. Jeśli tak się stanie, obaj członkowie tej drużyny będą mieli niekorzystne wyniki w testach umiejętności w grze."
+                          "entry": "Postać może drwić i drażnić pojedynczą drużynę. Jeśli tak się stanie, obaj członkowie tej drużyny będą mieli utrudnienie w testach cech w grze."
                         }
                       ]
                     }
@@ -1555,7 +1555,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Granie w grę",
+                  "name": "Prowadzenie Gry",
                   "page": 108,
                   "id": "287",
                   "entries": [
@@ -1566,7 +1566,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Spotkanie w związku",
+                  "name": "Spotkanie z Bliską Osobą",
                   "page": 109,
                   "id": "288",
                   "entries": [
@@ -1656,7 +1656,7 @@
                             "type": "internal",
                             "path": "book/SCC/076-map-4.2-aerojaunt-field.webp"
                           },
-                          "imageType": "mapa",
+                          "imageType": "map",
                           "grid": {
                             "type": "square",
                             "size": 87,
@@ -2189,7 +2189,7 @@
                       "page": 111,
                       "id": "294",
                       "entries": [
-                        "Drzwi do tych szop są zamknięte, ale Rosie ma klucz. Sukces test Zręczności {@dc 25} przy użyciu narzędzi złodziei otwiera każdy zamek.",
+                        "Drzwi do tych szop są zamknięte, ale Rosie ma klucz. Udany test Zręczności {@dc 25} przy użyciu narzędzi złodziei otwiera każdy zamek.",
                         "W centralnym silosie tej szopy znajdują się stare jedwabne kule i sprzęt z Wieży Magów: pojemniki z przedmuchanymi jedwabnymi kulkami, drewniane atrapy maskotek i wgniecione grabie polne.",
                         {
                           "type": "entries",
@@ -2287,16 +2287,16 @@
                                 {
                                   "type": "item",
                                   "name": "Poziom 1 lub 2",
-                                  "entry": "Postać może rzucić zaklęcie pierwszego lub drugiego poziomu, aby zapewnić innej postaci przewagę w teście umiejętności."
+                                  "entry": "Postać może rzucić zaklęcie pierwszego lub drugiego poziomu, aby zapewnić innej postaci przewagę w teście cechy."
                                 },
                                 {
                                   "type": "item",
                                   "name": "Poziom 3 lub wyższy",
-                                  "entry": "Jeśli postać rzuci zaklęcie poziomu 3 lub wyższego, liczy się to jako udany test umiejętności w celu wyłonienia zwycięzcy."
+                                  "entry": "Jeśli postać rzuci zaklęcie poziomu 3 lub wyższego, liczy się to jako udany test cechy w celu wyłonienia zwycięzcy."
                                 }
                               ]
                             },
-                            "Poproś gracza, aby opisał, jakie zaklęcie rzuca postać i w jaki sposób pomaga ono jego drużynie podczas gry. Na przykład gracz może powiedzieć: \"Moja postać używa pliku {@spell grease} zaklęcie, które sprawi, że jedna z ramp będzie śliska, przez co druga drużyna poślizgnie się i upadnie."
+                            "Poproś gracza, aby opisał, jakie zaklęcie rzuca postać i w jaki sposób pomaga ono jego drużynie podczas gry. Gracz może na przykład powiedzieć: \"Moja postać używa zaklęcia {@spell grease||tłuszcz}, by jedna z ramp stała się śliska, przez co druga drużyna poślizgnie się i upadnie\"."
                           ]
                         },
                         {
@@ -2305,7 +2305,7 @@
                           "page": 113,
                           "id": "29e",
                           "entries": [
-                            "Drużyna, która wykona najwięcej udanych testów umiejętności, wygrywa walkę (możliwy jest remis)."
+                            "Drużyna, która wykona najwięcej udanych testów cech, wygrywa walkę (możliwy jest remis)."
                           ]
                         }
                       ]
@@ -2384,7 +2384,7 @@
                   "page": 113,
                   "id": "2a6",
                   "entries": [
-                    "W dniu egzaminu każda postać wykonuje dwa testy umiejętności związane z częściami testu:",
+                    "W dniu egzaminu każda postać wykonuje dwa testy cech związane z częściami testu:",
                     {
                       "type": "list",
                       "style": "list-hang-notitle",
@@ -2466,7 +2466,7 @@
                         "\"Krążą zakłady, a tłum z pewnością stanie po twojej stronie! Chcesz wykonać kilka szalonych ruchów?\""
                       ]
                     },
-                    "Różdżka, którą dzierży uczeń, jest jedną z kilku rozrzuconych po całym tłumie. Te różdżki to zwykłe ogniska rzucające zaklęcia, nasycone pomniejszymi efektami magicznymi. Instruktorzy Strixhaven używają ich, aby pomóc uczniom ćwiczyć umiejętności władania różdżkami. Te różdżki mogą powodować drobne efekty, takie jak małe kłęby dymu lub trzaski energii, ale sprytni czarodzieje mogą używać różdżek podczas jazdy na łyżwach, aby wykonywać drobne skoki i akrobatyczne sztuczki na łyżwach.",
+                    "Różdżka, którą dzierży uczeń, jest jedną z kilku rozrzuconych po całym tłumie. Te różdżki to zwykłe ogniska rzucające zaklęcia, nasycone pomniejszymi efektami magicznymi. Instruktorzy Strixhaven używają ich, aby pomóc uczniom ćwiczyć umiejętności władania różdżkami. Te różdżki mogą powodować drobne efekty, takie jak małe kłęby dymu lub trzaski energii, ale sprytni rzucający zaklęcia mogą używać różdżek podczas jazdy na łyżwach, aby wykonywać drobne skoki i akrobatyczne sztuczki na łyżwach.",
                     {
                       "type": "image",
                       "href": {
@@ -2485,7 +2485,7 @@
                       "id": "2ae",
                       "entries": [
                         "Nagrodą za wygranie skate-offu jest sakiewka o wartości 250 sz. Łyżek i różdżek wystarczy dla wszystkich uczestników. Każda postać, która chce wziąć udział, musi przypiąć prymitywne łyżwy, które sklecili jej rówieśnicy. Przynajmniej jeden uczestnik skate-offu jest studentem BN i powinieneś rzucić jego testy. Następnie uczestnicy jeżdżą w górę i w dół po opróżnionym basenie, wykorzystując kombinację umiejętności i pędu do wykonywania skoków i trików. Różdżka może zrekompensować brak umiejętności uczestnika.",
-                        "Każdy uczestnik skate-offu wykonuje pojedynczy test umiejętności, wybierając jedną z poniższych: Siła ({@skill Athletics}), Zręczność ({@skill Acrobatics}) lub Inteligencja ({@skill Arcana}). Kto ma najwyższą sumę, wygrywa. W przypadku remisu nagroda jest dzielona pomiędzy zwycięzców.",
+                        "Każdy uczestnik skate-offu wykonuje pojedynczy test cechy, wybierając jedną z poniższych: Siła ({@skill Athletics}), Zręczność ({@skill Acrobatics}) lub Inteligencja ({@skill Arcana}). Kto ma najwyższą sumę, wygrywa. W przypadku remisu nagroda jest dzielona pomiędzy zwycięzców.",
                         "Postacie, które nie biorą udziału w skate-offie, mogą zachęcać lub przeszkadzać graczom w następujący sposób:",
                         {
                           "type": "list",
@@ -2499,7 +2499,7 @@
                             {
                               "type": "item",
                               "name": "Znęcaj się nad skaterem",
-                              "entry": "Postać może drwić z przeciwnika. Zdenerwowany uczestnik ma słabą pozycję w teście umiejętności."
+                              "entry": "Postać może drwić z przeciwnika. Wydrwiony uczestnik ma utrudnienie w teście cechy."
                             }
                           ]
                         }
@@ -2507,7 +2507,7 @@
                     },
                     {
                       "type": "entries",
-                      "name": "Spotkanie w związku",
+                      "name": "Spotkanie z Bliską Osobą",
                       "page": 115,
                       "id": "2af",
                       "entries": [
@@ -2541,7 +2541,7 @@
                       "id": "2b2",
                       "entries": [
                         "Badanie różdżki, której uczeń użył do przypadkowego przywołania galeba duhra, odkrywa, że różni się ona wagą i fakturą od pozostałych różdżek.",
-                        "Sukces w teście Inteligencji ({@skill Arcana}) {@dc 16} okazuje się, że różdżka jest urządzeniem przywołującym, choć dziwnym, przeznaczonym do jednorazowego użycia. Co więcej, udany test Inteligencji ({@skill Investigation}) {@dc 16} ujawnia oślizgłe pozostałości, które utknęły w rowkach różdżki, i zakończyło się sukcesem w teście Inteligencji ({@skill Nature}) {@dc 16} okazuje się, że śluzowata substancja to algi z kampusu Witherblooma."
+                        "Sukces w teście Inteligencji ({@skill Arcana}) {@dc 16} okazuje się, że różdżka jest urządzeniem przywołującym, choć dziwnym, przeznaczonym do jednorazowego użycia. Co więcej, udany test Inteligencji ({@skill Investigation}) {@dc 16} ujawnia oślizgłe pozostałości, które utknęły w rowkach różdżki, i przy udanym teście Inteligencji ({@skill Nature}) {@dc 16} okazuje się, że śluzowata substancja to algi z kampusu Witherblooma."
                       ]
                     }
                   ]
@@ -2588,7 +2588,7 @@
                 "Dyrektor Quenthorne był czołowym badaczem okultyzmu, specjalizującym się w badaniu ezoterycznej mocy właściwej przedmiotom fizycznym, zwłaszcza pisanym słowom i symbolom. W dalszej części swojej kariery Quenthorne zaczął interesować się ewolucją magicznych stworzeń, zwłaszcza tych związanych z rzucającymi zaklęcia, dlatego zapisy zawierają olśniewający zbiór informacji.",
                 {
                   "type": "entries",
-                  "name": "Funkcje kolekcji Scriptoria",
+                  "name": "Cechy kolekcji Scriptoria",
                   "page": 117,
                   "id": "2b6",
                   "entries": [
@@ -2599,7 +2599,7 @@
                         "type": "internal",
                         "path": "book/SCC/080-map-4.3-scriptoria-collections.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "grid": {
                         "type": "square",
                         "size": 191,
@@ -2745,7 +2745,7 @@
                   "page": 118,
                   "id": "2c0",
                   "entries": [
-                    "W dniu egzaminu każda postać wykonuje dwa testy umiejętności związane z częściami testu:",
+                    "W dniu egzaminu każda postać wykonuje dwa testy cech związane z częściami testu:",
                     {
                       "type": "list",
                       "style": "list-hang-notitle",
@@ -2869,7 +2869,7 @@
                       "page": 121,
                       "id": "2ca",
                       "entries": [
-                        "Jeśli podczas rywalizacji przynajmniej dwie postacie sprawdzą umiejętności, postacie wygrywają tę pojedynkę i poniżają swoich przeciwników. Jeśli postacie wygrają, każda z nich zyskuje przewagę w jednym wybranym przez siebie teście umiejętności wykonanym podczas gry w Wieżę Magów w nadchodzącej bitwie o Strixhaven."
+                        "Jeśli podczas rywalizacji przynajmniej dwie postacie sprawdzą umiejętności, postacie wygrywają tę pojedynkę i poniżają swoich przeciwników. Jeśli postacie wygrają, każda z nich zyskuje przewagę w jednym wybranym przez siebie teście cechy wykonanym podczas gry w Wieżę Magów w nadchodzącej bitwie o Strixhaven."
                       ]
                     },
                     {
@@ -2883,7 +2883,7 @@
                     },
                     {
                       "type": "entries",
-                      "name": "Spotkanie w związku",
+                      "name": "Spotkanie z Bliską Osobą",
                       "page": 121,
                       "id": "2cc",
                       "entries": [
@@ -2929,7 +2929,7 @@
                             "type": "internal",
                             "path": "book/SCC/082-map-4.4-strixhaven-stadium.webp"
                           },
-                          "imageType": "mapa",
+                          "imageType": "map",
                           "grid": {
                             "type": "square",
                             "size": 92,
@@ -3215,7 +3215,7 @@
                           "type": "insetReadaloud",
                           "id": "2d1",
                           "entries": [
-                            "Stadion Strixhaven jest ogromny. Okrągłe, jasnozielone pole jest pokryte małymi wzgórzami, a na obu końcach pola wznoszą się czterdziestometrowe wieże. Okoliczne trybuny wznoszą się na pięćdziesiąt stóp w powietrze. Każda z pięciu iglic wisi flagą uczelni w Strixhaven, a szósta ma sztandar z gwiazdą Strixhaven."
+                            "Stadion Strixhaven jest ogromny. Okrągłe, jasnozielone pole jest pokryte małymi wzgórzami, a na obu końcach pola wznoszą się czterdziestostopowe wieże. Okoliczne trybuny wznoszą się na pięćdziesiąt stóp w powietrze. Każda z pięciu iglic wisi flagą uczelni w Strixhaven, a szósta ma sztandar z gwiazdą Strixhaven."
                           ]
                         },
                         "Całe boisko ma kształt {@book difficult terrain|PHB|8|Trudny teren} ze względu na wzgórza wbudowane w boisko. (Zachęca to do latania i innych magicznych środków transportu, ponieważ każda z drużyn próbuje przewieźć maskotkę przeciwników z powrotem na swój koniec pola). Trybuny są wypełnione setkami uczniów i nauczycieli."
@@ -3266,7 +3266,7 @@
                   "page": 122,
                   "id": "2d6",
                   "entries": [
-                    "Gra składa się z trzech faz. W każdej fazie powinieneś przeprowadzać testy umiejętności uczniów BN z drużyny przeciwnej.",
+                    "Gra składa się z trzech faz. W każdej fazie powinieneś przeprowadzać testy cech uczniów BN z drużyny przeciwnej.",
                     {
                       "type": "image",
                       "href": {
@@ -3319,12 +3319,12 @@
                             {
                               "type": "item",
                               "name": "Poziom 1 lub 2",
-                              "entry": "Rzucenie zaklęcia pierwszego lub drugiego poziomu daje innemu członkowi drużyny przewagę wybraną przez postać podczas kolejnego testu umiejętności wykonanego w trakcie gry."
+                              "entry": "Rzucenie zaklęcia pierwszego lub drugiego poziomu daje innemu członkowi drużyny przewagę wybraną przez postać podczas kolejnego testu cechy wykonanego w trakcie gry."
                             },
                             {
                               "type": "item",
                               "name": "Poziom 3 lub wyższy",
-                              "entry": "Rzucenie zaklęcia poziomu 3 lub wyższego liczy się jako udany test umiejętności w celu wyłonienia zwycięskiej drużyny."
+                              "entry": "Rzucenie zaklęcia poziomu 3 lub wyższego liczy się jako udany test cechy w celu wyłonienia zwycięskiej drużyny."
                             }
                           ]
                         }
@@ -3336,7 +3336,7 @@
                       "page": 122,
                       "id": "2db",
                       "entries": [
-                        "Drużyna, która uzyska najwyższą sumę pomyślnych testów umiejętności, wygrywa bitwę o Strixhaven."
+                        "Drużyna, która uzyska najwyższą sumę pomyślnych testów cech, wygrywa bitwę o Strixhaven."
                       ]
                     }
                   ]
@@ -3454,7 +3454,7 @@
         },
         {
           "type": "entries",
-          "name": "Przypadkowe spotkania",
+          "name": "Losowe Spotkania",
           "page": 97,
           "id": "23d",
           "entries": [
@@ -3637,7 +3637,7 @@
     },
     "0:23d": {
       "type": "entries",
-      "name": "Przypadkowe spotkania",
+      "name": "Losowe Spotkania",
       "page": 97,
       "id": "23d",
       "entries": [
@@ -3791,7 +3791,7 @@
           "page": 98,
           "id": "242",
           "entries": [
-            "Wieża Maga to jedna z najpopularniejszych gier studenckich firmy Strixhaven. Bitwa o Strixhaven to stacjonarne mistrzostwa organizowane co trzy lata na stadionie Strixhaven, których celem jest przechwalanie się wśród studentów. Więcej informacji na temat tego wydarzenia można znaleźć w sekcji \"{@adventure Battle of Strixhaven|SCC-HfMT|0|Bitwa o Strixhaven to jedno z najgłośniejszych wydarzeń na terenie kampusu. O grach mówi się często latami po zagraniu}\".",
+            "Wieża Magów to jedna z najpopularniejszych gier studenckich w Strixhaven. Bitwa o Strixhaven to stacjonarne mistrzostwa organizowane co trzy lata na stadionie Strixhaven, których celem jest przechwalanie się wśród studentów. Więcej informacji na temat tego wydarzenia można znaleźć w sekcji \"{@adventure Battle of Strixhaven|SCC-HfMT|0|Bitwa o Strixhaven to jedno z najgłośniejszych wydarzeń na terenie kampusu. O grach mówi się często latami po zagraniu}\".",
             {
               "type": "entries",
               "name": "Zasady Wieży Magów",
@@ -3837,7 +3837,7 @@
       "page": 98,
       "id": "242",
       "entries": [
-        "Wieża Maga to jedna z najpopularniejszych gier studenckich firmy Strixhaven. Bitwa o Strixhaven to stacjonarne mistrzostwa organizowane co trzy lata na stadionie Strixhaven, których celem jest przechwalanie się wśród studentów. Więcej informacji na temat tego wydarzenia można znaleźć w sekcji \"{@adventure Battle of Strixhaven|SCC-HfMT|0|Bitwa o Strixhaven to jedno z najgłośniejszych wydarzeń na terenie kampusu. O grach mówi się często latami po zagraniu}\".",
+        "Wieża Magów to jedna z najpopularniejszych gier studenckich w Strixhaven. Bitwa o Strixhaven to stacjonarne mistrzostwa organizowane co trzy lata na stadionie Strixhaven, których celem jest przechwalanie się wśród studentów. Więcej informacji na temat tego wydarzenia można znaleźć w sekcji \"{@adventure Battle of Strixhaven|SCC-HfMT|0|Bitwa o Strixhaven to jedno z najgłośniejszych wydarzeń na terenie kampusu. O grach mówi się często latami po zagraniu}\".",
         {
           "type": "entries",
           "name": "Zasady Wieży Magów",
@@ -4003,7 +4003,7 @@
             },
             {
               "type": "entries",
-              "name": "Funkcje Sala Wiltroot",
+              "name": "Cechy Sala Wiltroot",
               "page": 101,
               "id": "24f",
               "entries": [
@@ -4030,7 +4030,7 @@
                     {
                       "type": "item",
                       "name": "Chodniki",
-                      "entry": "Chodniki i platforma pod salą są wykonane z magicznie wzmocnionego drewna i otoczone krótkimi poręczami. Chodniki znajdują się dwie stopy nad bagnem. Przeskakiwanie przez barierkę do bagien lub polan poniżej albo wciągnięcie się na chodnik z ziemi poniżej wymaga wykonania akcji, ale nie wymaga testu umiejętności."
+                      "entry": "Chodniki i platforma pod salą są wykonane z magicznie wzmocnionego drewna i otoczone krótkimi poręczami. Chodniki znajdują się dwie stopy nad bagnem. Przeskakiwanie przez barierkę do bagien lub polan poniżej albo wciągnięcie się na chodnik z ziemi poniżej wymaga wykonania akcji, ale nie wymaga testu cechy."
                     }
                   ]
                 }
@@ -4054,7 +4054,7 @@
                     "type": "internal",
                     "path": "book/SCC/071-map-4.1-wiltroot-hall-and-outer-grounds.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 82,
@@ -4719,7 +4719,7 @@
                     "Na tej otwartej polanie w południowym narożniku znajduje się znaczący basen czarnych, mulistych śmieci."
                   ]
                 },
-                "Jeśli bohaterowie podejdą do śmieci, okazuje się, że są one agresywne {@creature black pudding}. Kaszanka pożarła resztki stworzeń zabitych niedawno w tym regionie, więc jest Ogromna. Poza tym statystyki gry są takie same. Kaszanka próbuje uciec, gdy zostanie zmniejszona do 10 lub mniej punktów wytrzymałości, podobnie jak wszelkie budynie powstałe w wyniku jej rozłupania."
+                "Jeśli bohaterowie podejdą do śmieci, okazuje się, że są one agresywne {@creature black pudding}. Kaszanka pożarła resztki stworzeń zabitych niedawno w tym regionie, więc jest Wielka. Poza tym statystyki gry są takie same. Kaszanka próbuje uciec, gdy zostanie zmniejszona do 10 lub mniej punktów wytrzymałości, podobnie jak wszelkie budynie powstałe w wyniku jej rozłupania."
               ]
             },
             {
@@ -4751,7 +4751,7 @@
                   "page": 103,
                   "id": "25f",
                   "entries": [
-                    "Sukces w teście Mądrości ({@skill Perception}) {@dc 17} lub Inteligencja ({@skill Investigation}) kontrola ujawnia nieczytelne bazgroły w ziemi, które odpowiadają zapisom w dzienniku, które odnaleziono w Sedgemoor w zeszłym roku akademickim.",
+                    "Sukces w teście Mądrości ({@skill Perception}) {@dc 17} lub test Inteligencji ({@skill Investigation}) ujawnia nieczytelne bazgroły w ziemi, które odpowiadają zapisom w dzienniku, które odnaleziono w Sedgemoor w zeszłym roku akademickim.",
                     {
                       "type": "image",
                       "href": {
@@ -4838,7 +4838,7 @@
                   "page": 104,
                   "id": "269",
                   "entries": [
-                    "Gdy zaczyna się kłótnia o galaretki ochrowe, Urzmaktok i Melwythorne uciekają w bezpieczne miejsce. Po zakończeniu walki każde przyjazne słowo przekonuje ich do pomocy postaciom w wyśledzeniu i skatalogowaniu zabłąkanych maskotek. Postacie mają przewagę w testach umiejętności przeprowadzanych w celu skatalogowania maskotki, jeśli Urzmaktok lub Melwythorne są obecne, aby udzielić pomocy."
+                    "Gdy zaczyna się kłótnia o galaretki ochrowe, Urzmaktok i Melwythorne uciekają w bezpieczne miejsce. Po zakończeniu walki każde przyjazne słowo przekonuje ich do pomocy postaciom w wyśledzeniu i skatalogowaniu zabłąkanych maskotek. Postacie mają przewagę w testach cech przeprowadzanych w celu skatalogowania maskotki, jeśli Urzmaktok lub Melwythorne są obecne, aby udzielić pomocy."
                   ]
                 }
               ]
@@ -4978,7 +4978,7 @@
                   "page": 106,
                   "id": "278",
                   "entries": [
-                    "Jeśli postacie przeszukają ten obszar, zakończy się sukcesem w teście Mądrości ({@skill Perception}) {@dc 15} kratka ukazuje szmaragdowy połysk na pręciku dużego różowego kwiatu. To jest {@item Elemental Gem, Emerald||klejnot żywiołu (szmaragd)}, odrzucone lub być może utracone. Jeśli bohaterowie rozmawiają o tym z członkami wydziału Witherbloom, dowiadują się, że nikt nie zgłosił zagubienia przedmiotu, więc mogą go zatrzymać."
+                    "Jeśli postacie przeszukają ten obszar, przy udanym teście Mądrości ({@skill Perception}) {@dc 15} kratka ukazuje szmaragdowy połysk na pręciku dużego różowego kwiatu. To jest {@item Elemental Gem, Emerald||klejnot żywiołu (szmaragd)}, odrzucone lub być może utracone. Jeśli bohaterowie rozmawiają o tym z członkami wydziału Witherbloom, dowiadują się, że nikt nie zgłosił zagubienia przedmiotu, więc mogą go zatrzymać."
                   ]
                 }
               ]
@@ -5098,7 +5098,7 @@
         },
         {
           "type": "entries",
-          "name": "Funkcje Sala Wiltroot",
+          "name": "Cechy Sala Wiltroot",
           "page": 101,
           "id": "24f",
           "entries": [
@@ -5125,7 +5125,7 @@
                 {
                   "type": "item",
                   "name": "Chodniki",
-                  "entry": "Chodniki i platforma pod salą są wykonane z magicznie wzmocnionego drewna i otoczone krótkimi poręczami. Chodniki znajdują się dwie stopy nad bagnem. Przeskakiwanie przez barierkę do bagien lub polan poniżej albo wciągnięcie się na chodnik z ziemi poniżej wymaga wykonania akcji, ale nie wymaga testu umiejętności."
+                  "entry": "Chodniki i platforma pod salą są wykonane z magicznie wzmocnionego drewna i otoczone krótkimi poręczami. Chodniki znajdują się dwie stopy nad bagnem. Przeskakiwanie przez barierkę do bagien lub polan poniżej albo wciągnięcie się na chodnik z ziemi poniżej wymaga wykonania akcji, ale nie wymaga testu cechy."
                 }
               ]
             }
@@ -5211,7 +5211,7 @@
     },
     "0:24f": {
       "type": "entries",
-      "name": "Funkcje Sala Wiltroot",
+      "name": "Cechy Sala Wiltroot",
       "page": 101,
       "id": "24f",
       "entries": [
@@ -5238,7 +5238,7 @@
             {
               "type": "item",
               "name": "Chodniki",
-              "entry": "Chodniki i platforma pod salą są wykonane z magicznie wzmocnionego drewna i otoczone krótkimi poręczami. Chodniki znajdują się dwie stopy nad bagnem. Przeskakiwanie przez barierkę do bagien lub polan poniżej albo wciągnięcie się na chodnik z ziemi poniżej wymaga wykonania akcji, ale nie wymaga testu umiejętności."
+              "entry": "Chodniki i platforma pod salą są wykonane z magicznie wzmocnionego drewna i otoczone krótkimi poręczami. Chodniki znajdują się dwie stopy nad bagnem. Przeskakiwanie przez barierkę do bagien lub polan poniżej albo wciągnięcie się na chodnik z ziemi poniżej wymaga wykonania akcji, ale nie wymaga testu cechy."
             }
           ]
         }
@@ -5260,7 +5260,7 @@
                 "type": "internal",
                 "path": "book/SCC/071-map-4.1-wiltroot-hall-and-outer-grounds.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 82,
@@ -5925,7 +5925,7 @@
                 "Na tej otwartej polanie w południowym narożniku znajduje się znaczący basen czarnych, mulistych śmieci."
               ]
             },
-            "Jeśli bohaterowie podejdą do śmieci, okazuje się, że są one agresywne {@creature black pudding}. Kaszanka pożarła resztki stworzeń zabitych niedawno w tym regionie, więc jest Ogromna. Poza tym statystyki gry są takie same. Kaszanka próbuje uciec, gdy zostanie zmniejszona do 10 lub mniej punktów wytrzymałości, podobnie jak wszelkie budynie powstałe w wyniku jej rozłupania."
+            "Jeśli bohaterowie podejdą do śmieci, okazuje się, że są one agresywne {@creature black pudding}. Kaszanka pożarła resztki stworzeń zabitych niedawno w tym regionie, więc jest Wielka. Poza tym statystyki gry są takie same. Kaszanka próbuje uciec, gdy zostanie zmniejszona do 10 lub mniej punktów wytrzymałości, podobnie jak wszelkie budynie powstałe w wyniku jej rozłupania."
           ]
         },
         {
@@ -5957,7 +5957,7 @@
               "page": 103,
               "id": "25f",
               "entries": [
-                "Sukces w teście Mądrości ({@skill Perception}) {@dc 17} lub Inteligencja ({@skill Investigation}) kontrola ujawnia nieczytelne bazgroły w ziemi, które odpowiadają zapisom w dzienniku, które odnaleziono w Sedgemoor w zeszłym roku akademickim.",
+                "Sukces w teście Mądrości ({@skill Perception}) {@dc 17} lub test Inteligencji ({@skill Investigation}) ujawnia nieczytelne bazgroły w ziemi, które odpowiadają zapisom w dzienniku, które odnaleziono w Sedgemoor w zeszłym roku akademickim.",
                 {
                   "type": "image",
                   "href": {
@@ -6044,7 +6044,7 @@
               "page": 104,
               "id": "269",
               "entries": [
-                "Gdy zaczyna się kłótnia o galaretki ochrowe, Urzmaktok i Melwythorne uciekają w bezpieczne miejsce. Po zakończeniu walki każde przyjazne słowo przekonuje ich do pomocy postaciom w wyśledzeniu i skatalogowaniu zabłąkanych maskotek. Postacie mają przewagę w testach umiejętności przeprowadzanych w celu skatalogowania maskotki, jeśli Urzmaktok lub Melwythorne są obecne, aby udzielić pomocy."
+                "Gdy zaczyna się kłótnia o galaretki ochrowe, Urzmaktok i Melwythorne uciekają w bezpieczne miejsce. Po zakończeniu walki każde przyjazne słowo przekonuje ich do pomocy postaciom w wyśledzeniu i skatalogowaniu zabłąkanych maskotek. Postacie mają przewagę w testach cech przeprowadzanych w celu skatalogowania maskotki, jeśli Urzmaktok lub Melwythorne są obecne, aby udzielić pomocy."
               ]
             }
           ]
@@ -6184,7 +6184,7 @@
               "page": 106,
               "id": "278",
               "entries": [
-                "Jeśli postacie przeszukają ten obszar, zakończy się sukcesem w teście Mądrości ({@skill Perception}) {@dc 15} kratka ukazuje szmaragdowy połysk na pręciku dużego różowego kwiatu. To jest {@item Elemental Gem, Emerald||klejnot żywiołu (szmaragd)}, odrzucone lub być może utracone. Jeśli bohaterowie rozmawiają o tym z członkami wydziału Witherbloom, dowiadują się, że nikt nie zgłosił zagubienia przedmiotu, więc mogą go zatrzymać."
+                "Jeśli postacie przeszukają ten obszar, przy udanym teście Mądrości ({@skill Perception}) {@dc 15} kratka ukazuje szmaragdowy połysk na pręciku dużego różowego kwiatu. To jest {@item Elemental Gem, Emerald||klejnot żywiołu (szmaragd)}, odrzucone lub być może utracone. Jeśli bohaterowie rozmawiają o tym z członkami wydziału Witherbloom, dowiadują się, że nikt nie zgłosił zagubienia przedmiotu, więc mogą go zatrzymać."
               ]
             }
           ]
@@ -6322,7 +6322,7 @@
             "Na tej otwartej polanie w południowym narożniku znajduje się znaczący basen czarnych, mulistych śmieci."
           ]
         },
-        "Jeśli bohaterowie podejdą do śmieci, okazuje się, że są one agresywne {@creature black pudding}. Kaszanka pożarła resztki stworzeń zabitych niedawno w tym regionie, więc jest Ogromna. Poza tym statystyki gry są takie same. Kaszanka próbuje uciec, gdy zostanie zmniejszona do 10 lub mniej punktów wytrzymałości, podobnie jak wszelkie budynie powstałe w wyniku jej rozłupania."
+        "Jeśli bohaterowie podejdą do śmieci, okazuje się, że są one agresywne {@creature black pudding}. Kaszanka pożarła resztki stworzeń zabitych niedawno w tym regionie, więc jest Wielka. Poza tym statystyki gry są takie same. Kaszanka próbuje uciec, gdy zostanie zmniejszona do 10 lub mniej punktów wytrzymałości, podobnie jak wszelkie budynie powstałe w wyniku jej rozłupania."
       ]
     },
     "0:25c": {
@@ -6354,7 +6354,7 @@
           "page": 103,
           "id": "25f",
           "entries": [
-            "Sukces w teście Mądrości ({@skill Perception}) {@dc 17} lub Inteligencja ({@skill Investigation}) kontrola ujawnia nieczytelne bazgroły w ziemi, które odpowiadają zapisom w dzienniku, które odnaleziono w Sedgemoor w zeszłym roku akademickim.",
+            "Sukces w teście Mądrości ({@skill Perception}) {@dc 17} lub test Inteligencji ({@skill Investigation}) ujawnia nieczytelne bazgroły w ziemi, które odpowiadają zapisom w dzienniku, które odnaleziono w Sedgemoor w zeszłym roku akademickim.",
             {
               "type": "image",
               "href": {
@@ -6385,7 +6385,7 @@
       "page": 103,
       "id": "25f",
       "entries": [
-        "Sukces w teście Mądrości ({@skill Perception}) {@dc 17} lub Inteligencja ({@skill Investigation}) kontrola ujawnia nieczytelne bazgroły w ziemi, które odpowiadają zapisom w dzienniku, które odnaleziono w Sedgemoor w zeszłym roku akademickim.",
+        "Sukces w teście Mądrości ({@skill Perception}) {@dc 17} lub test Inteligencji ({@skill Investigation}) ujawnia nieczytelne bazgroły w ziemi, które odpowiadają zapisom w dzienniku, które odnaleziono w Sedgemoor w zeszłym roku akademickim.",
         {
           "type": "image",
           "href": {
@@ -6488,7 +6488,7 @@
           "page": 104,
           "id": "269",
           "entries": [
-            "Gdy zaczyna się kłótnia o galaretki ochrowe, Urzmaktok i Melwythorne uciekają w bezpieczne miejsce. Po zakończeniu walki każde przyjazne słowo przekonuje ich do pomocy postaciom w wyśledzeniu i skatalogowaniu zabłąkanych maskotek. Postacie mają przewagę w testach umiejętności przeprowadzanych w celu skatalogowania maskotki, jeśli Urzmaktok lub Melwythorne są obecne, aby udzielić pomocy."
+            "Gdy zaczyna się kłótnia o galaretki ochrowe, Urzmaktok i Melwythorne uciekają w bezpieczne miejsce. Po zakończeniu walki każde przyjazne słowo przekonuje ich do pomocy postaciom w wyśledzeniu i skatalogowaniu zabłąkanych maskotek. Postacie mają przewagę w testach cech przeprowadzanych w celu skatalogowania maskotki, jeśli Urzmaktok lub Melwythorne są obecne, aby udzielić pomocy."
           ]
         }
       ]
@@ -6499,7 +6499,7 @@
       "page": 104,
       "id": "269",
       "entries": [
-        "Gdy zaczyna się kłótnia o galaretki ochrowe, Urzmaktok i Melwythorne uciekają w bezpieczne miejsce. Po zakończeniu walki każde przyjazne słowo przekonuje ich do pomocy postaciom w wyśledzeniu i skatalogowaniu zabłąkanych maskotek. Postacie mają przewagę w testach umiejętności przeprowadzanych w celu skatalogowania maskotki, jeśli Urzmaktok lub Melwythorne są obecne, aby udzielić pomocy."
+        "Gdy zaczyna się kłótnia o galaretki ochrowe, Urzmaktok i Melwythorne uciekają w bezpieczne miejsce. Po zakończeniu walki każde przyjazne słowo przekonuje ich do pomocy postaciom w wyśledzeniu i skatalogowaniu zabłąkanych maskotek. Postacie mają przewagę w testach cech przeprowadzanych w celu skatalogowania maskotki, jeśli Urzmaktok lub Melwythorne są obecne, aby udzielić pomocy."
       ]
     },
     "0:26a": {
@@ -6674,7 +6674,7 @@
           "page": 106,
           "id": "278",
           "entries": [
-            "Jeśli postacie przeszukają ten obszar, zakończy się sukcesem w teście Mądrości ({@skill Perception}) {@dc 15} kratka ukazuje szmaragdowy połysk na pręciku dużego różowego kwiatu. To jest {@item Elemental Gem, Emerald||klejnot żywiołu (szmaragd)}, odrzucone lub być może utracone. Jeśli bohaterowie rozmawiają o tym z członkami wydziału Witherbloom, dowiadują się, że nikt nie zgłosił zagubienia przedmiotu, więc mogą go zatrzymać."
+            "Jeśli postacie przeszukają ten obszar, przy udanym teście Mądrości ({@skill Perception}) {@dc 15} kratka ukazuje szmaragdowy połysk na pręciku dużego różowego kwiatu. To jest {@item Elemental Gem, Emerald||klejnot żywiołu (szmaragd)}, odrzucone lub być może utracone. Jeśli bohaterowie rozmawiają o tym z członkami wydziału Witherbloom, dowiadują się, że nikt nie zgłosił zagubienia przedmiotu, więc mogą go zatrzymać."
           ]
         }
       ]
@@ -6685,7 +6685,7 @@
       "page": 106,
       "id": "278",
       "entries": [
-        "Jeśli postacie przeszukają ten obszar, zakończy się sukcesem w teście Mądrości ({@skill Perception}) {@dc 15} kratka ukazuje szmaragdowy połysk na pręciku dużego różowego kwiatu. To jest {@item Elemental Gem, Emerald||klejnot żywiołu (szmaragd)}, odrzucone lub być może utracone. Jeśli bohaterowie rozmawiają o tym z członkami wydziału Witherbloom, dowiadują się, że nikt nie zgłosił zagubienia przedmiotu, więc mogą go zatrzymać."
+        "Jeśli postacie przeszukają ten obszar, przy udanym teście Mądrości ({@skill Perception}) {@dc 15} kratka ukazuje szmaragdowy połysk na pręciku dużego różowego kwiatu. To jest {@item Elemental Gem, Emerald||klejnot żywiołu (szmaragd)}, odrzucone lub być może utracone. Jeśli bohaterowie rozmawiają o tym z członkami wydziału Witherbloom, dowiadują się, że nikt nie zgłosił zagubienia przedmiotu, więc mogą go zatrzymać."
       ]
     },
     "0:279": {
@@ -6757,7 +6757,7 @@
           "page": 107,
           "id": "27f",
           "entries": [
-            "W dniu egzaminu każda postać wykonuje dwa testy umiejętności związane z częściami testu:",
+            "W dniu egzaminu każda postać wykonuje dwa testy cech związane z częściami testu:",
             {
               "type": "list",
               "style": "list-hang-notitle",
@@ -6795,7 +6795,7 @@
       "page": 107,
       "id": "27f",
       "entries": [
-        "W dniu egzaminu każda postać wykonuje dwa testy umiejętności związane z częściami testu:",
+        "W dniu egzaminu każda postać wykonuje dwa testy cech związane z częściami testu:",
         {
           "type": "list",
           "style": "list-hang-notitle",
@@ -6852,7 +6852,7 @@
               "type": "insetReadaloud",
               "id": "284",
               "entries": [
-                "Słyszysz imprezę, zanim ją zobaczysz. Śmiech, okrzyki i krzyki dobiegają ze sceny, gdy w zasięgu wzroku pojawia się chaotyczna scena.",
+                "Słyszysz drużynę, zanim ją zobaczysz. Śmiech, okrzyki i krzyki dobiegają ze sceny, gdy w zasięgu wzroku pojawia się chaotyczna scena.",
                 "Na głównej Scenie Różanej kilkunastu uczniów żartobliwie ucieka przed kilkoma szkodnikami, podczas gdy inne maskotki przyglądają się w pobliżu. Biegający uczniowie trzymają w rękach lepką substancję, która wygląda jak miód zmieszany z kawałkami grzybów. Z boku stoi więcej uczniów, śmiejąc się i trzymając dziwnie wyglądające różdżki."
               ]
             },
@@ -6896,12 +6896,12 @@
                     {
                       "type": "item",
                       "name": "Zachęć zespół",
-                      "entry": "Postać może krzyczeć zachętę do jednej drużyny. Jeśli tak się stanie, jeden z członków tej drużyny będzie miał przewagę w teście umiejętności w grze kumulacyjnej."
+                      "entry": "Postać może krzyczeć zachętę do jednej drużyny. Jeśli tak się stanie, jeden z członków tej drużyny będzie miał przewagę w teście cechy w grze kumulacyjnej."
                     },
                     {
                       "type": "item",
                       "name": "Zmiażdż zespół",
-                      "entry": "Postać może drwić i drażnić pojedynczą drużynę. Jeśli tak się stanie, obaj członkowie tej drużyny będą mieli niekorzystne wyniki w testach umiejętności w grze."
+                      "entry": "Postać może drwić i drażnić pojedynczą drużynę. Jeśli tak się stanie, obaj członkowie tej drużyny będą mieli utrudnienie w testach cech w grze."
                     }
                   ]
                 }
@@ -6909,7 +6909,7 @@
             },
             {
               "type": "entries",
-              "name": "Granie w grę",
+              "name": "Prowadzenie Gry",
               "page": 108,
               "id": "287",
               "entries": [
@@ -6920,7 +6920,7 @@
             },
             {
               "type": "entries",
-              "name": "Spotkanie w związku",
+              "name": "Spotkanie z Bliską Osobą",
               "page": 109,
               "id": "288",
               "entries": [
@@ -7010,7 +7010,7 @@
                         "type": "internal",
                         "path": "book/SCC/076-map-4.2-aerojaunt-field.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "grid": {
                         "type": "square",
                         "size": 87,
@@ -7543,7 +7543,7 @@
                   "page": 111,
                   "id": "294",
                   "entries": [
-                    "Drzwi do tych szop są zamknięte, ale Rosie ma klucz. Sukces test Zręczności {@dc 25} przy użyciu narzędzi złodziei otwiera każdy zamek.",
+                    "Drzwi do tych szop są zamknięte, ale Rosie ma klucz. Udany test Zręczności {@dc 25} przy użyciu narzędzi złodziei otwiera każdy zamek.",
                     "W centralnym silosie tej szopy znajdują się stare jedwabne kule i sprzęt z Wieży Magów: pojemniki z przedmuchanymi jedwabnymi kulkami, drewniane atrapy maskotek i wgniecione grabie polne.",
                     {
                       "type": "entries",
@@ -7641,16 +7641,16 @@
                             {
                               "type": "item",
                               "name": "Poziom 1 lub 2",
-                              "entry": "Postać może rzucić zaklęcie pierwszego lub drugiego poziomu, aby zapewnić innej postaci przewagę w teście umiejętności."
+                              "entry": "Postać może rzucić zaklęcie pierwszego lub drugiego poziomu, aby zapewnić innej postaci przewagę w teście cechy."
                             },
                             {
                               "type": "item",
                               "name": "Poziom 3 lub wyższy",
-                              "entry": "Jeśli postać rzuci zaklęcie poziomu 3 lub wyższego, liczy się to jako udany test umiejętności w celu wyłonienia zwycięzcy."
+                              "entry": "Jeśli postać rzuci zaklęcie poziomu 3 lub wyższego, liczy się to jako udany test cechy w celu wyłonienia zwycięzcy."
                             }
                           ]
                         },
-                        "Poproś gracza, aby opisał, jakie zaklęcie rzuca postać i w jaki sposób pomaga ono jego drużynie podczas gry. Na przykład gracz może powiedzieć: \"Moja postać używa pliku {@spell grease} zaklęcie, które sprawi, że jedna z ramp będzie śliska, przez co druga drużyna poślizgnie się i upadnie."
+                        "Poproś gracza, aby opisał, jakie zaklęcie rzuca postać i w jaki sposób pomaga ono jego drużynie podczas gry. Gracz może na przykład powiedzieć: \"Moja postać używa zaklęcia {@spell grease||tłuszcz}, by jedna z ramp stała się śliska, przez co druga drużyna poślizgnie się i upadnie\"."
                       ]
                     },
                     {
@@ -7659,7 +7659,7 @@
                       "page": 113,
                       "id": "29e",
                       "entries": [
-                        "Drużyna, która wykona najwięcej udanych testów umiejętności, wygrywa walkę (możliwy jest remis)."
+                        "Drużyna, która wykona najwięcej udanych testów cech, wygrywa walkę (możliwy jest remis)."
                       ]
                     }
                   ]
@@ -7738,7 +7738,7 @@
               "page": 113,
               "id": "2a6",
               "entries": [
-                "W dniu egzaminu każda postać wykonuje dwa testy umiejętności związane z częściami testu:",
+                "W dniu egzaminu każda postać wykonuje dwa testy cech związane z częściami testu:",
                 {
                   "type": "list",
                   "style": "list-hang-notitle",
@@ -7820,7 +7820,7 @@
                     "\"Krążą zakłady, a tłum z pewnością stanie po twojej stronie! Chcesz wykonać kilka szalonych ruchów?\""
                   ]
                 },
-                "Różdżka, którą dzierży uczeń, jest jedną z kilku rozrzuconych po całym tłumie. Te różdżki to zwykłe ogniska rzucające zaklęcia, nasycone pomniejszymi efektami magicznymi. Instruktorzy Strixhaven używają ich, aby pomóc uczniom ćwiczyć umiejętności władania różdżkami. Te różdżki mogą powodować drobne efekty, takie jak małe kłęby dymu lub trzaski energii, ale sprytni czarodzieje mogą używać różdżek podczas jazdy na łyżwach, aby wykonywać drobne skoki i akrobatyczne sztuczki na łyżwach.",
+                "Różdżka, którą dzierży uczeń, jest jedną z kilku rozrzuconych po całym tłumie. Te różdżki to zwykłe ogniska rzucające zaklęcia, nasycone pomniejszymi efektami magicznymi. Instruktorzy Strixhaven używają ich, aby pomóc uczniom ćwiczyć umiejętności władania różdżkami. Te różdżki mogą powodować drobne efekty, takie jak małe kłęby dymu lub trzaski energii, ale sprytni rzucający zaklęcia mogą używać różdżek podczas jazdy na łyżwach, aby wykonywać drobne skoki i akrobatyczne sztuczki na łyżwach.",
                 {
                   "type": "image",
                   "href": {
@@ -7839,7 +7839,7 @@
                   "id": "2ae",
                   "entries": [
                     "Nagrodą za wygranie skate-offu jest sakiewka o wartości 250 sz. Łyżek i różdżek wystarczy dla wszystkich uczestników. Każda postać, która chce wziąć udział, musi przypiąć prymitywne łyżwy, które sklecili jej rówieśnicy. Przynajmniej jeden uczestnik skate-offu jest studentem BN i powinieneś rzucić jego testy. Następnie uczestnicy jeżdżą w górę i w dół po opróżnionym basenie, wykorzystując kombinację umiejętności i pędu do wykonywania skoków i trików. Różdżka może zrekompensować brak umiejętności uczestnika.",
-                    "Każdy uczestnik skate-offu wykonuje pojedynczy test umiejętności, wybierając jedną z poniższych: Siła ({@skill Athletics}), Zręczność ({@skill Acrobatics}) lub Inteligencja ({@skill Arcana}). Kto ma najwyższą sumę, wygrywa. W przypadku remisu nagroda jest dzielona pomiędzy zwycięzców.",
+                    "Każdy uczestnik skate-offu wykonuje pojedynczy test cechy, wybierając jedną z poniższych: Siła ({@skill Athletics}), Zręczność ({@skill Acrobatics}) lub Inteligencja ({@skill Arcana}). Kto ma najwyższą sumę, wygrywa. W przypadku remisu nagroda jest dzielona pomiędzy zwycięzców.",
                     "Postacie, które nie biorą udziału w skate-offie, mogą zachęcać lub przeszkadzać graczom w następujący sposób:",
                     {
                       "type": "list",
@@ -7853,7 +7853,7 @@
                         {
                           "type": "item",
                           "name": "Znęcaj się nad skaterem",
-                          "entry": "Postać może drwić z przeciwnika. Zdenerwowany uczestnik ma słabą pozycję w teście umiejętności."
+                          "entry": "Postać może drwić z przeciwnika. Wydrwiony uczestnik ma utrudnienie w teście cechy."
                         }
                       ]
                     }
@@ -7861,7 +7861,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Spotkanie w związku",
+                  "name": "Spotkanie z Bliską Osobą",
                   "page": 115,
                   "id": "2af",
                   "entries": [
@@ -7895,7 +7895,7 @@
                   "id": "2b2",
                   "entries": [
                     "Badanie różdżki, której uczeń użył do przypadkowego przywołania galeba duhra, odkrywa, że różni się ona wagą i fakturą od pozostałych różdżek.",
-                    "Sukces w teście Inteligencji ({@skill Arcana}) {@dc 16} okazuje się, że różdżka jest urządzeniem przywołującym, choć dziwnym, przeznaczonym do jednorazowego użycia. Co więcej, udany test Inteligencji ({@skill Investigation}) {@dc 16} ujawnia oślizgłe pozostałości, które utknęły w rowkach różdżki, i zakończyło się sukcesem w teście Inteligencji ({@skill Nature}) {@dc 16} okazuje się, że śluzowata substancja to algi z kampusu Witherblooma."
+                    "Sukces w teście Inteligencji ({@skill Arcana}) {@dc 16} okazuje się, że różdżka jest urządzeniem przywołującym, choć dziwnym, przeznaczonym do jednorazowego użycia. Co więcej, udany test Inteligencji ({@skill Investigation}) {@dc 16} ujawnia oślizgłe pozostałości, które utknęły w rowkach różdżki, i przy udanym teście Inteligencji ({@skill Nature}) {@dc 16} okazuje się, że śluzowata substancja to algi z kampusu Witherblooma."
                   ]
                 }
               ]
@@ -7915,7 +7915,7 @@
           "type": "insetReadaloud",
           "id": "284",
           "entries": [
-            "Słyszysz imprezę, zanim ją zobaczysz. Śmiech, okrzyki i krzyki dobiegają ze sceny, gdy w zasięgu wzroku pojawia się chaotyczna scena.",
+            "Słyszysz drużynę, zanim ją zobaczysz. Śmiech, okrzyki i krzyki dobiegają ze sceny, gdy w zasięgu wzroku pojawia się chaotyczna scena.",
             "Na głównej Scenie Różanej kilkunastu uczniów żartobliwie ucieka przed kilkoma szkodnikami, podczas gdy inne maskotki przyglądają się w pobliżu. Biegający uczniowie trzymają w rękach lepką substancję, która wygląda jak miód zmieszany z kawałkami grzybów. Z boku stoi więcej uczniów, śmiejąc się i trzymając dziwnie wyglądające różdżki."
           ]
         },
@@ -7959,12 +7959,12 @@
                 {
                   "type": "item",
                   "name": "Zachęć zespół",
-                  "entry": "Postać może krzyczeć zachętę do jednej drużyny. Jeśli tak się stanie, jeden z członków tej drużyny będzie miał przewagę w teście umiejętności w grze kumulacyjnej."
+                  "entry": "Postać może krzyczeć zachętę do jednej drużyny. Jeśli tak się stanie, jeden z członków tej drużyny będzie miał przewagę w teście cechy w grze kumulacyjnej."
                 },
                 {
                   "type": "item",
                   "name": "Zmiażdż zespół",
-                  "entry": "Postać może drwić i drażnić pojedynczą drużynę. Jeśli tak się stanie, obaj członkowie tej drużyny będą mieli niekorzystne wyniki w testach umiejętności w grze."
+                  "entry": "Postać może drwić i drażnić pojedynczą drużynę. Jeśli tak się stanie, obaj członkowie tej drużyny będą mieli utrudnienie w testach cech w grze."
                 }
               ]
             }
@@ -7972,7 +7972,7 @@
         },
         {
           "type": "entries",
-          "name": "Granie w grę",
+          "name": "Prowadzenie Gry",
           "page": 108,
           "id": "287",
           "entries": [
@@ -7983,7 +7983,7 @@
         },
         {
           "type": "entries",
-          "name": "Spotkanie w związku",
+          "name": "Spotkanie z Bliską Osobą",
           "page": 109,
           "id": "288",
           "entries": [
@@ -8009,12 +8009,12 @@
             {
               "type": "item",
               "name": "Zachęć zespół",
-              "entry": "Postać może krzyczeć zachętę do jednej drużyny. Jeśli tak się stanie, jeden z członków tej drużyny będzie miał przewagę w teście umiejętności w grze kumulacyjnej."
+              "entry": "Postać może krzyczeć zachętę do jednej drużyny. Jeśli tak się stanie, jeden z członków tej drużyny będzie miał przewagę w teście cechy w grze kumulacyjnej."
             },
             {
               "type": "item",
               "name": "Zmiażdż zespół",
-              "entry": "Postać może drwić i drażnić pojedynczą drużynę. Jeśli tak się stanie, obaj członkowie tej drużyny będą mieli niekorzystne wyniki w testach umiejętności w grze."
+              "entry": "Postać może drwić i drażnić pojedynczą drużynę. Jeśli tak się stanie, obaj członkowie tej drużyny będą mieli utrudnienie w testach cech w grze."
             }
           ]
         }
@@ -8022,7 +8022,7 @@
     },
     "0:287": {
       "type": "entries",
-      "name": "Granie w grę",
+      "name": "Prowadzenie Gry",
       "page": 108,
       "id": "287",
       "entries": [
@@ -8033,7 +8033,7 @@
     },
     "0:288": {
       "type": "entries",
-      "name": "Spotkanie w związku",
+      "name": "Spotkanie z Bliską Osobą",
       "page": 109,
       "id": "288",
       "entries": [
@@ -8140,7 +8140,7 @@
                     "type": "internal",
                     "path": "book/SCC/076-map-4.2-aerojaunt-field.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 87,
@@ -8673,7 +8673,7 @@
               "page": 111,
               "id": "294",
               "entries": [
-                "Drzwi do tych szop są zamknięte, ale Rosie ma klucz. Sukces test Zręczności {@dc 25} przy użyciu narzędzi złodziei otwiera każdy zamek.",
+                "Drzwi do tych szop są zamknięte, ale Rosie ma klucz. Udany test Zręczności {@dc 25} przy użyciu narzędzi złodziei otwiera każdy zamek.",
                 "W centralnym silosie tej szopy znajdują się stare jedwabne kule i sprzęt z Wieży Magów: pojemniki z przedmuchanymi jedwabnymi kulkami, drewniane atrapy maskotek i wgniecione grabie polne.",
                 {
                   "type": "entries",
@@ -8771,16 +8771,16 @@
                         {
                           "type": "item",
                           "name": "Poziom 1 lub 2",
-                          "entry": "Postać może rzucić zaklęcie pierwszego lub drugiego poziomu, aby zapewnić innej postaci przewagę w teście umiejętności."
+                          "entry": "Postać może rzucić zaklęcie pierwszego lub drugiego poziomu, aby zapewnić innej postaci przewagę w teście cechy."
                         },
                         {
                           "type": "item",
                           "name": "Poziom 3 lub wyższy",
-                          "entry": "Jeśli postać rzuci zaklęcie poziomu 3 lub wyższego, liczy się to jako udany test umiejętności w celu wyłonienia zwycięzcy."
+                          "entry": "Jeśli postać rzuci zaklęcie poziomu 3 lub wyższego, liczy się to jako udany test cechy w celu wyłonienia zwycięzcy."
                         }
                       ]
                     },
-                    "Poproś gracza, aby opisał, jakie zaklęcie rzuca postać i w jaki sposób pomaga ono jego drużynie podczas gry. Na przykład gracz może powiedzieć: \"Moja postać używa pliku {@spell grease} zaklęcie, które sprawi, że jedna z ramp będzie śliska, przez co druga drużyna poślizgnie się i upadnie."
+                    "Poproś gracza, aby opisał, jakie zaklęcie rzuca postać i w jaki sposób pomaga ono jego drużynie podczas gry. Gracz może na przykład powiedzieć: \"Moja postać używa zaklęcia {@spell grease||tłuszcz}, by jedna z ramp stała się śliska, przez co druga drużyna poślizgnie się i upadnie\"."
                   ]
                 },
                 {
@@ -8789,7 +8789,7 @@
                   "page": 113,
                   "id": "29e",
                   "entries": [
-                    "Drużyna, która wykona najwięcej udanych testów umiejętności, wygrywa walkę (możliwy jest remis)."
+                    "Drużyna, która wykona najwięcej udanych testów cech, wygrywa walkę (możliwy jest remis)."
                   ]
                 }
               ]
@@ -8870,7 +8870,7 @@
                 "type": "internal",
                 "path": "book/SCC/076-map-4.2-aerojaunt-field.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 87,
@@ -9403,7 +9403,7 @@
           "page": 111,
           "id": "294",
           "entries": [
-            "Drzwi do tych szop są zamknięte, ale Rosie ma klucz. Sukces test Zręczności {@dc 25} przy użyciu narzędzi złodziei otwiera każdy zamek.",
+            "Drzwi do tych szop są zamknięte, ale Rosie ma klucz. Udany test Zręczności {@dc 25} przy użyciu narzędzi złodziei otwiera każdy zamek.",
             "W centralnym silosie tej szopy znajdują się stare jedwabne kule i sprzęt z Wieży Magów: pojemniki z przedmuchanymi jedwabnymi kulkami, drewniane atrapy maskotek i wgniecione grabie polne.",
             {
               "type": "entries",
@@ -9504,7 +9504,7 @@
       "page": 111,
       "id": "294",
       "entries": [
-        "Drzwi do tych szop są zamknięte, ale Rosie ma klucz. Sukces test Zręczności {@dc 25} przy użyciu narzędzi złodziei otwiera każdy zamek.",
+        "Drzwi do tych szop są zamknięte, ale Rosie ma klucz. Udany test Zręczności {@dc 25} przy użyciu narzędzi złodziei otwiera każdy zamek.",
         "W centralnym silosie tej szopy znajdują się stare jedwabne kule i sprzęt z Wieży Magów: pojemniki z przedmuchanymi jedwabnymi kulkami, drewniane atrapy maskotek i wgniecione grabie polne.",
         {
           "type": "entries",
@@ -9609,16 +9609,16 @@
                     {
                       "type": "item",
                       "name": "Poziom 1 lub 2",
-                      "entry": "Postać może rzucić zaklęcie pierwszego lub drugiego poziomu, aby zapewnić innej postaci przewagę w teście umiejętności."
+                      "entry": "Postać może rzucić zaklęcie pierwszego lub drugiego poziomu, aby zapewnić innej postaci przewagę w teście cechy."
                     },
                     {
                       "type": "item",
                       "name": "Poziom 3 lub wyższy",
-                      "entry": "Jeśli postać rzuci zaklęcie poziomu 3 lub wyższego, liczy się to jako udany test umiejętności w celu wyłonienia zwycięzcy."
+                      "entry": "Jeśli postać rzuci zaklęcie poziomu 3 lub wyższego, liczy się to jako udany test cechy w celu wyłonienia zwycięzcy."
                     }
                   ]
                 },
-                "Poproś gracza, aby opisał, jakie zaklęcie rzuca postać i w jaki sposób pomaga ono jego drużynie podczas gry. Na przykład gracz może powiedzieć: \"Moja postać używa pliku {@spell grease} zaklęcie, które sprawi, że jedna z ramp będzie śliska, przez co druga drużyna poślizgnie się i upadnie."
+                "Poproś gracza, aby opisał, jakie zaklęcie rzuca postać i w jaki sposób pomaga ono jego drużynie podczas gry. Gracz może na przykład powiedzieć: \"Moja postać używa zaklęcia {@spell grease||tłuszcz}, by jedna z ramp stała się śliska, przez co druga drużyna poślizgnie się i upadnie\"."
               ]
             },
             {
@@ -9627,7 +9627,7 @@
               "page": 113,
               "id": "29e",
               "entries": [
-                "Drużyna, która wykona najwięcej udanych testów umiejętności, wygrywa walkę (możliwy jest remis)."
+                "Drużyna, która wykona najwięcej udanych testów cech, wygrywa walkę (możliwy jest remis)."
               ]
             }
           ]
@@ -9682,16 +9682,16 @@
                 {
                   "type": "item",
                   "name": "Poziom 1 lub 2",
-                  "entry": "Postać może rzucić zaklęcie pierwszego lub drugiego poziomu, aby zapewnić innej postaci przewagę w teście umiejętności."
+                  "entry": "Postać może rzucić zaklęcie pierwszego lub drugiego poziomu, aby zapewnić innej postaci przewagę w teście cechy."
                 },
                 {
                   "type": "item",
                   "name": "Poziom 3 lub wyższy",
-                  "entry": "Jeśli postać rzuci zaklęcie poziomu 3 lub wyższego, liczy się to jako udany test umiejętności w celu wyłonienia zwycięzcy."
+                  "entry": "Jeśli postać rzuci zaklęcie poziomu 3 lub wyższego, liczy się to jako udany test cechy w celu wyłonienia zwycięzcy."
                 }
               ]
             },
-            "Poproś gracza, aby opisał, jakie zaklęcie rzuca postać i w jaki sposób pomaga ono jego drużynie podczas gry. Na przykład gracz może powiedzieć: \"Moja postać używa pliku {@spell grease} zaklęcie, które sprawi, że jedna z ramp będzie śliska, przez co druga drużyna poślizgnie się i upadnie."
+            "Poproś gracza, aby opisał, jakie zaklęcie rzuca postać i w jaki sposób pomaga ono jego drużynie podczas gry. Gracz może na przykład powiedzieć: \"Moja postać używa zaklęcia {@spell grease||tłuszcz}, by jedna z ramp stała się śliska, przez co druga drużyna poślizgnie się i upadnie\"."
           ]
         },
         {
@@ -9700,7 +9700,7 @@
           "page": 113,
           "id": "29e",
           "entries": [
-            "Drużyna, która wykona najwięcej udanych testów umiejętności, wygrywa walkę (możliwy jest remis)."
+            "Drużyna, która wykona najwięcej udanych testów cech, wygrywa walkę (możliwy jest remis)."
           ]
         }
       ]
@@ -9728,16 +9728,16 @@
             {
               "type": "item",
               "name": "Poziom 1 lub 2",
-              "entry": "Postać może rzucić zaklęcie pierwszego lub drugiego poziomu, aby zapewnić innej postaci przewagę w teście umiejętności."
+              "entry": "Postać może rzucić zaklęcie pierwszego lub drugiego poziomu, aby zapewnić innej postaci przewagę w teście cechy."
             },
             {
               "type": "item",
               "name": "Poziom 3 lub wyższy",
-              "entry": "Jeśli postać rzuci zaklęcie poziomu 3 lub wyższego, liczy się to jako udany test umiejętności w celu wyłonienia zwycięzcy."
+              "entry": "Jeśli postać rzuci zaklęcie poziomu 3 lub wyższego, liczy się to jako udany test cechy w celu wyłonienia zwycięzcy."
             }
           ]
         },
-        "Poproś gracza, aby opisał, jakie zaklęcie rzuca postać i w jaki sposób pomaga ono jego drużynie podczas gry. Na przykład gracz może powiedzieć: \"Moja postać używa pliku {@spell grease} zaklęcie, które sprawi, że jedna z ramp będzie śliska, przez co druga drużyna poślizgnie się i upadnie."
+        "Poproś gracza, aby opisał, jakie zaklęcie rzuca postać i w jaki sposób pomaga ono jego drużynie podczas gry. Gracz może na przykład powiedzieć: \"Moja postać używa zaklęcia {@spell grease||tłuszcz}, by jedna z ramp stała się śliska, przez co druga drużyna poślizgnie się i upadnie\"."
       ]
     },
     "0:29e": {
@@ -9746,7 +9746,7 @@
       "page": 113,
       "id": "29e",
       "entries": [
-        "Drużyna, która wykona najwięcej udanych testów umiejętności, wygrywa walkę (możliwy jest remis)."
+        "Drużyna, która wykona najwięcej udanych testów cech, wygrywa walkę (możliwy jest remis)."
       ]
     },
     "0:29f": {
@@ -9829,7 +9829,7 @@
           "page": 113,
           "id": "2a6",
           "entries": [
-            "W dniu egzaminu każda postać wykonuje dwa testy umiejętności związane z częściami testu:",
+            "W dniu egzaminu każda postać wykonuje dwa testy cech związane z częściami testu:",
             {
               "type": "list",
               "style": "list-hang-notitle",
@@ -9888,7 +9888,7 @@
       "page": 113,
       "id": "2a6",
       "entries": [
-        "W dniu egzaminu każda postać wykonuje dwa testy umiejętności związane z częściami testu:",
+        "W dniu egzaminu każda postać wykonuje dwa testy cech związane z częściami testu:",
         {
           "type": "list",
           "style": "list-hang-notitle",
@@ -9968,7 +9968,7 @@
                 "„Krążą zakłady, a tłum z pewnością stanie po twojej stronie! Chcesz wykonać kilka szalonych ruchów?”"
               ]
             },
-            "Różdżka, którą dzierży uczeń, jest jedną z kilku rozrzuconych po całym tłumie. Te różdżki to zwykłe ogniska rzucające zaklęcia, nasycone pomniejszymi efektami magicznymi. Instruktorzy Strixhaven używają ich, aby pomóc uczniom ćwiczyć umiejętności władania różdżkami. Te różdżki mogą powodować drobne efekty, takie jak małe kłęby dymu lub trzaski energii, ale sprytni czarodzieje mogą używać różdżek podczas jazdy na łyżwach, aby wykonywać drobne skoki i akrobatyczne sztuczki na łyżwach.",
+            "Różdżka, którą dzierży uczeń, jest jedną z kilku rozrzuconych po całym tłumie. Te różdżki to zwykłe ogniska rzucające zaklęcia, nasycone pomniejszymi efektami magicznymi. Instruktorzy Strixhaven używają ich, aby pomóc uczniom ćwiczyć umiejętności władania różdżkami. Te różdżki mogą powodować drobne efekty, takie jak małe kłęby dymu lub trzaski energii, ale sprytni rzucający zaklęcia mogą używać różdżek podczas jazdy na łyżwach, aby wykonywać drobne skoki i akrobatyczne sztuczki na łyżwach.",
             {
               "type": "image",
               "href": {
@@ -9987,7 +9987,7 @@
               "id": "2ae",
               "entries": [
                 "Nagrodą za wygranie skate-offu jest sakiewka o wartości 250 sz. Łyżek i różdżek wystarczy dla wszystkich uczestników. Każda postać, która chce wziąć udział, musi przypiąć prymitywne łyżwy, które sklecili jej rówieśnicy. Przynajmniej jeden uczestnik skate-offu jest studentem BN i powinieneś rzucić jego testy. Następnie uczestnicy jeżdżą w górę i w dół po opróżnionym basenie, wykorzystując kombinację umiejętności i pędu do wykonywania skoków i trików. Różdżka może zrekompensować brak umiejętności uczestnika.",
-                "Każdy uczestnik skate-offu wykonuje pojedynczy test umiejętności, wybierając jedną z poniższych: Siła ({@skill Athletics}), Zręczność ({@skill Acrobatics}) lub Inteligencja ({@skill Arcana}). Kto ma najwyższą sumę, wygrywa. W przypadku remisu nagroda jest dzielona pomiędzy zwycięzców.",
+                "Każdy uczestnik skate-offu wykonuje pojedynczy test cechy, wybierając jedną z poniższych: Siła ({@skill Athletics}), Zręczność ({@skill Acrobatics}) lub Inteligencja ({@skill Arcana}). Kto ma najwyższą sumę, wygrywa. W przypadku remisu nagroda jest dzielona pomiędzy zwycięzców.",
                 "Postacie, które nie biorą udziału w skate-offie, mogą zachęcać lub przeszkadzać graczom w następujący sposób:",
                 {
                   "type": "list",
@@ -10001,7 +10001,7 @@
                     {
                       "type": "item",
                       "name": "Znęcaj się nad skaterem",
-                      "entry": "Postać może drwić z przeciwnika. Zdenerwowany uczestnik ma słabą pozycję w teście umiejętności."
+                      "entry": "Postać może drwić z przeciwnika. Wydrwiony uczestnik ma utrudnienie w teście cechy."
                     }
                   ]
                 }
@@ -10009,7 +10009,7 @@
             },
             {
               "type": "entries",
-              "name": "Spotkanie w związku",
+              "name": "Spotkanie z Bliską Osobą",
               "page": 115,
               "id": "2af",
               "entries": [
@@ -10043,7 +10043,7 @@
               "id": "2b2",
               "entries": [
                 "Badanie różdżki, której uczeń użył do przypadkowego przywołania galeba duhra, odkrywa, że różni się ona wagą i fakturą od pozostałych różdżek.",
-                "Sukces w teście Inteligencji ({@skill Arcana}) {@dc 16} okazuje się, że różdżka jest urządzeniem przywołującym, choć dziwnym, przeznaczonym do jednorazowego użycia. Co więcej, udany test Inteligencji ({@skill Investigation}) {@dc 16} ujawnia oślizgłe pozostałości, które utknęły w rowkach różdżki, i zakończyło się sukcesem w teście Inteligencji ({@skill Nature}) {@dc 16} okazuje się, że śluzowata substancja to algi z kampusu Witherblooma."
+                "Sukces w teście Inteligencji ({@skill Arcana}) {@dc 16} okazuje się, że różdżka jest urządzeniem przywołującym, choć dziwnym, przeznaczonym do jednorazowego użycia. Co więcej, udany test Inteligencji ({@skill Investigation}) {@dc 16} ujawnia oślizgłe pozostałości, które utknęły w rowkach różdżki, i przy udanym teście Inteligencji ({@skill Nature}) {@dc 16} okazuje się, że śluzowata substancja to algi z kampusu Witherblooma."
               ]
             }
           ]
@@ -10073,7 +10073,7 @@
             "„Krążą zakłady, a tłum z pewnością stanie po twojej stronie! Chcesz wykonać kilka szalonych ruchów?”"
           ]
         },
-        "Różdżka, którą dzierży uczeń, jest jedną z kilku rozrzuconych po całym tłumie. Te różdżki to zwykłe ogniska rzucające zaklęcia, nasycone pomniejszymi efektami magicznymi. Instruktorzy Strixhaven używają ich, aby pomóc uczniom ćwiczyć umiejętności władania różdżkami. Te różdżki mogą powodować drobne efekty, takie jak małe kłęby dymu lub trzaski energii, ale sprytni czarodzieje mogą używać różdżek podczas jazdy na łyżwach, aby wykonywać drobne skoki i akrobatyczne sztuczki na łyżwach.",
+        "Różdżka, którą dzierży uczeń, jest jedną z kilku rozrzuconych po całym tłumie. Te różdżki to zwykłe ogniska rzucające zaklęcia, nasycone pomniejszymi efektami magicznymi. Instruktorzy Strixhaven używają ich, aby pomóc uczniom ćwiczyć umiejętności władania różdżkami. Te różdżki mogą powodować drobne efekty, takie jak małe kłęby dymu lub trzaski energii, ale sprytni rzucający zaklęcia mogą używać różdżek podczas jazdy na łyżwach, aby wykonywać drobne skoki i akrobatyczne sztuczki na łyżwach.",
         {
           "type": "image",
           "href": {
@@ -10092,7 +10092,7 @@
           "id": "2ae",
           "entries": [
             "Nagrodą za wygranie skate-offu jest sakiewka o wartości 250 sz. Łyżek i różdżek wystarczy dla wszystkich uczestników. Każda postać, która chce wziąć udział, musi przypiąć prymitywne łyżwy, które sklecili jej rówieśnicy. Przynajmniej jeden uczestnik skate-offu jest studentem BN i powinieneś rzucić jego testy. Następnie uczestnicy jeżdżą w górę i w dół po opróżnionym basenie, wykorzystując kombinację umiejętności i pędu do wykonywania skoków i trików. Różdżka może zrekompensować brak umiejętności uczestnika.",
-            "Każdy uczestnik skate-offu wykonuje pojedynczy test umiejętności, wybierając jedną z poniższych: Siła ({@skill Athletics}), Zręczność ({@skill Acrobatics}) lub Inteligencja ({@skill Arcana}). Kto ma najwyższą sumę, wygrywa. W przypadku remisu nagroda jest dzielona pomiędzy zwycięzców.",
+            "Każdy uczestnik skate-offu wykonuje pojedynczy test cechy, wybierając jedną z poniższych: Siła ({@skill Athletics}), Zręczność ({@skill Acrobatics}) lub Inteligencja ({@skill Arcana}). Kto ma najwyższą sumę, wygrywa. W przypadku remisu nagroda jest dzielona pomiędzy zwycięzców.",
             "Postacie, które nie biorą udziału w skate-offie, mogą zachęcać lub przeszkadzać graczom w następujący sposób:",
             {
               "type": "list",
@@ -10106,7 +10106,7 @@
                 {
                   "type": "item",
                   "name": "Znęcaj się nad skaterem",
-                  "entry": "Postać może drwić z przeciwnika. Zdenerwowany uczestnik ma słabą pozycję w teście umiejętności."
+                  "entry": "Postać może drwić z przeciwnika. Wydrwiony uczestnik ma utrudnienie w teście cechy."
                 }
               ]
             }
@@ -10114,7 +10114,7 @@
         },
         {
           "type": "entries",
-          "name": "Spotkanie w związku",
+          "name": "Spotkanie z Bliską Osobą",
           "page": 115,
           "id": "2af",
           "entries": [
@@ -10130,7 +10130,7 @@
       "id": "2ae",
       "entries": [
         "Nagrodą za wygranie skate-offu jest sakiewka o wartości 250 sz. Łyżek i różdżek wystarczy dla wszystkich uczestników. Każda postać, która chce wziąć udział, musi przypiąć prymitywne łyżwy, które sklecili jej rówieśnicy. Przynajmniej jeden uczestnik skate-offu jest studentem BN i powinieneś rzucić jego testy. Następnie uczestnicy jeżdżą w górę i w dół po opróżnionym basenie, wykorzystując kombinację umiejętności i pędu do wykonywania skoków i trików. Różdżka może zrekompensować brak umiejętności uczestnika.",
-        "Każdy uczestnik skate-offu wykonuje pojedynczy test umiejętności, wybierając jedną z poniższych: Siła ({@skill Athletics}), Zręczność ({@skill Acrobatics}) lub Inteligencja ({@skill Arcana}). Kto ma najwyższą sumę, wygrywa. W przypadku remisu nagroda jest dzielona pomiędzy zwycięzców.",
+        "Każdy uczestnik skate-offu wykonuje pojedynczy test cechy, wybierając jedną z poniższych: Siła ({@skill Athletics}), Zręczność ({@skill Acrobatics}) lub Inteligencja ({@skill Arcana}). Kto ma najwyższą sumę, wygrywa. W przypadku remisu nagroda jest dzielona pomiędzy zwycięzców.",
         "Postacie, które nie biorą udziału w skate-offie, mogą zachęcać lub przeszkadzać graczom w następujący sposób:",
         {
           "type": "list",
@@ -10144,7 +10144,7 @@
             {
               "type": "item",
               "name": "Znęcaj się nad skaterem",
-              "entry": "Postać może drwić z przeciwnika. Zdenerwowany uczestnik ma słabą pozycję w teście umiejętności."
+              "entry": "Postać może drwić z przeciwnika. Wydrwiony uczestnik ma utrudnienie w teście cechy."
             }
           ]
         }
@@ -10152,7 +10152,7 @@
     },
     "0:2af": {
       "type": "entries",
-      "name": "Spotkanie w związku",
+      "name": "Spotkanie z Bliską Osobą",
       "page": 115,
       "id": "2af",
       "entries": [
@@ -10184,7 +10184,7 @@
           "id": "2b2",
           "entries": [
             "Badanie różdżki, której uczeń użył do przypadkowego przywołania galeba duhra, odkrywa, że różni się ona wagą i fakturą od pozostałych różdżek.",
-            "Sukces w teście Inteligencji ({@skill Arcana}) {@dc 16} okazuje się, że różdżka jest urządzeniem przywołującym, choć dziwnym, przeznaczonym do jednorazowego użycia. Co więcej, udany test Inteligencji ({@skill Investigation}) {@dc 16} ujawnia oślizgłe pozostałości, które utknęły w rowkach różdżki, i zakończyło się sukcesem w teście Inteligencji ({@skill Nature}) {@dc 16} okazuje się, że śluzowata substancja to algi z kampusu Witherblooma."
+            "Sukces w teście Inteligencji ({@skill Arcana}) {@dc 16} okazuje się, że różdżka jest urządzeniem przywołującym, choć dziwnym, przeznaczonym do jednorazowego użycia. Co więcej, udany test Inteligencji ({@skill Investigation}) {@dc 16} ujawnia oślizgłe pozostałości, które utknęły w rowkach różdżki, i przy udanym teście Inteligencji ({@skill Nature}) {@dc 16} okazuje się, że śluzowata substancja to algi z kampusu Witherblooma."
           ]
         }
       ]
@@ -10196,7 +10196,7 @@
       "id": "2b2",
       "entries": [
         "Badanie różdżki, której uczeń użył do przypadkowego przywołania galeba duhra, odkrywa, że różni się ona wagą i fakturą od pozostałych różdżek.",
-        "Sukces w teście Inteligencji ({@skill Arcana}) {@dc 16} okazuje się, że różdżka jest urządzeniem przywołującym, choć dziwnym, przeznaczonym do jednorazowego użycia. Co więcej, udany test Inteligencji ({@skill Investigation}) {@dc 16} ujawnia oślizgłe pozostałości, które utknęły w rowkach różdżki, i zakończyło się sukcesem w teście Inteligencji ({@skill Nature}) {@dc 16} okazuje się, że śluzowata substancja to algi z kampusu Witherblooma."
+        "Sukces w teście Inteligencji ({@skill Arcana}) {@dc 16} okazuje się, że różdżka jest urządzeniem przywołującym, choć dziwnym, przeznaczonym do jednorazowego użycia. Co więcej, udany test Inteligencji ({@skill Investigation}) {@dc 16} ujawnia oślizgłe pozostałości, które utknęły w rowkach różdżki, i przy udanym teście Inteligencji ({@skill Nature}) {@dc 16} okazuje się, że śluzowata substancja to algi z kampusu Witherblooma."
       ]
     },
     "0:2b3": {
@@ -10237,7 +10237,7 @@
             "Dyrektor Quenthorne był czołowym badaczem okultyzmu, specjalizującym się w badaniu ezoterycznej mocy właściwej przedmiotom fizycznym, zwłaszcza pisanym słowom i symbolom. W dalszej części swojej kariery Quenthorne zaczął interesować się ewolucją magicznych stworzeń, zwłaszcza tych związanych z rzucającymi zaklęcia, dlatego zapisy zawierają olśniewający zbiór informacji.",
             {
               "type": "entries",
-              "name": "Funkcje kolekcji Scriptoria",
+              "name": "Cechy kolekcji Scriptoria",
               "page": 117,
               "id": "2b6",
               "entries": [
@@ -10248,7 +10248,7 @@
                     "type": "internal",
                     "path": "book/SCC/080-map-4.3-scriptoria-collections.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 191,
@@ -10394,7 +10394,7 @@
               "page": 118,
               "id": "2c0",
               "entries": [
-                "W dniu egzaminu każda postać wykonuje dwa testy umiejętności związane z częściami testu:",
+                "W dniu egzaminu każda postać wykonuje dwa testy cech związane z częściami testu:",
                 {
                   "type": "list",
                   "style": "list-hang-notitle",
@@ -10518,7 +10518,7 @@
                   "page": 121,
                   "id": "2ca",
                   "entries": [
-                    "Jeśli podczas rywalizacji przynajmniej dwie postacie sprawdzą umiejętności, postacie wygrywają tę pojedynkę i poniżają swoich przeciwników. Jeśli postacie wygrają, każda z nich zyskuje przewagę w jednym wybranym przez siebie teście umiejętności wykonanym podczas gry w Wieżę Magów w nadchodzącej bitwie o Strixhaven."
+                    "Jeśli podczas rywalizacji przynajmniej dwie postacie sprawdzą umiejętności, postacie wygrywają tę pojedynkę i poniżają swoich przeciwników. Jeśli postacie wygrają, każda z nich zyskuje przewagę w jednym wybranym przez siebie teście cechy wykonanym podczas gry w Wieżę Magów w nadchodzącej bitwie o Strixhaven."
                   ]
                 },
                 {
@@ -10532,7 +10532,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Spotkanie w związku",
+                  "name": "Spotkanie z Bliską Osobą",
                   "page": 121,
                   "id": "2cc",
                   "entries": [
@@ -10578,7 +10578,7 @@
                         "type": "internal",
                         "path": "book/SCC/082-map-4.4-strixhaven-stadium.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "grid": {
                         "type": "square",
                         "size": 92,
@@ -10864,7 +10864,7 @@
                       "type": "insetReadaloud",
                       "id": "2d1",
                       "entries": [
-                        "Stadion Strixhaven jest ogromny. Okrągłe, jasnozielone pole jest pokryte małymi wzgórzami, a na obu końcach pola wznoszą się czterdziestometrowe wieże. Okoliczne trybuny wznoszą się na pięćdziesiąt stóp w powietrze. Każda z pięciu iglic wisi flagą uczelni w Strixhaven, a szósta ma sztandar z gwiazdą Strixhaven."
+                        "Stadion Strixhaven jest ogromny. Okrągłe, jasnozielone pole jest pokryte małymi wzgórzami, a na obu końcach pola wznoszą się czterdziestostopowe wieże. Okoliczne trybuny wznoszą się na pięćdziesiąt stóp w powietrze. Każda z pięciu iglic wisi flagą uczelni w Strixhaven, a szósta ma sztandar z gwiazdą Strixhaven."
                       ]
                     },
                     "Całe boisko ma kształt {@book difficult terrain|PHB|8|Trudny teren} ze względu na wzgórza wbudowane w boisko. (Zachęca to do latania i innych magicznych środków transportu, ponieważ każda z drużyn próbuje przewieźć maskotkę przeciwników z powrotem na swój koniec pola). Trybuny są wypełnione setkami uczniów i nauczycieli."
@@ -10915,7 +10915,7 @@
               "page": 122,
               "id": "2d6",
               "entries": [
-                "Gra składa się z trzech faz. W każdej fazie powinieneś przeprowadzać testy umiejętności uczniów BN z drużyny przeciwnej.",
+                "Gra składa się z trzech faz. W każdej fazie powinieneś przeprowadzać testy cech uczniów BN z drużyny przeciwnej.",
                 {
                   "type": "image",
                   "href": {
@@ -10968,12 +10968,12 @@
                         {
                           "type": "item",
                           "name": "Poziom 1 lub 2",
-                          "entry": "Rzucenie zaklęcia pierwszego lub drugiego poziomu daje innemu członkowi drużyny przewagę wybraną przez postać podczas kolejnego testu umiejętności wykonanego w trakcie gry."
+                          "entry": "Rzucenie zaklęcia pierwszego lub drugiego poziomu daje innemu członkowi drużyny przewagę wybraną przez postać podczas kolejnego testu cechy wykonanego w trakcie gry."
                         },
                         {
                           "type": "item",
                           "name": "Poziom 3 lub wyższy",
-                          "entry": "Rzucenie zaklęcia poziomu 3 lub wyższego liczy się jako udany test umiejętności w celu wyłonienia zwycięskiej drużyny."
+                          "entry": "Rzucenie zaklęcia poziomu 3 lub wyższego liczy się jako udany test cechy w celu wyłonienia zwycięskiej drużyny."
                         }
                       ]
                     }
@@ -10985,7 +10985,7 @@
                   "page": 122,
                   "id": "2db",
                   "entries": [
-                    "Drużyna, która uzyska najwyższą sumę pomyślnych testów umiejętności, wygrywa bitwę o Strixhaven."
+                    "Drużyna, która uzyska najwyższą sumę pomyślnych testów cech, wygrywa bitwę o Strixhaven."
                   ]
                 }
               ]
@@ -11052,7 +11052,7 @@
         "Dyrektor Quenthorne był czołowym badaczem okultyzmu, specjalizującym się w badaniu ezoterycznej mocy właściwej przedmiotom fizycznym, zwłaszcza pisanym słowom i symbolom. W dalszej części swojej kariery Quenthorne zaczął interesować się ewolucją magicznych stworzeń, zwłaszcza tych związanych z rzucającymi zaklęcia, dlatego zapisy zawierają olśniewający zbiór informacji.",
         {
           "type": "entries",
-          "name": "Funkcje kolekcji Scriptoria",
+          "name": "Cechy kolekcji Scriptoria",
           "page": 117,
           "id": "2b6",
           "entries": [
@@ -11063,7 +11063,7 @@
                 "type": "internal",
                 "path": "book/SCC/080-map-4.3-scriptoria-collections.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 191,
@@ -11188,7 +11188,7 @@
     },
     "0:2b6": {
       "type": "entries",
-      "name": "Funkcje kolekcji Scriptoria",
+      "name": "Cechy kolekcji Scriptoria",
       "page": 117,
       "id": "2b6",
       "entries": [
@@ -11199,7 +11199,7 @@
             "type": "internal",
             "path": "book/SCC/080-map-4.3-scriptoria-collections.webp"
           },
-          "imageType": "mapa",
+          "imageType": "map",
           "grid": {
             "type": "square",
             "size": 191,
@@ -11371,7 +11371,7 @@
           "page": 118,
           "id": "2c0",
           "entries": [
-            "W dniu egzaminu każda postać wykonuje dwa testy umiejętności związane z częściami testu:",
+            "W dniu egzaminu każda postać wykonuje dwa testy cech związane z częściami testu:",
             {
               "type": "list",
               "style": "list-hang-notitle",
@@ -11418,7 +11418,7 @@
       "page": 118,
       "id": "2c0",
       "entries": [
-        "W dniu egzaminu każda postać wykonuje dwa testy umiejętności związane z częściami testu:",
+        "W dniu egzaminu każda postać wykonuje dwa testy cech związane z częściami testu:",
         {
           "type": "list",
           "style": "list-hang-notitle",
@@ -11540,7 +11540,7 @@
               "page": 121,
               "id": "2ca",
               "entries": [
-                "Jeśli podczas rywalizacji przynajmniej dwie postacie sprawdzą umiejętności, postacie wygrywają tę pojedynkę i poniżają swoich przeciwników. Jeśli postacie wygrają, każda z nich zyskuje przewagę w jednym wybranym przez siebie teście umiejętności wykonanym podczas gry w Wieżę Magów w nadchodzącej bitwie o Strixhaven."
+                "Jeśli podczas rywalizacji przynajmniej dwie postacie sprawdzą umiejętności, postacie wygrywają tę pojedynkę i poniżają swoich przeciwników. Jeśli postacie wygrają, każda z nich zyskuje przewagę w jednym wybranym przez siebie teście cechy wykonanym podczas gry w Wieżę Magów w nadchodzącej bitwie o Strixhaven."
               ]
             },
             {
@@ -11554,7 +11554,7 @@
             },
             {
               "type": "entries",
-              "name": "Spotkanie w związku",
+              "name": "Spotkanie z Bliską Osobą",
               "page": 121,
               "id": "2cc",
               "entries": [
@@ -11624,7 +11624,7 @@
           "page": 121,
           "id": "2ca",
           "entries": [
-            "Jeśli podczas rywalizacji przynajmniej dwie postacie sprawdzą umiejętności, postacie wygrywają tę pojedynkę i poniżają swoich przeciwników. Jeśli postacie wygrają, każda z nich zyskuje przewagę w jednym wybranym przez siebie teście umiejętności wykonanym podczas gry w Wieżę Magów w nadchodzącej bitwie o Strixhaven."
+            "Jeśli podczas rywalizacji przynajmniej dwie postacie sprawdzą umiejętności, postacie wygrywają tę pojedynkę i poniżają swoich przeciwników. Jeśli postacie wygrają, każda z nich zyskuje przewagę w jednym wybranym przez siebie teście cechy wykonanym podczas gry w Wieżę Magów w nadchodzącej bitwie o Strixhaven."
           ]
         },
         {
@@ -11638,7 +11638,7 @@
         },
         {
           "type": "entries",
-          "name": "Spotkanie w związku",
+          "name": "Spotkanie z Bliską Osobą",
           "page": 121,
           "id": "2cc",
           "entries": [
@@ -11700,7 +11700,7 @@
       "page": 121,
       "id": "2ca",
       "entries": [
-        "Jeśli podczas rywalizacji przynajmniej dwie postacie sprawdzą umiejętności, postacie wygrywają tę pojedynkę i poniżają swoich przeciwników. Jeśli postacie wygrają, każda z nich zyskuje przewagę w jednym wybranym przez siebie teście umiejętności wykonanym podczas gry w Wieżę Magów w nadchodzącej bitwie o Strixhaven."
+        "Jeśli podczas rywalizacji przynajmniej dwie postacie sprawdzą umiejętności, postacie wygrywają tę pojedynkę i poniżają swoich przeciwników. Jeśli postacie wygrają, każda z nich zyskuje przewagę w jednym wybranym przez siebie teście cechy wykonanym podczas gry w Wieżę Magów w nadchodzącej bitwie o Strixhaven."
       ]
     },
     "0:2cb": {
@@ -11714,7 +11714,7 @@
     },
     "0:2cc": {
       "type": "entries",
-      "name": "Spotkanie w związku",
+      "name": "Spotkanie z Bliską Osobą",
       "page": 121,
       "id": "2cc",
       "entries": [
@@ -11756,7 +11756,7 @@
                     "type": "internal",
                     "path": "book/SCC/082-map-4.4-strixhaven-stadium.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 92,
@@ -12042,7 +12042,7 @@
                   "type": "insetReadaloud",
                   "id": "2d1",
                   "entries": [
-                    "Stadion Strixhaven jest ogromny. Okrągłe, jasnozielone pole jest pokryte małymi wzgórzami, a na obu końcach pola wznoszą się czterdziestometrowe wieże. Okoliczne trybuny wznoszą się na pięćdziesiąt stóp w powietrze. Każda z pięciu iglic wisi flagą uczelni w Strixhaven, a szósta ma sztandar z gwiazdą Strixhaven."
+                    "Stadion Strixhaven jest ogromny. Okrągłe, jasnozielone pole jest pokryte małymi wzgórzami, a na obu końcach pola wznoszą się czterdziestostopowe wieże. Okoliczne trybuny wznoszą się na pięćdziesiąt stóp w powietrze. Każda z pięciu iglic wisi flagą uczelni w Strixhaven, a szósta ma sztandar z gwiazdą Strixhaven."
                   ]
                 },
                 "Całe boisko ma kształt {@book difficult terrain|PHB|8|Trudny teren} ze względu na wzgórza wbudowane w boisko. (Zachęca to do latania i innych magicznych środków transportu, ponieważ każda z drużyn próbuje przewieźć maskotkę przeciwników z powrotem na swój koniec pola). Trybuny są wypełnione setkami uczniów i nauczycieli."
@@ -12093,7 +12093,7 @@
           "page": 122,
           "id": "2d6",
           "entries": [
-            "Gra składa się z trzech faz. W każdej fazie powinieneś przeprowadzać testy umiejętności uczniów BN z drużyny przeciwnej.",
+            "Gra składa się z trzech faz. W każdej fazie powinieneś przeprowadzać testy cech uczniów BN z drużyny przeciwnej.",
             {
               "type": "image",
               "href": {
@@ -12146,12 +12146,12 @@
                     {
                       "type": "item",
                       "name": "Poziom 1 lub 2",
-                      "entry": "Rzucenie zaklęcia pierwszego lub drugiego poziomu daje innemu członkowi drużyny przewagę wybraną przez postać podczas kolejnego testu umiejętności wykonanego w trakcie gry."
+                      "entry": "Rzucenie zaklęcia pierwszego lub drugiego poziomu daje innemu członkowi drużyny przewagę wybraną przez postać podczas kolejnego testu cechy wykonanego w trakcie gry."
                     },
                     {
                       "type": "item",
                       "name": "Poziom 3 lub wyższy",
-                      "entry": "Rzucenie zaklęcia poziomu 3 lub wyższego liczy się jako udany test umiejętności w celu wyłonienia zwycięskiej drużyny."
+                      "entry": "Rzucenie zaklęcia poziomu 3 lub wyższego liczy się jako udany test cechy w celu wyłonienia zwycięskiej drużyny."
                     }
                   ]
                 }
@@ -12163,7 +12163,7 @@
               "page": 122,
               "id": "2db",
               "entries": [
-                "Drużyna, która uzyska najwyższą sumę pomyślnych testów umiejętności, wygrywa bitwę o Strixhaven."
+                "Drużyna, która uzyska najwyższą sumę pomyślnych testów cech, wygrywa bitwę o Strixhaven."
               ]
             }
           ]
@@ -12218,7 +12218,7 @@
                 "type": "internal",
                 "path": "book/SCC/082-map-4.4-strixhaven-stadium.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 92,
@@ -12504,7 +12504,7 @@
               "type": "insetReadaloud",
               "id": "2d1",
               "entries": [
-                "Stadion Strixhaven jest ogromny. Okrągłe, jasnozielone pole jest pokryte małymi wzgórzami, a na obu końcach pola wznoszą się czterdziestometrowe wieże. Okoliczne trybuny wznoszą się na pięćdziesiąt stóp w powietrze. Każda z pięciu iglic wisi flagą uczelni w Strixhaven, a szósta ma sztandar z gwiazdą Strixhaven."
+                "Stadion Strixhaven jest ogromny. Okrągłe, jasnozielone pole jest pokryte małymi wzgórzami, a na obu końcach pola wznoszą się czterdziestostopowe wieże. Okoliczne trybuny wznoszą się na pięćdziesiąt stóp w powietrze. Każda z pięciu iglic wisi flagą uczelni w Strixhaven, a szósta ma sztandar z gwiazdą Strixhaven."
               ]
             },
             "Całe boisko ma kształt {@book difficult terrain|PHB|8|Trudny teren} ze względu na wzgórza wbudowane w boisko. (Zachęca to do latania i innych magicznych środków transportu, ponieważ każda z drużyn próbuje przewieźć maskotkę przeciwników z powrotem na swój koniec pola). Trybuny są wypełnione setkami uczniów i nauczycieli."
@@ -12532,7 +12532,7 @@
           "type": "insetReadaloud",
           "id": "2d1",
           "entries": [
-            "Stadion Strixhaven jest ogromny. Okrągłe, jasnozielone pole jest pokryte małymi wzgórzami, a na obu końcach pola wznoszą się czterdziestometrowe wieże. Okoliczne trybuny wznoszą się na pięćdziesiąt stóp w powietrze. Każda z pięciu iglic wisi flagą uczelni w Strixhaven, a szósta ma sztandar z gwiazdą Strixhaven."
+            "Stadion Strixhaven jest ogromny. Okrągłe, jasnozielone pole jest pokryte małymi wzgórzami, a na obu końcach pola wznoszą się czterdziestostopowe wieże. Okoliczne trybuny wznoszą się na pięćdziesiąt stóp w powietrze. Każda z pięciu iglic wisi flagą uczelni w Strixhaven, a szósta ma sztandar z gwiazdą Strixhaven."
           ]
         },
         "Całe boisko ma kształt {@book difficult terrain|PHB|8|Trudny teren} ze względu na wzgórza wbudowane w boisko. (Zachęca to do latania i innych magicznych środków transportu, ponieważ każda z drużyn próbuje przewieźć maskotkę przeciwników z powrotem na swój koniec pola). Trybuny są wypełnione setkami uczniów i nauczycieli."
@@ -12581,7 +12581,7 @@
       "page": 122,
       "id": "2d6",
       "entries": [
-        "Gra składa się z trzech faz. W każdej fazie powinieneś przeprowadzać testy umiejętności uczniów BN z drużyny przeciwnej.",
+        "Gra składa się z trzech faz. W każdej fazie powinieneś przeprowadzać testy cech uczniów BN z drużyny przeciwnej.",
         {
           "type": "image",
           "href": {
@@ -12634,12 +12634,12 @@
                 {
                   "type": "item",
                   "name": "Poziom 1 lub 2",
-                  "entry": "Rzucenie zaklęcia pierwszego lub drugiego poziomu daje innemu członkowi drużyny przewagę wybraną przez postać podczas kolejnego testu umiejętności wykonanego w trakcie gry."
+                  "entry": "Rzucenie zaklęcia pierwszego lub drugiego poziomu daje innemu członkowi drużyny przewagę wybraną przez postać podczas kolejnego testu cechy wykonanego w trakcie gry."
                 },
                 {
                   "type": "item",
                   "name": "Poziom 3 lub wyższy",
-                  "entry": "Rzucenie zaklęcia poziomu 3 lub wyższego liczy się jako udany test umiejętności w celu wyłonienia zwycięskiej drużyny."
+                  "entry": "Rzucenie zaklęcia poziomu 3 lub wyższego liczy się jako udany test cechy w celu wyłonienia zwycięskiej drużyny."
                 }
               ]
             }
@@ -12651,7 +12651,7 @@
           "page": 122,
           "id": "2db",
           "entries": [
-            "Drużyna, która uzyska najwyższą sumę pomyślnych testów umiejętności, wygrywa bitwę o Strixhaven."
+            "Drużyna, która uzyska najwyższą sumę pomyślnych testów cech, wygrywa bitwę o Strixhaven."
           ]
         }
       ]
@@ -12697,12 +12697,12 @@
             {
               "type": "item",
               "name": "Poziom 1 lub 2",
-              "entry": "Rzucenie zaklęcia pierwszego lub drugiego poziomu daje innemu członkowi drużyny przewagę wybraną przez postać podczas kolejnego testu umiejętności wykonanego w trakcie gry."
+              "entry": "Rzucenie zaklęcia pierwszego lub drugiego poziomu daje innemu członkowi drużyny przewagę wybraną przez postać podczas kolejnego testu cechy wykonanego w trakcie gry."
             },
             {
               "type": "item",
               "name": "Poziom 3 lub wyższy",
-              "entry": "Rzucenie zaklęcia poziomu 3 lub wyższego liczy się jako udany test umiejętności w celu wyłonienia zwycięskiej drużyny."
+              "entry": "Rzucenie zaklęcia poziomu 3 lub wyższego liczy się jako udany test cechy w celu wyłonienia zwycięskiej drużyny."
             }
           ]
         }
@@ -12714,7 +12714,7 @@
       "page": 122,
       "id": "2db",
       "entries": [
-        "Drużyna, która uzyska najwyższą sumę pomyślnych testów umiejętności, wygrywa bitwę o Strixhaven."
+        "Drużyna, która uzyska najwyższą sumę pomyślnych testów cech, wygrywa bitwę o Strixhaven."
       ]
     },
     "0:2dc": {
@@ -12896,7 +12896,7 @@
                     },
                     {
                       "type": "item",
-                      "name": "Specjalista ds. przygotowania do druku",
+                      "name": "Specjalista ds. Przygotowania do Druku",
                       "entries": [
                         "Jefferson Dunlap"
                       ]
@@ -13204,7 +13204,7 @@
                 },
                 {
                   "type": "item",
-                  "name": "Specjalista ds. przygotowania do druku",
+                  "name": "Specjalista ds. Przygotowania do Druku",
                   "entries": [
                     "Jefferson Dunlap"
                   ]

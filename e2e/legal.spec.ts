@@ -19,7 +19,9 @@ for (const locale of ['', '/pl']) {
     await expect(page).toHaveURL(/view=all/);
     await expect(page.locator('ul[data-category]')).toBeVisible();
     await footer
-      .getByRole('link', { name: locale ? /Lista zmian wersji/ : /Version .* changelog/ })
+      .getByRole('link', {
+        name: locale ? /Wersja .* lista zmian/ : /Version .* changelog/,
+      })
       .click();
     await expect(page).toHaveURL(new RegExp(`changelog/#${releaseId}$`));
     await expect(page.locator(`#${releaseId}`)).toBeInViewport();

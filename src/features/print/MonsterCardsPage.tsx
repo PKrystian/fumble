@@ -1,7 +1,7 @@
 import { ArrowDownWideNarrow, Plus, Trash2, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { normalizeSearchText } from '@/data/compendium/searchText';
+import { includesTerm, normalizeSearchText } from '@/data/compendium/searchText';
 import type { MonsterEntry } from '@/data/compendium/types';
 import { getCategory } from '@/features/compendium/categories';
 import { useCategoryItems } from '@/features/compendium/useCategoryItems';
@@ -73,8 +73,8 @@ export function MonsterCardsPage() {
     ? visible
         .filter(
           (item) =>
-            normalizeSearchText(item.name).includes(needle) ||
-            normalizeSearchText(item.englishName ?? '').includes(needle),
+            includesTerm(normalizeSearchText(item.name), needle) ||
+            includesTerm(normalizeSearchText(item.englishName ?? ''), needle),
         )
         .sort((a, b) => starts(a) - starts(b) || a.name.length - b.name.length)
         .slice(0, 12)
@@ -92,13 +92,13 @@ export function MonsterCardsPage() {
       </div>
 
       {status === 'ready' && (
-        <div className="mb-6 grid gap-4 lg:grid-cols-2 print:hidden">
+        <div className="mb-6 grid gap-4 grid-cols-1 xl:grid-cols-2 print:hidden">
           <section className={panelClass('flex flex-col gap-4 p-4')}>
-            <h2 className="text-lg font-semibold text-ink-50">{t('monsterCards.add')}</h2>
+            <h2 className="panel-title">{t('monsterCards.add')}</h2>
             {library.length > 0 && (
               <div className="flex flex-wrap items-end gap-2">
-                <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm text-ink-300">
-                  {t('monsterCards.fromEncounter')}
+                <label className="flex min-w-[min(12rem,100%)] flex-1 flex-col gap-1 text-sm">
+                  <span className="field-label">{t('monsterCards.fromEncounter')}</span>
                   <Select
                     value={encounter!.id}
                     onChange={(event) => setEncounterId(event.target.value)}
@@ -160,7 +160,7 @@ export function MonsterCardsPage() {
                       })}
                       onClick={() => add([monster.id])}
                     >
-                      <Plus size={14} aria-hidden="true" />
+                      <Plus size={16} aria-hidden="true" />
                     </Button>
                   </li>
                 ))}
@@ -170,23 +170,22 @@ export function MonsterCardsPage() {
 
           <section className={panelClass('flex flex-col gap-3 p-4')}>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-lg font-semibold text-ink-50">
+              <h2 className="panel-title">
                 {t('monsterCards.selected', { count: monsters.length })}
               </h2>
               {monsters.length > 0 && (
                 <div className="flex flex-wrap gap-2">
                   <Button
                     size="sm"
-                    variant="ghost"
                     onClick={() =>
                       setIds(sortMonsters(monsters, collator).map((item) => item.id))
                     }
                   >
-                    <ArrowDownWideNarrow size={14} aria-hidden="true" />
+                    <ArrowDownWideNarrow size={16} aria-hidden="true" />
                     {t('monsterCards.sort')}
                   </Button>
-                  <Button size="sm" variant="ghost" onClick={() => setIds([])}>
-                    <Trash2 size={14} aria-hidden="true" />
+                  <Button variant="danger" size="sm" onClick={() => setIds([])}>
+                    <Trash2 size={16} aria-hidden="true" />
                     {t('monsterCards.clear')}
                   </Button>
                 </div>
@@ -207,11 +206,11 @@ export function MonsterCardsPage() {
                         name: monster.name,
                         source: monster.source,
                       })}
-                      variant="ghost"
+                      variant="remove"
                       size="sm"
                       onClick={() => setIds(ids.filter((id) => id !== monster.id))}
                     >
-                      <X size={14} aria-hidden="true" />
+                      <X size={16} aria-hidden="true" />
                     </IconButton>
                   </li>
                 ))}

@@ -14,7 +14,7 @@
       ],
       [
         "Zimno",
-        "Piekielny chłód promieniujący z włóczni diabła lodu oraz mroźny podmuch oddechu białego smoka zadają obrażenia od zimna."
+        "Piekielny chłód promieniujący z włóczni lodowego diabła oraz mroźny podmuch oddechu białego smoka zadają obrażenia od zimna."
       ],
       [
         "Ogień",
@@ -158,7 +158,7 @@
     "rows": [
       [
         "1",
-        "Kwaśna Skóra. Każdy stwór, który dotknie krasis lub trafi go atakiem wręcz, znajdując się w promieniu 5 stóp od niego, otrzymuje 2 (1d4) obrażeń od kwasu (kategoria 1), 4 (1d8) obrażeń od kwasu (kategoria 2) lub 6 (1d12) obrażeń od kwasu (kategoria 3)."
+        "Kwaśna Skóra. Każde stworzenie, które dotknie krasis lub trafi go atakiem wręcz, znajdując się w promieniu 5 stóp od niego, otrzymuje 2 (1d4) obrażeń od kwasu (kategoria 1), 4 (1d8) obrażeń od kwasu (kategoria 2) lub 6 (1d12) obrażeń od kwasu (kategoria 3)."
       ],
       [
         "2",
@@ -174,15 +174,15 @@
       ],
       [
         "5",
-        "Chwytak. Kiedy krasis uderza istotę swoimi pazurami, celem jest {@condition grappled} (ucieczka {@dc 13} dla kategorii 1, {@dc 15} dla kategorii 2 i {@dc 19} dla kategorii 3) przez wyspecjalizowany wyrostek chwytający krasisa. Może mieć w ten sposób tylko jedno stworzenie {@condition grappled} na raz."
+        "Chwytak. Kiedy krasis uderza istotę swoimi pazurami, celem jest {@condition grappled||Chwycony} (ucieczka {@dc 13} dla kategorii 1, {@dc 15} dla kategorii 2 i {@dc 19} dla kategorii 3) przez wyspecjalizowany wyrostek chwytający krasisa. Może mieć w ten sposób tylko jedno stworzenie {@condition grappled||Chwycony} na raz."
       ],
       [
         "6",
-        "Hipnotyczny Pokaz {@recharge 5}. Jako akcję, krasis tworzy wokół siebie hipnotyzujące kolory i kształty. Każdy stwór w promieniu 15 stóp od niego, który go widzi, musi zdać rzut obronny na Mądrość ({@dc 12} dla kategorii 1, {@dc 14} dla kategorii 2 i {@dc 18} dla kategorii 3) albo zostaje {@condition stunned} na 1 minutę. Stwór {@condition stunned} może powtórzyć rzut obronny na koniec każdej swojej tury, kończąc efekt w przypadku sukcesu. Stwór, który zda rzut obronny przeciwko temu efektowi, staje się niewrażliwy na Hipnotyczny Pokaz wszystkich krasis na 24 godziny."
+        "Hipnotyczny Pokaz {@recharge 5}. Jako akcję, krasis tworzy wokół siebie hipnotyzujące kolory i kształty. Każde stworzenie w promieniu 15 stóp od niego, które go widzi, musi zdać rzut obronny na Mądrość ({@dc 12} dla kategorii 1, {@dc 14} dla kategorii 2 i {@dc 18} dla kategorii 3) albo zostaje {@condition stunned||Oszołomiony} na 1 minutę. Stworzenie {@condition stunned||Oszołomiony} może powtórzyć rzut obronny na koniec każdej swojej tury, kończąc efekt w przypadku sukcesu. Stworzenie, które zda rzut obronny przeciwko temu efektowi, staje się niewrażliwe na Hipnotyczny Pokaz wszystkich krasis na 24 godziny."
       ],
       [
         "7",
-        "Jadowite Żądło. Gdy krasis trafi stwora swoimi szponami, stwór musi zdać rzut obronny na Kondycję ({@dc 12} dla kategorii 1, {@dc 14} dla kategorii 2 i {@dc 18} dla kategorii 3) albo zostaje {@condition poisoned} na 1 minutę. Jeśli krasis jest kategorii 2 lub 3, stwór jest {@condition paralyzed}, podczas gdy jest w ten sposób {@condition poisoned}. Stwór {@condition poisoned} może powtórzyć rzut obronny na koniec każdej swojej tury, kończąc efekt w przypadku sukcesu."
+        "Jadowite Żądło. Gdy krasis trafi stworzenie swoimi szponami, stworzenie musi zdać rzut obronny na Kondycję ({@dc 12} dla kategorii 1, {@dc 14} dla kategorii 2 i {@dc 18} dla kategorii 3) albo zostaje {@condition poisoned||Zatruty} na 1 minutę. Jeśli krasis jest kategorii 2 lub 3, stworzenie jest {@condition paralyzed||Sparaliżowany}, podczas gdy jest w ten sposób {@condition poisoned||Zatruty}. Stworzenie {@condition poisoned||Zatruty} może powtórzyć rzut obronny na koniec każdej swojej tury, kończąc efekt w przypadku sukcesu."
       ],
       [
         "8",
@@ -216,7 +216,7 @@
       ],
       [
         "5",
-        "Wyostrzona Czujność. Krasis nie może zostać {@status surprised}, ponieważ posiada wrażliwe wąsiki jak sum, wzrok stereoskopowy jak kameleon, język jak wąż, oczy na wysięgnikach jak homar lub szereg licznych oczu."
+        "Wyostrzona Czujność. Krasis nie może zostać {@status surprised||Zaskoczony}, ponieważ posiada wrażliwe wąsiki jak sum, wzrok stereoskopowy jak kameleon, język jak wąż, oczy na wysięgnikach jak homar lub szereg licznych oczu."
       ],
       [
         "6",
@@ -228,13 +228,13 @@
       ],
       [
         "8",
-        "Stabilizujące Nogi. Krasis ma kilka krabopodobnych nóg. Dzięki temu ma przewagę na rzutach obronnych na Siłę i Zręczności wykonywanych przeciwko efektom, które nadałyby mu stan {@condition prone}."
+        "Stabilizujące Nogi. Krasis ma kilka krabopodobnych nóg. Dzięki temu ma przewagę na rzutach obronnych na Siłę i Zręczności wykonywanych przeciwko efektom, które nadałyby mu stan {@condition prone||Powalony}."
       ]
     ]
   },
   "25-gp-art-objects": {
-    "name": "Przedmioty Artystyczne za 25 mz",
-    "caption": "Przedmioty Artystyczne za 25 mz",
+    "name": "Dzieła sztuki o wartości 25 sz",
+    "caption": "Dzieła sztuki o wartości 25 sz",
     "colLabels": [
       "d10",
       "Przedmiot"
@@ -242,49 +242,49 @@
     "rows": [
       [
         "1",
-        "{@item Silver medallion (Sun Empire)|psx}"
+        "{@item Silver medallion (Sun Empire)|psx|Srebrny medalion (Imperium Słońca)}"
       ],
       [
         "2",
-        "{@item Amulet of dinosaur feathers (Sun Empire)|psx}"
+        "{@item Amulet of dinosaur feathers (Sun Empire)|psx|Amulet z piór dinozaura (Imperium Słońca)}"
       ],
       [
         "3",
-        "{@item Sun amulet on a beaded chain (Sun Empire)|psx}"
+        "{@item Sun amulet on a beaded chain (Sun Empire)|psx|Amulet słońca na łańcuszku z koralików (Imperium Słońca)}"
       ],
       [
         "4",
-        "{@item Tiny jade figurine (River Heralds)|psx}"
+        "{@item Tiny jade figurine (River Heralds)|psx|Drobna figurka z jadeitu (Herold Rzeki)}"
       ],
       [
         "5",
-        "{@item Pair of engraved bone dice (Brazen Coalition)|psx}"
+        "{@item Pair of engraved bone dice (Brazen Coalition)|psx|Para grawerowanych kości z kości (Bezczelna Koalicja)}"
       ],
       [
         "6",
-        "{@item Copper stein with silver filigree (Brazen Coalition)|psx}"
+        "{@item Copper stein with silver filigree (Brazen Coalition)|psx|Miedziany kufel ze srebrną filigranką (Bezczelna Koalicja)}"
       ],
       [
         "7",
-        "{@item Velvet doublet with gold buttons (Legion of Dusk)|psx}"
+        "{@item Velvet doublet with gold buttons (Legion of Dusk)|psx|Aksamitny kaftan ze złotymi guzikami (Legion Zmierzchu)}"
       ],
       [
         "8",
-        "{@item Gold ring with turquoise (Legion of Dusk)|psx}"
+        "{@item Gold ring with turquoise (Legion of Dusk)|psx|Złoty pierścień z turkusem (Legion Zmierzchu)}"
       ],
       [
         "9",
-        "{@item Cloth-of-gold vestments (Legion of Dusk)|psx}"
+        "{@item Cloth-of-gold vestments (Legion of Dusk)|psx|Szaty z tkaniny złotogłowiu (Legion Zmierzchu)}"
       ],
       [
         "10",
-        "{@item Gold locket with a painted portrait inside (Legion of Dusk)|psx}"
+        "{@item Gold locket with a painted portrait inside (Legion of Dusk)|psx|Złoty medalion z malowanym portretem w środku (Legion Zmierzchu)}"
       ]
     ]
   },
   "250-gp-art-objects": {
-    "name": "Przedmioty Artystyczne za 250 mz",
-    "caption": "Przedmioty Artystyczne za 250 mz",
+    "name": "Dzieła sztuki o wartości 250 sz",
+    "caption": "Dzieła sztuki o wartości 250 sz",
     "colLabels": [
       "d10",
       "Przedmiot"
@@ -292,49 +292,49 @@
     "rows": [
       [
         "1",
-        "{@item Silver necklace with an amber pendant (Sun Empire)|psx}"
+        "{@item Silver necklace with an amber pendant (Sun Empire)|psx|Srebrny naszyjnik z bursztynowym wisiorkiem (Imperium Słońca)}"
       ],
       [
         "2",
-        "{@item Fine robe with dinosaur feathers and silver embroidery (Sun Empire)|psx}"
+        "{@item Fine robe with dinosaur feathers and silver embroidery (Sun Empire)|psx|Wykwintna szata z piórami dinozaura i srebrnym haftem (Imperium Słońca)}"
       ],
       [
         "3",
-        "{@item Jade headpiece (River Heralds)|psx}"
+        "{@item Jade headpiece (River Heralds)|psx|Nakrycie głowy z jadeitu (Herold Rzeki)}"
       ],
       [
         "4",
-        "{@item Carved jade statuette (River Heralds)|psx}"
+        "{@item Carved jade statuette (River Heralds)|psx|Rzeźbiona statuetka z jadeitu (Herold Rzeki)}"
       ],
       [
         "5",
-        "{@item Jade bowl (River Heralds)|psx}"
+        "{@item Jade bowl (River Heralds)|psx|Miska z jadeitu (Herold Rzeki)}"
       ],
       [
         "6",
-        "{@item Bronze spyglass (Brazen Coalition)|psx}"
+        "{@item Bronze spyglass (Brazen Coalition)|psx|Brązowa luneta (Bezczelna Koalicja)}"
       ],
       [
         "7",
-        "{@item Pewter mug with green spinels (Brazen Coalition)|psx}"
+        "{@item Pewter mug with green spinels (Brazen Coalition)|psx|Cynowy kufel z zielonymi spinelami (Bezczelna Koalicja)}"
       ],
       [
         "8",
-        "{@item Gold pendant with black onyx (Legion of Dusk)|psx}"
+        "{@item Gold pendant with black onyx (Legion of Dusk)|psx|Złoty wisiorek z czarnym onyksem (Legion Zmierzchu)}"
       ],
       [
         "9",
-        "{@item Large well-made tapestry (Legion of Dusk)|psx}"
+        "{@item Large well-made tapestry (Legion of Dusk)|psx|Duży, dobrze wykonany gobelin (Legion Zmierzchu)}"
       ],
       [
         "10",
-        "{@item Large gold bracelet (Legion of Dusk)|psx}"
+        "{@item Large gold bracelet (Legion of Dusk)|psx|Duża złota bransoleta (Legion Zmierzchu)}"
       ]
     ]
   },
   "750-gp-art-objects": {
-    "name": "Przedmioty Artystyczne za 750 mz",
-    "caption": "Przedmioty Artystyczne za 750 mz",
+    "name": "Dzieła sztuki o wartości 750 sz",
+    "caption": "Dzieła sztuki o wartości 750 sz",
     "colLabels": [
       "d10",
       "Przedmiot"
@@ -342,49 +342,49 @@
     "rows": [
       [
         "1",
-        "{@item Silver headdress with amber and red-coral feathers (Sun Empire)|psx}"
+        "{@item Silver headdress with amber and red-coral feathers (Sun Empire)|psx|Srebrne nakrycie głowy z bursztynem i piórami z czerwonego koralu (Imperium Słońca)}"
       ],
       [
         "2",
-        "{@item Silver shoulder piece with amber and garnet (Sun Empire)|psx}"
+        "{@item Silver shoulder piece with amber and garnet (Sun Empire)|psx|Srebrny naramiennik z bursztynem i granatem (Imperium Słońca)}"
       ],
       [
         "3",
-        "{@item Jade sword with amber (River Heralds)|psx}"
+        "{@item Jade sword with amber (River Heralds)|psx|Miecz z jadeitu z bursztynem (Herold Rzeki)}"
       ],
       [
         "4",
-        "{@item Large jade totem (River Heralds)|psx}"
+        "{@item Large jade totem (River Heralds)|psx|Duży totem z jadeitu (Herold Rzeki)}"
       ],
       [
         "5",
-        "{@item Gold-plated sextant with topaz (Brazen Coalition)|psx}"
+        "{@item Gold-plated sextant with topaz (Brazen Coalition)|psx|Pozłacany sekstant z topazem (Bezczelna Koalicja)}"
       ],
       [
         "6",
-        "{@item Necklace of electrum medallions with red and blue tourmalines (Brazen Coalition)|psx}"
+        "{@item Necklace of electrum medallions with red and blue tourmalines (Brazen Coalition)|psx|Naszyjnik z medalionów z elektrum z czerwonymi i niebieskimi turmalinami (Bezczelna Koalicja)}"
       ],
       [
         "7",
-        "{@item Lute crafted of exotic wood with mother-of-pearl inlay and zircon gems (Brazen Coalition)|psx}"
+        "{@item Lute crafted of exotic wood with mother-of-pearl inlay and zircon gems (Brazen Coalition)|psx|Lutnia wykonana z egzotycznego drewna z inkrustacją z macicy perłowej i cyrkoniami (Bezczelna Koalicja)}"
       ],
       [
         "8",
-        "{@item Ceremonial silver dagger with gold pommel and black pearl (Legion of Dusk)|psx}"
+        "{@item Ceremonial silver dagger with gold pommel and black pearl (Legion of Dusk)|psx|Ceremonialny srebrny sztylet ze złotą głowicą i czarną perłą (Legion Zmierzchu)}"
       ],
       [
         "9",
-        "{@item Fine steel rapier with gold filigree hilt (Legion of Dusk)|psx}"
+        "{@item Fine steel rapier with gold filigree hilt (Legion of Dusk)|psx|Wykwintny stalowy rapier z rękojeścią zdobioną złotą filigranką (Legion Zmierzchu)}"
       ],
       [
         "10",
-        "{@item Gold chalice (Legion of Dusk)|psx}"
+        "{@item Gold chalice (Legion of Dusk)|psx|Złoty kielich (Legion Zmierzchu)}"
       ]
     ]
   },
   "2-500-gp-art-objects": {
-    "name": "Przedmioty Artystyczne za 2500 mz",
-    "caption": "Przedmioty Artystyczne za 2500 mz",
+    "name": "Dzieła sztuki o wartości 2500 sz",
+    "caption": "Dzieła sztuki o wartości 2500 sz",
     "colLabels": [
       "d10",
       "Przedmiot"
@@ -392,49 +392,49 @@
     "rows": [
       [
         "1",
-        "{@item Platinum headdress with topaz sun symbol (Sun Empire)|psx}"
+        "{@item Platinum headdress with topaz sun symbol (Sun Empire)|psx|Platynowe nakrycie głowy z symbolem słońca z topazu (Imperium Słońca)}"
       ],
       [
         "2",
-        "{@item Feathered mantle with emerald clasp (Sun Empire)|psx}"
+        "{@item Feathered mantle with emerald clasp (Sun Empire)|psx|Upierzony płaszcz ze szmaragdową klamrą (Imperium Słońca)}"
       ],
       [
         "3",
-        "{@item Necklace of jade and pink pearls (River Heralds)|psx}"
+        "{@item Necklace of jade and pink pearls (River Heralds)|psx|Naszyjnik z jadeitu i różowych pereł (Herold Rzeki)}"
       ],
       [
         "4",
-        "{@item Finely articulated jade glove (River Heralds)|psx}"
+        "{@item Finely articulated jade glove (River Heralds)|psx|Delikatnie przegubowa rękawica z jadeitu (Herold Rzeki)}"
       ],
       [
         "5",
-        "{@item Eye patch with a mock eye set in blue sapphire and moonstone (Brazen Coalition)|psx}"
+        "{@item Eye patch with a mock eye set in blue sapphire and moonstone (Brazen Coalition)|psx|Opaska na oko z fałszywym okiem osadzonym w błękitnym szafirze i kamieniu księżycowym (Bezczelna Koalicja)}"
       ],
       [
         "6",
-        "{@item Jeweled anklet (Brazen Coalition)|psx}"
+        "{@item Jeweled anklet (Brazen Coalition)|psx|Wysadzana klejnotami bransoletka na kostkę (Bezczelna Koalicja)}"
       ],
       [
         "7",
-        "{@item Gold music box (Brazen Coalition)|psx}"
+        "{@item Gold music box (Brazen Coalition)|psx|Złota szkatułka muzyczna (Bezczelna Koalicja)}"
       ],
       [
         "8",
-        "{@item Gold-plated ceremonial helmet and pauldrons (Legion of Dusk)|psx}"
+        "{@item Gold-plated ceremonial helmet and pauldrons (Legion of Dusk)|psx|Pozłacany ceremonialny hełm i naramienniki (Legion Zmierzchu)}"
       ],
       [
         "9",
-        "{@item Fine gold chain with fire opals (Legion of Dusk)|psx}"
+        "{@item Fine gold chain with fire opals (Legion of Dusk)|psx|Wykwintny złoty łańcuszek z ognistymi opalami (Legion Zmierzchu)}"
       ],
       [
         "10",
-        "{@item Masterpiece painting in mahogany frame with gold inlay (Legion of Dusk)|psx}"
+        "{@item Masterpiece painting in mahogany frame with gold inlay (Legion of Dusk)|psx|Arcydzieło malarskie w mahoniowej ramie ze złotą inkrustacją (Legion Zmierzchu)}"
       ]
     ]
   },
   "7-500-gp-art-objects": {
-    "name": "Przedmioty Artystyczne za 7500 mz",
-    "caption": "Przedmioty Artystyczne za 7500 mz",
+    "name": "Dzieła sztuki o wartości 7500 sz",
+    "caption": "Dzieła sztuki o wartości 7500 sz",
     "colLabels": [
       "d10",
       "Przedmiot"
@@ -442,43 +442,43 @@
     "rows": [
       [
         "1",
-        "{@item Platinum ring with yellow sapphire (Sun Empire)|psx}"
+        "{@item Platinum ring with yellow sapphire (Sun Empire)|psx|Platynowy pierścień z żółtym szafirem (Imperium Słońca)}"
       ],
       [
         "2",
-        "{@item Platinum staff topped with amber (Sun Empire)|psx}"
+        "{@item Platinum staff topped with amber (Sun Empire)|psx|Platynowy kostur zwieńczony bursztynem (Imperium Słońca)}"
       ],
       [
         "3",
-        "{@item Jade breastplate (River Heralds)|psx}"
+        "{@item Jade breastplate (River Heralds)|psx|Napierśnik z jadeitu (Herold Rzeki)}"
       ],
       [
         "4",
-        "{@item Jade totem with diamond eyes (River Heralds)|psx}"
+        "{@item Jade totem with diamond eyes (River Heralds)|psx|Totem z jadeitu z oczami z diamentów (Herold Rzeki)}"
       ],
       [
         "5",
-        "{@item Treasure chest crafted of exotic wood with gold fittings and opals (Brazen Coalition)|psx}"
+        "{@item Treasure chest crafted of exotic wood with gold fittings and opals (Brazen Coalition)|psx|Skrzynia skarbów wykonana z egzotycznego drewna ze złotymi okuciami i opalami (Bezczelna Koalicja)}"
       ],
       [
         "6",
-        "{@item Bejeweled ivory drinking horn with gold inlay (Brazen Coalition)|psx}"
+        "{@item Bejeweled ivory drinking horn with gold inlay (Brazen Coalition)|psx|Wysadzany klejnotami róg do picia z kości słoniowej ze złotymi inkrustacjami (Bezczelna Koalicja)}"
       ],
       [
         "7",
-        "{@item Gold jewelry box with platinum filigree (Brazen Coalition)|psx}"
+        "{@item Gold jewelry box with platinum filigree (Brazen Coalition)|psx|Złota szkatułka na biżuterię z platynową filigranką (Bezczelna Koalicja)}"
       ],
       [
         "8",
-        "{@item Gold basin with rubies (Legion of Dusk)|psx}"
+        "{@item Gold basin with rubies (Legion of Dusk)|psx|Złota misa z rubinami (Legion Zmierzchu)}"
       ],
       [
         "9",
-        "{@item Gold chalice set with emeralds (Legion of Dusk)|psx}"
+        "{@item Gold chalice set with emeralds (Legion of Dusk)|psx|Złoty kielich wysadzany szmaragdami (Legion Zmierzchu)}"
       ],
       [
         "10",
-        "{@item Marble font with gold inlay (Legion of Dusk)|psx}"
+        "{@item Marble font with gold inlay (Legion of Dusk)|psx|Marmurowa chrzcielnica ze złotą inkrustacją (Legion Zmierzchu)}"
       ]
     ]
   },

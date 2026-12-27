@@ -20,6 +20,7 @@ import {
   TONES,
   TOOLS,
   TOPIC_GROUPS,
+  unanswered,
 } from './model';
 import { useSafetyStore } from './store';
 import { topicLabel } from './summary';
@@ -36,7 +37,7 @@ const RATING_STYLES: Record<Rating, string> = {
 function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className={panelClass('flex flex-col gap-4 p-4')}>
-      <h2 className="text-lg font-semibold text-ink-50">{title}</h2>
+      <h2 className="panel-title">{title}</h2>
       {children}
     </section>
   );
@@ -65,15 +66,32 @@ function TextAreaField({
   );
 }
 
-function RatingRow({ id, label, value }: { id: string; label: string; value: Rating }) {
+function RatingRow({
+  id,
+  label,
+  value,
+}: {
+  id: string;
+  label: string;
+  value: Rating | null;
+}) {
   const { t } = useT();
   const labelId = useId();
   return (
     <div className="flex flex-col gap-2 border-b border-ink-800 pb-3 sm:flex-row sm:items-center sm:justify-between">
       <span id={labelId} className="text-sm text-ink-100">
         {label}
+        {value === null && (
+          <span className="block text-xs text-ink-400">
+            {t('sessionZero.unanswered')}
+          </span>
+        )}
       </span>
-      <div role="radiogroup" aria-labelledby={labelId} className="flex flex-wrap gap-1">
+      <div
+        role="radiogroup"
+        aria-labelledby={labelId}
+        className="grid grid-cols-2 gap-1 sm:flex sm:shrink-0"
+      >
         {RATINGS.map((item) => (
           <label key={item} className="cursor-pointer">
             <input
@@ -85,7 +103,7 @@ function RatingRow({ id, label, value }: { id: string; label: string; value: Rat
               onChange={() => store().setRating(id, item)}
             />
             <span
-              className={`inline-flex min-h-9 items-center rounded-md border border-ink-700 px-3 text-xs text-ink-200 peer-focus-visible:ring-2 peer-focus-visible:ring-arcane-400 ${RATING_STYLES[item]}`}
+              className={`flex min-h-9 items-center justify-center rounded-md border border-ink-700 px-3 text-xs text-ink-200 peer-focus-visible:ring-2 peer-focus-visible:ring-arcane-400 ${RATING_STYLES[item]}`}
             >
               {t(`sessionZero.ratings.${item}`)}
             </span>
@@ -103,7 +121,10 @@ export function AnswersPanel() {
   return (
     <Panel title={t('sessionZero.answers.title')}>
       <p className="text-sm text-ink-300">{t('sessionZero.answers.help')}</p>
-      <dl className="grid gap-1 text-xs text-ink-300 sm:grid-cols-2">
+      <p role="status" className="text-sm text-ink-200">
+        {t('sessionZero.answers.left', { count: unanswered(sheet) })}
+      </p>
+      <dl className="grid gap-1 text-xs text-ink-300 grid-cols-1 sm:grid-cols-2">
         {RATINGS.map((item) => (
           <div key={item}>
             <dt className="inline font-semibold text-ink-100">
@@ -144,8 +165,8 @@ export function AnswersPanel() {
               <RatingRow id={item.id} label={item.label} value={rating(sheet, item.id)} />
             </div>
             <IconButton
+              variant="remove"
               label={t('sessionZero.answers.removeTopic', { name: item.label })}
-              variant="ghost"
               size="sm"
               onClick={() => store().removeCustom(item.id)}
             >
@@ -290,6 +311,7 @@ export function GroupPanel() {
   const sheet = useSafetyStore((state) => state.sheet);
   const responses = useSafetyStore((state) => state.responses);
   const combined = combine([sheet, ...responses]);
+  const open = combined.filter((row) => row.rating === null);
   const total = responses.length + 1;
   return (
     <Panel title={t('sessionZero.group.title')}>
@@ -313,8 +335,8 @@ export function GroupPanel() {
                   )}
                 </span>
                 <IconButton
+                  variant="remove"
                   label={t('sessionZero.group.remove', { name })}
-                  variant="ghost"
                   size="sm"
                   onClick={() => store().removeResponse(response.id)}
                 >
@@ -354,6 +376,16 @@ export function GroupPanel() {
           </div>
         );
       })}
+      {open.length > 0 && (
+        <div className="flex flex-col gap-1">
+          <h3 className="text-sm font-semibold text-ink-100">
+            {t('sessionZero.group.unanswered', { count: open.length })}
+          </h3>
+          <p className="text-sm text-ink-300">
+            {open.map((row) => topicLabel(row, t)).join(', ')}
+          </p>
+        </div>
+      )}
     </Panel>
   );
 }

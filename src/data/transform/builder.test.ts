@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { buildBuilderData, skillId, spellGrant, type BuilderSources } from './builder';
+import {
+  buildBuilderData,
+  featPrerequisites,
+  skillId,
+  spellGrant,
+  type BuilderSources,
+} from './builder';
 
 const lookup = (id: string, name: string, source = 'XPHB') => ({ id, name, source });
 
@@ -60,6 +66,10 @@ describe('character builder data', () => {
                     { item: 'chain mail|xphb' },
                     { item: 'holy symbol|xphb', quantity: 2 },
                     { item: 'book|xphb', displayName: 'Book (Prayers)' },
+                    {
+                      item: 'gaming set|xphb',
+                      displayName: 'Gaming Set (same as above)',
+                    },
                     { equipmentType: 'weaponMartial' },
                     { value: 400 },
                   ],
@@ -103,6 +113,7 @@ describe('character builder data', () => {
                 choice: 'focusSpellcastingHoly',
               },
               { id: 'book', name: 'Book (Prayers)', quantity: 1 },
+              { id: null, name: 'Gaming Set', quantity: 1, choice: 'setGaming' },
               { id: null, name: 'weaponMartial', quantity: 1, choice: 'weaponMartial' },
             ],
             gp: 4,
@@ -631,7 +642,7 @@ describe('character builder choices', () => {
             source: 'MPMM',
             additionalSpells: [{ known: { _: [{ choose: 'level=0|class=Sorcerer' }] } }],
             _versions: [
-              { name: 'Kobold; Craftiness' },
+              { name: 'Kobold; Craftiness', additionalSpells: null },
               { name: 'Kobold; Draconic Sorcery', note: 'a cantrip' },
             ],
           },
@@ -773,5 +784,251 @@ describe('character builder choices', () => {
       quick: { level: 1 },
     });
     expect(buildBuilderData(sources({})).options).toBeUndefined();
+  });
+
+  it('reads tool choices, multiclass gains, and corrected gold', () => {
+    const data = buildBuilderData(
+      sources({
+        classes: [
+          {
+            name: 'Fighter',
+            source: 'XPHB',
+            edition: 'one',
+            startingProficiencies: {
+              skills: [{ any: 1 }],
+              toolProficiencies: [{ anyMusicalInstrument: 3 }],
+            },
+            multiclassing: {
+              proficienciesGained: {
+                skills: [{ choose: { from: ['stealth'], count: 1 } }],
+                toolProficiencies: [{ anyMusicalInstrument: 1 }],
+              },
+            },
+            startingEquipment: {
+              defaultData: [
+                {
+                  A: [
+                    { equipmentTypes: ['instrument'], displayName: 'an instrument' },
+                    { equipmentTypes: ['instrument'] },
+                    { special: 'Book' },
+                    { special: 'odd thing', displayName: 'Odd Thing' },
+                    { value: 1100 },
+                  ],
+                },
+              ],
+            },
+          },
+          {
+            name: 'Wizard',
+            source: 'XPHB',
+            edition: 'one',
+            startingProficiencies: { toolProficiencies: [{ other: 1 }] },
+            multiclassing: { proficienciesGained: { armor: ['light'] } },
+          },
+          {
+            name: 'Rogue',
+            source: 'XPHB',
+            edition: 'one',
+            startingProficiencies: {},
+            multiclassing: {
+              proficienciesGained: { toolProficiencies: [{ anyMusicalInstrument: 1 }] },
+            },
+          },
+        ],
+      }),
+    );
+    const fighter = data.classes.fighter!;
+    expect(fighter.tools).toMatchObject({ count: 3 });
+    expect(fighter.multiclass).toMatchObject({
+      skills: { count: 1, from: ['stealth'] },
+      tools: { count: 1 },
+    });
+    expect(fighter.equipment[0]).toMatchObject({
+      gp: 11,
+      items: [
+        { id: null, name: 'an instrument', classTool: true },
+        { id: null, name: '', classTool: true },
+        { id: 'book', name: 'Book' },
+        { id: null, name: 'Odd Thing' },
+      ],
+    });
+    expect(data.classes.wizard).not.toHaveProperty('tools');
+    expect(data.classes.wizard).not.toHaveProperty('multiclass');
+    expect(data.classes.rogue!.multiclass).not.toHaveProperty('skills');
+  });
+
+  it('reads what a feat grants and lets you choose', () => {
+    const spells = [
+      lookup('misty-step', 'Misty Step'),
+      lookup('hex-phb', 'Hex', 'PHB'),
+      lookup('fog-cloud', 'Fog Cloud'),
+    ];
+    const feat = (raw: Record<string, unknown>) =>
+      buildBuilderData(
+        sources({
+          spells,
+          feats: [lookup('f', 'Feat')],
+          featData: [{ name: 'Feat', source: 'XPHB', ...raw }],
+        }),
+      ).gains?.f;
+    expect(feat({})).toBeUndefined();
+    expect(feat({ savingThrowProficiencies: [{ choose: {} }] })).toEqual({
+      saveInherit: true,
+    });
+    expect(
+      feat({
+        additionalSpells: [
+          {
+            ability: 'inherit',
+            innate: {
+              _: {
+                daily: {
+                  '1e': ['misty step|xphb', { choose: 'level=1|school=E;D;Q' }, 4],
+                },
+              },
+            },
+            prepared: { 5: ['hex', 'unknown spell'], 3: [] },
+          },
+        ],
+      }),
+    ).toEqual({
+      casting: 'inherit',
+      steps: [
+        {
+          spells: ['misty-step'],
+          spellChoices: [
+            { count: 1, levels: [1], schools: ['Enchantment', 'Divination'] },
+          ],
+        },
+        { at: 5, spells: ['hex-phb'] },
+      ],
+    });
+    expect(
+      feat({
+        skillProficiencies: [{ choose: { from: ['animal handling'], count: 2 } }],
+        toolProficiencies: [{ any: 1, anyArtisansTool: 2, 'cook tools': true, other: 3 }],
+        weaponProficiencies: [{ choose: { count: 4 } }],
+        languageProficiencies: [{ "thieves' cant": true }, { any: 1 }],
+        expertise: [{ perception: true, anyProficientSkill: 1 }],
+        optionalfeatureProgression: [
+          { featureType: ['FS:F'], progression: { '*': 1 } },
+          { featureType: ['MV:B'], progression: { '*': 2 } },
+          { featureType: [] },
+        ],
+      }),
+    ).toEqual({
+      steps: [
+        {
+          training: [
+            { count: 2, skills: ['animal-handling'] },
+            { count: 1, tools: ['toolArtisan', 'instrumentMusical', 'setGaming'] },
+            { count: 2, tools: ['toolArtisan'] },
+            { count: 4, weapons: 'any' },
+          ],
+          languages: ['thieves-cant'],
+          languageFallback: true,
+          expertise: ['perception'],
+          expertiseChoice: 1,
+          styles: 'any',
+          options: [{ type: 'Maneuver', count: 2 }],
+        },
+      ],
+    });
+    expect(
+      feat({
+        skillProficiencies: [{ any: 1, perception: true }],
+        skillToolLanguageProficiencies: [{}],
+        languageProficiencies: [{ any: 2 }],
+      })!.steps![0],
+    ).toMatchObject({
+      skills: ['perception'],
+      training: [{}, { count: 3 }, { count: 2 }],
+    });
+    expect(
+      feat({
+        additionalSpells: [
+          { ability: 'cha', known: { _: [{ choose: 'level=0|class=bard|x=ritual' }] } },
+          { name: 'Two', ability: 'wis', known: { _: [{ choose: 'spell attack=m' }] } },
+          { innate: { _: [{ choose: { from: ['hex'], count: 1 } }, { choose: 3 }] } },
+        ],
+      }),
+    ).toEqual({
+      variants: [
+        {
+          name: '',
+          casting: ['cha'],
+          steps: [
+            { spellChoices: [{ count: 1, levels: [0], lists: ['Bard'], ritual: true }] },
+          ],
+        },
+        {
+          name: 'Two',
+          casting: ['wis'],
+          steps: [{ spellChoices: [{ count: 1, attack: true }] }],
+        },
+        { name: '', steps: [{ spellChoices: [{ count: 1, ids: ['hex-phb'] }] }] },
+      ],
+      casting: ['cha'],
+    });
+    expect(
+      feat({
+        additionalSpells: [
+          {
+            ability: { choose: ['int', 'wis'] },
+            known: { _: [{ choose: { from: ['fog cloud'] } }] },
+          },
+        ],
+      }),
+    ).toEqual({
+      casting: ['int', 'wis'],
+      steps: [{ spellChoices: [{ count: 1, ids: ['fog-cloud'] }] }],
+    });
+  });
+
+  it('keeps one random spell for a feat that rolls its spells', () => {
+    const data = buildBuilderData(
+      sources({
+        feats: [lookup('rune-shaper', 'Rune Shaper', 'BGG')],
+        spells: [lookup('light', 'Light'), lookup('fire-bolt', 'Fire Bolt')],
+        featData: [
+          {
+            name: 'Rune Shaper',
+            source: 'BGG',
+            additionalSpells: [{ innate: { _: ['light', 'fire bolt'] } }],
+          },
+        ],
+      }),
+    );
+    expect(data.gains!['rune-shaper']).toEqual({
+      steps: [{ spells: ['light'], spellChoices: [{ count: 1, ids: ['fire-bolt'] }] }],
+    });
+  });
+
+  it('turns feat prerequisites into rules', () => {
+    const feat = (ref: string) =>
+      ref === 'alert|xphb' ? lookup('alert', 'Alert') : undefined;
+    expect(featPrerequisites(undefined, feat)).toEqual([]);
+    expect(
+      featPrerequisites(
+        [
+          { level: 4, ability: [{ str: 13 }], feat: ['alert|xphb', 'none'] },
+          { level: { level: 3, class: { name: 'Bard' } } },
+          { level: { class: 'odd' } },
+          { proficiency: [{ armor: 'medium' }, { weapon: 'martial' }] },
+          { feature: ['Pact Magic'], featCategory: ['D'] },
+          { spellcasting2020: true },
+          { race: [{ name: 'elf' }] },
+        ],
+        feat,
+      ),
+    ).toEqual([
+      { level: 4, ability: [{ str: 13 }], feats: ['alert'] },
+      { level: 3, className: 'Bard' },
+      {},
+      { armor: ['medium'], weapons: ['martial'] },
+      { spellcasting: true, featCategories: ['D'] },
+      { spellcasting: true },
+      { other: true },
+    ]);
   });
 });

@@ -1,5 +1,7 @@
+import { Pencil, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { Button, TextInput } from '@/features/ui/primitives';
+import { useDialogDraft } from '@/features/ui/discardGuard';
 import { useT } from '@/i18n/useT';
 import { categoryName, categoryNameError } from './catalog';
 import type { SoundboardCategory, Track } from './validation';
@@ -17,6 +19,7 @@ function CategoryEditor({
 }) {
   const { t } = useT();
   const [name, setName] = useState(categoryName(item, t));
+  useDialogDraft(name);
   const [error, setError] = useState<string | null>(null);
   return (
     <form
@@ -46,11 +49,11 @@ function CategoryEditor({
           {t(error)}
         </p>
       )}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap justify-end gap-2">
+        <Button onClick={onCancel}>{t('common.cancel')}</Button>
         <Button type="submit" variant="primary">
           {t('common.save')}
         </Button>
-        <Button onClick={onCancel}>{t('common.cancel')}</Button>
       </div>
     </form>
   );
@@ -71,6 +74,7 @@ export function CategoryManager({
 }) {
   const { t } = useT();
   const [name, setName] = useState('');
+  useDialogDraft(name);
   const [error, setError] = useState<string | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
   return (
@@ -143,7 +147,7 @@ export function CategoryManager({
                     })}
                     onClick={() => setEditing(item.id)}
                   >
-                    {t('soundboard.rename')}
+                    <Pencil size={16} aria-hidden="true" /> {t('soundboard.rename')}
                   </Button>
                   {item.id !== 'custom' && (
                     <Button
@@ -154,7 +158,7 @@ export function CategoryManager({
                       })}
                       onClick={() => onRemove(item)}
                     >
-                      {t('common.delete')}
+                      <Trash2 size={16} aria-hidden="true" /> {t('common.delete')}
                     </Button>
                   )}
                 </div>

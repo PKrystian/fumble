@@ -50,6 +50,35 @@ describe('private route fallback', () => {
     expect(runFallback('/pl')).not.toHaveBeenCalled();
   });
 
+  it('translates the static error page under the Polish prefix', () => {
+    const polish = { title: 'Tytuł', message: 'Opis', backLink: 'Wróć' };
+    const page = () => {
+      document.title = 'x';
+      document.body.innerHTML =
+        '<a data-not-found-home href="/">Fumble</a><h1 data-not-found="title">T</h1><p data-not-found="message">M</p><a data-not-found-home data-not-found="backLink" href="/">B</a>';
+    };
+    const run = (pathname: string) => {
+      page();
+      new Function('location', spaFallbackScript(polish))({
+        pathname,
+        search: '',
+        hash: '',
+        replace: vi.fn(),
+      });
+      document.dispatchEvent(new Event('DOMContentLoaded'));
+    };
+    run('/missing');
+    expect(document.body.textContent).toBe('FumbleTMB');
+    run('/pl/missing');
+    expect(document.body.textContent).toBe('FumbleTytułOpisWróć');
+    expect(document.title).toBe('Tytuł - Fumble');
+    expect([...document.links].map((link) => link.getAttribute('href'))).toEqual([
+      '/pl/',
+      '/pl/',
+    ]);
+    document.documentElement.lang = 'en';
+  });
+
   it('restores only a private route on this site', () => {
     expect(
       restore(`?spa=${encodeURIComponent('/pl/character/abc?tab=spells#notes')}`),

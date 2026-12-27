@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { followStoredChanges, fumbleStorage } from '@/features/storage/safeStorage';
+import { mergeStored, protectedStorage } from '@/features/storage/keptData';
+import { followStoredChanges } from '@/features/storage/safeStorage';
 import {
   CALENDAR_KEY,
   CALENDAR_VERSION,
@@ -15,6 +16,7 @@ import {
   EVENT_LIMIT,
   isCalendarData,
   MAX_YEAR,
+  migrateCalendar,
   type Preset,
   remap,
   WEATHER_LIMIT,
@@ -106,7 +108,9 @@ export const useCalendarStore = create<CalendarState>()(
     {
       name: CALENDAR_KEY,
       version: CALENDAR_VERSION,
-      storage: fumbleStorage,
+      storage: protectedStorage(CALENDAR_VERSION),
+      migrate: (persisted, version) =>
+        migrateCalendar(persisted, version) as CalendarData,
       partialize: ({ preset, custom, day, minute, climate, events, weather }) => ({
         preset,
         custom,
@@ -116,8 +120,7 @@ export const useCalendarStore = create<CalendarState>()(
         events,
         weather,
       }),
-      merge: (persisted, current) =>
-        isCalendarData(persisted) ? { ...current, ...persisted } : current,
+      merge: mergeStored(CALENDAR_KEY, isCalendarData),
     },
   ),
 );

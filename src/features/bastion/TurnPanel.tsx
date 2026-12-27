@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { Hourglass } from 'lucide-react';
+import { Hourglass, Undo2 } from 'lucide-react';
 import { Panel } from '@/features/character/fields';
 import { Button, Select } from '@/features/ui/primitives';
 import { useT } from '@/i18n/useT';
@@ -91,6 +91,7 @@ export function TurnPanel({
 }) {
   const { t } = useT();
   const turn = currentTurn(bastion);
+  const ended = useBastionStore((state) => state.endedTurn);
   const special = bastion.facilities.filter((facility) => facility.kind === 'special');
   const issued = bastion.draft.orders.filter((order) =>
     special.some(
@@ -142,6 +143,17 @@ export function TurnPanel({
             : t('bastion.turn.ordersSummary', { count: issued })}
         </span>
       </div>
+      {ended && ended.bastion.id === bastion.id && (
+        <div
+          role="status"
+          className="notice notice-success flex flex-wrap items-center gap-3"
+        >
+          <span>{t('bastion.turn.ended', { turn: ended.number })}</span>
+          <Button size="sm" onClick={() => useBastionStore.getState().undoTurn()}>
+            <Undo2 size={16} aria-hidden="true" /> {t('bastion.turn.undo')}
+          </Button>
+        </div>
+      )}
     </Panel>
   );
 }

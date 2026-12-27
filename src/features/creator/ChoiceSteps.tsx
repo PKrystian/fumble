@@ -1,10 +1,14 @@
 import type { ItemEntry } from '@/data/compendium/types';
 import type { EquipmentChoice } from '@/data/transform/builder';
-import { entriesToPlainText } from '@/features/character/compendiumSync';
+import { entriesToPlainText, markupToPlainText } from '@/features/compendium/plainText';
 import { SKILLS, type AbilityKey } from '@/features/character/model';
-import { sourceEdition } from '@/data/compendium/sources';
+import { useState } from 'react';
+import { sourceEdition, sourceName } from '@/data/compendium/sources';
+import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
+import { isCoreSource } from './coreOptions';
 import { SelectField } from '@/features/dpr/Fields';
 import { useT } from '@/i18n/useT';
+import { GainChoices } from '@/features/character/LevelUpChoiceFields';
 import { SpellGroup } from './BuildSteps';
 import {
   ASI_FEAT,
@@ -19,25 +23,29 @@ import {
   improvementCap,
   improvementCount,
   masteryWeapons,
-  meetsPrerequisite,
+  armorTraining,
+  meetsPrerequisites,
   optionList,
   SPELL_ABILITIES,
   speciesGrant,
   speciesSpellOptions,
+  strikeOptions,
   type Improvement,
   type SpellSource,
 } from './choices';
 import type { CreatorData } from './data';
-import type { FeatSlot } from './grants';
+import { ORDER_GRANTS, type FeatSlot, type OrderId } from './grants';
 import {
   equipmentChoiceSlots,
   featIds,
+  englishName,
   finalScores,
+  proficientSkills,
   speciesTools,
   type CreatorDraft,
   type ToolSlot,
 } from './model';
-import { CheckGroup, StepSection } from './parts';
+import { CheckGroup, EntryDetail, MoreToggle, StepSection } from './parts';
 import type { Resolved } from './resolve';
 import { useCreatorStore } from './store';
 
@@ -65,10 +73,12 @@ function sortedItems<T extends ItemEntry>(list: T[], locale: string): T[] {
 
 function AbilityPick({
   source,
+  name,
   options,
   draft,
 }: {
   source: SpellSource;
+  name: string | undefined;
   options: readonly AbilityKey[];
   draft: CreatorDraft;
 }) {
@@ -77,7 +87,11 @@ function AbilityPick({
   return (
     <div className="max-w-sm">
       <SelectField
-        label={t('creator.choices.spellAbility')}
+        label={
+          name
+            ? t('creator.choices.spellAbilityFor', { name })
+            : t('creator.choices.spellAbility')
+        }
         value={draft.spellAbilities?.[source] ?? ''}
         onChange={(value) =>
           store().edit({
@@ -138,11 +152,7 @@ function FeatChoices({ data, draft, resolved, slot }: StepProps & { slot: FeatSl
   const rule = FEAT_PROFICIENCIES[feat.id];
   const casting = featCastingChoice(feat.en);
   if (!rule && !casting) return null;
-  const known = new Set([
-    ...(resolved.builderBackground?.skills ?? []),
-    ...draft.classSkills,
-    ...draft.speciesSkills,
-  ]);
+  const known = new Set(proficientSkills({ ...draft, featPicks: {} }, resolved));
   const others = Object.entries(draft.featPicks ?? {})
     .filter(([key]) => key !== slot)
     .flatMap(([, ids]) => ids);
@@ -183,6 +193,7 @@ function FeatChoices({ data, draft, resolved, slot }: StepProps & { slot: FeatSl
       {casting && (
         <AbilityPick
           source={slot as SpellSource}
+          name={resolved.feats[slot]?.name}
           options={SPELL_ABILITIES}
           draft={draft}
         />
@@ -213,7 +224,12 @@ export function SpeciesExtras({ data, draft, resolved }: StepProps) {
         />
       )}
       {abilities.length > 1 && (
-        <AbilityPick source="species" options={abilities} draft={draft} />
+        <AbilityPick
+          source="species"
+          name={resolved.speciesPair.local.name}
+          options={abilities}
+          draft={draft}
+        />
       )}
       {tool && <ToolPick slot="species" choice={tool} data={data} draft={draft} />}
       <FeatChoices data={data} draft={draft} resolved={resolved} slot="origin" />
@@ -257,13 +273,38 @@ export function BackgroundExtras({ data, draft, resolved }: StepProps) {
   );
 }
 
+export function ClassTools({ data, draft, resolved }: StepProps) {
+  const { t, locale } = useT();
+  const names = useNames();
+  const rule = resolved.builderClass?.tools;
+  if (!rule) return null;
+  const items = [...data.items.values()];
+  return (
+    <CheckGroup
+      legend={t('creator.equipment.classTools', {
+        name: resolved.clsPair!.local.name,
+      })}
+      options={rule.kinds.flatMap((kind) =>
+        sortedItems(choiceItems(kind, items), locale).map((item) => ({
+          id: item.id,
+          name: item.name,
+          ...(rule.kinds.length > 1 ? { meta: names.choice(kind) } : {}),
+        })),
+      )}
+      value={draft.classTools ?? []}
+      max={rule.count}
+      onChange={(classTools) => store().edit({ classTools })}
+    />
+  );
+}
+
 export function EquipmentPicks({ data, draft, resolved }: StepProps) {
   const { t, locale } = useT();
   const names = useNames();
   const slots = equipmentChoiceSlots(draft, resolved);
   if (!slots.length) return null;
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="grid gap-3 grid-cols-1 sm:grid-cols-2">
       {slots.map((slot) => {
         const items = sortedItems(
           choiceItems(slot.choice, [...data.items.values()]),
@@ -305,6 +346,8 @@ function ImprovementRow({
 }: StepProps & { index: number; level: number }) {
   const { t, locale } = useT();
   const names = useNames();
+  const [more, setMore] = useState(false);
+  const visible = useFumbleVisible();
   const list = draft.improvements ?? [];
   const current: Improvement = list[index] ?? { level, feat: '', abilities: [] };
   const before: CreatorDraft = { ...draft, improvements: list.slice(0, index) };
@@ -317,6 +360,26 @@ function ImprovementRow({
   );
   const category = featCategory(level);
   const collator = new Intl.Collator(locale);
+  const order = ORDER_GRANTS[draft.order as OrderId];
+  const feats2024 = [...taken, ...list.slice(0, index).map((item) => item.feat)];
+  const requirements = {
+    level,
+    scores,
+    className: resolved.cls ? englishName(resolved.cls) : '',
+    armor: armorTraining(
+      resolved.cls?.armorProficiencies ?? '',
+      order?.armor ?? [],
+      list.slice(0, index).map((item) => item.feat),
+    ),
+    martialWeapons:
+      /martial/i.test(resolved.cls?.weaponProficiencies ?? '') ||
+      Boolean(order?.weapons?.includes('martial')),
+    feats: new Set(feats2024),
+    featCategories: new Set(
+      feats2024.flatMap((id) => data.feats.get(id)?.en.category ?? []),
+    ),
+    spellcasting: resolved.profile !== null,
+  };
   const feats = [...data.feats.values()]
     .filter(
       ({ id, en }) =>
@@ -324,7 +387,10 @@ function ImprovementRow({
         (en.category === 'General' || en.category === category) &&
         sourceEdition(en.source) === '2024' &&
         !taken.has(id) &&
-        meetsPrerequisite(en.prerequisite as string | undefined, level, scores),
+        (id === current.feat ||
+          ((more || isCoreSource(en.source)) &&
+            visible(id) &&
+            meetsPrerequisites(data.builder.prerequisites?.[id], requirements))),
     )
     .sort((a, b) => collator.compare(a.local.name, b.local.name));
   const options = featAbilities(data.builder, current.feat)?.ability ?? [];
@@ -342,17 +408,22 @@ function ImprovementRow({
       <legend className="px-1 text-sm font-semibold text-ink-100">
         {t('creator.features.improvement', { level })}
       </legend>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 grid-cols-1 sm:grid-cols-3">
         <SelectField
           label={t('creator.features.feat')}
           value={current.feat}
-          onChange={(feat) => update({ feat, abilities: [], max: max(feat) })}
+          onChange={(feat) => {
+            store().clearGains(`improvement-${index}`);
+            update({ feat, abilities: [], max: max(feat) });
+          }}
         >
           <option value="">{t('creator.choose')}</option>
           <option value={ASI_FEAT}>{t('creator.features.asi')}</option>
-          {feats.map(({ id, local }) => (
+          {feats.map(({ id, local, en }) => (
             <option key={id} value={id}>
-              {local.name}
+              {isCoreSource(en.source)
+                ? local.name
+                : `${local.name} (${sourceName(en.source, locale)})`}
             </option>
           ))}
         </SelectField>
@@ -376,6 +447,8 @@ function ImprovementRow({
           </SelectField>
         ))}
       </div>
+      <MoreToggle checked={more} onChange={setMore} />
+      <EntryDetail category="feats" entry={data.feats.get(current.feat)?.local} />
     </fieldset>
   );
 }
@@ -391,20 +464,20 @@ export function FeaturesStep({ data, draft, resolved }: StepProps) {
     !rules.masteries &&
     !rules.styles.length &&
     !rules.expertise &&
+    !rules.skills &&
+    !rules.strike &&
     !rules.invocations &&
-    !rules.metamagic;
-  const proficient = [
-    ...new Set([
-      ...(resolved.builderBackground?.skills ?? []),
-      ...draft.classSkills,
-      ...draft.speciesSkills,
-      ...Object.values(draft.featPicks ?? {}).flat(),
-    ]),
-  ].filter(
-    (id) =>
-      SKILLS.some((skill) => skill.id === id) &&
-      (!rules.expertiseFrom || rules.expertiseFrom.includes(id)),
+    !rules.metamagic &&
+    !resolved.gains.groups.length;
+  const known = proficientSkills(draft, resolved);
+  const proficient = known.filter(
+    (id) => !rules.expertiseFrom || rules.expertiseFrom.includes(id),
   );
+  const strikes = strikeOptions(cls, resolved.clsPair?.local, rules.strike);
+  const strikeName = resolved.clsPair?.local.features.find(
+    (_, index) => cls?.features[index]?.name === rules.strike,
+  )?.name;
+  const classSkills = resolved.builderClass?.skills?.from;
   const styles = [...data.feats.values()]
     .filter((pair) => rules.styles.some((style) => style === pair.en.category))
     .sort((a, b) => collator.compare(a.local.name, b.local.name));
@@ -423,7 +496,7 @@ export function FeaturesStep({ data, draft, resolved }: StepProps) {
       .map(({ id, local }) => ({
         id,
         name: local.name,
-        meta: entriesToPlainText(local.entries).slice(0, 140),
+        meta: entriesToPlainText(local.entries, locale).slice(0, 140),
       }));
   };
   const invocations = draft.invocations ?? [];
@@ -447,6 +520,11 @@ export function FeaturesStep({ data, draft, resolved }: StepProps) {
           level={level}
         />
       ))}
+      <GainChoices
+        groups={resolved.gains.groups}
+        picks={draft.gainPicks ?? {}}
+        onChange={store().setGainPick}
+      />
       {rules.styles.length > 0 && (
         <div className="max-w-sm">
           <SelectField
@@ -476,6 +554,32 @@ export function FeaturesStep({ data, draft, resolved }: StepProps) {
           value={draft.masteries ?? []}
           max={rules.masteries}
           onChange={(masteries) => store().edit({ masteries })}
+        />
+      )}
+      {rules.skills > 0 && (
+        <CheckGroup
+          legend={t('creator.features.skill')}
+          options={SKILLS.filter(
+            (skill) => !classSkills || classSkills.includes(skill.id),
+          ).map((skill) => ({ id: skill.id, name: names.skill(skill.id) }))}
+          value={draft.bonusSkills ?? []}
+          max={rules.skills}
+          locked={proficientSkills({ ...draft, bonusSkills: [] }, resolved)}
+          lockedNote={t('creator.equipment.alreadyProficient')}
+          onChange={(bonusSkills) => store().edit({ bonusSkills })}
+        />
+      )}
+      {strikes.length > 0 && (
+        <CheckGroup
+          legend={strikeName ?? ''}
+          options={strikes.map((option) => ({
+            id: option.id,
+            name: markupToPlainText(option.name, locale),
+            meta: entriesToPlainText(option.entries, locale),
+          }))}
+          value={draft.strike ? [draft.strike] : []}
+          max={1}
+          onChange={(value) => store().edit({ strike: value[0] ?? '' })}
         />
       )}
       {rules.expertise > 0 && (

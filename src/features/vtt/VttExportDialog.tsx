@@ -8,6 +8,7 @@ import { Button } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
 import { useT } from '@/i18n/useT';
 import { fileSlug } from './common';
+import { plainDraft } from './common';
 import { characterToFoundry, monsterToFoundry } from './foundry';
 import { characterToRoll20, monsterToRoll20 } from './roll20';
 import { useCharacterVttContext } from './useCharacterVttContext';
@@ -125,13 +126,15 @@ export function MonsterVttDialog({
   draft: MonsterDraft;
   onClose: () => void;
 }) {
+  const { locale } = useT();
   return (
     <VttExportDialog
       name={draft.name}
       kind="monster"
-      build={(target) =>
-        target === 'foundry' ? monsterToFoundry(draft) : monsterToRoll20(draft)
-      }
+      build={(target) => {
+        const plain = plainDraft(draft, locale);
+        return target === 'foundry' ? monsterToFoundry(plain) : monsterToRoll20(plain);
+      }}
       onClose={onClose}
     />
   );

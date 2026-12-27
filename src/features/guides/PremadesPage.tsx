@@ -102,14 +102,14 @@ export function PremadesPage() {
               <h3 className="text-base font-semibold text-ink-50">
                 {t('guides.premades.quiz.result')}
               </h3>
-              <ul className="grid gap-2 md:grid-cols-3">
+              <ul className="grid gap-2 grid-cols-1 md:grid-cols-3">
                 {picks.map((item) => (
                   <li key={item.id}>
                     <PremadeCard item={item} />
                   </li>
                 ))}
               </ul>
-              <Button size="sm" variant="ghost" onClick={() => setAnswers(EMPTY)}>
+              <Button size="sm" onClick={() => setAnswers(EMPTY)}>
                 <RotateCcw size={16} aria-hidden="true" />
                 {t('guides.premades.quiz.reset')}
               </Button>
@@ -124,7 +124,7 @@ export function PremadesPage() {
         <h2 id="premade-all" className="section-title">
           {t('guides.premades.all')}
         </h2>
-        <ul className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid gap-2 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
           {PREMADES.map((item) => (
             <li key={item.id}>
               <PremadeCard item={item} />

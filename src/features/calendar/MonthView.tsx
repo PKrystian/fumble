@@ -56,7 +56,7 @@ function EventForm({
         onDone();
       }}
     >
-      <div className="grid gap-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className="grid gap-3 grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <TextField
           label={t('calendar.events.name')}
           value={title}
@@ -86,14 +86,14 @@ function EventForm({
         />
       </label>
       <div className="flex flex-wrap gap-2">
-        <Button type="submit" size="sm" disabled={!title.trim()}>
-          {editing ? t('calendar.events.save') : t('calendar.events.add')}
-        </Button>
         {editing && (
-          <Button size="sm" variant="ghost" onClick={onDone}>
+          <Button size="sm" onClick={onDone}>
             {t('common.cancel')}
           </Button>
         )}
+        <Button type="submit" variant="primary" size="sm" disabled={!title.trim()}>
+          {editing ? t('calendar.events.save') : t('calendar.events.add')}
+        </Button>
       </div>
     </form>
   );
@@ -124,7 +124,7 @@ export function MonthView({
   const first = toAbsolute(def, view.year, view.month, 1);
   const days = Array.from({ length }, (_, index) => first + index);
   const columns = def.weekdays.length || 7;
-  const abbreviations = def.weekdays.map((name) => name.slice(0, 3));
+  const abbreviations = def.weekdaysShort ?? def.weekdays.map((name) => name.slice(0, 3));
   const short =
     new Set(abbreviations).size === abbreviations.length
       ? abbreviations
@@ -148,14 +148,13 @@ export function MonthView({
         </h2>
         <IconButton
           label={t('calendar.month.previous')}
-          variant="ghost"
+          size="sm"
           onClick={() => onView(shiftView(def, view, -1))}
         >
-          <ChevronLeft size={18} aria-hidden="true" />
+          <ChevronLeft size={16} aria-hidden="true" />
         </IconButton>
         <Button
           size="sm"
-          variant="ghost"
           onClick={() => {
             const date = fromAbsolute(def, today);
             onView({ year: date.year, month: date.month });
@@ -166,10 +165,10 @@ export function MonthView({
         </Button>
         <IconButton
           label={t('calendar.month.next')}
-          variant="ghost"
+          size="sm"
           onClick={() => onView(shiftView(def, view, 1))}
         >
-          <ChevronRight size={18} aria-hidden="true" />
+          <ChevronRight size={16} aria-hidden="true" />
         </IconButton>
       </div>
       <div
@@ -256,8 +255,8 @@ export function MonthView({
                     <Pencil size={16} aria-hidden="true" />
                   </IconButton>
                   <IconButton
+                    variant="remove"
                     label={t('calendar.events.remove', { name: event.title })}
-                    variant="ghost"
                     size="sm"
                     onClick={() => {
                       useCalendarStore.getState().removeEvent(event.id);

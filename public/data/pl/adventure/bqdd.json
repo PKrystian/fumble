@@ -2,7 +2,7 @@
   "data": {
     "0:000": {
       "type": "section",
-      "name": "Zadanie Borderlands: Niebezpieczeństwo sztyletu!",
+      "name": "Zadanie na Pograniczu: Niebezpieczny Sztylet!",
       "id": "000",
       "entries": [
         "{@i Krótka przygoda dla postaci z poziomu 1}",
@@ -154,18 +154,18 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Gatunek, tło i klasa",
+                  "name": "Gatunek, Pochodzenie i Klasa",
                   "id": "010",
                   "entries": [
-                    "Każda postać w D&D ma {@book Species|XPHB|4|Opisy gatunków}, {@book Background|XPHB|4|Opisy Podłoży} i {@book Class|XPHB|3}, które pomagają określić, kim jest dana postać i co robi najlepiej. Inne informacje na karcie postaci opierają się na tych trzech elementach."
+                    "Każda postać w D&D ma {@book Species|XPHB|4|Opisy Gatunków}, {@book Background|XPHB|4|Opisy Pochodzeń} i {@book Class|XPHB|3}, które pomagają określić, kim jest dana postać i co robi najlepiej. Inne informacje na karcie postaci opierają się na tych trzech elementach."
                   ]
                 },
                 {
                   "type": "entries",
-                  "name": "Zdolności i wyniki umiejętności",
+                  "name": "Zdolności i wartości cech",
                   "id": "011",
                   "entries": [
-                    "Wszystkie stworzenia (łącznie z twoimi postaciami) mają sześć zdolności: Siłę, Zręczność, Kondycję, Inteligencję, Mądrość i Charyzmę. Każdy wynik zdolności reguluje określoną cechę. Siła to siła fizyczna; Zręczność to zwinność, refleks i równowaga; Kondycja to zdrowie i wytrzymałość; Inteligencja to rozumowanie i pamięć; Mądrość to spostrzegawczość i hart ducha, a Charyzma to pewność siebie, opanowanie i urok.",
+                    "Wszystkie stworzenia (łącznie z twoimi postaciami) mają sześć zdolności: Siłę, Zręczność, Kondycję, Inteligencję, Mądrość i Charyzmę. Każda wartość cechy określa daną cechę. Siła to siła fizyczna; Zręczność to zwinność, refleks i równowaga; Kondycja to zdrowie i wytrzymałość; Inteligencja to rozumowanie i pamięć; Mądrość to spostrzegawczość i hart ducha, a Charyzma to pewność siebie, opanowanie i urok.",
                     "Każda umiejętność ma wynik od 1 do 20, chociaż twoje postacie będą miały wyniki od 8 (słabsze niż średnia ludzka) do 16 lub więcej (silne zdolności). Obok każdego z tych wyników znajduje się modyfikator cechy. Za każdym razem, gdy robisz {@variantrule D20 Test|XPHB} (a {@dice d20} rzut, aby określić sukces lub porażkę) z określoną zdolnością, zmodyfikujesz rzut o liczbę tam występującą."
                   ]
                 },
@@ -174,7 +174,7 @@
                   "name": "Inicjatywa",
                   "id": "012",
                   "entries": [
-                    "Każda postać ma {@variantrule Initiative|XPHB} modyfikator. Kiedy dotrzemy do punktu przygody, w którym będziemy musieli na zmianę - szczególnie podczas walki - powiem ci, żebyś \"rzucił Inicjatywę\". Kiedy to się stanie, rzuć {@dice d20} i dodaj modyfikator Inicjatywy swojej postaci.",
+                    "Każda postać ma {@variantrule Initiative|XPHB|inicjatywę} modyfikator. Kiedy dotrzemy do punktu przygody, w którym będziemy musieli na zmianę - szczególnie podczas walki - powiem ci, żebyś \"rzucił Inicjatywę\". Kiedy to się stanie, rzuć {@dice d20} i dodaj modyfikator Inicjatywy swojej postaci.",
                     "Gdy już zdobędziemy Inicjatywę wszystkich, uporządkuję je w odpowiedniej kolejności, zaczynając od postaci z najwyższym wynikiem na Inicjatywę. Od tego momentu będziesz działać w kolejności malejącej. Gdy wszyscy wykonają swoje czynności, runda się kończy. Kolejność Inicjatywy pozostaje taka sama z rundy na rundę przez całą walkę. Jeśli będzie remis, zadecyduję, która postać lub stworzenie zajmie pierwsze miejsce."
                   ]
                 }
@@ -191,7 +191,7 @@
                   "name": "Działania postaci",
                   "id": "014",
                   "entries": [
-                    "Działania postaci niosą ze sobą potencjał sukcesu lub porażki. Czy potrafisz trafić potwora swoją bronią? Czy potrafisz utrzymać równowagę na wąskiej półce podczas wspinaczki na górę? Czy uda ci się przekonać smoka, żeby cię nie zjadł? Odpowiedź na te pytania znajdziesz podczas gry, tworząc {@variantrule D20 Test|XPHB}!"
+                    "Działania postaci niosą ze sobą potencjał sukcesu lub porażki. Czy potrafisz trafić potwora swoją bronią? Czy potrafisz utrzymać równowagę na wąskiej półce podczas wspinaczki na górę? Czy uda ci się przekonać smoka, żeby cię nie zjadł? Odpowiedź na te pytania znajdziesz podczas gry, tworząc {@variantrule D20 Test|XPHB|test k20}!"
                   ]
                 },
                 {
@@ -208,7 +208,7 @@
                   "name": "Klasa pancerza i punkty wytrzymałości",
                   "id": "016",
                   "entries": [
-                    "Każda postać ma {@variantrule Armor Class|XPHB} (zwany także KP) i {@variantrule Hit Points|XPHB} (zwany także PW). Klasa Pancerza postaci opiera się na jej szybkości, pancerzu i innych czynnikach i opisuje, jak trudno jest trafić ją rzutem ataku. Im wyższe KP, tym trudniej je trafić. Punkty Wytrzymałości określają, ile obrażeń może przyjąć postać. Kiedy twoja postać otrzymuje obrażenia, odejmujesz je od jej punktów wytrzymałości. Jeśli Punkty Wytrzymałości postaci osiągną 0, postać traci przytomność. W dalszej części gry dowiesz się, jak odzyskać punkty wytrzymałości."
+                    "Każda postać ma {@variantrule Armor Class|XPHB|Klasę Pancerza} (zwany także KP) i {@variantrule Hit Points|XPHB} (zwany także PW). Klasa Pancerza postaci opiera się na jej szybkości, pancerzu i innych czynnikach i opisuje, jak trudno jest trafić ją rzutem ataku. Im wyższe KP, tym trudniej je trafić. Punkty Wytrzymałości określają, ile obrażeń może przyjąć postać. Kiedy twoja postać otrzymuje obrażenia, odejmujesz je od jej punktów wytrzymałości. Jeśli Punkty Wytrzymałości postaci osiągną 0, postać traci przytomność. W dalszej części gry dowiesz się, jak odzyskać punkty wytrzymałości."
                   ]
                 },
                 {
@@ -216,7 +216,7 @@
                   "name": "Umiejętności",
                   "id": "017",
                   "entries": [
-                    "Każda postać może korzystać z umiejętności wymienionych na jej karcie postaci. Liczba znajdująca się po umiejętności pokazuje, co gracz dodaje do umiejętności {@dice d20} rzut. Im wyższa liczba, tym lepsza postać w danej umiejętności. Jeśli postać chce użyć umiejętności, której nie ma na jej karcie postaci, gracz rzuca 20-ścienną kością, dodając modyfikator wyniku zdolności, jeśli MG powie jej, że zdolność ma zastosowanie."
+                    "Każda postać może korzystać z umiejętności wymienionych na jej karcie postaci. Liczba znajdująca się po umiejętności pokazuje, co gracz dodaje do umiejętności {@dice d20} rzut. Im wyższa liczba, tym lepsza postać w danej umiejętności. Jeśli postać chce użyć umiejętności, której nie ma na jej karcie postaci, gracz rzuca 20-ścienną kością, dodając modyfikator cechy, jeśli MG powie jej, że zdolność ma zastosowanie."
                   ]
                 },
                 {
@@ -241,7 +241,7 @@
         },
         {
           "type": "section",
-          "name": "Wskazówki dla Mistrzów Lochów",
+          "name": "Wskazówki dla Mistrzów Gry",
           "id": "01a",
           "entries": [
             "Oto kilka ogólnych wskazówek dla nowych Mistrzów Gry.",
@@ -399,13 +399,13 @@
                     },
                     {
                       "type": "item",
-                      "name": "Szkoda",
+                      "name": "Obrażenia",
                       "entry": "Kiedy rzut ataku trafi, zadaje obrażenia. Rzut na obrażenia pojawia się po ataku na karcie postaci. Jeśli Wielki Topór to zrobi \"{@dice 1d12 + 3} Cięcie\", gracz rzuca jedną 12-ścienną kością ({@dice d12}) i dodaj 3 do rzutu kostką. MG odejmuje sumę od Punktów Wytrzymałości stworzenia."
                     },
                     {
                       "type": "item",
                       "name": "Punkty wytrzymałości",
-                      "entry": "Każde stworzenie w D&D ma ich pewną liczbę {@variantrule Hit Points|XPHB}. Liczba ta odzwierciedla obrażenia, jakie może przyjąć istota, zanim straci przytomność lub zostanie pokonana. Kiedy postać lub stworzenie zostaje ranne w wyniku ataku, pułapki lub zagrożenia w grze, ilość zadanych obrażeń jest odejmowana od Punktów Wytrzymałości tej postaci lub stworzenia."
+                      "entry": "Każde stworzenie w D&D ma ich pewną liczbę {@variantrule Hit Points|XPHB|punktów wytrzymałości}. Liczba ta odzwierciedla obrażenia, jakie może przyjąć istota, zanim straci przytomność lub zostanie pokonana. Kiedy postać lub stworzenie zostaje ranne w wyniku ataku, pułapki lub zagrożenia w grze, ilość zadanych obrażeń jest odejmowana od Punktów Wytrzymałości tej postaci lub stworzenia."
                     }
                   ]
                 },
@@ -437,7 +437,7 @@
               "id": "02c",
               "entries": [
                 "Wczoraj widziałeś zadanie umieszczone na tablicy zadań w Twierdzy na Pograniczach. Zadanie zostało wysłane przez Quintannę Zorn, poszukiwaczkę przygód z dziwną prośbą. W punkcie zadań proszono kogoś o udanie się do Jaskini Koboldów, jednej z tajemniczych i niebezpiecznych Jaskiń Chaosu, i odzyskanie cennej pamiątki, którą Zorn upuścił, gdy była tam siedem dni temu.",
-                "Ona i jej grupa pokonały tam grupę koboldów i splądrowały ich dobytek. Znaleźli także małego smoka trzymanego przez koboldy, którego zabrali na pustynię, aby bezpiecznie wypuścić. Zorn wróci za kilka dni, więc w międzyczasie wysłała zadanie dla kogoś, kto odzyska ten sztylet.",
+                "Ona i jej grupa pokonały tam grupę koboldów i splądrowały ich dobytek. Znaleźli także małego smoka trzymanego przez koboldy, którego zabrali na dzicz, aby bezpiecznie wypuścić. Zorn wróci za kilka dni, więc w międzyczasie wysłała zadanie dla kogoś, kto odzyska ten sztylet.",
                 "Jak wynika z opisu zadania, sztylet jest pamiątką rodziny Zornów. Nie jest to ani magiczne, ani nawet bardzo cenne, ale dla Quintanny ma wartość sentymentalną. To prosty stalowy sztylet z opalem osadzonym w głowicy. W poście obiecywano nagrodę w wysokości 100 sztuk złota dla osoby lub grupy, która przyniesie sztylet Zornowi w Gospodzie Podróżnika, gdy ta wróci z podróży.",
                 "Teraz stoisz przed Jaskinią Koboldów, gotowy odzyskać sztylet i otrzymać nagrodę."
               ]
@@ -457,7 +457,7 @@
         },
         {
           "type": "section",
-          "name": "Funkcje legowiska Kobolda",
+          "name": "Cechy legowiska Kobolda",
           "id": "02e",
           "entries": [
             {
@@ -469,7 +469,7 @@
                     "type": "internal",
                     "path": "adventure/BQDD/001-map-00-001.kobold-cave.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "title": "Mapa: Jaskinia Koboldów",
                   "credit": "Marc Moureau",
                   "width": 4096,
@@ -843,7 +843,7 @@
                     "type": "internal",
                     "path": "adventure/BQDD/002-map-00-001.kobold-cave-player.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "title": "Wersja odtwarzacza",
                   "width": 4096,
                   "height": 3022,
@@ -867,7 +867,7 @@
               "items": [
                 "{@b Sufity}. Sufity jaskini mają wysokość 10 stóp.",
                 "{@b Środowisko}. Jaskinia ma szorstkie kamienne ściany i gruntową podłogę. Podłoga jest zaśmiecona obgryzionymi kośćmi zwierząt i śmieciami pozostawionymi przez koboldy.",
-                "{@b Oświetlenie}. Jaskinia jest nieoświetlona, a jej mieszkańcy polegają na {@sense Darkvision|XPHB} lub innych środkach widzenia. W opisach obszarów zakłada się, że postacie posiadają źródło światła lub inny sposób widzenia w {@variantrule Darkness|XPHB}."
+                "{@b Oświetlenie}. Jaskinia jest nieoświetlona, a jej mieszkańcy polegają na {@sense Darkvision|XPHB|widzenie w ciemności} lub innych środkach widzenia. W opisach obszarów zakłada się, że postacie posiadają źródło światła lub inny sposób widzenia w {@variantrule Darkness|XPHB|ciemności}."
               ],
               "style": "list-hang-notitle"
             },
@@ -895,7 +895,7 @@
                   "type": "insetReadaloud",
                   "id": "031",
                   "entries": [
-                    "Do jaskini prowadzi dwudziestometrowy tunel. W połowie tunelu znajduje się dół szeroki na trzy metry i głęboki na trzy metry, przez co droga do przodu jest niebezpieczna. Za jamą jaskinia jest ciemna i cicha, a podłoga lśni od wilgoci."
+                    "Do jaskini prowadzi dwudziestostopowy tunel. W połowie tunelu znajduje się dół szeroki na dziesięć stóp i głęboki na dziesięć stóp, przez co droga do przodu jest niebezpieczna. Za jamą jaskinia jest ciemna i cicha, a podłoga lśni od wilgoci."
                   ]
                 },
                 "Bohaterowie mogą zbadać wejście do tej jaskini, aby dowiedzieć się więcej o tym, kto tu przeszedł i co może ich czekać w środku.",
@@ -920,7 +920,7 @@
                   "name": "Szukaj a nauka",
                   "id": "033",
                   "entries": [
-                    "Są to dwa podobne, ale różne działania {@action Search|XPHB} i {@action Study|XPHB}. Szukanie to test umiejętności Mądrości, z którego zazwyczaj korzysta się {@skill Perception|XPHB} coś zauważyć lub {@skill Survival|XPHB} zauważyć ślady. Badanie to test cechy Inteligencji, który wykorzystuje takie umiejętności jak {@skill Investigation|XPHB} interpretować ślady, które już zostały zaobserwowane.",
+                    "Są to dwa podobne, ale różne działania {@action Search|XPHB} i {@action Study|XPHB}. Szukanie to test cechy Mądrości, z którego zazwyczaj korzysta się {@skill Perception|XPHB} coś zauważyć lub {@skill Survival|XPHB} zauważyć ślady. Badanie to test cechy Inteligencji, który wykorzystuje takie umiejętności jak {@skill Investigation|XPHB} interpretować ślady, które już zostały zaobserwowane.",
                     "W tym przypadku postacie mogą skorzystać z akcji Przeszukiwania, aby rozejrzeć się po okolicy i zauważyć rzeczy, które mogły przeoczyć za pierwszym razem. Rozwiązuje się je za pomocą testu k20 w \"Przeszukiwaniu terenu\". Postacie wykorzystają akcję badania, jak pokazano w \"Badanie wejścia do jaskini\", aby zdać sobie sprawę, że wilgoć wewnątrz jaskini to tak naprawdę tłuszcz, który może spowodować poślizg postaci, jeśli przeskoczy przez dół."
                   ]
                 },
@@ -930,7 +930,7 @@
                   "id": "034",
                   "entries": [
                     "Postać z Siłą 10 lub wyższą może przeskoczyć przepaść, jeśli wystartuje z biegu na odległość co najmniej 10 stóp. Jeśli jednak to zrobią, wylądują na tłustym obszarze (pułapka zastawiona przez nowego pana tych jaskiń) i muszą odnieść {@dc 10} Rzuć lub poślizgnij się na smarze i wsuń się w ścianę na północ od dołu, zabierając 3 ({@dice 1d6}) Zadawanie obrażeń obuchowych i posiadanie {@condition Prone|XPHB} stanie, dopóki nie wstaną.",
-                    "Jeśli postać spróbuje przejść przez dół, schodząc do dołu lub wzdłuż ścian tunelu, może to zrobić bez konieczności wykonywania {@variantrule D20 Test|XPHB} jeśli poruszają się z połową prędkości i nie ślizgają się w smarze.",
+                    "Jeśli postać spróbuje przejść przez dół, schodząc do dołu lub wzdłuż ścian tunelu, może to zrobić bez konieczności wykonywania {@variantrule D20 Test|XPHB|testu k20} jeśli poruszają się z połową prędkości i nie ślizgają się w smarze.",
                     {
                       "type": "inset",
                       "name": "Skoki",
@@ -979,10 +979,10 @@
                         "Ługa, A {@creature Bugbear Warrior|XMM}, chowa się w cieniu zakamarka. Wychodzi na korytarz i atakuje, gdy pierwsza postać wejdzie na tłusty obszar. Jeśli postać(y), która jako pierwsza przekroczyła pit, ma {@variantrule Passive Perception|XPHB} 16 lub więcej, nie są {@status Surprised|XPHB}. W przeciwnym razie są zaskoczeni. Rzuć inicjatywę!",
                         {
                           "type": "inset",
-                          "name": "Niespodzianka",
+                          "name": "Zaskoczenie",
                           "id": "03a",
                           "entries": [
-                            "Jeśli postać(y) przechodzące przez dół nie zauważą ukrywającego się straszaka, na początku walki zostają zaskoczone i zaskoczone. Oznacza to, że mają {@variantrule Disadvantage|XPHB} na ich rzut na {@variantrule Initiative|XPHB}: rzucają {@dice d20} dwukrotnie i należy użyć niższego wyniku."
+                            "Jeśli postać(y) przechodzące przez dół nie zauważą ukrywającego się straszaka, na początku walki zostają zaskoczone i zaskoczone. Oznacza to, że mają {@variantrule Disadvantage|XPHB|utrudnienie} na ich rzut na {@variantrule Initiative|XPHB|inicjatywę}: rzucają {@dice d20} dwukrotnie i należy użyć niższego wyniku."
                           ]
                         },
                         {
@@ -1008,7 +1008,7 @@
                                 {
                                   "type": "item",
                                   "name": "Zmieniać się",
-                                  "entry": "W każdej swojej turze postacie i Lugga mogą poruszyć się na odległość równą im {@variantrule Speed|XPHB}. Przed, po lub w trakcie ruchu postacie lub Lugga mogą wykorzystać swoją akcję, aby wykonać {@action Attack|XPHB} akcję, wykonaj inną akcję lub ponownie zwiększ swoją Szybkość (tzw {@action Dash|XPHB} działanie.)"
+                                  "entry": "W każdej swojej turze postacie i Lugga mogą poruszyć się na odległość równą im {@variantrule Speed|XPHB|szybkości}. Przed, po lub w trakcie ruchu postacie lub Lugga mogą wykorzystać swoją akcję, aby wykonać {@action Attack|XPHB} akcję, wykonaj inną akcję lub ponownie zwiększ swoją Szybkość (tzw {@action Dash|XPHB} działanie.)"
                                 }
                               ]
                             }
@@ -1027,7 +1027,7 @@
                     {
                       "type": "list",
                       "items": [
-                        "{@b Walka z Luggą}. Lugga jest {@variantrule Hostile [Attitude]|XPHB|Wrogi} i atakuje. Kontynuuje atak, dopóki nie zostanie pokonana, jest {@status Bloodied|XPHB} lub postać wykonuje akcję {@action Influence|XPHB} i kończy się sukcesem w teście Charyzmy ({@skill Persuasion|XPHB} lub {@skill Intimidation|XPHB}) {@dc 10}. W tym momencie kontynuuj korzystanie z \"Rozmowy z Luggą\".",
+                        "{@b Walka z Luggą}. Lugga jest {@variantrule Hostile [Attitude]|XPHB|Wrogi} i atakuje. Kontynuuje atak, dopóki nie zostanie pokonana, jest {@status Bloodied|XPHB} lub postać wykonuje akcję {@action Influence|XPHB} i zda test Charyzmy ({@skill Persuasion|XPHB} lub {@skill Intimidation|XPHB}) {@dc 10}. W tym momencie kontynuuj korzystanie z \"Rozmowy z Luggą\".",
                         "{@b Rozmowa z Luggą}. Lugga poddaje się, jeśli jest zakrwawiona. Alternatywnie może przestać atakować, jeśli postać pomyślnie przejdzie test Perswazji lub Zastraszenia i uczyni ją {@variantrule Indifferent [Attitude]|XPHB|Obojętny}."
                       ],
                       "style": "list-hang-notitle"
@@ -1244,7 +1244,7 @@
                                 {
                                   "type": "item",
                                   "name": "Korzystanie z akcji Pomoc",
-                                  "entry": "Postacie, które nie wykonują aktywnie testów cechy, mogą skorzystać z {@action Help|XPHB} w swojej turze, aby pomóc tym, którzy próbują zakończyć eksperyment lub uwolnić gnoma. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Ta postać ma {@variantrule Advantage|XPHB} podczas testu cechy lub rzutu ataku."
+                                  "entry": "Postacie, które nie wykonują aktywnie testów cechy, mogą skorzystać z {@action Help|XPHB} w swojej turze, aby pomóc tym, którzy próbują zakończyć eksperyment lub uwolnić gnoma. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Ta postać ma {@variantrule Advantage|XPHB|przewagę} podczas testu cechy lub rzutu ataku."
                                 }
                               ]
                             }
@@ -1255,7 +1255,7 @@
                           "name": "Niszczące przedmioty",
                           "id": "053",
                           "entries": [
-                            "Stworzenie lub przedmiot, który ma {@variantrule damage threshold|XPHB} ma niewrażliwość na wszystkie obrażenia, chyba że otrzyma ilość obrażeń od pojedynczego ataku lub efektu równą lub większą niż jego próg obrażeń - w takim przypadku otrzymuje całe obrażenia. Wszelkie uszkodzenia, które nie spełniają lub przekraczają próg obrażeń, są powierzchowne i nie zmniejszają się {@variantrule Hit Points|XPHB}. W tym przypadku łańcuch nie otrzymuje żadnych obrażeń, chyba że zostanie mu zadanych co najmniej 5 obrażeń dowolnego typu. W tym momencie otrzymuje pełne obrażenia, a te Punkty Wytrzymałości są odejmowane od całkowitej liczby Punktów Wytrzymałości łańcucha."
+                            "Stworzenie lub przedmiot, który ma {@variantrule damage threshold|XPHB} ma niewrażliwość na wszystkie obrażenia, chyba że otrzyma ilość obrażeń od pojedynczego ataku lub efektu równą lub większą niż jego próg obrażeń - w takim przypadku otrzymuje całe obrażenia. Wszelkie obrażenia, które nie spełniają lub przekraczają próg obrażeń, są powierzchowne i nie zmniejszają się {@variantrule Hit Points|XPHB}. W tym przypadku łańcuch nie otrzymuje żadnych obrażeń, chyba że zostanie mu zadanych co najmniej 5 obrażeń dowolnego typu. W tym momencie otrzymuje pełne obrażenia, a te Punkty Wytrzymałości są odejmowane od całkowitej liczby Punktów Wytrzymałości łańcucha."
                           ]
                         }
                       ]
@@ -1268,7 +1268,7 @@
         },
         {
           "type": "section",
-          "name": "Wnioski",
+          "name": "Zakończenie",
           "id": "054",
           "entries": [
             "Jeśli bohaterowie odniosą sukces, będą mogli powrócić do Twierdzy na Pograniczach ze sztyletem rodziny Zorn. Quintanna Zorn ostatecznie spotyka się z nimi w Gospodzie Podróżnika, aby zapłacić nagrodę za sztylet.",
@@ -1611,18 +1611,18 @@
             },
             {
               "type": "entries",
-              "name": "Gatunek, tło i klasa",
+              "name": "Gatunek, Pochodzenie i Klasa",
               "id": "010",
               "entries": [
-                "Każda postać w D&D ma {@book Species|XPHB|4|Opisy gatunków}, {@book Background|XPHB|4|Opisy Podłoży} i {@book Class|XPHB|3}, które pomagają określić, kim jest dana postać i co robi najlepiej. Inne informacje na karcie postaci opierają się na tych trzech elementach."
+                "Każda postać w D&D ma {@book Species|XPHB|4|Opisy Gatunków}, {@book Background|XPHB|4|Opisy Pochodzeń} i {@book Class|XPHB|3}, które pomagają określić, kim jest dana postać i co robi najlepiej. Inne informacje na karcie postaci opierają się na tych trzech elementach."
               ]
             },
             {
               "type": "entries",
-              "name": "Zdolności i wyniki umiejętności",
+              "name": "Zdolności i wartości cech",
               "id": "011",
               "entries": [
-                "Wszystkie stworzenia (łącznie z twoimi postaciami) mają sześć zdolności: Siłę, Zręczność, Kondycję, Inteligencję, Mądrość i Charyzmę. Każdy wynik zdolności reguluje określoną cechę. Siła to siła fizyczna; Zręczność to zwinność, refleks i równowaga; Kondycja to zdrowie i wytrzymałość; Inteligencja to rozumowanie i pamięć; Mądrość to spostrzegawczość i hart ducha, a Charyzma to pewność siebie, opanowanie i urok.",
+                "Wszystkie stworzenia (łącznie z twoimi postaciami) mają sześć zdolności: Siłę, Zręczność, Kondycję, Inteligencję, Mądrość i Charyzmę. Każda wartość cechy określa daną cechę. Siła to siła fizyczna; Zręczność to zwinność, refleks i równowaga; Kondycja to zdrowie i wytrzymałość; Inteligencja to rozumowanie i pamięć; Mądrość to spostrzegawczość i hart ducha, a Charyzma to pewność siebie, opanowanie i urok.",
                 "Każda umiejętność ma wynik od 1 do 20, chociaż twoje postacie będą miały wyniki od 8 (słabsze niż średnia ludzka) do 16 lub więcej (silne zdolności). Obok każdego z tych wyników znajduje się modyfikator cechy. Za każdym razem, gdy robisz {@variantrule D20 Test|XPHB} (a {@dice d20} rzut, aby określić sukces lub porażkę) z określoną zdolnością, zmodyfikujesz rzut o liczbę tam występującą."
               ]
             },
@@ -1631,7 +1631,7 @@
               "name": "Inicjatywa",
               "id": "012",
               "entries": [
-                "Każda postać ma {@variantrule Initiative|XPHB} modyfikator. Kiedy dotrzemy do punktu przygody, w którym będziemy musieli na zmianę - szczególnie podczas walki - powiem ci, żebyś \"rzucił Inicjatywę\". Kiedy to się stanie, rzuć {@dice d20} i dodaj modyfikator Inicjatywy swojej postaci.",
+                "Każda postać ma {@variantrule Initiative|XPHB|inicjatywę} modyfikator. Kiedy dotrzemy do punktu przygody, w którym będziemy musieli na zmianę - szczególnie podczas walki - powiem ci, żebyś \"rzucił Inicjatywę\". Kiedy to się stanie, rzuć {@dice d20} i dodaj modyfikator Inicjatywy swojej postaci.",
                 "Gdy już zdobędziemy Inicjatywę wszystkich, uporządkuję je w odpowiedniej kolejności, zaczynając od postaci z najwyższym wynikiem na Inicjatywę. Od tego momentu będziesz działać w kolejności malejącej. Gdy wszyscy wykonają swoje czynności, runda się kończy. Kolejność Inicjatywy pozostaje taka sama z rundy na rundę przez całą walkę. Jeśli będzie remis, zadecyduję, która postać lub stworzenie zajmie pierwsze miejsce."
               ]
             }
@@ -1648,7 +1648,7 @@
               "name": "Działania postaci",
               "id": "014",
               "entries": [
-                "Działania postaci niosą ze sobą potencjał sukcesu lub porażki. Czy potrafisz trafić potwora swoją bronią? Czy potrafisz utrzymać równowagę na wąskiej półce podczas wspinaczki na górę? Czy uda ci się przekonać smoka, żeby cię nie zjadł? Odpowiedź na te pytania znajdziesz podczas gry, tworząc {@variantrule D20 Test|XPHB}!"
+                "Działania postaci niosą ze sobą potencjał sukcesu lub porażki. Czy potrafisz trafić potwora swoją bronią? Czy potrafisz utrzymać równowagę na wąskiej półce podczas wspinaczki na górę? Czy uda ci się przekonać smoka, żeby cię nie zjadł? Odpowiedź na te pytania znajdziesz podczas gry, tworząc {@variantrule D20 Test|XPHB|test k20}!"
               ]
             },
             {
@@ -1665,7 +1665,7 @@
               "name": "Klasa pancerza i punkty wytrzymałości",
               "id": "016",
               "entries": [
-                "Każda postać ma {@variantrule Armor Class|XPHB} (zwany także KP) i {@variantrule Hit Points|XPHB} (zwany także PW). Klasa Pancerza postaci opiera się na jej szybkości, pancerzu i innych czynnikach i opisuje, jak trudno jest trafić ją rzutem ataku. Im wyższe KP, tym trudniej je trafić. Punkty Wytrzymałości określają, ile obrażeń może przyjąć postać. Kiedy twoja postać otrzymuje obrażenia, odejmujesz je od jej punktów wytrzymałości. Jeśli Punkty Wytrzymałości postaci osiągną 0, postać traci przytomność. W dalszej części gry dowiesz się, jak odzyskać punkty wytrzymałości."
+                "Każda postać ma {@variantrule Armor Class|XPHB|Klasę Pancerza} (zwany także KP) i {@variantrule Hit Points|XPHB} (zwany także PW). Klasa Pancerza postaci opiera się na jej szybkości, pancerzu i innych czynnikach i opisuje, jak trudno jest trafić ją rzutem ataku. Im wyższe KP, tym trudniej je trafić. Punkty Wytrzymałości określają, ile obrażeń może przyjąć postać. Kiedy twoja postać otrzymuje obrażenia, odejmujesz je od jej punktów wytrzymałości. Jeśli Punkty Wytrzymałości postaci osiągną 0, postać traci przytomność. W dalszej części gry dowiesz się, jak odzyskać punkty wytrzymałości."
               ]
             },
             {
@@ -1673,7 +1673,7 @@
               "name": "Umiejętności",
               "id": "017",
               "entries": [
-                "Każda postać może korzystać z umiejętności wymienionych na jej karcie postaci. Liczba znajdująca się po umiejętności pokazuje, co gracz dodaje do umiejętności {@dice d20} rzut. Im wyższa liczba, tym lepsza postać w danej umiejętności. Jeśli postać chce użyć umiejętności, której nie ma na jej karcie postaci, gracz rzuca 20-ścienną kością, dodając modyfikator wyniku zdolności, jeśli MG powie jej, że zdolność ma zastosowanie."
+                "Każda postać może korzystać z umiejętności wymienionych na jej karcie postaci. Liczba znajdująca się po umiejętności pokazuje, co gracz dodaje do umiejętności {@dice d20} rzut. Im wyższa liczba, tym lepsza postać w danej umiejętności. Jeśli postać chce użyć umiejętności, której nie ma na jej karcie postaci, gracz rzuca 20-ścienną kością, dodając modyfikator cechy, jeśli MG powie jej, że zdolność ma zastosowanie."
               ]
             },
             {
@@ -1706,18 +1706,18 @@
     },
     "0:010": {
       "type": "entries",
-      "name": "Gatunek, tło i klasa",
+      "name": "Gatunek, Pochodzenie i Klasa",
       "id": "010",
       "entries": [
-        "Każda postać w D&D ma {@book Species|XPHB|4|Opisy gatunków}, {@book Background|XPHB|4|Opisy Podłoży} i {@book Class|XPHB|3}, które pomagają określić, kim jest dana postać i co robi najlepiej. Inne informacje na karcie postaci opierają się na tych trzech elementach."
+        "Każda postać w D&D ma {@book Species|XPHB|4|Opisy Gatunków}, {@book Background|XPHB|4|Opisy Pochodzeń} i {@book Class|XPHB|3}, które pomagają określić, kim jest dana postać i co robi najlepiej. Inne informacje na karcie postaci opierają się na tych trzech elementach."
       ]
     },
     "0:011": {
       "type": "entries",
-      "name": "Zdolności i wyniki umiejętności",
+      "name": "Zdolności i wartości cech",
       "id": "011",
       "entries": [
-        "Wszystkie stworzenia (łącznie z twoimi postaciami) mają sześć zdolności: Siłę, Zręczność, Kondycję, Inteligencję, Mądrość i Charyzmę. Każdy wynik zdolności reguluje określoną cechę. Siła to siła fizyczna; Zręczność to zwinność, refleks i równowaga; Kondycja to zdrowie i wytrzymałość; Inteligencja to rozumowanie i pamięć; Mądrość to spostrzegawczość i hart ducha, a Charyzma to pewność siebie, opanowanie i urok.",
+        "Wszystkie stworzenia (łącznie z twoimi postaciami) mają sześć zdolności: Siłę, Zręczność, Kondycję, Inteligencję, Mądrość i Charyzmę. Każda wartość cechy określa daną cechę. Siła to siła fizyczna; Zręczność to zwinność, refleks i równowaga; Kondycja to zdrowie i wytrzymałość; Inteligencja to rozumowanie i pamięć; Mądrość to spostrzegawczość i hart ducha, a Charyzma to pewność siebie, opanowanie i urok.",
         "Każda umiejętność ma wynik od 1 do 20, chociaż twoje postacie będą miały wyniki od 8 (słabsze niż średnia ludzka) do 16 lub więcej (silne zdolności). Obok każdego z tych wyników znajduje się modyfikator cechy. Za każdym razem, gdy robisz {@variantrule D20 Test|XPHB} (a {@dice d20} rzut, aby określić sukces lub porażkę) z określoną zdolnością, zmodyfikujesz rzut o liczbę tam występującą."
       ]
     },
@@ -1726,7 +1726,7 @@
       "name": "Inicjatywa",
       "id": "012",
       "entries": [
-        "Każda postać ma {@variantrule Initiative|XPHB} modyfikator. Kiedy dotrzemy do punktu przygody, w którym będziemy musieli na zmianę - szczególnie podczas walki - powiem ci, żebyś \"rzucił Inicjatywę\". Kiedy to się stanie, rzuć {@dice d20} i dodaj modyfikator Inicjatywy swojej postaci.",
+        "Każda postać ma {@variantrule Initiative|XPHB|inicjatywę} modyfikator. Kiedy dotrzemy do punktu przygody, w którym będziemy musieli na zmianę - szczególnie podczas walki - powiem ci, żebyś \"rzucił Inicjatywę\". Kiedy to się stanie, rzuć {@dice d20} i dodaj modyfikator Inicjatywy swojej postaci.",
         "Gdy już zdobędziemy Inicjatywę wszystkich, uporządkuję je w odpowiedniej kolejności, zaczynając od postaci z najwyższym wynikiem na Inicjatywę. Od tego momentu będziesz działać w kolejności malejącej. Gdy wszyscy wykonają swoje czynności, runda się kończy. Kolejność Inicjatywy pozostaje taka sama z rundy na rundę przez całą walkę. Jeśli będzie remis, zadecyduję, która postać lub stworzenie zajmie pierwsze miejsce."
       ]
     },
@@ -1735,7 +1735,7 @@
       "name": "Działania postaci",
       "id": "014",
       "entries": [
-        "Działania postaci niosą ze sobą potencjał sukcesu lub porażki. Czy potrafisz trafić potwora swoją bronią? Czy potrafisz utrzymać równowagę na wąskiej półce podczas wspinaczki na górę? Czy uda ci się przekonać smoka, żeby cię nie zjadł? Odpowiedź na te pytania znajdziesz podczas gry, tworząc {@variantrule D20 Test|XPHB}!"
+        "Działania postaci niosą ze sobą potencjał sukcesu lub porażki. Czy potrafisz trafić potwora swoją bronią? Czy potrafisz utrzymać równowagę na wąskiej półce podczas wspinaczki na górę? Czy uda ci się przekonać smoka, żeby cię nie zjadł? Odpowiedź na te pytania znajdziesz podczas gry, tworząc {@variantrule D20 Test|XPHB|test k20}!"
       ]
     },
     "0:015": {
@@ -1752,7 +1752,7 @@
       "name": "Klasa pancerza i punkty wytrzymałości",
       "id": "016",
       "entries": [
-        "Każda postać ma {@variantrule Armor Class|XPHB} (zwany także KP) i {@variantrule Hit Points|XPHB} (zwany także PW). Klasa Pancerza postaci opiera się na jej szybkości, pancerzu i innych czynnikach i opisuje, jak trudno jest trafić ją rzutem ataku. Im wyższe KP, tym trudniej je trafić. Punkty Wytrzymałości określają, ile obrażeń może przyjąć postać. Kiedy twoja postać otrzymuje obrażenia, odejmujesz je od jej punktów wytrzymałości. Jeśli Punkty Wytrzymałości postaci osiągną 0, postać traci przytomność. W dalszej części gry dowiesz się, jak odzyskać punkty wytrzymałości."
+        "Każda postać ma {@variantrule Armor Class|XPHB|Klasę Pancerza} (zwany także KP) i {@variantrule Hit Points|XPHB} (zwany także PW). Klasa Pancerza postaci opiera się na jej szybkości, pancerzu i innych czynnikach i opisuje, jak trudno jest trafić ją rzutem ataku. Im wyższe KP, tym trudniej je trafić. Punkty Wytrzymałości określają, ile obrażeń może przyjąć postać. Kiedy twoja postać otrzymuje obrażenia, odejmujesz je od jej punktów wytrzymałości. Jeśli Punkty Wytrzymałości postaci osiągną 0, postać traci przytomność. W dalszej części gry dowiesz się, jak odzyskać punkty wytrzymałości."
       ]
     },
     "0:017": {
@@ -1760,7 +1760,7 @@
       "name": "Umiejętności",
       "id": "017",
       "entries": [
-        "Każda postać może korzystać z umiejętności wymienionych na jej karcie postaci. Liczba znajdująca się po umiejętności pokazuje, co gracz dodaje do umiejętności {@dice d20} rzut. Im wyższa liczba, tym lepsza postać w danej umiejętności. Jeśli postać chce użyć umiejętności, której nie ma na jej karcie postaci, gracz rzuca 20-ścienną kością, dodając modyfikator wyniku zdolności, jeśli MG powie jej, że zdolność ma zastosowanie."
+        "Każda postać może korzystać z umiejętności wymienionych na jej karcie postaci. Liczba znajdująca się po umiejętności pokazuje, co gracz dodaje do umiejętności {@dice d20} rzut. Im wyższa liczba, tym lepsza postać w danej umiejętności. Jeśli postać chce użyć umiejętności, której nie ma na jej karcie postaci, gracz rzuca 20-ścienną kością, dodając modyfikator cechy, jeśli MG powie jej, że zdolność ma zastosowanie."
       ]
     },
     "0:018": {
@@ -1781,7 +1781,7 @@
     },
     "0:01a": {
       "type": "section",
-      "name": "Wskazówki dla Mistrzów Lochów",
+      "name": "Wskazówki dla Mistrzów Gry",
       "id": "01a",
       "entries": [
         "Oto kilka ogólnych wskazówek dla nowych Mistrzów Gry.",
@@ -2280,13 +2280,13 @@
                 },
                 {
                   "type": "item",
-                  "name": "Szkoda",
+                  "name": "Obrażenia",
                   "entry": "Kiedy rzut ataku trafi, zadaje obrażenia. Rzut na obrażenia pojawia się po ataku na karcie postaci. Jeśli Wielki Topór to zrobi \"{@dice 1d12 + 3} Cięcie\", gracz rzuca jedną 12-ścienną kością ({@dice d12}) i dodaj 3 do rzutu kostką. MG odejmuje sumę od Punktów Wytrzymałości stworzenia."
                 },
                 {
                   "type": "item",
                   "name": "Punkty wytrzymałości",
-                  "entry": "Każde stworzenie w D&D ma ich pewną liczbę {@variantrule Hit Points|XPHB}. Liczba ta odzwierciedla obrażenia, jakie może przyjąć istota, zanim straci przytomność lub zostanie pokonana. Kiedy postać lub stworzenie zostaje ranne w wyniku ataku, pułapki lub zagrożenia w grze, ilość zadanych obrażeń jest odejmowana od Punktów Wytrzymałości tej postaci lub stworzenia."
+                  "entry": "Każde stworzenie w D&D ma ich pewną liczbę {@variantrule Hit Points|XPHB|punktów wytrzymałości}. Liczba ta odzwierciedla obrażenia, jakie może przyjąć istota, zanim straci przytomność lub zostanie pokonana. Kiedy postać lub stworzenie zostaje ranne w wyniku ataku, pułapki lub zagrożenia w grze, ilość zadanych obrażeń jest odejmowana od Punktów Wytrzymałości tej postaci lub stworzenia."
                 }
               ]
             },
@@ -2318,7 +2318,7 @@
           "id": "02c",
           "entries": [
             "Wczoraj widziałeś zadanie umieszczone na tablicy zadań w Twierdzy na Pograniczach. Zadanie zostało wysłane przez Quintannę Zorn, poszukiwaczkę przygód z dziwną prośbą. W punkcie zadań proszono kogoś o udanie się do Jaskini Koboldów, jednej z tajemniczych i niebezpiecznych Jaskiń Chaosu, i odzyskanie cennej pamiątki, którą Zorn upuścił, gdy była tam siedem dni temu.",
-            "Ona i jej grupa pokonały tam grupę koboldów i splądrowały ich dobytek. Znaleźli także małego smoka trzymanego przez koboldy, którego zabrali na pustynię, aby bezpiecznie wypuścić. Zorn wróci za kilka dni, więc w międzyczasie wysłała zadanie dla kogoś, kto odzyska ten sztylet.",
+            "Ona i jej grupa pokonały tam grupę koboldów i splądrowały ich dobytek. Znaleźli także małego smoka trzymanego przez koboldy, którego zabrali na dzicz, aby bezpiecznie wypuścić. Zorn wróci za kilka dni, więc w międzyczasie wysłała zadanie dla kogoś, kto odzyska ten sztylet.",
             "Jak wynika z opisu zadania, sztylet jest pamiątką rodziny Zornów. Nie jest to ani magiczne, ani nawet bardzo cenne, ale dla Quintanny ma wartość sentymentalną. To prosty stalowy sztylet z opalem osadzonym w głowicy. W poście obiecywano nagrodę w wysokości 100 sztuk złota dla osoby lub grupy, która przyniesie sztylet Zornowi w Gospodzie Podróżnika, gdy ta wróci z podróży.",
             "Teraz stoisz przed Jaskinią Koboldów, gotowy odzyskać sztylet i otrzymać nagrodę."
           ]
@@ -2338,7 +2338,7 @@
     },
     "0:02e": {
       "type": "section",
-      "name": "Funkcje legowiska Kobolda",
+      "name": "Cechy legowiska Kobolda",
       "id": "02e",
       "entries": [
         {
@@ -2350,7 +2350,7 @@
                 "type": "internal",
                 "path": "adventure/BQDD/001-map-00-001.kobold-cave.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "title": "Mapa: Jaskinia Koboldów",
               "credit": "Marc Moureau",
               "width": 4096,
@@ -2724,7 +2724,7 @@
                 "type": "internal",
                 "path": "adventure/BQDD/002-map-00-001.kobold-cave-player.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "title": "Wersja odtwarzacza",
               "width": 4096,
               "height": 3022,
@@ -2748,7 +2748,7 @@
           "items": [
             "{@b Sufity}. Sufity jaskini mają wysokość 10 stóp.",
             "{@b Środowisko}. Jaskinia ma szorstkie kamienne ściany i gruntową podłogę. Podłoga jest zaśmiecona obgryzionymi kośćmi zwierząt i śmieciami pozostawionymi przez koboldy.",
-            "{@b Oświetlenie}. Jaskinia jest nieoświetlona, a jej mieszkańcy polegają na {@sense Darkvision|XPHB} lub innych środkach widzenia. W opisach obszarów zakłada się, że postacie posiadają źródło światła lub inny sposób widzenia w {@variantrule Darkness|XPHB}."
+            "{@b Oświetlenie}. Jaskinia jest nieoświetlona, a jej mieszkańcy polegają na {@sense Darkvision|XPHB|widzenie w ciemności} lub innych środkach widzenia. W opisach obszarów zakłada się, że postacie posiadają źródło światła lub inny sposób widzenia w {@variantrule Darkness|XPHB|ciemności}."
           ],
           "style": "list-hang-notitle"
         },
@@ -2776,7 +2776,7 @@
               "type": "insetReadaloud",
               "id": "031",
               "entries": [
-                "Do jaskini prowadzi dwudziestometrowy tunel. W połowie tunelu znajduje się dół szeroki na trzy metry i głęboki na trzy metry, przez co droga do przodu jest niebezpieczna. Za jamą jaskinia jest ciemna i cicha, a podłoga lśni od wilgoci."
+                "Do jaskini prowadzi dwudziestostopowy tunel. W połowie tunelu znajduje się dół szeroki na dziesięć stóp i głęboki na dziesięć stóp, przez co droga do przodu jest niebezpieczna. Za jamą jaskinia jest ciemna i cicha, a podłoga lśni od wilgoci."
               ]
             },
             "Bohaterowie mogą zbadać wejście do tej jaskini, aby dowiedzieć się więcej o tym, kto tu przeszedł i co może ich czekać w środku.",
@@ -2801,7 +2801,7 @@
               "name": "Szukaj a nauka",
               "id": "033",
               "entries": [
-                "Są to dwa podobne, ale różne działania {@action Search|XPHB} i {@action Study|XPHB}. Szukanie to test umiejętności Mądrości, z którego zazwyczaj korzysta się {@skill Perception|XPHB} coś zauważyć lub {@skill Survival|XPHB} zauważyć ślady. Badanie to test cechy Inteligencji, który wykorzystuje takie umiejętności jak {@skill Investigation|XPHB} interpretować ślady, które już zostały zaobserwowane.",
+                "Są to dwa podobne, ale różne działania {@action Search|XPHB} i {@action Study|XPHB}. Szukanie to test cechy Mądrości, z którego zazwyczaj korzysta się {@skill Perception|XPHB} coś zauważyć lub {@skill Survival|XPHB} zauważyć ślady. Badanie to test cechy Inteligencji, który wykorzystuje takie umiejętności jak {@skill Investigation|XPHB} interpretować ślady, które już zostały zaobserwowane.",
                 "W tym przypadku postacie mogą skorzystać z akcji Przeszukiwania, aby rozejrzeć się po okolicy i zauważyć rzeczy, które mogły przeoczyć za pierwszym razem. Rozwiązuje się je za pomocą testu k20 w \"Przeszukiwaniu terenu\". Postacie wykorzystają akcję badania, jak pokazano w \"Badanie wejścia do jaskini\", aby zdać sobie sprawę, że wilgoć wewnątrz jaskini to tak naprawdę tłuszcz, który może spowodować poślizg postaci, jeśli przeskoczy przez dół."
               ]
             },
@@ -2811,7 +2811,7 @@
               "id": "034",
               "entries": [
                 "Postać z Siłą 10 lub wyższą może przeskoczyć przepaść, jeśli wystartuje z biegu na odległość co najmniej 10 stóp. Jeśli jednak to zrobią, wylądują na tłustym obszarze (pułapka zastawiona przez nowego pana tych jaskiń) i muszą odnieść {@dc 10} Rzuć lub poślizgnij się na smarze i wsuń się w ścianę na północ od dołu, zabierając 3 ({@dice 1d6}) Zadawanie obrażeń obuchowych i posiadanie {@condition Prone|XPHB} stanie, dopóki nie wstaną.",
-                "Jeśli postać spróbuje przejść przez dół, schodząc do dołu lub wzdłuż ścian tunelu, może to zrobić bez konieczności wykonywania {@variantrule D20 Test|XPHB} jeśli poruszają się z połową prędkości i nie ślizgają się w smarze.",
+                "Jeśli postać spróbuje przejść przez dół, schodząc do dołu lub wzdłuż ścian tunelu, może to zrobić bez konieczności wykonywania {@variantrule D20 Test|XPHB|testu k20} jeśli poruszają się z połową prędkości i nie ślizgają się w smarze.",
                 {
                   "type": "inset",
                   "name": "Skoki",
@@ -2860,10 +2860,10 @@
                     "Ługa, A {@creature Bugbear Warrior|XMM}, chowa się w cieniu zakamarka. Wychodzi na korytarz i atakuje, gdy pierwsza postać wejdzie na tłusty obszar. Jeśli postać(y), która jako pierwsza przekroczyła pit, ma {@variantrule Passive Perception|XPHB} 16 lub więcej, nie są {@status Surprised|XPHB}. W przeciwnym razie są zaskoczeni. Rzuć inicjatywę!",
                     {
                       "type": "inset",
-                      "name": "Niespodzianka",
+                      "name": "Zaskoczenie",
                       "id": "03a",
                       "entries": [
-                        "Jeśli postać(y) przechodzące przez dół nie zauważą ukrywającego się straszaka, na początku walki zostają zaskoczone i zaskoczone. Oznacza to, że mają {@variantrule Disadvantage|XPHB} na ich rzut na {@variantrule Initiative|XPHB}: rzucają {@dice d20} dwukrotnie i należy użyć niższego wyniku."
+                        "Jeśli postać(y) przechodzące przez dół nie zauważą ukrywającego się straszaka, na początku walki zostają zaskoczone i zaskoczone. Oznacza to, że mają {@variantrule Disadvantage|XPHB|utrudnienie} na ich rzut na {@variantrule Initiative|XPHB|inicjatywę}: rzucają {@dice d20} dwukrotnie i należy użyć niższego wyniku."
                       ]
                     },
                     {
@@ -2889,7 +2889,7 @@
                             {
                               "type": "item",
                               "name": "Zmieniać się",
-                              "entry": "W każdej swojej turze postacie i Lugga mogą poruszyć się na odległość równą im {@variantrule Speed|XPHB}. Przed, po lub w trakcie ruchu postacie lub Lugga mogą wykorzystać swoją akcję, aby wykonać {@action Attack|XPHB} akcję, wykonaj inną akcję lub ponownie zwiększ swoją Szybkość (tzw {@action Dash|XPHB} działanie.)"
+                              "entry": "W każdej swojej turze postacie i Lugga mogą poruszyć się na odległość równą im {@variantrule Speed|XPHB|szybkości}. Przed, po lub w trakcie ruchu postacie lub Lugga mogą wykorzystać swoją akcję, aby wykonać {@action Attack|XPHB} akcję, wykonaj inną akcję lub ponownie zwiększ swoją Szybkość (tzw {@action Dash|XPHB} działanie.)"
                             }
                           ]
                         }
@@ -2908,7 +2908,7 @@
                 {
                   "type": "list",
                   "items": [
-                    "{@b Walka z Luggą}. Lugga jest {@variantrule Hostile [Attitude]|XPHB|Wrogi} i atakuje. Kontynuuje atak, dopóki nie zostanie pokonana, jest {@status Bloodied|XPHB} lub postać wykonuje akcję {@action Influence|XPHB} i kończy się sukcesem w teście Charyzmy ({@skill Persuasion|XPHB} lub {@skill Intimidation|XPHB}) {@dc 10}. W tym momencie kontynuuj korzystanie z \"Rozmowy z Luggą\".",
+                    "{@b Walka z Luggą}. Lugga jest {@variantrule Hostile [Attitude]|XPHB|Wrogi} i atakuje. Kontynuuje atak, dopóki nie zostanie pokonana, jest {@status Bloodied|XPHB} lub postać wykonuje akcję {@action Influence|XPHB} i zda test Charyzmy ({@skill Persuasion|XPHB} lub {@skill Intimidation|XPHB}) {@dc 10}. W tym momencie kontynuuj korzystanie z \"Rozmowy z Luggą\".",
                     "{@b Rozmowa z Luggą}. Lugga poddaje się, jeśli jest zakrwawiona. Alternatywnie może przestać atakować, jeśli postać pomyślnie przejdzie test Perswazji lub Zastraszenia i uczyni ją {@variantrule Indifferent [Attitude]|XPHB|Obojętny}."
                   ],
                   "style": "list-hang-notitle"
@@ -3125,7 +3125,7 @@
                             {
                               "type": "item",
                               "name": "Korzystanie z akcji Pomoc",
-                              "entry": "Postacie, które nie wykonują aktywnie testów cechy, mogą skorzystać z {@action Help|XPHB} w swojej turze, aby pomóc tym, którzy próbują zakończyć eksperyment lub uwolnić gnoma. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Ta postać ma {@variantrule Advantage|XPHB} podczas testu cechy lub rzutu ataku."
+                              "entry": "Postacie, które nie wykonują aktywnie testów cechy, mogą skorzystać z {@action Help|XPHB} w swojej turze, aby pomóc tym, którzy próbują zakończyć eksperyment lub uwolnić gnoma. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Ta postać ma {@variantrule Advantage|XPHB|przewagę} podczas testu cechy lub rzutu ataku."
                             }
                           ]
                         }
@@ -3136,7 +3136,7 @@
                       "name": "Niszczące przedmioty",
                       "id": "053",
                       "entries": [
-                        "Stworzenie lub przedmiot, który ma {@variantrule damage threshold|XPHB} ma niewrażliwość na wszystkie obrażenia, chyba że otrzyma ilość obrażeń od pojedynczego ataku lub efektu równą lub większą niż jego próg obrażeń - w takim przypadku otrzymuje całe obrażenia. Wszelkie uszkodzenia, które nie spełniają lub przekraczają próg obrażeń, są powierzchowne i nie zmniejszają się {@variantrule Hit Points|XPHB}. W tym przypadku łańcuch nie otrzymuje żadnych obrażeń, chyba że zostanie mu zadanych co najmniej 5 obrażeń dowolnego typu. W tym momencie otrzymuje pełne obrażenia, a te Punkty Wytrzymałości są odejmowane od całkowitej liczby Punktów Wytrzymałości łańcucha."
+                        "Stworzenie lub przedmiot, który ma {@variantrule damage threshold|XPHB} ma niewrażliwość na wszystkie obrażenia, chyba że otrzyma ilość obrażeń od pojedynczego ataku lub efektu równą lub większą niż jego próg obrażeń - w takim przypadku otrzymuje całe obrażenia. Wszelkie obrażenia, które nie spełniają lub przekraczają próg obrażeń, są powierzchowne i nie zmniejszają się {@variantrule Hit Points|XPHB}. W tym przypadku łańcuch nie otrzymuje żadnych obrażeń, chyba że zostanie mu zadanych co najmniej 5 obrażeń dowolnego typu. W tym momencie otrzymuje pełne obrażenia, a te Punkty Wytrzymałości są odejmowane od całkowitej liczby Punktów Wytrzymałości łańcucha."
                       ]
                     }
                   ]
@@ -3157,7 +3157,7 @@
           "type": "insetReadaloud",
           "id": "031",
           "entries": [
-            "Do jaskini prowadzi dwudziestometrowy tunel. W połowie tunelu znajduje się dół szeroki na trzy metry i głęboki na trzy metry, przez co droga do przodu jest niebezpieczna. Za jamą jaskinia jest ciemna i cicha, a podłoga lśni od wilgoci."
+            "Do jaskini prowadzi dwudziestostopowy tunel. W połowie tunelu znajduje się dół szeroki na dziesięć stóp i głęboki na dziesięć stóp, przez co droga do przodu jest niebezpieczna. Za jamą jaskinia jest ciemna i cicha, a podłoga lśni od wilgoci."
           ]
         },
         "Bohaterowie mogą zbadać wejście do tej jaskini, aby dowiedzieć się więcej o tym, kto tu przeszedł i co może ich czekać w środku.",
@@ -3182,7 +3182,7 @@
           "name": "Szukaj a nauka",
           "id": "033",
           "entries": [
-            "Są to dwa podobne, ale różne działania {@action Search|XPHB} i {@action Study|XPHB}. Szukanie to test umiejętności Mądrości, z którego zazwyczaj korzysta się {@skill Perception|XPHB} coś zauważyć lub {@skill Survival|XPHB} zauważyć ślady. Badanie to test cechy Inteligencji, który wykorzystuje takie umiejętności jak {@skill Investigation|XPHB} interpretować ślady, które już zostały zaobserwowane.",
+            "Są to dwa podobne, ale różne działania {@action Search|XPHB} i {@action Study|XPHB}. Szukanie to test cechy Mądrości, z którego zazwyczaj korzysta się {@skill Perception|XPHB} coś zauważyć lub {@skill Survival|XPHB} zauważyć ślady. Badanie to test cechy Inteligencji, który wykorzystuje takie umiejętności jak {@skill Investigation|XPHB} interpretować ślady, które już zostały zaobserwowane.",
             "W tym przypadku postacie mogą skorzystać z akcji Przeszukiwania, aby rozejrzeć się po okolicy i zauważyć rzeczy, które mogły przeoczyć za pierwszym razem. Rozwiązuje się je za pomocą testu k20 w \"Przeszukiwaniu terenu\". Postacie wykorzystają akcję badania, jak pokazano w \"Badanie wejścia do jaskini\", aby zdać sobie sprawę, że wilgoć wewnątrz jaskini to tak naprawdę tłuszcz, który może spowodować poślizg postaci, jeśli przeskoczy przez dół."
           ]
         },
@@ -3192,7 +3192,7 @@
           "id": "034",
           "entries": [
             "Postać z Siłą 10 lub wyższą może przeskoczyć przepaść, jeśli wystartuje z biegu na odległość co najmniej 10 stóp. Jeśli jednak to zrobią, wylądują na tłustym obszarze (pułapka zastawiona przez nowego pana tych jaskiń) i muszą odnieść {@dc 10} Rzuć lub poślizgnij się na smarze i wsuń się w ścianę na północ od dołu, zabierając 3 ({@dice 1d6}) Zadawanie obrażeń obuchowych i posiadanie {@condition Prone|XPHB} stanie, dopóki nie wstaną.",
-            "Jeśli postać spróbuje przejść przez dół, schodząc do dołu lub wzdłuż ścian tunelu, może to zrobić bez konieczności wykonywania {@variantrule D20 Test|XPHB} jeśli poruszają się z połową prędkości i nie ślizgają się w smarze.",
+            "Jeśli postać spróbuje przejść przez dół, schodząc do dołu lub wzdłuż ścian tunelu, może to zrobić bez konieczności wykonywania {@variantrule D20 Test|XPHB|testu k20} jeśli poruszają się z połową prędkości i nie ślizgają się w smarze.",
             {
               "type": "inset",
               "name": "Skoki",
@@ -3211,7 +3211,7 @@
       "id": "034",
       "entries": [
         "Postać z Siłą 10 lub wyższą może przeskoczyć przepaść, jeśli wystartuje z biegu na odległość co najmniej 10 stóp. Jeśli jednak to zrobią, wylądują na tłustym obszarze (pułapka zastawiona przez nowego pana tych jaskiń) i muszą odnieść {@dc 10} Rzuć lub poślizgnij się na smarze i wsuń się w ścianę na północ od dołu, zabierając 3 ({@dice 1d6}) Zadawanie obrażeń obuchowych i posiadanie {@condition Prone|XPHB} stanie, dopóki nie wstaną.",
-        "Jeśli postać spróbuje przejść przez dół, schodząc do dołu lub wzdłuż ścian tunelu, może to zrobić bez konieczności wykonywania {@variantrule D20 Test|XPHB} jeśli poruszają się z połową prędkości i nie ślizgają się w smarze.",
+        "Jeśli postać spróbuje przejść przez dół, schodząc do dołu lub wzdłuż ścian tunelu, może to zrobić bez konieczności wykonywania {@variantrule D20 Test|XPHB|testu k20} jeśli poruszają się z połową prędkości i nie ślizgają się w smarze.",
         {
           "type": "inset",
           "name": "Skoki",
@@ -3258,10 +3258,10 @@
                 "Ługa, A {@creature Bugbear Warrior|XMM}, chowa się w cieniu zakamarka. Wychodzi na korytarz i atakuje, gdy pierwsza postać wejdzie na tłusty obszar. Jeśli postać(y), która jako pierwsza przekroczyła pit, ma {@variantrule Passive Perception|XPHB} 16 lub więcej, nie są {@status Surprised|XPHB}. W przeciwnym razie są zaskoczeni. Rzuć inicjatywę!",
                 {
                   "type": "inset",
-                  "name": "Niespodzianka",
+                  "name": "Zaskoczenie",
                   "id": "03a",
                   "entries": [
-                    "Jeśli postać(y) przechodzące przez dół nie zauważą ukrywającego się straszaka, na początku walki zostają zaskoczone i zaskoczone. Oznacza to, że mają {@variantrule Disadvantage|XPHB} na ich rzut na {@variantrule Initiative|XPHB}: rzucają {@dice d20} dwukrotnie i należy użyć niższego wyniku."
+                    "Jeśli postać(y) przechodzące przez dół nie zauważą ukrywającego się straszaka, na początku walki zostają zaskoczone i zaskoczone. Oznacza to, że mają {@variantrule Disadvantage|XPHB|utrudnienie} na ich rzut na {@variantrule Initiative|XPHB|inicjatywę}: rzucają {@dice d20} dwukrotnie i należy użyć niższego wyniku."
                   ]
                 },
                 {
@@ -3287,7 +3287,7 @@
                         {
                           "type": "item",
                           "name": "Zmieniać się",
-                          "entry": "W każdej swojej turze postacie i Lugga mogą poruszyć się na odległość równą im {@variantrule Speed|XPHB}. Przed, po lub w trakcie ruchu postacie lub Lugga mogą wykorzystać swoją akcję, aby wykonać {@action Attack|XPHB} akcję, wykonaj inną akcję lub ponownie zwiększ swoją Szybkość (tzw {@action Dash|XPHB} działanie.)"
+                          "entry": "W każdej swojej turze postacie i Lugga mogą poruszyć się na odległość równą im {@variantrule Speed|XPHB|szybkości}. Przed, po lub w trakcie ruchu postacie lub Lugga mogą wykorzystać swoją akcję, aby wykonać {@action Attack|XPHB} akcję, wykonaj inną akcję lub ponownie zwiększ swoją Szybkość (tzw {@action Dash|XPHB} działanie.)"
                         }
                       ]
                     }
@@ -3306,7 +3306,7 @@
             {
               "type": "list",
               "items": [
-                "{@b Walka z Luggą}. Lugga jest {@variantrule Hostile [Attitude]|XPHB|Wrogi} i atakuje. Kontynuuje atak, dopóki nie zostanie pokonana, jest {@status Bloodied|XPHB} lub postać wykonuje akcję {@action Influence|XPHB} i kończy się sukcesem w teście Charyzmy ({@skill Persuasion|XPHB} lub {@skill Intimidation|XPHB}) {@dc 10}. W tym momencie kontynuuj korzystanie z \"Rozmowy z Luggą\".",
+                "{@b Walka z Luggą}. Lugga jest {@variantrule Hostile [Attitude]|XPHB|Wrogi} i atakuje. Kontynuuje atak, dopóki nie zostanie pokonana, jest {@status Bloodied|XPHB} lub postać wykonuje akcję {@action Influence|XPHB} i zda test Charyzmy ({@skill Persuasion|XPHB} lub {@skill Intimidation|XPHB}) {@dc 10}. W tym momencie kontynuuj korzystanie z \"Rozmowy z Luggą\".",
                 "{@b Rozmowa z Luggą}. Lugga poddaje się, jeśli jest zakrwawiona. Alternatywnie może przestać atakować, jeśli postać pomyślnie przejdzie test Perswazji lub Zastraszenia i uczyni ją {@variantrule Indifferent [Attitude]|XPHB|Obojętny}."
               ],
               "style": "list-hang-notitle"
@@ -3347,10 +3347,10 @@
             "Ługa, A {@creature Bugbear Warrior|XMM}, chowa się w cieniu zakamarka. Wychodzi na korytarz i atakuje, gdy pierwsza postać wejdzie na tłusty obszar. Jeśli postać(y), która jako pierwsza przekroczyła pit, ma {@variantrule Passive Perception|XPHB} 16 lub więcej, nie są {@status Surprised|XPHB}. W przeciwnym razie są zaskoczeni. Rzuć inicjatywę!",
             {
               "type": "inset",
-              "name": "Niespodzianka",
+              "name": "Zaskoczenie",
               "id": "03a",
               "entries": [
-                "Jeśli postać(y) przechodzące przez dół nie zauważą ukrywającego się straszaka, na początku walki zostają zaskoczone i zaskoczone. Oznacza to, że mają {@variantrule Disadvantage|XPHB} na ich rzut na {@variantrule Initiative|XPHB}: rzucają {@dice d20} dwukrotnie i należy użyć niższego wyniku."
+                "Jeśli postać(y) przechodzące przez dół nie zauważą ukrywającego się straszaka, na początku walki zostają zaskoczone i zaskoczone. Oznacza to, że mają {@variantrule Disadvantage|XPHB|utrudnienie} na ich rzut na {@variantrule Initiative|XPHB|inicjatywę}: rzucają {@dice d20} dwukrotnie i należy użyć niższego wyniku."
               ]
             },
             {
@@ -3376,7 +3376,7 @@
                     {
                       "type": "item",
                       "name": "Zmieniać się",
-                      "entry": "W każdej swojej turze postacie i Lugga mogą poruszyć się na odległość równą im {@variantrule Speed|XPHB}. Przed, po lub w trakcie ruchu postacie lub Lugga mogą wykorzystać swoją akcję, aby wykonać {@action Attack|XPHB} akcję, wykonaj inną akcję lub ponownie zwiększ swoją Szybkość (tzw {@action Dash|XPHB} działanie.)"
+                      "entry": "W każdej swojej turze postacie i Lugga mogą poruszyć się na odległość równą im {@variantrule Speed|XPHB|szybkości}. Przed, po lub w trakcie ruchu postacie lub Lugga mogą wykorzystać swoją akcję, aby wykonać {@action Attack|XPHB} akcję, wykonaj inną akcję lub ponownie zwiększ swoją Szybkość (tzw {@action Dash|XPHB} działanie.)"
                     }
                   ]
                 }
@@ -3394,10 +3394,10 @@
         "Ługa, A {@creature Bugbear Warrior|XMM}, chowa się w cieniu zakamarka. Wychodzi na korytarz i atakuje, gdy pierwsza postać wejdzie na tłusty obszar. Jeśli postać(y), która jako pierwsza przekroczyła pit, ma {@variantrule Passive Perception|XPHB} 16 lub więcej, nie są {@status Surprised|XPHB}. W przeciwnym razie są zaskoczeni. Rzuć inicjatywę!",
         {
           "type": "inset",
-          "name": "Niespodzianka",
+          "name": "Zaskoczenie",
           "id": "03a",
           "entries": [
-            "Jeśli postać(y) przechodzące przez dół nie zauważą ukrywającego się straszaka, na początku walki zostają zaskoczone i zaskoczone. Oznacza to, że mają {@variantrule Disadvantage|XPHB} na ich rzut na {@variantrule Initiative|XPHB}: rzucają {@dice d20} dwukrotnie i należy użyć niższego wyniku."
+            "Jeśli postać(y) przechodzące przez dół nie zauważą ukrywającego się straszaka, na początku walki zostają zaskoczone i zaskoczone. Oznacza to, że mają {@variantrule Disadvantage|XPHB|utrudnienie} na ich rzut na {@variantrule Initiative|XPHB|inicjatywę}: rzucają {@dice d20} dwukrotnie i należy użyć niższego wyniku."
           ]
         },
         {
@@ -3423,7 +3423,7 @@
                 {
                   "type": "item",
                   "name": "Zmieniać się",
-                  "entry": "W każdej swojej turze postacie i Lugga mogą poruszyć się na odległość równą im {@variantrule Speed|XPHB}. Przed, po lub w trakcie ruchu postacie lub Lugga mogą wykorzystać swoją akcję, aby wykonać {@action Attack|XPHB} akcję, wykonaj inną akcję lub ponownie zwiększ swoją Szybkość (tzw {@action Dash|XPHB} działanie.)"
+                  "entry": "W każdej swojej turze postacie i Lugga mogą poruszyć się na odległość równą im {@variantrule Speed|XPHB|szybkości}. Przed, po lub w trakcie ruchu postacie lub Lugga mogą wykorzystać swoją akcję, aby wykonać {@action Attack|XPHB} akcję, wykonaj inną akcję lub ponownie zwiększ swoją Szybkość (tzw {@action Dash|XPHB} działanie.)"
                 }
               ]
             }
@@ -3440,7 +3440,7 @@
         {
           "type": "list",
           "items": [
-            "{@b Walka z Luggą}. Lugga jest {@variantrule Hostile [Attitude]|XPHB|Wrogi} i atakuje. Kontynuuje atak, dopóki nie zostanie pokonana, jest {@status Bloodied|XPHB} lub postać wykonuje akcję {@action Influence|XPHB} i kończy się sukcesem w teście Charyzmy ({@skill Persuasion|XPHB} lub {@skill Intimidation|XPHB}) {@dc 10}. W tym momencie kontynuuj korzystanie z \"Rozmowy z Luggą\".",
+            "{@b Walka z Luggą}. Lugga jest {@variantrule Hostile [Attitude]|XPHB|Wrogi} i atakuje. Kontynuuje atak, dopóki nie zostanie pokonana, jest {@status Bloodied|XPHB} lub postać wykonuje akcję {@action Influence|XPHB} i zda test Charyzmy ({@skill Persuasion|XPHB} lub {@skill Intimidation|XPHB}) {@dc 10}. W tym momencie kontynuuj korzystanie z \"Rozmowy z Luggą\".",
             "{@b Rozmowa z Luggą}. Lugga poddaje się, jeśli jest zakrwawiona. Alternatywnie może przestać atakować, jeśli postać pomyślnie przejdzie test Perswazji lub Zastraszenia i uczyni ją {@variantrule Indifferent [Attitude]|XPHB|Obojętny}."
           ],
           "style": "list-hang-notitle"
@@ -3825,7 +3825,7 @@
                         {
                           "type": "item",
                           "name": "Korzystanie z akcji Pomoc",
-                          "entry": "Postacie, które nie wykonują aktywnie testów cechy, mogą skorzystać z {@action Help|XPHB} w swojej turze, aby pomóc tym, którzy próbują zakończyć eksperyment lub uwolnić gnoma. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Ta postać ma {@variantrule Advantage|XPHB} podczas testu cechy lub rzutu ataku."
+                          "entry": "Postacie, które nie wykonują aktywnie testów cechy, mogą skorzystać z {@action Help|XPHB} w swojej turze, aby pomóc tym, którzy próbują zakończyć eksperyment lub uwolnić gnoma. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Ta postać ma {@variantrule Advantage|XPHB|przewagę} podczas testu cechy lub rzutu ataku."
                         }
                       ]
                     }
@@ -3836,7 +3836,7 @@
                   "name": "Niszczące przedmioty",
                   "id": "053",
                   "entries": [
-                    "Stworzenie lub przedmiot, który ma {@variantrule damage threshold|XPHB} ma niewrażliwość na wszystkie obrażenia, chyba że otrzyma ilość obrażeń od pojedynczego ataku lub efektu równą lub większą niż jego próg obrażeń - w takim przypadku otrzymuje całe obrażenia. Wszelkie uszkodzenia, które nie spełniają lub przekraczają próg obrażeń, są powierzchowne i nie zmniejszają się {@variantrule Hit Points|XPHB}. W tym przypadku łańcuch nie otrzymuje żadnych obrażeń, chyba że zostanie mu zadanych co najmniej 5 obrażeń dowolnego typu. W tym momencie otrzymuje pełne obrażenia, a te Punkty Wytrzymałości są odejmowane od całkowitej liczby Punktów Wytrzymałości łańcucha."
+                    "Stworzenie lub przedmiot, który ma {@variantrule damage threshold|XPHB} ma niewrażliwość na wszystkie obrażenia, chyba że otrzyma ilość obrażeń od pojedynczego ataku lub efektu równą lub większą niż jego próg obrażeń - w takim przypadku otrzymuje całe obrażenia. Wszelkie obrażenia, które nie spełniają lub przekraczają próg obrażeń, są powierzchowne i nie zmniejszają się {@variantrule Hit Points|XPHB}. W tym przypadku łańcuch nie otrzymuje żadnych obrażeń, chyba że zostanie mu zadanych co najmniej 5 obrażeń dowolnego typu. W tym momencie otrzymuje pełne obrażenia, a te Punkty Wytrzymałości są odejmowane od całkowitej liczby Punktów Wytrzymałości łańcucha."
                   ]
                 }
               ]
@@ -3885,7 +3885,7 @@
                     {
                       "type": "item",
                       "name": "Korzystanie z akcji Pomoc",
-                      "entry": "Postacie, które nie wykonują aktywnie testów cechy, mogą skorzystać z {@action Help|XPHB} w swojej turze, aby pomóc tym, którzy próbują zakończyć eksperyment lub uwolnić gnoma. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Ta postać ma {@variantrule Advantage|XPHB} podczas testu cechy lub rzutu ataku."
+                      "entry": "Postacie, które nie wykonują aktywnie testów cechy, mogą skorzystać z {@action Help|XPHB} w swojej turze, aby pomóc tym, którzy próbują zakończyć eksperyment lub uwolnić gnoma. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Ta postać ma {@variantrule Advantage|XPHB|przewagę} podczas testu cechy lub rzutu ataku."
                     }
                   ]
                 }
@@ -3896,7 +3896,7 @@
               "name": "Niszczące przedmioty",
               "id": "053",
               "entries": [
-                "Stworzenie lub przedmiot, który ma {@variantrule damage threshold|XPHB} ma niewrażliwość na wszystkie obrażenia, chyba że otrzyma ilość obrażeń od pojedynczego ataku lub efektu równą lub większą niż jego próg obrażeń - w takim przypadku otrzymuje całe obrażenia. Wszelkie uszkodzenia, które nie spełniają lub przekraczają próg obrażeń, są powierzchowne i nie zmniejszają się {@variantrule Hit Points|XPHB}. W tym przypadku łańcuch nie otrzymuje żadnych obrażeń, chyba że zostanie mu zadanych co najmniej 5 obrażeń dowolnego typu. W tym momencie otrzymuje pełne obrażenia, a te Punkty Wytrzymałości są odejmowane od całkowitej liczby Punktów Wytrzymałości łańcucha."
+                "Stworzenie lub przedmiot, który ma {@variantrule damage threshold|XPHB} ma niewrażliwość na wszystkie obrażenia, chyba że otrzyma ilość obrażeń od pojedynczego ataku lub efektu równą lub większą niż jego próg obrażeń - w takim przypadku otrzymuje całe obrażenia. Wszelkie obrażenia, które nie spełniają lub przekraczają próg obrażeń, są powierzchowne i nie zmniejszają się {@variantrule Hit Points|XPHB}. W tym przypadku łańcuch nie otrzymuje żadnych obrażeń, chyba że zostanie mu zadanych co najmniej 5 obrażeń dowolnego typu. W tym momencie otrzymuje pełne obrażenia, a te Punkty Wytrzymałości są odejmowane od całkowitej liczby Punktów Wytrzymałości łańcucha."
               ]
             }
           ]
@@ -3939,7 +3939,7 @@
                 {
                   "type": "item",
                   "name": "Korzystanie z akcji Pomoc",
-                  "entry": "Postacie, które nie wykonują aktywnie testów cechy, mogą skorzystać z {@action Help|XPHB} w swojej turze, aby pomóc tym, którzy próbują zakończyć eksperyment lub uwolnić gnoma. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Ta postać ma {@variantrule Advantage|XPHB} podczas testu cechy lub rzutu ataku."
+                  "entry": "Postacie, które nie wykonują aktywnie testów cechy, mogą skorzystać z {@action Help|XPHB} w swojej turze, aby pomóc tym, którzy próbują zakończyć eksperyment lub uwolnić gnoma. Pomagając w ten sposób, pomagająca postać wybiera postać, której będzie pomagać. Ta postać ma {@variantrule Advantage|XPHB|przewagę} podczas testu cechy lub rzutu ataku."
                 }
               ]
             }
@@ -3950,14 +3950,14 @@
           "name": "Niszczące przedmioty",
           "id": "053",
           "entries": [
-            "Stworzenie lub przedmiot, który ma {@variantrule damage threshold|XPHB} ma niewrażliwość na wszystkie obrażenia, chyba że otrzyma ilość obrażeń od pojedynczego ataku lub efektu równą lub większą niż jego próg obrażeń - w takim przypadku otrzymuje całe obrażenia. Wszelkie uszkodzenia, które nie spełniają lub przekraczają próg obrażeń, są powierzchowne i nie zmniejszają się {@variantrule Hit Points|XPHB}. W tym przypadku łańcuch nie otrzymuje żadnych obrażeń, chyba że zostanie mu zadanych co najmniej 5 obrażeń dowolnego typu. W tym momencie otrzymuje pełne obrażenia, a te Punkty Wytrzymałości są odejmowane od całkowitej liczby Punktów Wytrzymałości łańcucha."
+            "Stworzenie lub przedmiot, który ma {@variantrule damage threshold|XPHB} ma niewrażliwość na wszystkie obrażenia, chyba że otrzyma ilość obrażeń od pojedynczego ataku lub efektu równą lub większą niż jego próg obrażeń - w takim przypadku otrzymuje całe obrażenia. Wszelkie obrażenia, które nie spełniają lub przekraczają próg obrażeń, są powierzchowne i nie zmniejszają się {@variantrule Hit Points|XPHB}. W tym przypadku łańcuch nie otrzymuje żadnych obrażeń, chyba że zostanie mu zadanych co najmniej 5 obrażeń dowolnego typu. W tym momencie otrzymuje pełne obrażenia, a te Punkty Wytrzymałości są odejmowane od całkowitej liczby Punktów Wytrzymałości łańcucha."
           ]
         }
       ]
     },
     "0:054": {
       "type": "section",
-      "name": "Wnioski",
+      "name": "Zakończenie",
       "id": "054",
       "entries": [
         "Jeśli bohaterowie odniosą sukces, będą mogli powrócić do Twierdzy na Pograniczach ze sztyletem rodziny Zorn. Quintanna Zorn ostatecznie spotyka się z nimi w Gospodzie Podróżnika, aby zapłacić nagrodę za sztylet.",

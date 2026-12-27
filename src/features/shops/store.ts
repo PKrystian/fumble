@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { followStoredChanges, fumbleStorage } from '@/features/storage/safeStorage';
+import { mergeStored, protectedStorage } from '@/features/storage/keptData';
+import { followStoredChanges } from '@/features/storage/safeStorage';
 import { isShopsData, type Shop, SHOP_LIMIT, SHOPS_KEY, SHOPS_VERSION } from './model';
 
 interface ShopsState {
@@ -44,10 +45,9 @@ export const useShopsStore = create<ShopsState>()(
     {
       name: SHOPS_KEY,
       version: SHOPS_VERSION,
-      storage: fumbleStorage,
+      storage: protectedStorage(SHOPS_VERSION),
       partialize: ({ shops }) => ({ shops }),
-      merge: (persisted, current) =>
-        isShopsData(persisted) ? { ...current, shops: persisted.shops } : current,
+      merge: mergeStored(SHOPS_KEY, isShopsData),
     },
   ),
 );

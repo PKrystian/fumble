@@ -88,7 +88,7 @@ export function ThemeSwitcher({ compact = false }: ThemeSwitcherProps) {
         }}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={t('theme.change')}
+        aria-label={`${t('theme.change')}: ${t(`theme.${theme}`)}`}
         iconOnly={compact}
         className={compact ? '' : 'w-full justify-start'}
       >
@@ -96,7 +96,7 @@ export function ThemeSwitcher({ compact = false }: ThemeSwitcherProps) {
           <Icon size={16} aria-hidden="true" />
           {!compact && <span>{t(`theme.${theme}`)}</span>}
         </span>
-        {!compact && <ChevronDown size={14} className="ml-auto" aria-hidden="true" />}
+        {!compact && <ChevronDown size={16} className="ml-auto" aria-hidden="true" />}
       </Button>
       {open && (
         <ul

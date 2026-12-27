@@ -34,4 +34,10 @@ describe('book chapter titles', () => {
       name: 'Chapter 1: Character Creation - Artificer',
     });
   });
+
+  it('removes markup from a chapter title', () => {
+    expect(bookChapterTitle('rmr', { name: '{@comicH1 APPENDIX B}' }, 5, 'en', '')).toBe(
+      'APPENDIX B',
+    );
+  });
 });

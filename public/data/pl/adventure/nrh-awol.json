@@ -41,7 +41,7 @@
             "Możesz także dostosować historię tak, aby miała bardziej życzliwy charakter, pozwalając na automatyczne sukcesy w rzutach, pozwalając potworom natychmiastowo stać się przyjaciółmi lub dając graczowi przewagę we wszystkich rzutach.",
             {
               "type": "entries",
-              "name": "TPK: Całkowite zniszczenie drużyny",
+              "name": "TPK: Śmierć Całej Drużyny",
               "page": 2,
               "entries": [
                 "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
@@ -303,7 +303,7 @@
                   ]
                 }
               ],
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 70,
@@ -322,19 +322,19 @@
               "name": "Studnia",
               "page": 4,
               "entries": [
-                "Studnia ma głębokość 50 stóp i kończy się zbiornikiem wody słodzonej miodem. Jeśli Żółty wyśle wiadro do studni i pobierze próbkę, stwierdzi, że woda jest chłodna, słodka i przyjemna do picia.",
-                "Z sukcesem w teście Inteligencji ({@skill Arcana}) {@dc 15}, Żółty może rozpoznać, że działa magia przywoływania.",
+                "Studnia ma głębokość 50 stóp i kończy się zbiornikiem wody słodzonej miodem. Jeśli Żółty spuści do studni wiadro, by spróbować wody, okaże się, że jest chłodna, słodka i przyjemna w smaku.",
+                "Przy udanym teście Inteligencji ({@skill Arcana}) {@dc 15}, Żółty może rozpoznać, że działa magia przywoływania.",
                 {
                   "type": "entries",
                   "name": "Wejście do Studni",
                   "page": 4,
                   "entries": [
                     "Jeśli Żółty wejdzie do studni, spotka się z zastępem niezadowolonych pszczół (użyj {@creature swarm of insects} stat block), chyba że Żółty pomógł pszczołom w ogrodzie, w takim przypadku pszczoły pozwalają im przejść. Jeśli Żółty nie uratował pszczoły na początku przygody, rój nęka Żółtego, który musi z nim walczyć lub odwrócić jego uwagę. Pozwól tutaj na kreatywne rozwiązywanie problemów, na przykład budowanie gigantycznego kwiatu lub wędzenie pszczół do sennej uległości.",
-                    "Po uporaniu się z pszczołami Żółty może zejść do studni lub skorzystać z liny i wiadra i opaść na dół. Żółty musi odnieść test Siły ({@skill Athletics}) {@dc 12} lub wpadnij do wody słodzonej miodem. Jeśli Żółty zostanie pokryty wodą z miodem, pszczoły podążają za Żółtym przez resztę przygody, co pogarsza ich Zręczność ({@skill Stealth}).",
+                    "Po uporaniu się z pszczołami Żółty może zejść do studni lub skorzystać z liny i wiadra i opaść na dół. Żółty musi zdać test Siły ({@skill Athletics}) {@dc 12} lub wpadnij do wody słodzonej miodem. Jeśli Żółty zostanie pokryty wodą z miodem, pszczoły podążają za Żółtym przez resztę przygody, co daje utrudnienie w testach Zręczności ({@skill Stealth}).",
                     "Tuż nad linią wody Żółty widzi otwór w ścianie studni - mały korytarz o szerokości 5 stóp (patrz obszar T1 na mapie poniżej).",
                     {
                       "type": "inset",
-                      "name": "Notatka Mistrza Lochów: Kontrola bezpieczeństwa",
+                      "name": "Notatka Mistrza Gry: Kontrola bezpieczeństwa",
                       "page": 4,
                       "entries": [
                         "Obszar T2 to gniazdo gigantycznego pająka. Zanim przejdziesz do następnej sceny, upewnij się, że twój gracz nie cierpi na arachnofobię (głęboki strach przed pająkami). Jeśli twój gracz nie czuje się komfortowo w towarzystwie pająków, obszar T2 jest zamiast tego strzeżony przez szkielet, a obszar T1 jest wypełniony kośćmi zamiast pajęczyn."
@@ -383,7 +383,7 @@
                       "page": 5,
                       "entries": [
                         "Miód można znaleźć w pobliżu ruin świątyni, jednak jego zdobycie może być trudne. Żółty musi wykonać udany test Inteligencji ({@skill Nature}) {@dc 15}, czy możesz zdobyć trochę miodu, unikając ataku pszczół (użyj {@creature swarm of insects} blok statystyk). Jeśli twój gracz wymyśli sprytny plan zdobycia miodu, pozwól mu rzucić z przewagą lub automatycznie odniesie sukces. Dobre odgrywanie ról jest zawsze nagradzane!",
-                        "Zdobycie raz Klejnotu Szafranu {@creature Szikzith|NRH-AWoL} zostanie uporany, Żółty musi przeciąć sieci, aby odkryć zamkniętą skrzynię, pięknie ozdobioną motywami pszczół i kwiatów. Na wieczku skrzyni wypisana jest zagadka: \"Jestem grzebieniem, ale nie do włosów\".",
+                        "Zdobycie raz Klejnotu Szafranu {@creature Szikzith|NRH-AWoL} zostanie pokonany, Żółty musi przeciąć sieci, aby odkryć zamkniętą skrzynię, pięknie ozdobioną motywami pszczół i kwiatów. Na wieczku skrzyni wypisana jest zagadka: \"Jestem grzebieniem, ale nie do włosów\".",
                         "Skrzynia ma pięć obracających się dysków na boku. Każdy dysk jest wyryty literami alfabetu i można go obracać niezależnie od pozostałych, tworząc różne kombinacje ułożenia liter. Aby otworzyć skrzynię, dyski muszą być ustawione tak, aby najwyższe litery tworzyły \"MIÓD\".",
                         "Jeśli twój gracz nie lubi rozwiązywać zagadek lub jest sfrustrowany, pozwól Żółtemu otworzyć skrzynię sukcesem test Inteligencji {@dc 10}. Wewnątrz skrzyni znajdziesz Szafranowy Kamień."
                       ],
@@ -464,7 +464,7 @@
         "Możesz także dostosować historię tak, aby miała bardziej życzliwy charakter, pozwalając na automatyczne sukcesy w rzutach, pozwalając potworom natychmiastowo stać się przyjaciółmi lub dając graczowi przewagę we wszystkich rzutach.",
         {
           "type": "entries",
-          "name": "TPK: Całkowite zniszczenie drużyny",
+          "name": "TPK: Śmierć Całej Drużyny",
           "page": 2,
           "entries": [
             "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
@@ -477,7 +477,7 @@
     },
     "0:003": {
       "type": "entries",
-      "name": "TPK: Całkowite zniszczenie drużyny",
+      "name": "TPK: Śmierć Całej Drużyny",
       "page": 2,
       "entries": [
         "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
@@ -762,7 +762,7 @@
               ]
             }
           ],
-          "imageType": "mapa",
+          "imageType": "map",
           "grid": {
             "type": "square",
             "size": 70,
@@ -781,19 +781,19 @@
           "name": "Studnia",
           "page": 4,
           "entries": [
-            "Studnia ma głębokość 50 stóp i kończy się zbiornikiem wody słodzonej miodem. Jeśli Żółty wyśle wiadro do studni i pobierze próbkę, stwierdzi, że woda jest chłodna, słodka i przyjemna do picia.",
-            "Z sukcesem w teście Inteligencji ({@skill Arcana}) {@dc 15}, Żółty może rozpoznać, że działa magia przywoływania.",
+            "Studnia ma głębokość 50 stóp i kończy się zbiornikiem wody słodzonej miodem. Jeśli Żółty spuści do studni wiadro, by spróbować wody, okaże się, że jest chłodna, słodka i przyjemna w smaku.",
+            "Przy udanym teście Inteligencji ({@skill Arcana}) {@dc 15}, Żółty może rozpoznać, że działa magia przywoływania.",
             {
               "type": "entries",
               "name": "Wejście do Studni",
               "page": 4,
               "entries": [
                 "Jeśli Żółty wejdzie do studni, spotka się z zastępem niezadowolonych pszczół (użyj {@creature swarm of insects} stat block), chyba że Żółty pomógł pszczołom w ogrodzie, w takim przypadku pszczoły pozwalają im przejść. Jeśli Żółty nie uratował pszczoły na początku przygody, rój nęka Żółtego, który musi z nim walczyć lub odwrócić jego uwagę. Pozwól tutaj na kreatywne rozwiązywanie problemów, na przykład budowanie gigantycznego kwiatu lub wędzenie pszczół do sennej uległości.",
-                "Po uporaniu się z pszczołami Żółty może zejść do studni lub skorzystać z liny i wiadra i opaść na dół. Żółty musi odnieść test Siły ({@skill Athletics}) {@dc 12} lub wpadnij do wody słodzonej miodem. Jeśli Żółty zostanie pokryty wodą z miodem, pszczoły podążają za Żółtym przez resztę przygody, co pogarsza ich Zręczność ({@skill Stealth}).",
+                "Po uporaniu się z pszczołami Żółty może zejść do studni lub skorzystać z liny i wiadra i opaść na dół. Żółty musi zdać test Siły ({@skill Athletics}) {@dc 12} lub wpadnij do wody słodzonej miodem. Jeśli Żółty zostanie pokryty wodą z miodem, pszczoły podążają za Żółtym przez resztę przygody, co daje utrudnienie w testach Zręczności ({@skill Stealth}).",
                 "Tuż nad linią wody Żółty widzi otwór w ścianie studni - mały korytarz o szerokości 5 stóp (patrz obszar T1 na mapie poniżej).",
                 {
                   "type": "inset",
-                  "name": "Notatka Mistrza Lochów: Kontrola bezpieczeństwa",
+                  "name": "Notatka Mistrza Gry: Kontrola bezpieczeństwa",
                   "page": 4,
                   "entries": [
                     "Obszar T2 to gniazdo gigantycznego pająka. Zanim przejdziesz do następnej sceny, upewnij się, że twój gracz nie cierpi na arachnofobię (głęboki strach przed pająkami). Jeśli twój gracz nie czuje się komfortowo w towarzystwie pająków, obszar T2 jest zamiast tego strzeżony przez szkielet, a obszar T1 jest wypełniony kośćmi zamiast pajęczyn."
@@ -842,7 +842,7 @@
                   "page": 5,
                   "entries": [
                     "Miód można znaleźć w pobliżu ruin świątyni, jednak jego zdobycie może być trudne. Żółty musi wykonać udany test Inteligencji ({@skill Nature}) {@dc 15}, czy możesz zdobyć trochę miodu, unikając ataku pszczół (użyj {@creature swarm of insects} blok statystyk). Jeśli twój gracz wymyśli sprytny plan zdobycia miodu, pozwól mu rzucić z przewagą lub automatycznie odniesie sukces. Dobre odgrywanie ról jest zawsze nagradzane!",
-                    "Zdobycie raz Klejnotu Szafranu {@creature Szikzith|NRH-AWoL} zostanie uporany, Żółty musi przeciąć sieci, aby odkryć zamkniętą skrzynię, pięknie ozdobioną motywami pszczół i kwiatów. Na wieczku skrzyni wypisana jest zagadka: \"Jestem grzebieniem, ale nie do włosów\".",
+                    "Zdobycie raz Klejnotu Szafranu {@creature Szikzith|NRH-AWoL} zostanie pokonany, Żółty musi przeciąć sieci, aby odkryć zamkniętą skrzynię, pięknie ozdobioną motywami pszczół i kwiatów. Na wieczku skrzyni wypisana jest zagadka: \"Jestem grzebieniem, ale nie do włosów\".",
                     "Skrzynia ma pięć obracających się dysków na boku. Każdy dysk jest wyryty literami alfabetu i można go obracać niezależnie od pozostałych, tworząc różne kombinacje ułożenia liter. Aby otworzyć skrzynię, dyski muszą być ustawione tak, aby najwyższe litery tworzyły \"MIÓD\".",
                     "Jeśli twój gracz nie lubi rozwiązywać zagadek lub jest sfrustrowany, pozwól Żółtemu otworzyć skrzynię sukcesem test Inteligencji {@dc 10}. Wewnątrz skrzyni znajdziesz Szafranowy Kamień."
                   ],
@@ -872,19 +872,19 @@
       "name": "Studnia",
       "page": 4,
       "entries": [
-        "Studnia ma głębokość 50 stóp i kończy się zbiornikiem wody słodzonej miodem. Jeśli Żółty wyśle wiadro do studni i pobierze próbkę, stwierdzi, że woda jest chłodna, słodka i przyjemna do picia.",
-        "Z sukcesem w teście Inteligencji ({@skill Arcana}) {@dc 15}, Żółty może rozpoznać, że działa magia przywoływania.",
+        "Studnia ma głębokość 50 stóp i kończy się zbiornikiem wody słodzonej miodem. Jeśli Żółty spuści do studni wiadro, by spróbować wody, okaże się, że jest chłodna, słodka i przyjemna w smaku.",
+        "Przy udanym teście Inteligencji ({@skill Arcana}) {@dc 15}, Żółty może rozpoznać, że działa magia przywoływania.",
         {
           "type": "entries",
           "name": "Wejście do Studni",
           "page": 4,
           "entries": [
             "Jeśli Żółty wejdzie do studni, spotka się z zastępem niezadowolonych pszczół (użyj {@creature swarm of insects} stat block), chyba że Żółty pomógł pszczołom w ogrodzie, w takim przypadku pszczoły pozwalają im przejść. Jeśli Żółty nie uratował pszczoły na początku przygody, rój nęka Żółtego, który musi z nim walczyć lub odwrócić jego uwagę. Pozwól tutaj na kreatywne rozwiązywanie problemów, na przykład budowanie gigantycznego kwiatu lub wędzenie pszczół do sennej uległości.",
-            "Po uporaniu się z pszczołami Żółty może zejść do studni lub skorzystać z liny i wiadra i opaść na dół. Żółty musi odnieść test Siły ({@skill Athletics}) {@dc 12} lub wpadnij do wody słodzonej miodem. Jeśli Żółty zostanie pokryty wodą z miodem, pszczoły podążają za Żółtym przez resztę przygody, co pogarsza ich Zręczność ({@skill Stealth}).",
+            "Po uporaniu się z pszczołami Żółty może zejść do studni lub skorzystać z liny i wiadra i opaść na dół. Żółty musi zdać test Siły ({@skill Athletics}) {@dc 12} lub wpadnij do wody słodzonej miodem. Jeśli Żółty zostanie pokryty wodą z miodem, pszczoły podążają za Żółtym przez resztę przygody, co daje utrudnienie w testach Zręczności ({@skill Stealth}).",
             "Tuż nad linią wody Żółty widzi otwór w ścianie studni - mały korytarz o szerokości 5 stóp (patrz obszar T1 na mapie poniżej).",
             {
               "type": "inset",
-              "name": "Notatka Mistrza Lochów: Kontrola bezpieczeństwa",
+              "name": "Notatka Mistrza Gry: Kontrola bezpieczeństwa",
               "page": 4,
               "entries": [
                 "Obszar T2 to gniazdo gigantycznego pająka. Zanim przejdziesz do następnej sceny, upewnij się, że twój gracz nie cierpi na arachnofobię (głęboki strach przed pająkami). Jeśli twój gracz nie czuje się komfortowo w towarzystwie pająków, obszar T2 jest zamiast tego strzeżony przez szkielet, a obszar T1 jest wypełniony kośćmi zamiast pajęczyn."
@@ -903,11 +903,11 @@
       "page": 4,
       "entries": [
         "Jeśli Żółty wejdzie do studni, spotka się z zastępem niezadowolonych pszczół (użyj {@creature swarm of insects} stat block), chyba że Żółty pomógł pszczołom w ogrodzie, w takim przypadku pszczoły pozwalają im przejść. Jeśli Żółty nie uratował pszczoły na początku przygody, rój nęka Żółtego, który musi z nim walczyć lub odwrócić jego uwagę. Pozwól tutaj na kreatywne rozwiązywanie problemów, na przykład budowanie gigantycznego kwiatu lub wędzenie pszczół do sennej uległości.",
-        "Po uporaniu się z pszczołami Żółty może zejść do studni lub skorzystać z liny i wiadra i opaść na dół. Żółty musi odnieść test Siły ({@skill Athletics}) {@dc 12} lub wpadnij do wody słodzonej miodem. Jeśli Żółty zostanie pokryty wodą z miodem, pszczoły podążają za Żółtym przez resztę przygody, co pogarsza ich Zręczność ({@skill Stealth}).",
+        "Po uporaniu się z pszczołami Żółty może zejść do studni lub skorzystać z liny i wiadra i opaść na dół. Żółty musi zdać test Siły ({@skill Athletics}) {@dc 12} lub wpadnij do wody słodzonej miodem. Jeśli Żółty zostanie pokryty wodą z miodem, pszczoły podążają za Żółtym przez resztę przygody, co daje utrudnienie w testach Zręczności ({@skill Stealth}).",
         "Tuż nad linią wody Żółty widzi otwór w ścianie studni - mały korytarz o szerokości 5 stóp (patrz obszar T1 na mapie poniżej).",
         {
           "type": "inset",
-          "name": "Notatka Mistrza Lochów: Kontrola bezpieczeństwa",
+          "name": "Notatka Mistrza Gry: Kontrola bezpieczeństwa",
           "page": 4,
           "entries": [
             "Obszar T2 to gniazdo gigantycznego pająka. Zanim przejdziesz do następnej sceny, upewnij się, że twój gracz nie cierpi na arachnofobię (głęboki strach przed pająkami). Jeśli twój gracz nie czuje się komfortowo w towarzystwie pająków, obszar T2 jest zamiast tego strzeżony przez szkielet, a obszar T1 jest wypełniony kośćmi zamiast pajęczyn."
@@ -953,7 +953,7 @@
               "page": 5,
               "entries": [
                 "Miód można znaleźć w pobliżu ruin świątyni, jednak jego zdobycie może być trudne. Żółty musi wykonać udany test Inteligencji ({@skill Nature}) {@dc 15}, czy możesz zdobyć trochę miodu, unikając ataku pszczół (użyj {@creature swarm of insects} blok statystyk). Jeśli twój gracz wymyśli sprytny plan zdobycia miodu, pozwól mu rzucić z przewagą lub automatycznie odniesie sukces. Dobre odgrywanie ról jest zawsze nagradzane!",
-                "Zdobycie raz Klejnotu Szafranu {@creature Szikzith|NRH-AWoL} zostanie uporany, Żółty musi przeciąć sieci, aby odkryć zamkniętą skrzynię, pięknie ozdobioną motywami pszczół i kwiatów. Na wieczku skrzyni wypisana jest zagadka: \"Jestem grzebieniem, ale nie do włosów\".",
+                "Zdobycie raz Klejnotu Szafranu {@creature Szikzith|NRH-AWoL} zostanie pokonany, Żółty musi przeciąć sieci, aby odkryć zamkniętą skrzynię, pięknie ozdobioną motywami pszczół i kwiatów. Na wieczku skrzyni wypisana jest zagadka: \"Jestem grzebieniem, ale nie do włosów\".",
                 "Skrzynia ma pięć obracających się dysków na boku. Każdy dysk jest wyryty literami alfabetu i można go obracać niezależnie od pozostałych, tworząc różne kombinacje ułożenia liter. Aby otworzyć skrzynię, dyski muszą być ustawione tak, aby najwyższe litery tworzyły \"MIÓD\".",
                 "Jeśli twój gracz nie lubi rozwiązywać zagadek lub jest sfrustrowany, pozwól Żółtemu otworzyć skrzynię sukcesem test Inteligencji {@dc 10}. Wewnątrz skrzyni znajdziesz Szafranowy Kamień."
               ],
@@ -974,7 +974,7 @@
           "page": 5,
           "entries": [
             "Miód można znaleźć w pobliżu ruin świątyni, jednak jego zdobycie może być trudne. Żółty musi wykonać udany test Inteligencji ({@skill Nature}) {@dc 15}, czy możesz zdobyć trochę miodu, unikając ataku pszczół (użyj {@creature swarm of insects} blok statystyk). Jeśli twój gracz wymyśli sprytny plan zdobycia miodu, pozwól mu rzucić z przewagą lub automatycznie odniesie sukces. Dobre odgrywanie ról jest zawsze nagradzane!",
-            "Zdobycie raz Klejnotu Szafranu {@creature Szikzith|NRH-AWoL} zostanie uporany, Żółty musi przeciąć sieci, aby odkryć zamkniętą skrzynię, pięknie ozdobioną motywami pszczół i kwiatów. Na wieczku skrzyni wypisana jest zagadka: \"Jestem grzebieniem, ale nie do włosów\".",
+            "Zdobycie raz Klejnotu Szafranu {@creature Szikzith|NRH-AWoL} zostanie pokonany, Żółty musi przeciąć sieci, aby odkryć zamkniętą skrzynię, pięknie ozdobioną motywami pszczół i kwiatów. Na wieczku skrzyni wypisana jest zagadka: \"Jestem grzebieniem, ale nie do włosów\".",
             "Skrzynia ma pięć obracających się dysków na boku. Każdy dysk jest wyryty literami alfabetu i można go obracać niezależnie od pozostałych, tworząc różne kombinacje ułożenia liter. Aby otworzyć skrzynię, dyski muszą być ustawione tak, aby najwyższe litery tworzyły \"MIÓD\".",
             "Jeśli twój gracz nie lubi rozwiązywać zagadek lub jest sfrustrowany, pozwól Żółtemu otworzyć skrzynię sukcesem test Inteligencji {@dc 10}. Wewnątrz skrzyni znajdziesz Szafranowy Kamień."
           ],
@@ -989,7 +989,7 @@
       "page": 5,
       "entries": [
         "Miód można znaleźć w pobliżu ruin świątyni, jednak jego zdobycie może być trudne. Żółty musi wykonać udany test Inteligencji ({@skill Nature}) {@dc 15}, czy możesz zdobyć trochę miodu, unikając ataku pszczół (użyj {@creature swarm of insects} blok statystyk). Jeśli twój gracz wymyśli sprytny plan zdobycia miodu, pozwól mu rzucić z przewagą lub automatycznie odniesie sukces. Dobre odgrywanie ról jest zawsze nagradzane!",
-        "Zdobycie raz Klejnotu Szafranu {@creature Szikzith|NRH-AWoL} zostanie uporany, Żółty musi przeciąć sieci, aby odkryć zamkniętą skrzynię, pięknie ozdobioną motywami pszczół i kwiatów. Na wieczku skrzyni wypisana jest zagadka: \"Jestem grzebieniem, ale nie do włosów\".",
+        "Zdobycie raz Klejnotu Szafranu {@creature Szikzith|NRH-AWoL} zostanie pokonany, Żółty musi przeciąć sieci, aby odkryć zamkniętą skrzynię, pięknie ozdobioną motywami pszczół i kwiatów. Na wieczku skrzyni wypisana jest zagadka: \"Jestem grzebieniem, ale nie do włosów\".",
         "Skrzynia ma pięć obracających się dysków na boku. Każdy dysk jest wyryty literami alfabetu i można go obracać niezależnie od pozostałych, tworząc różne kombinacje ułożenia liter. Aby otworzyć skrzynię, dyski muszą być ustawione tak, aby najwyższe litery tworzyły \"MIÓD\".",
         "Jeśli twój gracz nie lubi rozwiązywać zagadek lub jest sfrustrowany, pozwól Żółtemu otworzyć skrzynię sukcesem test Inteligencji {@dc 10}. Wewnątrz skrzyni znajdziesz Szafranowy Kamień."
       ],
@@ -1049,7 +1049,7 @@
                         },
                         {
                           "type": "item",
-                          "name": "Dodatkowy rozwój",
+                          "name": "Dodatkowe Opracowanie",
                           "entries": [
                             "Billa Benhama"
                           ]
@@ -1230,7 +1230,7 @@
                     },
                     {
                       "type": "item",
-                      "name": "Dodatkowy rozwój",
+                      "name": "Dodatkowe Opracowanie",
                       "entries": [
                         "Billa Benhama"
                       ]

@@ -1,4 +1,7 @@
+import { plainDice } from '@/features/dice/diceText';
 import {
+  armorClass,
+  characterModifier,
   classLevel,
   EFFECT_BONUS_MAX,
   EFFECT_DICE_PATTERN,
@@ -44,12 +47,30 @@ export function rageDamage(level: number): number {
   return level >= 16 ? 4 : level >= 9 ? 3 : 2;
 }
 
+const BARBARIAN = /^barba/i;
+
+export function barbarianLevel(character: Character): number {
+  if (BARBARIAN.test(character.className)) return classLevel(character);
+  const other = character.multiclass.find((entry) => BARBARIAN.test(entry.className));
+  return other ? other.level : classLevel(character);
+}
+
+function mageArmorBonus(character: Character): number {
+  const bare = armorClass({
+    ...character,
+    acOverride: null,
+    effects: [],
+    inventory: [],
+  });
+  return Math.max(0, 13 + characterModifier(character, 'dex') - bare);
+}
+
 export const EFFECT_PRESETS = [
   {
     id: 'rage',
     concentration: false,
     modifiers: (character: Character) => [
-      modifier('damage', { scope: 'str', bonus: rageDamage(classLevel(character)) }),
+      modifier('damage', { scope: 'str', bonus: rageDamage(barbarianLevel(character)) }),
       modifier('check', { scope: 'str', roll: 'advantage' }),
       modifier('save', { scope: 'str', roll: 'advantage' }),
     ],
@@ -84,6 +105,13 @@ export const EFFECT_PRESETS = [
     id: 'shieldOfFaith',
     concentration: true,
     modifiers: () => [modifier('ac', { bonus: 2 })],
+  },
+  {
+    id: 'mageArmor',
+    concentration: false,
+    modifiers: (character: Character) => [
+      modifier('ac', { bonus: mageArmorBonus(character) }),
+    ],
   },
   { id: 'shield', concentration: false, modifiers: () => [modifier('ac', { bonus: 5 })] },
   {
@@ -178,7 +206,7 @@ export function cleanEffect(effect: ActiveEffect): ActiveEffect | null {
   const modifiers: EffectModifier[] = [];
   for (const entry of effect.modifiers) {
     const dice = DICE_TARGETS.includes(entry.target)
-      ? entry.dice.trim().toLowerCase()
+      ? plainDice(entry.dice.toLowerCase())
       : '';
     if (
       (dice && !EFFECT_DICE_PATTERN.test(dice)) ||

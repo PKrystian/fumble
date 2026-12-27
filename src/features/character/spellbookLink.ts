@@ -8,6 +8,7 @@ import type {
 } from '@/features/spellbook/model';
 import { useSpellbookStore } from '@/features/spellbook/store';
 import {
+  abilityScore,
   abilityModifier,
   classLevel,
   grantedCantrips,
@@ -123,7 +124,7 @@ export function spellbookSettings(
     Math.min(
       10,
       character.spellcastingAbility
-        ? abilityModifier(character.abilities[character.spellcastingAbility])
+        ? abilityModifier(abilityScore(character, character.spellcastingAbility))
         : 0,
     ),
   );

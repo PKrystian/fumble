@@ -1,3 +1,4 @@
+import { Download } from 'lucide-react';
 import { useState } from 'react';
 import { downloadTextFile } from '@/features/storage/downloadFile';
 import { confirmDialog } from '@/features/ui/confirmStore';
@@ -93,10 +94,12 @@ export function CharacterDataNotice() {
                 )
               }
             >
+              <Download size={16} aria-hidden="true" />{' '}
               {t('character.data.downloadCurrent')}
             </Button>
             {raw !== null && (
               <Button onClick={() => download(raw, 'fumble-characters-original.json')}>
+                <Download size={16} aria-hidden="true" />{' '}
                 {t('character.data.downloadOriginal')}
               </Button>
             )}

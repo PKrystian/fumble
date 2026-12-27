@@ -283,7 +283,7 @@
               "page": 164,
               "id": "012",
               "entries": [
-                "Postacie udające się na zachód od placu zgodnie z otrzymaną wcześniej wskazówką mogą szukać nieodpowiedniej kratki kanalizacyjnej. Trwa to 1 godzinę i kończy się sukcesem w teście Mądrości ({@skill Perception}) {@dc 10}, czy nie ma na nim kratki z zadrapaniami od łomu. Alternatywnie bohaterowie mogą przeprowadzić wywiad z mieszkańcami okolicy, co trwa pół godziny i kończy się sukcesem w teście Charyzmy ({@skill Persuasion}) {@dc 10}, gdzie znajduje się ruszt.",
+                "Postacie udające się na zachód od placu zgodnie z otrzymaną wcześniej wskazówką mogą szukać nieodpowiedniej kratki kanalizacyjnej. Trwa to 1 godzinę i zda test Mądrości ({@skill Perception}) {@dc 10}, czy nie ma na nim kratki z zadrapaniami od łomu. Alternatywnie bohaterowie mogą przeprowadzić wywiad z mieszkańcami okolicy, co trwa pół godziny i zda test Charyzmy ({@skill Persuasion}) {@dc 10}, gdzie znajduje się ruszt.",
                 "Ruszt można z sukcesem podciągnąć test Siły {@dc 15}. Po otwarciu kraty przeczytaj:",
                 {
                   "type": "insetReadaloud",
@@ -300,7 +300,7 @@
                     "Stoisz po łydki w wodzie kanalizacyjnej, w słabo oświetlonym tunelu. Po obu stronach znajduje się podniesiony chodnik, który wyprowadza cię ze śmierdzącej, pełnej błota wody. Małe lampki mieszczące magiczne płomienie {@quickref Vision and Light||2||słabe światło}. Ściany porastają mchy i porosty."
                   ]
                 },
-                "Tunel jest słabo oświetlony przez małe {@spell continual flame} latarnie rozmieszczone co około 30 stóp po naprzemiennych stronach wysokiego na 20 stóp tunelu. Tunel kanalizacyjny ma 30 stóp szerokości i biegnie w obu kierunkach. Tunel ma podniesiony chodnik o szerokości 5 stóp i wysokości 5 stóp po obu stronach. W głównym przejściu płynie woda głęboka na 3 metry i śmierdzące odpady.",
+                "Tunel jest słabo oświetlony przez małe {@spell continual flame} latarnie rozmieszczone co około 30 stóp po naprzemiennych stronach wysokiego na 20 stóp tunelu. Tunel kanalizacyjny ma 30 stóp szerokości i biegnie w obu kierunkach. Tunel ma podniesiony chodnik o szerokości 5 stóp i wysokości 5 stóp po obu stronach. W głównym przejściu płynie woda głęboka na 1 stopę i śmierdzące odpady.",
                 "{@creature Krenko|KKW} i trzy inne gobliny przybyły tędy, kierując się do jego nowej kryjówki. Postacie mogą dostrzec ślady brudnych butów pozostawionych przez Małe stworzenia na jednym z chodników, udając im się test Mądrości ({@skill Perception}) {@dc 10}. Po znalezieniu odcisków mogą kontynuować ich śledzenie w tunelach kanalizacyjnych, wykonując test Mądrości ({@skill Survival}) {@dc 15}. Za każdy dzień odkąd tu przybyły gobliny, dodaj 5 do ST testu. Poruszanie się po krętych tunelach przy normalnej prędkości spaceru zajmuje 2 godziny. Tunele znajdują się w pobliżu terytorium Golgari, ale nad podziemnym miastem.",
                 "Za każdą godzinę, którą drużyna spędza w kanałach, rzuć {@dice d20}. Jeśli wynik wynosi 15 lub więcej, drużyna ma spotkanie określone w wyniku rzutu w tabeli Spotkań w Kanałach.",
                 {
@@ -341,7 +341,7 @@
                     ]
                   ]
                 },
-                "Tory kończą się przy kolejnym szybie konserwacyjnym w suficie tunelu. Z wału zwisa sznurek; pociągnięcie go powoduje odblokowanie składanej drabinki, po której można z łatwością się wspiąć. Wał zakończony jest rusztem, który z powodzeniem można odsunąć na bok test Siły {@dc 15}.",
+                "Tory kończą się przy kolejnym szybie konserwacyjnym w suficie tunelu. Z szybu zwisa sznurek; pociągnięcie go powoduje odblokowanie składanej drabinki, po której można z łatwością się wspiąć. Szyb zakończony jest rusztem, który z powodzeniem można odsunąć na bok test Siły {@dc 15}.",
                 "Bohaterowie pojawiają się w alejce obok starego magazynu w doku nad kanałem w pobliżu Foundry Street, w komisariacie szóstym w dziesiątej dzielnicy. Tory prowadzą aż do magazynu."
               ]
             },
@@ -358,7 +358,7 @@
                     "Ten tętniący życiem obszar targowy jest pełen kupców, artystów, kupujących i biesiadników. W ciągu dnia Tin Street jest głównym miejscem zakupów i restauracji. Nocą teatry i tawerny ożywają."
                   ]
                 },
-                "Ulica Tin to jedna z dwóch alei przecinających całą Dziesiątą Dzielnicę (patrz {@book chapter 3|GGR|3|Główne sposoby handlu}). Tam, gdzie przechodzi przez komisariat szósty, bracia Shattergang zajęli znaczną jego część jako swój teren. Uważnie wypatrują aresztantów Azoriusa, członków rywalizujących gangów i każdego, kto zadaje zbyt wiele pytań.",
+                "Ulica Tin to jedna z dwóch alei przecinających całą Dziesiątą Dzielnicę (patrz {@book chapter 3|GGR|3|Główne sposoby handlu}). Tam, gdzie przechodzi przez komisariat szósty, bracia Shattergang zajęli znaczną jego część jako swój teren. Uważnie wypatrują funkcjonariuszy Azoriusa, członków rywalizujących gangów i każdego, kto zadaje zbyt wiele pytań.",
                 "Tin Street to także dom Falisha, zbuntowanego handlarza bronią z Izzeta, który za odpowiednią cenę dostarcza przestępcom broń i materiały wybuchowe.",
                 {
                   "type": "entries",
@@ -367,8 +367,8 @@
                   "id": "017",
                   "entries": [
                     "Jeśli test na zebranie plotek zakończy się niepowodzeniem o 5 lub więcej lub bohaterowie z innych powodów zachowują się niedyskretnie podczas przeszukiwania Tin Street, do braci Shattergang dociera wiadomość, o którą ktoś pytał {@creature Krenko|KKW}. Wysyłają niepozornie ubranego, paciorkowego oka {@creature goblin} o imieniu Erko, aby śledzić postacie (około 60 stóp) i zakradać się, aby podsłuchiwać rozmowy. Jeśli pasywna Mądrość postaci ({@skill Perception}) wynik jest równy lub większy od Zręczności goblina ({@skill Stealth}), ta postać zauważy, że jest śledzona lub obserwowana.",
-                    "Jeśli Erko zauważy, że drużyna go widziała, spróbuje uciec z powrotem do jednej z kryjówek swojego gangu. Kiedy przemierza ruchliwy rynek Tin Street, możesz przeprowadzić tę scenę jako pościg, korzystając z zasad pościgu i tabeli Komplikacje pościgu miejskiego w {@book chapter 8|DMG|8|Pogoń za komplikacjami} z {@book Przewodnika Mistrza Podziemi|DMG}.",
-                    "Oprócz swojej broni Erko nosi flaszkę ognia alchemicznego, którą ciska w pierwszą istotę, która mu zagraża. Zobacz {@book chapter 5|PHB|5|Sprzęt poszukiwawczy} z {@book Podręcznika Gracza|PHB}, aby zapoznać się z zasadami używania ognia alchemika.",
+                    "Jeśli Erko zauważy, że drużyna go widziała, spróbuje uciec z powrotem do jednej z kryjówek swojego gangu. Kiedy przemierza ruchliwy rynek Tin Street, możesz przeprowadzić tę scenę jako pościg, korzystając z zasad pościgu i tabeli Komplikacje pościgu miejskiego w {@book chapter 8|DMG|8|Komplikacje Pościgu} z {@book Przewodnika Mistrza Podziemi|DMG}.",
+                    "Oprócz swojej broni Erko nosi flaszkę ognia alchemicznego, którą ciska w pierwszą istotę, która mu zagraża. Zobacz {@book chapter 5|PHB|5|Ekwipunek Poszukiwacza Przygód} z {@book Podręcznika Gracza|PHB}, aby zapoznać się z zasadami używania ognia alchemika.",
                     "Jeśli postać przesłuchuje Erko i zakończy się sukcesem: test Charyzmy ({@skill Intimidation}) {@dc 10}, goblin wyjawia, że pracuje dla Braci Shattergang, a oni są zainteresowani tym, co dzieje się na ich terenie. W żadnym wypadku nie zdradza ich kryjówki.",
                     "Jeśli Erko będzie śledził poszukiwaczy przygód wystarczająco długo, aby odkryć {@creature Krenko|KKW} miejscu, do którego przybywają Bracia Shattergang {@creature Krenko|KKW} kryjówka obowiązuje 2 godziny później."
                   ]
@@ -405,7 +405,7 @@
                       "page": 165,
                       "id": "01a",
                       "entries": [
-                        "Bardzo niewielu kupców na Tin Street zna Falisha, z wyjątkiem goblińskiej alchemicy o imieniu Noggra, która prowadzi aptekę o nazwie Noggra's Remedies. Noggra często opatruje rannych członków gangu po ich bójkach i czasami ukrywa ich przed prawem. Czasami sprzedaje falish alchemiczne substancje, aby ulepszyć swoją broń. Jej początkowy stosunek do partii jest obojętny. Jeśli postać zapyta ją o Falish i powiedzie się: test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 20}, podaje lokalizację Falish. Postać, która oferuje Noggra 10 lub więcej sz, wykonuje ten test z przewagą."
+                        "Bardzo niewielu kupców na Tin Street zna Falisha, z wyjątkiem goblińskiej alchemicy o imieniu Noggra, która prowadzi aptekę o nazwie Noggra's Remedies. Noggra często opatruje rannych członków gangu po ich bójkach i czasami ukrywa ich przed prawem. Czasami sprzedaje falish alchemiczne substancje, aby ulepszyć swoją broń. Jej początkowy stosunek do drużyny jest obojętny. Jeśli postać zapyta ją o Falish i powiedzie się: test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 20}, podaje lokalizację Falish. Postać, która oferuje Noggra 10 lub więcej sz, wykonuje ten test z przewagą."
                       ]
                     },
                     {
@@ -441,7 +441,7 @@
                         "Za drzwiami widać wąskie schody prowadzące dwadzieścia stóp w dół do miedzianych drzwi w kolorze zielonym, z zamkniętym przesuwanym wizjerem pośrodku."
                       ]
                     },
-                    "Te miedziane drzwi są zamknięte i wymagają udanego testu Zręczności {@dc 15} za pomocą narzędzi złodziei do otwarcia. Można go również otworzyć siłą, jeśli zakończy się sukcesem test Siły {@dc 20}. Drzwi są uwięzione przez {@spell glyph of warding} zaklęcie aktywujące się, gdy postać spróbuje wyłamać zamek lub wyważyć drzwi. Wyzwalane rzuty glifów {@spell sleep} na 3. poziomie, wpływając {@dice 9d8} punkty wytrzymałości stworzeń. Postać, która przeszukuje drzwi w poszukiwaniu pułapek, może wykryć glif z sukcesem w teście Inteligencji ({@skill Investigation}) {@dc 15}.",
+                    "Te miedziane drzwi są zamknięte i wymagają udanego testu Zręczności {@dc 15} za pomocą narzędzi złodziei do otwarcia. Można go również otworzyć siłą, zdając test Siły {@dc 20}. Drzwi są uwięzione przez {@spell glyph of warding} zaklęcie aktywujące się, gdy postać spróbuje wyłamać zamek lub wyważyć drzwi. Wyzwalane rzuty glifów {@spell sleep} na 3. poziomie, wpływając {@dice 9d8} punkty wytrzymałości stworzeń. Postać, która przeszukuje drzwi w poszukiwaniu pułapek, może wykryć glif udanym testem Inteligencji ({@skill Investigation}) {@dc 15}.",
                     "Kiedy bohaterowie wejdą do pokoju, przeczytaj:",
                     {
                       "type": "insetReadaloud",
@@ -451,7 +451,7 @@
                       ]
                     },
                     "Pokój ten służy jako laboratorium, salon wystawowy i mieszkanie dla Falisha, człowieka {@creature scorchbringer guard|GGR}. Zajmuje się bronią poddaną obróbce alchemicznej i materiałami wybuchowymi. Falish, renegatka wyrzucona z Ligi Izzet, utrzymuje kontakty w gildii, która zapewnia jej materiały, których używa do ulepszania broni. Sprzedaje swoje towary wielu gangom z Dziesiątej Dzielnicy.",
-                    "Jeśli postać uruchomi glifową pułapkę na drzwiach, Falish chwyta swój sprzęt i tak szybko, jak to możliwe, wychodzi przez sekretne drzwi na tyłach swojej kwatery mieszkalnej, zamykając je za sobą. Sekretne drzwi prowadzą do tunelu prowadzącego do kanałów. Po zamknięciu sekretne drzwi można znaleźć z sukcesem w teście Mądrości ({@skill Perception}) {@dc 15}.",
+                    "Jeśli postać uruchomi glifową pułapkę na drzwiach, Falish chwyta swój sprzęt i tak szybko, jak to możliwe, wychodzi przez sekretne drzwi na tyłach swojej kwatery mieszkalnej, zamykając je za sobą. Sekretne drzwi prowadzą do tunelu prowadzącego do kanałów. Po zamknięciu sekretne drzwi można znaleźć udanym testem Mądrości ({@skill Perception}) {@dc 15}.",
                     "Jeśli postacie zaskoczą Falish lub uda im się zakraść, zdaje sobie sprawę, że nie ma szybkiej ucieczki i jest gotowa do pewnego stopnia współpracować, aby wydostać bohaterów z jej domu. W zamian za wolność wyjawia następujące informacje:",
                     {
                       "type": "list",
@@ -539,7 +539,7 @@
               "page": 167,
               "id": "026",
               "entries": [
-                "Wszyscy członkowie gangu {@creature Krenko|KKW} to {@creature Goblin gang member|kkw|członkowie gangu goblinów}. Każdy goblin nosi gwizdek (noszony na linie na szyi), w który może zadąć, aby włączyć alarm. Goblin może nosić inny przedmiot, który zdobył gdzie indziej i wykorzystać go w walce, jeśli nadarzy się okazja. Możesz rzucić lub wybrać jeden z przedmiotów z tabeli Posiadłości Gangu Goblinów. Więcej informacji na temat tych pozycji można znaleźć w {@book chapter 5|PHB|5|Sprzęt poszukiwawczy} w {@book Podręczniku Gracza|PHB}.",
+                "Wszyscy członkowie gangu {@creature Krenko|KKW} to {@creature Goblin gang member|kkw|członkowie gangu goblinów}. Każdy goblin nosi gwizdek (noszony na linie na szyi), w który może zadąć, aby włączyć alarm. Goblin może nosić inny przedmiot, który zdobył gdzie indziej i wykorzystać go w walce, jeśli nadarzy się okazja. Możesz rzucić lub wybrać jeden z przedmiotów z tabeli Posiadłości Gangu Goblinów. Więcej informacji na temat tych pozycji można znaleźć w {@book chapter 5|PHB|5|Ekwipunek Poszukiwacza Przygód} w {@book Podręczniku Gracza|PHB}.",
                 {
                   "type": "table",
                   "caption": "Majątek gangu goblinów",
@@ -570,7 +570,7 @@
                     ],
                     [
                       "17-18",
-                      "Kotlety"
+                      "Kolce Bojowe"
                     ],
                     [
                       "19-20",
@@ -637,7 +637,7 @@
               "width": 2513,
               "height": 3338,
               "credit": "Dyson Logos",
-              "imageType": "mapa",
+              "imageType": "map",
               "title": "Mapa 4.11: Kryjówka Krenko",
               "grid": {
                 "type": "square",
@@ -654,12 +654,12 @@
               "page": 168,
               "id": "02c",
               "entries": [
-                "Ten pokój jest nieoświetlony. Jeśli postacie mają {@sense darkvision} lub źródło światła, opisz pomieszczenie w następujący sposób:",
+                "Ten pokój jest nieoświetlony. Jeśli postacie mają {@sense darkvision||widzenie w ciemności} lub źródło światła, opisz pomieszczenie w następujący sposób:",
                 {
                   "type": "insetReadaloud",
                   "id": "02d",
                   "entries": [
-                    "Pokój ten ma powierzchnię dwudziestu stóp kwadratowych i sufit wysoki na trzy metry. Wygląda na biuro i prowizoryczne pomieszczenia mieszkalne. Na środku pokoju stoi ciężki drewniany stół, otoczony sześcioma krzesłami. Pod nim znajduje się żelazna skrzynia. Od południa znajduje się łóżko przykryte kocami. Obok znajduje się worek pełen ubrań i resztek kilku posiłków podawanych na eleganckiej zastawie stołowej. Drzwi znajdują się pośrodku ściany od wschodu, a obok nich znajduje się duże okno, z którego roztacza się widok na magazyn znajdujący się za nimi."
+                    "Pokój ten ma powierzchnię dwudziestu stóp kwadratowych i sufit wysoki na dziesięć stóp. Wygląda na biuro i prowizoryczne pomieszczenia mieszkalne. Na środku pokoju stoi ciężki drewniany stół, otoczony sześcioma krzesłami. Pod nim znajduje się żelazna skrzynia. Od południa znajduje się łóżko przykryte kocami. Obok znajduje się worek pełen ubrań i resztek kilku posiłków podawanych na eleganckiej zastawie stołowej. Drzwi znajdują się pośrodku ściany od wschodu, a obok nich znajduje się duże okno, z którego roztacza się widok na magazyn znajdujący się za nimi."
                   ]
                 },
                 "{@b Krenko} (patrz poniżej) zaszył się tutaj - z dwoma {@creature Goblin Boss||goblińscy bossowie}, które służą mu jako jego egzekutorzy - planując wyprzedzający atak na Braci Shattergang. Oprócz swojej broni {@creature Krenko|KKW} nosi fiolkę z kwasem, flaszkę ognia alchemicznego, worek koteczków, fiolkę z podstawową trucizną i klucz do żelaznej skrzyni skarbowej (patrz \"Skarb\" poniżej).",
@@ -676,7 +676,7 @@
             },
             {
               "type": "entries",
-              "name": "Wybieg",
+              "name": "Pomost",
               "page": 168,
               "id": "02f",
               "entries": [
@@ -696,7 +696,7 @@
             },
             {
               "type": "entries",
-              "name": "Główne piętro",
+              "name": "Parter",
               "page": 168,
               "id": "031",
               "entries": [
@@ -706,7 +706,7 @@
                   "id": "032",
                   "entries": [
                     "Świecące światło latarni ukazuje magazyn zwęglony przez pożar. Od północy i południa znajdują się duże, wzmocnione żelazem drzwi wykuszowe, obsługiwane z ziemi za pomocą łańcuchów i kół pasowych. Ściana zachodnia ma pośrodku kwadratowe pomieszczenie, które zajmuje część podłogi magazynu o wymiarach dwadzieścia na dwadzieścia stóp. Pomieszczenie posiada drzwi i okno od strony środka piętra magazynu.",
-                    "Wybieg otacza wnętrze dwadzieścia stóp nad podłogą. Prowadzą do niego schody w pobliżu środka wschodniej ściany. Po całym magazynie walają się dziesiątki dużych pudeł i skrzyń, których integralność jest zagrożona ze względu na zniszczenia spowodowane pożarem. Przez środek pomieszczenia biegnie para drewnianych poręczy. Na szynach stoi ogromny drewniany wózek na kołach. Nad wozem góruje wysoki na trzy metry, pokryty sadzą żelazny posąg. Wygląda nieco humanoidalnie, z wyrostkami przypominającymi pazury na końcach ramion. Zamiast głowy znajduje się wnęka zawierająca siedzisko otoczone szeregiem dźwigni."
+                    "Wybieg otacza wnętrze dwadzieścia stóp nad podłogą. Prowadzą do niego schody w pobliżu środka wschodniej ściany. Po całym magazynie walają się dziesiątki dużych pudeł i skrzyń, których integralność jest zagrożona ze względu na zniszczenia spowodowane pożarem. Przez środek pomieszczenia biegnie para drewnianych poręczy. Na szynach stoi ogromny drewniany wózek na kołach. Nad wozem góruje wysoki na dziesięć stóp, pokryty sadzą żelazny posąg. Wygląda nieco humanoidalnie, z wyrostkami przypominającymi pazury na końcach ramion. Zamiast głowy znajduje się wnęka zawierająca siedzisko otoczone szeregiem dźwigni."
                   ]
                 },
                 "Zadanie 20 lub więcej obrażeń drzwiom wykuszowym tworzy dziurę, przez którą może przejść średnie lub mniejsze stworzenie. Postać może wykorzystać akcję, aby otworzyć drzwi do wykuszu za pomocą systemu kół pasowych.",
@@ -741,7 +741,7 @@
               "items": [
                 "Bez jego przywództwa gangi goblinów pogrążyły się w chaosie, a jedyną rzeczą, która powstrzymuje Braci Shattergang przed wysadzeniem w powietrze, jest jego gang - pod przewodnictwem niego.",
                 "Podkreśla, że zabicie Dargiga było aktem samoobrony i że został wrobiony przez Legion Boros, który, jak podejrzewa, jest w zmowie z braćmi Shattergang. Postacie, które odniosły sukces na test Mądrości ({@skill Insight}) {@dc 16}, czy kłamie, subtelnie spoglądając poza nie, wypowiadając swoją prośbę.",
-                "{@creature Krenko|KKW} jest skłonny zaproponować partii układ. Przekaże im wszystko, co znajduje się w jego sejfie biurowym, jeśli powiedzą Nassiusowi, że go nie znaleźli.",
+                "{@creature Krenko|KKW} jest skłonny zaproponować drużyny układ. Przekaże im wszystko, co znajduje się w jego sejfie biurowym, jeśli powiedzą Nassiusowi, że go nie znaleźli.",
                 "{@creature Krenko|KKW} ostrzega drużynę, że Nassius nie jest tym, czym się wydaje. {@creature Krenko|KKW} podejrzewa, że Nassius siedzi w czyjejś kieszeni, ale nie wie, kim jest ten ktoś."
               ]
             },
@@ -762,7 +762,7 @@
                 "Gdy deszcz przechodzi w ulewę, udajesz się na obrzeża Dziesiątej Dzielnicy. Zostaniesz skierowany do starego spichlerza, który Nassius wybrał jako miejsce spotkania. Mokry, rozpadający się gliniany budynek stoi na nieuprawianym polu i jest porośnięty wszelkiego rodzaju roślinnością, prawie całkowicie odzyskaną przez dziką przyrodę. Nassius wychodzi z holu na pole, trzymając małą torebkę i otoczony przez dwóch ciężko uzbrojonych strażników."
               ]
             },
-            "Nassius poprosił Azoriusa o pomoc, ale przyprowadził także dwóch ludzi {@creature veteran||weterani} nie nosząc żadnych oczywistych identyfikatorów gildii, które mogłyby pomóc w zabraniu {@creature Krenko|KKW} do aresztu. Sześć Azoriuszów {@creature Soldier|GGR|żołnierski} są ukryte w różnych miejscach w odległości od 50 do 30 stóp od spichlerza, gotowe do ujarzmienia postaci, które wykonają niewłaściwy ruch, lub do pokonania {@creature Krenko|KKW} jeśli spróbuje uciec.",
+            "Nassius poprosił Azoriusa o pomoc, ale przyprowadził także dwóch ludzi {@creature veteran||weterani} nie nosząc żadnych oczywistych identyfikatorów gildii, które mogłyby pomóc w zabraniu {@creature Krenko|KKW} do aresztu. Sześć Azoriuszów {@creature Soldier|GGR|żołnierski} są ukryte w różnych miejscach w odległości od 50 do 100 stóp od spichlerza, gotowe do ujarzmienia postaci, które wykonają niewłaściwy ruch, lub do pokonania {@creature Krenko|KKW} jeśli spróbuje uciec.",
             "Nassius chce, aby bohaterowie zakończyli wymianę bez zamieszania i wrócili do domu. Pyta ich, czy kwestionowali {@creature Krenko|KKW} i opowiedzenie, co powiedział im goblin. {@creature Krenko|KKW} próbuje nazwać Nassiusa kłamcą i skorumpowanym urzędnikiem, ale weterani Nassiusa zaczynają się krztusić {@creature Krenko|KKW} żeby przestał mówić.",
             "Nassius nie odpowiada na żadne pytania dotyczące tego, dokąd zabiera {@creature Krenko|KKW} ani nie odniósł się do prawdziwości jakichkolwiek twierdzeń o korupcji. Zaznacza, że pełni funkcję Paktu Gildii i ją przyjmuje {@creature Krenko|KKW} w imię dobra miasta. Bracia Shattergang nadal mogą przejąć władzę {@creature Krenko|KKW} gangu, ale prawdopodobnie bez wyniszczającej wojny gangów.",
             {
@@ -1204,7 +1204,7 @@
           "page": 164,
           "id": "012",
           "entries": [
-            "Postacie udające się na zachód od placu zgodnie z otrzymaną wcześniej wskazówką mogą szukać nieodpowiedniej kratki kanalizacyjnej. Trwa to 1 godzinę i kończy się sukcesem w teście Mądrości ({@skill Perception}) {@dc 10}, czy nie ma na nim kratki z zadrapaniami od łomu. Alternatywnie bohaterowie mogą przeprowadzić wywiad z mieszkańcami okolicy, co trwa pół godziny i kończy się sukcesem w teście Charyzmy ({@skill Persuasion}) {@dc 10}, gdzie znajduje się ruszt.",
+            "Postacie udające się na zachód od placu zgodnie z otrzymaną wcześniej wskazówką mogą szukać nieodpowiedniej kratki kanalizacyjnej. Trwa to 1 godzinę i zda test Mądrości ({@skill Perception}) {@dc 10}, czy nie ma na nim kratki z zadrapaniami od łomu. Alternatywnie bohaterowie mogą przeprowadzić wywiad z mieszkańcami okolicy, co trwa pół godziny i zda test Charyzmy ({@skill Persuasion}) {@dc 10}, gdzie znajduje się ruszt.",
             "Ruszt można z sukcesem podciągnąć test Siły {@dc 15}. Po otwarciu kraty przeczytaj:",
             {
               "type": "insetReadaloud",
@@ -1221,7 +1221,7 @@
                 "Stoisz po łydki w wodzie kanalizacyjnej, w słabo oświetlonym tunelu. Po obu stronach znajduje się podniesiony chodnik, który wyprowadza cię ze śmierdzącej, pełnej błota wody. Małe lampki mieszczące magiczne płomienie {@quickref Vision and Light||2||słabe światło}. Ściany porastają mchy i porosty."
               ]
             },
-            "Tunel jest słabo oświetlony przez małe {@spell continual flame} latarnie rozmieszczone co około 30 stóp po naprzemiennych stronach wysokiego na 20 stóp tunelu. Tunel kanalizacyjny ma 30 stóp szerokości i biegnie w obu kierunkach. Tunel ma podniesiony chodnik o szerokości 5 stóp i wysokości 5 stóp po obu stronach. W głównym przejściu płynie woda głęboka na 3 metry i śmierdzące odpady.",
+            "Tunel jest słabo oświetlony przez małe {@spell continual flame} latarnie rozmieszczone co około 30 stóp po naprzemiennych stronach wysokiego na 20 stóp tunelu. Tunel kanalizacyjny ma 30 stóp szerokości i biegnie w obu kierunkach. Tunel ma podniesiony chodnik o szerokości 5 stóp i wysokości 5 stóp po obu stronach. W głównym przejściu płynie woda głęboka na 1 stopę i śmierdzące odpady.",
             "{@creature Krenko|KKW} i trzy inne gobliny przybyły tędy, kierując się do jego nowej kryjówki. Postacie mogą dostrzec ślady brudnych butów pozostawionych przez Małe stworzenia na jednym z chodników, udając im się test Mądrości ({@skill Perception}) {@dc 10}. Po znalezieniu odcisków mogą kontynuować ich śledzenie w tunelach kanalizacyjnych, wykonując test Mądrości ({@skill Survival}) {@dc 15}. Za każdy dzień odkąd tu przybyły gobliny, dodaj 5 do ST testu. Poruszanie się po krętych tunelach przy normalnej prędkości spaceru zajmuje 2 godziny. Tunele znajdują się w pobliżu terytorium Golgari, ale nad podziemnym miastem.",
             "Za każdą godzinę, którą drużyna spędza w kanałach, rzuć {@dice d20}. Jeśli wynik wynosi 15 lub więcej, drużyna ma spotkanie określone w wyniku rzutu w tabeli Spotkań w Kanałach.",
             {
@@ -1262,7 +1262,7 @@
                 ]
               ]
             },
-            "Tory kończą się przy kolejnym szybie konserwacyjnym w suficie tunelu. Z wału zwisa sznurek; pociągnięcie go powoduje odblokowanie składanej drabinki, po której można z łatwością się wspiąć. Wał zakończony jest rusztem, który z powodzeniem można odsunąć na bok test Siły {@dc 15}.",
+            "Tory kończą się przy kolejnym szybie konserwacyjnym w suficie tunelu. Z szybu zwisa sznurek; pociągnięcie go powoduje odblokowanie składanej drabinki, po której można z łatwością się wspiąć. Szyb zakończony jest rusztem, który z powodzeniem można odsunąć na bok test Siły {@dc 15}.",
             "Bohaterowie pojawiają się w alejce obok starego magazynu w doku nad kanałem w pobliżu Foundry Street, w komisariacie szóstym w dziesiątej dzielnicy. Tory prowadzą aż do magazynu."
           ]
         },
@@ -1279,7 +1279,7 @@
                 "Ten tętniący życiem obszar targowy jest pełen kupców, artystów, kupujących i biesiadników. W ciągu dnia Tin Street jest głównym miejscem zakupów i restauracji. Nocą teatry i tawerny ożywają."
               ]
             },
-            "Ulica Tin to jedna z dwóch alei przecinających całą Dziesiątą Dzielnicę (patrz {@book chapter 3|GGR|3|Główne sposoby handlu}). Tam, gdzie przechodzi przez komisariat szósty, bracia Shattergang zajęli znaczną jego część jako swój teren. Uważnie wypatrują aresztantów Azoriusa, członków rywalizujących gangów i każdego, kto zadaje zbyt wiele pytań.",
+            "Ulica Tin to jedna z dwóch alei przecinających całą Dziesiątą Dzielnicę (patrz {@book chapter 3|GGR|3|Główne sposoby handlu}). Tam, gdzie przechodzi przez komisariat szósty, bracia Shattergang zajęli znaczną jego część jako swój teren. Uważnie wypatrują funkcjonariuszy Azoriusa, członków rywalizujących gangów i każdego, kto zadaje zbyt wiele pytań.",
             "Tin Street to także dom Falisha, zbuntowanego handlarza bronią z Izzeta, który za odpowiednią cenę dostarcza przestępcom broń i materiały wybuchowe.",
             {
               "type": "entries",
@@ -1288,8 +1288,8 @@
               "id": "017",
               "entries": [
                 "Jeśli test na zebranie plotek zakończy się niepowodzeniem o 5 lub więcej lub bohaterowie z innych powodów zachowują się niedyskretnie podczas przeszukiwania Tin Street, do braci Shattergang dociera wiadomość, o którą ktoś pytał {@creature Krenko|KKW}. Wysyłają niepozornie ubranego, paciorkowego oka {@creature goblin} o imieniu Erko, aby śledzić postacie (około 60 stóp) i zakradać się, aby podsłuchiwać rozmowy. Jeśli pasywna Mądrość postaci ({@skill Perception}) wynik jest równy lub większy od Zręczności goblina ({@skill Stealth}), ta postać zauważy, że jest śledzona lub obserwowana.",
-                "Jeśli Erko zauważy, że drużyna go widziała, spróbuje uciec z powrotem do jednej z kryjówek swojego gangu. Kiedy przemierza ruchliwy rynek Tin Street, możesz przeprowadzić tę scenę jako pościg, korzystając z zasad pościgu i tabeli Komplikacje pościgu miejskiego w {@book chapter 8|DMG|8|Pogoń za komplikacjami} z {@book Przewodnika Mistrza Podziemi|DMG}.",
-                "Oprócz swojej broni Erko nosi flaszkę ognia alchemicznego, którą ciska w pierwszą istotę, która mu zagraża. Zobacz {@book chapter 5|PHB|5|Sprzęt poszukiwawczy} z {@book Podręcznika Gracza|PHB}, aby zapoznać się z zasadami używania ognia alchemika.",
+                "Jeśli Erko zauważy, że drużyna go widziała, spróbuje uciec z powrotem do jednej z kryjówek swojego gangu. Kiedy przemierza ruchliwy rynek Tin Street, możesz przeprowadzić tę scenę jako pościg, korzystając z zasad pościgu i tabeli Komplikacje pościgu miejskiego w {@book chapter 8|DMG|8|Komplikacje Pościgu} z {@book Przewodnika Mistrza Podziemi|DMG}.",
+                "Oprócz swojej broni Erko nosi flaszkę ognia alchemicznego, którą ciska w pierwszą istotę, która mu zagraża. Zobacz {@book chapter 5|PHB|5|Ekwipunek Poszukiwacza Przygód} z {@book Podręcznika Gracza|PHB}, aby zapoznać się z zasadami używania ognia alchemika.",
                 "Jeśli postać przesłuchuje Erko i zakończy się sukcesem: test Charyzmy ({@skill Intimidation}) {@dc 10}, goblin wyjawia, że pracuje dla Braci Shattergang, a oni są zainteresowani tym, co dzieje się na ich terenie. W żadnym wypadku nie zdradza ich kryjówki.",
                 "Jeśli Erko będzie śledził poszukiwaczy przygód wystarczająco długo, aby odkryć {@creature Krenko|KKW} miejscu, do którego przybywają Bracia Shattergang {@creature Krenko|KKW} kryjówka obowiązuje 2 godziny później."
               ]
@@ -1326,7 +1326,7 @@
                   "page": 165,
                   "id": "01a",
                   "entries": [
-                    "Bardzo niewielu kupców na Tin Street zna Falisha, z wyjątkiem goblińskiej alchemicy o imieniu Noggra, która prowadzi aptekę o nazwie Noggra's Remedies. Noggra często opatruje rannych członków gangu po ich bójkach i czasami ukrywa ich przed prawem. Czasami sprzedaje falish alchemiczne substancje, aby ulepszyć swoją broń. Jej początkowy stosunek do partii jest obojętny. Jeśli postać zapyta ją o Falish i powiedzie się: test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 20}, podaje lokalizację Falish. Postać, która oferuje Noggra 10 lub więcej sz, wykonuje ten test z przewagą."
+                    "Bardzo niewielu kupców na Tin Street zna Falisha, z wyjątkiem goblińskiej alchemicy o imieniu Noggra, która prowadzi aptekę o nazwie Noggra's Remedies. Noggra często opatruje rannych członków gangu po ich bójkach i czasami ukrywa ich przed prawem. Czasami sprzedaje falish alchemiczne substancje, aby ulepszyć swoją broń. Jej początkowy stosunek do drużyny jest obojętny. Jeśli postać zapyta ją o Falish i powiedzie się: test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 20}, podaje lokalizację Falish. Postać, która oferuje Noggra 10 lub więcej sz, wykonuje ten test z przewagą."
                   ]
                 },
                 {
@@ -1362,7 +1362,7 @@
                     "Za drzwiami widać wąskie schody prowadzące dwadzieścia stóp w dół do miedzianych drzwi w kolorze zielonym, z zamkniętym przesuwanym wizjerem pośrodku."
                   ]
                 },
-                "Te miedziane drzwi są zamknięte i wymagają udanego testu Zręczności {@dc 15} za pomocą narzędzi złodziei do otwarcia. Można go również otworzyć siłą, jeśli zakończy się sukcesem test Siły {@dc 20}. Drzwi są uwięzione przez {@spell glyph of warding} zaklęcie aktywujące się, gdy postać spróbuje wyłamać zamek lub wyważyć drzwi. Wyzwalane rzuty glifów {@spell sleep} na 3. poziomie, wpływając {@dice 9d8} punkty wytrzymałości stworzeń. Postać, która przeszukuje drzwi w poszukiwaniu pułapek, może wykryć glif z sukcesem w teście Inteligencji ({@skill Investigation}) {@dc 15}.",
+                "Te miedziane drzwi są zamknięte i wymagają udanego testu Zręczności {@dc 15} za pomocą narzędzi złodziei do otwarcia. Można go również otworzyć siłą, zdając test Siły {@dc 20}. Drzwi są uwięzione przez {@spell glyph of warding} zaklęcie aktywujące się, gdy postać spróbuje wyłamać zamek lub wyważyć drzwi. Wyzwalane rzuty glifów {@spell sleep} na 3. poziomie, wpływając {@dice 9d8} punkty wytrzymałości stworzeń. Postać, która przeszukuje drzwi w poszukiwaniu pułapek, może wykryć glif udanym testem Inteligencji ({@skill Investigation}) {@dc 15}.",
                 "Kiedy bohaterowie wejdą do pokoju, przeczytaj:",
                 {
                   "type": "insetReadaloud",
@@ -1372,7 +1372,7 @@
                   ]
                 },
                 "Pokój ten służy jako laboratorium, salon wystawowy i mieszkanie dla Falisha, człowieka {@creature scorchbringer guard|GGR}. Zajmuje się bronią poddaną obróbce alchemicznej i materiałami wybuchowymi. Falish, renegatka wyrzucona z Ligi Izzet, utrzymuje kontakty w gildii, która zapewnia jej materiały, których używa do ulepszania broni. Sprzedaje swoje towary wielu gangom z Dziesiątej Dzielnicy.",
-                "Jeśli postać uruchomi glifową pułapkę na drzwiach, Falish chwyta swój sprzęt i tak szybko, jak to możliwe, wychodzi przez sekretne drzwi na tyłach swojej kwatery mieszkalnej, zamykając je za sobą. Sekretne drzwi prowadzą do tunelu prowadzącego do kanałów. Po zamknięciu sekretne drzwi można znaleźć z sukcesem w teście Mądrości ({@skill Perception}) {@dc 15}.",
+                "Jeśli postać uruchomi glifową pułapkę na drzwiach, Falish chwyta swój sprzęt i tak szybko, jak to możliwe, wychodzi przez sekretne drzwi na tyłach swojej kwatery mieszkalnej, zamykając je za sobą. Sekretne drzwi prowadzą do tunelu prowadzącego do kanałów. Po zamknięciu sekretne drzwi można znaleźć udanym testem Mądrości ({@skill Perception}) {@dc 15}.",
                 "Jeśli postacie zaskoczą Falish lub uda im się zakraść, zdaje sobie sprawę, że nie ma szybkiej ucieczki i jest gotowa do pewnego stopnia współpracować, aby wydostać bohaterów z jej domu. W zamian za wolność wyjawia następujące informacje:",
                 {
                   "type": "list",
@@ -1558,7 +1558,7 @@
       "page": 164,
       "id": "012",
       "entries": [
-        "Postacie udające się na zachód od placu zgodnie z otrzymaną wcześniej wskazówką mogą szukać nieodpowiedniej kratki kanalizacyjnej. Trwa to 1 godzinę i kończy się sukcesem w teście Mądrości ({@skill Perception}) {@dc 10}, czy nie ma na nim kratki z zadrapaniami od łomu. Alternatywnie bohaterowie mogą przeprowadzić wywiad z mieszkańcami okolicy, co trwa pół godziny i kończy się sukcesem w teście Charyzmy ({@skill Persuasion}) {@dc 10}, gdzie znajduje się ruszt.",
+        "Postacie udające się na zachód od placu zgodnie z otrzymaną wcześniej wskazówką mogą szukać nieodpowiedniej kratki kanalizacyjnej. Trwa to 1 godzinę i zda test Mądrości ({@skill Perception}) {@dc 10}, czy nie ma na nim kratki z zadrapaniami od łomu. Alternatywnie bohaterowie mogą przeprowadzić wywiad z mieszkańcami okolicy, co trwa pół godziny i zda test Charyzmy ({@skill Persuasion}) {@dc 10}, gdzie znajduje się ruszt.",
         "Ruszt można z sukcesem podciągnąć test Siły {@dc 15}. Po otwarciu kraty przeczytaj:",
         {
           "type": "insetReadaloud",
@@ -1575,7 +1575,7 @@
             "Stoisz po łydki w wodzie kanalizacyjnej, w słabo oświetlonym tunelu. Po obu stronach znajduje się podniesiony chodnik, który wyprowadza cię ze śmierdzącej, pełnej błota wody. Małe lampki mieszczące magiczne płomienie {@quickref Vision and Light||2||słabe światło}. Ściany porastają mchy i porosty."
           ]
         },
-        "Tunel jest słabo oświetlony przez małe {@spell continual flame} latarnie rozmieszczone co około 30 stóp po naprzemiennych stronach wysokiego na 20 stóp tunelu. Tunel kanalizacyjny ma 30 stóp szerokości i biegnie w obu kierunkach. Tunel ma podniesiony chodnik o szerokości 5 stóp i wysokości 5 stóp po obu stronach. W głównym przejściu płynie woda głęboka na 3 metry i śmierdzące odpady.",
+        "Tunel jest słabo oświetlony przez małe {@spell continual flame} latarnie rozmieszczone co około 30 stóp po naprzemiennych stronach wysokiego na 20 stóp tunelu. Tunel kanalizacyjny ma 30 stóp szerokości i biegnie w obu kierunkach. Tunel ma podniesiony chodnik o szerokości 5 stóp i wysokości 5 stóp po obu stronach. W głównym przejściu płynie woda głęboka na 1 stopę i śmierdzące odpady.",
         "{@creature Krenko|KKW} i trzy inne gobliny przybyły tędy, kierując się do jego nowej kryjówki. Postacie mogą dostrzec ślady brudnych butów pozostawionych przez Małe stworzenia na jednym z chodników, udając im się test Mądrości ({@skill Perception}) {@dc 10}. Po znalezieniu odcisków mogą kontynuować ich śledzenie w tunelach kanalizacyjnych, wykonując test Mądrości ({@skill Survival}) {@dc 15}. Za każdy dzień odkąd tu przybyły gobliny, dodaj 5 do ST testu. Poruszanie się po krętych tunelach przy normalnej prędkości spaceru zajmuje 2 godziny. Tunele znajdują się w pobliżu terytorium Golgari, ale nad podziemnym miastem.",
         "Za każdą godzinę, którą drużyna spędza w kanałach, rzuć {@dice d20}. Jeśli wynik wynosi 15 lub więcej, drużyna ma spotkanie określone w wyniku rzutu w tabeli Spotkań w Kanałach.",
         {
@@ -1616,7 +1616,7 @@
             ]
           ]
         },
-        "Tory kończą się przy kolejnym szybie konserwacyjnym w suficie tunelu. Z wału zwisa sznurek; pociągnięcie go powoduje odblokowanie składanej drabinki, po której można z łatwością się wspiąć. Wał zakończony jest rusztem, który z powodzeniem można odsunąć na bok test Siły {@dc 15}.",
+        "Tory kończą się przy kolejnym szybie konserwacyjnym w suficie tunelu. Z szybu zwisa sznurek; pociągnięcie go powoduje odblokowanie składanej drabinki, po której można z łatwością się wspiąć. Szyb zakończony jest rusztem, który z powodzeniem można odsunąć na bok test Siły {@dc 15}.",
         "Bohaterowie pojawiają się w alejce obok starego magazynu w doku nad kanałem w pobliżu Foundry Street, w komisariacie szóstym w dziesiątej dzielnicy. Tory prowadzą aż do magazynu."
       ]
     },
@@ -1633,7 +1633,7 @@
             "Ten tętniący życiem obszar targowy jest pełen kupców, artystów, kupujących i biesiadników. W ciągu dnia Tin Street jest głównym miejscem zakupów i restauracji. Nocą teatry i tawerny ożywają."
           ]
         },
-        "Ulica Tin to jedna z dwóch alei przecinających całą Dziesiątą Dzielnicę (patrz {@book chapter 3|GGR|3|Główne sposoby handlu}). Tam, gdzie przechodzi przez komisariat szósty, bracia Shattergang zajęli znaczną jego część jako swój teren. Uważnie wypatrują aresztantów Azoriusa, członków rywalizujących gangów i każdego, kto zadaje zbyt wiele pytań.",
+        "Ulica Tin to jedna z dwóch alei przecinających całą Dziesiątą Dzielnicę (patrz {@book chapter 3|GGR|3|Główne sposoby handlu}). Tam, gdzie przechodzi przez komisariat szósty, bracia Shattergang zajęli znaczną jego część jako swój teren. Uważnie wypatrują funkcjonariuszy Azoriusa, członków rywalizujących gangów i każdego, kto zadaje zbyt wiele pytań.",
         "Tin Street to także dom Falisha, zbuntowanego handlarza bronią z Izzeta, który za odpowiednią cenę dostarcza przestępcom broń i materiały wybuchowe.",
         {
           "type": "entries",
@@ -1642,8 +1642,8 @@
           "id": "017",
           "entries": [
             "Jeśli test na zebranie plotek zakończy się niepowodzeniem o 5 lub więcej lub bohaterowie z innych powodów zachowują się niedyskretnie podczas przeszukiwania Tin Street, do braci Shattergang dociera wiadomość, o którą ktoś pytał {@creature Krenko|KKW}. Wysyłają niepozornie ubranego, paciorkowego oka {@creature goblin} o imieniu Erko, aby śledzić postacie (około 60 stóp) i zakradać się, aby podsłuchiwać rozmowy. Jeśli pasywna Mądrość postaci ({@skill Perception}) wynik jest równy lub większy od Zręczności goblina ({@skill Stealth}), ta postać zauważy, że jest śledzona lub obserwowana.",
-            "Jeśli Erko zauważy, że drużyna go widziała, spróbuje uciec z powrotem do jednej z kryjówek swojego gangu. Kiedy przemierza ruchliwy rynek Tin Street, możesz przeprowadzić tę scenę jako pościg, korzystając z zasad pościgu i tabeli Komplikacje pościgu miejskiego w {@book chapter 8|DMG|8|Pogoń za komplikacjami} z {@book Przewodnika Mistrza Podziemi|DMG}.",
-            "Oprócz swojej broni Erko nosi flaszkę ognia alchemicznego, którą ciska w pierwszą istotę, która mu zagraża. Zobacz {@book chapter 5|PHB|5|Sprzęt poszukiwawczy} z {@book Podręcznika Gracza|PHB}, aby zapoznać się z zasadami używania ognia alchemika.",
+            "Jeśli Erko zauważy, że drużyna go widziała, spróbuje uciec z powrotem do jednej z kryjówek swojego gangu. Kiedy przemierza ruchliwy rynek Tin Street, możesz przeprowadzić tę scenę jako pościg, korzystając z zasad pościgu i tabeli Komplikacje pościgu miejskiego w {@book chapter 8|DMG|8|Komplikacje Pościgu} z {@book Przewodnika Mistrza Podziemi|DMG}.",
+            "Oprócz swojej broni Erko nosi flaszkę ognia alchemicznego, którą ciska w pierwszą istotę, która mu zagraża. Zobacz {@book chapter 5|PHB|5|Ekwipunek Poszukiwacza Przygód} z {@book Podręcznika Gracza|PHB}, aby zapoznać się z zasadami używania ognia alchemika.",
             "Jeśli postać przesłuchuje Erko i zakończy się sukcesem: test Charyzmy ({@skill Intimidation}) {@dc 10}, goblin wyjawia, że pracuje dla Braci Shattergang, a oni są zainteresowani tym, co dzieje się na ich terenie. W żadnym wypadku nie zdradza ich kryjówki.",
             "Jeśli Erko będzie śledził poszukiwaczy przygód wystarczająco długo, aby odkryć {@creature Krenko|KKW} miejscu, do którego przybywają Bracia Shattergang {@creature Krenko|KKW} kryjówka obowiązuje 2 godziny później."
           ]
@@ -1680,7 +1680,7 @@
               "page": 165,
               "id": "01a",
               "entries": [
-                "Bardzo niewielu kupców na Tin Street zna Falisha, z wyjątkiem goblińskiej alchemicy o imieniu Noggra, która prowadzi aptekę o nazwie Noggra's Remedies. Noggra często opatruje rannych członków gangu po ich bójkach i czasami ukrywa ich przed prawem. Czasami sprzedaje falish alchemiczne substancje, aby ulepszyć swoją broń. Jej początkowy stosunek do partii jest obojętny. Jeśli postać zapyta ją o Falish i powiedzie się: test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 20}, podaje lokalizację Falish. Postać, która oferuje Noggra 10 lub więcej sz, wykonuje ten test z przewagą."
+                "Bardzo niewielu kupców na Tin Street zna Falisha, z wyjątkiem goblińskiej alchemicy o imieniu Noggra, która prowadzi aptekę o nazwie Noggra's Remedies. Noggra często opatruje rannych członków gangu po ich bójkach i czasami ukrywa ich przed prawem. Czasami sprzedaje falish alchemiczne substancje, aby ulepszyć swoją broń. Jej początkowy stosunek do drużyny jest obojętny. Jeśli postać zapyta ją o Falish i powiedzie się: test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 20}, podaje lokalizację Falish. Postać, która oferuje Noggra 10 lub więcej sz, wykonuje ten test z przewagą."
               ]
             },
             {
@@ -1716,7 +1716,7 @@
                 "Za drzwiami widać wąskie schody prowadzące dwadzieścia stóp w dół do miedzianych drzwi w kolorze zielonym, z zamkniętym przesuwanym wizjerem pośrodku."
               ]
             },
-            "Te miedziane drzwi są zamknięte i wymagają udanego testu Zręczności {@dc 15} za pomocą narzędzi złodziei do otwarcia. Można go również otworzyć siłą, jeśli zakończy się sukcesem test Siły {@dc 20}. Drzwi są uwięzione przez {@spell glyph of warding} zaklęcie aktywujące się, gdy postać spróbuje wyłamać zamek lub wyważyć drzwi. Wyzwalane rzuty glifów {@spell sleep} na 3. poziomie, wpływając {@dice 9d8} punkty wytrzymałości stworzeń. Postać, która przeszukuje drzwi w poszukiwaniu pułapek, może wykryć glif z sukcesem w teście Inteligencji ({@skill Investigation}) {@dc 15}.",
+            "Te miedziane drzwi są zamknięte i wymagają udanego testu Zręczności {@dc 15} za pomocą narzędzi złodziei do otwarcia. Można go również otworzyć siłą, zdając test Siły {@dc 20}. Drzwi są uwięzione przez {@spell glyph of warding} zaklęcie aktywujące się, gdy postać spróbuje wyłamać zamek lub wyważyć drzwi. Wyzwalane rzuty glifów {@spell sleep} na 3. poziomie, wpływając {@dice 9d8} punkty wytrzymałości stworzeń. Postać, która przeszukuje drzwi w poszukiwaniu pułapek, może wykryć glif udanym testem Inteligencji ({@skill Investigation}) {@dc 15}.",
             "Kiedy bohaterowie wejdą do pokoju, przeczytaj:",
             {
               "type": "insetReadaloud",
@@ -1726,7 +1726,7 @@
               ]
             },
             "Pokój ten służy jako laboratorium, salon wystawowy i mieszkanie dla Falisha, człowieka {@creature scorchbringer guard|GGR}. Zajmuje się bronią poddaną obróbce alchemicznej i materiałami wybuchowymi. Falish, renegatka wyrzucona z Ligi Izzet, utrzymuje kontakty w gildii, która zapewnia jej materiały, których używa do ulepszania broni. Sprzedaje swoje towary wielu gangom z Dziesiątej Dzielnicy.",
-            "Jeśli postać uruchomi glifową pułapkę na drzwiach, Falish chwyta swój sprzęt i tak szybko, jak to możliwe, wychodzi przez sekretne drzwi na tyłach swojej kwatery mieszkalnej, zamykając je za sobą. Sekretne drzwi prowadzą do tunelu prowadzącego do kanałów. Po zamknięciu sekretne drzwi można znaleźć z sukcesem w teście Mądrości ({@skill Perception}) {@dc 15}.",
+            "Jeśli postać uruchomi glifową pułapkę na drzwiach, Falish chwyta swój sprzęt i tak szybko, jak to możliwe, wychodzi przez sekretne drzwi na tyłach swojej kwatery mieszkalnej, zamykając je za sobą. Sekretne drzwi prowadzą do tunelu prowadzącego do kanałów. Po zamknięciu sekretne drzwi można znaleźć udanym testem Mądrości ({@skill Perception}) {@dc 15}.",
             "Jeśli postacie zaskoczą Falish lub uda im się zakraść, zdaje sobie sprawę, że nie ma szybkiej ucieczki i jest gotowa do pewnego stopnia współpracować, aby wydostać bohaterów z jej domu. W zamian za wolność wyjawia następujące informacje:",
             {
               "type": "list",
@@ -1756,8 +1756,8 @@
       "id": "017",
       "entries": [
         "Jeśli test na zebranie plotek zakończy się niepowodzeniem o 5 lub więcej lub bohaterowie z innych powodów zachowują się niedyskretnie podczas przeszukiwania Tin Street, do braci Shattergang dociera wiadomość, o którą ktoś pytał {@creature Krenko|KKW}. Wysyłają niepozornie ubranego, paciorkowego oka {@creature goblin} o imieniu Erko, aby śledzić postacie (około 60 stóp) i zakradać się, aby podsłuchiwać rozmowy. Jeśli pasywna Mądrość postaci ({@skill Perception}) wynik jest równy lub większy od Zręczności goblina ({@skill Stealth}), ta postać zauważy, że jest śledzona lub obserwowana.",
-        "Jeśli Erko zauważy, że drużyna go widziała, spróbuje uciec z powrotem do jednej z kryjówek swojego gangu. Kiedy przemierza ruchliwy rynek Tin Street, możesz przeprowadzić tę scenę jako pościg, korzystając z zasad pościgu i tabeli Komplikacje pościgu miejskiego w {@book chapter 8|DMG|8|Pogoń za komplikacjami} z {@book Przewodnika Mistrza Podziemi|DMG}.",
-        "Oprócz swojej broni Erko nosi flaszkę ognia alchemicznego, którą ciska w pierwszą istotę, która mu zagraża. Zobacz {@book chapter 5|PHB|5|Sprzęt poszukiwawczy} z {@book Podręcznika Gracza|PHB}, aby zapoznać się z zasadami używania ognia alchemika.",
+        "Jeśli Erko zauważy, że drużyna go widziała, spróbuje uciec z powrotem do jednej z kryjówek swojego gangu. Kiedy przemierza ruchliwy rynek Tin Street, możesz przeprowadzić tę scenę jako pościg, korzystając z zasad pościgu i tabeli Komplikacje pościgu miejskiego w {@book chapter 8|DMG|8|Komplikacje Pościgu} z {@book Przewodnika Mistrza Podziemi|DMG}.",
+        "Oprócz swojej broni Erko nosi flaszkę ognia alchemicznego, którą ciska w pierwszą istotę, która mu zagraża. Zobacz {@book chapter 5|PHB|5|Ekwipunek Poszukiwacza Przygód} z {@book Podręcznika Gracza|PHB}, aby zapoznać się z zasadami używania ognia alchemika.",
         "Jeśli postać przesłuchuje Erko i zakończy się sukcesem: test Charyzmy ({@skill Intimidation}) {@dc 10}, goblin wyjawia, że pracuje dla Braci Shattergang, a oni są zainteresowani tym, co dzieje się na ich terenie. W żadnym wypadku nie zdradza ich kryjówki.",
         "Jeśli Erko będzie śledził poszukiwaczy przygód wystarczająco długo, aby odkryć {@creature Krenko|KKW} miejscu, do którego przybywają Bracia Shattergang {@creature Krenko|KKW} kryjówka obowiązuje 2 godziny później."
       ]
@@ -1794,7 +1794,7 @@
           "page": 165,
           "id": "01a",
           "entries": [
-            "Bardzo niewielu kupców na Tin Street zna Falisha, z wyjątkiem goblińskiej alchemicy o imieniu Noggra, która prowadzi aptekę o nazwie Noggra's Remedies. Noggra często opatruje rannych członków gangu po ich bójkach i czasami ukrywa ich przed prawem. Czasami sprzedaje falish alchemiczne substancje, aby ulepszyć swoją broń. Jej początkowy stosunek do partii jest obojętny. Jeśli postać zapyta ją o Falish i powiedzie się: test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 20}, podaje lokalizację Falish. Postać, która oferuje Noggra 10 lub więcej sz, wykonuje ten test z przewagą."
+            "Bardzo niewielu kupców na Tin Street zna Falisha, z wyjątkiem goblińskiej alchemicy o imieniu Noggra, która prowadzi aptekę o nazwie Noggra's Remedies. Noggra często opatruje rannych członków gangu po ich bójkach i czasami ukrywa ich przed prawem. Czasami sprzedaje falish alchemiczne substancje, aby ulepszyć swoją broń. Jej początkowy stosunek do drużyny jest obojętny. Jeśli postać zapyta ją o Falish i powiedzie się: test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 20}, podaje lokalizację Falish. Postać, która oferuje Noggra 10 lub więcej sz, wykonuje ten test z przewagą."
           ]
         },
         {
@@ -1823,7 +1823,7 @@
       "page": 165,
       "id": "01a",
       "entries": [
-        "Bardzo niewielu kupców na Tin Street zna Falisha, z wyjątkiem goblińskiej alchemicy o imieniu Noggra, która prowadzi aptekę o nazwie Noggra's Remedies. Noggra często opatruje rannych członków gangu po ich bójkach i czasami ukrywa ich przed prawem. Czasami sprzedaje falish alchemiczne substancje, aby ulepszyć swoją broń. Jej początkowy stosunek do partii jest obojętny. Jeśli postać zapyta ją o Falish i powiedzie się: test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 20}, podaje lokalizację Falish. Postać, która oferuje Noggra 10 lub więcej sz, wykonuje ten test z przewagą."
+        "Bardzo niewielu kupców na Tin Street zna Falisha, z wyjątkiem goblińskiej alchemicy o imieniu Noggra, która prowadzi aptekę o nazwie Noggra's Remedies. Noggra często opatruje rannych członków gangu po ich bójkach i czasami ukrywa ich przed prawem. Czasami sprzedaje falish alchemiczne substancje, aby ulepszyć swoją broń. Jej początkowy stosunek do drużyny jest obojętny. Jeśli postać zapyta ją o Falish i powiedzie się: test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 20}, podaje lokalizację Falish. Postać, która oferuje Noggra 10 lub więcej sz, wykonuje ten test z przewagą."
       ]
     },
     "0:01b": {
@@ -1857,7 +1857,7 @@
             "Za drzwiami widać wąskie schody prowadzące dwadzieścia stóp w dół do miedzianych drzwi w kolorze zielonym, z zamkniętym przesuwanym wizjerem pośrodku."
           ]
         },
-        "Te miedziane drzwi są zamknięte i wymagają udanego testu Zręczności {@dc 15} za pomocą narzędzi złodziei do otwarcia. Można go również otworzyć siłą, jeśli zakończy się sukcesem test Siły {@dc 20}. Drzwi są uwięzione przez {@spell glyph of warding} zaklęcie aktywujące się, gdy postać spróbuje wyłamać zamek lub wyważyć drzwi. Wyzwalane rzuty glifów {@spell sleep} na 3. poziomie, wpływając {@dice 9d8} punkty wytrzymałości stworzeń. Postać, która przeszukuje drzwi w poszukiwaniu pułapek, może wykryć glif z sukcesem w teście Inteligencji ({@skill Investigation}) {@dc 15}.",
+        "Te miedziane drzwi są zamknięte i wymagają udanego testu Zręczności {@dc 15} za pomocą narzędzi złodziei do otwarcia. Można go również otworzyć siłą, zdając test Siły {@dc 20}. Drzwi są uwięzione przez {@spell glyph of warding} zaklęcie aktywujące się, gdy postać spróbuje wyłamać zamek lub wyważyć drzwi. Wyzwalane rzuty glifów {@spell sleep} na 3. poziomie, wpływając {@dice 9d8} punkty wytrzymałości stworzeń. Postać, która przeszukuje drzwi w poszukiwaniu pułapek, może wykryć glif udanym testem Inteligencji ({@skill Investigation}) {@dc 15}.",
         "Kiedy bohaterowie wejdą do pokoju, przeczytaj:",
         {
           "type": "insetReadaloud",
@@ -1867,7 +1867,7 @@
           ]
         },
         "Pokój ten służy jako laboratorium, salon wystawowy i mieszkanie dla Falisha, człowieka {@creature scorchbringer guard|GGR}. Zajmuje się bronią poddaną obróbce alchemicznej i materiałami wybuchowymi. Falish, renegatka wyrzucona z Ligi Izzet, utrzymuje kontakty w gildii, która zapewnia jej materiały, których używa do ulepszania broni. Sprzedaje swoje towary wielu gangom z Dziesiątej Dzielnicy.",
-        "Jeśli postać uruchomi glifową pułapkę na drzwiach, Falish chwyta swój sprzęt i tak szybko, jak to możliwe, wychodzi przez sekretne drzwi na tyłach swojej kwatery mieszkalnej, zamykając je za sobą. Sekretne drzwi prowadzą do tunelu prowadzącego do kanałów. Po zamknięciu sekretne drzwi można znaleźć z sukcesem w teście Mądrości ({@skill Perception}) {@dc 15}.",
+        "Jeśli postać uruchomi glifową pułapkę na drzwiach, Falish chwyta swój sprzęt i tak szybko, jak to możliwe, wychodzi przez sekretne drzwi na tyłach swojej kwatery mieszkalnej, zamykając je za sobą. Sekretne drzwi prowadzą do tunelu prowadzącego do kanałów. Po zamknięciu sekretne drzwi można znaleźć udanym testem Mądrości ({@skill Perception}) {@dc 15}.",
         "Jeśli postacie zaskoczą Falish lub uda im się zakraść, zdaje sobie sprawę, że nie ma szybkiej ucieczki i jest gotowa do pewnego stopnia współpracować, aby wydostać bohaterów z jej domu. W zamian za wolność wyjawia następujące informacje:",
         {
           "type": "list",
@@ -1980,7 +1980,7 @@
           "page": 167,
           "id": "026",
           "entries": [
-            "Wszyscy członkowie gangu {@creature Krenko|KKW} to {@creature Goblin gang member|kkw|członkowie gangu goblinów}. Każdy goblin nosi gwizdek (noszony na linie na szyi), w który może zadąć, aby włączyć alarm. Goblin może nosić inny przedmiot, który zdobył gdzie indziej i wykorzystać go w walce, jeśli nadarzy się okazja. Możesz rzucić lub wybrać jeden z przedmiotów z tabeli Posiadłości Gangu Goblinów. Więcej informacji na temat tych pozycji można znaleźć w {@book chapter 5|PHB|5|Sprzęt poszukiwawczy} w {@book Podręczniku Gracza|PHB}.",
+            "Wszyscy członkowie gangu {@creature Krenko|KKW} to {@creature Goblin gang member|kkw|członkowie gangu goblinów}. Każdy goblin nosi gwizdek (noszony na linie na szyi), w który może zadąć, aby włączyć alarm. Goblin może nosić inny przedmiot, który zdobył gdzie indziej i wykorzystać go w walce, jeśli nadarzy się okazja. Możesz rzucić lub wybrać jeden z przedmiotów z tabeli Posiadłości Gangu Goblinów. Więcej informacji na temat tych pozycji można znaleźć w {@book chapter 5|PHB|5|Ekwipunek Poszukiwacza Przygód} w {@book Podręczniku Gracza|PHB}.",
             {
               "type": "table",
               "caption": "Majątek gangu goblinów",
@@ -2011,7 +2011,7 @@
                 ],
                 [
                   "17-18",
-                  "Kotlety"
+                  "Kolce Bojowe"
                 ],
                 [
                   "19-20",
@@ -2068,7 +2068,7 @@
       "page": 167,
       "id": "026",
       "entries": [
-        "Wszyscy członkowie gangu {@creature Krenko|KKW} to {@creature Goblin gang member|kkw|członkowie gangu goblinów}. Każdy goblin nosi gwizdek (noszony na linie na szyi), w który może zadąć, aby włączyć alarm. Goblin może nosić inny przedmiot, który zdobył gdzie indziej i wykorzystać go w walce, jeśli nadarzy się okazja. Możesz rzucić lub wybrać jeden z przedmiotów z tabeli Posiadłości Gangu Goblinów. Więcej informacji na temat tych pozycji można znaleźć w {@book chapter 5|PHB|5|Sprzęt poszukiwawczy} w {@book Podręczniku Gracza|PHB}.",
+        "Wszyscy członkowie gangu {@creature Krenko|KKW} to {@creature Goblin gang member|kkw|członkowie gangu goblinów}. Każdy goblin nosi gwizdek (noszony na linie na szyi), w który może zadąć, aby włączyć alarm. Goblin może nosić inny przedmiot, który zdobył gdzie indziej i wykorzystać go w walce, jeśli nadarzy się okazja. Możesz rzucić lub wybrać jeden z przedmiotów z tabeli Posiadłości Gangu Goblinów. Więcej informacji na temat tych pozycji można znaleźć w {@book chapter 5|PHB|5|Ekwipunek Poszukiwacza Przygód} w {@book Podręczniku Gracza|PHB}.",
         {
           "type": "table",
           "caption": "Majątek gangu goblinów",
@@ -2099,7 +2099,7 @@
             ],
             [
               "17-18",
-              "Kotlety"
+              "Kolce Bojowe"
             ],
             [
               "19-20",
@@ -2173,7 +2173,7 @@
           "width": 2513,
           "height": 3338,
           "credit": "Dyson Logos",
-          "imageType": "mapa",
+          "imageType": "map",
           "title": "Mapa 4.11: Kryjówka Krenko",
           "grid": {
             "type": "square",
@@ -2190,12 +2190,12 @@
           "page": 168,
           "id": "02c",
           "entries": [
-            "Ten pokój jest nieoświetlony. Jeśli postacie mają {@sense darkvision} lub źródło światła, opisz pomieszczenie w następujący sposób:",
+            "Ten pokój jest nieoświetlony. Jeśli postacie mają {@sense darkvision||widzenie w ciemności} lub źródło światła, opisz pomieszczenie w następujący sposób:",
             {
               "type": "insetReadaloud",
               "id": "02d",
               "entries": [
-                "Pokój ten ma powierzchnię dwudziestu stóp kwadratowych i sufit wysoki na trzy metry. Wygląda na biuro i prowizoryczne pomieszczenia mieszkalne. Na środku pokoju stoi ciężki drewniany stół, otoczony sześcioma krzesłami. Pod nim znajduje się żelazna skrzynia. Od południa znajduje się łóżko przykryte kocami. Obok znajduje się worek pełen ubrań i resztek kilku posiłków podawanych na eleganckiej zastawie stołowej. Drzwi znajdują się pośrodku ściany od wschodu, a obok nich znajduje się duże okno, z którego roztacza się widok na magazyn znajdujący się za nimi."
+                "Pokój ten ma powierzchnię dwudziestu stóp kwadratowych i sufit wysoki na dziesięć stóp. Wygląda na biuro i prowizoryczne pomieszczenia mieszkalne. Na środku pokoju stoi ciężki drewniany stół, otoczony sześcioma krzesłami. Pod nim znajduje się żelazna skrzynia. Od południa znajduje się łóżko przykryte kocami. Obok znajduje się worek pełen ubrań i resztek kilku posiłków podawanych na eleganckiej zastawie stołowej. Drzwi znajdują się pośrodku ściany od wschodu, a obok nich znajduje się duże okno, z którego roztacza się widok na magazyn znajdujący się za nimi."
               ]
             },
             "{@b Krenko} (patrz poniżej) zaszył się tutaj - z dwoma {@creature Goblin Boss||goblińscy bossowie}, które służą mu jako jego egzekutorzy - planując wyprzedzający atak na Braci Shattergang. Oprócz swojej broni {@creature Krenko|KKW} nosi fiolkę z kwasem, flaszkę ognia alchemicznego, worek koteczków, fiolkę z podstawową trucizną i klucz do żelaznej skrzyni skarbowej (patrz \"Skarb\" poniżej).",
@@ -2212,7 +2212,7 @@
         },
         {
           "type": "entries",
-          "name": "Wybieg",
+          "name": "Pomost",
           "page": 168,
           "id": "02f",
           "entries": [
@@ -2232,7 +2232,7 @@
         },
         {
           "type": "entries",
-          "name": "Główne piętro",
+          "name": "Parter",
           "page": 168,
           "id": "031",
           "entries": [
@@ -2242,7 +2242,7 @@
               "id": "032",
               "entries": [
                 "Świecące światło latarni ukazuje magazyn zwęglony przez pożar. Od północy i południa znajdują się duże, wzmocnione żelazem drzwi wykuszowe, obsługiwane z ziemi za pomocą łańcuchów i kół pasowych. Ściana zachodnia ma pośrodku kwadratowe pomieszczenie, które zajmuje część podłogi magazynu o wymiarach dwadzieścia na dwadzieścia stóp. Pomieszczenie posiada drzwi i okno od strony środka piętra magazynu.",
-                "Wybieg otacza wnętrze dwadzieścia stóp nad podłogą. Prowadzą do niego schody w pobliżu środka wschodniej ściany. Po całym magazynie walają się dziesiątki dużych pudeł i skrzyń, których integralność jest zagrożona ze względu na zniszczenia spowodowane pożarem. Przez środek pomieszczenia biegnie para drewnianych poręczy. Na szynach stoi ogromny drewniany wózek na kołach. Nad wozem góruje wysoki na trzy metry, pokryty sadzą żelazny posąg. Wygląda nieco humanoidalnie, z wyrostkami przypominającymi pazury na końcach ramion. Zamiast głowy znajduje się wnęka zawierająca siedzisko otoczone szeregiem dźwigni."
+                "Wybieg otacza wnętrze dwadzieścia stóp nad podłogą. Prowadzą do niego schody w pobliżu środka wschodniej ściany. Po całym magazynie walają się dziesiątki dużych pudeł i skrzyń, których integralność jest zagrożona ze względu na zniszczenia spowodowane pożarem. Przez środek pomieszczenia biegnie para drewnianych poręczy. Na szynach stoi ogromny drewniany wózek na kołach. Nad wozem góruje wysoki na dziesięć stóp, pokryty sadzą żelazny posąg. Wygląda nieco humanoidalnie, z wyrostkami przypominającymi pazury na końcach ramion. Zamiast głowy znajduje się wnęka zawierająca siedzisko otoczone szeregiem dźwigni."
               ]
             },
             "Zadanie 20 lub więcej obrażeń drzwiom wykuszowym tworzy dziurę, przez którą może przejść średnie lub mniejsze stworzenie. Postać może wykorzystać akcję, aby otworzyć drzwi do wykuszu za pomocą systemu kół pasowych.",
@@ -2270,12 +2270,12 @@
       "page": 168,
       "id": "02c",
       "entries": [
-        "Ten pokój jest nieoświetlony. Jeśli postacie mają {@sense darkvision} lub źródło światła, opisz pomieszczenie w następujący sposób:",
+        "Ten pokój jest nieoświetlony. Jeśli postacie mają {@sense darkvision||widzenie w ciemności} lub źródło światła, opisz pomieszczenie w następujący sposób:",
         {
           "type": "insetReadaloud",
           "id": "02d",
           "entries": [
-            "Pokój ten ma powierzchnię dwudziestu stóp kwadratowych i sufit wysoki na trzy metry. Wygląda na biuro i prowizoryczne pomieszczenia mieszkalne. Na środku pokoju stoi ciężki drewniany stół, otoczony sześcioma krzesłami. Pod nim znajduje się żelazna skrzynia. Od południa znajduje się łóżko przykryte kocami. Obok znajduje się worek pełen ubrań i resztek kilku posiłków podawanych na eleganckiej zastawie stołowej. Drzwi znajdują się pośrodku ściany od wschodu, a obok nich znajduje się duże okno, z którego roztacza się widok na magazyn znajdujący się za nimi."
+            "Pokój ten ma powierzchnię dwudziestu stóp kwadratowych i sufit wysoki na dziesięć stóp. Wygląda na biuro i prowizoryczne pomieszczenia mieszkalne. Na środku pokoju stoi ciężki drewniany stół, otoczony sześcioma krzesłami. Pod nim znajduje się żelazna skrzynia. Od południa znajduje się łóżko przykryte kocami. Obok znajduje się worek pełen ubrań i resztek kilku posiłków podawanych na eleganckiej zastawie stołowej. Drzwi znajdują się pośrodku ściany od wschodu, a obok nich znajduje się duże okno, z którego roztacza się widok na magazyn znajdujący się za nimi."
           ]
         },
         "{@b Krenko} (patrz poniżej) zaszył się tutaj - z dwoma {@creature Goblin Boss||goblińscy bossowie}, które służą mu jako jego egzekutorzy - planując wyprzedzający atak na Braci Shattergang. Oprócz swojej broni {@creature Krenko|KKW} nosi fiolkę z kwasem, flaszkę ognia alchemicznego, worek koteczków, fiolkę z podstawową trucizną i klucz do żelaznej skrzyni skarbowej (patrz \"Skarb\" poniżej).",
@@ -2301,7 +2301,7 @@
     },
     "0:02f": {
       "type": "entries",
-      "name": "Wybieg",
+      "name": "Pomost",
       "page": 168,
       "id": "02f",
       "entries": [
@@ -2331,7 +2331,7 @@
     },
     "0:031": {
       "type": "entries",
-      "name": "Główne piętro",
+      "name": "Parter",
       "page": 168,
       "id": "031",
       "entries": [
@@ -2341,7 +2341,7 @@
           "id": "032",
           "entries": [
             "Świecące światło latarni ukazuje magazyn zwęglony przez pożar. Od północy i południa znajdują się duże, wzmocnione żelazem drzwi wykuszowe, obsługiwane z ziemi za pomocą łańcuchów i kół pasowych. Ściana zachodnia ma pośrodku kwadratowe pomieszczenie, które zajmuje część podłogi magazynu o wymiarach dwadzieścia na dwadzieścia stóp. Pomieszczenie posiada drzwi i okno od strony środka piętra magazynu.",
-            "Wybieg otacza wnętrze dwadzieścia stóp nad podłogą. Prowadzą do niego schody w pobliżu środka wschodniej ściany. Po całym magazynie walają się dziesiątki dużych pudeł i skrzyń, których integralność jest zagrożona ze względu na zniszczenia spowodowane pożarem. Przez środek pomieszczenia biegnie para drewnianych poręczy. Na szynach stoi ogromny drewniany wózek na kołach. Nad wozem góruje wysoki na trzy metry, pokryty sadzą żelazny posąg. Wygląda nieco humanoidalnie, z wyrostkami przypominającymi pazury na końcach ramion. Zamiast głowy znajduje się wnęka zawierająca siedzisko otoczone szeregiem dźwigni."
+            "Wybieg otacza wnętrze dwadzieścia stóp nad podłogą. Prowadzą do niego schody w pobliżu środka wschodniej ściany. Po całym magazynie walają się dziesiątki dużych pudeł i skrzyń, których integralność jest zagrożona ze względu na zniszczenia spowodowane pożarem. Przez środek pomieszczenia biegnie para drewnianych poręczy. Na szynach stoi ogromny drewniany wózek na kołach. Nad wozem góruje wysoki na dziesięć stóp, pokryty sadzą żelazny posąg. Wygląda nieco humanoidalnie, z wyrostkami przypominającymi pazury na końcach ramion. Zamiast głowy znajduje się wnęka zawierająca siedzisko otoczone szeregiem dźwigni."
           ]
         },
         "Zadanie 20 lub więcej obrażeń drzwiom wykuszowym tworzy dziurę, przez którą może przejść średnie lub mniejsze stworzenie. Postać może wykorzystać akcję, aby otworzyć drzwi do wykuszu za pomocą systemu kół pasowych.",
@@ -2374,7 +2374,7 @@
           "items": [
             "Bez jego przywództwa gangi goblinów pogrążyły się w chaosie, a jedyną rzeczą, która powstrzymuje Braci Shattergang przed wysadzeniem w powietrze, jest jego gang - pod przewodnictwem niego.",
             "Podkreśla, że zabicie Dargiga było aktem samoobrony i że został wrobiony przez Legion Boros, który, jak podejrzewa, jest w zmowie z braćmi Shattergang. Postacie, które odniosły sukces na test Mądrości ({@skill Insight}) {@dc 16}, czy kłamie, subtelnie spoglądając poza nie, wypowiadając swoją prośbę.",
-            "{@creature Krenko|KKW} jest skłonny zaproponować partii układ. Przekaże im wszystko, co znajduje się w jego sejfie biurowym, jeśli powiedzą Nassiusowi, że go nie znaleźli.",
+            "{@creature Krenko|KKW} jest skłonny zaproponować drużyny układ. Przekaże im wszystko, co znajduje się w jego sejfie biurowym, jeśli powiedzą Nassiusowi, że go nie znaleźli.",
             "{@creature Krenko|KKW} ostrzega drużynę, że Nassius nie jest tym, czym się wydaje. {@creature Krenko|KKW} podejrzewa, że Nassius siedzi w czyjejś kieszeni, ale nie wie, kim jest ten ktoś."
           ]
         },
@@ -2395,7 +2395,7 @@
             "Gdy deszcz przechodzi w ulewę, udajesz się na obrzeża Dziesiątej Dzielnicy. Zostaniesz skierowany do starego spichlerza, który Nassius wybrał jako miejsce spotkania. Mokry, rozpadający się gliniany budynek stoi na nieuprawianym polu i jest porośnięty wszelkiego rodzaju roślinnością, prawie całkowicie odzyskaną przez dziką przyrodę. Nassius wychodzi z holu na pole, trzymając małą torebkę i otoczony przez dwóch ciężko uzbrojonych strażników."
           ]
         },
-        "Nassius poprosił Azoriusa o pomoc, ale przyprowadził także dwóch ludzi {@creature veteran||weterani} nie nosząc żadnych oczywistych identyfikatorów gildii, które mogłyby pomóc w zabraniu {@creature Krenko|KKW} do aresztu. Sześć Azoriuszów {@creature Soldier|GGR|żołnierski} są ukryte w różnych miejscach w odległości od 50 do 30 stóp od spichlerza, gotowe do ujarzmienia postaci, które wykonają niewłaściwy ruch, lub do pokonania {@creature Krenko|KKW} jeśli spróbuje uciec.",
+        "Nassius poprosił Azoriusa o pomoc, ale przyprowadził także dwóch ludzi {@creature veteran||weterani} nie nosząc żadnych oczywistych identyfikatorów gildii, które mogłyby pomóc w zabraniu {@creature Krenko|KKW} do aresztu. Sześć Azoriuszów {@creature Soldier|GGR|żołnierski} są ukryte w różnych miejscach w odległości od 50 do 100 stóp od spichlerza, gotowe do ujarzmienia postaci, które wykonają niewłaściwy ruch, lub do pokonania {@creature Krenko|KKW} jeśli spróbuje uciec.",
         "Nassius chce, aby bohaterowie zakończyli wymianę bez zamieszania i wrócili do domu. Pyta ich, czy kwestionowali {@creature Krenko|KKW} i opowiedzenie, co powiedział im goblin. {@creature Krenko|KKW} próbuje nazwać Nassiusa kłamcą i skorumpowanym urzędnikiem, ale weterani Nassiusa zaczynają się krztusić {@creature Krenko|KKW} żeby przestał mówić.",
         "Nassius nie odpowiada na żadne pytania dotyczące tego, dokąd zabiera {@creature Krenko|KKW} ani nie odniósł się do prawdziwości jakichkolwiek twierdzeń o korupcji. Zaznacza, że pełni funkcję Paktu Gildii i ją przyjmuje {@creature Krenko|KKW} w imię dobra miasta. Bracia Shattergang nadal mogą przejąć władzę {@creature Krenko|KKW} gangu, ale prawdopodobnie bez wyniszczającej wojny gangów.",
         {
@@ -2575,7 +2575,7 @@
             },
             {
               "type": "item",
-              "name": "Dodatkowy kierunek artystyczny",
+              "name": "Dodatkowe Kierownictwo Artystyczne",
               "entries": [
                 "Jeremy Jarvis, Jeremy Cranford, Pamela Ansman-Wolfe, Taylor Ingvarsson, Dawn Murin, Cynthia Sheppard, Andrew Vallas, Mark Winters"
               ]

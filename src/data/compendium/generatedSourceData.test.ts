@@ -54,7 +54,7 @@ describe('generated 5etools source collections', () => {
 
   it('localizes name categories and maps monster features to the DMG', () => {
     expect(plNames['name-human-xge']?.name).toBe('Człowiek');
-    expect(plNames['name-dragonborn-xge']?.name).toBe('Smokoludź');
+    expect(plNames['name-dragonborn-xge']?.name).toBe('Smokorodzony');
     expect(monsterfeatures.items.every((item) => item.source === 'DMG')).toBe(true);
     const localizedMonsterfeatures = plMonsterfeatures as Record<string, unknown>;
     expect(monsterfeatures.items.every((item) => localizedMonsterfeatures[item.id])).toBe(
@@ -81,7 +81,7 @@ describe('generated 5etools source collections', () => {
     );
     const localized = localizeEntry(azaka!, plBestiary);
     expect(localized).toMatchObject({
-      name: 'Azaka Burzowy Kieł',
+      name: 'Azaka Stormfang',
       speed: '30 stóp (40 stóp w formie tygrysa)',
     });
     expect(localized.traits?.[0]?.name).toBe('Zmiennokształtność');
@@ -104,7 +104,7 @@ describe('generated 5etools source collections', () => {
     expect(plBestiary['zombie']?.name).toBe('Zombie');
     expect(plBestiary['fiend-cultist']?.name).toBe('Czarci Kultysta');
     expect(plBestiary['pit-fiend']?.name).toBe('Czart Otchłani');
-    expect(plBestiary['displacer-fiend']?.name).toBe('Wysiedlający Czart');
+    expect(plBestiary['displacer-fiend']?.name).toBe('Przemieszczający Czart');
     expect(plSpecies['goblin']?.name).toBe('Goblin');
     expect(plSpecies['goblin-ixalan']?.parentRace).toBe('Goblin');
     expect(plSpecies['zombie']?.name).toBe('Zombie');

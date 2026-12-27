@@ -1,7 +1,10 @@
-import { useMemo, useRef, useState } from 'react';
-import { Award, IdCard, Minus, Plus, Trash2 } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Award, IdCard, Minus, Plus, Trash2, Users } from 'lucide-react';
 import { sourceName } from '@/data/compendium/sources';
 import { Link } from '@/i18n/path';
+import { isDmCharacter } from '@/features/character/model';
+import { useCharacterList, useCharacterStore } from '@/features/character/store';
+import { partyGroups } from '@/features/party/party';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
 import { OriginalName } from '@/features/ui/OriginalName';
@@ -20,6 +23,7 @@ import {
   DIFFICULTIES,
   ENCOUNTER_COUNT_LIMIT,
   ENCOUNTER_GROUP_LIMIT,
+  ENCOUNTER_KEY,
   ENCOUNTER_ROSTER_LIMIT,
   monsterXp,
   partyNumber,
@@ -39,6 +43,20 @@ export function EncounterCalculatorPage() {
   const [transferOpen, setTransferOpen] = useState(false);
   const [awardOpen, setAwardOpen] = useState(false);
   const [transferred, setTransferred] = useState<{ count: number; saved: boolean }>();
+  const characters = useCharacterList();
+  const ownParty = partyGroups(characters.filter((item) => !isDmCharacter(item)));
+  const usesOwnParty =
+    JSON.stringify(ownParty.map(({ count, level }) => [count, level])) ===
+    JSON.stringify(party.map(({ count, level }) => [count, level]));
+  useEffect(() => {
+    const own = partyGroups(
+      Object.values(useCharacterStore.getState().characters).filter(
+        (item) => !isDmCharacter(item),
+      ),
+    ).slice(0, ENCOUNTER_GROUP_LIMIT);
+    if (localStorage.getItem(ENCOUNTER_KEY) === null && own.length)
+      useEncounterStore.getState().edit({ party: own });
+  }, []);
   const catalog = useEncounterCatalog(params.get('monster') ?? undefined, retry);
   const addGroup = useRef<HTMLButtonElement>(null);
   const rosterTitle = useRef<HTMLHeadingElement>(null);
@@ -158,11 +176,11 @@ export function EncounterCalculatorPage() {
           ref={draftTitle}
           tabIndex={-1}
           id="encounter-draft-title"
-          className="section-title [overflow-wrap:anywhere]"
+          className="panel-title [overflow-wrap:anywhere]"
         >
           {name.trim() || t('encounter.draft')}
         </h2>
-        <div role="status" className="grid gap-3 sm:grid-cols-3">
+        <div role="status" className="grid gap-3 grid-cols-1 sm:grid-cols-3">
           <div>
             <p className="field-label">
               {t(incomplete ? 'encounter.knownXp' : 'encounter.totalXp')}
@@ -224,7 +242,7 @@ export function EncounterCalculatorPage() {
         <h2 id="encounter-party-title" className="panel-title">
           {t('encounter.party')}
         </h2>
-        <div className="grid items-start gap-4 lg:grid-cols-2">
+        <div className="grid items-start gap-4 grid-cols-1 lg:grid-cols-2">
           <div className="space-y-3">
             {party.map((group, index) => (
               <div
@@ -270,7 +288,7 @@ export function EncounterCalculatorPage() {
                 })}
                 {party.length > 1 && (
                   <IconButton
-                    variant="ghost"
+                    variant="remove"
                     label={t('encounter.removePartyGroup', { n: index + 1 })}
                     onClick={() => {
                       edit({ party: party.filter((item) => item.id !== group.id) });
@@ -282,6 +300,13 @@ export function EncounterCalculatorPage() {
                 )}
               </div>
             ))}
+            {ownParty.length > 0 &&
+              ownParty.length <= ENCOUNTER_GROUP_LIMIT &&
+              !usesOwnParty && (
+                <Button onClick={() => edit({ party: ownParty })}>
+                  <Users size={16} aria-hidden="true" /> {t('encounter.useOwnParty')}
+                </Button>
+              )}
             <Button
               ref={addGroup}
               disabled={party.length >= ENCOUNTER_GROUP_LIMIT}
@@ -310,7 +335,7 @@ export function EncounterCalculatorPage() {
               </Select>
             </label>
             {budget ? (
-              <dl className="grid grid-cols-3 gap-2 text-sm">
+              <dl className="grid grid-cols-1 gap-2 text-sm xs:grid-cols-3">
                 {DIFFICULTIES.map((key) => (
                   <div className="min-w-0 [overflow-wrap:anywhere]" key={key}>
                     <dt className="field-label">{t('encounter.' + key)}</dt>
@@ -327,7 +352,7 @@ export function EncounterCalculatorPage() {
         </div>
       </section>
 
-      <div className="grid items-start gap-6 lg:grid-cols-2">
+      <div className="grid items-start gap-6 grid-cols-1 xl:grid-cols-2">
         <EncounterCatalog
           catalog={catalog}
           retry={() => setRetry((value) => value + 1)}
@@ -365,7 +390,7 @@ export function EncounterCalculatorPage() {
                 </Link>
               )}
               <Button disabled={!monsters.length} onClick={() => setTransferOpen(true)}>
-                {t('encounter.transferTitle')}
+                <Plus size={16} aria-hidden="true" /> {t('encounter.transferTitle')}
               </Button>
             </div>
           </div>
@@ -450,7 +475,7 @@ export function EncounterCalculatorPage() {
                           patchMonster(monster.id, { count: monster.count - 1 })
                         }
                       >
-                        <Minus size={14} aria-hidden="true" />
+                        <Minus size={16} aria-hidden="true" />
                       </IconButton>
                       <span className="min-w-6 text-center tabular-nums">
                         {monster.count}
@@ -463,7 +488,7 @@ export function EncounterCalculatorPage() {
                           patchMonster(monster.id, { count: monster.count + 1 })
                         }
                       >
-                        <Plus size={14} aria-hidden="true" />
+                        <Plus size={16} aria-hidden="true" />
                       </IconButton>
                       <Button
                         ref={(element) => {
@@ -475,7 +500,7 @@ export function EncounterCalculatorPage() {
                         aria-label={t('encounter.removeCreature', { name: monster.name })}
                         onClick={() => removeMonster(monster, index)}
                       >
-                        <Trash2 size={14} aria-hidden="true" /> {t('common.delete')}
+                        <Trash2 size={16} aria-hidden="true" /> {t('common.delete')}
                       </Button>
                     </div>
                   </li>

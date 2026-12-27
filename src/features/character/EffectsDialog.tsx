@@ -157,7 +157,6 @@ function EffectEditor({
               <label className="flex min-w-0 flex-col gap-1 text-xs">
                 <span className="field-label">{t('character.effects.bonus')}</span>
                 <TextInput
-                  inputMode="numeric"
                   value={bonusText[index]!}
                   onChange={(event) =>
                     setBonusText((current) =>
@@ -198,8 +197,8 @@ function EffectEditor({
                 </label>
               )}
               <IconButton
+                variant="remove"
                 size="sm"
-                variant="ghost"
                 className="self-end"
                 label={t('character.effects.removeModifier', { number: index + 1 })}
                 onClick={() => {
@@ -210,7 +209,7 @@ function EffectEditor({
                   setBonusText((current) => current.filter((_, at) => at !== index));
                 }}
               >
-                <Trash2 size={14} aria-hidden="true" />
+                <Trash2 size={16} aria-hidden="true" />
               </IconButton>
             </div>
           );
@@ -227,7 +226,7 @@ function EffectEditor({
             setBonusText((current) => [...current, '0']);
           }}
         >
-          <Plus size={14} aria-hidden="true" />
+          <Plus size={16} aria-hidden="true" />
           {t('character.effects.addModifier')}
         </Button>
         <p className="text-xs text-ink-400">
@@ -240,10 +239,10 @@ function EffectEditor({
         </p>
       )}
       <div className="flex flex-wrap gap-2">
+        <Button onClick={onCancel}>{t('common.cancel')}</Button>
         <Button type="submit" variant="primary">
           {t('common.save')}
         </Button>
-        <Button onClick={onCancel}>{t('common.cancel')}</Button>
       </div>
     </form>
   );
@@ -313,7 +312,7 @@ export function EffectsDialog({
             })
           }
         >
-          <Plus size={14} aria-hidden="true" />
+          <Plus size={16} aria-hidden="true" />
           {t('character.effects.newEffect')}
         </Button>
       </div>
@@ -381,15 +380,15 @@ export function EffectsDialog({
                   disabled={editing !== null}
                   onClick={() => setEditing(effect)}
                 >
-                  <Pencil size={14} aria-hidden="true" />
+                  <Pencil size={16} aria-hidden="true" />
                 </IconButton>
                 <IconButton
+                  variant="remove"
                   size="sm"
-                  variant="ghost"
                   label={t('character.effects.remove', { name: effect.name })}
                   onClick={() => update(removeEffect(character, effect.id))}
                 >
-                  <Trash2 size={14} aria-hidden="true" />
+                  <Trash2 size={16} aria-hidden="true" />
                 </IconButton>
               </div>
             </li>

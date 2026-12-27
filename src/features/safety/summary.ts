@@ -14,7 +14,7 @@ export function summaryText(
   combined: CombinedTopic[],
   t: Translate,
 ): string {
-  const list = (rating: Rating) =>
+  const list = (rating: Rating | null) =>
     combined
       .filter((row) => row.rating === rating)
       .map((row) => topicLabel(row, t))
@@ -37,6 +37,9 @@ export function summaryText(
     `${t('sessionZero.ratings.line')}: ${list('line')}`,
     `${t('sessionZero.ratings.veil')}: ${list('veil')}`,
     `${t('sessionZero.ratings.discuss')}: ${list('discuss')}`,
+    ...(combined.some((row) => row.rating === null)
+      ? [`${t('sessionZero.unanswered')}: ${list(null)}`]
+      : []),
     ...optional('houseRules', expectations.houseRules),
     ...optional('schedule', expectations.schedule),
     ...optional('notes', expectations.notes),

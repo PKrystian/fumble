@@ -46,6 +46,21 @@ import {
   planBackupText,
 } from '@/features/planner/files';
 import { usePlansStore } from '@/features/planner/store';
+import { NPCS_KEY } from '@/features/npcs/model';
+import { useNpcsStore } from '@/features/npcs/store';
+import { FACTIONS_KEY } from '@/features/factions/model';
+import { useFactionsStore } from '@/features/factions/store';
+import { TREASURY_KEY } from '@/features/treasury/model';
+import { useTreasuryStore } from '@/features/treasury/store';
+import { SHOPS_KEY } from '@/features/shops/model';
+import { useShopsStore } from '@/features/shops/store';
+import { CALENDAR_KEY } from '@/features/calendar/model';
+import { useCalendarStore } from '@/features/calendar/store';
+import { SCHEDULE_KEY } from '@/features/schedule/model';
+import { useScheduleStore } from '@/features/schedule/store';
+import { CAMPAIGNS_KEY } from '@/features/campaign/model';
+import { useCampaignStore } from '@/features/campaign/store';
+import { storedTool } from './storedTool';
 
 type Translate = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -66,6 +81,7 @@ export interface ToolBackup {
   emptyKey: string;
   count: () => number;
   available: () => boolean;
+  nothingToSave?: () => boolean;
   download: () => void;
   parse: (text: string, t: Translate) => ToolRestore;
 }
@@ -85,6 +101,10 @@ export const TOOL_BACKUPS: ToolBackup[] = [
     emptyKey: 'sessionLog.emptyImport',
     count: () => useSessionStore.getState().sessions.length,
     available: () => getSessionSaveStatus().state === 'saved',
+    nothingToSave: () => {
+      const { sessions, contexts } = useSessionStore.getState();
+      return sessions.length === 0 && contexts.length === 0;
+    },
     download: () => downloadTextFile(sessionsBackupText(), 'fumble-sessions-backup.json'),
     parse: (text, t) => {
       const file = parseSessionsFile(text);
@@ -183,6 +203,10 @@ export const TOOL_BACKUPS: ToolBackup[] = [
     emptyKey: 'encounter.emptyImport',
     count: () => useEncounterStore.getState().data.library.length,
     available: () => !useEncounterStore.getState().blocked,
+    nothingToSave: () => {
+      const { library, draft } = useEncounterStore.getState().data;
+      return library.length === 0 && draft.monsters.length === 0;
+    },
     download: () =>
       downloadTextFile(
         encounterBackupText(useEncounterStore.getState().data),
@@ -378,4 +402,60 @@ export const TOOL_BACKUPS: ToolBackup[] = [
       };
     },
   },
+  storedTool({
+    id: 'npcs',
+    labelKey: 'nav.npcs',
+    to: '/npcs',
+    storageKey: NPCS_KEY,
+    field: 'npcs',
+    reload: () => useNpcsStore.persist.rehydrate(),
+  }),
+  storedTool({
+    id: 'factions',
+    labelKey: 'nav.factions',
+    to: '/factions',
+    storageKey: FACTIONS_KEY,
+    field: 'factions',
+    reload: () => useFactionsStore.persist.rehydrate(),
+  }),
+  storedTool({
+    id: 'treasury',
+    labelKey: 'nav.treasury',
+    to: '/dm/treasury',
+    storageKey: TREASURY_KEY,
+    field: 'items',
+    reload: () => useTreasuryStore.persist.rehydrate(),
+  }),
+  storedTool({
+    id: 'shops',
+    labelKey: 'nav.shops',
+    to: '/dm/shops',
+    storageKey: SHOPS_KEY,
+    field: 'shops',
+    reload: () => useShopsStore.persist.rehydrate(),
+  }),
+  storedTool({
+    id: 'calendar',
+    labelKey: 'nav.calendar',
+    to: '/calendar',
+    storageKey: CALENDAR_KEY,
+    field: 'events',
+    reload: () => useCalendarStore.persist.rehydrate(),
+  }),
+  storedTool({
+    id: 'schedule',
+    labelKey: 'nav.schedule',
+    to: '/schedule',
+    storageKey: SCHEDULE_KEY,
+    field: 'meetings',
+    reload: () => useScheduleStore.persist.rehydrate(),
+  }),
+  storedTool({
+    id: 'campaigns',
+    labelKey: 'nav.campaigns',
+    to: '/campaigns',
+    storageKey: CAMPAIGNS_KEY,
+    field: 'profiles',
+    reload: () => useCampaignStore.persist.rehydrate(),
+  }),
 ];

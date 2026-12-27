@@ -91,7 +91,7 @@
               "page": 207,
               "id": "758",
               "entries": [
-                "Cztery {@creature sahuagin} wyjdź z wody i ścigaj dwóch łowców rekinów (użyj przycisku {@creature tribal warrior} blok statystyk). Jeśli postacie nie będą przeszkadzać, łowcy rekinów zostaną z łatwością nakłuci i zabici przez sahuagina.",
+                "Z wody wynurza się czterech {@creature sahuagin||sahuaginów}, którzy ścigają dwóch łowców rekinów (użyj bloku statystyk {@creature tribal warrior||plemiennego wojownika}). Jeśli postacie nie będą przeszkadzać, łowcy rekinów zostaną z łatwością nakłuci i zabici przez sahuagina.",
                 {
                   "type": "entries",
                   "name": "Łowcy rekinów",
@@ -169,7 +169,7 @@
                   "page": 208,
                   "id": "761",
                   "entries": [
-                    "Wszystkie domy na tym odcinku wybrzeża stoją puste. Postać może spróbować zebrać kosztowności, spędzając 10 minut na przeszukiwaniu domu i wykonywaniu testu Inteligencji ({@skill Investigation}) {@dc 13}. Po sukcesie postać znajduje przedmiot artystyczny o wartości 25 sz. Możesz rzucić na tabelę Przedmioty artystyczne za 25 sz w {@book chapter 7|DMG|7|Obiekty artystyczne} {@book Przewodnik Mistrza Podziemi|DMG}, aby określić, jakiego rodzaju jest to cenny przedmiot, lub możesz go wymyślić.",
+                    "Wszystkie domy na tym odcinku wybrzeża stoją puste. Postać może spróbować zebrać kosztowności, spędzając 10 minut na przeszukiwaniu domu i wykonywaniu testu Inteligencji ({@skill Investigation}) {@dc 13}. Po sukcesie postać znajduje przedmiot artystyczny o wartości 25 sz. Możesz rzucić na tabelę Przedmioty artystyczne za 25 sz w {@book chapter 7|DMG|7|Dzieła Sztuki} {@book Przewodnik Mistrza Podziemi|DMG}, aby określić, jakiego rodzaju jest to cenny przedmiot, lub możesz go wymyślić.",
                     "Z każdymi 10 minutami, które bohaterowie spędzają na plądrowaniu domów, wyspa tonie, a woda ze wszystkich stron podnosi się o 5 stóp do wewnątrz."
                   ]
                 },
@@ -199,7 +199,7 @@
                     "Kilkunastu mieszkańców wioski stoi po północnej stronie kanału i wszyscy zachęcają sześciu mieszkańców wioski, którzy obecnie przepływają przez kanał. Ale ich wołania zamieniają się w krzyki, gdy trzy szybko poruszające się rekiny przedostają się przez kanał."
                   ]
                 },
-                "Trzy {@creature Reef Shark||rekiny rafowe} - wszystkie telepatycznie dowodzone przez {@creature sahuagin} czającego się pod wodą - atakują sześć {@creature Commoner||zwykli ludzie} przepływających przez kanał. Jeden z plebejuszów ma 35 stóp w poprzek kanału i może przedostać się na drugą stronę w swojej następnej turze. Pozostałych pięciu mieszkańców wioski ma zaledwie 25 stóp szerokości i nie są pewni, czy zawrócić, czy płynąć dalej. Aby być przygotowanym, jeśli postacie zdecydują się wejść do wody, aby uratować pływaków, koniecznie zapoznaj się z zasadami walki pod wodą w {@book chapter 9|PHB|9|Podwodna walka} z {@book Podręcznika Gracza|PHB}.",
+                "Trzy {@creature Reef Shark||rekiny rafowe} - wszystkie telepatycznie dowodzone przez {@creature sahuagin} czającego się pod wodą - atakują sześć {@creature Commoner||zwykli ludzie} przepływających przez kanał. Jeden z plebejuszów ma 35 stóp w poprzek kanału i może przedostać się na drugą stronę w swojej następnej turze. Pozostałych pięciu mieszkańców wioski ma zaledwie 25 stóp szerokości i nie są pewni, czy zawrócić, czy płynąć dalej. Aby być przygotowanym, jeśli postacie zdecydują się wejść do wody, aby uratować pływaków, koniecznie zapoznaj się z zasadami walki pod wodą w {@book chapter 9|PHB|9|Walka pod wodą} z {@book Podręcznika Gracza|PHB}.",
                 {
                   "type": "entries",
                   "name": "Sahuagin na służbie",
@@ -224,7 +224,7 @@
                   "page": 208,
                   "id": "767",
                   "entries": [
-                    "Jeden z wieśniaków, któremu pomagają postacie, okazuje swoją wdzięczność, podarowując rodzinną złotą bransoletkę (o wartości 25 sz)."
+                    "Jeden z wieśniaków, któremu pomagają postacie, okazuje swoją wdzięczność, darowując rodzinną złotą bransoletkę (o wartości 25 sz)."
                   ]
                 }
               ]
@@ -282,7 +282,7 @@
                           "title": "Mapa 5.1: Flora Palmy",
                           "width": 2550,
                           "height": 1650,
-                          "imageType": "mapa",
+                          "imageType": "map",
                           "grid": {
                             "type": "square",
                             "size": 75,
@@ -641,7 +641,7 @@
                   "title": "Mapa 5.2: Łowca fal",
                   "width": 2550,
                   "height": 1650,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 87,
@@ -653,7 +653,7 @@
                 },
                 "Mapa 5.2 przedstawia {@i Łowca fal} i może być używana również do przedstawiania innych statków.",
                 "{@i Łowca fal} to rodzaj statku zwanego karawelą, który jest wyposażony do żeglugi po wodach przybrzeżnych. Statek może wygodnie przewozić dwudziestu pasażerów. Chociaż jest to solidny statek, nie jest przeznaczony do pływania na otwartym oceanie. Kontrolowana przez Revelry wyspa Darktow to najdalsza odległość, jaką ten statek może pokonać.",
-                "{@i Łowca fal} jest wyposażony w dwie balisty na rufie, umożliwiające walkę między statkami. Zapasy statkowych śrub balistycznych z żelaznymi grotami trzymane są w ładowni, aby zapobiec gniciu drewnianych wałów. Statystyki gry balisty są opisane w \"{@book Siege Equipment|DMG|8|Sprzęt oblężniczy}\" w rozdziale 8 {@book Przewodnika Mistrza Podziemi|DMG}."
+                "{@i Łowca fal} jest wyposażony w dwie balisty na rufie, umożliwiające walkę między statkami. Zapasy statkowych śrub balistycznych z żelaznymi grotami trzymane są w ładowni, aby zapobiec gniciu drewnianych szybów. Statystyki gry balisty są opisane w \"{@book Siege Equipment|DMG|8|Sprzęt oblężniczy}\" w rozdziale 8 {@book Przewodnika Mistrza Podziemi|DMG}."
               ]
             },
             {
@@ -723,7 +723,7 @@
                     },
                     {
                       "type": "entries",
-                      "name": "Trzy kolczyki (żeńskie Tabaxi)",
+                      "name": "Trzy Kolczyki (żeńskie Tabaxi)",
                       "page": 211,
                       "id": "780",
                       "entries": [
@@ -835,7 +835,7 @@
                     },
                     {
                       "type": "entries",
-                      "name": "Zepsuty bank",
+                      "name": "Brokenbank",
                       "page": 212,
                       "id": "78b",
                       "entries": [
@@ -902,7 +902,7 @@
             },
             {
               "type": "entries",
-              "name": "Ogólne funkcje portu",
+              "name": "Ogólne cechy portu",
               "page": 213,
               "id": "792",
               "entries": [
@@ -922,7 +922,7 @@
                   "page": 213,
                   "id": "794",
                   "entries": [
-                    "W porcie znajduje się sklep z towarami wielobranżowymi, który sprzedaje przedmioty z sekcji \"{@book Adventuring Gear|PHB|5|Sprzęt poszukiwawczy}\" w rozdziale 5 {@book Podręcznika Gracza|PHB} o wartości 50 sz lub mniej. Sprzedawca w sklepie (użyj bloku statystyk {@creature commoner}) ma w magazynie po cztery sztuki każdego artykułu. Postacie mogą także sprzedawać przedmioty w sklepie z artykułami wielobranżowymi za połowę ceny podanej w {@book Podręczniku Gracza|PHB}."
+                    "W porcie znajduje się sklep z towarami wielobranżowymi, który sprzedaje przedmioty z sekcji \"{@book Adventuring Gear|PHB|5|Ekwipunek Poszukiwacza Przygód}\" w rozdziale 5 {@book Podręcznika Gracza|PHB} o wartości 50 sz lub mniej. Sprzedawca w sklepie (użyj bloku statystyk {@creature commoner}) ma w magazynie po cztery sztuki każdego artykułu. Postacie mogą także sprzedawać przedmioty w sklepie z artykułami wielobranżowymi za połowę ceny podanej w {@book Podręczniku Gracza|PHB}."
                   ]
                 },
                 {
@@ -974,7 +974,7 @@
             },
             {
               "type": "entries",
-              "name": "Zepsuty bank",
+              "name": "Brokenbank",
               "page": 213,
               "id": "79a",
               "entries": [
@@ -1047,7 +1047,7 @@
                 "Postać może stworzyć test Mądrości ({@skill Insight}) {@dc 16}, czy można odczytać nieprzeniknioną twarz tabaxi. Po sukcesie postać zauważa, że Trzy Kolczyki są o coś skonfliktowane i że może nawet patrzeć na nie ze współczuciem swoimi kocimi oczami.",
                 {
                   "type": "entries",
-                  "name": "Odgrywanie ról \"Trzy kolczyki\".",
+                  "name": "Odgrywanie ról \"Trzy Kolczyki\".",
                   "page": 213,
                   "id": "7a2",
                   "entries": [
@@ -1073,7 +1073,7 @@
                   "page": 214,
                   "id": "7a4",
                   "entries": [
-                    "Przechwycenie {@i Promień księżyca} zajmuje {@i Łowca fal} 10 minut, dając postaciom i załodze czas na przebudzenie i założenie zbroi (patrz \"{@book Getting Into and Out of Armor|PHB|5|Wchodzenie i wychodzenie ze zbroi}\" w rozdziale 5 {@book Podręcznika Gracza|PHB}). Walka rozpoczyna się, gdy Voskiir i jego grupa abordażowa złożona z dwóch {@creature Thug||zbiry}, dwóch {@creature Scout||zwiadowcy} i czterech {@creature Bandit||bandyci} wskakują na pokład statku. Krzyczy: \"W imię praw porozumienia Clovis poddaj swój statek w sposób pokojowy, bo inaczej go zabierzemy!\"",
+                    "Przechwycenie {@i Promień księżyca} zajmuje {@i Łowca fal} 10 minut, dając postaciom i załodze czas na przebudzenie i założenie zbroi (patrz \"{@book Getting Into and Out of Armor|PHB|5|Zakładanie i zdejmowanie zbroi}\" w rozdziale 5 {@book Podręcznika Gracza|PHB}). Walka rozpoczyna się, gdy Voskiir i jego grupa abordażowa złożona z dwóch {@creature Thug||zbiry}, dwóch {@creature Scout||zwiadowcy} i czterech {@creature Bandit||bandyci} wskakują na pokład statku. Krzyczy: \"W imię praw porozumienia Clovis poddaj swój statek w sposób pokojowy, bo inaczej go zabierzemy!\"",
                     "{@creature Three Earrings|EGW} na początku walki nie rzuca się w oczy, czai się w cieniu i ma nadzieję, że załoga i bohaterowie udają się przekonać Voskiira, że złapał niewłaściwy statek. Jednak dowódca na najmniejszą prowokację reaguje nadgorliwą siłą. Jeśli postacie lub ekipa zareagują zdezorientowaniem lub spróbują z nim porozmawiać, odmawia słuchania i atakuje wprost. Użyj mapy {@i Łowca fal}, aby ocenić pozycje postaci, ich sojuszników i wrogów w tej walce."
                   ]
                 },
@@ -1084,7 +1084,7 @@
                   "id": "7a5",
                   "entries": [
                     "Prowadzenie walki z kilkoma sojuszniczymi BN-ami może być skomplikowane. Aby uprościć tę sytuację, niech czterech bandytów z załogi Voskiira zaatakuje Boertha, Dajarkala, Dillyu i Kijoriego, podczas gdy {@creature Three Earrings|EGW} walczy z cienia, a Heidi pozostaje u steru, aby sterować statkiem. To sprawia, że bohaterowie muszą zmierzyć się z Voskiirem w centrum walki. Jeśli chcesz, możesz normalnie rozstrzygnąć te pojedynki jeden na jednego, używając kości, lub możesz zadeklarować, że jedna strona pokona drugą, w zależności od tego, jak postacie zakończą bitwę z Voskiirem.",
-                    "Dajarkal i Dillyu są dzikimi kartami w bitwie i można ich używać według własnego uznania. Dajarkal jest najemniczką nie mającą prawdziwego sojuszu z Clovis Concord, więc może początkowo poczekać, aby zobaczyć, która strona zyska przewagę. Być może Dillyu będzie musiał mieć postać, która przekona go, aby walczył po ich stronie, zanim dołączy do walki."
+                    "Dajarkal i Dillyu są dzikimi kartami w bitwie i można ich używać według własnego uznania. Dajarkal jest najemniczką bez prawdziwego przywiązania do Konkordatu Clovis, więc na początku może trzymać się z tyłu, by zobaczyć, która strona zyska przewagę. Być może Dillyu będzie musiał mieć postać, która przekona go, aby walczył po ich stronie, zanim dołączy do walki."
                   ]
                 },
                 {
@@ -1120,7 +1120,7 @@
                   "title": "Mapa 5.3: Zniszczona flora Palmy",
                   "width": 2550,
                   "height": 1650,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 73,
@@ -1457,7 +1457,7 @@
                   "page": 216,
                   "id": "7b0",
                   "entries": [
-                    "Głęboka, wzburzona woda rowu utrudnia poruszanie się nieprzyzwyczajonym do tego stworzeniom. Stworzenie nieposiadające prędkości pływania musi poświęcić 2 stopy ruchu na każdą 1 stopę, którą poruszy. Dodatkowo musi odnieść test Siły ({@skill Athletics}) {@dc 10} sprawdzaj za każdym razem, gdy próbuje się poruszyć lub zmniejszyć jego prędkość do 0, aż do rozpoczęcia następnej tury. Sahuagin może normalnie poruszać się w rowie."
+                    "Głęboka, wzburzona woda rowu utrudnia poruszanie się nieprzyzwyczajonym do tego stworzeniom. Stworzenie nieposiadające prędkości pływania musi poświęcić 2 stopy ruchu na każdą 1 stopę, którą poruszy. Dodatkowo musi zdać test Siły ({@skill Athletics}) {@dc 10} sprawdzaj za każdym razem, gdy próbuje się poruszyć lub zmniejszyć jego prędkość do 0, aż do rozpoczęcia następnej tury. Sahuagin może normalnie poruszać się w rowie."
                   ]
                 }
               ]
@@ -1498,7 +1498,7 @@
                     },
                     {
                       "type": "entries",
-                      "name": "Obligacja",
+                      "name": "Więź",
                       "page": 216,
                       "id": "7b5",
                       "entries": [
@@ -1529,7 +1529,7 @@
             "Ta przygoda kończy się końcową sceną, w zależności od tego, czy bohaterowie odnieśli zwycięstwo w walce z Selachai, czy też zostali pokonani.",
             {
               "type": "entries",
-              "name": "Pokonać",
+              "name": "Porażka",
               "page": 216,
               "id": "7b8",
               "entries": [
@@ -1674,7 +1674,7 @@
           "page": 207,
           "id": "758",
           "entries": [
-            "Cztery {@creature sahuagin} wyjdź z wody i ścigaj dwóch łowców rekinów (użyj przycisku {@creature tribal warrior} blok statystyk). Jeśli postacie nie będą przeszkadzać, łowcy rekinów zostaną z łatwością nakłuci i zabici przez sahuagina.",
+            "Z wody wynurza się czterech {@creature sahuagin||sahuaginów}, którzy ścigają dwóch łowców rekinów (użyj bloku statystyk {@creature tribal warrior||plemiennego wojownika}). Jeśli postacie nie będą przeszkadzać, łowcy rekinów zostaną z łatwością nakłuci i zabici przez sahuagina.",
             {
               "type": "entries",
               "name": "Łowcy rekinów",
@@ -1752,7 +1752,7 @@
               "page": 208,
               "id": "761",
               "entries": [
-                "Wszystkie domy na tym odcinku wybrzeża stoją puste. Postać może spróbować zebrać kosztowności, spędzając 10 minut na przeszukiwaniu domu i wykonywaniu testu Inteligencji ({@skill Investigation}) {@dc 13}. Po sukcesie postać znajduje przedmiot artystyczny o wartości 25 sz. Możesz rzucić na tabelę Przedmioty artystyczne za 25 sz w {@book chapter 7|DMG|7|Obiekty artystyczne} {@book Przewodnik Mistrza Podziemi|DMG}, aby określić, jakiego rodzaju jest to cenny przedmiot, lub możesz go wymyślić.",
+                "Wszystkie domy na tym odcinku wybrzeża stoją puste. Postać może spróbować zebrać kosztowności, spędzając 10 minut na przeszukiwaniu domu i wykonywaniu testu Inteligencji ({@skill Investigation}) {@dc 13}. Po sukcesie postać znajduje przedmiot artystyczny o wartości 25 sz. Możesz rzucić na tabelę Przedmioty artystyczne za 25 sz w {@book chapter 7|DMG|7|Dzieła Sztuki} {@book Przewodnik Mistrza Podziemi|DMG}, aby określić, jakiego rodzaju jest to cenny przedmiot, lub możesz go wymyślić.",
                 "Z każdymi 10 minutami, które bohaterowie spędzają na plądrowaniu domów, wyspa tonie, a woda ze wszystkich stron podnosi się o 5 stóp do wewnątrz."
               ]
             },
@@ -1782,7 +1782,7 @@
                 "Kilkunastu mieszkańców wioski stoi po północnej stronie kanału i wszyscy zachęcają sześciu mieszkańców wioski, którzy obecnie przepływają przez kanał. Ale ich wołania zamieniają się w krzyki, gdy trzy szybko poruszające się rekiny przedostają się przez kanał."
               ]
             },
-            "Trzy {@creature Reef Shark||rekiny rafowe} - wszystkie telepatycznie dowodzone przez {@creature sahuagin} czającego się pod wodą - atakują sześć {@creature Commoner||zwykli ludzie} przepływających przez kanał. Jeden z plebejuszów ma 35 stóp w poprzek kanału i może przedostać się na drugą stronę w swojej następnej turze. Pozostałych pięciu mieszkańców wioski ma zaledwie 25 stóp szerokości i nie są pewni, czy zawrócić, czy płynąć dalej. Aby być przygotowanym, jeśli postacie zdecydują się wejść do wody, aby uratować pływaków, koniecznie zapoznaj się z zasadami walki pod wodą w {@book chapter 9|PHB|9|Podwodna walka} z {@book Podręcznika Gracza|PHB}.",
+            "Trzy {@creature Reef Shark||rekiny rafowe} - wszystkie telepatycznie dowodzone przez {@creature sahuagin} czającego się pod wodą - atakują sześć {@creature Commoner||zwykli ludzie} przepływających przez kanał. Jeden z plebejuszów ma 35 stóp w poprzek kanału i może przedostać się na drugą stronę w swojej następnej turze. Pozostałych pięciu mieszkańców wioski ma zaledwie 25 stóp szerokości i nie są pewni, czy zawrócić, czy płynąć dalej. Aby być przygotowanym, jeśli postacie zdecydują się wejść do wody, aby uratować pływaków, koniecznie zapoznaj się z zasadami walki pod wodą w {@book chapter 9|PHB|9|Walka pod wodą} z {@book Podręcznika Gracza|PHB}.",
             {
               "type": "entries",
               "name": "Sahuagin na służbie",
@@ -1807,7 +1807,7 @@
               "page": 208,
               "id": "767",
               "entries": [
-                "Jeden z wieśniaków, któremu pomagają postacie, okazuje swoją wdzięczność, podarowując rodzinną złotą bransoletkę (o wartości 25 sz)."
+                "Jeden z wieśniaków, któremu pomagają postacie, okazuje swoją wdzięczność, darowując rodzinną złotą bransoletkę (o wartości 25 sz)."
               ]
             }
           ]
@@ -1865,7 +1865,7 @@
                       "title": "Mapa 5.1: Flora Palmy",
                       "width": 2550,
                       "height": 1650,
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "grid": {
                         "type": "square",
                         "size": 75,
@@ -2219,7 +2219,7 @@
       "page": 207,
       "id": "758",
       "entries": [
-        "Cztery {@creature sahuagin} wyjdź z wody i ścigaj dwóch łowców rekinów (użyj przycisku {@creature tribal warrior} blok statystyk). Jeśli postacie nie będą przeszkadzać, łowcy rekinów zostaną z łatwością nakłuci i zabici przez sahuagina.",
+        "Z wody wynurza się czterech {@creature sahuagin||sahuaginów}, którzy ścigają dwóch łowców rekinów (użyj bloku statystyk {@creature tribal warrior||plemiennego wojownika}). Jeśli postacie nie będą przeszkadzać, łowcy rekinów zostaną z łatwością nakłuci i zabici przez sahuagina.",
         {
           "type": "entries",
           "name": "Łowcy rekinów",
@@ -2378,7 +2378,7 @@
           "page": 208,
           "id": "761",
           "entries": [
-            "Wszystkie domy na tym odcinku wybrzeża stoją puste. Postać może spróbować zebrać kosztowności, spędzając 10 minut na przeszukiwaniu domu i wykonywaniu testu Inteligencji ({@skill Investigation}) {@dc 13}. Po sukcesie postać znajduje przedmiot artystyczny o wartości 25 sz. Możesz rzucić na tabelę Przedmioty artystyczne za 25 sz w {@book chapter 7|DMG|7|Obiekty artystyczne} {@book Przewodnik Mistrza Podziemi|DMG}, aby określić, jakiego rodzaju jest to cenny przedmiot, lub możesz go wymyślić.",
+            "Wszystkie domy na tym odcinku wybrzeża stoją puste. Postać może spróbować zebrać kosztowności, spędzając 10 minut na przeszukiwaniu domu i wykonywaniu testu Inteligencji ({@skill Investigation}) {@dc 13}. Po sukcesie postać znajduje przedmiot artystyczny o wartości 25 sz. Możesz rzucić na tabelę Przedmioty artystyczne za 25 sz w {@book chapter 7|DMG|7|Dzieła Sztuki} {@book Przewodnik Mistrza Podziemi|DMG}, aby określić, jakiego rodzaju jest to cenny przedmiot, lub możesz go wymyślić.",
             "Z każdymi 10 minutami, które bohaterowie spędzają na plądrowaniu domów, wyspa tonie, a woda ze wszystkich stron podnosi się o 5 stóp do wewnątrz."
           ]
         },
@@ -2399,7 +2399,7 @@
       "page": 208,
       "id": "761",
       "entries": [
-        "Wszystkie domy na tym odcinku wybrzeża stoją puste. Postać może spróbować zebrać kosztowności, spędzając 10 minut na przeszukiwaniu domu i wykonywaniu testu Inteligencji ({@skill Investigation}) {@dc 13}. Po sukcesie postać znajduje przedmiot artystyczny o wartości 25 sz. Możesz rzucić na tabelę Przedmioty artystyczne za 25 sz w {@book chapter 7|DMG|7|Obiekty artystyczne} {@book Przewodnik Mistrza Podziemi|DMG}, aby określić, jakiego rodzaju jest to cenny przedmiot, lub możesz go wymyślić.",
+        "Wszystkie domy na tym odcinku wybrzeża stoją puste. Postać może spróbować zebrać kosztowności, spędzając 10 minut na przeszukiwaniu domu i wykonywaniu testu Inteligencji ({@skill Investigation}) {@dc 13}. Po sukcesie postać znajduje przedmiot artystyczny o wartości 25 sz. Możesz rzucić na tabelę Przedmioty artystyczne za 25 sz w {@book chapter 7|DMG|7|Dzieła Sztuki} {@book Przewodnik Mistrza Podziemi|DMG}, aby określić, jakiego rodzaju jest to cenny przedmiot, lub możesz go wymyślić.",
         "Z każdymi 10 minutami, które bohaterowie spędzają na plądrowaniu domów, wyspa tonie, a woda ze wszystkich stron podnosi się o 5 stóp do wewnątrz."
       ]
     },
@@ -2427,7 +2427,7 @@
             "Kilkunastu mieszkańców wioski stoi po północnej stronie kanału i wszyscy zachęcają sześciu mieszkańców wioski, którzy obecnie przepływają przez kanał. Ale ich wołania zamieniają się w krzyki, gdy trzy szybko poruszające się rekiny przedostają się przez kanał."
           ]
         },
-        "Trzy {@creature Reef Shark||rekiny rafowe} - wszystkie telepatycznie dowodzone przez {@creature sahuagin} czającego się pod wodą - atakują sześć {@creature Commoner||zwykli ludzie} przepływających przez kanał. Jeden z plebejuszów ma 35 stóp w poprzek kanału i może przedostać się na drugą stronę w swojej następnej turze. Pozostałych pięciu mieszkańców wioski ma zaledwie 25 stóp szerokości i nie są pewni, czy zawrócić, czy płynąć dalej. Aby być przygotowanym, jeśli postacie zdecydują się wejść do wody, aby uratować pływaków, koniecznie zapoznaj się z zasadami walki pod wodą w {@book chapter 9|PHB|9|Podwodna walka} z {@book Podręcznika Gracza|PHB}.",
+        "Trzy {@creature Reef Shark||rekiny rafowe} - wszystkie telepatycznie dowodzone przez {@creature sahuagin} czającego się pod wodą - atakują sześć {@creature Commoner||zwykli ludzie} przepływających przez kanał. Jeden z plebejuszów ma 35 stóp w poprzek kanału i może przedostać się na drugą stronę w swojej następnej turze. Pozostałych pięciu mieszkańców wioski ma zaledwie 25 stóp szerokości i nie są pewni, czy zawrócić, czy płynąć dalej. Aby być przygotowanym, jeśli postacie zdecydują się wejść do wody, aby uratować pływaków, koniecznie zapoznaj się z zasadami walki pod wodą w {@book chapter 9|PHB|9|Walka pod wodą} z {@book Podręcznika Gracza|PHB}.",
         {
           "type": "entries",
           "name": "Sahuagin na służbie",
@@ -2452,7 +2452,7 @@
           "page": 208,
           "id": "767",
           "entries": [
-            "Jeden z wieśniaków, któremu pomagają postacie, okazuje swoją wdzięczność, podarowując rodzinną złotą bransoletkę (o wartości 25 sz)."
+            "Jeden z wieśniaków, któremu pomagają postacie, okazuje swoją wdzięczność, darowując rodzinną złotą bransoletkę (o wartości 25 sz)."
           ]
         }
       ]
@@ -2481,7 +2481,7 @@
       "page": 208,
       "id": "767",
       "entries": [
-        "Jeden z wieśniaków, któremu pomagają postacie, okazuje swoją wdzięczność, podarowując rodzinną złotą bransoletkę (o wartości 25 sz)."
+        "Jeden z wieśniaków, któremu pomagają postacie, okazuje swoją wdzięczność, darowując rodzinną złotą bransoletkę (o wartości 25 sz)."
       ]
     },
     "0:768": {
@@ -2537,7 +2537,7 @@
                   "title": "Mapa 5.1: Flora Palmy",
                   "width": 2550,
                   "height": 1650,
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 75,
@@ -2829,7 +2829,7 @@
               "title": "Mapa 5.1: Flora Palmy",
               "width": 2550,
               "height": 1650,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 75,
@@ -3238,7 +3238,7 @@
               "title": "Mapa 5.2: Łowca fal",
               "width": 2550,
               "height": 1650,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 87,
@@ -3250,7 +3250,7 @@
             },
             "Mapa 5.2 przedstawia {@i Łowca fal} i może być używana również do przedstawiania innych statków.",
             "{@i Łowca fal} to rodzaj statku zwanego karawelą, który jest wyposażony do żeglugi po wodach przybrzeżnych. Statek może wygodnie przewozić dwudziestu pasażerów. Chociaż jest to solidny statek, nie jest przeznaczony do pływania na otwartym oceanie. Kontrolowana przez Revelry wyspa Darktow to najdalsza odległość, jaką ten statek może pokonać.",
-            "{@i Łowca fal} jest wyposażony w dwie balisty na rufie, umożliwiające walkę między statkami. Zapasy statkowych śrub balistycznych z żelaznymi grotami trzymane są w ładowni, aby zapobiec gniciu drewnianych wałów. Statystyki gry balisty są opisane w \"{@book Siege Equipment|DMG|8|Sprzęt oblężniczy}\" w rozdziale 8 {@book Przewodnika Mistrza Podziemi|DMG}."
+            "{@i Łowca fal} jest wyposażony w dwie balisty na rufie, umożliwiające walkę między statkami. Zapasy statkowych śrub balistycznych z żelaznymi grotami trzymane są w ładowni, aby zapobiec gniciu drewnianych szybów. Statystyki gry balisty są opisane w \"{@book Siege Equipment|DMG|8|Sprzęt oblężniczy}\" w rozdziale 8 {@book Przewodnika Mistrza Podziemi|DMG}."
           ]
         },
         {
@@ -3320,7 +3320,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Trzy kolczyki (żeńskie Tabaxi)",
+                  "name": "Trzy Kolczyki (żeńskie Tabaxi)",
                   "page": 211,
                   "id": "780",
                   "entries": [
@@ -3432,7 +3432,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Zepsuty bank",
+                  "name": "Brokenbank",
                   "page": 212,
                   "id": "78b",
                   "entries": [
@@ -3495,7 +3495,7 @@
           "title": "Mapa 5.2: Łowca fal",
           "width": 2550,
           "height": 1650,
-          "imageType": "mapa",
+          "imageType": "map",
           "grid": {
             "type": "square",
             "size": 87,
@@ -3507,7 +3507,7 @@
         },
         "Mapa 5.2 przedstawia {@i Łowca fal} i może być używana również do przedstawiania innych statków.",
         "{@i Łowca fal} to rodzaj statku zwanego karawelą, który jest wyposażony do żeglugi po wodach przybrzeżnych. Statek może wygodnie przewozić dwudziestu pasażerów. Chociaż jest to solidny statek, nie jest przeznaczony do pływania na otwartym oceanie. Kontrolowana przez Revelry wyspa Darktow to najdalsza odległość, jaką ten statek może pokonać.",
-        "{@i Łowca fal} jest wyposażony w dwie balisty na rufie, umożliwiające walkę między statkami. Zapasy statkowych śrub balistycznych z żelaznymi grotami trzymane są w ładowni, aby zapobiec gniciu drewnianych wałów. Statystyki gry balisty są opisane w \"{@book Siege Equipment|DMG|8|Sprzęt oblężniczy}\" w rozdziale 8 {@book Przewodnika Mistrza Podziemi|DMG}."
+        "{@i Łowca fal} jest wyposażony w dwie balisty na rufie, umożliwiające walkę między statkami. Zapasy statkowych śrub balistycznych z żelaznymi grotami trzymane są w ładowni, aby zapobiec gniciu drewnianych szybów. Statystyki gry balisty są opisane w \"{@book Siege Equipment|DMG|8|Sprzęt oblężniczy}\" w rozdziale 8 {@book Przewodnika Mistrza Podziemi|DMG}."
       ]
     },
     "0:778": {
@@ -3577,7 +3577,7 @@
             },
             {
               "type": "entries",
-              "name": "Trzy kolczyki (żeńskie Tabaxi)",
+              "name": "Trzy Kolczyki (żeńskie Tabaxi)",
               "page": 211,
               "id": "780",
               "entries": [
@@ -3648,7 +3648,7 @@
         },
         {
           "type": "entries",
-          "name": "Trzy kolczyki (żeńskie Tabaxi)",
+          "name": "Trzy Kolczyki (żeńskie Tabaxi)",
           "page": 211,
           "id": "780",
           "entries": [
@@ -3704,7 +3704,7 @@
     },
     "0:780": {
       "type": "entries",
-      "name": "Trzy kolczyki (żeńskie Tabaxi)",
+      "name": "Trzy Kolczyki (żeńskie Tabaxi)",
       "page": 211,
       "id": "780",
       "entries": [
@@ -3833,7 +3833,7 @@
             },
             {
               "type": "entries",
-              "name": "Zepsuty bank",
+              "name": "Brokenbank",
               "page": 212,
               "id": "78b",
               "entries": [
@@ -3868,7 +3868,7 @@
         },
         {
           "type": "entries",
-          "name": "Zepsuty bank",
+          "name": "Brokenbank",
           "page": 212,
           "id": "78b",
           "entries": [
@@ -3897,7 +3897,7 @@
     },
     "0:78b": {
       "type": "entries",
-      "name": "Zepsuty bank",
+      "name": "Brokenbank",
       "page": 212,
       "id": "78b",
       "entries": [
@@ -3958,7 +3958,7 @@
         },
         {
           "type": "entries",
-          "name": "Ogólne funkcje portu",
+          "name": "Ogólne cechy portu",
           "page": 213,
           "id": "792",
           "entries": [
@@ -3978,7 +3978,7 @@
               "page": 213,
               "id": "794",
               "entries": [
-                "W porcie znajduje się sklep z towarami wielobranżowymi, który sprzedaje przedmioty z sekcji \"{@book Adventuring Gear|PHB|5|Sprzęt poszukiwawczy}\" w rozdziale 5 {@book Podręcznika Gracza|PHB} o wartości 50 sz lub mniej. Sprzedawca w sklepie (użyj bloku statystyk {@creature commoner}) ma w magazynie po cztery sztuki każdego artykułu. Postacie mogą także sprzedawać przedmioty w sklepie z artykułami wielobranżowymi za połowę ceny podanej w {@book Podręczniku Gracza|PHB}."
+                "W porcie znajduje się sklep z towarami wielobranżowymi, który sprzedaje przedmioty z sekcji \"{@book Adventuring Gear|PHB|5|Ekwipunek Poszukiwacza Przygód}\" w rozdziale 5 {@book Podręcznika Gracza|PHB} o wartości 50 sz lub mniej. Sprzedawca w sklepie (użyj bloku statystyk {@creature commoner}) ma w magazynie po cztery sztuki każdego artykułu. Postacie mogą także sprzedawać przedmioty w sklepie z artykułami wielobranżowymi za połowę ceny podanej w {@book Podręczniku Gracza|PHB}."
               ]
             },
             {
@@ -4030,7 +4030,7 @@
         },
         {
           "type": "entries",
-          "name": "Zepsuty bank",
+          "name": "Brokenbank",
           "page": 213,
           "id": "79a",
           "entries": [
@@ -4103,7 +4103,7 @@
             "Postać może stworzyć test Mądrości ({@skill Insight}) {@dc 16}, czy można odczytać nieprzeniknioną twarz tabaxi. Po sukcesie postać zauważa, że Trzy Kolczyki są o coś skonfliktowane i że może nawet patrzeć na nie ze współczuciem swoimi kocimi oczami.",
             {
               "type": "entries",
-              "name": "Odgrywanie ról \"Trzy kolczyki\".",
+              "name": "Odgrywanie ról \"Trzy Kolczyki\".",
               "page": 213,
               "id": "7a2",
               "entries": [
@@ -4129,7 +4129,7 @@
               "page": 214,
               "id": "7a4",
               "entries": [
-                "Przechwycenie {@i Promień księżyca} zajmuje {@i Łowca fal} 10 minut, dając postaciom i załodze czas na przebudzenie i założenie zbroi (patrz \"{@book Getting Into and Out of Armor|PHB|5|Wchodzenie i wychodzenie ze zbroi}\" w rozdziale 5 {@book Podręcznika Gracza|PHB}). Walka rozpoczyna się, gdy Voskiir i jego grupa abordażowa złożona z dwóch {@creature Thug||zbiry}, dwóch {@creature Scout||zwiadowcy} i czterech {@creature Bandit||bandyci} wskakują na pokład statku. Krzyczy: \"W imię praw porozumienia Clovis poddaj swój statek w sposób pokojowy, bo inaczej go zabierzemy!\"",
+                "Przechwycenie {@i Promień księżyca} zajmuje {@i Łowca fal} 10 minut, dając postaciom i załodze czas na przebudzenie i założenie zbroi (patrz \"{@book Getting Into and Out of Armor|PHB|5|Zakładanie i zdejmowanie zbroi}\" w rozdziale 5 {@book Podręcznika Gracza|PHB}). Walka rozpoczyna się, gdy Voskiir i jego grupa abordażowa złożona z dwóch {@creature Thug||zbiry}, dwóch {@creature Scout||zwiadowcy} i czterech {@creature Bandit||bandyci} wskakują na pokład statku. Krzyczy: \"W imię praw porozumienia Clovis poddaj swój statek w sposób pokojowy, bo inaczej go zabierzemy!\"",
                 "{@creature Three Earrings|EGW} na początku walki nie rzuca się w oczy, czai się w cieniu i ma nadzieję, że załoga i bohaterowie udają się przekonać Voskiira, że złapał niewłaściwy statek. Jednak dowódca na najmniejszą prowokację reaguje nadgorliwą siłą. Jeśli postacie lub ekipa zareagują zdezorientowaniem lub spróbują z nim porozmawiać, odmawia słuchania i atakuje wprost. Użyj mapy {@i Łowca fal}, aby ocenić pozycje postaci, ich sojuszników i wrogów w tej walce."
               ]
             },
@@ -4140,7 +4140,7 @@
               "id": "7a5",
               "entries": [
                 "Prowadzenie walki z kilkoma sojuszniczymi BN-ami może być skomplikowane. Aby uprościć tę sytuację, niech czterech bandytów z załogi Voskiira zaatakuje Boertha, Dajarkala, Dillyu i Kijoriego, podczas gdy {@creature Three Earrings|EGW} walczy z cienia, a Heidi pozostaje u steru, aby sterować statkiem. To sprawia, że bohaterowie muszą zmierzyć się z Voskiirem w centrum walki. Jeśli chcesz, możesz normalnie rozstrzygnąć te pojedynki jeden na jednego, używając kości, lub możesz zadeklarować, że jedna strona pokona drugą, w zależności od tego, jak postacie zakończą bitwę z Voskiirem.",
-                "Dajarkal i Dillyu są dzikimi kartami w bitwie i można ich używać według własnego uznania. Dajarkal jest najemniczką nie mającą prawdziwego sojuszu z Clovis Concord, więc może początkowo poczekać, aby zobaczyć, która strona zyska przewagę. Być może Dillyu będzie musiał mieć postać, która przekona go, aby walczył po ich stronie, zanim dołączy do walki."
+                "Dajarkal i Dillyu są dzikimi kartami w bitwie i można ich używać według własnego uznania. Dajarkal jest najemniczką bez prawdziwego przywiązania do Konkordatu Clovis, więc na początku może trzymać się z tyłu, by zobaczyć, która strona zyska przewagę. Być może Dillyu będzie musiał mieć postać, która przekona go, aby walczył po ich stronie, zanim dołączy do walki."
               ]
             },
             {
@@ -4170,7 +4170,7 @@
     },
     "0:792": {
       "type": "entries",
-      "name": "Ogólne funkcje portu",
+      "name": "Ogólne cechy portu",
       "page": 213,
       "id": "792",
       "entries": [
@@ -4190,7 +4190,7 @@
           "page": 213,
           "id": "794",
           "entries": [
-            "W porcie znajduje się sklep z towarami wielobranżowymi, który sprzedaje przedmioty z sekcji \"{@book Adventuring Gear|PHB|5|Sprzęt poszukiwawczy}\" w rozdziale 5 {@book Podręcznika Gracza|PHB} o wartości 50 sz lub mniej. Sprzedawca w sklepie (użyj bloku statystyk {@creature commoner}) ma w magazynie po cztery sztuki każdego artykułu. Postacie mogą także sprzedawać przedmioty w sklepie z artykułami wielobranżowymi za połowę ceny podanej w {@book Podręczniku Gracza|PHB}."
+            "W porcie znajduje się sklep z towarami wielobranżowymi, który sprzedaje przedmioty z sekcji \"{@book Adventuring Gear|PHB|5|Ekwipunek Poszukiwacza Przygód}\" w rozdziale 5 {@book Podręcznika Gracza|PHB} o wartości 50 sz lub mniej. Sprzedawca w sklepie (użyj bloku statystyk {@creature commoner}) ma w magazynie po cztery sztuki każdego artykułu. Postacie mogą także sprzedawać przedmioty w sklepie z artykułami wielobranżowymi za połowę ceny podanej w {@book Podręczniku Gracza|PHB}."
           ]
         },
         {
@@ -4228,7 +4228,7 @@
       "page": 213,
       "id": "794",
       "entries": [
-        "W porcie znajduje się sklep z towarami wielobranżowymi, który sprzedaje przedmioty z sekcji \"{@book Adventuring Gear|PHB|5|Sprzęt poszukiwawczy}\" w rozdziale 5 {@book Podręcznika Gracza|PHB} o wartości 50 sz lub mniej. Sprzedawca w sklepie (użyj bloku statystyk {@creature commoner}) ma w magazynie po cztery sztuki każdego artykułu. Postacie mogą także sprzedawać przedmioty w sklepie z artykułami wielobranżowymi za połowę ceny podanej w {@book Podręczniku Gracza|PHB}."
+        "W porcie znajduje się sklep z towarami wielobranżowymi, który sprzedaje przedmioty z sekcji \"{@book Adventuring Gear|PHB|5|Ekwipunek Poszukiwacza Przygód}\" w rozdziale 5 {@book Podręcznika Gracza|PHB} o wartości 50 sz lub mniej. Sprzedawca w sklepie (użyj bloku statystyk {@creature commoner}) ma w magazynie po cztery sztuki każdego artykułu. Postacie mogą także sprzedawać przedmioty w sklepie z artykułami wielobranżowymi za połowę ceny podanej w {@book Podręczniku Gracza|PHB}."
       ]
     },
     "0:795": {
@@ -4296,7 +4296,7 @@
     },
     "0:79a": {
       "type": "entries",
-      "name": "Zepsuty bank",
+      "name": "Brokenbank",
       "page": 213,
       "id": "79a",
       "entries": [
@@ -4416,7 +4416,7 @@
         "Postać może stworzyć test Mądrości ({@skill Insight}) {@dc 16}, czy można odczytać nieprzeniknioną twarz tabaxi. Po sukcesie postać zauważa, że Trzy Kolczyki są o coś skonfliktowane i że może nawet patrzeć na nie ze współczuciem swoimi kocimi oczami.",
         {
           "type": "entries",
-          "name": "Odgrywanie ról \"Trzy kolczyki\".",
+          "name": "Odgrywanie ról \"Trzy Kolczyki\".",
           "page": 213,
           "id": "7a2",
           "entries": [
@@ -4428,7 +4428,7 @@
     },
     "0:7a2": {
       "type": "entries",
-      "name": "Odgrywanie ról \"Trzy kolczyki\".",
+      "name": "Odgrywanie ról \"Trzy Kolczyki\".",
       "page": 213,
       "id": "7a2",
       "entries": [
@@ -4452,7 +4452,7 @@
           "page": 214,
           "id": "7a4",
           "entries": [
-            "Przechwycenie {@i Promień księżyca} zajmuje {@i Łowca fal} 10 minut, dając postaciom i załodze czas na przebudzenie i założenie zbroi (patrz \"{@book Getting Into and Out of Armor|PHB|5|Wchodzenie i wychodzenie ze zbroi}\" w rozdziale 5 {@book Podręcznika Gracza|PHB}). Walka rozpoczyna się, gdy Voskiir i jego grupa abordażowa złożona z dwóch {@creature Thug||zbiry}, dwóch {@creature Scout||zwiadowcy} i czterech {@creature Bandit||bandyci} wskakują na pokład statku. Krzyczy: \"W imię praw porozumienia Clovis poddaj swój statek w sposób pokojowy, bo inaczej go zabierzemy!\"",
+            "Przechwycenie {@i Promień księżyca} zajmuje {@i Łowca fal} 10 minut, dając postaciom i załodze czas na przebudzenie i założenie zbroi (patrz \"{@book Getting Into and Out of Armor|PHB|5|Zakładanie i zdejmowanie zbroi}\" w rozdziale 5 {@book Podręcznika Gracza|PHB}). Walka rozpoczyna się, gdy Voskiir i jego grupa abordażowa złożona z dwóch {@creature Thug||zbiry}, dwóch {@creature Scout||zwiadowcy} i czterech {@creature Bandit||bandyci} wskakują na pokład statku. Krzyczy: \"W imię praw porozumienia Clovis poddaj swój statek w sposób pokojowy, bo inaczej go zabierzemy!\"",
             "{@creature Three Earrings|EGW} na początku walki nie rzuca się w oczy, czai się w cieniu i ma nadzieję, że załoga i bohaterowie udają się przekonać Voskiira, że złapał niewłaściwy statek. Jednak dowódca na najmniejszą prowokację reaguje nadgorliwą siłą. Jeśli postacie lub ekipa zareagują zdezorientowaniem lub spróbują z nim porozmawiać, odmawia słuchania i atakuje wprost. Użyj mapy {@i Łowca fal}, aby ocenić pozycje postaci, ich sojuszników i wrogów w tej walce."
           ]
         },
@@ -4463,7 +4463,7 @@
           "id": "7a5",
           "entries": [
             "Prowadzenie walki z kilkoma sojuszniczymi BN-ami może być skomplikowane. Aby uprościć tę sytuację, niech czterech bandytów z załogi Voskiira zaatakuje Boertha, Dajarkala, Dillyu i Kijoriego, podczas gdy {@creature Three Earrings|EGW} walczy z cienia, a Heidi pozostaje u steru, aby sterować statkiem. To sprawia, że bohaterowie muszą zmierzyć się z Voskiirem w centrum walki. Jeśli chcesz, możesz normalnie rozstrzygnąć te pojedynki jeden na jednego, używając kości, lub możesz zadeklarować, że jedna strona pokona drugą, w zależności od tego, jak postacie zakończą bitwę z Voskiirem.",
-            "Dajarkal i Dillyu są dzikimi kartami w bitwie i można ich używać według własnego uznania. Dajarkal jest najemniczką nie mającą prawdziwego sojuszu z Clovis Concord, więc może początkowo poczekać, aby zobaczyć, która strona zyska przewagę. Być może Dillyu będzie musiał mieć postać, która przekona go, aby walczył po ich stronie, zanim dołączy do walki."
+            "Dajarkal i Dillyu są dzikimi kartami w bitwie i można ich używać według własnego uznania. Dajarkal jest najemniczką bez prawdziwego przywiązania do Konkordatu Clovis, więc na początku może trzymać się z tyłu, by zobaczyć, która strona zyska przewagę. Być może Dillyu będzie musiał mieć postać, która przekona go, aby walczył po ich stronie, zanim dołączy do walki."
           ]
         },
         {
@@ -4485,7 +4485,7 @@
       "page": 214,
       "id": "7a4",
       "entries": [
-        "Przechwycenie {@i Promień księżyca} zajmuje {@i Łowca fal} 10 minut, dając postaciom i załodze czas na przebudzenie i założenie zbroi (patrz \"{@book Getting Into and Out of Armor|PHB|5|Wchodzenie i wychodzenie ze zbroi}\" w rozdziale 5 {@book Podręcznika Gracza|PHB}). Walka rozpoczyna się, gdy Voskiir i jego grupa abordażowa złożona z dwóch {@creature Thug||zbiry}, dwóch {@creature Scout||zwiadowcy} i czterech {@creature Bandit||bandyci} wskakują na pokład statku. Krzyczy: \"W imię praw porozumienia Clovis poddaj swój statek w sposób pokojowy, bo inaczej go zabierzemy!\"",
+        "Przechwycenie {@i Promień księżyca} zajmuje {@i Łowca fal} 10 minut, dając postaciom i załodze czas na przebudzenie i założenie zbroi (patrz \"{@book Getting Into and Out of Armor|PHB|5|Zakładanie i zdejmowanie zbroi}\" w rozdziale 5 {@book Podręcznika Gracza|PHB}). Walka rozpoczyna się, gdy Voskiir i jego grupa abordażowa złożona z dwóch {@creature Thug||zbiry}, dwóch {@creature Scout||zwiadowcy} i czterech {@creature Bandit||bandyci} wskakują na pokład statku. Krzyczy: \"W imię praw porozumienia Clovis poddaj swój statek w sposób pokojowy, bo inaczej go zabierzemy!\"",
         "{@creature Three Earrings|EGW} na początku walki nie rzuca się w oczy, czai się w cieniu i ma nadzieję, że załoga i bohaterowie udają się przekonać Voskiira, że złapał niewłaściwy statek. Jednak dowódca na najmniejszą prowokację reaguje nadgorliwą siłą. Jeśli postacie lub ekipa zareagują zdezorientowaniem lub spróbują z nim porozmawiać, odmawia słuchania i atakuje wprost. Użyj mapy {@i Łowca fal}, aby ocenić pozycje postaci, ich sojuszników i wrogów w tej walce."
       ]
     },
@@ -4496,7 +4496,7 @@
       "id": "7a5",
       "entries": [
         "Prowadzenie walki z kilkoma sojuszniczymi BN-ami może być skomplikowane. Aby uprościć tę sytuację, niech czterech bandytów z załogi Voskiira zaatakuje Boertha, Dajarkala, Dillyu i Kijoriego, podczas gdy {@creature Three Earrings|EGW} walczy z cienia, a Heidi pozostaje u steru, aby sterować statkiem. To sprawia, że bohaterowie muszą zmierzyć się z Voskiirem w centrum walki. Jeśli chcesz, możesz normalnie rozstrzygnąć te pojedynki jeden na jednego, używając kości, lub możesz zadeklarować, że jedna strona pokona drugą, w zależności od tego, jak postacie zakończą bitwę z Voskiirem.",
-        "Dajarkal i Dillyu są dzikimi kartami w bitwie i można ich używać według własnego uznania. Dajarkal jest najemniczką nie mającą prawdziwego sojuszu z Clovis Concord, więc może początkowo poczekać, aby zobaczyć, która strona zyska przewagę. Być może Dillyu będzie musiał mieć postać, która przekona go, aby walczył po ich stronie, zanim dołączy do walki."
+        "Dajarkal i Dillyu są dzikimi kartami w bitwie i można ich używać według własnego uznania. Dajarkal jest najemniczką bez prawdziwego przywiązania do Konkordatu Clovis, więc na początku może trzymać się z tyłu, by zobaczyć, która strona zyska przewagę. Być może Dillyu będzie musiał mieć postać, która przekona go, aby walczył po ich stronie, zanim dołączy do walki."
       ]
     },
     "0:7a6": {
@@ -4528,7 +4528,7 @@
               "title": "Mapa 5.3: Zniszczona flora Palmy",
               "width": 2550,
               "height": 1650,
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 73,
@@ -4865,7 +4865,7 @@
               "page": 216,
               "id": "7b0",
               "entries": [
-                "Głęboka, wzburzona woda rowu utrudnia poruszanie się nieprzyzwyczajonym do tego stworzeniom. Stworzenie nieposiadające prędkości pływania musi poświęcić 2 stopy ruchu na każdą 1 stopę, którą poruszy. Dodatkowo musi odnieść test Siły ({@skill Athletics}) {@dc 10} sprawdzaj za każdym razem, gdy próbuje się poruszyć lub zmniejszyć jego prędkość do 0, aż do rozpoczęcia następnej tury. Sahuagin może normalnie poruszać się w rowie."
+                "Głęboka, wzburzona woda rowu utrudnia poruszanie się nieprzyzwyczajonym do tego stworzeniom. Stworzenie nieposiadające prędkości pływania musi poświęcić 2 stopy ruchu na każdą 1 stopę, którą poruszy. Dodatkowo musi zdać test Siły ({@skill Athletics}) {@dc 10} sprawdzaj za każdym razem, gdy próbuje się poruszyć lub zmniejszyć jego prędkość do 0, aż do rozpoczęcia następnej tury. Sahuagin może normalnie poruszać się w rowie."
               ]
             }
           ]
@@ -4906,7 +4906,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Obligacja",
+                  "name": "Więź",
                   "page": 216,
                   "id": "7b5",
                   "entries": [
@@ -5026,7 +5026,7 @@
           "page": 216,
           "id": "7b0",
           "entries": [
-            "Głęboka, wzburzona woda rowu utrudnia poruszanie się nieprzyzwyczajonym do tego stworzeniom. Stworzenie nieposiadające prędkości pływania musi poświęcić 2 stopy ruchu na każdą 1 stopę, którą poruszy. Dodatkowo musi odnieść test Siły ({@skill Athletics}) {@dc 10} sprawdzaj za każdym razem, gdy próbuje się poruszyć lub zmniejszyć jego prędkość do 0, aż do rozpoczęcia następnej tury. Sahuagin może normalnie poruszać się w rowie."
+            "Głęboka, wzburzona woda rowu utrudnia poruszanie się nieprzyzwyczajonym do tego stworzeniom. Stworzenie nieposiadające prędkości pływania musi poświęcić 2 stopy ruchu na każdą 1 stopę, którą poruszy. Dodatkowo musi zdać test Siły ({@skill Athletics}) {@dc 10} sprawdzaj za każdym razem, gdy próbuje się poruszyć lub zmniejszyć jego prędkość do 0, aż do rozpoczęcia następnej tury. Sahuagin może normalnie poruszać się w rowie."
           ]
         }
       ]
@@ -5046,7 +5046,7 @@
       "page": 216,
       "id": "7b0",
       "entries": [
-        "Głęboka, wzburzona woda rowu utrudnia poruszanie się nieprzyzwyczajonym do tego stworzeniom. Stworzenie nieposiadające prędkości pływania musi poświęcić 2 stopy ruchu na każdą 1 stopę, którą poruszy. Dodatkowo musi odnieść test Siły ({@skill Athletics}) {@dc 10} sprawdzaj za każdym razem, gdy próbuje się poruszyć lub zmniejszyć jego prędkość do 0, aż do rozpoczęcia następnej tury. Sahuagin może normalnie poruszać się w rowie."
+        "Głęboka, wzburzona woda rowu utrudnia poruszanie się nieprzyzwyczajonym do tego stworzeniom. Stworzenie nieposiadające prędkości pływania musi poświęcić 2 stopy ruchu na każdą 1 stopę, którą poruszy. Dodatkowo musi zdać test Siły ({@skill Athletics}) {@dc 10} sprawdzaj za każdym razem, gdy próbuje się poruszyć lub zmniejszyć jego prędkość do 0, aż do rozpoczęcia następnej tury. Sahuagin może normalnie poruszać się w rowie."
       ]
     },
     "0:7b1": {
@@ -5085,7 +5085,7 @@
             },
             {
               "type": "entries",
-              "name": "Obligacja",
+              "name": "Więź",
               "page": 216,
               "id": "7b5",
               "entries": [
@@ -5116,7 +5116,7 @@
     },
     "0:7b5": {
       "type": "entries",
-      "name": "Obligacja",
+      "name": "Więź",
       "page": 216,
       "id": "7b5",
       "entries": [
@@ -5141,7 +5141,7 @@
         "Ta przygoda kończy się końcową sceną, w zależności od tego, czy bohaterowie odnieśli zwycięstwo w walce z Selachai, czy też zostali pokonani.",
         {
           "type": "entries",
-          "name": "Pokonać",
+          "name": "Porażka",
           "page": 216,
           "id": "7b8",
           "entries": [
@@ -5193,7 +5193,7 @@
     },
     "0:7b8": {
       "type": "entries",
-      "name": "Pokonać",
+      "name": "Porażka",
       "page": 216,
       "id": "7b8",
       "entries": [
@@ -5382,7 +5382,7 @@
             },
             {
               "type": "item",
-              "name": "Specjalista ds. przygotowania do druku",
+              "name": "Specjalista ds. Przygotowania do Druku",
               "entries": [
                 "Jefferson Dunlap"
               ]
@@ -5438,7 +5438,7 @@
             },
             {
               "type": "item",
-              "name": "Zespół ds. ról krytycznych",
+              "name": "Zespół Critical Role",
               "entries": [
                 "Laura Bailey, Taliesin Jaffe, Ashley Johnson, Liam O'Brien, Marisha Ray, Sam Riegel, Rachel Romero, Ben Van Der Fluit, Travis Willingham"
               ]

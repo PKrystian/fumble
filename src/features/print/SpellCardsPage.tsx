@@ -96,13 +96,13 @@ export function SpellCardsPage() {
       </div>
 
       {catalog && (
-        <div className="mb-6 grid gap-4 lg:grid-cols-2 print:hidden">
+        <div className="mb-6 grid gap-4 grid-cols-1 xl:grid-cols-2 print:hidden">
           <section className={panelClass('flex flex-col gap-4 p-4')}>
-            <h2 className="text-lg font-semibold text-ink-50">{t('spellCards.add')}</h2>
+            <h2 className="panel-title">{t('spellCards.add')}</h2>
             {books.length > 0 && (
               <div className="flex flex-wrap items-end gap-2">
-                <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm text-ink-300">
-                  {t('spellCards.fromBook')}
+                <label className="flex min-w-[min(12rem,100%)] flex-1 flex-col gap-1 text-sm">
+                  <span className="field-label">{t('spellCards.fromBook')}</span>
                   <Select
                     value={book!.id}
                     onChange={(event) => setBookId(event.target.value)}
@@ -114,10 +114,15 @@ export function SpellCardsPage() {
                     ))}
                   </Select>
                 </label>
-                <Button onClick={addBook}>
+                <Button onClick={addBook} disabled={!book!.spells.length}>
                   <Plus size={16} aria-hidden="true" />
                   {t('spellCards.addBook')}
                 </Button>
+                {!book!.spells.length && (
+                  <p className="basis-full text-sm text-ink-300">
+                    {t('spellCards.emptyBook')}
+                  </p>
+                )}
               </div>
             )}
             <SearchField
@@ -150,7 +155,7 @@ export function SpellCardsPage() {
                       })}
                       onClick={() => add([spell.id])}
                     >
-                      <Plus size={14} aria-hidden="true" />
+                      <Plus size={16} aria-hidden="true" />
                     </Button>
                   </li>
                 ))}
@@ -160,12 +165,12 @@ export function SpellCardsPage() {
 
           <section className={panelClass('flex flex-col gap-3 p-4')}>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-lg font-semibold text-ink-50">
+              <h2 className="panel-title">
                 {t('spellCards.selected', { count: spells.length })}
               </h2>
               {spells.length > 0 && (
-                <Button size="sm" variant="ghost" onClick={() => setIds([])}>
-                  <Trash2 size={14} aria-hidden="true" />
+                <Button variant="danger" size="sm" onClick={() => setIds([])}>
+                  <Trash2 size={16} aria-hidden="true" />
                   {t('spellCards.clear')}
                 </Button>
               )}
@@ -185,11 +190,11 @@ export function SpellCardsPage() {
                         name: spell.name,
                         source: spell.source,
                       })}
-                      variant="ghost"
+                      variant="remove"
                       size="sm"
                       onClick={() => setIds(ids.filter((id) => id !== spell.id))}
                     >
-                      <X size={14} aria-hidden="true" />
+                      <X size={16} aria-hidden="true" />
                     </IconButton>
                   </li>
                 ))}

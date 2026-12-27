@@ -159,6 +159,7 @@ export function lairCombatant(name: string, lairOf?: string): NewCombatant {
     conditions: '',
     isPlayer: false,
     lair: true,
+    hidden: true,
     ...(lairOf ? { lairOf } : {}),
   };
 }
@@ -210,7 +211,8 @@ export function monsterInitiative(value: string | undefined, dex: number | undef
 }
 
 export function monsterCombatant(
-  monster: Pick<MonsterEntry, 'name' | 'initiative' | 'dex' | 'hp' | 'ac'> & CombatSource,
+  monster: Pick<MonsterEntry, 'name' | 'initiative' | 'dex' | 'hp' | 'ac'> &
+    CombatSource & { id?: string },
   inLair = false,
 ): NewCombatant {
   const hp = fixedStat(monster.hp);
@@ -227,6 +229,7 @@ export function monsterCombatant(
       hpMax: hp,
       conditions: '',
       isPlayer: false,
+      ...(monster.id ? { monsterId: monster.id } : {}),
     },
     monsterCombat(monster),
     inLair,

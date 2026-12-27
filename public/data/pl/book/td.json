@@ -43,7 +43,7 @@
                       "items": [
                         {
                           "type": "item",
-                          "name": "Wytrzymałość",
+                          "name": "Siła",
                           "nameDot": false,
                           "entries": [
                             "oznacza twoją fizyczną zdolność do poruszania się i zmiany otoczenia. To także twoja pasja, kreatywność, wewnętrzne postanowienie i serce. Karty te pokazują poszukiwaczom, że muszą podjąć działania i skoncentrować się na swojej wewnętrznej sile, aby wprowadzić zmiany w świecie."
@@ -323,7 +323,7 @@
                   "items": [
                     {
                       "type": "item",
-                      "name": "Wytrzymałość",
+                      "name": "Siła",
                       "nameDot": false,
                       "entries": [
                         "oznacza twoją fizyczną zdolność do poruszania się i zmiany otoczenia. To także twoja pasja, kreatywność, wewnętrzne postanowienie i serce. Karty te pokazują poszukiwaczom, że muszą podjąć działania i skoncentrować się na swojej wewnętrznej sile, aby wprowadzić zmiany w świecie."
@@ -597,7 +597,7 @@
               "items": [
                 {
                   "type": "item",
-                  "name": "Wytrzymałość",
+                  "name": "Siła",
                   "nameDot": false,
                   "entries": [
                     "oznacza twoją fizyczną zdolność do poruszania się i zmiany otoczenia. To także twoja pasja, kreatywność, wewnętrzne postanowienie i serce. Karty te pokazują poszukiwaczom, że muszą podjąć działania i skoncentrować się na swojej wewnętrznej sile, aby wprowadzić zmiany w świecie."
@@ -658,7 +658,7 @@
           "items": [
             {
               "type": "item",
-              "name": "Wytrzymałość",
+              "name": "Siła",
               "nameDot": false,
               "entries": [
                 "oznacza twoją fizyczną zdolność do poruszania się i zmiany otoczenia. To także twoja pasja, kreatywność, wewnętrzne postanowienie i serce. Karty te pokazują poszukiwaczom, że muszą podjąć działania i skoncentrować się na swojej wewnętrznej sile, aby wprowadzić zmiany w świecie."
@@ -954,7 +954,7 @@
       "name": "Pokład",
       "page": 8,
       "entries": [
-        "{@note Zobacz stronę talii;}{@deck Tarot Deck|TD}.}",
+        "{@note Zobacz stronę talii; {@deck Tarot Deck|TD}.}",
         {
           "type": "entries",
           "name": "Wielkie Arkana",
@@ -1130,7 +1130,7 @@
             },
             {
               "type": "entries",
-              "name": "Wytrzymałość",
+              "name": "Siła",
               "page": 13,
               "entries": [
                 {
@@ -1271,7 +1271,7 @@
                   "height": 1251
                 },
                 "Nasza zdolność do radzenia sobie z czymś w wyważony i cierpliwy sposób.",
-                "{@i Zyskasz przewagę przy następnym}{@dice 1d6} Rzuty obronne na mądrość.}"
+                "{@i Zyskasz przewagę przy następnym {@dice 1d6} Rzuty obronne na mądrość.}"
               ],
               "id": "020"
             },
@@ -1376,7 +1376,7 @@
                   "height": 1247
                 },
                 "Powrót do niewinności i witalności dzieciństwa.",
-                "{@i}{@dice 1d6+6} to teraz twój wiek na następne siedemdziesiąt dwie godziny.}"
+                "{@i {@dice 1d6+6} to teraz twój wiek na następne siedemdziesiąt dwie godziny.}"
               ],
               "id": "025"
             },
@@ -1397,7 +1397,7 @@
                   "height": 1251
                 },
                 "Nasza zdolność do rozeznania tego, co jest naprawdę ważne i wykorzystania tego do odchwaszczenia ogrodu naszego życia.",
-                "{@i Gigant ze wzgórz przesypia całą noc picia. W zawieszonej na pasku kolczudze słychać szepty wzywające pomocy.}"
+                "{@i Olbrzym ze wzgórz przesypia całą noc picia. W zawieszonej na pasku kolczudze słychać szepty wzywające pomocy.}"
               ],
               "id": "026"
             },
@@ -1432,7 +1432,7 @@
           "entries": [
             {
               "type": "entries",
-              "name": "Wytrzymałość",
+              "name": "Siła",
               "page": 20,
               "entries": [
                 {
@@ -1578,7 +1578,7 @@
                       "height": 1243
                     },
                     "Radzenie sobie z przytłaczającymi. Pozbądź się tego, co powoduje stres - perfekcjonizmu, pragnień, strachu, podróżowania w przyszłość.",
-                    "{@i Znajdujesz magiczny miecz. Rzuć a}{@dice d6}. 1-3: To miecz +1. 4-6: To miecz +1, który wyciągnięty z pochwy głośno śpiewa.}"
+                    "{@i Znajdujesz magiczny miecz. Rzuć a {@dice d6}. 1-3: To miecz +1. 4-6: To miecz +1, który wyciągnięty z pochwy głośno śpiewa.}"
                   ],
                   "id": "030"
                 },
@@ -1922,7 +1922,7 @@
                       "height": 1247
                     },
                     "Przyglądanie się, jak myśli mogą powodować zamieszanie i znajdowanie sposobu na obserwowanie ich z beznamiętnej przestrzeni ciszy.",
-                    "{@i Łupieżca umysłów użył pożeracza intelektu, aby przejąć kontrolę nad naczelnikiem więzienia. Wykorzystuje go do polowania na więźniów.}"
+                    "{@i Pożeracz umysłów użył pożeracza intelektu, aby przejąć kontrolę nad naczelnikiem więzienia. Wykorzystuje go do polowania na więźniów.}"
                   ],
                   "id": "041"
                 },
@@ -2224,7 +2224,7 @@
                       "height": 1246
                     },
                     "Znalezienie równowagi pomiędzy cieszeniem się naszymi osiągnięciami a niepopadaniem w samozadowolenie.",
-                    "{@i Krążą pogłoski, że horda rabusiów zmierza do wioski. Mieszkańcy proszą partię o pomoc.}"
+                    "{@i Krążą pogłoski, że horda rabusiów zmierza do wioski. Mieszkańcy proszą drużynę o pomoc.}"
                   ],
                   "id": "050"
                 },
@@ -2819,7 +2819,7 @@
         },
         {
           "type": "entries",
-          "name": "Wytrzymałość",
+          "name": "Siła",
           "page": 13,
           "entries": [
             {
@@ -2960,7 +2960,7 @@
               "height": 1251
             },
             "Nasza zdolność do radzenia sobie z czymś w wyważony i cierpliwy sposób.",
-            "{@i Zyskasz przewagę przy następnym}{@dice 1d6} Rzuty obronne na mądrość.}"
+            "{@i Zyskasz przewagę przy następnym {@dice 1d6} Rzuty obronne na mądrość.}"
           ],
           "id": "020"
         },
@@ -3065,7 +3065,7 @@
               "height": 1247
             },
             "Powrót do niewinności i witalności dzieciństwa.",
-            "{@i}{@dice 1d6+6} to teraz twój wiek na następne siedemdziesiąt dwie godziny.}"
+            "{@i {@dice 1d6+6} to teraz twój wiek na następne siedemdziesiąt dwie godziny.}"
           ],
           "id": "025"
         },
@@ -3086,7 +3086,7 @@
               "height": 1251
             },
             "Nasza zdolność do rozeznania tego, co jest naprawdę ważne i wykorzystania tego do odchwaszczenia ogrodu naszego życia.",
-            "{@i Gigant ze wzgórz przesypia całą noc picia. W zawieszonej na pasku kolczudze słychać szepty wzywające pomocy.}"
+            "{@i Olbrzym ze wzgórz przesypia całą noc picia. W zawieszonej na pasku kolczudze słychać szepty wzywające pomocy.}"
           ],
           "id": "026"
         },
@@ -3284,7 +3284,7 @@
     },
     "1:01a": {
       "type": "entries",
-      "name": "Wytrzymałość",
+      "name": "Siła",
       "page": 13,
       "entries": [
         {
@@ -3425,7 +3425,7 @@
           "height": 1251
         },
         "Nasza zdolność do radzenia sobie z czymś w wyważony i cierpliwy sposób.",
-        "{@i Zyskasz przewagę przy następnym}{@dice 1d6} Rzuty obronne na mądrość.}"
+        "{@i Zyskasz przewagę przy następnym {@dice 1d6} Rzuty obronne na mądrość.}"
       ],
       "id": "020"
     },
@@ -3530,7 +3530,7 @@
           "height": 1247
         },
         "Powrót do niewinności i witalności dzieciństwa.",
-        "{@i}{@dice 1d6+6} to teraz twój wiek na następne siedemdziesiąt dwie godziny.}"
+        "{@i {@dice 1d6+6} to teraz twój wiek na następne siedemdziesiąt dwie godziny.}"
       ],
       "id": "025"
     },
@@ -3551,7 +3551,7 @@
           "height": 1251
         },
         "Nasza zdolność do rozeznania tego, co jest naprawdę ważne i wykorzystania tego do odchwaszczenia ogrodu naszego życia.",
-        "{@i Gigant ze wzgórz przesypia całą noc picia. W zawieszonej na pasku kolczudze słychać szepty wzywające pomocy.}"
+        "{@i Olbrzym ze wzgórz przesypia całą noc picia. W zawieszonej na pasku kolczudze słychać szepty wzywające pomocy.}"
       ],
       "id": "026"
     },
@@ -3583,7 +3583,7 @@
       "entries": [
         {
           "type": "entries",
-          "name": "Wytrzymałość",
+          "name": "Siła",
           "page": 20,
           "entries": [
             {
@@ -3729,7 +3729,7 @@
                   "height": 1243
                 },
                 "Radzenie sobie z przytłaczającymi. Pozbądź się tego, co powoduje stres - perfekcjonizmu, pragnień, strachu, podróżowania w przyszłość.",
-                "{@i Znajdujesz magiczny miecz. Rzuć a}{@dice d6}. 1-3: To miecz +1. 4-6: To miecz +1, który wyciągnięty z pochwy głośno śpiewa.}"
+                "{@i Znajdujesz magiczny miecz. Rzuć a {@dice d6}. 1-3: To miecz +1. 4-6: To miecz +1, który wyciągnięty z pochwy głośno śpiewa.}"
               ],
               "id": "030"
             },
@@ -4073,7 +4073,7 @@
                   "height": 1247
                 },
                 "Przyglądanie się, jak myśli mogą powodować zamieszanie i znajdowanie sposobu na obserwowanie ich z beznamiętnej przestrzeni ciszy.",
-                "{@i Łupieżca umysłów użył pożeracza intelektu, aby przejąć kontrolę nad naczelnikiem więzienia. Wykorzystuje go do polowania na więźniów.}"
+                "{@i Pożeracz umysłów użył pożeracza intelektu, aby przejąć kontrolę nad naczelnikiem więzienia. Wykorzystuje go do polowania na więźniów.}"
               ],
               "id": "041"
             },
@@ -4375,7 +4375,7 @@
                   "height": 1246
                 },
                 "Znalezienie równowagi pomiędzy cieszeniem się naszymi osiągnięciami a niepopadaniem w samozadowolenie.",
-                "{@i Krążą pogłoski, że horda rabusiów zmierza do wioski. Mieszkańcy proszą partię o pomoc.}"
+                "{@i Krążą pogłoski, że horda rabusiów zmierza do wioski. Mieszkańcy proszą drużynę o pomoc.}"
               ],
               "id": "050"
             },
@@ -4794,7 +4794,7 @@
     },
     "1:029": {
       "type": "entries",
-      "name": "Wytrzymałość",
+      "name": "Siła",
       "page": 20,
       "entries": [
         {
@@ -4940,7 +4940,7 @@
               "height": 1243
             },
             "Radzenie sobie z przytłaczającymi. Pozbądź się tego, co powoduje stres - perfekcjonizmu, pragnień, strachu, podróżowania w przyszłość.",
-            "{@i Znajdujesz magiczny miecz. Rzuć a}{@dice d6}. 1-3: To miecz +1. 4-6: To miecz +1, który wyciągnięty z pochwy głośno śpiewa.}"
+            "{@i Znajdujesz magiczny miecz. Rzuć a {@dice d6}. 1-3: To miecz +1. 4-6: To miecz +1, który wyciągnięty z pochwy głośno śpiewa.}"
           ],
           "id": "030"
         },
@@ -5237,7 +5237,7 @@
           "height": 1243
         },
         "Radzenie sobie z przytłaczającymi. Pozbądź się tego, co powoduje stres - perfekcjonizmu, pragnień, strachu, podróżowania w przyszłość.",
-        "{@i Znajdujesz magiczny miecz. Rzuć a}{@dice d6}. 1-3: To miecz +1. 4-6: To miecz +1, który wyciągnięty z pochwy głośno śpiewa.}"
+        "{@i Znajdujesz magiczny miecz. Rzuć a {@dice d6}. 1-3: To miecz +1. 4-6: To miecz +1, który wyciągnięty z pochwy głośno śpiewa.}"
       ],
       "id": "030"
     },
@@ -5578,7 +5578,7 @@
               "height": 1247
             },
             "Przyglądanie się, jak myśli mogą powodować zamieszanie i znajdowanie sposobu na obserwowanie ich z beznamiętnej przestrzeni ciszy.",
-            "{@i Łupieżca umysłów użył pożeracza intelektu, aby przejąć kontrolę nad naczelnikiem więzienia. Wykorzystuje go do polowania na więźniów.}"
+            "{@i Pożeracz umysłów użył pożeracza intelektu, aby przejąć kontrolę nad naczelnikiem więzienia. Wykorzystuje go do polowania na więźniów.}"
           ],
           "id": "041"
         },
@@ -5875,7 +5875,7 @@
           "height": 1247
         },
         "Przyglądanie się, jak myśli mogą powodować zamieszanie i znajdowanie sposobu na obserwowanie ich z beznamiętnej przestrzeni ciszy.",
-        "{@i Łupieżca umysłów użył pożeracza intelektu, aby przejąć kontrolę nad naczelnikiem więzienia. Wykorzystuje go do polowania na więźniów.}"
+        "{@i Pożeracz umysłów użył pożeracza intelektu, aby przejąć kontrolę nad naczelnikiem więzienia. Wykorzystuje go do polowania na więźniów.}"
       ],
       "id": "041"
     },
@@ -6174,7 +6174,7 @@
               "height": 1246
             },
             "Znalezienie równowagi pomiędzy cieszeniem się naszymi osiągnięciami a niepopadaniem w samozadowolenie.",
-            "{@i Krążą pogłoski, że horda rabusiów zmierza do wioski. Mieszkańcy proszą partię o pomoc.}"
+            "{@i Krążą pogłoski, że horda rabusiów zmierza do wioski. Mieszkańcy proszą drużynę o pomoc.}"
           ],
           "id": "050"
         },
@@ -6471,7 +6471,7 @@
           "height": 1246
         },
         "Znalezienie równowagi pomiędzy cieszeniem się naszymi osiągnięciami a niepopadaniem w samozadowolenie.",
-        "{@i Krążą pogłoski, że horda rabusiów zmierza do wioski. Mieszkańcy proszą partię o pomoc.}"
+        "{@i Krążą pogłoski, że horda rabusiów zmierza do wioski. Mieszkańcy proszą drużynę o pomoc.}"
       ],
       "id": "050"
     },
@@ -7185,8 +7185,8 @@
         "Wszelkie prawa zastrzeżone.",
         "Opublikowane w Stanach Zjednoczonych przez Clarkson Potter/Publishers, wydawnictwo Random House, oddział Penguin Random House LLC, Nowy Jork.",
         "{@link do clarksonpotter.com}",
-        "CLARKSON POTTER jest znakiem towarowym, a POTTER z kolofonem jest zastrzeżonym znakiem towarowym firmy Penguin Random House LLC.",
-        "Dungeons & Dragons, jego logo, D&D i symbol smoka są znakami towarowymi firmy Wizards of the Coast LLC. © 2022 Czarodzieje",
+        "CLARKSON POTTER jest znakiem towarowym, a POTTER z kolofonem zastrzeżonym znakiem towarowym Penguin Random House LLC.",
+        "Dungeons & Dragons, jego logo, D&D i smoczy ampersand są znakami towarowymi Wizards of the Coast LLC. © 2022 Wizards",
         "ISBN 978-1-9848-2466-0",
         "Wydrukowano w Chinach",
         {

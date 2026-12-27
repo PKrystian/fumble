@@ -146,3 +146,23 @@ test('class progression and table cards fit a phone screen', async ({ page }) =>
   for (const card of [/^X-Card/, /^Rewind/, /^Pause/, /^Fast forward/])
     await expect(dialog.getByRole('button', { name: card })).toBeInViewport({ ratio: 1 });
 });
+
+test('back closes a dialog on a page opened directly', async ({ page }) => {
+  await page.goto('/plans/');
+  await page.getByRole('button', { name: 'New plan' }).first().click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.evaluate(() => window.history.back());
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(page).toHaveURL(/\/plans\/?$/);
+});
+
+test('a tablet keeps the narrow rail and shows one compendium pane', async ({ page }) => {
+  await page.setViewportSize({ width: 820, height: 1000 });
+  await page.goto('/compendium/species/dwarf/');
+  await expect(page.locator('article').first()).toBeVisible();
+  await expect(page.locator('main').getByRole('searchbox')).toBeHidden();
+  await page.getByRole('button', { name: 'Expand sidebar' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toBeHidden();
+});

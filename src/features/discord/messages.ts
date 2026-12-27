@@ -1,5 +1,7 @@
+import { diceText } from '@/features/dice/diceText';
 import { describeRolls } from '@/features/dice/engine';
 import type { RollLogEntry } from '@/features/dice/rollStore';
+import { rollTitle } from '@/features/dice/rollTitle';
 import type { Combatant } from '@/features/initiative/model';
 import type { DiscordMessage } from './webhook';
 
@@ -18,22 +20,27 @@ export const COLORS = {
 export function rollMessage(
   entry: RollLogEntry,
   t: Translate,
+  locale: string,
   who?: string,
 ): DiscordMessage {
   const { outcome } = entry;
-  const label = [who, entry.label].filter(Boolean).join(': ');
+  const expression = diceText(outcome.expression, locale);
+  const label = rollTitle(who, entry.label);
   const details = [
-    `${outcome.calculation ?? describeRolls(outcome)} = ${outcome.total}`,
+    diceText(
+      `${outcome.calculation ?? describeRolls(outcome)} = ${outcome.total}`,
+      locale,
+    ),
     outcome.mode !== 'normal' ? t(`discord.messages.mode.${outcome.mode}`) : '',
   ].filter(Boolean);
   return {
     embeds: [
       {
         title: t('discord.messages.roll', {
-          label: label || outcome.expression,
+          label: label || expression,
           total: outcome.total,
         }),
-        description: `${outcome.expression}\n${details.join('\n')}`,
+        description: `${expression}\n${details.join('\n')}`,
         color: COLORS.roll,
       },
     ],

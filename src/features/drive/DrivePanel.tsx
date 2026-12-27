@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Cloud } from 'lucide-react';
+import { Cloud, Download, Trash2 } from 'lucide-react';
 import { summarizeBackup } from '@/features/data/backup';
 import type { BackupSelection } from '@/features/data/DataManagementPage';
 import { confirmDialog } from '@/features/ui/confirmStore';
@@ -136,7 +136,7 @@ function DrivePanelContent({ disabled, onPreview, onUploaded }: DrivePanelProps)
 
       {connected && (
         <>
-          <dl className="mt-4 grid gap-x-4 gap-y-3 border-t border-ink-800 pt-4 text-sm sm:grid-cols-2">
+          <dl className="mt-4 grid gap-x-4 gap-y-3 border-t border-ink-800 pt-4 text-sm grid-cols-1 sm:grid-cols-2">
             <div className="min-w-0">
               <dt className="text-ink-400">{t('drive.remoteCopy')}</dt>
               <dd className="font-semibold text-ink-50">
@@ -182,19 +182,19 @@ function DrivePanelContent({ disabled, onPreview, onUploaded }: DrivePanelProps)
               disabled={busy || !remote}
               onClick={() => void download()}
             >
-              {t('drive.download')}
+              <Download size={16} aria-hidden="true" /> {t('drive.download')}
             </Button>
             <Button disabled={busy} onClick={() => void checkDrive()}>
               {t('drive.check')}
             </Button>
             <Button
-              variant="ghost"
+              variant="danger"
               disabled={busy || !remote}
               onClick={() => void remove()}
             >
-              {t('drive.deleteAction')}
+              <Trash2 size={16} aria-hidden="true" /> {t('drive.deleteAction')}
             </Button>
-            <Button variant="ghost" disabled={busy} onClick={disconnectDrive}>
+            <Button disabled={busy} onClick={disconnectDrive}>
               {t('drive.disconnect')}
             </Button>
           </div>
@@ -210,7 +210,7 @@ function DrivePanelContent({ disabled, onPreview, onUploaded }: DrivePanelProps)
         </>
       )}
 
-      <div className="mt-3 min-h-6" aria-live="polite" aria-atomic="true">
+      <div className="mt-3 empty:hidden" aria-live="polite" aria-atomic="true">
         {activity !== 'idle' && (
           <p className="notice">{t(`drive.activity.${activity}`)}</p>
         )}

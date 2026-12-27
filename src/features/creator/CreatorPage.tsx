@@ -1,6 +1,8 @@
+import { lineageNotes, optionNotes } from './lineages';
 import {
   ArrowLeft,
   ArrowRight,
+  ChevronDown,
   Check,
   Dices,
   FilePlus2,
@@ -8,19 +10,32 @@ import {
   UserRoundPlus,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef } from 'react';
-import { entriesToPlainText } from '@/features/character/compendiumSync';
+import { entriesToPlainText, markupToPlainText } from '@/features/compendium/plainText';
 import {
   ABILITY_KEYS,
   abilityModifier,
   formatModifier,
+  type AbilityKey,
 } from '@/features/character/model';
+import { EQUIPMENT_CHOICES } from '@/data/transform/builder';
+import { classResources } from '@/features/character/classResources';
+import { speciesResources } from '@/features/character/traitResources';
+import { featureHitPoints } from '@/features/character/compendiumSync';
+import { classChoices, strikeOptions } from './choices';
 import { useCharacterStore } from '@/features/character/store';
-import { classOrders, FEAT_SLOTS, ORDER_IDS, orderTitle, type OrderId } from './grants';
+import {
+  classOrders,
+  FEAT_SLOTS,
+  ORDER_IDS,
+  ORDER_NAMES,
+  orderTitle,
+  type OrderId,
+} from './grants';
 import { DataStatusNotice } from '@/features/generators/DataStatus';
 import { useLocalizedData } from '@/features/generators/useLocalizedData';
 import { confirmDialog } from '@/features/ui/confirmStore';
+import { ActionMenu } from '@/features/ui/ActionMenu';
 import { Button } from '@/features/ui/primitives';
-import { panelClass } from '@/features/ui/styles';
 import { Link } from '@/i18n/path';
 import { useNavigate } from '@/i18n/pathUtils';
 import { useT } from '@/i18n/useT';
@@ -37,10 +52,12 @@ import {
 import { useHomebrewStore } from '@/features/homebrew/store';
 import {
   buildCharacter,
+  featIds,
   ISSUE_STEP,
   languageRules,
   lineageLabel,
   maxHitPoints,
+  proficientSkills,
   STEPS,
   type CreatorDraft,
   type Step,
@@ -51,9 +68,13 @@ import { randomDraft, randomName } from './random';
 import { resolve, type Resolved } from './resolve';
 import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
 import { loadNameSets, type NameSet } from '@/features/generators/names';
+import { useContentFilter } from '@/features/campaign/store';
 import { useCreatorStore } from './store';
+import { useGainNames } from '@/features/character/useGainNames';
 
 const store = () => useCreatorStore.getState();
+
+const CLASS_STEPS: ReadonlySet<Step> = new Set(['equipment', 'features', 'spells']);
 
 function Review({
   data,
@@ -71,15 +92,21 @@ function Review({
   const complete = ABILITY_KEYS.every((key) => scores[key] !== null);
   const hp =
     clsPair && complete
-      ? maxHitPoints(clsPair.en.hitDie, abilityModifier(scores.con!), draft.level)
+      ? maxHitPoints(clsPair.en.hitDie, abilityModifier(scores.con!), draft.level) +
+        featureHitPoints({
+          classes: [{ cls: clsPair.en, subclass: resolved.subclass, level: draft.level }],
+          species: resolved.species,
+          level: draft.level,
+          feats: [
+            ...Object.values(featIds(draft, resolved)),
+            ...(draft.improvements ?? []).map((item) => item.feat),
+          ].map((id) => ({ id, name: id })),
+        }).bonus
       : null;
-  const skills = [
-    ...new Set([
-      ...(resolved.builderBackground?.skills ?? []),
-      ...draft.classSkills,
-      ...draft.speciesSkills,
-    ]),
-  ];
+  const skills = proficientSkills(draft, resolved);
+  const localSubclass =
+    resolved.subclass &&
+    clsPair!.local.subclasses[clsPair!.en.subclasses.indexOf(resolved.subclass)];
   const spellName = (id: string) => data.spells.find((spell) => spell.id === id)!.name;
   const rows: Array<[string, string]> = [
     [
@@ -90,7 +117,7 @@ function Review({
               name: clsPair.local.name,
               level: draft.level,
             }),
-            resolved.subclass?.name,
+            localSubclass?.name,
             classOrders(resolved.cls).includes(draft.order as OrderId) &&
               t(`creator.orders.${draft.order as OrderId}`),
           ]
@@ -118,9 +145,12 @@ function Review({
     ],
     [
       t('creator.equipment.languages'),
-      [...languageRules(draft, resolved).granted, ...draft.languages]
-        .map((id) => data.languages.get(id)!)
-        .join(', '),
+      [
+        ...[...languageRules(draft, resolved).granted, ...draft.languages].map((id) =>
+          data.languages.get(id)!,
+        ),
+        ...resolved.gains.languages,
+      ].join(', '),
     ],
   ];
   if (profile)
@@ -143,7 +173,9 @@ function Review({
     ...new Set([
       ...draft.cantrips,
       ...draft.spells,
+      ...(draft.arcana ?? []),
       ...(draft.bookSpells ?? []),
+      ...(draft.schoolSpells ?? []),
       ...featSpells,
       ...resolved.speciesSpells,
     ]),
@@ -156,7 +188,7 @@ function Review({
       description={t('creator.details.description')}
     >
       <NameField draft={draft} />
-      <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)]">
+      <dl className="grid gap-x-6 gap-y-2 text-sm grid-cols-1 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)]">
         {rows.map(([label, value]) => (
           <div key={label} className="contents">
             <dt className="font-semibold text-ink-300">{label}</dt>
@@ -187,7 +219,7 @@ function Review({
             {resolved.issues.map((issue) => (
               <li key={issue} className="flex flex-wrap items-center gap-2">
                 <span>{t(`creator.issues.${issue}`)}</span>
-                <Button size="sm" variant="ghost" onClick={() => onGo(ISSUE_STEP[issue])}>
+                <Button size="sm" onClick={() => onGo(ISSUE_STEP[issue])}>
                   {t('creator.details.fix', {
                     step: t(`creator.steps.${ISSUE_STEP[issue]}`),
                   })}
@@ -222,7 +254,7 @@ function Review({
                     ...(clsPair ? { name: clsPair.local.name } : {}),
                   })}
                 </span>
-                <Button size="sm" variant="ghost" onClick={() => onGo(warning.step)}>
+                <Button size="sm" onClick={() => onGo(warning.step)}>
                   {t('creator.details.fix', { step: t(`creator.steps.${warning.step}`) })}
                 </Button>
               </li>
@@ -237,6 +269,7 @@ function Review({
 
 export function CreatorPage() {
   const { t, locale } = useT();
+  const { mode: contentMode } = useContentFilter();
   useSeo(t('seo.pageTitles.creator'), t('seo.pageDescriptions.creator'));
   const draft = useCreatorStore((state) => state.draft);
   const { status, data: loaded, retry } = useLocalizedData(loadCreatorData);
@@ -248,9 +281,13 @@ export function CreatorPage() {
   const navigate = useNavigate();
   const body = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
-  const resolved = useMemo(() => (data ? resolve(data, draft) : null), [data, draft]);
   const profile = useActiveProfile();
   const visible = useFumbleVisible();
+  const gainNames = useGainNames();
+  const resolved = useMemo(
+    () => (data ? resolve(data, draft, { ...gainNames, locale, visible }) : null),
+    [data, draft, gainNames, locale, visible],
+  );
   const choices = useMemo(
     () => (data ? campaignCreatorData(data, profile, draft) : null),
     [data, profile, draft],
@@ -268,7 +305,7 @@ export function CreatorPage() {
     store().edit({ step });
   };
 
-  const randomize = async () => {
+  const randomize = async (classId?: string) => {
     if (
       (draft.classId || draft.backgroundId || draft.speciesId || draft.name) &&
       !(await confirmDialog(t('creator.randomConfirm'), {
@@ -277,11 +314,16 @@ export function CreatorPage() {
       }))
     )
       return;
-    const next = randomDraft(choices!, { rng: Math.random, level: draft.level, visible });
+    const next = randomDraft(choices!, {
+      rng: Math.random,
+      level: draft.level,
+      visible,
+      ...(classId ? { classId } : {}),
+    });
     const species = choices!.species.find((pair) => pair.id === next.speciesId);
     const sets = await loadNameSets(locale).catch((): NameSet[] => []);
     moved.current = true;
-    store().edit({
+    store().replace({
       ...next,
       name: species ? randomName(sets, species.en.name, Math.random) : '',
     });
@@ -313,43 +355,103 @@ export function CreatorPage() {
       spellNames: new Map(data!.spells.map((spell) => [spell.id, spell])),
       languageNames: data!.languages,
       originFeatName: featPair?.local.name ?? '',
-      originFeatNotes: featPair ? entriesToPlainText(featPair.local.entries) : '',
+      originFeatNotes: featPair ? entriesToPlainText(featPair.local.entries, locale) : '',
       ...(backgroundFeatPair
         ? {
             backgroundFeatName: backgroundFeatPair.local.name,
-            backgroundFeatNotes: entriesToPlainText(backgroundFeatPair.local.entries),
+            backgroundFeatNotes: entriesToPlainText(
+              backgroundFeatPair.local.entries,
+              locale,
+            ),
           }
         : {}),
       names: {
         cls: resolved!.clsPair!.local.name,
         species: resolved!.speciesPair!.local.name,
+        background: resolved!.backgroundPair!.local.name,
       },
       featInfo: new Map(
         [...data!.feats.values()].map(({ id, local }) => [
           id,
-          { name: local.name, notes: entriesToPlainText(local.entries) },
+          { name: local.name, notes: entriesToPlainText(local.entries, locale) },
         ]),
       ),
       optionInfo: new Map(
         data!.options.map(({ id, local }) => [
           id,
-          { name: local.name, notes: entriesToPlainText(local.entries) },
+          { name: local.name, notes: entriesToPlainText(local.entries, locale) },
         ]),
       ),
+      strikeInfo: new Map(
+        strikeOptions(
+          resolved!.cls,
+          resolved!.clsPair!.local,
+          classChoices(resolved!.cls, draft.level).strike,
+        ).map((option) => [
+          option.id,
+          {
+            name: markupToPlainText(option.name, locale),
+            notes: entriesToPlainText(option.entries, locale),
+          },
+        ]),
+      ),
+      resources: [
+        ...classResources(
+          [
+            {
+              cls: resolved!.clsPair!.local,
+              english: resolved!.cls,
+              subclass:
+                resolved!.clsPair!.local.subclasses[
+                  resolved!.cls!.subclasses.indexOf(resolved!.subclass!)
+                ],
+              englishSubclass: resolved!.subclass,
+              level: draft.level,
+            },
+          ],
+          resolved!.scores as Record<AbilityKey, number>,
+        ),
+        ...speciesResources(
+          resolved!.speciesPair?.local,
+          resolved!.species,
+          draft.level,
+          resolved!.scores as Record<AbilityKey, number>,
+        ),
+      ],
+      locale,
       labels: {
+        arcanum: t('creator.spells.arcanumSource'),
+        kinds: Object.fromEntries(
+          EQUIPMENT_CHOICES.map((kind) => [kind, t(`creator.choices.kinds.${kind}`)]),
+        ),
         mastery: t('creator.features.masteryFeature'),
         improvement: t('creator.features.asi'),
+        abilities: Object.fromEntries(
+          ABILITY_KEYS.map((key) => [key, t(`character.sheet.abilities.${key}`)]),
+        ) as Record<AbilityKey, string>,
         proficiencies: t('creator.choices.proficiencies'),
         order: t(`creator.orders.${orderTitle(classOrders(resolved!.cls))}`),
         orderNames: Object.fromEntries(
           ORDER_IDS.map((id) => [id, t(`creator.orders.${id}`)]),
         ) as Record<OrderId, string>,
+        orderNotes: optionNotes(
+          resolved!.cls?.features,
+          resolved!.clsPair?.local.features,
+          ORDER_NAMES[draft.order as OrderId] ?? '',
+          locale,
+        ),
         lineage: t('creator.species.lineage'),
         lineageNames: Object.fromEntries(
           (resolved!.builderSpecies?.lineages ?? []).map(({ name }) => [
             name,
             lineageLabel(name, (key) => t(`creator.lineages.${key}` as never)),
           ]),
+        ),
+        lineageNotes: lineageNotes(
+          resolved!.species?.entries,
+          resolved!.speciesPair?.local.entries,
+          draft.lineage,
+          locale,
         ),
         size: t('creator.species.size'),
         customBackground: t('creator.background.custom'),
@@ -373,19 +475,44 @@ export function CreatorPage() {
           <h1 className="page-title">{t('creator.title')}</h1>
           <p className="page-description">{t('creator.description')}</p>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Button disabled={!choices} onClick={() => void randomize()}>
-            <Dices size={16} aria-hidden="true" /> {t('creator.random')}
-          </Button>
+        <div className="flex flex-wrap gap-2 lg:shrink-0 lg:flex-nowrap">
+          {resolved?.clsPair ? (
+            <ActionMenu
+              label={t('creator.random')}
+              align="start"
+              items={[
+                {
+                  id: 'any',
+                  label: t('creator.randomAny'),
+                  onSelect: () => void randomize(),
+                },
+                {
+                  id: 'class',
+                  label: t('creator.randomClass', { name: resolved.clsPair.local.name }),
+                  onSelect: () => void randomize(draft.classId),
+                },
+              ]}
+            >
+              <Dices size={16} aria-hidden="true" /> {t('creator.random')}
+              <ChevronDown size={14} aria-hidden="true" />
+            </ActionMenu>
+          ) : (
+            <Button disabled={!choices} onClick={() => void randomize()}>
+              <Dices size={16} aria-hidden="true" /> {t('creator.random')}
+            </Button>
+          )}
           <Button onClick={() => void restart()}>
             <RotateCcw size={16} aria-hidden="true" /> {t('creator.restart')}
           </Button>
-          <Button variant="ghost" onClick={blank}>
+          <Button onClick={blank}>
             <FilePlus2 size={16} aria-hidden="true" /> {t('creator.blank')}
           </Button>
         </div>
       </header>
 
+      {(contentMode === '2014' || profile?.edition === '2014') && (
+        <p className="notice mb-4 text-sm">{t('creator.only2014')}</p>
+      )}
       <DataStatusNotice status={status} retry={retry} />
 
       {stepProps && (
@@ -396,6 +523,8 @@ export function CreatorPage() {
                 const open = stepProps.resolved.issues.filter(
                   (issue) => ISSUE_STEP[issue] === step,
                 ).length;
+                const waiting = !stepProps.resolved.clsPair && CLASS_STEPS.has(step);
+                const done = !open && !waiting;
                 const current = step === draft.step;
                 return (
                   <li key={step}>
@@ -403,30 +532,28 @@ export function CreatorPage() {
                       type="button"
                       aria-current={current ? 'step' : undefined}
                       onClick={() => go(step)}
-                      className={panelClass(
-                        `flex min-h-10 items-center gap-2 px-3 py-1.5 text-sm ${
-                          current
-                            ? 'border-arcane-500 text-ink-50'
-                            : 'text-ink-300 hover:text-ink-50'
-                        }`,
-                      )}
+                      className={`flex min-h-10 items-center gap-2 rounded-xl border px-3 py-1.5 text-sm ${
+                        current
+                          ? 'border-arcane-500 bg-arcane-950 font-semibold text-ink-50'
+                          : 'border-ink-700 bg-ink-900 text-ink-300 hover:text-ink-50'
+                      }`}
                     >
                       <span
                         className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${
-                          open
-                            ? 'bg-ink-800 text-ink-200'
-                            : 'bg-emerald-800 text-emerald-100'
+                          !done ? 'bg-ink-800 text-ink-200' : 'bg-green-700 text-white'
                         }`}
                       >
-                        {open ? position + 1 : <Check size={14} aria-hidden="true" />}
+                        {done ? <Check size={14} aria-hidden="true" /> : position + 1}
                       </span>{' '}
                       <span className={current ? undefined : 'sr-only sm:not-sr-only'}>
                         {t(`creator.steps.${step}`)}
                       </span>{' '}
                       <span className="sr-only">
-                        {open
-                          ? t('creator.stepOpen', { count: open })
-                          : t('creator.stepDone')}
+                        {waiting
+                          ? t('creator.stepWaiting')
+                          : open
+                            ? t('creator.stepOpen', { count: open })
+                            : t('creator.stepDone')}
                       </span>
                     </button>
                   </li>

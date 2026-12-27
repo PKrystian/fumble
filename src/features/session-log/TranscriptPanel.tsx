@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Pencil, Trash2 } from 'lucide-react';
+import { Pencil, Trash2, Undo2 } from 'lucide-react';
 import { normalizeSearchText } from '@/data/compendium/searchText';
 import { Button, IconButton, SearchField } from '@/features/ui/primitives';
 import { inputClass, panelClass } from '@/features/ui/styles';
@@ -99,9 +99,9 @@ export function TranscriptPanel({
                     <Pencil size={16} aria-hidden="true" />
                   </IconButton>
                   <IconButton
+                    variant="remove"
                     label={t('sessionLog.deleteEntry', { time })}
                     size="sm"
-                    variant="danger"
                     onClick={async () => {
                       if (
                         !(await confirmDialog(
@@ -147,6 +147,7 @@ export function TranscriptPanel({
                     onChange={(event) => setEditing({ id, text: event.target.value })}
                   />
                   <div className="mt-3 flex flex-wrap gap-2">
+                    <Button onClick={() => setEditing(null)}>{t('common.cancel')}</Button>
                     <Button
                       type="submit"
                       variant="primary"
@@ -154,7 +155,6 @@ export function TranscriptPanel({
                     >
                       {t('common.save')}
                     </Button>
-                    <Button onClick={() => setEditing(null)}>{t('common.cancel')}</Button>
                   </div>
                 </form>
               ) : (
@@ -188,7 +188,7 @@ export function TranscriptPanel({
               setRemoved(null);
             }}
           >
-            {t('sessionLog.undo')}
+            <Undo2 size={16} aria-hidden="true" /> {t('sessionLog.undo')}
           </Button>
         </div>
       )}

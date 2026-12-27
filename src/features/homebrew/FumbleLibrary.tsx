@@ -1,5 +1,6 @@
+import { diceText, proseDice } from '@/features/dice/diceText';
 import { useId, useMemo, useRef, useState } from 'react';
-import { Map as MapIcon, SlidersHorizontal } from 'lucide-react';
+import { Map as MapIcon, SlidersHorizontal, RotateCcw } from 'lucide-react';
 import { categories } from '@/features/compendium/categories';
 import { classFilterLabel } from '@/features/compendium/classNames';
 import { useUrlSearchState } from '@/features/ui/useUrlSearchState';
@@ -10,12 +11,10 @@ import { Button, SearchField, Select, ToggleChip } from '@/features/ui/primitive
 import { buttonClass } from '@/features/ui/styles';
 import { OriginalName } from '@/features/ui/OriginalName';
 import { FumbleBadge } from './FumbleBadge';
-import {
-  FUMBLE_CAMPAIGNS,
-  fumbleHomebrewItems,
-  fumbleParentClassId,
-  isFumbleHomebrew,
-} from './fumbleHomebrew';
+import { DataStatusNotice } from '@/features/generators/DataStatus';
+import { fumbleHomebrewItems, useFumbleContent } from './fumbleContent';
+import { FUMBLE_CAMPAIGNS } from './fumbleCampaigns';
+import { fumbleParentClassId, isFumbleHomebrew } from './fumbleIndex';
 import { useFumbleVisible } from './fumbleHomebrewStore';
 import {
   FUMBLE_LIBRARY_PAGE_SIZE,
@@ -32,6 +31,12 @@ function fumbleItemTarget(item: ReturnType<typeof fumbleHomebrewItems>[number]):
 }
 
 export function FumbleLibrary({ page = false }: { page?: boolean }) {
+  const { status, retry } = useFumbleContent();
+  if (status !== 'ready') return <DataStatusNotice status={status} retry={retry} />;
+  return <Library page={page} />;
+}
+
+function Library({ page }: { page: boolean }) {
   const { t } = useT();
   const locale = useLocale();
   const { params, update } = useUrlSearchState();
@@ -86,11 +91,11 @@ export function FumbleLibrary({ page = false }: { page?: boolean }) {
             return t(campaign.labelKey);
           })
           .join(', ');
-        const excerpt = libraryExcerpt(item, locale);
+        const excerpt = proseDice(libraryExcerpt(item, locale), locale);
         const metadata = [
           categoryLabel,
           kind,
-          item.subtitle,
+          diceText(item.subtitle, locale),
           campaigns,
           excerpt,
           typeof item.prerequisite === 'string' ? item.prerequisite : '',
@@ -165,7 +170,7 @@ export function FumbleLibrary({ page = false }: { page?: boolean }) {
           {introAfter}
         </p>
         <div className="notice mt-3 flex flex-wrap items-center justify-between gap-3">
-          <p className="min-w-0 flex-1">
+          <p className="min-w-0 flex-[1_1_16rem]">
             {activeExtras > 0
               ? t('homebrew.fumbleVisibilityOn', { count: activeExtras })
               : t('homebrew.fumbleVisibilityOff')}
@@ -299,6 +304,7 @@ export function FumbleLibrary({ page = false }: { page?: boolean }) {
         </div>
         {activeCount > 0 && (
           <Button variant="ghost" size="sm" className="self-start" onClick={resetFilters}>
+            <RotateCcw size={16} aria-hidden="true" />{' '}
             {t('compendium.filters.resetFilters')}
           </Button>
         )}
@@ -313,7 +319,7 @@ export function FumbleLibrary({ page = false }: { page?: boolean }) {
               className="mt-3"
               onClick={() => update({ q: null, page: null }, true)}
             >
-              {t('common.clearSearch')}
+              <RotateCcw size={16} aria-hidden="true" /> {t('common.clearSearch')}
             </Button>
           )}
         </div>
@@ -342,7 +348,9 @@ export function FumbleLibrary({ page = false }: { page?: boolean }) {
                     <FumbleBadge compact />
                   </span>
                   <span className="mt-1 block text-xs text-ink-400">
-                    {kind} - {item.subtitle}
+                    {item.isSubclass
+                      ? kind
+                      : `${kind} - ${diceText(item.subtitle, locale)}`}
                   </span>
                   {excerpt && (
                     <span className="mt-2 block text-sm text-ink-300">{excerpt}</span>

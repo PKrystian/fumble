@@ -23,6 +23,7 @@ interface TargetState {
   bonus: string | null;
   saved: boolean;
   scale: DamageScale;
+  rolled?: number;
 }
 
 const fresh: TargetState = {
@@ -95,13 +96,22 @@ export function AreaEffectDialog({
         'normal',
         t('initiative.area.saveLabel', { name: nameOf(row), ability: abilityName }),
       );
-      if (outcome) next[row.id] = { ...state(row), saved: outcome.total >= dc };
+      if (outcome)
+        next[row.id] = {
+          ...state(row),
+          saved: outcome.total >= dc,
+          rolled: outcome.total,
+        };
     }
     setTargets(next);
   };
 
   return (
-    <InitiativeDialog title={t('initiative.area.title')} onClose={onClose}>
+    <InitiativeDialog
+      title={t('initiative.area.title')}
+      onClose={onClose}
+      draft={[effect, damageText, rolledDamage, ability, dcText, half, targets]}
+    >
       <p className="text-sm text-ink-300">{t('initiative.area.intro')}</p>
       <div className="space-y-1">
         <label className="field-label block" htmlFor={id + '-effect'}>
@@ -144,7 +154,7 @@ export function AreaEffectDialog({
               setRolledDamage(outcome ? Math.max(0, outcome.total) : null);
             }}
           >
-            <Dices size={18} aria-hidden="true" />
+            <Dices size={16} aria-hidden="true" />
           </IconButton>
         </div>
         <p id={id + '-damage-hint'} className="text-xs text-ink-400">
@@ -153,7 +163,7 @@ export function AreaEffectDialog({
             : t('initiative.area.damageTotal', { total })}
         </p>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 grid-cols-1 sm:grid-cols-2">
         <label className="block min-w-0 space-y-1">
           <span className="field-label">{t('initiative.area.save')}</span>
           <Select
@@ -164,7 +174,7 @@ export function AreaEffectDialog({
                 Object.fromEntries(
                   Object.entries(current).map(([key, value]) => [
                     key,
-                    { ...value, bonus: null, saved: false },
+                    { ...fresh, selected: value.selected, scale: value.scale },
                   ]),
                 ),
               );
@@ -282,6 +292,11 @@ export function AreaEffectDialog({
                     </Select>
                   </label>
                   <p className="col-span-full text-sm text-ink-200">
+                    {own.rolled !== undefined && (
+                      <span className="mr-2 font-semibold tabular-nums">
+                        {t('initiative.area.rolled', { total: own.rolled })}
+                      </span>
+                    )}
                     {damage === null
                       ? t('initiative.area.noDamage')
                       : row.hpCurrent === null
@@ -300,7 +315,8 @@ export function AreaEffectDialog({
       <p className="text-sm text-ink-300" role="status">
         {t('initiative.area.selected', { count: chosen.length })}
       </p>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap justify-end gap-2">
+        <Button onClick={onClose}>{t('common.cancel')}</Button>
         {ability && (
           <Button disabled={!chosen.length} onClick={rollSaves}>
             <Dices size={16} aria-hidden="true" />
@@ -330,7 +346,6 @@ export function AreaEffectDialog({
         >
           {t('initiative.area.apply')}
         </Button>
-        <Button onClick={onClose}>{t('common.cancel')}</Button>
       </div>
     </InitiativeDialog>
   );

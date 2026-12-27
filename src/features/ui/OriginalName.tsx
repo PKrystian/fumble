@@ -9,7 +9,7 @@ export function OriginalName({ name, className }: OriginalNameProps) {
     <span
       title={name}
       data-original-name
-      className={['font-normal italic text-arcane-300/80', className]
+      className={['font-normal italic text-arcane-300', className]
         .filter(Boolean)
         .join(' ')}
     >

@@ -77,6 +77,7 @@ export function AddSpecialDialog({
 
   return (
     <FormDialog
+      draft={[chosen, space]}
       title={t('bastion.facility.addSpecialTitle')}
       onClose={onClose}
       actions={
@@ -182,6 +183,7 @@ export function AddBasicDialog({
 
   return (
     <FormDialog
+      draft={[facilityId, space]}
       title={t('bastion.facility.addBasicTitle')}
       onClose={onClose}
       actions={

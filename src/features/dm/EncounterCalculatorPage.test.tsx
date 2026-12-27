@@ -116,7 +116,7 @@ describe('EncounterCalculatorPage', () => {
     expect(useCharacterStore.getState().characters[mira.id]!.xp).toBe(500);
     expect(useCharacterStore.getState().characters[bo.id]!.xp).toBe(0);
     expect(
-      within(summary()).getByText('Awarded 400 XP to each of 1 characters.'),
+      within(summary()).getByText('Awarded 400 XP each to 1 character.'),
     ).toBeVisible();
     fireEvent.click(award);
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
@@ -161,8 +161,8 @@ describe('EncounterCalculatorPage', () => {
     );
     fireEvent.click(screen.getByRole('button', { name: 'More Dragon' }));
     expect(within(summary()).getByText('26,000')).toBeVisible();
-    const removeDragon = screen.getByRole('button', { name: 'Remove Dragon' });
-    fireEvent.click(screen.getByRole('button', { name: 'Remove Manual entry' }));
+    const removeDragon = screen.getByRole('button', { name: 'Delete Dragon' });
+    fireEvent.click(screen.getByRole('button', { name: 'Delete Manual entry' }));
     await waitFor(() => expect(removeDragon).toHaveFocus());
     expect(within(summary()).getByText('Above the high budget')).toBeVisible();
   });
@@ -272,7 +272,9 @@ describe('EncounterCalculatorPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Generate encounter' }));
     await act(async () => useDialogStore.getState().respond(false));
     expect(useEncounterStore.getState().data.draft.monsters[0]!.id).toBe('goblin-boss');
-    fireEvent.click(screen.getByLabelText('Include named characters from adventures'));
+    fireEvent.click(
+      screen.getByLabelText('Include monsters from books other than the Monster Manual'),
+    );
     fireEvent.click(screen.getByRole('button', { name: 'Generate encounter' }));
     await act(async () => useDialogStore.getState().respond(true));
     expect(
@@ -288,7 +290,9 @@ describe('EncounterCalculatorPage', () => {
     ).toBeVisible();
     fireEvent.change(screen.getByLabelText('Style'), { target: { value: 'solo' } });
     expect(screen.queryByText(/No monsters in this selection/)).toBeNull();
-    fireEvent.click(screen.getByLabelText('Include named characters from adventures'));
+    fireEvent.click(
+      screen.getByLabelText('Include monsters from books other than the Monster Manual'),
+    );
     fireEvent.change(screen.getByRole('spinbutton', { name: 'Count' }), {
       target: { value: '-1' },
     });

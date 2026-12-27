@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { followStoredChanges, fumbleStorage } from '@/features/storage/safeStorage';
+import { mergeStored, protectedStorage } from '@/features/storage/keptData';
+import { followStoredChanges } from '@/features/storage/safeStorage';
 import {
   type Ability,
   type CrSettings,
@@ -98,14 +99,11 @@ export const useMonsterBuilderStore = create<BuilderState>()(
     {
       name: MONSTER_DRAFT_KEY,
       version: MONSTER_DRAFT_VERSION,
-      storage: fumbleStorage,
+      storage: protectedStorage(MONSTER_DRAFT_VERSION),
       partialize: ({ draft }) => ({ draft }),
-      merge: (persisted, current) =>
-        persisted &&
-        typeof persisted === 'object' &&
-        isMonsterDraft((persisted as { draft?: unknown }).draft)
-          ? { ...current, draft: (persisted as { draft: MonsterDraft }).draft }
-          : current,
+      merge: mergeStored(MONSTER_DRAFT_KEY, (value): value is { draft: MonsterDraft } =>
+        isMonsterDraft((value as { draft?: unknown } | null)?.draft),
+      ),
     },
   ),
 );

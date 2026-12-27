@@ -12,8 +12,11 @@ export const TOKEN_SIZES = [1, 2, 3, 4] as const;
 export const TOKEN_COLORS = ['blue', 'gold', 'red', 'green', 'purple', 'gray'] as const;
 
 export type TokenColor = (typeof TOKEN_COLORS)[number];
-export const GRID_KINDS = ['square', 'hex'] as const;
+export const GRID_KINDS = ['square', 'hex', 'none'] as const;
 export type GridKind = (typeof GRID_KINDS)[number];
+export const FREE_STEP = 0.25;
+export const SCALE_SPANS = [1, 5, 10] as const;
+export const MIN_SCALE_LINE = 0.2;
 
 export const TOKEN_FILL: Record<TokenColor, string> = {
   blue: '#1f6feb',
@@ -68,6 +71,8 @@ const record = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 const integer = (value: unknown, min: number, max: number): value is number =>
   Number.isSafeInteger(value) && (value as number) >= min && (value as number) <= max;
+const between = (value: unknown, min: number, max: number): value is number =>
+  typeof value === 'number' && value >= min && value <= max;
 
 export function decodeRanges(ranges: readonly string[]): Set<number> {
   const cells = new Set<number>();
@@ -111,6 +116,7 @@ export function isMapToken(
   grid: GridKind = 'square',
 ): boolean {
   const room = (size: unknown) => (grid === 'hex' ? 1 : (size as number));
+  const position = grid === 'none' ? between : integer;
   return (
     record(value) &&
     typeof value.id === 'string' &&
@@ -118,8 +124,8 @@ export function isMapToken(
     typeof value.name === 'string' &&
     value.name.length <= TOKEN_NAME_LIMIT &&
     TOKEN_SIZES.some((size) => size === value.size) &&
-    integer(value.x, 0, columns - room(value.size)) &&
-    integer(value.y, 0, rows - room(value.size)) &&
+    position(value.x, 0, columns - room(value.size)) &&
+    position(value.y, 0, rows - room(value.size)) &&
     TOKEN_COLORS.some((color) => color === value.color) &&
     (value.combatantId === null || typeof value.combatantId === 'string') &&
     typeof value.hidden === 'boolean'
@@ -174,9 +180,23 @@ export function hexDistance(a: Cell, b: Cell): number {
 export const hexReach = (size: number) => Math.floor(size / 2);
 
 export function gridDistance(grid: GridKind, a: Cell, b: Cell): number {
+  if (grid === 'none') return Math.hypot(a.x - b.x, a.y - b.y);
   return grid === 'hex'
     ? hexDistance(a, b)
     : Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
+}
+
+const snapped = (spot: Spot, grid: GridKind): Spot =>
+  grid === 'none' ? { ...spot, x: Math.round(spot.x), y: Math.round(spot.y) } : spot;
+
+export function tokenAt<T extends Spot>(
+  tokens: readonly T[],
+  point: Cell,
+): T | undefined {
+  return tokens.findLast(
+    ({ x, y, size }) =>
+      Math.hypot(point.x - x - size / 2, point.y - y - size / 2) <= size / 2,
+  );
 }
 
 function hexCellsWithin(
@@ -208,12 +228,10 @@ export function clampToken(
 ): MapToken {
   const size = Math.min(token.size, columns, rows);
   const room = grid === 'hex' ? 1 : size;
-  return {
-    ...token,
-    size,
-    x: Math.min(Math.max(0, token.x), columns - room),
-    y: Math.min(Math.max(0, token.y), rows - room),
-  };
+  const steps = grid === 'none' ? 100 : 1;
+  const place = (value: number, limit: number) =>
+    Math.min(Math.max(0, Math.round(value * steps) / steps), limit - room);
+  return { ...token, size, x: place(token.x, columns), y: place(token.y, rows) };
 }
 
 export function tokenCells(
@@ -223,9 +241,10 @@ export function tokenCells(
   grid: GridKind = 'square',
 ): number[] {
   if (grid === 'hex') return hexCellsWithin(token, hexReach(token.size), columns, rows);
+  const { x: left, y: top, size } = snapped(token, grid);
   const cells: number[] = [];
-  for (let y = token.y; y < token.y + token.size; y += 1)
-    for (let x = token.x; x < token.x + token.size; x += 1) cells.push(y * columns + x);
+  for (let y = top; y < top + size; y += 1)
+    for (let x = left; x < left + size; x += 1) cells.push(y * columns + x);
   return cells;
 }
 
@@ -240,6 +259,14 @@ function gap(start: number, size: number, otherStart: number, otherSize: number)
 export function squaresBetween(a: Spot, b: Spot, grid: GridKind = 'square'): number {
   if (grid === 'hex')
     return Math.max(0, hexDistance(a, b) - hexReach(a.size) - hexReach(b.size));
+  if (grid === 'none') {
+    const reach = (a.size + b.size) / 2;
+    const apart = Math.hypot(
+      a.x + a.size / 2 - b.x - b.size / 2,
+      a.y + a.size / 2 - b.y - b.size / 2,
+    );
+    return Math.max(0, apart - reach + 1);
+  }
   return Math.max(gap(a.x, a.size, b.x, b.size), gap(a.y, a.size, b.y, b.size));
 }
 
@@ -252,15 +279,12 @@ export function cellsAround(
 ): number[] {
   if (grid === 'hex')
     return hexCellsWithin(token, hexReach(token.size) + radius, columns, rows);
+  const { x: left, y: top, size } = snapped(token, grid);
   const cells: number[] = [];
-  for (
-    let y = Math.max(0, token.y - radius);
-    y < Math.min(rows, token.y + token.size + radius);
-    y += 1
-  )
+  for (let y = Math.max(0, top - radius); y < Math.min(rows, top + size + radius); y += 1)
     for (
-      let x = Math.max(0, token.x - radius);
-      x < Math.min(columns, token.x + token.size + radius);
+      let x = Math.max(0, left - radius);
+      x < Math.min(columns, left + size + radius);
       x += 1
     )
       cells.push(y * columns + x);
@@ -275,20 +299,82 @@ export function cellsInRect(from: Cell, to: Cell, columns: number): number[] {
   return cells;
 }
 
+export function scaledGrid(
+  across: number,
+  aspect: number,
+): { columns: number; rows: number } {
+  const fit = Math.min(MAX_GRID, Math.floor(MAX_GRID * aspect));
+  const columns = Math.max(MIN_GRID, Math.min(fit, Math.round(across)));
+  const rows = Math.ceil(columns / aspect - 0.01);
+  return { columns, rows: Math.min(MAX_GRID, Math.max(MIN_GRID, rows)) };
+}
+
+export function imageSpan(columns: number, rows: number, aspect: number): number {
+  return Math.min(columns, rows * aspect);
+}
+
+export interface ImageArea {
+  width: number;
+  height: number;
+}
+
+export function fitToImage(
+  data: Pick<BattleMapData, 'columns' | 'rows' | 'revealed' | 'tokens' | 'grid'>,
+  aspect: number,
+  across: number,
+  before: ImageArea,
+): Pick<BattleMapData, 'columns' | 'rows' | 'revealed' | 'tokens'> {
+  const { columns, rows } = scaledGrid(across, aspect);
+  const width = imageSpan(columns, rows, aspect);
+  const ratio = { x: width / before.width, y: width / aspect / before.height };
+  const shown = decodeRanges(data.revealed);
+  const revealed: number[] = [];
+  for (let y = 0; y < rows; y += 1)
+    for (let x = 0; x < columns; x += 1) {
+      const oldX = Math.floor((x + 0.5) / ratio.x);
+      const oldY = Math.floor((y + 0.5) / ratio.y);
+      if (oldX < data.columns && shown.has(oldY * data.columns + oldX))
+        revealed.push(y * columns + x);
+    }
+  const move = (value: number, size: number, scale: number) =>
+    (value + size / 2) * scale - size / 2;
+  return {
+    columns,
+    rows,
+    revealed: encodeRanges(revealed),
+    tokens: data.tokens.map((token) =>
+      clampToken(
+        {
+          ...token,
+          x: move(token.x, token.size, ratio.x),
+          y: move(token.y, token.size, ratio.y),
+        },
+        columns,
+        rows,
+        data.grid,
+      ),
+    ),
+  };
+}
+
+export const TOKEN_SPREAD = 14;
+
 export function freeSpot(
   tokens: readonly Spot[],
   columns: number,
   rows: number,
   fromRight: boolean,
   grid: GridKind = 'square',
+  spread = columns,
 ): Cell {
+  const lastColumn = Math.min(columns, spread) - 1;
   const taken = new Set(
     tokens.flatMap((token) => tokenCells(token, columns, rows, grid)),
   );
   for (let step = 0; step < columns * rows; step += 1) {
     const y = step % rows;
     const column = Math.floor(step / rows);
-    const x = fromRight ? columns - 1 - column : column;
+    const x = !fromRight ? column : column <= lastColumn ? lastColumn - column : column;
     if (!taken.has(y * columns + x)) return { x, y };
   }
   return { x: 0, y: 0 };

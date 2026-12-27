@@ -249,8 +249,26 @@ describe('live host', () => {
 
   it('reconnects to the signalling server', async () => {
     const peer = await open();
+    const connection = join(peer, 'p1');
+    const { code } = state();
+    vi.useFakeTimers();
     act(() => peer.emit('disconnected'));
+    expect(state()).toMatchObject({ status: 'open', offline: true, code });
+    vi.advanceTimersByTime(1000);
     expect(peer.reconnects).toBe(1);
+    act(() => {
+      peer.emit('error', { type: 'network' });
+      peer.emit('disconnected');
+    });
+    vi.advanceTimersByTime(1000);
+    expect(peer.reconnects).toBe(1);
+    vi.advanceTimersByTime(1000);
+    expect(peer.reconnects).toBe(2);
+    expect(state().players.p1).toBeDefined();
+    expect(connection.closed).toBe(false);
+    act(() => peer.emit('open', 'id'));
+    expect(state()).toMatchObject({ status: 'open', offline: false, code });
+    vi.useRealTimers();
   });
 
   it('tries a new code when one is taken', async () => {
@@ -274,7 +292,9 @@ describe('live host', () => {
     ['browser-incompatible', 'unsupported'],
     [undefined, 'server'],
   ])('reports the %s error', async (type, error) => {
-    const peer = await open();
+    openRoom();
+    await flush();
+    const peer = lastPeer();
     act(() => peer.emit('error', { type }));
     expect(state()).toMatchObject({ status: 'error', error, code: null });
     expect(peer.destroyed).toBe(true);

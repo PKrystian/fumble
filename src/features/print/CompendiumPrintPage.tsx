@@ -7,7 +7,7 @@ import { useCategoryItems } from '@/features/compendium/useCategoryItems';
 import { DataStatusNotice } from '@/features/generators/DataStatus';
 import { PrivateArtwork } from '@/features/homebrew/artworkPolicy';
 import { FumbleDetail } from '@/features/homebrew/FumbleDetail';
-import { isFumbleHomebrew } from '@/features/homebrew/fumbleHomebrew';
+import { isFumbleHomebrew } from '@/features/homebrew/fumbleIndex';
 import { HomebrewDetail } from '@/features/homebrew/HomebrewDetail';
 import { isHomebrew } from '@/features/homebrew/store';
 import { NotFoundPage } from '@/features/NotFoundPage';
@@ -109,7 +109,11 @@ function CompendiumPrint({
                 data-columns={columns}
                 style={paperStyle(paper)}
               >
-                {mode === 'document' && <h1 className="hb-title">{selected.name}</h1>}
+                {(mode === 'document' || mode === 'statblock') && (
+                  <h1 className={mode === 'document' ? 'hb-title' : 'sr-only'}>
+                    {selected.name}
+                  </h1>
+                )}
                 <Content
                   category={category}
                   item={selected}
@@ -117,8 +121,8 @@ function CompendiumPrint({
                 />
                 {selected.lore && selected.lore.length > 0 && (
                   <>
-                    <h3>{t('compendium.lore')}</h3>
-                    <EntryRenderer entries={selected.lore} />
+                    <h2>{t('compendium.lore')}</h2>
+                    <EntryRenderer entries={selected.lore} headingLevel={3} />
                   </>
                 )}
               </div>

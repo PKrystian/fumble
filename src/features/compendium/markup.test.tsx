@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { markupLabel, parseMarkup } from './markup';
+import { localizePlainText, markupLabel, parseMarkup } from './markup';
 
 vi.mock('./ReferenceLink', () => ({
   ReferenceLink: ({
@@ -36,9 +36,9 @@ describe('parseMarkup', () => {
   it('localizes variables in summon formulas', () => {
     expect(
       renderMarkup('{@damage 1d8 + summonSpellLevel}', 'pl').container,
-    ).toHaveTextContent('1d8 + poziom zaklęcia');
+    ).toHaveTextContent('1k8 + poziom zaklęcia');
     expect(renderMarkup('{@damage 1d8 + PB}', 'pl').container).toHaveTextContent(
-      '1d8 + Bonus Biegłości',
+      '1k8 + premia biegłości',
     );
   });
 
@@ -99,6 +99,27 @@ describe('parseMarkup', () => {
       'href',
       '/compendium/firearms/pneumatic-pistol/',
     );
+  });
+
+  it('shows the range of a chance when the text gives one', () => {
+    expect(renderMarkup('{@chance 25|01-25}').container).toHaveTextContent('01-25');
+    cleanup();
+    expect(renderMarkup('{@chance 25|quarter}').container).toHaveTextContent('25%');
+  });
+
+  it('shows the given dice label and rolls the full expression', () => {
+    renderMarkup('{@dice 5d4 \u00d7 10|5d4 gold|Starting Gold}');
+    expect(screen.getByText('5d4 gold')).toBeInTheDocument();
+    cleanup();
+    renderMarkup('{@damage 2d6;3d6|2d6 or 3d6}');
+    expect(screen.getByText('2d6 or 3d6')).toBeInTheDocument();
+    cleanup();
+    const { container } = renderMarkup(
+      '{@dice 1d6 + #$prompt_number:title=Enter a value$#;2d6}',
+      'pl',
+    );
+    expect(container).toHaveTextContent('1k6 + modyfikator');
+    expect(container).not.toHaveTextContent('prompt_number');
   });
 
   it('links Talent powers to the psionics category', () => {
@@ -354,7 +375,7 @@ describe('parseMarkup', () => {
 
   it('localizes damage labels in translated weapon tables', () => {
     expect(renderMarkup('1 Piercing', 'pl').container).toHaveTextContent('1 Kłute');
-    expect(renderMarkup('Piercing 1d4', 'pl').container).toHaveTextContent('Kłute 1d4');
+    expect(renderMarkup('Piercing 1d4', 'pl').container).toHaveTextContent('Kłute 1k4');
     expect(renderMarkup('Piercing w kościach', 'pl').container).toHaveTextContent(
       'Kolczyki w kościach',
     );
@@ -491,9 +512,56 @@ describe('parseMarkup', () => {
 
   it('localizes generic book labels in Polish prose', () => {
     expect(
-      renderMarkup('Chapter 2 is here. See the appendix and rules glossary.', 'pl')
+      renderMarkup('Chapter 2 {@filter Long Rest|x} {@filter Rules Glossary|x}', 'pl')
         .container,
-    ).toHaveTextContent('Rozdział 2 is tutaj. zobacz dodatek and słownik zasad.');
+    ).toHaveTextContent('Rozdział 2 Długi odpoczynek słownik zasad');
+  });
+
+  it('renders markup nested inside labels and unknown tags', () => {
+    const { container } = renderMarkup(
+      'See {@area {@spell Create Magen|IDRotF}|x}, {@adventure chapter 6, {@i The Final Enemy}|GoS|6}, {@comic The {@i real} {@comicH3 stuff}!}, {@comicH1 {@5etoolsImg Kiir|pdf/a b.pdf}: Wizard}.',
+      'en',
+    );
+    expect(container.textContent).toBe(
+      'See Create Magen, chapter 6, The Final Enemy, The real stuff!, Kiir: Wizard.',
+    );
+    expect(container.querySelector('em')).toHaveTextContent('real');
+  });
+
+  it('does not show a name that is only partly translated', () => {
+    const { container } = renderMarkup(
+      '{@spell Faerie Fire}, {@feat Fey Teleportation|XGE}, {@feat Infernal Constitution|XGE}, {@item Axe of the Dwarvish Lords|XDMG}, {@creature goblin||gobliny}',
+      'pl',
+    );
+    expect(container.textContent).toBe(
+      'Faerie Fire, Fey Teleportation, Infernal Constitution, Axe of the Dwarvish Lords, gobliny',
+    );
+  });
+
+  it('leaves text that is already Polish or only partly known unchanged', () => {
+    for (const text of [
+      'A5. Magazyn',
+      'K18a. Schowek',
+      'K18a',
+      'Dodatek A: Opcje postaci',
+      'To jest a zarazem nie jest to',
+      "Baldur's Gate: Zejście",
+      'wand of magic missiles',
+      'broom of animated attack',
+      'Hill Giant',
+      'Dodatkowy bonus',
+      'Shadow Blade',
+      'drow',
+    ])
+      expect(localizePlainText(text, 'pl')).toBe(text);
+    expect(localizePlainText('4. Treasure', 'pl')).toBe('4. Skarb');
+    expect(localizePlainText('Ancient Red Dragon', 'pl')).toBe(
+      'Starożytny Czerwony Smok',
+    );
+    expect(localizePlainText('Young Dragon Dragon', 'pl')).toBe('Young Dragon Dragon');
+    expect(localizePlainText('{@filter Fey|bestiary|type=fey}', 'pl')).toBe(
+      '{@filter Fey|bestiary|type=fey}',
+    );
   });
 
   it('localizes recurring lore headings in Polish', () => {

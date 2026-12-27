@@ -65,6 +65,7 @@ export const PREMADES: Premade[] = [
     {
       spellAbilities: { background: 'cha', species: 'cha' },
       equipmentPicks: { 'class:2': 'lute', 'background:2': 'amulet' },
+      classTools: ['lute', 'flute', 'drum'],
       classId: 'bard',
       backgroundId: 'acolyte',
       speciesId: 'tiefling',
@@ -178,6 +179,7 @@ export const PREMADES: Premade[] = [
     { str: 10, dex: 15, con: 13, int: 8, wis: 14, cha: 12 },
     {
       featPicks: { origin: ['athletics', 'history', 'religion'] },
+      classTools: ['calligrapher-s-supplies'],
       classId: 'monk',
       backgroundId: 'criminal',
       speciesId: 'human',

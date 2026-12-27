@@ -77,7 +77,7 @@
             },
             {
               "type": "entries",
-              "name": "Przypadkowe spotkania",
+              "name": "Losowe Spotkania",
               "page": 125,
               "id": "2e5",
               "entries": [
@@ -394,7 +394,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Spotkanie w związku",
+                  "name": "Spotkanie z Bliską Osobą",
                   "page": 129,
                   "id": "2ef",
                   "entries": [
@@ -589,7 +589,7 @@
                 "Mapa 5.1 pokazuje układ repozytorium.",
                 {
                   "type": "entries",
-                  "name": "Funkcje repozytorium Furygale",
+                  "name": "Cechy repozytorium Furygale",
                   "page": 130,
                   "id": "2fb",
                   "entries": [
@@ -600,7 +600,7 @@
                         "type": "internal",
                         "path": "book/SCC/088-map-5.1-furygale-repository.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "grid": {
                         "type": "square",
                         "offsetX": -2,
@@ -653,7 +653,7 @@
                       "page": 131,
                       "id": "2fd",
                       "entries": [
-                        "Symbole wyglądające jak okręgi z gwiazdami przedstawiają posągi rycerzy ozdobione ozdobami nawiązującymi do czterech żywiołów. Posągi częściowo stopiły się w wyniku długotrwałego kontaktu z magią Repozytorium Furygale, ale zyskały także magiczną mobilność i ograniczoną rozum; użyj {@creature helmed horror} blok statystyk, który je reprezentuje. Każdy posąg chroni miejsce przed intruzami, ożywiając i atakując wszelkie podejrzane stworzenia, które znajdą się w promieniu 3 stóp od niego. Posąg walczy, dopóki nie zostanie zniszczony lub jego przeciwnicy opuszczą Repozytorium Furygale."
+                        "Symbole wyglądające jak okręgi z gwiazdami przedstawiają posągi rycerzy ozdobione ozdobami nawiązującymi do czterech żywiołów. Posągi częściowo stopiły się w wyniku długotrwałego kontaktu z magią Repozytorium Furygale, ale zyskały także magiczną mobilność i ograniczoną rozum; użyj {@creature helmed horror} blok statystyk, który je reprezentuje. Każdy posąg chroni miejsce przed intruzami, ożywiając i atakując wszelkie podejrzane stworzenia, które znajdą się w promieniu 10 stóp od niego. Posąg walczy, dopóki nie zostanie zniszczony lub jego przeciwnicy opuszczą Repozytorium Furygale."
                       ]
                     },
                     {
@@ -697,7 +697,7 @@
                   ]
                 },
                 "Każdy pojedynek, który złamie te zasady, przegrywa pojedynek. Jeśli pojedynkujący się zabije przeciwnika, zabójca, jeśli zostanie wykryty, zostaje wydalony z uniwersytetu i zmuszony za to zapłacić {@spell raise dead} do rzucenia na martwego wojownika.",
-                "Jak wspomniano w części \"Ochrona przed magią\" w sekcji \"{@adventure Furygale Repository Features|SCC-TMM|0|Funkcje repozytorium Furygale}\", stworzenia, które otrzymują obrażenia w tym obszarze, są leczone magią Furygale.",
+                "Jak wspomniano w części \"Ochrona przed magią\" w sekcji \"{@adventure Furygale Repository Features|SCC-TMM|0|Cechy repozytorium Furygale}\", stworzenia, które otrzymują obrażenia w tym obszarze, są leczone magią Furygale.",
                 {
                   "type": "image",
                   "href": {
@@ -719,7 +719,7 @@
               "entries": [
                 "Jeśli postacie udają się do repozytorium wcześniej, ich przeciwnicy przybędą o północy. Jeśli postacie dotrą na czas, ich przeciwnicy już tam czekają przy znakach pojedynków w środku budowli.",
                 "Gdy obie strony spotkają się i przekomarzają, rozpoczynają się pojedynki jeden na jednego, zgodnie z zasadami opisanymi w sekcji \"{@adventure Duels in the Repository|SCC-TMM|0|Pojedynki w Repozytorium}\". Rywale używają bloków statystyk magów zastawników odpowiednich dla ich uczelni (patrz {@book rozdział 7|SCC|8}). Wszystkie ich działania są uważane za magię dozwoloną na potrzeby pojedynków.",
-                "Prowadź tyle pojedynków jeden na jednego, w ilu postaciach chcą wziąć udział. Podczas tych pojedynków pamiętaj o uwzględnieniu efektu dzikiej magii szczegółowo opisanego w \"{@adventure Furygale Repository Features.|SCC-TMM|0|Funkcje repozytorium Furygale}\". Wyzwanie zostaje ukończone, gdy każda postać, która chce, stoczy pojedynek. Zespół z największą liczbą zwycięzców zostaje uznany za zwycięski i może się nim przechwalać.",
+                "Prowadź tyle pojedynków jeden na jednego, w ilu postaciach chcą wziąć udział. Podczas tych pojedynków pamiętaj o uwzględnieniu efektu dzikiej magii szczegółowo opisanego w \"{@adventure Furygale Repository Features.|SCC-TMM|0|Cechy repozytorium Furygale}\". Wyzwanie zostaje ukończone, gdy każda postać, która chce, stoczy pojedynek. Zespół z największą liczbą zwycięzców zostaje uznany za zwycięski i może się nim przechwalać.",
                 "Zanim jednak grupy rozejdą się w swoją stronę, sprawy przybierają nieoczekiwany obrót."
               ]
             },
@@ -739,14 +739,14 @@
                   ]
                 },
                 "Ostatni stojący przeciwnik obwinia postacie za to, co się stało i atakuje. W swojej pierwszej turze przeciwnik rzuca zaklęcie. Okazuje się to straszliwym błędem, gdyż dzika magia Repozytorium Furygale wzrasta, przywołując {@creature oni}. Oni pojawia się w pobliżu wejścia do składowiska i robi, co mu się podoba. Bez wahania rusza do ataku na najbliższego przytomnego ucznia. Po niechcący przywołanym oni, przeciwnik próbuje uciec, pozostawiając postacie samotnie walczące z oni.",
-                "W trakcie następnej bitwy postać może spróbować przekonać przeciwnika, że postacie nie są odpowiedzialne za renderowanie innych uczniów {@condition unconscious}, robiąc to z sukcesem w teście Charyzmy ({@skill Persuasion}) {@dc 16}. W przypadku sukcesu przeciwnik uważa, choć niechętnie, że bohaterowie nie są winni tego, co się stało. W tym momencie przeciwnik bierze na siebie winę za przywołanie oni i pomaga postaciom je pokonać.",
+                "W trakcie następnej bitwy postać może spróbować przekonać przeciwnika, że postacie nie są odpowiedzialne za renderowanie innych uczniów {@condition unconscious}, robiąc to udanym testem Charyzmy ({@skill Persuasion}) {@dc 16}. W przypadku sukcesu przeciwnik uważa, choć niechętnie, że bohaterowie nie są winni tego, co się stało. W tym momencie przeciwnik bierze na siebie winę za przywołanie oni i pomaga postaciom je pokonać.",
                 {
                   "type": "entries",
                   "name": "Następstwa",
                   "page": 134,
                   "id": "304",
                   "entries": [
-                    "Kiedy niebezpieczeństwo zostanie uporane, bohaterowie muszą zdecydować, co zrobić z niebezpieczeństwem {@condition unconscious} studenci.",
+                    "Gdy niebezpieczeństwo minie, postacie muszą zdecydować, co zrobić z {@condition unconscious||nieprzytomnymi} studentami.",
                     "Postać, która rzuca {@spell detect magic} na {@condition unconscious} Uczniowie odkrywają otaczającą każdego z nich aurę magii zaklęć oraz jakiś dziwny element, którego nie potrafią do końca zlokalizować. Jest to dziwność spowodowana {@item Murgaxor's orb|SCC}. Postać, która odkryła podobną magię w poprzedniej przygodzie w Strixhaven, zdaje sobie sprawę, że magia ta ma tę samą niezwykłą cechę.",
                     "Potrząsanie lub uderzanie {@condition unconscious} przeciwnicy ich podniecają. Kiedy dochodzą do siebie, wszyscy uczniowie mają straszne bóle głowy i przypominają sobie niewyraźne, ale straszne koszmary. Nie wiedzą, co się z nimi stało, ale niektórzy nie mogą się doczekać, aby udać się do szpitala. Nie mają już ochoty pojedynkować się z postaciami, a nawet mogą się ich wyraźnie bać. Nie będą jednak publicznie oskarżać bohaterów o przestępstwo, gdyż oznaczałoby to otwarte przyznanie się, że wśliznęli się do Repozytorium Furygale.",
                     "Jeśli pracownicy Strixhaven dowiedzą się o postaciach wkradających się do repozytorium, bohaterowie zostaną ostrzeżeni, że dalsze łamanie zasad będzie skutkować konsekwencjami dyscyplinarnymi."
@@ -808,7 +808,7 @@
               "page": 135,
               "id": "309",
               "entries": [
-                "W dniu egzaminu każda postać wykonuje dwa testy umiejętności związane z częściami testu:",
+                "W dniu egzaminu każda postać wykonuje dwa testy cech związane z częściami testu:",
                 {
                   "type": "list",
                   "style": "list-hang-notitle",
@@ -852,7 +852,7 @@
                   "page": 135,
                   "id": "30c",
                   "entries": [
-                    "Aby spełnić wymagania Deana Tullusa dotyczące autentyczności historycznej, postać musi przestudiować modę Strixhaven na przestrzeni wieków. Wymaga to spędzenia 6 godzin na nauce w Biblioplexie i pomyślnym ukończeniu studiów test Inteligencji ({@skill History}) {@dc 14}. Postacie, które przekraczają {@dc 18} w ramach tej kontroli zapoznaj się również z informacjami zawartymi w sekcji \"Luki w zapisach\".",
+                    "Aby spełnić wymagania Deana Tullusa dotyczące autentyczności historycznej, postać musi przestudiować modę Strixhaven na przestrzeni wieków. Wymaga to spędzenia 6 godzin na nauce w Biblioplexie i pomyślnym ukończeniu studiów test Inteligencji ({@skill History}) {@dc 14}. Postacie, które przekraczają {@dc 18} w ramach tego testu zapoznaj się również z informacjami zawartymi w sekcji \"Luki w zapisach\".",
                     "Po pomyślnym przeprowadzeniu badań postać może pokazać swoje notatki Deanowi Tullusowi i otrzymać dodatkowe punkty na drugim egzaminie z zaawansowanej historii tajemnej, jak opisano w sekcji \"{@adventure Exam Results|SCC-TMM|0|Projekty kostiumów}\" tego egzaminu."
                   ]
                 },
@@ -1123,7 +1123,7 @@
                     },
                     {
                       "type": "entries",
-                      "name": "Spotkanie w związku",
+                      "name": "Spotkanie z Bliską Osobą",
                       "page": 138,
                       "id": "31e",
                       "entries": [
@@ -1471,7 +1471,7 @@
                     },
                     {
                       "type": "entries",
-                      "name": "Spotkanie w związku",
+                      "name": "Spotkanie z Bliską Osobą",
                       "page": 141,
                       "id": "330",
                       "entries": [
@@ -1492,7 +1492,7 @@
                 "W poniższych sekcjach opisano szczegółowo części Sala Kollema, w których uczniowie organizowali się na Maskaradę Magistra, a także kilka incydentów, które nękały ich pracę.",
                 {
                   "type": "entries",
-                  "name": "Funkcje sali Kollema",
+                  "name": "Cechy sali Kollema",
                   "page": 142,
                   "id": "332",
                   "entries": [
@@ -1546,7 +1546,7 @@
                             "type": "internal",
                             "path": "book/SCC/094-map-5.2-kollema-hall.webp"
                           },
-                          "imageType": "mapa",
+                          "imageType": "map",
                           "grid": {
                             "type": "square",
                             "size": 93,
@@ -2351,7 +2351,7 @@
                   "page": 145,
                   "id": "343",
                   "entries": [
-                    "Postać badająca przyczyny tajemniczego zachowania uczniów może wykonać test Inteligencji ({@skill Investigation}) {@dc 14}. Pomyślna kontrola ujawnia, że wszyscy chorzy uczniowie niedawno odwiedzili {@adventure Bow's End Tavern|SCC-CK|0|Tawerna Bow's End} - spotkali się na śniadaniu przed rozpoczęciem dnia pracy. Jeśli bohaterowie nie dostrzegą tej wskazówki, dzień później uczeń, którego postać zna, podzieli się tą obserwacją.",
+                    "Postać badająca przyczyny tajemniczego zachowania uczniów może wykonać test Inteligencji ({@skill Investigation}) {@dc 14}. Udany test ujawnia, że wszyscy chorzy uczniowie niedawno odwiedzili {@adventure Bow's End Tavern|SCC-CK|0|Tawerna Bow's End} - spotkali się na śniadaniu przed rozpoczęciem dnia pracy. Jeśli bohaterowie nie dostrzegą tej wskazówki, dzień później uczeń, którego postać zna, podzieli się tą obserwacją.",
                     {
                       "type": "entries",
                       "name": "Badanie Końca Łuku",
@@ -2359,7 +2359,7 @@
                       "id": "344",
                       "entries": [
                         "Postać odwiedzająca Tawernę Bow's End może rozpytać o uczniów. Żaden z pracowników nie pamięta niczego niezwykłego, ale jedna z szefów kuchni tawerny, Curtie Axechucker, pracowała, kiedy studenci przyszli. Jest tam także, gdy bohaterowie przychodzą zbadać sprawę.",
-                        "Niezależnie od linii przesłuchań bohaterów, niespokojny Szef Kuchni Curtie (chaotyczny neutralny krasnolud {@creature commoner}) dochodzi do wniosku, że jej jedzenie mogło wywołać u uczniów chorobę. Postać musi wykonać udany test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 12}, czy chcesz uzyskać przydatne informacje od Curtie, która wpada w stan zdenerwowania. W przypadku każdej pomyślnej kontroli Curtie podaje jedną z następujących informacji:",
+                        "Niezależnie od linii przesłuchań bohaterów, niespokojny Szef Kuchni Curtie (chaotyczny neutralny krasnolud {@creature commoner}) dochodzi do wniosku, że jej jedzenie mogło wywołać u uczniów chorobę. Postać musi wykonać udany test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 12}, czy chcesz uzyskać przydatne informacje od Curtie, która wpada w stan zdenerwowania. W przypadku każdej udanego testu Curtie podaje jedną z następujących informacji:",
                         {
                           "type": "list",
                           "items": [
@@ -2419,7 +2419,7 @@
                   "page": 146,
                   "id": "349",
                   "entries": [
-                    "Po raz kolejny wydaje się, że dziekan Tullus nie zarządza tym egzaminem, ale jej asystenci są przygotowani i sprawnie przeprowadzają egzamin. W dniu egzaminu każda postać wykonuje dwa testy umiejętności związane z częściami testu:",
+                    "Po raz kolejny wydaje się, że dziekan Tullus nie zarządza tym egzaminem, ale jej asystenci są przygotowani i sprawnie przeprowadzają egzamin. W dniu egzaminu każda postać wykonuje dwa testy cech związane z częściami testu:",
                     {
                       "type": "list",
                       "style": "list-hang-notitle",
@@ -2536,7 +2536,7 @@
                   "page": 147,
                   "id": "34f",
                   "entries": [
-                    "Maskarada Magistra odbywa się na pierwszym piętrze Sala Kollema, co pokazano na {@adventure map 5.2.|SCC-TMM|0|Lokalizacje Sali Kollema}. Tabele zostały przeniesione z {@adventure area K1|SCC-TMM|0|K1. Kwadranty Spokoju} i zastąpione kilkoma długimi tabelami serwującymi poczęstunek. Podczas maskarady dodaj następujące funkcje do tych wymienionych w sekcji \"{@adventure Kollema Hall Features|SCC-TMM|0|Funkcje sali Kollema}\" wcześniej w tym rozdziale:",
+                    "Maskarada Magistra odbywa się na pierwszym piętrze Sala Kollema, co pokazano na {@adventure map 5.2.|SCC-TMM|0|Lokalizacje Sali Kollema}. Tabele zostały przeniesione z {@adventure area K1|SCC-TMM|0|K1. Kwadranty Spokoju} i zastąpione kilkoma długimi tabelami serwującymi poczęstunek. Podczas maskarady dodaj następujące funkcje do tych wymienionych w sekcji \"{@adventure Kollema Hall Features|SCC-TMM|0|Cechy sali Kollema}\" wcześniej w tym rozdziale:",
                     {
                       "type": "list",
                       "style": "list-hang-notitle",
@@ -2614,7 +2614,7 @@
                           "page": 148,
                           "id": "355",
                           "entries": [
-                            "Jeśli postać nie zauważyła wadliwego urządzenia w zdarzeniu \"{@adventure Firebreak|SCC-TMM|0|Przełamanie ognia}\" wcześniej w tym rozdziale lub zauważyła to, ale nic z tym nie zrobiła, urządzenie eksploduje po aktywacji. Eksplozja ma miejsce w kwadrancie pierwszego piętra Sala Kollema, w którym znajduje się największa liczba postaci. Wszyscy w tej części sali muszą zdać rzut obronny na {@dc 14} na Zręczność, w przeciwnym razie gwiaździsty żar wypala małe dziury w ich ubraniach. Poza tym stworzenia nie są ranne. Goście są zaskoczeni, a wielu z nich jest zdenerwowanych tym, co stało się z ich strojami, ale w ciągu 10 minut większość uczestników uspokaja się."
+                            "Jeśli postać nie zauważyła wadliwego urządzenia w zdarzeniu \"{@adventure Firebreak|SCC-TMM|0|Przełamanie ognia}\" wcześniej w tym rozdziale lub zauważyła to, ale nic z tym nie zrobiła, urządzenie eksploduje po aktywacji. Eksplozja ma miejsce w kwadrancie pierwszego piętra Sala Kollema, w którym znajduje się największa liczba postaci. Wszyscy w tej części sali muszą zdać rzut obronny na Zręczność {@dc 14} na Zręczność, w przeciwnym razie gwiaździsty żar wypala małe dziury w ich ubraniach. Poza tym stworzenia nie są ranne. Goście są zaskoczeni, a wielu z nich jest zdenerwowanych tym, co stało się z ich strojami, ale w ciągu 10 minut większość uczestników uspokaja się."
                           ]
                         },
                         {
@@ -2842,7 +2842,7 @@
                             "type": "internal",
                             "path": "book/SCC/096-map-5.3-lorehold-deans-wing.webp"
                           },
-                          "imageType": "mapa",
+                          "imageType": "map",
                           "grid": {
                             "type": "square",
                             "size": 137,
@@ -3359,7 +3359,7 @@
                         },
                         "Portrety przedstawiają byłych dziekanów Lorehold i są przepełnione ich duchem. Każda widoczna istota nienależąca do Władzy Wiedzy, która wchodzi do tej sali po godzinach i przechodzi dalej niż 10 stóp w dół korytarza, powoduje, że portrety obserwują intruza i szepczą.",
                         "Jeśli postać przejdzie dalej niż 20 stóp korytarzem, nie zwracając się do portretów, obrazy kierują na nią niepokojącą magię. Każde stworzenie w sali, które słyszy szepty, musi wykonać: rzut obronny na Mądrość {@dc 14}. W przypadku nieudanego rzutu obronnego, stworzenie otrzymuje 10 ({@dice 3d6}) obrażeń psychicznych i musi natychmiast wykorzystać swoją reakcję, jeśli jest dostępna, aby wydostać się tak daleko, jak pozwala na to jego prędkość, poza Skrzydło Dziekanów Lorehold. Jeśli stworowi się to uda, otrzymuje o połowę mniejsze obrażenia i nie musi uciekać z obszaru.",
-                        "Jeśli postać zwraca się do któregokolwiek z portretów, jeden lub więcej z nich odpowiada i nalega, aby poznać interesy postaci w Skrzydle Dziekanów. Wszystkie portrety mają osobowości dziekanów, które przedstawiają, i są generalnie nudne i pedantyczne. Jednakże postacie, które odniosą sukces na test Charyzmy ({@skill Persuasion}) {@dc 16} może przekonać portrety, że impreza tam należy. Jeśli zostaną o tym przekonani, portrety nie użyją swojej magii na postaciach."
+                        "Jeśli postać zwraca się do któregokolwiek z portretów, jeden lub więcej z nich odpowiada i nalega, aby poznać interesy postaci w Skrzydle Dziekanów. Wszystkie portrety mają osobowości dziekanów, które przedstawiają, i są generalnie nudne i pedantyczne. Jednakże postacie, które odniosą sukces na test Charyzmy ({@skill Persuasion}) {@dc 16} może przekonać portrety, że drużyna tam należy. Jeśli zostaną o tym przekonani, portrety nie użyją swojej magii na postaciach."
                       ]
                     },
                     {
@@ -3368,7 +3368,7 @@
                       "page": 150,
                       "id": "367",
                       "entries": [
-                        "Personel administracyjny Lorehold korzysta z tych biur, aby wykonywać różne codzienne zadania związane z utrzymaniem kampusu w ruchu. W każdym biurze znajduje się co najmniej jedno biurko i krzesło, a także stosy nudnych dokumentów i kilka osobistych drobiazgów, takich jak przycisk do papieru z emblematem Lorehold lub zaległy romans z Biblioplexu."
+                        "Personel administracyjny Lorehold korzysta z tych biur, aby wykonywać różne codzienne zadania związane z utrzymaniem kampusu w ruchu. W każdym gabinecie stoi co najmniej jedno biurko i krzesło, a także leżą stosy nudnych dokumentów i osobiste drobiazgi, na przykład przycisk do papieru z godłem Lorehold albo dawno nieoddany romans z Biblioplexu."
                       ]
                     },
                     {
@@ -3444,7 +3444,7 @@
                           ]
                         },
                         "W ciągu dnia pracownicy biura pilnują tego biurka i śledzą spotkania dziekanów. Biurko jest zapełnione niczym nie wyróżniającymi się artykułami biurowymi.",
-                        "Jeżeli partia nie spotkała się jeszcze z {@creature invisible stalker} który służy jako strażnik skrzydła, znajduje się obecnie w tym pomieszczeniu. Czeka, aż intruzi się poruszą, aby opuścić pomieszczenie, a następnie atakuje od tyłu."
+                        "Jeżeli drużyna nie spotkała się jeszcze z {@creature invisible stalker} który służy jako strażnik skrzydła, znajduje się obecnie w tym pomieszczeniu. Czeka, aż intruzi się poruszą, aby opuścić pomieszczenie, a następnie atakuje od tyłu."
                       ]
                     },
                     {
@@ -3548,7 +3548,7 @@
                         "W tym pomieszczeniu znajdują się dokumenty szczegółowo opisujące badania dziekanów Lorehold, przeszłe i obecne. Choć niektóre prace zawierają fascynujące odkrycia historyczne, postacie nie mają tu dużej wartości.",
                         {
                           "type": "entries",
-                          "name": "Sekretne drzwi",
+                          "name": "Tajne Drzwi",
                           "page": 153,
                           "id": "37a",
                           "entries": [
@@ -3584,7 +3584,7 @@
                             "type": "internal",
                             "path": "book/SCC/098-map-5.4-deans-repository.webp"
                           },
-                          "imageType": "mapa",
+                          "imageType": "map",
                           "grid": {
                             "type": "square",
                             "size": 142,
@@ -3686,7 +3686,7 @@
                           "page": 153,
                           "id": "381",
                           "entries": [
-                            "Postać, która próbuje przemówić do rozsądku Deanowi Tullusowi i udaje mu się to test Charyzmy ({@skill Persuasion}) {@dc 14} powoduje, że dziekan się waha. Nie ma to wpływu na jej akcję w żadnej rundzie, ale jeśli postaciom uda się wykonać te testy w trzech różnych rundach, Tullus łapie się za głowę i krzyczy \"Nie!\" Następnie spada {@condition unconscious}."
+                            "Postać, która próbuje przemówić do rozsądku Deanowi Tullusowi i udaje mu się to test Charyzmy ({@skill Persuasion}) {@dc 14} powoduje, że dziekan się waha. Nie ma to wpływu na jej akcję w żadnej rundzie, ale jeśli postaciom uda się wykonać te testy w trzech różnych rundach, Tullus łapie się za głowę i krzyczy \"Nie!\" Następnie zyskuje stan {@condition unconscious}."
                           ]
                         },
                         {
@@ -3724,7 +3724,7 @@
                       "id": "385",
                       "entries": [
                         "Pojawia się zamglony obraz postaci unoszącej się nad zieloną, świecącą kulą. Złowieszczy kształt nosi czarne szaty z kapturem, które maskują wszystko oprócz brodawkowatych, zielonych dłoni i szerokich, przypominających żabę ust.",
-                        "\"Bezwartościowi, żałosni wścibscy wścibscy!\" postać chrząka. \"Nie pozwolę, żeby moje plany znów zostały pokrzyżowane! Wkrótce dokonam zemsty na Strixhaven. Wszyscy zapłacicie!\""
+                        "\"Bezwartościowi, żałośni wścibscy!\" postać chrząka. \"Nie pozwolę, żeby moje plany znów zostały pokrzyżowane! Wkrótce dokonam zemsty na Strixhaven. Wszyscy zapłacicie!\""
                       ]
                     },
                     "To jest {@creature Murgaxor|SCC}, czarodziej dawno temu wyrzucony ze Strixhaven za praktykowanie śmiercionośnej magii. Kontroluje Deana Tullusa poprzez kulę, którą odkryła, używając jej do kierowania swojej magii na odległość. Teraz, gdy Tullus został udaremniony, {@creature Murgaxor|SCC} sam pragnie dokonać zemsty. {@creature Murgaxor|SCC} jest jednak bombastycznym wrogiem. Jeśli bohaterowie go obrażają lub kwestionują, napawa się swoimi planami w następujący sposób:",
@@ -3906,7 +3906,7 @@
         },
         {
           "type": "entries",
-          "name": "Przypadkowe spotkania",
+          "name": "Losowe Spotkania",
           "page": 125,
           "id": "2e5",
           "entries": [
@@ -4099,7 +4099,7 @@
     },
     "0:2e5": {
       "type": "entries",
-      "name": "Przypadkowe spotkania",
+      "name": "Losowe Spotkania",
       "page": 125,
       "id": "2e5",
       "entries": [
@@ -4468,7 +4468,7 @@
             },
             {
               "type": "entries",
-              "name": "Spotkanie w związku",
+              "name": "Spotkanie z Bliską Osobą",
               "page": 129,
               "id": "2ef",
               "entries": [
@@ -4722,7 +4722,7 @@
         },
         {
           "type": "entries",
-          "name": "Spotkanie w związku",
+          "name": "Spotkanie z Bliską Osobą",
           "page": 129,
           "id": "2ef",
           "entries": [
@@ -4733,7 +4733,7 @@
     },
     "0:2ef": {
       "type": "entries",
-      "name": "Spotkanie w związku",
+      "name": "Spotkanie z Bliską Osobą",
       "page": 129,
       "id": "2ef",
       "entries": [
@@ -5008,7 +5008,7 @@
             "Mapa 5.1 pokazuje układ repozytorium.",
             {
               "type": "entries",
-              "name": "Funkcje repozytorium Furygale",
+              "name": "Cechy repozytorium Furygale",
               "page": 130,
               "id": "2fb",
               "entries": [
@@ -5019,7 +5019,7 @@
                     "type": "internal",
                     "path": "book/SCC/088-map-5.1-furygale-repository.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "offsetX": -2,
@@ -5072,7 +5072,7 @@
                   "page": 131,
                   "id": "2fd",
                   "entries": [
-                    "Symbole wyglądające jak okręgi z gwiazdami przedstawiają posągi rycerzy ozdobione ozdobami nawiązującymi do czterech żywiołów. Posągi częściowo stopiły się w wyniku długotrwałego kontaktu z magią Repozytorium Furygale, ale zyskały także magiczną mobilność i ograniczoną rozum; użyj {@creature helmed horror} blok statystyk, który je reprezentuje. Każdy posąg chroni miejsce przed intruzami, ożywiając i atakując wszelkie podejrzane stworzenia, które znajdą się w promieniu 3 stóp od niego. Posąg walczy, dopóki nie zostanie zniszczony lub jego przeciwnicy opuszczą Repozytorium Furygale."
+                    "Symbole wyglądające jak okręgi z gwiazdami przedstawiają posągi rycerzy ozdobione ozdobami nawiązującymi do czterech żywiołów. Posągi częściowo stopiły się w wyniku długotrwałego kontaktu z magią Repozytorium Furygale, ale zyskały także magiczną mobilność i ograniczoną rozum; użyj {@creature helmed horror} blok statystyk, który je reprezentuje. Każdy posąg chroni miejsce przed intruzami, ożywiając i atakując wszelkie podejrzane stworzenia, które znajdą się w promieniu 10 stóp od niego. Posąg walczy, dopóki nie zostanie zniszczony lub jego przeciwnicy opuszczą Repozytorium Furygale."
                   ]
                 },
                 {
@@ -5116,7 +5116,7 @@
               ]
             },
             "Każdy pojedynek, który złamie te zasady, przegrywa pojedynek. Jeśli pojedynkujący się zabije przeciwnika, zabójca, jeśli zostanie wykryty, zostaje wydalony z uniwersytetu i zmuszony za to zapłacić {@spell raise dead} do rzucenia na martwego wojownika.",
-            "Jak wspomniano w części \"Ochrona przed magią\" w sekcji \"{@adventure Furygale Repository Features|SCC-TMM|0|Funkcje repozytorium Furygale}\", stworzenia, które otrzymują obrażenia w tym obszarze, są leczone magią Furygale.",
+            "Jak wspomniano w części \"Ochrona przed magią\" w sekcji \"{@adventure Furygale Repository Features|SCC-TMM|0|Cechy repozytorium Furygale}\", stworzenia, które otrzymują obrażenia w tym obszarze, są leczone magią Furygale.",
             {
               "type": "image",
               "href": {
@@ -5138,7 +5138,7 @@
           "entries": [
             "Jeśli postacie udają się do repozytorium wcześniej, ich przeciwnicy przybędą o północy. Jeśli postacie dotrą na czas, ich przeciwnicy już tam czekają przy znakach pojedynków w środku budowli.",
             "Gdy obie strony spotkają się i przekomarzają, rozpoczynają się pojedynki jeden na jednego, zgodnie z zasadami opisanymi w sekcji \"{@adventure Duels in the Repository|SCC-TMM|0|Pojedynki w Repozytorium}\". Rywale używają bloków statystyk magów zastawników odpowiednich dla ich uczelni (patrz {@book rozdział 7|SCC|8}). Wszystkie ich działania są uważane za magię dozwoloną na potrzeby pojedynków.",
-            "Prowadź tyle pojedynków jeden na jednego, w ilu postaciach chcą wziąć udział. Podczas tych pojedynków pamiętaj o uwzględnieniu efektu dzikiej magii szczegółowo opisanego w \"{@adventure Furygale Repository Features.|SCC-TMM|0|Funkcje repozytorium Furygale}\". Wyzwanie zostaje ukończone, gdy każda postać, która chce, stoczy pojedynek. Zespół z największą liczbą zwycięzców zostaje uznany za zwycięski i może się nim przechwalać.",
+            "Prowadź tyle pojedynków jeden na jednego, w ilu postaciach chcą wziąć udział. Podczas tych pojedynków pamiętaj o uwzględnieniu efektu dzikiej magii szczegółowo opisanego w \"{@adventure Furygale Repository Features.|SCC-TMM|0|Cechy repozytorium Furygale}\". Wyzwanie zostaje ukończone, gdy każda postać, która chce, stoczy pojedynek. Zespół z największą liczbą zwycięzców zostaje uznany za zwycięski i może się nim przechwalać.",
             "Zanim jednak grupy rozejdą się w swoją stronę, sprawy przybierają nieoczekiwany obrót."
           ]
         },
@@ -5158,14 +5158,14 @@
               ]
             },
             "Ostatni stojący przeciwnik obwinia postacie za to, co się stało i atakuje. W swojej pierwszej turze przeciwnik rzuca zaklęcie. Okazuje się to straszliwym błędem, gdyż dzika magia Repozytorium Furygale wzrasta, przywołując {@creature oni}. Oni pojawia się w pobliżu wejścia do składowiska i robi, co mu się podoba. Bez wahania rusza do ataku na najbliższego przytomnego ucznia. Po niechcący przywołanym oni, przeciwnik próbuje uciec, pozostawiając postacie samotnie walczące z oni.",
-            "W trakcie następnej bitwy postać może spróbować przekonać przeciwnika, że postacie nie są odpowiedzialne za renderowanie innych uczniów {@condition unconscious}, robiąc to z sukcesem w teście Charyzmy ({@skill Persuasion}) {@dc 16}. W przypadku sukcesu przeciwnik uważa, choć niechętnie, że bohaterowie nie są winni tego, co się stało. W tym momencie przeciwnik bierze na siebie winę za przywołanie oni i pomaga postaciom je pokonać.",
+            "W trakcie następnej bitwy postać może spróbować przekonać przeciwnika, że postacie nie są odpowiedzialne za renderowanie innych uczniów {@condition unconscious}, robiąc to udanym testem Charyzmy ({@skill Persuasion}) {@dc 16}. W przypadku sukcesu przeciwnik uważa, choć niechętnie, że bohaterowie nie są winni tego, co się stało. W tym momencie przeciwnik bierze na siebie winę za przywołanie oni i pomaga postaciom je pokonać.",
             {
               "type": "entries",
               "name": "Następstwa",
               "page": 134,
               "id": "304",
               "entries": [
-                "Kiedy niebezpieczeństwo zostanie uporane, bohaterowie muszą zdecydować, co zrobić z niebezpieczeństwem {@condition unconscious} studenci.",
+                "Gdy niebezpieczeństwo minie, postacie muszą zdecydować, co zrobić z {@condition unconscious||nieprzytomnymi} studentami.",
                 "Postać, która rzuca {@spell detect magic} na {@condition unconscious} Uczniowie odkrywają otaczającą każdego z nich aurę magii zaklęć oraz jakiś dziwny element, którego nie potrafią do końca zlokalizować. Jest to dziwność spowodowana {@item Murgaxor's orb|SCC}. Postać, która odkryła podobną magię w poprzedniej przygodzie w Strixhaven, zdaje sobie sprawę, że magia ta ma tę samą niezwykłą cechę.",
                 "Potrząsanie lub uderzanie {@condition unconscious} przeciwnicy ich podniecają. Kiedy dochodzą do siebie, wszyscy uczniowie mają straszne bóle głowy i przypominają sobie niewyraźne, ale straszne koszmary. Nie wiedzą, co się z nimi stało, ale niektórzy nie mogą się doczekać, aby udać się do szpitala. Nie mają już ochoty pojedynkować się z postaciami, a nawet mogą się ich wyraźnie bać. Nie będą jednak publicznie oskarżać bohaterów o przestępstwo, gdyż oznaczałoby to otwarte przyznanie się, że wśliznęli się do Repozytorium Furygale.",
                 "Jeśli pracownicy Strixhaven dowiedzą się o postaciach wkradających się do repozytorium, bohaterowie zostaną ostrzeżeni, że dalsze łamanie zasad będzie skutkować konsekwencjami dyscyplinarnymi."
@@ -5192,7 +5192,7 @@
         "Mapa 5.1 pokazuje układ repozytorium.",
         {
           "type": "entries",
-          "name": "Funkcje repozytorium Furygale",
+          "name": "Cechy repozytorium Furygale",
           "page": 130,
           "id": "2fb",
           "entries": [
@@ -5203,7 +5203,7 @@
                 "type": "internal",
                 "path": "book/SCC/088-map-5.1-furygale-repository.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "offsetX": -2,
@@ -5256,7 +5256,7 @@
               "page": 131,
               "id": "2fd",
               "entries": [
-                "Symbole wyglądające jak okręgi z gwiazdami przedstawiają posągi rycerzy ozdobione ozdobami nawiązującymi do czterech żywiołów. Posągi częściowo stopiły się w wyniku długotrwałego kontaktu z magią Repozytorium Furygale, ale zyskały także magiczną mobilność i ograniczoną rozum; użyj {@creature helmed horror} blok statystyk, który je reprezentuje. Każdy posąg chroni miejsce przed intruzami, ożywiając i atakując wszelkie podejrzane stworzenia, które znajdą się w promieniu 3 stóp od niego. Posąg walczy, dopóki nie zostanie zniszczony lub jego przeciwnicy opuszczą Repozytorium Furygale."
+                "Symbole wyglądające jak okręgi z gwiazdami przedstawiają posągi rycerzy ozdobione ozdobami nawiązującymi do czterech żywiołów. Posągi częściowo stopiły się w wyniku długotrwałego kontaktu z magią Repozytorium Furygale, ale zyskały także magiczną mobilność i ograniczoną rozum; użyj {@creature helmed horror} blok statystyk, który je reprezentuje. Każdy posąg chroni miejsce przed intruzami, ożywiając i atakując wszelkie podejrzane stworzenia, które znajdą się w promieniu 10 stóp od niego. Posąg walczy, dopóki nie zostanie zniszczony lub jego przeciwnicy opuszczą Repozytorium Furygale."
               ]
             },
             {
@@ -5283,7 +5283,7 @@
     },
     "0:2fb": {
       "type": "entries",
-      "name": "Funkcje repozytorium Furygale",
+      "name": "Cechy repozytorium Furygale",
       "page": 130,
       "id": "2fb",
       "entries": [
@@ -5294,7 +5294,7 @@
             "type": "internal",
             "path": "book/SCC/088-map-5.1-furygale-repository.webp"
           },
-          "imageType": "mapa",
+          "imageType": "map",
           "grid": {
             "type": "square",
             "offsetX": -2,
@@ -5347,7 +5347,7 @@
           "page": 131,
           "id": "2fd",
           "entries": [
-            "Symbole wyglądające jak okręgi z gwiazdami przedstawiają posągi rycerzy ozdobione ozdobami nawiązującymi do czterech żywiołów. Posągi częściowo stopiły się w wyniku długotrwałego kontaktu z magią Repozytorium Furygale, ale zyskały także magiczną mobilność i ograniczoną rozum; użyj {@creature helmed horror} blok statystyk, który je reprezentuje. Każdy posąg chroni miejsce przed intruzami, ożywiając i atakując wszelkie podejrzane stworzenia, które znajdą się w promieniu 3 stóp od niego. Posąg walczy, dopóki nie zostanie zniszczony lub jego przeciwnicy opuszczą Repozytorium Furygale."
+            "Symbole wyglądające jak okręgi z gwiazdami przedstawiają posągi rycerzy ozdobione ozdobami nawiązującymi do czterech żywiołów. Posągi częściowo stopiły się w wyniku długotrwałego kontaktu z magią Repozytorium Furygale, ale zyskały także magiczną mobilność i ograniczoną rozum; użyj {@creature helmed horror} blok statystyk, który je reprezentuje. Każdy posąg chroni miejsce przed intruzami, ożywiając i atakując wszelkie podejrzane stworzenia, które znajdą się w promieniu 10 stóp od niego. Posąg walczy, dopóki nie zostanie zniszczony lub jego przeciwnicy opuszczą Repozytorium Furygale."
           ]
         },
         {
@@ -5376,7 +5376,7 @@
       "page": 131,
       "id": "2fd",
       "entries": [
-        "Symbole wyglądające jak okręgi z gwiazdami przedstawiają posągi rycerzy ozdobione ozdobami nawiązującymi do czterech żywiołów. Posągi częściowo stopiły się w wyniku długotrwałego kontaktu z magią Repozytorium Furygale, ale zyskały także magiczną mobilność i ograniczoną rozum; użyj {@creature helmed horror} blok statystyk, który je reprezentuje. Każdy posąg chroni miejsce przed intruzami, ożywiając i atakując wszelkie podejrzane stworzenia, które znajdą się w promieniu 3 stóp od niego. Posąg walczy, dopóki nie zostanie zniszczony lub jego przeciwnicy opuszczą Repozytorium Furygale."
+        "Symbole wyglądające jak okręgi z gwiazdami przedstawiają posągi rycerzy ozdobione ozdobami nawiązującymi do czterech żywiołów. Posągi częściowo stopiły się w wyniku długotrwałego kontaktu z magią Repozytorium Furygale, ale zyskały także magiczną mobilność i ograniczoną rozum; użyj {@creature helmed horror} blok statystyk, który je reprezentuje. Każdy posąg chroni miejsce przed intruzami, ożywiając i atakując wszelkie podejrzane stworzenia, które znajdą się w promieniu 10 stóp od niego. Posąg walczy, dopóki nie zostanie zniszczony lub jego przeciwnicy opuszczą Repozytorium Furygale."
       ]
     },
     "0:2fe": {
@@ -5416,7 +5416,7 @@
           ]
         },
         "Każdy pojedynek, który złamie te zasady, przegrywa pojedynek. Jeśli pojedynkujący się zabije przeciwnika, zabójca, jeśli zostanie wykryty, zostaje wydalony z uniwersytetu i zmuszony za to zapłacić {@spell raise dead} do rzucenia na martwego wojownika.",
-        "Jak wspomniano w części \"Ochrona przed magią\" w sekcji \"{@adventure Furygale Repository Features|SCC-TMM|0|Funkcje repozytorium Furygale}\", stworzenia, które otrzymują obrażenia w tym obszarze, są leczone magią Furygale.",
+        "Jak wspomniano w części \"Ochrona przed magią\" w sekcji \"{@adventure Furygale Repository Features|SCC-TMM|0|Cechy repozytorium Furygale}\", stworzenia, które otrzymują obrażenia w tym obszarze, są leczone magią Furygale.",
         {
           "type": "image",
           "href": {
@@ -5438,7 +5438,7 @@
       "entries": [
         "Jeśli postacie udają się do repozytorium wcześniej, ich przeciwnicy przybędą o północy. Jeśli postacie dotrą na czas, ich przeciwnicy już tam czekają przy znakach pojedynków w środku budowli.",
         "Gdy obie strony spotkają się i przekomarzają, rozpoczynają się pojedynki jeden na jednego, zgodnie z zasadami opisanymi w sekcji \"{@adventure Duels in the Repository|SCC-TMM|0|Pojedynki w Repozytorium}\". Rywale używają bloków statystyk magów zastawników odpowiednich dla ich uczelni (patrz {@book rozdział 7|SCC|8}). Wszystkie ich działania są uważane za magię dozwoloną na potrzeby pojedynków.",
-        "Prowadź tyle pojedynków jeden na jednego, w ilu postaciach chcą wziąć udział. Podczas tych pojedynków pamiętaj o uwzględnieniu efektu dzikiej magii szczegółowo opisanego w \"{@adventure Furygale Repository Features.|SCC-TMM|0|Funkcje repozytorium Furygale}\". Wyzwanie zostaje ukończone, gdy każda postać, która chce, stoczy pojedynek. Zespół z największą liczbą zwycięzców zostaje uznany za zwycięski i może się nim przechwalać.",
+        "Prowadź tyle pojedynków jeden na jednego, w ilu postaciach chcą wziąć udział. Podczas tych pojedynków pamiętaj o uwzględnieniu efektu dzikiej magii szczegółowo opisanego w \"{@adventure Furygale Repository Features.|SCC-TMM|0|Cechy repozytorium Furygale}\". Wyzwanie zostaje ukończone, gdy każda postać, która chce, stoczy pojedynek. Zespół z największą liczbą zwycięzców zostaje uznany za zwycięski i może się nim przechwalać.",
         "Zanim jednak grupy rozejdą się w swoją stronę, sprawy przybierają nieoczekiwany obrót."
       ]
     },
@@ -5458,14 +5458,14 @@
           ]
         },
         "Ostatni stojący przeciwnik obwinia postacie za to, co się stało i atakuje. W swojej pierwszej turze przeciwnik rzuca zaklęcie. Okazuje się to straszliwym błędem, gdyż dzika magia Repozytorium Furygale wzrasta, przywołując {@creature oni}. Oni pojawia się w pobliżu wejścia do składowiska i robi, co mu się podoba. Bez wahania rusza do ataku na najbliższego przytomnego ucznia. Po niechcący przywołanym oni, przeciwnik próbuje uciec, pozostawiając postacie samotnie walczące z oni.",
-        "W trakcie następnej bitwy postać może spróbować przekonać przeciwnika, że postacie nie są odpowiedzialne za renderowanie innych uczniów {@condition unconscious}, robiąc to z sukcesem w teście Charyzmy ({@skill Persuasion}) {@dc 16}. W przypadku sukcesu przeciwnik uważa, choć niechętnie, że bohaterowie nie są winni tego, co się stało. W tym momencie przeciwnik bierze na siebie winę za przywołanie oni i pomaga postaciom je pokonać.",
+        "W trakcie następnej bitwy postać może spróbować przekonać przeciwnika, że postacie nie są odpowiedzialne za renderowanie innych uczniów {@condition unconscious}, robiąc to udanym testem Charyzmy ({@skill Persuasion}) {@dc 16}. W przypadku sukcesu przeciwnik uważa, choć niechętnie, że bohaterowie nie są winni tego, co się stało. W tym momencie przeciwnik bierze na siebie winę za przywołanie oni i pomaga postaciom je pokonać.",
         {
           "type": "entries",
           "name": "Następstwa",
           "page": 134,
           "id": "304",
           "entries": [
-            "Kiedy niebezpieczeństwo zostanie uporane, bohaterowie muszą zdecydować, co zrobić z niebezpieczeństwem {@condition unconscious} studenci.",
+            "Gdy niebezpieczeństwo minie, postacie muszą zdecydować, co zrobić z {@condition unconscious||nieprzytomnymi} studentami.",
             "Postać, która rzuca {@spell detect magic} na {@condition unconscious} Uczniowie odkrywają otaczającą każdego z nich aurę magii zaklęć oraz jakiś dziwny element, którego nie potrafią do końca zlokalizować. Jest to dziwność spowodowana {@item Murgaxor's orb|SCC}. Postać, która odkryła podobną magię w poprzedniej przygodzie w Strixhaven, zdaje sobie sprawę, że magia ta ma tę samą niezwykłą cechę.",
             "Potrząsanie lub uderzanie {@condition unconscious} przeciwnicy ich podniecają. Kiedy dochodzą do siebie, wszyscy uczniowie mają straszne bóle głowy i przypominają sobie niewyraźne, ale straszne koszmary. Nie wiedzą, co się z nimi stało, ale niektórzy nie mogą się doczekać, aby udać się do szpitala. Nie mają już ochoty pojedynkować się z postaciami, a nawet mogą się ich wyraźnie bać. Nie będą jednak publicznie oskarżać bohaterów o przestępstwo, gdyż oznaczałoby to otwarte przyznanie się, że wśliznęli się do Repozytorium Furygale.",
             "Jeśli pracownicy Strixhaven dowiedzą się o postaciach wkradających się do repozytorium, bohaterowie zostaną ostrzeżeni, że dalsze łamanie zasad będzie skutkować konsekwencjami dyscyplinarnymi."
@@ -5479,7 +5479,7 @@
       "page": 134,
       "id": "304",
       "entries": [
-        "Kiedy niebezpieczeństwo zostanie uporane, bohaterowie muszą zdecydować, co zrobić z niebezpieczeństwem {@condition unconscious} studenci.",
+        "Gdy niebezpieczeństwo minie, postacie muszą zdecydować, co zrobić z {@condition unconscious||nieprzytomnymi} studentami.",
         "Postać, która rzuca {@spell detect magic} na {@condition unconscious} Uczniowie odkrywają otaczającą każdego z nich aurę magii zaklęć oraz jakiś dziwny element, którego nie potrafią do końca zlokalizować. Jest to dziwność spowodowana {@item Murgaxor's orb|SCC}. Postać, która odkryła podobną magię w poprzedniej przygodzie w Strixhaven, zdaje sobie sprawę, że magia ta ma tę samą niezwykłą cechę.",
         "Potrząsanie lub uderzanie {@condition unconscious} przeciwnicy ich podniecają. Kiedy dochodzą do siebie, wszyscy uczniowie mają straszne bóle głowy i przypominają sobie niewyraźne, ale straszne koszmary. Nie wiedzą, co się z nimi stało, ale niektórzy nie mogą się doczekać, aby udać się do szpitala. Nie mają już ochoty pojedynkować się z postaciami, a nawet mogą się ich wyraźnie bać. Nie będą jednak publicznie oskarżać bohaterów o przestępstwo, gdyż oznaczałoby to otwarte przyznanie się, że wśliznęli się do Repozytorium Furygale.",
         "Jeśli pracownicy Strixhaven dowiedzą się o postaciach wkradających się do repozytorium, bohaterowie zostaną ostrzeżeni, że dalsze łamanie zasad będzie skutkować konsekwencjami dyscyplinarnymi."
@@ -5537,7 +5537,7 @@
           "page": 135,
           "id": "309",
           "entries": [
-            "W dniu egzaminu każda postać wykonuje dwa testy umiejętności związane z częściami testu:",
+            "W dniu egzaminu każda postać wykonuje dwa testy cech związane z częściami testu:",
             {
               "type": "list",
               "style": "list-hang-notitle",
@@ -5604,7 +5604,7 @@
       "page": 135,
       "id": "309",
       "entries": [
-        "W dniu egzaminu każda postać wykonuje dwa testy umiejętności związane z częściami testu:",
+        "W dniu egzaminu każda postać wykonuje dwa testy cech związane z częściami testu:",
         {
           "type": "list",
           "style": "list-hang-notitle",
@@ -5646,7 +5646,7 @@
               "page": 135,
               "id": "30c",
               "entries": [
-                "Aby spełnić wymagania Deana Tullusa dotyczące autentyczności historycznej, postać musi przestudiować modę Strixhaven na przestrzeni wieków. Wymaga to spędzenia 6 godzin na nauce w Biblioplexie i pomyślnym ukończeniu studiów test Inteligencji ({@skill History}) {@dc 14}. Postacie, które przekraczają {@dc 18} w ramach tej kontroli zapoznaj się również z informacjami zawartymi w sekcji \"Luki w zapisach\".",
+                "Aby spełnić wymagania Deana Tullusa dotyczące autentyczności historycznej, postać musi przestudiować modę Strixhaven na przestrzeni wieków. Wymaga to spędzenia 6 godzin na nauce w Biblioplexie i pomyślnym ukończeniu studiów test Inteligencji ({@skill History}) {@dc 14}. Postacie, które przekraczają {@dc 18} w ramach tego testu zapoznaj się również z informacjami zawartymi w sekcji \"Luki w zapisach\".",
                 "Po pomyślnym przeprowadzeniu badań postać może pokazać swoje notatki Deanowi Tullusowi i otrzymać dodatkowe punkty na drugim egzaminie z zaawansowanej historii tajemnej, jak opisano w sekcji \"{@adventure Exam Results|SCC-TMM|0|Projekty kostiumów}\" tego egzaminu."
               ]
             },
@@ -5917,7 +5917,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Spotkanie w związku",
+                  "name": "Spotkanie z Bliską Osobą",
                   "page": 138,
                   "id": "31e",
                   "entries": [
@@ -6265,7 +6265,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Spotkanie w związku",
+                  "name": "Spotkanie z Bliską Osobą",
                   "page": 141,
                   "id": "330",
                   "entries": [
@@ -6286,7 +6286,7 @@
             "W poniższych sekcjach opisano szczegółowo części Sala Kollema, w których uczniowie organizowali się na Maskaradę Magistra, a także kilka incydentów, które nękały ich pracę.",
             {
               "type": "entries",
-              "name": "Funkcje sali Kollema",
+              "name": "Cechy sali Kollema",
               "page": 142,
               "id": "332",
               "entries": [
@@ -6340,7 +6340,7 @@
                         "type": "internal",
                         "path": "book/SCC/094-map-5.2-kollema-hall.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "grid": {
                         "type": "square",
                         "size": 93,
@@ -7145,7 +7145,7 @@
               "page": 145,
               "id": "343",
               "entries": [
-                "Postać badająca przyczyny tajemniczego zachowania uczniów może wykonać test Inteligencji ({@skill Investigation}) {@dc 14}. Pomyślna kontrola ujawnia, że wszyscy chorzy uczniowie niedawno odwiedzili {@adventure Bow's End Tavern|SCC-CK|0|Tawerna Bow's End} - spotkali się na śniadaniu przed rozpoczęciem dnia pracy. Jeśli bohaterowie nie dostrzegą tej wskazówki, dzień później uczeń, którego postać zna, podzieli się tą obserwacją.",
+                "Postać badająca przyczyny tajemniczego zachowania uczniów może wykonać test Inteligencji ({@skill Investigation}) {@dc 14}. Udany test ujawnia, że wszyscy chorzy uczniowie niedawno odwiedzili {@adventure Bow's End Tavern|SCC-CK|0|Tawerna Bow's End} - spotkali się na śniadaniu przed rozpoczęciem dnia pracy. Jeśli bohaterowie nie dostrzegą tej wskazówki, dzień później uczeń, którego postać zna, podzieli się tą obserwacją.",
                 {
                   "type": "entries",
                   "name": "Badanie Końca Łuku",
@@ -7153,7 +7153,7 @@
                   "id": "344",
                   "entries": [
                     "Postać odwiedzająca Tawernę Bow's End może rozpytać o uczniów. Żaden z pracowników nie pamięta niczego niezwykłego, ale jedna z szefów kuchni tawerny, Curtie Axechucker, pracowała, kiedy studenci przyszli. Jest tam także, gdy bohaterowie przychodzą zbadać sprawę.",
-                    "Niezależnie od linii przesłuchań bohaterów, niespokojny Szef Kuchni Curtie (chaotyczny neutralny krasnolud {@creature commoner}) dochodzi do wniosku, że jej jedzenie mogło wywołać u uczniów chorobę. Postać musi wykonać udany test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 12}, czy chcesz uzyskać przydatne informacje od Curtie, która wpada w stan zdenerwowania. W przypadku każdej pomyślnej kontroli Curtie podaje jedną z następujących informacji:",
+                    "Niezależnie od linii przesłuchań bohaterów, niespokojny Szef Kuchni Curtie (chaotyczny neutralny krasnolud {@creature commoner}) dochodzi do wniosku, że jej jedzenie mogło wywołać u uczniów chorobę. Postać musi wykonać udany test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 12}, czy chcesz uzyskać przydatne informacje od Curtie, która wpada w stan zdenerwowania. W przypadku każdej udanego testu Curtie podaje jedną z następujących informacji:",
                     {
                       "type": "list",
                       "items": [
@@ -7213,7 +7213,7 @@
               "page": 146,
               "id": "349",
               "entries": [
-                "Po raz kolejny wydaje się, że dziekan Tullus nie zarządza tym egzaminem, ale jej asystenci są przygotowani i sprawnie przeprowadzają egzamin. W dniu egzaminu każda postać wykonuje dwa testy umiejętności związane z częściami testu:",
+                "Po raz kolejny wydaje się, że dziekan Tullus nie zarządza tym egzaminem, ale jej asystenci są przygotowani i sprawnie przeprowadzają egzamin. W dniu egzaminu każda postać wykonuje dwa testy cech związane z częściami testu:",
                 {
                   "type": "list",
                   "style": "list-hang-notitle",
@@ -7260,7 +7260,7 @@
           "page": 135,
           "id": "30c",
           "entries": [
-            "Aby spełnić wymagania Deana Tullusa dotyczące autentyczności historycznej, postać musi przestudiować modę Strixhaven na przestrzeni wieków. Wymaga to spędzenia 6 godzin na nauce w Biblioplexie i pomyślnym ukończeniu studiów test Inteligencji ({@skill History}) {@dc 14}. Postacie, które przekraczają {@dc 18} w ramach tej kontroli zapoznaj się również z informacjami zawartymi w sekcji \"Luki w zapisach\".",
+            "Aby spełnić wymagania Deana Tullusa dotyczące autentyczności historycznej, postać musi przestudiować modę Strixhaven na przestrzeni wieków. Wymaga to spędzenia 6 godzin na nauce w Biblioplexie i pomyślnym ukończeniu studiów test Inteligencji ({@skill History}) {@dc 14}. Postacie, które przekraczają {@dc 18} w ramach tego testu zapoznaj się również z informacjami zawartymi w sekcji \"Luki w zapisach\".",
             "Po pomyślnym przeprowadzeniu badań postać może pokazać swoje notatki Deanowi Tullusowi i otrzymać dodatkowe punkty na drugim egzaminie z zaawansowanej historii tajemnej, jak opisano w sekcji \"{@adventure Exam Results|SCC-TMM|0|Projekty kostiumów}\" tego egzaminu."
           ]
         },
@@ -7531,7 +7531,7 @@
             },
             {
               "type": "entries",
-              "name": "Spotkanie w związku",
+              "name": "Spotkanie z Bliską Osobą",
               "page": 138,
               "id": "31e",
               "entries": [
@@ -7558,7 +7558,7 @@
       "page": 135,
       "id": "30c",
       "entries": [
-        "Aby spełnić wymagania Deana Tullusa dotyczące autentyczności historycznej, postać musi przestudiować modę Strixhaven na przestrzeni wieków. Wymaga to spędzenia 6 godzin na nauce w Biblioplexie i pomyślnym ukończeniu studiów test Inteligencji ({@skill History}) {@dc 14}. Postacie, które przekraczają {@dc 18} w ramach tej kontroli zapoznaj się również z informacjami zawartymi w sekcji \"Luki w zapisach\".",
+        "Aby spełnić wymagania Deana Tullusa dotyczące autentyczności historycznej, postać musi przestudiować modę Strixhaven na przestrzeni wieków. Wymaga to spędzenia 6 godzin na nauce w Biblioplexie i pomyślnym ukończeniu studiów test Inteligencji ({@skill History}) {@dc 14}. Postacie, które przekraczają {@dc 18} w ramach tego testu zapoznaj się również z informacjami zawartymi w sekcji \"Luki w zapisach\".",
         "Po pomyślnym przeprowadzeniu badań postać może pokazać swoje notatki Deanowi Tullusowi i otrzymać dodatkowe punkty na drugim egzaminie z zaawansowanej historii tajemnej, jak opisano w sekcji \"{@adventure Exam Results|SCC-TMM|0|Projekty kostiumów}\" tego egzaminu."
       ]
     },
@@ -7971,7 +7971,7 @@
         },
         {
           "type": "entries",
-          "name": "Spotkanie w związku",
+          "name": "Spotkanie z Bliską Osobą",
           "page": 138,
           "id": "31e",
           "entries": [
@@ -8206,7 +8206,7 @@
     },
     "0:31e": {
       "type": "entries",
-      "name": "Spotkanie w związku",
+      "name": "Spotkanie z Bliską Osobą",
       "page": 138,
       "id": "31e",
       "entries": [
@@ -8861,7 +8861,7 @@
             },
             {
               "type": "entries",
-              "name": "Spotkanie w związku",
+              "name": "Spotkanie z Bliską Osobą",
               "page": 141,
               "id": "330",
               "entries": [
@@ -8919,7 +8919,7 @@
         },
         {
           "type": "entries",
-          "name": "Spotkanie w związku",
+          "name": "Spotkanie z Bliską Osobą",
           "page": 141,
           "id": "330",
           "entries": [
@@ -8930,7 +8930,7 @@
     },
     "0:330": {
       "type": "entries",
-      "name": "Spotkanie w związku",
+      "name": "Spotkanie z Bliską Osobą",
       "page": 141,
       "id": "330",
       "entries": [
@@ -8947,7 +8947,7 @@
         "W poniższych sekcjach opisano szczegółowo części Sala Kollema, w których uczniowie organizowali się na Maskaradę Magistra, a także kilka incydentów, które nękały ich pracę.",
         {
           "type": "entries",
-          "name": "Funkcje sali Kollema",
+          "name": "Cechy sali Kollema",
           "page": 142,
           "id": "332",
           "entries": [
@@ -9001,7 +9001,7 @@
                     "type": "internal",
                     "path": "book/SCC/094-map-5.2-kollema-hall.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 93,
@@ -9806,7 +9806,7 @@
           "page": 145,
           "id": "343",
           "entries": [
-            "Postać badająca przyczyny tajemniczego zachowania uczniów może wykonać test Inteligencji ({@skill Investigation}) {@dc 14}. Pomyślna kontrola ujawnia, że wszyscy chorzy uczniowie niedawno odwiedzili {@adventure Bow's End Tavern|SCC-CK|0|Tawerna Bow's End} - spotkali się na śniadaniu przed rozpoczęciem dnia pracy. Jeśli bohaterowie nie dostrzegą tej wskazówki, dzień później uczeń, którego postać zna, podzieli się tą obserwacją.",
+            "Postać badająca przyczyny tajemniczego zachowania uczniów może wykonać test Inteligencji ({@skill Investigation}) {@dc 14}. Udany test ujawnia, że wszyscy chorzy uczniowie niedawno odwiedzili {@adventure Bow's End Tavern|SCC-CK|0|Tawerna Bow's End} - spotkali się na śniadaniu przed rozpoczęciem dnia pracy. Jeśli bohaterowie nie dostrzegą tej wskazówki, dzień później uczeń, którego postać zna, podzieli się tą obserwacją.",
             {
               "type": "entries",
               "name": "Badanie Końca Łuku",
@@ -9814,7 +9814,7 @@
               "id": "344",
               "entries": [
                 "Postać odwiedzająca Tawernę Bow's End może rozpytać o uczniów. Żaden z pracowników nie pamięta niczego niezwykłego, ale jedna z szefów kuchni tawerny, Curtie Axechucker, pracowała, kiedy studenci przyszli. Jest tam także, gdy bohaterowie przychodzą zbadać sprawę.",
-                "Niezależnie od linii przesłuchań bohaterów, niespokojny Szef Kuchni Curtie (chaotyczny neutralny krasnolud {@creature commoner}) dochodzi do wniosku, że jej jedzenie mogło wywołać u uczniów chorobę. Postać musi wykonać udany test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 12}, czy chcesz uzyskać przydatne informacje od Curtie, która wpada w stan zdenerwowania. W przypadku każdej pomyślnej kontroli Curtie podaje jedną z następujących informacji:",
+                "Niezależnie od linii przesłuchań bohaterów, niespokojny Szef Kuchni Curtie (chaotyczny neutralny krasnolud {@creature commoner}) dochodzi do wniosku, że jej jedzenie mogło wywołać u uczniów chorobę. Postać musi wykonać udany test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 12}, czy chcesz uzyskać przydatne informacje od Curtie, która wpada w stan zdenerwowania. W przypadku każdej udanego testu Curtie podaje jedną z następujących informacji:",
                 {
                   "type": "list",
                   "items": [
@@ -9844,7 +9844,7 @@
     },
     "0:332": {
       "type": "entries",
-      "name": "Funkcje sali Kollema",
+      "name": "Cechy sali Kollema",
       "page": 142,
       "id": "332",
       "entries": [
@@ -9898,7 +9898,7 @@
                 "type": "internal",
                 "path": "book/SCC/094-map-5.2-kollema-hall.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 93,
@@ -10823,7 +10823,7 @@
       "page": 145,
       "id": "343",
       "entries": [
-        "Postać badająca przyczyny tajemniczego zachowania uczniów może wykonać test Inteligencji ({@skill Investigation}) {@dc 14}. Pomyślna kontrola ujawnia, że wszyscy chorzy uczniowie niedawno odwiedzili {@adventure Bow's End Tavern|SCC-CK|0|Tawerna Bow's End} - spotkali się na śniadaniu przed rozpoczęciem dnia pracy. Jeśli bohaterowie nie dostrzegą tej wskazówki, dzień później uczeń, którego postać zna, podzieli się tą obserwacją.",
+        "Postać badająca przyczyny tajemniczego zachowania uczniów może wykonać test Inteligencji ({@skill Investigation}) {@dc 14}. Udany test ujawnia, że wszyscy chorzy uczniowie niedawno odwiedzili {@adventure Bow's End Tavern|SCC-CK|0|Tawerna Bow's End} - spotkali się na śniadaniu przed rozpoczęciem dnia pracy. Jeśli bohaterowie nie dostrzegą tej wskazówki, dzień później uczeń, którego postać zna, podzieli się tą obserwacją.",
         {
           "type": "entries",
           "name": "Badanie Końca Łuku",
@@ -10831,7 +10831,7 @@
           "id": "344",
           "entries": [
             "Postać odwiedzająca Tawernę Bow's End może rozpytać o uczniów. Żaden z pracowników nie pamięta niczego niezwykłego, ale jedna z szefów kuchni tawerny, Curtie Axechucker, pracowała, kiedy studenci przyszli. Jest tam także, gdy bohaterowie przychodzą zbadać sprawę.",
-            "Niezależnie od linii przesłuchań bohaterów, niespokojny Szef Kuchni Curtie (chaotyczny neutralny krasnolud {@creature commoner}) dochodzi do wniosku, że jej jedzenie mogło wywołać u uczniów chorobę. Postać musi wykonać udany test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 12}, czy chcesz uzyskać przydatne informacje od Curtie, która wpada w stan zdenerwowania. W przypadku każdej pomyślnej kontroli Curtie podaje jedną z następujących informacji:",
+            "Niezależnie od linii przesłuchań bohaterów, niespokojny Szef Kuchni Curtie (chaotyczny neutralny krasnolud {@creature commoner}) dochodzi do wniosku, że jej jedzenie mogło wywołać u uczniów chorobę. Postać musi wykonać udany test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 12}, czy chcesz uzyskać przydatne informacje od Curtie, która wpada w stan zdenerwowania. W przypadku każdej udanego testu Curtie podaje jedną z następujących informacji:",
             {
               "type": "list",
               "items": [
@@ -10864,7 +10864,7 @@
       "id": "344",
       "entries": [
         "Postać odwiedzająca Tawernę Bow's End może rozpytać o uczniów. Żaden z pracowników nie pamięta niczego niezwykłego, ale jedna z szefów kuchni tawerny, Curtie Axechucker, pracowała, kiedy studenci przyszli. Jest tam także, gdy bohaterowie przychodzą zbadać sprawę.",
-        "Niezależnie od linii przesłuchań bohaterów, niespokojny Szef Kuchni Curtie (chaotyczny neutralny krasnolud {@creature commoner}) dochodzi do wniosku, że jej jedzenie mogło wywołać u uczniów chorobę. Postać musi wykonać udany test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 12}, czy chcesz uzyskać przydatne informacje od Curtie, która wpada w stan zdenerwowania. W przypadku każdej pomyślnej kontroli Curtie podaje jedną z następujących informacji:",
+        "Niezależnie od linii przesłuchań bohaterów, niespokojny Szef Kuchni Curtie (chaotyczny neutralny krasnolud {@creature commoner}) dochodzi do wniosku, że jej jedzenie mogło wywołać u uczniów chorobę. Postać musi wykonać udany test Charyzmy ({@skill Intimidation} lub {@skill Persuasion}) {@dc 12}, czy chcesz uzyskać przydatne informacje od Curtie, która wpada w stan zdenerwowania. W przypadku każdej udanego testu Curtie podaje jedną z następujących informacji:",
         {
           "type": "list",
           "items": [
@@ -10920,7 +10920,7 @@
           "page": 146,
           "id": "349",
           "entries": [
-            "Po raz kolejny wydaje się, że dziekan Tullus nie zarządza tym egzaminem, ale jej asystenci są przygotowani i sprawnie przeprowadzają egzamin. W dniu egzaminu każda postać wykonuje dwa testy umiejętności związane z częściami testu:",
+            "Po raz kolejny wydaje się, że dziekan Tullus nie zarządza tym egzaminem, ale jej asystenci są przygotowani i sprawnie przeprowadzają egzamin. W dniu egzaminu każda postać wykonuje dwa testy cech związane z częściami testu:",
             {
               "type": "list",
               "style": "list-hang-notitle",
@@ -10967,7 +10967,7 @@
       "page": 146,
       "id": "349",
       "entries": [
-        "Po raz kolejny wydaje się, że dziekan Tullus nie zarządza tym egzaminem, ale jej asystenci są przygotowani i sprawnie przeprowadzają egzamin. W dniu egzaminu każda postać wykonuje dwa testy umiejętności związane z częściami testu:",
+        "Po raz kolejny wydaje się, że dziekan Tullus nie zarządza tym egzaminem, ale jej asystenci są przygotowani i sprawnie przeprowadzają egzamin. W dniu egzaminu każda postać wykonuje dwa testy cech związane z częściami testu:",
         {
           "type": "list",
           "style": "list-hang-notitle",
@@ -11089,7 +11089,7 @@
               "page": 147,
               "id": "34f",
               "entries": [
-                "Maskarada Magistra odbywa się na pierwszym piętrze Sala Kollema, co pokazano na {@adventure map 5.2.|SCC-TMM|0|Lokalizacje Sali Kollema}. Tabele zostały przeniesione z {@adventure area K1|SCC-TMM|0|K1. Kwadranty Spokoju} i zastąpione kilkoma długimi tabelami serwującymi poczęstunek. Podczas maskarady dodaj następujące funkcje do tych wymienionych w sekcji „{@adventure Kollema Hall Features|SCC-TMM|0|Funkcje sali Kollema}” wcześniej w tym rozdziale:",
+                "Maskarada Magistra odbywa się na pierwszym piętrze Sala Kollema, co pokazano na {@adventure map 5.2.|SCC-TMM|0|Lokalizacje Sali Kollema}. Tabele zostały przeniesione z {@adventure area K1|SCC-TMM|0|K1. Kwadranty Spokoju} i zastąpione kilkoma długimi tabelami serwującymi poczęstunek. Podczas maskarady dodaj następujące funkcje do tych wymienionych w sekcji „{@adventure Kollema Hall Features|SCC-TMM|0|Cechy sali Kollema}” wcześniej w tym rozdziale:",
                 {
                   "type": "list",
                   "style": "list-hang-notitle",
@@ -11167,7 +11167,7 @@
                       "page": 148,
                       "id": "355",
                       "entries": [
-                        "Jeśli postać nie zauważyła wadliwego urządzenia w zdarzeniu „{@adventure Firebreak|SCC-TMM|0|Przełamanie ognia}” wcześniej w tym rozdziale lub zauważyła to, ale nic z tym nie zrobiła, urządzenie eksploduje po aktywacji. Eksplozja ma miejsce w kwadrancie pierwszego piętra Sala Kollema, w którym znajduje się największa liczba postaci. Wszyscy w tej części sali muszą zdać rzut obronny na {@dc 14} na Zręczność, w przeciwnym razie gwiaździsty żar wypala małe dziury w ich ubraniach. Poza tym stworzenia nie są ranne. Goście są zaskoczeni, a wielu z nich jest zdenerwowanych tym, co stało się z ich strojami, ale w ciągu 10 minut większość uczestników uspokaja się."
+                        "Jeśli postać nie zauważyła wadliwego urządzenia w zdarzeniu „{@adventure Firebreak|SCC-TMM|0|Przełamanie ognia}” wcześniej w tym rozdziale lub zauważyła to, ale nic z tym nie zrobiła, urządzenie eksploduje po aktywacji. Eksplozja ma miejsce w kwadrancie pierwszego piętra Sala Kollema, w którym znajduje się największa liczba postaci. Wszyscy w tej części sali muszą zdać rzut obronny na Zręczność {@dc 14} na Zręczność, w przeciwnym razie gwiaździsty żar wypala małe dziury w ich ubraniach. Poza tym stworzenia nie są ranne. Goście są zaskoczeni, a wielu z nich jest zdenerwowanych tym, co stało się z ich strojami, ale w ciągu 10 minut większość uczestników uspokaja się."
                       ]
                     },
                     {
@@ -11395,7 +11395,7 @@
                         "type": "internal",
                         "path": "book/SCC/096-map-5.3-lorehold-deans-wing.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "grid": {
                         "type": "square",
                         "size": 137,
@@ -11912,7 +11912,7 @@
                     },
                     "Portrety przedstawiają byłych dziekanów Lorehold i są przepełnione ich duchem. Każda widoczna istota nienależąca do Władzy Wiedzy, która wchodzi do tej sali po godzinach i przechodzi dalej niż 10 stóp w dół korytarza, powoduje, że portrety obserwują intruza i szepczą.",
                     "Jeśli postać przejdzie dalej niż 20 stóp korytarzem, nie zwracając się do portretów, obrazy kierują na nią niepokojącą magię. Każde stworzenie w sali, które słyszy szepty, musi wykonać: rzut obronny na Mądrość {@dc 14}. W przypadku nieudanego rzutu obronnego, stworzenie otrzymuje 10 ({@dice 3d6}) obrażeń psychicznych i musi natychmiast wykorzystać swoją reakcję, jeśli jest dostępna, aby wydostać się tak daleko, jak pozwala na to jego prędkość, poza Skrzydło Dziekanów Lorehold. Jeśli stworowi się to uda, otrzymuje o połowę mniejsze obrażenia i nie musi uciekać z obszaru.",
-                    "Jeśli postać zwraca się do któregokolwiek z portretów, jeden lub więcej z nich odpowiada i nalega, aby poznać interesy postaci w Skrzydle Dziekanów. Wszystkie portrety mają osobowości dziekanów, które przedstawiają, i są generalnie nudne i pedantyczne. Jednakże postacie, które odniosą sukces na test Charyzmy ({@skill Persuasion}) {@dc 16} może przekonać portrety, że impreza tam należy. Jeśli zostaną o tym przekonani, portrety nie użyją swojej magii na postaciach."
+                    "Jeśli postać zwraca się do któregokolwiek z portretów, jeden lub więcej z nich odpowiada i nalega, aby poznać interesy postaci w Skrzydle Dziekanów. Wszystkie portrety mają osobowości dziekanów, które przedstawiają, i są generalnie nudne i pedantyczne. Jednakże postacie, które odniosą sukces na test Charyzmy ({@skill Persuasion}) {@dc 16} może przekonać portrety, że drużyna tam należy. Jeśli zostaną o tym przekonani, portrety nie użyją swojej magii na postaciach."
                   ]
                 },
                 {
@@ -11921,7 +11921,7 @@
                   "page": 150,
                   "id": "367",
                   "entries": [
-                    "Personel administracyjny Lorehold korzysta z tych biur, aby wykonywać różne codzienne zadania związane z utrzymaniem kampusu w ruchu. W każdym biurze znajduje się co najmniej jedno biurko i krzesło, a także stosy nudnych dokumentów i kilka osobistych drobiazgów, takich jak przycisk do papieru z emblematem Lorehold lub zaległy romans z Biblioplexu."
+                    "Personel administracyjny Lorehold korzysta z tych biur, aby wykonywać różne codzienne zadania związane z utrzymaniem kampusu w ruchu. W każdym gabinecie stoi co najmniej jedno biurko i krzesło, a także leżą stosy nudnych dokumentów i osobiste drobiazgi, na przykład przycisk do papieru z godłem Lorehold albo dawno nieoddany romans z Biblioplexu."
                   ]
                 },
                 {
@@ -11997,7 +11997,7 @@
                       ]
                     },
                     "W ciągu dnia pracownicy biura pilnują tego biurka i śledzą spotkania dziekanów. Biurko jest zapełnione niczym nie wyróżniającymi się artykułami biurowymi.",
-                    "Jeżeli partia nie spotkała się jeszcze z {@creature invisible stalker} który służy jako strażnik skrzydła, znajduje się obecnie w tym pomieszczeniu. Czeka, aż intruzi się poruszą, aby opuścić pomieszczenie, a następnie atakuje od tyłu."
+                    "Jeżeli drużyna nie spotkała się jeszcze z {@creature invisible stalker} który służy jako strażnik skrzydła, znajduje się obecnie w tym pomieszczeniu. Czeka, aż intruzi się poruszą, aby opuścić pomieszczenie, a następnie atakuje od tyłu."
                   ]
                 },
                 {
@@ -12101,7 +12101,7 @@
                     "W tym pomieszczeniu znajdują się dokumenty szczegółowo opisujące badania dziekanów Lorehold, przeszłe i obecne. Choć niektóre prace zawierają fascynujące odkrycia historyczne, postacie nie mają tu dużej wartości.",
                     {
                       "type": "entries",
-                      "name": "Sekretne drzwi",
+                      "name": "Tajne Drzwi",
                       "page": 153,
                       "id": "37a",
                       "entries": [
@@ -12137,7 +12137,7 @@
                         "type": "internal",
                         "path": "book/SCC/098-map-5.4-deans-repository.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "grid": {
                         "type": "square",
                         "size": 142,
@@ -12239,7 +12239,7 @@
                       "page": 153,
                       "id": "381",
                       "entries": [
-                        "Postać, która próbuje przemówić do rozsądku Deanowi Tullusowi i udaje mu się to test Charyzmy ({@skill Persuasion}) {@dc 14} powoduje, że dziekan się waha. Nie ma to wpływu na jej akcję w żadnej rundzie, ale jeśli postaciom uda się wykonać te testy w trzech różnych rundach, Tullus łapie się za głowę i krzyczy „Nie!” Następnie spada {@condition unconscious}."
+                        "Postać, która próbuje przemówić do rozsądku Deanowi Tullusowi i udaje mu się to test Charyzmy ({@skill Persuasion}) {@dc 14} powoduje, że dziekan się waha. Nie ma to wpływu na jej akcję w żadnej rundzie, ale jeśli postaciom uda się wykonać te testy w trzech różnych rundach, Tullus łapie się za głowę i krzyczy \"Nie!\" Następnie zyskuje stan {@condition unconscious}."
                       ]
                     },
                     {
@@ -12277,7 +12277,7 @@
                   "id": "385",
                   "entries": [
                     "Pojawia się zamglony obraz postaci unoszącej się nad zieloną, świecącą kulą. Złowieszczy kształt nosi czarne szaty z kapturem, które maskują wszystko oprócz brodawkowatych, zielonych dłoni i szerokich, przypominających żabę ust.",
-                    "„Bezwartościowi, żałosni wścibscy wścibscy!” postać chrząka. „Nie pozwolę, żeby moje plany znów zostały pokrzyżowane! Wkrótce dokonam zemsty na Strixhaven. Wszyscy zapłacicie!”"
+                    "\"Bezwartościowi, żałośni wścibscy!\" postać chrząka. \"Nie pozwolę, żeby moje plany znów zostały pokrzyżowane! Wkrótce dokonam zemsty na Strixhaven. Wszyscy zapłacicie!\""
                   ]
                 },
                 "To jest {@creature Murgaxor|SCC}, czarodziej dawno temu wyrzucony ze Strixhaven za praktykowanie śmiercionośnej magii. Kontroluje Deana Tullusa poprzez kulę, którą odkryła, używając jej do kierowania swojej magii na odległość. Teraz, gdy Tullus został udaremniony, {@creature Murgaxor|SCC} sam pragnie dokonać zemsty. {@creature Murgaxor|SCC} jest jednak bombastycznym wrogiem. Jeśli bohaterowie go obrażają lub kwestionują, napawa się swoimi planami w następujący sposób:",
@@ -12475,7 +12475,7 @@
           "page": 147,
           "id": "34f",
           "entries": [
-            "Maskarada Magistra odbywa się na pierwszym piętrze Sala Kollema, co pokazano na {@adventure map 5.2.|SCC-TMM|0|Lokalizacje Sali Kollema}. Tabele zostały przeniesione z {@adventure area K1|SCC-TMM|0|K1. Kwadranty Spokoju} i zastąpione kilkoma długimi tabelami serwującymi poczęstunek. Podczas maskarady dodaj następujące funkcje do tych wymienionych w sekcji „{@adventure Kollema Hall Features|SCC-TMM|0|Funkcje sali Kollema}” wcześniej w tym rozdziale:",
+            "Maskarada Magistra odbywa się na pierwszym piętrze Sala Kollema, co pokazano na {@adventure map 5.2.|SCC-TMM|0|Lokalizacje Sali Kollema}. Tabele zostały przeniesione z {@adventure area K1|SCC-TMM|0|K1. Kwadranty Spokoju} i zastąpione kilkoma długimi tabelami serwującymi poczęstunek. Podczas maskarady dodaj następujące funkcje do tych wymienionych w sekcji „{@adventure Kollema Hall Features|SCC-TMM|0|Cechy sali Kollema}” wcześniej w tym rozdziale:",
             {
               "type": "list",
               "style": "list-hang-notitle",
@@ -12502,7 +12502,7 @@
       "page": 147,
       "id": "34f",
       "entries": [
-        "Maskarada Magistra odbywa się na pierwszym piętrze Sala Kollema, co pokazano na {@adventure map 5.2.|SCC-TMM|0|Lokalizacje Sali Kollema}. Tabele zostały przeniesione z {@adventure area K1|SCC-TMM|0|K1. Kwadranty Spokoju} i zastąpione kilkoma długimi tabelami serwującymi poczęstunek. Podczas maskarady dodaj następujące funkcje do tych wymienionych w sekcji „{@adventure Kollema Hall Features|SCC-TMM|0|Funkcje sali Kollema}” wcześniej w tym rozdziale:",
+        "Maskarada Magistra odbywa się na pierwszym piętrze Sala Kollema, co pokazano na {@adventure map 5.2.|SCC-TMM|0|Lokalizacje Sali Kollema}. Tabele zostały przeniesione z {@adventure area K1|SCC-TMM|0|K1. Kwadranty Spokoju} i zastąpione kilkoma długimi tabelami serwującymi poczęstunek. Podczas maskarady dodaj następujące funkcje do tych wymienionych w sekcji „{@adventure Kollema Hall Features|SCC-TMM|0|Cechy sali Kollema}” wcześniej w tym rozdziale:",
         {
           "type": "list",
           "style": "list-hang-notitle",
@@ -12578,7 +12578,7 @@
                   "page": 148,
                   "id": "355",
                   "entries": [
-                    "Jeśli postać nie zauważyła wadliwego urządzenia w zdarzeniu „{@adventure Firebreak|SCC-TMM|0|Przełamanie ognia}” wcześniej w tym rozdziale lub zauważyła to, ale nic z tym nie zrobiła, urządzenie eksploduje po aktywacji. Eksplozja ma miejsce w kwadrancie pierwszego piętra Sala Kollema, w którym znajduje się największa liczba postaci. Wszyscy w tej części sali muszą zdać rzut obronny na {@dc 14} na Zręczność, w przeciwnym razie gwiaździsty żar wypala małe dziury w ich ubraniach. Poza tym stworzenia nie są ranne. Goście są zaskoczeni, a wielu z nich jest zdenerwowanych tym, co stało się z ich strojami, ale w ciągu 10 minut większość uczestników uspokaja się."
+                    "Jeśli postać nie zauważyła wadliwego urządzenia w zdarzeniu „{@adventure Firebreak|SCC-TMM|0|Przełamanie ognia}” wcześniej w tym rozdziale lub zauważyła to, ale nic z tym nie zrobiła, urządzenie eksploduje po aktywacji. Eksplozja ma miejsce w kwadrancie pierwszego piętra Sala Kollema, w którym znajduje się największa liczba postaci. Wszyscy w tej części sali muszą zdać rzut obronny na Zręczność {@dc 14} na Zręczność, w przeciwnym razie gwiaździsty żar wypala małe dziury w ich ubraniach. Poza tym stworzenia nie są ranne. Goście są zaskoczeni, a wielu z nich jest zdenerwowanych tym, co stało się z ich strojami, ale w ciągu 10 minut większość uczestników uspokaja się."
                   ]
                 },
                 {
@@ -12727,7 +12727,7 @@
               "page": 148,
               "id": "355",
               "entries": [
-                "Jeśli postać nie zauważyła wadliwego urządzenia w zdarzeniu „{@adventure Firebreak|SCC-TMM|0|Przełamanie ognia}” wcześniej w tym rozdziale lub zauważyła to, ale nic z tym nie zrobiła, urządzenie eksploduje po aktywacji. Eksplozja ma miejsce w kwadrancie pierwszego piętra Sala Kollema, w którym znajduje się największa liczba postaci. Wszyscy w tej części sali muszą zdać rzut obronny na {@dc 14} na Zręczność, w przeciwnym razie gwiaździsty żar wypala małe dziury w ich ubraniach. Poza tym stworzenia nie są ranne. Goście są zaskoczeni, a wielu z nich jest zdenerwowanych tym, co stało się z ich strojami, ale w ciągu 10 minut większość uczestników uspokaja się."
+                "Jeśli postać nie zauważyła wadliwego urządzenia w zdarzeniu „{@adventure Firebreak|SCC-TMM|0|Przełamanie ognia}” wcześniej w tym rozdziale lub zauważyła to, ale nic z tym nie zrobiła, urządzenie eksploduje po aktywacji. Eksplozja ma miejsce w kwadrancie pierwszego piętra Sala Kollema, w którym znajduje się największa liczba postaci. Wszyscy w tej części sali muszą zdać rzut obronny na Zręczność {@dc 14} na Zręczność, w przeciwnym razie gwiaździsty żar wypala małe dziury w ich ubraniach. Poza tym stworzenia nie są ranne. Goście są zaskoczeni, a wielu z nich jest zdenerwowanych tym, co stało się z ich strojami, ale w ciągu 10 minut większość uczestników uspokaja się."
               ]
             },
             {
@@ -12753,7 +12753,7 @@
           "page": 148,
           "id": "355",
           "entries": [
-            "Jeśli postać nie zauważyła wadliwego urządzenia w zdarzeniu „{@adventure Firebreak|SCC-TMM|0|Przełamanie ognia}” wcześniej w tym rozdziale lub zauważyła to, ale nic z tym nie zrobiła, urządzenie eksploduje po aktywacji. Eksplozja ma miejsce w kwadrancie pierwszego piętra Sala Kollema, w którym znajduje się największa liczba postaci. Wszyscy w tej części sali muszą zdać rzut obronny na {@dc 14} na Zręczność, w przeciwnym razie gwiaździsty żar wypala małe dziury w ich ubraniach. Poza tym stworzenia nie są ranne. Goście są zaskoczeni, a wielu z nich jest zdenerwowanych tym, co stało się z ich strojami, ale w ciągu 10 minut większość uczestników uspokaja się."
+            "Jeśli postać nie zauważyła wadliwego urządzenia w zdarzeniu „{@adventure Firebreak|SCC-TMM|0|Przełamanie ognia}” wcześniej w tym rozdziale lub zauważyła to, ale nic z tym nie zrobiła, urządzenie eksploduje po aktywacji. Eksplozja ma miejsce w kwadrancie pierwszego piętra Sala Kollema, w którym znajduje się największa liczba postaci. Wszyscy w tej części sali muszą zdać rzut obronny na Zręczność {@dc 14} na Zręczność, w przeciwnym razie gwiaździsty żar wypala małe dziury w ich ubraniach. Poza tym stworzenia nie są ranne. Goście są zaskoczeni, a wielu z nich jest zdenerwowanych tym, co stało się z ich strojami, ale w ciągu 10 minut większość uczestników uspokaja się."
           ]
         },
         {
@@ -12773,7 +12773,7 @@
       "page": 148,
       "id": "355",
       "entries": [
-        "Jeśli postać nie zauważyła wadliwego urządzenia w zdarzeniu „{@adventure Firebreak|SCC-TMM|0|Przełamanie ognia}” wcześniej w tym rozdziale lub zauważyła to, ale nic z tym nie zrobiła, urządzenie eksploduje po aktywacji. Eksplozja ma miejsce w kwadrancie pierwszego piętra Sala Kollema, w którym znajduje się największa liczba postaci. Wszyscy w tej części sali muszą zdać rzut obronny na {@dc 14} na Zręczność, w przeciwnym razie gwiaździsty żar wypala małe dziury w ich ubraniach. Poza tym stworzenia nie są ranne. Goście są zaskoczeni, a wielu z nich jest zdenerwowanych tym, co stało się z ich strojami, ale w ciągu 10 minut większość uczestników uspokaja się."
+        "Jeśli postać nie zauważyła wadliwego urządzenia w zdarzeniu „{@adventure Firebreak|SCC-TMM|0|Przełamanie ognia}” wcześniej w tym rozdziale lub zauważyła to, ale nic z tym nie zrobiła, urządzenie eksploduje po aktywacji. Eksplozja ma miejsce w kwadrancie pierwszego piętra Sala Kollema, w którym znajduje się największa liczba postaci. Wszyscy w tej części sali muszą zdać rzut obronny na Zręczność {@dc 14} na Zręczność, w przeciwnym razie gwiaździsty żar wypala małe dziury w ich ubraniach. Poza tym stworzenia nie są ranne. Goście są zaskoczeni, a wielu z nich jest zdenerwowanych tym, co stało się z ich strojami, ale w ciągu 10 minut większość uczestników uspokaja się."
       ]
     },
     "0:356": {
@@ -13073,7 +13073,7 @@
                     "type": "internal",
                     "path": "book/SCC/096-map-5.3-lorehold-deans-wing.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 137,
@@ -13590,7 +13590,7 @@
                 },
                 "Portrety przedstawiają byłych dziekanów Lorehold i są przepełnione ich duchem. Każda widoczna istota nienależąca do Władzy Wiedzy, która wchodzi do tej sali po godzinach i przechodzi dalej niż 10 stóp w dół korytarza, powoduje, że portrety obserwują intruza i szepczą.",
                 "Jeśli postać przejdzie dalej niż 20 stóp korytarzem, nie zwracając się do portretów, obrazy kierują na nią niepokojącą magię. Każde stworzenie w sali, które słyszy szepty, musi wykonać: rzut obronny na Mądrość {@dc 14}. W przypadku nieudanego rzutu obronnego, stworzenie otrzymuje 10 ({@dice 3d6}) obrażeń psychicznych i musi natychmiast wykorzystać swoją reakcję, jeśli jest dostępna, aby wydostać się tak daleko, jak pozwala na to jego prędkość, poza Skrzydło Dziekanów Lorehold. Jeśli stworowi się to uda, otrzymuje o połowę mniejsze obrażenia i nie musi uciekać z obszaru.",
-                "Jeśli postać zwraca się do któregokolwiek z portretów, jeden lub więcej z nich odpowiada i nalega, aby poznać interesy postaci w Skrzydle Dziekanów. Wszystkie portrety mają osobowości dziekanów, które przedstawiają, i są generalnie nudne i pedantyczne. Jednakże postacie, które odniosą sukces na test Charyzmy ({@skill Persuasion}) {@dc 16} może przekonać portrety, że impreza tam należy. Jeśli zostaną o tym przekonani, portrety nie użyją swojej magii na postaciach."
+                "Jeśli postać zwraca się do któregokolwiek z portretów, jeden lub więcej z nich odpowiada i nalega, aby poznać interesy postaci w Skrzydle Dziekanów. Wszystkie portrety mają osobowości dziekanów, które przedstawiają, i są generalnie nudne i pedantyczne. Jednakże postacie, które odniosą sukces na test Charyzmy ({@skill Persuasion}) {@dc 16} może przekonać portrety, że drużyna tam należy. Jeśli zostaną o tym przekonani, portrety nie użyją swojej magii na postaciach."
               ]
             },
             {
@@ -13599,7 +13599,7 @@
               "page": 150,
               "id": "367",
               "entries": [
-                "Personel administracyjny Lorehold korzysta z tych biur, aby wykonywać różne codzienne zadania związane z utrzymaniem kampusu w ruchu. W każdym biurze znajduje się co najmniej jedno biurko i krzesło, a także stosy nudnych dokumentów i kilka osobistych drobiazgów, takich jak przycisk do papieru z emblematem Lorehold lub zaległy romans z Biblioplexu."
+                "Personel administracyjny Lorehold korzysta z tych biur, aby wykonywać różne codzienne zadania związane z utrzymaniem kampusu w ruchu. W każdym gabinecie stoi co najmniej jedno biurko i krzesło, a także leżą stosy nudnych dokumentów i osobiste drobiazgi, na przykład przycisk do papieru z godłem Lorehold albo dawno nieoddany romans z Biblioplexu."
               ]
             },
             {
@@ -13675,7 +13675,7 @@
                   ]
                 },
                 "W ciągu dnia pracownicy biura pilnują tego biurka i śledzą spotkania dziekanów. Biurko jest zapełnione niczym nie wyróżniającymi się artykułami biurowymi.",
-                "Jeżeli partia nie spotkała się jeszcze z {@creature invisible stalker} który służy jako strażnik skrzydła, znajduje się obecnie w tym pomieszczeniu. Czeka, aż intruzi się poruszą, aby opuścić pomieszczenie, a następnie atakuje od tyłu."
+                "Jeżeli drużyna nie spotkała się jeszcze z {@creature invisible stalker} który służy jako strażnik skrzydła, znajduje się obecnie w tym pomieszczeniu. Czeka, aż intruzi się poruszą, aby opuścić pomieszczenie, a następnie atakuje od tyłu."
               ]
             },
             {
@@ -13779,7 +13779,7 @@
                 "W tym pomieszczeniu znajdują się dokumenty szczegółowo opisujące badania dziekanów Lorehold, przeszłe i obecne. Choć niektóre prace zawierają fascynujące odkrycia historyczne, postacie nie mają tu dużej wartości.",
                 {
                   "type": "entries",
-                  "name": "Sekretne drzwi",
+                  "name": "Tajne Drzwi",
                   "page": 153,
                   "id": "37a",
                   "entries": [
@@ -13815,7 +13815,7 @@
                     "type": "internal",
                     "path": "book/SCC/098-map-5.4-deans-repository.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 142,
@@ -13917,7 +13917,7 @@
                   "page": 153,
                   "id": "381",
                   "entries": [
-                    "Postać, która próbuje przemówić do rozsądku Deanowi Tullusowi i udaje mu się to test Charyzmy ({@skill Persuasion}) {@dc 14} powoduje, że dziekan się waha. Nie ma to wpływu na jej akcję w żadnej rundzie, ale jeśli postaciom uda się wykonać te testy w trzech różnych rundach, Tullus łapie się za głowę i krzyczy „Nie!” Następnie spada {@condition unconscious}."
+                    "Postać, która próbuje przemówić do rozsądku Deanowi Tullusowi i udaje mu się to test Charyzmy ({@skill Persuasion}) {@dc 14} powoduje, że dziekan się waha. Nie ma to wpływu na jej akcję w żadnej rundzie, ale jeśli postaciom uda się wykonać te testy w trzech różnych rundach, Tullus łapie się za głowę i krzyczy \"Nie!\" Następnie zyskuje stan {@condition unconscious}."
                   ]
                 },
                 {
@@ -13955,7 +13955,7 @@
               "id": "385",
               "entries": [
                 "Pojawia się zamglony obraz postaci unoszącej się nad zieloną, świecącą kulą. Złowieszczy kształt nosi czarne szaty z kapturem, które maskują wszystko oprócz brodawkowatych, zielonych dłoni i szerokich, przypominających żabę ust.",
-                "„Bezwartościowi, żałosni wścibscy wścibscy!” postać chrząka. „Nie pozwolę, żeby moje plany znów zostały pokrzyżowane! Wkrótce dokonam zemsty na Strixhaven. Wszyscy zapłacicie!”"
+                "\"Bezwartościowi, żałośni wścibscy!\" postać chrząka. \"Nie pozwolę, żeby moje plany znów zostały pokrzyżowane! Wkrótce dokonam zemsty na Strixhaven. Wszyscy zapłacicie!\""
               ]
             },
             "To jest {@creature Murgaxor|SCC}, czarodziej dawno temu wyrzucony ze Strixhaven za praktykowanie śmiercionośnej magii. Kontroluje Deana Tullusa poprzez kulę, którą odkryła, używając jej do kierowania swojej magii na odległość. Teraz, gdy Tullus został udaremniony, {@creature Murgaxor|SCC} sam pragnie dokonać zemsty. {@creature Murgaxor|SCC} jest jednak bombastycznym wrogiem. Jeśli bohaterowie go obrażają lub kwestionują, napawa się swoimi planami w następujący sposób:",
@@ -14120,7 +14120,7 @@
                 "type": "internal",
                 "path": "book/SCC/096-map-5.3-lorehold-deans-wing.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 137,
@@ -14637,7 +14637,7 @@
             },
             "Portrety przedstawiają byłych dziekanów Lorehold i są przepełnione ich duchem. Każda widoczna istota nienależąca do Władzy Wiedzy, która wchodzi do tej sali po godzinach i przechodzi dalej niż 10 stóp w dół korytarza, powoduje, że portrety obserwują intruza i szepczą.",
             "Jeśli postać przejdzie dalej niż 20 stóp korytarzem, nie zwracając się do portretów, obrazy kierują na nią niepokojącą magię. Każde stworzenie w sali, które słyszy szepty, musi wykonać: rzut obronny na Mądrość {@dc 14}. W przypadku nieudanego rzutu obronnego, stworzenie otrzymuje 10 ({@dice 3d6}) obrażeń psychicznych i musi natychmiast wykorzystać swoją reakcję, jeśli jest dostępna, aby wydostać się tak daleko, jak pozwala na to jego prędkość, poza Skrzydło Dziekanów Lorehold. Jeśli stworowi się to uda, otrzymuje o połowę mniejsze obrażenia i nie musi uciekać z obszaru.",
-            "Jeśli postać zwraca się do któregokolwiek z portretów, jeden lub więcej z nich odpowiada i nalega, aby poznać interesy postaci w Skrzydle Dziekanów. Wszystkie portrety mają osobowości dziekanów, które przedstawiają, i są generalnie nudne i pedantyczne. Jednakże postacie, które odniosą sukces na test Charyzmy ({@skill Persuasion}) {@dc 16} może przekonać portrety, że impreza tam należy. Jeśli zostaną o tym przekonani, portrety nie użyją swojej magii na postaciach."
+            "Jeśli postać zwraca się do któregokolwiek z portretów, jeden lub więcej z nich odpowiada i nalega, aby poznać interesy postaci w Skrzydle Dziekanów. Wszystkie portrety mają osobowości dziekanów, które przedstawiają, i są generalnie nudne i pedantyczne. Jednakże postacie, które odniosą sukces na test Charyzmy ({@skill Persuasion}) {@dc 16} może przekonać portrety, że drużyna tam należy. Jeśli zostaną o tym przekonani, portrety nie użyją swojej magii na postaciach."
           ]
         },
         {
@@ -14646,7 +14646,7 @@
           "page": 150,
           "id": "367",
           "entries": [
-            "Personel administracyjny Lorehold korzysta z tych biur, aby wykonywać różne codzienne zadania związane z utrzymaniem kampusu w ruchu. W każdym biurze znajduje się co najmniej jedno biurko i krzesło, a także stosy nudnych dokumentów i kilka osobistych drobiazgów, takich jak przycisk do papieru z emblematem Lorehold lub zaległy romans z Biblioplexu."
+            "Personel administracyjny Lorehold korzysta z tych biur, aby wykonywać różne codzienne zadania związane z utrzymaniem kampusu w ruchu. W każdym gabinecie stoi co najmniej jedno biurko i krzesło, a także leżą stosy nudnych dokumentów i osobiste drobiazgi, na przykład przycisk do papieru z godłem Lorehold albo dawno nieoddany romans z Biblioplexu."
           ]
         },
         {
@@ -14722,7 +14722,7 @@
               ]
             },
             "W ciągu dnia pracownicy biura pilnują tego biurka i śledzą spotkania dziekanów. Biurko jest zapełnione niczym nie wyróżniającymi się artykułami biurowymi.",
-            "Jeżeli partia nie spotkała się jeszcze z {@creature invisible stalker} który służy jako strażnik skrzydła, znajduje się obecnie w tym pomieszczeniu. Czeka, aż intruzi się poruszą, aby opuścić pomieszczenie, a następnie atakuje od tyłu."
+            "Jeżeli drużyna nie spotkała się jeszcze z {@creature invisible stalker} który służy jako strażnik skrzydła, znajduje się obecnie w tym pomieszczeniu. Czeka, aż intruzi się poruszą, aby opuścić pomieszczenie, a następnie atakuje od tyłu."
           ]
         },
         {
@@ -14826,7 +14826,7 @@
             "W tym pomieszczeniu znajdują się dokumenty szczegółowo opisujące badania dziekanów Lorehold, przeszłe i obecne. Choć niektóre prace zawierają fascynujące odkrycia historyczne, postacie nie mają tu dużej wartości.",
             {
               "type": "entries",
-              "name": "Sekretne drzwi",
+              "name": "Tajne Drzwi",
               "page": 153,
               "id": "37a",
               "entries": [
@@ -14862,7 +14862,7 @@
         },
         "Portrety przedstawiają byłych dziekanów Lorehold i są przepełnione ich duchem. Każda widoczna istota nienależąca do Władzy Wiedzy, która wchodzi do tej sali po godzinach i przechodzi dalej niż 10 stóp w dół korytarza, powoduje, że portrety obserwują intruza i szepczą.",
         "Jeśli postać przejdzie dalej niż 20 stóp korytarzem, nie zwracając się do portretów, obrazy kierują na nią niepokojącą magię. Każde stworzenie w sali, które słyszy szepty, musi wykonać: rzut obronny na Mądrość {@dc 14}. W przypadku nieudanego rzutu obronnego, stworzenie otrzymuje 10 ({@dice 3d6}) obrażeń psychicznych i musi natychmiast wykorzystać swoją reakcję, jeśli jest dostępna, aby wydostać się tak daleko, jak pozwala na to jego prędkość, poza Skrzydło Dziekanów Lorehold. Jeśli stworowi się to uda, otrzymuje o połowę mniejsze obrażenia i nie musi uciekać z obszaru.",
-        "Jeśli postać zwraca się do któregokolwiek z portretów, jeden lub więcej z nich odpowiada i nalega, aby poznać interesy postaci w Skrzydle Dziekanów. Wszystkie portrety mają osobowości dziekanów, które przedstawiają, i są generalnie nudne i pedantyczne. Jednakże postacie, które odniosą sukces na test Charyzmy ({@skill Persuasion}) {@dc 16} może przekonać portrety, że impreza tam należy. Jeśli zostaną o tym przekonani, portrety nie użyją swojej magii na postaciach."
+        "Jeśli postać zwraca się do któregokolwiek z portretów, jeden lub więcej z nich odpowiada i nalega, aby poznać interesy postaci w Skrzydle Dziekanów. Wszystkie portrety mają osobowości dziekanów, które przedstawiają, i są generalnie nudne i pedantyczne. Jednakże postacie, które odniosą sukces na test Charyzmy ({@skill Persuasion}) {@dc 16} może przekonać portrety, że drużyna tam należy. Jeśli zostaną o tym przekonani, portrety nie użyją swojej magii na postaciach."
       ]
     },
     "0:367": {
@@ -14871,7 +14871,7 @@
       "page": 150,
       "id": "367",
       "entries": [
-        "Personel administracyjny Lorehold korzysta z tych biur, aby wykonywać różne codzienne zadania związane z utrzymaniem kampusu w ruchu. W każdym biurze znajduje się co najmniej jedno biurko i krzesło, a także stosy nudnych dokumentów i kilka osobistych drobiazgów, takich jak przycisk do papieru z emblematem Lorehold lub zaległy romans z Biblioplexu."
+        "Personel administracyjny Lorehold korzysta z tych biur, aby wykonywać różne codzienne zadania związane z utrzymaniem kampusu w ruchu. W każdym gabinecie stoi co najmniej jedno biurko i krzesło, a także leżą stosy nudnych dokumentów i osobiste drobiazgi, na przykład przycisk do papieru z godłem Lorehold albo dawno nieoddany romans z Biblioplexu."
       ]
     },
     "0:368": {
@@ -14965,7 +14965,7 @@
           ]
         },
         "W ciągu dnia pracownicy biura pilnują tego biurka i śledzą spotkania dziekanów. Biurko jest zapełnione niczym nie wyróżniającymi się artykułami biurowymi.",
-        "Jeżeli partia nie spotkała się jeszcze z {@creature invisible stalker} który służy jako strażnik skrzydła, znajduje się obecnie w tym pomieszczeniu. Czeka, aż intruzi się poruszą, aby opuścić pomieszczenie, a następnie atakuje od tyłu."
+        "Jeżeli drużyna nie spotkała się jeszcze z {@creature invisible stalker} który służy jako strażnik skrzydła, znajduje się obecnie w tym pomieszczeniu. Czeka, aż intruzi się poruszą, aby opuścić pomieszczenie, a następnie atakuje od tyłu."
       ]
     },
     "0:371": {
@@ -15120,7 +15120,7 @@
         "W tym pomieszczeniu znajdują się dokumenty szczegółowo opisujące badania dziekanów Lorehold, przeszłe i obecne. Choć niektóre prace zawierają fascynujące odkrycia historyczne, postacie nie mają tu dużej wartości.",
         {
           "type": "entries",
-          "name": "Sekretne drzwi",
+          "name": "Tajne Drzwi",
           "page": 153,
           "id": "37a",
           "entries": [
@@ -15140,7 +15140,7 @@
     },
     "0:37a": {
       "type": "entries",
-      "name": "Sekretne drzwi",
+      "name": "Tajne Drzwi",
       "page": 153,
       "id": "37a",
       "entries": [
@@ -15172,7 +15172,7 @@
                 "type": "internal",
                 "path": "book/SCC/098-map-5.4-deans-repository.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 142,
@@ -15274,7 +15274,7 @@
               "page": 153,
               "id": "381",
               "entries": [
-                "Postać, która próbuje przemówić do rozsądku Deanowi Tullusowi i udaje mu się to test Charyzmy ({@skill Persuasion}) {@dc 14} powoduje, że dziekan się waha. Nie ma to wpływu na jej akcję w żadnej rundzie, ale jeśli postaciom uda się wykonać te testy w trzech różnych rundach, Tullus łapie się za głowę i krzyczy „Nie!” Następnie spada {@condition unconscious}."
+                "Postać, która próbuje przemówić do rozsądku Deanowi Tullusowi i udaje mu się to test Charyzmy ({@skill Persuasion}) {@dc 14} powoduje, że dziekan się waha. Nie ma to wpływu na jej akcję w żadnej rundzie, ale jeśli postaciom uda się wykonać te testy w trzech różnych rundach, Tullus łapie się za głowę i krzyczy \"Nie!\" Następnie zyskuje stan {@condition unconscious}."
               ]
             },
             {
@@ -15339,7 +15339,7 @@
           "page": 153,
           "id": "381",
           "entries": [
-            "Postać, która próbuje przemówić do rozsądku Deanowi Tullusowi i udaje mu się to test Charyzmy ({@skill Persuasion}) {@dc 14} powoduje, że dziekan się waha. Nie ma to wpływu na jej akcję w żadnej rundzie, ale jeśli postaciom uda się wykonać te testy w trzech różnych rundach, Tullus łapie się za głowę i krzyczy „Nie!” Następnie spada {@condition unconscious}."
+            "Postać, która próbuje przemówić do rozsądku Deanowi Tullusowi i udaje mu się to test Charyzmy ({@skill Persuasion}) {@dc 14} powoduje, że dziekan się waha. Nie ma to wpływu na jej akcję w żadnej rundzie, ale jeśli postaciom uda się wykonać te testy w trzech różnych rundach, Tullus łapie się za głowę i krzyczy \"Nie!\" Następnie zyskuje stan {@condition unconscious}."
           ]
         },
         {
@@ -15387,7 +15387,7 @@
       "page": 153,
       "id": "381",
       "entries": [
-        "Postać, która próbuje przemówić do rozsądku Deanowi Tullusowi i udaje mu się to test Charyzmy ({@skill Persuasion}) {@dc 14} powoduje, że dziekan się waha. Nie ma to wpływu na jej akcję w żadnej rundzie, ale jeśli postaciom uda się wykonać te testy w trzech różnych rundach, Tullus łapie się za głowę i krzyczy „Nie!” Następnie spada {@condition unconscious}."
+        "Postać, która próbuje przemówić do rozsądku Deanowi Tullusowi i udaje mu się to test Charyzmy ({@skill Persuasion}) {@dc 14} powoduje, że dziekan się waha. Nie ma to wpływu na jej akcję w żadnej rundzie, ale jeśli postaciom uda się wykonać te testy w trzech różnych rundach, Tullus łapie się za głowę i krzyczy \"Nie!\" Następnie zyskuje stan {@condition unconscious}."
       ]
     },
     "0:382": {
@@ -15421,7 +15421,7 @@
           "id": "385",
           "entries": [
             "Pojawia się zamglony obraz postaci unoszącej się nad zieloną, świecącą kulą. Złowieszczy kształt nosi czarne szaty z kapturem, które maskują wszystko oprócz brodawkowatych, zielonych dłoni i szerokich, przypominających żabę ust.",
-            "„Bezwartościowi, żałosni wścibscy wścibscy!” postać chrząka. „Nie pozwolę, żeby moje plany znów zostały pokrzyżowane! Wkrótce dokonam zemsty na Strixhaven. Wszyscy zapłacicie!”"
+            "\"Bezwartościowi, żałośni wścibscy!\" postać chrząka. \"Nie pozwolę, żeby moje plany znów zostały pokrzyżowane! Wkrótce dokonam zemsty na Strixhaven. Wszyscy zapłacicie!\""
           ]
         },
         "To jest {@creature Murgaxor|SCC}, czarodziej dawno temu wyrzucony ze Strixhaven za praktykowanie śmiercionośnej magii. Kontroluje Deana Tullusa poprzez kulę, którą odkryła, używając jej do kierowania swojej magii na odległość. Teraz, gdy Tullus został udaremniony, {@creature Murgaxor|SCC} sam pragnie dokonać zemsty. {@creature Murgaxor|SCC} jest jednak bombastycznym wrogiem. Jeśli bohaterowie go obrażają lub kwestionują, napawa się swoimi planami w następujący sposób:",
@@ -15787,7 +15787,7 @@
                     },
                     {
                       "type": "item",
-                      "name": "Specjalista ds. przygotowania do druku",
+                      "name": "Specjalista ds. Przygotowania do Druku",
                       "entries": [
                         "Jefferson Dunlap"
                       ]
@@ -16095,7 +16095,7 @@
                 },
                 {
                   "type": "item",
-                  "name": "Specjalista ds. przygotowania do druku",
+                  "name": "Specjalista ds. Przygotowania do Druku",
                   "entries": [
                     "Jefferson Dunlap"
                   ]

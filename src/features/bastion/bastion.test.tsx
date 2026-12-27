@@ -202,7 +202,7 @@ describe('bastion list', () => {
     await waitFor(() =>
       expect(document.activeElement).toHaveAttribute('data-bastion-open', 'b1'),
     );
-    fireEvent.click(screen.getByRole('button', { name: /^Keep/ }));
+    fireEvent.click(screen.getByRole('link', { name: /^Keep/ }));
     expect(screen.getByTestId('location')).toHaveTextContent('/bastions/b1');
   });
 

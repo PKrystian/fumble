@@ -33,7 +33,7 @@ function CategoryList({ category, query }: { category: CompareCategory; query: s
       ) : status === 'error' ? (
         <p className="mt-2 text-sm text-red-300">{t('compendium.failedToLoad')}</p>
       ) : (
-        <ul className="mt-3 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-3 grid gap-x-4 gap-y-1 text-sm grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map(({ modern }) => (
             <li key={modern.id}>
               <Link

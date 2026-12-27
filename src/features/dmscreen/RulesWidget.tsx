@@ -50,7 +50,7 @@ function OwnEditor({
         />
       </div>
       <Button size="sm" className="self-start" onClick={onDone}>
-        <Check size={14} aria-hidden="true" /> {t('dmScreen.rules.done')}
+        <Check size={16} aria-hidden="true" /> {t('dmScreen.rules.done')}
       </Button>
     </div>
   );
@@ -155,7 +155,7 @@ function SnippetItem({
               onEdit(!editing);
             }}
           >
-            <Pencil size={14} aria-hidden="true" />
+            <Pencil size={16} aria-hidden="true" />
           </IconButton>
         )}
         <IconButton
@@ -165,7 +165,7 @@ function SnippetItem({
           disabled={first}
           onClick={() => onMove(-1)}
         >
-          <ArrowUp size={14} aria-hidden="true" />
+          <ArrowUp size={16} aria-hidden="true" />
         </IconButton>
         <IconButton
           label={t('dmScreen.moveDown', { name })}
@@ -174,16 +174,15 @@ function SnippetItem({
           disabled={last}
           onClick={() => onMove(1)}
         >
-          <ArrowDown size={14} aria-hidden="true" />
+          <ArrowDown size={16} aria-hidden="true" />
         </IconButton>
         <IconButton
           label={t('dmScreen.rules.remove', { name })}
-          variant="ghost"
+          variant="remove"
           size="sm"
-          className="hover:text-red-300"
           onClick={onRemove}
         >
-          <X size={14} aria-hidden="true" />
+          <X size={16} aria-hidden="true" />
         </IconButton>
       </span>
     </li>
@@ -202,6 +201,7 @@ export function RulesWidget({ widget }: { widget: ScreenWidget }) {
   const available = rules.filter((rule) => !used.has(rule.id));
   const selected = available.find((rule) => rule.id === choice) ?? available[0];
   const full = snippets.length >= SNIPPET_LIMIT;
+  const allOpen = snippets.every((snippet) => snippet.open);
 
   const save = (next: Snippet[]) =>
     useScreenStore.getState().update(widget.id, { snippets: next });
@@ -220,6 +220,18 @@ export function RulesWidget({ widget }: { widget: ScreenWidget }) {
   return (
     <div className="flex flex-col gap-3">
       <DataStatusNotice status={status} retry={retry} />
+      {snippets.length > 1 && (
+        <Button
+          size="sm"
+          variant="ghost"
+          className="self-start"
+          onClick={() =>
+            save(snippets.map((snippet) => ({ ...snippet, open: !allOpen })))
+          }
+        >
+          {t(allOpen ? 'dmScreen.rules.collapseAll' : 'dmScreen.rules.expandAll')}
+        </Button>
+      )}
       {snippets.length === 0 ? (
         <p className="text-sm text-ink-400">{t('dmScreen.rules.empty')}</p>
       ) : (

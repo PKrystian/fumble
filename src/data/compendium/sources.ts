@@ -27,6 +27,7 @@ export function hasBook(id: string): boolean {
 }
 
 export function sourceName(code: string, locale?: Locale): string {
+  if (code === 'Homebrew') return locale === 'pl' ? 'Zawartość własna' : 'My Homebrew';
   const sourceNames = locale === 'pl' ? plSourceNames : names;
   return sourceNames[code] ?? code;
 }

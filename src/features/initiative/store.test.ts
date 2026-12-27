@@ -45,6 +45,52 @@ describe('initiative turns', () => {
     expect(entries.map(({ id }) => id)).toEqual(['z', 'a', 'x', 'c', 'y', 'n']);
   });
 
+  it('gives back effects and legendary actions when going to the previous turn', () => {
+    const store = createInitiativeStore();
+    const { next, previous } = store.getState();
+    const effect = (id: string, rounds: number) => ({ id, name: id, rounds, save: '' });
+    store.setState({
+      combatants: [
+        { ...row('high', 20), effects: [effect('bless', 3), effect('shield', 1)] },
+        { ...row('low', 5), legendary: { max: 3, used: 2 } },
+      ],
+    });
+    const state = () =>
+      sortCombatants(store.getState().combatants).map(({ effects, legendary }) => [
+        effects?.map(({ id, rounds }) => [id, rounds]),
+        legendary?.used,
+      ]);
+    next();
+    expect(state()[0]).toEqual([[['bless', 2]], undefined]);
+    next();
+    expect(state()[1]).toEqual([undefined, 0]);
+    previous();
+    expect(state()[1]).toEqual([undefined, 2]);
+    next();
+    next();
+    expect(state()[0]).toEqual([[['bless', 1]], undefined]);
+    previous();
+    next();
+    expect(state()[0]).toEqual([[['bless', 1]], undefined]);
+    next();
+    next();
+    expect(state()[0]).toEqual([undefined, undefined]);
+    expect(store.getState().alerts).toMatchObject([{ kind: 'expired', effect: 'bless' }]);
+    previous();
+    expect(state()[0]).toEqual([[['bless', 1]], undefined]);
+    expect(store.getState().alerts).toHaveLength(0);
+  });
+
+  it('ends concentration at 0 hit points', () => {
+    const store = createInitiativeStore();
+    store.setState({ combatants: [{ ...row('mage', 10), concentration: 'Bless' }] });
+    store.getState().updateCombatant('mage', { hpCurrent: 3 });
+    expect(store.getState().alerts).toMatchObject([{ kind: 'concentration', damage: 2 }]);
+    store.getState().updateCombatant('mage', { hpCurrent: 0 });
+    expect(store.getState().alerts).toMatchObject([{ kind: 'dropped', spell: 'Bless' }]);
+    expect(store.getState().combatants[0]!.concentration).toBeUndefined();
+  });
+
   it('starts explicitly, stops at the first turn when going backwards, and crosses later round boundaries', () => {
     const store = createInitiativeStore();
     const { next, previous } = store.getState();

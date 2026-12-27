@@ -7,7 +7,6 @@ import {
   type FormEvent,
   type RefObject,
 } from 'react';
-import { useBlocker } from 'react-router-dom';
 import { ImagePlus, Plus, Trash2 } from 'lucide-react';
 import { categories } from '@/features/compendium/categories';
 import { classFilterLabel } from '@/features/compendium/classNames';
@@ -17,6 +16,7 @@ import type { ClassFeature, CompendiumCategoryId } from '@/data/compendium/types
 import { Button, IconButton, Select, TextInput } from '@/features/ui/primitives';
 import { FormDialog } from '@/features/ui/FormDialog';
 import { ImageCropperModal } from '@/features/ui/ImageCropperModal';
+import { usePageLeaveBlocker } from '@/features/ui/useLeaveBlocker';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { inputClass, panelClass } from '@/features/ui/styles';
 import { type Locale, SUPPORTED_LOCALES } from '@/i18n/locales';
@@ -49,6 +49,12 @@ import { HomebrewImage } from './HomebrewImage';
 import { FormFields } from './FormFields';
 import { FORM_KINDS, type HomebrewFormKind } from './forms';
 
+export interface FormProblem {
+  message: string;
+  field?: string;
+}
+type Invalid = (problems: string | readonly FormProblem[]) => void;
+
 export type EditorTarget = { kind: 'new' } | HomebrewEntry;
 type EditorKind = 'manual' | 'subclass' | HomebrewFormKind;
 const isFormKind = (kind: EditorKind): kind is HomebrewFormKind =>
@@ -69,7 +75,7 @@ export function HomebrewEditor({
     target.kind === 'subclass' ? 'subclass' : 'manual',
   );
   const [dirty, setDirty] = useState(false);
-  const [error, setError] = useState('');
+  const [problems, setProblems] = useState<readonly FormProblem[]>([]);
   const [busy, setBusy] = useState(false);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [croppedImage, setCroppedImage] = useState<string>();
@@ -78,9 +84,9 @@ export function HomebrewEditor({
   );
   const imageInput = useRef<HTMLInputElement>(null);
   const formId = useId();
-  const errorId = error ? formId + '-error' : undefined;
+  const errorId = problems.length ? formId + '-error' : undefined;
   const warningPending = useRef(false);
-  const blocker = useBlocker(dirty || busy);
+  const blocker = usePageLeaveBlocker(dirty || busy);
 
   const allowDiscard = useCallback(async () => {
     if (warningPending.current) return false;
@@ -120,25 +126,37 @@ export function HomebrewEditor({
 
   const save = async (write: () => string | boolean, name: string, subclass = false) => {
     setBusy(true);
-    setError('');
+    setProblems([]);
     try {
       if (await withHomebrewWrite(write)) {
         onSaved(name, target.kind === 'new', subclass);
         return;
       }
-      setError(t('homebrew.editorSaveBlocked'));
+      setProblems([{ message: t('homebrew.editorSaveBlocked') }]);
     } catch {
-      setError(t('homebrew.editorSaveBlocked'));
+      setProblems([{ message: t('homebrew.editorSaveBlocked') }]);
     } finally {
       setBusy(false);
     }
   };
 
-  const invalid = (message: string) => setError(message);
+  const invalid: Invalid = (found) =>
+    setProblems(typeof found === 'string' ? [{ message: found }] : found);
   const changed = () => {
     setDirty(true);
-    setError('');
+    setProblems([]);
   };
+  useEffect(() => {
+    const field = problems.find((problem) => problem.field)?.field;
+    if (!field) return;
+    const target = document.querySelector<HTMLElement>(
+      `[data-field="${formId}-${field}"]`,
+    );
+    const control = target?.matches('input,select,textarea')
+      ? target
+      : target?.querySelector<HTMLElement>('input,select,textarea');
+    control?.focus();
+  }, [problems, formId]);
   const title =
     target.kind === 'new'
       ? t('homebrew.newEntry')
@@ -152,6 +170,15 @@ export function HomebrewEditor({
       <FormDialog
         title={title}
         onClose={() => void close()}
+        notice={
+          problems.length > 0 && (
+            <div id={errorId} role="alert" className="notice" data-tone="error">
+              {problems.map(({ message }) => (
+                <p key={message}>{message}</p>
+              ))}
+            </div>
+          )
+        }
         actions={
           <>
             <Button onClick={() => void close()} disabled={busy}>
@@ -206,11 +233,6 @@ export function HomebrewEditor({
             ))}
           </div>
         )}
-        {error && (
-          <p id={errorId} role="alert" className="notice mb-4" data-tone="error">
-            {error}
-          </p>
-        )}
         {target.kind === 'imported' &&
           (target.form ? (
             <FormFields
@@ -218,12 +240,19 @@ export function HomebrewEditor({
               kind={target.form.kind}
               entry={target}
               id={formId}
+              fieldPrefix={formId}
             />
           ) : (
             <ImportedFields {...formProps} entry={target} id={formId} />
           ))}
         {target.kind === 'new' && isFormKind(kind) && (
-          <FormFields {...formProps} key={kind} kind={kind} id={formId + '-' + kind} />
+          <FormFields
+            {...formProps}
+            key={kind}
+            kind={kind}
+            id={formId + '-' + kind}
+            fieldPrefix={formId}
+          />
         )}
         {(target.kind === 'new' || target.kind === 'manual') && (
           <div hidden={kind !== 'manual'}>
@@ -274,7 +303,7 @@ type FieldsProps = {
   id: string;
   errorId: string | undefined;
   onChange: () => void;
-  onInvalid: (message: string) => void;
+  onInvalid: Invalid;
   save: (
     write: () => string | boolean,
     name: string,
@@ -390,7 +419,7 @@ function ManualFields({
           aria-pressed={lang === 'base'}
           onClick={() => setLang('base')}
         >
-          {t('homebrew.baseLanguage')}
+          {t('homebrew.allLanguages')}
         </Button>
         {SUPPORTED_LOCALES.map(({ code, nativeLabel }) => (
           <Button
@@ -446,8 +475,8 @@ function ManualFields({
                 {t(artwork ? 'homebrew.changeArtwork' : 'homebrew.addArtwork')}
               </Button>
               {artwork && (
-                <Button variant="ghost" size="sm" onClick={onRemoveImage}>
-                  {t('homebrew.removeImage')}
+                <Button variant="danger" size="sm" onClick={onRemoveImage}>
+                  <Trash2 size={16} aria-hidden="true" /> {t('homebrew.removeImage')}
                 </Button>
               )}
             </div>
@@ -658,7 +687,7 @@ function SubclassFields({
           <legend className="px-1 text-sm text-ink-200">
             {t('homebrew.featureNumber', { number: index + 1 })}
           </legend>
-          <div className="grid gap-3 sm:grid-cols-[6rem_1fr_auto] sm:items-end">
+          <div className="grid gap-3 grid-cols-1 sm:grid-cols-[6rem_1fr_auto] sm:items-end">
             <label className="field-label">
               {t('homebrew.featureLevel')}
               <TextInput
@@ -683,8 +712,8 @@ function SubclassFields({
               />
             </label>
             <IconButton
+              variant="remove"
               label={t('homebrew.removeFeature', { number: index + 1 })}
-              variant="danger"
               onClick={() => {
                 setFeatures(features.filter((item) => item.key !== feature.key));
                 onChange();
@@ -808,7 +837,7 @@ function ImportedFields({
   };
   return (
     <form id={id} aria-describedby={errorId} className="space-y-4" onSubmit={submit}>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 grid-cols-1 sm:grid-cols-2">
         <label className="field-label">
           {t('homebrew.sourceLanguage')}
           <Select

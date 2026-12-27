@@ -402,9 +402,7 @@ describe('faction tracker', () => {
   it('shows Polish labels', () => {
     state().create('', 'arcane');
     mount('/pl/factions');
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Tracker frakcji' }),
-    ).toBeVisible();
+    expect(screen.getByRole('heading', { level: 1, name: 'Frakcje' })).toBeVisible();
     expect(screen.getByRole('heading', { level: 2, name: 'Frakcja 1' })).toBeVisible();
   });
 });

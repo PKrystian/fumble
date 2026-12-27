@@ -25,7 +25,7 @@ export function DiscordShareButton({
   return (
     <span className="inline-flex flex-wrap items-center gap-2">
       <Button size={size} disabled={state === 'sending'} onClick={() => void share()}>
-        <Send size={14} aria-hidden="true" />
+        <Send size={16} aria-hidden="true" />
         {t('discord.share')}
       </Button>
       <span

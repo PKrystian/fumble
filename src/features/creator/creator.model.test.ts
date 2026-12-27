@@ -217,6 +217,11 @@ describe('creator scores', () => {
       int: 5,
     });
     expect(suggestedArray(cls('wizard'))).toMatchObject({ int: 0, con: 1, wis: 2 });
+    expect(suggestedArray(cls('fighter'), 'int')).toMatchObject({
+      str: 0,
+      con: 1,
+      int: 3,
+    });
   });
 });
 
@@ -350,8 +355,15 @@ describe('building a character', () => {
       ['Dagger', 2],
       ['Quarterstaff', 1],
       ['Robe', 1],
+      ['Spellbook', 1],
       ["Scholar's Pack", 1],
     ]);
+    expect(character.inventory[0]).toMatchObject({
+      itemId: 'dagger',
+      equipped: true,
+      weight: 1,
+      weapon: { damage: '1d4', finesse: true, proficient: true, mastery: 'Nick' },
+    });
   });
 
   it('builds a fighter with armor, a size, an origin feat, and pact magic', () => {
@@ -1026,6 +1038,23 @@ describe('level and proficiency choices', () => {
     expect(guard).toEqual([]);
   });
 
+  it('starts at the experience of its level with weapons in the sheet language', () => {
+    const sword = (generatedItems('items') as ItemEntry[]).find(
+      (item) => item.id === 'longsword',
+    )!;
+    const built = buildCharacter(
+      fighter({ level: 5, equipmentPicks: {} }),
+      fighterContext({
+        items: new Map([['longsword', { ...sword, name: 'Długi Miecz' }]]),
+        builderSpecies: { ...data.species.elf!, weapons: ['Longsword', 'Firearms'] },
+      }),
+    );
+    expect(built.xp).toBe(6500);
+    expect(
+      built.features.flatMap((feature) => feature.grants?.weaponNames ?? []),
+    ).toEqual(['Długi Miecz', 'Firearms']);
+  });
+
   it('builds proficiencies, features and spells from every choice', () => {
     const items = new Map(
       generatedItems('items').map((item) => [(item as ItemEntry).id, item as ItemEntry]),
@@ -1064,16 +1093,25 @@ describe('level and proficiency choices', () => {
       'Size: Medium',
       'Alert',
       'Proficiencies',
+      'Proficiencies',
       'Defense',
       'Weapon Mastery: Longsword, Shortbow, Dagger',
       'Eldritch Mind',
       'Great Weapon Master',
     ]);
-    expect(built.features[2]!.grants).toEqual({ tools: ['Dice Set', 'Lute'] });
-    expect(built.features[6]).toMatchObject({
+    expect(built.features[2]).toMatchObject({
+      source: 'Soldier',
+      grants: { tools: ['Dice Set'], toolChoice: 'background' },
+    });
+    expect(built.features[3]!.grants).toEqual({ tools: ['Lute'] });
+    expect(built.features[5]!.grants).toEqual({
+      masteries: ['longsword', 'shortbow', 'dagger'],
+    });
+    expect(built.features[6]!.optionalFeatureId).toBe('eldritch-mind');
+    expect(built.features[7]).toMatchObject({
       source: 'Fighter 4',
       featId: 'great-weapon-master',
-      notes: 'Heavy.\n+1 STR',
+      notes: 'Heavy.\n+1 Strength',
     });
     expect(built.skillProficiencies).toEqual(
       expect.arrayContaining(['history', 'nature', 'insight']),
@@ -1209,6 +1247,10 @@ describe('level and proficiency choices', () => {
       expertise: ['history'],
       invocations: ['eldritch-mind'],
       metamagic: ['quickened-spell'],
+      classTools: ['lute'],
+      bonusSkills: ['nature'],
+      strike: 'divine-strike',
+      arcana: ['eyebite', ''],
     };
     expect(isCreatorDraft(full)).toBe(true);
     for (const broken of [
@@ -1224,7 +1266,104 @@ describe('level and proficiency choices', () => {
       { masteries: 'dagger' },
       { extraFeat: 3 },
       { fightingStyle: 3 },
+      { classTools: 'lute' },
+      { bonusSkills: [1] },
+      { strike: 3 },
+      { arcana: 'eyebite' },
     ])
       expect(isCreatorDraft({ ...full, ...broken })).toBe(false);
+  });
+
+  it('asks for class tools, a later skill, a strike, and the Mystic Arcanum', () => {
+    const entries = (id: string) =>
+      fighterContext({
+        cls: cls(id),
+        builderClass: data.classes[id],
+        subclass: undefined,
+      });
+    const listed = (id: string, patch: Partial<CreatorDraft>) =>
+      issues(fighter({ classId: id, ...patch }), entries(id));
+    expect(listed('bard', {})).toContain('classTools');
+    expect(listed('bard', { classTools: ['lute', 'drum', 'lyre'] })).not.toContain(
+      'classTools',
+    );
+    const barbarian = { level: 3, masteries: ['club', 'mace'], fightingStyle: '' };
+    expect(listed('barbarian', barbarian)).toContain('features');
+    expect(listed('barbarian', { ...barbarian, bonusSkills: ['nature'] })).not.toContain(
+      'features',
+    );
+    expect(listed('warlock', { level: 11 })).toContain('arcana');
+    expect(listed('warlock', { level: 11, arcana: ['eyebite'] })).not.toContain('arcana');
+  });
+
+  it('puts the class tools, strike, arcanum, and uses on the character', () => {
+    const items = new Map(
+      (generatedItems('items') as ItemEntry[]).map((item) => [item.id, item]),
+    );
+    const bard = buildCharacter(
+      fighter({
+        classId: 'bard',
+        classTools: ['lute', 'drum', 'lyre'],
+        bonusSkills: ['arcana'],
+        strike: 'divine-strike',
+        arcana: ['shield', ''],
+        toolPicks: {},
+        backgroundEquipment: 'A',
+      }),
+      fighterContext({
+        items,
+        cls: cls('bard'),
+        builderClass: data.classes.bard,
+        subclass: undefined,
+        names: { cls: 'Bard', species: 'Human', background: 'Soldier PL' },
+        strikeInfo: new Map([['divine-strike', { name: 'Strike', notes: 'Hit.' }]]),
+        resources: [
+          { key: 'bardic-inspiration', name: 'Inspiration', max: 2, reset: 'long' },
+        ],
+        locale: 'pl',
+        labels: {
+          ...context().labels,
+          arcanum: 'Arcanum',
+          kinds: { setGaming: 'a gaming set' },
+        },
+      }),
+      counter(),
+    );
+    expect(bard.contentLocale).toBe('pl');
+    expect(bard.skillProficiencies).toContain('arcana');
+    expect(bard.resources).toMatchObject([
+      { key: 'bardic-inspiration', max: 2, used: 0, id: expect.stringMatching(/^id/) },
+    ]);
+    expect(bard.features).toContainEqual(
+      expect.objectContaining({
+        source: 'Bard',
+        grants: { tools: ['Lute', 'Drum', 'Lyre'], toolChoice: 'class' },
+      }),
+    );
+    expect(bard.features).toContainEqual(
+      expect.objectContaining({ name: 'Strike', notes: 'Hit.' }),
+    );
+    expect(bard.spells).toContainEqual(
+      expect.objectContaining({ spellId: 'shield', source: 'Arcanum', extra: true }),
+    );
+    const names = bard.inventory.map((item) => item.name);
+    expect(names).toContain('a gaming set');
+    const monk = buildCharacter(
+      fighter({ classId: 'monk', classTools: ['lute'] }),
+      fighterContext({ items, cls: cls('monk'), builderClass: data.classes.monk }),
+      counter(),
+    );
+    expect(monk.inventory.map((item) => item.name)).toContain('Lute');
+  });
+
+  it('keeps the faster walk of a lineage', () => {
+    const elf = buildCharacter(
+      wizardDraft({ lineage: 'Wood Elf' }),
+      context(),
+      counter(),
+    );
+    expect(elf.features).toContainEqual(
+      expect.objectContaining({ grants: expect.objectContaining({ walkSpeed: 35 }) }),
+    );
   });
 });

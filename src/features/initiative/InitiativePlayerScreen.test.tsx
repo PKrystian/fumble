@@ -147,6 +147,17 @@ describe('InitiativePlayerScreen', () => {
     expect(screen.queryByText(/^Now:/)).toBeNull();
     expect(screen.getByText('Up next: Mira')).toBeInTheDocument();
 
+    act(() =>
+      store(
+        'a',
+        1,
+        combatants.map((row) =>
+          row.name === 'Goblin Boss' ? { ...row, hpCurrent: 0 } : row,
+        ),
+      ),
+    );
+    expect(screen.getByText('Up next: Tor')).toBeInTheDocument();
+
     act(() => store('a', 2, [combatants[0]!]));
     expect(screen.getByText('Now: Mira')).toBeInTheDocument();
     expect(screen.queryByText(/^Up next:/)).toBeNull();

@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react';
+import { useMinWidth } from '@/features/ui/viewport';
 
 export const PANEL_TITLE_KEYS: Record<string, string> = {
   abilities: 'character.sheet.panels.abilityScores',
@@ -15,21 +15,6 @@ export const PANEL_TITLE_KEYS: Record<string, string> = {
   sessionLog: 'character.sheet.panels.sessionLog',
 };
 
-const WIDE_QUERY = '(min-width: 1024px)';
-
-function subscribe(callback: () => void) {
-  if (typeof window === 'undefined' || !window.matchMedia) return () => {};
-  const query = window.matchMedia(WIDE_QUERY);
-  query.addEventListener('change', callback);
-  return () => query.removeEventListener('change', callback);
-}
-
-function wideSnapshot() {
-  return typeof window === 'undefined' || !window.matchMedia
-    ? true
-    : window.matchMedia(WIDE_QUERY).matches;
-}
-
 export function useWideLayout(): boolean {
-  return useSyncExternalStore(subscribe, wideSnapshot, () => true);
+  return useMinWidth(1280);
 }

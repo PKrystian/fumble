@@ -22,7 +22,7 @@ export function PlayerScreenControls() {
   return (
     <section className={panelClass('space-y-3 p-4')} aria-labelledby={`${id}-title`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="section-title" id={`${id}-title`}>
+        <h2 className="panel-title" id={`${id}-title`}>
           {t('initiative.screen.title')}
         </h2>
         <Link
@@ -35,7 +35,7 @@ export function PlayerScreenControls() {
         </Link>
       </div>
       <p className="text-sm text-ink-300">{t('initiative.screen.hint')}</p>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))]">
         <div className="flex min-w-0 flex-col gap-1 text-sm">
           <label htmlFor={`${id}-players`} className="field-label">
             {t('initiative.screen.playerHealth')}

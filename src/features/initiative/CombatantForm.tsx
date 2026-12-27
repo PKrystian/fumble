@@ -2,10 +2,12 @@ import { useId, useRef, useState } from 'react';
 import { Dices } from 'lucide-react';
 import { Button, IconButton, Select, TextInput } from '@/features/ui/primitives';
 import { inputClass } from '@/features/ui/styles';
+import { NumberField } from '@/features/character/fields';
 import { useT } from '@/i18n/useT';
 import {
   INITIATIVE_BONUS_LIMIT,
   INITIATIVE_MODES,
+  MAX_COPIES,
   USE_LIMIT,
   type InitiativeMode,
   type NewCombatant,
@@ -54,7 +56,7 @@ interface Props {
   initial?: NewCombatant;
   mode?: 'manual' | 'edit' | 'preview';
   disabled?: boolean;
-  onSubmit: (row: NewCombatant) => boolean;
+  onSubmit: (row: NewCombatant, count: number) => boolean;
   onCancel?: () => void;
 }
 
@@ -66,6 +68,7 @@ export function CombatantForm({
   onCancel,
 }: Props) {
   const { t } = useT();
+  const lair = Boolean(initial.lair);
   const id = useId();
   const nameRef = useRef<HTMLInputElement>(null);
   const [name, setName] = useState(initial.name);
@@ -78,6 +81,7 @@ export function CombatantForm({
   const [conditions, setConditions] = useState(initial.conditions);
   const [isPlayer, setIsPlayer] = useState(initial.isPlayer);
   const [attempted, setAttempted] = useState(false);
+  const [quantity, setQuantity] = useState(1);
   const [rolled, setRolled] = useState<InitiativeRoll | null>(null);
   const [bonusText, setBonusText] = useState(statText(initial.initiativeBonus ?? null));
   const [rollMode, setRollMode] = useState<InitiativeMode>(
@@ -149,26 +153,30 @@ export function CombatantForm({
           return;
         }
         if (
-          onSubmit({
-            name: name.trim(),
-            initiative,
-            hpCurrent,
-            hpMax,
-            ac,
-            conditions,
-            isPlayer,
-            initiativeBonus: bonus,
-            initiativeMode: rollMode,
-            ...(mode === 'preview'
-              ? {
-                  saves: initial.saves,
-                  conditionIds: initial.conditionIds,
-                  characterId: initial.characterId,
-                }
-              : {}),
-            legendary: counter(uses.legendary, initial.legendary),
-            resistance: counter(uses.resistance, initial.resistance),
-          }) &&
+          onSubmit(
+            {
+              name: name.trim(),
+              initiative,
+              hpCurrent,
+              hpMax,
+              ac,
+              conditions,
+              isPlayer,
+              initiativeBonus: bonus,
+              initiativeMode: rollMode,
+              ...(mode === 'preview'
+                ? {
+                    saves: initial.saves,
+                    conditionIds: initial.conditionIds,
+                    characterId: initial.characterId,
+                    monsterId: initial.monsterId,
+                  }
+                : {}),
+              legendary: counter(uses.legendary, initial.legendary),
+              resistance: counter(uses.resistance, initial.resistance),
+            },
+            quantity,
+          ) &&
           mode === 'manual'
         ) {
           setName('');
@@ -180,6 +188,7 @@ export function CombatantForm({
           setUsesText({ legendary: '', resistance: '' });
           setAttempted(false);
           setRolled(null);
+          setQuantity(1);
           nameRef.current?.focus();
         }
       }}
@@ -206,7 +215,7 @@ export function CombatantForm({
           </span>
         )}
       </div>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 grid-cols-1 sm:grid-cols-3">
         <div className="min-w-0 space-y-1">
           <label className="field-label block" htmlFor={id + '-initiative'}>
             {t('initiative.score')}
@@ -241,7 +250,7 @@ export function CombatantForm({
                 setAutoScore(null);
               }}
             >
-              <Dices size={18} aria-hidden="true" />
+              <Dices size={16} aria-hidden="true" />
             </IconButton>
           </div>
           {initiativeInvalid && (
@@ -271,7 +280,7 @@ export function CombatantForm({
           )}
         </div>
         <label className="block min-w-0 space-y-1">
-          <span className="field-label">{t('initiative.rollMode')}</span>
+          <span className="field-label block">{t('initiative.rollMode')}</span>
           <Select
             value={rollMode}
             disabled={disabled}
@@ -300,77 +309,83 @@ export function CombatantForm({
           {rolled ? rollText(rolled, t) : t('initiative.fixedScore')}
         </p>
       )}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {fields.map(({ key, label }) => {
-          const invalid = attempted && value(key) === undefined;
-          const inputId = id + '-' + key;
-          return (
-            <div key={key} className="min-w-0 space-y-1">
-              <label className="field-label block" htmlFor={inputId}>
-                {t(label)}
-              </label>
-              <TextInput
-                id={inputId}
-                type="text"
-                inputMode="numeric"
-                value={stats[key]}
-                onChange={(event) => setStats({ ...stats, [key]: event.target.value })}
-                placeholder={t('initiative.unknown')}
-                disabled={disabled}
-                aria-invalid={invalid || undefined}
-                aria-describedby={invalid ? inputId + '-error' : undefined}
-              />
-              {invalid && (
-                <p id={inputId + '-error'} className="text-sm text-red-300">
-                  {t('initiative.invalidStat')}
-                </p>
-              )}
-            </div>
-          );
-        })}
-      </div>
-      <div className="grid grid-cols-2 gap-3">
-        {useFields.map(({ key, label }) => {
-          const invalid = attempted && uses[key] === undefined;
-          const inputId = id + '-' + key;
-          return (
-            <div key={key} className="min-w-0 space-y-1">
-              <label className="field-label block" htmlFor={inputId}>
-                {t(label)}
-              </label>
-              <TextInput
-                id={inputId}
-                type="text"
-                inputMode="numeric"
-                value={usesText[key]}
-                onChange={(event) =>
-                  setUsesText({ ...usesText, [key]: event.target.value })
-                }
-                placeholder={t('initiative.none')}
-                disabled={disabled}
-                aria-invalid={invalid || undefined}
-                aria-describedby={invalid ? inputId + '-error' : undefined}
-              />
-              {invalid && (
-                <p id={inputId + '-error'} className="text-sm text-red-300">
-                  {t('initiative.invalidUses', { limit: USE_LIMIT })}
-                </p>
-              )}
-            </div>
-          );
-        })}
-      </div>
-      <label className="block space-y-1">
-        <span className="field-label">{t('initiative.role')}</span>
-        <Select
-          value={isPlayer ? 'party' : 'dm'}
-          onChange={(event) => setIsPlayer(event.target.value === 'party')}
-          disabled={disabled}
-        >
-          <option value="dm">{t('initiative.npc')}</option>
-          <option value="party">{t('initiative.pc')}</option>
-        </Select>
-      </label>
+      {!lair && (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {fields.map(({ key, label }) => {
+            const invalid = attempted && value(key) === undefined;
+            const inputId = id + '-' + key;
+            return (
+              <div key={key} className="min-w-0 space-y-1">
+                <label className="field-label block" htmlFor={inputId}>
+                  {t(label)}
+                </label>
+                <TextInput
+                  id={inputId}
+                  type="text"
+                  inputMode="numeric"
+                  value={stats[key]}
+                  onChange={(event) => setStats({ ...stats, [key]: event.target.value })}
+                  placeholder={t('initiative.unknown')}
+                  disabled={disabled}
+                  aria-invalid={invalid || undefined}
+                  aria-describedby={invalid ? inputId + '-error' : undefined}
+                />
+                {invalid && (
+                  <p id={inputId + '-error'} className="text-sm text-red-300">
+                    {t('initiative.invalidStat')}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+      {!lair && (
+        <div className="grid grid-cols-2 gap-3">
+          {useFields.map(({ key, label }) => {
+            const invalid = attempted && uses[key] === undefined;
+            const inputId = id + '-' + key;
+            return (
+              <div key={key} className="min-w-0 space-y-1">
+                <label className="field-label block" htmlFor={inputId}>
+                  {t(label)}
+                </label>
+                <TextInput
+                  id={inputId}
+                  type="text"
+                  inputMode="numeric"
+                  value={usesText[key]}
+                  onChange={(event) =>
+                    setUsesText({ ...usesText, [key]: event.target.value })
+                  }
+                  placeholder={t('initiative.none')}
+                  disabled={disabled}
+                  aria-invalid={invalid || undefined}
+                  aria-describedby={invalid ? inputId + '-error' : undefined}
+                />
+                {invalid && (
+                  <p id={inputId + '-error'} className="text-sm text-red-300">
+                    {t('initiative.invalidUses', { limit: USE_LIMIT })}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+      {!lair && (
+        <label className="block space-y-1">
+          <span className="field-label">{t('initiative.role')}</span>
+          <Select
+            value={isPlayer ? 'party' : 'dm'}
+            onChange={(event) => setIsPlayer(event.target.value === 'party')}
+            disabled={disabled}
+          >
+            <option value="dm">{t('initiative.npc')}</option>
+            <option value="party">{t('initiative.pc')}</option>
+          </Select>
+        </label>
+      )}
       {mode !== 'manual' && (
         <label className="block space-y-1">
           <span className="field-label">{t('initiative.notes')}</span>
@@ -383,11 +398,21 @@ export function CombatantForm({
           />
         </label>
       )}
-      <div className="flex flex-wrap gap-2">
+      {mode !== 'edit' && !initial.characterId && (
+        <NumberField
+          label={t('initiative.quantity')}
+          value={quantity}
+          min={1}
+          max={MAX_COPIES}
+          className="max-w-32"
+          onChange={setQuantity}
+        />
+      )}
+      <div className={`flex flex-wrap gap-2 ${onCancel ? 'justify-end' : ''}`}>
+        {onCancel && <Button onClick={onCancel}>{t('common.cancel')}</Button>}
         <Button type="submit" variant="primary" disabled={disabled}>
           {t(mode === 'edit' ? 'common.save' : 'initiative.add')}
         </Button>
-        {onCancel && <Button onClick={onCancel}>{t('common.cancel')}</Button>}
       </div>
     </form>
   );

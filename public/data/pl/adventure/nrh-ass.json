@@ -2,7 +2,7 @@
   "data": {
     "0:000": {
       "type": "section",
-      "name": "Przywracanie harmonii: niepewna sytuacja",
+      "name": "Przywracanie harmonii: lepka sytuacja",
       "page": 2,
       "entries": [
         "Witamy w Restoring Harmony, serii przygodowej Dungeons & Dragons powstałej we współpracy ze smacznym i kolorowym światem NERDS.",
@@ -42,7 +42,7 @@
             "Możesz także dostosować historię tak, aby miała bardziej życzliwy charakter, pozwalając na automatyczne sukcesy w rzutach, pozwalając potworom natychmiastowo stać się przyjaciółmi lub dając graczowi przewagę we wszystkich rzutach.",
             {
               "type": "entries",
-              "name": "TPK: Całkowite zniszczenie drużyny",
+              "name": "TPK: Śmierć Całej Drużyny",
               "page": 3,
               "entries": [
                 "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
@@ -98,10 +98,10 @@
               ],
               "id": "007"
             },
-            "Dwóch {@creature goon|NRH-ASS|zbiry} zacznij dumnie podchodzić do Orange, gotowy do walki. Zostały wysłane przez pana Graystone'a, aby schwytać lub zabić Orange. Emo Beholder widział, jak pan Honeycutt rekrutuje wszystkich bohaterów Harmonii do poszukiwania Klejnotów Mocy i chcą położyć kres szansom Honeycutta na pokrzyżowanie ich głównego planu.",
-            "Orange może spróbować zastraszyć tych dwóch twardzieli, ale będzie to trudne, ponieważ są dość zdeterminowani, aby wykonać swoje ponure zadanie. Aby ich zastraszyć, Orange musi wykonać udany test Charyzmy ({@skill Intimidation}) {@dc 15} zakończone sukcesem test Siły ({@skill Athletics}) {@dc 15}, aby pokazać, jak potężni są. Jeśli oba testy się powiodą, zbiry uciekną, zostawiając miecze.",
+            "Dwóch {@creature goon|NRH-ASS|zbiry} zacznij dumnie podchodzić do Orange, gotowy do walki. Zostały wysłane przez pana Graystone'a, aby schwytać lub zabić Orange. Emo Obserwator widział, jak pan Honeycutt rekrutuje wszystkich bohaterów Harmonii do poszukiwania Klejnotów Mocy i chcą położyć kres szansom Honeycutta na pokrzyżowanie ich głównego planu.",
+            "Orange może spróbować zastraszyć tych dwóch twardzieli, ale będzie to trudne, ponieważ są dość zdeterminowani, aby wykonać swoje ponure zadanie. Aby ich zastraszyć, Orange musi wykonać udany test Charyzmy ({@skill Intimidation}) {@dc 15} z udanym testem Siły ({@skill Athletics}) {@dc 15}, aby pokazać, jak potężni są. Jeśli oba testy się powiodą, zbiry uciekną, zostawiając miecze.",
             "Jeśli Orange weźmie zbirów żywcem, nie będą rozmawiać ani ujawniać, kto ich wysłał, chyba że Orange wykona udany test Charyzmy ({@skill Intimidation}) {@dc 15}. Jeśli Orange nakłoni ich do rozmowy, wyjaśniają, że zostali wynajęci do zabicia Orange przez wielkiego, cienistego mężczyznę, który miał na sobie szary płaszcz i mówił lodowatym szeptem.",
-            "Jeśli Orange wpadnie w kłopoty podczas walki ze zbirami, miej wojownika z Towarzystwa Strażników Wiedzy (a {@creature guard}), który jestym uczniem Orange, wyważa drzwi i przychodzi na ratunek.",
+            "Jeśli Orange wpadnie w kłopoty podczas walki ze zbirami, miej wojownika z Towarzystwa Strażników Wiedzy (a {@creature guard}), który jestem uczniem Orange, wyważa drzwi i przychodzi na ratunek.",
             "Jeśli Orange zostanie znokautowany przez spadek do 0 punktów wytrzymałości, obudzą się i zastaną nad nimi pana Honeycutta.",
             {
               "type": "entries",
@@ -116,7 +116,7 @@
                   "page": 4,
                   "entries": [
                     "Po wielu badaniach pan Honeycutt twierdzi, że w końcu ustalił, gdzie znajduje się Brzoskwiniowy Klejnot: jest ukryty w zrujnowanym mauzoleum słynącym z aktywności potworów. Potrzebuje wojownika takiego jak Orange, który wejdzie do mauzoleum, zwróci klejnot Towarzystwu Lorekeeperów i pomoże mu rozwiązać zagadkę przerw w dostawie kolorów.",
-                    "Jeśli Orange zgodzi się pomóc, pan Honeycutt oferuje nagrodę w wysokości 20 sz za zwrot klejnotu. Daje także Orange {@item necklace of fireballs} z pozostawieniem jednego koralika. Oddając przedmiot firmie Orange, pan Honeycutt mówi: \"Mam nadzieję, że nigdy nie będziesz musiał z tego korzystać\"."
+                    "Jeśli Orange zgodzi się pomóc, pan Honeycutt oferuje nagrodę w wysokości 20 sz za zwrot klejnotu. Daje także Orange {@item necklace of fireballs} z pozostawieniem jednego koralika. Wręczając przedmiot Orange, pan Honeycutt mówi: \"Mam nadzieję, że nigdy nie będziesz musiała tego użyć\"."
                   ],
                   "id": "009"
                 }
@@ -323,7 +323,7 @@
                       ]
                     }
                   ],
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "hrefThumbnail": {
                     "type": "internal",
                     "path": "adventure/NRH-ASS/thumbnail/006.webp"
@@ -622,7 +622,7 @@
         "Możesz także dostosować historię tak, aby miała bardziej życzliwy charakter, pozwalając na automatyczne sukcesy w rzutach, pozwalając potworom natychmiastowo stać się przyjaciółmi lub dając graczowi przewagę we wszystkich rzutach.",
         {
           "type": "entries",
-          "name": "TPK: Całkowite zniszczenie drużyny",
+          "name": "TPK: Śmierć Całej Drużyny",
           "page": 3,
           "entries": [
             "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
@@ -635,7 +635,7 @@
     },
     "0:003": {
       "type": "entries",
-      "name": "TPK: Całkowite zniszczenie drużyny",
+      "name": "TPK: Śmierć Całej Drużyny",
       "page": 3,
       "entries": [
         "W grze solo zawsze istnieje ryzyko, że postać zginie. W przypadku pojedynczego poszukiwacza przygód śmierć ta oznacza koniec gry; co nie jest optymalne na popołudnie pełne zabawy! Jednym ze sposobów uniknięcia śmierci jest umożliwienie poszukiwaczowi przygód łatwego leczenia. Jeśli nie są leczone, poproś postać o znalezienie dziwnego {@item potion of healing} leżąc w zakurzonej skrzyni lub poproś, aby podczas podróży odkryli specjalną roślinę leczniczą, która po zjedzeniu przywraca im pełną wytrzymałość.",
@@ -688,10 +688,10 @@
           ],
           "id": "007"
         },
-        "Dwóch {@creature goon|NRH-ASS|zbiry} zacznij dumnie podchodzić do Orange, gotowy do walki. Zostały wysłane przez pana Graystone'a, aby schwytać lub zabić Orange. Emo Beholder widział, jak pan Honeycutt rekrutuje wszystkich bohaterów Harmonii do poszukiwania Klejnotów Mocy i chcą położyć kres szansom Honeycutta na pokrzyżowanie ich głównego planu.",
-        "Orange może spróbować zastraszyć tych dwóch twardzieli, ale będzie to trudne, ponieważ są dość zdeterminowani, aby wykonać swoje ponure zadanie. Aby ich zastraszyć, Orange musi wykonać udany test Charyzmy ({@skill Intimidation}) {@dc 15} zakończone sukcesem test Siły ({@skill Athletics}) {@dc 15}, aby pokazać, jak potężni są. Jeśli oba testy się powiodą, zbiry uciekną, zostawiając miecze.",
+        "Dwóch {@creature goon|NRH-ASS|zbiry} zacznij dumnie podchodzić do Orange, gotowy do walki. Zostały wysłane przez pana Graystone'a, aby schwytać lub zabić Orange. Emo Obserwator widział, jak pan Honeycutt rekrutuje wszystkich bohaterów Harmonii do poszukiwania Klejnotów Mocy i chcą położyć kres szansom Honeycutta na pokrzyżowanie ich głównego planu.",
+        "Orange może spróbować zastraszyć tych dwóch twardzieli, ale będzie to trudne, ponieważ są dość zdeterminowani, aby wykonać swoje ponure zadanie. Aby ich zastraszyć, Orange musi wykonać udany test Charyzmy ({@skill Intimidation}) {@dc 15} z udanym testem Siły ({@skill Athletics}) {@dc 15}, aby pokazać, jak potężni są. Jeśli oba testy się powiodą, zbiry uciekną, zostawiając miecze.",
         "Jeśli Orange weźmie zbirów żywcem, nie będą rozmawiać ani ujawniać, kto ich wysłał, chyba że Orange wykona udany test Charyzmy ({@skill Intimidation}) {@dc 15}. Jeśli Orange nakłoni ich do rozmowy, wyjaśniają, że zostali wynajęci do zabicia Orange przez wielkiego, cienistego mężczyznę, który miał na sobie szary płaszcz i mówił lodowatym szeptem.",
-        "Jeśli Orange wpadnie w kłopoty podczas walki ze zbirami, miej wojownika z Towarzystwa Strażników Wiedzy (a {@creature guard}), który jestym uczniem Orange, wyważa drzwi i przychodzi na ratunek.",
+        "Jeśli Orange wpadnie w kłopoty podczas walki ze zbirami, miej wojownika z Towarzystwa Strażników Wiedzy (a {@creature guard}), który jestem uczniem Orange, wyważa drzwi i przychodzi na ratunek.",
         "Jeśli Orange zostanie znokautowany przez spadek do 0 punktów wytrzymałości, obudzą się i zastaną nad nimi pana Honeycutta.",
         {
           "type": "entries",
@@ -706,7 +706,7 @@
               "page": 4,
               "entries": [
                 "Po wielu badaniach pan Honeycutt twierdzi, że w końcu ustalił, gdzie znajduje się Brzoskwiniowy Klejnot: jest ukryty w zrujnowanym mauzoleum słynącym z aktywności potworów. Potrzebuje wojownika takiego jak Orange, który wejdzie do mauzoleum, zwróci klejnot Towarzystwu Lorekeeperów i pomoże mu rozwiązać zagadkę przerw w dostawie kolorów.",
-                "Jeśli Orange zgodzi się pomóc, pan Honeycutt oferuje nagrodę w wysokości 20 sz za zwrot klejnotu. Daje także Orange {@item necklace of fireballs} z pozostawieniem jednego koralika. Oddając przedmiot firmie Orange, pan Honeycutt mówi: \"Mam nadzieję, że nigdy nie będziesz musiał z tego korzystać\"."
+                "Jeśli Orange zgodzi się pomóc, pan Honeycutt oferuje nagrodę w wysokości 20 sz za zwrot klejnotu. Daje także Orange {@item necklace of fireballs} z pozostawieniem jednego koralika. Wręczając przedmiot Orange, pan Honeycutt mówi: \"Mam nadzieję, że nigdy nie będziesz musiała tego użyć\"."
               ],
               "id": "009"
             }
@@ -729,7 +729,7 @@
           "page": 4,
           "entries": [
             "Po wielu badaniach pan Honeycutt twierdzi, że w końcu ustalił, gdzie znajduje się Brzoskwiniowy Klejnot: jest ukryty w zrujnowanym mauzoleum słynącym z aktywności potworów. Potrzebuje wojownika takiego jak Orange, który wejdzie do mauzoleum, zwróci klejnot Towarzystwu Lorekeeperów i pomoże mu rozwiązać zagadkę przerw w dostawie kolorów.",
-            "Jeśli Orange zgodzi się pomóc, pan Honeycutt oferuje nagrodę w wysokości 20 sz za zwrot klejnotu. Daje także Orange {@item necklace of fireballs} z pozostawieniem jednego koralika. Oddając przedmiot firmie Orange, pan Honeycutt mówi: \"Mam nadzieję, że nigdy nie będziesz musiał z tego korzystać\"."
+            "Jeśli Orange zgodzi się pomóc, pan Honeycutt oferuje nagrodę w wysokości 20 sz za zwrot klejnotu. Daje także Orange {@item necklace of fireballs} z pozostawieniem jednego koralika. Wręczając przedmiot Orange, pan Honeycutt mówi: \"Mam nadzieję, że nigdy nie będziesz musiała tego użyć\"."
           ],
           "id": "009"
         }
@@ -742,7 +742,7 @@
       "page": 4,
       "entries": [
         "Po wielu badaniach pan Honeycutt twierdzi, że w końcu ustalił, gdzie znajduje się Brzoskwiniowy Klejnot: jest ukryty w zrujnowanym mauzoleum słynącym z aktywności potworów. Potrzebuje wojownika takiego jak Orange, który wejdzie do mauzoleum, zwróci klejnot Towarzystwu Lorekeeperów i pomoże mu rozwiązać zagadkę przerw w dostawie kolorów.",
-        "Jeśli Orange zgodzi się pomóc, pan Honeycutt oferuje nagrodę w wysokości 20 sz za zwrot klejnotu. Daje także Orange {@item necklace of fireballs} z pozostawieniem jednego koralika. Oddając przedmiot firmie Orange, pan Honeycutt mówi: \"Mam nadzieję, że nigdy nie będziesz musiał z tego korzystać\"."
+        "Jeśli Orange zgodzi się pomóc, pan Honeycutt oferuje nagrodę w wysokości 20 sz za zwrot klejnotu. Daje także Orange {@item necklace of fireballs} z pozostawieniem jednego koralika. Wręczając przedmiot Orange, pan Honeycutt mówi: \"Mam nadzieję, że nigdy nie będziesz musiała tego użyć\"."
       ],
       "id": "009"
     },
@@ -943,7 +943,7 @@
                   ]
                 }
               ],
-              "imageType": "mapa",
+              "imageType": "map",
               "hrefThumbnail": {
                 "type": "internal",
                 "path": "adventure/NRH-ASS/thumbnail/006.webp"
@@ -1361,7 +1361,7 @@
               ]
             }
           ],
-          "imageType": "mapa",
+          "imageType": "map",
           "hrefThumbnail": {
             "type": "internal",
             "path": "adventure/NRH-ASS/thumbnail/006.webp"
@@ -1946,7 +1946,7 @@
                         },
                         {
                           "type": "item",
-                          "name": "Dodatkowy rozwój",
+                          "name": "Dodatkowe Opracowanie",
                           "entries": [
                             "Billa Benhama"
                           ]
@@ -2127,7 +2127,7 @@
                     },
                     {
                       "type": "item",
-                      "name": "Dodatkowy rozwój",
+                      "name": "Dodatkowe Opracowanie",
                       "entries": [
                         "Billa Benhama"
                       ]

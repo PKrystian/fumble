@@ -2,7 +2,7 @@
   "data": {
     "0:000": {
       "type": "section",
-      "name": "Poluj na Tesalhydrę",
+      "name": "Polowanie na thessalhydrę",
       "page": 1,
       "id": "000",
       "entries": [
@@ -91,8 +91,8 @@
           "page": 8,
           "id": "006",
           "entries": [
-            "Niech jedna postać (wybór grupy) wykona {@dc 12} test umiejętności - Inteligencja ({@skill Nature}) jeśli szukają jaskiń troglodytów, Mądrość ({@skill Survival}), jeśli szukają śladów tesalhydry lub innej umiejętności pasującej do ich działań.",
-            "Jeśli kontrola się powiedzie, dotarli do jaskiń troglodytów. Użyj mapy, aby opisać, co widzą bohaterowie. Pozwól im wybrać, w jakiej kolejności będą zwiedzać jaskinie. Kiedy dotrą do ponumerowanego obszaru, zobacz opis tego obszaru na mapie poniżej.",
+            "Niech jedna postać (wybór grupy) wykona {@dc 12} test cechy - Inteligencja ({@skill Nature}) jeśli szukają jaskiń troglodytów, Mądrość ({@skill Survival}), jeśli szukają śladów tesalhydry lub innej umiejętności pasującej do ich działań.",
+            "Jeśli test się powiedzie, dotarli do jaskiń troglodytów. Użyj mapy, aby opisać, co widzą bohaterowie. Pozwól im wybrać, w jakiej kolejności będą zwiedzać jaskinie. Kiedy dotrą do ponumerowanego obszaru, zobacz opis tego obszaru na mapie poniżej.",
             "Jeśli test umiejętności się nie powiedzie, nadal przybywają do jaskiń, ale niestety robią to w tym samym czasie, co powracająca grupa myśliwska złożona z 8 osób {@creature Troglodyte||troglodyci}. Muszą pokonać grupę myśliwską, zanim będą mogli wejść do jaskiń.",
             {
               "type": "image",
@@ -1983,7 +1983,7 @@
                   ]
                 }
               ],
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 79,
@@ -2012,7 +2012,7 @@
                       "page": 9,
                       "id": "009",
                       "entries": [
-                        "Sukces w teście Inteligencji ({@skill Investigation}) {@dc 15} lub Mądrość ({@skill Survival}) kontrola wykazała, że wejście do jaskini odwiedziło ostatnio około 25 troglodytów, tesalhydra i sowodźwiedź."
+                        "Sukces w teście Inteligencji ({@skill Investigation}) {@dc 15} lub test Mądrości ({@skill Survival}) wykazał, że wejście do jaskini odwiedziło ostatnio około 25 troglodytów, tesalhydra i sowoniedźwiedź."
                       ]
                     },
                     {
@@ -2026,11 +2026,11 @@
                     },
                     {
                       "type": "entries",
-                      "name": "Obszar 3: Uwięziona Sala",
+                      "name": "Obszar 3: Sala z Pułapką",
                       "page": 9,
                       "id": "00b",
                       "entries": [
-                        "Jaskinia jest pusta, ale korytarz prowadzący do obszaru 4 jest uwięziony, co wymaga powodzenia {@dc 10} test umiejętności wykrywania, używając Inteligencji ({@skill Investigation}) lub rozbroić, używając Zręczności. Jeśli zostanie uruchomiony, dach się zawali. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
+                        "Jaskinia jest pusta, ale korytarz prowadzący do obszaru 4 jest uwięziony, co wymaga powodzenia {@dc 10} test cechy wykrywania, używając Inteligencji ({@skill Investigation}) lub rozbroić, używając Zręczności. Jeśli zostanie uruchomiony, dach się zawali. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
                       ]
                     },
                     {
@@ -2039,7 +2039,7 @@
                       "page": 9,
                       "id": "00c",
                       "entries": [
-                        "To tutaj troglodyci trzymają swoje kilka cennych przedmiotów. W monetach i klejnotach jest 200 sz, a także dzieła sztuki i inne kosztowności o wartości 200 sz więcej. Sekretne drzwi łączące się ze obszarem 6 wymagają powodzenia {@dc 15} test umiejętności wykrywania, używając Inteligencji ({@skill Investigation}) lub otwórz, używając Zręczności."
+                        "To tutaj troglodyci trzymają swoje kilka cennych przedmiotów. W monetach i klejnotach jest 200 sz, a także dzieła sztuki i inne kosztowności o wartości 200 sz więcej. Sekretne drzwi łączące się ze obszarem 6 wymagają powodzenia {@dc 15} test cechy wykrywania, używając Inteligencji ({@skill Investigation}) lub otwórz, używając Zręczności."
                       ]
                     },
                     {
@@ -2066,7 +2066,7 @@
                       "page": 10,
                       "id": "00f",
                       "entries": [
-                        "Ten pokój jest jak obszar 4, ale wszystko jest zepsute i bezwartościowe. Jeden wazon jest uwięziony, co wymaga powodzenia w teście Inteligencji ({@skill Investigation}) {@dc 10}, czy zostało wykryte i zakończyło się sukcesem test Zręczności {@dc 10} w celu rozbrojenia. Jeśli zostanie aktywowany, korytarz prowadzący do obszaru 5 zawali się. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
+                        "Ten pokój jest jak obszar 4, ale wszystko jest zepsute i bezwartościowe. Jeden wazon jest uwięziony, co wymaga powodzenia w teście Inteligencji ({@skill Investigation}) {@dc 10}, czy zostało wykryte i przy udanym teście Zręczności {@dc 10} w celu rozbrojenia. Jeśli zostanie aktywowany, korytarz prowadzący do obszaru 5 zawali się. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
                       ]
                     },
                     {
@@ -2250,11 +2250,11 @@
                     },
                     {
                       "type": "entries",
-                      "name": "Pułapka",
+                      "name": "Dół z Pułapką",
                       "page": 12,
                       "id": "01b",
                       "entries": [
-                        "W korytarzu na całej długości znajduje się pułapka. Postacie muszą wykonać udany test Inteligencji ({@skill Investigation}) {@dc 12} wykrywanie pułapki i kończy się sukcesem test Zręczności {@dc 12} pozwalający bezpiecznie przejść obok niego. Ci, którym nie powiedzie się test Zręczności, wpadają i biorą {@dice 1d6} obrażenia obuchowe. Wyjście z dołu jest łatwe."
+                        "W korytarzu na całej długości znajduje się pułapka. Postacie muszą wykonać udany test Inteligencji ({@skill Investigation}) {@dc 12} wykrywanie pułapki i zda test Zręczności {@dc 12} pozwalający bezpiecznie przejść obok niego. Ci, którym nie powiedzie się test Zręczności, wpadają i biorą {@dice 1d6} obrażenia obuchowe. Wyjście z dołu jest łatwe."
                       ]
                     },
                     {
@@ -2404,7 +2404,7 @@
           "entries": [
             "\"Do góry nogami\" to rodzaj alternatywnego wymiaru - echo Planu Materialnego (na którym wszyscy żyjemy). Oznacza to, że pod pewnymi względami jest on bardzo podobny do naszego świata, ale pod innymi jest zupełnie inny.",
             "Upside Down to zimne i ciemne miejsce. Tam zawsze jest noc i powietrze jest zawsze zimne (jak tuż przed burzą śnieżną). W Upside Down nigdy nie poczujesz ciepła. Ponadto postacie nie otrzymują naturalnego leczenia podczas przebywania w pozycji do góry nogami: niezależnie od tego, jak długo odpoczywasz, nie odzyskujesz żadnych punktów wytrzymałości i nie możesz wydawać Kości wytrzymałości. Magiczne uzdrawianie nadal działa.",
-            "W miejscach, gdzie nasz świat i Upside Down stykają się ze sobą, Upside Down wygląda jak nasz świat - te same budynki, drzewa i inne konstrukcje - ale zawsze są zepsute i zniszczone. To są miejsca, w których możesz przemieszczać się pomiędzy samolotami, jeśli wiesz jak.",
+            "W miejscach, gdzie nasz świat i Upside Down stykają się ze sobą, Upside Down wygląda jak nasz świat - te same budynki, drzewa i inne konstrukcje - ale zawsze są zepsute i zniszczone. To są miejsca, w których możesz przemieszczać się pomiędzy planami, jeśli wiesz jak.",
             "W miejscach, gdzie światy się nie stykają, Upside Down wygląda jak nawiedzony las.",
             {
               "type": "image",
@@ -2473,7 +2473,7 @@
             },
             {
               "type": "entries",
-              "name": "Demogorgona",
+              "name": "Demogorgon",
               "page": 20,
               "id": "02d",
               "entries": [
@@ -2497,7 +2497,7 @@
               "page": 20,
               "id": "02e",
               "entries": [
-                "Gdy bohaterowie zdobędą wystarczającą ilość krwi Demogorgona, mogą zanieść ją do jaskini z kwiatami. Jeśli poleją krwią jeden z kwiatów, ten gwałtownie pęknie (każdy, kto stanie obok kwiatu, musi odnieść {@dc 12} Uratuj zręczność lub zostań powalony {@condition prone}), tworząc bramę krzyżową. Przejście przez nie prowadzi do obszaru 1 legowiska tesalhydry."
+                "Gdy bohaterowie zdobędą wystarczającą ilość krwi Demogorgona, mogą zanieść ją do jaskini z kwiatami. Jeśli poleją krwią jeden z kwiatów, ten gwałtownie pęknie (każdy, kto stanie obok kwiatu, musi odnieść {@dc 12} Uratuj zręczność lub zostań {@condition prone||powalony}), tworząc bramę krzyżową. Przejście przez nie prowadzi do obszaru 1 legowiska tesalhydry."
               ]
             }
           ]
@@ -3889,7 +3889,7 @@
                   ]
                 }
               ],
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 88,
@@ -4009,11 +4009,11 @@
         },
         {
           "type": "section",
-          "name": "Wnioski",
+          "name": "Zakończenie",
           "page": 24,
           "id": "039",
           "entries": [
-            "Jeśli bohaterowie zabiją tesalhydrę, pomyślnie ukończyli tę przygodę. Kiedy odetną głowy stworzeniu i przyniosą je Sir Tristanowi, powita ich jako zwycięskich bohaterów, obsypie ich skarbami i obdarzy każdego dobrodziejstwem (o ile będzie to w jego mocy). Dodatkowo w obszarze 6 legowiska Tessalhydry znajdą monety, klejnoty i dzieła sztuki warte 1000 sztuk złota oraz jeden magiczny przedmiot wybrany przez ciebie (Mistrza Lochów).",
+            "Jeśli bohaterowie zabiją tesalhydrę, pomyślnie ukończyli tę przygodę. Kiedy odetną głowy stworzeniu i przyniosą je Sir Tristanowi, powita ich jako zwycięskich bohaterów, obsypie ich skarbami i obdarzy każdego dobrodziejstwem (o ile będzie to w jego mocy). Dodatkowo w obszarze 6 legowiska Tessalhydry znajdą monety, klejnoty i dzieła sztuki warte 1000 sztuk złota oraz jeden magiczny przedmiot wybrany przez ciebie (Mistrza Gry).",
             {
               "type": "entries",
               "name": "Dalsze przygody",
@@ -4113,8 +4113,8 @@
       "page": 8,
       "id": "006",
       "entries": [
-        "Niech jedna postać (wybór grupy) wykona {@dc 12} test umiejętności - Inteligencja ({@skill Nature}) jeśli szukają jaskiń troglodytów, Mądrość ({@skill Survival}), jeśli szukają śladów tesalhydry lub innej umiejętności pasującej do ich działań.",
-        "Jeśli kontrola się powiedzie, dotarli do jaskiń troglodytów. Użyj mapy, aby opisać, co widzą bohaterowie. Pozwól im wybrać, w jakiej kolejności będą zwiedzać jaskinie. Kiedy dotrą do ponumerowanego obszaru, zobacz opis tego obszaru na mapie poniżej.",
+        "Niech jedna postać (wybór grupy) wykona {@dc 12} test cechy - Inteligencja ({@skill Nature}) jeśli szukają jaskiń troglodytów, Mądrość ({@skill Survival}), jeśli szukają śladów tesalhydry lub innej umiejętności pasującej do ich działań.",
+        "Jeśli test się powiedzie, dotarli do jaskiń troglodytów. Użyj mapy, aby opisać, co widzą bohaterowie. Pozwól im wybrać, w jakiej kolejności będą zwiedzać jaskinie. Kiedy dotrą do ponumerowanego obszaru, zobacz opis tego obszaru na mapie poniżej.",
         "Jeśli test umiejętności się nie powiedzie, nadal przybywają do jaskiń, ale niestety robią to w tym samym czasie, co powracająca grupa myśliwska złożona z 8 osób {@creature Troglodyte||troglodyci}. Muszą pokonać grupę myśliwską, zanim będą mogli wejść do jaskiń.",
         {
           "type": "image",
@@ -6005,7 +6005,7 @@
               ]
             }
           ],
-          "imageType": "mapa",
+          "imageType": "map",
           "grid": {
             "type": "square",
             "size": 79,
@@ -6034,7 +6034,7 @@
                   "page": 9,
                   "id": "009",
                   "entries": [
-                    "Sukces w teście Inteligencji ({@skill Investigation}) {@dc 15} lub Mądrość ({@skill Survival}) kontrola wykazała, że wejście do jaskini odwiedziło ostatnio około 25 troglodytów, tesalhydra i sowodźwiedź."
+                    "Sukces w teście Inteligencji ({@skill Investigation}) {@dc 15} lub test Mądrości ({@skill Survival}) wykazał, że wejście do jaskini odwiedziło ostatnio około 25 troglodytów, tesalhydra i sowoniedźwiedź."
                   ]
                 },
                 {
@@ -6048,11 +6048,11 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Obszar 3: Uwięziona Sala",
+                  "name": "Obszar 3: Sala z Pułapką",
                   "page": 9,
                   "id": "00b",
                   "entries": [
-                    "Jaskinia jest pusta, ale korytarz prowadzący do obszaru 4 jest uwięziony, co wymaga powodzenia {@dc 10} test umiejętności wykrywania, używając Inteligencji ({@skill Investigation}) lub rozbroić, używając Zręczności. Jeśli zostanie uruchomiony, dach się zawali. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
+                    "Jaskinia jest pusta, ale korytarz prowadzący do obszaru 4 jest uwięziony, co wymaga powodzenia {@dc 10} test cechy wykrywania, używając Inteligencji ({@skill Investigation}) lub rozbroić, używając Zręczności. Jeśli zostanie uruchomiony, dach się zawali. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
                   ]
                 },
                 {
@@ -6061,7 +6061,7 @@
                   "page": 9,
                   "id": "00c",
                   "entries": [
-                    "To tutaj troglodyci trzymają swoje kilka cennych przedmiotów. W monetach i klejnotach jest 200 sz, a także dzieła sztuki i inne kosztowności o wartości 200 sz więcej. Sekretne drzwi łączące się ze obszarem 6 wymagają powodzenia {@dc 15} test umiejętności wykrywania, używając Inteligencji ({@skill Investigation}) lub otwórz, używając Zręczności."
+                    "To tutaj troglodyci trzymają swoje kilka cennych przedmiotów. W monetach i klejnotach jest 200 sz, a także dzieła sztuki i inne kosztowności o wartości 200 sz więcej. Sekretne drzwi łączące się ze obszarem 6 wymagają powodzenia {@dc 15} test cechy wykrywania, używając Inteligencji ({@skill Investigation}) lub otwórz, używając Zręczności."
                   ]
                 },
                 {
@@ -6088,7 +6088,7 @@
                   "page": 10,
                   "id": "00f",
                   "entries": [
-                    "Ten pokój jest jak obszar 4, ale wszystko jest zepsute i bezwartościowe. Jeden wazon jest uwięziony, co wymaga powodzenia w teście Inteligencji ({@skill Investigation}) {@dc 10}, czy zostało wykryte i zakończyło się sukcesem test Zręczności {@dc 10} w celu rozbrojenia. Jeśli zostanie aktywowany, korytarz prowadzący do obszaru 5 zawali się. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
+                    "Ten pokój jest jak obszar 4, ale wszystko jest zepsute i bezwartościowe. Jeden wazon jest uwięziony, co wymaga powodzenia w teście Inteligencji ({@skill Investigation}) {@dc 10}, czy zostało wykryte i przy udanym teście Zręczności {@dc 10} w celu rozbrojenia. Jeśli zostanie aktywowany, korytarz prowadzący do obszaru 5 zawali się. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
                   ]
                 },
                 {
@@ -6272,11 +6272,11 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Pułapka",
+                  "name": "Dół z Pułapką",
                   "page": 12,
                   "id": "01b",
                   "entries": [
-                    "W korytarzu na całej długości znajduje się pułapka. Postacie muszą wykonać udany test Inteligencji ({@skill Investigation}) {@dc 12} wykrywanie pułapki i kończy się sukcesem test Zręczności {@dc 12} pozwalający bezpiecznie przejść obok niego. Ci, którym nie powiedzie się test Zręczności, wpadają i biorą {@dice 1d6} obrażenia obuchowe. Wyjście z dołu jest łatwe."
+                    "W korytarzu na całej długości znajduje się pułapka. Postacie muszą wykonać udany test Inteligencji ({@skill Investigation}) {@dc 12} wykrywanie pułapki i zda test Zręczności {@dc 12} pozwalający bezpiecznie przejść obok niego. Ci, którym nie powiedzie się test Zręczności, wpadają i biorą {@dice 1d6} obrażenia obuchowe. Wyjście z dołu jest łatwe."
                   ]
                 },
                 {
@@ -6432,7 +6432,7 @@
               "page": 9,
               "id": "009",
               "entries": [
-                "Sukces w teście Inteligencji ({@skill Investigation}) {@dc 15} lub Mądrość ({@skill Survival}) kontrola wykazała, że wejście do jaskini odwiedziło ostatnio około 25 troglodytów, tesalhydra i sowodźwiedź."
+                "Sukces w teście Inteligencji ({@skill Investigation}) {@dc 15} lub test Mądrości ({@skill Survival}) wykazał, że wejście do jaskini odwiedziło ostatnio około 25 troglodytów, tesalhydra i sowoniedźwiedź."
               ]
             },
             {
@@ -6446,11 +6446,11 @@
             },
             {
               "type": "entries",
-              "name": "Obszar 3: Uwięziona Sala",
+              "name": "Obszar 3: Sala z Pułapką",
               "page": 9,
               "id": "00b",
               "entries": [
-                "Jaskinia jest pusta, ale korytarz prowadzący do obszaru 4 jest uwięziony, co wymaga powodzenia {@dc 10} test umiejętności wykrywania, używając Inteligencji ({@skill Investigation}) lub rozbroić, używając Zręczności. Jeśli zostanie uruchomiony, dach się zawali. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
+                "Jaskinia jest pusta, ale korytarz prowadzący do obszaru 4 jest uwięziony, co wymaga powodzenia {@dc 10} test cechy wykrywania, używając Inteligencji ({@skill Investigation}) lub rozbroić, używając Zręczności. Jeśli zostanie uruchomiony, dach się zawali. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
               ]
             },
             {
@@ -6459,7 +6459,7 @@
               "page": 9,
               "id": "00c",
               "entries": [
-                "To tutaj troglodyci trzymają swoje kilka cennych przedmiotów. W monetach i klejnotach jest 200 sz, a także dzieła sztuki i inne kosztowności o wartości 200 sz więcej. Sekretne drzwi łączące się ze obszarem 6 wymagają powodzenia {@dc 15} test umiejętności wykrywania, używając Inteligencji ({@skill Investigation}) lub otwórz, używając Zręczności."
+                "To tutaj troglodyci trzymają swoje kilka cennych przedmiotów. W monetach i klejnotach jest 200 sz, a także dzieła sztuki i inne kosztowności o wartości 200 sz więcej. Sekretne drzwi łączące się ze obszarem 6 wymagają powodzenia {@dc 15} test cechy wykrywania, używając Inteligencji ({@skill Investigation}) lub otwórz, używając Zręczności."
               ]
             },
             {
@@ -6486,7 +6486,7 @@
               "page": 10,
               "id": "00f",
               "entries": [
-                "Ten pokój jest jak obszar 4, ale wszystko jest zepsute i bezwartościowe. Jeden wazon jest uwięziony, co wymaga powodzenia w teście Inteligencji ({@skill Investigation}) {@dc 10}, czy zostało wykryte i zakończyło się sukcesem test Zręczności {@dc 10} w celu rozbrojenia. Jeśli zostanie aktywowany, korytarz prowadzący do obszaru 5 zawali się. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
+                "Ten pokój jest jak obszar 4, ale wszystko jest zepsute i bezwartościowe. Jeden wazon jest uwięziony, co wymaga powodzenia w teście Inteligencji ({@skill Investigation}) {@dc 10}, czy zostało wykryte i przy udanym teście Zręczności {@dc 10} w celu rozbrojenia. Jeśli zostanie aktywowany, korytarz prowadzący do obszaru 5 zawali się. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
               ]
             },
             {
@@ -6539,7 +6539,7 @@
           "page": 9,
           "id": "009",
           "entries": [
-            "Sukces w teście Inteligencji ({@skill Investigation}) {@dc 15} lub Mądrość ({@skill Survival}) kontrola wykazała, że wejście do jaskini odwiedziło ostatnio około 25 troglodytów, tesalhydra i sowodźwiedź."
+            "Sukces w teście Inteligencji ({@skill Investigation}) {@dc 15} lub test Mądrości ({@skill Survival}) wykazał, że wejście do jaskini odwiedziło ostatnio około 25 troglodytów, tesalhydra i sowoniedźwiedź."
           ]
         },
         {
@@ -6553,11 +6553,11 @@
         },
         {
           "type": "entries",
-          "name": "Obszar 3: Uwięziona Sala",
+          "name": "Obszar 3: Sala z Pułapką",
           "page": 9,
           "id": "00b",
           "entries": [
-            "Jaskinia jest pusta, ale korytarz prowadzący do obszaru 4 jest uwięziony, co wymaga powodzenia {@dc 10} test umiejętności wykrywania, używając Inteligencji ({@skill Investigation}) lub rozbroić, używając Zręczności. Jeśli zostanie uruchomiony, dach się zawali. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
+            "Jaskinia jest pusta, ale korytarz prowadzący do obszaru 4 jest uwięziony, co wymaga powodzenia {@dc 10} test cechy wykrywania, używając Inteligencji ({@skill Investigation}) lub rozbroić, używając Zręczności. Jeśli zostanie uruchomiony, dach się zawali. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
           ]
         },
         {
@@ -6566,7 +6566,7 @@
           "page": 9,
           "id": "00c",
           "entries": [
-            "To tutaj troglodyci trzymają swoje kilka cennych przedmiotów. W monetach i klejnotach jest 200 sz, a także dzieła sztuki i inne kosztowności o wartości 200 sz więcej. Sekretne drzwi łączące się ze obszarem 6 wymagają powodzenia {@dc 15} test umiejętności wykrywania, używając Inteligencji ({@skill Investigation}) lub otwórz, używając Zręczności."
+            "To tutaj troglodyci trzymają swoje kilka cennych przedmiotów. W monetach i klejnotach jest 200 sz, a także dzieła sztuki i inne kosztowności o wartości 200 sz więcej. Sekretne drzwi łączące się ze obszarem 6 wymagają powodzenia {@dc 15} test cechy wykrywania, używając Inteligencji ({@skill Investigation}) lub otwórz, używając Zręczności."
           ]
         },
         {
@@ -6593,7 +6593,7 @@
           "page": 10,
           "id": "00f",
           "entries": [
-            "Ten pokój jest jak obszar 4, ale wszystko jest zepsute i bezwartościowe. Jeden wazon jest uwięziony, co wymaga powodzenia w teście Inteligencji ({@skill Investigation}) {@dc 10}, czy zostało wykryte i zakończyło się sukcesem test Zręczności {@dc 10} w celu rozbrojenia. Jeśli zostanie aktywowany, korytarz prowadzący do obszaru 5 zawali się. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
+            "Ten pokój jest jak obszar 4, ale wszystko jest zepsute i bezwartościowe. Jeden wazon jest uwięziony, co wymaga powodzenia w teście Inteligencji ({@skill Investigation}) {@dc 10}, czy zostało wykryte i przy udanym teście Zręczności {@dc 10} w celu rozbrojenia. Jeśli zostanie aktywowany, korytarz prowadzący do obszaru 5 zawali się. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
           ]
         },
         {
@@ -6640,7 +6640,7 @@
       "page": 9,
       "id": "009",
       "entries": [
-        "Sukces w teście Inteligencji ({@skill Investigation}) {@dc 15} lub Mądrość ({@skill Survival}) kontrola wykazała, że wejście do jaskini odwiedziło ostatnio około 25 troglodytów, tesalhydra i sowodźwiedź."
+        "Sukces w teście Inteligencji ({@skill Investigation}) {@dc 15} lub test Mądrości ({@skill Survival}) wykazał, że wejście do jaskini odwiedziło ostatnio około 25 troglodytów, tesalhydra i sowoniedźwiedź."
       ]
     },
     "0:00a": {
@@ -6654,11 +6654,11 @@
     },
     "0:00b": {
       "type": "entries",
-      "name": "Obszar 3: Uwięziona Sala",
+      "name": "Obszar 3: Sala z Pułapką",
       "page": 9,
       "id": "00b",
       "entries": [
-        "Jaskinia jest pusta, ale korytarz prowadzący do obszaru 4 jest uwięziony, co wymaga powodzenia {@dc 10} test umiejętności wykrywania, używając Inteligencji ({@skill Investigation}) lub rozbroić, używając Zręczności. Jeśli zostanie uruchomiony, dach się zawali. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
+        "Jaskinia jest pusta, ale korytarz prowadzący do obszaru 4 jest uwięziony, co wymaga powodzenia {@dc 10} test cechy wykrywania, używając Inteligencji ({@skill Investigation}) lub rozbroić, używając Zręczności. Jeśli zostanie uruchomiony, dach się zawali. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
       ]
     },
     "0:00c": {
@@ -6667,7 +6667,7 @@
       "page": 9,
       "id": "00c",
       "entries": [
-        "To tutaj troglodyci trzymają swoje kilka cennych przedmiotów. W monetach i klejnotach jest 200 sz, a także dzieła sztuki i inne kosztowności o wartości 200 sz więcej. Sekretne drzwi łączące się ze obszarem 6 wymagają powodzenia {@dc 15} test umiejętności wykrywania, używając Inteligencji ({@skill Investigation}) lub otwórz, używając Zręczności."
+        "To tutaj troglodyci trzymają swoje kilka cennych przedmiotów. W monetach i klejnotach jest 200 sz, a także dzieła sztuki i inne kosztowności o wartości 200 sz więcej. Sekretne drzwi łączące się ze obszarem 6 wymagają powodzenia {@dc 15} test cechy wykrywania, używając Inteligencji ({@skill Investigation}) lub otwórz, używając Zręczności."
       ]
     },
     "0:00d": {
@@ -6694,7 +6694,7 @@
       "page": 10,
       "id": "00f",
       "entries": [
-        "Ten pokój jest jak obszar 4, ale wszystko jest zepsute i bezwartościowe. Jeden wazon jest uwięziony, co wymaga powodzenia w teście Inteligencji ({@skill Investigation}) {@dc 10}, czy zostało wykryte i zakończyło się sukcesem test Zręczności {@dc 10} w celu rozbrojenia. Jeśli zostanie aktywowany, korytarz prowadzący do obszaru 5 zawali się. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
+        "Ten pokój jest jak obszar 4, ale wszystko jest zepsute i bezwartościowe. Jeden wazon jest uwięziony, co wymaga powodzenia w teście Inteligencji ({@skill Investigation}) {@dc 10}, czy zostało wykryte i przy udanym teście Zręczności {@dc 10} w celu rozbrojenia. Jeśli zostanie aktywowany, korytarz prowadzący do obszaru 5 zawali się. Każdy, kto znajdzie się na sali, musi wykonać {@dc 10} Oszczędność zręczności. Ci, którym się nie udało, biorą {@dice 2d6 + 2} obrażenia obuchowe. Ci, którym się to uda, otrzymują o połowę mniejsze obrażenia. Sala staje się nieprzejezdna."
       ]
     },
     "0:010": {
@@ -6996,11 +6996,11 @@
             },
             {
               "type": "entries",
-              "name": "Pułapka",
+              "name": "Dół z Pułapką",
               "page": 12,
               "id": "01b",
               "entries": [
-                "W korytarzu na całej długości znajduje się pułapka. Postacie muszą wykonać udany test Inteligencji ({@skill Investigation}) {@dc 12} wykrywanie pułapki i kończy się sukcesem test Zręczności {@dc 12} pozwalający bezpiecznie przejść obok niego. Ci, którym nie powiedzie się test Zręczności, wpadają i biorą {@dice 1d6} obrażenia obuchowe. Wyjście z dołu jest łatwe."
+                "W korytarzu na całej długości znajduje się pułapka. Postacie muszą wykonać udany test Inteligencji ({@skill Investigation}) {@dc 12} wykrywanie pułapki i zda test Zręczności {@dc 12} pozwalający bezpiecznie przejść obok niego. Ci, którym nie powiedzie się test Zręczności, wpadają i biorą {@dice 1d6} obrażenia obuchowe. Wyjście z dołu jest łatwe."
               ]
             },
             {
@@ -7058,11 +7058,11 @@
         },
         {
           "type": "entries",
-          "name": "Pułapka",
+          "name": "Dół z Pułapką",
           "page": 12,
           "id": "01b",
           "entries": [
-            "W korytarzu na całej długości znajduje się pułapka. Postacie muszą wykonać udany test Inteligencji ({@skill Investigation}) {@dc 12} wykrywanie pułapki i kończy się sukcesem test Zręczności {@dc 12} pozwalający bezpiecznie przejść obok niego. Ci, którym nie powiedzie się test Zręczności, wpadają i biorą {@dice 1d6} obrażenia obuchowe. Wyjście z dołu jest łatwe."
+            "W korytarzu na całej długości znajduje się pułapka. Postacie muszą wykonać udany test Inteligencji ({@skill Investigation}) {@dc 12} wykrywanie pułapki i zda test Zręczności {@dc 12} pozwalający bezpiecznie przejść obok niego. Ci, którym nie powiedzie się test Zręczności, wpadają i biorą {@dice 1d6} obrażenia obuchowe. Wyjście z dołu jest łatwe."
           ]
         },
         {
@@ -7114,11 +7114,11 @@
     },
     "0:01b": {
       "type": "entries",
-      "name": "Pułapka",
+      "name": "Dół z Pułapką",
       "page": 12,
       "id": "01b",
       "entries": [
-        "W korytarzu na całej długości znajduje się pułapka. Postacie muszą wykonać udany test Inteligencji ({@skill Investigation}) {@dc 12} wykrywanie pułapki i kończy się sukcesem test Zręczności {@dc 12} pozwalający bezpiecznie przejść obok niego. Ci, którym nie powiedzie się test Zręczności, wpadają i biorą {@dice 1d6} obrażenia obuchowe. Wyjście z dołu jest łatwe."
+        "W korytarzu na całej długości znajduje się pułapka. Postacie muszą wykonać udany test Inteligencji ({@skill Investigation}) {@dc 12} wykrywanie pułapki i zda test Zręczności {@dc 12} pozwalający bezpiecznie przejść obok niego. Ci, którym nie powiedzie się test Zręczności, wpadają i biorą {@dice 1d6} obrażenia obuchowe. Wyjście z dołu jest łatwe."
       ]
     },
     "0:01c": {
@@ -7408,7 +7408,7 @@
       "entries": [
         "\"Do góry nogami\" to rodzaj alternatywnego wymiaru - echo Planu Materialnego (na którym wszyscy żyjemy). Oznacza to, że pod pewnymi względami jest on bardzo podobny do naszego świata, ale pod innymi jest zupełnie inny.",
         "Upside Down to zimne i ciemne miejsce. Tam zawsze jest noc i powietrze jest zawsze zimne (jak tuż przed burzą śnieżną). W Upside Down nigdy nie poczujesz ciepła. Ponadto postacie nie otrzymują naturalnego leczenia podczas przebywania w pozycji do góry nogami: niezależnie od tego, jak długo odpoczywasz, nie odzyskujesz żadnych punktów wytrzymałości i nie możesz wydawać Kości wytrzymałości. Magiczne uzdrawianie nadal działa.",
-        "W miejscach, gdzie nasz świat i Upside Down stykają się ze sobą, Upside Down wygląda jak nasz świat - te same budynki, drzewa i inne konstrukcje - ale zawsze są zepsute i zniszczone. To są miejsca, w których możesz przemieszczać się pomiędzy samolotami, jeśli wiesz jak.",
+        "W miejscach, gdzie nasz świat i Upside Down stykają się ze sobą, Upside Down wygląda jak nasz świat - te same budynki, drzewa i inne konstrukcje - ale zawsze są zepsute i zniszczone. To są miejsca, w których możesz przemieszczać się pomiędzy planami, jeśli wiesz jak.",
         "W miejscach, gdzie światy się nie stykają, Upside Down wygląda jak nawiedzony las.",
         {
           "type": "image",
@@ -7496,7 +7496,7 @@
         },
         {
           "type": "entries",
-          "name": "Demogorgona",
+          "name": "Demogorgon",
           "page": 20,
           "id": "02d",
           "entries": [
@@ -7520,7 +7520,7 @@
           "page": 20,
           "id": "02e",
           "entries": [
-            "Gdy bohaterowie zdobędą wystarczającą ilość krwi Demogorgona, mogą zanieść ją do jaskini z kwiatami. Jeśli poleją krwią jeden z kwiatów, ten gwałtownie pęknie (każdy, kto stanie obok kwiatu, musi odnieść {@dc 12} Uratuj zręczność lub zostań powalony {@condition prone}), tworząc bramę krzyżową. Przejście przez nie prowadzi do obszaru 1 legowiska tesalhydry."
+            "Gdy bohaterowie zdobędą wystarczającą ilość krwi Demogorgona, mogą zanieść ją do jaskini z kwiatami. Jeśli poleją krwią jeden z kwiatów, ten gwałtownie pęknie (każdy, kto stanie obok kwiatu, musi odnieść {@dc 12} Uratuj zręczność lub zostań {@condition prone||powalony}), tworząc bramę krzyżową. Przejście przez nie prowadzi do obszaru 1 legowiska tesalhydry."
           ]
         }
       ]
@@ -7551,7 +7551,7 @@
     },
     "0:02d": {
       "type": "entries",
-      "name": "Demogorgona",
+      "name": "Demogorgon",
       "page": 20,
       "id": "02d",
       "entries": [
@@ -7575,7 +7575,7 @@
       "page": 20,
       "id": "02e",
       "entries": [
-        "Gdy bohaterowie zdobędą wystarczającą ilość krwi Demogorgona, mogą zanieść ją do jaskini z kwiatami. Jeśli poleją krwią jeden z kwiatów, ten gwałtownie pęknie (każdy, kto stanie obok kwiatu, musi odnieść {@dc 12} Uratuj zręczność lub zostań powalony {@condition prone}), tworząc bramę krzyżową. Przejście przez nie prowadzi do obszaru 1 legowiska tesalhydry."
+        "Gdy bohaterowie zdobędą wystarczającą ilość krwi Demogorgona, mogą zanieść ją do jaskini z kwiatami. Jeśli poleją krwią jeden z kwiatów, ten gwałtownie pęknie (każdy, kto stanie obok kwiatu, musi odnieść {@dc 12} Uratuj zręczność lub zostań {@condition prone||powalony}), tworząc bramę krzyżową. Przejście przez nie prowadzi do obszaru 1 legowiska tesalhydry."
       ]
     },
     "0:02f": {
@@ -8965,7 +8965,7 @@
               ]
             }
           ],
-          "imageType": "mapa",
+          "imageType": "map",
           "grid": {
             "type": "square",
             "size": 88,
@@ -9325,11 +9325,11 @@
     },
     "0:039": {
       "type": "section",
-      "name": "Wnioski",
+      "name": "Zakończenie",
       "page": 24,
       "id": "039",
       "entries": [
-        "Jeśli bohaterowie zabiją tesalhydrę, pomyślnie ukończyli tę przygodę. Kiedy odetną głowy stworzeniu i przyniosą je Sir Tristanowi, powita ich jako zwycięskich bohaterów, obsypie ich skarbami i obdarzy każdego dobrodziejstwem (o ile będzie to w jego mocy). Dodatkowo w obszarze 6 legowiska Tessalhydry znajdą monety, klejnoty i dzieła sztuki warte 1000 sztuk złota oraz jeden magiczny przedmiot wybrany przez ciebie (Mistrza Lochów).",
+        "Jeśli bohaterowie zabiją tesalhydrę, pomyślnie ukończyli tę przygodę. Kiedy odetną głowy stworzeniu i przyniosą je Sir Tristanowi, powita ich jako zwycięskich bohaterów, obsypie ich skarbami i obdarzy każdego dobrodziejstwem (o ile będzie to w jego mocy). Dodatkowo w obszarze 6 legowiska Tessalhydry znajdą monety, klejnoty i dzieła sztuki warte 1000 sztuk złota oraz jeden magiczny przedmiot wybrany przez ciebie (Mistrza Gry).",
         {
           "type": "entries",
           "name": "Dalsze przygody",

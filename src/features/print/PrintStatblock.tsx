@@ -74,7 +74,7 @@ export function PrintStatblock({ monster }: { monster: MonsterEntry }) {
 
   return (
     <div className="monster frame">
-      <h2>{monster.name}</h2>
+      {monster.name && <h2>{monster.name}</h2>}
       <p>{[kind, alignment].filter(Boolean).join(', ')}</p>
       <div className="hb-rule" />
       <div className="hb-properties">

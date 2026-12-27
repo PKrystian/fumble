@@ -27,4 +27,24 @@ describe('dictionary loading', () => {
     module.registerDictionary('pl', {});
     expect(listener).toHaveBeenCalledTimes(1);
   });
+
+  it('picks plural forms for each language', async () => {
+    const module = await import('./translate');
+    module.registerDictionary('pl', {
+      test: '{{count}} {{count:kość|kości|kości wielu}}',
+      short: '{{count:raz|razy}}',
+      missing: '{{other:a|b}}',
+      weight: '{{count:funt|funty|funtów|funta}}',
+    });
+    expect(module.translate('pl', 'test', { count: 1 })).toBe('1 kość');
+    expect(module.translate('pl', 'test', { count: 3 })).toBe('3 kości');
+    expect(module.translate('pl', 'test', { count: 5 })).toBe('5 kości wielu');
+    expect(module.translate('pl', 'short', { count: 5 })).toBe('razy');
+    expect(module.translate('pl', 'missing', { count: 5 })).toBe('{{other:a|b}}');
+    expect(module.translate('pl', 'weight', { count: 0.5 })).toBe('funta');
+    expect(module.translate('pl', 'weight', { count: 10 })).toBe('funtów');
+    module.registerDictionary('en', { test: '{{count}} {{count:die|dice}}' });
+    expect(module.translate('en', 'test', { count: 1 })).toBe('1 die');
+    expect(module.translate('en', 'test', { count: 2 })).toBe('2 dice');
+  });
 });

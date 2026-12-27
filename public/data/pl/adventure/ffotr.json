@@ -2,7 +2,7 @@
   "data": {
     "0:000": {
       "type": "section",
-      "name": "Fatalny lot samotnika",
+      "name": "Pechowy lot statku Recluse",
       "id": "000",
       "entries": [
         "{@i Przygoda dla postaci poziomu 3}",
@@ -76,7 +76,7 @@
                 "Tekst pojawiający się w takim ramce należy przeczytać na głos lub sparafrazować dla graczy, gdy ich postacie po raz pierwszy dotrą do miejsca lub w określonych okolicznościach, zgodnie z opisem w tekście."
               ]
             },
-            "O ile nie zaznaczono inaczej, nazwy potworów w {@b pogrubiony} kierują cię do odpowiedniego bloku statystyk w {@i Podręcznik potwora}, a opisy magicznych przedmiotów można znaleźć w {@i Przewodnik Mistrza Lochów}.",
+            "O ile nie zaznaczono inaczej, nazwy potworów w {@b pogrubiony} kierują cię do odpowiedniego bloku statystyk w {@i Podręcznik potwora}, a opisy magicznych przedmiotów można znaleźć w {@i Przewodnik Mistrza Podziemi}.",
             {
               "type": "inset",
               "name": "Klan Soldorak",
@@ -113,7 +113,7 @@
                     "type": "internal",
                     "path": "adventure/FFotR/000-map-00.01-the-recluse.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "title": "Pustelnik",
                   "credit": "Sean Macdonald",
                   "width": 4096,
@@ -190,7 +190,7 @@
                       "name": "Wewnątrz sterowca",
                       "id": "00d",
                       "entries": [
-                        "Ze względu na przechyloną orientację statku, istoty znajdujące się wewnątrz statku muszą się wspinać, aby uzyskać dostęp do innych obszarów statku. Stworzenie bez Prędkości Wspinania, które próbuje wspiąć się do wnętrza statku, musi odnieść test Siły ({@skill Athletics|XPHB}) {@dc 11} lub upadnij."
+                        "Ze względu na przechyloną orientację statku, istoty znajdujące się wewnątrz statku muszą się wspinać, aby uzyskać dostęp do innych obszarów statku. Stworzenie bez Prędkości Wspinania, które próbuje wspiąć się do wnętrza statku, musi zdać test Siły ({@skill Athletics|XPHB}) {@dc 11} lub upadnij."
                       ]
                     },
                     {
@@ -198,7 +198,7 @@
                       "name": "Na pokładzie",
                       "id": "00e",
                       "entries": [
-                        "Istoty noszące uprzęże na pokładzie statku mogą wspinać się po pionowej powierzchni pokładu bez upadku. Stworzenie ma {@variantrule Disadvantage|XPHB} w rzutach ataku, mając na sobie uprząż.",
+                        "Istoty noszące uprzęże na pokładzie statku mogą wspinać się po pionowej powierzchni pokładu bez upadku. Stworzenie ma {@variantrule Disadvantage|XPHB|utrudnienie} w rzutach ataku, mając na sobie uprząż.",
                         "jako {@action Utilize|XPHB} akcję, istota może wykonać test Siły ({@skill Athletics|XPHB}) {@dc 11}, czy zdejmij uprząż, robiąc to bezpiecznie i nie upadając po pomyślnym sprawdzeniu. Kiedy istota bez uprzęży zostanie odepchnięta lub zdobędzie {@condition Prone|XPHB} warunek, stworzenie musi wykonać udany rzut obronny na Zręczność {@dc 11} lub upadek - potencjalnie poza statkiem i powodując jego śmierć."
                       ]
                     }
@@ -209,7 +209,7 @@
                   "name": "Piraci",
                   "id": "00f",
                   "entries": [
-                    "Czterech piratów (średni {@creature Bandit Captain|XMM|Kapitanowie Bandytów}) na pokładzie {@i Pustelnik}, również ubranych w uprzęże, atakuje postacie. Piraci pozostający na pokładzie własnych skyskiffów kontynuują próby zdobycia {@i Pustelnik}. Każdy skyskiff znajduje się 9 stóp od {@i Pustelnik}, załadował sterowiec harpunem za pomocą stacji załogi {@vehicle Lyrandar Skyskiff|EFA|Kabel holowniczy} i powoli ciągnie go w stronę swojej bazy operacyjnej w Górach Żelaznego Korzenia. Na pokładzie każdego z dwóch skyskiffów pozostaje jeden pirat (średni {@b Bandyta Kapitan})."
+                    "Czterech piratów (średni {@creature Bandit Captain|XMM|Kapitanowie Bandytów}) na pokładzie {@i Pustelnik}, również ubranych w uprzęże, atakuje postacie. Piraci pozostający na pokładzie własnych skyskiffów kontynuują próby zdobycia {@i Pustelnik}. Każdy skyskiff znajduje się 30 stóp od {@i Pustelnik}, załadował sterowiec harpunem za pomocą stacji załogi {@vehicle Lyrandar Skyskiff|EFA|Kabel holowniczy} i powoli ciągnie go w stronę swojej bazy operacyjnej w Górach Żelaznego Korzenia. Na pokładzie każdego z dwóch skyskiffów pozostaje jeden pirat (średni {@b Bandyta Kapitan})."
                   ]
                 },
                 {
@@ -218,7 +218,7 @@
                   "id": "010",
                   "entries": [
                     "Postać próbująca obsługiwać Hełm (patrz {@book Eberron: Kuźnia Artificera|EFA}, {@book chapter 7|EFA|7|Sterowanie statkiem powietrznym}) zauważa niezwykłą telepatyczną obecność, która dociera do niej, gdy jej dotyka. Obecność (opisana na pasku bocznym \"{@area Captain Valthan d'Lyrandar|011|x}\") jest początkowo {@variantrule Indifferent [Attitude]|XPHB|Obojętny} dla znaku.",
-                    "Postać, która bierze {@action Influence|XPHB} akcji i odnosi sukces na test Charyzmy {@dc 17} ({@skill Deception|XPHB}, {@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) test zmienia nastawienie obecności do {@variantrule Friendly [Attitude]|XPHB|Przyjazny} i przekonuje go, aby pozwolił im uzyskać dostęp do działań Hełmu. Postacie posiadające biegłość w Narzędziach Nawigatora dokonują tego testu za pomocą {@variantrule Advantage|XPHB}, podczas gdy postacie posiadające Znak Burzy automatycznie pomyślnie przechodzą ten test. Nastawienie obecności zmienia się na {@variantrule Hostile [Attitude]|XPHB|Wrogi} jeśli kontrola nie powiedzie się o 5 lub więcej.",
+                    "Postać, która bierze {@action Influence|XPHB} akcji i odnosi sukces na test Charyzmy {@dc 17} ({@skill Deception|XPHB}, {@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) test zmienia nastawienie obecności do {@variantrule Friendly [Attitude]|XPHB|Przyjazny} i przekonuje go, aby pozwolił im uzyskać dostęp do działań Hełmu. Postacie posiadające biegłość w Narzędziach Nawigatora dokonują tego testu za pomocą {@variantrule Advantage|XPHB|przewagi}, podczas gdy postacie posiadające Znak Burzy automatycznie pomyślnie przechodzą ten test. Nastawienie obecności zmienia się na {@variantrule Hostile [Attitude]|XPHB|Wrogi} jeśli test nie uda się o 5 lub więcej.",
                     {
                       "type": "inset",
                       "name": "Kapitan Valthan D'lyrandar",
@@ -251,7 +251,7 @@
                 "Krasnolud Kreffik (Średni {@creature Cannith Artificer|EFA}) i dwaj pozostali członkowie załogi są wdzięczni, że postacie odstraszyły piratów, ale także dlatego, że odkryli, jak odzyskać kontrolę nad {@i Pustelnik}. Kreffik jest mądry i rozumie, że etyka i zasady służą jedynie jako przeszkoda w zajęciach akademickich. Nie ma żadnych zastrzeżeń do kłamstwa, jeśli chodzi o ochronę swoich badań, celów finansowych lub reputacji klanu. Przygodę rozpoczyna z nastawieniem {@variantrule Friendly [Attitude]|XPHB|Przyjazny} do bohaterów.",
                 "Kreffik twierdzi, że nie wie, jakie motywacje kierują się piraci, próbując przejąć kontrolę nad {@i Pustelnik}, ale postać, która podejmuje akcję {@action Search|XPHB} i wykonuje udany test Mądrości ({@skill Insight|XPHB}) {@dc 15}, zauważa, że coś ukrywa. Kreffik wyznaje prawdę i oferuje ujawnienie swojego ładunku postaciom, jeśli postać wykona akcję {@action Influence|XPHB} i pomyślnie przejdzie test Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 15}.",
                 "Prowadząc ich do ładowni {@i Pustelnik}, Kreffik otwiera jedną ze skrzyń, odsłaniając stojak z delikatnymi fiolkami rzadkiego, zielonego płynu, który według niego jest \"esencją intuicji\". Jednak stojak to kolejny podstęp; jeśli zostanie usunięty, pod nim leżą szczątki martwego wojownika. Pośpiesznie przyznaje, że Karrnath dobrze płaci za takie \"materiały\" do wykorzystania w wzmacnianiu armii nieumarłych - stara praktyka, o której naród otwarcie twierdzi, że nie jest już stosowana.",
-                "Twierdzi, że {@area Clan Soldorak|005|x} nigdy wcześniej nie zajmował się tym handlem. Postać, która wykonuje akcję {@action Search|XPHB} i pomyślnie wykona test Mądrości ({@skill Insight|XPHB}) {@dc 20}, stwierdza, że jest to kłamstwo; Klan Soldorak zajmuje się śledzeniem takich rzeczy od wielu lat. Chociaż Kreffik opiera się próbom zakłócenia przesyłki przez bohaterów, zdaje sobie sprawę, że łatwiej powiedzieć, niż zrobić, aby powstrzymać bohaterów przed zakłóceniem jego misji. To powiedziawszy, nie jest z pustymi rękami; jedna z sześciu skrzyń zawiera {@creature Helmed Horror|XMM} (odporny na zaklęcia {@spell Fireball|XPHB}, {@spell Shocking Grasp|XPHB} i {@spell Spirit Guardians|XPHB}), który wybucha na jego rozkaz.",
+                "Twierdzi, że {@area Clan Soldorak|005|x} nigdy wcześniej nie zajmował się tym handlem. Postać, która wykonuje akcję {@action Search|XPHB} i pomyślnie wykona test Mądrości ({@skill Insight|XPHB}) {@dc 20}, stwierdza, że jest to kłamstwo; Klan Soldorak zajmuje się śledzeniem takich rzeczy od wielu lat. Chociaż Kreffik opiera się próbom zakłócenia przesyłki przez bohaterów, zdaje sobie sprawę, że łatwiej powiedzieć, niż zrobić, aby powstrzymać bohaterów przed zakłóceniem jego misji. To powiedziawszy, nie jest z pustymi rękami; jedna z sześciu skrzyń zawiera {@creature Helmed Horror|XMM} (niewrażliwy na zaklęcia {@spell Fireball|XPHB}, {@spell Shocking Grasp|XPHB} i {@spell Spirit Guardians|XPHB}), który wybucha na jego rozkaz.",
                 {
                   "type": "entries",
                   "name": "Skarb",
@@ -282,7 +282,7 @@
                   "name": "Pogoda",
                   "id": "016",
                   "entries": [
-                    "Na początku każdego dnia podróży rzuć {@dice 1d6} i sprawdź tabelę pogody podróży sterowcem, aby określić pogodę, jaka czeka bohaterów tego dnia. Pogoda ta określa także odległość spotkania i ST Mądrości ({@skill Survival|XPHB}) kontrole mające na celu uniknięcie zgubienia się, jak pokazano w {@table Encounter Distance; Airship Travel Conditions|EFA|Tabela warunków podróży sterowcem}.",
+                    "Na początku każdego dnia podróży rzuć {@dice 1d6} i sprawdź tabelę pogody podróży sterowcem, aby określić pogodę, jaka czeka bohaterów tego dnia. Pogoda ta określa także odległość spotkania i ST testów Mądrości ({@skill Survival|XPHB}) mające na celu uniknięcie zgubienia się, jak pokazano w {@table Encounter Distance; Airship Travel Conditions|EFA|Tabela warunków podróży sterowcem}.",
                     {
                       "type": "table",
                       "caption": "Pogoda dla podróży sterowcem",
@@ -316,8 +316,8 @@
                   "name": "Sterowanie",
                   "id": "017",
                   "entries": [
-                    "Pilot sterowca podlega zasadom podróży dłuższych (powyżej 8 godzin dziennie) zawartym w {@book Dungeon Master's Guide|XDMG|1|Tempo podróży}. Postacie potrafiące połączyć się z hełmem {@i Pustelnik} i znajdującym się w nim duchem mogą na zmianę pilotować statek, umożliwiając mu poruszanie się przez ponad 8 godzin dziennie.",
-                    "Postać posługująca się Hełmem tworzy Mądrość ({@skill Survival|XPHB}) na koniec swojej ośmiogodzinnej zmiany sprawdzają ST odpowiedni do warunków podróży, jak pokazano w kolumnie ST Nawigacja w {@table Encounter Distance; Airship Travel Conditions|EFA|Tabela warunków podróży sterowcem}. Sterowiec zbacza z kursu po nieudanej kontroli, co wydłuża jego podróż {@dice 1d4} dni. Inny członek załogi może przejąć {@action Help|XPHB} działania wspomagające tę kontrolę, czy spędzają całą zmianę pomagając pilotowi."
+                    "Pilot sterowca podlega zasadom podróży dłuższych (powyżej 8 godzin dziennie) zawartym w {@book Dungeon Master's Guide|XDMG|1|Tempo Podróży}. Postacie potrafiące połączyć się z hełmem {@i Pustelnik} i znajdującym się w nim duchem mogą na zmianę pilotować statek, umożliwiając mu poruszanie się przez ponad 8 godzin dziennie.",
+                    "Postać posługująca się Hełmem tworzy Mądrość ({@skill Survival|XPHB}) na koniec swojej ośmiogodzinnej zmiany sprawdzają ST odpowiedni do warunków podróży, jak pokazano w kolumnie ST Nawigacja w {@table Encounter Distance; Airship Travel Conditions|EFA|Tabela warunków podróży sterowcem}. Sterowiec zbacza z kursu po nieudanym teście, co wydłuża jego podróż {@dice 1d4} dni. Inny członek załogi może przejąć {@action Help|XPHB} działania wspomagające ten test, czy spędzają całą zmianę pomagając pilotowi."
                   ]
                 },
                 {
@@ -418,7 +418,7 @@
                       "name": "Rozumowanie z Brynshal'duunem",
                       "id": "022",
                       "entries": [
-                        "Postać, która bierze {@action Influence|XPHB} podjęcie działań zmierzających do pertraktacji z Brynshal'duunem może spowodować test Charyzmy ({@skill Deception|XPHB} lub {@skill Persuasion|XPHB}) {@dc 15}; postać, która zawiera wzmiankę o Smoczej Przepowiedni, sprawdza to za pomocą {@variantrule Advantage|XPHB}. Po udanym teście postawa Brynshal'duuna poprawia się o jeden stopień: z {@variantrule Hostile [Attitude]|XPHB|Wrogi} do {@variantrule Indifferent [Attitude]|XPHB|Obojętny} lub od Obojętny do {@variantrule Friendly [Attitude]|XPHB|Przyjazny}.",
+                        "Postać, która bierze {@action Influence|XPHB} podjęcie działań zmierzających do pertraktacji z Brynshal'duunem może spowodować test Charyzmy ({@skill Deception|XPHB} lub {@skill Persuasion|XPHB}) {@dc 15}; postać, która zawiera wzmiankę o Smoczej Przepowiedni, sprawdza to za pomocą {@variantrule Advantage|XPHB|przewagi}. Po udanym teście postawa Brynshal'duuna poprawia się o jeden stopień: z {@variantrule Hostile [Attitude]|XPHB|Wrogi} do {@variantrule Indifferent [Attitude]|XPHB|Obojętny} lub od Obojętny do {@variantrule Friendly [Attitude]|XPHB|Przyjazny}.",
                         "Brynshal'duun pozwala postaciom odejść bez dalszych incydentów, jeśli ich nastawienie zmieni się na Przyjazne."
                       ]
                     }
@@ -429,7 +429,7 @@
                   "name": "Ucieczka przed Smokiem",
                   "id": "023",
                   "entries": [
-                    "Jeśli bohaterowie zdecydują się raczej uciec niż walczyć, Brynshal'duun rusza w pościg. Skorzystaj z zasad uruchamiania pościgów w {@book chapter 3|XDMG|2|Pościgi} z {@i Przewodnik Mistrza Lochów} oprócz poniższych sekcji. Pościg rozpoczyna się, gdy smok krąży 120 stóp za {@i Pustelnik}. Smok inicjuje walkę, jeśli złapie statek.",
+                    "Jeśli bohaterowie zdecydują się raczej uciec niż walczyć, Brynshal'duun rusza w pościg. Skorzystaj z zasad uruchamiania pościgów w {@book chapter 3|XDMG|2|Pościgi} z {@i Przewodnik Mistrza Podziemi} oprócz poniższych sekcji. Pościg rozpoczyna się, gdy smok krąży 120 stóp za {@i Pustelnik}. Smok inicjuje walkę, jeśli złapie statek.",
                     {
                       "type": "entries",
                       "name": "Ukrywanie sterowca",
@@ -466,19 +466,19 @@
                           "rows": [
                             [
                               "1",
-                              "Jedna z przypadkowych stacji załogi wyłącza się, gdy można wyczuć fale strachu emanujące z rdzenia żywiołu zasilającego sterowiec. Stacja może zostać ponownie aktywowana, jeśli stworzenie wykona akcję i zakończy się sukcesem w teście Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 9}, jak udobruchać tchórzliwego ducha kapitana Valthana."
+                              "Jedna z przypadkowych stacji załogi wyłącza się, gdy można wyczuć fale strachu emanujące z rdzenia żywiołu zasilającego sterowiec. Stacja może zostać ponownie aktywowana, jeśli stworzenie wykona akcję i zda test Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 9}, jak udobruchać tchórzliwego ducha kapitana Valthana."
                             ],
                             [
                               "2",
-                              "Ogromne skrzydła smoka otaczają cię wirującym wirem popiołu tak silnym, że nawet osłony przeciwwiatrowe sterowca nie blokują go całkowicie. Zrób rzut obronny na Kondycję {@dc 13}, aby uniknąć wdychania popiołu. W przypadku nieudanego zapisu masz {@condition Poisoned|XPHB} stanie do końca twojej następnej tury."
+                              "Ogromne skrzydła smoka otaczają cię wirującym wirem popiołu tak silnym, że nawet osłony przeciwwiatrowe sterowca nie blokują go całkowicie. Zrób rzut obronny na Kondycję {@dc 13}, aby uniknąć wdychania popiołu. W przypadku nieudanego rzutu obronnego masz {@condition Poisoned|XPHB} stanie do końca twojej następnej tury."
                             ],
                             [
                               "3",
-                              "Smok rzuca się na kadłub Pustelnika. Zrób rzut obronny na Siłę {@dc 13}. W przypadku nieudanego zapisu masz {@condition Prone|XPHB} stan: schorzenie."
+                              "Smok rzuca się na kadłub Pustelnika. Zrób rzut obronny na Siłę {@dc 13}. W przypadku nieudanego rzutu obronnego masz {@condition Prone|XPHB} stan: schorzenie."
                             ],
                             [
                               "4",
-                              "Jedna z rąk pokładowych, trawiona przerażeniem, próbuje cię złapać. Zrób rzut obronny na Zręczność {@dc 13}. W przypadku nieudanego zapisu masz {@condition Grappled|XPHB} stan (ucieczka {@dc 10}). Postać, która bierze {@action Influence|XPHB} akcja uspokajająca rękę pokładową może wykonać test Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 13} czeka, pomagając ręce pokładowej odzyskać panowanie nad sobą i kończąc chwyt po udanym teście."
+                              "Jedna z rąk pokładowych, trawiona przerażeniem, próbuje cię złapać. Zrób rzut obronny na Zręczność {@dc 13}. W przypadku nieudanego rzutu obronnego masz {@condition Grappled|XPHB} stan (ucieczka {@dc 10}). Postać, która bierze {@action Influence|XPHB} akcja uspokajająca rękę pokładową może wykonać test Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 13} czeka, pomagając ręce pokładowej odzyskać panowanie nad sobą i kończąc chwyt po udanym teście."
                             ],
                             [
                               "5",
@@ -516,7 +516,7 @@
                   ]
                 },
                 "Winda towarowa znajduje się około 50 stóp od krawędzi doku, gdzie zacumowany jest {@i Pustelnik}. Osoby w windzie to baron Zorlan d'Cannith (średni {@creature Cannith Artificer|EFA}, szczegółowo opisany w {@book Eberron: Kuźnia Artificera|EFA}), jego orszak trzech wykutych w wojnie ochroniarzy (średni {@creature Warrior Veteran|XMM|Weterani Wojowników}) i Bastion, jego osobisty wykuty w wojnie ochroniarz (średni {@creature Guard Captain|XMM}). Czterech wojowników to Konstrukty, a nie humanoidalne istoty.",
-                "Postać, która wykonuje akcję {@action Study|XPHB} i pomyślnie przejdzie test Inteligencji ({@skill History|XPHB}) {@dc 11}, stwierdza, że smoczy znak i strój człowieka sugerują wysoką pozycję w {@book House Cannith|EFA|5|rodu Cannith}. Jeśli test zakończy się sukcesem na poziomie 5 lub więcej, postać rozpoznaje człowieka jako Zorlana d'Cannith, barona Cannith rządzącego Cannith East.",
+                "Postać, która wykonuje akcję {@action Study|XPHB} i pomyślnie przejdzie test Inteligencji ({@skill History|XPHB}) {@dc 11}, stwierdza, że smoczy znak i strój człowieka sugerują wysoką pozycję w {@book House Cannith|EFA|5|rodu Cannith}. Jeśli test zakończy się sukcesem o 5 lub więcej, postać rozpoznaje człowieka jako Zorlana d'Cannith, barona Cannith rządzącego Cannith East.",
                 {
                   "type": "entries",
                   "name": "Baron Zorlan d'Cannith",
@@ -677,7 +677,7 @@
             "Tekst pojawiający się w takim ramce należy przeczytać na głos lub sparafrazować dla graczy, gdy ich postacie po raz pierwszy dotrą do miejsca lub w określonych okolicznościach, zgodnie z opisem w tekście."
           ]
         },
-        "O ile nie zaznaczono inaczej, nazwy potworów w {@b pogrubiony} kierują cię do odpowiedniego bloku statystyk w {@i Podręcznik potwora}, a opisy magicznych przedmiotów można znaleźć w {@i Przewodnik Mistrza Lochów}.",
+        "O ile nie zaznaczono inaczej, nazwy potworów w {@b pogrubiony} kierują cię do odpowiedniego bloku statystyk w {@i Podręcznik potwora}, a opisy magicznych przedmiotów można znaleźć w {@i Przewodnik Mistrza Podziemi}.",
         {
           "type": "inset",
           "name": "Klan Soldorak",
@@ -714,7 +714,7 @@
                 "type": "internal",
                 "path": "adventure/FFotR/000-map-00.01-the-recluse.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "title": "Pustelnik",
               "credit": "Sean Macdonald",
               "width": 4096,
@@ -791,7 +791,7 @@
                   "name": "Wewnątrz sterowca",
                   "id": "00d",
                   "entries": [
-                    "Ze względu na przechyloną orientację statku, istoty znajdujące się wewnątrz statku muszą się wspinać, aby uzyskać dostęp do innych obszarów statku. Stworzenie bez Prędkości Wspinania, które próbuje wspiąć się do wnętrza statku, musi odnieść test Siły ({@skill Athletics|XPHB}) {@dc 11} lub upadnij."
+                    "Ze względu na przechyloną orientację statku, istoty znajdujące się wewnątrz statku muszą się wspinać, aby uzyskać dostęp do innych obszarów statku. Stworzenie bez Prędkości Wspinania, które próbuje wspiąć się do wnętrza statku, musi zdać test Siły ({@skill Athletics|XPHB}) {@dc 11} lub upadnij."
                   ]
                 },
                 {
@@ -799,7 +799,7 @@
                   "name": "Na pokładzie",
                   "id": "00e",
                   "entries": [
-                    "Istoty noszące uprzęże na pokładzie statku mogą wspinać się po pionowej powierzchni pokładu bez upadku. Stworzenie ma {@variantrule Disadvantage|XPHB} w rzutach ataku, mając na sobie uprząż.",
+                    "Istoty noszące uprzęże na pokładzie statku mogą wspinać się po pionowej powierzchni pokładu bez upadku. Stworzenie ma {@variantrule Disadvantage|XPHB|utrudnienie} w rzutach ataku, mając na sobie uprząż.",
                     "jako {@action Utilize|XPHB} akcję, istota może wykonać test Siły ({@skill Athletics|XPHB}) {@dc 11}, czy zdejmij uprząż, robiąc to bezpiecznie i nie upadając po pomyślnym sprawdzeniu. Kiedy istota bez uprzęży zostanie odepchnięta lub zdobędzie {@condition Prone|XPHB} warunek, stworzenie musi wykonać udany rzut obronny na Zręczność {@dc 11} lub upadek - potencjalnie poza statkiem i powodując jego śmierć."
                   ]
                 }
@@ -810,7 +810,7 @@
               "name": "Piraci",
               "id": "00f",
               "entries": [
-                "Czterech piratów (średni {@creature Bandit Captain|XMM|Kapitanowie Bandytów}) na pokładzie {@i Pustelnik}, również ubranych w uprzęże, atakuje postacie. Piraci pozostający na pokładzie własnych skyskiffów kontynuują próby zdobycia {@i Pustelnik}. Każdy skyskiff znajduje się 9 stóp od {@i Pustelnik}, załadował sterowiec harpunem za pomocą stacji załogi {@vehicle Lyrandar Skyskiff|EFA|Kabel holowniczy} i powoli ciągnie go w stronę swojej bazy operacyjnej w Górach Żelaznego Korzenia. Na pokładzie każdego z dwóch skyskiffów pozostaje jeden pirat (średni {@b Bandyta Kapitan})."
+                "Czterech piratów (średni {@creature Bandit Captain|XMM|Kapitanowie Bandytów}) na pokładzie {@i Pustelnik}, również ubranych w uprzęże, atakuje postacie. Piraci pozostający na pokładzie własnych skyskiffów kontynuują próby zdobycia {@i Pustelnik}. Każdy skyskiff znajduje się 30 stóp od {@i Pustelnik}, załadował sterowiec harpunem za pomocą stacji załogi {@vehicle Lyrandar Skyskiff|EFA|Kabel holowniczy} i powoli ciągnie go w stronę swojej bazy operacyjnej w Górach Żelaznego Korzenia. Na pokładzie każdego z dwóch skyskiffów pozostaje jeden pirat (średni {@b Bandyta Kapitan})."
               ]
             },
             {
@@ -819,7 +819,7 @@
               "id": "010",
               "entries": [
                 "Postać próbująca obsługiwać Hełm (patrz {@book Eberron: Kuźnia Artificera|EFA}, {@book chapter 7|EFA|7|Sterowanie statkiem powietrznym}) zauważa niezwykłą telepatyczną obecność, która dociera do niej, gdy jej dotyka. Obecność (opisana na pasku bocznym \"{@area Captain Valthan d'Lyrandar|011|x}\") jest początkowo {@variantrule Indifferent [Attitude]|XPHB|Obojętny} dla znaku.",
-                "Postać, która bierze {@action Influence|XPHB} akcji i odnosi sukces na test Charyzmy {@dc 17} ({@skill Deception|XPHB}, {@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) test zmienia nastawienie obecności do {@variantrule Friendly [Attitude]|XPHB|Przyjazny} i przekonuje go, aby pozwolił im uzyskać dostęp do działań Hełmu. Postacie posiadające biegłość w Narzędziach Nawigatora dokonują tego testu za pomocą {@variantrule Advantage|XPHB}, podczas gdy postacie posiadające Znak Burzy automatycznie pomyślnie przechodzą ten test. Nastawienie obecności zmienia się na {@variantrule Hostile [Attitude]|XPHB|Wrogi} jeśli kontrola nie powiedzie się o 5 lub więcej.",
+                "Postać, która bierze {@action Influence|XPHB} akcji i odnosi sukces na test Charyzmy {@dc 17} ({@skill Deception|XPHB}, {@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) test zmienia nastawienie obecności do {@variantrule Friendly [Attitude]|XPHB|Przyjazny} i przekonuje go, aby pozwolił im uzyskać dostęp do działań Hełmu. Postacie posiadające biegłość w Narzędziach Nawigatora dokonują tego testu za pomocą {@variantrule Advantage|XPHB|przewagi}, podczas gdy postacie posiadające Znak Burzy automatycznie pomyślnie przechodzą ten test. Nastawienie obecności zmienia się na {@variantrule Hostile [Attitude]|XPHB|Wrogi} jeśli test nie uda się o 5 lub więcej.",
                 {
                   "type": "inset",
                   "name": "Kapitan Valthan D'lyrandar",
@@ -852,7 +852,7 @@
             "Krasnolud Kreffik (Średni {@creature Cannith Artificer|EFA}) i dwaj pozostali członkowie załogi są wdzięczni, że postacie odstraszyły piratów, ale także dlatego, że odkryli, jak odzyskać kontrolę nad {@i Pustelnik}. Kreffik jest mądry i rozumie, że etyka i zasady służą jedynie jako przeszkoda w zajęciach akademickich. Nie ma żadnych zastrzeżeń do kłamstwa, jeśli chodzi o ochronę swoich badań, celów finansowych lub reputacji klanu. Przygodę rozpoczyna z nastawieniem {@variantrule Friendly [Attitude]|XPHB|Przyjazny} do bohaterów.",
             "Kreffik twierdzi, że nie wie, jakie motywacje kierują się piraci, próbując przejąć kontrolę nad {@i Pustelnik}, ale postać, która podejmuje akcję {@action Search|XPHB} i wykonuje udany test Mądrości ({@skill Insight|XPHB}) {@dc 15}, zauważa, że coś ukrywa. Kreffik wyznaje prawdę i oferuje ujawnienie swojego ładunku postaciom, jeśli postać wykona akcję {@action Influence|XPHB} i pomyślnie przejdzie test Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 15}.",
             "Prowadząc ich do ładowni {@i Pustelnik}, Kreffik otwiera jedną ze skrzyń, odsłaniając stojak z delikatnymi fiolkami rzadkiego, zielonego płynu, który według niego jest \"esencją intuicji\". Jednak stojak to kolejny podstęp; jeśli zostanie usunięty, pod nim leżą szczątki martwego wojownika. Pośpiesznie przyznaje, że Karrnath dobrze płaci za takie \"materiały\" do wykorzystania w wzmacnianiu armii nieumarłych - stara praktyka, o której naród otwarcie twierdzi, że nie jest już stosowana.",
-            "Twierdzi, że {@area Clan Soldorak|005|x} nigdy wcześniej nie zajmował się tym handlem. Postać, która wykonuje akcję {@action Search|XPHB} i pomyślnie wykona test Mądrości ({@skill Insight|XPHB}) {@dc 20}, stwierdza, że jest to kłamstwo; Klan Soldorak zajmuje się śledzeniem takich rzeczy od wielu lat. Chociaż Kreffik opiera się próbom zakłócenia przesyłki przez bohaterów, zdaje sobie sprawę, że łatwiej powiedzieć, niż zrobić, aby powstrzymać bohaterów przed zakłóceniem jego misji. To powiedziawszy, nie jest z pustymi rękami; jedna z sześciu skrzyń zawiera {@creature Helmed Horror|XMM} (odporny na zaklęcia {@spell Fireball|XPHB}, {@spell Shocking Grasp|XPHB} i {@spell Spirit Guardians|XPHB}), który wybucha na jego rozkaz.",
+            "Twierdzi, że {@area Clan Soldorak|005|x} nigdy wcześniej nie zajmował się tym handlem. Postać, która wykonuje akcję {@action Search|XPHB} i pomyślnie wykona test Mądrości ({@skill Insight|XPHB}) {@dc 20}, stwierdza, że jest to kłamstwo; Klan Soldorak zajmuje się śledzeniem takich rzeczy od wielu lat. Chociaż Kreffik opiera się próbom zakłócenia przesyłki przez bohaterów, zdaje sobie sprawę, że łatwiej powiedzieć, niż zrobić, aby powstrzymać bohaterów przed zakłóceniem jego misji. To powiedziawszy, nie jest z pustymi rękami; jedna z sześciu skrzyń zawiera {@creature Helmed Horror|XMM} (niewrażliwy na zaklęcia {@spell Fireball|XPHB}, {@spell Shocking Grasp|XPHB} i {@spell Spirit Guardians|XPHB}), który wybucha na jego rozkaz.",
             {
               "type": "entries",
               "name": "Skarb",
@@ -907,7 +907,7 @@
               "name": "Wewnątrz sterowca",
               "id": "00d",
               "entries": [
-                "Ze względu na przechyloną orientację statku, istoty znajdujące się wewnątrz statku muszą się wspinać, aby uzyskać dostęp do innych obszarów statku. Stworzenie bez Prędkości Wspinania, które próbuje wspiąć się do wnętrza statku, musi odnieść test Siły ({@skill Athletics|XPHB}) {@dc 11} lub upadnij."
+                "Ze względu na przechyloną orientację statku, istoty znajdujące się wewnątrz statku muszą się wspinać, aby uzyskać dostęp do innych obszarów statku. Stworzenie bez Prędkości Wspinania, które próbuje wspiąć się do wnętrza statku, musi zdać test Siły ({@skill Athletics|XPHB}) {@dc 11} lub upadnij."
               ]
             },
             {
@@ -915,7 +915,7 @@
               "name": "Na pokładzie",
               "id": "00e",
               "entries": [
-                "Istoty noszące uprzęże na pokładzie statku mogą wspinać się po pionowej powierzchni pokładu bez upadku. Stworzenie ma {@variantrule Disadvantage|XPHB} w rzutach ataku, mając na sobie uprząż.",
+                "Istoty noszące uprzęże na pokładzie statku mogą wspinać się po pionowej powierzchni pokładu bez upadku. Stworzenie ma {@variantrule Disadvantage|XPHB|utrudnienie} w rzutach ataku, mając na sobie uprząż.",
                 "jako {@action Utilize|XPHB} akcję, istota może wykonać test Siły ({@skill Athletics|XPHB}) {@dc 11}, czy zdejmij uprząż, robiąc to bezpiecznie i nie upadając po pomyślnym sprawdzeniu. Kiedy istota bez uprzęży zostanie odepchnięta lub zdobędzie {@condition Prone|XPHB} warunek, stworzenie musi wykonać udany rzut obronny na Zręczność {@dc 11} lub upadek - potencjalnie poza statkiem i powodując jego śmierć."
               ]
             }
@@ -926,7 +926,7 @@
           "name": "Piraci",
           "id": "00f",
           "entries": [
-            "Czterech piratów (średni {@creature Bandit Captain|XMM|Kapitanowie Bandytów}) na pokładzie {@i Pustelnik}, również ubranych w uprzęże, atakuje postacie. Piraci pozostający na pokładzie własnych skyskiffów kontynuują próby zdobycia {@i Pustelnik}. Każdy skyskiff znajduje się 9 stóp od {@i Pustelnik}, załadował sterowiec harpunem za pomocą stacji załogi {@vehicle Lyrandar Skyskiff|EFA|Kabel holowniczy} i powoli ciągnie go w stronę swojej bazy operacyjnej w Górach Żelaznego Korzenia. Na pokładzie każdego z dwóch skyskiffów pozostaje jeden pirat (średni {@b Bandyta Kapitan})."
+            "Czterech piratów (średni {@creature Bandit Captain|XMM|Kapitanowie Bandytów}) na pokładzie {@i Pustelnik}, również ubranych w uprzęże, atakuje postacie. Piraci pozostający na pokładzie własnych skyskiffów kontynuują próby zdobycia {@i Pustelnik}. Każdy skyskiff znajduje się 30 stóp od {@i Pustelnik}, załadował sterowiec harpunem za pomocą stacji załogi {@vehicle Lyrandar Skyskiff|EFA|Kabel holowniczy} i powoli ciągnie go w stronę swojej bazy operacyjnej w Górach Żelaznego Korzenia. Na pokładzie każdego z dwóch skyskiffów pozostaje jeden pirat (średni {@b Bandyta Kapitan})."
           ]
         },
         {
@@ -935,7 +935,7 @@
           "id": "010",
           "entries": [
             "Postać próbująca obsługiwać Hełm (patrz {@book Eberron: Kuźnia Artificera|EFA}, {@book chapter 7|EFA|7|Sterowanie statkiem powietrznym}) zauważa niezwykłą telepatyczną obecność, która dociera do niej, gdy jej dotyka. Obecność (opisana na pasku bocznym \"{@area Captain Valthan d'Lyrandar|011|x}\") jest początkowo {@variantrule Indifferent [Attitude]|XPHB|Obojętny} dla znaku.",
-            "Postać, która bierze {@action Influence|XPHB} akcji i odnosi sukces na test Charyzmy {@dc 17} ({@skill Deception|XPHB}, {@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) test zmienia nastawienie obecności do {@variantrule Friendly [Attitude]|XPHB|Przyjazny} i przekonuje go, aby pozwolił im uzyskać dostęp do działań Hełmu. Postacie posiadające biegłość w Narzędziach Nawigatora dokonują tego testu za pomocą {@variantrule Advantage|XPHB}, podczas gdy postacie posiadające Znak Burzy automatycznie pomyślnie przechodzą ten test. Nastawienie obecności zmienia się na {@variantrule Hostile [Attitude]|XPHB|Wrogi} jeśli kontrola nie powiedzie się o 5 lub więcej.",
+            "Postać, która bierze {@action Influence|XPHB} akcji i odnosi sukces na test Charyzmy {@dc 17} ({@skill Deception|XPHB}, {@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) test zmienia nastawienie obecności do {@variantrule Friendly [Attitude]|XPHB|Przyjazny} i przekonuje go, aby pozwolił im uzyskać dostęp do działań Hełmu. Postacie posiadające biegłość w Narzędziach Nawigatora dokonują tego testu za pomocą {@variantrule Advantage|XPHB|przewagi}, podczas gdy postacie posiadające Znak Burzy automatycznie pomyślnie przechodzą ten test. Nastawienie obecności zmienia się na {@variantrule Hostile [Attitude]|XPHB|Wrogi} jeśli test nie uda się o 5 lub więcej.",
             {
               "type": "inset",
               "name": "Kapitan Valthan D'lyrandar",
@@ -1009,7 +1009,7 @@
           "name": "Wewnątrz sterowca",
           "id": "00d",
           "entries": [
-            "Ze względu na przechyloną orientację statku, istoty znajdujące się wewnątrz statku muszą się wspinać, aby uzyskać dostęp do innych obszarów statku. Stworzenie bez Prędkości Wspinania, które próbuje wspiąć się do wnętrza statku, musi odnieść test Siły ({@skill Athletics|XPHB}) {@dc 11} lub upadnij."
+            "Ze względu na przechyloną orientację statku, istoty znajdujące się wewnątrz statku muszą się wspinać, aby uzyskać dostęp do innych obszarów statku. Stworzenie bez Prędkości Wspinania, które próbuje wspiąć się do wnętrza statku, musi zdać test Siły ({@skill Athletics|XPHB}) {@dc 11} lub upadnij."
           ]
         },
         {
@@ -1017,7 +1017,7 @@
           "name": "Na pokładzie",
           "id": "00e",
           "entries": [
-            "Istoty noszące uprzęże na pokładzie statku mogą wspinać się po pionowej powierzchni pokładu bez upadku. Stworzenie ma {@variantrule Disadvantage|XPHB} w rzutach ataku, mając na sobie uprząż.",
+            "Istoty noszące uprzęże na pokładzie statku mogą wspinać się po pionowej powierzchni pokładu bez upadku. Stworzenie ma {@variantrule Disadvantage|XPHB|utrudnienie} w rzutach ataku, mając na sobie uprząż.",
             "jako {@action Utilize|XPHB} akcję, istota może wykonać test Siły ({@skill Athletics|XPHB}) {@dc 11}, czy zdejmij uprząż, robiąc to bezpiecznie i nie upadając po pomyślnym sprawdzeniu. Kiedy istota bez uprzęży zostanie odepchnięta lub zdobędzie {@condition Prone|XPHB} warunek, stworzenie musi wykonać udany rzut obronny na Zręczność {@dc 11} lub upadek - potencjalnie poza statkiem i powodując jego śmierć."
           ]
         }
@@ -1028,7 +1028,7 @@
       "name": "Wewnątrz sterowca",
       "id": "00d",
       "entries": [
-        "Ze względu na przechyloną orientację statku, istoty znajdujące się wewnątrz statku muszą się wspinać, aby uzyskać dostęp do innych obszarów statku. Stworzenie bez Prędkości Wspinania, które próbuje wspiąć się do wnętrza statku, musi odnieść test Siły ({@skill Athletics|XPHB}) {@dc 11} lub upadnij."
+        "Ze względu na przechyloną orientację statku, istoty znajdujące się wewnątrz statku muszą się wspinać, aby uzyskać dostęp do innych obszarów statku. Stworzenie bez Prędkości Wspinania, które próbuje wspiąć się do wnętrza statku, musi zdać test Siły ({@skill Athletics|XPHB}) {@dc 11} lub upadnij."
       ]
     },
     "0:00e": {
@@ -1036,7 +1036,7 @@
       "name": "Na pokładzie",
       "id": "00e",
       "entries": [
-        "Istoty noszące uprzęże na pokładzie statku mogą wspinać się po pionowej powierzchni pokładu bez upadku. Stworzenie ma {@variantrule Disadvantage|XPHB} w rzutach ataku, mając na sobie uprząż.",
+        "Istoty noszące uprzęże na pokładzie statku mogą wspinać się po pionowej powierzchni pokładu bez upadku. Stworzenie ma {@variantrule Disadvantage|XPHB|utrudnienie} w rzutach ataku, mając na sobie uprząż.",
         "jako {@action Utilize|XPHB} akcję, istota może wykonać test Siły ({@skill Athletics|XPHB}) {@dc 11}, czy zdejmij uprząż, robiąc to bezpiecznie i nie upadając po pomyślnym sprawdzeniu. Kiedy istota bez uprzęży zostanie odepchnięta lub zdobędzie {@condition Prone|XPHB} warunek, stworzenie musi wykonać udany rzut obronny na Zręczność {@dc 11} lub upadek - potencjalnie poza statkiem i powodując jego śmierć."
       ]
     },
@@ -1045,7 +1045,7 @@
       "name": "Piraci",
       "id": "00f",
       "entries": [
-        "Czterech piratów (średni {@creature Bandit Captain|XMM|Kapitanowie Bandytów}) na pokładzie {@i Pustelnik}, również ubranych w uprzęże, atakuje postacie. Piraci pozostający na pokładzie własnych skyskiffów kontynuują próby zdobycia {@i Pustelnik}. Każdy skyskiff znajduje się 9 stóp od {@i Pustelnik}, załadował sterowiec harpunem za pomocą stacji załogi {@vehicle Lyrandar Skyskiff|EFA|Kabel holowniczy} i powoli ciągnie go w stronę swojej bazy operacyjnej w Górach Żelaznego Korzenia. Na pokładzie każdego z dwóch skyskiffów pozostaje jeden pirat (średni {@b Bandyta Kapitan})."
+        "Czterech piratów (średni {@creature Bandit Captain|XMM|Kapitanowie Bandytów}) na pokładzie {@i Pustelnik}, również ubranych w uprzęże, atakuje postacie. Piraci pozostający na pokładzie własnych skyskiffów kontynuują próby zdobycia {@i Pustelnik}. Każdy skyskiff znajduje się 30 stóp od {@i Pustelnik}, załadował sterowiec harpunem za pomocą stacji załogi {@vehicle Lyrandar Skyskiff|EFA|Kabel holowniczy} i powoli ciągnie go w stronę swojej bazy operacyjnej w Górach Żelaznego Korzenia. Na pokładzie każdego z dwóch skyskiffów pozostaje jeden pirat (średni {@b Bandyta Kapitan})."
       ]
     },
     "0:010": {
@@ -1054,7 +1054,7 @@
       "id": "010",
       "entries": [
         "Postać próbująca obsługiwać Hełm (patrz {@book Eberron: Kuźnia Artificera|EFA}, {@book chapter 7|EFA|7|Sterowanie statkiem powietrznym}) zauważa niezwykłą telepatyczną obecność, która dociera do niej, gdy jej dotyka. Obecność (opisana na pasku bocznym \"{@area Captain Valthan d'Lyrandar|011|x}\") jest początkowo {@variantrule Indifferent [Attitude]|XPHB|Obojętny} dla znaku.",
-        "Postać, która bierze {@action Influence|XPHB} akcji i odnosi sukces na test Charyzmy {@dc 17} ({@skill Deception|XPHB}, {@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) test zmienia nastawienie obecności do {@variantrule Friendly [Attitude]|XPHB|Przyjazny} i przekonuje go, aby pozwolił im uzyskać dostęp do działań Hełmu. Postacie posiadające biegłość w Narzędziach Nawigatora dokonują tego testu za pomocą {@variantrule Advantage|XPHB}, podczas gdy postacie posiadające Znak Burzy automatycznie pomyślnie przechodzą ten test. Nastawienie obecności zmienia się na {@variantrule Hostile [Attitude]|XPHB|Wrogi} jeśli kontrola nie powiedzie się o 5 lub więcej.",
+        "Postać, która bierze {@action Influence|XPHB} akcji i odnosi sukces na test Charyzmy {@dc 17} ({@skill Deception|XPHB}, {@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) test zmienia nastawienie obecności do {@variantrule Friendly [Attitude]|XPHB|Przyjazny} i przekonuje go, aby pozwolił im uzyskać dostęp do działań Hełmu. Postacie posiadające biegłość w Narzędziach Nawigatora dokonują tego testu za pomocą {@variantrule Advantage|XPHB|przewagi}, podczas gdy postacie posiadające Znak Burzy automatycznie pomyślnie przechodzą ten test. Nastawienie obecności zmienia się na {@variantrule Hostile [Attitude]|XPHB|Wrogi} jeśli test nie uda się o 5 lub więcej.",
         {
           "type": "inset",
           "name": "Kapitan Valthan D'lyrandar",
@@ -1085,7 +1085,7 @@
         "Krasnolud Kreffik (Średni {@creature Cannith Artificer|EFA}) i dwaj pozostali członkowie załogi są wdzięczni, że postacie odstraszyły piratów, ale także dlatego, że odkryli, jak odzyskać kontrolę nad {@i Pustelnik}. Kreffik jest mądry i rozumie, że etyka i zasady służą jedynie jako przeszkoda w zajęciach akademickich. Nie ma żadnych zastrzeżeń do kłamstwa, jeśli chodzi o ochronę swoich badań, celów finansowych lub reputacji klanu. Przygodę rozpoczyna z nastawieniem {@variantrule Friendly [Attitude]|XPHB|Przyjazny} do bohaterów.",
         "Kreffik twierdzi, że nie wie, jakie motywacje kierują się piraci, próbując przejąć kontrolę nad {@i Pustelnik}, ale postać, która podejmuje akcję {@action Search|XPHB} i wykonuje udany test Mądrości ({@skill Insight|XPHB}) {@dc 15}, zauważa, że coś ukrywa. Kreffik wyznaje prawdę i oferuje ujawnienie swojego ładunku postaciom, jeśli postać wykona akcję {@action Influence|XPHB} i pomyślnie przejdzie test Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 15}.",
         "Prowadząc ich do ładowni {@i Pustelnik}, Kreffik otwiera jedną ze skrzyń, odsłaniając stojak z delikatnymi fiolkami rzadkiego, zielonego płynu, który według niego jest \"esencją intuicji\". Jednak stojak to kolejny podstęp; jeśli zostanie usunięty, pod nim leżą szczątki martwego wojownika. Pośpiesznie przyznaje, że Karrnath dobrze płaci za takie \"materiały\" do wykorzystania w wzmacnianiu armii nieumarłych - stara praktyka, o której naród otwarcie twierdzi, że nie jest już stosowana.",
-        "Twierdzi, że {@area Clan Soldorak|005|x} nigdy wcześniej nie zajmował się tym handlem. Postać, która wykonuje akcję {@action Search|XPHB} i pomyślnie wykona test Mądrości ({@skill Insight|XPHB}) {@dc 20}, stwierdza, że jest to kłamstwo; Klan Soldorak zajmuje się śledzeniem takich rzeczy od wielu lat. Chociaż Kreffik opiera się próbom zakłócenia przesyłki przez bohaterów, zdaje sobie sprawę, że łatwiej powiedzieć, niż zrobić, aby powstrzymać bohaterów przed zakłóceniem jego misji. To powiedziawszy, nie jest z pustymi rękami; jedna z sześciu skrzyń zawiera {@creature Helmed Horror|XMM} (odporny na zaklęcia {@spell Fireball|XPHB}, {@spell Shocking Grasp|XPHB} i {@spell Spirit Guardians|XPHB}), który wybucha na jego rozkaz.",
+        "Twierdzi, że {@area Clan Soldorak|005|x} nigdy wcześniej nie zajmował się tym handlem. Postać, która wykonuje akcję {@action Search|XPHB} i pomyślnie wykona test Mądrości ({@skill Insight|XPHB}) {@dc 20}, stwierdza, że jest to kłamstwo; Klan Soldorak zajmuje się śledzeniem takich rzeczy od wielu lat. Chociaż Kreffik opiera się próbom zakłócenia przesyłki przez bohaterów, zdaje sobie sprawę, że łatwiej powiedzieć, niż zrobić, aby powstrzymać bohaterów przed zakłóceniem jego misji. To powiedziawszy, nie jest z pustymi rękami; jedna z sześciu skrzyń zawiera {@creature Helmed Horror|XMM} (niewrażliwy na zaklęcia {@spell Fireball|XPHB}, {@spell Shocking Grasp|XPHB} i {@spell Spirit Guardians|XPHB}), który wybucha na jego rozkaz.",
         {
           "type": "entries",
           "name": "Skarb",
@@ -1123,7 +1123,7 @@
               "name": "Pogoda",
               "id": "016",
               "entries": [
-                "Na początku każdego dnia podróży rzuć {@dice 1d6} i sprawdź tabelę pogody podróży sterowcem, aby określić pogodę, jaka czeka bohaterów tego dnia. Pogoda ta określa także odległość spotkania i ST Mądrości ({@skill Survival|XPHB}) kontrole mające na celu uniknięcie zgubienia się, jak pokazano w {@table Encounter Distance; Airship Travel Conditions|EFA|Tabela warunków podróży sterowcem}.",
+                "Na początku każdego dnia podróży rzuć {@dice 1d6} i sprawdź tabelę pogody podróży sterowcem, aby określić pogodę, jaka czeka bohaterów tego dnia. Pogoda ta określa także odległość spotkania i ST testów Mądrości ({@skill Survival|XPHB}) mające na celu uniknięcie zgubienia się, jak pokazano w {@table Encounter Distance; Airship Travel Conditions|EFA|Tabela warunków podróży sterowcem}.",
                 {
                   "type": "table",
                   "caption": "Pogoda dla podróży sterowcem",
@@ -1157,8 +1157,8 @@
               "name": "Sterowanie",
               "id": "017",
               "entries": [
-                "Pilot sterowca podlega zasadom podróży dłuższych (powyżej 8 godzin dziennie) zawartym w {@book Dungeon Master's Guide|XDMG|1|Tempo podróży}. Postacie potrafiące połączyć się z hełmem {@i Pustelnik} i znajdującym się w nim duchem mogą na zmianę pilotować statek, umożliwiając mu poruszanie się przez ponad 8 godzin dziennie.",
-                "Postać posługująca się Hełmem tworzy Mądrość ({@skill Survival|XPHB}) na koniec swojej ośmiogodzinnej zmiany sprawdzają ST odpowiedni do warunków podróży, jak pokazano w kolumnie ST Nawigacja w {@table Encounter Distance; Airship Travel Conditions|EFA|Tabela warunków podróży sterowcem}. Sterowiec zbacza z kursu po nieudanej kontroli, co wydłuża jego podróż {@dice 1d4} dni. Inny członek załogi może przejąć {@action Help|XPHB} działania wspomagające tę kontrolę, czy spędzają całą zmianę pomagając pilotowi."
+                "Pilot sterowca podlega zasadom podróży dłuższych (powyżej 8 godzin dziennie) zawartym w {@book Dungeon Master's Guide|XDMG|1|Tempo Podróży}. Postacie potrafiące połączyć się z hełmem {@i Pustelnik} i znajdującym się w nim duchem mogą na zmianę pilotować statek, umożliwiając mu poruszanie się przez ponad 8 godzin dziennie.",
+                "Postać posługująca się Hełmem tworzy Mądrość ({@skill Survival|XPHB}) na koniec swojej ośmiogodzinnej zmiany sprawdzają ST odpowiedni do warunków podróży, jak pokazano w kolumnie ST Nawigacja w {@table Encounter Distance; Airship Travel Conditions|EFA|Tabela warunków podróży sterowcem}. Sterowiec zbacza z kursu po nieudanym teście, co wydłuża jego podróż {@dice 1d4} dni. Inny członek załogi może przejąć {@action Help|XPHB} działania wspomagające ten test, czy spędzają całą zmianę pomagając pilotowi."
               ]
             },
             {
@@ -1259,7 +1259,7 @@
                   "name": "Rozumowanie z Brynshal'duunem",
                   "id": "022",
                   "entries": [
-                    "Postać, która bierze {@action Influence|XPHB} podjęcie działań zmierzających do pertraktacji z Brynshal'duunem może spowodować test Charyzmy ({@skill Deception|XPHB} lub {@skill Persuasion|XPHB}) {@dc 15}; postać, która zawiera wzmiankę o Smoczej Przepowiedni, sprawdza to za pomocą {@variantrule Advantage|XPHB}. Po udanym teście postawa Brynshal'duuna poprawia się o jeden stopień: z {@variantrule Hostile [Attitude]|XPHB|Wrogi} do {@variantrule Indifferent [Attitude]|XPHB|Obojętny} lub od Obojętny do {@variantrule Friendly [Attitude]|XPHB|Przyjazny}.",
+                    "Postać, która bierze {@action Influence|XPHB} podjęcie działań zmierzających do pertraktacji z Brynshal'duunem może spowodować test Charyzmy ({@skill Deception|XPHB} lub {@skill Persuasion|XPHB}) {@dc 15}; postać, która zawiera wzmiankę o Smoczej Przepowiedni, sprawdza to za pomocą {@variantrule Advantage|XPHB|przewagi}. Po udanym teście postawa Brynshal'duuna poprawia się o jeden stopień: z {@variantrule Hostile [Attitude]|XPHB|Wrogi} do {@variantrule Indifferent [Attitude]|XPHB|Obojętny} lub od Obojętny do {@variantrule Friendly [Attitude]|XPHB|Przyjazny}.",
                     "Brynshal'duun pozwala postaciom odejść bez dalszych incydentów, jeśli ich nastawienie zmieni się na Przyjazne."
                   ]
                 }
@@ -1270,7 +1270,7 @@
               "name": "Ucieczka przed Smokiem",
               "id": "023",
               "entries": [
-                "Jeśli bohaterowie zdecydują się raczej uciec niż walczyć, Brynshal'duun rusza w pościg. Skorzystaj z zasad uruchamiania pościgów w {@book chapter 3|XDMG|2|Pościgi} z {@i Przewodnik Mistrza Lochów} oprócz poniższych sekcji. Pościg rozpoczyna się, gdy smok krąży 120 stóp za {@i Pustelnik}. Smok inicjuje walkę, jeśli złapie statek.",
+                "Jeśli bohaterowie zdecydują się raczej uciec niż walczyć, Brynshal'duun rusza w pościg. Skorzystaj z zasad uruchamiania pościgów w {@book chapter 3|XDMG|2|Pościgi} z {@i Przewodnik Mistrza Podziemi} oprócz poniższych sekcji. Pościg rozpoczyna się, gdy smok krąży 120 stóp za {@i Pustelnik}. Smok inicjuje walkę, jeśli złapie statek.",
                 {
                   "type": "entries",
                   "name": "Ukrywanie sterowca",
@@ -1307,19 +1307,19 @@
                       "rows": [
                         [
                           "1",
-                          "Jedna z przypadkowych stacji załogi wyłącza się, gdy można wyczuć fale strachu emanujące z rdzenia żywiołu zasilającego sterowiec. Stacja może zostać ponownie aktywowana, jeśli stworzenie wykona akcję i zakończy się sukcesem w teście Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 9}, jak udobruchać tchórzliwego ducha kapitana Valthana."
+                          "Jedna z przypadkowych stacji załogi wyłącza się, gdy można wyczuć fale strachu emanujące z rdzenia żywiołu zasilającego sterowiec. Stacja może zostać ponownie aktywowana, jeśli stworzenie wykona akcję i zda test Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 9}, jak udobruchać tchórzliwego ducha kapitana Valthana."
                         ],
                         [
                           "2",
-                          "Ogromne skrzydła smoka otaczają cię wirującym wirem popiołu tak silnym, że nawet osłony przeciwwiatrowe sterowca nie blokują go całkowicie. Zrób rzut obronny na Kondycję {@dc 13}, aby uniknąć wdychania popiołu. W przypadku nieudanego zapisu masz {@condition Poisoned|XPHB} stanie do końca twojej następnej tury."
+                          "Ogromne skrzydła smoka otaczają cię wirującym wirem popiołu tak silnym, że nawet osłony przeciwwiatrowe sterowca nie blokują go całkowicie. Zrób rzut obronny na Kondycję {@dc 13}, aby uniknąć wdychania popiołu. W przypadku nieudanego rzutu obronnego masz {@condition Poisoned|XPHB} stanie do końca twojej następnej tury."
                         ],
                         [
                           "3",
-                          "Smok rzuca się na kadłub Pustelnika. Zrób rzut obronny na Siłę {@dc 13}. W przypadku nieudanego zapisu masz {@condition Prone|XPHB} stan: schorzenie."
+                          "Smok rzuca się na kadłub Pustelnika. Zrób rzut obronny na Siłę {@dc 13}. W przypadku nieudanego rzutu obronnego masz {@condition Prone|XPHB} stan: schorzenie."
                         ],
                         [
                           "4",
-                          "Jedna z rąk pokładowych, trawiona przerażeniem, próbuje cię złapać. Zrób rzut obronny na Zręczność {@dc 13}. W przypadku nieudanego zapisu masz {@condition Grappled|XPHB} stan (ucieczka {@dc 10}). Postać, która bierze {@action Influence|XPHB} akcja uspokajająca rękę pokładową może wykonać test Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 13} czeka, pomagając ręce pokładowej odzyskać panowanie nad sobą i kończąc chwyt po udanym teście."
+                          "Jedna z rąk pokładowych, trawiona przerażeniem, próbuje cię złapać. Zrób rzut obronny na Zręczność {@dc 13}. W przypadku nieudanego rzutu obronnego masz {@condition Grappled|XPHB} stan (ucieczka {@dc 10}). Postać, która bierze {@action Influence|XPHB} akcja uspokajająca rękę pokładową może wykonać test Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 13} czeka, pomagając ręce pokładowej odzyskać panowanie nad sobą i kończąc chwyt po udanym teście."
                         ],
                         [
                           "5",
@@ -1357,7 +1357,7 @@
               ]
             },
             "Winda towarowa znajduje się około 50 stóp od krawędzi doku, gdzie zacumowany jest {@i Pustelnik}. Osoby w windzie to baron Zorlan d'Cannith (średni {@creature Cannith Artificer|EFA}, szczegółowo opisany w {@book Eberron: Kuźnia Artificera|EFA}), jego orszak trzech wykutych w wojnie ochroniarzy (średni {@creature Warrior Veteran|XMM|Weterani Wojowników}) i Bastion, jego osobisty wykuty w wojnie ochroniarz (średni {@creature Guard Captain|XMM}). Czterech wojowników to Konstrukty, a nie humanoidalne istoty.",
-            "Postać, która wykonuje akcję {@action Study|XPHB} i pomyślnie przejdzie test Inteligencji ({@skill History|XPHB}) {@dc 11}, stwierdza, że smoczy znak i strój człowieka sugerują wysoką pozycję w {@book House Cannith|EFA|5|rodu Cannith}. Jeśli test zakończy się sukcesem na poziomie 5 lub więcej, postać rozpoznaje człowieka jako Zorlana d'Cannith, barona Cannith rządzącego Cannith East.",
+            "Postać, która wykonuje akcję {@action Study|XPHB} i pomyślnie przejdzie test Inteligencji ({@skill History|XPHB}) {@dc 11}, stwierdza, że smoczy znak i strój człowieka sugerują wysoką pozycję w {@book House Cannith|EFA|5|rodu Cannith}. Jeśli test zakończy się sukcesem o 5 lub więcej, postać rozpoznaje człowieka jako Zorlana d'Cannith, barona Cannith rządzącego Cannith East.",
             {
               "type": "entries",
               "name": "Baron Zorlan d'Cannith",
@@ -1402,7 +1402,7 @@
           "name": "Pogoda",
           "id": "016",
           "entries": [
-            "Na początku każdego dnia podróży rzuć {@dice 1d6} i sprawdź tabelę pogody podróży sterowcem, aby określić pogodę, jaka czeka bohaterów tego dnia. Pogoda ta określa także odległość spotkania i ST Mądrości ({@skill Survival|XPHB}) kontrole mające na celu uniknięcie zgubienia się, jak pokazano w {@table Encounter Distance; Airship Travel Conditions|EFA|Tabela warunków podróży sterowcem}.",
+            "Na początku każdego dnia podróży rzuć {@dice 1d6} i sprawdź tabelę pogody podróży sterowcem, aby określić pogodę, jaka czeka bohaterów tego dnia. Pogoda ta określa także odległość spotkania i ST testów Mądrości ({@skill Survival|XPHB}) mające na celu uniknięcie zgubienia się, jak pokazano w {@table Encounter Distance; Airship Travel Conditions|EFA|Tabela warunków podróży sterowcem}.",
             {
               "type": "table",
               "caption": "Pogoda dla podróży sterowcem",
@@ -1436,8 +1436,8 @@
           "name": "Sterowanie",
           "id": "017",
           "entries": [
-            "Pilot sterowca podlega zasadom podróży dłuższych (powyżej 8 godzin dziennie) zawartym w {@book Dungeon Master's Guide|XDMG|1|Tempo podróży}. Postacie potrafiące połączyć się z hełmem {@i Pustelnik} i znajdującym się w nim duchem mogą na zmianę pilotować statek, umożliwiając mu poruszanie się przez ponad 8 godzin dziennie.",
-            "Postać posługująca się Hełmem tworzy Mądrość ({@skill Survival|XPHB}) na koniec swojej ośmiogodzinnej zmiany sprawdzają ST odpowiedni do warunków podróży, jak pokazano w kolumnie ST Nawigacja w {@table Encounter Distance; Airship Travel Conditions|EFA|Tabela warunków podróży sterowcem}. Sterowiec zbacza z kursu po nieudanej kontroli, co wydłuża jego podróż {@dice 1d4} dni. Inny członek załogi może przejąć {@action Help|XPHB} działania wspomagające tę kontrolę, czy spędzają całą zmianę pomagając pilotowi."
+            "Pilot sterowca podlega zasadom podróży dłuższych (powyżej 8 godzin dziennie) zawartym w {@book Dungeon Master's Guide|XDMG|1|Tempo Podróży}. Postacie potrafiące połączyć się z hełmem {@i Pustelnik} i znajdującym się w nim duchem mogą na zmianę pilotować statek, umożliwiając mu poruszanie się przez ponad 8 godzin dziennie.",
+            "Postać posługująca się Hełmem tworzy Mądrość ({@skill Survival|XPHB}) na koniec swojej ośmiogodzinnej zmiany sprawdzają ST odpowiedni do warunków podróży, jak pokazano w kolumnie ST Nawigacja w {@table Encounter Distance; Airship Travel Conditions|EFA|Tabela warunków podróży sterowcem}. Sterowiec zbacza z kursu po nieudanym teście, co wydłuża jego podróż {@dice 1d4} dni. Inny członek załogi może przejąć {@action Help|XPHB} działania wspomagające ten test, czy spędzają całą zmianę pomagając pilotowi."
           ]
         },
         {
@@ -1464,7 +1464,7 @@
       "name": "Pogoda",
       "id": "016",
       "entries": [
-        "Na początku każdego dnia podróży rzuć {@dice 1d6} i sprawdź tabelę pogody podróży sterowcem, aby określić pogodę, jaka czeka bohaterów tego dnia. Pogoda ta określa także odległość spotkania i ST Mądrości ({@skill Survival|XPHB}) kontrole mające na celu uniknięcie zgubienia się, jak pokazano w {@table Encounter Distance; Airship Travel Conditions|EFA|Tabela warunków podróży sterowcem}.",
+        "Na początku każdego dnia podróży rzuć {@dice 1d6} i sprawdź tabelę pogody podróży sterowcem, aby określić pogodę, jaka czeka bohaterów tego dnia. Pogoda ta określa także odległość spotkania i ST testów Mądrości ({@skill Survival|XPHB}) mające na celu uniknięcie zgubienia się, jak pokazano w {@table Encounter Distance; Airship Travel Conditions|EFA|Tabela warunków podróży sterowcem}.",
         {
           "type": "table",
           "caption": "Pogoda dla podróży sterowcem",
@@ -1498,8 +1498,8 @@
       "name": "Sterowanie",
       "id": "017",
       "entries": [
-        "Pilot sterowca podlega zasadom podróży dłuższych (powyżej 8 godzin dziennie) zawartym w {@book Dungeon Master's Guide|XDMG|1|Tempo podróży}. Postacie potrafiące połączyć się z hełmem {@i Pustelnik} i znajdującym się w nim duchem mogą na zmianę pilotować statek, umożliwiając mu poruszanie się przez ponad 8 godzin dziennie.",
-        "Postać posługująca się Hełmem tworzy Mądrość ({@skill Survival|XPHB}) na koniec swojej ośmiogodzinnej zmiany sprawdzają ST odpowiedni do warunków podróży, jak pokazano w kolumnie ST Nawigacja w {@table Encounter Distance; Airship Travel Conditions|EFA|Tabela warunków podróży sterowcem}. Sterowiec zbacza z kursu po nieudanej kontroli, co wydłuża jego podróż {@dice 1d4} dni. Inny członek załogi może przejąć {@action Help|XPHB} działania wspomagające tę kontrolę, czy spędzają całą zmianę pomagając pilotowi."
+        "Pilot sterowca podlega zasadom podróży dłuższych (powyżej 8 godzin dziennie) zawartym w {@book Dungeon Master's Guide|XDMG|1|Tempo Podróży}. Postacie potrafiące połączyć się z hełmem {@i Pustelnik} i znajdującym się w nim duchem mogą na zmianę pilotować statek, umożliwiając mu poruszanie się przez ponad 8 godzin dziennie.",
+        "Postać posługująca się Hełmem tworzy Mądrość ({@skill Survival|XPHB}) na koniec swojej ośmiogodzinnej zmiany sprawdzają ST odpowiedni do warunków podróży, jak pokazano w kolumnie ST Nawigacja w {@table Encounter Distance; Airship Travel Conditions|EFA|Tabela warunków podróży sterowcem}. Sterowiec zbacza z kursu po nieudanym teście, co wydłuża jego podróż {@dice 1d4} dni. Inny członek załogi może przejąć {@action Help|XPHB} działania wspomagające ten test, czy spędzają całą zmianę pomagając pilotowi."
       ]
     },
     "0:018": {
@@ -1598,7 +1598,7 @@
               "name": "Rozumowanie z Brynshal'duunem",
               "id": "022",
               "entries": [
-                "Postać, która bierze {@action Influence|XPHB} podjęcie działań zmierzających do pertraktacji z Brynshal'duunem może spowodować test Charyzmy ({@skill Deception|XPHB} lub {@skill Persuasion|XPHB}) {@dc 15}; postać, która zawiera wzmiankę o Smoczej Przepowiedni, sprawdza to za pomocą {@variantrule Advantage|XPHB}. Po udanym teście postawa Brynshal'duuna poprawia się o jeden stopień: z {@variantrule Hostile [Attitude]|XPHB|Wrogi} do {@variantrule Indifferent [Attitude]|XPHB|Obojętny} lub od Obojętny do {@variantrule Friendly [Attitude]|XPHB|Przyjazny}.",
+                "Postać, która bierze {@action Influence|XPHB} podjęcie działań zmierzających do pertraktacji z Brynshal'duunem może spowodować test Charyzmy ({@skill Deception|XPHB} lub {@skill Persuasion|XPHB}) {@dc 15}; postać, która zawiera wzmiankę o Smoczej Przepowiedni, sprawdza to za pomocą {@variantrule Advantage|XPHB|przewagi}. Po udanym teście postawa Brynshal'duuna poprawia się o jeden stopień: z {@variantrule Hostile [Attitude]|XPHB|Wrogi} do {@variantrule Indifferent [Attitude]|XPHB|Obojętny} lub od Obojętny do {@variantrule Friendly [Attitude]|XPHB|Przyjazny}.",
                 "Brynshal'duun pozwala postaciom odejść bez dalszych incydentów, jeśli ich nastawienie zmieni się na Przyjazne."
               ]
             }
@@ -1609,7 +1609,7 @@
           "name": "Ucieczka przed Smokiem",
           "id": "023",
           "entries": [
-            "Jeśli bohaterowie zdecydują się raczej uciec niż walczyć, Brynshal'duun rusza w pościg. Skorzystaj z zasad uruchamiania pościgów w {@book chapter 3|XDMG|2|Pościgi} z {@i Przewodnik Mistrza Lochów} oprócz poniższych sekcji. Pościg rozpoczyna się, gdy smok krąży 120 stóp za {@i Pustelnik}. Smok inicjuje walkę, jeśli złapie statek.",
+            "Jeśli bohaterowie zdecydują się raczej uciec niż walczyć, Brynshal'duun rusza w pościg. Skorzystaj z zasad uruchamiania pościgów w {@book chapter 3|XDMG|2|Pościgi} z {@i Przewodnik Mistrza Podziemi} oprócz poniższych sekcji. Pościg rozpoczyna się, gdy smok krąży 120 stóp za {@i Pustelnik}. Smok inicjuje walkę, jeśli złapie statek.",
             {
               "type": "entries",
               "name": "Ukrywanie sterowca",
@@ -1646,19 +1646,19 @@
                   "rows": [
                     [
                       "1",
-                      "Jedna z przypadkowych stacji załogi wyłącza się, gdy można wyczuć fale strachu emanujące z rdzenia żywiołu zasilającego sterowiec. Stacja może zostać ponownie aktywowana, jeśli stworzenie wykona akcję i zakończy się sukcesem w teście Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 9}, jak udobruchać tchórzliwego ducha kapitana Valthana."
+                      "Jedna z przypadkowych stacji załogi wyłącza się, gdy można wyczuć fale strachu emanujące z rdzenia żywiołu zasilającego sterowiec. Stacja może zostać ponownie aktywowana, jeśli stworzenie wykona akcję i zda test Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 9}, jak udobruchać tchórzliwego ducha kapitana Valthana."
                     ],
                     [
                       "2",
-                      "Ogromne skrzydła smoka otaczają cię wirującym wirem popiołu tak silnym, że nawet osłony przeciwwiatrowe sterowca nie blokują go całkowicie. Zrób rzut obronny na Kondycję {@dc 13}, aby uniknąć wdychania popiołu. W przypadku nieudanego zapisu masz {@condition Poisoned|XPHB} stanie do końca twojej następnej tury."
+                      "Ogromne skrzydła smoka otaczają cię wirującym wirem popiołu tak silnym, że nawet osłony przeciwwiatrowe sterowca nie blokują go całkowicie. Zrób rzut obronny na Kondycję {@dc 13}, aby uniknąć wdychania popiołu. W przypadku nieudanego rzutu obronnego masz {@condition Poisoned|XPHB} stanie do końca twojej następnej tury."
                     ],
                     [
                       "3",
-                      "Smok rzuca się na kadłub Pustelnika. Zrób rzut obronny na Siłę {@dc 13}. W przypadku nieudanego zapisu masz {@condition Prone|XPHB} stan: schorzenie."
+                      "Smok rzuca się na kadłub Pustelnika. Zrób rzut obronny na Siłę {@dc 13}. W przypadku nieudanego rzutu obronnego masz {@condition Prone|XPHB} stan: schorzenie."
                     ],
                     [
                       "4",
-                      "Jedna z rąk pokładowych, trawiona przerażeniem, próbuje cię złapać. Zrób rzut obronny na Zręczność {@dc 13}. W przypadku nieudanego zapisu masz {@condition Grappled|XPHB} stan (ucieczka {@dc 10}). Postać, która bierze {@action Influence|XPHB} akcja uspokajająca rękę pokładową może wykonać test Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 13} czeka, pomagając ręce pokładowej odzyskać panowanie nad sobą i kończąc chwyt po udanym teście."
+                      "Jedna z rąk pokładowych, trawiona przerażeniem, próbuje cię złapać. Zrób rzut obronny na Zręczność {@dc 13}. W przypadku nieudanego rzutu obronnego masz {@condition Grappled|XPHB} stan (ucieczka {@dc 10}). Postać, która bierze {@action Influence|XPHB} akcja uspokajająca rękę pokładową może wykonać test Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 13} czeka, pomagając ręce pokładowej odzyskać panowanie nad sobą i kończąc chwyt po udanym teście."
                     ],
                     [
                       "5",
@@ -1726,7 +1726,7 @@
           "name": "Rozumowanie z Brynshal'duunem",
           "id": "022",
           "entries": [
-            "Postać, która bierze {@action Influence|XPHB} podjęcie działań zmierzających do pertraktacji z Brynshal'duunem może spowodować test Charyzmy ({@skill Deception|XPHB} lub {@skill Persuasion|XPHB}) {@dc 15}; postać, która zawiera wzmiankę o Smoczej Przepowiedni, sprawdza to za pomocą {@variantrule Advantage|XPHB}. Po udanym teście postawa Brynshal'duuna poprawia się o jeden stopień: z {@variantrule Hostile [Attitude]|XPHB|Wrogi} do {@variantrule Indifferent [Attitude]|XPHB|Obojętny} lub od Obojętny do {@variantrule Friendly [Attitude]|XPHB|Przyjazny}.",
+            "Postać, która bierze {@action Influence|XPHB} podjęcie działań zmierzających do pertraktacji z Brynshal'duunem może spowodować test Charyzmy ({@skill Deception|XPHB} lub {@skill Persuasion|XPHB}) {@dc 15}; postać, która zawiera wzmiankę o Smoczej Przepowiedni, sprawdza to za pomocą {@variantrule Advantage|XPHB|przewagi}. Po udanym teście postawa Brynshal'duuna poprawia się o jeden stopień: z {@variantrule Hostile [Attitude]|XPHB|Wrogi} do {@variantrule Indifferent [Attitude]|XPHB|Obojętny} lub od Obojętny do {@variantrule Friendly [Attitude]|XPHB|Przyjazny}.",
             "Brynshal'duun pozwala postaciom odejść bez dalszych incydentów, jeśli ich nastawienie zmieni się na Przyjazne."
           ]
         }
@@ -1745,7 +1745,7 @@
       "name": "Rozumowanie z Brynshal'duunem",
       "id": "022",
       "entries": [
-        "Postać, która bierze {@action Influence|XPHB} podjęcie działań zmierzających do pertraktacji z Brynshal'duunem może spowodować test Charyzmy ({@skill Deception|XPHB} lub {@skill Persuasion|XPHB}) {@dc 15}; postać, która zawiera wzmiankę o Smoczej Przepowiedni, sprawdza to za pomocą {@variantrule Advantage|XPHB}. Po udanym teście postawa Brynshal'duuna poprawia się o jeden stopień: z {@variantrule Hostile [Attitude]|XPHB|Wrogi} do {@variantrule Indifferent [Attitude]|XPHB|Obojętny} lub od Obojętny do {@variantrule Friendly [Attitude]|XPHB|Przyjazny}.",
+        "Postać, która bierze {@action Influence|XPHB} podjęcie działań zmierzających do pertraktacji z Brynshal'duunem może spowodować test Charyzmy ({@skill Deception|XPHB} lub {@skill Persuasion|XPHB}) {@dc 15}; postać, która zawiera wzmiankę o Smoczej Przepowiedni, sprawdza to za pomocą {@variantrule Advantage|XPHB|przewagi}. Po udanym teście postawa Brynshal'duuna poprawia się o jeden stopień: z {@variantrule Hostile [Attitude]|XPHB|Wrogi} do {@variantrule Indifferent [Attitude]|XPHB|Obojętny} lub od Obojętny do {@variantrule Friendly [Attitude]|XPHB|Przyjazny}.",
         "Brynshal'duun pozwala postaciom odejść bez dalszych incydentów, jeśli ich nastawienie zmieni się na Przyjazne."
       ]
     },
@@ -1754,7 +1754,7 @@
       "name": "Ucieczka przed Smokiem",
       "id": "023",
       "entries": [
-        "Jeśli bohaterowie zdecydują się raczej uciec niż walczyć, Brynshal'duun rusza w pościg. Skorzystaj z zasad uruchamiania pościgów w {@book chapter 3|XDMG|2|Pościgi} z {@i Przewodnik Mistrza Lochów} oprócz poniższych sekcji. Pościg rozpoczyna się, gdy smok krąży 120 stóp za {@i Pustelnik}. Smok inicjuje walkę, jeśli złapie statek.",
+        "Jeśli bohaterowie zdecydują się raczej uciec niż walczyć, Brynshal'duun rusza w pościg. Skorzystaj z zasad uruchamiania pościgów w {@book chapter 3|XDMG|2|Pościgi} z {@i Przewodnik Mistrza Podziemi} oprócz poniższych sekcji. Pościg rozpoczyna się, gdy smok krąży 120 stóp za {@i Pustelnik}. Smok inicjuje walkę, jeśli złapie statek.",
         {
           "type": "entries",
           "name": "Ukrywanie sterowca",
@@ -1791,19 +1791,19 @@
               "rows": [
                 [
                   "1",
-                  "Jedna z przypadkowych stacji załogi wyłącza się, gdy można wyczuć fale strachu emanujące z rdzenia żywiołu zasilającego sterowiec. Stacja może zostać ponownie aktywowana, jeśli stworzenie wykona akcję i zakończy się sukcesem w teście Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 9}, jak udobruchać tchórzliwego ducha kapitana Valthana."
+                  "Jedna z przypadkowych stacji załogi wyłącza się, gdy można wyczuć fale strachu emanujące z rdzenia żywiołu zasilającego sterowiec. Stacja może zostać ponownie aktywowana, jeśli stworzenie wykona akcję i zda test Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 9}, jak udobruchać tchórzliwego ducha kapitana Valthana."
                 ],
                 [
                   "2",
-                  "Ogromne skrzydła smoka otaczają cię wirującym wirem popiołu tak silnym, że nawet osłony przeciwwiatrowe sterowca nie blokują go całkowicie. Zrób rzut obronny na Kondycję {@dc 13}, aby uniknąć wdychania popiołu. W przypadku nieudanego zapisu masz {@condition Poisoned|XPHB} stanie do końca twojej następnej tury."
+                  "Ogromne skrzydła smoka otaczają cię wirującym wirem popiołu tak silnym, że nawet osłony przeciwwiatrowe sterowca nie blokują go całkowicie. Zrób rzut obronny na Kondycję {@dc 13}, aby uniknąć wdychania popiołu. W przypadku nieudanego rzutu obronnego masz {@condition Poisoned|XPHB} stanie do końca twojej następnej tury."
                 ],
                 [
                   "3",
-                  "Smok rzuca się na kadłub Pustelnika. Zrób rzut obronny na Siłę {@dc 13}. W przypadku nieudanego zapisu masz {@condition Prone|XPHB} stan: schorzenie."
+                  "Smok rzuca się na kadłub Pustelnika. Zrób rzut obronny na Siłę {@dc 13}. W przypadku nieudanego rzutu obronnego masz {@condition Prone|XPHB} stan: schorzenie."
                 ],
                 [
                   "4",
-                  "Jedna z rąk pokładowych, trawiona przerażeniem, próbuje cię złapać. Zrób rzut obronny na Zręczność {@dc 13}. W przypadku nieudanego zapisu masz {@condition Grappled|XPHB} stan (ucieczka {@dc 10}). Postać, która bierze {@action Influence|XPHB} akcja uspokajająca rękę pokładową może wykonać test Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 13} czeka, pomagając ręce pokładowej odzyskać panowanie nad sobą i kończąc chwyt po udanym teście."
+                  "Jedna z rąk pokładowych, trawiona przerażeniem, próbuje cię złapać. Zrób rzut obronny na Zręczność {@dc 13}. W przypadku nieudanego rzutu obronnego masz {@condition Grappled|XPHB} stan (ucieczka {@dc 10}). Postać, która bierze {@action Influence|XPHB} akcja uspokajająca rękę pokładową może wykonać test Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 13} czeka, pomagając ręce pokładowej odzyskać panowanie nad sobą i kończąc chwyt po udanym teście."
                 ],
                 [
                   "5",
@@ -1859,19 +1859,19 @@
           "rows": [
             [
               "1",
-              "Jedna z przypadkowych stacji załogi wyłącza się, gdy można wyczuć fale strachu emanujące z rdzenia żywiołu zasilającego sterowiec. Stacja może zostać ponownie aktywowana, jeśli stworzenie wykona akcję i zakończy się sukcesem w teście Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 9}, jak udobruchać tchórzliwego ducha kapitana Valthana."
+              "Jedna z przypadkowych stacji załogi wyłącza się, gdy można wyczuć fale strachu emanujące z rdzenia żywiołu zasilającego sterowiec. Stacja może zostać ponownie aktywowana, jeśli stworzenie wykona akcję i zda test Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 9}, jak udobruchać tchórzliwego ducha kapitana Valthana."
             ],
             [
               "2",
-              "Ogromne skrzydła smoka otaczają cię wirującym wirem popiołu tak silnym, że nawet osłony przeciwwiatrowe sterowca nie blokują go całkowicie. Zrób rzut obronny na Kondycję {@dc 13}, aby uniknąć wdychania popiołu. W przypadku nieudanego zapisu masz {@condition Poisoned|XPHB} stanie do końca twojej następnej tury."
+              "Ogromne skrzydła smoka otaczają cię wirującym wirem popiołu tak silnym, że nawet osłony przeciwwiatrowe sterowca nie blokują go całkowicie. Zrób rzut obronny na Kondycję {@dc 13}, aby uniknąć wdychania popiołu. W przypadku nieudanego rzutu obronnego masz {@condition Poisoned|XPHB} stanie do końca twojej następnej tury."
             ],
             [
               "3",
-              "Smok rzuca się na kadłub Pustelnika. Zrób rzut obronny na Siłę {@dc 13}. W przypadku nieudanego zapisu masz {@condition Prone|XPHB} stan: schorzenie."
+              "Smok rzuca się na kadłub Pustelnika. Zrób rzut obronny na Siłę {@dc 13}. W przypadku nieudanego rzutu obronnego masz {@condition Prone|XPHB} stan: schorzenie."
             ],
             [
               "4",
-              "Jedna z rąk pokładowych, trawiona przerażeniem, próbuje cię złapać. Zrób rzut obronny na Zręczność {@dc 13}. W przypadku nieudanego zapisu masz {@condition Grappled|XPHB} stan (ucieczka {@dc 10}). Postać, która bierze {@action Influence|XPHB} akcja uspokajająca rękę pokładową może wykonać test Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 13} czeka, pomagając ręce pokładowej odzyskać panowanie nad sobą i kończąc chwyt po udanym teście."
+              "Jedna z rąk pokładowych, trawiona przerażeniem, próbuje cię złapać. Zrób rzut obronny na Zręczność {@dc 13}. W przypadku nieudanego rzutu obronnego masz {@condition Grappled|XPHB} stan (ucieczka {@dc 10}). Postać, która bierze {@action Influence|XPHB} akcja uspokajająca rękę pokładową może wykonać test Charyzmy ({@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) {@dc 13} czeka, pomagając ręce pokładowej odzyskać panowanie nad sobą i kończąc chwyt po udanym teście."
             ],
             [
               "5",
@@ -1905,7 +1905,7 @@
           ]
         },
         "Winda towarowa znajduje się około 50 stóp od krawędzi doku, gdzie zacumowany jest {@i Pustelnik}. Osoby w windzie to baron Zorlan d'Cannith (średni {@creature Cannith Artificer|EFA}, szczegółowo opisany w {@book Eberron: Kuźnia Artificera|EFA}), jego orszak trzech wykutych w wojnie ochroniarzy (średni {@creature Warrior Veteran|XMM|Weterani Wojowników}) i Bastion, jego osobisty wykuty w wojnie ochroniarz (średni {@creature Guard Captain|XMM}). Czterech wojowników to Konstrukty, a nie humanoidalne istoty.",
-        "Postać, która wykonuje akcję {@action Study|XPHB} i pomyślnie przejdzie test Inteligencji ({@skill History|XPHB}) {@dc 11}, stwierdza, że smoczy znak i strój człowieka sugerują wysoką pozycję w {@book House Cannith|EFA|5|rodu Cannith}. Jeśli test zakończy się sukcesem na poziomie 5 lub więcej, postać rozpoznaje człowieka jako Zorlana d'Cannith, barona Cannith rządzącego Cannith East.",
+        "Postać, która wykonuje akcję {@action Study|XPHB} i pomyślnie przejdzie test Inteligencji ({@skill History|XPHB}) {@dc 11}, stwierdza, że smoczy znak i strój człowieka sugerują wysoką pozycję w {@book House Cannith|EFA|5|rodu Cannith}. Jeśli test zakończy się sukcesem o 5 lub więcej, postać rozpoznaje człowieka jako Zorlana d'Cannith, barona Cannith rządzącego Cannith East.",
         {
           "type": "entries",
           "name": "Baron Zorlan d'Cannith",

@@ -17,7 +17,7 @@ import {
   withHomebrewWrite,
 } from '@/features/homebrew/store';
 import {
-  MAX_BACKUP_BYTES,
+  MAX_FULL_BACKUP_BYTES,
   SUMMARY_GROUPS,
   backupFilename,
   parseBackup,
@@ -31,6 +31,7 @@ import {
 import { currentBackup } from './currentBackup';
 import { readBackupReminder, recordFullBackup } from './backupReminder';
 import { ToolBackups } from './ToolBackups';
+import { KeptDataPanel } from './KeptDataPanel';
 import { OfflinePanel } from '@/features/offline/OfflinePanel';
 import { useSessionSaveStatus } from '@/features/session-log/persistence';
 import { DrivePanel } from '@/features/drive/DrivePanel';
@@ -175,10 +176,10 @@ export function DataManagementPage() {
     setEmptyAccepted(false);
     setBusy(true);
     try {
-      if (file.size > MAX_BACKUP_BYTES) throw new Error('backup-too-large');
+      if (file.size > MAX_FULL_BACKUP_BYTES) throw new Error('backup-too-large');
       const text = await file.text();
       if (token !== operation.current) return;
-      const backup = parseBackup(text);
+      const backup = parseBackup(text, MAX_FULL_BACKUP_BYTES);
       setSelection({ backup, summary: summarizeBackup(backup), filename: file.name });
     } catch (error) {
       if (token === operation.current) setStatus(importError(error));
@@ -272,7 +273,7 @@ export function DataManagementPage() {
             {current.keys === 0 && (
               <p className="mt-4 text-sm text-ink-300">{t('data.currentEmpty')}</p>
             )}
-            <dl className="mt-4 grid gap-x-4 gap-y-3 border-t border-ink-800 pt-4 text-sm sm:grid-cols-2">
+            <dl className="mt-4 grid gap-x-4 gap-y-3 border-t border-ink-800 pt-4 text-sm grid-cols-1 sm:grid-cols-2">
               <div className="min-w-0">
                 <dt className="text-ink-400">{t('data.lastBackup')}</dt>
                 <dd className="font-semibold text-ink-50">
@@ -320,13 +321,13 @@ export function DataManagementPage() {
         )}
       </section>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <div className="mt-6 grid gap-4 grid-cols-1 sm:grid-cols-2">
         <section className={panelClass('p-5')}>
           <Download size={24} className="text-arcane-300" aria-hidden="true" />
           <h2 className="mt-3 section-title">{t('data.exportTitle')}</h2>
           <p className="mt-2 text-sm leading-6 text-ink-300">{t('data.exportBody')}</p>
           <Button onClick={exportData} disabled={busy} variant="primary" className="mt-5">
-            {t('data.exportAction')}
+            <Download size={16} aria-hidden="true" /> {t('data.exportAction')}
           </Button>
         </section>
         <section className={panelClass('p-5')}>
@@ -360,23 +361,6 @@ export function DataManagementPage() {
         </section>
       </div>
 
-      <DrivePanel
-        disabled={busy}
-        onPreview={(selected) => {
-          setStatus('idle');
-          setEmptyAccepted(false);
-          setSelection(selected);
-        }}
-        onUploaded={() => setCurrent(readCurrent())}
-      />
-
-      <OfflinePanel />
-
-      <DdbImportPanel />
-
-      <VttImportPanel />
-
-      {!selection && <ToolBackups onChange={() => setCurrent(readCurrent())} />}
       {selection && (
         <section
           className={panelClass('mt-6 p-5')}
@@ -434,13 +418,6 @@ export function DataManagementPage() {
           )}
           <div className="mt-5 flex flex-wrap gap-3">
             <Button
-              variant="danger"
-              disabled={busy || Boolean(empty && !emptyAccepted)}
-              onClick={() => void restoreData(selection)}
-            >
-              {t('data.importAction')}
-            </Button>
-            <Button
               disabled={busy}
               onClick={() => {
                 setSelection(null);
@@ -450,10 +427,17 @@ export function DataManagementPage() {
             >
               {t('common.cancel')}
             </Button>
+            <Button
+              variant="danger"
+              disabled={busy || Boolean(empty && !emptyAccepted)}
+              onClick={() => void restoreData(selection)}
+            >
+              {t('data.importAction')}
+            </Button>
           </div>
         </section>
       )}
-      <div className="mt-5 min-h-6" aria-live="polite" aria-atomic="true">
+      <div className="mt-5 empty:hidden" aria-live="polite" aria-atomic="true">
         {busy && <p className="notice">{t('data.processing')}</p>}
         {status === 'exported' && (
           <p className="notice notice-success">{t('data.exported')}</p>
@@ -464,6 +448,26 @@ export function DataManagementPage() {
           </p>
         )}
       </div>
+
+      <KeptDataPanel />
+
+      <DrivePanel
+        disabled={busy}
+        onPreview={(selected) => {
+          setStatus('idle');
+          setEmptyAccepted(false);
+          setSelection(selected);
+        }}
+        onUploaded={() => setCurrent(readCurrent())}
+      />
+
+      <OfflinePanel />
+
+      <DdbImportPanel />
+
+      <VttImportPanel />
+
+      {!selection && <ToolBackups onChange={() => setCurrent(readCurrent())} />}
     </div>
   );
 }

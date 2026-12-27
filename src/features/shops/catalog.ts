@@ -25,7 +25,10 @@ export interface ShopSpell extends CompendiumEntryBase {
 export interface ShopCatalog {
   items: ShopItem[];
   spells: ShopSpell[];
+  entries: ReadonlyMap<string, ItemEntry>;
 }
+
+export type KeeperGender = 'm' | 'f';
 
 export interface KindFlavor {
   word: string;
@@ -34,8 +37,8 @@ export interface KindFlavor {
 }
 
 export interface Flavor {
-  keepers: { first: string[]; last: string[] };
-  traits: string[];
+  keepers: { first: Record<KeeperGender, string[]>; last: string[] };
+  traits: (string | Record<KeeperGender, string>)[];
   signs: string[];
   kinds: Record<ShopKind, KindFlavor>;
   themes: Record<Theme, string>;
@@ -101,6 +104,7 @@ export const loadShopCatalog = cachedLoader(async (locale) => {
   return {
     items: shopItems(englishItems, localItems as ItemEntry[]),
     spells: shopSpells(englishSpells, localSpells as SpellEntry[]),
+    entries: new Map((localItems as ItemEntry[]).map((item) => [item.id, item])),
   } satisfies ShopCatalog;
 });
 

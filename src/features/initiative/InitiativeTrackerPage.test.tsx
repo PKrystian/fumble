@@ -362,3 +362,25 @@ it('hides participants from players and sets up the player screen', () => {
     screen.getByRole('checkbox', { name: 'Show conditions and effects' }),
   ).not.toBeChecked();
 });
+
+it('adds the whole party at once and skips characters already in the fight', async () => {
+  const user = userEvent.setup();
+  const [ana, bor, cyd] = ['Ana', 'Bor', 'Cyd'].map((name) => createCharacter(name));
+  const dm = { ...createCharacter('Boss'), role: 'dm' as const };
+  const all = [ana!, bor!, cyd!, dm];
+  useCharacterStore.setState({
+    characters: Object.fromEntries(all.map((row) => [row.id, row])),
+    order: all.map((row) => row.id),
+  });
+  openPage();
+  await user.click(button('Add from roster'));
+  await user.click(button('Add the whole party (3)'));
+  expect(
+    useInitiativeStore
+      .getState()
+      .combatants.map((row) => row.name)
+      .sort(),
+  ).toEqual(['Ana', 'Bor', 'Cyd']);
+  await user.click(button('Add from roster'));
+  expect(screen.queryByRole('button', { name: /Add the whole party/ })).toBeNull();
+});

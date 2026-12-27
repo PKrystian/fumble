@@ -2,9 +2,14 @@ import { useId } from 'react';
 import { Select } from '@/features/ui/primitives';
 import { useT } from '@/i18n/useT';
 import {
+  ABILITY_KEYS,
+  BONUS_CONDITIONS,
   BONUS_KEYS,
   CHARGE_RESETS,
   WEAPON_ABILITIES,
+  type AbilityBonus,
+  type AbilityKey,
+  type BonusCondition,
   type ChargeReset,
   type InventoryItem,
   type ItemBonuses,
@@ -99,12 +104,20 @@ export function ItemDetails({
     if (!value) delete bonuses[name];
     onPatch({ bonuses: Object.keys(bonuses).length ? bonuses : undefined });
   };
+  const raised = item.abilityBonuses?.[0];
+  const setRaised = (bonus: AbilityBonus | undefined) => {
+    const next = [...(bonus ? [bonus] : []), ...(item.abilityBonuses?.slice(1) ?? [])];
+    onPatch({
+      abilityBonuses: next.length ? next : undefined,
+      ...(bonus && item.equipped === undefined ? { equipped: true } : {}),
+    });
+  };
   const setWeapon = (patch: Partial<WeaponStats>) =>
     onPatch({ weapon: { ...weapon!, ...patch } });
 
   return (
     <div className="flex flex-col gap-4 pt-2">
-      <fieldset className="grid gap-2 sm:grid-cols-2">
+      <fieldset className="grid gap-2 grid-cols-1 sm:grid-cols-2">
         <legend className="field-label mb-1">{t(key('carrying'))}</legend>
         <NumberField
           label={t(key('weight'))}
@@ -147,7 +160,7 @@ export function ItemDetails({
         />
       </fieldset>
 
-      <fieldset className="grid gap-2 sm:grid-cols-3">
+      <fieldset className="grid gap-2 grid-cols-[repeat(auto-fit,minmax(min(9.5rem,100%),1fr))]">
         <legend className="field-label mb-1">{t(key('charges'))}</legend>
         <NumberField
           label={t(key('maxCharges'))}
@@ -195,7 +208,7 @@ export function ItemDetails({
         )}
       </fieldset>
 
-      <fieldset className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <fieldset className="grid gap-2 grid-cols-[repeat(auto-fit,minmax(min(9.5rem,100%),1fr))]">
         <legend className="field-label mb-1">{t(key('bonuses'))}</legend>
         {BONUS_KEYS.map((name) => (
           <NumberField
@@ -207,8 +220,84 @@ export function ItemDetails({
             onChange={(value) => setBonus(name, value)}
           />
         ))}
+        {Boolean(item.bonuses?.ac) && (
+          <Choice<BonusCondition | ''>
+            label={t(key('bonusWhen'))}
+            value={item.bonusWhen ?? ''}
+            options={[
+              { value: '', label: t(key('conditions.always')) },
+              ...BONUS_CONDITIONS.map((value) => ({
+                value,
+                label: t(`character.sheet.itemDetails.conditions.${value}`),
+              })),
+            ]}
+            onChange={(bonusWhen) => onPatch({ bonusWhen: bonusWhen || undefined })}
+          />
+        )}
         <p className="col-span-full text-xs text-ink-400">{t(key('bonusHint'))}</p>
       </fieldset>
+
+      <fieldset className="grid gap-2 grid-cols-[repeat(auto-fit,minmax(min(9.5rem,100%),1fr))]">
+        <legend className="field-label mb-1">{t(key('abilityScore'))}</legend>
+        <Choice<AbilityKey | ''>
+          label={t(key('abilityChanged'))}
+          value={raised?.ability ?? ''}
+          options={[
+            { value: '', label: t(key('abilityNone')) },
+            ...ABILITY_KEYS.map((value) => ({
+              value,
+              label: t(`character.sheet.abilities.${value}`),
+            })),
+          ]}
+          onChange={(ability) =>
+            setRaised(ability ? { value: 2, ...raised, ability } : undefined)
+          }
+        />
+        {raised && (
+          <>
+            <Choice<'add' | 'set'>
+              label={t(key('abilityMode'))}
+              value={raised.set ? 'set' : 'add'}
+              options={(['add', 'set'] as const).map((value) => ({
+                value,
+                label: t(`character.sheet.itemDetails.abilityModes.${value}`),
+              }))}
+              onChange={(mode) =>
+                setRaised({
+                  ability: raised.ability,
+                  value: mode === 'set' ? 19 : 2,
+                  ...(mode === 'set' ? { set: true } : {}),
+                })
+              }
+            />
+            <NumberField
+              label={t(key('abilityValue'))}
+              value={raised.value}
+              min={1}
+              max={30}
+              onChange={(value) => setRaised({ ...raised, value })}
+            />
+          </>
+        )}
+      </fieldset>
+
+      {item.armorType && item.armorType !== 'shield' && (
+        <fieldset className="grid gap-2 grid-cols-[repeat(auto-fit,minmax(min(9.5rem,100%),1fr))]">
+          <legend className="field-label mb-1">{t(key('armor'))}</legend>
+          <NumberField
+            label={t(key('strength'))}
+            value={item.strength ?? 0}
+            min={0}
+            max={30}
+            onChange={(strength) => onPatch({ strength: strength || undefined })}
+          />
+          <Check
+            label={t(key('stealth'))}
+            checked={Boolean(item.stealth)}
+            onChange={(stealth) => onPatch({ stealth: stealth || undefined })}
+          />
+        </fieldset>
+      )}
 
       <fieldset className="flex flex-col gap-2">
         <legend className="field-label mb-1">{t(key('weapon'))}</legend>
@@ -220,12 +309,22 @@ export function ItemDetails({
           }
         />
         {weapon && (
-          <div className="grid gap-2 sm:grid-cols-3">
+          <div className="grid gap-2 grid-cols-[repeat(auto-fit,minmax(min(9.5rem,100%),1fr))]">
             <TextField
               label={t(key('damage'))}
               value={weapon.damage}
               placeholder="1d8"
               onChange={(damage) => setWeapon({ damage })}
+            />
+            <TextField
+              label={t(key('versatile'))}
+              value={weapon.versatile ?? ''}
+              placeholder="1d10"
+              onChange={(versatile) => {
+                const next: WeaponStats = { ...weapon, versatile };
+                if (!versatile.trim()) delete next.versatile;
+                onPatch({ weapon: next });
+              }}
             />
             <TextField
               label={t(key('damageType'))}
@@ -237,7 +336,10 @@ export function ItemDetails({
               value={weapon.ability}
               options={WEAPON_ABILITIES.map((value) => ({
                 value,
-                label: t(`character.sheet.itemDetails.abilities.${value}`),
+                label:
+                  value === 'auto'
+                    ? t(key('abilityAuto'))
+                    : t(`character.sheet.abilities.${value}`),
               }))}
               onChange={(ability) => setWeapon({ ability })}
             />

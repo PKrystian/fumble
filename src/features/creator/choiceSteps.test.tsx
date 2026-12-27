@@ -98,6 +98,44 @@ afterEach(() => {
 });
 
 describe('creator choices', () => {
+  it('asks for subclass and feat choices and puts them on the sheet', async () => {
+    act(() =>
+      store().edit({
+        step: 'features',
+        classId: 'bard',
+        level: 4,
+        backgroundId: 'soldier',
+        improvements: [{ level: 4, feat: 'skill-expert', abilities: ['cha'], max: 20 }],
+      }),
+    );
+    act(() => store().setSubclass('College of Lore|XPHB'));
+    mount();
+    const lore = await screen.findByRole('group', { name: /^College of Lore: prof/ });
+    expect(within(lore).queryByRole('checkbox', { name: 'Athletics' })).toBeNull();
+    for (const name of ['Arcana', 'History', 'Nature'])
+      fireEvent.click(within(lore).getByRole('checkbox', { name }));
+    expect(store().draft.gainPicks).toEqual({
+      'subclass:0:training': ['skill:arcana', 'skill:history', 'skill:nature'],
+    });
+    const expert = screen.getByRole('group', { name: /^Skill Expert: prof/ });
+    expect(within(expert).queryByRole('checkbox', { name: 'Arcana' })).toBeNull();
+    fireEvent.click(within(expert).getByRole('checkbox', { name: 'Religion' }));
+    fireEvent.click(
+      within(screen.getByRole('group', { name: /^Skill Expert: Expertise/ })).getByRole(
+        'checkbox',
+        { name: 'Religion' },
+      ),
+    );
+    expect(Object.keys(store().draft.gainPicks!)).toHaveLength(3);
+    fireEvent.change(
+      within(screen.getByRole('group', { name: 'Level 4: feat' })).getByLabelText('Feat'),
+      { target: { value: 'actor' } },
+    );
+    expect(Object.keys(store().draft.gainPicks!)).toEqual(['subclass:0:training']);
+    act(() => store().setSubclass(''));
+    expect(store().draft.gainPicks).toEqual({});
+  });
+
   it('asks for class features at higher levels', async () => {
     act(() =>
       store().edit({
@@ -246,7 +284,7 @@ describe('creator choices', () => {
     await screen.findByRole('group', { name: /^Cantrip from your species/ });
     checkIn(/^Cantrip from your species/, 'Fire Bolt');
     expect(store().draft.speciesSpells).toEqual(['fire-bolt']);
-    expect(screen.queryByLabelText('Spellcasting ability for these spells')).toBeNull();
+    expect(screen.queryByLabelText(/^Spellcasting ability/)).toBeNull();
     act(() => store().setSpecies('human-mark-of-making'));
     fireEvent.change(await screen.findByLabelText("Tool proficiency: Artisan's Tools"), {
       target: { value: 'smith-s-tools' },
@@ -260,7 +298,7 @@ describe('creator choices', () => {
     expect(store().draft.featPicks).toEqual({ origin: ['history', 'lute', 'dice-set'] });
     act(() => store().setSpecies('elf-xphb'));
     fireEvent.click(await screen.findByLabelText('Drow'));
-    fireEvent.change(screen.getByLabelText('Spellcasting ability for these spells'), {
+    fireEvent.change(screen.getByLabelText(/^Spellcasting ability/), {
       target: { value: 'cha' },
     });
     expect(store().draft.spellAbilities).toEqual({ species: 'cha' });
@@ -431,5 +469,65 @@ describe('creator choices', () => {
     expect(
       screen.getByRole('group', { name: /^Skilled: proficiencies/ }),
     ).toBeInTheDocument();
+  });
+
+  it('asks for instruments, a later skill, a strike, and the Mystic Arcanum', async () => {
+    act(() => store().edit({ step: 'equipment', classId: 'bard' }));
+    mount();
+    fireEvent.click(await screen.findByRole('checkbox', { name: /^Lute/ }));
+    expect(store().draft.classTools).toEqual(['lute']);
+
+    act(() => {
+      store().setClass('monk');
+      store().edit({ step: 'equipment' });
+    });
+    expect(screen.getAllByRole('checkbox', { name: /Smith/ }).length).toBeGreaterThan(0);
+    expect(screen.getByText(/The tool you chose for your class/)).toBeInTheDocument();
+
+    act(() => {
+      store().setClass('barbarian');
+      store().edit({ step: 'features', level: 3, classSkills: ['athletics'] });
+    });
+    checkIn(/Extra class skill/, 'Nature');
+    expect(store().draft.bonusSkills).toEqual(['nature']);
+
+    act(() => {
+      store().setClass('cleric');
+      store().edit({ step: 'features', level: 7 });
+    });
+    checkIn(/Blessed Strikes/, 'Potent Spellcasting');
+    expect(store().draft.strike).toBe('potent-spellcasting');
+    checkIn(/Blessed Strikes/, 'Potent Spellcasting');
+    expect(store().draft.strike).toBe('');
+
+    act(() => {
+      store().setClass('warlock');
+      store().edit({ step: 'spells', level: 13 });
+    });
+    checkIn(/level 7 spell/, 'Finger of Death');
+    expect(store().draft.arcana).toEqual(['', 'finger-of-death']);
+    checkIn(/level 7 spell/, 'Finger of Death');
+    expect(store().draft.arcana).toEqual(['', '']);
+  });
+
+  it('shows class steps as waiting until a class is chosen', async () => {
+    mount();
+    await screen.findByRole('navigation', { name: 'Creator steps' });
+    expect(screen.getAllByText(/choose a class first/).length).toBe(3);
+  });
+
+  it('adds free school spells for a specialist Wizard', async () => {
+    act(() => store().edit({ step: 'spells', classId: 'wizard', level: 3 }));
+    act(() => store().setSubclass('Evoker|XPHB'));
+    mount();
+    const group = await screen.findByRole('group', {
+      name: /^Free spells of your school \(Evocation\)/,
+    });
+    expect(group).toHaveAccessibleName(/0 of 2/);
+    expect(within(group).queryByRole('checkbox', { name: /^Detect Magic/ })).toBeNull();
+    fireEvent.click(within(group).getByRole('checkbox', { name: /^Burning Hands/ }));
+    fireEvent.click(within(group).getByRole('checkbox', { name: /^Shatter/ }));
+    expect(store().draft.schoolSpells).toHaveLength(2);
+    expect(screen.getAllByRole('checkbox', { name: /^Shatter/ })).toHaveLength(1);
   });
 });

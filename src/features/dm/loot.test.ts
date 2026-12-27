@@ -218,3 +218,46 @@ describe('rarityAtMost', () => {
     ).toBe(true);
   });
 });
+
+describe('proficiencies of saved sheets', () => {
+  const weapon = (name: string, weaponCategory: string, refs: string[] = []) =>
+    makeItem({ name, type: 'Melee Weapon', weaponCategory, propertyRefs: refs });
+
+  it('reads the Polish names of weapon groups', () => {
+    const polish = makeCharacter({ weaponProficiencies: 'Prosta' });
+    expect(isUsableBy(weapon('Mace of Smiting', 'simple'), polish)).toBe(true);
+    expect(isUsableBy(weapon('Sun Blade', 'martial'), polish)).toBe(false);
+  });
+
+  it('matches weapons listed by name in both languages', () => {
+    const wizard = [
+      'Dagger, Dart, Sling, Quarterstaff, Light crossbow',
+      'Sztylet, Rzutka, Proca, Kostur, Lekka Kusza',
+    ];
+    for (const weaponProficiencies of wizard) {
+      const character = makeCharacter({ weaponProficiencies });
+      expect(isUsableBy(weapon('Dagger of Venom', 'simple'), character)).toBe(true);
+      expect(isUsableBy(weapon('Staff of Power', 'simple'), character)).toBe(true);
+      expect(isUsableBy(weapon('Mace of Smiting', 'simple'), character)).toBe(false);
+    }
+  });
+
+  it('limits a 2024 monk to Light martial weapons', () => {
+    const monk = makeCharacter({
+      weaponProficiencies: 'Simple, Martial weapons that have the Light property',
+    });
+    expect(isUsableBy(weapon('Scimitar of Speed', 'martial', ['L|XPHB']), monk)).toBe(
+      true,
+    );
+    expect(isUsableBy(weapon('Frost Brand', 'martial', ['2H|XPHB']), monk)).toBe(false);
+  });
+
+  it('does not offer armor to classes without armor training', () => {
+    const armor = makeItem({ type: 'Heavy Armor' });
+    for (const className of ['wizard', 'Mnich', 'sorcerer-phb'])
+      expect(
+        isUsableBy(armor, makeCharacter({ className, armorProficiencies: '' })),
+      ).toBe(false);
+    expect(isUsableBy(armor, makeCharacter({ armorProficiencies: '' }))).toBe(true);
+  });
+});

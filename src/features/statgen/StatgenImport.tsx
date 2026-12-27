@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Dices } from 'lucide-react';
+import { Dices, Undo2 } from 'lucide-react';
 import type { Character } from '@/features/character/model';
 import { FormDialog } from '@/features/ui/FormDialog';
 import { Button } from '@/features/ui/primitives';
@@ -24,8 +24,8 @@ export function StatgenImport({
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <Button size="sm" variant="ghost" onClick={() => setOpen(true)}>
-        <Dices size={14} aria-hidden="true" />
+      <Button size="sm" onClick={() => setOpen(true)}>
+        <Dices size={16} aria-hidden="true" />
         {t('statgen.import.open')}
       </Button>
       <div role="status" className="text-sm">
@@ -39,7 +39,7 @@ export function StatgenImport({
                 setPrevious(null);
               }}
             >
-              {t('statgen.import.undo')}
+              <Undo2 size={16} aria-hidden="true" /> {t('statgen.import.undo')}
             </Button>
           </span>
         )}

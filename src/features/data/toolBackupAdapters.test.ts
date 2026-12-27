@@ -123,6 +123,13 @@ describe('tool backup adapters', () => {
       'bastions',
       'tables',
       'plans',
+      'npcs',
+      'factions',
+      'treasury',
+      'shops',
+      'calendar',
+      'schedule',
+      'campaigns',
     ]);
     for (const item of TOOL_BACKUPS) {
       expect(item.available()).toBe(true);

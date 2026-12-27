@@ -14,7 +14,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Kiedy średnie lub mniejsze stworzenie zostanie trafione rzutem ataku dla manifestowanej przez ciebie mocy lub nie powiedzie się rzut obronny przeciwko manifestowanej przez ciebie mocy, możesz zyskać 2 obciążenie, aby przesunąć cel na odległość do 5 stóp w dowolnym kierunku lub powalić go {@condition prone}. Dzięki tej opcji Wysiłku Psionicznego możesz zyskać 3 Wysiłek, aby wpłynąć na Duże stworzenie, lub 4 Wysiłek, aby wpłynąć na Ogromne stworzenie."
+      "Kiedy średnie lub mniejsze stworzenie zostanie trafione rzutem ataku dla manifestowanej przez ciebie mocy lub nie powiedzie się rzut obronny przeciwko manifestowanej przez ciebie mocy, możesz zyskać 2 obciążenie, aby przesunąć cel na odległość do 15 stóp w dowolnym kierunku lub powalić go {@condition prone}. Dzięki tej opcji Wysiłku Psionicznego możesz zyskać 3 Wysiłek, aby wpłynąć na Duże stworzenie, lub 4 Wysiłek, aby wpłynąć na Wielkie stworzenie."
     ]
   },
   "expanded-power": {
@@ -32,7 +32,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Kiedy stworzeniu nie powiedzie się rzut obronny przeciwko mocy, którą manifestujesz, możesz aktywować tę opcję Wysiłku Psionicznego. Jeśli stwór ma skalę wyzwania równy lub niższy od twojego poziomu talentu (lub jeśli jego poziom jest równy lub niższy od twojego poziomu talentu, w przypadku stworzeń, które nie mają skali wyzwania), zyskujesz 2 szczepy, a celem jest dla ciebie {@condition charmed} przez 1 minutę lub do czasu, gdy ty lub twoi towarzysze zrobicie mu coś szkodliwego. Jeśli stwór ma skalę wyzwania lub poziom wyższy niż twój poziom talentu, nie zyskujesz żadnego wysiłku, a cel pozostaje nienaruszony.",
+      "Kiedy stworzeniu nie powiedzie się rzut obronny przeciwko mocy, którą manifestujesz, możesz aktywować tę opcję Wysiłku Psionicznego. Jeśli stworzenie ma skalę wyzwania równą twojemu poziomowi talentu lub niższą (lub jeśli jego poziom jest równy lub niższy od twojego poziomu talentu, w przypadku stworzeń, które nie mają skali wyzwania), zyskujesz 2 szczepy, a celem jest dla ciebie {@condition charmed} przez 1 minutę lub do czasu, gdy ty lub twoi towarzysze zrobicie mu coś szkodliwego. Jeśli stworzenie ma skalę wyzwania lub poziom wyższy niż twój poziom talentu, nie zyskujesz żadnego wysiłku, a cel pozostaje nienaruszone.",
       "Stworzenie {@condition charmed} jest w ten sposób dla ciebie przyjazne. Kiedy stan celu zakończy się, będą wiedzieć, że został on przez ciebie {@condition charmed}."
     ]
   },
@@ -79,7 +79,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Kiedy stworzeniu nie powiedzie się rzut obronny przeciwko mocy, którą manifestujesz, możesz aktywować tę opcję Wysiłku Psionicznego. Jeśli stwór ma skalę wyzwania równy lub niższy od twojego poziomu talentu (lub jeśli jego poziom jest równy lub niższy od twojego poziomu talentu, w przypadku stworzeń, które nie mają skali wyzwania), zyskujesz 3 szczepy, a celem jest dla ciebie {@condition frightened} na 1 minutę. Jeśli stwór ma skalę wyzwania lub poziom wyższy niż twój poziom talentu, nie zyskujesz żadnego wysiłku, a cel pozostaje nienaruszony.",
+      "Kiedy stworzeniu nie powiedzie się rzut obronny przeciwko mocy, którą manifestujesz, możesz aktywować tę opcję Wysiłku Psionicznego. Jeśli stworzenie ma skalę wyzwania równą twojemu poziomowi talentu lub niższą (lub jeśli jego poziom jest równy lub niższy od twojego poziomu talentu, w przypadku stworzeń, które nie mają skali wyzwania), zyskujesz 3 szczepy, a celem jest dla ciebie {@condition frightened} na 1 minutę. Jeśli stworzenie ma skalę wyzwania lub poziom wyższy niż twój poziom talentu, nie zyskujesz żadnego wysiłku, a cel pozostaje nienaruszone.",
       "Ilekroć przestraszona w ten sposób istota otrzyma obrażenia, wykonuje rzut obronny na Mądrość przeciwko ST obronności twojego talentu, kończąc nałożony na nią warunek sukcesem."
     ]
   },
@@ -107,7 +107,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Kiedy wykonujesz atak bronią, możesz użyć swojego modyfikatora Inteligencji zamiast Siły lub Zręczności do testów ataku i obrażeń."
+      "Kiedy wykonujesz atak bronią, możesz użyć swojego modyfikatora Inteligencji zamiast Siły lub Zręczności do rzutów ataku i obrażeń."
     ]
   },
   "anesthesiology": {
@@ -116,7 +116,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "Poziom 14+",
     "entries": [
-      "Możesz rzucić {@spell hold person} bez wydawania miejsca zaklęć i bez konieczności posiadania komponentów materialnych. Musisz zakończyć długi odpoczynek, zanim będziesz mógł ponownie użyć tej teorii na tym samym stworzeniu."
+      "Możesz rzucić {@spell hold person||Spętanie Osoby} bez wydawania miejsca zaklęć i bez konieczności posiadania komponentów materialnych. Musisz zakończyć długi odpoczynek, zanim będziesz mógł ponownie użyć tej teorii na tym samym stworzeniu."
     ]
   },
   "bedside-manner": {
@@ -170,7 +170,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Możesz spędzić 8 godzin na wykonywaniu okultystycznego zabiegu chirurgicznego na ochotniczej istocie, trwale zmieniając jej wygląd. Ty decydujesz, jak wygląda stworzenie, w tym rysy twarzy, dźwięk jego głosu, długość włosów, ubarwienie i cechy wyróżniające, ale żadne statystyki gry się nie zmieniają. Nie możesz zmienić rozmiaru stworzenia, a jego podstawowy kształt pozostaje taki sam. Powstała w ten sposób transformacja nie jest magiczna, jednakże zaklęcie {@spell greater restoration} lub podobna magia rzucona na stworzenie może przywrócić mu jego pierwotny wygląd."
+      "Możesz spędzić 8 godzin na wykonywaniu okultystycznego zabiegu chirurgicznego na ochotniczej istocie, trwale zmieniając jej wygląd. Ty decydujesz, jak wygląda stworzenie, w tym rysy twarzy, dźwięk jego głosu, długość włosów, ubarwienie i cechy wyróżniające, ale żadne statystyki gry się nie zmieniają. Nie możesz zmienić rozmiaru stworzenia, a jego podstawowy kształt pozostaje taki sam. Powstała w ten sposób transformacja nie jest magiczna, jednakże zaklęcie {@spell greater restoration||Większe Przywrócenie} lub podobna magia rzucona na stworzenie może przywrócić mu jego pierwotny wygląd."
     ]
   },
   "critical-condition": {
@@ -197,7 +197,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "Poziom 6+",
     "entries": [
-      "Możesz rzucić zaklęcie {@spell sending} według własnego uznania. Musisz zakończyć długi odpoczynek, zanim będziesz mógł skorzystać z tej teorii, aby ponownie skontaktować się z tym samym stworzeniem."
+      "Możesz rzucić zaklęcie {@spell sending||Przesłanie} według własnego uznania. Musisz zakończyć długi odpoczynek, zanim będziesz mógł skorzystać z tej teorii, aby ponownie skontaktować się z tym samym stworzeniem."
     ]
   },
   "double-dose": {
@@ -224,7 +224,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Masz odporność na obrażenia nekrotyczne, a maksymalna liczba punktów wytrzymałości nie może zostać zmniejszona. Ponadto jesteś odporny na choroby."
+      "Masz odporność na obrażenia nekrotyczne, a maksymalna liczba punktów wytrzymałości nie może zostać zmniejszona. Ponadto jesteś niewrażliwy na choroby."
     ]
   },
   "interdisciplinary-practice": {
@@ -242,7 +242,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Uczysz się zaklęcia {@spell find familiar} i zawsze miej je przygotowane. Nie wlicza się to do liczby zaklęć aptekarskich, które możesz przygotować."
+      "Uczysz się zaklęcia {@spell find familiar||Znajdź Chowańca} i zawsze miej je przygotowane. Nie wlicza się to do liczby zaklęć aptekarskich, które możesz przygotować."
     ]
   },
   "liability-insurance": {
@@ -251,7 +251,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "Poziom 14+",
     "entries": [
-      "Możesz rzucić na siebie {@spell contingency} raz, bez komponentów materialnych. Nie możesz tego zrobić ponownie, dopóki nie zakończysz długiego odpoczynku."
+      "Możesz rzucić na siebie {@spell contingency||Warunek} raz, bez komponentów materialnych. Nie możesz tego zrobić ponownie, dopóki nie zakończysz długiego odpoczynku."
     ]
   },
   "medical-expertise": {
@@ -269,7 +269,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Uczysz się sześciu wybranych przez siebie języków. Możesz dowolnie rzucać {@spell detect poison and disease}."
+      "Uczysz się sześciu wybranych przez siebie języków. Możesz dowolnie rzucać {@spell detect poison and disease||Wykryj Truciznę i Chorobę}."
     ]
   },
   "nerve-agent": {
@@ -287,7 +287,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "Poziom 6+",
     "entries": [
-      "Kiedy stwór uderza cię atakiem wręcz, będąc w promieniu 5 stóp od ciebie, otrzymuje obrażenia od trucizny równe {@dice 1d6} + twój modyfikator Kondycji."
+      "Kiedy stworzenie uderza cię atakiem wręcz, będąc w promieniu 5 stóp od ciebie, otrzymuje obrażenia od trucizny równe {@dice 1d6} + twój modyfikator Kondycji."
     ]
   },
   "pharmacology": {
@@ -326,7 +326,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "Poziom 10+",
     "entries": [
-      "Kiedy rzucasz zaklęcie, którego jedynym efektem jest przywrócenie życia (ale nie nieśmierci), takie jak {@spell raise dead}, nie potrzebujesz komponentów materialnych, aby rzucić to zaklęcie, jeśli stworzenie umarło w ciągu ostatniej godziny."
+      "Kiedy rzucasz zaklęcie, którego jedynym efektem jest przywrócenie życia (ale nie nieśmierci), takie jak {@spell raise dead||Wskrzeszenie}, nie potrzebujesz komponentów materialnych, aby rzucić to zaklęcie, jeśli stworzenie umarło w ciągu ostatniej godziny."
     ]
   },
   "putrefaction": {
@@ -335,7 +335,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Twoje zaklęcia i zdolności aptekarskie ignorują odporność nieumarłych stworzeń na obrażenia od trucizn oraz odporność na stan {@condition poisoned}."
+      "Twoje zaklęcia i zdolności aptekarskie ignorują odporność i niewrażliwość nieumarłych stworzeń na obrażenia od trucizn oraz niewrażliwość na stan {@condition poisoned}."
     ]
   },
   "rapid-response": {
@@ -353,7 +353,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "Poziom 10+",
     "entries": [
-      "Możesz rzucić {@spell lesser restoration} do woli, bez wydawania miejsca zaklęć."
+      "Możesz rzucić {@spell lesser restoration||Mniejsze Przywrócenie} do woli, bez wydawania miejsca zaklęć."
     ]
   },
   "stolen-secrets": {
@@ -371,7 +371,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "Poziom 10+",
     "entries": [
-      "Kiedy trafisz istotę atakiem bronią białą, ta istota będzie miała przewagę w następnym rzucie obronnym przeciwko zaklęciu aptekarskiemu, które rzucisz przed końcem twojej następnej tury."
+      "Kiedy trafisz istotę atakiem bronią białą, ta istota będzie miała utrudnienie w następnym rzucie obronnym przeciwko zaklęciu aptekarskiemu, które rzucisz przed końcem twojej następnej tury."
     ]
   },
   "surgeon-s-instinct": {
@@ -380,7 +380,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Masz {@sense blindsight} w zasięgu 3 stóp."
+      "Masz {@sense blindsight||ślepowidzenie} w zasięgu 10 stóp."
     ]
   },
   "surgical-strikes": {
@@ -407,7 +407,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Nauczysz się sztuczki {@spell spare the dying}, jeśli jeszcze jej nie znasz. Kiedy rzucisz tę sztuczkę, ma ona zasięg 60 stóp."
+      "Nauczysz się sztuczki {@spell spare the dying||Oszczędź Umierającego}, jeśli jeszcze jej nie znasz. Kiedy rzucisz tę sztuczkę, ma ona zasięg 60 stóp."
     ]
   },
   "unfailing-focus": {
@@ -416,7 +416,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "Poziom 6+",
     "entries": [
-      "Jeśli nie uda ci się wykonać rzutu obronnego na Kondycję, aby utrzymać {@status concentration} na zaklęciu aptekarskim, możesz zamiast tego zdecydować się na sukces. Gdy skorzystasz z tej funkcji, nie możesz tego zrobić ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
+      "Jeśli nie uda ci się wykonać rzutu obronnego na Kondycję, aby utrzymać {@status concentration||koncentrację} na zaklęciu aptekarskim, możesz zamiast tego zdecydować się na sukces. Gdy skorzystasz z tej funkcji, nie możesz tego zrobić ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
     ]
   },
   "venomous-instruments": {

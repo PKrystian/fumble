@@ -1,3 +1,4 @@
+import { Download } from 'lucide-react';
 import { useState } from 'react';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { Button } from '@/features/ui/primitives';
@@ -38,11 +39,13 @@ export function EncounterDataControls() {
         <Button onClick={blocked ? retryRead : retrySave}>
           {t(blocked ? 'encounter.retryRead' : 'encounter.retrySave')}
         </Button>
-        <Button onClick={() => download()}>{t('encounter.export')}</Button>
+        <Button onClick={() => download()}>
+          <Download size={16} aria-hidden="true" /> {t('encounter.export')}
+        </Button>
         {blocked && (
           <>
             <Button disabled={raw === null} onClick={() => download(true)}>
-              {t('encounter.downloadOriginal')}
+              <Download size={16} aria-hidden="true" /> {t('encounter.downloadOriginal')}
             </Button>
             <Button
               variant="danger"

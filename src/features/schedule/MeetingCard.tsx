@@ -76,12 +76,17 @@ export function MeetingCard({
           {details && <p className="text-sm text-ink-300">{details}</p>}
         </div>
         <div className="flex items-center gap-1">
-          <IconButton size="sm" label={t('schedule.edit', { name })} onClick={onEdit}>
+          <IconButton
+            variant="ghost"
+            size="sm"
+            label={t('schedule.edit', { name })}
+            onClick={onEdit}
+          >
             <Pencil size={16} aria-hidden="true" />
           </IconButton>
           <IconButton
+            variant="remove"
             size="sm"
-            variant="danger"
             label={t('schedule.remove', { name })}
             onClick={onRemove}
           >

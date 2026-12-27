@@ -20,6 +20,7 @@ import {
   mergeShared,
   monthCells,
   repeatDates,
+  repeatedFields,
   shiftMonth,
   splitMeetings,
   toIcs,
@@ -267,6 +268,19 @@ describe('schedule store', () => {
     expect(useScheduleStore.getState().meetings[0]).toMatchObject({ plan: '' });
   });
 
+  it('numbers repeated dates and leaves out private notes', () => {
+    const fields = meeting({ title: 'Session 1: The Mine', plan: 'Secret', recap: 'x' });
+    expect(repeatedFields(fields, 0)).toBe(fields);
+    expect(repeatedFields(fields, 2)).toMatchObject({
+      title: 'Session 3',
+      plan: '',
+      recap: '',
+    });
+    expect(repeatedFields({ ...fields, title: 'Game night' }, 1).title).toBe(
+      'Game night',
+    );
+  });
+
   it('follows changes from another tab', async () => {
     localStorage.setItem(
       SCHEDULE_KEY,
@@ -282,6 +296,6 @@ describe('schedule store', () => {
     const { merge } = useScheduleStore.persist.getOptions();
     const current = useScheduleStore.getState();
     expect(merge!({ meetings: [meeting()] }, current).meetings).toHaveLength(1);
-    expect(merge!({ meetings: 'x' }, current)).toBe(current);
+    expect(merge!({ meetings: 'x' }, current)).toEqual(current);
   });
 });

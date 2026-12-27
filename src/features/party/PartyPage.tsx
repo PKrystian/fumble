@@ -5,10 +5,10 @@ import {
   effectiveMaxHp,
   isDmCharacter,
   passiveScore,
-  spellSaveDc,
-  walkingSpeed,
+  spellDcText,
   type Character,
 } from '@/features/character/model';
+import { walkingSpeed } from '@/features/character/situations';
 import { folderNames } from '@/features/character/organize';
 import { useCharacterList } from '@/features/character/store';
 import { useCharacterLabels } from '@/features/character/useCharacterLabels';
@@ -48,7 +48,7 @@ function MemberCard({
   const name = character.name.trim() || t('character.unnamed');
   const max = effectiveMaxHp(character.hp);
   const { current, temp } = character.hp;
-  const dc = spellSaveDc(character);
+  const dc = spellDcText(character);
   const down = current <= 0 && max > 0;
   const badges = [
     character.concentration &&
@@ -113,7 +113,7 @@ function MemberCard({
           </span>
         </p>
         <progress
-          className="h-2 w-full accent-arcane-500"
+          className="progress-bar"
           value={Math.max(0, Math.min(current, max))}
           max={Math.max(1, max)}
           aria-label={t('party.hpOf', { name })}
@@ -295,7 +295,10 @@ export function PartyPage() {
             </div>
             <dl className="grid grid-cols-3 gap-3">
               <Stat label={t('party.members')} value={members.length} />
-              <Stat label={t('party.averageLevel')} value={averageLevel} />
+              <Stat
+                label={t('party.averageLevel')}
+                value={averageLevel.toLocaleString(locale)}
+              />
               <Stat label={t('party.bestPerception')} value={bestPerception} />
             </dl>
           </section>

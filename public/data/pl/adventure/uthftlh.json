@@ -5,7 +5,7 @@
       "name": "Uni i polowanie na zagubiony róg",
       "id": "000",
       "entries": [
-        "Jednorożec Uni ma kłopoty. Zły czarodziej Kelek ukradł róg Uni, aby zasilić upadły rytuał. Jeśli bohaterowie nie powstrzymają Keleka, róg Uni zostanie zniszczony na zawsze w dążeniu Keleka do władzy.",
+        "Jednorożec Uni ma kłopoty. Zły rzucający zaklęcia Kelek ukradł róg Uni, aby zasilić upadły rytuał. Jeśli bohaterowie nie powstrzymają Keleka, róg Uni zostanie zniszczony na zawsze w dążeniu Keleka do władzy.",
         "{@i Uni i polowanie na zagubiony róg} jest częścią całorocznych obchodów Dungeons & Dragons i jego 50-lecia. W prezentowanej przygodzie biorą udział bohaterowie uwielbianego serialu animowanego {@i Lochy i smoki} z lat 80. XX wieku.",
         "Ta przygoda jest przeznaczona dla czterech do sześciu postaci na poziomie 4. Do przygody dołączone są karty postaci sześciu bohaterów serialu animowanego: Bobby'ego, Diany, Erica, Hanka, Presto i Sheili, wszyscy przedstawieni w okresie wczesnej dorosłości. Siódma karta postaci przedstawia Niko, Kapłana z innej grupy poszukiwaczy przygód, którzy niedawno wpadli do multiwersum D&D. Każdy gracz może wybrać jedną z tych postaci lub udostępnić własną.",
         {
@@ -36,12 +36,12 @@
           "name": "Tło",
           "id": "004",
           "entries": [
-            "Czarodziej Kelek od dawna starał się wykorzystać rzadką magię jednorożców, aby podsycić swoje nikczemne ambicje. Niedawno wymyślił jednorazowy magiczny sposób wykorzystania swojej ozdobnej laski do wyssania wrodzonej magii jednorożca i usunięcia rogu z jego głowy. Co gorsza, Kelek znalazł księgę zawierającą wskazówki dotarcia do ukrytego półplanu wraz z instrukcją rytualnego rzucenia zaklęcia. {@spell Wish|XPHB} przeliteruj tam, używając rogu jednorożca jako komponentu. Kelek planuje użyć tego rytuału, aby zastąpić swojego przełożonego, złego czarodzieja Vengera, na stanowisku władcy Królestwa.",
+            "Mag Kelek od dawna starał się wykorzystać rzadką magię jednorożców, aby podsycić swoje nikczemne ambicje. Niedawno wymyślił jednorazowy magiczny sposób wykorzystania swojej ozdobnej laski do wyssania wrodzonej magii jednorożca i usunięcia rogu z jego głowy. Co gorsza, Kelek znalazł księgę zawierającą wskazówki dotarcia do ukrytego półplanu wraz z instrukcją rytualnego rzucenia zaklęcia. {@spell Wish|XPHB} przeliteruj tam, używając rogu jednorożca jako komponentu. Kelek planuje użyć tego rytuału, aby zastąpić swojego przełożonego, złego czarodzieja Vengera, na stanowisku władcy Królestwa.",
             "Kelek jednak tylko wpada w pułapkę Vengera. Venger podłożył księgę, aby skusić Keleka i sprawdzić lojalność czarownika. Półpłatowiec jest w Vengerze {@item Crystal Ball|XDMG}. Pod koniec rytuału na Keleka nie czeka żadne życzenie, jedynie pogarda jego pana.",
             "Bez względu na to, co stanie się z Kelekiem, Venger z pewnością zniszczy róg Uni i wykorzysta go do własnych nikczemnych celów. Postacie muszą uwolnić Uni od sług Keleka i powstrzymać Keleka i Vengera przed niewłaściwym użyciem magii Uni i zniszczeniem jej rogu.",
             {
               "type": "entries",
-              "name": "Haczyki na przygody",
+              "name": "Zaczepki Przygód",
               "id": "005",
               "entries": [
                 "Użyj jednego z poniższych haków przygodowych, aby wciągnąć bohaterów w historię:",
@@ -85,7 +85,7 @@
                   "items": [
                     {
                       "type": "item",
-                      "name": "Smocza Lanca",
+                      "name": "Dragonlance",
                       "entry": "Słynny czarodziej Fizban zleca bohaterom odnalezienie jednorożca w lasach wokół Windkeep w Kharolis na świecie Krynn. Fizban musi poprosić jednorożca, aby wrócił do Windkeep z postaciami, aby pomóc mu ukończyć dobroczynne badania magiczne."
                     },
                     {
@@ -150,10 +150,10 @@
               "id": "00a",
               "entries": [
                 "Kiedy postacie podążają za Willowbrush, wychodzą na najbardziej na zachód wysunięty punkt polany z leśnym stawem, gdzie sługi Keleka przetrzymują Uni. Willowbrush pędzi na północno-zachodni kraniec polany. Jej przyjaciel Knock, kolejny {@creature Sprite|XMM}, znajduje się w pobliżu południowo-wschodniego krańca polany. Uni nie jest już młodzieńcem z serialu animowanego; jest w pełni dorosłym jednorożcem.",
-                "Chwilę wcześniej Kelek uderzył Uni w głowę laską, magicznie usuwając i kradnąc jej róg. Następnie na scenie pojawili się Willowbrush i Knock. Choć nie mogli powstrzymać Keleka, który uciekł przez pobliski dziwny portal, atakują sługi czarodzieja, którzy przetrzymują Uni w niewoli.",
+                "Chwilę wcześniej Kelek uderzył Uni w głowę laską, magicznie usuwając i kradnąc jej róg. Następnie na scenie pojawili się Willowbrush i Knock. Choć nie mogli powstrzymać Keleka, który uciekł przez pobliski dziwny portal, atakują sługi rzucającego zaklęcia, którzy przetrzymują Uni w niewoli.",
                 {
                   "type": "entries",
-                  "name": "Funkcje basenu leśnego",
+                  "name": "Cechy basenu leśnego",
                   "id": "00b",
                   "entries": [
                     "Mapa 1.1 przedstawia układ leśnego basenu. Obszar ten charakteryzuje się następującymi cechami:",
@@ -166,7 +166,7 @@
                             "type": "internal",
                             "path": "adventure/UtHftLH/001-map-0.01-woodland-pool.webp"
                           },
-                          "imageType": "mapa",
+                          "imageType": "map",
                           "title": "Mapa 1.1: Leśny basen",
                           "credit": "Stacey Allan, Will Doyle",
                           "width": 3067,
@@ -213,7 +213,7 @@
                             "type": "internal",
                             "path": "adventure/UtHftLH/002-map-0.01-woodland-pool-dm.webp"
                           },
-                          "imageType": "mapa",
+                          "imageType": "map",
                           "title": "Bez tokenów",
                           "credit": "Stacey Allan, Will Doyle",
                           "width": 3067,
@@ -261,7 +261,7 @@
                         {
                           "type": "item",
                           "name": "Krzewy",
-                          "entry": "Gęsta roślinność wokół basenu jest {@variantrule Difficult Terrain|XPHB}."
+                          "entry": "Gęsta roślinność wokół basenu jest {@variantrule Difficult Terrain|XPHB|trudnym terenem}."
                         },
                         {
                           "type": "item",
@@ -276,7 +276,7 @@
                         {
                           "type": "item",
                           "name": "Grzyby Purpurowe",
-                          "entry": "W miejscach pokazanych na mapie rosną jaskrawo kolorowe grzyby purchawki. Każdy grzyb purchawkowy ma KP 5, PW 1 oraz niewrażliwość na trucizny i obrażenia psychiczne. Kiedy Puffball spadnie do 0 Punktów Wytrzymałości, eksploduje i uwalnia chmurę obrzydliwych zarodników w promieniu 3 stóp. {@variantrule Emanation [Area of Effect]|XPHB|Emanacja} pochodzące z niego. Każde stworzenie na tym obszarze musi wykonać udany rzut obronny na Kondycję {@dc 10} lub zostać {@condition Poisoned|XPHB} stanie do końca następnej tury tego stworzenia."
+                          "entry": "W miejscach pokazanych na mapie rosną jaskrawo kolorowe grzyby purchawki. Każdy grzyb purchawkowy ma KP 5, PW 1 oraz niewrażliwość na trucizny i obrażenia psychiczne. Kiedy Puffball spadnie do 0 Punktów Wytrzymałości, eksploduje i uwalnia chmurę obrzydliwych zarodników w promieniu 10 stóp. {@variantrule Emanation [Area of Effect]|XPHB|Emanacja} pochodzące z niego. Każde stworzenie na tym obszarze musi wykonać udany rzut obronny na Kondycję {@dc 10} lub zostać {@condition Poisoned|XPHB} stanie do końca następnej tury tego stworzenia."
                         }
                       ]
                     },
@@ -312,7 +312,7 @@
                       "name": "Uni",
                       "id": "00e",
                       "entries": [
-                        "Kelek wyssał magię Uni i zabrał jej róg. Uni obecnie korzysta z {@creature Warhorse|XMM} blok statystyk, z wyjątkiem tego, że jest Praworządną Dobrą Niebiańską i zna język wspólny, elficki i leśny. Uni gorączkowo stara się uciec {@item Net|XPHB}, ale jest w to zbyt zaplątana, żeby robić to sama. Jako akcja, postać znajdująca się w promieniu 5 stóp od Uni może ją uwolnić, jeśli zakończy się sukcesem test Siły ({@skill Athletics|XPHB}) {@dc 10} zaznacz, aby usunąć sieć. Zniszczenie sieci (KP 10, PW 5, niewrażliwość na tłuczenie, truciznę i obrażenia psychiczne) również uwalnia Uni."
+                        "Kelek wyssał magię Uni i zabrał jej róg. Uni obecnie korzysta z {@creature Warhorse|XMM} blok statystyk, z wyjątkiem tego, że jest Praworządną Dobrą Niebiańską i zna język wspólny, elficki i leśny. Uni gorączkowo stara się uciec {@item Net|XPHB}, ale jest w to zbyt zaplątana, żeby robić to sama. Jako akcja, postać znajdująca się w promieniu 5 stóp od Uni może ją uwolnić, zdając test Siły ({@skill Athletics|XPHB}) {@dc 10} zaznacz, aby usunąć sieć. Zniszczenie sieci (KP 10, PW 5, niewrażliwość na tłuczenie, truciznę i obrażenia psychiczne) również uwalnia Uni."
                       ]
                     },
                     {
@@ -320,7 +320,7 @@
                       "name": "Duszki",
                       "id": "00f",
                       "entries": [
-                        "Wierzba i Knock okonie na wysokich gałęziach, aby chronić się przed walką wręcz. {@creature Sprite|XMM|Chochliki} celuje w grzyby purchatki swoimi strzałami, mając nadzieję, że eksplodujące grzyby zatrują pobliskie byki (patrz sekcja \"{@adventure Woodland Pool Features|UtHftLH|0|Funkcje basenu leśnego}\" powyżej). Willowbrush i Knock przepraszają wszystkie postacie dotknięte wybuchem purchawki."
+                        "Wierzba i Knock okonie na wysokich gałęziach, aby chronić się przed walką wręcz. {@creature Sprite|XMM|Chochliki} celuje w grzyby purchatki swoimi strzałami, mając nadzieję, że eksplodujące grzyby zatrują pobliskie byki (patrz sekcja \"{@adventure Woodland Pool Features|UtHftLH|0|Cechy basenu leśnego}\" powyżej). Willowbrush i Knock przepraszają wszystkie postacie dotknięte wybuchem purchawki."
                       ]
                     },
                     {
@@ -383,7 +383,7 @@
                     {
                       "type": "item",
                       "name": "Kim jest Kelek?",
-                      "entry": "\"To zły czarodziej, który służy jeszcze gorszemu panu, czarodziejowi imieniem Venger, który nazywa siebie Mocą Zła\"."
+                      "entry": "\"To zły mag, który służy jeszcze gorszemu panu, czarodziejowi imieniem Venger, który nazywa siebie Mocą Zła\"."
                     }
                   ]
                 }
@@ -409,7 +409,7 @@
             "Wraz z tym półplanem Venger stworzył księgę zawierającą tajemnicze wskazówki dotyczące wejścia do portalu, a także fałszywe instrukcje dotyczące używania rogu jednorożca do rytualnego rzucenia {@spell Wish|XPHB} do półplanu. Venger zostawił książkę Kelekowi, aby ją znalazł, ciekawy, czy Kelek spróbuje użyć {@i Życzę}, aby zdradzić Vengera. Nielojalny do końca, Kelek wszedł w tym celu do półplanu wraz z kilkoma stronnikami, których zadaniem było dopilnowanie, aby nikt nie powstrzymał rzucającego zaklęcie.",
             {
               "type": "entries",
-              "name": "Funkcje półpłatowca",
+              "name": "Cechy półpłatowca",
               "id": "016",
               "entries": [
                 "Półpłatowiec ma następujące cechy.",
@@ -438,7 +438,7 @@
                       "name": "Podłoga",
                       "id": "01a",
                       "entries": [
-                        "Płaska płaszczyzna kryształu przecina sferyczną półpłaszczyznę, tworząc podłogę w kształcie dysku. Grawitacja przyciąga stworzenia w kierunku tej podłogi, podczas gdy powyżej widoczna jest połyskująca półkula kryształowej muszli."
+                        "Płaska płaszczyzna kryształu przecina sferyczny półplan, tworząc podłogę w kształcie dysku. Grawitacja przyciąga stworzenia w kierunku tej podłogi, podczas gdy powyżej widoczna jest połyskująca półkula kryształowej muszli."
                       ]
                     },
                     {
@@ -476,7 +476,7 @@
                         "type": "internal",
                         "path": "adventure/UtHftLH/004-map-0.02-the-crystal-ball.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "title": "Mapa 1.2: Kryształowa Kula",
                       "credit": "Stacey Allan, Will Doyle",
                       "width": 3070,
@@ -1603,7 +1603,7 @@
                         "type": "internal",
                         "path": "adventure/UtHftLH/005-map-0.02-the-crystal-ball-dm.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "title": "Bez tokenów",
                       "credit": "Stacey Allan, Will Doyle",
                       "width": 3070,
@@ -1798,7 +1798,7 @@
                         "Kiedy Kelek cię widzi, warczy: \"Żałosne robaki! Róg jest mój i nikt nie stanie na drodze mojemu przeznaczeniu! Bestie, zniszczcie je!\""
                       ]
                     },
-                    "Cztery wilcze stworzenia to {@creature Worg|XMM|Worgi}, które bronią Keleka, człowieka {@creature Mage|XMM}, gdy ten czyta linijki bełkotu z książki. Jeśli dwa Worgi zostaną pokonane lub Kelek odniesie obrażenia, Kelek dołącza do bitwy wściekły, że postacie mu przeszkodziły. Kelek ma 40 {@variantrule Temporary Hit Points|XPHB} za usunięcie rogu Uni. Jeśli straci posiadanie rogu, traci wszelkie pozostałe Tymczasowe Punkty Wytrzymałości.",
+                    "Cztery wilcze stworzenia to {@creature Worg|XMM|Worgi}, które bronią Keleka, człowieka {@creature Mage|XMM}, gdy ten czyta linijki bełkotu z książki. Jeśli dwa Worgi zostaną pokonane lub Kelek odniesie obrażenia, Kelek dołącza do bitwy wściekły, że postacie mu przeszkodziły. Kelek ma 40 {@variantrule Temporary Hit Points|XPHB|tymczasowych punktów wytrzymałości} za usunięcie rogu Uni. Jeśli straci posiadanie rogu, traci wszelkie pozostałe Tymczasowe Punkty Wytrzymałości.",
                     {
                       "type": "entries",
                       "name": "Pojawia się Venger",
@@ -1859,7 +1859,7 @@
         },
         {
           "type": "section",
-          "name": "Wnioski",
+          "name": "Zakończenie",
           "id": "037",
           "entries": [
             "Po powrocie przez portal do lasu postacie ponownie spotykają się z Uni, Willowbrush i Knock. Wścibski szczeniak również pojawia się ponownie, szczęśliwy, że wrócił na znajome terytorium.",
@@ -1889,12 +1889,12 @@
       "name": "Tło",
       "id": "004",
       "entries": [
-        "Czarodziej Kelek od dawna starał się wykorzystać rzadką magię jednorożców, aby podsycić swoje nikczemne ambicje. Niedawno wymyślił jednorazowy magiczny sposób wykorzystania swojej ozdobnej laski do wyssania wrodzonej magii jednorożca i usunięcia rogu z jego głowy. Co gorsza, Kelek znalazł księgę zawierającą wskazówki dotarcia do ukrytego półplanu wraz z instrukcją rytualnego rzucenia zaklęcia. {@spell Wish|XPHB} przeliteruj tam, używając rogu jednorożca jako komponentu. Kelek planuje użyć tego rytuału, aby zastąpić swojego przełożonego, złego czarodzieja Vengera, na stanowisku władcy Królestwa.",
+        "Mag Kelek od dawna starał się wykorzystać rzadką magię jednorożców, aby podsycić swoje nikczemne ambicje. Niedawno wymyślił jednorazowy magiczny sposób wykorzystania swojej ozdobnej laski do wyssania wrodzonej magii jednorożca i usunięcia rogu z jego głowy. Co gorsza, Kelek znalazł księgę zawierającą wskazówki dotarcia do ukrytego półplanu wraz z instrukcją rytualnego rzucenia zaklęcia. {@spell Wish|XPHB} przeliteruj tam, używając rogu jednorożca jako komponentu. Kelek planuje użyć tego rytuału, aby zastąpić swojego przełożonego, złego czarodzieja Vengera, na stanowisku władcy Królestwa.",
         "Kelek jednak tylko wpada w pułapkę Vengera. Venger podłożył księgę, aby skusić Keleka i sprawdzić lojalność czarownika. Półpłatowiec jest w Vengerze {@item Crystal Ball|XDMG}. Pod koniec rytuału na Keleka nie czeka żadne życzenie, jedynie pogarda jego pana.",
         "Bez względu na to, co stanie się z Kelekiem, Venger z pewnością zniszczy róg Uni i wykorzysta go do własnych nikczemnych celów. Postacie muszą uwolnić Uni od sług Keleka i powstrzymać Keleka i Vengera przed niewłaściwym użyciem magii Uni i zniszczeniem jej rogu.",
         {
           "type": "entries",
-          "name": "Haczyki na przygody",
+          "name": "Zaczepki Przygód",
           "id": "005",
           "entries": [
             "Użyj jednego z poniższych haków przygodowych, aby wciągnąć bohaterów w historię:",
@@ -1938,7 +1938,7 @@
               "items": [
                 {
                   "type": "item",
-                  "name": "Smocza Lanca",
+                  "name": "Dragonlance",
                   "entry": "Słynny czarodziej Fizban zleca bohaterom odnalezienie jednorożca w lasach wokół Windkeep w Kharolis na świecie Krynn. Fizban musi poprosić jednorożca, aby wrócił do Windkeep z postaciami, aby pomóc mu ukończyć dobroczynne badania magiczne."
                 },
                 {
@@ -1983,7 +1983,7 @@
     },
     "0:005": {
       "type": "entries",
-      "name": "Haczyki na przygody",
+      "name": "Zaczepki Przygód",
       "id": "005",
       "entries": [
         "Użyj jednego z poniższych haków przygodowych, aby wciągnąć bohaterów w historię:",
@@ -2027,7 +2027,7 @@
           "items": [
             {
               "type": "item",
-              "name": "Smocza Lanca",
+              "name": "Dragonlance",
               "entry": "Słynny czarodziej Fizban zleca bohaterom odnalezienie jednorożca w lasach wokół Windkeep w Kharolis na świecie Krynn. Fizban musi poprosić jednorożca, aby wrócił do Windkeep z postaciami, aby pomóc mu ukończyć dobroczynne badania magiczne."
             },
             {
@@ -2090,10 +2090,10 @@
           "id": "00a",
           "entries": [
             "Kiedy postacie podążają za Willowbrush, wychodzą na najbardziej na zachód wysunięty punkt polany z leśnym stawem, gdzie sługi Keleka przetrzymują Uni. Willowbrush pędzi na północno-zachodni kraniec polany. Jej przyjaciel Knock, kolejny {@creature Sprite|XMM}, znajduje się w pobliżu południowo-wschodniego krańca polany. Uni nie jest już młodzieńcem z serialu animowanego; jest w pełni dorosłym jednorożcem.",
-            "Chwilę wcześniej Kelek uderzył Uni w głowę laską, magicznie usuwając i kradnąc jej róg. Następnie na scenie pojawili się Willowbrush i Knock. Choć nie mogli powstrzymać Keleka, który uciekł przez pobliski dziwny portal, atakują sługi czarodzieja, którzy przetrzymują Uni w niewoli.",
+            "Chwilę wcześniej Kelek uderzył Uni w głowę laską, magicznie usuwając i kradnąc jej róg. Następnie na scenie pojawili się Willowbrush i Knock. Choć nie mogli powstrzymać Keleka, który uciekł przez pobliski dziwny portal, atakują sługi rzucającego zaklęcia, którzy przetrzymują Uni w niewoli.",
             {
               "type": "entries",
-              "name": "Funkcje basenu leśnego",
+              "name": "Cechy basenu leśnego",
               "id": "00b",
               "entries": [
                 "Mapa 1.1 przedstawia układ leśnego basenu. Obszar ten charakteryzuje się następującymi cechami:",
@@ -2106,7 +2106,7 @@
                         "type": "internal",
                         "path": "adventure/UtHftLH/001-map-0.01-woodland-pool.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "title": "Mapa 1.1: Leśny basen",
                       "credit": "Stacey Allan, Will Doyle",
                       "width": 3067,
@@ -2153,7 +2153,7 @@
                         "type": "internal",
                         "path": "adventure/UtHftLH/002-map-0.01-woodland-pool-dm.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "title": "Bez tokenów",
                       "credit": "Stacey Allan, Will Doyle",
                       "width": 3067,
@@ -2201,7 +2201,7 @@
                     {
                       "type": "item",
                       "name": "Krzewy",
-                      "entry": "Gęsta roślinność wokół basenu jest {@variantrule Difficult Terrain|XPHB}."
+                      "entry": "Gęsta roślinność wokół basenu jest {@variantrule Difficult Terrain|XPHB|trudnym terenem}."
                     },
                     {
                       "type": "item",
@@ -2216,7 +2216,7 @@
                     {
                       "type": "item",
                       "name": "Grzyby Purpurowe",
-                      "entry": "W miejscach pokazanych na mapie rosną jaskrawo kolorowe grzyby purchawki. Każdy grzyb purchawkowy ma KP 5, PW 1 oraz niewrażliwość na trucizny i obrażenia psychiczne. Kiedy Puffball spadnie do 0 Punktów Wytrzymałości, eksploduje i uwalnia chmurę obrzydliwych zarodników w promieniu 3 stóp. {@variantrule Emanation [Area of Effect]|XPHB|Emanacja} pochodzące z niego. Każde stworzenie na tym obszarze musi wykonać udany rzut obronny na Kondycję {@dc 10} lub zostać {@condition Poisoned|XPHB} stanie do końca następnej tury tego stworzenia."
+                      "entry": "W miejscach pokazanych na mapie rosną jaskrawo kolorowe grzyby purchawki. Każdy grzyb purchawkowy ma KP 5, PW 1 oraz niewrażliwość na trucizny i obrażenia psychiczne. Kiedy Puffball spadnie do 0 Punktów Wytrzymałości, eksploduje i uwalnia chmurę obrzydliwych zarodników w promieniu 10 stóp. {@variantrule Emanation [Area of Effect]|XPHB|Emanacja} pochodzące z niego. Każde stworzenie na tym obszarze musi wykonać udany rzut obronny na Kondycję {@dc 10} lub zostać {@condition Poisoned|XPHB} stanie do końca następnej tury tego stworzenia."
                     }
                   ]
                 },
@@ -2252,7 +2252,7 @@
                   "name": "Uni",
                   "id": "00e",
                   "entries": [
-                    "Kelek wyssał magię Uni i zabrał jej róg. Uni obecnie korzysta z {@creature Warhorse|XMM} blok statystyk, z wyjątkiem tego, że jest Praworządną Dobrą Niebiańską i zna język wspólny, elficki i leśny. Uni gorączkowo stara się uciec {@item Net|XPHB}, ale jest w to zbyt zaplątana, żeby robić to sama. Jako akcja, postać znajdująca się w promieniu 5 stóp od Uni może ją uwolnić, jeśli zakończy się sukcesem test Siły ({@skill Athletics|XPHB}) {@dc 10} zaznacz, aby usunąć sieć. Zniszczenie sieci (KP 10, PW 5, niewrażliwość na tłuczenie, truciznę i obrażenia psychiczne) również uwalnia Uni."
+                    "Kelek wyssał magię Uni i zabrał jej róg. Uni obecnie korzysta z {@creature Warhorse|XMM} blok statystyk, z wyjątkiem tego, że jest Praworządną Dobrą Niebiańską i zna język wspólny, elficki i leśny. Uni gorączkowo stara się uciec {@item Net|XPHB}, ale jest w to zbyt zaplątana, żeby robić to sama. Jako akcja, postać znajdująca się w promieniu 5 stóp od Uni może ją uwolnić, zdając test Siły ({@skill Athletics|XPHB}) {@dc 10} zaznacz, aby usunąć sieć. Zniszczenie sieci (KP 10, PW 5, niewrażliwość na tłuczenie, truciznę i obrażenia psychiczne) również uwalnia Uni."
                   ]
                 },
                 {
@@ -2260,7 +2260,7 @@
                   "name": "Duszki",
                   "id": "00f",
                   "entries": [
-                    "Wierzba i Knock okonie na wysokich gałęziach, aby chronić się przed walką wręcz. {@creature Sprite|XMM|Chochliki} celuje w grzyby purchatki swoimi strzałami, mając nadzieję, że eksplodujące grzyby zatrują pobliskie byki (patrz sekcja \"{@adventure Woodland Pool Features|UtHftLH|0|Funkcje basenu leśnego}\" powyżej). Willowbrush i Knock przepraszają wszystkie postacie dotknięte wybuchem purchawki."
+                    "Wierzba i Knock okonie na wysokich gałęziach, aby chronić się przed walką wręcz. {@creature Sprite|XMM|Chochliki} celuje w grzyby purchatki swoimi strzałami, mając nadzieję, że eksplodujące grzyby zatrują pobliskie byki (patrz sekcja \"{@adventure Woodland Pool Features|UtHftLH|0|Cechy basenu leśnego}\" powyżej). Willowbrush i Knock przepraszają wszystkie postacie dotknięte wybuchem purchawki."
                   ]
                 },
                 {
@@ -2323,7 +2323,7 @@
                 {
                   "type": "item",
                   "name": "Kim jest Kelek?",
-                  "entry": "\"To zły czarodziej, który służy jeszcze gorszemu panu, czarodziejowi imieniem Venger, który nazywa siebie Mocą Zła\"."
+                  "entry": "\"To zły mag, który służy jeszcze gorszemu panu, czarodziejowi imieniem Venger, który nazywa siebie Mocą Zła\"."
                 }
               ]
             }
@@ -2346,10 +2346,10 @@
       "id": "00a",
       "entries": [
         "Kiedy postacie podążają za Willowbrush, wychodzą na najbardziej na zachód wysunięty punkt polany z leśnym stawem, gdzie sługi Keleka przetrzymują Uni. Willowbrush pędzi na północno-zachodni kraniec polany. Jej przyjaciel Knock, kolejny {@creature Sprite|XMM}, znajduje się w pobliżu południowo-wschodniego krańca polany. Uni nie jest już młodzieńcem z serialu animowanego; jest w pełni dorosłym jednorożcem.",
-        "Chwilę wcześniej Kelek uderzył Uni w głowę laską, magicznie usuwając i kradnąc jej róg. Następnie na scenie pojawili się Willowbrush i Knock. Choć nie mogli powstrzymać Keleka, który uciekł przez pobliski dziwny portal, atakują sługi czarodzieja, którzy przetrzymują Uni w niewoli.",
+        "Chwilę wcześniej Kelek uderzył Uni w głowę laską, magicznie usuwając i kradnąc jej róg. Następnie na scenie pojawili się Willowbrush i Knock. Choć nie mogli powstrzymać Keleka, który uciekł przez pobliski dziwny portal, atakują sługi rzucającego zaklęcia, którzy przetrzymują Uni w niewoli.",
         {
           "type": "entries",
-          "name": "Funkcje basenu leśnego",
+          "name": "Cechy basenu leśnego",
           "id": "00b",
           "entries": [
             "Mapa 1.1 przedstawia układ leśnego basenu. Obszar ten charakteryzuje się następującymi cechami:",
@@ -2362,7 +2362,7 @@
                     "type": "internal",
                     "path": "adventure/UtHftLH/001-map-0.01-woodland-pool.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "title": "Mapa 1.1: Leśny basen",
                   "credit": "Stacey Allan, Will Doyle",
                   "width": 3067,
@@ -2409,7 +2409,7 @@
                     "type": "internal",
                     "path": "adventure/UtHftLH/002-map-0.01-woodland-pool-dm.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "title": "Bez tokenów",
                   "credit": "Stacey Allan, Will Doyle",
                   "width": 3067,
@@ -2457,7 +2457,7 @@
                 {
                   "type": "item",
                   "name": "Krzewy",
-                  "entry": "Gęsta roślinność wokół basenu jest {@variantrule Difficult Terrain|XPHB}."
+                  "entry": "Gęsta roślinność wokół basenu jest {@variantrule Difficult Terrain|XPHB|trudnym terenem}."
                 },
                 {
                   "type": "item",
@@ -2472,7 +2472,7 @@
                 {
                   "type": "item",
                   "name": "Grzyby Purpurowe",
-                  "entry": "W miejscach pokazanych na mapie rosną jaskrawo kolorowe grzyby purchawki. Każdy grzyb purchawkowy ma KP 5, PW 1 oraz niewrażliwość na trucizny i obrażenia psychiczne. Kiedy Puffball spadnie do 0 Punktów Wytrzymałości, eksploduje i uwalnia chmurę obrzydliwych zarodników w promieniu 3 stóp. {@variantrule Emanation [Area of Effect]|XPHB|Emanacja} pochodzące z niego. Każde stworzenie na tym obszarze musi wykonać udany rzut obronny na Kondycję {@dc 10} lub zostać {@condition Poisoned|XPHB} stanie do końca następnej tury tego stworzenia."
+                  "entry": "W miejscach pokazanych na mapie rosną jaskrawo kolorowe grzyby purchawki. Każdy grzyb purchawkowy ma KP 5, PW 1 oraz niewrażliwość na trucizny i obrażenia psychiczne. Kiedy Puffball spadnie do 0 Punktów Wytrzymałości, eksploduje i uwalnia chmurę obrzydliwych zarodników w promieniu 10 stóp. {@variantrule Emanation [Area of Effect]|XPHB|Emanacja} pochodzące z niego. Każde stworzenie na tym obszarze musi wykonać udany rzut obronny na Kondycję {@dc 10} lub zostać {@condition Poisoned|XPHB} stanie do końca następnej tury tego stworzenia."
                 }
               ]
             },
@@ -2508,7 +2508,7 @@
               "name": "Uni",
               "id": "00e",
               "entries": [
-                "Kelek wyssał magię Uni i zabrał jej róg. Uni obecnie korzysta z {@creature Warhorse|XMM} blok statystyk, z wyjątkiem tego, że jest Praworządną Dobrą Niebiańską i zna język wspólny, elficki i leśny. Uni gorączkowo stara się uciec {@item Net|XPHB}, ale jest w to zbyt zaplątana, żeby robić to sama. Jako akcja, postać znajdująca się w promieniu 5 stóp od Uni może ją uwolnić, jeśli zakończy się sukcesem test Siły ({@skill Athletics|XPHB}) {@dc 10} zaznacz, aby usunąć sieć. Zniszczenie sieci (KP 10, PW 5, niewrażliwość na tłuczenie, truciznę i obrażenia psychiczne) również uwalnia Uni."
+                "Kelek wyssał magię Uni i zabrał jej róg. Uni obecnie korzysta z {@creature Warhorse|XMM} blok statystyk, z wyjątkiem tego, że jest Praworządną Dobrą Niebiańską i zna język wspólny, elficki i leśny. Uni gorączkowo stara się uciec {@item Net|XPHB}, ale jest w to zbyt zaplątana, żeby robić to sama. Jako akcja, postać znajdująca się w promieniu 5 stóp od Uni może ją uwolnić, zdając test Siły ({@skill Athletics|XPHB}) {@dc 10} zaznacz, aby usunąć sieć. Zniszczenie sieci (KP 10, PW 5, niewrażliwość na tłuczenie, truciznę i obrażenia psychiczne) również uwalnia Uni."
               ]
             },
             {
@@ -2516,7 +2516,7 @@
               "name": "Duszki",
               "id": "00f",
               "entries": [
-                "Wierzba i Knock okonie na wysokich gałęziach, aby chronić się przed walką wręcz. {@creature Sprite|XMM|Chochliki} celuje w grzyby purchatki swoimi strzałami, mając nadzieję, że eksplodujące grzyby zatrują pobliskie byki (patrz sekcja \"{@adventure Woodland Pool Features|UtHftLH|0|Funkcje basenu leśnego}\" powyżej). Willowbrush i Knock przepraszają wszystkie postacie dotknięte wybuchem purchawki."
+                "Wierzba i Knock okonie na wysokich gałęziach, aby chronić się przed walką wręcz. {@creature Sprite|XMM|Chochliki} celuje w grzyby purchatki swoimi strzałami, mając nadzieję, że eksplodujące grzyby zatrują pobliskie byki (patrz sekcja \"{@adventure Woodland Pool Features|UtHftLH|0|Cechy basenu leśnego}\" powyżej). Willowbrush i Knock przepraszają wszystkie postacie dotknięte wybuchem purchawki."
               ]
             },
             {
@@ -2552,7 +2552,7 @@
     },
     "0:00b": {
       "type": "entries",
-      "name": "Funkcje basenu leśnego",
+      "name": "Cechy basenu leśnego",
       "id": "00b",
       "entries": [
         "Mapa 1.1 przedstawia układ leśnego basenu. Obszar ten charakteryzuje się następującymi cechami:",
@@ -2565,7 +2565,7 @@
                 "type": "internal",
                 "path": "adventure/UtHftLH/001-map-0.01-woodland-pool.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "title": "Mapa 1.1: Leśny basen",
               "credit": "Stacey Allan, Will Doyle",
               "width": 3067,
@@ -2612,7 +2612,7 @@
                 "type": "internal",
                 "path": "adventure/UtHftLH/002-map-0.01-woodland-pool-dm.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "title": "Bez tokenów",
               "credit": "Stacey Allan, Will Doyle",
               "width": 3067,
@@ -2660,7 +2660,7 @@
             {
               "type": "item",
               "name": "Krzewy",
-              "entry": "Gęsta roślinność wokół basenu jest {@variantrule Difficult Terrain|XPHB}."
+              "entry": "Gęsta roślinność wokół basenu jest {@variantrule Difficult Terrain|XPHB|trudnym terenem}."
             },
             {
               "type": "item",
@@ -2675,7 +2675,7 @@
             {
               "type": "item",
               "name": "Grzyby Purpurowe",
-              "entry": "W miejscach pokazanych na mapie rosną jaskrawo kolorowe grzyby purchawki. Każdy grzyb purchawkowy ma KP 5, PW 1 oraz niewrażliwość na trucizny i obrażenia psychiczne. Kiedy Puffball spadnie do 0 Punktów Wytrzymałości, eksploduje i uwalnia chmurę obrzydliwych zarodników w promieniu 3 stóp. {@variantrule Emanation [Area of Effect]|XPHB|Emanacja} pochodzące z niego. Każde stworzenie na tym obszarze musi wykonać udany rzut obronny na Kondycję {@dc 10} lub zostać {@condition Poisoned|XPHB} stanie do końca następnej tury tego stworzenia."
+              "entry": "W miejscach pokazanych na mapie rosną jaskrawo kolorowe grzyby purchawki. Każdy grzyb purchawkowy ma KP 5, PW 1 oraz niewrażliwość na trucizny i obrażenia psychiczne. Kiedy Puffball spadnie do 0 Punktów Wytrzymałości, eksploduje i uwalnia chmurę obrzydliwych zarodników w promieniu 10 stóp. {@variantrule Emanation [Area of Effect]|XPHB|Emanacja} pochodzące z niego. Każde stworzenie na tym obszarze musi wykonać udany rzut obronny na Kondycję {@dc 10} lub zostać {@condition Poisoned|XPHB} stanie do końca następnej tury tego stworzenia."
             }
           ]
         },
@@ -2711,7 +2711,7 @@
           "name": "Uni",
           "id": "00e",
           "entries": [
-            "Kelek wyssał magię Uni i zabrał jej róg. Uni obecnie korzysta z {@creature Warhorse|XMM} blok statystyk, z wyjątkiem tego, że jest Praworządną Dobrą Niebiańską i zna język wspólny, elficki i leśny. Uni gorączkowo stara się uciec {@item Net|XPHB}, ale jest w to zbyt zaplątana, żeby robić to sama. Jako akcja, postać znajdująca się w promieniu 5 stóp od Uni może ją uwolnić, jeśli zakończy się sukcesem test Siły ({@skill Athletics|XPHB}) {@dc 10} zaznacz, aby usunąć sieć. Zniszczenie sieci (KP 10, PW 5, niewrażliwość na tłuczenie, truciznę i obrażenia psychiczne) również uwalnia Uni."
+            "Kelek wyssał magię Uni i zabrał jej róg. Uni obecnie korzysta z {@creature Warhorse|XMM} blok statystyk, z wyjątkiem tego, że jest Praworządną Dobrą Niebiańską i zna język wspólny, elficki i leśny. Uni gorączkowo stara się uciec {@item Net|XPHB}, ale jest w to zbyt zaplątana, żeby robić to sama. Jako akcja, postać znajdująca się w promieniu 5 stóp od Uni może ją uwolnić, zdając test Siły ({@skill Athletics|XPHB}) {@dc 10} zaznacz, aby usunąć sieć. Zniszczenie sieci (KP 10, PW 5, niewrażliwość na tłuczenie, truciznę i obrażenia psychiczne) również uwalnia Uni."
           ]
         },
         {
@@ -2719,7 +2719,7 @@
           "name": "Duszki",
           "id": "00f",
           "entries": [
-            "Wierzba i Knock okonie na wysokich gałęziach, aby chronić się przed walką wręcz. {@creature Sprite|XMM|Chochliki} celuje w grzyby purchatki swoimi strzałami, mając nadzieję, że eksplodujące grzyby zatrują pobliskie byki (patrz sekcja \"{@adventure Woodland Pool Features|UtHftLH|0|Funkcje basenu leśnego}\" powyżej). Willowbrush i Knock przepraszają wszystkie postacie dotknięte wybuchem purchawki."
+            "Wierzba i Knock okonie na wysokich gałęziach, aby chronić się przed walką wręcz. {@creature Sprite|XMM|Chochliki} celuje w grzyby purchatki swoimi strzałami, mając nadzieję, że eksplodujące grzyby zatrują pobliskie byki (patrz sekcja \"{@adventure Woodland Pool Features|UtHftLH|0|Cechy basenu leśnego}\" powyżej). Willowbrush i Knock przepraszają wszystkie postacie dotknięte wybuchem purchawki."
           ]
         },
         {
@@ -2756,7 +2756,7 @@
       "name": "Uni",
       "id": "00e",
       "entries": [
-        "Kelek wyssał magię Uni i zabrał jej róg. Uni obecnie korzysta z {@creature Warhorse|XMM} blok statystyk, z wyjątkiem tego, że jest Praworządną Dobrą Niebiańską i zna język wspólny, elficki i leśny. Uni gorączkowo stara się uciec {@item Net|XPHB}, ale jest w to zbyt zaplątana, żeby robić to sama. Jako akcja, postać znajdująca się w promieniu 5 stóp od Uni może ją uwolnić, jeśli zakończy się sukcesem test Siły ({@skill Athletics|XPHB}) {@dc 10} zaznacz, aby usunąć sieć. Zniszczenie sieci (KP 10, PW 5, niewrażliwość na tłuczenie, truciznę i obrażenia psychiczne) również uwalnia Uni."
+        "Kelek wyssał magię Uni i zabrał jej róg. Uni obecnie korzysta z {@creature Warhorse|XMM} blok statystyk, z wyjątkiem tego, że jest Praworządną Dobrą Niebiańską i zna język wspólny, elficki i leśny. Uni gorączkowo stara się uciec {@item Net|XPHB}, ale jest w to zbyt zaplątana, żeby robić to sama. Jako akcja, postać znajdująca się w promieniu 5 stóp od Uni może ją uwolnić, zdając test Siły ({@skill Athletics|XPHB}) {@dc 10} zaznacz, aby usunąć sieć. Zniszczenie sieci (KP 10, PW 5, niewrażliwość na tłuczenie, truciznę i obrażenia psychiczne) również uwalnia Uni."
       ]
     },
     "0:00f": {
@@ -2764,7 +2764,7 @@
       "name": "Duszki",
       "id": "00f",
       "entries": [
-        "Wierzba i Knock okonie na wysokich gałęziach, aby chronić się przed walką wręcz. {@creature Sprite|XMM|Chochliki} celuje w grzyby purchatki swoimi strzałami, mając nadzieję, że eksplodujące grzyby zatrują pobliskie byki (patrz sekcja \"{@adventure Woodland Pool Features|UtHftLH|0|Funkcje basenu leśnego}\" powyżej). Willowbrush i Knock przepraszają wszystkie postacie dotknięte wybuchem purchawki."
+        "Wierzba i Knock okonie na wysokich gałęziach, aby chronić się przed walką wręcz. {@creature Sprite|XMM|Chochliki} celuje w grzyby purchatki swoimi strzałami, mając nadzieję, że eksplodujące grzyby zatrują pobliskie byki (patrz sekcja \"{@adventure Woodland Pool Features|UtHftLH|0|Cechy basenu leśnego}\" powyżej). Willowbrush i Knock przepraszają wszystkie postacie dotknięte wybuchem purchawki."
       ]
     },
     "0:010": {
@@ -2823,7 +2823,7 @@
             {
               "type": "item",
               "name": "Kim jest Kelek?",
-              "entry": "\"To zły czarodziej, który służy jeszcze gorszemu panu, czarodziejowi imieniem Venger, który nazywa siebie Mocą Zła\"."
+              "entry": "\"To zły mag, który służy jeszcze gorszemu panu, czarodziejowi imieniem Venger, który nazywa siebie Mocą Zła\"."
             }
           ]
         }
@@ -2847,7 +2847,7 @@
         "Wraz z tym półplanem Venger stworzył księgę zawierającą tajemnicze wskazówki dotyczące wejścia do portalu, a także fałszywe instrukcje dotyczące używania rogu jednorożca do rytualnego rzucenia {@spell Wish|XPHB} do półplanu. Venger zostawił książkę Kelekowi, aby ją znalazł, ciekawy, czy Kelek spróbuje użyć {@i Życzę}, aby zdradzić Vengera. Nielojalny do końca, Kelek wszedł w tym celu do półplanu wraz z kilkoma stronnikami, których zadaniem było dopilnowanie, aby nikt nie powstrzymał rzucającego zaklęcie.",
         {
           "type": "entries",
-          "name": "Funkcje półpłatowca",
+          "name": "Cechy półpłatowca",
           "id": "016",
           "entries": [
             "Półpłatowiec ma następujące cechy.",
@@ -2876,7 +2876,7 @@
                   "name": "Podłoga",
                   "id": "01a",
                   "entries": [
-                    "Płaska płaszczyzna kryształu przecina sferyczną półpłaszczyznę, tworząc podłogę w kształcie dysku. Grawitacja przyciąga stworzenia w kierunku tej podłogi, podczas gdy powyżej widoczna jest połyskująca półkula kryształowej muszli."
+                    "Płaska płaszczyzna kryształu przecina sferyczny półplan, tworząc podłogę w kształcie dysku. Grawitacja przyciąga stworzenia w kierunku tej podłogi, podczas gdy powyżej widoczna jest połyskująca półkula kryształowej muszli."
                   ]
                 },
                 {
@@ -2914,7 +2914,7 @@
                     "type": "internal",
                     "path": "adventure/UtHftLH/004-map-0.02-the-crystal-ball.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "title": "Mapa 1.2: Kryształowa Kula",
                   "credit": "Stacey Allan, Will Doyle",
                   "width": 3070,
@@ -4041,7 +4041,7 @@
                     "type": "internal",
                     "path": "adventure/UtHftLH/005-map-0.02-the-crystal-ball-dm.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "title": "Bez tokenów",
                   "credit": "Stacey Allan, Will Doyle",
                   "width": 3070,
@@ -4236,7 +4236,7 @@
                     "Kiedy Kelek cię widzi, warczy: \"Żałosne robaki! Róg jest mój i nikt nie stanie na drodze mojemu przeznaczeniu! Bestie, zniszczcie je!\""
                   ]
                 },
-                "Cztery wilcze stworzenia to {@creature Worg|XMM|Worgi}, które bronią Keleka, człowieka {@creature Mage|XMM}, gdy ten czyta linijki bełkotu z książki. Jeśli dwa Worgi zostaną pokonane lub Kelek odniesie obrażenia, Kelek dołącza do bitwy wściekły, że postacie mu przeszkodziły. Kelek ma 40 {@variantrule Temporary Hit Points|XPHB} za usunięcie rogu Uni. Jeśli straci posiadanie rogu, traci wszelkie pozostałe Tymczasowe Punkty Wytrzymałości.",
+                "Cztery wilcze stworzenia to {@creature Worg|XMM|Worgi}, które bronią Keleka, człowieka {@creature Mage|XMM}, gdy ten czyta linijki bełkotu z książki. Jeśli dwa Worgi zostaną pokonane lub Kelek odniesie obrażenia, Kelek dołącza do bitwy wściekły, że postacie mu przeszkodziły. Kelek ma 40 {@variantrule Temporary Hit Points|XPHB|tymczasowych punktów wytrzymałości} za usunięcie rogu Uni. Jeśli straci posiadanie rogu, traci wszelkie pozostałe Tymczasowe Punkty Wytrzymałości.",
                 {
                   "type": "entries",
                   "name": "Pojawia się Venger",
@@ -4297,7 +4297,7 @@
     },
     "0:016": {
       "type": "entries",
-      "name": "Funkcje półpłatowca",
+      "name": "Cechy półpłatowca",
       "id": "016",
       "entries": [
         "Półpłatowiec ma następujące cechy.",
@@ -4326,7 +4326,7 @@
               "name": "Podłoga",
               "id": "01a",
               "entries": [
-                "Płaska płaszczyzna kryształu przecina sferyczną półpłaszczyznę, tworząc podłogę w kształcie dysku. Grawitacja przyciąga stworzenia w kierunku tej podłogi, podczas gdy powyżej widoczna jest połyskująca półkula kryształowej muszli."
+                "Płaska płaszczyzna kryształu przecina sferyczny półplan, tworząc podłogę w kształcie dysku. Grawitacja przyciąga stworzenia w kierunku tej podłogi, podczas gdy powyżej widoczna jest połyskująca półkula kryształowej muszli."
               ]
             },
             {
@@ -4374,7 +4374,7 @@
           "name": "Podłoga",
           "id": "01a",
           "entries": [
-            "Płaska płaszczyzna kryształu przecina sferyczną półpłaszczyznę, tworząc podłogę w kształcie dysku. Grawitacja przyciąga stworzenia w kierunku tej podłogi, podczas gdy powyżej widoczna jest połyskująca półkula kryształowej muszli."
+            "Płaska płaszczyzna kryształu przecina sferyczny półplan, tworząc podłogę w kształcie dysku. Grawitacja przyciąga stworzenia w kierunku tej podłogi, podczas gdy powyżej widoczna jest połyskująca półkula kryształowej muszli."
           ]
         },
         {
@@ -4416,7 +4416,7 @@
       "name": "Podłoga",
       "id": "01a",
       "entries": [
-        "Płaska płaszczyzna kryształu przecina sferyczną półpłaszczyznę, tworząc podłogę w kształcie dysku. Grawitacja przyciąga stworzenia w kierunku tej podłogi, podczas gdy powyżej widoczna jest połyskująca półkula kryształowej muszli."
+        "Płaska płaszczyzna kryształu przecina sferyczny półplan, tworząc podłogę w kształcie dysku. Grawitacja przyciąga stworzenia w kierunku tej podłogi, podczas gdy powyżej widoczna jest połyskująca półkula kryształowej muszli."
       ]
     },
     "0:01b": {
@@ -4450,7 +4450,7 @@
                 "type": "internal",
                 "path": "adventure/UtHftLH/004-map-0.02-the-crystal-ball.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "title": "Mapa 1.2: Kryształowa Kula",
               "credit": "Stacey Allan, Will Doyle",
               "width": 3070,
@@ -5577,7 +5577,7 @@
                 "type": "internal",
                 "path": "adventure/UtHftLH/005-map-0.02-the-crystal-ball-dm.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "title": "Bez tokenów",
               "credit": "Stacey Allan, Will Doyle",
               "width": 3070,
@@ -5772,7 +5772,7 @@
                 "Kiedy Kelek cię widzi, warczy: \"Żałosne robaki! Róg jest mój i nikt nie stanie na drodze mojemu przeznaczeniu! Bestie, zniszczcie je!\""
               ]
             },
-            "Cztery wilcze stworzenia to {@creature Worg|XMM|Worgi}, które bronią Keleka, człowieka {@creature Mage|XMM}, gdy ten czyta linijki bełkotu z książki. Jeśli dwa Worgi zostaną pokonane lub Kelek odniesie obrażenia, Kelek dołącza do bitwy wściekły, że postacie mu przeszkodziły. Kelek ma 40 {@variantrule Temporary Hit Points|XPHB} za usunięcie rogu Uni. Jeśli straci posiadanie rogu, traci wszelkie pozostałe Tymczasowe Punkty Wytrzymałości.",
+            "Cztery wilcze stworzenia to {@creature Worg|XMM|Worgi}, które bronią Keleka, człowieka {@creature Mage|XMM}, gdy ten czyta linijki bełkotu z książki. Jeśli dwa Worgi zostaną pokonane lub Kelek odniesie obrażenia, Kelek dołącza do bitwy wściekły, że postacie mu przeszkodziły. Kelek ma 40 {@variantrule Temporary Hit Points|XPHB|tymczasowych punktów wytrzymałości} za usunięcie rogu Uni. Jeśli straci posiadanie rogu, traci wszelkie pozostałe Tymczasowe Punkty Wytrzymałości.",
             {
               "type": "entries",
               "name": "Pojawia się Venger",
@@ -6049,7 +6049,7 @@
             "Kiedy Kelek cię widzi, warczy: \"Żałosne robaki! Róg jest mój i nikt nie stanie na drodze mojemu przeznaczeniu! Bestie, zniszczcie je!\""
           ]
         },
-        "Cztery wilcze stworzenia to {@creature Worg|XMM|Worgi}, które bronią Keleka, człowieka {@creature Mage|XMM}, gdy ten czyta linijki bełkotu z książki. Jeśli dwa Worgi zostaną pokonane lub Kelek odniesie obrażenia, Kelek dołącza do bitwy wściekły, że postacie mu przeszkodziły. Kelek ma 40 {@variantrule Temporary Hit Points|XPHB} za usunięcie rogu Uni. Jeśli straci posiadanie rogu, traci wszelkie pozostałe Tymczasowe Punkty Wytrzymałości.",
+        "Cztery wilcze stworzenia to {@creature Worg|XMM|Worgi}, które bronią Keleka, człowieka {@creature Mage|XMM}, gdy ten czyta linijki bełkotu z książki. Jeśli dwa Worgi zostaną pokonane lub Kelek odniesie obrażenia, Kelek dołącza do bitwy wściekły, że postacie mu przeszkodziły. Kelek ma 40 {@variantrule Temporary Hit Points|XPHB|tymczasowych punktów wytrzymałości} za usunięcie rogu Uni. Jeśli straci posiadanie rogu, traci wszelkie pozostałe Tymczasowe Punkty Wytrzymałości.",
         {
           "type": "entries",
           "name": "Pojawia się Venger",
@@ -6158,7 +6158,7 @@
     },
     "0:037": {
       "type": "section",
-      "name": "Wnioski",
+      "name": "Zakończenie",
       "id": "037",
       "entries": [
         "Po powrocie przez portal do lasu postacie ponownie spotykają się z Uni, Willowbrush i Knock. Wścibski szczeniak również pojawia się ponownie, szczęśliwy, że wrócił na znajome terytorium.",
@@ -6259,7 +6259,7 @@
             ],
             [
               "{@5etoolsImg Sheila|pdf/UtHftLH/sheila-character-sheet.pdf}",
-              "Łobuz"
+              "Łotrzyk"
             ]
           ]
         },
@@ -6420,7 +6420,7 @@
     },
     "5:03d": {
       "type": "section",
-      "name": "Kredyty przygodowe",
+      "name": "Autorzy Przygody",
       "entries": [
         {
           "type": "list",

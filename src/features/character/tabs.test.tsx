@@ -58,6 +58,17 @@ vi.mock('./CompendiumPicker', () => ({
   },
 }));
 
+vi.mock('./compendiumSync', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./compendiumSync')>()),
+  useSpellIndex: () => ({
+    index: new Map([
+      ['alarm', { id: 'alarm', ritual: true }],
+      ['shield', { id: 'shield', ritual: false }],
+    ]),
+    ready: true,
+  }),
+}));
+
 function mount(character: Character = createCharacter('Hero'), path = '/character/x') {
   render(<SheetHarness initial={character} component={SheetTabs} path={path} />);
 }
@@ -381,9 +392,23 @@ describe('SheetTabs', () => {
       { id: 'plain', name: 'Plain', level: 1, prepared: false },
     ];
     mount(character, '/character/x?tab=spells');
-    expect(screen.getByText('Granted by Elf')).toBeInTheDocument();
-    expect(screen.getByText('Cast with Charisma')).toBeInTheDocument();
+    expect(screen.getByText(/^Granted by Elf/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Cast with Charisma \(DC 10, attack \+2\)$/),
+    ).toBeInTheDocument();
     expect(screen.getAllByText(/Cast with/)).toHaveLength(1);
+  });
+
+  it('marks rituals and casts them without a slot', () => {
+    const character = createCharacter('Hero');
+    character.spells = [
+      { id: 'a', spellId: 'alarm', name: 'Alarm', level: 1, prepared: true },
+      { id: 's', spellId: 'shield', name: 'Shield', level: 1, prepared: true },
+    ];
+    mount(character, '/character/x?tab=spells');
+    expect(screen.getAllByText('Ritual')).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Cast: Alarm' }));
+    expect(screen.getByText(/Cast Alarm as a ritual, no slot spent\./)).toBeVisible();
   });
 
   it('manages spellcasting, slots, concentration and spells', async () => {
@@ -415,12 +440,13 @@ describe('SheetTabs', () => {
       target: { value: 'wis' },
     });
     expect(currentCharacter().spellcastingAbility).toBe('wis');
-    expect(screen.getByText('Granted by')).toBeInTheDocument();
+    expect(screen.getByText('Always prepared')).toBeInTheDocument();
     expect(screen.getByText('Spell Save DC').nextSibling).toHaveTextContent('10');
-    expect(screen.getByText('Granted by Cleric')).toBeInTheDocument();
+    expect(screen.getByText('Granted by Cleric, Always prepared')).toBeInTheDocument();
     expect(screen.getByText('Level 1', { selector: 'span' })).toBeInTheDocument();
     expect(screen.getByText('Cantrips', { selector: 'span' })).toBeInTheDocument();
 
+    fireEvent.click(screen.getByRole('button', { name: 'Details: Bless' }));
     fireEvent.click(screen.getByRole('button', { name: 'Concentrating on Bless' }));
     expect(currentCharacter().concentration).toBe('Bless');
     fireEvent.click(screen.getByRole('button', { name: 'Concentrating on Bless' }));
@@ -437,20 +463,28 @@ describe('SheetTabs', () => {
       target: { value: '1' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Done' }));
-    expect(screen.getByText('3 of 3')).toBeInTheDocument();
+    expect(screen.getByText('2 of 2')).toBeInTheDocument();
+    expect(screen.getByText('Pact Magic, level 1')).toBeInTheDocument();
+    expect(screen.getByText('1 of 1')).toBeInTheDocument();
     const spend = screen.getByRole('button', { name: 'Spend a level 1 slot' });
     const recover = screen.getByRole('button', { name: 'Recover a level 1 slot' });
+    const spendPact = screen.getByRole('button', {
+      name: 'Spend a level 1 Pact Magic slot',
+    });
     expect(recover).toBeDisabled();
     fireEvent.click(spend);
     fireEvent.click(spend);
-    fireEvent.click(spend);
+    fireEvent.click(spendPact);
     expect(currentCharacter().spellSlots[0]).toMatchObject({
       usedLongRest: 2,
       usedShortRest: 1,
     });
     expect(spend).toBeDisabled();
+    expect(spendPact).toBeDisabled();
     fireEvent.click(recover);
-    fireEvent.click(recover);
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Recover a level 1 Pact Magic slot' }),
+    );
     expect(currentCharacter().spellSlots[0]).toMatchObject({
       usedLongRest: 1,
       usedShortRest: 0,
@@ -487,14 +521,15 @@ describe('SheetTabs', () => {
     fireEvent.change(screen.getByRole('textbox', { name: 'Level of Custom' }), {
       target: { value: '3' },
     });
-    fireEvent.click(screen.getAllByRole('checkbox', { name: 'Prepared' })[0]!);
+    fireEvent.click(screen.getAllByRole('checkbox', { name: /^Prepared: / })[0]!);
     fireEvent.click(screen.getByRole('button', { name: 'Prepared (3)' }));
-    expect(screen.queryByText('Light')).toBeNull();
+    expect(screen.queryByText('Shield')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'All (5)' }));
     fireEvent.change(screen.getByRole('combobox', { name: 'Spellcasting Ability' }), {
       target: { value: '' },
     });
     expect(currentCharacter().spellcastingAbility).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Details: Custom' }));
     fireEvent.click(screen.getByRole('button', { name: 'Remove Custom' }));
     expect(screen.getByText('Custom removed.')).toBeInTheDocument();
   });

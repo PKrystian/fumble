@@ -385,7 +385,7 @@ describe('soundboard library', () => {
   it('keeps original and localized names on category edits, while retaining explicit renames', async () => {
     const id = 'bardify-ewceCUF4qtU';
     const original = 'Floating Peace | D&D/TTRPG Music | 1 Hour';
-    const localized = plNames[id];
+    const localized = plNames[id].split(' | ')[0]!;
     useSoundboardStore.setState({ tracks: [{ ...tracks[0]!, id, name: original }] });
     const user = userEvent.setup();
     const view = renderPage('/pl/dm/soundboard');

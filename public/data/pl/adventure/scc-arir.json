@@ -76,7 +76,7 @@
             },
             {
               "type": "entries",
-              "name": "Przypadkowe spotkania",
+              "name": "Losowe Spotkania",
               "page": 157,
               "id": "396",
               "entries": [
@@ -233,7 +233,7 @@
                   "id": "39d",
                   "entries": [
                     "Każdy uczestnik napełnia filiżankę gorącą herbatą i stawia ją na stole. Następnie uczestnicy rzucają inicjatywą. Przynajmniej jeden uczestnik Scufflecup jest uczniem, który nie jest postacią gracza.",
-                    "W każdej swojej turze uczestnik może skorzystać z dodatkowej akcji, aby mentalnie wydać swojemu {@creature Scufflecup Teacup|SCC|filiżanka do herbaty} polecenie zaatakowania innej filiżanki w zasięgu lub spróbowania zepchnięcia kolejnej filiżanki ze stołu, korzystając z zasad {@book shoving|PHB|9|Popychanie stworzenia} zawartych w {@book Podręczniku Gracza|PHB}. Uczestnik przegrywa grę, jeśli jego filiżanka spadnie do 0 punktów wytrzymałości lub jeśli filiżanka spadnie ze stołu.",
+                    "W każdej swojej turze uczestnik może skorzystać z akcji dodatkowej, aby mentalnie wydać swojemu {@creature Scufflecup Teacup|SCC|filiżanka do herbaty} polecenie zaatakowania innej filiżanki w zasięgu lub spróbowania zepchnięcia kolejnej filiżanki ze stołu, korzystając z zasad {@book shoving|PHB|9|Popychanie stworzenia} zawartych w {@book Podręczniku Gracza|PHB}. Uczestnik przegrywa grę, jeśli jego filiżanka spadnie do 0 punktów wytrzymałości lub jeśli filiżanka spadnie ze stołu.",
                     "Uczestnik, który jako ostatni zajmie miejsce w pucharze, wygrywa. Zwycięzca otrzyma od tłumu sakiewkę darowizn o łącznej wartości 1000 sz."
                   ]
                 },
@@ -264,7 +264,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Spotkanie w związku",
+                  "name": "Spotkanie z Bliską Osobą",
                   "page": 159,
                   "id": "39f",
                   "entries": [
@@ -299,7 +299,7 @@
               "page": 159,
               "id": "3a2",
               "entries": [
-                "W dniu egzaminu każda postać wykonuje dwa testy umiejętności związane z częściami testu:",
+                "W dniu egzaminu każda postać wykonuje dwa testy cech związane z częściami testu:",
                 {
                   "type": "list",
                   "style": "list-hang-notitle",
@@ -490,7 +490,7 @@
                       "page": 162,
                       "id": "3ad",
                       "entries": [
-                        "Instruktor Minexes poleca uczniom szukać zagubionych zapasów na obszarze pokazanym na {@adventure map 6.1.|SCC-ARiR|0|Lokalizacje torfowisk zatrzymań}. Postacie i ich podopieczni muszą odnaleźć sześć zagubionych skrzyń w obszarach {@book D1|SCC|14|D1. Najbardziej lepka skrzynia}-{@book D6|SCC|14|D6. Niestabilna skrzynia} na mapie 6.1 i doprowadzić je wszystkie na szlak w północno-zachodnim rogu mapy, gdzie instruktor Minexes czeka, aż uczniowie wykonają swoje zadanie. Ścieżka w pobliżu tego miejsca spotkania prowadzi do solidniejszej części kampusu Witherblooma."
+                        "Instruktor Minexes poleca uczniom szukać zagubionych zapasów na obszarze pokazanym na {@adventure map 6.1.|SCC-ARiR|0|Lokalizacje torfowisk zatrzymań}. Postacie i ich podopieczni muszą odnaleźć sześć zagubionych skrzyń w obszarach {@adventure area D1|SCC-ARiR|0|D1. Najbardziej lepka skrzynia}-{@adventure area D6|SCC-ARiR|0|D6. Niestabilna skrzynia} na mapie 6.1 i doprowadzić je wszystkie na szlak w północno-zachodnim rogu mapy, gdzie instruktor Minexes czeka, aż uczniowie wykonają swoje zadanie. Ścieżka w pobliżu tego miejsca spotkania prowadzi do solidniejszej części kampusu Witherblooma."
                       ]
                     },
                     {
@@ -527,7 +527,7 @@
             },
             {
               "type": "entries",
-              "name": "Funkcje torfowiska zatrzymań",
+              "name": "Cechy torfowiska zatrzymań",
               "page": 162,
               "id": "3b1",
               "entries": [
@@ -549,7 +549,7 @@
                     {
                       "type": "item",
                       "name": "Rojące się stworzenia",
-                      "entry": "Bagno jest pełne zwierząt, w większości hałaśliwych i rozpraszających. Mądrość ({@skill Perception}) kontrole są zatem przeprowadzane z utrudnieniem na torfowisku."
+                      "entry": "Bagno jest pełne zwierząt, w większości hałaśliwych i rozpraszających. Testy Mądrości ({@skill Perception}) są zatem przeprowadzane z utrudnieniem na torfowisku."
                     }
                   ]
                 }
@@ -571,7 +571,7 @@
                         "type": "internal",
                         "path": "book/SCC/103-map-6.1-the-detention-bog.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "grid": {
                         "type": "square",
                         "size": 70,
@@ -752,7 +752,7 @@
                         "Ścieżka z gładkich kamieni, wystarczająco duża, aby można było po niej chodzić, rozciąga się na pięćdziesiąt stóp pomiędzy dwoma dużymi lądami. Tuż na środku szlaku znajduje się w błocie zapieczętowana metalowa skrzynia. Skrzynia ma pęknięty szew narożny, przez który do brudnej wody wycieka substancja przypominająca smołę."
                       ]
                     },
-                    "Postacie, które zbadają skrzynię z odległości 5 stóp lub mniejszej, mogą to zrobić z sukcesem w teście Inteligencji ({@skill Arcana}) {@dc 15}, zauważ, że maź wyciekająca ze skrzynki służy do zmiękczania wiązań planarnych, co ułatwia przywoływanie. Pęknięcie można łatwo uszczelnić {@spell mending} lub podobna magia.",
+                    "Postacie, które zbadają skrzynię z odległości 5 stóp lub mniejszej, mogą to zrobić udanym testem Inteligencji ({@skill Arcana}) {@dc 15}, zauważ, że maź wyciekająca ze skrzynki służy do zmiękczania wiązań planarnych, co ułatwia przywoływanie. Pęknięcie można łatwo uszczelnić {@spell mending} lub podobna magia.",
                     {
                       "type": "entries",
                       "name": "Skrzynia Planarnej Maści",
@@ -784,7 +784,7 @@
                       "page": 163,
                       "id": "3b8",
                       "entries": [
-                        "Aby odzyskać skrzynię, bohaterowie muszą odwrócić uwagę, zabić lub obezwładnić słonawe trudge. Z powodu euforii trudges są tylko częściowo świadomi swojego otoczenia, więc każda Zręczność ({@skill Stealth}) kontrola wykonana w celu ukrycia się przed nimi ma przewagę.",
+                        "Aby odzyskać skrzynię, bohaterowie muszą odwrócić uwagę, zabić lub obezwładnić słonawe trudge. Z powodu euforii trudges są tylko częściowo świadomi swojego otoczenia, więc każda Zręczność ({@skill Stealth}) test wykonany w celu ukrycia się przed nimi ma przewagę.",
                         {
                           "type": "image",
                           "href": {
@@ -813,7 +813,7 @@
                         "Na drugim końcu zniszczonego mostu znajduje się kopiec ziemi, tak duży, że jedna osoba może na nim stanąć. W kopcu częściowo osadzona jest wgnieciona metalowa skrzynia."
                       ]
                     },
-                    "Jeden z niesprawnych młynów ruin rzucił tę skrzynię w jej obecne miejsce spoczynku, gdy zaatakowała ją hydra znajdująca się teraz w {@adventure area D5|SCC-ARiR|0|D5. Pusta skrzynia}. Postać, która sprawdza zepsuty most i pomyślnie przechodzi test Inteligencji ({@skill Investigation}) {@dc 13}, identyfikuje duże ślady ugryzień w drewnie. Po znalezieniu tych dowodów pomyślna kontrola wywiadu {@dc 12} ({@skill Nature}) potwierdza, że ogromny gad rozbił i ugryzł drewno."
+                    "Jeden z niesprawnych młynów ruin rzucił tę skrzynię w jej obecne miejsce spoczynku, gdy zaatakowała ją hydra znajdująca się teraz w {@adventure area D5|SCC-ARiR|0|D5. Pusta skrzynia}. Postać, która sprawdza zepsuty most i pomyślnie przechodzi test Inteligencji ({@skill Investigation}) {@dc 13}, identyfikuje duże ślady ugryzień w drewnie. Po znalezieniu tych dowodów udany test Inteligencji {@dc 12} ({@skill Nature}) potwierdza, że ogromny gad rozbił i ugryzł drewno."
                   ]
                 },
                 {
@@ -848,7 +848,7 @@
                   "page": 165,
                   "id": "3be",
                   "entries": [
-                    "Ta skrzynia jest rozdarta z jednej strony i wypełniona błotnistą wodą. Postać badająca skrzynię może to zrobić z sukcesem w teście Inteligencji ({@skill Investigation}) {@dc 12}, dojdź do wniosku, że duże stworzenie z potężnymi szczękami i ostrymi zębami rozerwało skrzynię.",
+                    "Ta skrzynia jest rozdarta z jednej strony i wypełniona błotnistą wodą. Postać badająca skrzynię może to zrobić udanym testem Inteligencji ({@skill Investigation}) {@dc 12}, dojdź do wniosku, że duże stworzenie z potężnymi szczękami i ostrymi zębami rozerwało skrzynię.",
                     {
                       "type": "entries",
                       "name": "Wejdź do Hydry",
@@ -976,7 +976,7 @@
               "page": 166,
               "id": "3cc",
               "entries": [
-                "Po przekazaniu bohaterom zadania profesor Lang wręcza im plik zawierający informacje zebrane przez członków wydziału {@creature Murgaxor|SCC} z akt uniwersyteckich. Powiedz graczom, co następuje, aby dać im kontekst dotyczący tego złego czarodzieja:",
+                "Po przekazaniu bohaterom zadania profesor Lang wręcza im plik zawierający informacje zebrane przez członków wydziału {@creature Murgaxor|SCC} z akt uniwersyteckich. Powiedz graczom, co następuje, aby dać im kontekst dotyczący tego złego rzucającego zaklęcia:",
                 {
                   "type": "list",
                   "items": [
@@ -992,7 +992,7 @@
                       "height": 1063,
                       "credit": "Olga Drebas"
                     },
-                    "Podły, egoistyczny czarodziej, {@creature Murgaxor|SCC} był wielokrotnie krytykowany za lekceważenie protokołów bezpieczeństwa, rzucanie klątw i przeklinanie rówieśników oraz używanie szkodliwej magii na terenie kampusu.",
+                    "Podły, egoistyczny rzucający zaklęcia, {@creature Murgaxor|SCC} był wielokrotnie krytykowany za lekceważenie protokołów bezpieczeństwa, rzucanie klątw i przeklinanie rówieśników oraz używanie szkodliwej magii na terenie kampusu.",
                     "Władze uczelni uważają {@creature Murgaxor|SCC} rozpoczął swoje nielegalne eksperymenty z magią wysysającą życie wkrótce po zapisaniu się na studenta.",
                     "Na trzecim roku swego {@creature Murgaxor|SCC} został wydalony za używanie magii wysysającej życie, która spowodowała śmierć innego ucznia. {@creature Murgaxor|SCC} uciekł, zanim mógł zostać przekazany władzom.",
                     "Według doniesień, przez kilka lat po wydaleniu {@creature Murgaxor|SCC} widywano na obrzeżach kampusu, szczególnie w Sedgemoor i Detention Bog. Władze wierzyły, że coś w tych miejscach wzmacnia jego magię, ale nigdy go nie złapano. Obserwacje wkrótce ustały i nie znaleziono dalszych dowodów na obecność {@creature Murgaxor|SCC}. Urzędnicy uznali, że nie żyje i skreślili {@creature Murgaxor|SCC} z akt Strixhaven, uznając go za plamę na reputacji uniwersytetu."
@@ -1007,7 +1007,7 @@
               "id": "3cd",
               "entries": [
                 "Gdy postacie będą gotowe do wyprawy do Fortecy Badlands, profesor Lang (lub inny wybrany przez ciebie członek wydziału) udziela wskazówek, ale ostrzega postacie, że to miejsce może być niebezpieczne. Chociaż Dean Tullus nie napotkał tam żadnych problemów, jest prawdopodobne, że tak {@creature Murgaxor|SCC} poprowadził ją do kuli i usunął wszelkie zagrożenia, które mogłyby przeszkodzić jego planowi manipulowania nią.",
-                "Rzeczywiście, Złe Ziemie Twierdzy stały się rajem dla akolitów {@creature Murgaxor|SCC} nauki i ich niewolnicy. Jak podejrzewa wydział, Badlands zawierają informacje, do których mogą doprowadzić bohaterów {@creature Murgaxor|SCC} lokalizacja. Partia musi jednak najpierw ominąć lub pokonać obecnych mieszkańców.",
+                "Rzeczywiście, Złe Ziemie Twierdzy stały się rajem dla akolitów {@creature Murgaxor|SCC} nauki i ich niewolnicy. Jak podejrzewa wydział, Badlands zawierają informacje, do których mogą doprowadzić bohaterów {@creature Murgaxor|SCC} lokalizacja. Drużyna musi jednak najpierw ominąć lub pokonać obecnych mieszkańców.",
                 {
                   "type": "entries",
                   "name": "Zbliżamy się do Badlands",
@@ -1042,7 +1042,7 @@
                             "type": "internal",
                             "path": "book/SCC/106-map-6.2-fortress-badlands.webp"
                           },
-                          "imageType": "mapa",
+                          "imageType": "map",
                           "grid": {
                             "type": "square",
                             "size": 93,
@@ -1739,7 +1739,7 @@
                               ]
                             },
                             {
-                              "area": "3 dB",
+                              "area": "3db",
                               "points": [
                                 [
                                   1033,
@@ -2205,7 +2205,7 @@
                               ]
                             },
                             {
-                              "area": "3e",
+                              "area": "3ea",
                               "points": [
                                 [
                                   1709,
@@ -2827,11 +2827,11 @@
                             "Delikatne, białe światło emanuje z wnętrza tej jaskini. Ujście ma piętnaście stóp szerokości i dziesięć stóp wysokości, ale jaskinia zwęża się w miarę pogłębiania."
                           ]
                         },
-                        "Znajduje się w północno-wschodniej wnęce tej jaskini {@creature Murgaxor|SCC} stara kolekcja solonych i zakonserwowanych okazów laboratoryjnych z kilkudziesięciu lat badań nad życiem i śmiercią. Jeśli jakiekolwiek stworzenie inne niż {@creature Murgaxor|SCC} wejdzie na głębokość ponad 10 stóp w głąb jaskini, na suficie wybucha pieczęć obronna, powodując zawalenie się. Postać, która wejdzie do jaskini na odległość 5 stóp, może wykryć ten znak po pomyślnym trafieniu {@dc 17} {@skill Perception} Test (Mądrość) i mogą go wyłączyć pomyślnie test Inteligencji ({@skill Arcana}) {@dc 17} lub sukces test Zręczności {@dc 17} przy użyciu narzędzi złodziei. Nieudany test na 5 lub więcej powoduje detonację pieczęci.",
-                        "Jeśli pieczęć wybuchnie, każde stworzenie w jaskini musi wykonać rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego stworzenie otrzymuje 18 ({@dice 4d8}) obrażenia obuchowe i zostaje powalony {@condition prone} i {@condition restrained} przez gruz. Po udanym rzucie obronnym otrzymują o połowę mniejsze obrażenia i nie zostają powaleni {@condition prone} lub {@condition restrained}. Stworzenie może wykorzystać akcję, aby spróbować wyciągnąć siebie lub inne stworzenie, do którego może dotrzeć, z gruzów, czyniąc to z sukcesem test Siły ({@skill Athletics}) {@dc 13}. Stworzenie uwolnione od gruzów już nie istnieje {@condition restrained} przez to. Zawalenie niszczy {@creature Murgaxor|SCC} kolekcję próbek laboratoryjnych.",
+                        "Znajduje się w północno-wschodniej wnęce tej jaskini {@creature Murgaxor|SCC} stara kolekcja solonych i zakonserwowanych okazów laboratoryjnych z kilkudziesięciu lat badań nad życiem i śmiercią. Jeśli jakiekolwiek stworzenie inne niż {@creature Murgaxor|SCC} wejdzie na głębokość ponad 10 stóp w głąb jaskini, na suficie wybucha pieczęć obronna, powodując zawalenie się. Postać, która wejdzie do jaskini na odległość 5 stóp, może wykryć ten znak po pomyślnym trafieniu {@dc 17} {@skill Perception} Test (Mądrość) i mogą go wyłączyć pomyślnie test Inteligencji ({@skill Arcana}) {@dc 17} lub udany test Zręczności {@dc 17} przy użyciu narzędzi złodziei. Nieudany test na 5 lub więcej powoduje detonację pieczęci.",
+                        "Jeśli pieczęć wybuchnie, każde stworzenie w jaskini musi wykonać rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego stworzenie otrzymuje 18 ({@dice 4d8}) obrażenia obuchowe i zostaje {@condition prone||powalony} i {@condition restrained} przez gruz. Po udanym rzucie obronnym otrzymują o połowę mniejsze obrażenia i nie zostają {@condition prone||powaleni} lub {@condition restrained}. Stworzenie może wykorzystać akcję, aby spróbować wyciągnąć siebie lub inne stworzenie, do którego może dotrzeć, z gruzów, czyniąc to udanym testem Siły ({@skill Athletics}) {@dc 13}. Stworzenie uwolnione od gruzów już nie istnieje {@condition restrained} przez to. Zawalenie niszczy {@creature Murgaxor|SCC} kolekcję próbek laboratoryjnych.",
                         {
                           "type": "entries",
-                          "name": "Sekretne drzwi",
+                          "name": "Tajne Drzwi",
                           "page": 167,
                           "id": "3d6",
                           "entries": [
@@ -2924,11 +2924,11 @@
                         "Przechowywane tu ogniska rzucające zaklęcia nie są magiczne, ale jedno z nich to obsydianowa kula wycięta z motywem starożytnej cywilizacji trolli. Od kolekcjonera ta kula kosztowałaby 300 sz.",
                         {
                           "type": "entries",
-                          "name": "Sekretne drzwi",
+                          "name": "Tajne Drzwi",
                           "page": 169,
                           "id": "3e1",
                           "entries": [
-                            "Postać, która przeszukuje wschodnią ścianę i udaje jej się test Mądrości ({@skill Perception}) {@dc 15} znajduje drzwi zamaskowane tak, aby wtapiały się w otaczający kamień. Te kamienne drzwi o szerokości 5 stóp i wysokości 3 stóp otwierają się do mniejszego sekretnego pokoju."
+                            "Postać, która przeszukuje wschodnią ścianę i udaje jej się test Mądrości ({@skill Perception}) {@dc 15} znajduje drzwi zamaskowane tak, aby wtapiały się w otaczający kamień. Te kamienne drzwi o szerokości 5 stóp i wysokości 10 stóp otwierają się do mniejszego sekretnego pokoju."
                           ]
                         },
                         {
@@ -2975,11 +2975,11 @@
                         "W tej jaskini znajdują się resztki zapasów {@creature Murgaxor|SCC} używany do zwiedzania Ruin Caerdoon, położonych zaledwie kilka mil dalej. Postać, która spędzi co najmniej 1 godzinę na przeglądaniu narzędzi, może złożyć jeden zestaw {@item mason's tools|PHB}, dwa {@item Explorer's Pack|PHB|pakiety odkrywcy}, jeden {@item dungeoneer's pack|PHB} i jeden {@item scholar's pack|PHB}.",
                         {
                           "type": "entries",
-                          "name": "Sekretne drzwi",
+                          "name": "Tajne Drzwi",
                           "page": 169,
                           "id": "3e8",
                           "entries": [
-                            "Postać, która przeszukuje najbardziej wysunięty na północ kraniec jaskini i udaje mu się test Mądrości ({@skill Perception}) {@dc 15} znajduje drzwi zamaskowane tak, aby zlewały się z otaczającym kamieniem. Te kamienne drzwi o szerokości 5 stóp i wysokości 3 stóp prowadzą do małej komnaty."
+                            "Postać, która przeszukuje najbardziej wysunięty na północ kraniec jaskini i udaje mu się test Mądrości ({@skill Perception}) {@dc 15} znajduje drzwi zamaskowane tak, aby zlewały się z otaczającym kamieniem. Te kamienne drzwi o szerokości 5 stóp i wysokości 10 stóp prowadzą do małej komnaty."
                           ]
                         },
                         {
@@ -3015,7 +3015,7 @@
                           "page": 170,
                           "id": "3ec",
                           "entries": [
-                            "To nieoznakowane metalowe pudełko o wymiarach 2 na 3 stopy ma prosty zatrzask utrzymujący je zamknięte. Pudełko zawiera kilkanaście {@creature Crawling Claw||pełzające dłonie}. Jeśli pokrywa zostanie otwarta, pełzające pazury szybko się wysuwają. Postać, która natychmiast spróbuje zamknąć pokrywę, może wykonać test Zręczności {@dc 15}; jeśli kontrola się powiedzie, {@dice 1d6} pełzające pazury uciekają, zanim pokrywa się zamknie; pozostali są uwięzieni w pudełku i nie mogą uciec, dopóki nie zostanie ponownie otwarte.",
+                            "To nieoznakowane metalowe pudełko o wymiarach 2 na 3 stopy ma prosty zatrzask utrzymujący je zamknięte. Pudełko zawiera kilkanaście {@creature Crawling Claw||pełzające dłonie}. Jeśli pokrywa zostanie otwarta, pełzające pazury szybko się wysuwają. Postać, która natychmiast spróbuje zamknąć pokrywę, może wykonać test Zręczności {@dc 15}; jeśli test się powiedzie, {@dice 1d6} pełzające pazury uciekają, zanim pokrywa się zamknie; pozostali są uwięzieni w pudełku i nie mogą uciec, dopóki nie zostanie ponownie otwarte.",
                             "Podczas swojej pierwszej tury w walce pełzające pazury, które uciekły ze skrzynki, biegają po jaskini, przewracając słoiki z zapasami chemicznymi i tworząc mieszaninę chemiczną, która wypełnia jaskinię trującym gazem na 1 minutę. Kiedy stwór wchodzi do wypełnionej gazem jaskini po raz pierwszy w swojej turze lub zaczyna tam swoją turę, musi wykonać rzut obronny na Kondycję {@dc 13}, wykonanie 22 ({@dice 5d8}) obrażenia od trucizny w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu. Stworzenia, które nie muszą oddychać, są niewrażliwe na gaz, podobnie jak pełzające pazury. A {@spell gust of wind} zaklęcie lub podobna magia rozprasza gaz."
                           ]
                         },
@@ -3026,12 +3026,12 @@
                           "id": "3ed",
                           "entries": [
                             "Vargas Kancia był uczniem Prismari; badał węzły żywiołów na Badlands, kiedy został porwany {@creature Murgaxor|SCC}, którego eksperymenty przekształciły Vargasa w {@creature flameskull}. Vargas znajduje się w nieuszczelnionym szklanym słoju o prostych ściankach wypełnionym przezroczystą mazią. Jeśli inne stworzenie zbliży się na odległość 5 stóp od dzbana, Vargas budzi się, wylatuje z dzbana pokryty mazią i wybucha szmaragdowymi płomieniami. Vargas jest zdezorientowany i wściekły, atakując stworzenie, które go obudziło.",
-                            "Postać może wykorzystać akcję, aby przekonać Vargasa do zaprzestania ataków, co kończy się sukcesem w teście Charyzmy ({@skill Persuasion}) {@dc 15}. Po rozmowie Vargas zdaje sobie sprawę, że jego gniew jest nieuzasadniony, przeprasza za swój wybuch i oferuje bohaterom pomoc do końca przygody. Priorytety Vargasa to zobaczyć {@creature Murgaxor|SCC} postawiony przed sądem i wznowić studia w Strixhaven."
+                            "Postać może wykorzystać akcję, aby przekonać Vargasa do zaprzestania ataków, zdając test Charyzmy ({@skill Persuasion}) {@dc 15}. Po rozmowie Vargas zdaje sobie sprawę, że jego gniew jest nieuzasadniony, przeprasza za swój wybuch i oferuje bohaterom pomoc do końca przygody. Priorytety Vargasa to zobaczyć {@creature Murgaxor|SCC} postawiony przed sądem i wznowić studia w Strixhaven."
                           ]
                         },
                         {
                           "type": "entries",
-                          "name": "Sekretne drzwi",
+                          "name": "Tajne Drzwi",
                           "page": 170,
                           "id": "3ee",
                           "entries": [
@@ -3078,7 +3078,7 @@
                         "Grzyby tutaj są wykorzystywane {@creature Murgaxor|SCC} alchemiczne mikstury i trucizny. Stworzenia na tyle głupie, by zjeść grzyby, muszą wykonać udany rzut obronny na Kondycję {@dc 12} lub zostać {@condition poisoned} na 1 godzinę.",
                         {
                           "type": "entries",
-                          "name": "Sekretne drzwi",
+                          "name": "Tajne Drzwi",
                           "page": 171,
                           "id": "3f2",
                           "entries": [
@@ -3114,7 +3114,7 @@
                             "type": "internal",
                             "path": "book/SCC/108-map-6.3-underground-cave.webp"
                           },
-                          "imageType": "mapa",
+                          "imageType": "map",
                           "grid": {
                             "type": "square",
                             "size": 146,
@@ -3987,7 +3987,7 @@
                         "{@creature Murgaxor|SCC} wykorzystywał ten obszar do doskonalenia swoich rytuałów. Postacie, które spędziły 5 minut lub więcej na czytaniu notatników i którym udało się rozwiązać test Inteligencji ({@skill Investigation}) {@dc 14} to razem {@creature Murgaxor|SCC} przeprowadza swój wysysający życie rytuał w podziemiach Ruin Caerdoon, które znajdują się zaledwie kilka mil na północ od Twierdzy Badlands. Dowiadują się również, że rytuał zakończy się za około tydzień.",
                         {
                           "type": "entries",
-                          "name": "Sekretne drzwi",
+                          "name": "Tajne Drzwi",
                           "page": 172,
                           "id": "3fa",
                           "entries": [
@@ -4062,7 +4062,7 @@
                         },
                         {
                           "type": "entries",
-                          "name": "Sekretne drzwi",
+                          "name": "Tajne Drzwi",
                           "page": 172,
                           "id": "403",
                           "entries": [
@@ -4233,7 +4233,7 @@
                             "type": "internal",
                             "path": "book/SCC/110-map-6.4-ruins-of-caerdoon.webp"
                           },
-                          "imageType": "mapa",
+                          "imageType": "map",
                           "grid": {
                             "type": "square",
                             "size": 94,
@@ -5034,7 +5034,7 @@
                           "type": "insetReadaloud",
                           "id": "410",
                           "entries": [
-                            "Setki głosów wyją z wściekłości i frustracji z fosy lepkiego śluzu otaczającej rozpadające się ruiny. Na południowym krańcu twierdzy zniszczony most wisi nad mułem, a w jego środku wyryta jest szeroka na trzy metry dziura."
+                            "Setki głosów wyją z wściekłości i frustracji z fosy lepkiego śluzu otaczającej rozpadające się ruiny. Na południowym krańcu twierdzy zniszczony most wisi nad mułem, a w jego środku wyryta jest szeroka na dziesięć stóp dziura."
                           ]
                         },
                         "Setki żołnierzy zginęło wieki temu podczas szturmów na mury Caerdoon, a ich kości pokryte mchem spoczywają na dnie fosy fortecy.",
@@ -5055,7 +5055,7 @@
                             },
                             "Każde stworzenie znajdujące się w fosie lub nad fosą, gdy pojawi się kopuła, musi wykonać rzut obronny na Zręczność {@dc 13}, biorąc 22 ({@dice 5d8}) obrażenia nekrotyczne w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu. Stworzenie wybiera, czy znajduje się wewnątrz, czy na zewnątrz kopuły. Kopuła zajmuje 22 ({@dice 5d8}) obrażenia nekrotyczne u każdego stworzenia, które go dotknie. Stworzenie otrzymuje te obrażenia tylko raz na turę.",
                             "Nic nie może fizycznie przejść przez kopułę, jeśli nie zostaną spełnione pewne warunki, jak wyjaśniono poniżej. Kopuła nie blokuje jednak eterycznych stworzeń ani nie uniemożliwia użycia zaklęć takich jak {@spell dimension door} lub {@spell teleport}.",
-                            "Kopuła jest odporna na większość uszkodzeń. Jednakże postać, która zbada kopułę i odniesie sukces, w teście Inteligencji ({@skill Arcana}) {@dc 15}, czy można zrobić tymczasową dziurę w kopule, zadając jej obrażenia promieniste, i czy wykwalifikowany arkanista może manipulować magiczną harmonią kopuły, aby uczynić ją podatną również na inne rodzaje obrażeń (jak opisano poniżej).",
+                            "Kopuła jest odporna na większość obrażeń. Jednakże postać, która zbada kopułę i odniesie sukces, w teście Inteligencji ({@skill Arcana}) {@dc 15}, czy można zrobić tymczasową dziurę w kopule, zadając jej obrażenia promieniste, i czy wykwalifikowany arkanista może manipulować magiczną harmonią kopuły, aby uczynić ją podatną również na inne rodzaje obrażeń (jak opisano poniżej).",
                             "Zadając kopule co najmniej 25 obrażeń promienistych za pomocą ataku lub zaklęcia, tworzy się w niej dziura o średnicy 10 stóp. Pojawiająca się w miejscu, w którym atak lub zaklęcie po raz pierwszy zetknęło się z kopułą, dziura ta pozostaje otwarta przez 1 minutę.",
                             "Postać może próbować manipulować tajemnymi harmoniami kopuły, wykonując akcję, aby wykonać: test Inteligencji ({@skill Arcana}) {@dc 15}. Jeśli test się powiedzie, postać może zmienić wymagany typ obrażeń promienistych na inny, wybrany z poniższej listy: kwas, obuchowe, zimno, ogień, moc, piorun, kłute, sieczne lub gromu. Zmiana wymaganego rodzaju obrażeń trwa do końca następnej tury postaci."
                           ]
@@ -5083,7 +5083,7 @@
                           "id": "415",
                           "entries": [
                             "Postać, która przeszukuje obszar i zdaje test Mądrości ({@skill Perception}) {@dc 15} znaleziono we wraku amunicję katapultową mniej więcej wielkości i wagi kuli armatniej. Sukces w teście Inteligencji ({@skill Arcana}) {@dc 13} okazuje się, że amunicja jest wystarczająco potężna, aby uszkodzić Tarczę Poległych na obszarze N2, pod warunkiem, że magiczne harmonie kopuły zostaną zmienione w taki sposób, że kopuła stanie się podatna na obrażenia od ognia.",
-                            "Amunicja może zostać rzucona na odległość do 30 stóp i eksploduje przy uderzeniu. Każda istota znajdująca się w sferze o promieniu 5 stóp, której środkiem jest punkt uderzenia, musi wykonać rzut obronny na Zręczność {@dc 14}, biorąc 35 ({@dice 10d6}) obrażenia od ognia w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu. Dodatkowo każdy obiekt w tym obszarze, który nie jest noszony lub noszony, zajmuje 35 ({@dice 10d6}) obrażenia od ognia.",
+                            "Amunicja może zostać rzucona na odległość do 30 stóp i eksploduje przy uderzeniu. Każda istota znajdująca się w sferze o promieniu 15 stóp, której środkiem jest punkt uderzenia, musi wykonać rzut obronny na Zręczność {@dc 14}, biorąc 35 ({@dice 10d6}) obrażenia od ognia w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu. Dodatkowo każdy obiekt w tym obszarze, który nie jest noszony lub noszony, zajmuje 35 ({@dice 10d6}) obrażenia od ognia.",
                             {
                               "type": "image",
                               "href": {
@@ -5216,8 +5216,8 @@
                           "page": 177,
                           "id": "422",
                           "entries": [
-                            "W każdym 5-stopowym kwadracie oznaczonym X na {@adventure map 6.4|SCC-ARiR|0|Mapa 6.4: Ruiny Caerdoon} znajduje się {@spell glyph of warding} umieszczony przez {@creature Murgaxor|SCC}. Znalezienie każdego glifu wymaga pomyślnego testu Inteligencji ({@skill Investigation}) {@dc 16}. Jeśli upiory w obszarze N5 ostrzegły postacie o glifach, kontrole mające na celu ich odnalezienie przynoszą korzyść.",
-                            "Po znalezieniu glifu sukces w teście Inteligencji ({@skill Arcana}) {@dc 16} zaznaczenie wyłącza to. W przeciwnym razie glif aktywuje się, gdy istota wejdzie po raz pierwszy na kwadrat o powierzchni 5 stóp, aktywując {@spell hypnotic pattern} zaklęcie (zapisz {@dc 16}) wyśrodkowany na glifie."
+                            "W każdym 5-stopowym kwadracie oznaczonym X na {@adventure map 6.4|SCC-ARiR|0|Mapa 6.4: Ruiny Caerdoon} znajduje się {@spell glyph of warding} umieszczony przez {@creature Murgaxor|SCC}. Znalezienie każdego glifu wymaga pomyślnego testu Inteligencji ({@skill Investigation}) {@dc 16}. Jeśli upiory w obszarze N5 ostrzegły postacie o glifach, testy mające na celu ich odnalezienie przynoszą korzyść.",
+                            "Po znalezieniu glifu sukces w teście Inteligencji ({@skill Arcana}) {@dc 16} zaznaczenie wyłącza to. W przeciwnym razie glif aktywuje się, gdy istota wejdzie po raz pierwszy na kwadrat o powierzchni 5 stóp, aktywując {@spell hypnotic pattern} zaklęcie (rzut obronny {@dc 16}) wyśrodkowany na glifie."
                           ]
                         },
                         {
@@ -5235,7 +5235,7 @@
                               ]
                             },
                             "Postać, która zbada kulę i pomyślnie przejdzie test Inteligencji ({@skill Arcana}) {@dc 15}, upewnia się, że zasila ona kopułę wokół ruin (patrz {@adventure area N2|SCC-ARiR|0|N2. Fosa Płaczu}) i że jej chaotyczna konstrukcja sprawia, że jest podatna na wyrwanie wnętrzności lub destabilizację magii.",
-                            "Locus to średni obiekt z KP 15; 50 punktów wytrzymałości; próg obrażeń wynoszący 15; odporność na obrażenia nekrotyczne, trucizny i psychiczne; oraz odporność na obrażenia obuchowe, kłute i sieczne od ataków niemagicznych. Locusa nie można przenieść, ale można go uszkodzić w następujący sposób:",
+                            "Locus to średni obiekt z KP 15; 50 punktów wytrzymałości; próg obrażeń wynoszący 15; niewrażliwość na obrażenia nekrotyczne, trucizny i psychiczne; oraz odporność na obrażenia obuchowe, kłute i sieczne od ataków niemagicznych. Locusa nie można przenieść, ale można go uszkodzić w następujący sposób:",
                             {
                               "type": "list",
                               "style": "list-hang-notitle",
@@ -5284,7 +5284,7 @@
               "page": 178,
               "id": "426",
               "entries": [
-                "Każda postać awansuje na 10 poziom, zanim drużyna zejdzie do {@adventure basement|SCC-ARiR|0|Funkcje piwnicy} Twierdzy Caerdoon."
+                "Każda postać awansuje na 10 poziom, zanim drużyna zejdzie do {@adventure basement|SCC-ARiR|0|Cechy piwnicy} Twierdzy Caerdoon."
               ]
             }
           ]
@@ -5318,7 +5318,7 @@
             },
             {
               "type": "section",
-              "name": "Funkcje piwnicy",
+              "name": "Cechy piwnicy",
               "page": 178,
               "id": "429",
               "entries": [
@@ -5372,7 +5372,7 @@
                         "type": "internal",
                         "path": "book/SCC/114-map-6.5-fortress-of-caerdoon-basement.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "grid": {
                         "type": "square",
                         "size": 102,
@@ -5560,7 +5560,7 @@
                           "page": 179,
                           "id": "42e",
                           "entries": [
-                            "Postać, która spędzi 1 minutę na przeszukiwaniu skrzyń, może to zrobić, jeśli zakończy się sukcesem w teście Inteligencji ({@skill Arcana} lub {@skill Nature}) {@dc 15}, znajdź jedną z poniższych przydatnych mikstur. Tylko po jednym z każdej mikstury można znaleźć tutaj:"
+                            "Postać, która spędzi 1 minutę na przeszukiwaniu skrzyń, może to zrobić, zdając test Inteligencji ({@skill Arcana} lub {@skill Nature}) {@dc 15}, znajdź jedną z poniższych przydatnych mikstur. Tylko po jednym z każdej mikstury można znaleźć tutaj:"
                           ]
                         },
                         {
@@ -5703,7 +5703,7 @@
                           "page": 180,
                           "id": "43e",
                           "entries": [
-                            "{@creature Murgaxor|SCC} jest otoczony barierą tajemnej energii przypominającą kokon wijącego się błota. Będąc otoczonym tą barierą, {@creature Murgaxor|SCC} a otaczające go kamienie nie mogą być celem ataków ani zaklęć. Bariera ma KP 14; 200 punktów wytrzymałości; odporność na obrażenia obuchowe, kłujące i sieczne od ataków niemagicznych; oraz odporność na trucizny i obrażenia psychiczne. Bariery nie można ominąć magią teleportacji, która kończy się fiaskiem, jeśli ktoś spróbuje się przez nią teleportować."
+                            "{@creature Murgaxor|SCC} jest otoczony barierą tajemnej energii przypominającą kokon wijącego się błota. Będąc otoczonym tą barierą, {@creature Murgaxor|SCC} a otaczające go kamienie nie mogą być celem ataków ani zaklęć. Bariera ma KP 14; 200 punktów wytrzymałości; odporność na obrażenia obuchowe, kłute i sieczne od ataków niemagicznych; oraz niewrażliwość na trucizny i obrażenia psychiczne. Bariery nie można ominąć magią teleportacji, która kończy się fiaskiem, jeśli ktoś spróbuje się przez nią teleportować."
                           ]
                         },
                         {
@@ -5800,7 +5800,7 @@
               "page": 181,
               "id": "444",
               "entries": [
-                "Jeśli wszystkie postacie upadną {@condition unconscious} lub zginą w ostatnim starciu, nie zatrzymają się {@creature Murgaxor|SCC} rytuał. Niedługo potem rytuał zadaje 70 ({@dice 20d6}) obrażenia nekrotyczne u wszystkich w kampusie {@creature Murgaxor|SCC} wysysa ich siłę życiową. Setki uczonych umiera, a wielu innych zostaje ciężko rannych. {@creature Murgaxor|SCC} staje się nieśmiertelny i jeden z najpotężniejszych czarowników na świecie. Jeśli postacie przeżyją, być może Smoki Założycieli i archaicy będą w stanie poprowadzić ich, gdy będą próbowali się powstrzymać {@creature Murgaxor|SCC} w nowym, dystopijnym świecie."
+                "Jeśli wszystkie postacie zyskają stan {@condition unconscious} lub zginą w ostatnim starciu, nie zatrzymają się {@creature Murgaxor|SCC} rytuał. Niedługo potem rytuał zadaje 70 ({@dice 20d6}) obrażenia nekrotyczne u wszystkich w kampusie {@creature Murgaxor|SCC} wysysa ich siłę życiową. Setki uczonych umiera, a wielu innych zostaje ciężko rannych. {@creature Murgaxor|SCC} staje się nieśmiertelny i jeden z najpotężniejszych czarowników na świecie. Jeśli postacie przeżyją, być może Smoki Założycieli i archaicy będą w stanie poprowadzić ich, gdy będą próbowali się powstrzymać {@creature Murgaxor|SCC} w nowym, dystopijnym świecie."
               ]
             }
           ]
@@ -5865,7 +5865,7 @@
         },
         {
           "type": "entries",
-          "name": "Przypadkowe spotkania",
+          "name": "Losowe Spotkania",
           "page": 157,
           "id": "396",
           "entries": [
@@ -6030,7 +6030,7 @@
     },
     "0:396": {
       "type": "entries",
-      "name": "Przypadkowe spotkania",
+      "name": "Losowe Spotkania",
       "page": 157,
       "id": "396",
       "entries": [
@@ -6185,7 +6185,7 @@
               "id": "39d",
               "entries": [
                 "Każdy uczestnik napełnia filiżankę gorącą herbatą i stawia ją na stole. Następnie uczestnicy rzucają inicjatywą. Przynajmniej jeden uczestnik Scufflecup jest uczniem, który nie jest postacią gracza.",
-                "W każdej swojej turze uczestnik może skorzystać z dodatkowej akcji, aby mentalnie wydać swojemu {@creature Scufflecup Teacup|SCC|filiżanka do herbaty} polecenie zaatakowania innej filiżanki w zasięgu lub spróbowania zepchnięcia kolejnej filiżanki ze stołu, korzystając z zasad {@book shoving|PHB|9|Popychanie stworzenia} zawartych w {@book Podręczniku Gracza|PHB}. Uczestnik przegrywa grę, jeśli jego filiżanka spadnie do 0 punktów wytrzymałości lub jeśli filiżanka spadnie ze stołu.",
+                "W każdej swojej turze uczestnik może skorzystać z akcji dodatkowej, aby mentalnie wydać swojemu {@creature Scufflecup Teacup|SCC|filiżanka do herbaty} polecenie zaatakowania innej filiżanki w zasięgu lub spróbowania zepchnięcia kolejnej filiżanki ze stołu, korzystając z zasad {@book shoving|PHB|9|Popychanie stworzenia} zawartych w {@book Podręczniku Gracza|PHB}. Uczestnik przegrywa grę, jeśli jego filiżanka spadnie do 0 punktów wytrzymałości lub jeśli filiżanka spadnie ze stołu.",
                 "Uczestnik, który jako ostatni zajmie miejsce w pucharze, wygrywa. Zwycięzca otrzyma od tłumu sakiewkę darowizn o łącznej wartości 1000 sz."
               ]
             },
@@ -6216,7 +6216,7 @@
             },
             {
               "type": "entries",
-              "name": "Spotkanie w związku",
+              "name": "Spotkanie z Bliską Osobą",
               "page": 159,
               "id": "39f",
               "entries": [
@@ -6242,7 +6242,7 @@
           "id": "39d",
           "entries": [
             "Każdy uczestnik napełnia filiżankę gorącą herbatą i stawia ją na stole. Następnie uczestnicy rzucają inicjatywą. Przynajmniej jeden uczestnik Scufflecup jest uczniem, który nie jest postacią gracza.",
-            "W każdej swojej turze uczestnik może skorzystać z dodatkowej akcji, aby mentalnie wydać swojemu {@creature Scufflecup Teacup|SCC|filiżanka do herbaty} polecenie zaatakowania innej filiżanki w zasięgu lub spróbowania zepchnięcia kolejnej filiżanki ze stołu, korzystając z zasad {@book shoving|PHB|9|Popychanie stworzenia} zawartych w {@book Podręczniku Gracza|PHB}. Uczestnik przegrywa grę, jeśli jego filiżanka spadnie do 0 punktów wytrzymałości lub jeśli filiżanka spadnie ze stołu.",
+            "W każdej swojej turze uczestnik może skorzystać z akcji dodatkowej, aby mentalnie wydać swojemu {@creature Scufflecup Teacup|SCC|filiżanka do herbaty} polecenie zaatakowania innej filiżanki w zasięgu lub spróbowania zepchnięcia kolejnej filiżanki ze stołu, korzystając z zasad {@book shoving|PHB|9|Popychanie stworzenia} zawartych w {@book Podręczniku Gracza|PHB}. Uczestnik przegrywa grę, jeśli jego filiżanka spadnie do 0 punktów wytrzymałości lub jeśli filiżanka spadnie ze stołu.",
             "Uczestnik, który jako ostatni zajmie miejsce w pucharze, wygrywa. Zwycięzca otrzyma od tłumu sakiewkę darowizn o łącznej wartości 1000 sz."
           ]
         },
@@ -6273,7 +6273,7 @@
         },
         {
           "type": "entries",
-          "name": "Spotkanie w związku",
+          "name": "Spotkanie z Bliską Osobą",
           "page": 159,
           "id": "39f",
           "entries": [
@@ -6289,7 +6289,7 @@
       "id": "39d",
       "entries": [
         "Każdy uczestnik napełnia filiżankę gorącą herbatą i stawia ją na stole. Następnie uczestnicy rzucają inicjatywą. Przynajmniej jeden uczestnik Scufflecup jest uczniem, który nie jest postacią gracza.",
-        "W każdej swojej turze uczestnik może skorzystać z dodatkowej akcji, aby mentalnie wydać swojemu {@creature Scufflecup Teacup|SCC|filiżanka do herbaty} polecenie zaatakowania innej filiżanki w zasięgu lub spróbowania zepchnięcia kolejnej filiżanki ze stołu, korzystając z zasad {@book shoving|PHB|9|Popychanie stworzenia} zawartych w {@book Podręczniku Gracza|PHB}. Uczestnik przegrywa grę, jeśli jego filiżanka spadnie do 0 punktów wytrzymałości lub jeśli filiżanka spadnie ze stołu.",
+        "W każdej swojej turze uczestnik może skorzystać z akcji dodatkowej, aby mentalnie wydać swojemu {@creature Scufflecup Teacup|SCC|filiżanka do herbaty} polecenie zaatakowania innej filiżanki w zasięgu lub spróbowania zepchnięcia kolejnej filiżanki ze stołu, korzystając z zasad {@book shoving|PHB|9|Popychanie stworzenia} zawartych w {@book Podręczniku Gracza|PHB}. Uczestnik przegrywa grę, jeśli jego filiżanka spadnie do 0 punktów wytrzymałości lub jeśli filiżanka spadnie ze stołu.",
         "Uczestnik, który jako ostatni zajmie miejsce w pucharze, wygrywa. Zwycięzca otrzyma od tłumu sakiewkę darowizn o łącznej wartości 1000 sz."
       ]
     },
@@ -6320,7 +6320,7 @@
     },
     "0:39f": {
       "type": "entries",
-      "name": "Spotkanie w związku",
+      "name": "Spotkanie z Bliską Osobą",
       "page": 159,
       "id": "39f",
       "entries": [
@@ -6351,7 +6351,7 @@
           "page": 159,
           "id": "3a2",
           "entries": [
-            "W dniu egzaminu każda postać wykonuje dwa testy umiejętności związane z częściami testu:",
+            "W dniu egzaminu każda postać wykonuje dwa testy cech związane z częściami testu:",
             {
               "type": "list",
               "style": "list-hang-notitle",
@@ -6389,7 +6389,7 @@
       "page": 159,
       "id": "3a2",
       "entries": [
-        "W dniu egzaminu każda postać wykonuje dwa testy umiejętności związane z częściami testu:",
+        "W dniu egzaminu każda postać wykonuje dwa testy cech związane z częściami testu:",
         {
           "type": "list",
           "style": "list-hang-notitle",
@@ -6578,7 +6578,7 @@
                   "page": 162,
                   "id": "3ad",
                   "entries": [
-                    "Instruktor Minexes poleca uczniom szukać zagubionych zapasów na obszarze pokazanym na {@adventure map 6.1.|SCC-ARiR|0|Lokalizacje torfowisk zatrzymań}. Postacie i ich podopieczni muszą odnaleźć sześć zagubionych skrzyń w obszarach {@book D1|SCC|14|D1. Najbardziej lepka skrzynia}-{@book D6|SCC|14|D6. Niestabilna skrzynia} na mapie 6.1 i doprowadzić je wszystkie na szlak w północno-zachodnim rogu mapy, gdzie instruktor Minexes czeka, aż uczniowie wykonają swoje zadanie. Ścieżka w pobliżu tego miejsca spotkania prowadzi do solidniejszej części kampusu Witherblooma."
+                    "Instruktor Minexes poleca uczniom szukać zagubionych zapasów na obszarze pokazanym na {@adventure map 6.1.|SCC-ARiR|0|Lokalizacje torfowisk zatrzymań}. Postacie i ich podopieczni muszą odnaleźć sześć zagubionych skrzyń w obszarach {@adventure area D1|SCC-ARiR|0|D1. Najbardziej lepka skrzynia}-{@adventure area D6|SCC-ARiR|0|D6. Niestabilna skrzynia} na mapie 6.1 i doprowadzić je wszystkie na szlak w północno-zachodnim rogu mapy, gdzie instruktor Minexes czeka, aż uczniowie wykonają swoje zadanie. Ścieżka w pobliżu tego miejsca spotkania prowadzi do solidniejszej części kampusu Witherblooma."
                   ]
                 },
                 {
@@ -6615,7 +6615,7 @@
         },
         {
           "type": "entries",
-          "name": "Funkcje torfowiska zatrzymań",
+          "name": "Cechy torfowiska zatrzymań",
           "page": 162,
           "id": "3b1",
           "entries": [
@@ -6637,7 +6637,7 @@
                 {
                   "type": "item",
                   "name": "Rojące się stworzenia",
-                  "entry": "Bagno jest pełne zwierząt, w większości hałaśliwych i rozpraszających. Mądrość ({@skill Perception}) kontrole są zatem przeprowadzane z utrudnieniem na torfowisku."
+                  "entry": "Bagno jest pełne zwierząt, w większości hałaśliwych i rozpraszających. Testy Mądrości ({@skill Perception}) są zatem przeprowadzane z utrudnieniem na torfowisku."
                 }
               ]
             }
@@ -6659,7 +6659,7 @@
                     "type": "internal",
                     "path": "book/SCC/103-map-6.1-the-detention-bog.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 70,
@@ -6840,7 +6840,7 @@
                     "Ścieżka z gładkich kamieni, wystarczająco duża, aby można było po niej chodzić, rozciąga się na pięćdziesiąt stóp pomiędzy dwoma dużymi lądami. Tuż na środku szlaku znajduje się w błocie zapieczętowana metalowa skrzynia. Skrzynia ma pęknięty szew narożny, przez który do brudnej wody wycieka substancja przypominająca smołę."
                   ]
                 },
-                "Postacie, które zbadają skrzynię z odległości 5 stóp lub mniejszej, mogą to zrobić z sukcesem w teście Inteligencji ({@skill Arcana}) {@dc 15}, zauważ, że maź wyciekająca ze skrzynki służy do zmiękczania wiązań planarnych, co ułatwia przywoływanie. Pęknięcie można łatwo uszczelnić {@spell mending} lub podobna magia.",
+                "Postacie, które zbadają skrzynię z odległości 5 stóp lub mniejszej, mogą to zrobić udanym testem Inteligencji ({@skill Arcana}) {@dc 15}, zauważ, że maź wyciekająca ze skrzynki służy do zmiękczania wiązań planarnych, co ułatwia przywoływanie. Pęknięcie można łatwo uszczelnić {@spell mending} lub podobna magia.",
                 {
                   "type": "entries",
                   "name": "Skrzynia Planarnej Maści",
@@ -6872,7 +6872,7 @@
                   "page": 163,
                   "id": "3b8",
                   "entries": [
-                    "Aby odzyskać skrzynię, bohaterowie muszą odwrócić uwagę, zabić lub obezwładnić słonawe trudge. Z powodu euforii trudges są tylko częściowo świadomi swojego otoczenia, więc każda Zręczność ({@skill Stealth}) kontrola wykonana w celu ukrycia się przed nimi ma przewagę.",
+                    "Aby odzyskać skrzynię, bohaterowie muszą odwrócić uwagę, zabić lub obezwładnić słonawe trudge. Z powodu euforii trudges są tylko częściowo świadomi swojego otoczenia, więc każda Zręczność ({@skill Stealth}) test wykonany w celu ukrycia się przed nimi ma przewagę.",
                     {
                       "type": "image",
                       "href": {
@@ -6901,7 +6901,7 @@
                     "Na drugim końcu zniszczonego mostu znajduje się kopiec ziemi, tak duży, że jedna osoba może na nim stanąć. W kopcu częściowo osadzona jest wgnieciona metalowa skrzynia."
                   ]
                 },
-                "Jeden z niesprawnych młynów ruin rzucił tę skrzynię w jej obecne miejsce spoczynku, gdy zaatakowała ją hydra znajdująca się teraz w {@adventure area D5|SCC-ARiR|0|D5. Pusta skrzynia}. Postać, która sprawdza zepsuty most i pomyślnie przechodzi test Inteligencji ({@skill Investigation}) {@dc 13}, identyfikuje duże ślady ugryzień w drewnie. Po znalezieniu tych dowodów pomyślna kontrola wywiadu {@dc 12} ({@skill Nature}) potwierdza, że ogromny gad rozbił i ugryzł drewno."
+                "Jeden z niesprawnych młynów ruin rzucił tę skrzynię w jej obecne miejsce spoczynku, gdy zaatakowała ją hydra znajdująca się teraz w {@adventure area D5|SCC-ARiR|0|D5. Pusta skrzynia}. Postać, która sprawdza zepsuty most i pomyślnie przechodzi test Inteligencji ({@skill Investigation}) {@dc 13}, identyfikuje duże ślady ugryzień w drewnie. Po znalezieniu tych dowodów udany test Inteligencji {@dc 12} ({@skill Nature}) potwierdza, że ogromny gad rozbił i ugryzł drewno."
               ]
             },
             {
@@ -6936,7 +6936,7 @@
               "page": 165,
               "id": "3be",
               "entries": [
-                "Ta skrzynia jest rozdarta z jednej strony i wypełniona błotnistą wodą. Postać badająca skrzynię może to zrobić z sukcesem w teście Inteligencji ({@skill Investigation}) {@dc 12}, dojdź do wniosku, że duże stworzenie z potężnymi szczękami i ostrymi zębami rozerwało skrzynię.",
+                "Ta skrzynia jest rozdarta z jednej strony i wypełniona błotnistą wodą. Postać badająca skrzynię może to zrobić udanym testem Inteligencji ({@skill Investigation}) {@dc 12}, dojdź do wniosku, że duże stworzenie z potężnymi szczękami i ostrymi zębami rozerwało skrzynię.",
                 {
                   "type": "entries",
                   "name": "Wejdź do Hydry",
@@ -7302,7 +7302,7 @@
               "page": 162,
               "id": "3ad",
               "entries": [
-                "Instruktor Minexes poleca uczniom szukać zagubionych zapasów na obszarze pokazanym na {@adventure map 6.1.|SCC-ARiR|0|Lokalizacje torfowisk zatrzymań}. Postacie i ich podopieczni muszą odnaleźć sześć zagubionych skrzyń w obszarach {@book D1|SCC|14|D1. Najbardziej lepka skrzynia}-{@book D6|SCC|14|D6. Niestabilna skrzynia} na mapie 6.1 i doprowadzić je wszystkie na szlak w północno-zachodnim rogu mapy, gdzie instruktor Minexes czeka, aż uczniowie wykonają swoje zadanie. Ścieżka w pobliżu tego miejsca spotkania prowadzi do solidniejszej części kampusu Witherblooma."
+                "Instruktor Minexes poleca uczniom szukać zagubionych zapasów na obszarze pokazanym na {@adventure map 6.1.|SCC-ARiR|0|Lokalizacje torfowisk zatrzymań}. Postacie i ich podopieczni muszą odnaleźć sześć zagubionych skrzyń w obszarach {@adventure area D1|SCC-ARiR|0|D1. Najbardziej lepka skrzynia}-{@adventure area D6|SCC-ARiR|0|D6. Niestabilna skrzynia} na mapie 6.1 i doprowadzić je wszystkie na szlak w północno-zachodnim rogu mapy, gdzie instruktor Minexes czeka, aż uczniowie wykonają swoje zadanie. Ścieżka w pobliżu tego miejsca spotkania prowadzi do solidniejszej części kampusu Witherblooma."
               ]
             },
             {
@@ -7350,7 +7350,7 @@
           "page": 162,
           "id": "3ad",
           "entries": [
-            "Instruktor Minexes poleca uczniom szukać zagubionych zapasów na obszarze pokazanym na {@adventure map 6.1.|SCC-ARiR|0|Lokalizacje torfowisk zatrzymań}. Postacie i ich podopieczni muszą odnaleźć sześć zagubionych skrzyń w obszarach {@book D1|SCC|14|D1. Najbardziej lepka skrzynia}-{@book D6|SCC|14|D6. Niestabilna skrzynia} na mapie 6.1 i doprowadzić je wszystkie na szlak w północno-zachodnim rogu mapy, gdzie instruktor Minexes czeka, aż uczniowie wykonają swoje zadanie. Ścieżka w pobliżu tego miejsca spotkania prowadzi do solidniejszej części kampusu Witherblooma."
+            "Instruktor Minexes poleca uczniom szukać zagubionych zapasów na obszarze pokazanym na {@adventure map 6.1.|SCC-ARiR|0|Lokalizacje torfowisk zatrzymań}. Postacie i ich podopieczni muszą odnaleźć sześć zagubionych skrzyń w obszarach {@adventure area D1|SCC-ARiR|0|D1. Najbardziej lepka skrzynia}-{@adventure area D6|SCC-ARiR|0|D6. Niestabilna skrzynia} na mapie 6.1 i doprowadzić je wszystkie na szlak w północno-zachodnim rogu mapy, gdzie instruktor Minexes czeka, aż uczniowie wykonają swoje zadanie. Ścieżka w pobliżu tego miejsca spotkania prowadzi do solidniejszej części kampusu Witherblooma."
           ]
         },
         {
@@ -7389,7 +7389,7 @@
       "page": 162,
       "id": "3ad",
       "entries": [
-        "Instruktor Minexes poleca uczniom szukać zagubionych zapasów na obszarze pokazanym na {@adventure map 6.1.|SCC-ARiR|0|Lokalizacje torfowisk zatrzymań}. Postacie i ich podopieczni muszą odnaleźć sześć zagubionych skrzyń w obszarach {@book D1|SCC|14|D1. Najbardziej lepka skrzynia}-{@book D6|SCC|14|D6. Niestabilna skrzynia} na mapie 6.1 i doprowadzić je wszystkie na szlak w północno-zachodnim rogu mapy, gdzie instruktor Minexes czeka, aż uczniowie wykonają swoje zadanie. Ścieżka w pobliżu tego miejsca spotkania prowadzi do solidniejszej części kampusu Witherblooma."
+        "Instruktor Minexes poleca uczniom szukać zagubionych zapasów na obszarze pokazanym na {@adventure map 6.1.|SCC-ARiR|0|Lokalizacje torfowisk zatrzymań}. Postacie i ich podopieczni muszą odnaleźć sześć zagubionych skrzyń w obszarach {@adventure area D1|SCC-ARiR|0|D1. Najbardziej lepka skrzynia}-{@adventure area D6|SCC-ARiR|0|D6. Niestabilna skrzynia} na mapie 6.1 i doprowadzić je wszystkie na szlak w północno-zachodnim rogu mapy, gdzie instruktor Minexes czeka, aż uczniowie wykonają swoje zadanie. Ścieżka w pobliżu tego miejsca spotkania prowadzi do solidniejszej części kampusu Witherblooma."
       ]
     },
     "0:3ae": {
@@ -7422,7 +7422,7 @@
     },
     "0:3b1": {
       "type": "entries",
-      "name": "Funkcje torfowiska zatrzymań",
+      "name": "Cechy torfowiska zatrzymań",
       "page": 162,
       "id": "3b1",
       "entries": [
@@ -7444,7 +7444,7 @@
             {
               "type": "item",
               "name": "Rojące się stworzenia",
-              "entry": "Bagno jest pełne zwierząt, w większości hałaśliwych i rozpraszających. Mądrość ({@skill Perception}) kontrole są zatem przeprowadzane z utrudnieniem na torfowisku."
+              "entry": "Bagno jest pełne zwierząt, w większości hałaśliwych i rozpraszających. Testy Mądrości ({@skill Perception}) są zatem przeprowadzane z utrudnieniem na torfowisku."
             }
           ]
         }
@@ -7466,7 +7466,7 @@
                 "type": "internal",
                 "path": "book/SCC/103-map-6.1-the-detention-bog.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 70,
@@ -7647,7 +7647,7 @@
                 "Ścieżka z gładkich kamieni, wystarczająco duża, aby można było po niej chodzić, rozciąga się na pięćdziesiąt stóp pomiędzy dwoma dużymi lądami. Tuż na środku szlaku znajduje się w błocie zapieczętowana metalowa skrzynia. Skrzynia ma pęknięty szew narożny, przez który do brudnej wody wycieka substancja przypominająca smołę."
               ]
             },
-            "Postacie, które zbadają skrzynię z odległości 5 stóp lub mniejszej, mogą to zrobić z sukcesem w teście Inteligencji ({@skill Arcana}) {@dc 15}, zauważ, że maź wyciekająca ze skrzynki służy do zmiękczania wiązań planarnych, co ułatwia przywoływanie. Pęknięcie można łatwo uszczelnić {@spell mending} lub podobna magia.",
+            "Postacie, które zbadają skrzynię z odległości 5 stóp lub mniejszej, mogą to zrobić udanym testem Inteligencji ({@skill Arcana}) {@dc 15}, zauważ, że maź wyciekająca ze skrzynki służy do zmiękczania wiązań planarnych, co ułatwia przywoływanie. Pęknięcie można łatwo uszczelnić {@spell mending} lub podobna magia.",
             {
               "type": "entries",
               "name": "Skrzynia Planarnej Maści",
@@ -7679,7 +7679,7 @@
               "page": 163,
               "id": "3b8",
               "entries": [
-                "Aby odzyskać skrzynię, bohaterowie muszą odwrócić uwagę, zabić lub obezwładnić słonawe trudge. Z powodu euforii trudges są tylko częściowo świadomi swojego otoczenia, więc każda Zręczność ({@skill Stealth}) kontrola wykonana w celu ukrycia się przed nimi ma przewagę.",
+                "Aby odzyskać skrzynię, bohaterowie muszą odwrócić uwagę, zabić lub obezwładnić słonawe trudge. Z powodu euforii trudges są tylko częściowo świadomi swojego otoczenia, więc każda Zręczność ({@skill Stealth}) test wykonany w celu ukrycia się przed nimi ma przewagę.",
                 {
                   "type": "image",
                   "href": {
@@ -7708,7 +7708,7 @@
                 "Na drugim końcu zniszczonego mostu znajduje się kopiec ziemi, tak duży, że jedna osoba może na nim stanąć. W kopcu częściowo osadzona jest wgnieciona metalowa skrzynia."
               ]
             },
-            "Jeden z niesprawnych młynów ruin rzucił tę skrzynię w jej obecne miejsce spoczynku, gdy zaatakowała ją hydra znajdująca się teraz w {@adventure area D5|SCC-ARiR|0|D5. Pusta skrzynia}. Postać, która sprawdza zepsuty most i pomyślnie przechodzi test Inteligencji ({@skill Investigation}) {@dc 13}, identyfikuje duże ślady ugryzień w drewnie. Po znalezieniu tych dowodów pomyślna kontrola wywiadu {@dc 12} ({@skill Nature}) potwierdza, że ogromny gad rozbił i ugryzł drewno."
+            "Jeden z niesprawnych młynów ruin rzucił tę skrzynię w jej obecne miejsce spoczynku, gdy zaatakowała ją hydra znajdująca się teraz w {@adventure area D5|SCC-ARiR|0|D5. Pusta skrzynia}. Postać, która sprawdza zepsuty most i pomyślnie przechodzi test Inteligencji ({@skill Investigation}) {@dc 13}, identyfikuje duże ślady ugryzień w drewnie. Po znalezieniu tych dowodów udany test Inteligencji {@dc 12} ({@skill Nature}) potwierdza, że ogromny gad rozbił i ugryzł drewno."
           ]
         },
         {
@@ -7743,7 +7743,7 @@
           "page": 165,
           "id": "3be",
           "entries": [
-            "Ta skrzynia jest rozdarta z jednej strony i wypełniona błotnistą wodą. Postać badająca skrzynię może to zrobić z sukcesem w teście Inteligencji ({@skill Investigation}) {@dc 12}, dojdź do wniosku, że duże stworzenie z potężnymi szczękami i ostrymi zębami rozerwało skrzynię.",
+            "Ta skrzynia jest rozdarta z jednej strony i wypełniona błotnistą wodą. Postać badająca skrzynię może to zrobić udanym testem Inteligencji ({@skill Investigation}) {@dc 12}, dojdź do wniosku, że duże stworzenie z potężnymi szczękami i ostrymi zębami rozerwało skrzynię.",
             {
               "type": "entries",
               "name": "Wejdź do Hydry",
@@ -7805,7 +7805,7 @@
             "Ścieżka z gładkich kamieni, wystarczająco duża, aby można było po niej chodzić, rozciąga się na pięćdziesiąt stóp pomiędzy dwoma dużymi lądami. Tuż na środku szlaku znajduje się w błocie zapieczętowana metalowa skrzynia. Skrzynia ma pęknięty szew narożny, przez który do brudnej wody wycieka substancja przypominająca smołę."
           ]
         },
-        "Postacie, które zbadają skrzynię z odległości 5 stóp lub mniejszej, mogą to zrobić z sukcesem w teście Inteligencji ({@skill Arcana}) {@dc 15}, zauważ, że maź wyciekająca ze skrzynki służy do zmiękczania wiązań planarnych, co ułatwia przywoływanie. Pęknięcie można łatwo uszczelnić {@spell mending} lub podobna magia.",
+        "Postacie, które zbadają skrzynię z odległości 5 stóp lub mniejszej, mogą to zrobić udanym testem Inteligencji ({@skill Arcana}) {@dc 15}, zauważ, że maź wyciekająca ze skrzynki służy do zmiękczania wiązań planarnych, co ułatwia przywoływanie. Pęknięcie można łatwo uszczelnić {@spell mending} lub podobna magia.",
         {
           "type": "entries",
           "name": "Skrzynia Planarnej Maści",
@@ -7846,7 +7846,7 @@
           "page": 163,
           "id": "3b8",
           "entries": [
-            "Aby odzyskać skrzynię, bohaterowie muszą odwrócić uwagę, zabić lub obezwładnić słonawe trudge. Z powodu euforii trudges są tylko częściowo świadomi swojego otoczenia, więc każda Zręczność ({@skill Stealth}) kontrola wykonana w celu ukrycia się przed nimi ma przewagę.",
+            "Aby odzyskać skrzynię, bohaterowie muszą odwrócić uwagę, zabić lub obezwładnić słonawe trudge. Z powodu euforii trudges są tylko częściowo świadomi swojego otoczenia, więc każda Zręczność ({@skill Stealth}) test wykonany w celu ukrycia się przed nimi ma przewagę.",
             {
               "type": "image",
               "href": {
@@ -7868,7 +7868,7 @@
       "page": 163,
       "id": "3b8",
       "entries": [
-        "Aby odzyskać skrzynię, bohaterowie muszą odwrócić uwagę, zabić lub obezwładnić słonawe trudge. Z powodu euforii trudges są tylko częściowo świadomi swojego otoczenia, więc każda Zręczność ({@skill Stealth}) kontrola wykonana w celu ukrycia się przed nimi ma przewagę.",
+        "Aby odzyskać skrzynię, bohaterowie muszą odwrócić uwagę, zabić lub obezwładnić słonawe trudge. Z powodu euforii trudges są tylko częściowo świadomi swojego otoczenia, więc każda Zręczność ({@skill Stealth}) test wykonany w celu ukrycia się przed nimi ma przewagę.",
         {
           "type": "image",
           "href": {
@@ -7895,7 +7895,7 @@
             "Na drugim końcu zniszczonego mostu znajduje się kopiec ziemi, tak duży, że jedna osoba może na nim stanąć. W kopcu częściowo osadzona jest wgnieciona metalowa skrzynia."
           ]
         },
-        "Jeden z niesprawnych młynów ruin rzucił tę skrzynię w jej obecne miejsce spoczynku, gdy zaatakowała ją hydra znajdująca się teraz w {@adventure area D5|SCC-ARiR|0|D5. Pusta skrzynia}. Postać, która sprawdza zepsuty most i pomyślnie przechodzi test Inteligencji ({@skill Investigation}) {@dc 13}, identyfikuje duże ślady ugryzień w drewnie. Po znalezieniu tych dowodów pomyślna kontrola wywiadu {@dc 12} ({@skill Nature}) potwierdza, że ogromny gad rozbił i ugryzł drewno."
+        "Jeden z niesprawnych młynów ruin rzucił tę skrzynię w jej obecne miejsce spoczynku, gdy zaatakowała ją hydra znajdująca się teraz w {@adventure area D5|SCC-ARiR|0|D5. Pusta skrzynia}. Postać, która sprawdza zepsuty most i pomyślnie przechodzi test Inteligencji ({@skill Investigation}) {@dc 13}, identyfikuje duże ślady ugryzień w drewnie. Po znalezieniu tych dowodów udany test Inteligencji {@dc 12} ({@skill Nature}) potwierdza, że ogromny gad rozbił i ugryzł drewno."
       ]
     },
     "0:3bb": {
@@ -7939,7 +7939,7 @@
       "page": 165,
       "id": "3be",
       "entries": [
-        "Ta skrzynia jest rozdarta z jednej strony i wypełniona błotnistą wodą. Postać badająca skrzynię może to zrobić z sukcesem w teście Inteligencji ({@skill Investigation}) {@dc 12}, dojdź do wniosku, że duże stworzenie z potężnymi szczękami i ostrymi zębami rozerwało skrzynię.",
+        "Ta skrzynia jest rozdarta z jednej strony i wypełniona błotnistą wodą. Postać badająca skrzynię może to zrobić udanym testem Inteligencji ({@skill Investigation}) {@dc 12}, dojdź do wniosku, że duże stworzenie z potężnymi szczękami i ostrymi zębami rozerwało skrzynię.",
         {
           "type": "entries",
           "name": "Wejdź do Hydry",
@@ -8114,7 +8114,7 @@
           "page": 166,
           "id": "3cc",
           "entries": [
-            "Po przekazaniu bohaterom zadania profesor Lang wręcza im plik zawierający informacje zebrane przez członków wydziału {@creature Murgaxor|SCC} z akt uniwersyteckich. Powiedz graczom, co następuje, aby dać im kontekst dotyczący tego złego czarodzieja:",
+            "Po przekazaniu bohaterom zadania profesor Lang wręcza im plik zawierający informacje zebrane przez członków wydziału {@creature Murgaxor|SCC} z akt uniwersyteckich. Powiedz graczom, co następuje, aby dać im kontekst dotyczący tego złego rzucającego zaklęcia:",
             {
               "type": "list",
               "items": [
@@ -8130,7 +8130,7 @@
                   "height": 1063,
                   "credit": "Olga Drebas"
                 },
-                "Podły, egoistyczny czarodziej, {@creature Murgaxor|SCC} był wielokrotnie krytykowany za lekceważenie protokołów bezpieczeństwa, rzucanie klątw i przeklinanie rówieśników oraz używanie szkodliwej magii na terenie kampusu.",
+                "Podły, egoistyczny rzucający zaklęcia, {@creature Murgaxor|SCC} był wielokrotnie krytykowany za lekceważenie protokołów bezpieczeństwa, rzucanie klątw i przeklinanie rówieśników oraz używanie szkodliwej magii na terenie kampusu.",
                 "Władze uczelni uważają {@creature Murgaxor|SCC} rozpoczął swoje nielegalne eksperymenty z magią wysysającą życie wkrótce po zapisaniu się na studenta.",
                 "Na trzecim roku swego {@creature Murgaxor|SCC} został wydalony za używanie magii wysysającej życie, która spowodowała śmierć innego ucznia. {@creature Murgaxor|SCC} uciekł, zanim mógł zostać przekazany władzom.",
                 "Według doniesień, przez kilka lat po wydaleniu {@creature Murgaxor|SCC} widywano na obrzeżach kampusu, szczególnie w Sedgemoor i Detention Bog. Władze wierzyły, że coś w tych miejscach wzmacnia jego magię, ale nigdy go nie złapano. Obserwacje wkrótce ustały i nie znaleziono dalszych dowodów na obecność {@creature Murgaxor|SCC}. Urzędnicy uznali, że nie żyje i skreślili {@creature Murgaxor|SCC} z akt Strixhaven, uznając go za plamę na reputacji uniwersytetu."
@@ -8145,7 +8145,7 @@
           "id": "3cd",
           "entries": [
             "Gdy postacie będą gotowe do wyprawy do Fortecy Badlands, profesor Lang (lub inny wybrany przez ciebie członek wydziału) udziela wskazówek, ale ostrzega postacie, że to miejsce może być niebezpieczne. Chociaż Dean Tullus nie napotkał tam żadnych problemów, jest prawdopodobne, że tak {@creature Murgaxor|SCC} poprowadził ją do kuli i usunął wszelkie zagrożenia, które mogłyby przeszkodzić jego planowi manipulowania nią.",
-            "Rzeczywiście, Złe Ziemie Twierdzy stały się rajem dla akolitów {@creature Murgaxor|SCC} nauki i ich niewolnicy. Jak podejrzewa wydział, Badlands zawierają informacje, do których mogą doprowadzić bohaterów {@creature Murgaxor|SCC} lokalizacja. Partia musi jednak najpierw ominąć lub pokonać obecnych mieszkańców.",
+            "Rzeczywiście, Złe Ziemie Twierdzy stały się rajem dla akolitów {@creature Murgaxor|SCC} nauki i ich niewolnicy. Jak podejrzewa wydział, Badlands zawierają informacje, do których mogą doprowadzić bohaterów {@creature Murgaxor|SCC} lokalizacja. Drużyna musi jednak najpierw ominąć lub pokonać obecnych mieszkańców.",
             {
               "type": "entries",
               "name": "Zbliżamy się do Badlands",
@@ -8180,7 +8180,7 @@
                         "type": "internal",
                         "path": "book/SCC/106-map-6.2-fortress-badlands.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "grid": {
                         "type": "square",
                         "size": 93,
@@ -8877,7 +8877,7 @@
                           ]
                         },
                         {
-                          "area": "3 dB",
+                          "area": "3db",
                           "points": [
                             [
                               1033,
@@ -9343,7 +9343,7 @@
                           ]
                         },
                         {
-                          "area": "3e",
+                          "area": "3ea",
                           "points": [
                             [
                               1709,
@@ -9965,11 +9965,11 @@
                         "Delikatne, białe światło emanuje z wnętrza tej jaskini. Ujście ma piętnaście stóp szerokości i dziesięć stóp wysokości, ale jaskinia zwęża się w miarę pogłębiania."
                       ]
                     },
-                    "Znajduje się w północno-wschodniej wnęce tej jaskini {@creature Murgaxor|SCC} stara kolekcja solonych i zakonserwowanych okazów laboratoryjnych z kilkudziesięciu lat badań nad życiem i śmiercią. Jeśli jakiekolwiek stworzenie inne niż {@creature Murgaxor|SCC} wejdzie na głębokość ponad 10 stóp w głąb jaskini, na suficie wybucha pieczęć obronna, powodując zawalenie się. Postać, która wejdzie do jaskini na odległość 5 stóp, może wykryć ten znak po pomyślnym trafieniu {@dc 17} {@skill Perception} Test (Mądrość) i mogą go wyłączyć pomyślnie test Inteligencji ({@skill Arcana}) {@dc 17} lub sukces test Zręczności {@dc 17} przy użyciu narzędzi złodziei. Nieudany test na 5 lub więcej powoduje detonację pieczęci.",
-                    "Jeśli pieczęć wybuchnie, każde stworzenie w jaskini musi wykonać rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego stworzenie otrzymuje 18 ({@dice 4d8}) obrażenia obuchowe i zostaje powalony {@condition prone} i {@condition restrained} przez gruz. Po udanym rzucie obronnym otrzymują o połowę mniejsze obrażenia i nie zostają powaleni {@condition prone} lub {@condition restrained}. Stworzenie może wykorzystać akcję, aby spróbować wyciągnąć siebie lub inne stworzenie, do którego może dotrzeć, z gruzów, czyniąc to z sukcesem test Siły ({@skill Athletics}) {@dc 13}. Stworzenie uwolnione od gruzów już nie istnieje {@condition restrained} przez to. Zawalenie niszczy {@creature Murgaxor|SCC} kolekcję próbek laboratoryjnych.",
+                    "Znajduje się w północno-wschodniej wnęce tej jaskini {@creature Murgaxor|SCC} stara kolekcja solonych i zakonserwowanych okazów laboratoryjnych z kilkudziesięciu lat badań nad życiem i śmiercią. Jeśli jakiekolwiek stworzenie inne niż {@creature Murgaxor|SCC} wejdzie na głębokość ponad 10 stóp w głąb jaskini, na suficie wybucha pieczęć obronna, powodując zawalenie się. Postać, która wejdzie do jaskini na odległość 5 stóp, może wykryć ten znak po pomyślnym trafieniu {@dc 17} {@skill Perception} Test (Mądrość) i mogą go wyłączyć pomyślnie test Inteligencji ({@skill Arcana}) {@dc 17} lub udany test Zręczności {@dc 17} przy użyciu narzędzi złodziei. Nieudany test na 5 lub więcej powoduje detonację pieczęci.",
+                    "Jeśli pieczęć wybuchnie, każde stworzenie w jaskini musi wykonać rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego stworzenie otrzymuje 18 ({@dice 4d8}) obrażenia obuchowe i zostaje {@condition prone||powalony} i {@condition restrained} przez gruz. Po udanym rzucie obronnym otrzymują o połowę mniejsze obrażenia i nie zostają {@condition prone||powaleni} lub {@condition restrained}. Stworzenie może wykorzystać akcję, aby spróbować wyciągnąć siebie lub inne stworzenie, do którego może dotrzeć, z gruzów, czyniąc to udanym testem Siły ({@skill Athletics}) {@dc 13}. Stworzenie uwolnione od gruzów już nie istnieje {@condition restrained} przez to. Zawalenie niszczy {@creature Murgaxor|SCC} kolekcję próbek laboratoryjnych.",
                     {
                       "type": "entries",
-                      "name": "Sekretne drzwi",
+                      "name": "Tajne Drzwi",
                       "page": 167,
                       "id": "3d6",
                       "entries": [
@@ -10062,11 +10062,11 @@
                     "Przechowywane tu ogniska rzucające zaklęcia nie są magiczne, ale jedno z nich to obsydianowa kula wycięta z motywem starożytnej cywilizacji trolli. Od kolekcjonera ta kula kosztowałaby 300 sz.",
                     {
                       "type": "entries",
-                      "name": "Sekretne drzwi",
+                      "name": "Tajne Drzwi",
                       "page": 169,
                       "id": "3e1",
                       "entries": [
-                        "Postać, która przeszukuje wschodnią ścianę i udaje jej się test Mądrości ({@skill Perception}) {@dc 15} znajduje drzwi zamaskowane tak, aby wtapiały się w otaczający kamień. Te kamienne drzwi o szerokości 5 stóp i wysokości 3 stóp otwierają się do mniejszego sekretnego pokoju."
+                        "Postać, która przeszukuje wschodnią ścianę i udaje jej się test Mądrości ({@skill Perception}) {@dc 15} znajduje drzwi zamaskowane tak, aby wtapiały się w otaczający kamień. Te kamienne drzwi o szerokości 5 stóp i wysokości 10 stóp otwierają się do mniejszego sekretnego pokoju."
                       ]
                     },
                     {
@@ -10113,11 +10113,11 @@
                     "W tej jaskini znajdują się resztki zapasów {@creature Murgaxor|SCC} używany do zwiedzania Ruin Caerdoon, położonych zaledwie kilka mil dalej. Postać, która spędzi co najmniej 1 godzinę na przeglądaniu narzędzi, może złożyć jeden zestaw {@item mason's tools|PHB}, dwa {@item Explorer's Pack|PHB|pakiety odkrywcy}, jeden {@item dungeoneer's pack|PHB} i jeden {@item scholar's pack|PHB}.",
                     {
                       "type": "entries",
-                      "name": "Sekretne drzwi",
+                      "name": "Tajne Drzwi",
                       "page": 169,
                       "id": "3e8",
                       "entries": [
-                        "Postać, która przeszukuje najbardziej wysunięty na północ kraniec jaskini i udaje mu się test Mądrości ({@skill Perception}) {@dc 15} znajduje drzwi zamaskowane tak, aby zlewały się z otaczającym kamieniem. Te kamienne drzwi o szerokości 5 stóp i wysokości 3 stóp prowadzą do małej komnaty."
+                        "Postać, która przeszukuje najbardziej wysunięty na północ kraniec jaskini i udaje mu się test Mądrości ({@skill Perception}) {@dc 15} znajduje drzwi zamaskowane tak, aby zlewały się z otaczającym kamieniem. Te kamienne drzwi o szerokości 5 stóp i wysokości 10 stóp prowadzą do małej komnaty."
                       ]
                     },
                     {
@@ -10153,7 +10153,7 @@
                       "page": 170,
                       "id": "3ec",
                       "entries": [
-                        "To nieoznakowane metalowe pudełko o wymiarach 2 na 3 stopy ma prosty zatrzask utrzymujący je zamknięte. Pudełko zawiera kilkanaście {@creature Crawling Claw||pełzające dłonie}. Jeśli pokrywa zostanie otwarta, pełzające pazury szybko się wysuwają. Postać, która natychmiast spróbuje zamknąć pokrywę, może wykonać test Zręczności {@dc 15}; jeśli kontrola się powiedzie, {@dice 1d6} pełzające pazury uciekają, zanim pokrywa się zamknie; pozostali są uwięzieni w pudełku i nie mogą uciec, dopóki nie zostanie ponownie otwarte.",
+                        "To nieoznakowane metalowe pudełko o wymiarach 2 na 3 stopy ma prosty zatrzask utrzymujący je zamknięte. Pudełko zawiera kilkanaście {@creature Crawling Claw||pełzające dłonie}. Jeśli pokrywa zostanie otwarta, pełzające pazury szybko się wysuwają. Postać, która natychmiast spróbuje zamknąć pokrywę, może wykonać test Zręczności {@dc 15}; jeśli test się powiedzie, {@dice 1d6} pełzające pazury uciekają, zanim pokrywa się zamknie; pozostali są uwięzieni w pudełku i nie mogą uciec, dopóki nie zostanie ponownie otwarte.",
                         "Podczas swojej pierwszej tury w walce pełzające pazury, które uciekły ze skrzynki, biegają po jaskini, przewracając słoiki z zapasami chemicznymi i tworząc mieszaninę chemiczną, która wypełnia jaskinię trującym gazem na 1 minutę. Kiedy stwór wchodzi do wypełnionej gazem jaskini po raz pierwszy w swojej turze lub zaczyna tam swoją turę, musi wykonać rzut obronny na Kondycję {@dc 13}, wykonanie 22 ({@dice 5d8}) obrażenia od trucizny w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu. Stworzenia, które nie muszą oddychać, są niewrażliwe na gaz, podobnie jak pełzające pazury. A {@spell gust of wind} zaklęcie lub podobna magia rozprasza gaz."
                       ]
                     },
@@ -10164,12 +10164,12 @@
                       "id": "3ed",
                       "entries": [
                         "Vargas Kancia był uczniem Prismari; badał węzły żywiołów na Badlands, kiedy został porwany {@creature Murgaxor|SCC}, którego eksperymenty przekształciły Vargasa w {@creature flameskull}. Vargas znajduje się w nieuszczelnionym szklanym słoju o prostych ściankach wypełnionym przezroczystą mazią. Jeśli inne stworzenie zbliży się na odległość 5 stóp od dzbana, Vargas budzi się, wylatuje z dzbana pokryty mazią i wybucha szmaragdowymi płomieniami. Vargas jest zdezorientowany i wściekły, atakując stworzenie, które go obudziło.",
-                        "Postać może wykorzystać akcję, aby przekonać Vargasa do zaprzestania ataków, co kończy się sukcesem w teście Charyzmy ({@skill Persuasion}) {@dc 15}. Po rozmowie Vargas zdaje sobie sprawę, że jego gniew jest nieuzasadniony, przeprasza za swój wybuch i oferuje bohaterom pomoc do końca przygody. Priorytety Vargasa to zobaczyć {@creature Murgaxor|SCC} postawiony przed sądem i wznowić studia w Strixhaven."
+                        "Postać może wykorzystać akcję, aby przekonać Vargasa do zaprzestania ataków, zdając test Charyzmy ({@skill Persuasion}) {@dc 15}. Po rozmowie Vargas zdaje sobie sprawę, że jego gniew jest nieuzasadniony, przeprasza za swój wybuch i oferuje bohaterom pomoc do końca przygody. Priorytety Vargasa to zobaczyć {@creature Murgaxor|SCC} postawiony przed sądem i wznowić studia w Strixhaven."
                       ]
                     },
                     {
                       "type": "entries",
-                      "name": "Sekretne drzwi",
+                      "name": "Tajne Drzwi",
                       "page": 170,
                       "id": "3ee",
                       "entries": [
@@ -10216,7 +10216,7 @@
                     "Grzyby tutaj są wykorzystywane {@creature Murgaxor|SCC} alchemiczne mikstury i trucizny. Stworzenia na tyle głupie, by zjeść grzyby, muszą wykonać udany rzut obronny na Kondycję {@dc 12} lub zostać {@condition poisoned} na 1 godzinę.",
                     {
                       "type": "entries",
-                      "name": "Sekretne drzwi",
+                      "name": "Tajne Drzwi",
                       "page": 171,
                       "id": "3f2",
                       "entries": [
@@ -10252,7 +10252,7 @@
                         "type": "internal",
                         "path": "book/SCC/108-map-6.3-underground-cave.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "grid": {
                         "type": "square",
                         "size": 146,
@@ -11125,7 +11125,7 @@
                     "{@creature Murgaxor|SCC} wykorzystywał ten obszar do doskonalenia swoich rytuałów. Postacie, które spędziły 5 minut lub więcej na czytaniu notatników i którym udało się rozwiązać test Inteligencji ({@skill Investigation}) {@dc 14} to razem {@creature Murgaxor|SCC} przeprowadza swój wysysający życie rytuał w podziemiach Ruin Caerdoon, które znajdują się zaledwie kilka mil na północ od Twierdzy Badlands. Dowiadują się również, że rytuał zakończy się za około tydzień.",
                     {
                       "type": "entries",
-                      "name": "Sekretne drzwi",
+                      "name": "Tajne Drzwi",
                       "page": 172,
                       "id": "3fa",
                       "entries": [
@@ -11200,7 +11200,7 @@
                     },
                     {
                       "type": "entries",
-                      "name": "Sekretne drzwi",
+                      "name": "Tajne Drzwi",
                       "page": 172,
                       "id": "403",
                       "entries": [
@@ -11371,7 +11371,7 @@
                         "type": "internal",
                         "path": "book/SCC/110-map-6.4-ruins-of-caerdoon.webp"
                       },
-                      "imageType": "mapa",
+                      "imageType": "map",
                       "grid": {
                         "type": "square",
                         "size": 94,
@@ -12172,7 +12172,7 @@
                       "type": "insetReadaloud",
                       "id": "410",
                       "entries": [
-                        "Setki głosów wyją z wściekłości i frustracji z fosy lepkiego śluzu otaczającej rozpadające się ruiny. Na południowym krańcu twierdzy zniszczony most wisi nad mułem, a w jego środku wyryta jest szeroka na trzy metry dziura."
+                        "Setki głosów wyją z wściekłości i frustracji z fosy lepkiego śluzu otaczającej rozpadające się ruiny. Na południowym krańcu twierdzy zniszczony most wisi nad mułem, a w jego środku wyryta jest szeroka na dziesięć stóp dziura."
                       ]
                     },
                     "Setki żołnierzy zginęło wieki temu podczas szturmów na mury Caerdoon, a ich kości pokryte mchem spoczywają na dnie fosy fortecy.",
@@ -12193,7 +12193,7 @@
                         },
                         "Każde stworzenie znajdujące się w fosie lub nad fosą, gdy pojawi się kopuła, musi wykonać rzut obronny na Zręczność {@dc 13}, biorąc 22 ({@dice 5d8}) obrażenia nekrotyczne w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu. Stworzenie wybiera, czy znajduje się wewnątrz, czy na zewnątrz kopuły. Kopuła zajmuje 22 ({@dice 5d8}) obrażenia nekrotyczne u każdego stworzenia, które go dotknie. Stworzenie otrzymuje te obrażenia tylko raz na turę.",
                         "Nic nie może fizycznie przejść przez kopułę, jeśli nie zostaną spełnione pewne warunki, jak wyjaśniono poniżej. Kopuła nie blokuje jednak eterycznych stworzeń ani nie uniemożliwia użycia zaklęć takich jak {@spell dimension door} lub {@spell teleport}.",
-                        "Kopuła jest odporna na większość uszkodzeń. Jednakże postać, która zbada kopułę i odniesie sukces, w teście Inteligencji ({@skill Arcana}) {@dc 15}, czy można zrobić tymczasową dziurę w kopule, zadając jej obrażenia promieniste, i czy wykwalifikowany arkanista może manipulować magiczną harmonią kopuły, aby uczynić ją podatną również na inne rodzaje obrażeń (jak opisano poniżej).",
+                        "Kopuła jest odporna na większość obrażeń. Jednakże postać, która zbada kopułę i odniesie sukces, w teście Inteligencji ({@skill Arcana}) {@dc 15}, czy można zrobić tymczasową dziurę w kopule, zadając jej obrażenia promieniste, i czy wykwalifikowany arkanista może manipulować magiczną harmonią kopuły, aby uczynić ją podatną również na inne rodzaje obrażeń (jak opisano poniżej).",
                         "Zadając kopule co najmniej 25 obrażeń promienistych za pomocą ataku lub zaklęcia, tworzy się w niej dziura o średnicy 10 stóp. Pojawiająca się w miejscu, w którym atak lub zaklęcie po raz pierwszy zetknęło się z kopułą, dziura ta pozostaje otwarta przez 1 minutę.",
                         "Postać może próbować manipulować tajemnymi harmoniami kopuły, wykonując akcję, aby wykonać: test Inteligencji ({@skill Arcana}) {@dc 15}. Jeśli test się powiedzie, postać może zmienić wymagany typ obrażeń promienistych na inny, wybrany z poniższej listy: kwas, obuchowe, zimno, ogień, moc, piorun, kłute, sieczne lub gromu. Zmiana wymaganego rodzaju obrażeń trwa do końca następnej tury postaci."
                       ]
@@ -12221,7 +12221,7 @@
                       "id": "415",
                       "entries": [
                         "Postać, która przeszukuje obszar i zdaje test Mądrości ({@skill Perception}) {@dc 15} znaleziono we wraku amunicję katapultową mniej więcej wielkości i wagi kuli armatniej. Sukces w teście Inteligencji ({@skill Arcana}) {@dc 13} okazuje się, że amunicja jest wystarczająco potężna, aby uszkodzić Tarczę Poległych na obszarze N2, pod warunkiem, że magiczne harmonie kopuły zostaną zmienione w taki sposób, że kopuła stanie się podatna na obrażenia od ognia.",
-                        "Amunicja może zostać rzucona na odległość do 30 stóp i eksploduje przy uderzeniu. Każda istota znajdująca się w sferze o promieniu 5 stóp, której środkiem jest punkt uderzenia, musi wykonać rzut obronny na Zręczność {@dc 14}, biorąc 35 ({@dice 10d6}) obrażenia od ognia w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu. Dodatkowo każdy obiekt w tym obszarze, który nie jest noszony lub noszony, zajmuje 35 ({@dice 10d6}) obrażenia od ognia.",
+                        "Amunicja może zostać rzucona na odległość do 30 stóp i eksploduje przy uderzeniu. Każda istota znajdująca się w sferze o promieniu 15 stóp, której środkiem jest punkt uderzenia, musi wykonać rzut obronny na Zręczność {@dc 14}, biorąc 35 ({@dice 10d6}) obrażenia od ognia w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu. Dodatkowo każdy obiekt w tym obszarze, który nie jest noszony lub noszony, zajmuje 35 ({@dice 10d6}) obrażenia od ognia.",
                         {
                           "type": "image",
                           "href": {
@@ -12354,8 +12354,8 @@
                       "page": 177,
                       "id": "422",
                       "entries": [
-                        "W każdym 5-stopowym kwadracie oznaczonym X na {@adventure map 6.4|SCC-ARiR|0|Mapa 6.4: Ruiny Caerdoon} znajduje się {@spell glyph of warding} umieszczony przez {@creature Murgaxor|SCC}. Znalezienie każdego glifu wymaga pomyślnego testu Inteligencji ({@skill Investigation}) {@dc 16}. Jeśli upiory w obszarze N5 ostrzegły postacie o glifach, kontrole mające na celu ich odnalezienie przynoszą korzyść.",
-                        "Po znalezieniu glifu sukces w teście Inteligencji ({@skill Arcana}) {@dc 16} zaznaczenie wyłącza to. W przeciwnym razie glif aktywuje się, gdy istota wejdzie po raz pierwszy na kwadrat o powierzchni 5 stóp, aktywując {@spell hypnotic pattern} zaklęcie (zapisz {@dc 16}) wyśrodkowany na glifie."
+                        "W każdym 5-stopowym kwadracie oznaczonym X na {@adventure map 6.4|SCC-ARiR|0|Mapa 6.4: Ruiny Caerdoon} znajduje się {@spell glyph of warding} umieszczony przez {@creature Murgaxor|SCC}. Znalezienie każdego glifu wymaga pomyślnego testu Inteligencji ({@skill Investigation}) {@dc 16}. Jeśli upiory w obszarze N5 ostrzegły postacie o glifach, testy mające na celu ich odnalezienie przynoszą korzyść.",
+                        "Po znalezieniu glifu sukces w teście Inteligencji ({@skill Arcana}) {@dc 16} zaznaczenie wyłącza to. W przeciwnym razie glif aktywuje się, gdy istota wejdzie po raz pierwszy na kwadrat o powierzchni 5 stóp, aktywując {@spell hypnotic pattern} zaklęcie (rzut obronny {@dc 16}) wyśrodkowany na glifie."
                       ]
                     },
                     {
@@ -12373,7 +12373,7 @@
                           ]
                         },
                         "Postać, która zbada kulę i pomyślnie przejdzie test Inteligencji ({@skill Arcana}) {@dc 15}, upewnia się, że zasila ona kopułę wokół ruin (patrz {@adventure area N2|SCC-ARiR|0|N2. Fosa Płaczu}) i że jej chaotyczna konstrukcja sprawia, że jest podatna na wyrwanie wnętrzności lub destabilizację magii.",
-                        "Locus to średni obiekt z KP 15; 50 punktów wytrzymałości; próg obrażeń wynoszący 15; odporność na obrażenia nekrotyczne, trucizny i psychiczne; oraz odporność na obrażenia obuchowe, kłute i sieczne od ataków niemagicznych. Locusa nie można przenieść, ale można go uszkodzić w następujący sposób:",
+                        "Locus to średni obiekt z KP 15; 50 punktów wytrzymałości; próg obrażeń wynoszący 15; niewrażliwość na obrażenia nekrotyczne, trucizny i psychiczne; oraz odporność na obrażenia obuchowe, kłute i sieczne od ataków niemagicznych. Locusa nie można przenieść, ale można go uszkodzić w następujący sposób:",
                         {
                           "type": "list",
                           "style": "list-hang-notitle",
@@ -12422,7 +12422,7 @@
           "page": 178,
           "id": "426",
           "entries": [
-            "Każda postać awansuje na 10 poziom, zanim drużyna zejdzie do {@adventure basement|SCC-ARiR|0|Funkcje piwnicy} Twierdzy Caerdoon."
+            "Każda postać awansuje na 10 poziom, zanim drużyna zejdzie do {@adventure basement|SCC-ARiR|0|Cechy piwnicy} Twierdzy Caerdoon."
           ]
         }
       ]
@@ -12452,7 +12452,7 @@
       "page": 166,
       "id": "3cc",
       "entries": [
-        "Po przekazaniu bohaterom zadania profesor Lang wręcza im plik zawierający informacje zebrane przez członków wydziału {@creature Murgaxor|SCC} z akt uniwersyteckich. Powiedz graczom, co następuje, aby dać im kontekst dotyczący tego złego czarodzieja:",
+        "Po przekazaniu bohaterom zadania profesor Lang wręcza im plik zawierający informacje zebrane przez członków wydziału {@creature Murgaxor|SCC} z akt uniwersyteckich. Powiedz graczom, co następuje, aby dać im kontekst dotyczący tego złego rzucającego zaklęcia:",
         {
           "type": "list",
           "items": [
@@ -12468,7 +12468,7 @@
               "height": 1063,
               "credit": "Olga Drebas"
             },
-            "Podły, egoistyczny czarodziej, {@creature Murgaxor|SCC} był wielokrotnie krytykowany za lekceważenie protokołów bezpieczeństwa, rzucanie klątw i przeklinanie rówieśników oraz używanie szkodliwej magii na terenie kampusu.",
+            "Podły, egoistyczny rzucający zaklęcia, {@creature Murgaxor|SCC} był wielokrotnie krytykowany za lekceważenie protokołów bezpieczeństwa, rzucanie klątw i przeklinanie rówieśników oraz używanie szkodliwej magii na terenie kampusu.",
             "Władze uczelni uważają {@creature Murgaxor|SCC} rozpoczął swoje nielegalne eksperymenty z magią wysysającą życie wkrótce po zapisaniu się na studenta.",
             "Na trzecim roku swego {@creature Murgaxor|SCC} został wydalony za używanie magii wysysającej życie, która spowodowała śmierć innego ucznia. {@creature Murgaxor|SCC} uciekł, zanim mógł zostać przekazany władzom.",
             "Według doniesień, przez kilka lat po wydaleniu {@creature Murgaxor|SCC} widywano na obrzeżach kampusu, szczególnie w Sedgemoor i Detention Bog. Władze wierzyły, że coś w tych miejscach wzmacnia jego magię, ale nigdy go nie złapano. Obserwacje wkrótce ustały i nie znaleziono dalszych dowodów na obecność {@creature Murgaxor|SCC}. Urzędnicy uznali, że nie żyje i skreślili {@creature Murgaxor|SCC} z akt Strixhaven, uznając go za plamę na reputacji uniwersytetu."
@@ -12483,7 +12483,7 @@
       "id": "3cd",
       "entries": [
         "Gdy postacie będą gotowe do wyprawy do Fortecy Badlands, profesor Lang (lub inny wybrany przez ciebie członek wydziału) udziela wskazówek, ale ostrzega postacie, że to miejsce może być niebezpieczne. Chociaż Dean Tullus nie napotkał tam żadnych problemów, jest prawdopodobne, że tak {@creature Murgaxor|SCC} poprowadził ją do kuli i usunął wszelkie zagrożenia, które mogłyby przeszkodzić jego planowi manipulowania nią.",
-        "Rzeczywiście, Złe Ziemie Twierdzy stały się rajem dla akolitów {@creature Murgaxor|SCC} nauki i ich niewolnicy. Jak podejrzewa wydział, Badlands zawierają informacje, do których mogą doprowadzić bohaterów {@creature Murgaxor|SCC} lokalizacja. Partia musi jednak najpierw ominąć lub pokonać obecnych mieszkańców.",
+        "Rzeczywiście, Złe Ziemie Twierdzy stały się rajem dla akolitów {@creature Murgaxor|SCC} nauki i ich niewolnicy. Jak podejrzewa wydział, Badlands zawierają informacje, do których mogą doprowadzić bohaterów {@creature Murgaxor|SCC} lokalizacja. Drużyna musi jednak najpierw ominąć lub pokonać obecnych mieszkańców.",
         {
           "type": "entries",
           "name": "Zbliżamy się do Badlands",
@@ -12518,7 +12518,7 @@
                     "type": "internal",
                     "path": "book/SCC/106-map-6.2-fortress-badlands.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 93,
@@ -13215,7 +13215,7 @@
                       ]
                     },
                     {
-                      "area": "3 dB",
+                      "area": "3db",
                       "points": [
                         [
                           1033,
@@ -13681,7 +13681,7 @@
                       ]
                     },
                     {
-                      "area": "3e",
+                      "area": "3ea",
                       "points": [
                         [
                           1709,
@@ -14303,11 +14303,11 @@
                     "Delikatne, białe światło emanuje z wnętrza tej jaskini. Ujście ma piętnaście stóp szerokości i dziesięć stóp wysokości, ale jaskinia zwęża się w miarę pogłębiania."
                   ]
                 },
-                "Znajduje się w północno-wschodniej wnęce tej jaskini {@creature Murgaxor|SCC} stara kolekcja solonych i zakonserwowanych okazów laboratoryjnych z kilkudziesięciu lat badań nad życiem i śmiercią. Jeśli jakiekolwiek stworzenie inne niż {@creature Murgaxor|SCC} wejdzie na głębokość ponad 10 stóp w głąb jaskini, na suficie wybucha pieczęć obronna, powodując zawalenie się. Postać, która wejdzie do jaskini na odległość 5 stóp, może wykryć ten znak po pomyślnym trafieniu {@dc 17} {@skill Perception} Test (Mądrość) i mogą go wyłączyć pomyślnie test Inteligencji ({@skill Arcana}) {@dc 17} lub sukces test Zręczności {@dc 17} przy użyciu narzędzi złodziei. Nieudany test na 5 lub więcej powoduje detonację pieczęci.",
-                "Jeśli pieczęć wybuchnie, każde stworzenie w jaskini musi wykonać rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego stworzenie otrzymuje 18 ({@dice 4d8}) obrażenia obuchowe i zostaje powalony {@condition prone} i {@condition restrained} przez gruz. Po udanym rzucie obronnym otrzymują o połowę mniejsze obrażenia i nie zostają powaleni {@condition prone} lub {@condition restrained}. Stworzenie może wykorzystać akcję, aby spróbować wyciągnąć siebie lub inne stworzenie, do którego może dotrzeć, z gruzów, czyniąc to z sukcesem test Siły ({@skill Athletics}) {@dc 13}. Stworzenie uwolnione od gruzów już nie istnieje {@condition restrained} przez to. Zawalenie niszczy {@creature Murgaxor|SCC} kolekcję próbek laboratoryjnych.",
+                "Znajduje się w północno-wschodniej wnęce tej jaskini {@creature Murgaxor|SCC} stara kolekcja solonych i zakonserwowanych okazów laboratoryjnych z kilkudziesięciu lat badań nad życiem i śmiercią. Jeśli jakiekolwiek stworzenie inne niż {@creature Murgaxor|SCC} wejdzie na głębokość ponad 10 stóp w głąb jaskini, na suficie wybucha pieczęć obronna, powodując zawalenie się. Postać, która wejdzie do jaskini na odległość 5 stóp, może wykryć ten znak po pomyślnym trafieniu {@dc 17} {@skill Perception} Test (Mądrość) i mogą go wyłączyć pomyślnie test Inteligencji ({@skill Arcana}) {@dc 17} lub udany test Zręczności {@dc 17} przy użyciu narzędzi złodziei. Nieudany test na 5 lub więcej powoduje detonację pieczęci.",
+                "Jeśli pieczęć wybuchnie, każde stworzenie w jaskini musi wykonać rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego stworzenie otrzymuje 18 ({@dice 4d8}) obrażenia obuchowe i zostaje {@condition prone||powalony} i {@condition restrained} przez gruz. Po udanym rzucie obronnym otrzymują o połowę mniejsze obrażenia i nie zostają {@condition prone||powaleni} lub {@condition restrained}. Stworzenie może wykorzystać akcję, aby spróbować wyciągnąć siebie lub inne stworzenie, do którego może dotrzeć, z gruzów, czyniąc to udanym testem Siły ({@skill Athletics}) {@dc 13}. Stworzenie uwolnione od gruzów już nie istnieje {@condition restrained} przez to. Zawalenie niszczy {@creature Murgaxor|SCC} kolekcję próbek laboratoryjnych.",
                 {
                   "type": "entries",
-                  "name": "Sekretne drzwi",
+                  "name": "Tajne Drzwi",
                   "page": 167,
                   "id": "3d6",
                   "entries": [
@@ -14400,11 +14400,11 @@
                 "Przechowywane tu ogniska rzucające zaklęcia nie są magiczne, ale jedno z nich to obsydianowa kula wycięta z motywem starożytnej cywilizacji trolli. Od kolekcjonera ta kula kosztowałaby 300 sz.",
                 {
                   "type": "entries",
-                  "name": "Sekretne drzwi",
+                  "name": "Tajne Drzwi",
                   "page": 169,
                   "id": "3e1",
                   "entries": [
-                    "Postać, która przeszukuje wschodnią ścianę i udaje jej się test Mądrości ({@skill Perception}) {@dc 15} znajduje drzwi zamaskowane tak, aby wtapiały się w otaczający kamień. Te kamienne drzwi o szerokości 5 stóp i wysokości 3 stóp otwierają się do mniejszego sekretnego pokoju."
+                    "Postać, która przeszukuje wschodnią ścianę i udaje jej się test Mądrości ({@skill Perception}) {@dc 15} znajduje drzwi zamaskowane tak, aby wtapiały się w otaczający kamień. Te kamienne drzwi o szerokości 5 stóp i wysokości 10 stóp otwierają się do mniejszego sekretnego pokoju."
                   ]
                 },
                 {
@@ -14451,11 +14451,11 @@
                 "W tej jaskini znajdują się resztki zapasów {@creature Murgaxor|SCC} używany do zwiedzania Ruin Caerdoon, położonych zaledwie kilka mil dalej. Postać, która spędzi co najmniej 1 godzinę na przeglądaniu narzędzi, może złożyć jeden zestaw {@item mason's tools|PHB}, dwa {@item Explorer's Pack|PHB|pakiety odkrywcy}, jeden {@item dungeoneer's pack|PHB} i jeden {@item scholar's pack|PHB}.",
                 {
                   "type": "entries",
-                  "name": "Sekretne drzwi",
+                  "name": "Tajne Drzwi",
                   "page": 169,
                   "id": "3e8",
                   "entries": [
-                    "Postać, która przeszukuje najbardziej wysunięty na północ kraniec jaskini i udaje mu się test Mądrości ({@skill Perception}) {@dc 15} znajduje drzwi zamaskowane tak, aby zlewały się z otaczającym kamieniem. Te kamienne drzwi o szerokości 5 stóp i wysokości 3 stóp prowadzą do małej komnaty."
+                    "Postać, która przeszukuje najbardziej wysunięty na północ kraniec jaskini i udaje mu się test Mądrości ({@skill Perception}) {@dc 15} znajduje drzwi zamaskowane tak, aby zlewały się z otaczającym kamieniem. Te kamienne drzwi o szerokości 5 stóp i wysokości 10 stóp prowadzą do małej komnaty."
                   ]
                 },
                 {
@@ -14491,7 +14491,7 @@
                   "page": 170,
                   "id": "3ec",
                   "entries": [
-                    "To nieoznakowane metalowe pudełko o wymiarach 2 na 3 stopy ma prosty zatrzask utrzymujący je zamknięte. Pudełko zawiera kilkanaście {@creature Crawling Claw||pełzające dłonie}. Jeśli pokrywa zostanie otwarta, pełzające pazury szybko się wysuwają. Postać, która natychmiast spróbuje zamknąć pokrywę, może wykonać test Zręczności {@dc 15}; jeśli kontrola się powiedzie, {@dice 1d6} pełzające pazury uciekają, zanim pokrywa się zamknie; pozostali są uwięzieni w pudełku i nie mogą uciec, dopóki nie zostanie ponownie otwarte.",
+                    "To nieoznakowane metalowe pudełko o wymiarach 2 na 3 stopy ma prosty zatrzask utrzymujący je zamknięte. Pudełko zawiera kilkanaście {@creature Crawling Claw||pełzające dłonie}. Jeśli pokrywa zostanie otwarta, pełzające pazury szybko się wysuwają. Postać, która natychmiast spróbuje zamknąć pokrywę, może wykonać test Zręczności {@dc 15}; jeśli test się powiedzie, {@dice 1d6} pełzające pazury uciekają, zanim pokrywa się zamknie; pozostali są uwięzieni w pudełku i nie mogą uciec, dopóki nie zostanie ponownie otwarte.",
                     "Podczas swojej pierwszej tury w walce pełzające pazury, które uciekły ze skrzynki, biegają po jaskini, przewracając słoiki z zapasami chemicznymi i tworząc mieszaninę chemiczną, która wypełnia jaskinię trującym gazem na 1 minutę. Kiedy stwór wchodzi do wypełnionej gazem jaskini po raz pierwszy w swojej turze lub zaczyna tam swoją turę, musi wykonać rzut obronny na Kondycję {@dc 13}, wykonanie 22 ({@dice 5d8}) obrażenia od trucizny w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu. Stworzenia, które nie muszą oddychać, są niewrażliwe na gaz, podobnie jak pełzające pazury. A {@spell gust of wind} zaklęcie lub podobna magia rozprasza gaz."
                   ]
                 },
@@ -14502,12 +14502,12 @@
                   "id": "3ed",
                   "entries": [
                     "Vargas Kancia był uczniem Prismari; badał węzły żywiołów na Badlands, kiedy został porwany {@creature Murgaxor|SCC}, którego eksperymenty przekształciły Vargasa w {@creature flameskull}. Vargas znajduje się w nieuszczelnionym szklanym słoju o prostych ściankach wypełnionym przezroczystą mazią. Jeśli inne stworzenie zbliży się na odległość 5 stóp od dzbana, Vargas budzi się, wylatuje z dzbana pokryty mazią i wybucha szmaragdowymi płomieniami. Vargas jest zdezorientowany i wściekły, atakując stworzenie, które go obudziło.",
-                    "Postać może wykorzystać akcję, aby przekonać Vargasa do zaprzestania ataków, co kończy się sukcesem w teście Charyzmy ({@skill Persuasion}) {@dc 15}. Po rozmowie Vargas zdaje sobie sprawę, że jego gniew jest nieuzasadniony, przeprasza za swój wybuch i oferuje bohaterom pomoc do końca przygody. Priorytety Vargasa to zobaczyć {@creature Murgaxor|SCC} postawiony przed sądem i wznowić studia w Strixhaven."
+                    "Postać może wykorzystać akcję, aby przekonać Vargasa do zaprzestania ataków, zdając test Charyzmy ({@skill Persuasion}) {@dc 15}. Po rozmowie Vargas zdaje sobie sprawę, że jego gniew jest nieuzasadniony, przeprasza za swój wybuch i oferuje bohaterom pomoc do końca przygody. Priorytety Vargasa to zobaczyć {@creature Murgaxor|SCC} postawiony przed sądem i wznowić studia w Strixhaven."
                   ]
                 },
                 {
                   "type": "entries",
-                  "name": "Sekretne drzwi",
+                  "name": "Tajne Drzwi",
                   "page": 170,
                   "id": "3ee",
                   "entries": [
@@ -14554,7 +14554,7 @@
                 "Grzyby tutaj są wykorzystywane {@creature Murgaxor|SCC} alchemiczne mikstury i trucizny. Stworzenia na tyle głupie, by zjeść grzyby, muszą wykonać udany rzut obronny na Kondycję {@dc 12} lub zostać {@condition poisoned} na 1 godzinę.",
                 {
                   "type": "entries",
-                  "name": "Sekretne drzwi",
+                  "name": "Tajne Drzwi",
                   "page": 171,
                   "id": "3f2",
                   "entries": [
@@ -14590,7 +14590,7 @@
                     "type": "internal",
                     "path": "book/SCC/108-map-6.3-underground-cave.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 146,
@@ -15463,7 +15463,7 @@
                 "{@creature Murgaxor|SCC} wykorzystywał ten obszar do doskonalenia swoich rytuałów. Postacie, które spędziły 5 minut lub więcej na czytaniu notatników i którym udało się rozwiązać test Inteligencji ({@skill Investigation}) {@dc 14} to razem {@creature Murgaxor|SCC} przeprowadza swój wysysający życie rytuał w podziemiach Ruin Caerdoon, które znajdują się zaledwie kilka mil na północ od Twierdzy Badlands. Dowiadują się również, że rytuał zakończy się za około tydzień.",
                 {
                   "type": "entries",
-                  "name": "Sekretne drzwi",
+                  "name": "Tajne Drzwi",
                   "page": 172,
                   "id": "3fa",
                   "entries": [
@@ -15538,7 +15538,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Sekretne drzwi",
+                  "name": "Tajne Drzwi",
                   "page": 172,
                   "id": "403",
                   "entries": [
@@ -15603,7 +15603,7 @@
                 "type": "internal",
                 "path": "book/SCC/106-map-6.2-fortress-badlands.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 93,
@@ -16300,7 +16300,7 @@
                   ]
                 },
                 {
-                  "area": "3 dB",
+                  "area": "3db",
                   "points": [
                     [
                       1033,
@@ -16766,7 +16766,7 @@
                   ]
                 },
                 {
-                  "area": "3e",
+                  "area": "3ea",
                   "points": [
                     [
                       1709,
@@ -17388,11 +17388,11 @@
                 "Delikatne, białe światło emanuje z wnętrza tej jaskini. Ujście ma piętnaście stóp szerokości i dziesięć stóp wysokości, ale jaskinia zwęża się w miarę pogłębiania."
               ]
             },
-            "Znajduje się w północno-wschodniej wnęce tej jaskini {@creature Murgaxor|SCC} stara kolekcja solonych i zakonserwowanych okazów laboratoryjnych z kilkudziesięciu lat badań nad życiem i śmiercią. Jeśli jakiekolwiek stworzenie inne niż {@creature Murgaxor|SCC} wejdzie na głębokość ponad 10 stóp w głąb jaskini, na suficie wybucha pieczęć obronna, powodując zawalenie się. Postać, która wejdzie do jaskini na odległość 5 stóp, może wykryć ten znak po pomyślnym trafieniu {@dc 17} {@skill Perception} Test (Mądrość) i mogą go wyłączyć pomyślnie test Inteligencji ({@skill Arcana}) {@dc 17} lub sukces test Zręczności {@dc 17} przy użyciu narzędzi złodziei. Nieudany test na 5 lub więcej powoduje detonację pieczęci.",
-            "Jeśli pieczęć wybuchnie, każde stworzenie w jaskini musi wykonać rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego stworzenie otrzymuje 18 ({@dice 4d8}) obrażenia obuchowe i zostaje powalony {@condition prone} i {@condition restrained} przez gruz. Po udanym rzucie obronnym otrzymują o połowę mniejsze obrażenia i nie zostają powaleni {@condition prone} lub {@condition restrained}. Stworzenie może wykorzystać akcję, aby spróbować wyciągnąć siebie lub inne stworzenie, do którego może dotrzeć, z gruzów, czyniąc to z sukcesem test Siły ({@skill Athletics}) {@dc 13}. Stworzenie uwolnione od gruzów już nie istnieje {@condition restrained} przez to. Zawalenie niszczy {@creature Murgaxor|SCC} kolekcję próbek laboratoryjnych.",
+            "Znajduje się w północno-wschodniej wnęce tej jaskini {@creature Murgaxor|SCC} stara kolekcja solonych i zakonserwowanych okazów laboratoryjnych z kilkudziesięciu lat badań nad życiem i śmiercią. Jeśli jakiekolwiek stworzenie inne niż {@creature Murgaxor|SCC} wejdzie na głębokość ponad 10 stóp w głąb jaskini, na suficie wybucha pieczęć obronna, powodując zawalenie się. Postać, która wejdzie do jaskini na odległość 5 stóp, może wykryć ten znak po pomyślnym trafieniu {@dc 17} {@skill Perception} Test (Mądrość) i mogą go wyłączyć pomyślnie test Inteligencji ({@skill Arcana}) {@dc 17} lub udany test Zręczności {@dc 17} przy użyciu narzędzi złodziei. Nieudany test na 5 lub więcej powoduje detonację pieczęci.",
+            "Jeśli pieczęć wybuchnie, każde stworzenie w jaskini musi wykonać rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego stworzenie otrzymuje 18 ({@dice 4d8}) obrażenia obuchowe i zostaje {@condition prone||powalony} i {@condition restrained} przez gruz. Po udanym rzucie obronnym otrzymują o połowę mniejsze obrażenia i nie zostają {@condition prone||powaleni} lub {@condition restrained}. Stworzenie może wykorzystać akcję, aby spróbować wyciągnąć siebie lub inne stworzenie, do którego może dotrzeć, z gruzów, czyniąc to udanym testem Siły ({@skill Athletics}) {@dc 13}. Stworzenie uwolnione od gruzów już nie istnieje {@condition restrained} przez to. Zawalenie niszczy {@creature Murgaxor|SCC} kolekcję próbek laboratoryjnych.",
             {
               "type": "entries",
-              "name": "Sekretne drzwi",
+              "name": "Tajne Drzwi",
               "page": 167,
               "id": "3d6",
               "entries": [
@@ -17485,11 +17485,11 @@
             "Przechowywane tu ogniska rzucające zaklęcia nie są magiczne, ale jedno z nich to obsydianowa kula wycięta z motywem starożytnej cywilizacji trolli. Od kolekcjonera ta kula kosztowałaby 300 sz.",
             {
               "type": "entries",
-              "name": "Sekretne drzwi",
+              "name": "Tajne Drzwi",
               "page": 169,
               "id": "3e1",
               "entries": [
-                "Postać, która przeszukuje wschodnią ścianę i udaje jej się test Mądrości ({@skill Perception}) {@dc 15} znajduje drzwi zamaskowane tak, aby wtapiały się w otaczający kamień. Te kamienne drzwi o szerokości 5 stóp i wysokości 3 stóp otwierają się do mniejszego sekretnego pokoju."
+                "Postać, która przeszukuje wschodnią ścianę i udaje jej się test Mądrości ({@skill Perception}) {@dc 15} znajduje drzwi zamaskowane tak, aby wtapiały się w otaczający kamień. Te kamienne drzwi o szerokości 5 stóp i wysokości 10 stóp otwierają się do mniejszego sekretnego pokoju."
               ]
             },
             {
@@ -17536,11 +17536,11 @@
             "W tej jaskini znajdują się resztki zapasów {@creature Murgaxor|SCC} używany do zwiedzania Ruin Caerdoon, położonych zaledwie kilka mil dalej. Postać, która spędzi co najmniej 1 godzinę na przeglądaniu narzędzi, może złożyć jeden zestaw {@item mason's tools|PHB}, dwa {@item Explorer's Pack|PHB|pakiety odkrywcy}, jeden {@item dungeoneer's pack|PHB} i jeden {@item scholar's pack|PHB}.",
             {
               "type": "entries",
-              "name": "Sekretne drzwi",
+              "name": "Tajne Drzwi",
               "page": 169,
               "id": "3e8",
               "entries": [
-                "Postać, która przeszukuje najbardziej wysunięty na północ kraniec jaskini i udaje mu się test Mądrości ({@skill Perception}) {@dc 15} znajduje drzwi zamaskowane tak, aby zlewały się z otaczającym kamieniem. Te kamienne drzwi o szerokości 5 stóp i wysokości 3 stóp prowadzą do małej komnaty."
+                "Postać, która przeszukuje najbardziej wysunięty na północ kraniec jaskini i udaje mu się test Mądrości ({@skill Perception}) {@dc 15} znajduje drzwi zamaskowane tak, aby zlewały się z otaczającym kamieniem. Te kamienne drzwi o szerokości 5 stóp i wysokości 10 stóp prowadzą do małej komnaty."
               ]
             },
             {
@@ -17576,7 +17576,7 @@
               "page": 170,
               "id": "3ec",
               "entries": [
-                "To nieoznakowane metalowe pudełko o wymiarach 2 na 3 stopy ma prosty zatrzask utrzymujący je zamknięte. Pudełko zawiera kilkanaście {@creature Crawling Claw||pełzające dłonie}. Jeśli pokrywa zostanie otwarta, pełzające pazury szybko się wysuwają. Postać, która natychmiast spróbuje zamknąć pokrywę, może wykonać test Zręczności {@dc 15}; jeśli kontrola się powiedzie, {@dice 1d6} pełzające pazury uciekają, zanim pokrywa się zamknie; pozostali są uwięzieni w pudełku i nie mogą uciec, dopóki nie zostanie ponownie otwarte.",
+                "To nieoznakowane metalowe pudełko o wymiarach 2 na 3 stopy ma prosty zatrzask utrzymujący je zamknięte. Pudełko zawiera kilkanaście {@creature Crawling Claw||pełzające dłonie}. Jeśli pokrywa zostanie otwarta, pełzające pazury szybko się wysuwają. Postać, która natychmiast spróbuje zamknąć pokrywę, może wykonać test Zręczności {@dc 15}; jeśli test się powiedzie, {@dice 1d6} pełzające pazury uciekają, zanim pokrywa się zamknie; pozostali są uwięzieni w pudełku i nie mogą uciec, dopóki nie zostanie ponownie otwarte.",
                 "Podczas swojej pierwszej tury w walce pełzające pazury, które uciekły ze skrzynki, biegają po jaskini, przewracając słoiki z zapasami chemicznymi i tworząc mieszaninę chemiczną, która wypełnia jaskinię trującym gazem na 1 minutę. Kiedy stwór wchodzi do wypełnionej gazem jaskini po raz pierwszy w swojej turze lub zaczyna tam swoją turę, musi wykonać rzut obronny na Kondycję {@dc 13}, wykonanie 22 ({@dice 5d8}) obrażenia od trucizny w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu. Stworzenia, które nie muszą oddychać, są niewrażliwe na gaz, podobnie jak pełzające pazury. A {@spell gust of wind} zaklęcie lub podobna magia rozprasza gaz."
               ]
             },
@@ -17587,12 +17587,12 @@
               "id": "3ed",
               "entries": [
                 "Vargas Kancia był uczniem Prismari; badał węzły żywiołów na Badlands, kiedy został porwany {@creature Murgaxor|SCC}, którego eksperymenty przekształciły Vargasa w {@creature flameskull}. Vargas znajduje się w nieuszczelnionym szklanym słoju o prostych ściankach wypełnionym przezroczystą mazią. Jeśli inne stworzenie zbliży się na odległość 5 stóp od dzbana, Vargas budzi się, wylatuje z dzbana pokryty mazią i wybucha szmaragdowymi płomieniami. Vargas jest zdezorientowany i wściekły, atakując stworzenie, które go obudziło.",
-                "Postać może wykorzystać akcję, aby przekonać Vargasa do zaprzestania ataków, co kończy się sukcesem w teście Charyzmy ({@skill Persuasion}) {@dc 15}. Po rozmowie Vargas zdaje sobie sprawę, że jego gniew jest nieuzasadniony, przeprasza za swój wybuch i oferuje bohaterom pomoc do końca przygody. Priorytety Vargasa to zobaczyć {@creature Murgaxor|SCC} postawiony przed sądem i wznowić studia w Strixhaven."
+                "Postać może wykorzystać akcję, aby przekonać Vargasa do zaprzestania ataków, zdając test Charyzmy ({@skill Persuasion}) {@dc 15}. Po rozmowie Vargas zdaje sobie sprawę, że jego gniew jest nieuzasadniony, przeprasza za swój wybuch i oferuje bohaterom pomoc do końca przygody. Priorytety Vargasa to zobaczyć {@creature Murgaxor|SCC} postawiony przed sądem i wznowić studia w Strixhaven."
               ]
             },
             {
               "type": "entries",
-              "name": "Sekretne drzwi",
+              "name": "Tajne Drzwi",
               "page": 170,
               "id": "3ee",
               "entries": [
@@ -17639,7 +17639,7 @@
             "Grzyby tutaj są wykorzystywane {@creature Murgaxor|SCC} alchemiczne mikstury i trucizny. Stworzenia na tyle głupie, by zjeść grzyby, muszą wykonać udany rzut obronny na Kondycję {@dc 12} lub zostać {@condition poisoned} na 1 godzinę.",
             {
               "type": "entries",
-              "name": "Sekretne drzwi",
+              "name": "Tajne Drzwi",
               "page": 171,
               "id": "3f2",
               "entries": [
@@ -17719,11 +17719,11 @@
             "Delikatne, białe światło emanuje z wnętrza tej jaskini. Ujście ma piętnaście stóp szerokości i dziesięć stóp wysokości, ale jaskinia zwęża się w miarę pogłębiania."
           ]
         },
-        "Znajduje się w północno-wschodniej wnęce tej jaskini {@creature Murgaxor|SCC} stara kolekcja solonych i zakonserwowanych okazów laboratoryjnych z kilkudziesięciu lat badań nad życiem i śmiercią. Jeśli jakiekolwiek stworzenie inne niż {@creature Murgaxor|SCC} wejdzie na głębokość ponad 10 stóp w głąb jaskini, na suficie wybucha pieczęć obronna, powodując zawalenie się. Postać, która wejdzie do jaskini na odległość 5 stóp, może wykryć ten znak po pomyślnym trafieniu {@dc 17} {@skill Perception} Test (Mądrość) i mogą go wyłączyć pomyślnie test Inteligencji ({@skill Arcana}) {@dc 17} lub sukces test Zręczności {@dc 17} przy użyciu narzędzi złodziei. Nieudany test na 5 lub więcej powoduje detonację pieczęci.",
-        "Jeśli pieczęć wybuchnie, każde stworzenie w jaskini musi wykonać rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego stworzenie otrzymuje 18 ({@dice 4d8}) obrażenia obuchowe i zostaje powalony {@condition prone} i {@condition restrained} przez gruz. Po udanym rzucie obronnym otrzymują o połowę mniejsze obrażenia i nie zostają powaleni {@condition prone} lub {@condition restrained}. Stworzenie może wykorzystać akcję, aby spróbować wyciągnąć siebie lub inne stworzenie, do którego może dotrzeć, z gruzów, czyniąc to z sukcesem test Siły ({@skill Athletics}) {@dc 13}. Stworzenie uwolnione od gruzów już nie istnieje {@condition restrained} przez to. Zawalenie niszczy {@creature Murgaxor|SCC} kolekcję próbek laboratoryjnych.",
+        "Znajduje się w północno-wschodniej wnęce tej jaskini {@creature Murgaxor|SCC} stara kolekcja solonych i zakonserwowanych okazów laboratoryjnych z kilkudziesięciu lat badań nad życiem i śmiercią. Jeśli jakiekolwiek stworzenie inne niż {@creature Murgaxor|SCC} wejdzie na głębokość ponad 10 stóp w głąb jaskini, na suficie wybucha pieczęć obronna, powodując zawalenie się. Postać, która wejdzie do jaskini na odległość 5 stóp, może wykryć ten znak po pomyślnym trafieniu {@dc 17} {@skill Perception} Test (Mądrość) i mogą go wyłączyć pomyślnie test Inteligencji ({@skill Arcana}) {@dc 17} lub udany test Zręczności {@dc 17} przy użyciu narzędzi złodziei. Nieudany test na 5 lub więcej powoduje detonację pieczęci.",
+        "Jeśli pieczęć wybuchnie, każde stworzenie w jaskini musi wykonać rzut obronny na Zręczność {@dc 15}. W przypadku nieudanego rzutu obronnego stworzenie otrzymuje 18 ({@dice 4d8}) obrażenia obuchowe i zostaje {@condition prone||powalony} i {@condition restrained} przez gruz. Po udanym rzucie obronnym otrzymują o połowę mniejsze obrażenia i nie zostają {@condition prone||powaleni} lub {@condition restrained}. Stworzenie może wykorzystać akcję, aby spróbować wyciągnąć siebie lub inne stworzenie, do którego może dotrzeć, z gruzów, czyniąc to udanym testem Siły ({@skill Athletics}) {@dc 13}. Stworzenie uwolnione od gruzów już nie istnieje {@condition restrained} przez to. Zawalenie niszczy {@creature Murgaxor|SCC} kolekcję próbek laboratoryjnych.",
         {
           "type": "entries",
-          "name": "Sekretne drzwi",
+          "name": "Tajne Drzwi",
           "page": 167,
           "id": "3d6",
           "entries": [
@@ -17750,7 +17750,7 @@
     },
     "0:3d6": {
       "type": "entries",
-      "name": "Sekretne drzwi",
+      "name": "Tajne Drzwi",
       "page": 167,
       "id": "3d6",
       "entries": [
@@ -17848,11 +17848,11 @@
         "Przechowywane tu ogniska rzucające zaklęcia nie są magiczne, ale jedno z nich to obsydianowa kula wycięta z motywem starożytnej cywilizacji trolli. Od kolekcjonera ta kula kosztowałaby 300 sz.",
         {
           "type": "entries",
-          "name": "Sekretne drzwi",
+          "name": "Tajne Drzwi",
           "page": 169,
           "id": "3e1",
           "entries": [
-            "Postać, która przeszukuje wschodnią ścianę i udaje jej się test Mądrości ({@skill Perception}) {@dc 15} znajduje drzwi zamaskowane tak, aby wtapiały się w otaczający kamień. Te kamienne drzwi o szerokości 5 stóp i wysokości 3 stóp otwierają się do mniejszego sekretnego pokoju."
+            "Postać, która przeszukuje wschodnią ścianę i udaje jej się test Mądrości ({@skill Perception}) {@dc 15} znajduje drzwi zamaskowane tak, aby wtapiały się w otaczający kamień. Te kamienne drzwi o szerokości 5 stóp i wysokości 10 stóp otwierają się do mniejszego sekretnego pokoju."
           ]
         },
         {
@@ -17868,11 +17868,11 @@
     },
     "0:3e1": {
       "type": "entries",
-      "name": "Sekretne drzwi",
+      "name": "Tajne Drzwi",
       "page": 169,
       "id": "3e1",
       "entries": [
-        "Postać, która przeszukuje wschodnią ścianę i udaje jej się test Mądrości ({@skill Perception}) {@dc 15} znajduje drzwi zamaskowane tak, aby wtapiały się w otaczający kamień. Te kamienne drzwi o szerokości 5 stóp i wysokości 3 stóp otwierają się do mniejszego sekretnego pokoju."
+        "Postać, która przeszukuje wschodnią ścianę i udaje jej się test Mądrości ({@skill Perception}) {@dc 15} znajduje drzwi zamaskowane tak, aby wtapiały się w otaczający kamień. Te kamienne drzwi o szerokości 5 stóp i wysokości 10 stóp otwierają się do mniejszego sekretnego pokoju."
       ]
     },
     "0:3e2": {
@@ -17917,11 +17917,11 @@
         "W tej jaskini znajdują się resztki zapasów {@creature Murgaxor|SCC} używany do zwiedzania Ruin Caerdoon, położonych zaledwie kilka mil dalej. Postać, która spędzi co najmniej 1 godzinę na przeglądaniu narzędzi, może złożyć jeden zestaw {@item mason's tools|PHB}, dwa {@item Explorer's Pack|PHB|pakiety odkrywcy}, jeden {@item dungeoneer's pack|PHB} i jeden {@item scholar's pack|PHB}.",
         {
           "type": "entries",
-          "name": "Sekretne drzwi",
+          "name": "Tajne Drzwi",
           "page": 169,
           "id": "3e8",
           "entries": [
-            "Postać, która przeszukuje najbardziej wysunięty na północ kraniec jaskini i udaje mu się test Mądrości ({@skill Perception}) {@dc 15} znajduje drzwi zamaskowane tak, aby zlewały się z otaczającym kamieniem. Te kamienne drzwi o szerokości 5 stóp i wysokości 3 stóp prowadzą do małej komnaty."
+            "Postać, która przeszukuje najbardziej wysunięty na północ kraniec jaskini i udaje mu się test Mądrości ({@skill Perception}) {@dc 15} znajduje drzwi zamaskowane tak, aby zlewały się z otaczającym kamieniem. Te kamienne drzwi o szerokości 5 stóp i wysokości 10 stóp prowadzą do małej komnaty."
           ]
         },
         {
@@ -17937,11 +17937,11 @@
     },
     "0:3e8": {
       "type": "entries",
-      "name": "Sekretne drzwi",
+      "name": "Tajne Drzwi",
       "page": 169,
       "id": "3e8",
       "entries": [
-        "Postać, która przeszukuje najbardziej wysunięty na północ kraniec jaskini i udaje mu się test Mądrości ({@skill Perception}) {@dc 15} znajduje drzwi zamaskowane tak, aby zlewały się z otaczającym kamieniem. Te kamienne drzwi o szerokości 5 stóp i wysokości 3 stóp prowadzą do małej komnaty."
+        "Postać, która przeszukuje najbardziej wysunięty na północ kraniec jaskini i udaje mu się test Mądrości ({@skill Perception}) {@dc 15} znajduje drzwi zamaskowane tak, aby zlewały się z otaczającym kamieniem. Te kamienne drzwi o szerokości 5 stóp i wysokości 10 stóp prowadzą do małej komnaty."
       ]
     },
     "0:3e9": {
@@ -17975,7 +17975,7 @@
           "page": 170,
           "id": "3ec",
           "entries": [
-            "To nieoznakowane metalowe pudełko o wymiarach 2 na 3 stopy ma prosty zatrzask utrzymujący je zamknięte. Pudełko zawiera kilkanaście {@creature Crawling Claw||pełzające dłonie}. Jeśli pokrywa zostanie otwarta, pełzające pazury szybko się wysuwają. Postać, która natychmiast spróbuje zamknąć pokrywę, może wykonać test Zręczności {@dc 15}; jeśli kontrola się powiedzie, {@dice 1d6} pełzające pazury uciekają, zanim pokrywa się zamknie; pozostali są uwięzieni w pudełku i nie mogą uciec, dopóki nie zostanie ponownie otwarte.",
+            "To nieoznakowane metalowe pudełko o wymiarach 2 na 3 stopy ma prosty zatrzask utrzymujący je zamknięte. Pudełko zawiera kilkanaście {@creature Crawling Claw||pełzające dłonie}. Jeśli pokrywa zostanie otwarta, pełzające pazury szybko się wysuwają. Postać, która natychmiast spróbuje zamknąć pokrywę, może wykonać test Zręczności {@dc 15}; jeśli test się powiedzie, {@dice 1d6} pełzające pazury uciekają, zanim pokrywa się zamknie; pozostali są uwięzieni w pudełku i nie mogą uciec, dopóki nie zostanie ponownie otwarte.",
             "Podczas swojej pierwszej tury w walce pełzające pazury, które uciekły ze skrzynki, biegają po jaskini, przewracając słoiki z zapasami chemicznymi i tworząc mieszaninę chemiczną, która wypełnia jaskinię trującym gazem na 1 minutę. Kiedy stwór wchodzi do wypełnionej gazem jaskini po raz pierwszy w swojej turze lub zaczyna tam swoją turę, musi wykonać rzut obronny na Kondycję {@dc 13}, wykonanie 22 ({@dice 5d8}) obrażenia od trucizny w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu. Stworzenia, które nie muszą oddychać, są niewrażliwe na gaz, podobnie jak pełzające pazury. A {@spell gust of wind} zaklęcie lub podobna magia rozprasza gaz."
           ]
         },
@@ -17986,12 +17986,12 @@
           "id": "3ed",
           "entries": [
             "Vargas Kancia był uczniem Prismari; badał węzły żywiołów na Badlands, kiedy został porwany {@creature Murgaxor|SCC}, którego eksperymenty przekształciły Vargasa w {@creature flameskull}. Vargas znajduje się w nieuszczelnionym szklanym słoju o prostych ściankach wypełnionym przezroczystą mazią. Jeśli inne stworzenie zbliży się na odległość 5 stóp od dzbana, Vargas budzi się, wylatuje z dzbana pokryty mazią i wybucha szmaragdowymi płomieniami. Vargas jest zdezorientowany i wściekły, atakując stworzenie, które go obudziło.",
-            "Postać może wykorzystać akcję, aby przekonać Vargasa do zaprzestania ataków, co kończy się sukcesem w teście Charyzmy ({@skill Persuasion}) {@dc 15}. Po rozmowie Vargas zdaje sobie sprawę, że jego gniew jest nieuzasadniony, przeprasza za swój wybuch i oferuje bohaterom pomoc do końca przygody. Priorytety Vargasa to zobaczyć {@creature Murgaxor|SCC} postawiony przed sądem i wznowić studia w Strixhaven."
+            "Postać może wykorzystać akcję, aby przekonać Vargasa do zaprzestania ataków, zdając test Charyzmy ({@skill Persuasion}) {@dc 15}. Po rozmowie Vargas zdaje sobie sprawę, że jego gniew jest nieuzasadniony, przeprasza za swój wybuch i oferuje bohaterom pomoc do końca przygody. Priorytety Vargasa to zobaczyć {@creature Murgaxor|SCC} postawiony przed sądem i wznowić studia w Strixhaven."
           ]
         },
         {
           "type": "entries",
-          "name": "Sekretne drzwi",
+          "name": "Tajne Drzwi",
           "page": 170,
           "id": "3ee",
           "entries": [
@@ -18026,7 +18026,7 @@
       "page": 170,
       "id": "3ec",
       "entries": [
-        "To nieoznakowane metalowe pudełko o wymiarach 2 na 3 stopy ma prosty zatrzask utrzymujący je zamknięte. Pudełko zawiera kilkanaście {@creature Crawling Claw||pełzające dłonie}. Jeśli pokrywa zostanie otwarta, pełzające pazury szybko się wysuwają. Postać, która natychmiast spróbuje zamknąć pokrywę, może wykonać test Zręczności {@dc 15}; jeśli kontrola się powiedzie, {@dice 1d6} pełzające pazury uciekają, zanim pokrywa się zamknie; pozostali są uwięzieni w pudełku i nie mogą uciec, dopóki nie zostanie ponownie otwarte.",
+        "To nieoznakowane metalowe pudełko o wymiarach 2 na 3 stopy ma prosty zatrzask utrzymujący je zamknięte. Pudełko zawiera kilkanaście {@creature Crawling Claw||pełzające dłonie}. Jeśli pokrywa zostanie otwarta, pełzające pazury szybko się wysuwają. Postać, która natychmiast spróbuje zamknąć pokrywę, może wykonać test Zręczności {@dc 15}; jeśli test się powiedzie, {@dice 1d6} pełzające pazury uciekają, zanim pokrywa się zamknie; pozostali są uwięzieni w pudełku i nie mogą uciec, dopóki nie zostanie ponownie otwarte.",
         "Podczas swojej pierwszej tury w walce pełzające pazury, które uciekły ze skrzynki, biegają po jaskini, przewracając słoiki z zapasami chemicznymi i tworząc mieszaninę chemiczną, która wypełnia jaskinię trującym gazem na 1 minutę. Kiedy stwór wchodzi do wypełnionej gazem jaskini po raz pierwszy w swojej turze lub zaczyna tam swoją turę, musi wykonać rzut obronny na Kondycję {@dc 13}, wykonanie 22 ({@dice 5d8}) obrażenia od trucizny w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu. Stworzenia, które nie muszą oddychać, są niewrażliwe na gaz, podobnie jak pełzające pazury. A {@spell gust of wind} zaklęcie lub podobna magia rozprasza gaz."
       ]
     },
@@ -18037,12 +18037,12 @@
       "id": "3ed",
       "entries": [
         "Vargas Kancia był uczniem Prismari; badał węzły żywiołów na Badlands, kiedy został porwany {@creature Murgaxor|SCC}, którego eksperymenty przekształciły Vargasa w {@creature flameskull}. Vargas znajduje się w nieuszczelnionym szklanym słoju o prostych ściankach wypełnionym przezroczystą mazią. Jeśli inne stworzenie zbliży się na odległość 5 stóp od dzbana, Vargas budzi się, wylatuje z dzbana pokryty mazią i wybucha szmaragdowymi płomieniami. Vargas jest zdezorientowany i wściekły, atakując stworzenie, które go obudziło.",
-        "Postać może wykorzystać akcję, aby przekonać Vargasa do zaprzestania ataków, co kończy się sukcesem w teście Charyzmy ({@skill Persuasion}) {@dc 15}. Po rozmowie Vargas zdaje sobie sprawę, że jego gniew jest nieuzasadniony, przeprasza za swój wybuch i oferuje bohaterom pomoc do końca przygody. Priorytety Vargasa to zobaczyć {@creature Murgaxor|SCC} postawiony przed sądem i wznowić studia w Strixhaven."
+        "Postać może wykorzystać akcję, aby przekonać Vargasa do zaprzestania ataków, zdając test Charyzmy ({@skill Persuasion}) {@dc 15}. Po rozmowie Vargas zdaje sobie sprawę, że jego gniew jest nieuzasadniony, przeprasza za swój wybuch i oferuje bohaterom pomoc do końca przygody. Priorytety Vargasa to zobaczyć {@creature Murgaxor|SCC} postawiony przed sądem i wznowić studia w Strixhaven."
       ]
     },
     "0:3ee": {
       "type": "entries",
-      "name": "Sekretne drzwi",
+      "name": "Tajne Drzwi",
       "page": 170,
       "id": "3ee",
       "entries": [
@@ -18087,7 +18087,7 @@
         "Grzyby tutaj są wykorzystywane {@creature Murgaxor|SCC} alchemiczne mikstury i trucizny. Stworzenia na tyle głupie, by zjeść grzyby, muszą wykonać udany rzut obronny na Kondycję {@dc 12} lub zostać {@condition poisoned} na 1 godzinę.",
         {
           "type": "entries",
-          "name": "Sekretne drzwi",
+          "name": "Tajne Drzwi",
           "page": 171,
           "id": "3f2",
           "entries": [
@@ -18098,7 +18098,7 @@
     },
     "0:3f2": {
       "type": "entries",
-      "name": "Sekretne drzwi",
+      "name": "Tajne Drzwi",
       "page": 171,
       "id": "3f2",
       "entries": [
@@ -18130,7 +18130,7 @@
                 "type": "internal",
                 "path": "book/SCC/108-map-6.3-underground-cave.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 146,
@@ -19003,7 +19003,7 @@
             "{@creature Murgaxor|SCC} wykorzystywał ten obszar do doskonalenia swoich rytuałów. Postacie, które spędziły 5 minut lub więcej na czytaniu notatników i którym udało się rozwiązać test Inteligencji ({@skill Investigation}) {@dc 14} to razem {@creature Murgaxor|SCC} przeprowadza swój wysysający życie rytuał w podziemiach Ruin Caerdoon, które znajdują się zaledwie kilka mil na północ od Twierdzy Badlands. Dowiadują się również, że rytuał zakończy się za około tydzień.",
             {
               "type": "entries",
-              "name": "Sekretne drzwi",
+              "name": "Tajne Drzwi",
               "page": 172,
               "id": "3fa",
               "entries": [
@@ -19078,7 +19078,7 @@
             },
             {
               "type": "entries",
-              "name": "Sekretne drzwi",
+              "name": "Tajne Drzwi",
               "page": 172,
               "id": "403",
               "entries": [
@@ -19148,7 +19148,7 @@
         "{@creature Murgaxor|SCC} wykorzystywał ten obszar do doskonalenia swoich rytuałów. Postacie, które spędziły 5 minut lub więcej na czytaniu notatników i którym udało się rozwiązać test Inteligencji ({@skill Investigation}) {@dc 14} to razem {@creature Murgaxor|SCC} przeprowadza swój wysysający życie rytuał w podziemiach Ruin Caerdoon, które znajdują się zaledwie kilka mil na północ od Twierdzy Badlands. Dowiadują się również, że rytuał zakończy się za około tydzień.",
         {
           "type": "entries",
-          "name": "Sekretne drzwi",
+          "name": "Tajne Drzwi",
           "page": 172,
           "id": "3fa",
           "entries": [
@@ -19159,7 +19159,7 @@
     },
     "0:3fa": {
       "type": "entries",
-      "name": "Sekretne drzwi",
+      "name": "Tajne Drzwi",
       "page": 172,
       "id": "3fa",
       "entries": [
@@ -19232,7 +19232,7 @@
         },
         {
           "type": "entries",
-          "name": "Sekretne drzwi",
+          "name": "Tajne Drzwi",
           "page": 172,
           "id": "403",
           "entries": [
@@ -19295,7 +19295,7 @@
     },
     "0:403": {
       "type": "entries",
-      "name": "Sekretne drzwi",
+      "name": "Tajne Drzwi",
       "page": 172,
       "id": "403",
       "entries": [
@@ -19500,7 +19500,7 @@
                     "type": "internal",
                     "path": "book/SCC/110-map-6.4-ruins-of-caerdoon.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 94,
@@ -20301,7 +20301,7 @@
                   "type": "insetReadaloud",
                   "id": "410",
                   "entries": [
-                    "Setki głosów wyją z wściekłości i frustracji z fosy lepkiego śluzu otaczającej rozpadające się ruiny. Na południowym krańcu twierdzy zniszczony most wisi nad mułem, a w jego środku wyryta jest szeroka na trzy metry dziura."
+                    "Setki głosów wyją z wściekłości i frustracji z fosy lepkiego śluzu otaczającej rozpadające się ruiny. Na południowym krańcu twierdzy zniszczony most wisi nad mułem, a w jego środku wyryta jest szeroka na dziesięć stóp dziura."
                   ]
                 },
                 "Setki żołnierzy zginęło wieki temu podczas szturmów na mury Caerdoon, a ich kości pokryte mchem spoczywają na dnie fosy fortecy.",
@@ -20322,7 +20322,7 @@
                     },
                     "Każde stworzenie znajdujące się w fosie lub nad fosą, gdy pojawi się kopuła, musi wykonać rzut obronny na Zręczność {@dc 13}, biorąc 22 ({@dice 5d8}) obrażenia nekrotyczne w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu. Stworzenie wybiera, czy znajduje się wewnątrz, czy na zewnątrz kopuły. Kopuła zajmuje 22 ({@dice 5d8}) obrażenia nekrotyczne u każdego stworzenia, które go dotknie. Stworzenie otrzymuje te obrażenia tylko raz na turę.",
                     "Nic nie może fizycznie przejść przez kopułę, jeśli nie zostaną spełnione pewne warunki, jak wyjaśniono poniżej. Kopuła nie blokuje jednak eterycznych stworzeń ani nie uniemożliwia użycia zaklęć takich jak {@spell dimension door} lub {@spell teleport}.",
-                    "Kopuła jest odporna na większość uszkodzeń. Jednakże postać, która zbada kopułę i odniesie sukces, w teście Inteligencji ({@skill Arcana}) {@dc 15}, czy można zrobić tymczasową dziurę w kopule, zadając jej obrażenia promieniste, i czy wykwalifikowany arkanista może manipulować magiczną harmonią kopuły, aby uczynić ją podatną również na inne rodzaje obrażeń (jak opisano poniżej).",
+                    "Kopuła jest odporna na większość obrażeń. Jednakże postać, która zbada kopułę i odniesie sukces, w teście Inteligencji ({@skill Arcana}) {@dc 15}, czy można zrobić tymczasową dziurę w kopule, zadając jej obrażenia promieniste, i czy wykwalifikowany arkanista może manipulować magiczną harmonią kopuły, aby uczynić ją podatną również na inne rodzaje obrażeń (jak opisano poniżej).",
                     "Zadając kopule co najmniej 25 obrażeń promienistych za pomocą ataku lub zaklęcia, tworzy się w niej dziura o średnicy 10 stóp. Pojawiająca się w miejscu, w którym atak lub zaklęcie po raz pierwszy zetknęło się z kopułą, dziura ta pozostaje otwarta przez 1 minutę.",
                     "Postać może próbować manipulować tajemnymi harmoniami kopuły, wykonując akcję, aby wykonać: test Inteligencji ({@skill Arcana}) {@dc 15}. Jeśli test się powiedzie, postać może zmienić wymagany typ obrażeń promienistych na inny, wybrany z poniższej listy: kwas, obuchowe, zimno, ogień, moc, piorun, kłute, sieczne lub gromu. Zmiana wymaganego rodzaju obrażeń trwa do końca następnej tury postaci."
                   ]
@@ -20350,7 +20350,7 @@
                   "id": "415",
                   "entries": [
                     "Postać, która przeszukuje obszar i zdaje test Mądrości ({@skill Perception}) {@dc 15} znaleziono we wraku amunicję katapultową mniej więcej wielkości i wagi kuli armatniej. Sukces w teście Inteligencji ({@skill Arcana}) {@dc 13} okazuje się, że amunicja jest wystarczająco potężna, aby uszkodzić Tarczę Poległych na obszarze N2, pod warunkiem, że magiczne harmonie kopuły zostaną zmienione w taki sposób, że kopuła stanie się podatna na obrażenia od ognia.",
-                    "Amunicja może zostać rzucona na odległość do 30 stóp i eksploduje przy uderzeniu. Każda istota znajdująca się w sferze o promieniu 5 stóp, której środkiem jest punkt uderzenia, musi wykonać rzut obronny na Zręczność {@dc 14}, biorąc 35 ({@dice 10d6}) obrażenia od ognia w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu. Dodatkowo każdy obiekt w tym obszarze, który nie jest noszony lub noszony, zajmuje 35 ({@dice 10d6}) obrażenia od ognia.",
+                    "Amunicja może zostać rzucona na odległość do 30 stóp i eksploduje przy uderzeniu. Każda istota znajdująca się w sferze o promieniu 15 stóp, której środkiem jest punkt uderzenia, musi wykonać rzut obronny na Zręczność {@dc 14}, biorąc 35 ({@dice 10d6}) obrażenia od ognia w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu. Dodatkowo każdy obiekt w tym obszarze, który nie jest noszony lub noszony, zajmuje 35 ({@dice 10d6}) obrażenia od ognia.",
                     {
                       "type": "image",
                       "href": {
@@ -20483,8 +20483,8 @@
                   "page": 177,
                   "id": "422",
                   "entries": [
-                    "W każdym 5-stopowym kwadracie oznaczonym X na {@adventure map 6.4|SCC-ARiR|0|Mapa 6.4: Ruiny Caerdoon} znajduje się {@spell glyph of warding} umieszczony przez {@creature Murgaxor|SCC}. Znalezienie każdego glifu wymaga pomyślnego testu Inteligencji ({@skill Investigation}) {@dc 16}. Jeśli upiory w obszarze N5 ostrzegły postacie o glifach, kontrole mające na celu ich odnalezienie przynoszą korzyść.",
-                    "Po znalezieniu glifu sukces w teście Inteligencji ({@skill Arcana}) {@dc 16} zaznaczenie wyłącza to. W przeciwnym razie glif aktywuje się, gdy istota wejdzie po raz pierwszy na kwadrat o powierzchni 5 stóp, aktywując {@spell hypnotic pattern} zaklęcie (zapisz {@dc 16}) wyśrodkowany na glifie."
+                    "W każdym 5-stopowym kwadracie oznaczonym X na {@adventure map 6.4|SCC-ARiR|0|Mapa 6.4: Ruiny Caerdoon} znajduje się {@spell glyph of warding} umieszczony przez {@creature Murgaxor|SCC}. Znalezienie każdego glifu wymaga pomyślnego testu Inteligencji ({@skill Investigation}) {@dc 16}. Jeśli upiory w obszarze N5 ostrzegły postacie o glifach, testy mające na celu ich odnalezienie przynoszą korzyść.",
+                    "Po znalezieniu glifu sukces w teście Inteligencji ({@skill Arcana}) {@dc 16} zaznaczenie wyłącza to. W przeciwnym razie glif aktywuje się, gdy istota wejdzie po raz pierwszy na kwadrat o powierzchni 5 stóp, aktywując {@spell hypnotic pattern} zaklęcie (rzut obronny {@dc 16}) wyśrodkowany na glifie."
                   ]
                 },
                 {
@@ -20502,7 +20502,7 @@
                       ]
                     },
                     "Postać, która zbada kulę i pomyślnie przejdzie test Inteligencji ({@skill Arcana}) {@dc 15}, upewnia się, że zasila ona kopułę wokół ruin (patrz {@adventure area N2|SCC-ARiR|0|N2. Fosa Płaczu}) i że jej chaotyczna konstrukcja sprawia, że jest podatna na wyrwanie wnętrzności lub destabilizację magii.",
-                    "Locus to średni obiekt z KP 15; 50 punktów wytrzymałości; próg obrażeń wynoszący 15; odporność na obrażenia nekrotyczne, trucizny i psychiczne; oraz odporność na obrażenia obuchowe, kłute i sieczne od ataków niemagicznych. Locusa nie można przenieść, ale można go uszkodzić w następujący sposób:",
+                    "Locus to średni obiekt z KP 15; 50 punktów wytrzymałości; próg obrażeń wynoszący 15; niewrażliwość na obrażenia nekrotyczne, trucizny i psychiczne; oraz odporność na obrażenia obuchowe, kłute i sieczne od ataków niemagicznych. Locusa nie można przenieść, ale można go uszkodzić w następujący sposób:",
                     {
                       "type": "list",
                       "style": "list-hang-notitle",
@@ -20627,7 +20627,7 @@
                 "type": "internal",
                 "path": "book/SCC/110-map-6.4-ruins-of-caerdoon.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 94,
@@ -21428,7 +21428,7 @@
               "type": "insetReadaloud",
               "id": "410",
               "entries": [
-                "Setki głosów wyją z wściekłości i frustracji z fosy lepkiego śluzu otaczającej rozpadające się ruiny. Na południowym krańcu twierdzy zniszczony most wisi nad mułem, a w jego środku wyryta jest szeroka na trzy metry dziura."
+                "Setki głosów wyją z wściekłości i frustracji z fosy lepkiego śluzu otaczającej rozpadające się ruiny. Na południowym krańcu twierdzy zniszczony most wisi nad mułem, a w jego środku wyryta jest szeroka na dziesięć stóp dziura."
               ]
             },
             "Setki żołnierzy zginęło wieki temu podczas szturmów na mury Caerdoon, a ich kości pokryte mchem spoczywają na dnie fosy fortecy.",
@@ -21449,7 +21449,7 @@
                 },
                 "Każde stworzenie znajdujące się w fosie lub nad fosą, gdy pojawi się kopuła, musi wykonać rzut obronny na Zręczność {@dc 13}, biorąc 22 ({@dice 5d8}) obrażenia nekrotyczne w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu. Stworzenie wybiera, czy znajduje się wewnątrz, czy na zewnątrz kopuły. Kopuła zajmuje 22 ({@dice 5d8}) obrażenia nekrotyczne u każdego stworzenia, które go dotknie. Stworzenie otrzymuje te obrażenia tylko raz na turę.",
                 "Nic nie może fizycznie przejść przez kopułę, jeśli nie zostaną spełnione pewne warunki, jak wyjaśniono poniżej. Kopuła nie blokuje jednak eterycznych stworzeń ani nie uniemożliwia użycia zaklęć takich jak {@spell dimension door} lub {@spell teleport}.",
-                "Kopuła jest odporna na większość uszkodzeń. Jednakże postać, która zbada kopułę i odniesie sukces, w teście Inteligencji ({@skill Arcana}) {@dc 15}, czy można zrobić tymczasową dziurę w kopule, zadając jej obrażenia promieniste, i czy wykwalifikowany arkanista może manipulować magiczną harmonią kopuły, aby uczynić ją podatną również na inne rodzaje obrażeń (jak opisano poniżej).",
+                "Kopuła jest odporna na większość obrażeń. Jednakże postać, która zbada kopułę i odniesie sukces, w teście Inteligencji ({@skill Arcana}) {@dc 15}, czy można zrobić tymczasową dziurę w kopule, zadając jej obrażenia promieniste, i czy wykwalifikowany arkanista może manipulować magiczną harmonią kopuły, aby uczynić ją podatną również na inne rodzaje obrażeń (jak opisano poniżej).",
                 "Zadając kopule co najmniej 25 obrażeń promienistych za pomocą ataku lub zaklęcia, tworzy się w niej dziura o średnicy 10 stóp. Pojawiająca się w miejscu, w którym atak lub zaklęcie po raz pierwszy zetknęło się z kopułą, dziura ta pozostaje otwarta przez 1 minutę.",
                 "Postać może próbować manipulować tajemnymi harmoniami kopuły, wykonując akcję, aby wykonać: test Inteligencji ({@skill Arcana}) {@dc 15}. Jeśli test się powiedzie, postać może zmienić wymagany typ obrażeń promienistych na inny, wybrany z poniższej listy: kwas, obuchowe, zimno, ogień, moc, piorun, kłute, sieczne lub gromu. Zmiana wymaganego rodzaju obrażeń trwa do końca następnej tury postaci."
               ]
@@ -21477,7 +21477,7 @@
               "id": "415",
               "entries": [
                 "Postać, która przeszukuje obszar i zdaje test Mądrości ({@skill Perception}) {@dc 15} znaleziono we wraku amunicję katapultową mniej więcej wielkości i wagi kuli armatniej. Sukces w teście Inteligencji ({@skill Arcana}) {@dc 13} okazuje się, że amunicja jest wystarczająco potężna, aby uszkodzić Tarczę Poległych na obszarze N2, pod warunkiem, że magiczne harmonie kopuły zostaną zmienione w taki sposób, że kopuła stanie się podatna na obrażenia od ognia.",
-                "Amunicja może zostać rzucona na odległość do 30 stóp i eksploduje przy uderzeniu. Każda istota znajdująca się w sferze o promieniu 5 stóp, której środkiem jest punkt uderzenia, musi wykonać rzut obronny na Zręczność {@dc 14}, biorąc 35 ({@dice 10d6}) obrażenia od ognia w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu. Dodatkowo każdy obiekt w tym obszarze, który nie jest noszony lub noszony, zajmuje 35 ({@dice 10d6}) obrażenia od ognia.",
+                "Amunicja może zostać rzucona na odległość do 30 stóp i eksploduje przy uderzeniu. Każda istota znajdująca się w sferze o promieniu 15 stóp, której środkiem jest punkt uderzenia, musi wykonać rzut obronny na Zręczność {@dc 14}, biorąc 35 ({@dice 10d6}) obrażenia od ognia w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu. Dodatkowo każdy obiekt w tym obszarze, który nie jest noszony lub noszony, zajmuje 35 ({@dice 10d6}) obrażenia od ognia.",
                 {
                   "type": "image",
                   "href": {
@@ -21610,8 +21610,8 @@
               "page": 177,
               "id": "422",
               "entries": [
-                "W każdym 5-stopowym kwadracie oznaczonym X na {@adventure map 6.4|SCC-ARiR|0|Mapa 6.4: Ruiny Caerdoon} znajduje się {@spell glyph of warding} umieszczony przez {@creature Murgaxor|SCC}. Znalezienie każdego glifu wymaga pomyślnego testu Inteligencji ({@skill Investigation}) {@dc 16}. Jeśli upiory w obszarze N5 ostrzegły postacie o glifach, kontrole mające na celu ich odnalezienie przynoszą korzyść.",
-                "Po znalezieniu glifu sukces w teście Inteligencji ({@skill Arcana}) {@dc 16} zaznaczenie wyłącza to. W przeciwnym razie glif aktywuje się, gdy istota wejdzie po raz pierwszy na kwadrat o powierzchni 5 stóp, aktywując {@spell hypnotic pattern} zaklęcie (zapisz {@dc 16}) wyśrodkowany na glifie."
+                "W każdym 5-stopowym kwadracie oznaczonym X na {@adventure map 6.4|SCC-ARiR|0|Mapa 6.4: Ruiny Caerdoon} znajduje się {@spell glyph of warding} umieszczony przez {@creature Murgaxor|SCC}. Znalezienie każdego glifu wymaga pomyślnego testu Inteligencji ({@skill Investigation}) {@dc 16}. Jeśli upiory w obszarze N5 ostrzegły postacie o glifach, testy mające na celu ich odnalezienie przynoszą korzyść.",
+                "Po znalezieniu glifu sukces w teście Inteligencji ({@skill Arcana}) {@dc 16} zaznaczenie wyłącza to. W przeciwnym razie glif aktywuje się, gdy istota wejdzie po raz pierwszy na kwadrat o powierzchni 5 stóp, aktywując {@spell hypnotic pattern} zaklęcie (rzut obronny {@dc 16}) wyśrodkowany na glifie."
               ]
             },
             {
@@ -21629,7 +21629,7 @@
                   ]
                 },
                 "Postać, która zbada kulę i pomyślnie przejdzie test Inteligencji ({@skill Arcana}) {@dc 15}, upewnia się, że zasila ona kopułę wokół ruin (patrz {@adventure area N2|SCC-ARiR|0|N2. Fosa Płaczu}) i że jej chaotyczna konstrukcja sprawia, że jest podatna na wyrwanie wnętrzności lub destabilizację magii.",
-                "Locus to średni obiekt z KP 15; 50 punktów wytrzymałości; próg obrażeń wynoszący 15; odporność na obrażenia nekrotyczne, trucizny i psychiczne; oraz odporność na obrażenia obuchowe, kłute i sieczne od ataków niemagicznych. Locusa nie można przenieść, ale można go uszkodzić w następujący sposób:",
+                "Locus to średni obiekt z KP 15; 50 punktów wytrzymałości; próg obrażeń wynoszący 15; niewrażliwość na obrażenia nekrotyczne, trucizny i psychiczne; oraz odporność na obrażenia obuchowe, kłute i sieczne od ataków niemagicznych. Locusa nie można przenieść, ale można go uszkodzić w następujący sposób:",
                 {
                   "type": "list",
                   "style": "list-hang-notitle",
@@ -21673,7 +21673,7 @@
           "type": "insetReadaloud",
           "id": "410",
           "entries": [
-            "Setki głosów wyją z wściekłości i frustracji z fosy lepkiego śluzu otaczającej rozpadające się ruiny. Na południowym krańcu twierdzy zniszczony most wisi nad mułem, a w jego środku wyryta jest szeroka na trzy metry dziura."
+            "Setki głosów wyją z wściekłości i frustracji z fosy lepkiego śluzu otaczającej rozpadające się ruiny. Na południowym krańcu twierdzy zniszczony most wisi nad mułem, a w jego środku wyryta jest szeroka na dziesięć stóp dziura."
           ]
         },
         "Setki żołnierzy zginęło wieki temu podczas szturmów na mury Caerdoon, a ich kości pokryte mchem spoczywają na dnie fosy fortecy.",
@@ -21694,7 +21694,7 @@
             },
             "Każde stworzenie znajdujące się w fosie lub nad fosą, gdy pojawi się kopuła, musi wykonać rzut obronny na Zręczność {@dc 13}, biorąc 22 ({@dice 5d8}) obrażenia nekrotyczne w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu. Stworzenie wybiera, czy znajduje się wewnątrz, czy na zewnątrz kopuły. Kopuła zajmuje 22 ({@dice 5d8}) obrażenia nekrotyczne u każdego stworzenia, które go dotknie. Stworzenie otrzymuje te obrażenia tylko raz na turę.",
             "Nic nie może fizycznie przejść przez kopułę, jeśli nie zostaną spełnione pewne warunki, jak wyjaśniono poniżej. Kopuła nie blokuje jednak eterycznych stworzeń ani nie uniemożliwia użycia zaklęć takich jak {@spell dimension door} lub {@spell teleport}.",
-            "Kopuła jest odporna na większość uszkodzeń. Jednakże postać, która zbada kopułę i odniesie sukces, w teście Inteligencji ({@skill Arcana}) {@dc 15}, czy można zrobić tymczasową dziurę w kopule, zadając jej obrażenia promieniste, i czy wykwalifikowany arkanista może manipulować magiczną harmonią kopuły, aby uczynić ją podatną również na inne rodzaje obrażeń (jak opisano poniżej).",
+            "Kopuła jest odporna na większość obrażeń. Jednakże postać, która zbada kopułę i odniesie sukces, w teście Inteligencji ({@skill Arcana}) {@dc 15}, czy można zrobić tymczasową dziurę w kopule, zadając jej obrażenia promieniste, i czy wykwalifikowany arkanista może manipulować magiczną harmonią kopuły, aby uczynić ją podatną również na inne rodzaje obrażeń (jak opisano poniżej).",
             "Zadając kopule co najmniej 25 obrażeń promienistych za pomocą ataku lub zaklęcia, tworzy się w niej dziura o średnicy 10 stóp. Pojawiająca się w miejscu, w którym atak lub zaklęcie po raz pierwszy zetknęło się z kopułą, dziura ta pozostaje otwarta przez 1 minutę.",
             "Postać może próbować manipulować tajemnymi harmoniami kopuły, wykonując akcję, aby wykonać: test Inteligencji ({@skill Arcana}) {@dc 15}. Jeśli test się powiedzie, postać może zmienić wymagany typ obrażeń promienistych na inny, wybrany z poniższej listy: kwas, obuchowe, zimno, ogień, moc, piorun, kłute, sieczne lub gromu. Zmiana wymaganego rodzaju obrażeń trwa do końca następnej tury postaci."
           ]
@@ -21718,7 +21718,7 @@
         },
         "Każde stworzenie znajdujące się w fosie lub nad fosą, gdy pojawi się kopuła, musi wykonać rzut obronny na Zręczność {@dc 13}, biorąc 22 ({@dice 5d8}) obrażenia nekrotyczne w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu. Stworzenie wybiera, czy znajduje się wewnątrz, czy na zewnątrz kopuły. Kopuła zajmuje 22 ({@dice 5d8}) obrażenia nekrotyczne u każdego stworzenia, które go dotknie. Stworzenie otrzymuje te obrażenia tylko raz na turę.",
         "Nic nie może fizycznie przejść przez kopułę, jeśli nie zostaną spełnione pewne warunki, jak wyjaśniono poniżej. Kopuła nie blokuje jednak eterycznych stworzeń ani nie uniemożliwia użycia zaklęć takich jak {@spell dimension door} lub {@spell teleport}.",
-        "Kopuła jest odporna na większość uszkodzeń. Jednakże postać, która zbada kopułę i odniesie sukces, w teście Inteligencji ({@skill Arcana}) {@dc 15}, czy można zrobić tymczasową dziurę w kopule, zadając jej obrażenia promieniste, i czy wykwalifikowany arkanista może manipulować magiczną harmonią kopuły, aby uczynić ją podatną również na inne rodzaje obrażeń (jak opisano poniżej).",
+        "Kopuła jest odporna na większość obrażeń. Jednakże postać, która zbada kopułę i odniesie sukces, w teście Inteligencji ({@skill Arcana}) {@dc 15}, czy można zrobić tymczasową dziurę w kopule, zadając jej obrażenia promieniste, i czy wykwalifikowany arkanista może manipulować magiczną harmonią kopuły, aby uczynić ją podatną również na inne rodzaje obrażeń (jak opisano poniżej).",
         "Zadając kopule co najmniej 25 obrażeń promienistych za pomocą ataku lub zaklęcia, tworzy się w niej dziura o średnicy 10 stóp. Pojawiająca się w miejscu, w którym atak lub zaklęcie po raz pierwszy zetknęło się z kopułą, dziura ta pozostaje otwarta przez 1 minutę.",
         "Postać może próbować manipulować tajemnymi harmoniami kopuły, wykonując akcję, aby wykonać: test Inteligencji ({@skill Arcana}) {@dc 15}. Jeśli test się powiedzie, postać może zmienić wymagany typ obrażeń promienistych na inny, wybrany z poniższej listy: kwas, obuchowe, zimno, ogień, moc, piorun, kłute, sieczne lub gromu. Zmiana wymaganego rodzaju obrażeń trwa do końca następnej tury postaci."
       ]
@@ -21744,7 +21744,7 @@
           "id": "415",
           "entries": [
             "Postać, która przeszukuje obszar i zdaje test Mądrości ({@skill Perception}) {@dc 15} znaleziono we wraku amunicję katapultową mniej więcej wielkości i wagi kuli armatniej. Sukces w teście Inteligencji ({@skill Arcana}) {@dc 13} okazuje się, że amunicja jest wystarczająco potężna, aby uszkodzić Tarczę Poległych na obszarze N2, pod warunkiem, że magiczne harmonie kopuły zostaną zmienione w taki sposób, że kopuła stanie się podatna na obrażenia od ognia.",
-            "Amunicja może zostać rzucona na odległość do 30 stóp i eksploduje przy uderzeniu. Każda istota znajdująca się w sferze o promieniu 5 stóp, której środkiem jest punkt uderzenia, musi wykonać rzut obronny na Zręczność {@dc 14}, biorąc 35 ({@dice 10d6}) obrażenia od ognia w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu. Dodatkowo każdy obiekt w tym obszarze, który nie jest noszony lub noszony, zajmuje 35 ({@dice 10d6}) obrażenia od ognia.",
+            "Amunicja może zostać rzucona na odległość do 30 stóp i eksploduje przy uderzeniu. Każda istota znajdująca się w sferze o promieniu 15 stóp, której środkiem jest punkt uderzenia, musi wykonać rzut obronny na Zręczność {@dc 14}, biorąc 35 ({@dice 10d6}) obrażenia od ognia w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu. Dodatkowo każdy obiekt w tym obszarze, który nie jest noszony lub noszony, zajmuje 35 ({@dice 10d6}) obrażenia od ognia.",
             {
               "type": "image",
               "href": {
@@ -21767,7 +21767,7 @@
       "id": "415",
       "entries": [
         "Postać, która przeszukuje obszar i zdaje test Mądrości ({@skill Perception}) {@dc 15} znaleziono we wraku amunicję katapultową mniej więcej wielkości i wagi kuli armatniej. Sukces w teście Inteligencji ({@skill Arcana}) {@dc 13} okazuje się, że amunicja jest wystarczająco potężna, aby uszkodzić Tarczę Poległych na obszarze N2, pod warunkiem, że magiczne harmonie kopuły zostaną zmienione w taki sposób, że kopuła stanie się podatna na obrażenia od ognia.",
-        "Amunicja może zostać rzucona na odległość do 30 stóp i eksploduje przy uderzeniu. Każda istota znajdująca się w sferze o promieniu 5 stóp, której środkiem jest punkt uderzenia, musi wykonać rzut obronny na Zręczność {@dc 14}, biorąc 35 ({@dice 10d6}) obrażenia od ognia w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu. Dodatkowo każdy obiekt w tym obszarze, który nie jest noszony lub noszony, zajmuje 35 ({@dice 10d6}) obrażenia od ognia.",
+        "Amunicja może zostać rzucona na odległość do 30 stóp i eksploduje przy uderzeniu. Każda istota znajdująca się w sferze o promieniu 15 stóp, której środkiem jest punkt uderzenia, musi wykonać rzut obronny na Zręczność {@dc 14}, biorąc 35 ({@dice 10d6}) obrażenia od ognia w przypadku nieudanego rzutu obronnego lub o połowę mniejsze w przypadku udanego rzutu. Dodatkowo każdy obiekt w tym obszarze, który nie jest noszony lub noszony, zajmuje 35 ({@dice 10d6}) obrażenia od ognia.",
         {
           "type": "image",
           "href": {
@@ -21943,8 +21943,8 @@
           "page": 177,
           "id": "422",
           "entries": [
-            "W każdym 5-stopowym kwadracie oznaczonym X na {@adventure map 6.4|SCC-ARiR|0|Mapa 6.4: Ruiny Caerdoon} znajduje się {@spell glyph of warding} umieszczony przez {@creature Murgaxor|SCC}. Znalezienie każdego glifu wymaga pomyślnego testu Inteligencji ({@skill Investigation}) {@dc 16}. Jeśli upiory w obszarze N5 ostrzegły postacie o glifach, kontrole mające na celu ich odnalezienie przynoszą korzyść.",
-            "Po znalezieniu glifu sukces w teście Inteligencji ({@skill Arcana}) {@dc 16} zaznaczenie wyłącza to. W przeciwnym razie glif aktywuje się, gdy istota wejdzie po raz pierwszy na kwadrat o powierzchni 5 stóp, aktywując {@spell hypnotic pattern} zaklęcie (zapisz {@dc 16}) wyśrodkowany na glifie."
+            "W każdym 5-stopowym kwadracie oznaczonym X na {@adventure map 6.4|SCC-ARiR|0|Mapa 6.4: Ruiny Caerdoon} znajduje się {@spell glyph of warding} umieszczony przez {@creature Murgaxor|SCC}. Znalezienie każdego glifu wymaga pomyślnego testu Inteligencji ({@skill Investigation}) {@dc 16}. Jeśli upiory w obszarze N5 ostrzegły postacie o glifach, testy mające na celu ich odnalezienie przynoszą korzyść.",
+            "Po znalezieniu glifu sukces w teście Inteligencji ({@skill Arcana}) {@dc 16} zaznaczenie wyłącza to. W przeciwnym razie glif aktywuje się, gdy istota wejdzie po raz pierwszy na kwadrat o powierzchni 5 stóp, aktywując {@spell hypnotic pattern} zaklęcie (rzut obronny {@dc 16}) wyśrodkowany na glifie."
           ]
         },
         {
@@ -21962,7 +21962,7 @@
               ]
             },
             "Postać, która zbada kulę i pomyślnie przejdzie test Inteligencji ({@skill Arcana}) {@dc 15}, upewnia się, że zasila ona kopułę wokół ruin (patrz {@adventure area N2|SCC-ARiR|0|N2. Fosa Płaczu}) i że jej chaotyczna konstrukcja sprawia, że jest podatna na wyrwanie wnętrzności lub destabilizację magii.",
-            "Locus to średni obiekt z KP 15; 50 punktów wytrzymałości; próg obrażeń wynoszący 15; odporność na obrażenia nekrotyczne, trucizny i psychiczne; oraz odporność na obrażenia obuchowe, kłute i sieczne od ataków niemagicznych. Locusa nie można przenieść, ale można go uszkodzić w następujący sposób:",
+            "Locus to średni obiekt z KP 15; 50 punktów wytrzymałości; próg obrażeń wynoszący 15; niewrażliwość na obrażenia nekrotyczne, trucizny i psychiczne; oraz odporność na obrażenia obuchowe, kłute i sieczne od ataków niemagicznych. Locusa nie można przenieść, ale można go uszkodzić w następujący sposób:",
             {
               "type": "list",
               "style": "list-hang-notitle",
@@ -21990,8 +21990,8 @@
       "page": 177,
       "id": "422",
       "entries": [
-        "W każdym 5-stopowym kwadracie oznaczonym X na {@adventure map 6.4|SCC-ARiR|0|Mapa 6.4: Ruiny Caerdoon} znajduje się {@spell glyph of warding} umieszczony przez {@creature Murgaxor|SCC}. Znalezienie każdego glifu wymaga pomyślnego testu Inteligencji ({@skill Investigation}) {@dc 16}. Jeśli upiory w obszarze N5 ostrzegły postacie o glifach, kontrole mające na celu ich odnalezienie przynoszą korzyść.",
-        "Po znalezieniu glifu sukces w teście Inteligencji ({@skill Arcana}) {@dc 16} zaznaczenie wyłącza to. W przeciwnym razie glif aktywuje się, gdy istota wejdzie po raz pierwszy na kwadrat o powierzchni 5 stóp, aktywując {@spell hypnotic pattern} zaklęcie (zapisz {@dc 16}) wyśrodkowany na glifie."
+        "W każdym 5-stopowym kwadracie oznaczonym X na {@adventure map 6.4|SCC-ARiR|0|Mapa 6.4: Ruiny Caerdoon} znajduje się {@spell glyph of warding} umieszczony przez {@creature Murgaxor|SCC}. Znalezienie każdego glifu wymaga pomyślnego testu Inteligencji ({@skill Investigation}) {@dc 16}. Jeśli upiory w obszarze N5 ostrzegły postacie o glifach, testy mające na celu ich odnalezienie przynoszą korzyść.",
+        "Po znalezieniu glifu sukces w teście Inteligencji ({@skill Arcana}) {@dc 16} zaznaczenie wyłącza to. W przeciwnym razie glif aktywuje się, gdy istota wejdzie po raz pierwszy na kwadrat o powierzchni 5 stóp, aktywując {@spell hypnotic pattern} zaklęcie (rzut obronny {@dc 16}) wyśrodkowany na glifie."
       ]
     },
     "0:423": {
@@ -22009,7 +22009,7 @@
           ]
         },
         "Postać, która zbada kulę i pomyślnie przejdzie test Inteligencji ({@skill Arcana}) {@dc 15}, upewnia się, że zasila ona kopułę wokół ruin (patrz {@adventure area N2|SCC-ARiR|0|N2. Fosa Płaczu}) i że jej chaotyczna konstrukcja sprawia, że jest podatna na wyrwanie wnętrzności lub destabilizację magii.",
-        "Locus to średni obiekt z KP 15; 50 punktów wytrzymałości; próg obrażeń wynoszący 15; odporność na obrażenia nekrotyczne, trucizny i psychiczne; oraz odporność na obrażenia obuchowe, kłute i sieczne od ataków niemagicznych. Locusa nie można przenieść, ale można go uszkodzić w następujący sposób:",
+        "Locus to średni obiekt z KP 15; 50 punktów wytrzymałości; próg obrażeń wynoszący 15; niewrażliwość na obrażenia nekrotyczne, trucizny i psychiczne; oraz odporność na obrażenia obuchowe, kłute i sieczne od ataków niemagicznych. Locusa nie można przenieść, ale można go uszkodzić w następujący sposób:",
         {
           "type": "list",
           "style": "list-hang-notitle",
@@ -22052,7 +22052,7 @@
       "page": 178,
       "id": "426",
       "entries": [
-        "Każda postać awansuje na 10 poziom, zanim drużyna zejdzie do {@adventure basement|SCC-ARiR|0|Funkcje piwnicy} Twierdzy Caerdoon."
+        "Każda postać awansuje na 10 poziom, zanim drużyna zejdzie do {@adventure basement|SCC-ARiR|0|Cechy piwnicy} Twierdzy Caerdoon."
       ]
     },
     "0:427": {
@@ -22084,7 +22084,7 @@
         },
         {
           "type": "section",
-          "name": "Funkcje piwnicy",
+          "name": "Cechy piwnicy",
           "page": 178,
           "id": "429",
           "entries": [
@@ -22138,7 +22138,7 @@
                     "type": "internal",
                     "path": "book/SCC/114-map-6.5-fortress-of-caerdoon-basement.webp"
                   },
-                  "imageType": "mapa",
+                  "imageType": "map",
                   "grid": {
                     "type": "square",
                     "size": 102,
@@ -22326,7 +22326,7 @@
                       "page": 179,
                       "id": "42e",
                       "entries": [
-                        "Postać, która spędzi 1 minutę na przeszukiwaniu skrzyń, może to zrobić, jeśli zakończy się sukcesem w teście Inteligencji ({@skill Arcana} lub {@skill Nature}) {@dc 15}, znajdź jedną z poniższych przydatnych mikstur. Tylko po jednym z każdej mikstury można znaleźć tutaj:"
+                        "Postać, która spędzi 1 minutę na przeszukiwaniu skrzyń, może to zrobić, zdając test Inteligencji ({@skill Arcana} lub {@skill Nature}) {@dc 15}, znajdź jedną z poniższych przydatnych mikstur. Tylko po jednym z każdej mikstury można znaleźć tutaj:"
                       ]
                     },
                     {
@@ -22469,7 +22469,7 @@
                       "page": 180,
                       "id": "43e",
                       "entries": [
-                        "{@creature Murgaxor|SCC} jest otoczony barierą tajemnej energii przypominającą kokon wijącego się błota. Będąc otoczonym tą barierą, {@creature Murgaxor|SCC} a otaczające go kamienie nie mogą być celem ataków ani zaklęć. Bariera ma KP 14; 200 punktów wytrzymałości; odporność na obrażenia obuchowe, kłujące i sieczne od ataków niemagicznych; oraz odporność na trucizny i obrażenia psychiczne. Bariery nie można ominąć magią teleportacji, która kończy się fiaskiem, jeśli ktoś spróbuje się przez nią teleportować."
+                        "{@creature Murgaxor|SCC} jest otoczony barierą tajemnej energii przypominającą kokon wijącego się błota. Będąc otoczonym tą barierą, {@creature Murgaxor|SCC} a otaczające go kamienie nie mogą być celem ataków ani zaklęć. Bariera ma KP 14; 200 punktów wytrzymałości; odporność na obrażenia obuchowe, kłute i sieczne od ataków niemagicznych; oraz niewrażliwość na trucizny i obrażenia psychiczne. Bariery nie można ominąć magią teleportacji, która kończy się fiaskiem, jeśli ktoś spróbuje się przez nią teleportować."
                       ]
                     },
                     {
@@ -22566,7 +22566,7 @@
           "page": 181,
           "id": "444",
           "entries": [
-            "Jeśli wszystkie postacie upadną {@condition unconscious} lub zginą w ostatnim starciu, nie zatrzymają się {@creature Murgaxor|SCC} rytuał. Niedługo potem rytuał zadaje 70 ({@dice 20d6}) obrażenia nekrotyczne u wszystkich w kampusie {@creature Murgaxor|SCC} wysysa ich siłę życiową. Setki uczonych umiera, a wielu innych zostaje ciężko rannych. {@creature Murgaxor|SCC} staje się nieśmiertelny i jeden z najpotężniejszych czarowników na świecie. Jeśli postacie przeżyją, być może Smoki Założycieli i archaicy będą w stanie poprowadzić ich, gdy będą próbowali się powstrzymać {@creature Murgaxor|SCC} w nowym, dystopijnym świecie."
+            "Jeśli wszystkie postacie zyskają stan {@condition unconscious} lub zginą w ostatnim starciu, nie zatrzymają się {@creature Murgaxor|SCC} rytuał. Niedługo potem rytuał zadaje 70 ({@dice 20d6}) obrażenia nekrotyczne u wszystkich w kampusie {@creature Murgaxor|SCC} wysysa ich siłę życiową. Setki uczonych umiera, a wielu innych zostaje ciężko rannych. {@creature Murgaxor|SCC} staje się nieśmiertelny i jeden z najpotężniejszych czarowników na świecie. Jeśli postacie przeżyją, być może Smoki Założycieli i archaicy będą w stanie poprowadzić ich, gdy będą próbowali się powstrzymać {@creature Murgaxor|SCC} w nowym, dystopijnym świecie."
           ]
         }
       ]
@@ -22593,7 +22593,7 @@
     },
     "0:429": {
       "type": "section",
-      "name": "Funkcje piwnicy",
+      "name": "Cechy piwnicy",
       "page": 178,
       "id": "429",
       "entries": [
@@ -22647,7 +22647,7 @@
                 "type": "internal",
                 "path": "book/SCC/114-map-6.5-fortress-of-caerdoon-basement.webp"
               },
-              "imageType": "mapa",
+              "imageType": "map",
               "grid": {
                 "type": "square",
                 "size": 102,
@@ -22835,7 +22835,7 @@
                   "page": 179,
                   "id": "42e",
                   "entries": [
-                    "Postać, która spędzi 1 minutę na przeszukiwaniu skrzyń, może to zrobić, jeśli zakończy się sukcesem w teście Inteligencji ({@skill Arcana} lub {@skill Nature}) {@dc 15}, znajdź jedną z poniższych przydatnych mikstur. Tylko po jednym z każdej mikstury można znaleźć tutaj:"
+                    "Postać, która spędzi 1 minutę na przeszukiwaniu skrzyń, może to zrobić, zdając test Inteligencji ({@skill Arcana} lub {@skill Nature}) {@dc 15}, znajdź jedną z poniższych przydatnych mikstur. Tylko po jednym z każdej mikstury można znaleźć tutaj:"
                   ]
                 },
                 {
@@ -22978,7 +22978,7 @@
                   "page": 180,
                   "id": "43e",
                   "entries": [
-                    "{@creature Murgaxor|SCC} jest otoczony barierą tajemnej energii przypominającą kokon wijącego się błota. Będąc otoczonym tą barierą, {@creature Murgaxor|SCC} a otaczające go kamienie nie mogą być celem ataków ani zaklęć. Bariera ma KP 14; 200 punktów wytrzymałości; odporność na obrażenia obuchowe, kłujące i sieczne od ataków niemagicznych; oraz odporność na trucizny i obrażenia psychiczne. Bariery nie można ominąć magią teleportacji, która kończy się fiaskiem, jeśli ktoś spróbuje się przez nią teleportować."
+                    "{@creature Murgaxor|SCC} jest otoczony barierą tajemnej energii przypominającą kokon wijącego się błota. Będąc otoczonym tą barierą, {@creature Murgaxor|SCC} a otaczające go kamienie nie mogą być celem ataków ani zaklęć. Bariera ma KP 14; 200 punktów wytrzymałości; odporność na obrażenia obuchowe, kłute i sieczne od ataków niemagicznych; oraz niewrażliwość na trucizny i obrażenia psychiczne. Bariery nie można ominąć magią teleportacji, która kończy się fiaskiem, jeśli ktoś spróbuje się przez nią teleportować."
                   ]
                 },
                 {
@@ -23073,7 +23073,7 @@
               "page": 179,
               "id": "42e",
               "entries": [
-                "Postać, która spędzi 1 minutę na przeszukiwaniu skrzyń, może to zrobić, jeśli zakończy się sukcesem w teście Inteligencji ({@skill Arcana} lub {@skill Nature}) {@dc 15}, znajdź jedną z poniższych przydatnych mikstur. Tylko po jednym z każdej mikstury można znaleźć tutaj:"
+                "Postać, która spędzi 1 minutę na przeszukiwaniu skrzyń, może to zrobić, zdając test Inteligencji ({@skill Arcana} lub {@skill Nature}) {@dc 15}, znajdź jedną z poniższych przydatnych mikstur. Tylko po jednym z każdej mikstury można znaleźć tutaj:"
               ]
             },
             {
@@ -23108,7 +23108,7 @@
           "page": 179,
           "id": "42e",
           "entries": [
-            "Postać, która spędzi 1 minutę na przeszukiwaniu skrzyń, może to zrobić, jeśli zakończy się sukcesem w teście Inteligencji ({@skill Arcana} lub {@skill Nature}) {@dc 15}, znajdź jedną z poniższych przydatnych mikstur. Tylko po jednym z każdej mikstury można znaleźć tutaj:"
+            "Postać, która spędzi 1 minutę na przeszukiwaniu skrzyń, może to zrobić, zdając test Inteligencji ({@skill Arcana} lub {@skill Nature}) {@dc 15}, znajdź jedną z poniższych przydatnych mikstur. Tylko po jednym z każdej mikstury można znaleźć tutaj:"
           ]
         },
         {
@@ -23137,7 +23137,7 @@
       "page": 179,
       "id": "42e",
       "entries": [
-        "Postać, która spędzi 1 minutę na przeszukiwaniu skrzyń, może to zrobić, jeśli zakończy się sukcesem w teście Inteligencji ({@skill Arcana} lub {@skill Nature}) {@dc 15}, znajdź jedną z poniższych przydatnych mikstur. Tylko po jednym z każdej mikstury można znaleźć tutaj:"
+        "Postać, która spędzi 1 minutę na przeszukiwaniu skrzyń, może to zrobić, zdając test Inteligencji ({@skill Arcana} lub {@skill Nature}) {@dc 15}, znajdź jedną z poniższych przydatnych mikstur. Tylko po jednym z każdej mikstury można znaleźć tutaj:"
       ]
     },
     "0:42f": {
@@ -23358,7 +23358,7 @@
               "page": 180,
               "id": "43e",
               "entries": [
-                "{@creature Murgaxor|SCC} jest otoczony barierą tajemnej energii przypominającą kokon wijącego się błota. Będąc otoczonym tą barierą, {@creature Murgaxor|SCC} a otaczające go kamienie nie mogą być celem ataków ani zaklęć. Bariera ma KP 14; 200 punktów wytrzymałości; odporność na obrażenia obuchowe, kłujące i sieczne od ataków niemagicznych; oraz odporność na trucizny i obrażenia psychiczne. Bariery nie można ominąć magią teleportacji, która kończy się fiaskiem, jeśli ktoś spróbuje się przez nią teleportować."
+                "{@creature Murgaxor|SCC} jest otoczony barierą tajemnej energii przypominającą kokon wijącego się błota. Będąc otoczonym tą barierą, {@creature Murgaxor|SCC} a otaczające go kamienie nie mogą być celem ataków ani zaklęć. Bariera ma KP 14; 200 punktów wytrzymałości; odporność na obrażenia obuchowe, kłute i sieczne od ataków niemagicznych; oraz niewrażliwość na trucizny i obrażenia psychiczne. Bariery nie można ominąć magią teleportacji, która kończy się fiaskiem, jeśli ktoś spróbuje się przez nią teleportować."
               ]
             },
             {
@@ -23419,7 +23419,7 @@
           "page": 180,
           "id": "43e",
           "entries": [
-            "{@creature Murgaxor|SCC} jest otoczony barierą tajemnej energii przypominającą kokon wijącego się błota. Będąc otoczonym tą barierą, {@creature Murgaxor|SCC} a otaczające go kamienie nie mogą być celem ataków ani zaklęć. Bariera ma KP 14; 200 punktów wytrzymałości; odporność na obrażenia obuchowe, kłujące i sieczne od ataków niemagicznych; oraz odporność na trucizny i obrażenia psychiczne. Bariery nie można ominąć magią teleportacji, która kończy się fiaskiem, jeśli ktoś spróbuje się przez nią teleportować."
+            "{@creature Murgaxor|SCC} jest otoczony barierą tajemnej energii przypominającą kokon wijącego się błota. Będąc otoczonym tą barierą, {@creature Murgaxor|SCC} a otaczające go kamienie nie mogą być celem ataków ani zaklęć. Bariera ma KP 14; 200 punktów wytrzymałości; odporność na obrażenia obuchowe, kłute i sieczne od ataków niemagicznych; oraz niewrażliwość na trucizny i obrażenia psychiczne. Bariery nie można ominąć magią teleportacji, która kończy się fiaskiem, jeśli ktoś spróbuje się przez nią teleportować."
           ]
         },
         {
@@ -23474,7 +23474,7 @@
       "page": 180,
       "id": "43e",
       "entries": [
-        "{@creature Murgaxor|SCC} jest otoczony barierą tajemnej energii przypominającą kokon wijącego się błota. Będąc otoczonym tą barierą, {@creature Murgaxor|SCC} a otaczające go kamienie nie mogą być celem ataków ani zaklęć. Bariera ma KP 14; 200 punktów wytrzymałości; odporność na obrażenia obuchowe, kłujące i sieczne od ataków niemagicznych; oraz odporność na trucizny i obrażenia psychiczne. Bariery nie można ominąć magią teleportacji, która kończy się fiaskiem, jeśli ktoś spróbuje się przez nią teleportować."
+        "{@creature Murgaxor|SCC} jest otoczony barierą tajemnej energii przypominającą kokon wijącego się błota. Będąc otoczonym tą barierą, {@creature Murgaxor|SCC} a otaczające go kamienie nie mogą być celem ataków ani zaklęć. Bariera ma KP 14; 200 punktów wytrzymałości; odporność na obrażenia obuchowe, kłute i sieczne od ataków niemagicznych; oraz niewrażliwość na trucizny i obrażenia psychiczne. Bariery nie można ominąć magią teleportacji, która kończy się fiaskiem, jeśli ktoś spróbuje się przez nią teleportować."
       ]
     },
     "0:43f": {
@@ -23565,7 +23565,7 @@
       "page": 181,
       "id": "444",
       "entries": [
-        "Jeśli wszystkie postacie upadną {@condition unconscious} lub zginą w ostatnim starciu, nie zatrzymają się {@creature Murgaxor|SCC} rytuał. Niedługo potem rytuał zadaje 70 ({@dice 20d6}) obrażenia nekrotyczne u wszystkich w kampusie {@creature Murgaxor|SCC} wysysa ich siłę życiową. Setki uczonych umiera, a wielu innych zostaje ciężko rannych. {@creature Murgaxor|SCC} staje się nieśmiertelny i jeden z najpotężniejszych czarowników na świecie. Jeśli postacie przeżyją, być może Smoki Założycieli i archaicy będą w stanie poprowadzić ich, gdy będą próbowali się powstrzymać {@creature Murgaxor|SCC} w nowym, dystopijnym świecie."
+        "Jeśli wszystkie postacie zyskają stan {@condition unconscious} lub zginą w ostatnim starciu, nie zatrzymają się {@creature Murgaxor|SCC} rytuał. Niedługo potem rytuał zadaje 70 ({@dice 20d6}) obrażenia nekrotyczne u wszystkich w kampusie {@creature Murgaxor|SCC} wysysa ich siłę życiową. Setki uczonych umiera, a wielu innych zostaje ciężko rannych. {@creature Murgaxor|SCC} staje się nieśmiertelny i jeden z najpotężniejszych czarowników na świecie. Jeśli postacie przeżyją, być może Smoki Założycieli i archaicy będą w stanie poprowadzić ich, gdy będą próbowali się powstrzymać {@creature Murgaxor|SCC} w nowym, dystopijnym świecie."
       ]
     },
     "1:005": {
@@ -23698,7 +23698,7 @@
                     },
                     {
                       "type": "item",
-                      "name": "Specjalista ds. przygotowania do druku",
+                      "name": "Specjalista ds. Przygotowania do Druku",
                       "entries": [
                         "Jefferson Dunlap"
                       ]
@@ -24006,7 +24006,7 @@
                 },
                 {
                   "type": "item",
-                  "name": "Specjalista ds. przygotowania do druku",
+                  "name": "Specjalista ds. Przygotowania do Druku",
                   "entries": [
                     "Jefferson Dunlap"
                   ]

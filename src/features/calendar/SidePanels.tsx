@@ -34,7 +34,7 @@ export function WeatherPanel({ def }: { def: CalendarDef }) {
   const currentSeason = season(def, fromAbsolute(def, day));
   return (
     <section className={panelClass('flex flex-col gap-3 p-4')}>
-      <h2 className="text-lg font-semibold text-ink-50">{t('calendar.weather.title')}</h2>
+      <h2 className="panel-title">{t('calendar.weather.title')}</h2>
       <SelectField
         label={t('calendar.weather.climate')}
         value={climate}
@@ -102,8 +102,8 @@ export function TravelPanel({ notify }: { notify: Notify }) {
 
   return (
     <section className={panelClass('flex flex-col gap-3 p-4')}>
-      <h2 className="text-lg font-semibold text-ink-50">{t('calendar.travel.title')}</h2>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <h2 className="panel-title">{t('calendar.travel.title')}</h2>
+      <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))]">
         <NumberField
           label={t('calendar.travel.distance')}
           value={distance}
@@ -127,7 +127,7 @@ export function TravelPanel({ notify }: { notify: Notify }) {
           ))}
         </SelectField>
         {mode === 'foot' && (
-          <div className="sm:col-span-2">
+          <div className="col-span-full">
             <SelectField
               label={t('calendar.travel.pace')}
               value={pace}
@@ -163,12 +163,14 @@ export function TravelPanel({ notify }: { notify: Notify }) {
         onChange={setDifficult}
       />
       <CheckField label={t('calendar.travel.hot')} checked={hot} onChange={setHot} />
-      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-sm">
+      <dl className="grid grid-cols-1 gap-x-3 gap-y-1 text-sm xs:grid-cols-[auto_minmax(0,1fr)]">
         <dt className="text-ink-400">{t('calendar.travel.speed')}</dt>
         <dd className="text-ink-100">
           {t('calendar.travel.speedValue', {
             hourly: number(plan.hourly, locale),
             daily: number(plan.daily, locale),
+            hours: plan.hourly,
+            days: plan.daily,
           })}
         </dd>
         <dt className="text-ink-400">{t('calendar.travel.duration')}</dt>
@@ -238,9 +240,7 @@ export function UpcomingPanel({
   );
   return (
     <section className={panelClass('flex flex-col gap-3 p-4')}>
-      <h2 className="text-lg font-semibold text-ink-50">
-        {t('calendar.upcoming.title')}
-      </h2>
+      <h2 className="panel-title">{t('calendar.upcoming.title')}</h2>
       {upcoming.length ? (
         <ul className="flex flex-col gap-1 text-sm">{upcoming.map(item)}</ul>
       ) : (

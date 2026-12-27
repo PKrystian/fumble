@@ -101,7 +101,7 @@ describe('TreasuryPage', () => {
       screen.getByRole('button', { name: /Add an item from the compendium/ }),
     );
     expect(screen.getByRole('button', { name: /Ring, rare/ })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Add item' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Add an item by hand' }));
     const names = screen.getAllByRole('textbox', { name: 'Item name' });
     fireEvent.change(names[1]!, { target: { value: 'Rope' } });
     fireEvent.change(screen.getAllByRole('textbox', { name: 'Item description' })[1]!, {
@@ -189,7 +189,7 @@ describe('TreasuryPage', () => {
       })),
     });
     mount();
-    expect(screen.queryByRole('button', { name: 'Add item' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Add an item by hand' })).toBeNull();
     expect(
       screen.getAllByRole('combobox', { name: 'Unnamed entry goes to' })[0],
     ).toHaveValue('');

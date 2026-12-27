@@ -12,20 +12,30 @@ import type {
   BuilderItem,
   BuilderSpecies,
 } from '@/data/transform/builder';
-import { subclassKey } from '@/features/character/compendiumSync';
+import { itemRow } from '@/features/character/compendiumRows';
+import { capstoneIncrease } from '@/features/character/levelUp';
+import { mergeResources, type ClassResource } from '@/features/character/classResources';
+import {
+  featResources,
+  speciesSpellResources,
+} from '@/features/character/traitResources';
+import { slugifySpell, subclassKey } from '@/features/character/compendiumSync';
 import {
   ABILITY_KEYS,
+  ABILITY_NAMES,
   abilityModifier,
   createCharacter,
-  parseArmorType,
   SKILLS,
+  xpForLevel,
   type AbilityKey,
   type Character,
+  type FeatureGrants,
   type FeatureItem,
   type InventoryItem,
   type KnownSpell,
   type SpellSlotLevel,
 } from '@/features/character/model';
+import { lineageResistance } from '@/features/character/trainingRules';
 import { dieSize, hitPointGain } from '@/features/planner/model';
 import { castingProfile, type CastingProfile } from '@/features/spellbook/casting';
 import type { FeatEntry } from '@/data/compendium/types';
@@ -44,9 +54,11 @@ import {
   SPELL_ABILITIES,
   SPELL_SOURCES,
   speciesGrant,
+  strikeOptions,
   type Improvement,
   type SpellSource,
 } from './choices';
+import type { GainResult } from '@/features/character/gains';
 import {
   classOrders,
   emptyPick,
@@ -121,71 +133,6 @@ const TOOL_TYPES = new Set([
   'Narzędzie',
   'Zestaw do gier',
 ]);
-export const LINEAGE_KEYS: Readonly<Record<string, string>> = {
-  Drow: 'drow',
-  'High Elf': 'highElf',
-  'Wood Elf': 'woodElf',
-  Abyssal: 'abyssal',
-  Chthonic: 'chthonic',
-  Infernal: 'infernal',
-  'Forest Gnome': 'forestGnome',
-  'Rock Gnome': 'rockGnome',
-  Black: 'black',
-  Blue: 'blue',
-  Brass: 'brass',
-  Bronze: 'bronze',
-  Copper: 'copper',
-  Gold: 'gold',
-  Green: 'green',
-  Red: 'red',
-  Silver: 'silver',
-  White: 'white',
-  Amethyst: 'amethyst',
-  Crystal: 'crystal',
-  Emerald: 'emerald',
-  Sapphire: 'sapphire',
-  Topaz: 'topaz',
-  Acid: 'acid',
-  Lightning: 'lightning',
-  Fire: 'fire',
-  Poison: 'poison',
-  Cold: 'cold',
-  Force: 'force',
-  Radiant: 'radiant',
-  Psychic: 'psychic',
-  Thunder: 'thunder',
-  Necrotic: 'necrotic',
-  'Cloud Giant': 'cloudGiant',
-  'Fire Giant': 'fireGiant',
-  'Frost Giant': 'frostGiant',
-  'Hill Giant': 'hillGiant',
-  'Stone Giant': 'stoneGiant',
-  'Storm Giant': 'stormGiant',
-  Beasthide: 'beasthide',
-  Longtooth: 'longtooth',
-  Swiftstride: 'swiftstride',
-  Wildhunt: 'wildhunt',
-  Craftiness: 'craftiness',
-  Defiance: 'defiance',
-  'Draconic Sorcery': 'draconicSorcery',
-  'Necrotic Shroud': 'necroticShroud',
-  'Radiant Consumption': 'radiantConsumption',
-  'Radiant Soul': 'radiantSoul',
-  Aetherborn: 'aetherborn',
-  'Gifted Aetherborn': 'giftedAetherborn',
-  Lorwyn: 'lorwyn',
-  Shadowmoor: 'shadowmoor',
-  Darkvision: 'darkvision',
-  'Skill Proficiency': 'skillProficiency',
-};
-
-export function lineageLabel(name: string, label: (key: string) => string): string {
-  if (LINEAGE_KEYS[name]) return label(LINEAGE_KEYS[name]!);
-  return name
-    .split(' / ')
-    .map((part) => (LINEAGE_KEYS[part] ? label(LINEAGE_KEYS[part]!) : part))
-    .join(' / ');
-}
 export const CLASS_EXTRA_LANGUAGES: Readonly<Record<string, number>> = { Rogue: 1 };
 export const CLASS_LANGUAGES: Readonly<Record<string, string>> = {
   Druid: 'druidic',
@@ -245,16 +192,22 @@ export interface CreatorDraft {
   featPicks?: Partial<Record<FeatSlot, string[]>>;
   extraFeat?: string;
   bookSpells?: string[];
+  schoolSpells?: string[];
   improvements?: Improvement[];
   masteries?: string[];
   fightingStyle?: string;
   expertise?: string[];
   invocations?: string[];
   metamagic?: string[];
+  classTools?: string[];
+  bonusSkills?: string[];
+  strike?: string;
+  arcana?: string[];
+  gainPicks?: Partial<Record<string, string[]>>;
 }
 
 export type ToolSlot = 'background' | 'species';
-export const TOOL_SLOTS: readonly ToolSlot[] = ['background', 'species'];
+const TOOL_SLOTS: readonly ToolSlot[] = ['background', 'species'];
 
 export interface CreatorEntries {
   cls?: ClassEntry | undefined;
@@ -266,6 +219,7 @@ export interface CreatorEntries {
   builderSpecies?: BuilderSpecies | undefined;
   builderData?: Pick<BuilderData, 'feats' | 'options'> | undefined;
   featEntries?: Partial<Record<FeatSlot, FeatEntry>> | undefined;
+  gainSkills?: readonly string[] | undefined;
 }
 
 export type Issue =
@@ -292,7 +246,10 @@ export type Issue =
   | 'backgroundChoices'
   | 'equipmentChoices'
   | 'features'
+  | 'classTools'
+  | 'arcana'
   | 'bookSpells'
+  | 'schoolSpells'
   | 'name';
 
 export const ISSUE_STEP: Readonly<Record<Issue, Step>> = {
@@ -319,7 +276,10 @@ export const ISSUE_STEP: Readonly<Record<Issue, Step>> = {
   backgroundChoices: 'background',
   equipmentChoices: 'equipment',
   features: 'features',
+  classTools: 'equipment',
+  arcana: 'spells',
   bookSpells: 'spells',
+  schoolSpells: 'spells',
   name: 'details',
 };
 
@@ -479,6 +439,7 @@ export function bonusScores(draft: CreatorDraft, abilities: AbilityKey[]): Score
 export function finalScores(
   draft: CreatorDraft,
   abilities: AbilityKey[],
+  cls?: ClassEntry,
 ): Record<AbilityKey, number | null> {
   const base = baseScores(draft);
   const bonus = bonusScores(draft, abilities);
@@ -497,7 +458,7 @@ export function finalScores(
           Math.min(improvement.max ?? ABILITY_CAP, value + 1),
         );
     }
-  return scores;
+  return capstoneIncrease(scores, cls, draft.level);
 }
 
 export function bonusComplete(draft: CreatorDraft, abilities: AbilityKey[]): boolean {
@@ -527,6 +488,7 @@ export function assign(
   return assignValue(values, ability, index);
 }
 
+export { lineageLabel } from './lineages';
 export { canRaise, POINT_BUY_BUDGET, POINT_BUY_COSTS, POINT_BUY_RANGE, pointBuySpent };
 
 const ABILITY_BY_NAME: Readonly<Record<string, AbilityKey>> = {
@@ -548,7 +510,7 @@ export function abilitiesIn(text: string): AbilityKey[] {
   ];
 }
 
-export function suggestedArray(cls: ClassEntry): Assignment {
+export function suggestedArray(cls: ClassEntry, castingAbility?: AbilityKey): Assignment {
   const order: AbilityKey[] = [];
   const add = (keys: AbilityKey[]) => {
     for (const key of keys) if (!order.includes(key)) order.push(key);
@@ -556,6 +518,7 @@ export function suggestedArray(cls: ClassEntry): Assignment {
   add(abilitiesIn(cls.primaryAbility).slice(0, 1));
   add(['con']);
   add(abilitiesIn(cls.primaryAbility));
+  if (castingAbility) add([castingAbility]);
   add(abilitiesIn(cls.savingThrows));
   add(['dex', 'wis', 'cha', 'int', 'str']);
   return Object.fromEntries(order.map((key, index) => [key, index])) as Assignment;
@@ -628,6 +591,29 @@ export function speciesTools(entries: CreatorEntries): ToolChoice | undefined {
   return entries.builderSpecies?.tool;
 }
 
+const SKILL_IDS = new Set<string>(SKILLS.map((skill) => skill.id));
+
+export function proficientSkills(
+  draft: Pick<CreatorDraft, 'classSkills' | 'speciesSkills'> &
+    Partial<Pick<CreatorDraft, 'bonusSkills' | 'featPicks'>>,
+  entries: Pick<CreatorEntries, 'builderBackground' | 'gainSkills'>,
+): string[] {
+  return [
+    ...new Set([
+      ...(entries.builderBackground?.skills ?? []),
+      ...draft.classSkills,
+      ...draft.speciesSkills,
+      ...(draft.bonusSkills ?? []),
+      ...Object.values(draft.featPicks ?? {}).flat(),
+      ...(entries.gainSkills ?? []),
+    ]),
+  ].filter((id) => SKILL_IDS.has(id));
+}
+
+export function normalSpellLevel(profile: CastingProfile): number {
+  return profile.pact?.magic ? profile.pact.level : profile.maxSpellLevel;
+}
+
 export function bookSpellCount(profile: CastingProfile | null): number {
   return profile?.spellbookSize
     ? Math.max(0, profile.spellbookSize - preparedLimit(profile))
@@ -674,12 +660,7 @@ function improvementsComplete(draft: CreatorDraft, entries: CreatorEntries): boo
 
 function featuresComplete(draft: CreatorDraft, entries: CreatorEntries): boolean {
   const rules = classChoices(entries.cls, draft.level);
-  const proficient = new Set([
-    ...(entries.builderBackground?.skills ?? []),
-    ...draft.classSkills,
-    ...draft.speciesSkills,
-    ...Object.values(draft.featPicks ?? {}).flat(),
-  ]);
+  const proficient = new Set(proficientSkills(draft, entries));
   const expertise = draft.expertise ?? [];
   return (
     improvementsComplete(draft, entries) &&
@@ -690,6 +671,10 @@ function featuresComplete(draft: CreatorDraft, entries: CreatorEntries): boolean
       (id) =>
         proficient.has(id) && (!rules.expertiseFrom || rules.expertiseFrom.includes(id)),
     ) &&
+    (draft.bonusSkills?.length ?? 0) === rules.skills &&
+    strikeOptions(entries.cls, undefined, rules.strike).some(
+      (option) => option.id === draft.strike,
+    ) === Boolean(rules.strike) &&
     (draft.invocations?.length ?? 0) === rules.invocations &&
     (draft.metamagic?.length ?? 0) === rules.metamagic
   );
@@ -841,7 +826,7 @@ export function warnings(
 export function issues(draft: CreatorDraft, entries: CreatorEntries): Issue[] {
   const list: Issue[] = [];
   const abilities = (entries.builderBackground?.abilities ?? []) as AbilityKey[];
-  const scores = finalScores(draft, abilities);
+  const scores = finalScores(draft, abilities, entries.cls);
   const profile = casting(entries, draft.level, scores);
   if (!entries.cls) list.push('class');
   else if (draft.level >= 3 && entries.cls.subclasses.length && !entries.subclass)
@@ -900,6 +885,8 @@ export function issues(draft: CreatorDraft, entries: CreatorEntries): Issue[] {
     list.push('backgroundEquipment');
   if (draft.languages.length !== languageRules(draft, entries).picks)
     list.push('languages');
+  if ((draft.classTools?.length ?? 0) !== (entries.builderClass?.tools?.count ?? 0))
+    list.push('classTools');
   if (!equipmentComplete(draft, entries)) list.push('equipmentChoices');
   if (entries.cls && !featuresComplete(draft, entries)) list.push('features');
   const orders = classOrders(entries.cls);
@@ -909,10 +896,17 @@ export function issues(draft: CreatorDraft, entries: CreatorEntries): Issue[] {
   if (!featSpellsComplete(draft, entries)) list.push('featSpells');
   if (draft.spells.length !== preparedLimit(profile)) list.push('spells');
   if (
+    (draft.arcana ?? []).filter(Boolean).length !==
+    classChoices(entries.cls, draft.level).arcana.length
+  )
+    list.push('arcana');
+  if (
     (draft.bookSpells ?? []).filter((id) => !draft.spells.includes(id)).length !==
     bookSpellCount(profile)
   )
     list.push('bookSpells');
+  if ((draft.schoolSpells?.length ?? 0) !== (profile?.schoolSpells ?? 0))
+    list.push('schoolSpells');
   if (!draft.name.trim()) list.push('name');
   return list;
 }
@@ -928,18 +922,27 @@ export interface BuildContext extends CreatorEntries {
   originFeatNotes: string;
   backgroundFeatName?: string;
   backgroundFeatNotes?: string;
-  names: { cls: string; species: string };
+  names: { cls: string; species: string; background?: string };
   feats?: Partial<Record<FeatSlot, { name: string; fixed: string[] }>>;
   featInfo?: ReadonlyMap<string, { name: string; notes: string }>;
   optionInfo?: ReadonlyMap<string, { name: string; notes: string }>;
+  strikeInfo?: ReadonlyMap<string, { name: string; notes: string }>;
+  resources?: readonly ClassResource[];
+  gains?: Pick<GainResult, 'features' | 'expertise' | 'languages' | 'spells'>;
+  locale?: string;
   labels: {
     mastery?: string;
     improvement?: string;
+    abilities?: Readonly<Record<AbilityKey, string>>;
     proficiencies?: string;
+    arcanum?: string;
+    kinds?: Partial<Record<EquipmentChoice, string>>;
     order?: string;
     orderNames?: Readonly<Record<OrderId, string>>;
+    orderNotes?: string;
     lineage: string;
     lineageNames: Readonly<Record<string, string>>;
+    lineageNotes?: string;
     size: string;
     sizes: Record<Size, string>;
     customBackground?: string;
@@ -951,22 +954,31 @@ export function inventoryFor(
   items: ReadonlyMap<string, ItemEntry>,
   makeId: () => string,
   pick: (index: number) => string | undefined = () => undefined,
+  proficiencies = '',
+  kinds: Partial<Record<EquipmentChoice, string>> = {},
 ): InventoryItem[] {
   return (option?.items ?? []).map((part, index) => {
-    const id = part.choice ? pick(index) : part.id;
+    const id = part.choice || part.classTool ? pick(index) : part.id;
     const entry = id ? items.get(id) : undefined;
-    const armorType = entry ? parseArmorType(entry.type) : undefined;
-    const baseAc = entry ? Number.parseInt(entry.ac, 10) : NaN;
-    return {
-      id: makeId(),
-      name: entry?.name ?? part.name,
-      quantity: part.quantity,
-      notes: entry ? [entry.type, entry.rarity].filter(Boolean).join(' - ') : '',
-      ...(entry ? { itemId: entry.id } : {}),
-      ...(armorType ? { armorType, equipped: true } : {}),
-      ...(Number.isFinite(baseAc) ? { baseAc } : {}),
-    };
+    return entry
+      ? { ...itemRow(entry, part.quantity, proficiencies), id: makeId() }
+      : {
+          id: makeId(),
+          name: (part.choice && kinds[part.choice]) || part.name,
+          quantity: part.quantity,
+          notes: '',
+        };
   });
+}
+
+export function mergeSameItems(items: InventoryItem[]): InventoryItem[] {
+  const rows = new Map<string, InventoryItem>();
+  for (const item of items) {
+    const key = JSON.stringify({ ...item, id: '', quantity: 0 });
+    const row = rows.get(key);
+    rows.set(key, row ? { ...row, quantity: row.quantity + item.quantity } : item);
+  }
+  return [...rows.values()];
 }
 
 function slotsFor(profile: CastingProfile | null): SpellSlotLevel[] {
@@ -1006,7 +1018,7 @@ export function buildCharacter(
   now = Date.now(),
 ): Character {
   const abilities = (context.builderBackground?.abilities ?? []) as AbilityKey[];
-  const scores = finalScores(draft, abilities) as Scores;
+  const scores = finalScores(draft, abilities, context.cls) as Scores;
   const profile = casting(context, draft.level, scores);
   const con = abilityModifier(scores.con);
   const hp = context.cls ? maxHitPoints(context.cls.hitDie, con, draft.level) : 0;
@@ -1019,6 +1031,7 @@ export function buildCharacter(
   const lineage = context.builderSpecies?.lineages.find(
     (item) => item.name === draft.lineage,
   );
+  const resist = lineageResistance(draft.speciesId, draft.lineage);
   const features: FeatureItem[] = [];
   const speciesName = context.names.species;
   if (lineage)
@@ -1026,7 +1039,15 @@ export function buildCharacter(
       id: makeId(),
       name: `${context.labels.lineage}: ${context.labels.lineageNames[lineage.name] ?? lineage.name}`,
       source: speciesName,
-      notes: '',
+      notes: context.labels.lineageNotes ?? '',
+      ...(lineage.speed || resist
+        ? {
+            grants: {
+              ...(lineage.speed ? { walkSpeed: lineage.speed } : {}),
+              ...(resist ? { resist: [resist] } : {}),
+            },
+          }
+        : {}),
     });
   if (draft.size && sizeOptions(context).length > 1)
     features.push({
@@ -1068,7 +1089,7 @@ export function buildCharacter(
       id: makeId(),
       name: `${context.labels.order ?? ''}: ${context.labels.orderNames?.[order] ?? order}`,
       source: context.names.cls,
-      notes: '',
+      notes: context.labels.orderNotes ?? '',
       grants: structuredClone(ORDER_GRANTS[order]),
     });
   const seen = new Set<string>();
@@ -1123,36 +1144,51 @@ export function buildCharacter(
   const languages = [...languageRule.granted, ...draft.languages].map(
     (id) => context.languageNames.get(id) ?? titleWords(id),
   );
-  const featPicks = Object.values(draft.featPicks ?? {}).flat();
-  const skillIds = new Set<string>(SKILLS.map((skill) => skill.id));
-  const skills = [
-    ...new Set([
-      ...(context.builderBackground?.skills ?? []),
-      ...draft.classSkills,
-      ...draft.speciesSkills,
-      ...featPicks.filter((id) => skillIds.has(id)),
-    ]),
-  ];
+  const skills = proficientSkills(draft, context);
   const itemName = (id: string) => context.items.get(id)?.name ?? titleWords(id);
-  const toolNames = [
-    ...TOOL_SLOTS.flatMap((slot) => draft.toolPicks?.[slot] ?? []),
-    ...featPicks.filter((id) => !skillIds.has(id)),
-  ].map(itemName);
-  const speciesProficiencies = [...(context.builderSpecies?.tools ?? [])];
-  const weaponNames = context.builderSpecies?.weapons ?? [];
-  if (toolNames.length || speciesProficiencies.length || weaponNames.length)
+  const proficiencyFeature = (
+    source: string,
+    tools: string[],
+    grants: FeatureGrants = {},
+    weaponNames: string[] = [],
+  ) => {
+    if (!tools.length && !weaponNames.length) return;
     features.push({
       id: makeId(),
-      name: context.labels.proficiencies ?? speciesName,
-      source: speciesName,
-      notes: [...toolNames, ...speciesProficiencies, ...weaponNames].join(', '),
+      name: context.labels.proficiencies ?? source,
+      source,
+      notes: [...tools, ...weaponNames].join(', '),
       grants: {
-        ...(toolNames.length || speciesProficiencies.length
-          ? { tools: [...speciesProficiencies, ...toolNames] }
-          : {}),
-        ...(weaponNames.length ? { weaponNames: [...weaponNames] } : {}),
+        ...(tools.length ? { tools } : {}),
+        ...(weaponNames.length ? { weaponNames } : {}),
+        ...grants,
       },
     });
+  };
+  const localName = (name: string) => context.items.get(slugifySpell(name))?.name ?? name;
+  const toolPick = (slot: ToolSlot) =>
+    [draft.toolPicks?.[slot] ?? ''].filter(Boolean).map(itemName);
+  proficiencyFeature(className, (draft.classTools ?? []).map(itemName), {
+    toolChoice: 'class',
+  });
+  proficiencyFeature(
+    context.names.background ?? context.background?.name ?? '',
+    toolPick('background'),
+    {
+      toolChoice: 'background',
+    },
+  );
+  proficiencyFeature(
+    speciesName,
+    [...(context.builderSpecies?.tools ?? []).map(localName), ...toolPick('species')],
+    {},
+    (context.builderSpecies?.weapons ?? []).map(localName),
+  );
+  for (const slot of FEAT_SLOTS)
+    proficiencyFeature(
+      context.feats?.[slot]?.name ?? '',
+      (draft.featPicks?.[slot] ?? []).filter((id) => !SKILL_IDS.has(id)).map(itemName),
+    );
   const info = (map: BuildContext['featInfo'], id: string) =>
     map?.get(id) ?? { name: titleWords(id), notes: '' };
   if (draft.extraFeat && context.builderBackground?.featCategories?.length) {
@@ -1160,7 +1196,7 @@ export function buildCharacter(
     features.push({
       id: makeId(),
       name: feat.name,
-      source: context.background?.name ?? '',
+      source: context.names.background ?? context.background?.name ?? '',
       notes: feat.notes,
       featId: draft.extraFeat,
     });
@@ -1180,8 +1216,23 @@ export function buildCharacter(
       id: makeId(),
       name: `${context.labels.mastery ?? 'Weapon Mastery'}: ${draft.masteries.map(itemName).join(', ')}`,
       source: context.names.cls,
-      notes: '',
+      notes: draft.masteries
+        .flatMap((id) => {
+          const mastery = context.items.get(id)?.mastery;
+          return mastery ? [`${itemName(id)}: ${mastery}`] : [];
+        })
+        .join('\n'),
+      grants: { masteries: [...draft.masteries] },
     });
+  if (draft.strike) {
+    const strike = info(context.strikeInfo, draft.strike);
+    features.push({
+      id: makeId(),
+      name: strike.name,
+      source: context.names.cls,
+      notes: strike.notes,
+    });
+  }
   for (const id of [...(draft.invocations ?? []), ...(draft.metamagic ?? [])]) {
     const option = info(context.optionInfo, id);
     features.push({
@@ -1189,6 +1240,7 @@ export function buildCharacter(
       name: option.name,
       source: context.names.cls,
       notes: option.notes,
+      optionalFeatureId: id,
     });
   }
   for (const improvement of draft.improvements ?? []) {
@@ -1206,19 +1258,50 @@ export function buildCharacter(
       source: `${context.names.cls} ${improvement.level}`,
       notes: [
         feat.notes,
-        improvement.abilities.map((key) => `+1 ${key.toUpperCase()}`).join(', '),
+        ABILITY_KEYS.flatMap((key) => {
+          const bonus = improvement.abilities.filter((item) => item === key).length;
+          return bonus
+            ? [`+${bonus} ${context.labels.abilities?.[key] ?? ABILITY_NAMES[key]}`]
+            : [];
+        }).join(', '),
       ]
         .filter(Boolean)
         .join('\n'),
       ...(improvement.feat === ASI_FEAT ? {} : { featId: improvement.feat }),
     });
   }
+  features.push(...(context.gains?.features ?? []));
   const spells = [
     ...known(speciesSpells, speciesName, true, speciesAbility),
     ...known([...draft.cantrips, ...draft.spells], className),
-    ...known(draft.bookSpells ?? [], className, false, undefined, false),
+    ...known(
+      (draft.arcana ?? []).filter(Boolean),
+      context.labels.arcanum ?? className,
+      true,
+    ),
+    ...known(
+      [...(draft.bookSpells ?? []), ...(draft.schoolSpells ?? [])],
+      className,
+      false,
+      undefined,
+      false,
+    ),
     ...featSpells(),
   ];
+  spells.push(
+    ...(context.gains?.spells ?? []).filter(
+      (spell) => !spells.some((item) => item.spellId === spell.spellId),
+    ),
+  );
+  const weaponProficiencies = [
+    context.cls?.weaponProficiencies,
+    ...features.flatMap((feature) => [
+      ...(feature.grants?.weapons ?? []),
+      ...(feature.grants?.weaponNames ?? []),
+    ]),
+  ]
+    .filter(Boolean)
+    .join(', ');
   const base = createCharacter(draft.name.trim());
   return {
     ...base,
@@ -1226,13 +1309,18 @@ export function buildCharacter(
     className: context.cls?.id ?? '',
     subclass: context.subclass ? subclassKey(context.subclass) : '',
     level: draft.level,
+    xp: xpForLevel(draft.level),
     species: context.species?.id ?? '',
     background: custom ? custom.name.trim() : (context.background?.id ?? ''),
     ...(custom ? { toolProficiencies: custom.tool.trim() } : {}),
     abilities: scores,
     skillProficiencies: skills,
-    skillExpertise: (draft.expertise ?? []).filter((id) => skills.includes(id)),
-    languages: [...new Set(languages)].join(', '),
+    skillExpertise: [
+      ...new Set([...(draft.expertise ?? []), ...(context.gains?.expertise ?? [])]),
+    ].filter((id) => skills.includes(id)),
+    languages: [...new Set([...languages, ...(context.gains?.languages ?? [])])].join(
+      ', ',
+    ),
     hp: { current: hp, max: hp, temp: 0 },
     spellcastingAbility:
       profile?.ability ?? spells.find((spell) => spell.ability)?.ability ?? null,
@@ -1242,19 +1330,53 @@ export function buildCharacter(
       ...base.currency,
       gp: (classOption?.gp ?? 0) + (backgroundOption?.gp ?? 0),
     },
-    inventory: [
+    inventory: mergeSameItems([
       ...inventoryFor(
         classOption,
         context.items,
         makeId,
-        (index) => draft.equipmentPicks?.[equipmentKey('class', index)],
+        (index) =>
+          classOption?.items[index]?.classTool
+            ? draft.classTools?.[0]
+            : draft.equipmentPicks?.[equipmentKey('class', index)],
+        weaponProficiencies,
+        context.labels.kinds,
       ),
-      ...inventoryFor(backgroundOption, context.items, makeId, (index) =>
-        backgroundOption?.items[index]?.choice === context.builderBackground?.tool
-          ? draft.toolPicks?.background
-          : draft.equipmentPicks?.[equipmentKey('background', index)],
+      ...inventoryFor(
+        backgroundOption,
+        context.items,
+        makeId,
+        (index) =>
+          backgroundOption?.items[index]?.choice === context.builderBackground?.tool
+            ? draft.toolPicks?.background
+            : draft.equipmentPicks?.[equipmentKey('background', index)],
+        weaponProficiencies,
+        context.labels.kinds,
       ),
-    ],
+    ]),
+    resources: mergeResources(
+      [],
+      [
+        ...(context.resources ?? []),
+        ...speciesSpellResources(spells, [speciesName], draft.level),
+        ...featResources(
+          [
+            ...features,
+            ...FEAT_SLOTS.flatMap((slot) => {
+              const featId = feats[slot];
+              return featId
+                ? [{ featId, name: context.feats?.[slot]?.name ?? titleWords(featId) }]
+                : [];
+            }),
+          ],
+          draft.level,
+        ),
+      ],
+    ).map((resource) => ({
+      ...resource,
+      id: makeId(),
+    })),
+    ...(context.locale ? { contentLocale: context.locale } : {}),
     features,
     createdAt: now,
     updatedAt: now,
@@ -1338,6 +1460,7 @@ export function isCreatorDraft(value: unknown): value is CreatorDraft {
     keyed(value.featPicks, FEAT_SLOTS, (item) => strings(item, 6)) &&
     (value.extraFeat === undefined || text(value.extraFeat)) &&
     optionalStrings(value.bookSpells, 60) &&
+    optionalStrings(value.schoolSpells, 9) &&
     (value.improvements === undefined ||
       (Array.isArray(value.improvements) &&
         value.improvements.length <= 10 &&
@@ -1355,7 +1478,17 @@ export function isCreatorDraft(value: unknown): value is CreatorDraft {
     (value.fightingStyle === undefined || text(value.fightingStyle)) &&
     optionalStrings(value.expertise, 10) &&
     optionalStrings(value.invocations, 12) &&
-    optionalStrings(value.metamagic, 10)
+    optionalStrings(value.metamagic, 10) &&
+    optionalStrings(value.classTools, 6) &&
+    optionalStrings(value.bonusSkills, 6) &&
+    (value.strike === undefined || text(value.strike)) &&
+    optionalStrings(value.arcana, 4) &&
+    (value.gainPicks === undefined ||
+      (record(value.gainPicks) &&
+        Object.keys(value.gainPicks).length <= 80 &&
+        Object.entries(value.gainPicks).every(
+          ([key, item]) => text(key) && strings(item, 20),
+        )))
   );
 }
 

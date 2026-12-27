@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Sparkles, X } from 'lucide-react';
 import { Button, ToggleChip } from '@/features/ui/primitives';
+import { useUrlSearchState } from '@/features/ui/useUrlSearchState';
 import { Link } from '@/i18n/path';
 import { useT } from '@/i18n/useT';
 import {
@@ -10,8 +11,8 @@ import {
   effectiveMaxHp,
   initiativeBonus,
   isDmCharacter,
-  walkingSpeed,
 } from './model';
+import { walkingSpeed } from './situations';
 import { EffectsDialog } from './EffectsDialog';
 import { setEffectActive } from './effects';
 import { RollValue, type SectionProps } from './sections';
@@ -28,7 +29,7 @@ function StatusControls({ character, update, onLevelUp }: StatusBarProps) {
     <>
       {onLevelUp && <LevelUpReady character={character} onLevelUp={onLevelUp} />}
       <Button size="sm" onClick={() => setOpen(true)}>
-        <Sparkles size={14} aria-hidden="true" />
+        <Sparkles size={16} aria-hidden="true" />
         {t('character.effects.open')}
       </Button>
       {open &&
@@ -140,6 +141,31 @@ function ActiveEffects({ character, update }: SectionProps) {
   );
 }
 
+function TabShortcuts() {
+  const { t } = useT();
+  const { update } = useUrlSearchState();
+  return (
+    <nav
+      aria-label={t('character.sheet.tabShortcuts')}
+      className="flex w-full flex-wrap gap-2 lg:hidden"
+    >
+      {(['actions', 'spells', 'inventory'] as const).map((tab) => (
+        <Button
+          key={tab}
+          size="sm"
+          className="flex-1"
+          onClick={() => {
+            update({ tab: tab === 'actions' ? null : tab }, true);
+            document.getElementById('sheet-tabs')?.scrollIntoView({ block: 'start' });
+          }}
+        >
+          {t(`character.sheet.tabs.${tab}`)}
+        </Button>
+      ))}
+    </nav>
+  );
+}
+
 export function SheetStatusBar({ character, update, onLevelUp }: StatusBarProps) {
   const { t } = useT();
   const { rollCheck } = useSheetRoll(character, t('character.unnamed'));
@@ -196,6 +222,7 @@ export function SheetStatusBar({ character, update, onLevelUp }: StatusBarProps)
         <div className="hidden flex-wrap items-center gap-2 lg:flex">
           <StatusControls character={character} update={update} onLevelUp={onLevelUp} />
         </div>
+        <TabShortcuts />
       </section>
       <div className="mb-4 flex flex-wrap items-center gap-2 lg:hidden">
         <StatusControls character={character} update={update} onLevelUp={onLevelUp} />

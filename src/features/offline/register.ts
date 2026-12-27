@@ -38,6 +38,13 @@ export function watchConnection() {
   window.addEventListener('offline', update);
 }
 
+function rememberLoadedFiles(container: ServiceWorkerContainer) {
+  container.controller?.postMessage({
+    type: 'REMEMBER',
+    urls: performance.getEntriesByType('resource').map((entry) => entry.name),
+  });
+}
+
 export async function registerServiceWorker(
   enabled = import.meta.env.PROD,
   base = import.meta.env.BASE_URL,
@@ -45,9 +52,11 @@ export async function registerServiceWorker(
   if (!enabled || !('serviceWorker' in navigator)) return null;
   const container = navigator.serviceWorker;
   useOfflineStore.setState({ controlled: Boolean(container.controller) });
-  container.addEventListener('controllerchange', () =>
-    useOfflineStore.setState({ controlled: true }),
-  );
+  const firstVisit = !container.controller;
+  container.addEventListener('controllerchange', () => {
+    useOfflineStore.setState({ controlled: true });
+    if (firstVisit) rememberLoadedFiles(container);
+  });
   try {
     const registration = await container.register(`${base}sw.js`, { scope: base });
     const offer = (worker: ServiceWorker | null) => {

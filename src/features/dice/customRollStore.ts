@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { followStoredChanges, fumbleStorage } from '@/features/storage/safeStorage';
+import { protectedStorage, readable } from '@/features/storage/keptData';
+import { followStoredChanges } from '@/features/storage/safeStorage';
 import type { DamageComponent } from './damage';
 import type { RollMode } from './engine';
 import { isCustomRoll } from './validation';
@@ -80,16 +81,17 @@ export const useCustomRollStore = create<CustomRollState>()(
     {
       name: 'fumble-custom-rolls',
       version: 1,
-      storage: fumbleStorage,
+      storage: protectedStorage(1),
       partialize: (state) => ({ customRolls: state.customRolls }),
       migrate: (persisted) => persisted as CustomRollState,
       merge: (persisted, current) => {
-        const rolls = (persisted as { customRolls?: unknown } | undefined)?.customRolls;
+        const rolls = readable('fumble-custom-rolls', persisted, (value) => {
+          const stored = (value as { customRolls?: unknown } | null)?.customRolls;
+          return Array.isArray(stored) ? stored : null;
+        });
         return {
           ...current,
-          customRolls: Array.isArray(rolls)
-            ? rolls.filter(isCustomRoll).slice(0, MAX_CUSTOM_ROLLS)
-            : [],
+          customRolls: (rolls ?? []).filter(isCustomRoll).slice(0, MAX_CUSTOM_ROLLS),
         };
       },
     },

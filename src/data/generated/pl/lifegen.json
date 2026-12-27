@@ -999,7 +999,7 @@
       "caption": "Sprawy magiczne",
       "rows": [
         [
-          "Zaklęcie wywołało u ciebie stan {@condition charmed} lub {@condition frightened}."
+          "Zaklęcie wywołało u ciebie stan {@condition charmed||Oczarowany} lub {@condition frightened||Przestraszony}."
         ],
         [
           "Zostałeś ranny w wyniku działania zaklęcia."
@@ -1017,7 +1017,7 @@
           "Zostałeś dotknięty magią teleportacji."
         ],
         [
-          "Przez jakiś czas miałeś stan {@condition invisible}."
+          "Przez jakiś czas miałeś stan {@condition invisible||Niewidzialny}."
         ],
         [
           "Przejrzałeś iluzję i rozpoznałeś, czym była."
@@ -1121,7 +1121,7 @@
           "Zobaczyłeś demona i uciekłeś, zanim mógł ci coś zrobić."
         ],
         [
-          "Kusił cię diabeł. Wykonaj rzut obronny na Mądrość ze ST {@dc 10}. Przy porażce twój charakter przesuwa się o jeden stopień w stronę zła (jeśli nie jest już zły) i zaczynasz grę z dodatkowymi {@dice 1d20+50} sz."
+          "Kusił cię diabeł. Wykonaj rzut obronny na Mądrość ze {@dc 10}. Przy porażce twój charakter przesuwa się o jeden stopień w stronę zła (jeśli nie jest już zły) i zaczynasz grę z dodatkowymi {@dice 1d20+50} sz."
         ],
         [
           "Obudziłeś się pewnego ranka wiele kilometrów od domu i nie miałeś pojęcia, jak się tam dostałeś."
@@ -1232,7 +1232,7 @@
           "Zamieniono cię w ropuchę i pozostałeś w tej postaci przez {@dice 1d4} tygodni."
         ],
         [
-          "Zostałeś {@condition petrified} i przez jakiś czas byłeś kamiennym posągiem, dopóki ktoś cię nie uwolnił."
+          "Zostałeś {@condition petrified||Skamieniały} i przez jakiś czas byłeś kamiennym posągiem, dopóki ktoś cię nie uwolnił."
         ],
         [
           "Zniewoliła cię wiedźma, satyr lub inna istota i żyłeś w jej niewoli przez {@dice 1d6} lat."

@@ -1,5 +1,5 @@
 import { Minus, Plus, Trash2 } from 'lucide-react';
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { NumberField } from '@/features/character/fields';
 import { SelectField, TextField } from '@/features/dpr/Fields';
 import { Button, IconButton } from '@/features/ui/primitives';
@@ -49,7 +49,7 @@ function Panel({
   return (
     <section className={panelClass('flex flex-col gap-3 p-4')}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold text-ink-50">{title}</h2>
+        <h2 className="panel-title">{title}</h2>
         {action}
       </div>
       {children}
@@ -80,13 +80,23 @@ function TextAreaField({
   );
 }
 
-export function DetailsPanel({ faction }: { faction: Faction }) {
+export function DetailsPanel({
+  faction,
+  focusName = false,
+}: {
+  faction: Faction;
+  focusName?: boolean;
+}) {
   const { t } = useT();
+  const fields = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (focusName) fields.current?.querySelector('input')?.focus();
+  }, [focusName]);
   const set = (patch: Partial<Faction>) =>
     store().edit(faction.id, (item) => ({ ...item, ...patch }));
   return (
     <Panel title={t('factions.details.title')}>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div ref={fields} className="grid gap-3 grid-cols-1 sm:grid-cols-2">
         <TextField
           label={t('factions.details.name')}
           value={faction.name}
@@ -174,7 +184,7 @@ export function StandingPanel({ faction }: { faction: Faction }) {
 
   return (
     <Panel title={t('factions.standing.title')}>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 grid-cols-1 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
           <p className="text-sm text-ink-300">{t('factions.standing.party')}</p>
           <p className="text-2xl font-bold text-ink-50" aria-live="polite">
@@ -271,8 +281,8 @@ export function StandingPanel({ faction }: { faction: Faction }) {
                 }
               />
               <IconButton
+                variant="remove"
                 label={t('factions.renown.removeRank', { n: index + 1 })}
-                variant="ghost"
                 onClick={() =>
                   setRanks(faction.ranks.filter((row) => row.id !== item.id))
                 }
@@ -400,8 +410,8 @@ export function ClocksPanel({ faction }: { faction: Faction }) {
                 <Plus size={16} aria-hidden="true" />
               </IconButton>
               <IconButton
+                variant="remove"
                 label={t('factions.clocks.remove', { name })}
-                variant="ghost"
                 onClick={() =>
                   store().edit(faction.id, (item) => ({
                     ...item,
@@ -456,7 +466,7 @@ export function MembersPanel({ faction }: { faction: Faction }) {
             key={member.id}
             role="group"
             aria-label={name}
-            className="grid items-end gap-2 rounded-lg border border-ink-700 p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)_auto]"
+            className="grid items-end gap-2 rounded-lg border border-ink-700 p-3 grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)_auto]"
           >
             <TextField
               label={t('factions.members.name')}
@@ -477,8 +487,8 @@ export function MembersPanel({ faction }: { faction: Faction }) {
               onChange={(note) => change(member.id, { note })}
             />
             <IconButton
+              variant="remove"
               label={t('factions.members.remove', { name })}
-              variant="ghost"
               onClick={() =>
                 setMembers(faction.members.filter((row) => row.id !== member.id))
               }
@@ -507,7 +517,7 @@ export function RelationsPanel({
       {others.length === 0 ? (
         <p className="text-sm text-ink-300">{t('factions.relations.none')}</p>
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 grid-cols-1 sm:grid-cols-2">
           {others.map((other) => (
             <SelectField
               key={other.id}
@@ -537,7 +547,7 @@ export function LogPanel({ faction }: { faction: Faction }) {
   return (
     <Panel title={t('factions.log.title')}>
       <form
-        className="grid items-end gap-2 sm:grid-cols-[10rem_minmax(0,1fr)_auto]"
+        className="grid items-end gap-2 grid-cols-1 sm:grid-cols-[10rem_minmax(0,1fr)_auto]"
         onSubmit={(event) => {
           event.preventDefault();
           store().addLog(faction.id, {
@@ -582,8 +592,8 @@ export function LogPanel({ faction }: { faction: Faction }) {
                 <p className="whitespace-pre-wrap text-ink-100">{entry.text}</p>
               </div>
               <IconButton
+                variant="remove"
                 label={t('factions.log.remove')}
-                variant="ghost"
                 size="sm"
                 onClick={() => store().removeLog(faction.id, entry.id)}
               >

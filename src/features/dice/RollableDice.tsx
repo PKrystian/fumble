@@ -1,3 +1,4 @@
+import { diceText } from '@/features/dice/diceText';
 import { useContext } from 'react';
 import { useT } from '@/i18n/useT';
 import { StaticReading } from '@/features/ui/staticReading';
@@ -20,7 +21,7 @@ export function RollableDice({
   variant = 'damage',
 }: RollableDiceProps) {
   const roll = useRollStore((s) => s.roll);
-  const { t } = useT();
+  const { t, locale } = useT();
   const staticReading = useContext(StaticReading);
   if (staticReading) return <span>{display}</span>;
 
@@ -33,7 +34,7 @@ export function RollableDice({
     <button
       type="button"
       onClick={() => roll(expression, 'normal', label)}
-      title={t('dice.rollTitle', { expression })}
+      title={t('dice.rollTitle', { expression: diceText(expression, locale) })}
       className={`inline cursor-pointer rounded align-baseline font-medium underline decoration-dotted underline-offset-2 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-arcane-500 ${color}`}
     >
       {display}

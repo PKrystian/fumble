@@ -108,9 +108,7 @@ test('encounter scoped and full backup restore', async ({ page }) => {
   ).toHaveCount(0);
   await page.goto('/data/');
   const downloading = page.waitForEvent('download');
-  await page
-    .getByRole('button', { name: 'Encounter Builder: download a backup' })
-    .click();
+  await page.getByRole('button', { name: 'Download backup: Encounter Builder' }).click();
   const download = await downloading;
   const contents = await readFile((await download.path())!);
   await page.evaluate(() =>
@@ -120,9 +118,9 @@ test('encounter scoped and full backup restore', async ({ page }) => {
     ),
   );
   await page.goto('/dm/encounter/');
-  await page.getByRole('button', { name: 'Remove Wight', exact: true }).click();
+  await page.getByRole('button', { name: 'Delete Wight', exact: true }).click();
   await page.goto('/data/');
-  const restoreTool = 'Encounter Builder: restore from a file';
+  const restoreTool = 'Restore from file: Encounter Builder';
   await chooseToolBackup(page, restoreTool, {
     name: 'broken.json',
     mimeType: 'application/json',
@@ -159,7 +157,7 @@ test('encounter scoped and full backup restore', async ({ page }) => {
     JSON.parse(fullContents.data['fumble-encounter']).state.draft.monsters[0].id,
   ).toBe('wight');
   await page.goto('/dm/encounter/');
-  await page.getByRole('button', { name: 'Remove Wight', exact: true }).click();
+  await page.getByRole('button', { name: 'Delete Wight', exact: true }).click();
   await page.goto('/data/');
   await page
     .locator('input[type=file]')

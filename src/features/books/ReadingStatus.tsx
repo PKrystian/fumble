@@ -1,3 +1,4 @@
+import { Download, Trash2 } from 'lucide-react';
 import { useT } from '@/i18n/useT';
 import { Link } from '@/i18n/path';
 import { Button } from '@/features/ui/primitives';
@@ -70,6 +71,7 @@ export function ReadingStatus({ allowClear = false }: { allowClear?: boolean }) 
                       downloadTextFile(raw, 'fumble-book-reading-original.json')
                     }
                   >
+                    <Download size={16} aria-hidden="true" />{' '}
                     {t('books.downloadOriginal')}
                   </Button>
                 )}
@@ -93,7 +95,7 @@ export function ReadingStatus({ allowClear = false }: { allowClear?: boolean }) 
         <div className="flex flex-wrap items-center gap-3">
           <p className="text-sm text-ink-300">{t('books.readingLocal')}</p>
           <Button variant="danger" size="sm" onClick={() => void clearHistory()}>
-            {t('books.clearHistory')}
+            <Trash2 size={16} aria-hidden="true" /> {t('books.clearHistory')}
           </Button>
         </div>
       )}

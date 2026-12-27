@@ -72,7 +72,18 @@ function Field({
 }
 
 function Backstory({ tables }: { tables: LifeTables }) {
-  const { t } = useT();
+  const { t, locale } = useT();
+  const races = RACES.map((race, index) => ({
+    race,
+    label: tables.race!.rows[index]!.text[0] ?? race,
+  })).sort((a, b) => a.label.localeCompare(b.label, locale));
+  const byCaption = (keys: readonly string[], kind: string) =>
+    [...keys].sort((a, b) =>
+      tables[`${kind}-${a}`]!.caption.localeCompare(
+        tables[`${kind}-${b}`]!.caption,
+        locale,
+      ),
+    );
   const options = useBackstoryStore((state) => state.options);
   const result = useBackstoryStore((state) => state.result);
   const setOptions = useBackstoryStore((state) => state.setOptions);
@@ -82,6 +93,7 @@ function Backstory({ tables }: { tables: LifeTables }) {
   const classId = useId();
   const ageId = useId();
   const [copied, setCopied] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [adding, setAdding] = useState(false);
   const [notice, setNotice] = useState<{ id: string; text: string } | null>(null);
   const text = result
@@ -97,8 +109,10 @@ function Backstory({ tables }: { tables: LifeTables }) {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
+      setFailed(false);
     } catch {
       setCopied(false);
+      setFailed(true);
     }
   };
 
@@ -115,9 +129,9 @@ function Backstory({ tables }: { tables: LifeTables }) {
               }
             >
               <option value="">{t('backstory.random')}</option>
-              {RACES.map((race, index) => (
+              {races.map(({ race, label }) => (
                 <option key={race} value={race}>
-                  {tables.race!.rows[index]!.text[0]}
+                  {label}
                 </option>
               ))}
             </Select>
@@ -129,7 +143,7 @@ function Backstory({ tables }: { tables: LifeTables }) {
               onChange={(event) => setOptions({ background: event.target.value })}
             >
               <option value="">{t('backstory.random')}</option>
-              {BACKGROUNDS.map((background) => (
+              {byCaption(BACKGROUNDS, 'background').map((background) => (
                 <option key={background} value={background}>
                   {tables[`background-${background}`]!.caption}
                 </option>
@@ -143,7 +157,7 @@ function Backstory({ tables }: { tables: LifeTables }) {
               onChange={(event) => setOptions({ className: event.target.value })}
             >
               <option value="">{t('backstory.random')}</option>
-              {CLASSES.map((className) => (
+              {byCaption(CLASSES, 'class').map((className) => (
                 <option key={className} value={className}>
                   {tables[`class-${className}`]!.caption}
                 </option>
@@ -203,6 +217,11 @@ function Backstory({ tables }: { tables: LifeTables }) {
           </Button>
         </div>
         <div role="status" className="text-sm">
+          {failed && (
+            <p role="alert" className="notice notice-error">
+              {t('common.clipboardError')}
+            </p>
+          )}
           {notice && (
             <span className="text-ink-300">
               {notice.text}{' '}

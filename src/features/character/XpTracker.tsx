@@ -119,7 +119,7 @@ export function XpTracker({
         </button>
         {progress.next !== null && (
           <progress
-            className="h-1.5 w-16 accent-arcane-500"
+            className="progress-bar w-16"
             value={Math.max(0, Math.min(progress.next, character.xp) - progress.floor)}
             max={progress.next - progress.floor}
             aria-label={t('character.xp.progress', { level: character.level + 1 })}
@@ -151,7 +151,7 @@ export function LevelUpReady({
   if (!progress.ready) return null;
   return (
     <Button size="sm" variant="primary" onClick={onLevelUp}>
-      <TrendingUp size={14} aria-hidden="true" />
+      <TrendingUp size={16} aria-hidden="true" />
       {t('character.xp.ready', { level: Math.min(20, progress.reachedLevel) })}
     </Button>
   );

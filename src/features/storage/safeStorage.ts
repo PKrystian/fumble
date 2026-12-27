@@ -3,7 +3,7 @@ import { expandStored, saveWithImages } from './imageStore';
 
 export const STORAGE_ERROR_EVENT = 'fumble-storage-error';
 
-function notifyStorageError(key: string): void {
+export function notifyStorageError(key: string): void {
   if (typeof window === 'undefined') return;
   window.dispatchEvent(new CustomEvent(STORAGE_ERROR_EVENT, { detail: { key } }));
 }

@@ -88,7 +88,7 @@ export function CampaignSwitcher() {
           <MapIcon size={16} aria-hidden="true" className="shrink-0" />
           <span className="truncate">{label}</span>
         </span>
-        <ChevronDown size={14} className="ml-auto shrink-0" aria-hidden="true" />
+        <ChevronDown size={16} className="ml-auto shrink-0" aria-hidden="true" />
       </Button>
       {open && (
         <div className="absolute left-0 top-full z-20 mt-1 w-full max-w-[calc(100vw-2rem)] overflow-hidden rounded-md border border-ink-700 bg-ink-900 py-1 shadow-xl">

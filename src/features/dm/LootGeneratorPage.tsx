@@ -1,9 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Dices } from 'lucide-react';
 import { getCategory } from '@/features/compendium/categories';
 import { useCategoryItems } from '@/features/compendium/useCategoryItems';
 import { isDmCharacter } from '@/features/character/model';
-import { useCharacterList } from '@/features/character/store';
+import { useCharacterList, useCharacterStore } from '@/features/character/store';
 import { Button, ToggleChip } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
 import { useContentModeStore } from '@/features/ui/contentModeStore';
@@ -12,6 +12,7 @@ import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
 import { TIERS, tierForLevel } from './loot';
 import {
+  LOOT_KEY,
   MAX_PARTY_COUNT,
   validPartyNumber,
   type LootContext,
@@ -35,6 +36,13 @@ export function LootGeneratorPage() {
   const { data, blocked, updateSettings, addResult, updateResult } = useLootStore();
   const settings = data.settings;
   const characters = useCharacterList();
+  useEffect(() => {
+    const own = Object.values(useCharacterStore.getState().characters).some(
+      (item) => !isDmCharacter(item),
+    );
+    if (localStorage.getItem(LOOT_KEY) === null && own)
+      useLootStore.getState().updateSettings({ source: 'saved' });
+  }, []);
   const edition = useContentModeStore((state) => state.mode);
   const [retryKey, setRetryKey] = useState(0);
   const { status, items } = useCategoryItems(
@@ -215,7 +223,6 @@ export function LootGeneratorPage() {
                     key={tier.id}
                     active={tier.id === context.tierId}
                     className="text-left"
-                    aria-label={`${t('dm.loot.tierLabel', { n: tier.id })} ${t('dm.loot.tierLevels', { min: tier.minLevel, max: tier.maxLevel })}`}
                     onClick={() =>
                       updateSettings(
                         settings.mode === 'tier'
@@ -227,7 +234,7 @@ export function LootGeneratorPage() {
                     <span>
                       <span className="block font-semibold">
                         {t('dm.loot.tierLabel', { n: tier.id })}
-                      </span>
+                      </span>{' '}
                       <span className="block text-xs">
                         {t('dm.loot.tierLevels', {
                           min: tier.minLevel,
@@ -304,23 +311,13 @@ export function LootGeneratorPage() {
           </details>
         )}
         <div className="flex flex-wrap gap-2">
-          {settings.mode === 'party' && (
-            <Button
-              size="lg"
-              disabled={!ready || minorPool.candidates.length === 0}
-              onClick={() => generate('minor')}
-            >
-              <Dices size={18} aria-hidden="true" />
-              {t('dm.loot.minorReward')}
-            </Button>
-          )}
           <Button
             size="lg"
             variant="primary"
             disabled={!ready || mainPool.candidates.length === 0}
             onClick={() => generate('major')}
           >
-            <Dices size={20} aria-hidden="true" />
+            <Dices size={16} aria-hidden="true" />
             {t(
               settings.mode === 'party'
                 ? 'dm.loot.majorReward'
@@ -329,12 +326,22 @@ export function LootGeneratorPage() {
                   : 'dm.loot.rollWildcardLoot',
             )}
           </Button>
+          {settings.mode === 'party' && (
+            <Button
+              size="lg"
+              disabled={!ready || minorPool.candidates.length === 0}
+              onClick={() => generate('minor')}
+            >
+              <Dices size={16} aria-hidden="true" />
+              {t('dm.loot.minorReward')}
+            </Button>
+          )}
         </div>
         {settings.mode === 'party' && (
           <p className="text-sm text-ink-400">{t('dm.loot.minorMajorNote')}</p>
         )}
       </fieldset>
-      <div aria-live="polite" aria-atomic="true" className="min-h-6">
+      <div aria-live="polite" aria-atomic="true" className="empty:hidden">
         <p
           key={message.sequence}
           role={message.error ? 'alert' : undefined}

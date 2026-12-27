@@ -75,14 +75,14 @@
     "name": "Boska interwencja 2024",
     "entries": [
       "Możnie używać jednocześnie wersji Boskiej Interwencji z 2014 i 2024 roku. Po sukcesie którejkolwiek wersji nie możnie używać żadnej z nich przez 7 dni.",
-      "Przy wersji 2024 czas rzucania nie może przekraczać 1 minuty. Jeśli cecha rzuci {@spell Revivify|XPHB} albo {@spell Greater Restoration|XPHB}, nie można użyć jej do rzucenia tego zaklęcia ponownie przez kolejny tydzień."
+      "Przy wersji 2024 czas rzucania nie może przekraczać 1 minuty. Jeśli cecha rzuci {@spell Revivify|XPHB|Ożywienie} albo {@spell Greater Restoration|XPHB|Większe Przywrócenie}, nie można użyć jej do rzucenia tego zaklęcia ponownie przez kolejny tydzień."
     ],
     "subtitle": "Zasada Fumble"
   },
   "prone-dexterity-saves": {
     "name": "Powalenie: rzuty na Zręczność",
     "entries": [
-      "Będąc Powalonym, masz {@variantrule Disadvantage|XPHB} w rzutach obronnych na Zręczność."
+      "Będąc Powalonym, masz {@variantrule Disadvantage|XPHB|utrudnienie} w rzutach obronnych na Zręczność."
     ],
     "subtitle": "Zasada Fumble"
   },
@@ -155,7 +155,7 @@
   "long-distance-teleportation": {
     "name": "Teleportacja dalekodystansowa",
     "entries": [
-      "Kręgi teleportacyjne oddalone od podróżnika o więcej niż kilka mil nie działają. {@spell Teleport|XPHB} na dalekim dystansie jest niestabilna, a jej zmienione parametry i komplikacje ustala Mistrz Gry."
+      "Kręgi teleportacyjne oddalone od podróżnika o więcej niż kilka mil nie działają. {@spell Teleport|XPHB|Teleportacja} na dalekim dystansie jest niestabilna, a jej zmienione parametry i komplikacje ustala Mistrz Gry."
     ],
     "subtitle": "Zasada Fumble"
   },
@@ -425,15 +425,15 @@
             "rows": [
               [
                 "Mikstury",
-                "{@item Alchemist's Supplies|XPHB} (Inteligencja)"
+                "{@item Alchemist's Supplies|XPHB|Przybory Alchemika} (Inteligencja)"
               ],
               [
                 "Trucizny",
-                "{@item Poisoner's Kit|XPHB} lub {@item Herbalism Kit|XPHB} (Inteligencja)"
+                "{@item Poisoner's Kit|XPHB|Zestaw Truciciela} lub {@item Herbalism Kit|XPHB|Zestaw Zielarski} (Inteligencja)"
               ],
               [
                 "Maści, balsamy i pasty alchemiczne",
-                "{@item Herbalism Kit|XPHB} lub {@item Alchemist's Supplies|XPHB} (Mądrość)"
+                "{@item Herbalism Kit|XPHB|Zestaw Zielarski} lub {@item Alchemist's Supplies|XPHB|Przybory Alchemika} (Mądrość)"
               ],
               [
                 "Zwoje czarów",
@@ -730,7 +730,7 @@
         "type": "entries",
         "name": "Czas trwania i przerwanie",
         "entries": [
-          "Wyszkolenie trwa 8 godzin i może być wykonywane raz dziennie. Podczas aktywności postać może podejmować tylko działania dozwolone podczas {@variantrule Long Rest|XPHB}. Walka, rzucanie zaklęć, intensywny wysiłek lub inne znaczące rozproszenie przerywają aktywność i nie przynosi ona żadnych efektów."
+          "Wyszkolenie trwa 8 godzin i może być wykonywane raz dziennie. Podczas aktywności postać może podejmować tylko działania dozwolone podczas {@variantrule Long Rest|XPHB|długiego odpoczynku}. Walka, rzucanie zaklęć, intensywny wysiłek lub inne znaczące rozproszenie przerywają aktywność i nie przynosi ona żadnych efektów."
         ]
       },
       {
@@ -1233,37 +1233,37 @@
             "rows": [
               [
                 "{@firearm Explosion Grenade|Fumble|Wybuch}",
-                "{@spell Shatter|XPHB}",
+                "{@spell Shatter|XPHB|Roztrzaskanie}",
                 "-",
                 "50"
               ],
               [
                 "{@firearm Greater Explosion Grenade|Fumble|Większy wybuch}",
-                "{@spell Fireball|XPHB}",
+                "{@spell Fireball|XPHB|Kula Ognia}",
                 "Połowa obrażeń jest odgłuszająca",
                 "300"
               ],
               [
                 "{@firearm Smoke Grenade|Fumble|Dymny}",
-                "{@spell Fog Cloud|XPHB}",
+                "{@spell Fog Cloud|XPHB|Chmura Mgły}",
                 "-",
                 "20"
               ],
               [
                 "{@firearm Flashbang Grenade|Fumble|Granat hukowy}",
-                "{@spell Confusion|XPHB}",
+                "{@spell Confusion|XPHB|Dezorientacja}",
                 "Czas trwania skrócony do 1 rundy",
                 "60"
               ],
               [
                 "{@firearm Gas Grenade|Fumble|Gazowy}",
-                "{@spell Stinking Cloud|XPHB}",
+                "{@spell Stinking Cloud|XPHB|Cuchnąca Chmura}",
                 "Czas trwania 10 minut",
                 "100"
               ],
               [
                 "{@firearm Mustard Gas Grenade|Fumble|Gaz musztardowy}",
-                "{@spell Cloudkill|XPHB}",
+                "{@spell Cloudkill|XPHB|Chmura Śmierci}",
                 "Czas trwania 10 minut",
                 "500"
               ]
@@ -1287,7 +1287,7 @@
               ],
               [
                 "{@firearm Fire Spray|Fumble|Ogień}",
-                "{@spell Burning Hands|XPHB} na 3. poziomie",
+                "{@spell Burning Hands|XPHB|Płonące Dłonie} na 3. poziomie",
                 "Cele zaczynają płonąć",
                 "20 sz"
               ],
@@ -1299,7 +1299,7 @@
               ],
               [
                 "{@firearm Acid Spray|Fumble|Kwas}",
-                "{@spell Tasha's Caustic Brew|XPHB}",
+                "{@spell Tasha's Caustic Brew|XPHB|Żrący Wywar Tashy}",
                 "-",
                 "100 sz"
               ]
@@ -1336,7 +1336,7 @@
             "type": "entries",
             "name": "Zacięcie",
             "entries": [
-              "Gdy podczas rzutu na trafienie dowolną bronią palną wypadnie naturalna 1, broń się zacina. Zaklęcie {@spell Mending|XPHB} wymaga akcji oraz testu Zręczności ({@skill Sleight of Hand|XPHB}) z narzędziami rusznikarskimi. ST wynosi 15 dla broni wybuchowej i 20 dla pneumatycznej. Przy przewadze lub utrudnieniu zacięcie sprawdza się na kości, która faktycznie zdecydowała o wyniku ataku."
+              "Gdy podczas rzutu na trafienie dowolną bronią palną wypadnie naturalna 1, broń się zacina. Zaklęcie {@spell Mending|XPHB|Naprawa} wymaga akcji oraz testu Zręczności ({@skill Sleight of Hand|XPHB}) z narzędziami rusznikarskimi. ST wynosi 15 dla broni wybuchowej i 20 dla pneumatycznej. Przy przewadze lub utrudnieniu zacięcie sprawdza się na kości, która faktycznie zdecydowała o wyniku ataku."
             ]
           }
         ]

@@ -225,6 +225,7 @@ describe('compendium rows for equipment', () => {
       properties: '',
       range: '',
       entries: [],
+      _homebrew: true,
       ...changes,
     }) as ItemEntry;
 

@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { followStoredChanges, fumbleStorage } from '@/features/storage/safeStorage';
+import { mergeStored, protectedStorage } from '@/features/storage/keptData';
+import { followStoredChanges } from '@/features/storage/safeStorage';
 import {
   defaultScreen,
   DM_SCREEN_KEY,
@@ -108,11 +109,10 @@ export const useScreenStore = create<ScreenState>()(
     {
       name: DM_SCREEN_KEY,
       version: DM_SCREEN_VERSION,
-      storage: fumbleStorage,
+      storage: protectedStorage(DM_SCREEN_VERSION),
       partialize: ({ tabs, activeId }) => ({ tabs, activeId }),
       migrate: (persisted, version) => migrateScreen(persisted, version) as ScreenData,
-      merge: (persisted, current) =>
-        isScreenData(persisted) ? { ...current, ...persisted } : current,
+      merge: mergeStored(DM_SCREEN_KEY, isScreenData),
     },
   ),
 );

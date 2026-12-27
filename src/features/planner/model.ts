@@ -1,3 +1,5 @@
+import type { ClassEntry } from '@/data/compendium/types';
+import { classLevel, type Character } from '@/features/character/model';
 import type {
   SpellbookClass,
   SpellbookEdition,
@@ -39,17 +41,68 @@ export function emptyPlans(): PlansData {
   return { plans: [] };
 }
 
+export type PlanStart = Pick<Plan, 'levels' | 'subclasses'>;
+
+export function matchingClass(
+  options: readonly ClassEntry[],
+  value: string,
+): ClassEntry | undefined {
+  const wanted = value.trim().toLowerCase();
+  return options.find(
+    (item) =>
+      item.id === wanted ||
+      item.name.toLowerCase() === wanted ||
+      item.englishName?.toLowerCase() === wanted,
+  );
+}
+
+export function planStart(
+  character: Character,
+  options: readonly ClassEntry[],
+  mainClass: string,
+): PlanStart {
+  const rows = [
+    {
+      classId: mainClass,
+      subclass:
+        matchingClass(options, character.className)?.id === mainClass
+          ? character.subclass
+          : '',
+      level: classLevel(character),
+    },
+    ...character.multiclass.flatMap((entry) => {
+      const cls = matchingClass(options, entry.className);
+      return cls
+        ? [{ classId: cls.id, subclass: entry.subclass, level: entry.level }]
+        : [];
+    }),
+  ];
+  return {
+    levels: rows
+      .flatMap(({ classId, level }) =>
+        Array.from({ length: Math.max(1, level) }, () => ({ classId, notes: '' })),
+      )
+      .slice(0, MAX_LEVEL),
+    subclasses: Object.fromEntries(
+      rows
+        .filter(({ subclass }) => subclass.includes('|'))
+        .map(({ classId, subclass }) => [classId, subclass]),
+    ),
+  };
+}
+
 export function createPlan(
   id: string,
   settings: PlanSettings,
   classId: string,
   now: number,
+  start?: PlanStart,
 ): Plan {
   return {
     id,
     ...settings,
-    subclasses: {},
-    levels: classId ? [{ classId, notes: '' }] : [],
+    subclasses: start?.subclasses ?? {},
+    levels: start?.levels ?? (classId ? [{ classId, notes: '' }] : []),
     createdAt: now,
     updatedAt: now,
   };

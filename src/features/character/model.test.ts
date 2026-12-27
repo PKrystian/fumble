@@ -29,6 +29,12 @@ import {
   createCharacter,
   formatModifier,
   initiativeBonus,
+  abilityCheckBonus,
+  hasMastery,
+  knownMasteries,
+  parseArmorType,
+  slotPools,
+  type FeatureItem,
   isDmCharacter,
   passiveScore,
   proficiencyBonus,
@@ -280,7 +286,23 @@ describe('hit points, rests and death saves', () => {
       hp: { current: 4, max: 40, temp: 0 },
       deathSaves: { successes: 0, failures: 0 },
     });
-    expect(damageCharacter(character, 3)).toEqual({ hp: character.hp });
+    expect(damageCharacter(character, 3)).toEqual({
+      hp: character.hp,
+      deathSaves: { successes: 1, failures: 3 },
+    });
+    character.deathSaves = { successes: 3, failures: 0 };
+    expect(damageCharacter(character, 1).deathSaves).toEqual({
+      successes: 0,
+      failures: 1,
+    });
+    character.hp = { current: 10, max: 40, temp: 5 };
+    expect(damageCharacter(character, 54).deathSaves).toBeUndefined();
+    expect(damageCharacter(character, 55).deathSaves).toEqual({
+      successes: 0,
+      failures: 3,
+    });
+    character.hp = { current: 0, max: 40, temp: 5 };
+    expect(damageCharacter(character, 5).deathSaves).toBeUndefined();
   });
 
   it('applies every death save result', () => {
@@ -365,6 +387,10 @@ describe('hit points, rests and death saves', () => {
       ],
       inventory: [],
     });
+    const rage = { id: 'd', name: 'Rage', max: 4, used: 3, reset: 'oneShort' as const };
+    const raging = { ...character, resources: [rage, { ...rage, id: 'e', used: 0 }] };
+    expect(shortRest(raging).resources!.map((item) => item.used)).toEqual([2, 0]);
+    expect(longRest(raging).resources!.map((item) => item.used)).toEqual([0, 0]);
     expect(longRestHitDice({ ...character, level: 1, hitDiceUsed: 1 })).toBe(1);
     expect(longRestHitDice({ ...character, hitDiceUsed: 0 })).toBe(0);
   });
@@ -438,5 +464,86 @@ describe('concentration, conditions and attunement', () => {
       { id: 'b', name: 'Rope', quantity: 1, notes: '' },
     ];
     expect(attunedCount(character)).toBe(1);
+  });
+});
+
+describe('features that change rolls and slots', () => {
+  const feature = (patch: Partial<FeatureItem>): FeatureItem => ({
+    id: 'f',
+    name: 'Feature',
+    source: '',
+    notes: '',
+    ...patch,
+  });
+  const hero = (...features: FeatureItem[]) => ({
+    ...createCharacter('Vex'),
+    level: 5,
+    abilities: { str: 10, dex: 14, con: 10, int: 10, wis: 10, cha: 10 },
+    features,
+  });
+
+  it('adds Alert to initiative', () => {
+    expect(initiativeBonus(hero())).toBe(2);
+    expect(initiativeBonus(hero(feature({ featId: 'alert' })))).toBe(5);
+    expect(initiativeBonus(hero(feature({ featId: 'alert-phb' })))).toBe(7);
+    expect(
+      initiativeBonus({ ...hero(feature({ featId: 'alert' })), initiativeOverride: 1 }),
+    ).toBe(1);
+  });
+
+  it('adds half proficiency from Jack of All Trades', () => {
+    const modern = {
+      ...hero(feature({ grants: { halfProficiency: 'skills' } })),
+      skillProficiencies: ['stealth'],
+    };
+    const skill = (id: string) => SKILLS.find((item) => item.id === id)!;
+    expect(skillBonus(modern, skill('acrobatics'))).toBe(3);
+    expect(skillBonus(modern, skill('stealth'))).toBe(5);
+    expect(abilityCheckBonus(modern, 'dex')).toBe(2);
+    expect(initiativeBonus(modern)).toBe(2);
+    const old = hero(feature({ grants: { halfProficiency: 'checks' } }));
+    expect(skillBonus(old, skill('acrobatics'))).toBe(3);
+    expect(abilityCheckBonus(old, 'dex')).toBe(3);
+    expect(initiativeBonus(old)).toBe(3);
+  });
+
+  it('knows which weapon masteries were chosen', () => {
+    const sword = { id: 'i', name: 'Sword', quantity: 1, notes: '', itemId: 'longsword' };
+    const own = { id: 'o', name: 'Own', quantity: 1, notes: '' };
+    expect(knownMasteries(hero())).toBeNull();
+    expect(hasMastery(hero(), sword)).toBe(true);
+    const chosen = hero(
+      feature({ grants: { masteries: ['dagger'] } }),
+      feature({ grants: { masteries: ['mace'] } }),
+    );
+    expect(knownMasteries(chosen)).toEqual(new Set(['dagger', 'mace']));
+    expect(hasMastery(chosen, sword)).toBe(false);
+    expect(hasMastery(chosen, { ...sword, itemId: 'mace' })).toBe(true);
+    expect(hasMastery(chosen, own)).toBe(true);
+  });
+
+  it('keeps Pact Magic apart from regular slots', () => {
+    const slot = (level: number, long: number, short: number) => ({
+      level,
+      longRestMax: long,
+      usedLongRest: long ? 1 : 0,
+      shortRestMax: short,
+      usedShortRest: 0,
+    });
+    expect(
+      slotPools({ spellSlots: [slot(2, 2, 0), slot(1, 4, 2), slot(0, 1, 1)] }),
+    ).toEqual([
+      { level: 1, kind: 'long', max: 4, used: 1, pact: false },
+      { level: 2, kind: 'long', max: 2, used: 1, pact: false },
+      { level: 1, kind: 'short', max: 2, used: 0, pact: true },
+    ]);
+    expect(slotPools({ spellSlots: [slot(1, 0, 2)] })).toMatchObject([{ pact: false }]);
+  });
+
+  it('reads armor types in both languages', () => {
+    expect(parseArmorType('Light Armor')).toBe('light');
+    expect(parseArmorType('Lekki pancerz')).toBe('light');
+    expect(parseArmorType('\u015aredni pancerz')).toBe('medium');
+    expect(parseArmorType('Ci\u0119\u017cki pancerz')).toBe('heavy');
   });
 });

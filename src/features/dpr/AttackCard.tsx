@@ -1,3 +1,4 @@
+import { diceText, typedDice } from '@/features/dice/diceText';
 import { ArrowDown, ArrowUp, Trash2 } from 'lucide-react';
 import { useId } from 'react';
 import { NumberField } from '@/features/character/fields';
@@ -80,15 +81,15 @@ export function AttackCard({
           <ArrowDown size={16} aria-hidden="true" />
         </IconButton>
         <IconButton
+          variant="remove"
           label={t('dpr.attacks.remove', { name: label })}
-          variant="ghost"
           size="sm"
           onClick={() => useDprStore.getState().removeAttack(attack.id)}
         >
           <Trash2 size={16} aria-hidden="true" />
         </IconButton>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
         <TextField
           label={t('dpr.attacks.name')}
           value={attack.name}
@@ -112,12 +113,12 @@ export function AttackCard({
         {attack.kind === 'save' && number('dc')}
         <TextField
           label={t('dpr.attacks.damage')}
-          value={attack.damage}
+          value={diceText(attack.damage, locale)}
           maxLength={DAMAGE_LIMIT}
           mono
           error={parseDamage(attack.damage) ? null : t('dpr.attacks.damageInvalid')}
           hint={t('dpr.attacks.damageHint')}
-          onChange={(damage) => update({ damage })}
+          onChange={(damage) => update({ damage: typedDice(damage) })}
         />
         <SelectField
           label={t('dpr.attacks.rule')}
@@ -158,7 +159,7 @@ export function AttackCard({
             </SelectField>
             <TextField
               label={t('dpr.attacks.critExtra')}
-              value={attack.critExtra}
+              value={diceText(attack.critExtra, locale)}
               maxLength={DAMAGE_LIMIT}
               mono
               error={
@@ -167,7 +168,7 @@ export function AttackCard({
                   : t('dpr.attacks.damageInvalid')
               }
               hint={t('dpr.attacks.critExtraHint')}
-              onChange={(critExtra) => update({ critExtra })}
+              onChange={(critExtra) => update({ critExtra: typedDice(critExtra) })}
             />
             {number('miss', t('dpr.attacks.missHint'))}
           </>

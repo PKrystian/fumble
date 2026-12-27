@@ -25,6 +25,7 @@ import { MEETING_LIMIT } from '@/features/schedule/model';
 import { useScheduleStore } from '@/features/schedule/store';
 import { canCompress, decodeShare, encodeShare, SHARE_TEXT_LIMIT } from './codec';
 import {
+  hasPrivateNotes,
   prepareShare,
   readShared,
   type ShareEntry,
@@ -134,22 +135,22 @@ describe('share codec', () => {
   it('round trips every kind of entry', async () => {
     for (const entry of entries) {
       const fragment = await encodeShare(entry.kind, entry.data);
-      expect(fragment.startsWith(`1.${entry.kind}.z`)).toBe(true);
-      expect(await decodeShare(`#${fragment}`)).toEqual({
-        kind: entry.kind,
-        data: JSON.parse(JSON.stringify(entry.data)),
-      });
+      expect(fragment.startsWith(`2.${entry.kind}.z`)).toBe(true);
+      const received = readShared((await decodeShare(`#${fragment}`))!)!;
+      expect(received.kind).toBe(entry.kind);
+      expect(shareName(received)).toBe(shareName(entry));
     }
     expect(canCompress()).toBe(true);
   });
 
   it('falls back to plain links without compression', async () => {
-    const fragment = await encodeShare('dpr', { name: 'Łucznik' });
+    const setup = { ...newSetup(), name: 'Łucznik' };
+    const fragment = await encodeShare('dpr', setup);
     vi.stubGlobal('CompressionStream', undefined);
     expect(canCompress()).toBe(false);
-    const plain = await encodeShare('dpr', { name: 'Łucznik' });
-    expect(plain.startsWith('1.dpr.j')).toBe(true);
-    expect(await decodeShare(plain)).toEqual({ kind: 'dpr', data: { name: 'Łucznik' } });
+    const plain = await encodeShare('dpr', setup);
+    expect(plain.startsWith('2.dpr.j')).toBe(true);
+    expect(readShared((await decodeShare(plain))!)!.data.name).toBe('Łucznik');
     expect(await decodeShare(fragment)).toBeNull();
     vi.unstubAllGlobals();
   });
@@ -159,7 +160,7 @@ describe('share codec', () => {
     for (const text of [
       '',
       'hello',
-      valid.replace(/^1\./, '2.'),
+      valid.replace(/^2\./, '3.'),
       valid.replace('.shop.', '.boat.'),
       valid.replace('.z', '.x'),
       `1.shop.z${'A'.repeat(SHARE_TEXT_LIMIT)}`,
@@ -188,7 +189,15 @@ describe('shared entries', () => {
       portrait: '',
     });
     const linked = { ...character, portrait: 'https://example.com/a.png' };
-    expect(prepareShare({ kind: 'character', data: linked }).data).toBe(linked);
+    expect(prepareShare({ kind: 'character', data: linked }).data).toEqual(linked);
+    const noted: ShareEntry = {
+      kind: 'character',
+      data: { ...character, notes: 'Secret pact' },
+    };
+    expect(hasPrivateNotes(noted)).toBe(true);
+    expect(hasPrivateNotes({ kind: 'character', data: character })).toBe(false);
+    expect(prepareShare(noted).data).toMatchObject({ notes: '', downtime: [] });
+    expect(prepareShare(noted, true).data).toMatchObject({ notes: 'Secret pact' });
     expect(prepareShare({ kind: 'table', data: table }).data).toMatchObject({
       history: [],
     });
@@ -216,7 +225,7 @@ describe('shared entries', () => {
       'Volo',
     ]);
     expect(entries.map((entry) => shareSummary(entry, t))).toEqual([
-      'share.summary.character {"level":4,"details":"Elf Wizard"}',
+      'share.summary.character {"level":4,"details":"Elf, Wizard"}',
       'share.summary.spellbook {"count":0}',
       'share.summary.plan {"count":1}',
       'share.summary.encounter {"count":3}',
@@ -246,6 +255,28 @@ describe('importing shared entries', () => {
     useSpellbookStore.setState({ blocked: false });
     usePlansStore.setState({ blocked: false });
     useTablesStore.setState({ blocked: false });
+  });
+
+  it('brings the tables a shared table refers to, once each', () => {
+    const nouns = createTable('n1', 'Nouns', [{ id: 'r', text: 'Bear', weight: 1 }], 1);
+    const entry = prepareShare({
+      kind: 'table',
+      data: {
+        ...table,
+        rows: [{ id: 'r1', text: '[[@Nouns]]', weight: 1 }],
+        linked: [{ ...nouns, history: [{ roll: 1, rowId: 'r', text: 'Bear', at: 1 }] }],
+      },
+    });
+    expect(entry.data).toMatchObject({ linked: [{ name: 'Nouns', history: [] }] });
+    const names = () =>
+      useTablesStore
+        .getState()
+        .data.tables.map(({ name }) => name)
+        .sort();
+    expect(importShared(entry)).toMatchObject({ ok: true });
+    expect(names()).toEqual(['Nouns', 'Weather']);
+    expect(importShared(entry)).toMatchObject({ ok: true });
+    expect(names().filter((name) => name === 'Nouns')).toHaveLength(1);
   });
 
   it('adds every kind as a new copy', () => {
