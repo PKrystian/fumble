@@ -78,7 +78,7 @@ describe('equipment rules', () => {
     expect(savingThrowBonus(character, 'dex')).toBe(3);
     expect(armorClassBreakdown(character)).toMatchObject({
       total: 14 + 2 + 2 + 1 + 1 + 1,
-      parts: ['armor 14', 'Dex +2', 'shield +2', 'cloak +1', 'armor +1', 'shield +1'],
+      parts: ['armor 15', 'Dex +2', 'shield +3', 'cloak +1'],
     });
     character.unarmoredDefense = {
       base: 10,

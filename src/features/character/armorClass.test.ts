@@ -135,6 +135,32 @@ describe('armour class', () => {
     expect(armorClassBreakdown(monk).total).toBe(15);
   });
 
+  it('folds a magic bonus into its own armor and shield line', () => {
+    const character = makeCharacter({
+      inventory: [
+        armor({ name: 'Plate', armorType: 'heavy', baseAc: 18 }),
+        armor({ id: 'i2', name: 'Shield +1', armorType: 'shield', bonuses: { ac: 1 } }),
+        armor({
+          id: 'i3',
+          name: 'Cursed Plate',
+          armorType: 'heavy',
+          baseAc: 18,
+          attunement: true,
+          bonuses: { ac: 2 },
+        }),
+      ],
+    });
+    expect(armorClassBreakdown(character)).toMatchObject({
+      total: 21,
+      parts: ['Plate 18', 'Shield +1 +3'],
+    });
+    character.inventory = [character.inventory[2]!, character.inventory[1]!];
+    expect(armorClassBreakdown(character)).toMatchObject({
+      total: 21,
+      parts: ['Cursed Plate 18', 'Shield +1 +3'],
+    });
+  });
+
   it('lets a manual override win and reports itself as manual', () => {
     const character = makeCharacter({
       abilities: { ...dex20 },

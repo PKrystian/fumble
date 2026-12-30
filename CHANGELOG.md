@@ -4,6 +4,10 @@ All notable user-facing changes will be recorded here.
 
 This project follows Semantic Versioning.
 
+## 1.107.1 - 2026-12-30
+
+- The Armor Class line shows a magic shield or armor once, with its bonus included, such as Shield +1 +3, instead of listing the same item twice.
+
 ## 1.107.0 - 2026-12-26
 
 - Links to a shared character are several times shorter, so most of them fit in one Discord message. They carry only what the player chose, and Fumble adds the texts of class features, spells, items, and feats from the Compendium when the link is opened.
